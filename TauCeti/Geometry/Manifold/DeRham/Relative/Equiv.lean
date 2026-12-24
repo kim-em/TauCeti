@@ -9,44 +9,51 @@ public import TauCeti.Geometry.Manifold.DeRham.Relative.SingularCohomology
 public import TauCeti.Geometry.Manifold.SmoothSingular.DeRham.Equiv
 import TauCeti.Algebra.Homology.DerivedCategory.MappingCone
 import TauCeti.Geometry.Manifold.Metrizable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The relative de Rham theorem
 
-Let `W` be an open subset of a Hausdorff `σ`-compact smooth manifold `M` modelled on a
-finite-dimensional real model with corners. **The relative de Rham theorem** says that the relative
-de Rham homomorphism `TauCeti.relativeDeRhamHom I W n : H^n(M, W) → Hⁿ(M, W; ℝ)`, relative
-integration of relative de Rham classes over smooth singular simplices, is bijective in every
-degree (`TauCeti.bijective_relativeDeRhamHom`). This gives the **relative de Rham isomorphism**
-`TauCeti.relativeDeRhamEquiv I W n : H^n(M, W) ≃ₗ[ℝ] Hⁿ(M, W; ℝ)`. It is compatible with the maps
-to absolute cohomology and with the connecting maps of the two long exact sequences of the pair,
-sign included (`TauCeti.singularCohomologyπ_relativeDeRhamHom`, `TauCeti.relativeDeRhamHom_δ`).
+Let $`W` be an open subset of a Hausdorff $`\sigma`-compact smooth manifold $`M` modelled on a
+finite-dimensional real model with corners. *The relative de Rham theorem* says that the relative de
+Rham homomorphism {name}`TauCeti.relativeDeRhamHom` $`H^n(M, W) \to H^n(M, W; \mathbb{R})`, relative
+integration of relative de Rham classes over smooth singular simplices, is bijective in every degree
+({forward}`TauCeti.bijective_relativeDeRhamHom`). This gives the *relative de Rham isomorphism*
+{forward}`TauCeti.relativeDeRhamEquiv` $`H^n(M, W) \simeq_{\mathbb{R}} H^n(M, W; \mathbb{R})`, an
+ℝ-linear isomorphism. It is compatible with the maps to
+absolute cohomology and with the connecting maps of the two long exact sequences of the pair, sign
+included ({name}`TauCeti.singularCohomologyπ_relativeDeRhamHom`,
+{name}`TauCeti.relativeDeRhamHom_δ`).
 
-The relative de Rham complex of `(M, W)` is the mapping cocone of the restriction of forms from `M`
-to `W`, and the relative integral lands in the mapping cocone of the restriction of real smooth
-singular cochains. Relative integration is the map of mapping cocones induced by integration on `M`
-and on `W`, which are quasi-isomorphisms by the absolute de Rham theorem on `M` and on the manifold
-`W` (`TauCeti.quasiIso_deRhamIntegration`); an open subset of `M` is again Hausdorff and
-`σ`-compact. A map of mapping cones induced by a commutative square of quasi-isomorphisms is a
-quasi-isomorphism (`CochainComplex.mappingCone.quasiIso_map`), the five lemma for the two long
-exact sequences. Hence relative integration is a quasi-isomorphism
-(`TauCeti.quasiIso_relativeDeRhamIntegration`), and the relative smoothing theorem identifies the
-cohomology of its target with relative singular cohomology.
+The relative de Rham complex of $`(M, W)` is the mapping cocone of the restriction of forms from
+$`M` to $`W`, and the relative integral lands in the mapping cocone of the restriction of real
+smooth singular cochains. Relative integration is the map of mapping cocones induced by integration
+on $`M` and on $`W`, which are quasi-isomorphisms by the absolute de Rham theorem on $`M` and on the
+manifold $`W` ({name}`TauCeti.quasiIso_deRhamIntegration`); an open subset of $`M` is again
+Hausdorff and $`\sigma`-compact. A map of mapping cones induced by a commutative square of
+quasi-isomorphisms is a quasi-isomorphism ({name}`CochainComplex.mappingCone.quasiIso_map`), the
+five lemma for the two long exact sequences. Hence relative integration is a quasi-isomorphism
+({forward}`TauCeti.quasiIso_relativeDeRhamIntegration`), and the relative smoothing theorem
+identifies the cohomology of its target with relative singular cohomology.
 
 ## Main results
 
-* `TauCeti.quasiIso_relativeDeRhamIntegration`: relative integration is a quasi-isomorphism.
-* `TauCeti.relativeDeRhamCohomology.bijective_integration`: relative integration is a bijection
-  from relative de Rham cohomology onto smooth relative singular cohomology.
-* `TauCeti.bijective_relativeDeRhamHom`: the relative de Rham theorem.
-* `TauCeti.relativeDeRhamEquiv`: the relative de Rham isomorphism `H^n(M, W) ≃ₗ[ℝ] Hⁿ(M, W; ℝ)`.
+* {forward}`TauCeti.quasiIso_relativeDeRhamIntegration`: relative integration is a
+  quasi-isomorphism.
+* {forward}`TauCeti.relativeDeRhamCohomology.bijective_integration`: relative integration is a
+  bijection from relative de Rham cohomology onto smooth relative singular cohomology.
+* {forward}`TauCeti.bijective_relativeDeRhamHom`: the relative de Rham theorem.
+* {forward}`TauCeti.relativeDeRhamEquiv`: the relative de Rham isomorphism
+  $`H^n(M, W) \simeq_{\mathbb{R}} H^n(M, W; \mathbb{R})`.
 
 ## References
 
-* R. Bott and L. W. Tu, *Differential Forms in Algebraic Topology*, Graduate Texts in Mathematics
+* R. Bott and L. W. Tu, _Differential Forms in Algebraic Topology_, Graduate Texts in Mathematics
   82, Springer, 1982, Chapter I, §6 (the relative de Rham complex of a map and its long exact
   sequence).
-* John M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+* John M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
   Springer, 2013, Theorem 18.14 (the de Rham theorem).
 -/
 
@@ -63,8 +70,9 @@ variable {E H : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensio
   [TopologicalSpace H] (I : ModelWithCorners ℝ E H) {M : Type} [TopologicalSpace M]
   [ChartedSpace H M] [T2Space M] [SigmaCompactSpace M] [IsManifold I ∞ M] (W : Opens M)
 
-/-- **Relative integration is a quasi-isomorphism** from the relative de Rham complex of `(M, W)`
-to the mapping cocone of the restriction of real smooth singular cochains from `M` to `W`. -/
+/-- *Relative integration is a quasi-isomorphism* from the relative de Rham complex of $`(M, W)` to
+the mapping cocone of the restriction of real smooth singular cochains from {lean}`M` to {lean}`W`.
+-/
 instance quasiIso_relativeDeRhamIntegration : QuasiIso (relativeDeRhamIntegration I W) := by
   have := Manifold.sigmaCompactSpace_opens I W
   rw [relativeDeRhamIntegration_def, CochainComplex.mappingCocone.map_def]
@@ -74,9 +82,9 @@ instance quasiIso_relativeDeRhamIntegration : QuasiIso (relativeDeRhamIntegratio
 
 namespace relativeDeRhamCohomology
 
-/-- **The relative de Rham theorem for smooth singular cochains**: relative integration is a
-bijection from the relative de Rham cohomology `H^n(M, W)` onto the smooth relative singular
-cohomology of `(M, W)`. -/
+/-- *The relative de Rham theorem for smooth singular cochains*: relative integration is a
+bijection from the relative de Rham cohomology $`H^n(M, W)` onto the smooth relative singular
+cohomology of $`(M, W)`. -/
 theorem bijective_integration (n : ℕ) : Function.Bijective (integration I W n) := by
   have : IsIso (ModuleCat.ofHom (integration I W n)) := by
     rw [ofHom_integration]
@@ -85,10 +93,10 @@ theorem bijective_integration (n : ℕ) : Function.Bijective (integration I W n)
 
 end relativeDeRhamCohomology
 
-/-- **The relative de Rham theorem**: for an open subset `W` of a Hausdorff `σ`-compact smooth
-manifold `M` modelled on a finite-dimensional real model with corners, the relative de Rham
-homomorphism `H^n(M, W) → Hⁿ(M, W; ℝ)` is bijective in every degree. Boundary and corners are
-allowed. -/
+/-- *The relative de Rham theorem*: for an open subset {lean}`W` of a Hausdorff $`\sigma`-compact
+smooth manifold {lean}`M` modelled on a finite-dimensional real model with corners, the relative de
+Rham homomorphism $`H^n(M, W) \to H^n(M, W; \mathbb{R})` is bijective in every degree. Boundary and
+corners are allowed. -/
 theorem bijective_relativeDeRhamHom (n : ℕ) : Function.Bijective (relativeDeRhamHom I W n) := by
   have h : ⇑(relativeDeRhamHom I W n) =
       (smoothSingularRelativeCohomologyIso I (ModuleCat.of ℝ ℝ) ℝ (ModuleCat.of ℝ ℝ) W n).inv ∘
@@ -98,10 +106,11 @@ theorem bijective_relativeDeRhamHom (n : ℕ) : Function.Bijective (relativeDeRh
   exact (ConcreteCategory.bijective_of_isIso _).comp
     (relativeDeRhamCohomology.bijective_integration I W n)
 
-/-- **The relative de Rham isomorphism** `H^n(M, W) ≃ₗ[ℝ] Hⁿ(M, W; ℝ)` of an open subset `W` of a
-Hausdorff `σ`-compact smooth manifold `M` modelled on a finite-dimensional real model with corners:
-the relative de Rham homomorphism `TauCeti.relativeDeRhamHom`, which is bijective by the relative
-de Rham theorem `TauCeti.bijective_relativeDeRhamHom`. -/
+/-- *The relative de Rham isomorphism* $`H^n(M, W) \simeq_{\mathbb{R}} H^n(M, W; \mathbb{R})` of an
+open subset {lean}`W` of a Hausdorff $`\sigma`-compact smooth manifold {lean}`M` modelled on a
+finite-dimensional real model with corners: the relative de Rham homomorphism
+{name}`TauCeti.relativeDeRhamHom`, which is bijective by the relative de Rham theorem
+{name}`TauCeti.bijective_relativeDeRhamHom`. -/
 def relativeDeRhamEquiv (n : ℕ) :
     relativeDeRhamCohomology I W n ≃ₗ[ℝ]
       (TopPair.ofSubset (W : Set (TopCat.of M))).singularCohomology (ModuleCat.of ℝ ℝ) ℝ

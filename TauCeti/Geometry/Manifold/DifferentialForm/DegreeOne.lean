@@ -13,63 +13,71 @@ public import TauCeti.Geometry.Manifold.DifferentialForm.Regularity
 public import TauCeti.Topology.VectorBundle.ContinuousAlternatingMap
 public import TauCeti.Geometry.Manifold.ContMDiff.MFDeriv
 import TauCeti.Geometry.Manifold.VectorBundle.Bilinear.SmulRight
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Degree-one forms as sections of the bundle of fibrewise linear maps
 
-A degree-one form with values in a vector bundle `V` assigns to each point an alternating map of
-one tangent vector. Mathlib's `ContinuousAlternatingMap.ofSubsingleton` identifies these with
-continuous linear maps `TangentSpace I x →L[ℝ] V x`, which are the fibres of the smooth bundle of
-fibrewise linear maps. This file shows that the identification preserves regularity, and packages
-it as a linear equivalence between smooth `V`-valued one-forms and smooth sections of that bundle.
+A degree-one form with values in a vector bundle $`V` assigns to each point an alternating map of
+one tangent vector. Mathlib's {name}`ContinuousAlternatingMap.ofSubsingleton` identifies these with
+continuous linear maps from the tangent space {name}`TangentSpace` $`I` $`x` to $`V(x)`, which are
+the fibres of the smooth bundle of fibrewise linear maps. This file shows that the identification
+preserves regularity, and packages it as a linear equivalence between smooth $`V`-valued one-forms
+and smooth sections of that bundle.
 
-For the trivial bundle `V = Bundle.Trivial M ℝ` the bundle of fibrewise linear maps is the
-cotangent bundle `TauCeti.CotangentBundle I M`, so smooth real one-forms are exactly smooth
-sections of the cotangent bundle. This is the comparison used to treat a covector field, such as
-the tautological one-form of a cotangent bundle, as a differential form to which the exterior
-derivative applies.
+For the trivial bundle $`V`, that is {name}`Bundle.Trivial` over $`M` with fibre $`\mathbb{R}` the
+bundle of fibrewise linear maps is the cotangent bundle
+{name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Cotangent.Basic")}`TauCeti.CotangentBundle`
+of $`I` and $`M`, so smooth real one-forms are exactly smooth sections of the cotangent bundle.
+This is the comparison used to treat a covector field, such as the tautological one-form of a
+cotangent bundle, as a differential form to which the exterior derivative applies.
 
 ## Main declarations
 
-* `TauCeti.mdifferentiableAt_ofSubsingleton_iff`: a family of linear maps is differentiable
+* {forward}`TauCeti.mdifferentiableAt_ofSubsingleton_iff`: a family of linear maps is differentiable
   at a point as a section of the linear-map bundle exactly when its degree-one form is.
-* `TauCeti.contMDiffAt_ofSubsingleton_iff`, `TauCeti.isSmoothBundleForm_ofSubsingleton_iff`: a
-  family of linear maps has `C^n` graph in the linear-map bundle, at a point or everywhere, exactly
-  when the corresponding degree-one form does. More generally, a family of linear maps along a map
-  `b : N → M` is `C^n` exactly when its family of degree-one forms is
-  (`TauCeti.contMDiffAt_sectionAlong_ofSubsingleton_iff`).
-* `TauCeti.RoughForm.contMDiffAt_evalL_iff`: the covectors of a real one-form are `C^n` at a point
-  as a section of the cotangent bundle exactly when the form is.
-* `TauCeti.SmoothBundleForm.degreeOneEquiv`: the linear equivalence between smooth degree-one
-  forms and smooth sections of the bundle of fibrewise linear maps.
-* `TauCeti.SmoothBundleForm.tangentIdentity`: the tangent-valued one-form sending a tangent
+* {forward}`TauCeti.contMDiffAt_ofSubsingleton_iff`,
+  {forward}`TauCeti.isSmoothBundleForm_ofSubsingleton_iff`: a family of linear maps has $`C^n` graph
+  in the linear-map bundle, at a point or everywhere, exactly when the corresponding degree-one form
+  does. More generally, a family of linear maps along a map $`b : N \to M` is $`C^n` exactly when
+  its family of degree-one forms is
+  ({forward}`TauCeti.contMDiffAt_sectionAlong_ofSubsingleton_iff`).
+* {forward}`TauCeti.RoughForm.contMDiffAt_evalL_iff`: the covectors of a real one-form are $`C^n` at
+  a point as a section of the cotangent bundle exactly when the form is.
+* {forward}`TauCeti.SmoothBundleForm.degreeOneEquiv`: the linear equivalence between smooth
+  degree-one forms and smooth sections of the bundle of fibrewise linear maps.
+* {forward}`TauCeti.SmoothBundleForm.tangentIdentity`: the tangent-valued one-form sending a tangent
   vector to itself.
-* `TauCeti.isSmoothForm_ofSubsingleton_iff`, `TauCeti.SmoothForm.degreeOneEquiv`: the same
-  statements for fixed-coefficient forms. For `F = ℝ` the bundle of fibrewise linear maps is
-  `TauCeti.CotangentBundle I M`, so these identify smooth real one-forms with smooth sections of
-  the cotangent bundle.
-* `TauCeti.SmoothForm.contMDiffAt_apply_vectorField`,
-  `TauCeti.SmoothForm.contMDiff_apply_vectorField`: a smooth real one-form evaluated on a vector
-  field that is `C^n` at a point (resp. everywhere) is `C^n` there.
-  `TauCeti.SmoothForm.contMDiff_apply_vectorField_uncurry` is the same for a jointly `C^n`
+* {forward}`TauCeti.isSmoothForm_ofSubsingleton_iff`, {forward}`TauCeti.SmoothForm.degreeOneEquiv`:
+  the same statements for fixed-coefficient forms. For $`F = \mathbb{R}` the bundle of fibrewise
+  linear maps is
+  {name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Cotangent.Basic")}`TauCeti.CotangentBundle`
+  of $`I` and $`M`, so these identify smooth real one-forms with smooth sections of the cotangent
+  bundle.
+* {forward}`TauCeti.SmoothForm.contMDiffAt_apply_vectorField`,
+  {forward}`TauCeti.SmoothForm.contMDiff_apply_vectorField`: a smooth real one-form evaluated on a
+  vector field that is $`C^n` at a point (resp. everywhere) is $`C^n` there.
+  {forward}`TauCeti.SmoothForm.contMDiff_apply_vectorField_uncurry` is the same for a jointly $`C^n`
   parametrized family of vector fields, such as a time-dependent one.
-* `TauCeti.SmoothForm.degreeOneEquiv_apply_inj`: a smooth one-form at `x` is determined by its
-  section at `x`.
-* `TauCeti.SmoothForm.tsupport_degreeOneEquiv`: a smooth one-form and its section have the same
-  closed support.
-* `TauCeti.SmoothForm.degreeOneEquiv_mpullback_apply`,
-  `TauCeti.SmoothForm.degreeOneEquiv_mpullback`: the section of a pulled-back one-form evaluates a
-  tangent vector through the differential of the map, so it is the original section composed with
-  the differential.
-* `TauCeti.isLocalFrameOn_degreeOneEquiv_iff`: real one-forms are a frame of the cotangent bundle
-  on a set exactly when their values are a basis of every cotangent space over it.
-* `ContMDiffAt.contMDiffAt_mextDeriv_ofFunction`: the differential of a function that is `C^(n+1)`
-  at a point is a `C^n` degree-one form there, on a `C¹` manifold.
-* `TauCeti.SmoothForm.degreeOneEquiv_mextDerivₗ`: the section of the exterior derivative `df` of a
-  smooth function is its manifold derivative.
-* `ContMDiffAt.contMDiffAt_totalSpaceMk_mvfderiv_uncurry`,
-  `ContMDiff.contMDiff_totalSpaceMk_mvfderiv_uncurry`: the differentials of a family of functions
-  which is jointly `C^(n+1)` at a point (resp. everywhere) are jointly `C^n` there.
+* {forward}`TauCeti.SmoothForm.degreeOneEquiv_apply_inj`: a smooth one-form at $`x` is determined by
+  its section at $`x`.
+* {forward}`TauCeti.SmoothForm.tsupport_degreeOneEquiv`: a smooth one-form and its section have the
+  same closed support.
+* {forward}`TauCeti.SmoothForm.degreeOneEquiv_mpullback_apply`,
+  {forward}`TauCeti.SmoothForm.degreeOneEquiv_mpullback`: the section of a pulled-back one-form
+  evaluates a tangent vector through the differential of the map, so it is the original section
+  composed with the differential.
+* {forward}`TauCeti.isLocalFrameOn_degreeOneEquiv_iff`: real one-forms are a frame of the cotangent
+  bundle on a set exactly when their values are a basis of every cotangent space over it.
+* {forward}`ContMDiffAt.contMDiffAt_mextDeriv_ofFunction`: the differential of a function that is
+  $`C^{n+1}` at a point is a $`C^n` degree-one form there, on a $`C^1` manifold.
+* {forward}`TauCeti.SmoothForm.degreeOneEquiv_mextDerivₗ`: the section of the exterior derivative
+  $`df` of a smooth function is its manifold derivative.
+* {forward}`ContMDiffAt.contMDiffAt_totalSpaceMk_mvfderiv_uncurry`,
+  {forward}`ContMDiff.contMDiff_totalSpaceMk_mvfderiv_uncurry`: the differentials of a family of
+  functions which is jointly $`C^{n+1}` at a point (resp. everywhere) are jointly $`C^n` there.
 -/
 
 public section
@@ -112,9 +120,9 @@ theorem mdifferentiableAt_ofSubsingleton_iff
   exact (L.symm.mdifferentiableAt.comp x₀ h).congr_of_eventuallyEq
     (Filter.Eventually.of_forall fun x ↦ by simp [L])
 
-/-- A family of fibrewise linear maps along a map `b : N → M` is `C^n` at `m₀` as a section of the
-bundle of linear maps `TangentSpace I x →L[ℝ] V x` along `b` exactly when the family of degree-one
-forms it defines is `C^n` at `m₀` along `b`. -/
+/-- A family of fibrewise linear maps along a map $`b : N \to M` is $`C^n` at {lean}`m₀` as a
+section of the bundle of linear maps {lean}`fun x : M ↦ TangentSpace I x →L[ℝ] V x` along {lean}`b`
+exactly when the family of degree-one forms it defines is $`C^n` at {lean}`m₀` along {lean}`b`. -/
 theorem contMDiffAt_sectionAlong_ofSubsingleton_iff {EN HN N : Type*} [NormedAddCommGroup EN]
     [NormedSpace ℝ EN] [TopologicalSpace HN] {J : ModelWithCorners ℝ EN HN} [TopologicalSpace N]
     [ChartedSpace HN N] {n : WithTop ℕ∞} {b : N → M}
@@ -135,8 +143,9 @@ theorem contMDiffAt_sectionAlong_ofSubsingleton_iff {EN HN N : Type*} [NormedAdd
   exact (L.symm.contDiff.comp_contMDiffAt h).congr_of_eventuallyEq
     (Filter.Eventually.of_forall fun x ↦ by simp [L])
 
-/-- A family of fibrewise linear maps is `C^n` at `x₀` as a section of the bundle of linear maps
-`TangentSpace I x →L[ℝ] V x` exactly when the degree-one form it defines is `C^n` at `x₀`. -/
+/-- A family of fibrewise linear maps is $`C^n` at {lean}`x₀` as a section of the bundle of linear
+maps {lean}`fun x : M ↦ TangentSpace I x →L[ℝ] V x` exactly when the degree-one form it defines is
+$`C^n` at {lean}`x₀`. -/
 theorem contMDiffAt_ofSubsingleton_iff {n : WithTop ℕ∞}
     {α : (x : M) → TangentSpace I x →L[ℝ] V x} {x₀ : M} :
     ContMDiffAt I (I.prod 𝓘(ℝ, E [⋀^Fin 1]→L[ℝ] F)) n (fun x ↦
@@ -147,8 +156,8 @@ theorem contMDiffAt_ofSubsingleton_iff {n : WithTop ℕ∞}
         x₀ :=
   contMDiffAt_sectionAlong_ofSubsingleton_iff (b := id)
 
-/-- The covectors `RoughForm.evalL α x` of a real one-form `α` are `C^n` at `x₀` as a section of
-the cotangent bundle exactly when `α` is `C^n` at `x₀`. -/
+/-- The covectors {lean}`fun x ↦ RoughForm.evalL α x` of a real one-form {lean}`α` are $`C^n` at
+{lean}`x₀` as a section of the cotangent bundle exactly when {lean}`α` is $`C^n` at {lean}`x₀`. -/
 theorem RoughForm.contMDiffAt_evalL_iff {n : WithTop ℕ∞} {α : RoughForm I M ℝ 1} {x₀ : M} :
     ContMDiffAt I (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) n (fun x ↦ TotalSpace.mk' (E →L[ℝ] ℝ)
         (E := fun x : M ↦ TangentSpace I x →L[ℝ] ℝ) x (α.evalL x)) x₀ ↔
@@ -157,8 +166,9 @@ theorem RoughForm.contMDiffAt_evalL_iff {n : WithTop ℕ∞} {α : RoughForm I M
   simpa using (contMDiffAt_ofSubsingleton_iff (V := Bundle.Trivial M ℝ) (n := n)
     (α := α.evalL) (x₀ := x₀)).symm
 
-/-- A family of fibrewise linear maps is a `C^n` section of the bundle of linear maps
-`TangentSpace I x →L[ℝ] V x` exactly when the degree-one form it defines is `C^n`. -/
+/-- A family of fibrewise linear maps is a $`C^n` section of the bundle of linear maps
+{lean}`fun x : M ↦ TangentSpace I x →L[ℝ] V x` exactly when the degree-one form it defines is
+$`C^n`. -/
 theorem isSmoothBundleForm_ofSubsingleton_iff {n : WithTop ℕ∞}
     {α : (x : M) → TangentSpace I x →L[ℝ] V x} :
     IsSmoothBundleForm I F V n (fun x ↦
@@ -169,8 +179,9 @@ theorem isSmoothBundleForm_ofSubsingleton_iff {n : WithTop ℕ∞}
 
 namespace SmoothBundleForm
 
-/-- Smooth `V`-valued degree-one forms are smooth sections of the bundle of fibrewise linear maps
-`TangentSpace I x →L[ℝ] V x`, through `ContinuousAlternatingMap.ofSubsingleton` on each fibre. -/
+/-- Smooth {lean}`V`-valued degree-one forms are smooth sections of the bundle of fibrewise linear
+maps {lean}`fun x : M ↦ TangentSpace I x →L[ℝ] V x`, through
+{name}`ContinuousAlternatingMap.ofSubsingleton` on each fibre. -/
 def degreeOneEquiv :
     SmoothBundleForm I F V 1 ≃ₗ[ℝ]
       ContMDiffSection I (E →L[ℝ] F) ∞ (fun x : M ↦ TangentSpace I x →L[ℝ] V x) where
@@ -234,9 +245,11 @@ theorem tangentIdentity_apply (x : M) (v : Fin 1 → TangentSpace I x) :
 
 end SmoothBundleForm
 
-/-- A family of linear functionals `TangentSpace I x →L[ℝ] F` is a `C^n` section of the bundle of
-linear maps exactly when the fixed-coefficient degree-one form it defines is `C^n`. For `F = ℝ`
-the total space of this bundle is `TauCeti.CotangentBundle I M`. -/
+/-- A family of linear functionals {lean}`fun x : M ↦ TangentSpace I x →L[ℝ] F` is a $`C^n` section
+of the bundle of linear maps exactly when the fixed-coefficient degree-one form it defines is
+$`C^n`. For $`F = \mathbb{R}` the total space of this bundle is
+{name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Cotangent.Basic")}`TauCeti.CotangentBundle`
+of $`I` and $`M`. -/
 theorem isSmoothForm_ofSubsingleton_iff {n : WithTop ℕ∞}
     {α : (x : M) → TangentSpace I x →L[ℝ] F} :
     IsSmoothForm I n (fun x ↦
@@ -245,7 +258,8 @@ theorem isSmoothForm_ofSubsingleton_iff {n : WithTop ℕ∞}
   rw [isSmoothForm_def, ← isSmoothBundleForm_def]
   exact isSmoothBundleForm_ofSubsingleton_iff
 
-/-- The differential of a function that is `C^(n+1)` at `x` is a `C^n` section at `x`. -/
+/-- The differential of a function that is $`C^{n+1}` at {lean}`x` is a $`C^n` section at {lean}`x`.
+-/
 theorem _root_.ContMDiffAt.contMDiffAt_mextDeriv_ofFunction {n : WithTop ℕ∞} {f : M → F} {x : M}
     (hf : ContMDiffAt I 𝓘(ℝ, F) (n + 1) f x) :
     ContMDiffAt I (I.prod 𝓘(ℝ, E [⋀^Fin 1]→L[ℝ] F)) n
@@ -260,10 +274,11 @@ section OnceDifferentiable
 
 variable [IsManifold I 1 M]
 
-/-- **The differential of a family which is jointly `C^(n+1)` at a point is jointly `C^n` there.**
-For a family of functions `f : N → M → F` which is jointly `C^(n+1)` at `q ∈ N × M`, the
-differentials `(p, x) ↦ d(f p)_x` form a map into the bundle of linear maps
-`TangentSpace I x →L[ℝ] F`, lying over the projection `N × M → M`, which is `C^n` at `q`. -/
+/-- *The differential of a family which is jointly $`C^{n+1}` at a point is jointly $`C^n` there.*
+For a family of functions $`f : N \to M \to F` which is jointly $`C^{n+1}` at $`q \in N \times M`,
+the differentials $`(p, x) \mapsto d(f p)_x` form a map into the bundle of linear maps
+{lean}`fun x : M ↦ TangentSpace I x →L[ℝ] F`, lying over the projection $`N \times M \to M`, which
+is $`C^n` at {lean}`q`. -/
 theorem _root_.ContMDiffAt.contMDiffAt_totalSpaceMk_mvfderiv_uncurry {E' H' N : Type*}
     [NormedAddCommGroup E'] [NormedSpace ℝ E'] [TopologicalSpace H']
     {J : ModelWithCorners ℝ E' H'} [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J 1 N]
@@ -284,11 +299,12 @@ theorem _root_.ContMDiffAt.contMDiffAt_totalSpaceMk_mvfderiv_uncurry {E' H' N : 
     inTangentCoordinates, TangentBundle.continuousLinearMapAt_model_space]
   rfl
 
-/-- **The differential of a jointly `C^(n+1)` family is jointly `C^n`.** For a family of functions
-`f : N → M → F` which is jointly `C^(n+1)` on `N × M`, the differentials `(p, x) ↦ d(f p)_x` form a
-`C^n` map into the bundle of linear maps `TangentSpace I x →L[ℝ] F`, lying over the projection
-`N × M → M`. For `N = ℝ` this is the regularity in time and space of the differential of a
-time-dependent function. -/
+/-- *The differential of a jointly $`C^{n+1}` family is jointly $`C^n`.* For a family of functions
+$`f : N \to M \to F` which is jointly $`C^{n+1}` on $`N \times M`, the differentials
+$`(p, x) \mapsto d(f p)_x` form a $`C^n` map into the bundle of linear maps
+{lean}`fun x : M ↦ TangentSpace I x →L[ℝ] F`, lying over the projection $`N \times M \to M`. For
+$`N = \mathbb{R}` this is the regularity in time and space of the differential of a time-dependent
+function. -/
 theorem _root_.ContMDiff.contMDiff_totalSpaceMk_mvfderiv_uncurry {E' H' N : Type*}
     [NormedAddCommGroup E'] [NormedSpace ℝ E'] [TopologicalSpace H']
     {J : ModelWithCorners ℝ E' H'} [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J 1 N]
@@ -300,10 +316,13 @@ theorem _root_.ContMDiff.contMDiff_totalSpaceMk_mvfderiv_uncurry {E' H' N : Type
 
 namespace SmoothForm
 
-/-- Smooth `F`-valued one-forms are smooth sections of the bundle of linear maps
-`TangentSpace I x →L[ℝ] F`, through `ContinuousAlternatingMap.ofSubsingleton` on each fibre. For
-`F = ℝ` these are the smooth sections of `TauCeti.CotangentBundle I M`. This is
-`SmoothBundleForm.degreeOneEquiv` for the trivial bundle `Bundle.Trivial M F`. -/
+/-- Smooth {lean}`F`-valued one-forms are smooth sections of the bundle of linear maps
+{lean}`fun x : M ↦ TangentSpace I x →L[ℝ] F`, through
+{name}`ContinuousAlternatingMap.ofSubsingleton` on each fibre. For $`F = \mathbb{R}` these are the
+smooth sections of
+{name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Cotangent.Basic")}`TauCeti.CotangentBundle`
+of $`I` and $`M`. This is {name}`SmoothBundleForm.degreeOneEquiv` for the trivial bundle
+{lean}`Bundle.Trivial M F`. -/
 def degreeOneEquiv :
     SmoothForm I M F 1 ≃ₗ[ℝ]
       ContMDiffSection I (E →L[ℝ] F) ∞ (fun x : M ↦ TangentSpace I x →L[ℝ] F) :=
@@ -314,15 +333,15 @@ theorem degreeOneEquiv_apply_apply (φ : SmoothForm I M F 1) (x : M) (v : Tangen
     degreeOneEquiv φ x v = φ.val x (fun _ ↦ v) :=
   (rfl)
 
-/-- The section of a smooth one-form evaluates a tangent vector `v` as the form evaluates the
-one-element family `![v]`. -/
+/-- The section of a smooth one-form evaluates a tangent vector {lean}`v` as the form evaluates the
+one-element family {lean}`![v]`. -/
 @[simp]
 theorem degreeOneEquiv_apply_apply_vec (φ : SmoothForm I M F 1) (x : M) (v : TangentSpace I x) :
     degreeOneEquiv φ x v = φ.val x ![v] := by
   rw [degreeOneEquiv_apply_apply, Matrix.vec_single_eq_const]
 
-/-- **A smooth real one-form evaluated on a vector field that is `C^n` at `x` is `C^n` at `x`**,
-for `n ≤ ∞`. -/
+/-- *A smooth real one-form evaluated on a vector field that is $`C^n` at {lean}`x` is $`C^n` at
+{lean}`x`*, for $`n \le \infty`. -/
 theorem contMDiffAt_apply_vectorField {n : WithTop ℕ∞} [ENat.LEInfty n] (φ : SmoothForm I M ℝ 1)
     {V : Π x : M, TangentSpace I x} {x : M} (hV : ContMDiffAt I I.tangent n (T% V) x) :
     ContMDiffAt I 𝓘(ℝ) n (fun y ↦ φ.val y ![V y]) x := by
@@ -331,16 +350,16 @@ theorem contMDiffAt_apply_vectorField {n : WithTop ℕ∞} [ENat.LEInfty n] (φ 
     ((degreeOneEquiv φ).contMDiff x).of_le ENat.LEInfty.out
   simpa using hφ.clm_bundle_apply_scalar hV
 
-/-- **A smooth real one-form evaluated on a `C^n` vector field is a `C^n` function**, for
-`n ≤ ∞`. -/
+/-- *A smooth real one-form evaluated on a $`C^n` vector field is a $`C^n` function*, for
+$`n \le \infty`. -/
 theorem contMDiff_apply_vectorField {n : WithTop ℕ∞} [ENat.LEInfty n] (φ : SmoothForm I M ℝ 1)
     {V : Π x : M, TangentSpace I x} (hV : ContMDiff I I.tangent n (T% V)) :
     ContMDiff I 𝓘(ℝ) n fun x ↦ φ.val x ![V x] := fun x ↦
   φ.contMDiffAt_apply_vectorField (hV x)
 
-/-- A family of smooth one-forms `α m`, evaluated along a map `b : N → M`, is `C^n` at `m₀` as a
-section of the bundle of linear maps exactly when it is `C^n` as a section of the bundle of
-alternating maps. -/
+/-- A family of smooth one-forms $`\alpha m`, evaluated along a map $`b : N \to M`, is $`C^n` at
+{lean}`m₀` as a section of the bundle of linear maps exactly when it is $`C^n` as a section of the
+bundle of alternating maps. -/
 theorem contMDiffAt_sectionAlong_degreeOneEquiv_iff {EN HN N : Type*} [NormedAddCommGroup EN]
     [NormedSpace ℝ EN] [TopologicalSpace HN] {J : ModelWithCorners ℝ EN HN} [TopologicalSpace N]
     [ChartedSpace HN N] {n : WithTop ℕ∞} {b : N → M} {α : N → SmoothForm I M F 1} {m₀ : N} :
@@ -370,10 +389,10 @@ theorem contMDiff_degreeOneEquiv_comp {EN HN N : Type*} [NormedAddCommGroup EN]
       (E := fun x : M ↦ TangentSpace I x →L[ℝ] F) (b y) (degreeOneEquiv α (b y))) :=
   fun y ↦ contMDiffAt_sectionAlong_degreeOneEquiv_iff.2 ((α.contMDiff.comp hb) y)
 
-/-- **A smooth real one-form evaluated on a jointly `C^n` family of vector fields is jointly
-`C^n`**, for `n ≤ ∞`. For a family `V` of vector fields on `M` parametrized by a manifold `N`,
-such as a time-dependent vector field, `(m, x) ↦ φ_x(V_m x)` is `C^n` on `N × M` when
-`(m, x) ↦ V_m x` is. -/
+/-- *A smooth real one-form evaluated on a jointly $`C^n` family of vector fields is jointly
+$`C^n`*, for $`n \le \infty`. For a family {lean}`V` of vector fields on {lean}`M` parametrized by a
+manifold {lean}`N`, such as a time-dependent vector field, $`(m, x) \mapsto \varphi_x(V_m x)` is
+$`C^n` on $`N \times M` when $`(m, x) \mapsto V_m x` is. -/
 theorem contMDiff_apply_vectorField_uncurry {EN HN N : Type*} [NormedAddCommGroup EN]
     [NormedSpace ℝ EN] [TopologicalSpace HN] {J : ModelWithCorners ℝ EN HN} [TopologicalSpace N]
     [ChartedSpace HN N] {n : WithTop ℕ∞} [ENat.LEInfty n] (φ : SmoothForm I M ℝ 1)
@@ -385,25 +404,27 @@ theorem contMDiff_apply_vectorField_uncurry {EN HN N : Type*} [NormedAddCommGrou
     |>.clm_bundle_apply_scalar (hV q)).congr_of_eventuallyEq
       (.of_forall fun p ↦ (degreeOneEquiv_apply_apply_vec φ p.2 _).symm)
 
-/-- A smooth one-form sends the one-element family `![-v]` to minus its value on `![v]`. -/
+/-- A smooth one-form sends the one-element family {lean}`![-v]` to minus its value on {lean}`![v]`.
+-/
 @[simp]
 theorem apply_neg_vec (φ : SmoothForm I M F 1) (x : M) (v : TangentSpace I x) :
     φ.val x ![-v] = -φ.val x ![v] := by
   rw [← degreeOneEquiv_apply_apply_vec, map_neg, degreeOneEquiv_apply_apply_vec]
 
-/-- The section of a smooth one-form, read as a linear map, evaluates a tangent vector `v` as the
-form evaluates the one-element family `![v]`. -/
+/-- The section of a smooth one-form, read as a linear map, evaluates a tangent vector {lean}`v` as
+the form evaluates the one-element family {lean}`![v]`. -/
 theorem degreeOneEquiv_coe_apply (φ : SmoothForm I M F 1) (x : M) (v : TangentSpace I x) :
     (degreeOneEquiv φ x : TangentSpace I x →ₗ[ℝ] F) v = φ.val x ![v] := by
   rw [ContinuousLinearMap.coe_coe, degreeOneEquiv_apply_apply_vec]
 
-/-- The section of a difference of smooth one-forms at `x` is the difference of their sections at
-`x`. (Not a simp lemma: `simp` proves it through `map_sub`.) -/
+/-- The section of a difference of smooth one-forms at {lean}`x` is the difference of their sections
+at {lean}`x`. (Not a simp lemma: {tactic}`simp` proves it through {name}`map_sub`.) -/
 theorem degreeOneEquiv_sub_apply (φ ψ : SmoothForm I M F 1) (x : M) :
     degreeOneEquiv (φ - ψ) x = degreeOneEquiv φ x - degreeOneEquiv ψ x := by
   rw [map_sub, ContMDiffSection.coe_sub, Pi.sub_apply]
 
-/-- The sections of two smooth one-forms agree at `x` exactly when the forms agree at `x`. -/
+/-- The sections of two smooth one-forms agree at {lean}`x` exactly when the forms agree at
+{lean}`x`. -/
 theorem degreeOneEquiv_apply_inj {φ ψ : SmoothForm I M F 1} {x : M} :
     degreeOneEquiv φ x = degreeOneEquiv ψ x ↔ φ.val x = ψ.val x := by
   refine ⟨fun h ↦ ContinuousAlternatingMap.ext fun v ↦ ?_,
@@ -412,21 +433,23 @@ theorem degreeOneEquiv_apply_inj {φ ψ : SmoothForm I M F 1} {x : M} :
     rw [hv, ← degreeOneEquiv_apply_apply, ← degreeOneEquiv_apply_apply, h]
   · rw [degreeOneEquiv_apply_apply, degreeOneEquiv_apply_apply, h]
 
-/-- The section of a smooth one-form vanishes at `x` exactly when the form vanishes at `x`. -/
+/-- The section of a smooth one-form vanishes at {lean}`x` exactly when the form vanishes at
+{lean}`x`. -/
 theorem degreeOneEquiv_apply_eq_zero_iff {φ : SmoothForm I M F 1} {x : M} :
     degreeOneEquiv φ x = 0 ↔ φ.val x = 0 := by
   have h := degreeOneEquiv_apply_inj (φ := φ) (ψ := 0) (x := x)
   rw [map_zero] at h
   simpa using h
 
-/-- The section of a smooth one-form, read as a linear map, vanishes at `x` exactly when the form
-vanishes at `x`. -/
+/-- The section of a smooth one-form, read as a linear map, vanishes at {lean}`x` exactly when the
+form vanishes at {lean}`x`. -/
 theorem degreeOneEquiv_coe_eq_zero_iff {φ : SmoothForm I M F 1} {x : M} :
     (degreeOneEquiv φ x : TangentSpace I x →ₗ[ℝ] F) = 0 ↔ φ.val x = 0 := by
   rw [← ContinuousLinearMap.toLinearMap_zero, ContinuousLinearMap.coe_inj,
     degreeOneEquiv_apply_eq_zero_iff]
 
-/-- The section of a smooth one-form is nonzero at `x` when the form does not vanish at `x`. -/
+/-- The section of a smooth one-form is nonzero at {lean}`x` when the form does not vanish at
+{lean}`x`. -/
 theorem degreeOneEquiv_ne_zero {φ : SmoothForm I M F 1} {x : M} (h : φ.val x ≠ 0) :
     degreeOneEquiv φ x ≠ 0 := fun h' ↦
   h (degreeOneEquiv_coe_eq_zero_iff.1 (congrArg ContinuousLinearMap.toLinearMap h'))
@@ -438,18 +461,20 @@ theorem tsupport_degreeOneEquiv (φ : SmoothForm I M F 1) :
   rw [ContMDiffSection.tsupport_def]
   exact congrArg closure (Set.ext fun _ ↦ degreeOneEquiv_apply_eq_zero_iff.not)
 
-/-- If `ψ = c φ` at `x`, the sections of `ψ` and `φ` at `x` differ by the factor `c`. -/
+/-- If $`\psi = c \varphi` at {lean}`x`, the sections of {lean}`ψ` and {lean}`φ` at {lean}`x` differ
+by the factor {lean}`c`. -/
 theorem degreeOneEquiv_eq_smul {φ ψ : SmoothForm I M F 1} {x : M} {c : ℝ}
     (h : ψ.val x = c • φ.val x) : degreeOneEquiv ψ x = c • degreeOneEquiv φ x :=
   ContinuousLinearMap.ext fun v ↦ by simp [h]
 
-/-- The sections of `ψ` and `φ` at `x` differ by the factor `c` exactly when `ψ = c φ` at `x`. -/
+/-- The sections of {lean}`ψ` and {lean}`φ` at {lean}`x` differ by the factor {lean}`c` exactly when
+$`\psi = c \varphi` at {lean}`x`. -/
 theorem degreeOneEquiv_eq_smul_iff {φ ψ : SmoothForm I M F 1} {x : M} {c : ℝ} :
     degreeOneEquiv ψ x = c • degreeOneEquiv φ x ↔ ψ.val x = c • φ.val x := by
   simpa using degreeOneEquiv_apply_inj (φ := ψ) (ψ := c • φ) (x := x)
 
-/-- The linear functional `RoughForm.eval` of a smooth real one-form at `x` is its section, read as
-a linear map. -/
+/-- The linear functional {name}`RoughForm.eval` of a smooth real one-form at {lean}`x` is its
+section, read as a linear map. -/
 theorem eval_val (φ : SmoothForm I M ℝ 1) (x : M) :
     RoughForm.eval φ.val x = (degreeOneEquiv φ x : TangentSpace I x →ₗ[ℝ] ℝ) :=
   LinearMap.ext fun v ↦ by rw [RoughForm.eval_apply, degreeOneEquiv_coe_apply]
@@ -462,8 +487,8 @@ theorem degreeOneEquiv_symm_apply_apply
     (degreeOneEquiv.symm s).val x v = s x (v 0) :=
   (rfl)
 
-/-- The section of the pullback of a smooth one-form `φ` along `f` evaluates a tangent vector `v`
-at `x` as the section of `φ` evaluates `df_x v` at `f x`. -/
+/-- The section of the pullback of a smooth one-form {lean}`φ` along {lean}`f` evaluates a tangent
+vector {lean}`v` at {lean}`x` as the section of {lean}`φ` evaluates $`df_x v` at {lean}`f x`. -/
 theorem degreeOneEquiv_mpullback_apply {E' H' M' : Type*} [NormedAddCommGroup E']
     [NormedSpace ℝ E'] [TopologicalSpace H'] {I' : ModelWithCorners ℝ E' H'} [TopologicalSpace M']
     [ChartedSpace H' M'] [IsManifold I' 1 M'] {f : M → M'} (hf : ContMDiff I I' ∞ f)
@@ -471,8 +496,8 @@ theorem degreeOneEquiv_mpullback_apply {E' H' M' : Type*} [NormedAddCommGroup E'
     degreeOneEquiv (mpullback f hf φ) x v = degreeOneEquiv φ (f x) (mfderiv I I' f x v) :=
   mpullback_apply f hf φ x _
 
-/-- The section of the pullback of a smooth one-form `φ` along `f` at `x` is the section of `φ` at
-`f x` composed with the differential `df_x`. -/
+/-- The section of the pullback of a smooth one-form {lean}`φ` along {lean}`f` at {lean}`x` is the
+section of {lean}`φ` at {lean}`f x` composed with the differential $`df_x`. -/
 theorem degreeOneEquiv_mpullback {E' H' M' : Type*} [NormedAddCommGroup E']
     [NormedSpace ℝ E'] [TopologicalSpace H'] {I' : ModelWithCorners ℝ E' H'} [TopologicalSpace M']
     [ChartedSpace H' M'] [IsManifold I' 1 M'] {f : M → M'} (hf : ContMDiff I I' ∞ f)
@@ -488,8 +513,8 @@ section Coframe
 
 variable [IsManifold I 1 M] {ι : Type*}
 
-/-- Real one-forms form a frame of the cotangent bundle on a set `U` exactly when their values form
-a basis of every cotangent space over `U`: smoothness of the frame is automatic. -/
+/-- Real one-forms form a frame of the cotangent bundle on a set {lean}`U` exactly when their values
+form a basis of every cotangent space over {lean}`U`: smoothness of the frame is automatic. -/
 theorem isLocalFrameOn_degreeOneEquiv_iff {α : ι → SmoothForm I M ℝ 1} {U : Set M} :
     IsLocalFrameOn I (E →L[ℝ] ℝ) ∞ (fun i ↦ ⇑(SmoothForm.degreeOneEquiv (α i))) U ↔
       ∀ x ∈ U, LinearIndependent ℝ (fun i ↦ SmoothForm.degreeOneEquiv (α i) x) ∧
@@ -505,7 +530,7 @@ namespace SmoothForm
 
 variable [IsManifold I 2 M]
 
-/-- The section of the exterior derivative `df` of a smooth function is its differential: at each
+/-- The section of the exterior derivative $`df` of a smooth function is its differential: at each
 point it is the manifold derivative of the function. -/
 @[simp]
 theorem degreeOneEquiv_mextDerivₗ (f : SmoothForm I M F 0) (x : M) :

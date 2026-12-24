@@ -12,6 +12,8 @@ import TauCeti.Geometry.Manifold.ExtChartAt.Integral
 import Mathlib.Geometry.Manifold.BumpFunction
 import TauCeti.Analysis.Normed.Module.Alternating.TopDegree
 
+set_option doc.verso true
+
 /-!
 # Surjectivity of integration on top compactly supported cohomology
 
@@ -22,17 +24,18 @@ Hausdorff, sigma-compact finite-dimensional smooth manifold.
 Neither connectedness nor positive dimension is required. These localized representatives
 allow cohomology classes to be compared using coordinate neighbourhoods.
 
-The bump-times-determinant construction uses Mathlib's `SmoothBumpFunction`, the chart pullback
-of `Module.Basis.continuousDet`,
-and the signed chart formula for `integralTopForm`. The positivity argument follows
-`integralTopForm_pos`, using the dense interior of each chart target. Local constancy of the sign
-prevents cancellation within the chosen support, including in dimension zero.
+The bump-times-determinant construction uses Mathlib's {name}`SmoothBumpFunction`, the chart
+pullback of {name}`Module.Basis.continuousDet`, and the signed chart formula for
+{name (full := TauCeti.integralTopForm)}`integralTopForm`. The positivity argument follows
+{name (full := TauCeti.integralTopForm_pos)}`integralTopForm_pos`, using the dense interior of each
+chart target. Local constancy of the sign prevents cancellation within the chosen support, including
+in dimension zero.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, second edition, Chapter 17,
+* John M. Lee, _Introduction to Smooth Manifolds_, second edition, Chapter 17,
   the integration map on top compactly supported cohomology.
-* R. Bott and L. W. Tu, *Differential Forms in Algebraic Topology*, §4.
+* R. Bott and L. W. Tu, _Differential Forms in Algebraic Topology_, §4.
 -/
 
 public noncomputable section

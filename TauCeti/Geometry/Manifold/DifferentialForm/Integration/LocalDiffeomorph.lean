@@ -13,42 +13,47 @@ import TauCeti.Geometry.Manifold.DifferentialForm.Pullback.LocalDiffeomorph
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.OpenSubset
 import TauCeti.Topology.OpenPartialHomeomorph.Support
 import TauCeti.Topology.SeparatedMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrating pullbacks along local diffeomorphisms against weights
 
-Let `f : M → N` be a local diffeomorphism between oriented manifolds which preserves orientation
-at every point, let `ω` be a continuous top form on `N`, and let `g` be a continuous weight on `M`
-such that `g • f^*ω` has compact support. Then
+Let $`f : M \to N` be a local diffeomorphism between oriented manifolds which preserves orientation
+at every point, let $`\omega` be a continuous top form on $`N`, and let $`g` be a continuous weight
+on $`M` such that $`g \cdot f^*\omega` has compact support. Then
 
-$$\int_M g\, f^*\omega = \int_N \Big(\sum_{f(z) = y} g(z)\Big)\, \omega(y)$$
+$$`\int_M g\, f^*\omega = \int_N \Big(\sum_{f(z) = y} g(z)\Big)\, \omega(y)`
 
-(`IsLocalDiffeomorph.integralTopForm_fun_smul_mpullback`): integrating against `f^*ω`
-pushes the weight forward to its sum over the fibres of `f`. Only the points of each fibre where
-`g • f^*ω` does not vanish contribute, and there are finitely many of them, since a compact set
-meets each fibre of a local homeomorphism in a finite set.
+({forward}`IsLocalDiffeomorph.integralTopForm_fun_smul_mpullback`): integrating against $`f^*\omega`
+pushes the weight forward to its sum over the fibres of $`f`. Only the points of each fibre where
+$`g \cdot f^*\omega` does not vanish contribute, and there are finitely many of them, since a
+compact set meets each fibre of a local homeomorphism in a finite set.
 
 The case of the constant weight on a compact manifold is a count of preimages, as in the integral
-formula for the degree (`IsLocalDiffeomorph.integralTopForm_mpullback_eq_ncard_mul`). The weights
-allow `f` to be neither proper nor injective, nor `M` compact: the source and target maps of an
-étale groupoid are local diffeomorphisms of this kind, and a cutoff function on the objects of a
-proper étale groupoid gives such weights on its arrows. This is how the integral of an invariant
-form on a proper étale groupoid is shown not to depend on the cutoff function used to define it.
+formula for the degree
+({name (scope := "TauCeti.Geometry.Manifold.Degree.Integral")}`IsLocalDiffeomorph.integralTopForm_mpullback_eq_ncard_mul`).
+The weights allow $`f` to be neither proper nor injective, nor $`M` compact: the source and target
+maps of an étale groupoid are local diffeomorphisms of this kind, and a cutoff function on the
+objects of a proper étale groupoid gives such weights on its arrows. This is how the integral of an
+invariant form on a proper étale groupoid is shown not to depend on the cutoff function used to
+define it.
 
-The proof splits `g` by a partition of unity into weights supported in open sets on which `f`
+The proof splits $`g` by a partition of unity into weights supported in open sets on which $`f`
 restricts to a partial diffeomorphism. On each of them the fibre sum is the weight composed with
 the inverse partial diffeomorphism, and the change of variables formula along an open partial
 homeomorphism applies
-(`OpenPartialHomeomorph.integralTopForm_of_eq_mpullback_of_isOrientationPreservingAt`).
+({name}`OpenPartialHomeomorph.integralTopForm_of_eq_mpullback_of_isOrientationPreservingAt`).
 
 ## Main results
 
-* `IsLocalDiffeomorph.integralTopForm_fun_smul_mpullback`: the integral of `g • f^*ω` is
-  the integral of the fibre sum of `g` times `ω`.
+* {forward}`IsLocalDiffeomorph.integralTopForm_fun_smul_mpullback`: the integral of
+  $`g \cdot f^*\omega` is the integral of the fibre sum of $`g` times $`\omega`.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
   Springer, 2013, Chapter 16 (integration of top forms by partitions of unity, and its invariance
   under orientation-preserving diffeomorphisms).
 -/
@@ -70,10 +75,10 @@ variable {E E' H H' M N : Type*}
   [TopologicalSpace H'] {J : ModelWithCorners ℝ E' H'} [TopologicalSpace N] [ChartedSpace H' N]
   [IsManifold J 1 N] {k : ℕ} {n : WithTop ℕ∞}
 
-/-- **One sheet: change of variables.** Let `e` be an open partial homeomorphism agreeing with an
-orientation-preserving local diffeomorphism `f`, and let `g` be a continuous weight with compact
-support in its source. Then `g • f^*ω` and the fibre sum of `g` times `ω` are integrable for a
-continuous top form `ω`, with the same integral. -/
+/-- *One sheet: change of variables.* Let {lean}`e` be an open partial homeomorphism agreeing with
+an orientation-preserving local diffeomorphism {lean}`f`, and let {lean}`g` be a continuous weight
+with compact support in its source. Then $`g \cdot f^*\omega` and the fibre sum of {lean}`g` times
+{lean}`ω` are integrable for a continuous top form {lean}`ω`, with the same integral. -/
 private theorem integralTopForm_fun_smul_mpullback_of_tsupport_subset [T2Space N]
     {o : Manifold.Orientation I M (Fin k)} {o' : Manifold.Orientation J N (Fin k)} {f : M → N}
     (hf : IsLocalDiffeomorph I J n f) (hn : n ≠ 0)
@@ -119,10 +124,11 @@ private theorem integralTopForm_fun_smul_mpullback_of_tsupport_subset [T2Space N
       (hGω_t.trans hGt) hψ hψφ⟩
 
 omit [FiniteDimensional ℝ E] [IsManifold I 1 M] [FiniteDimensional ℝ E'] [IsManifold J 1 N] in
-/-- **Splitting fibre sums.** Let `ρ` be a finite family of functions summing to one on the
-support `L` of `g • f^*ω`, a compact set. Then the fibre sum of `g` times `ω` is the sum of the
-fibre sums of the `ρ i * g` times `ω`: over a point where `ω` does not vanish, the points of the
-fibre where `g` does not vanish lie in `L`, and there are finitely many of them. -/
+/-- *Splitting fibre sums.* Let {lean}`ρ` be a finite family of functions summing to one on the
+support $`L` of $`g \cdot f^*\omega`, a compact set. Then the fibre sum of {lean}`g` times {lean}`ω`
+is the sum of the fibre sums of the $`\rho(i) \cdot g` times {lean}`ω`: over a point where {lean}`ω`
+does not vanish, the points of the fibre where {lean}`g` does not vanish lie in $`L`, and there are
+finitely many of them. -/
 private theorem finsum_mem_preimage_singleton_smul_eq_sum [T2Space N] {f : M → N}
     (hf : IsLocalDiffeomorph I J n f) (hn : n ≠ 0) {g : M → ℝ} {ω : RoughForm J N ℝ k}
     (hc : IsCompact (_root_.tsupport (α := E [⋀^Fin k]→L[ℝ] ℝ)
@@ -155,11 +161,12 @@ private theorem finsum_mem_preimage_singleton_smul_eq_sum [T2Space N] {f : M →
   refine congrArg (· • ω y) (Finset.sum_congr rfl fun z hz ↦ ?_)
   rw [← Finset.sum_mul, hρ z ((Set.Finite.mem_toFinset hS).1 hz).2, one_mul]
 
-/-- **Fibre sums under integration along a local diffeomorphism.** Let `f : M → N` be a `C^n`
-local diffeomorphism, `n ≠ 0`, between Hausdorff manifolds, preserving orientation at every point
-from `o` to `o'`. Let `ω` be a continuous top form on `N` and `g` a continuous function on `M`
-such that `g • f^*ω` has compact support. Then
-`∫_M g • f^*ω = ∫_N (y ↦ ∑ᶠ z ∈ f⁻¹{y}, g z) • ω`. -/
+/-- *Fibre sums under integration along a local diffeomorphism.* Let $`f : M \to N` be a $`C^n`
+local diffeomorphism, $`n \ne 0`, between Hausdorff manifolds, preserving orientation at every point
+from {lean}`o` to {lean}`o'`. Let {lean}`ω` be a continuous top form on {lean}`N` and {lean}`g` a
+continuous function on {lean}`M` such that $`g \cdot f^*\omega` has compact support. Then
+$`\int_M g \cdot f^*\omega = \int_N \left(y \mapsto \sum_{z \in f^{-1}\{y\}} g(z)\right) \cdot \omega`.
+-/
 theorem _root_.IsLocalDiffeomorph.integralTopForm_fun_smul_mpullback [T2Space M] [T2Space N]
     {o : Manifold.Orientation I M (Fin k)} {o' : Manifold.Orientation J N (Fin k)} {f : M → N}
     (hf : IsLocalDiffeomorph I J n f) (hn : n ≠ 0)

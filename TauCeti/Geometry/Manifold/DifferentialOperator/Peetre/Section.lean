@@ -9,58 +9,63 @@ public import TauCeti.Geometry.Manifold.DifferentialOperator.Section
 import TauCeti.Geometry.Manifold.DifferentialOperator.Peetre.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.Section.LocalFrameCoeff
 import TauCeti.RingTheory.Ideal.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Peetre's theorem for operators between sections of vector bundles
 
-Let `V` be a smooth real vector bundle of finite rank over a finite-dimensional Hausdorff
-boundaryless manifold `M`, let `W` be a topological real vector bundle over `M`, and let `P` be a
-linear map from the smooth sections `Γ(V)` to the sections of `W`. Suppose that on an open set `U`
-the operator `P` is *local*, that is `(P s) x = 0` whenever `s` vanishes on a neighbourhood of
-`x ∈ U`, and that every `P s` is continuous on `U`. No continuity of `P` itself is assumed.
-Peetre's theorem says that `P` then has locally finite order: for every compact `K ⊆ U` there is
-`r` such that `(P s) x = 0` whenever `x ∈ K` and `s` lies in `I_x ^ (r + 1) Γ(V)`, the submodule of
-finite sums `∑ fᵢ sᵢ` with every `fᵢ` in the `(r + 1)`-st power of the ideal `I_x` of smooth
-functions vanishing at `x`
-(`LinearMap.exists_apply_eq_zero_of_mem_smoothVanishingIdeal_pow_smul_top`). The quotient
-`Γ(V) / I_x ^ (r + 1) Γ(V)` is the algebraic space of `r`-jets of sections at `x` (for functions,
-`TauCeti.quotient_mk_smoothVanishingIdeal_pow_succ_eq_iff` identifies it with chart derivatives of
-order at most `r`), so `(P s) x` depends only on the `r`-jet of `s` at `x`.
+Let $`V` be a smooth real vector bundle of finite rank over a finite-dimensional Hausdorff
+boundaryless manifold $`M`, let $`W` be a topological real vector bundle over $`M`, and let $`P` be
+a linear map from the smooth sections $`\Gamma(V)` to the sections of $`W`. Suppose that on an open
+set $`U` the operator $`P` is _local_, that is $`(P s)(x) = 0` whenever $`s` vanishes on a
+neighbourhood of $`x \in U`, and that every $`P s` is continuous on $`U`. No continuity of $`P`
+itself is assumed. Peetre's theorem says that $`P` then has locally finite order: for every compact
+$`K \subseteq U` there is $`r` such that $`(P s)(x) = 0` whenever $`x \in K` and $`s` lies in
+$`I_x^{r + 1} \Gamma(V)`, the submodule of finite sums $`\sum f_i s_i` with every $`f_i` in the
+$`(r + 1)`-st power of the ideal $`I_x` of smooth functions vanishing at $`x`
+({forward}`LinearMap.exists_apply_eq_zero_of_mem_smoothVanishingIdeal_pow_smul_top`). The quotient
+$`\Gamma(V) / I_x^{r + 1} \Gamma(V)` is the algebraic space of $`r`-jets of sections at $`x` (for
+functions, {name}`TauCeti.quotient_mk_smoothVanishingIdeal_pow_succ_eq_iff` identifies it with chart
+derivatives of order at most $`r`), so $`(P s)(x)` depends only on the $`r`-jet of $`s` at $`x`.
 
 The proof reduces to the scalar theorem
-`LinearMap.exists_apply_eq_zero_of_mem_smoothVanishingIdeal_pow`. Near a point `x₀ ∈ U`, take a
-local frame `eᵢ` of `V`, global smooth sections `tᵢ` equal to `eᵢ` near `x₀`, and the coefficient
-functionals of the frame cut off by a bump function at `x₀`. The latter are `C^∞(M)`-linear maps
-`cᵢ : Γ(V) → C^∞(M)` with `s = ∑ cᵢ(s) tᵢ` near `x₀`. By locality `(P s) y = ∑ (Pᵢ (cᵢ s)) y`
-for `y` there, where the scalar operators `Pᵢ f = P (f tᵢ)` are again local. Linearity of `cᵢ`
-over `C^∞(M)` sends `I_y ^ (r + 1) Γ(V)` into `I_y ^ (r + 1)`, so the scalar theorem for the
-`Pᵢ`, read in a trivialization of `W`, gives a common order near `x₀`. A finite cover of `K` gives
-the uniform order.
+{name}`LinearMap.exists_apply_eq_zero_of_mem_smoothVanishingIdeal_pow`. Near a point $`x_0 \in U`,
+take a local frame $`e_i` of $`V`, global smooth sections $`t_i` equal to $`e_i` near $`x_0`, and
+the coefficient functionals of the frame cut off by a bump function at $`x_0`. The latter are
+$`C^{\infty}(M)`-linear maps $`c_i : \Gamma(V) \to C^{\infty}(M)` with $`s = \sum c_i(s) t_i` near
+$`x_0`. By locality $`(P s)(y) = \sum (P_i(c_i(s)))(y)` for $`y` there, where the scalar operators
+$`P_i(f) = P(f t_i)` are again local. Linearity of $`c_i` over $`C^{\infty}(M)` sends
+$`I_y^{r + 1} \Gamma(V)` into $`I_y^{r + 1}`, so the scalar theorem for the $`P_i`, read in a
+trivialization of $`W`, gives a common order near $`x_0`. A finite cover of $`K` gives the uniform
+order.
 
-Conversely, a differential operator of order `r` in Grothendieck's sense is local
-(`TauCeti.differentialOperators_section_apply_eq_zero_of_eventuallyEq`), and for a finite-rank
-smooth bundle `W` a linear map `Γ(V) → Γ(W)` has order `r` exactly when `(P s) x = 0` for every `x`
-and every `s ∈ I_x ^ (r + 1) Γ(V)`
-(`TauCeti.mem_differentialOperators_section_iff_forall_apply_eq_zero`); both facts are proved in
-`TauCeti.Geometry.Manifold.DifferentialOperator.Section`. On a compact manifold the order given by
-Peetre's theorem is bounded, so for compact `M`, a linear map `Γ(V) → Γ(W)` is local if and only
-if it is a differential operator of finite order
-(`LinearMap.exists_mem_differentialOperators_section_iff_apply_eq_zero_of_eventuallyEq`).
+Conversely, a differential operator of order $`r` in Grothendieck's sense is local
+({name}`TauCeti.differentialOperators_section_apply_eq_zero_of_eventuallyEq`), and for a finite-rank
+smooth bundle $`W` a linear map $`\Gamma(V) \to \Gamma(W)` has order $`r` exactly when
+$`(P s)(x) = 0` for every $`x` and every $`s \in I_x^{r + 1} \Gamma(V)`
+({name}`TauCeti.mem_differentialOperators_section_iff_forall_apply_eq_zero`); both facts are proved
+in {module}`TauCeti.Geometry.Manifold.DifferentialOperator.Section`. On a compact manifold the order
+given by Peetre's theorem is bounded, so for compact $`M`, a linear map $`\Gamma(V) \to \Gamma(W)`
+is local if and only if it is a differential operator of finite order
+({forward}`LinearMap.exists_mem_differentialOperators_section_iff_apply_eq_zero_of_eventuallyEq`).
 
 ## Main results
 
-* `LinearMap.exists_apply_eq_zero_of_mem_smoothVanishingIdeal_pow_smul_top`: **Peetre's theorem**
-  for local operators between sections of vector bundles.
-* `LinearMap.exists_mem_differentialOperators_section_iff_apply_eq_zero_of_eventuallyEq`: on a
-  compact manifold the local operators `Γ(V) → Γ(W)` are exactly the differential operators.
+* {forward}`LinearMap.exists_apply_eq_zero_of_mem_smoothVanishingIdeal_pow_smul_top`: *Peetre's
+  theorem* for local operators between sections of vector bundles.
+* {forward}`LinearMap.exists_mem_differentialOperators_section_iff_apply_eq_zero_of_eventuallyEq`:
+  on a compact manifold the local operators $`\Gamma(V) \to \Gamma(W)` are exactly the differential
+  operators.
 
 ## References
 
 * J. Peetre, *Réctification à l'article « Une caractérisation abstraite des opérateurs
   différentiels »*, Math. Scand. 8 (1960), 116–120.
-* I. Kolář, P. W. Michor, J. Slovák, *Natural Operations in Differential Geometry*, Springer,
+* I. Kolář, P. W. Michor, J. Slovák, _Natural Operations in Differential Geometry_, Springer,
   1993, Theorem 19.1.
-* A. Grothendieck, *Éléments de géométrie algébrique IV*, Quatrième partie, §16.8.
+* A. Grothendieck, _Éléments de géométrie algébrique IV_, Quatrième partie, §16.8.
 -/
 
 public section
@@ -87,7 +92,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 variable [BoundarylessManifold I M]
 
 omit [FiniteDimensional ℝ F] [ContMDiffVectorBundle ∞ F V I] in
-/-- Apply Peetre's theorem to scalar multiples of a section, reading the output in `e'`. -/
+/-- Apply Peetre's theorem to scalar multiples of a section, reading the output in {lean}`e'`. -/
 private theorem exists_order_smul_section
     (P : Cₛ^∞⟮I; F, V⟯ →ₗ[ℝ] Π x, W x) {U : Set M} (hU : IsOpen U)
     (hloc : ∀ s : Cₛ^∞⟮I; F, V⟯, ∀ x ∈ U, (∀ᶠ y in 𝓝 x, s y = 0) → P s x = 0)
@@ -125,8 +130,9 @@ private theorem exists_order_smul_section
   rw [hQ] at h
   rw [← e'.symmL_continuousLinearMapAt (R := ℝ) (hKU hy).2 (P _ y), h, map_zero]
 
-/-- **Peetre's theorem** for sections, local form: near each point `x₀` of `U` there is a common
-order `r` such that `(P s) y = 0` for every `y` near `x₀` and every `s ∈ I_y ^ (r + 1) Γ(V)`. -/
+/-- *Peetre's theorem* for sections, local form: near each point {lean}`x₀` of {lean}`U` there is a
+common order $`r` such that $`(P s)(y) = 0` for every $`y` near {lean}`x₀` and every
+$`s \in I_y^{r + 1} \Gamma(V)`. -/
 private theorem exists_mem_nhds_forall_apply_eq_zero_section
     (P : Cₛ^∞⟮I; F, V⟯ →ₗ[ℝ] Π x, W x) {U : Set M} (hU : IsOpen U)
     (hloc : ∀ s : Cₛ^∞⟮I; F, V⟯, ∀ x ∈ U, (∀ᶠ y in 𝓝 x, s y = 0) → P s x = 0)
@@ -173,14 +179,14 @@ private theorem exists_mem_nhds_forall_apply_eq_zero_section
       ((c i).apply_mem_of_mem_smul_top hs)
   exact hr i y hy _ hci
 
-/-- **Peetre's theorem** for operators between sections of vector bundles. Let `V` be a smooth
-real vector bundle of finite rank over a finite-dimensional Hausdorff boundaryless manifold, `W` a
-topological real vector bundle, and `P` a linear map from the smooth sections of `V` to the
-sections of `W`. Suppose that `P` is local on the open set `U` (`(P s) x = 0` whenever `s`
-vanishes near `x ∈ U`) and that every `P s` is continuous on `U`. Then `P` has locally finite
-order: for every compact `K ⊆ U` there is `r` such that `(P s) x = 0` whenever `x ∈ K` and `s` is
-a finite sum of sections times products of `r + 1` smooth functions vanishing at `x`. No
-continuity of `P` is assumed. -/
+/-- *Peetre's theorem* for operators between sections of vector bundles. Let {lean}`V` be a smooth
+real vector bundle of finite rank over a finite-dimensional Hausdorff boundaryless manifold,
+{lean}`W` a topological real vector bundle, and {lean}`P` a linear map from the smooth sections of
+{lean}`V` to the sections of {lean}`W`. Suppose that {lean}`P` is local on the open set {lean}`U`
+($`(P s)(x) = 0` whenever $`s` vanishes near $`x \in U`) and that every $`P s` is continuous on
+{lean}`U`. Then {lean}`P` has locally finite order: for every compact $`K \subseteq U` there is $`r`
+such that $`(P s)(x) = 0` whenever $`x \in K` and $`s` is a finite sum of sections times products of
+$`r + 1` smooth functions vanishing at $`x`. No continuity of {lean}`P` is assumed. -/
 theorem exists_apply_eq_zero_of_mem_smoothVanishingIdeal_pow_smul_top
     (P : Cₛ^∞⟮I; F, V⟯ →ₗ[ℝ] Π x, W x) {U : Set M} (hU : IsOpen U)
     (hloc : ∀ s : Cₛ^∞⟮I; F, V⟯, ∀ x ∈ U, (∀ᶠ y in 𝓝 x, s y = 0) → P s x = 0)
@@ -197,12 +203,13 @@ theorem exists_apply_eq_zero_of_mem_smoothVanishingIdeal_pow_smul_top
     (Submodule.smul_mono_left (Ideal.pow_le_pow_right
       (Nat.succ_le_succ (Finset.le_sup hct))) hs)
 
-/-- **Local operators between sections over a compact manifold are differential operators.** Let
-`V` and `W` be smooth real vector bundles of finite rank over a compact finite-dimensional
-Hausdorff boundaryless manifold `M`. A linear map `P : Γ(V) → Γ(W)` is local, that is
-`(P s) x = 0` whenever `s` vanishes near `x`, if and only if it is a differential operator of some
-finite order in Grothendieck's sense: for some `r`, all its `(r + 1)`-fold commutators with
-multiplication by smooth functions vanish. No continuity of `P` is assumed. -/
+/-- *Local operators between sections over a compact manifold are differential operators.* Let
+{lean}`V` and {lean}`W` be smooth real vector bundles of finite rank over a compact
+finite-dimensional Hausdorff boundaryless manifold {lean}`M`. A linear map
+$`P : \Gamma(V) \to \Gamma(W)` is local, that is $`(P s)(x) = 0` whenever $`s` vanishes near $`x`,
+if and only if it is a differential operator of some finite order in Grothendieck's sense: for some
+$`r`, all its $`(r + 1)`-fold commutators with multiplication by smooth functions vanish. No
+continuity of {lean}`P` is assumed. -/
 theorem exists_mem_differentialOperators_section_iff_apply_eq_zero_of_eventuallyEq
     [CompactSpace M] [FiniteDimensional ℝ F'] [ContMDiffVectorBundle ∞ F' W I]
     (P : Cₛ^∞⟮I; F, V⟯ →ₗ[ℝ] Cₛ^∞⟮I; F', W⟯) :

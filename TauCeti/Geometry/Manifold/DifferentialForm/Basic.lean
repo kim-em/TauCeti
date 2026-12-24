@@ -8,21 +8,23 @@ module
 public import Mathlib.Topology.Algebra.Module.Alternating.Basic
 public import Mathlib.Geometry.Manifold.MFDeriv.Defs
 
+set_option doc.verso true
+
 /-!
 # Rough differential forms
 
-A rough bundle-valued differential form assigns a continuous alternating map to each
-tangent fiber, with values in an arbitrary family of real modules equipped with arbitrary
-topologies. No regularity in the base point, global trivialization, connection, or fiber norm
-is required.
-Fixed-coefficient forms are the specialization to the trivial value bundle, and a function
-`f : M → F` is the fixed-coefficient `0`-form `RoughForm.ofFunction I f`. A real one-form `α`
-has at each point `x` the covector `RoughForm.evalL α x`, and the kernel distribution
-`RoughForm.ker α`, `x ↦ ker α_x`.
+A rough bundle-valued differential form assigns a continuous alternating map to each tangent fiber,
+with values in an arbitrary family of real modules equipped with arbitrary topologies. No regularity
+in the base point, global trivialization, connection, or fiber norm is required. Fixed-coefficient
+forms are the specialization to the trivial value bundle, and a function $`f : M \to F` is the
+fixed-coefficient $`0`-form {forward}`RoughForm.ofFunction` applied to $`I` and $`f`. A real
+one-form $`\alpha` has at each point $`x` the covector
+{forward_lean (ns := TauCeti)}`RoughForm.evalL α x`, and the kernel distribution
+{forward_lean (ns := TauCeti)}`RoughForm.ker α`, $`x \mapsto \ker \alpha_x`.
 
 This is the unbundled section description of differential forms from Lee,
-*Introduction to Smooth Manifolds*, second edition, Chapter 14, using Mathlib's
-`ContinuousAlternatingMap` carrier.
+_Introduction to Smooth Manifolds_, second edition, Chapter 14, using Mathlib's
+{name}`ContinuousAlternatingMap` carrier.
 -/
 
 public section
@@ -31,8 +33,8 @@ namespace TauCeti
 
 variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
 
-/-- A rough degree-`k` form with values in the family `V` of real modules equipped with arbitrary
-topologies. -/
+/-- A rough degree-{lean}`k` form with values in the family {lean}`V` of real modules equipped with
+arbitrary topologies. -/
 abbrev RoughBundleForm (I : ModelWithCorners ℝ E H) (M : Type*) [TopologicalSpace M]
     [ChartedSpace H M] (V : M → Type*) [∀ x, AddCommGroup (V x)] [∀ x, Module ℝ (V x)]
     [∀ x, TopologicalSpace (V x)] (k : ℕ) : Type _ :=
@@ -44,22 +46,22 @@ abbrev RoughForm (I : ModelWithCorners ℝ E H) (M : Type*) [TopologicalSpace M]
     (k : ℕ) : Type _ :=
   RoughBundleForm I M (Bundle.Trivial M F) k
 
-/-- The `0`-form of a function: at each point, the alternating map of degree zero with value
-`f x`. -/
+/-- The $`0`-form of a function: at each point, the alternating map of degree zero with value
+{lean}`f x`. -/
 noncomputable def RoughForm.ofFunction (I : ModelWithCorners ℝ E H) {M : Type*} [TopologicalSpace M]
     [ChartedSpace H M] {F : Type*} [AddCommGroup F] [Module ℝ F] [TopologicalSpace F]
     (f : M → F) : RoughForm I M F 0 :=
   fun x ↦ ContinuousAlternatingMap.constOfIsEmpty ℝ (TangentSpace I x) (Fin 0) (f x)
 
-/-- Evaluation of the `0`-form of a function on the empty tuple of tangent vectors. -/
+/-- Evaluation of the $`0`-form of a function on the empty tuple of tangent vectors. -/
 @[simp]
 theorem RoughForm.ofFunction_apply {I : ModelWithCorners ℝ E H} {M : Type*} [TopologicalSpace M]
     [ChartedSpace H M] {F : Type*} [AddCommGroup F] [Module ℝ F] [TopologicalSpace F]
     (f : M → F) (x : M) (v : Fin 0 → TangentSpace I x) :
     RoughForm.ofFunction I f x v = f x := (rfl)
 
-/-- The `0`-form of a function at a point is the constant alternating map of degree zero with
-value `f x`. -/
+/-- The $`0`-form of a function at a point is the constant alternating map of degree zero with
+value {lean}`f x`. -/
 theorem RoughForm.ofFunction_apply_eq_constOfIsEmpty {I : ModelWithCorners ℝ E H} {M : Type*}
     [TopologicalSpace M] [ChartedSpace H M] {F : Type*} [AddCommGroup F] [Module ℝ F]
     [TopologicalSpace F] (f : M → F) (x : M) :
@@ -67,7 +69,7 @@ theorem RoughForm.ofFunction_apply_eq_constOfIsEmpty {I : ModelWithCorners ℝ E
       ContinuousAlternatingMap.constOfIsEmpty ℝ (TangentSpace I x) (Fin 0) (f x) :=
   (rfl)
 
-/-- The `0`-form of a scalar multiple of a function is the scalar multiple of its `0`-form. -/
+/-- The $`0`-form of a scalar multiple of a function is the scalar multiple of its $`0`-form. -/
 @[simp]
 theorem RoughForm.ofFunction_smul {I : ModelWithCorners ℝ E H} {M : Type*} [TopologicalSpace M]
     [ChartedSpace H M] {F : Type*} [AddCommGroup F] [Module ℝ F] [TopologicalSpace F]
@@ -76,13 +78,13 @@ theorem RoughForm.ofFunction_smul {I : ModelWithCorners ℝ E H} {M : Type*} [To
     RoughForm.ofFunction I (c • f) = c • RoughForm.ofFunction I f :=
   (rfl)
 
-/-- The zero function gives the zero `0`-form. -/
+/-- The zero function gives the zero $`0`-form. -/
 @[simp]
 theorem RoughForm.ofFunction_zero {I : ModelWithCorners ℝ E H} {M : Type*} [TopologicalSpace M]
     [ChartedSpace H M] {F : Type*} [AddCommGroup F] [Module ℝ F] [TopologicalSpace F] :
     RoughForm.ofFunction I (0 : M → F) = 0 := (rfl)
 
-/-- The `0`-form of the negation of a function is the negation of its `0`-form. -/
+/-- The $`0`-form of the negation of a function is the negation of its $`0`-form. -/
 @[simp]
 theorem RoughForm.ofFunction_neg {I : ModelWithCorners ℝ E H} {M : Type*} [TopologicalSpace M]
     [ChartedSpace H M] {F : Type*} [AddCommGroup F] [Module ℝ F] [TopologicalSpace F]
@@ -90,7 +92,7 @@ theorem RoughForm.ofFunction_neg {I : ModelWithCorners ℝ E H} {M : Type*} [Top
     RoughForm.ofFunction I (-f) = -RoughForm.ofFunction I f :=
   (rfl)
 
-/-- Every `0`-form is the `0`-form of its values on the empty tuple of tangent vectors. -/
+/-- Every $`0`-form is the $`0`-form of its values on the empty tuple of tangent vectors. -/
 theorem RoughForm.eq_ofFunction {I : ModelWithCorners ℝ E H} {M : Type*} [TopologicalSpace M]
     [ChartedSpace H M] {F : Type*} [AddCommGroup F] [Module ℝ F] [TopologicalSpace F]
     (φ : RoughForm I M F 0) : φ = RoughForm.ofFunction I fun x ↦ φ x 0 := by
@@ -123,8 +125,8 @@ variable {I : ModelWithCorners ℝ E H} {M : Type*} [TopologicalSpace M] [Charte
 
 namespace RoughForm
 
-/-- The covector `v ↦ α_x (v)` of a one-form `α` at a point `x`, as a continuous linear
-functional. -/
+/-- The covector $`v \mapsto \alpha_x (v)` of a one-form {lean}`α` at a point {lean}`x`, as a
+continuous linear functional. -/
 noncomputable def evalL (α : RoughForm I M ℝ 1) (x : M) : TangentSpace I x →L[ℝ] ℝ :=
   (ContinuousAlternatingMap.ofSubsingleton ℝ (TangentSpace I x) ℝ (0 : Fin 1)).symm (α x)
 
@@ -133,18 +135,20 @@ theorem evalL_apply (α : RoughForm I M ℝ 1) (x : M) (v : TangentSpace I x) :
     α.evalL x v = α x ![v] := by
   rw [evalL, ContinuousAlternatingMap.ofSubsingleton_symm_apply_apply, Matrix.vec_single_eq_const]
 
-/-- The one-form `α` at `x` is recovered from its covector `RoughForm.evalL α x`. -/
+/-- The one-form {lean}`α` at {lean}`x` is recovered from its covector {lean}`RoughForm.evalL α x`.
+-/
 @[simp]
 theorem ofSubsingleton_evalL (α : RoughForm I M ℝ 1) (x : M) :
     ContinuousAlternatingMap.ofSubsingleton ℝ (TangentSpace I x) ℝ (0 : Fin 1) (α.evalL x) =
       α x :=
   Equiv.apply_symm_apply _ _
 
-/-- The linear functional `v ↦ α_x (v)` of a one-form `α` at a point `x`. -/
+/-- The linear functional $`v \mapsto \alpha_x (v)` of a one-form {lean}`α` at a point {lean}`x`. -/
 noncomputable def eval (α : RoughForm I M ℝ 1) (x : M) : TangentSpace I x →ₗ[ℝ] ℝ :=
   α.evalL x
 
-/-- The linear functional of a one-form at `x` is its covector at `x`, read as a linear map. -/
+/-- The linear functional of a one-form at {lean}`x` is its covector at {lean}`x`, read as a linear
+map. -/
 theorem coe_evalL (α : RoughForm I M ℝ 1) (x : M) :
     (α.evalL x : TangentSpace I x →ₗ[ℝ] ℝ) = α.eval x :=
   (rfl)
@@ -154,16 +158,16 @@ theorem eval_apply (α : RoughForm I M ℝ 1) (x : M) (v : TangentSpace I x) :
     α.eval x v = α x ![v] := by
   rw [← coe_evalL, ContinuousLinearMap.coe_coe, evalL_apply]
 
-/-- The kernel distribution of a one-form `α`: at each point `x`, the subspace of tangent vectors
-`v` with `α_x (v) = 0`. -/
+/-- The kernel distribution of a one-form {lean}`α`: at each point {lean}`x`, the subspace of
+tangent vectors $`v` with $`\alpha_x (v) = 0`. -/
 noncomputable def ker (α : RoughForm I M ℝ 1) (x : M) : Submodule ℝ (TangentSpace I x) :=
   LinearMap.ker (α.eval x)
 
-/-- The kernel of a one-form at `x` is the kernel of its linear functional at `x`. -/
+/-- The kernel of a one-form at {lean}`x` is the kernel of its linear functional at {lean}`x`. -/
 theorem ker_eq_ker_eval (α : RoughForm I M ℝ 1) (x : M) : α.ker x = LinearMap.ker (α.eval x) :=
   (rfl)
 
-/-- The kernel of the covector of a one-form at `x` is the kernel of the form at `x`. -/
+/-- The kernel of the covector of a one-form at {lean}`x` is the kernel of the form at {lean}`x`. -/
 theorem ker_evalL (α : RoughForm I M ℝ 1) (x : M) :
     LinearMap.ker (α.evalL x).toLinearMap = α.ker x :=
   (rfl)
@@ -173,8 +177,8 @@ theorem mem_ker {α : RoughForm I M ℝ 1} {x : M} {v : TangentSpace I x} :
     v ∈ α.ker x ↔ α x ![v] = 0 := by
   rw [ker, LinearMap.mem_ker, eval_apply]
 
-/-- The kernel of a one-form at `x` is the whole tangent space exactly when the form vanishes
-at `x`. -/
+/-- The kernel of a one-form at {lean}`x` is the whole tangent space exactly when the form vanishes
+at {lean}`x`. -/
 @[simp]
 theorem ker_eq_top_iff {α : RoughForm I M ℝ 1} {x : M} : α.ker x = ⊤ ↔ α x = 0 := by
   refine ⟨fun h ↦ ContinuousAlternatingMap.ext fun v ↦ ?_, fun h ↦ eq_top_iff.2 fun v _ ↦ ?_⟩
@@ -182,14 +186,15 @@ theorem ker_eq_top_iff {α : RoughForm I M ℝ 1} {x : M} : α.ker x = ⊤ ↔ �
     simpa [hv] using mem_ker.1 (h ▸ Submodule.mem_top : v 0 ∈ α.ker x)
   · simp [h]
 
-/-- A one-form which does not vanish at `x` takes a nonzero value on some tangent vector at `x`. -/
+/-- A one-form which does not vanish at {lean}`x` takes a nonzero value on some tangent vector at
+{lean}`x`. -/
 theorem exists_apply_ne_zero {α : RoughForm I M ℝ 1} {x : M} (hα : α x ≠ 0) :
     ∃ v : TangentSpace I x, α x ![v] ≠ 0 := by
   by_contra! h
   exact hα (ker_eq_top_iff.1 (eq_top_iff.2 fun v _ ↦ mem_ker.2 (h v)))
 
-/-- Rescaling a one-form by a function that does not vanish at `x` does not change its kernel
-at `x`. -/
+/-- Rescaling a one-form by a function that does not vanish at {lean}`x` does not change its kernel
+at {lean}`x`. -/
 theorem ker_fun_smul {α : RoughForm I M ℝ 1} {f : M → ℝ} {x : M} (hfx : f x ≠ 0) :
     ker (fun y ↦ f y • α y) x = α.ker x := by
   ext v

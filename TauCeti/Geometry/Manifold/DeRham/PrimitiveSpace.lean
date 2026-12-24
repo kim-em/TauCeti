@@ -10,6 +10,9 @@ public import TauCeti.Topology.Homotopy.Monodromy.Basic
 public import Mathlib.Topology.Covering.Deck
 public import TauCeti.Topology.Covering.Clopen
 import TauCeti.Topology.IsLocalHomeomorph.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Components of the covering space of local primitives
@@ -26,14 +29,14 @@ group is isomorphic to the group of periods, with the value function changing by
 
 Since translations preserve or move whole components, the period group is the same at the
 projections of all points of one component
-(`TauCeti.PrimitiveSpace.range_periodHom_eq_of_mem_connectedComponent`). Each component covers a
-connected manifold, so there the periods do not depend on the base point
-(`TauCeti.range_periodHom_eq`).
+({forward}`TauCeti.PrimitiveSpace.range_periodHom_eq_of_mem_connectedComponent`). Each component
+covers a connected manifold, so there the periods do not depend on the base point
+({forward}`TauCeti.range_periodHom_eq`).
 
 ## References
 
-* M. Farber, *Topology of Closed One-Forms*, Section 1.1.
-* A. Hatcher, *Algebraic Topology*, Section 1.3.
+* M. Farber, _Topology of Closed One-Forms_, Section 1.1.
+* A. Hatcher, _Algebraic Topology_, Section 1.3.
 -/
 
 public section
@@ -67,7 +70,7 @@ theorem monodromy_eq_iff (hφ : IsSmoothForm I 1 φ) (hclosed : mextDeriv φ = 0
     · exact ((isCoveringMap_proj le_rfl hφ hclosed).monodromy γ e).property.trans e'.property.symm
     · rw [value_monodromy hφ hclosed, h, add_sub_cancel]
 
-/-- The space of local primitives of a closed `C¹` `1`-form is locally path-connected, as it
+/-- The space of local primitives of a closed $`C^1` $`1`-form is locally path-connected, as it
 covers the manifold. -/
 theorem locallyPathConnectedSpace (hφ : IsSmoothForm I 1 φ) (hclosed : mextDeriv φ = 0) :
     LocallyPathConnectedSpace (PrimitiveSpace φ) :=
@@ -160,7 +163,7 @@ theorem connectedComponent_translate_eq_iff (hφ : IsSmoothForm I 1 φ)
     mem_connectedComponent_iff_sub_mem_range_periodHom hφ hclosed
       (⟨e, rfl⟩ : proj φ ⁻¹' {proj φ e}) ⟨translate φ c e, proj_translate c e⟩
 
-/-- Translation by a period at the projection of `e` maps the connected component of `e`
+/-- Translation by a period at the projection of {lean}`e` maps the connected component of {lean}`e`
 into itself. -/
 theorem translate_mem_connectedComponent (hφ : IsSmoothForm I 1 φ)
     (hclosed : mextDeriv φ = 0) (e : PrimitiveSpace φ)
@@ -170,8 +173,8 @@ theorem translate_mem_connectedComponent (hφ : IsSmoothForm I 1 φ)
   rw [← (connectedComponent_translate_eq_iff hφ hclosed e c).2 hc]
   exact (continuous_translate c).mapsTo_connectedComponent e hy
 
-/-- **Periods are constant along a component.** The period group at the projection of any point
-of the connected component of `e` is the period group at the projection of `e`. -/
+/-- *Periods are constant along a component.* The period group at the projection of any point
+of the connected component of {lean}`e` is the period group at the projection of {lean}`e`. -/
 theorem range_periodHom_eq_of_mem_connectedComponent (hφ : IsSmoothForm I 1 φ)
     (hclosed : mextDeriv φ = 0) {e e' : PrimitiveSpace φ} (he' : e' ∈ connectedComponent e) :
     (periodHom φ (proj φ e')).range = (periodHom φ (proj φ e)).range := by
@@ -318,8 +321,8 @@ variable {E H M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topologic
   [FiniteDimensional ℝ E] [T2Space M] [IsManifold I ∞ M]
   {φ : RoughForm I M F 1}
 
-/-- **Periods do not depend on the base point.** On a connected manifold, the periods of a closed
-`C¹` `1`-form at any two points form the same subgroup. -/
+/-- *Periods do not depend on the base point.* On a connected manifold, the periods of a closed
+$`C^1` $`1`-form at any two points form the same subgroup. -/
 theorem range_periodHom_eq [ConnectedSpace M] (hφ : IsSmoothForm I 1 φ)
     (hclosed : mextDeriv φ = 0) (x y : M) : (periodHom φ x).range = (periodHom φ y).range := by
   -- a point over `x` in the component of a point over `y`

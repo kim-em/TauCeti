@@ -11,81 +11,106 @@ public import TauCeti.Algebra.Homology.HomotopyCategory.MappingCocone.Relative
 public import TauCeti.Algebra.Homology.ModuleCat.Extend
 public import TauCeti.Algebra.Homology.ModuleCat.Shift.Sequence
 public import TauCeti.Geometry.Manifold.DifferentialForm.Dolbeault.Cohomology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The relative Dolbeault complex of an open pair
 
-Let `M` be a complex manifold, `U` an open subset and `p` a holomorphic degree. The relative
-Dolbeault complex of the pair `(M, U)` is the mapping cocone `Cone(A^(p,•)(M) ⟶ A^(p,•)(U))[-1]`
-of the restriction of smooth forms of type `(p,•)` from `M` to `U`
-(`TauCeti.relativeDolbeaultComplex`). The Dolbeault complexes are indexed by `ℕ`; they are
-extended by zero in negative degrees along `ComplexShape.embeddingUpNat`, so that Mathlib's
-`CochainComplex.mappingCocone` applies; the relative complex is then strictly concentrated in
-nonnegative degrees (`CochainComplex.mappingCocone.isStrictlyGE`).
+Let $`M` be a complex manifold, $`U` an open subset and $`p` a holomorphic degree. The relative
+Dolbeault complex of the pair $`(M, U)` is the mapping cocone
+$`\operatorname{Cone}(A^{p,\bullet}(M) \longrightarrow A^{p,\bullet}(U))[-1]` of the restriction of
+smooth forms of type $`(p,\cdot)` from $`M` to $`U` ({forward}`TauCeti.relativeDolbeaultComplex`).
+The Dolbeault complexes are indexed by $`\mathbb{N}`; they are extended by zero in negative degrees
+along {name}`ComplexShape.embeddingUpNat`, so that Mathlib's {name}`CochainComplex.mappingCocone`
+applies; the relative complex is then strictly concentrated in nonnegative degrees
+({name}`CochainComplex.mappingCocone.isStrictlyGE`).
 
-The construction allows any model space `E` and any complex normed coefficient space `F`. For a
-closed subset `S` of `M` and `U = M ∖ S` its cohomology is the relative Dolbeault cohomology of
-`(M, M ∖ S)` with coefficients in `F`. In the classical setting of scalar coefficients `F = ℂ` on a
-finite-dimensional (paracompact) complex manifold, the relative Dolbeault theorem identifies this
-cohomology with the cohomology `H_S^q(M, Ω^p)` of the sheaf of holomorphic `p`-forms with supports
-in `S`; that comparison is not proved here.
+The construction allows any model space $`E` and any complex normed coefficient space $`F`. For a
+closed subset $`S` of $`M` and $`U = M \setminus S` its cohomology is the relative Dolbeault
+cohomology of $`(M, M \setminus S)` with coefficients in $`F`. In the classical setting of scalar
+coefficients $`F = \mathbb{C}` on a finite-dimensional (paracompact) complex manifold, the relative
+Dolbeault theorem identifies this cohomology with the cohomology $`H_S^q(M, \Omega^p)` of the sheaf
+of holomorphic $`p`-forms with supports in $`S`; that comparison is not proved here.
 
-The terms are, through the relative coordinates `CochainComplex.mappingCocone.relativeCoordinates`
-which negate the second component of Mathlib's shifted cone,
+The terms are, through the relative coordinates
+{name}`CochainComplex.mappingCocone.relativeCoordinates` which negate the second component of
+Mathlib's shifted cone,
 
-`A^(p,q+1)(M) × A^(p,q)(U)` in degree `q + 1`, and `A^(p,0)(M)` in degree `0`,
+$`A^{p,q+1}(M) \times A^{p,q}(U)` in degree $`q + 1`, and $`A^{p,0}(M)` in degree $`0`,
 
-and the differential is `(α, β) ↦ (∂bar α, α|_U - ∂bar β)` (`d_XEquiv_symm`, `d_XEquivZero_symm`).
-Thus a pair `(α, β)` is a relative cocycle exactly when `∂bar α = 0` and `α|_U = ∂bar β`, and it is
-a relative coboundary exactly when `(α, β) = (∂bar γ, γ|_U - ∂bar η)`. In degree zero the relative
-cocycles are the `∂bar`-closed, that is holomorphic, `p`-forms on `M` vanishing on `U`.
+and the differential is
+$`(\alpha, \beta) \mapsto (\partial\operatorname{bar}(\alpha), \alpha|_U - \partial\operatorname{bar}(\beta))`
+({forward (full := TauCeti.relativeDolbeaultComplex.d_XEquiv_symm)}`d_XEquiv_symm`,
+{forward (full := TauCeti.relativeDolbeaultComplex.d_XEquivZero_symm)}`d_XEquivZero_symm`). Thus a
+pair $`(\alpha, \beta)` is a relative cocycle exactly when $`\partial\operatorname{bar}(\alpha) = 0`
+and $`\alpha|_U = \partial\operatorname{bar}(\beta)`, and it is a relative coboundary exactly when
+$`(\alpha, \beta) = (\partial\operatorname{bar}(\gamma), \gamma|_U - \partial\operatorname{bar}(\eta))`.
+In degree zero the relative cocycles are the $`\partial\operatorname{bar}`-closed, that is
+holomorphic, $`p`-forms on $`M` vanishing on $`U`.
 
 In positive degree the relative cocycles form the submodule
-`TauCeti.relativeDolbeaultComplex.cocyclesSucc` of the coordinates, with the class map
-`TauCeti.relativeDolbeaultComplex.mkSucc` onto the cohomology of the relative complex. In degree
-zero the relative cocycles `TauCeti.relativeDolbeaultComplex.cocyclesZero` are identified with the
-cohomology (`TauCeti.relativeDolbeaultComplex.mkZeroEquiv`). The connecting
-map `H^(p,q)(U) → H^(p,q+1)(M, U)` is the map induced in cohomology by the connecting morphism of
-Mathlib's triangle `CochainComplex.mappingCocone.triangle` of the restriction. On classes it is
-`δ[b] = -[(0, b)]`; when `b` is the restriction of a form `b'` on `M`, it is also `[(∂bar b', 0)]`.
+{forward}`TauCeti.relativeDolbeaultComplex.cocyclesSucc` of the coordinates, with the class map
+{forward}`TauCeti.relativeDolbeaultComplex.mkSucc` onto the cohomology of the relative complex. In
+degree zero the relative cocycles {forward}`TauCeti.relativeDolbeaultComplex.cocyclesZero` are
+identified with the cohomology ({forward}`TauCeti.relativeDolbeaultComplex.mkZeroEquiv`). The
+connecting map $`H^{p,q}(U) \to H^{p,q+1}(M, U)` is the map induced in cohomology by the connecting
+morphism of Mathlib's triangle {name}`CochainComplex.mappingCocone.triangle` of the restriction. On
+classes it is $`\delta[b] = -[(0, b)]`; when $`b` is the restriction of a form $`b'` on $`M`, it is
+also $`[(\partial\operatorname{bar}(b'), 0)]`.
 
-A holomorphic map of pairs, a commutative square of holomorphic maps `f : M₁ → M₂` and
-`g : U₁ → U₂` over the inclusions, induces a cochain map of relative complexes acting by pullback
-on both coordinates (`TauCeti.relativeDolbeaultComplex.map`); it is compatible with identities and
-composition, with the class maps and with the connecting map. For open subsets `M'` of `M` and `U'`
-of `U`, the inclusions `(M', M' ∩ U) ⟶ (M, U)` and `(M, U') ⟶ (M, U)` are holomorphic maps of
-pairs; they induce restriction to `M'` and shrinking of `U` (enlarging the support `M ∖ U`) on the
-relative complexes.
+A holomorphic map of pairs, a commutative square of holomorphic maps $`f : M_1 \to M_2` and
+$`g : U_1 \to U_2` over the inclusions, induces a cochain map of relative complexes acting by
+pullback on both coordinates ({forward}`TauCeti.relativeDolbeaultComplex.map`); it is compatible
+with identities and composition, with the class maps and with the connecting map. For open subsets
+$`M'` of $`M` and $`U'` of $`U`, the inclusions $`(M', M' \cap U) \longrightarrow (M, U)` and
+$`(M, U') \longrightarrow (M, U)` are holomorphic maps of pairs; they induce restriction to $`M'`
+and shrinking of $`U` (enlarging the support $`M \setminus U`) on the relative complexes.
 
 ## Main declarations
 
-* `TauCeti.relativeDolbeaultComplex.restriction`: the restriction of the extended Dolbeault
-  complexes from `M` to `U`.
-* `TauCeti.relativeDolbeaultComplex`: the relative Dolbeault complex of `(M, U)`, the mapping
-  cocone of the restriction.
-* `TauCeti.relativeDolbeaultComplex.XEquiv`, `TauCeti.relativeDolbeaultComplex.XEquivZero`: its
-  terms in relative coordinates.
-* `TauCeti.relativeDolbeaultComplex.d_XEquiv_symm`,
-  `TauCeti.relativeDolbeaultComplex.d_XEquivZero_symm`: the relative differential.
-* `TauCeti.relativeDolbeaultComplex.d_XEquiv_symm_eq_zero_iff`,
-  `TauCeti.relativeDolbeaultComplex.XEquiv_symm_mem_range_d_iff`: relative cocycles and
+* {forward}`TauCeti.relativeDolbeaultComplex.restriction`: the restriction of the extended Dolbeault
+  complexes from $`M` to $`U`.
+* {forward}`TauCeti.relativeDolbeaultComplex`: the relative Dolbeault complex of $`(M, U)`, the
+  mapping cocone of the restriction.
+* {forward}`TauCeti.relativeDolbeaultComplex.XEquiv`,
+  {forward}`TauCeti.relativeDolbeaultComplex.XEquivZero`: its terms in relative coordinates.
+* {forward}`TauCeti.relativeDolbeaultComplex.d_XEquiv_symm`,
+  {forward}`TauCeti.relativeDolbeaultComplex.d_XEquivZero_symm`: the relative differential.
+* {forward}`TauCeti.relativeDolbeaultComplex.d_XEquiv_symm_eq_zero_iff`,
+  {forward}`TauCeti.relativeDolbeaultComplex.XEquiv_symm_mem_range_d_iff`: relative cocycles and
   coboundaries.
-* `TauCeti.relativeDolbeaultComplex.cocyclesSucc`, `TauCeti.relativeDolbeaultComplex.mkSucc`:
-  relative cocycles of positive degree and their classes, with `mkSucc_surjective` and
-  `mkSucc_eq_zero_iff`.
-* `TauCeti.relativeDolbeaultComplex.cocyclesZero`, `TauCeti.relativeDolbeaultComplex.mkZeroEquiv`:
-  relative cocycles of degree `0`, identified with the cohomology in degree `0`.
-* `TauCeti.relativeDolbeaultComplex.δ`: the connecting map, induced by the connecting morphism of
-  `CochainComplex.mappingCocone.triangle` (`δ_apply`), with `δ_mk` and `δ_mk_of_restrictType_eq`.
-* `TauCeti.relativeDolbeaultComplex.map`: the cochain map induced by a holomorphic map of pairs,
-  with `map_f_XEquiv_symm`, `map_id`, `map_comp`, the action on classes `homologyMap_map_mkSucc`
-  and `homologyMap_map_mkZeroEquiv`, and the naturality `homologyMap_map_δ` of the connecting map.
+* {forward}`TauCeti.relativeDolbeaultComplex.cocyclesSucc`,
+  {forward}`TauCeti.relativeDolbeaultComplex.mkSucc`: relative cocycles of positive degree and their
+  classes, with
+  {forward (full := TauCeti.relativeDolbeaultComplex.mkSucc_surjective)}`mkSucc_surjective` and
+  {forward (full := TauCeti.relativeDolbeaultComplex.mkSucc_eq_zero_iff)}`mkSucc_eq_zero_iff`.
+* {forward}`TauCeti.relativeDolbeaultComplex.cocyclesZero`,
+  {forward}`TauCeti.relativeDolbeaultComplex.mkZeroEquiv`: relative cocycles of degree $`0`,
+  identified with the cohomology in degree $`0`.
+* {forward}`TauCeti.relativeDolbeaultComplex.δ`: the connecting map, induced by the connecting
+  morphism of {name}`CochainComplex.mappingCocone.triangle`
+  ({forward (full := TauCeti.relativeDolbeaultComplex.δ_apply)}`δ_apply`), with
+  {forward (full := TauCeti.relativeDolbeaultComplex.δ_mk)}`δ_mk` and
+  {forward (full := TauCeti.relativeDolbeaultComplex.δ_mk_of_restrictType_eq)}`δ_mk_of_restrictType_eq`.
+* {forward}`TauCeti.relativeDolbeaultComplex.map`: the cochain map induced by a holomorphic map of
+  pairs, with
+  {forward (full := TauCeti.relativeDolbeaultComplex.map_f_XEquiv_symm)}`map_f_XEquiv_symm`,
+  {forward (full := TauCeti.relativeDolbeaultComplex.map_id)}`map_id`,
+  {forward (full := TauCeti.relativeDolbeaultComplex.map_comp)}`map_comp`, the action on classes
+  {forward (full := TauCeti.relativeDolbeaultComplex.homologyMap_map_mkSucc)}`homologyMap_map_mkSucc`
+  and
+  {forward (full := TauCeti.relativeDolbeaultComplex.homologyMap_map_mkZeroEquiv)}`homologyMap_map_mkZeroEquiv`,
+  and the naturality
+  {forward (full := TauCeti.relativeDolbeaultComplex.homologyMap_map_δ)}`homologyMap_map_δ` of the
+  connecting map.
 
 ## References
 
-* N. Honda, T. Izawa and T. Suwa, *Sato hyperfunctions via relative Dolbeault cohomology*,
+* N. Honda, T. Izawa and T. Suwa, _Sato hyperfunctions via relative Dolbeault cohomology_,
   J. Math. Soc. Japan 75 (2023).
-* R. Bott and L. W. Tu, *Differential Forms in Algebraic Topology*, Chapter I, §6, for the
+* R. Bott and L. W. Tu, _Differential Forms in Algebraic Topology_, Chapter I, §6, for the
   analogous relative de Rham complex.
 * The index conventions and the shape of the coordinate and class API parallel the relative de Rham
   complex of https://github.com/TauCetiProject/TauCeti/pull/39206.
@@ -112,8 +137,8 @@ namespace relativeDolbeaultComplex
 
 variable (E M F)
 
-/-- The restriction of forms of type `(p,•)` from `M` to an open subset `U`, as a map of the
-Dolbeault complexes extended by zero to `ℤ`. -/
+/-- The restriction of forms of type $`(p,\cdot)` from {lean}`M` to an open subset {lean}`U`, as a
+map of the Dolbeault complexes extended by zero to $`\mathbb{Z}`. -/
 def restriction (U : Opens M) (p : ℕ) :
     (dolbeaultComplex E M F p).extend ComplexShape.embeddingUpNat ⟶
       (dolbeaultComplex E U F p).extend ComplexShape.embeddingUpNat :=
@@ -121,7 +146,7 @@ def restriction (U : Opens M) (p : ℕ) :
     (isPseudoholomorphic_ofComplexManifold_subtype_val U) p) _
 
 /-- The restriction cochain map is the extension by zero of the cochain map induced by the
-inclusion of `U`. -/
+inclusion of {lean}`U`. -/
 theorem restriction_def (U : Opens M) (p : ℕ) :
     restriction E M F U p = extendMap (dolbeaultComplex.map contMDiff_subtypeVal
       (isPseudoholomorphic_ofComplexManifold_subtype_val U) p) _ :=
@@ -130,9 +155,9 @@ theorem restriction_def (U : Opens M) (p : ℕ) :
 end relativeDolbeaultComplex
 
 variable (E M F) in
-/-- The relative Dolbeault complex of an open pair `(M, U)` in holomorphic degree `p`: the
-mapping cocone of the restriction of forms of type `(p,•)` from `M` to `U`, both Dolbeault
-complexes being extended by zero to negative degrees. -/
+/-- The relative Dolbeault complex of an open pair $`(M, U)` in holomorphic degree {lean}`p`: the
+mapping cocone of the restriction of forms of type $`(p,\cdot)` from {lean}`M` to {lean}`U`, both
+Dolbeault complexes being extended by zero to negative degrees. -/
 abbrev relativeDolbeaultComplex (U : Opens M) (p : ℕ) : CochainComplex (ModuleCat ℂ) ℤ :=
   mappingCocone (relativeDolbeaultComplex.restriction E M F U p)
 
@@ -140,24 +165,25 @@ namespace relativeDolbeaultComplex
 
 variable (U : Opens M) (p : ℕ)
 
-/-- Restriction of forms of type `(p,q)` from `M` to the open subset `U`. -/
+/-- Restriction of forms of type $`(p,q)` from {lean}`M` to the open subset {lean}`U`. -/
 abbrev restrictType (q : ℕ) :
     (ofComplexManifold E M).typeForms (F := F) p q →ₗ[ℂ]
       (ofComplexManifold E U).typeForms (F := F) p q :=
   mpullbackType contMDiff_subtypeVal (isPseudoholomorphic_ofComplexManifold_subtype_val U) p q
 
-/-- In the coordinates `dolbeaultComplex.extendXEquiv`, the restriction cochain map is restriction
-of type forms to `U`. -/
+/-- In the coordinates {name}`dolbeaultComplex.extendXEquiv`, the restriction cochain map is
+restriction of type forms to {lean}`U`. -/
 theorem restriction_f_extendXEquiv_symm (q : ℕ) (n : ℤ) (hn : (q : ℤ) = n)
     (α : (ofComplexManifold E M).typeForms (F := F) p q) :
     (restriction E M F U p).f n ((dolbeaultComplex.extendXEquiv E M F p q n hn).symm α) =
       (dolbeaultComplex.extendXEquiv E U F p q n hn).symm (restrictType U p q α) :=
   dolbeaultComplex.extendMap_map_f_extendXEquiv_symm _ _ p q n hn α
 
-/-- The coordinates of the relative Dolbeault complex in degree `n = q + 1`: a pair of a form of
-type `(p,q+1)` on `M` and a form of type `(p,q)` on `U`. The second coordinate is the negative of
-the second projection of the shifted mapping cone, so that the differential is
-`(α, β) ↦ (∂bar α, α|_U - ∂bar β)`. -/
+/-- The coordinates of the relative Dolbeault complex in degree $`n = q + 1`: a pair of a form of
+type $`(p,q+1)` on {lean}`M` and a form of type $`(p,q)` on {lean}`U`. The second coordinate is the
+negative of the second projection of the shifted mapping cone, so that the differential is
+$`(\alpha, \beta) \mapsto (\partial\operatorname{bar}(\alpha), \alpha|_U - \partial\operatorname{bar}(\beta))`.
+-/
 def XEquiv (n : ℤ) (q : ℕ) (hq : ((q + 1 : ℕ) : ℤ) = n) :
     (relativeDolbeaultComplex E M F U p).X n ≃ₗ[ℂ]
       (ofComplexManifold E M).typeForms (F := F) p (q + 1) ×
@@ -166,8 +192,8 @@ def XEquiv (n : ℤ) (q : ℕ) (hq : ((q + 1 : ℕ) : ℤ) = n) :
     ((dolbeaultComplex.extendXEquiv E M F p (q + 1) n hq).prodCongr
       (dolbeaultComplex.extendXEquiv E U F p q q rfl))
 
-/-- The coordinate of the relative Dolbeault complex in degree `0`: a form of type `(p,0)` on
-`M`. -/
+/-- The coordinate of the relative Dolbeault complex in degree $`0`: a form of type $`(p,0)` on
+{lean}`M`. -/
 def XEquivZero :
     (relativeDolbeaultComplex E M F U p).X 0 ≃ₗ[ℂ] (ofComplexManifold E M).typeForms (F := F) p 0 :=
   letI : Unique (((dolbeaultComplex E U F p).extend ComplexShape.embeddingUpNat).X (-1)) :=
@@ -178,7 +204,8 @@ def XEquivZero :
     (((dolbeaultComplex.extendXEquiv E M F p 0 0 rfl).prodCongr (LinearEquiv.refl ℂ _)).trans
       (LinearEquiv.prodUnique (R := ℂ)))
 
-/-- `XEquiv` reads the relative coordinates through the identifications `extendXEquiv`. -/
+/-- {name}`XEquiv` reads the relative coordinates through the identifications
+{name (full := TauCeti.dolbeaultComplex.extendXEquiv)}`extendXEquiv`. -/
 theorem XEquiv_apply (n : ℤ) (q : ℕ) (hq : ((q + 1 : ℕ) : ℤ) = n)
     (x : (relativeDolbeaultComplex E M F U p).X n) :
     XEquiv U p n q hq x =
@@ -188,7 +215,7 @@ theorem XEquiv_apply (n : ℤ) (q : ℕ) (hq : ((q + 1 : ℕ) : ℤ) = n)
           (mappingCocone.relativeCoordinates (restriction E M F U p) n q (by omega) x).2) :=
   (rfl)
 
-/-- The inverse of `XEquiv` is the inverse of the relative coordinates. -/
+/-- The inverse of {name}`XEquiv` is the inverse of the relative coordinates. -/
 theorem XEquiv_symm_apply (n : ℤ) (q : ℕ) (hq : ((q + 1 : ℕ) : ℤ) = n)
     (x : (ofComplexManifold E M).typeForms (F := F) p (q + 1) ×
       (ofComplexManifold E U).typeForms (F := F) p q) :
@@ -197,13 +224,14 @@ theorem XEquiv_symm_apply (n : ℤ) (q : ℕ) (hq : ((q + 1 : ℕ) : ℤ) = n)
         (dolbeaultComplex.extendXEquiv E U F p q q rfl).symm x.2) :=
   (rfl)
 
-/-- `XEquivZero` reads the first relative coordinate through `extendXEquiv`. -/
+/-- {name}`XEquivZero` reads the first relative coordinate through
+{name (full := TauCeti.dolbeaultComplex.extendXEquiv)}`extendXEquiv`. -/
 theorem XEquivZero_apply (x : (relativeDolbeaultComplex E M F U p).X 0) :
     XEquivZero U p x = dolbeaultComplex.extendXEquiv E M F p 0 0 rfl
       (mappingCocone.relativeCoordinates (restriction E M F U p) 0 (-1) rfl x).1 :=
   (rfl)
 
-/-- The inverse of `XEquivZero` is the inverse of the relative coordinates, with second
+/-- The inverse of {name}`XEquivZero` is the inverse of the relative coordinates, with second
 coordinate zero. -/
 theorem XEquivZero_symm_apply (α : (ofComplexManifold E M).typeForms (F := F) p 0) :
     (XEquivZero U p).symm α =
@@ -216,7 +244,8 @@ theorem XEquivZero_symm_apply (α : (ofComplexManifold E M).typeForms (F := F) p
 /-! ### The relative differential -/
 
 /-- In coordinates, the differential of the relative Dolbeault complex in positive degree is
-`(α, β) ↦ (∂bar α, α|_U - ∂bar β)`. -/
+$`(\alpha, \beta) \mapsto (\partial\operatorname{bar}(\alpha), \alpha|_U - \partial\operatorname{bar}(\beta))`.
+-/
 @[simp]
 theorem d_XEquiv_symm (n n' : ℤ) (q : ℕ) (hq : ((q + 1 : ℕ) : ℤ) = n) (hn' : n + 1 = n')
     (α : (ofComplexManifold E M).typeForms (F := F) p (q + 1))
@@ -234,8 +263,8 @@ theorem d_XEquiv_symm (n n' : ℤ) (q : ℕ) (hq : ((q + 1 : ℕ) : ℤ) = n) (h
     dolbeaultComplex.extend_d_extendXEquiv_symm p q q _ rfl (by push_cast; rfl)]
   exact ((dolbeaultComplex.extendXEquiv E U F p (q + 1) _ _).symm.toLinearMap.map_sub _ _).symm
 
-/-- In coordinates, the differential of the relative Dolbeault complex in degree `0` is
-`α ↦ (∂bar α, α|_U)`. -/
+/-- In coordinates, the differential of the relative Dolbeault complex in degree $`0` is
+$`\alpha \mapsto (\partial\operatorname{bar}(\alpha), \alpha|_U)`. -/
 @[simp]
 theorem d_XEquivZero_symm (α : (ofComplexManifold E M).typeForms (F := F) p 0) :
     (relativeDolbeaultComplex E M F U p).d 0 1 ((XEquivZero U p).symm α) =
@@ -250,7 +279,8 @@ theorem d_XEquivZero_symm (α : (ofComplexManifold E M).typeForms (F := F) p 0) 
 
 /-! ### Relative cocycles and coboundaries -/
 
-/-- A pair `(α, β)` is a relative cocycle exactly when `∂bar α = 0` and `α|_U = ∂bar β`. -/
+/-- A pair $`(\alpha, \beta)` is a relative cocycle exactly when
+$`\partial\operatorname{bar}(\alpha) = 0` and $`\alpha|_U = \partial\operatorname{bar}(\beta)`. -/
 theorem d_XEquiv_symm_eq_zero_iff (n n' : ℤ) (q : ℕ) (hq : ((q + 1 : ℕ) : ℤ) = n)
     (hn' : n + 1 = n') (α : (ofComplexManifold E M).typeForms (F := F) p (q + 1))
     (β : (ofComplexManifold E U).typeForms (F := F) p q) :
@@ -259,15 +289,16 @@ theorem d_XEquiv_symm_eq_zero_iff (n n' : ℤ) (q : ℕ) (hq : ((q + 1 : ℕ) : 
         restrictType U p (q + 1) α = (ofComplexManifold E U).delBarType p q β := by
   rw [d_XEquiv_symm U p n n' q hq hn', LinearEquiv.map_eq_zero_iff, Prod.mk_eq_zero, sub_eq_zero]
 
-/-- A form of type `(p,0)` is a relative cocycle exactly when it is holomorphic, `∂bar α = 0`,
-and vanishes on `U`. -/
+/-- A form of type $`(p,0)` is a relative cocycle exactly when it is holomorphic,
+$`\partial\operatorname{bar}(\alpha) = 0`, and vanishes on {lean}`U`. -/
 theorem d_XEquivZero_symm_eq_zero_iff (α : (ofComplexManifold E M).typeForms (F := F) p 0) :
     (relativeDolbeaultComplex E M F U p).d 0 1 ((XEquivZero U p).symm α) = 0 ↔
       (ofComplexManifold E M).delBarType p 0 α = 0 ∧ restrictType U p 0 α = 0 := by
   rw [d_XEquivZero_symm, LinearEquiv.map_eq_zero_iff, Prod.mk_eq_zero]
 
-/-- A pair `(α, β)` in degree `q + 2` is a relative coboundary exactly when it is
-`(∂bar γ, γ|_U - ∂bar η)` for a form `γ` on `M` and a form `η` on `U`. -/
+/-- A pair $`(\alpha, \beta)` in degree $`q + 2` is a relative coboundary exactly when it is
+$`(\partial\operatorname{bar}(\gamma), \gamma|_U - \partial\operatorname{bar}(\eta))` for a form
+$`\gamma` on {lean}`M` and a form $`\eta` on {lean}`U`. -/
 theorem XEquiv_symm_mem_range_d_iff (n' n : ℤ) (q : ℕ) (hn' : ((q + 1 : ℕ) : ℤ) = n')
     (hn : ((q + 1 + 1 : ℕ) : ℤ) = n)
     (α : (ofComplexManifold E M).typeForms (F := F) p (q + 1 + 1))
@@ -289,8 +320,9 @@ theorem XEquiv_symm_mem_range_d_iff (n' n : ℤ) (q : ℕ) (hn' : ((q + 1 : ℕ)
     exact ⟨(XEquiv U p n' q hn').symm (γ, η),
       (d_XEquiv_symm U p n' n q hn' hn'n γ η).trans (by rw [hγ, hη])⟩
 
-/-- A pair `(α, β)` in degree `1` is a relative coboundary exactly when it is `(∂bar γ, γ|_U)` for
-a form `γ` of type `(p,0)` on `M`. -/
+/-- A pair $`(\alpha, \beta)` in degree $`1` is a relative coboundary exactly when it is
+$`(\partial\operatorname{bar}(\gamma), \gamma|_U)` for a form $`\gamma` of type $`(p,0)` on
+{lean}`M`. -/
 theorem XEquiv_symm_mem_range_d_zero_iff (α : (ofComplexManifold E M).typeForms (F := F) p 1)
     (β : (ofComplexManifold E U).typeForms (F := F) p 0) :
     (XEquiv U p 1 0 rfl).symm (α, β) ∈
@@ -310,8 +342,9 @@ theorem XEquiv_symm_mem_range_d_zero_iff (α : (ofComplexManifold E M).typeForms
 
 section Classes
 
-/-- The relative cocycles of degree `q + 1` in coordinates: pairs `(α, β)` of a form `α` of type
-`(p,q+1)` on `M` and a form `β` of type `(p,q)` on `U` with `∂bar α = 0` and `α|_U = ∂bar β`. -/
+/-- The relative cocycles of degree $`q + 1` in coordinates: pairs $`(\alpha, \beta)` of a form
+$`\alpha` of type $`(p,q+1)` on {lean}`M` and a form $`\beta` of type $`(p,q)` on {lean}`U` with
+$`\partial\operatorname{bar}(\alpha) = 0` and $`\alpha|_U = \partial\operatorname{bar}(\beta)`. -/
 def cocyclesSucc (q : ℕ) :
     Submodule ℂ ((ofComplexManifold E M).typeForms (F := F) p (q + 1) ×
       (ofComplexManifold E U).typeForms (F := F) p q) :=
@@ -319,7 +352,8 @@ def cocyclesSucc (q : ℕ) :
     ((restrictType U p (q + 1)).comp (LinearMap.fst ℂ _ _) -
       ((ofComplexManifold E U).delBarType p q).comp (LinearMap.snd ℂ _ _)))
 
-/-- Membership in the relative cocycles: `∂bar α = 0` and `α|_U = ∂bar β`. -/
+/-- Membership in the relative cocycles: $`\partial\operatorname{bar}(\alpha) = 0` and
+$`\alpha|_U = \partial\operatorname{bar}(\beta)`. -/
 @[simp]
 theorem mem_cocyclesSucc {q : ℕ} (x : (ofComplexManifold E M).typeForms (F := F) p (q + 1) ×
       (ofComplexManifold E U).typeForms (F := F) p q) :
@@ -327,14 +361,16 @@ theorem mem_cocyclesSucc {q : ℕ} (x : (ofComplexManifold E M).typeForms (F := 
       restrictType U p (q + 1) x.1 = (ofComplexManifold E U).delBarType p q x.2 := by
   simp [cocyclesSucc, sub_eq_zero]
 
-/-- For a `∂bar`-closed form `b` on `U`, the pair `(0, b)` is a relative cocycle. -/
+/-- For a $`\partial\operatorname{bar}`-closed form {lean}`b` on {lean}`U`, the pair $`(0, b)` is a
+relative cocycle. -/
 theorem zero_prodMk_mem_cocyclesSucc {q : ℕ} (b : Dolbeault.closedForms E U F p q) :
     ((0 : (ofComplexManifold E M).typeForms (F := F) p (q + 1)), b.val) ∈ cocyclesSucc U p q :=
   (mem_cocyclesSucc U p _).mpr ⟨map_zero _, (map_zero _).trans
     ((Dolbeault.mem_closedForms_iff_delBarType_eq_zero p q b.val).mp b.property).symm⟩
 
-/-- For a form `b'` on `M` whose restriction to `U` is `∂bar`-closed, the pair `(∂bar b', 0)` is a
-relative cocycle. -/
+/-- For a form {lean}`b'` on {lean}`M` whose restriction to {lean}`U` is
+$`\partial\operatorname{bar}`-closed, the pair $`(\partial\operatorname{bar}(b'), 0)` is a relative
+cocycle. -/
 theorem delBarType_prodMk_zero_mem_cocyclesSucc {q : ℕ}
     (b' : (ofComplexManifold E M).typeForms (F := F) p q)
     (hb' : restrictType U p q b' ∈ Dolbeault.closedForms E U F p q) :
@@ -343,7 +379,7 @@ theorem delBarType_prodMk_zero_mem_cocyclesSucc {q : ℕ}
     rw [map_zero, ← delBarType_mpullbackType,
       (Dolbeault.mem_closedForms_iff_delBarType_eq_zero p q _).mp hb']⟩
 
-/-- The relative Dolbeault cohomology class of a relative cocycle of degree `q + 1`. -/
+/-- The relative Dolbeault cohomology class of a relative cocycle of degree $`q + 1`. -/
 def mkSucc (q : ℕ) :
     cocyclesSucc (E := E) (F := F) U p q →ₗ[ℂ]
       (relativeDolbeaultComplex E M F U p).homology ((q + 1 : ℕ) : ℤ) :=
@@ -354,7 +390,7 @@ def mkSucc (q : ℕ) :
       exact (d_XEquiv_symm_eq_zero_iff U p _ _ q rfl rfl α β).mpr ((mem_cocyclesSucc U p _).mp hx)
 
 /-- The relative class map is the homology class map of the relative cocycles, embedded into the
-relative complex through the coordinates `XEquiv`. -/
+relative complex through the coordinates {name}`XEquiv`. -/
 theorem mkSucc_eq_moduleCatHomologyClass (q : ℕ) :
     relativeDolbeaultComplex.mkSucc (E := E) (F := F) U p q =
       (relativeDolbeaultComplex E M F U p).moduleCatHomologyClass (Z := cocyclesSucc U p q)
@@ -384,19 +420,20 @@ theorem mkSucc_eq_zero_iff (q : ℕ) (x : cocyclesSucc (E := E) (F := F) U p q) 
   rw [relativeDolbeaultComplex.mkSucc]
   exact (relativeDolbeaultComplex E M F U p).moduleCatHomologyClass_eq_zero_iff _ _ _ (by simp) x
 
-/-- The relative cocycles of degree `0` in coordinates: the holomorphic forms `α` of type `(p,0)`
-on `M`, `∂bar α = 0`, vanishing on `U`. -/
+/-- The relative cocycles of degree $`0` in coordinates: the holomorphic forms $`\alpha` of type
+$`(p,0)` on {lean}`M`, $`\partial\operatorname{bar}(\alpha) = 0`, vanishing on {lean}`U`. -/
 def cocyclesZero : Submodule ℂ ((ofComplexManifold E M).typeForms (F := F) p 0) :=
   LinearMap.ker (((ofComplexManifold E M).delBarType p 0).prod (restrictType U p 0))
 
-/-- Membership in the relative cocycles of degree `0`: `∂bar α = 0` and `α|_U = 0`. -/
+/-- Membership in the relative cocycles of degree $`0`: $`\partial\operatorname{bar}(\alpha) = 0`
+and $`\alpha|_U = 0`. -/
 @[simp]
 theorem mem_cocyclesZero (α : (ofComplexManifold E M).typeForms (F := F) p 0) :
     α ∈ cocyclesZero U p ↔
       (ofComplexManifold E M).delBarType p 0 α = 0 ∧ restrictType U p 0 α = 0 := by
   simp [cocyclesZero]
 
-/-- The relative cohomology in degree `0` is the space of relative cocycles of degree `0`: the
+/-- The relative cohomology in degree $`0` is the space of relative cocycles of degree $`0`: the
 class map is a linear equivalence. -/
 def mkZeroEquiv :
     cocyclesZero (E := E) (F := F) U p ≃ₗ[ℂ] (relativeDolbeaultComplex E M F U p).homology 0 :=
@@ -419,8 +456,9 @@ def mkZeroEquiv :
       exact ⟨⟨α, (mem_cocyclesZero U p _).mpr ((d_XEquivZero_symm_eq_zero_iff U p α).mp hy)⟩,
         rfl⟩⟩
 
-/-- The identification of the relative cohomology in degree `0` with the relative cocycles is the
-homology class map of the cocycles, embedded into the relative complex through `XEquivZero`. -/
+/-- The identification of the relative cohomology in degree $`0` with the relative cocycles is the
+homology class map of the cocycles, embedded into the relative complex through {name}`XEquivZero`.
+-/
 theorem mkZeroEquiv_apply (x : cocyclesZero (E := E) (F := F) U p) :
     mkZeroEquiv U p x =
       (relativeDolbeaultComplex E M F U p).moduleCatHomologyClass (Z := cocyclesZero U p)
@@ -431,11 +469,11 @@ theorem mkZeroEquiv_apply (x : cocyclesZero (E := E) (F := F) U p) :
         x :=
   (rfl)
 
-/-- The connecting map `H^(p,q)(U) → H^(p,q+1)(M, U)` of the relative Dolbeault complex: the map
-induced in cohomology by the connecting morphism of the triangle `mappingCocone.triangle` of the
-restriction, after identifying the Dolbeault cohomology of `U` with that of the extended complex.
-On classes, `δ[b] = -[(0, b)]` for a `∂bar`-closed form `b` on `U`
-(`TauCeti.relativeDolbeaultComplex.δ_mk`). -/
+/-- The connecting map $`H^{p,q}(U) \to H^{p,q+1}(M, U)` of the relative Dolbeault complex: the map
+induced in cohomology by the connecting morphism of the triangle {name}`mappingCocone.triangle` of
+the restriction, after identifying the Dolbeault cohomology of {lean}`U` with that of the extended
+complex. On classes, $`\delta[b] = -[(0, b)]` for a $`\partial\operatorname{bar}`-closed form $`b`
+on {lean}`U` ({forward}`TauCeti.relativeDolbeaultComplex.δ_mk`). -/
 def δ (q : ℕ) :
     dolbeaultCohomology E U F p q →ₗ[ℂ]
       (relativeDolbeaultComplex E M F U p).homology ((q + 1 : ℕ) : ℤ) :=
@@ -444,8 +482,9 @@ def δ (q : ℕ) :
     ((dolbeaultComplex E U F p).extendHomologyIso ComplexShape.embeddingUpNat (j := q)
       (j' := (q : ℤ)) (by simp)).inv.hom
 
-/-- The connecting map is the identification of the cohomology of `U` with that of the extended
-complex, followed by the map induced by the connecting morphism of `mappingCocone.triangle`. -/
+/-- The connecting map is the identification of the cohomology of {lean}`U` with that of the
+extended complex, followed by the map induced by the connecting morphism of
+{name}`mappingCocone.triangle`. -/
 theorem δ_apply (q : ℕ) (c : dolbeaultCohomology E U F p q) :
     δ (M := M) U p q c = ((homologyFunctor _ _ 0).shiftMap
       (mappingCocone.triangle (restriction E M F U p)).mor₃ (q : ℤ) ((q + 1 : ℕ) : ℤ)
@@ -453,7 +492,8 @@ theorem δ_apply (q : ℕ) (c : dolbeaultCohomology E U F p q) :
           ComplexShape.embeddingUpNat (j := q) (j' := (q : ℤ)) (by simp)).inv.hom c) :=
   (rfl)
 
-/-- The connecting map sends the class of a `∂bar`-closed form `b` on `U` to `-[(0, b)]`. -/
+/-- The connecting map sends the class of a $`\partial\operatorname{bar}`-closed form {lean}`b` on
+{lean}`U` to $`-[(0, b)]`. -/
 theorem δ_mk (q : ℕ) (b : Dolbeault.closedForms E U F p q) :
     δ (M := M) U p q (dolbeaultCohomology.mk p q b) =
       -relativeDolbeaultComplex.mkSucc U p q ⟨(0, b.val), zero_prodMk_mem_cocyclesSucc U p b⟩ := by
@@ -505,8 +545,9 @@ theorem δ_mk (q : ℕ) (b : Dolbeault.closedForms E U F p q) :
     (mappingCocone.triangle (restriction E M F U p)).mor₃ (q : ℤ) ((q + 1 : ℕ) : ℤ)
       (by omega)).hom h₁).trans h₂).trans h₃
 
-/-- If a `∂bar`-closed form `b` on `U` is the restriction of a form `b'` on `M`, the connecting map
-sends its class to the class of `(∂bar b', 0)`. -/
+/-- If a $`\partial\operatorname{bar}`-closed form {lean}`b` on {lean}`U` is the restriction of a
+form {lean}`b'` on {lean}`M`, the connecting map sends its class to the class of
+$`(\partial\operatorname{bar}(b'), 0)`. -/
 theorem δ_mk_of_restrictType_eq (q : ℕ) (b : Dolbeault.closedForms E U F p q)
     (b' : (ofComplexManifold E M).typeForms (F := F) p q) (hb' : restrictType U p q b' = b.val) :
     δ (M := M) U p q (dolbeaultCohomology.mk p q b) =
@@ -554,8 +595,8 @@ theorem restriction_comp_extendMap_map (p : ℕ) :
     dolbeaultComplex.map_congr (funext hfg)]
 
 /-- The cochain map of relative Dolbeault complexes induced by a holomorphic map of pairs
-`(M₁, U₁) ⟶ (M₂, U₂)`: holomorphic maps `f : M₁ → M₂` and `g : U₁ → U₂` with `g x = f x` on
-`U₁`. It pulls back both coordinates (`map_f_XEquiv_symm`). -/
+$`(M_1, U_1) \longrightarrow (M_2, U_2)`: holomorphic maps $`f : M_1 \to M_2` and $`g : U_1 \to U_2`
+with $`g(x) = f(x)` on {lean}`U₁`. It pulls back both coordinates ({forward}`map_f_XEquiv_symm`). -/
 def map (p : ℕ) :
     relativeDolbeaultComplex E₂ M₂ F U₂ p ⟶ relativeDolbeaultComplex E₁ M₁ F U₁ p :=
   mappingCocone.map (restriction E₂ M₂ F U₂ p) (restriction E₁ M₁ F U₁ p)
@@ -564,7 +605,7 @@ def map (p : ℕ) :
     (restriction_comp_extendMap_map hf hJ hg hJg hfg p)
 
 /-- The cochain map induced by a holomorphic map of pairs is the map of mapping cocones
-induced by the extended cochain maps of `f` and `g`. -/
+induced by the extended cochain maps of {lean}`f` and {lean}`g`. -/
 theorem map_def (p : ℕ) :
     map (F := F) hf hJ hg hJg hfg p =
       mappingCocone.map (restriction E₂ M₂ F U₂ p) (restriction E₁ M₁ F U₁ p)
@@ -608,7 +649,7 @@ theorem map_f_XEquiv_symm (p : ℕ) (n : ℤ) (q : ℕ) (hq : ((q + 1 : ℕ) : �
     relativeCoordinates_map_f, LinearEquiv.apply_symm_apply]
   simp [dolbeaultComplex.extendMap_map_f_extendXEquiv_symm]
 
-/-- In coordinates, the map induced by a holomorphic map of pairs in degree `0` is pullback. -/
+/-- In coordinates, the map induced by a holomorphic map of pairs in degree $`0` is pullback. -/
 @[simp]
 theorem map_f_XEquivZero_symm (p : ℕ) (α : (ofComplexManifold E₂ M₂).typeForms (F := F) p 0) :
     (map hf hJ hg hJg hfg p).f 0 ((XEquivZero U₂ p).symm α) =
@@ -656,7 +697,7 @@ theorem restrictType_mpullbackType (p q : ℕ)
   exact LinearMap.congr_fun
     (mpullbackType_congr (funext fun x ↦ (hfg x).symm) _ _ _ _ p q) α
 
-/-- Pullback of relative cocycles of degree `q + 1` along a holomorphic map of pairs. -/
+/-- Pullback of relative cocycles of degree $`q + 1` along a holomorphic map of pairs. -/
 def mapCocyclesSucc (p q : ℕ) :
     cocyclesSucc (E := E₂) (F := F) U₂ p q →ₗ[ℂ] cocyclesSucc (E := E₁) (F := F) U₁ p q :=
   ((mpullbackType hf hJ p (q + 1)).prodMap (mpullbackType hg hJg p q)).restrict fun x hx ↦ by
@@ -673,7 +714,7 @@ theorem coe_mapCocyclesSucc (p q : ℕ) (x : cocyclesSucc (E := E₂) (F := F) U
       (mpullbackType hf hJ p (q + 1) x.val.fst, mpullbackType hg hJg p q x.val.snd) :=
   (rfl)
 
-/-- Pullback of relative cocycles of degree `0` along a holomorphic map of pairs. -/
+/-- Pullback of relative cocycles of degree $`0` along a holomorphic map of pairs. -/
 def mapCocyclesZero (p : ℕ) :
     cocyclesZero (E := E₂) (F := F) U₂ p →ₗ[ℂ] cocyclesZero (E := E₁) (F := F) U₁ p :=
   (mpullbackType hf hJ p 0).restrict fun α hα ↦ by
@@ -682,7 +723,7 @@ def mapCocyclesZero (p : ℕ) :
       hα.2, map_zero]
     exact ⟨rfl, rfl⟩
 
-/-- Pullback of relative cocycles of degree `0` is pullback of forms. -/
+/-- Pullback of relative cocycles of degree $`0` is pullback of forms. -/
 @[simp]
 theorem coe_mapCocyclesZero (p : ℕ) (α : cocyclesZero (E := E₂) (F := F) U₂ p) :
     (mapCocyclesZero hf hJ hg hJg hfg p α : (ofComplexManifold E₁ M₁).typeForms (F := F) p 0) =
@@ -699,7 +740,7 @@ theorem homologyMap_map_mkSucc (p q : ℕ) (x : cocyclesSucc (E := E₂) (F := F
   exact HomologicalComplex.homologyMap_moduleCatHomologyClass _ _ _ _ _ _ _ (fun x ↦
     map_f_XEquiv_symm hf hJ hg hJg hfg p _ q rfl x.val.fst x.val.snd) x
 
-/-- The map induced on relative cohomology of degree `0` by a holomorphic map of pairs is pullback
+/-- The map induced on relative cohomology of degree $`0` by a holomorphic map of pairs is pullback
 of relative cocycles. -/
 theorem homologyMap_map_mkZeroEquiv (p : ℕ) (α : cocyclesZero (E := E₂) (F := F) U₂ p) :
     HomologicalComplex.homologyMap (map (F := F) hf hJ hg hJg hfg p) 0 (mkZeroEquiv U₂ p α) =

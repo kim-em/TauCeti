@@ -10,112 +10,125 @@ import TauCeti.Analysis.ODE.ScalarLinear
 import TauCeti.Geometry.Manifold.Flow.TimeDependent.Complete
 public import TauCeti.Geometry.Manifold.DifferentialForm.Pullback.Family
 public import TauCeti.Geometry.Manifold.DifferentialForm.Pullback.Smooth
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Time-dependent families of forms along time-dependent flows
 
-A time-dependent family of differential forms on a manifold `M` is represented by a single form
-`α` on `ℝ × M`. Its *slice* at time `t` is the form `α_t = ι_t^* α` on `M`, pulled back along the
-inclusion `ι_t : y ↦ (t, y)`, and its *time derivative* at time `t` is the slice
-`ι_t^* (L_{∂_t} α)` of the Lie derivative along the unit vector field `∂_t` of the time coordinate.
-This is the velocity of the slices: `d/dt (α_t)_y = (ι_t^* L_{∂_t} α)_y`
-(`TauCeti.hasDerivAt_mpullback_prodMk`). For a smooth form, `L_{∂_t} α` is again a smooth form,
-the time derivative `TauCeti.SmoothForm.timeDeriv`. Slices and time derivatives commute with
-pullback along `id × f` for a smooth map `f`
-(`TauCeti.SmoothForm.mpullback_prodMk_mpullback_prodMap`,
-`TauCeti.SmoothForm.mpullback_prodMk_timeDeriv_mpullback_prodMap`).
+A time-dependent family of differential forms on a manifold $`M` is represented by a single form
+$`\alpha` on $`\mathbb{R} \times M`. Its _slice_ at time $`t` is the form
+$`\alpha_t = \iota_t^* \alpha` on $`M`, pulled back along the inclusion
+$`\iota_t : y \mapsto (t, y)`, and its _time derivative_ at time $`t` is the slice
+$`\iota_t^* (L_{\partial_t} \alpha)` of the Lie derivative along the unit vector field $`\partial_t`
+of the time coordinate. This is the velocity of the slices:
+$`\frac{d}{dt} (\alpha_t)_y = (\iota_t^* L_{\partial_t} \alpha)_y`
+({forward}`TauCeti.hasDerivAt_mpullback_prodMk`). For a smooth form, $`L_{\partial_t} \alpha` is
+again a smooth form, the time derivative {forward}`TauCeti.SmoothForm.timeDeriv`. Slices and time
+derivatives commute with pullback along $`id \times f` for a smooth map $`f`
+({forward}`TauCeti.SmoothForm.mpullback_prodMk_mpullback_prodMap`,
+{forward}`TauCeti.SmoothForm.mpullback_prodMk_timeDeriv_mpullback_prodMap`).
 
-Let `X` be a jointly `C²` time-dependent vector field on a finite-dimensional manifold without
-boundary, with suspension `Z = (1, X)` on `ℝ × M`, and let `φ_{s,t}` be its time-dependent flow
-(`TauCeti.timeDependentFlowOf`). The main result is the time-dependent pullback differentiation
-identity
+Let $`X` be a jointly $`C^2` time-dependent vector field on a finite-dimensional manifold without
+boundary, with suspension $`Z = (1, X)` on $`\mathbb{R} \times M`, and let $`\varphi_{s,t}` be its
+time-dependent flow ({name}`TauCeti.timeDependentFlowOf`). The main result is the time-dependent
+pullback differentiation identity
 
-`d/dt (φ_{s,t}^* α_t)ₓ = (φ_{s,t}^* (ι_t^* L_{∂_t} α + L_{X_t} α_t))ₓ`
+$`\frac{d}{dt} (\varphi_{s,t}^* \alpha_t)_x = (\varphi_{s,t}^* (\iota_t^* L_{\partial_t} \alpha + L_{X_t} \alpha_t))_x`
 
-at every time `t` at which the flow from `(s, x)` is defined
-(`TauCeti.hasDerivAt_mpullback_timeDependentFlowOf_mpullback_prodMk`). It extends
-`TauCeti.hasDerivAt_mpullback_timeDependentFlowOf_of_mem`, where the form does not depend on
-time. The proof reads the family through the flow `Ψ` of the suspension: near `(s, x)`,
-`Ψ_r (s, y) = (s + r, φ_{s,s+r} y)`, so `φ_{s,t}^* α_t = ι_s^* (Ψ_{t-s}^* α)` at `x`, whose
-velocity is `ι_s^* Ψ_{t-s}^* L_Z α` by the autonomous identity
-`TauCeti.hasDerivAt_mpullback_flowOf`. The slices of `L_Z α` split as
+at every time $`t` at which the flow from $`(s, x)` is defined
+({forward}`TauCeti.hasDerivAt_mpullback_timeDependentFlowOf_mpullback_prodMk`). It extends
+{name}`TauCeti.hasDerivAt_mpullback_timeDependentFlowOf_of_mem`, where the form does not depend on
+time. The proof reads the family through the flow $`\Psi` of the suspension: near $`(s, x)`,
+$`\Psi_r (s, y) = (s + r, \varphi_{s,s+r} y)`, so
+$`\varphi_{s,t}^* \alpha_t = \iota_s^* (\Psi_{t-s}^* \alpha)` at $`x`, whose velocity is
+$`\iota_s^* \Psi_{t-s}^* L_Z \alpha` by the autonomous identity
+{name}`TauCeti.hasDerivAt_mpullback_flowOf`. The slices of $`L_Z \alpha` split as
 
-`ι_t^* L_Z α = ι_t^* L_{∂_t} α + L_{X_t} α_t`
+$`\iota_t^* L_Z \alpha = \iota_t^* L_{\partial_t} \alpha + L_{X_t} \alpha_t`
 
-(`TauCeti.mpullback_prodMk_mlieDerivForm_timeDependentSuspensionField`), because the Lie derivative
-is additive in the vector field and the slices of the Lie derivative along the vertical field
-`(0, X)` are the Lie derivatives of the slices along `X_t`
-(`TauCeti.mpullback_prodMk_mlieDerivForm_vertical`).
+({forward}`TauCeti.mpullback_prodMk_mlieDerivForm_timeDependentSuspensionField`), because the Lie
+derivative is additive in the vector field and the slices of the Lie derivative along the vertical
+field $`(0, X)` are the Lie derivatives of the slices along $`X_t`
+({forward}`TauCeti.mpullback_prodMk_mlieDerivForm_vertical`).
 
-Integrating the identity gives **Moser's principle** for families of forms: if the rate
-`ι_t^* L_{∂_t} α + L_{X_t} α_t` is `g_t • α_t` for a continuous function `g`, then
-`(φ_{s,t}^* α_t)ₓ = exp (∫ₛᵗ g (u, φ_{s,u} x) du) • (α_s)ₓ` whenever the flow from `(s, x)` is
-defined up to time `t`; it suffices that the rate has this form, and `g` is continuous, at the
-times of an interval containing `s` and `t`
-(`TauCeti.mpullback_timeDependentFlowOf_mpullback_prodMk_apply_eq_exp_integral_smul_of_mem`), and
-for all `s`, `t` and `x` when the suspension is complete
-(`TauCeti.mpullback_timeDependentFlowOf_mpullback_prodMk_apply_eq_exp_integral_smul`). The rate
-only has to be a multiple of the form along the trajectory of `x`, with a coefficient continuous in
-time there
-(`mpullback_timeDependentFlowOf_mpullback_prodMk_apply_eq_exp_integral_smul_of_forall_mem_uIcc`);
+Integrating the identity gives *Moser's principle* for families of forms: if the rate
+$`\iota_t^* L_{\partial_t} \alpha + L_{X_t} \alpha_t` is $`g_t \cdot \alpha_t` for a continuous
+function $`g`, then
+$`(\varphi_{s,t}^* \alpha_t)_x = \exp\left(\int_s^t g(u, \varphi_{s,u} x) \, du\right) \cdot (\alpha_s)_x`
+whenever the flow from $`(s, x)` is defined up to time $`t`; it suffices that the rate has this
+form, and $`g` is continuous, at the times of an interval containing $`s` and $`t`
+({forward}`TauCeti.mpullback_timeDependentFlowOf_mpullback_prodMk_apply_eq_exp_integral_smul_of_mem`),
+and for all $`s`, $`t` and $`x` when the suspension is complete
+({forward}`TauCeti.mpullback_timeDependentFlowOf_mpullback_prodMk_apply_eq_exp_integral_smul`). The
+rate only has to be a multiple of the form along the trajectory of $`x`, with a coefficient
+continuous in time there
+({forward (full := TauCeti.mpullback_timeDependentFlowOf_mpullback_prodMk_apply_eq_exp_integral_smul_of_forall_mem_uIcc)}`mpullback_timeDependentFlowOf_mpullback_prodMk_apply_eq_exp_integral_smul_of_forall_mem_uIcc`);
 this is how the rescaling is computed with a family of forms which is only defined, or only has the
-required shape, near the trajectory. The case
-`g = 0` is the invariance `φ_{s,t}^* α_t = α_s` of Moser's argument for symplectic forms, again
-along the domain of the flow
-(`TauCeti.mpullback_timeDependentFlowOf_mpullback_prodMk_apply_eq_of_mem`) and everywhere for a
-complete suspension (`TauCeti.mpullback_timeDependentFlowOf_mpullback_prodMk_eq`). A nonzero
-`g` is the shape of the rate in Gray's argument for a family of contact forms, where the
-time-dependent field is chosen to make the rate a multiple of the contact form. The invariance
-also holds pointwise: it only needs the rate to vanish along the trajectory of the point, where
-the flow is defined
-(`TauCeti.mpullback_timeDependentFlowOf_mpullback_prodMk_apply_eq_of_forall_mem_uIcc_of_mem`) or
-for a complete suspension
-(`TauCeti.mpullback_timeDependentFlowOf_mpullback_prodMk_apply_eq_of_forall_mem_uIcc`). This is
-how Moser's argument runs with a field cut off away from a region of interest.
+required shape, near the trajectory. The case $`g = 0` is the invariance
+$`\varphi_{s,t}^* \alpha_t = \alpha_s` of Moser's argument for symplectic forms, again along the
+domain of the flow
+({forward}`TauCeti.mpullback_timeDependentFlowOf_mpullback_prodMk_apply_eq_of_mem`) and everywhere
+for a complete suspension ({forward}`TauCeti.mpullback_timeDependentFlowOf_mpullback_prodMk_eq`). A
+nonzero $`g` is the shape of the rate in Gray's argument for a family of contact forms, where the
+time-dependent field is chosen to make the rate a multiple of the contact form. The invariance also
+holds pointwise: it only needs the rate to vanish along the trajectory of the point, where the flow
+is defined
+({forward}`TauCeti.mpullback_timeDependentFlowOf_mpullback_prodMk_apply_eq_of_forall_mem_uIcc_of_mem`)
+or for a complete suspension
+({forward}`TauCeti.mpullback_timeDependentFlowOf_mpullback_prodMk_apply_eq_of_forall_mem_uIcc`).
+This is how Moser's argument runs with a field cut off away from a region of interest.
 
 ## Main results
 
-* `TauCeti.hasDerivAt_mpullback_prodMk`: the slices of `α` have velocity `ι_t^* L_{∂_t} α`.
-* `TauCeti.SmoothForm.mpullback_prodMk_timeDeriv_lineMapFamily`: the velocities of the
-  interpolation `α₀ + c(t) (α₁ - α₀)` are `c'(t) (α₁ - α₀)`.
-* `TauCeti.SmoothForm.timeDeriv`, `TauCeti.SmoothForm.hasDerivAt_mpullback_prodMk_timeDeriv`: the
-  same velocity for a smooth form, as a smooth form on `ℝ × M`.
-* `TauCeti.SmoothForm.mpullback_prodMk_timeDeriv_mpullback_prodMap`: the time derivative of the
-  pullback of a family along `id × f` is the pullback of its time derivative.
-* `TauCeti.hasDerivAt_mpullback_prodMk_comp`: the same velocity for a form on `J × M`, for an open
-  set `J` of times, with the slices read through a map `g : ℝ → J` which is the identity near the
-  time considered.
-* `TauCeti.mpullback_prodMk_mlieDerivForm_mpullback_prodMap`: the form `(g × id)^* β` on `ℝ × M`
-  has the time derivative of `β` at the times near which `g` is the identity, so families over an
-  open set of times can be read as families on `ℝ × M` there.
-* `TauCeti.mpullback_prodMk_mlieDerivForm_vertical`: `ι_t^* L_{(0, X)} α = L_{X_t} α_t`.
-* `TauCeti.mpullback_prodMk_mlieDerivForm_timeDependentSuspensionField`:
-  `ι_t^* L_Z α = ι_t^* L_{∂_t} α + L_{X_t} α_t`.
-* `TauCeti.hasDerivAt_mpullback_timeDependentFlowOf_mpullback_prodMk`: the time derivative of
-  `φ_{s,t}^* α_t` is `φ_{s,t}^* (ι_t^* L_{∂_t} α + L_{X_t} α_t)`.
-* `TauCeti.mpullback_timeDependentFlowOf_mpullback_prodMk_apply_eq_exp_integral_smul_of_mem`: if
-  the rate is `g_t • α_t` at the times of an interval containing `s` and `t`, the flow rescales the
-  slices by `exp (∫ₛᵗ g (u, φ_{s,u} x) du)` where it is defined.
-* `TauCeti.mpullback_timeDependentFlowOf_mpullback_prodMk_apply_eq_exp_integral_smul`: the same
-  everywhere, for a complete suspension.
-* `mpullback_timeDependentFlowOf_mpullback_prodMk_apply_eq_exp_integral_smul_of_forall_mem_uIcc`:
-  the rescaling when the rate is a multiple of the form only along the trajectory of `x`.
-* `TauCeti.mpullback_timeDependentFlowOf_mpullback_prodMk_apply_eq_of_mem`: if the rate vanishes,
-  then `(φ_{s,t}^* α_t)ₓ = (α_s)ₓ` where the flow is defined.
-* `TauCeti.mpullback_timeDependentFlowOf_mpullback_prodMk_eq`: for a complete suspension, if the
-  rate vanishes, then `φ_{s,t}^* α_t = α_s`.
-* `TauCeti.mpullback_timeDependentFlowOf_mpullback_prodMk_apply_eq_of_forall_mem_uIcc_of_mem`: if
-  the rate vanishes along the trajectory of `x` between times `s` and `t`, then
-  `(φ_{s,t}^* α_t)ₓ = (α_s)ₓ` where the flow is defined.
-* `TauCeti.mpullback_timeDependentFlowOf_mpullback_prodMk_apply_eq_of_forall_mem_uIcc`: the same
-  for a complete suspension.
+* {forward}`TauCeti.hasDerivAt_mpullback_prodMk`: the slices of $`\alpha` have velocity
+  $`\iota_t^* L_{\partial_t} \alpha`.
+* {forward}`TauCeti.SmoothForm.mpullback_prodMk_timeDeriv_lineMapFamily`: the velocities of the
+  interpolation $`\alpha_0 + c(t) (\alpha_1 - \alpha_0)` are $`c'(t) (\alpha_1 - \alpha_0)`.
+* {forward}`TauCeti.SmoothForm.timeDeriv`,
+  {forward}`TauCeti.SmoothForm.hasDerivAt_mpullback_prodMk_timeDeriv`: the same velocity for a
+  smooth form, as a smooth form on $`\mathbb{R} \times M`.
+* {forward}`TauCeti.SmoothForm.mpullback_prodMk_timeDeriv_mpullback_prodMap`: the time derivative of
+  the pullback of a family along $`id \times f` is the pullback of its time derivative.
+* {forward}`TauCeti.hasDerivAt_mpullback_prodMk_comp`: the same velocity for a form on
+  $`J \times M`, for an open set $`J` of times, with the slices read through a map
+  $`g : \mathbb{R} \to J` which is the identity near the time considered.
+* {forward}`TauCeti.mpullback_prodMk_mlieDerivForm_mpullback_prodMap`: the form
+  $`(g \times \operatorname{id})^* \beta` on $`\mathbb{R} \times M` has the time derivative of
+  $`\beta` at the times near which $`g` is the identity, so families over an open set of times can
+  be read as families on $`\mathbb{R} \times M` there.
+* {forward}`TauCeti.mpullback_prodMk_mlieDerivForm_vertical`:
+  $`\iota_t^* L_{(0, X)} \alpha = L_{X_t} \alpha_t`.
+* {forward}`TauCeti.mpullback_prodMk_mlieDerivForm_timeDependentSuspensionField`:
+  $`\iota_t^* L_Z \alpha = \iota_t^* L_{\partial_t} \alpha + L_{X_t} \alpha_t`.
+* {forward}`TauCeti.hasDerivAt_mpullback_timeDependentFlowOf_mpullback_prodMk`: the time derivative
+  of $`\varphi_{s,t}^* \alpha_t` is
+  $`\varphi_{s,t}^* (\iota_t^* L_{\partial_t} \alpha + L_{X_t} \alpha_t)`.
+* {forward}`TauCeti.mpullback_timeDependentFlowOf_mpullback_prodMk_apply_eq_exp_integral_smul_of_mem`:
+  if the rate is $`g_t \cdot \alpha_t` at the times of an interval containing $`s` and $`t`, the
+  flow rescales the slices by $`\exp\left(\int_s^t g(u, \varphi_{s,u} x) \, du\right)` where it is
+  defined.
+* {forward}`TauCeti.mpullback_timeDependentFlowOf_mpullback_prodMk_apply_eq_exp_integral_smul`: the
+  same everywhere, for a complete suspension.
+* {forward (full := TauCeti.mpullback_timeDependentFlowOf_mpullback_prodMk_apply_eq_exp_integral_smul_of_forall_mem_uIcc)}`mpullback_timeDependentFlowOf_mpullback_prodMk_apply_eq_exp_integral_smul_of_forall_mem_uIcc`:
+  the rescaling when the rate is a multiple of the form only along the trajectory of $`x`.
+* {forward}`TauCeti.mpullback_timeDependentFlowOf_mpullback_prodMk_apply_eq_of_mem`: if the rate
+  vanishes, then $`(\varphi_{s,t}^* \alpha_t)_x = (\alpha_s)_x` where the flow is defined.
+* {forward}`TauCeti.mpullback_timeDependentFlowOf_mpullback_prodMk_eq`: for a complete suspension,
+  if the rate vanishes, then $`\varphi_{s,t}^* \alpha_t = \alpha_s`.
+* {forward}`TauCeti.mpullback_timeDependentFlowOf_mpullback_prodMk_apply_eq_of_forall_mem_uIcc_of_mem`:
+  if the rate vanishes along the trajectory of $`x` between times $`s` and $`t`, then
+  $`(\varphi_{s,t}^* \alpha_t)_x = (\alpha_s)_x` where the flow is defined.
+* {forward}`TauCeti.mpullback_timeDependentFlowOf_mpullback_prodMk_apply_eq_of_forall_mem_uIcc`: the
+  same for a complete suspension.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer, 2012, Chapter 22 (the
+* John M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer, 2012, Chapter 22 (the
   derivative of pullbacks of a time-dependent family of forms along a time-dependent flow, in
   Moser's proof of the Darboux theorem, Theorem 22.13).
-* Hansjörg Geiges, *An Introduction to Contact Topology*, Cambridge University Press, 2008,
+* Hansjörg Geiges, _An Introduction to Contact Topology_, Cambridge University Press, 2008,
   Theorem 2.2.2 (Gray stability, whose proof differentiates the same pullbacks).
 -/
 
@@ -137,10 +150,10 @@ variable {E H M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
 /-! ### Slices of Lie derivatives -/
 
 omit [FiniteDimensional ℝ E] [T2Space M] in
-/-- **Time derivatives of slices.** For a form `α` on `ℝ × M` differentiable at `(t, x)`, the
-slices `ι_u^* α`, pulled back along the inclusions `ι_u : y ↦ (u, y)`, have velocity
-`ι_t^* (L_{∂_t} α)` at `x` at time `t`, where `∂_t = (1, 0)` is the unit vector field of the time
-coordinate. -/
+/-- *Time derivatives of slices.* For a form {lean}`α` on $`\mathbb{R} \times M` differentiable at
+$`(t, x)`, the slices $`\iota_u^* \alpha`, pulled back along the inclusions
+$`\iota_u : y \mapsto (u, y)`, have velocity $`\iota_t^* (L_{\partial_t} \alpha)` at {lean}`x` at
+time {lean}`t`, where $`\partial_t = (1, 0)` is the unit vector field of the time coordinate. -/
 theorem hasDerivAt_mpullback_prodMk (t : ℝ) (x : M)
     (hα : MDifferentiableAt (𝓘(ℝ, ℝ).prod I)
       ((𝓘(ℝ, ℝ).prod I).prod 𝓘(ℝ, (ℝ × E) [⋀^Fin k]→L[ℝ] F))
@@ -181,8 +194,9 @@ section Opens
 variable {J : TopologicalSpace.Opens ℝ}
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [T2Space M] [IsManifold I 2 M] in
-/-- A `C²` map `g : ℝ → J` which is the identity near `a`, translated to start at `a` and paired
-with a constant point of `M`, moves with the velocity `∂_t = (1, 0)` at time `0`. -/
+/-- A $`C^2` map $`g : \mathbb{R} \to J` which is the identity near {lean}`a`, translated to start
+at {lean}`a` and paired with a constant point of {lean}`M`, moves with the velocity
+$`\partial_t = (1, 0)` at time $`0`. -/
 private theorem hasMFDerivAt_prodMk_comp_add {g : ℝ → J} (hg : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) 2 g)
     {a : ℝ} (ha : (fun v ↦ (g v : ℝ)) =ᶠ[𝓝 a] id) (y : M) :
     HasMFDerivAt 𝓘(ℝ, ℝ) (𝓘(ℝ, ℝ).prod I) (fun r ↦ (g (a + r), y)) 0
@@ -210,12 +224,15 @@ private theorem hasMFDerivAt_prodMk_comp_add {g : ℝ → J} (hg : ContMDiff �
   exact Eq.trans (b := ((r, 0) : ℝ × E)) (Prod.ext (hhd r) rfl) hv.symm
 
 omit [FiniteDimensional ℝ E] [T2Space M] in
-/-- **Time derivatives of slices over an open set of times.** Let `β` be a form on `J × M`, for an
-open set `J` of times, representing the family of its slices `β_t = ι_t^* β`, `t ∈ J`. Read the
-slices through a `C²` map `g : ℝ → J` which is the identity near `u`. If `β` is differentiable at
-`(g u, x)`, then `v ↦ (β_{g v})ₓ` has velocity `ι_{g u}^* (L_{∂_t} β)` at `x` at time `u`, where
-`∂_t = (1, 0)` is the unit vector field of the time coordinate. This is
-`TauCeti.hasDerivAt_mpullback_prodMk` for families which are only defined at the times of `J`. -/
+/-- *Time derivatives of slices over an open set of times.* Let {lean}`β` be a form on
+$`J \times M`, for an open set {lean}`J` of times, representing the family of its slices
+$`\beta_t = \iota_t^* \beta`, $`t \in J`. Read the slices through a $`C^2` map
+$`g : \mathbb{R} \to J` which is the identity near {lean}`u`. If {lean}`β` is differentiable at
+{lean}`(g u, x)`, then $`v \mapsto (\beta_{g v})_x` has velocity
+$`\iota_{g(u)}^* (L_{\partial_t} \beta)` at {lean}`x` at time {lean}`u`, where
+$`\partial_t = (1, 0)` is the unit vector field of the time coordinate. This is
+{name}`TauCeti.hasDerivAt_mpullback_prodMk` for families which are only defined at the times of
+{lean}`J`. -/
 theorem hasDerivAt_mpullback_prodMk_comp {β : RoughForm (𝓘(ℝ, ℝ).prod I) (J × M) F k}
     {g : ℝ → J} (hg : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) 2 g) {u : ℝ}
     (hu : (fun v ↦ (g v : ℝ)) =ᶠ[𝓝 u] id) (x : M)
@@ -262,11 +279,13 @@ theorem hasDerivAt_mpullback_prodMk_comp {β : RoughForm (𝓘(ℝ, ℝ).prod I)
     (HasDerivAt.comp_sub_const (x := u) (a := u) (by rwa [sub_self]))
 
 omit [FiniteDimensional ℝ E] [T2Space M] in
-/-- **Reading a family over an open set of times through a map of `ℝ`.** For a smooth map
-`g : ℝ → J` which is the identity near `u`, the smooth form `(g × id)^* β` on `ℝ × M` represents
-the family of slices `β_{g t}`, and its time derivative at time `u` is that of `β` at `g u`:
-`ι_u^* L_{∂_t} ((g × id)^* β) = ι_{g u}^* L_{∂_t} β`. This transfers statements about families on
-`ℝ × M` to families defined only at the times of `J`, near the times where `g` is the identity. -/
+/-- *Reading a family over an open set of times through a map of $`\mathbb{R}`.* For a smooth map
+$`g : \mathbb{R} \to J` which is the identity near {lean}`u`, the smooth form
+$`(g \times \operatorname{id})^* \beta` on $`\mathbb{R} \times M` represents the family of slices
+$`\beta_{g t}`, and its time derivative at time {lean}`u` is that of {lean}`β` at {lean}`g u`:
+$`\iota_u^* L_{\partial_t} ((g \times \operatorname{id})^* \beta) = \iota_{g(u)}^* L_{\partial_t} \beta`.
+This transfers statements about families on $`\mathbb{R} \times M` to families defined only at the
+times of {lean}`J`, near the times where {lean}`g` is the identity. -/
 theorem mpullback_prodMk_mlieDerivForm_mpullback_prodMap
     (β : SmoothForm (𝓘(ℝ, ℝ).prod I) (J × M) F k) {g : ℝ → J}
     (hg : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ∞ g) {u : ℝ} (hu : (fun v ↦ (g v : ℝ)) =ᶠ[𝓝 u] id) :
@@ -289,10 +308,11 @@ end Opens
 /-! ### The time derivative of a smooth family -/
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [T2Space M] in
-/-- The **time derivative** `∂_t α` of a smooth form `α` on `ℝ × M`, which represents the
-time-dependent family of its slices `α_t = ι_t^* α`: the Lie derivative `L_{∂_t} α` along the unit
-vector field `∂_t = (1, 0)` of the time coordinate. It is again a smooth form, and its slices are
-the velocities of the slices of `α` (`TauCeti.SmoothForm.hasDerivAt_mpullback_prodMk_timeDeriv`). -/
+/-- The *time derivative* $`\partial_t \alpha` of a smooth form {lean}`α` on $`\mathbb{R} \times M`,
+which represents the time-dependent family of its slices $`\alpha_t = \iota_t^* \alpha`: the Lie
+derivative $`L_{\partial_t} \alpha` along the unit vector field $`\partial_t = (1, 0)` of the time
+coordinate. It is again a smooth form, and its slices are the velocities of the slices of {lean}`α`
+({forward}`TauCeti.SmoothForm.hasDerivAt_mpullback_prodMk_timeDeriv`). -/
 def SmoothForm.timeDeriv (α : SmoothForm (𝓘(ℝ, ℝ).prod I) (ℝ × M) F k) :
     SmoothForm (𝓘(ℝ, ℝ).prod I) (ℝ × M) F k :=
   ⟨mlieDerivForm (fun _ ↦ ((1 : ℝ), (0 : E))) α.val, SmoothForm.mlieDerivForm_mem_smoothBundleForms
@@ -301,7 +321,7 @@ def SmoothForm.timeDeriv (α : SmoothForm (𝓘(ℝ, ℝ).prod I) (ℝ × M) F k
       ((contMDiff_zeroSection ℝ (TangentSpace I)).comp contMDiff_snd))⟩
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [T2Space M] in
-/-- The underlying form of the time derivative is the Lie derivative along `∂_t`. -/
+/-- The underlying form of the time derivative is the Lie derivative along $`\partial_t`. -/
 @[simp]
 theorem SmoothForm.coe_timeDeriv (α : SmoothForm (𝓘(ℝ, ℝ).prod I) (ℝ × M) F k) :
     α.timeDeriv.val = mlieDerivForm (fun _ ↦ ((1 : ℝ), (0 : E))) α.val :=
@@ -309,7 +329,7 @@ theorem SmoothForm.coe_timeDeriv (α : SmoothForm (𝓘(ℝ, ℝ).prod I) (ℝ �
 
 omit [FiniteDimensional ℝ E] [T2Space M] in
 /-- The slices of the time derivative are the velocities of the slices:
-`d/dt (α_t)ₓ = ((∂_t α)_t)ₓ`. -/
+$`\frac{d}{dt} (\alpha_t)_x = ((\partial_t \alpha)_t)_x`. -/
 theorem SmoothForm.hasDerivAt_mpullback_prodMk_timeDeriv
     (α : SmoothForm (𝓘(ℝ, ℝ).prod I) (ℝ × M) F k) (t : ℝ) (x : M) :
     HasDerivAt (F := E [⋀^Fin k]→L[ℝ] F)
@@ -320,8 +340,8 @@ theorem SmoothForm.hasDerivAt_mpullback_prodMk_timeDeriv
     hasDerivAt_mpullback_prodMk t x (α.mdifferentiableAt (t, x))
 
 omit [FiniteDimensional ℝ E] [T2Space M] in
-/-- The slices of the time derivative of the interpolation `α₀ + c(t) (α₁ - α₀)`
-(`TauCeti.SmoothForm.lineMapFamily`) are `c'(t) (α₁ - α₀)`. -/
+/-- The slices of the time derivative of the interpolation $`\alpha_0 + c(t) (\alpha_1 - \alpha_0)`
+({name}`TauCeti.SmoothForm.lineMapFamily`) are $`c'(t) (\alpha_1 - \alpha_0)`. -/
 @[simp]
 theorem SmoothForm.mpullback_prodMk_timeDeriv_lineMapFamily (α₀ α₁ : SmoothForm I M F k)
     {c : ℝ → ℝ} (hc : ContDiff ℝ ∞ c) (t : ℝ) :
@@ -346,8 +366,9 @@ variable {E' H' M' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [Topolo
   [IsManifold I' 2 M']
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [T2Space M] [I'.Boundaryless] in
-/-- The slices of the pullback of a family of forms along `id × f` are the pullbacks along `f` of
-the slices: `ι_t^* (id × f)^* α = f^* ι_t^* α`. -/
+/-- The slices of the pullback of a family of forms along $`id \times f` are the pullbacks along
+{lean}`f` of the slices: $`\iota_t^* (\operatorname{id} \times f)^* \alpha = f^* \iota_t^* \alpha`.
+-/
 theorem SmoothForm.mpullback_prodMk_mpullback_prodMap (f : M → M') (hf : ContMDiff I I' ∞ f)
     (α : SmoothForm (𝓘(ℝ, ℝ).prod I') (ℝ × M') F k) (t : ℝ) :
     SmoothForm.mpullback (Prod.mk t) (contMDiff_const.prodMk contMDiff_id)
@@ -358,8 +379,9 @@ theorem SmoothForm.mpullback_prodMk_mpullback_prodMap (f : M → M') (hf : ContM
     (contMDiff_id.prodMap hf) hf (contMDiff_const.prodMk contMDiff_id) rfl α
 
 omit [FiniteDimensional ℝ E] [T2Space M] in
-/-- **The time derivative commutes with pullback along `id × f`.** The slices of the time
-derivative of `(id × f)^* α` are the pullbacks along `f` of the slices of `∂_t α`. -/
+/-- *The time derivative commutes with pullback along $`id \times f`.* The slices of the time
+derivative of $`(\operatorname{id} \times f)^* \alpha` are the pullbacks along {lean}`f` of the
+slices of $`\partial_t \alpha`. -/
 theorem SmoothForm.mpullback_prodMk_timeDeriv_mpullback_prodMap (f : M → M')
     (hf : ContMDiff I I' ∞ f) (α : SmoothForm (𝓘(ℝ, ℝ).prod I') (ℝ × M') F k) (t : ℝ) :
     SmoothForm.mpullback (Prod.mk t) (contMDiff_const.prodMk contMDiff_id)
@@ -399,10 +421,11 @@ variable (hX : ContMDiff (𝓘(ℝ, ℝ).prod I) I.tangent 2
   (fun p : ℝ × M ↦ (⟨p.2, X p.1 p.2⟩ : TangentBundle I M)))
 include hX
 
-/-- **Slices of Lie derivatives along vertical fields.** For a jointly `C²` time-dependent vector
-field `X` and a form `α` on `ℝ × M` which is `C¹` at `(t, x)`, the slice at time `t` of the Lie
-derivative of `α` along the vertical field `(0, X)` is the Lie derivative of the slice
-`α_t = ι_t^* α` along `X_t`: `ι_t^* L_{(0, X)} α = L_{X_t} α_t` at `x`. -/
+/-- *Slices of Lie derivatives along vertical fields.* For a jointly $`C^2` time-dependent vector
+field {lean}`X` and a form {lean}`α` on $`\mathbb{R} \times M` which is $`C^1` at $`(t, x)`, the
+slice at time {lean}`t` of the Lie derivative of {lean}`α` along the vertical field $`(0, X)` is the
+Lie derivative of the slice $`\alpha_t = \iota_t^* \alpha` along $`X_t`:
+$`\iota_t^* L_{(0, X)} \alpha = L_{X_t} \alpha_t` at {lean}`x`. -/
 theorem mpullback_prodMk_mlieDerivForm_vertical (t : ℝ) (x : M)
     (hα : ContMDiffAt (𝓘(ℝ, ℝ).prod I) ((𝓘(ℝ, ℝ).prod I).prod 𝓘(ℝ, (ℝ × E) [⋀^Fin k]→L[ℝ] F)) 1
       (fun p ↦ TotalSpace.mk' ((ℝ × E) [⋀^Fin k]→L[ℝ] F) p (α p)) (t, x)) :
@@ -478,10 +501,11 @@ theorem mpullback_prodMk_mlieDerivForm_vertical (t : ℝ) (x : M)
   exact (mpullback_apply_eq_compContinuousLinearMapCLM _ _ x).trans
     (hL.unique (hR.congr_of_eventuallyEq heq))
 
-/-- **Slices of Lie derivatives along the suspension.** For a jointly `C²` time-dependent vector
-field `X` with suspension `Z = (1, X)` and a form `α` on `ℝ × M` which is `C¹` at `(t, x)`, the
-slice at time `t` of `L_Z α` is the time derivative of `α` plus the Lie derivative of the slice
-along `X_t`: `ι_t^* L_Z α = ι_t^* L_{∂_t} α + L_{X_t} α_t` at `x`. -/
+/-- *Slices of Lie derivatives along the suspension.* For a jointly $`C^2` time-dependent vector
+field {lean}`X` with suspension $`Z = (1, X)` and a form {lean}`α` on $`\mathbb{R} \times M` which
+is $`C^1` at $`(t, x)`, the slice at time {lean}`t` of $`L_Z \alpha` is the time derivative of
+{lean}`α` plus the Lie derivative of the slice along $`X_t`:
+$`\iota_t^* L_Z \alpha = \iota_t^* L_{\partial_t} \alpha + L_{X_t} \alpha_t` at {lean}`x`. -/
 theorem mpullback_prodMk_mlieDerivForm_timeDependentSuspensionField (t : ℝ) (x : M)
     (hα : ContMDiffAt (𝓘(ℝ, ℝ).prod I) ((𝓘(ℝ, ℝ).prod I).prod 𝓘(ℝ, (ℝ × E) [⋀^Fin k]→L[ℝ] F)) 1
       (fun p ↦ TotalSpace.mk' ((ℝ × E) [⋀^Fin k]→L[ℝ] F) p (α p)) (t, x)) :
@@ -511,10 +535,12 @@ theorem mpullback_prodMk_mlieDerivForm_timeDependentSuspensionField (t : ℝ) (x
 
 /-! ### Pullbacks of families along time-dependent flows -/
 
-/-- The velocity of `φ_{s,u}^* α_u` at a time `t` at which the flow from `(s, x)` is defined is
-`φ_{s,t}^* ι_t^* L_Z α`, where `Z` is the suspension. Near `(s, x)` the flow of `Z` is
-`Ψ_r (u, y) = (u + r, φ_{u,u+r} y)`, so for `u` near `t` the pullback `φ_{s,u}^* α_u` at `x` is
-`ι_s^* Ψ_{u-s}^* α`, and the velocity of `Ψ_r^* α` is `Ψ_r^* L_Z α`. -/
+/-- The velocity of $`\varphi_{s,u}^* \alpha_u` at a time {lean}`t` at which the flow from $`(s, x)`
+is defined is $`\varphi_{s,t}^* \iota_t^* L_Z \alpha`, where $`Z` is the suspension. Near $`(s, x)`
+the flow of $`Z` is $`\Psi_r (u, y) = (u + r, \varphi_{u,u+r} y)`, so for $`u` near {lean}`t` the
+pullback $`\varphi_{s,u}^* \alpha_u` at {lean}`x` is $`\iota_s^* \Psi_{u-s}^* \alpha`, and the
+velocity of $`\Psi_r^* \alpha` is $`\Psi_r^* L_Z \alpha`.
+-/
 private theorem hasDerivAt_mpullback_timeDependentFlowOf_mpullback_prodMk_suspension
     {s t : ℝ} {x : M} (h : ((s, t), x) ∈ timeDependentFlowDomain X)
     (hα : MDifferentiableAt (𝓘(ℝ, ℝ).prod I)
@@ -572,12 +598,13 @@ private theorem hasDerivAt_mpullback_timeDependentFlowOf_mpullback_prodMk_suspen
     t s
   exact (hd.congr_of_eventuallyEq (hkey α)).congr_deriv (hkey _).self_of_nhds.symm
 
-/-- **The time-dependent pullback differentiation identity.** Let `X` be a jointly `C²`
-time-dependent vector field with time-dependent flow `φ`, defined at `x` from time `s` to time
-`t`, and let `α` be a form on `ℝ × M`, `C¹` at `(t, φ_{s,t} x)`, with slices `α_u = ι_u^* α`.
-Then the pullbacks `(φ_{s,u}^* α_u)ₓ` have velocity
-`(φ_{s,t}^* (ι_t^* L_{∂_t} α + L_{X_t} α_t))ₓ` at time `t`: the time derivative of the family
-plus the Lie derivative along the field at the current time. -/
+/-- *The time-dependent pullback differentiation identity.* Let {lean}`X` be a jointly $`C^2`
+time-dependent vector field with time-dependent flow $`\varphi`, defined at {lean}`x` from time
+{lean}`s` to time {lean}`t`, and let {lean}`α` be a form on $`\mathbb{R} \times M`, $`C^1` at
+$`(t, \varphi_{s,t} x)`, with slices $`\alpha_u = \iota_u^* \alpha`. Then the pullbacks
+$`(\varphi_{s,u}^* \alpha_u)_x` have velocity
+$`(\varphi_{s,t}^* (\iota_t^* L_{\partial_t} \alpha + L_{X_t} \alpha_t))_x` at time {lean}`t`: the
+time derivative of the family plus the Lie derivative along the field at the current time. -/
 theorem hasDerivAt_mpullback_timeDependentFlowOf_mpullback_prodMk {s t : ℝ} {x : M}
     (h : ((s, t), x) ∈ timeDependentFlowDomain X)
     (hα : ContMDiffAt (𝓘(ℝ, ℝ).prod I) ((𝓘(ℝ, ℝ).prod I).prod 𝓘(ℝ, (ℝ × E) [⋀^Fin k]→L[ℝ] F)) 1
@@ -600,14 +627,15 @@ theorem hasDerivAt_mpullback_timeDependentFlowOf_mpullback_prodMk {s t : ℝ} {x
             (mlieDerivForm (fun _ ↦ ((1 : ℝ), (0 : E))) α) +
           mlieDerivForm (X t) (mpullback I (𝓘(ℝ, ℝ).prod I) (Prod.mk t) α)) x).symm)
 
-/-- **Moser's principle for families of forms along a trajectory**, with a rescaling rate. Let
-`X` be a jointly `C²` time-dependent vector field with time-dependent flow `φ`, defined at `x` from
-time `s` to time `t`, and let `α` be a form on `ℝ × M` with slices `α_u = ι_u^* α`, which is `C¹`
-along the trajectory of `x`. If, for every time `u` between `s` and `t`, the rate
-`ι_u^* L_{∂_t} α + L_{X_u} α_u` at the point `φ_{s,u} x` is `g u` times `α_u` there, for a
-function `g` continuous between `s` and `t`, then
-`(φ_{s,t}^* α_t)ₓ = exp (∫ₛᵗ g u du) • (α_s)ₓ`. Nothing is assumed away from the trajectory of
-`x`, nor at other times. -/
+/-- *Moser's principle for families of forms along a trajectory*, with a rescaling rate. Let
+{lean}`X` be a jointly $`C^2` time-dependent vector field with time-dependent flow $`\varphi`,
+defined at {lean}`x` from time {lean}`s` to time {lean}`t`, and let {lean}`α` be a form on
+$`\mathbb{R} \times M` with slices $`\alpha_u = \iota_u^* \alpha`, which is $`C^1` along the
+trajectory of {lean}`x`. If, for every time $`u` between {lean}`s` and {lean}`t`, the rate
+$`\iota_u^* L_{\partial_t} \alpha + L_{X_u} \alpha_u` at the point $`\varphi_{s,u} x` is $`g(u)`
+times $`\alpha_u` there, for a function {lean}`g` continuous between {lean}`s` and {lean}`t`, then
+$`(\varphi_{s,t}^* \alpha_t)_x = \exp\left(\int_s^t g(u) \, du\right) \cdot (\alpha_s)_x`. Nothing
+is assumed away from the trajectory of {lean}`x`, nor at other times. -/
 theorem mpullback_timeDependentFlowOf_mpullback_prodMk_apply_eq_exp_integral_smul_of_forall_mem_uIcc
     {s t : ℝ} {x : M} (h : ((s, t), x) ∈ timeDependentFlowDomain X) {g : ℝ → ℝ}
     (hg : ContinuousOn g (uIcc s t))
@@ -640,14 +668,16 @@ theorem mpullback_timeDependentFlowOf_mpullback_prodMk_apply_eq_exp_integral_smu
   exact eq_exp_integral_smul_of_hasDerivWithinAt_smul (V := E [⋀^Fin k]→L[ℝ] F) ordConnected_uIcc
     hg hP left_mem_uIcc right_mem_uIcc
 
-/-- **Moser's principle for families of forms**, along the domain of the flow, on an interval of
-times. Let `X` be a jointly `C²` time-dependent vector field with time-dependent flow `φ`,
-defined at `x` from time `s` to time `t`, and let `α` be a `C¹` form on `ℝ × M` with slices
-`α_u = ι_u^* α`. Let `T` be an interval of times containing `s` and `t`. If the rate
-`ι_u^* L_{∂_t} α + L_{X_u} α_u` is `g_u • α_u` at every time `u ∈ T`, for a function `g` on
-`ℝ × M` continuous on `T × M`, then the flow rescales the slices:
-`(φ_{s,t}^* α_t)ₓ = exp (∫ₛᵗ g (u, φ_{s,u} x) du) • (α_s)ₓ`. Nothing is assumed at times outside
-`T`. -/
+/-- *Moser's principle for families of forms*, along the domain of the flow, on an interval of
+times. Let {lean}`X` be a jointly $`C^2` time-dependent vector field with time-dependent flow
+$`\varphi`, defined at {lean}`x` from time {lean}`s` to time {lean}`t`, and let {lean}`α` be a
+$`C^1` form on $`\mathbb{R} \times M` with slices $`\alpha_u = \iota_u^* \alpha`. Let {lean}`T` be
+an interval of times containing {lean}`s` and {lean}`t`. If the rate
+$`\iota_u^* L_{\partial_t} \alpha + L_{X_u} \alpha_u` is $`g_u \cdot \alpha_u` at every time
+$`u \in T`, for a function {lean}`g` on $`\mathbb{R} \times M` continuous on $`T \times M`, then the
+flow rescales the slices:
+$`(\varphi_{s,t}^* \alpha_t)_x = \exp\left(\int_s^t g(u, \varphi_{s,u} x) \, du\right) \cdot (\alpha_s)_x`.
+Nothing is assumed at times outside {lean}`T`. -/
 theorem mpullback_timeDependentFlowOf_mpullback_prodMk_apply_eq_exp_integral_smul_of_mem
     {T : Set ℝ} (hT : T.OrdConnected) {g : ℝ × M → ℝ} (hg : ContinuousOn g (T ×ˢ univ))
     (hα : ContMDiff (𝓘(ℝ, ℝ).prod I) ((𝓘(ℝ, ℝ).prod I).prod 𝓘(ℝ, (ℝ × E) [⋀^Fin k]→L[ℝ] F)) 1
@@ -670,12 +700,14 @@ theorem mpullback_timeDependentFlowOf_mpullback_prodMk_apply_eq_exp_integral_smu
       (by fun_prop : Continuous fun τ : ℝ ↦ ((s, τ), x)).continuousOn fun _ hτ ↦ hJ hτ))
     fun _ hτ ↦ ⟨hsub hτ, mem_univ _⟩
 
-/-- **Moser's principle along a trajectory**, along the domain of the flow. Let `X` be a jointly
-`C²` time-dependent vector field with time-dependent flow `φ`, defined at `x` from time `s` to time
-`t`, and let `α` be a form on `ℝ × M` with slices `α_u = ι_u^* α`, which is `C¹` along the
-trajectory of `x`. If the rate `ι_u^* L_{∂_t} α + L_{X_u} α_u` vanishes at the point `φ_{s,u} x`
-for every time `u` between `s` and `t`, then `(φ_{s,t}^* α_t)ₓ = (α_s)ₓ`. Nothing is assumed away
-from the trajectory of `x`. -/
+/-- *Moser's principle along a trajectory*, along the domain of the flow. Let {lean}`X` be a jointly
+$`C^2` time-dependent vector field with time-dependent flow $`\varphi`, defined at {lean}`x` from
+time {lean}`s` to time {lean}`t`, and let {lean}`α` be a form on $`\mathbb{R} \times M` with slices
+$`\alpha_u = \iota_u^* \alpha`, which is $`C^1` along the trajectory of {lean}`x`. If the rate
+$`\iota_u^* L_{\partial_t} \alpha + L_{X_u} \alpha_u` vanishes at the point $`\varphi_{s,u} x` for
+every time $`u` between {lean}`s` and {lean}`t`, then
+$`(\varphi_{s,t}^* \alpha_t)_x = (\alpha_s)_x`. Nothing is assumed away from the trajectory of
+{lean}`x`. -/
 theorem mpullback_timeDependentFlowOf_mpullback_prodMk_apply_eq_of_forall_mem_uIcc_of_mem
     {s t : ℝ} {x : M} (h : ((s, t), x) ∈ timeDependentFlowDomain X)
     (hα : ∀ u ∈ uIcc s t, ContMDiffAt (𝓘(ℝ, ℝ).prod I)
@@ -692,10 +724,12 @@ theorem mpullback_timeDependentFlowOf_mpullback_prodMk_apply_eq_of_forall_mem_uI
     mpullback_timeDependentFlowOf_mpullback_prodMk_apply_eq_exp_integral_smul_of_forall_mem_uIcc
       hX h (g := 0) continuousOn_const hα fun u hu ↦ by rw [hL u hu, Pi.zero_apply, zero_smul]
 
-/-- **Moser's principle for families of forms**, invariance case along the domain of the flow.
-Let `X` be a jointly `C²` time-dependent vector field with time-dependent flow `φ`, defined at `x`
-from time `s` to time `t`, and let `α` be a `C¹` form on `ℝ × M` with slices `α_t = ι_t^* α`. If
-`ι_t^* L_{∂_t} α + L_{X_t} α_t = 0` for every time `t`, then `(φ_{s,t}^* α_t)ₓ = (α_s)ₓ`. -/
+/-- *Moser's principle for families of forms*, invariance case along the domain of the flow. Let
+{lean}`X` be a jointly $`C^2` time-dependent vector field with time-dependent flow $`\varphi`,
+defined at {lean}`x` from time {lean}`s` to time {lean}`t`, and let {lean}`α` be a $`C^1` form on
+$`\mathbb{R} \times M` with slices $`\alpha_t = \iota_t^* \alpha`. If
+$`\iota_t^* L_{\partial_t} \alpha + L_{X_t} \alpha_t = 0` for every time {lean}`t`, then
+$`(\varphi_{s,t}^* \alpha_t)_x = (\alpha_s)_x`. -/
 theorem mpullback_timeDependentFlowOf_mpullback_prodMk_apply_eq_of_mem
     (hα : ContMDiff (𝓘(ℝ, ℝ).prod I) ((𝓘(ℝ, ℝ).prod I).prod 𝓘(ℝ, (ℝ × E) [⋀^Fin k]→L[ℝ] F)) 1
       (fun p ↦ TotalSpace.mk' ((ℝ × E) [⋀^Fin k]→L[ℝ] F) p (α p)))
@@ -711,11 +745,13 @@ theorem mpullback_timeDependentFlowOf_mpullback_prodMk_apply_eq_of_mem
 variable (hc : IsCompleteVectorField (timeDependentSuspensionField X))
 include hc
 
-/-- **Moser's principle for families of forms.** Let `X` be a jointly `C²` time-dependent vector
-field with complete suspension and time-dependent flow `φ`, and let `α` be a `C¹` form on `ℝ × M`
-with slices `α_t = ι_t^* α`. If the rate `ι_t^* L_{∂_t} α + L_{X_t} α_t` is `g_t • α_t` for a
-continuous function `g` on `ℝ × M`, then the flow rescales the slices:
-`(φ_{s,t}^* α_t)ₓ = exp (∫ₛᵗ g (u, φ_{s,u} x) du) • (α_s)ₓ`. -/
+/-- *Moser's principle for families of forms.* Let {lean}`X` be a jointly $`C^2` time-dependent
+vector field with complete suspension and time-dependent flow $`\varphi`, and let {lean}`α` be a
+$`C^1` form on $`\mathbb{R} \times M` with slices $`\alpha_t = \iota_t^* \alpha`. If the rate
+$`\iota_t^* L_{\partial_t} \alpha + L_{X_t} \alpha_t` is $`g_t \cdot \alpha_t` for a continuous
+function {lean}`g` on $`\mathbb{R} \times M`, then the flow rescales the slices:
+$`(\varphi_{s,t}^* \alpha_t)_x = \exp\left(\int_s^t g(u, \varphi_{s,u} x) \, du\right) \cdot (\alpha_s)_x`.
+-/
 theorem mpullback_timeDependentFlowOf_mpullback_prodMk_apply_eq_exp_integral_smul
     {g : ℝ × M → ℝ} (hg : Continuous g)
     (hα : ContMDiff (𝓘(ℝ, ℝ).prod I) ((𝓘(ℝ, ℝ).prod I).prod 𝓘(ℝ, (ℝ × E) [⋀^Fin k]→L[ℝ] F)) 1
@@ -732,10 +768,11 @@ theorem mpullback_timeDependentFlowOf_mpullback_prodMk_apply_eq_exp_integral_smu
     ordConnected_univ hg.continuousOn hα (fun t _ ↦ hL t) (mem_univ s) (mem_univ t)
     ((timeDependentFlowDomain_eq_univ hc).symm ▸ mem_univ _)
 
-/-- **Moser's principle for families of forms**, invariance case. Let `X` be a jointly `C²`
-time-dependent vector field with complete suspension and time-dependent flow `φ`, and let `α` be
-a `C¹` form on `ℝ × M` with slices `α_t = ι_t^* α`. If `ι_t^* L_{∂_t} α + L_{X_t} α_t = 0` for
-every time `t`, then `φ_{s,t}^* α_t = α_s` for all times `s` and `t`. -/
+/-- *Moser's principle for families of forms*, invariance case. Let {lean}`X` be a jointly $`C^2`
+time-dependent vector field with complete suspension and time-dependent flow $`\varphi`, and let
+{lean}`α` be a $`C^1` form on $`\mathbb{R} \times M` with slices $`\alpha_t = \iota_t^* \alpha`. If
+$`\iota_t^* L_{\partial_t} \alpha + L_{X_t} \alpha_t = 0` for every time {lean}`t`, then
+$`\varphi_{s,t}^* \alpha_t = \alpha_s` for all times {lean}`s` and {lean}`t`. -/
 theorem mpullback_timeDependentFlowOf_mpullback_prodMk_eq
     (hα : ContMDiff (𝓘(ℝ, ℝ).prod I) ((𝓘(ℝ, ℝ).prod I).prod 𝓘(ℝ, (ℝ × E) [⋀^Fin k]→L[ℝ] F)) 1
       (fun p ↦ TotalSpace.mk' ((ℝ × E) [⋀^Fin k]→L[ℝ] F) p (α p)))
@@ -749,11 +786,13 @@ theorem mpullback_timeDependentFlowOf_mpullback_prodMk_eq
   exact mpullback_timeDependentFlowOf_mpullback_prodMk_apply_eq_of_mem hX hα hL
     ((timeDependentFlowDomain_eq_univ hc).symm ▸ mem_univ _)
 
-/-- **Moser's principle along a trajectory**, for a complete suspension. Let `X` be a jointly
-`C²` time-dependent vector field with complete suspension and time-dependent flow `φ`, and let `α`
-be a form on `ℝ × M` with slices `α_u = ι_u^* α`, which is `C¹` along the trajectory of `x`. If the
-rate `ι_u^* L_{∂_t} α + L_{X_u} α_u` vanishes at the point `φ_{s,u} x` for every time `u` between
-`s` and `t`, then `(φ_{s,t}^* α_t)ₓ = (α_s)ₓ`. -/
+/-- *Moser's principle along a trajectory*, for a complete suspension. Let {lean}`X` be a jointly
+$`C^2` time-dependent vector field with complete suspension and time-dependent flow $`\varphi`, and
+let {lean}`α` be a form on $`\mathbb{R} \times M` with slices $`\alpha_u = \iota_u^* \alpha`, which
+is $`C^1` along the trajectory of {lean}`x`. If the rate
+$`\iota_u^* L_{\partial_t} \alpha + L_{X_u} \alpha_u` vanishes at the point $`\varphi_{s,u} x` for
+every time $`u` between {lean}`s` and {lean}`t`, then
+$`(\varphi_{s,t}^* \alpha_t)_x = (\alpha_s)_x`. -/
 theorem mpullback_timeDependentFlowOf_mpullback_prodMk_apply_eq_of_forall_mem_uIcc
     {s t : ℝ} {x : M}
     (hα : ∀ u ∈ uIcc s t, ContMDiffAt (𝓘(ℝ, ℝ).prod I)

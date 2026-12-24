@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.Manifold.DifferentialForm.Wedge.Assoc
 public import TauCeti.Geometry.Manifold.DifferentialForm.Wedge.Smooth.Basic
 
+set_option doc.verso true
+
 /-!
 # Associativity of smooth differential-form wedges
 
@@ -16,7 +18,7 @@ argument tuple.  This specializes rough-form associativity to the smooth scalar 
 its pointwise reassociation law for products used in de Rham cohomology.
 The file also gives pointwise associativity for paired wedges of smooth bundle-valued forms when
 the fibrewise pairings are smooth sections with matching composites, specializing
-`bundleWedgeWith_assoc`.
+{name (full := TauCeti.bundleWedgeWith_assoc)}`bundleWedgeWith_assoc`.
 -/
 
 public section

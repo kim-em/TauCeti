@@ -7,42 +7,48 @@ module
 
 public import TauCeti.Geometry.Manifold.DifferentialForm.MapCoeff
 public import TauCeti.Geometry.Manifold.DifferentialForm.Wedge.Smooth.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Coefficient maps of wedge products and `𝕜`-bilinear pairings
+# Coefficient maps of wedge products and $`\mathbb{k}`-bilinear pairings
 
-The paired wedge `φ.wedgeWith μ ψ` of two forms is natural in its coefficient spaces
-(`TauCeti.SmoothForm.mapCoeff_wedgeWith`). This file records the two special cases that serve as
-simp normal forms: coefficient maps applied to either factor, or to the product, are absorbed
-into the pairing `μ`.
+The paired wedge {name}`TauCeti.SmoothForm.wedgeWith` applied to φ, μ and ψ of two forms is natural
+in its coefficient spaces ({name}`TauCeti.SmoothForm.mapCoeff_wedgeWith`). This file records the two
+special cases that serve as simp normal forms: coefficient maps applied to either factor, or to the
+product, are absorbed into the pairing $`\mu`.
 
 It also specialises the semilinearity of the paired wedge
-(`TauCeti.SmoothForm.wedgeWith_smul_left_of_map_smul`) to pairings that are bilinear over a normed
-`ℝ`-algebra `𝕜`, for instance complex-bilinear pairings of complex coefficient spaces: the paired
-wedge of rough or smooth forms for the underlying real pairing `μ.bilinearRestrictScalars ℝ ℝ` is
-`𝕜`-linear in each factor, for the action of `𝕜` on forms through their coefficients, and `simp`
+({name}`TauCeti.SmoothForm.wedgeWith_smul_left_of_map_smul`) to pairings that are bilinear over a
+normed $`\mathbb{R}`-algebra $`\mathbb{k}`, for instance complex-bilinear pairings of complex
+coefficient spaces: the paired wedge of rough or smooth forms for the underlying real pairing
+{name}`ContinuousLinearMap.bilinearRestrictScalars` of μ over ℝ and ℝ is $`\mathbb{k}`-linear in
+each factor, for the action of $`\mathbb{k}` on forms through their coefficients, and {tactic}`simp`
 moves such scalars out of either factor.
 
 ## Main declarations
 
-* `TauCeti.RoughForm.wedgeWith_mapCoeff_left`, `TauCeti.RoughForm.wedgeWith_mapCoeff_right`, and
-  their `SmoothForm` versions: a coefficient map of either factor is absorbed into the pairing.
-* `TauCeti.RoughForm.mapCoeff_wedgeWith_mapCoeff`, `TauCeti.SmoothForm.mapCoeff_wedgeWith_mapCoeff`:
-  coefficient maps of both factors are absorbed into the pairing by `bilinearComp`.
-* `TauCeti.RoughForm.mapCoeff_wedgeWith_eq_postcomp`,
-  `TauCeti.SmoothForm.mapCoeff_wedgeWith_eq_postcomp`: a coefficient map of the product is
+* {forward}`TauCeti.RoughForm.wedgeWith_mapCoeff_left`,
+  {forward}`TauCeti.RoughForm.wedgeWith_mapCoeff_right`, and their {name}`TauCeti.SmoothForm`
+  versions: a coefficient map of either factor is absorbed into the pairing.
+* {forward}`TauCeti.RoughForm.mapCoeff_wedgeWith_mapCoeff`,
+  {forward}`TauCeti.SmoothForm.mapCoeff_wedgeWith_mapCoeff`: coefficient maps of both factors are
+  absorbed into the pairing by {name}`ContinuousLinearMap.bilinearComp`.
+* {forward}`TauCeti.RoughForm.mapCoeff_wedgeWith_eq_postcomp`,
+  {forward}`TauCeti.SmoothForm.mapCoeff_wedgeWith_eq_postcomp`: a coefficient map of the product is
   absorbed into the pairing by postcomposition.
-* `TauCeti.SmoothForm.wedgeWith_mapCoeff_smulRight`: pairing with a real form times a fixed vector
-  `z` is the real wedge with the component `μ(φ, z)`.
-* `TauCeti.RoughForm.wedgeWith_bilinearRestrictScalars_smul_left`,
-  `TauCeti.RoughForm.wedgeWith_bilinearRestrictScalars_smul_right`, and their `SmoothForm`
-  versions: the paired wedge for a
-  `𝕜`-bilinear pairing is `𝕜`-linear in each factor; for `𝕜 = ℂ` this is the complex-linearity
+* {forward}`TauCeti.SmoothForm.wedgeWith_mapCoeff_smulRight`: pairing with a real form times a fixed
+  vector $`z` is the real wedge with the component $`\mu(\varphi, z)`.
+* {forward}`TauCeti.RoughForm.wedgeWith_bilinearRestrictScalars_smul_left`,
+  {forward}`TauCeti.RoughForm.wedgeWith_bilinearRestrictScalars_smul_right`, and their
+  {name}`TauCeti.SmoothForm` versions: the paired wedge for a $`\mathbb{k}`-bilinear pairing is
+  $`\mathbb{k}`-linear in each factor; for $`\mathbb{k} = \mathbb{C}` this is the complex-linearity
   of the wedge of complex-valued forms.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+* John M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
   Springer, 2013, Chapter 14.
 -/
 
@@ -87,8 +93,8 @@ theorem wedgeWith_mapCoeff_right (μ : F₁ →L[ℝ] F₂ →L[ℝ] F₃) (L₂
     ContinuousLinearMap.id_apply]
 
 /-- Coefficient maps applied to the two factors of a paired wedge are absorbed into the
-pairing. This is not a simp lemma: `simp` reaches an equal pairing through
-`wedgeWith_mapCoeff_left` and `wedgeWith_mapCoeff_right`. -/
+pairing. This is not a simp lemma: {tactic}`simp` reaches an equal pairing through
+{name}`wedgeWith_mapCoeff_left` and {name}`wedgeWith_mapCoeff_right`. -/
 theorem mapCoeff_wedgeWith_mapCoeff (μ : F₁ →L[ℝ] F₂ →L[ℝ] F₃) (L₁ : G₁ →L[ℝ] F₁)
     (L₂ : G₂ →L[ℝ] F₂) (φ : RoughForm I M G₁ k) (ψ : RoughForm I M G₂ l) :
     (mapCoeff L₁ φ).wedgeWith μ (mapCoeff L₂ ψ) = φ.wedgeWith (μ.bilinearComp L₁ L₂) ψ := by
@@ -109,7 +115,8 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [NormedAlgebra ℝ 𝕜]
   [NormedSpace 𝕜 F₁] [IsScalarTower ℝ 𝕜 F₁] [NormedSpace 𝕜 F₂] [IsScalarTower ℝ 𝕜 F₂]
   [NormedSpace 𝕜 F₃] [IsScalarTower ℝ 𝕜 F₃]
 
-/-- The paired rough-form wedge for a `𝕜`-bilinear pairing is `𝕜`-linear in its first factor. -/
+/-- The paired rough-form wedge for a {lean}`𝕜`-bilinear pairing is {lean}`𝕜`-linear in its first
+factor. -/
 @[simp]
 theorem wedgeWith_bilinearRestrictScalars_smul_left (μ : F₁ →L[𝕜] F₂ →L[𝕜] F₃) (c : 𝕜)
     (φ : RoughForm I M F₁ k) (ψ : RoughForm I M F₂ l) :
@@ -117,7 +124,7 @@ theorem wedgeWith_bilinearRestrictScalars_smul_left (μ : F₁ →L[𝕜] F₂ �
       c • φ.wedgeWith (μ.bilinearRestrictScalars ℝ ℝ) ψ :=
   wedgeWith_smul_left_of_map_smul _ (fun a b ↦ by simp) φ ψ
 
-/-- The paired rough-form wedge for a `𝕜`-bilinear pairing is `𝕜`-linear in its second
+/-- The paired rough-form wedge for a {lean}`𝕜`-bilinear pairing is {lean}`𝕜`-linear in its second
 factor. -/
 @[simp]
 theorem wedgeWith_bilinearRestrictScalars_smul_right (μ : F₁ →L[𝕜] F₂ →L[𝕜] F₃) (c : 𝕜)
@@ -156,8 +163,8 @@ theorem wedgeWith_mapCoeff_right (μ : F₁ →L[ℝ] F₂ →L[ℝ] F₃) (L₂
     simp only [coe_wedgeWith, coe_mapCoeff, RoughForm.wedgeWith_mapCoeff_right]
 
 /-- Coefficient maps applied to the two factors of a smooth paired wedge are absorbed into the
-pairing. This is not a simp lemma: `simp` reaches an equal pairing through
-`wedgeWith_mapCoeff_left` and `wedgeWith_mapCoeff_right`. -/
+pairing. This is not a simp lemma: {tactic}`simp` reaches an equal pairing through
+{name}`wedgeWith_mapCoeff_left` and {name}`wedgeWith_mapCoeff_right`. -/
 theorem mapCoeff_wedgeWith_mapCoeff (μ : F₁ →L[ℝ] F₂ →L[ℝ] F₃) (L₁ : G₁ →L[ℝ] F₁)
     (L₂ : G₂ →L[ℝ] F₂) (φ : SmoothForm I M G₁ k) (ψ : SmoothForm I M G₂ l) :
     wedgeWith μ (mapCoeff L₁ φ) (mapCoeff L₂ ψ) = wedgeWith (μ.bilinearComp L₁ L₂) φ ψ :=
@@ -172,8 +179,9 @@ theorem mapCoeff_wedgeWith_eq_postcomp (L : F₃ →L[ℝ] G) (μ : F₁ →L[�
   Subtype.ext <| by
     simp only [coe_wedgeWith, coe_mapCoeff, RoughForm.mapCoeff_wedgeWith_eq_postcomp]
 
-/-- Pairing a smooth form `φ` with a real form `c` times a fixed vector `z` by a real-valued
-pairing `μ` is the real wedge of the component `μ(φ, z)` with `c`: `μ(φ ∧ c z) = μ(φ, z) ∧ c`. -/
+/-- Pairing a smooth form {lean}`φ` with a real form {lean}`c` times a fixed vector {lean}`z` by a
+real-valued pairing {lean}`μ` is the real wedge of the component $`\mu(\varphi, z)` with {lean}`c`:
+$`\mu(\varphi \land c z) = \mu(\varphi, z) \land c`. -/
 theorem wedgeWith_mapCoeff_smulRight (μ : F₁ →L[ℝ] F₂ →L[ℝ] ℝ) (z : F₂)
     (φ : SmoothForm I M F₁ k) (c : SmoothForm I M ℝ l) :
     wedgeWith μ φ (mapCoeff ((ContinuousLinearMap.id ℝ ℝ).smulRight z) c) =
@@ -191,9 +199,9 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [NormedAlgebra ℝ 𝕜]
   [NormedSpace 𝕜 F₁] [IsScalarTower ℝ 𝕜 F₁] [NormedSpace 𝕜 F₂] [IsScalarTower ℝ 𝕜 F₂]
   [NormedSpace 𝕜 F₃] [IsScalarTower ℝ 𝕜 F₃]
 
-/-- The smooth paired wedge for a `𝕜`-bilinear pairing is `𝕜`-linear in its first factor. For
-`𝕜 = ℂ` and complex-bilinear pairings, this is complex-linearity of the wedge of complex-valued
-forms. -/
+/-- The smooth paired wedge for a {lean}`𝕜`-bilinear pairing is {lean}`𝕜`-linear in its first
+factor. For $`\mathbb{k} = \mathbb{C}` and complex-bilinear pairings, this is complex-linearity of
+the wedge of complex-valued forms. -/
 @[simp]
 theorem wedgeWith_bilinearRestrictScalars_smul_left (μ : F₁ →L[𝕜] F₂ →L[𝕜] F₃) (c : 𝕜)
     (φ : SmoothForm I M F₁ k) (ψ : SmoothForm I M F₂ l) :
@@ -203,9 +211,9 @@ theorem wedgeWith_bilinearRestrictScalars_smul_left (μ : F₁ →L[𝕜] F₂ �
     simp only [coe_wedgeWith, smul_toRoughForm,
       RoughForm.wedgeWith_bilinearRestrictScalars_smul_left]
 
-/-- The smooth paired wedge for a `𝕜`-bilinear pairing is `𝕜`-linear in its second factor. For
-`𝕜 = ℂ` and complex-bilinear pairings, this is complex-linearity of the wedge of complex-valued
-forms. -/
+/-- The smooth paired wedge for a {lean}`𝕜`-bilinear pairing is {lean}`𝕜`-linear in its second
+factor. For $`\mathbb{k} = \mathbb{C}` and complex-bilinear pairings, this is complex-linearity of
+the wedge of complex-valued forms. -/
 @[simp]
 theorem wedgeWith_bilinearRestrictScalars_smul_right (μ : F₁ →L[𝕜] F₂ →L[𝕜] F₃) (c : 𝕜)
     (φ : SmoothForm I M F₁ k) (ψ : SmoothForm I M F₂ l) :

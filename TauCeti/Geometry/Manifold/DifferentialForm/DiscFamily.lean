@@ -18,77 +18,86 @@ import TauCeti.Analysis.Distribution.TestFunction.Integral
 import TauCeti.Analysis.Distribution.TestFunction.Prod.Integral
 import TauCeti.Analysis.Distribution.TestFunction.PartitionOfUnity
 import TauCeti.Topology.Discrete
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pairings of two-forms with a submersive family of discs in a manifold
 
-Let `F : X × ℂ → Y` be a family of discs `z ↦ F (p, z)` in a smooth boundaryless manifold `Y`,
-indexed by parameters `p` in a finite-dimensional real normed space `X`, smooth and a submersion
-on an open set `Ω ⊆ X × ℂ`. A disc of the family pairs with a continuous two-form `Θ` on `Y`
-through its tangent vectors `∂ₛF (p, z) = DF(p, z)(0, 1)` and `∂ₜF (p, z) = DF(p, z)(0, i)`.
-This file shows that averaging these pairings against a smooth density `φ` on `Ω` is a pairing of
-`Θ` with finitely many fixed test functions, read in preferred charts of `Y`, and deduces that
-quantized pairings common to the discs of the family stabilize along forms converging as
+Let $`F : X \times \mathbb{C} \to Y` be a family of discs $`z \mapsto F (p, z)` in a smooth
+boundaryless manifold $`Y`, indexed by parameters $`p` in a finite-dimensional real normed space
+$`X`, smooth and a submersion on an open set $`\Omega \subseteq X \times \mathbb{C}`. A disc of the
+family pairs with a continuous two-form $`\Theta` on $`Y` through its tangent vectors
+$`\partial_s F(p, z) = DF(p, z)(0, 1)` and $`\partial_t F(p, z) = DF(p, z)(0, i)`. This file shows
+that averaging these pairings against a smooth density $`\varphi` on $`\Omega` is a pairing of
+$`\Theta` with finitely many fixed test functions, read in preferred charts of $`Y`, and deduces
+that quantized pairings common to the discs of the family stabilize along forms converging as
 currents. It is the manifold form of
-`TauCeti.Analysis.Calculus.DifferentialForm.DiscMollification.Submersion`, which treats a family
-of discs in a vector space.
+{module}`TauCeti.Analysis.Calculus.DifferentialForm.DiscMollification.Submersion`, which treats a
+family of discs in a vector space.
 
-* **The averaging identity.** Cut the density `φ` by a finite partition of unity on `X × ℂ`
-  subordinate to the open sets `Ω ∩ F⁻¹(source of the chart at y)`. On each piece the family is the
-  submersive family `e_y ∘ F` of discs in the model space, its pairings with `Θ` are those of
-  `e_y ∘ F` with `Θ` read in the chart (`TauCeti.RoughForm.inChartAt_apply_fderiv_extChartAt_comp`),
-  and the mollified disc of that family
-  (`TauCeti.discFamilyMollification`) turns the averaged pairing into a pairing with test functions
-  supported in the chart target. So there are finitely many chart centres `y` and smooth
-  compactly supported functions `ξ_(y, s)` on their chart targets, depending only on `F` and `φ`,
-  with
+* *The averaging identity.* Cut the density $`\varphi` by a finite partition of unity on
+  $`X \times \mathbb{C}` subordinate to the open sets
+  $`\Omega \cap F^{-1}(\text{source of the chart at } y)`. On each piece the family is the
+  submersive family $`e_y \circ F` of discs in the model space, its pairings with $`\Theta` are
+  those of $`e_y \circ F` with $`\Theta` read in the chart
+  ({name}`TauCeti.RoughForm.inChartAt_apply_fderiv_extChartAt_comp`), and the mollified disc of that
+  family ({name}`TauCeti.discFamilyMollification`) turns the averaged pairing into a pairing with
+  test functions supported in the chart target. So there are finitely many chart centres $`y` and
+  smooth compactly supported functions $`\xi_{y, s}` on their chart targets, depending only on $`F`
+  and $`\varphi`, with
 
-  `∫ φ(x) Θ(F x)(∂ₛF x, ∂ₜF x) dμ(x) = ∑ y, ∑ s, ∫ ξ_(y, s)(v) Θ_y(v)(b (s 0), b (s 1)) dν(v)`
+  $`\int \varphi(x) \Theta(F(x))(\partial_s F(x), \partial_t F(x)) \, d\mu(x) = \sum_y \sum_s \int \xi_{y, s}(v) \Theta_y(v)(b(s(0)), b(s(1))) \, d\nu(v)`
 
-  for every continuous two-form `Θ`, where `Θ_y` is `Θ` read in the chart at `y` and `b` is a
-  basis of the model space
-  (`TauCeti.exists_forall_integral_mul_apply_mfderiv_eq_sum_integral_mul_inChartAt`).
-* **Stabilization.** Let `Θₖ` be continuous two-forms whose chart readings converge as
+  for every continuous two-form $`\Theta`, where $`\Theta_y` is $`\Theta` read in the chart at $`y`
+  and $`b` is a basis of the model space
+  ({forward}`TauCeti.exists_forall_integral_mul_apply_mfderiv_eq_sum_integral_mul_inChartAt`).
+* *Stabilization.* Let $`\Theta_k` be continuous two-forms whose chart readings converge as
   distributions on every preferred chart target. If, eventually, the smoothed pairings
-  `∫ ψ(z) Θₖ(F (p, z))(∂ₛF, ∂ₜF) dz` take one value `cₖ` for all `p` in the support of a weight `ρ`
-  of integral one, and `cₖ` is an integer multiple of a fixed `a`, then `cₖ` is eventually one fixed
-  multiple of `a`
-  (`TauCeti.exists_int_eventually_eq_mul_of_contMDiffOn_of_surjective_mfderiv`). For a `C¹`
-  family `F` on all of `X × ℂ` and a continuous compactly supported `ψ`, these smoothed pairings
-  depend continuously on `p` (`TauCeti.continuous_integral_mul_apply_mfderiv`).
-* **Discs moved by flows.** Every smooth disc `σ` in a finite-dimensional boundaryless Hausdorff
-  manifold is part of such a family: for a cutoff `ψ`, the flows of finitely many compactly
-  supported vector fields spanning the tangent spaces along `σ (supp ψ)` move `σ` through a
-  family `(t, z) ↦ φ^V_t (σ z)` that is a submersion near `{0} × supp ψ`
-  (`TauCeti.exists_forall_eventually_isSubmersionAt_orderedFlowOf_comp`). So there are such fields
-  for which, for every neighbourhood `S` of the times `0`, whenever the smoothed pairings of the
-  moved discs `φ^V_t ∘ σ`, `t ∈ S`, eventually take one quantized value `cₖ`, these values stabilize
-  (`TauCeti.exists_forall_exists_int_eventually_eq_mul_of_orderedFlowOf`).
+  $`\int \psi(z) \Theta_k(F(p, z))(\partial_s F, \partial_t F) \, dz` take one value $`c_k` for all
+  $`p` in the support of a weight $`\rho` of integral one, and $`c_k` is an integer multiple of a
+  fixed $`a`, then $`c_k` is eventually one fixed multiple of $`a`
+  ({forward}`TauCeti.exists_int_eventually_eq_mul_of_contMDiffOn_of_surjective_mfderiv`). For a
+  $`C^1` family $`F` on all of $`X \times \mathbb{C}` and a continuous compactly supported $`\psi`,
+  these smoothed pairings depend continuously on $`p`
+  ({forward}`TauCeti.continuous_integral_mul_apply_mfderiv`).
+* *Discs moved by flows.* Every smooth disc $`\sigma` in a finite-dimensional boundaryless Hausdorff
+  manifold is part of such a family: for a cutoff $`\psi`, the flows of finitely many compactly
+  supported vector fields spanning the tangent spaces along $`\sigma(\operatorname{supp}(\psi))`
+  move $`\sigma` through a family $`(t, z) \mapsto \varphi^V_t(\sigma(z))` that is a submersion near
+  $`\{0\} \times \operatorname{supp}(\psi)`
+  ({name}`TauCeti.exists_forall_eventually_isSubmersionAt_orderedFlowOf_comp`). So there are such
+  fields for which, for every neighbourhood $`S` of the times $`0`, whenever the smoothed pairings
+  of the moved discs $`\varphi^V_t \circ \sigma`, $`t \in S`, eventually take one quantized value
+  $`c_k`, these values stabilize
+  ({forward}`TauCeti.exists_forall_exists_int_eventually_eq_mul_of_orderedFlowOf`).
 
 This is the fibre-integration step in the stabilization of the integer charges
-`(2π)⁻¹ ∫_D σ^*Θₖ` of a disc `σ` in a four-manifold, for the cutoff currents `Θₖ` of a sequence of
-Seiberg–Witten solutions converging weakly: the moved discs carry the charge of `σ` as long as
-their boundary circles stay in the vacuum region, so the charges take one value on the moved
-discs, and that value is a pairing of `Θₖ` with fixed test functions.
+$`(2\pi)^{-1} \int_D \sigma^*\Theta_k` of a disc $`\sigma` in a four-manifold, for the cutoff
+currents $`\Theta_k` of a sequence of Seiberg–Witten solutions converging weakly: the moved discs
+carry the charge of $`\sigma` as long as their boundary circles stay in the vacuum region, so the
+charges take one value on the moved discs, and that value is a pairing of $`\Theta_k` with fixed
+test functions.
 
 ## Main results
 
-* `TauCeti.exists_forall_integral_mul_apply_mfderiv_eq_sum_integral_mul_inChartAt`: the averaging
-  identity for a submersive family of discs in a manifold.
-* `TauCeti.exists_int_eventually_eq_mul_of_contMDiffOn_of_surjective_mfderiv`: stabilization of
-  quantized pairings common to the discs of a submersive family in a manifold.
-* `TauCeti.continuous_integral_mul_apply_mfderiv`: the smoothed pairings of a `C¹` family of discs
-  depend continuously on the parameter.
-* `TauCeti.contMDiff_orderedFlowOf_comp`: a disc moved by the flows of compactly supported fields
-  is a smooth family of discs.
-* `TauCeti.exists_forall_exists_int_eventually_eq_mul_of_orderedFlowOf`: stabilization of quantized
-  pairings common to the discs obtained by flowing a smooth disc.
+* {forward}`TauCeti.exists_forall_integral_mul_apply_mfderiv_eq_sum_integral_mul_inChartAt`: the
+  averaging identity for a submersive family of discs in a manifold.
+* {forward}`TauCeti.exists_int_eventually_eq_mul_of_contMDiffOn_of_surjective_mfderiv`:
+  stabilization of quantized pairings common to the discs of a submersive family in a manifold.
+* {forward}`TauCeti.continuous_integral_mul_apply_mfderiv`: the smoothed pairings of a $`C^1` family
+  of discs depend continuously on the parameter.
+* {forward}`TauCeti.contMDiff_orderedFlowOf_comp`: a disc moved by the flows of compactly supported
+  fields is a smooth family of discs.
+* {forward}`TauCeti.exists_forall_exists_int_eventually_eq_mul_of_orderedFlowOf`: stabilization of
+  quantized pairings common to the discs obtained by flowing a smooth disc.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, §6.1 (pullback of
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, §6.1 (pullback of
   distributions by submersions and integration over fibres).
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918, §5 (Proposition 5.6) and §6 (Lemma 6.2).
 -/
 
@@ -107,8 +116,8 @@ variable {E H Y : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
 variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] {F : X × ℂ → Y}
   {Ω : Opens (X × ℂ)}
 
-/-- The pairing of a form with the tangent discs of `F`, read in the chart at `y`, on the part of
-`Ω` that `F` maps into the source of that chart. -/
+/-- The pairing of a form with the tangent discs of {lean}`F`, read in the chart at {lean}`y`, on
+the part of $`\Omega` that {lean}`F` maps into the source of that chart. -/
 private theorem apply_mfderiv_eq_inChartAt [IsManifold I 1 Y] (Θ : RoughForm I Y ℝ 2) (y : Y)
     {x : X × ℂ} (hF : ContinuousAt F x) (hx : F x ∈ (extChartAt I y).source) :
     Θ (F x) ![mfderiv 𝓘(ℝ, X × ℂ) I F x (0, 1), mfderiv 𝓘(ℝ, X × ℂ) I F x (0, Complex.I)] =
@@ -119,8 +128,9 @@ private theorem apply_mfderiv_eq_inChartAt [IsManifold I 1 Y] (Θ : RoughForm I 
     ![((0 : X), (1 : ℂ)), (0, Complex.I)]
   convert h.symm using 2 <;> funext i <;> fin_cases i <;> rfl
 
-/-- The smoothed pairings `∫ ψ(z) Θ(F (p, z))(∂ₛF, ∂ₜF) dz` of a continuous two-form `Θ` with the
-discs of a `C¹` family `F` depend continuously on the parameter `p`. -/
+/-- The smoothed pairings $`\int \psi(z) \Theta(F(p, z))(\partial_s F, \partial_t F) \, dz` of a
+continuous two-form {lean}`Θ` with the discs of a $`C^1` family {lean}`F` depend continuously on the
+parameter $`p`. -/
 theorem continuous_integral_mul_apply_mfderiv [IsManifold I 1 Y]
     [FiniteDimensional ℝ X] {Θ : RoughForm I Y ℝ 2} (hΘ : IsSmoothForm I 0 Θ)
     (hF : ContMDiff 𝓘(ℝ, X × ℂ) I 1 F) {ψ : ℂ → ℝ} (hψ : Continuous ψ)
@@ -141,14 +151,16 @@ variable [IsManifold I ∞ Y]
 variable [I.Boundaryless] [FiniteDimensional ℝ X] [MeasurableSpace X] [BorelSpace X]
   [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
 
-/-- **The averaging identity for a submersive family of discs in a manifold.** Let `F` be a family
-of discs in a boundaryless manifold `Y`, smooth and submersive on `Ω ⊆ X × ℂ`, and `φ` a density on
-`Ω`. There are finitely many points `y` of `Y` and smooth compactly supported functions `ξ_(y, s)`
-on the targets of the preferred charts at `y`, depending only on `F` and `φ`, such that for every
-continuous two-form `Θ` on `Y`, with `Θ_y` its reading in the chart at `y` and `b` the basis
-`Module.finBasis ℝ E` of the model space,
+/-- *The averaging identity for a submersive family of discs in a manifold.* Let {lean}`F` be a
+family of discs in a boundaryless manifold {lean}`Y`, smooth and submersive on
+$`\Omega \subseteq X \times \mathbb{C}`, and {lean}`φ` a density on {lean}`Ω`. There are finitely
+many points $`y` of {lean}`Y` and smooth compactly supported functions $`\xi_{y, s}` on the targets
+of the preferred charts at $`y`, depending only on {lean}`F` and {lean}`φ`, such that for every
+continuous two-form $`\Theta` on {lean}`Y`, with $`\Theta_y` its reading in the chart at $`y` and
+$`b` the basis {lean}`Module.finBasis ℝ E` of the model space,
 
-`∫ φ(x) Θ(F x)(∂ₛF x, ∂ₜF x) dμ(x) = ∑ y, ∑ s, ∫ ξ_(y, s)(v) Θ_y(v)(b (s 0), b (s 1)) dν(v)`. -/
+$`\int \varphi(x) \Theta(F(x))(\partial_s F(x), \partial_t F(x)) \, d\mu(x) = \sum_y \sum_s \int \xi_{y, s}(v) \Theta_y(v)(b(s(0)), b(s(1))) \, d\nu(v)`.
+-/
 theorem exists_forall_integral_mul_apply_mfderiv_eq_sum_integral_mul_inChartAt
     (μ : Measure (X × ℂ)) [μ.IsAddHaarMeasure] (ν : Measure E) [ν.IsAddHaarMeasure]
     (hF : ContMDiffOn 𝓘(ℝ, X × ℂ) I ∞ F Ω)
@@ -211,14 +223,16 @@ theorem exists_forall_integral_mul_apply_mfderiv_eq_sum_integral_mul_inChartAt
   refine integral_congr_ae (Eventually.of_forall fun x ↦ ?_)
   simp only [← Finset.sum_mul, ← sum_apply, hsum]
 
-/-- **Stabilization of quantized pairings of a submersive family of discs in a manifold.** Let `F`
-be a family of discs in a boundaryless manifold `Y`, smooth and submersive on `Ω ⊆ X × ℂ`, with a
-weight `ρ` of integral one on an open set `U` of parameters and a cutoff `ψ` on an open set
-`O ⊆ ℂ`, `U × O ⊆ Ω`. Let `Θₖ` be continuous two-forms on `Y` whose readings in every preferred
-chart converge as distributions on the chart target. Suppose that eventually along `l` the smoothed
-pairings `∫ ψ(z) Θₖ(F (p, z))(∂ₛF, ∂ₜF) dz` take one value `cₖ` for all `p` in the support of `ρ`,
-and that `cₖ` is an integer multiple of a fixed `a`. Then `cₖ` is eventually one fixed multiple of
-`a`. -/
+/-- *Stabilization of quantized pairings of a submersive family of discs in a manifold.* Let
+{lean}`F` be a family of discs in a boundaryless manifold {lean}`Y`, smooth and submersive on
+$`\Omega \subseteq X \times \mathbb{C}`, with a weight {lean}`ρ` of integral one on an open set
+{lean}`U` of parameters and a cutoff {lean}`ψ` on an open set $`O \subseteq \mathbb{C}`,
+$`U \times O \subseteq \Omega`. Let $`\Theta_k` be continuous two-forms on {lean}`Y` whose readings
+in every preferred chart converge as distributions on the chart target. Suppose that eventually
+along {lean}`l` the smoothed pairings
+$`\int \psi(z) \Theta_k(F(p, z))(\partial_s F, \partial_t F) \, dz` take one value $`c_k` for all
+$`p` in the support of {lean}`ρ`, and that $`c_k` is an integer multiple of a fixed {lean}`a`. Then
+$`c_k` is eventually one fixed multiple of {lean}`a`. -/
 theorem exists_int_eventually_eq_mul_of_contMDiffOn_of_surjective_mfderiv {ι : Type*} {l : Filter ι}
     {μX : Measure X} [μX.IsAddHaarMeasure] {ν : Measure E} [ν.IsAddHaarMeasure]
     (hF : ContMDiffOn 𝓘(ℝ, X × ℂ) I ∞ F Ω)
@@ -251,10 +265,10 @@ theorem exists_int_eventually_eq_mul_of_contMDiffOn_of_surjective_mfderiv {ι : 
 
 omit [FiniteDimensional ℝ X] [MeasurableSpace X] [BorelSpace X] [MeasurableSpace E]
   [BorelSpace E] in
-/-- **Discs moved by flows form a smooth family.** Flowing a smooth disc `σ` in a
-finite-dimensional boundaryless Hausdorff manifold `Y` along finitely many smooth vector fields `V`,
-all vanishing outside one compact set, gives a smooth family of discs
-`(t, z) ↦ φ^V_t (σ z)` (`TauCeti.orderedFlowOf`). -/
+/-- *Discs moved by flows form a smooth family.* Flowing a smooth disc {lean}`σ` in a
+finite-dimensional boundaryless Hausdorff manifold {lean}`Y` along finitely many smooth vector
+fields {lean}`V`, all vanishing outside one compact set, gives a smooth family of discs
+$`(t, z) \mapsto \varphi^V_t(\sigma(z))` ({name}`TauCeti.orderedFlowOf`). -/
 theorem contMDiff_orderedFlowOf_comp [T2Space Y] {σ : ℂ → Y} (hσ : ContMDiff 𝓘(ℝ, ℂ) I ∞ σ)
     {d : ℕ} {V : Fin d → (y : Y) → TangentSpace I y} {C : Set Y} (hC : IsCompact C)
     (hV : ∀ i, ContMDiff I I.tangent ∞ fun y ↦ (⟨y, V i y⟩ : TangentBundle I Y))
@@ -269,17 +283,19 @@ theorem contMDiff_orderedFlowOf_comp [T2Space Y] {σ : ℂ → Y} (hσ : ContMDi
   rwa [← modelWithCornersSelf_prod, chartedSpaceSelf_prod] at h
 
 omit [FiniteDimensional ℝ X] [MeasurableSpace X] [BorelSpace X] in
-/-- **Stabilization of quantized pairings of a disc moved by flows.** Let `σ` be a smooth disc in a
-finite-dimensional boundaryless Hausdorff manifold `Y` and `ψ` a smooth compactly supported cutoff
-on `ℂ`. There are finitely many smooth vector fields `V`, all vanishing outside one compact set,
-such that for every neighbourhood `S` of `0` in their times, the discs `σ_t = φ^V_t ∘ σ` obtained
-by flowing `σ` along them (`TauCeti.orderedFlowOf`), `t ∈ S`, have the following property. Let `Θₖ`
-be continuous two-forms on `Y` whose readings in every preferred chart converge as distributions on
-the chart target. If, eventually along `l`, the smoothed pairings
-`∫ ψ(z) Θₖ(σ_t z)(∂ₛσ_t, ∂ₜσ_t) dz` take one value `cₖ` for all `t ∈ S`, and `cₖ` is an integer
-multiple of a fixed `a`, then `cₖ` is eventually one fixed multiple of `a`. Here `∂ₛσ_t z` and
-`∂ₜσ_t z` are the derivatives of the family `(t, z) ↦ σ_t z` at `(t, z)` along `(0, 1)` and
-`(0, i)`. -/
+/-- *Stabilization of quantized pairings of a disc moved by flows.* Let {lean}`σ` be a smooth disc
+in a finite-dimensional boundaryless Hausdorff manifold {lean}`Y` and {lean}`ψ` a smooth compactly
+supported cutoff on $`\mathbb{C}`. There are finitely many smooth vector fields $`V`, all vanishing
+outside one compact set, such that for every neighbourhood $`S` of $`0` in their times, the discs
+$`\sigma_t = \varphi^V_t \circ \sigma` obtained by flowing {lean}`σ` along them
+({name}`TauCeti.orderedFlowOf`), $`t \in S`, have the following property. Let $`\Theta_k` be
+continuous two-forms on {lean}`Y` whose readings in every preferred chart converge as distributions
+on the chart target. If, eventually along $`l`, the smoothed pairings
+$`\int \psi(z) \Theta_k(\sigma_t(z))(\partial_s \sigma_t, \partial_t \sigma_t) \, dz` take one value
+$`c_k` for all $`t \in S`, and $`c_k` is an integer multiple of a fixed $`a`, then $`c_k` is
+eventually one fixed multiple of $`a`. Here $`\partial_s \sigma_t(z)` and $`\partial_t \sigma_t(z)`
+are the derivatives of the family $`(t, z) \mapsto \sigma_t z` at $`(t, z)` along $`(0, 1)` and
+$`(0, i)`. -/
 theorem exists_forall_exists_int_eventually_eq_mul_of_orderedFlowOf [T2Space Y] {σ : ℂ → Y}
     (hσ : ContMDiff 𝓘(ℝ, ℂ) I ∞ σ) {ψ : ℂ → ℝ} (hψ : ContDiff ℝ ∞ ψ)
     (hψc : HasCompactSupport ψ) :

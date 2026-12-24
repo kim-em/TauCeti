@@ -7,25 +7,31 @@ module
 
 public import TauCeti.Geometry.Manifold.DifferentialForm.MappingTorus
 public import TauCeti.Geometry.Manifold.Instances.MappingTorus.ClosedOrbit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The time form and fiber forms on closed orbits of the suspension flow
 
-For a point `x` of period `d` of a diffeomorphism `φ`, the closed orbit
-`γ : ℝ / dℤ → Y_φ`, `[t] ↦ [t, x]` (`TauCeti.SmoothMappingTorus.closedOrbit`), of the suspension
-flow pulls the time form `dt` of the mapping torus back to the time form `dt_d` of the circle
-`ℝ / dℤ`, so one circuit of `γ` has `dt`-length `d`, while every fiber form of positive degree
-vanishes on `γ`. These fiber forms also vanish on the orbit torus `(s, θ) ↦ (s, γ θ)`
-(`TauCeti.SmoothMappingTorus.orbitTorus`) after pullback from the mapping torus to its product
-with a second circle.
+For a point $`x` of period $`d` of a diffeomorphism $`\varphi`, the closed orbit
+$`\gamma : \mathbb{R} / d\mathbb{Z} \to Y_{\varphi}`, $`[t] \mapsto [t, x]`
+({name}`TauCeti.SmoothMappingTorus.closedOrbit`), of the suspension flow pulls the time form $`dt`
+of the mapping torus back to the time form $`dt_d` of the circle $`\mathbb{R} / d\mathbb{Z}`, so one
+circuit of $`\gamma` has $`dt`-length $`d`, while every fiber form of positive degree vanishes on
+$`\gamma`. These fiber forms also vanish on the orbit torus
+$`(s, \theta) \mapsto (s, \gamma \theta)` ({name}`TauCeti.SmoothMappingTorus.orbitTorus`) after
+pullback from the mapping torus to its product with a second circle.
 
 ## Main results
 
-* `TauCeti.SmoothMappingTorus.mpullback_closedOrbit_timeForm`,
-  `TauCeti.SmoothMappingTorus.mpullback_closedOrbit_fiberForm`: the closed orbit through a point
-  of period `d` pulls `dt` back to `dt_d` and every fiber form of positive degree back to zero.
-* `TauCeti.SmoothMappingTorus.mpullback_orbitTorus_mpullback_snd_fiberForm`: every fiber form
-  of positive degree, pulled back to `(ℝ / ℤ) × Y_φ`, vanishes on the orbit torus.
+* {forward}`TauCeti.SmoothMappingTorus.mpullback_closedOrbit_timeForm`,
+  {forward}`TauCeti.SmoothMappingTorus.mpullback_closedOrbit_fiberForm`: the closed orbit through a
+  point of period $`d` pulls $`dt` back to $`dt_d` and every fiber form of positive degree back to
+  zero.
+* {forward}`TauCeti.SmoothMappingTorus.mpullback_orbitTorus_mpullback_snd_fiberForm`: every fiber
+  form of positive degree, pulled back to $`(\mathbb{R} / \mathbb{Z}) \times Y_{\varphi}`, vanishes
+  on the orbit torus.
 -/
 
 public section
@@ -46,7 +52,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {H : Type*} [Top
 variable {d : ℕ} {x : M} (h : IsPeriodicPt φ d x) [Fact (0 < (d : ℝ))]
 
 /-- Pulling a form back along the closed orbit and then the circle quotient is the same as
-restricting its pullback to `ℝ × M` to the line through `(0, x)`. -/
+restricting its pullback to $`\mathbb{R} \times M` to the line through $`(0, x)`. -/
 private theorem mpullback_coe_mpullback_closedOrbit
     (β : SmoothForm (𝓘(ℝ).prod I) (SmoothMappingTorus φ) F k) :
     SmoothForm.mpullback ((↑) : ℝ → AddCircle (d : ℝ)) (AddCircle.contMDiff_coe (d : ℝ) ∞)
@@ -57,8 +63,9 @@ private theorem mpullback_coe_mpullback_closedOrbit
       uncurry (mk φ) ∘ fun t ↦ (t, x) := funext fun t ↦ closedOrbit_coe h t
   simp only [← LinearMap.comp_apply, ← SmoothForm.mpullback_comp, hcomp]
 
-/-- The time form pulls back along the closed orbit `γ : ℝ / dℤ → Y_φ` through a point of period
-`d` to the time form `dt_d` of the circle `ℝ / dℤ`. -/
+/-- The time form pulls back along the closed orbit
+$`\gamma : \mathbb{R} / d\mathbb{Z} \to Y_{\varphi}` through a point of period {lean}`d` to the time
+form $`dt_d` of the circle $`\mathbb{R} / d\mathbb{Z}`. -/
 @[simp]
 theorem mpullback_closedOrbit_timeForm :
     SmoothForm.mpullback (closedOrbit φ h) (contMDiff_closedOrbit h) (timeForm φ) =
@@ -74,8 +81,9 @@ theorem mpullback_closedOrbit_timeForm :
     ← mpullback_comp (hline.mdifferentiable (by simp)) mdifferentiable_fst,
     hfst, mpullback_id, AddCircle.mpullback_coe_timeForm]
 
-/-- Every fiber form of positive degree vanishes on the closed orbit `γ : ℝ / dℤ → Y_φ` through a
-point of period `d`: the pullback of `σ_v` along `γ` is zero. -/
+/-- Every fiber form of positive degree vanishes on the closed orbit
+$`\gamma : \mathbb{R} / d\mathbb{Z} \to Y_{\varphi}` through a point of period {lean}`d`: the
+pullback of $`\sigma_v` along $`\gamma` is zero. -/
 @[simp]
 theorem mpullback_closedOrbit_fiberForm (hk : k ≠ 0) :
     SmoothForm.mpullback (closedOrbit φ h) (contMDiff_closedOrbit h) (fiberForm φ σ hσ) = 0 := by
@@ -89,8 +97,8 @@ theorem mpullback_closedOrbit_fiberForm (hk : k ≠ 0) :
   rw [← mpullback_comp (hline.mdifferentiable (by simp)) mdifferentiable_snd, hsnd,
     TauCeti.mpullback_const hk]
 
-/-- Every fiber form of positive degree, pulled back to `(ℝ / ℤ) × Y_φ`, vanishes on the orbit
-torus. -/
+/-- Every fiber form of positive degree, pulled back to
+$`(\mathbb{R} / \mathbb{Z}) \times Y_{\varphi}`, vanishes on the orbit torus. -/
 @[simp]
 theorem mpullback_orbitTorus_mpullback_snd_fiberForm {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] {k : ℕ} {τ : SmoothForm I M F k}

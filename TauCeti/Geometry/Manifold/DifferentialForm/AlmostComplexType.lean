@@ -13,76 +13,82 @@ public import TauCeti.Geometry.Symplectic.Complex.Complexification
 public import TauCeti.Topology.Algebra.Module.Alternating.BaseChange.Basic
 public import Mathlib.Analysis.Normed.Module.Alternating.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `(p,q)` type of complex-valued smooth forms on an almost complex manifold
+# The $`(p,q)` type of complex-valued smooth forms on an almost complex manifold
 
-Let `J` be a smooth almost complex structure on a manifold `M` and let `F` be a complex normed
-space. This file decomposes the complex-valued smooth forms `SmoothForm I M F k` into their
-components of type `(p,q)`, `p + q = k`, by applying the fibrewise type decomposition of
-`TauCeti.Topology.Algebra.Module.Alternating.AlmostComplexType` in every tangent space.
+Let $`J` be a smooth almost complex structure on a manifold $`M` and let $`F` be a complex normed
+space. This file decomposes the complex-valued smooth forms {name}`TauCeti.SmoothForm` $`I`, $`M`,
+$`F`, $`k` into their components of type $`(p,q)`, $`p + q = k`, by applying the fibrewise type
+decomposition of {module}`TauCeti.Topology.Algebra.Module.Alternating.AlmostComplexType` in every
+tangent space.
 
-A smooth endomorphism field `A` of the tangent bundle acts on complex-valued forms as the
-derivation `ContMDiffSection.alternatingDerivation A`, which is
-`ContinuousLinearMap.alternatingDerivation (A x)` in the fibre at `x`. In bundle coordinates this
-derivation is a continuous bilinear expression in the coordinates of `A` and of the form, namely
-Mathlib's derivative `ContinuousAlternatingMap.fderivCompContinuousLinearMap` of pullback at the
-identity, so it preserves smoothness. A form has type `(p,q)` for `J`
-(`TauCeti.SmoothForm.IsOfType`) when `p + q = k` and the derivation of `J` acts on it as
-multiplication by `(p - q) * I`; equivalently, `p + q = k` and its value at every point has type
-`(p,q)` for the almost complex structure of that tangent space. A one-form has type `(1,0)`
+A smooth endomorphism field $`A` of the tangent bundle acts on complex-valued forms as the
+derivation {forward}`ContMDiffSection.alternatingDerivation` of $`A`, which is
+{name}`ContinuousLinearMap.alternatingDerivation` of $`A(x)` in the fibre at $`x`. In bundle
+coordinates this derivation is a continuous bilinear expression in the coordinates of $`A` and of
+the form, namely Mathlib's derivative {name}`ContinuousAlternatingMap.fderivCompContinuousLinearMap`
+of pullback at the identity, so it preserves smoothness. A form has type $`(p,q)` for $`J`
+({forward}`TauCeti.SmoothForm.IsOfType`) when $`p + q = k` and the derivation of $`J` acts on it as
+multiplication by $`(p - q) \cdot I`; equivalently, $`p + q = k` and its value at every point has
+type $`(p,q)` for the almost complex structure of that tangent space. A one-form has type $`(1,0)`
 exactly when its complex-linear extension to the complexified tangent space vanishes on the vectors
-of type `(0,1)` (the `-i`-eigenvectors of the complexification of `J`) at every point, and type
-`(0,1)` exactly when it vanishes on the vectors of type `(1,0)`.
+of type $`(0,1)` (the $`-i`-eigenvectors of the complexification of $`J`) at every point, and type
+$`(0,1)` exactly when it vanishes on the vectors of type $`(1,0)`.
 
-The type projections `TauCeti.SmoothAlmostComplexStructure.typeProjection J p q` are the fibrewise
-type polynomials evaluated at the derivation of `J`. Hence they are complex-linear endomorphisms
-of the space of smooth forms, given at every point by the fibrewise type projections. They are
-complementary idempotents summing to the identity, whose ranges are the forms of each type.
-They commute with complex-linear coefficient maps and with pullback along pseudoholomorphic smooth
-maps, while conjugate-linear coefficient maps, such as complex conjugation of complex-valued
-forms, exchange the types `(p,q)` and `(q,p)`.
+The type projections {forward}`TauCeti.SmoothAlmostComplexStructure.typeProjection` of $`J`, $`p`,
+$`q` are the fibrewise type polynomials evaluated at the derivation of $`J`. Hence they are
+complex-linear endomorphisms of the space of smooth forms, given at every point by the fibrewise
+type projections. They are complementary idempotents summing to the identity, whose ranges are the
+forms of each type. They commute with complex-linear coefficient maps and with pullback along
+pseudoholomorphic smooth maps, while conjugate-linear coefficient maps, such as complex conjugation
+of complex-valued forms, exchange the types $`(p,q)` and $`(q,p)`.
 
-The exterior derivative of a form of type `(p,q)` has components of the four types `(p+2,q-1)`,
-`(p+1,q)`, `(p,q+1)` and `(p-1,q+2)` only. This is the pointwise statement
-`ContinuousAlternatingMap.IsOfType.typeProjection_alternatizeUncurryFin_eq_zero` applied in charts,
-and it holds at boundary and corner points as well.
+The exterior derivative of a form of type $`(p,q)` has components of the four types $`(p+2,q-1)`,
+$`(p+1,q)`, $`(p,q+1)` and $`(p-1,q+2)` only. This is the pointwise statement
+{name}`ContinuousAlternatingMap.IsOfType.typeProjection_alternatizeUncurryFin_eq_zero` applied in
+charts, and it holds at boundary and corner points as well.
 
 ## Main declarations
 
-* `IsSmoothForm.alternatingDerivation`: the derivation along a `C^n` endomorphism field preserves
-  `C^n` forms.
-* `ContMDiffSection.alternatingDerivation`, `ContMDiffSection.realAlternatingDerivation`: the
-  derivation of complex- and real-valued smooth forms along a smooth endomorphism field of the
-  tangent bundle.
-* `TauCeti.SmoothAlmostComplexStructure.covectorComplexStructure`: the dual almost complex structure
-  on smooth real one-forms.
-* `TauCeti.SmoothForm.IsOfType`: a smooth form has type `(p,q)`.
-* `TauCeti.SmoothAlmostComplexStructure.typeProjection`: the projection onto smooth forms of type
-  `(p,q)`.
-* `TauCeti.SmoothAlmostComplexStructure.sum_typeProjection`,
-  `TauCeti.SmoothAlmostComplexStructure.typeProjection_eq_of_sum_eq`: existence and uniqueness of
-  the type decomposition.
-* `TauCeti.SmoothAlmostComplexStructure.map_eq_of_forall_isOfType`: additive maps agreeing on the
-  forms of each type agree.
-* `TauCeti.SmoothForm.isOfType_one_zero_iff_eigenspace_le_ker`,
-  `TauCeti.SmoothForm.isOfType_zero_one_iff_eigenspace_le_ker`: one-forms of type `(1,0)` and
-  `(0,1)` through their complex-linear extensions to the complexified tangent spaces.
-* `TauCeti.SmoothAlmostComplexStructure.mapCoeff_typeProjection_of_map_smul_conj`: conjugation.
-* `TauCeti.SmoothAlmostComplexStructure.mpullback_typeProjection`: pullback along
+* {forward (full := TauCeti.IsSmoothForm.alternatingDerivation)}`IsSmoothForm.alternatingDerivation`:
+  the derivation along a $`C^n` endomorphism field preserves $`C^n` forms.
+* {forward}`ContMDiffSection.alternatingDerivation`,
+  {forward}`ContMDiffSection.realAlternatingDerivation`: the derivation of complex- and real-valued
+  smooth forms along a smooth endomorphism field of the tangent bundle.
+* {forward}`TauCeti.SmoothAlmostComplexStructure.covectorComplexStructure`: the dual almost complex
+  structure on smooth real one-forms.
+* {forward}`TauCeti.SmoothForm.IsOfType`: a smooth form has type $`(p,q)`.
+* {forward}`TauCeti.SmoothAlmostComplexStructure.typeProjection`: the projection onto smooth forms
+  of type $`(p,q)`.
+* {forward}`TauCeti.SmoothAlmostComplexStructure.sum_typeProjection`,
+  {forward}`TauCeti.SmoothAlmostComplexStructure.typeProjection_eq_of_sum_eq`: existence and
+  uniqueness of the type decomposition.
+* {forward}`TauCeti.SmoothAlmostComplexStructure.map_eq_of_forall_isOfType`: additive maps agreeing
+  on the forms of each type agree.
+* {forward}`TauCeti.SmoothForm.isOfType_one_zero_iff_eigenspace_le_ker`,
+  {forward}`TauCeti.SmoothForm.isOfType_zero_one_iff_eigenspace_le_ker`: one-forms of type $`(1,0)`
+  and $`(0,1)` through their complex-linear extensions to the complexified tangent spaces.
+* {forward}`TauCeti.SmoothAlmostComplexStructure.mapCoeff_typeProjection_of_map_smul_conj`:
+  conjugation.
+* {forward}`TauCeti.SmoothAlmostComplexStructure.mpullback_typeProjection`: pullback along
   pseudoholomorphic maps.
-* `TauCeti.SmoothAlmostComplexStructure.mpullbackType`: pullback along a pseudoholomorphic map as
-  a complex-linear map between the forms of type `(p,q)`, with `mpullbackType_id` and
-  `mpullbackType_comp`.
-* `TauCeti.SmoothForm.IsOfType.alternatingDerivation_fderivWithin_inChartAt`: the derivative of
-  the type equation in a chart.
-* `TauCeti.SmoothForm.IsOfType.typeProjection_mextDerivₗ_eq_zero`,
-  `TauCeti.SmoothForm.IsOfType.mextDerivₗ_eq_typeProjection_add`: the exterior derivative of a form
-  of type `(p,q)` splits into its four bidegrees.
+* {forward}`TauCeti.SmoothAlmostComplexStructure.mpullbackType`: pullback along a pseudoholomorphic
+  map as a complex-linear map between the forms of type $`(p,q)`, with
+  {forward (full := TauCeti.SmoothAlmostComplexStructure.mpullbackType_id)}`mpullbackType_id` and
+  {forward (full := TauCeti.SmoothAlmostComplexStructure.mpullbackType_comp)}`mpullbackType_comp`.
+* {forward}`TauCeti.SmoothForm.IsOfType.alternatingDerivation_fderivWithin_inChartAt`: the
+  derivative of the type equation in a chart.
+* {forward}`TauCeti.SmoothForm.IsOfType.typeProjection_mextDerivₗ_eq_zero`,
+  {forward}`TauCeti.SmoothForm.IsOfType.mextDerivₗ_eq_typeProjection_add`: the exterior derivative
+  of a form of type $`(p,q)` splits into its four bidegrees.
 
 ## References
 
-* Daniel Huybrechts, *Complex Geometry: An Introduction*, Universitext, Springer, 2005,
+* Daniel Huybrechts, _Complex Geometry: An Introduction_, Universitext, Springer, 2005,
   Sections 1.2 and 2.6.
 -/
 
@@ -101,8 +107,8 @@ namespace TauCeti
 
 variable [IsManifold I 1 M]
 
-/-- In the trivialization of the tangent bundle at `x₀`, the coordinates of the derivation of a
-form along an endomorphism field are the derivative of pullback at the identity, applied to the
+/-- In the trivialization of the tangent bundle at {lean}`x₀`, the coordinates of the derivation of
+a form along an endomorphism field are the derivative of pullback at the identity, applied to the
 coordinates of the form in the direction of the coordinates of the endomorphism. -/
 theorem inCoordinates_alternatingDerivation
     (A : (x : M) → TangentSpace I x →L[ℝ] TangentSpace I x) (φ : RoughForm I M F k) (x₀ y : M)
@@ -118,8 +124,8 @@ theorem inCoordinates_alternatingDerivation
   simp only [ContinuousLinearMap.inCoordinates, ContinuousLinearMap.coe_comp, Function.comp_apply]
   exact (Trivialization.symmL_continuousLinearMapAt _ hy _).symm
 
-/-- The derivation of a `C^n` form along a `C^n` endomorphism field of the tangent bundle is
-`C^n`, within an arbitrary set. -/
+/-- The derivation of a $`C^n` form along a $`C^n` endomorphism field of the tangent bundle is
+$`C^n`, within an arbitrary set. -/
 theorem _root_.ContMDiffWithinAt.alternatingDerivation_form {n : WithTop ℕ∞} {s : Set M} {x : M}
     {A : (x : M) → TangentSpace I x →L[ℝ] TangentSpace I x} {φ : RoughForm I M F k}
     (hA : ContMDiffWithinAt I (I.prod 𝓘(ℝ, E →L[ℝ] E)) n
@@ -144,8 +150,8 @@ theorem _root_.ContMDiffWithinAt.alternatingDerivation_form {n : WithTop ℕ∞}
     exact inCoordinates_alternatingDerivation A φ x y hy
   exact h.congr_of_eventuallyEq (heq.filter_mono nhdsWithin_le_nhds) heq.eq_of_nhds
 
-/-- The derivation of a `C^n` form along a `C^n` endomorphism field of the tangent bundle is a
-`C^n` form. -/
+/-- The derivation of a $`C^n` form along a $`C^n` endomorphism field of the tangent bundle is a
+$`C^n` form. -/
 theorem IsSmoothForm.alternatingDerivation {n : WithTop ℕ∞}
     {A : (x : M) → TangentSpace I x →L[ℝ] TangentSpace I x}
     (hA : ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] E)) n (fun y ↦ TotalSpace.mk' (E →L[ℝ] E) y (A y)))
@@ -163,8 +169,9 @@ open TauCeti
 
 variable [IsManifold I 1 M]
 
-/-- A smooth endomorphism field `A` of the tangent bundle acts on complex-valued smooth forms as a
-derivation, by `ContinuousLinearMap.alternatingDerivation` of `A x` in the fibre at each `x`. -/
+/-- A smooth endomorphism field {lean}`A` of the tangent bundle acts on complex-valued smooth forms
+as a derivation, by {name}`ContinuousLinearMap.alternatingDerivation` of $`A(x)` in the fibre at
+each $`x`. -/
 def alternatingDerivation
     (A : ContMDiffSection I (E →L[ℝ] E) ∞ fun x : M ↦ TangentSpace I x →L[ℝ] TangentSpace I x) :
     Module.End ℂ (SmoothForm I M F k) where
@@ -193,9 +200,9 @@ theorem aeval_alternatingDerivation_apply (g : ℂ[X]) (φ : SmoothForm I M F k)
     (g := A.alternatingDerivation) (g₂ := (A x).alternatingDerivation) (LinearMap.ext
     fun φ ↦ rfl) g) φ).symm
 
-/-- A smooth endomorphism field `A` of the tangent bundle acts on real-valued smooth `k`-forms as a
-derivation, obtained by restricting `ContMDiffSection.alternatingDerivation` from complexified
-forms. -/
+/-- A smooth endomorphism field {lean}`A` of the tangent bundle acts on real-valued smooth
+{lean}`k`-forms as a derivation, obtained by restricting
+{name}`ContMDiffSection.alternatingDerivation` from complexified forms. -/
 def realAlternatingDerivation
     (A : ContMDiffSection I (E →L[ℝ] E) ∞ fun x : M ↦ TangentSpace I x →L[ℝ] TangentSpace I x) :
     Module.End ℝ (SmoothForm I M ℝ k) :=
@@ -203,8 +210,8 @@ def realAlternatingDerivation
     (A.alternatingDerivation (F := ℂ) (k := k)).restrictScalars ℝ ∘ₗ
       SmoothForm.mapCoeff Complex.ofRealCLM
 
-/-- At every point, `realAlternatingDerivation` sums the form over replacing one tangent argument
-by its image under `A`. -/
+/-- At every point, {name}`realAlternatingDerivation` sums the form over replacing one tangent
+argument by its image under {lean}`A`. -/
 @[simp]
 theorem realAlternatingDerivation_apply (φ : SmoothForm I M ℝ k) (x : M)
     (v : Fin k → TangentSpace I x) :
@@ -221,15 +228,15 @@ namespace TauCeti
 
 variable [IsManifold I ∞ M]
 
-/-! ### Forms of type `(p,q)` -/
+/-! ### Forms of type $`(p,q)` -/
 
 namespace SmoothForm
 
 variable {φ ψ : SmoothForm I M F k} {J : SmoothAlmostComplexStructure I M} {p q : ℕ}
 
-/-- A complex-valued smooth `k`-form `φ` has type `(p,q)` for a smooth almost complex structure
-`J` when `p + q = k` and the derivation induced by `J` acts on `φ` as multiplication by
-`(p - q) * I`. -/
+/-- A complex-valued smooth {lean}`k`-form {lean}`φ` has type $`(p,q)` for a smooth almost complex
+structure {lean}`J` when $`p + q = k` and the derivation induced by {lean}`J` acts on {lean}`φ` as
+multiplication by $`(p - q) \cdot I`. -/
 def IsOfType (φ : SmoothForm I M F k) (J : SmoothAlmostComplexStructure I M) (p q : ℕ) : Prop :=
   p + q = k ∧ J.toEndomorphism.alternatingDerivation φ = (((p : ℂ) - q) * Complex.I) • φ
 
@@ -237,8 +244,8 @@ theorem isOfType_iff : φ.IsOfType J p q ↔
     p + q = k ∧ J.toEndomorphism.alternatingDerivation φ = (((p : ℂ) - q) * Complex.I) • φ :=
   Iff.rfl
 
-/-- A smooth form has type `(p,q)` exactly when `p + q = k` and its value at every point has
-type `(p,q)` for the almost complex structure of that tangent space. -/
+/-- A smooth form has type $`(p,q)` exactly when $`p + q = k` and its value at every point has
+type $`(p,q)` for the almost complex structure of that tangent space. -/
 theorem isOfType_iff_forall : φ.IsOfType J p q ↔
     p + q = k ∧ ∀ x, (φ.val x).IsOfType (J.toEndomorphism x) p q := by
   simp only [ContinuousAlternatingMap.isOfType_iff]
@@ -248,7 +255,7 @@ theorem isOfType_iff_forall : φ.IsOfType J p q ↔
 theorem IsOfType.add_eq (h : φ.IsOfType J p q) : p + q = k :=
   h.1
 
-/-- The value of a form of type `(p,q)` at a point has type `(p,q)`. -/
+/-- The value of a form of type $`(p,q)` at a point has type $`(p,q)`. -/
 theorem IsOfType.apply (h : φ.IsOfType J p q) (x : M) :
     (φ.val x).IsOfType (J.toEndomorphism x) p q :=
   (isOfType_iff_forall.1 h).2 x
@@ -264,24 +271,25 @@ theorem IsOfType.add (h : φ.IsOfType J p q) (h' : ψ.IsOfType J p q) :
 theorem IsOfType.smul (h : φ.IsOfType J p q) (c : ℂ) : (c • φ).IsOfType J p q :=
   ⟨h.1, by rw [map_smul, h.2, smul_comm]⟩
 
-/-- Every complex-valued smooth function, as a `0`-form, has type `(0,0)`. -/
+/-- Every complex-valued smooth function, as a $`0`-form, has type $`(0,0)`. -/
 theorem isOfType_zero_zero (φ : SmoothForm I M F 0) (J : SmoothAlmostComplexStructure I M) :
     φ.IsOfType J 0 0 :=
   isOfType_iff_forall.2 ⟨rfl, fun x ↦ (φ.val x).isOfType_zero_zero _⟩
 
-/-- A smooth one-form has type `(1,0)` exactly when it is complex-linear for `J` at every point. -/
+/-- A smooth one-form has type $`(1,0)` exactly when it is complex-linear for {lean}`J` at every
+point. -/
 theorem isOfType_one_zero_iff {α : SmoothForm I M F 1} :
     α.IsOfType J 1 0 ↔ ∀ x v, α.val x ![J x v] = Complex.I • α.val x ![v] := by
   simp only [isOfType_iff_forall, ContinuousAlternatingMap.isOfType_one_zero_iff, true_and]
 
-/-- A smooth one-form has type `(0,1)` exactly when it is conjugate-linear for `J` at every
+/-- A smooth one-form has type $`(0,1)` exactly when it is conjugate-linear for {lean}`J` at every
 point. -/
 theorem isOfType_zero_one_iff {α : SmoothForm I M F 1} :
     α.IsOfType J 0 1 ↔ ∀ x v, α.val x ![J x v] = -Complex.I • α.val x ![v] := by
   simp only [isOfType_iff_forall, ContinuousAlternatingMap.isOfType_zero_one_iff, true_and]
 
-/-- A smooth one-form has type `(1,0)` exactly when, at every point, its complex-linear extension
-vanishes on the complexified tangent vectors of type `(0,1)`. -/
+/-- A smooth one-form has type $`(1,0)` exactly when, at every point, its complex-linear extension
+vanishes on the complexified tangent vectors of type $`(0,1)`. -/
 theorem isOfType_one_zero_iff_eigenspace_le_ker {α : SmoothForm I M F 1} :
     α.IsOfType J 1 0 ↔ ∀ x, Module.End.eigenspace
       ((J.almostComplexStructureAt x).toLinearMap.baseChange ℂ) (-Complex.I) ≤
@@ -290,8 +298,8 @@ theorem isOfType_one_zero_iff_eigenspace_le_ker {α : SmoothForm I M F 1} :
     AlmostComplexStructure.eigenspace_neg_I_le_ker_liftBaseChange_iff]
   simp [Matrix.vec_single_eq_const]
 
-/-- A smooth one-form has type `(0,1)` exactly when, at every point, its complex-linear extension
-vanishes on the complexified tangent vectors of type `(1,0)`. -/
+/-- A smooth one-form has type $`(0,1)` exactly when, at every point, its complex-linear extension
+vanishes on the complexified tangent vectors of type $`(1,0)`. -/
 theorem isOfType_zero_one_iff_eigenspace_le_ker {α : SmoothForm I M F 1} :
     α.IsOfType J 0 1 ↔ ∀ x, Module.End.eigenspace
       ((J.almostComplexStructureAt x).toLinearMap.baseChange ℂ) Complex.I ≤
@@ -308,8 +316,8 @@ namespace SmoothAlmostComplexStructure
 
 variable (J : SmoothAlmostComplexStructure I M) {φ : SmoothForm I M F k} {p q p' q' : ℕ}
 
-/-- The complex submodule of smooth forms of type `(p,q)`, inside the generic smooth
-`(p + q)`-form carrier. -/
+/-- The complex submodule of smooth forms of type $`(p,q)`, inside the generic smooth
+$`(p + q)`-form carrier. -/
 def typeForms (p q : ℕ) : Submodule ℂ (SmoothForm I M F (p + q)) :=
   Module.End.eigenspace J.toEndomorphism.alternatingDerivation (((p : ℂ) - q) * Complex.I)
 
@@ -319,9 +327,9 @@ theorem mem_typeForms (p q : ℕ) (φ : SmoothForm I M F (p + q)) :
     φ ∈ J.typeForms p q ↔ φ.IsOfType J p q := by
   simp [typeForms, SmoothForm.isOfType_iff]
 
-/-- The projection of complex-valued smooth `k`-forms onto the forms of type `(p,q)` for `J`. It
-is the fibrewise type polynomial evaluated at the derivation induced by `J`, and it vanishes
-unless `p + q = k`. -/
+/-- The projection of complex-valued smooth {lean}`k`-forms onto the forms of type $`(p,q)` for
+{lean}`J`. It is the fibrewise type polynomial evaluated at the derivation induced by {lean}`J`, and
+it vanishes unless $`p + q = k`. -/
 def typeProjection (p q : ℕ) : Module.End ℂ (SmoothForm I M F k) :=
   aeval J.toEndomorphism.alternatingDerivation (ContinuousLinearMap.typePolynomial k p q)
 
@@ -340,15 +348,15 @@ theorem sum_typeProjection (φ : SmoothForm I M F k) :
   simp only [Submodule.coe_sum, Finset.sum_apply, coe_typeProjection,
     ContinuousLinearMap.sum_typeProjection]
 
-/-- The type-`(p,q)` component of a smooth form has type `(p,q)`. -/
+/-- The type-$`(p,q)` component of a smooth form has type $`(p,q)`. -/
 theorem isOfType_typeProjection (hpq : p + q = k) (φ : SmoothForm I M F k) :
     (J.typeProjection p q φ).IsOfType J p q :=
   SmoothForm.isOfType_iff_forall.2 ⟨hpq, fun x ↦ by
     simpa only [coe_typeProjection] using
       ContinuousLinearMap.isOfType_typeProjection (J.apply_apply x) hpq (φ.val x)⟩
 
-/-- Two additive maps out of the smooth `k`-forms agree if they agree on the forms of each type
-`(p,q)`, `p + q = k`. -/
+/-- Two additive maps out of the smooth {lean}`k`-forms agree if they agree on the forms of each
+type $`(p,q)`, $`p + q = k`. -/
 theorem map_eq_of_forall_isOfType {G 𝓕 𝓖 : Type*} [AddCommMonoid G]
     [FunLike 𝓕 (SmoothForm I M F k) G] [AddMonoidHomClass 𝓕 (SmoothForm I M F k) G]
     [FunLike 𝓖 (SmoothForm I M F k) G] [AddMonoidHomClass 𝓖 (SmoothForm I M F k) G]
@@ -359,15 +367,15 @@ theorem map_eq_of_forall_isOfType {G 𝓕 𝓖 : Type*} [AddCommMonoid G]
   exact Finset.sum_congr rfl fun pq hpq ↦ h _ _ (Finset.mem_antidiagonal.1 hpq) _
     (J.isOfType_typeProjection (Finset.mem_antidiagonal.1 hpq) φ)
 
-/-- An additive map out of the smooth `k`-forms vanishes if it vanishes on the forms of each type
-`(p,q)`, `p + q = k`. -/
+/-- An additive map out of the smooth {lean}`k`-forms vanishes if it vanishes on the forms of each
+type $`(p,q)`, $`p + q = k`. -/
 theorem map_eq_zero_of_forall_isOfType {G 𝓕 : Type*} [AddCommMonoid G]
     [FunLike 𝓕 (SmoothForm I M F k) G] [AddMonoidHomClass 𝓕 (SmoothForm I M F k) G] {f : 𝓕}
     (h : ∀ p q, p + q = k → ∀ ψ : SmoothForm I M F k, ψ.IsOfType J p q → f ψ = 0)
     (φ : SmoothForm I M F k) : f φ = 0 :=
   J.map_eq_of_forall_isOfType (g := (0 : SmoothForm I M F k →+ G)) h φ
 
-/-- The type-`(p,q)` projection of smooth `k`-forms vanishes unless `p + q = k`. -/
+/-- The type-$`(p,q)` projection of smooth {lean}`k`-forms vanishes unless $`p + q = k`. -/
 @[simp]
 theorem typeProjection_eq_zero (hpq : p + q ≠ k) :
     (J.typeProjection p q : Module.End ℂ (SmoothForm I M F k)) = 0 := by
@@ -391,12 +399,12 @@ open SmoothAlmostComplexStructure
 
 variable {φ : SmoothForm I M F k} {J : SmoothAlmostComplexStructure I M} {p q p' q' : ℕ}
 
-/-- The projection onto type `(p,q)` fixes the smooth forms of type `(p,q)`. -/
+/-- The projection onto type $`(p,q)` fixes the smooth forms of type $`(p,q)`. -/
 @[simp]
 theorem IsOfType.typeProjection_self (h : φ.IsOfType J p q) : J.typeProjection p q φ = φ :=
   Subtype.ext <| funext fun x ↦ by simp [(h.apply x).typeProjection_self]
 
-/-- The projection onto any other type annihilates the smooth forms of type `(p,q)`. -/
+/-- The projection onto any other type annihilates the smooth forms of type $`(p,q)`. -/
 theorem IsOfType.typeProjection_of_ne (h : φ.IsOfType J p q) (hne : (p', q') ≠ (p, q)) :
     J.typeProjection p' q' φ = 0 :=
   Subtype.ext <| funext fun x ↦ by simp [(h.apply x).typeProjection_of_ne hne]
@@ -406,7 +414,7 @@ theorem IsOfType.eq_zero_of_ne (h : φ.IsOfType J p q) (h' : φ.IsOfType J p' q'
     (hne : (p, q) ≠ (p', q')) : φ = 0 := by
   rw [← h.typeProjection_self, h'.typeProjection_of_ne hne]
 
-/-- A smooth form has type `(p,q)` exactly when `p + q = k` and its type-`(p,q)` component is the
+/-- A smooth form has type $`(p,q)` exactly when $`p + q = k` and its type-$`(p,q)` component is the
 whole form. -/
 theorem isOfType_iff_typeProjection_eq :
     φ.IsOfType J p q ↔ p + q = k ∧ J.typeProjection p q φ = φ :=
@@ -425,8 +433,8 @@ theorem typeProjection_eq_of_sum_eq {η : ℕ × ℕ → SmoothForm I M F k}
   · intro h
     exact absurd (by simpa using hpq) h
 
-/-- For a form `φ` of type `(p,q)` and a family `f` vanishing at `0`, the sum over all types of `f`
-applied to the type components of `φ` reduces to its `(p,q)` term. -/
+/-- For a form {lean}`φ` of type $`(p,q)` and a family {lean}`f` vanishing at $`0`, the sum over all
+types of {lean}`f` applied to the type components of {lean}`φ` reduces to its $`(p,q)` term. -/
 theorem IsOfType.sum_typeProjection_eq {G : Type*} [AddCommMonoid G]
     (h : φ.IsOfType J p q) (f : ℕ × ℕ → SmoothForm I M F k → G)
     (hf : ∀ pq, f pq 0 = 0) :
@@ -459,21 +467,23 @@ theorem typeProjection_cast {l : ℕ} (h : k = l) (p q : ℕ) (φ : SmoothForm I
   subst l
   rfl
 
-/-- On one-forms, the type-`(1,0)` projection sends `α` to `(α - I • α ∘ J) / 2`. -/
+/-- On one-forms, the type-$`(1,0)` projection sends $`\alpha` to
+$`(\alpha - I \cdot \alpha \circ J) / 2`. -/
 theorem typeProjection_one_zero :
     (J.typeProjection 1 0 : Module.End ℂ (SmoothForm I M F 1)) =
       (2 : ℂ)⁻¹ • (1 - Complex.I • J.toEndomorphism.alternatingDerivation) := by
   ext α x : 3
   simp [ContinuousLinearMap.typeProjection_one_zero]
 
-/-- On one-forms, the type-`(0,1)` projection sends `α` to `(α + I • α ∘ J) / 2`. -/
+/-- On one-forms, the type-$`(0,1)` projection sends $`\alpha` to
+$`(\alpha + I \cdot \alpha \circ J) / 2`. -/
 theorem typeProjection_zero_one :
     (J.typeProjection 0 1 : Module.End ℂ (SmoothForm I M F 1)) =
       (2 : ℂ)⁻¹ • (1 + Complex.I • J.toEndomorphism.alternatingDerivation) := by
   ext α x : 3
   simp [ContinuousLinearMap.typeProjection_zero_one]
 
-/-- A smooth one-form is the sum of its components of types `(1,0)` and `(0,1)`. -/
+/-- A smooth one-form is the sum of its components of types $`(1,0)` and $`(0,1)`. -/
 theorem typeProjection_one_zero_add_zero_one (α : SmoothForm I M F 1) :
     J.typeProjection 1 0 α + J.typeProjection 0 1 α = α := by
   conv_rhs => rw [← J.sum_typeProjection α]
@@ -498,8 +508,8 @@ theorem mapCoeff_typeProjection {L : F →L[ℝ] G} (hL : ∀ (c : ℂ) v, L (c 
     simp [-SmoothForm.coe_mapCoeff, SmoothForm.mapCoeff_val_apply,
       ContinuousLinearMap.typeProjection_compContinuousAlternatingMap hL]
 
-/-- A conjugate-linear coefficient map, such as complex conjugation, sends the type-`(p,q)`
-component of a smooth form to the type-`(q,p)` component of its image. -/
+/-- A conjugate-linear coefficient map, such as complex conjugation, sends the type-$`(p,q)`
+component of a smooth form to the type-$`(q,p)` component of its image. -/
 theorem mapCoeff_typeProjection_of_map_smul_conj {L : F →L[ℝ] G}
     (hL : ∀ (c : ℂ) v, L (c • v) = conj c • L v) (φ : SmoothForm I M F k) :
     SmoothForm.mapCoeff L (J.typeProjection p q φ) =
@@ -521,8 +531,8 @@ theorem IsOfType.mapCoeff {L : F →L[ℝ] G} (hL : ∀ (c : ℂ) v, L (c • v)
     rw [mapCoeff_val_apply]
     exact (h.apply x).compContinuousAlternatingMap hL⟩
 
-/-- A conjugate-linear coefficient map, such as complex conjugation, exchanges the types `(p,q)`
-and `(q,p)` of smooth forms. -/
+/-- A conjugate-linear coefficient map, such as complex conjugation, exchanges the types $`(p,q)`
+and $`(q,p)` of smooth forms. -/
 theorem IsOfType.mapCoeff_of_map_smul_conj {L : F →L[ℝ] G}
     (hL : ∀ (c : ℂ) v, L (c • v) = conj c • L v) (h : φ.IsOfType J p q) :
     (SmoothForm.mapCoeff L φ).IsOfType J q p :=
@@ -532,7 +542,7 @@ theorem IsOfType.mapCoeff_of_map_smul_conj {L : F →L[ℝ] G}
 
 end SmoothForm
 
-/-- A complex-linear coefficient map preserves the submodule of forms of type `(p,q)`. -/
+/-- A complex-linear coefficient map preserves the submodule of forms of type $`(p,q)`. -/
 theorem SmoothAlmostComplexStructure.mapCoeff_mem_typeForms
     (J : SmoothAlmostComplexStructure I M) {L : F →L[ℝ] G}
     (hL : ∀ (c : ℂ) v, L (c • v) = c • L v) {p q : ℕ}
@@ -571,7 +581,7 @@ theorem SmoothForm.IsOfType.mpullback {φ : SmoothForm I' M' F k} (hu : ContMDif
 namespace SmoothAlmostComplexStructure
 
 /-- Pullback along a smooth pseudoholomorphic map, as a complex-linear map between the
-submodules of forms of type `(p,q)`. -/
+submodules of forms of type $`(p,q)`. -/
 def mpullbackType (hu : ContMDiff I I' ∞ u) (hJ : IsPseudoholomorphic J J' u) (p q : ℕ) :
     J'.typeForms (F := F) p q →ₗ[ℂ] J.typeForms (F := F) p q where
   toFun φ := ⟨SmoothForm.mpullback u hu φ.val,
@@ -619,8 +629,8 @@ namespace SmoothForm
 
 variable {J : SmoothAlmostComplexStructure I M} {φ : SmoothForm I M F k} {p q P Q : ℕ}
 
-/-- In the chart at `x`, the coordinate expression of a form of type `(p,q)` satisfies the type
-equation for the almost complex structure read in the chart. -/
+/-- In the chart at {lean}`x`, the coordinate expression of a form of type $`(p,q)` satisfies the
+type equation for the almost complex structure read in the chart. -/
 private theorem IsOfType.fderivCompContinuousLinearMap_inChartAt (hφ : φ.IsOfType J p q)
     (x : M) {z : E} (hz : z ∈ (extChartAt I x).target) :
     (RoughForm.inChartAt φ.val x z).fderivCompContinuousLinearMap (.id ℝ E) (J.inChart x z) =
@@ -638,12 +648,16 @@ private theorem IsOfType.fderivCompContinuousLinearMap_inChartAt (hφ : φ.IsOfT
   rw [J.inChart_def]
   exact h₁.symm.trans h₂
 
-/-- **Differentiating the type equation in a chart.** The coordinate expression `φ'` of a form of
-type `(p,q)` in the chart at `x` and the almost complex structure `J'` read in that chart satisfy
-`J'.alternatingDerivation φ' = (p - q) * I • φ'` near the chart point; differentiating in the
-direction `v` gives `J'.alternatingDerivation (Dφ' v) + (DJ' v).alternatingDerivation φ' =
-(p - q) * I • Dφ' v` at the chart point. Together with `fderivWithin_inChart_apply_apply`, this
-makes `(Dφ', DJ')` a first-order variation of the pair `(φ x, J x)` preserving the type. -/
+/-- *Differentiating the type equation in a chart.* The coordinate expression $`\varphi'` of a form
+of type $`(p,q)` in the chart at {lean}`x` and the almost complex structure $`J'` read in that chart
+satisfy $`\operatorname{alternatingDerivation}(J')(\varphi') = (p - q) \cdot I \cdot \varphi'` near
+the chart point; differentiating in the direction {lean}`v` gives
+$`\operatorname{alternatingDerivation}(J')(D\varphi'(v)) + \operatorname{alternatingDerivation}(DJ'(v))(\varphi') = (p - q) \cdot I \cdot D\varphi'(v)`
+at the chart point. Together with
+{name (full := TauCeti.SmoothAlmostComplexStructure.fderivWithin_inChart_apply_apply)}`fderivWithin_inChart_apply_apply`,
+this makes $`(D\varphi', DJ')` a first-order variation of the pair $`(\varphi x, J x)` preserving
+the type.
+-/
 theorem IsOfType.alternatingDerivation_fderivWithin_inChartAt (hφ : φ.IsOfType J p q) (x : M)
     (v : E) :
     (J.inChart x (extChartAt I x x)).alternatingDerivation
@@ -675,8 +689,8 @@ theorem IsOfType.alternatingDerivation_fderivWithin_inChartAt (hφ : φ.IsOfType
   rw [add_comm]
   exact hv
 
-/-- At each point `x`, the exterior derivative of a smooth form of type `(p,q)` has no component
-of type `(P,Q)` for `J x` unless `P - p ∈ {-1, 0, 1, 2}`. -/
+/-- At each point {lean}`x`, the exterior derivative of a smooth form of type $`(p,q)` has no
+component of type $`(P,Q)` for {lean}`J x` unless $`P - p \in \{-1, 0, 1, 2\}`. -/
 private theorem IsOfType.typeProjection_mextDeriv_apply_eq_zero (hφ : φ.IsOfType J p q)
     (x : M) (hP : P + 1 < p ∨ p + 2 < P) :
     (J.toEndomorphism x).typeProjection P Q (mextDeriv φ.val x) = 0 := by
@@ -692,8 +706,8 @@ private theorem IsOfType.typeProjection_mextDeriv_apply_eq_zero (hφ : φ.IsOfTy
     (J.inChart_inChart x (mem_extChartAt_target x)) (J.fderivWithin_inChart_apply_apply x)
     (hφ.alternatingDerivation_fderivWithin_inChartAt x) hP
 
-/-- The exterior derivative of a smooth form of type `(p,q)` has no component of type `(P,Q)`
-unless `P - p ∈ {-1, 0, 1, 2}`. -/
+/-- The exterior derivative of a smooth form of type $`(p,q)` has no component of type $`(P,Q)`
+unless $`P - p \in \{-1, 0, 1, 2\}`. -/
 theorem IsOfType.typeProjection_mextDerivₗ_eq_zero (hφ : φ.IsOfType J p q)
     (hP : P + 1 < p ∨ p + 2 < P) : J.typeProjection P Q (mextDerivₗ I k φ) = 0 :=
   Subtype.ext <| funext fun x ↦ by
@@ -701,9 +715,9 @@ theorem IsOfType.typeProjection_mextDerivₗ_eq_zero (hφ : φ.IsOfType J p q)
       ZeroMemClass.coe_zero, Pi.zero_apply] using
       hφ.typeProjection_mextDeriv_apply_eq_zero x hP
 
-/-- **The four bidegrees of `d`.** The exterior derivative of a smooth form of type `(p,q)` is
-the sum of its components of types `(p+2,q-1)`, `(p+1,q)`, `(p,q+1)` and `(p-1,q+2)`. When
-`q = 0` (respectively `p = 0`) the first (respectively last) of these types has the wrong degree,
+/-- *The four bidegrees of $`d`.* The exterior derivative of a smooth form of type $`(p,q)` is
+the sum of its components of types $`(p+2,q-1)`, $`(p+1,q)`, $`(p,q+1)` and $`(p-1,q+2)`. When
+$`q = 0` (respectively $`p = 0`) the first (respectively last) of these types has the wrong degree,
 and the corresponding projection vanishes. -/
 theorem IsOfType.mextDerivₗ_eq_typeProjection_add (hφ : φ.IsOfType J p q) :
     mextDerivₗ I k φ =
@@ -737,8 +751,9 @@ end SmoothForm
 
 namespace SmoothAlmostComplexStructure
 
-/-- **The almost complex structure on smooth real one-forms** dual to a smooth almost complex
-structure `J` on `M`, given by `(J.covectorComplexStructure a)_x(v) = -a_x(J_x v)`. -/
+/-- *The almost complex structure on smooth real one-forms* dual to a smooth almost complex
+structure {lean}`J` on {lean}`M`, given by
+$`(\operatorname{covectorComplexStructure}(J)(a))_x(v) = -a_x(J_x v)`. -/
 def covectorComplexStructure (J : SmoothAlmostComplexStructure I M) :
     AlmostComplexStructure (SmoothForm I M ℝ 1) where
   toLinearMap := -J.toEndomorphism.realAlternatingDerivation

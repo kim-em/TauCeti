@@ -7,53 +7,57 @@ module
 
 public import TauCeti.Geometry.Manifold.DifferentialOperator.ConnectionExpansion.HigherOrder
 public import TauCeti.Geometry.Manifold.DifferentialOperator.PrincipalSymbol.LeadingCoefficient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Uniqueness of the symmetric coefficients in `∑ A_j ∘ ∇ʲ`
+# Uniqueness of the symmetric coefficients in $`\sum A_j \circ \nabla^j`
 
-Let `V` and `W` be smooth real vector bundles over a finite-dimensional manifold `M`, with `V` of
-finite rank, a smooth connection `∇` on `V` and a smooth connection `∇ᵀ` on the tangent bundle,
-and let `∇ʲσ` be the `j`-th covariant derivative of a section `σ` of `V`, a section of the bundle
-`Mult^j(TM, V)` (`CovariantDerivative.iteratedCovariantDerivative`). Consider expansions
+Let $`V` and $`W` be smooth real vector bundles over a finite-dimensional manifold $`M`, with $`V`
+of finite rank, a smooth connection $`\nabla` on $`V` and a smooth connection $`\nabla^T` on the
+tangent bundle, and let $`\nabla^j \sigma` be the $`j`-th covariant derivative of a section
+$`\sigma` of $`V`, a section of the bundle $`\operatorname{Mult}^j(TM, V)`
+({name}`CovariantDerivative.iteratedCovariantDerivative`). Consider expansions
 
-`(P σ)(x) = ∑_{j ≤ m} A_{j,x}((∇ʲσ)(x))`
+$`(P \sigma)(x) = \sum_{j \le m} A_{j,x}((\nabla^j \sigma)(x))`
 
-of an operator `P : Γ(V) → Γ(W)` with fibrewise linear coefficients
-`A_{j,x} : Mult^j(T_xM, V_x) → W_x`; such an operator has order at most `m`
-(`CovariantDerivative.mem_differentialOperators_of_forall_apply_eq_sum`). This file proves that
-the coefficients are unique once each `A_{j,x}` is required to be **symmetric**, that is,
+of an operator $`P : \Gamma(V) \to \Gamma(W)` with fibrewise linear coefficients
+$`A_{j,x} : \operatorname{Mult}^j(T_xM, V_x) \to W_x`; such an operator has order at most $`m`
+({name}`CovariantDerivative.mem_differentialOperators_of_forall_apply_eq_sum`). This file proves
+that the coefficients are unique once each $`A_{j,x}` is required to be *symmetric*, that is,
 invariant under permuting the arguments of a tensor, so that it factors through the symmetric
-tensors `Sym^j(T_xM) ⊗ V_x`:
+tensors $`\operatorname{Sym}^j(T_xM) \otimes V_x`:
 
-* the top coefficient `A_{m,x}` is the leading coefficient `TauCeti.sectionLeadingCoefficient` of
-  `P`, which is defined from the commutator symbol of `P` alone; in particular it does not depend
-  on the connections used to write the expansion;
-* if two families of symmetric coefficients give the same operator at an interior point `x`, then
-  they agree at `x` in every degree `j ≤ m`. Here `W` may be any family of real vector spaces.
+* the top coefficient $`A_{m,x}` is the leading coefficient
+  {name}`TauCeti.sectionLeadingCoefficient` of $`P`, which is defined from the commutator symbol of
+  $`P` alone; in particular it does not depend on the connections used to write the expansion;
+* if two families of symmetric coefficients give the same operator at an interior point $`x`, then
+  they agree at $`x` in every degree $`j \le m`. Here $`W` may be any family of real vector spaces.
 
 The second statement follows from the first by downward induction on the degree. Composing the
-difference of the two families with a linear functional on `W_x` gives an expansion of the zero
+difference of the two families with a linear functional on $`W_x` gives an expansion of the zero
 operator into the trivial line bundle, whose leading coefficient vanishes; so its top coefficient
 vanishes and the expansion has one degree less.
 
-The symmetry cannot be dropped in general. It is automatic in degrees `0` and `1`, but not in
-degree `2`: for the trivial connections on the trivial bundle over `ℝ²`, the second covariant
-derivative is the symmetric second derivative, so the coefficient `T ↦ T(e₁, e₂) - T(e₂, e₁)` in
-degree `2` gives the zero operator.
+The symmetry cannot be dropped in general. It is automatic in degrees $`0` and $`1`, but not in
+degree $`2`: for the trivial connections on the trivial bundle over $`\mathbb{R}^2`, the second
+covariant derivative is the symmetric second derivative, so the coefficient
+$`T \mapsto T(e_1, e_2) - T(e_2, e_1)` in degree $`2` gives the zero operator.
 
 ## Main results
 
-* `CovariantDerivative.eq_sectionLeadingCoefficient_of_forall_apply_eq_sum`: a symmetric top
-  coefficient is the leading coefficient.
-* `CovariantDerivative.forall_sum_apply_iteratedCovariantDerivative_eq_iff`: two families of
-  symmetric coefficients give the same operator at an interior point iff they agree there in
-  every degree `j ≤ m`.
-* `CovariantDerivative.forall_sum_iteratedCovariantDerivative_eq_iff`: the same on a boundaryless
-  manifold, for the operators on all of `M`.
+* {forward}`CovariantDerivative.eq_sectionLeadingCoefficient_of_forall_apply_eq_sum`: a symmetric
+  top coefficient is the leading coefficient.
+* {forward}`CovariantDerivative.forall_sum_apply_iteratedCovariantDerivative_eq_iff`: two families
+  of symmetric coefficients give the same operator at an interior point iff they agree there in
+  every degree $`j \le m`.
+* {forward}`CovariantDerivative.forall_sum_iteratedCovariantDerivative_eq_iff`: the same on a
+  boundaryless manifold, for the operators on all of $`M`.
 
 ## References
 
-* I. Kolář, P. W. Michor, J. Slovák, *Natural Operations in Differential Geometry*, Springer,
+* I. Kolář, P. W. Michor, J. Slovák, _Natural Operations in Differential Geometry_, Springer,
   1993, §§12, 19 (jets and linear differential operators between vector bundles).
 -/
 
@@ -79,11 +83,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [ContMDiffCovariantDerivative covT ∞] [ContMDiffCovariantDerivative cov ∞]
   {x : M}
 
-/-- **A symmetric top coefficient is the leading coefficient.** If an operator `P` of order at
-most `m` satisfies `(P σ)(x) = ∑_{j ≤ m} A_{j,x}((∇ʲσ)(x))` for all smooth sections `σ` at an
-interior point `x`, and `A_{m,x}` is invariant under permuting the arguments of a tensor, then
-`A_{m,x}` is the leading coefficient of `P` at `x`. In particular it is the same for all
-connections `∇` on `V` and `∇ᵀ` on `TM`. -/
+/-- *A symmetric top coefficient is the leading coefficient.* If an operator {lean}`P` of order at
+most {lean}`m` satisfies $`(P \sigma)(x) = \sum_{j \le m} A_{j,x}((\nabla^j \sigma)(x))` for all
+smooth sections $`\sigma` at an interior point {lean}`x`, and $`A_{m,x}` is invariant under
+permuting the arguments of a tensor, then $`A_{m,x}` is the leading coefficient of {lean}`P` at
+{lean}`x`. In particular it is the same for all connections $`\nabla` on {lean}`V` and $`\nabla^T`
+on $`TM`. -/
 theorem eq_sectionLeadingCoefficient_of_forall_apply_eq_sum
     {F' : Type*} [NormedAddCommGroup F'] [NormedSpace ℝ F']
     {W : M → Type*} [TopologicalSpace (TotalSpace F' W)]
@@ -104,9 +109,9 @@ theorem eq_sectionLeadingCoefficient_of_forall_apply_eq_sum
     ← Nat.cast_smul_eq_nsmul ℝ, smul_smul, inv_mul_cancel₀ (by positivity), one_smul]
 
 /-- The top degree of the uniqueness statement for real-valued coefficients: if
-`∑_{j ≤ m} a_j((∇ʲσ)(x)) = 0` for all smooth sections `σ` at an interior point `x`, with
-`a_m : Mult^m(T_xM, V_x) → ℝ` symmetric, then `a_m = 0`. This is the leading coefficient of the
-zero operator into the trivial line bundle. -/
+$`\sum_{j \le m} a_j((\nabla^j \sigma)(x)) = 0` for all smooth sections $`\sigma` at an interior
+point {lean}`x`, with $`a_m : \operatorname{Mult}^m(T_xM, V_x) \to \mathbb{R}` symmetric, then
+$`a_m = 0`. This is the leading coefficient of the zero operator into the trivial line bundle. -/
 private theorem eq_zero_of_forall_sum_apply_iteratedCovariantDerivative_eq_zero_top
     (hx : I.IsInteriorPoint x) {m : ℕ}
     (a : ∀ j : ℕ, ContinuousMultilinearMap ℝ (fun _ : Fin j ↦ TangentSpace I x) (V x) →ₗ[ℝ] ℝ)
@@ -152,11 +157,11 @@ private theorem eq_zero_of_forall_sum_apply_iteratedCovariantDerivative_eq_zero
       simpa [Finset.sum_range_succ (n := m + 1), hm] using h σ
     · exact hm
 
-/-- **Uniqueness of the symmetric coefficients of `∑_{j ≤ m} A_j ∘ ∇ʲ`.** Let `A_{j,x}` and
-`B_{j,x}` be linear maps `Mult^j(T_xM, V_x) → W_x` at an interior point `x`, invariant under
-permuting the arguments of a tensor for `j ≤ m`. Then
-`∑_{j ≤ m} A_{j,x}((∇ʲσ)(x)) = ∑_{j ≤ m} B_{j,x}((∇ʲσ)(x))` for all smooth sections `σ` if and
-only if `A_{j,x} = B_{j,x}` for all `j ≤ m`. -/
+/-- *Uniqueness of the symmetric coefficients of $`\sum_{j \le m} A_j \circ \nabla^j`.* Let
+$`A_{j,x}` and $`B_{j,x}` be linear maps $`\operatorname{Mult}^j(T_xM, V_x) \to W_x` at an interior
+point {lean}`x`, invariant under permuting the arguments of a tensor for $`j \le m`. Then
+$`\sum_{j \le m} A_{j,x}((\nabla^j \sigma)(x)) = \sum_{j \le m} B_{j,x}((\nabla^j \sigma)(x))` for
+all smooth sections $`\sigma` if and only if $`A_{j,x} = B_{j,x}` for all $`j \le m`. -/
 theorem forall_sum_apply_iteratedCovariantDerivative_eq_iff
     {W : M → Type*} [∀ x, AddCommGroup (W x)] [∀ x, Module ℝ (W x)]
     (hx : I.IsInteriorPoint x) {m : ℕ}
@@ -182,11 +187,12 @@ theorem forall_sum_apply_iteratedCovariantDerivative_eq_iff
     (fun σ ↦ by simp [Finset.sum_sub_distrib, ← map_sum, h σ]) hj
   simpa using LinearMap.congr_fun this b
 
-/-- **Uniqueness of the symmetric coefficients of `∑_{j ≤ m} A_j ∘ ∇ʲ` on a boundaryless
-manifold.** If the linear maps `A_{j,x}, B_{j,x} : Mult^j(T_xM, V_x) → W_x` are invariant under
-permuting the arguments of a tensor for `j ≤ m`, then
-`∑_{j ≤ m} A_j(∇ʲσ) = ∑_{j ≤ m} B_j(∇ʲσ)` for all smooth sections `σ` if and only if `A_j = B_j`
-for all `j ≤ m`. -/
+/-- *Uniqueness of the symmetric coefficients of $`\sum_{j \le m} A_j \circ \nabla^j` on a
+boundaryless manifold.* If the linear maps
+$`A_{j,x}, B_{j,x} : \operatorname{Mult}^j(T_xM, V_x) \to W_x` are invariant under permuting the
+arguments of a tensor for $`j \le m`, then
+$`\sum_{j \le m} A_j(\nabla^j \sigma) = \sum_{j \le m} B_j(\nabla^j \sigma)` for all smooth sections
+$`\sigma` if and only if $`A_j = B_j` for all $`j \le m`. -/
 theorem forall_sum_iteratedCovariantDerivative_eq_iff [BoundarylessManifold I M]
     {W : M → Type*} [∀ x, AddCommGroup (W x)] [∀ x, Module ℝ (W x)] {m : ℕ}
     {A B : ∀ (j : ℕ) (x : M),

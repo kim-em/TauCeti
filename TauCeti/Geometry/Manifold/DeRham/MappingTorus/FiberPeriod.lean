@@ -14,86 +14,99 @@ import TauCeti.Algebra.Order.Floor.Ring
 import TauCeti.Geometry.Manifold.DifferentialForm.Integration.AddCircle
 import TauCeti.Geometry.Manifold.DifferentialForm.Integration.Cylinder.Reflection
 import TauCeti.Geometry.Manifold.SmoothSingular.Torus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The fiber period of a mapping torus and the area transgression of seamed paths
 
-Let `φ` be a diffeomorphism of a manifold `M` preserving a closed two-form `σ`, and let
-`Y_φ = (ℝ × M) / ((t + 1, x) ∼ (t, φ x))` be its smooth mapping torus. The fiber form `σ_v`
-(`TauCeti.SmoothMappingTorus.fiberForm`) is the closed two-form on `Y_φ` whose pullback to
-`ℝ × M` is `σ` on the second factor. Its periods on integral singular homology form the **fiber
-period homomorphism** `H₂(Y_φ; ℤ) → ℝ` (`TauCeti.SmoothMappingTorus.fiberPeriodHom`).
+Let $`\varphi` be a diffeomorphism of a manifold $`M` preserving a closed two-form $`\sigma`, and
+let $`Y_{\varphi} = (\mathbb{R} \times M) / ((t + 1, x) \sim (t, \varphi x))` be its smooth mapping
+torus. The fiber form $`\sigma_v` ({name}`TauCeti.SmoothMappingTorus.fiberForm`) is the closed
+two-form on $`Y_{\varphi}` whose pullback to $`\mathbb{R} \times M` is $`\sigma` on the second
+factor. Its periods on integral singular homology form the *fiber period homomorphism*
+$`H_2(Y_{\varphi}; \mathbb{Z}) \to \mathbb{R}`
+({forward}`TauCeti.SmoothMappingTorus.fiberPeriodHom`).
 
-A smooth map `u : ℝ × ℝ → M` with `u (s, t + 1) = φ⁻¹ (u (s, t))` is a family `s ↦ u (s, ·)` of
-smooth sections `t ↦ [t, u (s, t)]` of the projection `Y_φ → ℝ / ℤ`; when it is also `1`-periodic
-in `s` it is a loop of sections, which sweeps out the torus `(t, s) ↦ [t, u (s, t)]`. The period of
-`σ_v` on the class of this torus, with the orientation `dt ∧ ds` of the parameter torus, is its
-area
+A smooth map $`u : \mathbb{R} \times \mathbb{R} \to M` with
+$`u (s, t + 1) = \varphi^{-1} (u (s, t))` is a family $`s \mapsto u (s, \cdot)` of smooth sections
+$`t \mapsto [t, u (s, t)]` of the projection $`Y_{\varphi} \to \mathbb{R} / \mathbb{Z}`; when it is
+also $`1`-periodic in $`s` it is a loop of sections, which sweeps out the torus
+$`(t, s) \mapsto [t, u (s, t)]`. The period of $`\sigma_v` on the class of this torus, with the
+orientation $`dt \land ds` of the parameter torus, is its area
 
-`∫₀¹ ∫₀¹ σ(∂_t u, ∂_s u) dt ds = -∫_u σ`
+$`\int_0^1 \int_0^1 \sigma(\partial_t u, \partial_s u) \, dt \, ds = -\int_u \sigma`
 
-(`TauCeti.SmoothMappingTorus.fiberPeriodHom_singularHomologyMap_addCircleProdFundamentalClass`),
-where `∫_u σ = ∫₀¹ ∫₀¹ σ(∂_s u, ∂_t u) dt ds` is the integral of `σ` over `u` in the orientation
-`ds ∧ dt` of `TauCeti.rectangleIntegral`, the one in which the action functional of seamed paths
-measures seamed cylinders (`TauCeti.cylinderAction`). Read on the real coordinates of the parameter
-torus, the torus is the quotient map `ℝ × M → Y_φ` after `(t, s) ↦ (t, u (s, t))`, which pulls
-`σ_v` back to `σ(∂_t u, ∂_s u)`; the period of a closed two-form on the image of the class of the
-torus is the integral of its pullback over a fundamental square
-(`TauCeti.closedFormHomologyPeriod_singularHomologyMap_addCircleProdFundamentalClass`).
+({forward}`TauCeti.SmoothMappingTorus.fiberPeriodHom_singularHomologyMap_addCircleProdFundamentalClass`),
+where $`\int_u \sigma = \int_0^1 \int_0^1 \sigma(\partial_s u, \partial_t u) \, dt \, ds` is the
+integral of $`\sigma` over $`u` in the orientation $`ds \land dt` of
+{name}`TauCeti.rectangleIntegral`, the one in which the action functional of seamed paths measures
+seamed cylinders
+({name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.Action.Basic")}`TauCeti.cylinderAction`).
+Read on the real coordinates of the parameter torus, the torus is the quotient map
+$`\mathbb{R} \times M \to Y_{\varphi}` after $`(t, s) \mapsto (t, u (s, t))`, which pulls
+$`\sigma_v` back to $`\sigma(\partial_t u, \partial_s u)`; the period of a closed two-form on the
+image of the class of the torus is the integral of its pullback over a fundamental square
+({name}`TauCeti.closedFormHomologyPeriod_singularHomologyMap_addCircleProdFundamentalClass`).
 
-The topological counterpart of these loops are the loops of seamed paths. A `φ⁻¹`-seamed path is a
-path `γ` with `γ 1 = φ⁻¹ (γ 0)` (`TauCeti.SeamedPath`), that is a section of the topological
-mapping torus of `φ⁻¹`, which is homeomorphic to `Y_φ`
-(`TauCeti.SmoothMappingTorus.homeomorphMappingTorus`), and a loop of seamed paths has a torus
-class (`TauCeti.SeamedPath.torusClassHom`). The **area transgression**
-`TauCeti.SmoothMappingTorus.areaTransgression` is the fiber period homomorphism read on the second
-homology of the topological mapping torus. On the torus class of a loop of seamed paths traced by a
-smooth map `u` as above it is the area `-∫_u σ` of the swept torus
-(`TauCeti.SmoothMappingTorus.areaTransgression_torusClassHom`), and it vanishes on loops of
-constant paths, whose tori lie over circles of `M`
-(`TauCeti.SmoothMappingTorus.areaTransgression_torusClassHom_eq_zero_of_const`).
+The topological counterpart of these loops are the loops of seamed paths. A $`\varphi^{-1}`-seamed
+path is a path $`\gamma` with $`\gamma 1 = \varphi^{-1} (\gamma 0)` ({name}`TauCeti.SeamedPath`),
+that is a section of the topological mapping torus of $`\varphi^{-1}`, which is homeomorphic to
+$`Y_{\varphi}` ({name}`TauCeti.SmoothMappingTorus.homeomorphMappingTorus`), and a loop of seamed
+paths has a torus class ({name}`TauCeti.SeamedPath.torusClassHom`). The *area transgression*
+{forward}`TauCeti.SmoothMappingTorus.areaTransgression` is the fiber period homomorphism read on the
+second homology of the topological mapping torus. On the torus class of a loop of seamed paths
+traced by a smooth map $`u` as above it is the area $`-\int_u \sigma` of the swept torus
+({forward}`TauCeti.SmoothMappingTorus.areaTransgression_torusClassHom`), and it vanishes on loops of
+constant paths, whose tori lie over circles of $`M`
+({forward}`TauCeti.SmoothMappingTorus.areaTransgression_torusClassHom_eq_zero_of_const`).
 
-The same area is the integral `∫_v σ`, in the orientation `ds ∧ dt`, of the reflected map
-`v (s, t) = u (-s, t)`
-(`areaTransgression_torusClassHom_eq_rectangleIntegral_comp_prodMap_neg_id`, in the namespace
-`TauCeti.SmoothMappingTorus`): the densities satisfy `σ(∂_s v, ∂_t v) = σ(∂_t u, ∂_s u)` at the
-reflected point (`TauCeti.mpullback_comp_prodMap_neg_id_apply_eq_mpullback_apply_swap`). So the
-torus swept by a loop of sections, read in the order `(t, s)` with the orientation `dt ∧ ds`, and
-the reflected family, read in the order `(s, t)` with the orientation `ds ∧ dt`, have the same
-area: the two readings of Floer–Novikov theory, related by the reflection `s ↦ -s`, assign the same
-area transgression to a loop of sections.
+The same area is the integral $`\int_v \sigma`, in the orientation $`ds \land dt`, of the reflected
+map $`v(s, t) = u(-s, t)`
+({forward (full := TauCeti.SmoothMappingTorus.areaTransgression_torusClassHom_eq_rectangleIntegral_comp_prodMap_neg_id)}`areaTransgression_torusClassHom_eq_rectangleIntegral_comp_prodMap_neg_id`,
+in the namespace {name}`TauCeti.SmoothMappingTorus`): the densities satisfy
+$`\sigma(\partial_s v, \partial_t v) = \sigma(\partial_t u, \partial_s u)` at the reflected point
+({name}`TauCeti.mpullback_comp_prodMap_neg_id_apply_eq_mpullback_apply_swap`). So the torus swept by
+a loop of sections, read in the order $`(t, s)` with the orientation $`dt \land ds`, and the
+reflected family, read in the order $`(s, t)` with the orientation $`ds \land dt`, have the same
+area: the two readings of Floer–Novikov theory, related by the reflection $`s \mapsto -s`, assign
+the same area transgression to a loop of sections.
 
-For a symplectomorphism `φ` and its symplectic form `σ`, this is the area transgression of the
-Floer theory of `φ⁻¹`: with the Chern transgression it defines the period homomorphism of loops of
-seamed paths and the reference-cylinder cover (`TauCeti.Floer.seamedPeriodHom`,
-`TauCeti.Floer.ReferenceCylinderCover`). It need not vanish when `σ` vanishes on spheres: for the
-identity of the torus `ℝ² / ℤ²` with its area form, the loop of paths `t ↦ ([t], [s])` has area
-transgression `1`.
+For a symplectomorphism $`\varphi` and its symplectic form $`\sigma`, this is the area transgression
+of the Floer theory of $`\varphi^{-1}`: with the Chern transgression it defines the period
+homomorphism of loops of seamed paths and the reference-cylinder cover
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.Seamed.Cover")}`TauCeti.Floer.seamedPeriodHom`,
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.Seamed.Cover")}`TauCeti.Floer.ReferenceCylinderCover`).
+It need not vanish when $`\sigma` vanishes on spheres: for the identity of the torus
+$`\mathbb{R}^2 / \mathbb{Z}^2` with its area form, the loop of paths $`t \mapsto ([t], [s])` has
+area transgression $`1`.
 
 ## Main definitions
 
-* `TauCeti.SmoothMappingTorus.fiberPeriodHom hσ hσc`: the periods `H₂(Y_φ; ℤ) → ℝ` of the fiber
-  form of a closed `φ`-invariant two-form.
-* `TauCeti.SmoothMappingTorus.areaTransgression hσ hσc`: the same periods on the second homology
-  of the topological mapping torus of `φ⁻¹`, in which loops of `φ⁻¹`-seamed paths sweep out their
-  torus classes.
+* {forward}`TauCeti.SmoothMappingTorus.fiberPeriodHom` applied to hσ and hσc: the periods
+  $`H_2(Y_{\varphi}; \mathbb{Z}) \to \mathbb{R}` of the fiber form of a closed $`\varphi`-invariant
+  two-form.
+* {forward}`TauCeti.SmoothMappingTorus.areaTransgression` applied to hσ and hσc: the same periods on
+  the second homology of the topological mapping torus of $`\varphi^{-1}`, in which loops of
+  $`\varphi^{-1}`-seamed paths sweep out their torus classes.
 
 ## Main results
 
-* `TauCeti.SmoothMappingTorus.fiberPeriodHom_singularHomologyMap_addCircleProdFundamentalClass`:
+* {forward}`TauCeti.SmoothMappingTorus.fiberPeriodHom_singularHomologyMap_addCircleProdFundamentalClass`:
   the fiber period of the torus swept out by a smooth loop of sections is its area.
-* `TauCeti.SmoothMappingTorus.areaTransgression_singularHomologyMap_sectionFamily`,
-  `TauCeti.SmoothMappingTorus.areaTransgression_torusClassHom`: the area transgression of the torus
-  swept out by a smooth loop of seamed paths is its area.
-* `TauCeti.SmoothMappingTorus.areaTransgression_torusClassHom_eq_zero_of_const`: a loop of
+* {forward}`TauCeti.SmoothMappingTorus.areaTransgression_singularHomologyMap_sectionFamily`,
+  {forward}`TauCeti.SmoothMappingTorus.areaTransgression_torusClassHom`: the area transgression of
+  the torus swept out by a smooth loop of seamed paths is its area.
+* {forward}`TauCeti.SmoothMappingTorus.areaTransgression_torusClassHom_eq_zero_of_const`: a loop of
   constant seamed paths has area transgression zero.
-* `areaTransgression_torusClassHom_eq_rectangleIntegral_comp_prodMap_neg_id`, in the namespace
-  `TauCeti.SmoothMappingTorus`: the area transgression is also the area of the reflected family in
-  the orientation `ds ∧ dt`.
+* {forward (full := TauCeti.SmoothMappingTorus.areaTransgression_torusClassHom_eq_rectangleIntegral_comp_prodMap_neg_id)}`areaTransgression_torusClassHom_eq_rectangleIntegral_comp_prodMap_neg_id`,
+  in the namespace {name}`TauCeti.SmoothMappingTorus`: the area transgression is also the area of
+  the reflected family in the orientation $`ds \land dt`.
 
 ## References
 
-* A. Floer, *Symplectic fixed points and holomorphic spheres*, Comm. Math. Phys. 120 (1989),
+* A. Floer, _Symplectic fixed points and holomorphic spheres_, Comm. Math. Phys. 120 (1989),
   575–611.
 * Y.-J. Lee, *Reidemeister torsion in Floer–Novikov theory and counting pseudo-holomorphic tori,
   I*, J. Symplectic Geom. 3 (2005), 221–311, §3.1, on the period characters of loops of sections of
@@ -116,9 +129,10 @@ variable {E H M : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimens
 
 variable (hσ : SmoothForm.mpullback φ φ.contMDiff σ = σ) (hσc : σ.IsClosed)
 
-/-- **The fiber period homomorphism** `H₂(Y_φ; ℤ) → ℝ` of a closed two-form `σ` preserved by `φ`:
-the period `⟨[σ_v], ·⟩` of the closed fiber form `σ_v` (`TauCeti.SmoothMappingTorus.fiberForm`) on
-integral singular homology. -/
+/-- *The fiber period homomorphism* $`H_2(Y_{\varphi}; \mathbb{Z}) \to \mathbb{R}` of a closed
+two-form {lean}`σ` preserved by {lean}`φ`: the period $`\langle[\sigma_v], \cdot\rangle` of the
+closed fiber form $`\sigma_v` ({name}`TauCeti.SmoothMappingTorus.fiberForm`) on integral singular
+homology. -/
 def fiberPeriodHom :
     ((singularChains ℤ).obj (TopCat.of (SmoothMappingTorus φ))).homology 2 →+ ℝ :=
   closedFormHomologyPeriod ⟨fiberForm φ σ hσ, (isClosed_fiberForm_iff.2 hσc).mem_closedForms⟩
@@ -134,15 +148,17 @@ variable {u : ℝ × ℝ → M}
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [T2Space M] [LocallyCompactSpace M]
   [SigmaCompactSpace M] in
-/-- The map `(t, s) ↦ (t, u(s, t))` of the plane into `ℝ × M` is smooth when `u` is. -/
+/-- The map $`(t, s) \mapsto (t, u(s, t))` of the plane into $`\mathbb{R} \times M` is smooth when
+{lean}`u` is. -/
 private theorem contMDiff_fst_prodMk_comp_swap (hu : ContMDiff 𝓘(ℝ, ℝ × ℝ) I ∞ u) :
     ContMDiff 𝓘(ℝ, ℝ × ℝ) (𝓘(ℝ).prod I) ∞ fun z : ℝ × ℝ ↦ (z.1, u (z.2, z.1)) :=
   contDiff_fst.contMDiff.prodMk (hu.comp (contDiff_snd.prodMk contDiff_fst).contMDiff)
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [T2Space M] [LocallyCompactSpace M]
   [SigmaCompactSpace M] in
-/-- A map of the torus that reads `(t, s) ↦ [t, u(s, t)]` on the real coordinates is
-`(t, s) ↦ (t, u(s, t))` followed by the quotient map `ℝ × M → Y_φ`. -/
+/-- A map of the torus that reads $`(t, s) \mapsto [t, u(s, t)]` on the real coordinates is
+$`(t, s) \mapsto (t, u(s, t))` followed by the quotient map $`\mathbb{R} \times M \to Y_{\varphi}`.
+-/
 private theorem comp_prodMap_coe_eq {G : UnitAddCircle × UnitAddCircle → SmoothMappingTorus φ}
     (hG : ∀ t s : ℝ, G (t, s) = mk φ t (u (s, t))) :
     G ∘ Prod.map ((↑) : ℝ → UnitAddCircle) ((↑) : ℝ → UnitAddCircle) =
@@ -150,8 +166,8 @@ private theorem comp_prodMap_coe_eq {G : UnitAddCircle × UnitAddCircle → Smoo
   funext fun z ↦ hG z.1 z.2
 
 omit [FiniteDimensional ℝ E] [SigmaCompactSpace M] in
-/-- A map of the torus into the mapping torus that reads `(t, s) ↦ [t, u(s, t)]` on the real
-coordinates is smooth when `u` is. -/
+/-- A map of the torus into the mapping torus that reads $`(t, s) \mapsto [t, u(s, t)]` on the real
+coordinates is smooth when {lean}`u` is. -/
 private theorem contMDiff_of_apply_coe_coe (hu : ContMDiff 𝓘(ℝ, ℝ × ℝ) I ∞ u)
     {G : UnitAddCircle × UnitAddCircle → SmoothMappingTorus φ}
     (hG : ∀ t s : ℝ, G (t, s) = mk φ t (u (s, t))) :
@@ -162,8 +178,8 @@ private theorem contMDiff_of_apply_coe_coe (hu : ContMDiff 𝓘(ℝ, ℝ × ℝ)
   exact (contMDiff_uncurry_mk φ).comp (contMDiff_fst_prodMk_comp_swap hu)
 
 omit [FiniteDimensional ℝ E] [SigmaCompactSpace M] in
-/-- On the real coordinates of the torus, a map `(t, s) ↦ [t, u(s, t)]` pulls the fiber form back
-to `σ(∂_t u, ∂_s u)`, which is `-σ(∂_s u, ∂_t u)`. -/
+/-- On the real coordinates of the torus, a map $`(t, s) \mapsto [t, u(s, t)]` pulls the fiber form
+back to $`\sigma(\partial_t u, \partial_s u)`, which is $`-\sigma(\partial_s u, \partial_t u)`. -/
 private theorem mpullback_fiberForm_apply_coe_coe (hu : ContMDiff 𝓘(ℝ, ℝ × ℝ) I ∞ u)
     {G : UnitAddCircle × UnitAddCircle → SmoothMappingTorus φ}
     (hG : ∀ t s : ℝ, G (t, s) = mk φ t (u (s, t))) (z : ℝ × ℝ) :
@@ -199,12 +215,13 @@ private theorem mpullback_fiberForm_apply_coe_coe (hu : ContMDiff 𝓘(ℝ, ℝ 
   rw [hsnd]
   exact TauCeti.mpullback_comp_prod_swap_apply (hu.mdifferentiableAt (by simp)) σ.val
 
-/-- **The fiber period of a swept torus is its area.** Let `u : ℝ × ℝ → M` be smooth and let
-`G : (ℝ / ℤ)² → Y_φ` be the torus that reads `(t, s) ↦ [t, u(s, t)]` on the real coordinates, so
-that `s ↦ u(s, ·)` is a loop of sections of the mapping torus. Then the period of the fiber form
-`σ_v` on the class `G_*[T]` of the torus, oriented by `dt ∧ ds`, is
-`∫₀¹ ∫₀¹ σ(∂_t u, ∂_s u) dt ds`, which is minus the integral of `σ` over `u` in the orientation
-`ds ∧ dt` of `TauCeti.rectangleIntegral`. -/
+/-- *The fiber period of a swept torus is its area.* Let $`u : \mathbb{R} \times \mathbb{R} \to M`
+be smooth and let $`G : (\mathbb{R} / \mathbb{Z})^2 \to Y_{\varphi}` be the torus that reads
+$`(t, s) \mapsto [t, u(s, t)]` on the real coordinates, so that $`s \mapsto u(s, \cdot)` is a loop
+of sections of the mapping torus. Then the period of the fiber form $`\sigma_v` on the class
+$`G_*[T]` of the torus, oriented by $`dt \land ds`, is
+$`\int_0^1 \int_0^1 \sigma(\partial_t u, \partial_s u) \, dt \, ds`, which is minus the integral of
+{lean}`σ` over {lean}`u` in the orientation $`ds \land dt` of {name}`TauCeti.rectangleIntegral`. -/
 theorem fiberPeriodHom_singularHomologyMap_addCircleProdFundamentalClass
     (hu : ContMDiff 𝓘(ℝ, ℝ × ℝ) I ∞ u) (G : C(UnitAddCircle × UnitAddCircle, SmoothMappingTorus φ))
     (hG : ∀ t s : ℝ, G (t, s) = mk φ t (u (s, t))) :
@@ -244,14 +261,17 @@ theorem fiberPeriodHom_singularHomologyMap_addCircleProdFundamentalClass
 
 /-! ### The area transgression of loops of seamed paths -/
 
-/-- **The area transgression of loops of seamed paths**: the fiber period homomorphism of a closed
-two-form `σ` preserved by `φ`, read on the topological mapping torus of `φ⁻¹` through
-`TauCeti.SmoothMappingTorus.homeomorphMappingTorus`. That mapping torus is the one in which the
-loops of `φ⁻¹`-seamed paths, the paths `γ` with `γ 1 = φ⁻¹ (γ 0)`, sweep out their torus classes
-(`TauCeti.SeamedPath.torusClassHom`), and on these classes it is the area of the swept torus
-(`TauCeti.SmoothMappingTorus.areaTransgression_torusClassHom`). For `φ` a symplectomorphism and
-`σ` its symplectic form, it is the area transgression `Iω` of the reference-cylinder cover
-(`TauCeti.Floer.seamedPeriodHom`). -/
+/-- *The area transgression of loops of seamed paths*: the fiber period homomorphism of a closed
+two-form {lean}`σ` preserved by {lean}`φ`, read on the topological mapping torus of $`\varphi^{-1}`
+through {name}`TauCeti.SmoothMappingTorus.homeomorphMappingTorus`. That mapping torus is the one in
+which the loops of $`\varphi^{-1}`-seamed paths, the paths $`\gamma` with
+$`\gamma 1 = \varphi^{-1} (\gamma 0)`, sweep out their torus classes
+({name}`TauCeti.SeamedPath.torusClassHom`), and on these classes it is the area of the swept torus
+({forward}`TauCeti.SmoothMappingTorus.areaTransgression_torusClassHom`). For {lean}`φ` a
+symplectomorphism and {lean}`σ` its symplectic form, it is the area transgression $`I_{\omega}` of
+the reference-cylinder cover
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.Seamed.Cover")}`TauCeti.Floer.seamedPeriodHom`).
+-/
 def areaTransgression :
     ((singularHomologyFunctor (ModuleCat.{0} ℤ) 2).obj (ModuleCat.of ℤ ℤ)).obj
       (TopCat.of (MappingTorus φ.toHomeomorph.symm)) →+ ℝ :=
@@ -268,11 +288,14 @@ theorem areaTransgression_apply
         (homeomorphMappingTorus φ).symm.toContinuousMap c) :=
   (rfl)
 
-/-- **The area transgression of a smooth family of seamed paths is the area it sweeps out.** Let
-`u : ℝ × ℝ → M` be smooth with `u (s, t + 1) = φ⁻¹ (u (s, t))`, and let `ℓ` be a circle of
-`φ⁻¹`-seamed paths with `ℓ [s] = u (s, ·)` on `[0, 1]`. Then the area transgression of the torus
-`(t, s) ↦ MappingTorus.mk _ (u (s, t)) t` swept out by `ℓ` in the topological mapping torus is
-`∫₀¹ ∫₀¹ σ(∂_t u, ∂_s u) dt ds = -∫_u σ`. -/
+/-- *The area transgression of a smooth family of seamed paths is the area it sweeps out.* Let
+$`u : \mathbb{R} \times \mathbb{R} \to M` be smooth with $`u (s, t + 1) = \varphi^{-1} (u (s, t))`,
+and let {lean}`ℓ` be a circle of $`\varphi^{-1}`-seamed paths with $`\mathcal{l} [s] = u (s, \cdot)`
+on $`[0, 1]`. Then the area transgression of the torus
+{lean}`fun ((t, s) : ℝ × ℝ) ↦ MappingTorus.mk _ (u (s, t)) t` swept out by {lean}`ℓ` in the
+topological mapping torus is
+$`\int_0^1 \int_0^1 \sigma(\partial_t u, \partial_s u) \, dt \, ds = -\int_u \sigma`.
+-/
 theorem areaTransgression_singularHomologyMap_sectionFamily (hu : ContMDiff 𝓘(ℝ, ℝ × ℝ) I ∞ u)
     (hseam : ∀ s t, u (s, t + 1) = φ.symm (u (s, t)))
     (ℓ : C(UnitAddCircle, SeamedPath φ.toHomeomorph.symm))
@@ -297,10 +320,12 @@ theorem areaTransgression_singularHomologyMap_sectionFamily (hu : ContMDiff 𝓘
   refine (hA.apply_fract t).symm.trans (Eq.trans ?_ (hB.apply_fract t))
   simp only [SeamedPath.sectionFamily_apply, h, hℓ, homeomorphMappingTorus_symm_mk]
 
-/-- **The area transgression of the torus class of a loop of seamed paths is the area it sweeps
-out.** Let `p` be a loop of `φ⁻¹`-seamed paths at `γ` traced by a smooth map `u : ℝ × ℝ → M`, so
-that `p s = u (s, ·)` on `[0, 1]`, with `u` periodic in `s` and `u (s, t + 1) = φ⁻¹ (u (s, t))`.
-Then the area transgression of its torus class is `∫₀¹ ∫₀¹ σ(∂_t u, ∂_s u) dt ds = -∫_u σ`. -/
+/-- *The area transgression of the torus class of a loop of seamed paths is the area it sweeps out.*
+Let {lean}`p` be a loop of $`\varphi^{-1}`-seamed paths at {lean}`γ` traced by a smooth map
+$`u : \mathbb{R} \times \mathbb{R} \to M`, so that $`p s = u (s, \cdot)` on $`[0, 1]`, with
+{lean}`u` periodic in $`s` and $`u (s, t + 1) = \varphi^{-1} (u (s, t))`. Then the area
+transgression of its torus class is
+$`\int_0^1 \int_0^1 \sigma(\partial_t u, \partial_s u) \, dt \, ds = -\int_u \sigma`. -/
 theorem areaTransgression_torusClassHom (hu : ContMDiff 𝓘(ℝ, ℝ × ℝ) I ∞ u)
     (hseam : ∀ s t, u (s, t + 1) = φ.symm (u (s, t))) (hper : ∀ s t, u (s + 1, t) = u (s, t))
     {γ : SeamedPath φ.toHomeomorph.symm} (p : Ω^ (Fin 1) (SeamedPath φ.toHomeomorph.symm) γ)
@@ -319,10 +344,10 @@ theorem areaTransgression_torusClassHom (hu : ContMDiff 𝓘(ℝ, ℝ × ℝ) I 
   simp only at h ⊢
   rw [h, hp]
 
-/-- **A loop of constant seamed paths has zero area transgression.** If each path of a loop `p` of
-`φ⁻¹`-seamed paths is constant, at a smooth `1`-periodic family `x s` (whose points are then
-fixed by `φ`, by the seam condition), the torus it sweeps out lies over a circle of `M`, and its
-area transgression vanishes. -/
+/-- *A loop of constant seamed paths has zero area transgression.* If each path of a loop {lean}`p`
+of $`\varphi^{-1}`-seamed paths is constant, at a smooth $`1`-periodic family $`x(s)` (whose points
+are then fixed by {lean}`φ`, by the seam condition), the torus it sweeps out lies over a circle of
+{lean}`M`, and its area transgression vanishes. -/
 theorem areaTransgression_torusClassHom_eq_zero_of_const {x : ℝ → M}
     (hx : ContMDiff 𝓘(ℝ) I ∞ x) (hper : ∀ s, x (s + 1) = x s)
     {γ : SeamedPath φ.toHomeomorph.symm} (p : Ω^ (Fin 1) (SeamedPath φ.toHomeomorph.symm) γ)
@@ -337,11 +362,12 @@ theorem areaTransgression_torusClassHom_eq_zero_of_const {x : ℝ → M}
   rw [areaTransgression_torusClassHom hσ hσc (u := x ∘ Prod.fst) (hx.comp contDiff_fst.contMDiff)
     (fun s _ ↦ (hfix s).symm) (fun s _ ↦ hper s) p hp, rectangleIntegral_comp_fst, neg_zero]
 
-/-- **The reflected family sweeps the same area in the opposite reading.** Under the hypotheses of
-`TauCeti.SmoothMappingTorus.areaTransgression_torusClassHom`, the area transgression of the torus
-class of `p`, its area `∫₀¹ ∫₀¹ σ(∂_t u, ∂_s u) dt ds` in the orientation `dt ∧ ds`, is the integral
-`∫_v σ` over the unit square, in the orientation `ds ∧ dt`, of the reflected map
-`v (s, t) = u (-s, t)`. -/
+/-- *The reflected family sweeps the same area in the opposite reading.* Under the hypotheses of
+{name}`TauCeti.SmoothMappingTorus.areaTransgression_torusClassHom`, the area transgression of the
+torus class of {lean}`p`, its area
+$`\int_0^1 \int_0^1 \sigma(\partial_t u, \partial_s u) \, dt \, ds` in the orientation
+$`dt \land ds`, is the integral $`\int_v \sigma` over the unit square, in the orientation
+$`ds \land dt`, of the reflected map $`v(s, t) = u(-s, t)`. -/
 theorem areaTransgression_torusClassHom_eq_rectangleIntegral_comp_prodMap_neg_id
     (hu : ContMDiff 𝓘(ℝ, ℝ × ℝ) I ∞ u) (hseam : ∀ s t, u (s, t + 1) = φ.symm (u (s, t)))
     (hper : ∀ s t, u (s + 1, t) = u (s, t)) {γ : SeamedPath φ.toHomeomorph.symm}

@@ -16,68 +16,76 @@ public import Mathlib.MeasureTheory.Measure.Typeclasses.NullSingletonClass
 
 import TauCeti.MeasureTheory.Integral.Bochner.Alternating
 import TauCeti.MeasureTheory.Measure.Haar.OfBasis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The measure of a top form
 
-A top-degree form `φ` on a `k`-dimensional manifold `M` determines a measure `|φ|` on `M`
-(`TauCeti.RoughForm.measure`): on the source of each preferred chart it is coordinate Lebesgue
-measure weighted by the absolute value of the coefficient `φ(∂₁, …, ∂ₖ)` of `φ` in that chart.
-The coordinate measure is the Haar measure of the model space normalized by the same basis, which
-gives the cube spanned by `∂₁, …, ∂ₖ` measure `1`, and `|φ|` of a subset of the chart source is the
-integral of `|φ(∂₁, …, ∂ₖ)|` over its coordinate image. This is the manifold version of
-Mathlib's `AlternatingMap.measure`, and it follows the same convention: the dimension is supplied
-by a `Fact (finrank ℝ E = k)` instance, and the basis is `Module.finBasisOfFinrankEq`.
+A top-degree form $`\varphi` on a $`k`-dimensional manifold $`M` determines a measure $`|\varphi|`
+on $`M` ({forward}`TauCeti.RoughForm.measure`): on the source of each preferred chart it is
+coordinate Lebesgue measure weighted by the absolute value of the coefficient
+$`\varphi(\partial_1, \ldots, \partial_k)` of $`\varphi` in that chart. The coordinate measure is
+the Haar measure of the model space normalized by the same basis, which gives the cube spanned by
+$`\partial_1, \ldots, \partial_k` measure $`1`, and $`|\varphi|` of a subset of the chart source is
+the integral of $`|\varphi(\partial_1, \ldots, \partial_k)|` over its coordinate image. This is the
+manifold version of Mathlib's {name}`AlternatingMap.measure`, and it follows the same convention:
+the dimension is supplied by a $`\operatorname{Fact}(\operatorname{finrank}_{\mathbb{R}} E = k)`
+instance, and the basis is {name}`Module.finBasisOfFinrankEq`.
 
-Under a change of chart the coefficient is multiplied by the Jacobian determinant of the
-transition map, so its absolute value transforms exactly as Lebesgue measure does. Hence the local
-measures agree on chart overlaps and, on a Lindelöf manifold, glue to a unique measure on the
-Borel `σ`-algebra. No orientation is used, the form may vanish, and manifolds with boundary or
-corners are allowed. The same computation shows that a differentiable homeomorphism `Φ : M → N`
-carries `|Φ^* ψ|` to `|ψ|` (`Homeomorph.measurePreserving_measure_mpullback`), also when `M` and `N`
-are modelled on different spaces of the same dimension; in particular a diffeomorphism preserving
-`ψ` preserves `|ψ|`. More generally, a differentiable measurable embedding `f : M → N`, such as the
-inclusion of an open subset, carries `|f^* ψ|` to the restriction of `|ψ|` to its range
-(`MeasurableEmbedding.map_measure_mpullback`).
+Under a change of chart the coefficient is multiplied by the Jacobian determinant of the transition
+map, so its absolute value transforms exactly as Lebesgue measure does. Hence the local measures
+agree on chart overlaps and, on a Lindelöf manifold, glue to a unique measure on the Borel
+$`\sigma`-algebra. No orientation is used, the form may vanish, and manifolds with boundary or
+corners are allowed. The same computation shows that a differentiable homeomorphism
+$`\Phi : M \to N` carries $`|\Phi^* \psi|` to $`|\psi|`
+({forward}`Homeomorph.measurePreserving_measure_mpullback`), also when $`M` and $`N` are modelled on
+different spaces of the same dimension; in particular a diffeomorphism preserving $`\psi` preserves
+$`|\psi|`. More generally, a differentiable measurable embedding $`f : M \to N`, such as the
+inclusion of an open subset, carries $`|f^* \psi|` to the restriction of $`|\psi|` to its range
+({forward}`MeasurableEmbedding.map_measure_mpullback`).
 
 For a continuous form the measure is locally finite, and if moreover the form vanishes nowhere,
-every nonempty open set has positive measure. Applied to the symplectic volume form `ωⁿ / n!`,
-this construction gives the Liouville measure of a symplectic manifold.
+every nonempty open set has positive measure. Applied to the symplectic volume form
+$`\omega^n / n!`, this construction gives the Liouville measure of a symplectic manifold.
 
 ## Main definitions
 
-* `TauCeti.RoughForm.measure φ`: the measure `|φ|` of a top form.
+* {forward}`TauCeti.RoughForm.measure` φ: the measure $`|\varphi|` of a top form.
 
 ## Main results
 
-* `TauCeti.RoughForm.measure_apply_of_subset`: the measure of a subset of a chart source, in
-  coordinates.
-* `TauCeti.RoughForm.eq_measure_iff`: these values characterize `|φ|`.
-* `TauCeti.RoughForm.measure_smul`, `TauCeti.RoughForm.measure_neg`,
-  `TauCeti.RoughForm.measure_zero`: `|c • φ| = |c| • |φ|`.
-* `TauCeti.RoughForm.isLocallyFiniteMeasure_measure`: the measure of a continuous form is locally
-  finite.
-* `TauCeti.RoughForm.aemeasurable_ofReal_abs_inChartAt`: the coordinate density of a continuous
-  form is a.e.-measurable on chart images, for any measure on the model space.
-* `TauCeti.RoughForm.setIntegral_measure_of_subset`: integration against the measure of a
+* {forward}`TauCeti.RoughForm.measure_apply_of_subset`: the measure of a subset of a chart source,
+  in coordinates.
+* {forward}`TauCeti.RoughForm.eq_measure_iff`: these values characterize $`|\varphi|`.
+* {forward}`TauCeti.RoughForm.measure_smul`, {forward}`TauCeti.RoughForm.measure_neg`,
+  {forward}`TauCeti.RoughForm.measure_zero`: $`|c \cdot \varphi| = |c| \cdot |\varphi|`.
+* {forward}`TauCeti.RoughForm.isLocallyFiniteMeasure_measure`: the measure of a continuous form is
+  locally finite.
+* {forward}`TauCeti.RoughForm.aemeasurable_ofReal_abs_inChartAt`: the coordinate density of a
+  continuous form is a.e.-measurable on chart images, for any measure on the model space.
+* {forward}`TauCeti.RoughForm.setIntegral_measure_of_subset`: integration against the measure of a
   continuous form over a subset of a chart source, in coordinates.
-* `TauCeti.RoughForm.isOpenPosMeasure_measure`: the measure of a continuous nowhere-vanishing form
-  is positive on nonempty open sets.
-* `TauCeti.RoughForm.nullSingletonClass_measure`: in positive dimension points are null.
-* `TauCeti.RoughForm.measure_eq_zero_of_isNullSet`: chartwise null sets are null for `|φ|`.
-* `TauCeti.RoughForm.measure_eq_withDensity_addHaar`: on the model space `E`, `|φ|` is the Haar
-  measure of a basis `b` with density `|φ(b)|`.
-* `TauCeti.RoughForm.measure_smul_continuousDet`: on `E`, the top form `f • det_b` has measure the
-  Haar measure of `b` with density `|f|`.
-* `Homeomorph.measurePreserving_measure_mpullback`: a differentiable homeomorphism `Φ` carries
-  `|Φ^* ψ|` to `|ψ|`.
-* `MeasurableEmbedding.map_measure_mpullback`, `MeasurableEmbedding.measure_mpullback`: a
-  differentiable measurable embedding `f` carries `|f^* ψ|` to the restriction of `|ψ|` to its
-  range, so `|f^* ψ|` is the pullback of `|ψ|` along `f`.
+* {forward}`TauCeti.RoughForm.isOpenPosMeasure_measure`: the measure of a continuous
+  nowhere-vanishing form is positive on nonempty open sets.
+* {forward}`TauCeti.RoughForm.nullSingletonClass_measure`: in positive dimension points are null.
+* {forward}`TauCeti.RoughForm.measure_eq_zero_of_isNullSet`: chartwise null sets are null for
+  $`|\varphi|`.
+* {forward}`TauCeti.RoughForm.measure_eq_withDensity_addHaar`: on the model space $`E`, $`|\varphi|`
+  is the Haar measure of a basis $`b` with density $`|\varphi(b)|`.
+* {forward}`TauCeti.RoughForm.measure_smul_continuousDet`: on $`E`, the top form $`f \cdot \det_b`
+  has measure the Haar measure of $`b` with density $`|f|`.
+* {forward}`Homeomorph.measurePreserving_measure_mpullback`: a differentiable homeomorphism $`\Phi`
+  carries $`|\Phi^* \psi|` to $`|\psi|`.
+* {forward}`MeasurableEmbedding.map_measure_mpullback`,
+  {forward}`MeasurableEmbedding.measure_mpullback`: a differentiable measurable embedding $`f`
+  carries $`|f^* \psi|` to the restriction of $`|\psi|` to its range, so $`|f^* \psi|` is the
+  pullback of $`|\psi|` along $`f`.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer GTM 218 (2013), Chapter 16
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer GTM 218 (2013), Chapter 16
   (densities and their integrals).
 -/
 
@@ -112,8 +120,8 @@ namespace RoughForm
 
 /-! ### The measure in one chart -/
 
-/-- The measure supplied by the preferred chart at `α`: coordinate Lebesgue measure weighted by
-the absolute coefficient of `φ`, carried to the chart source. -/
+/-- The measure supplied by the preferred chart at {lean}`α`: coordinate Lebesgue measure weighted
+by the absolute coefficient of {lean}`φ`, carried to the chart source. -/
 private def chartMeasure (φ : RoughForm I M ℝ k) (α : M) : Measure M :=
   (((finBasisOfFinrankEq ℝ E hk.out).addHaar.withDensity fun y ↦
       ENNReal.ofReal |φ.inChartAt α y (finBasisOfFinrankEq ℝ E hk.out)|).comap
@@ -172,12 +180,13 @@ private theorem existsUnique_restrict_eq_chartMeasure (φ : RoughForm I M ℝ k)
 
 /-! ### The measure of a top form -/
 
-/-- The **measure `|φ|` of a top form** `φ` on a manifold modelled on a space of dimension `k`:
-the unique measure which, on the source of each preferred chart, is coordinate Lebesgue measure
-weighted by the absolute value of the coefficient `φ(∂₁, …, ∂ₖ)`. Here `∂₁, …, ∂ₖ` is the basis
-`Module.finBasisOfFinrankEq` of the model space, and Lebesgue measure is normalized by it. The
+/-- The *measure $`|\varphi|` of a top form* {lean}`φ` on a manifold modelled on a space of
+dimension {lean}`k`: the unique measure which, on the source of each preferred chart, is coordinate
+Lebesgue measure weighted by the absolute value of the coefficient
+$`\varphi(\partial_1, \ldots, \partial_k)`. Here $`\partial_1, \ldots, \partial_k` is the basis
+{name}`Module.finBasisOfFinrankEq` of the model space, and Lebesgue measure is normalized by it. The
 measure does not depend on an orientation. It is characterized by
-`TauCeti.RoughForm.eq_measure_iff`. -/
+{forward}`TauCeti.RoughForm.eq_measure_iff`. -/
 def measure (φ : RoughForm I M ℝ k) : Measure M :=
   (existsUnique_restrict_eq_chartMeasure φ).exists.choose
 
@@ -185,9 +194,9 @@ private theorem measure_restrict_source (φ : RoughForm I M ℝ k) (α : M) :
     φ.measure.restrict (extChartAt I α).source = chartMeasure φ α :=
   (existsUnique_restrict_eq_chartMeasure φ).exists.choose_spec α
 
-/-- **The measure of a top form in coordinates.** The measure `|φ|` of a measurable subset `s` of
-a chart source is the integral, over the coordinate image of `s`, of the absolute value of the
-coefficient of `φ` in that chart. -/
+/-- *The measure of a top form in coordinates.* The measure $`|\varphi|` of a measurable subset
+{lean}`s` of a chart source is the integral, over the coordinate image of {lean}`s`, of the absolute
+value of the coefficient of {lean}`φ` in that chart. -/
 theorem measure_apply_of_subset (φ : RoughForm I M ℝ k) {α : M} {s : Set M}
     (hs : MeasurableSet s) (hsub : s ⊆ (extChartAt I α).source) :
     φ.measure s =
@@ -197,8 +206,8 @@ theorem measure_apply_of_subset (φ : RoughForm I M ℝ k) {α : M} {s : Set M}
   rw [← Measure.restrict_eq_self φ.measure hsub, measure_restrict_source,
     chartMeasure_apply φ α hs, inter_eq_left.2 hsub]
 
-/-- The measure `|φ|` is the only measure given in every chart by the coordinate formula of
-`TauCeti.RoughForm.measure_apply_of_subset`. -/
+/-- The measure $`|\varphi|` is the only measure given in every chart by the coordinate formula of
+{name}`TauCeti.RoughForm.measure_apply_of_subset`. -/
 theorem eq_measure_iff {φ : RoughForm I M ℝ k} {ν : Measure M} :
     ν = φ.measure ↔ ∀ (α : M) (s : Set M), MeasurableSet s → s ⊆ (extChartAt I α).source →
       ν s = ∫⁻ y in (extChartAt I α) '' s,
@@ -210,7 +219,7 @@ theorem eq_measure_iff {φ : RoughForm I M ℝ k} {ν : Measure M} :
   rw [Measure.restrict_apply hs, chartMeasure_apply φ α hs,
     h α _ (hs.inter (isOpen_extChartAt_source α).measurableSet) inter_subset_right]
 
-/-- Scaling a top form by `c` scales its measure by `|c|`. -/
+/-- Scaling a top form by {lean}`c` scales its measure by $`|c|`. -/
 @[simp]
 theorem measure_smul (c : ℝ) (φ : RoughForm I M ℝ k) :
     (c • φ).measure = ENNReal.ofReal |c| • φ.measure := by
@@ -234,7 +243,7 @@ theorem measure_zero : (0 : RoughForm I M ℝ k).measure = 0 := by
 
 /-! ### Local finiteness and positivity -/
 
-/-- **The measure of a continuous top form is locally finite.** Near each point the coordinate
+/-- *The measure of a continuous top form is locally finite.* Near each point the coordinate
 coefficient is bounded, so a small neighbourhood has finite measure. In particular the measure of
 a continuous top form on a compact manifold is finite. -/
 theorem isLocallyFiniteMeasure_measure {φ : RoughForm I M ℝ k} (hφ : IsSmoothForm I 0 φ) :
@@ -252,8 +261,8 @@ theorem isLocallyFiniteMeasure_measure {φ : RoughForm I M ℝ k} (hφ : IsSmoot
   rwa [φ.measure_apply_of_subset hUo.measurableSet hUsub]
 
 omit [FiniteDimensional ℝ E] hk [LindelofSpace M] in
-/-- The coordinate density `|φ(v)|` of a continuous top form in the chart at `α` is
-a.e.-measurable, for any measure on `E`, on the coordinate image of a measurable subset of the
+/-- The coordinate density $`|\varphi(v)|` of a continuous top form in the chart at {lean}`α` is
+a.e.-measurable, for any measure on {lean}`E`, on the coordinate image of a measurable subset of the
 chart source. -/
 theorem aemeasurable_ofReal_abs_inChartAt [MeasurableSpace E] [OpensMeasurableSpace E]
     {φ : RoughForm I M ℝ k} (hφ : IsSmoothForm I 0 φ) (v : Fin k → E) {α : M} {s : Set M}
@@ -265,10 +274,10 @@ theorem aemeasurable_ofReal_abs_inChartAt [MeasurableSpace E] [OpensMeasurableSp
         ((image_mono hsα).trans (extChartAt I α).image_source_eq_target.subset))))).aemeasurable
     (hs.image_extChartAt α hsα)
 
-/-- **Integration in coordinates** against the measure of a continuous top form: over a measurable
-subset `s` of a chart source, the integral of `g` against `|φ|` is the coordinate integral, over
-the image of `s`, of `g` read in the chart weighted by the absolute coefficient of `φ`. No
-measurability or integrability of `g` is needed. -/
+/-- *Integration in coordinates* against the measure of a continuous top form: over a measurable
+subset {lean}`s` of a chart source, the integral of {lean}`g` against $`|\varphi|` is the coordinate
+integral, over the image of {lean}`s`, of {lean}`g` read in the chart weighted by the absolute
+coefficient of {lean}`φ`. No measurability or integrability of {lean}`g` is needed. -/
 theorem setIntegral_measure_of_subset {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     {φ : RoughForm I M ℝ k} (hφ : IsSmoothForm I 0 φ) {α : M} {s : Set M}
     (hs : MeasurableSet s) (hsub : s ⊆ (extChartAt I α).source) (g : M → F) :
@@ -285,7 +294,7 @@ theorem setIntegral_measure_of_subset {F : Type*} [NormedAddCommGroup F] [Normed
   exact setIntegral_congr_fun (hs.image_extChartAt α hsub) fun y _ ↦ by
     rw [ENNReal.toReal_ofReal (abs_nonneg _)]
 
-/-- **The measure of a continuous nowhere-vanishing top form is positive on nonempty open sets.**
+/-- *The measure of a continuous nowhere-vanishing top form is positive on nonempty open sets.*
 In a chart the coefficient of such a form vanishes nowhere, and a nonempty open subset of a chart
 source has a coordinate image of positive Lebesgue measure, even at boundary or corner points. -/
 theorem isOpenPosMeasure_measure {φ : RoughForm I M ℝ k} (hφ : IsSmoothForm I 0 φ)
@@ -321,7 +330,7 @@ theorem isOpenPosMeasure_measure {φ : RoughForm I M ℝ k} (hφ : IsSmoothForm 
     ((ae_restrict_iff' hA).1 h).mono fun y hy hyA ↦ hpos y hyA (hy hyA)
   exact hApos.ne' (measure_eq_zero_iff_ae_notMem.2 hnull)
 
-/-- **In positive dimension points are null for the measure of a top form.** A point of a chart
+/-- *In positive dimension points are null for the measure of a top form.* A point of a chart
 source has a single point as coordinate image, which is null for Lebesgue measure. -/
 instance nullSingletonClass_measure [Nontrivial E] (φ : RoughForm I M ℝ k) :
     NullSingletonClass φ.measure where
@@ -333,10 +342,10 @@ instance nullSingletonClass_measure [Nontrivial E] (φ : RoughForm I M ℝ k) :
     rw [φ.measure_apply_of_subset hx hsub, image_singleton]
     exact setLIntegral_measure_zero _ _ (measure_singleton _)
 
-/-- **Chartwise null sets are null for the measure of a top form.** A set whose images in the
-charts are null for Lebesgue measure (`TauCeti.IsNullSet`) has measure zero for `|φ|`, for every
-top form `φ`, since in each chart `|φ|` has a density with respect to Lebesgue measure. The set
-need not be measurable. -/
+/-- *Chartwise null sets are null for the measure of a top form.* A set whose images in the charts
+are null for Lebesgue measure ({name}`TauCeti.IsNullSet`) has measure zero for $`|\varphi|`, for
+every top form {lean}`φ`, since in each chart $`|\varphi|` has a density with respect to Lebesgue
+measure. The set need not be measurable. -/
 theorem measure_eq_zero_of_isNullSet [mE : MeasurableSpace E] [hE : BorelSpace E]
     (φ : RoughForm I M ℝ k) {s : Set M} (hs : IsNullSet I s) : φ.measure s = 0 := by
   obtain rfl : mE = borel E := hE.measurable_eq
@@ -372,9 +381,9 @@ theorem measure_eq_zero_of_isNullSet [mE : MeasurableSpace E] [hE : BorelSpace E
 
 section ModelSpace
 
-/-- **The measure of a top form on the model space.** On `E`, regarded as a manifold in the
-identity chart, `|φ|` is the Haar measure normalized by any basis `b` of `E`, weighted by the
-absolute value `|φ_x(b)|` of the coefficient of `φ` in that basis. -/
+/-- *The measure of a top form on the model space.* On {lean}`E`, regarded as a manifold in the
+identity chart, $`|\varphi|` is the Haar measure normalized by any basis {lean}`b` of {lean}`E`,
+weighted by the absolute value $`|\varphi_x(b)|` of the coefficient of {lean}`φ` in that basis. -/
 theorem measure_eq_withDensity_addHaar [mE : MeasurableSpace E]
     [hE : BorelSpace E] (φ : RoughForm 𝓘(ℝ, E) E ℝ k) (b : Basis (Fin k) ℝ E) :
     φ.measure = b.addHaar.withDensity fun x ↦ ENNReal.ofReal |φ x b| := by
@@ -396,17 +405,17 @@ theorem measure_eq_withDensity_addHaar [mE : MeasurableSpace E]
   rw [withDensity_apply _ hs]
   exact setLIntegral_congr_fun hs fun y _ ↦ congrArg (fun t ↦ ENNReal.ofReal |t|) (hchart y).symm
 
-/-- **The measure of a constant top form on the model space.** If a top form `φ` on `E` takes the
-same value `c` on a basis `b` at every point, then `|φ|` is `|c|` times the Haar measure
-normalized by `b`. -/
+/-- *The measure of a constant top form on the model space.* If a top form {lean}`φ` on {lean}`E`
+takes the same value {lean}`c` on a basis {lean}`b` at every point, then $`|\varphi|` is $`|c|`
+times the Haar measure normalized by {lean}`b`. -/
 theorem measure_eq_smul_addHaar [MeasurableSpace E] [BorelSpace E]
     {φ : RoughForm 𝓘(ℝ, E) E ℝ k} (b : Basis (Fin k) ℝ E) {c : ℝ} (h : ∀ x, φ x b = c) :
     φ.measure = ENNReal.ofReal |c| • b.addHaar := by
   simp_rw [measure_eq_withDensity_addHaar φ b, h, withDensity_const]
 
 omit [FiniteDimensional ℝ E] hk in
-/-- A density `f` times the determinant of a basis `b` of `E`, read as a top form on the model
-space, takes the value `f x` on `b` at `x`. -/
+/-- A density {lean}`f` times the determinant of a basis {lean}`b` of {lean}`E`, read as a top form
+on the model space, takes the value {lean}`f x` on {lean}`b` at {lean}`x`. -/
 theorem smul_continuousDet_apply_self (b : Basis (Fin k) ℝ E) (f : E → ℝ) (x : E) :
     (fun y ↦ f y • b.continuousDet : RoughForm 𝓘(ℝ, E) E ℝ k) x b = f x := by
   -- The value at `x` is a form on the tangent space at `x`, which is `E` itself; `change` reads
@@ -414,9 +423,9 @@ theorem smul_continuousDet_apply_self (b : Basis (Fin k) ℝ E) (f : E → ℝ) 
   change (f x • b.continuousDet) b = _
   rw [_root_.smul_apply, b.continuousDet_self, smul_eq_mul, mul_one]
 
-/-- **The measure of a density times a determinant.** On `E`, the top form `x ↦ f x • det_b`
-built from a function `f` and a basis `b` has measure the Haar measure normalized by `b`, with
-density `|f|`. -/
+/-- *The measure of a density times a determinant.* On {lean}`E`, the top form
+$`x \mapsto f x \cdot \det_b` built from a function {lean}`f` and a basis {lean}`b` has measure the
+Haar measure normalized by {lean}`b`, with density $`|f|`. -/
 theorem measure_smul_continuousDet [MeasurableSpace E] [BorelSpace E] (b : Basis (Fin k) ℝ E)
     (f : E → ℝ) :
     RoughForm.measure (I := 𝓘(ℝ, E)) (fun x ↦ f x • b.continuousDet : RoughForm 𝓘(ℝ, E) E ℝ k) =
@@ -443,9 +452,9 @@ variable {E' H' N : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [FiniteD
   [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J 1 N] [MeasurableSpace N] [BorelSpace N]
   [LindelofSpace M] [LindelofSpace N] {f : M → N}
 
-/-- The chart-local case of `MeasurableEmbedding.map_measure_mpullback`: on a measurable set `A`
-inside a chart source at `x` and mapped by `f` into a chart source at `f x`, the measure of `f^* ψ`
-is the measure of `ψ` on `f '' A`. -/
+/-- The chart-local case of {forward}`MeasurableEmbedding.map_measure_mpullback`: on a measurable
+set {lean}`A` inside a chart source at {lean}`x` and mapped by {lean}`f` into a chart source at
+{lean}`f x`, the measure of $`f^* \psi` is the measure of {lean}`ψ` on $`f '' A`. -/
 private theorem measure_mpullback_apply_of_subset (hf : MeasurableEmbedding f)
     (hfd : MDifferentiable I J f) (ψ : RoughForm J N ℝ k) {x : M} {A : Set M}
     (hA : MeasurableSet A)
@@ -467,10 +476,10 @@ private theorem measure_mpullback_apply_of_subset (hf : MeasurableEmbedding f)
       hf.injective.injOn (fun x _ ↦ hfd x) hA.isChartMeasurable hAsub,
     hb, hμ]
 
-/-- **Change of variables for the measure of a top form along an embedding.** A differentiable
-measurable embedding `f : M → N` between manifolds modelled on spaces of the same dimension, such
-as the inclusion of an open subset, carries the measure of the pulled-back form `f^* ψ` to the
-restriction of the measure of `ψ` to the range of `f`. No orientation is involved. -/
+/-- *Change of variables for the measure of a top form along an embedding.* A differentiable
+measurable embedding $`f : M \to N` between manifolds modelled on spaces of the same dimension, such
+as the inclusion of an open subset, carries the measure of the pulled-back form $`f^* \psi` to the
+restriction of the measure of {lean}`ψ` to the range of {lean}`f`. No orientation is involved. -/
 theorem map_measure_mpullback (hf : MeasurableEmbedding f) (hfd : MDifferentiable I J f)
     (ψ : RoughForm J N ℝ k) :
     (mpullback I J f ψ).measure.map f = ψ.measure.restrict (range f) := by
@@ -506,10 +515,10 @@ theorem map_measure_mpullback (hf : MeasurableEmbedding f) (hfd : MDifferentiabl
   exact measure_mpullback_apply_of_subset hf hfd ψ
     ((hf.measurable hs).inter (hV z).measurableSet) inter_subset_right
 
-/-- **The measure of a top form pulled back along an embedding.** For a differentiable measurable
-embedding `f : M → N` between manifolds modelled on spaces of the same dimension, the measure of
-`f^* ψ` is the pullback along `f` of the measure of `ψ`: it gives a set `s` the measure of
-`f '' s`. -/
+/-- *The measure of a top form pulled back along an embedding.* For a differentiable measurable
+embedding $`f : M \to N` between manifolds modelled on spaces of the same dimension, the measure of
+$`f^* \psi` is the pullback along {lean}`f` of the measure of {lean}`ψ`: it gives a set $`s` the
+measure of $`f '' s`. -/
 theorem measure_mpullback (hf : MeasurableEmbedding f) (hfd : MDifferentiable I J f)
     (ψ : RoughForm J N ℝ k) : (mpullback I J f ψ).measure = ψ.measure.comap f := by
   rw [← hf.comap_map (mpullback I J f ψ).measure, hf.map_measure_mpullback hfd, hf.comap_restrict,
@@ -528,10 +537,10 @@ variable {E' H' N : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [FiniteD
   [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J 1 N] [MeasurableSpace N] [BorelSpace N]
   [LindelofSpace M] [LindelofSpace N]
 
-/-- **Change of variables for the measure of a top form.** A differentiable homeomorphism
-`Φ : M → N` between manifolds modelled on spaces of the same dimension carries the measure of the
-pulled-back form `Φ^* ψ` to the measure of `ψ`. In particular a diffeomorphism preserving a top
-form preserves its measure. No orientation is involved. -/
+/-- *Change of variables for the measure of a top form.* A differentiable homeomorphism
+$`\Phi : M \to N` between manifolds modelled on spaces of the same dimension carries the measure of
+the pulled-back form $`\Phi^* \psi` to the measure of {lean}`ψ`. In particular a diffeomorphism
+preserving a top form preserves its measure. No orientation is involved. -/
 theorem measurePreserving_measure_mpullback (Φ : M ≃ₜ N) (hΦ : MDifferentiable I J Φ)
     (ψ : RoughForm J N ℝ k) :
     MeasurePreserving Φ (mpullback I J Φ ψ).measure ψ.measure :=

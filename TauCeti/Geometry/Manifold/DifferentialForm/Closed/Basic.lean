@@ -9,30 +9,33 @@ public import TauCeti.Geometry.Manifold.DifferentialForm.DegreeOne
 public import TauCeti.Geometry.Manifold.DifferentialForm.MapCoeff
 public import TauCeti.Geometry.Manifold.DifferentialForm.Naturality
 public import TauCeti.Geometry.Manifold.DifferentialForm.Squared
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closed smooth differential forms
 
 Closedness is the vanishing of the generic manifold exterior derivative of a smooth form. This
-module also characterizes it by vanishing of the exterior derivatives of the chart expressions
-(and hence of ordinary `extDeriv` on the interior of any chart target,
-`TauCeti.SmoothForm.IsClosed.extDeriv_inChartAt_eq_zero`).
-Finite sums of closed forms are closed (`TauCeti.SmoothForm.isClosed_sum`).
-It also restates closedness through the bundled derivative `mextDerivₗ` and shows that
-exterior derivatives are closed, as is a form differing from a closed form by an exterior
-derivative (`TauCeti.SmoothForm.IsClosed.of_mextDeriv_eq_sub`) and a one-form equal to a constant
-multiple of a differential (`TauCeti.SmoothForm.isClosed_of_degreeOneEquiv_eq_smul_mfderiv`,
-with the coordinate form `TauCeti.SmoothForm.isClosed_of_degreeOneEquiv_eq_mul_mfderiv_apply`).
-Two forms with the same exterior derivative at a point differ by a form whose exterior derivative
-vanishes there (`TauCeti.SmoothForm.mextDerivₗ_sub_apply_eq_zero`).
-The degree-two specialization in `TwoForm.Closed` supplies a constant-form convenience theorem.
-Since pullback commutes with the exterior derivative, smooth pullback sends closed forms to closed
-forms (`TauCeti.SmoothForm.IsClosed.mpullback`).
-The forms whose exterior derivative vanishes at a given point form an additive subgroup
-(`TauCeti.closedAtForms`, with membership through the bundled derivative in
-`TauCeti.mem_closedAtForms_iff_mextDerivₗ`); a form lies in it at every point near `b` exactly
-when it is closed near `b`.
-The predicate and its generic API live here so they can be reused at every degree.
+module also characterizes it by vanishing of the exterior derivatives of the chart expressions (and
+hence of ordinary {name}`extDeriv` on the interior of any chart target,
+{forward}`TauCeti.SmoothForm.IsClosed.extDeriv_inChartAt_eq_zero`). Finite sums of closed forms are
+closed ({forward}`TauCeti.SmoothForm.isClosed_sum`). It also restates closedness through the bundled
+derivative {name}`TauCeti.mextDerivₗ` and shows that exterior derivatives are closed, as is a form
+differing from a closed form by an exterior derivative
+({forward}`TauCeti.SmoothForm.IsClosed.of_mextDeriv_eq_sub`) and a one-form equal to a constant
+multiple of a differential
+({forward}`TauCeti.SmoothForm.isClosed_of_degreeOneEquiv_eq_smul_mfderiv`, with the coordinate form
+{forward}`TauCeti.SmoothForm.isClosed_of_degreeOneEquiv_eq_mul_mfderiv_apply`). Two forms with the
+same exterior derivative at a point differ by a form whose exterior derivative vanishes there
+({forward}`TauCeti.SmoothForm.mextDerivₗ_sub_apply_eq_zero`). The degree-two specialization in the
+companion degree-two module supplies a constant-form convenience theorem. Since pullback commutes
+with the exterior derivative, smooth pullback sends closed forms to closed forms
+({forward}`TauCeti.SmoothForm.IsClosed.mpullback`). The forms whose exterior derivative vanishes at
+a given point form an additive subgroup ({forward}`TauCeti.closedAtForms`, with membership through
+the bundled derivative in {forward}`TauCeti.mem_closedAtForms_iff_mextDerivₗ`); a form lies in it at
+every point near $`b` exactly when it is closed near $`b`. The predicate and its generic API live
+here so they can be reused at every degree.
 -/
 
 public section
@@ -63,8 +66,8 @@ theorem isClosed_def (form : SmoothForm I M F k) :
     form.IsClosed ↔ mextDeriv form.val = 0 :=
   Iff.rfl
 
-/-- On a manifold of finite dimension at most `k`, every smooth `k`-form is closed, since there are
-no nonzero `(k + 1)`-forms. In particular, top-degree forms are closed. -/
+/-- On a manifold of finite dimension at most {lean}`k`, every smooth {lean}`k`-form is closed,
+since there are no nonzero $`(k + 1)`-forms. In particular, top-degree forms are closed. -/
 theorem isClosed_of_finrank_le [FiniteDimensional ℝ E] (h : Module.finrank ℝ E ≤ k)
     (form : SmoothForm I M F k) : form.IsClosed :=
   mextDeriv_eq_zero_of_finrank_le h form.val
@@ -97,9 +100,9 @@ theorem isClosed_sum {ι : Type*} {s : Finset ι} {φ : ι → SmoothForm I M F 
     (h : ∀ i ∈ s, (φ i).IsClosed) : (∑ i ∈ s, φ i).IsClosed :=
   Finset.sum_induction _ _ (fun _ _ ↦ IsClosed.add) isClosed_zero h
 
-/-- A scalar multiple of a closed smooth form is closed, for any scalars acting continuously on
-the coefficients and commuting with the real action (for instance `ℝ`, or `ℂ` on complex-valued
-forms). -/
+/-- A scalar multiple of a closed smooth form is closed, for any scalars acting continuously on the
+coefficients and commuting with the real action (for instance $`\mathbb{R}`, or $`\mathbb{C}` on
+complex-valued forms). -/
 theorem IsClosed.smul {S : Type*} [Monoid S] [DistribMulAction S F] [ContinuousConstSMul S F]
     [SMulCommClass ℝ S F] (c : S) (h : form.IsClosed) : (c • form).IsClosed := by
   rw [isClosed_def, SmoothForm.smul_toRoughForm, RoughForm.smul_eq_mapCoeff,
@@ -134,7 +137,7 @@ theorem isClosed_const {V F : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
   rw [hconst]
   exact mextDeriv_const A
 
-/-- The coordinate one-form `dz` of the real line is closed. -/
+/-- The coordinate one-form $`dz` of the real line is closed. -/
 theorem isClosed_realLineCoordForm : realLineCoordForm.IsClosed := by
   -- `dz` agrees pointwise with a constant form, which is closed.
   have h : realLineCoordForm = SmoothForm.const
@@ -149,8 +152,8 @@ end OnceDifferentiable
 
 section TwiceDifferentiable
 
-/-! The statements below assume a `C²` manifold; the `C¹` structure that `SmoothForm` and
-`IsClosed` ask for is derived from it. -/
+/-! The statements below assume a $`C^2` manifold; the $`C^1` structure that {name}`SmoothForm` and
+{forward}`IsClosed` ask for is derived from it. -/
 
 variable [IsManifold I 2 M] {form : SmoothForm I M F k}
 
@@ -172,9 +175,9 @@ theorem isClosed_iff_forall_extDerivWithin_inChartAt_eq_zero
     rw [mextDeriv_def]
     exact h x (extChartAt I x x) (mem_extChartAt_target x)
 
-/-- For a closed smooth form on a `C²` manifold, the ordinary flat exterior derivative `extDeriv`
-of its coordinate expression in any preferred chart vanishes on the interior of the chart
-target. -/
+/-- For a closed smooth form on a $`C^2` manifold, the ordinary flat exterior derivative
+{name}`extDeriv` of its coordinate expression in any preferred chart vanishes on the interior of the
+chart target. -/
 theorem IsClosed.extDeriv_inChartAt_eq_zero
     (h : form.IsClosed) (x₀ : M) {z : E} (hz : z ∈ interior (extChartAt I x₀).target) :
     extDeriv (RoughForm.inChartAt form.val x₀) z = 0 := by
@@ -192,14 +195,15 @@ theorem isClosed_mextDerivₗ (form : SmoothForm I M F k) :
     (mextDerivₗ I k form).IsClosed := by
   rw [isClosed_def, mextDerivₗ_apply, SmoothForm.mextDeriv_mextDeriv]
 
-/-- Two forms with the same exterior derivative at `x`, such as two local primitives of one form,
-differ by a form whose exterior derivative vanishes at `x`. -/
+/-- Two forms with the same exterior derivative at {lean}`x`, such as two local primitives of one
+form, differ by a form whose exterior derivative vanishes at {lean}`x`. -/
 theorem mextDerivₗ_sub_apply_eq_zero {φ ψ : SmoothForm I M F k} {x : M}
     (h : (mextDerivₗ I k φ).val x = (mextDerivₗ I k ψ).val x) :
     (mextDerivₗ I k (φ - ψ)).val x = 0 := by
   rw [mextDerivₗ_sub_apply, h, sub_self]
 
-/-- If `σ₀` is closed and `σ₁ - σ₀ = dβ`, then `σ₁ = σ₀ + dβ` is closed. -/
+/-- If {lean}`σ₀` is closed and $`\sigma_1 - \sigma_0 = d\beta`, then
+$`\sigma_1 = \sigma_0 + d\beta` is closed. -/
 theorem IsClosed.of_mextDeriv_eq_sub {σ₀ σ₁ : SmoothForm I M F (k + 1)} (h₀ : σ₀.IsClosed)
     {β : SmoothForm I M F k} (hβ : mextDeriv β.val = (σ₁ - σ₀).val) : σ₁.IsClosed := by
   have h : (σ₁ - σ₀).IsClosed := by
@@ -207,8 +211,8 @@ theorem IsClosed.of_mextDeriv_eq_sub {σ₀ σ₁ : SmoothForm I M F (k + 1)} (h
     exact SmoothForm.mextDeriv_mextDeriv β
   simpa using h₀.add h
 
-/-- A one-form whose values are a constant multiple `c • df` of the differential of a smooth
-function `f` is closed. -/
+/-- A one-form whose values are a constant multiple $`c \cdot df` of the differential of a smooth
+function {lean}`f` is closed. -/
 theorem isClosed_of_degreeOneEquiv_eq_smul_mfderiv {φ : SmoothForm I M F 1} {f : M → F}
     (hf : ContMDiff I 𝓘(ℝ, F) ∞ f) {c : ℝ}
     (h : ∀ x v, degreeOneEquiv φ x v = c • mfderiv I 𝓘(ℝ, F) f x v) : φ.IsClosed := by
@@ -224,8 +228,8 @@ theorem isClosed_of_degreeOneEquiv_eq_smul_mfderiv {φ : SmoothForm I M F 1} {f 
   rw [hφ]
   exact (isClosed_mextDerivₗ _).smul c
 
-/-- A real one-form whose values are a constant multiple `c * d(a_i)` of the differential of a
-coordinate of a smooth map `a : M → ℝ^ι` is closed. -/
+/-- A real one-form whose values are a constant multiple $`c \cdot d(a_i)` of the differential of a
+coordinate of a smooth map $`a : M \to \mathbb{R}^{\iota}` is closed. -/
 theorem isClosed_of_degreeOneEquiv_eq_mul_mfderiv_apply {ι : Type*} [Fintype ι]
     {φ : SmoothForm I M ℝ 1} {a : M → ι → ℝ} (ha : ContMDiff I 𝓘(ℝ, ι → ℝ) ∞ a) {c : ℝ} {i : ι}
     (h : ∀ x v, degreeOneEquiv φ x v = c * mfderiv I 𝓘(ℝ, ι → ℝ) a x v i) : φ.IsClosed :=
@@ -269,9 +273,10 @@ section ClosedAt
 
 variable (I) {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [IsManifold I 1 M]
 
-/-- **The forms closed at `b`**: the smooth `k`-forms on `M` whose exterior derivative vanishes
-at `b`. A form lies in `closedAtForms I k y` for every `y` near `b` exactly when it is closed
-near `b`. -/
+/-- *The forms closed at {lean}`b`*: the smooth {lean}`k`-forms on {lean}`M` whose exterior
+derivative vanishes at {lean}`b`. A form lies in
+{name (full := TauCeti.closedAtForms)}`closedAtForms` with arguments $`I`, $`k`, $`y` for every $`y`
+near {lean}`b` exactly when it is closed near {lean}`b`. -/
 def closedAtForms (k : ℕ) (b : M) : AddSubgroup (SmoothForm I M F k) where
   carrier := {α | mextDeriv α.val b = 0}
   zero_mem' := by simp [mextDeriv_zero]
@@ -297,8 +302,8 @@ section ClosedAtLinear
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [IsManifold I 2 M]
 
-/-- On a `C²` manifold, a form is closed at `b` exactly when its bundled exterior derivative
-`mextDerivₗ` vanishes at `b`. -/
+/-- On a $`C^2` manifold, a form is closed at {lean}`b` exactly when its bundled exterior derivative
+{name}`mextDerivₗ` vanishes at {lean}`b`. -/
 theorem mem_closedAtForms_iff_mextDerivₗ {k : ℕ} {b : M} {α : SmoothForm I M F k} :
     α ∈ closedAtForms I k b ↔ (mextDerivₗ I k α).val b = 0 := by
   rw [mextDerivₗ_apply, mem_closedAtForms]

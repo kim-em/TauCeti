@@ -15,12 +15,15 @@ import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 import Mathlib.Analysis.Calculus.Deriv.Basic
 import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 
+set_option doc.verso true
+
 /-!
 # Canonical oriented interval integration
 
-Pullback along the actual inclusion of `[a,b]` gives a top form on Mathlib's interval manifold.
-The left/right coordinate derivatives and chart signs compensate, and the normalized Euclidean
-line measure is real Lebesgue measure. The canonical integral therefore equals `∫ t in a..b`.
+Pullback along the actual inclusion of $`[a,b]` gives a top form on Mathlib's interval manifold. The
+left/right coordinate derivatives and chart signs compensate, and the normalized Euclidean line
+measure is real Lebesgue measure. The canonical integral therefore equals the interval integral
+$`\int_a^b \cdots \, dt`.
 -/
 
 public section
@@ -112,8 +115,8 @@ private theorem integrable_interval_pullback_coefficient
   by_cases hα : (α : ℝ) < b <;> simp only [g, hα, ↓reduceIte]
   <;> rfl
 
-/-- On the target of the bottom chart of `[a,b]`, the increasing-basis coefficient of the actual
-pullback of a real one-form is the real coefficient of the form evaluated at `z 0 + a`. -/
+/-- On the target of the bottom chart of $`[a,b]`, the increasing-basis coefficient of the actual
+pullback of a real one-form is the real coefficient of the form evaluated at $`z(0) + a`. -/
 private theorem signedInChartAt_pullback_subtypeVal_bot_eqOn (ω : RoughForm 𝓘(ℝ) ℝ ℝ 1) :
     EqOn ((mpullback (𝓡∂ 1) 𝓘(ℝ) (Subtype.val : Icc a b → ℝ) ω).signedInChartAt
       (EuclideanSpace.basisFun (Fin 1) ℝ).toBasis (⊥ : Icc a b) (fun _ ↦ 1))

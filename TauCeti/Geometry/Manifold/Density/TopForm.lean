@@ -7,15 +7,20 @@ module
 
 public import TauCeti.Geometry.Manifold.Density.Integral
 public import TauCeti.Geometry.Manifold.DifferentialForm.Integration.TopForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Comparison of oriented top-form and density integration
 
-On an oriented manifold, a top form `φ` defines the rough density `φ.toDensity o`. Its chart
-coefficients match the signed chart coefficients of `φ` up to the relative basis sign of the
-orientation lift (`TauCeti.RoughDensity.inChartAt_toDensity`), so `φ.toDensity o` is integrable
-iff `φ` is (`TauCeti.integrableDensity_toDensity_iff`), and the oriented integral of `φ` equals
-the orientation-free density integral (`TauCeti.integralTopForm_eq_integralDensity`).
+On an oriented manifold, a top form $`\varphi` defines the rough density
+$`\operatorname{toDensity}(\varphi, o)`. Its chart coefficients match the signed chart coefficients
+of $`\varphi` up to the relative basis sign of the orientation lift
+({forward}`TauCeti.RoughDensity.inChartAt_toDensity`), so $`\operatorname{toDensity}(\varphi, o)` is
+integrable iff $`\varphi` is ({forward}`TauCeti.integrableDensity_toDensity_iff`), and the oriented
+integral of $`\varphi` equals the orientation-free density integral
+({forward}`TauCeti.integralTopForm_eq_integralDensity`).
 -/
 
 public section

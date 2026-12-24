@@ -14,75 +14,92 @@ public import TauCeti.Geometry.Manifold.Riemannian.Curl
 import TauCeti.Analysis.Normed.Module.Alternating.Wedge.Specializations
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Extension
 import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Dual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The curl as a differential operator on one-forms
 
-On an oriented Riemannian manifold `M` of dimension `3`, the curl `curl α = ⋆dα` of smooth real
-one-forms (`TauCeti.SmoothForm.curl`) acts on the smooth sections of the bundle `T*M = Λ¹ T*M`
-(`TauCeti.curlSection`). This file places it in the theory of differential operators between
-sections of vector bundles, in Grothendieck's sense of iterated commutators with multiplication by
-smooth functions (`TauCeti.differentialOperators`), and computes its principal symbol, as is done
-for the exterior derivative and the codifferential in
-`TauCeti.Geometry.Manifold.DifferentialOperator.ExteriorDerivative` and
-`TauCeti.Geometry.Manifold.DifferentialOperator.Codifferential`.
+On an oriented Riemannian manifold $`M` of dimension $`3`, the curl
+$`\operatorname{curl} \alpha = \star d\alpha` of smooth real one-forms
+({name}`TauCeti.SmoothForm.curl`) acts on the smooth sections of the bundle
+$`T\cdot M = \Lambda^1(T)\cdot M` ({forward}`TauCeti.curlSection`). This file places it in the
+theory of differential operators between sections of vector bundles, in Grothendieck's sense of
+iterated commutators with multiplication by smooth functions
+({name}`TauCeti.differentialOperators`), and computes its principal symbol, as is done for the
+exterior derivative and the codifferential in
+{module}`TauCeti.Geometry.Manifold.DifferentialOperator.ExteriorDerivative` and
+{module}`TauCeti.Geometry.Manifold.DifferentialOperator.Codifferential`.
 
-By the Leibniz rule `curl (f α) = f curl α + ⋆(df ∧ α)` (`TauCeti.curlSection_smul_apply`), the
-commutator `[curl, f]` is the fibrewise map `⋆(df ∧ ·)`, so the curl is a differential operator of
-order at most one (`TauCeti.curlSection_mem_differentialOperators_one`). Its principal symbol at a
-covector `ξ ∈ T_x*M`, in the geometric convention, is
+By the Leibniz rule
+$`\operatorname{curl}(f \alpha) = f \operatorname{curl} \alpha + \star(df \land \alpha)`
+({forward}`TauCeti.curlSection_smul_apply`), the commutator $`[\operatorname{curl}, f]` is the
+fibrewise map $`\star(df \land \cdot)`, so the curl is a differential operator of order at most one
+({forward}`TauCeti.curlSection_mem_differentialOperators_one`). Its principal symbol at a covector
+$`\xi \in T_x\cdot M`, in the geometric convention, is
 
-`σ_geom(curl)(ξ) α = ⋆(ξ ∧ α)`
+$`\sigma_{\mathrm{geom}}(\operatorname{curl})(\xi)\, \alpha = \star(\xi \land \alpha)`
 
-(`TauCeti.sectionPrincipalSymbol_curlSection_apply`), the cross product with `ξ` on `ℝ³`; in the
-Fourier convention it is `i ⋆(ξ ∧ ·)`. Since `ξ ∧ ξ = 0`, this symbol kills `ξ` itself
-(`TauCeti.sectionPrincipalSymbol_curlSection_apply_self`), so **the curl is not elliptic** at any
-interior point (`TauCeti.not_isSectionEllipticAt_curlSection`).
+({forward}`TauCeti.sectionPrincipalSymbol_curlSection_apply`), the cross product with $`\xi` on
+$`\mathbb{R}^3`; in the Fourier convention it is $`i \star(\xi \land \cdot)`. Since
+$`\xi \land \xi = 0`, this symbol kills $`\xi` itself
+({forward}`TauCeti.sectionPrincipalSymbol_curlSection_apply_self`), so *the curl is not elliptic* at
+any interior point ({forward}`TauCeti.not_isSectionEllipticAt_curlSection`).
 
 The curl is nevertheless a square root of part of the Hodge Laplacian. On sections,
-`curl ∘ curl = d* ∘ d` (`TauCeti.curlSection_comp_curlSection`), so the Hodge Laplacian of one-forms
-splits as `curl ∘ curl + d ∘ d* = Δ`
-(`TauCeti.curlSection_comp_curlSection_add_mextDerivSection_comp_codifferentialSection`). On
-symbols this is the identity `ξ × (ξ × α) = ⟪ξ, α⟫ ξ - ‖ξ‖² α` of the cross product:
+$`\operatorname{curl} \circ \operatorname{curl} = d^* \circ d`
+({forward}`TauCeti.curlSection_comp_curlSection`), so the Hodge Laplacian of one-forms splits as
+$`\operatorname{curl} \circ \operatorname{curl} + d \circ d^* = \Delta`
+({forward}`TauCeti.curlSection_comp_curlSection_add_mextDerivSection_comp_codifferentialSection`).
+On symbols this is the identity
+$`\xi \times (\xi \times \alpha) = \langle \xi, \alpha \rangle \xi - \|\xi\|^2 \alpha` of the cross
+product:
 
-`σ_geom(curl)(ξ)² α = α(ξ♯) ξ - ‖ξ‖² α`,
+$`\sigma_{\mathrm{geom}}(\operatorname{curl})(\xi)^2 \alpha = \alpha(\xi^\sharp) \xi - \|\xi\|^2 \alpha`,
 
-where `ξ♯` is the vector dual to `ξ` for the metric
-(`TauCeti.sectionPrincipalSymbol_curlSection_sectionPrincipalSymbol_curlSection_apply`). So at a
-nonzero covector `ξ` the kernel of the symbol is exactly the line spanned by `ξ`
-(`TauCeti.ker_sectionPrincipalSymbol_curlSection`): the curl fails to be elliptic only in the
-direction of `ξ`.
+where $`\xi^\sharp` is the vector dual to $`\xi` for the metric
+({forward}`TauCeti.sectionPrincipalSymbol_curlSection_sectionPrincipalSymbol_curlSection_apply`). So
+at a nonzero covector $`\xi` the kernel of the symbol is exactly the line spanned by $`\xi`
+({forward}`TauCeti.ker_sectionPrincipalSymbol_curlSection`): the curl fails to be elliptic only in
+the direction of $`\xi`.
 
 ## Main definitions
 
-* `TauCeti.curlSection`: the curl `Γ(T*M) → Γ(T*M)` of an oriented Riemannian three-manifold.
+* {forward}`TauCeti.curlSection`: the curl $`\Gamma(T\cdot M) \to \Gamma(T\cdot M)` of an oriented
+  Riemannian three-manifold.
 
 ## Main results
 
-* `TauCeti.ofContMDiffSection_curlSection`: the curl on sections is the curl of the
+* {forward}`TauCeti.ofContMDiffSection_curlSection`: the curl on sections is the curl of the
   corresponding smooth one-forms.
-* `TauCeti.curlSection_comp_mextDerivSection`: gradients are curl-free, `curl ∘ d = 0`.
-* `TauCeti.curlSection_smul_apply`: the Leibniz rule `curl (f α) = f curl α + ⋆(df ∧ α)`.
-* `TauCeti.curlSection_mem_differentialOperators_one`: the curl has order at most one.
-* `TauCeti.tsupport_curlSection_apply_subset`: the curl does not enlarge supports.
-* `TauCeti.sectionPrincipalSymbol_curlSection_apply`: its principal symbol at `ξ` is `⋆(ξ ∧ ·)`.
-* `TauCeti.sectionPrincipalSymbol_curlSection_apply_self`: the symbol at `ξ` kills `ξ`.
-* `TauCeti.not_isSectionEllipticAt_curlSection`, `TauCeti.not_isSectionElliptic_curlSection`: the
-  curl is not elliptic.
-* `TauCeti.curlSection_comp_curlSection`, `TauCeti.curlSection_curlSection`: `curl ∘ curl = d* ∘ d`
-  on sections.
-* `TauCeti.curlSection_comp_curlSection_add_mextDerivSection_comp_codifferentialSection`: the
-  Hodge Laplacian of one-forms is `curl ∘ curl + d ∘ d* = Δ`.
-* `TauCeti.sectionPrincipalSymbol_curlSection_sectionPrincipalSymbol_curlSection_apply`: the
-  square of the symbol is `α ↦ α(ξ♯) ξ - ‖ξ‖² α`.
-* `TauCeti.ker_sectionPrincipalSymbol_curlSection`: at a nonzero covector `ξ` the kernel of the
-  symbol is the line spanned by `ξ`.
+* {forward}`TauCeti.curlSection_comp_mextDerivSection`: gradients are curl-free,
+  $`\operatorname{curl} \circ d = 0`.
+* {forward}`TauCeti.curlSection_smul_apply`: the Leibniz rule
+  $`\operatorname{curl}(f \alpha) = f \operatorname{curl} \alpha + \star(df \land \alpha)`.
+* {forward}`TauCeti.curlSection_mem_differentialOperators_one`: the curl has order at most one.
+* {forward}`TauCeti.tsupport_curlSection_apply_subset`: the curl does not enlarge supports.
+* {forward}`TauCeti.sectionPrincipalSymbol_curlSection_apply`: its principal symbol at $`\xi` is
+  $`\star(\xi \land \cdot)`.
+* {forward}`TauCeti.sectionPrincipalSymbol_curlSection_apply_self`: the symbol at $`\xi` kills
+  $`\xi`.
+* {forward}`TauCeti.not_isSectionEllipticAt_curlSection`,
+  {forward}`TauCeti.not_isSectionElliptic_curlSection`: the curl is not elliptic.
+* {forward}`TauCeti.curlSection_comp_curlSection`, {forward}`TauCeti.curlSection_curlSection`:
+  $`\operatorname{curl} \circ \operatorname{curl} = d^* \circ d` on sections.
+* {forward}`TauCeti.curlSection_comp_curlSection_add_mextDerivSection_comp_codifferentialSection`:
+  the Hodge Laplacian of one-forms is
+  $`\operatorname{curl} \circ \operatorname{curl} + d \circ d^* = \Delta`.
+* {forward}`TauCeti.sectionPrincipalSymbol_curlSection_sectionPrincipalSymbol_curlSection_apply`:
+  the square of the symbol is $`\alpha \mapsto \alpha(\xi^\sharp) \xi - \|\xi\|^2 \alpha`.
+* {forward}`TauCeti.ker_sectionPrincipalSymbol_curlSection`: at a nonzero covector $`\xi` the kernel
+  of the symbol is the line spanned by $`\xi`.
 
 ## References
 
-* F. W. Warner, *Foundations of Differentiable Manifolds and Lie Groups*, Graduate Texts in
+* F. W. Warner, _Foundations of Differentiable Manifolds and Lie Groups_, Graduate Texts in
   Mathematics 94, Springer (1983), §6.1 and Exercise 6.2.
-* I. Kolář, P. W. Michor, J. Slovák, *Natural operations in differential geometry*, Springer,
+* I. Kolář, P. W. Michor, J. Slovák, _Natural operations in differential geometry_, Springer,
   1993, §19 (local operators and their symbols).
 -/
 
@@ -102,9 +119,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
   (o : Manifold.Orientation I M (Fin 3))
 
-/-- **The curl** `Γ(T*M) → Γ(T*M)` on the smooth sections of the bundle of real one-forms of an
-oriented Riemannian three-manifold, whose fibre at `x` is `T_x M [⋀^Fin 1]→L[ℝ] ℝ`: the curl
-`TauCeti.SmoothForm.curl` of the corresponding smooth one-forms. -/
+/-- *The curl* $`\Gamma(T\cdot M) \to \Gamma(T\cdot M)` on the smooth sections of the bundle of real
+one-forms of an oriented Riemannian three-manifold, whose fibre at $`x` is the space
+$`T_x M \,[\textstyle\bigwedge^{\operatorname{Fin} 1}]\!\to_{L[\mathbb{R}]} \mathbb{R}`
+of continuous alternating one-linear maps: the curl {name}`TauCeti.SmoothForm.curl` of the
+corresponding smooth one-forms. -/
 def curlSection :
     Cₛ^∞⟮I; E [⋀^Fin 1]→L[ℝ] ℝ, fun x : M ↦ TangentSpace I x [⋀^Fin 1]→L[ℝ] Trivial M ℝ x⟯ →ₗ[ℝ]
       Cₛ^∞⟮I; E [⋀^Fin 1]→L[ℝ] ℝ, fun x : M ↦ TangentSpace I x [⋀^Fin 1]→L[ℝ] Trivial M ℝ x⟯ where
@@ -116,7 +135,8 @@ def curlSection :
     ext x : 1
     simp
 
-/-- The value of `curl s` at `x` is the value of the curl of the smooth one-form `s`. -/
+/-- The value of $`\operatorname{curl}(s)` at {lean}`x` is the value of the curl of the smooth
+one-form {lean}`s`. -/
 @[simp]
 theorem curlSection_apply
     (s : Cₛ^∞⟮I; E [⋀^Fin 1]→L[ℝ] ℝ, fun x : M ↦ TangentSpace I x [⋀^Fin 1]→L[ℝ] Trivial M ℝ x⟯)
@@ -124,7 +144,7 @@ theorem curlSection_apply
     curlSection o s x = (SmoothForm.curl o (SmoothBundleForm.ofContMDiffSection s)).val x :=
   SmoothForm.toContMDiffSection_apply _ x
 
-/-- The section `curl s` is the curl of the smooth one-form `s`. -/
+/-- The section $`\operatorname{curl}(s)` is the curl of the smooth one-form {lean}`s`. -/
 @[simp]
 theorem ofContMDiffSection_curlSection
     (s : Cₛ^∞⟮I; E [⋀^Fin 1]→L[ℝ] ℝ, fun x : M ↦ TangentSpace I x [⋀^Fin 1]→L[ℝ] Trivial M ℝ x⟯) :
@@ -133,21 +153,25 @@ theorem ofContMDiffSection_curlSection
   Subtype.ext (funext fun x ↦ by
     rw [SmoothBundleForm.coe_ofContMDiffSection, curlSection_apply])
 
-/-- **Gradients are curl-free**: `curl ∘ d = 0` on the smooth sections of the form bundles. -/
+/-- *Gradients are curl-free*: $`\operatorname{curl} \circ d = 0` on the smooth sections of the form
+bundles. -/
 @[simp]
 theorem curlSection_comp_mextDerivSection : curlSection o ∘ₗ mextDerivSection I M 0 = 0 := by
   ext s x : 2
   simp [SmoothForm.curl_mextDerivₗ]
 
-/-- `curl (d s) = 0` for every smooth section `s` of `Λ⁰ T*M`. -/
+/-- $`\operatorname{curl}(d(s)) = 0` for every smooth section {lean}`s` of $`\Lambda^0(T)\cdot M`.
+-/
 @[simp]
 theorem curlSection_mextDerivSection
     (s : Cₛ^∞⟮I; E [⋀^Fin 0]→L[ℝ] ℝ, fun x : M ↦ TangentSpace I x [⋀^Fin 0]→L[ℝ] Trivial M ℝ x⟯) :
     curlSection o (mextDerivSection I M 0 s) = 0 :=
   LinearMap.congr_fun (curlSection_comp_mextDerivSection o) s
 
-/-- **The Leibniz rule for the curl** `curl (f α) = f curl α + ⋆(df ∧ α)` for a smooth function `f`
-and a smooth section `α` of `T*M`, where `df` at `x` is the one-form `mvfderiv I f x`. -/
+/-- *The Leibniz rule for the curl*
+$`\operatorname{curl}(f \alpha) = f \operatorname{curl} \alpha + \star(df \land \alpha)` for a
+smooth function {lean}`f` and a smooth section $`\alpha` of $`T\cdot M`, where $`df` at {lean}`x` is
+the one-form {lean}`mvfderiv I f x`. -/
 theorem curlSection_smul_apply (f : C^∞⟮I, M; ℝ⟯)
     (s : Cₛ^∞⟮I; E [⋀^Fin 1]→L[ℝ] ℝ, fun x : M ↦ TangentSpace I x [⋀^Fin 1]→L[ℝ] Trivial M ℝ x⟯)
     (x : M) :
@@ -160,8 +184,8 @@ theorem curlSection_smul_apply (f : C^∞⟮I, M; ℝ⟯)
   simpa only [SmoothBundleForm.coe_ofContMDiffSection] using
     congrFun (SmoothForm.coe_curl_funSMulₗ o f (SmoothBundleForm.ofContMDiffSection s)) x
 
-/-- **The curl is a differential operator of order at most one**: by the Leibniz rule, its
-commutator with multiplication by a smooth function `f` is `⋆(df ∧ ·)`, which is linear over the
+/-- *The curl is a differential operator of order at most one*: by the Leibniz rule, its commutator
+with multiplication by a smooth function $`f` is $`\star(df \land \cdot)`, which is linear over the
 smooth functions. -/
 theorem curlSection_mem_differentialOperators_one :
     curlSection o ∈ differentialOperators ℝ C^∞⟮I, M; ℝ⟯
@@ -181,9 +205,9 @@ theorem tsupport_curlSection_apply_subset [T2Space M]
   tsupport_differentialOperators_section_apply_subset
     (curlSection_mem_differentialOperators_one o) s
 
-/-- **The principal symbol of the curl** at a covector `ξ ∈ T_x*M` is
-`σ_geom(curl)(ξ) α = ⋆(ξ ∧ α)`, the Hodge star of the wedge of the one-form `ξ` with `α`: the cross
-product with `ξ`. -/
+/-- *The principal symbol of the curl* at a covector $`\xi \in T_x\cdot M` is
+$`\sigma_{\mathrm{geom}}(\operatorname{curl})(\xi)\, \alpha = \star(\xi \land \alpha)`, the Hodge
+star of the wedge of the one-form {lean}`ξ` with {lean}`α`: the cross product with {lean}`ξ`. -/
 @[simp]
 theorem sectionPrincipalSymbol_curlSection_apply [T2Space M] {x : M} (hx : I.IsInteriorPoint x)
     (ξ : TangentSpace I x →L[ℝ] ℝ) (α : TangentSpace I x [⋀^Fin 1]→L[ℝ] Trivial M ℝ x) :
@@ -198,9 +222,10 @@ theorem sectionPrincipalSymbol_curlSection_apply [T2Space M] {x : M} (hx : I.IsI
   rw [ContMDiffSection.evalLinearMap_apply, sectionPrincipalSymbol_mvfderiv_of_order_one,
     curlSection_smul_apply, add_sub_cancel_left]
 
-/-- **The principal symbol of the curl at `ξ` kills `ξ`**: `σ_geom(curl)(ξ) ξ = ⋆(ξ ∧ ξ) = 0`,
-since `ξ ∧ ξ = 0`. At a nonzero covector `ξ` the one-form `ξ` is nonzero, so the symbol is not
-injective there (`TauCeti.not_isSectionEllipticAt_curlSection`). -/
+/-- *The principal symbol of the curl at {lean}`ξ` kills {lean}`ξ`*:
+$`\sigma_{\mathrm{geom}}(\operatorname{curl})(\xi)\, \xi = \star(\xi \land \xi) = 0`, since
+$`\xi \land \xi = 0`. At a nonzero covector {lean}`ξ` the one-form {lean}`ξ` is nonzero, so the
+symbol is not injective there ({forward}`TauCeti.not_isSectionEllipticAt_curlSection`). -/
 theorem sectionPrincipalSymbol_curlSection_apply_self [T2Space M] {x : M} (hx : I.IsInteriorPoint x)
     (ξ : TangentSpace I x →L[ℝ] ℝ) :
     sectionPrincipalSymbol I hx ⟨curlSection o, curlSection_mem_differentialOperators_one o⟩ ξ
@@ -210,8 +235,9 @@ theorem sectionPrincipalSymbol_curlSection_apply_self [T2Space M] {x : M} (hx : 
 
 /-! ### Non-ellipticity -/
 
-/-- **The curl is not elliptic** at any interior point `x`: at every nonzero covector `ξ` its
-principal symbol `⋆(ξ ∧ ·)` kills the nonzero one-form `ξ`, so it is not injective. -/
+/-- *The curl is not elliptic* at any interior point {lean}`x`: at every nonzero covector $`\xi` its
+principal symbol $`\star(\xi \land \cdot)` kills the nonzero one-form $`\xi`, so it is not
+injective. -/
 theorem not_isSectionEllipticAt_curlSection [T2Space M] {x : M} (hx : I.IsInteriorPoint x) :
     ¬IsSectionEllipticAt ⟨curlSection o, curlSection_mem_differentialOperators_one o⟩ x := by
   -- The tangent spaces have dimension `3`, so there is a nonzero covector `ξ`.
@@ -223,7 +249,7 @@ theorem not_isSectionEllipticAt_curlSection [T2Space M] {x : M} (hx : I.IsInteri
   exact fun h ↦ hne ((h.sectionPrincipalSymbol_bijective hx hξ).injective (by
     rw [sectionPrincipalSymbol_curlSection_apply_self, map_zero]))
 
-/-- **The curl is not elliptic** on a nonempty oriented Riemannian three-manifold without
+/-- *The curl is not elliptic* on a nonempty oriented Riemannian three-manifold without
 boundary. -/
 theorem not_isSectionElliptic_curlSection [T2Space M] [BoundarylessManifold I M] [Nonempty M] :
     ¬IsSectionElliptic ⟨curlSection o, curlSection_mem_differentialOperators_one o⟩ := fun h ↦
@@ -232,22 +258,26 @@ theorem not_isSectionElliptic_curlSection [T2Space M] [BoundarylessManifold I M]
 
 /-! ### The curl and the Hodge Laplacian -/
 
-/-- **The curl of the curl** is `curl ∘ curl = d* ∘ d` on the smooth sections of `T*M`. -/
+/-- *The curl of the curl* is $`\operatorname{curl} \circ \operatorname{curl} = d^* \circ d` on the
+smooth sections of $`T\cdot M`. -/
 theorem curlSection_comp_curlSection :
     curlSection o ∘ₗ curlSection o =
       codifferentialSection o (k := 1) (l := 1) rfl ∘ₗ mextDerivSection I M 1 := by
   refine LinearMap.ext fun s ↦ SmoothBundleForm.ofContMDiffSection_injective ?_
   simp [SmoothForm.curl_curl]
 
-/-- `curl (curl s) = d* (d s)` for every smooth section `s` of `T*M`. -/
+/-- $`\operatorname{curl}(\operatorname{curl}(s)) = d^*(d(s))` for every smooth section {lean}`s` of
+$`T\cdot M`. -/
 theorem curlSection_curlSection
     (s : Cₛ^∞⟮I; E [⋀^Fin 1]→L[ℝ] ℝ, fun x : M ↦ TangentSpace I x [⋀^Fin 1]→L[ℝ] Trivial M ℝ x⟯) :
     curlSection o (curlSection o s) =
       codifferentialSection o (k := 1) (l := 1) rfl (mextDerivSection I M 1 s) :=
   LinearMap.congr_fun (curlSection_comp_curlSection o) s
 
-/-- **The Hodge Laplacian of one-forms through the curl**: `curl ∘ curl + d ∘ d* = Δ` on the smooth
-sections of `T*M`, the form version of `∇ × ∇ × X - ∇(∇ · X) = -∇²X`. -/
+/-- *The Hodge Laplacian of one-forms through the curl*:
+$`\operatorname{curl} \circ \operatorname{curl} + d \circ d^* = \Delta` on the smooth sections of
+$`T\cdot M`, the form version of
+$`\nabla \times \nabla \times X - \nabla(\nabla \cdot X) = -\nabla^2 X`. -/
 theorem curlSection_comp_curlSection_add_mextDerivSection_comp_codifferentialSection :
     curlSection o ∘ₗ curlSection o +
         mextDerivSection I M 0 ∘ₗ codifferentialSection o (k := 0) (l := 2) rfl =
@@ -255,9 +285,11 @@ theorem curlSection_comp_curlSection_add_mextDerivSection_comp_codifferentialSec
   refine LinearMap.ext fun s ↦ SmoothBundleForm.ofContMDiffSection_injective ?_
   simp [← SmoothForm.curl_curl_add_mextDerivₗ_codifferential]
 
-/-- **The square of the principal symbol of the curl** at a covector `ξ ∈ T_x*M` is
-`σ_geom(curl)(ξ)² α = α(ξ♯) ξ - ‖ξ‖² α`, where `ξ♯` is the vector dual to `ξ` for the metric: the
-identity `ξ × (ξ × α) = ⟪ξ, α⟫ ξ - ‖ξ‖² α` of the cross product. -/
+/-- *The square of the principal symbol of the curl* at a covector $`\xi \in T_x\cdot M` is
+$`\sigma_{\mathrm{geom}}(\operatorname{curl})(\xi)^2 \alpha = \alpha(\xi^\sharp) \xi - \|\xi\|^2 \alpha`,
+where $`\xi^\sharp` is the vector dual to {lean}`ξ` for the metric: the identity
+$`\xi \times (\xi \times \alpha) = \langle \xi, \alpha \rangle \xi - \|\xi\|^2 \alpha` of the cross
+product. -/
 theorem sectionPrincipalSymbol_curlSection_sectionPrincipalSymbol_curlSection_apply [T2Space M]
     {x : M} (hx : I.IsInteriorPoint x) (ξ : TangentSpace I x →L[ℝ] ℝ)
     (α : TangentSpace I x [⋀^Fin 1]→L[ℝ] Trivial M ℝ x) :
@@ -283,8 +315,8 @@ theorem sectionPrincipalSymbol_curlSection_sectionPrincipalSymbol_curlSection_ap
   simp [sectionPrincipalSymbol_mextDerivSection_apply, norm_sq_eq_apply_rieszDual]
   ring
 
-/-- **The kernel of the principal symbol of the curl** at a nonzero covector `ξ` is the line
-spanned by the one-form `ξ`. -/
+/-- *The kernel of the principal symbol of the curl* at a nonzero covector {lean}`ξ` is the line
+spanned by the one-form {lean}`ξ`. -/
 theorem ker_sectionPrincipalSymbol_curlSection [T2Space M] {x : M} (hx : I.IsInteriorPoint x)
     {ξ : TangentSpace I x →L[ℝ] ℝ} (hξ : ξ ≠ 0) :
     LinearMap.ker

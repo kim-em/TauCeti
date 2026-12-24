@@ -45,13 +45,13 @@ $`\mathbb{R}^n`, $`H^n_c` is two-dimensional.
 * {forward}`TauCeti.compactlySupportedDeRhamCohomology.bijective_integral`: integration on
   $`H^n_c(M)` is bijective on a connected manifold.
 * {forward}`TauCeti.compactlySupportedDeRhamCohomologyIntegralEquiv`: integration as a linear
-  isomorphism `H^n_c(M) ≃ₗ[ℝ] ℝ` on a connected manifold.
+  isomorphism $`H^n_c(M) \simeq_{\mathbb{R}} \mathbb{R}` on a connected manifold.
 * {forward}`TauCeti.finrank_compactlySupportedDeRhamCohomology_top`: $`H^n_c(M)` is one-dimensional
   on a connected manifold.
-* {forward}`TauCeti.finrank_deRhamCohomology_top`: the top de Rham cohomology `H^n_dR(M)` is
+* {forward}`TauCeti.finrank_deRhamCohomology_top`: the top de Rham cohomology $`H^n_{dR}(M)` is
   one-dimensional on a compact connected manifold.
-* {forward}`TauCeti.finiteDimensional_deRhamCohomology_top`: the top de Rham cohomology `H^n_dR(M)`
-  is finite-dimensional on a compact connected manifold.
+* {forward}`TauCeti.finiteDimensional_deRhamCohomology_top`: the top de Rham cohomology
+  $`H^n_{dR}(M)` is finite-dimensional on a compact connected manifold.
 * {forward}`TauCeti.mem_exactCompactlySupportedForms_iff_integralTopForm_eq_zero`: on a preconnected
   manifold, including the empty manifold, a compactly supported top form has a compactly
   supported primitive exactly when its integral vanishes.
@@ -116,14 +116,14 @@ theorem bijective_integral [ConnectedSpace M] (o : Manifold.Orientation I M (Fin
 end compactlySupportedDeRhamCohomology
 
 /-- *The top compactly supported cohomology of a connected manifold*: integration as a linear
-isomorphism `H^n_c(M) ≃ₗ[ℝ] ℝ`, for a connected, oriented, boundaryless, Hausdorff, σ-compact
-finite-dimensional smooth manifold. -/
+isomorphism $`H^n_c(M) \simeq_{\mathbb{R}} \mathbb{R}`, for a connected, oriented, boundaryless,
+Hausdorff, σ-compact finite-dimensional smooth manifold. -/
 def compactlySupportedDeRhamCohomologyIntegralEquiv [ConnectedSpace M]
     (o : Manifold.Orientation I M (Fin n)) :
     compactlySupportedDeRhamCohomology I M n ≃ₗ[ℝ] ℝ :=
   LinearEquiv.ofBijective _ (compactlySupportedDeRhamCohomology.bijective_integral o)
 
-/-- The isomorphism `H^n_c(M) ≃ₗ[ℝ] ℝ` is integration. -/
+/-- The isomorphism $`H^n_c(M) \simeq_{\mathbb{R}} \mathbb{R}` is integration. -/
 @[simp]
 theorem compactlySupportedDeRhamCohomologyIntegralEquiv_apply [ConnectedSpace M]
     (o : Manifold.Orientation I M (Fin n)) (x : compactlySupportedDeRhamCohomology I M n) :
@@ -155,7 +155,7 @@ theorem finrank_compactlySupportedDeRhamCohomology_top [ConnectedSpace M]
   (compactlySupportedDeRhamCohomologyIntegralEquiv o).finrank_eq.trans (finrank_self ℝ)
 
 /-- On a compact connected oriented boundaryless Hausdorff finite-dimensional smooth manifold of
-dimension {lean}`n`, the top de Rham cohomology `H^n_dR(M)` is one-dimensional: on a compact
+dimension {lean}`n`, the top de Rham cohomology $`H^n_{dR}(M)` is one-dimensional: on a compact
 manifold it is the top compactly supported cohomology. -/
 theorem finrank_deRhamCohomology_top [CompactSpace M] [ConnectedSpace M]
     (o : Manifold.Orientation I M (Fin n)) :
@@ -165,7 +165,7 @@ theorem finrank_deRhamCohomology_top [CompactSpace M] [ConnectedSpace M]
     ).finrank_eq.symm.trans (finrank_compactlySupportedDeRhamCohomology_top o)
 
 /-- On a compact connected oriented boundaryless Hausdorff finite-dimensional smooth manifold of
-dimension {lean}`n`, the top de Rham cohomology `H^n_dR(M)` is finite-dimensional, being a line
+dimension {lean}`n`, the top de Rham cohomology $`H^n_{dR}(M)` is finite-dimensional, being a line
 ({name}`TauCeti.finrank_deRhamCohomology_top`). -/
 theorem finiteDimensional_deRhamCohomology_top [CompactSpace M] [ConnectedSpace M]
     (o : Manifold.Orientation I M (Fin n)) :
@@ -195,7 +195,7 @@ omit [SigmaCompactSpace M] in
 /-- *A top form on a closed preconnected manifold is exact exactly when its integral vanishes.* On a
 compact, preconnected, oriented, boundaryless, Hausdorff finite-dimensional smooth manifold of
 dimension {lean}`n`, a smooth {lean}`n`-form is exact if and only if its integral vanishes:
-integration `H^n_dR(M) → ℝ` is injective. The empty manifold is included. -/
+integration $`H^n_{dR}(M) \to \mathbb{R}` is injective. The empty manifold is included. -/
 theorem mem_exactForms_iff_integralTopForm_eq_zero [CompactSpace M] [PreconnectedSpace M]
     (o : Manifold.Orientation I M (Fin n)) {φ : SmoothForm I M ℝ n} :
     φ ∈ exactForms I M n ↔ integralTopForm o φ.val = 0 := by

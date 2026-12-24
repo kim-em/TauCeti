@@ -9,6 +9,8 @@ public import TauCeti.Geometry.Manifold.DifferentialForm.Integration.Orientation
 public import TauCeti.Analysis.Convex.Measure
 import TauCeti.Geometry.Manifold.DifferentialForm.Pullback.Chart
 
+set_option doc.verso true
+
 /-!
 # Chart integral comparison with ordinary manifold pullback
 

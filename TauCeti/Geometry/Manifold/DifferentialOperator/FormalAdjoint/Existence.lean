@@ -11,60 +11,69 @@ public import TauCeti.Geometry.Manifold.DifferentialOperator.Transpose.Riemannia
 import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Support
 import TauCeti.Geometry.Manifold.VectorBundle.GramSchmidt
 import TauCeti.Geometry.Manifold.VectorBundle.Section.LocallyFiniteSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Existence of formal adjoints
 
-Let `V` and `W` be smooth real vector bundles of finite rank with smooth fibre metrics over a
-boundaryless manifold `M`, and let `μ` be a measure on `M`. A formal adjoint of a linear operator
-`P : Γ(V) → Γ(W)` is an operator `Q : Γ(W) → Γ(V)` with `∫ ⟪P s, t⟫ dμ = ∫ ⟪s, Q t⟫ dμ` whenever `s`
-or `t` has compact support (`LinearMap.IsFormalAdjoint`). This file proves that every differential
-operator of order at most `m`, in Grothendieck's sense (`TauCeti.differentialOperators`), has a
-formal adjoint of order at most `m`, as soon as differentiation along smooth vector fields has
-formal transposes of order at most one with respect to `μ`
-(`LinearMap.exists_isFormalAdjoint_of_forall_vectorFieldDerivation`). The divergence theorem
-supplies these transposes for the Riemannian volume, so with respect to it every differential
-operator between such bundles has a formal adjoint, again a differential operator of the same order
-(`LinearMap.isFormalAdjoint_formalAdjoint_riemannianVolume_of_mem_differentialOperators`,
-`LinearMap.formalAdjoint_riemannianVolume_mem_differentialOperators`). The hypothesis on `μ` also
-holds for weighted densities `e^φ dV`
-(`LinearMap.isFormalTranspose_vectorFieldDerivation_withDensity_exp`).
+Let $`V` and $`W` be smooth real vector bundles of finite rank with smooth fibre metrics over a
+boundaryless manifold $`M`, and let $`\mu` be a measure on $`M`. A formal adjoint of a linear
+operator $`P : \Gamma(V) \to \Gamma(W)` is an operator $`Q : \Gamma(W) \to \Gamma(V)` with
+$`\int \langle P(s), t\rangle \, d\mu = \int \langle s, Q(t)\rangle \, d\mu` whenever $`s` or $`t`
+has compact support ({name}`LinearMap.IsFormalAdjoint`). This file proves that every differential
+operator of order at most $`m`, in Grothendieck's sense ({name}`TauCeti.differentialOperators`), has
+a formal adjoint of order at most $`m`, as soon as differentiation along smooth vector fields has
+formal transposes of order at most one with respect to $`\mu`
+({forward}`LinearMap.exists_isFormalAdjoint_of_forall_vectorFieldDerivation`). The divergence
+theorem supplies these transposes for the Riemannian volume, so with respect to it every
+differential operator between such bundles has a formal adjoint, again a differential operator of
+the same order
+({forward}`LinearMap.isFormalAdjoint_formalAdjoint_riemannianVolume_of_mem_differentialOperators`,
+{forward}`LinearMap.formalAdjoint_riemannianVolume_mem_differentialOperators`). The hypothesis on
+$`\mu` also holds for weighted densities $`e^{\varphi} \, dV`
+({name}`LinearMap.isFormalTranspose_vectorFieldDerivation_withDensity_exp`).
 
-Since these formal adjoints exist and are unique, for every such `μ` the formal adjoint `P ↦ P*` is
-an additive involution on differential operators that reverses composition
-(`LinearMap.formalAdjoint_formalAdjoint_of_forall_vectorFieldDerivation`,
-`LinearMap.formalAdjoint_add_of_forall_vectorFieldDerivation`,
-`LinearMap.formalAdjoint_comp_of_forall_vectorFieldDerivation`). For `dV` this is
-`LinearMap.formalAdjoint_formalAdjoint_riemannianVolume`,
-`LinearMap.formalAdjoint_riemannianVolume_add`, `LinearMap.formalAdjoint_riemannianVolume_sub` and
-`(R ∘ P)* = P* ∘ R*` (`LinearMap.formalAdjoint_riemannianVolume_comp`).
+Since these formal adjoints exist and are unique, for every such $`\mu` the formal adjoint
+$`P \mapsto P^*` is an additive involution on differential operators that reverses composition
+({forward}`LinearMap.formalAdjoint_formalAdjoint_of_forall_vectorFieldDerivation`,
+{forward}`LinearMap.formalAdjoint_add_of_forall_vectorFieldDerivation`,
+{forward}`LinearMap.formalAdjoint_comp_of_forall_vectorFieldDerivation`). For $`dV` this is
+{forward}`LinearMap.formalAdjoint_formalAdjoint_riemannianVolume`,
+{forward}`LinearMap.formalAdjoint_riemannianVolume_add`,
+{forward}`LinearMap.formalAdjoint_riemannianVolume_sub` and $`(R \circ P)^* = P^* \circ R^*`
+({forward}`LinearMap.formalAdjoint_riemannianVolume_comp`).
 
 ## The argument
 
-Formal adjoints glue (`LinearMap.exists_isFormalAdjoint_of_forall_exists_nhds`), exactly as formal
-transposes of operators on functions do (`LinearMap.exists_isFormalTranspose_of_forall_exists_nhds`,
-whose proof the gluing step follows): if near every point `x` an operator `Q_x` of order at most `m`
-is a formal adjoint of `P` for test sections supported near `x`, then for a smooth partition of
-unity `ρ_i` subordinate to these neighbourhoods, with compact supports, `t ↦ ∑ᶠ i, Q_i (ρ_i t)` is a
-formal adjoint of `P` of order at most `m`.
+Formal adjoints glue ({forward}`LinearMap.exists_isFormalAdjoint_of_forall_exists_nhds`), exactly as
+formal transposes of operators on functions do
+({name}`LinearMap.exists_isFormalTranspose_of_forall_exists_nhds`, whose proof the gluing step
+follows): if near every point $`x` an operator $`Q_x` of order at most $`m` is a formal adjoint of
+$`P` for test sections supported near $`x`, then for a smooth partition of unity $`\rho_i`
+subordinate to these neighbourhoods, with compact supports, $`t \mapsto \sum_i Q_i(\rho_i t)` (a
+locally finite sum) is a formal adjoint of $`P` of order at most $`m`.
 
-The local adjoints reduce to operators on functions. Near `x`, orthonormal local frames of `V` and
-`W`, cut off by a bump function, give global smooth sections `e a` of `V` and `f b` of `W` which
-form orthonormal bases of the fibres over a neighbourhood `N` of `x`
-(`TauCeti.exists_nhds_orthonormal_sections`). For `t` supported in `N`, since `P` is local,
+The local adjoints reduce to operators on functions. Near $`x`, orthonormal local frames of $`V` and
+$`W`, cut off by a bump function, give global smooth sections $`e_a` of $`V` and $`f_b` of $`W`
+which form orthonormal bases of the fibres over a neighbourhood $`N` of $`x`
+({name}`TauCeti.exists_nhds_orthonormal_sections`). For $`t` supported in $`N`, since $`P` is local,
 
-`⟪P s, t⟫ = ∑ a b, D a b ⟪s, e a⟫ * ⟪t, f b⟫`,   `D a b g = ⟪P (g • e a), f b⟫`,
+$`\langle P(s), t\rangle = \sum_{a, b} D_{a b}(\langle s, e_a\rangle) \cdot \langle t, f_b\rangle`,
+$`D_{a b}(g) = \langle P(g \cdot e_a), f_b\rangle`,
 
-and each `D a b`, built from the pairing `ContMDiffSection.innerSection`, is a differential operator
-of order at most `m` on `C^∞(M)`. It has a formal transpose `D' a b`
-(`LinearMap.exists_isFormalTranspose_of_forall_vectorFieldDerivation`), and
-`t ↦ ∑ a b, D' a b ⟪t, f b⟫ • e a` is a formal adjoint of `P` for test sections supported in `N`.
+and each $`D_{a b}`, built from the pairing {name}`ContMDiffSection.innerSection`, is a differential
+operator of order at most $`m` on $`C^{\infty}(M)`. It has a formal transpose $`D'_{a b}`
+({name}`LinearMap.exists_isFormalTranspose_of_forall_vectorFieldDerivation`), and
+$`t \mapsto \sum_{a, b} D'_{a b}(\langle t, f_b\rangle) \cdot e_a` is a formal adjoint of $`P` for
+test sections supported in $`N`.
 
 ## References
 
-* R. O. Wells, *Differential Analysis on Complex Manifolds*, 3rd ed., Springer GTM 65 (2008),
+* R. O. Wells, _Differential Analysis on Complex Manifolds_, 3rd ed., Springer GTM 65 (2008),
   Chapter IV, §2 (the adjoint of a differential operator between vector bundles).
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, second edition,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, second edition,
   Springer, 1990, §6.3 (distributions and differential operators on manifolds).
 -/
 
@@ -99,16 +108,16 @@ variable {ι : Type*} (ρ : SmoothPartitionOfUnity ι I M univ)
   (Q : ι → Cₛ^∞⟮I; F', W⟯ →ₗ[ℝ] Cₛ^∞⟮I; F, V⟯) (hQ : ∀ i t, (Q i t).tsupport ⊆ t.tsupport)
 
 include hQ in
-/-- The pieces `Q i (ρ i • t)` of a glued operator are supported in the supports of the functions
-of the partition of unity, so they form a locally finite family. -/
+/-- The pieces $`Q_i(\rho_i \cdot t)` of a glued operator are supported in the supports of the
+functions of the partition of unity, so they form a locally finite family. -/
 private theorem locallyFinite_glue (t : Cₛ^∞⟮I; F', W⟯) :
     LocallyFinite fun i ↦ {y : M | Q i (ρ i • t) y ≠ 0} :=
   ρ.locallyFinite.closure.subset fun i _ hy ↦
     ((hQ i _).trans ((ContMDiffSection.tsupport_smul_function_subset _ t).trans
       inter_subset_left)) (ContMDiffSection.mem_tsupport_of_ne_zero _ hy)
 
-/-- The operator `t ↦ ∑ᶠ i, Q i (ρ i • t)` glued from the operators `Q i` along a smooth
-partition of unity `ρ`. -/
+/-- The operator $`t \mapsto \sum_i Q_i(\rho_i \cdot t)` (a locally finite sum) glued from the
+operators $`Q_i` along a smooth partition of unity {lean}`ρ`. -/
 private def glue : Cₛ^∞⟮I; F', W⟯ →ₗ[ℝ] Cₛ^∞⟮I; F, V⟯ :=
   ContMDiffSection.locallyFiniteSum (fun i ↦ Q i ∘ₗ ContMDiffSection.smulLinearMap (ρ i))
     (locallyFinite_glue ρ Q hQ)
@@ -117,8 +126,9 @@ private theorem glue_apply (t : Cₛ^∞⟮I; F', W⟯) (y : M) :
     glue ρ Q hQ t y = ∑ᶠ i, Q i (ρ i • t) y :=
   ContMDiffSection.locallyFiniteSum_apply _ _
 
-/-- Gluing operators of order at most `m` gives an operator of order at most `m`: if `t` lies in
-`I_x ^ (m + 1) Γ(W)`, so does each `ρ i • t`, and every piece vanishes at `x`. -/
+/-- Gluing operators of order at most {lean}`m` gives an operator of order at most {lean}`m`: if
+$`t` lies in $`I_x^{m + 1} \Gamma(W)`, so does each $`\rho i \cdot t`, and every piece vanishes at
+$`x`. -/
 private theorem glue_mem_differentialOperators [FiniteDimensional ℝ E] [IsManifold I ∞ M]
     [T2Space M] [FiniteDimensional ℝ F]
     [ContMDiffVectorBundle ∞ F V I] {m : ℕ}
@@ -132,8 +142,8 @@ private theorem glue_mem_differentialOperators [FiniteDimensional ℝ E] [IsMani
 
 variable [MeasurableSpace M] {μ : Measure M}
 
-/-- The glued operator is a formal adjoint of `P` as soon as each `Q i` is one for test sections
-supported in the compact support of `ρ i`. -/
+/-- The glued operator is a formal adjoint of {lean}`P` as soon as each $`Q_i` is one for test
+sections supported in the compact support of $`\rho i`. -/
 private theorem isFormalAdjoint_glue [OpensMeasurableSpace M] [IsFiniteMeasureOnCompacts μ]
     [IsContinuousRiemannianBundle F V] [IsContinuousRiemannianBundle F' W]
     {P : Cₛ^∞⟮I; F, V⟯ →ₗ[ℝ] Cₛ^∞⟮I; F', W⟯} (hP : ∀ s, (P s).tsupport ⊆ s.tsupport)
@@ -186,11 +196,12 @@ end Partition
 variable [FiniteDimensional ℝ E] [IsManifold I ∞ M] [T2Space M] [MeasurableSpace M]
   {μ : Measure M}
 
-/-- **Formal adjoints glue.** Let `P : Γ(V) → Γ(W)` be an operator between smooth sections of
-bundles with continuous fibre metrics which does not enlarge supports, with `V` of finite rank. If
-near every point `P` has a formal adjoint of order at most `m` for compactly supported test
-sections supported in a neighbourhood of that point, then `P` has a formal adjoint of order at most
-`m` on all of `M`. It is glued from the local adjoints along a smooth partition of unity. -/
+/-- *Formal adjoints glue.* Let $`P : \Gamma(V) \to \Gamma(W)` be an operator between smooth
+sections of bundles with continuous fibre metrics which does not enlarge supports, with {lean}`V` of
+finite rank. If near every point {lean}`P` has a formal adjoint of order at most {lean}`m` for
+compactly supported test sections supported in a neighbourhood of that point, then {lean}`P` has a
+formal adjoint of order at most {lean}`m` on all of {lean}`M`. It is glued from the local adjoints
+along a smooth partition of unity. -/
 theorem exists_isFormalAdjoint_of_forall_exists_nhds [SigmaCompactSpace M]
     [OpensMeasurableSpace M] [IsFiniteMeasureOnCompacts μ] [FiniteDimensional ℝ F]
     [ContMDiffVectorBundle ∞ F V I] [IsContinuousRiemannianBundle F V]
@@ -225,8 +236,8 @@ end Glue
 
 section Frame
 
-/-- Multiplication of smooth functions by a fixed section, `g ↦ g • σ`, an operator of order zero
-from functions to sections. -/
+/-- Multiplication of smooth functions by a fixed section, $`g \mapsto g \cdot \sigma`, an operator
+of order zero from functions to sections. -/
 private def smulSection (σ : Cₛ^∞⟮I; F, V⟯) : C^∞⟮I, M; ℝ⟯ →ₗ[ℝ] Cₛ^∞⟮I; F, V⟯ :=
   (LinearMap.toSpanSingleton C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ σ).restrictScalars ℝ
 
@@ -238,8 +249,8 @@ private theorem smulSection_mem_differentialOperators_zero (σ : Cₛ^∞⟮I; F
     smulSection σ ∈ differentialOperators ℝ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ 0 :=
   LinearMap.restrictScalars_mem_differentialOperators_zero _
 
-/-- The scalar coefficient operators `g ↦ ⟪P (g • σ), τ⟫` of an operator `P` of order at most `m`
-have order at most `m`. -/
+/-- The scalar coefficient operators $`g \mapsto \langle P(g \cdot \sigma), \tau\rangle` of an
+operator {lean}`P` of order at most {lean}`m` have order at most {lean}`m`. -/
 private theorem innerSection_comp_comp_smulSection_mem [IsContMDiffRiemannianBundle I ∞ F' W]
     {P : Cₛ^∞⟮I; F, V⟯ →ₗ[ℝ] Cₛ^∞⟮I; F', W⟯} {m : ℕ}
     (hP : P ∈ differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F', W⟯ m)
@@ -256,10 +267,12 @@ variable [IsContMDiffRiemannianBundle I ∞ F V] [IsContMDiffRiemannianBundle I 
   {P : Cₛ^∞⟮I; F, V⟯ →ₗ[ℝ] Cₛ^∞⟮I; F', W⟯} {m : ℕ} {N : Set M}
   {e : Fin (Module.finrank ℝ F) → Cₛ^∞⟮I; F, V⟯} {f : Fin (Module.finrank ℝ F') → Cₛ^∞⟮I; F', W⟯}
 
-/-- Let the sections `e a` of `V` and `f b` of `W` form orthonormal bases of the fibres over an
-open set `N`. For a section `t` supported in `N`, the pointwise pairing `⟪P s, t⟫` is
-`∑ a b, D a b ⟪s, e a⟫ * ⟪t, f b⟫` for the scalar operators `D a b g = ⟪P (g • e a), f b⟫`: near a
-point of `N`, `s = ∑ a, ⟪s, e a⟫ • e a`, and `P` is local. -/
+/-- Let the sections $`e_a` of {lean}`V` and $`f_b` of {lean}`W` form orthonormal bases of the
+fibres over an open set {lean}`N`. For a section {lean}`t` supported in {lean}`N`, the pointwise
+pairing $`\langle P(s), t\rangle` is
+$`\sum_{a, b} D_{a b}(\langle s, e_a\rangle) \cdot \langle t, f_b\rangle` for the scalar operators
+$`D_{a b}(g) = \langle P(g \cdot e_a), f_b\rangle`: near a point of {lean}`N`,
+$`s = \sum_a \langle s, e_a\rangle \cdot e_a`, and {lean}`P` is local. -/
 private theorem inner_apply_eq_sum
     (hP : P ∈ differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F', W⟯ m)
     (hN : IsOpen N) (he : ∀ y ∈ N, Orthonormal ℝ (e · y) ∧ ⊤ ≤ Submodule.span ℝ (Set.range (e · y)))
@@ -289,10 +302,11 @@ private theorem inner_apply_eq_sum
 
 variable [MeasurableSpace M] {μ : Measure M}
 
-/-- **The local formal adjoint.** Let the sections `e a` of `V` and `f b` of `W` form orthonormal
-bases of the fibres over an open set `N`, and let `D' a b` be formal transposes of the scalar
-operators `D a b g = ⟪P (g • e a), f b⟫`. Then `t ↦ ∑ a b, D' a b ⟪t, f b⟫ • e a` is a formal
-adjoint of `P` for compactly supported test sections supported in `N`. -/
+/-- *The local formal adjoint.* Let the sections $`e_a` of {lean}`V` and $`f_b` of {lean}`W` form
+orthonormal bases of the fibres over an open set {lean}`N`, and let $`D'_{a b}` be formal transposes
+of the scalar operators $`D_{a b}(g) = \langle P(g \cdot e_a), f_b\rangle`. Then
+$`t \mapsto \sum_{a, b} D'_{a b}(\langle t, f_b\rangle) \cdot e_a` is a formal adjoint of {lean}`P`
+for compactly supported test sections supported in {lean}`N`. -/
 private theorem integral_inner_eq_sum [OpensMeasurableSpace M] [IsFiniteMeasureOnCompacts μ]
     (hP : P ∈ differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F', W⟯ m)
     (hN : IsOpen N) (he : ∀ y ∈ N, Orthonormal ℝ (e · y) ∧ ⊤ ≤ Submodule.span ℝ (Set.range (e · y)))
@@ -337,10 +351,10 @@ private theorem integral_inner_eq_sum [OpensMeasurableSpace M] [IsFiniteMeasureO
   rw [integral_finsetSum _ fun b _ ↦ hint₁ a b, integral_finsetSum _ fun b _ ↦ hint₂ a b]
   exact Finset.sum_congr rfl fun b _ ↦ (hD'T a b).integral_mul_eq (.inr (hh b))
 
-/-- **The local step.** If every differential operator of order at most `m` on `C^∞(M)` has a
-formal transpose of order at most `m`, then every differential operator `P : Γ(V) → Γ(W)` of order
-at most `m` between bundles of finite rank has a formal adjoint of order at most `m` for test
-sections supported near any given point. -/
+/-- *The local step.* If every differential operator of order at most {lean}`m` on $`C^{\infty}(M)`
+has a formal transpose of order at most {lean}`m`, then every differential operator
+$`P : \Gamma(V) \to \Gamma(W)` of order at most {lean}`m` between bundles of finite rank has a
+formal adjoint of order at most {lean}`m` for test sections supported near any given point. -/
 private theorem exists_nhds_integral_inner_eq [OpensMeasurableSpace M]
     [IsFiniteMeasureOnCompacts μ] [FiniteDimensional ℝ F] [ContMDiffVectorBundle ∞ F V I]
     [FiniteDimensional ℝ F'] [ContMDiffVectorBundle ∞ F' W I]
@@ -376,11 +390,11 @@ variable [FiniteDimensional ℝ E] [IsManifold I ∞ M] [T2Space M] [FiniteDimen
   [ContMDiffVectorBundle ∞ F' W I] [IsContMDiffRiemannianBundle I ∞ F' W]
   {P : Cₛ^∞⟮I; F, V⟯ →ₗ[ℝ] Cₛ^∞⟮I; F', W⟯} {m : ℕ}
 
-/-- **Existence of formal adjoints.** Let `V` and `W` be smooth vector bundles of finite rank with
-smooth fibre metrics over a boundaryless manifold, and let `μ` be a measure for which
-differentiation along every smooth vector field has a formal transpose of order at most one. Then
-every differential operator `P : Γ(V) → Γ(W)` of order at most `m` has a formal adjoint of order at
-most `m` with respect to `μ`. -/
+/-- *Existence of formal adjoints.* Let {lean}`V` and {lean}`W` be smooth vector bundles of finite
+rank with smooth fibre metrics over a boundaryless manifold, and let {lean}`μ` be a measure for
+which differentiation along every smooth vector field has a formal transpose of order at most one.
+Then every differential operator $`P : \Gamma(V) \to \Gamma(W)` of order at most {lean}`m` has a
+formal adjoint of order at most {lean}`m` with respect to {lean}`μ`. -/
 theorem exists_isFormalAdjoint_of_forall_vectorFieldDerivation [BoundarylessManifold I M]
     [SigmaCompactSpace M] [MeasurableSpace M] [OpensMeasurableSpace M] {μ : Measure M}
     [IsFiniteMeasureOnCompacts μ]
@@ -413,8 +427,9 @@ include hX
 
 omit [IsLocallyFiniteMeasure μ] [μ.IsOpenPosMeasure] in
 /-- If differentiation along every smooth vector field has a formal transpose of order at most one
-with respect to `μ`, then `LinearMap.formalAdjoint P μ` is a formal adjoint of every differential
-operator `P` between smooth vector bundles of finite rank with smooth fibre metrics. -/
+with respect to {lean}`μ`, then {lean}`LinearMap.formalAdjoint P μ` is a formal adjoint of every
+differential operator {lean}`P` between smooth vector bundles of finite rank with smooth fibre
+metrics. -/
 theorem isFormalAdjoint_formalAdjoint_of_forall_vectorFieldDerivation
     (hP : P ∈ differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F', W⟯ m) :
     P.IsFormalAdjoint (P.formalAdjoint μ) μ :=
@@ -422,8 +437,9 @@ theorem isFormalAdjoint_formalAdjoint_of_forall_vectorFieldDerivation
   h.isFormalAdjoint_formalAdjoint
 
 /-- If differentiation along every smooth vector field has a formal transpose of order at most one
-with respect to `μ`, then the formal adjoint of a differential operator of order at most `m`
-between smooth vector bundles of finite rank with smooth fibre metrics has order at most `m`. -/
+with respect to {lean}`μ`, then the formal adjoint of a differential operator of order at most
+{lean}`m` between smooth vector bundles of finite rank with smooth fibre metrics has order at most
+{lean}`m`. -/
 theorem formalAdjoint_mem_differentialOperators_of_forall_vectorFieldDerivation
     (hP : P ∈ differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F', W⟯ m) :
     P.formalAdjoint μ ∈ differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F', W⟯ Cₛ^∞⟮I; F, V⟯ m := by
@@ -433,7 +449,7 @@ theorem formalAdjoint_mem_differentialOperators_of_forall_vectorFieldDerivation
   rwa [h.formalAdjoint_eq]
 
 /-- If differentiation along every smooth vector field has a formal transpose of order at most one
-with respect to `μ`, then taking the formal adjoint of a differential operator twice gives it
+with respect to {lean}`μ`, then taking the formal adjoint of a differential operator twice gives it
 back. -/
 theorem formalAdjoint_formalAdjoint_of_forall_vectorFieldDerivation
     (hP : P ∈ differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F', W⟯ m) :
@@ -446,8 +462,8 @@ theorem formalAdjoint_formalAdjoint_of_forall_vectorFieldDerivation
     hP).formalAdjoint_formalAdjoint
 
 /-- If differentiation along every smooth vector field has a formal transpose of order at most one
-with respect to `μ`, then the formal adjoint of a sum of differential operators is the sum of their
-formal adjoints. -/
+with respect to {lean}`μ`, then the formal adjoint of a sum of differential operators is the sum of
+their formal adjoints. -/
 theorem formalAdjoint_add_of_forall_vectorFieldDerivation
     (hP₁ : P₁ ∈ differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F', W⟯ m)
     (hP₂ : P₂ ∈ differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F', W⟯ k) :
@@ -467,7 +483,7 @@ theorem formalAdjoint_add_of_forall_vectorFieldDerivation
         hP₂))).formalAdjoint_eq
 
 /-- If differentiation along every smooth vector field has a formal transpose of order at most one
-with respect to `μ`, then the formal adjoint of a difference of differential operators is the
+with respect to {lean}`μ`, then the formal adjoint of a difference of differential operators is the
 difference of their formal adjoints. -/
 theorem formalAdjoint_sub_of_forall_vectorFieldDerivation
     (hP₁ : P₁ ∈ differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F', W⟯ m)
@@ -487,8 +503,8 @@ theorem formalAdjoint_sub_of_forall_vectorFieldDerivation
       (formalAdjoint_mem_differentialOperators_of_forall_vectorFieldDerivation hX
         hP₂))).formalAdjoint_eq
 
-/-- **Formal adjunction reverses composition.** If differentiation along every smooth vector field
-has a formal transpose of order at most one with respect to `μ`, then the formal adjoint of a
+/-- *Formal adjunction reverses composition.* If differentiation along every smooth vector field
+has a formal transpose of order at most one with respect to {lean}`μ`, then the formal adjoint of a
 composition of differential operators between smooth vector bundles of finite rank with smooth
 fibre metrics is the composition of their formal adjoints in the reverse order. -/
 theorem formalAdjoint_comp_of_forall_vectorFieldDerivation {F'' : Type*}
@@ -523,7 +539,7 @@ local instance : IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)
   IsContMDiffRiemannianBundle.toIsContinuousRiemannianBundle
     (IB := I) (n := ∞) (F := E) (V := fun x : M ↦ TangentSpace I x)
 
-/-- **Formal adjoints of differential operators.** With respect to the Riemannian volume, every
+/-- *Formal adjoints of differential operators.* With respect to the Riemannian volume, every
 differential operator between smooth Riemannian vector bundles of finite rank has a formal
 adjoint. -/
 theorem isFormalAdjoint_formalAdjoint_riemannianVolume_of_mem_differentialOperators
@@ -532,8 +548,9 @@ theorem isFormalAdjoint_formalAdjoint_riemannianVolume_of_mem_differentialOperat
   isFormalAdjoint_formalAdjoint_of_forall_vectorFieldDerivation
     exists_isFormalTranspose_vectorFieldDerivation_riemannianVolume hP
 
-/-- With respect to the Riemannian volume, the formal adjoint of a differential operator of order
-at most `m` between smooth Riemannian vector bundles of finite rank has order at most `m`. -/
+/-- With respect to the Riemannian volume, the formal adjoint of a differential operator of order at
+most {lean}`m` between smooth Riemannian vector bundles of finite rank has order at most {lean}`m`.
+-/
 theorem formalAdjoint_riemannianVolume_mem_differentialOperators
     (hP : P ∈ differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F', W⟯ m) :
     P.formalAdjoint (riemannianVolume I M) ∈
@@ -573,7 +590,7 @@ theorem formalAdjoint_riemannianVolume_sub
   formalAdjoint_sub_of_forall_vectorFieldDerivation
     exists_isFormalTranspose_vectorFieldDerivation_riemannianVolume hP₁ hP₂
 
-/-- **Formal adjunction reverses composition.** With respect to the Riemannian volume, the formal
+/-- *Formal adjunction reverses composition.* With respect to the Riemannian volume, the formal
 adjoint of a composition of differential operators between smooth Riemannian vector bundles of
 finite rank is the composition of their formal adjoints in the reverse order. -/
 theorem formalAdjoint_riemannianVolume_comp {F'' : Type*} [NormedAddCommGroup F'']

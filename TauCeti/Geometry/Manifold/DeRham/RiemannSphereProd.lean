@@ -11,60 +11,68 @@ public import TauCeti.Geometry.Manifold.DifferentialForm.Integration.RiemannSphe
 import TauCeti.AlgebraicTopology.Cohomology.Sphere.SelfProduct
 import TauCeti.Geometry.Manifold.SmoothSingular.DeRham.Equiv
 import TauCeti.Topology.Compactification.OnePoint.Sphere
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The second de Rham cohomology of `S² × S²` and its ruling periods
+# The second de Rham cohomology of $`S^2 \times S^2` and its ruling periods
 
-Let `S² = OnePoint ℂ` be the Riemann sphere, with the canonical orientation of its complex
-structure, and consider the product `S² × S²` as a real manifold. Through a point `p = (z₀, w₀)`
-pass the two **ruling spheres**: the horizontal sphere `z ↦ (z, w₀)`, of class `A = [S² × pt]`,
-and the vertical sphere `w ↦ (z₀, w)`, of class `B = [pt × S²]`. The **ruling periods** of a de
-Rham class `c ∈ H²_dR(S² × S²)` are its integrals over these two spheres
-(`TauCeti.deRhamCohomology.rulingPeriods`).
+Let $`S^2 = \operatorname{OnePoint}(\mathbb{C})` be the Riemann sphere, with the canonical
+orientation of its complex structure, and consider the product $`S^2 \times S^2` as a real manifold.
+Through a point $`p = (z_0, w_0)` pass the two *ruling spheres*: the horizontal sphere
+$`z \mapsto (z, w_0)`, of class $`A = [S^2 \times pt]`, and the vertical sphere
+$`w \mapsto (z_0, w)`, of class $`B = [pt \times S^2]`. The *ruling periods* of a de Rham class
+$`c \in H^2_{dR}(S^2 \times S^2)` are its integrals over these two spheres
+({forward}`TauCeti.deRhamCohomology.rulingPeriods`).
 
 This file proves that the ruling periods determine the class: they form a linear isomorphism
-`H²_dR(S² × S²) ≃ ℝ × ℝ` (`TauCeti.deRhamCohomology.rulingPeriodsEquiv`). So two closed two-forms
-on `S² × S²` differ by an exact form exactly when they have the same integrals over the two
-ruling spheres through `p`
-(`TauCeti.sub_mem_exactForms_iff_integralTopForm_mpullback_eq`).
+$`H^2_{dR}(S^2 \times S^2) \simeq_{\mathbb{R}} \mathbb{R} \times \mathbb{R}`
+({forward}`TauCeti.deRhamCohomology.rulingPeriodsEquiv`). So two closed two-forms on
+$`S^2 \times S^2` differ by an exact form exactly when they have the same integrals over the two
+ruling spheres through $`p`
+({forward}`TauCeti.sub_mem_exactForms_iff_integralTopForm_mpullback_eq`).
 
-**Dimension.** The de Rham isomorphism (`TauCeti.deRhamEquiv`) identifies `H²_dR(S² × S²)` with
-the real singular cohomology `H²(S² × S²; ℝ)`. Through the stereographic homeomorphism of `S²`
-with the unit sphere of `ℝ³`, this is the middle cohomology of the product of two standard
-`2`-spheres, which has the basis of the two factor classes
-(`TauCeti.singularCohomologySphereSelfProdBasis`). So `H²_dR(S² × S²)` is two-dimensional
-(`TauCeti.finrank_deRhamCohomology_two_onePoint_prod`).
+*Dimension.* The de Rham isomorphism ({name}`TauCeti.deRhamEquiv`) identifies
+$`H^2_{dR}(S^2 \times S^2)` with the real singular cohomology $`H^2(S^2 \times S^2; \mathbb{R})`.
+Through the stereographic homeomorphism of $`S^2` with the unit sphere of $`\mathbb{R}^3`, this is
+the middle cohomology of the product of two standard $`2`-spheres, which has the basis of the two
+factor classes ({name}`TauCeti.singularCohomologySphereSelfProdBasis`). So
+$`H^2_{dR}(S^2 \times S^2)` is two-dimensional
+({forward}`TauCeti.finrank_deRhamCohomology_two_onePoint_prod`).
 
-**Surjectivity.** Pulling back along the projections, a class `c ∈ H²_dR(S²)` gives the classes
-`pr₁^* c` and `pr₂^* c`, whose ruling periods are `(∫ c, 0)` and `(0, ∫ c)`
-(`TauCeti.deRhamCohomology.rulingPeriods_map_fst`,
-`TauCeti.deRhamCohomology.rulingPeriods_map_snd`): the horizontal sphere followed by the first
-projection is the identity, and followed by the second projection it is constant, which pulls
+*Surjectivity.* Pulling back along the projections, a class $`c \in H^2_{dR}(S^2)` gives the classes
+$`\operatorname{pr}_1^* c` and $`\operatorname{pr}_2^* c`, whose ruling periods are $`(\int c, 0)`
+and $`(0, \int c)` ({forward}`TauCeti.deRhamCohomology.rulingPeriods_map_fst`,
+{forward}`TauCeti.deRhamCohomology.rulingPeriods_map_snd`): the horizontal sphere followed by the
+first projection is the identity, and followed by the second projection it is constant, which pulls
 back every two-form to zero. The Fubini–Study form has integral one
-(`OnePoint.integralTopForm_fubiniStudyForm`), so the ruling periods are onto `ℝ × ℝ`, hence
-bijective by the dimension count.
+({name}`OnePoint.integralTopForm_fubiniStudyForm`), so the ruling periods are onto
+$`\mathbb{R} \times \mathbb{R}`, hence bijective by the dimension count.
 
 The ruling periods are the coordinates of the de Rham class of a closed two-form in the basis of
-`H²` dual to the ruling classes `A` and `B`. This is how the class of the pullback of the split
+$`H^2` dual to the ruling classes $`A` and $`B`. This is how the class of the pullback of the split
 symplectic form along a diffeomorphism built from the two rulings is compared with the class of
-the split form itself, in Gromov's description of the symplectomorphisms of `S² × S²`.
+the split form itself, in Gromov's description of the symplectomorphisms of $`S^2 \times S^2`.
 
 ## Main results
 
-* `TauCeti.finrank_deRhamCohomology_two_onePoint_prod`: `H²_dR(S² × S²)` is two-dimensional.
-* `TauCeti.deRhamCohomology.rulingPeriods`: the integrals of a degree-two class over the
+* {forward}`TauCeti.finrank_deRhamCohomology_two_onePoint_prod`: $`H^2_{dR}(S^2 \times S^2)` is
+  two-dimensional.
+* {forward}`TauCeti.deRhamCohomology.rulingPeriods`: the integrals of a degree-two class over the
   horizontal and vertical spheres through a point.
-* `TauCeti.deRhamCohomology.rulingPeriods_bijective`, `TauCeti.deRhamCohomology.rulingPeriodsEquiv`:
-  the ruling periods identify `H²_dR(S² × S²)` with `ℝ × ℝ`.
-* `TauCeti.sub_mem_exactForms_iff_integralTopForm_mpullback_eq`: two closed two-forms on
-  `S² × S²` are cohomologous exactly when they have the same integrals over the two ruling
+* {forward}`TauCeti.deRhamCohomology.rulingPeriods_bijective`,
+  {forward}`TauCeti.deRhamCohomology.rulingPeriodsEquiv`: the ruling periods identify
+  $`H^2_{dR}(S^2 \times S^2)` with $`\mathbb{R} \times \mathbb{R}`.
+* {forward}`TauCeti.sub_mem_exactForms_iff_integralTopForm_mpullback_eq`: two closed two-forms on
+  $`S^2 \times S^2` are cohomologous exactly when they have the same integrals over the two ruling
   spheres through a point.
 
 ## References
 
-* R. Bott and L. W. Tu, *Differential Forms in Algebraic Topology*, Graduate Texts in Mathematics
+* R. Bott and L. W. Tu, _Differential Forms in Algebraic Topology_, Graduate Texts in Mathematics
   82, Springer, 1982, §5 (the Künneth formula) and §8 (de Rham's theorem).
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
   Colloquium Publications 52, 2012, proof of Theorem 9.4.7.
 -/
 
@@ -77,8 +85,8 @@ open scoped Manifold ContDiff TauCeti.ComplexManifold
 
 namespace TauCeti
 
-/-- **The second de Rham cohomology of `S² × S²` is two-dimensional.** The de Rham isomorphism
-identifies it with the real singular cohomology of the product of two standard `2`-spheres, which
+/-- *The second de Rham cohomology of $`S^2 \times S^2` is two-dimensional.* The de Rham isomorphism
+identifies it with the real singular cohomology of the product of two standard $`2`-spheres, which
 has the basis of the two factor classes. -/
 theorem finrank_deRhamCohomology_two_onePoint_prod :
     Module.finrank ℝ
@@ -95,10 +103,10 @@ theorem finrank_deRhamCohomology_two_onePoint_prod :
 
 namespace deRhamCohomology
 
-/-- The **ruling periods** of a degree-two de Rham class on `S² × S²`: its integrals over the
-horizontal sphere `z ↦ (z, w₀)` and the vertical sphere `w ↦ (z₀, w)` through `p = (z₀, w₀)`,
-each parametrized by the Riemann sphere with the canonical orientation of its complex
-structure. -/
+/-- The *ruling periods* of a degree-two de Rham class on $`S^2 \times S^2`: its integrals over the
+horizontal sphere $`z \mapsto (z, w_0)` and the vertical sphere $`w \mapsto (z_0, w)` through
+$`p = (z_0, w_0)`, each parametrized by the Riemann sphere with the canonical orientation of its
+complex structure. -/
 def rulingPeriods (p : OnePoint ℂ × OnePoint ℂ) :
     deRhamCohomology (𝓘(ℝ, ℂ).prod 𝓘(ℝ, ℂ)) (OnePoint ℂ × OnePoint ℂ) 2 →ₗ[ℝ] ℝ × ℝ :=
   (integral ((complexManifoldOrientation ℂ (OnePoint ℂ)).reindex
@@ -108,8 +116,8 @@ def rulingPeriods (p : OnePoint ℂ × OnePoint ℂ) :
       (finCongr ((finrank_real_of_complex ℂ).symm.trans Complex.finrank_real_complex))) ∘ₗ
     map (fun w : OnePoint ℂ ↦ (p.1, w)) (contMDiff_const.prodMk contMDiff_id) 2)
 
-/-- The ruling periods of a class `c` are the integrals of its pullbacks to the horizontal and
-vertical spheres through `p`. -/
+/-- The ruling periods of a class {lean}`c` are the integrals of its pullbacks to the horizontal and
+vertical spheres through {lean}`p`. -/
 theorem rulingPeriods_apply (p : OnePoint ℂ × OnePoint ℂ)
     (c : deRhamCohomology (𝓘(ℝ, ℂ).prod 𝓘(ℝ, ℂ)) (OnePoint ℂ × OnePoint ℂ) 2) :
     rulingPeriods p c =
@@ -122,7 +130,7 @@ theorem rulingPeriods_apply (p : OnePoint ℂ × OnePoint ℂ)
   (rfl)
 
 /-- The ruling periods of the class of a closed two-form are the integrals of its pullbacks to the
-horizontal and vertical spheres through `p`. -/
+horizontal and vertical spheres through {lean}`p`. -/
 @[simp]
 theorem rulingPeriods_mk (p : OnePoint ℂ × OnePoint ℂ)
     (φ : closedForms (𝓘(ℝ, ℂ).prod 𝓘(ℝ, ℂ)) (OnePoint ℂ × OnePoint ℂ) 2) :
@@ -139,9 +147,9 @@ theorem rulingPeriods_mk (p : OnePoint ℂ × OnePoint ℂ)
             φ.val).val) := by
   simp [rulingPeriods_apply, closedForms.coe_mpullback]
 
-/-- The ruling periods of the pullback `pr₁^* c` of a class `c` on `S²` are `(∫ c, 0)`: the
-horizontal sphere followed by the first projection is the identity, and the vertical sphere
-followed by it is constant. -/
+/-- The ruling periods of the pullback $`\operatorname{pr}_1^* c` of a class {lean}`c` on $`S^2` are
+$`(\int c, 0)`: the horizontal sphere followed by the first projection is the identity, and the
+vertical sphere followed by it is constant. -/
 theorem rulingPeriods_map_fst (p : OnePoint ℂ × OnePoint ℂ)
     (c : deRhamCohomology 𝓘(ℝ, ℂ) (OnePoint ℂ) 2) :
     rulingPeriods p (map Prod.fst contMDiff_fst 2 c) =
@@ -151,9 +159,9 @@ theorem rulingPeriods_map_fst (p : OnePoint ℂ × OnePoint ℂ)
   -- The horizontal sphere followed by `pr₁` is the identity, the vertical one is constant.
   simp [rulingPeriods_apply, Function.comp_def, ← Function.id_def, map_const_eq_zero]
 
-/-- The ruling periods of the pullback `pr₂^* c` of a class `c` on `S²` are `(0, ∫ c)`: the
-horizontal sphere followed by the second projection is constant, and the vertical sphere followed
-by it is the identity. -/
+/-- The ruling periods of the pullback $`\operatorname{pr}_2^* c` of a class {lean}`c` on $`S^2` are
+$`(0, \int c)`: the horizontal sphere followed by the second projection is constant, and the
+vertical sphere followed by it is the identity. -/
 theorem rulingPeriods_map_snd (p : OnePoint ℂ × OnePoint ℂ)
     (c : deRhamCohomology 𝓘(ℝ, ℂ) (OnePoint ℂ) 2) :
     rulingPeriods p (map Prod.snd contMDiff_snd 2 c) =
@@ -162,8 +170,9 @@ theorem rulingPeriods_map_snd (p : OnePoint ℂ × OnePoint ℂ)
   -- The horizontal sphere followed by `pr₂` is constant, the vertical one is the identity.
   simp [rulingPeriods_apply, Function.comp_def, ← Function.id_def, map_const_eq_zero]
 
-/-- The ruling periods are onto `ℝ × ℝ`: the pullbacks of the class of the Fubini–Study form,
-which has integral one, along the two projections have ruling periods `(1, 0)` and `(0, 1)`. -/
+/-- The ruling periods are onto $`\mathbb{R} \times \mathbb{R}`: the pullbacks of the class of the
+Fubini–Study form, which has integral one, along the two projections have ruling periods $`(1, 0)`
+and $`(0, 1)`. -/
 theorem rulingPeriods_surjective (p : OnePoint ℂ × OnePoint ℂ) :
     Function.Surjective (rulingPeriods p) := by
   let σ : closedForms 𝓘(ℝ, ℂ) (OnePoint ℂ) 2 :=
@@ -179,9 +188,9 @@ theorem rulingPeriods_surjective (p : OnePoint ℂ × OnePoint ℂ) :
   rw [map_add, map_smul, map_smul, rulingPeriods_map_fst, rulingPeriods_map_snd, h1]
   ext <;> simp
 
-/-- **The ruling periods determine the de Rham class.** On `S² × S²` the integrals over the
-horizontal and vertical spheres through any point `p` form a bijection from `H²_dR(S² × S²)` onto
-`ℝ × ℝ`. -/
+/-- *The ruling periods determine the de Rham class.* On $`S^2 \times S^2` the integrals over the
+horizontal and vertical spheres through any point {lean}`p` form a bijection from
+$`H^2_{dR}(S^2 \times S^2)` onto $`\mathbb{R} \times \mathbb{R}`. -/
 theorem rulingPeriods_bijective (p : OnePoint ℂ × OnePoint ℂ) :
     Function.Bijective (rulingPeriods p) := by
   have : FiniteDimensional ℝ
@@ -191,13 +200,13 @@ theorem rulingPeriods_bijective (p : OnePoint ℂ × OnePoint ℂ) :
     (rulingPeriods_surjective p), rulingPeriods_surjective p⟩
   rw [finrank_deRhamCohomology_two_onePoint_prod, Module.finrank_prod, Module.finrank_self]
 
-/-- The ruling periods of the horizontal and vertical spheres through `p`, as a linear
-isomorphism `H²_dR(S² × S²) ≃ ℝ × ℝ`. -/
+/-- The ruling periods of the horizontal and vertical spheres through {lean}`p`, as a linear
+isomorphism $`H^2_{dR}(S^2 \times S^2) \simeq_{\mathbb{R}} \mathbb{R} \times \mathbb{R}`. -/
 def rulingPeriodsEquiv (p : OnePoint ℂ × OnePoint ℂ) :
     deRhamCohomology (𝓘(ℝ, ℂ).prod 𝓘(ℝ, ℂ)) (OnePoint ℂ × OnePoint ℂ) 2 ≃ₗ[ℝ] ℝ × ℝ :=
   LinearEquiv.ofBijective (rulingPeriods p) (rulingPeriods_bijective p)
 
-/-- The linear isomorphism `TauCeti.deRhamCohomology.rulingPeriodsEquiv` is the ruling period
+/-- The linear isomorphism {name}`TauCeti.deRhamCohomology.rulingPeriodsEquiv` is the ruling period
 map. -/
 @[simp]
 theorem coe_rulingPeriodsEquiv (p : OnePoint ℂ × OnePoint ℂ) :
@@ -207,10 +216,10 @@ theorem coe_rulingPeriodsEquiv (p : OnePoint ℂ × OnePoint ℂ) :
 end deRhamCohomology
 
 open deRhamCohomology in
-/-- **Two closed two-forms on `S² × S²` are cohomologous exactly when they have the same ruling
-periods**: `φ - ψ` is exact if and only if `φ` and `ψ` have the same integrals over the
-horizontal sphere `z ↦ (z, w₀)` and over the vertical sphere `w ↦ (z₀, w)` through some, or any,
-point `p = (z₀, w₀)`. -/
+/-- *Two closed two-forms on $`S^2 \times S^2` are cohomologous exactly when they have the same
+ruling periods*: $`\varphi - \psi` is exact if and only if {lean}`φ` and {lean}`ψ` have the same
+integrals over the horizontal sphere $`z \mapsto (z, w_0)` and over the vertical sphere
+$`w \mapsto (z_0, w)` through some, or any, point $`p = (z_0, w_0)`. -/
 theorem sub_mem_exactForms_iff_integralTopForm_mpullback_eq (p : OnePoint ℂ × OnePoint ℂ)
     (φ ψ : closedForms (𝓘(ℝ, ℂ).prod 𝓘(ℝ, ℂ)) (OnePoint ℂ × OnePoint ℂ) 2) :
     φ.val - ψ.val ∈ exactForms (𝓘(ℝ, ℂ).prod 𝓘(ℝ, ℂ)) (OnePoint ℂ × OnePoint ℂ) 2 ↔

@@ -7,47 +7,54 @@ module
 
 public import TauCeti.Geometry.Manifold.DifferentialForm.MappingTorus
 public import TauCeti.Geometry.Manifold.Instances.MappingTorus.Isotopy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Forms under the diffeomorphism of mapping tori induced by an isotopy
 
-Let `φ, ψ : M ≃ₘ⟮I, I⟯ M` be diffeomorphisms and let `Φ` be a diffeotopy of `M` with
-`ψ ∘ Φ₁ = φ`. The induced diffeomorphism `G : Y_φ ≃ Y_ψ`, `[t, x] ↦ [t, g_t x]`
-(`TauCeti.SmoothMappingTorus.congrDiffeotopy`), is built from the equivariant family
-`g_t = ψ ^ (-⌊t⌋) ∘ Φ_(c (t - ⌊t⌋)) ∘ φ ^ ⌊t⌋` (`TauCeti.SmoothMappingTorus.diffeotopyFamily`).
-This file records how `G` acts on the time form and on fiber forms.
+Let $`\varphi, \psi : M \simeq_{\mathrm{m}(I, I)} M` be diffeomorphisms and let $`\Phi` be a
+diffeotopy of $`M` with $`\psi \circ \Phi_1 = \varphi`. The induced diffeomorphism
+$`G : Y_{\varphi} \simeq Y_{\psi}`, $`[t, x] \mapsto [t, g_t x]`
+({name}`TauCeti.SmoothMappingTorus.congrDiffeotopy`), is built from the equivariant family
+$`g_t = \psi^{-\lfloor t \rfloor} \circ \Phi_{c(t - \lfloor t \rfloor)} \circ \varphi^{\lfloor t \rfloor}`
+({name}`TauCeti.SmoothMappingTorus.diffeotopyFamily`). This file records how $`G` acts on the time
+form and on fiber forms.
 
-* `G` lies over the circle, so it pulls the time form of `Y_ψ` back to the time form of `Y_φ`
-  (`TauCeti.SmoothMappingTorus.mpullback_congrDiffeotopy_timeForm`).
-* If `ψ` and every time slice `Φ_s` preserve a form `σ`, then so does every member `g_t` of the
-  family (`TauCeti.SmoothMappingTorus.mpullback_diffeotopyFamily_eq_self`).
-  Since `G` maps the fibre over `t` to the fibre over `t` by `g_t`, the pullback `G^* σ_v` of the
-  fiber form of `σ` on `Y_ψ` restricts to `σ` on every fibre `x ↦ [t, x]` of `Y_φ`
-  (`TauCeti.SmoothMappingTorus.mpullback_mk_mpullback_congrDiffeotopy_fiberForm`), like the fiber
-  form of `σ` on `Y_φ` itself.
+* $`G` lies over the circle, so it pulls the time form of $`Y_{\psi}` back to the time form of
+  $`Y_{\varphi}` ({forward}`TauCeti.SmoothMappingTorus.mpullback_congrDiffeotopy_timeForm`).
+* If $`\psi` and every time slice $`\Phi_s` preserve a form $`\sigma`, then so does every member
+  $`g_t` of the family ({forward}`TauCeti.SmoothMappingTorus.mpullback_diffeotopyFamily_eq_self`).
+  Since $`G` maps the fibre over $`t` to the fibre over $`t` by $`g_t`, the pullback $`G^* \sigma_v`
+  of the fiber form of $`\sigma` on $`Y_{\psi}` restricts to $`\sigma` on every fibre
+  $`x \mapsto [t, x]` of $`Y_{\varphi}`
+  ({forward}`TauCeti.SmoothMappingTorus.mpullback_mk_mpullback_congrDiffeotopy_fiberForm`), like the
+  fiber form of $`\sigma` on $`Y_{\varphi}` itself.
 
-On the fibre over `0`, where `G` is the identity, this holds with no hypothesis on the diffeotopy
-(`TauCeti.SmoothMappingTorus.mpullback_mk_zero_mpullback_congrDiffeotopy`).
+On the fibre over $`0`, where $`G` is the identity, this holds with no hypothesis on the diffeotopy
+({forward}`TauCeti.SmoothMappingTorus.mpullback_mk_zero_mpullback_congrDiffeotopy`).
 
 Unlike the maps of mapping tori induced by conjugacies
-(`TauCeti.SmoothMappingTorus.mpullback_map_fiberForm`), `G` need not pull the fiber form of `σ`
-on `Y_ψ` back to the fiber form of `σ` on `Y_φ`, even when every `g_t` preserves `σ`: the pullback
-of `G^* σ_v` to `ℝ × M` is the pullback of `σ` along `(t, x) ↦ g_t x`, which has terms containing
-`dt` coming from the time derivative of the family `g_t`.
+({name}`TauCeti.SmoothMappingTorus.mpullback_map_fiberForm`), $`G` need not pull the fiber form of
+$`\sigma` on $`Y_{\psi}` back to the fiber form of $`\sigma` on $`Y_{\varphi}`, even when every
+$`g_t` preserves $`\sigma`: the pullback of $`G^* \sigma_v` to $`\mathbb{R} \times M` is the
+pullback of $`\sigma` along $`(t, x) \mapsto g_t x`, which has terms containing $`dt` coming from
+the time derivative of the family $`g_t`.
 
 ## Main results
 
-* `TauCeti.SmoothMappingTorus.mpullback_diffeotopyFamily_eq_self`: the members of the family built
-  from a diffeotopy through diffeomorphisms preserving `σ` preserve `σ`.
-* `TauCeti.SmoothMappingTorus.mpullback_congrDiffeotopy_timeForm`: `G^* dt = dt`.
-* `TauCeti.SmoothMappingTorus.mpullback_mk_zero_mpullback_congrDiffeotopy`: on the fibre over `0`,
-  pulling back along `G` changes nothing.
-* `TauCeti.SmoothMappingTorus.mpullback_mk_mpullback_congrDiffeotopy_fiberForm`: `G^* σ_v`
-  restricts to `σ` on every fibre.
+* {forward}`TauCeti.SmoothMappingTorus.mpullback_diffeotopyFamily_eq_self`: the members of the
+  family built from a diffeotopy through diffeomorphisms preserving $`\sigma` preserve $`\sigma`.
+* {forward}`TauCeti.SmoothMappingTorus.mpullback_congrDiffeotopy_timeForm`: $`G^* dt = dt`.
+* {forward}`TauCeti.SmoothMappingTorus.mpullback_mk_zero_mpullback_congrDiffeotopy`: on the fibre
+  over $`0`, pulling back along $`G` changes nothing.
+* {forward}`TauCeti.SmoothMappingTorus.mpullback_mk_mpullback_congrDiffeotopy_fiberForm`:
+  $`G^* \sigma_v` restricts to $`\sigma` on every fibre.
 
 ## References
 
-* Morris W. Hirsch, *Differential Topology*, Graduate Texts in Mathematics 33, Springer, 1976,
+* Morris W. Hirsch, _Differential Topology_, Graduate Texts in Mathematics 33, Springer, 1976,
   Chapter 8 (isotopy).
 -/
 
@@ -65,9 +72,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {H : Type*} [Top
   [IsManifold I ∞ M] {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {k : ℕ}
   {φ ψ : M ≃ₘ⟮I, I⟯ M} {Φ : Diffeotopy I ∞ M} {σ : SmoothForm I M F k}
 
-/-- If `ψ` and every time slice `Φ_s` of a diffeotopy `Φ` with `ψ ∘ Φ₁ = φ` preserve a form `σ`,
-then every member `g_t = ψ ^ (-⌊t⌋) ∘ Φ_(c (t - ⌊t⌋)) ∘ φ ^ ⌊t⌋` of the family built from `Φ`
-preserves `σ`. -/
+/-- If {lean}`ψ` and every time slice $`\Phi_s` of a diffeotopy {lean}`Φ` with
+$`\psi \circ \Phi_1 = \varphi` preserve a form {lean}`σ`, then every member
+$`g_t = \psi^{-\lfloor t \rfloor} \circ \Phi_{c(t - \lfloor t \rfloor)} \circ \varphi^{\lfloor t \rfloor}`
+of the family built from {lean}`Φ` preserves {lean}`σ`. -/
 theorem mpullback_diffeotopyFamily_eq_self (hΦ : ψ * Φ.final = φ)
     (hψ : SmoothForm.mpullback ψ ψ.contMDiff σ = σ)
     (hΦσ : ∀ s, SmoothForm.mpullback (Φ.timeSlice s) (Φ.timeSlice s).contMDiff σ = σ) (t : ℝ) :
@@ -82,8 +90,8 @@ theorem mpullback_diffeotopyFamily_eq_self (hΦ : ψ * Φ.final = φ)
 
 variable [T2Space M] [LocallyCompactSpace M]
 
-/-- The diffeomorphism `[t, x] ↦ [t, g_t x]` of mapping tori induced by a diffeotopy pulls the
-time form back to the time form, since it lies over the circle. -/
+/-- The diffeomorphism $`[t, x] \mapsto [t, g_t x]` of mapping tori induced by a diffeotopy pulls
+the time form back to the time form, since it lies over the circle. -/
 @[simp]
 theorem mpullback_congrDiffeotopy_timeForm (hΦ : ψ * Φ.final = φ) :
     SmoothForm.mpullback (congrDiffeotopy Φ hΦ le_rfl) (congrDiffeotopy Φ hΦ le_rfl).contMDiff
@@ -94,9 +102,10 @@ theorem mpullback_congrDiffeotopy_timeForm (hΦ : ψ * Φ.final = φ) :
   rw [timeForm_def, timeForm_def, ← LinearMap.comp_apply, ← SmoothForm.mpullback_comp]
   simp only [hcomp]
 
-/-- The diffeomorphism `[t, x] ↦ [t, g_t x]` of mapping tori induced by a diffeotopy is the
-identity on the fibre over `0`, so a form pulled back along it restricts on the fibre `x ↦ [0, x]`
-of `Y_φ` as the form itself restricts on the fibre `x ↦ [0, x]` of `Y_ψ`. -/
+/-- The diffeomorphism $`[t, x] \mapsto [t, g_t x]` of mapping tori induced by a diffeotopy is the
+identity on the fibre over $`0`, so a form pulled back along it restricts on the fibre
+$`x \mapsto [0, x]` of $`Y_{\varphi}` as the form itself restricts on the fibre $`x \mapsto [0, x]`
+of $`Y_{\psi}`. -/
 @[simp]
 theorem mpullback_mk_zero_mpullback_congrDiffeotopy (hΦ : ψ * Φ.final = φ)
     (β : SmoothForm (𝓘(ℝ).prod I) (SmoothMappingTorus ψ) F k) :
@@ -109,9 +118,10 @@ theorem mpullback_mk_zero_mpullback_congrDiffeotopy (hΦ : ψ * Φ.final = φ)
   rw [SmoothForm.mpullback_mpullback]
   simp only [hcomp]
 
-/-- If `ψ` and every time slice `Φ_s` of a diffeotopy `Φ` with `ψ ∘ Φ₁ = φ` preserve a form `σ`,
-then the pullback of the fiber form of `σ` on `Y_ψ` along the induced diffeomorphism
-`[t, x] ↦ [t, g_t x]` restricts to `σ` on every fibre `x ↦ [t, x]` of `Y_φ`. -/
+/-- If {lean}`ψ` and every time slice $`\Phi_s` of a diffeotopy {lean}`Φ` with
+$`\psi \circ \Phi_1 = \varphi` preserve a form {lean}`σ`, then the pullback of the fiber form of
+{lean}`σ` on $`Y_{\psi}` along the induced diffeomorphism $`[t, x] \mapsto [t, g_t x]` restricts to
+{lean}`σ` on every fibre $`x \mapsto [t, x]` of $`Y_{\varphi}`. -/
 theorem mpullback_mk_mpullback_congrDiffeotopy_fiberForm (hΦ : ψ * Φ.final = φ)
     (hψ : SmoothForm.mpullback ψ ψ.contMDiff σ = σ)
     (hΦσ : ∀ s, SmoothForm.mpullback (Φ.timeSlice s) (Φ.timeSlice s).contMDiff σ = σ) (t : ℝ) :

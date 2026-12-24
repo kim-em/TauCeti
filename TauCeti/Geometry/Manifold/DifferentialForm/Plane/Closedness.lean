@@ -8,17 +8,19 @@ module
 public import TauCeti.Geometry.Manifold.DifferentialForm.Plane.Opens
 import TauCeti.Analysis.Complex.Wirtinger.Holomorphic
 
-/-!
-# Closed complex-valued `(0,1)`-forms on a planar domain
+set_option doc.verso true
 
-A form `a dbar z` with differentiable scalar coefficient on an open subset of the plane
+/-!
+# Closed complex-valued $`(0,1)`-forms on a planar domain
+
+A form $`a \, d\bar{z}` with differentiable scalar coefficient on an open subset of the plane
 is closed exactly when the conjugate of its coefficient is holomorphic. The exterior
 derivative vanishes at a point exactly when the conjugate coefficient is complex
 differentiable there. In both statements the coefficient may be read in any ambient
 representative on the open set.
 
 The two-form coefficient of the exterior derivative in the positive real frame is
-`-2i ∂_z a`. Complex conjugation switches the Wirtinger derivatives, so its
+$`-2i \, \partial_z a`. Complex conjugation switches the Wirtinger derivatives, so its
 vanishing is the Cauchy–Riemann equation for the conjugate coefficient.
 -/
 
@@ -51,7 +53,7 @@ private theorem planarTwoFormCoeff_mextDeriv_wedgeWith_complexDzBar_eq_zero_iff
     differentiableAt_iff_conjWirtingerDeriv_apply_one_eq_zero hc, hw, smul_eq_mul]
   simp [mul_eq_zero, Complex.I_ne_zero]
 
-/-- The native exterior derivative of `a dbar z` vanishes at a point of an open planar domain
+/-- The native exterior derivative of $`a \, d\bar{z}` vanishes at a point of an open planar domain
 exactly when the conjugate of the coefficient is complex differentiable there. -/
 theorem mextDeriv_wedgeWith_complexDzBar_apply_eq_zero_iff
     (ha_eq : ∀ z : U, a' z = a z) {z : U}
@@ -63,7 +65,7 @@ theorem mextDeriv_wedgeWith_complexDzBar_apply_eq_zero_iff
   rw [← planarTwoFormCoeff_apply_eq_zero_iff,
     planarTwoFormCoeff_mextDeriv_wedgeWith_complexDzBar_eq_zero_iff ha_eq ha]
 
-/-- The scalar form `a dbar z` is closed on an open planar domain exactly when the conjugate
+/-- The scalar form $`a \, d\bar{z}` is closed on an open planar domain exactly when the conjugate
 coefficient is holomorphic there. The differentiable coefficient is given on the actual
 open subtype, and its ambient representative need only agree there. -/
 theorem mextDeriv_wedgeWith_complexDzBar_eq_zero_iff

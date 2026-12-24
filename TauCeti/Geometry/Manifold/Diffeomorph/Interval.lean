@@ -7,14 +7,17 @@ module
 
 public import TauCeti.Geometry.Manifold.Diffeomorph.OpenSubset
 public import TauCeti.Topology.Sets.Opens.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Real interval reparametrizations
 
 An increasing real diffeomorphism taking one pair of endpoints to another restricts to a
 product-strip diffeomorphism. Its forward and inverse maps keep the manifold coordinate and
-apply the real coordinate change in the interval direction. `TauCeti.prodIooOpens` records the
-open strip, and `Diffeomorph.prodIoo` restricts the coordinate change to it.
+apply the real coordinate change in the interval direction. {name}`TauCeti.prodIooOpens` records the
+open strip, and {forward}`Diffeomorph.prodIoo` restricts the coordinate change to it.
 -/
 
 public section

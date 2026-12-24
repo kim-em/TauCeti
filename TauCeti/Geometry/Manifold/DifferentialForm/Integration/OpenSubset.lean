@@ -8,36 +8,40 @@ module
 public import TauCeti.Geometry.Manifold.DifferentialForm.Integration.ChangeOfVariables
 public import TauCeti.Geometry.Manifold.DifferentialForm.Opens
 public import TauCeti.Geometry.Manifold.Orientation.OpenSubset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integration of top forms over open subsets
 
-An open subset `U` of an oriented manifold `M` carries the restricted orientation, for which the
-inclusion `U → M` is an orientation-preserving open embedding. Change of variables along it shows
-that integrating a top form over `M` or over `U` gives the same result whenever the form is
-supported in `U`. Equivalently, for open subsets `U ≤ W`, extending a compactly supported top
-form on `U` by zero to `W` does not change its integral.
+An open subset $`U` of an oriented manifold $`M` carries the restricted orientation, for which the
+inclusion $`U \to M` is an orientation-preserving open embedding. Change of variables along it shows
+that integrating a top form over $`M` or over $`U` gives the same result whenever the form is
+supported in $`U`. Equivalently, for open subsets $`U \le W`, extending a compactly supported top
+form on $`U` by zero to $`W` does not change its integral.
 
 This localizes integration: a compactly supported top form on a small open subset, such as a
 coordinate ball, has the same integral on the whole manifold as on that subset. It is how
 integration on compactly supported cohomology interacts with the extension-by-zero maps
-`H^n_c(U) → H^n_c(W)`.
+$`H^n_c(U) \to H^n_c(W)`.
 
 ## Main results
 
-* `TauCeti.integralTopForm_mpullback_subtypeVal`: `∫_U φ|_U = ∫_M φ` for a top form `φ` on `M`
-  supported in `U`.
-* `TauCeti.integralTopForm_restrict_reindex_finCongr`: reindexing the orientation and
+* {forward}`TauCeti.integralTopForm_mpullback_subtypeVal`: $`\int_U \varphi|_U = \int_M \varphi` for
+  a top form $`\varphi` on $`M` supported in $`U`.
+* {forward}`TauCeti.integralTopForm_restrict_reindex_finCongr`: reindexing the orientation and
   transporting the top form along an equality of dimensions do not change the integral.
-* `TauCeti.integralTopForm_extendByZero`: `∫_W ext ω = ∫_U ω` for a compactly supported top form
-  `ω` on `U ≤ W`, on a Hausdorff manifold.
-* `TopologicalSpace.Opens.integrableTopForm_mpullback_subtypeVal_iff`,
-  `TauCeti.integrableTopForm_extendByZero_iff`: restriction and extension by zero preserve and
-  reflect integrability.
+* {forward}`TauCeti.integralTopForm_extendByZero`:
+  $`\int_W \operatorname{ext}(\omega) = \int_U \omega` for a compactly supported top form $`\omega`
+  on $`U \le W`, on a Hausdorff manifold.
+* {forward}`TopologicalSpace.Opens.integrableTopForm_mpullback_subtypeVal_iff`,
+  {forward}`TauCeti.integrableTopForm_extendByZero_iff`: restriction and extension by zero preserve
+  and reflect integrability.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, second edition, Proposition 16.6.
+* J. M. Lee, _Introduction to Smooth Manifolds_, second edition, Proposition 16.6.
 -/
 
 public section
@@ -55,7 +59,7 @@ namespace TopologicalSpace.Opens
 
 open TauCeti
 
-/-- Restricting a top form supported in an open subset `U` preserves and reflects
+/-- Restricting a top form supported in an open subset {lean}`U` preserves and reflects
 integrability. -/
 theorem integrableTopForm_mpullback_subtypeVal_iff (U : Opens M) {φ : RoughForm I M ℝ k}
     (hφ : _root_.tsupport (α := E [⋀^Fin k]→L[ℝ] ℝ) φ ⊆ U) :
@@ -68,8 +72,9 @@ end TopologicalSpace.Opens
 
 namespace TauCeti
 
-/-- **Integration over an open subset.** The integral over `M` of a top form supported in an open
-subset `U` is its integral over `U`, for the restricted orientation: `∫_U φ|_U = ∫_M φ`. -/
+/-- *Integration over an open subset.* The integral over {lean}`M` of a top form supported in an
+open subset {lean}`U` is its integral over {lean}`U`, for the restricted orientation:
+$`\int_U \varphi|_U = \int_M \varphi`. -/
 theorem integralTopForm_mpullback_subtypeVal (o : Manifold.Orientation I M (Fin k)) (U : Opens M)
     {φ : RoughForm I M ℝ k} (hφ : _root_.tsupport (α := E [⋀^Fin k]→L[ℝ] ℝ) φ ⊆ U) :
     integralTopForm (o.restrict U) (mpullback I I ((↑) : U → M) φ) =
@@ -77,7 +82,7 @@ theorem integralTopForm_mpullback_subtypeVal (o : Manifold.Orientation I M (Fin 
   U.isOpenEmbedding'.integralTopForm_mpullback_of_isOrientationPreservingAt
     (o.isOrientationPreservingAt_restrict U) (by rwa [Subtype.range_coe])
 
-/-- Reindexing an orientation along an equality `k = m` of dimensions and transporting a top form
+/-- Reindexing an orientation along an equality $`k = m` of dimensions and transporting a top form
 along the same equality do not change the integral over an open subset. -/
 theorem integralTopForm_restrict_reindex_finCongr {m : ℕ} (o : Manifold.Orientation I M (Fin k))
     (h : k = m) (U : Opens M) (φ : SmoothForm I U ℝ k) :
@@ -91,8 +96,8 @@ section T2
 
 variable [T2Space M]
 
-/-- On a Hausdorff manifold, extending a compactly supported top form on `U ≤ W` by zero to `W`
-preserves and reflects integrability. -/
+/-- On a Hausdorff manifold, extending a compactly supported top form on $`U \le W` by zero to
+{lean}`W` preserves and reflects integrability. -/
 theorem integrableTopForm_extendByZero_iff {U W : Opens M} (h : U ≤ W) {ω : RoughForm I U ℝ k}
     (hω : IsCompact (_root_.tsupport (α := E [⋀^Fin k]→L[ℝ] ℝ) ω)) :
     IntegrableTopForm (RoughForm.extendByZero W ω) ↔ IntegrableTopForm ω := by
@@ -104,9 +109,9 @@ theorem integrableTopForm_extendByZero_iff {U W : Opens M} (h : U ≤ W) {ω : R
       ContinuousLinearMap.ext fun v ↦ (Manifold.mfderiv_inclusion_apply h x v).symm⟩) rfl
     ((RoughForm.tsupport_extendByZero_subset h hω).trans (image_subset_range _ _))).symm
 
-/-- **Extension by zero preserves integrals.** On a Hausdorff manifold, extending a compactly
-supported top form on `U ≤ W` by zero to `W` does not change its integral, for the orientations
-restricted from `M`: `∫_W ext ω = ∫_U ω`. -/
+/-- *Extension by zero preserves integrals.* On a Hausdorff manifold, extending a compactly
+supported top form on $`U \le W` by zero to {lean}`W` does not change its integral, for the
+orientations restricted from {lean}`M`: $`\int_W \operatorname{ext}(\omega) = \int_U \omega`. -/
 theorem integralTopForm_extendByZero (o : Manifold.Orientation I M (Fin k)) {U W : Opens M}
     (h : U ≤ W) {ω : RoughForm I U ℝ k}
     (hω : IsCompact (_root_.tsupport (α := E [⋀^Fin k]→L[ℝ] ℝ) ω)) :

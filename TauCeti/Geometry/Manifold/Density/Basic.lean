@@ -10,21 +10,26 @@ public import TauCeti.Geometry.Manifold.DifferentialForm.Basic
 public import TauCeti.Geometry.Manifold.Orientation.Basic
 import TauCeti.Topology.Algebra.Module.Alternating.TopDegree
 
+set_option doc.verso true
+
 /-!
 # Rough densities on manifolds and the density of an oriented top form
 
-A rough density of degree `m` on a manifold assigns to each point a density of degree `m` on
-its tangent space, with no regularity in the base point; in top degree these are sections of
-the density line bundle `TauCeti.DensityBundle`. On an oriented manifold, a top form `φ`
-determines the rough density `φ.toDensity o`. At each point it agrees with `φ` on positively
-oriented bases of the tangent space and with `-φ` on negatively oriented ones. It is additive
-and homogeneous in `φ`, negated by reversing the orientation, and determines `φ` once the
-orientation is fixed. This is the comparison through which oriented integration of top forms
-becomes a special case of the orientation-free integration of densities.
+A rough density of degree $`m` on a manifold assigns to each point a density of degree $`m` on its
+tangent space, with no regularity in the base point; in top degree these are sections of the density
+line bundle
+{name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Density")}`TauCeti.DensityBundle`. On an
+oriented manifold, a top form $`\varphi` determines the rough density
+$`\operatorname{toDensity}(\varphi, o)` built from $`\varphi` and the orientation $`o`. At each
+point it agrees with $`\varphi` on positively oriented bases of the tangent space and with
+$`-\varphi` on negatively oriented ones. It is additive and homogeneous in $`\varphi`, negated by
+reversing the orientation, and determines $`\varphi` once the orientation is fixed. This is the
+comparison through which oriented integration of top forms becomes a special case of the
+orientation-free integration of densities.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, second edition, Chapter 16,
+* John M. Lee, _Introduction to Smooth Manifolds_, second edition, Chapter 16,
   Densities.
 -/
 
@@ -38,8 +43,8 @@ namespace TauCeti
 
 variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
 
-/-- A rough density of degree `m`: a density of degree `m` on each tangent space, with no
-regularity in the base point. -/
+/-- A rough density of degree {lean}`m`: a density of degree {lean}`m` on each tangent space, with
+no regularity in the base point. -/
 abbrev RoughDensity (I : ModelWithCorners ℝ E H) (M : Type*) [TopologicalSpace M]
     [ChartedSpace H M] (m : ℕ) : Type _ :=
   (x : M) → Density (TangentSpace I x) m

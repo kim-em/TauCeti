@@ -9,45 +9,49 @@ public import TauCeti.Geometry.Manifold.Diffeomorph.Cotangent
 public import TauCeti.Geometry.Manifold.Distribution.Diffeomorph
 public import TauCeti.Geometry.Manifold.VectorBundle.Cotangent.Annihilator
 import TauCeti.Geometry.Manifold.SmoothEmbedding.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lifting diffeomorphisms to annihilator bundles
 
-Let `h : M → N` be a smooth diffeomorphism whose differential carries a distribution `D` on `M`
-onto a distribution `D'` on `N`: a tangent vector `v` at `x` lies in `D x` exactly when `dh_x v`
-lies in `D' (h x)`. Then the cotangent lift of `h`, which sends a covector `p` at `x` to
-`p ∘ (dh_x)⁻¹` at `h x`, carries covectors annihilating `D` exactly to covectors
-annihilating `D'` (`Diffeomorph.cotangent_snd_mem_annihilatorSpace_iff`). This file restricts
-the cotangent lift to the annihilators:
+Let $`h : M \to N` be a smooth diffeomorphism whose differential carries a distribution $`D` on $`M`
+onto a distribution $`D'` on $`N`: a tangent vector $`v` at $`x` lies in $`D(x)` exactly when
+$`dh_x v` lies in $`D'(h(x))`. Then the cotangent lift of $`h`, which sends a covector $`p` at $`x`
+to $`p \circ (dh_x)^{-1}` at $`h(x)`, carries covectors annihilating $`D` exactly to covectors
+annihilating $`D'` ({forward}`Diffeomorph.cotangent_snd_mem_annihilatorSpace_iff`). This file
+restricts the cotangent lift to the annihilators:
 
-* `Diffeomorph.annihilatorMap h P hDD'` is the map `D⁰ → D'⁰`, `(x, p) ↦ (h x, p ∘ (dh_x)⁻¹)`,
-  between the total spaces of the annihilators (`TauCeti.CotangentBundle.annihilatorSpace`). Under
-  the inclusions of the annihilators into the cotangent bundles it is the cotangent lift
-  `Diffeomorph.cotangent` (`Diffeomorph.annihilatorInclusion_annihilatorMap`). It respects the
-  pairing of covectors with tangent vectors, is linear on fibres
-  (`Diffeomorph.annihilatorMap_mk_smul`), preserves the zero section and its complement, and
-  is functorial: the lifts of the identity, of a composite and of the inverse are the identity, the
-  composite and the inverse.
-* For smooth distributions of the same corank `r` on finite-dimensional manifolds, whose
-  annihilators are smooth vector bundles of rank `r`
-  (`TauCeti.IsContMDiffDistribution.annihilatorFiberBundle`), the map is a smooth diffeomorphism
-  `Diffeomorph.annihilatorLift` of the total spaces. Smoothness comes from the smooth embedding of
-  the target annihilator bundle into the cotangent bundle
-  (`TauCeti.IsContMDiffDistribution.isSmoothEmbedding_annihilatorInclusion`): composed with that
-  embedding the map is the smooth map `T*h ∘ j`.
+* {forward}`Diffeomorph.annihilatorMap` applied to $`h`, $`P` and $`hDD'` is the map
+  $`D^0 \to D'^0`, $`(x, p) \mapsto (h x, p \circ (dh_x)^{-1})`, between the total spaces of the
+  annihilators ({name}`TauCeti.CotangentBundle.annihilatorSpace`). Under the inclusions of the
+  annihilators into the cotangent bundles it is the cotangent lift {name}`Diffeomorph.cotangent`
+  ({forward}`Diffeomorph.annihilatorInclusion_annihilatorMap`). It respects the pairing of covectors
+  with tangent vectors, is linear on fibres ({forward}`Diffeomorph.annihilatorMap_mk_smul`),
+  preserves the zero section and its complement, and is functorial: the lifts of the identity, of a
+  composite and of the inverse are the identity, the composite and the inverse.
+* For smooth distributions of the same corank $`r` on finite-dimensional manifolds, whose
+  annihilators are smooth vector bundles of rank $`r`
+  ({name}`TauCeti.IsContMDiffDistribution.annihilatorFiberBundle`), the map is a smooth
+  diffeomorphism {forward}`Diffeomorph.annihilatorLift` of the total spaces. Smoothness comes from
+  the smooth embedding of the target annihilator bundle into the cotangent bundle
+  ({name}`TauCeti.IsContMDiffDistribution.isSmoothEmbedding_annihilatorInclusion`): composed with
+  that embedding the map is the smooth map $`T\cdot h \circ j`.
 
-For a contact structure `ξ`, the annihilator line `ξ⁰` without its zero section is the
-symplectization of `ξ`, and a contactomorphism is a diffeomorphism carrying `ξ` onto `ξ'`. The
-lift constructed here is its lift to the symplectizations, which needs no coorientation.
+For a contact structure $`\xi`, the annihilator line $`\xi^0` without its zero section is the
+symplectization of $`\xi`, and a contactomorphism is a diffeomorphism carrying $`\xi` onto $`\xi'`.
+The lift constructed here is its lift to the symplectizations, which needs no coorientation.
 
 ## Main definitions
 
-* `Diffeomorph.annihilatorMap`: the map of annihilators induced by a diffeomorphism.
-* `Diffeomorph.annihilatorLift`: the same map as a smooth diffeomorphism of annihilator bundles.
+* {forward}`Diffeomorph.annihilatorMap`: the map of annihilators induced by a diffeomorphism.
+* {forward}`Diffeomorph.annihilatorLift`: the same map as a smooth diffeomorphism of annihilator
+  bundles.
 
 ## References
 
-* H. Geiges, *An Introduction to Contact Topology*, Cambridge University Press, 2008,
+* H. Geiges, _An Introduction to Contact Topology_, Cambridge University Press, 2008,
   Section 1.1 and Appendix B (the annihilator line of a contact structure and the lift of
   contactomorphisms to the symplectization).
 -/
@@ -82,8 +86,9 @@ section Map
 
 variable (P : Type*)
 
-/-- If the differential of `h` carries `D` onto `D'`, then composing with the inverse differential
-carries a covector annihilating `D` at `x` to a covector annihilating `D'` at `h x`. -/
+/-- If the differential of {lean}`h` carries {lean}`D` onto {lean}`D'`, then composing with the
+inverse differential carries a covector annihilating {lean}`D` at {lean}`x` to a covector
+annihilating {lean}`D'` at $`h(x)`. -/
 theorem comp_mfderiv_symm_mem_annihilatorSpace (h : M ≃ₘ⟮I, J⟯ N)
     (hDD' : ∀ x v, v ∈ D x ↔ mfderiv I J h x v ∈ D' (h x)) {x : M}
     {p : TangentSpace I x →L[𝕜] 𝕜} (hp : p ∈ annihilatorSpace I D x) :
@@ -96,9 +101,9 @@ theorem comp_mfderiv_symm_mem_annihilatorSpace (h : M ≃ₘ⟮I, J⟯ N)
   rw [← h.mfderiv_apply_mfderiv_symm_apply (by simp) x w] at hw
   exact hw
 
-/-- **Cotangent lifts preserve annihilators.** If the differential of `h` carries `D` onto `D'`,
-then the cotangent lift of `h` sends a covector into the annihilator of `D'` exactly when the
-covector lies in the annihilator of `D`. -/
+/-- *Cotangent lifts preserve annihilators.* If the differential of {lean}`h` carries {lean}`D` onto
+{lean}`D'`, then the cotangent lift of {lean}`h` sends a covector into the annihilator of {lean}`D'`
+exactly when the covector lies in the annihilator of {lean}`D`. -/
 theorem cotangent_snd_mem_annihilatorSpace_iff [IsManifold I 2 M] [IsManifold J 2 N]
     (h : M ≃ₘ⟮I, J⟯ N) (hDD' : ∀ x v, v ∈ D x ↔ mfderiv I J h x v ∈ D' (h x))
     {z : CotangentBundle I M} :
@@ -111,12 +116,12 @@ theorem cotangent_snd_mem_annihilatorSpace_iff [IsManifold I 2 M] [IsManifold J 
   · refine (cotangent_snd_apply h z w).trans (mem_annihilatorSpace_iff.1 hz _ ?_)
     rwa [h.mem_iff_mfderiv_symm_apply_mem (by simp) hDD', h.symm_apply_apply] at hw
 
-/-- The **lift of a diffeomorphism to annihilators.** If the differential of `h` carries `D` onto
-`D'`, the covector `p` annihilating `D` at `x` goes to the covector `p ∘ (dh_x)⁻¹` annihilating `D'`
-at `h x`, the inverse differential being the differential of `h.symm` at `h x`. This is the
-restriction of the cotangent lift of `h`
-(`Diffeomorph.annihilatorInclusion_annihilatorMap`). The model-fibre parameter `P` of
-`Bundle.TotalSpace` plays no role. -/
+/-- The *lift of a diffeomorphism to annihilators.* If the differential of {lean}`h` carries
+{lean}`D` onto {lean}`D'`, the covector $`p` annihilating {lean}`D` at $`x` goes to the covector
+$`p \circ (dh_x)^{-1}` annihilating {lean}`D'` at $`h(x)`, the inverse differential being the
+differential of {lean}`h.symm` at $`h(x)`. This is the restriction of the cotangent lift of
+{lean}`h` ({forward}`Diffeomorph.annihilatorInclusion_annihilatorMap`). The model-fibre parameter
+{lean}`P` of {name}`Bundle.TotalSpace` plays no role. -/
 def annihilatorMap (h : M ≃ₘ⟮I, J⟯ N) (hDD' : ∀ x v, v ∈ D x ↔ mfderiv I J h x v ∈ D' (h x))
     (z : TotalSpace P fun x ↦ annihilatorSpace I D x) :
     TotalSpace P fun y ↦ annihilatorSpace J D' y :=
@@ -126,22 +131,22 @@ def annihilatorMap (h : M ≃ₘ⟮I, J⟯ N) (hDD' : ∀ x v, v ∈ D x ↔ mfd
 
 variable (h : M ≃ₘ⟮I, J⟯ N) (hDD' : ∀ x v, v ∈ D x ↔ mfderiv I J h x v ∈ D' (h x))
 
-/-- The lift of `h` to annihilators covers `h`. -/
+/-- The lift of {lean}`h` to annihilators covers {lean}`h`. -/
 @[simp]
 theorem proj_annihilatorMap (z : TotalSpace P fun x ↦ annihilatorSpace I D x) :
     (h.annihilatorMap P hDD' z).proj = h z.proj :=
   (rfl)
 
-/-- The lifted covector evaluates a tangent vector `w` at `h x` as the original covector evaluates
-`(dh_x)⁻¹ w`. -/
+/-- The lifted covector evaluates a tangent vector {lean}`w` at $`h(x)` as the original covector
+evaluates $`(dh_x)^{-1} w`. -/
 theorem annihilatorMap_snd_apply (z : TotalSpace P fun x ↦ annihilatorSpace I D x)
     (w : TangentSpace J (h z.proj)) :
     ((h.annihilatorMap P hDD' z).snd : TangentSpace J (h.annihilatorMap P hDD' z).proj →L[𝕜] 𝕜) w =
       (z.snd : TangentSpace I z.proj →L[𝕜] 𝕜) (mfderiv J I h.symm (h z.proj) w) :=
   (rfl)
 
-/-- **The lift to annihilators preserves the pairing of covectors with tangent vectors:** the
-lifted covector evaluated on `dh_x v` is the original covector evaluated on `v`. -/
+/-- *The lift to annihilators preserves the pairing of covectors with tangent vectors:* the
+lifted covector evaluated on $`dh_x v` is the original covector evaluated on {lean}`v`. -/
 @[simp]
 theorem annihilatorMap_snd_apply_mfderiv (z : TotalSpace P fun x ↦ annihilatorSpace I D x)
     (v : TangentSpace I z.proj) :
@@ -150,8 +155,8 @@ theorem annihilatorMap_snd_apply_mfderiv (z : TotalSpace P fun x ↦ annihilator
   (h.annihilatorMap_snd_apply P hDD' z _).trans
     (congrArg _ (h.mfderiv_symm_apply_mfderiv_apply (by simp) z.proj v))
 
-/-- Under the inclusions of the annihilators into the cotangent bundles, the lift of `h` to
-annihilators is the cotangent lift of `h`. -/
+/-- Under the inclusions of the annihilators into the cotangent bundles, the lift of {lean}`h` to
+annihilators is the cotangent lift of {lean}`h`. -/
 theorem annihilatorInclusion_annihilatorMap [IsManifold I 2 M] [IsManifold J 2 N]
     (z : TotalSpace P fun x ↦ annihilatorSpace I D x) :
     annihilatorInclusion J D' P (h.annihilatorMap P hDD' z) =
@@ -170,22 +175,22 @@ theorem annihilatorMap_snd_eq_zero_iff {z : TotalSpace P fun x ↦ annihilatorSp
     rw [h.annihilatorMap_snd_apply P hDD' z w, hz]
     rfl
 
-/-- The lift of `h` to annihilators sends the zero covector at `x` to the zero covector at
-`h x`. -/
+/-- The lift of {lean}`h` to annihilators sends the zero covector at {lean}`x` to the zero covector
+at {lean}`h x`. -/
 @[simp]
 theorem annihilatorMap_zeroSection (x : M) :
     h.annihilatorMap P hDD' (zeroSection P (fun x ↦ annihilatorSpace I D x) x) =
       zeroSection P (fun y ↦ annihilatorSpace J D' y) (h x) :=
   totalSpace_annihilatorSpace_ext rfl fun _ ↦ rfl
 
-/-- **The lift of `h` to annihilators is linear on fibres:** rescaling a covector before lifting it
-rescales the lifted covector by the same scalar. -/
+/-- *The lift of {lean}`h` to annihilators is linear on fibres:* rescaling a covector before lifting
+it rescales the lifted covector by the same scalar. -/
 theorem annihilatorMap_mk_smul (z : TotalSpace P fun x ↦ annihilatorSpace I D x) (c : 𝕜) :
     h.annihilatorMap P hDD' (TotalSpace.mk' P z.proj (c • z.snd)) =
       TotalSpace.mk' P (h.annihilatorMap P hDD' z).proj (c • (h.annihilatorMap P hDD' z).snd) :=
   totalSpace_annihilatorSpace_ext rfl fun _ ↦ rfl
 
-/-- Lifting `h` and then `h⁻¹` to annihilators returns the original covector. -/
+/-- Lifting {lean}`h` and then $`h^{-1}` to annihilators returns the original covector. -/
 @[simp]
 theorem symm_annihilatorMap_annihilatorMap (z : TotalSpace P fun x ↦ annihilatorSpace I D x) :
     h.symm.annihilatorMap P (h.mem_iff_mfderiv_symm_apply_mem (by simp) hDD')
@@ -196,7 +201,7 @@ theorem symm_annihilatorMap_annihilatorMap (z : TotalSpace P fun x ↦ annihilat
     (h.annihilatorMap_snd_apply P hDD' z _)).trans
       (congrArg _ (h.symm.mfderiv_apply_mfderiv_symm_apply (by simp) (h z.proj) v))
 
-/-- Lifting `h⁻¹` and then `h` to annihilators returns the original covector. -/
+/-- Lifting $`h^{-1}` and then {lean}`h` to annihilators returns the original covector. -/
 @[simp]
 theorem annihilatorMap_symm_annihilatorMap (w : TotalSpace P fun y ↦ annihilatorSpace J D' y) :
     h.annihilatorMap P hDD'
@@ -204,7 +209,7 @@ theorem annihilatorMap_symm_annihilatorMap (w : TotalSpace P fun y ↦ annihilat
   -- `h.symm.symm` is `h` up to structure eta, so this is the previous law for `h.symm`.
   h.symm.symm_annihilatorMap_annihilatorMap P (h.mem_iff_mfderiv_symm_apply_mem (by simp) hDD') w
 
-/-- The lift of `h` to annihilators is bijective. -/
+/-- The lift of {lean}`h` to annihilators is bijective. -/
 theorem bijective_annihilatorMap : Bijective (h.annihilatorMap P hDD') :=
   ⟨LeftInverse.injective (h.symm_annihilatorMap_annihilatorMap P hDD'),
     RightInverse.surjective (h.annihilatorMap_symm_annihilatorMap P hDD')⟩
@@ -245,18 +250,18 @@ section Lift
 variable [IsRCLikeNormedField 𝕜] [FiniteDimensional 𝕜 E] [FiniteDimensional 𝕜 F]
   [IsManifold I ∞ M] [IsManifold J ∞ N] {k k' r : ℕ}
 
-/-- `C^(∞ + 1)` charts, needed by the annihilator bundle construction of
-`TauCeti.IsContMDiffDistribution.annihilatorFiberBundle` at smoothness `∞`. -/
+/-- $`C^{\infty + 1}` charts, needed by the annihilator bundle construction of
+{name}`TauCeti.IsContMDiffDistribution.annihilatorFiberBundle` at smoothness $`\infty`. -/
 local instance instIsManifoldAnnihilatorLiftSource : IsManifold I ((∞ : WithTop ℕ∞) + 1) M :=
   IsManifold.of_le (n := ∞) (by simp)
 
-/-- `C^(∞ + 1)` charts on the target, as for the source. -/
+/-- $`C^{\infty + 1}` charts on the target, as for the source. -/
 local instance instIsManifoldAnnihilatorLiftTarget : IsManifold J ((∞ : WithTop ℕ∞) + 1) N :=
   IsManifold.of_le (n := ∞) (by simp)
 
-/-- **The lift to annihilators is smooth.** For smooth distributions `D` and `D'` of corank `r`,
-whose annihilators are smooth vector bundles of rank `r`, the lift of a diffeomorphism carrying `D`
-onto `D'` is a smooth map of the total spaces. -/
+/-- *The lift to annihilators is smooth.* For smooth distributions {lean}`D` and {lean}`D'` of
+corank {lean}`r`, whose annihilators are smooth vector bundles of rank {lean}`r`, the lift of a
+diffeomorphism carrying {lean}`D` onto {lean}`D'` is a smooth map of the total spaces. -/
 theorem contMDiff_annihilatorMap (h : M ≃ₘ⟮I, J⟯ N)
     (hDD' : ∀ x v, v ∈ D x ↔ mfderiv I J h x v ∈ D' (h x))
     (hD : IsContMDiffDistribution I ∞ k D) (hD' : IsContMDiffDistribution J ∞ k' D')
@@ -273,11 +278,12 @@ theorem contMDiff_annihilatorMap (h : M ≃ₘ⟮I, J⟯ N)
         funext (h.annihilatorInclusion_annihilatorMap _ hDD')]
     exact h.cotangent.contMDiff.comp (hD.contMDiff_annihilatorInclusion hk)
 
-/-- The **lift of a diffeomorphism to annihilator bundles**, as a smooth diffeomorphism. For smooth
-distributions `D` and `D'` of corank `r` and a diffeomorphism `h` whose differential carries `D`
-onto `D'`, the map `(x, p) ↦ (h x, p ∘ (dh_x)⁻¹)` is a smooth diffeomorphism from the annihilator
-bundle of `D` to that of `D'`, both with the manifold structure of
-`TauCeti.IsContMDiffDistribution.annihilatorFiberBundle`. Its inverse is the lift of `h⁻¹`. -/
+/-- The *lift of a diffeomorphism to annihilator bundles*, as a smooth diffeomorphism. For smooth
+distributions {lean}`D` and {lean}`D'` of corank {lean}`r` and a diffeomorphism {lean}`h` whose
+differential carries {lean}`D` onto {lean}`D'`, the map $`(x, p) \mapsto (h x, p \circ (dh_x)^{-1})`
+is a smooth diffeomorphism from the annihilator bundle of {lean}`D` to that of {lean}`D'`, both with
+the manifold structure of {name}`TauCeti.IsContMDiffDistribution.annihilatorFiberBundle`. Its
+inverse is the lift of $`h^{-1}`. -/
 def annihilatorLift (h : M ≃ₘ⟮I, J⟯ N) (hDD' : ∀ x v, v ∈ D x ↔ mfderiv I J h x v ∈ D' (h x))
     (hD : IsContMDiffDistribution I ∞ k D) (hD' : IsContMDiffDistribution J ∞ k' D')
     (hk : k + r = finrank 𝕜 E) (hk' : k' + r = finrank 𝕜 F) :
@@ -300,7 +306,8 @@ variable (h : M ≃ₘ⟮I, J⟯ N) (hDD' : ∀ x v, v ∈ D x ↔ mfderiv I J h
   (hD : IsContMDiffDistribution I ∞ k D) (hD' : IsContMDiffDistribution J ∞ k' D')
   (hk : k + r = finrank 𝕜 E) (hk' : k' + r = finrank 𝕜 F)
 
-/-- The diffeomorphism `Diffeomorph.annihilatorLift` is the map `Diffeomorph.annihilatorMap`. -/
+/-- The diffeomorphism {name}`Diffeomorph.annihilatorLift` is the map
+{name}`Diffeomorph.annihilatorMap`. -/
 @[simp]
 theorem coe_annihilatorLift :
     letI := hD.annihilatorFiberBundle hk
@@ -308,7 +315,7 @@ theorem coe_annihilatorLift :
     ⇑(h.annihilatorLift hDD' hD hD' hk hk') = h.annihilatorMap (Fin r → 𝕜) hDD' :=
   (rfl)
 
-/-- The inverse of the lift of `h` to annihilator bundles is the lift of `h⁻¹`. -/
+/-- The inverse of the lift of {lean}`h` to annihilator bundles is the lift of $`h^{-1}`. -/
 @[simp]
 theorem annihilatorLift_symm :
     letI := hD.annihilatorFiberBundle hk

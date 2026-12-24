@@ -8,33 +8,39 @@ module
 public import TauCeti.Analysis.Complex.Liouville
 public import TauCeti.Geometry.Manifold.DifferentialForm.Dolbeault.Plane
 public import TauCeti.Geometry.Manifold.Projectivization.ProjectiveLine
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The projective line has no holomorphic one-forms
 
-A holomorphic one-form on the complex projective line `ℂℙ¹ = ℙ ℂ (Fin 2 → ℂ)`, that is a smooth
-complex-valued one-form of type `(1,0)` which is `∂bar`-closed, vanishes
-(`TauCeti.SmoothForm.IsOfType.eq_zero_of_delBar_eq_zero_projectivization`). The coefficients may
-lie in any complex normed space.
+A holomorphic one-form on the complex projective line $`\mathbb{CP}^1` =
+{lean}`Projectivization ℂ (Fin 2 → ℂ)`, that is a smooth complex-valued one-form of type $`(1,0)`
+which is $`\bar\partial`-closed, vanishes
+({forward}`TauCeti.SmoothForm.IsOfType.eq_zero_of_delBar_eq_zero_projectivization`). The
+coefficients may lie in any complex normed space.
 
-The proof reads the form in the two affine coordinates `t ↦ [t : 1]` and `s ↦ [1 : s]`. Pulled
-back along them, it becomes `f(t) dt` and `g(s) ds` with `f` and `g` entire
-(`TauCeti.SmoothForm.IsOfType.delBar_eq_zero_iff`). On the overlap `s = 1 / t`, so
-`ds = -dt / t²` and `f(t) = -g(1 / t) / t²`, which tends to `0` as `t → ∞` since `g` is bounded
-near `0`. By Liouville's theorem `f = 0`, and likewise `g = 0`. Every point of `ℂℙ¹` is in the
-image of one of the two coordinates, where the differential of the coordinate is nonzero, and a
-`(1,0)`-form on the one-dimensional complex tangent space vanishing on a nonzero vector is zero.
+The proof reads the form in the two affine coordinates $`t \mapsto [t : 1]` and
+$`s \mapsto [1 : s]`. Pulled back along them, it becomes $`f(t)\,dt` and $`g(s)\,ds` with $`f` and
+$`g` entire ({name}`TauCeti.SmoothForm.IsOfType.delBar_eq_zero_iff`). On the overlap $`s = 1 / t`,
+so $`ds = -dt / t^2` and $`f(t) = -g(1 / t) / t^2`, which tends to $`0` as $`t \to \infty` since
+$`g` is bounded near $`0`. By Liouville's theorem $`f = 0`, and likewise $`g = 0`. Every point of
+$`\mathbb{CP}^1` is in the image of one of the two coordinates, where the differential of the
+coordinate is nonzero, and a $`(1,0)`-form on the one-dimensional complex tangent space vanishing on
+a nonzero vector is zero.
 
-The two affine coordinates are `TauCeti.ProjectiveLine.affineParam`. Pulled-back forms are related
-on the overlap by `TauCeti.ProjectiveLine.coe_mpullback_affineParam_apply_of_ne_zero`, and a smooth
-form is determined by its pullback along either coordinate
-(`TauCeti.ProjectiveLine.mpullback_affineParam_injective`).
+The two affine coordinates are {name}`TauCeti.ProjectiveLine.affineParam`. Pulled-back forms are
+related on the overlap by
+{forward}`TauCeti.ProjectiveLine.coe_mpullback_affineParam_apply_of_ne_zero`, and a smooth form is
+determined by its pullback along either coordinate
+({forward}`TauCeti.ProjectiveLine.mpullback_affineParam_injective`).
 
 ## References
 
-* P. Griffiths and J. Harris, *Principles of Algebraic Geometry*, Wiley, 1978, Chapter 0,
+* P. Griffiths and J. Harris, _Principles of Algebraic Geometry_, Wiley, 1978, Chapter 0,
   Section 1 (projective space and its affine charts).
-* Daniel Huybrechts, *Complex Geometry: An Introduction*, Universitext, Springer, 2005,
+* Daniel Huybrechts, _Complex Geometry: An Introduction_, Universitext, Springer, 2005,
   Section 2.6.
 -/
 
@@ -50,16 +56,17 @@ open SmoothAlmostComplexStructure
 namespace ProjectiveLine
 
 /-- The affine coordinates of the projective line are pseudoholomorphic for the complex structures
-of `ℂ` and of the projective line. -/
+of $`\mathbb{C}` and of the projective line. -/
 theorem isPseudoholomorphic_affineParam (i : Fin 2) :
     IsPseudoholomorphic (ofComplexManifold ℂ ℂ)
       (ofComplexManifold (Fin 1 → ℂ) (ℙ ℂ (Fin 2 → ℂ))) (affineParam i) :=
   isPseudoholomorphic_ofComplexManifold_iff.2
     ((contMDiff_affineParam (n := 1) i).mdifferentiable one_ne_zero)
 
-/-- Near a nonzero point `s`, the affine coordinate `i` is the affine coordinate `j` composed with
-`y ↦ 1 / y`, so a form pulled back along the coordinate `i` is, at `s`, the pullback along
-`y ↦ 1 / y` of the form pulled back along the coordinate `j`. -/
+/-- Near a nonzero point {lean}`s`, the affine coordinate {lean}`i` is the affine coordinate
+{lean}`j` composed with $`y \mapsto 1 / y`, so a form pulled back along the coordinate {lean}`i` is,
+at {lean}`s`, the pullback along $`y \mapsto 1 / y` of the form pulled back along the coordinate
+{lean}`j`. -/
 theorem coe_mpullback_affineParam_apply_of_ne_zero {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℂ F] {k : ℕ} (α : SmoothForm 𝓘(ℝ, Fin 1 → ℂ) (ℙ ℂ (Fin 2 → ℂ)) F k)
     {i j : Fin 2} (hij : i ≠ j) {s : ℂ} (hs : s ≠ 0) :
@@ -117,8 +124,8 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F]
   {α : SmoothForm 𝓘(ℝ, Fin 1 → ℂ) (ℙ ℂ (Fin 2 → ℂ)) F 1}
 
 /-- The transformation law between the two affine coordinates: pulled back along them, a
-`(1,0)`-form becomes `c₁(t) dt` and `c₀(s) ds`, and on the overlap `s = 1 / t`, so
-`c₁(t) = -c₀(1 / t) / t²`, and symmetrically. -/
+$`(1,0)`-form becomes $`c_1(t) dt` and $`c_0(s) ds`, and on the overlap $`s = 1 / t`, so
+$`c_1(t) = -c_0(1 / t) / t^2`, and symmetrically. -/
 private theorem IsOfType.mpullback_affineParam_apply_inv
     (hα : α.IsOfType (ofComplexManifold (Fin 1 → ℂ) (ℙ ℂ (Fin 2 → ℂ))) 1 0) {i j : Fin 2}
     (hij : i ≠ j) {s : ℂ} (hs : s ≠ 0) :
@@ -138,8 +145,8 @@ private theorem IsOfType.mpullback_affineParam_apply_inv
   fin_cases k
   exact hD
 
-/-- **The projective line has no holomorphic one-forms.** A smooth one-form of type `(1,0)` on
-`ℂℙ¹ = ℙ ℂ (Fin 2 → ℂ)` whose `∂bar` vanishes is zero. -/
+/-- *The projective line has no holomorphic one-forms.* A smooth one-form of type $`(1,0)` on
+$`\mathbb{CP}^1` = {lean}`Projectivization ℂ (Fin 2 → ℂ)` whose $`\bar\partial` vanishes is zero. -/
 theorem IsOfType.eq_zero_of_delBar_eq_zero_projectivization
     (hα : α.IsOfType (ofComplexManifold (Fin 1 → ℂ) (ℙ ℂ (Fin 2 → ℂ))) 1 0)
     (hd : (ofComplexManifold (Fin 1 → ℂ) (ℙ ℂ (Fin 2 → ℂ))).delBar α = 0) : α = 0 := by

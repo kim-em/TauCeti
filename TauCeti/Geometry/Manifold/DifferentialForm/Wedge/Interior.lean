@@ -8,16 +8,18 @@ module
 public import TauCeti.Geometry.Manifold.DifferentialForm.Interior
 public import TauCeti.Geometry.Manifold.DifferentialForm.Wedge.Basic
 
+set_option doc.verso true
+
 /-!
 # Interior products and paired wedges of rough differential forms
 
-Insertion is an antiderivation of degree `-1` for a fibrewise paired wedge, with sign `(-1)`
-raised to the degree of the first factor. The displayed `Fin.cast` reindexes the first term
+Insertion is an antiderivation of degree $`-1` for a fibrewise paired wedge, with sign $`(-1)`
+raised to the degree of the first factor. The displayed {name}`Fin.cast` reindexes the first term
 along the arithmetic equality between the two parenthesizations of the degree sum.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Lemma 14.13.
+* John M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Lemma 14.13.
 -/
 
 public section
@@ -31,11 +33,11 @@ namespace TauCeti
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
   [TopologicalSpace M] [ChartedSpace H M] {I : ModelWithCorners ℝ E H}
 
-/-- Insertion is an antiderivation of degree `-1` for a fibrewise paired wedge.
+/-- Insertion is an antiderivation of degree $`-1` for a fibrewise paired wedge.
 
-The first term has degree `k + (l + 1)`, while the result of inserting into the original wedge
-is indexed by `k + 1 + l`; the displayed `Fin.cast` along the arithmetic equality
-`k + (l + 1) = k + 1 + l` reindexes the first term to the degree of the left-hand side.
+The first term has degree $`k + (l + 1)`, while the result of inserting into the original wedge
+is indexed by $`k + 1 + l`; the displayed {name}`Fin.cast` along the arithmetic equality
+$`k + (l + 1) = k + 1 + l` reindexes the first term to the degree of the left-hand side.
 The input fibres only need the continuity required by the topological currying theorem, while the
 output fibre has the additive and scalar continuity needed to form the paired wedge. -/
 theorem bundleInterior_wedgeWith_apply

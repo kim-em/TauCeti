@@ -15,43 +15,52 @@ import Mathlib.Analysis.Calculus.Deriv.Prod
 import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import TauCeti.Geometry.Manifold.Instances.Sphere.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Level-preserving rotations and boosts of `Sⁿ × ℝ`
+# Level-preserving rotations and boosts of $`S^n \times \mathbb{R}`
 
-Let `u` be a unit vector of a real inner product space `E` of dimension `n + 1`, let `α : ℝ → ℝ`
-be smooth, and let `Q : ℝ → E ≃ₗᵢ[ℝ] E` be a family of linear isometries depending smoothly on the
-parameter. Applying at level `s` the isometry `Q s` and then the boost of rapidity `α s` toward
-`u` (`TauCeti.sphereBoost`) defines a smooth map `TauCeti.boostRotate u α Q` of `ℝ × E`, which
-maps the unit sphere at each level to itself. Its inverse at level `s` is the boost of rapidity
-`-α s` followed by `(Q s)⁻¹`, so it defines a diffeomorphism of `Sⁿ × ℝ` preserving the levels
-(`TauCeti.boostRotateDiffeomorph`).
+Let $`u` be a unit vector of a real inner product space $`E` of dimension $`n + 1`, let
+$`\alpha : \mathbb{R} \to \mathbb{R}` be smooth, and let $`Q` (a family of linear isometric
+equivalences of $`E` over $`\mathbb{R}`, indexed by $`\mathbb{R}`) be a family of linear isometries
+depending smoothly on the parameter. Applying at level $`s` the isometry $`Q(s)` and then the boost
+of rapidity $`\alpha s` toward $`u` ({name}`TauCeti.sphereBoost`) defines a smooth map
+{forward_lean}`TauCeti.boostRotate u α Q` of $`\mathbb{R} \times E`, which maps the unit sphere
+at each level to itself. Its inverse at level $`s` is the boost of rapidity $`-\alpha s` followed by
+$`(Q s)^{-1}`, so it defines a diffeomorphism of $`S^n \times \mathbb{R}` preserving the levels
+({forward}`TauCeti.boostRotateDiffeomorph`).
 
-At a point `-u` fixed by every `Q s`, the boost stretches tangent vectors by `exp (α s)`, so the
-derivative of `boostRotate` there in a direction `(0, ξ)` is `exp (α s) • Q s ξ`
-(`TauCeti.fderiv_boostRotate_apply_zero`). A level-preserving family can thus prescribe both the
-direction and the speed of a family of tangent vectors at `-u`, one level at a time.
+At a point $`-u` fixed by every $`Q(s)`, the boost stretches tangent vectors by $`\exp(\alpha(s))`,
+so the derivative of {forward (full := TauCeti.boostRotate)}`boostRotate` there in a direction
+$`(0, \xi)` is $`\exp(\alpha(s)) \cdot Q(s)(\xi)`
+({forward}`TauCeti.fderiv_boostRotate_apply_zero`). A level-preserving family can thus prescribe
+both the direction and the speed of a family of tangent vectors at $`-u`, one level at a time.
 
 ## Main definitions
 
-* `TauCeti.boostRotate u α Q`: at level `s`, the linear isometry `Q s` followed by the boost of
-  rapidity `α s` toward `u`.
-* `TauCeti.boostRotateDiffeomorph`: the level-preserving diffeomorphism of `Sⁿ × ℝ` which
-  `boostRotate` defines.
+* the map {forward}`TauCeti.boostRotate` built from $`u`, $`\alpha` and $`Q`: at level $`s`, the
+  linear isometry $`Q(s)` followed by the boost of rapidity $`\alpha s` toward $`u`.
+* {forward}`TauCeti.boostRotateDiffeomorph`: the level-preserving diffeomorphism of
+  $`S^n \times \mathbb{R}` which {forward (full := TauCeti.boostRotate)}`boostRotate` defines.
 
 ## Main results
 
-* `TauCeti.norm_boostRotate`, `TauCeti.contDiffAt_boostRotate`: `boostRotate` maps the unit
-  sphere to itself and is smooth along `ℝ × Sⁿ`.
-* `TauCeti.coe_boostRotateDiffeomorph_apply_fst`, `TauCeti.boostRotateDiffeomorph_apply_snd`: the
-  two components of `boostRotateDiffeomorph`.
-* `TauCeti.hasDerivAt_boostRotate_comp`: the derivative of the rotation and boost along a curve
-  through the fixed point.
-* `TauCeti.exists_diffeomorph_apply_eq`: a level-preserving diffeomorphism of `Sⁿ × ℝ` turning a
-  smooth family of velocities at a fixed point into a single one.
-* `TauCeti.coe_boostRotateDiffeomorph_symm_apply_fst`,
-  `TauCeti.boostRotateDiffeomorph_symm_apply_snd`: the two components of its inverse.
-* `TauCeti.fderiv_boostRotate_apply_zero`: the derivative of `boostRotate` at its fixed point.
+* {forward}`TauCeti.norm_boostRotate`, {forward}`TauCeti.contDiffAt_boostRotate`:
+  {forward (full := TauCeti.boostRotate)}`boostRotate` maps the unit sphere to itself and is smooth
+  along $`\mathbb{R} \times S^n`.
+* {forward}`TauCeti.coe_boostRotateDiffeomorph_apply_fst`,
+  {forward}`TauCeti.boostRotateDiffeomorph_apply_snd`: the two components of
+  {forward (full := TauCeti.boostRotateDiffeomorph)}`boostRotateDiffeomorph`.
+* {forward}`TauCeti.hasDerivAt_boostRotate_comp`: the derivative of the rotation and boost along a
+  curve through the fixed point.
+* {forward}`TauCeti.exists_diffeomorph_apply_eq`: a level-preserving diffeomorphism of
+  $`S^n \times \mathbb{R}` turning a smooth family of velocities at a fixed point into a single one.
+* {forward}`TauCeti.coe_boostRotateDiffeomorph_symm_apply_fst`,
+  {forward}`TauCeti.boostRotateDiffeomorph_symm_apply_snd`: the two components of its inverse.
+* {forward}`TauCeti.fderiv_boostRotate_apply_zero`: the derivative of
+  {forward (full := TauCeti.boostRotate)}`boostRotate` at its fixed point.
 -/
 
 public section
@@ -66,23 +75,24 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {n : ℕ}
   [Fact (finrank ℝ E = n + 1)] {u : E} {α : ℝ → ℝ} {Q : ℝ → E ≃ₗᵢ[ℝ] E}
 
-/-- The linear isometry `Q s` followed by the boost of rapidity `α s` toward `u`, applied at level
-`s` to the vector `x`. -/
+/-- The linear isometry $`Q(s)` followed by the boost of rapidity $`\alpha s` toward {lean}`u`,
+applied at level $`s` to the vector $`x`. -/
 def boostRotate (u : E) (α : ℝ → ℝ) (Q : ℝ → E ≃ₗᵢ[ℝ] E) (p : ℝ × E) : E :=
   sphereBoost u (α p.1) (Q p.1 p.2)
 
-/-- At level `s`, `boostRotate` applies `Q s` and then the boost of rapidity `α s`. -/
+/-- At level {lean}`s`, {name}`boostRotate` applies {lean}`Q s` and then the boost of rapidity
+{lean}`α s`. -/
 @[simp]
 theorem boostRotate_apply (s : ℝ) (x : E) :
     boostRotate u α Q (s, x) = sphereBoost u (α s) (Q s x) :=
   (rfl)
 
-/-- `boostRotate` maps the unit sphere to itself. -/
+/-- {name}`boostRotate` maps the unit sphere to itself. -/
 theorem norm_boostRotate (hu : ‖u‖ = 1) (s : ℝ) {x : E} (hx : ‖x‖ = 1) :
     ‖boostRotate u α Q (s, x)‖ = 1 :=
   norm_sphereBoost hu (by rwa [LinearIsometryEquiv.norm_map]) _
 
-/-- The map `boostRotate` is smooth at every point of `ℝ × Sⁿ`. -/
+/-- The map {name}`boostRotate` is smooth at every point of $`\mathbb{R} \times S^n`. -/
 theorem contDiffAt_boostRotate (hu : ‖u‖ = 1) (hα : ContDiff ℝ ∞ α)
     (hQ : ContDiff ℝ ∞ fun p : ℝ × E => Q p.1 p.2) (s : ℝ) {x : E} (hx : ‖x‖ = 1) :
     ContDiffAt ℝ ∞ (boostRotate u α Q) (s, x) := by
@@ -90,9 +100,9 @@ theorem contDiffAt_boostRotate (hu : ‖u‖ = 1) (hα : ContDiff ℝ ∞ α)
   exact (contDiffAt_sphereBoost (cosh_add_sinh_mul_inner_pos hu hx' _).ne').comp (s, x)
     ((hα.comp contDiff_fst).prodMk hQ).contDiffAt
 
-/-- Level by level, the rotation `Q s` followed by the boost of rapidity `α s` toward the unit
-vector `u` is a diffeomorphism of `Sⁿ × ℝ` preserving the level `s`: its inverse at level `s` is
-the boost of rapidity `-α s` followed by `(Q s)⁻¹`. -/
+/-- Level by level, the rotation $`Q(s)` followed by the boost of rapidity $`\alpha s` toward the
+unit vector {lean}`u` is a diffeomorphism of $`S^n \times \mathbb{R}` preserving the level $`s`: its
+inverse at level $`s` is the boost of rapidity $`-\alpha s` followed by $`(Q s)^{-1}`. -/
 def boostRotateDiffeomorph (hu : ‖u‖ = 1) (hα : ContDiff ℝ ∞ α)
     (hQ : ContDiff ℝ ∞ fun p : ℝ × E => Q p.1 p.2) :
     (sphere (0 : E) 1 × ℝ) ≃ₘ^∞⟮(𝓡 n).prod 𝓘(ℝ), (𝓡 n).prod 𝓘(ℝ)⟯ (sphere (0 : E) 1 × ℝ) where
@@ -135,23 +145,23 @@ def boostRotateDiffeomorph (hu : ‖u‖ = 1) (hα : ContDiff ℝ ∞ α)
     exact (ContDiff.linearIsometryEquiv_symm_apply hQ).contMDiff.contMDiffAt.comp p
       ((contMDiff_snd p).prodMk_space hb)
 
-/-- The sphere component of `boostRotateDiffeomorph` is `boostRotate` at the level of the
-point. -/
+/-- The sphere component of {name}`boostRotateDiffeomorph` is {name}`boostRotate` at the level of
+the point. -/
 @[simp]
 theorem coe_boostRotateDiffeomorph_apply_fst (hu : ‖u‖ = 1) (hα : ContDiff ℝ ∞ α)
     (hQ : ContDiff ℝ ∞ fun p : ℝ × E => Q p.1 p.2) (p : sphere (0 : E) 1 × ℝ) :
     ((boostRotateDiffeomorph (n := n) hu hα hQ p).1 : E) = boostRotate u α Q (p.2, p.1) :=
   (rfl)
 
-/-- `boostRotateDiffeomorph` preserves the levels. -/
+/-- {name}`boostRotateDiffeomorph` preserves the levels. -/
 @[simp]
 theorem boostRotateDiffeomorph_apply_snd (hu : ‖u‖ = 1) (hα : ContDiff ℝ ∞ α)
     (hQ : ContDiff ℝ ∞ fun p : ℝ × E => Q p.1 p.2) (p : sphere (0 : E) 1 × ℝ) :
     (boostRotateDiffeomorph (n := n) hu hα hQ p).2 = p.2 :=
   (rfl)
 
-/-- The sphere component of the inverse of `boostRotateDiffeomorph` is the boost of rapidity
-`-α s` followed by `(Q s)⁻¹`, at the level `s` of the point. -/
+/-- The sphere component of the inverse of {name}`boostRotateDiffeomorph` is the boost of rapidity
+$`-\alpha s` followed by $`(Q s)^{-1}`, at the level $`s` of the point. -/
 @[simp]
 theorem coe_boostRotateDiffeomorph_symm_apply_fst (hu : ‖u‖ = 1) (hα : ContDiff ℝ ∞ α)
     (hQ : ContDiff ℝ ∞ fun p : ℝ × E => Q p.1 p.2) (p : sphere (0 : E) 1 × ℝ) :
@@ -159,15 +169,16 @@ theorem coe_boostRotateDiffeomorph_symm_apply_fst (hu : ‖u‖ = 1) (hα : Cont
       (Q p.2).symm (sphereBoost u (-α p.2) p.1) :=
   (rfl)
 
-/-- The inverse of `boostRotateDiffeomorph` preserves the levels. -/
+/-- The inverse of {name}`boostRotateDiffeomorph` preserves the levels. -/
 @[simp]
 theorem boostRotateDiffeomorph_symm_apply_snd (hu : ‖u‖ = 1) (hα : ContDiff ℝ ∞ α)
     (hQ : ContDiff ℝ ∞ fun p : ℝ × E => Q p.1 p.2) (p : sphere (0 : E) 1 × ℝ) :
     ((boostRotateDiffeomorph (n := n) hu hα hQ).symm p).2 = p.2 :=
   (rfl)
 
-/-- At a point `-u` fixed by every `Q s`, the derivative of `boostRotate` in a direction `(0, ξ)`
-with `Q s ξ` tangent to the sphere at `-u` is `Q s ξ` stretched by `exp (α s)`. -/
+/-- At a point $`-u` fixed by every {lean}`Q s`, the derivative of {name}`boostRotate` in a
+direction $`(0, \xi)` with {lean}`Q s ξ` tangent to the sphere at $`-u` is {lean}`Q s ξ` stretched
+by {lean}`exp (α s)`. -/
 theorem fderiv_boostRotate_apply_zero (hu : ‖u‖ = 1) (hα : ContDiff ℝ ∞ α)
     (hQ : ContDiff ℝ ∞ fun p : ℝ × E => Q p.1 p.2) (s : ℝ) (hQu : Q s (-u) = -u) {ξ : E}
     (hξ : ⟪Q s ξ, u⟫ = 0) :
@@ -187,10 +198,11 @@ theorem fderiv_boostRotate_apply_zero (hu : ‖u‖ = 1) (hα : ContDiff ℝ ∞
   rw [h]
   exact fderiv_sphereBoost_neg_self_apply hu _ hξ
 
-/-- The derivative at `(t, v)` of the rotation by `Q t` followed by the boost toward `-v` of
-rapidity `α t = log (‖W‖ / ‖A‖)`, in the direction `(0, A)` for `A` orthogonal to `v`, is `W`
-when `Q t` turns the direction of `A` into that of `W`. Read along a curve through `v` with
-velocity `A` at a fixed time, this gives the velocity of the image curve. -/
+/-- The derivative at $`(t, v)` of the rotation by {lean}`Q t` followed by the boost toward $`-v` of
+rapidity {lean}`α t = log (‖W‖ / ‖A‖)`, in the direction $`(0, A)` for {lean}`A` orthogonal to
+{lean}`v`, is {lean}`W` when {lean}`Q t` turns the direction of {lean}`A` into that of {lean}`W`.
+Read along a curve through {lean}`v` with velocity {lean}`A` at a fixed time, this gives the
+velocity of the image curve. -/
 theorem hasDerivAt_boostRotate_comp {v A W : E} {α : ℝ → ℝ}
     {Q : ℝ → E ≃ₗᵢ[ℝ] E} (hv' : ‖-v‖ = 1) (hα : ContDiff ℝ ∞ α)
     (hQ : ContDiff ℝ ∞ fun p : ℝ × E => Q p.1 p.2) {t : ℝ} (hQv : Q t v = v) (hAv : ⟪A, v⟫ = 0)
@@ -206,10 +218,11 @@ theorem hasDerivAt_boostRotate_comp {v A W : E} {α : ℝ → ℝ}
   rw [neg_neg, hαt, Real.exp_log (div_pos (norm_pos_iff.2 hW) (norm_pos_iff.2 hA0))] at hval
   rwa [hval, div_eq_mul_inv, mul_smul, hdir, smul_inv_smul₀ (norm_ne_zero_iff.2 hW)] at hD
 
-/-- **The rotation and boost.** For a smooth family `A t` of nonzero vectors orthogonal to the unit
-vector `v` (in dimension at least `3`), there is a diffeomorphism `Ψ` of `Sⁿ × ℝ` preserving the
-levels, which fixes the points over `v` and the levels where `A t = A 0`, and whose derivative
-turns the velocity `A t` of a curve through `v` at level `t` into `A 0`. -/
+/-- *The rotation and boost.* For a smooth family $`A(t)` of nonzero vectors orthogonal to the unit
+vector {lean}`v` (in dimension at least $`3`), there is a diffeomorphism $`\Psi` of
+$`S^n \times \mathbb{R}` preserving the levels, which fixes the points over {lean}`v` and the levels
+where $`A(t) = A(0)`, and whose derivative turns the velocity $`A(t)` of a curve through {lean}`v`
+at level $`t` into {lean}`A 0`. -/
 theorem exists_diffeomorph_apply_eq {v W : E} (hn : 3 ≤ n) (hv : ‖v‖ = 1) {A : ℝ → E}
     (hA : ContDiff ℝ ∞ A) (hA0 : ∀ t, A t ≠ 0) (hAv : ∀ t, ⟪A t, v⟫ = 0) (hAW : A 0 = W) :
     ∃ Ψ : (sphere (0 : E) 1 × ℝ) ≃ₘ^∞⟮(𝓡 n).prod 𝓘(ℝ), (𝓡 n).prod 𝓘(ℝ)⟯

@@ -9,21 +9,24 @@ public import TauCeti.Geometry.Manifold.Diffeomorph.Perturbation
 public import TauCeti.Analysis.Calculus.ContDiff.Cutoff
 public import TauCeti.Analysis.Calculus.ContDiff.Compact
 public import TauCeti.Analysis.Calculus.FDeriv.UniformConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cutoff corrections of nearby coordinate maps
 
-A `C^n` compactly supported cutoff extends local maps converging to the identity in value
-and first derivative to global `C^n` diffeomorphisms. Composing with an inverse limiting
+A $`C^n` compactly supported cutoff extends local maps converging to the identity in value
+and first derivative to global $`C^n` diffeomorphisms. Composing with an inverse limiting
 transition gives corrections that preserve the overlap domain. The construction works along
-an arbitrary filter of indices and any regularity order `n ≥ 1`.
+an arbitrary filter of indices and any regularity order $`n \ge 1`.
 
 ## Main results
 
-* `ContDiff.eventually_exists_cutoff_diffeomorph_of_contDiffAt`: a fixed cutoff extends
+* {forward}`ContDiff.eventually_exists_cutoff_diffeomorph_of_contDiffAt`: a fixed cutoff extends
   sufficiently close local maps to diffeomorphisms, with exact inner and outer agreement.
-* `IsOpen.eventually_exists_local_transition_correction`: correct convergent transition maps
-  and preserve their overlap domain.
+* {forward}`IsOpen.eventually_exists_local_transition_correction`: correct convergent transition
+  maps and preserve their overlap domain.
 
 ## References
 
@@ -41,8 +44,8 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E] {n : WithTop ℕ∞}
 
 /-- Eventually along the index filter, the cutoff perturbation
-`x ↦ x + χ x • (f k x - x)` is a global `C^n` diffeomorphism. It agrees with `f k`
-where `χ = 1` and is the identity off `tsupport χ`. -/
+$`x \mapsto x + \chi x \cdot (f k x - x)` is a global $`C^n` diffeomorphism. It agrees with $`f(k)`
+where $`\chi = 1` and is the identity off {lean}`tsupport χ`. -/
 theorem _root_.ContDiff.eventually_exists_cutoff_diffeomorph_of_contDiffAt
     {χ : E → ℝ} (hχ : ContDiff ℝ n χ) (hχcompact : HasCompactSupport χ)
     (hn : 1 ≤ n)
@@ -93,10 +96,12 @@ theorem _root_.ContDiff.eventually_exists_cutoff_diffeomorph_of_contDiffAt
   · intro x hx
     rw [he, image_eq_zero_of_notMem_tsupport hx, zero_smul, add_zero]
 
-/-- If `fseq` converges to `f` in value and first derivative uniformly on compact subsets of `U`,
-and `g : V → U` is a `C^n` right inverse of `f`, a cutoff supported in `V` eventually gives a
-`C^n` diffeomorphism `e = id + χ • (fseq k ∘ g - id)`. It agrees with `fseq k ∘ g` where `χ = 1`,
-fixes the complement of `tsupport χ`, and maps `V` onto itself. -/
+/-- If {lean}`fseq` converges to {lean}`f` in value and first derivative uniformly on compact
+subsets of {lean}`U`, and $`g : V \to U` is a $`C^n` right inverse of {lean}`f`, a cutoff supported
+in {lean}`V` eventually gives a $`C^n` diffeomorphism
+$`e = id + \chi \cdot (\operatorname{fseq}(k) \circ g - id)`. It agrees with
+$`\operatorname{fseq}(k) \circ g` where $`\chi = 1`, fixes the complement of {lean}`tsupport χ`, and
+maps {lean}`V` onto itself. -/
 theorem _root_.IsOpen.eventually_exists_local_transition_correction
     {ι : Type*} {l : Filter ι} {U V : Set E} (hU : IsOpen U) (hV : IsOpen V)
     {f g : E → E} (hf : DifferentiableOn ℝ f U) (hg : ContDiffOn ℝ n g V)

@@ -12,44 +12,51 @@ import Mathlib.Analysis.Calculus.ContDiff.RCLike
 import Mathlib.Analysis.Calculus.FDeriv.OfCompLeft
 import Mathlib.Analysis.Calculus.MeanValue
 import TauCeti.Analysis.Calculus.InverseFunctionTheorem.Parametric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lipschitz-small perturbations of the identity are diffeomorphisms
 
-If `u : E → E` is `K`-Lipschitz with `K < 1`, on a Banach space `E` over a nontrivially normed
-field, then `x ↦ x + u x` is a homeomorphism of `E` (`LipschitzWith.idAddHomeomorph`), because it
-approximates the identity (`ApproximatesLinearOn.toHomeomorph`); its inverse is
-`(1 - K)⁻¹`-Lipschitz. Its derivative `1 + Du` is invertible everywhere
-(`LipschitzWith.idAddFDerivEquiv`), so when `u` is also `C^n`, `1 ≤ n`, the inverse is `C^n`
-(`Homeomorph.contDiff_symm`) and `x ↦ x + u x` is a `C^n` diffeomorphism of `E`
-(`LipschitzWith.idAddDiffeomorph`).
+If $`u : E \to E` is $`K`-Lipschitz with $`K < 1`, on a Banach space $`E` over a nontrivially normed
+field, then $`x \mapsto x + u x` is a homeomorphism of $`E`
+({forward}`LipschitzWith.idAddHomeomorph`), because it approximates the identity
+({name}`ApproximatesLinearOn.toHomeomorph`); its inverse is $`(1 - K)^{-1}`-Lipschitz. Its
+derivative $`1 + Du` is invertible everywhere ({forward}`LipschitzWith.idAddFDerivEquiv`), so when
+$`u` is also $`C^n`, $`1 \le n`, the inverse is $`C^n` ({name}`Homeomorph.contDiff_symm`) and
+$`x \mapsto x + u x` is a $`C^n` diffeomorphism of $`E` ({forward}`LipschitzWith.idAddDiffeomorph`).
 
-Cutting off a translation in this way gives the standard local motions of a finite-dimensional
-real normed space `E`: for a ball `B(c, r)`, the maps `p ↦ p + ρ(p) • d`, with `ρ` a bump function
-supported in `B(c, r)` and equal to `1` near `c`, are `C^n` diffeomorphisms of `E` for `d` small,
-fix every point outside `B(c, r)` and carry `c` to `c + d`. After a further cut-off in `d`, they
-form a family of diffeomorphisms indexed by all of `E`, depending jointly smoothly on `d` and the
-point (`TauCeti.exists_diffeomorph_family_apply_eq_add`). Read in a chart, these are the local
-motions that move a point of a manifold continuously to every nearby point.
+Cutting off a translation in this way gives the standard local motions of a finite-dimensional real
+normed space $`E`: for a ball $`B(c, r)`, the maps $`p \mapsto p + \rho(p) \cdot d`, with $`\rho` a
+bump function supported in $`B(c, r)` and equal to $`1` near $`c`, are $`C^n` diffeomorphisms of
+$`E` for $`d` small, fix every point outside $`B(c, r)` and carry $`c` to $`c + d`. After a further
+cut-off in $`d`, they form a family of diffeomorphisms indexed by all of $`E`, depending jointly
+smoothly on $`d` and the point ({forward}`TauCeti.exists_diffeomorph_family_apply_eq_add`). Read in
+a chart, these are the local motions that move a point of a manifold continuously to every nearby
+point.
 
 ## Main results
 
-* `LipschitzWith.idAddHomeomorph`, `LipschitzWith.idAddDiffeomorph`: a map `u` which is
-  `K`-Lipschitz with `K < 1` makes `x ↦ x + u x` a homeomorphism, and a `C^n` diffeomorphism when
-  `u` is `C^n`; `LipschitzWith.hasFDerivAt_idAddHomeomorph_symm` gives the derivative of the
-  inverse.
-* `LipschitzWith.continuous_idAddHomeomorph_symm`: for a jointly continuous family `v p` of
-  `K`-Lipschitz maps, `K < 1`, the inverses of `x ↦ x + v p x` depend jointly continuously on
-  `(p, y)`.
-* `LipschitzWith.idAddSmulHomeomorph`, `LipschitzWith.continuous_idAddSmulHomeomorph_symm`,
-  `LipschitzWith.contDiffAt_idAddSmulHomeomorph_symm`: for scalars `‖w p‖ ≤ 1` depending on a
-  parameter `p`, the homeomorphisms `x ↦ x + w p • u x`, whose inverses depend jointly continuously
-  on `(p, y)`, and jointly `C^n` where `w` is `C^n` and `u` is `C^n` on an open set, by the
-  parametric inverse function theorem `ContDiffOn.parametric_invFunOn`.
-* `ContDiff.exists_diffeomorph_apply_eq_of_norm_fderiv_sub_id_le`: a uniformly small derivative
-  error supplies a global diffeomorphism over a real-like scalar field.
-* `TauCeti.exists_diffeomorph_family_apply_eq_add`: a jointly smooth family of diffeomorphisms of
-  `E` supported in a ball `B(c, r)` and carrying `c` to `c + d` for every small `d`.
+* {forward}`LipschitzWith.idAddHomeomorph`, {forward}`LipschitzWith.idAddDiffeomorph`: a map $`u`
+  which is $`K`-Lipschitz with $`K < 1` makes $`x \mapsto x + u x` a homeomorphism, and a $`C^n`
+  diffeomorphism when $`u` is $`C^n`; {forward}`LipschitzWith.hasFDerivAt_idAddHomeomorph_symm`
+  gives the derivative of the inverse.
+* {forward}`LipschitzWith.continuous_idAddHomeomorph_symm`: for a jointly continuous family $`v p`
+  of $`K`-Lipschitz maps, $`K < 1`, the inverses of $`x \mapsto x + v p x` depend jointly
+  continuously on $`(p, y)`.
+* {forward}`LipschitzWith.idAddSmulHomeomorph`,
+  {forward}`LipschitzWith.continuous_idAddSmulHomeomorph_symm`,
+  {forward}`LipschitzWith.contDiffAt_idAddSmulHomeomorph_symm`: for scalars $`\|w p\| \le 1`
+  depending on a parameter $`p`, the homeomorphisms $`x \mapsto x + w p \cdot u x`, whose inverses
+  depend jointly continuously on $`(p, y)`, and jointly $`C^n` where $`w` is $`C^n` and $`u` is
+  $`C^n` on an open set, by the parametric inverse function theorem
+  {name}`ContDiffOn.parametric_invFunOn`.
+* {forward}`ContDiff.exists_diffeomorph_apply_eq_of_norm_fderiv_sub_id_le`: a uniformly small
+  derivative error supplies a global diffeomorphism over a real-like scalar field.
+* {forward}`TauCeti.exists_diffeomorph_family_apply_eq_add`: a jointly smooth family of
+  diffeomorphisms of $`E` supported in a ball $`B(c, r)` and carrying $`c` to $`c + d` for every
+  small $`d`.
 -/
 
 public section
@@ -66,7 +73,7 @@ variable (𝕜 : Type*) [NontriviallyNormedField 𝕜] {E : Type*} [NormedAddCom
 
 omit [CompleteSpace E] in
 variable {𝕜} in
-/-- `x ↦ x + u x` approximates the identity with the Lipschitz constant of `u`. -/
+/-- $`x \mapsto x + u x` approximates the identity with the Lipschitz constant of {lean}`u`. -/
 theorem approximatesLinearOn_id_add (hlip : LipschitzWith K u) :
     ApproximatesLinearOn (fun x ↦ x + u x)
       ((ContinuousLinearEquiv.refl 𝕜 E : E ≃L[𝕜] E) : E →L[𝕜] E) univ K := by
@@ -76,14 +83,16 @@ theorem approximatesLinearOn_id_add (hlip : LipschitzWith K u) :
   simp
 
 omit [NormedSpace 𝕜 E] [CompleteSpace E] in
-/-- `x ↦ x + u x` is `(1 - K)⁻¹`-antilipschitz when `u` is `K`-Lipschitz with `K < 1`. -/
+/-- $`x \mapsto x + u x` is $`(1 - K)^{-1}`-antilipschitz when {lean}`u` is {lean}`K`-Lipschitz with
+$`K < 1`. -/
 theorem antilipschitzWith_id_add (hlip : LipschitzWith K u) (hK : K < 1) :
     AntilipschitzWith (1 - K)⁻¹ fun x ↦ x + u x := by
   simpa using AntilipschitzWith.id.add_lipschitzWith hlip (by simpa using hK)
 
-/-- **A Lipschitz-small perturbation of the identity is a homeomorphism.** If `u : E → E` is
-`K`-Lipschitz with `K < 1` on a Banach space `E`, then `x ↦ x + u x` is a homeomorphism of `E`.
-The field `𝕜` only enters the proof, through Mathlib's `ApproximatesLinearOn.toHomeomorph`. -/
+/-- *A Lipschitz-small perturbation of the identity is a homeomorphism.* If $`u : E \to E` is
+{lean}`K`-Lipschitz with $`K < 1` on a Banach space {lean}`E`, then $`x \mapsto x + u x` is a
+homeomorphism of {lean}`E`. The field {lean}`𝕜` only enters the proof, through Mathlib's
+{name}`ApproximatesLinearOn.toHomeomorph`. -/
 def idAddHomeomorph (hlip : LipschitzWith K u) (hK : K < 1) : E ≃ₜ E :=
   (approximatesLinearOn_id_add (𝕜 := 𝕜) hlip).toHomeomorph _ (by
     rcases subsingleton_or_nontrivial E with hE | hE
@@ -96,13 +105,13 @@ theorem coe_idAddHomeomorph (hlip : LipschitzWith K u) (hK : K < 1) :
     ⇑(hlip.idAddHomeomorph 𝕜 hK) = fun x ↦ x + u x :=
   (rfl)
 
-/-- The inverse of `x ↦ x + u x` is `(1 - K)⁻¹`-Lipschitz. -/
+/-- The inverse of $`x \mapsto x + u x` is $`(1 - K)^{-1}`-Lipschitz. -/
 theorem lipschitzWith_idAddHomeomorph_symm (hlip : LipschitzWith K u)
     (hK : K < 1) : LipschitzWith (1 - K)⁻¹ (hlip.idAddHomeomorph 𝕜 hK).symm :=
   (hlip.antilipschitzWith_id_add hK).to_rightInverse (hlip.idAddHomeomorph 𝕜 hK).apply_symm_apply
 
-/-- The derivative `1 + Du a` of `x ↦ x + u x` at `a`, as a continuous linear equivalence: it is
-`1 - (-Du a)` with `‖Du a‖ ≤ K < 1`. -/
+/-- The derivative $`1 + Du(a)` of $`x \mapsto x + u x` at {lean}`a`, as a continuous linear
+equivalence: it is $`1 - (-Du(a))` with $`\|Du(a)\| \le K < 1`. -/
 def idAddFDerivEquiv (hlip : LipschitzWith K u) (hK : K < 1) (a : E) : E ≃L[𝕜] E :=
   ContinuousLinearEquiv.unitsEquiv 𝕜 E (Units.oneSub (-fderiv 𝕜 u a) (by
     rw [norm_neg]
@@ -121,16 +130,16 @@ theorem idAddFDerivEquiv_apply (hlip : LipschitzWith K u) (hK : K < 1) (a v : E)
 
 variable {𝕜}
 
-/-- The derivative of `x ↦ x + u x` at a point where `u` is differentiable is
-`idAddFDerivEquiv`. -/
+/-- The derivative of $`x \mapsto x + u x` at a point where {lean}`u` is differentiable is
+{name}`idAddFDerivEquiv`. -/
 theorem hasFDerivAt_id_add (hlip : LipschitzWith K u) (hK : K < 1) {a : E}
     (hu : DifferentiableAt 𝕜 u a) :
     HasFDerivAt (fun x ↦ x + u x) (hlip.idAddFDerivEquiv 𝕜 hK a : E →L[𝕜] E) a := by
   rw [coe_idAddFDerivEquiv]
   exact (hasFDerivAt_id a).add hu.hasFDerivAt
 
-/-- The derivative of the inverse of `x ↦ x + u x` at `y` is the inverse of `1 + Du w`, where
-`w` is the preimage of `y`. -/
+/-- The derivative of the inverse of $`x \mapsto x + u x` at {lean}`y` is the inverse of
+$`1 + Du(w)`, where $`w` is the preimage of {lean}`y`. -/
 theorem hasFDerivAt_idAddHomeomorph_symm (hlip : LipschitzWith K u)
     (hK : K < 1) {y : E} (hu : DifferentiableAt 𝕜 u ((hlip.idAddHomeomorph 𝕜 hK).symm y)) :
     HasFDerivAt (hlip.idAddHomeomorph 𝕜 hK).symm
@@ -139,7 +148,7 @@ theorem hasFDerivAt_idAddHomeomorph_symm (hlip : LipschitzWith K u)
     (hlip.hasFDerivAt_id_add hK hu)
     (Filter.Eventually.of_forall (hlip.idAddHomeomorph 𝕜 hK).apply_symm_apply)
 
-/-- The inverse of `x ↦ x + u x` is `C^n` when `u` is `C^n`, `1 ≤ n`. -/
+/-- The inverse of $`x \mapsto x + u x` is $`C^n` when {lean}`u` is $`C^n`, $`1 \le n`. -/
 theorem contDiff_idAddHomeomorph_symm {n : WithTop ℕ∞}
     (hlip : LipschitzWith K u) (hK : K < 1) (hu : ContDiff 𝕜 n u) (hn : 1 ≤ n) :
     ContDiff 𝕜 n (hlip.idAddHomeomorph 𝕜 hK).symm :=
@@ -147,9 +156,9 @@ theorem contDiff_idAddHomeomorph_symm {n : WithTop ℕ∞}
     (fun a ↦ hlip.hasFDerivAt_id_add hK (hu.differentiable (zero_lt_one.trans_le hn).ne' a))
     (contDiff_id.add hu)
 
-/-- **A Lipschitz-small perturbation of the identity is a diffeomorphism.** If `u : E → E` is
-`C^n`, `1 ≤ n`, and `K`-Lipschitz with `K < 1`, on a Banach space `E`, then `x ↦ x + u x` is a
-`C^n` diffeomorphism of `E`. -/
+/-- *A Lipschitz-small perturbation of the identity is a diffeomorphism.* If $`u : E \to E` is
+$`C^n`, $`1 \le n`, and {lean}`K`-Lipschitz with $`K < 1`, on a Banach space {lean}`E`, then
+$`x \mapsto x + u x` is a $`C^n` diffeomorphism of {lean}`E`. -/
 def idAddDiffeomorph {n : WithTop ℕ∞} (hlip : LipschitzWith K u) (hK : K < 1)
     (hu : ContDiff 𝕜 n u) (hn : 1 ≤ n) : E ≃ₘ^n⟮𝓘(𝕜, E), 𝓘(𝕜, E)⟯ E where
   toEquiv := (hlip.idAddHomeomorph 𝕜 hK).toEquiv
@@ -179,7 +188,8 @@ section Family
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E : Type*} [NormedAddCommGroup E]
   [NormedSpace 𝕜 E] {u : E → E} {K : ℝ≥0}
 
-/-- Scaling a `K`-Lipschitz map by a scalar of norm at most one keeps it `K`-Lipschitz. -/
+/-- Scaling a {lean}`K`-Lipschitz map by a scalar of norm at most one keeps it {lean}`K`-Lipschitz.
+-/
 theorem const_smul_of_norm_le_one (hlip : LipschitzWith K u) {a : 𝕜} (ha : ‖a‖ ≤ 1) :
     LipschitzWith K fun x ↦ a • u x :=
   ((lipschitzWith_smul a).comp hlip).weaken
@@ -187,14 +197,15 @@ theorem const_smul_of_norm_le_one (hlip : LipschitzWith K u) {a : 𝕜} (ha : �
 
 variable [CompleteSpace E]
 
-/-- For a scalar `a` with `‖a‖ ≤ 1`, the homeomorphism `x ↦ x + a • u x` of `E` given by
-`LipschitzWith.idAddHomeomorph`, since `a • u` is again `K`-Lipschitz. -/
+/-- For a scalar {lean}`a` with $`\|a\| \le 1`, the homeomorphism $`x \mapsto x + a \cdot u x` of
+{lean}`E` given by {name}`LipschitzWith.idAddHomeomorph`, since $`a \cdot u` is again
+{lean}`K`-Lipschitz. -/
 def idAddSmulHomeomorph (hlip : LipschitzWith K u) (hK : K < 1) (a : 𝕜) (ha : ‖a‖ ≤ 1) :
     E ≃ₜ E :=
   (hlip.const_smul_of_norm_le_one ha).idAddHomeomorph 𝕜 hK
 
-/-- `LipschitzWith.idAddSmulHomeomorph` is `LipschitzWith.idAddHomeomorph` for the perturbation
-`a • u`, so the API of the latter applies to it. -/
+/-- {name}`LipschitzWith.idAddSmulHomeomorph` is {name}`LipschitzWith.idAddHomeomorph` for the
+perturbation $`a \cdot u`, so the API of the latter applies to it. -/
 theorem idAddSmulHomeomorph_def (hlip : LipschitzWith K u) (hK : K < 1) (a : 𝕜) (ha : ‖a‖ ≤ 1) :
     hlip.idAddSmulHomeomorph hK a ha = (hlip.const_smul_of_norm_le_one ha).idAddHomeomorph 𝕜 hK :=
   (rfl)
@@ -204,17 +215,18 @@ theorem coe_idAddSmulHomeomorph (hlip : LipschitzWith K u) (hK : K < 1) (a : �
     (ha : ‖a‖ ≤ 1) : ⇑(hlip.idAddSmulHomeomorph hK a ha) = fun x ↦ x + a • u x :=
   (rfl)
 
-/-- The inverse of `x ↦ x + a • u x` solves `x + a • u x = y`. -/
+/-- The inverse of $`x \mapsto x + a \cdot u x` solves $`x + a \cdot u x = y`. -/
 theorem idAddSmulHomeomorph_symm_add_smul (hlip : LipschitzWith K u) (hK : K < 1) (a : 𝕜)
     (ha : ‖a‖ ≤ 1) (y : E) :
     (hlip.idAddSmulHomeomorph hK a ha).symm y +
       a • u ((hlip.idAddSmulHomeomorph hK a ha).symm y) = y :=
   (hlip.idAddSmulHomeomorph hK a ha).apply_symm_apply y
 
-/-- **The inverses of a continuous family of perturbations depend continuously on the parameter
-and the point.** For maps `v p`, all `K`-Lipschitz with `K < 1` and jointly continuous in the
-parameter and the point, the map `(p, y) ↦ (x ↦ x + v p x)⁻¹ y` is continuous. By the antilipschitz
-bound, `‖(x ↦ x + v p x)⁻¹ y - a‖ ≤ (1 - K)⁻¹ ‖y - (a + v p a)‖` for every `a`. -/
+/-- *The inverses of a continuous family of perturbations depend continuously on the parameter and
+the point.* For maps $`v p`, all {lean}`K`-Lipschitz with $`K < 1` and jointly continuous in the
+parameter and the point, the map $`(p, y) \mapsto (x \mapsto x + v p x)^{-1} y` is continuous. By
+the antilipschitz bound,
+$`\|(x \mapsto x + v p x)^{-1} y - a\| \le (1 - K)^{-1} \|y - (a + v p a)\|` for every $`a`. -/
 theorem continuous_idAddHomeomorph_symm {X : Type*} [TopologicalSpace X] {v : X → E → E}
     (hlip : ∀ p, LipschitzWith K (v p)) (hK : K < 1)
     (hv : Continuous fun q : X × E ↦ v q.1 q.2) :
@@ -236,10 +248,10 @@ theorem continuous_idAddHomeomorph_symm {X : Type*} [TopologicalSpace X] {v : X 
   simpa using ((hc.tendsto q₀).mono_right (congrArg nhds h0).le).norm.const_mul
     (((1 - K)⁻¹ : ℝ≥0) : ℝ)
 
-/-- **The inverses of a continuous family of perturbations depend continuously on the parameter
-and the point.** For a continuous `w : X → 𝕜` with `‖w p‖ ≤ 1`, the map
-`(p, y) ↦ (x ↦ x + w p • u x)⁻¹ y` is continuous: the case `v p = w p • u` of
-`LipschitzWith.continuous_idAddHomeomorph_symm`. -/
+/-- *The inverses of a continuous family of perturbations depend continuously on the parameter and
+the point.* For a continuous $`w : X \to \mathbb{k}` with $`\|w p\| \le 1`, the map
+$`(p, y) \mapsto (x \mapsto x + w p \cdot u x)^{-1} y` is continuous: the case $`v p = w p \cdot u`
+of {name}`LipschitzWith.continuous_idAddHomeomorph_symm`. -/
 theorem continuous_idAddSmulHomeomorph_symm {X : Type*} [TopologicalSpace X]
     (hlip : LipschitzWith K u) (hK : K < 1) {w : X → 𝕜} (hw : Continuous w)
     (hw₁ : ∀ p, ‖w p‖ ≤ 1) :
@@ -255,11 +267,12 @@ variable {𝕂 : Type*} [RCLike 𝕂] {E : Type*} [NormedAddCommGroup E] [Normed
   [CompleteSpace E] {P : Type*} [NormedAddCommGroup P] [NormedSpace 𝕂 P] [CompleteSpace P]
   {u : E → E} {K : ℝ≥0} {n : WithTop ℕ∞}
 
-/-- **The inverses of a smooth family of perturbations are jointly smooth.** Let `w : P → 𝕂` be
-`C^n`, `1 ≤ n`, with `‖w p‖ ≤ 1`, and let `u` be `C^n` on an open set `U`. Then
-`(p, y) ↦ (x ↦ x + w p • u x)⁻¹ y` is `C^n` at every point `(p, y)` for which this inverse lies
-in `U`. This is the parametric inverse function theorem `ContDiffOn.parametric_invFunOn`, applied
-to `(p, x) ↦ x + w p • u x` on `P × U`. -/
+/-- *The inverses of a smooth family of perturbations are jointly smooth.* Let
+$`w : P \to \mathbb{K}` be $`C^n`, $`1 \le n`, with $`\|w p\| \le 1`, and let {lean}`u` be $`C^n` on
+an open set {lean}`U`. Then $`(p, y) \mapsto (x \mapsto x + w p \cdot u x)^{-1} y` is $`C^n` at
+every point $`(p, y)` for which this inverse lies in {lean}`U`. This is the parametric inverse
+function theorem {name}`ContDiffOn.parametric_invFunOn`, applied to
+$`(p, x) \mapsto x + w p \cdot u x` on $`P \times U`. -/
 theorem contDiffAt_idAddSmulHomeomorph_symm (hlip : LipschitzWith K u) (hK : K < 1)
     {w : P → 𝕂} (hw : ContDiff 𝕂 n w) (hw₁ : ∀ p, ‖w p‖ ≤ 1) {U : Set E} (hU : IsOpen U)
     (hu : ContDiffOn 𝕂 n u U) (hn : 1 ≤ n) {q : P × E}
@@ -324,10 +337,11 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
-/-- **Compactly supported translations.** Let `c` be a point of a finite-dimensional real normed
-space `E` and `r > 0`. There are `δ > 0` and a family `τ d`, `d ∈ E`, of `C^n` diffeomorphisms of
-`E`, `1 ≤ n`, such that `(d, p) ↦ τ d p` is `C^n`, every `τ d` fixes each point outside the ball
-`B(c, r)`, `τ 0` is the identity, and `τ d c = c + d` whenever `‖d‖ < δ`. -/
+/-- *Compactly supported translations.* Let {lean}`c` be a point of a finite-dimensional real normed
+space {lean}`E` and $`r > 0`. There are $`\delta > 0` and a family $`\tau d`, $`d \in E`, of $`C^n`
+diffeomorphisms of {lean}`E`, $`1 \le n`, such that $`(d, p) \mapsto \tau d p` is $`C^n`, every
+$`\tau d` fixes each point outside the ball $`B(c, r)`, $`\tau 0` is the identity, and
+$`\tau d c = c + d` whenever $`\|d\| < \delta`. -/
 theorem exists_diffeomorph_family_apply_eq_add (c : E) {r : ℝ} (hr : 0 < r) {n : ℕ∞}
     (hn : 1 ≤ n) :
     ∃ δ > 0, ∃ τ : E → E ≃ₘ^n⟮𝓘(ℝ, E), 𝓘(ℝ, E)⟯ E,

@@ -8,28 +8,34 @@ module
 public import TauCeti.Geometry.Manifold.DifferentialForm.ExtDeriv
 
 import TauCeti.Geometry.Manifold.DifferentialForm.Chart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coordinate expressions of actual manifold pullback
 
-The coordinate expression of a pullback uses the within-range derivative of the map composed
-with the inverse source chart. This is the actual manifold chain rule, including boundary
-points, and supplies the coefficient transport used in interval and product comparisons.
-In top degree, the coefficient of a pullback in a basis is the coordinate Jacobian determinant
-times the coefficient of the form; when the two manifolds are modelled on different spaces, the
-Jacobian is read in the source model through a linear equivalence of the model spaces.
-Pulling a flat form back along a preferred chart and reading it in the same chart recovers the
-flat form on the chart target, which is how flat constructions in a chart are moved to the
-manifold; conversely, evaluating a form `φ` on the chart source agrees with evaluating
-`φ.inChartAt α` on `mvfderiv I (extChartAt I α)` (`TauCeti.RoughForm.apply_eq_inChartAt_mvfderiv`).
-Along a map `f` from a normed space, continuous at `x`, this reads `φ` at `f x` on the derivatives
-of `f` as `φ.inChartAt α` on the derivatives of `extChartAt I α ∘ f`
-(`TauCeti.RoughForm.inChartAt_apply_fderiv_extChartAt_comp`).
-On the interior of the model range, the coordinate expression is the pullback along the inverse
-chart (`TauCeti.RoughForm.mpullback_extChartAt_symm_eq_inChartAt`).
-Near time `t`, the pullback along a family of maps which sends `y` into the chart at `y` at time `t`
-is the flat pullback along the family read in the chart at `y`
-(`TauCeti.RoughForm.eventuallyEq_mpullback_compContinuousLinearMap`).
+The coordinate expression of a pullback uses the within-range derivative of the map composed with
+the inverse source chart. This is the actual manifold chain rule, including boundary points, and
+supplies the coefficient transport used in interval and product comparisons. In top degree, the
+coefficient of a pullback in a basis is the coordinate Jacobian determinant times the coefficient of
+the form; when the two manifolds are modelled on different spaces, the Jacobian is read in the
+source model through a linear equivalence of the model spaces. Pulling a flat form back along a
+preferred chart and reading it in the same chart recovers the flat form on the chart target, which
+is how flat constructions in a chart are moved to the manifold; conversely, evaluating a form
+$`\varphi` on the chart source agrees with evaluating {name}`TauCeti.RoughForm.inChartAt` of
+$`\varphi` at $`\alpha` (written φ.inChartAt α) on
+$`\operatorname{mvfderiv}(I, \operatorname{extChartAt}(I, \alpha))`
+({forward}`TauCeti.RoughForm.apply_eq_inChartAt_mvfderiv`). Along a map $`f` from a normed space,
+continuous at $`x`, this reads $`\varphi` at $`f(x)` on the derivatives of $`f` as
+{name}`TauCeti.RoughForm.inChartAt` of $`\varphi` at $`\alpha` (written φ.inChartAt α) on the
+derivatives of $`\operatorname{extChartAt}(I, \alpha) \circ f`
+({forward}`TauCeti.RoughForm.inChartAt_apply_fderiv_extChartAt_comp`). On the interior of the model
+range, the coordinate expression is the pullback along the inverse chart
+({forward}`TauCeti.RoughForm.mpullback_extChartAt_symm_eq_inChartAt`). Near time $`t`, the pullback
+along a family of maps which sends $`y` into the chart at $`y` at time $`t` is the flat pullback
+along the family read in the chart at $`y`
+({forward}`TauCeti.RoughForm.eventuallyEq_mpullback_compContinuousLinearMap`).
 -/
 
 public section
@@ -76,9 +82,9 @@ theorem mpullback_extChartAt_symm_eq_inChartAt (φ : RoughForm I M F k) (α : M)
   refine (mpullback_apply _ φ z v).trans (Eq.trans ?_ (inChartAt_apply φ α z v).symm)
   rw [mfderivWithin_of_mem_nhds (mem_interior_iff_mem_nhds.mp hz)]
 
-/-- The within-set pullback of a form along a map `f` from a normed space, at a point `w` sent into
-the preferred chart at `c`, is the flat pullback of the coordinate expression of the form in that
-chart along the coordinate expression of `f`. -/
+/-- The within-set pullback of a form along a map {lean}`f` from a normed space, at a point
+{lean}`w` sent into the preferred chart at {lean}`c`, is the flat pullback of the coordinate
+expression of the form in that chart along the coordinate expression of {lean}`f`. -/
 theorem mpullbackWithin_eq_compContinuousLinearMap (φ : RoughForm I M F k) {f : E' → M}
     {s : Set E'} {w : E'} (c : M) (hfc : f w ∈ (extChartAt I c).source)
     (hf : MDifferentiableWithinAt 𝓘(ℝ, E') I f s w) (hs : UniqueDiffWithinAt ℝ s w) :
@@ -111,10 +117,10 @@ theorem mpullbackWithin_eq_compContinuousLinearMap (φ : RoughForm I M F k) {f :
   exact h.symm
 
 variable [IsManifold I' 1 M'] in
-/-- The coefficient of the pullback in a preferred source chart `β`, at a chart coordinate `z` whose
-image under `f` lies in the preferred chart at `α`, is the flat pullback of the coordinate
-expression of the form in the chart at `α` along the derivative of the coordinate expression
-of `f`. -/
+/-- The coefficient of the pullback in a preferred source chart {lean}`β`, at a chart coordinate
+{lean}`z` whose image under {lean}`f` lies in the preferred chart at {lean}`α`, is the flat pullback
+of the coordinate expression of the form in the chart at {lean}`α` along the derivative of the
+coordinate expression of {lean}`f`. -/
 theorem inChartAt_mpullback_eq_compContinuousLinearMap (ω : RoughForm I' M' F k) {f : M → M'}
     (β : M) (α : M') {z : E} (hz : z ∈ (extChartAt I β).target)
     (hf : MDifferentiableAt I I' f ((extChartAt I β).symm z))
@@ -137,9 +143,9 @@ theorem inChartAt_mpullback_eq_compContinuousLinearMap (ω : RoughForm I' M' F k
   simp only [Function.comp_apply]
 
 variable [IsManifold I' 1 M'] in
-/-- The pullback of a form at `x` along a map `f`, with `f x` in the preferred chart at `c`, is the
-flat pullback of the coordinate expression of the form in that chart along the coordinate
-expression of `f` from the preferred chart at `x`. -/
+/-- The pullback of a form at {lean}`x` along a map {lean}`f`, with {lean}`f x` in the preferred
+chart at {lean}`c`, is the flat pullback of the coordinate expression of the form in that chart
+along the coordinate expression of {lean}`f` from the preferred chart at {lean}`x`. -/
 theorem mpullback_eq_compContinuousLinearMap (ω : RoughForm I' M' F k) {f : M → M'} {x : M}
     (c : M') (hf : MDifferentiableAt I I' f x) (hfc : f x ∈ (extChartAt I' c).source) :
     mpullback I I' f ω x =
@@ -155,9 +161,10 @@ theorem mpullback_eq_compContinuousLinearMap (ω : RoughForm I' M' F k) {f : M �
   -- `TangentSpace I x` is definitionally the model space `E`, which is what `rfl` unfolds.
   rfl
 
-/-- Near time `t`, the pullback of a form at `y` along a family of maps `ψᵤ` which sends `y` into
-the chart at `c` at time `t` and is jointly `C¹` at `(t, y)` is the flat pullback of its chart
-expression at `c` along the family read from the chart at `y`. -/
+/-- Near time {lean}`t`, the pullback of a form at {lean}`y` along a family of maps $`\psi_u` which
+sends {lean}`y` into the chart at {lean}`c` at time {lean}`t` and is jointly $`C^1` at $`(t, y)` is
+the flat pullback of its chart expression at {lean}`c` along the family read from the chart at
+{lean}`y`. -/
 theorem eventuallyEq_mpullback_compContinuousLinearMap [I.Boundaryless] [IsManifold I' 1 M']
     (α : RoughForm I' M' F k) {ψ : ℝ → M → M'} {t : ℝ} {y : M} (c : M')
     (hψt : ψ t y ∈ (extChartAt I' c).source)
@@ -226,8 +233,9 @@ theorem inChartAt_mpullback_extChartAt (ω : RoughForm 𝓘(ℝ, E) E F k) (α :
   simp only [ContinuousLinearMap.comp_id, ContinuousLinearEquiv.coe_coe]
   exact congrArg (fun y : E ↦ ω y v) ((extChartAt I α).right_inv hz)
 
-/-- At any point `x` of `(extChartAt I α).source`, evaluating `φ` on tangent vectors agrees with
-evaluating `φ.inChartAt α` on their `mvfderiv` images under `extChartAt I α`. -/
+/-- At any point {lean}`x` of {lean}`(extChartAt I α).source`, evaluating {lean}`φ` on tangent
+vectors agrees with evaluating {lean}`φ.inChartAt α` on their {name}`mvfderiv` images under
+{lean}`extChartAt I α`. -/
 theorem apply_eq_inChartAt_mvfderiv (φ : RoughForm I M F k) {α x : M}
     (hx : x ∈ (extChartAt I α).source) (v : Fin k → TangentSpace I x) :
     φ x v =
@@ -259,9 +267,10 @@ theorem apply_eq_inChartAt_mvfderiv (φ : RoughForm I M F k) {α x : M}
     mvfderiv_apply_eq_fromTangentSpace_mfderiv_apply,
     NormedSpace.fromTangentSpace_apply]
 
-/-- **A form read in a chart, along a map.** Let `f : V → M` be continuous at `x`, with `f x` in
-the source of the preferred chart `e` at `α`. Then the form `φ` read in that chart, evaluated at
-`e (f x)` on the derivatives of `e ∘ f`, is `φ` evaluated at `f x` on the derivatives of `f`. -/
+/-- *A form read in a chart, along a map.* Let $`f : V \to M` be continuous at {lean}`x`, with
+{lean}`f x` in the source of the preferred chart $`e` at {lean}`α`. Then the form {lean}`φ` read in
+that chart, evaluated at $`e(f(x))` on the derivatives of $`e \circ f`, is {lean}`φ` evaluated at
+{lean}`f x` on the derivatives of {lean}`f`. -/
 theorem inChartAt_apply_fderiv_extChartAt_comp {V : Type*} [NormedAddCommGroup V]
     [NormedSpace ℝ V] (φ : RoughForm I M F k) (α : M) {f : V → M} {x : V}
     (hf : ContinuousAt f x) (hx : f x ∈ (extChartAt I α).source) (v : Fin k → V) :
@@ -283,10 +292,10 @@ variable {E E' H H' M N : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 /-- The coefficient of a pullback in a preferred chart of the source is the determinant of the
 coordinate expression of the map times the coefficient of the form in a preferred chart of the
-target. The two model spaces are compared through a continuous linear equivalence `C : E ≃ E'`:
-the determinant is that of the coordinate derivative followed by `C⁻¹`, and the target
-coefficient is taken in the basis `C ∘ b`. Derivatives are taken within the model range, so
-boundary and corner points are included. -/
+target. The two model spaces are compared through a continuous linear equivalence
+$`C : E \simeq E'`: the determinant is that of the coordinate derivative followed by $`C^{-1}`, and
+the target coefficient is taken in the basis $`C \circ b`. Derivatives are taken within the model
+range, so boundary and corner points are included. -/
 theorem inChartAt_mpullback_apply_basis_eq_det_mul (φ : RoughForm J N ℝ k)
     (b : Module.Basis (Fin k) ℝ E) (C : E ≃L[ℝ] E') {f : M → N} {β : M} {α : N} {x : M}
     (hx : x ∈ (extChartAt I β).source) (hfx : f x ∈ (extChartAt J α).source)

@@ -7,25 +7,30 @@ module
 
 public import TauCeti.Geometry.Manifold.DifferentialForm.Wedge.Smooth.Bundle
 public import TauCeti.Geometry.Manifold.VectorBundle.Hom.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regularity of wedge products of differential forms
 
-The paired wedge of two fixed-coefficient forms of class `C^n` is again of class `C^n`, for
+The paired wedge of two fixed-coefficient forms of class $`C^n` is again of class $`C^n`, for
 every continuous bilinear pairing of the coefficient spaces. These results specialize the
 bundle-valued smooth wedge to trivial coefficient bundles and a constant pairing. The constant
 pairing defines a smooth section of the bundle of bilinear maps.
 
-The relative statements use no derivative, so they hold within arbitrary subsets and at
-boundary and corner points. In particular smooth forms are closed under the paired wedge, and
-`TauCeti.SmoothForm.wedgeWith` and `TauCeti.SmoothForm.wedge` specialize
-`TauCeti.SmoothBundleForm.wedgeWith` (and thus `ContMDiffSection.wedgeWith` and
-`ContMDiffSection.wedge`, with conversion lemmas `wedgeWith_toContMDiffSection` and
-`wedge_toContMDiffSection`); these supply the product on de Rham cohomology.
+The relative statements use no derivative, so they hold within arbitrary subsets and at boundary and
+corner points. In particular smooth forms are closed under the paired wedge, and
+{forward}`TauCeti.SmoothForm.wedgeWith` and {forward}`TauCeti.SmoothForm.wedge` specialize
+{name}`TauCeti.SmoothBundleForm.wedgeWith` (and thus {name}`ContMDiffSection.wedgeWith` and
+{name}`ContMDiffSection.wedge`, with conversion lemmas
+{forward (full := TauCeti.SmoothForm.wedgeWith_toContMDiffSection)}`wedgeWith_toContMDiffSection`
+and {forward (full := TauCeti.SmoothForm.wedge_toContMDiffSection)}`wedge_toContMDiffSection`);
+these supply the product on de Rham cohomology.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Chapter 14.
+* John M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Chapter 14.
 -/
 
 public section
@@ -45,7 +50,7 @@ variable {E H M F₁ F₂ F₃ : Type*}
   [NormedAddCommGroup F₃] [NormedSpace ℝ F₃]
   [IsManifold I 1 M] {k l : ℕ} {n : WithTop ℕ∞} {s : Set M} {x : M}
 
-/-- The paired wedge of two `C^n` sections of the alternating bundle is a `C^n` section,
+/-- The paired wedge of two $`C^n` sections of the alternating bundle is a $`C^n` section,
 within an arbitrary subset. -/
 theorem _root_.ContMDiffWithinAt.wedgeWith_form
     {φ : RoughForm I M F₁ k} {ψ : RoughForm I M F₂ l}
@@ -61,7 +66,7 @@ theorem _root_.ContMDiffWithinAt.wedgeWith_form
     ContMDiffWithinAt.pairedWedge_bundle (fun _ ↦ μ.continuous₂)
       ((contMDiff_const_bundlePairing μ x).contMDiffWithinAt) hφ hψ
 
-/-- The paired wedge of two `C^n` sections of the alternating bundle is a `C^n` section on an
+/-- The paired wedge of two $`C^n` sections of the alternating bundle is a $`C^n` section on an
 arbitrary subset. -/
 theorem _root_.ContMDiffOn.wedgeWith_form
     {φ : RoughForm I M F₁ k} {ψ : RoughForm I M F₂ l}
@@ -74,8 +79,8 @@ theorem _root_.ContMDiffOn.wedgeWith_form
       (fun y ↦ TotalSpace.mk' (E [⋀^Fin (k + l)]→L[ℝ] F₃) y (φ.wedgeWith μ ψ y)) s :=
   fun x hx ↦ (hφ x hx).wedgeWith_form μ (hψ x hx)
 
-/-- The paired wedge of two sections of the alternating bundle that are `C^n` at a point is
-`C^n` at that point. -/
+/-- The paired wedge of two sections of the alternating bundle that are $`C^n` at a point is
+$`C^n` at that point. -/
 theorem _root_.ContMDiffAt.wedgeWith_form
     {φ : RoughForm I M F₁ k} {ψ : RoughForm I M F₂ l}
     (hφ : ContMDiffAt I (I.prod 𝓘(ℝ, E [⋀^Fin k]→L[ℝ] F₁)) n
@@ -87,7 +92,7 @@ theorem _root_.ContMDiffAt.wedgeWith_form
       (fun y ↦ TotalSpace.mk' (E [⋀^Fin (k + l)]→L[ℝ] F₃) y (φ.wedgeWith μ ψ y)) x :=
   ContMDiffWithinAt.wedgeWith_form hφ μ hψ
 
-/-- The paired wedge of two fixed-coefficient forms of class `C^n` is of class `C^n`. -/
+/-- The paired wedge of two fixed-coefficient forms of class $`C^n` is of class $`C^n`. -/
 theorem IsSmoothForm.wedgeWith (μ : F₁ →L[ℝ] F₂ →L[ℝ] F₃) {φ : RoughForm I M F₁ k}
     {ψ : RoughForm I M F₂ l} (hφ : IsSmoothForm I n φ) (hψ : IsSmoothForm I n ψ) :
     IsSmoothForm I n (φ.wedgeWith μ ψ) := by
@@ -96,7 +101,7 @@ theorem IsSmoothForm.wedgeWith (μ : F₁ →L[ℝ] F₂ →L[ℝ] F₃) {φ : R
     IsSmoothBundleForm.bundleWedgeWith (fun _ ↦ μ.continuous₂) (contMDiff_const_bundlePairing μ)
       ((isSmoothBundleForm_def n φ).mpr hφ) ((isSmoothBundleForm_def n ψ).mpr hψ)
 
-/-- The real wedge of two real-valued forms of class `C^n` is of class `C^n`. -/
+/-- The real wedge of two real-valued forms of class $`C^n` is of class $`C^n`. -/
 theorem IsSmoothForm.wedge {φ : RoughForm I M ℝ k} {ψ : RoughForm I M ℝ l}
     (hφ : IsSmoothForm I n φ) (hψ : IsSmoothForm I n ψ) : IsSmoothForm I n (φ.wedge ψ) := by
   rw [RoughForm.wedge_def]
@@ -123,7 +128,7 @@ theorem smoothForms_wedge_mem (φ : SmoothForm I M ℝ k) (ψ : SmoothForm I M �
 namespace SmoothForm
 
 /-- The paired wedge of smooth fixed-coefficient forms, as a bilinear map, obtained by specializing
-`SmoothBundleForm.wedgeWith` to the constant pairing `μ`. -/
+{name}`SmoothBundleForm.wedgeWith` to the constant pairing {lean}`μ`. -/
 def wedgeWith (μ : F₁ →L[ℝ] F₂ →L[ℝ] F₃) :
     SmoothForm I M F₁ k →ₗ[ℝ] SmoothForm I M F₂ l →ₗ[ℝ] SmoothForm I M F₃ (k + l) :=
   SmoothBundleForm.wedgeWith (fun _ ↦ μ) (fun _ ↦ μ.continuous₂) (contMDiff_const_bundlePairing μ)
@@ -147,7 +152,7 @@ theorem wedgeWith_apply (μ : F₁ →L[ℝ] F₂ →L[ℝ] F₃) (φ : SmoothFo
   rw [coe_wedgeWith, RoughForm.wedgeWith_apply]
 
 /-- Converting the smooth paired wedge of two forms to a section gives
-`ContMDiffSection.wedgeWith` of their converted sections. -/
+{name}`ContMDiffSection.wedgeWith` of their converted sections. -/
 @[simp]
 theorem wedgeWith_toContMDiffSection (μ : F₁ →L[ℝ] F₂ →L[ℝ] F₃) (φ : SmoothForm I M F₁ k)
     (ψ : SmoothForm I M F₂ l) :
@@ -219,8 +224,8 @@ theorem wedge_apply_zero_right (φ : SmoothForm I M ℝ k) (ψ : SmoothForm I M 
     (wedge φ ψ).val x v = φ.val x v * ψ.val x 0 := by
   rw [coe_wedge, RoughForm.wedge_apply_zero_right]
 
-/-- At each point `x`, wedging a smooth real-valued `k`-form on the right with a smooth zero-form
-scales its fibrewise alternating form by `ψ.1 x 0`. -/
+/-- At each point {lean}`x`, wedging a smooth real-valued {lean}`k`-form on the right with a smooth
+zero-form scales its fibrewise alternating form by {lean}`ψ.1 x 0`. -/
 theorem wedge_zero_right_apply_eq_smul (φ : SmoothForm I M ℝ k) (ψ : SmoothForm I M ℝ 0)
     (x : M) :
     (wedge φ ψ).val x = ψ.val x 0 • φ.val x := by
@@ -262,7 +267,7 @@ theorem wedgeWith_comm (μ : F₁ →L[ℝ] F₁ →L[ℝ] F₃)
     RoughForm.wedgeWith_comm μ hμ (φ : RoughForm I M F₁ k) (ψ : RoughForm I M F₁ l) x v
 
 /-- A symmetric coefficient pairing makes the smooth paired wedge of two one-forms
-antisymmetric: `μ(ψ ∧ φ) = -μ(φ ∧ ψ)`. -/
+antisymmetric: $`\mu(\psi \land \varphi) = -\mu(\varphi \land \psi)`. -/
 theorem wedgeWith_comm_one_one (μ : F₁ →L[ℝ] F₁ →L[ℝ] F₃) (hμ : ∀ a b, μ a b = μ b a)
     (φ ψ : SmoothForm I M F₁ 1) : wedgeWith μ ψ φ = -wedgeWith μ φ ψ :=
   Subtype.ext <| funext fun x ↦ ContinuousAlternatingMap.ext fun v ↦ by
@@ -270,8 +275,8 @@ theorem wedgeWith_comm_one_one (μ : F₁ →L[ℝ] F₁ →L[ℝ] F₃) (hμ : 
       Submodule.coe_neg, Pi.neg_apply, _root_.neg_apply]
 
 /-- An antisymmetric coefficient pairing, such as a Lie bracket, makes the smooth paired wedge
-graded-anticommutative: swapping a `k`-form and an `l`-form changes the wedge by the sign
-`-(-1) ^ (k * l)`. -/
+graded-anticommutative: swapping a {lean}`k`-form and an {lean}`l`-form changes the wedge by the
+sign $`-(-1)^{k \cdot l}`. -/
 theorem wedgeWith_comm_of_antisymm (μ : F₁ →L[ℝ] F₁ →L[ℝ] F₃)
     (hμ : ∀ a b, μ a b = -μ b a) (φ : SmoothForm I M F₁ k) (ψ : SmoothForm I M F₁ l) (x : M)
     (v : Fin (k + l) → TangentSpace I x) :
@@ -282,7 +287,7 @@ theorem wedgeWith_comm_of_antisymm (μ : F₁ →L[ℝ] F₁ →L[ℝ] F₃)
       (ψ : RoughForm I M F₁ l) x v
 
 /-- An antisymmetric coefficient pairing, such as a Lie bracket, makes the smooth paired wedge of
-two one-forms symmetric: `μ(ψ ∧ φ) = μ(φ ∧ ψ)`. -/
+two one-forms symmetric: $`\mu(\psi \land \varphi) = \mu(\varphi \land \psi)`. -/
 theorem wedgeWith_comm_one_one_of_antisymm (μ : F₁ →L[ℝ] F₁ →L[ℝ] F₃)
     (hμ : ∀ a b, μ a b = -μ b a) (φ ψ : SmoothForm I M F₁ 1) :
     wedgeWith μ ψ φ = wedgeWith μ φ ψ :=
@@ -298,8 +303,8 @@ theorem wedge_comm (φ : SmoothForm I M ℝ k) (ψ : SmoothForm I M ℝ l) (x : 
   simpa only [wedge, coe_wedgeWith, RoughForm.wedge_def] using
     RoughForm.wedge_comm (φ : RoughForm I M ℝ k) (ψ : RoughForm I M ℝ l) x v
 
-/-- Bundled graded commutativity of the smooth real-valued wedge: `φ ∧ ψ` equals `(-1) ^ (k * l)`
-times the degree transport of `ψ ∧ φ`. -/
+/-- Bundled graded commutativity of the smooth real-valued wedge: $`\varphi \land \psi` equals
+$`(-1)^{k \cdot l}` times the degree transport of $`\psi \land \varphi`. -/
 theorem wedge_eq_smul_cast_wedge_comm (φ : SmoothForm I M ℝ k) (ψ : SmoothForm I M ℝ l) :
     wedge φ ψ = (-1 : ℝ) ^ (k * l) •
       LinearEquiv.cast (R := ℝ) (M := fun q : ℕ ↦ SmoothForm I M ℝ q)
@@ -311,7 +316,7 @@ theorem wedge_eq_smul_cast_wedge_comm (φ : SmoothForm I M ℝ k) (ψ : SmoothFo
     cast_apply]
 
 /-- Graded commutativity of the smooth real-valued wedge of two forms of the same degree:
-`φ ∧ ψ = (-1) ^ (k * k) • ψ ∧ φ`. -/
+$`\varphi \land \psi = (-1)^{k \cdot k} \cdot \psi \land \varphi`. -/
 theorem wedge_eq_neg_one_pow_smul_wedge_comm (φ ψ : SmoothForm I M ℝ k) :
     wedge φ ψ = (-1 : ℝ) ^ (k * k) • wedge ψ φ := by
   rw [wedge_eq_smul_cast_wedge_comm, LinearEquiv.cast_apply, cast_eq]

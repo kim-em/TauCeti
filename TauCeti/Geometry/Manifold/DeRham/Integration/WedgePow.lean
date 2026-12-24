@@ -9,56 +9,63 @@ public import TauCeti.Geometry.Manifold.DeRham.PoincarePairing.Basic
 public import TauCeti.Geometry.Manifold.DifferentialForm.Integration.Regularity
 public import TauCeti.Geometry.Manifold.DifferentialForm.Wedge.Smooth.Pow
 public import Mathlib.Algebra.MvPolynomial.Degrees
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrals of wedge powers of affine families of cohomology classes
 
-Let `β` and `F₁, …, F_r` be smooth forms of degree `k` on a manifold `M`. For a parameter
-`c ∈ ℝ^r`, the wedge power `(β + Σ cᵢ Fᵢ) ^ m` is a sum of wedge products of `m` factors taken
-from `β, F₁, …, F_r`, the factor `Fᵢ` contributing a coefficient `cᵢ`. So every linear functional
-of `(β + Σ cᵢ Fᵢ) ^ m` is a polynomial in `c` of total degree at most `m`
-(`TauCeti.SmoothForm.exists_totalDegree_le_apply_wedgePow_add_sum_smul_eq_eval`). No closedness,
-commutativity of the wedge product or finite dimensionality is needed for this. On a compact
-oriented manifold of dimension `k * m` the integral of top forms is such a functional, so
-`c ↦ ∫_M (β + Σ cᵢ Fᵢ) ^ m` is a polynomial of total degree at most `m`
-(`TauCeti.SmoothForm.exists_totalDegree_le_integralTopForm_wedgePow_add_sum_smul_eq_eval`).
+Let $`\beta` and $`F_1, \ldots, F_r` be smooth forms of degree $`k` on a manifold $`M`. For a
+parameter $`c \in \mathbb{R}^r`, the wedge power $`(\beta + \Sigma c_i F_i)^m` is a sum of wedge
+products of $`m` factors taken from $`\beta, F_1, \ldots, F_r`, the factor $`F_i` contributing a
+coefficient $`c_i`. So every linear functional of $`(\beta + \Sigma c_i F_i)^m` is a polynomial in
+$`c` of total degree at most $`m`
+({forward}`TauCeti.SmoothForm.exists_totalDegree_le_apply_wedgePow_add_sum_smul_eq_eval`). No
+closedness, commutativity of the wedge product or finite dimensionality is needed for this. On a
+compact oriented manifold of dimension $`k \cdot m` the integral of top forms is such a functional,
+so $`c \mapsto \int_M (\beta + \Sigma c_i F_i)^m` is a polynomial of total degree at most $`m`
+({forward}`TauCeti.SmoothForm.exists_totalDegree_le_integralTopForm_wedgePow_add_sum_smul_eq_eval`).
 
-On a compact oriented boundaryless manifold this integral only depends on de Rham classes. If `φ`
-and `ψ` are closed and `φ - ψ` is exact, then `φ ^ m - ψ ^ m` is exact
-(`TauCeti.SmoothForm.wedgePow_sub_wedgePow_mem_exactForms`), so by Stokes' theorem
-`∫_M φ ^ m = ∫_M ψ ^ m` (`TauCeti.SmoothForm.integralTopForm_wedgePow_eq_of_sub_mem_exactForms`).
-Combining the two: if a family of closed forms `σ_c`, indexed by the points `c` of a set
-`U ⊆ ℝ^r`, has classes varying affinely, in the sense that `σ_c - (β + Σ cᵢ Fᵢ)` is exact,
+On a compact oriented boundaryless manifold this integral only depends on de Rham classes. If
+$`\varphi` and $`\psi` are closed and $`\varphi - \psi` is exact, then $`\varphi^m - \psi^m` is
+exact ({name}`TauCeti.SmoothForm.wedgePow_sub_wedgePow_mem_exactForms`), so by Stokes' theorem
+$`\int_M \varphi^m = \int_M \psi^m`
+({forward}`TauCeti.SmoothForm.integralTopForm_wedgePow_eq_of_sub_mem_exactForms`). Combining the
+two: if a family of closed forms $`\sigma_c`, indexed by the points $`c` of a set
+$`U \subseteq \mathbb{R}^r`, has classes varying affinely, in the sense that
+$`\sigma_c - (\beta + \Sigma c_i F_i)` is exact,
 
-`[σ_c] = [β] + Σ cᵢ [Fᵢ]` for `c ∈ U`,
+$`[\sigma_c] = [\beta] + \Sigma c_i [F_i]` for $`c \in U`,
 
-then `c ↦ ∫_M σ_c ^ m` agrees on `U` with a polynomial of total degree at most `m`
-(`TauCeti.SmoothForm.exists_totalDegree_le_integralTopForm_wedgePow_eq_eval_of_sub_mem_exactForms`).
-For two-forms on a manifold of dimension `2 m` this is the polynomial dependence of the symplectic
-volume on the cohomology class. It applies to the reduced spaces `M_c` of a Hamiltonian torus
+then $`c \mapsto \int_M \sigma_c^m` agrees on $`U` with a polynomial of total degree at most $`m`
+({forward}`TauCeti.SmoothForm.exists_totalDegree_le_integralTopForm_wedgePow_eq_eval_of_sub_mem_exactForms`).
+For two-forms on a manifold of dimension $`2 m` this is the polynomial dependence of the symplectic
+volume on the cohomology class. It applies to the reduced spaces $`M_c` of a Hamiltonian torus
 action over a chamber of regular values: identified with a fixed reduced space, their symplectic
 forms vary in cohomology by the Duistermaat–Heckman formula
-`[ω_c] = [ω_(c₀)] + ⟨c - c₀, [F]⟩`, `F` the curvature of the level bundle. Taking
-`β = ω_(c₀) - Σ c₀ᵢ Fᵢ`, the reduced volumes are then polynomial in `c` of degree at most the half
-dimension of the reduced space.
+$`[\omega_c] = [\omega_{c_0}] + \langle c - c_0, [F]\rangle`, $`F` the curvature of the level
+bundle. Taking $`\beta = \omega_{c_0} - \Sigma c_{0i} F_i`, the reduced volumes are then polynomial
+in $`c` of degree at most the half dimension of the reduced space.
 
 ## Main results
 
-* `TauCeti.SmoothForm.exists_totalDegree_le_apply_wedgePow_add_sum_smul_eq_eval`: a linear
-  functional of `(β + Σ cᵢ Fᵢ) ^ m` is a polynomial in `c` of total degree at most `m`.
-* `TauCeti.SmoothForm.exists_totalDegree_le_integralTopForm_wedgePow_add_sum_smul_eq_eval`: so is
-  the integral of `(β + Σ cᵢ Fᵢ) ^ m` over a compact oriented manifold.
-* `TauCeti.SmoothForm.integralTopForm_wedgePow_eq_of_sub_mem_exactForms`: on a compact oriented
-  boundaryless manifold, `∫_M φ ^ m` depends only on the class of the closed form `φ`.
-* `TauCeti.SmoothForm.exists_totalDegree_le_integralTopForm_wedgePow_eq_eval_of_sub_mem_exactForms`:
-  for a family of closed forms whose classes vary affinely, `∫_M σ_c ^ m` is polynomial in `c` of
-  total degree at most `m`.
+* {forward}`TauCeti.SmoothForm.exists_totalDegree_le_apply_wedgePow_add_sum_smul_eq_eval`: a linear
+  functional of $`(\beta + \Sigma c_i F_i)^m` is a polynomial in $`c` of total degree at most $`m`.
+* {forward}`TauCeti.SmoothForm.exists_totalDegree_le_integralTopForm_wedgePow_add_sum_smul_eq_eval`:
+  so is the integral of $`(\beta + \Sigma c_i F_i)^m` over a compact oriented manifold.
+* {forward}`TauCeti.SmoothForm.integralTopForm_wedgePow_eq_of_sub_mem_exactForms`: on a compact
+  oriented boundaryless manifold, $`\int_M \varphi^m` depends only on the class of the closed form
+  $`\varphi`.
+* {forward}`TauCeti.SmoothForm.exists_totalDegree_le_integralTopForm_wedgePow_eq_eval_of_sub_mem_exactForms`:
+  for a family of closed forms whose classes vary affinely, $`\int_M \sigma_c^m` is polynomial in
+  $`c` of total degree at most $`m`.
 
 ## References
 
 * J. J. Duistermaat and G. J. Heckman, *On the variation in the cohomology of the symplectic form
   of the reduced phase space*, Invent. Math. 69 (1982), 259–268.
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Section 30.3 (polynomial reduced volumes from the variation formula).
 -/
 
@@ -80,9 +87,10 @@ section Polynomial
 
 variable [IsManifold I 1 M]
 
-/-- **Linear functionals of wedge powers of an affine family are polynomial.** For smooth forms
-`β` and `F i` of degree `k` and a linear functional `L` on forms of degree `k * m`, the function
-`c ↦ L ((β + Σ cᵢ Fᵢ) ^ m)` is a polynomial in `c` of total degree at most `m`. -/
+/-- *Linear functionals of wedge powers of an affine family are polynomial.* For smooth forms
+{lean}`β` and $`F_i` of degree {lean}`k` and a linear functional {lean}`L` on forms of degree
+$`k \cdot m`, the function $`c \mapsto L ((\beta + \Sigma c_i F_i)^m)` is a polynomial in $`c` of
+total degree at most {lean}`m`. -/
 theorem exists_totalDegree_le_apply_wedgePow_add_sum_smul_eq_eval (β : SmoothForm I M ℝ k)
     (F : ι → SmoothForm I M ℝ k) (m : ℕ) (L : SmoothForm I M ℝ (k * m) →ₗ[ℝ] ℝ) :
     ∃ P : MvPolynomial ι ℝ, P.totalDegree ≤ m ∧
@@ -112,8 +120,9 @@ theorem exists_totalDegree_le_apply_wedgePow_add_sum_smul_eq_eval (β : SmoothFo
 
 variable [FiniteDimensional ℝ E] [CompactSpace M]
 
-/-- **The integral of a wedge power of an affine family is polynomial.** On a compact oriented
-manifold, `c ↦ ∫_M (β + Σ cᵢ Fᵢ) ^ m` is a polynomial in `c` of total degree at most `m`. -/
+/-- *The integral of a wedge power of an affine family is polynomial.* On a compact oriented
+manifold, $`c \mapsto \int_M (\beta + \Sigma c_i F_i)^m` is a polynomial in $`c` of total degree at
+most {lean}`m`. -/
 theorem exists_totalDegree_le_integralTopForm_wedgePow_add_sum_smul_eq_eval {m : ℕ}
     (o : Manifold.Orientation I M (Fin (k * m))) (β : SmoothForm I M ℝ k)
     (F : ι → SmoothForm I M ℝ k) :
@@ -130,9 +139,9 @@ section Cohomology
 variable [FiniteDimensional ℝ E] [IsManifold I ∞ M] [BoundarylessManifold I M] [T2Space M]
   [CompactSpace M]
 
-/-- **The integral of a wedge power depends only on the de Rham class.** On a compact oriented
-boundaryless manifold, if `φ` is closed and `φ - ψ` is exact, then
-`∫_M φ ^ m = ∫_M ψ ^ m`. -/
+/-- *The integral of a wedge power depends only on the de Rham class.* On a compact oriented
+boundaryless manifold, if {lean}`φ` is closed and $`\varphi - \psi` is exact, then
+$`\int_M \varphi^m = \int_M \psi^m`. -/
 theorem integralTopForm_wedgePow_eq_of_sub_mem_exactForms {m : ℕ}
     (o : Manifold.Orientation I M (Fin (k * m))) {φ ψ : SmoothForm I M ℝ k}
     (hφ : φ ∈ closedForms I M k) (h : φ - ψ ∈ exactForms I M k) :
@@ -142,11 +151,13 @@ theorem integralTopForm_wedgePow_eq_of_sub_mem_exactForms {m : ℕ}
   rwa [← integralTopFormₗ_apply, map_sub, integralTopFormₗ_apply, integralTopFormₗ_apply,
     sub_eq_zero] at h₀
 
-/-- **Polynomial volumes of an affine family of classes.** On a compact oriented boundaryless
-manifold, let `σ_c` be closed forms of degree `k`, indexed by the points `c` of a set `U ⊆ ℝ^ι`,
-whose de Rham classes vary affinely: `σ_c - (β + Σ cᵢ Fᵢ)` is exact for `c ∈ U`, that is
-`[σ_c] = [β] + Σ cᵢ [Fᵢ]` when `β` and the `Fᵢ` are closed. Then `c ↦ ∫_M σ_c ^ m` agrees on `U`
-with a polynomial of total degree at most `m`. -/
+/-- *Polynomial volumes of an affine family of classes.* On a compact oriented boundaryless
+manifold, let $`\sigma_c` be closed forms of degree {lean}`k`, indexed by the points $`c` of a set
+$`U \subseteq \mathbb{R}^{\iota}`, whose de Rham classes vary affinely:
+$`\sigma_c - (\beta + \Sigma c_i F_i)` is exact for $`c \in U`, that is
+$`[\sigma_c] = [\beta] + \Sigma c_i [F_i]` when {lean}`β` and the $`F_i` are closed. Then
+$`c \mapsto \int_M \sigma_c^m` agrees on {lean}`U` with a polynomial of total degree at most
+{lean}`m`. -/
 theorem exists_totalDegree_le_integralTopForm_wedgePow_eq_eval_of_sub_mem_exactForms {m : ℕ}
     (o : Manifold.Orientation I M (Fin (k * m))) {β : SmoothForm I M ℝ k}
     {F : ι → SmoothForm I M ℝ k} {U : Set (ι → ℝ)} {σ : (ι → ℝ) → SmoothForm I M ℝ k}

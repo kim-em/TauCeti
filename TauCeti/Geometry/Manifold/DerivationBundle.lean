@@ -15,6 +15,9 @@ import TauCeti.Geometry.Manifold.ContMDiffMap.ExtChartAt
 import TauCeti.Geometry.Manifold.Algebra.SmoothFunctions
 import TauCeti.Geometry.Manifold.ContMDiffMap.Hadamard
 import TauCeti.Geometry.Manifold.MFDeriv.Localized
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tangent vectors as point derivations
@@ -24,16 +27,17 @@ a canonical linear map from the ordinary tangent space to the algebraic point de
 
 ## Main results
 
-* `tangentToPointDerivation`: the point derivation associated to a tangent vector.
-* `tangentToPointDerivation_injective`: distinct tangent vectors induce distinct point derivations
-  on finite-dimensional Hausdorff real manifolds.
-* `tangentToPointDerivation_surjective`: at an interior point of a finite-dimensional Hausdorff
-  real manifold, every point derivation comes from a tangent vector.
-* `pointDerivationEquivTangentSpace`: the resulting canonical linear equivalence.
-* `PointDerivation.congr_of_eventuallyEq`: on a finite-dimensional Hausdorff real manifold, a point
-  derivation depends only on the germ of a smooth function at its basepoint.
-* `Derivation.apply_congr_of_eventuallyEq`: derivations of smooth functions are local operators.
-* `tangentToPointDerivation_mfderiv`: this association commutes with differentials.
+* {forward}`tangentToPointDerivation`: the point derivation associated to a tangent vector.
+* {forward}`tangentToPointDerivation_injective`: distinct tangent vectors induce distinct point
+  derivations on finite-dimensional Hausdorff real manifolds.
+* {forward}`tangentToPointDerivation_surjective`: at an interior point of a finite-dimensional
+  Hausdorff real manifold, every point derivation comes from a tangent vector.
+* {forward}`pointDerivationEquivTangentSpace`: the resulting canonical linear equivalence.
+* {forward}`PointDerivation.congr_of_eventuallyEq`: on a finite-dimensional Hausdorff real manifold,
+  a point derivation depends only on the germ of a smooth function at its basepoint.
+* {forward}`Derivation.apply_congr_of_eventuallyEq`: derivations of smooth functions are local
+  operators.
+* {forward}`tangentToPointDerivation_mfderiv`: this association commutes with differentials.
 -/
 
 public section
@@ -125,8 +129,8 @@ theorem tangentToPointDerivation_injective
   rw [hd] at hfv
   exact hfv
 
-/-- **Subtracting its value at the base point does not change a derivation**, since the constant
-subtracted off is annihilated by `D`. -/
+/-- *Subtracting its value at the base point does not change a derivation*, since the constant
+subtracted off is annihilated by {lean}`D`. -/
 private theorem derivation_sub_algebraMap {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] {x : E}
     (D : PointDerivation (modelWithCornersSelf ℝ E) x)
@@ -143,10 +147,11 @@ private theorem derivation_sub_algebraMap {E : Type*} [NormedAddCommGroup E]
     D.map_algebraMap s
   rw [hsub, hconst, sub_zero]
 
-/-- **The Leibniz rule collapses once the second factor vanishes at the base point.** Subtracting
-`q x` from `q` makes that factor vanish at `x`, and the Leibniz scalar action is evaluation at `x`,
-so the `D p` term drops out. What survives is `D q`, weighted by `p x` — the subtracted constant
-itself contributing nothing, being annihilated by `D`. -/
+/-- *The Leibniz rule collapses once the second factor vanishes at the base point.* Subtracting
+{lean}`q x` from {lean}`q` makes that factor vanish at {lean}`x`, and the Leibniz scalar action is
+evaluation at {lean}`x`, so the {lean}`D p` term drops out. What survives is {lean}`D q`, weighted
+by {lean}`p x` — the subtracted constant itself contributing nothing, being annihilated by
+{lean}`D`. -/
 private theorem derivation_mul_sub_algebraMap {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] {x : E}
     (D : PointDerivation (modelWithCornersSelf ℝ E) x)
@@ -249,8 +254,9 @@ theorem congr_of_eventuallyEq
 
 end PointDerivation
 
-/-- **Locality of derivations.** On a finite-dimensional Hausdorff real manifold, a derivation of
-`C^∞(M, ℝ)` evaluated at `x` depends only on the germ of the function at `x`. -/
+/-- *Locality of derivations.* On a finite-dimensional Hausdorff real manifold, a derivation of
+$`C^{\infty}(M, \mathbb{R})` evaluated at {lean}`x` depends only on the germ of the function at
+{lean}`x`. -/
 theorem Derivation.apply_congr_of_eventuallyEq
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}

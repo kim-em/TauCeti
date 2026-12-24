@@ -11,42 +11,47 @@ public import TauCeti.Geometry.Manifold.Instances.Sphere.Basic
 import Mathlib.Geometry.Manifold.Algebra.Structures
 import Mathlib.Geometry.Manifold.Instances.Icc
 import TauCeti.Geometry.Manifold.ContMDiff.Subtype
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The de Rham cohomology of a punctured space and of the complement of a ball
 
-Let `E` be a real inner product space of dimension `n + 1`. The punctured space `E \ {0}`, an
-open subset of `E`, deformation retracts onto the unit sphere `Sⁿ` of `E`: the inclusion
-`ι : Sⁿ → E \ {0}` and the radial projection `x ↦ x / ‖x‖` compose to the identity of the sphere
-in one order, and in the other order to a map joined to the identity of `E \ {0}` by the smooth
-straight-line homotopy `(x, t) ↦ ((1 - t) / ‖x‖ + t) • x`. Homotopy invariance therefore makes
-restriction to the sphere a linear equivalence
-`H^k_dR(E \ {0}) ≃ H^k_dR(Sⁿ)` in every degree
-(`TauCeti.deRhamCohomology.puncturedSpaceEquivSphere`).
+Let $`E` be a real inner product space of dimension $`n + 1`. The punctured space
+$`E \setminus \{0\}`, an open subset of $`E`, deformation retracts onto the unit sphere $`S^n` of
+$`E`: the inclusion $`\iota : S^n \to E \setminus \{0\}` and the radial projection
+$`x \mapsto x / \|x\|` compose to the identity of the sphere in one order, and in the other order to
+a map joined to the identity of $`E \setminus \{0\}` by the smooth straight-line homotopy
+$`(x, t) \mapsto ((1 - t) / \|x\| + t) \cdot x`. Homotopy invariance therefore makes restriction to
+the sphere a linear equivalence $`H^k_{dR}(E \setminus \{0\}) \simeq H^k_{dR}(S^n)` in every degree
+({forward}`TauCeti.deRhamCohomology.puncturedSpaceEquivSphere`).
 
-This is the input the Mayer–Vietoris computation of the cohomology of spheres needs: for the
-cover of `Sⁿ⁺¹` by the complements of the two poles, stereographic projection identifies the
-intersection with the punctured space `ℝⁿ⁺¹ \ {0}`, whose cohomology is that of `Sⁿ`.
+This is the input the Mayer–Vietoris computation of the cohomology of spheres needs: for the cover
+of $`S^{n+1}` by the complements of the two poles, stereographic projection identifies the
+intersection with the punctured space $`\mathbb{R}^{n+1} \setminus \{0\}`, whose cohomology is that
+of $`S^n`.
 
-More generally, for `r ≥ 0` the complement `E \ closedBall 0 r` of a closed ball deformation
-retracts onto the sphere of radius `r + 1`, so `H^k_dR(E \ closedBall 0 r) ≃ H^k_dR(Sⁿ)` as well
-(`TauCeti.deRhamCohomology.closedBallComplEquivSphere`). This is the region near infinity on which
-the primitive of a compactly supported closed form on `E` is examined.
+More generally, for $`r \ge 0` the complement $`E \setminus \operatorname{closedBall}(0, r)` of a
+closed ball deformation retracts onto the sphere of radius $`r + 1`, so
+$`H^k_{dR}(E \setminus \operatorname{closedBall}(0, r)) \simeq H^k_{dR}(S^n)` as well
+({forward}`TauCeti.deRhamCohomology.closedBallComplEquivSphere`). This is the region near infinity
+on which the primitive of a compactly supported closed form on $`E` is examined.
 
 ## Main declarations
 
-* `TauCeti.deRhamCohomology.puncturedSpaceEquivSphere`: restriction to the unit sphere is a
-  linear equivalence from the de Rham cohomology of `E \ {0}` to that of the unit sphere, with
-  inverse pullback along the radial projection `NormedSpace.normalize`.
-* `TauCeti.deRhamCohomology.closedBallComplEquivSphere`: pullback along the scaling
-  `x ↦ (r + 1) • x` of the unit sphere is a linear equivalence from the de Rham cohomology of
-  `E \ closedBall 0 r` to that of the unit sphere.
+* {forward}`TauCeti.deRhamCohomology.puncturedSpaceEquivSphere`: restriction to the unit sphere is a
+  linear equivalence from the de Rham cohomology of $`E \setminus \{0\}` to that of the unit sphere,
+  with inverse pullback along the radial projection {name}`NormedSpace.normalize`.
+* {forward}`TauCeti.deRhamCohomology.closedBallComplEquivSphere`: pullback along the scaling
+  $`x \mapsto (r + 1) \cdot x` of the unit sphere is a linear equivalence from the de Rham
+  cohomology of $`E \setminus \operatorname{closedBall}(0, r)` to that of the unit sphere.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Chapter 17, Theorem 17.21 (the
+* John M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Chapter 17, Theorem 17.21 (the
   cohomology of spheres).
-* R. Bott and L. W. Tu, *Differential Forms in Algebraic Topology*, GTM 82, §4.
+* R. Bott and L. W. Tu, _Differential Forms in Algebraic Topology_, GTM 82, §4.
 -/
 
 public section
@@ -63,9 +68,9 @@ namespace deRhamCohomology
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {n : ℕ}
   [Fact (finrank ℝ E = n + 1)]
 
-/-- The straight-line homotopy `(x, t) ↦ (1 - t) • (x / ‖x‖) + t • x` in `E \ {0}` from the
-radial projection onto the unit sphere to the identity. It equals
-`((1 - t) / ‖x‖ + t) • x`, whose scalar factor is positive. -/
+/-- The straight-line homotopy $`(x, t) \mapsto (1 - t) \cdot (x / \|x\|) + t \cdot x` in
+$`E \setminus \{0\}` from the radial projection onto the unit sphere to the identity. It equals
+$`((1 - t) / \|x\| + t) \cdot x`, whose scalar factor is positive. -/
 private def puncturedHomotopy
     (p : puncturedSpace E × Icc (0 : ℝ) 1) : puncturedSpace E :=
   ⟨(1 - (p.2 : ℝ)) • NormedSpace.normalize (p.1 : E) + (p.2 : ℝ) • (p.1 : E), by
@@ -88,10 +93,11 @@ private theorem contMDiff_puncturedHomotopy :
     (ht.smul (contMDiff_subtypeVal.comp contMDiff_fst))
 
 variable (E n) in
-/-- **The de Rham cohomology of a punctured space is that of the sphere.** For a real inner
-product space `E` of dimension `n + 1`, restriction to the unit sphere `Sⁿ` is a linear
-equivalence `H^k_dR(E \ {0}) ≃ H^k_dR(Sⁿ)` in every degree `k`; its inverse is pullback along the
-radial projection `x ↦ x / ‖x‖` (`TauCeti.deRhamCohomology.puncturedSpaceEquivSphere_symm_apply`).
+/-- *The de Rham cohomology of a punctured space is that of the sphere.* For a real inner product
+space {lean}`E` of dimension $`n + 1`, restriction to the unit sphere $`S^n` is a linear equivalence
+$`H^k_{dR}(E \setminus \{0\}) \simeq H^k_{dR}(S^n)` in every degree {lean}`k`; its inverse is
+pullback along the radial projection $`x \mapsto x / \|x\|`
+({forward}`TauCeti.deRhamCohomology.puncturedSpaceEquivSphere_symm_apply`).
 -/
 def puncturedSpaceEquivSphere (k : ℕ) :
     deRhamCohomology 𝓘(ℝ, E) (puncturedSpace E) k ≃ₗ[ℝ]
@@ -102,8 +108,8 @@ def puncturedSpaceEquivSphere (k : ℕ) :
     contMDiff_puncturedHomotopy (fun _ ↦ Subtype.ext (by simp [puncturedHomotopy]))
     (fun _ ↦ Subtype.ext (by simp [puncturedHomotopy])) k
 
-/-- The equivalence `TauCeti.deRhamCohomology.puncturedSpaceEquivSphere` is restriction to the unit
-sphere, that is, pullback along its inclusion into `E \ {0}`. -/
+/-- The equivalence {name}`TauCeti.deRhamCohomology.puncturedSpaceEquivSphere` is restriction to the
+unit sphere, that is, pullback along its inclusion into $`E \setminus \{0\}`. -/
 @[simp]
 theorem puncturedSpaceEquivSphere_apply (k : ℕ)
     (c : deRhamCohomology 𝓘(ℝ, E) (puncturedSpace E) k) :
@@ -113,8 +119,8 @@ theorem puncturedSpaceEquivSphere_apply (k : ℕ)
         contMDiff_coe_sphere_compl_zero k c :=
   equivOfHomotopy_apply ..
 
-/-- The inverse of `TauCeti.deRhamCohomology.puncturedSpaceEquivSphere` is pullback along the
-radial projection `x ↦ x / ‖x‖` of `E \ {0}` onto the unit sphere. -/
+/-- The inverse of {name}`TauCeti.deRhamCohomology.puncturedSpaceEquivSphere` is pullback along the
+radial projection $`x \mapsto x / \|x\|` of $`E \setminus \{0\}` onto the unit sphere. -/
 @[simp]
 theorem puncturedSpaceEquivSphere_symm_apply (k : ℕ)
     (c : deRhamCohomology (𝓡 n) (sphere (0 : E) 1) k) :
@@ -129,18 +135,19 @@ theorem puncturedSpaceEquivSphere_symm_apply (k : ℕ)
 
 /-! ### The complement of a closed ball
 
-For `r ≥ 0`, the complement `E \ closedBall 0 r` of the closed ball of radius `r` also deformation
-retracts onto a sphere, through the radial projection onto the sphere of radius `r + 1`: the
-straight-line homotopy `(x, t) ↦ ((1 - t) (r + 1)) • (x / ‖x‖) + t • x` has norm
-`(1 - t) (r + 1) + t ‖x‖ > r`. -/
+For $`r \ge 0`, the complement {forward_lean}`E \ closedBall 0 r` of the closed ball of radius $`r`
+also deformation retracts onto a sphere, through the radial projection onto the sphere of radius
+$`r + 1`: the straight-line homotopy
+$`(x, t) \mapsto ((1 - t) (r + 1)) \cdot (x / \|x\|) + t \cdot x` has norm
+$`(1 - t) (r + 1) + t \|x\| > r`. -/
 
 section ClosedBallCompl
 
 variable {r : ℝ}
 
 omit [Fact (finrank ℝ E = n + 1)] in
-/-- A point of the segment from `(r + 1) • (x / ‖x‖)` to `x` stays outside the closed ball of
-radius `r`, when `x` does. -/
+/-- A point of the segment from $`(r + 1) \cdot (x / \|x\|)` to {lean}`x` stays outside the closed
+ball of radius {lean}`r`, when {lean}`x` does. -/
 private theorem homotopy_mem_normExterior {x : E} (hx : x ∈ normExterior E r) (hr : 0 ≤ r) {t : ℝ}
     (ht₀ : 0 ≤ t) (ht₁ : t ≤ 1) :
     ((1 - t) * (r + 1)) • NormedSpace.normalize x + t • x ∈ normExterior E r := by
@@ -155,9 +162,9 @@ private theorem homotopy_mem_normExterior {x : E} (hx : x ∈ normExterior E r) 
   · nlinarith [mul_nonneg ht₀ (sub_nonneg.2 hnorm.le)]
   · linarith
 
-/-- The straight-line homotopy `(x, t) ↦ ((1 - t) (r + 1)) • (x / ‖x‖) + t • x` in
-`E \ closedBall 0 r` from the radial projection onto the sphere of radius `r + 1` to the
-identity. -/
+/-- The straight-line homotopy $`(x, t) \mapsto ((1 - t) (r + 1)) \cdot (x / \|x\|) + t \cdot x` in
+{forward_lean}`E \ closedBall 0 r` from the radial projection onto the sphere of radius $`r + 1` to
+the identity. -/
 private def closedBallComplHomotopy (hr : 0 ≤ r)
     (p : normExterior E r × Icc (0 : ℝ) 1) : normExterior E r :=
   ⟨((1 - (p.2 : ℝ)) * (r + 1)) • NormedSpace.normalize (p.1 : E) + (p.2 : ℝ) • (p.1 : E),
@@ -177,13 +184,13 @@ private theorem contMDiff_closedBallComplHomotopy (hr : 0 ≤ r) :
     (ht.smul (contMDiff_subtypeVal.comp contMDiff_fst))
 
 variable (E n) in
-/-- **The de Rham cohomology of the complement of a closed ball is that of the sphere.** For a
-real inner product space `E` of dimension `n + 1` and `r ≥ 0`, pullback along the scaling
-`x ↦ (r + 1) • x` of the unit sphere `Sⁿ` into `E \ closedBall 0 r` is a linear equivalence
-`H^k_dR(E \ closedBall 0 r) ≃ H^k_dR(Sⁿ)` in every degree `k`
-(`TauCeti.deRhamCohomology.closedBallComplEquivSphere_apply`); its inverse is pullback along the
-radial projection `x ↦ x / ‖x‖`
-(`TauCeti.deRhamCohomology.closedBallComplEquivSphere_symm_apply`). -/
+/-- *The de Rham cohomology of the complement of a closed ball is that of the sphere.* For a real
+inner product space {lean}`E` of dimension $`n + 1` and $`r \ge 0`, pullback along the scaling
+$`x \mapsto (r + 1) \cdot x` of the unit sphere $`S^n` into {forward_lean}`E \ closedBall 0 r` is a
+linear equivalence $`H^k_{dR}(E \setminus \operatorname{closedBall}(0, r)) \simeq H^k_{dR}(S^n)` in
+every degree {lean}`k` ({forward}`TauCeti.deRhamCohomology.closedBallComplEquivSphere_apply`); its
+inverse is pullback along the radial projection $`x \mapsto x / \|x\|`
+({forward}`TauCeti.deRhamCohomology.closedBallComplEquivSphere_symm_apply`). -/
 def closedBallComplEquivSphere (hr : 0 ≤ r) (k : ℕ) :
     deRhamCohomology 𝓘(ℝ, E) (normExterior E r) k ≃ₗ[ℝ]
       deRhamCohomology (𝓡 n) (sphere (0 : E) 1) k :=
@@ -209,8 +216,9 @@ def closedBallComplEquivSphere (hr : 0 ≤ r) (k : ℕ) :
       simp [closedBallComplHomotopy])
     (fun _ ↦ Subtype.ext (by simp [closedBallComplHomotopy])) k
 
-/-- The equivalence `TauCeti.deRhamCohomology.closedBallComplEquivSphere` is pullback along the
-scaling `x ↦ (r + 1) • x` of the unit sphere into the complement of the closed ball. -/
+/-- The equivalence {name}`TauCeti.deRhamCohomology.closedBallComplEquivSphere` is pullback along
+the scaling $`x \mapsto (r + 1) \cdot x` of the unit sphere into the complement of the closed ball.
+-/
 @[simp]
 theorem closedBallComplEquivSphere_apply (hr : 0 ≤ r) (k : ℕ)
     (c : deRhamCohomology 𝓘(ℝ, E) (normExterior E r) k) :
@@ -224,8 +232,9 @@ theorem closedBallComplEquivSphere_apply (hr : 0 ≤ r) (k : ℕ)
         k c :=
   equivOfHomotopy_apply ..
 
-/-- The inverse of `TauCeti.deRhamCohomology.closedBallComplEquivSphere` is pullback along the
-radial projection `x ↦ x / ‖x‖` of the complement of the closed ball onto the unit sphere. -/
+/-- The inverse of {name}`TauCeti.deRhamCohomology.closedBallComplEquivSphere` is pullback along the
+radial projection $`x \mapsto x / \|x\|` of the complement of the closed ball onto the unit sphere.
+-/
 @[simp]
 theorem closedBallComplEquivSphere_symm_apply (hr : 0 ≤ r) (k : ℕ)
     (c : deRhamCohomology (𝓡 n) (sphere (0 : E) 1) k) :

@@ -7,53 +7,57 @@ module
 
 public import TauCeti.Geometry.Manifold.Diffeomorph.GraphCutoff
 import TauCeti.Analysis.Calculus.Incidence.GraphTranslate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Making a piece of a graph transverse to a linear subspace by a small diffeomorphism
 
-Let `E` and `F` be finite-dimensional real normed spaces, `b : E → F` a map which is `C^n`,
-`1 ≤ n`, on an open set `U`, `K ⊆ U` a compact set and `L` a linear subspace of `E × F`. This file
-moves the graph of `b` over `K` by a `C^n` diffeomorphism of `E × F`, as small as wanted in `C¹`
-and supported in a prescribed neighbourhood `W` of that graph, onto the graph over `K` of a smooth
-map `b'` whose graph is transverse to `L`: at every `x` with `(x, b' x) ∈ L`,
+Let $`E` and $`F` be finite-dimensional real normed spaces, $`b : E \to F` a map which is $`C^n`,
+$`1 \le n`, on an open set $`U`, $`K \subseteq U` a compact set and $`L` a linear subspace of
+$`E \times F`. This file moves the graph of $`b` over $`K` by a $`C^n` diffeomorphism of
+$`E \times F`, as small as wanted in $`C^1` and supported in a prescribed neighbourhood $`W` of that
+graph, onto the graph over $`K` of a smooth map $`b'` whose graph is transverse to $`L`: at every
+$`x` with $`(x, b' x) \in L`,
 
-`range (id × Db'(x)) ⊔ L = ⊤`
+$`\operatorname{range}(\operatorname{id} \times Db'(x)) \sqcup L = \top`
 
-(see *Main results* below).
+(see _Main results_ below).
 
-The construction keeps the regularity `n` of `b` and needs no Morse–Sard threshold for it.
+The construction keeps the regularity $`n` of $`b` and needs no Morse–Sard threshold for it.
 
-* **Smoothing the source and translating against `L`.** A smooth map `g` is `C¹`-close to `b` on
-  a compact neighbourhood of `K`, and almost every vertical translate `g + v` has graph
-  transverse to `L`. Since `g` is smooth, the Morse–Sard threshold holds whatever the dimensions,
-  and a small such `v` exists. Then `b' = g + v` is smooth, transverse to `L`, and `C¹`-close to
-  `b` near `K` (`ContDiffOn.exists_contDiff_norm_sub_lt_and_range_id_prod_fderiv_sup_eq_top`).
-  Only the source map is smoothed; `L` is unchanged.
-* **Extending the displacement.** The graph cutoff map
-  `(x, y) ↦ (x, y + χ (x, y) • (b' x - b x))` of a cutoff `χ` equal to `1` on the graph of `b`
-  over `K` (`TauCeti.graphCutoffMap`) carries that graph onto the graph of `b'` over `K`, and for
-  `b'` close enough to `b` in `C¹` it is a `C^n` diffeomorphism whose displacement is `ε`-Lipschitz
-  (`TauCeti.exists_cutoff_forall_graphCutoffMap`).
+* *Smoothing the source and translating against $`L`.* A smooth map $`g` is $`C^1`-close to $`b` on
+  a compact neighbourhood of $`K`, and almost every vertical translate $`g + v` has graph transverse
+  to $`L`. Since $`g` is smooth, the Morse–Sard threshold holds whatever the dimensions, and a small
+  such $`v` exists. Then $`b' = g + v` is smooth, transverse to $`L`, and $`C^1`-close to $`b` near
+  $`K` ({name}`ContDiffOn.exists_contDiff_norm_sub_lt_and_range_id_prod_fderiv_sup_eq_top`). Only
+  the source map is smoothed; $`L` is unchanged.
+* *Extending the displacement.* The graph cutoff map
+  $`(x, y) \mapsto (x, y + \chi (x, y) \cdot (b' x - b x))` of a cutoff $`\chi` equal to $`1` on the
+  graph of $`b` over $`K` ({name}`TauCeti.graphCutoffMap`) carries that graph onto the graph of
+  $`b'` over $`K`, and for $`b'` close enough to $`b` in $`C^1` it is a $`C^n` diffeomorphism whose
+  displacement is $`\varepsilon`-Lipschitz ({name}`TauCeti.exists_cutoff_forall_graphCutoffMap`).
 
-The diffeomorphism preserves the vertical fibres `{x} × F`, moves no point by more than `ε`, and
-its displacement has compact support inside `W`. So applied in coordinates in which a level set of
-a stable manifold of a gradient flow is the linear subspace `L` and the matching level set of an
-unstable manifold is a graph, it makes a compact piece of the second transverse to the first by a
-`C¹`-small ambient diffeomorphism. Transversality over `K` is `C¹`-open
-(`IsCompact.exists_pos_forall_range_id_prod_fderiv_sup_eq_top`), so later perturbations which are
-small enough in `C¹` keep it.
+The diffeomorphism preserves the vertical fibres $`\{x\} \times F`, moves no point by more than
+$`\varepsilon`, and its displacement has compact support inside $`W`. So applied in coordinates in
+which a level set of a stable manifold of a gradient flow is the linear subspace $`L` and the
+matching level set of an unstable manifold is a graph, it makes a compact piece of the second
+transverse to the first by a $`C^1`-small ambient diffeomorphism. Transversality over $`K` is
+$`C^1`-open ({name}`IsCompact.exists_pos_forall_range_id_prod_fderiv_sup_eq_top`), so later
+perturbations which are small enough in $`C^1` keep it.
 
 ## Main results
 
-* `exists_contDiff_range_id_prod_fderiv_sup_eq_top_and_diffeomorph_image_graphOn_eq_graphOn`:
-  a `C¹`-small `C^n` diffeomorphism supported near the graph of `b` over `K` carries it onto a piece
-  of a smooth graph transverse to `L`.
+* {forward (full := TauCeti.exists_contDiff_range_id_prod_fderiv_sup_eq_top_and_diffeomorph_image_graphOn_eq_graphOn)}`exists_contDiff_range_id_prod_fderiv_sup_eq_top_and_diffeomorph_image_graphOn_eq_graphOn`:
+  a $`C^1`-small $`C^n` diffeomorphism supported near the graph of $`b` over $`K` carries it onto a
+  piece of a smooth graph transverse to $`L`.
 
 ## References
 
-* M. W. Hirsch, *Differential Topology*, Graduate Texts in Mathematics 33, Springer, 1976,
+* M. W. Hirsch, _Differential Topology_, Graduate Texts in Mathematics 33, Springer, 1976,
   Chapter 3, §2 (transversality is dense and open).
-* J. Palis and W. de Melo, *Geometric Theory of Dynamical Systems*, Springer, 1982, Chapter 3
+* J. Palis and W. de Melo, _Geometric Theory of Dynamical Systems_, Springer, 1982, Chapter 3
   (genericity of Morse–Smale vector fields: transversality of stable and unstable manifolds by
   local perturbations).
 -/
@@ -68,13 +72,14 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
 
 namespace TauCeti
 
-/-- **A small diffeomorphism makes a compact piece of a graph transverse to a linear subspace.**
-Let `b : E → F` be `C^n`, `1 ≤ n`, on an open set `U`, let `K ⊆ U` be compact, let `W` be an open
-neighbourhood of the graph of `b` over `K`, and let `L` be a linear subspace of `E × F`. For every
-`ε > 0` there are a smooth map `b' : E → F`, whose graph is transverse to `L` at every point of
-incidence, and a `C^n` diffeomorphism `h` of `E × F` carrying the graph of `b` over `K` onto that
-of `b'`. It preserves the vertical fibres, its displacement `h - id` has compact support inside
-`W`, and it is `ε`-Lipschitz and bounded by `ε`. -/
+/-- *A small diffeomorphism makes a compact piece of a graph transverse to a linear subspace.* Let
+$`b : E \to F` be $`C^n`, $`1 \le n`, on an open set {lean}`U`, let $`K \subseteq U` be compact, let
+{lean}`W` be an open neighbourhood of the graph of {lean}`b` over {lean}`K`, and let {lean}`L` be a
+linear subspace of $`E \times F`. For every $`\varepsilon > 0` there are a smooth map
+$`b' : E \to F`, whose graph is transverse to {lean}`L` at every point of incidence, and a $`C^n`
+diffeomorphism $`h` of $`E \times F` carrying the graph of {lean}`b` over {lean}`K` onto that of
+$`b'`. It preserves the vertical fibres, its displacement $`h - \operatorname{id}` has compact
+support inside {lean}`W`, and it is {lean}`ε`-Lipschitz and bounded by {lean}`ε`. -/
 theorem exists_contDiff_range_id_prod_fderiv_sup_eq_top_and_diffeomorph_image_graphOn_eq_graphOn
     {n : ℕ∞} (hn : 1 ≤ n) {U K : Set E} {W : Set (E × F)} {b : E → F} (hU : IsOpen U)
     (hb : ContDiffOn ℝ n b U) (hK : IsCompact K) (hKU : K ⊆ U) (hW : IsOpen W)

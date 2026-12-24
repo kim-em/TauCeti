@@ -8,15 +8,18 @@ module
 public import TauCeti.Geometry.Manifold.DifferentialForm.Dolbeault.ComplexManifold
 public import TauCeti.Algebra.Homology.ModuleCat.Basic
 public import Mathlib.Algebra.Homology.Embedding.Extend
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Dolbeault complex and its cohomology
 
-For each fixed holomorphic degree `p`, the smooth forms of types `(p,q)` with differential
-`∂bar` form a nonnegative cochain complex in `ModuleCat ℂ`. Its cohomology is Mathlib's
-categorical homology, with a complex-linear class map from the `∂bar`-closed forms. Every
-class has a representative, and a representative has zero class exactly when it is
-`∂bar`-exact. In degree zero, exact forms are zero. The quotient of closed forms by exact
+For each fixed holomorphic degree $`p`, the smooth forms of types $`(p,q)` with differential
+$`\bar{\partial}` form a nonnegative cochain complex in {lean}`ModuleCat ℂ`. Its cohomology is
+Mathlib's categorical homology, with a complex-linear class map from the $`\bar{\partial}`-closed
+forms. Every class has a representative, and a representative has zero class exactly when it is
+$`\bar{\partial}`-exact. In degree zero, exact forms are zero. The quotient of closed forms by exact
 forms is identified complex-linearly with this same categorical cohomology.
 
 Type forms are submodules of the generic smooth form carrier, not a new form carrier.
@@ -25,19 +28,21 @@ compactness of the manifold is needed.
 
 A holomorphic map, a smooth map of the underlying real manifolds whose differential is
 complex-linear, induces by pullback of type forms a cochain map of Dolbeault complexes
-(`TauCeti.dolbeaultComplex.map`), contravariantly functorial in the map. This follows the cochain
-map `TauCeti.deRhamComplex.map` of `TauCeti.Geometry.Manifold.DeRham.Map`.
+({forward}`TauCeti.dolbeaultComplex.map`), contravariantly functorial in the map. This follows the
+cochain map {name (scope := "TauCeti.Geometry.Manifold.DeRham.Map")}`TauCeti.deRhamComplex.map` of
+{module -checked}`TauCeti.Geometry.Manifold.DeRham.Map`.
 
-The Dolbeault complex is indexed by `ℕ`. Extended by zero to negative degrees along
-`ComplexShape.embeddingUpNat`, its term of degree `q` is identified with the type forms of type
-`(p,q)` (`TauCeti.dolbeaultComplex.extendXEquiv`); in these coordinates the differential is `∂bar`
-and the extended cochain map of a holomorphic map is pullback.
+The Dolbeault complex is indexed by $`\mathbb{N}`. Extended by zero to negative degrees along
+{name}`ComplexShape.embeddingUpNat`, its term of degree $`q` is identified with the type forms of
+type $`(p,q)` ({forward}`TauCeti.dolbeaultComplex.extendXEquiv`); in these coordinates the
+differential is $`\bar{\partial}` and the extended cochain map of a holomorphic map is pullback.
 
 ## References
 
-* Daniel Huybrechts, *Complex Geometry: An Introduction*, Sections 1.3 and 2.6.
-* Mathlib's `CochainComplex.of` and `HomologicalComplex.homology` supply the complex and
-  cohomology; the concrete class-map API is `HomologicalComplex.moduleCatCohomologyClassOfIso`.
+* Daniel Huybrechts, _Complex Geometry: An Introduction_, Sections 1.3 and 2.6.
+* Mathlib's {name}`CochainComplex.of` and {name}`HomologicalComplex.homology` supply the complex and
+  cohomology; the concrete class-map API is
+  {name}`HomologicalComplex.moduleCatCohomologyClassOfIso`.
 -/
 
 public section
@@ -57,7 +62,8 @@ open SmoothAlmostComplexStructure
 
 variable (E M F)
 
-/-- The Dolbeault complex of forms of holomorphic degree `p`, with coefficients in `F`. -/
+/-- The Dolbeault complex of forms of holomorphic degree {lean}`p`, with coefficients in {lean}`F`.
+-/
 def dolbeaultComplex (p : ℕ) : CochainComplex (ModuleCat ℂ) ℕ :=
   CochainComplex.of
     (fun q ↦ ModuleCat.of ℂ ((ofComplexManifold E M).typeForms (F := F) p q))
@@ -66,13 +72,14 @@ def dolbeaultComplex (p : ℕ) : CochainComplex (ModuleCat ℂ) ℕ :=
 
 variable {E M F}
 
-/-- The degree-`q` term of the Dolbeault complex is the complex module of type-`(p,q)` forms. -/
+/-- The degree-{lean}`q` term of the Dolbeault complex is the complex module of type-$`(p,q)` forms.
+-/
 def dolbeaultComplexXIso (p q : ℕ) :
     (dolbeaultComplex E M F p).X q ≅
       ModuleCat.of ℂ ((ofComplexManifold E M).typeForms (F := F) p q) :=
   Iso.refl _
 
-/-- Under the canonical identifications of terms, the differential is `∂bar`. -/
+/-- Under the canonical identifications of terms, the differential is $`\bar{\partial}`. -/
 @[reassoc]
 theorem dolbeaultComplex_d (p q : ℕ) :
     (dolbeaultComplex E M F p).d q (q + 1) ≫ (dolbeaultComplexXIso p (q + 1)).hom =
@@ -100,13 +107,13 @@ namespace Dolbeault
 
 variable (E M F)
 
-/-- The complex submodule of smooth type-`(p,q)` forms annihilated by `∂bar`. -/
+/-- The complex submodule of smooth type-$`(p,q)` forms annihilated by $`\bar{\partial}`. -/
 def closedForms (p q : ℕ) :
     Submodule ℂ ((ofComplexManifold E M).typeForms (F := F) p q) :=
   LinearMap.ker ((ofComplexManifold E M).delBarType p q)
 
-/-- The `∂bar`-exact forms: zero in degree zero, and derivatives of type-`(p,q)` forms in
-antiholomorphic degree `q+1`. -/
+/-- The $`\bar{\partial}`-exact forms: zero in degree zero, and derivatives of type-$`(p,q)` forms
+in antiholomorphic degree $`q+1`. -/
 def exactForms (p : ℕ) :
     (q : ℕ) → Submodule ℂ ((ofComplexManifold E M).typeForms (F := F) p q)
   | 0 => ⊥
@@ -114,7 +121,8 @@ def exactForms (p : ℕ) :
 
 variable {E M F}
 
-/-- A type form is closed exactly when its underlying smooth form has vanishing `∂bar`. -/
+/-- A type form is closed exactly when its underlying smooth form has vanishing $`\bar{\partial}`.
+-/
 @[simp]
 theorem mem_closedForms (p q : ℕ)
     (φ : (ofComplexManifold E M).typeForms (F := F) p q) :
@@ -153,7 +161,7 @@ theorem mem_exactForms_of_eq_delBar {p q n : ℕ} (hq : q = n + 1)
   subst q
   exact (mem_exactForms_succ p n φ).mpr ⟨α, hφ.symm⟩
 
-/-- Every `∂bar`-exact form is `∂bar`-closed. -/
+/-- Every $`\bar{\partial}`-exact form is $`\bar{\partial}`-closed. -/
 theorem exactForms_le_closedForms (p q : ℕ) :
     exactForms E M F p q ≤ closedForms E M F p q := by
   cases q with
@@ -193,7 +201,7 @@ private theorem mem_exactForms_iff_complex (p q : ℕ)
     ((ofComplexManifold E M).delBarType p) (dolbeaultComplex_d p)
     (exactForms_zero p) (fun _ ↦ rfl) q φ
 
-/-- The complex-linear cohomology class map on `∂bar`-closed type forms. -/
+/-- The complex-linear cohomology class map on $`\bar{\partial}`-closed type forms. -/
 def mk (p q : ℕ) : closedForms E M F p q →ₗ[ℂ] dolbeaultCohomology E M F p q :=
   (dolbeaultComplex E M F p).moduleCatCohomologyClassOfIso
     (fun q ↦ (ofComplexManifold E M).typeForms (F := F) p q) (closedForms E M F p)
@@ -224,13 +232,13 @@ theorem mk_eq_moduleCatHomologyClass (p q : ℕ) :
       HomologicalComplex.moduleCatHomologyClass_apply]
     rfl
 
-/-- Every Dolbeault cohomology class has a `∂bar`-closed representative. -/
+/-- Every Dolbeault cohomology class has a $`\bar{\partial}`-closed representative. -/
 theorem mk_surjective (p q : ℕ) : Function.Surjective (mk (E := E) (M := M) (F := F) p q) := by
   exact (dolbeaultComplex E M F p).moduleCatCohomologyClassOfIso_surjective
     (fun q ↦ (ofComplexManifold E M).typeForms (F := F) p q) (closedForms E M F p)
     (dolbeaultComplexXIso p) (mem_closedForms_iff_complex p) q
 
-/-- A closed type form represents zero exactly when it is `∂bar`-exact. -/
+/-- A closed type form represents zero exactly when it is $`\bar{\partial}`-exact. -/
 @[simp]
 theorem mk_eq_zero_iff (p q : ℕ) (φ : closedForms E M F p q) :
     mk p q φ = 0 ↔ φ.val ∈ exactForms E M F p q :=
@@ -297,9 +305,9 @@ variable {E₁ E₂ E₃ : Type u} [NormedAddCommGroup E₁] [NormedSpace ℂ E�
 
 namespace dolbeaultComplex
 
-/-- The cochain map of Dolbeault complexes induced by a holomorphic map `f`, given as a smooth
+/-- The cochain map of Dolbeault complexes induced by a holomorphic map {lean}`f`, given as a smooth
 map of the underlying real manifolds whose differential is complex-linear: in each degree it is
-pullback of type forms along `f`. -/
+pullback of type forms along {lean}`f`. -/
 def map {f : M₁ → M₂} (hf : ContMDiff 𝓘(ℝ, E₁) 𝓘(ℝ, E₂) ∞ f)
     (hJ : IsPseudoholomorphic (ofComplexManifold E₁ M₁) (ofComplexManifold E₂ M₂) f) (p : ℕ) :
     dolbeaultComplex E₂ M₂ F p ⟶ dolbeaultComplex E₁ M₁ F p :=
@@ -327,7 +335,7 @@ theorem map_f {f : M₁ → M₂} (hf : ContMDiff 𝓘(ℝ, E₁) 𝓘(ℝ, E₂
   simp [map]
 
 /-- The induced cochain map, on a type form read through the canonical identification of the
-degree-`q` term, is pullback of that form. -/
+degree-{lean}`q` term, is pullback of that form. -/
 theorem map_f_inv_apply {f : M₁ → M₂} (hf : ContMDiff 𝓘(ℝ, E₁) 𝓘(ℝ, E₂) ∞ f)
     (hJ : IsPseudoholomorphic (ofComplexManifold E₁ M₁) (ofComplexManifold E₂ M₂) f)
     (p q : ℕ) (φ : (ofComplexManifold E₂ M₂).typeForms (F := F) p q) :
@@ -368,7 +376,7 @@ end dolbeaultComplex
 
 end Map
 
-/-! ### The Dolbeault complex extended by zero to `ℤ` -/
+/-! ### The Dolbeault complex extended by zero to $`\mathbb{Z}` -/
 
 namespace dolbeaultComplex
 
@@ -377,14 +385,14 @@ open HomologicalComplex
 variable {E M F}
 
 variable (E M F) in
-/-- The degree-`n` term of the Dolbeault complex extended by zero, for `n = q`, is the module of
-type-`(p,q)` forms. -/
+/-- The degree-{lean}`n` term of the Dolbeault complex extended by zero, for $`n = q`, is the module
+of type-$`(p,q)` forms. -/
 def extendXEquiv (p q : ℕ) (n : ℤ) (hn : (q : ℤ) = n) :
     ((dolbeaultComplex E M F p).extend ComplexShape.embeddingUpNat).X n ≃ₗ[ℂ]
       (ofComplexManifold E M).typeForms (F := F) p q :=
   ((extendXIso _ _ (i := q) (by simp [← hn])) ≪≫ dolbeaultComplexXIso p q).toLinearEquiv
 
-/-- `extendXEquiv` is the composite of the canonical identifications. -/
+/-- {name}`extendXEquiv` is the composite of the canonical identifications. -/
 theorem extendXEquiv_apply (p q : ℕ) (n : ℤ) (hn : (q : ℤ) = n)
     (x : ((dolbeaultComplex E M F p).extend ComplexShape.embeddingUpNat).X n) :
     extendXEquiv E M F p q n hn x =
@@ -393,7 +401,7 @@ theorem extendXEquiv_apply (p q : ℕ) (n : ℤ) (hn : (q : ℤ) = n)
           (by simp [← hn])).hom x) :=
   (rfl)
 
-/-- The inverse of `extendXEquiv` is the inverse of the canonical identifications. -/
+/-- The inverse of {name}`extendXEquiv` is the inverse of the canonical identifications. -/
 theorem extendXEquiv_symm_apply (p q : ℕ) (n : ℤ) (hn : (q : ℤ) = n)
     (α : (ofComplexManifold E M).typeForms (F := F) p q) :
     (extendXEquiv E M F p q n hn).symm α =
@@ -401,8 +409,8 @@ theorem extendXEquiv_symm_apply (p q : ℕ) (n : ℤ) (hn : (q : ℤ) = n)
         (by simp [← hn])).inv ((dolbeaultComplexXIso p q).inv α) :=
   (rfl)
 
-/-- In the coordinates `extendXEquiv`, the differential of the extended Dolbeault complex is
-`∂bar`. -/
+/-- In the coordinates {name}`extendXEquiv`, the differential of the extended Dolbeault complex is
+$`\bar{\partial}`. -/
 theorem extend_d_extendXEquiv_symm (p q : ℕ) (n m : ℤ) (hn : (q : ℤ) = n) (hm : n + 1 = m)
     (α : (ofComplexManifold E M).typeForms (F := F) p q) :
     ((dolbeaultComplex E M F p).extend ComplexShape.embeddingUpNat).d n m
@@ -422,8 +430,8 @@ variable {E₁ E₂ : Type u} [NormedAddCommGroup E₁] [NormedSpace ℂ E₁]
   {M₁ M₂ : Type v} [TopologicalSpace M₁] [ChartedSpace E₁ M₁] [IsManifold 𝓘(ℂ, E₁) ∞ M₁]
   [TopologicalSpace M₂] [ChartedSpace E₂ M₂] [IsManifold 𝓘(ℂ, E₂) ∞ M₂]
 
-/-- In the coordinates `extendXEquiv`, the extension of the cochain map of a holomorphic map is
-pullback of type forms. -/
+/-- In the coordinates {name}`extendXEquiv`, the extension of the cochain map of a holomorphic map
+is pullback of type forms. -/
 theorem extendMap_map_f_extendXEquiv_symm {f : M₁ → M₂} (hf : ContMDiff 𝓘(ℝ, E₁) 𝓘(ℝ, E₂) ∞ f)
     (hJ : IsPseudoholomorphic (ofComplexManifold E₁ M₁) (ofComplexManifold E₂ M₂) f)
     (p q : ℕ) (n : ℤ) (hn : (q : ℤ) = n) (α : (ofComplexManifold E₂ M₂).typeForms (F := F) p q) :

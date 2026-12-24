@@ -13,76 +13,86 @@ public import TauCeti.Geometry.Manifold.DifferentialForm.Wedge.Leibniz
 public import TauCeti.Topology.Algebra.Module.FiniteDimension
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Extension
 import TauCeti.Topology.Algebra.Module.Alternating.Wedge.Covector
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The exterior derivative as a differential operator between form bundles
 
-Real differential `k`-forms on a smooth manifold `M` are the smooth sections of the bundle
-`Λᵏ T*M` with fibres `T_x M [⋀^Fin k]→L[ℝ] ℝ`. The exterior derivative
-`d : Γ(Λᵏ T*M) → Γ(Λᵏ⁺¹ T*M)` (`TauCeti.mextDerivSection`) is the manifold exterior derivative
-`TauCeti.mextDerivₗ` of smooth forms, read on these sections. This file places it in the theory of
-differential operators between sections of vector bundles, in Grothendieck's sense of iterated
-commutators with multiplication by smooth functions (`TauCeti.differentialOperators`), and
-computes its principal symbol.
+Real differential $`k`-forms on a smooth manifold $`M` are the smooth sections of the bundle
+$`\Lambda^k(T)\cdot M` with fibres
+$`T_x M \,[\bigwedge^{\mathrm{Fin}\,k}]\!\to_L[\mathbb{R}]\; \mathbb{R}`. The exterior derivative
+$`d : \Gamma(\Lambda^k(T)\cdot M) \to \Gamma(\Lambda^{k+1}(T)\cdot M)`
+({forward}`TauCeti.mextDerivSection`) is the manifold exterior derivative {name}`TauCeti.mextDerivₗ`
+of smooth forms, read on these sections. This file places it in the theory of differential operators
+between sections of vector bundles, in Grothendieck's sense of iterated commutators with
+multiplication by smooth functions ({name}`TauCeti.differentialOperators`), and computes its
+principal symbol.
 
-By the Leibniz rule `d (f ω) = df ∧ ω + f dω` (`TauCeti.mextDerivSection_smul_apply`), the
-commutator `[d, f]` is exterior multiplication by `df`, which is linear over the smooth
-functions, so `d` is a differential operator of order at most one
-(`TauCeti.mextDerivSection_mem_differentialOperators_one`); in particular it does not enlarge
-supports. Its principal symbol at a covector `ξ ∈ T_x*M`, in the geometric convention, is
-exterior multiplication by `ξ`:
+By the Leibniz rule $`d(f \omega) = df \land \omega + f\, d\omega`
+({forward}`TauCeti.mextDerivSection_smul_apply`), the commutator $`[d, f]` is exterior
+multiplication by $`df`, which is linear over the smooth functions, so $`d` is a differential
+operator of order at most one ({forward}`TauCeti.mextDerivSection_mem_differentialOperators_one`);
+in particular it does not enlarge supports. Its principal symbol at a covector
+$`\xi \in T_x\cdot M`, in the geometric convention, is exterior multiplication by $`\xi`:
 
-`σ_geom(d)(ξ) ω = ξ ∧ ω`
+$`\sigma_{\mathrm{geom}}(d)(\xi)\, \omega = \xi \land \omega`
 
-(`TauCeti.sectionPrincipalSymbol_mextDerivSection_apply`), the wedge product
-`ContinuousAlternatingMap.pairedWedge` of the `1`-form `ξ` with `ω`, whose degree `1 + k` is
-identified with `k + 1`. In the Fourier convention, where `∂ⱼ` has symbol `i ξⱼ`, the symbol is
-`i ξ ∧ ·`. Since `d ∘ d = 0` (`TauCeti.mextDerivSection_comp_mextDerivSection`) and principal
-symbols multiply under composition, the symbols form a complex, `σ(d)(ξ) ∘ σ(d)(ξ) = 0`
-(`TauCeti.sectionPrincipalSymbol_mextDerivSection_comp_sectionPrincipalSymbol_mextDerivSection`):
+({forward}`TauCeti.sectionPrincipalSymbol_mextDerivSection_apply`), the wedge product
+{name}`ContinuousAlternatingMap.pairedWedge` of the $`1`-form $`\xi` with $`\omega`, whose degree
+$`1 + k` is identified with $`k + 1`. In the Fourier convention, where $`\partial_j` has symbol
+$`i \xi_j`, the symbol is $`i \xi \land \cdot`. Since $`d \circ d = 0`
+({forward}`TauCeti.mextDerivSection_comp_mextDerivSection`) and principal symbols multiply under
+composition, the symbols form a complex, $`\sigma(d)(\xi) \circ \sigma(d)(\xi) = 0`
+({forward}`TauCeti.sectionPrincipalSymbol_mextDerivSection_comp_sectionPrincipalSymbol_mextDerivSection`):
 the symbol sequence of the de Rham complex.
 
-This sequence is exact at every nonzero covector `ξ`
-(`TauCeti.exact_sectionPrincipalSymbol_mextDerivSection`), so the de Rham complex is an elliptic
-complex: if `ξ ∧ β = 0` and `ξ(r) = 1`, the homotopy formula
-`ι_r (ξ ∧ β) + ξ ∧ ι_r β = ξ(r) β` gives `β = ξ ∧ ι_r β`. In degree `0` the symbol `c ↦ c ξ`
-is injective (`TauCeti.injective_sectionPrincipalSymbol_mextDerivSection_zero`), but its image is
-the line through `ξ`, so `d` on functions is elliptic exactly in dimension at most one
-(`TauCeti.isSectionEllipticAt_mextDerivSection_zero_iff`). In degrees `1 ≤ k ≤ dim M` the symbol
-`ξ ∧ ·` kills a nonzero `k`-form, and above the dimension both form bundles are zero, so `d` on
-`k`-forms is elliptic exactly when `dim M < k`, or `k = 0` and `dim M ≤ 1`
-(`TauCeti.isSectionEllipticAt_mextDerivSection_iff`). Once `dim M ≥ 2`, a single exterior
-derivative is elliptic in no degree `k ≤ dim M`; only the complex is.
+This sequence is exact at every nonzero covector $`\xi`
+({forward}`TauCeti.exact_sectionPrincipalSymbol_mextDerivSection`), so the de Rham complex is an
+elliptic complex: if $`\xi \land \beta = 0` and $`\xi(r) = 1`, the homotopy formula
+$`\iota_r (\xi \land \beta) + \xi \land \iota_r \beta = \xi(r) \beta` gives
+$`\beta = \xi \land \iota_r \beta`. In degree $`0` the symbol $`c \mapsto c \xi` is injective
+({forward}`TauCeti.injective_sectionPrincipalSymbol_mextDerivSection_zero`), but its image is the
+line through $`\xi`, so $`d` on functions is elliptic exactly in dimension at most one
+({forward}`TauCeti.isSectionEllipticAt_mextDerivSection_zero_iff`). In degrees $`1 \le k \le \dim M`
+the symbol $`\xi \land \cdot` kills a nonzero $`k`-form, and above the dimension both form bundles
+are zero, so $`d` on $`k`-forms is elliptic exactly when $`\dim M < k`, or $`k = 0` and
+$`\dim M \le 1` ({forward}`TauCeti.isSectionEllipticAt_mextDerivSection_iff`). Once $`\dim M \ge 2`,
+a single exterior derivative is elliptic in no degree $`k \le \dim M`; only the complex is.
 
 ## Main results
 
-* `TauCeti.mextDerivSection`: the exterior derivative on smooth sections of the form bundles.
-* `TauCeti.mextDerivSection_smul_apply`: the Leibniz rule `d (f ω) = df ∧ ω + f dω`.
-* `TauCeti.mextDerivSection_mem_differentialOperators_one`: `d` is a differential operator of
-  order at most one.
-* `TauCeti.tsupport_mextDerivSection_apply_subset`: `d` does not enlarge supports.
-* `TauCeti.sectionPrincipalSymbol_mextDerivSection_apply`: the principal symbol of `d` at `ξ` is
-  `ξ ∧ ·`.
-* `TauCeti.mextDerivSection_comp_mextDerivSection`, `TauCeti.mextDerivSection_mextDerivSection`:
-  `d ∘ d = 0`, also in the applied form `d (d s) = 0`.
-* `TauCeti.mextDerivSection_eq_zero_of_finrank_le`: `d` vanishes on forms of degree at least the
-  dimension, so top-degree forms are closed.
-* `TauCeti.sectionPrincipalSymbol_mextDerivSection_comp_sectionPrincipalSymbol_mextDerivSection`:
-  the principal symbols of `d` form a complex.
-* `TauCeti.exact_sectionPrincipalSymbol_mextDerivSection`: this symbol complex is exact at every
-  nonzero covector.
-* `TauCeti.injective_sectionPrincipalSymbol_mextDerivSection_zero`: the symbol of `d` on functions
-  is injective at every nonzero covector.
-* `TauCeti.isSectionEllipticAt_mextDerivSection_zero_iff`: `d` on functions is elliptic exactly in
-  dimension at most one.
-* `TauCeti.isSectionEllipticAt_mextDerivSection_iff`: `d` on `k`-forms is elliptic exactly above the
-  dimension, or on functions in dimension at most one.
+* {forward}`TauCeti.mextDerivSection`: the exterior derivative on smooth sections of the form
+  bundles.
+* {forward}`TauCeti.mextDerivSection_smul_apply`: the Leibniz rule
+  $`d(f \omega) = df \land \omega + f\, d\omega`.
+* {forward}`TauCeti.mextDerivSection_mem_differentialOperators_one`: $`d` is a differential operator
+  of order at most one.
+* {forward}`TauCeti.tsupport_mextDerivSection_apply_subset`: $`d` does not enlarge supports.
+* {forward}`TauCeti.sectionPrincipalSymbol_mextDerivSection_apply`: the principal symbol of $`d` at
+  $`\xi` is $`\xi \land \cdot`.
+* {forward}`TauCeti.mextDerivSection_comp_mextDerivSection`,
+  {forward}`TauCeti.mextDerivSection_mextDerivSection`: $`d \circ d = 0`, also in the applied form
+  $`d(d(s)) = 0`.
+* {forward}`TauCeti.mextDerivSection_eq_zero_of_finrank_le`: $`d` vanishes on forms of degree at
+  least the dimension, so top-degree forms are closed.
+* {forward}`TauCeti.sectionPrincipalSymbol_mextDerivSection_comp_sectionPrincipalSymbol_mextDerivSection`:
+  the principal symbols of $`d` form a complex.
+* {forward}`TauCeti.exact_sectionPrincipalSymbol_mextDerivSection`: this symbol complex is exact at
+  every nonzero covector.
+* {forward}`TauCeti.injective_sectionPrincipalSymbol_mextDerivSection_zero`: the symbol of $`d` on
+  functions is injective at every nonzero covector.
+* {forward}`TauCeti.isSectionEllipticAt_mextDerivSection_zero_iff`: $`d` on functions is elliptic
+  exactly in dimension at most one.
+* {forward}`TauCeti.isSectionEllipticAt_mextDerivSection_iff`: $`d` on $`k`-forms is elliptic
+  exactly above the dimension, or on functions in dimension at most one.
 
 ## References
 
-* F. W. Warner, *Foundations of Differentiable Manifolds and Lie Groups*, Springer GTM 94,
+* F. W. Warner, _Foundations of Differentiable Manifolds and Lie Groups_, Springer GTM 94,
   Chapter 6 (differential operators, their symbols and the de Rham complex).
-* M. F. Atiyah, I. M. Singer, *The index of elliptic operators: I*, Ann. of Math. 87 (1968),
+* M. F. Atiyah, I. M. Singer, _The index of elliptic operators: I_, Ann. of Math. 87 (1968),
   §7, pp. 520–522.
 -/
 
@@ -100,9 +110,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] {k : ℕ}
 
 variable (I M) in
-/-- **The exterior derivative** `d : Γ(Λᵏ T*M) → Γ(Λᵏ⁺¹ T*M)` on the smooth sections of the
-bundles of real differential forms, whose fibre at `x` is `T_x M [⋀^Fin k]→L[ℝ] ℝ`: the manifold
-exterior derivative `TauCeti.mextDerivₗ` of the corresponding smooth forms. -/
+/-- *The exterior derivative* $`d : \Gamma(\Lambda^k(T)\cdot M) \to \Gamma(\Lambda^{k+1}(T)\cdot M)`
+on the smooth sections of the bundles of real differential forms, whose fibre at $`x` is
+$`T_x M \,[\bigwedge^{\mathrm{Fin}\,k}]\!\to_L[\mathbb{R}]\; \mathbb{R}`:
+the manifold exterior derivative {name}`TauCeti.mextDerivₗ` of the
+corresponding smooth forms. -/
 def mextDerivSection (k : ℕ) :
     Cₛ^∞⟮I; E [⋀^Fin k]→L[ℝ] ℝ, fun x : M ↦ TangentSpace I x [⋀^Fin k]→L[ℝ] Trivial M ℝ x⟯ →ₗ[ℝ]
       Cₛ^∞⟮I; E [⋀^Fin (k + 1)]→L[ℝ] ℝ,
@@ -115,7 +127,8 @@ def mextDerivSection (k : ℕ) :
     ext x : 1
     simp
 
-/-- The value of `d s` at `x` is the manifold exterior derivative of `s` at `x`. -/
+/-- The value of $`d(s)` at {lean}`x` is the manifold exterior derivative of {lean}`s` at {lean}`x`.
+-/
 @[simp]
 theorem mextDerivSection_apply
     (s : Cₛ^∞⟮I; E [⋀^Fin k]→L[ℝ] ℝ, fun x : M ↦ TangentSpace I x [⋀^Fin k]→L[ℝ] Trivial M ℝ x⟯)
@@ -123,7 +136,7 @@ theorem mextDerivSection_apply
     mextDerivSection I M k s x = mextDeriv (⇑s) x := by
   simp [mextDerivSection, mextDerivₗ_apply]
 
-/-- The section `d s` is the exterior derivative of the smooth form `s`. -/
+/-- The section $`d(s)` is the exterior derivative of the smooth form {lean}`s`. -/
 @[simp]
 theorem ofContMDiffSection_mextDerivSection
     (s : Cₛ^∞⟮I; E [⋀^Fin k]→L[ℝ] ℝ, fun x : M ↦ TangentSpace I x [⋀^Fin k]→L[ℝ] Trivial M ℝ x⟯) :
@@ -133,7 +146,7 @@ theorem ofContMDiffSection_mextDerivSection
     rw [SmoothBundleForm.coe_ofContMDiffSection, mextDerivSection_apply, mextDerivₗ_apply,
       SmoothBundleForm.coe_ofContMDiffSection])
 
-/-- `d ∘ d = 0` on the smooth sections of the form bundles. -/
+/-- $`d \circ d = 0` on the smooth sections of the form bundles. -/
 @[simp]
 theorem mextDerivSection_comp_mextDerivSection :
     mextDerivSection I M (k + 1) ∘ₗ mextDerivSection I M k = 0 := by
@@ -143,25 +156,26 @@ theorem mextDerivSection_comp_mextDerivSection :
     mextDerivSection_apply, hds]
   simpa using congrFun (SmoothForm.mextDeriv_mextDeriv (SmoothBundleForm.ofContMDiffSection s)) x
 
-/-- `d (d s) = 0` for every smooth section `s` of the form bundle. -/
+/-- $`d(d(s)) = 0` for every smooth section {lean}`s` of the form bundle. -/
 @[simp]
 theorem mextDerivSection_mextDerivSection
     (s : Cₛ^∞⟮I; E [⋀^Fin k]→L[ℝ] ℝ, fun x : M ↦ TangentSpace I x [⋀^Fin k]→L[ℝ] Trivial M ℝ x⟯) :
     mextDerivSection I M (k + 1) (mextDerivSection I M k s) = 0 :=
   LinearMap.congr_fun mextDerivSection_comp_mextDerivSection s
 
-/-- **The exterior derivative vanishes in degrees at least the dimension**: on a manifold of
-finite dimension at most `k`, the exterior derivative of smooth `k`-forms, read on sections of
-`Λᵏ T*M`, is zero. -/
+/-- *The exterior derivative vanishes in degrees at least the dimension*: on a manifold of finite
+dimension at most {lean}`k`, the exterior derivative of smooth {lean}`k`-forms, read on sections of
+$`\Lambda^k(T)\cdot M`, is zero. -/
 theorem mextDerivSection_eq_zero_of_finrank_le [FiniteDimensional ℝ E] (h : finrank ℝ E ≤ k) :
     mextDerivSection I M k = 0 := by
   ext s x : 2
   rw [mextDerivSection_apply, mextDeriv_eq_zero_of_finrank_le h, LinearMap.zero_apply,
     ContMDiffSection.coe_zero, Pi.zero_apply]
 
-/-- **The Leibniz rule** `d (f ω) = df ∧ ω + f dω` for a smooth function `f` and a smooth section
-`ω` of `Λᵏ T*M`, evaluated on tangent vectors: `df ∧ ω` is the wedge of the `1`-form
-`(df)ₓ` with `ω(x)`, whose degree `1 + k` is identified with `k + 1`. -/
+/-- *The Leibniz rule* $`d(f \omega) = df \land \omega + f\, d\omega` for a smooth function
+{lean}`f` and a smooth section $`\omega` of $`\Lambda^k(T)\cdot M`, evaluated on tangent vectors:
+$`df \land \omega` is the wedge of the $`1`-form $`(df)_x` with $`\omega(x)`, whose degree $`1 + k`
+is identified with $`k + 1`. -/
 theorem mextDerivSection_smul_apply (f : C^∞⟮I, M; ℝ⟯)
     (s : Cₛ^∞⟮I; E [⋀^Fin k]→L[ℝ] ℝ, fun x : M ↦ TangentSpace I x [⋀^Fin k]→L[ℝ] Trivial M ℝ x⟯)
     (x : M) (v : Fin (k + 1) → TangentSpace I x) :
@@ -176,9 +190,9 @@ theorem mextDerivSection_smul_apply (f : C^∞⟮I, M; ℝ⟯)
   simpa [mextDerivₗ_apply, ContMDiffSection.coe_smul_contMDiffMap, Pi.smul_def'] using h
 
 variable (I M k) in
-/-- **The exterior derivative is a differential operator of order at most one**: by the Leibniz
-rule, its commutator with multiplication by a smooth function `f` is exterior multiplication by
-`df`, which is linear over the smooth functions. -/
+/-- *The exterior derivative is a differential operator of order at most one*: by the Leibniz
+rule, its commutator with multiplication by a smooth function $`f` is exterior multiplication by
+$`df`, which is linear over the smooth functions. -/
 theorem mextDerivSection_mem_differentialOperators_one :
     mextDerivSection I M k ∈ differentialOperators ℝ C^∞⟮I, M; ℝ⟯
       Cₛ^∞⟮I; E [⋀^Fin k]→L[ℝ] ℝ, fun x : M ↦ TangentSpace I x [⋀^Fin k]→L[ℝ] Trivial M ℝ x⟯
@@ -204,9 +218,10 @@ section PrincipalSymbol
 
 variable [FiniteDimensional ℝ E] [T2Space M] {x : M}
 
-/-- **The principal symbol of the exterior derivative** at a covector `ξ ∈ T_x*M` is exterior
-multiplication by `ξ`, `σ_geom(d)(ξ) α = ξ ∧ α`: the wedge of the `1`-form `ξ` with `α`, whose
-degree `1 + k` is identified with `k + 1`. -/
+/-- *The principal symbol of the exterior derivative* at a covector $`\xi \in T_x\cdot M` is
+exterior multiplication by {lean}`ξ`, $`\sigma_{\mathrm{geom}}(d)(\xi)\, \alpha = \xi \land \alpha`:
+the wedge of the $`1`-form {lean}`ξ` with {lean}`α`, whose degree $`1 + k` is identified with
+$`k + 1`. -/
 @[simp]
 theorem sectionPrincipalSymbol_mextDerivSection_apply (hx : I.IsInteriorPoint x)
     (ξ : TangentSpace I x →L[ℝ] ℝ) (α : TangentSpace I x [⋀^Fin k]→L[ℝ] Trivial M ℝ x)
@@ -225,8 +240,9 @@ theorem sectionPrincipalSymbol_mextDerivSection_apply (hx : I.IsInteriorPoint x)
   simp only [_root_.sub_apply, _root_.smul_apply,
     mextDerivSection_smul_apply, smul_eq_mul, add_sub_cancel_right]
 
-/-- **The symbols of the de Rham complex form a complex**: since `d ∘ d = 0` and principal symbols
-multiply under composition, `σ(d)(ξ) ∘ σ(d)(ξ) = 0`, that is `ξ ∧ ξ ∧ α = 0`. -/
+/-- *The symbols of the de Rham complex form a complex*: since $`d \circ d = 0` and principal
+symbols multiply under composition, $`\sigma(d)(\xi) \circ \sigma(d)(\xi) = 0`, that is
+$`\xi \land \xi \land \alpha = 0`. -/
 @[simp]
 theorem sectionPrincipalSymbol_mextDerivSection_comp_sectionPrincipalSymbol_mextDerivSection
     (hx : I.IsInteriorPoint x) (ξ : TangentSpace I x →L[ℝ] ℝ) :
@@ -240,8 +256,8 @@ theorem sectionPrincipalSymbol_mextDerivSection_comp_sectionPrincipalSymbol_mext
   -- The operator `⟨0, _⟩` is the zero element of the submodule of operators of order two.
   exact sectionPrincipalSymbol_zero hx ξ
 
-/-- The principal symbol `σ(d)(ξ) α = ξ ∧ α` of the exterior derivative vanishes exactly when the
-wedge `ξ ∧ α`, of degree `1 + k`, vanishes. -/
+/-- The principal symbol $`\sigma(d)(\xi) \alpha = \xi \land \alpha` of the exterior derivative
+vanishes exactly when the wedge $`\xi \land \alpha`, of degree $`1 + k`, vanishes. -/
 theorem sectionPrincipalSymbol_mextDerivSection_eq_zero_iff (hx : I.IsInteriorPoint x)
     (ξ : TangentSpace I x →L[ℝ] ℝ) (α : TangentSpace I x [⋀^Fin k]→L[ℝ] Trivial M ℝ x) :
     sectionPrincipalSymbol I hx
@@ -253,10 +269,13 @@ theorem sectionPrincipalSymbol_mextDerivSection_eq_zero_iff (hx : I.IsInteriorPo
   · simpa [Function.comp_def] using congrArg (fun φ ↦ φ (u ∘ Fin.cast (Nat.add_comm 1 k).symm)) h
   · simp [h]
 
-/-- **The symbol sequence of the de Rham complex is exact.** At a nonzero covector `ξ ∈ T_x*M`,
-the principal symbols `σ(d)(ξ) = ξ ∧ ·` of the exterior derivatives
-`Γ(Λᵏ T*M) → Γ(Λᵏ⁺¹ T*M) → Γ(Λᵏ⁺² T*M)` form an exact sequence: a `(k + 1)`-covector `β` with
-`ξ ∧ β = 0` is `ξ ∧ α` for a `k`-covector `α`. So the de Rham complex is an elliptic complex. -/
+/-- *The symbol sequence of the de Rham complex is exact.* At a nonzero covector
+$`\xi \in T_x\cdot M`, the principal symbols $`\sigma(d)(\xi) = \xi \land \cdot` of the exterior
+derivatives
+$`\Gamma(\Lambda^k(T)\cdot M) \to \Gamma(\Lambda^{k+1}(T)\cdot M) \to \Gamma(\Lambda^{k+2}(T)\cdot M)`
+form an exact sequence: a $`(k + 1)`-covector $`\beta` with $`\xi \land \beta = 0` is
+$`\xi \land \alpha` for a {lean}`k`-covector $`\alpha`. So the de Rham complex is an elliptic
+complex. -/
 theorem exact_sectionPrincipalSymbol_mextDerivSection (hx : I.IsInteriorPoint x)
     {ξ : TangentSpace I x →L[ℝ] ℝ} (hξ : ξ ≠ 0) :
     Function.Exact
@@ -280,8 +299,9 @@ theorem exact_sectionPrincipalSymbol_mextDerivSection (hx : I.IsInteriorPoint x)
     exact LinearMap.congr_fun
       (sectionPrincipalSymbol_mextDerivSection_comp_sectionPrincipalSymbol_mextDerivSection hx ξ) α
 
-/-- **The symbol of `d` on functions is injective.** At a nonzero covector `ξ ∈ T_x*M`, the
-principal symbol `σ(d)(ξ) c = c ξ` of `d : Γ(Λ⁰ T*M) → Γ(Λ¹ T*M)` is injective. -/
+/-- *The symbol of $`d` on functions is injective.* At a nonzero covector $`\xi \in T_x\cdot M`, the
+principal symbol $`\sigma(d)(\xi) c = c \xi` of
+$`d : \Gamma(\Lambda^0(T)\cdot M) \to \Gamma(\Lambda^1(T)\cdot M)` is injective. -/
 theorem injective_sectionPrincipalSymbol_mextDerivSection_zero (hx : I.IsInteriorPoint x)
     {ξ : TangentSpace I x →L[ℝ] ℝ} (hξ : ξ ≠ 0) :
     Function.Injective (sectionPrincipalSymbol I hx
@@ -293,10 +313,11 @@ theorem injective_sectionPrincipalSymbol_mextDerivSection_zero (hx : I.IsInterio
   exact (ContinuousAlternatingMap.pairedWedge_zeroForm_eq_zero_iff_of_ne_zero ha).1
     ((sectionPrincipalSymbol_mextDerivSection_eq_zero_iff hx ξ c).1 hc)
 
-/-- **`d` on functions is elliptic exactly in dimension at most one.** At an interior point,
-`d : Γ(Λ⁰ T*M) → Γ(Λ¹ T*M)` is elliptic exactly when `dim M ≤ 1`: its symbol `c ↦ c ξ` at a
-nonzero covector `ξ` has the line through `ξ` as image, which is all of `T_x*M` only in dimension
-one. For instance on `ℝ²` the symbol at `ξ = dx` misses `dy`. -/
+/-- *$`d` on functions is elliptic exactly in dimension at most one.* At an interior point,
+$`d : \Gamma(\Lambda^0(T)\cdot M) \to \Gamma(\Lambda^1(T)\cdot M)` is elliptic exactly when
+$`\dim M \le 1`: its symbol $`c \mapsto c \xi` at a nonzero covector $`\xi` has the line through
+$`\xi` as image, which is all of $`T_x\cdot M` only in dimension one. For instance on
+$`\mathbb{R}^2` the symbol at $`\xi = dx` misses $`dy`. -/
 theorem isSectionEllipticAt_mextDerivSection_zero_iff (hx : I.IsInteriorPoint x) :
     IsSectionEllipticAt
         ⟨mextDerivSection I M 0, mextDerivSection_mem_differentialOperators_one I M 0⟩ x ↔
@@ -325,11 +346,11 @@ theorem isSectionEllipticAt_mextDerivSection_zero_iff (hx : I.IsInteriorPoint x)
     rw [hrank.1, hrank.2]
     omega
 
-/-- **`d` is not elliptic in degrees from `1` to the dimension.** At an interior point,
-`d : Γ(Λᵏ T*M) → Γ(Λᵏ⁺¹ T*M)` is elliptic exactly when `dim M < k`, where both form bundles are
-zero, or `k = 0` and `dim M ≤ 1`. For `1 ≤ k ≤ dim M` and a nonzero covector `ξ`, the symbol
-`ξ ∧ ·` kills a nonzero `k`-form; on a curve, for instance, `d` on `1`-forms has the zero bundle as
-target. -/
+/-- *$`d` is not elliptic in degrees from $`1` to the dimension.* At an interior point,
+$`d : \Gamma(\Lambda^k(T)\cdot M) \to \Gamma(\Lambda^{k+1}(T)\cdot M)` is elliptic exactly when
+$`\dim M < k`, where both form bundles are zero, or $`k = 0` and $`\dim M \le 1`. For
+$`1 \le k \le \dim M` and a nonzero covector $`\xi`, the symbol $`\xi \land \cdot` kills a nonzero
+{lean}`k`-form; on a curve, for instance, $`d` on $`1`-forms has the zero bundle as target. -/
 theorem isSectionEllipticAt_mextDerivSection_iff (hx : I.IsInteriorPoint x) :
     IsSectionEllipticAt
         ⟨mextDerivSection I M k, mextDerivSection_mem_differentialOperators_one I M k⟩ x ↔

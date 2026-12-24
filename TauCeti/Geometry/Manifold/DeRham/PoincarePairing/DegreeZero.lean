@@ -9,31 +9,34 @@ public import TauCeti.Geometry.Manifold.DeRham.PoincarePairing.Basic
 public import TauCeti.Geometry.Manifold.DeRham.DegreeZero
 public import TauCeti.Geometry.Manifold.DeRham.Integration.Bijective
 import TauCeti.Geometry.Manifold.DeRham.Integration.Surjective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Poincaré pairing in degree zero
 
-On an oriented boundaryless manifold `M` of dimension `l`, the Poincaré pairing in degrees
-`(0, l)` pairs a locally constant function `f`, a class of `H⁰_dR(M)`, with a compactly supported
-top-degree class `[ψ]`, giving `∫_M f ψ`. For the constant function `1` this is integration
-(`TauCeti.poincarePairing_const_mk`). Hence on a preconnected manifold, where every class of
-`H⁰_dR(M)` is a constant, the pairing is injective
-(`TauCeti.injective_poincarePairing_zero`), and on a connected manifold, where both `H⁰_dR(M)`
-and `H^l_c(M)` are lines, it is bijective (`TauCeti.bijective_poincarePairing_zero`). This is
-Poincaré duality in degree zero, the degree in which the de Rham and compactly supported
-cohomologies of a convex open set are not zero.
+On an oriented boundaryless manifold $`M` of dimension $`l`, the Poincaré pairing in degrees
+$`(0, l)` pairs a locally constant function $`f`, a class of $`H^0_{dR}(M)`, with a compactly
+supported top-degree class $`[\psi]`, giving $`\int_M f \psi`. For the constant function $`1` this
+is integration ({forward}`TauCeti.poincarePairing_const_mk`). Hence on a preconnected manifold,
+where every class of $`H^0_{dR}(M)` is a constant, the pairing is injective
+({forward}`TauCeti.injective_poincarePairing_zero`), and on a connected manifold, where both
+$`H^0_{dR}(M)` and $`H^l_c(M)` are lines, it is bijective
+({forward}`TauCeti.bijective_poincarePairing_zero`). This is Poincaré duality in degree zero, the
+degree in which the de Rham and compactly supported cohomologies of a convex open set are not zero.
 
 ## Main results
 
-* `TauCeti.poincarePairing_const_mk`: the pairing of the constant class `r` with the class of a
-  compactly supported top form `ψ` is `r ∫_M ψ`.
-* `TauCeti.injective_poincarePairing_zero`: the pairing `H⁰_dR(M) → (H^l_c(M))^*` is injective
-  on a preconnected manifold.
-* `TauCeti.bijective_poincarePairing_zero`: it is bijective on a connected manifold.
+* {forward}`TauCeti.poincarePairing_const_mk`: the pairing of the constant class $`r` with the class
+  of a compactly supported top form $`\psi` is $`r \int_M \psi`.
+* {forward}`TauCeti.injective_poincarePairing_zero`: the pairing $`H^0_{dR}(M) \to (H^l_c(M))^*` is
+  injective on a preconnected manifold.
+* {forward}`TauCeti.bijective_poincarePairing_zero`: it is bijective on a connected manifold.
 
 ## References
 
-* R. Bott and L. W. Tu, *Differential Forms in Algebraic Topology*, GTM 82, §5.
+* R. Bott and L. W. Tu, _Differential Forms in Algebraic Topology_, GTM 82, §5.
 -/
 
 public section
@@ -50,9 +53,10 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   [ChartedSpace H M] [IsManifold I ∞ M] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M] {l : ℕ}
 
-/-- **The Poincaré pairing with a constant class.** On an oriented boundaryless manifold of
-dimension `0 + l`, the pairing of the constant class `r` of `H⁰_dR(M)` with the class of a
-compactly supported closed `l`-form `ψ` is `r` times the integral of `ψ`, read as a top form. -/
+/-- *The Poincaré pairing with a constant class.* On an oriented boundaryless manifold of dimension
+$`0 + l`, the pairing of the constant class {lean}`r` of $`H^0_{dR}(M)` with the class of a
+compactly supported closed {lean}`l`-form {lean}`ψ` is {lean}`r` times the integral of {lean}`ψ`,
+read as a top form. -/
 theorem poincarePairing_const_mk (o : Manifold.Orientation I M (Fin (0 + l))) (r : ℝ)
     (ψ : compactlySupportedClosedForms I M l) :
     poincarePairing I M o (deRhamCohomology.const I M r)
@@ -68,8 +72,8 @@ theorem poincarePairing_const_mk (o : Manifold.Orientation I M (Fin (0 + l))) (r
     LocallyConstant.coe_const, Function.const_apply, smul_eq_mul]
   congr 2
 
-/-- **Poincaré duality in degree zero, injectivity.** On a preconnected oriented boundaryless
-manifold of dimension `0 + l`, the Poincaré pairing `H⁰_dR(M) → (H^l_c(M))^*` is injective: a
+/-- *Poincaré duality in degree zero, injectivity.* On a preconnected oriented boundaryless
+manifold of dimension $`0 + l`, the Poincaré pairing $`H^0_{dR}(M) \to (H^l_c(M))^*` is injective: a
 nonzero constant pairs nontrivially with a compactly supported top form of nonzero integral. The
 empty manifold is included. -/
 theorem injective_poincarePairing_zero [PreconnectedSpace M]
@@ -111,9 +115,9 @@ theorem injective_poincarePairing_zero [PreconnectedSpace M]
     ← compactlySupportedDeRhamCohomology.integral_mk, hz, mul_one] at h
   rw [h, map_zero]
 
-/-- **Poincaré duality in degree zero.** On a connected oriented boundaryless manifold of
-dimension `0 + l`, the Poincaré pairing `H⁰_dR(M) → (H^l_c(M))^*` is bijective: both cohomology
-groups are lines, and the pairing is injective. -/
+/-- *Poincaré duality in degree zero.* On a connected oriented boundaryless manifold of dimension
+$`0 + l`, the Poincaré pairing $`H^0_{dR}(M) \to (H^l_c(M))^*` is bijective: both cohomology groups
+are lines, and the pairing is injective. -/
 theorem bijective_poincarePairing_zero [ConnectedSpace M]
     (o : Manifold.Orientation I M (Fin (0 + l))) :
     Function.Bijective (poincarePairing I M o) := by

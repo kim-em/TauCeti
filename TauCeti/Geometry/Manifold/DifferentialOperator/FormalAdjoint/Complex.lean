@@ -8,30 +8,36 @@ module
 public import TauCeti.Geometry.Manifold.DifferentialOperator.FormalAdjoint.Basic
 import TauCeti.Analysis.InnerProductSpace.Complex.Basic
 import TauCeti.Geometry.Manifold.Riemannian.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Formal adjoints of complex-linear operators and the complex pairings
 
-Let `V` and `W` be complex vector bundles over a manifold `M` whose fibres carry real inner
-products, and let `μ` be a measure on `M`. Formal adjunction (`LinearMap.IsFormalAdjoint`) is
-defined with the real inner products. For complex-linear operators `P : Γ(V) → Γ(W)` and
-`Q : Γ(W) → Γ(V)` it also gives the adjoint identity for the complex pairings
-`⟪s x, r x⟫_ℂ = ⟪s x, r x⟫ - i ⟪s x, i r x⟫` (`ContMDiffSection.complexInnerSection`), the
-Hermitian metrics whose real parts are the given inner products when multiplication by `i`
-preserves them: the imaginary part of `⟪s, r⟫_ℂ` is `-⟪s, i r⟫`, and `Q (i r) = i Q r`.
+Let $`V` and $`W` be complex vector bundles over a manifold $`M` whose fibres carry real inner
+products, and let $`\mu` be a measure on $`M`. Formal adjunction ({name}`LinearMap.IsFormalAdjoint`)
+is defined with the real inner products. For complex-linear operators $`P : \Gamma(V) \to \Gamma(W)`
+and $`Q : \Gamma(W) \to \Gamma(V)` it also gives the adjoint identity for the complex pairings
+$`\langle s(x), r(x)\rangle_{\mathbb{C}} = \langle s(x), r(x)\rangle - i \langle s(x), i\, r(x)\rangle`
+({name}`ContMDiffSection.complexInnerSection`), the Hermitian metrics whose real parts are the given
+inner products when multiplication by $`i` preserves them: the imaginary part of
+$`\langle s, r\rangle_{\mathbb{C}}` is $`-\langle s, i\, r\rangle`, and $`Q(i\, r) = i\, Q(r)`.
 
 ## Main results
 
-* `LinearMap.IsFormalAdjoint.integral_complexInnerSection_eq`: if `Q` is a formal adjoint of `P`
-  for the real inner products, then `∫ ⟪P a, b⟫_ℂ dμ = ∫ ⟪a, Q b⟫_ℂ dμ` for compactly supported
-  sections `a` and `b`.
-* `LinearMap.IsFormalAdjoint.integral_complexInnerSection_self_eq_ofReal`: for a formally
-  self-adjoint `P` and fibre inner products invariant under multiplication by `i`, the integral of
-  `⟪s, P s⟫_ℂ` over a compactly supported section `s` is the real number `∫ ⟪s, P s⟫ dμ`.
-* `LinearMap.isFormalAdjoint_iff_forall_integral_complexInnerSection_eq`: on a compact manifold
-  the converse holds, so formal adjunction of complex-linear operators may be checked on the
-  complex pairings.
-* `LinearMap.isFormalAdjoint_iff_forall_integral_inner_eq`: for fibres with Hermitian inner
+* {forward}`LinearMap.IsFormalAdjoint.integral_complexInnerSection_eq`: if $`Q` is a formal adjoint
+  of $`P` for the real inner products, then
+  $`\int \langle P(a), b\rangle_{\mathbb{C}} \, d\mu = \int \langle a, Q(b)\rangle_{\mathbb{C}} \, d\mu`
+  for compactly supported sections $`a` and $`b`.
+* {forward}`LinearMap.IsFormalAdjoint.integral_complexInnerSection_self_eq_ofReal`: for a formally
+  self-adjoint $`P` and fibre inner products invariant under multiplication by $`i`, the integral of
+  $`\langle s, P(s)\rangle_{\mathbb{C}}` over a compactly supported section $`s` is the real number
+  $`\int \langle s, P(s)\rangle \, d\mu`.
+* {forward}`LinearMap.isFormalAdjoint_iff_forall_integral_complexInnerSection_eq`: on a compact
+  manifold the converse holds, so formal adjunction of complex-linear operators may be checked on
+  the complex pairings.
+* {forward}`LinearMap.isFormalAdjoint_iff_forall_integral_inner_eq`: for fibres with Hermitian inner
   products whose real parts are smooth Riemannian metrics, on a compact manifold, formal adjunction
   for the real parts is the adjoint identity for the Hermitian inner products themselves.
 -/
@@ -59,10 +65,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 namespace LinearMap
 
-/-- **Integration by parts for the complex pairings.** If the complex-linear operator `Q` is a
-formal adjoint of the complex-linear operator `P` for the real inner products, then
-`∫ ⟪P a, b⟫_ℂ dμ = ∫ ⟪a, Q b⟫_ℂ dμ` for the complex pairings
-(`ContMDiffSection.complexInnerSection`) of compactly supported sections `a` and `b`. -/
+/-- *Integration by parts for the complex pairings.* If the complex-linear operator {lean}`Q` is a
+formal adjoint of the complex-linear operator {lean}`P` for the real inner products, then
+$`\int \langle P(a), b\rangle_{\mathbb{C}} \, d\mu = \int \langle a, Q(b)\rangle_{\mathbb{C}} \, d\mu`
+for the complex pairings ({name}`ContMDiffSection.complexInnerSection`) of compactly supported
+sections {lean}`a` and {lean}`b`. -/
 theorem IsFormalAdjoint.integral_complexInnerSection_eq [MeasurableSpace M]
     [OpensMeasurableSpace M] {μ : Measure M} [IsFiniteMeasureOnCompacts μ]
     {P : Cₛ^∞⟮I; F, V⟯ →ₗ[ℂ] Cₛ^∞⟮I; F', W⟯} {Q : Cₛ^∞⟮I; F', W⟯ →ₗ[ℂ] Cₛ^∞⟮I; F, V⟯}
@@ -86,11 +93,13 @@ theorem IsFormalAdjoint.integral_complexInnerSection_eq [MeasurableSpace M]
   · rw [← RCLike.im_to_complex, ← integral_im hl, ← RCLike.im_to_complex, ← integral_im hr]
     simpa [TauCeti.extendRCLike_innerₗ_apply, integral_neg] using h₂
 
-/-- **The complex pairing of a formally self-adjoint operator is real.** Let `P` be a
-complex-linear operator on the sections of `V` that is its own formal adjoint for the real inner
-products, and suppose that multiplication by `i` preserves these inner products, so that the
-complex pairings `⟪v, w⟫_ℂ = ⟪v, w⟫ - i ⟪v, i w⟫` are Hermitian. Then for a compactly supported
-section `s` the integral of `⟪s, P s⟫_ℂ` is the real number `∫ ⟪s, P s⟫ dμ`. -/
+/-- *The complex pairing of a formally self-adjoint operator is real.* Let {lean}`P` be a
+complex-linear operator on the sections of {lean}`V` that is its own formal adjoint for the real
+inner products, and suppose that multiplication by $`i` preserves these inner products, so that the
+complex pairings
+$`\langle v, w\rangle_{\mathbb{C}} = \langle v, w\rangle - i \langle v, i\, w\rangle` are Hermitian.
+Then for a compactly supported section {lean}`s` the integral of
+$`\langle s, P(s)\rangle_{\mathbb{C}}` is the real number $`\int \langle s, P(s)\rangle \, d\mu`. -/
 theorem IsFormalAdjoint.integral_complexInnerSection_self_eq_ofReal [MeasurableSpace M]
     [OpensMeasurableSpace M] {μ : Measure M} [IsFiniteMeasureOnCompacts μ]
     (hV : ∀ x (v w : V x), ⟪Complex.I • v, Complex.I • w⟫ = ⟪v, w⟫)
@@ -108,11 +117,12 @@ theorem IsFormalAdjoint.integral_complexInnerSection_self_eq_ofReal [MeasurableS
   rw [← Complex.conj_eq_iff_re.1 hconj, ← RCLike.re_to_complex, ← integral_re hint]
   simp [ContMDiffSection.complexInnerSection_apply]
 
-/-- **Formal adjoints on a compact manifold through the complex pairings.** On a compact manifold,
-for a measure finite on compact sets, a complex-linear operator `Q` is a formal adjoint of a
-complex-linear operator `P` for the real inner products exactly when
-`∫ ⟪P a, b⟫_ℂ dμ = ∫ ⟪a, Q b⟫_ℂ dμ` for all smooth sections `a` and `b`, for the complex pairings
-(`ContMDiffSection.complexInnerSection`). -/
+/-- *Formal adjoints on a compact manifold through the complex pairings.* On a compact manifold, for
+a measure finite on compact sets, a complex-linear operator {lean}`Q` is a formal adjoint of a
+complex-linear operator {lean}`P` for the real inner products exactly when
+$`\int \langle P(a), b\rangle_{\mathbb{C}} \, d\mu = \int \langle a, Q(b)\rangle_{\mathbb{C}} \, d\mu`
+for all smooth sections $`a` and $`b`, for the complex pairings
+({name}`ContMDiffSection.complexInnerSection`). -/
 theorem isFormalAdjoint_iff_forall_integral_complexInnerSection_eq [MeasurableSpace M]
     [OpensMeasurableSpace M] [CompactSpace M] {μ : Measure M} [IsFiniteMeasureOnCompacts μ]
     {P : Cₛ^∞⟮I; F, V⟯ →ₗ[ℂ] Cₛ^∞⟮I; F', W⟯} {Q : Cₛ^∞⟮I; F', W⟯ →ₗ[ℂ] Cₛ^∞⟮I; F, V⟯} :
@@ -140,11 +150,14 @@ variable {G : M → Type*} [TopologicalSpace (TotalSpace F G)] [∀ x, NormedAdd
   [∀ x, InnerProductSpace ℂ (G' x)] [FiberBundle F' G'] [VectorBundle ℝ F' G']
   [VectorBundle ℂ F' G']
 
-/-- **Formal adjoints for Hermitian metrics.** Let the fibres of `G` and `G'` carry Hermitian inner
-products whose real parts `Re ⟪·, ·⟫_ℂ` (`InnerProductSpace.rclikeToReal`) are smooth Riemannian
-metrics. On a compact manifold, for a measure finite on compact sets, a complex-linear operator `Q`
-is a formal adjoint of a complex-linear operator `P` for the real parts of the Hermitian metrics
-exactly when `∫ ⟪P a, b⟫_ℂ dμ = ∫ ⟪a, Q b⟫_ℂ dμ` for all smooth sections `a` and `b`. -/
+/-- *Formal adjoints for Hermitian metrics.* Let the fibres of {lean}`G` and {lean}`G'` carry
+Hermitian inner products whose real parts
+$`\operatorname{Re} \langle \cdot, \cdot\rangle_{\mathbb{C}}`
+({name}`InnerProductSpace.rclikeToReal`) are smooth Riemannian metrics. On a compact manifold, for a
+measure finite on compact sets, a complex-linear operator {lean}`Q` is a formal adjoint of a
+complex-linear operator {lean}`P` for the real parts of the Hermitian metrics exactly when
+$`\int \langle P(a), b\rangle_{\mathbb{C}} \, d\mu = \int \langle a, Q(b)\rangle_{\mathbb{C}} \, d\mu`
+for all smooth sections $`a` and $`b`. -/
 theorem isFormalAdjoint_iff_forall_integral_inner_eq [MeasurableSpace M]
     [OpensMeasurableSpace M] [CompactSpace M] {μ : Measure M} [IsFiniteMeasureOnCompacts μ]
     (hG : letI := fun x ↦ InnerProductSpace.rclikeToReal ℂ (G x)

@@ -12,35 +12,42 @@ public import TauCeti.Geometry.Manifold.Orientation.Torus
 import TauCeti.Geometry.Manifold.DifferentialForm.Integration.Measure.Integral
 import TauCeti.Geometry.Manifold.MFDeriv.Pi
 import TauCeti.MeasureTheory.Measure.Haar.OfBasis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integration of top forms over a torus
 
-For positive periods `p 0, …, p (n - 1)`, the product of the quotient maps `ℝ → AddCircle (p i)`
-maps the box `∏ i, [a i, a i + p i)` bijectively onto the torus
-`Tⁿ = ∀ i : Fin n, AddCircle (p i)`, with derivative the identity in the local real lifts that
-are the charts of the torus. So it is a positively oriented parametrization of the whole torus for
-its orientation `TauCeti.torusOrientation p`, and the integral of a top form `φ` over the torus is
-the Lebesgue integral over the box of `φ` on the coordinate frame
-(`TauCeti.integralTopForm_torusOrientation_eq_setIntegral`). In particular the volume form
-`dt_0 ∧ ⋯ ∧ dt_(n-1)` (`TauCeti.torusVolumeForm p`) integrates to the product of the periods
-(`TauCeti.integralTopForm_torusVolumeForm`). This is the `n`-dimensional counterpart of the
-integrals over circles and binary two-tori `AddCircle p × AddCircle q` in
-`TauCeti.Geometry.Manifold.DifferentialForm.Integration.AddCircle`. The volume form is
-nonnegative for the orientation of the torus, so its integral is also the total mass of its
-measure `|dt_0 ∧ ⋯ ∧ dt_(n-1)|` (`TauCeti.measureReal_univ_torusVolumeForm`).
+For positive periods $`p 0, \ldots, p (n - 1)`, the product of the quotient maps
+{forward_lean}`ℝ → AddCircle ((p : Fin n → ℝ) i)` maps the box $`\prod_i [a(i), a(i) + p(i))`
+bijectively onto the torus
+$`T^n = \prod_{i : \operatorname{Fin}(n)} \operatorname{AddCircle}(p(i))`, with derivative the
+identity in the local real lifts that are the charts of the torus. So it is a positively oriented
+parametrization of the whole torus for its orientation {name}`TauCeti.torusOrientation` applied to
+$`p`, and the integral of a top form $`\varphi` over the torus is the Lebesgue integral over the box
+of $`\varphi` on the coordinate frame
+({forward}`TauCeti.integralTopForm_torusOrientation_eq_setIntegral`). In particular the volume form
+$`dt_0 \land \cdots \land dt_{n-1}` ({name}`TauCeti.torusVolumeForm` applied to $`p`) integrates to
+the product of the periods ({forward}`TauCeti.integralTopForm_torusVolumeForm`). This is the
+$`n`-dimensional counterpart of the integrals over circles and binary two-tori
+{forward_lean}`AddCircle (p : ℝ) × AddCircle (q : ℝ)` in
+{module -checked}`TauCeti.Geometry.Manifold.DifferentialForm.Integration.AddCircle`. The volume form
+is nonnegative for the orientation of the torus, so its integral is also the total mass of its
+measure $`|dt_0 \land \cdots \land dt_{n-1}|` ({forward}`TauCeti.measureReal_univ_torusVolumeForm`).
 
 ## Main results
 
-* `TauCeti.integralTopForm_torusOrientation_eq_setIntegral`: the integral of a top form over the
-  torus is its integral over a fundamental box.
-* `TauCeti.integralTopForm_torusVolumeForm`: `∫_{Tⁿ} dt_0 ∧ ⋯ ∧ dt_(n-1) = ∏ i, p i`.
-* `TauCeti.measureReal_univ_torusVolumeForm`: the measure `|dt_0 ∧ ⋯ ∧ dt_(n-1)|` gives the torus
-  mass `∏ i, p i`.
+* {forward}`TauCeti.integralTopForm_torusOrientation_eq_setIntegral`: the integral of a top form
+  over the torus is its integral over a fundamental box.
+* {forward}`TauCeti.integralTopForm_torusVolumeForm`:
+  $`\int_{T^n} dt_0 \land \cdots \land dt_{n-1} = \prod_i p(i)`.
+* {forward}`TauCeti.measureReal_univ_torusVolumeForm`: the measure
+  $`|dt_0 \land \cdots \land dt_{n-1}|` gives the torus mass $`\prod_i p(i)`.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, second edition, Graduate Texts in
+* John M. Lee, _Introduction to Smooth Manifolds_, second edition, Graduate Texts in
   Mathematics 218, Springer, 2013, Proposition 16.8 (integration by parametrizations).
 -/
 
@@ -55,10 +62,10 @@ namespace TauCeti
 
 variable {n : ℕ} (p : Fin n → ℝ) [∀ i, Fact (0 < p i)]
 
-/-- **Integration over a torus.** The integral of an integrable top form `φ` over the torus
-`∀ i : Fin n, AddCircle (p i)`, with its orientation `TauCeti.torusOrientation p`, is the
-integral over a fundamental box `∏ i, [a i, a i + p i)` of the value of `φ` at `([z i])ᵢ` on the
-coordinate frame. -/
+/-- *Integration over a torus.* The integral of an integrable top form {lean}`φ` over the torus
+{lean}`∀ i : Fin n, AddCircle (p i)`, with its orientation {lean}`TauCeti.torusOrientation p`, is
+the integral over a fundamental box $`\prod_i [a(i), a(i) + p(i))` of the value of {lean}`φ` at
+$`([z i])_i` on the coordinate frame. -/
 theorem integralTopForm_torusOrientation_eq_setIntegral
     {φ : RoughForm (ModelWithCorners.pi fun _ : Fin n ↦ 𝓘(ℝ)) (∀ i, AddCircle (p i)) ℝ n}
     (hφ : IntegrableTopForm φ) (a : Fin n → ℝ) :
@@ -94,8 +101,9 @@ theorem integralTopForm_torusOrientation_eq_setIntegral
   -- The tangent spaces of the torus are `Fin n → ℝ`, so the frame is the standard basis.
   rfl
 
-/-- The volume form `dt_0 ∧ ⋯ ∧ dt_(n-1)` of the torus `∀ i : Fin n, AddCircle (p i)`
-integrates to the product of the periods over the torus, oriented by `TauCeti.torusOrientation p`.
+/-- The volume form $`dt_0 \land \cdots \land dt_{n-1}` of the torus
+{lean}`∀ i : Fin n, AddCircle (p i)` integrates to the product of the periods over the torus,
+oriented by {lean}`TauCeti.torusOrientation p`.
 -/
 theorem integralTopForm_torusVolumeForm :
     integralTopForm (torusOrientation p) (torusVolumeForm p).val = ∏ i, p i := by
@@ -113,12 +121,12 @@ theorem integralTopForm_torusVolumeForm :
         ENNReal.toReal_prod]
       exact Finset.prod_congr rfl fun i _ ↦ by simp [(Fact.out : 0 < p i).le]
 
-/-- The model space `Fin n → ℝ` of the torus has dimension `n`, so a top form on the torus has a
-measure `TauCeti.RoughForm.measure`. -/
+/-- The model space {lean}`Fin n → ℝ` of the torus has dimension {lean}`n`, so a top form on the
+torus has a measure {name}`TauCeti.RoughForm.measure`. -/
 local instance : Fact (finrank ℝ (Fin n → ℝ) = n) := ⟨finrank_fin_fun ℝ⟩
 
-/-- The measure `|dt_0 ∧ ⋯ ∧ dt_(n-1)|` of the volume form of the torus
-`∀ i : Fin n, AddCircle (p i)` gives the whole torus mass the product of the periods. -/
+/-- The measure $`|dt_0 \land \cdots \land dt_{n-1}|` of the volume form of the torus
+{lean}`∀ i : Fin n, AddCircle (p i)` gives the whole torus mass the product of the periods. -/
 theorem measureReal_univ_torusVolumeForm :
     (RoughForm.measure (torusVolumeForm p).val).real univ = ∏ i, p i := by
   -- The form is `1` on the positive coordinate frame, so its density for the orientation of the

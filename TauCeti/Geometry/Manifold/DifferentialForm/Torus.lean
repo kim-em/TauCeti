@@ -13,117 +13,137 @@ public import TauCeti.Geometry.Manifold.MFDeriv.Pi
 public import TauCeti.Geometry.Manifold.DifferentialForm.Wedge.Family
 import TauCeti.LinearAlgebra.Basis.Fin
 import TauCeti.Topology.Algebra.Module.Alternating.TopDegree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The coordinate time forms and the volume form of a torus
 
-For a finite family of positive periods `p i`, the torus `∀ i, AddCircle (p i)` is a smooth
-manifold, modelled on `ModelWithCorners.pi fun _ ↦ 𝓘(ℝ)` (`TauCeti.instIsManifoldPi`). Its tangent
-space at every point is `ι → ℝ`. Each coordinate carries the time form `dt_(p i)` of its circle
-(`AddCircle.timeForm`). Its pullback along the coordinate projection is the coordinate time form
-`dt_i = pr_i^* dt_(p i)` of the torus (`TauCeti.torusTimeForm p i`), which sends a tangent vector
-`v : ι → ℝ` to its `i`-th coordinate `v i`. These are the angle one-forms of the torus.
+For a finite family of positive periods $`p(i)`, the torus $`\prod_i \operatorname{AddCircle}(p(i))`
+is a smooth manifold, modelled on the product {name}`ModelWithCorners.pi` of copies of
+{lean}`modelWithCornersSelf ℝ ℝ` ({name}`TauCeti.instIsManifoldPi`). Its tangent space at every
+point is $`\iota \to \mathbb{R}`.
+Each coordinate carries the time form $`dt_{p i}` of its circle ({name}`AddCircle.timeForm`). Its
+pullback along the coordinate projection is the coordinate time form
+$`dt_i = \operatorname{pr}_i^* dt_{p i}` of the torus ({forward}`TauCeti.torusTimeForm` applied to
+$`p` and $`i`), which sends a tangent vector $`v : \iota \to \mathbb{R}` to its $`i`-th coordinate
+$`v(i)`. These are the angle one-forms of the torus.
 
 The coordinate time forms are smooth and closed, and they form a global frame of the cotangent
-bundle of the torus: at every point they are the coordinate functionals of `ι → ℝ`. On the
-coordinate fiber through `x`, the circle `AddCircle (p i)` embedded by `Function.update x i`, the
-form `dt_i` restricts to `dt_(p i)`, and every other coordinate form `dt_j` restricts to zero. Hence
-the integral of `dt_i` along one circuit of the `i`-th coordinate circle is the period `p i`, while
-that of `dt_j` is zero; the integral of `∑ j, c j • dt_j` around it is `c i * p i`. A product of
-maps of circles pulls `dt_i` back to the coordinate pullback of the `i`-th factor's pullback of
-`dt_(q i)`. In particular the diagonal rescaling of all periods, by the rescaling diffeomorphisms
-`AddCircle (p i) ≃ AddCircle (q i)`, pulls `dt_i` back to `(p i)⁻¹ * q i` times `dt_i`. Reindexing
-the factors along a map `e` of index sets, `x ↦ (j ↦ x (e j))`, pulls `dt_j` back to `dt_(e j)`.
-When all periods are equal, an invertible integer matrix `A`, acting by `x ↦ A • x`, pulls `dt_i`
-back to `∑ j, A i j • dt_j`, so it pulls `∑ j, b j • dt_j` back to `∑ k, (Aᵀ b)_k • dt_k`.
+bundle of the torus: at every point they are the coordinate functionals of $`\iota \to \mathbb{R}`.
+On the coordinate fiber through $`x`, the circle $`\operatorname{AddCircle}(p(i))` embedded by
+{name}`Function.update` applied to $`x` and $`i`, the form $`dt_i` restricts to $`dt_{p i}`, and
+every other coordinate form $`dt_j` restricts to zero. Hence the integral of $`dt_i` along one
+circuit of the $`i`-th coordinate circle is the period $`p(i)`, while that of $`dt_j` is zero; the
+integral of $`\sum_j c(j) \cdot dt_j` around it is $`c(i) \cdot p(i)`. A product of maps of circles
+pulls $`dt_i` back to the coordinate pullback of the $`i`-th factor's pullback of $`dt_{q i}`. In
+particular the diagonal rescaling of all periods, by the rescaling diffeomorphisms
+$`\operatorname{AddCircle}(p(i)) \simeq \operatorname{AddCircle}(q(i))`, pulls $`dt_i` back to
+$`p(i)^{-1} \cdot q(i)` times $`dt_i`. Reindexing the factors along a map $`e` of index sets,
+$`x \mapsto (j \mapsto x(e(j)))`, pulls $`dt_j` back to $`dt_{e j}`. When all periods are equal, an
+invertible integer matrix $`A`, acting by $`x \mapsto A \cdot x`, pulls $`dt_i` back to
+$`\sum_j A(i, j) \cdot dt_j`, so it pulls $`\sum_j b(j) \cdot dt_j` back to
+$`\sum_k (A^{\mathsf{T}} b)_k \cdot dt_k`.
 
-For an ordered index set `Fin n`, the ordered wedge product `dt_0 ∧ ⋯ ∧ dt_(n-1)` of the
-coordinate time forms is the volume form of the torus (`TauCeti.torusVolumeForm p`). It sends
-tangent vectors `v 0, …, v (n - 1)`, elements of `Fin n → ℝ`, to the determinant of the matrix
-`(v j i)` of their coordinates, so it vanishes nowhere. Reordering the factors by a permutation `σ`
-pulls it back to `sign σ` times itself, and the diagonal rescaling of the periods pulls it back to
-`∏ i, (p i)⁻¹ * q i` times itself.
+For an ordered index set {forward_lean}`Fin n`, the ordered wedge product
+$`dt_0 \land \cdots \land dt_{n-1}` of the coordinate time forms is the volume form of the torus
+({forward}`TauCeti.torusVolumeForm` applied to $`p`). It sends tangent vectors
+$`v 0, \ldots, v (n - 1)`, elements of {forward_lean}`Fin n → ℝ`, to the determinant of the matrix
+$`(v(j)(i))` of their coordinates, so it vanishes nowhere. Reordering the factors by a permutation
+$`\sigma` pulls it back to $`\operatorname{sign}(\sigma)` times itself, and the diagonal rescaling
+of the periods pulls it back to $`\prod_i p(i)^{-1} \cdot q(i)` times itself.
 
 The forms are compatible with grouping the factors. Concatenating the factors,
-`(x, y) ↦ Fin.addCases x y` from `T^m × T^k` to `T^(m + k)` (`Diffeomorph.piAddCases`), pulls the
-coordinate time forms of the first `m` factors back to those of `T^m` along the first projection,
-those of the last `k` factors back to those of `T^k` along the second projection, and the volume
-form back to the wedge product `pr₁^* vol_m ∧ pr₂^* vol_k`. Appending a circle,
-`(x, t) ↦ Fin.snoc x t` from `T^m × AddCircle (p m)` to `T^(m + 1)` (`Diffeomorph.piSnoc`), pulls
-the volume form back to `pr₁^* vol_m ∧ pr₂^* dt_(p m)`. Splitting off the first circle instead,
-the association map `x ↦ (x 0, Fin.tail x)` from `T^(m + 1)` to `AddCircle (p 0) × T^m` is the
-inverse of `(t, x) ↦ Fin.cons t x` (`Diffeomorph.piCons`). It pulls the time form of the first
-circle back to `dt_0` and the coordinate time form `dt_i` of `T^m` back to `dt_(i + 1)`, and
-`Fin.cons` pulls the volume form back to `pr₁^* dt_(p 0) ∧ pr₂^* vol_m`, read in degree `m + 1`.
-A torus with a single factor is its circle:
-its volume form is the time form of that factor. The torus with no factors is a point, on which the
-volume form is the constant `1`, so a point factor `T^0` does not contribute to the volume form of
-`T^m × T^0`.
+by {name}`Fin.addCases`, from $`T^m \times T^k` to $`T^{m + k}` ({name}`Diffeomorph.piAddCases`),
+pulls the coordinate time forms of the first $`m` factors back to those of $`T^m` along the first
+projection, those of the last $`k` factors back to those of $`T^k` along the second projection, and
+the volume form back to the wedge product
+$`\operatorname{pr}_1^* \operatorname{vol}_m \land \operatorname{pr}_2^* \operatorname{vol}_k`.
+Appending a circle, by {name}`Fin.snoc`, from $`T^m \times \operatorname{AddCircle}(p(m))` to
+$`T^{m + 1}` ({name}`Diffeomorph.piSnoc`), pulls the volume form back to
+$`\operatorname{pr}_1^* \operatorname{vol}_m \land \operatorname{pr}_2^* dt_{p m}`. Splitting off
+the first circle instead, the association map $`x \mapsto (x(0), \operatorname{tail}(x))`
+({name}`Fin.tail`) from $`T^{m + 1}` to $`\operatorname{AddCircle}(p(0)) \times T^m` is the
+inverse of the map given by {name}`Fin.cons`
+({name}`Diffeomorph.piCons`). It pulls the time form of the first circle back to $`dt_0` and the
+coordinate time form $`dt_i` of $`T^m` back to $`dt_{i + 1}`, and {name}`Fin.cons` pulls the volume
+form back to $`\operatorname{pr}_1^* dt_{p 0} \land \operatorname{pr}_2^* \operatorname{vol}_m`,
+read in degree $`m + 1`. A torus with a single factor is its circle: its volume form is the time
+form of that factor. The torus with no factors is a point, on which the volume form is the constant
+$`1`, so a point factor $`T^0` does not contribute to the volume form of $`T^m \times T^0`.
 
 ## Main definitions
 
-* `TauCeti.torusTimeForm p i`: the coordinate time form `dt_i` of the torus.
-* `TauCeti.torusPeriodForm p j`: the period form `p • dt_j` of the torus `ι → AddCircle p` of
-  equal periods.
-* `TauCeti.torusVolumeForm p`: the volume form `dt_0 ∧ ⋯ ∧ dt_(n-1)` of the torus.
+* {forward}`TauCeti.torusTimeForm` applied to $`p` and $`i`: the coordinate time form $`dt_i` of the
+  torus.
+* {forward}`TauCeti.torusPeriodForm` applied to $`p` and $`j`: the period form $`p \cdot dt_j` of
+  the torus $`\iota \to \operatorname{AddCircle}(p)` of equal periods.
+* {forward}`TauCeti.torusVolumeForm` applied to $`p`: the volume form
+  $`dt_0 \land \cdots \land dt_{n-1}` of the torus.
 
 ## Main results
 
-* `TauCeti.torusTimeForm_apply`: `dt_i` sends a tangent vector to its `i`-th coordinate;
-  `TauCeti.sum_smul_torusTimeForm_apply` evaluates a constant-coefficient combination.
-* `TauCeti.isLocalFrameOn_torusTimeForm`: the coordinate time forms are a global frame of the
-  cotangent bundle of the torus.
-* `TauCeti.isClosed_torusTimeForm`, `TauCeti.isClosed_sum_smul_torusTimeForm`: `dt_i` and the
-  constant-coefficient combinations `∑ j, c j • dt_j` are closed.
-* `TauCeti.torusPeriodForm_apply`, `TauCeti.degreeOneEquiv_torusPeriodForm_apply`,
-  `TauCeti.isClosed_torusPeriodForm`, `TauCeti.isLocalFrameOn_torusPeriodForm`: the period forms
-  `p • dt_j` send `v` to `p * v j`, are closed, and form a global frame of the cotangent bundle.
-* `TauCeti.mpullback_update_torusTimeForm_self`,
-  `TauCeti.mpullback_update_torusTimeForm_of_ne`: the restrictions of the coordinate time forms
-  to a coordinate fiber.
-* `TauCeti.pathIntegral_torusTimeForm_update_self`,
-  `TauCeti.pathIntegral_torusTimeForm_update_of_ne`: the integrals of the coordinate time forms
-  along the coordinate circles, which give the periods.
-* `TauCeti.mpullback_update_sum_smul_torusTimeForm`,
-  `TauCeti.pathIntegral_sum_smul_torusTimeForm_update`: the same for a constant-coefficient
-  combination `∑ j, c j • dt_j`, whose integral around the `i`-th coordinate circle is
-  `c i * p i`.
-* `TauCeti.mpullback_piMap_torusTimeForm`,
-  `TauCeti.mpullback_piMap_diffeomorphAddCircle_torusTimeForm`: pullbacks along products of maps
-  of circles, and along the diagonal rescaling of the periods.
-* `TauCeti.mpullback_reindex_torusTimeForm`: naturality under reindexing of the factors.
-* `TauCeti.mpullback_generalLinearGroup_smul_torusTimeForm`: an invertible integer matrix `A`
-  acting on a torus of equal periods pulls `dt_i` back to `∑ j, A i j • dt_j`;
-  `TauCeti.mpullback_generalLinearGroup_smul_sum_smul_torusTimeForm` pulls `∑ j, b j • dt_j` back
-  to `∑ k, (Aᵀ b)_k • dt_k`.
-* `TauCeti.torusVolumeForm_apply`, `TauCeti.torusVolumeForm_apply_ne_zero`: the determinant
-  formula for the volume form, which vanishes nowhere, and its two-dimensional case
-  `TauCeti.torusVolumeForm_fin_two_apply`, `dt₀ ∧ dt₁ (v, w) = v₀ w₁ - w₀ v₁`, with
-  `TauCeti.wedge_torusTimeForm_zero_one` identifying it with the wedge of the two time forms;
-  `TauCeti.torusVolumeForm_apply_eq_apply_zero`,
-  `TauCeti.smul_torusVolumeForm_apply_eq_apply_zero`: its coefficients, and those of its constant
-  multiples, are constant.
-* `TauCeti.mpullback_reindex_torusVolumeForm`,
-  `TauCeti.mpullback_piMap_diffeomorphAddCircle_torusVolumeForm`: the permutation sign law and the
-  rescaling law for the volume form.
-* `TauCeti.mpullback_piAddCases_torusTimeForm_castAdd`,
-  `TauCeti.mpullback_piAddCases_torusTimeForm_natAdd`,
-  `TauCeti.mpullback_piAddCases_torusVolumeForm`: concatenating two tori.
-* `TauCeti.mpullback_piSnoc_torusTimeForm_castSucc`, `TauCeti.mpullback_piSnoc_torusTimeForm_last`,
-  `TauCeti.mpullback_piSnoc_torusVolumeForm`: appending a circle to a torus.
-* `TauCeti.mpullback_piCons_torusTimeForm_zero`, `TauCeti.mpullback_piCons_torusTimeForm_succ`,
-  `TauCeti.mpullback_piCons_torusVolumeForm`: prepending a circle to a torus;
-  `TauCeti.mpullback_piCons_symm_mpullback_fst_timeForm`,
-  `TauCeti.mpullback_piCons_symm_mpullback_snd_torusTimeForm`: the association map splitting off
-  the first circle pulls the time forms of the factors back to the coordinate time forms.
-* `TauCeti.mpullback_piUnique_timeForm`, `TauCeti.torusVolumeForm_fin_one`: the one-factor torus
-  is its circle.
-* `TauCeti.torusVolumeForm_fin_zero_apply`, `TauCeti.mpullback_piAddCases_torusVolumeForm_zero`:
-  the empty torus is a point, and deleting a point factor does not change the volume form.
+* {forward}`TauCeti.torusTimeForm_apply`: $`dt_i` sends a tangent vector to its $`i`-th coordinate;
+  {forward}`TauCeti.sum_smul_torusTimeForm_apply` evaluates a constant-coefficient combination.
+* {forward}`TauCeti.isLocalFrameOn_torusTimeForm`: the coordinate time forms are a global frame of
+  the cotangent bundle of the torus.
+* {forward}`TauCeti.isClosed_torusTimeForm`, {forward}`TauCeti.isClosed_sum_smul_torusTimeForm`:
+  $`dt_i` and the constant-coefficient combinations $`\sum_j c(j) \cdot dt_j` are closed.
+* {forward}`TauCeti.torusPeriodForm_apply`, {forward}`TauCeti.degreeOneEquiv_torusPeriodForm_apply`,
+  {forward}`TauCeti.isClosed_torusPeriodForm`, {forward}`TauCeti.isLocalFrameOn_torusPeriodForm`:
+  the period forms $`p \cdot dt_j` send $`v` to $`p \cdot v(j)`, are closed, and form a global frame
+  of the cotangent bundle.
+* {forward}`TauCeti.mpullback_update_torusTimeForm_self`,
+  {forward}`TauCeti.mpullback_update_torusTimeForm_of_ne`: the restrictions of the coordinate time
+  forms to a coordinate fiber.
+* {forward}`TauCeti.pathIntegral_torusTimeForm_update_self`,
+  {forward}`TauCeti.pathIntegral_torusTimeForm_update_of_ne`: the integrals of the coordinate time
+  forms along the coordinate circles, which give the periods.
+* {forward}`TauCeti.mpullback_update_sum_smul_torusTimeForm`,
+  {forward}`TauCeti.pathIntegral_sum_smul_torusTimeForm_update`: the same for a constant-coefficient
+  combination $`\sum_j c(j) \cdot dt_j`, whose integral around the $`i`-th coordinate circle is
+  $`c(i) \cdot p(i)`.
+* {forward}`TauCeti.mpullback_piMap_torusTimeForm`,
+  {forward}`TauCeti.mpullback_piMap_diffeomorphAddCircle_torusTimeForm`: pullbacks along products of
+  maps of circles, and along the diagonal rescaling of the periods.
+* {forward}`TauCeti.mpullback_reindex_torusTimeForm`: naturality under reindexing of the factors.
+* {forward}`TauCeti.mpullback_generalLinearGroup_smul_torusTimeForm`: an invertible integer matrix
+  $`A` acting on a torus of equal periods pulls $`dt_i` back to $`\sum_j A(i, j) \cdot dt_j`;
+  {forward}`TauCeti.mpullback_generalLinearGroup_smul_sum_smul_torusTimeForm` pulls
+  $`\sum_j b(j) \cdot dt_j` back to $`\sum_k (A^{\mathsf{T}} b)_k \cdot dt_k`.
+* {forward}`TauCeti.torusVolumeForm_apply`, {forward}`TauCeti.torusVolumeForm_apply_ne_zero`: the
+  determinant formula for the volume form, which vanishes nowhere, and its two-dimensional case
+  {forward}`TauCeti.torusVolumeForm_fin_two_apply`, $`dt_0 \land dt_1 (v, w) = v_0 w_1 - w_0 v_1`,
+  with {forward}`TauCeti.wedge_torusTimeForm_zero_one` identifying it with the wedge of the two time
+  forms; {forward}`TauCeti.torusVolumeForm_apply_eq_apply_zero`,
+  {forward}`TauCeti.smul_torusVolumeForm_apply_eq_apply_zero`: its coefficients, and those of its
+  constant multiples, are constant.
+* {forward}`TauCeti.mpullback_reindex_torusVolumeForm`,
+  {forward}`TauCeti.mpullback_piMap_diffeomorphAddCircle_torusVolumeForm`: the permutation sign law
+  and the rescaling law for the volume form.
+* {forward}`TauCeti.mpullback_piAddCases_torusTimeForm_castAdd`,
+  {forward}`TauCeti.mpullback_piAddCases_torusTimeForm_natAdd`,
+  {forward}`TauCeti.mpullback_piAddCases_torusVolumeForm`: concatenating two tori.
+* {forward}`TauCeti.mpullback_piSnoc_torusTimeForm_castSucc`,
+  {forward}`TauCeti.mpullback_piSnoc_torusTimeForm_last`,
+  {forward}`TauCeti.mpullback_piSnoc_torusVolumeForm`: appending a circle to a torus.
+* {forward}`TauCeti.mpullback_piCons_torusTimeForm_zero`,
+  {forward}`TauCeti.mpullback_piCons_torusTimeForm_succ`,
+  {forward}`TauCeti.mpullback_piCons_torusVolumeForm`: prepending a circle to a torus;
+  {forward}`TauCeti.mpullback_piCons_symm_mpullback_fst_timeForm`,
+  {forward}`TauCeti.mpullback_piCons_symm_mpullback_snd_torusTimeForm`: the association map
+  splitting off the first circle pulls the time forms of the factors back to the coordinate time
+  forms.
+* {forward}`TauCeti.mpullback_piUnique_timeForm`, {forward}`TauCeti.torusVolumeForm_fin_one`: the
+  one-factor torus is its circle.
+* {forward}`TauCeti.torusVolumeForm_fin_zero_apply`,
+  {forward}`TauCeti.mpullback_piAddCases_torusVolumeForm_zero`: the empty torus is a point, and
+  deleting a point factor does not change the volume form.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, second edition, Graduate Texts in
+* John M. Lee, _Introduction to Smooth Manifolds_, second edition, Graduate Texts in
   Mathematics 218, Springer, 2013, Chapter 11 (covectors on the torus and line integrals) and
   Chapter 14 (wedge products of covectors).
 -/
@@ -141,21 +161,21 @@ section TimeForm
 
 variable {ι : Type*} [Fintype ι] (p : ι → ℝ) [∀ i, Fact (0 < p i)]
 
-/-- The coordinate time form `dt_i` of the torus `∀ i, AddCircle (p i)`: the pullback of the time
-form of the `i`-th circle along the `i`-th coordinate projection. -/
+/-- The coordinate time form $`dt_i` of the torus {lean}`∀ i, AddCircle (p i)`: the pullback of the
+time form of the {lean}`i`-th circle along the {lean}`i`-th coordinate projection. -/
 def torusTimeForm (i : ι) :
     SmoothForm (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)) (∀ i, AddCircle (p i)) ℝ 1 :=
   SmoothForm.mpullback (fun x ↦ x i) contMDiff_apply (AddCircle.timeForm (p i))
 
-/-- The coordinate time form is the pullback of the time form of the `i`-th circle along the `i`-th
-coordinate projection. -/
+/-- The coordinate time form is the pullback of the time form of the {lean}`i`-th circle along the
+{lean}`i`-th coordinate projection. -/
 theorem torusTimeForm_def (i : ι) :
     torusTimeForm p i =
       SmoothForm.mpullback (fun x ↦ x i) contMDiff_apply (AddCircle.timeForm (p i)) :=
   (rfl)
 
-/-- The coordinate time form `dt_i` sends a tangent vector of the torus, an element of `ι → ℝ`, to
-its `i`-th coordinate. -/
+/-- The coordinate time form $`dt_i` sends a tangent vector of the torus, an element of
+$`\iota \to \mathbb{R}`, to its {lean}`i`-th coordinate. -/
 @[simp]
 theorem torusTimeForm_apply (i : ι) (x : ∀ i, AddCircle (p i))
     (v : Fin 1 → TangentSpace (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)) x) :
@@ -164,8 +184,8 @@ theorem torusTimeForm_apply (i : ι) (x : ∀ i, AddCircle (p i))
   -- `ContinuousLinearMap.proj i` evaluates the tangent vector `v 0 : ι → ℝ` at `i`.
   rfl
 
-/-- The constant-coefficient combination `∑ j, c j • dt_j` of the coordinate time forms sends a
-tangent vector `v : ι → ℝ` of the torus to `∑ j, c j * v j`. -/
+/-- The constant-coefficient combination $`\sum_j c(j) \cdot dt_j` of the coordinate time forms
+sends a tangent vector $`v : \iota \to \mathbb{R}` of the torus to $`\sum_j c(j) \cdot v(j)`. -/
 theorem sum_smul_torusTimeForm_apply (c : ι → ℝ) (x : ∀ i, AddCircle (p i))
     (v : Fin 1 → TangentSpace (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)) x) :
     (∑ j, c j • torusTimeForm p j).val x v = ∑ j, c j * v 0 j := by
@@ -175,17 +195,17 @@ theorem sum_smul_torusTimeForm_apply (c : ι → ℝ) (x : ∀ i, AddCircle (p i
 theorem isClosed_torusTimeForm (i : ι) : (torusTimeForm p i).IsClosed :=
   (AddCircle.isClosed_timeForm (p i)).mpullback _ _
 
-/-- The constant-coefficient combinations `∑ j, c j • dt_j` of the coordinate time forms of the
-torus are closed. -/
+/-- The constant-coefficient combinations $`\sum_j c(j) \cdot dt_j` of the coordinate time forms of
+the torus are closed. -/
 theorem isClosed_sum_smul_torusTimeForm (c : ι → ℝ) : (∑ j, c j • torusTimeForm p j).IsClosed := by
   rw [SmoothForm.isClosed_iff_mextDerivₗ_eq_zero, map_sum]
   refine Finset.sum_eq_zero fun j _ ↦ ?_
   rw [map_smul, (SmoothForm.isClosed_iff_mextDerivₗ_eq_zero _).1 (isClosed_torusTimeForm p j),
     smul_zero]
 
-/-- The coordinate time forms `dt_i` of the torus `∀ i, AddCircle (p i)` form a global frame of its
-cotangent bundle: at every point they are the coordinate functionals of `ι → ℝ`, the dual basis of
-its standard basis. -/
+/-- The coordinate time forms $`dt_i` of the torus {lean}`∀ i, AddCircle (p i)` form a global frame
+of its cotangent bundle: at every point they are the coordinate functionals of
+$`\iota \to \mathbb{R}`, the dual basis of its standard basis. -/
 theorem isLocalFrameOn_torusTimeForm :
     IsLocalFrameOn (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)) ((ι → ℝ) →L[ℝ] ℝ) ∞
       (fun i ↦ ⇑(SmoothForm.degreeOneEquiv (torusTimeForm p i))) univ := by
@@ -201,8 +221,9 @@ theorem isLocalFrameOn_torusTimeForm :
   simp only [hb]
   exact ⟨b.linearIndependent, b.span_eq.ge⟩
 
-/-- A product of smooth maps `f i : AddCircle (p i) → AddCircle (q i)` pulls the coordinate time
-form `dt_i` back to the coordinate pullback of the pullback of `dt_(q i)` along `f i`. -/
+/-- A product of smooth maps {lean}`f i : AddCircle (p i) → AddCircle (q i)` pulls the coordinate
+time form $`dt_i` back to the coordinate pullback of the pullback of $`dt_{q i}` along {lean}`f i`.
+-/
 theorem mpullback_piMap_torusTimeForm {q : ι → ℝ} [∀ i, Fact (0 < q i)]
     {f : ∀ i, AddCircle (p i) → AddCircle (q i)} (hf : ∀ i, ContMDiff 𝓘(ℝ) 𝓘(ℝ) ∞ (f i)) (i : ι) :
     SmoothForm.mpullback (Pi.map f) (ContMDiff.piMap hf) (torusTimeForm q i) =
@@ -214,8 +235,9 @@ theorem mpullback_piMap_torusTimeForm {q : ι → ℝ} [∀ i, Fact (0 < q i)]
   rfl
 
 /-- The diagonal rescaling of the periods, by the rescaling diffeomorphisms
-`AddCircle (p j) ≃ AddCircle (q j)` of all coordinates, pulls the coordinate time form `dt_i` of
-periods `q` back to `(p i)⁻¹ * q i` times that of periods `p`. -/
+$`\operatorname{AddCircle}(p(j)) \simeq \operatorname{AddCircle}(q(j))` of all coordinates, pulls
+the coordinate time form $`dt_i` of periods {lean}`q` back to {lean}`(p i)⁻¹ * q i` times that of
+periods {lean}`p`. -/
 @[simp]
 theorem mpullback_piMap_diffeomorphAddCircle_torusTimeForm (q : ι → ℝ) [∀ i, Fact (0 < q i)]
     (i : ι) :
@@ -228,9 +250,9 @@ theorem mpullback_piMap_diffeomorphAddCircle_torusTimeForm (q : ι → ℝ) [∀
   refine Subtype.ext ?_
   rw [SmoothForm.coe_mpullback, AddCircle.mpullback_diffeomorphAddCircle_timeForm, SetLike.val_smul]
 
-/-- Reindexing the factors of the torus along a map `e` of index sets, `x ↦ (j ↦ x (e j))`, pulls
-the `j`-th coordinate time form of the reindexed torus back to the `e j`-th coordinate time
-form. -/
+/-- Reindexing the factors of the torus along a map {lean}`e` of index sets,
+$`x \mapsto (j \mapsto x(e(j)))`, pulls the {lean}`j`-th coordinate time form of the reindexed torus
+back to the {lean}`e j`-th coordinate time form. -/
 @[simp]
 theorem mpullback_reindex_torusTimeForm {ι' : Type*} [Fintype ι'] (e : ι' → ι) (j : ι') :
     SmoothForm.mpullback (fun (x : ∀ i, AddCircle (p i)) (l : ι') ↦ x (e l))
@@ -242,8 +264,8 @@ theorem mpullback_reindex_torusTimeForm {ι' : Type*} [Fintype ι'] (e : ι' →
 
 variable [DecidableEq ι]
 
-/-- An invertible integer matrix `A`, acting on the torus `ι → AddCircle q` of equal periods, pulls
-the coordinate time form `dt_i` back to `∑ j, A i j • dt_j`. -/
+/-- An invertible integer matrix {lean}`A`, acting on the torus {lean}`ι → AddCircle q` of equal
+periods, pulls the coordinate time form $`dt_i` back to $`\sum_j A(i, j) \cdot dt_j`. -/
 theorem mpullback_generalLinearGroup_smul_torusTimeForm (q : ℝ) [Fact (0 < q)] (A : GL ι ℤ)
     (i : ι) :
     SmoothForm.mpullback (fun x : ι → AddCircle q ↦ A • x) (contMDiff_const_smul A)
@@ -257,8 +279,9 @@ theorem mpullback_generalLinearGroup_smul_torusTimeForm (q : ℝ) [Fact (0 < q)]
     congrFun (AddCircle.mfderiv_generalLinearGroup_smul_apply q A x (v 0)) i
 
 open Matrix in
-/-- An invertible integer matrix `A`, acting on the torus `ι → AddCircle q` of equal periods, pulls
-the constant-coefficient combination `∑ j, b j • dt_j` back to `∑ k, (Aᵀ b)_k • dt_k`. -/
+/-- An invertible integer matrix {lean}`A`, acting on the torus {lean}`ι → AddCircle q` of equal
+periods, pulls the constant-coefficient combination $`\sum_j b(j) \cdot dt_j` back to
+$`\sum_k (A^{\mathsf{T}} b)_k \cdot dt_k`. -/
 theorem mpullback_generalLinearGroup_smul_sum_smul_torusTimeForm (q : ℝ) [Fact (0 < q)]
     (A : GL ι ℤ) (b : ι → ℝ) :
     SmoothForm.mpullback (fun x : ι → AddCircle q ↦ A • x) (contMDiff_const_smul A)
@@ -272,8 +295,8 @@ theorem mpullback_generalLinearGroup_smul_sum_smul_torusTimeForm (q : ℝ) [Fact
   congr 1
   simp [Matrix.mulVec, dotProduct, mul_comm]
 
-/-- On the coordinate fiber through `x` in the `i`-th coordinate, the coordinate time form `dt_i`
-restricts to the time form of the `i`-th circle. -/
+/-- On the coordinate fiber through {lean}`x` in the {lean}`i`-th coordinate, the coordinate time
+form $`dt_i` restricts to the time form of the {lean}`i`-th circle. -/
 @[simp]
 theorem mpullback_update_torusTimeForm_self (x : ∀ i, AddCircle (p i)) (i : ι) :
     SmoothForm.mpullback (update x i) (contMDiff_update x i) (torusTimeForm p i) =
@@ -283,8 +306,8 @@ theorem mpullback_update_torusTimeForm_self (x : ∀ i, AddCircle (p i)) (i : ι
   refine Subtype.ext ?_
   rw [SmoothForm.coe_mpullback, h, TauCeti.mpullback_id]
 
-/-- On the coordinate fiber through `x` in the `i`-th coordinate, every other coordinate time form
-`dt_j` restricts to zero. -/
+/-- On the coordinate fiber through {lean}`x` in the {lean}`i`-th coordinate, every other coordinate
+time form $`dt_j` restricts to zero. -/
 @[simp]
 theorem mpullback_update_torusTimeForm_of_ne (x : ∀ i, AddCircle (p i)) {i j : ι} (h : j ≠ i) :
     SmoothForm.mpullback (update x i) (contMDiff_update x i) (torusTimeForm p j) = 0 := by
@@ -294,9 +317,9 @@ theorem mpullback_update_torusTimeForm_of_ne (x : ∀ i, AddCircle (p i)) {i j :
   refine Subtype.ext ?_
   rw [SmoothForm.coe_mpullback, hconst, mpullback_const one_ne_zero, ZeroMemClass.coe_zero]
 
-/-- The integral of the coordinate time form `dt_i` along the `i`-th coordinate circle through `x`,
-`t ↦ update x i t`, from `a` to `b` is `b - a`. In particular one circuit `0 ≤ t ≤ p i` has
-integral the period `p i`. -/
+/-- The integral of the coordinate time form $`dt_i` along the {lean}`i`-th coordinate circle
+through {lean}`x`, {lean}`fun t ↦ update x i t`, from {lean}`a` to {lean}`b` is $`b - a`. In
+particular one circuit $`0 \le t \le p i` has integral the period {lean}`p i`. -/
 @[simp]
 theorem pathIntegral_torusTimeForm_update_self (x : ∀ i, AddCircle (p i)) (i : ι) (a b : ℝ) :
     pathIntegral (torusTimeForm p i).val (fun t : ℝ ↦ update x i (t : AddCircle (p i))) a b =
@@ -310,8 +333,8 @@ theorem pathIntegral_torusTimeForm_update_self (x : ∀ i, AddCircle (p i)) (i :
   -- The curve of `h` is `update x i ∘ (↑)`, the curve of the statement.
   exact h.symm
 
-/-- The integral of the coordinate time form `dt_j` along the `i`-th coordinate circle through `x`
-vanishes when `j ≠ i`. -/
+/-- The integral of the coordinate time form $`dt_j` along the {lean}`i`-th coordinate circle
+through {lean}`x` vanishes when $`j \ne i`. -/
 @[simp]
 theorem pathIntegral_torusTimeForm_update_of_ne (x : ∀ i, AddCircle (p i)) {i j : ι} (h : j ≠ i)
     (a b : ℝ) :
@@ -326,9 +349,9 @@ theorem pathIntegral_torusTimeForm_update_of_ne (x : ∀ i, AddCircle (p i)) {i 
   -- The curve of `hγ` is `update x i ∘ (↑)`, the curve of the statement.
   exact hγ.symm
 
-/-- On the coordinate fiber through `x` in the `i`-th coordinate, the constant-coefficient
-combination `∑ j, c j • dt_j` of the coordinate time forms restricts to `c i` times the time form
-of the `i`-th circle. -/
+/-- On the coordinate fiber through {lean}`x` in the {lean}`i`-th coordinate, the
+constant-coefficient combination $`\sum_j c(j) \cdot dt_j` of the coordinate time forms restricts to
+{lean}`c i` times the time form of the {lean}`i`-th circle. -/
 theorem mpullback_update_sum_smul_torusTimeForm (c : ι → ℝ) (x : ∀ i, AddCircle (p i)) (i : ι) :
     SmoothForm.mpullback (update x i) (contMDiff_update x i) (∑ j, c j • torusTimeForm p j) =
       c i • AddCircle.timeForm (p i) := by
@@ -336,9 +359,10 @@ theorem mpullback_update_sum_smul_torusTimeForm (c : ι → ℝ) (x : ∀ i, Add
       rw [map_smul, mpullback_update_torusTimeForm_of_ne p x hj, smul_zero]) (by simp),
     map_smul, mpullback_update_torusTimeForm_self]
 
-/-- The integral of the constant-coefficient combination `∑ j, c j • dt_j` of the coordinate time
-forms along the `i`-th coordinate circle through `x`, `t ↦ update x i t`, from `a` to `b` is
-`c i * (b - a)`. In particular its integral over one circuit `0 ≤ t ≤ p i` is `c i * p i`. -/
+/-- The integral of the constant-coefficient combination $`\sum_j c(j) \cdot dt_j` of the coordinate
+time forms along the {lean}`i`-th coordinate circle through {lean}`x`, {lean}`fun t ↦ update x i t`,
+from {lean}`a` to {lean}`b` is {lean}`c i * (b - a)`. In particular its integral over one circuit
+$`0 \le t \le p i` is {lean}`c i * p i`. -/
 theorem pathIntegral_sum_smul_torusTimeForm_update (c : ι → ℝ) (x : ∀ i, AddCircle (p i)) (i : ι)
     (a b : ℝ) :
     pathIntegral (∑ j, c j • torusTimeForm p j).val
@@ -358,9 +382,10 @@ section PeriodForm
 
 variable (p : ℝ) [Fact (0 < p)] {ι : Type*} [Fintype ι]
 
-/-- The **period forms** `p • dt_j` of the torus `ι → AddCircle p` of equal periods: the coordinate
-time forms scaled by the period, so that each sends the `j`-th coordinate vector to `p`. Adding an
-integer combination of them to a covector shifts each of its coordinates by an element of `p ℤ`. -/
+/-- The *period forms* $`p \cdot dt_j` of the torus {lean}`ι → AddCircle p` of equal periods: the
+coordinate time forms scaled by the period, so that each sends the {lean}`j`-th coordinate vector to
+{lean}`p`. Adding an integer combination of them to a covector shifts each of its coordinates by an
+element of $`p \mathbb{Z}`. -/
 def torusPeriodForm (j : ι) :
     SmoothForm (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)) (ι → AddCircle p) ℝ 1 :=
   p • torusTimeForm (fun _ ↦ p) j
@@ -369,15 +394,16 @@ def torusPeriodForm (j : ι) :
 theorem torusPeriodForm_def (j : ι) : torusPeriodForm p j = p • torusTimeForm (fun _ ↦ p) j :=
   (rfl)
 
-/-- The period form `p • dt_j` sends a tangent vector `v : ι → ℝ` of the torus to `p * v j`. -/
+/-- The period form $`p \cdot dt_j` sends a tangent vector $`v : \iota \to \mathbb{R}` of the torus
+to $`p \cdot v(j)`. -/
 @[simp]
 theorem torusPeriodForm_apply (j : ι) (x : ι → AddCircle p)
     (v : Fin 1 → TangentSpace (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)) x) :
     (torusPeriodForm p j).val x v = p * v 0 j := by
   simp [torusPeriodForm_def]
 
-/-- The period form `p • dt_j`, read as a covector field, sends a tangent vector `v : ι → ℝ` of the
-torus to `p * v j`. -/
+/-- The period form $`p \cdot dt_j`, read as a covector field, sends a tangent vector
+$`v : \iota \to \mathbb{R}` of the torus to {lean}`p * v j`. -/
 theorem degreeOneEquiv_torusPeriodForm_apply (j : ι) (x : ι → AddCircle p)
     (v : TangentSpace (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)) x) :
     SmoothForm.degreeOneEquiv (torusPeriodForm p j) x v = p * v j := by
@@ -388,7 +414,7 @@ theorem isClosed_torusPeriodForm (j : ι) : (torusPeriodForm p j).IsClosed := by
   rw [torusPeriodForm_def]
   exact (isClosed_torusTimeForm _ j).smul p
 
-/-- The period forms `p • dt_j` form a global frame of the cotangent bundle of the torus, being
+/-- The period forms $`p \cdot dt_j` form a global frame of the cotangent bundle of the torus, being
 nonzero multiples of the coordinate time forms. -/
 theorem isLocalFrameOn_torusPeriodForm :
     IsLocalFrameOn (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)) ((ι → ℝ) →L[ℝ] ℝ) ∞
@@ -410,8 +436,8 @@ section VolumeForm
 
 variable {n : ℕ} (p : Fin n → ℝ) [∀ i, Fact (0 < p i)]
 
-/-- The **volume form** `dt_0 ∧ ⋯ ∧ dt_(n-1)` of the torus `∀ i : Fin n, AddCircle (p i)`: the
-ordered wedge product of its coordinate time forms. -/
+/-- The *volume form* $`dt_0 \land \cdots \land dt_{n-1}` of the torus
+{lean}`∀ i : Fin n, AddCircle (p i)`: the ordered wedge product of its coordinate time forms. -/
 def torusVolumeForm :
     SmoothForm (ModelWithCorners.pi fun _ : Fin n ↦ 𝓘(ℝ)) (∀ i, AddCircle (p i)) ℝ n :=
   SmoothForm.wedgeFamily (torusTimeForm p)
@@ -420,8 +446,8 @@ def torusVolumeForm :
 theorem torusVolumeForm_def : torusVolumeForm p = SmoothForm.wedgeFamily (torusTimeForm p) :=
   (rfl)
 
-/-- The volume form of the torus sends tangent vectors `v 0, …, v (n - 1)`, elements of
-`Fin n → ℝ`, to the determinant of the matrix `(v j i)` of their coordinates. -/
+/-- The volume form of the torus sends tangent vectors $`v 0, \ldots, v (n - 1)`, elements of
+{lean}`Fin n → ℝ`, to the determinant of the matrix $`(v(j)(i))` of their coordinates. -/
 @[simp]
 theorem torusVolumeForm_apply (x : ∀ i, AddCircle (p i))
     (v : Fin n → TangentSpace (ModelWithCorners.pi fun _ : Fin n ↦ 𝓘(ℝ)) x) :
@@ -429,35 +455,36 @@ theorem torusVolumeForm_apply (x : ∀ i, AddCircle (p i))
   rw [torusVolumeForm, SmoothForm.wedgeFamily_apply]
   simp only [torusTimeForm_apply, Matrix.cons_val_fin_one]
 
-/-- On a two-torus the volume form `dt₀ ∧ dt₁` sends tangent vectors `v` and `w` to
-`v₀ w₁ - w₀ v₁`. -/
+/-- On a two-torus the volume form $`dt_0 \land dt_1` sends tangent vectors {lean}`v` and {lean}`w`
+to $`v_0 w_1 - w_0 v_1`. -/
 theorem torusVolumeForm_fin_two_apply (p : Fin 2 → ℝ) [∀ i, Fact (0 < p i)]
     (x : ∀ i, AddCircle (p i)) (v w : TangentSpace (ModelWithCorners.pi fun _ : Fin 2 ↦ 𝓘(ℝ)) x) :
     (torusVolumeForm p).val x ![v, w] = v 0 * w 1 - w 0 * v 1 := by
   rw [torusVolumeForm_apply, Matrix.det_fin_two]
   simp
 
-/-- On a two-torus the volume form is the wedge `dt₀ ∧ dt₁` of the two coordinate time forms. -/
+/-- On a two-torus the volume form is the wedge $`dt_0 \land dt_1` of the two coordinate time forms.
+-/
 theorem wedge_torusTimeForm_zero_one (p : Fin 2 → ℝ) [∀ i, Fact (0 < p i)] :
     RoughForm.wedge (torusTimeForm p 0).val (torusTimeForm p 1).val = (torusVolumeForm p).val := by
   rw [torusVolumeForm_def, SmoothForm.coe_wedgeFamily, RoughForm.wedgeFamily_two]
 
 /-- The volume form of the torus has constant coefficients in the product charts: at every point
-it is the same alternating map of `Fin n → ℝ` as at `0`. -/
+it is the same alternating map of {lean}`Fin n → ℝ` as at $`0`. -/
 theorem torusVolumeForm_apply_eq_apply_zero (x : ∀ i, AddCircle (p i)) :
     ((torusVolumeForm p).val x : (Fin n → ℝ) [⋀^Fin n]→L[ℝ] ℝ) = (torusVolumeForm p).val 0 := by
   ext w
   -- Both sides are the determinant of `w`, read at the points `x` and `0`.
   exact (torusVolumeForm_apply p x w).trans (torusVolumeForm_apply p 0 w).symm
 
-/-- Every constant multiple `A dt_0 ∧ ⋯ ∧ dt_(n-1)` of the volume form of the torus has constant
-coefficients in the product charts. -/
+/-- Every constant multiple $`A dt_0 \land \cdots \land dt_{n-1}` of the volume form of the torus
+has constant coefficients in the product charts. -/
 theorem smul_torusVolumeForm_apply_eq_apply_zero (A : ℝ) (x : ∀ i, AddCircle (p i)) :
     ((A • torusVolumeForm p).val x : (Fin n → ℝ) [⋀^Fin n]→L[ℝ] ℝ) =
       (A • torusVolumeForm p).val 0 :=
   congrArg (A • ·) (torusVolumeForm_apply_eq_apply_zero p x)
 
-/-- The volume form of the torus takes the value `1` on the coordinate basis of a tangent
+/-- The volume form of the torus takes the value $`1` on the coordinate basis of a tangent
 space. -/
 theorem torusVolumeForm_apply_basisFun (x : ∀ i, AddCircle (p i)) :
     (torusVolumeForm p).val x (Pi.basisFun ℝ (Fin n)) = 1 := by
@@ -471,9 +498,9 @@ theorem torusVolumeForm_apply_ne_zero (x : ∀ i, AddCircle (p i)) : (torusVolum
   fun h ↦ one_ne_zero <| (torusVolumeForm_apply_basisFun p x).symm.trans
     (DFunLike.congr_fun h _)
 
-/-- **The permutation sign law.** Reordering the factors of the torus by a permutation `σ`,
-`x ↦ (j ↦ x (σ j))`, pulls the volume form of the reordered torus back to `sign σ` times the
-volume form. -/
+/-- *The permutation sign law.* Reordering the factors of the torus by a permutation {lean}`σ`,
+$`x \mapsto (j \mapsto x(\sigma(j)))`, pulls the volume form of the reordered torus back to
+$`\operatorname{sign}(\sigma)` times the volume form. -/
 @[simp]
 theorem mpullback_reindex_torusVolumeForm (σ : Equiv.Perm (Fin n)) :
     SmoothForm.mpullback (fun (x : ∀ i, AddCircle (p i)) (j : Fin n) ↦ x (σ j))
@@ -484,8 +511,9 @@ theorem mpullback_reindex_torusVolumeForm (σ : Equiv.Perm (Fin n)) :
   exact SmoothForm.wedgeFamily_comp_perm (torusTimeForm p) σ
 
 /-- The diagonal rescaling of the periods, by the rescaling diffeomorphisms
-`AddCircle (p i) ≃ AddCircle (q i)` of all coordinates, pulls the volume form of periods `q` back
-to `∏ i, (p i)⁻¹ * q i` times that of periods `p`. -/
+$`\operatorname{AddCircle}(p(i)) \simeq \operatorname{AddCircle}(q(i))` of all coordinates, pulls
+the volume form of periods {lean}`q` back to {lean}`∏ i, (p i)⁻¹ * q i` times that of periods
+{lean}`p`. -/
 @[simp]
 theorem mpullback_piMap_diffeomorphAddCircle_torusVolumeForm (q : Fin n → ℝ)
     [∀ i, Fact (0 < q i)] :
@@ -504,9 +532,11 @@ section Product
 
 variable {m k : ℕ}
 
-/-- **Concatenating tori, first block.** The concatenation `(x, y) ↦ Fin.addCases x y` from
-`T^m × T^k` to `T^(m + k)` pulls the coordinate time form of the factor `Fin.castAdd k i` back to
-the pullback along the first projection of the coordinate time form `dt_i` of `T^m`. -/
+/-- *Concatenating tori, first block.* The concatenation
+{lean}`fun (x, y) ↦ (Fin.addCases x y : ∀ i, AddCircle (p i))` from
+$`T^m \times T^k` to $`T^{m + k}` pulls the coordinate time form of the factor
+{lean}`Fin.castAdd k i` back to the pullback along the first projection of the coordinate time form
+$`dt_i` of $`T^m`. -/
 @[simp]
 theorem mpullback_piAddCases_torusTimeForm_castAdd (p : Fin (m + k) → ℝ) [∀ i, Fact (0 < p i)]
     (i : Fin m) :
@@ -518,9 +548,11 @@ theorem mpullback_piAddCases_torusTimeForm_castAdd (p : Fin (m + k) → ℝ) [�
   rw [torusTimeForm_def, torusTimeForm_def]
   exact SmoothForm.mpullback_mpullback_of_comp_eq _ _ _ _ (funext fun _ ↦ by simp) _
 
-/-- **Concatenating tori, second block.** The concatenation `(x, y) ↦ Fin.addCases x y` from
-`T^m × T^k` to `T^(m + k)` pulls the coordinate time form of the factor `Fin.natAdd m j` back to
-the pullback along the second projection of the coordinate time form `dt_j` of `T^k`. -/
+/-- *Concatenating tori, second block.* The concatenation
+{lean}`fun (x, y) ↦ (Fin.addCases x y : ∀ i, AddCircle (p i))` from
+$`T^m \times T^k` to $`T^{m + k}` pulls the coordinate time form of the factor
+{lean}`Fin.natAdd m j` back to the pullback along the second projection of the coordinate time form
+$`dt_j` of $`T^k`. -/
 @[simp]
 theorem mpullback_piAddCases_torusTimeForm_natAdd (p : Fin (m + k) → ℝ) [∀ i, Fact (0 < p i)]
     (j : Fin k) :
@@ -532,10 +564,11 @@ theorem mpullback_piAddCases_torusTimeForm_natAdd (p : Fin (m + k) → ℝ) [∀
   rw [torusTimeForm_def, torusTimeForm_def]
   exact SmoothForm.mpullback_mpullback_of_comp_eq _ _ _ _ (funext fun _ ↦ by simp) _
 
-/-- **Appending a circle, the first factors.** The map `(x, t) ↦ Fin.snoc x t` from
-`T^m × AddCircle (p m)` to `T^(m + 1)` pulls the coordinate time form of the factor
-`Fin.castSucc i` back to the pullback along the first projection of the coordinate time form
-`dt_i` of `T^m`. -/
+/-- *Appending a circle, the first factors.* The map
+{lean}`fun (x, t) ↦ (Fin.snoc x t : ∀ i, AddCircle (p i))` from
+$`T^m \times \operatorname{AddCircle}(p(m))` to $`T^{m + 1}` pulls the coordinate time form of the
+factor {lean}`Fin.castSucc i` back to the pullback along the first projection of the coordinate time
+form $`dt_i` of $`T^m`. -/
 @[simp]
 theorem mpullback_piSnoc_torusTimeForm_castSucc (p : Fin (m + 1) → ℝ) [∀ i, Fact (0 < p i)]
     (i : Fin m) :
@@ -547,9 +580,11 @@ theorem mpullback_piSnoc_torusTimeForm_castSucc (p : Fin (m + 1) → ℝ) [∀ i
   rw [torusTimeForm_def, torusTimeForm_def]
   exact SmoothForm.mpullback_mpullback_of_comp_eq _ _ _ _ (funext fun _ ↦ by simp) _
 
-/-- **Appending a circle, the last factor.** The map `(x, t) ↦ Fin.snoc x t` from
-`T^m × AddCircle (p m)` to `T^(m + 1)` pulls the coordinate time form of the last factor back to
-the pullback along the second projection of the time form of the appended circle. -/
+/-- *Appending a circle, the last factor.* The map
+{lean}`fun (x, t) ↦ (Fin.snoc x t : ∀ i, AddCircle (p i))` from
+$`T^m \times \operatorname{AddCircle}(p(m))` to $`T^{m + 1}` pulls the coordinate time form of the
+last factor back to the pullback along the second projection of the time form of the appended
+circle. -/
 @[simp]
 theorem mpullback_piSnoc_torusTimeForm_last (p : Fin (m + 1) → ℝ) [∀ i, Fact (0 < p i)] :
     SmoothForm.mpullback (Diffeomorph.piSnoc (fun _ ↦ 𝓘(ℝ)) (fun i ↦ AddCircle (p i)) ∞)
@@ -561,10 +596,11 @@ theorem mpullback_piSnoc_torusTimeForm_last (p : Fin (m + 1) → ℝ) [∀ i, Fa
     funext fun _ ↦ by simp
   simp only [torusTimeForm_def, SmoothForm.mpullback_mpullback, h]
 
-/-- **Splitting off the first circle, the first factor.** The map `(t, x) ↦ Fin.cons t x` from
-`AddCircle (p 0) × T^m` to `T^(m + 1)`, inverse to the association map splitting off the first
-circle, pulls the coordinate time form of the first factor back to the pullback along the first
-projection of the time form of that circle. -/
+/-- *Splitting off the first circle, the first factor.* The map
+{lean}`fun (t, x) ↦ (Fin.cons t x : ∀ i, AddCircle (p i))` from
+$`\operatorname{AddCircle}(p(0)) \times T^m` to $`T^{m + 1}`, inverse to the association map
+splitting off the first circle, pulls the coordinate time form of the first factor back to the
+pullback along the first projection of the time form of that circle. -/
 @[simp]
 theorem mpullback_piCons_torusTimeForm_zero (p : Fin (m + 1) → ℝ) [∀ i, Fact (0 < p i)] :
     SmoothForm.mpullback (Diffeomorph.piCons (fun _ ↦ 𝓘(ℝ)) (fun i ↦ AddCircle (p i)) ∞)
@@ -576,10 +612,11 @@ theorem mpullback_piCons_torusTimeForm_zero (p : Fin (m + 1) → ℝ) [∀ i, Fa
     funext fun _ ↦ by simp
   simp only [torusTimeForm_def, SmoothForm.mpullback_mpullback, h]
 
-/-- **Splitting off the first circle, the remaining factors.** The map `(t, x) ↦ Fin.cons t x`
-from `AddCircle (p 0) × T^m` to `T^(m + 1)` pulls the coordinate time form of the factor
-`Fin.succ i` back to the pullback along the second projection of the coordinate time form `dt_i`
-of `T^m`. -/
+/-- *Splitting off the first circle, the remaining factors.* The map
+{lean}`fun (t, x) ↦ (Fin.cons t x : ∀ i, AddCircle (p i))` from
+$`\operatorname{AddCircle}(p(0)) \times T^m` to $`T^{m + 1}` pulls the coordinate time form of the
+factor {lean}`Fin.succ i` back to the pullback along the second projection of the coordinate time
+form $`dt_i` of $`T^m`. -/
 @[simp]
 theorem mpullback_piCons_torusTimeForm_succ (p : Fin (m + 1) → ℝ) [∀ i, Fact (0 < p i)]
     (i : Fin m) :
@@ -591,9 +628,10 @@ theorem mpullback_piCons_torusTimeForm_succ (p : Fin (m + 1) → ℝ) [∀ i, Fa
   rw [torusTimeForm_def, torusTimeForm_def]
   exact SmoothForm.mpullback_mpullback_of_comp_eq _ _ _ _ (funext fun _ ↦ by simp) _
 
-/-- **The association map, the first circle.** The association map `x ↦ (x 0, Fin.tail x)` from
-`T^(m + 1)` to `AddCircle (p 0) × T^m` pulls the time form of the first circle, read on the
-product along the first projection, back to the coordinate time form `dt_0`. -/
+/-- *The association map, the first circle.* The association map
+{lean}`fun (x : ∀ i, AddCircle (p i)) ↦ (x 0, Fin.tail x)` from
+$`T^{m + 1}` to $`\operatorname{AddCircle}(p(0)) \times T^m` pulls the time form of the first
+circle, read on the product along the first projection, back to the coordinate time form $`dt_0`. -/
 @[simp]
 theorem mpullback_piCons_symm_mpullback_fst_timeForm (p : Fin (m + 1) → ℝ)
     [∀ i, Fact (0 < p i)] :
@@ -606,10 +644,11 @@ theorem mpullback_piCons_symm_mpullback_fst_timeForm (p : Fin (m + 1) → ℝ)
     funext fun _ ↦ by simp
   simp only [torusTimeForm_def, SmoothForm.mpullback_mpullback, h]
 
-/-- **The association map, the remaining circles.** The association map `x ↦ (x 0, Fin.tail x)`
-from `T^(m + 1)` to `AddCircle (p 0) × T^m` pulls the coordinate time form `dt_i` of `T^m`, read
-on the product along the second projection, back to the coordinate time form of the factor
-`Fin.succ i`. -/
+/-- *The association map, the remaining circles.* The association map
+{lean}`fun (x : ∀ i, AddCircle (p i)) ↦ (x 0, Fin.tail x)` from
+$`T^{m + 1}` to $`\operatorname{AddCircle}(p(0)) \times T^m` pulls the coordinate time form $`dt_i`
+of $`T^m`, read on the product along the second projection, back to the coordinate time form of the
+factor {lean}`Fin.succ i`. -/
 @[simp]
 theorem mpullback_piCons_symm_mpullback_snd_torusTimeForm (p : Fin (m + 1) → ℝ)
     [∀ i, Fact (0 < p i)] (i : Fin m) :
@@ -624,9 +663,11 @@ theorem mpullback_piCons_symm_mpullback_snd_torusTimeForm (p : Fin (m + 1) → �
     funext fun _ ↦ by simp [Fin.tail]
   simp only [torusTimeForm_def, SmoothForm.mpullback_mpullback, Function.comp_assoc, h]
 
-/-- **Concatenating tori, volume form.** The concatenation `(x, y) ↦ Fin.addCases x y` from
-`T^m × T^k` to `T^(m + k)` pulls the volume form of `T^(m + k)` back to the wedge product
-`pr₁^* vol_m ∧ pr₂^* vol_k` of the pullbacks of the volume forms of the two factors. -/
+/-- *Concatenating tori, volume form.* The concatenation
+{lean}`fun (x, y) ↦ (Fin.addCases x y : ∀ i, AddCircle (p i))` from
+$`T^m \times T^k` to $`T^{m + k}` pulls the volume form of $`T^{m + k}` back to the wedge product
+$`\operatorname{pr}_1^* \operatorname{vol}_m \land \operatorname{pr}_2^* \operatorname{vol}_k` of
+the pullbacks of the volume forms of the two factors. -/
 @[simp]
 theorem mpullback_piAddCases_torusVolumeForm (p : Fin (m + k) → ℝ) [∀ i, Fact (0 < p i)] :
     SmoothForm.mpullback (Diffeomorph.piAddCases (fun _ ↦ 𝓘(ℝ)) (fun i ↦ AddCircle (p i)) ∞)
@@ -671,7 +712,7 @@ theorem mpullback_piAddCases_torusVolumeForm (p : Fin (m + k) → ℝ) [∀ i, F
         (Pi.basisFun ℝ (Fin k)) ▸ hR)).trans (sub_self 1))
   rfl
 
-/-- **The one-factor torus, time form.** For an index type with a single element, evaluation at
+/-- *The one-factor torus, time form.* For an index type with a single element, evaluation at
 it, from the torus to its circle, pulls the time form of the circle back to the coordinate time
 form. -/
 @[simp]
@@ -686,7 +727,7 @@ theorem mpullback_piUnique_timeForm {ι : Type*} [Fintype ι] [Unique ι] (p : �
     funext fun x ↦ Diffeomorph.piUnique_apply _ _ _ x
   simp only [torusTimeForm_def, h]
 
-/-- **The one-factor torus is its circle.** For a single factor the volume form is the coordinate
+/-- *The one-factor torus is its circle.* For a single factor the volume form is the coordinate
 time form. -/
 theorem torusVolumeForm_fin_one (p : Fin 1 → ℝ) [∀ i, Fact (0 < p i)] :
     torusVolumeForm p = torusTimeForm p 0 := by
@@ -694,10 +735,12 @@ theorem torusVolumeForm_fin_one (p : Fin 1 → ℝ) [∀ i, Fact (0 < p i)] :
   rw [torusVolumeForm_apply, torusTimeForm_apply, Matrix.det_unique, Matrix.of_apply,
     Fin.default_eq_zero]
 
-/-- **Appending a circle, volume form.** The map `(x, t) ↦ Fin.snoc x t` from
-`T^m × AddCircle (p m)` to `T^(m + 1)` pulls the volume form of `T^(m + 1)` back to the wedge
-product `pr₁^* vol_m ∧ pr₂^* dt` of the pullbacks of the volume form of `T^m` and of the time form
-of the appended circle. -/
+/-- *Appending a circle, volume form.* The map
+{lean}`fun (x, t) ↦ (Fin.snoc x t : ∀ i, AddCircle (p i))` from
+$`T^m \times \operatorname{AddCircle}(p(m))` to $`T^{m + 1}` pulls the volume form of $`T^{m + 1}`
+back to the wedge product
+$`\operatorname{pr}_1^* \operatorname{vol}_m \land \operatorname{pr}_2^* dt` of the pullbacks of the
+volume form of $`T^m` and of the time form of the appended circle. -/
 @[simp]
 theorem mpullback_piSnoc_torusVolumeForm (p : Fin (m + 1) → ℝ) [∀ i, Fact (0 < p i)] :
     SmoothForm.mpullback (Diffeomorph.piSnoc (fun _ ↦ 𝓘(ℝ)) (fun i ↦ AddCircle (p i)) ∞)
@@ -748,10 +791,13 @@ theorem mpullback_piSnoc_torusVolumeForm (p : Fin (m + 1) → ℝ) [∀ i, Fact 
   -- `Fin.last m`.
   rfl
 
-/-- **Splitting off the first circle, volume form.** The map `(t, x) ↦ Fin.cons t x` from
-`AddCircle (p 0) × T^m` to `T^(m + 1)` pulls the volume form of `T^(m + 1)` back to the wedge
-product `pr₁^* dt ∧ pr₂^* vol_m` of the pullbacks of the time form of the first circle and of the
-volume form of `T^m`, transported from degree `1 + m` to degree `m + 1`. -/
+/-- *Splitting off the first circle, volume form.* The map
+{lean}`fun (t, x) ↦ (Fin.cons t x : ∀ i, AddCircle (p i))` from
+$`\operatorname{AddCircle}(p(0)) \times T^m` to $`T^{m + 1}` pulls the volume form of $`T^{m + 1}`
+back to the wedge product
+$`\operatorname{pr}_1^* dt \land \operatorname{pr}_2^* \operatorname{vol}_m` of the pullbacks of the
+time form of the first circle and of the volume form of $`T^m`, transported from degree $`1 + m` to
+degree $`m + 1`. -/
 theorem mpullback_piCons_torusVolumeForm (p : Fin (m + 1) → ℝ) [∀ i, Fact (0 < p i)] :
     SmoothForm.mpullback (Diffeomorph.piCons (fun _ ↦ 𝓘(ℝ)) (fun i ↦ AddCircle (p i)) ∞)
         (Diffeomorph.piCons (fun _ ↦ 𝓘(ℝ)) (fun i ↦ AddCircle (p i)) ∞).contMDiff
@@ -809,7 +855,7 @@ theorem mpullback_piCons_torusVolumeForm (p : Fin (m + 1) → ℝ) [∀ i, Fact 
     ((congrArg₂ (· - ·) hL hR).trans (sub_self 1))
   rfl
 
-/-- **The empty torus is a point.** For no factors the volume form is the constant function `1`,
+/-- *The empty torus is a point.* For no factors the volume form is the constant function $`1`,
 the positive orientation form of a point. -/
 theorem torusVolumeForm_fin_zero_apply (p : Fin 0 → ℝ) [∀ i, Fact (0 < p i)]
     (x : ∀ i, AddCircle (p i))
@@ -817,9 +863,10 @@ theorem torusVolumeForm_fin_zero_apply (p : Fin 0 → ℝ) [∀ i, Fact (0 < p i
     (torusVolumeForm p).val x v = 1 := by
   rw [torusVolumeForm_apply, Matrix.det_isEmpty]
 
-/-- **Deleting a point factor.** For `k = 0` the concatenation `(x, y) ↦ Fin.addCases x y` from
-`T^m × T^0` to `T^m` pulls the volume form back to the pullback of the volume form of `T^m` along
-the first projection: the point factor `T^0` does not contribute. -/
+/-- *Deleting a point factor.* For $`k = 0` the concatenation
+{lean}`fun (x, y) ↦ (Fin.addCases x y : ∀ i, AddCircle (p i))` from
+$`T^m \times T^0` to $`T^m` pulls the volume form back to the pullback of the volume form of $`T^m`
+along the first projection: the point factor $`T^0` does not contribute. -/
 theorem mpullback_piAddCases_torusVolumeForm_zero (p : Fin (m + 0) → ℝ)
     [∀ i, Fact (0 < p i)] :
     SmoothForm.mpullback (Diffeomorph.piAddCases (fun _ ↦ 𝓘(ℝ)) (fun i ↦ AddCircle (p i)) ∞)

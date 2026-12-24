@@ -8,69 +8,76 @@ module
 public import TauCeti.Geometry.Manifold.DifferentialOperator.DiracType
 import Mathlib.Topology.VectorBundle.FiniteDimensional
 import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Dual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Elliptic differential operators between vector bundles
 
-Let `V` and `W` be smooth real vector bundles over a finite-dimensional Hausdorff manifold `M`,
-with `V` of finite rank, and let `P : Γ(V) → Γ(W)` be a differential operator of order at most `m`
-in Grothendieck's sense (`TauCeti.differentialOperators`). The operator is *elliptic* at a point
-`x` (`TauCeti.IsSectionEllipticAt`) if its principal symbol `σ(P)(ξ) : V_x → W_x`
-(`TauCeti.sectionPrincipalSymbol`) is bijective at every nonzero covector `ξ ∈ T_x*M`, and
-*elliptic* (`TauCeti.IsSectionElliptic`) if it is elliptic at every point. The principal symbol is
-taken in the geometric convention; the Fourier principal symbol `σ_F(P) = i ^ m σ_geom(P)` of the
-complexified operator is bijective at the same covectors, so the notion does not depend on the
-convention. Ellipticity is the hypothesis of the elliptic regularity and Fredholm theory of `P`.
+Let $`V` and $`W` be smooth real vector bundles over a finite-dimensional Hausdorff manifold $`M`,
+with $`V` of finite rank, and let $`P : \Gamma(V) \to \Gamma(W)` be a differential operator of order
+at most $`m` in Grothendieck's sense ({name}`TauCeti.differentialOperators`). The operator is
+_elliptic_ at a point $`x` ({forward}`TauCeti.IsSectionEllipticAt`) if its principal symbol
+$`\sigma(P)(\xi) : V_x \to W_x` ({name}`TauCeti.sectionPrincipalSymbol`) is bijective at every
+nonzero covector $`\xi \in T_x\cdot M`, and _elliptic_ ({forward}`TauCeti.IsSectionElliptic`) if it
+is elliptic at every point. The principal symbol is taken in the geometric convention; the Fourier
+principal symbol $`\sigma_F(P) = i^m \sigma_{\mathrm{geom}}(P)` of the complexified operator is
+bijective at the same covectors, so the notion does not depend on the convention. Ellipticity is the
+hypothesis of the elliptic regularity and Fredholm theory of $`P`.
 
 Ellipticity is a condition at the top order only: it is unchanged by adding an operator of lower
 order and by multiplying by a nonzero constant, and it is preserved by composition, since principal
-symbols multiply (`TauCeti.sectionPrincipalSymbol_comp`). For fibre metrics and a measure positive
-on open sets, a formal adjoint of `P` is elliptic exactly when `P` is, since its principal symbol is
-`(-1) ^ m` times the fibrewise adjoint of that of `P`
-(`LinearMap.IsFormalAdjoint.inner_sectionPrincipalSymbol_apply`).
+symbols multiply ({name}`TauCeti.sectionPrincipalSymbol_comp`). For fibre metrics and a measure
+positive on open sets, a formal adjoint of $`P` is elliptic exactly when $`P` is, since its
+principal symbol is $`(-1)^m` times the fibrewise adjoint of that of $`P`
+({name}`LinearMap.IsFormalAdjoint.inner_sectionPrincipalSymbol_apply`).
 
-Over a manifold of positive dimension the cotangent spaces contain nonzero covectors, so an
-elliptic operator identifies the fibres `V_x ≅ W_x` through its symbol, and the two bundles have
-the same rank. In dimension zero every covector vanishes and every operator is elliptic, whatever
-the ranks. Likewise, in positive dimension and over a nonzero fibre, an elliptic operator of order
-at most `m + 1` does not have order at most `m`; in particular the zero operator is not elliptic.
+Over a manifold of positive dimension the cotangent spaces contain nonzero covectors, so an elliptic
+operator identifies the fibres $`V_x \cong W_x` through its symbol, and the two bundles have the
+same rank. In dimension zero every covector vanishes and every operator is elliptic, whatever the
+ranks. Likewise, in positive dimension and over a nonzero fibre, an elliptic operator of order at
+most $`m + 1` does not have order at most $`m`; in particular the zero operator is not elliptic.
 
-Operators of Laplace type (`TauCeti.IsSectionLaplaceType`), such as the rough Laplacian `∇*∇`
-(`CovariantDerivative.isSectionLaplaceType_smoothRoughLaplacian`), are elliptic. An operator of
-Dirac type (`TauCeti.IsDiracType`) has injective principal symbol at nonzero covectors, so it is
-elliptic when its two bundles have the same rank; over a manifold of positive dimension it is
-elliptic at an interior point exactly when they do.
+Operators of Laplace type ({name}`TauCeti.IsSectionLaplaceType`), such as the rough Laplacian
+$`\nabla^*\nabla`
+({name (scope := "TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.RoughLaplacian.DifferentialOperator")}`TauCeti.CovariantDerivative.isSectionLaplaceType_smoothRoughLaplacian`),
+are elliptic. An operator of Dirac type ({name}`TauCeti.IsDiracType`) has injective principal symbol
+at nonzero covectors, so it is elliptic when its two bundles have the same rank; over a manifold of
+positive dimension it is elliptic at an interior point exactly when they do.
 
 ## Main definitions
 
-* `TauCeti.IsSectionEllipticAt P x`: the principal symbol of `P` is bijective at every nonzero
-  covector at `x`.
-* `TauCeti.IsSectionElliptic P`: `P` is elliptic at every point.
+* {forward}`TauCeti.IsSectionEllipticAt` $`P` $`x`: the principal symbol of $`P` is bijective at
+  every nonzero covector at $`x`.
+* {forward}`TauCeti.IsSectionElliptic` $`P`: $`P` is elliptic at every point.
 
 ## Main results
 
-* `TauCeti.IsSectionEllipticAt.finrank_eq`: in positive dimension, an operator elliptic at an
-  interior point is a map between bundles of equal rank.
-* `TauCeti.isSectionEllipticAt_of_subsingleton`: in dimension zero every operator is elliptic.
-* `TauCeti.IsSectionEllipticAt.notMem_differentialOperators`: in positive dimension, over a nonzero
-  fibre, an elliptic operator of order at most `m + 1` does not have order at most `m`.
-* `TauCeti.isSectionEllipticAt_add_iff`: ellipticity is unchanged by perturbations of lower order.
-* `TauCeti.IsSectionEllipticAt.comp`: the composition of elliptic operators is elliptic.
-* `TauCeti.IsSectionEllipticAt.restrictSectionDifferentialOperators`: the restriction of an
+* {forward}`TauCeti.IsSectionEllipticAt.finrank_eq`: in positive dimension, an operator elliptic at
+  an interior point is a map between bundles of equal rank.
+* {forward}`TauCeti.isSectionEllipticAt_of_subsingleton`: in dimension zero every operator is
+  elliptic.
+* {forward}`TauCeti.IsSectionEllipticAt.notMem_differentialOperators`: in positive dimension, over a
+  nonzero fibre, an elliptic operator of order at most $`m + 1` does not have order at most $`m`.
+* {forward}`TauCeti.isSectionEllipticAt_add_iff`: ellipticity is unchanged by perturbations of lower
+  order.
+* {forward}`TauCeti.IsSectionEllipticAt.comp`: the composition of elliptic operators is elliptic.
+* {forward}`TauCeti.IsSectionEllipticAt.restrictSectionDifferentialOperators`: the restriction of an
   operator elliptic at a point of an open subset is elliptic there.
-* `LinearMap.IsFormalAdjoint.isSectionEllipticAt_iff`: a formal adjoint of `P` is elliptic exactly
-  when `P` is.
-* `TauCeti.IsSectionLaplaceType.isSectionElliptic`: operators of Laplace type are elliptic.
-* `TauCeti.IsDiracType.isSectionEllipticAt_iff`: in positive dimension, an operator of Dirac type
-  is elliptic exactly when its two bundles have the same rank.
+* {forward}`LinearMap.IsFormalAdjoint.isSectionEllipticAt_iff`: a formal adjoint of $`P` is elliptic
+  exactly when $`P` is.
+* {forward}`TauCeti.IsSectionLaplaceType.isSectionElliptic`: operators of Laplace type are elliptic.
+* {forward}`TauCeti.IsDiracType.isSectionEllipticAt_iff`: in positive dimension, an operator of
+  Dirac type is elliptic exactly when its two bundles have the same rank.
 
 ## References
 
-* M. F. Atiyah, I. M. Singer, *The index of elliptic operators I*, Ann. of Math. 87 (1968),
+* M. F. Atiyah, I. M. Singer, _The index of elliptic operators I_, Ann. of Math. 87 (1968),
   §5 (elliptic symbols and operators).
-* R. O. Wells, *Differential Analysis on Complex Manifolds*, 3rd ed., Springer GTM 65 (2008),
+* R. O. Wells, _Differential Analysis on Complex Manifolds_, 3rd ed., Springer GTM 65 (2008),
   Chapter IV, §2 (elliptic differential operators and their symbols).
-* H. B. Lawson, M.-L. Michelsohn, *Spin Geometry*, Princeton University Press, 1989, Chapter III,
+* H. B. Lawson, M.-L. Michelsohn, _Spin Geometry_, Princeton University Press, 1989, Chapter III,
   §1 (the ellipticity of Dirac operators).
 -/
 
@@ -96,18 +103,19 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [FiberBundle F' W] [VectorBundle ℝ F' W]
   {m : ℕ} {x : M}
 
-/-- A differential operator `P : Γ(V) → Γ(W)` of order at most `m` between the smooth sections of
-two vector bundles is **elliptic at** `x` if, provided `x` is an interior point, its principal
-symbol `σ(P)(ξ) : V_x → W_x` (`TauCeti.sectionPrincipalSymbol`) is bijective at every nonzero
-covector `ξ ∈ T_x*M`. At a boundary point the condition is empty. -/
+/-- A differential operator $`P : \Gamma(V) \to \Gamma(W)` of order at most {lean}`m` between the
+smooth sections of two vector bundles is *elliptic at* {lean}`x` if, provided {lean}`x` is an
+interior point, its principal symbol $`\sigma(P)(\xi) : V_x \to W_x`
+({name}`TauCeti.sectionPrincipalSymbol`) is bijective at every nonzero covector
+$`\xi \in T_x\cdot M`. At a boundary point the condition is empty. -/
 def IsSectionEllipticAt
     (P : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F', W⟯ m) (x : M) : Prop :=
   ∀ (hx : I.IsInteriorPoint x) (ξ : TangentSpace I x →L[ℝ] ℝ), ξ ≠ 0 →
     Function.Bijective (sectionPrincipalSymbol I hx P ξ)
 
-/-- A differential operator `P : Γ(V) → Γ(W)` of order at most `m` is **elliptic** if it is
-elliptic at every point (`TauCeti.IsSectionEllipticAt`): its principal symbol is bijective at every
-nonzero covector at every interior point. -/
+/-- A differential operator $`P : \Gamma(V) \to \Gamma(W)` of order at most {lean}`m` is *elliptic*
+if it is elliptic at every point ({name}`TauCeti.IsSectionEllipticAt`): its principal symbol is
+bijective at every nonzero covector at every interior point. -/
 def IsSectionElliptic
     (P : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F', W⟯ m) : Prop :=
   ∀ x, IsSectionEllipticAt P x
@@ -122,7 +130,8 @@ theorem isSectionEllipticAt_iff : IsSectionEllipticAt P x ↔
 theorem isSectionElliptic_iff : IsSectionElliptic P ↔ ∀ x, IsSectionEllipticAt P x :=
   Iff.rfl
 
-/-- The principal symbol of an operator elliptic at `x` is bijective at every nonzero covector. -/
+/-- The principal symbol of an operator elliptic at {lean}`x` is bijective at every nonzero
+covector. -/
 theorem IsSectionEllipticAt.sectionPrincipalSymbol_bijective (hP : IsSectionEllipticAt P x)
     (hx : I.IsInteriorPoint x) {ξ : TangentSpace I x →L[ℝ] ℝ} (hξ : ξ ≠ 0) :
     Function.Bijective (sectionPrincipalSymbol I hx P ξ) :=
@@ -138,28 +147,28 @@ theorem sectionPrincipalSymbol_bijective_of_injective [FiniteDimensional ℝ F']
   refine ⟨h, (LinearMap.injective_iff_surjective_of_finrank_eq_finrank ?_).1 h⟩
   rw [VectorBundle.finrank_eq ℝ F V x, VectorBundle.finrank_eq ℝ F' W x, hF]
 
-/-- **Dimension zero.** Over a manifold modelled on the zero space, every cotangent vector vanishes,
+/-- *Dimension zero.* Over a manifold modelled on the zero space, every cotangent vector vanishes,
 so every operator is elliptic, whatever the ranks of the two bundles. -/
 theorem isSectionEllipticAt_of_subsingleton [Subsingleton E] : IsSectionEllipticAt P x :=
   fun _ ξ hξ ↦ absurd (Subsingleton.elim ξ 0) hξ
 
-/-- **Ellipticity forces equal ranks.** Over a manifold of positive dimension, if `P` is elliptic
-at an interior point, then `V` and `W` have the same rank: the principal symbol at a nonzero
-covector is a linear isomorphism `V_x ≃ W_x`. -/
+/-- *Ellipticity forces equal ranks.* Over a manifold of positive dimension, if {lean}`P` is
+elliptic at an interior point, then {lean}`V` and {lean}`W` have the same rank: the principal symbol
+at a nonzero covector is a linear isomorphism $`V_x \simeq W_x`. -/
 theorem IsSectionEllipticAt.finrank_eq [Nontrivial E] (hP : IsSectionEllipticAt P x)
     (hx : I.IsInteriorPoint x) : Module.finrank ℝ F = Module.finrank ℝ F' := by
   obtain ⟨ξ, hξ⟩ := exists_ne (0 : TangentSpace I x →L[ℝ] ℝ)
   rw [← VectorBundle.finrank_eq ℝ F V x, ← VectorBundle.finrank_eq ℝ F' W x]
   exact (LinearEquiv.ofBijective _ (hP.sectionPrincipalSymbol_bijective hx hξ)).finrank_eq
 
-/-- **Ellipticity forces equal ranks.** Over a nonempty boundaryless manifold of positive
+/-- *Ellipticity forces equal ranks.* Over a nonempty boundaryless manifold of positive
 dimension, the two bundles of an elliptic operator have the same rank. -/
 theorem IsSectionElliptic.finrank_eq [Nontrivial E] [BoundarylessManifold I M] [Nonempty M]
     (hP : IsSectionElliptic P) : Module.finrank ℝ F = Module.finrank ℝ F' :=
   (hP (Classical.arbitrary M)).finrank_eq BoundarylessManifold.isInteriorPoint
 
-/-- Over a nonzero fibre, the principal symbol of an operator elliptic at `x` does not vanish at
-any nonzero covector. -/
+/-- Over a nonzero fibre, the principal symbol of an operator elliptic at {lean}`x` does not vanish
+at any nonzero covector. -/
 theorem IsSectionEllipticAt.sectionPrincipalSymbol_ne_zero [Nontrivial F]
     (hP : IsSectionEllipticAt P x) (hx : I.IsInteriorPoint x) {ξ : TangentSpace I x →L[ℝ] ℝ}
     (hξ : ξ ≠ 0) : sectionPrincipalSymbol I hx P ξ ≠ 0 := by
@@ -170,9 +179,9 @@ theorem IsSectionEllipticAt.sectionPrincipalSymbol_ne_zero [Nontrivial F]
   refine hv ((hP.sectionPrincipalSymbol_bijective hx hξ).injective ?_)
   rw [h, LinearMap.zero_apply, map_zero]
 
-/-- **Elliptic operators have exact order.** Over a manifold of positive dimension and a nonzero
-fibre, an operator of order at most `m + 1` which is elliptic at an interior point does not have
-order at most `m`: its principal symbol would vanish. -/
+/-- *Elliptic operators have exact order.* Over a manifold of positive dimension and a nonzero
+fibre, an operator of order at most $`m + 1` which is elliptic at an interior point does not have
+order at most {lean}`m`: its principal symbol would vanish. -/
 theorem IsSectionEllipticAt.notMem_differentialOperators [Nontrivial E] [Nontrivial F]
     {P : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F', W⟯ (m + 1)}
     (hP : IsSectionEllipticAt P x) (hx : I.IsInteriorPoint x) :
@@ -226,8 +235,8 @@ theorem isSectionEllipticAt_neg : IsSectionEllipticAt (-P) x ↔ IsSectionEllipt
 theorem isSectionElliptic_neg : IsSectionElliptic (-P) ↔ IsSectionElliptic P := by
   simp [isSectionElliptic_iff]
 
-/-- **Perturbations of lower order.** Adding an operator of order at most `m` to an operator of
-order at most `m + 1` does not change its ellipticity, since it does not change its principal
+/-- *Perturbations of lower order.* Adding an operator of order at most {lean}`m` to an operator of
+order at most $`m + 1` does not change its ellipticity, since it does not change its principal
 symbol. -/
 theorem isSectionEllipticAt_add_iff
     {P Q : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F', W⟯ (m + 1)}
@@ -237,8 +246,8 @@ theorem isSectionEllipticAt_add_iff
   simp only [isSectionEllipticAt_iff, sectionPrincipalSymbol_add,
     sectionPrincipalSymbol_eq_zero_of_mem_differentialOperators _ Q hQ, add_zero]
 
-/-- **Perturbations of lower order.** Adding an operator of order at most `m` to an operator of
-order at most `m + 1` elliptic at `x` gives an operator elliptic at `x`. -/
+/-- *Perturbations of lower order.* Adding an operator of order at most {lean}`m` to an operator of
+order at most $`m + 1` elliptic at {lean}`x` gives an operator elliptic at {lean}`x`. -/
 theorem IsSectionEllipticAt.add
     {P Q : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F', W⟯ (m + 1)}
     (hP : IsSectionEllipticAt P x)
@@ -247,8 +256,8 @@ theorem IsSectionEllipticAt.add
     IsSectionEllipticAt (P + Q) x :=
   (isSectionEllipticAt_add_iff hQ).2 hP
 
-/-- **Perturbations of lower order.** Adding an operator of order at most `m` to an operator of
-order at most `m + 1` does not change its ellipticity. -/
+/-- *Perturbations of lower order.* Adding an operator of order at most {lean}`m` to an operator of
+order at most $`m + 1` does not change its ellipticity. -/
 theorem isSectionElliptic_add_iff
     {P Q : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F', W⟯ (m + 1)}
     (hQ : (Q : Cₛ^∞⟮I; F, V⟯ →ₗ[ℝ] Cₛ^∞⟮I; F', W⟯) ∈
@@ -256,8 +265,8 @@ theorem isSectionElliptic_add_iff
     IsSectionElliptic (P + Q) ↔ IsSectionElliptic P :=
   forall_congr' fun _ ↦ isSectionEllipticAt_add_iff hQ
 
-/-- **Perturbations of lower order.** Adding an operator of order at most `m` to an elliptic
-operator of order at most `m + 1` gives an elliptic operator. -/
+/-- *Perturbations of lower order.* Adding an operator of order at most {lean}`m` to an elliptic
+operator of order at most $`m + 1` gives an elliptic operator. -/
 theorem IsSectionElliptic.add
     {P Q : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F', W⟯ (m + 1)}
     (hP : IsSectionElliptic P)
@@ -274,9 +283,9 @@ variable [FiniteDimensional ℝ F'] [ContMDiffVectorBundle ∞ F' W I]
   [∀ x, AddCommGroup (U x)] [∀ x, Module ℝ (U x)] [∀ x, TopologicalSpace (U x)]
   [FiberBundle F'' U] [VectorBundle ℝ F'' U] {k : ℕ}
 
-/-- **Composition.** If `P : Γ(W) → Γ(U)` and `Q : Γ(V) → Γ(W)` are elliptic at `x`, then so is
-`P ∘ Q`, as an operator of order at most `m + k`: its principal symbol is the composition of
-theirs. -/
+/-- *Composition.* If $`P : \Gamma(W) \to \Gamma(U)` and $`Q : \Gamma(V) \to \Gamma(W)` are elliptic
+at {lean}`x`, then so is $`P \circ Q`, as an operator of order at most $`m + k`: its principal
+symbol is the composition of theirs. -/
 theorem IsSectionEllipticAt.comp
     {P : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F', W⟯ Cₛ^∞⟮I; F'', U⟯ m}
     {Q : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F', W⟯ k}
@@ -288,7 +297,7 @@ theorem IsSectionEllipticAt.comp
   rw [sectionPrincipalSymbol_comp, LinearMap.coe_comp]
   exact (hP.sectionPrincipalSymbol_bijective hx hξ).comp (hQ.sectionPrincipalSymbol_bijective hx hξ)
 
-/-- **Composition.** The composition of elliptic operators is elliptic. -/
+/-- *Composition.* The composition of elliptic operators is elliptic. -/
 theorem IsSectionElliptic.comp
     {P : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F', W⟯ Cₛ^∞⟮I; F'', U⟯ m}
     {Q : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F', W⟯ k}
@@ -304,9 +313,10 @@ section Restrict
 
 variable [FiniteDimensional ℝ F'] [ContMDiffVectorBundle ∞ F' W I] {U : TopologicalSpace.Opens M}
 
-/-- **Restriction to open subsets.** If `P` is elliptic at a point `y` of an open subset `U`, then
-so is its restriction to `U`: the principal symbol of the restriction at `ξ ∘ ι` is that of `P` at
-`ξ`, where `ι : T_y U ≃ T_y M` identifies the tangent spaces. -/
+/-- *Restriction to open subsets.* If {lean}`P` is elliptic at a point {lean}`y` of an open subset
+{lean}`U`, then so is its restriction to {lean}`U`: the principal symbol of the restriction at
+$`\xi \circ \iota` is that of {lean}`P` at {lean}`ξ`, where $`\iota : T_y U \simeq T_y M` identifies
+the tangent spaces. -/
 theorem IsSectionEllipticAt.restrictSectionDifferentialOperators {y : U}
     (hP : IsSectionEllipticAt P y) :
     IsSectionEllipticAt (U.restrictSectionDifferentialOperators m P) y := by
@@ -317,7 +327,7 @@ theorem IsSectionEllipticAt.restrictSectionDifferentialOperators {y : U}
   refine hP.sectionPrincipalSymbol_bijective hy' fun h ↦ hξ ?_
   rw [hη, h, ContinuousLinearMap.zero_comp]
 
-/-- **Restriction to open subsets.** The restriction of an elliptic operator to an open subset is
+/-- *Restriction to open subsets.* The restriction of an elliptic operator to an open subset is
 elliptic. -/
 theorem IsSectionElliptic.restrictSectionDifferentialOperators (hP : IsSectionElliptic P)
     (U : TopologicalSpace.Opens M) :
@@ -328,8 +338,8 @@ end Restrict
 
 /-! ### Operators of Laplace type -/
 
-/-- **Operators of Laplace type are elliptic**: their principal symbol `-(c ‖ξ‖²) Id` is
-invertible at every nonzero covector. -/
+/-- *Operators of Laplace type are elliptic*: their principal symbol
+$`-(c\|\xi\|^2)\operatorname{Id}` is invertible at every nonzero covector. -/
 theorem IsSectionLaplaceType.isSectionElliptic [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
     {P : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F, V⟯ 2} {c : ℝ}
     (hP : IsSectionLaplaceType P c) : IsSectionElliptic P :=
@@ -364,8 +374,9 @@ variable [ContMDiffVectorBundle ∞ F' W I] [SigmaCompactSpace M] [MeasurableSpa
   {P : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F', W⟯ m}
   {Q : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F', W⟯ Cₛ^∞⟮I; F, V⟯ m}
 
-/-- A formal adjoint of an operator elliptic at `x` is elliptic at `x`: at a nonzero covector its
-principal symbol is `(-1) ^ m` times the fibrewise adjoint of the bijective symbol of `P`. -/
+/-- A formal adjoint of an operator elliptic at {lean}`x` is elliptic at {lean}`x`: at a nonzero
+covector its principal symbol is $`(-1)^m` times the fibrewise adjoint of the bijective symbol of
+{lean}`P`. -/
 theorem IsFormalAdjoint.isSectionEllipticAt
     (h : (P : Cₛ^∞⟮I; F, V⟯ →ₗ[ℝ] Cₛ^∞⟮I; F', W⟯).IsFormalAdjoint
       (Q : Cₛ^∞⟮I; F', W⟯ →ₗ[ℝ] Cₛ^∞⟮I; F, V⟯) μ)
@@ -386,16 +397,16 @@ theorem IsFormalAdjoint.isSectionEllipticAt
   have : Nontrivial E := not_subsingleton_iff_nontrivial.1 fun _ ↦ hξ (Subsingleton.elim ξ 0)
   exact sectionPrincipalSymbol_bijective_of_injective (hP.finrank_eq hx).symm hx hinj
 
-/-- **Formal adjoints of elliptic operators.** If `Q` is a formal adjoint of `P`, then `Q` is
-elliptic at `x` exactly when `P` is. -/
+/-- *Formal adjoints of elliptic operators.* If {lean}`Q` is a formal adjoint of {lean}`P`, then
+{lean}`Q` is elliptic at {lean}`x` exactly when {lean}`P` is. -/
 theorem IsFormalAdjoint.isSectionEllipticAt_iff
     (h : (P : Cₛ^∞⟮I; F, V⟯ →ₗ[ℝ] Cₛ^∞⟮I; F', W⟯).IsFormalAdjoint
       (Q : Cₛ^∞⟮I; F', W⟯ →ₗ[ℝ] Cₛ^∞⟮I; F, V⟯) μ) :
     IsSectionEllipticAt Q x ↔ IsSectionEllipticAt P x :=
   ⟨h.symm.isSectionEllipticAt, h.isSectionEllipticAt⟩
 
-/-- **Formal adjoints of elliptic operators.** If `Q` is a formal adjoint of `P`, then `Q` is
-elliptic exactly when `P` is. -/
+/-- *Formal adjoints of elliptic operators.* If {lean}`Q` is a formal adjoint of {lean}`P`, then
+{lean}`Q` is elliptic exactly when {lean}`P` is. -/
 theorem IsFormalAdjoint.isSectionElliptic_iff
     (h : (P : Cₛ^∞⟮I; F, V⟯ →ₗ[ℝ] Cₛ^∞⟮I; F', W⟯).IsFormalAdjoint
       (Q : Cₛ^∞⟮I; F', W⟯ →ₗ[ℝ] Cₛ^∞⟮I; F, V⟯) μ) :
@@ -416,7 +427,7 @@ theorem IsDiracType.isSectionElliptic (hD : IsDiracType D)
   fun _ hx _ hξ ↦
     sectionPrincipalSymbol_bijective_of_injective hF hx (hD.sectionPrincipalSymbol_injective hx hξ)
 
-/-- **Ellipticity of operators of Dirac type.** Over a manifold of positive dimension, an operator
+/-- *Ellipticity of operators of Dirac type.* Over a manifold of positive dimension, an operator
 of Dirac type is elliptic at an interior point exactly when its two bundles have the same rank. -/
 theorem IsDiracType.isSectionEllipticAt_iff [Nontrivial E] (hD : IsDiracType D)
     (hx : I.IsInteriorPoint x) :

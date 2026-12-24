@@ -7,18 +7,22 @@ module
 
 public import TauCeti.Geometry.Manifold.DifferentialForm.Opens
 public import TauCeti.Geometry.Manifold.DifferentialForm.Pullback.Smooth
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pullback along a partial diffeomorphism between its source and target
 
-A partial diffeomorphism `Φ` from `M` to `M'` is a diffeomorphism between its source and its
-target, as open subsets of `M` and `M'` (`PartialDiffeomorph.toDiffeomorphSourceTarget`).
-Pulling the restriction of a form on `M'` to the target back along it gives, at each point of the
-source, the pullback of the form along `Φ` (`TauCeti.mpullback_toDiffeomorphSourceTarget_apply`,
-in `TauCeti.Geometry.Manifold.DifferentialForm.Opens`). Hence a partial diffeomorphism pulling one
-form back to another on its source restricts to a diffeomorphism of open subsets pulling the
+A partial diffeomorphism $`\Phi` from $`M` to $`M'` is a diffeomorphism between its source and its
+target, as open subsets of $`M` and $`M'` ({name}`PartialDiffeomorph.toDiffeomorphSourceTarget`).
+Pulling the restriction of a form on $`M'` to the target back along it gives, at each point of the
+source, the pullback of the form along $`\Phi`
+({name}`TauCeti.mpullback_toDiffeomorphSourceTarget_apply`, in
+{module}`TauCeti.Geometry.Manifold.DifferentialForm.Opens`). Hence a partial diffeomorphism pulling
+one form back to another on its source restricts to a diffeomorphism of open subsets pulling the
 restricted forms back to each other
-(`TauCeti.SmoothForm.mpullback_toDiffeomorphSourceTarget_eq_iff`), the form in which local
+({forward}`TauCeti.SmoothForm.mpullback_toDiffeomorphSourceTarget_eq_iff`), the form in which local
 normal-form theorems for differential forms state their conclusion.
 -/
 
@@ -37,10 +41,11 @@ variable {E H M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topologic
 
 variable [IsManifold I ∞ M] [IsManifold I' ∞ M']
 
-/-- **A partial diffeomorphism pulling `τ` back to `σ` is a diffeomorphism of open subsets doing
-so.** The restriction `Φ.toDiffeomorphSourceTarget` of a smooth partial diffeomorphism `Φ` pulls
-the restriction of `τ` to the target of `Φ` back to the restriction of `σ` to its source exactly
-when `Φ` pulls `τ` back to `σ` at every point of its source. -/
+/-- *A partial diffeomorphism pulling {lean}`τ` back to {lean}`σ` is a diffeomorphism of open
+subsets doing so.* The restriction {lean}`Φ.toDiffeomorphSourceTarget` of a smooth partial
+diffeomorphism {lean}`Φ` pulls the restriction of {lean}`τ` to the target of {lean}`Φ` back to the
+restriction of {lean}`σ` to its source exactly when {lean}`Φ` pulls {lean}`τ` back to {lean}`σ` at
+every point of its source. -/
 theorem SmoothForm.mpullback_toDiffeomorphSourceTarget_eq_iff
     (Φ : PartialDiffeomorph I I' M M' ∞) {σ : SmoothForm I M F k} {τ : SmoothForm I' M' F k} :
     SmoothForm.mpullback Φ.toDiffeomorphSourceTarget Φ.toDiffeomorphSourceTarget.contMDiff

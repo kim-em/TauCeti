@@ -7,22 +7,25 @@ module
 
 public import TauCeti.Geometry.Manifold.DifferentialOperator.ChartCompression.Basic
 public import TauCeti.Geometry.Manifold.MFDeriv.ModelChart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unit frequencies over chart cutoffs
 
-Let `M` be a manifold modelled on a complete real inner product space `E`, and `cᵢ` finitely many
-charts of the maximal atlas with cutoffs `θᵢ` whose pullbacks to `M`
-(`OpenPartialHomeomorph.cutoffPullback`) add up to `1` at a point `x`. Every nonzero covector
-`ξ ∈ T*ₓM` is then read, in one of these charts at a point of the support of its cutoff, as a
-positive multiple of the covector `⟪u, ·⟫ ∘ dcᵢ` of a unit frequency `u`
-(`TauCeti.exists_mem_tsupport_eq_smul_innerSL_comp_mvfderiv`). This combines
-`TauCeti.exists_mem_tsupport_of_sum_cutoffPullback_eq_one` with the reading of covectors as
-frequencies in a chart (`TauCeti.innerSL_toDual_symm_comp_inverse_mvfderiv`).
+Let $`M` be a manifold modelled on a complete real inner product space $`E`, and $`c_i` finitely
+many charts of the maximal atlas with cutoffs $`\theta_i` whose pullbacks to $`M`
+({name}`OpenPartialHomeomorph.cutoffPullback`) add up to $`1` at a point $`x`. Every nonzero
+covector $`\xi \in T^*_x M` is then read, in one of these charts at a point of the support of its
+cutoff, as a positive multiple of the covector $`\langle u, \cdot \rangle \circ dc_i` of a unit
+frequency $`u` ({forward}`TauCeti.exists_mem_tsupport_eq_smul_innerSL_comp_mvfderiv`). This combines
+{name}`TauCeti.exists_mem_tsupport_of_sum_cutoffPullback_eq_one` with the reading of covectors as
+frequencies in a chart ({name}`TauCeti.innerSL_toDual_symm_comp_inverse_mvfderiv`).
 
 Positively homogeneous symbols on the cotangent bundle are determined by their values at such unit
 frequencies, so this reduces estimates on them over all nonzero covectors to estimates on the
-compact sets `tsupport θᵢ × {‖u‖ = 1}` in the charts.
+compact sets $`\operatorname{tsupport}(\theta_i) \times \{\lVert u \rVert = 1\}` in the charts.
 -/
 
 public section
@@ -34,10 +37,12 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [T2Space M]
 
-/-- **Unit frequencies over the chart cutoffs.** Let `cᵢ` be charts with cutoffs `θᵢ` whose
-pullbacks add up to `1` at a point `x`. Every nonzero covector `ξ` at `x` is, for some `i`, taken
-at a point `x = cᵢ⁻¹ y` with `y` in the support of `θᵢ`, and is a positive multiple
-`r • (⟪u, ·⟫ ∘ dcᵢ)` of the covector of a unit frequency `u` in the chart `cᵢ`. -/
+/-- *Unit frequencies over the chart cutoffs.* Let $`c_i` be charts with cutoffs $`\theta_i` whose
+pullbacks add up to $`1` at a point {lean}`x`. Every nonzero covector {lean}`ξ` at {lean}`x` is, for
+some $`i`, taken at a point $`x = c_i^{-1} y` with $`y` in the support of $`\theta_i`, and is a
+positive multiple $`r \cdot (\langle u, \cdot \rangle \circ dc_i)` of the covector of a unit
+frequency $`u` in the chart $`c_i`.
+-/
 theorem exists_mem_tsupport_eq_smul_innerSL_comp_mvfderiv {ι : Type*} [Fintype ι]
     {c : ι → OpenPartialHomeomorph M E} (hc : ∀ i, c i ∈ IsManifold.maximalAtlas 𝓘(ℝ, E) ∞ M)
     {θ : ∀ i, 𝓓(⟨(c i).target, (c i).open_target⟩, ℝ)}

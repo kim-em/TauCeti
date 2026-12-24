@@ -10,31 +10,35 @@ public import Mathlib.Geometry.Manifold.VectorBundle.Hom
 import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 import TauCeti.Geometry.Manifold.Diffeomorph.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.Hom.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transporting the smoothness of endomorphism fields along a diffeomorphism
 
-Let `A_(p, x)` be a family of endomorphisms of the tangent spaces `T_x M` of a manifold `M`,
-indexed by a parameter `p` in a manifold `P`, and read it as the section
-`(p, x) ↦ A_(p, x)` of the endomorphism bundle of `TM` along the projection `P × M → M`. Let a
-`C^n` diffeomorphism `h : M → N` intertwine it near `(p, x)` with a family `B_(q, y)` of
-endomorphisms of the tangent spaces of `N`, indexed by `q ∈ Q`, along a map `g : P → Q`:
+Let $`A_{p, x}` be a family of endomorphisms of the tangent spaces $`T_x M` of a manifold $`M`,
+indexed by a parameter $`p` in a manifold $`P`, and read it as the section
+$`(p, x) \mapsto A_{p, x}` of the endomorphism bundle of $`TM` along the projection
+$`P \times M \to M`. Let a $`C^n` diffeomorphism $`h : M \to N` intertwine it near $`(p, x)` with a
+family $`B_{q, y}` of endomorphisms of the tangent spaces of $`N`, indexed by $`q \in Q`, along a
+map $`g : P \to Q`:
 
-`dh_y ∘ A_(p', y) = B_(g p', h y) ∘ dh_y` for `(p', y)` near `(p, x)`.
+$`dh_y \circ A_{p', y} = B_{g p', h y} \circ dh_y` for $`(p', y)` near $`(p, x)`.
 
-Then `A_(p', y) = (dh_y)⁻¹ ∘ B_(g p', h y) ∘ dh_y`, so on total spaces `A` is the tangent map of
-`h`, followed by `B` at the reparametrized point and the tangent map of `h⁻¹`. If `B` is `C^m` at
-`(g p, h x)`, `g` is `C^m` at `p` and `m + 1 ≤ n`, then `A` is `C^m` at `(p, x)`
-(`Diffeomorph.contMDiffAt_of_mfderiv_apply_eq`).
+Then $`A_{p', y} = (dh_y)^{-1} \circ B_{g p', h y} \circ dh_y`, so on total spaces $`A` is the
+tangent map of $`h`, followed by $`B` at the reparametrized point and the tangent map of $`h^{-1}`.
+If $`B` is $`C^m` at $`(g p, h x)`, $`g` is $`C^m` at $`p` and $`m + 1 \le n`, then $`A` is $`C^m`
+at $`(p, x)` ({forward}`Diffeomorph.contMDiffAt_of_mfderiv_apply_eq`).
 
-With `N = M` and `B = A`, this is how equivariance of a family under a group of deck
+With $`N = M` and $`B = A`, this is how equivariance of a family under a group of deck
 transformations spreads its regularity from a fundamental domain: smoothness near one point of an
 orbit gives smoothness near every point of that orbit.
 
 ## Main results
 
-* `Diffeomorph.contMDiffAt_of_mfderiv_apply_eq`: a family intertwined by a diffeomorphism with a
-  family that is `C^m` at the image point is `C^m`.
+* {forward}`Diffeomorph.contMDiffAt_of_mfderiv_apply_eq`: a family intertwined by a diffeomorphism
+  with a family that is $`C^m` at the image point is $`C^m`.
 -/
 
 public section
@@ -58,12 +62,13 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {Q : Type*} [TopologicalSpace Q] [ChartedSpace HQ Q]
   {m n : ℕ∞ω}
 
-/-- **Transporting the smoothness of an endomorphism field along a diffeomorphism.** Let
-`h : M → N` be a `C^n` diffeomorphism with `m + 1 ≤ n`, let `A_(p, x)` be a family of
-endomorphisms of the tangent spaces of `M`, indexed by `p ∈ P`, and `B_(q, y)` one of `N`, indexed
-by `q ∈ Q`, with `dh_y ∘ A_(p', y) = B_(g p', h y) ∘ dh_y` for `(p', y)` near `(p, x)`. If `g` is
-`C^m` at `p` and `B` is `C^m` at `(g p, h x)`, as a section of the endomorphism bundle along
-`Q × N → N`, then `A` is `C^m` at `(p, x)`, as a section along `P × M → M`. -/
+/-- *Transporting the smoothness of an endomorphism field along a diffeomorphism.* Let
+$`h : M \to N` be a $`C^n` diffeomorphism with $`m + 1 \le n`, let $`A_{p, x}` be a family of
+endomorphisms of the tangent spaces of {lean}`M`, indexed by $`p \in P`, and $`B_{q, y}` one of
+{lean}`N`, indexed by $`q \in Q`, with $`dh_y \circ A_{p', y} = B_{g p', h y} \circ dh_y` for
+$`(p', y)` near $`(p, x)`. If {lean}`g` is $`C^m` at {lean}`p` and {lean}`B` is $`C^m` at
+{lean}`(g p, h x)`, as a section of the endomorphism bundle along $`Q \times N \to N`, then
+{lean}`A` is $`C^m` at $`(p, x)`, as a section along $`P \times M \to M`. -/
 theorem contMDiffAt_of_mfderiv_apply_eq
     (h : M ≃ₘ^n⟮I, J⟯ N) (hmn : m + 1 ≤ n) {g : P → Q}
     {A : P → ∀ x : M, TangentSpace I x →L[ℝ] TangentSpace I x}

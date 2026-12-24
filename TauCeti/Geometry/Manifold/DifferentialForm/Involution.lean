@@ -6,20 +6,24 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Manifold.DifferentialForm.Support
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Differential forms under an involution
 
-This file defines, for an arbitrary self-map `τ`, the two averaging operators
-`φ ↦ (φ + τ⁎φ) / 2` and `φ ↦ (φ - τ⁎φ) / 2` on fixed-coefficient rough differential forms.
-These are linear for every `τ`, and their sum is the identity.  When `τ` is a differentiable
-involution, they are complementary projectors onto the `+1` and `-1` eigenspaces of pullback:
-the first lands in the forms fixed by pullback, the second in the forms negated by it.  Proper
-self-maps preserve compact topological support under both operators.
+This file defines, for an arbitrary self-map $`\tau`, the two averaging operators
+$`\varphi \mapsto (\varphi + \tau^{*}\varphi) / 2` and
+$`\varphi \mapsto (\varphi - \tau^{*}\varphi) / 2` on fixed-coefficient rough differential forms.
+These are linear for every $`\tau`, and their sum is the identity. When $`\tau` is a differentiable
+involution, they are complementary projectors onto the $`+1` and $`-1` eigenspaces of pullback: the
+first lands in the forms fixed by pullback, the second in the forms negated by it. Proper self-maps
+preserve compact topological support under both operators.
 
 These projectors give the descent decomposition used for differential forms on a two-sheeted
 cover.  The construction is the usual averaging by a finite group action; see Bott and Tu,
-*Differential Forms in Algebraic Topology*, Chapter I, Section 6.
+_Differential Forms in Algebraic Topology_, Chapter I, Section 6.
 -/
 
 public section
@@ -36,15 +40,15 @@ variable {E H X F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topologic
   [AddCommGroup F] [Module ℝ F] [TopologicalSpace F] [IsTopologicalAddGroup F]
   [ContinuousConstSMul ℝ F] {k : ℕ}
 
-/-- The average `(φ + τ⁎φ) / 2` of a rough form with its pullback by a self-map `τ`.  When `τ`
-is a differentiable involution, this is the part of `φ` fixed by pullback
-(`mpullback_invariantPart`). -/
+/-- The average $`(\varphi + \tau^{*}\varphi) / 2` of a rough form with its pullback by a self-map
+{lean}`τ`. When {lean}`τ` is a differentiable involution, this is the part of {lean}`φ` fixed by
+pullback ({forward}`mpullback_invariantPart`). -/
 def invariantPart (τ : X → X) (φ : RoughForm I X F k) : RoughForm I X F k :=
   (2 : ℝ)⁻¹ • (φ + mpullback I I τ φ)
 
-/-- The half-difference `(φ - τ⁎φ) / 2` of a rough form and its pullback by a self-map `τ`.
-When `τ` is a differentiable involution, this is the part of `φ` negated by pullback
-(`mpullback_antiInvariantPart`). -/
+/-- The half-difference $`(\varphi - \tau^{*}\varphi) / 2` of a rough form and its pullback by a
+self-map {lean}`τ`. When {lean}`τ` is a differentiable involution, this is the part of {lean}`φ`
+negated by pullback ({forward}`mpullback_antiInvariantPart`). -/
 def antiInvariantPart (τ : X → X) (φ : RoughForm I X F k) : RoughForm I X F k :=
   (2 : ℝ)⁻¹ • (φ - mpullback I I τ φ)
 

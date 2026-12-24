@@ -8,25 +8,32 @@ module
 public import TauCeti.Geometry.Manifold.DifferentialOperator.ChartCompression.Section.Complexification
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.CutoffFrame
 public import TauCeti.LinearAlgebra.Complex.Complexification.Basis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sections of a complexified vector bundle in the complexified frames
 
-The sections of the complexification `ℂ ⊗ V` of a real vector bundle `V` are read in a chart `e` in
-two ways: through a real frame `t` along a basis `b` of the model fibre `F`, with real and imaginary
-parts (`OpenPartialHomeomorph.sectionComplexCutoffPushforwardSchwartz`,
-`OpenPartialHomeomorph.sectionComplexCutoffPullback`), and through the complexified frame `t_ℂ`
-along the complexified basis `b_ℂ` of `F_ℂ` (`Module.Basis.complexification`), as for any complex
-bundle. The coordinates of `x + i y` along `b_ℂ` are `b*(x) + i b*(y)`, so the two readings agree.
+The sections of the complexification $`\mathbb{C} \otimes V` of a real vector bundle $`V` are read
+in a chart $`e` in two ways: through a real frame $`t` along a basis $`b` of the model fibre $`F`,
+with real and imaginary parts
+({name}`OpenPartialHomeomorph.sectionComplexCutoffPushforwardSchwartz`,
+{name}`OpenPartialHomeomorph.sectionComplexCutoffPullback`), and through the complexified frame
+$`t_{\mathbb{C}}` along the complexified basis $`b_{\mathbb{C}}` of $`F_{\mathbb{C}}`
+({name}`Module.Basis.complexification`), as for any complex bundle. The coordinates of $`x + i y`
+along $`b_{\mathbb{C}}` are $`b\cdot(x) + i(b)\cdot(y)`, so the two readings agree.
 
 ## Main results
 
-* `OpenPartialHomeomorph.cutoffPushforwardSchwartz_cutoffFrameCoeff_complexification`: the reading
-  through `ψ₀` of the cut-off coefficient `ρ b_k*(t_ℂ u)` is the `k`-th component of the reading of
-  `u` in `ℂ^ι` when `ρ = 1` where it is read.
-* `OpenPartialHomeomorph.sectionComplexCutoffPullback_apply_eq_sum_smul_cutoffFrameSection`: the
-  pullback of `h : ℝⁿ → ℂ^ι` through `θ` is the combination of the cut-off frame sections
-  `ρ t_ℂ⁻¹ b_l` with the coefficients `θ h_l` when `ρ = 1` on `e⁻¹(supp θ)`.
+* {forward}`OpenPartialHomeomorph.cutoffPushforwardSchwartz_cutoffFrameCoeff_complexification`: the
+  reading through $`\psi_0` of the cut-off coefficient $`\rho(b_k)\cdot(t_{\mathbb{C}}(u))` is the
+  $`k`-th component of the reading of $`u` in $`\mathbb{C}^{\iota}` when $`\rho = 1` where it is
+  read.
+* {forward}`OpenPartialHomeomorph.sectionComplexCutoffPullback_apply_eq_sum_smul_cutoffFrameSection`:
+  the pullback of $`h : \mathbb{R}^n \to \mathbb{C}^{\iota}` through $`\theta` is the combination of
+  the cut-off frame sections $`\rho t_{\mathbb{C}}^{-1} b_l` with the coefficients $`\theta h_l`
+  when $`\rho = 1` on $`e^{-1}(\operatorname{supp}(\theta))`.
 -/
 
 public section
@@ -56,9 +63,10 @@ variable {e : OpenPartialHomeomorph M (CoordinateSpace n)}
   (ρ : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; ℝ⟯) (hρ : tsupport ρ ⊆ t.complexification.baseSet)
 
 omit [T2Space M] in
-/-- **Readings of frame coefficients.** If `ρ = 1` on `e⁻¹(supp ψ₀)`, the reading through `ψ₀`
-of the cut-off coefficient `ρ b_k*(t_ℂ u)` of a section `u` of `ℂ ⊗ V` along the complexified
-basis is the `k`-th component of the reading `ψ₀ · t(u ∘ e⁻¹)` of `u` in `ℂ^ι`. -/
+/-- *Readings of frame coefficients.* If $`\rho = 1` on $`e^{-1}(\operatorname{supp}(\psi_0))`, the
+reading through {lean}`ψ₀` of the cut-off coefficient $`\rho(b_k)\cdot(t_{\mathbb{C}}(u))` of a
+section {lean}`u` of $`\mathbb{C} \otimes V` along the complexified basis is the {lean}`k`-th
+component of the reading $`\psi_0 \cdot t(u \circ e^{-1})` of {lean}`u` in $`\mathbb{C}^{\iota}`. -/
 theorem cutoffPushforwardSchwartz_cutoffFrameCoeff_complexification
     (ψ₀ : 𝓓(⟨e.target, e.open_target⟩, ℝ)) (hρψ₀ : ∀ y ∈ tsupport ψ₀, ρ (e.symm y) = 1)
     (u : Γℂ) (k : ι) :
@@ -80,9 +88,11 @@ theorem cutoffPushforwardSchwartz_cutoffFrameCoeff_complexification
   ring
 
 omit [FiniteDimensional ℝ F] in
-/-- **Frame sections of `ℂ ⊗ V`.** If `ρ = 1` on `e⁻¹(supp θ)`, the pullback through `θ` of a
-smooth function `h : ℝⁿ → ℂ^ι` is, at a point `x` of the chart source, the combination
-`∑ₗ θ(e x) h_l(e x) ρ(x) t_ℂ⁻¹ b_l` of the cut-off frame sections along the complexified basis. -/
+/-- *Frame sections of $`\mathbb{C} \otimes V`.* If $`\rho = 1` on
+$`e^{-1}(\operatorname{supp}(\theta))`, the pullback through {lean}`θ` of a smooth function
+$`h : \mathbb{R}^n \to \mathbb{C}^{\iota}` is, at a point {lean}`x` of the chart source, the
+combination $`\sum_l \theta(e(x))\, h_l(e(x))\, \rho(x)\, t_{\mathbb{C}}^{-1} b_l` of the cut-off
+frame sections along the complexified basis. -/
 theorem sectionComplexCutoffPullback_apply_eq_sum_smul_cutoffFrameSection
     (θ : 𝓓(⟨e.target, e.open_target⟩, ℝ)) (hρθ : ∀ y ∈ tsupport θ, ρ (e.symm y) = 1)
     (h : C^∞⟮𝓘(ℝ, CoordinateSpace n), CoordinateSpace n; 𝓘(ℝ, ι → ℂ), ι → ℂ⟯) {x : M}

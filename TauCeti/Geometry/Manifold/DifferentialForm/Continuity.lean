@@ -9,20 +9,23 @@ public import TauCeti.Geometry.Manifold.DifferentialForm.Smooth
 public import TauCeti.Geometry.Manifold.DifferentialForm.ExtDeriv
 import Mathlib.Geometry.Manifold.MFDeriv.Atlas
 import TauCeti.Topology.VectorBundle.Trivialization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coordinate continuity of regular differential forms
 
 The coordinate expression of a differential form is the fiber coordinate of its section in the
 preferred alternating tangent-bundle trivialization. Its base set is exactly the chart source
-(`TauCeti.trivializationAt_differentialForm_baseSet`). Consequently even `C⁰` section regularity
-implies coordinate continuity on the extended chart target, including boundary and corner points,
-and hence boundedness of the coordinate expression on a ball around the chart centre
-(`TauCeti.IsSmoothForm.exists_ball_norm_inChartAt_le`).
-The zero set of a regular form is closed, as can be checked in local bundle trivializations. A
-`C⁰` form evaluated on tangent vectors that converge in the tangent bundle converges to the value
-on the limit vectors (`TauCeti.IsSmoothForm.tendsto_apply`), as can likewise be read off in the
-trivialization at the limit point.
+({forward}`TauCeti.trivializationAt_differentialForm_baseSet`). Consequently even $`C^0` section
+regularity implies coordinate continuity on the extended chart target, including boundary and corner
+points, and hence boundedness of the coordinate expression on a ball around the chart centre
+({forward}`TauCeti.IsSmoothForm.exists_ball_norm_inChartAt_le`). The zero set of a regular form is
+closed, as can be checked in local bundle trivializations. A $`C^0` form evaluated on tangent
+vectors that converge in the tangent bundle converges to the value on the limit vectors
+({forward}`TauCeti.IsSmoothForm.tendsto_apply`), as can likewise be read off in the trivialization
+at the limit point.
 -/
 
 public section
@@ -79,7 +82,7 @@ theorem RoughForm.trivializationAt_snd_eventuallyEq_inChartAt (φ : RoughForm I 
   filter_upwards [extChartAt_target_mem_nhdsWithin (I := I) α] with z hz
   exact (φ.inChartAt_eq_trivializationAt α hz).symm
 
-/-- Every regular fixed-coefficient form, including a `C⁰` form, has continuous coordinate
+/-- Every regular fixed-coefficient form, including a $`C^0` form, has continuous coordinate
 coefficients on each preferred extended chart target. -/
 theorem IsSmoothForm.continuousOn_inChartAt {n : WithTop ℕ∞} {φ : RoughForm I M F k}
     (hφ : IsSmoothForm I n φ) (α : M) :
@@ -97,9 +100,9 @@ theorem IsSmoothForm.continuousOn_inChartAt {n : WithTop ℕ∞} {φ : RoughForm
   intro z hz
   exact φ.inChartAt_eq_trivializationAt α hz
 
-/-- On a boundaryless manifold, the coordinate expression of a regular differential form,
-including a continuous one, in the preferred chart at `α` is bounded on some ball around the image
-of `α` contained in the chart target. -/
+/-- On a boundaryless manifold, the coordinate expression of a regular differential form, including
+a continuous one, in the preferred chart at {lean}`α` is bounded on some ball around the image of
+{lean}`α` contained in the chart target. -/
 theorem IsSmoothForm.exists_ball_norm_inChartAt_le [I.Boundaryless] {n : WithTop ℕ∞}
     {φ : RoughForm I M F k} (hφ : IsSmoothForm I n φ) (α : M) :
     ∃ r > 0, ∃ B, 0 ≤ B ∧ Metric.ball (extChartAt I α α) r ⊆ (extChartAt I α).target ∧
@@ -137,9 +140,10 @@ theorem IsSmoothForm.isClosed_zeroSet {n : WithTop ℕ∞} {φ : RoughForm I M F
   exact mt (heq y hybase).2 hy
 
 open Filter in
-/-- **Evaluating a continuous form along converging tangent vectors.** If the base points `x i`
-tend to `x₀` and, for each `j`, the tangent vectors `v i j ∈ T_(x i) M` tend to `v₀ j` in the
-tangent bundle, then `φ (x i) (v i)` tends to `φ x₀ v₀` for every `C⁰` form `φ`. -/
+/-- *Evaluating a continuous form along converging tangent vectors.* If the base points $`x(i)` tend
+to {lean}`x₀` and, for each $`j`, the tangent vectors $`v i j \in T_{x i} M` tend to $`v_0 j` in the
+tangent bundle, then $`\varphi(x(i))(v(i))` tends to {lean}`φ x₀ v₀` for every $`C^0` form
+{lean}`φ`. -/
 theorem IsSmoothForm.tendsto_apply {φ : RoughForm I M F k} (hφ : IsSmoothForm I 0 φ) {ι : Type*}
     {l : Filter ι} {x : ι → M} {x₀ : M} {v : (i : ι) → Fin k → TangentSpace I (x i)}
     {v₀ : Fin k → TangentSpace I x₀} (hx : Tendsto x l (𝓝 x₀))
@@ -172,9 +176,11 @@ theorem IsSmoothForm.tendsto_apply {φ : RoughForm I M F k} (hφ : IsSmoothForm 
   refine ((continuous_eval.tendsto _).comp ((hA.tendsto.comp hx).prodMk_nhds hcoord)).congr'
     ((hx.eventually_mem (T.open_baseSet.mem_nhds hx₀)).mono fun i hi ↦ (hφA (x i) hi (v i)).symm)
 
-/-- **Evaluating a continuous form on continuous families of tangent vectors.** If `f` is continuous
-and, for each `j`, the tangent vectors `v y j ∈ T_(f y) M` depend continuously on `y` in the tangent
-bundle, then `y ↦ φ (f y) (v y)` is continuous for every `C⁰` form `φ`. -/
+/-- *Evaluating a continuous form on continuous families of tangent vectors.* If {lean}`f` is
+continuous and, for each $`j`, the tangent vectors $`v y j \in T_{f y} M` depend continuously on
+$`y` in the tangent bundle, then {lean}`fun y ↦ φ (f y) (v y)` is continuous for every $`C^0` form
+{lean}`φ`.
+-/
 theorem IsSmoothForm.continuous_apply {φ : RoughForm I M F k} (hφ : IsSmoothForm I 0 φ)
     {Y : Type*} [TopologicalSpace Y] {f : Y → M} {v : (y : Y) → Fin k → TangentSpace I (f y)}
     (hf : Continuous f) (hv : ∀ j, Continuous fun y ↦ (⟨f y, v y j⟩ : TangentBundle I M)) :

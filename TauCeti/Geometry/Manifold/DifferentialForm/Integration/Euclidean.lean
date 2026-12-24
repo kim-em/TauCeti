@@ -11,42 +11,51 @@ public import TauCeti.Geometry.Manifold.Orientation.Euclidean.Basic
 public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
 import TauCeti.Topology.Algebra.Support
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Integrals of top forms through parametrizations by `ℝᵖ`
+# Integrals of top forms through parametrizations by $`\mathbb{R}^p`
 
-Against the standard orientation of `ℝᵖ = EuclideanSpace ℝ (Fin p)`
-(`TauCeti.Manifold.Orientation.euclideanSpace p`), in which the standard basis `(e₁, …, eₚ)` is
-positive, the integral of an integrable top form `ψ` on `ℝᵖ` is the Lebesgue integral of
-`ψ(e₁, …, eₚ)` (`TauCeti.integralTopForm_euclideanSpace_eq_integral`).
+Against the standard orientation of
+$`\mathbb{R}^p = \operatorname{EuclideanSpace}(\mathbb{R}, \operatorname{Fin}(p))`
+({forward_lean}`TauCeti.Manifold.Orientation.euclideanSpace p`), in which the standard basis
+$`(e_1, \ldots, e_p)` is positive, the integral of an integrable top form $`\psi` on $`\mathbb{R}^p`
+is the Lebesgue integral of $`\psi(e_1, \ldots, e_p)`
+({forward}`TauCeti.integralTopForm_euclideanSpace_eq_integral`).
 
-Let `N` be a `p`-dimensional manifold with an orientation `o`, and let `g : ℝᵖ → N` be an open
-embedding on an open set `U ⊆ ℝᵖ` that preserves orientation there from the standard orientation
-to `o`. Then an integrable top form `φ` on `N` supported in the image `g(K)` of a closed set
-`K ⊆ U` integrates to
+Let $`N` be a $`p`-dimensional manifold with an orientation $`o`, and let $`g : \mathbb{R}^p \to N`
+be an open embedding on an open set $`U \subseteq \mathbb{R}^p` that preserves orientation there
+from the standard orientation to $`o`. Then an integrable top form $`\varphi` on $`N` supported in
+the image $`g(K)` of a closed set $`K \subseteq U` integrates to
 
-`∫_N φ = ∫_K (g^*φ)(e₁, …, eₚ) dx`
+$`\int_N \varphi = \int_K (g^*\varphi)(e_1, \ldots, e_p)\, dx`
 
-(`TauCeti.integralTopForm_eq_setIntegral_mpullback`). The proof moves the integral to `U` by
-change of variables along the open embedding `U → N`, and then to `ℝᵖ`, on which the pullback
-`g^*φ`, cut off outside `U`, is a top form vanishing outside `K`.
+({forward}`TauCeti.integralTopForm_eq_setIntegral_mpullback`). The proof moves the integral to $`U`
+by change of variables along the open embedding $`U \to N`, and then to $`\mathbb{R}^p`, on which
+the pullback $`g^*\varphi`, cut off outside $`U`, is a top form vanishing outside $`K`.
 
-Read through the identification `R : ℂ ≃ ℝ²` of `Complex.orthonormalBasisOneI`, the plane
-pairing `∫ ψ(z) Θ(u z)(∂ₛu, ∂ₜu) dz` of a continuous two-form `Θ` with a `C¹` disc `u : ℂ → N` is
-the oriented integral over `ℝ²` of `ψ ∘ R⁻¹` times the pullback of `Θ` along `u ∘ R⁻¹`
-(`TauCeti.integral_mul_apply_mfderiv_eq_integralTopForm`).
+Read through the identification $`R : \mathbb{C} \simeq \mathbb{R}^2` of
+{name}`Complex.orthonormalBasisOneI`, the plane pairing
+$`\int \psi(z)\, \Theta(u(z))(\partial_s u, \partial_t u)\, dz` of a continuous two-form $`\Theta`
+with a $`C^1` disc $`u : \mathbb{C} \to N` is the oriented integral over $`\mathbb{R}^2` of
+$`\psi \circ R^{-1}` times the pullback of $`\Theta` along $`u \circ R^{-1}`
+({forward}`TauCeti.integral_mul_apply_mfderiv_eq_integralTopForm`).
 
 ## Main results
 
-* `TauCeti.integralTopForm_euclideanSpace_eq_integral`: `∫_{ℝᵖ} ψ = ∫ ψ(e₁, …, eₚ) dx`.
-* `TauCeti.integralTopForm_eq_setIntegral_mpullback`: `∫_N φ = ∫_K (g^*φ)(e₁, …, eₚ) dx` for an
-  orientation-preserving parametrization `g` of a neighbourhood of the support of `φ`.
-* `TauCeti.integral_mul_apply_mfderiv_eq_integralTopForm`: the plane pairing of a two-form with a
-  disc `ℂ → N` as an oriented integral over `ℝ²`.
+* {forward}`TauCeti.integralTopForm_euclideanSpace_eq_integral`:
+  $`\int_{\mathbb{R}^p} \psi = \int \psi(e_1, \ldots, e_p)\, dx`.
+* {forward}`TauCeti.integralTopForm_eq_setIntegral_mpullback`:
+  $`\int_N \varphi = \int_K (g^*\varphi)(e_1, \ldots, e_p)\, dx` for an orientation-preserving
+  parametrization $`g` of a neighbourhood of the support of $`\varphi`.
+* {forward}`TauCeti.integral_mul_apply_mfderiv_eq_integralTopForm`: the plane pairing of a two-form
+  with a disc $`\mathbb{C} \to N` as an oriented integral over $`\mathbb{R}^2`.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Proposition 16.6 and its proof.
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Proposition 16.6 and its proof.
 -/
 
 public section
@@ -58,8 +67,8 @@ open scoped Manifold
 
 namespace TauCeti
 
-/-- Against the standard orientation of `ℝᵖ`, the oriented integral of an integrable top form is
-the Lebesgue integral of its value on the standard basis. -/
+/-- Against the standard orientation of $`\mathbb{R}^p`, the oriented integral of an integrable top
+form is the Lebesgue integral of its value on the standard basis. -/
 theorem integralTopForm_euclideanSpace_eq_integral {p : ℕ}
     {ψ : RoughForm 𝓘(ℝ, EuclideanSpace ℝ (Fin p)) (EuclideanSpace ℝ (Fin p)) ℝ p}
     (hψ : IntegrableTopForm ψ) :
@@ -75,10 +84,11 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} {N : Type*} [TopologicalSpace N]
   [ChartedSpace H N] [IsManifold I 1 N] {p : ℕ}
 
-/-- **Integration through an oriented parametrization by `ℝᵖ`.** Let `g : ℝᵖ → N` be an open
-embedding on an open set `U ⊆ ℝᵖ` which preserves orientation there from the standard orientation
-of `ℝᵖ` to `o`. Then an integrable top form on `N` supported in the image of a closed set
-`K ⊆ U` integrates to `∫_N φ = ∫_K (g^*φ)(e₁, …, eₚ) dx`. -/
+/-- *Integration through an oriented parametrization by $`\mathbb{R}^p`.* Let
+$`g : \mathbb{R}^p \to N` be an open embedding on an open set $`U \subseteq \mathbb{R}^p` which
+preserves orientation there from the standard orientation of $`\mathbb{R}^p` to {lean}`o`. Then an
+integrable top form on {lean}`N` supported in the image of a closed set $`K \subseteq U` integrates
+to $`\int_N \varphi = \int_K (g^*\varphi)(e_1, \ldots, e_p)\, dx`. -/
 theorem integralTopForm_eq_setIntegral_mpullback (o : Manifold.Orientation I N (Fin p))
     {U : Opens (EuclideanSpace ℝ (Fin p))} {K : Set (EuclideanSpace ℝ (Fin p))} (hK : IsClosed K)
     (hKU : K ⊆ U) {g : EuclideanSpace ℝ (Fin p) → N}
@@ -139,9 +149,10 @@ theorem integralTopForm_eq_setIntegral_mpullback (o : Manifold.Orientation I N (
   simp only [ψ, show x ∈ U from hKU hx, ↓reduceIte]
 
 omit [FiniteDimensional ℝ E] [IsManifold I 1 N] in
-/-- The pullback of a two-form along `u ∘ R.symm`, for the identification
-`R : ℂ ≃ ℝ²` of `Complex.orthonormalBasisOneI`, evaluated on the standard basis of `ℝ²`, is the
-form evaluated on the derivatives of `u` along `1` and `i`. -/
+/-- The pullback of a two-form along $`u \circ R^{-1}`, for the identification
+$`R : \mathbb{C} \simeq \mathbb{R}^2` of {name}`Complex.orthonormalBasisOneI`, evaluated on the
+standard basis of $`\mathbb{R}^2`, is the form evaluated on the derivatives of {lean}`u` along $`1`
+and $`i`. -/
 private theorem mpullback_comp_repr_symm_apply_single (Θ : RoughForm I N ℝ 2) {u : ℂ → N}
     (hu : ContMDiff 𝓘(ℝ, ℂ) I 1 u) (x : EuclideanSpace ℝ (Fin 2)) :
     mpullback 𝓘(ℝ, EuclideanSpace ℝ (Fin 2)) I (u ∘ Complex.orthonormalBasisOneI.repr.symm) Θ x
@@ -165,9 +176,10 @@ private theorem mpullback_comp_repr_symm_apply_single (Θ : RoughForm I N ℝ 2)
     fun i ↦ EuclideanSpace.single i 1).trans (congrArg (fun v ↦ Θ (u (R.symm x)) v) hvec)
 
 omit [FiniteDimensional ℝ E] in
-/-- The plane pairing `∫ ψ(z) Θ(u z)(∂ₛu, ∂ₜu) dz` of a continuous two-form with a `C¹` disc is
-the oriented integral over `ℝ²` of `ψ` times the pullback of `Θ`, both read through the
-identification `R : ℂ ≃ ℝ²` of `Complex.orthonormalBasisOneI`. -/
+/-- The plane pairing $`\int \psi(z)\, \Theta(u(z))(\partial_s u, \partial_t u)\, dz` of a
+continuous two-form with a $`C^1` disc is the oriented integral over $`\mathbb{R}^2` of {lean}`ψ`
+times the pullback of {lean}`Θ`, both read through the identification
+$`R : \mathbb{C} \simeq \mathbb{R}^2` of {name}`Complex.orthonormalBasisOneI`. -/
 theorem integral_mul_apply_mfderiv_eq_integralTopForm {Θ : RoughForm I N ℝ 2}
     (hΘ : IsSmoothForm I 0 Θ) {u : ℂ → N} (hu : ContMDiff 𝓘(ℝ, ℂ) I 1 u) {ψ : ℂ → ℝ}
     (hψ : Continuous ψ) (hψc : HasCompactSupport ψ) :

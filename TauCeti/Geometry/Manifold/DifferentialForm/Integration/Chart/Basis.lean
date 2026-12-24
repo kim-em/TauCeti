@@ -8,6 +8,8 @@ module
 public import TauCeti.MeasureTheory.Integral.Bochner.Alternating
 public import TauCeti.Geometry.Manifold.DifferentialForm.Integration.Chart.Basic
 
+set_option doc.verso true
+
 /-!
 # Basis independence of signed chart integrals
 

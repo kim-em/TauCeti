@@ -10,6 +10,8 @@ public import Mathlib.LinearAlgebra.Dual.Lemmas
 import Mathlib.Geometry.Manifold.Algebra.Structures
 import TauCeti.LinearAlgebra.Dual.Lemmas
 
+set_option doc.verso true
+
 /-!
 # Proportional smooth one-forms
 

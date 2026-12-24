@@ -12,44 +12,48 @@ public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 public import TauCeti.Topology.Algebra.Module.FiniteDimension
 import Mathlib.Geometry.Manifold.Algebra.Monoid
 import Mathlib.Geometry.Manifold.Algebra.Structures
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The wedge product of a finite family of one-forms
 
-For one-forms `α 0, …, α (k - 1)` on a manifold, their wedge product
-`α 0 ∧ ⋯ ∧ α (k - 1)` is the `k`-form whose value on tangent vectors `v 0, …, v (k - 1)` is the
-determinant of the matrix `(α i (v j))` (`TauCeti.RoughForm.wedgeFamily`). It is built pointwise
-from Mathlib's row determinant `Matrix.detRowAlternating`, precomposed with the linear map
-`v ↦ (α i v)ᵢ`. For two one-forms it is the binary wedge product `α 0 ∧ α 1`
-(`TauCeti.RoughForm.wedgeFamily_two`).
+For one-forms $`\alpha 0, \ldots, \alpha (k - 1)` on a manifold, their wedge product
+$`\alpha 0 \land \cdots \land \alpha (k - 1)` is the $`k`-form whose value on tangent vectors
+$`v 0, \ldots, v (k - 1)` is the determinant of the matrix $`(\alpha i (v j))`
+({forward}`TauCeti.RoughForm.wedgeFamily`). It is built pointwise from Mathlib's row determinant
+{name}`Matrix.detRowAlternating`, precomposed with the linear map $`v \mapsto (\alpha i v)_i`. For
+two one-forms it is the binary wedge product $`\alpha 0 \land \alpha 1`
+({forward}`TauCeti.RoughForm.wedgeFamily_two`).
 
-This is the form `dx₁ ∧ ⋯ ∧ dxₙ` of a family of coordinate one-forms, the standard way to produce a
-top form, and hence a volume form or an orientation, from one-forms. The construction commutes
-with pullback, multiplies by the sign of a permutation when the family is reordered, and by the
-product of the factors when each one-form is rescaled. A family of `C^n` one-forms has a `C^n`
-wedge product.
+This is the form $`dx_1 \land \cdots \land dx_n` of a family of coordinate one-forms, the standard
+way to produce a top form, and hence a volume form or an orientation, from one-forms. The
+construction commutes with pullback, multiplies by the sign of a permutation when the family is
+reordered, and by the product of the factors when each one-form is rescaled. A family of $`C^n`
+one-forms has a $`C^n` wedge product.
 
 ## Main definitions
 
-* `TauCeti.RoughForm.wedgeFamily α`: the wedge product `α 0 ∧ ⋯ ∧ α (k - 1)` of a family of
-  one-forms.
-* `TauCeti.SmoothForm.wedgeFamily α`: the same for smooth one-forms, as a smooth form.
+* {forward}`TauCeti.RoughForm.wedgeFamily`: the wedge product
+  $`\alpha 0 \land \cdots \land \alpha (k - 1)` of a family $`\alpha` of one-forms.
+* {forward}`TauCeti.SmoothForm.wedgeFamily`: the same for smooth one-forms, as a smooth form.
 
 ## Main results
 
-* `TauCeti.RoughForm.wedgeFamily_apply`: the determinant formula.
-* `TauCeti.RoughForm.wedgeFamily_two`, `TauCeti.SmoothForm.wedgeFamily_two`: agreement with the
-  binary wedge product.
-* `TauCeti.RoughForm.mpullback_wedgeFamily`: naturality under pullback.
-* `TauCeti.RoughForm.wedgeFamily_comp_perm`: reordering the family multiplies by the sign of the
-  permutation.
-* `TauCeti.RoughForm.wedgeFamily_smul`: rescaling each one-form multiplies by the product of the
-  factors.
-* `TauCeti.IsSmoothForm.wedgeFamily`: regularity.
+* {forward}`TauCeti.RoughForm.wedgeFamily_apply`: the determinant formula.
+* {forward}`TauCeti.RoughForm.wedgeFamily_two`, {forward}`TauCeti.SmoothForm.wedgeFamily_two`:
+  agreement with the binary wedge product.
+* {forward}`TauCeti.RoughForm.mpullback_wedgeFamily`: naturality under pullback.
+* {forward}`TauCeti.RoughForm.wedgeFamily_comp_perm`: reordering the family multiplies by the sign
+  of the permutation.
+* {forward}`TauCeti.RoughForm.wedgeFamily_smul`: rescaling each one-form multiplies by the product
+  of the factors.
+* {forward}`TauCeti.IsSmoothForm.wedgeFamily`: regularity.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, second edition, Graduate Texts in
+* John M. Lee, _Introduction to Smooth Manifolds_, second edition, Graduate Texts in
   Mathematics 218, Springer, 2013, Proposition 14.11 (the determinant formula for a wedge product
   of covectors).
 -/
@@ -71,9 +75,9 @@ variable {E H M E' H' M' : Type*}
 
 namespace RoughForm
 
-/-- The **wedge product** `α 0 ∧ ⋯ ∧ α (k - 1)` of a family of one-forms: the `k`-form whose value
-on tangent vectors `v 0, …, v (k - 1)` is the determinant of the matrix `(α i (v j))`
-(`TauCeti.RoughForm.wedgeFamily_apply`). -/
+/-- The *wedge product* $`\alpha 0 \land \cdots \land \alpha (k - 1)` of a family of one-forms: the
+{lean}`k`-form whose value on tangent vectors $`v 0, \ldots, v (k - 1)` is the determinant of the
+matrix $`(\alpha i (v j))` ({forward}`TauCeti.RoughForm.wedgeFamily_apply`). -/
 def wedgeFamily (α : Fin k → RoughForm I M ℝ 1) : RoughForm I M ℝ k := fun x ↦
   (AlternatingMap.toContinuousAlternatingMap Matrix.detRowAlternating).compContinuousLinearMap
     (ContinuousLinearMap.pi fun i ↦
@@ -119,8 +123,8 @@ theorem mpullback_wedgeFamily (f : M → M') (α : Fin k → RoughForm I' M' ℝ
   exact congrArg (α i (f x))
     (funext fun l ↦ by rw [Matrix.cons_val_fin_one, Matrix.cons_val_fin_one])
 
-/-- Reordering a family of one-forms by a permutation `σ` multiplies their wedge product by the
-sign of `σ`. -/
+/-- Reordering a family of one-forms by a permutation {lean}`σ` multiplies their wedge product by
+the sign of {lean}`σ`. -/
 theorem wedgeFamily_comp_perm (α : Fin k → RoughForm I M ℝ 1) (σ : Equiv.Perm (Fin k)) :
     wedgeFamily (α ∘ σ) = (Equiv.Perm.sign σ : ℝ) • wedgeFamily α := by
   funext x
@@ -130,7 +134,9 @@ theorem wedgeFamily_comp_perm (α : Fin k → RoughForm I M ℝ 1) (σ : Equiv.P
   -- Permuting the rows of `(α i x ![v j])` by `σ` gives the matrix of the family `α ∘ σ`.
   rfl
 
-/-- Rescaling each one-form `α i` by `c i` multiplies their wedge product by `∏ i, c i`. -/
+/-- Rescaling each one-form $`\alpha i` by $`c i` multiplies their wedge product by
+{lean}`∏ i, c i`.
+-/
 theorem wedgeFamily_smul (c : Fin k → ℝ) (α : Fin k → RoughForm I M ℝ 1) :
     wedgeFamily (fun i ↦ c i • α i) = (∏ i, c i) • wedgeFamily α := by
   funext x
@@ -142,7 +148,7 @@ theorem wedgeFamily_smul (c : Fin k → ℝ) (α : Fin k → RoughForm I M ℝ 1
 
 end RoughForm
 
-/-- The wedge product of a family of `C^n` one-forms is `C^n`. -/
+/-- The wedge product of a family of $`C^n` one-forms is $`C^n`. -/
 theorem IsSmoothForm.wedgeFamily [IsManifold I 1 M] [FiniteDimensional ℝ E] {n : WithTop ℕ∞}
     {α : Fin k → RoughForm I M ℝ 1} (hα : ∀ i, IsSmoothForm I n (α i)) :
     IsSmoothForm I n (RoughForm.wedgeFamily α) := by
@@ -165,8 +171,8 @@ namespace SmoothForm
 
 variable [IsManifold I 1 M] [FiniteDimensional ℝ E]
 
-/-- The **wedge product** `α 0 ∧ ⋯ ∧ α (k - 1)` of a family of smooth one-forms, as a smooth
-`k`-form. -/
+/-- The *wedge product* $`\alpha 0 \land \cdots \land \alpha (k - 1)` of a family of smooth
+one-forms, as a smooth {lean}`k`-form. -/
 def wedgeFamily (α : Fin k → SmoothForm I M ℝ 1) : SmoothForm I M ℝ k :=
   ⟨RoughForm.wedgeFamily fun i ↦ (α i).val,
     (IsSmoothForm.wedgeFamily fun i ↦ (α i).isSmoothForm).mem_smoothBundleForms⟩
@@ -195,14 +201,14 @@ theorem mpullback_wedgeFamily [IsManifold I' 1 M'] [FiniteDimensional ℝ E'] (f
     mpullback f hf (wedgeFamily α) = wedgeFamily fun i ↦ mpullback f hf (α i) :=
   Subtype.ext (by simp only [coe_mpullback, coe_wedgeFamily, RoughForm.mpullback_wedgeFamily])
 
-/-- Reordering a family of smooth one-forms by a permutation `σ` multiplies their wedge product by
-the sign of `σ`. -/
+/-- Reordering a family of smooth one-forms by a permutation {lean}`σ` multiplies their wedge
+product by the sign of {lean}`σ`. -/
 theorem wedgeFamily_comp_perm (α : Fin k → SmoothForm I M ℝ 1) (σ : Equiv.Perm (Fin k)) :
     wedgeFamily (α ∘ σ) = (Equiv.Perm.sign σ : ℝ) • wedgeFamily α :=
   Subtype.ext (RoughForm.wedgeFamily_comp_perm (fun i ↦ (α i).val) σ)
 
-/-- Rescaling each smooth one-form `α i` by `c i` multiplies their wedge product by
-`∏ i, c i`. -/
+/-- Rescaling each smooth one-form $`\alpha i` by $`c i` multiplies their wedge product by
+{lean}`∏ i, c i`. -/
 theorem wedgeFamily_smul (c : Fin k → ℝ) (α : Fin k → SmoothForm I M ℝ 1) :
     wedgeFamily (fun i ↦ c i • α i) = (∏ i, c i) • wedgeFamily α :=
   Subtype.ext (RoughForm.wedgeFamily_smul c fun i ↦ (α i).val)

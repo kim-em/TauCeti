@@ -8,13 +8,16 @@ module
 public import TauCeti.Geometry.Manifold.Degree.Global
 public import TauCeti.Geometry.Manifold.Orientation.Quotient
 
+set_option doc.verso true
+
 /-!
 # Degree of an orbit projection
 
-The degree of a proper smooth orbit projection to a connected quotient equals the
-group order when the quotient carries the descended orientation. The proof uses
-`degree_eq_ncard_of_isOrientationPreservingAt` and the identification of a fiber
-with the group by Mathlib's `IsQuotientCoveringMap.fiberEquivGroup`.
+The degree of a proper smooth orbit projection to a connected quotient equals the group order when
+the quotient carries the descended orientation. The proof uses
+{name (full := TauCeti.degree_eq_ncard_of_isOrientationPreservingAt)}`degree_eq_ncard_of_isOrientationPreservingAt`
+and the identification of a fiber with the group by Mathlib's
+{name}`IsQuotientCoveringMap.fiberEquivGroup`.
 
 ## References
 

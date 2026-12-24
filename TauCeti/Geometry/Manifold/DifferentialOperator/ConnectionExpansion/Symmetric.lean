@@ -7,47 +7,53 @@ module
 
 public import TauCeti.Geometry.Manifold.DifferentialOperator.ConnectionExpansion.Coefficient
 public import TauCeti.Geometry.Manifold.DifferentialOperator.ConnectionExpansion.Uniqueness
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The symmetric coefficients of the expansion `∑ A_j ∘ ∇ʲ`
+# The symmetric coefficients of the expansion $`\sum A_j \circ \nabla^j`
 
-Let `V` and `W` be smooth real vector bundles over a boundaryless finite-dimensional manifold `M`,
-with `V` of finite rank, a smooth connection `∇` on `V` and a smooth connection `∇ᵀ` on the tangent
-bundle. Every differential operator `P : Γ(V) → Γ(W)` of order at most `m` has an expansion
+Let $`V` and $`W` be smooth real vector bundles over a boundaryless finite-dimensional manifold
+$`M`, with $`V` of finite rank, a smooth connection $`\nabla` on $`V` and a smooth connection
+$`\nabla^T` on the tangent bundle. Every differential operator $`P : \Gamma(V) \to \Gamma(W)` of
+order at most $`m` has an expansion
 
-`(P σ)(x) = ∑_{j ≤ m} A_{j,x}((∇ʲσ)(x))`
+$`(P \sigma)(x) = \sum_{j \le m} A_{j,x}((\nabla^j \sigma)(x))`
 
-with smooth coefficients `A_{j,x} : Mult^j(T_xM, V_x) → W_x`
-(`CovariantDerivative.expansionCoefficient`,
-`CovariantDerivative.apply_eq_sum_expansionCoefficient`), and two expansions whose coefficients
-are symmetric, that is, invariant under permuting the arguments of a tensor, agree
-(`CovariantDerivative.forall_sum_iteratedCovariantDerivative_eq_iff`). The coefficients `A_j`
-constructed for `P` are symmetric (`CovariantDerivative.expansionCoefficient_domDomCongr`, inherited
-from the leading coefficient `TauCeti.sectionLeadingCoefficient_domDomCongr`), so each only sees the
-symmetrization of `∇ʲσ`, a section of `Sym^j(T*M) ⊗ V`. This file joins the two: the `A_j` are the
-only symmetric coefficients giving `P` (`CovariantDerivative.forall_apply_eq_sum_iff`). Thus every
-differential operator of order at most `m` is `∑_{j ≤ m} A_j ∘ ∇ʲ` for unique symmetric smooth
-bundle maps `A_j`.
+with smooth coefficients $`A_{j,x} : \operatorname{Mult}^j(T_xM, V_x) \to W_x`
+({name}`CovariantDerivative.expansionCoefficient`,
+{name}`CovariantDerivative.apply_eq_sum_expansionCoefficient`), and two expansions whose
+coefficients are symmetric, that is, invariant under permuting the arguments of a tensor, agree
+({name}`CovariantDerivative.forall_sum_iteratedCovariantDerivative_eq_iff`). The coefficients $`A_j`
+constructed for $`P` are symmetric ({name}`CovariantDerivative.expansionCoefficient_domDomCongr`,
+inherited from the leading coefficient {name}`TauCeti.sectionLeadingCoefficient_domDomCongr`), so
+each only sees the symmetrization of $`\nabla^j \sigma`, a section of
+$`\operatorname{Sym}^j(T\cdot M) \otimes V`. This file joins the two: the $`A_j` are the only
+symmetric coefficients giving $`P` ({forward}`CovariantDerivative.forall_apply_eq_sum_iff`). Thus
+every differential operator of order at most $`m` is $`\sum_{j \le m} A_j \circ \nabla^j` for unique
+symmetric smooth bundle maps $`A_j`.
 
 Uniqueness makes the coefficients canonical. They are linear in the operator
-(`CovariantDerivative.expansionCoefficient_add`, `CovariantDerivative.expansionCoefficient_smul`),
-and do not depend on the order bound used to compute them: an operator of order at most `m`, seen
-as one of order at most `m' ≥ m`, has the same coefficients, those of degree above `m` vanishing
-(`CovariantDerivative.expansionCoefficient_of_le`).
+({forward}`CovariantDerivative.expansionCoefficient_add`,
+{forward}`CovariantDerivative.expansionCoefficient_smul`), and do not depend on the order bound used
+to compute them: an operator of order at most $`m`, seen as one of order at most $`m' \ge m`, has
+the same coefficients, those of degree above $`m` vanishing
+({forward}`CovariantDerivative.expansionCoefficient_of_le`).
 
 ## Main results
 
-* `CovariantDerivative.forall_apply_eq_sum_iff`: symmetric coefficients `A_j` give the operator `P`
-  exactly when they are its expansion coefficients in every degree `j ≤ m`.
-* `CovariantDerivative.eq_expansionCoefficient_of_forall_apply_eq_sum`: the same, for families
-  vanishing above degree `m`, as an equality of families.
-* `CovariantDerivative.expansionCoefficient_of_le`: independence of the order bound.
-* `CovariantDerivative.expansionCoefficient_add`, `CovariantDerivative.expansionCoefficient_smul`:
-  linearity in the operator.
+* {forward}`CovariantDerivative.forall_apply_eq_sum_iff`: symmetric coefficients $`A_j` give the
+  operator $`P` exactly when they are its expansion coefficients in every degree $`j \le m`.
+* {forward}`CovariantDerivative.eq_expansionCoefficient_of_forall_apply_eq_sum`: the same, for
+  families vanishing above degree $`m`, as an equality of families.
+* {forward}`CovariantDerivative.expansionCoefficient_of_le`: independence of the order bound.
+* {forward}`CovariantDerivative.expansionCoefficient_add`,
+  {forward}`CovariantDerivative.expansionCoefficient_smul`: linearity in the operator.
 
 ## References
 
-* I. Kolář, P. W. Michor, J. Slovák, *Natural Operations in Differential Geometry*, Springer,
+* I. Kolář, P. W. Michor, J. Slovák, _Natural Operations in Differential Geometry_, Springer,
   1993, §§12, 19 (jets and linear differential operators between vector bundles).
 -/
 
@@ -78,11 +84,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [ContMDiffCovariantDerivative covT ∞]
   {m : ℕ}
 
-/-- **Characterization of the expansion coefficients.** Let `A_{j,x} : Mult^j(T_xM, V_x) → W_x`
-be linear maps, invariant under permuting the arguments of a tensor for `j ≤ m`. Then an operator
-`P` of order at most `m` satisfies `(P σ)(x) = ∑_{j ≤ m} A_{j,x}((∇ʲσ)(x))` for all smooth sections
-`σ` and points `x` exactly when `A_j` is its expansion coefficient
-`CovariantDerivative.expansionCoefficient` in every degree `j ≤ m`. -/
+/-- *Characterization of the expansion coefficients.* Let
+$`A_{j,x} : \operatorname{Mult}^j(T_xM, V_x) \to W_x` be linear maps, invariant under permuting the
+arguments of a tensor for $`j \le m`. Then an operator {lean}`P` of order at most {lean}`m`
+satisfies $`(P \sigma)(x) = \sum_{j \le m} A_{j,x}((\nabla^j \sigma)(x))` for all smooth sections
+$`\sigma` and points $`x` exactly when $`A_j` is its expansion coefficient
+{name}`CovariantDerivative.expansionCoefficient` in every degree $`j \le m`. -/
 theorem forall_apply_eq_sum_iff
     (P : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F', W⟯ m)
     {A : ∀ (j : ℕ) (x : M),
@@ -97,10 +104,10 @@ theorem forall_apply_eq_sum_iff
     fun j _ ↦ cov.expansionCoefficient_domDomCongr covT P j)
   simp only [apply_eq_sum_expansionCoefficient cov covT P, eq_comm]
 
-/-- **Uniqueness of the expansion coefficients**, as families. If symmetric linear maps
-`A_{j,x} : Mult^j(T_xM, V_x) → W_x`, vanishing in degrees `j > m`, satisfy
-`(P σ)(x) = ∑_{j ≤ m} A_{j,x}((∇ʲσ)(x))` for an operator `P` of order at most `m`, then they are
-the expansion coefficients of `P`. -/
+/-- *Uniqueness of the expansion coefficients*, as families. If symmetric linear maps
+$`A_{j,x} : \operatorname{Mult}^j(T_xM, V_x) \to W_x`, vanishing in degrees $`j > m`, satisfy
+$`(P \sigma)(x) = \sum_{j \le m} A_{j,x}((\nabla^j \sigma)(x))` for an operator {lean}`P` of order
+at most {lean}`m`, then they are the expansion coefficients of {lean}`P`. -/
 theorem eq_expansionCoefficient_of_forall_apply_eq_sum
     (P : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F', W⟯ m)
     {A : ∀ (j : ℕ) (x : M),
@@ -117,9 +124,9 @@ theorem eq_expansionCoefficient_of_forall_apply_eq_sum
   · exact (cov.forall_apply_eq_sum_iff covT P hA).1 h j hj
   · rw [hA₀ j hj, expansionCoefficient_eq_zero_of_lt cov covT P hj]
 
-/-- **The coefficients do not depend on the order bound.** An operator `P` of order at most `m`,
-seen as an operator of order at most `m' ≥ m`, has the same expansion coefficients; in particular
-those of degree `j` with `m < j ≤ m'` vanish. -/
+/-- *The coefficients do not depend on the order bound.* An operator {lean}`P` of order at most
+{lean}`m`, seen as an operator of order at most $`m' \ge m`, has the same expansion coefficients; in
+particular those of degree $`j` with $`m < j \le m'` vanish. -/
 theorem expansionCoefficient_of_le {m' : ℕ} (hm : m ≤ m')
     (P : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F', W⟯ m) :
     cov.expansionCoefficient covT
@@ -168,14 +175,15 @@ theorem expansionCoefficient_smul (c : ℝ)
   · simp [expansionCoefficient_eq_zero_of_lt cov covT _ hj]
   · simp [apply_eq_sum_expansionCoefficient cov covT P σ x, Finset.smul_sum]
 
-/-- The expansion coefficients of `-P` are minus those of `P`. -/
+/-- The expansion coefficients of $`-P` are minus those of {lean}`P`. -/
 @[simp]
 theorem expansionCoefficient_neg
     (P : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F', W⟯ m) :
     cov.expansionCoefficient covT (-P) = -cov.expansionCoefficient covT P := by
   rw [← neg_one_smul ℝ P, expansionCoefficient_smul, neg_one_smul]
 
-/-- The expansion coefficients of `P₁ - P₂` are the differences of those of `P₁` and `P₂`. -/
+/-- The expansion coefficients of $`P_1 - P_2` are the differences of those of {lean}`P₁` and
+{lean}`P₂`. -/
 @[simp]
 theorem expansionCoefficient_sub
     (P₁ P₂ : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F', W⟯ m) :

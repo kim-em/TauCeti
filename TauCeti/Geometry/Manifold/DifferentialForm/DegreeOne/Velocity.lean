@@ -8,29 +8,35 @@ module
 public import Mathlib.Geometry.Manifold.Instances.Icc
 public import TauCeti.Geometry.Manifold.DifferentialForm.DegreeOne
 import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # One-forms along the velocity of a curve
 
-Let `φ` be a smooth one-form on a manifold `M`, with values in a normed space `F`, and let
-`σ : ℝ → M` be a curve. Evaluating `φ` on the velocity `σ' u = dσ_u 1` gives a function
-`u ↦ φ (σ' u)` of the time, the coefficient of the pullback `σ^* φ = φ (σ') dt`. This file proves
-that it is `C^n` where `σ` is `C^(n + 1)`: the velocity is the tangent map of `σ` along the
-constant field `1` of `ℝ`, which loses one derivative, and `φ` is a smooth section of the bundle of
-linear maps `T_x M →L[ℝ] F` (`TauCeti.SmoothForm.degreeOneEquiv`).
+Let $`\varphi` be a smooth one-form on a manifold $`M`, with values in a normed space $`F`, and let
+$`\sigma : \mathbb{R} \to M` be a curve. Evaluating $`\varphi` on the velocity
+$`\sigma'(u) = d\sigma_u(1)` gives a function $`u \mapsto \varphi (\sigma' u)` of the time, the
+coefficient of the pullback $`\sigma^* \varphi = \varphi(\sigma')\, dt`. This file proves that it is
+$`C^n` where $`\sigma` is $`C^{n + 1}`: the velocity is the tangent map of $`\sigma` along the
+constant field $`1` of $`\mathbb{R}`, which loses one derivative, and $`\varphi` is a smooth section
+of the bundle of linear maps from $`T_x M` to $`F`, continuous and $`\mathbb{R}`-linear
+({name}`TauCeti.SmoothForm.degreeOneEquiv`).
 
 Such functions are the coefficients of time-dependent equations along curves, for instance the
-local potential `A (σ')` of a connection form along a curve in the total space of a principal
+local potential $`A (\sigma')` of a connection form along a curve in the total space of a principal
 bundle, which drives the equation of horizontal lifts.
 
 ## Main results
 
-* `TauCeti.SmoothForm.contDiffAt_apply_mfderiv_one`: if `σ` is `C^(n + 1)` at `t`, then
-  `u ↦ φ (σ' u)` is `C^n` at `t`.
-* `TauCeti.SmoothForm.contDiff_apply_mfderiv_one`: if `σ` is `C^(n + 1)`, then `u ↦ φ (σ' u)` is
-  `C^n`.
-* `TauCeti.SmoothForm.contDiffOn_apply_mfderiv_param`: for a family of curves `u ↦ σ (c, u)`
-  which is jointly `C^(n + 1)` on an open set, `(c, u) ↦ φ (∂ᵤ σ (c, u))` is `C^n` there.
+* {forward}`TauCeti.SmoothForm.contDiffAt_apply_mfderiv_one`: if $`\sigma` is $`C^{n + 1}` at $`t`,
+  then $`u \mapsto \varphi (\sigma' u)` is $`C^n` at $`t`.
+* {forward}`TauCeti.SmoothForm.contDiff_apply_mfderiv_one`: if $`\sigma` is $`C^{n + 1}`, then
+  $`u \mapsto \varphi (\sigma' u)` is $`C^n`.
+* {forward}`TauCeti.SmoothForm.contDiffOn_apply_mfderiv_param`: for a family of curves
+  $`u \mapsto \sigma (c, u)` which is jointly $`C^{n + 1}` on an open set,
+  $`(c, u) \mapsto \varphi(\partial_u \sigma(c, u))` is $`C^n` there.
 -/
 
 public section
@@ -49,8 +55,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- **A smooth one-form along the velocity of a curve.** If a curve `σ` is `C^(n + 1)` at `t`, the
-values `φ (σ' u)` of a smooth one-form `φ` on its velocity form a `C^n` function of `u` at `t`. -/
+/-- *A smooth one-form along the velocity of a curve.* If a curve {lean}`σ` is $`C^{n + 1}` at
+{lean}`t`, the values $`\varphi (\sigma' u)` of a smooth one-form {lean}`φ` on its velocity form a
+$`C^n` function of $`u` at {lean}`t`. -/
 theorem contDiffAt_apply_mfderiv_one {n : ℕ∞} (φ : SmoothForm I M F 1) {σ : ℝ → M} {t : ℝ}
     (hσ : ContMDiffAt 𝓘(ℝ, ℝ) I (n + 1) σ t) :
     ContDiffAt ℝ n (fun u ↦ φ.val (σ u) ![mfderiv 𝓘(ℝ, ℝ) I σ u 1]) t := by
@@ -70,17 +77,19 @@ theorem contDiffAt_apply_mfderiv_one {n : ℕ∞} (φ : SmoothForm I M F 1) {σ 
   rw [contMDiffAt_totalSpace_iff] at h
   simpa [contMDiffAt_iff_contDiffAt] using h.2
 
-/-- **A smooth one-form along the velocity of a curve.** If a curve `σ` is `C^(n + 1)`, the values
-`φ (σ' u)` of a smooth one-form `φ` on its velocity form a `C^n` function of `u`. -/
+/-- *A smooth one-form along the velocity of a curve.* If a curve {lean}`σ` is $`C^{n + 1}`, the
+values $`\varphi (\sigma' u)` of a smooth one-form {lean}`φ` on its velocity form a $`C^n` function
+of $`u`. -/
 theorem contDiff_apply_mfderiv_one {n : ℕ∞} (φ : SmoothForm I M F 1) {σ : ℝ → M}
     (hσ : ContMDiff 𝓘(ℝ, ℝ) I (n + 1) σ) :
     ContDiff ℝ n (fun u ↦ φ.val (σ u) ![mfderiv 𝓘(ℝ, ℝ) I σ u 1]) :=
   contDiff_iff_contDiffAt.2 fun t ↦ φ.contDiffAt_apply_mfderiv_one (hσ t)
 
-/-- **A smooth one-form along the velocities of a family of curves.** Let `σ : F' × ℝ → M` be a
-family of curves `u ↦ σ (c, u)`, indexed by the points `c` of a normed space `F'`, which is jointly
-`C^(n + 1)` on an open set `U`. Then the values `φ (∂ᵤ σ (c, u))` of a smooth one-form `φ` on the
-velocities of the curves form a `C^n` function of `(c, u)` on `U`. -/
+/-- *A smooth one-form along the velocities of a family of curves.* Let
+$`\sigma : F' \times \mathbb{R} \to M` be a family of curves $`u \mapsto \sigma (c, u)`, indexed by
+the points $`c` of a normed space {lean}`F'`, which is jointly $`C^{n + 1}` on an open set
+{lean}`U`. Then the values $`\varphi(\partial_u \sigma(c, u))` of a smooth one-form {lean}`φ` on the
+velocities of the curves form a $`C^n` function of $`(c, u)` on {lean}`U`. -/
 theorem contDiffOn_apply_mfderiv_param {n : ℕ∞} (φ : SmoothForm I M F 1)
     {F' : Type*} [NormedAddCommGroup F'] [NormedSpace ℝ F'] {σ : F' × ℝ → M} {U : Set (F' × ℝ)}
     (hU : IsOpen U) (hσ : ContMDiffOn 𝓘(ℝ, F' × ℝ) I (n + 1) σ U) :

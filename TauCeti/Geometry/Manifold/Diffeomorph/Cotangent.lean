@@ -12,58 +12,65 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Cotangent.Basic
 public import TauCeti.Geometry.Lie.Basic
 public import TauCeti.Topology.Algebra.ProperAction.Basic
 public import TauCeti.Topology.FiberBundle.Separation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cotangent lifts of diffeomorphisms
 
-A diffeomorphism `h : M → N` lifts to a diffeomorphism of cotangent bundles,
+A diffeomorphism $`h : M \to N` lifts to a diffeomorphism of cotangent bundles,
 
-`T*M → T*N, (x, p) ↦ (h x, p ∘ (dh_x)⁻¹)`,
+$`T^*M \to T^*N, (x, p) \mapsto (h(x), p \circ (dh_x)^{-1})`,
 
-where the inverse of the differential `dh_x` is the differential of `h⁻¹` at `h x`
-(`Diffeomorph.cotangent`). It is characterized by covering `h`
-(`Diffeomorph.proj_cotangent`) and by preserving the pairing of covectors with tangent vectors:
-the lifted covector, evaluated on `dh_x v`, is `p v` (`Diffeomorph.cotangent_snd_apply_mfderiv`).
-It is linear on fibres (`Diffeomorph.cotangent_mk_smul`), so it sends exactly the zero covectors
-to zero covectors (`Diffeomorph.cotangent_snd_eq_zero_iff`).
-Smoothness of the lift is the smoothness of pulling covectors back along a map,
-`TauCeti.CotangentBundle.contMDiff_mk_comp_mfderiv`.
+where the inverse of the differential $`dh_x` is the differential of $`h^{-1}` at $`h(x)`
+({forward}`Diffeomorph.cotangent`). It is characterized by covering $`h`
+({forward}`Diffeomorph.proj_cotangent`) and by preserving the pairing of covectors with tangent
+vectors: the lifted covector, evaluated on $`dh_x v`, is $`p(v)`
+({forward}`Diffeomorph.cotangent_snd_apply_mfderiv`). It is linear on fibres
+({forward}`Diffeomorph.cotangent_mk_smul`), so it sends exactly the zero covectors to zero covectors
+({forward}`Diffeomorph.cotangent_snd_eq_zero_iff`). Smoothness of the lift is the smoothness of
+pulling covectors back along a map, {name}`TauCeti.CotangentBundle.contMDiff_mk_comp_mfderiv`.
 
 The construction is functorial: cotangent lifts preserve identity maps, inverses and composition
-(`Diffeomorph.cotangent_refl`, `Diffeomorph.cotangent_symm`, `Diffeomorph.cotangent_trans`),
-and a diffeomorphism is determined by its lift (`Diffeomorph.cotangent_injective`,
-`Diffeomorph.cotangent_inj`).
-It is the cotangent counterpart of the tangent lift `Diffeomorph.tangent`. The cotangent lift of
-a diffeomorphism preserves the Liouville form and the canonical symplectic form of the cotangent
-bundle; see `TauCeti.Geometry.Symplectic.Cotangent.Bundle.Lift`.
+({forward}`Diffeomorph.cotangent_refl`, {forward}`Diffeomorph.cotangent_symm`,
+{forward}`Diffeomorph.cotangent_trans`), and a diffeomorphism is determined by its lift
+({forward}`Diffeomorph.cotangent_injective`, {forward}`Diffeomorph.cotangent_inj`). It is the
+cotangent counterpart of the tangent lift
+{name (scope := "TauCeti.Geometry.Manifold.Diffeomorph.Tangent")}`Diffeomorph.tangent`. The
+cotangent lift of a diffeomorphism preserves the Liouville form and the canonical symplectic form of
+the cotangent bundle; see {module -checked}`TauCeti.Geometry.Symplectic.Cotangent.Bundle.Lift`.
 
-By functoriality, a group `G` acting on `M` by smooth maps (`ContMDiffConstSMul I ∞ G M`) acts on
-`T*M` by the cotangent lifts of these maps,
+By functoriality, a group $`G` acting on $`M` by smooth maps ({name}`ContMDiffConstSMul` for the
+model $`I`, smoothness $`\infty`, group $`G` and manifold $`M`) acts on $`T\cdot M` by the cotangent
+lifts of these maps,
 
-`g • (x, p) = (g • x, p ∘ (dg_x)⁻¹)`
+$`g \cdot (x, p) = (g \cdot x, p \circ (dg_x)^{-1})`
 
-(`TauCeti.CotangentBundle.instMulAction`), again by smooth maps
-(`TauCeti.CotangentBundle.instContMDiffConstSMul`). For a smooth action of a Lie group the lifted
-action is jointly smooth on `G × T*M` (`TauCeti.CotangentBundle.instContMDiffSMul`), since the
-differential of `x ↦ g⁻¹ • x` depends smoothly on `g`. This **cotangent-lifted action** covers the
-action on `M` (`TauCeti.CotangentBundle.proj_smul`), preserves the pairing of covectors with
-tangent vectors (`TauCeti.CotangentBundle.smul_snd_apply_mfderiv`) and the zero section, and the
-cotangent lift of each `x ↦ g • x` is the action of `g` on `T*M`
-(`Diffeomorph.cotangent_constSmul`). The cotangent-lifted action of a subgroup is the restriction
-of that of `G` (`TauCeti.CotangentBundle.subgroup_smul_def`). Cotangent lifts are equivariant for
-these actions: the cotangent lift of a diffeomorphism intertwines the lifted actions exactly when
-the diffeomorphism intertwines the actions on the base (`Diffeomorph.cotangent_smul`,
-`Diffeomorph.forall_cotangent_smul_iff`). The cotangent lift of a free action is free
-(`TauCeti.CotangentBundle.instIsCancelSMul`), and that of a proper action is proper
-(`TauCeti.CotangentBundle.properSMul`), since the bundle projection is equivariant.
+({forward}`TauCeti.CotangentBundle.instMulAction`), again by smooth maps
+({forward}`TauCeti.CotangentBundle.instContMDiffConstSMul`). For a smooth action of a Lie group the
+lifted action is jointly smooth on $`G \times T\cdot M`
+({forward}`TauCeti.CotangentBundle.instContMDiffSMul`), since the differential of
+$`x \mapsto g^{-1} \cdot x` depends smoothly on $`g`. This *cotangent-lifted action* covers the
+action on $`M` ({forward}`TauCeti.CotangentBundle.proj_smul`), preserves the pairing of covectors
+with tangent vectors ({forward}`TauCeti.CotangentBundle.smul_snd_apply_mfderiv`) and the zero
+section, and the cotangent lift of each $`x \mapsto g \cdot x` is the action of $`g` on $`T\cdot M`
+({forward}`Diffeomorph.cotangent_constSmul`). The cotangent-lifted action of a subgroup is the
+restriction of that of $`G` ({forward}`TauCeti.CotangentBundle.subgroup_smul_def`). Cotangent lifts
+are equivariant for these actions: the cotangent lift of a diffeomorphism intertwines the lifted
+actions exactly when the diffeomorphism intertwines the actions on the base
+({forward}`Diffeomorph.cotangent_smul`, {forward}`Diffeomorph.forall_cotangent_smul_iff`). The
+cotangent lift of a free action is free ({forward}`TauCeti.CotangentBundle.instIsCancelSMul`), and
+that of a proper action is proper ({forward}`TauCeti.CotangentBundle.properSMul`), since the bundle
+projection is equivariant.
 
 ## References
 
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Sections 2 and 22.
-* J. E. Marsden, T. S. Ratiu, *Introduction to Mechanics and Symmetry*, 2nd ed., Texts in Applied
+* J. E. Marsden, T. S. Ratiu, _Introduction to Mechanics and Symmetry_, 2nd ed., Texts in Applied
   Mathematics 17, Springer, 1999, Section 12.1 (cotangent lifts of group actions).
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
   Springer, 2013, Chapter 11.
 -/
 
@@ -89,19 +96,21 @@ namespace Diffeomorph
 
 open TauCeti
 
-/-- The underlying map of the cotangent lift: a covector `p` at `x` goes to the covector
-`p ∘ (dh_x)⁻¹` at `h x`, the inverse differential being the differential of `h.symm` at `h x`. -/
+/-- The underlying map of the cotangent lift: a covector $`p` at $`x` goes to the covector
+$`p \circ (dh_x)^{-1}` at $`h(x)`, the inverse differential being the differential of {lean}`h.symm`
+at $`h(x)`. -/
 private def cotangentMap (h : M ≃ₘ⟮I, J⟯ N) (z : CotangentBundle I M) : CotangentBundle J N :=
   TotalSpace.mk' (F →L[𝕜] 𝕜) (h z.proj) (z.snd ∘L mfderiv J I h.symm (h z.proj))
 
-/-- The covector `cotangentMap h z` evaluates a tangent vector `w` at `h x` as `z` evaluates
-`dh⁻¹ w`. -/
+/-- The covector {lean}`cotangentMap h z` evaluates a tangent vector {lean}`w` at $`h(x)` as
+{lean}`z` evaluates $`dh^{-1} w`. -/
 private theorem cotangentMap_snd_apply (h : M ≃ₘ⟮I, J⟯ N) (z : CotangentBundle I M)
     (w : TangentSpace J (h z.proj)) :
     (h.cotangentMap z).snd w = z.snd (mfderiv J I h.symm (h z.proj) w) :=
   (rfl)
 
-/-- Applying the cotangent lift of `h` and then that of `h.symm` returns the original covector. -/
+/-- Applying the cotangent lift of {lean}`h` and then that of {lean}`h.symm` returns the original
+covector. -/
 private theorem cotangentMap_symm_cotangentMap (h : M ≃ₘ⟮I, J⟯ N) (z : CotangentBundle I M) :
     h.symm.cotangentMap (h.cotangentMap z) = z := by
   refine CotangentBundle.ext (h.symm_apply_apply z.proj) fun v ↦ ?_
@@ -112,16 +121,16 @@ private theorem cotangentMap_symm_cotangentMap (h : M ≃ₘ⟮I, J⟯ N) (z : C
 
 variable [IsManifold I 2 M] [IsManifold J 2 N] [IsManifold K 2 P]
 
-/-- The underlying map of the cotangent lift of `h` is smooth. -/
+/-- The underlying map of the cotangent lift of {lean}`h` is smooth. -/
 private theorem contMDiff_cotangentMap (h : M ≃ₘ⟮I, J⟯ N) :
     ContMDiff (I.prod 𝓘(𝕜, E →L[𝕜] 𝕜)) (J.prod 𝓘(𝕜, F →L[𝕜] 𝕜)) ∞ h.cotangentMap :=
   CotangentBundle.contMDiff_mk_comp_mfderiv (Ψ := fun z : CotangentBundle I M ↦ z)
     (fun z ↦ (h.symm_apply_apply z.proj).symm) contMDiff_id
     (h.contMDiff.comp (contMDiff_proj _)) h.symm.contMDiff (by simp)
 
-/-- The **cotangent lift** of a smooth diffeomorphism `h : M → N`: the smooth diffeomorphism
-`T*M → T*N` sending a covector `p` at `x` to the covector `p ∘ (dh_x)⁻¹` at `h x`. Its inverse is
-the cotangent lift of `h.symm`. -/
+/-- The *cotangent lift* of a smooth diffeomorphism $`h : M \to N`: the smooth diffeomorphism
+$`T\cdot M \to T\cdot N` sending a covector $`p` at $`x` to the covector $`p \circ (dh_x)^{-1}` at
+$`h(x)`. Its inverse is the cotangent lift of {lean}`h.symm`. -/
 protected def cotangent (h : M ≃ₘ⟮I, J⟯ N) :
     CotangentBundle I M ≃ₘ⟮I.prod 𝓘(𝕜, E →L[𝕜] 𝕜), J.prod 𝓘(𝕜, F →L[𝕜] 𝕜)⟯
       CotangentBundle J N where
@@ -133,28 +142,28 @@ protected def cotangent (h : M ≃ₘ⟮I, J⟯ N) :
   contMDiff_toFun := h.contMDiff_cotangentMap
   contMDiff_invFun := h.symm.contMDiff_cotangentMap
 
-/-- The cotangent lift sends a covector `p` at `x` to `p ∘ (dh_x)⁻¹` at `h x`, where
-`(dh_x)⁻¹` is the differential of `h.symm` at `h x`. -/
+/-- The cotangent lift sends a covector $`p` at $`x` to $`p \circ (dh_x)^{-1}` at $`h(x)`, where
+$`(dh_x)^{-1}` is the differential of {lean}`h.symm` at $`h(x)`. -/
 theorem cotangent_apply (h : M ≃ₘ⟮I, J⟯ N) (z : CotangentBundle I M) :
     h.cotangent z =
       TotalSpace.mk' (F →L[𝕜] 𝕜) (h z.proj) (z.snd ∘L mfderiv J I h.symm (h z.proj)) :=
   (rfl)
 
-/-- The cotangent lift of `h` covers `h`. -/
+/-- The cotangent lift of {lean}`h` covers {lean}`h`. -/
 @[simp]
 theorem proj_cotangent (h : M ≃ₘ⟮I, J⟯ N) (z : CotangentBundle I M) :
     (h.cotangent z).proj = h z.proj :=
   (rfl)
 
-/-- The lifted covector evaluates a tangent vector `w` at `h x` as the original covector
-evaluates `(dh_x)⁻¹ w`. -/
+/-- The lifted covector evaluates a tangent vector {lean}`w` at $`h(x)` as the original covector
+evaluates $`(dh_x)^{-1} w`. -/
 theorem cotangent_snd_apply (h : M ≃ₘ⟮I, J⟯ N) (z : CotangentBundle I M)
     (w : TangentSpace J (h z.proj)) :
     (h.cotangent z).snd w = z.snd (mfderiv J I h.symm (h z.proj) w) :=
   (rfl)
 
-/-- **The cotangent lift preserves the pairing of covectors with tangent vectors:** the lifted
-covector evaluated on `dh_x v` is the original covector evaluated on `v`. -/
+/-- *The cotangent lift preserves the pairing of covectors with tangent vectors:* the lifted
+covector evaluated on $`dh_x v` is the original covector evaluated on {lean}`v`. -/
 @[simp]
 theorem cotangent_snd_apply_mfderiv (h : M ≃ₘ⟮I, J⟯ N) (z : CotangentBundle I M)
     (v : TangentSpace I z.proj) :
@@ -162,21 +171,22 @@ theorem cotangent_snd_apply_mfderiv (h : M ≃ₘ⟮I, J⟯ N) (z : CotangentBun
   (cotangent_snd_apply h z _).trans
     (congrArg z.snd (h.mfderiv_symm_apply_mfderiv_apply (by simp) z.proj v))
 
-/-- The cotangent lift of `h` sends the zero covector at `x` to the zero covector at `h x`. -/
+/-- The cotangent lift of {lean}`h` sends the zero covector at {lean}`x` to the zero covector at
+{lean}`h x`. -/
 @[simp]
 theorem cotangent_zeroSection (h : M ≃ₘ⟮I, J⟯ N) (x : M) :
     h.cotangent (zeroSection (E →L[𝕜] 𝕜) (fun x : M ↦ TangentSpace I x →L[𝕜] 𝕜) x) =
       zeroSection (F →L[𝕜] 𝕜) (fun y : N ↦ TangentSpace J y →L[𝕜] 𝕜) (h x) :=
   CotangentBundle.ext rfl fun _ ↦ rfl
 
-/-- **Cotangent lifts are linear on fibres:** rescaling a covector before lifting it rescales the
+/-- *Cotangent lifts are linear on fibres:* rescaling a covector before lifting it rescales the
 lifted covector by the same scalar. -/
 theorem cotangent_mk_smul (h : M ≃ₘ⟮I, J⟯ N) (z : CotangentBundle I M) (c : 𝕜) :
     h.cotangent (TotalSpace.mk' (E →L[𝕜] 𝕜) z.proj (c • z.snd)) =
       TotalSpace.mk' (F →L[𝕜] 𝕜) (h.cotangent z).proj (c • (h.cotangent z).snd) :=
   CotangentBundle.ext rfl fun _ ↦ rfl
 
-/-- The cotangent lift of `h` sends a covector to zero exactly when the covector is zero. -/
+/-- The cotangent lift of {lean}`h` sends a covector to zero exactly when the covector is zero. -/
 @[simp]
 theorem cotangent_snd_eq_zero_iff (h : M ≃ₘ⟮I, J⟯ N) {z : CotangentBundle I M} :
     (h.cotangent z).snd = 0 ↔ z.snd = 0 := by
@@ -232,27 +242,29 @@ namespace TauCeti.CotangentBundle
 
 variable {G : Type*} [Group G] [MulAction G M] [ContMDiffConstSMul I ∞ G M] [IsManifold I 2 M]
 
-/-- The **cotangent lift of a smooth group action**: an element `g` acts on `T*M` by the cotangent
-lift of the diffeomorphism `x ↦ g • x`, sending a covector `p` at `x` to the covector
-`p ∘ (dg_x)⁻¹` at `g • x` (`TauCeti.CotangentBundle.smul_eq_mk`). -/
+/-- The *cotangent lift of a smooth group action*: an element $`g` acts on $`T\cdot M` by the
+cotangent lift of the diffeomorphism $`x \mapsto g \cdot x`, sending a covector $`p` at $`x` to the
+covector $`p \circ (dg_x)^{-1}` at $`g \cdot x` ({forward}`TauCeti.CotangentBundle.smul_eq_mk`). -/
 instance instSMul : SMul G (CotangentBundle I M) where
   smul g := (Diffeomorph.constSmul I ∞ g).cotangent
 
-/-- The cotangent-lifted action of `g` is the cotangent lift of the diffeomorphism `x ↦ g • x`. -/
+/-- The cotangent-lifted action of {lean}`g` is the cotangent lift of the diffeomorphism
+$`x \mapsto g \cdot x`. -/
 theorem smul_def (g : G) (z : CotangentBundle I M) :
     g • z = (Diffeomorph.constSmul I ∞ g).cotangent z :=
   (rfl)
 
-/-- The cotangent-lifted action sends a covector `p` at `x` to the covector `p ∘ (dg_x)⁻¹` at
-`g • x`, where `(dg_x)⁻¹` is the differential of `x ↦ g⁻¹ • x` at `g • x`. -/
+/-- The cotangent-lifted action sends a covector $`p` at $`x` to the covector $`p \circ (dg_x)^{-1}`
+at $`g \cdot x`, where $`(dg_x)^{-1}` is the differential of $`x \mapsto g^{-1} \cdot x` at
+$`g \cdot x`. -/
 theorem smul_eq_mk (g : G) (z : CotangentBundle I M) :
     g • z = TotalSpace.mk' (E →L[𝕜] 𝕜) (g • z.proj)
       (z.snd ∘L mfderiv I I (fun x : M ↦ g⁻¹ • x) (g • z.proj)) := by
   rw [smul_def, Diffeomorph.cotangent_apply, Diffeomorph.coe_constSmul_symm,
     Diffeomorph.coe_constSmul]
 
-/-- The cotangent lift of the action of a subgroup `S` is the cotangent-lifted action of its
-elements as elements of `G`. -/
+/-- The cotangent lift of the action of a subgroup {lean}`S` is the cotangent-lifted action of its
+elements as elements of {lean}`G`. -/
 theorem subgroup_smul_def {S : Subgroup G} [ContMDiffConstSMul I ∞ S M] (k : S)
     (z : CotangentBundle I M) : k • z = (k : G) • z := by
   rw [smul_eq_mk, smul_eq_mk]
@@ -264,16 +276,17 @@ theorem subgroup_smul_def {S : Subgroup G} [ContMDiffConstSMul I ∞ S M] (k : S
 theorem proj_smul (g : G) (z : CotangentBundle I M) : (g • z).proj = g • z.proj := by
   rw [smul_eq_mk]
 
-/-- The covector `g • p` evaluates a tangent vector `w` at `g • x` as `p` evaluates
-`(dg_x)⁻¹ w`, the differential of `x ↦ g⁻¹ • x` at `g • x` applied to `w`. -/
+/-- The covector $`g \cdot p` evaluates a tangent vector {lean}`w` at $`g \cdot x` as $`p` evaluates
+$`(dg_x)^{-1} w`, the differential of $`x \mapsto g^{-1} \cdot x` at $`g \cdot x` applied to
+{lean}`w`. -/
 theorem smul_snd_apply (g : G) (z : CotangentBundle I M) (w : TangentSpace I (g • z.proj)) :
     (g • z).snd w = z.snd (mfderiv I I (fun x : M ↦ g⁻¹ • x) (g • z.proj) w) := by
   rw [smul_eq_mk]
   -- The second component of `TotalSpace.mk'` is the displayed composite.
   rfl
 
-/-- **The cotangent-lifted action preserves the pairing of covectors with tangent vectors:** the
-covector `g • p` evaluated on `dg_x v` is `p v`. -/
+/-- *The cotangent-lifted action preserves the pairing of covectors with tangent vectors:* the
+covector $`g \cdot p` evaluated on $`dg_x v` is $`p(v)`. -/
 @[simp]
 theorem smul_snd_apply_mfderiv (g : G) (z : CotangentBundle I M) (v : TangentSpace I z.proj) :
     (g • z).snd (mfderiv I I (fun x : M ↦ g • x) z.proj v) = z.snd v := by
@@ -303,9 +316,10 @@ instance instContMDiffConstSMul :
     ContMDiffConstSMul (I.prod 𝓘(𝕜, E →L[𝕜] 𝕜)) ∞ G (CotangentBundle I M) where
   contMDiff_const_smul g := (Diffeomorph.constSmul I ∞ g).cotangent.contMDiff.congr (smul_def g)
 
-/-- **The cotangent lift of a smooth Lie group action is smooth.** If a Lie group `G` acts
-smoothly on `M`, then `(g, p) ↦ g • p` is smooth on `G × T*M`: the covector `g • p` is `p`
-pulled back along the differential of `x ↦ g⁻¹ • x`, which depends smoothly on `g`. -/
+/-- *The cotangent lift of a smooth Lie group action is smooth.* If a Lie group {lean}`G` acts
+smoothly on {lean}`M`, then $`(g, p) \mapsto g \cdot p` is smooth on $`G \times T\cdot M`: the
+covector $`g \cdot p` is $`p` pulled back along the differential of $`x \mapsto g^{-1} \cdot x`,
+which depends smoothly on $`g`. -/
 instance instContMDiffSMul {EG HG : Type*} [NormedAddCommGroup EG] [NormedSpace 𝕜 EG]
     [TopologicalSpace HG] {IG : ModelWithCorners 𝕜 EG HG} [TopologicalSpace G] [ChartedSpace HG G]
     [LieGroup IG ∞ G] [ContMDiffSMul IG I ∞ G M] :
@@ -323,17 +337,17 @@ instance instContMDiffSMul {EG HG : Type*} [NormedAddCommGroup EG] [NormedSpace 
     exact (((contMDiff_inv IG ∞).comp (contMDiff_fst.comp contMDiff_fst)).smul
       contMDiff_snd).contMDiffAt
 
-/-- **The cotangent lift of a free action is free.** An element fixing a covector fixes its base
-point, since the cotangent-lifted action covers the action on `M`. -/
+/-- *The cotangent lift of a free action is free.* An element fixing a covector fixes its base
+point, since the cotangent-lifted action covers the action on {lean}`M`. -/
 instance instIsCancelSMul [IsCancelSMul G M] : IsCancelSMul G (CotangentBundle I M) where
   left_cancel' g _ _ h := MulAction.injective g h
   right_cancel' g g' z h := IsCancelSMul.right_cancel g g' z.proj (by
     rw [← proj_smul, h, proj_smul])
 
-/-- **The cotangent lift of a proper smooth action is proper.** If a Lie group `G` acts smoothly
-and properly on `M`, then the cotangent-lifted action, which is continuous, is proper, because the
-bundle projection `T*M → M` is equivariant. This is not an instance, since the model of `G` cannot
-be inferred from the conclusion. -/
+/-- *The cotangent lift of a proper smooth action is proper.* If a Lie group {lean}`G` acts smoothly
+and properly on {lean}`M`, then the cotangent-lifted action, which is continuous, is proper, because
+the bundle projection $`T\cdot M \to M` is equivariant. This is not an instance, since the model of
+{lean}`G` cannot be inferred from the conclusion. -/
 theorem properSMul {EG HG : Type*} [NormedAddCommGroup EG] [NormedSpace 𝕜 EG]
     [TopologicalSpace HG] {IG : ModelWithCorners 𝕜 EG HG} [TopologicalSpace G] [ChartedSpace HG G]
     [LieGroup IG ∞ G] [ContMDiffSMul IG I ∞ G M] [ProperSMul G M] :
@@ -353,8 +367,8 @@ open TauCeti TauCeti.CotangentBundle
 
 variable {G : Type*} [Group G] [MulAction G M] [ContMDiffConstSMul I ∞ G M] [IsManifold I 2 M]
 
-/-- The cotangent lift of the diffeomorphism `x ↦ g • x` is the diffeomorphism `z ↦ g • z` of the
-cotangent-lifted action. -/
+/-- The cotangent lift of the diffeomorphism $`x \mapsto g \cdot x` is the diffeomorphism
+$`z \mapsto g \cdot z` of the cotangent-lifted action. -/
 @[simp]
 theorem cotangent_constSmul (g : G) :
     (constSmul I ∞ g : M ≃ₘ⟮I, I⟯ M).cotangent = constSmul (I.prod 𝓘(𝕜, E →L[𝕜] 𝕜)) ∞ g :=
@@ -362,8 +376,9 @@ theorem cotangent_constSmul (g : G) :
 
 variable [MulAction G N] [ContMDiffConstSMul J ∞ G N] [IsManifold J 2 N]
 
-/-- **Cotangent lifts of equivariant diffeomorphisms are equivariant.** If `h : M → N` commutes
-with the action of `g`, its cotangent lift commutes with the cotangent-lifted action of `g`. -/
+/-- *Cotangent lifts of equivariant diffeomorphisms are equivariant.* If $`h : M \to N` commutes
+with the action of {lean}`g`, its cotangent lift commutes with the cotangent-lifted action of
+{lean}`g`. -/
 theorem cotangent_smul (h : M ≃ₘ⟮I, J⟯ N) (g : G) (hh : ∀ x : M, h (g • x) = g • h x)
     (z : CotangentBundle I M) : h.cotangent (g • z) = g • h.cotangent z := by
   have hcomm : (constSmul I ∞ g).trans h = h.trans (constSmul J ∞ g) :=
@@ -372,9 +387,9 @@ theorem cotangent_smul (h : M ≃ₘ⟮I, J⟯ N) (g : G) (hh : ∀ x : M, h (g 
   simpa only [cotangent_trans, coe_trans, Function.comp_apply, cotangent_constSmul,
     constSmul_apply] using this
 
-/-- **Equivariance of cotangent lifts.** The cotangent lift of a diffeomorphism `h : M → N`
-commutes with the cotangent-lifted action of `g` exactly when `h` commutes with the action of `g`
-on the base. -/
+/-- *Equivariance of cotangent lifts.* The cotangent lift of a diffeomorphism $`h : M \to N`
+commutes with the cotangent-lifted action of {lean}`g` exactly when {lean}`h` commutes with the
+action of {lean}`g` on the base. -/
 theorem forall_cotangent_smul_iff (h : M ≃ₘ⟮I, J⟯ N) (g : G) :
     (∀ z : CotangentBundle I M, h.cotangent (g • z) = g • h.cotangent z) ↔
       ∀ x : M, h (g • x) = g • h x := by

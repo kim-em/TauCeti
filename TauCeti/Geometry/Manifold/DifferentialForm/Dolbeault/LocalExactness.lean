@@ -11,59 +11,67 @@ public import TauCeti.Analysis.Complex.Wirtinger.Polydisc
 import TauCeti.Analysis.Calculus.BumpFunction.FiniteDimension
 import TauCeti.Geometry.Manifold.DifferentialForm.Dolbeault.Leibniz
 import TauCeti.Geometry.Manifold.DifferentialForm.Dolbeault.Opens.Contraction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Local exactness for smooth forms of type `(p,q)`
+# Local exactness for smooth forms of type $`(p,q)`
 
-A smooth form of type `(p,q+1)` on `ι → ℂ` whose Dolbeault differential vanishes on a finite
-product of planar domains has a smooth primitive of type `(p,q)` near every compact subproduct.
-Both the input and the primitive are smooth on all of `ι → ℂ`, with coefficients in a complex
-Banach space; only closedness and the primitive equation are restricted to the indicated sets.
+A smooth form of type $`(p,q+1)` on $`\iota \to \mathbb{C}` whose Dolbeault differential vanishes on
+a finite product of planar domains has a smooth primitive of type $`(p,q)` near every compact
+subproduct. Both the input and the primitive are smooth on all of $`\iota \to \mathbb{C}`, with
+coefficients in a complex Banach space; only closedness and the primitive equation are restricted to
+the indicated sets.
 
-On a whole open polydisc `TauCeti.polydisc c r`, regarded as an open complex submanifold of
-`ι → ℂ`, every smooth `∂bar`-closed form of type `(p,q+1)`, with coefficients in a complex
-Banach space, is `∂bar` of a smooth form of type
-`(p,q)` on the same polydisc: this is the Dolbeault–Grothendieck lemma on polydiscs. Here neither
-form is assumed to extend smoothly across the boundary of the polydisc.
+On a whole open polydisc {name}`TauCeti.polydisc` $`c` $`r`, regarded as an open complex submanifold
+of $`\iota \to \mathbb{C}`, every smooth $`\partial\operatorname{bar}`-closed form of type
+$`(p,q+1)`, with coefficients in a complex Banach space, is $`\partial\operatorname{bar}` of a
+smooth form of type $`(p,q)` on the same polydisc: this is the Dolbeault–Grothendieck lemma on
+polydiscs. Here neither form is assumed to extend smoothly across the boundary of the polydisc.
 
 ## Main declarations
 
-* `TauCeti.SmoothForm.IsOfType.exists_delBar_eventually_eq_of_pi`: local exactness of closed
-  `(p,q+1)`-forms on products of planar domains.
-* `TauCeti.SmoothForm.IsOfType.exists_delBar_eq_of_polydisc_of_lt`: exactness of closed
-  `(p,q+1)`-forms on `ι → ℂ` on every polydisc strictly smaller than a polydisc where they are
-  closed, with a primitive smooth on all of `ι → ℂ`.
-* `TauCeti.SmoothForm.IsOfType.exists_delBar_eq_of_polydisc`: the Dolbeault–Grothendieck lemma
-  for smooth `(p,q+1)`-forms on a whole open polydisc.
+* {forward}`TauCeti.SmoothForm.IsOfType.exists_delBar_eventually_eq_of_pi`: local exactness of
+  closed $`(p,q+1)`-forms on products of planar domains.
+* {forward}`TauCeti.SmoothForm.IsOfType.exists_delBar_eq_of_polydisc_of_lt`: exactness of closed
+  $`(p,q+1)`-forms on $`\iota \to \mathbb{C}` on every polydisc strictly smaller than a polydisc
+  where they are closed, with a primitive smooth on all of $`\iota \to \mathbb{C}`.
+* {forward}`TauCeti.SmoothForm.IsOfType.exists_delBar_eq_of_polydisc`: the Dolbeault–Grothendieck
+  lemma for smooth $`(p,q+1)`-forms on a whole open polydisc.
 
 ## Implementation notes
 
-For forms of type `(0,q+1)` the coefficients of the input are closed for the coordinate operator
-`TauCeti.delBarCoeff` (`SmoothForm.conjCoeff_delBar`), the coordinate Dolbeault–Grothendieck lemma
-solves for the coefficients of a primitive near the compact product, or on the whole polydisc
-(`TauCeti.exists_contDiffOn_delBarCoeff_eq_of_polydisc`), and these are assembled into a form
-(`SmoothForm.exists_isOfType_conjCoeff_eq`, `TauCeti.conjCoeffForm`).
+For forms of type $`(0,q+1)` the coefficients of the input are closed for the coordinate operator
+{name}`TauCeti.delBarCoeff`
+({name (full := TauCeti.SmoothForm.conjCoeff_delBar)}`SmoothForm.conjCoeff_delBar`), the coordinate
+Dolbeault–Grothendieck lemma solves for the coefficients of a primitive near the compact product, or
+on the whole polydisc ({name}`TauCeti.exists_contDiffOn_delBarCoeff_eq_of_polydisc`), and these are
+assembled into a form
+({name (full := TauCeti.SmoothForm.exists_isOfType_conjCoeff_eq)}`SmoothForm.exists_isOfType_conjCoeff_eq`,
+{name}`TauCeti.conjCoeffForm`).
 
-The general case reduces to this one by induction on `p`. Applying the output-scaled contraction
-`ι_v - I • ι_{I • v}`, lowers the type `(p+1,q)` to `(p,q)`
-(`ContinuousAlternatingMap.IsOfType.curryLeftTopological_sub_I_smul`), and for a constant vector
-`v` it anticommutes with `∂bar`. The contractions `η_j` of a closed form `η` of type
-`(p+1,q+1)` with the coordinate vectors are therefore closed of type `(p,q+1)`, with primitives
-`g_j`. The Euler identity `∑ j, dz_j ∧ η_j = 2 (p + 1) • η`
-(`ContinuousAlternatingMap.IsOfType.alternatizeUncurryFin_curryLeft_sub_I_smul_comp`), the graded
-Leibniz rule and `∂bar dz_j = 0` then show that `-(2 (p + 1))⁻¹ • ∑ j, dz_j ∧ g_j` is a primitive
-of `η` of type `(p+1,q)`.
+The general case reduces to this one by induction on $`p`. Applying the output-scaled contraction
+$`\iota_v - I \cdot \iota_{I \cdot v}`, lowers the type $`(p+1,q)` to $`(p,q)`
+({name}`ContinuousAlternatingMap.IsOfType.curryLeftTopological_sub_I_smul`), and for a constant
+vector $`v` it anticommutes with $`\partial\operatorname{bar}`. The contractions $`\eta_j` of a
+closed form $`\eta` of type $`(p+1,q+1)` with the coordinate vectors are therefore closed of type
+$`(p,q+1)`, with primitives $`g_j`. The Euler identity
+$`\sum_j dz_j \wedge \eta_j = 2 (p + 1) \cdot \eta`
+({name}`ContinuousAlternatingMap.IsOfType.alternatizeUncurryFin_curryLeft_sub_I_smul_comp`), the
+graded Leibniz rule and $`\partial\operatorname{bar}(dz_j) = 0` then show that
+$`-(2 (p + 1))^{-1} \cdot \sum_j dz_j \wedge g_j` is a primitive of $`\eta` of type $`(p+1,q)`.
 
 On the polydisc the type and Euler identities apply directly to each fibre value. Differential
-identities are transported through smooth ambient germs, using that `∂bar` commutes with
-restriction to open subsets because the inclusions are holomorphic.
+identities are transported through smooth ambient germs, using that $`\partial\operatorname{bar}`
+commutes with restriction to open subsets because the inclusions are holomorphic.
 
 ## References
 
-* L. Hörmander, *An Introduction to Complex Analysis in Several Variables*, 3rd ed.,
+* L. Hörmander, _An Introduction to Complex Analysis in Several Variables_, 3rd ed.,
   North-Holland, 1990, Theorem 2.3.3.
-* P. Griffiths and J. Harris, *Principles of Algebraic Geometry*, Wiley, 1978, Chapter 0, §2.
-* J.-P. Demailly, *Complex Analytic and Differential Geometry*, Chapter I, (3.29).
+* P. Griffiths and J. Harris, _Principles of Algebraic Geometry_, Wiley, 1978, Chapter 0, §2.
+* J.-P. Demailly, _Complex Analytic and Differential Geometry_, Chapter I, (3.29).
 -/
 
 public section
@@ -87,9 +95,11 @@ section Coordinates
 variable {ι : Type*} [DecidableEq ι] [Fintype ι]
 
 omit [DecidableEq ι] in
-/-- **The inductive step.** On a complex manifold, let `w_i` be `∂bar`-closed forms of type `(1,0)`
-and let `g_i` be forms of type `(p,q)` such that `∑ i, w_i ∧ ∂bar g_i = 2 (p + 1) • η` near a set
-`S`. Then `-(2 (p + 1))⁻¹ • ∑ i, w_i ∧ g_i` is a primitive of `η` of type `(p+1,q)` near `S`. -/
+/-- *The inductive step.* On a complex manifold, let $`w_i` be $`\partial\operatorname{bar}`-closed
+forms of type $`(1,0)` and let $`g_i` be forms of type $`(p,q)` such that
+$`\sum_i w_i \wedge \partial\operatorname{bar}(g_i) = 2 (p + 1) \cdot \eta` near a set {lean}`S`.
+Then $`-(2 (p + 1))^{-1} \cdot \sum_i w_i \wedge g_i` is a primitive of {lean}`η` of type $`(p+1,q)`
+near {lean}`S`. -/
 private theorem exists_delBar_eventually_eq_of_sum_wedgeWith {M : Type*} [TopologicalSpace M]
     [ChartedSpace E M] [IsManifold 𝓘(ℂ, E) ∞ M] {m p q : ℕ} (hm : p + q = m)
     {η : SmoothForm 𝓘(ℝ, E) M F (m + 1 + 1)} {S : Set M} (w : ι → SmoothForm 𝓘(ℝ, E) M ℂ 1)
@@ -139,7 +149,7 @@ private theorem exists_delBar_eventually_eq_of_sum_wedgeWith {M : Type*} [Topolo
 variable [CompleteSpace F]
 
 omit [DecidableEq ι] in
-/-- The case `p = 0`: the coefficients of a closed form of type `(0,q+1)` are solved for by the
+/-- The case $`p = 0`: the coefficients of a closed form of type $`(0,q+1)` are solved for by the
 coordinate Dolbeault–Grothendieck lemma, extended smoothly and assembled into a form. -/
 private theorem IsOfType.exists_delBar_eventually_eq_of_pi_zero {q : ℕ}
     {η : SmoothForm 𝓘(ℝ, ι → ℂ) (ι → ℂ) F (q + 1)}
@@ -182,11 +192,12 @@ private theorem IsOfType.exists_delBar_eventually_eq_of_pi_zero {q : ℕ}
   exact hy _
 
 omit [DecidableEq ι] in
-/-- **The Dolbeault–Grothendieck lemma for `(p,q)`-forms on product domains.** Let `η` be smooth
-on all of `ι → ℂ`, of type `(p,q+1)`, with coefficients in a complex Banach space. If its
-Dolbeault differential vanishes on a product `∏ U_i` of open subsets of `ℂ`, then it is
-Dolbeault-exact near every compact subproduct `∏ K_i`, `K_i ⊆ U_i`: some form `f`, smooth on
-all of `ι → ℂ` and of type `(p,q)`, satisfies `∂bar f = η` there. -/
+/-- *The Dolbeault–Grothendieck lemma for $`(p,q)`-forms on product domains.* Let {lean}`η` be
+smooth on all of $`\iota \to \mathbb{C}`, of type $`(p,q+1)`, with coefficients in a complex Banach
+space. If its Dolbeault differential vanishes on a product $`\prod_i U_i` of open subsets of
+$`\mathbb{C}`, then it is Dolbeault-exact near every compact subproduct $`\prod_i K_i`,
+$`K_i \subseteq U_i`: some form $`f`, smooth on all of $`\iota \to \mathbb{C}` and of type $`(p,q)`,
+satisfies $`\partial\operatorname{bar}(f) = \eta` there. -/
 theorem IsOfType.exists_delBar_eventually_eq_of_pi {k p q : ℕ}
     {η : SmoothForm 𝓘(ℝ, ι → ℂ) (ι → ℂ) F (k + 1)}
     (hη : η.IsOfType (ofComplexManifold (ι → ℂ) (ι → ℂ)) p (q + 1))
@@ -221,11 +232,12 @@ theorem IsOfType.exists_delBar_eventually_eq_of_pi {k p q : ℕ}
       (fun i ↦ (hz i).trans (holInterior_val _ _ _))
 
 omit [DecidableEq ι] in
-/-- **The Dolbeault–Grothendieck lemma for `(p,q)`-forms on polydiscs.** Let `η` be smooth on
-all of `ι → ℂ`, of type `(p,q+1)`, with coefficients in a complex Banach space. If its Dolbeault
-differential vanishes on `∏ B(c_i, r_i)`, then it is Dolbeault-exact on every concentric
-polydisc `∏ B(c_i, r'_i)` with `r'_i < r_i`: some form `f`, smooth on all of `ι → ℂ` and of type
-`(p,q)`, satisfies `∂bar f = η` there. -/
+/-- *The Dolbeault–Grothendieck lemma for $`(p,q)`-forms on polydiscs.* Let {lean}`η` be smooth on
+all of $`\iota \to \mathbb{C}`, of type $`(p,q+1)`, with coefficients in a complex Banach space. If
+its Dolbeault differential vanishes on $`\prod_i B(c_i, r_i)`, then it is Dolbeault-exact on every
+concentric polydisc $`\prod_i B(c_i, r'_i)` with $`r'_i < r_i`: some form $`f`, smooth on all of
+$`\iota \to \mathbb{C}` and of type $`(p,q)`, satisfies $`\partial\operatorname{bar}(f) = \eta`
+there. -/
 theorem IsOfType.exists_delBar_eq_of_polydisc_of_lt {k p q : ℕ}
     {η : SmoothForm 𝓘(ℝ, ι → ℂ) (ι → ℂ) F (k + 1)}
     (hη : η.IsOfType (ofComplexManifold (ι → ℂ) (ι → ℂ)) p (q + 1)) {c : ι → ℂ} {r r' : ι → ℝ}
@@ -253,8 +265,9 @@ variable {ι : Type*} [Fintype ι]
 
 variable [CompleteSpace F]
 
-/-- A smooth closed `(0,q+1)`-form on a whole open polydisc, with complex Banach
-coefficients, has a smooth `(0,q)`-primitive `f` on that same polydisc satisfying `∂bar f = η`. -/
+/-- A smooth closed $`(0,q+1)`-form on a whole open polydisc, with complex Banach coefficients, has
+a smooth $`(0,q)`-primitive $`f` on that same polydisc satisfying
+$`\partial\operatorname{bar}(f) = \eta`. -/
 private theorem IsOfType.exists_delBar_eq_of_polydisc_zero {c : ι → ℂ} {r : ι → ℝ} {q : ℕ}
     {η : SmoothForm 𝓘(ℝ, ι → ℂ) (polydisc c r) F (q + 1)}
     (hη : η.IsOfType (ofComplexManifold (ι → ℂ) (polydisc c r)) 0 (q + 1))
@@ -304,9 +317,10 @@ private theorem IsOfType.exists_delBar_eq_of_polydisc_zero {c : ι → ℂ} {r :
     (fun J hJ y hy ↦ by rw [← hf₀ ⟨y, hy⟩]; exact (hfval J hJ ⟨y, hy⟩).symm) z hI).trans ?_
   rw [hua z (hmem.2 z.property) I hI, ha hI, ← hη₀]
 
-/-- **The Dolbeault–Grothendieck lemma on polydiscs.** A smooth `∂bar`-closed form of type
-`(p,q+1)` on a whole open polydisc in `ι → ℂ`, with coefficients in a complex Banach space, is
-`∂bar` of a smooth form of type `(p,q)` on the same polydisc. -/
+/-- *The Dolbeault–Grothendieck lemma on polydiscs.* A smooth $`\partial\operatorname{bar}`-closed
+form of type $`(p,q+1)` on a whole open polydisc in $`\iota \to \mathbb{C}`, with coefficients in a
+complex Banach space, is $`\partial\operatorname{bar}` of a smooth form of type $`(p,q)` on the same
+polydisc. -/
 theorem IsOfType.exists_delBar_eq_of_polydisc {c : ι → ℂ} {r : ι → ℝ} {k p q : ℕ}
     {η : SmoothForm 𝓘(ℝ, ι → ℂ) (polydisc c r) F (k + 1)}
     (hη : η.IsOfType (ofComplexManifold (ι → ℂ) (polydisc c r)) p (q + 1))

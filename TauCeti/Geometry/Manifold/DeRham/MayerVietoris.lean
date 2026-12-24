@@ -14,90 +14,105 @@ import TauCeti.Algebra.Homology.HomologySequenceBiprod
 import TauCeti.Geometry.Manifold.DifferentialForm.Naturality
 import Mathlib.Geometry.Manifold.PartitionOfUnity
 import TauCeti.Geometry.Manifold.Metrizable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Mayer–Vietoris sequence of de Rham complexes
 
-For open subsets `U` and `V` of a manifold, restriction of smooth forms gives the Mayer–Vietoris
+For open subsets $`U` and $`V` of a manifold, restriction of smooth forms gives the Mayer–Vietoris
 short complex of de Rham complexes
-`0 ⟶ Ω^•(U ⊔ V) ⟶ Ω^•(U) ⊞ Ω^•(V) ⟶ Ω^•(U ⊓ V) ⟶ 0`,
-whose first map is `(res, res)` and whose second map is the difference `res - res` of the two
-restrictions to `U ⊓ V`.
+$`0 \longrightarrow \Omega^\bullet(U \sqcup V) \longrightarrow \Omega^\bullet(U) \boxplus \Omega^\bullet(V) \longrightarrow \Omega^\bullet(U \sqcap V) \longrightarrow 0`,
+whose first map is $`(\operatorname{res}, \operatorname{res})` and whose second map is the
+difference $`\operatorname{res} - \operatorname{res}` of the two restrictions to $`U \sqcap V`.
 
 In each degree, the first map is injective and the sequence is exact in the middle on every
-manifold: forms on `U` and `V` that agree on `U ⊓ V` glue to a form on `U ⊔ V`. The second map is
-surjective on a Hausdorff σ-compact manifold modelled on a finite-dimensional space: a smooth
-function on `U ⊔ V` vanishing near the points outside `V` and equal to one near the points outside
-`U` splits a form on `U ⊓ V` into a difference of forms extended by zero. Hence the Mayer–Vietoris
-short complex is short exact (`TauCeti.mayerVietorisShortComplex_shortExact`), and Mathlib's
-`CategoryTheory.ShortComplex.ShortExact.homology_exact₁`, `homology_exact₂` and `homology_exact₃`
-give the Mayer–Vietoris long exact sequence of de Rham cohomology.
+manifold: forms on $`U` and $`V` that agree on $`U \sqcap V` glue to a form on $`U \sqcup V`. The
+second map is surjective on a Hausdorff σ-compact manifold modelled on a finite-dimensional space: a
+smooth function on $`U \sqcup V` vanishing near the points outside $`V` and equal to one near the
+points outside $`U` splits a form on $`U \sqcap V` into a difference of forms extended by zero.
+Hence the Mayer–Vietoris short complex is short exact
+({forward}`TauCeti.mayerVietorisShortComplex_shortExact`), and Mathlib's
+{name}`CategoryTheory.ShortComplex.ShortExact.homology_exact₁`,
+{name (full := CategoryTheory.ShortComplex.ShortExact.homology_exact₂)}`homology_exact₂` and
+{name (full := CategoryTheory.ShortComplex.ShortExact.homology_exact₃)}`homology_exact₃` give the
+Mayer–Vietoris long exact sequence of de Rham cohomology.
 
-Its connecting map `TauCeti.deRhamCohomology.mayerVietorisδ : H^k(U ⊓ V) → H^{k+1}(U ⊔ V)` sends the
-class of a closed form `φ = α - β` on `U ⊓ V`, with `α` on `U` and `β` on `V`, to the class of the
-form on `U ⊔ V` that restricts to `dα` on `U` and to `dβ` on `V`
-(`TauCeti.deRhamCohomology.mayerVietorisδ_mk`). For a smooth function `ρ` on `U ⊔ V` supported in
-`V` with `1 - ρ` supported in `U`, the cut-off choices `α = ρ φ` and `β = (ρ - 1) φ`, extended by
-zero, make this form the extension by zero of `d(ρ φ)`, so that form also represents the class
-(`TauCeti.deRhamCohomology.mayerVietorisδ_mk_eq_mk_extendByZero`).
+Its connecting map {forward}`TauCeti.deRhamCohomology.mayerVietorisδ`
+$`: H^k(U \sqcap V) \to H^{k+1}(U \sqcup V)` sends the class of a closed form
+$`\varphi = \alpha - \beta` on $`U \sqcap V`, with $`\alpha` on $`U` and $`\beta` on $`V`, to the
+class of the form on $`U \sqcup V` that restricts to $`d\alpha` on $`U` and to $`d\beta` on $`V`
+({forward}`TauCeti.deRhamCohomology.mayerVietorisδ_mk`). For a smooth function $`\rho` on
+$`U \sqcup V` supported in $`V` with $`1 - \rho` supported in $`U`, the cut-off choices
+$`\alpha = \rho \varphi` and $`\beta = (\rho - 1) \varphi`, extended by zero, make this form the
+extension by zero of $`d(\rho \varphi)`, so that form also represents the class
+({forward}`TauCeti.deRhamCohomology.mayerVietorisδ_mk_eq_mk_extendByZero`).
 
-The connecting map is natural: a smooth map `U ⊔ V → U' ⊔ V'` carrying `U` into `U'` and `V` into
-`V'` intertwines, through pullback, the connecting maps of the covers `{U', V'}` and `{U, V}`
-(`TauCeti.deRhamCohomology.mayerVietorisδ_naturality`). In particular the connecting map commutes
-with restriction to a smaller cover (`TauCeti.deRhamCohomology.mayerVietorisδ_naturality_of_le`).
+The connecting map is natural: a smooth map $`U \sqcup V \to U' \sqcup V'` carrying $`U` into $`U'`
+and $`V` into $`V'` intertwines, through pullback, the connecting maps of the covers $`\{U', V'\}`
+and $`\{U, V\}` ({forward}`TauCeti.deRhamCohomology.mayerVietorisδ_naturality`). In particular the
+connecting map commutes with restriction to a smaller cover
+({forward}`TauCeti.deRhamCohomology.mayerVietorisδ_naturality_of_le`).
 
 Exactness of the long exact sequence at its two ends adjacent to the connecting map makes it
-computable from the cohomology of `U` and `V`: it is injective when `U` and `V` have no
-cohomology in degree `k`, surjective when they have none in degree `k + 1`, and it vanishes on
-constant classes in degree zero, which are restrictions of constant classes on `U`. When `U` and
-`V` are preconnected, these are its only zeros in degree zero: if the class of `φ = α - β` dies,
-the glued form restricting to `dα` and `dβ` is the differential of a function `g`, so `α - g` and
-`β - g` are constant and `φ` is their difference.
+computable from the cohomology of $`U` and $`V`: it is injective when $`U` and $`V` have no
+cohomology in degree $`k`, surjective when they have none in degree $`k + 1`, and it vanishes on
+constant classes in degree zero, which are restrictions of constant classes on $`U`. When $`U` and
+$`V` are preconnected, these are its only zeros in degree zero: if the class of
+$`\varphi = \alpha - \beta` dies, the glued form restricting to $`d\alpha` and $`d\beta` is the
+differential of a function $`g`, so $`\alpha - g` and $`\beta - g` are constant and $`\varphi` is
+their difference.
 
 ## Main definitions and results
 
-* `TauCeti.SmoothForm.injective_mayerVietoris`, `TauCeti.SmoothForm.exact_mayerVietoris` and
-  `TauCeti.SmoothForm.surjective_mayerVietoris`: exactness of the Mayer–Vietoris sequence of
-  smooth forms in a fixed degree.
-* `TauCeti.mayerVietorisShortComplex`: the Mayer–Vietoris short complex of de Rham complexes.
-* `TauCeti.mayerVietorisShortComplex_shortExact`: it is short exact.
-* `TauCeti.deRhamCohomology.mayerVietorisδ`: the connecting map of the long exact sequence, with
-  its description on classes `TauCeti.deRhamCohomology.mayerVietorisδ_mk` and through a cut-off
-  function, `TauCeti.deRhamCohomology.mayerVietorisδ_mk_eq_mk_extendByZero`.
-* `TauCeti.exists_closedForms_mpullback_eq_mextDerivₗ`: the closed form on `U ⊔ V` restricting to
-  `dα` and `dβ`, which `TauCeti.deRhamCohomology.mayerVietorisδ_mk` takes as input, exists.
-* `TauCeti.deRhamCohomology.mayerVietorisδ_naturality` and
-  `TauCeti.deRhamCohomology.mayerVietorisδ_naturality_of_le`: naturality of the connecting map.
-* `TauCeti.deRhamCohomology.mayerVietorisδ_injective`,
-  `TauCeti.deRhamCohomology.mayerVietorisδ_surjective` and
-  `TauCeti.deRhamCohomology.mayerVietorisδEquiv`: the connecting map is an isomorphism when `U`
-  and `V` have no cohomology in degrees `k` and `k + 1`.
-* `TauCeti.deRhamCohomology.mayerVietorisδ_const` and
-  `TauCeti.deRhamCohomology.ker_mayerVietorisδ_zero`: the connecting map kills constant classes,
-  and in degree zero, for preconnected `U` and `V`, nothing else.
-* `TauCeti.deRhamCohomology.mayerVietorisδ_zero_apply_eq_zero_iff`: in degree zero the connecting
-  map kills exactly the classes of differences of restrictions of locally constant functions on
-  `U` and on `V`.
-* `TauCeti.deRhamCohomology.exists_locallyConstant_eq_inclusion_sub_inclusion`: if `U ⊔ V` has
-  no first cohomology, every locally constant function on `U ⊓ V` is the difference of the
-  restrictions of locally constant functions on `U` and on `V`.
-* `TauCeti.subsingleton_deRhamCohomology_one_sup`: if `U` and `V` have no first cohomology and
-  `U ⊓ V` is preconnected, then `U ⊔ V` has no first cohomology.
-* `TauCeti.deRhamCohomology.mayerVietorisToProd` and
-  `TauCeti.deRhamCohomology.mayerVietorisFromProd`: the restrictions `H^k(U ⊔ V) → H^k(U) × H^k(V)`
-  and their difference `H^k(U) × H^k(V) → H^k(U ⊓ V)`, as linear maps to and from the product
-  module.
-* `TauCeti.deRhamCohomology.exact_mayerVietorisToProd_fromProd`,
-  `TauCeti.deRhamCohomology.exact_mayerVietorisFromProd_δ` and
-  `TauCeti.deRhamCohomology.exact_mayerVietorisδ_toProd`: the Mayer–Vietoris long exact sequence,
-  as exactness (`Function.Exact`) of linear maps, the form diagram chases such as the five lemma
-  use; `TauCeti.deRhamCohomology.mayerVietorisToProd_zero_injective`: it starts with an injection.
+* {forward}`TauCeti.SmoothForm.injective_mayerVietoris`,
+  {forward}`TauCeti.SmoothForm.exact_mayerVietoris` and
+  {forward}`TauCeti.SmoothForm.surjective_mayerVietoris`: exactness of the Mayer–Vietoris sequence
+  of smooth forms in a fixed degree.
+* {forward}`TauCeti.mayerVietorisShortComplex`: the Mayer–Vietoris short complex of de Rham
+  complexes.
+* {forward}`TauCeti.mayerVietorisShortComplex_shortExact`: it is short exact.
+* {forward}`TauCeti.deRhamCohomology.mayerVietorisδ`: the connecting map of the long exact sequence,
+  with its description on classes {forward}`TauCeti.deRhamCohomology.mayerVietorisδ_mk` and through
+  a cut-off function, {forward}`TauCeti.deRhamCohomology.mayerVietorisδ_mk_eq_mk_extendByZero`.
+* {forward}`TauCeti.exists_closedForms_mpullback_eq_mextDerivₗ`: the closed form on $`U \sqcup V`
+  restricting to $`d\alpha` and $`d\beta`, which
+  {forward}`TauCeti.deRhamCohomology.mayerVietorisδ_mk` takes as input, exists.
+* {forward}`TauCeti.deRhamCohomology.mayerVietorisδ_naturality` and
+  {forward}`TauCeti.deRhamCohomology.mayerVietorisδ_naturality_of_le`: naturality of the connecting
+  map.
+* {forward}`TauCeti.deRhamCohomology.mayerVietorisδ_injective`,
+  {forward}`TauCeti.deRhamCohomology.mayerVietorisδ_surjective` and
+  {forward}`TauCeti.deRhamCohomology.mayerVietorisδEquiv`: the connecting map is an isomorphism when
+  $`U` and $`V` have no cohomology in degrees $`k` and $`k + 1`.
+* {forward}`TauCeti.deRhamCohomology.mayerVietorisδ_const` and
+  {forward}`TauCeti.deRhamCohomology.ker_mayerVietorisδ_zero`: the connecting map kills constant
+  classes, and in degree zero, for preconnected $`U` and $`V`, nothing else.
+* {forward}`TauCeti.deRhamCohomology.mayerVietorisδ_zero_apply_eq_zero_iff`: in degree zero the
+  connecting map kills exactly the classes of differences of restrictions of locally constant
+  functions on $`U` and on $`V`.
+* {forward}`TauCeti.deRhamCohomology.exists_locallyConstant_eq_inclusion_sub_inclusion`: if
+  $`U \sqcup V` has no first cohomology, every locally constant function on $`U \sqcap V` is the
+  difference of the restrictions of locally constant functions on $`U` and on $`V`.
+* {forward}`TauCeti.subsingleton_deRhamCohomology_one_sup`: if $`U` and $`V` have no first
+  cohomology and $`U \sqcap V` is preconnected, then $`U \sqcup V` has no first cohomology.
+* {forward}`TauCeti.deRhamCohomology.mayerVietorisToProd` and
+  {forward}`TauCeti.deRhamCohomology.mayerVietorisFromProd`: the restrictions
+  $`H^k(U \sqcup V) \to H^k(U) \times H^k(V)` and their difference
+  $`H^k(U) \times H^k(V) \to H^k(U \sqcap V)`, as linear maps to and from the product module.
+* {forward}`TauCeti.deRhamCohomology.exact_mayerVietorisToProd_fromProd`,
+  {forward}`TauCeti.deRhamCohomology.exact_mayerVietorisFromProd_δ` and
+  {forward}`TauCeti.deRhamCohomology.exact_mayerVietorisδ_toProd`: the Mayer–Vietoris long exact
+  sequence, as exactness ({name}`Function.Exact`) of linear maps, the form diagram chases such as
+  the five lemma use; {forward}`TauCeti.deRhamCohomology.mayerVietorisToProd_zero_injective`: it
+  starts with an injection.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Chapter 17, the Mayer–Vietoris
+* John M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Chapter 17, the Mayer–Vietoris
   theorem and Corollary 17.42 (the connecting map).
-* R. Bott and L. W. Tu, *Differential Forms in Algebraic Topology*, GTM 82, §2.
+* R. Bott and L. W. Tu, _Differential Forms in Algebraic Topology_, GTM 82, §2.
 -/
 
 public section
@@ -119,7 +134,8 @@ section Exactness
 
 variable [IsManifold I 1 M]
 
-/-- A smooth form on `U ⊔ V` whose restrictions to `U` and to `V` vanish is zero. -/
+/-- A smooth form on $`U \sqcup V` whose restrictions to {lean}`U` and to {lean}`V` vanish is zero.
+-/
 theorem injective_mayerVietoris (U V : Opens M) :
     Function.Injective
       ((mpullback (I := I) (I' := I) (F := F) (k := k)
@@ -138,8 +154,8 @@ theorem injective_mayerVietoris (U V : Opens M) :
     rw [coe_mpullback, mpullback_inclusion_apply] at h
     exact h
 
-/-- Smooth forms on `U` and `V` with the same restriction to `U ⊓ V` are the restrictions of a
-smooth form on `U ⊔ V`. -/
+/-- Smooth forms on {lean}`U` and {lean}`V` with the same restriction to $`U \sqcap V` are the
+restrictions of a smooth form on $`U \sqcup V`. -/
 theorem exact_mayerVietoris (U V : Opens M) :
     Function.Exact
       ((mpullback (I := I) (I' := I) (F := F) (k := k)
@@ -192,19 +208,21 @@ section Cutoff
 
 /-! ### Cut-off functions for a cover by two open subsets
 
-A smooth function `ρ` on `U ⊔ V` supported in `V`, with `1 - ρ` supported in `U`, splits a form `φ`
-on `U ⊓ V` as `ρ φ - (ρ - 1) φ`, where `ρ φ` extends by zero to `U` and `(ρ - 1) φ` to `V`. -/
+A smooth function $`\rho` on $`U \sqcup V` supported in $`V`, with $`1 - \rho` supported in $`U`,
+splits a form $`\varphi` on $`U \sqcap V` as $`\rho \varphi - (\rho - 1) \varphi`, where
+$`\rho \varphi` extends by zero to $`U` and $`(\rho - 1) \varphi` to $`V`. -/
 
 variable {U V : Opens M} {ρ : (U ⊔ V : Opens M) → ℝ}
 
-/-- A function on `U ⊔ V` supported in `V` vanishes near every point of `U` outside `U ⊓ V`. -/
+/-- A function on $`U \sqcup V` supported in {lean}`V` vanishes near every point of {lean}`U`
+outside $`U \sqcap V`. -/
 private theorem eventually_eq_zero_of_tsupport_subset (hρV : tsupport ρ ⊆ {x | (x : M) ∈ V})
     {x : U} (hx : (x : M) ∉ U ⊓ V) : ∀ᶠ y in 𝓝 x, ρ (Opens.inclusion le_sup_left y) = 0 :=
   (continuous_inclusion (le_sup_left : U ≤ U ⊔ V)).continuousAt.eventually
     (notMem_tsupport_iff_eventuallyEq.mp fun h ↦ hx ⟨x.property, hρV h⟩)
 
-/-- If `1 - ρ` is supported in `U`, then `ρ - 1` vanishes near every point of `V` outside
-`U ⊓ V`. -/
+/-- If $`1 - \rho` is supported in {lean}`U`, then $`\rho - 1` vanishes near every point of
+{lean}`V` outside $`U \sqcap V`. -/
 private theorem eventually_sub_one_eq_zero_of_tsupport_subset
     (hρU : tsupport (fun x ↦ 1 - ρ x) ⊆ {x | (x : M) ∈ U}) {x : V} (hx : (x : M) ∉ U ⊓ V) :
     ∀ᶠ y in 𝓝 x, ρ (Opens.inclusion le_sup_right y) - 1 = 0 :=
@@ -216,13 +234,15 @@ private theorem eventually_sub_one_eq_zero_of_tsupport_subset
 variable [IsManifold I ∞ M] (hρ : ContMDiff I 𝓘(ℝ) ∞ ρ) (hρV : tsupport ρ ⊆ {x | (x : M) ∈ V})
   (hρU : tsupport (fun x ↦ 1 - ρ x) ⊆ {x | (x : M) ∈ U})
 
-/-- The cut-off form `ρ φ` on `U ⊓ V`, extended by zero to a smooth form on `U`. -/
+/-- The cut-off form $`\rho \varphi` on $`U \sqcap V`, extended by zero to a smooth form on
+{lean}`U`. -/
 private def cutoffLeft (φ : SmoothForm I (U ⊓ V : Opens M) F k) : SmoothForm I U F k :=
   ⟨RoughForm.extendByZero U fun y : (U ⊓ V : Opens M) ↦ ρ (Opens.inclusion inf_le_sup y) • φ.val y,
     (φ.isSmoothForm.extendByZero_smul inf_le_left (hρ.comp (contMDiff_inclusion le_sup_left))
       fun _ hx ↦ eventually_eq_zero_of_tsupport_subset hρV hx).mem_smoothBundleForms⟩
 
-/-- The cut-off form `(ρ - 1) φ` on `U ⊓ V`, extended by zero to a smooth form on `V`. -/
+/-- The cut-off form $`(\rho - 1) \varphi` on $`U \sqcap V`, extended by zero to a smooth form on
+{lean}`V`. -/
 private def cutoffRight (φ : SmoothForm I (U ⊓ V : Opens M) F k) : SmoothForm I V F k :=
   ⟨RoughForm.extendByZero V
       fun y : (U ⊓ V : Opens M) ↦ (ρ (Opens.inclusion inf_le_sup y) - 1) • φ.val y,
@@ -230,8 +250,8 @@ private def cutoffRight (φ : SmoothForm I (U ⊓ V : Opens M) F k) : SmoothForm
       ((hρ.comp (contMDiff_inclusion le_sup_right)).sub contMDiff_const)
       fun _ hx ↦ eventually_sub_one_eq_zero_of_tsupport_subset hρU hx).mem_smoothBundleForms⟩
 
-/-- A form `φ` on `U ⊓ V` is the difference `ρ φ - (ρ - 1) φ` of the restrictions of its two
-cut-off forms. -/
+/-- A form {lean}`φ` on $`U \sqcap V` is the difference $`\rho \varphi - (\rho - 1) \varphi` of the
+restrictions of its two cut-off forms. -/
 private theorem mpullback_cutoffLeft_sub_mpullback_cutoffRight
     (φ : SmoothForm I (U ⊓ V : Opens M) F k) :
     SmoothForm.mpullback (Opens.inclusion inf_le_left) (contMDiff_inclusion _)
@@ -247,8 +267,9 @@ private theorem mpullback_cutoffLeft_sub_mpullback_cutoffRight
   -- The two cut-off factors are the same function, read through the two inclusions of `U ⊓ V`.
   exact sub_sub_cancel _ _
 
-/-- For a closed form `φ` on `U ⊓ V`, the restrictions to `U` and to `V` of the extension by zero
-of `d(ρ φ)` to `U ⊔ V` are the exterior derivatives of the two cut-off forms of `φ`. -/
+/-- For a closed form {lean}`φ` on $`U \sqcap V`, the restrictions to {lean}`U` and to {lean}`V` of
+the extension by zero of $`d(\rho \varphi)` to $`U \sqcup V` are the exterior derivatives of the two
+cut-off forms of {lean}`φ`. -/
 private theorem mpullback_extendByZero_mextDeriv_cutoff (φ : closedForms I (U ⊓ V : Opens M) k) :
     mpullback I I (Opens.inclusion le_sup_left) (RoughForm.extendByZero (U ⊔ V)
         (mextDeriv fun y : (U ⊓ V : Opens M) ↦ ρ (Opens.inclusion inf_le_sup y) • φ.val.val y)) =
@@ -279,9 +300,9 @@ private theorem mpullback_extendByZero_mextDeriv_cutoff (φ : closedForms I (U �
     sub_zero, mextDerivₗ_apply]
 
 include hρ hρV hρU in
-/-- Let `ρ` be a smooth function on `U ⊔ V` supported in `V` such that `1 - ρ` is supported in `U`.
-For a closed form `φ` on `U ⊓ V`, the form `d(ρ φ)` on `U ⊓ V` extends by zero to a closed form on
-`U ⊔ V`. -/
+/-- Let {lean}`ρ` be a smooth function on $`U \sqcup V` supported in {lean}`V` such that $`1 - \rho`
+is supported in {lean}`U`. For a closed form {lean}`φ` on $`U \sqcap V`, the form $`d(\rho \varphi)`
+on $`U \sqcap V` extends by zero to a closed form on $`U \sqcup V`. -/
 theorem exists_closedForms_coe_eq_extendByZero_mextDeriv (φ : closedForms I (U ⊓ V : Opens M) k) :
     ∃ σ : closedForms I (U ⊔ V : Opens M) (k + 1),
       (σ.val : RoughForm I (U ⊔ V : Opens M) ℝ (k + 1)) = RoughForm.extendByZero (U ⊔ V)
@@ -305,8 +326,9 @@ theorem exists_closedForms_coe_eq_extendByZero_mextDeriv (φ : closedForms I (U 
 
 end Cutoff
 
-/-- On a Hausdorff σ-compact manifold modelled on a finite-dimensional space, every smooth form
-on `U ⊓ V` is the difference of the restrictions of smooth forms on `U` and on `V`. -/
+/-- On a Hausdorff σ-compact manifold modelled on a finite-dimensional space, every smooth form on
+$`U \sqcap V` is the difference of the restrictions of smooth forms on {lean}`U` and on {lean}`V`.
+-/
 theorem SmoothForm.surjective_mayerVietoris [FiniteDimensional ℝ E] [IsManifold I ∞ M]
     [T2Space M] [SigmaCompactSpace M] (U V : Opens M) :
     Function.Surjective
@@ -342,8 +364,9 @@ section Complex
 variable [IsManifold I 2 M]
 
 variable (I) in
-/-- The Mayer–Vietoris short complex `Ω^•(U ⊔ V) ⟶ Ω^•(U) ⊞ Ω^•(V) ⟶ Ω^•(U ⊓ V)` of de Rham
-complexes, with first map the pair of restrictions and second map the difference of the
+/-- The Mayer–Vietoris short complex
+$`\Omega^\bullet(U \sqcup V) \longrightarrow \Omega^\bullet(U) \boxplus \Omega^\bullet(V) \longrightarrow \Omega^\bullet(U \sqcap V)`
+of de Rham complexes, with first map the pair of restrictions and second map the difference of the
 restrictions. -/
 @[expose] def mayerVietorisShortComplex (U V : Opens M) :
     ShortComplex (CochainComplex (ModuleCat ℝ) ℕ) :=
@@ -364,12 +387,12 @@ restrictions. -/
       -- Both composites of inclusions are, by definition, the inclusion of `U ⊓ V` in `U ⊔ V`.
       exact add_neg_cancel _)
 
-/-- The first term of the Mayer–Vietoris short complex is the de Rham complex of `U ⊔ V`. -/
+/-- The first term of the Mayer–Vietoris short complex is the de Rham complex of $`U \sqcup V`. -/
 theorem mayerVietorisShortComplex_X₁ (U V : Opens M) :
     (mayerVietorisShortComplex I U V).X₁ = deRhamComplex I (U ⊔ V : Opens M) := (rfl)
 
-/-- The first map of the Mayer–Vietoris short complex is the pair of restrictions to `U` and
-to `V`. -/
+/-- The first map of the Mayer–Vietoris short complex is the pair of restrictions to {lean}`U` and
+to {lean}`V`. -/
 theorem mayerVietorisShortComplex_f (U V : Opens M) :
     (mayerVietorisShortComplex I U V).f =
       biprod.lift
@@ -379,7 +402,7 @@ theorem mayerVietorisShortComplex_f (U V : Opens M) :
           (Opens.inclusion (le_sup_right : V ≤ U ⊔ V)) (contMDiff_inclusion _)) := (rfl)
 
 /-- The second map of the Mayer–Vietoris short complex is the difference of the restrictions to
-`U ⊓ V` from `U` and from `V`. -/
+$`U \sqcap V` from {lean}`U` and from {lean}`V`. -/
 theorem mayerVietorisShortComplex_g (U V : Opens M) :
     (mayerVietorisShortComplex I U V).g =
       biprod.desc
@@ -389,15 +412,15 @@ theorem mayerVietorisShortComplex_g (U V : Opens M) :
           (Opens.inclusion (inf_le_right : U ⊓ V ≤ V)) (contMDiff_inclusion _)) := (rfl)
 
 /-- The middle term of the Mayer–Vietoris short complex is the biproduct of the de Rham complexes
-of `U` and `V`. -/
+of {lean}`U` and {lean}`V`. -/
 theorem mayerVietorisShortComplex_X₂ (U V : Opens M) :
     (mayerVietorisShortComplex I U V).X₂ = (deRhamComplex I U ⊞ deRhamComplex I V) := (rfl)
 
-/-- The last term of the Mayer–Vietoris short complex is the de Rham complex of `U ⊓ V`. -/
+/-- The last term of the Mayer–Vietoris short complex is the de Rham complex of $`U \sqcap V`. -/
 theorem mayerVietorisShortComplex_X₃ (U V : Opens M) :
     (mayerVietorisShortComplex I U V).X₃ = deRhamComplex I (U ⊓ V : Opens M) := (rfl)
 
-/-- **The Mayer–Vietoris short exact sequence of de Rham complexes.** On a Hausdorff σ-compact
+/-- *The Mayer–Vietoris short exact sequence of de Rham complexes.* On a Hausdorff σ-compact
 manifold modelled on a finite-dimensional space, the Mayer–Vietoris short complex of two open
 subsets is short exact. -/
 theorem mayerVietorisShortComplex_shortExact [FiniteDimensional ℝ E] [IsManifold I ∞ M]
@@ -421,10 +444,11 @@ theorem mayerVietorisShortComplex_shortExact [FiniteDimensional ℝ E] [IsManifo
     (fun _ ↦ SmoothForm.exact_mayerVietoris U V) (fun _ ↦ SmoothForm.injective_mayerVietoris U V)
     fun _ ↦ SmoothForm.surjective_mayerVietoris U V
 
-/-- Let `α` be a smooth form on `U` and `β` a smooth form on `V` whose restrictions to `U ⊓ V` have
-closed difference. Then `dα` and `dβ` are the restrictions of a closed form on `U ⊔ V`. This is the
-form that represents the image of the class of that difference under the Mayer–Vietoris connecting
-map (`TauCeti.deRhamCohomology.mayerVietorisδ_mk`). -/
+/-- Let {lean}`α` be a smooth form on {lean}`U` and {lean}`β` a smooth form on {lean}`V` whose
+restrictions to $`U \sqcap V` have closed difference. Then $`d\alpha` and $`d\beta` are the
+restrictions of a closed form on $`U \sqcup V`. This is the form that represents the image of the
+class of that difference under the Mayer–Vietoris connecting map
+({forward}`TauCeti.deRhamCohomology.mayerVietorisδ_mk`). -/
 theorem exists_closedForms_mpullback_eq_mextDerivₗ {U V : Opens M} (α : SmoothForm I U ℝ k)
     (β : SmoothForm I V ℝ k)
     (hαβ : SmoothForm.mpullback (Opens.inclusion inf_le_left) (contMDiff_inclusion _) α -
@@ -459,9 +483,9 @@ variable [FiniteDimensional ℝ E] [IsManifold I ∞ M] [T2Space M] [SigmaCompac
 namespace deRhamCohomology
 
 variable (I) in
-/-- The **Mayer–Vietoris connecting map** `H^k(U ⊓ V) → H^{k+1}(U ⊔ V)` of de Rham cohomology: the
-connecting map of the long exact cohomology sequence of the Mayer–Vietoris short exact sequence of
-de Rham complexes. -/
+/-- The *Mayer–Vietoris connecting map* $`H^k(U \sqcap V) \to H^{k+1}(U \sqcup V)` of de Rham
+cohomology: the connecting map of the long exact cohomology sequence of the Mayer–Vietoris short
+exact sequence of de Rham complexes. -/
 def mayerVietorisδ (U V : Opens M) (k : ℕ) :
     deRhamCohomology I (U ⊓ V : Opens M) k →ₗ[ℝ] deRhamCohomology I (U ⊔ V : Opens M) (k + 1) :=
   ((mayerVietorisShortComplex_shortExact (I := I) U V).δ k (k + 1) rfl).hom
@@ -473,10 +497,11 @@ theorem ofHom_mayerVietorisδ (U V : Opens M) (k : ℕ) :
       (mayerVietorisShortComplex_shortExact (I := I) U V).δ k (k + 1) rfl :=
   (rfl)
 
-/-- **The Mayer–Vietoris connecting map on classes.** Let `φ` be a closed form on `U ⊓ V`, written
-as the difference `α - β` of the restrictions of forms `α` on `U` and `β` on `V`. If `σ` is a
-closed form on `U ⊔ V` restricting to `dα` on `U` and to `dβ` on `V`, then the connecting map sends
-the class of `φ` to the class of `σ`. -/
+/-- *The Mayer–Vietoris connecting map on classes.* Let {lean}`φ` be a closed form on $`U \sqcap V`,
+written as the difference $`\alpha - \beta` of the restrictions of forms {lean}`α` on {lean}`U` and
+{lean}`β` on {lean}`V`. If {lean}`σ` is a closed form on $`U \sqcup V` restricting to $`d\alpha` on
+{lean}`U` and to $`d\beta` on {lean}`V`, then the connecting map sends the class of {lean}`φ` to the
+class of {lean}`σ`. -/
 theorem mayerVietorisδ_mk (U V : Opens M) {k : ℕ} (φ : closedForms I (U ⊓ V : Opens M) k)
     (α : SmoothForm I U ℝ k) (β : SmoothForm I V ℝ k)
     (hαβ : SmoothForm.mpullback (Opens.inclusion inf_le_left) (contMDiff_inclusion _) α -
@@ -523,11 +548,12 @@ variable {U V : Opens M} {ρ : (U ⊔ V : Opens M) → ℝ} (hρ : ContMDiff I �
   (hρV : tsupport ρ ⊆ {x | (x : M) ∈ V}) (hρU : tsupport (fun x ↦ 1 - ρ x) ⊆ {x | (x : M) ∈ U})
 
 include hρ hρV hρU in
-/-- **The Mayer–Vietoris connecting map through a cut-off function.** Let `ρ` be a smooth function
-on `U ⊔ V` supported in `V` such that `1 - ρ` is supported in `U`, and let `φ` be a closed form on
-`U ⊓ V`. If `σ` is the closed form on `U ⊔ V` extending `d(ρ φ)` by zero
-(`TauCeti.exists_closedForms_coe_eq_extendByZero_mextDeriv`), then the connecting map sends the
-class of `φ` to the class of `σ`. -/
+/-- *The Mayer–Vietoris connecting map through a cut-off function.* Let {lean}`ρ` be a smooth
+function on $`U \sqcup V` supported in {lean}`V` such that $`1 - \rho` is supported in {lean}`U`,
+and let {lean}`φ` be a closed form on $`U \sqcap V`. If {lean}`σ` is the closed form on
+$`U \sqcup V` extending $`d(\rho \varphi)` by zero
+({name}`TauCeti.exists_closedForms_coe_eq_extendByZero_mextDeriv`), then the connecting map sends
+the class of {lean}`φ` to the class of {lean}`σ`. -/
 theorem mayerVietorisδ_mk_eq_mk_extendByZero (φ : closedForms I (U ⊓ V : Opens M) k)
     (σ : closedForms I (U ⊔ V : Opens M) (k + 1))
     (hσ : (σ.val : RoughForm I (U ⊔ V : Opens M) ℝ (k + 1)) = RoughForm.extendByZero (U ⊔ V)
@@ -547,10 +573,11 @@ variable {E' H' M' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [Topolo
   {I' : ModelWithCorners ℝ E' H'} [TopologicalSpace M'] [ChartedSpace H' M']
   [FiniteDimensional ℝ E'] [IsManifold I' ∞ M'] [T2Space M'] [SigmaCompactSpace M']
 
-/-- **Naturality of the Mayer–Vietoris connecting map.** Let `f : U ⊔ V → U' ⊔ V'` be a smooth map
-carrying `U` into `U'` and `V` into `V'`, and let `g : U ⊓ V → U' ⊓ V'` be its restriction. Then
-pulling back along `g` and then applying the connecting map of the cover `{U, V}` agrees with
-applying the connecting map of the cover `{U', V'}` and then pulling back along `f`. -/
+/-- *Naturality of the Mayer–Vietoris connecting map.* Let $`f : U \sqcup V \to U' \sqcup V'` be a
+smooth map carrying {lean}`U` into {lean}`U'` and {lean}`V` into {lean}`V'`, and let
+$`g : U \sqcap V \to U' \sqcap V'` be its restriction. Then pulling back along {lean}`g` and then
+applying the connecting map of the cover $`\{U, V\}` agrees with applying the connecting map of the
+cover $`\{U', V'\}` and then pulling back along {lean}`f`. -/
 theorem mayerVietorisδ_naturality {U V : Opens M} {U' V' : Opens M'}
     (f : (U ⊔ V : Opens M) → (U' ⊔ V' : Opens M')) (hf : ContMDiff I I' ∞ f)
     (hfU : ∀ x : (U ⊔ V : Opens M), (x : M) ∈ U → (f x : M') ∈ U')
@@ -596,10 +623,10 @@ theorem mayerVietorisδ_naturality {U V : Opens M} {U' V' : Opens M'}
       ← SmoothForm.mpullback_comp]
     rfl
 
-/-- **Naturality of the Mayer–Vietoris connecting map under refinement.** For open subsets
-`U ≤ U'` and `V ≤ V'` of `M`, restricting a class from `U' ⊓ V'` to `U ⊓ V` and then applying the
-connecting map of `{U, V}` agrees with applying the connecting map of `{U', V'}` and then
-restricting from `U' ⊔ V'` to `U ⊔ V`. -/
+/-- *Naturality of the Mayer–Vietoris connecting map under refinement.* For open subsets $`U \le U'`
+and $`V \le V'` of {lean}`M`, restricting a class from $`U' \sqcap V'` to $`U \sqcap V` and then
+applying the connecting map of $`\{U, V\}` agrees with applying the connecting map of $`\{U', V'\}`
+and then restricting from $`U' \sqcup V'` to $`U \sqcup V`. -/
 theorem mayerVietorisδ_naturality_of_le {U V U' V' : Opens M} (hU : U ≤ U') (hV : V ≤ V')
     (c : deRhamCohomology I (U' ⊓ V' : Opens M) k) :
     mayerVietorisδ I U V k
@@ -615,8 +642,8 @@ section Acyclic
 open CategoryTheory Limits
 
 omit [FiniteDimensional ℝ E] [T2Space M] [SigmaCompactSpace M] in
-/-- The middle term of the Mayer–Vietoris short exact sequence has no homology in degree `k`
-when `U` and `V` have no de Rham cohomology in degree `k`. -/
+/-- The middle term of the Mayer–Vietoris short exact sequence has no homology in degree {lean}`k`
+when {lean}`U` and {lean}`V` have no de Rham cohomology in degree {lean}`k`. -/
 private theorem isZero_homology_mayerVietoris_middle {U V : Opens M}
     (hU : Subsingleton (deRhamCohomology I U k)) (hV : Subsingleton (deRhamCohomology I V k)) :
     IsZero ((mayerVietorisShortComplex (I := I) U V).X₂.homology k) :=
@@ -626,8 +653,8 @@ private theorem isZero_homology_mayerVietoris_middle {U V : Opens M}
     (HomologicalComplex.exactAt_iff_isZero_homology _ _).mpr
       (@ModuleCat.isZero_of_subsingleton _ _ _ hV)⟩).isZero_homology
 
-/-- The Mayer–Vietoris connecting map `H^k(U ⊓ V) → H^{k+1}(U ⊔ V)` is injective when `U` and `V`
-have no de Rham cohomology in degree `k`. -/
+/-- The Mayer–Vietoris connecting map $`H^k(U \sqcap V) \to H^{k+1}(U \sqcup V)` is injective when
+{lean}`U` and {lean}`V` have no de Rham cohomology in degree {lean}`k`. -/
 theorem mayerVietorisδ_injective {U V : Opens M}
     (hU : Subsingleton (deRhamCohomology I U k)) (hV : Subsingleton (deRhamCohomology I V k)) :
     Function.Injective (mayerVietorisδ I U V k) := by
@@ -637,8 +664,8 @@ theorem mayerVietorisδ_injective {U V : Opens M}
   exact ((mayerVietorisShortComplex_shortExact (I := I) U V).homology_exact₃ k (k + 1) rfl).mono_g
     (h.eq_of_src _ _)
 
-/-- The Mayer–Vietoris connecting map `H^k(U ⊓ V) → H^{k+1}(U ⊔ V)` is surjective when `U` and `V`
-have no de Rham cohomology in degree `k + 1`. -/
+/-- The Mayer–Vietoris connecting map $`H^k(U \sqcap V) \to H^{k+1}(U \sqcup V)` is surjective when
+{lean}`U` and {lean}`V` have no de Rham cohomology in degree $`k + 1`. -/
 theorem mayerVietorisδ_surjective {U V : Opens M}
     (hU : Subsingleton (deRhamCohomology I U (k + 1)))
     (hV : Subsingleton (deRhamCohomology I V (k + 1))) :
@@ -649,8 +676,9 @@ theorem mayerVietorisδ_surjective {U V : Opens M}
   exact ((mayerVietorisShortComplex_shortExact (I := I) U V).homology_exact₁ k (k + 1) rfl).epi_f
     (h.eq_of_tgt _ _)
 
-/-- When `U` and `V` have no de Rham cohomology in degrees `k` and `k + 1`, the Mayer–Vietoris
-connecting map is a linear equivalence `H^k(U ⊓ V) ≃ H^{k+1}(U ⊔ V)`. -/
+/-- When {lean}`U` and {lean}`V` have no de Rham cohomology in degrees {lean}`k` and $`k + 1`, the
+Mayer–Vietoris connecting map is a linear equivalence $`H^k(U \sqcap V) \simeq H^{k+1}(U \sqcup V)`.
+-/
 def mayerVietorisδEquiv {U V : Opens M}
     (hUk : Subsingleton (deRhamCohomology I U k)) (hVk : Subsingleton (deRhamCohomology I V k))
     (hUk' : Subsingleton (deRhamCohomology I U (k + 1)))
@@ -659,7 +687,7 @@ def mayerVietorisδEquiv {U V : Opens M}
   LinearEquiv.ofBijective (mayerVietorisδ I U V k)
     ⟨mayerVietorisδ_injective hUk hVk, mayerVietorisδ_surjective hUk' hVk'⟩
 
-/-- The equivalence `TauCeti.deRhamCohomology.mayerVietorisδEquiv` is the connecting map. -/
+/-- The equivalence {name}`TauCeti.deRhamCohomology.mayerVietorisδEquiv` is the connecting map. -/
 @[simp]
 theorem mayerVietorisδEquiv_apply {U V : Opens M}
     (hUk : Subsingleton (deRhamCohomology I U k)) (hVk : Subsingleton (deRhamCohomology I V k))
@@ -672,7 +700,7 @@ theorem mayerVietorisδEquiv_apply {U V : Opens M}
 end Acyclic
 
 /-- The degree-zero Mayer–Vietoris connecting map sends the class of a constant function on
-`U ⊓ V` to zero. -/
+$`U \sqcap V` to zero. -/
 @[simp]
 theorem mayerVietorisδ_const (U V : Opens M) (r : ℝ) :
     mayerVietorisδ I U V 0 (const I (U ⊓ V : Opens M) r) = 0 := by
@@ -687,9 +715,9 @@ theorem mayerVietorisδ_const (U V : Opens M) (r : ℝ) :
   · rw [Submodule.coe_zero, map_zero, map_zero]
 
 omit [FiniteDimensional ℝ E] [T2Space M] [SigmaCompactSpace M] in
-/-- A smooth function `γ` on an open subset `W ≤ W'`, whose differential is the restriction of the
-differential of a smooth function `g` on `W'`, differs from the restriction of `g` by a closed
-`0`-form. -/
+/-- A smooth function {lean}`γ` on an open subset $`W \le W'`, whose differential is the restriction
+of the differential of a smooth function {lean}`g` on {lean}`W'`, differs from the restriction of
+{lean}`g` by a closed $`0`-form. -/
 private theorem sub_mpullback_mem_closedForms_of_mextDerivₗ_eq {W W' : Opens M} (hW : W ≤ W')
     (γ : SmoothForm I W ℝ 0) (g : SmoothForm I W' ℝ 0)
     (hγ : mextDerivₗ I 0 γ = SmoothForm.mpullback (Opens.inclusion hW) (contMDiff_inclusion _)
@@ -699,9 +727,10 @@ private theorem sub_mpullback_mem_closedForms_of_mextDerivₗ_eq {W W' : Opens M
   rw [mem_closedForms_iff_mextDerivₗ_eq_zero, map_sub, SmoothForm.mextDerivₗ_mpullback, hγ,
     sub_self]
 
-/-- **Degree-zero Mayer–Vietoris exactness.** The connecting map `H⁰(U ⊓ V) → H¹(U ⊔ V)` kills a
-class exactly when its locally constant function is the difference of the restrictions of a locally
-constant function on `U` and a locally constant function on `V`. -/
+/-- *Degree-zero Mayer–Vietoris exactness.* The connecting map
+$`H^0(U \sqcap V) \to H^1(U \sqcup V)` kills a class exactly when its locally constant function is
+the difference of the restrictions of a locally constant function on {lean}`U` and a locally
+constant function on {lean}`V`. -/
 theorem mayerVietorisδ_zero_apply_eq_zero_iff (U V : Opens M)
     (c : deRhamCohomology I (U ⊓ V : Opens M) 0) :
     mayerVietorisδ I U V 0 c = 0 ↔ ∃ (g : LocallyConstant U ℝ) (k : LocallyConstant V ℝ),
@@ -742,9 +771,9 @@ theorem mayerVietorisδ_zero_apply_eq_zero_iff (U V : Opens M)
     · rw [Submodule.coe_zero, map_zero, (mem_closedForms_iff_mextDerivₗ_eq_zero I β.val).mp
         β.property]
 
-/-- **The kernel of the degree-zero Mayer–Vietoris connecting map.** When `U` and `V` are
-preconnected, the connecting map `H⁰(U ⊓ V) → H¹(U ⊔ V)` kills exactly the classes of constant
-functions. -/
+/-- *The kernel of the degree-zero Mayer–Vietoris connecting map.* When {lean}`U` and {lean}`V` are
+preconnected, the connecting map $`H^0(U \sqcap V) \to H^1(U \sqcup V)` kills exactly the classes of
+constant functions. -/
 theorem ker_mayerVietorisδ_zero (U V : Opens M) [PreconnectedSpace U] [PreconnectedSpace V] :
     LinearMap.ker (mayerVietorisδ I U V 0) = LinearMap.range (const I (U ⊓ V : Opens M)) := by
   refine le_antisymm (fun c hc ↦ ?_)
@@ -758,11 +787,11 @@ theorem ker_mayerVietorisδ_zero (U V : Opens M) [PreconnectedSpace U] [Preconne
   simp only [deRhamCohomologyZeroEquiv_const, hgk, LocallyConstant.coe_const,
     Function.const_apply]
 
-/-- If `U ⊔ V` has no first de Rham cohomology, then every locally constant function on `U ⊓ V` is
-the difference of the restrictions of a locally constant function on `U` and a locally constant
-function on `V`. Without the vanishing of `H¹(U ⊔ V)` this fails: on the circle covered by two arcs
-meeting in two intervals, the function equal to `1` on one interval and `0` on the other is not of
-this form. -/
+/-- If $`U \sqcup V` has no first de Rham cohomology, then every locally constant function on
+$`U \sqcap V` is the difference of the restrictions of a locally constant function on {lean}`U` and
+a locally constant function on {lean}`V`. Without the vanishing of $`H^1(U \sqcup V)` this fails: on
+the circle covered by two arcs meeting in two intervals, the function equal to $`1` on one interval
+and $`0` on the other is not of this form. -/
 theorem exists_locallyConstant_eq_inclusion_sub_inclusion {U V : Opens M}
     (h : Subsingleton (deRhamCohomology I (U ⊔ V : Opens M) 1))
     (φ : LocallyConstant (U ⊓ V : Opens M) ℝ) :
@@ -773,8 +802,9 @@ theorem exists_locallyConstant_eq_inclusion_sub_inclusion {U V : Opens M}
 
 end deRhamCohomology
 
-/-- **The first de Rham cohomology of a union.** If `U` and `V` have no first de Rham cohomology
-and their intersection is preconnected, then `U ⊔ V` has no first de Rham cohomology. -/
+/-- *The first de Rham cohomology of a union.* If {lean}`U` and {lean}`V` have no first de Rham
+cohomology and their intersection is preconnected, then $`U \sqcup V` has no first de Rham
+cohomology. -/
 theorem subsingleton_deRhamCohomology_one_sup {U V : Opens M}
     [PreconnectedSpace (U ⊓ V : Opens M)] (hU : Subsingleton (deRhamCohomology I U 1))
     (hV : Subsingleton (deRhamCohomology I V 1)) :
@@ -799,8 +829,8 @@ section Maps
 variable [IsManifold I 2 M]
 
 variable (I) in
-/-- The map `H^k(U ⊔ V) → H^k(U) × H^k(V)` of the Mayer–Vietoris sequence of de Rham cohomology,
-whose components are the restrictions to `U` and to `V`. -/
+/-- The map $`H^k(U \sqcup V) \to H^k(U) \times H^k(V)` of the Mayer–Vietoris sequence of de Rham
+cohomology, whose components are the restrictions to {lean}`U` and to {lean}`V`. -/
 def mayerVietorisToProd (U V : Opens M) (k : ℕ) :
     deRhamCohomology I (U ⊔ V : Opens M) k →ₗ[ℝ] deRhamCohomology I U k × deRhamCohomology I V k :=
   (map (Opens.inclusion (le_sup_left : U ≤ U ⊔ V)) (contMDiff_inclusion _) k).prod
@@ -815,8 +845,8 @@ theorem mayerVietorisToProd_apply (U V : Opens M) (k : ℕ)
   (rfl)
 
 variable (I) in
-/-- The map `H^k(U) × H^k(V) → H^k(U ⊓ V)` of the Mayer–Vietoris sequence of de Rham cohomology:
-the difference of the restrictions to `U ⊓ V`. -/
+/-- The map $`H^k(U) \times H^k(V) \to H^k(U \sqcap V)` of the Mayer–Vietoris sequence of de Rham
+cohomology: the difference of the restrictions to $`U \sqcap V`. -/
 def mayerVietorisFromProd (U V : Opens M) (k : ℕ) :
     deRhamCohomology I U k × deRhamCohomology I V k →ₗ[ℝ]
       deRhamCohomology I (U ⊓ V : Opens M) k :=
@@ -832,7 +862,7 @@ theorem mayerVietorisFromProd_apply (U V : Opens M) (k : ℕ)
   simp [mayerVietorisFromProd, sub_eq_add_neg]
 
 /-- The pair of maps induced on cohomology by the first map of the Mayer–Vietoris short complex is
-`mayerVietorisToProd`. -/
+{name}`mayerVietorisToProd`. -/
 private theorem prod_homologyMap (U V : Opens M) (k : ℕ) :
     (HomologicalComplex.homologyMap (deRhamComplex.map (I := I) (I' := I)
         (Opens.inclusion (le_sup_left : U ≤ U ⊔ V)) (contMDiff_inclusion _)) k).hom.prod
@@ -842,7 +872,7 @@ private theorem prod_homologyMap (U V : Opens M) (k : ℕ) :
   simp [mayerVietorisToProd, deRhamComplex.homologyMap_map]
 
 /-- The sum of the maps induced on cohomology by the second map of the Mayer–Vietoris short
-complex is `mayerVietorisFromProd`. -/
+complex is {name}`mayerVietorisFromProd`. -/
 private theorem coprod_homologyMap (U V : Opens M) (k : ℕ) :
     (HomologicalComplex.homologyMap (deRhamComplex.map (I := I) (I' := I)
         (Opens.inclusion (inf_le_left : U ⊓ V ≤ U)) (contMDiff_inclusion _)) k).hom.coprod
@@ -851,8 +881,9 @@ private theorem coprod_homologyMap (U V : Opens M) (k : ℕ) :
       mayerVietorisFromProd I U V k := by
   simp [mayerVietorisFromProd, HomologicalComplex.homologyMap_neg, deRhamComplex.homologyMap_map]
 
-/-- The map `H⁰(U ⊔ V) → H⁰(U) × H⁰(V)` at the start of the Mayer–Vietoris sequence is injective:
-a closed function on `U ⊔ V` vanishing on `U` and on `V` vanishes. -/
+/-- The map $`H^0(U \sqcup V) \to H^0(U) \times H^0(V)` at the start of the Mayer–Vietoris sequence
+is injective: a closed function on $`U \sqcup V` vanishing on {lean}`U` and on {lean}`V` vanishes.
+-/
 theorem mayerVietorisToProd_zero_injective (U V : Opens M) :
     Function.Injective (mayerVietorisToProd I U V 0) := by
   refine (injective_iff_map_eq_zero _).mpr fun x hx ↦ ?_
@@ -866,21 +897,21 @@ end Maps
 
 variable [FiniteDimensional ℝ E] [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
 
-/-- **Exactness of the Mayer–Vietoris sequence at `H^k(U) × H^k(V)`.** -/
+/-- *Exactness of the Mayer–Vietoris sequence at $`H^k(U) \times H^k(V)`.* -/
 theorem exact_mayerVietorisToProd_fromProd (U V : Opens M) (k : ℕ) :
     Function.Exact (mayerVietorisToProd I U V k) (mayerVietorisFromProd I U V k) := by
   rw [← prod_homologyMap, ← coprod_homologyMap]
   exact (ShortComplex.moduleCat_exact_biprod_lift_desc_iff _).1
     ((mayerVietorisShortComplex_shortExact (I := I) U V).biprod_homology_exact₂ k)
 
-/-- **Exactness of the Mayer–Vietoris sequence at `H^k(U ⊓ V)`.** -/
+/-- *Exactness of the Mayer–Vietoris sequence at $`H^k(U \sqcap V)`.* -/
 theorem exact_mayerVietorisFromProd_δ (U V : Opens M) (k : ℕ) :
     Function.Exact (mayerVietorisFromProd I U V k) (mayerVietorisδ I U V k) := by
   rw [← coprod_homologyMap]
   exact (ShortComplex.moduleCat_exact_biprod_desc_iff _).1
     ((mayerVietorisShortComplex_shortExact (I := I) U V).biprod_homology_exact₃ k (k + 1) rfl)
 
-/-- **Exactness of the Mayer–Vietoris sequence at `H^{k+1}(U ⊔ V)`.** -/
+/-- *Exactness of the Mayer–Vietoris sequence at $`H^{k+1}(U \sqcup V)`.* -/
 theorem exact_mayerVietorisδ_toProd (U V : Opens M) (k : ℕ) :
     Function.Exact (mayerVietorisδ I U V k) (mayerVietorisToProd I U V (k + 1)) := by
   rw [← prod_homologyMap]

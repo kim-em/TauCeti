@@ -15,103 +15,121 @@ import TauCeti.Analysis.Contour.Winding.AbsolutelyContinuous.Basic
 import TauCeti.Geometry.Manifold.DeRham.DegreeZero
 import TauCeti.Geometry.Manifold.ContMDiffMap.Basic
 import TauCeti.Topology.Connected.PathConnected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Periods of logarithmic derivatives
 
-The logarithmic derivative `dlog u = u⁻¹ du` of a complex function `u` on a manifold
-(`TauCeti.mlogDeriv`, in `TauCeti.Geometry.Manifold.DifferentialForm.LogDeriv`) integrates along
-a `C¹` curve avoiding the zeros of `u` to a number whose exponential is the ratio of the endpoint
-values,
+The logarithmic derivative $`\operatorname{dlog}(u) = u^{-1}(du)` of a complex function $`u` on a
+manifold ({name}`TauCeti.mlogDeriv`, in
+{module}`TauCeti.Geometry.Manifold.DifferentialForm.LogDeriv`) integrates along a $`C^1` curve
+avoiding the zeros of $`u` to a number whose exponential is the ratio of the endpoint values,
 
-`exp (∫_γ dlog u) = u (γ b) / u (γ a)`
+$`\exp(\int_\gamma \operatorname{dlog}(u)) = u(\gamma(b)) / u(\gamma(a))`
 
-(`TauCeti.exp_pathIntegral_mlogDeriv`). This is the endpoint-ratio identity for the winding number
-of the plane curve `u ∘ γ` about the origin. Hence the periods of `dlog u` lie in `2πiℤ`
-(`TauCeti.exists_pathIntegral_mlogDeriv_eq_int_mul`).
+({forward}`TauCeti.exp_pathIntegral_mlogDeriv`). This is the endpoint-ratio identity for the winding
+number of the plane curve $`u \circ \gamma` about the origin. Hence the periods of
+$`\operatorname{dlog}(u)` lie in $`2\pi i\mathbb{Z}`
+({forward}`TauCeti.exists_pathIntegral_mlogDeriv_eq_int_mul`).
 
-Conversely, on a connected manifold a closed `1`-form `φ` whose integrals along smooth loops at a
-base point `x₀` lie in `2πiℤ` is the logarithmic derivative of a nowhere-vanishing function `u`
-with `u x₀ = 1` (`TauCeti.exists_mlogDeriv_eq_of_forall_pathIntegral_eq_int_mul`). The function is
-`u y = exp (∫_γ φ)` along any smooth curve `γ` from `x₀` to `y`. Two such curves give integrals
-that differ by a period, so `u` is well defined. Near each point `u` is a constant multiple of
-`exp g` for a local primitive `g` of `φ`, so `u` is smooth with `dlog u = φ`. The construction is
-the multiplicative form of the line-integral primitive of
-`TauCeti.exists_mextDeriv_eq_of_forall_pathIntegral_eq_zero`.
+Conversely, on a connected manifold a closed $`1`-form $`\varphi` whose integrals along smooth loops
+at a base point $`x_0` lie in $`2\pi i\mathbb{Z}` is the logarithmic derivative of a
+nowhere-vanishing function $`u` with $`u x_0 = 1`
+({forward}`TauCeti.exists_mlogDeriv_eq_of_forall_pathIntegral_eq_int_mul`). The function is
+$`u(y) = \exp(\int_\gamma \varphi)` along any smooth curve $`\gamma` from $`x_0` to $`y`. Two such
+curves give integrals that differ by a period, so $`u` is well defined. Near each point $`u` is a
+constant multiple of $`\exp g` for a local primitive $`g` of $`\varphi`, so $`u` is smooth with
+$`\operatorname{dlog}(u) = \varphi`. The construction is the multiplicative form of the
+line-integral primitive of {name}`TauCeti.exists_mextDeriv_eq_of_forall_pathIntegral_eq_zero`.
 
-Together with `TauCeti.re_mlogDeriv_apply_eq_zero` and
-`TauCeti.norm_eq_of_re_mlogDeriv_apply_eq_zero` (in
-`TauCeti.Geometry.Manifold.DifferentialForm.LogDeriv`), imaginary closed `1`-forms with periods
-in `2πiℤ` are exactly the logarithmic derivatives of circle-valued functions.
+Together with {name}`TauCeti.re_mlogDeriv_apply_eq_zero` and
+{name}`TauCeti.norm_eq_of_re_mlogDeriv_apply_eq_zero` (in
+{module}`TauCeti.Geometry.Manifold.DifferentialForm.LogDeriv`), imaginary closed $`1`-forms with
+periods in $`2\pi i\mathbb{Z}` are exactly the logarithmic derivatives of circle-valued functions.
 
 The endpoint-ratio identity extends to continuous paths, integrated through the covering space of
-local primitives: `exp (∫_γ dlog u) = u y / u x` for every path class `γ` from `x` to `y`
-(`TauCeti.exp_pathClassIntegral_mlogDeriv`). Along a lift of `γ` the primitive differs locally
-from a branch of `log u` by an additive constant
-(`TauCeti.IsPrimitiveOn.eventually_mul_exp_neg_eq`). Consequently the periods
-of `dlog u` on the first singular homology group `H₁(M; ℤ)` lie in `2πiℤ`
-(`TauCeti.exists_homologyPeriodHom_mlogDeriv_eq_int_mul`): along each singular `1`-simplex the
-integral differs from the change of `log u` by a multiple of `2πi`, and these changes cancel on
-cycles. Conversely, with no connectedness assumption, a closed `1`-form whose periods on
-`H₁(M; ℤ)` lie in `2πiℤ` is the logarithmic derivative of a nowhere-vanishing function
-(`TauCeti.exists_mlogDeriv_eq_of_homologyPeriodHom_eq_int_mul`), built on each path component from
-a base point chosen in it.
+local primitives: $`\exp(\int_\gamma \operatorname{dlog}(u)) = u(y) / u(x)` for every path class
+$`\gamma` from $`x` to $`y` ({forward}`TauCeti.exp_pathClassIntegral_mlogDeriv`). Along a lift of
+$`\gamma` the primitive differs locally from a branch of $`\log u` by an additive constant
+({name}`TauCeti.IsPrimitiveOn.eventually_mul_exp_neg_eq`). Consequently the periods of
+$`\operatorname{dlog}(u)` on the first singular homology group $`H_1(M; \mathbb{Z})` lie in
+$`2\pi i\mathbb{Z}` ({forward}`TauCeti.exists_homologyPeriodHom_mlogDeriv_eq_int_mul`): along each
+singular $`1`-simplex the integral differs from the change of $`\log u` by a multiple of $`2\pi i`,
+and these changes cancel on cycles. Conversely, with no connectedness assumption, a closed $`1`-form
+whose periods on $`H_1(M; \mathbb{Z})` lie in $`2\pi i\mathbb{Z}` is the logarithmic derivative of a
+nowhere-vanishing function ({forward}`TauCeti.exists_mlogDeriv_eq_of_homologyPeriodHom_eq_int_mul`),
+built on each path component from a base point chosen in it.
 
-For the group `C^∞(M, U(1))` of smooth circle-valued maps, the gauge group of a Hermitian line
-bundle on `M`, this gives the period homomorphism `C^∞(M, U(1)) → Hom(H₁(M; ℤ), ℤ)`,
-`u ↦ (c ↦ (2πi)⁻¹ ∫_c dlog u)` (`TauCeti.circlePeriodHom`). With no connectedness assumption:
+For the group $`C^{\infty}(M, U(1))` of smooth circle-valued maps, the gauge group of a Hermitian
+line bundle on $`M`, this gives the period homomorphism
+$`C^{\infty}(M, U(1)) \to \operatorname{Hom}(H_1(M; \mathbb{Z}), \mathbb{Z})`,
+$`u \mapsto (c \mapsto (2\pi i)^{-1} \int_c \operatorname{dlog}(u))`
+({forward}`TauCeti.circlePeriodHom`). With no connectedness assumption:
 
-* the periods of `u` vanish exactly when `u = exp (i f)` for a smooth real function `f`
-  (`TauCeti.circlePeriodHom_eq_one_iff`); so the quotient of `C^∞(M, U(1))` by the subgroup of
-  maps with a smooth logarithm embeds into `Hom(H₁(M; ℤ), ℤ)`;
-* every smooth closed imaginary `1`-form with periods in `2πiℤ` on `H₁(M; ℤ)` is `dlog u` for a
-  smooth circle-valued map `u` (`TauCeti.exists_mlogDeriv_coe_eq`), so the image of the period
-  homomorphism consists of the integral period homomorphisms of such forms
-  (`TauCeti.mem_range_circlePeriodHom_iff`).
+* the periods of $`u` vanish exactly when $`u = \exp(i(f))` for a smooth real function $`f`
+  ({forward}`TauCeti.circlePeriodHom_eq_one_iff`); so the quotient of $`C^{\infty}(M, U(1))` by the
+  subgroup of maps with a smooth logarithm embeds into
+  $`\operatorname{Hom}(H_1(M; \mathbb{Z}), \mathbb{Z})`;
+* every smooth closed imaginary $`1`-form with periods in $`2\pi i\mathbb{Z}` on
+  $`H_1(M; \mathbb{Z})` is $`\operatorname{dlog}(u)` for a smooth circle-valued map $`u`
+  ({forward}`TauCeti.exists_mlogDeriv_coe_eq`), so the image of the period homomorphism consists of
+  the integral period homomorphisms of such forms
+  ({forward}`TauCeti.mem_range_circlePeriodHom_iff`).
 
 Both constructions work on each path component separately, from a base point chosen in it. On a
-connected manifold the kernel of `dlog` itself is the constants
-(`TauCeti.mlogDeriv_coe_eq_zero_iff`, in `TauCeti.Geometry.Manifold.DifferentialForm.LogDeriv`).
+connected manifold the kernel of $`\operatorname{dlog}` itself is the constants
+({name}`TauCeti.mlogDeriv_coe_eq_zero_iff`, in
+{module}`TauCeti.Geometry.Manifold.DifferentialForm.LogDeriv`).
 
 ## Main declarations
 
-* `TauCeti.exp_pathIntegral_mlogDeriv`, `TauCeti.exists_pathIntegral_mlogDeriv_eq_int_mul`: the
-  periods of `dlog u` lie in `2πiℤ`.
-* `TauCeti.exists_mlogDeriv_eq_of_forall_pathIntegral_eq_int_mul`: a closed `1`-form with periods
-  in `2πiℤ` is the logarithmic derivative of a nowhere-vanishing function.
-* `TauCeti.exp_pathClassIntegral_mlogDeriv`: the endpoint-ratio identity along continuous paths.
-* `TauCeti.exists_homologyPeriodHom_mlogDeriv_eq_int_mul`: the periods of `dlog u` on `H₁(M; ℤ)`
-  lie in `2πiℤ`; `TauCeti.exists_mlogDeriv_eq_of_homologyPeriodHom_eq_int_mul` is the converse.
-* `TauCeti.circlePeriodHom`: the period homomorphism of smooth circle-valued maps, characterized
-  by `ContMDiffMap.homologyPeriodHom_mlogDeriv_eq_circlePeriodHom`.
-* `TauCeti.circlePeriodHom_eq_one_iff`, `TauCeti.exists_mlogDeriv_coe_eq`,
-  `TauCeti.mem_range_circlePeriodHom_iff`: the kernel and the image of the period homomorphism.
-* `ContMDiffMap.homologyPeriodHom_circleLogDeriv`, `TauCeti.exists_circleLogDeriv_eq`: the real
-  logarithmic derivatives `-i dlog u` of smooth circle-valued maps are exactly the closed real
-  `1`-forms with periods in `2πℤ`.
-* `TauCeti.deRhamCohomology.circlePeriodLattice`: the lattice `2π H¹(M; ℤ)` of de Rham classes
-  with periods in `2πℤ`, which by `TauCeti.deRhamCohomology.mk_mem_circlePeriodLattice_iff` are
-  the classes of the real logarithmic derivatives.
-* `TauCeti.circlePeriodHom_const`, `TauCeti.circlePeriodHom_circleExp`: constant maps and the
-  maps `exp (i f)` have trivial periods; `ContMDiffMap.eq_zero_of_circleExp_eq_one`: on a
-  preconnected manifold, `exp (i f) = 1` forces `f = 0` once `f` vanishes at one point.
-* `ContMDiffMap.circleLogDerivClass`: the de Rham class of `-i dlog u`. It turns products into sums
-  (`ContMDiffMap.circleLogDerivClass_mul`, `ContMDiffMap.circleLogDerivClass_prod`,
-  `ContMDiffMap.circleLogDerivClass_zpow`), vanishes on the maps `exp (i f)`
-  (`ContMDiffMap.circleLogDerivClass_circleExp`), and its periods are `2π` times those of `u`
-  (`TauCeti.deRhamCohomology.homologyPeriod_circleLogDerivClass`), so it vanishes exactly when the
-  periods of `u` do (`ContMDiffMap.circleLogDerivClass_eq_zero_iff`). The classes of `-i dlog u`
-  are exactly the lattice `2π H¹(M; ℤ)`
-  (`ContMDiffMap.circleLogDerivClass_mem_circlePeriodLattice`,
-  `TauCeti.deRhamCohomology.mem_circlePeriodLattice_iff_exists_circleLogDerivClass_eq`).
-* `TauCeti.circleLogDerivClassHom`: the action `u ↦ [-i dlog u]` of the gauge group on the first
-  de Rham cohomology, with kernel the kernel of the period map
-  (`TauCeti.ker_circleLogDerivClassHom`) and image the lattice `2π H¹(M; ℤ)`
-  (`TauCeti.range_circleLogDerivClassHom`).
+* {forward}`TauCeti.exp_pathIntegral_mlogDeriv`,
+  {forward}`TauCeti.exists_pathIntegral_mlogDeriv_eq_int_mul`: the periods of
+  $`\operatorname{dlog}(u)` lie in $`2\pi i\mathbb{Z}`.
+* {forward}`TauCeti.exists_mlogDeriv_eq_of_forall_pathIntegral_eq_int_mul`: a closed $`1`-form with
+  periods in $`2\pi i\mathbb{Z}` is the logarithmic derivative of a nowhere-vanishing function.
+* {forward}`TauCeti.exp_pathClassIntegral_mlogDeriv`: the endpoint-ratio identity along continuous
+  paths.
+* {forward}`TauCeti.exists_homologyPeriodHom_mlogDeriv_eq_int_mul`: the periods of
+  $`\operatorname{dlog}(u)` on $`H_1(M; \mathbb{Z})` lie in $`2\pi i\mathbb{Z}`;
+  {forward}`TauCeti.exists_mlogDeriv_eq_of_homologyPeriodHom_eq_int_mul` is the converse.
+* {forward}`TauCeti.circlePeriodHom`: the period homomorphism of smooth circle-valued maps,
+  characterized by {forward}`ContMDiffMap.homologyPeriodHom_mlogDeriv_eq_circlePeriodHom`.
+* {forward}`TauCeti.circlePeriodHom_eq_one_iff`, {forward}`TauCeti.exists_mlogDeriv_coe_eq`,
+  {forward}`TauCeti.mem_range_circlePeriodHom_iff`: the kernel and the image of the period
+  homomorphism.
+* {forward}`ContMDiffMap.homologyPeriodHom_circleLogDeriv`,
+  {forward}`TauCeti.exists_circleLogDeriv_eq`: the real logarithmic derivatives
+  $`-i \operatorname{dlog}(u)` of smooth circle-valued maps are exactly the closed real $`1`-forms
+  with periods in $`2\pi\mathbb{Z}`.
+* {forward}`TauCeti.deRhamCohomology.circlePeriodLattice`: the lattice $`2\pi H^1(M; \mathbb{Z})` of
+  de Rham classes with periods in $`2\pi\mathbb{Z}`, which by
+  {forward}`TauCeti.deRhamCohomology.mk_mem_circlePeriodLattice_iff` are the classes of the real
+  logarithmic derivatives.
+* {forward}`TauCeti.circlePeriodHom_const`, {forward}`TauCeti.circlePeriodHom_circleExp`: constant
+  maps and the maps $`\exp(i(f))` have trivial periods;
+  {forward}`ContMDiffMap.eq_zero_of_circleExp_eq_one`: on a preconnected manifold, $`\exp(i(f)) = 1`
+  forces $`f = 0` once $`f` vanishes at one point.
+* {forward}`ContMDiffMap.circleLogDerivClass`: the de Rham class of $`-i \operatorname{dlog}(u)`. It
+  turns products into sums ({forward}`ContMDiffMap.circleLogDerivClass_mul`,
+  {forward}`ContMDiffMap.circleLogDerivClass_prod`,
+  {forward}`ContMDiffMap.circleLogDerivClass_zpow`), vanishes on the maps $`\exp(i(f))`
+  ({forward}`ContMDiffMap.circleLogDerivClass_circleExp`), and its periods are $`2\pi` times those
+  of $`u` ({forward}`TauCeti.deRhamCohomology.homologyPeriod_circleLogDerivClass`), so it vanishes
+  exactly when the periods of $`u` do ({forward}`ContMDiffMap.circleLogDerivClass_eq_zero_iff`). The
+  classes of $`-i \operatorname{dlog}(u)` are exactly the lattice $`2\pi H^1(M; \mathbb{Z})`
+  ({forward}`ContMDiffMap.circleLogDerivClass_mem_circlePeriodLattice`,
+  {forward}`TauCeti.deRhamCohomology.mem_circlePeriodLattice_iff_exists_circleLogDerivClass_eq`).
+* {forward}`TauCeti.circleLogDerivClassHom`: the action $`u \mapsto [-i \operatorname{dlog}(u)]` of
+  the gauge group on the first de Rham cohomology, with kernel the kernel of the period map
+  ({forward}`TauCeti.ker_circleLogDerivClassHom`) and image the lattice $`2\pi H^1(M; \mathbb{Z})`
+  ({forward}`TauCeti.range_circleLogDerivClassHom`).
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Chapter 11, section *Conservative
+* John M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Chapter 11, section *Conservative
   Covector Fields*.
 * J. W. Morgan, *The Seiberg–Witten equations and applications to the topology of smooth
   four-manifolds*, Mathematical Notes 44, Princeton University Press, 1996 (the gauge group of
@@ -131,9 +149,9 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
 
 /-! ### Periods -/
 
-/-- **The integral of `dlog u` along a curve exponentiates to the endpoint ratio.** Along a `C¹`
-curve `γ` on which the `C¹` function `u` does not vanish,
-`exp (∫_γ dlog u) = u (γ b) / u (γ a)`. -/
+/-- *The integral of $`\operatorname{dlog}(u)` along a curve exponentiates to the endpoint ratio.*
+Along a $`C^1` curve {lean}`γ` on which the $`C^1` function {lean}`u` does not vanish,
+$`\exp(\int_\gamma \operatorname{dlog}(u)) = u(\gamma(b)) / u(\gamma(a))`. -/
 theorem exp_pathIntegral_mlogDeriv {u : M → ℂ} (hu : ContMDiff I 𝓘(ℝ, ℂ) 1 u) {γ : ℝ → M}
     (hγ : ContMDiff 𝓘(ℝ, ℝ) I 1 γ) {a b : ℝ} (hu₀ : ∀ t ∈ uIcc a b, u (γ t) ≠ 0) :
     exp (pathIntegral (mlogDeriv I u) γ a b) = u (γ b) / u (γ a) := by
@@ -156,20 +174,20 @@ theorem exp_pathIntegral_mlogDeriv {u : M → ℂ} (hu : ContMDiff I 𝓘(ℝ, �
     one_mul] at he
   rw [hint, he, sub_zero, sub_zero, Function.comp_apply, Function.comp_apply]
 
-/-- **The periods of `dlog u` lie in `2πiℤ`.** The integral of the logarithmic derivative of a
-`C¹` function `u` around a closed `C¹` curve on which `u` does not vanish is an integer multiple
-of `2πi`. -/
+/-- *The periods of $`\operatorname{dlog}(u)` lie in $`2\pi i\mathbb{Z}`.* The integral of the
+logarithmic derivative of a $`C^1` function {lean}`u` around a closed $`C^1` curve on which
+{lean}`u` does not vanish is an integer multiple of $`2\pi i`. -/
 theorem exists_pathIntegral_mlogDeriv_eq_int_mul {u : M → ℂ} (hu : ContMDiff I 𝓘(ℝ, ℂ) 1 u)
     {γ : ℝ → M} (hγ : ContMDiff 𝓘(ℝ, ℝ) I 1 γ) {a b : ℝ} (hu₀ : ∀ t ∈ uIcc a b, u (γ t) ≠ 0)
     (hab : γ a = γ b) : ∃ n : ℤ, pathIntegral (mlogDeriv I u) γ a b = n * (2 * π * Complex.I) := by
   rw [← exp_eq_one_iff, exp_pathIntegral_mlogDeriv hu hγ hu₀, hab,
     div_self (hu₀ b right_mem_uIcc)]
 
-/-! ### Closed forms with periods in `2πiℤ` -/
+/-! ### Closed forms with periods in $`2\pi i\mathbb{Z}` -/
 
-/-- If near each point `x` the function `exp ∘ f` is a constant multiple of `exp g` for a function
-`g` that is `C^r` at `x` with `dg = φ` at `x` (`1 ≤ r`), then `exp ∘ f` is `C^r` with logarithmic
-derivative `φ`. -/
+/-- If near each point $`x` the function $`\exp \circ f` is a constant multiple of $`\exp g` for a
+function $`g` that is $`C^r` at $`x` with $`dg = \varphi` at $`x` ($`1 \le r`), then $`\exp \circ f`
+is $`C^r` with logarithmic derivative {lean}`φ`. -/
 private theorem contMDiff_exp_comp_and_mlogDeriv_eq {r : ℕ∞} (hr : 1 ≤ r)
     {φ : RoughForm I M ℂ 1} {f : M → ℂ}
     (h : ∀ x, ∃ g : M → ℂ, ContMDiffAt I 𝓘(ℝ, ℂ) r g x ∧
@@ -184,9 +202,9 @@ private theorem contMDiff_exp_comp_and_mlogDeriv_eq {r : ℕ∞} (hr : 1 ≤ r)
     rw [mlogDeriv_eq_of_eventuallyEq_mul_exp (exp_ne_zero _)
       ((hg.of_le (by exact_mod_cast hr)).mdifferentiableAt one_ne_zero) hfg, hdg]
 
-/-- If the integrals of `φ` along smooth loops at `x₀` lie in `2πiℤ`, then two smooth curves from
-`x₀` to `y`, constant on `(-∞, 0]` and on `[1, ∞)`, have line integrals with the same
-exponential. -/
+/-- If the integrals of {lean}`φ` along smooth loops at {lean}`x₀` lie in $`2\pi i\mathbb{Z}`, then
+two smooth curves from {lean}`x₀` to {lean}`y`, constant on $`(-\infty, 0]` and on $`[1, \infty)`,
+have line integrals with the same exponential. -/
 private theorem exp_pathIntegral_eq_of_forall_pathIntegral_eq_int_mul [IsManifold I 1 M]
     {φ : RoughForm I M ℂ 1} (hφ : IsSmoothForm I 0 φ) {x₀ y : M}
     (h : ∀ γ : ℝ → M, ContMDiff 𝓘(ℝ, ℝ) I ∞ γ → γ 0 = x₀ → γ 1 = x₀ →
@@ -200,11 +218,11 @@ private theorem exp_pathIntegral_eq_of_forall_pathIntegral_eq_int_mul [IsManifol
   obtain ⟨n, hn⟩ := h ℓ hℓ hℓ₀ hℓ₁
   exact exp_eq_exp_iff_exists_int.mpr ⟨n, by rw [← hn, hℓφ]; ring⟩
 
-/-- **Closed forms with periods in `2πiℤ` are logarithmic derivatives.** On a connected manifold,
-a closed `C^r` complex `1`-form `φ` (`1 ≤ r`) whose integral along every smooth loop at a base
-point `x₀` is an integer multiple of `2πi` is the logarithmic derivative of a nowhere-vanishing
-`C^r` function `u` with `u x₀ = 1`. The function is `u y = exp (∫_γ φ)` along smooth curves `γ`
-from `x₀` to `y`. -/
+/-- *Closed forms with periods in $`2\pi i\mathbb{Z}` are logarithmic derivatives.* On a connected
+manifold, a closed $`C^r` complex $`1`-form {lean}`φ` ($`1 \le r`) whose integral along every smooth
+loop at a base point {lean}`x₀` is an integer multiple of $`2\pi i` is the logarithmic derivative of
+a nowhere-vanishing $`C^r` function $`u` with $`u x_0 = 1`. The function is
+$`u(y) = \exp(\int_\gamma \varphi)` along smooth curves $`\gamma` from {lean}`x₀` to $`y`. -/
 theorem exists_mlogDeriv_eq_of_forall_pathIntegral_eq_int_mul [FiniteDimensional ℝ E]
     [T2Space M] [IsManifold I ∞ M] [PreconnectedSpace M] {r : ℕ∞} (hr : 1 ≤ r)
     {φ : RoughForm I M ℂ 1} (hφ : IsSmoothForm I r φ) (hclosed : mextDeriv φ = 0) (x₀ : M)
@@ -232,15 +250,15 @@ theorem exists_mlogDeriv_eq_of_forall_pathIntegral_eq_int_mul [FiniteDimensional
   obtain ⟨n, hn⟩ := h _ (hγ x₀) (hγ₀ x₀ 0 le_rfl) (hγ₁ x₀ 1 le_rfl)
   exact exp_eq_one_iff.mpr ⟨n, hn⟩
 
-/-! ### Integrals of `dlog u` along continuous paths -/
+/-! ### Integrals of $`\operatorname{dlog}(u)` along continuous paths -/
 
 section PathClass
 
 variable [FiniteDimensional ℝ E] [T2Space M] [IsManifold I ∞ M]
 
-/-- **The integral of `dlog u` along a path exponentiates to the endpoint ratio.** For a
-nowhere-vanishing `C²` function `u` and a homotopy class `γ` of continuous paths from `x` to `y`,
-`exp (∫_γ dlog u) = u y / u x`. -/
+/-- *The integral of $`\operatorname{dlog}(u)` along a path exponentiates to the endpoint ratio.*
+For a nowhere-vanishing $`C^2` function {lean}`u` and a homotopy class {lean}`γ` of continuous paths
+from {lean}`x` to {lean}`y`, $`\exp(\int_\gamma \operatorname{dlog}(u)) = u(y) / u(x)`. -/
 theorem exp_pathClassIntegral_mlogDeriv {u : M → ℂ} (hu : ContMDiff I 𝓘(ℝ, ℂ) 2 u)
     (hu₀ : ∀ x, u x ≠ 0) {x y : M} (γ : Path.Homotopic.Quotient x y) :
     exp (pathClassIntegral (mlogDeriv I u) γ) = u y / u x := by
@@ -291,9 +309,9 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSp
 
 /-! ### Periods on singular homology -/
 
-/-- **The periods of `dlog u` on `H₁(M; ℤ)` lie in `2πiℤ`.** For a nowhere-vanishing `C²`
-function `u`, the integral of `dlog u` over every singular `1`-cycle is an integer multiple of
-`2πi`. -/
+/-- *The periods of $`\operatorname{dlog}(u)` on $`H_1(M; \mathbb{Z})` lie in $`2\pi i\mathbb{Z}`.*
+For a nowhere-vanishing $`C^2` function {lean}`u`, the integral of $`\operatorname{dlog}(u)` over
+every singular $`1`-cycle is an integer multiple of $`2\pi i`. -/
 theorem exists_homologyPeriodHom_mlogDeriv_eq_int_mul {u : M → ℂ}
     (hu : ContMDiff I 𝓘(ℝ, ℂ) 2 u) (hu₀ : ∀ x, u x ≠ 0)
     (c : ((singularChains ℤ).obj (.of M)).homology 1) :
@@ -325,13 +343,14 @@ theorem exists_homologyPeriodHom_mlogDeriv_eq_int_mul {u : M → ℂ}
 
 /-! ### Periods of smooth circle-valued maps -/
 
-/-- The integers `n(c)` with `∫_c dlog u = 2πi n(c)`, for a smooth circle-valued map `u`. -/
+/-- The integers $`n(c)` with $`\int_c \operatorname{dlog}(u) = 2\pi i\, n(c)`, for a smooth
+circle-valued map {lean}`u`. -/
 private def circlePeriod (u : C^∞⟮I, M; 𝓡 1, Circle⟯) :
     ((singularChains ℤ).obj (.of M)).homology 1 → ℤ := fun c ↦
   (exists_homologyPeriodHom_mlogDeriv_eq_int_mul (u.contMDiff_coe_circle.of_le (by simp))
     (fun x ↦ Circle.coe_ne_zero (u x)) c).choose
 
-/-- The defining property of `circlePeriod`. -/
+/-- The defining property of {name}`circlePeriod`. -/
 private theorem homologyPeriodHom_mlogDeriv_eq_circlePeriod (u : C^∞⟮I, M; 𝓡 1, Circle⟯)
     (c : ((singularChains ℤ).obj (.of M)).homology 1) :
     homologyPeriodHom (mlogDeriv I fun x ↦ (u x : ℂ)) c = circlePeriod u c * (2 * π * Complex.I) :=
@@ -339,11 +358,12 @@ private theorem homologyPeriodHom_mlogDeriv_eq_circlePeriod (u : C^∞⟮I, M; �
     (fun x ↦ Circle.coe_ne_zero (u x)) c).choose_spec
 
 variable (I M) in
-/-- The **periods of smooth circle-valued maps**: for a smooth map `u : M → U(1)`, the integral of
-`dlog u` over a singular `1`-cycle is `2πi` times an integer, and these integers form a
-homomorphism `H₁(M; ℤ) → ℤ`. Taking them is a homomorphism from the group of smooth circle-valued
-maps, the gauge group of a Hermitian line bundle, to `Hom(H₁(M; ℤ), ℤ)`, since `dlog` turns
-products into sums. -/
+/-- The *periods of smooth circle-valued maps*: for a smooth map $`u : M \to U(1)`, the integral of
+$`\operatorname{dlog}(u)` over a singular $`1`-cycle is $`2\pi i` times an integer, and these
+integers form a homomorphism $`H_1(M; \mathbb{Z}) \to \mathbb{Z}`. Taking them is a homomorphism
+from the group of smooth circle-valued maps, the gauge group of a Hermitian line bundle, to
+$`\operatorname{Hom}(H_1(M; \mathbb{Z}), \mathbb{Z})`, since $`\operatorname{dlog}` turns products
+into sums. -/
 def circlePeriodHom :
     C^∞⟮I, M; 𝓡 1, Circle⟯ →* Multiplicative (((singularChains ℤ).obj (.of M)).homology 1 →+ ℤ)
     where
@@ -371,16 +391,17 @@ def circlePeriodHom :
       ← homologyPeriodHom_mlogDeriv_eq_circlePeriod, ContMDiffMap.mlogDeriv_coe_mul,
       homologyPeriodHom_add (hs u) u.mextDeriv_mlogDeriv_coe (hs v) v.mextDeriv_mlogDeriv_coe]
 
-/-- **The periods of `dlog u`.** The integral of `dlog u` over a singular `1`-cycle `c` is `2πi`
-times the period of the smooth circle-valued map `u` on `c`. -/
+/-- *The periods of $`\operatorname{dlog}(u)`.* The integral of $`\operatorname{dlog}(u)` over a
+singular $`1`-cycle {lean}`c` is $`2\pi i` times the period of the smooth circle-valued map
+{lean}`u` on {lean}`c`. -/
 theorem _root_.ContMDiffMap.homologyPeriodHom_mlogDeriv_eq_circlePeriodHom
     (u : C^∞⟮I, M; 𝓡 1, Circle⟯) (c : ((singularChains ℤ).obj (.of M)).homology 1) :
     homologyPeriodHom (mlogDeriv I fun x ↦ (u x : ℂ)) c =
       (Multiplicative.toAdd (circlePeriodHom I M u) c : ℂ) * (2 * π * Complex.I) :=
   homologyPeriodHom_mlogDeriv_eq_circlePeriod u c
 
-/-- A smooth circle-valued map `u` with `u = exp g` has vanishing periods: `dlog u = dg` is
-exact. -/
+/-- A smooth circle-valued map {lean}`u` with $`u = \exp g` has vanishing periods:
+$`\operatorname{dlog}(u) = dg` is exact. -/
 private theorem homologyPeriodHom_mlogDeriv_eq_zero_of_eq_exp {u : C^∞⟮I, M; 𝓡 1, Circle⟯}
     {g : M → ℂ} (hg : ContMDiff I 𝓘(ℝ, ℂ) 2 g) (hug : ∀ x, (u x : ℂ) = exp (g x)) :
     homologyPeriodHom (mlogDeriv I fun x ↦ (u x : ℂ)) = 0 := by
@@ -392,8 +413,8 @@ private theorem homologyPeriodHom_mlogDeriv_eq_zero_of_eq_exp {u : C^∞⟮I, M;
   rw [hdlog]
   exact homologyPeriodHom_mextDeriv hψ
 
-/-- A smooth circle-valued map whose `dlog` has vanishing periods is `exp (i f)` for a smooth real
-function `f`. -/
+/-- A smooth circle-valued map whose $`\operatorname{dlog}` has vanishing periods is $`\exp(i(f))`
+for a smooth real function $`f`. -/
 private theorem exists_eq_circleExp_of_homologyPeriodHom_eq_zero
     {u : C^∞⟮I, M; 𝓡 1, Circle⟯} (h : homologyPeriodHom (mlogDeriv I fun x ↦ (u x : ℂ)) = 0) :
     ∃ f : M → ℝ, ContMDiff I 𝓘(ℝ, ℝ) ∞ f ∧ ∀ x, u x = Circle.exp (f x) := by
@@ -427,9 +448,9 @@ private theorem exists_eq_circleExp_of_homologyPeriodHom_eq_zero
   congr 1
   apply Complex.ext <;> simp [hre x]
 
-/-- **The kernel of the period map consists of the maps admitting a smooth logarithm.** A smooth
-circle-valued map has vanishing periods exactly when it is `exp (i f)` for a smooth real function
-`f`. -/
+/-- *The kernel of the period map consists of the maps admitting a smooth logarithm.* A smooth
+circle-valued map has vanishing periods exactly when it is $`\exp(i(f))` for a smooth real function
+$`f`. -/
 theorem circlePeriodHom_eq_one_iff {u : C^∞⟮I, M; 𝓡 1, Circle⟯} :
     circlePeriodHom I M u = 1 ↔
       ∃ f : M → ℝ, ContMDiff I 𝓘(ℝ, ℝ) ∞ f ∧ ∀ x, u x = Circle.exp (f x) := by
@@ -455,14 +476,15 @@ theorem circlePeriodHom_const (z : Circle) :
     ⟨fun _ ↦ Complex.arg z, contMDiff_const, fun x ↦ by
       rw [ContMDiffMap.const_apply, Circle.exp_arg]⟩
 
-/-- The map `exp (i f)` of a smooth real function `f` has trivial periods. -/
+/-- The map $`\exp(i(f))` of a smooth real function {lean}`f` has trivial periods. -/
 @[simp]
 theorem circlePeriodHom_circleExp (f : C^∞⟮I, M; ℝ⟯) : circlePeriodHom I M f.circleExp = 1 :=
   circlePeriodHom_eq_one_iff.mpr ⟨f, f.contMDiff, f.circleExp_apply⟩
 
 omit [FiniteDimensional ℝ E] [T2Space M] in
-/-- On a preconnected manifold, `exp (i f) = 1` for a smooth real function `f` vanishing at one
-point only when `f = 0`: the function `f` takes values in `2πℤ`, so it is locally constant. -/
+/-- On a preconnected manifold, $`\exp(i(f)) = 1` for a smooth real function {lean}`f` vanishing at
+one point only when $`f = 0`: the function {lean}`f` takes values in $`2\pi\mathbb{Z}`, so it is
+locally constant. -/
 theorem _root_.ContMDiffMap.eq_zero_of_circleExp_eq_one [PreconnectedSpace M] {f : C^∞⟮I, M; ℝ⟯}
     (hf : f.circleExp = 1) {x₀ : M} (hx₀ : f x₀ = 0) : f = 0 := by
   have hd := congrArg ContMDiffMap.circleLogDeriv hf
@@ -472,11 +494,12 @@ theorem _root_.ContMDiffMap.eq_zero_of_circleExp_eq_one [PreconnectedSpace M] {f
   ext x
   rw [hd.apply_eq_of_preconnectedSpace x x₀, hx₀, ContMDiffMap.coe_zero, Pi.zero_apply]
 
-/-- **Closed forms with periods in `2πiℤ` on singular homology are logarithmic derivatives.** A
-closed `C^r` complex `1`-form `φ` (`1 ≤ r`) whose integrals over singular `1`-cycles lie in `2πiℤ`
-is the logarithmic derivative of a nowhere-vanishing `C^r` function `u` taking the value `1` in
-each path component. The function is `u y = exp (∫_γ φ)` along a path `γ` to `y` from a base
-point chosen in the path component of `y`. -/
+/-- *Closed forms with periods in $`2\pi i\mathbb{Z}` on singular homology are logarithmic
+derivatives.* A closed $`C^r` complex $`1`-form {lean}`φ` ($`1 \le r`) whose integrals over singular
+$`1`-cycles lie in $`2\pi i\mathbb{Z}` is the logarithmic derivative of a nowhere-vanishing $`C^r`
+function $`u` taking the value $`1` in each path component. The function is
+$`u(y) = \exp(\int_\gamma \varphi)` along a path $`\gamma` to $`y` from a base point chosen in the
+path component of $`y`. -/
 theorem exists_mlogDeriv_eq_of_homologyPeriodHom_eq_int_mul {r : ℕ∞} (hr : 1 ≤ r)
     {φ : RoughForm I M ℂ 1} (hφ : IsSmoothForm I r φ) (hclosed : mextDeriv φ = 0)
     (hper : ∀ c, ∃ n : ℤ, homologyPeriodHom φ c = n * (2 * π * Complex.I)) :
@@ -512,9 +535,9 @@ theorem exists_mlogDeriv_eq_of_homologyPeriodHom_eq_int_mul {r : ℕ∞} (hr : 1
   rw [hpath (hbj (hb x)) _ (Path.refl (b x)), Path.Homotopic.Quotient.mk_refl,
     pathClassIntegral_refl, exp_zero]
 
-/-- **Closed imaginary forms with periods in `2πiℤ` are logarithmic derivatives of circle-valued
-maps.** A smooth closed imaginary `1`-form whose integrals over singular `1`-cycles lie in `2πiℤ`
-is `dlog u` for a smooth map `u : M → U(1)`. -/
+/-- *Closed imaginary forms with periods in $`2\pi i\mathbb{Z}` are logarithmic derivatives of
+circle-valued maps.* A smooth closed imaginary $`1`-form whose integrals over singular $`1`-cycles
+lie in $`2\pi i\mathbb{Z}` is $`\operatorname{dlog}(u)` for a smooth map $`u : M \to U(1)`. -/
 theorem exists_mlogDeriv_coe_eq {φ : RoughForm I M ℂ 1}
     (hφ : IsSmoothForm I ∞ φ) (hclosed : mextDeriv φ = 0) (hre : ∀ x v, (φ x v).re = 0)
     (hper : ∀ c, ∃ n : ℤ, homologyPeriodHom φ c = n * (2 * π * Complex.I)) :
@@ -530,9 +553,9 @@ theorem exists_mlogDeriv_coe_eq {φ : RoughForm I M ℂ 1}
       (isConnected_range γ.continuous).isPreconnected ⟨0, γ.source⟩ ⟨1, γ.target⟩, hy, norm_one]
   exact ⟨⟨fun x ↦ ⟨u x, hnorm x⟩, hu.codRestrict_sphere hnorm⟩, hdu⟩
 
-/-- **The image of the period map.** A homomorphism `n : H₁(M; ℤ) → ℤ` is the period of a
-smooth circle-valued map exactly when `2πi n` is the period homomorphism of a smooth closed
-imaginary `1`-form. -/
+/-- *The image of the period map.* A homomorphism $`n : H_1(M; \mathbb{Z}) \to \mathbb{Z}` is the
+period of a smooth circle-valued map exactly when $`2\pi i\, n` is the period homomorphism of a
+smooth closed imaginary $`1`-form. -/
 theorem mem_range_circlePeriodHom_iff
     {n : Multiplicative (((singularChains ℤ).obj (.of M)).homology 1 →+ ℤ)} :
     n ∈ (circlePeriodHom I M).range ↔ ∃ φ : RoughForm I M ℂ 1, IsSmoothForm I ∞ φ ∧
@@ -548,8 +571,9 @@ theorem mem_range_circlePeriodHom_iff
     refine AddMonoidHom.ext fun c ↦ Complex.intCast_mul_two_pi_I_injective ?_
     simp only [← ContMDiffMap.homologyPeriodHom_mlogDeriv_eq_circlePeriodHom, hu, hper]
 
-/-- **The periods of the real logarithmic derivative.** The integral of `circleLogDeriv u` over a
-singular `1`-cycle `c` is `2π` times the period of the smooth circle-valued map `u` on `c`. -/
+/-- *The periods of the real logarithmic derivative.* The integral of
+$`\operatorname{circleLogDeriv}(u)` over a singular $`1`-cycle {lean}`c` is $`2\pi` times the period
+of the smooth circle-valued map {lean}`u` on {lean}`c`. -/
 theorem _root_.ContMDiffMap.homologyPeriodHom_circleLogDeriv (u : C^∞⟮I, M; 𝓡 1, Circle⟯)
     (c : ((singularChains ℤ).obj (.of M)).homology 1) :
     homologyPeriodHom (u.circleLogDeriv : RoughForm I M ℝ 1) c =
@@ -559,9 +583,9 @@ theorem _root_.ContMDiffMap.homologyPeriodHom_circleLogDeriv (u : C^∞⟮I, M; 
     AddMonoidHom.comp_apply, u.homologyPeriodHom_mlogDeriv_eq_circlePeriodHom]
   simp
 
-/-- **Closed real forms with periods in `2πℤ` are real logarithmic derivatives.** A smooth closed
-real `1`-form whose integrals over singular `1`-cycles lie in `2πℤ` is `circleLogDeriv u` for a
-smooth map `u : M → U(1)`. -/
+/-- *Closed real forms with periods in $`2\pi\mathbb{Z}` are real logarithmic derivatives.* A smooth
+closed real $`1`-form whose integrals over singular $`1`-cycles lie in $`2\pi\mathbb{Z}` is
+$`\operatorname{circleLogDeriv}(u)` for a smooth map $`u : M \to U(1)`. -/
 theorem exists_circleLogDeriv_eq {φ : SmoothForm I M ℝ 1} (hclosed : mextDeriv φ.val = 0)
     (hper : ∀ c, ∃ n : ℤ, homologyPeriodHom φ.val c = n * (2 * π)) :
     ∃ u : C^∞⟮I, M; 𝓡 1, Circle⟯, u.circleLogDeriv = φ := by
@@ -587,8 +611,8 @@ theorem exists_circleLogDeriv_eq {φ : SmoothForm I M ℝ 1} (hclosed : mextDeri
 namespace deRhamCohomology
 
 variable (I M) in
-/-- The lattice `2π H¹(M; ℤ)` in the first de Rham cohomology: the classes whose periods on every
-singular `1`-cycle lie in `2πℤ`. -/
+/-- The lattice $`2\pi H^1(M; \mathbb{Z})` in the first de Rham cohomology: the classes whose
+periods on every singular $`1`-cycle lie in $`2\pi\mathbb{Z}`. -/
 def circlePeriodLattice : AddSubgroup (deRhamCohomology I M 1) where
   carrier := {c | ∀ z, ∃ n : ℤ, homologyPeriod c z = n * (2 * π)}
   add_mem' {c d} hc hd z := by
@@ -605,9 +629,9 @@ theorem mem_circlePeriodLattice_iff {c : deRhamCohomology I M 1} :
     c ∈ circlePeriodLattice I M ↔ ∀ z, ∃ n : ℤ, homologyPeriod c z = n * (2 * π) :=
   Iff.rfl
 
-/-- **The lattice `2π H¹(M; ℤ)` consists of the classes of real logarithmic derivatives.** The de
-Rham class of a closed `1`-form lies in `2π H¹(M; ℤ)` exactly when the form is the real
-logarithmic derivative of a smooth circle-valued map. -/
+/-- *The lattice $`2\pi H^1(M; \mathbb{Z})` consists of the classes of real logarithmic
+derivatives.* The de Rham class of a closed $`1`-form lies in $`2\pi H^1(M; \mathbb{Z})` exactly
+when the form is the real logarithmic derivative of a smooth circle-valued map. -/
 theorem mk_mem_circlePeriodLattice_iff {a : closedForms I M 1} :
     mk I 1 a ∈ circlePeriodLattice I M ↔
       ∃ u : C^∞⟮I, M; 𝓡 1, Circle⟯, u.circleLogDeriv = a.val := by
@@ -618,22 +642,24 @@ theorem mk_mem_circlePeriodLattice_iff {a : closedForms I M 1} :
 /-! ### The classes of the real logarithmic derivatives -/
 
 omit [FiniteDimensional ℝ E] [T2Space M] in
-/-- The **class of the real logarithmic derivative** `-i dlog u` of a smooth circle-valued map, in
-the first de Rham cohomology. A gauge transformation `u` changes the closed part of a connection
-form `i b` on a Hermitian line bundle by a multiple of `-i dlog u`, so its harmonic part by a
-multiple of this class. -/
+/-- The *class of the real logarithmic derivative* $`-i \operatorname{dlog}(u)` of a smooth
+circle-valued map, in the first de Rham cohomology. A gauge transformation {lean}`u` changes the
+closed part of a connection form $`i b` on a Hermitian line bundle by a multiple of
+$`-i \operatorname{dlog}(u)`, so its harmonic part by a multiple of this class. -/
 def _root_.ContMDiffMap.circleLogDerivClass (u : C^∞⟮I, M; 𝓡 1, Circle⟯) :
     deRhamCohomology I M 1 :=
   mk I 1 ⟨u.circleLogDeriv, (mem_closedForms I _).mpr u.mextDeriv_circleLogDeriv⟩
 
 omit [FiniteDimensional ℝ E] [T2Space M] in
-/-- The class of `-i dlog u` is the de Rham class of the closed form `-i dlog u`. -/
+/-- The class of $`-i \operatorname{dlog}(u)` is the de Rham class of the closed form
+$`-i \operatorname{dlog}(u)`. -/
 theorem _root_.ContMDiffMap.circleLogDerivClass_def (u : C^∞⟮I, M; 𝓡 1, Circle⟯) :
     u.circleLogDerivClass =
       mk I 1 ⟨u.circleLogDeriv, (mem_closedForms I _).mpr u.mextDeriv_circleLogDeriv⟩ := by
   rw [ContMDiffMap.circleLogDerivClass]
 
-/-- The periods of the class of `-i dlog u` are `2π` times the periods of `u`. -/
+/-- The periods of the class of $`-i \operatorname{dlog}(u)` are $`2\pi` times the periods of
+{lean}`u`. -/
 @[simp]
 theorem homologyPeriod_circleLogDerivClass (u : C^∞⟮I, M; 𝓡 1, Circle⟯)
     (c : ((singularChains ℤ).obj (.of M)).homology 1) :
@@ -641,7 +667,8 @@ theorem homologyPeriod_circleLogDerivClass (u : C^∞⟮I, M; 𝓡 1, Circle⟯)
   rw [ContMDiffMap.circleLogDerivClass_def, homologyPeriod_mk,
     u.homologyPeriodHom_circleLogDeriv]
 
-/-- The class of `-i dlog u` vanishes exactly when `u` has trivial periods. -/
+/-- The class of $`-i \operatorname{dlog}(u)` vanishes exactly when {lean}`u` has trivial periods.
+-/
 @[simp]
 theorem _root_.ContMDiffMap.circleLogDerivClass_eq_zero_iff {u : C^∞⟮I, M; 𝓡 1, Circle⟯} :
     u.circleLogDerivClass = 0 ↔ circlePeriodHom I M u = 1 := by
@@ -649,15 +676,15 @@ theorem _root_.ContMDiffMap.circleLogDerivClass_eq_zero_iff {u : C^∞⟮I, M; �
     AddMonoidHom.ext_iff]
   simp [Real.pi_ne_zero]
 
-/-- The class of `-i dlog u` lies in the lattice `2π H¹(M; ℤ)`. -/
+/-- The class of $`-i \operatorname{dlog}(u)` lies in the lattice $`2\pi H^1(M; \mathbb{Z})`. -/
 theorem _root_.ContMDiffMap.circleLogDerivClass_mem_circlePeriodLattice
     (u : C^∞⟮I, M; 𝓡 1, Circle⟯) : u.circleLogDerivClass ∈ circlePeriodLattice I M := by
   rw [ContMDiffMap.circleLogDerivClass_def, mk_mem_circlePeriodLattice_iff]
   exact ⟨u, rfl⟩
 
-/-- **The lattice `2π H¹(M; ℤ)` consists of the classes of `-i dlog u`.** A class lies in the
-lattice exactly when it is the class of the real logarithmic derivative of a smooth circle-valued
-map. -/
+/-- *The lattice $`2\pi H^1(M; \mathbb{Z})` consists of the classes of
+$`-i \operatorname{dlog}(u)`.* A class lies in the lattice exactly when it is the class of the real
+logarithmic derivative of a smooth circle-valued map. -/
 theorem mem_circlePeriodLattice_iff_exists_circleLogDerivClass_eq {c : deRhamCohomology I M 1} :
     c ∈ circlePeriodLattice I M ↔ ∃ u : C^∞⟮I, M; 𝓡 1, Circle⟯, u.circleLogDerivClass = c := by
   refine ⟨fun hc ↦ ?_, fun ⟨u, hu⟩ ↦ hu ▸ u.circleLogDerivClass_mem_circlePeriodLattice⟩
@@ -668,7 +695,8 @@ theorem mem_circlePeriodLattice_iff_exists_circleLogDerivClass_eq {c : deRhamCoh
   exact congrArg (mk I 1) (Subtype.ext hu)
 
 omit [FiniteDimensional ℝ E] [T2Space M] in
-/-- The class of `-i dlog (u v)` is the sum of the classes of `-i dlog u` and `-i dlog v`. -/
+/-- The class of $`-i \operatorname{dlog}(u v)` is the sum of the classes of
+$`-i \operatorname{dlog}(u)` and $`-i \operatorname{dlog}(v)`. -/
 @[simp]
 theorem _root_.ContMDiffMap.circleLogDerivClass_mul (u v : C^∞⟮I, M; 𝓡 1, Circle⟯) :
     (u * v).circleLogDerivClass = u.circleLogDerivClass + v.circleLogDerivClass := by
@@ -678,8 +706,8 @@ theorem _root_.ContMDiffMap.circleLogDerivClass_mul (u v : C^∞⟮I, M; 𝓡 1,
   exact Subtype.ext (ContMDiffMap.circleLogDeriv_mul u v)
 
 omit [FiniteDimensional ℝ E] [T2Space M] in
-/-- **The identity component acts trivially on classes.** The class of `-i dlog (exp (i f)) = df`
-vanishes. -/
+/-- *The identity component acts trivially on classes.* The class of
+$`-i \operatorname{dlog}(\exp(i f)) = df` vanishes. -/
 @[simp]
 theorem _root_.ContMDiffMap.circleLogDerivClass_circleExp (f : C^∞⟮I, M; ℝ⟯) :
     f.circleExp.circleLogDerivClass = 0 := by
@@ -688,7 +716,7 @@ theorem _root_.ContMDiffMap.circleLogDerivClass_circleExp (f : C^∞⟮I, M; ℝ
   exact LinearMap.mem_range_self _ _
 
 omit [FiniteDimensional ℝ E] [T2Space M] in
-/-- The class of `-i dlog` of a constant circle-valued map vanishes. -/
+/-- The class of $`-i \operatorname{dlog}` of a constant circle-valued map vanishes. -/
 @[simp]
 theorem _root_.ContMDiffMap.circleLogDerivClass_const (z : Circle) :
     (ContMDiffMap.const z : C^∞⟮I, M; 𝓡 1, Circle⟯).circleLogDerivClass = 0 := by
@@ -702,11 +730,11 @@ end deRhamCohomology
 
 omit [FiniteDimensional ℝ E] [T2Space M] in
 variable (I M) in
-/-- **The action of the gauge group on the first de Rham cohomology.** The homomorphism
-`u ↦ [-i dlog u]` from the group of smooth circle-valued maps to the first de Rham cohomology,
-written multiplicatively. Its kernel is the kernel of the period map
-(`TauCeti.ker_circleLogDerivClassHom`) and its image is the lattice `2π H¹(M; ℤ)`
-(`TauCeti.range_circleLogDerivClassHom`). -/
+/-- *The action of the gauge group on the first de Rham cohomology.* The homomorphism
+$`u \mapsto [-i \operatorname{dlog}(u)]` from the group of smooth circle-valued maps to the first de
+Rham cohomology, written multiplicatively. Its kernel is the kernel of the period map
+({forward}`TauCeti.ker_circleLogDerivClassHom`) and its image is the lattice
+$`2\pi H^1(M; \mathbb{Z})` ({forward}`TauCeti.range_circleLogDerivClassHom`). -/
 def circleLogDerivClassHom :
     C^∞⟮I, M; 𝓡 1, Circle⟯ →* Multiplicative (deRhamCohomology I M 1) :=
   MonoidHom.mk' (fun u ↦ .ofAdd u.circleLogDerivClass) fun u v ↦ by
@@ -723,15 +751,16 @@ private theorem toAdd_circleLogDerivClassHom_apply (u : C^∞⟮I, M; 𝓡 1, Ci
     (circleLogDerivClassHom I M u).toAdd = u.circleLogDerivClass := by
   rw [circleLogDerivClassHom_apply, toAdd_ofAdd]
 
-/-- The kernel of `u ↦ [-i dlog u]` is the kernel of the period map: the class vanishes exactly
-when the periods do. -/
+/-- The kernel of $`u \mapsto [-i \operatorname{dlog}(u)]` is the kernel of the period map: the
+class vanishes exactly when the periods do. -/
 theorem ker_circleLogDerivClassHom :
     (circleLogDerivClassHom I M).ker = (circlePeriodHom I M).ker := by
   ext u
   rw [MonoidHom.mem_ker, MonoidHom.mem_ker, circleLogDerivClassHom_apply, ofAdd_eq_one,
     ContMDiffMap.circleLogDerivClass_eq_zero_iff]
 
-/-- **The image of `u ↦ [-i dlog u]` is the lattice `2π H¹(M; ℤ)`.** -/
+/-- *The image of $`u \mapsto [-i \operatorname{dlog}(u)]` is the lattice
+$`2\pi H^1(M; \mathbb{Z})`.* -/
 theorem range_circleLogDerivClassHom :
     (circleLogDerivClassHom I M).range = (deRhamCohomology.circlePeriodLattice I M).toSubgroup := by
   ext c
@@ -741,14 +770,15 @@ theorem range_circleLogDerivClassHom :
   exact exists_congr fun u ↦ ⟨fun h ↦ by rw [← h, toAdd_ofAdd], fun h ↦ by rw [h, ofAdd_toAdd]⟩
 
 omit [FiniteDimensional ℝ E] [T2Space M] in
-/-- The class of `-i dlog 1` vanishes. -/
+/-- The class of $`-i \operatorname{dlog}(1)` vanishes. -/
 @[simp]
 theorem _root_.ContMDiffMap.circleLogDerivClass_one :
     (1 : C^∞⟮I, M; 𝓡 1, Circle⟯).circleLogDerivClass = 0 := by
   rw [← toAdd_circleLogDerivClassHom_apply, map_one, toAdd_one]
 
 omit [FiniteDimensional ℝ E] [T2Space M] in
-/-- The class of `-i dlog u⁻¹` is the negative of the class of `-i dlog u`. -/
+/-- The class of $`-i \operatorname{dlog}(u^{-1})` is the negative of the class of
+$`-i \operatorname{dlog}(u)`. -/
 @[simp]
 theorem _root_.ContMDiffMap.circleLogDerivClass_inv (u : C^∞⟮I, M; 𝓡 1, Circle⟯) :
     u⁻¹.circleLogDerivClass = -u.circleLogDerivClass := by
@@ -756,7 +786,8 @@ theorem _root_.ContMDiffMap.circleLogDerivClass_inv (u : C^∞⟮I, M; 𝓡 1, C
     toAdd_circleLogDerivClassHom_apply]
 
 omit [FiniteDimensional ℝ E] [T2Space M] in
-/-- The class of `-i dlog (u ^ k)` is `k` times the class of `-i dlog u`. -/
+/-- The class of $`-i \operatorname{dlog}(u^k)` is {lean}`k` times the class of
+$`-i \operatorname{dlog}(u)`. -/
 @[simp]
 theorem _root_.ContMDiffMap.circleLogDerivClass_zpow (u : C^∞⟮I, M; 𝓡 1, Circle⟯) (k : ℤ) :
     (u ^ k).circleLogDerivClass = k • u.circleLogDerivClass := by
@@ -764,7 +795,7 @@ theorem _root_.ContMDiffMap.circleLogDerivClass_zpow (u : C^∞⟮I, M; 𝓡 1, 
     toAdd_circleLogDerivClassHom_apply]
 
 omit [FiniteDimensional ℝ E] [T2Space M] in
-/-- The class of `-i dlog` of a finite product is the sum of the classes. -/
+/-- The class of $`-i \operatorname{dlog}` of a finite product is the sum of the classes. -/
 @[simp]
 theorem _root_.ContMDiffMap.circleLogDerivClass_prod {ι : Type*} (s : Finset ι)
     (u : ι → C^∞⟮I, M; 𝓡 1, Circle⟯) :

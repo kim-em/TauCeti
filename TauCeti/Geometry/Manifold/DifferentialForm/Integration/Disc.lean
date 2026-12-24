@@ -10,60 +10,69 @@ public import TauCeti.Topology.Homotopy.HomotopyGroup.LoopSpace
 import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 import TauCeti.Geometry.Manifold.Instances.Icc
 import TauCeti.Topology.Homotopy.GenLoop.Homotopic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrals of closed two-forms over two discs bounding the same loop
 
-Let `γ` be a loop in a manifold `M` based at `x`. A **smooth disc** bounding `γ`
-(`TauCeti.IsSmoothDisc`) is a smooth map `D : ℝ × ℝ → M`, `1`-periodic in its second
-coordinate, which is the constant loop at `x` along `s = 0`, the loop `γ` along `s = 1`, and
-sends the seam `t = 0` of the unit square to `x`. These are the discs `(s, t) ↦ D (s, t)` of
-the capped action `TauCeti.cappedLoopAction`, with centre `x`, whose seam stays at the base
-point. Read from `s = 1` to `s = 0`, such a disc is a path in the loop space `Ω M x` from `γ`
-to the constant loop (`TauCeti.IsSmoothDisc.loopPath`).
+Let $`\gamma` be a loop in a manifold $`M` based at $`x`. A *smooth disc* bounding $`\gamma`
+({forward}`TauCeti.IsSmoothDisc`) is a smooth map $`D : \mathbb{R} \times \mathbb{R} \to M`,
+$`1`-periodic in its second coordinate, which is the constant loop at $`x` along $`s = 0`, the loop
+$`\gamma` along $`s = 1`, and sends the seam $`t = 0` of the unit square to $`x`. These are the
+discs $`(s, t) \mapsto D (s, t)` of the capped action
+{name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.ContractibleAction.Capped")}`TauCeti.cappedLoopAction`,
+with centre $`x`, whose seam stays at the base point. Read from $`s = 1` to $`s = 0`, such a disc is
+a path in the loop space $`\Omega M x` from $`\gamma` to the constant loop
+({forward}`TauCeti.IsSmoothDisc.loopPath`).
 
-Two discs `D` and `D'` bounding `γ` differ by a sphere: the double loop which runs `D` from its
-centre to `γ` and then `D'` back to its centre, `D.loopPath⁻¹ ⬝ D'.loopPath`, represents an
-element of `π₂(M, x)` through `HomotopyGroup.fundamentalGroupLoopSpaceMulEquiv`. The main result
-of this file computes the integral `TauCeti.sphereIntegral` of a closed `C¹` two-form `φ` over
-this element on a compact boundaryless manifold:
+Two discs $`D` and $`D'` bounding $`\gamma` differ by a sphere: the double loop which runs $`D` from
+its centre to $`\gamma` and then $`D'` back to its centre, the reversed path
+{forward}`TauCeti.IsSmoothDisc.loopPath` of $`D` followed by the path loopPath of $`D'`, represents
+an element of $`\pi_2(M, x)` through {name}`HomotopyGroup.fundamentalGroupLoopSpaceMulEquiv`. The
+main result of this file computes the integral {name}`TauCeti.sphereIntegral` of a closed $`C^1`
+two-form $`\varphi` over this element on a compact boundaryless manifold:
 
-`∫_{D⁻¹ ⬝ D'} φ = ∫_D φ - ∫_{D'} φ`
+$`\int_{D^{-1} \cdot D'} \varphi = \int_D \varphi - \int_{D'} \varphi`
 
-(`TauCeti.IsSmoothDisc.sphereIntegral_loopPath_symm_trans`), the integrals of `D` and `D'` being
-taken over the unit square (`TauCeti.rectangleIntegral`).
+({forward}`TauCeti.IsSmoothDisc.sphereIntegral_loopPath_symm_trans`), the integrals of $`D` and
+$`D'` being taken over the unit square ({name}`TauCeti.rectangleIntegral`).
 
-The double loop is only continuous, so the integral over its class is computed on a smooth
-sphere representing it. Gluing `D` to `D'` run backwards along their common edge `γ`
-(`TauCeti.rectangleTrans`) gives a smooth map whose integral is `∫_D φ - ∫_{D'} φ`
-(`TauCeti.rectangleIntegral_rectangleTrans`). Reparametrizing both of its coordinates by a
-smooth profile `τ` (`TauCeti.collaredSmoothTransitionUnit`) that is `0` on `(-∞, 1/4]` and `1`
-on `[3/4, ∞)` makes it constant equal to `x` off `[1/4, 3/4]²`, so a smooth sphere in the sense
-of `TauCeti.IsSmoothSphere`. The reparametrization does not change the integral, by homotopy
-invariance along the straight-line homotopy of parameters
-(`TauCeti.rectangleIntegral_eq_of_homotopy`); and the generalized loop of the sphere is that of
-the double loop with its two cube coordinates reparametrized by self-maps of the unit interval
-fixing `0` and `1`, which does not change its class (`GenLoop.homotopic_of_forall_apply_eq_comp`).
+The double loop is only continuous, so the integral over its class is computed on a smooth sphere
+representing it. Gluing $`D` to $`D'` run backwards along their common edge $`\gamma`
+({name}`TauCeti.rectangleTrans`) gives a smooth map whose integral is
+$`\int_D \varphi - \int_{D'} \varphi` ({name}`TauCeti.rectangleIntegral_rectangleTrans`).
+Reparametrizing both of its coordinates by a smooth profile $`\tau`
+({name}`TauCeti.collaredSmoothTransitionUnit`) that is $`0` on $`(-\infty, 1/4]` and $`1` on
+$`[3/4, \infty)` makes it constant equal to $`x` off $`[1/4, 3/4]^2`, so a smooth sphere in the
+sense of {name}`TauCeti.IsSmoothSphere`. The reparametrization does not change the integral, by
+homotopy invariance along the straight-line homotopy of parameters
+({name}`TauCeti.rectangleIntegral_eq_of_homotopy`); and the generalized loop of the sphere is that
+of the double loop with its two cube coordinates reparametrized by self-maps of the unit interval
+fixing $`0` and $`1`, which does not change its class
+({name}`GenLoop.homotopic_of_forall_apply_eq_comp`).
 
 ## Main definitions
 
-* `TauCeti.IsSmoothDisc I γ D`: `D` is a smooth disc bounding the based loop `γ`.
-* `TauCeti.IsSmoothDisc.loopPath`: a smooth disc as a path in the loop space, from `γ` to the
-  constant loop.
+* {forward}`TauCeti.IsSmoothDisc`: for a model with corners $`I`, $`D` is a smooth disc bounding
+  the based loop $`\gamma`.
+* {forward}`TauCeti.IsSmoothDisc.loopPath`: a smooth disc as a path in the loop space, from
+  $`\gamma` to the constant loop.
 
 ## Main results
 
-* `TauCeti.IsSmoothDisc.apply_zero_eq`, `TauCeti.IsSmoothDisc.apply_one_eq`: a disc is constant
-  along the whole line `s = 0`, and two discs bounding the same loop agree along the whole line
-  `s = 1`.
-* `TauCeti.IsSmoothDisc.sphereIntegral_loopPath_symm_trans`: the integral of a closed form over
-  the sphere by which two smooth discs differ is the difference of their integrals.
+* {forward}`TauCeti.IsSmoothDisc.apply_zero_eq`, {forward}`TauCeti.IsSmoothDisc.apply_one_eq`: a
+  disc is constant along the whole line $`s = 0`, and two discs bounding the same loop agree along
+  the whole line $`s = 1`.
+* {forward}`TauCeti.IsSmoothDisc.sphereIntegral_loopPath_symm_trans`: the integral of a closed form
+  over the sphere by which two smooth discs differ is the difference of their integrals.
 
 ## References
 
-* R. Bott and L. W. Tu, *Differential Forms in Algebraic Topology*, GTM 82, Springer, 1982, §4
+* R. Bott and L. W. Tu, _Differential Forms in Algebraic Topology_, GTM 82, Springer, 1982, §4
   (homotopy invariance of integrals of closed forms).
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS, 2012,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS, 2012,
   Section 11.1 (the symplectic area of spherical classes and capped loops).
 -/
 
@@ -81,26 +90,27 @@ variable {E H M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topologic
   [NormedAddCommGroup F] [NormedSpace ℝ F] {x : M}
 
 variable (I) in
-/-- A **smooth disc** bounding a loop `γ` based at `x`: a smooth map `D` of the plane,
-`1`-periodic in its second coordinate, which is the constant loop at `x` along `s = 0` (its
-centre), the loop `γ` along `s = 1`, and sends the seam `t = 0` of the unit square to `x`. -/
+/-- A *smooth disc* bounding a loop {lean}`γ` based at {lean}`x`: a smooth map {lean}`D` of the
+plane, $`1`-periodic in its second coordinate, which is the constant loop at {lean}`x` along
+$`s = 0` (its centre), the loop {lean}`γ` along $`s = 1`, and sends the seam $`t = 0` of the unit
+square to {lean}`x`. -/
 structure IsSmoothDisc (γ : Path x x) (D : ℝ × ℝ → M) : Prop where
   /-- The disc is smooth. -/
   contMDiff : ContMDiff 𝓘(ℝ, ℝ × ℝ) I ∞ D
-  /-- The disc is `1`-periodic in its second coordinate. -/
+  /-- The disc is $`1`-periodic in its second coordinate. -/
   apply_add_one : ∀ z : ℝ × ℝ, D (z.1, z.2 + 1) = D z
-  /-- The disc is the constant loop at `x` along `s = 0`. -/
+  /-- The disc is the constant loop at {lean}`x` along $`s = 0`. -/
   apply_zero : ∀ t : unitInterval, D (0, t) = x
-  /-- The disc is the loop `γ` along `s = 1`. -/
+  /-- The disc is the loop {lean}`γ` along $`s = 1`. -/
   apply_one : ∀ t : unitInterval, D (1, t) = γ t
-  /-- The seam `t = 0` of the unit square stays at `x`. -/
+  /-- The seam $`t = 0` of the unit square stays at {lean}`x`. -/
   apply_seam : ∀ s : unitInterval, D (s, 0) = x
 
 namespace IsSmoothDisc
 
 variable {γ : Path x x} {D D' : ℝ × ℝ → M}
 
-/-- The other edge `t = 1` of the unit square stays at `x` too. -/
+/-- The other edge $`t = 1` of the unit square stays at {lean}`x` too. -/
 theorem apply_seam_one (hD : IsSmoothDisc I γ D) (s : unitInterval) : D (s, 1) = x := by
   simpa using (hD.apply_add_one (s, 0)).trans (hD.apply_seam s)
 
@@ -109,19 +119,19 @@ theorem apply_fract (hD : IsSmoothDisc I γ D) (s t : ℝ) : D (s, Int.fract t) 
   simpa using Function.Periodic.sub_int_mul_eq (f := fun t ↦ D (s, t)) (c := 1) (x := t)
     (fun t ↦ hD.apply_add_one (s, t)) ⌊t⌋
 
-/-- A disc is the constant loop at `x` along the whole line `s = 0`. -/
+/-- A disc is the constant loop at {lean}`x` along the whole line $`s = 0`. -/
 theorem apply_zero_eq (hD : IsSmoothDisc I γ D) (t : ℝ) : D (0, t) = x := by
   rw [← hD.apply_fract, hD.apply_zero ⟨_, unitInterval.fract_mem t⟩]
 
-/-- Two discs bounding the same loop agree along the whole line `s = 1`. -/
+/-- Two discs bounding the same loop agree along the whole line $`s = 1`. -/
 theorem apply_one_eq (hD : IsSmoothDisc I γ D) (hD' : IsSmoothDisc I γ D') (t : ℝ) :
     D (1, t) = D' (1, t) := by
   rw [← hD.apply_fract, ← hD'.apply_fract, hD.apply_one ⟨_, unitInterval.fract_mem t⟩,
     hD'.apply_one ⟨_, unitInterval.fract_mem t⟩]
 
-/-- A smooth disc as a path in the loop space `Ω M x`: at time `s` it is the loop
-`t ↦ D (1 - s, t)`, running from the loop `γ` that `D` bounds to the constant loop at its
-centre. -/
+/-- A smooth disc as a path in the loop space $`\Omega M x`: at time $`s` it is the loop
+$`t \mapsto D (1 - s, t)`, running from the loop {lean}`γ` that {lean}`D` bounds to the constant
+loop at its centre. -/
 def loopPath (hD : IsSmoothDisc I γ D) : Path γ (Path.refl x) where
   toFun s :=
     { toFun t := D (unitInterval.symm s, t)
@@ -143,13 +153,13 @@ end IsSmoothDisc
 
 section Glue
 
-/-- The reversal `(s, t) ↦ (1 - s, t)` of the first coordinate. -/
+/-- The reversal $`(s, t) \mapsto (1 - s, t)` of the first coordinate. -/
 private def rev : ℝ × ℝ → ℝ × ℝ :=
   Prod.map (fun s ↦ 1 - s) id
 
 variable {γ : Path x x} {D D' : ℝ × ℝ → M}
 
-/-- `D` followed by `D'` run backwards, glued along their common edge `γ`. -/
+/-- {lean}`D` followed by {lean}`D'` run backwards, glued along their common edge $`\gamma`. -/
 private def discGlue (D D' : ℝ × ℝ → M) : ℝ × ℝ → M :=
   rectangleTrans D (D' ∘ rev)
 
@@ -163,7 +173,7 @@ private theorem contMDiff_discGlue (hD : IsSmoothDisc I γ D) (hD' : IsSmoothDis
     (hD'.contMDiff.comp ((contDiff_const.sub contDiff_id).prodMap contDiff_id).contMDiff)
     (discGlue_hyp hD hD')
 
-/-- The glued map sends both edges `t = 0` and `t = 1` of the strip to `x`. -/
+/-- The glued map sends both edges $`t = 0` and $`t = 1` of the strip to {lean}`x`. -/
 private theorem discGlue_apply_seam (hD : IsSmoothDisc I γ D) (hD' : IsSmoothDisc I γ D')
     (s : ℝ) {t : ℝ} (ht : t = 0 ∨ t = 1) : discGlue D D' (s, t) = x := by
   have hβ (r : ℝ) : Real.smoothTransition r ∈ unitInterval :=
@@ -180,7 +190,8 @@ private theorem discGlue_apply_seam (hD : IsSmoothDisc I γ D) (hD' : IsSmoothDi
     · exact hD'.apply_seam ⟨_, h1β _⟩
     · exact hD'.apply_seam_one ⟨_, h1β _⟩
 
-/-- The glued map is the constant loop at `x` along `s = 0` and `s = 1`, on the unit interval. -/
+/-- The glued map is the constant loop at {lean}`x` along $`s = 0` and $`s = 1`, on the unit
+interval. -/
 private theorem discGlue_apply_end (hD : IsSmoothDisc I γ D) (hD' : IsSmoothDisc I γ D')
     {s : ℝ} (hs : s = 0 ∨ s = 1) {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) : discGlue D D' (s, t) = x := by
   rcases hs with rfl | rfl
@@ -188,7 +199,8 @@ private theorem discGlue_apply_end (hD : IsSmoothDisc I γ D) (hD' : IsSmoothDis
   · simpa [discGlue, rev] using hD'.apply_zero ⟨t, ht⟩
 
 /-- The sphere glued from two discs: the glued map with both coordinates reparametrized by the
-profile `τ = collaredSmoothTransitionUnit`, constant equal to `x` off `[1/4, 3/4]²`. -/
+profile {forward_lean}`τ = collaredSmoothTransitionUnit`, constant equal to $`x` off
+$`[1/4, 3/4]^2`. -/
 private def discSphere (D D' : ℝ × ℝ → M) (z : ℝ × ℝ) : M :=
   discGlue D D' (collaredSmoothTransitionUnit z.1, collaredSmoothTransitionUnit z.2)
 
@@ -207,7 +219,7 @@ private theorem isSmoothSphere_discSphere (hD : IsSmoothDisc I γ D)
   · exact discGlue_apply_end hD hD' (hvert hz) (collaredSmoothTransitionUnit _).property
   · exact discGlue_apply_seam hD hD' _ (hvert hz)
 
-/-- Reparametrizing the glued map by the profile `τ` does not change its integral. -/
+/-- Reparametrizing the glued map by the profile $`\tau` does not change its integral. -/
 private theorem rectangleIntegral_discSphere [IsManifold I 2 M]
     {φ : RoughForm I M F 2} (hφ : IsSmoothForm I 1 φ) (hdφ : mextDeriv φ = 0)
     (hD : IsSmoothDisc I γ D) (hD' : IsSmoothDisc I γ D') :
@@ -245,7 +257,8 @@ private theorem rectangleIntegral_discSphere [IsManifold I 2 M]
   have hΦ₀ : (fun z ↦ Φ (z, 0)) = discGlue D D' := funext fun z ↦ by simp [Φ]
   rwa [hΦ₁, hΦ₀] at key
 
-/-- The integral over the glued map is the integral over `D` minus the integral over `D'`. -/
+/-- The integral over the glued map is the integral over {lean}`D` minus the integral over
+{lean}`D'`. -/
 private theorem rectangleIntegral_discGlue [IsManifold I 1 M] {φ : RoughForm I M F 2}
     (hφ : IsSmoothForm I 0 φ) (hD : IsSmoothDisc I γ D) (hD' : IsSmoothDisc I γ D') :
     rectangleIntegral φ (discGlue D D') (0, 0) (1, 1) =
@@ -263,8 +276,9 @@ namespace IsSmoothDisc
 
 variable {γ : Path x x} {D D' : ℝ × ℝ → M}
 
-/-- The parameter of the double loop `D⁻¹ ⬝ D'` at which the glued map `discGlue D D'` reads its
-value at `w ∈ [0, 1]`: `(β(3 w) + β(3 w - 2)) / 2` for `β = Real.smoothTransition`. -/
+/-- The parameter of the double loop $`D^{-1} \cdot D'` at which the glued map
+$`\operatorname{discGlue}(D, D')` reads its value at $`w \in [0, 1]`:
+$`(\beta(3 w) + \beta(3 w - 2)) / 2` for {forward_lean}`β = Real.smoothTransition`. -/
 private def glueParam (w : ℝ) : ℝ :=
   (Real.smoothTransition (3 * w) + Real.smoothTransition (3 * w - 2)) / 2
 
@@ -281,18 +295,19 @@ private theorem glueParam_zero : glueParam 0 = 0 := by
 private theorem glueParam_one : glueParam 1 = 1 := by
   norm_num [glueParam, Real.smoothTransition.one_of_one_le]
 
-/-- The self-map `w ↦ glueParam (τ w)` of the unit interval. -/
+/-- The self-map $`w \mapsto \operatorname{glueParam}(\tau(w))` of the unit interval. -/
 private def sphereParam₁ : C(unitInterval, unitInterval) :=
   ⟨fun w ↦ ⟨glueParam (collaredSmoothTransitionUnit w), glueParam_mem _⟩, by
     refine Continuous.subtype_mk ?_ _
     unfold glueParam
     fun_prop⟩
 
-/-- The self-map `τ` of the unit interval. -/
+/-- The self-map $`\tau` of the unit interval. -/
 private def sphereParam₂ : C(unitInterval, unitInterval) :=
   ⟨fun w ↦ collaredSmoothTransitionUnit w, by fun_prop⟩
 
-/-- The glued sphere is the double loop `D⁻¹ ⬝ D'` with its cube coordinates reparametrized. -/
+/-- The glued sphere is the double loop $`D^{-1} \cdot D'` with its cube coordinates reparametrized.
+-/
 private theorem discSphere_eq (hD : IsSmoothDisc I γ D) (hD' : IsSmoothDisc I γ D')
     (z : Fin 2 → unitInterval) :
     discSphere D D' ((z 0 : ℝ), (z 1 : ℝ)) =
@@ -344,11 +359,11 @@ private theorem discSphere_eq (hD : IsSmoothDisc I γ D) (hD' : IsSmoothDisc I �
 variable [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M] [CompactSpace M]
   [T2Space M]
 
-/-- **The integral over the sphere by which two discs differ.** For a closed `C¹` two-form `φ` on
-a compact manifold and two smooth discs `D` and `D'` bounding the same loop `γ`, the integral of
-`φ` over the class in `π₂(M, x)` of the double loop `D⁻¹ ⬝ D'`, which runs from the centre of `D`
-to `γ` and then back to the centre of `D'`, is the integral of `φ` over `D` minus its integral
-over `D'`. -/
+/-- *The integral over the sphere by which two discs differ.* For a closed $`C^1` two-form {lean}`φ`
+on a compact manifold and two smooth discs {lean}`D` and {lean}`D'` bounding the same loop
+{lean}`γ`, the integral of {lean}`φ` over the class in $`\pi_2(M, x)` of the double loop
+$`D^{-1} \cdot D'`, which runs from the centre of {lean}`D` to {lean}`γ` and then back to the centre
+of {lean}`D'`, is the integral of {lean}`φ` over {lean}`D` minus its integral over {lean}`D'`. -/
 theorem sphereIntegral_loopPath_symm_trans {φ : RoughForm I M F 2} (hφ : IsSmoothForm I 1 φ)
     (hdφ : mextDeriv φ = 0) (hD : IsSmoothDisc I γ D) (hD' : IsSmoothDisc I γ D') :
     sphereIntegral φ x (HomotopyGroup.fundamentalGroupLoopSpaceMulEquiv

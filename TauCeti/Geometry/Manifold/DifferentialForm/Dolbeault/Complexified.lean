@@ -7,54 +7,62 @@ module
 
 public import TauCeti.Topology.Algebra.Module.Alternating.BaseChange.AlmostComplexType
 public import TauCeti.Geometry.Manifold.DifferentialForm.Dolbeault.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `∂bar²` and `∂²` on complexified tangent vectors
+# $`\bar{\partial}^2` and $`\partial^2` on complexified tangent vectors
 
-Let `J` be a smooth almost complex structure on a manifold `M` and let `F` be a complex normed
-space. A complex-valued `k`-form at `x`, a real alternating map on `T_x M`, extends
-complex-multilinearly to the complexified tangent space `ℂ ⊗[ℝ] T_x M`; for one- and two-forms
-these are `ContinuousAlternatingMap.liftBaseChangeFinOne` and
-`ContinuousAlternatingMap.liftBaseChangeFinTwo`. The Nijenhuis tensor `N_J` extends
-complex-bilinearly by `LinearMap.BilinMap.baseChange`. The tangent vectors of type `(1,0)` and
-`(0,1)` at `x` are the `i`- and `-i`-eigenvectors of the complexification of `J`.
+Let $`J` be a smooth almost complex structure on a manifold $`M` and let $`F` be a complex normed
+space. A complex-valued $`k`-form at $`x`, a real alternating map on $`T_x M`, extends
+complex-multilinearly to the complexified tangent space $`\mathbb{C} \otimes_{\mathbb{R}} T_x M`;
+for one- and two-forms these are {name}`ContinuousAlternatingMap.liftBaseChangeFinOne` and
+{name}`ContinuousAlternatingMap.liftBaseChangeFinTwo`. The Nijenhuis tensor $`N_J` extends
+complex-bilinearly by {name}`LinearMap.BilinMap.baseChange`. The tangent vectors of type $`(1,0)`
+and $`(0,1)` at $`x` are the $`i`- and $`-i`-eigenvectors of the complexification of $`J`.
 
-For a smooth function `f`, the extensions of the squares of `∂bar` and `∂` are
-`∂bar ∂bar f(X, Y) = -∂f(N_J(X, Y)) / 4` and `∂∂f(X, Y) = -∂bar f(N_J(X, Y)) / 4`
-for all complexified tangent vectors `X` and `Y`, in particular for two vectors of type `(0,1)`,
-respectively `(1,0)`. Since `N_J` maps a vector of type `(1,0)` and any second vector to a vector
-of type `(0,1)`, and the extension of the `(1,0)`-form `∂f` vanishes on the vectors of type `(0,1)`
-(`TauCeti.SmoothForm.isOfType_one_zero_iff_eigenspace_le_ker`), `∂bar ∂bar f(X, Y)` vanishes as
-soon as `X` or `Y` has type `(1,0)`; symmetrically `∂∂f(X, Y)` vanishes as soon as `X` or `Y` has
-type `(0,1)`.
+For a smooth function $`f`, the extensions of the squares of $`\bar{\partial}` and $`\partial` are
+$`\bar{\partial}\bar{\partial} f(X, Y) = -\partial f(N_J(X, Y)) / 4` and
+$`\partial\partial f(X, Y) = -\bar{\partial} f(N_J(X, Y)) / 4` for all complexified tangent vectors
+$`X` and $`Y`, in particular for two vectors of type $`(0,1)`, respectively $`(1,0)`. Since $`N_J`
+maps a vector of type $`(1,0)` and any second vector to a vector of type $`(0,1)`, and the extension
+of the $`(1,0)`-form $`\partial f` vanishes on the vectors of type $`(0,1)`
+({name}`TauCeti.SmoothForm.isOfType_one_zero_iff_eigenspace_le_ker`),
+$`\bar{\partial}\bar{\partial} f(X, Y)` vanishes as soon as $`X` or $`Y` has type $`(1,0)`;
+symmetrically $`\partial\partial f(X, Y)` vanishes as soon as $`X` or $`Y` has type $`(0,1)`.
 
-On real tangent vectors `v` and `w` the same formulas read
-`∂bar ∂bar f(v, w) = -∂f(N_J(v, w)^(1,0)) / 4` and `∂∂f(v, w) = -∂bar f(N_J(v, w)^(0,1)) / 4`:
-the `(0,2)`-form `∂bar ∂bar f` takes the value `∂bar ∂bar f(v, w)` on the `(0,1)`-parts
-`v^(0,1)` and `w^(0,1)`, and `N_J(v^(0,1), w^(0,1)) = N_J(v, w)^(1,0)`, and symmetrically for
-`∂∂f`. With the normalization `N' = N_J / 4` of the Nijenhuis tensor the formulas read
-`∂bar ∂bar f(X, Y) = -∂f(N'(X, Y))` and `∂∂f(X, Y) = -∂bar f(N'(X, Y))`.
+On real tangent vectors $`v` and $`w` the same formulas read
+$`\bar{\partial}\bar{\partial} f(v, w) = -\partial f(N_J(v, w)^{1,0}) / 4` and
+$`\partial\partial f(v, w) = -\bar{\partial} f(N_J(v, w)^{0,1}) / 4`: the $`(0,2)`-form
+$`\bar{\partial}\bar{\partial} f` takes the value $`\bar{\partial}\bar{\partial} f(v, w)` on the
+$`(0,1)`-parts $`v^{0,1}` and $`w^{0,1}`, and $`N_J(v^{0,1}, w^{0,1}) = N_J(v, w)^{1,0}`, and
+symmetrically for $`\partial\partial f`. With the normalization $`N' = N_J / 4` of the Nijenhuis
+tensor the formulas read $`\bar{\partial}\bar{\partial} f(X, Y) = -\partial f(N'(X, Y))` and
+$`\partial\partial f(X, Y) = -\bar{\partial} f(N'(X, Y))`.
 
 ## Main declarations
 
-* `TauCeti.SmoothAlmostComplexStructure.liftBaseChangeFinTwo_delBar_delBar_apply`,
-  `TauCeti.SmoothAlmostComplexStructure.liftBaseChangeFinTwo_del_del_apply`: `∂bar²` and `∂²` on
-  functions through the complex-bilinear extension of the Nijenhuis tensor.
-* `TauCeti.SmoothAlmostComplexStructure.liftBaseChangeFinTwo_delBar_delBar_eq_zero_of_mem_left`
-  and its companions: the vanishing of `∂bar ∂bar f` and `∂∂f` off the vectors of type `(0,1)`,
-  respectively `(1,0)`.
-* `TauCeti.SmoothAlmostComplexStructure.delBar_delBar_apply_eq_liftBaseChangeFinOne_holomorphicPart`
+* {forward}`TauCeti.SmoothAlmostComplexStructure.liftBaseChangeFinTwo_delBar_delBar_apply`,
+  {forward}`TauCeti.SmoothAlmostComplexStructure.liftBaseChangeFinTwo_del_del_apply`:
+  $`\bar{\partial}^2` and $`\partial^2` on functions through the complex-bilinear extension of the
+  Nijenhuis tensor.
+* {forward}`TauCeti.SmoothAlmostComplexStructure.liftBaseChangeFinTwo_delBar_delBar_eq_zero_of_mem_left`
+  and its companions: the vanishing of $`\bar{\partial}\bar{\partial} f` and $`\partial\partial f`
+  off the vectors of type $`(0,1)`, respectively $`(1,0)`.
+* {forward}`TauCeti.SmoothAlmostComplexStructure.delBar_delBar_apply_eq_liftBaseChangeFinOne_holomorphicPart`
   and
-  `TauCeti.SmoothAlmostComplexStructure.del_del_apply_eq_liftBaseChangeFinOne_antiholomorphicPart`:
-  the formulas on real tangent vectors through their `(0,1)`- and `(1,0)`-parts.
-* In the namespace `TauCeti.SmoothAlmostComplexStructure`,
-  `liftBaseChangeFinTwo_delBar_delBar_apply_inv_four_smul_nijenhuis` and
-  `liftBaseChangeFinTwo_del_del_apply_inv_four_smul_nijenhuis`: the formulas for the
-  normalization `N' = N_J / 4`.
+  {forward}`TauCeti.SmoothAlmostComplexStructure.del_del_apply_eq_liftBaseChangeFinOne_antiholomorphicPart`:
+  the formulas on real tangent vectors through their $`(0,1)`- and $`(1,0)`-parts.
+* In the namespace {name}`TauCeti.SmoothAlmostComplexStructure`,
+  {forward (full := TauCeti.SmoothAlmostComplexStructure.liftBaseChangeFinTwo_delBar_delBar_apply_inv_four_smul_nijenhuis)}`liftBaseChangeFinTwo_delBar_delBar_apply_inv_four_smul_nijenhuis`
+  and
+  {forward (full := TauCeti.SmoothAlmostComplexStructure.liftBaseChangeFinTwo_del_del_apply_inv_four_smul_nijenhuis)}`liftBaseChangeFinTwo_del_del_apply_inv_four_smul_nijenhuis`:
+  the formulas for the normalization $`N' = N_J / 4`.
 
 ## References
 
-* Daniel Huybrechts, *Complex Geometry: An Introduction*, Universitext, Springer, 2005,
+* Daniel Huybrechts, _Complex Geometry: An Introduction_, Universitext, Springer, 2005,
   Sections 1.2 and 2.6.
 -/
 
@@ -72,16 +80,16 @@ variable {E H M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topologic
 
 namespace TauCeti
 
-/-! ### The squares of `∂bar` and `∂` on complexified tangent vectors -/
+/-! ### The squares of $`\bar{\partial}` and $`\partial` on complexified tangent vectors -/
 
 namespace SmoothAlmostComplexStructure
 
 variable [FiniteDimensional ℝ E] (J : SmoothAlmostComplexStructure I M)
 
-/-- **`∂bar²` on functions through the complexified Nijenhuis tensor.** For a smooth function `f`
-and complexified tangent vectors `X` and `Y`, in particular two vectors of type `(0,1)`,
-`∂bar ∂bar f(X, Y) = -∂f(N_J(X, Y)) / 4`, with the forms extended complex-multilinearly and `N_J`
-complex-bilinearly. -/
+/-- *$`\bar{\partial}^2` on functions through the complexified Nijenhuis tensor.* For a smooth
+function {lean}`f` and complexified tangent vectors {lean}`X` and {lean}`Y`, in particular two
+vectors of type $`(0,1)`, $`\bar{\partial}\bar{\partial} f(X, Y) = -\partial f(N_J(X, Y)) / 4`, with
+the forms extended complex-multilinearly and $`N_J` complex-bilinearly. -/
 theorem liftBaseChangeFinTwo_delBar_delBar_apply (f : SmoothForm I M F 0) (x : M)
     (X Y : ℂ ⊗[ℝ] TangentSpace I x) :
     ((J.delBar (J.delBar f)).val x).liftBaseChangeFinTwo ℂ X Y =
@@ -89,10 +97,10 @@ theorem liftBaseChangeFinTwo_delBar_delBar_apply (f : SmoothForm I M F 0) (x : M
         (BilinMap.baseChange ℂ (J.nijenhuis x).toLinearMap₁₂ X Y) :=
   ContinuousAlternatingMap.liftBaseChangeFinTwo_apply_of_eq_smul ℂ (J.delBar_delBar_apply f x) X Y
 
-/-- **`∂²` on functions through the complexified Nijenhuis tensor.** For a smooth function `f`
-and complexified tangent vectors `X` and `Y`, in particular two vectors of type `(1,0)`,
-`∂∂f(X, Y) = -∂bar f(N_J(X, Y)) / 4`, with the forms extended complex-multilinearly and `N_J`
-complex-bilinearly. -/
+/-- *$`\partial^2` on functions through the complexified Nijenhuis tensor.* For a smooth function
+{lean}`f` and complexified tangent vectors {lean}`X` and {lean}`Y`, in particular two vectors of
+type $`(1,0)`, $`\partial\partial f(X, Y) = -\bar{\partial} f(N_J(X, Y)) / 4`, with the forms
+extended complex-multilinearly and $`N_J` complex-bilinearly. -/
 theorem liftBaseChangeFinTwo_del_del_apply (f : SmoothForm I M F 0) (x : M)
     (X Y : ℂ ⊗[ℝ] TangentSpace I x) :
     ((J.del (J.del f)).val x).liftBaseChangeFinTwo ℂ X Y =
@@ -100,8 +108,9 @@ theorem liftBaseChangeFinTwo_del_del_apply (f : SmoothForm I M F 0) (x : M)
         (BilinMap.baseChange ℂ (J.nijenhuis x).toLinearMap₁₂ X Y) :=
   ContinuousAlternatingMap.liftBaseChangeFinTwo_apply_of_eq_smul ℂ (J.del_del_apply f x) X Y
 
-/-- **`∂bar²` on real tangent vectors through their `(0,1)`-parts.** For a smooth function `f`
-and real tangent vectors `v` and `w`, `∂bar ∂bar f(v, w) = -∂f(N_J(v, w)^(1,0)) / 4`, with `∂f`
+/-- *$`\bar{\partial}^2` on real tangent vectors through their $`(0,1)`-parts.* For a smooth
+function {lean}`f` and real tangent vectors {lean}`v` and {lean}`w`,
+$`\bar{\partial}\bar{\partial} f(v, w) = -\partial f(N_J(v, w)^{1,0}) / 4`, with $`\partial f`
 extended complex-linearly. -/
 theorem delBar_delBar_apply_eq_liftBaseChangeFinOne_holomorphicPart (f : SmoothForm I M F 0)
     (x : M) (v w : TangentSpace I x) :
@@ -114,9 +123,10 @@ theorem delBar_delBar_apply_eq_liftBaseChangeFinOne_holomorphicPart (f : SmoothF
     liftBaseChangeFinTwo_delBar_delBar_apply,
     baseChange_nijenhuis_antiholomorphicPart_antiholomorphicPart]
 
-/-- **`∂²` on real tangent vectors through their `(1,0)`-parts.** For a smooth function `f` and
-real tangent vectors `v` and `w`, `∂∂f(v, w) = -∂bar f(N_J(v, w)^(0,1)) / 4`, with `∂bar f`
-extended complex-linearly. -/
+/-- *$`\partial^2` on real tangent vectors through their $`(1,0)`-parts.* For a smooth function
+{lean}`f` and real tangent vectors {lean}`v` and {lean}`w`,
+$`\partial\partial f(v, w) = -\bar{\partial} f(N_J(v, w)^{0,1}) / 4`, with
+$`\partial\operatorname{bar}(f)` extended complex-linearly. -/
 theorem del_del_apply_eq_liftBaseChangeFinOne_antiholomorphicPart (f : SmoothForm I M F 0)
     (x : M) (v w : TangentSpace I x) :
     (J.del (J.del f)).val x ![v, w] =
@@ -127,9 +137,10 @@ theorem del_del_apply_eq_liftBaseChangeFinOne_antiholomorphicPart (f : SmoothFor
         (J.almostComplexStructureAt_apply x · |>.symm),
     liftBaseChangeFinTwo_del_del_apply, baseChange_nijenhuis_holomorphicPart_holomorphicPart]
 
-/-- **`∂bar²` for the normalized Nijenhuis tensor.** With the convention `N' = N_J / 4`, for a
-smooth function `f` and complexified tangent vectors `X` and `Y`, in particular two vectors of
-type `(0,1)` or two real vectors `1 ⊗ v` and `1 ⊗ w`, `∂bar ∂bar f(X, Y) = -∂f(N'(X, Y))`. -/
+/-- *$`\bar{\partial}^2` for the normalized Nijenhuis tensor.* With the convention $`N' = N_J / 4`,
+for a smooth function {lean}`f` and complexified tangent vectors {lean}`X` and {lean}`Y`, in
+particular two vectors of type $`(0,1)` or two real vectors $`1 \otimes v` and $`1 \otimes w`,
+$`\bar{\partial}\bar{\partial} f(X, Y) = -\partial f(N'(X, Y))`. -/
 theorem liftBaseChangeFinTwo_delBar_delBar_apply_inv_four_smul_nijenhuis (f : SmoothForm I M F 0)
     (x : M) (X Y : ℂ ⊗[ℝ] TangentSpace I x) :
     ((J.delBar (J.delBar f)).val x).liftBaseChangeFinTwo ℂ X Y =
@@ -139,9 +150,10 @@ theorem liftBaseChangeFinTwo_delBar_delBar_apply_inv_four_smul_nijenhuis (f : Sm
   refine ContinuousAlternatingMap.liftBaseChangeFinTwo_apply_of_eq_smul ℂ (fun v w ↦ ?_) X Y
   simp [delBar_delBar_apply, ContinuousAlternatingMap.vecCons_smul, ← Complex.coe_smul]
 
-/-- **`∂²` for the normalized Nijenhuis tensor.** With the convention `N' = N_J / 4`, for a
-smooth function `f` and complexified tangent vectors `X` and `Y`, in particular two vectors of
-type `(1,0)` or two real vectors `1 ⊗ v` and `1 ⊗ w`, `∂∂f(X, Y) = -∂bar f(N'(X, Y))`. -/
+/-- *$`\partial^2` for the normalized Nijenhuis tensor.* With the convention $`N' = N_J / 4`, for a
+smooth function {lean}`f` and complexified tangent vectors {lean}`X` and {lean}`Y`, in particular
+two vectors of type $`(1,0)` or two real vectors $`1 \otimes v` and $`1 \otimes w`,
+$`\partial\partial f(X, Y) = -\bar{\partial} f(N'(X, Y))`. -/
 theorem liftBaseChangeFinTwo_del_del_apply_inv_four_smul_nijenhuis (f : SmoothForm I M F 0)
     (x : M) (X Y : ℂ ⊗[ℝ] TangentSpace I x) :
     ((J.del (J.del f)).val x).liftBaseChangeFinTwo ℂ X Y =
@@ -153,7 +165,7 @@ theorem liftBaseChangeFinTwo_del_del_apply_inv_four_smul_nijenhuis (f : SmoothFo
 
 variable {x : M} {X Y : ℂ ⊗[ℝ] TangentSpace I x}
 
-/-- `∂bar ∂bar f(X, Y)` vanishes when `X` has type `(1,0)`. -/
+/-- $`\bar{\partial}\bar{\partial} f(X, Y)` vanishes when {lean}`X` has type $`(1,0)`. -/
 theorem liftBaseChangeFinTwo_delBar_delBar_eq_zero_of_mem_left (f : SmoothForm I M F 0)
     (hX : X ∈ eigenspace ((J.almostComplexStructureAt x).toLinearMap.baseChange ℂ) Complex.I)
     (Y : ℂ ⊗[ℝ] TangentSpace I x) :
@@ -163,7 +175,7 @@ theorem liftBaseChangeFinTwo_delBar_delBar_eq_zero_of_mem_left (f : SmoothForm I
     SmoothForm.isOfType_one_zero_iff_eigenspace_le_ker.1 hf x
       (J.baseChange_nijenhuis_mem_eigenspace_neg_of_mem_left hX Y), smul_zero]
 
-/-- `∂bar ∂bar f(X, Y)` vanishes when `Y` has type `(1,0)`. -/
+/-- $`\bar{\partial}\bar{\partial} f(X, Y)` vanishes when {lean}`Y` has type $`(1,0)`. -/
 theorem liftBaseChangeFinTwo_delBar_delBar_eq_zero_of_mem_right (f : SmoothForm I M F 0)
     (X : ℂ ⊗[ℝ] TangentSpace I x)
     (hY : Y ∈ eigenspace ((J.almostComplexStructureAt x).toLinearMap.baseChange ℂ) Complex.I) :
@@ -171,7 +183,7 @@ theorem liftBaseChangeFinTwo_delBar_delBar_eq_zero_of_mem_right (f : SmoothForm 
   rw [ContinuousAlternatingMap.liftBaseChangeFinTwo_swap,
     J.liftBaseChangeFinTwo_delBar_delBar_eq_zero_of_mem_left f hY, neg_zero]
 
-/-- `∂∂f(X, Y)` vanishes when `X` has type `(0,1)`. -/
+/-- $`\partial\partial f(X, Y)` vanishes when {lean}`X` has type $`(0,1)`. -/
 theorem liftBaseChangeFinTwo_del_del_eq_zero_of_mem_left (f : SmoothForm I M F 0)
     (hX : X ∈ eigenspace ((J.almostComplexStructureAt x).toLinearMap.baseChange ℂ) (-Complex.I))
     (Y : ℂ ⊗[ℝ] TangentSpace I x) :
@@ -182,7 +194,7 @@ theorem liftBaseChangeFinTwo_del_del_eq_zero_of_mem_left (f : SmoothForm I M F 0
   rw [liftBaseChangeFinTwo_del_del_apply,
     SmoothForm.isOfType_zero_one_iff_eigenspace_le_ker.1 hf x hN, smul_zero]
 
-/-- `∂∂f(X, Y)` vanishes when `Y` has type `(0,1)`. -/
+/-- $`\partial\partial f(X, Y)` vanishes when {lean}`Y` has type $`(0,1)`. -/
 theorem liftBaseChangeFinTwo_del_del_eq_zero_of_mem_right (f : SmoothForm I M F 0)
     (X : ℂ ⊗[ℝ] TangentSpace I x)
     (hY : Y ∈ eigenspace ((J.almostComplexStructureAt x).toLinearMap.baseChange ℂ) (-Complex.I)) :

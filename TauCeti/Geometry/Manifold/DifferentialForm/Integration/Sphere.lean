@@ -13,93 +13,105 @@ import TauCeti.Geometry.Manifold.Instances.Icc.CubeCollar
 import TauCeti.Geometry.Manifold.SmoothApprox.Basic
 import TauCeti.Topology.Homotopy.Homotopic.Rel
 import Mathlib.Topology.Order.ProjIcc
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrals of closed two-forms over the second homotopy group
 
-Let `M` be a compact boundaryless manifold, `x ∈ M`, and `φ` a closed `C¹` two-form on `M` with
-values in a normed space `F`. This file constructs the integral of `φ` over the classes of the
-second homotopy group `π₂(M, x)`, as a homomorphism
-
-`TauCeti.sphereIntegralHom : Additive (π_ 2 M x) →+ F`.
+Let $`M` be a compact boundaryless manifold, $`x \in M`, and $`\varphi` a closed $`C^1` two-form on
+$`M` with values in a normed space $`F`. This file constructs the integral of $`\varphi` over the
+classes of the second homotopy group $`\pi_2(M, x)`, as an additive homomorphism
+{forward}`TauCeti.sphereIntegralHom` from $`\pi_2(M, x)`, written additively ({name}`Additive`),
+to $`F`.
 
 For the symplectic form of a closed symplectic manifold it is the symplectic area of spheres. In
-capped Hamiltonian Floer theory this is the area `ω(B)` by which the action of a capped loop
-changes when a sphere `B` is glued to its cap.
+capped Hamiltonian Floer theory this is the area $`\omega(B)` by which the action of a capped loop
+changes when a sphere $`B` is glued to its cap.
 
-An element of `π₂(M, x)` is a homotopy class, relative to the boundary of the unit square, of
-continuous maps of the unit square sending its boundary to `x`. Such a map need not be
+An element of $`\pi_2(M, x)` is a homotopy class, relative to the boundary of the unit square, of
+continuous maps of the unit square sending its boundary to $`x`. Such a map need not be
 differentiable, so the integral is computed on a smooth representative:
 
-* a **smooth sphere** at `x` (`TauCeti.IsSmoothSphere`) is a smooth map `v : ℝ × ℝ → M` equal to
-  `x` off a closed square `[δ, 1 - δ]²` strictly inside the unit square; its restriction to the
-  unit square is a generalized loop (`TauCeti.IsSmoothSphere.genLoop`);
-* every class of `π₂(M, x)` is the class of a smooth sphere (`TauCeti.exists_isSmoothSphere`).
-  A generalized loop is first deformed to one constant near the boundary of the square, by
-  shrinking the square, and then smoothed relative to a neighbourhood of the boundary by the
-  Whitney approximation theorem (`ContinuousMap.exists_contMDiff_homotopicRel`);
+* a *smooth sphere* at $`x` ({forward}`TauCeti.IsSmoothSphere`) is a smooth map
+  $`v : \mathbb{R} \times \mathbb{R} \to M` equal to $`x` off a closed square
+  $`[\delta, 1 - \delta]^2` strictly inside the unit square; its restriction to the unit square is a
+  generalized loop ({forward}`TauCeti.IsSmoothSphere.genLoop`);
+* every class of $`\pi_2(M, x)` is the class of a smooth sphere
+  ({forward}`TauCeti.exists_isSmoothSphere`). A generalized loop is first deformed to one constant
+  near the boundary of the square, by shrinking the square, and then smoothed relative to a
+  neighbourhood of the boundary by the Whitney approximation theorem
+  ({name}`ContinuousMap.exists_contMDiff_homotopicRel`);
 * two smooth spheres in the same class have the same integral
-  (`TauCeti.rectangleIntegral_eq_of_isSmoothSphere_of_homotopic`). A homotopy between them,
+  ({forward}`TauCeti.rectangleIntegral_eq_of_isSmoothSphere_of_homotopic`). A homotopy between them,
   relative to the boundary of the square, is again made constant near the boundary of the square
   and then smoothed relative to its ends and to a neighbourhood of that boundary, and the integral
   of a closed form is invariant under smooth homotopies through spheres
-  (`TauCeti.rectangleIntegral_eq_of_homotopy`).
+  ({name}`TauCeti.rectangleIntegral_eq_of_homotopy`).
 
-So the integral `TauCeti.sphereIntegral φ x a` of `φ` over a class `a` is its integral over the
-unit square along any smooth sphere representing `a` (`TauCeti.sphereIntegral_mk`), and more
-generally along any smooth map of the plane whose restriction to the unit square represents `a`
-(`TauCeti.sphereIntegral_mk_of_contMDiff`), such as two caps of a loop glued along it. Concatenating
-two smooth spheres along the first coordinate represents the product in `π₂(M, x)`, so the
-integral is additive (`TauCeti.sphereIntegral_mul`). It is natural: the integral of the pullback
-of a form along a smooth map `f` over a class `a` is the integral of the form over `f_* a`
-(`TauCeti.sphereIntegral_mpullback`). A form that vanishes on spheres in the sense of
-`TauCeti.VanishesOnSpheres` has zero integral over every class
-(`TauCeti.VanishesOnSpheres.sphereIntegral_eq_zero`); in particular this holds for exact forms
-(`TauCeti.sphereIntegral_mextDeriv`). The integral is linear in the form
-(`TauCeti.sphereIntegral_smul`, `TauCeti.sphereIntegral_add`, `TauCeti.sphereIntegral_sub`).
+So the integral $`\operatorname{sphereIntegral}(\varphi, x, a)` of $`\varphi` over a class $`a` is
+its integral over the unit square along any smooth sphere representing $`a`
+({forward}`TauCeti.sphereIntegral_mk`), and more generally along any smooth map of the plane whose
+restriction to the unit square represents $`a` ({forward}`TauCeti.sphereIntegral_mk_of_contMDiff`),
+such as two caps of a loop glued along it. Concatenating two smooth spheres along the first
+coordinate represents the product in $`\pi_2(M, x)`, so the integral is additive
+({forward}`TauCeti.sphereIntegral_mul`). It is natural: the integral of the pullback of a form along
+a smooth map $`f` over a class $`a` is the integral of the form over $`f_* a`
+({forward}`TauCeti.sphereIntegral_mpullback`). A form that vanishes on spheres in the sense of
+{name}`TauCeti.VanishesOnSpheres` has zero integral over every class
+({forward}`TauCeti.VanishesOnSpheres.sphereIntegral_eq_zero`); in particular this holds for exact
+forms ({forward}`TauCeti.sphereIntegral_mextDeriv`). The integral is linear in the form
+({forward}`TauCeti.sphereIntegral_smul`, {forward}`TauCeti.sphereIntegral_add`,
+{forward}`TauCeti.sphereIntegral_sub`).
 
-The integral does not depend on the base point: transporting a class along a path from `x` to `y`
-(`TauCeti.homotopyGroupTransport`) does not change its integral
-(`TauCeti.sphereIntegral_homotopyGroupTransport`). The path is first replaced by a homotopic
-smooth path (`Path.exists_homotopic_contMDiff_extend`), along which a smooth sphere is slid by a
-smooth homotopy that sends the boundary of the square to the moving base point. The side faces
-of this homotopy collapse to the path, so they contribute nothing to the integral. In particular
-the integral is invariant under the action of the fundamental group on `π₂(M, x)`
-(`TauCeti.sphereIntegral_fundamentalGroup_smul`). This is the form in which the area of a sphere
-glued to a cap is compatible with moving the base point of a capped loop.
+The integral does not depend on the base point: transporting a class along a path from $`x` to $`y`
+({name}`TauCeti.homotopyGroupTransport`) does not change its integral
+({forward}`TauCeti.sphereIntegral_homotopyGroupTransport`). The path is first replaced by a
+homotopic smooth path ({name}`Path.exists_homotopic_contMDiff_extend`), along which a smooth sphere
+is slid by a smooth homotopy that sends the boundary of the square to the moving base point. The
+side faces of this homotopy collapse to the path, so they contribute nothing to the integral. In
+particular the integral is invariant under the action of the fundamental group on $`\pi_2(M, x)`
+({forward}`TauCeti.sphereIntegral_fundamentalGroup_smul`). This is the form in which the area of a
+sphere glued to a cap is compatible with moving the base point of a capped loop.
 
 ## Main definitions
 
-* `TauCeti.IsSmoothSphere I x v`: `v` is a smooth sphere at `x`.
-* `TauCeti.IsSmoothSphere.genLoop`: the generalized loop of a smooth sphere.
-* `TauCeti.sphereIntegral φ x`: the integral of `φ` over the classes of `π₂(M, x)`.
-* `TauCeti.sphereIntegralHom`: for a closed form, the same integral as an additive homomorphism.
+* $`\operatorname{IsSmoothSphere}(I, x, v)`: $`v` is a smooth sphere at $`x`.
+* {forward}`TauCeti.IsSmoothSphere.genLoop`: the generalized loop of a smooth sphere.
+* $`\operatorname{sphereIntegral}(\varphi, x)`: the integral of $`\varphi` over the classes of
+  $`\pi_2(M, x)`.
+* {forward}`TauCeti.sphereIntegralHom`: for a closed form, the same integral as an additive
+  homomorphism.
 
 ## Main results
 
-* `TauCeti.exists_isSmoothSphere`: every class of `π₂(M, x)` is represented by a smooth sphere.
-* `TauCeti.rectangleIntegral_eq_of_isSmoothSphere_of_homotopic`: homotopic smooth spheres have
-  the same integral.
-* `TauCeti.sphereIntegral_mk`: the integral over the class of a smooth sphere.
-* `TauCeti.sphereIntegral_mk_of_contMDiff`: the integral over the class of a generalized loop that
-  is the restriction of any smooth map of the plane.
-* `TauCeti.sphereIntegral_mul`, `TauCeti.sphereIntegral_one`: additivity.
-* `TauCeti.sphereIntegral_mpullback`: naturality under smooth maps.
-* `TauCeti.sphereIntegral_homotopyGroupTransport`: invariance under change of base point.
-* `TauCeti.sphereIntegral_fundamentalGroup_smul`: invariance under the action of the fundamental
-  group.
-* `TauCeti.VanishesOnSpheres.sphereIntegral_eq_zero`, `TauCeti.sphereIntegral_mextDeriv`: forms
-  vanishing on spheres, such as exact forms, have zero integral over every class.
-* `TauCeti.sphereIntegral_smul`, `TauCeti.sphereIntegral_zero`, `TauCeti.sphereIntegral_neg`,
-  `TauCeti.sphereIntegral_add`, `TauCeti.sphereIntegral_sub`: linearity in the form.
+* {forward}`TauCeti.exists_isSmoothSphere`: every class of $`\pi_2(M, x)` is represented by a smooth
+  sphere.
+* {forward}`TauCeti.rectangleIntegral_eq_of_isSmoothSphere_of_homotopic`: homotopic smooth spheres
+  have the same integral.
+* {forward}`TauCeti.sphereIntegral_mk`: the integral over the class of a smooth sphere.
+* {forward}`TauCeti.sphereIntegral_mk_of_contMDiff`: the integral over the class of a generalized
+  loop that is the restriction of any smooth map of the plane.
+* {forward}`TauCeti.sphereIntegral_mul`, {forward}`TauCeti.sphereIntegral_one`: additivity.
+* {forward}`TauCeti.sphereIntegral_mpullback`: naturality under smooth maps.
+* {forward}`TauCeti.sphereIntegral_homotopyGroupTransport`: invariance under change of base point.
+* {forward}`TauCeti.sphereIntegral_fundamentalGroup_smul`: invariance under the action of the
+  fundamental group.
+* {forward}`TauCeti.VanishesOnSpheres.sphereIntegral_eq_zero`,
+  {forward}`TauCeti.sphereIntegral_mextDeriv`: forms vanishing on spheres, such as exact forms, have
+  zero integral over every class.
+* {forward}`TauCeti.sphereIntegral_smul`, {forward}`TauCeti.sphereIntegral_zero`,
+  {forward}`TauCeti.sphereIntegral_neg`, {forward}`TauCeti.sphereIntegral_add`,
+  {forward}`TauCeti.sphereIntegral_sub`: linearity in the form.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., GTM 218, Springer, 2013, Theorems 6.26
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., GTM 218, Springer, 2013, Theorems 6.26
   and 6.29 (Whitney approximation, and smooth homotopies between homotopic smooth maps).
-* R. Bott and L. W. Tu, *Differential Forms in Algebraic Topology*, GTM 82, Springer, 1982, §4
+* R. Bott and L. W. Tu, _Differential Forms in Algebraic Topology_, GTM 82, Springer, 1982, §4
   (homotopy invariance of integrals of closed forms).
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS, 2012,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS, 2012,
   Section 11.1 (the symplectic area of spherical classes and capped loops).
 -/
 
@@ -118,7 +130,7 @@ variable {E H M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topologic
 
 /-! ### Smooth spheres -/
 
-/-- The unit cube `I^2` in the plane, `y ↦ (y 0, y 1)`. -/
+/-- The unit cube $`I^2` in the plane, $`y \mapsto (y 0, y 1)`. -/
 private def cubeToPlane : C((Fin 2 → unitInterval), ℝ × ℝ) :=
   ⟨fun y ↦ ((y 0 : ℝ), (y 1 : ℝ)), by fun_prop⟩
 
@@ -126,7 +138,7 @@ private theorem cubeToPlane_apply (y : Fin 2 → unitInterval) :
     cubeToPlane y = ((y 0 : ℝ), (y 1 : ℝ)) :=
   rfl
 
-/-- The boundary of the unit cube lies outside every open square `(a, 1 - a)²` with `0 ≤ a`. -/
+/-- The boundary of the unit cube lies outside every open square $`(a, 1 - a)^2` with $`0 \le a`. -/
 private theorem cubeToPlane_notMem {a : ℝ} (ha : 0 ≤ a) {y : (Fin 2 → unitInterval)}
     (hy : y ∈ Cube.boundary (Fin 2)) :
     cubeToPlane y ∉ Ioo a (1 - a) ×ˢ Ioo a (1 - a) := by
@@ -134,14 +146,14 @@ private theorem cubeToPlane_notMem {a : ℝ} (ha : 0 ≤ a) {y : (Fin 2 → unit
   rintro ⟨⟨h₀, h₀'⟩, ⟨h₁, h₁'⟩⟩
   fin_cases i <;> rcases hi with hi | hi <;> simp_all [cubeToPlane_apply] <;> linarith
 
-/-- The generalized loop of a continuous map of the plane that is constant equal to `x` outside
-the open unit square: its restriction to the unit square. -/
+/-- The generalized loop of a continuous map of the plane that is constant equal to {lean}`x`
+outside the open unit square: its restriction to the unit square. -/
 private def planeGenLoop (f : C(ℝ × ℝ, M)) (hf : ∀ z ∉ Ioo (0 : ℝ) 1 ×ˢ Ioo (0 : ℝ) 1, f z = x) :
     Ω^ (Fin 2) M x :=
   ⟨f.comp cubeToPlane, fun _ hy ↦ hf _ (by simpa using cubeToPlane_notMem le_rfl hy)⟩
 
 /-- Two continuous maps of the plane that are homotopic relative to a set containing the
-complement of an open square `(a, 1 - a)²`, `0 ≤ a`, have homotopic generalized loops. -/
+complement of an open square $`(a, 1 - a)^2`, $`0 \le a`, have homotopic generalized loops. -/
 private theorem planeGenLoop_homotopic {f g : C(ℝ × ℝ, M)}
     {hf : ∀ z ∉ Ioo (0 : ℝ) 1 ×ˢ Ioo (0 : ℝ) 1, f z = x}
     {hg : ∀ z ∉ Ioo (0 : ℝ) 1 ×ˢ Ioo (0 : ℝ) 1, g z = x} {a : ℝ} (ha : 0 ≤ a)
@@ -150,21 +162,23 @@ private theorem planeGenLoop_homotopic {f g : C(ℝ × ℝ, M)}
   (h.precomp cubeToPlane).mono fun _ hy ↦ cubeToPlane_notMem ha hy
 
 variable (I) in
-/-- A **smooth sphere** at `x`: a smooth map `v : ℝ × ℝ → M` that is constant equal to `x` off a
-closed square `[δ, 1 - δ]²`, for some `δ > 0`. Its restriction to the unit square sends the
-boundary of the square to `x`, so it is a generalized loop (`TauCeti.IsSmoothSphere.genLoop`)
-and represents an element of `π₂(M, x)`. -/
+/-- A *smooth sphere* at {lean}`x`: a smooth map $`v : \mathbb{R} \times \mathbb{R} \to M` that is
+constant equal to {lean}`x` off a closed square $`[\delta, 1 - \delta]^2`, for some $`\delta > 0`.
+Its restriction to the unit square sends the boundary of the square to {lean}`x`, so it is a
+generalized loop ({forward}`TauCeti.IsSmoothSphere.genLoop`) and represents an element of
+$`\pi_2(M, x)`. -/
 structure IsSmoothSphere (x : M) (v : ℝ × ℝ → M) : Prop where
   /-- The map is smooth. -/
   contMDiff : ContMDiff 𝓘(ℝ, ℝ × ℝ) I ∞ v
-  /-- The map is constant equal to `x` off a closed square strictly inside the unit square. -/
+  /-- The map is constant equal to {lean}`x` off a closed square strictly inside the unit square. -/
   exists_pos : ∃ δ > 0, ∀ z ∉ Icc δ (1 - δ) ×ˢ Icc δ (1 - δ), v z = x
 
 namespace IsSmoothSphere
 
 variable {v : ℝ × ℝ → M}
 
-/-- A smooth sphere is constant equal to `x` off `[δ, 1 - δ]²` for all small enough `δ > 0`. -/
+/-- A smooth sphere is constant equal to {lean}`x` off $`[\delta, 1 - \delta]^2` for all small
+enough $`\delta > 0`. -/
 theorem exists_forall_le (hv : IsSmoothSphere I x v) :
     ∃ δ > 0, ∀ δ' ≤ δ, ∀ z ∉ Icc δ' (1 - δ') ×ˢ Icc δ' (1 - δ'), v z = x := by
   obtain ⟨δ, hδ, h⟩ := hv.exists_pos
@@ -172,7 +186,7 @@ theorem exists_forall_le (hv : IsSmoothSphere I x v) :
   have hsub : Icc δ (1 - δ) ⊆ Icc δ' (1 - δ') := Icc_subset_Icc hδ' (by linarith)
   exact prod_mono hsub hsub hm
 
-/-- A smooth sphere is constant equal to `x` outside the open unit square. -/
+/-- A smooth sphere is constant equal to {lean}`x` outside the open unit square. -/
 theorem apply_of_notMem (hv : IsSmoothSphere I x v) {z : ℝ × ℝ}
     (hz : z ∉ Ioo (0 : ℝ) 1 ×ˢ Ioo (0 : ℝ) 1) : v z = x := by
   obtain ⟨δ, hδ, h⟩ := hv.exists_pos
@@ -198,21 +212,21 @@ theorem isSmoothSphere_const (x : M) : IsSmoothSphere I x fun _ ↦ x :=
 
 section Existence
 
-/-- The coordinates of a point of the plane, as a family indexed by `Fin 2`. -/
+/-- The coordinates of a point of the plane, as a family indexed by {lean}`Fin 2`. -/
 private def planeCoord (z : ℝ × ℝ) : Fin 2 → ℝ := ![z.1, z.2]
 
 private theorem continuous_planeCoord : Continuous planeCoord := by
   unfold planeCoord
   fun_prop
 
-/-- Shrinking a generalized loop into the square `[1/4, 3/4]²`, as a map of the plane. -/
+/-- Shrinking a generalized loop into the square $`[1/4, 3/4]^2`, as a map of the plane. -/
 private def shrinkPlane (p : Ω^ (Fin 2) M x) : C(ℝ × ℝ, M) :=
   ⟨fun z ↦ p fun i ↦ projIcc 0 1 zero_le_one (2 * planeCoord z i - 1 / 2), by
     refine p.val.continuous.comp (continuous_pi fun i ↦ continuous_projIcc.comp ?_)
     exact (continuous_const.mul ((continuous_apply i).comp continuous_planeCoord)).sub
       continuous_const⟩
 
-/-- A coordinate outside `(1/4, 3/4)` is sent to a vertex of the unit interval. -/
+/-- A coordinate outside $`(1/4, 3/4)` is sent to a vertex of the unit interval. -/
 private theorem projIcc_shrink_eq {s : ℝ} (hs : s ∉ Ioo (1 / 4 : ℝ) (3 / 4)) :
     projIcc (0 : ℝ) 1 zero_le_one (2 * s - 1 / 2) = 0 ∨
       projIcc (0 : ℝ) 1 zero_le_one (2 * s - 1 / 2) = 1 := by
@@ -257,7 +271,7 @@ private theorem homotopic_shrinkPlane (p : Ω^ (Fin 2) M x) :
 variable [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M] [CompactSpace M]
   [T2Space M]
 
-/-- **Smooth representatives.** Every class of `π₂(M, x)` is the class of a smooth sphere. -/
+/-- *Smooth representatives.* Every class of $`\pi_2(M, x)` is the class of a smooth sphere. -/
 theorem exists_isSmoothSphere (a : π_ 2 M x) :
     ∃ (v : ℝ × ℝ → M) (hv : IsSmoothSphere I x v), ⟦hv.genLoop⟧ = a := by
   induction a using Quotient.inductionOn with | h p => ?_
@@ -286,9 +300,9 @@ end Existence
 
 section Invariance
 
-/-- A continuous map of the line onto itself which is the identity on `[δ, 1 - δ]` and doubles
-the distance to `δ` below it and to `1 - δ` above it. Clamped to the unit interval, it shrinks
-`[δ / 2, 1 - δ / 2]` onto the unit interval. -/
+/-- A continuous map of the line onto itself which is the identity on $`[\delta, 1 - \delta]` and
+doubles the distance to {lean}`δ` below it and to $`1 - \delta` above it. Clamped to the unit
+interval, it shrinks $`[\delta / 2, 1 - \delta / 2]` onto the unit interval. -/
 private def collapse (δ s : ℝ) : ℝ :=
   max (min s (2 * s - δ)) (2 * s - (1 - δ))
 
@@ -307,7 +321,7 @@ private theorem collapse_of_gt {δ s : ℝ} (hδ : δ ≤ 1 / 4) (hs : 1 - δ < 
     collapse δ s = 2 * s - (1 - δ) := by
   rw [collapse, min_eq_left (by linarith), max_eq_right (by linarith)]
 
-/-- The clamped collapse keeps points outside `[δ, 1 - δ]` outside it. -/
+/-- The clamped collapse keeps points outside $`[\delta, 1 - \delta]` outside it. -/
 private theorem projIcc_collapse_notMem {δ s : ℝ} (hδ : 0 < δ) (hδ' : δ ≤ 1 / 4)
     (hs : s ∉ Icc δ (1 - δ)) :
     (projIcc 0 1 zero_le_one (collapse δ s) : ℝ) ∉ Icc δ (1 - δ) := by
@@ -319,8 +333,8 @@ private theorem projIcc_collapse_notMem {δ s : ℝ} (hδ : 0 < δ) (hδ' : δ �
   · rw [collapse_of_gt hδ' hs]
     exact Or.inr ((lt_min (by linarith) (by linarith)).trans_le (le_max_right _ _))
 
-/-- The clamped collapse sends points outside `(δ / 2, 1 - δ / 2)` to a vertex of the unit
-interval. -/
+/-- The clamped collapse sends points outside $`(\delta / 2, 1 - \delta / 2)` to a vertex of the
+unit interval. -/
 private theorem projIcc_collapse_eq {δ s : ℝ} (hδ : 0 < δ) (hδ' : δ ≤ 1 / 4)
     (hs : s ∉ Ioo (δ / 2) (1 - δ / 2)) :
     projIcc (0 : ℝ) 1 zero_le_one (collapse δ s) = 0 ∨
@@ -339,7 +353,8 @@ private theorem continuous_planeCollapse (δ : ℝ) : Continuous (planeCollapse 
     ((continuous_collapse δ).comp ((continuous_apply i).comp continuous_planeCoord))
 
 omit [TopologicalSpace M] in
-/-- A map equal to `x` off `[δ, 1 - δ]²` does not change when precomposed with the collapse. -/
+/-- A map equal to {lean}`x` off $`[\delta, 1 - \delta]^2` does not change when precomposed with the
+collapse. -/
 private theorem apply_planeCollapse {u : ℝ × ℝ → M} {δ : ℝ} (hδ : 0 < δ) (hδ' : δ ≤ 1 / 4)
     (hu : ∀ z ∉ Icc δ (1 - δ) ×ˢ Icc δ (1 - δ), u z = x) (z : ℝ × ℝ) :
     u (cubeToPlane (planeCollapse δ z)) = u z := by
@@ -355,7 +370,7 @@ private theorem apply_planeCollapse {u : ℝ × ℝ → M} {δ : ℝ} (hδ : 0 <
     simp only [mem_prod, not_and_or] at hz ⊢
     exact hz.imp (projIcc_collapse_notMem hδ hδ') (projIcc_collapse_notMem hδ hδ')
 
-/-- Points outside `(δ / 2, 1 - δ / 2)²` collapse to the boundary of the unit cube. -/
+/-- Points outside $`(\delta / 2, 1 - \delta / 2)^2` collapse to the boundary of the unit cube. -/
 private theorem planeCollapse_mem_boundary {δ : ℝ} (hδ : 0 < δ) (hδ' : δ ≤ 1 / 4) {z : ℝ × ℝ}
     (hz : z ∉ Ioo (δ / 2) (1 - δ / 2) ×ˢ Ioo (δ / 2) (1 - δ / 2)) :
     planeCollapse δ z ∈ Cube.boundary (Fin 2) := by
@@ -364,9 +379,10 @@ private theorem planeCollapse_mem_boundary {δ : ℝ} (hδ : 0 < δ) (hδ' : δ 
   · exact ⟨0, projIcc_collapse_eq hδ hδ' hz⟩
   · exact ⟨1, projIcc_collapse_eq hδ hδ' hz⟩
 
-/-- A homotopy between the generalized loops of two smooth spheres, relative to the boundary of
-the square, collapsed near that boundary: a continuous map of `(ℝ × ℝ) × ℝ` that is `v` at times
-`c ≤ 0`, `w` at times `c ≥ 1`, and `x` off a square `(δ, 1 - δ)²`. -/
+/-- A homotopy between the generalized loops of two smooth spheres, relative to the boundary of the
+square, collapsed near that boundary: a continuous map of
+$`(\mathbb{R} \times \mathbb{R}) \times \mathbb{R}` that is {lean}`v` at times $`c \le 0`, {lean}`w`
+at times $`c \ge 1`, and {lean}`x` off a square $`(\delta, 1 - \delta)^2`. -/
 private theorem exists_continuous_homotopy {v w : ℝ × ℝ → M} (hv : IsSmoothSphere I x v)
     (hw : IsSmoothSphere I x w) (h : GenLoop.Homotopic hv.genLoop hw.genLoop) :
     ∃ δ > 0, ∃ G : C((ℝ × ℝ) × ℝ, M), (∀ q : (ℝ × ℝ) × ℝ, q.2 ≤ 0 → G q = v q.1) ∧
@@ -395,10 +411,11 @@ private theorem exists_continuous_homotopy {v w : ℝ × ℝ → M} (hv : IsSmoo
 variable [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M] [CompactSpace M]
   [T2Space M]
 
-/-- A smooth homotopy between two homotopic smooth spheres: a smooth map of `(ℝ × ℝ) × ℝ` that is
-`v` at time `-1`, `w` at time `2`, and `x` off a square `(δ, 1 - δ)²` at all times. It is the
-collapsed homotopy of `exists_continuous_homotopy`, smoothed by Whitney approximation relative to
-the closed set where it is already smooth. -/
+/-- A smooth homotopy between two homotopic smooth spheres: a smooth map of
+$`(\mathbb{R} \times \mathbb{R}) \times \mathbb{R}` that is {lean}`v` at time $`-1`, {lean}`w` at
+time $`2`, and {lean}`x` off a square $`(\delta, 1 - \delta)^2` at all times. It is the collapsed
+homotopy of {name}`exists_continuous_homotopy`, smoothed by Whitney approximation relative to the
+closed set where it is already smooth. -/
 private theorem exists_contMDiff_homotopy {v w : ℝ × ℝ → M} (hv : IsSmoothSphere I x v)
     (hw : IsSmoothSphere I x w) (h : GenLoop.Homotopic hv.genLoop hw.genLoop) :
     ∃ δ > 0, ∃ G : (ℝ × ℝ) × ℝ → M, ContMDiff 𝓘(ℝ, (ℝ × ℝ) × ℝ) I ∞ G ∧
@@ -443,8 +460,8 @@ private theorem exists_contMDiff_homotopy {v w : ℝ × ℝ → M} (hv : IsSmoot
       Ioo_subset_Ioo (by linarith) (by linarith)
     exact (hGS _ (Or.inr hz)).trans (hG₀x _ fun hm ↦ hz (prod_mono hsub hsub hm))
 
-/-- **Homotopy invariance.** Two smooth spheres at `x` whose generalized loops are homotopic
-relative to the boundary of the unit square have the same integral of a closed `C¹` two-form over
+/-- *Homotopy invariance.* Two smooth spheres at {lean}`x` whose generalized loops are homotopic
+relative to the boundary of the unit square have the same integral of a closed $`C^1` two-form over
 the unit square. -/
 theorem rectangleIntegral_eq_of_isSmoothSphere_of_homotopic {φ : RoughForm I M F 2}
     (hφ : IsSmoothForm I 1 φ) (hdφ : mextDeriv φ = 0) {v w : ℝ × ℝ → M}
@@ -482,9 +499,9 @@ end Invariance
 
 section Concat
 
-/-- The concatenation of two maps of the plane along the first coordinate: `w` reparametrized
-on `s ≤ 1/2`, then `v` reparametrized on `s > 1/2`. For generalized loops this is
-`GenLoop.transAt 0`. -/
+/-- The concatenation of two maps of the plane along the first coordinate: {lean}`w` reparametrized
+on $`s \le 1/2`, then {lean}`v` reparametrized on $`s > 1/2`. For generalized loops this is
+{name}`GenLoop.transAt` at coordinate $`0`. -/
 private def sphereConcat (w v : ℝ × ℝ → M) (z : ℝ × ℝ) : M :=
   if z.1 ≤ 1 / 2 then w (2 * z.1, z.2) else v (2 * z.1 - 1, z.2)
 
@@ -577,15 +594,15 @@ end Concat
 /-! ### Flattening a map of the plane near the boundary of the unit square
 
 Reparametrizing both coordinates of a map of the plane by the collared smooth transition
-`TauCeti.collaredSmoothTransition`, which is `0` below `1 / 4` and `1` above `3 / 4`, flattens the
-map near the boundary of the unit square. The straight-line homotopy
-`TauCeti.collaredSmoothTransitionLineMap` connects the map to its flattening. -/
+{name}`TauCeti.collaredSmoothTransition`, which is $`0` below $`1 / 4` and $`1` above $`3 / 4`,
+flattens the map near the boundary of the unit square. The straight-line homotopy
+{name}`TauCeti.collaredSmoothTransitionLineMap` connects the map to its flattening. -/
 
 section Flatten
 
 omit [TopologicalSpace M] in
-/-- A map of the plane that sends the boundary of the unit square to `x` still does so after
-reparametrizing both coordinates by the straight-line homotopy at any time `c ∈ [0, 1]`. -/
+/-- A map of the plane that sends the boundary of the unit square to {lean}`x` still does so after
+reparametrizing both coordinates by the straight-line homotopy at any time $`c \in [0, 1]`. -/
 private theorem apply_lineMap_eq {w : ℝ × ℝ → M}
     (hw : ∀ a ∈ Icc (0 : ℝ) 1, ∀ b ∈ Icc (0 : ℝ) 1, a = 0 ∨ a = 1 ∨ b = 0 ∨ b = 1 → w (a, b) = x)
     {c a b : ℝ} (hc : c ∈ Icc (0 : ℝ) 1) (ha : a ∈ Icc (0 : ℝ) 1) (hb : b ∈ Icc (0 : ℝ) 1)
@@ -595,8 +612,8 @@ private theorem apply_lineMap_eq {w : ℝ × ℝ → M}
     by rcases hab with rfl | rfl | rfl | rfl <;>
       simp [collaredSmoothTransitionLineMap_zero_right, collaredSmoothTransitionLineMap_one_right]
 
-/-- A smooth map of the plane that sends the boundary of the unit square to `x` becomes a smooth
-sphere after flattening both coordinates. -/
+/-- A smooth map of the plane that sends the boundary of the unit square to {lean}`x` becomes a
+smooth sphere after flattening both coordinates. -/
 private theorem isSmoothSphere_comp_flatten {w : ℝ × ℝ → M} (hw : ContMDiff 𝓘(ℝ, ℝ × ℝ) I ∞ w)
     (hwx : ∀ a ∈ Icc (0 : ℝ) 1, ∀ b ∈ Icc (0 : ℝ) 1, a = 0 ∨ a = 1 ∨ b = 0 ∨ b = 1 →
       w (a, b) = x) :
@@ -611,8 +628,9 @@ private theorem isSmoothSphere_comp_flatten {w : ℝ × ℝ → M} (hw : ContMDi
   · exact Or.inr (Or.inr (Or.inl (collaredSmoothTransition_eq_zero_of_le hz.le)))
   · exact Or.inr (Or.inr (Or.inr (collaredSmoothTransition_eq_one_of_ge (by linarith))))
 
-/-- The generalized loop of the flattening of a map `w` of the plane is homotopic to any
-generalized loop `p` restricting `w` to the unit square, by the straight-line homotopy. -/
+/-- The generalized loop of the flattening of a map {lean}`w` of the plane is homotopic to any
+generalized loop {lean}`p` restricting {lean}`w` to the unit square, by the straight-line homotopy.
+-/
 private theorem genLoop_homotopic_comp_flatten {w : ℝ × ℝ → M} {p : Ω^ (Fin 2) M x}
     (hp : ∀ y, p y = w ((y 0 : ℝ), (y 1 : ℝ)))
     (hv : IsSmoothSphere I x (w ∘ Prod.map collaredSmoothTransition collaredSmoothTransition)) :
@@ -625,9 +643,9 @@ private theorem genLoop_homotopic_comp_flatten {w : ℝ × ℝ → M} {p : Ω^ (
     simp [collaredSmoothTransition_def, Function.comp_apply, Prod.map]
   exact GenLoop.Homotopic.symm ⟨h ▸ cubeCollarHomotopyRel p.val x p.property⟩
 
-/-- Flattening a smooth map of the plane that sends the boundary of the unit square to `x` does
-not change the integral of a closed `C¹` form over the unit square along it: the straight-line
-homotopy keeps the four edges of the square at `x`. -/
+/-- Flattening a smooth map of the plane that sends the boundary of the unit square to {lean}`x`
+does not change the integral of a closed $`C^1` form over the unit square along it: the
+straight-line homotopy keeps the four edges of the square at {lean}`x`. -/
 private theorem rectangleIntegral_comp_flatten [IsManifold I 2 M] {φ : RoughForm I M F 2}
     (hφ : IsSmoothForm I 1 φ) (hdφ : mextDeriv φ = 0) {w : ℝ × ℝ → M}
     (hw : ContMDiff 𝓘(ℝ, ℝ × ℝ) I ∞ w)
@@ -670,16 +688,17 @@ section Integral
 variable [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M] [CompactSpace M]
   [T2Space M]
 
-/-- The integral of a two-form `φ` over a class `a ∈ π₂(M, x)`: its integral over the unit
-square along a smooth sphere representing `a`. For a closed `C¹` form it does not depend on the
-representative (`TauCeti.sphereIntegral_mk`), and it is additive (`TauCeti.sphereIntegral_mul`).
-For the symplectic form of a symplectic manifold it is the symplectic area of spheres. -/
+/-- The integral of a two-form {lean}`φ` over a class $`a \in \pi_2(M, x)`: its integral over the
+unit square along a smooth sphere representing {lean}`a`. For a closed $`C^1` form it does not
+depend on the representative ({forward}`TauCeti.sphereIntegral_mk`), and it is additive
+({forward}`TauCeti.sphereIntegral_mul`). For the symplectic form of a symplectic manifold it is the
+symplectic area of spheres. -/
 def sphereIntegral (φ : RoughForm I M F 2) (x : M) (a : π_ 2 M x) : F :=
   rectangleIntegral φ (exists_isSmoothSphere (I := I) a).choose (0, 0) (1, 1)
 
 variable {φ : RoughForm I M F 2}
 
-/-- The integral of a closed `C¹` form over the class of a smooth sphere is its integral over the
+/-- The integral of a closed $`C^1` form over the class of a smooth sphere is its integral over the
 unit square along the sphere. -/
 theorem sphereIntegral_mk (hφ : IsSmoothForm I 1 φ) (hdφ : mextDeriv φ = 0) {v : ℝ × ℝ → M}
     (hv : IsSmoothSphere I x v) :
@@ -687,10 +706,10 @@ theorem sphereIntegral_mk (hφ : IsSmoothForm I 1 φ) (hdφ : mextDeriv φ = 0) 
   obtain ⟨hv', h⟩ := (exists_isSmoothSphere (I := I) (⟦hv.genLoop⟧ : π_ 2 M x)).choose_spec
   exact rectangleIntegral_eq_of_isSmoothSphere_of_homotopic hφ hdφ hv' hv (Quotient.exact h)
 
-/-- The integral of a closed `C¹` form over the class of a generalized loop `p` that is the
-restriction to the unit square of a smooth map `w` of the plane is the integral over the unit
-square along `w`. Unlike a smooth sphere, `w` need not be constant near the boundary of the
-square; it only sends the boundary to `x`, because `p` does. -/
+/-- The integral of a closed $`C^1` form over the class of a generalized loop {lean}`p` that is the
+restriction to the unit square of a smooth map {lean}`w` of the plane is the integral over the unit
+square along {lean}`w`. Unlike a smooth sphere, {lean}`w` need not be constant near the boundary of
+the square; it only sends the boundary to {lean}`x`, because {lean}`p` does. -/
 theorem sphereIntegral_mk_of_contMDiff (hφ : IsSmoothForm I 1 φ) (hdφ : mextDeriv φ = 0)
     {w : ℝ × ℝ → M} (hw : ContMDiff 𝓘(ℝ, ℝ × ℝ) I ∞ w) {p : Ω^ (Fin 2) M x}
     (hp : ∀ y, p y = w ((y 0 : ℝ), (y 1 : ℝ))) :
@@ -706,15 +725,15 @@ theorem sphereIntegral_mk_of_contMDiff (hφ : IsSmoothForm I 1 φ) (hdφ : mextD
   rw [← Quotient.sound (genLoop_homotopic_comp_flatten hp hv), sphereIntegral_mk hφ hdφ hv,
     rectangleIntegral_comp_flatten hφ hdφ hw hwx]
 
-/-- The integral of a closed `C¹` form over the identity class vanishes. -/
+/-- The integral of a closed $`C^1` form over the identity class vanishes. -/
 @[simp]
 theorem sphereIntegral_one (hφ : IsSmoothForm I 1 φ) (hdφ : mextDeriv φ = 0) :
     sphereIntegral φ x 1 = 0 := by
   have h : (isSmoothSphere_const (I := I) x).genLoop = GenLoop.const := GenLoop.ext _ _ fun _ ↦ rfl
   rw [HomotopyGroup.one_def, ← h, sphereIntegral_mk hφ hdφ, rectangleIntegral_const]
 
-/-- **Additivity.** The integral of a closed `C¹` form over a product of classes of `π₂(M, x)` is
-the sum of the integrals. -/
+/-- *Additivity.* The integral of a closed $`C^1` form over a product of classes of $`\pi_2(M, x)`
+is the sum of the integrals. -/
 theorem sphereIntegral_mul (hφ : IsSmoothForm I 1 φ) (hdφ : mextDeriv φ = 0) (a b : π_ 2 M x) :
     sphereIntegral φ x (a * b) = sphereIntegral φ x a + sphereIntegral φ x b := by
   obtain ⟨v, hv, rfl⟩ := exists_isSmoothSphere (I := I) a
@@ -726,7 +745,7 @@ theorem sphereIntegral_mul (hφ : IsSmoothForm I 1 φ) (hdφ : mextDeriv φ = 0)
     add_comm]
 
 variable (x) in
-/-- The integral of a closed `C¹` two-form over the second homotopy group, as an additive
+/-- The integral of a closed $`C^1` two-form over the second homotopy group, as an additive
 homomorphism. For the symplectic form of a symplectic manifold it is the symplectic area of
 spheres. -/
 def sphereIntegralHom (hφ : IsSmoothForm I 1 φ) (hdφ : mextDeriv φ = 0) :
@@ -741,7 +760,7 @@ theorem sphereIntegralHom_apply (hφ : IsSmoothForm I 1 φ) (hdφ : mextDeriv φ
     sphereIntegralHom x hφ hdφ a = sphereIntegral φ x a.toMul :=
   (rfl)
 
-/-- A form that vanishes on spheres has zero integral over every class of `π₂(M, x)`. -/
+/-- A form that vanishes on spheres has zero integral over every class of $`\pi_2(M, x)`. -/
 theorem VanishesOnSpheres.sphereIntegral_eq_zero (hS : VanishesOnSpheres φ) (a : π_ 2 M x) :
     sphereIntegral φ x a = 0 := by
   obtain ⟨hv, -⟩ := (exists_isSmoothSphere (I := I) a).choose_spec
@@ -754,32 +773,32 @@ theorem VanishesOnSpheres.sphereIntegral_eq_zero (hS : VanishesOnSpheres φ) (a 
   · rw [hx (Or.inr (Or.inl rfl)), hx (Or.inr (Or.inl rfl))]
   · rw [hx (Or.inr (Or.inr (Or.inr rfl))), hx (Or.inr (Or.inr (Or.inl rfl)))]
 
-/-- The integral of an exact two-form over every class of `π₂(M, x)` vanishes. -/
+/-- The integral of an exact two-form over every class of $`\pi_2(M, x)` vanishes. -/
 @[simp]
 theorem sphereIntegral_mextDeriv {α : RoughForm I M F 1} (hα : IsSmoothForm I 1 α)
     (a : π_ 2 M x) : sphereIntegral (mextDeriv α) x a = 0 :=
   (vanishesOnSpheres_mextDeriv hα).sphereIntegral_eq_zero a
 
-/-- The integral over a class of `π₂(M, x)` is linear in the form: scalar multiples. -/
+/-- The integral over a class of $`\pi_2(M, x)` is linear in the form: scalar multiples. -/
 @[simp]
 theorem sphereIntegral_smul {𝕜 : Type*} [NontriviallyNormedField 𝕜] [NormedSpace 𝕜 F]
     [SMulCommClass ℝ 𝕜 F] (c : 𝕜) (φ : RoughForm I M F 2) (a : π_ 2 M x) :
     sphereIntegral (c • φ) x a = c • sphereIntegral φ x a :=
   rectangleIntegral_smul c φ _ _ _
 
-/-- The integral of the zero form over every class of `π₂(M, x)` vanishes. -/
+/-- The integral of the zero form over every class of $`\pi_2(M, x)` vanishes. -/
 @[simp]
 theorem sphereIntegral_zero (a : π_ 2 M x) : sphereIntegral (0 : RoughForm I M F 2) x a = 0 := by
   simpa using sphereIntegral_smul (0 : ℝ) (0 : RoughForm I M F 2) a
 
-/-- The integral of the negative of a form over a class of `π₂(M, x)` is the negative of its
+/-- The integral of the negative of a form over a class of $`\pi_2(M, x)` is the negative of its
 integral. -/
 @[simp]
 theorem sphereIntegral_neg (φ : RoughForm I M F 2) (a : π_ 2 M x) :
     sphereIntegral (-φ) x a = -sphereIntegral φ x a :=
   rectangleIntegral_neg φ _ _ _
 
-/-- The integral over a class of `π₂(M, x)` is linear in the form: sums of continuous forms. -/
+/-- The integral over a class of $`\pi_2(M, x)` is linear in the form: sums of continuous forms. -/
 @[simp]
 theorem sphereIntegral_add {ψ : RoughForm I M F 2} (hφ : IsSmoothForm I 0 φ)
     (hψ : IsSmoothForm I 0 ψ) (a : π_ 2 M x) :
@@ -787,7 +806,7 @@ theorem sphereIntegral_add {ψ : RoughForm I M F 2} (hφ : IsSmoothForm I 0 φ)
   rectangleIntegral_add_of_isSmoothForm hφ hψ
     ((exists_isSmoothSphere (I := I) a).choose_spec.1.contMDiff.of_le (by simp)) _ _
 
-/-- The integral over a class of `π₂(M, x)` is linear in the form: differences of continuous
+/-- The integral over a class of $`\pi_2(M, x)` is linear in the form: differences of continuous
 forms. -/
 @[simp]
 theorem sphereIntegral_sub {ψ : RoughForm I M F 2} (hφ : IsSmoothForm I 0 φ)
@@ -795,9 +814,9 @@ theorem sphereIntegral_sub {ψ : RoughForm I M F 2} (hφ : IsSmoothForm I 0 φ)
     sphereIntegral (φ - ψ) x a = sphereIntegral φ x a - sphereIntegral ψ x a := by
   rw [sub_eq_add_neg, sphereIntegral_add hφ hψ.neg, sphereIntegral_neg, sub_eq_add_neg]
 
-/-- **Naturality.** For a smooth map `f : M → M'` of compact manifolds and a closed `C¹` two-form
-`φ` on `M'`, the integral of the pullback `f^* φ` over a class `a ∈ π₂(M, x)` is the integral of
-`φ` over its image `f_* a ∈ π₂(M', f x)`. -/
+/-- *Naturality.* For a smooth map $`f : M \to M'` of compact manifolds and a closed $`C^1` two-form
+{lean}`φ` on {lean}`M'`, the integral of the pullback $`f^* \varphi` over a class
+$`a \in \pi_2(M, x)` is the integral of {lean}`φ` over its image $`f_* a \in \pi_2(M', f(x))`. -/
 theorem sphereIntegral_mpullback {E' H' M' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
     [FiniteDimensional ℝ E'] [TopologicalSpace H'] {I' : ModelWithCorners ℝ E' H'}
     [I'.Boundaryless] [TopologicalSpace M'] [ChartedSpace H' M'] [IsManifold I' ∞ M']
@@ -823,9 +842,10 @@ end Integral
 
 section Transport
 
-/-- **Sliding a smooth sphere along a smooth curve.** For a smooth sphere `v` at `x` and a smooth
-curve `g` with `g 0 = x` there is a smooth homotopy `Φ` from `v` which, at every time `c`, sends
-the complement of the open unit square to `g c`, and which ends at a smooth sphere at `g 1`. -/
+/-- *Sliding a smooth sphere along a smooth curve.* For a smooth sphere {lean}`v` at {lean}`x` and a
+smooth curve {lean}`g` with {lean}`g 0 = x` there is a smooth homotopy $`\Phi` from {lean}`v` which,
+at every time $`c`, sends the complement of the open unit square to $`g(c)`, and which ends at a
+smooth sphere at {lean}`g 1`. -/
 private theorem IsSmoothSphere.exists_homotopy {v : ℝ × ℝ → M} (hv : IsSmoothSphere I x v)
     {g : ℝ → M} (hg : ContMDiff 𝓘(ℝ, ℝ) I ∞ g) (hg₀ : g 0 = x) :
     ∃ Φ : (ℝ × ℝ) × ℝ → M, ContMDiff 𝓘(ℝ, (ℝ × ℝ) × ℝ) I ∞ Φ ∧ (∀ z, Φ (z, 0) = v z) ∧
@@ -884,9 +904,9 @@ private theorem IsSmoothSphere.exists_homotopy {v : ℝ × ℝ → M} (hv : IsSm
 variable [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M] [CompactSpace M]
   [T2Space M] {φ : RoughForm I M F 2}
 
-/-- **Base-point change.** The integral of a closed `C¹` two-form over a class of `π₂(M, x)` is
-unchanged by transporting the class along a path from `x` to `y`. In particular the integral is
-invariant under the action of the fundamental group on `π₂(M, x)`. -/
+/-- *Base-point change.* The integral of a closed $`C^1` two-form over a class of $`\pi_2(M, x)` is
+unchanged by transporting the class along a path from {lean}`x` to {lean}`y`. In particular the
+integral is invariant under the action of the fundamental group on $`\pi_2(M, x)`. -/
 theorem sphereIntegral_homotopyGroupTransport (hφ : IsSmoothForm I 1 φ) (hdφ : mextDeriv φ = 0)
     {y : M} (γ : Path x y) (a : π_ 2 M x) :
     sphereIntegral φ y (homotopyGroupTransport γ a) = sphereIntegral φ x a := by
@@ -916,8 +936,8 @@ theorem sphereIntegral_homotopyGroupTransport (hφ : IsSmoothForm I 1 φ) (hdφ 
     sphereIntegral_mk hφ hdφ hv]
   exact rectangleIntegral_congr fun z _ ↦ hΦ₀ z
 
-/-- The integral of a closed `C¹` two-form over a class of `π₂(M, x)` is invariant under the action
-of the fundamental group at `x`. -/
+/-- The integral of a closed $`C^1` two-form over a class of $`\pi_2(M, x)` is invariant under the
+action of the fundamental group at {lean}`x`. -/
 theorem sphereIntegral_fundamentalGroup_smul (hφ : IsSmoothForm I 1 φ) (hdφ : mextDeriv φ = 0)
     (g : FundamentalGroup M x) (a : π_ 2 M x) :
     sphereIntegral φ x (g • a) = sphereIntegral φ x a := by

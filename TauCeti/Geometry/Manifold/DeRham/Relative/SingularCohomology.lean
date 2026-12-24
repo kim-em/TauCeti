@@ -10,94 +10,102 @@ public import TauCeti.Algebra.Homology.HomotopyCategory.MappingCocone.ShortExact
 public import TauCeti.Geometry.Manifold.DeRham.Relative.Integration
 public import TauCeti.Geometry.Manifold.SmoothSingular.Relative
 public import TauCeti.Geometry.Manifold.SmoothSingular.SingularCohomology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The relative de Rham homomorphism
 
-Let `W` be an open subset of a manifold `M`. Relative integration
-`TauCeti.relativeDeRhamIntegration` is a cochain map from the relative de Rham complex of `(M, W)`
-to the mapping cocone `TauCeti.relativeSmoothCochainComplex I W` of the restriction of real smooth
-singular cochains from `M` to `W`. That cocone is a model of, but not literally, the relative
-smooth singular cochain complex `Hom(C^∞(M)/C^∞(W), ℝ)`, the cochains of the smooth singular pair
-`TauCeti.smoothSingularPair I W`; this file compares the two.
+Let $`W` be an open subset of a manifold $`M`. Relative integration
+{name}`TauCeti.relativeDeRhamIntegration` is a cochain map from the relative de Rham complex of
+$`(M, W)` to the mapping cocone {name}`TauCeti.relativeSmoothCochainComplex` of $`I` and $`W`,
+of the restriction of real smooth singular cochains from $`M` to $`W`. That cocone is a model of,
+but not literally, the relative smooth singular cochain complex
+$`\operatorname{Hom}(C^{\infty}(M)/C^{\infty}(W), \mathbb{R})`, the cochains of the smooth singular
+pair {name}`TauCeti.smoothSingularPair` of $`I` and $`W`; this file compares the two.
 
-Restriction of smooth cochains is surjective: the smooth simplices of `W` are among those of `M`,
+Restriction of smooth cochains is surjective: the smooth simplices of $`W` are among those of $`M`,
 and a cochain on them extends by zero. So the cochains of the pair form a short exact sequence
 
-`0 → C^*(M, W) → C^*(M) → C^*(W) → 0`,
+$`0 \to C^*(M, W) \to C^*(M) \to C^*(W) \to 0`,
 
-which we extend by zero to `ℤ` (`TauCeti.smoothCochainShortComplex`). Its first map is the
-inclusion of relative cochains (`TauCeti.smoothCochainShortComplex_f`) and its second map is the
-restriction of smooth cochains (`TauCeti.smoothCochainShortComplex_g`). For any short exact
-sequence the first map lifts to the mapping cocone of the second, `a ↦ (a, 0)`, and this lift is a
-quasi-isomorphism (`CochainComplex.mappingCocone.quasiIso_lift_of_shortExact`). The lift
-`TauCeti.relativeSmoothCochainLift I W` thus identifies the cohomology of the cocone with smooth
-relative cohomology (`TauCeti.relativeSmoothCohomologyIso`). There is no canonical cochain map in
-the other direction.
+which we extend by zero to $`\mathbb{Z}` ({forward}`TauCeti.smoothCochainShortComplex`). Its first
+map is the inclusion of relative cochains ({forward}`TauCeti.smoothCochainShortComplex_f`) and its
+second map is the restriction of smooth cochains ({forward}`TauCeti.smoothCochainShortComplex_g`).
+For any short exact sequence the first map lifts to the mapping cocone of the second,
+$`a \mapsto (a, 0)`, and this lift is a quasi-isomorphism
+({name}`CochainComplex.mappingCocone.quasiIso_lift_of_shortExact`). The lift
+{forward}`TauCeti.relativeSmoothCochainLift` of $`I` and $`W` thus identifies the cohomology of the
+cocone with smooth relative cohomology ({forward}`TauCeti.relativeSmoothCohomologyIso`). There is no
+canonical cochain map in the other direction.
 
 Relative integration followed on cohomology by the inverse of this lift is
-`TauCeti.relativeDeRhamCohomology.integration`, from `H^n(M, W)` to smooth relative cohomology. It
-is compatible with both long exact sequences of the pair:
+{forward}`TauCeti.relativeDeRhamCohomology.integration`, from $`H^n(M, W)` to smooth relative
+cohomology. It is compatible with both long exact sequences of the pair:
 
-* with the maps to absolute cohomology, `H^n(M, W) → H^n_dR(M)`
-  (`TauCeti.relativeDeRhamCohomology.π`) and `H^n_∞(M, W) → H^n_∞(M)`, where absolute integration
-  is `TauCeti.deRhamCohomology.integration`
-  (`TauCeti.relativeDeRhamCohomology.homologyMap_cochainComplexπ_integration`);
-* with the connecting maps, sign included: the de Rham connecting map is `δ [b] = -[(0, b)]`
-  (`TauCeti.relativeDeRhamCohomology.δ_mk`), and integration carries it to the connecting map of
-  the short exact sequence of smooth cochains
-  (`TauCeti.relativeDeRhamCohomology.integration_δ`).
+* with the maps to absolute cohomology, $`H^n(M, W) \to H^n_{\mathrm{dR}}(M)`
+  ({name}`TauCeti.relativeDeRhamCohomology.π`) and $`H^n_{\infty}(M, W) \to H^n_{\infty}(M)`, where
+  absolute integration is {name}`TauCeti.deRhamCohomology.integration`
+  ({forward}`TauCeti.relativeDeRhamCohomology.homologyMap_cochainComplexπ_integration`);
+* with the connecting maps, sign included: the de Rham connecting map is $`\delta [b] = -[(0, b)]`
+  ({name}`TauCeti.relativeDeRhamCohomology.δ_mk`), and integration carries it to the connecting map
+  of the short exact sequence of smooth cochains
+  ({forward}`TauCeti.relativeDeRhamCohomology.integration_δ`).
 
 The sign works out because the lift carries the connecting map of the sequence to the class of
-`inr b`, which in relative coordinates is `(0, -b)`
-(`CochainComplex.mappingCocone.moduleCat_homologyMap_lift_δ_homologyπ`).
+{name}`CochainComplex.mappingCocone.inr` applied to $`b`, which in relative coordinates is
+$`(0, -b)` ({name}`CochainComplex.mappingCocone.moduleCat_homologyMap_lift_δ_homologyπ`).
 
-On a Hausdorff `σ`-compact manifold modelled on a finite-dimensional real model with corners, the
-relative smoothing theorem identifies smooth relative cohomology with relative singular cohomology
-(`TauCeti.smoothSingularRelativeCohomologyIso`). Composing with its inverse gives the **relative de
-Rham homomorphism**
+On a Hausdorff $`\sigma`-compact manifold modelled on a finite-dimensional real model with corners,
+the relative smoothing theorem identifies smooth relative cohomology with relative singular
+cohomology ({name}`TauCeti.smoothSingularRelativeCohomologyIso`). Composing with its inverse gives
+the *relative de Rham homomorphism*
 
-`TauCeti.relativeDeRhamHom I W n : H^n(M, W) →ₗ[ℝ] Hⁿ(M, W; ℝ)`,
+{forward}`TauCeti.relativeDeRhamHom` of $`I`, $`W` and $`n`, an $`\mathbb{R}`-linear map
+$`H^n(M, W) \to H^n(M, W; \mathbb{R})`,
 
-compatible with the absolute de Rham homomorphism `TauCeti.deRhamHom`
-(`TauCeti.singularCohomologyπ_relativeDeRhamHom`) and with the connecting maps of relative
-singular cohomology (`TauCeti.relativeDeRhamHom_δ`).
+compatible with the absolute de Rham homomorphism {name}`TauCeti.deRhamHom`
+({forward}`TauCeti.singularCohomologyπ_relativeDeRhamHom`) and with the connecting maps of relative
+singular cohomology ({forward}`TauCeti.relativeDeRhamHom_δ`).
 
-All of this is natural in smooth maps of open pairs `f : (M, W) → (M', W')`. The lift of relative
-smooth cochains commutes with pullback (`TauCeti.relativeSmoothCochainLift_naturality`), so
-relative integration on cohomology carries the pullback
-`TauCeti.relativeDeRhamCohomology.map` of relative de Rham classes to the pullback of smooth
-relative cohomology classes (`TauCeti.relativeDeRhamCohomology.integration_naturality`). With the
-naturality of the relative smoothing isomorphism, the relative de Rham homomorphism carries it to
-the pullback of relative singular cohomology classes along the map of pairs `f`
-(`TauCeti.relativeDeRhamHom_map`). In particular, for open `W ⊆ W'` it commutes with the maps
-`H^n(M, W') → H^n(M, W)` that enlarge `W` (`TauCeti.relativeDeRhamHom_map_of_le`).
+All of this is natural in smooth maps of open pairs $`f : (M, W) \to (M', W')`. The lift of relative
+smooth cochains commutes with pullback ({forward}`TauCeti.relativeSmoothCochainLift_naturality`), so
+relative integration on cohomology carries the pullback {name}`TauCeti.relativeDeRhamCohomology.map`
+of relative de Rham classes to the pullback of smooth relative cohomology classes
+({forward}`TauCeti.relativeDeRhamCohomology.integration_naturality`). With the naturality of the
+relative smoothing isomorphism, the relative de Rham homomorphism carries it to the pullback of
+relative singular cohomology classes along the map of pairs $`f`
+({forward}`TauCeti.relativeDeRhamHom_map`). In particular, for open $`W \subseteq W'` it commutes
+with the maps $`H^n(M, W') \to H^n(M, W)` that enlarge $`W`
+({forward}`TauCeti.relativeDeRhamHom_map_of_le`).
 
 ## Main definitions and results
 
-* `TauCeti.smoothCochainShortComplex I W`: the short exact sequence of real smooth singular
-  cochains of the pair `(M, W)`, extended by zero to `ℤ`.
-* `TauCeti.relativeSmoothCochainLift I W`: the quasi-isomorphism from relative smooth cochains to
-  the mapping cocone of restriction.
-* `TauCeti.relativeSmoothCohomologyIso I W n`: the induced isomorphism on cohomology.
-* `TauCeti.relativeDeRhamCohomology.integration I W n`: relative integration on cohomology, with
-  values in smooth relative cohomology.
-* `TauCeti.relativeDeRhamHom I W n`: the relative de Rham homomorphism into relative singular
+* {forward}`TauCeti.smoothCochainShortComplex` of $`I` and $`W`: the short exact sequence of real
+  smooth singular cochains of the pair $`(M, W)`, extended by zero to $`\mathbb{Z}`.
+* {forward}`TauCeti.relativeSmoothCochainLift` of $`I` and $`W`: the quasi-isomorphism from relative
+  smooth cochains to the mapping cocone of restriction.
+* {forward}`TauCeti.relativeSmoothCohomologyIso` of $`I`, $`W` and $`n`: the induced isomorphism on
   cohomology.
-* `TauCeti.relativeDeRhamCohomology.homologyMap_cochainComplexπ_integration`,
-  `TauCeti.singularCohomologyπ_relativeDeRhamHom`: compatibility with the maps to absolute
+* {forward}`TauCeti.relativeDeRhamCohomology.integration` of $`I`, $`W` and $`n`: relative
+  integration on cohomology, with values in smooth relative cohomology.
+* {forward}`TauCeti.relativeDeRhamHom` of $`I`, $`W` and $`n`: the relative de Rham homomorphism
+  into relative singular cohomology.
+* {forward}`TauCeti.relativeDeRhamCohomology.homologyMap_cochainComplexπ_integration`,
+  {forward}`TauCeti.singularCohomologyπ_relativeDeRhamHom`: compatibility with the maps to absolute
   cohomology.
-* `TauCeti.relativeDeRhamCohomology.integration_δ`, `TauCeti.relativeDeRhamHom_δ`: compatibility
-  with the connecting maps.
-* `TauCeti.relativeDeRhamCohomology.integration_naturality`, `TauCeti.relativeDeRhamHom_map`:
-  naturality in smooth maps of open pairs.
-* `TauCeti.relativeDeRhamHom_map_of_le`: compatibility with enlarging `W`.
+* {forward}`TauCeti.relativeDeRhamCohomology.integration_δ`, {forward}`TauCeti.relativeDeRhamHom_δ`:
+  compatibility with the connecting maps.
+* {forward}`TauCeti.relativeDeRhamCohomology.integration_naturality`,
+  {forward}`TauCeti.relativeDeRhamHom_map`: naturality in smooth maps of open pairs.
+* {forward}`TauCeti.relativeDeRhamHom_map_of_le`: compatibility with enlarging $`W`.
 
 ## References
 
-* R. Bott and L. W. Tu, *Differential Forms in Algebraic Topology*, Graduate Texts in Mathematics
+* R. Bott and L. W. Tu, _Differential Forms in Algebraic Topology_, Graduate Texts in Mathematics
   82, Springer, 1982, Chapter I, §6 (the relative de Rham complex as a mapping cocone).
-* John M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Chapter 18 (the de Rham homomorphism).
+* John M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Chapter 18 (the de Rham homomorphism).
 -/
 
 public section
@@ -123,7 +131,7 @@ local notation "𝒞[" X "]" => ChainComplex.linearYonedaObj 𝒮[X] ℝ (Module
 local notation "𝒞ᵣ[" U "]" => ChainComplex.linearYonedaObj
   (SSetPair.chainComplex (smoothSingularPair I U) (ModuleCat.of ℝ ℝ)) ℝ (ModuleCat.of ℝ ℝ)
 
-/-- Relative smooth cochains restrict to zero on `W`. -/
+/-- Relative smooth cochains restrict to zero on {lean}`W`. -/
 theorem extendMap_cochainComplexπ_comp_smoothCochainRestriction :
     extendMap (SSetPair.cochainComplexπ (ModuleCat.of ℝ ℝ) ℝ (ModuleCat.of ℝ ℝ)
       (smoothSingularPair I W)) ComplexShape.embeddingUpNat ≫ smoothCochainRestriction I W = 0 := by
@@ -132,9 +140,10 @@ theorem extendMap_cochainComplexπ_comp_smoothCochainRestriction :
     (((smoothSingularPair I W).chainComplexShortComplex (ModuleCat.of ℝ ℝ)).op.map
       (ChainComplex.linearYonedaFunctor ℝ (ModuleCat.of ℝ ℝ))).zero).trans (extendMap_zero _ _ _))
 
-/-- The sequence `0 → C^*(M, W) → C^*(M) → C^*(W) → 0` of real smooth singular cochains of the open
-pair `(M, W)`, extended by zero to `ℤ`: the inclusion of relative cochains followed by the
-restriction of cochains to `W`. It is short exact (`shortExact_smoothCochainShortComplex`). -/
+/-- The sequence $`0 \to C^*(M, W) \to C^*(M) \to C^*(W) \to 0` of real smooth singular cochains of
+the open pair $`(M, W)`, extended by zero to $`\mathbb{Z}`: the inclusion of relative cochains
+followed by the restriction of cochains to {lean}`W`. It is short exact
+({forward}`shortExact_smoothCochainShortComplex`). -/
 abbrev smoothCochainShortComplex : ShortComplex (CochainComplex (ModuleCat ℝ) ℤ) :=
   ShortComplex.mk (X₁ := 𝒞ᵣ[W].extend ComplexShape.embeddingUpNat)
     (X₂ := 𝒞[M].extend ComplexShape.embeddingUpNat) (X₃ := 𝒞[W].extend ComplexShape.embeddingUpNat)
@@ -151,13 +160,13 @@ theorem smoothCochainShortComplex_f :
   (rfl)
 
 /-- The second map of the sequence of smooth cochains of the pair is the restriction of smooth
-cochains to `W`. -/
+cochains to {lean}`W`. -/
 theorem smoothCochainShortComplex_g :
     (smoothCochainShortComplex I W).g = smoothCochainRestriction I W :=
   (rfl)
 
-/-- The second map of the image under `Hom(-, ℝ)` of the sequence of smooth chains of the pair is
-precomposition with the chain map induced by the inclusion of `W`. -/
+/-- The second map of the image under $`\operatorname{Hom}(-, \mathbb{R})` of the sequence of smooth
+chains of the pair is precomposition with the chain map induced by the inclusion of {lean}`W`. -/
 private theorem smoothSingularPair_chainComplexShortComplex_op_map_g :
     (((smoothSingularPair I W).chainComplexShortComplex (ModuleCat.of ℝ ℝ)).op.map
       (ChainComplex.linearYonedaFunctor ℝ (ModuleCat.of ℝ ℝ))).g =
@@ -171,8 +180,9 @@ private theorem smoothSingularPair_chainComplexShortComplex_op_map_g :
   -- `smoothSingularPair_left` and `smoothSingularPair_right`.
   rfl
 
-/-- The sequence of smooth cochains of the pair is the extension to `ℤ` of the image under
-`Hom(-, ℝ)` of the sequence of smooth chains; the identifications are identities. -/
+/-- The sequence of smooth cochains of the pair is the extension to $`\mathbb{Z}` of the image under
+$`\operatorname{Hom}(-, \mathbb{R})` of the sequence of smooth chains; the identifications are
+identities. -/
 private def extendSmoothCochainShortComplexIso :
     (((smoothSingularPair I W).chainComplexShortComplex (ModuleCat.of ℝ ℝ)).op.map
       (ChainComplex.linearYonedaFunctor ℝ (ModuleCat.of ℝ ℝ))).map
@@ -190,7 +200,7 @@ private def extendSmoothCochainShortComplexIso :
         (Category.comp_id _).symm))
 
 /-- The sequence of smooth cochains of an open pair is short exact: restriction of cochains to the
-smooth simplices of `W` is surjective, since a cochain on them extends by zero. -/
+smooth simplices of {lean}`W` is surjective, since a cochain on them extends by zero. -/
 theorem shortExact_smoothCochainShortComplex : (smoothCochainShortComplex I W).ShortExact :=
   ShortComplex.shortExact_of_iso (extendSmoothCochainShortComplexIso I W)
     ((ChainComplex.shortExact_map_linearYonedaFunctor ℝ (ModuleCat.of ℝ ℝ)
@@ -198,7 +208,8 @@ theorem shortExact_smoothCochainShortComplex : (smoothCochainShortComplex I W).S
         ComplexShape.embeddingUpNat)
 
 /-- The connecting map of the sequence of smooth cochains of the pair is the connecting map of the
-extension to `ℤ` of the sequence of smooth chains under `Hom(-, ℝ)`. -/
+extension to $`\mathbb{Z}` of the sequence of smooth chains under
+$`\operatorname{Hom}(-, \mathbb{R})`. -/
 private theorem δ_shortExact_smoothCochainShortComplex (n₀ n₁ : ℤ) (h : n₀ + 1 = n₁) :
     (shortExact_smoothCochainShortComplex I W).δ n₀ n₁ h =
       ((ChainComplex.shortExact_map_linearYonedaFunctor ℝ (ModuleCat.of ℝ ℝ)
@@ -217,8 +228,8 @@ private theorem δ_shortExact_smoothCochainShortComplex (n₀ n₁ : ℤ) (h : n
   rw [h₁, h₃] at this
   exact ((Category.id_comp _).symm.trans this.symm).trans (Category.comp_id _)
 
-/-- The lift of the relative smooth cochains of `(M, W)` to the mapping cocone of the restriction
-of smooth cochains: a relative cochain `a` goes to `(a, 0)`. It is a quasi-isomorphism. -/
+/-- The lift of the relative smooth cochains of $`(M, W)` to the mapping cocone of the restriction
+of smooth cochains: a relative cochain $`a` goes to $`(a, 0)`. It is a quasi-isomorphism. -/
 def relativeSmoothCochainLift :
     𝒞ᵣ[W].extend ComplexShape.embeddingUpNat ⟶ relativeSmoothCochainComplex I W :=
   CochainComplex.mappingCocone.lift (smoothCochainShortComplex I W).g
@@ -233,7 +244,7 @@ instance : QuasiIso (relativeSmoothCochainLift I W) :=
     (shortExact_smoothCochainShortComplex I W)
 
 /-- Composed with the first projection of the cocone, the lift is the inclusion of relative smooth
-cochains into the smooth cochains of `M`. -/
+cochains into the smooth cochains of {lean}`M`. -/
 @[reassoc (attr := simp)]
 theorem relativeSmoothCochainLift_fst :
     relativeSmoothCochainLift I W ≫
@@ -243,14 +254,14 @@ theorem relativeSmoothCochainLift_fst :
   CochainComplex.mappingCocone.lift_fst _ _ _ _
 
 /-- The cohomology of the mapping cocone of the restriction of smooth cochains is the smooth
-relative cohomology of `(M, W)`, through the lift `relativeSmoothCochainLift`. -/
+relative cohomology of $`(M, W)`, through the lift {name}`relativeSmoothCochainLift`. -/
 def relativeSmoothCohomologyIso (n : ℕ) :
     (relativeSmoothCochainComplex I W).homology n ≅ 𝒞ᵣ[W].homology n :=
   (asIso (homologyMap (relativeSmoothCochainLift I W) n)).symm ≪≫
     𝒞ᵣ[W].extendHomologyIso ComplexShape.embeddingUpNat (j' := (n : ℤ)) rfl
 
 /-- Read on the extended complex of relative smooth cochains, the identification
-`relativeSmoothCohomologyIso` is inverse to the map on cohomology of the lift. -/
+{name}`relativeSmoothCohomologyIso` is inverse to the map on cohomology of the lift. -/
 theorem homologyMap_relativeSmoothCochainLift_extendHomologyIso_inv (n : ℕ)
     (x : (relativeSmoothCochainComplex I W).homology n) :
     homologyMap (relativeSmoothCochainLift I W) n
@@ -266,7 +277,8 @@ variable {E' H' : Type} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [Topologica
  {g : W → W'}
 
 /-- The lift of relative smooth cochains to the mapping cocone of restriction is natural in smooth
-maps of open pairs `f : (M, W) → (M', W')`, given with the restriction `g : W → W'` of `f`. -/
+maps of open pairs $`f : (M, W) \to (M', W')`, given with the restriction $`g : W \to W'` of
+{lean}`f`. -/
 @[reassoc]
 theorem relativeSmoothCochainLift_naturality (hf : ContMDiff I I' ∞ f) (hW : Set.MapsTo f W W')
     (hg : ContMDiff I I' ∞ g) (hfg : ∀ x, (g x : M') = f x) :
@@ -282,8 +294,8 @@ theorem relativeSmoothCochainLift_naturality (hf : ContMDiff I I' ∞ f) (hW : S
   rw [relativeSmoothCochainLift, relativeSmoothCochainLift, relativeSmoothCochainComplex.map_def]
   exact (CochainComplex.mappingCocone.lift_comp_map _ _ _ _ _ _ _ _ hα 0 0 (by simp) _ _).symm
 
-/-- The identification `relativeSmoothCohomologyIso` of the cohomology of the mapping cocone of
-restriction of smooth cochains with smooth relative cohomology is natural in smooth maps of open
+/-- The identification {name}`relativeSmoothCohomologyIso` of the cohomology of the mapping cocone
+of restriction of smooth cochains with smooth relative cohomology is natural in smooth maps of open
 pairs. -/
 @[reassoc]
 theorem relativeSmoothCohomologyIso_hom_naturality (hf : ContMDiff I I' ∞ f)
@@ -305,10 +317,10 @@ variable [IsManifold I 2 M]
 
 namespace relativeDeRhamCohomology
 
-/-- **Relative integration on cohomology.** The map from the relative de Rham cohomology
-`H^n(M, W)` to the smooth relative singular cohomology of `(M, W)` induced by relative integration
-`TauCeti.relativeDeRhamIntegration`, followed by the inverse of the lift of relative smooth cochains
-to the mapping cocone of restriction. -/
+/-- *Relative integration on cohomology.* The map from the relative de Rham cohomology $`H^n(M, W)`
+to the smooth relative singular cohomology of $`(M, W)` induced by relative integration
+{name}`TauCeti.relativeDeRhamIntegration`, followed by the inverse of the lift of relative smooth
+cochains to the mapping cocone of restriction. -/
 def integration (n : ℕ) : relativeDeRhamCohomology I W n →ₗ[ℝ] 𝒞ᵣ[W].homology n :=
   (homologyMap (relativeDeRhamIntegration I W) n ≫ (relativeSmoothCohomologyIso I W n).hom).hom
 
@@ -329,9 +341,9 @@ theorem homologyMap_relativeSmoothCochainLift_integration (n : ℕ)
       homologyMap (relativeDeRhamIntegration I W) n x :=
   homologyMap_relativeSmoothCochainLift_extendHomologyIso_inv I W n _
 
-/-- **Relative integration and the maps to absolute cohomology.** Restricted from relative to
-absolute smooth cochains, the relative integral of a class of `H^n(M, W)` is the integral of its
-image in `H^n_dR(M)`. -/
+/-- *Relative integration and the maps to absolute cohomology.* Restricted from relative to
+absolute smooth cochains, the relative integral of a class of $`H^n(M, W)` is the integral of its
+image in $`H^n_{\mathrm{dR}}(M)`. -/
 theorem homologyMap_cochainComplexπ_integration (n : ℕ) (x : relativeDeRhamCohomology I W n) :
     homologyMap (SSetPair.cochainComplexπ (ModuleCat.of ℝ ℝ) ℝ (ModuleCat.of ℝ ℝ)
         (smoothSingularPair I W)) n (integration I W n x) =
@@ -365,7 +377,8 @@ theorem homologyMap_cochainComplexπ_integration (n : ℕ) (x : relativeDeRhamCo
     (congrArg (deRhamCohomology.integration I M n)
       (ConcreteCategory.congr_hom (ofHom_π I W n) x).symm)
 
-/-- The relative integral of `(0, β)` is `-inr (∫ β)` in the mapping cocone of restriction. -/
+/-- The relative integral of $`(0, \beta)` is $`-\operatorname{inr}(\int \beta)` in the mapping
+cocone of restriction. -/
 private theorem relativeDeRhamIntegration_f_coord_symm_zero (k : ℕ) (β : SmoothForm I W ℝ k) :
     (relativeDeRhamIntegration I W).f (k + 1 : ℕ)
         ((relativeDeRhamComplex.coord I W k).symm (0, β)) =
@@ -386,8 +399,8 @@ private theorem relativeDeRhamIntegration_f_coord_symm_zero (k : ℕ) (β : Smoo
   exact congrArg (extendXIso 𝒞[W] ComplexShape.embeddingUpNat (i := k) (i' := (k : ℤ)) rfl).inv
     (deRhamIntegration_f_inv_apply I W k β)
 
-/-- **Relative integration and the connecting maps.** The relative integral of the de Rham
-connecting map `δ [b] = -[(0, b)]` of a class on `W` is the connecting map of the long exact
+/-- *Relative integration and the connecting maps.* The relative integral of the de Rham connecting
+map $`\delta [b] = -[(0, b)]` of a class on {lean}`W` is the connecting map of the long exact
 sequence of smooth cochains of the pair applied to the integral of the class, with no sign. -/
 theorem integration_δ (k : ℕ) (c : deRhamCohomology I W k) :
     integration I W (k + 1) (δ I W k c) =
@@ -442,9 +455,9 @@ variable {E' H' : Type} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [Topologica
   {W' : Opens M'} {f : M → M'}
   [IsManifold I' 2 M']
 
-/-- **Naturality of relative integration on cohomology**: for a smooth map `f : M → M'` carrying `W`
-into `W'`, the relative integral of the pullback of a class of `H^n(M', W')` is the pullback of its
-relative integral along the induced map of smooth singular pairs. -/
+/-- *Naturality of relative integration on cohomology*: for a smooth map $`f : M \to M'` carrying
+{lean}`W` into {lean}`W'`, the relative integral of the pullback of a class of $`H^n(M', W')` is the
+pullback of its relative integral along the induced map of smooth singular pairs. -/
 theorem integration_naturality (hf : ContMDiff I I' ∞ f) (hW : Set.MapsTo f W W') (n : ℕ)
     (x : relativeDeRhamCohomology I' W' n) :
     integration I W n (map I W hf hW n x) =
@@ -472,11 +485,12 @@ variable [FiniteDimensional ℝ E] [T2Space M] [SigmaCompactSpace M] [IsManifold
 
 open relativeDeRhamCohomology
 
-/-- **The relative de Rham homomorphism** `H^n(M, W) →ₗ[ℝ] Hⁿ(M, W; ℝ)` of an open subset `W` of a
-Hausdorff `σ`-compact smooth manifold `M` modelled on a finite-dimensional real model with corners:
-relative integration, followed by the inverse of the relative smoothing isomorphism
-`TauCeti.smoothSingularRelativeCohomologyIso` from relative singular cohomology to smooth relative
-cohomology. -/
+/-- *The relative de Rham homomorphism* an $`\mathbb{R}`-linear map from $`H^n(M, W)` to
+$`H^n(M, W; \mathbb{R})` of an open subset {lean}`W` of a Hausdorff $`\sigma`-compact smooth
+manifold {lean}`M` modelled on a finite-dimensional real model with corners: relative integration,
+followed by the inverse of the relative smoothing isomorphism
+{name}`TauCeti.smoothSingularRelativeCohomologyIso` from relative singular cohomology to smooth
+relative cohomology. -/
 def relativeDeRhamHom (n : ℕ) : relativeDeRhamCohomology I W n →ₗ[ℝ]
     (TopPair.ofSubset (W : Set (TopCat.of M))).singularCohomology (ModuleCat.of ℝ ℝ) ℝ
       (ModuleCat.of ℝ ℝ) n :=
@@ -493,7 +507,7 @@ theorem relativeDeRhamHom_apply (n : ℕ) (x : relativeDeRhamCohomology I W n) :
 
 /-- Restricted to smooth relative singular chains, the relative de Rham homomorphism is relative
 integration. This determines it, since this restriction is the isomorphism
-`TauCeti.smoothSingularRelativeCohomologyIso`. -/
+{name}`TauCeti.smoothSingularRelativeCohomologyIso`. -/
 @[simp]
 theorem homologyMap_cochainComplexMap_relativeDeRhamHom (n : ℕ)
     (x : relativeDeRhamCohomology I W n) :
@@ -502,9 +516,9 @@ theorem homologyMap_cochainComplexMap_relativeDeRhamHom (n : ℕ)
       integration I W n x := by
   rw [← smoothSingularRelativeCohomologyIso_hom, relativeDeRhamHom_apply, Iso.inv_hom_id_apply]
 
-/-- **The relative de Rham homomorphism and the maps to absolute cohomology.** The image in
-`Hⁿ(M; ℝ)` of the relative de Rham homomorphism of a class of `H^n(M, W)` is the absolute de Rham
-homomorphism of its image in `H^n_dR(M)`. -/
+/-- *The relative de Rham homomorphism and the maps to absolute cohomology.* The image in
+$`H^n(M; \mathbb{R})` of the relative de Rham homomorphism of a class of $`H^n(M, W)` is the
+absolute de Rham homomorphism of its image in $`H^n_{\mathrm{dR}}(M)`. -/
 theorem singularCohomologyπ_relativeDeRhamHom (n : ℕ) (x : relativeDeRhamCohomology I W n) :
     (TopPair.ofSubset (W : Set (TopCat.of M))).singularCohomologyπ (ModuleCat.of ℝ ℝ) ℝ
         (ModuleCat.of ℝ ℝ) n (relativeDeRhamHom I W n x) =
@@ -522,8 +536,8 @@ theorem singularCohomologyπ_relativeDeRhamHom (n : ℕ) (x : relativeDeRhamCoho
   rw [relativeDeRhamHom_apply, deRhamHom_apply, ← h]
   exact (Iso.hom_inv_id_apply _ _).symm
 
-/-- **The relative de Rham homomorphism and the connecting maps.** The relative de Rham
-homomorphism of the de Rham connecting map `δ [b] = -[(0, b)]` of a class on `W` is the connecting
+/-- *The relative de Rham homomorphism and the connecting maps.* The relative de Rham homomorphism
+of the de Rham connecting map $`\delta [b] = -[(0, b)]` of a class on {lean}`W` is the connecting
 map of relative singular cohomology applied to the de Rham homomorphism of the class. -/
 theorem relativeDeRhamHom_δ [SigmaCompactSpace W] (k : ℕ) (c : deRhamCohomology I W k) :
     relativeDeRhamHom I W (k + 1) (δ I W k c) =
@@ -550,10 +564,10 @@ variable {E' H' : Type} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [Topologica
   {W' : Opens M'} {f : M → M'}
   [FiniteDimensional ℝ E'] [T2Space M'] [SigmaCompactSpace M'] [IsManifold I' ∞ M']
 
-/-- **Naturality of the relative de Rham homomorphism**: for a smooth map `f : M → M'` carrying `W`
-into `W'`, the relative de Rham homomorphism of `(M, W)` applied to the pullback of a class of
-`H^n(M', W')` is the singular pullback along the map of pairs `f` of its relative de Rham
-homomorphism. -/
+/-- *Naturality of the relative de Rham homomorphism*: for a smooth map $`f : M \to M'` carrying
+{lean}`W` into {lean}`W'`, the relative de Rham homomorphism of $`(M, W)` applied to the pullback of
+a class of $`H^n(M', W')` is the singular pullback along the map of pairs {lean}`f` of its relative
+de Rham homomorphism. -/
 theorem relativeDeRhamHom_map (hf : ContMDiff I I' ∞ f) (hW : Set.MapsTo f W W') (n : ℕ)
     (x : relativeDeRhamCohomology I' W' n) :
     relativeDeRhamHom I W n (relativeDeRhamCohomology.map I W hf hW n x) =
@@ -565,9 +579,10 @@ theorem relativeDeRhamHom_map (hf : ContMDiff I I' ∞ f) (hW : Set.MapsTo f W W
 
 end Map
 
-/-- **The relative de Rham homomorphism under enlargement of `W`.** For open subsets `W ⊆ W'` of
-`M`, the relative de Rham homomorphisms of `(M, W)` and `(M, W')` commute with the maps
-`H^n(M, W') → H^n(M, W)` induced by the identity of `M` as a map of pairs `(M, W) → (M, W')`. -/
+/-- *The relative de Rham homomorphism under enlargement of {lean}`W`.* For open subsets
+$`W \subseteq W'` of {lean}`M`, the relative de Rham homomorphisms of $`(M, W)` and $`(M, W')`
+commute with the maps $`H^n(M, W') \to H^n(M, W)` induced by the identity of {lean}`M` as a map of
+pairs $`(M, W) \to (M, W')`. -/
 theorem relativeDeRhamHom_map_of_le {W' : Opens M} (h : W ≤ W') (n : ℕ)
     (x : relativeDeRhamCohomology I W' n) :
     relativeDeRhamHom I W n (relativeDeRhamCohomology.map I W contMDiff_id h n x) =

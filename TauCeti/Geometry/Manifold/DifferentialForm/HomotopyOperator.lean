@@ -13,91 +13,104 @@ import TauCeti.Geometry.Manifold.DifferentialForm.Naturality
 import TauCeti.Geometry.Manifold.MFDeriv.Chart.Basic
 import TauCeti.Geometry.Manifold.MFDeriv.Prod
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The homotopy operator on forms on a cylinder `M × [0, 1]`
+# The homotopy operator on forms on a cylinder $`M \times [0, 1]`
 
-Let `M` be a manifold over a model with corners `I`, possibly with boundary or corners, and let
-`φ` be a differential `(k + 1)`-form on the cylinder `M × [0, 1]`, whose model is
-`I.prod (𝓡∂ 1)`. The *homotopy operator* (`TauCeti.homotopyOperator`) contracts `φ` with the unit
-time vector `∂ₜ = (0, 1)` and integrates over the time interval:
+Let $`M` be a manifold over a model with corners $`I`, possibly with boundary or corners, and let
+$`\varphi` be a differential $`(k + 1)`-form on the cylinder $`M \times [0, 1]`, whose model is
+$`I \times \mathcal{R}^{\partial}(1)`. The _homotopy operator_ ({forward}`TauCeti.homotopyOperator`)
+contracts $`\varphi` with the unit time vector $`\partial_t = (0, 1)` and integrates over the time
+interval:
 
-`(h φ)(x)(v₁, …, vₖ) = ∫₀¹ φ(x, t)(∂ₜ, (v₁, 0), …, (vₖ, 0)) dt`.
+$`(h \varphi)(x)(v_1, \ldots, v_k) = \int_0^1 \varphi(x, t)(\partial_t, (v_1, 0), \ldots, (v_k, 0))\,dt`.
 
-Here `1 : TangentSpace (𝓡∂ 1) t` is Mathlib's unit tangent vector of the interval, the image of
-`1` under the projection `ℝ → [0, 1]`; its coordinate in the preferred chart at the endpoint `1`,
-which reverses orientation, is `-1`. Thus `h φ = ∫₀¹ ιₜ^*(∂ₜ ⌟ φ) dt`, where `ιₜ x = (x, t)`.
+Here $`1 : \operatorname{TangentSpace}(\mathcal{R}^{\partial}(1), t)` is Mathlib's unit tangent
+vector of the interval, the image of $`1` under the projection $`\mathbb{R} \to [0, 1]`; its
+coordinate in the preferred chart at the endpoint $`1`, which reverses orientation, is $`-1`. Thus
+$`h \varphi = \int_0^1 \iota_t^*(\partial_t \lrcorner \varphi)\,dt`, where $`\iota_t x = (x, t)`.
 
-On a `C^(r + 1)` manifold, `h` sends `C^r` forms to `C^r` forms
-(`TauCeti.IsSmoothForm.homotopyOperator`), and on a `C¹` manifold it is additive on continuous
-forms (`TauCeti.homotopyOperator_add`). For a `C¹` form with values in a Banach space on a `C²`
-manifold, it satisfies the cochain-homotopy identity
-(`TauCeti.mextDeriv_homotopyOperator_add_homotopyOperator_mextDeriv`)
+On a $`C^{r + 1}` manifold, $`h` sends $`C^r` forms to $`C^r` forms
+({forward}`TauCeti.IsSmoothForm.homotopyOperator`), and on a $`C^1` manifold it is additive on
+continuous forms ({forward}`TauCeti.homotopyOperator_add`). For a $`C^1` form with values in a
+Banach space on a $`C^2` manifold, it satisfies the cochain-homotopy identity
+({forward}`TauCeti.mextDeriv_homotopyOperator_add_homotopyOperator_mextDeriv`)
 
-`d (h φ) + h (d φ) = ι₁^* φ - ι₀^* φ`.
+$`d(h \varphi) + h(d \varphi) = \iota_1^* \varphi - \iota_0^* \varphi`.
 
-In particular, for a closed form `ι₁^* φ - ι₀^* φ = d (h φ)` is exact
-(`TauCeti.mextDeriv_homotopyOperator`); this is the analytic input for homotopy invariance of de
-Rham cohomology. In degree zero the identity is the fundamental theorem of calculus
-`h (d φ) = ι₁^* φ - ι₀^* φ` for a `C¹` function `φ` (`TauCeti.homotopyOperator_mextDeriv_eq_sub`).
-On smooth forms, `h` is a linear map `TauCeti.homotopyOperatorₗ`.
+In particular, for a closed form $`\iota_1^* \varphi - \iota_0^* \varphi = d(h \varphi)` is exact
+({forward}`TauCeti.mextDeriv_homotopyOperator`); this is the analytic input for homotopy invariance
+of de Rham cohomology. In degree zero the identity is the fundamental theorem of calculus
+$`h(d \varphi) = \iota_1^* \varphi - \iota_0^* \varphi` for a $`C^1` function $`\varphi`
+({forward}`TauCeti.homotopyOperator_mextDeriv_eq_sub`). On smooth forms, $`h` is a linear map
+{forward}`TauCeti.homotopyOperatorₗ`.
 
-The identity is proved in the preferred chart at each point `x₀`, directly and without Stokes'
-theorem on the manifold with corners `M × [0, 1]`, so `M` may have boundary. On the intersection
-`s` of a small ball with `range I`, which is convex with unique derivatives but need not be open,
-the form `φ` is pulled back along `(y, t) ↦ ((extChartAt I x₀).symm y, projIcc 0 1 t)` to a flat
-form on the cylinder `s ×ˢ Icc 0 1`. The chart expression of `h φ` is the flat cylinder homotopy
-operator `TauCeti.cylinderHomotopy` of this pullback, the pullback commutes with exterior
-differentiation (`TauCeti.extDerivWithin_mpullbackWithin`), and the flat identity
-`Convex.extDerivWithin_cylinderHomotopy_add_cylinderHomotopy_extDerivWithin` concludes. The
-projection `projIcc` hides the two charts of `[0, 1]`: its derivative within `[0, 1]` sends `1` to
-the unit tangent vector at every time.
+The identity is proved in the preferred chart at each point $`x_0`, directly and without Stokes'
+theorem on the manifold with corners $`M \times [0, 1]`, so $`M` may have boundary. On the
+intersection $`s` of a small ball with {name}`Set.range` of $`I`, which is convex with unique
+derivatives but need not be open, the form $`\varphi` is pulled back along
+$`(y, t) \mapsto (\operatorname{extChartAt}(I, x_0)^{-1}(y), \operatorname{projIcc}(0, 1, t))` to a
+flat form on the cylinder $`s \times \operatorname{Icc}(0, 1)`. The chart expression of $`h \varphi`
+is the flat cylinder homotopy operator {name}`TauCeti.cylinderHomotopy` of this pullback, the
+pullback commutes with exterior differentiation ({name}`TauCeti.extDerivWithin_mpullbackWithin`),
+and the flat identity
+{name}`Convex.extDerivWithin_cylinderHomotopy_add_cylinderHomotopy_extDerivWithin` concludes. The
+projection {name}`Set.projIcc` hides the two charts of $`[0, 1]`: its derivative within $`[0, 1]`
+sends $`1` to the unit tangent vector at every time.
 
 ## Main declarations
 
-* `TauCeti.homotopyOperator`: the homotopy operator `h`.
-* `TauCeti.homotopyOperator_apply_apply`: for a continuous form with values in a Banach space,
-  `h φ` evaluated on tangent vectors is the displayed integral.
-* `TauCeti.inChartAt_homotopyOperator`: in the chart at `x₀`, `h φ` is the flat cylinder homotopy
-  operator of the pullback of `φ` along `TauCeti.cylinderChart`.
-* `TauCeti.IsSmoothForm.homotopyOperator`: `h` preserves `C^r` regularity.
-* `TauCeti.homotopyOperator_add`, `TauCeti.homotopyOperator_sub`: `h` is additive on continuous
-  forms.
-* `TauCeti.homotopyOperator_mpullback_apply_eq_zero`: `h (f^* σ)` vanishes over every point at
-  which `f` is stationary in time.
-* `TauCeti.homotopyOperator_mpullback_fst`: `h` kills forms pulled back from `M`.
-* `TauCeti.homotopyOperator_mpullback_prodMap_id`: `h` commutes with pullback along `g × id` for
-  a map `g` with invertible derivatives.
-* `TauCeti.homotopyOperator_mpullback_prodMap_id_of_isSmoothForm`: the same for a continuous form
-  and an arbitrary differentiable map `g`.
-* `TauCeti.mpullback_homotopyOperator_mpullback_of_comp_eq`: if `Φ : M × [0, 1] → N` intertwines
-  maps `g` of `M` and `ψ` of `N`, and `ψ` preserves `θ`, then `g` preserves `h (Φ^* θ)`.
-* `TauCeti.mextDeriv_homotopyOperator_add_homotopyOperator_mextDeriv`: the cochain-homotopy
-  identity `d (h φ) + h (d φ) = ι₁^* φ - ι₀^* φ`.
-* `TauCeti.mextDeriv_homotopyOperator`: for a closed form, `d (h φ) = ι₁^* φ - ι₀^* φ`.
-* `TauCeti.homotopyOperator_mextDeriv_eq_sub`: in degree zero, `h (d φ) = ι₁^* φ - ι₀^* φ`.
-* `TauCeti.mextDeriv_homotopyOperator_mpullback_add_homotopyOperator_mpullback_mextDeriv`: the
-  homotopy formula `d (h (Φ^* θ)) + h (Φ^* (d θ)) = Φ (·, 1)^* θ - Φ (·, 0)^* θ` for a `C²` map
-  `Φ : M × [0, 1] → N`.
-* `TauCeti.mextDeriv_homotopyOperator_mpullback`: for a closed form `θ`,
-  `d (h (Φ^* θ)) = Φ (·, 1)^* θ - Φ (·, 0)^* θ`.
-* `TauCeti.homotopyOperator_mpullback_mextDeriv_eq_sub`: in degree zero,
-  `h (Φ^* (d θ)) = Φ (·, 1)^* θ - Φ (·, 0)^* θ`.
-* `TauCeti.homotopyOperator_mextDeriv_of_mpullback_eq_zero`: for a form whose end slices vanish,
-  `h (d φ) = -d (h φ)`.
-* `TauCeti.mextDeriv_homotopyOperator_homotopyOperator`: for a closed form `φ` on the double
-  cylinder `(M × [0, 1]) × [0, 1]`, with `h_s` and `h_t` the homotopy operators in the outer and
-  inner time coordinates, `d (h_t (h_s φ)) = (ι₁^* (h_s φ) - ι₀^* (h_s φ)) - (h_t (j₁^* φ) -
-  h_t (j₀^* φ))`, where `ι_c x = (x, c)` and `j_c p = (p, c)`. No condition on `φ` at the ends of
-  the inner cylinder is needed; when `h_s φ` vanishes over both of them, this is the
+* {forward}`TauCeti.homotopyOperator`: the homotopy operator $`h`.
+* {forward}`TauCeti.homotopyOperator_apply_apply`: for a continuous form with values in a Banach
+  space, $`h \varphi` evaluated on tangent vectors is the displayed integral.
+* {forward}`TauCeti.inChartAt_homotopyOperator`: in the chart at $`x_0`, $`h \varphi` is the flat
+  cylinder homotopy operator of the pullback of $`\varphi` along {forward}`TauCeti.cylinderChart`.
+* {forward}`TauCeti.IsSmoothForm.homotopyOperator`: $`h` preserves $`C^r` regularity.
+* {forward}`TauCeti.homotopyOperator_add`, {forward}`TauCeti.homotopyOperator_sub`: $`h` is additive
+  on continuous forms.
+* {forward}`TauCeti.homotopyOperator_mpullback_apply_eq_zero`: $`h(f^* \sigma)` vanishes over every
+  point at which $`f` is stationary in time.
+* {forward}`TauCeti.homotopyOperator_mpullback_fst`: $`h` kills forms pulled back from $`M`.
+* {forward}`TauCeti.homotopyOperator_mpullback_prodMap_id`: $`h` commutes with pullback along
+  $`g \times id` for a map $`g` with invertible derivatives.
+* {forward}`TauCeti.homotopyOperator_mpullback_prodMap_id_of_isSmoothForm`: the same for a
+  continuous form and an arbitrary differentiable map $`g`.
+* {forward}`TauCeti.mpullback_homotopyOperator_mpullback_of_comp_eq`: if
+  $`\Phi : M \times [0, 1] \to N` intertwines maps $`g` of $`M` and $`\psi` of $`N`, and $`\psi`
+  preserves $`\theta`, then $`g` preserves $`h(\Phi^* \theta)`.
+* {forward}`TauCeti.mextDeriv_homotopyOperator_add_homotopyOperator_mextDeriv`: the cochain-homotopy
+  identity $`d(h \varphi) + h(d \varphi) = \iota_1^* \varphi - \iota_0^* \varphi`.
+* {forward}`TauCeti.mextDeriv_homotopyOperator`: for a closed form,
+  $`d(h \varphi) = \iota_1^* \varphi - \iota_0^* \varphi`.
+* {forward}`TauCeti.homotopyOperator_mextDeriv_eq_sub`: in degree zero,
+  $`h(d \varphi) = \iota_1^* \varphi - \iota_0^* \varphi`.
+* {forward}`TauCeti.mextDeriv_homotopyOperator_mpullback_add_homotopyOperator_mpullback_mextDeriv`:
+  the homotopy formula
+  $`d(h(\Phi^* \theta)) + h(\Phi^*(d \theta)) = \Phi(\cdot, 1)^* \theta - \Phi(\cdot, 0)^* \theta`
+  for a $`C^2` map $`\Phi : M \times [0, 1] \to N`.
+* {forward}`TauCeti.mextDeriv_homotopyOperator_mpullback`: for a closed form $`\theta`,
+  $`d(h(\Phi^* \theta)) = \Phi(\cdot, 1)^* \theta - \Phi(\cdot, 0)^* \theta`.
+* {forward}`TauCeti.homotopyOperator_mpullback_mextDeriv_eq_sub`: in degree zero,
+  $`h(\Phi^*(d \theta)) = \Phi(\cdot, 1)^* \theta - \Phi(\cdot, 0)^* \theta`.
+* {forward}`TauCeti.homotopyOperator_mextDeriv_of_mpullback_eq_zero`: for a form whose end slices
+  vanish, $`h(d \varphi) = -d(h \varphi)`.
+* {forward}`TauCeti.mextDeriv_homotopyOperator_homotopyOperator`: for a closed form $`\varphi` on
+  the double cylinder $`(M \times [0, 1]) \times [0, 1]`, with $`h_s` and $`h_t` the homotopy
+  operators in the outer and inner time coordinates,
+  $`d(h_t(h_s \varphi)) = (\iota_1^*(h_s \varphi) - \iota_0^*(h_s \varphi)) - (h_t(j_1^* \varphi) - h_t(j_0^* \varphi))`,
+  where $`\iota_c x = (x, c)` and $`j_c p = (p, c)`. No condition on $`\varphi` at the ends of the
+  inner cylinder is needed; when $`h_s \varphi` vanishes over both of them, this is the
   homotopy-rel-ends invariance of the homotopy operator.
-* `TauCeti.homotopyOperatorₗ`: `h` as a linear map on smooth forms.
+* {forward}`TauCeti.homotopyOperatorₗ`: $`h` as a linear map on smooth forms.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Chapter 17, section Homotopy
-  Invariance, whose homotopy operator on `M × I` this is.
-* R. Bott and L. W. Tu, *Differential Forms in Algebraic Topology*, GTM 82, §4.
+* John M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Chapter 17, section Homotopy
+  Invariance, whose homotopy operator on $`M \times I` this is.
+* R. Bott and L. W. Tu, _Differential Forms in Algebraic Topology_, GTM 82, §4.
 -/
 
 public section
@@ -114,9 +127,9 @@ variable {E H M F : Type*}
   {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
   [NormedAddCommGroup F] [NormedSpace ℝ F] {k : ℕ}
 
-/-- The integrand of the homotopy operator at `x` and time `t`: the contraction of `φ(x, t)` with
-the unit time vector `∂ₜ = (0, 1)`, evaluated on tangent vectors of `M` included by
-`ContinuousLinearMap.inl`. -/
+/-- The integrand of the homotopy operator at {lean}`x` and time {lean}`t`: the contraction of
+$`\varphi(x, t)` with the unit time vector $`\partial_t = (0, 1)`, evaluated on tangent vectors of
+{lean}`M` included by {name}`ContinuousLinearMap.inl`. -/
 private def homotopyIntegrand (φ : RoughForm (I.prod (𝓡∂ 1)) (M × Icc (0 : ℝ) 1) F (k + 1))
     (x : M) (t : ℝ) : E [⋀^Fin k]→L[ℝ] F :=
   (ContinuousAlternatingMap.curryLeft (E := E × EuclideanSpace ℝ (Fin 1))
@@ -124,13 +137,14 @@ private def homotopyIntegrand (φ : RoughForm (I.prod (𝓡∂ 1)) (M × Icc (0 
     ((0 : E), (1 : TangentSpace (𝓡∂ 1) (projIcc 0 1 zero_le_one t)))).compContinuousLinearMap
       (.inl ℝ E (EuclideanSpace ℝ (Fin 1)))
 
-/-- The **homotopy operator** on forms on the cylinder `M × [0, 1]`: the `k`-form
-`x ↦ ∫₀¹ φ(x, t)(∂ₜ, (·, 0)) dt` on `M` built from a `(k + 1)`-form `φ` on `M × [0, 1]`, where
-`∂ₜ = (0, 1)` is the unit time vector and tangent vectors of `M` enter through
-`ContinuousLinearMap.inl`. Equivalently `h φ = ∫₀¹ ιₜ^*(∂ₜ ⌟ φ) dt` for the slices
-`ιₜ x = (x, t)`. For a `C¹` form with values in a Banach space on a `C²` manifold,
-`d (h φ) + h (d φ) = ι₁^* φ - ι₀^* φ`
-(`TauCeti.mextDeriv_homotopyOperator_add_homotopyOperator_mextDeriv`). -/
+/-- The *homotopy operator* on forms on the cylinder $`M \times [0, 1]`: the {lean}`k`-form
+$`x \mapsto \int_0^1 \varphi(x, t)(\partial_t, (\cdot, 0))\,dt` on {lean}`M` built from a
+$`(k + 1)`-form {lean}`φ` on $`M \times [0, 1]`, where $`\partial_t = (0, 1)` is the unit time
+vector and tangent vectors of {lean}`M` enter through {name}`ContinuousLinearMap.inl`. Equivalently
+$`h \varphi = \int_0^1 \iota_t^*(\partial_t \lrcorner \varphi)\,dt` for the slices
+$`\iota_t x = (x, t)`. For a $`C^1` form with values in a Banach space on a $`C^2` manifold,
+$`d(h \varphi) + h(d \varphi) = \iota_1^* \varphi - \iota_0^* \varphi`
+({forward}`TauCeti.mextDeriv_homotopyOperator_add_homotopyOperator_mextDeriv`). -/
 def homotopyOperator
     (φ : RoughForm (I.prod (𝓡∂ 1)) (M × Icc (0 : ℝ) 1) F (k + 1)) : RoughForm I M F k :=
   fun x ↦ intervalIntegral (E := E [⋀^Fin k]→L[ℝ] F) (homotopyIntegrand φ x) 0 1 volume
@@ -145,8 +159,8 @@ theorem homotopyOperator_apply (φ : RoughForm (I.prod (𝓡∂ 1)) (M × Icc (0
           (.inl ℝ E (EuclideanSpace ℝ (Fin 1)))) 0 1 volume :=
   (rfl)
 
-/-- The homotopy operator vanishes at `x` when, at every time `t`, the form `φ (x, t)` vanishes on
-every family whose first vector is the unit time vector `∂ₜ = (0, 1)`. -/
+/-- The homotopy operator vanishes at {lean}`x` when, at every time $`t`, the form $`\varphi (x, t)`
+vanishes on every family whose first vector is the unit time vector $`\partial_t = (0, 1)`. -/
 theorem homotopyOperator_apply_eq_zero
     {φ : RoughForm (I.prod (𝓡∂ 1)) (M × Icc (0 : ℝ) 1) F (k + 1)} {x : M}
     (h : ∀ (t : Icc (0 : ℝ) 1) (v : Fin k → E × EuclideanSpace ℝ (Fin 1)),
@@ -165,9 +179,9 @@ theorem homotopyOperator_apply_eq_zero
       fun i ↦ ((w i : E), (0 : EuclideanSpace ℝ (Fin 1)))) = 0
   exact h _ _
 
-/-- The homotopy operator of a pullback `f^* σ` vanishes at every point `x` over which the map
-`f : M × [0, 1] → N` is stationary in time: when `f (x, t) = y` for every `t`, the derivative of
-`f` kills the unit time vector `∂ₜ` at every `(x, t)`. -/
+/-- The homotopy operator of a pullback $`f^* \sigma` vanishes at every point {lean}`x` over which
+the map $`f : M \times [0, 1] \to N` is stationary in time: when $`f(x, t) = y` for every $`t`, the
+derivative of {lean}`f` kills the unit time vector $`\partial_t` at every $`(x, t)`. -/
 theorem homotopyOperator_mpullback_apply_eq_zero {E' H' N : Type*} [NormedAddCommGroup E']
     [NormedSpace ℝ E'] [TopologicalSpace H'] {I' : ModelWithCorners ℝ E' H'} [TopologicalSpace N]
     [ChartedSpace H' N] {f : M × Icc (0 : ℝ) 1 → N} {x : M} {y : N} (hx : ∀ t, f (x, t) = y)
@@ -195,8 +209,8 @@ theorem homotopyOperator_smul (c : ℝ)
   -- The integrand of `c • φ` is `c` times the integrand of `φ`.
   exact intervalIntegral.integral_smul (μ := volume) (a := 0) (b := 1) c (homotopyIntegrand φ x)
 
-/-- The homotopy operator kills every form pulled back from `M` along the projection
-`M × [0, 1] → M`: such a form vanishes on the unit time vector `∂ₜ`. -/
+/-- The homotopy operator kills every form pulled back from {lean}`M` along the projection
+$`M \times [0, 1] \to M`: such a form vanishes on the unit time vector $`\partial_t`. -/
 @[simp]
 theorem homotopyOperator_mpullback_fst (φ : RoughForm I M F (k + 1)) :
     homotopyOperator (mpullback (I.prod (𝓡∂ 1)) I Prod.fst φ) = 0 := by
@@ -206,8 +220,8 @@ theorem homotopyOperator_mpullback_fst (φ : RoughForm I M F (k + 1)) :
   -- The projection sends the first vector `∂ₜ = (0, 1)` to `0`.
   exact (φ x).map_coord_zero 0 rfl
 
-/-- The integrand of the homotopy operator of a pullback along `g × id` is the integrand at the
-image point, evaluated on the images of the vectors under the derivative of `g`. -/
+/-- The integrand of the homotopy operator of a pullback along $`g \times id` is the integrand at
+the image point, evaluated on the images of the vectors under the derivative of {lean}`g`. -/
 private theorem homotopyIntegrand_mpullback_prodMap_id_apply {E' H' M' : Type*}
     [NormedAddCommGroup E'] [NormedSpace ℝ E'] [TopologicalSpace H']
     {I' : ModelWithCorners ℝ E' H'} [TopologicalSpace M'] [ChartedSpace H' M'] {g : M' → M}
@@ -224,10 +238,10 @@ private theorem homotopyIntegrand_mpullback_prodMap_id_apply {E' H' M' : Type*}
   | zero => exact Prod.ext (map_zero (mfderiv I' I g y)) rfl
   | succ j => rfl
 
-/-- **Naturality of the homotopy operator.** Pulling a form on the cylinder back along `g × id`
-commutes with the homotopy operator, for a differentiable map `g` whose derivatives are
-invertible, for instance a diffeomorphism. For continuous forms the derivatives of `g` may be
-arbitrary (`TauCeti.homotopyOperator_mpullback_prodMap_id_of_isSmoothForm`). -/
+/-- *Naturality of the homotopy operator.* Pulling a form on the cylinder back along $`g \times id`
+commutes with the homotopy operator, for a differentiable map {lean}`g` whose derivatives are
+invertible, for instance a diffeomorphism. For continuous forms the derivatives of {lean}`g` may be
+arbitrary ({forward}`TauCeti.homotopyOperator_mpullback_prodMap_id_of_isSmoothForm`). -/
 theorem homotopyOperator_mpullback_prodMap_id {E' H' M' : Type*} [NormedAddCommGroup E']
     [NormedSpace ℝ E'] [TopologicalSpace H'] {I' : ModelWithCorners ℝ E' H'} [TopologicalSpace M']
     [ChartedSpace H' M'] {g : M' → M} (hg : MDifferentiable I' I g)
@@ -263,18 +277,22 @@ theorem homotopyOperator_mpullback_prodMap_id {E' H' M' : Type*} [NormedAddCommG
 
 /-! ### The chart expression of the homotopy operator -/
 
-/-- The map `(y, t) ↦ ((extChartAt I x₀).symm y, projIcc 0 1 t)` from a flat cylinder into
-`M × [0, 1]`, along which forms on `M × [0, 1]` are read in the chart at `x₀`. -/
+/-- The map
+$`(y, t) \mapsto (\operatorname{extChartAt}(I, x_0)^{-1}(y), \operatorname{projIcc}(0, 1, t))` from
+a flat cylinder into $`M \times [0, 1]`, along which forms on $`M \times [0, 1]` are read in the
+chart at {lean}`x₀`. -/
 def cylinderChart (I : ModelWithCorners ℝ E H) (x₀ : M) : E × ℝ → M × Icc (0 : ℝ) 1 :=
   Prod.map (extChartAt I x₀).symm (projIcc 0 1 zero_le_one)
 
-/-- The cylinder chart sends `(y, t)` to `((extChartAt I x₀).symm y, projIcc 0 1 t)`. -/
+/-- The cylinder chart sends $`(y, t)` to
+$`(\operatorname{extChartAt}(I, x_0)^{-1}(y), \operatorname{projIcc}(0, 1, t))`. -/
 @[simp]
 theorem cylinderChart_apply (x₀ : M) (p : E × ℝ) :
     cylinderChart I x₀ p = ((extChartAt I x₀).symm p.1, projIcc 0 1 zero_le_one p.2) :=
   (rfl)
 
-/-- The derivative of the cylinder chart `(y, t) ↦ ((extChartAt I x₀).symm y, projIcc 0 1 t)`. -/
+/-- The derivative of the cylinder chart
+$`(y, t) \mapsto (\operatorname{extChartAt}(I, x_0)^{-1}(y), \operatorname{projIcc}(0, 1, t))`. -/
 private theorem mfderivWithin_cylinderChart_apply [IsManifold I 1 M] (x₀ : M) {s : Set E}
     (hs : s ⊆ (extChartAt I x₀).target)
     (hsu : UniqueDiffOn ℝ s) {p : E × ℝ} (hp : p ∈ s ×ˢ Icc (0 : ℝ) 1) (w : E) (c : ℝ) :
@@ -294,7 +312,7 @@ private theorem mfderivWithin_cylinderChart_apply [IsManifold I 1 M] (x₀ : M) 
   exact Prod.ext_iff.2 ⟨rfl, congrArg
     (mfderivWithin 𝓘(ℝ, ℝ) (𝓡∂ 1) (projIcc 0 1 zero_le_one) (Icc 0 1) p.2) (mul_one c).symm⟩
 
-/-- Contracting the flat pullback of a form on the cylinder with the time vector `(0, 1)` gives
+/-- Contracting the flat pullback of a form on the cylinder with the time vector $`(0, 1)` gives
 the integrand of the homotopy operator, read in the chart. -/
 private theorem curryLeft_mpullbackWithin_cylinder [IsManifold I 1 M] (x₀ : M) {s : Set E}
     (hs : s ⊆ (extChartAt I x₀).target) (hsu : UniqueDiffOn ℝ s)
@@ -326,9 +344,9 @@ private theorem curryLeft_mpullbackWithin_cylinder [IsManifold I 1 M] (x₀ : M)
           exact Prod.ext_iff.2 ⟨rfl, zero_smul ℝ _⟩
     _ = _ := rfl
 
-/-- Read in the chart at `x₀`, through the chart derivative `D`, the integrand of the homotopy
-operator is the integrand of the flat cylinder homotopy operator of the pullback of the form to the
-flat cylinder over `s`. -/
+/-- Read in the chart at {lean}`x₀`, through the chart derivative {lean}`D`, the integrand of the
+homotopy operator is the integrand of the flat cylinder homotopy operator of the pullback of the
+form to the flat cylinder over {lean}`s`. -/
 private theorem continuousAlternatingMapCongrLeft_homotopyIntegrand [IsManifold I 1 M] (x₀ : M)
     {s : Set E} (hs : s ⊆ (extChartAt I x₀).target) (hsu : UniqueDiffOn ℝ s)
     (ψ : RoughForm (I.prod (𝓡∂ 1)) (M × Icc (0 : ℝ) 1) F (k + 1)) {y : E} (hy : y ∈ s) {t : ℝ}
@@ -342,8 +360,8 @@ private theorem continuousAlternatingMapCongrLeft_homotopyIntegrand [IsManifold 
     ContinuousLinearEquiv.symm_symm, hD, curryLeft_mpullbackWithin_cylinder x₀ hs hsu ψ hy ht]
   exact congrArg _ (mfderivWithin_extChartAt_symm_of_subset x₀ hs hy (hsu _ hy)).symm
 
-/-- In the chart at `x₀`, the homotopy operator is the flat cylinder homotopy operator of the
-pullback of the form to the flat cylinder over `s`. -/
+/-- In the chart at {lean}`x₀`, the homotopy operator is the flat cylinder homotopy operator of the
+pullback of the form to the flat cylinder over {lean}`s`. -/
 theorem inChartAt_homotopyOperator [IsManifold I 1 M] (x₀ : M) {s : Set E}
     (hs : s ⊆ (extChartAt I x₀).target) (hsu : UniqueDiffOn ℝ s)
     (ψ : RoughForm (I.prod (𝓡∂ 1)) (M × Icc (0 : ℝ) 1) F (k + 1)) {y : E} (hy : y ∈ s) :
@@ -381,8 +399,8 @@ theorem contMDiffOn_cylinderChart {n : WithTop ℕ∞} [IsManifold I n M] (x₀ 
   rw [cylinderChart, modelWithCornersSelf_prod, ← chartedSpaceSelf_prod]
   exact ((contMDiffOn_extChartAt_symm x₀).mono hs).prodMap contMDiffOn_projIcc
 
-/-- The pullback of a `C^r` form on `M × [0, 1]` to the flat cylinder over a subset of a chart
-target is `C^r`. -/
+/-- The pullback of a $`C^r` form on $`M \times [0, 1]` to the flat cylinder over a subset of a
+chart target is $`C^r`. -/
 private theorem contDiffOn_mpullbackWithin_cylinder {r : ℕ∞} [IsManifold I 1 M]
     [IsManifold I (r + 1) M] (x₀ : M) {s : Set E} (hs : s ⊆ (extChartAt I x₀).target)
     (hsu : UniqueDiffOn ℝ s) {m : ℕ}
@@ -397,8 +415,8 @@ private theorem contDiffOn_mpullbackWithin_cylinder {r : ℕ∞} [IsManifold I 1
   intro p hp
   exact RoughForm.contDiffWithinAt_of_contMDiffWithinAt_modelSpace (h p hp)
 
-/-- At the chart point, the slice at time `t` of the flat pullback of `φ` is the pullback of `φ`
-along the slice inclusion `x ↦ (x, t)`. -/
+/-- At the chart point, the slice at time {lean}`t` of the flat pullback of {lean}`φ` is the
+pullback of {lean}`φ` along the slice inclusion $`x \mapsto (x, t)`. -/
 private theorem compContinuousLinearMap_inl_mpullbackWithin_cylinder [IsManifold I 1 M]
     (x₀ : M) {s : Set E} (hs : s ⊆ (extChartAt I x₀).target) (hsu : UniqueDiffOn ℝ s)
     (hx : extChartAt I x₀ x₀ ∈ s) {m : ℕ}
@@ -435,8 +453,8 @@ private theorem compContinuousLinearMap_inl_mpullbackWithin_cylinder [IsManifold
 
 /-! ### Regularity and the cochain-homotopy identity -/
 
-/-- The homotopy operator preserves `C^r` regularity of forms, for every `r`, on a `C^(r + 1)`
-manifold, possibly with boundary or corners. -/
+/-- The homotopy operator preserves $`C^r` regularity of forms, for every {lean}`r`, on a
+$`C^{r + 1}` manifold, possibly with boundary or corners. -/
 theorem IsSmoothForm.homotopyOperator {r : ℕ∞} [IsManifold I 1 M] [IsManifold I (r + 1) M]
     {φ : RoughForm (I.prod (𝓡∂ 1)) (M × Icc (0 : ℝ) 1) F (k + 1)}
     (hφ : IsSmoothForm (I.prod (𝓡∂ 1)) r φ) : IsSmoothForm I r (homotopyOperator φ) := by
@@ -452,7 +470,7 @@ theorem IsSmoothForm.homotopyOperator {r : ℕ∞} [IsManifold I 1 M] [IsManifol
     hφ) _ hxs).mono_of_mem_nhdsWithin hsn).congr_of_eventuallyEq heq
       (heq.self_of_nhdsWithin (extChartAt_target_subset_range x₀ (mem_extChartAt_target x₀)))
 
-/-- The homotopy operator is additive on continuous forms, on a `C¹` manifold possibly with
+/-- The homotopy operator is additive on continuous forms, on a $`C^1` manifold possibly with
 boundary or corners. -/
 theorem homotopyOperator_add [IsManifold I 1 M]
     {φ ψ : RoughForm (I.prod (𝓡∂ 1)) (M × Icc (0 : ℝ) 1) F (k + 1)}
@@ -478,7 +496,7 @@ theorem homotopyOperator_add [IsManifold I 1 M]
   rw [Pi.add_apply, key, key, key, map_add]
   exact cylinderHomotopy_add_apply (hc hφ) (hc hψ)
 
-/-- The homotopy operator commutes with subtraction of continuous forms, on a `C¹` manifold
+/-- The homotopy operator commutes with subtraction of continuous forms, on a $`C^1` manifold
 possibly with boundary or corners. -/
 theorem homotopyOperator_sub [IsManifold I 1 M]
     {φ ψ : RoughForm (I.prod (𝓡∂ 1)) (M × Icc (0 : ℝ) 1) F (k + 1)}
@@ -516,10 +534,10 @@ private theorem intervalIntegrable_homotopyIntegrand [IsManifold I 1 M]
     (Ioc_subset_Icc_self ht) (D := D') hD, extChartAt_to_inv]
   exact L.symm_apply_apply _
 
-/-- **The homotopy operator on tangent vectors.** For a continuous form `φ` on the cylinder with
-values in a Banach space, `h φ` at `x` evaluated on tangent vectors `v` of `M` is the integral over
-`t ∈ [0, 1]` of `φ (x, t)` evaluated on the unit time vector `∂ₜ` followed by the vectors
-`(v i, 0)`. -/
+/-- *The homotopy operator on tangent vectors.* For a continuous form {lean}`φ` on the cylinder with
+values in a Banach space, $`h \varphi` at {lean}`x` evaluated on tangent vectors {lean}`v` of
+{lean}`M` is the integral over $`t \in [0, 1]` of $`\varphi (x, t)` evaluated on the unit time
+vector $`\partial_t` followed by the vectors $`(v(i), 0)`. -/
 theorem homotopyOperator_apply_apply [IsManifold I 1 M] [CompleteSpace F]
     {φ : RoughForm (I.prod (𝓡∂ 1)) (M × Icc (0 : ℝ) 1) F (k + 1)}
     (hφ : IsSmoothForm (I.prod (𝓡∂ 1)) 0 φ) (x : M) (v : Fin k → E) :
@@ -531,9 +549,9 @@ theorem homotopyOperator_apply_apply [IsManifold I 1 M] [CompleteSpace F]
   ((ContinuousAlternatingMap.apply ℝ E F v).intervalIntegral_comp_comm
     (intervalIntegrable_homotopyIntegrand hφ x)).symm
 
-/-- The integrand of `TauCeti.homotopyOperator_apply_apply` is interval integrable: for a
-continuous form `φ` on the cylinder, `t ↦ φ (x, t) (∂ₜ, (v 0, 0), …)` is interval integrable on
-`[0, 1]`. -/
+/-- The integrand of {name}`TauCeti.homotopyOperator_apply_apply` is interval integrable: for a
+continuous form {lean}`φ` on the cylinder, $`t \mapsto \varphi(x, t)(\partial_t, (v(0), 0), \ldots)`
+is interval integrable on $`[0, 1]`. -/
 theorem intervalIntegrable_homotopyOperator_integrand_apply [IsManifold I 1 M]
     {φ : RoughForm (I.prod (𝓡∂ 1)) (M × Icc (0 : ℝ) 1) F (k + 1)}
     (hφ : IsSmoothForm (I.prod (𝓡∂ 1)) 0 φ) (x : M) (v : Fin k → E) :
@@ -547,11 +565,12 @@ theorem intervalIntegrable_homotopyOperator_integrand_apply [IsManifold I 1 M]
     (ContinuousAlternatingMap.apply ℝ E F v).integrable_comp
       (intervalIntegrable_homotopyIntegrand hφ x).2⟩
 
-/-- **Naturality of the homotopy operator** for continuous forms. Pulling a continuous form on
-the cylinder, with values in a Banach space, back along `g × id` commutes with the homotopy
-operator, for every differentiable map `g`. Unlike `TauCeti.homotopyOperator_mpullback_prodMap_id`,
-the derivatives of `g` need not be invertible: `g` may be the inclusion `x ↦ (x, c)` of a slice of
-a product, for instance. -/
+/-- *Naturality of the homotopy operator* for continuous forms. Pulling a continuous form on the
+cylinder, with values in a Banach space, back along $`g \times id` commutes with the homotopy
+operator, for every differentiable map {lean}`g`. Unlike
+{name}`TauCeti.homotopyOperator_mpullback_prodMap_id`, the derivatives of {lean}`g` need not be
+invertible: {lean}`g` may be the inclusion $`x \mapsto (x, c)` of a slice of a product, for
+instance. -/
 theorem homotopyOperator_mpullback_prodMap_id_of_isSmoothForm {E' H' M' : Type*}
     [NormedAddCommGroup E'] [NormedSpace ℝ E'] [TopologicalSpace H']
     {I' : ModelWithCorners ℝ E' H'} [TopologicalSpace M'] [ChartedSpace H' M'] [IsManifold I 1 M]
@@ -576,11 +595,13 @@ theorem homotopyOperator_mpullback_prodMap_id_of_isSmoothForm {E' H' M' : Type*}
         ext v
         exact (mpullback_apply (I := I') (I' := I) g (homotopyOperator φ) y v).symm
 
-/-- **Invariance of the homotopy operator of a pulled back form.** Let `Φ : M × [0, 1] → N`
-intertwine differentiable maps `g` of `M` and `ψ` of `N`, `Φ (g x, t) = ψ (Φ (x, t))`, and let `ψ`
-preserve a form `θ` on `N` with values in a Banach space whose pullback `Φ^* θ` is continuous.
-Then `g` preserves the form `h (Φ^* θ)` on `M`. For instance, for a homotopy that is equivariant
-for a group acting on `N` by maps preserving `θ`, the form `h (Φ^* θ)` is invariant. -/
+/-- *Invariance of the homotopy operator of a pulled back form.* Let $`\Phi : M \times [0, 1] \to N`
+intertwine differentiable maps {lean}`g` of {lean}`M` and {lean}`ψ` of {lean}`N`,
+{lean}`∀ x t, Φ (g x, t) = ψ (Φ (x, t))`, and let {lean}`ψ` preserve a form {lean}`θ` on {lean}`N`
+with values in a Banach space whose pullback $`\Phi^* \theta` is continuous. Then {lean}`g`
+preserves the form $`h(\Phi^* \theta)` on {lean}`M`. For instance, for a homotopy that is
+equivariant for a group acting on {lean}`N` by maps preserving {lean}`θ`, the form
+$`h(\Phi^* \theta)` is invariant. -/
 theorem mpullback_homotopyOperator_mpullback_of_comp_eq {E' H' N : Type*}
     [NormedAddCommGroup E'] [NormedSpace ℝ E'] [TopologicalSpace H']
     {I' : ModelWithCorners ℝ E' H'} [TopologicalSpace N] [ChartedSpace H' N] [IsManifold I 1 M]
@@ -596,9 +617,10 @@ theorem mpullback_homotopyOperator_mpullback_of_comp_eq {E' H' N : Type*}
   rw [← homotopyOperator_mpullback_prodMap_id_of_isSmoothForm hg hθ,
     ← mpullback_comp (hg.prodMap mdifferentiable_id) hΦ, hgΦ, mpullback_comp hΦ hψ, hψθ]
 
-/-- In a chart at `x₀`, over a set `s` as in `exists_convex_uniqueDiffOn_mem_nhdsWithin_extChartAt`,
-`h (d φ)` at `x₀` is the flat cylinder homotopy operator of the flat exterior derivative of the
-pullback of `φ` to the cylinder `s ×ˢ [0, 1]`. -/
+/-- In a chart at {lean}`x₀`, over a set {lean}`s` as in
+{name}`exists_convex_uniqueDiffOn_mem_nhdsWithin_extChartAt`, $`h(d \varphi)` at {lean}`x₀` is the
+flat cylinder homotopy operator of the flat exterior derivative of the pullback of {lean}`φ` to the
+cylinder {forward_lean}`s ×ˢ [0, 1]`. -/
 private theorem homotopyOperator_mextDeriv_apply_eq_cylinderHomotopy [IsManifold I 2 M] {m : ℕ}
     {φ : RoughForm (I.prod (𝓡∂ 1)) (M × Icc (0 : ℝ) 1) F m}
     (hφ : IsSmoothForm (I.prod (𝓡∂ 1)) 1 φ) {x₀ : M} {s : Set E}
@@ -617,9 +639,10 @@ private theorem homotopyOperator_mextDeriv_apply_eq_cylinderHomotopy [IsManifold
     (hsu.prod uniqueDiffOn_Icc_zero_one) hcl ⟨hxs, ht⟩
     ((hφ.contMDiff _).mdifferentiableAt one_ne_zero)).symm
 
-/-- **The cochain-homotopy identity** for the homotopy operator on the cylinder `M × [0, 1]`:
-for a `C¹` form `φ` with values in a Banach space on a `C²` manifold, possibly with boundary or
-corners, `d (h φ) + h (d φ) = ι₁^* φ - ι₀^* φ`, where `ιₜ x = (x, t)`. -/
+/-- *The cochain-homotopy identity* for the homotopy operator on the cylinder $`M \times [0, 1]`:
+for a $`C^1` form {lean}`φ` with values in a Banach space on a $`C^2` manifold, possibly with
+boundary or corners, $`d(h \varphi) + h(d \varphi) = \iota_1^* \varphi - \iota_0^* \varphi`, where
+$`\iota_t x = (x, t)`. -/
 theorem mextDeriv_homotopyOperator_add_homotopyOperator_mextDeriv [IsManifold I 2 M]
     [CompleteSpace F] {φ : RoughForm (I.prod (𝓡∂ 1)) (M × Icc (0 : ℝ) 1) F (k + 1)}
     (hφ : IsSmoothForm (I.prod (𝓡∂ 1)) 1 φ) (x₀ : M) :
@@ -650,10 +673,10 @@ theorem mextDeriv_homotopyOperator_add_homotopyOperator_mextDeriv [IsManifold I 
   · exact compContinuousLinearMap_inl_mpullbackWithin_cylinder x₀ hsub hsu hxs φ 1
   · exact compContinuousLinearMap_inl_mpullbackWithin_cylinder x₀ hsub hsu hxs φ 0
 
-/-- **The cochain-homotopy identity in degree zero**, the fundamental theorem of calculus: for a
-`C¹` function `φ` on the cylinder `M × [0, 1]`, viewed as a `0`-form with values in a Banach space,
-on a `C²` manifold possibly with boundary or corners, `h (d φ) = ι₁^* φ - ι₀^* φ`, where
-`ιₜ x = (x, t)`. -/
+/-- *The cochain-homotopy identity in degree zero*, the fundamental theorem of calculus: for a
+$`C^1` function {lean}`φ` on the cylinder $`M \times [0, 1]`, viewed as a $`0`-form with values in a
+Banach space, on a $`C^2` manifold possibly with boundary or corners,
+$`h(d \varphi) = \iota_1^* \varphi - \iota_0^* \varphi`, where $`\iota_t x = (x, t)`. -/
 theorem homotopyOperator_mextDeriv_eq_sub [IsManifold I 2 M] [CompleteSpace F]
     {φ : RoughForm (I.prod (𝓡∂ 1)) (M × Icc (0 : ℝ) 1) F 0}
     (hφ : IsSmoothForm (I.prod (𝓡∂ 1)) 1 φ) (x₀ : M) :
@@ -670,9 +693,10 @@ theorem homotopyOperator_mextDeriv_eq_sub [IsManifold I 2 M] [CompleteSpace F]
   · exact compContinuousLinearMap_inl_mpullbackWithin_cylinder x₀ hsub hsu hxs φ 1
   · exact compContinuousLinearMap_inl_mpullbackWithin_cylinder x₀ hsub hsu hxs φ 0
 
-/-- **Closed forms on a cylinder.** For a closed `C¹` form `φ` on `M × [0, 1]` with values in a
-Banach space, on a `C²` manifold possibly with boundary or corners, the difference
-`ι₁^* φ - ι₀^* φ` of its slices is the exterior derivative of `h φ`. -/
+/-- *Closed forms on a cylinder.* For a closed $`C^1` form {lean}`φ` on $`M \times [0, 1]` with
+values in a Banach space, on a $`C^2` manifold possibly with boundary or corners, the difference
+$`\iota_1^* \varphi - \iota_0^* \varphi` of its slices is the exterior derivative of $`h \varphi`.
+-/
 theorem mextDeriv_homotopyOperator [IsManifold I 2 M] [CompleteSpace F]
     {φ : RoughForm (I.prod (𝓡∂ 1)) (M × Icc (0 : ℝ) 1) F (k + 1)}
     (hφ : IsSmoothForm (I.prod (𝓡∂ 1)) 1 φ) (hclosed : mextDeriv φ = 0) (x : M) :
@@ -682,11 +706,12 @@ theorem mextDeriv_homotopyOperator [IsManifold I 2 M] [CompleteSpace F]
   rw [← mextDeriv_homotopyOperator_add_homotopyOperator_mextDeriv hφ x, hclosed,
     homotopyOperator_zero, Pi.zero_apply, add_zero]
 
-/-- **The homotopy formula.** Let `Φ : M × [0, 1] → N` be a `C²` map, a homotopy from
-`Φ (·, 0)` to `Φ (·, 1)`, between `C²` manifolds possibly with boundary or corners. For a `C¹`
-form `θ` on `N` with values in a Banach space, the operator `θ ↦ h (Φ^* θ)` is a cochain homotopy
-between the pullbacks along the ends of `Φ`:
-`d (h (Φ^* θ)) + h (Φ^* (d θ)) = Φ (·, 1)^* θ - Φ (·, 0)^* θ`. -/
+/-- *The homotopy formula.* Let $`\Phi : M \times [0, 1] \to N` be a $`C^2` map, a homotopy from
+$`\Phi (\cdot, 0)` to $`\Phi (\cdot, 1)`, between $`C^2` manifolds possibly with boundary or
+corners. For a $`C^1` form {lean}`θ` on {lean}`N` with values in a Banach space, the operator
+$`\theta \mapsto h(\Phi^* \theta)` is a cochain homotopy between the pullbacks along the ends of
+{lean}`Φ`:
+$`d(h(\Phi^* \theta)) + h(\Phi^*(d \theta)) = \Phi(\cdot, 1)^* \theta - \Phi(\cdot, 0)^* \theta`. -/
 theorem mextDeriv_homotopyOperator_mpullback_add_homotopyOperator_mpullback_mextDeriv
     {E' H' N : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [TopologicalSpace H']
     {I' : ModelWithCorners ℝ E' H'} [TopologicalSpace N] [ChartedSpace H' N]
@@ -705,9 +730,10 @@ theorem mextDeriv_homotopyOperator_mpullback_add_homotopyOperator_mpullback_mext
     mpullback_slice_mpullback (hΦ.mdifferentiable two_ne_zero),
     mpullback_slice_mpullback (hΦ.mdifferentiable two_ne_zero)]
 
-/-- **The homotopy formula in degree zero.** Let `Φ : M × [0, 1] → N` be a `C²` map between `C²`
-manifolds possibly with boundary or corners. For a `C¹` function `θ` on `N`, viewed as a `0`-form
-with values in a Banach space, `h (Φ^* (d θ)) = Φ (·, 1)^* θ - Φ (·, 0)^* θ`. -/
+/-- *The homotopy formula in degree zero.* Let $`\Phi : M \times [0, 1] \to N` be a $`C^2` map
+between $`C^2` manifolds possibly with boundary or corners. For a $`C^1` function {lean}`θ` on
+{lean}`N`, viewed as a $`0`-form with values in a Banach space,
+$`h(\Phi^*(d \theta)) = \Phi(\cdot, 1)^* \theta - \Phi(\cdot, 0)^* \theta`. -/
 theorem homotopyOperator_mpullback_mextDeriv_eq_sub {E' H' N : Type*} [NormedAddCommGroup E']
     [NormedSpace ℝ E'] [TopologicalSpace H'] {I' : ModelWithCorners ℝ E' H'} [TopologicalSpace N]
     [ChartedSpace H' N] [IsManifold I 2 M] [IsManifold I' 2 N] [CompleteSpace F]
@@ -723,10 +749,10 @@ theorem homotopyOperator_mpullback_mextDeriv_eq_sub {E' H' N : Type*} [NormedAdd
     mpullback_slice_mpullback (hΦ.mdifferentiable two_ne_zero),
     mpullback_slice_mpullback (hΦ.mdifferentiable two_ne_zero)]
 
-/-- **The homotopy formula for closed forms.** Let `Φ : M × [0, 1] → N` be a `C²` map between
-`C²` manifolds possibly with boundary or corners. For a closed `C¹` form `θ` on `N` with values in a
-Banach space, the difference of the pullbacks along the ends of `Φ` is exact:
-`d (h (Φ^* θ)) = Φ (·, 1)^* θ - Φ (·, 0)^* θ`. -/
+/-- *The homotopy formula for closed forms.* Let $`\Phi : M \times [0, 1] \to N` be a $`C^2` map
+between $`C^2` manifolds possibly with boundary or corners. For a closed $`C^1` form {lean}`θ` on
+{lean}`N` with values in a Banach space, the difference of the pullbacks along the ends of {lean}`Φ`
+is exact: $`d(h(\Phi^* \theta)) = \Phi(\cdot, 1)^* \theta - \Phi(\cdot, 0)^* \theta`. -/
 theorem mextDeriv_homotopyOperator_mpullback {E' H' N : Type*} [NormedAddCommGroup E']
     [NormedSpace ℝ E'] [TopologicalSpace H'] {I' : ModelWithCorners ℝ E' H'} [TopologicalSpace N]
     [ChartedSpace H' N] [IsManifold I 2 M] [IsManifold I' 2 N] [CompleteSpace F]
@@ -739,9 +765,9 @@ theorem mextDeriv_homotopyOperator_mpullback {E' H' N : Type*} [NormedAddCommGro
 
 /-! ### Forms vanishing at the ends of the cylinder, and the double cylinder -/
 
-/-- For a `C¹` form `φ` on `M × [0, 1]` with values in a Banach space, on a `C²` manifold possibly
-with boundary or corners, whose slices at both ends vanish, the homotopy operator anticommutes with
-the exterior derivative: `h (d φ) = -d (h φ)`. -/
+/-- For a $`C^1` form {lean}`φ` on $`M \times [0, 1]` with values in a Banach space, on a $`C^2`
+manifold possibly with boundary or corners, whose slices at both ends vanish, the homotopy operator
+anticommutes with the exterior derivative: $`h(d \varphi) = -d(h \varphi)`. -/
 theorem homotopyOperator_mextDeriv_of_mpullback_eq_zero [IsManifold I 2 M] [CompleteSpace F]
     {φ : RoughForm (I.prod (𝓡∂ 1)) (M × Icc (0 : ℝ) 1) F (k + 1)}
     (hφ : IsSmoothForm (I.prod (𝓡∂ 1)) 1 φ)
@@ -754,12 +780,12 @@ theorem homotopyOperator_mextDeriv_of_mpullback_eq_zero [IsManifold I 2 M] [Comp
   rw [Pi.neg_apply, eq_neg_iff_add_eq_zero]
   exact (add_comm _ _).trans key
 
-/-- **The iterated homotopy operator on the double cylinder.** For a closed `C¹` `(k + 2)`-form
-`φ` on `(M × [0, 1]) × [0, 1]` with values in a Banach space, on a `C²` manifold `M` possibly with
-boundary or corners, the exterior derivative of `h_t (h_s φ)` is
-`(ι₁^* (h_s φ) - ι₀^* (h_s φ)) - (h_t (j₁^* φ) - h_t (j₀^* φ))`, where the inner homotopy operator
-`h_s` integrates over the last coordinate `s` and the outer one `h_t` over `t`, `ι_c x = (x, c)`,
-and `j_c p = (p, c)`. -/
+/-- *The iterated homotopy operator on the double cylinder.* For a closed $`C^1` $`(k + 2)`-form
+{lean}`φ` on $`(M \times [0, 1]) \times [0, 1]` with values in a Banach space, on a $`C^2` manifold
+{lean}`M` possibly with boundary or corners, the exterior derivative of $`h_t(h_s \varphi)` is
+$`(\iota_1^*(h_s \varphi) - \iota_0^*(h_s \varphi)) - (h_t(j_1^* \varphi) - h_t(j_0^* \varphi))`,
+where the inner homotopy operator $`h_s` integrates over the last coordinate $`s` and the outer one
+$`h_t` over $`t`, $`\iota_c x = (x, c)`, and $`j_c p = (p, c)`. -/
 theorem mextDeriv_homotopyOperator_homotopyOperator [IsManifold I 2 M] [CompleteSpace F]
     {φ : RoughForm ((I.prod (𝓡∂ 1)).prod (𝓡∂ 1)) ((M × Icc (0 : ℝ) 1) × Icc (0 : ℝ) 1) F (k + 2)}
     (hφ : IsSmoothForm ((I.prod (𝓡∂ 1)).prod (𝓡∂ 1)) 1 φ) (hclosed : mextDeriv φ = 0) :
@@ -794,8 +820,9 @@ theorem mextDeriv_homotopyOperator_homotopyOperator [IsManifold I 2 M] [Complete
 
 /-! ### The homotopy operator on smooth forms -/
 
-/-- The homotopy operator `h` on smooth forms on the cylinder `M × [0, 1]`, over a smooth manifold
-`M` possibly with boundary or corners, as a linear map to smooth forms on `M`. -/
+/-- The homotopy operator $`h` on smooth forms on the cylinder $`M \times [0, 1]`, over a smooth
+manifold {lean}`M` possibly with boundary or corners, as a linear map to smooth forms on {lean}`M`.
+-/
 def homotopyOperatorₗ [IsManifold I ∞ M] :
     SmoothForm (I.prod (𝓡∂ 1)) (M × Icc (0 : ℝ) 1) F (k + 1) →ₗ[ℝ] SmoothForm I M F k where
   toFun φ := ⟨homotopyOperator φ.val, by

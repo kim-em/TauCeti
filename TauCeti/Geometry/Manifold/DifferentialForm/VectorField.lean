@@ -12,37 +12,40 @@ import TauCeti.Geometry.Manifold.VectorField.LieBracket
 import TauCeti.Geometry.Manifold.VectorField.Regularity
 public import Mathlib.Analysis.Calculus.DifferentialForm.VectorField
 import Mathlib.Analysis.Calculus.FDeriv.ContinuousAlternatingMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exterior differentiation evaluated on vector fields
 
-The invariant formula for the exterior derivative expresses its evaluation on differentiable
-vector fields as an alternating sum of directional derivatives and a sum of Lie-bracket terms.
-It is useful when the fields are adapted to a distribution rather than to a coordinate chart.
-For pairwise commuting fields, such as a coordinate frame, the bracket terms drop out and the
-formula holds in every degree (`TauCeti.mextDeriv_apply_vectorField_of_mlieBracket_eq_zero`).
-The within-set statements also apply at boundary and corner points.
+The invariant formula for the exterior derivative expresses its evaluation on differentiable vector
+fields as an alternating sum of directional derivatives and a sum of Lie-bracket terms. It is useful
+when the fields are adapted to a distribution rather than to a coordinate chart. For pairwise
+commuting fields, such as a coordinate frame, the bracket terms drop out and the formula holds in
+every degree ({forward}`TauCeti.mextDeriv_apply_vectorField_of_mlieBracket_eq_zero`). The within-set
+statements also apply at boundary and corner points.
 
-For vector fields `V` and `W` on which a one-form `φ` vanishes near `x`, the formula reduces to
-`φ_x ([V, W]_x) = -dφ_x (V_x, W_x)`
-(`TauCeti.RoughForm.apply_mlieBracket_eq_neg_mextDeriv_of_eventually_eq_zero`). For a real
-one-form `α` this is `TauCeti.RoughForm.apply_mlieBracket_eq_neg_mextDeriv`, so the bracket stays
-in the kernel exactly when `dα` vanishes on the fields
-(`TauCeti.RoughForm.mlieBracket_mem_ker_iff`).
+For vector fields $`V` and $`W` on which a one-form $`\varphi` vanishes near $`x`, the formula
+reduces to $`\varphi_x([V, W]_x) = -d\varphi_x(V_x, W_x)`
+({forward}`TauCeti.RoughForm.apply_mlieBracket_eq_neg_mextDeriv_of_eventually_eq_zero`). For a real
+one-form $`\alpha` this is {forward}`TauCeti.RoughForm.apply_mlieBracket_eq_neg_mextDeriv`, so the
+bracket stays in the kernel exactly when $`d\alpha` vanishes on the fields
+({forward}`TauCeti.RoughForm.mlieBracket_mem_ker_iff`).
 
-On a boundaryless model, if one of the fields `V i₀` vanishes at `x`, the derivative at `x` of the
-evaluation of a form on the fields only differentiates `V i₀`, read in the preferred chart at `x`
-(`TauCeti.mvfderiv_apply_vectorField_of_eq_zero`; for a one-form, and for a two-form whose first
-field vanishes, `TauCeti.mvfderiv_apply_vectorField_fin_one_of_eq_zero` and
-`TauCeti.mvfderiv_apply_vectorField_fin_two_of_eq_zero` state this with explicit tuples). This
-computes linearizations of vector fields at their zeros, such as Hamiltonian vector fields at
+On a boundaryless model, if one of the fields $`V i_0` vanishes at $`x`, the derivative at $`x` of
+the evaluation of a form on the fields only differentiates $`V i_0`, read in the preferred chart at
+$`x` ({forward}`TauCeti.mvfderiv_apply_vectorField_of_eq_zero`; for a one-form, and for a two-form
+whose first field vanishes, {forward}`TauCeti.mvfderiv_apply_vectorField_fin_one_of_eq_zero` and
+{forward}`TauCeti.mvfderiv_apply_vectorField_fin_two_of_eq_zero` state this with explicit tuples).
+This computes linearizations of vector fields at their zeros, such as Hamiltonian vector fields at
 critical points.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Proposition 14.29 and
+* John M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Proposition 14.29 and
   Proposition 14.32.
-* Mathlib's `extDerivWithin_apply_vectorField`, the flat invariant formula transported here
+* Mathlib's {name}`extDerivWithin_apply_vectorField`, the flat invariant formula transported here
   through the preferred extended chart.
 -/
 
@@ -75,7 +78,7 @@ private theorem inChartAt_apply_mpullbackWithin_eventuallyEq
   funext i
   exact (isInvertible_mfderivWithin_extChartAt_symm hz).self_apply_inverse _
 
-/-- In the preferred chart at `x`, differentiating the evaluation of a form's coordinate
+/-- In the preferred chart at {lean}`x`, differentiating the evaluation of a form's coordinate
 expression on the coordinate expressions of vector fields gives the manifold derivative of the
 evaluation of the form on the fields. -/
 theorem fderivWithin_inChartAt_apply_mpullbackWithin
@@ -99,10 +102,11 @@ theorem fderivWithin_inChartAt_apply_mpullbackWithin
   simpa only [writtenInExtChartAt, extChartAt_self_eq, PartialEquiv.refl_coe,
     modelWithCornersSelf_coe, Function.id_comp] using heqs.fderivWithin_eq hpoint
 
-/-- **The derivative of a form on vector fields at a zero of one field.** On a boundaryless model,
-if the field `V i₀` vanishes at `x`, the derivative at `x` of `y ↦ φ_y(V_0 y, …, V_(k-1) y)` only
-differentiates `V i₀`: it is `φ_x` evaluated on the fields at `x`, with slot `i₀` replaced by the
-derivative of the coordinate expression of `V i₀` in the preferred chart at `x`. -/
+/-- *The derivative of a form on vector fields at a zero of one field.* On a boundaryless model, if
+the field {lean}`V i₀` vanishes at {lean}`x`, the derivative at {lean}`x` of
+$`y \mapsto \varphi_y(V_0 y, \ldots, V_{k-1} y)` only differentiates {lean}`V i₀`: it is
+$`\varphi_x` evaluated on the fields at {lean}`x`, with slot {lean}`i₀` replaced by the derivative
+of the coordinate expression of {lean}`V i₀` in the preferred chart at {lean}`x`. -/
 theorem mvfderiv_apply_vectorField_of_eq_zero [I.Boundaryless] {φ : RoughForm I M F k}
     (hφ : MDifferentiableAt I (I.prod 𝓘(ℝ, E [⋀^Fin k]→L[ℝ] F))
       (fun y ↦ TotalSpace.mk' (E [⋀^Fin k]→L[ℝ] F) y (φ y)) x)
@@ -130,9 +134,10 @@ theorem mvfderiv_apply_vectorField_of_eq_zero [I.Boundaryless] {φ : RoughForm I
   rw [h, RoughForm.inChartAt_extChartAt_self, funext hUx] at key
   exact key
 
-/-- **The derivative of a one-form on a vector field at its zero.** On a boundaryless model, if
-`V` vanishes at `x`, the derivative at `x` of `y ↦ φ_y(V y)` is `φ_x` evaluated on the derivative
-of the coordinate expression of `V` in the preferred chart at `x`. -/
+/-- *The derivative of a one-form on a vector field at its zero.* On a boundaryless model, if
+{lean}`V` vanishes at {lean}`x`, the derivative at {lean}`x` of $`y \mapsto \varphi_y(V y)` is
+$`\varphi_x` evaluated on the derivative of the coordinate expression of {lean}`V` in the preferred
+chart at {lean}`x`. -/
 theorem mvfderiv_apply_vectorField_fin_one_of_eq_zero [I.Boundaryless] {φ : RoughForm I M F 1}
     (hφ : MDifferentiableAt I (I.prod 𝓘(ℝ, E [⋀^Fin 1]→L[ℝ] F))
       (fun y ↦ TotalSpace.mk' (E [⋀^Fin 1]→L[ℝ] F) y (φ y)) x)
@@ -148,10 +153,10 @@ theorem mvfderiv_apply_vectorField_fin_one_of_eq_zero [I.Boundaryless] {φ : Rou
   simp only [hV', Matrix.cons_val_zero] at h
   exact h.trans (congrArg (φ x) (Fin.update_cons_zero ..))
 
-/-- **The derivative of a two-form on vector fields at a zero of the first field.** On a
-boundaryless model, if `V` vanishes at `x`, the derivative at `x` of `y ↦ φ_y(V y, W y)` is
-`φ_x(L w, W x)`, where `L` is the derivative of the coordinate expression of `V` in the preferred
-chart at `x`. -/
+/-- *The derivative of a two-form on vector fields at a zero of the first field.* On a boundaryless
+model, if {lean}`V` vanishes at {lean}`x`, the derivative at {lean}`x` of
+$`y \mapsto \varphi_y(V y, W y)` is $`\varphi_x(L w, W x)`, where $`L` is the derivative of the
+coordinate expression of {lean}`V` in the preferred chart at {lean}`x`. -/
 theorem mvfderiv_apply_vectorField_fin_two_of_eq_zero [I.Boundaryless] {φ : RoughForm I M F 2}
     (hφ : MDifferentiableAt I (I.prod 𝓘(ℝ, E [⋀^Fin 2]→L[ℝ] F))
       (fun y ↦ TotalSpace.mk' (E [⋀^Fin 2]→L[ℝ] F) y (φ y)) x)
@@ -168,9 +173,9 @@ theorem mvfderiv_apply_vectorField_fin_two_of_eq_zero [I.Boundaryless] {φ : Rou
   simp only [hVW, Matrix.cons_val_zero] at h
   exact h.trans (congrArg (φ x) (Fin.update_cons_zero ..))
 
-/-- The invariant exterior-derivative formula within a subset, in positive degree.
-The bracket sum uses pairs `(i.castSucc, j.succ)` with `i ≤ j`, so its sign is the negative
-of the usual sum indexed by strictly increasing pairs. -/
+/-- The invariant exterior-derivative formula within a subset, in positive degree. The bracket sum
+uses pairs ({name}`Fin.castSucc` of $`i`, {name}`Fin.succ` of $`j`) with $`i \le j`, so its sign is
+the negative of the usual sum indexed by strictly increasing pairs. -/
 theorem mextDerivWithin_apply_vectorField {n : ℕ}
     {φ : RoughForm I M F (n + 1)}
     {V : Fin (n + 2) → (y : M) → TangentSpace I y}
@@ -236,8 +241,8 @@ theorem mextDeriv_apply_vectorField {n : ℕ} {φ : RoughForm I M F (n + 1)}
     mextDerivWithin_apply_vectorField hφ.mdifferentiableWithinAt
       (fun i ↦ (hV i).mdifferentiableWithinAt) (uniqueMDiffWithinAt_univ I)
 
-/-- The invariant exterior-derivative formula for pairwise commuting vector fields, in every
-degree: `dφ(V₀, …, Vₙ) = ∑ᵢ (-1)ⁱ Vᵢ(φ(V₀, …, V̂ᵢ, …, Vₙ))`. -/
+/-- The invariant exterior-derivative formula for pairwise commuting vector fields, in every degree:
+$`d\varphi(V_0, \ldots, V_n) = \sum_i (-1)^i V_i(\varphi(V_0, \ldots, \hat{V}_i, \ldots, V_n))`. -/
 theorem mextDeriv_apply_vectorField_of_mlieBracket_eq_zero {n : ℕ} {φ : RoughForm I M F n}
     {V : Fin (n + 1) → (y : M) → TangentSpace I y}
     (hφ : MDifferentiableAt I (I.prod 𝓘(ℝ, E [⋀^Fin n]→L[ℝ] F))
@@ -263,7 +268,7 @@ theorem mextDeriv_apply_vectorField_of_mlieBracket_eq_zero {n : ℕ} {φ : Rough
     rw [hVV, (φ x).map_coord_zero 0 (Matrix.cons_val_zero _ _), smul_zero]
 
 /-- The exterior derivative of a one-form on two differentiable vector fields, within a subset:
-`dφ(V, W) = V(φ(W)) - W(φ(V)) - φ([V, W])`. -/
+$`d\varphi(V, W) = V(\varphi(W)) - W(\varphi(V)) - \varphi([V, W])`. -/
 theorem mextDerivWithin_apply_one {φ : RoughForm I M F 1}
     {V W : (y : M) → TangentSpace I y}
     (hφ : MDifferentiableWithinAt I (I.prod 𝓘(ℝ, E [⋀^Fin 1]→L[ℝ] F))
@@ -312,7 +317,7 @@ theorem mextDeriv_apply_one {φ : RoughForm I M F 1}
       hW.mdifferentiableWithinAt (uniqueMDiffWithinAt_univ I)
 
 /-- For a two-form and three vector fields differentiable at a point, the invariant formula
-`dφ(U, V, W) = U(φ(V, W)) - V(φ(U, W)) + W(φ(U, V)) - φ([U, V], W) + φ([U, W], V) - φ([V, W], U)`.
+$`d\varphi(U, V, W) = U(\varphi(V, W)) - V(\varphi(U, W)) + W(\varphi(U, V)) - \varphi([U, V], W) + \varphi([U, W], V) - \varphi([V, W], U)`.
 -/
 theorem mextDeriv_apply_two {φ : RoughForm I M F 2}
     {U V W : (y : M) → TangentSpace I y}
@@ -363,8 +368,9 @@ variable {V W : (y : M) → TangentSpace I y}
 
 namespace RoughForm
 
-/-- **Cartan's formula on the kernel of a vector-valued one-form.** For vector fields `V` and `W`
-on which a one-form `φ` vanishes near `x`, `φ_x ([V, W]_x) = -dφ_x (V_x, W_x)`. -/
+/-- *Cartan's formula on the kernel of a vector-valued one-form.* For vector fields {lean}`V` and
+{lean}`W` on which a one-form {lean}`φ` vanishes near {lean}`x`,
+$`\varphi_x([V, W]_x) = -d\varphi_x(V_x, W_x)`. -/
 theorem apply_mlieBracket_eq_neg_mextDeriv_of_eventually_eq_zero {φ : RoughForm I M F 1}
     (hφ : MDifferentiableAt I (I.prod 𝓘(ℝ, E [⋀^Fin 1]→L[ℝ] F))
       (fun y ↦ TotalSpace.mk' (E [⋀^Fin 1]→L[ℝ] F) y (φ y)) x)
@@ -382,8 +388,8 @@ theorem apply_mlieBracket_eq_neg_mextDeriv_of_eventually_eq_zero {φ : RoughForm
 
 variable {α : RoughForm I M ℝ 1}
 
-/-- **Cartan's formula for the Levi form.** For vector fields `V` and `W` tangent to the kernel of
-a one-form `α` near `x`, `α_x ([V, W]_x) = -dα_x (V_x, W_x)`. -/
+/-- *Cartan's formula for the Levi form.* For vector fields {lean}`V` and {lean}`W` tangent to the
+kernel of a one-form {lean}`α` near {lean}`x`, $`\alpha_x([V, W]_x) = -d\alpha_x(V_x, W_x)`. -/
 theorem apply_mlieBracket_eq_neg_mextDeriv
     (hα : MDifferentiableAt I (I.prod 𝓘(ℝ, E [⋀^Fin 1]→L[ℝ] ℝ))
       (fun y ↦ TotalSpace.mk' (E [⋀^Fin 1]→L[ℝ] ℝ) y (α y)) x)
@@ -394,8 +400,9 @@ theorem apply_mlieBracket_eq_neg_mextDeriv
   apply_mlieBracket_eq_neg_mextDeriv_of_eventually_eq_zero hα hV hW
     (hVα.mono fun _ ↦ mem_ker.mp) (hWα.mono fun _ ↦ mem_ker.mp)
 
-/-- For vector fields `V` and `W` tangent to the kernel of a one-form `α` near `x`, the bracket
-`[V, W]_x` lies in `ker α_x` exactly when `dα_x (V_x, W_x) = 0`. -/
+/-- For vector fields {lean}`V` and {lean}`W` tangent to the kernel of a one-form {lean}`α` near
+{lean}`x`, the bracket $`[V, W]_x` lies in $`\ker \alpha_x` exactly when $`d\alpha_x(V_x, W_x) = 0`.
+-/
 theorem mlieBracket_mem_ker_iff
     (hα : MDifferentiableAt I (I.prod 𝓘(ℝ, E [⋀^Fin 1]→L[ℝ] ℝ))
       (fun y ↦ TotalSpace.mk' (E [⋀^Fin 1]→L[ℝ] ℝ) y (α y)) x)
@@ -437,9 +444,10 @@ theorem mextDeriv_apply_one {φ : SmoothForm I M F 1}
         φ.val x ![mlieBracket I V W x] := by
   exact TauCeti.mextDeriv_apply_one (φ.mdifferentiableAt x) hV hW
 
-/-- The invariant formula for the exterior derivative of a bundled smooth two-form on three
-vector fields: `dφ(U, V, W) = U(φ(V, W)) - V(φ(U, W)) + W(φ(U, V)) - φ([U, V], W) +
-φ([U, W], V) - φ([V, W], U)`. -/
+/-- The invariant formula for the exterior derivative of a bundled smooth two-form on three vector
+fields:
+$`d\varphi(U, V, W) = U(\varphi(V, W)) - V(\varphi(U, W)) + W(\varphi(U, V)) - \varphi([U, V], W) + \varphi([U, W], V) - \varphi([V, W], U)`.
+-/
 theorem mextDeriv_apply_two {φ : SmoothForm I M F 2}
     {U V W : (y : M) → TangentSpace I y}
     (hU : MDifferentiableAt I I.tangent (fun y ↦ (U y : TangentBundle I M)) x)

@@ -12,50 +12,54 @@ import Mathlib.Analysis.LocallyConvex.Barrelled
 import TauCeti.Geometry.Manifold.ContMDiffMap.Chart.Seminorm
 import TauCeti.Geometry.Manifold.VectorBundle.Section.VanishingIdeal
 import TauCeti.Topology.Algebra.Module.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local operators between section spaces are continuous
 
-Let `V` and `W` be smooth real vector bundles over a finite-dimensional Hausdorff boundaryless
-Lindelöf manifold `M`, with `V` of finite rank, and give the smooth sections `Γ(V)` and `Γ(W)`
-the topology of compact convergence of all derivatives of their frame coefficients
-(`ContMDiffSection.frameTopology`). This file proves that every linear map `P : Γ(V) → Γ(W)`
-which is *local*, that is `(P s) x = 0` whenever `s` vanishes near `x`, is continuous
-(`LinearMap.continuous_of_apply_eq_zero_of_eventuallyEq`). No continuity of `P` is assumed. In
-particular every differential operator between sections, in Grothendieck's sense of iterated
-commutators with multiplication operators, is continuous
-(`TauCeti.continuous_of_mem_differentialOperators_section`).
+Let $`V` and $`W` be smooth real vector bundles over a finite-dimensional Hausdorff boundaryless
+Lindelöf manifold $`M`, with $`V` of finite rank, and give the smooth sections $`\Gamma(V)` and
+$`\Gamma(W)` the topology of compact convergence of all derivatives of their frame coefficients
+({name}`ContMDiffSection.frameTopology`). This file proves that every linear map
+$`P : \Gamma(V) \to \Gamma(W)` which is _local_, that is $`(P(s))(x) = 0` whenever $`s` vanishes
+near $`x`, is continuous ({forward}`LinearMap.continuous_of_apply_eq_zero_of_eventuallyEq`). No
+continuity of $`P` is assumed. In particular every differential operator between sections, in
+Grothendieck's sense of iterated commutators with multiplication operators, is continuous
+({forward}`TauCeti.continuous_of_mem_differentialOperators_section`).
 
 This is the continuity half of Peetre's theorem: by
-`LinearMap.exists_apply_eq_zero_of_mem_smoothVanishingIdeal_pow_smul_top`, a local operator has
-locally finite order, and the argument below turns finite order into continuity without writing
+{name}`LinearMap.exists_apply_eq_zero_of_mem_smoothVanishingIdeal_pow_smul_top`, a local operator
+has locally finite order, and the argument below turns finite order into continuity without writing
 the operator in coordinates.
 
 ## The argument
 
-* **Finite order gives pointwise continuity.** If a linear map `Λ : Γ(V) → G` kills the
-  submodule `I_x ^ (r + 1) Γ(V)`, then `Λ` only depends on the chart derivatives of order at most
-  `r` at `x` of the frame coefficients of a section
-  (`TauCeti.mem_smoothVanishingIdeal_pow_succ_smul_top_of_iteratedFDeriv_eq_zero`). These
-  derivatives form a continuous linear map into a finite-dimensional space, so `Λ` is continuous
-  (`LinearMap.continuous_of_apply_eq_zero_of_mem_smoothVanishingIdeal_pow_smul_top`).
-* **Every coordinate derivative of `P s` is such a functional.** For a frame of `W`, a chart and
-  an order `m`, the `m`-th chart derivative of the frame coefficients of `P s` is again a local
+* *Finite order gives pointwise continuity.* If a linear map $`\Lambda : \Gamma(V) \to G` kills the
+  submodule $`I_x^{r + 1} \Gamma(V)`, then $`\Lambda` only depends on the chart derivatives of order
+  at most $`r` at $`x` of the frame coefficients of a section
+  ({name}`TauCeti.mem_smoothVanishingIdeal_pow_succ_smul_top_of_iteratedFDeriv_eq_zero`). These
+  derivatives form a continuous linear map into a finite-dimensional space, so $`\Lambda` is
+  continuous
+  ({forward}`LinearMap.continuous_of_apply_eq_zero_of_mem_smoothVanishingIdeal_pow_smul_top`).
+* *Every coordinate derivative of $`P(s)` is such a functional.* For a frame of $`W`, a chart and
+  an order $`m`, the $`m`-th chart derivative of the frame coefficients of $`P(s)` is again a local
   operator, continuous on the chart domain, so Peetre's theorem applies to it. Hence its value at
-  each coordinate point depends continuously on `s`.
-* **Uniformity by Banach–Steinhaus.** The frame topology on `Γ(V)` is completely metrizable
-  (`ContMDiffSection.baireSpace_frameTopology`), hence barrelled. The seminorms of the frame
-  topology of `Γ(W)` are suprema over compact coordinate sets of the norms of the pointwise
+  each coordinate point depends continuously on $`s`.
+* *Uniformity by Banach–Steinhaus.* The frame topology on $`\Gamma(V)` is completely metrizable
+  ({name}`ContMDiffSection.baireSpace_frameTopology`), hence barrelled. The seminorms of the frame
+  topology of $`\Gamma(W)` are suprema over compact coordinate sets of the norms of the pointwise
   functionals above, and a pointwise bounded supremum of continuous seminorms on a barrelled
-  space is continuous (`Seminorm.continuous_iSup`).
+  space is continuous ({name}`Seminorm.continuous_iSup`).
 
 ## References
 
 * J. Peetre, *Réctification à l'article « Une caractérisation abstraite des opérateurs
   différentiels »*, Math. Scand. 8 (1960), 116–120.
-* I. Kolář, P. W. Michor, J. Slovák, *Natural Operations in Differential Geometry*, Springer,
+* I. Kolář, P. W. Michor, J. Slovák, _Natural Operations in Differential Geometry_, Springer,
   1993, Theorem 19.1 and §19.
-* M. Hirsch, *Differential Topology*, GTM 33, Chapter 2, §1, for the compact derivative
+* M. Hirsch, _Differential Topology_, GTM 33, Chapter 2, §1, for the compact derivative
   topology.
 -/
 
@@ -79,11 +83,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   (U : ι → Opens M) (hU : ∀ i, (U i : Set M) ⊆ (e i).baseSet)
   {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
 
-/-- **Functionals of finite order are continuous.** A linear map `Λ : Γ(V) → G` which vanishes on
-`I_x ^ (r + 1) Γ(V)`, for some `r` and an interior point `x`, is continuous for the frame topology
-of any frame system whose domains contain `x`. Such a `Λ` only sees the `r`-jet of a section at
-`x`; Peetre's theorem (`LinearMap.exists_apply_eq_zero_of_mem_smoothVanishingIdeal_pow_smul_top`)
-provides the order `r` for the values at `x` of a local operator. -/
+/-- *Functionals of finite order are continuous.* A linear map $`\Lambda : \Gamma(V) \to G` which
+vanishes on $`I_x^{r + 1} \Gamma(V)`, for some {lean}`r` and an interior point {lean}`x`, is
+continuous for the frame topology of any frame system whose domains contain {lean}`x`. Such a
+{lean}`Λ` only sees the {lean}`r`-jet of a section at {lean}`x`; Peetre's theorem
+({name}`LinearMap.exists_apply_eq_zero_of_mem_smoothVanishingIdeal_pow_smul_top`) provides the order
+{lean}`r` for the values at {lean}`x` of a local operator. -/
 theorem continuous_of_apply_eq_zero_of_mem_smoothVanishingIdeal_pow_smul_top
     (Λ : Cₛ^∞⟮I; F, V⟯ →ₗ[ℝ] G) {x : M} (hx : ∃ i, x ∈ U i) (hxI : I.IsInteriorPoint x)
     {r : ℕ}
@@ -127,8 +132,8 @@ variable {F' : Type*} [NormedAddCommGroup F'] [NormedSpace ℝ F']
   [FiberBundle F' W] [VectorBundle ℝ F' W] [ContMDiffVectorBundle ∞ F' W I]
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [T2Space M] in
-/-- The coordinates in the chart at `x'` of an open subset `O`, as a function on `M` that is
-continuous on the points of `O` in the chart source. -/
+/-- The coordinates in the chart at {lean}`x'` of an open subset {lean}`O`, as a function on
+{lean}`M` that is continuous on the points of {lean}`O` in the chart source. -/
 private theorem exists_continuousOn_extChartAt {O : Opens M} (x' : O)
     (z : (extChartAt I x').target) :
     ∃ pt : M → (extChartAt I x').target,
@@ -158,8 +163,8 @@ private theorem exists_continuousOn_extChartAt {O : Opens M} (x' : O)
 
 omit [FiniteDimensional ℝ E] [T2Space M] [FiniteDimensional ℝ F]
   [ContMDiffVectorBundle ∞ F V I] in
-/-- The chart derivatives of the frame coefficients of `P s`, for a local operator `P`, vanish at
-the coordinates of a point near which `s` vanishes. -/
+/-- The chart derivatives of the frame coefficients of {lean}`P s`, for a local operator {lean}`P`,
+vanish at the coordinates of a point near which {lean}`s` vanishes. -/
 private theorem chartIteratedFDeriv_frameCoordinates_eq_zero
     (P : Cₛ^∞⟮I; F, V⟯ →ₗ[ℝ] Cₛ^∞⟮I; F', W⟯)
     (hloc : ∀ (s : Cₛ^∞⟮I; F, V⟯) (x : M), (∀ᶠ y in 𝓝 x, s y = 0) → P s x = 0)
@@ -175,8 +180,8 @@ private theorem chartIteratedFDeriv_frameCoordinates_eq_zero
   have h := (e'.frameCoordinates_eq_iff hO (P s) 0 y).2 hy
   rwa [map_zero] at h
 
-/-- For a local operator `P`, each chart derivative of the frame coefficients of `P s` at a
-coordinate point depends continuously on `s`: it is a local operator in `s`, continuous on the
+/-- For a local operator {lean}`P`, each chart derivative of the frame coefficients of $`P(s)` at a
+coordinate point depends continuously on $`s`: it is a local operator in $`s`, continuous on the
 chart domain, so Peetre's theorem gives it finite order. -/
 private theorem continuous_chartIteratedFDeriv_frameCoordinates_apply
     [BoundarylessManifold I M] (P : Cₛ^∞⟮I; F, V⟯ →ₗ[ℝ] Cₛ^∞⟮I; F', W⟯)
@@ -232,11 +237,12 @@ private theorem continuous_chartIteratedFDeriv_frameCoordinates_apply
     (hcover q) BoundarylessManifold.isInteriorPoint (r := r) fun s hs ↦
       (hΛ s).trans (hr q rfl s hs)
 
-/-- **Local operators between sections are continuous.** Let `V` and `W` be smooth real vector
-bundles over a finite-dimensional Hausdorff boundaryless Lindelöf manifold, `V` of finite rank. A
-linear map `P : Γ(V) → Γ(W)` between smooth sections which is local, that is `(P s) x = 0`
-whenever `s` vanishes near `x`, is continuous for the compact derivative topologies of any
-covering frame system of `V` and any frame system of `W`. No continuity of `P` is assumed. -/
+/-- *Local operators between sections are continuous.* Let {lean}`V` and {lean}`W` be smooth real
+vector bundles over a finite-dimensional Hausdorff boundaryless Lindelöf manifold, {lean}`V` of
+finite rank. A linear map $`P : \Gamma(V) \to \Gamma(W)` between smooth sections which is local,
+that is $`(P(s))(x) = 0` whenever $`s` vanishes near $`x`, is continuous for the compact derivative
+topologies of any covering frame system of {lean}`V` and any frame system of {lean}`W`. No
+continuity of {lean}`P` is assumed. -/
 theorem continuous_of_apply_eq_zero_of_eventuallyEq [I.Boundaryless] [LindelofSpace M]
     (P : Cₛ^∞⟮I; F, V⟯ →ₗ[ℝ] Cₛ^∞⟮I; F', W⟯)
     (hloc : ∀ (s : Cₛ^∞⟮I; F, V⟯) (x : M), (∀ᶠ y in 𝓝 x, s y = 0) → P s x = 0)
@@ -304,11 +310,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [∀ x, AddCommGroup (W x)] [∀ x, Module ℝ (W x)] [∀ x, TopologicalSpace (W x)]
   [FiberBundle F' W] [VectorBundle ℝ F' W] [ContMDiffVectorBundle ∞ F' W I]
 
-/-- **Differential operators between sections are continuous.** A differential operator
-`P : Γ(V) → Γ(W)` of any order in Grothendieck's sense, between smooth sections of real vector
-bundles over a finite-dimensional Hausdorff boundaryless Lindelöf manifold, `V` of finite rank,
-is continuous for the compact derivative topologies of any covering frame system of `V` and any
-frame system of `W`. -/
+/-- *Differential operators between sections are continuous.* A differential operator
+$`P : \Gamma(V) \to \Gamma(W)` of any order in Grothendieck's sense, between smooth sections of real
+vector bundles over a finite-dimensional Hausdorff boundaryless Lindelöf manifold, {lean}`V` of
+finite rank, is continuous for the compact derivative topologies of any covering frame system of
+{lean}`V` and any frame system of {lean}`W`. -/
 theorem continuous_of_mem_differentialOperators_section
     {P : Cₛ^∞⟮I; F, V⟯ →ₗ[ℝ] Cₛ^∞⟮I; F', W⟯} {r : ℕ}
     (hP : P ∈ differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F', W⟯ r)

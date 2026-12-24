@@ -10,51 +10,58 @@ public import TauCeti.Geometry.Manifold.SmoothSingular.IntegerIntegrals
 public import TauCeti.Geometry.Manifold.SmoothSingular.Stokes
 public import TauCeti.Geometry.Manifold.DeRham.Basic
 import TauCeti.Topology.Circle.AddCircle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Differential characters
 
-Let `M` be a smooth manifold and `k : ℕ`. A *differential character* of degree `k`, in the sense of
-Cheeger and Simons, is a homomorphism `χ : Z_k(M; ℤ) → ℝ/ℤ` from the smooth singular integral
-`k`-cycles of `M` to the circle for which there is a smooth real `(k + 1)`-form `φ` with
+Let $`M` be a smooth manifold and $`k : \mathbb{N}`. A _differential character_ of degree $`k`, in
+the sense of Cheeger and Simons, is a homomorphism
+$`\chi : Z_k(M; \mathbb{Z}) \to \mathbb{R}/\mathbb{Z}` from the smooth singular integral $`k`-cycles
+of $`M` to the circle for which there is a smooth real $`(k + 1)`-form $`\varphi` with
 
-`χ (∂c) = ∫_c φ mod ℤ`
+$`\chi(\partial c) = \int_c \varphi \bmod \mathbb{Z}`
 
-for every smooth singular integral `(k + 1)`-chain `c`. They form the subgroup
-`TauCeti.differentialCharacters I M k` of `Hom(Z_k(M; ℤ), ℝ/ℤ)`. This is the group Cheeger and
-Simons denote by `H^k(M; ℝ/ℤ)` with a hat. In the grading in which degree-two differential
-cohomology classifies circle bundles with connection, it is the integral differential cohomology
-group of degree `k + 1`, and the form `φ`, its curvature, has degree `k + 1`.
+for every smooth singular integral $`(k + 1)`-chain $`c`. They form the subgroup
+{forward}`TauCeti.differentialCharacters` (of the model with corners, the manifold and $`k`) of
+$`\operatorname{Hom}(Z_k(M; \mathbb{Z}), \mathbb{R}/\mathbb{Z})`. This is the group Cheeger and
+Simons denote by $`H^k(M; \mathbb{R}/\mathbb{Z})` with a hat. In the grading in which degree-two
+differential cohomology classifies circle bundles with connection, it is the integral differential
+cohomology group of degree $`k + 1`, and the form $`\varphi`, its curvature, has degree $`k + 1`.
 
-On a boundaryless manifold the form `φ` is determined by `χ`
-(`TauCeti.differentialCharacters.curvature_eq_of_forall`): forms whose integrals over all smooth
-integral chains agree modulo `ℤ` are equal
-(`TauCeti.SmoothForm.eq_of_forall_coe_integrationCochain_eq`), since a continuous form of
+On a boundaryless manifold the form $`\varphi` is determined by $`\chi`
+({forward}`TauCeti.differentialCharacters.curvature_eq_of_forall`): forms whose integrals over all
+smooth integral chains agree modulo $`\mathbb{Z}` are equal
+({name}`TauCeti.SmoothForm.eq_of_forall_coe_integrationCochain_eq`), since a continuous form of
 positive degree whose integral over every smooth simplex is an integer vanishes. This gives the
-curvature homomorphism `TauCeti.differentialCharacters.curvature`. The curvature is closed
-(`TauCeti.differentialCharacters.curvature_mem_closedForms`) and has integral periods
-(`TauCeti.differentialCharacters.curvature_mem_integralPeriodForms`): its integral over every
-smooth integral cycle is an integer, which for any form forces closedness
-(`TauCeti.mem_closedForms_of_mem_integralPeriodForms`). A smooth
-`k`-form `η` defines the character `z ↦ ∫_z η mod ℤ`, whose curvature is `dη` by Stokes' theorem
-(`TauCeti.differentialCharacters.ofForm`, `TauCeti.differentialCharacters.curvature_ofForm`), and
-the characters of curvature zero are those vanishing on boundaries
-(`TauCeti.differentialCharacters.curvature_eq_zero_iff`). Smooth maps pull characters back by
-precomposition with the induced map on cycles, functorially, and curvatures by pullback of forms
-(`TauCeti.differentialCharacters.pullback`, `TauCeti.differentialCharacters.pullback_id`,
-`TauCeti.differentialCharacters.pullback_comp`,
-`TauCeti.differentialCharacters.curvature_pullback`); the character of a form pulls back to the
-character of the pulled-back form (`TauCeti.differentialCharacters.pullback_ofForm`).
+curvature homomorphism {forward}`TauCeti.differentialCharacters.curvature`. The curvature is closed
+({forward}`TauCeti.differentialCharacters.curvature_mem_closedForms`) and has integral periods
+({forward}`TauCeti.differentialCharacters.curvature_mem_integralPeriodForms`): its integral over
+every smooth integral cycle is an integer, which for any form forces closedness
+({name}`TauCeti.mem_closedForms_of_mem_integralPeriodForms`). A smooth $`k`-form $`\eta` defines the
+character $`z \mapsto \int_z \eta \bmod \mathbb{Z}`, whose curvature is $`d\eta` by Stokes' theorem
+({forward}`TauCeti.differentialCharacters.ofForm`,
+{forward}`TauCeti.differentialCharacters.curvature_ofForm`), and the characters of curvature zero
+are those vanishing on boundaries ({forward}`TauCeti.differentialCharacters.curvature_eq_zero_iff`).
+Smooth maps pull characters back by precomposition with the induced map on cycles, functorially, and
+curvatures by pullback of forms ({forward}`TauCeti.differentialCharacters.pullback`,
+{forward}`TauCeti.differentialCharacters.pullback_id`,
+{forward}`TauCeti.differentialCharacters.pullback_comp`,
+{forward}`TauCeti.differentialCharacters.curvature_pullback`); the character of a form pulls back to
+the character of the pulled-back form ({forward}`TauCeti.differentialCharacters.pullback_ofForm`).
 
 Chains are the integral chains of the smooth singular simplicial set
-`TauCeti.smoothSingularSubcomplex`, cycles are the `HomologicalComplex.cycles` of its chain complex
-with coefficients in `ℤ`, the boundary of a chain as a cycle is `HomologicalComplex.toCycles`, and
-pushforward of cycles is `HomologicalComplex.cyclesMap`. Integration is
-`TauCeti.integrationCochain` with integer coefficients.
+{name}`TauCeti.smoothSingularSubcomplex`, cycles are the {name}`HomologicalComplex.cycles` of its
+chain complex with coefficients in $`\mathbb{Z}`, the boundary of a chain as a cycle is
+{name}`HomologicalComplex.toCycles`, and pushforward of cycles is
+{name}`HomologicalComplex.cyclesMap`. Integration is {name}`TauCeti.integrationCochain` with integer
+coefficients.
 
 ## References
 
-* J. Cheeger and J. Simons, *Differential characters and geometric invariants*, Geometry and
+* J. Cheeger and J. Simons, _Differential characters and geometric invariants_, Geometry and
   Topology (College Park, 1983/84), Lecture Notes in Math. 1167, Springer, 1985, §1.
 -/
 
@@ -74,10 +81,11 @@ section Characters
 
 variable [IsManifold I 1 M]
 
-/-- **Differential characters** of Cheeger and Simons, of degree `k`: the homomorphisms `χ` from
-smooth singular integral `k`-cycles of `M` to `ℝ/ℤ` for which some smooth real `(k + 1)`-form `φ`
-satisfies `χ (∂c) = ∫_c φ mod ℤ` for every smooth singular integral `(k + 1)`-chain `c`. This is
-the integral differential cohomology group of degree `k + 1`. -/
+/-- *Differential characters* of Cheeger and Simons, of degree {lean}`k`: the homomorphisms $`\chi`
+from smooth singular integral {lean}`k`-cycles of {lean}`M` to $`\mathbb{R}/\mathbb{Z}` for which
+some smooth real $`(k + 1)`-form $`\varphi` satisfies
+$`\chi(\partial c) = \int_c \varphi \bmod \mathbb{Z}` for every smooth singular integral
+$`(k + 1)`-chain $`c`. This is the integral differential cohomology group of degree $`k + 1`. -/
 def differentialCharacters (k : ℕ) :
     AddSubgroup
       (((smoothSingularSubcomplex I M : SSet).chainComplex (ModuleCat.of ℤ ℤ)).cycles k →+
@@ -124,9 +132,9 @@ section Curvature
 
 variable [IsManifold I ∞ M] [BoundarylessManifold I M]
 
-/-- The **curvature** of a differential character `χ` on a boundaryless manifold: the unique smooth
-`(k + 1)`-form `φ` with `χ (∂c) = ∫_c φ mod ℤ` for every smooth singular integral
-`(k + 1)`-chain `c`. -/
+/-- The *curvature* of a differential character $`\chi` on a boundaryless manifold: the unique
+smooth $`(k + 1)`-form $`\varphi` with $`\chi(\partial c) = \int_c \varphi \bmod \mathbb{Z}` for
+every smooth singular integral $`(k + 1)`-chain $`c`. -/
 def curvature : differentialCharacters I M k →+ SmoothForm I M ℝ (k + 1) where
   toFun χ := (mem_differentialCharacters_iff.mp χ.property).choose
   map_zero' := SmoothForm.eq_of_forall_coe_integrationCochain_eq k.succ_ne_zero fun c ↦ by
@@ -142,8 +150,8 @@ def curvature : differentialCharacters I M k →+ SmoothForm I M ℝ (k + 1) whe
     simp [hχ c, hψ c]
 
 /-- The defining property of the curvature: on the boundary of a smooth singular integral
-`(k + 1)`-chain `c`, a differential character is the integral of its curvature over `c` modulo
-`ℤ`. -/
+$`(k + 1)`-chain {lean}`c`, a differential character is the integral of its curvature over {lean}`c`
+modulo $`\mathbb{Z}`. -/
 theorem apply_toCycles (χ : differentialCharacters I M k)
     (c : ((smoothSingularSubcomplex I M : SSet).chainComplex (ModuleCat.of ℤ ℤ)).X (k + 1)) :
     (χ : ((smoothSingularSubcomplex I M : SSet).chainComplex (ModuleCat.of ℤ ℤ)).cycles k →+
@@ -154,7 +162,7 @@ theorem apply_toCycles (χ : differentialCharacters I M k)
   (mem_differentialCharacters_iff.mp χ.property).choose_spec c
 
 /-- The curvature of a differential character is the only form whose integrals over smooth
-singular integral `(k + 1)`-chains are, modulo `ℤ`, the values of the character on their
+singular integral $`(k + 1)`-chains are, modulo $`\mathbb{Z}`, the values of the character on their
 boundaries. -/
 theorem curvature_eq_of_forall {χ : differentialCharacters I M k}
     {φ : SmoothForm I M ℝ (k + 1)}
@@ -166,8 +174,8 @@ theorem curvature_eq_of_forall {χ : differentialCharacters I M k}
   SmoothForm.eq_of_forall_coe_integrationCochain_eq k.succ_ne_zero fun c ↦ by
     rw [← apply_toCycles, h]
 
-/-- **Integral periods.** The integral of the curvature of a differential character over every
-smooth singular integral `(k + 1)`-cycle is an integer. -/
+/-- *Integral periods.* The integral of the curvature of a differential character over every
+smooth singular integral $`(k + 1)`-cycle is an integer. -/
 theorem curvature_mem_integralPeriodForms (χ : differentialCharacters I M k) :
     curvature χ ∈ integralPeriodForms I M (k + 1) := mem_integralPeriodForms_iff.2 fun z ↦ by
   have h := apply_toCycles χ
@@ -184,7 +192,7 @@ theorem curvature_mem_closedForms (χ : differentialCharacters I M k) :
     curvature χ ∈ closedForms I M (k + 1) :=
   mem_closedForms_of_mem_integralPeriodForms (curvature_mem_integralPeriodForms χ)
 
-/-- **Flat characters.** A differential character has curvature zero exactly when it vanishes on
+/-- *Flat characters.* A differential character has curvature zero exactly when it vanishes on
 boundaries. -/
 theorem curvature_eq_zero_iff {χ : differentialCharacters I M k} :
     curvature χ = 0 ↔
@@ -202,8 +210,9 @@ section OfForm
 
 variable [IsManifold I 2 M]
 
-/-- The differential character `z ↦ ∫_z η mod ℤ` of a smooth `k`-form `η`, as a homomorphism
-from forms to differential characters. Its curvature is `dη`, by Stokes' theorem. -/
+/-- The differential character $`z \mapsto \int_z \eta \bmod \mathbb{Z}` of a smooth {lean}`k`-form
+$`\eta`, as a homomorphism from forms to differential characters. Its curvature is $`d\eta`, by
+Stokes' theorem. -/
 def ofForm : SmoothForm I M ℝ k →+ differentialCharacters I M k where
   toFun η := ⟨(QuotientAddGroup.mk' _).comp ((integrationCochain η.val).hom.toAddMonoidHom.comp
       (((smoothSingularSubcomplex I M : SSet).chainComplex (ModuleCat.of ℤ ℤ)).iCycles
@@ -221,7 +230,8 @@ def ofForm : SmoothForm I M ℝ k →+ differentialCharacters I M k where
     simp only [SmoothForm.integrationCochain_add]
     simp
 
-/-- The character of a form evaluates a cycle by integrating the form over it modulo `ℤ`. -/
+/-- The character of a form evaluates a cycle by integrating the form over it modulo $`\mathbb{Z}`.
+-/
 @[simp]
 theorem ofForm_apply (η : SmoothForm I M ℝ k)
     (z : ((smoothSingularSubcomplex I M : SSet).chainComplex (ModuleCat.of ℤ ℤ)).cycles k) :
@@ -232,7 +242,7 @@ theorem ofForm_apply (η : SmoothForm I M ℝ k)
           UnitAddCircle) := by
   simp [ofForm]
 
-/-- The curvature of the character of a form `η` is `dη`. -/
+/-- The curvature of the character of a form {lean}`η` is $`d\eta`. -/
 @[simp]
 theorem curvature_ofForm [IsManifold I ∞ M] [BoundarylessManifold I M]
     (η : SmoothForm I M ℝ k) : curvature (ofForm η) = mextDerivₗ I k η :=
@@ -248,8 +258,9 @@ variable {E' H' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [Topologic
   {J : ModelWithCorners ℝ E' H'} {N : Type} [TopologicalSpace N] [ChartedSpace H' N]
   [IsManifold I 1 M] [IsManifold J 1 N] {f : M → N}
 
-/-- **Pullback of differential characters** along a smooth map `f : M → N`: precomposition with
-the pushforward of cycles. A curvature `φ` of `χ` pulls back to the curvature `f^*φ`. -/
+/-- *Pullback of differential characters* along a smooth map $`f : M \to N`: precomposition with the
+pushforward of cycles. A curvature $`\varphi` of $`\chi` pulls back to the curvature $`f^*\varphi`.
+-/
 def pullback (hf : ContMDiff I J ∞ f) : differentialCharacters J N k →+ differentialCharacters I M k
     where
   toFun χ := ⟨(χ : ((smoothSingularSubcomplex J N : SSet).chainComplex (ModuleCat.of ℤ ℤ)).cycles k

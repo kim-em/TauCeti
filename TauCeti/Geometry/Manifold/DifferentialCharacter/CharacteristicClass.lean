@@ -11,67 +11,76 @@ import TauCeti.Algebra.Group.Hom.Lift
 import TauCeti.Algebra.Homology.PrincipalIdealRing
 import TauCeti.GroupTheory.Divisible.Extension
 import TauCeti.Topology.Circle.AddCircle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The characteristic class of a differential character
 
-Let `M` be a boundaryless smooth manifold. Cheeger and Simons' second exact sequence for the
-differential characters of degree `k` (integral differential cohomology of degree `k + 1`) is
+Let $`M` be a boundaryless smooth manifold. Cheeger and Simons' second exact sequence for the
+differential characters of degree $`k` (integral differential cohomology of degree $`k + 1`) is
 
-`0 → Ωᵏ(M) / Ωᵏ_ℤ(M) → Hᵏ_diff(M) → H^{k+1}(M; ℤ) → 0`,
+$`0 \to \Omega^k(M) / \Omega^k_{\mathbb{Z}}(M) \to H^k_{\mathrm{diff}}(M) \to H^{k+1}(M; \mathbb{Z}) \to 0`,
 
-where `Hᵏ_diff(M)` is the group `TauCeti.differentialCharacters I M k`, the first map sends a smooth
-`k`-form `η` to the character `z ↦ ∫_z η mod ℤ` (`TauCeti.differentialCharacters.ofForm`),
-`Ωᵏ_ℤ(M)` is the group of forms with integral periods (`TauCeti.integralPeriodForms`), and the
-second map is the characteristic class. This file constructs the characteristic class and proves
-that the sequence is exact.
+where $`H^k_{\mathrm{diff}}(M)` is the group {name}`TauCeti.differentialCharacters` applied to $`I`,
+$`M` and $`k`, the first map sends a smooth $`k`-form $`\eta` to the character
+$`z \mapsto \int_z \eta \bmod \mathbb{Z}` ({name}`TauCeti.differentialCharacters.ofForm`),
+$`\Omega^k_{\mathbb{Z}}(M)` is the group of forms with integral periods
+({name}`TauCeti.integralPeriodForms`), and the second map is the characteristic class. This file
+constructs the characteristic class and proves that the sequence is exact.
 
-* **Real lifts.** The smooth singular integral chains are free abelian groups and their cycles
-  split off, so every character `χ` lifts to a real cochain `T` on chains: `χ z = T z mod ℤ` for
-  every cycle `z` (`TauCeti.differentialCharacters.IsRealLift`,
-  `TauCeti.differentialCharacters.exists_cochain_lift`).
-* **The characteristic class.** For a real lift `T`, the real cochain `c ↦ ∫_c curv χ - T (∂c)`
-  on `(k + 1)`-chains has integer values, as `χ (∂c) = ∫_c curv χ mod ℤ`, and it is a cocycle, as
-  the curvature is closed (`TauCeti.differentialCharacters.IsLiftCocycle`,
-  `TauCeti.differentialCharacters.exists_isLiftCocycle`). Two lifts differ on
-  cycles by an integral cochain, which extends to all chains since the cycles split off, so the
-  class of this cocycle in the integral smooth singular cohomology `H^{k+1}_∞(M; ℤ)` does not
-  depend on the lift. This is
-  `TauCeti.differentialCharacters.characteristicClass`, characterized through any real lift by
-  `TauCeti.differentialCharacters.characteristicClass_eq_homologyπ`. By construction the cocycle
-  differs from the integration cochain of the curvature by the real coboundary of `T`. The
+* *Real lifts.* The smooth singular integral chains are free abelian groups and their cycles split
+  off, so every character $`\chi` lifts to a real cochain $`T` on chains:
+  $`\chi(z) = T(z) \bmod \mathbb{Z}` for every cycle $`z`
+  ({forward}`TauCeti.differentialCharacters.IsRealLift`,
+  {forward}`TauCeti.differentialCharacters.exists_cochain_lift`).
+* *The characteristic class.* For a real lift $`T`, the real cochain
+  $`c \mapsto \int_c \operatorname{curv}(\chi) - T(\partial c)` on $`(k + 1)`-chains has integer
+  values, as $`\chi(\partial c) = \int_c \operatorname{curv}(\chi) \bmod \mathbb{Z}`, and it is a
+  cocycle, as the curvature is closed ({forward}`TauCeti.differentialCharacters.IsLiftCocycle`,
+  {forward}`TauCeti.differentialCharacters.exists_isLiftCocycle`). Two lifts differ on cycles by an
+  integral cochain, which extends to all chains since the cycles split off, so the class of this
+  cocycle in the integral smooth singular cohomology $`H^{k+1}_\infty(M; \mathbb{Z})` does not
+  depend on the lift. This is {forward}`TauCeti.differentialCharacters.characteristicClass`,
+  characterized through any real lift by
+  {forward}`TauCeti.differentialCharacters.characteristicClass_eq_homologyπ`. By construction the
+  cocycle differs from the integration cochain of the curvature by the real coboundary of $`T`. The
   characteristic class is natural under pullback
-  (`TauCeti.differentialCharacters.characteristicClass_pullback`).
-* **Exactness at the forms.** The character of a form vanishes exactly when the form has
-  integral periods (`TauCeti.differentialCharacters.ker_ofForm`).
-* **Exactness at the characters.** The character of a form has characteristic class zero, since
-  `∫ η` is a real lift and the cocycle `c ↦ ∫_c dη - ∫_{∂c} η` vanishes by Stokes' theorem
-  (`TauCeti.differentialCharacters.characteristicClass_ofForm`). Conversely, if the class of `χ`
-  vanishes, correcting the lift `T` by an integral cochain makes its coboundary the integration
-  cochain of the curvature. By the de Rham theorem the curvature is then exact, `curv χ = dη`
-  (`TauCeti.mem_exactForms_of_integrationCochain_eq_d_comp`), so `T - ∫ η` vanishes on boundaries
-  and agrees on cycles with the integration cochain of a closed form `ψ`
-  (`TauCeti.exists_closedForm_integrationCochain_iCycles_eq`). Hence `χ` is the character of
-  `η + ψ` (`TauCeti.differentialCharacters.exact_ofForm_characteristicClass`).
-* **Surjectivity.** Given an integral cocycle `u`, the de Rham theorem gives a closed form `φ`
-  with periods `u` on cycles. The real cochain `∫ φ - u` vanishes on cycles, so it is the
-  coboundary of a real cochain `T`, as `ℝ` is an injective abelian group, and `z ↦ T z mod ℤ` is a
-  character of curvature `φ` and characteristic class `[u]`
-  (`TauCeti.differentialCharacters.characteristicClass_surjective`).
-* **Singular cohomology.** Through the smoothing isomorphism `TauCeti.smoothSingularCohomologyIso`
-  the characteristic class takes values in the integral singular cohomology `H^{k+1}(M; ℤ)`
-  (`TauCeti.differentialCharacters.singularCharacteristicClass`), with the same naturality,
+  ({forward}`TauCeti.differentialCharacters.characteristicClass_pullback`).
+* *Exactness at the forms.* The character of a form vanishes exactly when the form has
+  integral periods ({forward}`TauCeti.differentialCharacters.ker_ofForm`).
+* *Exactness at the characters.* The character of a form has characteristic class zero, since
+  $`\int \eta` is a real lift and the cocycle $`c \mapsto \int_c d\eta - \int_{\partial c} \eta`
+  vanishes by Stokes' theorem
+  ({forward}`TauCeti.differentialCharacters.characteristicClass_ofForm`). Conversely, if the class
+  of $`\chi` vanishes, correcting the lift $`T` by an integral cochain makes its coboundary the
+  integration cochain of the curvature. By the de Rham theorem the curvature is then exact,
+  $`\operatorname{curv}(\chi) = d\eta`
+  ({name}`TauCeti.mem_exactForms_of_integrationCochain_eq_d_comp`), so $`T - \int \eta` vanishes on
+  boundaries and agrees on cycles with the integration cochain of a closed form $`\psi`
+  ({name}`TauCeti.exists_closedForm_integrationCochain_iCycles_eq`). Hence $`\chi` is the character
+  of $`\eta + \psi` ({forward}`TauCeti.differentialCharacters.exact_ofForm_characteristicClass`).
+* *Surjectivity.* Given an integral cocycle $`u`, the de Rham theorem gives a closed form $`\varphi`
+  with periods $`u` on cycles. The real cochain $`\int \varphi - u` vanishes on cycles, so it is the
+  coboundary of a real cochain $`T`, as $`\mathbb{R}` is an injective abelian group, and
+  $`z \mapsto T(z) \bmod \mathbb{Z}` is a character of curvature $`\varphi` and characteristic class
+  $`[u]` ({forward}`TauCeti.differentialCharacters.characteristicClass_surjective`).
+* *Singular cohomology.* Through the smoothing isomorphism
+  {name}`TauCeti.smoothSingularCohomologyIso` the characteristic class takes values in the integral
+  singular cohomology $`H^{k+1}(M; \mathbb{Z})`
+  ({forward}`TauCeti.differentialCharacters.singularCharacteristicClass`), with the same naturality,
   exactness and surjectivity
-  (`TauCeti.differentialCharacters.singularCharacteristicClass_pullback`,
-  `TauCeti.differentialCharacters.exact_ofForm_singularCharacteristicClass`,
-  `TauCeti.differentialCharacters.singularCharacteristicClass_surjective`).
+  ({forward}`TauCeti.differentialCharacters.singularCharacteristicClass_pullback`,
+  {forward}`TauCeti.differentialCharacters.exact_ofForm_singularCharacteristicClass`,
+  {forward}`TauCeti.differentialCharacters.singularCharacteristicClass_surjective`).
 
-Exactness at the characters and surjectivity use the de Rham theorem, so they assume `M`
-finite-dimensional, Hausdorff and `σ`-compact.
+Exactness at the characters and surjectivity use the de Rham theorem, so they assume $`M`
+finite-dimensional, Hausdorff and $`\sigma`-compact.
 
 ## References
 
-* J. Cheeger and J. Simons, *Differential characters and geometric invariants*, Geometry and
+* J. Cheeger and J. Simons, _Differential characters and geometric invariants_, Geometry and
   Topology (College Park, 1983/84), Lecture Notes in Math. 1167, Springer, 1985, §1, Theorem 1.1.
 -/
 
@@ -98,8 +107,9 @@ local notation "𝓒" => SSet.chainComplex (smoothSingularSubcomplex I M : SSet)
 local notation "𝓛" => _root_.ChainComplex.linearYonedaObj
   (SSet.chainComplex (smoothSingularSubcomplex I M : SSet) (ModuleCat.of ℤ ℤ)) ℤ (ModuleCat.of ℤ ℤ)
 
-/-! The module of cochains `(𝓛).X n` is the module `Hom((𝓒).X n, ℤ)`, whose operations are
-those of morphisms. The following evaluation lemmas read them on chains. -/
+/-! The module of cochains {lean}`(𝓛).X` in degree $`n` is the module
+$`\operatorname{Hom}(\mathcal{C}_n, \mathbb{Z})`, whose operations are those of morphisms. The
+following evaluation lemmas read them on chains. -/
 
 private theorem cochain_hom_add_apply {n : ℕ} (a b : (𝓛).X n) (c : (𝓒).X n) :
     (a + b).hom c = a.hom c + b.hom c :=
@@ -120,14 +130,15 @@ section Lift
 
 variable [IsManifold I 1 M]
 
-/-- A real cochain `T` on the smooth singular integral `k`-chains is a **real lift** of a
-differential character `χ` if its values on cycles reduce modulo `ℤ` to those of `χ`. -/
+/-- A real cochain {lean}`T` on the smooth singular integral {lean}`k`-chains is a *real lift* of a
+differential character {lean}`χ` if its values on cycles reduce modulo $`\mathbb{Z}` to those of
+{lean}`χ`. -/
 def IsRealLift (χ : differentialCharacters I M k) (T : (𝓒).X k ⟶ ModuleCat.of ℤ ℝ) : Prop :=
   ∀ z, ((T.hom ((𝓒).iCycles k z) : ℝ) : UnitAddCircle) = (χ : (𝓒).cycles k →+ UnitAddCircle) z
 
-/-- **Real lifts of differential characters.** Every differential character `χ` lifts to a real
-cochain: there is a homomorphism `T` from the smooth singular integral `k`-chains to `ℝ` whose
-values on cycles reduce modulo `ℤ` to those of `χ`. -/
+/-- *Real lifts of differential characters.* Every differential character {lean}`χ` lifts to a real
+cochain: there is a homomorphism $`T` from the smooth singular integral {lean}`k`-chains to
+$`\mathbb{R}` whose values on cycles reduce modulo $`\mathbb{Z}` to those of {lean}`χ`. -/
 theorem exists_cochain_lift (χ : differentialCharacters I M k) :
     ∃ T : (𝓒).X k ⟶ ModuleCat.of ℤ ℝ, IsRealLift χ T := by
   -- The cycles split off the free chains, and the chains are projective, so `χ` composed with a
@@ -154,15 +165,16 @@ section Cocycle
 
 variable [IsManifold I ∞ M] [BoundarylessManifold I M]
 
-/-- An integral cochain `x` on the smooth singular `(k + 1)`-chains is the **cocycle of a real
-lift** `T` of a differential character `χ` if `x c = ∫_c curv χ - T (∂c)` for every chain `c`. -/
+/-- An integral cochain {lean}`x` on the smooth singular $`(k + 1)`-chains is the *cocycle of a real
+lift* {lean}`T` of a differential character {lean}`χ` if
+$`x(c) = \int_c \operatorname{curv}(\chi) - T(\partial c)` for every chain $`c`. -/
 def IsLiftCocycle (χ : differentialCharacters I M k) (T : (𝓒).X k ⟶ ModuleCat.of ℤ ℝ)
     (x : (𝓛).cycles (k + 1)) : Prop :=
   ∀ c, ((((𝓛).iCycles (k + 1) x).hom c : ℤ) : ℝ) =
     (integrationCochain (curvature χ).val).hom c - T.hom ((𝓒).d (k + 1) k c)
 
-/-- For a real lift `T` of a differential character `χ`, the real cochain
-`c ↦ ∫_c curv χ - T (∂c)` has integer values. -/
+/-- For a real lift {lean}`T` of a differential character {lean}`χ`, the real cochain
+$`c \mapsto \int_c \operatorname{curv}(\chi) - T(\partial c)` has integer values. -/
 private theorem exists_intCast_eq_sub (χ : differentialCharacters I M k)
     (T : (𝓒).X k ⟶ ModuleCat.of ℤ ℝ) (hT : IsRealLift χ T) (c : (𝓒).X (k + 1)) :
     ∃ n : ℤ, (Int.castAddHom ℝ) n =
@@ -172,8 +184,9 @@ private theorem exists_intCast_eq_sub (χ : differentialCharacters I M k)
   obtain ⟨n, hn⟩ := h
   exact ⟨n, by simpa using hn.symm⟩
 
-/-- **The cocycle of a real lift.** For a real lift `T` of a differential character `χ`, the real
-cochain `c ↦ ∫_c curv χ - T (∂c)` on the smooth singular `(k + 1)`-chains is an integral cocycle. -/
+/-- *The cocycle of a real lift.* For a real lift {lean}`T` of a differential character {lean}`χ`,
+the real cochain $`c \mapsto \int_c \operatorname{curv}(\chi) - T(\partial c)` on the smooth
+singular $`(k + 1)`-chains is an integral cocycle. -/
 theorem exists_isLiftCocycle (χ : differentialCharacters I M k)
     (T : (𝓒).X k ⟶ ModuleCat.of ℤ ℝ) (hT : IsRealLift χ T) :
     ∃ x : (𝓛).cycles (k + 1), IsLiftCocycle χ T x := by
@@ -196,9 +209,9 @@ theorem exists_isLiftCocycle (χ : differentialCharacters I M k)
     simp
   · rw [iCycles_moduleCatCyclesMk, hu]
 
-/-- The class of the cocycle `c ↦ ∫_c curv χ - T (∂c)` does not depend on the real lift `T`: two
-lifts differ on cycles by integers, and the resulting integral cochain on cycles extends to all
-chains since the cycles split off. -/
+/-- The class of the cocycle $`c \mapsto \int_c \operatorname{curv}(\chi) - T(\partial c)` does not
+depend on the real lift {lean}`T`: two lifts differ on cycles by integers, and the resulting
+integral cochain on cycles extends to all chains since the cycles split off. -/
 private theorem homologyπ_eq_of_lift (χ : differentialCharacters I M k)
     {T T' : (𝓒).X k ⟶ ModuleCat.of ℤ ℝ} (hT : IsRealLift χ T) (hT' : IsRealLift χ T')
     {x x' : (𝓛).cycles (k + 1)} (hx : IsLiftCocycle χ T x) (hx' : IsLiftCocycle χ T' x') :
@@ -229,7 +242,8 @@ private theorem homologyπ_eq_of_lift (χ : differentialCharacters I M k)
   simp only [ModuleCat.hom_sub, LinearMap.sub_apply]
   ring
 
-/-- The class of the cocycle `c ↦ ∫_c curv χ - T (∂c)` for a chosen real lift `T` of `χ`. -/
+/-- The class of the cocycle $`c \mapsto \int_c \operatorname{curv}(\chi) - T(\partial c)` for a
+chosen real lift $`T` of {lean}`χ`. -/
 private def characteristicClassAux (χ : differentialCharacters I M k) : (𝓛).homology (k + 1) :=
   (𝓛).homologyπ (k + 1) (exists_isLiftCocycle χ _ (exists_cochain_lift χ).choose_spec).choose
 
@@ -240,10 +254,11 @@ private theorem characteristicClassAux_eq (χ : differentialCharacters I M k)
   homologyπ_eq_of_lift χ (exists_cochain_lift χ).choose_spec hT
     (exists_isLiftCocycle χ _ (exists_cochain_lift χ).choose_spec).choose_spec hx
 
-/-- The **characteristic class** of a differential character `χ` of degree `k` on a boundaryless
-manifold, in the integral smooth singular cohomology `H^{k+1}_∞(M; ℤ)`: the class of the integral
-cocycle `c ↦ ∫_c curv χ - T (∂c)` for any real cochain `T` lifting `χ`
-(`TauCeti.differentialCharacters.characteristicClass_eq_homologyπ`). -/
+/-- The *characteristic class* of a differential character $`\chi` of degree {lean}`k` on a
+boundaryless manifold, in the integral smooth singular cohomology $`H^{k+1}_\infty(M; \mathbb{Z})`:
+the class of the integral cocycle $`c \mapsto \int_c \operatorname{curv}(\chi) - T(\partial c)` for
+any real cochain $`T` lifting $`\chi`
+({forward}`TauCeti.differentialCharacters.characteristicClass_eq_homologyπ`). -/
 def characteristicClass : differentialCharacters I M k →+ (𝓛).homology (k + 1) :=
   AddMonoidHom.mk' characteristicClassAux fun χ ψ ↦ by
     obtain ⟨T, hT⟩ := exists_cochain_lift χ
@@ -259,17 +274,19 @@ def characteristicClass : differentialCharacters I M k →+ (𝓛).homology (k +
       simp only [ModuleCat.hom_add, LinearMap.add_apply]
       ring
 
-/-- **The characteristic class through a real lift.** For any real cochain `T` on the smooth
-singular integral `k`-chains lifting a differential character `χ` modulo `ℤ`, the characteristic
-class of `χ` is the class of any integral cocycle `x` with `x c = ∫_c curv χ - T (∂c)`. -/
+/-- *The characteristic class through a real lift.* For any real cochain {lean}`T` on the smooth
+singular integral {lean}`k`-chains lifting a differential character {lean}`χ` modulo $`\mathbb{Z}`,
+the characteristic class of {lean}`χ` is the class of any integral cocycle {lean}`x` with
+$`x(c) = \int_c \operatorname{curv}(\chi) - T(\partial c)`. -/
 theorem characteristicClass_eq_homologyπ (χ : differentialCharacters I M k)
     (T : (𝓒).X k ⟶ ModuleCat.of ℤ ℝ) (hT : IsRealLift χ T) (x : (𝓛).cycles (k + 1))
     (hx : IsLiftCocycle χ T x) :
     characteristicClass χ = (𝓛).homologyπ (k + 1) x :=
   characteristicClassAux_eq χ T hT x hx
 
-/-- **Characters of forms are topologically trivial.** The character `z ↦ ∫_z η mod ℤ` of a smooth
-`k`-form `η` has characteristic class zero. -/
+/-- *Characters of forms are topologically trivial.* The character
+$`z \mapsto \int_z \eta \bmod \mathbb{Z}` of a smooth {lean}`k`-form {lean}`η` has characteristic
+class zero. -/
 @[simp]
 theorem characteristicClass_ofForm (η : SmoothForm I M ℝ k) :
     characteristicClass (ofForm η) = 0 := by
@@ -280,7 +297,7 @@ theorem characteristicClass_ofForm (η : SmoothForm I M ℝ k) :
     cochain_hom_zero_apply]
   simp
 
-/-- A differential character whose characteristic class vanishes has a real lift `T` whose
+/-- A differential character whose characteristic class vanishes has a real lift $`T` whose
 coboundary is the integration cochain of its curvature. -/
 private theorem exists_cochain_lift_d_comp_eq (χ : differentialCharacters I M k)
     (h : characteristicClass χ = 0) :
@@ -318,8 +335,8 @@ section OfForm
 
 variable [IsManifold I 2 M]
 
-/-- **The kernel of the character of forms.** The character `z ↦ ∫_z η mod ℤ` of a smooth
-`k`-form `η` vanishes exactly when `η` has integral periods. -/
+/-- *The kernel of the character of forms.* The character $`z \mapsto \int_z \eta \bmod \mathbb{Z}`
+of a smooth {lean}`k`-form $`\eta` vanishes exactly when $`\eta` has integral periods. -/
 theorem ker_ofForm : (ofForm (I := I) (M := M) (k := k)).ker = integralPeriodForms I M k := by
   ext η
   rw [AddMonoidHom.mem_ker, mem_integralPeriodForms_iff]
@@ -342,9 +359,9 @@ variable {E' H' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [Topologic
   [IsManifold I ∞ M] [BoundarylessManifold I M] [IsManifold J ∞ N] [BoundarylessManifold J N]
   {f : M → N}
 
-/-- **Naturality of the characteristic class.** The characteristic class of the pullback of a
-differential character along a smooth map `f` is the pullback along `f` of its characteristic
-class in integral smooth singular cohomology. -/
+/-- *Naturality of the characteristic class.* The characteristic class of the pullback of a
+differential character along a smooth map {lean}`f` is the pullback along {lean}`f` of its
+characteristic class in integral smooth singular cohomology. -/
 @[simp]
 theorem characteristicClass_pullback (hf : ContMDiff I J ∞ f)
     (χ : differentialCharacters J N k) :
@@ -371,7 +388,7 @@ end Pullback
 end General
 
 /-! The exactness and surjectivity of the characteristic class rest on the de Rham theorem, which
-is stated for model spaces in `Type`. -/
+is stated for model spaces in {lean}`Type`. -/
 
 section DeRham
 
@@ -389,9 +406,9 @@ local notation "𝓛" => _root_.ChainComplex.linearYonedaObj
 
 section Exact
 
-/-- **Exactness at the characters.** On a finite-dimensional Hausdorff `σ`-compact boundaryless
+/-- *Exactness at the characters.* On a finite-dimensional Hausdorff $`\sigma`-compact boundaryless
 manifold, the differential characters with characteristic class zero are exactly the characters
-`z ↦ ∫_z η mod ℤ` of smooth `k`-forms `η`. -/
+$`z \mapsto \int_z \eta \bmod \mathbb{Z}` of smooth {lean}`k`-forms $`\eta`. -/
 theorem exact_ofForm_characteristicClass :
     Function.Exact (ofForm (I := I) (M := M) (k := k)) characteristicClass := by
   intro χ
@@ -417,9 +434,9 @@ theorem exact_ofForm_characteristicClass :
   rw [ofForm_apply, SmoothForm.integrationCochain_add, ← hT z, ModuleCat.hom_add,
     LinearMap.add_apply, hψ, ModuleCat.hom_sub, LinearMap.sub_apply, add_sub_cancel]
 
-/-- **Surjectivity of the characteristic class.** On a finite-dimensional Hausdorff `σ`-compact
-boundaryless manifold, every class in the integral smooth singular cohomology `H^{k+1}_∞(M; ℤ)` is
-the characteristic class of a differential character. -/
+/-- *Surjectivity of the characteristic class.* On a finite-dimensional Hausdorff $`\sigma`-compact
+boundaryless manifold, every class in the integral smooth singular cohomology
+$`H^{k+1}_\infty(M; \mathbb{Z})` is the characteristic class of a differential character. -/
 theorem characteristicClass_surjective :
     Function.Surjective (characteristicClass (I := I) (M := M) (k := k)) := by
   intro y
@@ -469,10 +486,10 @@ end Exact
 
 section SingularCohomology
 
-/-- The **characteristic class** of a differential character `χ` of degree `k` in the integral
-singular cohomology `H^{k+1}(M; ℤ)`: the class whose restriction to smooth singular chains is
-`TauCeti.differentialCharacters.characteristicClass χ`, through the smoothing isomorphism
-`TauCeti.smoothSingularCohomologyIso`. -/
+/-- The *characteristic class* of a differential character $`\chi` of degree {lean}`k` in the
+integral singular cohomology $`H^{k+1}(M; \mathbb{Z})`: the class whose restriction to smooth
+singular chains is {name}`TauCeti.differentialCharacters.characteristicClass` applied to
+$`\chi`, through the smoothing isomorphism {name}`TauCeti.smoothSingularCohomologyIso`. -/
 def singularCharacteristicClass :
     differentialCharacters I M k →+
       (TopCat.of M).singularCohomology (ModuleCat.of ℤ ℤ) ℤ (ModuleCat.of ℤ ℤ) (k + 1) :=
@@ -494,9 +511,9 @@ theorem singularCharacteristicClass_ofForm (η : SmoothForm I M ℝ k) :
     singularCharacteristicClass (ofForm η) = 0 := by
   simp [singularCharacteristicClass]
 
-/-- **Exactness at the characters, singular form.** On a finite-dimensional Hausdorff `σ`-compact
-boundaryless manifold, the differential characters whose characteristic class in `H^{k+1}(M; ℤ)`
-vanishes are exactly the characters of smooth `k`-forms. -/
+/-- *Exactness at the characters, singular form.* On a finite-dimensional Hausdorff
+$`\sigma`-compact boundaryless manifold, the differential characters whose characteristic class in
+$`H^{k+1}(M; \mathbb{Z})` vanishes are exactly the characters of smooth {lean}`k`-forms. -/
 theorem exact_ofForm_singularCharacteristicClass :
     Function.Exact (ofForm (I := I) (M := M) (k := k)) singularCharacteristicClass :=
   exact_ofForm_characteristicClass.comp_injective _
@@ -505,9 +522,9 @@ theorem exact_ofForm_singularCharacteristicClass :
     (map_zero (smoothSingularCohomologyIso I M (ModuleCat.of ℤ ℤ) ℤ (ModuleCat.of ℤ ℤ)
       (k + 1)).inv.hom)
 
-/-- **Surjectivity of the characteristic class, singular form.** On a finite-dimensional Hausdorff
-`σ`-compact boundaryless manifold, every class in `H^{k+1}(M; ℤ)` is the characteristic class of a
-differential character. -/
+/-- *Surjectivity of the characteristic class, singular form.* On a finite-dimensional Hausdorff
+$`\sigma`-compact boundaryless manifold, every class in $`H^{k+1}(M; \mathbb{Z})` is the
+characteristic class of a differential character. -/
 theorem singularCharacteristicClass_surjective :
     Function.Surjective (singularCharacteristicClass (I := I) (M := M) (k := k)) :=
   fun y ↦ by
@@ -522,9 +539,9 @@ variable {E' H' : Type} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [Topologica
   [FiniteDimensional ℝ E'] [T2Space N] [SigmaCompactSpace N] [IsManifold J ∞ N]
   [BoundarylessManifold J N] {f : M → N}
 
-/-- **Naturality of the singular characteristic class.** The singular characteristic class of the
-pullback of a differential character along a smooth map `f` is the pullback along `f` of its
-singular characteristic class in `H^{k+1}(N; ℤ)`. -/
+/-- *Naturality of the singular characteristic class.* The singular characteristic class of the
+pullback of a differential character along a smooth map {lean}`f` is the pullback along {lean}`f` of
+its singular characteristic class in $`H^{k+1}(N; \mathbb{Z})`. -/
 @[simp]
 theorem singularCharacteristicClass_pullback (hf : ContMDiff I J ∞ f)
     (χ : differentialCharacters J N k) :

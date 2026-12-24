@@ -10,46 +10,52 @@ public import TauCeti.Geometry.Manifold.DeRham.Euclidean
 public import TauCeti.Geometry.Manifold.DeRham.ExtendByZero
 public import TauCeti.Geometry.Manifold.DifferentialForm.HomotopyOperator
 public import TauCeti.Geometry.Manifold.VectorBundle.Tangent.OpensModelSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# De Rham cohomology of star-shaped open subsets of `ℝⁿ`
+# De Rham cohomology of star-shaped open subsets of $`\mathbb{R}^n`
 
-Let `U` be an open subset of a finite-dimensional real normed space `E` of dimension `n`,
-star-shaped about a point `a ∈ U`. This file computes the de Rham and compactly supported de Rham
-cohomology of `U`.
+Let $`U` be an open subset of a finite-dimensional real normed space $`E` of dimension $`n`,
+star-shaped about a point $`a \in U`. This file computes the de Rham and compactly supported de Rham
+cohomology of $`U`.
 
-* **De Rham cohomology.** The straight-line contraction of `U` onto `a` shows that `H^k_dR(U)`
-  vanishes for `k ≠ 0` (`StarConvex.subsingleton_deRhamCohomology`); as `U` is connected,
-  `H⁰_dR(U)` is a line.
-* **Compactly supported cohomology.** Compact supports are not homotopy invariant, so the
-  contraction says nothing about `H^l_c(U)`. Instead, extension by zero `H^l_c(U) → H^l_c(E)` is
-  injective (`StarConvex.injective_extendByZeroTop`). Let `θ` be a compactly supported closed form
-  on `U` whose extension by zero is `dη` for a compactly supported form `η` on `E`. The
-  homotheties `h_T(x) = a + T (x - a)`, `T ≥ 1`, shrink supports towards `a`: for large `T` the
-  form `h_T^* η` is supported in a small ball about `a`, inside `U`. On the other hand, the
-  homotopy `(x, t) ↦ a + (1 + t (T - 1)) (x - a)` from the identity to `h_T` gives
-  `h_T^* θ - θ = dβ`, where `β` is the homotopy operator of the pulled-back form. Since `U` is
-  star-shaped about `a` and contains the support `K` of `θ`, the support of `β` lies in the
-  compact set of points `a + r (y - a)`, `y ∈ K`, `r ∈ [T⁻¹, 1]`, inside `U`. So
-  `θ = d(h_T^* η - β)` is the exterior derivative of a compactly supported form on `U`. As
-  `H^l_c(E)` vanishes for `l ≠ n`, so does `H^l_c(U)`
-  (`StarConvex.subsingleton_compactlySupportedDeRhamCohomology`); as `U` is connected, `H^n_c(U)`
-  is a line, by integration.
+* *De Rham cohomology.* The straight-line contraction of $`U` onto $`a` shows that $`H^k_{dR}(U)`
+  vanishes for $`k \ne 0` ({forward}`StarConvex.subsingleton_deRhamCohomology`); as $`U` is
+  connected, $`H^0_{dR}(U)` is a line.
+* *Compactly supported cohomology.* Compact supports are not homotopy invariant, so the contraction
+  says nothing about $`H^l_c(U)`. Instead, extension by zero $`H^l_c(U) \to H^l_c(E)` is injective
+  ({forward}`StarConvex.injective_extendByZeroTop`). Let $`\theta` be a compactly supported closed
+  form on $`U` whose extension by zero is $`d\eta` for a compactly supported form $`\eta` on $`E`.
+  The homotheties $`h_T(x) = a + T (x - a)`, $`T \ge 1`, shrink supports towards $`a`: for large
+  $`T` the form $`h_T^* \eta` is supported in a small ball about $`a`, inside $`U`. On the other
+  hand, the homotopy $`(x, t) \mapsto a + (1 + t (T - 1)) (x - a)` from the identity to $`h_T` gives
+  $`h_T^* \theta - \theta = d\beta`, where $`\beta` is the homotopy operator of the pulled-back
+  form. Since $`U` is star-shaped about $`a` and contains the support $`K` of $`\theta`, the support
+  of $`\beta` lies in the compact set of points $`a + r(y - a)`, $`y \in K`, $`r \in [T^{-1}, 1]`,
+  inside $`U`. So $`\theta = d(h_T^* \eta - \beta)` is the exterior derivative of a compactly
+  supported form on $`U`. As $`H^l_c(E)` vanishes for $`l \ne n`, so does $`H^l_c(U)`
+  ({forward}`StarConvex.subsingleton_compactlySupportedDeRhamCohomology`); as $`U` is connected,
+  $`H^n_c(U)` is a line, by integration.
 
-These are the inputs of Poincaré duality on `U` (`StarConvex.bijective_poincarePairing`).
+These are the inputs of Poincaré duality on $`U`
+({name (scope := "TauCeti.Geometry.Manifold.DeRham.PoincarePairing.StarConvex")}`StarConvex.bijective_poincarePairing`).
 
 ## Main results
 
-* `StarConvex.injective_extendByZeroTop`: extension by zero `H^l_c(U) → H^l_c(E)` is injective.
-* `StarConvex.subsingleton_deRhamCohomology`: `H^k_dR(U) = 0` for `k ≠ 0`.
-* `StarConvex.subsingleton_compactlySupportedDeRhamCohomology`: `H^l_c(U) = 0` for `l ≠ n`.
+* {forward}`StarConvex.injective_extendByZeroTop`: extension by zero $`H^l_c(U) \to H^l_c(E)` is
+  injective.
+* {forward}`StarConvex.subsingleton_deRhamCohomology`: $`H^k_{dR}(U) = 0` for $`k \ne 0`.
+* {forward}`StarConvex.subsingleton_compactlySupportedDeRhamCohomology`: $`H^l_c(U) = 0` for
+  $`l \ne n`.
 
 ## References
 
-* R. Bott and L. W. Tu, *Differential Forms in Algebraic Topology*, GTM 82, §4 (the Poincaré
+* R. Bott and L. W. Tu, _Differential Forms in Algebraic Topology_, GTM 82, §4 (the Poincaré
   lemmas).
-* John M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Chapter 17, Lemma 17.27 (compactly
-  supported cohomology of `ℝⁿ`).
+* John M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Chapter 17, Lemma 17.27 (compactly
+  supported cohomology of $`\mathbb{R}^n`).
 -/
 
 public section
@@ -63,8 +69,8 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- The homotopy `(x, t) ↦ a + (1 + t (T - 1)) • (x - a)` from the identity of `E` to the
-homothety of ratio `T` about `a`. -/
+/-- The homotopy $`(x, t) \mapsto a + (1 + t (T - 1)) \cdot (x - a)` from the identity of {lean}`E`
+to the homothety of ratio {lean}`T` about {lean}`a`. -/
 private def homothetyHomotopy (a : E) (T : ℝ) (q : E × Icc (0 : ℝ) 1) : E :=
   a + (1 + (q.2 : ℝ) * (T - 1)) • (q.1 - a)
 
@@ -133,8 +139,8 @@ private theorem exists_mextDeriv_eq_mpullback_homothety_sub {a : E}
     rw [h₁, h₀, mpullback_id] at h
     exact h
 
-/-- Some homothety of ratio at least one about `a` pulls a compactly supported form back to a
-form supported in a given neighbourhood of `a`. -/
+/-- Some homothety of ratio at least one about {lean}`a` pulls a compactly supported form back to a
+form supported in a given neighbourhood of {lean}`a`. -/
 private theorem exists_tsupport_mpullback_homothety_subset [FiniteDimensional ℝ E] {a : E}
     {U : Set E} (hU : U ∈ 𝓝 a) {k : ℕ} {η : RoughForm 𝓘(ℝ, E) E ℝ k}
     (hη : IsCompact (tsupport (α := E [⋀^Fin k]→L[ℝ] ℝ) η)) :
@@ -160,10 +166,11 @@ private theorem exists_tsupport_mpullback_homothety_subset [FiniteDimensional �
   exact ⟨(isCompact_closedBall a r).of_isClosed_subset (isClosed_tsupport _)
     (hsub.trans ball_subset_closedBall), hsub.trans hrU⟩
 
-/-- A closed form on `E` supported in a compact subset of an open set `U`, star-shaped about a
-point `a` of `U`, which is the exterior derivative of a compactly supported form `η` on `E`, is the
-exterior derivative of a form supported in a compact subset of `U`: shrink `η` into `U` by a
-homothety about `a`, and correct the resulting change of the form. -/
+/-- A closed form on {lean}`E` supported in a compact subset of an open set {lean}`U`, star-shaped
+about a point {lean}`a` of {lean}`U`, which is the exterior derivative of a compactly supported form
+{lean}`η` on {lean}`E`, is the exterior derivative of a form supported in a compact subset of
+{lean}`U`: shrink {lean}`η` into {lean}`U` by a homothety about {lean}`a`, and correct the resulting
+change of the form. -/
 private theorem exists_mextDeriv_eq_of_tsupport_subset [FiniteDimensional ℝ E] {a : E}
     {U : Set E} (hU : StarConvex ℝ a U) (ha : U ∈ 𝓝 a) {j : ℕ} (θ : SmoothForm 𝓘(ℝ, E) E ℝ (j + 1))
     (hθc : IsCompact (tsupport (α := E [⋀^Fin (j + 1)]→L[ℝ] ℝ) θ.val))
@@ -201,12 +208,12 @@ private theorem exists_mextDeriv_eq_of_tsupport_subset [FiniteDimensional ℝ E]
     hγsupp.trans (union_subset hTU hβU)
   exact ⟨γ, hγc, hγU, hγd⟩
 
-/-- **Extension by zero from a star-shaped open subset of `ℝⁿ` is injective on compactly
-supported cohomology.** Let `U` be an open subset of a finite-dimensional real normed space `E`,
-star-shaped about a point `a ∈ U`. Then extension by zero `H^k_c(U) → H^k_c(E)` is injective in
-every degree: a compactly supported closed form on `U` which is the exterior derivative of a
-compactly supported form on `E` is already the exterior derivative of a compactly supported form
-on `U`. -/
+/-- *Extension by zero from a star-shaped open subset of $`\mathbb{R}^n` is injective on compactly
+supported cohomology.* Let {lean}`U` be an open subset of a finite-dimensional real normed space
+{lean}`E`, star-shaped about a point $`a \in U`. Then extension by zero $`H^k_c(U) \to H^k_c(E)` is
+injective in every degree: a compactly supported closed form on {lean}`U` which is the exterior
+derivative of a compactly supported form on {lean}`E` is already the exterior derivative of a
+compactly supported form on {lean}`U`. -/
 theorem _root_.StarConvex.injective_extendByZeroTop [FiniteDimensional ℝ E] {U : Opens E} {a : E}
     (hU : StarConvex ℝ a (U : Set E)) (ha : a ∈ U) (k : ℕ) :
     Function.Injective
@@ -262,9 +269,9 @@ theorem _root_.StarConvex.injective_extendByZeroTop [FiniteDimensional ℝ E] {U
 variable [FiniteDimensional ℝ E] {U : Opens E} {a : E}
 
 omit [FiniteDimensional ℝ E] in
-/-- **The Poincaré lemma on a star-shaped open subset of `ℝⁿ`.** Its de Rham cohomology vanishes
-in every positive degree: the straight-line contraction to the centre is a smooth homotopy from
-the constant map to the identity. -/
+/-- *The Poincaré lemma on a star-shaped open subset of $`\mathbb{R}^n`.* Its de Rham cohomology
+vanishes in every positive degree: the straight-line contraction to the centre is a smooth homotopy
+from the constant map to the identity. -/
 theorem _root_.StarConvex.subsingleton_deRhamCohomology (hU : StarConvex ℝ a (U : Set E))
     (ha : a ∈ U) {k : ℕ} (hk : k ≠ 0) : Subsingleton (deRhamCohomology 𝓘(ℝ, E) U k) := by
   have h := deRhamCohomology.map_eq_of_homotopy (contMDiff_const (c := (⟨a, ha⟩ : U)))
@@ -273,9 +280,9 @@ theorem _root_.StarConvex.subsingleton_deRhamCohomology (hU : StarConvex ℝ a (
   rw [deRhamCohomology.map_id, deRhamCohomology.map_const_eq_zero hk] at h
   exact subsingleton_of_forall_eq 0 fun c ↦ by simpa using (LinearMap.congr_fun h c).symm
 
-/-- **The compactly supported cohomology of a star-shaped open subset of `ℝⁿ`** vanishes in every
-degree other than `n = dim E`, since it injects into that of `E`
-(`StarConvex.injective_extendByZeroTop`). -/
+/-- *The compactly supported cohomology of a star-shaped open subset of $`\mathbb{R}^n`* vanishes in
+every degree other than $`n = \dim E`, since it injects into that of {lean}`E`
+({name}`StarConvex.injective_extendByZeroTop`). -/
 theorem _root_.StarConvex.subsingleton_compactlySupportedDeRhamCohomology
     (hU : StarConvex ℝ a (U : Set E)) (ha : a ∈ U) {l : ℕ} (hl : l ≠ finrank ℝ E) :
     Subsingleton (compactlySupportedDeRhamCohomology 𝓘(ℝ, E) U l) :=

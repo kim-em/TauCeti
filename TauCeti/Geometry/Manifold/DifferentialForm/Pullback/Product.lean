@@ -8,48 +8,58 @@ module
 public import TauCeti.Geometry.Manifold.DifferentialForm.Closed.Basic
 public import TauCeti.Geometry.Manifold.DifferentialForm.Flow.Family
 import TauCeti.LinearAlgebra.Alternating.Curry
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closed forms on a product with a line that are pulled back from the other factor
 
-Let `M` be a manifold. On `ℝ × M`, let `∂ₛ = (1, 0)` be the unit vector field along the first
-factor, and for `s ∈ ℝ` let `ιₛ : M → ℝ × M`, `y ↦ (s, y)`, be the inclusion of the slice
-`{s} × M`.
+Let $`M` be a manifold. On $`\mathbb{R} \times M`, let $`\partial_s = (1, 0)` be the unit vector
+field along the first factor, and for $`s \in \mathbb{R}` let
+$`\iota_s : M \to \mathbb{R} \times M`, $`y \mapsto (s, y)`, be the inclusion of the slice
+$`\{s\} \times M`.
 
-A form `α` on `ℝ × M` is the pullback `pr₂^* β` of a form `β` on `M` when it is basic for the
-projection `pr₂`: the contraction `ι_{∂ₛ} α` vanishes, and `α` is invariant along `∂ₛ`. For a
-closed form the invariance follows from the vanishing of the contraction, by Cartan's formula
-`L_{∂ₛ} α = ι_{∂ₛ} dα + d ι_{∂ₛ} α = 0`. Since the slice restrictions `ιₛ^* α` move with velocity
-`ιₛ^* L_{∂ₛ} α` (`TauCeti.hasDerivAt_mpullback_prodMk`), they then do not depend on `s`. As
-`ι_{∂ₛ} α = 0`, the form `α` does not see the `∂ₛ`-components of its arguments either, so `α` is
-the pullback along `pr₂` of its restriction to any slice:
+A form $`\alpha` on $`\mathbb{R} \times M` is the pullback $`\mathrm{pr}_2^* \beta` of a form
+$`\beta` on $`M` when it is basic for the projection $`pr_2`: the contraction
+$`\iota_{\partial_s} \alpha` vanishes, and $`\alpha` is invariant along $`\partial_s`. For a closed
+form the invariance follows from the vanishing of the contraction, by Cartan's formula
+$`L_{\partial_s} \alpha = \iota_{\partial_s} d\alpha + d \iota_{\partial_s} \alpha = 0`. Since the
+slice restrictions $`\iota_s^* \alpha` move with velocity $`\iota_s^* L_{\partial_s} \alpha`
+({name}`TauCeti.hasDerivAt_mpullback_prodMk`), they then do not depend on $`s`. As
+$`\iota_{\partial_s} \alpha = 0`, the form $`\alpha` does not see the $`\partial_s`-components of
+its arguments either, so $`\alpha` is the pullback along $`pr_2` of its restriction to any slice:
 
-`α = pr₂^* (ιₛ^* α)`    whenever `dα = 0` and `ι_{∂ₛ} α = 0`.
+$`\alpha = \mathrm{pr}_2^* (\iota_s^* \alpha)` whenever $`d\alpha = 0` and
+$`\iota_{\partial_s} \alpha = 0`.
 
-The two statements about the slices, `TauCeti.eq_mpullback_snd_of_interior_eq_zero` and its
-converse `TauCeti.interior_mpullback_snd_eq_zero`, hold on `G × M` for any manifold `G` modelled
-on `ℝ`. `TauCeti/Geometry/Manifold/DifferentialForm/Pullback/CircleProduct` uses them for the
-product with a circle `AddCircle p`.
+The two statements about the slices, {forward}`TauCeti.eq_mpullback_snd_of_interior_eq_zero` and its
+converse {forward}`TauCeti.interior_mpullback_snd_eq_zero`, hold on $`G \times M` for any manifold
+$`G` modelled on $`\mathbb{R}`. The circle-product file of this directory
+uses them for the product with a circle {name}`AddCircle` of period $`p`.
 
 ## Main results
 
-* `TauCeti.eq_mpullback_snd_of_interior_eq_zero`: on `G × M` with `G` modelled on `ℝ`, a form with
-  `ι_{∂ₛ} α = 0` whose restrictions to the slices are all equal to `β` is `pr₂^* β`.
-* `TauCeti.interior_mpullback_snd_eq_zero`: conversely, every pullback `pr₂^* β` to `G × M` has
-  `ι_{∂ₛ} (pr₂^* β) = 0`.
-* `TauCeti.mpullback_prodMk_eq_of_mlieDerivForm_eq_zero`: on `ℝ × M`, a differentiable form with
-  `L_{∂ₛ} α = 0` has the same restriction to every slice.
-* `TauCeti.mpullback_prodMk_eq_of_interior_eq_zero`: on `ℝ × M`, a differentiable closed form with
-  `ι_{∂ₛ} α = 0` has the same restriction to every slice.
-* `TauCeti.mpullback_snd_mpullback_prodMk_of_mlieDerivForm_eq_zero`: on `ℝ × M`, a differentiable
-  form with `L_{∂ₛ} α = 0` and `ι_{∂ₛ} α = 0` is the pullback along `pr₂` of its restriction to
-  any slice.
-* `TauCeti.mpullback_snd_mpullback_prodMk_of_interior_eq_zero`: on `ℝ × M`, a differentiable
-  closed form with `ι_{∂ₛ} α = 0` is the pullback along `pr₂` of its restriction to any slice.
+* {forward}`TauCeti.eq_mpullback_snd_of_interior_eq_zero`: on $`G \times M` with $`G` modelled on
+  $`\mathbb{R}`, a form with $`\iota_{\partial_s} \alpha = 0` whose restrictions to the slices are
+  all equal to $`\beta` is $`\mathrm{pr}_2^* \beta`.
+* {forward}`TauCeti.interior_mpullback_snd_eq_zero`: conversely, every pullback
+  $`\mathrm{pr}_2^* \beta` to $`G \times M` has $`\iota_{\partial_s} (\mathrm{pr}_2^* \beta) = 0`.
+* {forward}`TauCeti.mpullback_prodMk_eq_of_mlieDerivForm_eq_zero`: on $`\mathbb{R} \times M`, a
+  differentiable form with $`L_{\partial_s} \alpha = 0` has the same restriction to every slice.
+* {forward}`TauCeti.mpullback_prodMk_eq_of_interior_eq_zero`: on $`\mathbb{R} \times M`, a
+  differentiable closed form with $`\iota_{\partial_s} \alpha = 0` has the same restriction to every
+  slice.
+* {forward}`TauCeti.mpullback_snd_mpullback_prodMk_of_mlieDerivForm_eq_zero`: on
+  $`\mathbb{R} \times M`, a differentiable form with $`L_{\partial_s} \alpha = 0` and
+  $`\iota_{\partial_s} \alpha = 0` is the pullback along $`pr_2` of its restriction to any slice.
+* {forward}`TauCeti.mpullback_snd_mpullback_prodMk_of_interior_eq_zero`: on $`\mathbb{R} \times M`,
+  a differentiable closed form with $`\iota_{\partial_s} \alpha = 0` is the pullback along $`pr_2`
+  of its restriction to any slice.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer, 2012, Theorem 14.35
+* John M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer, 2012, Theorem 14.35
   (Cartan's formula).
 -/
 
@@ -68,9 +78,10 @@ variable {E H M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topologic
 
 /-! ### The slice restrictions of a form on a product -/
 
-/-- Let `G` be a manifold modelled on `ℝ`, such as `ℝ` or a circle. A form on `G × M` whose
-contraction with `∂ₛ = (1, 0)` vanishes, and whose restrictions to the slices `{g} × M` are all
-equal to `β`, is the pullback of `β` along the second projection. -/
+/-- Let {lean}`G` be a manifold modelled on $`\mathbb{R}`, such as $`\mathbb{R}` or a circle. A form
+on $`G \times M` whose contraction with $`\partial_s = (1, 0)` vanishes, and whose restrictions to
+the slices $`\{g\} \times M` are all equal to {lean}`β`, is the pullback of {lean}`β` along the
+second projection. -/
 theorem eq_mpullback_snd_of_interior_eq_zero {G : Type*} [TopologicalSpace G]
     [ChartedSpace ℝ G] {α : RoughForm (𝓘(ℝ, ℝ).prod I) (G × M) F (k + 1)}
     {β : RoughForm I M F (k + 1)} (hι : α.interior (fun _ ↦ ((1 : ℝ), (0 : E))) = 0)
@@ -95,9 +106,9 @@ theorem eq_mpullback_snd_of_interior_eq_zero {G : Type*} [TopologicalSpace G]
   -- The derivative of `y ↦ (q.1, y)` sends the second component `w` of `v i` to `(0, w)`.
   exact h
 
-/-- Let `G` be a manifold modelled on `ℝ`. The pullback of a form on `M` along the second
-projection `G × M → M` has vanishing contraction with `∂ₛ = (1, 0)`, since the projection kills
-`∂ₛ`. -/
+/-- Let {lean}`G` be a manifold modelled on $`\mathbb{R}`. The pullback of a form on {lean}`M` along
+the second projection $`G \times M \to M` has vanishing contraction with $`\partial_s = (1, 0)`,
+since the projection kills $`\partial_s`. -/
 @[simp]
 theorem interior_mpullback_snd_eq_zero {G : Type*} [TopologicalSpace G] [ChartedSpace ℝ G]
     (β : RoughForm I M F (k + 1)) :
@@ -111,8 +122,8 @@ theorem interior_mpullback_snd_eq_zero {G : Type*} [TopologicalSpace G] [Charted
 
 variable [I.Boundaryless] [IsManifold I 2 M]
 
-/-- On `ℝ × M`, a differentiable form invariant along `∂ₛ = (1, 0)`, that is with
-`L_{∂ₛ} α = 0`, has the same restriction to every slice `{s} × M`. -/
+/-- On $`\mathbb{R} \times M`, a differentiable form invariant along $`\partial_s = (1, 0)`, that is
+with $`L_{\partial_s} \alpha = 0`, has the same restriction to every slice $`\{s\} \times M`. -/
 theorem mpullback_prodMk_eq_of_mlieDerivForm_eq_zero
     {α : RoughForm (𝓘(ℝ, ℝ).prod I) (ℝ × M) F k}
     (hα : MDifferentiable (𝓘(ℝ, ℝ).prod I)
@@ -125,8 +136,9 @@ theorem mpullback_prodMk_eq_of_mlieDerivForm_eq_zero
   simp only [hL, map_zero, Pi.zero_apply] at hd
   exact is_const_of_deriv_eq_zero (fun u ↦ (hd u).differentiableAt) (fun u ↦ (hd u).deriv) s t
 
-/-- On `ℝ × M`, a differentiable closed form whose contraction with `∂ₛ = (1, 0)` vanishes has the
-same restriction to every slice `{s} × M`: by Cartan's formula it is invariant along `∂ₛ`. -/
+/-- On $`\mathbb{R} \times M`, a differentiable closed form whose contraction with
+$`\partial_s = (1, 0)` vanishes has the same restriction to every slice $`\{s\} \times M`: by
+Cartan's formula it is invariant along $`\partial_s`. -/
 theorem mpullback_prodMk_eq_of_interior_eq_zero
     {α : RoughForm (𝓘(ℝ, ℝ).prod I) (ℝ × M) F (k + 1)}
     (hα : MDifferentiable (𝓘(ℝ, ℝ).prod I)
@@ -142,9 +154,10 @@ theorem mpullback_prodMk_eq_of_interior_eq_zero
   rw [mlieDerivForm_eq_mextDeriv_interior hα (hV.mdifferentiable one_ne_zero) hdα, hι,
     mextDeriv_zero]
 
-/-- On `ℝ × M`, a differentiable form `α` invariant along `∂ₛ = (1, 0)` whose contraction with
-`∂ₛ` vanishes is the pullback along the second projection of its restriction to any slice
-`{t} × M`: `α = pr₂^* (ιₜ^* α)`. -/
+/-- On $`\mathbb{R} \times M`, a differentiable form {lean}`α` invariant along
+$`\partial_s = (1, 0)` whose contraction with $`\partial_s` vanishes is the pullback along the
+second projection of its restriction to any slice $`\{t\} \times M`:
+$`\alpha = \mathrm{pr}_2^* (\iota_t^* \alpha)`. -/
 theorem mpullback_snd_mpullback_prodMk_of_mlieDerivForm_eq_zero
     {α : RoughForm (𝓘(ℝ, ℝ).prod I) (ℝ × M) F (k + 1)}
     (hα : MDifferentiable (𝓘(ℝ, ℝ).prod I)
@@ -156,9 +169,9 @@ theorem mpullback_snd_mpullback_prodMk_of_mlieDerivForm_eq_zero
   (eq_mpullback_snd_of_interior_eq_zero hι fun s ↦
     mpullback_prodMk_eq_of_mlieDerivForm_eq_zero hα hL s t).symm
 
-/-- On `ℝ × M`, a differentiable closed form `α` whose contraction with `∂ₛ = (1, 0)` vanishes is
-the pullback along the second projection of its restriction to any slice `{t} × M`:
-`α = pr₂^* (ιₜ^* α)`. -/
+/-- On $`\mathbb{R} \times M`, a differentiable closed form {lean}`α` whose contraction with
+$`\partial_s = (1, 0)` vanishes is the pullback along the second projection of its restriction to
+any slice $`\{t\} \times M`: $`\alpha = \mathrm{pr}_2^* (\iota_t^* \alpha)`. -/
 theorem mpullback_snd_mpullback_prodMk_of_interior_eq_zero
     {α : RoughForm (𝓘(ℝ, ℝ).prod I) (ℝ × M) F (k + 1)}
     (hα : MDifferentiable (𝓘(ℝ, ℝ).prod I)

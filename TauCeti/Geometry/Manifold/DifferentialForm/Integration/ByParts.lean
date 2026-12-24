@@ -12,30 +12,34 @@ import TauCeti.Geometry.Manifold.DifferentialForm.Regularity
 import TauCeti.Geometry.Manifold.DifferentialForm.Support
 import TauCeti.Geometry.Manifold.DifferentialForm.Wedge.Leibniz
 import TauCeti.Geometry.Manifold.DifferentialForm.Wedge.Smooth.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Integration by parts for `C¹` forms on a boundaryless manifold
+# Integration by parts for $`C^1` forms on a boundaryless manifold
 
-On an oriented boundaryless manifold of dimension `j + (k + 1)`, a `C¹` real `j`-form `η` and a
-compactly supported `C¹` real `k`-form `ψ` satisfy
+On an oriented boundaryless manifold of dimension $`j + (k + 1)`, a $`C^1` real $`j`-form $`\eta`
+and a compactly supported $`C^1` real $`k`-form $`\psi` satisfy
 
-`∫ η ∧ dψ = (-1) ^ (j + 1) ∫ dη ∧ ψ`
+$`\int \eta \land d\psi = (-1)^{j+1} \int d\eta \land \psi`
 
-(`TauCeti.integralTopForm_wedge_mextDeriv`). The form `η` need not be compactly supported. This is
-Stokes' theorem `∫ d (η ∧ ψ) = 0` for the compactly supported `C¹` form `η ∧ ψ`
-(`TauCeti.integralTopForm_mextDeriv_eq_zero`), expanded by the Leibniz rule
-`d (η ∧ ψ) = dη ∧ ψ + (-1) ^ j η ∧ dψ` (`TauCeti.mextDeriv_wedge`). The top form `dη ∧ ψ` has degree
-`j + 1 + k`, so its integral is taken against the orientation reindexed along
-`j + (k + 1) = j + 1 + k`.
+({forward}`TauCeti.integralTopForm_wedge_mextDeriv`). The form $`\eta` need not be compactly
+supported. This is Stokes' theorem $`\int d(\eta \land \psi) = 0` for the compactly supported $`C^1`
+form $`\eta \land \psi` ({name}`TauCeti.integralTopForm_mextDeriv_eq_zero`), expanded by the Leibniz
+rule $`d(\eta \land \psi) = d\eta \land \psi + (-1)^j \eta \land d\psi`
+({name}`TauCeti.mextDeriv_wedge`). The top form $`d\eta \land \psi` has degree $`j + 1 + k`, so its
+integral is taken against the orientation reindexed along $`j + (k + 1) = j + 1 + k`.
 
-The smooth case, written with the transported form `dη ∧ ψ`, is
-`TauCeti.integralTopForm_cast_mextDerivₗ_wedge`, which is derived from this lemma. The statement
-here asks only for `C¹` forms, which is the regularity at which the boundary of the current of a
-form is computed (`TauCeti.Manifold.Orientation.boundaryCLM_formCurrent`).
+The smooth case, written with the transported form $`d\eta \land \psi`, is
+{name (scope := "TauCeti.Geometry.Manifold.DeRham.PoincarePairing.Basic")}`TauCeti.integralTopForm_cast_mextDerivₗ_wedge`,
+which is derived from this lemma. The statement here asks only for $`C^1` forms, which is the
+regularity at which the boundary of the current of a form is computed
+({name (scope := "TauCeti.Geometry.Manifold.Current.FormCurrent")}`TauCeti.Manifold.Orientation.boundaryCLM_formCurrent`).
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Theorem 16.11 (Stokes' theorem) and
+* John M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Theorem 16.11 (Stokes' theorem) and
   Proposition 14.23 (the Leibniz rule for the wedge product).
 -/
 
@@ -55,10 +59,10 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable [FiniteDimensional ℝ E] [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
   [BoundarylessManifold I M]
 
-/-- **Integration by parts for `C¹` forms.** On an oriented boundaryless manifold of dimension
-`j + (k + 1)`, a `C¹` `j`-form `η` and a compactly supported `C¹` `k`-form `ψ` satisfy
-`∫ η ∧ dψ = (-1) ^ (j + 1) ∫ dη ∧ ψ`, the second integral being taken against the orientation
-reindexed to the degree `j + 1 + k` of `dη ∧ ψ`. -/
+/-- *Integration by parts for $`C^1` forms.* On an oriented boundaryless manifold of dimension
+$`j + (k + 1)`, a $`C^1` {lean}`j`-form {lean}`η` and a compactly supported $`C^1` {lean}`k`-form
+{lean}`ψ` satisfy $`\int \eta \land d\psi = (-1)^{j+1} \int d\eta \land \psi`, the second integral
+being taken against the orientation reindexed to the degree $`j + 1 + k` of $`d\eta \land \psi`. -/
 theorem integralTopForm_wedge_mextDeriv (o : Manifold.Orientation I M (Fin (j + (k + 1))))
     {η : RoughForm I M ℝ j} {ψ : RoughForm I M ℝ k} (hη : IsSmoothForm I 1 η)
     (hψ : IsSmoothForm I 1 ψ) (hcψ : IsCompact (_root_.tsupport (α := E [⋀^Fin k]→L[ℝ] ℝ) ψ)) :

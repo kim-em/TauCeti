@@ -8,79 +8,92 @@ module
 public import TauCeti.Geometry.Manifold.DifferentialOperator.ConnectionExpansion.Symmetric
 public import TauCeti.Topology.Algebra.Module.Multilinear.Symmetrize
 import TauCeti.Geometry.Manifold.VectorBundle.ContinuousMultilinearMap.Symmetric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The expansion `∑ A_j ∘ Sym^j ∇ʲ` in the symmetrized covariant derivatives
+# The expansion $`\sum A_j \circ \operatorname{Sym}^j \nabla^j` in the symmetrized covariant
+derivatives
 
-Let `V` and `W` be smooth real vector bundles over a finite-dimensional manifold `M`, with a
-smooth connection `∇` on `V` and a smooth connection `∇ᵀ` on the tangent bundle, for instance the
-Levi-Civita connection of a Riemannian metric. The `j`-th covariant derivative `∇ʲσ` of a section
-`σ` of `V` (`CovariantDerivative.iteratedCovariantDerivative`) is a section of the bundle
-`Mult^j(TM, V)` of `V`-valued covariant tensors of rank `j`. In general it is not symmetric:
-already for `j = 2` its antisymmetric part involves the curvature of `∇` and the torsion of `∇ᵀ`.
-Its **symmetrization**
+Let $`V` and $`W` be smooth real vector bundles over a finite-dimensional manifold $`M`, with a
+smooth connection $`\nabla` on $`V` and a smooth connection $`\nabla^T` on the tangent bundle, for
+instance the Levi-Civita connection of a Riemannian metric. The $`j`-th covariant derivative
+$`\nabla^j \sigma` of a section $`\sigma` of $`V`
+({name}`CovariantDerivative.iteratedCovariantDerivative`) is a section of the bundle
+$`\operatorname{Mult}^j(TM, V)` of $`V`-valued covariant tensors of rank $`j`. In general it is not
+symmetric: already for $`j = 2` its antisymmetric part involves the curvature of $`\nabla` and the
+torsion of $`\nabla^T`. Its *symmetrization*
 
-`(Sym^j ∇ʲσ)(x)(u₁, …, u_j) = (1 / j!) ∑_τ (∇ʲσ)(x)(u_{τ 1}, …, u_{τ j})`
+$`(\operatorname{Sym}^j \nabla^j \sigma)(x)(u_1, \ldots, u_j) = \frac{1}{j!} \sum_\tau (\nabla^j \sigma)(x)(u_{\tau(1)}, \ldots, u_{\tau(j)})`
 
-(`CovariantDerivative.symmetrizedIteratedCovariantDerivative`) is a smooth section of
-`Mult^j(TM, V)` (`CovariantDerivative.contMDiff_symmetrizedIteratedCovariantDerivative`) with
-values in the symmetric tensors `Sym^j(T*M) ⊗ V`
-(`CovariantDerivative.symmetrizedIteratedCovariantDerivative_mem_symmetric`). In degrees `0` and
-`1` it is `∇ʲσ` itself, and in every degree it agrees with `∇ʲσ` on the diagonal,
-`(Sym^j ∇ʲσ)(u, …, u) = (∇ʲσ)(u, …, u)`.
+({forward}`CovariantDerivative.symmetrizedIteratedCovariantDerivative`) is a smooth section of
+$`\operatorname{Mult}^j(TM, V)`
+({forward}`CovariantDerivative.contMDiff_symmetrizedIteratedCovariantDerivative`) with values in the
+symmetric tensors $`\operatorname{Sym}^j(T\cdot M) \otimes V`
+({forward}`CovariantDerivative.symmetrizedIteratedCovariantDerivative_mem_symmetric`). In degrees
+$`0` and $`1` it is $`\nabla^j \sigma` itself, and in every degree it agrees with $`\nabla^j \sigma`
+on the diagonal,
+$`(\operatorname{Sym}^j \nabla^j \sigma)(u, \ldots, u) = (\nabla^j \sigma)(u, \ldots, u)`.
 
-This file writes the expansion of a differential operator `P : Γ(V) → Γ(W)` of order at most `m`
-in Grothendieck's sense (`TauCeti.differentialOperators`) through these symmetrized derivatives:
+This file writes the expansion of a differential operator $`P : \Gamma(V) \to \Gamma(W)` of order at
+most $`m` in Grothendieck's sense ({name}`TauCeti.differentialOperators`) through these symmetrized
+derivatives:
 
-`(P σ)(x) = ∑_{j ≤ m} A_{j,x}((Sym^j ∇ʲσ)(x))`
+$`(P \sigma)(x) = \sum_{j \le m} A_{j,x}((\operatorname{Sym}^j \nabla^j \sigma)(x))`
 
-with the expansion coefficients `A_j` of `CovariantDerivative.expansionCoefficient`
-(`CovariantDerivative.apply_eq_sum_expansionCoefficient_symmetrizedIteratedCovariantDerivative`).
+with the expansion coefficients $`A_j` of {name}`CovariantDerivative.expansionCoefficient`
+({forward}`CovariantDerivative.apply_eq_sum_expansionCoefficient_symmetrizedIteratedCovariantDerivative`).
 In this form the coefficients are unique as maps on the symmetric tensors, with no symmetry
-assumption on the coefficients: for arbitrary linear maps `B_{j,x} : Mult^j(T_xM, V_x) → W_x`,
-`(P σ)(x) = ∑_{j ≤ m} B_{j,x}((Sym^j ∇ʲσ)(x))` for all `σ` and `x` exactly when every `B_j` with
-`j ≤ m` agrees with `A_j` on the symmetric tensors
-(`CovariantDerivative.forall_apply_eq_sum_symmetrizedIteratedCovariantDerivative_iff`).
-In the expansion `∑ B_j ∘ ∇ʲ` through the unsymmetrized derivatives, uniqueness needs the
+assumption on the coefficients: for arbitrary linear maps
+$`B_{j,x} \colon \operatorname{Mult}^j(T_xM, V_x) \to W_x`,
+$`(P \sigma)(x) = \sum_{j \le m} B_{j,x}((\operatorname{Sym}^j \nabla^j \sigma)(x))` for all
+$`\sigma` and $`x` exactly when every $`B_j` with $`j \le m` agrees with $`A_j` on the symmetric
+tensors
+({forward}`CovariantDerivative.forall_apply_eq_sum_symmetrizedIteratedCovariantDerivative_iff`). In
+the expansion $`\sum B_j \circ \nabla^j` through the unsymmetrized derivatives, uniqueness needs the
 coefficients themselves to be symmetric
-(`CovariantDerivative.forall_sum_iteratedCovariantDerivative_eq_iff`).
-Conversely, every operator of the form `∑_{j ≤ m} B_j ∘ Sym^j ∇ʲ` has order at most `m`
-(`CovariantDerivative.mem_differentialOperators_of_forall_apply_eq_sum_symmetrized`), and its
-principal symbol is `σ(P)(ξ) v = B_{m,x}(ξ ⊗ ⋯ ⊗ ξ ⊗ v)`
-(`CovariantDerivative.sectionPrincipalSymbol_eq_of_forall_apply_eq_sum_symmetrized`): the top
-coefficient on the symmetric tensors `ξ ⊗ ⋯ ⊗ ξ ⊗ v` is the principal symbol, whichever
-connections are used.
+({name}`CovariantDerivative.forall_sum_iteratedCovariantDerivative_eq_iff`). Conversely, every
+operator of the form $`\sum_{j \le m} B_j \circ \operatorname{Sym}^j \nabla^j` has order at most
+$`m` ({forward}`CovariantDerivative.mem_differentialOperators_of_forall_apply_eq_sum_symmetrized`),
+and its principal symbol is $`\sigma(P)(\xi) v = B_{m,x}(\xi \otimes \cdots \otimes \xi \otimes v)`
+({forward}`CovariantDerivative.sectionPrincipalSymbol_eq_of_forall_apply_eq_sum_symmetrized`): the
+top coefficient on the symmetric tensors $`\xi \otimes \cdots \otimes \xi \otimes v` is the
+principal symbol, whichever connections are used.
 
-All of this follows from the expansion through `∇ʲ` because the coefficients there are invariant
-under permuting the arguments of a tensor
-(`CovariantDerivative.expansionCoefficient_domDomCongr`), so that they take the same value on a
-tensor and on its symmetrization
-(`ContinuousMultilinearMap.map_symmetrize_of_forall_domDomCongr`), while `B ∘ Sym` is invariant
-under permuting the arguments for every `B` (`ContinuousMultilinearMap.symmetrize_domDomCongr`).
+All of this follows from the expansion through $`\nabla^j` because the coefficients there are
+invariant under permuting the arguments of a tensor
+({name}`CovariantDerivative.expansionCoefficient_domDomCongr`), so that they take the same value on
+a tensor and on its symmetrization
+({name}`ContinuousMultilinearMap.map_symmetrize_of_forall_domDomCongr`), while
+$`B \circ \operatorname{Sym}` is invariant under permuting the arguments for every $`B`
+({name}`ContinuousMultilinearMap.symmetrize_domDomCongr`).
 
 ## Main definitions
 
-* `CovariantDerivative.symmetrizedIteratedCovariantDerivative covT cov j σ`: the symmetrized
-  covariant derivative `Sym^j ∇ʲσ`.
+* {forward}`CovariantDerivative.symmetrizedIteratedCovariantDerivative` with arguments covT, cov, j
+  and σ: the symmetrized covariant derivative $`\operatorname{Sym}^j \nabla^j \sigma`.
 
 ## Main results
 
-* `CovariantDerivative.contMDiff_symmetrizedIteratedCovariantDerivative`: `Sym^j ∇ʲσ` is a
-  smooth section of `Mult^j(TM, V)`.
-* `CovariantDerivative.symmetrizedIteratedCovariantDerivative_mem_symmetric`: its values are
-  symmetric tensors.
-* `CovariantDerivative.apply_eq_sum_expansionCoefficient_symmetrizedIteratedCovariantDerivative`:
-  the expansion `(P σ)(x) = ∑_{j ≤ m} A_{j,x}((Sym^j ∇ʲσ)(x))`.
-* `CovariantDerivative.forall_sum_apply_symmetrizedIteratedCovariantDerivative_eq_iff`,
-  `CovariantDerivative.forall_apply_eq_sum_symmetrizedIteratedCovariantDerivative_iff`:
+* {forward}`CovariantDerivative.contMDiff_symmetrizedIteratedCovariantDerivative`:
+  $`\operatorname{Sym}^j \nabla^j \sigma` is a smooth section of $`\operatorname{Mult}^j(TM, V)`.
+* {forward}`CovariantDerivative.symmetrizedIteratedCovariantDerivative_mem_symmetric`: its values
+  are symmetric tensors.
+* {forward}`CovariantDerivative.apply_eq_sum_expansionCoefficient_symmetrizedIteratedCovariantDerivative`:
+  the expansion
+  $`(P \sigma)(x) = \sum_{j \le m} A_{j,x}((\operatorname{Sym}^j \nabla^j \sigma)(x))`.
+* {forward}`CovariantDerivative.forall_sum_apply_symmetrizedIteratedCovariantDerivative_eq_iff`,
+  {forward}`CovariantDerivative.forall_apply_eq_sum_symmetrizedIteratedCovariantDerivative_iff`:
   uniqueness of the coefficients on the symmetric tensors.
-* `CovariantDerivative.mem_differentialOperators_of_forall_apply_eq_sum_symmetrized`,
-  `CovariantDerivative.sectionPrincipalSymbol_eq_of_forall_apply_eq_sum_symmetrized`: an operator
-  `∑_{j ≤ m} B_j ∘ Sym^j ∇ʲ` has order at most `m` and principal symbol `B_m(ξ ⊗ ⋯ ⊗ ξ ⊗ ·)`.
+* {forward}`CovariantDerivative.mem_differentialOperators_of_forall_apply_eq_sum_symmetrized`,
+  {forward}`CovariantDerivative.sectionPrincipalSymbol_eq_of_forall_apply_eq_sum_symmetrized`: an
+  operator $`\sum_{j \le m} B_j \circ \operatorname{Sym}^j \nabla^j` has order at most $`m` and
+  principal symbol $`B_m(\xi \otimes \cdots \otimes \xi \otimes \cdot)`.
 
 ## References
 
-* I. Kolář, P. W. Michor, J. Slovák, *Natural Operations in Differential Geometry*, Springer,
+* I. Kolář, P. W. Michor, J. Slovák, _Natural Operations in Differential Geometry_, Springer,
   1993, §§12, 19 (jets and linear differential operators between vector bundles).
 -/
 
@@ -107,10 +120,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 /-! ### The symmetrized covariant derivatives -/
 
-/-- The **symmetrized covariant derivative** `Sym^j ∇ʲσ` of a section `σ` of `V`: at each point,
-the symmetrization `(1 / j!) ∑_τ (∇ʲσ)(x)(u_{τ 1}, …, u_{τ j})` of the `j`-th covariant derivative
-`∇ʲσ` for the connections `∇` on `V` and `∇ᵀ` on `TM`. Its values are symmetric tensors, in
-`Sym^j(T*M) ⊗ V`. -/
+/-- The *symmetrized covariant derivative* $`\operatorname{Sym}^j \nabla^j \sigma` of a section
+{lean}`σ` of {lean}`V`: at each point, the symmetrization
+$`\frac{1}{j!} \sum_\tau (\nabla^j \sigma)(x)(u_{\tau(1)}, \ldots, u_{\tau(j)})` of the {lean}`j`-th
+covariant derivative $`\nabla^j \sigma` for the connections $`\nabla` on {lean}`V` and $`\nabla^T`
+on $`TM`. Its values are symmetric tensors, in $`\operatorname{Sym}^j(T\cdot M) \otimes V`. -/
 def symmetrizedIteratedCovariantDerivative (j : ℕ) (σ : Π x : M, V x) (x : M) :
     ContinuousMultilinearMap ℝ (fun _ : Fin j ↦ TangentSpace I x) (V x) :=
   symmetrize ℝ (Fin j) (TangentSpace I x) (V x) (iteratedCovariantDerivative covT cov j σ x)
@@ -129,7 +143,8 @@ theorem symmetrizedIteratedCovariantDerivative_mem_symmetric (j : ℕ) (σ : Π 
   rw [symmetrizedIteratedCovariantDerivative_def]
   exact symmetrize_mem_symmetric _
 
-/-- In degree `0` there is nothing to symmetrize: `Sym⁰ ∇⁰σ = ∇⁰σ`, the value of `σ`. -/
+/-- In degree $`0` there is nothing to symmetrize:
+$`\operatorname{Sym}^0 \nabla^0 \sigma = \nabla^0 \sigma`, the value of {lean}`σ`. -/
 @[simp]
 theorem symmetrizedIteratedCovariantDerivative_zero (σ : Π x : M, V x) :
     symmetrizedIteratedCovariantDerivative covT cov 0 σ =
@@ -137,7 +152,8 @@ theorem symmetrizedIteratedCovariantDerivative_zero (σ : Π x : M, V x) :
   funext fun _ ↦ by
     rw [symmetrizedIteratedCovariantDerivative_def, symmetrize_eq_self_of_subsingleton]
 
-/-- In degree `1` there is nothing to symmetrize: `Sym¹ ∇σ = ∇σ`. -/
+/-- In degree $`1` there is nothing to symmetrize:
+$`\operatorname{Sym}^1 \nabla\sigma = \nabla\sigma`. -/
 @[simp]
 theorem symmetrizedIteratedCovariantDerivative_one (σ : Π x : M, V x) :
     symmetrizedIteratedCovariantDerivative covT cov 1 σ =
@@ -146,7 +162,7 @@ theorem symmetrizedIteratedCovariantDerivative_one (σ : Π x : M, V x) :
     rw [symmetrizedIteratedCovariantDerivative_def, symmetrize_eq_self_of_subsingleton]
 
 /-- On the diagonal the symmetrized covariant derivative agrees with the covariant derivative:
-`(Sym^j ∇ʲσ)(x)(u, …, u) = (∇ʲσ)(x)(u, …, u)`. -/
+$`(\operatorname{Sym}^j \nabla^j \sigma)(x)(u, \ldots, u) = (\nabla^j \sigma)(x)(u, \ldots, u)`. -/
 @[simp]
 theorem symmetrizedIteratedCovariantDerivative_apply_const (j : ℕ) (σ : Π x : M, V x) (x : M)
     (u : TangentSpace I x) :
@@ -154,8 +170,10 @@ theorem symmetrizedIteratedCovariantDerivative_apply_const (j : ℕ) (σ : Π x 
       iteratedCovariantDerivative covT cov j σ x (fun _ ↦ u) := by
   rw [symmetrizedIteratedCovariantDerivative_def, symmetrize_apply_const]
 
-/-- A sum `∑_{j ≤ m} B_{j,x}((Sym^j ∇ʲσ)(x))` is the sum `∑_{j ≤ m} (B_{j,x} ∘ Sym)((∇ʲσ)(x))` of
-the coefficients `B_j ∘ Sym` applied to the unsymmetrized covariant derivatives. -/
+/-- A sum $`\sum_{j \le m} B_{j,x}((\operatorname{Sym}^j \nabla^j \sigma)(x))` is the sum
+$`\sum_{j \le m} (B_{j,x} \circ \operatorname{Sym})((\nabla^j \sigma)(x))` of the coefficients
+$`B_j \circ \operatorname{Sym}` applied to the unsymmetrized covariant derivatives.
+-/
 private theorem sum_symmetrizedIteratedCovariantDerivative_eq {m : ℕ}
     (B : ∀ (j : ℕ) (x : M),
       ContinuousMultilinearMap ℝ (fun _ : Fin j ↦ TangentSpace I x) (V x) →ₗ[ℝ] W x)
@@ -170,8 +188,9 @@ private theorem sum_symmetrizedIteratedCovariantDerivative_eq {m : ℕ}
 variable [T2Space M] [ContMDiffVectorBundle ∞ F V I] [ContMDiffCovariantDerivative covT ∞]
   [ContMDiffCovariantDerivative cov ∞]
 
-/-- **The symmetrized covariant derivative is smooth**: `Sym^j ∇ʲσ` is a smooth section of the
-bundle `Mult^j(TM, V)`, for a smooth section `σ` of `V`. -/
+/-- *The symmetrized covariant derivative is smooth*: $`\operatorname{Sym}^j \nabla^j \sigma` is a
+smooth section of the bundle $`\operatorname{Mult}^j(TM, V)`, for a smooth section {lean}`σ` of
+{lean}`V`. -/
 theorem contMDiff_symmetrizedIteratedCovariantDerivative (j : ℕ) (σ : Cₛ^∞⟮I; F, V⟯) :
     ContMDiff I (I.prod 𝓘(ℝ, ContinuousMultilinearMap ℝ (fun _ : Fin j ↦ E) F)) ∞
       (fun x ↦ TotalSpace.mk' (ContinuousMultilinearMap ℝ (fun _ : Fin j ↦ E) F)
@@ -183,11 +202,12 @@ theorem contMDiff_symmetrizedIteratedCovariantDerivative (j : ℕ) (σ : Cₛ^�
 
 /-! ### Uniqueness on the symmetric tensors -/
 
-/-- **Uniqueness of the coefficients of `∑_{j ≤ m} B_j ∘ Sym^j ∇ʲ` on the symmetric tensors.** Let
-`B_{j,x}` and `B'_{j,x}` be any linear maps `Mult^j(T_xM, V_x) → W_x` at an interior point `x`.
-Then `∑_{j ≤ m} B_{j,x}((Sym^j ∇ʲσ)(x)) = ∑_{j ≤ m} B'_{j,x}((Sym^j ∇ʲσ)(x))` for all smooth
-sections `σ` if and only if `B_{j,x}` and `B'_{j,x}` agree on the symmetric tensors for all
-`j ≤ m`. No symmetry of the coefficients is assumed. -/
+/-- *Uniqueness of the coefficients of $`\sum_{j \le m} B_j \circ \operatorname{Sym}^j \nabla^j` on
+the symmetric tensors.* Let $`B_{j,x}` and $`B'_{j,x}` be any linear maps
+$`\operatorname{Mult}^j(T_xM, V_x) \to W_x` at an interior point {lean}`x`. Then
+$`\sum_{j \le m} B_{j,x}((\operatorname{Sym}^j \nabla^j \sigma)(x)) = \sum_{j \le m} B'_{j,x}((\operatorname{Sym}^j \nabla^j \sigma)(x))`
+for all smooth sections $`\sigma` if and only if $`B_{j,x}` and $`B'_{j,x}` agree on the symmetric
+tensors for all $`j \le m`. No symmetry of the coefficients is assumed. -/
 theorem forall_sum_apply_symmetrizedIteratedCovariantDerivative_eq_iff [FiniteDimensional ℝ F]
     {x : M} (hx : I.IsInteriorPoint x) {m : ℕ}
     {B B' : ∀ (j : ℕ) (x : M),
@@ -205,16 +225,18 @@ theorem forall_sum_apply_symmetrizedIteratedCovariantDerivative_eq_iff [FiniteDi
     (B := fun j y ↦ B' j y ∘ₗ (symmetrize ℝ (Fin j) (TangentSpace I y) (V y)).toLinearMap)
     hx (fun _ _ _ _ ↦ by simp) fun _ _ _ _ ↦ by simp
 
-/-! ### Operators of the form `∑ B_j ∘ Sym^j ∇ʲ` -/
+/-! ### Operators of the form $`\sum B_j \circ \operatorname{Sym}^j \nabla^j` -/
 
 variable {F' : Type*} [NormedAddCommGroup F'] [NormedSpace ℝ F']
   [TopologicalSpace (TotalSpace F' W)] [∀ x, TopologicalSpace (W x)] [FiberBundle F' W]
   [VectorBundle ℝ F' W]
 
-/-- **Operators of the form `∑_{j ≤ m} B_j ∘ Sym^j ∇ʲ` have order at most `m`.** If
-`(Q σ)(x) = ∑_{j ≤ m} B_{j,x}((Sym^j ∇ʲσ)(x))` for all smooth sections `σ`, for any fibrewise
-linear maps `B_{j,x} : Mult^j(T_xM, V_x) → W_x`, then `Q` is a differential operator of order at
-most `m`. -/
+/-- *Operators of the form $`\sum_{j \le m} B_j \circ \operatorname{Sym}^j \nabla^j` have order at
+most {lean}`m`.* If
+$`(Q \sigma)(x) = \sum_{j \le m} B_{j,x}((\operatorname{Sym}^j \nabla^j \sigma)(x))` for all smooth
+sections $`\sigma`, for any fibrewise linear maps
+$`B_{j,x} \colon \operatorname{Mult}^j(T_xM, V_x) \to W_x`, then {lean}`Q` is a differential
+operator of order at most {lean}`m`. -/
 theorem mem_differentialOperators_of_forall_apply_eq_sum_symmetrized {m : ℕ}
     {Q : Cₛ^∞⟮I; F, V⟯ →ₗ[ℝ] Cₛ^∞⟮I; F', W⟯}
     (B : ∀ (j : ℕ) (x : M),
@@ -225,10 +247,12 @@ theorem mem_differentialOperators_of_forall_apply_eq_sum_symmetrized {m : ℕ}
   mem_differentialOperators_of_forall_apply_eq_sum covT cov _ fun σ x ↦ by
     rw [h, sum_symmetrizedIteratedCovariantDerivative_eq]
 
-/-- **The principal symbol of `∑_{j ≤ m} B_j ∘ Sym^j ∇ʲ`.** If an operator `P` of order at most
-`m` satisfies `(P σ)(x) = ∑_{j ≤ m} B_{j,x}((Sym^j ∇ʲσ)(x))` for all smooth sections `σ` at an
-interior point `x`, then its principal symbol at `x` is `σ(P)(ξ) v = B_{m,x}(ξ ⊗ ⋯ ⊗ ξ ⊗ v)`, the
-top coefficient applied to the symmetric tensor `(u₁, …, uₘ) ↦ ξ(u₁) ⋯ ξ(uₘ) v`. -/
+/-- *The principal symbol of $`\sum_{j \le m} B_j \circ \operatorname{Sym}^j \nabla^j`.* If an
+operator {lean}`P` of order at most {lean}`m` satisfies
+$`(P \sigma)(x) = \sum_{j \le m} B_{j,x}((\operatorname{Sym}^j \nabla^j \sigma)(x))` for all smooth
+sections $`\sigma` at an interior point {lean}`x`, then its principal symbol at {lean}`x` is
+$`\sigma(P)(\xi) v = B_{m,x}(\xi \otimes \cdots \otimes \xi \otimes v)`, the top coefficient applied
+to the symmetric tensor $`(u_1, \ldots, u_m) \mapsto \xi(u_1) \cdots \xi(u_m) v`. -/
 theorem sectionPrincipalSymbol_eq_of_forall_apply_eq_sum_symmetrized [FiniteDimensional ℝ F]
     {m : ℕ} {x : M} (P : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F', W⟯ m)
     (B : ∀ (j : ℕ) (x : M),
@@ -248,11 +272,12 @@ theorem sectionPrincipalSymbol_eq_of_forall_apply_eq_sum_symmetrized [FiniteDime
 
 variable [FiniteDimensional ℝ F] [BoundarylessManifold I M]
 
-/-- **The expansion of a differential operator in the symmetrized covariant derivatives.** For an
-operator `P` of order at most `m` and smooth connections `∇` on `V` and `∇ᵀ` on the tangent
-bundle, `(P σ)(x) = ∑_{j ≤ m} A_{j,x}((Sym^j ∇ʲσ)(x))`, where `A_j` are the expansion
-coefficients of `P` (`CovariantDerivative.expansionCoefficient`), smooth bundle maps whose top
-member `A_m` is the leading coefficient of `P`. -/
+/-- *The expansion of a differential operator in the symmetrized covariant derivatives.* For an
+operator {lean}`P` of order at most {lean}`m` and smooth connections $`\nabla` on {lean}`V` and
+$`\nabla^T` on the tangent bundle,
+$`(P \sigma)(x) = \sum_{j \le m} A_{j,x}((\operatorname{Sym}^j \nabla^j \sigma)(x))`, where $`A_j`
+are the expansion coefficients of {lean}`P` ({name}`CovariantDerivative.expansionCoefficient`),
+smooth bundle maps whose top member $`A_m` is the leading coefficient of {lean}`P`. -/
 theorem apply_eq_sum_expansionCoefficient_symmetrizedIteratedCovariantDerivative {m : ℕ}
     (P : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F', W⟯ m)
     (σ : Cₛ^∞⟮I; F, V⟯) (x : M) :
@@ -265,11 +290,13 @@ theorem apply_eq_sum_expansionCoefficient_symmetrizedIteratedCovariantDerivative
   rw [symmetrizedIteratedCovariantDerivative_def,
     map_symmetrize_of_forall_domDomCongr _ (cov.expansionCoefficient_domDomCongr covT P j x)]
 
-/-- **Characterization of the coefficients of `∑_{j ≤ m} B_j ∘ Sym^j ∇ʲ`.** For an operator `P` of
-order at most `m` and any linear maps `B_{j,x} : Mult^j(T_xM, V_x) → W_x`,
-`(P σ)(x) = ∑_{j ≤ m} B_{j,x}((Sym^j ∇ʲσ)(x))` for all smooth sections `σ` and points `x` exactly
-when, for every `j ≤ m`, `B_j` agrees on the symmetric tensors `Sym^j(T*M) ⊗ V` with the expansion
-coefficient `A_j` of `P` (`CovariantDerivative.expansionCoefficient`). -/
+/-- *Characterization of the coefficients of
+$`\sum_{j \le m} B_j \circ \operatorname{Sym}^j \nabla^j`.* For an operator {lean}`P` of order at
+most {lean}`m` and any linear maps $`B_{j,x} \colon \operatorname{Mult}^j(T_xM, V_x) \to W_x`,
+$`(P \sigma)(x) = \sum_{j \le m} B_{j,x}((\operatorname{Sym}^j \nabla^j \sigma)(x))` for all smooth
+sections $`\sigma` and points $`x` exactly when, for every $`j \le m`, $`B_j` agrees on the
+symmetric tensors $`\operatorname{Sym}^j(T\cdot M) \otimes V` with the expansion coefficient $`A_j`
+of {lean}`P` ({name}`CovariantDerivative.expansionCoefficient`). -/
 theorem forall_apply_eq_sum_symmetrizedIteratedCovariantDerivative_iff {m : ℕ}
     (P : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F', W⟯ m)
     {B : ∀ (j : ℕ) (x : M),

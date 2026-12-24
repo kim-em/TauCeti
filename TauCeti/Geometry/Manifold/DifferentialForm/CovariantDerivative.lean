@@ -9,32 +9,38 @@ public import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
 public import TauCeti.Geometry.Manifold.DifferentialForm.Regularity
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion
 import TauCeti.Geometry.Manifold.DifferentialForm.VectorField
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exterior derivative of one-forms against torsion-free parallel frames
 
-On a `C¹` manifold equipped with a torsion-free connection `cov` on its tangent bundle, the
-invariant exterior-derivative formula `dη(X, Y) = X(η(Y)) - Y(η(X)) - η([X, Y])` simplifies
-whenever `X` and `Y` have vanishing covariant derivative at a point `y`: torsion-freeness forces
-`[X, Y]_y = 0`. Consequently, if `s` is a `C^n` (`n ≥ 1`) local frame of the tangent bundle on a
-neighbourhood of `y` whose members have vanishing covariant derivative at `y`, then any one-form
-`η` differentiable at `y` whose pairings `z ↦ η z ![s i z]` have vanishing differential at `y`
-satisfies `dη_y = 0`.
+On a $`C^1` manifold equipped with a torsion-free connection $`\operatorname{cov}` on its tangent
+bundle, the invariant exterior-derivative formula
+$`d\eta(X, Y) = X(\eta(Y)) - Y(\eta(X)) - \eta([X, Y])` simplifies whenever $`X` and $`Y` have
+vanishing covariant derivative at a point $`y`: torsion-freeness forces $`[X, Y]_y = 0`.
+Consequently, if $`s` is a $`C^n` ($`n \ge 1`) local frame of the tangent bundle on a neighbourhood
+of $`y` whose members have vanishing covariant derivative at $`y`, then any one-form $`\eta`
+differentiable at $`y` whose pairings $`z \mapsto \eta(z)(s(i)(z))` have vanishing differential at
+$`y` satisfies $`d\eta_y = 0`.
 
 ## Main results
 
-* `CovariantDerivative.IsTorsionFree.mextDeriv_eq_zero_of_isLocalFrameOn`: a one-form
-  differentiable at `y` whose pairings against a local frame `s` (around `y`, with `cov (s i) y = 0`
-  for a torsion-free connection `cov`) have vanishing differential at `y` has `mextDeriv η y = 0`.
+* {forward}`CovariantDerivative.IsTorsionFree.mextDeriv_eq_zero_of_isLocalFrameOn`: a one-form
+  differentiable at $`y` whose pairings against a local frame $`s` (around $`y`, with
+  $`\operatorname{cov}(s(i), y) = 0` for a torsion-free connection $`\operatorname{cov}`) have
+  vanishing differential at $`y` has $`\operatorname{mextDeriv}(\eta, y) = 0`.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018),
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018),
   Proposition 7.11.
-* S. Kobayashi and K. Nomizu, *Foundations of Differential Geometry*, Vol. I, Interscience (1963),
+* S. Kobayashi and K. Nomizu, _Foundations of Differential Geometry_, Vol. I, Interscience (1963),
   Chapter II, §9.
-* `TauCeti.mextDeriv_apply_one` for the invariant exterior-derivative formula in degree one and
-  `Module.Basis.ext_alternating` for extending vanishing from frame pairs to all tangent vectors.
+* {name}`TauCeti.mextDeriv_apply_one` for the invariant exterior-derivative formula in degree one
+  and {name}`Module.Basis.ext_alternating` for extending vanishing from frame pairs to all tangent
+  vectors.
 -/
 
 public section
@@ -48,11 +54,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
-/-- **Closedness of one-forms against a torsion-free parallel frame.** Let `s` be a `C^n` (`n ≥ 1`)
-local frame of the tangent bundle on a neighbourhood `W` of `y` whose members satisfy
-`cov (s i) y = 0` for a torsion-free connection `cov`. Any one-form `η` differentiable at `y`
-whose pairings `z ↦ η z ![s i z]` have vanishing differential at `y` satisfies
-`mextDeriv η y = 0`. -/
+/-- *Closedness of one-forms against a torsion-free parallel frame.* Let {lean}`s` be a $`C^n`
+($`n \ge 1`) local frame of the tangent bundle on a neighbourhood {lean}`W` of {lean}`y` whose
+members satisfy $`\operatorname{cov}(s(i), y) = 0` for a torsion-free connection {lean}`cov`. Any
+one-form {lean}`η` differentiable at {lean}`y` whose pairings $`z \mapsto \eta(z)(s(i)(z))` have
+vanishing differential at {lean}`y` satisfies $`\operatorname{mextDeriv}(\eta, y) = 0`. -/
 theorem IsTorsionFree.mextDeriv_eq_zero_of_isLocalFrameOn [IsManifold I 1 M]
     {cov : _root_.CovariantDerivative I E (TangentSpace I : M → Type _)} (ht : cov.IsTorsionFree)
     {ι : Type*} {n : WithTop ℕ∞} (hn : 1 ≤ n) {s : ι → Π y : M, TangentSpace I y} {W : Set M}

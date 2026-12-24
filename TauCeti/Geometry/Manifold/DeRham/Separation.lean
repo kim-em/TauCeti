@@ -8,56 +8,62 @@ module
 public import TauCeti.Geometry.Manifold.DeRham.MayerVietoris
 public import TauCeti.Geometry.Manifold.LocallyFlat.Separation
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.OpenSubset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bicollared hypersurfaces separate manifolds with vanishing first de Rham cohomology
 
-Let `f : N → M` be a map with closed image and a bicollar `b : N × ℝ → M`
-(`TauCeti.IsBicollar f b`) into a smooth manifold `M` with `H¹_dR(M) = 0`. Then for every `a : N`
-the points `b (a, 1)` and `b (a, -1)` on the two sides of the bicollar lie in different components
-of the complement of the image of `f`
-(`TauCeti.IsBicollar.disjoint_connectedComponentIn_compl_range_of_subsingleton_deRhamCohomology`),
-so for nonempty `N` the complement is not preconnected
-(`TauCeti.IsBicollar.not_isPreconnected_compl_range`). The proof is the degree-zero end of the
-Mayer–Vietoris sequence for the cover of `M` by the open sets `A = M \ range f` and `B = range b`.
-The intersection `A ∩ B` is the union of the two disjoint open sides `b (N × (0, ∞))` and
-`b (N × (-∞, 0))`, and the indicator function of one side is locally constant on it. Since
-`H¹(A ∪ B) = 0`, this function is `g - k` on `A ∩ B` for locally constant functions `g` on `A` and
-`k` on `B` (`TauCeti.deRhamCohomology.exists_locallyConstant_eq_inclusion_sub_inclusion`). The
-function `k` is constant along the line `t ↦ b (a, t)` in `B`, so `g` takes different values at
-`b (a, 1)` and `b (a, -1)`, and these points lie in different components of `A`.
+Let $`f : N \to M` be a map with closed image and a bicollar $`b : N \times \mathbb{R} \to M`
+({name}`TauCeti.IsBicollar` applied to $`f` and $`b`) into a smooth manifold $`M` with
+$`H^1_{\mathrm{dR}}(M) = 0`. Then for every $`a : N` the points $`b(a, 1)` and $`b(a, -1)` on the
+two sides of the bicollar lie in different components of the complement of the image of $`f`
+({forward}`TauCeti.IsBicollar.disjoint_connectedComponentIn_compl_range_of_subsingleton_deRhamCohomology`),
+so for nonempty $`N` the complement is not preconnected
+({forward}`TauCeti.IsBicollar.not_isPreconnected_compl_range`). The proof is the degree-zero end of
+the Mayer–Vietoris sequence for the cover of $`M` by the open sets
+$`A = M \setminus \operatorname{range}(f)` and $`B = \operatorname{range}(b)`. The intersection
+$`A \cap B` is the union of the two disjoint open sides $`b (N \times (0, \infty))` and
+$`b (N \times (-\infty, 0))`, and the indicator function of one side is locally constant on it.
+Since $`H^1(A \cup B) = 0`, this function is $`g - k` on $`A \cap B` for locally constant functions
+$`g` on $`A` and $`k` on $`B`
+({name}`TauCeti.deRhamCohomology.exists_locallyConstant_eq_inclusion_sub_inclusion`). The function
+$`k` is constant along the line $`t \mapsto b (a, t)` in $`B`, so $`g` takes different values at
+$`b(a, 1)` and $`b(a, -1)`, and these points lie in different components of $`A`.
 
-If moreover `M` is preconnected and `N` is nonempty and preconnected, the complement has at most
+If moreover $`M` is preconnected and $`N` is nonempty and preconnected, the complement has at most
 two components, the components of the two sides
-(`TauCeti.IsBicollar.compl_range_eq_union_connectedComponentIn`), so it has exactly two: they are
-open, connected and disjoint, contain one side each, cover the complement, and have closures
-obtained by adding the image of `f`
-(`TauCeti.IsBicollar.separates_of_subsingleton_deRhamCohomology_one`). This is the separation
-theorem for compact connected two-sided hypersurfaces once a unit normal field has been turned into
-a bicollar, the normal collar of the hypersurface. The case `M = ℝⁿ` is the separation half of the
-Jordan–Brouwer theorem for such hypersurfaces.
+({name}`TauCeti.IsBicollar.compl_range_eq_union_connectedComponentIn`), so it has exactly two: they
+are open, connected and disjoint, contain one side each, cover the complement, and have closures
+obtained by adding the image of $`f`
+({forward}`TauCeti.IsBicollar.separates_of_subsingleton_deRhamCohomology_one`). This is the
+separation theorem for compact connected two-sided hypersurfaces once a unit normal field has been
+turned into a bicollar, the normal collar of the hypersurface. The case $`M = \mathbb{R}^n` is the
+separation half of the Jordan–Brouwer theorem for such hypersurfaces.
 
-The Hausdorff hypothesis cannot be dropped. On the line with two origins `0₁` and `0₂`, a smooth
-form is determined by its restriction to either copy of `ℝ`, so the first de Rham cohomology
-vanishes; the point `0₁` is closed and bicollared by the first copy of `ℝ`, but its complement is
-homeomorphic to `ℝ` (with `0₂` in place of `0₁`) and so is connected.
+The Hausdorff hypothesis cannot be dropped. On the line with two origins $`0_1` and $`0_2`, a smooth
+form is determined by its restriction to either copy of $`\mathbb{R}`, so the first de Rham
+cohomology vanishes; the point $`0_1` is closed and bicollared by the first copy of $`\mathbb{R}`,
+but its complement is homeomorphic to $`\mathbb{R}` (with $`0_2` in place of $`0_1`) and so is
+connected.
 
 ## Main results
 
-* `TauCeti.IsBicollar.disjoint_connectedComponentIn_compl_range_of_subsingleton_deRhamCohomology`:
-  with `H¹_dR(M) = 0` and closed image, the components of the complement containing the two sides
-  of the bicollar are disjoint.
-* `TauCeti.IsBicollar.not_isPreconnected_compl_range`: with `H¹_dR(M) = 0`, a bicollared map with
-  closed image and nonempty domain disconnects `M`.
-* `TauCeti.IsBicollar.separates_of_subsingleton_deRhamCohomology_one`: in a preconnected manifold,
-  for a nonempty preconnected domain, the complement has exactly these two components, with closures
-  obtained by adding the image.
+* {forward}`TauCeti.IsBicollar.disjoint_connectedComponentIn_compl_range_of_subsingleton_deRhamCohomology`:
+  with $`H^1_{\mathrm{dR}}(M) = 0` and closed image, the components of the complement containing the
+  two sides of the bicollar are disjoint.
+* {forward}`TauCeti.IsBicollar.not_isPreconnected_compl_range`: with $`H^1_{\mathrm{dR}}(M) = 0`, a
+  bicollared map with closed image and nonempty domain disconnects $`M`.
+* {forward}`TauCeti.IsBicollar.separates_of_subsingleton_deRhamCohomology_one`: in a preconnected
+  manifold, for a nonempty preconnected domain, the complement has exactly these two components,
+  with closures obtained by adding the image.
 
 ## References
 
-* E. L. Lima, *The Jordan–Brouwer separation theorem for smooth hypersurfaces*, Amer. Math.
+* E. L. Lima, _The Jordan–Brouwer separation theorem for smooth hypersurfaces_, Amer. Math.
   Monthly 95 (1988), 39–42.
-* R. Bott and L. W. Tu, *Differential Forms in Algebraic Topology*, GTM 82, Chapter I, §2 and §5.
+* R. Bott and L. W. Tu, _Differential Forms in Algebraic Topology_, GTM 82, Chapter I, §2 and §5.
 -/
 
 public section
@@ -92,8 +98,8 @@ variable [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [T
   {I : ModelWithCorners ℝ E H} [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   [SigmaCompactSpace M]
 
-/-- With `H¹_dR(M) = 0`, a locally constant function on the complement of the image of a
-bicollared map with closed image separates the two sides of the bicollar. -/
+/-- With $`H^1_{\mathrm{dR}}(M) = 0`, a locally constant function on the complement of the image of
+a bicollared map with closed image separates the two sides of the bicollar. -/
 private theorem exists_locallyConstant_apply_ne (hH : Subsingleton (deRhamCohomology I M 1))
     (h : IsBicollar f b) (hclosed : IsClosed (range f)) (a : N) :
     ∃ g : LocallyConstant ((range f)ᶜ : Set M) ℝ,
@@ -130,10 +136,10 @@ private theorem exists_locallyConstant_apply_ne (hH : Subsingleton (deRhamCohomo
       ⟨1, rfl⟩ ⟨-1, rfl⟩
   exact ⟨g, fun hne ↦ by linarith⟩
 
-/-- **The two sides of a bicollared hypersurface lie in different components.** If `f : N → M`
-has closed image and a bicollar `b`, and the first de Rham cohomology of `M` vanishes, then for
-every `a : N` the components of the complement of the image of `f` containing `b (a, 1)` and
-`b (a, -1)` are disjoint. -/
+/-- *The two sides of a bicollared hypersurface lie in different components.* If $`f : N \to M` has
+closed image and a bicollar {lean}`b`, and the first de Rham cohomology of {lean}`M` vanishes, then
+for every $`a : N` the components of the complement of the image of {lean}`f` containing $`b(a, 1)`
+and $`b(a, -1)` are disjoint. -/
 theorem disjoint_connectedComponentIn_compl_range_of_subsingleton_deRhamCohomology
     (hH : Subsingleton (deRhamCohomology I M 1)) (h : IsBicollar f b)
     (hclosed : IsClosed (range f)) (a : N) :
@@ -152,9 +158,10 @@ theorem disjoint_connectedComponentIn_compl_range_of_subsingleton_deRhamCohomolo
   rw [g.apply_eq_of_isPreconnected isPreconnected_connectedComponent mem_connectedComponent hy]
   exact congrArg g (Subtype.ext hyv)
 
-/-- **A bicollared hypersurface disconnects a manifold with `H¹_dR = 0`.** If `f : N → M` has
-closed image and a bicollar `b`, `N` is nonempty, and the first de Rham cohomology of `M`
-vanishes, then the complement of the image of `f` is not preconnected. -/
+/-- *A bicollared hypersurface disconnects a manifold with $`H^1_{\mathrm{dR}} = 0`.* If
+$`f : N \to M` has closed image and a bicollar {lean}`b`, {lean}`N` is nonempty, and the first de
+Rham cohomology of {lean}`M` vanishes, then the complement of the image of {lean}`f` is not
+preconnected. -/
 theorem not_isPreconnected_compl_range (hH : Subsingleton (deRhamCohomology I M 1))
     [Nonempty N] (h : IsBicollar f b) (hclosed : IsClosed (range f)) :
     ¬IsPreconnected (range f)ᶜ := by
@@ -162,12 +169,12 @@ theorem not_isPreconnected_compl_range (hH : Subsingleton (deRhamCohomology I M 
   exact h.not_isPreconnected_compl_range_of_disjoint a
     (h.disjoint_connectedComponentIn_compl_range_of_subsingleton_deRhamCohomology hH hclosed a)
 
-/-- **Separation theorem for bicollared hypersurfaces.** Let `M` be a preconnected manifold with
-`H¹_dR(M) = 0`, and let `f : N → M` have closed image and a bicollar `b`, with `N` preconnected.
-Then the complement of the image of `f` has exactly two components, those of the points
-`b (a, 1)` and `b (a, -1)` for any `a : N`: they are open, connected and disjoint, cover the
-complement, contain the positive and the negative side of the bicollar respectively, and the
-closure of each is itself together with the image of `f`. -/
+/-- *Separation theorem for bicollared hypersurfaces.* Let {lean}`M` be a preconnected manifold with
+$`H^1_{\mathrm{dR}}(M) = 0`, and let $`f : N \to M` have closed image and a bicollar {lean}`b`, with
+{lean}`N` preconnected. Then the complement of the image of {lean}`f` has exactly two components,
+those of the points {lean}`b (a, 1)` and {lean}`b (a, -1)` for any $`a : N`: they are open,
+connected and disjoint, cover the complement, contain the positive and the negative side of the
+bicollar respectively, and the closure of each is itself together with the image of {lean}`f`. -/
 theorem separates_of_subsingleton_deRhamCohomology_one [PreconnectedSpace M]
     (hH : Subsingleton (deRhamCohomology I M 1)) [PreconnectedSpace N] (h : IsBicollar f b)
     (hclosed : IsClosed (range f)) (a : N) :

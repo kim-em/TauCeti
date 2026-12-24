@@ -7,40 +7,46 @@ module
 
 public import TauCeti.Geometry.Manifold.Degree.Basic
 import TauCeti.Geometry.Manifold.RegularValue.Covering
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local constancy of the degree on the regular values
 
-Let `f : M → N` be a proper `C¹` map from a Hausdorff boundaryless manifold to a manifold of the
-same dimension, with orientations `o` of `M` and `o'` of `N`, and let `y` be a regular value of `f`.
-If `y` is attained, `f` is trivialized over a neighbourhood of `y` consisting of regular values
-(`TauCeti.IsRegularValue.exists_trivialization_contMDiffOn_symm`): its inverse branches, labelled by
-the finite fibre over `y`, enumerate the fibre over every nearby value, and the branch through a
-point `x` of the fibre keeps the orientation sign of `f` at `x`. If `y` is not attained, neither are
-the nearby values, since the range of a proper map is closed. Either way the signed count of
-preimages `deg_y(f) = TauCeti.degreeAtRegularValue o o' f y` is locally constant on the regular
-values (`TauCeti.eventually_isRegularValue_and_degreeAtRegularValue_eq`). In particular, when every
-value is regular, as for a local diffeomorphism, and `N` is preconnected, the degree does not
-depend on the value (`TauCeti.degreeAtRegularValue_eq_of_forall_isRegularValue`), and it is the
-mapping degree `TauCeti.degree o o' f`
-(`TauCeti.degree_eq_degreeAtRegularValue_of_forall_isRegularValue`). No Sard theorem is used.
+Let $`f : M \to N` be a proper $`C^1` map from a Hausdorff boundaryless manifold to a manifold of
+the same dimension, with orientations $`o` of $`M` and $`o'` of $`N`, and let $`y` be a regular
+value of $`f`. If $`y` is attained, $`f` is trivialized over a neighbourhood of $`y` consisting of
+regular values ({name}`TauCeti.IsRegularValue.exists_trivialization_contMDiffOn_symm`): its inverse
+branches, labelled by the finite fibre over $`y`, enumerate the fibre over every nearby value, and
+the branch through a point $`x` of the fibre keeps the orientation sign of $`f` at $`x`. If $`y` is
+not attained, neither are the nearby values, since the range of a proper map is closed. Either way
+the signed count of preimages $`\deg_y(f) = \operatorname{degreeAtRegularValue}(o, o', f, y)` is
+locally constant on the regular values
+({forward}`TauCeti.eventually_isRegularValue_and_degreeAtRegularValue_eq`). In particular, when
+every value is regular, as for a local diffeomorphism, and $`N` is preconnected, the degree does not
+depend on the value ({forward}`TauCeti.degreeAtRegularValue_eq_of_forall_isRegularValue`), and it is
+the mapping degree {name}`TauCeti.degree` of $`o`, $`o'` and $`f`
+({forward}`TauCeti.degree_eq_degreeAtRegularValue_of_forall_isRegularValue`). No Sard theorem is
+used.
 
 The two manifolds may be modelled on different spaces of the same dimension.
 
 ## Main results
 
-* `TauCeti.eventually_isRegularValue_and_degreeAtRegularValue_eq`: values near a regular value are
-  regular, with the same degree.
-* `TauCeti.degreeAtRegularValue_eq_of_forall_isRegularValue`: if every value is regular and `N`
-  is preconnected, the degree is constant.
-* `TauCeti.degree_eq_degreeAtRegularValue_of_forall_isRegularValue`: if every value is regular
-  and `N` is preconnected, the mapping degree is the signed count of preimages at any value.
+* {forward}`TauCeti.eventually_isRegularValue_and_degreeAtRegularValue_eq`: values near a regular
+  value are regular, with the same degree.
+* {forward}`TauCeti.degreeAtRegularValue_eq_of_forall_isRegularValue`: if every value is regular and
+  $`N` is preconnected, the degree is constant.
+* {forward}`TauCeti.degree_eq_degreeAtRegularValue_of_forall_isRegularValue`: if every value is
+  regular and $`N` is preconnected, the mapping degree is the signed count of preimages at any
+  value.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
   Springer, 2013, Chapter 17, section Degree Theory.
-* J. W. Milnor, *Topology from the Differentiable Viewpoint*, University Press of Virginia, 1965,
+* J. W. Milnor, _Topology from the Differentiable Viewpoint_, University Press of Virginia, 1965,
   §1 (the stack of records) and §5.
 -/
 
@@ -63,11 +69,12 @@ variable {E E' H H' M N ι : Type*}
 
 open Manifold.Orientation
 
-/-- **The degree is locally constant on the regular values.** Let `f : M → N` be a proper `C¹` map
-from a Hausdorff boundaryless manifold to a manifold of the same dimension, with orientations `o`
-and `o'`. Every value near a regular value `y` of `f` is a regular value, with the same signed
-count of preimages: the inverse branches of `f` through the points of the fibre over `y` meet the
-fibre over a nearby value once each, with the orientation signs of `f` at their points over `y`. -/
+/-- *The degree is locally constant on the regular values.* Let $`f : M \to N` be a proper $`C^1`
+map from a Hausdorff boundaryless manifold to a manifold of the same dimension, with orientations
+{lean}`o` and {lean}`o'`. Every value near a regular value {lean}`y` of {lean}`f` is a regular
+value, with the same signed count of preimages: the inverse branches of {lean}`f` through the points
+of the fibre over {lean}`y` meet the fibre over a nearby value once each, with the orientation signs
+of {lean}`f` at their points over {lean}`y`. -/
 theorem eventually_isRegularValue_and_degreeAtRegularValue_eq [T2Space M]
     [BoundarylessManifold I M] (o : Manifold.Orientation I M ι) (o' : Manifold.Orientation J N ι)
     {f : M → N} (hf : ContMDiff I J 1 f) (hfp : IsProperMap f) {y : N}
@@ -108,10 +115,10 @@ theorem eventually_isRegularValue_and_degreeAtRegularValue_eq [T2Space M]
     ← finsum_set_coe_eq_finsum_mem, ← finsum_eq_of_bijective _ hbij fun _ ↦ rfl]
   exact finsum_congr hsgn'
 
-/-- **The degree of a map without critical values is constant.** If every value of a proper `C¹`
-map `f` from a Hausdorff boundaryless manifold to a preconnected manifold of the same dimension is
-regular, as for a local diffeomorphism, then the signed count of preimages is the
-same at every value. -/
+/-- *The degree of a map without critical values is constant.* If every value of a proper $`C^1` map
+{lean}`f` from a Hausdorff boundaryless manifold to a preconnected manifold of the same dimension is
+regular, as for a local diffeomorphism, then the signed count of preimages is the same at every
+value. -/
 theorem degreeAtRegularValue_eq_of_forall_isRegularValue [T2Space M] [PreconnectedSpace N]
     [BoundarylessManifold I M] (o : Manifold.Orientation I M ι) (o' : Manifold.Orientation J N ι)
     {f : M → N} (hf : ContMDiff I J 1 f) (hfp : IsProperMap f)
@@ -121,9 +128,9 @@ theorem degreeAtRegularValue_eq_of_forall_isRegularValue [T2Space M] [Preconnect
     (eventually_isRegularValue_and_degreeAtRegularValue_eq o o' hf hfp (hreg y)).mono
       fun _ h ↦ h.2).apply_eq_of_preconnectedSpace y y'
 
-/-- **The mapping degree of a map without critical values.** If every value of a proper `C¹` map
-`f` from a Hausdorff boundaryless manifold to a preconnected manifold of the same dimension is
-regular, then the mapping degree of `f` is its signed count of preimages at any
+/-- *The mapping degree of a map without critical values.* If every value of a proper $`C^1` map
+{lean}`f` from a Hausdorff boundaryless manifold to a preconnected manifold of the same dimension is
+regular, then the mapping degree of {lean}`f` is its signed count of preimages at any
 value. -/
 theorem degree_eq_degreeAtRegularValue_of_forall_isRegularValue [T2Space M] [PreconnectedSpace N]
     [BoundarylessManifold I M] (o : Manifold.Orientation I M ι) (o' : Manifold.Orientation J N ι)

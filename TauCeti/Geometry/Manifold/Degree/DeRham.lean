@@ -8,41 +8,47 @@ module
 public import TauCeti.Geometry.Manifold.Degree.Global
 public import TauCeti.Geometry.Manifold.SmoothSingular.DeRham.Map
 import TauCeti.Geometry.Manifold.DeRham.Integration.Exact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Degrees of composites through the cohomology of the outer map
 
-Let `u : M → Y` be a smooth map from a compact oriented boundaryless `k`-manifold and
-`g, h : Y → N` smooth maps to a connected oriented boundaryless `k`-manifold. If `g` and `h` pull
-back de Rham classes of degree `k` in the same way, then `g ∘ u` and `h ∘ u` have the same degree
-(`TauCeti.degree_comp_eq_degree_comp_of_deRhamCohomology_map_eq`). Indeed, for a compactly
-supported top form `θ` on `N` of integral one, the degree formula
-`∫_M (g ∘ u)^*θ = deg(g ∘ u) ∫_N θ` (`TauCeti.integralTopForm_mpullback_eq_degree_mul`) computes
-each degree, and the two integrands `u^*(g^*θ)` and `u^*(h^*θ)` differ by the pullback of the exact
-form `g^*θ - h^*θ`, which integrates to zero over the closed manifold `M`
-(`TauCeti.integralTopForm_mpullback_eq_zero_of_mem_exactForms`).
+Let $`u : M \to Y` be a smooth map from a compact oriented boundaryless $`k`-manifold and
+$`g, h : Y \to N` smooth maps to a connected oriented boundaryless $`k`-manifold. If $`g` and $`h`
+pull back de Rham classes of degree $`k` in the same way, then $`g \circ u` and $`h \circ u` have
+the same degree ({forward}`TauCeti.degree_comp_eq_degree_comp_of_deRhamCohomology_map_eq`). Indeed,
+for a compactly supported top form $`\theta` on $`N` of integral one, the degree formula
+$`\int_M (g \circ u)^*\theta = \operatorname{deg}(g \circ u) \int_N \theta`
+({name}`TauCeti.integralTopForm_mpullback_eq_degree_mul`) computes each degree, and the two
+integrands $`u^*(g^*\theta)` and $`u^*(h^*\theta)` differ by the pullback of the exact form
+$`g^*\theta - h^*\theta`, which integrates to zero over the closed manifold $`M`
+({name}`TauCeti.integralTopForm_mpullback_eq_zero_of_mem_exactForms`).
 
-By the de Rham theorem the hypothesis can be read on real singular homology: if `g` and `h` push
-forward classes of `Hₖ(Y; ℝ)` in the same way, then `g ∘ u` and `h ∘ u` have the same degree
-(`TauCeti.degree_comp_eq_degree_comp_of_singularHomologyMap_eq`). The same holds after a further
-smooth map `p` on the left: if `g` and `h` induce the same map on `Hₖ(·; ℝ)`, then `p ∘ g ∘ u` and
-`p ∘ h ∘ u` have the same degree
-(`TauCeti.degree_comp_comp_eq_degree_comp_comp_of_singularHomologyMap_eq`). For instance, if a
-smooth self-map `φ` of a product `N × N'` acts trivially on `Hₖ(N × N'; ℝ)`, then the composites
-`pr₁ ∘ φ ∘ u` and `pr₁ ∘ u` have the same degree for every map `u` of a closed `k`-manifold.
+By the de Rham theorem the hypothesis can be read on real singular homology: if $`g` and $`h` push
+forward classes of $`H_k(Y; \mathbb{R})` in the same way, then $`g \circ u` and $`h \circ u` have
+the same degree ({forward}`TauCeti.degree_comp_eq_degree_comp_of_singularHomologyMap_eq`). The same
+holds after a further smooth map $`p` on the left: if $`g` and $`h` induce the same map on
+$`H_k(\cdot; \mathbb{R})`, then $`p \circ g \circ u` and $`p \circ h \circ u` have the same degree
+({forward}`TauCeti.degree_comp_comp_eq_degree_comp_comp_of_singularHomologyMap_eq`). For instance,
+if a smooth self-map $`\varphi` of a product $`N \times N'` acts trivially on
+$`H_k(N \times N'; \mathbb{R})`, then the composites $`pr_1 \circ \varphi \circ u` and
+$`pr_1 \circ u` have the same degree for every map $`u` of a closed $`k`-manifold.
 
 ## Main results
 
-* `TauCeti.degree_comp_eq_degree_comp_of_deRhamCohomology_map_eq`: the degree of `g ∘ u` only
-  depends on the map induced by `g` on de Rham cohomology in the top degree of `N`.
-* `TauCeti.degree_comp_eq_degree_comp_of_singularHomologyMap_eq`: the same for the map induced by
-  `g` on real singular homology.
-* `TauCeti.degree_comp_comp_eq_degree_comp_comp_of_singularHomologyMap_eq`: the degree of
-  `p ∘ g ∘ u` only depends on the map induced by `g` on real singular homology.
+* {forward}`TauCeti.degree_comp_eq_degree_comp_of_deRhamCohomology_map_eq`: the degree of
+  $`g \circ u` only depends on the map induced by $`g` on de Rham cohomology in the top degree of
+  $`N`.
+* {forward}`TauCeti.degree_comp_eq_degree_comp_of_singularHomologyMap_eq`: the same for the map
+  induced by $`g` on real singular homology.
+* {forward}`TauCeti.degree_comp_comp_eq_degree_comp_comp_of_singularHomologyMap_eq`: the degree of
+  $`p \circ g \circ u` only depends on the map induced by $`g` on real singular homology.
 
 ## References
 
-* R. Bott and L. W. Tu, *Differential Forms in Algebraic Topology*, Graduate Texts in Mathematics
+* R. Bott and L. W. Tu, _Differential Forms in Algebraic Topology_, Graduate Texts in Mathematics
   82, Springer, 1982, §4 (the degree through top compactly supported cohomology).
 -/
 
@@ -69,10 +75,11 @@ variable {E H M E' H' N E'' H'' Y : Type*}
   {I'' : ModelWithCorners ℝ E'' H''} [TopologicalSpace Y] [ChartedSpace H'' Y]
   [IsManifold I'' ∞ Y] {k : ℕ}
 
-/-- **The degree of a composite only depends on the cohomology map of the outer map.** Let
-`u : M → Y` be a smooth map from a compact oriented boundaryless `k`-manifold, and let
-`g, h : Y → N` be smooth maps to a connected oriented boundaryless `k`-manifold which induce the
-same map `H^k_dR(N) → H^k_dR(Y)`. Then `g ∘ u` and `h ∘ u` have the same degree. -/
+/-- *The degree of a composite only depends on the cohomology map of the outer map.* Let
+$`u : M \to Y` be a smooth map from a compact oriented boundaryless {lean}`k`-manifold, and let
+$`g, h : Y \to N` be smooth maps to a connected oriented boundaryless {lean}`k`-manifold which
+induce the same map $`H^k_{dR}(N) \to H^k_{dR}(Y)`. Then $`g \circ u` and $`h \circ u` have the same
+degree. -/
 theorem degree_comp_eq_degree_comp_of_deRhamCohomology_map_eq
     (o : Manifold.Orientation I M (Fin k)) (o' : Manifold.Orientation J N (Fin k)) {g h : Y → N}
     (hg : ContMDiff I'' J ∞ g) (hh : ContMDiff I'' J ∞ h)
@@ -128,11 +135,12 @@ variable {E H M E' H' N E'' H'' Y : Type}
   {E''' H''' Y' : Type} [NormedAddCommGroup E'''] [NormedSpace ℝ E'''] [TopologicalSpace H''']
   {I''' : ModelWithCorners ℝ E''' H'''} [TopologicalSpace Y'] [ChartedSpace H''' Y'] {k : ℕ}
 
-/-- **The degree of a composite only depends on the homology map of the outer map.** Let
-`u : M → Y` be a smooth map from a compact oriented boundaryless `k`-manifold to a Hausdorff
-`σ`-compact manifold, and let `g, h : Y → N` be smooth maps to a connected oriented boundaryless
-`k`-manifold which induce the same map `Hₖ(Y; ℝ) → Hₖ(N; ℝ)` on real singular homology. Then
-`g ∘ u` and `h ∘ u` have the same degree. -/
+/-- *The degree of a composite only depends on the homology map of the outer map.* Let
+$`u : M \to Y` be a smooth map from a compact oriented boundaryless {lean}`k`-manifold to a
+Hausdorff $`\sigma`-compact manifold, and let $`g, h : Y \to N` be smooth maps to a connected
+oriented boundaryless {lean}`k`-manifold which induce the same map
+$`H_k(Y; \mathbb{R}) \to H_k(N; \mathbb{R})` on real singular homology. Then $`g \circ u` and
+$`h \circ u` have the same degree. -/
 theorem degree_comp_eq_degree_comp_of_singularHomologyMap_eq
     (o : Manifold.Orientation I M (Fin k)) (o' : Manifold.Orientation J N (Fin k)) {g h : Y → N}
     (hg : ContMDiff I'' J ∞ g) (hh : ContMDiff I'' J ∞ h)
@@ -144,12 +152,13 @@ theorem degree_comp_eq_degree_comp_of_singularHomologyMap_eq
   degree_comp_eq_degree_comp_of_deRhamCohomology_map_eq o o' hg hh
     ((deRhamCohomology.map_eq_map_iff hg hh k).2 hgh) hu
 
-/-- **Post-composing does not affect the comparison of degrees.** Let `u : M → Y` be a smooth map
-from a compact oriented boundaryless `k`-manifold to a Hausdorff `σ`-compact manifold, let
-`g, h : Y → Y'` be smooth maps which induce the same map `Hₖ(Y; ℝ) → Hₖ(Y'; ℝ)` on real singular
-homology, and let `p : Y' → N` be a smooth map to a connected oriented boundaryless `k`-manifold.
-Then `p ∘ g ∘ u` and `p ∘ h ∘ u` have the same degree. For instance, `p` can be a projection of a
-product `Y' = N × N'`. -/
+/-- *Post-composing does not affect the comparison of degrees.* Let $`u : M \to Y` be a smooth map
+from a compact oriented boundaryless {lean}`k`-manifold to a Hausdorff $`\sigma`-compact manifold,
+let $`g, h : Y \to Y'` be smooth maps which induce the same map
+$`H_k(Y; \mathbb{R}) \to H_k(Y'; \mathbb{R})` on real singular homology, and let $`p : Y' \to N` be
+a smooth map to a connected oriented boundaryless {lean}`k`-manifold. Then $`p \circ g \circ u` and
+$`p \circ h \circ u` have the same degree. For instance, {lean}`p` can be a projection of a product
+$`Y' = N \times N'`. -/
 theorem degree_comp_comp_eq_degree_comp_comp_of_singularHomologyMap_eq
     (o : Manifold.Orientation I M (Fin k)) (o' : Manifold.Orientation J N (Fin k)) {p : Y' → N}
     (hp : ContMDiff I''' J ∞ p) {g h : Y → Y'} (hg : ContMDiff I'' I''' ∞ g)

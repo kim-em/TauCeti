@@ -8,62 +8,70 @@ module
 public import TauCeti.AlgebraicTopology.Singular.MappingTorus.Seamed.TorusClass
 public import TauCeti.Geometry.Manifold.DeRham.HomologyPeriod.Circle
 public import TauCeti.Topology.UnitInterval.PathConnected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The flux transgression of loops of seamed paths
 
-Let `φ` be a homeomorphism of a manifold `M`, with mapping torus `Y_φ`, and let `θ` be a closed
-`C¹` one-form on `M`. A loop `s ↦ γ_s` of `φ`-seamed paths sweeps out a torus
-`(t, s) ↦ [γ_s(t), t]` in `Y_φ` (`TauCeti.SeamedPath.torusClassHom`), and the mapping-torus
-boundary `∂ : H₂(Y_φ; ℤ) → H₁(M; ℤ)`, the Wang boundary up to the sign `ε = torusWangSign`, sends
-its class to the class of the loop `s ↦ γ_s(0)` of start points
-(`TauCeti.SeamedPath.torusWangSign_smul_wangδ_torusClassHom_ofMul_mk`). The **flux
-transgression** of `θ` (`TauCeti.MappingTorus.fluxTransgression`) is the homomorphism
+Let $`\varphi` be a homeomorphism of a manifold $`M`, with mapping torus $`Y_{\varphi}`, and let
+$`\theta` be a closed $`C^1` one-form on $`M`. A loop $`s \mapsto \gamma_s` of $`\varphi`-seamed
+paths sweeps out a torus $`(t, s) \mapsto [\gamma_s(t), t]` in $`Y_{\varphi}`
+({name}`TauCeti.SeamedPath.torusClassHom`), and the mapping-torus boundary
+$`\partial : H_2(Y_{\varphi}; \mathbb{Z}) \to H_1(M; \mathbb{Z})`, the Wang boundary up to the sign
+{forward_lean (ns := TauCeti.MappingTorus)}`ε = torusWangSign`, sends its class to the class of the
+loop $`s \mapsto \gamma_s(0)` of start points
+({name}`TauCeti.SeamedPath.torusWangSign_smul_wangδ_torusClassHom_ofMul_mk`). The *flux
+transgression* of $`\theta` ({forward}`TauCeti.MappingTorus.fluxTransgression`) is the homomorphism
 
-`H₂(Y_φ; ℤ) → F`,  `A ↦ ⟨[θ], ε • ∂ A⟩`,
+$`H_2(Y_{\varphi}; \mathbb{Z}) \to F`,
+$`A \mapsto \langle[\theta], \varepsilon \cdot \partial A\rangle`,
 
-the period of `θ` (`TauCeti.homologyPeriodHom`) on the mapping-torus boundary.
+the period of $`\theta` ({name}`TauCeti.homologyPeriodHom`) on the mapping-torus boundary.
 
-In the Floer–Novikov theory of a symplectomorphism, `θ = ι_X ω` for a symplectic vector field `X`,
-and the action one-form on seamed paths has the flux term `ξ ↦ ∫₀¹ θ_t(ξ(t)) dt`. Integrated
-over a loop of seamed paths traced by a smooth map `u`, this term gives the swept integral
+In the Floer–Novikov theory of a symplectomorphism, $`\theta = \iota_X \omega` for a symplectic
+vector field $`X`, and the action one-form on seamed paths has the flux term
+$`\xi \mapsto \int_0^1 \theta_t(\xi(t)) \, dt`. Integrated over a loop of seamed paths traced by a
+smooth map $`u`, this term gives the swept integral
 
-`∫₀¹ ∫₀¹ θ_t(∂_s u(s, t)) ds dt`,
+$`\int_0^1 \int_0^1 \theta_t(\partial_s u(s, t)) \, ds \, dt`,
 
 and the flux transgression is what this swept integral computes:
 
-* for a single closed form `θ`, the line integral along each `C¹` loop `s ↦ u(s, t)` of the
-  family is the value of the flux transgression on the swept torus
-  (`TauCeti.MappingTorus.fluxTransgression_torusClassHom`); the loops are freely homotopic through
-  the family to the loop of start points, so they have its class in `H₁(M; ℤ)`;
-* for a family `θ_t` of closed forms, the swept integral is the time integral
-  `∫₀¹ ⟨[θ_t], ε • ∂ A⟩ dt` of the flux transgressions
-  (`TauCeti.MappingTorus.intervalIntegral_fluxTransgression_torusClassHom`).
+* for a single closed form $`\theta`, the line integral along each $`C^1` loop $`s \mapsto u(s, t)`
+  of the family is the value of the flux transgression on the swept torus
+  ({forward}`TauCeti.MappingTorus.fluxTransgression_torusClassHom`); the loops are freely homotopic
+  through the family to the loop of start points, so they have its class in $`H_1(M; \mathbb{Z})`;
+* for a family $`\theta_t` of closed forms, the swept integral is the time integral
+  $`\int_0^1 \langle[\theta_t], \varepsilon \cdot \partial A\rangle \, dt` of the flux
+  transgressions ({forward}`TauCeti.MappingTorus.intervalIntegral_fluxTransgression_torusClassHom`).
 
-This is the flux half `⟨[θ_X], ∂_f A⟩` of the period character `P_X(A) = -⟨[ω^f], A⟩ +
-⟨[θ_X], ∂_f A⟩` of the Floer–Novikov theory of Lee; the other half is the area transgression of the
-fibre form.
+This is the flux half $`\langle[\theta_X], \partial_f A\rangle` of the period character
+$`P_X(A) = -\langle[\omega^f], A\rangle + \langle[\theta_X], \partial_f A\rangle` of the
+Floer–Novikov theory of Lee; the other half is the area transgression of the fibre form.
 
 ## Main definitions
 
-* `TauCeti.MappingTorus.fluxTransgression φ θ`: the homomorphism `A ↦ ⟨[θ], ε • ∂ A⟩` from
-  `H₂(Y_φ; ℤ)`.
+* {forward_lean}`TauCeti.MappingTorus.fluxTransgression φ θ`: the homomorphism
+  $`A \mapsto \langle[\theta], \varepsilon \cdot \partial A\rangle` from
+  $`H_2(Y_{\varphi}; \mathbb{Z})`.
 
 ## Main results
 
-* `TauCeti.MappingTorus.fluxTransgression_singularHomologyMap_sectionFamily`,
-  `TauCeti.MappingTorus.fluxTransgression_torusClassHom`: the flux transgression of the torus swept
-  out by a loop of seamed paths is the line integral along each of its loops `s ↦ γ_s(t)` that is
-  `C¹`.
-* `TauCeti.MappingTorus.intervalIntegral_fluxTransgression_torusClassHom`: for a family of closed
-  forms, the time integral of the flux transgressions is the swept integral.
+* {forward}`TauCeti.MappingTorus.fluxTransgression_singularHomologyMap_sectionFamily`,
+  {forward}`TauCeti.MappingTorus.fluxTransgression_torusClassHom`: the flux transgression of the
+  torus swept out by a loop of seamed paths is the line integral along each of its loops
+  $`s \mapsto \gamma_s(t)` that is $`C^1`.
+* {forward}`TauCeti.MappingTorus.intervalIntegral_fluxTransgression_torusClassHom`: for a family of
+  closed forms, the time integral of the flux transgressions is the swept integral.
 
 ## References
 
 * Y.-J. Lee, *Reidemeister torsion in Floer–Novikov theory and counting pseudo-holomorphic tori,
   I*, J. Symplectic Geom. 3 (2005), 221–311, §3.1, on the period characters of loops of sections of
   the mapping torus and their flux term.
-* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford University
+* D. McDuff and D. Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford University
   Press, 2017, Section 10.2, on the flux of symplectic vector fields.
 -/
 
@@ -88,10 +96,12 @@ namespace MappingTorus
 
 variable (φ : M ≃ₜ M)
 
-/-- **The flux transgression** of a one-form `θ` on `M`: the homomorphism
-`H₂(Y_φ; ℤ) → F`, `A ↦ ⟨[θ], ε • ∂ A⟩`, the period of `θ` on the mapping-torus boundary of `A`,
-the Wang boundary `∂` with the sign `ε = torusWangSign`, which sends the torus swept out by a loop
-of seamed paths to its loop of start points. It is meaningful for closed `C¹` forms. -/
+/-- *The flux transgression* of a one-form {lean}`θ` on {lean}`M`: the homomorphism
+$`H_2(Y_{\varphi}; \mathbb{Z}) \to F`,
+$`A \mapsto \langle[\theta], \varepsilon \cdot \partial A\rangle`, the period of {lean}`θ` on the
+mapping-torus boundary of $`A`, the Wang boundary $`\partial` with the sign
+{forward_lean}`ε = torusWangSign`, which sends the torus swept out by a loop of seamed paths to its
+loop of start points. It is meaningful for closed $`C^1` forms. -/
 def fluxTransgression (θ : RoughForm I M F 1) :
     ((singularHomologyFunctor (ModuleCat.{0} ℤ) 2).obj (ModuleCat.of ℤ ℤ)).obj
       (TopCat.of (MappingTorus φ)) →+ F :=
@@ -136,11 +146,12 @@ theorem fluxTransgression_smul (a : ℝ) :
     rw [fluxTransgression_apply, homologyPeriodHom_smul, AddMonoidHom.smul_apply,
       AddMonoidHom.smul_apply, fluxTransgression_apply]
 
-/-- **The flux transgression of the torus swept out by a loop of seamed paths.** Let `s ↦ γ_s`
-be a loop of `φ`-seamed paths parametrized by the circle, and let `t ∈ [0, 1]` be a time whose loop
-`s ↦ γ_s(t)` reads `s ↦ c s` on `[0, 1]` for a `C¹` curve `c`. The flux transgression of a closed
-`C¹` one-form `θ` on the class of the swept torus `(t, s) ↦ [γ_s(t), t]` is the line integral of
-`θ` along `c`. -/
+/-- *The flux transgression of the torus swept out by a loop of seamed paths.* Let
+$`s \mapsto \gamma_s` be a loop of {lean}`φ`-seamed paths parametrized by the circle, and let
+$`t \in [0, 1]` be a time whose loop $`s \mapsto \gamma_s(t)` reads $`s \mapsto c s` on $`[0, 1]`
+for a $`C^1` curve {lean}`c`. The flux transgression of a closed $`C^1` one-form {lean}`θ` on the
+class of the swept torus $`(t, s) \mapsto [\gamma_s(t), t]` is the line integral of {lean}`θ` along
+{lean}`c`. -/
 theorem fluxTransgression_singularHomologyMap_sectionFamily (hθ : IsSmoothForm I 1 θ)
     (hclosed : mextDeriv θ = 0) (ℓ : C(UnitAddCircle, SeamedPath φ)) (t : unitInterval)
     {c : ℝ → M} (hc : ContMDiff 𝓘(ℝ, ℝ) I 1 c)
@@ -168,10 +179,11 @@ theorem fluxTransgression_singularHomologyMap_sectionFamily (hθ : IsSmoothForm 
     ContinuousMap.singularHomologyMap_eq_of_homotopic ℤ 1 ⟨K⟩]
   exact homologyPeriodHom_singularHomologyMap_fundamentalClass hθ hclosed (g t) hc hℓc
 
-/-- **The flux transgression of the torus class of a loop of seamed paths.** For a loop `p` of
-`φ`-seamed paths at `γ`, parametrized by the circle as `ℓ`, and a time `t ∈ [0, 1]` whose loop
-`s ↦ γ_s(t)` reads `s ↦ c s` on `[0, 1]` for a `C¹` curve `c`, the flux transgression of a closed
-`C¹` one-form `θ` on the torus class of `p` is the line integral of `θ` along `c`. -/
+/-- *The flux transgression of the torus class of a loop of seamed paths.* For a loop {lean}`p` of
+{lean}`φ`-seamed paths at {lean}`γ`, parametrized by the circle as {lean}`ℓ`, and a time
+$`t \in [0, 1]` whose loop $`s \mapsto \gamma_s(t)` reads $`s \mapsto c s` on $`[0, 1]` for a $`C^1`
+curve {lean}`c`, the flux transgression of a closed $`C^1` one-form {lean}`θ` on the torus class of
+{lean}`p` is the line integral of {lean}`θ` along {lean}`c`. -/
 theorem fluxTransgression_torusClassHom (hθ : IsSmoothForm I 1 θ) (hclosed : mextDeriv θ = 0)
     {γ : SeamedPath φ} (p : Ω^ (Fin 1) (SeamedPath φ) γ) (ℓ : C(UnitAddCircle, SeamedPath φ))
     (hℓ : ∀ t : unitInterval, ℓ (t : ℝ) = p (fun _ ↦ t)) (t : unitInterval) {c : ℝ → M}
@@ -181,13 +193,13 @@ theorem fluxTransgression_torusClassHom (hθ : IsSmoothForm I 1 θ) (hclosed : m
   rw [SeamedPath.torusClassHom_ofMul_mk_eq_singularHomologyMap φ p ℓ hℓ]
   exact fluxTransgression_singularHomologyMap_sectionFamily φ hθ hclosed ℓ t hc hℓc
 
-/-- **The swept flux integral of a family of closed forms.** For a family `θ_t` of closed `C¹`
-one-forms and a loop `p` of `φ`-seamed paths, parametrized by the circle as `ℓ` and traced by a map
-`u`, `γ_s(t) = u(s, t)` for `t ∈ [0, 1]`, whose loops `s ↦ u(s, t)` are `C¹`, the time integral
-of the flux transgressions of the forms `θ_t` on the torus class `A` of `p` is the swept integral of
-the family:
+/-- *The swept flux integral of a family of closed forms.* For a family $`\theta_t` of closed $`C^1`
+one-forms and a loop {lean}`p` of {lean}`φ`-seamed paths, parametrized by the circle as {lean}`ℓ`
+and traced by a map {lean}`u`, $`\gamma_s(t) = u(s, t)` for $`t \in [0, 1]`, whose loops
+$`s \mapsto u(s, t)` are $`C^1`, the time integral of the flux transgressions of the forms
+$`\theta_t` on the torus class $`A` of {lean}`p` is the swept integral of the family:
 
-`∫₀¹ ⟨[θ_t], ε • ∂ A⟩ dt = ∫₀¹ ∫₀¹ θ_t(∂_s u(s, t)) ds dt`.
+$`\int_0^1 \langle[\theta_t], \varepsilon \cdot \partial A\rangle \, dt = \int_0^1 \int_0^1 \theta_t(\partial_s u(s, t)) \, ds \, dt`.
 
 This is the flux term of the period of the action one-form of seamed paths. -/
 theorem intervalIntegral_fluxTransgression_torusClassHom {θ : ℝ → RoughForm I M F 1}

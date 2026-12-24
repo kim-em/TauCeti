@@ -9,60 +9,66 @@ public import TauCeti.Geometry.Manifold.DifferentialOperator.FormalAdjoint.Exist
 public import TauCeti.Geometry.Manifold.DifferentialOperator.FormalAdjoint.Restrict
 public import TauCeti.Geometry.Manifold.Measure.SmoothDensity
 import TauCeti.Geometry.Manifold.DifferentialOperator.Transpose.SmoothDensity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Formal adjoints for a smooth positive density
 
-Let `V` and `W` be smooth real vector bundles of finite rank with smooth fibre metrics over a
-σ-compact Hausdorff manifold `M` without boundary, modelled on a finite-dimensional real normed
-space `E`, and let `μ` be a measure on `M` with a smooth positive density
-(`TauCeti.HasSmoothPositiveDensity`) that is finite on compact sets. A formal adjoint of a linear
-operator `P : Γ(V) → Γ(W)` with respect to `μ` and the fibre metrics is an operator
-`P* : Γ(W) → Γ(V)` with `∫ ⟪P s, t⟫ dμ = ∫ ⟪s, P* t⟫ dμ` whenever `s` or `t` has compact support
-(`LinearMap.IsFormalAdjoint`). This file proves that every differential operator of order at most
-`m` between such bundles, in Grothendieck's sense (`TauCeti.differentialOperators`), has a formal
-adjoint with respect to `μ`, again a differential operator of order at most `m`
-(`LinearMap.isFormalAdjoint_formalAdjoint_of_hasSmoothPositiveDensity`,
-`LinearMap.formalAdjoint_mem_differentialOperators_of_hasSmoothPositiveDensity`). On differential
-operators the formal adjoint with respect to `μ` is an additive involution reversing composition,
-`(R ∘ P)* = P* ∘ R*`.
+Let $`V` and $`W` be smooth real vector bundles of finite rank with smooth fibre metrics over a
+σ-compact Hausdorff manifold $`M` without boundary, modelled on a finite-dimensional real normed
+space $`E`, and let $`\mu` be a measure on $`M` with a smooth positive density
+({name}`TauCeti.HasSmoothPositiveDensity`) that is finite on compact sets. A formal adjoint of a
+linear operator $`P : \Gamma(V) \to \Gamma(W)` with respect to $`\mu` and the fibre metrics is an
+operator $`P^* : \Gamma(W) \to \Gamma(V)` with
+$`\int \langle P s, t \rangle \, d\mu = \int \langle s, P^* t \rangle \, d\mu` whenever $`s` or $`t`
+has compact support ({name}`LinearMap.IsFormalAdjoint`). This file proves that every differential
+operator of order at most $`m` between such bundles, in Grothendieck's sense
+({name}`TauCeti.differentialOperators`), has a formal adjoint with respect to $`\mu`, again a
+differential operator of order at most $`m`
+({forward}`LinearMap.isFormalAdjoint_formalAdjoint_of_hasSmoothPositiveDensity`,
+{forward}`LinearMap.formalAdjoint_mem_differentialOperators_of_hasSmoothPositiveDensity`). On
+differential operators the formal adjoint with respect to $`\mu` is an additive involution reversing
+composition, $`(R \circ P)^* = P^* \circ R^*`.
 
 This extends the formal adjoints with respect to the Riemannian volume
-(`LinearMap.isFormalAdjoint_formalAdjoint_riemannianVolume_of_mem_differentialOperators`) to every
-smooth positive density, with no metric on `M`. It follows from the existence of formal adjoints
-for every measure for which smooth vector fields have formal transposes of order at most one
-(`LinearMap.exists_isFormalAdjoint_of_forall_vectorFieldDerivation`), since every differential
-operator on `C^∞(M)` of order at most `m`, in particular differentiation along a smooth vector
-field, has a formal transpose of order at most `m` with respect to `μ`
-(`LinearMap.exists_isFormalTranspose_of_hasSmoothPositiveDensity`). The algebra of formal adjoints
-specializes the lemmas proved under the same hypothesis, such as
-`LinearMap.formalAdjoint_comp_of_forall_vectorFieldDerivation`.
+({name}`LinearMap.isFormalAdjoint_formalAdjoint_riemannianVolume_of_mem_differentialOperators`) to
+every smooth positive density, with no metric on $`M`. It follows from the existence of formal
+adjoints for every measure for which smooth vector fields have formal transposes of order at most
+one ({name}`LinearMap.exists_isFormalAdjoint_of_forall_vectorFieldDerivation`), since every
+differential operator on $`C^{\infty}(M)` of order at most $`m`, in particular differentiation along
+a smooth vector field, has a formal transpose of order at most $`m` with respect to $`\mu`
+({name}`LinearMap.exists_isFormalTranspose_of_hasSmoothPositiveDensity`). The algebra of formal
+adjoints specializes the lemmas proved under the same hypothesis, such as
+{name}`LinearMap.formalAdjoint_comp_of_forall_vectorFieldDerivation`.
 
-Formal adjunction with respect to `μ` commutes with restriction to an open subset `U`, for the
-restricted measure `μ.comap Subtype.val`, which again has a smooth positive density
-(`TauCeti.HasSmoothPositiveDensity.comap_subtypeVal`): `(P|_U)* = (P*)|_U`
-(`LinearMap.formalAdjoint_restrictSectionDifferentialOperators_of_hasSmoothPositiveDensity`). So
-formal adjoints with respect to a smooth positive density can be computed on chart domains.
+Formal adjunction with respect to $`\mu` commutes with restriction to an open subset $`U`, for the
+restricted measure $`\mu` pulled back along {name}`Subtype.val`, which again has a smooth positive
+density ({name}`TauCeti.HasSmoothPositiveDensity.comap_subtypeVal`): $`(P|_U)^* = (P^*)|_U`
+({forward}`LinearMap.formalAdjoint_restrictSectionDifferentialOperators_of_hasSmoothPositiveDensity`).
+So formal adjoints with respect to a smooth positive density can be computed on chart domains.
 
 ## Main results
 
-* `LinearMap.exists_isFormalAdjoint_of_hasSmoothPositiveDensity`: a differential operator of order
-  at most `m` has a formal adjoint of order at most `m` with respect to `μ`.
-* `LinearMap.isFormalAdjoint_formalAdjoint_of_hasSmoothPositiveDensity`,
-  `LinearMap.formalAdjoint_mem_differentialOperators_of_hasSmoothPositiveDensity`: the same for
-  the chosen formal adjoint `LinearMap.formalAdjoint P μ`.
-* `LinearMap.formalAdjoint_formalAdjoint_of_hasSmoothPositiveDensity`,
-  `LinearMap.formalAdjoint_add_of_hasSmoothPositiveDensity`,
-  `LinearMap.formalAdjoint_sub_of_hasSmoothPositiveDensity`,
-  `LinearMap.formalAdjoint_comp_of_hasSmoothPositiveDensity`: the algebra of formal adjoints.
-* `LinearMap.formalAdjoint_restrictSectionDifferentialOperators_of_hasSmoothPositiveDensity`: the
-  formal adjoint of the restriction to an open subset is the restriction of the formal adjoint.
+* {forward}`LinearMap.exists_isFormalAdjoint_of_hasSmoothPositiveDensity`: a differential operator
+  of order at most $`m` has a formal adjoint of order at most $`m` with respect to $`\mu`.
+* {forward}`LinearMap.isFormalAdjoint_formalAdjoint_of_hasSmoothPositiveDensity`,
+  {forward}`LinearMap.formalAdjoint_mem_differentialOperators_of_hasSmoothPositiveDensity`: the same
+  for the chosen formal adjoint {name}`LinearMap.formalAdjoint` of $`P` with respect to $`\mu`.
+* {forward}`LinearMap.formalAdjoint_formalAdjoint_of_hasSmoothPositiveDensity`,
+  {forward}`LinearMap.formalAdjoint_add_of_hasSmoothPositiveDensity`,
+  {forward}`LinearMap.formalAdjoint_sub_of_hasSmoothPositiveDensity`,
+  {forward}`LinearMap.formalAdjoint_comp_of_hasSmoothPositiveDensity`: the algebra of formal
+  adjoints.
+* {forward}`LinearMap.formalAdjoint_restrictSectionDifferentialOperators_of_hasSmoothPositiveDensity`:
+  the formal adjoint of the restriction to an open subset is the restriction of the formal adjoint.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, second edition,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, second edition,
   Springer, 1990, §6.3 (distributions and differential operators on manifolds).
-* R. O. Wells, *Differential Analysis on Complex Manifolds*, 3rd ed., Springer GTM 65 (2008),
+* R. O. Wells, _Differential Analysis on Complex Manifolds_, 3rd ed., Springer GTM 65 (2008),
   Chapter IV, §2 (the adjoint of a differential operator between vector bundles).
 -/
 
@@ -92,9 +98,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [IsContMDiffRiemannianBundle 𝓘(ℝ, E) ∞ F' W]
   {P P₁ P₂ : Cₛ^∞⟮𝓘(ℝ, E); F, V⟯ →ₗ[ℝ] Cₛ^∞⟮𝓘(ℝ, E); F', W⟯} {m k : ℕ}
 
-/-- **Formal adjoints for a smooth positive density.** With respect to a measure with a smooth
-positive density, every differential operator of order at most `m` between smooth vector bundles
-of finite rank with smooth fibre metrics has a formal adjoint of order at most `m`. -/
+/-- *Formal adjoints for a smooth positive density.* With respect to a measure with a smooth
+positive density, every differential operator of order at most {lean}`m` between smooth vector
+bundles of finite rank with smooth fibre metrics has a formal adjoint of order at most {lean}`m`. -/
 theorem exists_isFormalAdjoint_of_hasSmoothPositiveDensity (hμ : HasSmoothPositiveDensity E μ)
     (hP : P ∈ differentialOperators ℝ C^∞⟮𝓘(ℝ, E), M; ℝ⟯ Cₛ^∞⟮𝓘(ℝ, E); F, V⟯
       Cₛ^∞⟮𝓘(ℝ, E); F', W⟯ m) :
@@ -105,9 +111,9 @@ theorem exists_isFormalAdjoint_of_hasSmoothPositiveDensity (hμ : HasSmoothPosit
     (fun _ ↦ exists_isFormalTranspose_of_hasSmoothPositiveDensity hμ
       (Derivation.mem_differentialOperators_one _)) hP
 
-/-- With respect to a measure with a smooth positive density, `LinearMap.formalAdjoint P μ` is a
-formal adjoint of a differential operator `P` between smooth vector bundles of finite rank with
-smooth fibre metrics. -/
+/-- With respect to a measure with a smooth positive density, {lean}`LinearMap.formalAdjoint P μ` is
+a formal adjoint of a differential operator {lean}`P` between smooth vector bundles of finite rank
+with smooth fibre metrics. -/
 theorem isFormalAdjoint_formalAdjoint_of_hasSmoothPositiveDensity
     (hμ : HasSmoothPositiveDensity E μ)
     (hP : P ∈ differentialOperators ℝ C^∞⟮𝓘(ℝ, E), M; ℝ⟯ Cₛ^∞⟮𝓘(ℝ, E); F, V⟯
@@ -118,8 +124,8 @@ theorem isFormalAdjoint_formalAdjoint_of_hasSmoothPositiveDensity
       (Derivation.mem_differentialOperators_one _)) hP
 
 /-- With respect to a measure with a smooth positive density, the formal adjoint of a differential
-operator of order at most `m` between smooth vector bundles of finite rank with smooth fibre
-metrics has order at most `m`. -/
+operator of order at most {lean}`m` between smooth vector bundles of finite rank with smooth fibre
+metrics has order at most {lean}`m`. -/
 theorem formalAdjoint_mem_differentialOperators_of_hasSmoothPositiveDensity
     (hμ : HasSmoothPositiveDensity E μ)
     (hP : P ∈ differentialOperators ℝ C^∞⟮𝓘(ℝ, E), M; ℝ⟯ Cₛ^∞⟮𝓘(ℝ, E); F, V⟯
@@ -175,7 +181,7 @@ theorem formalAdjoint_sub_of_hasSmoothPositiveDensity (hμ : HasSmoothPositiveDe
     (fun _ ↦ exists_isFormalTranspose_of_hasSmoothPositiveDensity hμ
       (Derivation.mem_differentialOperators_one _)) hP₁ hP₂
 
-/-- **Formal adjunction reverses composition.** With respect to a measure with a smooth positive
+/-- *Formal adjunction reverses composition.* With respect to a measure with a smooth positive
 density, the formal adjoint of a composition of differential operators between smooth vector
 bundles of finite rank with smooth fibre metrics is the composition of their formal adjoints in the
 reverse order. -/
@@ -198,10 +204,10 @@ theorem formalAdjoint_comp_of_hasSmoothPositiveDensity {F'' : Type*} [NormedAddC
 
 /-! ### Restriction to open subsets -/
 
-/-- **Formal adjoints commute with restriction.** With respect to a measure `μ` with a smooth
-positive density, the formal adjoint of the restriction `P|_U` of a differential operator to an
-open subset `U`, taken for the restricted measure `μ.comap Subtype.val`, is the restriction of the
-formal adjoint of `P`: `(P|_U)* = (P*)|_U`. -/
+/-- *Formal adjoints commute with restriction.* With respect to a measure {lean}`μ` with a smooth
+positive density, the formal adjoint of the restriction $`P|_U` of a differential operator to an
+open subset {lean}`U`, taken for the restricted measure {lean}`μ.comap Subtype.val`, is the
+restriction of the formal adjoint of {lean}`P`: $`(P|_U)^* = (P^*)|_U`. -/
 theorem formalAdjoint_restrictSectionDifferentialOperators_of_hasSmoothPositiveDensity
     (hμ : HasSmoothPositiveDensity E μ)
     (P : differentialOperators ℝ C^∞⟮𝓘(ℝ, E), M; ℝ⟯ Cₛ^∞⟮𝓘(ℝ, E); F, V⟯

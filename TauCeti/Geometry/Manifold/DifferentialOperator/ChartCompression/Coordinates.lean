@@ -11,86 +11,97 @@ public import TauCeti.Geometry.Manifold.DifferentialOperator.Coordinates
 import TauCeti.Analysis.Distribution.TestFunction.PartitionOfUnity
 import TauCeti.Geometry.Manifold.MFDeriv.Chart.Preferred
 import TauCeti.Geometry.Manifold.VectorBundle.Cotangent.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Differential operators on a manifold in local coordinates
 
-Let `M` be a Hausdorff manifold modelled on a finite-dimensional real space `E`, and let `D` be a
-linear endomorphism of the smooth functions `C^∞(M)`. Grothendieck's notion of a differential
-operator of order at most `m` (`TauCeti.differentialOperators`) asks that all `(m + 1)`-fold
-commutators of `D` with multiplication operators vanish; no continuity of `D` is assumed. The
-classical notion asks instead that in every chart `e` of the maximal atlas, with coordinates
-along a basis `b` of `E`, `D` be a finite coordinate expression
+Let $`M` be a Hausdorff manifold modelled on a finite-dimensional real space $`E`, and let $`D` be a
+linear endomorphism of the smooth functions $`C^{\infty}(M)`. Grothendieck's notion of a
+differential operator of order at most $`m` ({name}`TauCeti.differentialOperators`) asks that all
+$`(m + 1)`-fold commutators of $`D` with multiplication operators vanish; no continuity of $`D` is
+assumed. The classical notion asks instead that in every chart $`e` of the maximal atlas, with
+coordinates along a basis $`b` of $`E`, $`D` be a finite coordinate expression
 
-`(D f)(x) = ∑_{|α| ≤ m} c_α(e x) ∂^α (f ∘ e⁻¹)(e x)`,  `x ∈ e.source`,
+$`(D f)(x) = \sum_{|\alpha| \le m} c_{\alpha}(e(x))\, \partial^{\alpha} (f \circ e^{-1})(e(x))`,
+$`x \in \operatorname{source}(e)`,
 
-with coefficients `c_α` smooth on the chart target. Here `∂^α` is the iterated derivative along
-the basis vectors, each `bᵢ` taken `αᵢ` times (`TauCeti.multiIndexWord`). This file proves that
-the two notions agree
-(`Module.Basis.mem_differentialOperators_iff_forall_exists_contDiffOn_apply_eq_sum`) and that the
-coefficients are unique.
+with coefficients $`c_{\alpha}` smooth on the chart target. Here $`\partial^{\alpha}` is the
+iterated derivative along the basis vectors, each $`b_i` taken $`\alpha_i` times
+({name}`TauCeti.multiIndexWord`). This file proves that the two notions agree
+({forward}`Module.Basis.mem_differentialOperators_iff_forall_exists_contDiffOn_apply_eq_sum`) and
+that the coefficients are unique.
 
 * Grothendieck's operators have coordinate expressions in every chart
-  (`OpenPartialHomeomorph.exists_contDiffOn_forall_apply_eq_sum`). Near a point `y` of the chart
-  target, the chart compression `g ↦ θ · (D ((θ g) ∘ e)) ∘ e⁻¹` by a cutoff `θ` equal to `1` near
-  `y` is a differential operator on `C^∞(E)`
-  (`OpenPartialHomeomorph.chartCompression_mem_differentialOperators`), hence a coordinate
-  expression on `E` with smooth coefficients
-  (`Module.Basis.eq_coordinateOperator_coordinateCoeff`), and it computes `D` near `e⁻¹ y` because
-  `D` is local. Two such compressions agree near every point where both cutoffs are `1`, and the
-  coordinate coefficients at a point only depend on the values of the operator there, so the
-  coefficients of the compressions glue to functions on the whole chart target.
-* Conversely, an operator whose value at each point `x` only depends on the derivatives of order
-  at most `m` at `e x` of the chart expression in some chart `e` around `x` is a differential
-  operator of order at most `m`
-  (`TauCeti.mem_differentialOperators_of_forall_apply_eq_zero_of_iteratedFDeriv_eq_zero`): a
-  function in the `(m + 1)`-st power of the ideal `I_x` of functions vanishing at `x` has
-  vanishing `m`-jet at `e x`
-  (`OpenPartialHomeomorph.iteratedFDeriv_comp_symm_eq_zero_of_mem_smoothVanishingIdeal_pow`), and
-  `D` has order at most `m` exactly when `(D f)(x) = 0` for such `f`
-  (`TauCeti.mem_differentialOperators_iff_forall_apply_eq_zero`). These facts only involve the
+  ({forward}`OpenPartialHomeomorph.exists_contDiffOn_forall_apply_eq_sum`). Near a point $`y` of the
+  chart target, the chart compression
+  $`g \mapsto \theta \cdot (D ((\theta g) \circ e)) \circ e^{-1}` by a cutoff $`\theta` equal to
+  $`1` near $`y` is a differential operator on $`C^{\infty}(E)`
+  ({name}`OpenPartialHomeomorph.chartCompression_mem_differentialOperators`), hence a coordinate
+  expression on $`E` with smooth coefficients
+  ({name}`Module.Basis.eq_coordinateOperator_coordinateCoeff`), and it computes $`D` near
+  $`e^{-1} y` because $`D` is local. Two such compressions agree near every point where both cutoffs
+  are $`1`, and the coordinate coefficients at a point only depend on the values of the operator
+  there, so the coefficients of the compressions glue to functions on the whole chart target.
+* Conversely, an operator whose value at each point $`x` only depends on the derivatives of order at
+  most $`m` at $`e(x)` of the chart expression in some chart $`e` around $`x` is a differential
+  operator of order at most $`m`
+  ({name}`TauCeti.mem_differentialOperators_of_forall_apply_eq_zero_of_iteratedFDeriv_eq_zero`): a
+  function in the $`(m + 1)`-st power of the ideal $`I_x` of functions vanishing at $`x` has
+  vanishing $`m`-jet at $`e(x)`
+  ({name}`OpenPartialHomeomorph.iteratedFDeriv_comp_symm_eq_zero_of_mem_smoothVanishingIdeal_pow`),
+  and $`D` has order at most $`m` exactly when $`(D f)(x) = 0` for such $`f`
+  ({name}`TauCeti.mem_differentialOperators_iff_forall_apply_eq_zero`). These facts only involve the
   vanishing ideals and the atlas and are proved in
-  `TauCeti.Geometry.Manifold.Algebra.VanishingIdeal.Pow`. The coefficients need not be smooth for
-  this direction.
-* The values `c_α(e x)`, `|α| ≤ m`, are determined by the values `(D f)(x)`
-  (`OpenPartialHomeomorph.eq_of_forall_sum_mul_iteratedFDeriv_comp_symm_eq`): the chart pullback
-  of the monomial `∏ⱼ (uⱼ - uⱼ(e x)) ^ βⱼ` in the coordinates `uⱼ` of `b`, cut off near `e x`, has
-  `∂^α` equal to `β!` at `e x` for `α = β` and to `0` otherwise.
+  {module}`TauCeti.Geometry.Manifold.Algebra.VanishingIdeal.Pow`. The coefficients need not be
+  smooth for this direction.
+* The values $`c_{\alpha}(e x)`, $`|\alpha| \le m`, are determined by the values $`(D f)(x)`
+  ({forward}`OpenPartialHomeomorph.eq_of_forall_sum_mul_iteratedFDeriv_comp_symm_eq`): the chart
+  pullback of the monomial $`\prod_j (u_j - u_j(e(x)))^{\beta_j}` in the coordinates $`u_j` of $`b`,
+  cut off near $`e(x)`, has $`\partial^{\alpha}` equal to $`\beta!` at $`e(x)` for $`\alpha = \beta`
+  and to $`0` otherwise.
 
-On `E` itself this is `Module.Basis.mem_differentialOperators_iff_exists_eq_coordinateOperator`.
+On $`E` itself this is
+{name}`Module.Basis.mem_differentialOperators_iff_exists_eq_coordinateOperator`.
 
-The principal symbol `TauCeti.smoothPrincipalSymbol`, defined by iterated commutators, is the
-top-order part of the coordinate expression: if `(D f)(x) = ∑_{|α| ≤ m} c_α ∂^α (f ∘ e⁻¹)(e x)` at
-a point `x` of the chart source, then at a covector `ξ` at `x`
+The principal symbol {name}`TauCeti.smoothPrincipalSymbol`, defined by iterated commutators, is the
+top-order part of the coordinate expression: if
+$`(D f)(x) = \sum_{|\alpha| \le m} c_{\alpha}\, \partial^{\alpha} (f \circ e^{-1})(e(x))` at a point
+$`x` of the chart source, then at a covector $`\xi` at $`x`
 
-`σ(D)(x, ξ) = ∑_{|α| = m} c_α ∏ᵢ ξ(∂ᵢ) ^ αᵢ`,
+$`\sigma(D)(x, \xi) = \sum_{|\alpha| = m} c_{\alpha} \prod_i \xi(\partial_i)^{\alpha_i}`,
 
-where `∂ᵢ = d(e⁻¹)(bᵢ)` are the coordinate tangent vectors at `x`
-(`OpenPartialHomeomorph.smoothPrincipalSymbol_eq_sum_mfderiv_symm`). The proof compresses `D` to
-the chart by a cutoff equal to `1` near `e x`: the compression has the same coefficients at `e x`
-(`Module.Basis.coordinateCoeff_apply_eq_of_forall_apply_eq_sum`), so its principal symbol there is
-the polynomial (`Module.Basis.smoothPrincipalSymbol_eq_sum_of_forall_apply_eq_sum`), and it is the
-principal symbol of `D` read through the chart
-(`OpenPartialHomeomorph.smoothPrincipalSymbol_chartCompressionDifferentialOperators`).
+where $`\partial_i = d(e^{-1})(b_i)` are the coordinate tangent vectors at $`x`
+({forward}`OpenPartialHomeomorph.smoothPrincipalSymbol_eq_sum_mfderiv_symm`). The proof compresses
+$`D` to the chart by a cutoff equal to $`1` near $`e(x)`: the compression has the same coefficients
+at $`e(x)` ({name}`Module.Basis.coordinateCoeff_apply_eq_of_forall_apply_eq_sum`), so its principal
+symbol there is the polynomial
+({name}`Module.Basis.smoothPrincipalSymbol_eq_sum_of_forall_apply_eq_sum`), and it is the principal
+symbol of $`D` read through the chart
+({name}`OpenPartialHomeomorph.smoothPrincipalSymbol_chartCompressionDifferentialOperators`).
 
 ## Main results
 
-* `OpenPartialHomeomorph.exists_contDiffOn_forall_apply_eq_sum`: a differential operator of order
-  at most `m` is a coordinate expression of order `m` with smooth coefficients in every chart.
-* `OpenPartialHomeomorph.eq_of_forall_sum_mul_iteratedFDeriv_comp_symm_eq`: uniqueness of the
-  coefficients.
-* `Module.Basis.mem_differentialOperators_iff_forall_exists_contDiffOn_apply_eq_sum`: the
-  differential operators of order at most `m` on `C^∞(M)` are exactly the operators which are
-  coordinate expressions of order `m` with smooth coefficients in every chart.
-* `OpenPartialHomeomorph.smoothPrincipalSymbol_comp_mfderiv_eq_sum`,
-  `OpenPartialHomeomorph.smoothPrincipalSymbol_eq_sum_mfderiv_symm`: the principal symbol is the
-  polynomial `∑_{|α| = m} c_α ξ^α` in the top-order coefficients of the coordinate expression.
+* {forward}`OpenPartialHomeomorph.exists_contDiffOn_forall_apply_eq_sum`: a differential operator of
+  order at most $`m` is a coordinate expression of order $`m` with smooth coefficients in every
+  chart.
+* {forward}`OpenPartialHomeomorph.eq_of_forall_sum_mul_iteratedFDeriv_comp_symm_eq`: uniqueness of
+  the coefficients.
+* {forward}`Module.Basis.mem_differentialOperators_iff_forall_exists_contDiffOn_apply_eq_sum`: the
+  differential operators of order at most $`m` on $`C^{\infty}(M)` are exactly the operators which
+  are coordinate expressions of order $`m` with smooth coefficients in every chart.
+* {forward}`OpenPartialHomeomorph.smoothPrincipalSymbol_comp_mfderiv_eq_sum`,
+  {forward}`OpenPartialHomeomorph.smoothPrincipalSymbol_eq_sum_mfderiv_symm`: the principal symbol
+  is the polynomial $`\sum_{|\alpha| = m} c_{\alpha} \xi^{\alpha}` in the top-order coefficients of
+  the coordinate expression.
 
 ## References
 
-* I. Kolář, P. W. Michor, J. Slovák, *Natural Operations in Differential Geometry*, Springer,
+* I. Kolář, P. W. Michor, J. Slovák, _Natural Operations in Differential Geometry_, Springer,
   1993, §§12, 19.
-* A. Grothendieck, *Éléments de géométrie algébrique IV*, Quatrième partie, §16.8.
+* A. Grothendieck, _Éléments de géométrie algébrique IV_, Quatrième partie, §16.8.
 -/
 
 public section
@@ -108,7 +119,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 include he
 
-/-! ### Compressions of local operators by cutoffs equal to `1` near a point -/
+/-! ### Compressions of local operators by cutoffs equal to $`1` near a point -/
 
 section Local
 
@@ -117,10 +128,10 @@ variable {θ : 𝓓(⟨e.target, e.open_target⟩, ℝ)} {D : C^∞⟮𝓘(ℝ, 
 include hD
 
 omit [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] in
-/-- **A local operator read through a chart compression.** Let `D` be local: `(D f)(x)` only
-depends on `f` near `x`. If the cutoff `θ` is `1` near `e x`, the value of `D f` at `x` is the
-value at `e x` of the chart compression of `D` by `θ` on both sides, applied to the pushforward
-`θ · (f ∘ e⁻¹)`. -/
+/-- *A local operator read through a chart compression.* Let {lean}`D` be local: $`(D f)(x)` only
+depends on {lean}`f` near {lean}`x`. If the cutoff {lean}`θ` is $`1` near {lean}`e x`, the value of
+{lean}`D f` at {lean}`x` is the value at {lean}`e x` of the chart compression of {lean}`D` by
+{lean}`θ` on both sides, applied to the pushforward $`\theta \cdot (f \circ e^{-1})`. -/
 theorem apply_eq_chartCompression_cutoffPushforward {x : M} (hx : x ∈ e.source)
     (hθ : (θ : E → ℝ) =ᶠ[𝓝 (e x)] 1) (f : C^∞⟮𝓘(ℝ, E), M; ℝ⟯) :
     D f x = e.chartCompression he θ θ D (e.cutoffPushforward he θ f) (e x) := by
@@ -131,9 +142,9 @@ theorem apply_eq_chartCompression_cutoffPushforward {x : M} (hx : x ∈ e.source
   rw [h₁, Function.comp_apply, h₂, Function.comp_apply, e.left_inv hx']
 
 omit [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] in
-/-- **Chart compressions agree where their cutoffs are `1`.** If two cutoffs `θ` and `θ'` are both
-`1` near `y`, the compressions of a local operator `D` by `θ` and by `θ'` take the same values near
-`y`. -/
+/-- *Chart compressions agree where their cutoffs are $`1`.* If two cutoffs {lean}`θ` and {lean}`θ'`
+are both $`1` near {lean}`y`, the compressions of a local operator {lean}`D` by {lean}`θ` and by
+{lean}`θ'` take the same values near {lean}`y`. -/
 theorem eventually_chartCompression_apply_eq {θ' : 𝓓(⟨e.target, e.open_target⟩, ℝ)} {y : E}
     (hy : y ∈ e.target) (hθ : (θ : E → ℝ) =ᶠ[𝓝 y] 1) (hθ' : (θ' : E → ℝ) =ᶠ[𝓝 y] 1) :
     ∀ᶠ z in 𝓝 y, ∀ g, e.chartCompression he θ θ D g z = e.chartCompression he θ' θ' D g z := by
@@ -162,13 +173,15 @@ include he
 
 /-! ### Coordinate expressions in a chart -/
 
-/-- **Differential operators in local coordinates.** In every chart `e` of the maximal atlas, a
-differential operator `D` of order at most `m` on `C^∞(M)` is a coordinate expression
+/-- *Differential operators in local coordinates.* In every chart {lean}`e` of the maximal atlas, a
+differential operator {lean}`D` of order at most {lean}`m` on $`C^{\infty}(M)` is a coordinate
+expression
 
-`(D f)(x) = ∑_{|α| ≤ m} c_α(e x) ∂^α (f ∘ e⁻¹)(e x)`,  `x ∈ e.source`,
+$`(D f)(x) = \sum_{|\alpha| \le m} c_{\alpha}(e(x))\, \partial^{\alpha} (f \circ e^{-1})(e(x))`,
+$`x \in \operatorname{source}(e)`,
 
-with coefficients `c_α` smooth on the chart target, where `∂^α` is the iterated derivative along
-the basis vectors `bᵢ`, each taken `αᵢ` times. -/
+with coefficients $`c_{\alpha}` smooth on the chart target, where $`\partial^{\alpha}` is the
+iterated derivative along the basis vectors $`b_i`, each taken $`\alpha_i` times. -/
 theorem exists_contDiffOn_forall_apply_eq_sum
     {D : C^∞⟮𝓘(ℝ, E), M; ℝ⟯ →ₗ[ℝ] C^∞⟮𝓘(ℝ, E), M; ℝ⟯} {m : ℕ}
     (hD : D ∈ differentialOperators ℝ C^∞⟮𝓘(ℝ, E), M; ℝ⟯ C^∞⟮𝓘(ℝ, E), M; ℝ⟯
@@ -215,10 +228,12 @@ theorem exists_contDiffOn_forall_apply_eq_sum
       mul_comm]
 
 omit [IsManifold 𝓘(ℝ, E) ∞ M] in
-/-- **Uniqueness of coordinate expressions.** If two families of numbers `a_α` and `a'_α` give the
-same value `∑_{|α| ≤ m} a_α ∂^α (f ∘ e⁻¹)(e x)` for every smooth function `f` on `M`, at a point `x`
-of the chart source, then `a_α = a'_α` for `|α| ≤ m`. In particular the coefficients of the
-coordinate expression of a differential operator in a chart are unique on the chart target. -/
+/-- *Uniqueness of coordinate expressions.* If two families of numbers $`a_{\alpha}` and
+$`a'_{\alpha}` give the same value
+$`\sum_{|\alpha| \le m} a_{\alpha}\, \partial^{\alpha} (f \circ e^{-1})(e(x))` for every smooth
+function $`f` on {lean}`M`, at a point {lean}`x` of the chart source, then
+$`a_{\alpha} = a'_{\alpha}` for $`|\alpha| \le m`. In particular the coefficients of the coordinate
+expression of a differential operator in a chart are unique on the chart target. -/
 theorem eq_of_forall_sum_mul_iteratedFDeriv_comp_symm_eq {x : M} (hx : x ∈ e.source) {m : ℕ}
     {a a' : (Fin n → ℕ) → ℝ}
     (h : ∀ f : C^∞⟮𝓘(ℝ, E), M; ℝ⟯,
@@ -262,17 +277,18 @@ theorem eq_of_forall_sum_mul_iteratedFDeriv_comp_symm_eq {x : M} (hx : x ∈ e.s
 
 /-! ### The principal symbol in a chart -/
 
-/-- **The principal symbol in local coordinates.** Let `D` be a differential operator of order at
-most `m` on `C^∞(M)`, and let `x` be a point of the source of a chart `e` at which `D` is the
-coordinate expression
+/-- *The principal symbol in local coordinates.* Let {lean}`D` be a differential operator of order
+at most {lean}`m` on $`C^{\infty}(M)`, and let {lean}`x` be a point of the source of a chart
+{lean}`e` at which {lean}`D` is the coordinate expression
 
-`(D f)(x) = ∑_{|α| ≤ m} c_α ∂^α (f ∘ e⁻¹)(e x)`
+$`(D f)(x) = \sum_{|\alpha| \le m} c_{\alpha}\, \partial^{\alpha} (f \circ e^{-1})(e(x))`
 
-with numbers `c_α`, as the values at `e x` of the coefficients of
-`OpenPartialHomeomorph.exists_contDiffOn_forall_apply_eq_sum` are. Then the principal symbol of
-`D` at `x`, defined by iterated commutators, is the polynomial in the top-order coefficients
-`η ∘ de_x ↦ ∑_{|α| = m} c_α η^α`, `η^α = ∏ᵢ η(bᵢ) ^ αᵢ`, where `η` is a covector on the model
-space read through the differential of the chart. -/
+with numbers $`c_{\alpha}`, as the values at {lean}`e x` of the coefficients of
+{name}`OpenPartialHomeomorph.exists_contDiffOn_forall_apply_eq_sum` are. Then the principal symbol
+of {lean}`D` at {lean}`x`, defined by iterated commutators, is the polynomial in the top-order
+coefficients $`\eta \circ de_x \mapsto \sum_{|\alpha| = m} c_{\alpha} \eta^{\alpha}`,
+$`\eta^{\alpha} = \prod_i \eta(b_i)^{\alpha_i}`, where {lean}`η` is a covector on the model space
+read through the differential of the chart. -/
 theorem smoothPrincipalSymbol_comp_mfderiv_eq_sum {m : ℕ}
     (D : differentialOperators ℝ C^∞⟮𝓘(ℝ, E), M; ℝ⟯ C^∞⟮𝓘(ℝ, E), M; ℝ⟯ C^∞⟮𝓘(ℝ, E), M; ℝ⟯ m)
     {x : M} (hx : x ∈ e.source) {c : (Fin n → ℕ) → ℝ}
@@ -305,12 +321,14 @@ theorem smoothPrincipalSymbol_comp_mfderiv_eq_sum {m : ℕ}
     one_mul, e.left_inv hx] at h
   exact h.symm
 
-/-- **The principal symbol in local coordinates**, at every covector. Let `D` be a differential
-operator of order at most `m` on `C^∞(M)`, and let `x` be a point of the source of a chart `e` at
-which `D` is the coordinate expression `(D f)(x) = ∑_{|α| ≤ m} c_α ∂^α (f ∘ e⁻¹)(e x)` with numbers
-`c_α`. Then the principal symbol of `D` at a covector `ξ` at `x` is
-`∑_{|α| = m} c_α ∏ᵢ ξ(∂ᵢ) ^ αᵢ`, where `∂ᵢ = d(e⁻¹)(bᵢ)` are the coordinate tangent vectors of the
-chart at `x`: the covector `ξ` is read in the chart as `ξ ∘ d(e⁻¹)`. -/
+/-- *The principal symbol in local coordinates*, at every covector. Let {lean}`D` be a differential
+operator of order at most {lean}`m` on $`C^{\infty}(M)`, and let {lean}`x` be a point of the source
+of a chart {lean}`e` at which {lean}`D` is the coordinate expression
+$`(D f)(x) = \sum_{|\alpha| \le m} c_{\alpha}\, \partial^{\alpha} (f \circ e^{-1})(e(x))` with
+numbers $`c_{\alpha}`. Then the principal symbol of {lean}`D` at a covector {lean}`ξ` at {lean}`x`
+is $`\sum_{|\alpha| = m} c_{\alpha} \prod_i \xi(\partial_i)^{\alpha_i}`, where
+$`\partial_i = d(e^{-1})(b_i)` are the coordinate tangent vectors of the chart at {lean}`x`: the
+covector {lean}`ξ` is read in the chart as $`\xi \circ d(e^{-1})`. -/
 theorem smoothPrincipalSymbol_eq_sum_mfderiv_symm {m : ℕ}
     (D : differentialOperators ℝ C^∞⟮𝓘(ℝ, E), M; ℝ⟯ C^∞⟮𝓘(ℝ, E), M; ℝ⟯ C^∞⟮𝓘(ℝ, E), M; ℝ⟯ m)
     {x : M} (hx : x ∈ e.source) {c : (Fin n → ℕ) → ℝ}
@@ -337,15 +355,18 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M] [T2Space M]
   {D : C^∞⟮𝓘(ℝ, E), M; ℝ⟯ →ₗ[ℝ] C^∞⟮𝓘(ℝ, E), M; ℝ⟯} {m : ℕ}
 
-/-- **Differential operators in local coordinates.** A linear endomorphism `D` of `C^∞(M)` is a
-differential operator of order at most `m`, in the sense of iterated commutators with
-multiplication operators, if and only if in every chart `e` of the maximal atlas it is a
-coordinate expression
+/-- *Differential operators in local coordinates.* A linear endomorphism {lean}`D` of
+$`C^{\infty}(M)` is a differential operator of order at most {lean}`m`, in the sense of iterated
+commutators with multiplication operators, if and only if in every chart $`e` of the maximal atlas
+it is a coordinate expression
 
-`(D f)(x) = ∑_{|α| ≤ m} c_α(e x) ∂^α (f ∘ e⁻¹)(e x)`,  `x ∈ e.source`,
+$`(D f)(x) = \sum_{|\alpha| \le m} c_{\alpha}(e(x))\, \partial^{\alpha} (f \circ e^{-1})(e(x))`,
+$`x \in \operatorname{source}(e)`,
 
-with coefficients `c_α` smooth on the chart target, where `∂^α` is the iterated derivative along
-the basis vectors `bᵢ`, each taken `αᵢ` times. No continuity of `D` is assumed. -/
+with coefficients $`c_{\alpha}` smooth on the chart target, where $`\partial^{\alpha}` is the
+iterated derivative along the basis vectors $`b_i`, each taken $`\alpha_i` times. No continuity of
+{lean}`D` is assumed.
+-/
 theorem mem_differentialOperators_iff_forall_exists_contDiffOn_apply_eq_sum {n : ℕ}
     (b : Module.Basis (Fin n) ℝ E) :
     D ∈ differentialOperators ℝ C^∞⟮𝓘(ℝ, E), M; ℝ⟯ C^∞⟮𝓘(ℝ, E), M; ℝ⟯ C^∞⟮𝓘(ℝ, E), M; ℝ⟯ m ↔

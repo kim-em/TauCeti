@@ -16,72 +16,78 @@ import TauCeti.Geometry.Manifold.DifferentialForm.ParametricIntegral
 import TauCeti.Geometry.Manifold.DifferentialForm.Naturality
 import TauCeti.Geometry.Manifold.DifferentialForm.Regularity
 import TauCeti.Geometry.Manifold.ExtChartAt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Averaging differential forms over a compact group action
 
-Let a group `G`, which is a compact smooth manifold, act smoothly on a smooth manifold `M`, and
-let `μ` be a finite measure on `G`. For a smooth differential form `α` on `M`
-with values in a Banach space, `TauCeti.SmoothForm.measureAverage J μ α` is the form
+Let a group $`G`, which is a compact smooth manifold, act smoothly on a smooth manifold $`M`, and
+let $`\mu` be a finite measure on $`G`. For a smooth differential form $`\alpha` on $`M`
+with values in a Banach space, {forward_lean}`TauCeti.SmoothForm.measureAverage J μ α` is the
+form
 
-`(avg α)_x (v₁, …, vₖ) = ∫ α_{a • x}(d(a •)_x v₁, …, d(a •)_x vₖ) dμ(a)`,
+$`(\operatorname{avg} \alpha)_x (v_1, \ldots, v_k) = \int \alpha_{a \bullet x}(d(a \bullet)_x v_1, \ldots, d(a \bullet)_x v_k) \, d\mu(a)`,
 
-the parametric integral `TauCeti.RoughForm.parametricIntegral` over `G` of the pullbacks
-`(a •)^* α`. It is smooth because the pullbacks depend smoothly on the group element and the point
-(`ContMDiffAt.mpullback_form_family`), so their integral over the compact parameter manifold `G` is
-smooth (`TauCeti.RoughForm.isSmoothForm_parametricIntegral`).
+the parametric integral {name}`TauCeti.RoughForm.parametricIntegral` over $`G` of the pullbacks
+$`(a \bullet)^* \alpha`. It is smooth because the pullbacks depend smoothly on the group element and
+the point ({name}`ContMDiffAt.mpullback_form_family`), so their integral over the compact parameter
+manifold $`G` is smooth ({name}`TauCeti.RoughForm.isSmoothForm_parametricIntegral`).
 
-Averaging is the basic tool for producing invariant forms. When `μ` is right-invariant, for
-instance the normalized Haar measure `TauCeti.haarProb`, every element of `G` preserves the
-averaged form (`TauCeti.SmoothForm.mpullback_smul_measureAverage`), and when `μ` is moreover a
-right-invariant probability measure, averaging fixes exactly the invariant forms
-(`TauCeti.SmoothForm.measureAverage_eq_self_iff`). When `M` is boundaryless, averaging commutes
-with the exterior derivative (`TauCeti.SmoothForm.mextDerivₗ_measureAverage`), as for every
-parametric integral of a jointly smooth family (`TauCeti.RoughForm.mextDeriv_parametricIntegral`).
-Hence the average of a closed form is closed
-(`TauCeti.SmoothForm.IsClosed.measureAverage`), and the average of an exact form `d β` is the
-exact form `d (avg β)`. A form vanishing at every point of an orbit has average
-vanishing there (`TauCeti.SmoothForm.measureAverage_eq_zero_of_forall_smul`), so averaging
-preserves vanishing on an invariant subset. Since the derivative of the coordinate expression of the
-average is likewise the integral of the derivatives of the coordinate expressions of the pullbacks,
-for boundaryless `M` a form whose first jet vanishes along an orbit has average whose coordinate
+Averaging is the basic tool for producing invariant forms. When $`\mu` is right-invariant, for
+instance the normalized Haar measure
+{name (scope := "TauCeti.RepresentationTheory.Compact.Haar")}`TauCeti.haarProb`, every element of
+$`G` preserves the averaged form ({forward}`TauCeti.SmoothForm.mpullback_smul_measureAverage`), and
+when $`\mu` is moreover a right-invariant probability measure, averaging fixes exactly the invariant
+forms ({forward}`TauCeti.SmoothForm.measureAverage_eq_self_iff`). When $`M` is boundaryless,
+averaging commutes with the exterior derivative
+({forward}`TauCeti.SmoothForm.mextDerivₗ_measureAverage`), as for every parametric integral of a
+jointly smooth family ({name}`TauCeti.RoughForm.mextDeriv_parametricIntegral`). Hence the average of
+a closed form is closed ({forward}`TauCeti.SmoothForm.IsClosed.measureAverage`), and the average of
+an exact form $`d \beta` is the exact form $`d(\operatorname{avg}(\beta))`. A form vanishing at
+every point of an orbit has average vanishing there
+({forward}`TauCeti.SmoothForm.measureAverage_eq_zero_of_forall_smul`), so averaging preserves
+vanishing on an invariant subset. Since the derivative of the coordinate expression of the average
+is likewise the integral of the derivatives of the coordinate expressions of the pullbacks, for
+boundaryless $`M` a form whose first jet vanishes along an orbit has average whose coordinate
 expression has zero derivative there
-(`TauCeti.SmoothForm.hasFDerivAt_inChartAt_measureAverage_of_forall_smul`); together with value
-vanishing, the first jet of the average vanishes there. These are the
-properties used to make the forms and primitives of an equivariant Moser argument invariant under a
-compact group.
+({forward}`TauCeti.SmoothForm.hasFDerivAt_inChartAt_measureAverage_of_forall_smul`); together with
+value vanishing, the first jet of the average vanishes there. These are the properties used to make
+the forms and primitives of an equivariant Moser argument invariant under a compact group.
 
-The construction follows `TauCeti.measureAverageRiemannianMetric` in
-`TauCeti/Geometry/Manifold/Riemannian/Invariant.lean`, which averages Riemannian metrics in the
-same way.
+The construction follows
+{name (scope := "TauCeti.Geometry.Manifold.Riemannian.Invariant")}`TauCeti.measureAverageRiemannianMetric`
+in {module -checked}`TauCeti.Geometry.Manifold.Riemannian.Invariant`, which averages Riemannian
+metrics in the same way.
 
 ## Main definitions
 
-* `TauCeti.SmoothForm.measureAverage J μ`: the average over a compact group action against a
-  finite measure `μ` on the group, as a linear map on smooth forms.
+* {forward_lean}`TauCeti.SmoothForm.measureAverage J μ`: the average over a compact group action
+  against a finite measure $`\mu` on the group, as a linear map on smooth forms.
 
 ## Main results
 
-* `TauCeti.SmoothForm.measureAverage_apply`: the averaged form is the integral of the pulled-back
-  forms.
-* `TauCeti.SmoothForm.mpullback_smul_measureAverage`: for right-invariant `μ`, the averaged form is
-  invariant.
-* `TauCeti.SmoothForm.measureAverage_eq_self_iff`: for a right-invariant probability measure,
-  averaging fixes exactly the invariant forms.
-* `TauCeti.SmoothForm.mextDerivₗ_measureAverage`: for boundaryless `M`, averaging commutes with the
-  exterior derivative.
-* `TauCeti.SmoothForm.IsClosed.measureAverage`: for boundaryless `M`, the average of a closed form
-  is closed.
-* `TauCeti.SmoothForm.measureAverage_eq_zero_of_forall_smul`: a form vanishing along an orbit has
-  average vanishing there.
-* `TauCeti.SmoothForm.hasFDerivAt_inChartAt_measureAverage_of_forall_smul`: for boundaryless `M`, a
-  form whose first jet vanishes along an orbit has average whose coordinate expression has zero
-  derivative there (with `TauCeti.SmoothForm.measureAverage_eq_zero_of_forall_smul`, its first jet
-  vanishes).
+* {forward}`TauCeti.SmoothForm.measureAverage_apply`: the averaged form is the integral of the
+  pulled-back forms.
+* {forward}`TauCeti.SmoothForm.mpullback_smul_measureAverage`: for right-invariant $`\mu`, the
+  averaged form is invariant.
+* {forward}`TauCeti.SmoothForm.measureAverage_eq_self_iff`: for a right-invariant probability
+  measure, averaging fixes exactly the invariant forms.
+* {forward}`TauCeti.SmoothForm.mextDerivₗ_measureAverage`: for boundaryless $`M`, averaging commutes
+  with the exterior derivative.
+* {forward}`TauCeti.SmoothForm.IsClosed.measureAverage`: for boundaryless $`M`, the average of a
+  closed form is closed.
+* {forward}`TauCeti.SmoothForm.measureAverage_eq_zero_of_forall_smul`: a form vanishing along an
+  orbit has average vanishing there.
+* {forward}`TauCeti.SmoothForm.hasFDerivAt_inChartAt_measureAverage_of_forall_smul`: for
+  boundaryless $`M`, a form whose first jet vanishes along an orbit has average whose coordinate
+  expression has zero derivative there (with
+  {forward}`TauCeti.SmoothForm.measureAverage_eq_zero_of_forall_smul`, its first jet vanishes).
 
 ## References
 
-* G. E. Bredon, *Introduction to Compact Transformation Groups*, Academic Press (1972),
+* G. E. Bredon, _Introduction to Compact Transformation Groups_, Academic Press (1972),
   Chapter VI, for averaging over smooth compact transformation groups.
 -/
 
@@ -127,7 +133,7 @@ private theorem contMDiff_smul_left (a : G) : ContMDiff I I ∞ (a • · : M �
   ContMDiffSMul.contMDiff_const_smul (I := J) (I' := I) a
 
 /-- The pullbacks of a smooth form by the action are jointly smooth in the group element and the
-point, as a section of the bundle of alternating maps along `(a, x) ↦ x`. -/
+point, as a section of the bundle of alternating maps along $`(a, x) \mapsto x`. -/
 private theorem contMDiff_mpullback_smul (α : SmoothForm I M F k) :
     ContMDiff (J.prod I) (I.prod 𝓘(ℝ, E [⋀^Fin k]→L[ℝ] F)) ∞
       (fun q : G × M ↦ TotalSpace.mk' (E [⋀^Fin k]→L[ℝ] F)
@@ -164,20 +170,22 @@ private theorem isSmoothForm_averageForm (α : SmoothForm I M F k) :
 
 namespace SmoothForm
 
-/-- **The average of a differential form over a compact group action.** For a group `G` that is
-a compact smooth manifold acting smoothly on a smooth manifold `M`, and a finite measure `μ` on
-`G`, this sends a smooth form `α` to the smooth form
+/-- *The average of a differential form over a compact group action.* For a group {lean}`G` that is
+a compact smooth manifold acting smoothly on a smooth manifold {lean}`M`, and a finite measure
+{lean}`μ` on {lean}`G`, this sends a smooth form $`\alpha` to the smooth form
 
-`(avg α)_x (v₁, …, vₖ) = ∫ α_{a • x}(d(a •)_x v₁, …, d(a •)_x vₖ) dμ(a)`.
+$`(\operatorname{avg} \alpha)_x (v_1, \ldots, v_k) = \int \alpha_{a \bullet x}(d(a \bullet)_x v_1, \ldots, d(a \bullet)_x v_k) \, d\mu(a)`.
 
-When `μ` is right-invariant, for instance the normalized Haar measure `TauCeti.haarProb`, every
-element of `G` preserves the averaged form (`TauCeti.SmoothForm.mpullback_smul_measureAverage`). -/
+When {lean}`μ` is right-invariant, for instance the normalized Haar measure
+{name (scope := "TauCeti.RepresentationTheory.Compact.Haar")}`TauCeti.haarProb`, every element of
+{lean}`G` preserves the averaged form ({forward}`TauCeti.SmoothForm.mpullback_smul_measureAverage`).
+-/
 def measureAverage : SmoothForm I M F k →ₗ[ℝ] SmoothForm I M F k where
   toFun α := ⟨averageForm μ α, (isSmoothForm_averageForm J μ α).mem_smoothBundleForms⟩
   map_add' α β := Subtype.ext <| averageForm_add J μ α β
   map_smul' c α := Subtype.ext <| averageForm_smul μ c α
 
-/-- The underlying rough form of the averaged form is `averageForm`. -/
+/-- The underlying rough form of the averaged form is {name}`averageForm`. -/
 private theorem val_measureAverage (α : SmoothForm I M F k) :
     (measureAverage J μ α).val = averageForm μ α :=
   rfl
@@ -197,7 +205,7 @@ theorem measureAverage_apply (α : SmoothForm I M F k) (x : M) (v : Fin k → Ta
   -- The integrands agree by unfolding `mpullback`.
   exact integral_congr_ae (Eventually.of_forall fun a ↦ TauCeti.mpullback_apply _ _ _ _)
 
-/-- **Averaged forms are invariant.** For a right-invariant measure on the group, for instance the
+/-- *Averaged forms are invariant.* For a right-invariant measure on the group, for instance the
 normalized Haar measure, every element of the group preserves the averaged form. -/
 @[simp]
 theorem mpullback_smul_measureAverage [MeasurableMul G] [μ.IsMulRightInvariant]
@@ -217,7 +225,7 @@ theorem mpullback_smul_measureAverage [MeasurableMul G] [μ.IsMulRightInvariant]
     funext fun y ↦ (mul_smul a b y).symm] at h
   simpa only [TauCeti.mpullback_apply] using (DFunLike.congr_fun h v).symm
 
-/-- **Averaging fixes exactly the invariant forms.** For a right-invariant probability measure on
+/-- *Averaging fixes exactly the invariant forms.* For a right-invariant probability measure on
 the group, a form is unchanged by averaging exactly when every element of the group preserves
 it. -/
 theorem measureAverage_eq_self_iff [IsProbabilityMeasure μ] [MeasurableMul G]
@@ -239,7 +247,7 @@ theorem measureAverage_measureAverage [IsProbabilityMeasure μ] [MeasurableMul G
     measureAverage J μ (measureAverage J μ α) = measureAverage J μ α :=
   (measureAverage_eq_self_iff J μ _).mpr (mpullback_smul_measureAverage J μ α)
 
-/-- A form vanishing at every point of the orbit of `x` has average vanishing at `x`. In
+/-- A form vanishing at every point of the orbit of {lean}`x` has average vanishing at {lean}`x`. In
 particular, averaging preserves vanishing on an invariant subset. -/
 theorem measureAverage_eq_zero_of_forall_smul (α : SmoothForm I M F k) {x : M}
     (h : ∀ a : G, α.val (a • x) = 0) : (measureAverage J μ α).val x = 0 := by
@@ -256,9 +264,9 @@ variable [CompleteSpace F]
 
 namespace SmoothForm
 
-/-- **Averaging commutes with the exterior derivative.** On a boundaryless manifold, the exterior
+/-- *Averaging commutes with the exterior derivative.* On a boundaryless manifold, the exterior
 derivative of the average of a smooth form is the average of its exterior derivative,
-`d (avg α) = avg (d α)`. -/
+$`d(\operatorname{avg}(\alpha)) = \operatorname{avg}(d(\alpha))`. -/
 theorem mextDerivₗ_measureAverage (α : SmoothForm I M F k) :
     mextDerivₗ I k (measureAverage J μ α) = measureAverage J μ (mextDerivₗ I k α) := by
   refine Subtype.ext ?_
@@ -284,11 +292,11 @@ theorem IsClosed.measureAverage {α : SmoothForm I M F k} (hα : α.IsClosed) :
   exact (isClosed_def _).mpr h
 
 omit [CompleteSpace F] in
-/-- **Averaging preserves zero first jets along orbits.** On a boundaryless manifold, if a smooth
-form vanishes, with zero first derivative in charts, at every point of the orbit of `x`, then the
-coordinate expression of its average in the chart at `x` has zero derivative at `x`. The average
-also vanishes at `x` by `measureAverage_eq_zero_of_forall_smul`, so together the two give that
-averaging preserves vanishing of first jets on an invariant subset. -/
+/-- *Averaging preserves zero first jets along orbits.* On a boundaryless manifold, if a smooth form
+vanishes, with zero first derivative in charts, at every point of the orbit of {lean}`x`, then the
+coordinate expression of its average in the chart at {lean}`x` has zero derivative at {lean}`x`. The
+average also vanishes at {lean}`x` by {name}`measureAverage_eq_zero_of_forall_smul`, so together the
+two give that averaging preserves vanishing of first jets on an invariant subset. -/
 theorem hasFDerivAt_inChartAt_measureAverage_of_forall_smul (α : SmoothForm I M F k) {x : M}
     (h₀ : ∀ a : G, α.val (a • x) = 0)
     (h₁ : ∀ a : G, HasFDerivAt (RoughForm.inChartAt (F := F) α.val (a • x))

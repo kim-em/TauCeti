@@ -21,60 +21,66 @@ import TauCeti.Geometry.Manifold.DifferentialForm.Regularity
 import TauCeti.Geometry.Manifold.MFDeriv.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.Trivial
 import TauCeti.Topology.Algebra.Module.Alternating.Wedge.Append
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth pullback of differential forms
 
-A `C^(n+1)` map pulls a `C^n` fixed-coefficient differential form back to a `C^n` form.
+A $`C^{n+1}` map pulls a $`C^n` fixed-coefficient differential form back to a $`C^n` form.
 The relative theorem uses derivatives within the source set, so it applies at boundary and
 corner points. No invertibility, finite dimensionality, or completeness is required.
 
-For smooth maps, `SmoothForm.mpullback` bundles this operation as a linear map on smooth forms.
-Its underlying rough form is the existing `TauCeti.mpullback`. Restriction to an open subset does
-not change the values of a smooth form (`TauCeti.SmoothForm.coe_mpullback_subtype_val_apply`), so
-a map pulls one form back to another near a set once its restriction to an open subset does
-(`TauCeti.SmoothForm.eventually_mpullback_eq_of_subtype_val_comp_eq`). Pulling back along a map
-restricted to an open subset is, at each point of the subset, pulling back along the map itself
-(`TauCeti.SmoothForm.coe_mpullback_comp_subtypeVal_apply`).
-In particular, if `β(df_y v) = c α(v)` for one-forms `α`, `β` at a point `y` of `U`, the pullback
-of `β` along the restriction is `c` times the restriction of `α` at `y`
-(`TauCeti.SmoothForm.coe_mpullback_comp_subtypeVal_apply_eq_smul`).
-A pullback `f^* φ` is invariant under every map `ψ` with `f ∘ ψ = f` near a point
-(`TauCeti.SmoothForm.mpullback_apply_mfderiv_of_eventuallyEq`).
-Pullback commutes with wedge products and wedge powers
-(`TauCeti.SmoothForm.mpullback_wedge`, `TauCeti.SmoothForm.mpullback_wedgePow`); for wedge powers
-this holds pointwise along any map (`TauCeti.mpullback_wedgePow_apply`).
-A product map `Prod.map f g` pulls a form pulled back from either factor back through the
-corresponding component (`TauCeti.SmoothForm.mpullback_prodMap_mpullback_fst`,
-`TauCeti.SmoothForm.mpullback_prodMap_mpullback_snd`), and so the wedge of two such forms
-(`TauCeti.SmoothForm.mpullback_prodMap_wedge_mpullback_fst_snd`). On a frame whose first vectors
-are tangent to the first factor and whose last vectors are tangent to the second, the wedge of a
-form pulled back from each factor is the product of their values
-(`TauCeti.SmoothForm.wedge_mpullback_fst_snd_apply_append`). Pullback along a smooth map
+For smooth maps, {forward (full := TauCeti.SmoothForm.mpullback)}`SmoothForm.mpullback` bundles this
+operation as a linear map on smooth forms. Its underlying rough form is the existing
+{name}`TauCeti.mpullback`. Restriction to an open subset does not change the values of a smooth form
+({forward}`TauCeti.SmoothForm.coe_mpullback_subtype_val_apply`), so a map pulls one form back to
+another near a set once its restriction to an open subset does
+({forward}`TauCeti.SmoothForm.eventually_mpullback_eq_of_subtype_val_comp_eq`). Pulling back along a
+map restricted to an open subset is, at each point of the subset, pulling back along the map itself
+({forward}`TauCeti.SmoothForm.coe_mpullback_comp_subtypeVal_apply`). In particular, if
+$`\beta(df_y v) = c \alpha(v)` for one-forms $`\alpha`, $`\beta` at a point $`y` of $`U`, the
+pullback of $`\beta` along the restriction is $`c` times the restriction of $`\alpha` at $`y`
+({forward}`TauCeti.SmoothForm.coe_mpullback_comp_subtypeVal_apply_eq_smul`). A pullback
+$`f^* \varphi` is invariant under every map $`\psi` with $`f \circ \psi = f` near a point
+({forward}`TauCeti.SmoothForm.mpullback_apply_mfderiv_of_eventuallyEq`). Pullback commutes with
+wedge products and wedge powers ({forward}`TauCeti.SmoothForm.mpullback_wedge`,
+{forward}`TauCeti.SmoothForm.mpullback_wedgePow`); for wedge powers this holds pointwise along any
+map ({forward}`TauCeti.mpullback_wedgePow_apply`). A product map {forward_lean}`Prod.map f g` pulls
+a form pulled back from either factor back through the corresponding component
+({forward}`TauCeti.SmoothForm.mpullback_prodMap_mpullback_fst`,
+{forward}`TauCeti.SmoothForm.mpullback_prodMap_mpullback_snd`), and so the wedge of two such forms
+({forward}`TauCeti.SmoothForm.mpullback_prodMap_wedge_mpullback_fst_snd`). On a frame whose first
+vectors are tangent to the first factor and whose last vectors are tangent to the second, the wedge
+of a form pulled back from each factor is the product of their values
+({forward}`TauCeti.SmoothForm.wedge_mpullback_fst_snd_apply_append`). Pullback along a smooth map
 with a smooth right inverse, such as a vector bundle projection, is injective. The diffeomorphisms
-of `M` preserving a smooth form form a subgroup of the diffeomorphism group, its stabilizer
-(`TauCeti.SmoothForm.diffeomorphStabilizer`). Stabilizers are natural under intertwining maps: if
-a smooth map `g` satisfies `g ∘ f' = f ∘ g` and `f` preserves `σ`, then `f'` preserves `g^* σ`
-(`TauCeti.SmoothForm.mem_diffeomorphStabilizer_mpullback_of_semiconj`). A diffeomorphism in the
-stabilizer of a two-form preserves its values on pushed-forward tangent vectors
-(`TauCeti.SmoothForm.eval₂_mfderiv_of_mem_diffeomorphStabilizer`,
-`TauCeti.SmoothForm.eval₂_mfderiv_left_of_mem_diffeomorphStabilizer`).
+of $`M` preserving a smooth form form a subgroup of the diffeomorphism group, its stabilizer
+({forward}`TauCeti.SmoothForm.diffeomorphStabilizer`). Stabilizers are natural under intertwining
+maps: if a smooth map $`g` satisfies $`g \circ f' = f \circ g` and $`f` preserves $`\sigma`, then
+$`f'` preserves $`g^* \sigma`
+({forward}`TauCeti.SmoothForm.mem_diffeomorphStabilizer_mpullback_of_semiconj`). A diffeomorphism in
+the stabilizer of a two-form preserves its values on pushed-forward tangent vectors
+({forward}`TauCeti.SmoothForm.eval₂_mfderiv_of_mem_diffeomorphStabilizer`,
+{forward}`TauCeti.SmoothForm.eval₂_mfderiv_left_of_mem_diffeomorphStabilizer`).
 
-Evaluated on `C^m` tangent fields, the pullback of a `C^m` form along a `C^(m+1)` map is a `C^m`
-function (`ContMDiffAt.mpullback_form_apply`).
+Evaluated on $`C^m` tangent fields, the pullback of a $`C^m` form along a $`C^{m+1}` map is a $`C^m`
+function ({forward}`ContMDiffAt.mpullback_form_apply`).
 
-Conversely, regularity descends along a local section: if `s` is a `C^n` local section of `f`
-through `x`, a form is `C^m` near `f x` exactly when its pullback along `f` is `C^m` near `x`,
-for `m + 1 ≤ n` (`TauCeti.contMDiffAt_mpullback_form_iff_of_section`).
+Conversely, regularity descends along a local section: if $`s` is a $`C^n` local section of $`f`
+through $`x`, a form is $`C^m` near $`f(x)` exactly when its pullback along $`f` is $`C^m` near
+$`x`, for $`m + 1 \le n` ({forward}`TauCeti.contMDiffAt_mpullback_form_iff_of_section`).
 
 In tangent coordinates, pullback precomposes the form's coordinates with those of Mathlib's
-`mfderivWithin`, via `ContinuousAlternatingMap.compContinuousLinearMap`. This expresses
-pullback regularity in terms of maps between fixed model fibres. For bundle-valued forms,
-the file provides the coordinate identity `inCoordinates_bundleMpullbackWithin`.
+{name}`mfderivWithin`, via {name}`ContinuousAlternatingMap.compContinuousLinearMap`. This expresses
+pullback regularity in terms of maps between fixed model fibres. For bundle-valued forms, the file
+provides the coordinate identity
+{forward (full := TauCeti.inCoordinates_bundleMpullbackWithin)}`inCoordinates_bundleMpullbackWithin`.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Chapter 14.
+* John M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Chapter 14.
 -/
 
 public section
@@ -96,9 +102,10 @@ variable {E H M E' H' M' F : Type*}
   {k : ℕ} {m n : WithTop ℕ∞} {f : M → M'} {s : Set M} {t : Set M'} {x : M}
   {ω : RoughForm I' M' F k}
 
-/-- Read with the coefficient trivialization of `V'` at `f x` and the tangent trivializations at
-`x` and `f x`, a bundle-valued pullback is the form's coordinates precomposed with the
-coordinates of `mfderivWithin`. The target tangent trivialization must be valid at `f y`. -/
+/-- Read with the coefficient trivialization of {lean}`V'` at {lean}`f x` and the tangent
+trivializations at {lean}`x` and {lean}`f x`, a bundle-valued pullback is the form's coordinates
+precomposed with the coordinates of {name}`mfderivWithin`. The target tangent trivialization must be
+valid at {lean}`f y`. -/
 theorem inCoordinates_bundleMpullbackWithin
     {V' : M' → Type*} [∀ y, AddCommGroup (V' y)] [∀ y, Module ℝ (V' y)]
     [∀ y, TopologicalSpace (V' y)] [TopologicalSpace (TotalSpace F V')]
@@ -124,7 +131,7 @@ theorem inCoordinates_bundleMpullbackWithin
 namespace RoughForm
 
 /-- In fibre coordinates, pullback precomposes the form's coordinates with the derivative's
-coordinates. The target tangent trivialization must be valid at `f y`. -/
+coordinates. The target tangent trivialization must be valid at {lean}`f y`. -/
 theorem inCoordinates_mpullbackWithin (ω : RoughForm I' M' F k) (f : M → M')
     (s : Set M) (x y : M)
     (hy : f y ∈ (trivializationAt E' (TangentSpace I') (f x)).baseSet) :
@@ -146,8 +153,9 @@ theorem inCoordinates_mpullbackWithin (ω : RoughForm I' M' F k) (f : M → M')
 
 end RoughForm
 
-/-- A form of regularity `C^m` pulls back to a `C^m` section along a `C^n` map when `m + 1 ≤ n`.
-The derivative defining pullback is taken within the unique-differentiability set `s`. -/
+/-- A form of regularity $`C^m` pulls back to a $`C^m` section along a $`C^n` map when
+$`m + 1 \le n`. The derivative defining pullback is taken within the unique-differentiability set
+{lean}`s`. -/
 theorem _root_.ContMDiffWithinAt.mpullbackWithin_form
     (hω : ContMDiffWithinAt I' (I'.prod 𝓘(ℝ, E' [⋀^Fin k]→L[ℝ] F)) m
       (fun y ↦ TotalSpace.mk' (E' [⋀^Fin k]→L[ℝ] F) y (ω y)) t (f x))
@@ -173,8 +181,8 @@ theorem _root_.ContMDiffWithinAt.mpullbackWithin_form
   simpa only [Function.comp_apply, ContinuousAlternatingMap.compContinuousLinearMapCLM_apply]
     using ω.inCoordinates_mpullbackWithin (I := I) f s x y hy
 
-/-- Pullback within a unique-differentiability set preserves `C^m` sections when the map is
-`C^n` and `m + 1 ≤ n`. -/
+/-- Pullback within a unique-differentiability set preserves $`C^m` sections when the map is
+$`C^n` and $`m + 1 \le n`. -/
 theorem _root_.ContMDiffOn.mpullbackWithin_form
     (hω : ContMDiffOn I' (I'.prod 𝓘(ℝ, E' [⋀^Fin k]→L[ℝ] F)) m
       (fun y ↦ TotalSpace.mk' (E' [⋀^Fin k]→L[ℝ] F) y (ω y)) t)
@@ -196,9 +204,9 @@ theorem _root_.ContMDiffAt.mpullback_form
       hω.contMDiffWithinAt hf.contMDiffWithinAt hmn (mapsTo_univ _ _) (mem_univ x)
       uniqueMDiffOn_univ
 
-/-- Pointwise regularity of a pulled-back form evaluated on tangent fields: if `ω` is `C^m` at
-`f x`, `f` is `C^n` at `x` with `m + 1 ≤ n`, and the tangent fields `X i` are `C^m` at `x`, then
-`y ↦ (f^* ω)_y (X · y)` is `C^m` at `x`. -/
+/-- Pointwise regularity of a pulled-back form evaluated on tangent fields: if {lean}`ω` is $`C^m`
+at {lean}`f x`, {lean}`f` is $`C^n` at {lean}`x` with $`m + 1 \le n`, and the tangent fields $`X_i`
+are $`C^m` at {lean}`x`, then $`y \mapsto (f^* \omega)_y(X_\cdot(y))` is $`C^m` at {lean}`x`. -/
 theorem _root_.ContMDiffAt.mpullback_form_apply
     (hω : ContMDiffAt I' (I'.prod 𝓘(ℝ, E' [⋀^Fin k]→L[ℝ] F)) m
       (fun y ↦ TotalSpace.mk' (E' [⋀^Fin k]→L[ℝ] F) y (ω y)) (f x))
@@ -208,9 +216,11 @@ theorem _root_.ContMDiffAt.mpullback_form_apply
   (Trivial.contMDiffAt_mk_iff.mp
     ((hω.mpullback_form hf hmn).continuousAlternatingMap_bundle_apply hX)).2
 
-/-- Pointwise differentiability of a pulled-back form evaluated on tangent fields: if `ω` is `C¹`
-at `f x`, `f` is `C^n` at `x` with `1 + 1 ≤ n`, and the tangent fields `X i` are differentiable at
-`x`, then `y ↦ (f^* ω)_y (X · y)` is differentiable at `x`. -/
+/-- Pointwise differentiability of a pulled-back form evaluated on tangent fields: if {lean}`ω` is
+$`C^1` at {lean}`f x`, {lean}`f` is $`C^n` at {lean}`x` with $`1 + 1 \le n`, and the tangent fields
+$`X_i` are differentiable at {lean}`x`, then $`y \mapsto (f^* \omega)_y(X_\cdot(y))` is
+differentiable at {lean}`x`.
+-/
 theorem _root_.MDifferentiableAt.mpullback_form_apply
     (hω : ContMDiffAt I' (I'.prod 𝓘(ℝ, E' [⋀^Fin k]→L[ℝ] F)) 1
       (fun y ↦ TotalSpace.mk' (E' [⋀^Fin k]→L[ℝ] F) y (ω y)) (f x))
@@ -221,11 +231,11 @@ theorem _root_.MDifferentiableAt.mpullback_form_apply
     (((hω.mpullback_form hf hn).mdifferentiableAt one_ne_zero)
       |>.continuousAlternatingMap_bundle_apply hX)).2
 
-/-- Let `f` be `C^n` at `x`, `m + 1 ≤ n`, and let `s` be a `C^n` local section of `f` through `x`
-over an open neighbourhood `U` of `f x`. Then a form is a `C^m` section near `f x` exactly when its
-pullback along `f` is a `C^m` section near `x`: near `f x`, the form is the pullback of its
-pullback along `s`. Local inverses of local diffeomorphisms and local sections of submersions are
-such sections. -/
+/-- Let {lean}`f` be $`C^n` at {lean}`x`, $`m + 1 \le n`, and let {lean}`s` be a $`C^n` local
+section of {lean}`f` through {lean}`x` over an open neighbourhood {lean}`U` of {lean}`f x`. Then a
+form is a $`C^m` section near {lean}`f x` exactly when its pullback along {lean}`f` is a $`C^m`
+section near {lean}`x`: near {lean}`f x`, the form is the pullback of its pullback along {lean}`s`.
+Local inverses of local diffeomorphisms and local sections of submersions are such sections. -/
 theorem contMDiffAt_mpullback_form_iff_of_section {s : M' → M} {U : Set M'} (hU : IsOpen U)
     (hxU : f x ∈ U) (hsx : s (f x) = x) (hs : ContMDiffOn I' I n s U)
     (hfs : ∀ y ∈ U, f (s y) = y) (hf : ContMDiffAt I I' n f x) (hmn : m + 1 ≤ n) :
@@ -249,7 +259,7 @@ theorem contMDiffAt_mpullback_form_iff_of_section {s : M' → M} {U : Set M'} (h
   have hid : f ∘ s =ᶠ[𝓝 y] id := eventually_of_mem (hU.mem_nhds hyU) hfs
   rw [← mpullback_comp_at hsy hy, hid.mpullback_eq, mpullback_id]
 
-/-- Pullback of a fixed-coefficient `C^m` form along a `C^n` map is `C^m` for `m + 1 ≤ n`.
+/-- Pullback of a fixed-coefficient $`C^m` form along a $`C^n` map is $`C^m` for $`m + 1 \le n`.
 In particular, smooth maps pull smooth forms back to smooth forms. -/
 theorem IsSmoothBundleForm.mpullback
     (hω : IsSmoothBundleForm I' F (Trivial M' F) m ω)
@@ -258,7 +268,7 @@ theorem IsSmoothBundleForm.mpullback
   rw [isSmoothBundleForm_def] at hω ⊢
   exact fun x ↦ (hω (f x)).mpullback_form (hf x) hmn
 
-/-- Pullback of a fixed-coefficient `C^m` form along a `C^(m+1)` map is `C^m`.
+/-- Pullback of a fixed-coefficient $`C^m` form along a $`C^{m+1}` map is $`C^m`.
 This is the form-level interface to the general bundle-section pullback theorem. -/
 theorem IsSmoothForm.mpullback (hω : IsSmoothForm I' m ω)
     (hf : ContMDiff I I' (m + 1) f) : IsSmoothForm I m (mpullback I I' f ω) := by
@@ -266,8 +276,8 @@ theorem IsSmoothForm.mpullback (hω : IsSmoothForm I' m ω)
   exact (isSmoothBundleForm_def _ _).mp
     (IsSmoothBundleForm.mpullback ((isSmoothBundleForm_def _ _).mpr hω.contMDiff) hf le_rfl)
 
-/-- The pullback of a continuous form along a `C¹` map `u` from a normed space, evaluated on fixed
-vectors, is continuous. For `u` a map of the plane this is the integrand of a rectangle
+/-- The pullback of a continuous form along a $`C^1` map {lean}`u` from a normed space, evaluated on
+fixed vectors, is continuous. For {lean}`u` a map of the plane this is the integrand of a rectangle
 integral. -/
 theorem IsSmoothForm.continuous_mpullback_apply {φ : RoughForm I M F k} (hφ : IsSmoothForm I 0 φ)
     {u : E' → M} (hu : ContMDiff 𝓘(ℝ, E') I 1 u) (v : Fin k → E') :
@@ -275,32 +285,33 @@ theorem IsSmoothForm.continuous_mpullback_apply {φ : RoughForm I M F k} (hφ : 
   have h := isSmoothForm_modelSpace_iff.mp (hφ.mpullback (by simpa using hu))
   exact (ContinuousAlternatingMap.apply ℝ E' F v).continuous.comp h.continuous
 
-/-- The pullback of a `C^m` form along a `C^(m+1)` map `u` from a normed space, evaluated on fixed
-vectors, is `C^m`. -/
+/-- The pullback of a $`C^m` form along a $`C^{m+1}` map {lean}`u` from a normed space, evaluated on
+fixed vectors, is $`C^m`. -/
 theorem IsSmoothForm.contDiff_mpullback_apply {φ : RoughForm I M F k} (hφ : IsSmoothForm I m φ)
     {u : E' → M} (hu : ContMDiff 𝓘(ℝ, E') I (m + 1) u) (v : Fin k → E') :
     ContDiff ℝ m fun z ↦ TauCeti.mpullback 𝓘(ℝ, E') I u φ z v :=
   (ContinuousAlternatingMap.apply ℝ E' F v).contDiff.comp
     (isSmoothForm_modelSpace_iff.mp (hφ.mpullback hu))
 
-/-- For a `C^m` one-form `φ` and a `C^(m+1)` map `u` from a normed space, the form evaluated on the
-derivative of `u` along a fixed vector, `z ↦ φ (u z) (du_z v)`, is `C^m`. These are the
-coefficients of the pullback `u^*φ`. -/
+/-- For a $`C^m` one-form {lean}`φ` and a $`C^{m+1}` map {lean}`u` from a normed space, the form
+evaluated on the derivative of {lean}`u` along a fixed vector, $`z \mapsto \varphi(u(z))(du_z(v))`,
+is $`C^m`. These are the coefficients of the pullback $`u^*\varphi`. -/
 theorem IsSmoothForm.contDiff_apply_mfderiv {φ : RoughForm I M F 1} (hφ : IsSmoothForm I m φ)
     {u : E' → M} (hu : ContMDiff 𝓘(ℝ, E') I (m + 1) u) (v : E') :
     ContDiff ℝ m fun z ↦ φ (u z) ![mfderiv 𝓘(ℝ, E') I u z v] := by
   convert hφ.contDiff_mpullback_apply hu ![v] using 1
   exact funext fun z ↦ (mpullback_apply_one u φ z v).symm
 
-/-- For a continuous two-form `φ` and a `C¹` map `u` from a normed space, the form evaluated on
-the derivatives of `u` along two fixed vectors, `z ↦ φ (u z) (du_z a, du_z b)`, is continuous. -/
+/-- For a continuous two-form {lean}`φ` and a $`C^1` map {lean}`u` from a normed space, the form
+evaluated on the derivatives of {lean}`u` along two fixed vectors,
+$`z \mapsto \varphi(u(z))(du_z(a), du_z(b))`, is continuous. -/
 theorem IsSmoothForm.continuous_apply_mfderiv {φ : RoughForm I M F 2} (hφ : IsSmoothForm I 0 φ)
     {u : E' → M} (hu : ContMDiff 𝓘(ℝ, E') I 1 u) (a b : E') :
     Continuous fun z ↦ φ (u z) ![mfderiv 𝓘(ℝ, E') I u z a, mfderiv 𝓘(ℝ, E') I u z b] :=
   (hφ.continuous_mpullback_apply hu ![a, b]).congr fun z ↦ mpullback_apply_pair u φ z a b
 
-/-- The pullback of a continuous form along a map `u` from a normed space which is `C¹` on an open
-set `U`, evaluated on fixed vectors, is continuous on `U`. -/
+/-- The pullback of a continuous form along a map {lean}`u` from a normed space which is $`C^1` on
+an open set {lean}`U`, evaluated on fixed vectors, is continuous on {lean}`U`. -/
 theorem IsSmoothForm.continuousOn_mpullback_apply {φ : RoughForm I M F k}
     (hφ : IsSmoothForm I 0 φ) {u : E' → M} {U : Set E'} (hU : IsOpen U)
     (hu : ContMDiffOn 𝓘(ℝ, E') I 1 u U) (v : Fin k → E') :
@@ -318,9 +329,9 @@ theorem IsSmoothForm.continuousOn_mpullback_apply {φ : RoughForm I M F k}
   exact ((continuous_snd.comp (Trivial.homeomorphProd M F).continuous).comp_continuousOn
     (contMDiffOn_zero_iff.1 h)).congr fun z _ ↦ mpullback_apply u φ z v
 
-/-- For a continuous two-form `φ` and a map `u` from a normed space which is `C¹` on an open set
-`U`, the form evaluated on the derivatives of `u` along two fixed vectors,
-`z ↦ φ (u z) (du_z a, du_z b)`, is continuous on `U`. -/
+/-- For a continuous two-form {lean}`φ` and a map {lean}`u` from a normed space which is $`C^1` on
+an open set {lean}`U`, the form evaluated on the derivatives of {lean}`u` along two fixed vectors,
+$`z \mapsto \varphi(u(z))(du_z(a), du_z(b))`, is continuous on {lean}`U`. -/
 theorem IsSmoothForm.continuousOn_apply_mfderiv {φ : RoughForm I M F 2}
     (hφ : IsSmoothForm I 0 φ) {u : E' → M} {U : Set E'} (hU : IsOpen U)
     (hu : ContMDiffOn 𝓘(ℝ, E') I 1 u U) (a b : E') :
@@ -337,8 +348,8 @@ theorem mpullback_symm_mpullback (hn : n ≠ 0) (φ : M ≃ₘ^n⟮I, I'⟯ M')
     show (φ : M → M') ∘ φ.symm = id from funext φ.apply_symm_apply, mpullback_id]
 
 omit [IsManifold I 1 M] in
-/-- Pulling back along the retraction `0 ∘ π` of a vector bundle onto its zero section factors
-through the restriction to the zero section. -/
+/-- Pulling back along the retraction $`0 \circ \pi` of a vector bundle onto its zero section
+factors through the restriction to the zero section. -/
 theorem mpullback_zeroSection_comp_proj {F' : Type*} [NormedAddCommGroup F'] [NormedSpace ℝ F']
     {V : M → Type*} [TopologicalSpace (TotalSpace F' V)] [∀ x, AddCommMonoid (V x)]
     [∀ x, Module ℝ (V x)] [∀ x, TopologicalSpace (V x)] [FiberBundle F' V]
@@ -382,29 +393,30 @@ theorem mpullback_cast {l : ℕ} (h : k = l) (f : M → M') (hf : ContMDiff I I'
   rfl
 
 /-- Evaluation of smooth pullback on tangent vectors. Simplification also obtains this from
-`coe_mpullback` and the rough pullback's application law. -/
+{name}`coe_mpullback` and the rough pullback's application law. -/
 theorem mpullback_apply (f : M → M') (hf : ContMDiff I I' ∞ f)
     (φ : SmoothForm I' M' F k) (x : M) (v : Fin k → TangentSpace I x) :
     (mpullback f hf φ).val x v = φ.val (f x) (fun i ↦ mfderiv I I' f x (v i)) := by
   rw [coe_mpullback, TauCeti.mpullback_apply]
 
-/-- Smooth forms which agree at every point of the image of a smooth map `f` have equal pullbacks
-along `f`. -/
+/-- Smooth forms which agree at every point of the image of a smooth map {lean}`f` have equal
+pullbacks along {lean}`f`. -/
 theorem mpullback_eq_of_forall_apply_eq (hf : ContMDiff I I' ∞ f) {φ ψ : SmoothForm I' M' F k}
     (h : ∀ x, φ.val (f x) = ψ.val (f x)) : mpullback f hf φ = mpullback f hf ψ :=
   Subtype.ext (funext fun x ↦ ContinuousAlternatingMap.ext fun v ↦ by
     rw [mpullback_apply, mpullback_apply, h x])
 
-/-- Evaluation of the smooth pullback of a one-form on a tangent vector `v`: it is the form
-evaluated on the image of `v` under the differential. -/
+/-- Evaluation of the smooth pullback of a one-form on a tangent vector {lean}`v`: it is the form
+evaluated on the image of {lean}`v` under the differential. -/
 theorem mpullback_apply_one (f : M → M') (hf : ContMDiff I I' ∞ f)
     (φ : SmoothForm I' M' F 1) (x : M) (v : TangentSpace I x) :
     (mpullback f hf φ).val x ![v] = φ.val (f x) ![mfderiv I I' f x v] := by
   rw [coe_mpullback, TauCeti.mpullback_apply_one]
 
-/-- **Invariance of a pullback under maps commuting with `f`.** If `ψ` is differentiable at `q`
-and `f ∘ ψ = f` near `q`, then the pullback `f^* φ` at `ψ q`, evaluated on the images of the
-vectors `v i` under `dψ`, is its value at `q` on `v`. -/
+/-- *Invariance of a pullback under maps commuting with {lean}`f`.* If {lean}`ψ` is differentiable
+at {lean}`q` and $`f \circ \psi = f` near {lean}`q`, then the pullback $`f^* \varphi` at
+{lean}`ψ q`, evaluated on the images of the vectors $`v_i` under $`d\psi`, is its value at {lean}`q`
+on {lean}`v`. -/
 theorem mpullback_apply_mfderiv_of_eventuallyEq (f : M → M') (hf : ContMDiff I I' ∞ f)
     (φ : SmoothForm I' M' F k) {ψ : M → M} {q : M} (hψ : MDifferentiableAt I I ψ q)
     (hfψ : f ∘ ψ =ᶠ[𝓝 q] f) (v : Fin k → TangentSpace I q) :
@@ -423,8 +435,8 @@ theorem mpullback_injective_of_surjective {f : M → M'} (hf : ContMDiff I I' �
   Subtype.ext <| TauCeti.mpullback_injective_of_surjective hsurj hdf
     (by simpa only [coe_mpullback] using congrArg Subtype.val h)
 
-/-- A pullback equation `mpullback f hf φ' = c • φ` of smooth forms, read at the point `x` as an
-equation of the underlying rough forms. -/
+/-- A pullback equation {lean}`mpullback f hf φ' = c • φ` of smooth forms, read at the point
+{lean}`x` as an equation of the underlying rough forms. -/
 theorem mpullback_apply_eq_smul_of_mpullback_eq_smul {hf : ContMDiff I I' ∞ f}
     {φ' : SmoothForm I' M' F k} {φ : SmoothForm I M F k} {c : ℝ}
     (h : mpullback f hf φ' = c • φ) (x : M) :
@@ -432,8 +444,8 @@ theorem mpullback_apply_eq_smul_of_mpullback_eq_smul {hf : ContMDiff I I' ∞ f}
   have h := congrFun (congrArg Subtype.val h) x
   rwa [coe_mpullback, SetLike.val_smul, Pi.smul_apply] at h
 
-/-- If the pullback of `φ'` is `c` times `φ` at `x`, then the pullback of `-φ'` is `-c` times `φ`
-at `x`. -/
+/-- If the pullback of {lean}`φ'` is {lean}`c` times {lean}`φ` at {lean}`x`, then the pullback of
+$`-\varphi'` is $`-c` times {lean}`φ` at {lean}`x`. -/
 theorem mpullback_neg_apply_eq_neg_smul {hf : ContMDiff I I' ∞ f} {φ' : SmoothForm I' M' F k}
     {φ : SmoothForm I M F k} {x : M} {c : ℝ} (h : (mpullback f hf φ').val x = c • φ.val x) :
     (mpullback f hf (-φ')).val x = -c • φ.val x := by
@@ -475,8 +487,8 @@ theorem mpullback_snd_apply (φ : SmoothForm I' M' F k) (p : M × M')
   -- `ContinuousLinearMap.snd` is the projection of the product.
   rfl
 
-/-- The coordinate one-form `ds` of `ℝ × M'`, pulled back from the real line along the first
-projection, reads the `ℝ`-component of a tangent vector. -/
+/-- The coordinate one-form $`ds` of $`\mathbb{R} \times M'`, pulled back from the real line along
+the first projection, reads the $`\mathbb{R}`-component of a tangent vector. -/
 theorem mpullback_fst_realLineCoordForm_apply (p : ℝ × M')
     (v : TangentSpace (𝓘(ℝ).prod I') p) :
     (mpullback Prod.fst contMDiff_fst realLineCoordForm :
@@ -509,8 +521,9 @@ theorem eval₂_mpullback_snd (φ : SmoothForm I' M' F 2) (p : M × M')
   -- `ContinuousLinearMap.snd` is the projection of the product.
   rfl
 
-/-- **Pullback along a graph.** Along the graph `y ↦ (y, f y)` of a map `f` differentiable at
-`x`, the form `pr₁^*α - pr₂^*β` on `M × M'` pulls back at `x` to `α - f^*β`. -/
+/-- *Pullback along a graph.* Along the graph $`y \mapsto (y, f y)` of a map {lean}`f`
+differentiable at {lean}`x`, the form $`\operatorname{pr}_1^*\alpha - \operatorname{pr}_2^*\beta` on
+$`M \times M'` pulls back at {lean}`x` to $`\alpha - f^*\beta`. -/
 theorem mpullback_graph_mpullback_fst_sub_mpullback_snd (α : SmoothForm I M F k)
     (β : SmoothForm I' M' F k) (hf : MDifferentiableAt I I' f x) :
     TauCeti.mpullback I (I.prod I') (fun y ↦ (y, f y))
@@ -556,7 +569,8 @@ theorem mpullback_comp (f : M → M') (g : M' → M'')
   exact TauCeti.mpullback_comp (F := F)
     (hf.mdifferentiable (by simp)) (hg.mdifferentiable (by simp)) φ.val
 
-/-- Pulling a form back along `g` and then along `f` is pulling it back along `g ∘ f`. -/
+/-- Pulling a form back along {lean}`g` and then along {lean}`f` is pulling it back along
+$`g \circ f`. -/
 theorem mpullback_mpullback (f : M → M') (g : M' → M'') (hf : ContMDiff I I' ∞ f)
     (hg : ContMDiff I' I'' ∞ g) (β : SmoothForm I'' M'' F k) :
     mpullback f hf (mpullback g hg β) = mpullback (g ∘ f) (hg.comp hf) β :=
@@ -575,8 +589,8 @@ theorem mpullback_mpullback_of_comp_eq {f : M → M'} {g : M' → M''} {f' : M �
     mpullback f hf (mpullback g hg β) = mpullback f' hf' (mpullback g' hg' β) := by
   simp only [mpullback_mpullback, hcomp]
 
-/-- Pulling back along a product map `Prod.map f g` a form pulled back along the first projection
-is pulling it back along `f` and then along the first projection. -/
+/-- Pulling back along a product map {lean}`Prod.map f g` a form pulled back along the first
+projection is pulling it back along {lean}`f` and then along the first projection. -/
 @[simp]
 theorem mpullback_prodMap_mpullback_fst {f : M → M''} {g : M' → M'''}
     (hf : ContMDiff I I'' ∞ f) (hg : ContMDiff I' I''' ∞ g) (α : SmoothForm I'' M'' F k) :
@@ -584,8 +598,8 @@ theorem mpullback_prodMap_mpullback_fst {f : M → M''} {g : M' → M'''}
       mpullback Prod.fst contMDiff_fst (mpullback f hf α) :=
   mpullback_mpullback_of_comp_eq _ _ _ _ (Prod.map_fst' f g) α
 
-/-- Pulling back along a product map `Prod.map f g` a form pulled back along the second projection
-is pulling it back along `g` and then along the second projection. -/
+/-- Pulling back along a product map {lean}`Prod.map f g` a form pulled back along the second
+projection is pulling it back along {lean}`g` and then along the second projection. -/
 @[simp]
 theorem mpullback_prodMap_mpullback_snd {f : M → M''} {g : M' → M'''}
     (hf : ContMDiff I I'' ∞ f) (hg : ContMDiff I' I''' ∞ g) (β : SmoothForm I''' M''' F k) :
@@ -593,15 +607,16 @@ theorem mpullback_prodMap_mpullback_snd {f : M → M''} {g : M' → M'''}
       mpullback Prod.snd contMDiff_snd (mpullback g hg β) :=
   mpullback_mpullback_of_comp_eq _ _ _ _ (Prod.map_snd' f g) β
 
-/-- Restricting a smooth form on `M` to an open subset does not change its value at any point. -/
+/-- Restricting a smooth form on {lean}`M` to an open subset does not change its value at any point.
+-/
 theorem coe_mpullback_subtype_val_apply {U : TopologicalSpace.Opens M} (σ : SmoothForm I M F k)
     (x : U) : (mpullback (Subtype.val : U → M) contMDiff_subtypeVal σ).val x = σ.val x := by
   rw [coe_mpullback, TauCeti.mpullback_subtype_val_apply]
 
-/-- **Restricted smooth pullback laws.** Let `f : U → V` be the restriction of a smooth map
-`A : M → M'` to open subsets, that is `Subtype.val ∘ f = A ∘ Subtype.val`. If `A` pulls the smooth
-form `φ` back to `ψ`, then `f` pulls the restriction of `φ` to `V` back to the restriction of `ψ`
-to `U`. -/
+/-- *Restricted smooth pullback laws.* Let $`f : U \to V` be the restriction of a smooth map
+$`A : M \to M'` to open subsets, that is {lean}`Subtype.val ∘ f = A ∘ Subtype.val`. If {lean}`A`
+pulls the smooth form {lean}`φ` back to {lean}`ψ`, then {lean}`f` pulls the restriction of {lean}`φ`
+to {lean}`V` back to the restriction of {lean}`ψ` to {lean}`U`. -/
 theorem mpullback_mpullback_subtype_val_of_comp_eq {U : TopologicalSpace.Opens M}
     {V : TopologicalSpace.Opens M'} {f : U → V} {A : M → M'} {hA : ContMDiff I I' ∞ A}
     (hcomp : Subtype.val ∘ f = A ∘ Subtype.val) {φ : SmoothForm I' M' F k}
@@ -648,9 +663,11 @@ theorem exists_zeroForm_mpullback_eq_of_partition {U : M → TopologicalSpace.Op
   rw [Subsingleton.elim v 0]
   exact (congrFun (ofFunction_apply_zero ⟨u, hu⟩) z).trans (heq x z)
 
-/-- Let `Φ : M → M'` be a smooth map which restricts on an open subset `U` of `M` to a smooth map
-`Ψ` into an open subset `V` of `M'`. If `Ψ` pulls the restriction of `σ₁` to `V` back to that of
-`σ₀` to `U` near a set `K ⊆ U`, then `Φ` pulls `σ₁` back to `σ₀` near the image of `K` in `M`. -/
+/-- Let $`\Phi : M \to M'` be a smooth map which restricts on an open subset {lean}`U` of {lean}`M`
+to a smooth map {lean}`Ψ` into an open subset {lean}`V` of {lean}`M'`. If {lean}`Ψ` pulls the
+restriction of {lean}`σ₁` to {lean}`V` back to that of {lean}`σ₀` to {lean}`U` near a set
+$`K \subseteq U`, then {lean}`Φ` pulls {lean}`σ₁` back to {lean}`σ₀` near the image of {lean}`K` in
+{lean}`M`. -/
 theorem eventually_mpullback_eq_of_subtype_val_comp_eq {U : TopologicalSpace.Opens M}
     {V : TopologicalSpace.Opens M'} {Φ : M → M'} {Ψ : U → V} (hΦ : ContMDiff I I' ∞ Φ)
     (hΨ : ContMDiff I I' ∞ Ψ) (hcomp : Φ ∘ (Subtype.val : U → M) = Subtype.val ∘ Ψ)
@@ -666,8 +683,8 @@ theorem eventually_mpullback_eq_of_subtype_val_comp_eq {U : TopologicalSpace.Ope
     mpullback_mpullback_of_comp_eq _ _ hΨ contMDiff_subtypeVal hcomp]
   exact (hWΨ hz).trans (coe_mpullback_subtype_val_apply σ₀ z)
 
-/-- Pulling a smooth form back along a map `f` restricted to an open subset `U` evaluates tangent
-vectors at `x ∈ U` through the differential of `f` itself. -/
+/-- Pulling a smooth form back along a map {lean}`f` restricted to an open subset {lean}`U`
+evaluates tangent vectors at $`x \in U` through the differential of {lean}`f` itself. -/
 theorem mpullback_comp_subtypeVal_apply {U : TopologicalSpace.Opens M} {f : M → M'}
     (hf : ContMDiff I I' ∞ (f ∘ (Subtype.val : U → M))) (φ : SmoothForm I' M' F k) (x : U)
     (v : Fin k → TangentSpace I x) :
@@ -675,18 +692,18 @@ theorem mpullback_comp_subtypeVal_apply {U : TopologicalSpace.Opens M} {f : M �
   rw [mpullback_apply]
   exact congrArg (φ.val (f x)) (funext fun i ↦ Manifold.mfderiv_comp_subtype_val_apply (v i))
 
-/-- The pullback of a smooth form along a map `f` restricted to an open subset `U` is, at `x ∈ U`,
-the rough pullback of the form along `f` itself at `x`. -/
+/-- The pullback of a smooth form along a map {lean}`f` restricted to an open subset {lean}`U` is,
+at $`x \in U`, the rough pullback of the form along {lean}`f` itself at {lean}`x`. -/
 theorem coe_mpullback_comp_subtypeVal_apply {U : TopologicalSpace.Opens M} {f : M → M'}
     (hf : ContMDiff I I' ∞ (f ∘ (Subtype.val : U → M))) (φ : SmoothForm I' M' F k) (x : U) :
     (mpullback _ hf φ).val x = TauCeti.mpullback (F := F) I I' f φ.val x := by
   rw [coe_mpullback]
   exact TauCeti.mpullback_comp_subtype_val_apply (I := I) (V := F) f φ.val x
 
-/-- **First-order data on an open subset: the values.** Let `f : M → M'` be smooth on an open
-subset `U` of `M`, and let `y ∈ U` with `β(df_y v) = c α(v)` for every tangent vector `v`. Then
-the pullback of `β` along the restriction of `f` to `U` is `c` times the restriction of `α`
-at `y`. -/
+/-- *First-order data on an open subset: the values.* Let $`f : M \to M'` be smooth on an open
+subset {lean}`U` of {lean}`M`, and let $`y \in U` with $`\beta(df_y v) = c \alpha(v)` for every
+tangent vector $`v`. Then the pullback of {lean}`β` along the restriction of {lean}`f` to {lean}`U`
+is {lean}`c` times the restriction of {lean}`α` at {lean}`y`. -/
 theorem coe_mpullback_comp_subtypeVal_apply_eq_smul {U : TopologicalSpace.Opens M} {f : M → M'}
     (hf : ContMDiff I I' ∞ (f ∘ (Subtype.val : U → M))) {α : SmoothForm I M ℝ 1}
     {β : SmoothForm I' M' ℝ 1} {y : U} {c : ℝ}
@@ -718,15 +735,16 @@ theorem mpullback_proj_injective {F' : Type*} [NormedAddCommGroup F'] [NormedSpa
       (mpullback (I := I.prod 𝓘(ℝ, F')) (I' := I) (F := F) (k := k) (π F' V) (contMDiff_proj V)) :=
   mpullback_injective_of_rightInverse _ (contMDiff_zeroSection ℝ V) fun _ ↦ rfl
 
-/-- Pullback along the second projection `M × M' → M'` is injective when `M` is nonempty: any
-slice `y ↦ (x, y)` is a smooth right inverse of the projection. -/
+/-- Pullback along the second projection $`M \times M' \to M'` is injective when {lean}`M` is
+nonempty: any slice $`y \mapsto (x, y)` is a smooth right inverse of the projection. -/
 theorem mpullback_snd_injective [Nonempty M] :
     Function.Injective (mpullback (I := I.prod I') (F := F) (k := k) (Prod.snd : M × M' → M')
       contMDiff_snd) :=
   mpullback_injective_of_rightInverse _ (g := Prod.mk (Classical.arbitrary M))
     (contMDiff_const.prodMk contMDiff_id) fun _ ↦ rfl
 
-/-- If a diffeomorphism `φ` pulls `β` back to `α`, then its inverse pulls `α` back to `β`. -/
+/-- If a diffeomorphism {lean}`φ` pulls {lean}`β` back to {lean}`α`, then its inverse pulls
+{lean}`α` back to {lean}`β`. -/
 theorem mpullback_symm_eq_of_mpullback_eq {φ : M ≃ₘ⟮I, I'⟯ M'} {α : SmoothForm I M F k}
     {β : SmoothForm I' M' F k} (h : mpullback φ φ.contMDiff β = α) :
     mpullback φ.symm φ.symm.contMDiff α = β := by
@@ -734,22 +752,23 @@ theorem mpullback_symm_eq_of_mpullback_eq {φ : M ≃ₘ⟮I, I'⟯ M'} {α : Sm
   have hid : ⇑φ ∘ ⇑φ.symm = id := funext φ.apply_symm_apply
   simp only [hid, mpullback_id, LinearMap.id_apply]
 
-/-- Pulling a form back along the inverse of a diffeomorphism `φ` and then along `φ` gives the form
-back. -/
+/-- Pulling a form back along the inverse of a diffeomorphism {lean}`φ` and then along {lean}`φ`
+gives the form back. -/
 @[simp]
 theorem mpullback_mpullback_symm (φ : M ≃ₘ⟮I, I'⟯ M') (β : SmoothForm I M F k) :
     mpullback φ φ.contMDiff (mpullback φ.symm φ.symm.contMDiff β) = β :=
   mpullback_symm_eq_of_mpullback_eq (φ := φ.symm) rfl
 
-/-- Pulling a form back along a diffeomorphism `φ` and then along its inverse gives the form back.
+/-- Pulling a form back along a diffeomorphism {lean}`φ` and then along its inverse gives the form
+back.
 -/
 @[simp]
 theorem mpullback_symm_mpullback (φ : M ≃ₘ⟮I, I'⟯ M') (β : SmoothForm I' M' F k) :
     mpullback φ.symm φ.symm.contMDiff (mpullback φ φ.contMDiff β) = β :=
   mpullback_symm_eq_of_mpullback_eq rfl
 
-/-- A form invariant under pullback by a smooth self-map `f` is invariant under pullback by every
-iterate `f^[n]`. -/
+/-- A form invariant under pullback by a smooth self-map {lean}`f` is invariant under pullback by
+every iterate $`f^n`. -/
 theorem mpullback_iterate_eq_self {f : M → M} (hf : ContMDiff I I ∞ f) {β : SmoothForm I M F k}
     (hβ : mpullback f hf β = β) (n : ℕ) : mpullback f^[n] (hf.iterate n) β = β := by
   induction n with
@@ -769,8 +788,9 @@ theorem mpullback_trans (φ : M ≃ₘ⟮I, I'⟯ M') (ψ : M' ≃ₘ⟮I', I''�
   rw [← LinearMap.comp_apply, ← mpullback_comp]
   rfl
 
-/-- Pullback along a diffeomorphism `φ` transports pointwise proportionality: at `x`, the
-pullback of `α` is `c` times the pullback of `β` exactly when `α` is `c` times `β` at `φ x`. -/
+/-- Pullback along a diffeomorphism {lean}`φ` transports pointwise proportionality: at {lean}`x`,
+the pullback of {lean}`α` is {lean}`c` times the pullback of {lean}`β` exactly when {lean}`α` is
+{lean}`c` times {lean}`β` at {lean}`φ x`. -/
 theorem mpullback_apply_eq_smul_iff (φ : M ≃ₘ⟮I, I'⟯ M') (α β : SmoothForm I' M' F k) (c : ℝ)
     (x : M) :
     (mpullback φ φ.contMDiff α).val x = c • (mpullback φ φ.contMDiff β).val x ↔
@@ -779,10 +799,10 @@ theorem mpullback_apply_eq_smul_iff (φ : M ≃ₘ⟮I, I'⟯ M') (α β : Smoot
   exact TauCeti.mpullback_apply_eq_mpullback_apply_iff
     (φ.isInvertible_mfderiv (n := ∞) (by simp) (x := x)).surjective
 
-/-- The **stabilizer** of a smooth form `σ` in the diffeomorphism group of `M`: the smooth
-diffeomorphisms `φ` with `φ^* σ = σ`. For a symplectic form `ω` this is the group of
-symplectomorphisms `Symp(M, ω)`, and for a volume form the group of volume-preserving
-diffeomorphisms. -/
+/-- The *stabilizer* of a smooth form {lean}`σ` in the diffeomorphism group of {lean}`M`: the smooth
+diffeomorphisms $`\varphi` with $`\varphi^* \sigma = \sigma`. For a symplectic form $`\omega` this
+is the group of symplectomorphisms $`\operatorname{Symp}(M, \omega)`, and for a volume form the
+group of volume-preserving diffeomorphisms. -/
 def diffeomorphStabilizer (σ : SmoothForm I M F k) : Subgroup (M ≃ₘ⟮I, I⟯ M) where
   carrier := {φ | mpullback φ φ.contMDiff σ = σ}
   one_mem' := by simp [Diffeomorph.coe_one]
@@ -793,20 +813,22 @@ def diffeomorphStabilizer (σ : SmoothForm I M F k) : Subgroup (M ≃ₘ⟮I, I�
     simp only [Set.mem_ofPred_eq, Diffeomorph.coe_inv] at hφ ⊢
     exact mpullback_symm_eq_of_mpullback_eq hφ
 
-/-- A diffeomorphism lies in the stabilizer of `σ` exactly when it pulls `σ` back to itself. -/
+/-- A diffeomorphism lies in the stabilizer of {lean}`σ` exactly when it pulls {lean}`σ` back to
+itself. -/
 @[simp]
 theorem mem_diffeomorphStabilizer {σ : SmoothForm I M F k} {φ : M ≃ₘ⟮I, I⟯ M} :
     φ ∈ diffeomorphStabilizer σ ↔ mpullback φ φ.contMDiff σ = σ :=
   Iff.rfl
 
 /-- A diffeomorphism preserves a smooth form exactly when it preserves its value at every point:
-`(φ^* σ)_x = σ_x` for all `x`. -/
+$`(\varphi^* \sigma)_x = \sigma_x` for all $`x`. -/
 theorem mem_diffeomorphStabilizer_iff_forall {σ : SmoothForm I M F k} {φ : M ≃ₘ⟮I, I⟯ M} :
     φ ∈ diffeomorphStabilizer σ ↔ ∀ x, TauCeti.mpullback I I φ σ.val x = σ.val x := by
   rw [mem_diffeomorphStabilizer, Subtype.ext_iff, coe_mpullback, funext_iff]
 
-/-- **Naturality of stabilizers.** If a smooth map `g` intertwines two diffeomorphisms,
-`g ∘ f' = f ∘ g`, and `f` preserves `σ`, then `f'` preserves the pullback `g^* σ`. -/
+/-- *Naturality of stabilizers.* If a smooth map {lean}`g` intertwines two diffeomorphisms,
+$`g \circ f' = f \circ g`, and {lean}`f` preserves {lean}`σ`, then {lean}`f'` preserves the pullback
+$`g^* \sigma`. -/
 theorem mem_diffeomorphStabilizer_mpullback_of_semiconj {σ : SmoothForm I M F k} {g : M' → M}
     (hg : ContMDiff I' I ∞ g) {f' : M' ≃ₘ⟮I', I'⟯ M'} {f : M ≃ₘ⟮I, I⟯ M}
     (h : Function.Semiconj g f' f) (hf : f ∈ diffeomorphStabilizer σ) :
@@ -814,16 +836,16 @@ theorem mem_diffeomorphStabilizer_mpullback_of_semiconj {σ : SmoothForm I M F k
   rw [mem_diffeomorphStabilizer] at hf ⊢
   rw [mpullback_mpullback_of_comp_eq f'.contMDiff hg hg f.contMDiff h.comp_eq, hf]
 
-/-- A diffeomorphism preserving a two-form `τ` preserves its values on pushed-forward tangent
-vectors: `τ(dφ a, dφ b) = τ(a, b)`. -/
+/-- A diffeomorphism preserving a two-form {lean}`τ` preserves its values on pushed-forward tangent
+vectors: $`\tau(d\varphi(a), d\varphi(b)) = \tau(a, b)`. -/
 theorem eval₂_mfderiv_of_mem_diffeomorphStabilizer {τ : SmoothForm I M F 2}
     {φ : M ≃ₘ⟮I, I⟯ M} (hφ : φ ∈ diffeomorphStabilizer τ) (x : M) (a b : TangentSpace I x) :
     SmoothBundleForm.eval₂ τ (φ x) (mfderiv I I φ x a) (mfderiv I I φ x b) =
       SmoothBundleForm.eval₂ τ x a b := by
   rw [← eval₂_mpullback φ φ.contMDiff, mem_diffeomorphStabilizer.1 hφ]
 
-/-- A diffeomorphism preserving a two-form `τ` moves a pushed-forward first argument back across
-`dφ`: `τ(dφ a, v) = τ(a, d(φ⁻¹) v)`. -/
+/-- A diffeomorphism preserving a two-form {lean}`τ` moves a pushed-forward first argument back
+across $`d\varphi`: $`\tau(d\varphi(a), v) = \tau(a, d(\varphi^{-1})(v))`. -/
 theorem eval₂_mfderiv_left_of_mem_diffeomorphStabilizer {τ : SmoothForm I M F 2}
     {φ : M ≃ₘ⟮I, I⟯ M} (hφ : φ ∈ diffeomorphStabilizer τ) (x : M) (a : TangentSpace I x)
     (v : TangentSpace I (φ x)) :
@@ -832,7 +854,8 @@ theorem eval₂_mfderiv_left_of_mem_diffeomorphStabilizer {τ : SmoothForm I M F
   conv_lhs => rw [← φ.mfderiv_apply_mfderiv_symm_apply (by simp) x v]
   exact eval₂_mfderiv_of_mem_diffeomorphStabilizer hφ x a _
 
-/-- A smooth form preserved by a diffeomorphism `φ` is preserved by every integer power of `φ`. -/
+/-- A smooth form preserved by a diffeomorphism {lean}`φ` is preserved by every integer power of
+{lean}`φ`. -/
 theorem mpullback_zpow_eq_self {φ : M ≃ₘ⟮I, I⟯ M} {σ : SmoothForm I M F k}
     (hσ : mpullback φ φ.contMDiff σ = σ) (j : ℤ) : mpullback ⇑(φ ^ j) (φ ^ j).contMDiff σ = σ :=
   (diffeomorphStabilizer σ).zpow_mem (x := φ) hσ j
@@ -864,8 +887,8 @@ theorem mpullback_wedge (f : M → M') (hf : ContMDiff I I' ∞ f)
 
 omit [IsManifold I 1 M] in
 /-- Pullback along any map commutes with wedge powers pointwise: at each point, the rough pullback
-of `φ ^ m` is the `m`-th wedge power of the value of the pullback of `φ`. No smoothness of the map
-is needed. -/
+of $`\varphi^m` is the {lean}`m`-th wedge power of the value of the pullback of {lean}`φ`. No
+smoothness of the map is needed. -/
 theorem _root_.TauCeti.mpullback_wedgePow_apply (f : M → M') (φ : SmoothForm I' M' ℝ k) (m : ℕ)
     (x : M) :
     TauCeti.mpullback I I' f (φ.wedgePow m).val x =
@@ -881,14 +904,15 @@ theorem _root_.TauCeti.mpullback_wedgePow_apply (f : M → M') (φ : SmoothForm 
     ← ContinuousAlternatingMap.wedgePow_compContinuousLinearMap,
     ContinuousAlternatingMap.compContinuousLinearMap_apply, Function.comp_def]
 
-/-- Smooth real-valued pullback commutes with wedge powers: `f^* (φ ^ m) = (f^* φ) ^ m`. -/
+/-- Smooth real-valued pullback commutes with wedge powers: $`f^*(\varphi^m) = (f^*\varphi)^m`. -/
 theorem mpullback_wedgePow (f : M → M') (hf : ContMDiff I I' ∞ f) (φ : SmoothForm I' M' ℝ k)
     (m : ℕ) : mpullback f hf (φ.wedgePow m) = (mpullback f hf φ).wedgePow m :=
   Subtype.ext (funext fun x ↦ by
     rw [coe_mpullback, TauCeti.mpullback_wedgePow_apply, wedgePow_apply, coe_mpullback])
 
-/-- A product map `Prod.map f g` pulls the wedge of a form pulled back from the first factor and a
-form pulled back from the second factor back to the wedge of their pullbacks along `f` and `g`. -/
+/-- A product map {lean}`Prod.map f g` pulls the wedge of a form pulled back from the first factor
+and a form pulled back from the second factor back to the wedge of their pullbacks along {lean}`f`
+and {lean}`g`. -/
 @[simp]
 theorem mpullback_prodMap_wedge_mpullback_fst_snd {f : M → M''} {g : M' → M'''}
     (hf : ContMDiff I I'' ∞ f) (hg : ContMDiff I' I''' ∞ g) (α : SmoothForm I'' M'' ℝ k)
@@ -900,9 +924,11 @@ theorem mpullback_prodMap_wedge_mpullback_fst_snd {f : M → M''} {g : M' → M'
         (mpullback Prod.snd contMDiff_snd (mpullback g hg β)) := by
   rw [mpullback_wedge, mpullback_prodMap_mpullback_fst hf hg, mpullback_prodMap_mpullback_snd hf hg]
 
-/-- **The wedge of pullbacks from the two factors on a block frame.** On a tangent frame of
-`M × M'` whose first `k` vectors `(u i, 0)` are tangent to the first factor and whose last `l`
-vectors `(0, w j)` are tangent to the second, `pr₁^* α ∧ pr₂^* β` takes the value `α u * β w`. -/
+/-- *The wedge of pullbacks from the two factors on a block frame.* On a tangent frame of
+$`M \times M'` whose first {lean}`k` vectors $`(u_i, 0)` are tangent to the first factor and whose
+last {lean}`l` vectors $`(0, w_j)` are tangent to the second,
+$`\operatorname{pr}_1^* \alpha \wedge \operatorname{pr}_2^* \beta` takes the value
+$`\alpha(u) \cdot \beta(w)`. -/
 theorem wedge_mpullback_fst_snd_apply_append (α : SmoothForm I M ℝ k) (β : SmoothForm I' M' ℝ l)
     (q : M × M') (u : Fin k → TangentSpace I q.1) (w : Fin l → TangentSpace I' q.2) :
     (SmoothForm.wedge (mpullback Prod.fst contMDiff_fst α)

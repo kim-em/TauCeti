@@ -7,61 +7,72 @@ module
 
 public import TauCeti.Geometry.Manifold.DifferentialOperator.PrincipalSymbol.LeadingCoefficient
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.IteratedCovariantDerivative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Operators of order `m` through iterated covariant derivatives
+# Operators of order $`m` through iterated covariant derivatives
 
-Let `V` and `W` be smooth real vector bundles over a boundaryless finite-dimensional manifold `M`,
-with `V` of finite rank, let `∇` be a smooth connection on `V` and `∇ᵀ` a smooth connection on the
-tangent bundle. This file proves that every differential operator `P : Γ(V) → Γ(W)` of order at
-most `m`, in Grothendieck's sense (`TauCeti.differentialOperators`), is
+Let $`V` and $`W` be smooth real vector bundles over a boundaryless finite-dimensional manifold
+$`M`, with $`V` of finite rank, let $`\nabla` be a smooth connection on $`V` and $`\nabla^T` a
+smooth connection on the tangent bundle. This file proves that every differential operator
+$`P : \Gamma(V) \to \Gamma(W)` of order at most $`m`, in Grothendieck's sense
+({name}`TauCeti.differentialOperators`), is
 
-`(P σ)(x) = ∑_{j ≤ m} A_j((∇ʲσ)(x))`,
+$`(P \sigma)(x) = \sum_{j \le m} A_j((\nabla^j\sigma)(x))`,
 
-where `∇ʲσ` is the iterated covariant derivative of `σ`
-(`CovariantDerivative.iteratedCovariantDerivative`), a section of the bundle `Mult^j(TM, V)` of
-continuous multilinear maps `T_xM × ⋯ × T_xM → V_x`, and the coefficients `A_j` are bundle maps
-`Mult^j(TM, V) → W` sending smooth sections to smooth sections. The orders one and two of this
-expansion are `CovariantDerivative.apply_eq_sectionPrincipalCoefficient_add_zerothCoefficient` and
-`CovariantDerivative.apply_eq_sectionSecondOrderCoefficient_add`.
+where $`\nabla^j\sigma` is the iterated covariant derivative of $`\sigma`
+({name}`CovariantDerivative.iteratedCovariantDerivative`), a section of the bundle
+$`\operatorname{Mult}^j(TM, V)` of continuous multilinear maps
+$`T_xM \times \cdots \times T_xM \to V_x`, and the coefficients $`A_j` are bundle maps
+$`\operatorname{Mult}^j(TM, V) \to W` sending smooth sections to smooth sections. The orders one and
+two of this expansion are
+{name (scope := "TauCeti.Geometry.Manifold.DifferentialOperator.ConnectionExpansion")}`CovariantDerivative.apply_eq_sectionPrincipalCoefficient_add_zerothCoefficient`
+and
+{name (scope := "TauCeti.Geometry.Manifold.DifferentialOperator.ConnectionExpansion.SecondOrder")}`CovariantDerivative.apply_eq_sectionSecondOrderCoefficient_add`.
 
-* The top coefficient `A_m` is the leading coefficient `TauCeti.sectionLeadingCoefficient` of `P`,
-  which is defined from the commutator symbol of `P` and does not depend on the connections. On the
-  symmetric tensors `ξ ⊗ ⋯ ⊗ ξ ⊗ v` it is the principal symbol of `P`.
-* The operator `σ ↦ A_m(∇ᵐσ)` (`CovariantDerivative.leadingPart`) is the composition of `∇ᵐ`, of
-  order at most `m` with principal symbol `ξ ↦ ξ ⊗ ⋯ ⊗ ξ ⊗ ·`, with the bundle map `A_m`. So it has
-  order at most `m` and the same principal symbol as `P`
-  (`CovariantDerivative.sectionPrincipalSymbol_leadingPart`). Hence `P - A_m ∘ ∇ᵐ`
-  (`CovariantDerivative.lowerOrderRemainder`) has order at most `m - 1`, and for `m = 0` the
-  operator `P` is `A_0 ∘ ∇⁰` itself.
-* The lower coefficients `A_j`, `j < m`, are by recursion those of `P - A_m ∘ ∇ᵐ`
-  (`CovariantDerivative.expansionCoefficient`).
+* The top coefficient $`A_m` is the leading coefficient {name}`TauCeti.sectionLeadingCoefficient` of
+  $`P`, which is defined from the commutator symbol of $`P` and does not depend on the connections.
+  On the symmetric tensors $`\xi \otimes \cdots \otimes \xi \otimes v` it is the principal symbol of
+  $`P`.
+* The operator $`\sigma \mapsto A_m(\nabla^m\sigma)` ({forward}`CovariantDerivative.leadingPart`) is
+  the composition of $`\nabla^m`, of order at most $`m` with principal symbol
+  $`\xi \mapsto \xi \otimes \cdots \otimes \xi \otimes \cdot`, with the bundle map $`A_m`. So it has
+  order at most $`m` and the same principal symbol as $`P`
+  ({forward}`CovariantDerivative.sectionPrincipalSymbol_leadingPart`). Hence
+  $`P - A_m \circ \nabla^m` ({forward}`CovariantDerivative.lowerOrderRemainder`) has order at most
+  $`m - 1`, and for $`m = 0` the operator $`P` is $`A_0 \circ \nabla^0` itself.
+* The lower coefficients $`A_j`, $`j < m`, are by recursion those of $`P - A_m \circ \nabla^m`
+  ({forward}`CovariantDerivative.expansionCoefficient`).
 
 ## Main definitions
 
-* `CovariantDerivative.leadingPart cov covT P`: the operator `σ ↦ A_m(∇ᵐσ)` for an operator `P` of
-  order at most `m`.
-* `CovariantDerivative.lowerOrderRemainder cov covT P`: the operator `P - A_{m+1} ∘ ∇ᵐ⁺¹`, of order
-  at most `m`, for an operator `P` of order at most `m + 1`.
-* `CovariantDerivative.expansionCoefficient cov covT P j x`: the coefficient
-  `A_{j,x} : Mult^j(T_xM, V_x) → W_x` of the expansion of `P`.
+* {forward}`CovariantDerivative.leadingPart` applied to cov, covT and $`P`: the operator
+  $`\sigma \mapsto A_m(\nabla^m\sigma)` for an operator $`P` of order at most $`m`.
+* {forward}`CovariantDerivative.lowerOrderRemainder` applied to cov, covT and $`P`: the operator
+  $`P - A_{m+1} \circ \nabla^{m+1}`, of order at most $`m`, for an operator $`P` of order at most
+  $`m + 1`.
+* {forward}`CovariantDerivative.expansionCoefficient` applied to cov, covT, $`P`, $`j` and $`x`: the
+  coefficient $`A_{j,x} : \operatorname{Mult}^j(T_xM, V_x) \to W_x` of the expansion of $`P`.
 
 ## Main results
 
-* `CovariantDerivative.sub_leadingPart_mem_differentialOperators`: `P - A_{m+1} ∘ ∇ᵐ⁺¹` has order
-  at most `m`.
-* `CovariantDerivative.expansionCoefficient_self`: the top coefficient is the leading coefficient,
-  independent of the connections.
-* `CovariantDerivative.contMDiff_expansionCoefficient`: the coefficients are smooth bundle maps.
-* `CovariantDerivative.expansionCoefficient_domDomCongr`: the coefficients are symmetric.
-* `CovariantDerivative.apply_eq_sum_expansionCoefficient`: the expansion
-  `(P σ)(x) = ∑_{j ≤ m} A_j((∇ʲσ)(x))`.
+* {forward}`CovariantDerivative.sub_leadingPart_mem_differentialOperators`:
+  $`P - A_{m+1} \circ \nabla^{m+1}` has order at most $`m`.
+* {forward}`CovariantDerivative.expansionCoefficient_self`: the top coefficient is the leading
+  coefficient, independent of the connections.
+* {forward}`CovariantDerivative.contMDiff_expansionCoefficient`: the coefficients are smooth bundle
+  maps.
+* {forward}`CovariantDerivative.expansionCoefficient_domDomCongr`: the coefficients are symmetric.
+* {forward}`CovariantDerivative.apply_eq_sum_expansionCoefficient`: the expansion
+  $`(P \sigma)(x) = \sum_{j \le m} A_j((\nabla^j\sigma)(x))`.
 
 ## References
 
-* I. Kolář, P. W. Michor, J. Slovák, *Natural Operations in Differential Geometry*, Springer,
+* I. Kolář, P. W. Michor, J. Slovák, _Natural Operations in Differential Geometry_, Springer,
   1993, §§12, 19 (jets and linear differential operators between vector bundles).
-* R. O. Wells, *Differential Analysis on Complex Manifolds*, 3rd ed., Springer GTM 65 (2008),
+* R. O. Wells, _Differential Analysis on Complex Manifolds_, 3rd ed., Springer GTM 65 (2008),
   Chapter IV, §2 (differential operators and their symbols).
 -/
 
@@ -94,8 +105,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 /-! ### The leading part -/
 
-/-- The leading coefficient of `P`, as a map from the smooth sections of `Mult^m(TM, V)` to those of
-`W`, linear over the smooth functions. -/
+/-- The leading coefficient of {lean}`P`, as a map from the smooth sections of
+$`\operatorname{Mult}^m(TM, V)` to those of {lean}`W`, linear over the smooth functions. -/
 private def leadingCoefficientMap
     (P : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F', W⟯ m) :
     Cₛ^∞⟮I; ContinuousMultilinearMap ℝ (fun _ : Fin m ↦ E) F,
@@ -115,8 +126,8 @@ private theorem leadingCoefficientMap_apply
       sectionLeadingCoefficient I BoundarylessManifold.isInteriorPoint P (θ x) :=
   rfl
 
-/-- The bundle map `A_m`, of order zero, composed with `∇ᵐ`, of order at most `m`, has order at
-most `0 + m`. -/
+/-- The bundle map $`A_m`, of order zero, composed with $`\nabla^m`, of order at most {lean}`m`, has
+order at most $`0 + m`. -/
 private theorem comp_leadingCoefficientMap_mem_differentialOperators
     (P : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F', W⟯ m) :
     (leadingCoefficientMap P).restrictScalars ℝ ∘ₗ iteratedCovariantDerivativeLinearMap covT cov m ∈
@@ -125,12 +136,14 @@ private theorem comp_leadingCoefficientMap_mem_differentialOperators
     (LinearMap.restrictScalars_mem_differentialOperators_zero (leadingCoefficientMap P))
     (iteratedCovariantDerivativeLinearMap_mem_differentialOperators covT cov m)
 
-/-- **The leading part of an operator relative to connections**: the operator `σ ↦ A_m(∇ᵐσ)` on
-smooth sections, where `A_m` is the leading coefficient `TauCeti.sectionLeadingCoefficient` of an
-operator `P : Γ(V) → Γ(W)` of order at most `m`, and `∇ᵐσ` is the `m`-th iterated covariant
-derivative of `σ` for the connections `∇` on `V` and `∇ᵀ` on the tangent bundle. It has order at
-most `m` (`CovariantDerivative.leadingPart_mem_differentialOperators`) and the principal symbol of
-`P` (`CovariantDerivative.sectionPrincipalSymbol_leadingPart`). -/
+/-- *The leading part of an operator relative to connections*: the operator
+$`\sigma \mapsto A_m(\nabla^m\sigma)` on smooth sections, where $`A_m` is the leading coefficient
+{name}`TauCeti.sectionLeadingCoefficient` of an operator $`P : \Gamma(V) \to \Gamma(W)` of order at
+most {lean}`m`, and $`\nabla^m\sigma` is the {lean}`m`-th iterated covariant derivative of $`\sigma`
+for the connections $`\nabla` on {lean}`V` and $`\nabla^T` on the tangent bundle. It has order at
+most {lean}`m` ({forward}`CovariantDerivative.leadingPart_mem_differentialOperators`) and the
+principal symbol of {lean}`P` ({forward}`CovariantDerivative.sectionPrincipalSymbol_leadingPart`).
+-/
 def leadingPart (P : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F', W⟯ m) :
     Cₛ^∞⟮I; F, V⟯ →ₗ[ℝ] Cₛ^∞⟮I; F', W⟯ :=
   (leadingCoefficientMap P).restrictScalars ℝ ∘ₗ iteratedCovariantDerivativeLinearMap covT cov m
@@ -150,7 +163,7 @@ theorem leadingPart_apply
       (iteratedCovariantDerivative covT cov m σ x) := by
   simp [leadingPart_eq_comp, iteratedCovariantDerivativeLinearMap_apply]
 
-/-- **The leading part has order at most `m`.** -/
+/-- *The leading part has order at most {lean}`m`.* -/
 theorem leadingPart_mem_differentialOperators
     (P : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F', W⟯ m) :
     cov.leadingPart covT P ∈
@@ -159,8 +172,9 @@ theorem leadingPart_mem_differentialOperators
   exact differentialOperators_mono (zero_add m).le
     (comp_leadingCoefficientMap_mem_differentialOperators cov covT P)
 
-/-- **The principal symbol of the leading part is that of the operator**:
-`σ(A_m ∘ ∇ᵐ)(ξ) v = A_m(ξ ⊗ ⋯ ⊗ ξ ⊗ v) = σ(P)(ξ) v`. -/
+/-- *The principal symbol of the leading part is that of the operator*:
+$`\sigma(A_m \circ \nabla^m)(\xi)\, v = A_m(\xi \otimes \cdots \otimes \xi \otimes v) = \sigma(P)(\xi)\, v`.
+-/
 @[simp]
 theorem sectionPrincipalSymbol_leadingPart {x : M} (hx : I.IsInteriorPoint x)
     (P : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F', W⟯ m)
@@ -184,9 +198,10 @@ theorem sectionPrincipalSymbol_leadingPart {x : M} (hx : I.IsInteriorPoint x)
     sectionPrincipalSymbol_iteratedCovariantDerivativeLinearMap,
     sectionLeadingCoefficient_mkPiRing_compContinuousLinearMap_const]
 
-/-- **An operator of order at most `m + 1` minus its leading part has order at most `m`.** For
-smooth connections `∇` and `∇ᵀ`, the operator `σ ↦ P σ - A_{m+1}(∇ᵐ⁺¹σ)` is a differential
-operator of order at most `m`. -/
+/-- *An operator of order at most $`m + 1` minus its leading part has order at most {lean}`m`.* For
+smooth connections $`\nabla` and $`\nabla^T`, the operator
+$`\sigma \mapsto P \sigma - A_{m+1}(\nabla^{m+1}\sigma)` is a differential operator of order at most
+{lean}`m`. -/
 theorem sub_leadingPart_mem_differentialOperators
     (P : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F', W⟯ (m + 1)) :
     (P : Cₛ^∞⟮I; F, V⟯ →ₗ[ℝ] Cₛ^∞⟮I; F', W⟯) - cov.leadingPart covT P ∈
@@ -195,7 +210,7 @@ theorem sub_leadingPart_mem_differentialOperators
     (P - ⟨cov.leadingPart covT P, cov.leadingPart_mem_differentialOperators covT P⟩)).1
     fun x ξ ↦ by rw [sectionPrincipalSymbol_sub, sectionPrincipalSymbol_leadingPart, sub_self]
 
-/-- **An operator of order zero is its leading part**: `P σ = A_0(∇⁰σ)`. -/
+/-- *An operator of order zero is its leading part*: $`P \sigma = A_0(\nabla^0\sigma)`. -/
 theorem leadingPart_eq_self_of_order_zero
     (P : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F', W⟯ 0) :
     cov.leadingPart covT P = P :=
@@ -212,11 +227,12 @@ theorem leadingPart_eq_self_of_order_zero
 
 /-! ### The lower-order remainder -/
 
-/-- **The lower-order remainder of an operator relative to connections**: the operator
-`P - A_{m+1} ∘ ∇ᵐ⁺¹` of order at most `m`, for an operator `P` of order at most `m + 1`, where
-`A_{m+1} ∘ ∇ᵐ⁺¹` is the leading part `CovariantDerivative.leadingPart`. The coefficients of its
-expansion are the lower coefficients of the expansion of `P`
-(`CovariantDerivative.expansionCoefficient_of_ne`). -/
+/-- *The lower-order remainder of an operator relative to connections*: the operator
+$`P - A_{m+1} \circ \nabla^{m+1}` of order at most {lean}`m`, for an operator {lean}`P` of order at
+most $`m + 1`, where $`A_{m+1} \circ \nabla^{m+1}` is the leading part
+{name}`CovariantDerivative.leadingPart`. The coefficients of its expansion are the lower
+coefficients of the expansion of {lean}`P`
+({forward}`CovariantDerivative.expansionCoefficient_of_ne`). -/
 def lowerOrderRemainder
     (P : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F', W⟯ (m + 1)) :
     differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F', W⟯ m :=
@@ -231,14 +247,16 @@ theorem coe_lowerOrderRemainder
 
 /-! ### The coefficients of the expansion -/
 
-/-- **The coefficients of the expansion of an operator through connections**: for an operator `P`
-of order at most `m`, the fibrewise linear maps `A_{j,x} : Mult^j(T_xM, V_x) → W_x` with
-`(P σ)(x) = ∑_{j ≤ m} A_{j,x}((∇ʲσ)(x))`
-(`CovariantDerivative.apply_eq_sum_expansionCoefficient`). The top coefficient `A_m` is the leading
-coefficient `TauCeti.sectionLeadingCoefficient` of `P`
-(`CovariantDerivative.expansionCoefficient_self`), the coefficients `A_j` with `j < m` are those of
-the lower-order remainder `P - A_m ∘ ∇ᵐ` (`CovariantDerivative.expansionCoefficient_of_ne`), and
-`A_j = 0` for `j > m` (`CovariantDerivative.expansionCoefficient_eq_zero_of_lt`). -/
+/-- *The coefficients of the expansion of an operator through connections*: for an operator $`P` of
+order at most {lean}`m`, the fibrewise linear maps
+$`A_{j,x} : \operatorname{Mult}^j(T_xM, V_x) \to W_x` with
+$`(P \sigma)(x) = \sum_{j \le m} A_{j,x}((\nabla^j\sigma)(x))`
+({forward}`CovariantDerivative.apply_eq_sum_expansionCoefficient`). The top coefficient $`A_m` is
+the leading coefficient {name}`TauCeti.sectionLeadingCoefficient` of $`P`
+({forward}`CovariantDerivative.expansionCoefficient_self`), the coefficients $`A_j` with $`j < m`
+are those of the lower-order remainder $`P - A_m \circ \nabla^m`
+({forward}`CovariantDerivative.expansionCoefficient_of_ne`), and $`A_j = 0` for $`j > m`
+({forward}`CovariantDerivative.expansionCoefficient_eq_zero_of_lt`). -/
 def expansionCoefficient : {m : ℕ} →
     differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F', W⟯ m → (j : ℕ) → (x : M) →
       ContinuousMultilinearMap ℝ (fun _ : Fin j ↦ TangentSpace I x) (V x) →ₗ[ℝ] W x
@@ -247,8 +265,8 @@ def expansionCoefficient : {m : ℕ} →
   | m + 1, P => Function.update (expansionCoefficient (cov.lowerOrderRemainder covT P)) (m + 1)
       fun _ ↦ sectionLeadingCoefficient I BoundarylessManifold.isInteriorPoint P
 
-/-- **The top coefficient is the leading coefficient**, which is determined by the commutator
-symbol of `P` and does not depend on the connections. -/
+/-- *The top coefficient is the leading coefficient*, which is determined by the commutator
+symbol of {lean}`P` and does not depend on the connections. -/
 @[simp]
 theorem expansionCoefficient_self
     (P : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F', W⟯ m) (x : M) :
@@ -256,8 +274,8 @@ theorem expansionCoefficient_self
       sectionLeadingCoefficient I BoundarylessManifold.isInteriorPoint P := by
   cases m <;> simp [expansionCoefficient]
 
-/-- Below the top order, the coefficients of the expansion of `P` are those of its lower-order
-remainder `P - A_{m+1} ∘ ∇ᵐ⁺¹`. -/
+/-- Below the top order, the coefficients of the expansion of {lean}`P` are those of its lower-order
+remainder $`P - A_{m+1} \circ \nabla^{m+1}`. -/
 theorem expansionCoefficient_of_ne
     (P : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F', W⟯ (m + 1)) {j : ℕ}
     (hj : j ≠ m + 1) :
@@ -265,7 +283,8 @@ theorem expansionCoefficient_of_ne
       cov.expansionCoefficient covT (cov.lowerOrderRemainder covT P) j := by
   simp [expansionCoefficient, Function.update_of_ne hj]
 
-/-- The coefficients of the expansion of an operator of order at most `m` vanish above order `m`. -/
+/-- The coefficients of the expansion of an operator of order at most {lean}`m` vanish above order
+{lean}`m`. -/
 theorem expansionCoefficient_eq_zero_of_lt
     (P : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F', W⟯ m) {j : ℕ}
     (hj : m < j) :
@@ -274,8 +293,9 @@ theorem expansionCoefficient_eq_zero_of_lt
   | zero => simp [expansionCoefficient, Function.update_of_ne hj.ne']
   | succ m ih => rw [expansionCoefficient_of_ne cov covT P hj.ne', ih _ (by omega)]
 
-/-- **The coefficients of the expansion are smooth bundle maps**: each sends a smooth section `θ`
-of `Mult^j(TM, V)` to the smooth section `x ↦ A_{j,x}(θ x)` of `W`. -/
+/-- *The coefficients of the expansion are smooth bundle maps*: each sends a smooth section
+{lean}`θ` of $`\operatorname{Mult}^j(TM, V)` to the smooth section $`x \mapsto A_{j,x}(\theta x)` of
+{lean}`W`. -/
 theorem contMDiff_expansionCoefficient
     (P : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F', W⟯ m) {j : ℕ}
     {θ : Π x : M, ContinuousMultilinearMap ℝ (fun _ : Fin j ↦ TangentSpace I x) (V x)}
@@ -296,9 +316,9 @@ theorem contMDiff_expansionCoefficient
     · simpa using contMDiff_sectionLeadingCoefficient P hθ
     · simpa [expansionCoefficient_of_ne cov covT P hj] using ih (cov.lowerOrderRemainder covT P)
 
-/-- **The coefficients of the expansion are symmetric**: permuting the arguments of a tensor `a`
-does not change the value of `A_{j,x}` on it. So `A_{j,x}` only depends on the symmetrization of
-`a`, and factors through the symmetric tensors `Sym^j(T*_xM) ⊗ V_x`. -/
+/-- *The coefficients of the expansion are symmetric*: permuting the arguments of a tensor {lean}`a`
+does not change the value of $`A_{j,x}` on it. So $`A_{j,x}` only depends on the symmetrization of
+{lean}`a`, and factors through the symmetric tensors $`\operatorname{Sym}^j(T^*_xM) \otimes V_x`. -/
 theorem expansionCoefficient_domDomCongr
     (P : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F', W⟯ m) (j : ℕ) (x : M)
     (τ : Equiv.Perm (Fin j))
@@ -316,16 +336,17 @@ theorem expansionCoefficient_domDomCongr
     · simpa using sectionLeadingCoefficient_domDomCongr _ P τ a
     · simpa [expansionCoefficient_of_ne cov covT P hj] using ih (cov.lowerOrderRemainder covT P)
 
-/-- **The expansion of a differential operator through connections.** For an operator `P` of order
-at most `m` and smooth connections `∇` on `V` and `∇ᵀ` on the tangent bundle,
+/-- *The expansion of a differential operator through connections.* For an operator {lean}`P` of
+order at most {lean}`m` and smooth connections $`\nabla` on {lean}`V` and $`\nabla^T` on the tangent
+bundle,
 
-`(P σ)(x) = ∑_{j ≤ m} A_{j,x}((∇ʲσ)(x))`,
+$`(P \sigma)(x) = \sum_{j \le m} A_{j,x}((\nabla^j\sigma)(x))`,
 
-where `∇ʲσ` is the `j`-th iterated covariant derivative of `σ` and the coefficients `A_j`
-(`CovariantDerivative.expansionCoefficient`) are smooth bundle maps
-(`CovariantDerivative.contMDiff_expansionCoefficient`); the top coefficient `A_m` is the leading
-coefficient of `P` and does not depend on the connections
-(`CovariantDerivative.expansionCoefficient_self`). -/
+where $`\nabla^j\sigma` is the $`j`-th iterated covariant derivative of {lean}`σ` and the
+coefficients $`A_j` ({name}`CovariantDerivative.expansionCoefficient`) are smooth bundle maps
+({name}`CovariantDerivative.contMDiff_expansionCoefficient`); the top coefficient $`A_m` is the
+leading coefficient of {lean}`P` and does not depend on the connections
+({name}`CovariantDerivative.expansionCoefficient_self`). -/
 theorem apply_eq_sum_expansionCoefficient
     (P : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F', W⟯ m)
     (σ : Cₛ^∞⟮I; F, V⟯) (x : M) :

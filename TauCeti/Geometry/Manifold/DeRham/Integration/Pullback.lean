@@ -8,43 +8,46 @@ module
 public import TauCeti.Geometry.Manifold.DeRham.Integration.Bijective
 public import TauCeti.Geometry.Manifold.DeRham.Integration.Surjective
 import TauCeti.Geometry.Manifold.DifferentialForm.Integration.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrals of pullbacks along maps that are not onto
 
-Let `f : M → N` be a smooth proper map between oriented boundaryless manifolds of the same
-dimension `n`, with `N` connected. If `f` misses a point `y`, then
+Let $`f : M \to N` be a smooth proper map between oriented boundaryless manifolds of the same
+dimension $`n`, with $`N` connected. If $`f` misses a point $`y`, then
 
-`∫_M f^*φ = 0`
+$`\int_M f^*\varphi = 0`
 
-for every compactly supported smooth top form `φ` on `N`
-(`TauCeti.integralTopForm_mpullback_eq_zero_of_not_surjective`). This is the vanishing of the
-degree of a map that is not onto, stated without the degree: the image of the proper map `f` is
-closed, so some neighbourhood of `y` misses it, and it supports a top form `θ` of integral one
-(`TauCeti.exists_compactlySupportedClosedForms_integralTopForm_eq_one`). The form
-`φ - (∫_N φ) θ` has integral zero, so on the connected manifold `N` it is the exterior derivative
-of a compactly supported form
-(`TauCeti.mem_exactCompactlySupportedForms_iff_integralTopForm_eq_zero`). Its pullback is then
-a compactly supported exact form on `M`, whose integral vanishes by Stokes' theorem, while the
-pullback of `θ` is zero because `θ` vanishes on the image of `f`.
+for every compactly supported smooth top form $`\varphi` on $`N`
+({forward}`TauCeti.integralTopForm_mpullback_eq_zero_of_not_surjective`). This is the vanishing of
+the degree of a map that is not onto, stated without the degree: the image of the proper map $`f` is
+closed, so some neighbourhood of $`y` misses it, and it supports a top form $`\theta` of integral
+one ({name}`TauCeti.exists_compactlySupportedClosedForms_integralTopForm_eq_one`). The form
+$`\varphi - (\int_N \varphi) \theta` has integral zero, so on the connected manifold $`N` it is the
+exterior derivative of a compactly supported form
+({name}`TauCeti.mem_exactCompactlySupportedForms_iff_integralTopForm_eq_zero`). Its pullback is then
+a compactly supported exact form on $`M`, whose integral vanishes by Stokes' theorem, while the
+pullback of $`\theta` is zero because $`\theta` vanishes on the image of $`f`.
 
 Contrapositively, a proper map that pulls back some compactly supported top form to a form of
-nonzero integral is onto (`TauCeti.surjective_of_integralTopForm_mpullback_ne_zero`). This is how
-a positivity argument for the pulled back area form shows that a nonconstant pseudoholomorphic
-map from a compact surface to a torus is onto.
+nonzero integral is onto ({forward}`TauCeti.surjective_of_integralTopForm_mpullback_ne_zero`). This
+is how a positivity argument for the pulled back area form shows that a nonconstant
+pseudoholomorphic map from a compact surface to a torus is onto.
 
 ## Main results
 
-* `TauCeti.integralTopForm_mpullback_eq_zero_of_not_surjective`: the pullback of a compactly
-  supported top form along a proper map that is not onto has integral zero.
-* `TauCeti.surjective_of_integralTopForm_mpullback_ne_zero`: a proper map pulling back some
+* {forward}`TauCeti.integralTopForm_mpullback_eq_zero_of_not_surjective`: the pullback of a
+  compactly supported top form along a proper map that is not onto has integral zero.
+* {forward}`TauCeti.surjective_of_integralTopForm_mpullback_ne_zero`: a proper map pulling back some
   compactly supported top form to one of nonzero integral is onto.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+* John M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
   Springer, 2013, Chapter 17, section Degree Theory.
-* J. W. Milnor, *Topology from the Differentiable Viewpoint*, University Press of Virginia, 1965,
+* J. W. Milnor, _Topology from the Differentiable Viewpoint_, University Press of Virginia, 1965,
   §5.
 -/
 
@@ -65,10 +68,10 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [IsManifold I' ∞ N] [BoundarylessManifold I' N] [T2Space N] [SigmaCompactSpace N]
   [ConnectedSpace N] {n : ℕ}
 
-/-- **Pullbacks along maps that are not onto integrate to zero.** Let `f : M → N` be a smooth
-proper map between oriented boundaryless manifolds of the same dimension, with `N` connected.
-If `f` is not onto, then the pullback of every compactly supported smooth top form on `N` has
-integral zero over `M`. -/
+/-- *Pullbacks along maps that are not onto integrate to zero.* Let $`f : M \to N` be a smooth
+proper map between oriented boundaryless manifolds of the same dimension, with {lean}`N` connected.
+If {lean}`f` is not onto, then the pullback of every compactly supported smooth top form on
+{lean}`N` has integral zero over {lean}`M`. -/
 theorem integralTopForm_mpullback_eq_zero_of_not_surjective
     (o : Manifold.Orientation I M (Fin n)) (o' : Manifold.Orientation I' N (Fin n)) {f : M → N}
     (hf : ContMDiff I I' ∞ f) (hp : IsProperMap f) (hs : ¬Surjective f)
@@ -106,10 +109,10 @@ theorem integralTopForm_mpullback_eq_zero_of_not_surjective
   exact integralTopForm_eq_zero_of_mem_exactCompactlySupportedForms o
     (SmoothForm.mpullback_mem_exactCompactlySupportedForms f hf hp hex)
 
-/-- **A map pulling back a form of nonzero integral is onto.** Let `f : M → N` be a smooth proper
-map between oriented boundaryless manifolds of the same dimension, with `N` connected. If the
-pullback of some compactly supported smooth top form on `N` has nonzero integral over `M`, then
-`f` is onto. -/
+/-- *A map pulling back a form of nonzero integral is onto.* Let $`f : M \to N` be a smooth proper
+map between oriented boundaryless manifolds of the same dimension, with {lean}`N` connected. If the
+pullback of some compactly supported smooth top form on {lean}`N` has nonzero integral over
+{lean}`M`, then {lean}`f` is onto. -/
 theorem surjective_of_integralTopForm_mpullback_ne_zero
     (o : Manifold.Orientation I M (Fin n)) (o' : Manifold.Orientation I' N (Fin n)) {f : M → N}
     (hf : ContMDiff I I' ∞ f) (hp : IsProperMap f) {φ : SmoothForm I' N ℝ n}

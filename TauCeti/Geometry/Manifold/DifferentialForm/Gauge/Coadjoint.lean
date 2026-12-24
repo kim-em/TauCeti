@@ -9,35 +9,45 @@ public import TauCeti.Geometry.Lie.Adjoint.Representation.Coadjoint.Basic
 public import TauCeti.Geometry.Manifold.DifferentialForm.Gauge.Curvature
 
 import TauCeti.Geometry.Lie.Adjoint.Representation.Coadjoint.Stabilizer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Curvature pairings with coadjoint-fixed covectors
 
-Let `G` be a finite-dimensional real Lie group with Lie algebra `𝔤`, and let `β` be the bracket of
-`𝔤`, read on the model space. A covector `ν ∈ 𝔤*` fixed by the coadjoint action vanishes on all
-brackets (`TauCeti.Lie.apply_lie_eq_zero_of_apply_adjointContinuousLinearMap_eq`). So pairing the
-curvature `F_α = dα + ½ [α ∧ α]` (`TauCeti.gaugeCurvature`) of a `𝔤`-valued one-form `α` with `ν`
-kills the bracket term, and the real two-form `⟨ν, F_α⟩` is the exact form `d⟨ν, α⟩`.
+Let $`G` be a finite-dimensional real Lie group with Lie algebra $`\mathfrak{g}`, and let $`\beta`
+be the bracket of $`\mathfrak{g}`, read on the model space. A covector $`\nu \in \mathfrak{g}^*`
+fixed by the coadjoint action vanishes on all brackets
+({name}`TauCeti.Lie.apply_lie_eq_zero_of_apply_adjointContinuousLinearMap_eq`). So pairing the
+curvature $`F_{\alpha} = d\alpha + \tfrac{1}{2} [\alpha \wedge \alpha]`
+({name}`TauCeti.gaugeCurvature`) of a $`\mathfrak{g}`-valued one-form $`\alpha` with $`\nu` kills
+the bracket term, and the real two-form $`\langle\nu, F_{\alpha}\rangle` is the exact form
+$`d\langle\nu, \alpha\rangle`.
 
-The pairing `⟨ν, A⟩` of a `𝔤`-valued form `A` that transforms by the adjoint action,
-`f^* A = Ad(g) ∘ A`, is pulled back by `f` to the pairing `⟨Ad*_(g⁻¹) ν, A⟩` with the moved
-covector, so it is preserved by `f` when `g` fixes `ν`. This is the invariance of `⟨ν, A⟩` for a
-connection form `A` and a coadjoint-fixed `ν`, which also pairs the fundamental vector field `ξ_M`
-with `-ν(ξ)` when `A(ξ_M) = -ξ`.
+The pairing $`\langle\nu, A\rangle` of a $`\mathfrak{g}`-valued form $`A` that transforms by the
+adjoint action, $`f^* A = \operatorname{Ad}(g) \circ A`, is pulled back by $`f` to the pairing
+$`\langle \operatorname{Ad}^*_{g^{-1}} \nu, A\rangle` with the moved covector, so it is preserved by
+$`f` when $`g` fixes $`\nu`. This is the invariance of $`\langle\nu, A\rangle` for a connection form
+$`A` and a coadjoint-fixed $`\nu`, which also pairs the fundamental vector field $`\xi_M` with
+$`-\nu(\xi)` when $`A(\xi_M) = -\xi`.
 
 ## Main results
 
-* `TauCeti.Lie.mapCoeff_gaugeCurvature_eq_mextDerivₗ`: `⟨ν, F_α⟩ = d⟨ν, α⟩` for a
-  coadjoint-fixed `ν` and every `𝔤`-valued one-form `α`.
-* `TauCeti.Lie.mpullback_mapCoeff_eq_coadjointRepresentation`: a self-map `f` with
-  `f^* A = Ad(g) ∘ A` pulls `⟨ν, A⟩` back to `⟨Ad*_(g⁻¹) ν, A⟩`.
-* `TauCeti.Lie.mpullback_mapCoeff_eq_self_of_coadjointRepresentation_eq`: such an `f` preserves
-  `⟨ν, A⟩` when `Ad*_g ν = ν`.
-* `TauCeti.Lie.mapCoeff_apply_eq_neg_of_apply_eq_neg`: if `A(v) = -ξ`, then `⟨ν, A⟩(v) = -ν(ξ)`.
+* {forward}`TauCeti.Lie.mapCoeff_gaugeCurvature_eq_mextDerivₗ`:
+  $`\langle\nu, F_{\alpha}\rangle = d\langle\nu, \alpha\rangle` for a coadjoint-fixed $`\nu` and
+  every $`\mathfrak{g}`-valued one-form $`\alpha`.
+* {forward}`TauCeti.Lie.mpullback_mapCoeff_eq_coadjointRepresentation`: a self-map $`f` with
+  $`f^* A = \operatorname{Ad}(g) \circ A` pulls $`\langle\nu, A\rangle` back to
+  $`\langle \operatorname{Ad}^*_{g^{-1}} \nu, A\rangle`.
+* {forward}`TauCeti.Lie.mpullback_mapCoeff_eq_self_of_coadjointRepresentation_eq`: such an $`f`
+  preserves $`\langle\nu, A\rangle` when $`\operatorname{Ad}^*_g \nu = \nu`.
+* {forward}`TauCeti.Lie.mapCoeff_apply_eq_neg_of_apply_eq_neg`: if $`A(v) = -\xi`, then
+  $`\langle\nu, A\rangle(v) = -\nu(\xi)`.
 
 ## References
 
-* S. Kobayashi and K. Nomizu, *Foundations of Differential Geometry*, Vol. I, Interscience, 1963,
+* S. Kobayashi and K. Nomizu, _Foundations of Differential Geometry_, Vol. I, Interscience, 1963,
   Chapter II, §5 (curvature forms and the structure equation).
 -/
 
@@ -59,10 +69,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {I' : ModelWithCorners ℝ E' H'} {M : Type*} [TopologicalSpace M] [ChartedSpace H' M]
   [IsManifold I' 2 M]
 
-/-- **The curvature pairing with a coadjoint-fixed covector is exact.** Let `β` be the bracket of
-the Lie algebra `𝔤` of `G`, read on the model space, and let `ν ∈ 𝔤*` be fixed by the coadjoint
-action. Then `ν` vanishes on all brackets, so pairing the curvature `F_α = dα + ½ [α ∧ α]` of a
-`𝔤`-valued one-form `α` with `ν` gives the exterior derivative: `⟨ν, F_α⟩ = d⟨ν, α⟩`. -/
+/-- *The curvature pairing with a coadjoint-fixed covector is exact.* Let {lean}`β` be the bracket
+of the Lie algebra $`\mathfrak{g}` of {lean}`G`, read on the model space, and let
+$`\nu \in \mathfrak{g}^*` be fixed by the coadjoint action. Then {lean}`ν` vanishes on all brackets,
+so pairing the curvature $`F_{\alpha} = d\alpha + \tfrac{1}{2} [\alpha \wedge \alpha]` of a
+$`\mathfrak{g}`-valued one-form {lean}`α` with {lean}`ν` gives the exterior derivative:
+$`\langle\nu, F_{\alpha}\rangle = d\langle\nu, \alpha\rangle`. -/
 theorem mapCoeff_gaugeCurvature_eq_mextDerivₗ {β : E →L[ℝ] E →L[ℝ] E}
     (hβ : ∀ a b : GroupLieAlgebra I G, β a b = ⁅a, b⁆) {ν : Module.Dual ℝ (GroupLieAlgebra I G)}
     (hν : ∀ g : G, coadjointRepresentation ℝ I G g ν = ν) (α : SmoothForm I' M E 1) :
@@ -73,15 +85,17 @@ theorem mapCoeff_gaugeCurvature_eq_mextDerivₗ {β : E →L[ℝ] E →L[ℝ] E}
     (apply_lie_eq_zero_of_apply_adjointContinuousLinearMap_eq
       (fun g ↦ toContinuousLinearMap_apply_adjointContinuousLinearMap (hν g)) a b)) α
 
-/-! ### Pairings of `Ad`-equivariant forms with covectors -/
+/-! ### Pairings of {name}`Ad`-equivariant forms with covectors -/
 
 section Pairing
 
 variable {k : ℕ} {A : SmoothForm I' M E k}
 
-/-- **A self-map moves the covector paired with an `Ad`-equivariant form.** If a smooth self-map
-`f` of `M` pulls a `𝔤`-valued form `A` back to `Ad(g) ∘ A`, then it pulls the real form `⟨ν, A⟩`
-back to `⟨ν ∘ Ad(g), A⟩ = ⟨Ad*_(g⁻¹) ν, A⟩`. -/
+/-- *A self-map moves the covector paired with an {name}`Ad`-equivariant form.* If a smooth self-map
+{lean}`f` of {lean}`M` pulls a $`\mathfrak{g}`-valued form {lean}`A` back to
+$`\operatorname{Ad}(g) \circ A`, then it pulls the real form $`\langle\nu, A\rangle` back to
+$`\langle \nu \circ \operatorname{Ad}(g), A\rangle = \langle \operatorname{Ad}^*_{g^{-1}} \nu, A\rangle`.
+-/
 theorem mpullback_mapCoeff_eq_coadjointRepresentation {f : M → M} {hf : ContMDiff I' I' ∞ f}
     {g : G} (hA : SmoothForm.mpullback f hf A =
       SmoothForm.mapCoeff (F := E) (G := E) (adjointContinuousLinearMap (I := I) g) A)
@@ -106,9 +120,10 @@ theorem mpullback_mapCoeff_eq_coadjointRepresentation {f : M → M} {hf : ContMD
       (adjointContinuousLinearMap (I := I) g)]
   exact congrArg (fun L : E →L[ℝ] ℝ ↦ SmoothForm.mapCoeff L A) hνg
 
-/-- **The pairing of an `Ad`-equivariant form with a fixed covector is invariant.** If a smooth
-self-map `f` of `M` pulls a `𝔤`-valued form `A` back to `Ad(g) ∘ A` and `Ad*_g ν = ν`, then `f`
-preserves the real form `⟨ν, A⟩`. -/
+/-- *The pairing of an {name}`Ad`-equivariant form with a fixed covector is invariant.* If a smooth
+self-map {lean}`f` of {lean}`M` pulls a $`\mathfrak{g}`-valued form {lean}`A` back to
+$`\operatorname{Ad}(g) \circ A` and $`\operatorname{Ad}^*_g \nu = \nu`, then {lean}`f` preserves the
+real form $`\langle\nu, A\rangle`. -/
 theorem mpullback_mapCoeff_eq_self_of_coadjointRepresentation_eq {f : M → M}
     {hf : ContMDiff I' I' ∞ f} {g : G} (hA : SmoothForm.mpullback f hf A =
       SmoothForm.mapCoeff (F := E) (G := E) (adjointContinuousLinearMap (I := I) g) A)
@@ -120,9 +135,10 @@ theorem mpullback_mapCoeff_eq_self_of_coadjointRepresentation_eq {f : M → M}
 end Pairing
 
 omit [LieGroup I ∞ G] in
-/-- **Pairing a value `-ξ` of a `𝔤`-valued one-form with a covector.** If a `𝔤`-valued one-form
-`A` takes the value `-ξ` on a tangent vector `v`, then the real one-form `⟨ν, A⟩` takes the value
-`-ν(ξ)` on `v`. For a connection form, `v` is the fundamental vector field `ξ_M`. -/
+/-- *Pairing a value $`-\xi` of a $`\mathfrak{g}`-valued one-form with a covector.* If a
+$`\mathfrak{g}`-valued one-form {lean}`A` takes the value $`-\xi` on a tangent vector {lean}`v`,
+then the real one-form $`\langle\nu, A\rangle` takes the value $`-\nu(\xi)` on {lean}`v`. For a
+connection form, {lean}`v` is the fundamental vector field $`\xi_M`. -/
 theorem mapCoeff_apply_eq_neg_of_apply_eq_neg {A : SmoothForm I' M E 1} {x : M}
     {v : TangentSpace I' x} {ξ : GroupLieAlgebra I G} (h : A.val x ![v] = -ξ)
     (ν : Module.Dual ℝ (GroupLieAlgebra I G)) :

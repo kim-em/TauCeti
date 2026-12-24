@@ -9,56 +9,66 @@ public import TauCeti.Geometry.Manifold.DeRham.Cover
 public import TauCeti.Geometry.Manifold.DeRham.LogDeriv
 import TauCeti.Geometry.Manifold.ContMDiffMap.Basic
 import TauCeti.Geometry.Manifold.DifferentialForm.Pullback.LocalDiffeomorph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closed one-forms with prescribed periods
 
-On a connected manifold the periods of a closed `1`-form determine its de Rham class
-(`TauCeti.deRhamCohomology.period_injective`). This file proves the converse half of the de Rham
-theorem in degree one: on a path-connected σ-compact manifold `M`, every homomorphism
-`P : π₁(M, x) → ℝ` is the period homomorphism of a closed smooth real `1`-form
-(`TauCeti.exists_mem_closedForms_periodHom_eq`). Hence the periods identify the first de Rham
-cohomology with the real homomorphisms of the fundamental group
-(`TauCeti.deRhamCohomology.periodEquiv`) and of the first singular homology group
-(`TauCeti.deRhamCohomology.homologyPeriodEquiv`):
+On a connected manifold the periods of a closed $`1`-form determine its de Rham class
+({name}`TauCeti.deRhamCohomology.period_injective`). This file proves the converse half of the de
+Rham theorem in degree one: on a path-connected σ-compact manifold $`M`, every homomorphism
+$`P : \pi_1(M, x) \to \mathbb{R}` is the period homomorphism of a closed smooth real $`1`-form
+({forward}`TauCeti.exists_mem_closedForms_periodHom_eq`). Hence the periods identify the first de
+Rham cohomology with the real homomorphisms of the fundamental group
+({forward}`TauCeti.deRhamCohomology.periodEquiv`) and of the first singular homology group
+({forward}`TauCeti.deRhamCohomology.homologyPeriodEquiv`):
 
-`H¹_dR(M) ≃ Hom(π₁(M, x), ℝ) ≃ Hom(H₁(M; ℤ), ℝ)`.
+$`H^1_{dR}(M) \simeq \operatorname{Hom}(\pi_1(M, x), \mathbb{R}) \simeq \operatorname{Hom}(H_1(M; \mathbb{Z}), \mathbb{R})`.
 
-For the group `C^∞(M, U(1))` of smooth circle-valued maps, the gauge group of a Hermitian line
-bundle, every homomorphism `H₁(M; ℤ) → ℤ` is the period homomorphism of a gauge transformation
-(`TauCeti.circlePeriodHom_surjective`). Together with the kernel computed in
-`TauCeti.circlePeriodHom_eq_one_iff`, this identifies the group of components of the gauge group,
-`C^∞(M, U(1))` modulo the maps `exp (i f)` with a smooth logarithm, with `Hom(H₁(M; ℤ), ℤ)`. The
-gauge transformation is obtained from a closed real form `ψ` with periods `n` by applying
-`exists_mlogDeriv_coe_eq` to `2πi ψ`, whose periods are `2πi n` because integration commutes with
-coefficient maps (`TauCeti.homologyPeriodHom_mapCoeff`).
+For the group $`C^{\infty}(M, U(1))` of smooth circle-valued maps, the gauge group of a Hermitian
+line bundle, every homomorphism $`H_1(M; \mathbb{Z}) \to \mathbb{Z}` is the period homomorphism of a
+gauge transformation ({forward}`TauCeti.circlePeriodHom_surjective`). Together with the kernel
+computed in {name}`TauCeti.circlePeriodHom_eq_one_iff`, this identifies the group of components of
+the gauge group, $`C^{\infty}(M, U(1))` modulo the maps $`\exp(i(f))` with a smooth logarithm, with
+$`\operatorname{Hom}(H_1(M; \mathbb{Z}), \mathbb{Z})`. The gauge transformation is obtained from a
+closed real form $`\psi` with periods $`n` by applying
+{name (full := TauCeti.exists_mlogDeriv_coe_eq)}`exists_mlogDeriv_coe_eq` to $`2\pi i \psi`, whose
+periods are $`2\pi i n` because integration commutes with coefficient maps
+({name}`TauCeti.homologyPeriodHom_mapCoeff`).
 
-The form with periods `P` is built on the universal cover `UniversalCover x`, on which
-`π₁(M, x)` acts by deck transformations. There is a smooth function `F` on the cover with
-`F (g • p) = F p - P g` (`TauCeti.UniversalCover.exists_contMDiff_smul_eq_add` for `-P`, built
-from a partition of unity and local sections of the projection). Its differential `dF` is
-invariant under the deck transformations, so it is the pullback of a closed form `β` on `M`
-(`IsLocalDiffeomorph.exists_smoothForm_mpullback_eq_iff`). The integral of `β` along a loop `g`
-is the change of `F` along the lift of the loop, from the constant-path point to its translate by
-`g⁻¹` (`TauCeti.UniversalCover.apply_mk_eq_apply_mk_refl_add_pathClassIntegral`), which is `P g`.
+The form with periods $`P` is built on the universal cover {name}`TauCeti.UniversalCover` of $`x`,
+on which $`\pi_1(M, x)` acts by deck transformations. There is a smooth function $`F` on the cover
+with $`F (g \cdot p) = F p - P g` ({name}`TauCeti.UniversalCover.exists_contMDiff_smul_eq_add` for
+$`-P`, built from a partition of unity and local sections of the projection). Its differential $`dF`
+is invariant under the deck transformations, so it is the pullback of a closed form $`\beta` on $`M`
+({name}`IsLocalDiffeomorph.exists_smoothForm_mpullback_eq_iff`). The integral of $`\beta` along a
+loop $`g` is the change of $`F` along the lift of the loop, from the constant-path point to its
+translate by $`g^{-1}`
+({name}`TauCeti.UniversalCover.apply_mk_eq_apply_mk_refl_add_pathClassIntegral`), which is $`P(g)`.
 
 ## Main results
 
-* `TauCeti.exists_mem_closedForms_periodHom_eq`: every real homomorphism of the fundamental group
-  is the period homomorphism of a closed smooth `1`-form.
-* `TauCeti.deRhamCohomology.period_surjective`,
-  `TauCeti.deRhamCohomology.homologyPeriod_surjective`: the period maps on `H¹_dR(M)` are onto.
-* `TauCeti.deRhamCohomology.periodEquiv`, `TauCeti.deRhamCohomology.homologyPeriodEquiv`: the
-  periods identify `H¹_dR(M)` with `Hom(π₁(M, x), ℝ)` and with `Hom(H₁(M; ℤ), ℝ)`.
-* `TauCeti.circlePeriodHom_surjective`: every integral homomorphism of `H₁(M; ℤ)` is the period
-  homomorphism of a smooth circle-valued map, which can be chosen with value `1` at a given point
-  (`TauCeti.exists_circlePeriodHom_eq_and_apply_eq_one`).
+* {forward}`TauCeti.exists_mem_closedForms_periodHom_eq`: every real homomorphism of the fundamental
+  group is the period homomorphism of a closed smooth $`1`-form.
+* {forward}`TauCeti.deRhamCohomology.period_surjective`,
+  {forward}`TauCeti.deRhamCohomology.homologyPeriod_surjective`: the period maps on $`H^1_{dR}(M)`
+  are onto.
+* {forward}`TauCeti.deRhamCohomology.periodEquiv`,
+  {forward}`TauCeti.deRhamCohomology.homologyPeriodEquiv`: the periods identify $`H^1_{dR}(M)` with
+  $`\operatorname{Hom}(\pi_1(M, x), \mathbb{R})` and with
+  $`\operatorname{Hom}(H_1(M; \mathbb{Z}), \mathbb{R})`.
+* {forward}`TauCeti.circlePeriodHom_surjective`: every integral homomorphism of
+  $`H_1(M; \mathbb{Z})` is the period homomorphism of a smooth circle-valued map, which can be
+  chosen with value $`1` at a given point
+  ({forward}`TauCeti.exists_circlePeriodHom_eq_and_apply_eq_one`).
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+* John M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
   Springer, 2013, Chapter 18 (the de Rham theorem).
-* R. Bott and L. W. Tu, *Differential Forms in Algebraic Topology*, Graduate Texts in Mathematics
+* R. Bott and L. W. Tu, _Differential Forms in Algebraic Topology_, Graduate Texts in Mathematics
   82, Springer, 1982, §5.
 * J. W. Morgan, *The Seiberg–Witten equations and applications to the topology of smooth
   four-manifolds*, Mathematical Notes 44, Princeton University Press, 1996 (the components of the
@@ -78,9 +88,9 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} {M : Type*} [TopologicalSpace M]
   [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M] [PathConnectedSpace M]
 
-/-- **Closed one-forms with prescribed periods.** On a path-connected σ-compact manifold, every
-homomorphism `P` from the fundamental group at `x` to `ℝ` is the period homomorphism of a closed
-smooth real `1`-form. -/
+/-- *Closed one-forms with prescribed periods.* On a path-connected σ-compact manifold, every
+homomorphism {lean}`P` from the fundamental group at {lean}`x` to $`\mathbb{R}` is the period
+homomorphism of a closed smooth real $`1`-form. -/
 theorem exists_mem_closedForms_periodHom_eq (x : M) (P : Additive (FundamentalGroup M x) →+ ℝ) :
     ∃ φ ∈ closedForms I M 1, periodHom (φ : RoughForm I M ℝ 1) x = P := by
   let : LocallyPathConnectedSpace M := I.locallyPathConnectedSpace_of_chartedSpace M
@@ -130,16 +140,16 @@ theorem exists_mem_closedForms_periodHom_eq (x : M) (P : Additive (FundamentalGr
 
 namespace deRhamCohomology
 
-/-- On a path-connected σ-compact manifold, every real homomorphism of the fundamental group at `x`
-is the period homomorphism of a de Rham class. -/
+/-- On a path-connected σ-compact manifold, every real homomorphism of the fundamental group at
+{lean}`x` is the period homomorphism of a de Rham class. -/
 theorem period_surjective (x : M) : Function.Surjective (period (I := I) x) := fun P ↦ by
   obtain ⟨φ, hφ, hP⟩ := exists_mem_closedForms_periodHom_eq (I := I) x P
   exact ⟨mk I 1 ⟨φ, hφ⟩, by rw [period_mk, hP]⟩
 
 variable (I M) in
-/-- **The de Rham theorem in degree one, for the fundamental group.** On a path-connected
+/-- *The de Rham theorem in degree one, for the fundamental group.* On a path-connected
 σ-compact manifold, the periods identify the first de Rham cohomology with the real
-homomorphisms of the fundamental group at `x`. -/
+homomorphisms of the fundamental group at {lean}`x`. -/
 def periodEquiv (x : M) : deRhamCohomology I M 1 ≃ₗ[ℝ] (Additive (FundamentalGroup M x) →+ ℝ) :=
   LinearEquiv.ofBijective (period x) ⟨period_injective x, period_surjective x⟩
 
@@ -160,8 +170,8 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
 
 namespace deRhamCohomology
 
-/-- On a path-connected σ-compact manifold, every homomorphism `H₁(M; ℤ) → ℝ` is the period
-homomorphism of a de Rham class. -/
+/-- On a path-connected σ-compact manifold, every homomorphism $`H_1(M; \mathbb{Z}) \to \mathbb{R}`
+is the period homomorphism of a de Rham class. -/
 theorem homologyPeriod_surjective : Function.Surjective (homologyPeriod (I := I) (M := M)) := by
   intro h
   obtain ⟨x⟩ : Nonempty M := inferInstance
@@ -177,9 +187,9 @@ theorem homologyPeriod_surjective : Function.Surjective (homologyPeriod (I := I)
     AddEquiv.coe_toAddMonoidHom]
 
 variable (I M) in
-/-- **The de Rham theorem in degree one.** On a path-connected σ-compact manifold, the periods on
+/-- *The de Rham theorem in degree one.* On a path-connected σ-compact manifold, the periods on
 the first singular homology group identify the first de Rham cohomology with
-`Hom(H₁(M; ℤ), ℝ)`. -/
+$`\operatorname{Hom}(H_1(M; \mathbb{Z}), \mathbb{R})`. -/
 def homologyPeriodEquiv :
     deRhamCohomology I M 1 ≃ₗ[ℝ] (((singularChains ℤ).obj (.of M)).homology 1 →+ ℝ) :=
   LinearEquiv.ofBijective homologyPeriod ⟨homologyPeriod_injective, homologyPeriod_surjective⟩
@@ -189,7 +199,7 @@ theorem homologyPeriodEquiv_apply (c : deRhamCohomology I M 1) :
     homologyPeriodEquiv I M c = homologyPeriod c :=
   (rfl)
 
-/-- The class `(homologyPeriodEquiv I M).symm h` has the periods `h`. -/
+/-- The class {lean}`(homologyPeriodEquiv I M).symm h` has the periods {lean}`h`. -/
 @[simp]
 theorem homologyPeriod_homologyPeriodEquiv_symm_apply
     (h : ((singularChains ℤ).obj (.of M)).homology 1 →+ ℝ) :
@@ -198,11 +208,12 @@ theorem homologyPeriod_homologyPeriodEquiv_symm_apply
 
 end deRhamCohomology
 
-/-- **Every integral period homomorphism comes from a gauge transformation.** On a path-connected
-σ-compact manifold, every homomorphism `n : H₁(M; ℤ) → ℤ` is the period homomorphism of a smooth
-circle-valued map: `(2πi)⁻¹ ∫_c dlog u = n c` for every class `c`. Together with
-`TauCeti.circlePeriodHom_eq_one_iff`, this identifies the group of components of `C^∞(M, U(1))`,
-modulo the maps `exp (i f)` with a smooth logarithm, with `Hom(H₁(M; ℤ), ℤ)`. -/
+/-- *Every integral period homomorphism comes from a gauge transformation.* On a path-connected
+σ-compact manifold, every homomorphism $`n : H_1(M; \mathbb{Z}) \to \mathbb{Z}` is the period
+homomorphism of a smooth circle-valued map: $`(2\pi i)^{-1} \int_c \operatorname{dlog} u = n(c)` for
+every class $`c`. Together with {name}`TauCeti.circlePeriodHom_eq_one_iff`, this identifies the
+group of components of $`C^{\infty}(M, U(1))`, modulo the maps $`\exp(i(f))` with a smooth
+logarithm, with $`\operatorname{Hom}(H_1(M; \mathbb{Z}), \mathbb{Z})`. -/
 theorem circlePeriodHom_surjective : Function.Surjective (circlePeriodHom I M) := by
   intro n
   -- A closed real form `ψ` whose periods are the integers `n c`.
@@ -223,9 +234,9 @@ theorem circlePeriodHom_surjective : Function.Surjective (circlePeriodHom I M) :
     smul_eq_mul, L]
   ring
 
-/-- **Based maps with prescribed periods.** On a path-connected σ-compact manifold, every
-homomorphism `p : H₁(M; ℤ) → ℤ` is the period homomorphism of a smooth circle-valued map with
-value `1` at a given point. -/
+/-- *Based maps with prescribed periods.* On a path-connected σ-compact manifold, every homomorphism
+$`p : H_1(M; \mathbb{Z}) \to \mathbb{Z}` is the period homomorphism of a smooth circle-valued map
+with value $`1` at a given point. -/
 theorem exists_circlePeriodHom_eq_and_apply_eq_one (x₀ : M)
     (p : Multiplicative (((singularChains ℤ).obj (.of M)).homology 1 →+ ℤ)) :
     ∃ u : C^∞⟮I, M; 𝓡 1, Circle⟯, circlePeriodHom I M u = p ∧ u x₀ = 1 := by

@@ -20,110 +20,122 @@ import TauCeti.Geometry.Manifold.DifferentialForm.Regularity
 import TauCeti.Geometry.Manifold.Instances.Icc
 import TauCeti.LinearAlgebra.Determinant.Basic
 import TauCeti.LinearAlgebra.Determinant.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrals of two-forms over rectangles and their homotopy invariance
 
-The integral of a two-form `φ` on a manifold `M` over a map `u : ℝ × ℝ → M` on the rectangle with
-opposite corners `a` and `b` is
+The integral of a two-form $`\varphi` on a manifold $`M` over a map
+$`u : \mathbb{R} \times \mathbb{R} \to M` on the rectangle with opposite corners $`a` and $`b` is
 
-`∫_u φ = ∫_{a.1}^{b.1} ∫_{a.2}^{b.2} φ_{u(s, t)}(∂_s u, ∂_t u) dt ds`,
+$`\int_u \varphi = \int_{a_1}^{b_1} \int_{a_2}^{b_2} \varphi_{u(s, t)}(\partial_s u, \partial_t u) \, dt \, ds`,
 
-the iterated integral of the pullback `u^* φ` against the coordinate orientation of the plane
-(`TauCeti.rectangleIntegral`). For a symplectic form this is the symplectic area of `u`. When
-`u(s, ·)` is a loop for every `s`, so that `u` is a cylinder between the loops `u(a.1, ·)` and
-`u(b.1, ·)`, it is the area term `∫ ū^* ω` of the Hamiltonian action functional on the free loop
-space, in which `ū` joins a loop to a reference loop; and when one of these loops is constant,
-`u` is a cap of the other.
+the iterated integral of the pullback $`u^* \varphi` against the coordinate orientation of the plane
+({forward}`TauCeti.rectangleIntegral`). For a symplectic form this is the symplectic area of $`u`.
+When $`u(s, \cdot)` is a loop for every $`s`, so that $`u` is a cylinder between the loops
+$`u(a_1, \cdot)` and $`u(b_1, \cdot)`, it is the area term $`\int \bar{u}^* \omega` of the
+Hamiltonian action functional on the free loop space, in which {forward_lean}`ū` joins a loop to a
+reference loop; and when one of these loops is constant, $`u` is a cap of the other.
 
-The basic property of these integrals is **Stokes' formula for a homotopy**. Let `φ` be closed and
-let `Φ : (ℝ × ℝ) × ℝ → M` be a `C²` family of maps `Φ(·, c)` of the plane. The integral of the
-closed form `Φ^* φ` over the boundary of the cube `[a, b] × [0, 1]` vanishes, so the difference of
-the integrals over the top face `Φ(·, 1)` and the bottom face `Φ(·, 0)` is a signed sum of the
-integrals over the four side faces, swept out by the four edges of the rectangle during the
-homotopy (`TauCeti.rectangleIntegral_sub_rectangleIntegral_eq_sides`). A side face contributes
-nothing when it is degenerate: when its edge stays fixed during the homotopy, or remains a
-constant path. Indeed the integral over any map that only depends on one of the two coordinates
-vanishes (`TauCeti.rectangleIntegral_comp_fst`, `TauCeti.rectangleIntegral_comp_snd`). Hence the
-integral over a cylinder is invariant under homotopies through cylinders whose boundary loops are
-each either fixed or constant (`TauCeti.rectangleIntegral_eq_of_homotopy`). This covers homotopies
-of cylinders relative to their boundary loops, homotopies of caps relative to the capped loop, and
-homotopies of spheres presented as cylinders between constant loops. More generally, the edge
-`t = b.2` may be the image of the edge `t = a.2` under a map `f` with `f^* φ = φ`, so that each
-`t ↦ Φ((s, t), c)` is an `f`-seamed path: the two side faces swept out by these edges then have the
-same integral (`TauCeti.rectangleIntegral_eq_of_seamedHomotopy`). It is the analytic input for
-showing that the Hamiltonian action of a loop, or of a path seamed by a symplectomorphism, does
-not depend on the choice of cylinder or cap within a homotopy class.
+The basic property of these integrals is *Stokes' formula for a homotopy*. Let $`\varphi` be closed
+and let $`\Phi : (\mathbb{R} \times \mathbb{R}) \times \mathbb{R} \to M` be a $`C^2` family of maps
+$`\Phi(\cdot, c)` of the plane. The integral of the closed form $`\Phi^* \varphi` over the boundary
+of the cube $`[a, b] \times [0, 1]` vanishes, so the difference of the integrals over the top face
+$`\Phi(\cdot, 1)` and the bottom face $`\Phi(\cdot, 0)` is a signed sum of the integrals over the
+four side faces, swept out by the four edges of the rectangle during the homotopy
+({forward}`TauCeti.rectangleIntegral_sub_rectangleIntegral_eq_sides`). A side face contributes
+nothing when it is degenerate: when its edge stays fixed during the homotopy, or remains a constant
+path. Indeed the integral over any map that only depends on one of the two coordinates vanishes
+({forward}`TauCeti.rectangleIntegral_comp_fst`, {forward}`TauCeti.rectangleIntegral_comp_snd`).
+Hence the integral over a cylinder is invariant under homotopies through cylinders whose boundary
+loops are each either fixed or constant ({forward}`TauCeti.rectangleIntegral_eq_of_homotopy`). This
+covers homotopies of cylinders relative to their boundary loops, homotopies of caps relative to the
+capped loop, and homotopies of spheres presented as cylinders between constant loops. More
+generally, the edge $`t = b_2` may be the image of the edge $`t = a_2` under a map $`f` with
+$`f^* \varphi = \varphi`, so that each $`t \mapsto \Phi((s, t), c)` is an $`f`-seamed path: the two
+side faces swept out by these edges then have the same integral
+({forward}`TauCeti.rectangleIntegral_eq_of_seamedHomotopy`). It is the analytic input for showing
+that the Hamiltonian action of a loop, or of a path seamed by a symplectomorphism, does not depend
+on the choice of cylinder or cap within a homotopy class.
 
-This is the two-dimensional analogue of the line integral `TauCeti.pathIntegral`: it integrates
-along an arbitrary map of the plane, without the integrability conditions of the integral of a top
-form over the rectangle manifold. Like the line integral, it is additive over adjacent rectangles
-(`TauCeti.rectangleIntegral_add_adjacent_fst`, in `Integration.Cylinder`), invariant under `C¹`
-reparametrization (`TauCeti.rectangleIntegral_comp_prodMap`, in the first coordinate, and
-`TauCeti.rectangleIntegral_comp_prodMap_of_contDiff` for a `C¹` function) and under translation
-of the plane together with the rectangle (`TauCeti.rectangleIntegral_comp_add_right`), and the two
-are
-related by Stokes' formula: the integral of an exact form `dα` over a map of a rectangle is the
-signed sum of the line integrals of `α` along the images of the four edges
-(`TauCeti.rectangleIntegral_mextDeriv`).
+This is the two-dimensional analogue of the line integral {name}`TauCeti.pathIntegral`: it
+integrates along an arbitrary map of the plane, without the integrability conditions of the integral
+of a top form over the rectangle manifold. Like the line integral, it is additive over adjacent
+rectangles
+({name (scope := "TauCeti.Geometry.Manifold.DifferentialForm.Integration.Cylinder")}`TauCeti.rectangleIntegral_add_adjacent_fst`,
+in the Cylinder integration module), invariant under $`C^1` reparametrization
+({forward}`TauCeti.rectangleIntegral_comp_prodMap`, in the first coordinate, and
+{forward}`TauCeti.rectangleIntegral_comp_prodMap_of_contDiff` for a $`C^1` function) and under
+translation of the plane together with the rectangle
+({forward}`TauCeti.rectangleIntegral_comp_add_right`), and the two are related by Stokes' formula:
+the integral of an exact form $`d\alpha` over a map of a rectangle is the signed sum of the line
+integrals of $`\alpha` along the images of the four edges
+({forward}`TauCeti.rectangleIntegral_mextDeriv`).
 
-The proof pulls `φ` back to the flat form `ψ = Φ^* φ` on `(ℝ × ℝ) × ℝ`, which is closed because
-pullback commutes with the exterior derivative, and expresses the integral over each face of the
-cube as an iterated integral of `ψ` by the chain rule. The flat statement is Stokes' formula on the
-boundary of a cube (`TauCeti.integral2_slice_sub_eq_sides`), proved with the cylinder homotopy
-operator and Stokes' formula on a rectangle; no Stokes theorem on a manifold with corners is used.
+The proof pulls $`\varphi` back to the flat form $`\psi = \Phi^* \varphi` on
+$`(\mathbb{R} \times \mathbb{R}) \times \mathbb{R}`, which is closed because pullback commutes with
+the exterior derivative, and expresses the integral over each face of the cube as an iterated
+integral of $`\psi` by the chain rule. The flat statement is Stokes' formula on the boundary of a
+cube ({name}`TauCeti.integral2_slice_sub_eq_sides`), proved with the cylinder homotopy operator and
+Stokes' formula on a rectangle; no Stokes theorem on a manifold with corners is used.
 
-The homotopy operator `h` of the cylinder `M × [0, 1]` (`TauCeti.homotopyOperator`) is related to
-these integrals by the rectangle swept out by a curve: for a continuous two-form `β` on the
-cylinder and a curve `γ`, the line integral of `h β` along `γ` is minus the integral of `β` over
-`(s, t) ↦ (γ s, t)` (`TauCeti.pathIntegral_homotopyOperator`), the sign recording that `h`
-contracts with `∂ₜ` first.
+The homotopy operator $`h` of the cylinder $`M \times [0, 1]` ({name}`TauCeti.homotopyOperator`) is
+related to these integrals by the rectangle swept out by a curve: for a continuous two-form $`\beta`
+on the cylinder and a curve $`\gamma`, the line integral of $`h \beta` along $`\gamma` is minus the
+integral of $`\beta` over $`(s, t) \mapsto (\gamma s, t)`
+({forward}`TauCeti.pathIntegral_homotopyOperator`), the sign recording that $`h` contracts with
+$`\partial_t` first.
 
 ## Main definitions
 
-* `TauCeti.rectangleIntegral φ u a b`: the integral of the two-form `φ` over the map `u` on the
-  rectangle with opposite corners `a` and `b`.
+* {forward_lean}`TauCeti.rectangleIntegral φ u a b`: the integral of the two-form $`\varphi` over
+  the map $`u` on the rectangle with opposite corners $`a` and $`b`.
 
 ## Main results
 
-* `TauCeti.IsSmoothForm.setIntegral_eq_rectangleIntegral`: for a continuous form and a `C¹` map,
-  the integral is the integral of `φ_{u(z)}(∂_s u, ∂_t u)` over the rectangle (Fubini).
-* `TauCeti.rectangleIntegral_mpullback`: naturality under pullback of forms.
-* `TauCeti.rectangleIntegral_congr`: the integral only depends on the map on the closed rectangle.
-* `TauCeti.rectangleIntegral_comp_fst`, `TauCeti.rectangleIntegral_comp_snd`: the integral over a
-  map depending on only one coordinate vanishes.
-* `TauCeti.rectangleIntegral_const`: the integral over a constant map vanishes.
-* `TauCeti.rectangleIntegral_comp_real`: the integral over a map factoring through a
+* {forward}`TauCeti.IsSmoothForm.setIntegral_eq_rectangleIntegral`: for a continuous form and a
+  $`C^1` map, the integral is the integral of $`\varphi_{u(z)}(\partial_s u, \partial_t u)` over the
+  rectangle (Fubini).
+* {forward}`TauCeti.rectangleIntegral_mpullback`: naturality under pullback of forms.
+* {forward}`TauCeti.rectangleIntegral_congr`: the integral only depends on the map on the closed
+  rectangle.
+* {forward}`TauCeti.rectangleIntegral_comp_fst`, {forward}`TauCeti.rectangleIntegral_comp_snd`: the
+  integral over a map depending on only one coordinate vanishes.
+* {forward}`TauCeti.rectangleIntegral_const`: the integral over a constant map vanishes.
+* {forward}`TauCeti.rectangleIntegral_comp_real`: the integral over a map factoring through a
   differentiable real function vanishes.
-* `TauCeti.mpullback_comp_apply_eq_det_smul`: the integrand along `u ∘ v`, for a map `v` of the
-  plane, is the integrand along `u` scaled by the Jacobian determinant of `v`.
-* `TauCeti.rectangleIntegral_comp_eq_zero_of_det_eq_zero`: the integral over `u ∘ v` vanishes
-  when the Jacobian determinant of `v` does, and
-  `TauCeti.rectangleIntegral_comp_eq_zero_of_sq_add_sq_eq` when `v` factors through a circle of
-  the plane.
-* `TauCeti.rectangleIntegral_comp_prodMap`: reparametrization invariance in the first coordinate,
-  and `TauCeti.rectangleIntegral_comp_prodMap_of_contDiff` for a `C¹` change of parameter;
-  `TauCeti.rectangleIntegral_comp_prodMap_of_contMDiffOn` for a map only `C¹` on an open set
-  containing a rectangle into whose first factor `σ` maps `[[a.1, b.1]]`.
-* `TauCeti.rectangleIntegral_mextDeriv`: Stokes' formula for the integral of an exact form, in
-  terms of line integrals along the edges.
-* `TauCeti.rectangleIntegral_sub_rectangleIntegral_eq_sides`: Stokes' formula for a homotopy of
-  maps of a rectangle, for a closed form.
-* `TauCeti.rectangleIntegral_eq_of_seamedHomotopy`: homotopy invariance of the integral of a
-  closed form `φ` over a map whose edge `t = b.2` is the image of its edge `t = a.2` under a map
-  preserving `φ`, with boundary paths that stay fixed or constant.
-* `TauCeti.rectangleIntegral_eq_of_homotopy`: homotopy invariance of the integral of a closed form
-  over a cylinder whose boundary loops stay fixed or constant.
-* `TauCeti.pathIntegral_homotopyOperator`: the line integral of the homotopy operator along a
-  curve is minus the integral over the rectangle the curve sweeps in the time direction.
+* {forward}`TauCeti.mpullback_comp_apply_eq_det_smul`: the integrand along $`u \circ v`, for a map
+  $`v` of the plane, is the integrand along $`u` scaled by the Jacobian determinant of $`v`.
+* {forward}`TauCeti.rectangleIntegral_comp_eq_zero_of_det_eq_zero`: the integral over $`u \circ v`
+  vanishes when the Jacobian determinant of $`v` does, and
+  {forward}`TauCeti.rectangleIntegral_comp_eq_zero_of_sq_add_sq_eq` when $`v` factors through a
+  circle of the plane.
+* {forward}`TauCeti.rectangleIntegral_comp_prodMap`: reparametrization invariance in the first
+  coordinate, and {forward}`TauCeti.rectangleIntegral_comp_prodMap_of_contDiff` for a $`C^1` change
+  of parameter; {forward}`TauCeti.rectangleIntegral_comp_prodMap_of_contMDiffOn` for a map only
+  $`C^1` on an open set containing a rectangle into whose first factor $`\sigma` maps
+  $`[[a_1, b_1]]`.
+* {forward}`TauCeti.rectangleIntegral_mextDeriv`: Stokes' formula for the integral of an exact form,
+  in terms of line integrals along the edges.
+* {forward}`TauCeti.rectangleIntegral_sub_rectangleIntegral_eq_sides`: Stokes' formula for a
+  homotopy of maps of a rectangle, for a closed form.
+* {forward}`TauCeti.rectangleIntegral_eq_of_seamedHomotopy`: homotopy invariance of the integral of
+  a closed form $`\varphi` over a map whose edge $`t = b_2` is the image of its edge $`t = a_2`
+  under a map preserving $`\varphi`, with boundary paths that stay fixed or constant.
+* {forward}`TauCeti.rectangleIntegral_eq_of_homotopy`: homotopy invariance of the integral of a
+  closed form over a cylinder whose boundary loops stay fixed or constant.
+* {forward}`TauCeti.pathIntegral_homotopyOperator`: the line integral of the homotopy operator along
+  a curve is minus the integral over the rectangle the curve sweeps in the time direction.
 
 ## References
 
-* R. Bott and L. W. Tu, *Differential Forms in Algebraic Topology*, GTM 82, Springer, 1982, §4
+* R. Bott and L. W. Tu, _Differential Forms in Algebraic Topology_, GTM 82, Springer, 1982, §4
   (the homotopy operator and homotopy invariance).
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS, 2012,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS, 2012,
   the chapter on Floer homology (the symplectic action and its dependence on the cylinder).
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 1 (the action functional on contractible loops).
 -/
 
@@ -140,21 +152,23 @@ variable {E H M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topologic
   {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- The integral of a two-form `φ` over a map `u : ℝ × ℝ → M` on the rectangle with opposite
-corners `a` and `b`, oriented by the coordinates `(s, t)` of the plane: the iterated integral
-`∫_{a.1}^{b.1} ∫_{a.2}^{b.2} φ_{u(s, t)}(∂_s u, ∂_t u) dt ds` of the pullback `u^* φ` evaluated on
-the coordinate vectors. Exchanging the two corners in one coordinate changes its sign. -/
+/-- The integral of a two-form {lean}`φ` over a map $`u : \mathbb{R} \times \mathbb{R} \to M` on the
+rectangle with opposite corners {lean}`a` and {lean}`b`, oriented by the coordinates $`(s, t)` of
+the plane: the iterated integral
+$`\int_{a_1}^{b_1} \int_{a_2}^{b_2} \varphi_{u(s, t)}(\partial_s u, \partial_t u) \, dt \, ds` of
+the pullback $`u^* \varphi` evaluated on the coordinate vectors. Exchanging the two corners in one
+coordinate changes its sign. -/
 def rectangleIntegral (φ : RoughForm I M F 2) (u : ℝ × ℝ → M) (a b : ℝ × ℝ) : F :=
   ∫ s in a.1..b.1, ∫ t in a.2..b.2, mpullback 𝓘(ℝ, ℝ × ℝ) I u φ (s, t) ![(1, 0), (0, 1)]
 
-/-- The defining formula of `TauCeti.rectangleIntegral`. -/
+/-- The defining formula of {name}`TauCeti.rectangleIntegral`. -/
 theorem rectangleIntegral_def (φ : RoughForm I M F 2) (u : ℝ × ℝ → M) (a b : ℝ × ℝ) :
     rectangleIntegral φ u a b =
       ∫ s in a.1..b.1, ∫ t in a.2..b.2, mpullback 𝓘(ℝ, ℝ × ℝ) I u φ (s, t) ![(1, 0), (0, 1)] :=
   (rfl)
 
-/-- The integral over a map `u` is the iterated integral of `φ` on the partial derivatives
-of `u`. -/
+/-- The integral over a map {lean}`u` is the iterated integral of {lean}`φ` on the partial
+derivatives of {lean}`u`. -/
 theorem rectangleIntegral_eq (φ : RoughForm I M F 2) (u : ℝ × ℝ → M) (a b : ℝ × ℝ) :
     rectangleIntegral φ u a b = ∫ s in a.1..b.1, ∫ t in a.2..b.2,
       φ (u (s, t)) ![mfderiv 𝓘(ℝ, ℝ × ℝ) I u (s, t) (1, 0),
@@ -165,8 +179,8 @@ theorem rectangleIntegral_eq (φ : RoughForm I M F 2) (u : ℝ × ℝ → M) (a 
   funext i
   fin_cases i <;> rfl
 
-/-- The integrand `φ_{f(z)}(∂_s f, ∂_t f)` of the integral over `f` at `z` only depends on the
-germ of `f` at `z`. -/
+/-- The integrand $`\varphi_{f(z)}(\partial_s f, \partial_t f)` of the integral over {lean}`f` at
+{lean}`z` only depends on the germ of {lean}`f` at {lean}`z`. -/
 theorem apply_mfderiv_congr_of_eventuallyEq (φ : RoughForm I M F 2) {f g : ℝ × ℝ → M}
     {z : ℝ × ℝ} (h : f =ᶠ[𝓝 z] g) :
     φ (f z) ![mfderiv 𝓘(ℝ, ℝ × ℝ) I f z (1, 0), mfderiv 𝓘(ℝ, ℝ × ℝ) I f z (0, 1)] =
@@ -175,17 +189,18 @@ theorem apply_mfderiv_congr_of_eventuallyEq (φ : RoughForm I M F 2) {f g : ℝ 
     ((congrArg (fun η ↦ η ![(1, 0), (0, 1)]) (h.mpullback_eq (I := 𝓘(ℝ, ℝ × ℝ)) φ)).trans
       (mpullback_apply_pair (I := 𝓘(ℝ, ℝ × ℝ)) g φ z (1, 0) (0, 1)))
 
-/-- The integrand `φ_{f(z)}(∂_s f, ∂_t f)` of the integral over `f` only depends on the germ of
-`f`: on a measurable set near each point of which `f` and `g` agree, the integrands of `f` and `g`
-have the same integral. -/
+/-- The integrand $`\varphi_{f(z)}(\partial_s f, \partial_t f)` of the integral over {lean}`f` only
+depends on the germ of {lean}`f`: on a measurable set near each point of which {lean}`f` and
+{lean}`g` agree, the integrands of {lean}`f` and {lean}`g` have the same integral. -/
 theorem setIntegral_apply_mfderiv_congr (φ : RoughForm I M F 2) {f g : ℝ × ℝ → M}
     {s : Set (ℝ × ℝ)} (hs : MeasurableSet s) (h : ∀ z ∈ s, f =ᶠ[𝓝 z] g) :
     ∫ z in s, φ (f z) ![mfderiv 𝓘(ℝ, ℝ × ℝ) I f z (1, 0), mfderiv 𝓘(ℝ, ℝ × ℝ) I f z (0, 1)] =
       ∫ z in s, φ (g z) ![mfderiv 𝓘(ℝ, ℝ × ℝ) I g z (1, 0), mfderiv 𝓘(ℝ, ℝ × ℝ) I g z (0, 1)] :=
   setIntegral_congr_fun hs fun z hz ↦ apply_mfderiv_congr_of_eventuallyEq φ (h z hz)
 
-/-- For a continuous form `φ` and a `C¹` map `u`, the integral over `u` on a rectangle is, by
-Fubini, the integral of `φ_{u(z)}(∂_s u, ∂_t u)` over the rectangle. -/
+/-- For a continuous form {lean}`φ` and a $`C^1` map {lean}`u`, the integral over {lean}`u` on a
+rectangle is, by Fubini, the integral of $`\varphi_{u(z)}(\partial_s u, \partial_t u)` over the
+rectangle. -/
 theorem IsSmoothForm.setIntegral_eq_rectangleIntegral [IsManifold I 1 M] {φ : RoughForm I M F 2}
     (hφ : IsSmoothForm I 0 φ) {u : ℝ × ℝ → M}
     (hu : ContMDiff 𝓘(ℝ, ℝ × ℝ) I 1 u) {a b : ℝ × ℝ} (hab : a ≤ b) :
@@ -229,10 +244,11 @@ theorem rectangleIntegral_congr {φ : RoughForm I M F 2} {u v : ℝ × ℝ → M
   exact congrFun (congrArg DFunLike.coe ((Filter.eventuallyEq_of_mem hmem
     (h.mono (prod_mono Ioo_subset_Icc_self Ioo_subset_Icc_self))).mpullback_eq φ)) _
 
-/-- For a continuous form `φ` and a map `u` which agrees on a closed rectangle with a `C¹` map of
-the plane, the integral over `u` on the rectangle is the integral of `φ_{u(z)}(∂_s u, ∂_t u)` over
-the rectangle. The map `u` itself need only be differentiable in the interior of the rectangle, as
-for a map read through a chart that is only defined up to the boundary. -/
+/-- For a continuous form {lean}`φ` and a map {lean}`u` which agrees on a closed rectangle with a
+$`C^1` map of the plane, the integral over {lean}`u` on the rectangle is the integral of
+$`\varphi_{u(z)}(\partial_s u, \partial_t u)` over the rectangle. The map {lean}`u` itself need only
+be differentiable in the interior of the rectangle, as for a map read through a chart that is only
+defined up to the boundary. -/
 theorem IsSmoothForm.setIntegral_eq_rectangleIntegral_of_eqOn [IsManifold I 1 M]
     {φ : RoughForm I M F 2} (hφ : IsSmoothForm I 0 φ) {u v : ℝ × ℝ → M}
     (hv : ContMDiff 𝓘(ℝ, ℝ × ℝ) I 1 v) {a b : ℝ × ℝ} (hab : a ≤ b) (h : EqOn u v (Icc a b)) :
@@ -277,8 +293,8 @@ theorem rectangleIntegral_smul {𝕜 : Type*} [NontriviallyNormedField 𝕜] [No
   simp [rectangleIntegral_eq, intervalIntegral.integral_smul]
 
 /-- The integral of a sum of forms is the sum of the integrals, as soon as, for both forms, the
-inner integrands are interval integrable for every `s` between `a.1` and `b.1` and the inner
-integrals are interval integrable in `s`. -/
+inner integrands are interval integrable for every $`s` between {lean}`a.1` and {lean}`b.1` and the
+inner integrals are interval integrable in $`s`. -/
 theorem rectangleIntegral_add {φ ψ : RoughForm I M F 2} {u : ℝ × ℝ → M} {a b : ℝ × ℝ}
     (hφ : ∀ s ∈ [[a.1, b.1]], IntervalIntegrable
       (fun t ↦ mpullback 𝓘(ℝ, ℝ × ℝ) I u φ (s, t) ![(1, 0), (0, 1)]) volume a.2 b.2)
@@ -295,8 +311,8 @@ theorem rectangleIntegral_add {φ ψ : RoughForm I M F 2} {u : ℝ × ℝ → M}
   exact intervalIntegral.integral_congr fun s hs ↦ intervalIntegral.integral_add (hφ s hs) (hψ s hs)
 
 /-- The integral of a difference of forms is the difference of the integrals, as soon as, for both
-forms, the inner integrands are interval integrable for every `s` between `a.1` and `b.1` and the
-inner integrals are interval integrable in `s`. -/
+forms, the inner integrands are interval integrable for every $`s` between {lean}`a.1` and
+{lean}`b.1` and the inner integrals are interval integrable in $`s`. -/
 theorem rectangleIntegral_sub {φ ψ : RoughForm I M F 2} {u : ℝ × ℝ → M} {a b : ℝ × ℝ}
     (hφ : ∀ s ∈ [[a.1, b.1]], IntervalIntegrable
       (fun t ↦ mpullback 𝓘(ℝ, ℝ × ℝ) I u φ (s, t) ![(1, 0), (0, 1)]) volume a.2 b.2)
@@ -360,10 +376,10 @@ theorem rectangleIntegral_const (φ : RoughForm I M F 2) (x : M) (a b : ℝ × �
     rectangleIntegral φ (fun _ ↦ x) a b = 0 :=
   rectangleIntegral_comp_fst φ (fun _ ↦ x) a b
 
-/-- The integral of a two-form over a map `γ ∘ Θ` that factors through a differentiable function
-`Θ : ℝ × ℝ → ℝ` and a differentiable curve `γ` vanishes: both partial derivatives of `γ ∘ Θ` are
-multiples of the velocity of `γ`. For instance a homotopy of loops running inside a circle has
-zero area. -/
+/-- The integral of a two-form over a map $`\gamma \circ \Theta` that factors through a
+differentiable function $`\Theta : \mathbb{R} \times \mathbb{R} \to \mathbb{R}` and a differentiable
+curve {lean}`γ` vanishes: both partial derivatives of $`\gamma \circ \Theta` are multiples of the
+velocity of {lean}`γ`. For instance a homotopy of loops running inside a circle has zero area. -/
 theorem rectangleIntegral_comp_real (φ : RoughForm I M F 2) {γ : ℝ → M} {Θ : ℝ × ℝ → ℝ}
     (hγ : MDifferentiable 𝓘(ℝ) I γ) (hΘ : Differentiable ℝ Θ) (a b : ℝ × ℝ) :
     rectangleIntegral φ (γ ∘ Θ) a b = 0 := by
@@ -375,9 +391,9 @@ theorem rectangleIntegral_comp_real (φ : RoughForm I M F 2) {γ : ℝ → M} {�
     rfl
   simp [rectangleIntegral_def, h]
 
-/-- **The Jacobian of a map of the plane.** The integrand of `TauCeti.rectangleIntegral` along
-`u ∘ v`, for a map `v` of the plane with derivative `A` at `z`, is the integrand along `u` at
-`v z`, scaled by the Jacobian determinant `det A`. -/
+/-- *The Jacobian of a map of the plane.* The integrand of {name}`TauCeti.rectangleIntegral` along
+$`u \circ v`, for a map {lean}`v` of the plane with derivative {lean}`A` at {lean}`z`, is the
+integrand along {lean}`u` at {lean}`v z`, scaled by the Jacobian determinant $`\det A`. -/
 theorem mpullback_comp_apply_eq_det_smul (φ : RoughForm I M F 2) {u : ℝ × ℝ → M}
     {v : ℝ × ℝ → ℝ × ℝ} {A : ℝ × ℝ →L[ℝ] ℝ × ℝ} {z : ℝ × ℝ} (hv : HasFDerivAt v A z)
     (hu : MDifferentiableAt 𝓘(ℝ, ℝ × ℝ) I u (v z)) :
@@ -393,8 +409,8 @@ theorem mpullback_comp_apply_eq_det_smul (φ : RoughForm I M F 2) {u : ℝ × �
     (A : ℝ × ℝ →ₗ[ℝ] ℝ × ℝ)) ![(1, 0), (0, 1)])
   rwa [AlternatingMap.compLinearMap_apply, smul_apply] at h
 
-/-- The integral of a two-form over `u ∘ v` vanishes when the Jacobian determinant of the map `v`
-of the plane vanishes everywhere, and `u` is differentiable along it. -/
+/-- The integral of a two-form over $`u \circ v` vanishes when the Jacobian determinant of the map
+{lean}`v` of the plane vanishes everywhere, and {lean}`u` is differentiable along it. -/
 theorem rectangleIntegral_comp_eq_zero_of_det_eq_zero (φ : RoughForm I M F 2) {u : ℝ × ℝ → M}
     {v : ℝ × ℝ → ℝ × ℝ} (hv : Differentiable ℝ v) (hdet : ∀ z, (fderiv ℝ v z).det = 0)
     (hu : ∀ z, MDifferentiableAt 𝓘(ℝ, ℝ × ℝ) I u (v z)) (a b : ℝ × ℝ) :
@@ -403,10 +419,10 @@ theorem rectangleIntegral_comp_eq_zero_of_det_eq_zero (φ : RoughForm I M F 2) {
     rw [mpullback_comp_apply_eq_det_smul φ (hv z).hasFDerivAt (hu z), hdet z, zero_smul]
   simp [rectangleIntegral_def, h]
 
-/-- The integral of a two-form over `u ∘ v` vanishes when `v` maps the plane into a circle
-`x² + y² = r` about the origin of `ℝ × ℝ`, and `u` is differentiable along it: both partial
-derivatives of `v` are then tangent to the circle, hence parallel, so the Jacobian determinant of
-`v` vanishes. -/
+/-- The integral of a two-form over $`u \circ v` vanishes when {lean}`v` maps the plane into a
+circle $`x^2 + y^2 = r` about the origin of $`\mathbb{R} \times \mathbb{R}`, and {lean}`u` is
+differentiable along it: both partial derivatives of {lean}`v` are then tangent to the circle, hence
+parallel, so the Jacobian determinant of {lean}`v` vanishes. -/
 theorem rectangleIntegral_comp_eq_zero_of_sq_add_sq_eq (φ : RoughForm I M F 2) {u : ℝ × ℝ → M}
     {v : ℝ × ℝ → ℝ × ℝ} {r : ℝ} (hv : Differentiable ℝ v)
     (hr : ∀ z, (v z).1 ^ 2 + (v z).2 ^ 2 = r)
@@ -442,8 +458,9 @@ theorem rectangleIntegral_comp_eq_zero_of_sq_add_sq_eq (φ : RoughForm I M F 2) 
     linear_combination ((v z).1 * (A (0, 1)).2 - (v z).2 * (A (0, 1)).1) * htan (1, 0) -
       ((v z).1 * (A (1, 0)).2 - (v z).2 * (A (1, 0)).1) * htan (0, 1)
 
-/-- The integrand of `TauCeti.rectangleIntegral` along `u ∘ Prod.map σ τ` is the integrand along
-`u` at the image point, scaled by the product of the derivatives of `σ` and `τ`. -/
+/-- The integrand of {name}`TauCeti.rectangleIntegral` along {lean}`u ∘ Prod.map σ τ` is the
+integrand along {lean}`u` at the image point, scaled by the product of the derivatives of {lean}`σ`
+and {lean}`τ`. -/
 theorem mpullback_comp_prodMap_apply (φ : RoughForm I M F 2) {u : ℝ × ℝ → M} {σ τ : ℝ → ℝ}
     {σ' τ' s t : ℝ} (hσ : HasDerivAt σ σ' s) (hτ : HasDerivAt τ τ' t)
     (hu : MDifferentiableAt 𝓘(ℝ, ℝ × ℝ) I u (σ s, τ t)) :
@@ -458,9 +475,9 @@ theorem mpullback_comp_prodMap_apply (φ : RoughForm I M F 2) {u : ℝ × ℝ �
     ContinuousLinearMap.coe_coe]
   simp [A]
 
-/-- **Translation invariance.** For a differentiable map `u` of the plane, the integral over the
-translate `z ↦ u (z + c)` on the rectangle with corners `a` and `b` is the integral over `u` on the
-translated rectangle with corners `a + c` and `b + c`. -/
+/-- *Translation invariance.* For a differentiable map {lean}`u` of the plane, the integral over the
+translate $`z \mapsto u (z + c)` on the rectangle with corners {lean}`a` and {lean}`b` is the
+integral over {lean}`u` on the translated rectangle with corners $`a + c` and $`b + c`. -/
 theorem rectangleIntegral_comp_add_right (φ : RoughForm I M F 2) {u : ℝ × ℝ → M}
     (hu : MDifferentiable 𝓘(ℝ, ℝ × ℝ) I u) (c a b : ℝ × ℝ) :
     rectangleIntegral φ (fun z ↦ u (z + c)) a b = rectangleIntegral φ u (a + c) (b + c) := by
@@ -480,8 +497,8 @@ section Continuous
 
 variable [IsManifold I 1 M]
 
-/-- For a continuous form and a `C¹` map of the plane, the inner integral defining
-`TauCeti.rectangleIntegral` is a continuous function of the first coordinate. -/
+/-- For a continuous form and a $`C^1` map of the plane, the inner integral defining
+{name}`TauCeti.rectangleIntegral` is a continuous function of the first coordinate. -/
 theorem continuous_integral_mpullback {φ : RoughForm I M F 2}
     (hφ : IsSmoothForm I 0 φ) {u : ℝ × ℝ → M} (hu : ContMDiff 𝓘(ℝ, ℝ × ℝ) I 1 u) (c d : ℝ) :
     Continuous fun s ↦ ∫ t in c..d, mpullback 𝓘(ℝ, ℝ × ℝ) I u φ (s, t) ![(1, 0), (0, 1)] :=
@@ -489,9 +506,9 @@ theorem continuous_integral_mpullback {φ : RoughForm I M F 2}
   intervalIntegral.continuous_parametric_intervalIntegral_of_continuous' (μ := volume)
     ((hφ.continuous_mpullback_apply hu ![(1, 0), (0, 1)]).congr fun _ ↦ rfl) c d
 
-/-- For a continuous form and a map `C¹` on an open set `U` containing the rectangle
-`[[c, d]] × [[a, b]]`, the inner integral defining `TauCeti.rectangleIntegral` is continuous in the
-first coordinate on `[[c, d]]`. -/
+/-- For a continuous form and a map $`C^1` on an open set {lean}`U` containing the rectangle
+$`[[c, d]] \times [[a, b]]`, the inner integral defining {name}`TauCeti.rectangleIntegral` is
+continuous in the first coordinate on $`[[c, d]]`. -/
 theorem continuousOn_integral_mpullback {φ : RoughForm I M F 2} (hφ : IsSmoothForm I 0 φ)
     {u : ℝ × ℝ → M} {U : Set (ℝ × ℝ)} (hU : IsOpen U) (hu : ContMDiffOn 𝓘(ℝ, ℝ × ℝ) I 1 u U)
     {a b c d : ℝ} (hcd : [[c, d]] ×ˢ [[a, b]] ⊆ U) :
@@ -516,11 +533,13 @@ theorem continuousOn_integral_mpullback {φ : RoughForm I M F 2} (hφ : IsSmooth
   rw [show P (s, t) = (s, t) from Prod.ext (congrArg Subtype.val (projIcc_of_mem inf_le_sup hs))
     (congrArg Subtype.val (projIcc_of_mem inf_le_sup ht))]
 
-/-- **Reparametrization invariance in the first coordinate, for a map `C¹` near the rectangle.**
-For a continuous form `φ`, a `C¹` change of parameter `σ` mapping `[[a.1, b.1]]` into `[[c, d]]`,
-and a map `u` which is `C¹` on an open set containing `[[c, d]] × [[a.2, b.2]]`, the integral over
-`(s, t) ↦ u (σ s, t)` is the integral over `u` on the rectangle between the image corners. The
-change of parameter need not be monotone. -/
+/-- *Reparametrization invariance in the first coordinate, for a map $`C^1` near the rectangle.* For
+a continuous form {lean}`φ`, a $`C^1` change of parameter {lean}`σ` mapping {lean}`[[a.1, b.1]]`
+into $`[[c, d]]`, and a map {lean}`u` which is $`C^1` on an open set containing
+{lean}`[[c, d]] × [[a.2, b.2]]`, the integral over {lean}`fun ((s, t) : ℝ × ℝ) ↦ u (σ s, t)` is the
+integral over {lean}`u` on the rectangle between the image corners. The change of parameter need not
+be monotone.
+-/
 theorem rectangleIntegral_comp_prodMap_of_contMDiffOn {φ : RoughForm I M F 2}
     (hφ : IsSmoothForm I 0 φ) {u : ℝ × ℝ → M} {U : Set (ℝ × ℝ)} (hU : IsOpen U)
     (hu : ContMDiffOn 𝓘(ℝ, ℝ × ℝ) I 1 u U) {σ σ' : ℝ → ℝ} {a b : ℝ × ℝ} {c d : ℝ}
@@ -537,10 +556,10 @@ theorem rectangleIntegral_comp_prodMap_of_contMDiffOn {φ : RoughForm I M F 2}
   simpa using mpullback_comp_prodMap_apply φ (hσ s hs) (hasDerivAt_id t)
     ((hu.contMDiffAt (hU.mem_nhds (hcd ⟨hσcd hs, ht⟩))).mdifferentiableAt one_ne_zero)
 
-/-- **Reparametrization invariance in the first coordinate.** For a continuous form `φ`, a `C¹`
-map `u` of the plane and a `C¹` change of parameter `σ`, the integral over
-`(s, t) ↦ u (σ s, t)` is the integral over `u` on the rectangle between the image corners. The
-change of parameter need not be monotone. -/
+/-- *Reparametrization invariance in the first coordinate.* For a continuous form {lean}`φ`, a
+$`C^1` map {lean}`u` of the plane and a $`C^1` change of parameter {lean}`σ`, the integral over
+{lean}`fun ((s, t) : ℝ × ℝ) ↦ u (σ s, t)` is the integral over {lean}`u` on the rectangle between
+the image corners. The change of parameter need not be monotone. -/
 theorem rectangleIntegral_comp_prodMap {φ : RoughForm I M F 2} (hφ : IsSmoothForm I 0 φ)
     {u : ℝ × ℝ → M} (hu : ContMDiff 𝓘(ℝ, ℝ × ℝ) I 1 u) {σ σ' : ℝ → ℝ} {a b : ℝ × ℝ}
     (hσ : ∀ s ∈ [[a.1, b.1]], HasDerivAt σ (σ' s) s) (hσ' : ContinuousOn σ' [[a.1, b.1]]) :
@@ -555,9 +574,10 @@ theorem rectangleIntegral_comp_prodMap {φ : RoughForm I M F 2} (hφ : IsSmoothF
     (fun s hs ↦ Icc_subset_uIcc ⟨hc (mem_image_of_mem σ hs), hd (mem_image_of_mem σ hs)⟩)
     (subset_univ _)
 
-/-- **Reparametrization by a `C¹` function in the first coordinate.** For a continuous form, a
-`C¹` map `u` and a `C¹` function `σ`, the integral over `(s, t) ↦ u (σ s, t)` is the integral over
-`u` on the rectangle between the image corners. -/
+/-- *Reparametrization by a $`C^1` function in the first coordinate.* For a continuous form, a
+$`C^1` map {lean}`u` and a $`C^1` function {lean}`σ`, the integral over
+{lean}`fun ((s, t) : ℝ × ℝ) ↦ u (σ s, t)` is the integral over {lean}`u` on the rectangle between
+the image corners. -/
 theorem rectangleIntegral_comp_prodMap_of_contDiff {φ : RoughForm I M F 2}
     (hφ : IsSmoothForm I 0 φ) {u : ℝ × ℝ → M} (hu : ContMDiff 𝓘(ℝ, ℝ × ℝ) I 1 u) {σ : ℝ → ℝ}
     (hσ : ContDiff ℝ 1 σ) {a b : ℝ × ℝ} :
@@ -574,12 +594,13 @@ section HomotopyOperator
 
 variable [IsManifold I 1 M]
 
-/-- **The homotopy operator integrated along a curve.** For a continuous two-form `β` on the
-cylinder `M × [0, 1]` with values in a Banach space, and a curve `γ` differentiable on `[a, b]`,
-the line integral of the one-form `h β` (`TauCeti.homotopyOperator`) along `γ` is minus the
-integral of `β` over the rectangle `(s, t) ↦ (γ s, t)`, `(s, t) ∈ [a, b] × [0, 1]`, swept out
-by `γ` in the time direction. The sign records the order of the coordinates: `h` contracts `β`
-with `∂ₜ` first, whereas `TauCeti.rectangleIntegral` evaluates on `(∂_s, ∂_t)`. -/
+/-- *The homotopy operator integrated along a curve.* For a continuous two-form {lean}`β` on the
+cylinder $`M \times [0, 1]` with values in a Banach space, and a curve {lean}`γ` differentiable on
+$`[a, b]`, the line integral of the one-form $`h \beta` ({name}`TauCeti.homotopyOperator`) along
+{lean}`γ` is minus the integral of {lean}`β` over the rectangle $`(s, t) \mapsto (\gamma s, t)`,
+$`(s, t) \in [a, b] \times [0, 1]`, swept out by {lean}`γ` in the time direction. The sign records
+the order of the coordinates: $`h` contracts {lean}`β` with $`\partial_t` first, whereas
+{name}`TauCeti.rectangleIntegral` evaluates on $`(\partial_s, \partial_t)`. -/
 theorem pathIntegral_homotopyOperator [CompleteSpace F]
     {β : RoughForm (I.prod (𝓡∂ 1)) (M × Icc (0 : ℝ) 1) F 2}
     (hβ : IsSmoothForm (I.prod (𝓡∂ 1)) 0 β) {γ : ℝ → M} {a b : ℝ}
@@ -619,8 +640,8 @@ theorem pathIntegral_homotopyOperator [CompleteSpace F]
 
 end HomotopyOperator
 
-/-- A side face of a homotopy, over `[y₀, y₁] × [0, 1]`, has zero integral when its edge stays
-fixed, or remains a constant path at `y`, during the homotopy. -/
+/-- A side face of a homotopy, over $`[y_0, y_1] \times [0, 1]`, has zero integral when its edge
+stays fixed, or remains a constant path at {lean}`y`, during the homotopy. -/
 private theorem rectangleIntegral_side_eq_zero (φ : RoughForm I M F 2) {Φ : (ℝ × ℝ) × ℝ → M}
     {x y y₀ y₁ : ℝ}
     (h : (∀ t ∈ [[y₀, y₁]], ∀ c ∈ Icc (0 : ℝ) 1, Φ ((x, t), c) = Φ ((x, t), 0)) ∨
@@ -641,12 +662,14 @@ private theorem rectangleIntegral_side_eq_zero (φ : RoughForm I M F 2) {Φ : (�
 variable [CompleteSpace F] [IsManifold I 2 M]
 
 omit [CompleteSpace F] in
-/-- **Stokes' formula for a homotopy of maps of a rectangle.** Let `φ` be a closed `C¹` two-form
-and `Φ : (ℝ × ℝ) × ℝ → M` a `C²` homotopy from `Φ(·, 0)` to `Φ(·, 1)`. The integral of `Φ^* φ`
-over the boundary of the cube `[a, b] × [0, 1]` vanishes: the change of the integral over the
-rectangle `[a, b]` from `Φ(·, 0)` to `Φ(·, 1)` is the signed sum of the integrals over the side
-faces `(t, c) ↦ Φ((a.1, t), c)`, `(t, c) ↦ Φ((b.1, t), c)`, `(s, c) ↦ Φ((s, a.2), c)` and
-`(s, c) ↦ Φ((s, b.2), c)` swept out by the edges of the rectangle. -/
+/-- *Stokes' formula for a homotopy of maps of a rectangle.* Let {lean}`φ` be a closed $`C^1`
+two-form and $`\Phi : (\mathbb{R} \times \mathbb{R}) \times \mathbb{R} \to M` a $`C^2` homotopy from
+$`\Phi(\cdot, 0)` to $`\Phi(\cdot, 1)`. The integral of $`\Phi^* \varphi` over the boundary of the
+cube $`[a, b] \times [0, 1]` vanishes: the change of the integral over the rectangle $`[a, b]` from
+$`\Phi(\cdot, 0)` to $`\Phi(\cdot, 1)` is the signed sum of the integrals over the side faces
+{lean}`fun ((t, c) : ℝ × ℝ) ↦ Φ ((a.1, t), c)`, {lean}`fun ((t, c) : ℝ × ℝ) ↦ Φ ((b.1, t), c)`,
+{lean}`fun ((s, c) : ℝ × ℝ) ↦ Φ ((s, a.2), c)` and {lean}`fun ((s, c) : ℝ × ℝ) ↦ Φ ((s, b.2), c)`
+swept out by the edges of the rectangle. -/
 theorem rectangleIntegral_sub_rectangleIntegral_eq_sides {φ : RoughForm I M F 2}
     (hφ : IsSmoothForm I 1 φ) (hdφ : mextDeriv φ = 0) {Φ : (ℝ × ℝ) × ℝ → M}
     (hΦ : ContMDiff 𝓘(ℝ, (ℝ × ℝ) × ℝ) I 2 Φ) (a b : ℝ × ℝ) :
@@ -695,15 +718,16 @@ theorem rectangleIntegral_sub_rectangleIntegral_eq_sides {φ : RoughForm I M F 2
   exact integral2_slice_sub_eq_sides hψ hdψ a b
 
 omit [CompleteSpace F] in
-/-- **Homotopy invariance of the integral over a seamed cylinder.** Let `φ` be a closed `C¹`
-two-form, `f : M → M` a differentiable map preserving it, `f^* φ = φ`, and
-`Φ : (ℝ × ℝ) × ℝ → M` a `C²` homotopy through maps `Φ(·, c)` of the rectangle `[a, b]` whose edge
-`t = b.2` is the image under `f` of its edge `t = a.2`, so that `t ↦ Φ((s, t), c)` is an
-`f`-seamed path on `[a.2, b.2]` for every `s`. Suppose that each of the two boundary paths
-`s = a.1` and `s = b.1` either stays fixed or remains a constant path during the homotopy. These
-conditions are only imposed on the rectangle and for `c ∈ [0, 1]`. Then the integrals of `φ` over
-`Φ(·, 0)` and `Φ(·, 1)` agree. For `f = id` the maps are cylinders, and this is
-`TauCeti.rectangleIntegral_eq_of_homotopy`. -/
+/-- *Homotopy invariance of the integral over a seamed cylinder.* Let {lean}`φ` be a closed $`C^1`
+two-form, $`f : M \to M` a differentiable map preserving it, $`f^* \varphi = \varphi`, and
+$`\Phi : (\mathbb{R} \times \mathbb{R}) \times \mathbb{R} \to M` a $`C^2` homotopy through maps
+$`\Phi(\cdot, c)` of the rectangle $`[a, b]` whose edge $`t = b_2` is the image under {lean}`f` of
+its edge $`t = a_2`, so that $`t \mapsto \Phi((s, t), c)` is an {lean}`f`-seamed path on
+{lean}`[a.2, b.2]` for every $`s`. Suppose that each of the two boundary paths $`s = a_1` and
+$`s = b_1` either stays fixed or remains a constant path during the homotopy. These conditions are
+only imposed on the rectangle and for $`c \in [0, 1]`. Then the integrals of {lean}`φ` over
+$`\Phi(\cdot, 0)` and $`\Phi(\cdot, 1)` agree. For $`f = \operatorname{id}` the maps are cylinders,
+and this is {forward}`TauCeti.rectangleIntegral_eq_of_homotopy`. -/
 theorem rectangleIntegral_eq_of_seamedHomotopy {φ : RoughForm I M F 2} (hφ : IsSmoothForm I 1 φ)
     (hdφ : mextDeriv φ = 0) {f : M → M} (hf : MDifferentiable I I f)
     (hfφ : mpullback I I f φ = φ) {Φ : (ℝ × ℝ) × ℝ → M}
@@ -730,13 +754,14 @@ theorem rectangleIntegral_eq_of_seamedHomotopy {φ : RoughForm I M F 2} (hφ : I
   simpa [sub_eq_zero] using h
 
 omit [CompleteSpace F] in
-/-- **Homotopy invariance of the integral over a cylinder.** Let `φ` be a closed `C¹` two-form and
-`Φ : (ℝ × ℝ) × ℝ → M` a `C²` homotopy through cylinders `Φ(·, c)` on the rectangle `[a, b]`: the
-edges `t = a.2` and `t = b.2` of each rectangle are mapped alike, so that `t ↦ Φ((s, t), c)` is a
-loop on `[a.2, b.2]` for every `s`. Suppose that each of the two boundary loops `s = a.1` and
-`s = b.1` either stays fixed or remains a constant loop during the homotopy. These conditions are
-only imposed on the rectangle and for `c ∈ [0, 1]`. Then the integrals of `φ` over `Φ(·, 0)` and
-`Φ(·, 1)` agree. -/
+/-- *Homotopy invariance of the integral over a cylinder.* Let {lean}`φ` be a closed $`C^1` two-form
+and $`\Phi : (\mathbb{R} \times \mathbb{R}) \times \mathbb{R} \to M` a $`C^2` homotopy through
+cylinders $`\Phi(\cdot, c)` on the rectangle $`[a, b]`: the edges $`t = a_2` and $`t = b_2` of each
+rectangle are mapped alike, so that $`t \mapsto \Phi((s, t), c)` is a loop on {lean}`[a.2, b.2]` for
+every $`s`. Suppose that each of the two boundary loops $`s = a_1` and $`s = b_1` either stays fixed
+or remains a constant loop during the homotopy. These conditions are only imposed on the rectangle
+and for $`c \in [0, 1]`. Then the integrals of {lean}`φ` over $`\Phi(\cdot, 0)` and
+$`\Phi(\cdot, 1)` agree. -/
 theorem rectangleIntegral_eq_of_homotopy {φ : RoughForm I M F 2} (hφ : IsSmoothForm I 1 φ)
     (hdφ : mextDeriv φ = 0) {Φ : (ℝ × ℝ) × ℝ → M} (hΦ : ContMDiff 𝓘(ℝ, (ℝ × ℝ) × ℝ) I 2 Φ)
     {a b : ℝ × ℝ}
@@ -749,10 +774,10 @@ theorem rectangleIntegral_eq_of_homotopy {φ : RoughForm I M F 2} (hφ : IsSmoot
   rectangleIntegral_eq_of_seamedHomotopy hφ hdφ mdifferentiable_id (mpullback_id φ) hΦ ha hb hper
 
 omit [CompleteSpace F] in
-/-- **Stokes' formula for the integral over a map of a rectangle.** For a `C¹` one-form `α` and a
-`C²` map `u`, the integral of `dα` over `u` on the rectangle with corners `a` and `b` is the
-signed sum of the line integrals of `α` along the images of its four edges: the right and bottom
-edges count positively, the left and top edges negatively. -/
+/-- *Stokes' formula for the integral over a map of a rectangle.* For a $`C^1` one-form {lean}`α`
+and a $`C^2` map {lean}`u`, the integral of $`d\alpha` over {lean}`u` on the rectangle with corners
+{lean}`a` and {lean}`b` is the signed sum of the line integrals of {lean}`α` along the images of its
+four edges: the right and bottom edges count positively, the left and top edges negatively. -/
 theorem rectangleIntegral_mextDeriv {α : RoughForm I M F 1} (hα : IsSmoothForm I 1 α)
     {u : ℝ × ℝ → M} (hu : ContMDiff 𝓘(ℝ, ℝ × ℝ) I 2 u) (a b : ℝ × ℝ) :
     rectangleIntegral (mextDeriv α) u a b =

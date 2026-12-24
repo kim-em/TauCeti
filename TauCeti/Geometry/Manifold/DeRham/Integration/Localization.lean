@@ -8,14 +8,16 @@ module
 public import TauCeti.Geometry.Manifold.DeRham.Euclidean
 import TauCeti.Geometry.Manifold.DeRham.Integration.Surjective
 
+set_option doc.verso true
+
 /-!
 # Localization of compactly supported top-degree cohomology
 
 Using the finite open-cover decomposition in
-`TauCeti.compactlySupportedDeRhamCohomology.exists_sum_extendByZero`, this file expresses top-degree
-classes as linear combinations of normalized coordinate-domain classes. On a domain diffeomorphic
-to the model space, integration identifies compactly supported top-degree cohomology with the
-scalars. Consequently a class coming from such a domain is zero if its integral is zero.
+{name}`TauCeti.compactlySupportedDeRhamCohomology.exists_sum_extendByZero`, this file expresses
+top-degree classes as linear combinations of normalized coordinate-domain classes. On a domain
+diffeomorphic to the model space, integration identifies compactly supported top-degree cohomology
+with the scalars. Consequently a class coming from such a domain is zero if its integral is zero.
 
 These statements isolate the local ingredients in the computation of top compactly supported
 cohomology on connected oriented manifolds. They do not assert that integration is injective on
@@ -24,9 +26,9 @@ connectedness.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Chapter 17,
+* John M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Chapter 17,
   the proof of the integration theorem for compactly supported top-degree cohomology.
-* R. Bott and L. W. Tu, *Differential Forms in Algebraic Topology*, GTM 82, §4.
+* R. Bott and L. W. Tu, _Differential Forms in Algebraic Topology_, GTM 82, §4.
 -/
 
 public noncomputable section

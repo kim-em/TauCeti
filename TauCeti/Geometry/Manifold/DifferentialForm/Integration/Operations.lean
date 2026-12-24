@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Geometry.Manifold.DifferentialForm.Integration.Chart.Basis
 
+set_option doc.verso true
+
 /-!
 # Operations on signed chart coefficients
 

@@ -11,48 +11,55 @@ import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
 import TauCeti.Analysis.Complex.Pompeiu.Basic
 import TauCeti.Analysis.Complex.RemovableSingularity
 import TauCeti.Geometry.Manifold.DifferentialForm.Dolbeault.ModelSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dolbeault cohomology of the projective line
 
-On the complex projective line `ℂℙ¹ = ℙ ℂ (Fin 2 → ℂ)`, the operator `∂bar` on smooth functions
-with values in a complex Banach space `F` has kernel the constants and cokernel zero: every smooth
-`(0,1)`-form is `∂bar` of a smooth function. So `H^(0,0)_∂bar(ℂℙ¹; F) ≃ F` and
-`H^(0,1)_∂bar(ℂℙ¹; F) = 0`, and for `F = ℂ` the index of `∂bar` is `2 - 0 = 2`, the Euler
-characteristic of the sphere.
+On the complex projective line
+$`\mathbb{CP}^1 = \mathbb{P}(\mathbb{C}, \operatorname{Fin}(2) \to \mathbb{C})`, the operator
+$`\partial\operatorname{bar}` on smooth functions with values in a complex Banach space $`F` has
+kernel the constants and cokernel zero: every smooth $`(0,1)`-form is $`\partial\operatorname{bar}`
+of a smooth function. So $`H^{0,0}_{\partial\operatorname{bar}}(\mathbb{CP}^1; F) \simeq F` and
+$`H^{0,1}_{\partial\operatorname{bar}}(\mathbb{CP}^1; F) = 0`, and for $`F = \mathbb{C}` the index
+of $`\partial\operatorname{bar}` is $`2 - 0 = 2`, the Euler characteristic of the sphere.
 
 The kernel is the constants because a holomorphic function on a compact connected complex manifold
 is constant
-(`TauCeti.SmoothAlmostComplexStructure.delBar_eq_zero_iff_exists_eq_const_of_compactSpace` and
-`TauCeti.dolbeaultCohomology.zeroZeroEquivOfCompactSpace`). For the cokernel, read a
-`(0,1)`-form `α` in the affine coordinates `t ↦ [t : 1]` and `s ↦ [1 : s]`, related by
-`s = 1 / t`. A smooth cutoff splits `α` into two forms whose coefficients are compactly supported
-in the coordinate `t` and in the coordinate `s` respectively. For each
-piece, with coefficient `c(t) d(conj t)` say, the Cauchy transform `u = T c` solves
-`∂bar u = c d(conj t)` on `ℂ` (`HasCompactSupport.conjWirtingerDeriv_cauchyTransform`). Off the
-support of `c` it is holomorphic, and it tends to `0` at infinity
-(`TauCeti.hasDerivAt_cauchyTransform_of_notMem_tsupport` and
-`HasCompactSupport.tendsto_cauchyTransform_cobounded`), so `s ↦ u (1 / s)` has a removable
-singularity at `s = 0` (`TauCeti.contDiff_update_comp_inv`). Hence `u` extends by `0` to a smooth
-function on `ℂℙ¹` (`TauCeti.ProjectiveLine.contMDiff_indicator_affineOpen`). Its `∂bar` agrees
-with the piece in the coordinate `t`, which covers a dense open set, hence everywhere.
+({name}`TauCeti.SmoothAlmostComplexStructure.delBar_eq_zero_iff_exists_eq_const_of_compactSpace` and
+{name}`TauCeti.dolbeaultCohomology.zeroZeroEquivOfCompactSpace`). For the cokernel, read a
+$`(0,1)`-form $`\alpha` in the affine coordinates $`t \mapsto [t : 1]` and $`s \mapsto [1 : s]`,
+related by $`s = 1 / t`. A smooth cutoff splits $`\alpha` into two forms whose coefficients are
+compactly supported in the coordinate $`t` and in the coordinate $`s` respectively. For each piece,
+with coefficient $`c(t) \, d(\operatorname{conj}(t))` say, the Cauchy transform $`u = T(c)` solves
+$`\partial\operatorname{bar}(u) = c \, d(\operatorname{conj}(t))` on $`\mathbb{C}`
+({name}`HasCompactSupport.conjWirtingerDeriv_cauchyTransform`). Off the support of $`c` it is
+holomorphic, and it tends to $`0` at infinity
+({name}`TauCeti.hasDerivAt_cauchyTransform_of_notMem_tsupport` and
+{name}`HasCompactSupport.tendsto_cauchyTransform_cobounded`), so $`s \mapsto u (1 / s)` has a
+removable singularity at $`s = 0` ({name}`TauCeti.contDiff_update_comp_inv`). Hence $`u` extends by
+$`0` to a smooth function on $`\mathbb{CP}^1`
+({name}`TauCeti.ProjectiveLine.contMDiff_indicator_affineOpen`). Its $`\partial\operatorname{bar}`
+agrees with the piece in the coordinate $`t`, which covers a dense open set, hence everywhere.
 
 ## Main declarations
 
-* `TauCeti.SmoothForm.IsOfType.exists_delBar_eq_projectivization`: every smooth `(0,1)`-form on
-  `ℂℙ¹` is `∂bar` of a smooth function.
-* `TauCeti.dolbeaultCohomology.instSubsingletonProjectivizationZeroOne`: `H^(0,1)_∂bar(ℂℙ¹; F)`
-  vanishes.
-* `TauCeti.dolbeaultCohomology.finrank_zero_zero_sub_finrank_zero_one_projectivization`: the
-  index of `∂bar` on complex functions over `ℂℙ¹` is `2`.
+* {forward}`TauCeti.SmoothForm.IsOfType.exists_delBar_eq_projectivization`: every smooth
+  $`(0,1)`-form on $`\mathbb{CP}^1` is $`\partial\operatorname{bar}` of a smooth function.
+* {forward}`TauCeti.dolbeaultCohomology.instSubsingletonProjectivizationZeroOne`:
+  $`H^{0,1}_{\partial\operatorname{bar}}(\mathbb{CP}^1; F)` vanishes.
+* {forward}`TauCeti.dolbeaultCohomology.finrank_zero_zero_sub_finrank_zero_one_projectivization`:
+  the index of $`\partial\operatorname{bar}` on complex functions over $`\mathbb{CP}^1` is $`2`.
 
 ## References
 
-* P. Griffiths and J. Harris, *Principles of Algebraic Geometry*, Wiley, 1978, Chapter 0,
-  Sections 1 and 2 (the `∂bar`-Poincaré lemma in one variable).
-* Daniel Huybrechts, *Complex Geometry: An Introduction*, Universitext, Springer, 2005,
+* P. Griffiths and J. Harris, _Principles of Algebraic Geometry_, Wiley, 1978, Chapter 0,
+  Sections 1 and 2 (the $`\partial\operatorname{bar}`-Poincaré lemma in one variable).
+* Daniel Huybrechts, _Complex Geometry: An Introduction_, Universitext, Springer, 2005,
   Section 1.3 and Section 2.6.
-* L. Hörmander, *An Introduction to Complex Analysis in Several Variables*, 3rd ed.,
+* L. Hörmander, _An Introduction to Complex Analysis in Several Variables_, 3rd ed.,
   North-Holland, 1990, Theorem 1.2.2.
 -/
 
@@ -68,18 +75,19 @@ namespace TauCeti
 
 open SmoothAlmostComplexStructure ProjectiveLine
 
-/-! ### Solving `∂bar f = β` -/
+/-! ### Solving $`\partial\operatorname{bar}(f) = \beta` -/
 
 namespace SmoothForm
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F] [CompleteSpace F]
 
-/-- **Solving `∂bar f = β` for a form supported in one affine chart.** Let `β` be a `(0,1)`-form on
-the projective line whose coefficient `c(t)` in the affine coordinate `t` of the chart `i` is
-compactly supported. Its Cauchy transform `u` solves `∂bar u = c d(conj t)` on `ℂ`, is
-holomorphic off the support of `c` and tends to `0` at infinity, so in the other coordinate
-`s = 1 / t` it has a removable singularity at `s = 0`. Hence `u`, read in the chart `i` and
-extended by `0` at the remaining point, is a smooth function with `∂bar f = β`. -/
+/-- *Solving $`\partial\operatorname{bar}(f) = \beta` for a form supported in one affine chart.* Let
+{lean}`β` be a $`(0,1)`-form on the projective line whose coefficient $`c(t)` in the affine
+coordinate $`t` of the chart {lean}`i` is compactly supported. Its Cauchy transform $`u` solves
+$`\partial\operatorname{bar}(u) = c \, d(\operatorname{conj}(t))` on $`\mathbb{C}`, is holomorphic
+off the support of $`c` and tends to $`0` at infinity, so in the other coordinate $`s = 1 / t` it
+has a removable singularity at $`s = 0`. Hence $`u`, read in the chart {lean}`i` and extended by
+$`0` at the remaining point, is a smooth function with $`\partial\operatorname{bar}(f) = \beta`. -/
 private theorem exists_delBar_eq_of_hasCompactSupport
     {β : SmoothForm 𝓘(ℝ, Fin 1 → ℂ) (ℙ ℂ (Fin 2 → ℂ)) F 1}
     (hβ : β.IsOfType (ofComplexManifold (Fin 1 → ℂ) (ℙ ℂ (Fin 2 → ℂ))) 0 1) (i : Fin 2)
@@ -132,9 +140,9 @@ private theorem exists_delBar_eq_of_hasCompactSupport
     hc.conjWirtingerDeriv_cauchyTransform (hcs.of_le (by simp))]
   exact hη'.symm
 
-/-- A smooth cutoff on the projective line, `1` near `[0 : 1]` and `0` near `[1 : 0]`: in the
-coordinate `t` of the chart `1` it is compactly supported, and `1` minus it is compactly supported
-in the coordinate `s` of the chart `0`. -/
+/-- A smooth cutoff on the projective line, $`1` near $`[0 : 1]` and $`0` near $`[1 : 0]`: in the
+coordinate $`t` of the chart $`1` it is compactly supported, and $`1` minus it is compactly
+supported in the coordinate $`s` of the chart $`0`. -/
 private theorem exists_cutoff_projectivization :
     ∃ ρ : C^∞⟮𝓘(ℝ, Fin 1 → ℂ), ℙ ℂ (Fin 2 → ℂ); ℝ⟯,
       HasCompactSupport (fun t ↦ ρ (affineParam 1 t)) ∧
@@ -158,9 +166,11 @@ private theorem exists_cutoff_projectivization :
     rw [mem_closedBall, dist_zero_right, norm_inv]
     exact inv_le_one_of_one_le₀ hs.le
 
-/-- **Every `(0,1)`-form on the projective line is `∂bar` of a smooth function.** For a smooth
-`(0,1)`-form `α` on `ℂℙ¹ = ℙ ℂ (Fin 2 → ℂ)` with coefficients in a complex Banach space, there is
-a smooth function `f` with `∂bar f = α`. -/
+/-- *Every $`(0,1)`-form on the projective line is $`\partial\operatorname{bar}` of a smooth
+function.* For a smooth $`(0,1)`-form {lean}`α` on
+$`\mathbb{CP}^1 = \mathbb{P}(\mathbb{C}, \operatorname{Fin}(2) \to \mathbb{C})` with coefficients in
+a complex Banach space, there is a smooth function $`f` with
+$`\partial\operatorname{bar}(f) = \alpha`. -/
 theorem IsOfType.exists_delBar_eq_projectivization
     {α : SmoothForm 𝓘(ℝ, Fin 1 → ℂ) (ℙ ℂ (Fin 2 → ℂ)) F 1}
     (hα : α.IsOfType (ofComplexManifold (Fin 1 → ℂ) (ℙ ℂ (Fin 2 → ℂ))) 0 1) :
@@ -200,8 +210,8 @@ open Dolbeault
 
 variable [CompleteSpace F]
 
-/-- **`H^(0,1)` of the projective line vanishes.** Every `(0,1)`-form on `ℂℙ¹` is `∂bar` of a
-smooth function. -/
+/-- *$`H^{0,1}` of the projective line vanishes.* Every $`(0,1)`-form on $`\mathbb{CP}^1` is
+$`\partial\operatorname{bar}` of a smooth function. -/
 instance instSubsingletonProjectivizationZeroOne :
     Subsingleton (dolbeaultCohomology (Fin 1 → ℂ) (ℙ ℂ (Fin 2 → ℂ)) F 0 1) := by
   refine subsingleton_of_forall_eq 0 fun a ↦ ?_
@@ -212,10 +222,10 @@ instance instSubsingletonProjectivizationZeroOne :
   exact ⟨⟨f, ((ofComplexManifold _ _).mem_typeForms 0 0 f).2
     (SmoothForm.isOfType_zero_zero f _)⟩, hf⟩
 
-/-- **The index of `∂bar` on functions over the projective line.** Its kernel `H^(0,0)` is the
-constants (`TauCeti.dolbeaultCohomology.zeroZeroEquivOfCompactSpace`), of real dimension `2`,
-and its cokernel `H^(0,1)` vanishes, so the index is `2 - 0 = 2`, the Euler characteristic of the
-sphere. -/
+/-- *The index of $`\partial\operatorname{bar}` on functions over the projective line.* Its kernel
+$`H^{0,0}` is the constants ({name}`TauCeti.dolbeaultCohomology.zeroZeroEquivOfCompactSpace`), of
+real dimension $`2`, and its cokernel $`H^{0,1}` vanishes, so the index is $`2 - 0 = 2`, the Euler
+characteristic of the sphere. -/
 theorem finrank_zero_zero_sub_finrank_zero_one_projectivization :
     (Module.finrank ℝ (dolbeaultCohomology (Fin 1 → ℂ) (ℙ ℂ (Fin 2 → ℂ)) ℂ 0 0) : ℤ) -
       Module.finrank ℝ (dolbeaultCohomology (Fin 1 → ℂ) (ℙ ℂ (Fin 2 → ℂ)) ℂ 0 1) = 2 := by

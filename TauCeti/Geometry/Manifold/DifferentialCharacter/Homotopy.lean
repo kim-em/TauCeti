@@ -7,37 +7,42 @@ module
 
 public import TauCeti.Geometry.Manifold.DifferentialCharacter.Basic
 public import TauCeti.Geometry.Manifold.SmoothSingular.Prism
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The homotopy formula for differential characters
 
-Let `F : ℝ × M → N` be a smooth map, a homotopy from `f = F (0, ·)` to `g = F (1, ·)`, and let
-`Φ (x, t) = F (t, x)` be its restriction to the cylinder `M × [0, 1]`. For a differential character
-`χ` on a boundaryless manifold `N`, of degree `k` in the indexing of
-`TauCeti.differentialCharacters` (integral differential cohomology of degree `k + 1`),
+Let $`F : \mathbb{R} \times M \to N` be a smooth map, a homotopy from $`f = F (0, \cdot)` to
+$`g = F (1, \cdot)`, and let $`\Phi (x, t) = F (t, x)` be its restriction to the cylinder
+$`M \times [0, 1]`. For a differential character $`\chi` on a boundaryless manifold $`N`, of degree
+$`k` in the indexing of {name}`TauCeti.differentialCharacters` (integral differential cohomology of
+degree $`k + 1`),
 
-`g^* χ - f^* χ = a (h (Φ^* curv χ))`,
+$`g^* \chi - f^* \chi = a(h(\Phi^* \operatorname{curv} \chi))`,
 
-where `a η` is the character `z ↦ ∫_z η mod ℤ` of a `k`-form
-(`TauCeti.differentialCharacters.ofForm`) and `h = ∫₀¹ ι_(∂ₜ) · dt` is the homotopy operator of the
-cylinder (`TauCeti.homotopyOperatorₗ`), with the time interval increasing
-(`TauCeti.differentialCharacters.pullback_sub_pullback`). The manifold `M` may have boundary or
-corners.
+where $`a \eta` is the character $`z \mapsto \int_z \eta \bmod \mathbb{Z}` of a $`k`-form
+({name}`TauCeti.differentialCharacters.ofForm`) and $`h = \int_0^1 \iota_{\partial_t} \cdot dt` is
+the homotopy operator of the cylinder ({name}`TauCeti.homotopyOperatorₗ`), with the time interval
+increasing ({forward}`TauCeti.differentialCharacters.pullback_sub_pullback`). The manifold $`M` may
+have boundary or corners.
 
-The proof evaluates both sides on a cycle `z` of `M`. The smooth prism operator `P` of `F` is a
-chain homotopy from `f` to `g`, so `f z - g z = ∂ (P z)`, and the defining property of the curvature
-gives `χ (f z) - χ (g z) = ∫_(P z) curv χ mod ℤ`. The prism formula
-(`TauCeti.integrationCochain_smoothSingularChainHomotopyOfRealProd_hom_iCycles`) identifies this
-integral with `-∫_z h (Φ^* curv χ)`, since the curvature is closed.
+The proof evaluates both sides on a cycle $`z` of $`M`. The smooth prism operator $`P` of $`F` is a
+chain homotopy from $`f` to $`g`, so $`f z - g z = \partial (P z)`, and the defining property of the
+curvature gives $`\chi(f(z)) - \chi(g(z)) = \int_{P(z)} \operatorname{curv} \chi \bmod \mathbb{Z}`.
+The prism formula
+({name}`TauCeti.integrationCochain_smoothSingularChainHomotopyOfRealProd_hom_iCycles`) identifies
+this integral with $`-\int_z h(\Phi^* \operatorname{curv} \chi)`, since the curvature is closed.
 
 In particular, smoothly homotopic maps pull flat characters back to the same character
-(`TauCeti.differentialCharacters.pullback_eq_of_curvature_eq_zero`).
+({forward}`TauCeti.differentialCharacters.pullback_eq_of_curvature_eq_zero`).
 
 ## References
 
-* J. Cheeger and J. Simons, *Differential characters and geometric invariants*, Geometry and
+* J. Cheeger and J. Simons, _Differential characters and geometric invariants_, Geometry and
   Topology (College Park, 1983/84), Lecture Notes in Math. 1167, Springer, 1985, §1.
-* U. Bunke, *Differential cohomology*, lecture notes, arXiv:1208.3961, Proposition 3.28 (the
+* U. Bunke, _Differential cohomology_, lecture notes, arXiv:1208.3961, Proposition 3.28 (the
   homotopy formula).
 -/
 
@@ -59,11 +64,13 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSp
   {J : ModelWithCorners ℝ E' H'} {N : Type} [TopologicalSpace N] [ChartedSpace H' N]
   [IsManifold J ∞ N] [BoundarylessManifold J N] {k : ℕ}
 
-/-- **The homotopy formula for differential characters.** Let `F : ℝ × M → N` be a smooth map, a
-homotopy from `f = F (0, ·)` to `g = F (1, ·)`, and let `Φ (x, t) = F (t, x)` be its restriction to
-the cylinder `M × [0, 1]`. For a differential character `χ` on `N`, the difference of its pullbacks
-along `g` and `f` is the character of the form `h (Φ^* curv χ)`, where `h` is the homotopy
-operator `∫₀¹ ι_(∂ₜ) · dt`. -/
+/-- *The homotopy formula for differential characters.* Let $`F : \mathbb{R} \times M \to N` be a
+smooth map, a homotopy from $`f = F (0, \cdot)` to $`g = F (1, \cdot)`, and let
+$`\Phi (x, t) = F (t, x)` be its restriction to the cylinder $`M \times [0, 1]`. For a differential
+character {lean}`χ` on {lean}`N`, the difference of its pullbacks along {lean}`g` and {lean}`f` is
+the character of the form $`h(\Phi^* \operatorname{curv} \chi)`, where $`h` is the homotopy operator
+$`\int_0^1 \iota_{\partial_t} \cdot dt`.
+-/
 theorem pullback_sub_pullback {f g : M → N} (hf : ContMDiff I J ∞ f) (hg : ContMDiff I J ∞ g)
     {F : ℝ × M → N} (hF : ContMDiff (𝓘(ℝ).prod I) J ∞ F) (h₀ : ∀ x, F (0, x) = f x)
     (h₁ : ∀ x, F (1, x) = g x) (χ : differentialCharacters J N k) :
@@ -86,7 +93,7 @@ theorem pullback_sub_pullback {f g : M → N} (hf : ContMDiff I J ∞ f) (hg : C
       ((mem_closedForms _ _).mp (curvature_mem_closedForms χ))]
   simp
 
-/-- **Homotopy invariance of flat characters.** Smoothly homotopic maps pull a differential
+/-- *Homotopy invariance of flat characters.* Smoothly homotopic maps pull a differential
 character of curvature zero back to the same character. -/
 theorem pullback_eq_of_curvature_eq_zero {f g : M → N} (hf : ContMDiff I J ∞ f)
     (hg : ContMDiff I J ∞ g) {F : ℝ × M → N} (hF : ContMDiff (𝓘(ℝ).prod I) J ∞ F)

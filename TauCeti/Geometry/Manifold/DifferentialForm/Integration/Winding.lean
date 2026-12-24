@@ -14,50 +14,54 @@ import TauCeti.Geometry.Manifold.DifferentialForm.DegreeOne
 import TauCeti.Geometry.Manifold.DifferentialForm.Integration.Cutoff
 import TauCeti.Geometry.Manifold.DifferentialForm.Wedge.Smooth.Basic
 import TauCeti.Topology.Algebra.Support
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cutoff integral of an angle form around a puncture
 
-Let `M` be an oriented surface and `z₀, z₁` real functions with `z₀² + z₁² = 1` near a point `p`,
-except at `p` itself. The **angle form** `z₀ dz₁ - z₁ dz₀` is the pullback of the angle form `dθ`
-of the circle along `z = (z₀, z₁)`. For a cutoff `ψ` equal to `1` near `p` and supported in an
-oriented parametrization `g` of a disc about `p`,
+Let $`M` be an oriented surface and $`z_0, z_1` real functions with $`z_0^2 + z_1^2 = 1` near a
+point $`p`, except at $`p` itself. The *angle form* $`z_0 dz_1 - z_1 dz_0` is the pullback of the
+angle form $`d\theta` of the circle along $`z = (z_0, z_1)`. For a cutoff $`\psi` equal to $`1` near
+$`p` and supported in an oriented parametrization $`g` of a disc about $`p`,
 
-`∫_M dψ ∧ (z₀ dz₁ - z₁ dz₀) = -2π deg`,
+$`\int_M d\psi \wedge (z_0\, dz_1 - z_1\, dz_0) = -2\pi \deg`,
 
-where `deg` is the degree of the loop `ζ ↦ z (g (r ζ))` of directions of `z` along any small
-circle about `p` on which `ψ = 1`
-(`TauCeti.integralTopForm_mextDeriv_ofFunction_wedge_eq_neg_two_pi_mul_degree`). Only the values of
-`z` on the annulus `g {x | r ≤ ‖x‖ ≤ b}` between that circle and the boundary of the support of
-`ψ` enter, so `z` may be undefined, or fail to have unit length, anywhere inside the circle; this
-is the form in which the integral computes the charge of a section with several zeros inside a
-disc.
+where $`\deg` is the degree of the loop $`\zeta \mapsto z(g(r\zeta))` of directions of $`z` along
+any small circle about $`p` on which $`\psi = 1`
+({forward}`TauCeti.integralTopForm_mextDeriv_ofFunction_wedge_eq_neg_two_pi_mul_degree`). Only the
+values of $`z` on the annulus $`g(\{x \mid r \le \|x\| \le b\})` between that circle and the
+boundary of the support of $`\psi` enter, so $`z` may be undefined, or fail to have unit length,
+anywhere inside the circle; this is the form in which the integral computes the charge of a section
+with several zeros inside a disc.
 
 The parametrization moves the integral to the plane
-(`TauCeti.integralTopForm_eq_setIntegral_mpullback`), where the integrand is that of the cutoff
-integral of the phase form of `z ∘ g`, read in `ℂ` through `Complex.orthonormalBasisOneI`.
-Stokes' formula on the annulus between the small circle and the boundary of the support then gives
-the degree
-(`TauCeti.setIntegral_annulus_fderiv_mul_phaseForm_sub_eq_neg_two_pi_mul_degree`).
+({name}`TauCeti.integralTopForm_eq_setIntegral_mpullback`), where the integrand is that of the
+cutoff integral of the phase form of $`z \circ g`, read in $`\mathbb{C}` through
+{name}`Complex.orthonormalBasisOneI`. Stokes' formula on the annulus between the small circle and
+the boundary of the support then gives the degree
+({name}`TauCeti.setIntegral_annulus_fderiv_mul_phaseForm_sub_eq_neg_two_pi_mul_degree`).
 
-This is the local computation in Chern's proof of the Gauss–Bonnet theorem. Near a zero of a
-vector field `X`, the connection forms of the frame of `X / ‖X‖` and of a frame defined across
-the zero differ by the angle form of the coordinates `z` of `X / ‖X‖` in the second frame
-(`IsLocalFrameOn.connectionForm_zero_one_eq_add_smul_sub_smul_of_riemannianVolumeForm_eq_one`).
-The Stokes step `IsLocalFrameOn.integralTopForm_mextDeriv_ofFunction_wedge_connectionForm` thus
-reduces the total curvature to a sum of the integrals computed here, one at each zero.
+This is the local computation in Chern's proof of the Gauss–Bonnet theorem. Near a zero of a vector
+field $`X`, the connection forms of the frame of $`X / \|X\|` and of a frame defined across the zero
+differ by the angle form of the coordinates $`z` of $`X / \|X\|` in the second frame
+({name (scope := "TauCeti.Geometry.Manifold.Riemannian.GaussBonnet.FrameRotation")}`TauCeti.IsLocalFrameOn.connectionForm_zero_one_eq_add_smul_sub_smul_of_riemannianVolumeForm_eq_one`).
+The Stokes step
+{name (scope := "TauCeti.Geometry.Manifold.Riemannian.GaussBonnet.Cutoff")}`TauCeti.IsLocalFrameOn.integralTopForm_mextDeriv_ofFunction_wedge_connectionForm`
+thus reduces the total curvature to a sum of the integrals computed here, one at each zero.
 
 ## Main results
 
-* `TauCeti.integralTopForm_mextDeriv_ofFunction_wedge_eq_neg_two_pi_mul_degree`: the cutoff
-  integral of the angle form of a circle-valued function around a puncture is `-2π` times its
+* {forward}`TauCeti.integralTopForm_mextDeriv_ofFunction_wedge_eq_neg_two_pi_mul_degree`: the cutoff
+  integral of the angle form of a circle-valued function around a puncture is $`-2\pi` times its
   degree on a small circle.
 
 ## References
 
 * S.-S. Chern, *A simple intrinsic proof of the Gauss–Bonnet formula for closed Riemannian
   manifolds*, Ann. of Math. 45 (1944), 747–752.
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Springer, 2018, Chapter 9.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Springer, 2018, Chapter 9.
 -/
 
 public section
@@ -74,7 +78,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [IsManifold I 2 M]
 
 omit [FiniteDimensional ℝ E] [IsManifold I 2 M] in
-/-- The value of `dψ ∧ (z₀ dz₁ - z₁ dz₀)` on a pair of tangent vectors. -/
+/-- The value of $`d\psi \wedge (z_0\, dz_1 - z_1\, dz_0)` on a pair of tangent vectors. -/
 private theorem wedge_angleForm_apply (ψ z₀ z₁ : M → ℝ) (y : M) (p q : TangentSpace I y) :
     (mextDeriv (RoughForm.ofFunction I ψ)).wedge (fun x ↦
         z₀ x • mextDeriv (RoughForm.ofFunction I z₁) x -
@@ -87,7 +91,8 @@ private theorem wedge_angleForm_apply (ψ z₀ z₁ : M → ℝ) (y : M) (p q : 
     Matrix.cons_val_zero, smul_eq_mul]
 
 omit [FiniteDimensional ℝ E] [IsManifold I 2 M] in
-/-- The chain rule through a map `g` from `ℝ²` read on `ℂ` by `Complex.orthonormalBasisOneI`. -/
+/-- The chain rule through a map {lean}`g` from $`\mathbb{R}^2` read on $`\mathbb{C}` by
+{name}`Complex.orthonormalBasisOneI`. -/
 private theorem mvfderiv_apply_mfderiv_orthonormalBasisOneI_repr {g : EuclideanSpace ℝ (Fin 2) → M}
     {φ : M → ℝ} {w : ℂ}
     (hg : MDifferentiableAt 𝓘(ℝ, EuclideanSpace ℝ (Fin 2)) I g
@@ -106,7 +111,8 @@ private theorem mvfderiv_apply_mfderiv_orthonormalBasisOneI_repr {g : EuclideanS
       mfderiv_eq_fderiv)
 
 omit [FiniteDimensional ℝ E] in
-/-- The angle form `z₀ dz₁ - z₁ dz₀` is continuous at a point where `z₀` and `z₁` are `C²`. -/
+/-- The angle form $`z_0 dz_1 - z_1 dz_0` is continuous at a point where {lean}`z₀` and {lean}`z₁`
+are $`C^2`. -/
 theorem contMDiffAt_smul_mextDeriv_sub_smul_mextDeriv {z₀ z₁ : M → ℝ} {y : M}
     (hz₀ : ContMDiffAt I 𝓘(ℝ) 2 z₀ y) (hz₁ : ContMDiffAt I 𝓘(ℝ) 2 z₁ y) :
     ContMDiffAt I (I.prod 𝓘(ℝ, E [⋀^Fin 1]→L[ℝ] ℝ)) 0
@@ -120,9 +126,10 @@ theorem contMDiffAt_smul_mextDeriv_sub_smul_mextDeriv {z₀ z₁ : M → ℝ} {y
     ((hz₁.of_le (by norm_num)).smul_section (hdz z₀ hz₀))
 
 omit [FiniteDimensional ℝ E] [IsManifold I 2 M] in
-/-- **The angle-form integrand in the plane.** Read through `g` and `Complex.orthonormalBasisOneI`,
-`dψ ∧ (z₀ dz₁ - z₁ dz₀)` on the standard basis is `dΨ ∧ Im (f⁻¹ df)` on `(1, i)`, for
-`Ψ = ψ ∘ g` and `f = z₀ ∘ g + i z₁ ∘ g`, at a point where `z₀² + z₁² = 1`. -/
+/-- *The angle-form integrand in the plane.* Read through {lean}`g` and
+{name}`Complex.orthonormalBasisOneI`, $`d\psi \wedge (z_0\, dz_1 - z_1\, dz_0)` on the standard
+basis is $`d\Psi \wedge \operatorname{Im}(f^{-1}\, df)` on $`(1, i)`, for $`\Psi = \psi \circ g` and
+$`f = z_0 \circ g + i z_1 \circ g`, at a point where $`z_0^2 + z_1^2 = 1`. -/
 private theorem mpullback_wedge_angleForm_apply {g : EuclideanSpace ℝ (Fin 2) → M}
     {ψ z₀ z₁ : M → ℝ} {w : ℂ}
     (hg : ContMDiffAt 𝓘(ℝ, EuclideanSpace ℝ (Fin 2)) I 2 g (Complex.orthonormalBasisOneI.repr w))
@@ -168,8 +175,8 @@ private theorem mpullback_wedge_angleForm_apply {g : EuclideanSpace ℝ (Fin 2) 
     phaseForm_ofReal_add_ofReal_mul_I_apply (hZ hz₀) (hZ hz₁) hz]
 
 omit [FiniteDimensional ℝ E] [IsManifold I 2 M] in
-/-- The planar step: the integrand read in `ℂ` integrates over the annulus to `-2π deg`, by the
-cutoff integral of the phase form of `z ∘ g`. -/
+/-- The planar step: the integrand read in $`\mathbb{C}` integrates over the annulus to
+$`-2\pi \deg`, by the cutoff integral of the phase form of $`z \circ g`. -/
 private theorem setIntegral_annulus_angleForm_eq {g : EuclideanSpace ℝ (Fin 2) → M} {r b : ℝ}
     (hginj : InjOn g (closedBall 0 b))
     (hg₂ : ∀ x ∈ closedBall (0 : EuclideanSpace ℝ (Fin 2)) b,
@@ -229,8 +236,9 @@ private theorem setIntegral_annulus_angleForm_eq {g : EuclideanSpace ℝ (Fin 2)
     rw [zero_add, hd ζ, h1, Complex.ofReal_one, div_one]
 
 omit [FiniteDimensional ℝ E] [IsManifold I 2 M] in
-/-- A function equal to `1` on `g (ball 0 r)`, for an open embedding `g` of an open set containing
-`ball 0 r`, is locally constant at every point of `g (ball 0 r)`. -/
+/-- A function equal to $`1` on $`g(\operatorname{ball}(0, r))`, for an open embedding {lean}`g` of
+an open set containing {lean}`ball 0 r`, is locally constant at every point of
+$`g(\operatorname{ball}(0, r))`. -/
 private theorem eventually_eq_of_mem_image_ball {U : Opens (EuclideanSpace ℝ (Fin 2))}
     {g : EuclideanSpace ℝ (Fin 2) → M}
     (hg : IsOpenEmbedding (g ∘ ((↑) : U → EuclideanSpace ℝ (Fin 2)))) {r : ℝ}
@@ -253,8 +261,9 @@ private theorem eventually_eq_of_mem_image_ball {U : Opens (EuclideanSpace ℝ (
   rw [← hy', hψr x' hx', hψr x hx]
 
 omit [FiniteDimensional ℝ E] [IsManifold I 2 M] in
-/-- A function supported in `g (ball 0 b)` and equal to `1` on `g (closedBall 0 r)`, for `r > 0`
-and `g` an open embedding of an open set containing `closedBall 0 b`, forces `r < b`. -/
+/-- A function supported in $`g(\operatorname{ball}(0, b))` and equal to $`1` on
+$`g(\operatorname{closedBall}(0, r))`, for $`r > 0` and {lean}`g` an open embedding of an open set
+containing {lean}`closedBall 0 b`, forces $`r < b`. -/
 theorem lt_of_forall_mem_closedBall_eq_one {U : Opens (EuclideanSpace ℝ (Fin 2))}
     {g : EuclideanSpace ℝ (Fin 2) → M}
     (hg : IsOpenEmbedding (g ∘ ((↑) : U → EuclideanSpace ℝ (Fin 2)))) {r b : ℝ} (hr : 0 < r)
@@ -278,9 +287,10 @@ theorem lt_of_forall_mem_closedBall_eq_one {U : Opens (EuclideanSpace ℝ (Fin 2
     (hψr _ (mem_closedBall_zero_iff.2 (hx.le.trans (not_lt.1 hbr))))).ne hx
 
 omit [FiniteDimensional ℝ E] [IsManifold I 2 M] in
-/-- A cutoff `ψ` equal to `1` on `g (closedBall 0 r)` and supported in `g (ball 0 b)`, for `r > 0`
-and `g` an open embedding of an open set containing `closedBall 0 b`, is locally constant at every
-point of `g (ball 0 r)`. -/
+/-- A cutoff {lean}`ψ` equal to $`1` on $`g(\operatorname{closedBall}(0, r))` and supported in
+$`g(\operatorname{ball}(0, b))`, for $`r > 0` and {lean}`g` an open embedding of an open set
+containing {lean}`closedBall 0 b`, is locally constant at every point of
+$`g(\operatorname{ball}(0, r))`. -/
 theorem eventually_eq_of_mem_ball_of_cutoff {U : Opens (EuclideanSpace ℝ (Fin 2))}
     {g : EuclideanSpace ℝ (Fin 2) → M}
     (hg : IsOpenEmbedding (g ∘ ((↑) : U → EuclideanSpace ℝ (Fin 2)))) {r b : ℝ} (hr : 0 < r)
@@ -294,7 +304,8 @@ theorem eventually_eq_of_mem_ball_of_cutoff {U : Opens (EuclideanSpace ℝ (Fin 
     ⟨x, hx, rfl⟩
 
 omit [FiniteDimensional ℝ E] [IsManifold I 2 M] in
-/-- A cutoff `ψ` as in `TauCeti.eventually_eq_of_mem_ball_of_cutoff` is `1` near `g 0`. -/
+/-- A cutoff {lean}`ψ` as in {name}`TauCeti.eventually_eq_of_mem_ball_of_cutoff` is $`1` near
+{lean}`g 0`. -/
 theorem eventually_eq_one_of_cutoff {U : Opens (EuclideanSpace ℝ (Fin 2))}
     {g : EuclideanSpace ℝ (Fin 2) → M}
     (hg : IsOpenEmbedding (g ∘ ((↑) : U → EuclideanSpace ℝ (Fin 2)))) {r b : ℝ} (hr : 0 < r)
@@ -305,8 +316,9 @@ theorem eventually_eq_one_of_cutoff {U : Opens (EuclideanSpace ℝ (Fin 2))}
     hy.trans (hψr 0 (mem_closedBall_self hr.le))
 
 omit [FiniteDimensional ℝ E] [IsManifold I 2 M] in
-/-- For a cutoff `ψ` as in `TauCeti.eventually_eq_of_mem_ball_of_cutoff`, every point is one where
-`ψ` is locally constant, or a point `g x` with `x ∈ closedBall 0 b` and `r ≤ ‖x‖`. -/
+/-- For a cutoff {lean}`ψ` as in {name}`TauCeti.eventually_eq_of_mem_ball_of_cutoff`, every point is
+one where {lean}`ψ` is locally constant, or a point $`g(x)` with {forward_lean}`x ∈ closedBall 0 b`
+and $`r \le \|x\|`. -/
 theorem eventually_eq_or_exists_of_cutoff {U : Opens (EuclideanSpace ℝ (Fin 2))}
     {g : EuclideanSpace ℝ (Fin 2) → M}
     (hg : IsOpenEmbedding (g ∘ ((↑) : U → EuclideanSpace ℝ (Fin 2)))) {r b : ℝ} (hr : 0 < r)
@@ -323,8 +335,9 @@ theorem eventually_eq_or_exists_of_cutoff {U : Opens (EuclideanSpace ℝ (Fin 2)
     filter_upwards [notMem_tsupport_iff_eventuallyEq.mp hy] with y' hy'
     simp [hy', image_eq_zero_of_notMem_tsupport hy]
 
-/-- Through an oriented parametrization `g` of a neighbourhood of its support, the integral of
-`dψ ∧ (z₀ dz₁ - z₁ dz₀)` is the planar integral of its pullback, read on `ℂ`. -/
+/-- Through an oriented parametrization {lean}`g` of a neighbourhood of its support, the integral of
+$`d\psi \wedge (z_0\, dz_1 - z_1\, dz_0)` is the planar integral of its pullback, read on
+$`\mathbb{C}`. -/
 private theorem integralTopForm_wedge_angleForm_eq_setIntegral
     (o : Manifold.Orientation I M (Fin 2)) {U : Opens (EuclideanSpace ℝ (Fin 2))}
     {g : EuclideanSpace ℝ (Fin 2) → M}
@@ -367,15 +380,17 @@ private theorem integralTopForm_wedge_angleForm_eq_setIntegral
       (e.coe_toHomeomorph ▸ e.toHomeomorph.measurableEmbedding),
     e.preimage_closedBall, map_zero]
 
-/-- **The cutoff integral of an angle form around a puncture.** Let `o` orient a surface `M`,
-and let `g : ℝ² → M` be an open embedding on an open set `U` containing `closedBall 0 b`, which
-preserves orientation on `U` and is `C²` on `closedBall 0 b`. Let `z₀, z₁` be functions which are
-`C²` with `z₀² + z₁² = 1` on the image `g {x | r ≤ ‖x‖ ≤ b}` of an annulus, and let `ψ` be a `C¹`
-function supported in `g (ball 0 b)` and equal to `1` on `g (closedBall 0 r)`, for some `r > 0`.
-Then the integral of
-`dψ ∧ (z₀ dz₁ - z₁ dz₀)` is `-2π` times the degree of the loop
-`d ζ = z₀ (g (r ζ)) + i z₁ (g (r ζ))` of directions of `z` along the circle of radius `r`, where
-`ℂ` is identified with `ℝ²` by `Complex.orthonormalBasisOneI`. -/
+/-- *The cutoff integral of an angle form around a puncture.* Let {lean}`o` orient a surface
+{lean}`M`, and let $`g : \mathbb{R}^2 \to M` be an open embedding on an open set {lean}`U`
+containing {lean}`closedBall 0 b`, which preserves orientation on {lean}`U` and is $`C^2` on
+{lean}`closedBall 0 b`. Let $`z_0, z_1` be functions which are $`C^2` with $`z_0^2 + z_1^2 = 1` on
+the image $`g(\{x \mid r \le \|x\| \le b\})` of an annulus, and let {lean}`ψ` be a $`C^1` function
+supported in $`g(\operatorname{ball}(0, b))` and equal to $`1` on
+$`g(\operatorname{closedBall}(0, r))`, for some $`r > 0`. Then the integral of
+$`d\psi \wedge (z_0\, dz_1 - z_1\, dz_0)` is $`-2\pi` times the degree of the loop
+$`d(\zeta) = z_0(g(r\zeta)) + i\, z_1(g(r\zeta))` of directions of $`z` along the circle of radius
+{lean}`r`, where $`\mathbb{C}` is identified with $`\mathbb{R}^2` by
+{name}`Complex.orthonormalBasisOneI`. -/
 theorem integralTopForm_mextDeriv_ofFunction_wedge_eq_neg_two_pi_mul_degree
     (o : Manifold.Orientation I M (Fin 2)) {U : Opens (EuclideanSpace ℝ (Fin 2))}
     {g : EuclideanSpace ℝ (Fin 2) → M}

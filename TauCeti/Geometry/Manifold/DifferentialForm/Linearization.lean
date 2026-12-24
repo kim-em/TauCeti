@@ -7,17 +7,20 @@ module
 
 public import TauCeti.Geometry.Manifold.DifferentialForm.Regularity
 
+set_option doc.verso true
+
 /-!
 # Linearization of differential forms as bundle sections
 
 The derivative of a differential form's preferred fibre coordinates is the derivative of
-`RoughForm.inChartAt`. Together with `TauCeti.surjective_sectionLinearization_iff`, this
-identifies regular zeros of a form with surjectivity of its coordinate derivative.
-The result applies to forms of every degree, without a closedness assumption.
+{name (full := TauCeti.RoughForm.inChartAt)}`RoughForm.inChartAt`. Together with
+{name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Section.Linearization")}`TauCeti.surjective_sectionLinearization_iff`,
+this identifies regular zeros of a form with surjectivity of its coordinate derivative. The result
+applies to forms of every degree, without a closedness assumption.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Chapter 6 (transversality).
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Chapter 6 (transversality).
 -/
 
 public section

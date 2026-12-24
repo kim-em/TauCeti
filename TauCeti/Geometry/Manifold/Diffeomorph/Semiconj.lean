@@ -7,20 +7,25 @@ module
 
 public import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
 public import TauCeti.Geometry.Manifold.Diffeomorph.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tangent subspaces and derivative estimates through a diffeomorphism
 
-A diffeomorphism `h : M → N` pushes a family of tangent subspaces on `M` forward to a family on
-`N`, taking the subspace at `x` to its image under `Dh_x` at `h x`
-(`Diffeomorph.pushTangentSubspace`); equivalently, the pushed subspace at `y` is the preimage of
-the subspace at `h⁻¹ y` under `D(h⁻¹)_y` (`Diffeomorph.pushTangentSubspace_eq_comap`).
+A diffeomorphism $`h : M \to N` pushes a family of tangent subspaces on $`M` forward to a family on
+$`N`, taking the subspace at $`x` to its image under $`Dh_x` at $`h(x)`
+({forward}`Diffeomorph.pushTangentSubspace`); equivalently, the pushed subspace at $`y` is the
+preimage of the subspace at $`h^{-1} y` under $`D(h^{-1})_y`
+({forward}`Diffeomorph.pushTangentSubspace_eq_comap`).
 
-When `h` semiconjugates `f : M → M` to `g : N → N`, pushing a tangent subspace through `Dh` commutes
-with mapping it by the dynamics (`Diffeomorph.map_mfderiv_map_mfderiv_of_semiconj`), and a
-derivative estimate for `f` transfers to `g` along `Dh`, scaled by bounds for `‖Dh‖` and
-`‖D(h⁻¹)‖` (`Diffeomorph.norm_mfderiv_apply_le_of_semiconj`). These are the linear-algebra steps
-in transporting hyperbolic splittings along a conjugacy.
+When $`h` semiconjugates $`f : M \to M` to $`g : N \to N`, pushing a tangent subspace through $`Dh`
+commutes with mapping it by the dynamics
+({forward}`Diffeomorph.map_mfderiv_map_mfderiv_of_semiconj`), and a derivative estimate for $`f`
+transfers to $`g` along $`Dh`, scaled by bounds for $`\|Dh\|` and $`\|D(h^{-1})\|`
+({forward}`Diffeomorph.norm_mfderiv_apply_le_of_semiconj`). These are the linear-algebra steps in
+transporting hyperbolic splittings along a conjugacy.
 -/
 
 public section
@@ -41,8 +46,8 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {N : Type*} [TopologicalSpace N] [ChartedSpace G N]
   {n : ℕ∞ω}
 
-/-- The pushforward of a family of tangent subspaces along a diffeomorphism `h`: at `y` it is the
-image of the subspace at `h⁻¹ y` under `Dh_(h⁻¹ y)`. -/
+/-- The pushforward of a family of tangent subspaces along a diffeomorphism {lean}`h`: at {lean}`y`
+it is the image of the subspace at $`h^{-1} y` under $`Dh_{h^{-1}(y)}`. -/
 noncomputable def pushTangentSubspace (h : M ≃ₘ^n⟮I, J⟯ N)
     (V : ∀ x : M, Submodule 𝕜 (TangentSpace I x)) (y : N) : Submodule 𝕜 (TangentSpace J y) :=
   -- The image lies in the tangent space at `h (h⁻¹ y)`, which is the point `y`; every tangent
@@ -50,8 +55,8 @@ noncomputable def pushTangentSubspace (h : M ≃ₘ^n⟮I, J⟯ N)
   -- `h (h⁻¹ y) = y` would not reduce at `y = h x` and would only obstruct the lemmas below.
   (V (h.symm y)).map (mfderiv I J h (h.symm y)).toLinearMap
 
-/-- At any point `y = h x`, the pushed subspace is the image of the subspace at `x` under
-`Dh_x`. -/
+/-- At any point {lean}`y = h x`, the pushed subspace is the image of the subspace at {lean}`x`
+under $`Dh_x`. -/
 theorem pushTangentSubspace_apply_of_eq (h : M ≃ₘ^n⟮I, J⟯ N)
     (V : ∀ x : M, Submodule 𝕜 (TangentSpace I x)) {x : M} {y : N} (hxy : h x = y) :
     h.pushTangentSubspace V y = (V x).map (mfderiv I J h x).toLinearMap := by
@@ -59,14 +64,15 @@ theorem pushTangentSubspace_apply_of_eq (h : M ≃ₘ^n⟮I, J⟯ N)
   let W (z : M) : Submodule 𝕜 (TangentSpace J y) := (V z).map (mfderiv I J h z).toLinearMap
   exact congrArg W (by rw [← hxy, h.symm_apply_apply])
 
-/-- The pushed subspace at `h x` is the image of the subspace at `x` under `Dh_x`. -/
+/-- The pushed subspace at {lean}`h x` is the image of the subspace at {lean}`x` under $`Dh_x`. -/
 @[simp]
 theorem pushTangentSubspace_apply_image (h : M ≃ₘ^n⟮I, J⟯ N)
     (V : ∀ x : M, Submodule 𝕜 (TangentSpace I x)) (x : M) :
     h.pushTangentSubspace V (h x) = (V x).map (mfderiv I J h x).toLinearMap :=
   h.pushTangentSubspace_apply_of_eq V rfl
 
-/-- The pushed subspace at `y` is the preimage of the subspace at `h⁻¹ y` under `D(h⁻¹)_y`. -/
+/-- The pushed subspace at {lean}`y` is the preimage of the subspace at $`h^{-1} y` under
+$`D(h^{-1})_y`. -/
 theorem pushTangentSubspace_eq_comap (h : M ≃ₘ^n⟮I, J⟯ N) (hn : n ≠ 0)
     (V : ∀ x : M, Submodule 𝕜 (TangentSpace I x)) (y : N) :
     h.pushTangentSubspace V y = (V (h.symm y)).comap (mfderiv J I h.symm y).toLinearMap := by
@@ -82,8 +88,8 @@ theorem pushTangentSubspace_eq_comap (h : M ≃ₘ^n⟮I, J⟯ N) (hn : n ≠ 0)
   rintro ⟨w, hw, rfl⟩
   exact Submodule.mem_comap.mpr ((h.mfderiv_symm_apply_mfderiv_apply hn x w).symm ▸ hw)
 
-/-- If `h` semiconjugates `f` to `g`, pushing a tangent subspace through `Dh` commutes with mapping
-it by the dynamics. -/
+/-- If {lean}`h` semiconjugates {lean}`f` to {lean}`g`, pushing a tangent subspace through $`Dh`
+commutes with mapping it by the dynamics. -/
 theorem map_mfderiv_map_mfderiv_of_semiconj (h : M ≃ₘ^n⟮I, J⟯ N) (hn : n ≠ 0) {f : M → M}
     {g : N → N} (hc : Semiconj h f g) (x : M) (V : Submodule 𝕜 (TangentSpace I x)) :
     (V.map (mfderiv I J h x).toLinearMap).map (mfderiv J J g (h x)).toLinearMap =
@@ -107,9 +113,9 @@ variable {E F H G M N : Type*}
   [RiemannianBundle (TangentSpace I : M → Type _)]
   [RiemannianBundle (TangentSpace J : N → Type _)] {n : ℕ∞ω}
 
-/-- If `h` semiconjugates `f` to `g`, an estimate `‖Df_x v‖ ≤ C ‖v‖` transfers to
-`‖Dg_(h x) (Dh_x v)‖ ≤ A C B ‖Dh_x v‖`, for bounds `A` on `‖Dh_(f x)‖` and `B` on
-`‖D(h⁻¹)_(h x)‖`. -/
+/-- If {lean}`h` semiconjugates {lean}`f` to {lean}`g`, an estimate $`\|Df_x v\| \le C \|v\|`
+transfers to $`\|Dg_{h(x)}(Dh_x v)\| \le A C B \|Dh_x v\|`, for bounds {lean}`A` on $`\|Dh_{f(x)}\|`
+and {lean}`B` on $`\|D(h^{-1})_{h x}\|`. -/
 theorem norm_mfderiv_apply_le_of_semiconj (h : M ≃ₘ^n⟮I, J⟯ N) (hn : n ≠ 0) {f : M → M}
     {g : N → N} (hc : Semiconj h f g) {x : M} {v : TangentSpace I x} {A B C : ℝ}
     (hforward : ‖mfderiv I J h (f x)‖ ≤ A)

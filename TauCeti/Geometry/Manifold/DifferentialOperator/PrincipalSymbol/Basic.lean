@@ -11,93 +11,105 @@ public import TauCeti.RingTheory.Derivation.PrincipalSymbol
 import Mathlib.Data.Nat.Choose.Cast
 import TauCeti.Geometry.Manifold.MFDeriv.Localized
 import TauCeti.LinearAlgebra.Multilinear.Polarization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The principal symbol of a differential operator on smooth functions
 
-Let `D` be a differential operator of order at most `m` on the smooth real functions of a
-finite-dimensional Hausdorff manifold `M`, in Grothendieck's sense of iterated commutators with
-multiplication operators (`TauCeti.differentialOperators`); no continuity of `D` is assumed. With
-`[D, f] = D ∘ M_f - M_f ∘ D`, the `m`-fold commutator `[⋯[D, f₁], …, fₘ]` is multiplication by the
-smooth function `[⋯[D, f₁], …, fₘ] 1`. At an interior point `x` its value depends only on the
-differentials `(df₁)ₓ, …, (dfₘ)ₓ`, and is real-multilinear and symmetric in them. This gives the
-**commutator symbol** of `D` at `x`,
+Let $`D` be a differential operator of order at most $`m` on the smooth real functions of a
+finite-dimensional Hausdorff manifold $`M`, in Grothendieck's sense of iterated commutators with
+multiplication operators ({name}`TauCeti.differentialOperators`); no continuity of $`D` is assumed.
+With $`[D, f] = D \circ M_f - M_f \circ D`, the $`m`-fold commutator
+$`[\cdots[D, f_1], \ldots, f_m]` is multiplication by the smooth function
+$`[\cdots[D, f_1], \ldots, f_m] 1`. At an interior point $`x` its value depends only on the
+differentials $`(df_1)_x, \ldots, (df_m)_x`, and is real-multilinear and symmetric in them. This
+gives the *commutator symbol* of $`D` at $`x`,
 
-`TauCeti.smoothCommutatorSymbol hx D : T_x*M × ⋯ × T_x*M → ℝ`,
-`(df₁(x), …, dfₘ(x)) ↦ ([⋯[D, f₁], …, fₘ] 1)(x)` (`TauCeti.smoothCommutatorSymbol_mvfderiv`),
+$`\operatorname{smoothCommutatorSymbol}(hx, D) : T_x^*M \times \cdots \times T_x^*M \to \mathbb{R}`,
+$`(df_1(x), \ldots, df_m(x)) \mapsto ([\cdots[D, f_1], \ldots, f_m] 1)(x)`
+({forward}`TauCeti.smoothCommutatorSymbol_mvfderiv`),
 
-and the **principal symbol** of `D` at `x`, in the geometric convention without factors of `i`,
+and the *principal symbol* of $`D` at $`x`, in the geometric convention without factors of $`i`,
 
-`TauCeti.smoothPrincipalSymbol I hx D ξ = (1 / m!) σ(ξ, …, ξ)`,
+$`\operatorname{smoothPrincipalSymbol}(I, hx, D, \xi) = \frac{1}{m!} \sigma(\xi, \ldots, \xi)`,
 
-so that `σ_geom(D)(df_x) = (1 / m!) ([⋯[D, f], …, f] 1)(x)` with `m` copies of `f`
-(`TauCeti.smoothPrincipalSymbol_mvfderiv`). The commutator symbol is `m!` times the polarization of
-the principal symbol. For instance a derivation, that is differentiation along a vector field `X`,
-has principal symbol `ξ ↦ ξ(X_x)`, and since principal symbols multiply under composition, its
-square, such as the second derivative on `ℝ`, has principal symbol `ξ ↦ ξ(X_x)²`.
-In the Fourier convention of pseudodifferential operators, where `∂ⱼ` has symbol `i ξⱼ`, the
-principal symbol of an operator of order `m` is `i ^ m` times this one.
+so that $`\sigma_{\mathrm{geom}}(D)(df_x) = \frac{1}{m!} ([\cdots[D, f], \ldots, f]\, 1)(x)` with $`m` copies of $`f`
+({forward}`TauCeti.smoothPrincipalSymbol_mvfderiv`). The commutator symbol is $`m!` times the
+polarization of the principal symbol. For instance a derivation, that is differentiation along a
+vector field $`X`, has principal symbol $`\xi \mapsto \xi(X_x)`, and since principal symbols
+multiply under composition, its square, such as the second derivative on $`\mathbb{R}`, has
+principal symbol $`\xi \mapsto \xi(X_x)^2`. In the Fourier convention of pseudodifferential
+operators, where $`\partial_j` has symbol $`i \xi_j`, the principal symbol of an operator of order $`m` is
+$`i^m` times this one.
 
-The commutator symbol at `x` is the cotangent symbol `TauCeti.cotangentSymbol` of the vanishing
-ideal `I_x`, read through the identification `I_x / I_x² ≃ T_x*M`
-(`TauCeti.smoothCotangentEquiv`) and evaluation at `x`
-(`TauCeti.mk_algebraMap_smoothCommutatorSymbol`). Both rest on the same fact
-(`TauCeti.commutatorSymbol_apply_sub_mem_smul_top`): modulo `I_x`, the iterated commutator only
-depends on its entries modulo `I_x²`, and a function vanishing at `x` lies in `I_x²` exactly when
-its differential at `x` vanishes (Hadamard's lemma).
+The commutator symbol at $`x` is the cotangent symbol {name}`TauCeti.cotangentSymbol` of the
+vanishing ideal $`I_x`, read through the identification $`I_x / I_x^2 \simeq T_x\cdot M`
+({name}`TauCeti.smoothCotangentEquiv`) and evaluation at $`x`
+({forward}`TauCeti.mk_algebraMap_smoothCommutatorSymbol`). Both rest on the same fact
+({name}`TauCeti.commutatorSymbol_apply_sub_mem_smul_top`): modulo $`I_x`, the iterated commutator
+only depends on its entries modulo $`I_x^2`, and a function vanishing at $`x` lies in $`I_x^2`
+exactly when its differential at $`x` vanishes (Hadamard's lemma).
 
-The principal symbol is natural: transporting an operator along a diffeomorphism `φ : N → M`, by
-conjugation with the pullback of functions, pulls its principal symbol back by the differential of
-`φ` (`TauCeti.smoothPrincipalSymbol_conjDifferentialOperators`).
+The principal symbol is natural: transporting an operator along a diffeomorphism
+$`\varphi : N \to M`, by conjugation with the pullback of functions, pulls its principal symbol back
+by the differential of $`\varphi`
+({forward}`TauCeti.smoothPrincipalSymbol_conjDifferentialOperators`).
 
 ## Main definitions
 
-* `TauCeti.covectorLift I hx`: a real-linear choice of smooth functions vanishing at `x` with
-  prescribed differentials at `x`.
-* `TauCeti.smoothCommutatorSymbol I hx`: the commutator symbol at an interior point `x`, a real
-  multilinear form on the cotangent space `T_x*M`, linear in the operator.
-* `TauCeti.smoothPrincipalSymbol I hx D`: the principal symbol of `D` at `x`, a homogeneous
-  function of degree `m` on `T_x*M`.
+* {forward}`TauCeti.covectorLift` applied to $`I` and $`hx`: a real-linear choice of smooth functions vanishing at $`x` with
+  prescribed differentials at $`x`.
+* {forward}`TauCeti.smoothCommutatorSymbol` applied to $`I` and $`hx`: the commutator symbol at an interior point $`x`, a real
+  multilinear form on the cotangent space $`T_x\cdot M`, linear in the operator.
+* {forward}`TauCeti.smoothPrincipalSymbol` applied to $`I`, $`hx` and $`D`: the principal symbol of $`D` at $`x`, a homogeneous
+  function of degree $`m` on $`T_x\cdot M`.
 
 ## Main results
 
-* `TauCeti.commutatorSymbol_covectorLift_sub_mem_smul_top`: for operators between arbitrary
+* {forward}`TauCeti.commutatorSymbol_covectorLift_sub_mem_smul_top`: for operators between arbitrary
   modules over the smooth functions, iterated commutators with functions and with the lifts of
-  their differentials agree modulo `I_x`.
-* `TauCeti.smoothCommutatorSymbol_mvfderiv`, `TauCeti.smoothPrincipalSymbol_mvfderiv`: the values
-  at differentials of functions are the iterated commutators.
-* `TauCeti.smoothCommutatorSymbol_comp_perm`: the commutator symbol is symmetric.
-* `TauCeti.mk_algebraMap_smoothCommutatorSymbol`: comparison with the cotangent symbol of the
-  vanishing ideal.
-* `TauCeti.smoothPrincipalSymbol_smul_covector`: the principal symbol is homogeneous of degree `m`.
-* `TauCeti.smoothPrincipalSymbol_eq_apply_one`: an operator `D` of order zero has principal symbol
-  `(D 1)(x)`.
-* `TauCeti.smoothPrincipalSymbol_comp`: principal symbols multiply under composition.
-* `TauCeti.smoothPrincipalSymbol_list_prod`: the principal symbol of an ordered product of
+  their differentials agree modulo $`I_x`.
+* {forward}`TauCeti.smoothCommutatorSymbol_mvfderiv`,
+  {forward}`TauCeti.smoothPrincipalSymbol_mvfderiv`: the values at differentials of functions are
+  the iterated commutators.
+* {forward}`TauCeti.smoothCommutatorSymbol_comp_perm`: the commutator symbol is symmetric.
+* {forward}`TauCeti.mk_algebraMap_smoothCommutatorSymbol`: comparison with the cotangent symbol of
+  the vanishing ideal.
+* {forward}`TauCeti.smoothPrincipalSymbol_smul_covector`: the principal symbol is homogeneous of
+  degree $`m`.
+* {forward}`TauCeti.smoothPrincipalSymbol_eq_apply_one`: an operator $`D` of order zero has
+  principal symbol $`(D(1))(x)`.
+* {forward}`TauCeti.smoothPrincipalSymbol_comp`: principal symbols multiply under composition.
+* {forward}`TauCeti.smoothPrincipalSymbol_list_prod`: the principal symbol of an ordered product of
   operators is the product of their principal symbols.
-* `TauCeti.smoothPrincipalSymbol_derivation_mvfderiv`: a derivation `δ` has principal symbol
-  `df_x ↦ (δ f)(x)`.
-* `TauCeti.smoothPrincipalSymbol_vectorFieldDerivation`, `TauCeti.smoothPrincipalSymbol_derivation`:
-  differentiation along a vector field `X` has principal symbol `ξ ↦ ξ(X_x)`.
-* `TauCeti.smoothPrincipalSymbol_lineDerivation`: on a finite-dimensional space `E`, the
-  directional derivative `∂_w` has principal symbol `ξ ↦ ξ(w)`.
-* `TauCeti.smoothCommutatorSymbol_eq_zero_of_mem_differentialOperators`,
-  `TauCeti.smoothPrincipalSymbol_eq_zero_of_mem_differentialOperators`: an operator of order at
-  most `m`, viewed as one of order at most `m + 1`, has vanishing commutator and principal symbols.
-* `TauCeti.forall_smoothCommutatorSymbol_eq_zero_iff`: on a boundaryless manifold, an operator of
-  order at most `m + 1` has vanishing commutator symbol at every point exactly when it has order at
-  most `m`.
-* `TauCeti.forall_smoothPrincipalSymbol_eq_zero_iff`: on a boundaryless manifold, an operator of
-  order at most `m + 1` has vanishing principal symbol at every point exactly when it has order at
-  most `m`.
-* `TauCeti.smoothCommutatorSymbol_conjDifferentialOperators`,
-  `TauCeti.smoothPrincipalSymbol_conjDifferentialOperators`: naturality under diffeomorphisms.
+* {forward}`TauCeti.smoothPrincipalSymbol_derivation_mvfderiv`: a derivation $`\delta` has principal
+  symbol $`df_x \mapsto (\delta f)(x)`.
+* {forward}`TauCeti.smoothPrincipalSymbol_vectorFieldDerivation`,
+  {forward}`TauCeti.smoothPrincipalSymbol_derivation`: differentiation along a vector field $`X` has
+  principal symbol $`\xi \mapsto \xi(X_x)`.
+* {forward}`TauCeti.smoothPrincipalSymbol_lineDerivation`: on a finite-dimensional space $`E`, the
+  directional derivative $`\partial_w` has principal symbol $`\xi \mapsto \xi(w)`.
+* {forward}`TauCeti.smoothCommutatorSymbol_eq_zero_of_mem_differentialOperators`,
+  {forward}`TauCeti.smoothPrincipalSymbol_eq_zero_of_mem_differentialOperators`: an operator of
+  order at most $`m`, viewed as one of order at most $`m + 1`, has vanishing commutator and
+  principal symbols.
+* {forward}`TauCeti.forall_smoothCommutatorSymbol_eq_zero_iff`: on a boundaryless manifold, an
+  operator of order at most $`m + 1` has vanishing commutator symbol at every point exactly when it
+  has order at most $`m`.
+* {forward}`TauCeti.forall_smoothPrincipalSymbol_eq_zero_iff`: on a boundaryless manifold, an
+  operator of order at most $`m + 1` has vanishing principal symbol at every point exactly when it
+  has order at most $`m`.
+* {forward}`TauCeti.smoothCommutatorSymbol_conjDifferentialOperators`,
+  {forward}`TauCeti.smoothPrincipalSymbol_conjDifferentialOperators`: naturality under
+  diffeomorphisms.
 
 ## References
 
-* I. Kolář, P. W. Michor, J. Slovák, *Natural Operations in Differential Geometry*, Springer,
+* I. Kolář, P. W. Michor, J. Slovák, _Natural Operations in Differential Geometry_, Springer,
   1993, §§12, 19.
-* A. Grothendieck, *Éléments de géométrie algébrique IV*, Quatrième partie, §16.8.
+* A. Grothendieck, _Éléments de géométrie algébrique IV_, Quatrième partie, §16.8.
 -/
 
 public section
@@ -115,7 +127,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 /-! ### Lifting covectors to functions -/
 
-/-- The differential at `x` of the functions vanishing at `x`, as a real-linear map. -/
+/-- The differential at {lean}`x` of the functions vanishing at {lean}`x`, as a real-linear map. -/
 private def vanishingIdealDifferential (hx : I.IsInteriorPoint x) :
     smoothVanishingIdeal I x →ₗ[ℝ] (TangentSpace I x →L[ℝ] ℝ) :=
   (smoothCotangentEquiv hx).toLinearMap ∘ₗ
@@ -133,33 +145,33 @@ private theorem exists_vanishingIdealDifferential_comp_eq_id (hx : I.IsInteriorP
     (smoothCotangentEquiv hx).surjective.comp (smoothVanishingIdeal I x).toCotangent_surjective
 
 variable (I) in
-/-- A real-linear choice of a smooth function vanishing at `x` with prescribed differential at
-`x` (`TauCeti.covectorLift_apply_self`, `TauCeti.mvfderiv_covectorLift`). The choice is not
-canonical; it lets the iterated commutators of a differential operator, which are multilinear
-in the functions, be read as multilinear maps on the cotangent space. -/
+/-- A real-linear choice of a smooth function vanishing at {lean}`x` with prescribed differential at
+{lean}`x` ({forward}`TauCeti.covectorLift_apply_self`, {forward}`TauCeti.mvfderiv_covectorLift`).
+The choice is not canonical; it lets the iterated commutators of a differential operator, which are
+multilinear in the functions, be read as multilinear maps on the cotangent space. -/
 def covectorLift (hx : I.IsInteriorPoint x) :
     (TangentSpace I x →L[ℝ] ℝ) →ₗ[ℝ] C^∞⟮I, M; ℝ⟯ :=
   (smoothVanishingIdeal I x).subtype.restrictScalars ℝ ∘ₗ
     (exists_vanishingIdealDifferential_comp_eq_id hx).choose
 
-/-- The lift of a covector at `x` vanishes at `x`. -/
+/-- The lift of a covector at {lean}`x` vanishes at {lean}`x`. -/
 @[simp]
 theorem covectorLift_apply_self (hx : I.IsInteriorPoint x)
     (ξ : TangentSpace I x →L[ℝ] ℝ) : covectorLift I hx ξ x = 0 :=
   mem_smoothVanishingIdeal_iff.mp ((exists_vanishingIdealDifferential_comp_eq_id hx).choose
       ξ).property
 
-/-- The lift of a covector `ξ` at `x` has differential `ξ` at `x`. -/
+/-- The lift of a covector {lean}`ξ` at {lean}`x` has differential {lean}`ξ` at {lean}`x`. -/
 @[simp]
 theorem mvfderiv_covectorLift (hx : I.IsInteriorPoint x)
     (ξ : TangentSpace I x →L[ℝ] ℝ) : mvfderiv I (covectorLift I hx ξ) x = ξ := by
   have h := congr($((exists_vanishingIdealDifferential_comp_eq_id hx).choose_spec) ξ)
   rwa [LinearMap.comp_apply, vanishingIdealDifferential_apply] at h
 
-/-- **Lifting differentials does not change commutators modulo `I_x`.** For a differential
-operator `D` of order at most `m` between modules over the smooth functions, replacing the
-functions `fᵢ` in the iterated commutator `[⋯[D, f₁], …, fₘ]` by the lifts of their
-differentials at `x` changes its values only by elements of `I_x N'`. -/
+/-- *Lifting differentials does not change commutators modulo $`I_x`.* For a differential operator
+{lean}`D` of order at most {lean}`m` between modules over the smooth functions, replacing the
+functions $`f_i` in the iterated commutator $`[\cdots[D, f_1], \ldots, f_m]` by the lifts of their
+differentials at {lean}`x` changes its values only by elements of $`I_x N'`. -/
 theorem commutatorSymbol_covectorLift_sub_mem_smul_top (hx : I.IsInteriorPoint x)
     {N N' : Type*} [AddCommGroup N] [Module C^∞⟮I, M; ℝ⟯ N] [Module ℝ N]
     [IsScalarTower ℝ C^∞⟮I, M; ℝ⟯ N] [AddCommGroup N'] [Module C^∞⟮I, M; ℝ⟯ N'] [Module ℝ N']
@@ -185,19 +197,19 @@ theorem commutatorSymbol_covectorLift_sub_mem_smul_top (hx : I.IsInteriorPoint x
 
 /-! ### The commutator symbol -/
 
-/-- Evaluation at `x` of the image of `1` under a linear map of smooth functions. -/
+/-- Evaluation at {lean}`x` of the image of $`1` under a linear map of smooth functions. -/
 private def evalOneAt (x : M) : (C^∞⟮I, M; ℝ⟯ →ₗ[C^∞⟮I, M; ℝ⟯] C^∞⟮I, M; ℝ⟯) →ₗ[ℝ] ℝ where
   toFun L := L 1 x
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
 
 variable (I) in
-/-- The commutator symbol of a differential operator `D` of order at most `m` on smooth functions
-at an interior point `x`: the real multilinear form on the cotangent space `T_x*M` sending
-`(df₁(x), …, dfₘ(x))` to the value at `x` of the iterated commutator `[⋯[D, f₁], …, fₘ] 1`
-(`TauCeti.smoothCommutatorSymbol_mvfderiv`). It is symmetric
-(`TauCeti.smoothCommutatorSymbol_comp_perm`) and `m!` times the polarization of the principal
-symbol `TauCeti.smoothPrincipalSymbol`. -/
+/-- The commutator symbol of a differential operator $`D` of order at most {lean}`m` on smooth
+functions at an interior point {lean}`x`: the real multilinear form on the cotangent space
+$`T_x\cdot M` sending $`(df_1(x), \ldots, df_m(x))` to the value at {lean}`x` of the iterated
+commutator $`[\cdots[D, f_1], \ldots, f_m] 1` ({forward}`TauCeti.smoothCommutatorSymbol_mvfderiv`).
+It is symmetric ({forward}`TauCeti.smoothCommutatorSymbol_comp_perm`) and $`m!` times the
+polarization of the principal symbol {forward}`TauCeti.smoothPrincipalSymbol`. -/
 def smoothCommutatorSymbol (hx : I.IsInteriorPoint x) {m : ℕ} :
     differentialOperators ℝ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ m →ₗ[ℝ]
       MultilinearMap (RingHom.id ℝ) (fun _ : Fin m ↦ TangentSpace I x →L[ℝ] ℝ) ℝ where
@@ -207,8 +219,8 @@ def smoothCommutatorSymbol (hx : I.IsInteriorPoint x) {m : ℕ} :
   map_add' D₁ D₂ := by ext; simp
   map_smul' c D := by ext; simp
 
-/-- The commutator symbol at `(ξ₁, …, ξₘ)` is the value at `x` of the iterated commutator with the
-lifts of the covectors `ξᵢ`, applied to `1`. -/
+/-- The commutator symbol at $`(\xi_1, \ldots, \xi_m)` is the value at {lean}`x` of the iterated
+commutator with the lifts of the covectors $`\xi_i`, applied to $`1`. -/
 theorem smoothCommutatorSymbol_apply (hx : I.IsInteriorPoint x) {m : ℕ}
     (D : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ m)
     (ξ : Fin m → TangentSpace I x →L[ℝ] ℝ) :
@@ -217,8 +229,9 @@ theorem smoothCommutatorSymbol_apply (hx : I.IsInteriorPoint x) {m : ℕ}
         (fun i ↦ covectorLift I hx (ξ i)) 1 x :=
   (rfl)
 
-/-- The commutator symbol at `x`, evaluated on the differentials at `x` of smooth functions
-`f₁, …, fₘ`, is the value at `x` of the iterated commutator `[⋯[D, f₁], …, fₘ] 1`. -/
+/-- The commutator symbol at {lean}`x`, evaluated on the differentials at {lean}`x` of smooth
+functions $`f_1, \ldots, f_m`, is the value at {lean}`x` of the iterated commutator
+$`[\cdots[D, f_1], \ldots, f_m] 1`. -/
 theorem smoothCommutatorSymbol_mvfderiv (hx : I.IsInteriorPoint x) {m : ℕ}
     (D : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ m)
     (f : Fin m → C^∞⟮I, M; ℝ⟯) :
@@ -239,11 +252,11 @@ theorem smoothCommutatorSymbol_comp_perm (hx : I.IsInteriorPoint x) {m : ℕ}
   have h := smoothCommutatorSymbol_mvfderiv hx D (f ∘ σ)
   rwa [commutatorSymbol_comp_perm, ← smoothCommutatorSymbol_mvfderiv hx D f] at h
 
-/-- **Comparison with the cotangent symbol.** The commutator symbol at `x` is the cotangent symbol
-`TauCeti.cotangentSymbol` of the vanishing ideal `I_x`, read through the identification
-`I_x / I_x² ≃ T_x*M` and evaluation at `x`: the class modulo `I_x` of the constant function with
-value `σ(u₁, …, uₘ)` is the image of the class of `1` under the cotangent symbol at
-`(u₁, …, uₘ)`. -/
+/-- *Comparison with the cotangent symbol.* The commutator symbol at {lean}`x` is the cotangent
+symbol {name}`TauCeti.cotangentSymbol` of the vanishing ideal $`I_x`, read through the
+identification $`I_x / I_x^2 \simeq T_x\cdot M` and evaluation at {lean}`x`: the class modulo $`I_x`
+of the constant function with value $`\sigma(u_1, \ldots, u_m)` is the image of the class of $`1`
+under the cotangent symbol at $`(u_1, \ldots, u_m)`. -/
 theorem mk_algebraMap_smoothCommutatorSymbol (hx : I.IsInteriorPoint x) {m : ℕ}
     (D : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ m)
     (u : Fin m → (smoothVanishingIdeal I x).Cotangent) :
@@ -258,8 +271,8 @@ theorem mk_algebraMap_smoothCommutatorSymbol (hx : I.IsInteriorPoint x) {m : ℕ
     mem_smoothVanishingIdeal_iff, ContMDiffMap.coe_sub, Pi.sub_apply,
     ContMDiffMap.algebraMap_apply, Algebra.algebraMap_self, RingHom.id_apply, sub_self]
 
-/-- The commutator symbol of an operator of order at most `m + 1` vanishes at every interior point
-if the operator has order at most `m`. -/
+/-- The commutator symbol of an operator of order at most $`m + 1` vanishes at every interior point
+if the operator has order at most {lean}`m`. -/
 theorem smoothCommutatorSymbol_eq_zero_of_mem_differentialOperators (hx : I.IsInteriorPoint x)
     {m : ℕ} (D : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ (m + 1))
     (hD : (D : C^∞⟮I, M; ℝ⟯ →ₗ[ℝ] C^∞⟮I, M; ℝ⟯) ∈
@@ -270,8 +283,8 @@ theorem smoothCommutatorSymbol_eq_zero_of_mem_differentialOperators (hx : I.IsIn
   obtain rfl : (fun i ↦ mvfderiv I (f i) x) = ξ := funext hf
   simp [smoothCommutatorSymbol_mvfderiv, (commutatorSymbol_eq_zero_iff D).2 hD]
 
-/-- On a boundaryless manifold, an operator of order at most `m + 1` has vanishing commutator
-symbol at every point if and only if it has order at most `m`. -/
+/-- On a boundaryless manifold, an operator of order at most $`m + 1` has vanishing commutator
+symbol at every point if and only if it has order at most {lean}`m`. -/
 theorem forall_smoothCommutatorSymbol_eq_zero_iff [BoundarylessManifold I M] {m : ℕ}
     (D : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ (m + 1)) :
     (∀ x : M, smoothCommutatorSymbol I (BoundarylessManifold.isInteriorPoint (x := x)) D = 0) ↔
@@ -291,11 +304,12 @@ theorem forall_smoothCommutatorSymbol_eq_zero_iff [BoundarylessManifold I M] {m 
 /-! ### The principal symbol -/
 
 variable (I) in
-/-- The principal symbol of a differential operator `D` of order at most `m` on smooth functions
-at an interior point `x`, in the geometric convention: the homogeneous function of degree `m` on
-the cotangent space `T_x*M` given by `σ_geom(D)(df_x) = (1 / m!) ([⋯[D, f], …, f] 1)(x)`, with `m`
-copies of `f` (`TauCeti.smoothPrincipalSymbol_mvfderiv`). Its polarization is `1 / m!` times the
-commutator symbol `TauCeti.smoothCommutatorSymbol`. -/
+/-- The principal symbol of a differential operator {lean}`D` of order at most {lean}`m` on smooth
+functions at an interior point {lean}`x`, in the geometric convention: the homogeneous function of
+degree {lean}`m` on the cotangent space $`T_x\cdot M` given by
+$`\sigma_{\mathrm{geom}}(D)(df_x) = \frac{1}{m!} ([\cdots[D, f], \ldots, f]\, 1)(x)`, with {lean}`m` copies of $`f`
+({forward}`TauCeti.smoothPrincipalSymbol_mvfderiv`). Its polarization is $`1 / m!` times the
+commutator symbol {name}`TauCeti.smoothCommutatorSymbol`. -/
 def smoothPrincipalSymbol (hx : I.IsInteriorPoint x) {m : ℕ}
     (D : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ m)
     (ξ : TangentSpace I x →L[ℝ] ℝ) : ℝ :=
@@ -308,8 +322,8 @@ theorem smoothPrincipalSymbol_def (hx : I.IsInteriorPoint x) {m : ℕ}
       (m.factorial : ℝ)⁻¹ * smoothCommutatorSymbol I hx D fun _ ↦ ξ :=
   (rfl)
 
-/-- The principal symbol at the differential of `f` is `1 / m!` times the value at `x` of the
-`m`-fold commutator `[⋯[D, f], …, f] 1`. -/
+/-- The principal symbol at the differential of {lean}`f` is $`1 / m!` times the value at {lean}`x`
+of the {lean}`m`-fold commutator $`[\cdots[D, f], \ldots, f] 1`. -/
 theorem smoothPrincipalSymbol_mvfderiv (hx : I.IsInteriorPoint x) {m : ℕ}
     (D : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ m)
     (f : C^∞⟮I, M; ℝ⟯) :
@@ -364,9 +378,9 @@ theorem smoothPrincipalSymbol_sum (hx : I.IsInteriorPoint x) {m : ℕ} {κ : Typ
     smoothPrincipalSymbol I hx (∑ j ∈ s, D j) ξ = ∑ j ∈ s, smoothPrincipalSymbol I hx (D j) ξ := by
   simp [smoothPrincipalSymbol_def, Finset.mul_sum]
 
-/-- The principal symbol only depends on the underlying operator and on the order `m` through
-its value: the same operator, as an element of `differentialOperators` at equal orders, has the
-same principal symbol. -/
+/-- The principal symbol only depends on the underlying operator and on the order {lean}`m` through
+its value: the same operator, as an element of {name}`differentialOperators` at equal orders, has
+the same principal symbol. -/
 theorem smoothPrincipalSymbol_congr (hx : I.IsInteriorPoint x) {m m' : ℕ} (h : m = m')
     {D : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ m}
     {D' : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ m'}
@@ -375,8 +389,8 @@ theorem smoothPrincipalSymbol_congr (hx : I.IsInteriorPoint x) {m m' : ℕ} (h :
   subst h
   rw [Subtype.ext hD]
 
-/-- An operator `D` of order zero is multiplication by `D 1`, and its principal symbol at `x` is
-the constant `(D 1)(x)`. -/
+/-- An operator {lean}`D` of order zero is multiplication by {lean}`(D : C^∞⟮I, M; ℝ⟯ →ₗ[ℝ] C^∞⟮I, M; ℝ⟯) 1`, and its principal symbol at
+{lean}`x` is the constant $`(D(1))(x)`. -/
 theorem smoothPrincipalSymbol_eq_apply_one (hx : I.IsInteriorPoint x)
     (D : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ 0)
     (ξ : TangentSpace I x →L[ℝ] ℝ) :
@@ -384,7 +398,8 @@ theorem smoothPrincipalSymbol_eq_apply_one (hx : I.IsInteriorPoint x)
   obtain ⟨f, rfl⟩ : ∃ f : C^∞⟮I, M; ℝ⟯, mvfderiv I f x = ξ := ⟨_, mvfderiv_covectorLift hx ξ⟩
   simp [smoothPrincipalSymbol_mvfderiv]
 
-/-- The principal symbol of an operator of order at most `m` is homogeneous of degree `m`. -/
+/-- The principal symbol of an operator of order at most {lean}`m` is homogeneous of degree
+{lean}`m`. -/
 theorem smoothPrincipalSymbol_smul_covector (hx : I.IsInteriorPoint x) {m : ℕ}
     (D : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ m) (c : ℝ)
     (ξ : TangentSpace I x →L[ℝ] ℝ) :
@@ -395,8 +410,8 @@ theorem smoothPrincipalSymbol_smul_covector (hx : I.IsInteriorPoint x) {m : ℕ}
   rw [smoothPrincipalSymbol_def, smoothPrincipalSymbol_def, h]
   ring
 
-/-- The principal symbol of an operator of order at most `m + 1` vanishes if the operator has
-order at most `m`. -/
+/-- The principal symbol of an operator of order at most $`m + 1` vanishes if the operator has
+order at most {lean}`m`. -/
 theorem smoothPrincipalSymbol_eq_zero_of_mem_differentialOperators (hx : I.IsInteriorPoint x)
     {m : ℕ} (D : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ (m + 1))
     (hD : (D : C^∞⟮I, M; ℝ⟯ →ₗ[ℝ] C^∞⟮I, M; ℝ⟯) ∈
@@ -406,8 +421,8 @@ theorem smoothPrincipalSymbol_eq_zero_of_mem_differentialOperators (hx : I.IsInt
   simp [smoothPrincipalSymbol_def,
     smoothCommutatorSymbol_eq_zero_of_mem_differentialOperators hx D hD]
 
-/-- On a boundaryless manifold, an operator of order at most `m + 1` has vanishing principal symbol
-at every point if and only if it has order at most `m`. -/
+/-- On a boundaryless manifold, an operator of order at most $`m + 1` has vanishing principal symbol
+at every point if and only if it has order at most {lean}`m`. -/
 theorem forall_smoothPrincipalSymbol_eq_zero_iff [BoundarylessManifold I M] {m : ℕ}
     (D : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ (m + 1)) :
     (∀ (x : M) (ξ : TangentSpace I x →L[ℝ] ℝ),
@@ -424,9 +439,9 @@ theorem forall_smoothPrincipalSymbol_eq_zero_iff [BoundarylessManifold I M] {m :
   rw [smoothPrincipalSymbol_def, mul_eq_zero, inv_eq_zero] at hξ
   exact hξ.resolve_left (Nat.cast_ne_zero.2 (Nat.factorial_ne_zero _))
 
-/-- **Principal symbols multiply under composition.** For operators `P` and `Q` of orders at most
-`m` and `k`, the principal symbol of `P ∘ Q`, as an operator of order at most `m + k`, is the
-product of the principal symbols. -/
+/-- *Principal symbols multiply under composition.* For operators {lean}`P` and {lean}`Q` of orders
+at most {lean}`m` and {lean}`k`, the principal symbol of $`P \circ Q`, as an operator of order at
+most $`m + k`, is the product of the principal symbols. -/
 theorem smoothPrincipalSymbol_comp (hx : I.IsInteriorPoint x) {m k : ℕ}
     (P : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ m)
     (Q : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ k)
@@ -449,10 +464,10 @@ theorem smoothPrincipalSymbol_comp (hx : I.IsInteriorPoint x) {m k : ℕ}
     key, Nat.cast_add_choose]
   field_simp
 
-/-- **Principal symbols of ordered products.** For operators `F a` of orders at most `k a`, the
-principal symbol of the composition of the `F a` along a list `L`, as an operator of order at most
-`∑_{a ∈ L} k a`, is the product of their principal symbols. The composition depends on the order of
-`L`, its principal symbol does not. -/
+/-- *Principal symbols of ordered products.* For operators $`F(a)` of orders at most $`k(a)`, the
+principal symbol of the composition of the $`F(a)` along a list {lean}`L`, as an operator of order at
+most $`\sum_{a \in L} k a`, is the product of their principal symbols. The composition depends on
+the order of {lean}`L`, its principal symbol does not. -/
 theorem smoothPrincipalSymbol_list_prod (hx : I.IsInteriorPoint x) {κ : Type*} (L : List κ)
     {F : κ → C^∞⟮I, M; ℝ⟯ →ₗ[ℝ] C^∞⟮I, M; ℝ⟯} {k : κ → ℕ}
     (hF : ∀ a, F a ∈ differentialOperators ℝ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ (k a))
@@ -483,10 +498,11 @@ variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [FiniteDimens
   {H' : Type*} [TopologicalSpace H'] {J : ModelWithCorners ℝ E' H'}
   {N : Type*} [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J ∞ N] [T2Space N]
 
-/-- **Naturality of the commutator symbol.** Transport the operator `D` on `M` to `N` along a
-diffeomorphism `φ : N → M`, by conjugation with the pullback `f ↦ f ∘ φ`. Its commutator symbol
-at `y` on the pullbacks `η ∘ dφ_y` of covectors at `φ y` is the commutator symbol of `D` at `φ y`
-on the covectors `η`. -/
+/-- *Naturality of the commutator symbol.* Transport the operator {lean}`D` on {lean}`M` to
+{lean}`N` along a diffeomorphism $`\varphi : N \to M`, by conjugation with the pullback
+$`f \mapsto f \circ \varphi`. Its commutator symbol at {lean}`y` on the pullbacks $`\eta \circ d\varphi_y` of
+covectors at {lean}`φ y` is the commutator symbol of {lean}`D` at {lean}`φ y` on the covectors
+{lean}`η`. -/
 theorem smoothCommutatorSymbol_conjDifferentialOperators (φ : N ≃ₘ⟮J, I⟯ M) {y : N}
     (hy : J.IsInteriorPoint y) (hx : I.IsInteriorPoint (φ y)) {m : ℕ}
     (D : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ m)
@@ -506,9 +522,10 @@ theorem smoothCommutatorSymbol_conjDifferentialOperators (φ : N ≃ₘ⟮J, I�
     AlgEquiv.commutatorSymbol_conjDifferentialOperators, map_one,
     Diffeomorph.compRightAlgEquiv_apply]
 
-/-- **Naturality of the principal symbol.** The principal symbol at `y` of the transport of `D`
-along a diffeomorphism `φ : N → M` is the principal symbol of `D` at `φ y`, the covectors being
-pulled back by the differential `dφ_y`: `σ(φ^* D)_y(η ∘ dφ_y) = σ(D)_{φ y}(η)`. -/
+/-- *Naturality of the principal symbol.* The principal symbol at {lean}`y` of the transport of
+{lean}`D` along a diffeomorphism $`\varphi : N \to M` is the principal symbol of {lean}`D` at
+{lean}`φ y`, the covectors being pulled back by the differential $`d\varphi_y`:
+$`\sigma(\varphi^* D)_y(\eta \circ d\varphi_y) = \sigma(D)_{\varphi(y)}(\eta)`. -/
 theorem smoothPrincipalSymbol_conjDifferentialOperators (φ : N ≃ₘ⟮J, I⟯ M) {y : N}
     (hy : J.IsInteriorPoint y) (hx : I.IsInteriorPoint (φ y)) {m : ℕ}
     (D : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ m)
@@ -523,7 +540,7 @@ end Diffeomorph
 
 /-! ### Derivations -/
 
-/-- The principal symbol of a derivation `δ` at `df_x` is `(δ f)(x)`. -/
+/-- The principal symbol of a derivation {lean}`δ` at $`df_x` is $`(\delta f)(x)`. -/
 theorem smoothPrincipalSymbol_derivation_mvfderiv (hx : I.IsInteriorPoint x)
     (δ : Derivation ℝ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯) (f : C^∞⟮I, M; ℝ⟯) :
     smoothPrincipalSymbol I hx ⟨δ, δ.mem_differentialOperators_one⟩ (mvfderiv I f x) = δ f x := by
@@ -531,7 +548,8 @@ theorem smoothPrincipalSymbol_derivation_mvfderiv (hx : I.IsInteriorPoint x)
     smoothCommutatorSymbol_mvfderiv hx _ fun _ ↦ f, ← Matrix.vec_single_eq_const f,
     Derivation.commutatorSymbol_derivation, one_smul]
 
-/-- Differentiation along a smooth vector field `X` has principal symbol `ξ ↦ ξ(X_x)`. -/
+/-- Differentiation along a smooth vector field {lean}`X` has principal symbol
+$`\xi \mapsto \xi(X_x)`. -/
 @[simp]
 theorem smoothPrincipalSymbol_vectorFieldDerivation (hx : I.IsInteriorPoint x)
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (ξ : TangentSpace I x →L[ℝ] ℝ) :
@@ -540,8 +558,8 @@ theorem smoothPrincipalSymbol_vectorFieldDerivation (hx : I.IsInteriorPoint x)
   obtain ⟨f, rfl⟩ : ∃ f : C^∞⟮I, M; ℝ⟯, mvfderiv I f x = ξ := ⟨_, mvfderiv_covectorLift hx ξ⟩
   rw [smoothPrincipalSymbol_derivation_mvfderiv, ContMDiffSection.vectorFieldDerivation_apply_apply]
 
-/-- On a boundaryless manifold, a derivation `δ` of the smooth functions has principal symbol
-`ξ ↦ ξ(X_x)`, where `X = δ.vectorField` is its vector field. -/
+/-- On a boundaryless manifold, a derivation {lean}`δ` of the smooth functions has principal symbol
+$`\xi \mapsto \xi(X_x)`, where $`X` = {lean}`δ.vectorField` is its vector field. -/
 @[simp]
 theorem smoothPrincipalSymbol_derivation [BoundarylessManifold I M]
     (δ : Derivation ℝ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯) (ξ : TangentSpace I x →L[ℝ] ℝ) :
@@ -551,7 +569,8 @@ theorem smoothPrincipalSymbol_derivation [BoundarylessManifold I M]
     ⟨_, mvfderiv_covectorLift BoundarylessManifold.isInteriorPoint ξ⟩
   rw [smoothPrincipalSymbol_derivation_mvfderiv, Derivation.mvfderiv_vectorField]
 
-/-- The directional derivative `∂_w` along a vector `w` has principal symbol `ξ ↦ ξ(w)`. -/
+/-- The directional derivative $`\partial_w` along a vector {lean}`w` has principal symbol
+$`\xi \mapsto \xi(w)`. -/
 theorem smoothPrincipalSymbol_lineDerivation (w x : E) (ξ : TangentSpace 𝓘(ℝ, E) x →L[ℝ] ℝ) :
     smoothPrincipalSymbol 𝓘(ℝ, E) BoundarylessManifold.isInteriorPoint
       ⟨lineDerivation ℝ w, (lineDerivation ℝ w).mem_differentialOperators_one⟩ ξ = ξ w := by

@@ -8,72 +8,83 @@ module
 public import TauCeti.Geometry.Manifold.DifferentialForm.Closed.ModPresheaf
 public import TauCeti.Topology.Sheaves.Cech.Cocycle.Class
 import TauCeti.Topology.Sets.OpenCover
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Čech class of a closed two-form in `H¹(B; Z¹/Λ)`
+# The Čech class of a closed two-form in $`H^1(B; Z^1/\Lambda)`
 
-Let `B` be a manifold modelled on a finite-dimensional space, `Λ b ≤ T*_b B` a family of
+Let $`B` be a manifold modelled on a finite-dimensional space, $`\Lambda(b) \le T^*_b B` a family of
 subgroups of its cotangent spaces, for instance the period lattices of a regular Lagrangian torus
-fibration over `B`, and `Z¹/Λ` the presheaf of closed one-forms modulo `Λ`
-(`TauCeti.closedFormModPresheaf J Λ`). A closed two-form `η` has local primitives `α i` on the
-members of an open cover `(U i)` of `B`, and the classes `[α j - α i]` form its primitive cocycle
-(`TauCeti.primitiveCocycle`), whose class in the Čech cohomology `H¹(U; Z¹/Λ)` of the cover does
-not depend on the primitives. This file shows that its image in the Čech cohomology `H¹(B; Z¹/Λ)`
-of `B`, the colimit over all open covers, does not depend on the cover either.
+fibration over $`B`, and $`Z^1/\Lambda` the presheaf of closed one-forms modulo $`\Lambda`
+({name}`TauCeti.closedFormModPresheaf` applied to J and Λ). A closed two-form $`\eta` has local
+primitives $`\alpha i` on the members of an open cover $`(U_i)` of $`B`, and the classes
+$`[\alpha j - \alpha i]` form its primitive cocycle ({name}`TauCeti.primitiveCocycle`), whose class
+in the Čech cohomology $`H^1(U; Z^1/\Lambda)` of the cover does not depend on the primitives. This
+file shows that its image in the Čech cohomology $`H^1(B; Z^1/\Lambda)` of $`B`, the colimit over
+all open covers, does not depend on the cover either.
 
-* **The class of `η`.** The class `[η]_Λ ∈ H¹(B; Z¹/Λ)` (`TauCeti.primitiveCechClass Λ η hη`) is
-  the image of the class of the primitive cocycle of `η` on any open cover of `B` carrying local
-  primitives, with any choice of primitives
-  (`TauCeti.toCechCohomology_toHomology_primitiveCocycle`). Two such covers have a common
-  refinement by the pairwise intersections, along which the primitive cocycles restrict to
-  primitive cocycles (`TauCeti.cochainsMap₁_primitiveCochain`).
-* **Vanishing.** Since `Z¹/Λ` is a sheaf (`TauCeti.formModPresheaf.isSheaf`), the map
-  `H¹(U; Z¹/Λ) → H¹(B; Z¹/Λ)` is injective, so `[η]_Λ` vanishes exactly when the primitive cocycle
-  of `η` on one, or any, cover is a coboundary (`TauCeti.primitiveCechClass_eq_zero_iff`).
-* **Dependence on `η` and `Λ`.** The class is additive in `η`
-  (`TauCeti.primitiveCechClass_add`, `TauCeti.primitiveCechClass_zero`,
-  `TauCeti.primitiveCechClass_neg`, `TauCeti.primitiveCechClass_sub`), depends only on the de Rham
-  class of `η` (`TauCeti.primitiveCechClass_eq_of_sub_mem_exactForms`), and is natural in `Λ`:
-  for `Λ ≤ Λ'` the map induced by `Z¹/Λ → Z¹/Λ'` sends `[η]_Λ` to `[η]_Λ'`
-  (`TauCeti.cechCohomology_map_primitiveCechClass`).
-* **The map on de Rham cohomology.** Since `[η]_Λ` only depends on the de Rham class of `η` and is
-  additive, it defines an additive map `H²_dR(B) → H¹(B; Z¹/Λ)`
-  (`TauCeti.primitiveCechClassHom Λ`), natural in `Λ`
-  (`TauCeti.cechCohomology_map_primitiveCechClassHom`).
-* **Injectivity of the Čech–de Rham map.** With `Λ = 0`, `Z¹/0` is the sheaf `Z¹` of closed
-  one-forms, and `[η]_0 ∈ H¹(B; Z¹)` vanishes exactly when `η` is exact
-  (`TauCeti.primitiveCechClass_bot_eq_zero_iff`): `H²_dR(B) → H¹(B; Z¹)` is injective
-  (`TauCeti.primitiveCechClassHom_bot_injective`). It is also surjective, so an isomorphism, on a
-  σ-compact manifold (`TauCeti.deRhamCohomologyTwoEquivCech`, in
-  `TauCeti.Geometry.Manifold.DifferentialForm.Closed.CechDeRham`).
+* *The class of $`\eta`.* The class $`[\eta]_{\Lambda} \in H^1(B; Z^1/\Lambda)`
+  ({forward}`TauCeti.primitiveCechClass` applied to Λ, η and hη) is the image of the class of the
+  primitive cocycle of $`\eta` on any open cover of $`B` carrying local primitives, with any choice
+  of primitives ({forward}`TauCeti.toCechCohomology_toHomology_primitiveCocycle`). Two such covers
+  have a common refinement by the pairwise intersections, along which the primitive cocycles
+  restrict to primitive cocycles ({forward}`TauCeti.cochainsMap₁_primitiveCochain`).
+* *Vanishing.* Since $`Z^1/\Lambda` is a sheaf ({name}`TauCeti.formModPresheaf.isSheaf`), the map
+  $`H^1(U; Z^1/\Lambda) \to H^1(B; Z^1/\Lambda)` is injective, so $`[\eta]_{\Lambda}` vanishes
+  exactly when the primitive cocycle of $`\eta` on one, or any, cover is a coboundary
+  ({forward}`TauCeti.primitiveCechClass_eq_zero_iff`).
+* *Dependence on $`\eta` and $`\Lambda`.* The class is additive in $`\eta`
+  ({forward}`TauCeti.primitiveCechClass_add`, {forward}`TauCeti.primitiveCechClass_zero`,
+  {forward}`TauCeti.primitiveCechClass_neg`, {forward}`TauCeti.primitiveCechClass_sub`), depends
+  only on the de Rham class of $`\eta`
+  ({forward}`TauCeti.primitiveCechClass_eq_of_sub_mem_exactForms`), and is natural in $`\Lambda`:
+  for $`\Lambda \le \Lambda'` the map induced by $`Z^1/\Lambda \to Z^1/\Lambda'` sends
+  $`[\eta]_{\Lambda}` to $`[\eta]_{\Lambda}'`
+  ({forward}`TauCeti.cechCohomology_map_primitiveCechClass`).
+* *The map on de Rham cohomology.* Since $`[\eta]_{\Lambda}` only depends on the de Rham class of
+  $`\eta` and is additive, it defines an additive map
+  $`H^2_{\mathrm{dR}}(B) \to H^1(B; Z^1/\Lambda)` ({forward}`TauCeti.primitiveCechClassHom` applied
+  to Λ), natural in $`\Lambda` ({forward}`TauCeti.cechCohomology_map_primitiveCechClassHom`).
+* *Injectivity of the Čech–de Rham map.* With $`\Lambda = 0`, $`Z^1/0` is the sheaf $`Z^1` of closed
+  one-forms, and $`[\eta]_0 \in H^1(B; Z^1)` vanishes exactly when $`\eta` is exact
+  ({forward}`TauCeti.primitiveCechClass_bot_eq_zero_iff`): $`H^2_{\mathrm{dR}}(B) \to H^1(B; Z^1)`
+  is injective ({forward}`TauCeti.primitiveCechClassHom_bot_injective`). It is also surjective, so
+  an isomorphism, on a σ-compact manifold
+  ({name (scope := "TauCeti.Geometry.Manifold.DifferentialForm.Closed.CechDeRham")}`TauCeti.deRhamCohomologyTwoEquivCech`,
+  in {module -checked}`TauCeti.Geometry.Manifold.DifferentialForm.Closed.CechDeRham`).
 
 For the pullback of the symplectic form along a section of a regular Lagrangian torus fibration,
-with its period lattice, `[η]_Λ` is Duistermaat's Lagrangian class of the fibration, now as an
-element of `H¹(B; Z¹/Λ)`.
+with its period lattice, $`[\eta]_{\Lambda}` is Duistermaat's Lagrangian class of the fibration, now
+as an element of $`H^1(B; Z^1/\Lambda)`.
 
 ## Main definitions
 
-* `TauCeti.primitiveCechClass Λ η hη`: the class of a closed two-form `η` in `H¹(B; Z¹/Λ)`.
-* `TauCeti.primitiveCechClassHom Λ`: the induced additive map `H²_dR(B) → H¹(B; Z¹/Λ)`.
+* {forward}`TauCeti.primitiveCechClass` applied to Λ, η and hη: the class of a closed two-form
+  $`\eta` in $`H^1(B; Z^1/\Lambda)`.
+* {forward}`TauCeti.primitiveCechClassHom` applied to Λ: the induced additive map
+  $`H^2_{\mathrm{dR}}(B) \to H^1(B; Z^1/\Lambda)`.
 
 ## Main results
 
-* `TauCeti.toCechCohomology_toHomology_primitiveCocycle`: every cover with local primitives
+* {forward}`TauCeti.toCechCohomology_toHomology_primitiveCocycle`: every cover with local primitives
   computes the class.
-* `TauCeti.primitiveCechClass_eq_zero_iff`: the class vanishes exactly when the primitive cocycle
-  on a given cover has zero class in the Čech cohomology of that cover.
-* `TauCeti.primitiveCechClass_bot_eq_zero_iff`: with values in `Z¹`, the class vanishes exactly
-  for exact forms.
-* `TauCeti.cechCohomology_map_primitiveCechClassHom`: the map modulo `Λ'` is the map modulo `Λ`
-  followed by the map induced by `Z¹/Λ → Z¹/Λ'`, for `Λ ≤ Λ'`.
+* {forward}`TauCeti.primitiveCechClass_eq_zero_iff`: the class vanishes exactly when the primitive
+  cocycle on a given cover has zero class in the Čech cohomology of that cover.
+* {forward}`TauCeti.primitiveCechClass_bot_eq_zero_iff`: with values in $`Z^1`, the class vanishes
+  exactly for exact forms.
+* {forward}`TauCeti.cechCohomology_map_primitiveCechClassHom`: the map modulo $`\Lambda'` is the map
+  modulo $`\Lambda` followed by the map induced by $`Z^1/\Lambda \to Z^1/\Lambda'`, for
+  $`\Lambda \le \Lambda'`.
 
 ## References
 
-* J. J. Duistermaat, *On global action-angle coordinates*, Comm. Pure Appl. Math. 33 (1980),
-  687–706, Section 2 (the Lagrangian class in `H¹(B; Z¹/Λ)`).
-* R. Bott and L. W. Tu, *Differential Forms in Algebraic Topology*, Graduate Texts in Mathematics
+* J. J. Duistermaat, _On global action-angle coordinates_, Comm. Pure Appl. Math. 33 (1980),
+  687–706, Section 2 (the Lagrangian class in $`H^1(B; Z^1/\Lambda)`).
+* R. Bott and L. W. Tu, _Differential Forms in Algebraic Topology_, Graduate Texts in Mathematics
   82, Springer, 1982, Section 8 (the Čech–de Rham isomorphism).
-* O. Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81, Springer, 1981,
+* O. Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81, Springer, 1981,
   §12 (degree one Čech cohomology of a sheaf as a colimit over covers).
 -/
 
@@ -102,16 +113,17 @@ variable {Λ} {ι κ : Type w} {U : ι → Opens (TopCat.of B)} {V : κ → Open
   (φ : Limits.FormalCoproduct.mk κ V ⟶ Limits.FormalCoproduct.mk ι U)
 
 include hα in
-/-- Local primitives `α i` of `η` on the `U i` restrict to local primitives `α (φ k)` on the
-members `V k` of a refinement `φ`. -/
+/-- Local primitives $`\alpha i` of {lean}`η` on the $`U_i` restrict to local primitives
+$`\alpha(\varphi(k))` on the members {lean}`V k` of a refinement {lean}`φ`. -/
 theorem mextDerivₗ_apply_eq_of_refinement :
     ∀ k, ∀ y ∈ V k, (mextDerivₗ J 1 (α (φ.f k))).val y = η.val y :=
   fun k y hy ↦ hα (φ.f k) y (leOfHom (φ.φ k) hy)
 
 variable (Λ)
 
-/-- **The primitive cochain is natural under refinement**: restricted along a refinement `φ`, the
-primitive cochain of the primitives `α i` is the primitive cochain of the primitives `α (φ k)`. -/
+/-- *The primitive cochain is natural under refinement*: restricted along a refinement {lean}`φ`,
+the primitive cochain of the primitives $`\alpha i` is the primitive cochain of the primitives
+$`\alpha(\varphi(k))`. -/
 @[simp]
 theorem cochainsMap₁_primitiveCochain :
     Topology.CechOne.cochainsMap₁ φ (primitiveCochain Λ U α η hα) =
@@ -131,15 +143,15 @@ theorem cocyclesMap₁_primitiveCocycle :
 
 end Refinement
 
-/-! ### The class in the Čech cohomology of `B` -/
+/-! ### The class in the Čech cohomology of $`B` -/
 
 section Class
 
 variable {Λ} {η η' : SmoothForm J B ℝ 2}
 
-/-- Two open covers with local primitives of the same two-form `η` give the same class in
-`H¹(B; Z¹/Λ)`: both restrict to the cover by the pairwise intersections, where the restricted
-primitive cocycles have the same class. -/
+/-- Two open covers with local primitives of the same two-form {lean}`η` give the same class in
+$`H^1(B; Z^1/\Lambda)`: both restrict to the cover by the pairwise intersections, where the
+restricted primitive cocycles have the same class. -/
 private theorem toCechCohomology_toHomology_primitiveCocycle_eq {ι κ : Type u}
     {U : ι → Opens (TopCat.of B)} {V : κ → Opens (TopCat.of B)} (hU : IsOpenCover U)
     (hV : IsOpenCover V) {α : ι → SmoothForm J B ℝ 1} {β : κ → SmoothForm J B ℝ 1}
@@ -156,10 +168,10 @@ private theorem toCechCohomology_toHomology_primitiveCocycle_eq {ι κ : Type u}
 variable [FiniteDimensional ℝ F] [T2Space B]
 
 variable (Λ) in
-/-- **The class of a closed two-form `η` in `H¹(B; Z¹/Λ)`**: the image in the Čech cohomology of
-`B` of the class of the primitive cocycle `[α j - α i]` of local primitives `α i` of `η` on an open
-cover of `B`. Every such cover and every choice of primitives give this class
-(`TauCeti.toCechCohomology_toHomology_primitiveCocycle`). -/
+/-- *The class of a closed two-form {lean}`η` in $`H^1(B; Z^1/\Lambda)`*: the image in the Čech
+cohomology of {lean}`B` of the class of the primitive cocycle $`[\alpha j - \alpha i]` of local
+primitives $`\alpha i` of {lean}`η` on an open cover of {lean}`B`. Every such cover and every choice
+of primitives give this class ({forward}`TauCeti.toCechCohomology_toHomology_primitiveCocycle`). -/
 def primitiveCechClass (η : SmoothForm J B ℝ 2) (hη : η.IsClosed) :
     (Topology.cechCohomology (TopCat.of B) (ModuleCat.{max u v} ℤ) 1).obj
       (closedFormModPresheaf J Λ) :=
@@ -169,9 +181,9 @@ def primitiveCechClass (η : SmoothForm J B ℝ 2) (hη : η.IsClosed) :
       (primitiveCocycle Λ (exists_isOpenCover_primitive hη).choose_spec.choose_spec.2))
 
 variable (Λ) in
-/-- **Every cover computes the class.** For local primitives `α i` of a closed two-form `η` on an
-open cover `(U i)` of `B`, the image of the class of their primitive cocycle in `H¹(B; Z¹/Λ)` is
-the class of `η`. -/
+/-- *Every cover computes the class.* For local primitives $`\alpha i` of a closed two-form
+{lean}`η` on an open cover $`(U_i)` of {lean}`B`, the image of the class of their primitive cocycle
+in $`H^1(B; Z^1/\Lambda)` is the class of {lean}`η`. -/
 theorem toCechCohomology_toHomology_primitiveCocycle {ι : Type u} {U : ι → Opens (TopCat.of B)}
     (hU : IsOpenCover U) {α : ι → SmoothForm J B ℝ 1}
     (hα : ∀ i, ∀ y ∈ U i, (mextDerivₗ J 1 (α i)).val y = η.val y) (hη : η.IsClosed) :
@@ -180,8 +192,9 @@ theorem toCechCohomology_toHomology_primitiveCocycle {ι : Type u} {U : ι → O
       primitiveCechClass Λ η hη :=
   toCechCohomology_toHomology_primitiveCocycle_eq hU _ hα _
 
-/-- **The class vanishes exactly when the primitive cocycle is a coboundary**, on any open cover
-carrying local primitives: since `Z¹/Λ` is a sheaf, `H¹(U; Z¹/Λ) → H¹(B; Z¹/Λ)` is injective. -/
+/-- *The class vanishes exactly when the primitive cocycle is a coboundary*, on any open cover
+carrying local primitives: since $`Z^1/\Lambda` is a sheaf,
+$`H^1(U; Z^1/\Lambda) \to H^1(B; Z^1/\Lambda)` is injective. -/
 theorem primitiveCechClass_eq_zero_iff {ι : Type u} {U : ι → Opens (TopCat.of B)}
     (hU : IsOpenCover U) {α : ι → SmoothForm J B ℝ 1}
     (hα : ∀ i, ∀ y ∈ U i, (mextDerivₗ J 1 (α i)).val y = η.val y) (hη : η.IsClosed) :
@@ -192,7 +205,7 @@ theorem primitiveCechClass_eq_zero_iff {ι : Type u} {U : ι → Opens (TopCat.o
   exact Topology.CechOne.toCechCohomology_toHomology_eq_zero_iff
     (closedFormModSheaf J Λ) hU (primitiveCocycle Λ hα)
 
-/-- Two closed two-forms have local primitives on a common open cover of `B`, the cover by the
+/-- Two closed two-forms have local primitives on a common open cover of {lean}`B`, the cover by the
 intersections of neighbourhoods carrying primitives of each. -/
 private theorem exists_primitiveCover₂ (hη : η.IsClosed) (hη' : η'.IsClosed) :
     ∃ (U : B × B → Opens (TopCat.of B)) (α α' : B × B → SmoothForm J B ℝ 1), IsOpenCover U ∧
@@ -204,7 +217,7 @@ private theorem exists_primitiveCover₂ (hη : η.IsClosed) (hη' : η'.IsClose
     fun p y hy ↦ hα p.1 y hy.1, fun p y hy ↦ hα' p.2 y hy.2⟩
 
 variable (Λ) in
-/-- **The class is additive** in the closed two-form. -/
+/-- *The class is additive* in the closed two-form. -/
 theorem primitiveCechClass_add (hη : η.IsClosed) (hη' : η'.IsClosed) :
     primitiveCechClass Λ (η + η') (hη.add hη') =
       primitiveCechClass Λ η hη + primitiveCechClass Λ η' hη' := by
@@ -215,7 +228,7 @@ theorem primitiveCechClass_add (hη : η.IsClosed) (hη' : η'.IsClosed) :
     toHomology_primitiveCocycle_add, map_add]
 
 variable (Λ) in
-/-- **The class only depends on the de Rham class** of the closed two-form. -/
+/-- *The class only depends on the de Rham class* of the closed two-form. -/
 theorem primitiveCechClass_eq_of_sub_mem_exactForms (hη : η.IsClosed) (hη' : η'.IsClosed)
     (h : η' - η ∈ exactForms J B 2) :
     primitiveCechClass Λ η' hη' = primitiveCechClass Λ η hη := by
@@ -225,7 +238,7 @@ theorem primitiveCechClass_eq_of_sub_mem_exactForms (hη : η.IsClosed) (hη' : 
     toHomology_primitiveCocycle_eq_of_sub_mem_exactForms Λ hα hα' h]
 
 variable (Λ) in
-/-- **The class of an exact two-form vanishes.** -/
+/-- *The class of an exact two-form vanishes.* -/
 theorem primitiveCechClass_eq_zero_of_mem_exactForms (hη : η.IsClosed)
     (h : η ∈ exactForms J B 2) : primitiveCechClass Λ η hη = 0 := by
   obtain ⟨U, α, hU, hα⟩ := exists_isOpenCover_primitive hη
@@ -240,7 +253,7 @@ theorem primitiveCechClass_zero :
   primitiveCechClass_eq_zero_of_mem_exactForms Λ _ (zero_mem _)
 
 variable (Λ) in
-/-- The class of `-η` is the negative of the class of `η`. -/
+/-- The class of $`-\eta` is the negative of the class of {lean}`η`. -/
 theorem primitiveCechClass_neg (hη : η.IsClosed) :
     primitiveCechClass Λ (-η) hη.neg = -primitiveCechClass Λ η hη := by
   refine eq_neg_of_add_eq_zero_left ?_
@@ -249,7 +262,7 @@ theorem primitiveCechClass_neg (hη : η.IsClosed) :
     (by rw [neg_add_cancel]; exact zero_mem _)
 
 variable (Λ) in
-/-- The class of `η - η'` is the difference of the classes. -/
+/-- The class of $`\eta - \eta'` is the difference of the classes. -/
 theorem primitiveCechClass_sub (hη : η.IsClosed) (hη' : η'.IsClosed) :
     primitiveCechClass Λ (η - η') (hη.sub hη') =
       primitiveCechClass Λ η hη - primitiveCechClass Λ η' hη' := by
@@ -258,9 +271,10 @@ theorem primitiveCechClass_sub (hη : η.IsClosed) (hη' : η'.IsClosed) :
     (by rw [sub_add_cancel, sub_self]; exact zero_mem _)
 
 variable (Λ) in
-/-- **The class is natural in the subgroups.** For `Λ ≤ Λ'`, the map `H¹(B; Z¹/Λ) → H¹(B; Z¹/Λ')`
-induced by `Z¹/Λ → Z¹/Λ'` sends the class of `η` modulo `Λ` to its class modulo `Λ'`. For
-`Λ = 0`: the class modulo `Λ'` is the image of the class of `η` in `H¹(B; Z¹)`. -/
+/-- *The class is natural in the subgroups.* For $`\Lambda \le \Lambda'`, the map
+$`H^1(B; Z^1/\Lambda) \to H^1(B; Z^1/\Lambda')` induced by $`Z^1/\Lambda \to Z^1/\Lambda'` sends the
+class of {lean}`η` modulo {lean}`Λ` to its class modulo {lean}`Λ'`. For $`\Lambda = 0`: the class
+modulo {lean}`Λ'` is the image of the class of {lean}`η` in $`H^1(B; Z^1)`. -/
 theorem cechCohomology_map_primitiveCechClass
     {Λ' : (b : B) → AddSubgroup (TangentSpace J b →L[ℝ] ℝ)} (hΛ : ∀ b, Λ b ≤ Λ' b)
     (hη : η.IsClosed) :
@@ -277,9 +291,9 @@ theorem cechCohomology_map_primitiveCechClass
     ((Topology.toCechCohomology (ModuleCat.{max u v} ℤ) 1 U _).naturality _).symm _
 
 variable (J) in
-/-- **Injectivity of the Čech–de Rham map in degree two.** The class of a closed two-form `η` in
-the Čech cohomology `H¹(B; Z¹)` of `B` with values in the sheaf `Z¹` of closed one-forms vanishes
-exactly when `η` is exact. -/
+/-- *Injectivity of the Čech–de Rham map in degree two.* The class of a closed two-form {lean}`η` in
+the Čech cohomology $`H^1(B; Z^1)` of {lean}`B` with values in the sheaf $`Z^1` of closed one-forms
+vanishes exactly when {lean}`η` is exact. -/
 theorem primitiveCechClass_bot_eq_zero_iff (hη : η.IsClosed) :
     primitiveCechClass (fun _ ↦ ⊥) η hη = 0 ↔ η ∈ exactForms J B 2 := by
   obtain ⟨U, α, hU, hα⟩ := exists_isOpenCover_primitive hη
@@ -294,12 +308,13 @@ section DeRham
 
 variable [FiniteDimensional ℝ F] [T2Space B]
 
-/-- **The class map on de Rham cohomology** `H²_dR(B) → H¹(B; Z¹/Λ)`: the class of a closed
-two-form `η` goes to the class `[η]_Λ` of its primitive cocycle
-(`TauCeti.primitiveCechClassHom_mk`). For `Λ = 0` it is an isomorphism onto `H¹(B; Z¹)` on a
-σ-compact manifold (`TauCeti.deRhamCohomologyTwoEquivCech`), and for every `Λ` it is that
-isomorphism followed by the map induced by `Z¹ → Z¹/Λ`
-(`TauCeti.cechCohomology_map_primitiveCechClassHom`). -/
+/-- *The class map on de Rham cohomology* $`H^2_{\mathrm{dR}}(B) \to H^1(B; Z^1/\Lambda)`: the class
+of a closed two-form $`\eta` goes to the class $`[\eta]_{\Lambda}` of its primitive cocycle
+({forward}`TauCeti.primitiveCechClassHom_mk`). For $`\Lambda = 0` it is an isomorphism onto
+$`H^1(B; Z^1)` on a σ-compact manifold
+({name (scope := "TauCeti.Geometry.Manifold.DifferentialForm.Closed.CechDeRham")}`TauCeti.deRhamCohomologyTwoEquivCech`),
+and for every {lean}`Λ` it is that isomorphism followed by the map induced by $`Z^1 \to Z^1/\Lambda`
+({forward}`TauCeti.cechCohomology_map_primitiveCechClassHom`). -/
 def primitiveCechClassHom :
     deRhamCohomology J B 2 →+
       (Topology.cechCohomology (TopCat.of B) (ModuleCat.{max u v} ℤ) 1).obj
@@ -317,16 +332,17 @@ def primitiveCechClassHom :
         exact primitiveCechClass_eq_zero_of_mem_exactForms Λ
           (SmoothForm.mem_closedForms_iff_isClosed.1 φ.property) hφ⟩
 
-/-- The class map sends the de Rham class of a closed two-form `η` to `[η]_Λ`. -/
+/-- The class map sends the de Rham class of a closed two-form $`\eta` to $`[\eta]_{\Lambda}`. -/
 @[simp]
 theorem primitiveCechClassHom_mk (φ : closedForms J B 2) :
     primitiveCechClassHom Λ (deRhamCohomology.mk J 2 φ) =
       primitiveCechClass Λ φ.val (SmoothForm.mem_closedForms_iff_isClosed.1 φ.property) :=
   AddMonoidHom.liftOfRightInverse_comp_apply _ _ _ _ φ
 
-/-- **The class map is natural in the subgroups.** For `Λ ≤ Λ'`, the map
-`H¹(B; Z¹/Λ) → H¹(B; Z¹/Λ')` induced by `Z¹/Λ → Z¹/Λ'` sends the image of a de Rham class modulo
-`Λ` to its image modulo `Λ'`. For `Λ = 0`: the class map modulo `Λ'` factors through `H¹(B; Z¹)`. -/
+/-- *The class map is natural in the subgroups.* For $`\Lambda \le \Lambda'`, the map
+$`H^1(B; Z^1/\Lambda) \to H^1(B; Z^1/\Lambda')` induced by $`Z^1/\Lambda \to Z^1/\Lambda'` sends the
+image of a de Rham class modulo {lean}`Λ` to its image modulo {lean}`Λ'`. For $`\Lambda = 0`: the
+class map modulo {lean}`Λ'` factors through $`H^1(B; Z^1)`. -/
 theorem cechCohomology_map_primitiveCechClassHom
     {Λ' : (b : B) → AddSubgroup (TangentSpace J b →L[ℝ] ℝ)} (hΛ : ∀ b, Λ b ≤ Λ' b)
     (c : deRhamCohomology J B 2) :
@@ -338,8 +354,8 @@ theorem cechCohomology_map_primitiveCechClassHom
     cechCohomology_map_primitiveCechClass Λ hΛ]
 
 variable (J) in
-/-- **The Čech–de Rham map is injective in degree two**: a de Rham class of degree two whose class
-in `H¹(B; Z¹)` vanishes is zero. -/
+/-- *The Čech–de Rham map is injective in degree two*: a de Rham class of degree two whose class
+in $`H^1(B; Z^1)` vanishes is zero. -/
 theorem primitiveCechClassHom_bot_injective :
     Function.Injective (primitiveCechClassHom (J := J) (B := B) fun _ ↦ ⊥) := by
   refine (injective_iff_map_eq_zero _).2 fun c hc ↦ ?_

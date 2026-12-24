@@ -11,60 +11,69 @@ public import TauCeti.Geometry.Manifold.Riemannian.Gradient.Basic
 public import TauCeti.Geometry.Manifold.Riemannian.Restriction.Basic
 public import Mathlib.Topology.VectorBundle.Riemannian
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Extension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Laplace-type operators between sections of a vector bundle
 
-Let `V` be a smooth real vector bundle of finite rank over a finite-dimensional Hausdorff manifold
-`M` with a Riemannian metric. A differential operator `P : Γ(V) → Γ(V)` of order at most two, in
-Grothendieck's sense (`TauCeti.differentialOperators`), is of *Laplace type* with constant `c > 0`
-if its principal symbol in the Fourier convention is `ξ ↦ c ‖ξ‖² Id`, where `‖ξ‖` is the norm the
-metric induces on the cotangent space. Since `∂ⱼ` has Fourier symbol `i ξⱼ`, for an operator of
-order two this is the condition `σ_geom(P)(ξ) = -(c ‖ξ‖²) Id` on the geometric principal symbol
-`TauCeti.sectionPrincipalSymbol`, defined by iterated commutators with multiplication operators.
-This is the vector bundle version of `TauCeti.IsLaplaceType`, which treats operators on the smooth
-functions. The products `D* D` of operators of Dirac type with their formal adjoints are of Laplace
-type with constant `1` (`TauCeti.IsDiracType.isSectionLaplaceType_comp`). Connection Laplacians
-`∇*∇` have the same principal symbol: their double commutators with multiplication by `f` are
-`-2 ‖df‖²` (`CovariantDerivative.roughLaplacian_smul_smul_sub_self`).
+Let $`V` be a smooth real vector bundle of finite rank over a finite-dimensional Hausdorff manifold
+$`M` with a Riemannian metric. A differential operator $`P : \Gamma(V) \to \Gamma(V)` of order at
+most two, in Grothendieck's sense ({name}`TauCeti.differentialOperators`), is of _Laplace type_ with
+constant $`c > 0` if its principal symbol in the Fourier convention is
+$`\xi \mapsto c \|\xi\|^2 \operatorname{Id}`, where $`\|\xi\|` is the norm the metric induces on the
+cotangent space. Since $`\partial_j` has Fourier symbol $`i \xi_j`, for an operator of order two
+this is the condition $`\sigma_{\operatorname{geom}}(P)(\xi) = -(c \|\xi\|^2) \operatorname{Id}` on
+the geometric principal symbol {name}`TauCeti.sectionPrincipalSymbol`, defined by iterated
+commutators with multiplication operators. This is the vector bundle version of
+{name (scope := "TauCeti.Geometry.Manifold.DifferentialOperator.LaplaceType.Basic")}`TauCeti.IsLaplaceType`,
+which treats operators on the smooth functions. The products $`D^* D` of operators of Dirac type
+with their formal adjoints are of Laplace type with constant $`1`
+({name (scope := "TauCeti.Geometry.Manifold.DifferentialOperator.DiracType")}`TauCeti.IsDiracType.isSectionLaplaceType_comp`).
+Connection Laplacians $`\nabla^*\nabla` have the same principal symbol: their double commutators
+with multiplication by $`f` are $`-2 \|df\|^2`
+({name (scope := "TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.RoughLaplacian")}`CovariantDerivative.roughLaplacian_smul_smul_sub_self`).
 
 An operator of Laplace type is elliptic: its principal symbol is invertible at every nonzero
 covector.
 
 ## Main definitions
 
-* `TauCeti.IsSectionLaplaceType P c`: `P` is of Laplace type with constant `c`.
+* {forward}`TauCeti.IsSectionLaplaceType` $`P` $`c`: $`P` is of Laplace type with constant $`c`.
 
 ## Main results
 
-* `TauCeti.IsSectionLaplaceType.smul`: positive rescaling multiplies the constant.
-* `TauCeti.IsSectionLaplaceType.add_of_mem_differentialOperators_one`: perturbations of order at
-  most one keep the Laplace type.
-* `TauCeti.IsSectionLaplaceType.unique`: over a manifold of positive dimension, the constant is
-  determined by the operator as soon as some fibre over an interior point is nonzero.
-* `TauCeti.IsSectionLaplaceType.sectionPrincipalSymbol_bijective`: operators of Laplace type are
-  elliptic.
-* `TauCeti.IsSectionLaplaceType.sectionPrincipalSymbol_injective_of_comp`,
-  `TauCeti.IsSectionLaplaceType.sectionPrincipalSymbol_surjective_of_comp`: if `Q ∘ P` is of
-  Laplace type, for operators `P` and `Q` of order at most one, then the principal symbols of `P`
-  and `Q` are injective and surjective at every nonzero covector.
-* `TauCeti.IsSectionLaplaceType.lie_mem_differentialOperators`: on a boundaryless manifold, the
-  commutator of an operator of Laplace type with an operator of order at most `k` has order at
-  most `k + 1`.
-* `TauCeti.IsSectionLaplaceType.restrictSectionDifferentialOperators`: the restriction of an
-  operator of Laplace type to an open subset, with the inherited metric, is of Laplace type with the
-  same constant.
-* `TauCeti.isSectionLaplaceType_of_smulCommutator_smulCommutator`: an operator whose double
-  commutators with multiplication by `f` and `g` are multiplication by `-2 ⟪grad f, grad g⟫` is of
-  Laplace type with constant `1`, of order at most two
-  (`TauCeti.mem_differentialOperators_two_of_smulCommutator_smulCommutator`) and with geometric
-  principal symbol `-‖ξ‖² Id` (`TauCeti.sectionPrincipalSymbol_of_smulCommutator_smulCommutator`).
+* {forward}`TauCeti.IsSectionLaplaceType.smul`: positive rescaling multiplies the constant.
+* {forward}`TauCeti.IsSectionLaplaceType.add_of_mem_differentialOperators_one`: perturbations of
+  order at most one keep the Laplace type.
+* {forward}`TauCeti.IsSectionLaplaceType.unique`: over a manifold of positive dimension, the
+  constant is determined by the operator as soon as some fibre over an interior point is nonzero.
+* {forward}`TauCeti.IsSectionLaplaceType.sectionPrincipalSymbol_bijective`: operators of Laplace
+  type are elliptic.
+* {forward}`TauCeti.IsSectionLaplaceType.sectionPrincipalSymbol_injective_of_comp`,
+  {forward}`TauCeti.IsSectionLaplaceType.sectionPrincipalSymbol_surjective_of_comp`: if $`Q \circ P`
+  is of Laplace type, for operators $`P` and $`Q` of order at most one, then the principal symbols
+  of $`P` and $`Q` are injective and surjective at every nonzero covector.
+* {forward}`TauCeti.IsSectionLaplaceType.lie_mem_differentialOperators`: on a boundaryless manifold,
+  the commutator of an operator of Laplace type with an operator of order at most $`k` has order at
+  most $`k + 1`.
+* {forward}`TauCeti.IsSectionLaplaceType.restrictSectionDifferentialOperators`: the restriction of
+  an operator of Laplace type to an open subset, with the inherited metric, is of Laplace type with
+  the same constant.
+* {forward}`TauCeti.isSectionLaplaceType_of_smulCommutator_smulCommutator`: an operator whose double
+  commutators with multiplication by $`f` and $`g` are multiplication by
+  $`-2 \langle \operatorname{grad} f, \operatorname{grad} g \rangle` is of Laplace type with
+  constant $`1`, of order at most two
+  ({forward}`TauCeti.mem_differentialOperators_two_of_smulCommutator_smulCommutator`) and with
+  geometric principal symbol $`-\|\xi\|^2 \operatorname{Id}`
+  ({forward}`TauCeti.sectionPrincipalSymbol_of_smulCommutator_smulCommutator`).
 
 ## References
 
-* N. Berline, E. Getzler, M. Vergne, *Heat Kernels and Dirac Operators*, Springer, 1992, §2.1
+* N. Berline, E. Getzler, M. Vergne, _Heat Kernels and Dirac Operators_, Springer, 1992, §2.1
   (generalized Laplacians, Definition 2.2).
-* P. B. Gilkey, *The spectral geometry of operators of Dirac and Laplace type*, in Handbook of
+* P. B. Gilkey, _The spectral geometry of operators of Dirac and Laplace type_, in Handbook of
   Global Analysis, Elsevier, 2008, §2 (operators of Laplace type).
 -/
 
@@ -86,12 +95,14 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [∀ x, AddCommGroup (V x)] [∀ x, Module ℝ (V x)] [∀ x, TopologicalSpace (V x)]
   [FiberBundle F V] [VectorBundle ℝ F V] [ContMDiffVectorBundle ∞ F V I]
 
-/-- A differential operator `P : Γ(V) → Γ(V)` of order at most two between the smooth sections of
-a vector bundle over a Riemannian manifold is of **Laplace type** with constant `c` if `0 < c` and,
-at every interior point `x`, its principal symbol in the Fourier convention is `ξ ↦ c ‖ξ‖² Id`, the
-norm being the one the metric induces on `T_x*M`. The Fourier symbol of `∂ⱼ` is `i ξⱼ`, so for
-operators of order two the Fourier principal symbol is `-1` times the geometric one
-`TauCeti.sectionPrincipalSymbol`, and the condition reads `σ_geom(P)(ξ) = -(c ‖ξ‖²) Id`. -/
+/-- A differential operator $`P : \Gamma(V) \to \Gamma(V)` of order at most two between the smooth
+sections of a vector bundle over a Riemannian manifold is of *Laplace type* with constant {lean}`c`
+if $`0 < c` and, at every interior point $`x`, its principal symbol in the Fourier convention is
+$`\xi \mapsto c \|\xi\|^2 \operatorname{Id}`, the norm being the one the metric induces on
+$`T_x\cdot M`. The Fourier symbol of $`\partial_j` is $`i \xi_j`, so for operators of order two the
+Fourier principal symbol is $`-1` times the geometric one {name}`TauCeti.sectionPrincipalSymbol`,
+and the condition reads $`\sigma_{\operatorname{geom}}(P)(\xi) = -(c \|\xi\|^2) \operatorname{Id}`.
+-/
 def IsSectionLaplaceType
     (P : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F, V⟯ 2) (c : ℝ) : Prop :=
   0 < c ∧ ∀ (x : M) (hx : I.IsInteriorPoint x) (ξ : TangentSpace I x →L[ℝ] ℝ),
@@ -108,8 +119,8 @@ theorem isSectionLaplaceType_iff : IsSectionLaplaceType P c ↔
 theorem IsSectionLaplaceType.pos (hP : IsSectionLaplaceType P c) : 0 < c :=
   hP.1
 
-/-- The geometric principal symbol of an operator of Laplace type with constant `c` is
-`ξ ↦ -(c ‖ξ‖²) Id` at every interior point. -/
+/-- The geometric principal symbol of an operator of Laplace type with constant {lean}`c` is
+$`\xi \mapsto -(c \|\xi\|^2) \operatorname{Id}` at every interior point. -/
 theorem IsSectionLaplaceType.sectionPrincipalSymbol_eq (hP : IsSectionLaplaceType P c) {x : M}
     (hx : I.IsInteriorPoint x) (ξ : TangentSpace I x →L[ℝ] ℝ) :
     sectionPrincipalSymbol I hx P ξ = -(c * ‖ξ‖ ^ 2) • LinearMap.id :=
@@ -125,8 +136,8 @@ theorem IsSectionLaplaceType.exists_neg_sectionPrincipalSymbol_eq_smul_id
     (pow_pos ((norm_pos_iff (E := TangentSpace I x →L[ℝ] ℝ)).2 hξ) 2)),
     hP.sectionPrincipalSymbol_eq hx ξ⟩
 
-/-- The geometric principal symbol of an operator of Laplace type with constant `c` multiplies
-every vector by `-(c ‖ξ‖²)`. -/
+/-- The geometric principal symbol of an operator of Laplace type with constant {lean}`c` multiplies
+every vector by $`-(c \|\xi\|^2)`. -/
 theorem IsSectionLaplaceType.sectionPrincipalSymbol_apply (hP : IsSectionLaplaceType P c) {x : M}
     (hx : I.IsInteriorPoint x) (ξ : TangentSpace I x →L[ℝ] ℝ) (v : V x) :
     sectionPrincipalSymbol I hx P ξ v = -(c * ‖ξ‖ ^ 2) • v := by
@@ -150,7 +161,7 @@ theorem IsSectionLaplaceType.add_of_mem_differentialOperators_one (hP : IsSectio
     rw [sectionPrincipalSymbol_add, hP.sectionPrincipalSymbol_eq,
       sectionPrincipalSymbol_eq_zero_of_mem_differentialOperators hx Q hQ, add_zero]⟩
 
-/-- **Uniqueness of the constant.** On a manifold of positive dimension, the constant of an
+/-- *Uniqueness of the constant.* On a manifold of positive dimension, the constant of an
 operator of Laplace type is determined by the operator as soon as the fibre over some interior
 point is nonzero. Over a zero fibre every principal symbol vanishes, and the constant is not
 determined. -/
@@ -164,8 +175,8 @@ theorem IsSectionLaplaceType.unique [Nontrivial E] {x : M} (hx : I.IsInteriorPoi
     (hP'.sectionPrincipalSymbol_apply hx ξ v)
   exact mul_right_cancel₀ (pow_pos hξ 2).ne' (neg_inj.1 (smul_left_injective ℝ hv h))
 
-/-- **Operators of Laplace type are elliptic**: at every nonzero covector `ξ` at an interior point,
-the principal symbol `-(c ‖ξ‖²) Id` is bijective. -/
+/-- *Operators of Laplace type are elliptic*: at every nonzero covector {lean}`ξ` at an interior
+point, the principal symbol $`-(c \|\xi\|^2) \operatorname{Id}` is bijective. -/
 theorem IsSectionLaplaceType.sectionPrincipalSymbol_bijective (hP : IsSectionLaplaceType P c)
     {x : M} (hx : I.IsInteriorPoint x) {ξ : TangentSpace I x →L[ℝ] ℝ} (hξ : ξ ≠ 0) :
     Function.Bijective (sectionPrincipalSymbol I hx P ξ) := by
@@ -182,9 +193,10 @@ variable {F' : Type*} [NormedAddCommGroup F'] [NormedSpace ℝ F'] [FiniteDimens
   [∀ x, AddCommGroup (W x)] [∀ x, Module ℝ (W x)] [∀ x, TopologicalSpace (W x)]
   [FiberBundle F' W] [VectorBundle ℝ F' W] [ContMDiffVectorBundle ∞ F' W I]
 
-/-- If `Q ∘ P` is of Laplace type, for operators `P : Γ(V) → Γ(W)` and `Q : Γ(W) → Γ(V)` of order
-at most one, then the principal symbol of `P` is injective at every nonzero covector: composed with
-that of `Q` it is the bijection `-(c ‖ξ‖²) Id`. -/
+/-- If $`Q \circ P` is of Laplace type, for operators $`P : \Gamma(V) \to \Gamma(W)` and
+$`Q : \Gamma(W) \to \Gamma(V)` of order at most one, then the principal symbol of {lean}`P` is
+injective at every nonzero covector: composed with that of {lean}`Q` it is the bijection
+$`-(c \|\xi\|^2) \operatorname{Id}`. -/
 theorem IsSectionLaplaceType.sectionPrincipalSymbol_injective_of_comp
     {P : Cₛ^∞⟮I; F, V⟯ →ₗ[ℝ] Cₛ^∞⟮I; F', W⟯} {Q : Cₛ^∞⟮I; F', W⟯ →ₗ[ℝ] Cₛ^∞⟮I; F, V⟯}
     (hP : P ∈ differentialOperators ℝ C^∞⟮I, M; ℝ⟯ _ _ 1)
@@ -196,9 +208,10 @@ theorem IsSectionLaplaceType.sectionPrincipalSymbol_injective_of_comp
   rw [sectionPrincipalSymbol_comp hx ⟨Q, hQ⟩ ⟨P, hP⟩, LinearMap.coe_comp] at h
   exact h.injective.of_comp
 
-/-- If `Q ∘ P` is of Laplace type, for operators `P : Γ(V) → Γ(W)` and `Q : Γ(W) → Γ(V)` of order
-at most one, then the principal symbol of `Q` is surjective at every nonzero covector: composed with
-that of `P` it is the bijection `-(c ‖ξ‖²) Id`. -/
+/-- If $`Q \circ P` is of Laplace type, for operators $`P : \Gamma(V) \to \Gamma(W)` and
+$`Q : \Gamma(W) \to \Gamma(V)` of order at most one, then the principal symbol of {lean}`Q` is
+surjective at every nonzero covector: composed with that of {lean}`P` it is the bijection
+$`-(c \|\xi\|^2) \operatorname{Id}`. -/
 theorem IsSectionLaplaceType.sectionPrincipalSymbol_surjective_of_comp
     {P : Cₛ^∞⟮I; F, V⟯ →ₗ[ℝ] Cₛ^∞⟮I; F', W⟯} {Q : Cₛ^∞⟮I; F', W⟯ →ₗ[ℝ] Cₛ^∞⟮I; F, V⟯}
     (hP : P ∈ differentialOperators ℝ C^∞⟮I, M; ℝ⟯ _ _ 1)
@@ -212,10 +225,13 @@ theorem IsSectionLaplaceType.sectionPrincipalSymbol_surjective_of_comp
 
 end Comp
 
-/-- **Commutators with an operator of Laplace type lose one order.** On a boundaryless manifold,
-if `P` is of Laplace type, then for every operator `D` of order at most `k` on the smooth sections
-of `V`, the commutator `⁅P, D⁆` has order at most `k + 1` rather than `k + 2`, since the principal
-symbol `-(c ‖ξ‖²) Id` of `P` commutes with every endomorphism. -/
+/-- *Commutators with an operator of Laplace type lose one order.* On a boundaryless manifold, if
+{lean}`P` is of Laplace type, then for every operator {lean}`D` of order at most {lean}`k` on the
+smooth sections of {lean}`V`, the commutator
+{lean}`⁅(P : Cₛ^∞⟮I; F, V⟯ →ₗ[ℝ] Cₛ^∞⟮I; F, V⟯), (D : Cₛ^∞⟮I; F, V⟯ →ₗ[ℝ] Cₛ^∞⟮I; F, V⟯)⁆` has order
+at most $`k + 1` rather than $`k + 2`, since the principal symbol
+$`-(c \|\xi\|^2) \operatorname{Id}` of {lean}`P` commutes with every endomorphism.
+-/
 theorem IsSectionLaplaceType.lie_mem_differentialOperators [BoundarylessManifold I M]
     (hP : IsSectionLaplaceType P c) {k : ℕ}
     (D : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F, V⟯ k) :
@@ -224,9 +240,9 @@ theorem IsSectionLaplaceType.lie_mem_differentialOperators [BoundarylessManifold
   lie_mem_differentialOperators_of_forall_sectionPrincipalSymbol_eq_smul_id (by omega)
     (fun _ ξ ↦ ⟨_, hP.sectionPrincipalSymbol_eq _ ξ⟩) D
 
-/-- **Restriction to open subsets.** For the Riemannian metric that an open subset `U` inherits
-from `M`, the restriction to `U` of an operator of Laplace type with constant `c` is of Laplace type
-with constant `c`. -/
+/-- *Restriction to open subsets.* For the Riemannian metric that an open subset {lean}`U` inherits
+from {lean}`M`, the restriction to {lean}`U` of an operator of Laplace type with constant {lean}`c`
+is of Laplace type with constant {lean}`c`. -/
 theorem IsSectionLaplaceType.restrictSectionDifferentialOperators (hP : IsSectionLaplaceType P c)
     (U : Opens M) : IsSectionLaplaceType (U.restrictSectionDifferentialOperators 2 P) c := by
   refine ⟨hP.pos, fun x hx ξ ↦ ?_⟩
@@ -246,8 +262,9 @@ section DoubleCommutator
 variable {P : Cₛ^∞⟮I; F, V⟯ →ₗ[ℝ] Cₛ^∞⟮I; F, V⟯}
 
 omit [T2Space M] [FiniteDimensional ℝ F] [ContMDiffVectorBundle ∞ F V I] in
-/-- An operator whose double commutators with multiplication by smooth functions `f` and `g` are
-multiplication by `-2 ⟪grad f, grad g⟫` is a differential operator of order at most two. -/
+/-- An operator whose double commutators with multiplication by smooth functions $`f` and $`g` are
+multiplication by $`-2 \langle \operatorname{grad} f, \operatorname{grad} g \rangle` is a
+differential operator of order at most two. -/
 theorem mem_differentialOperators_two_of_smulCommutator_smulCommutator
     (hP : ∀ (f g : C^∞⟮I, M; ℝ⟯) (s : Cₛ^∞⟮I; F, V⟯) (x : M),
       smulCommutator ℝ g (smulCommutator ℝ f P) s x =
@@ -257,9 +274,10 @@ theorem mem_differentialOperators_two_of_smulCommutator_smulCommutator
     fun g ↦ mem_differentialOperators_zero_iff.2 fun a s ↦ ContMDiffSection.ext fun x ↦ ?_
   simp only [hP, ContMDiffSection.smul_apply, smul_comm (a x)]
 
-/-- An operator whose double commutators with multiplication by smooth functions `f` and `g` are
-multiplication by `-2 ⟪grad f, grad g⟫` has geometric principal symbol `ξ ↦ -‖ξ‖² Id`, the norm
-being the one the metric induces on `T_x*M`. -/
+/-- An operator whose double commutators with multiplication by smooth functions $`f` and $`g` are
+multiplication by $`-2 \langle \operatorname{grad} f, \operatorname{grad} g \rangle` has geometric
+principal symbol $`\xi \mapsto -\|\xi\|^2 \operatorname{Id}`, the norm being the one the metric
+induces on $`T_x\cdot M`. -/
 theorem sectionPrincipalSymbol_of_smulCommutator_smulCommutator
     (hP : ∀ (f g : C^∞⟮I, M; ℝ⟯) (s : Cₛ^∞⟮I; F, V⟯) (x : M),
       smulCommutator ℝ g (smulCommutator ℝ f P) s x =
@@ -276,8 +294,9 @@ theorem sectionPrincipalSymbol_of_smulCommutator_smulCommutator
     Nat.factorial_two, LinearMap.smul_apply, LinearMap.id_apply]
   module
 
-/-- An operator whose double commutators with multiplication by smooth functions `f` and `g` are
-multiplication by `-2 ⟪grad f, grad g⟫` is of Laplace type with constant `1`. -/
+/-- An operator whose double commutators with multiplication by smooth functions $`f` and $`g` are
+multiplication by $`-2 \langle \operatorname{grad} f, \operatorname{grad} g \rangle` is of Laplace
+type with constant $`1`. -/
 theorem isSectionLaplaceType_of_smulCommutator_smulCommutator
     (hP : ∀ (f g : C^∞⟮I, M; ℝ⟯) (s : Cₛ^∞⟮I; F, V⟯) (x : M),
       smulCommutator ℝ g (smulCommutator ℝ f P) s x =

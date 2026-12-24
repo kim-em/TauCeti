@@ -7,31 +7,35 @@ module
 
 public import TauCeti.Geometry.Manifold.DeRham.PoincarePairing.DegreeZero
 public import TauCeti.Geometry.Manifold.DeRham.StarConvex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Poincaré duality on star-shaped open subsets of `ℝⁿ`
+# Poincaré duality on star-shaped open subsets of $`\mathbb{R}^n`
 
-Let `U` be an open subset of a finite-dimensional real normed space `E` of dimension `n`,
-star-shaped about a point `a ∈ U`. For every orientation of `U` the Poincaré pairing
-`H^k_dR(U) → (H^l_c(U))^*`, `k + l = n`, is bijective (`StarConvex.bijective_poincarePairing`).
-The convex coordinate domains of a manifold are of this kind, so this is the base case of
-Poincaré duality on manifolds by Mayer–Vietoris induction over convex chart domains
-(`TauCeti.bijective_poincarePairing`).
+Let $`U` be an open subset of a finite-dimensional real normed space $`E` of dimension $`n`,
+star-shaped about a point $`a \in U`. For every orientation of $`U` the Poincaré pairing
+$`H^k_{dR}(U) \to (H^l_c(U))^*`, $`k + l = n`, is bijective
+({forward}`StarConvex.bijective_poincarePairing`). The convex coordinate domains of a manifold are
+of this kind, so this is the base case of Poincaré duality on manifolds by Mayer–Vietoris induction
+over convex chart domains
+({name (scope := "TauCeti.Geometry.Manifold.DeRham.PoincarePairing.Duality")}`TauCeti.bijective_poincarePairing`).
 
-In degrees `(0, n)` the pairing is bijective on every connected manifold
-(`TauCeti.bijective_poincarePairing_zero`). In all other degrees both sides vanish:
-`H^k_dR(U) = 0` for `k ≠ 0` (`StarConvex.subsingleton_deRhamCohomology`) and `H^l_c(U) = 0` for
-`l ≠ n` (`StarConvex.subsingleton_compactlySupportedDeRhamCohomology`).
+In degrees $`(0, n)` the pairing is bijective on every connected manifold
+({name}`TauCeti.bijective_poincarePairing_zero`). In all other degrees both sides vanish:
+$`H^k_{dR}(U) = 0` for $`k \ne 0` ({name}`StarConvex.subsingleton_deRhamCohomology`) and
+$`H^l_c(U) = 0` for $`l \ne n` ({name}`StarConvex.subsingleton_compactlySupportedDeRhamCohomology`).
 
 ## Main results
 
-* `StarConvex.bijective_poincarePairing`: Poincaré duality on `U`.
+* {forward}`StarConvex.bijective_poincarePairing`: Poincaré duality on $`U`.
 
 ## References
 
-* R. Bott and L. W. Tu, *Differential Forms in Algebraic Topology*, GTM 82, §5 (Poincaré duality
+* R. Bott and L. W. Tu, _Differential Forms in Algebraic Topology_, GTM 82, §5 (Poincaré duality
   on a good cover).
-* John M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Problems 18-6 to 18-8 (Poincaré
+* John M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Problems 18-6 to 18-8 (Poincaré
   duality).
 -/
 
@@ -47,11 +51,11 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {U : Opens E} {a : E}
 
-/-- **Poincaré duality on a star-shaped open subset of `ℝⁿ`.** For an open subset `U` of a
-finite-dimensional real normed space, star-shaped about a point of `U`, and every orientation of
-`U`, the Poincaré pairing `H^k_dR(U) → (H^l_c(U))^*` is bijective in all complementary degrees:
-in degrees `(0, n)` both sides are lines and the pairing is integration, and in all other degrees
-both sides vanish. -/
+/-- *Poincaré duality on a star-shaped open subset of $`\mathbb{R}^n`.* For an open subset {lean}`U`
+of a finite-dimensional real normed space, star-shaped about a point of {lean}`U`, and every
+orientation of {lean}`U`, the Poincaré pairing $`H^k_{dR}(U) \to (H^l_c(U))^*` is bijective in all
+complementary degrees: in degrees $`(0, n)` both sides are lines and the pairing is integration, and
+in all other degrees both sides vanish. -/
 theorem _root_.StarConvex.bijective_poincarePairing (hU : StarConvex ℝ a (U : Set E)) (ha : a ∈ U)
     {k l : ℕ} (o : Manifold.Orientation 𝓘(ℝ, E) U (Fin (k + l))) :
     Function.Bijective (poincarePairing 𝓘(ℝ, E) U o) := by

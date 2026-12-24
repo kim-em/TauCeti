@@ -15,31 +15,37 @@ import TauCeti.Geometry.Manifold.DifferentialForm.Pullback.Smooth
 import TauCeti.Geometry.Manifold.DifferentialForm.Regularity
 import TauCeti.Geometry.Manifold.Diffeomorph.Basic
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.MFDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Forms and partial diffeomorphisms
 
-Let `Φ` be a smooth partial diffeomorphism from a manifold `M` to a normed space `V`. A form `φ` on
-`M` is read in the coordinates `Φ` as its pullback `(Φ⁻¹)^* φ` along the inverse, a flat form on the
-open set `Φ.target`. This file records the facts needed to work with this flat form:
+Let $`\Phi` be a smooth partial diffeomorphism from a manifold $`M` to a normed space $`V`. A form
+$`\varphi` on $`M` is read in the coordinates $`\Phi` as its pullback $`(\Phi^{-1})^* \varphi` along
+the inverse, a flat form on the open set $`\Phi`'s target. This file records the facts needed to
+work with this flat form:
 
-* evaluated at `Φ y` on the images under `dΦ_y` of tangent vectors at `y`, it is `φ` on them
-  (`PartialDiffeomorph.mpullbackWithin_symm_apply_mvfderiv`);
-* it is continuous on `Φ.target` when `φ` is continuous
-  (`PartialDiffeomorph.continuousOn_mpullback_symm`), and smooth there when `φ` is smooth
-  (`PartialDiffeomorph.contDiffOn_mpullbackWithin_symm`);
-* it is closed on `Φ.target` when `φ` is closed
-  (`PartialDiffeomorph.extDeriv_mpullbackWithin_symm_eq_zero`).
+* evaluated at $`\Phi y` on the images under $`d\Phi_y` of tangent vectors at $`y`, it is $`\varphi`
+  on them ({forward}`PartialDiffeomorph.mpullbackWithin_symm_apply_mvfderiv`);
+* it is continuous on $`\Phi`'s target when $`\varphi` is continuous
+  ({forward}`PartialDiffeomorph.continuousOn_mpullback_symm`), and smooth there when $`\varphi` is
+  smooth ({forward}`PartialDiffeomorph.contDiffOn_mpullbackWithin_symm`);
+* it is closed on $`\Phi`'s target when $`\varphi` is closed
+  ({forward}`PartialDiffeomorph.extDeriv_mpullbackWithin_symm_eq_zero`).
 
-For a smooth partial diffeomorphism `Φ` between two manifolds, pullback along `Φ` commutes with the
-exterior derivative on the source of `Φ`: if `Φ` pulls a smooth form `α` back to a smooth form `β`
-on its source, it pulls `dα` back to `dβ` there (`PartialDiffeomorph.mpullback_mextDerivₗ_apply`).
-Conjugating a diffeomorphism `D` which pulls a form `θ'` back to `f θ` by partial diffeomorphisms
-`φ` and `φ'` which pull forms `α` and `α'` back to `θ` and `θ'` gives the partial diffeomorphism
-`φ' ∘ D ∘ φ⁻¹`, which pulls `α'` back to `(f ∘ φ⁻¹) α`
-(`PartialDiffeomorph.mpullback_symm_trans_trans_apply`). More simply, if `Ψ` pulls `α'` back to
-`c • β` at `φ x`, then `φ.trans Ψ` pulls `α'` back to `c` times `φ^* β` at `x`
-(`PartialDiffeomorph.mpullback_trans_apply_eq_smul`).
+For a smooth partial diffeomorphism $`\Phi` between two manifolds, pullback along $`\Phi` commutes
+with the exterior derivative on the source of $`\Phi`: if $`\Phi` pulls a smooth form $`\alpha` back
+to a smooth form $`\beta` on its source, it pulls $`d\alpha` back to $`d\beta` there
+({forward}`PartialDiffeomorph.mpullback_mextDerivₗ_apply`). Conjugating a diffeomorphism $`D` which
+pulls a form $`\theta'` back to $`f \theta` by partial diffeomorphisms $`\varphi` and $`\varphi'`
+which pull forms $`\alpha` and $`\alpha'` back to $`\theta` and $`\theta'` gives the partial
+diffeomorphism $`\varphi' \circ D \circ \varphi^{-1}`, which pulls $`\alpha'` back to
+$`(f \circ \varphi^{-1}) \alpha` ({forward}`PartialDiffeomorph.mpullback_symm_trans_trans_apply`).
+More simply, if $`\Psi` pulls $`\alpha'` back to $`c \cdot \beta` at $`\varphi x`, then
+$`\Psi \circ \varphi` pulls $`\alpha'` back to $`c` times $`\varphi^* \beta` at $`x`
+({forward}`PartialDiffeomorph.mpullback_trans_apply_eq_smul`).
 -/
 
 public section
@@ -53,9 +59,9 @@ variable {E H M V F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topolog
   {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
   [NormedAddCommGroup V] [NormedSpace ℝ V] [NormedAddCommGroup F] [NormedSpace ℝ F] {k : ℕ}
 
-/-- Read through a partial diffeomorphism `Φ` into a normed space, the pullback of a form `φ` along
-`Φ⁻¹` is `φ`: evaluated at `Φ y` on the images under `dΦ_y` of tangent vectors at `y`, it is `φ` on
-them. -/
+/-- Read through a partial diffeomorphism {lean}`Φ` into a normed space, the pullback of a form
+{lean}`φ` along $`\Phi^{-1}` is {lean}`φ`: evaluated at {lean}`Φ y` on the images under $`d\Phi_y`
+of tangent vectors at {lean}`y`, it is {lean}`φ` on them. -/
 theorem mpullbackWithin_symm_apply_mvfderiv {n : WithTop ℕ∞}
     (Φ : PartialDiffeomorph I 𝓘(ℝ, V) M V n) (hn : n ≠ 0) (φ : RoughForm I M F k) {y : M}
     (hy : y ∈ Φ.source) (v : Fin k → TangentSpace I y) :
@@ -80,10 +86,11 @@ variable {X M' X' H' E' HX EX HX' EX' : Type*} [NormedAddCommGroup E'] [NormedSp
   [TopologicalSpace HX'] {K' : ModelWithCorners ℝ EX' HX'} [TopologicalSpace X']
   [ChartedSpace HX' X']
 
-/-- **Conjugating a conformal diffeomorphism.** Let `D : X → X'` be a diffeomorphism which pulls a
-form `θ'` back to `f θ`, and let `φ : X → M` and `φ' : X' → M'` be partial diffeomorphisms with
-`φ^* α = θ` and `φ'^* α' = θ'` on their sources. Then the partial diffeomorphism
-`φ' ∘ D ∘ φ⁻¹` pulls `α'` back to `(f ∘ φ⁻¹) α` on its source. -/
+/-- *Conjugating a conformal diffeomorphism.* Let $`D : X \to X'` be a diffeomorphism which pulls a
+form {lean}`θ'` back to $`f \theta`, and let $`\varphi : X \to M` and $`\varphi' : X' \to M'` be
+partial diffeomorphisms with $`\varphi^* \alpha = \theta` and $`\varphi'^* \alpha' = \theta'` on
+their sources. Then the partial diffeomorphism $`\varphi' \circ D \circ \varphi^{-1}` pulls
+{lean}`α'` back to $`(f \circ \varphi^{-1}) \alpha` on its source. -/
 theorem mpullback_symm_trans_trans_apply (φ : PartialDiffeomorph K I X M ∞)
     (φ' : PartialDiffeomorph K' I' X' M' ∞) (D : X ≃ₘ⟮K, K'⟯ X') {α : RoughForm I M F k}
     {α' : RoughForm I' M' F k} {θ : RoughForm K X F k} {θ' : RoughForm K' X' F k} {f : X → ℝ}
@@ -121,10 +128,10 @@ theorem mpullback_symm_trans_trans_apply (φ : PartialDiffeomorph K I X M ∞)
     _root_.smul_apply]
   simp only [mpullback_apply]
 
-/-- **Pulling back along a composite with a conformal factor.** If a partial diffeomorphism `Ψ`
-pulls `α'` back to `c • β` at `φ x`, then `φ.trans Ψ` pulls `α'` back at `x` to `c` times the
-pullback of `β` along `φ`, for every point `x` of its source. The partial diffeomorphisms need only
-be `Cⁿ` for some `n ≠ 0`. -/
+/-- *Pulling back along a composite with a conformal factor.* If a partial diffeomorphism {lean}`Ψ`
+pulls {lean}`α'` back to $`c \cdot \beta` at {lean}`φ x`, then {lean}`φ.trans Ψ` pulls {lean}`α'`
+back at {lean}`x` to {lean}`c` times the pullback of {lean}`β` along {lean}`φ`, for every point
+{lean}`x` of its source. The partial diffeomorphisms need only be $`C^n` for some $`n \ne 0`. -/
 theorem mpullback_trans_apply_eq_smul {n : WithTop ℕ∞} (φ : PartialDiffeomorph K I X M n)
     (Ψ : PartialDiffeomorph I I' M M' n) (hn : n ≠ 0) {x : X} (hx : x ∈ (φ.trans Ψ).source)
     {α' : RoughForm I' M' F k} {β : RoughForm I M F k} {c : ℝ}
@@ -139,8 +146,8 @@ end Conjugation
 
 variable [IsManifold I 1 M]
 
-/-- Read through a smooth partial diffeomorphism `Φ` into a normed space, a smooth form is smooth:
-its pullback along `Φ⁻¹` is smooth on `Φ.target`. -/
+/-- Read through a smooth partial diffeomorphism {lean}`Φ` into a normed space, a smooth form is
+smooth: its pullback along $`\Phi^{-1}` is smooth on {lean}`Φ.target`. -/
 theorem contDiffOn_mpullbackWithin_symm (Φ : PartialDiffeomorph I 𝓘(ℝ, V) M V ∞)
     (φ : SmoothForm I M F k) :
     ContDiffOn ℝ (E := V) (F := V [⋀^Fin k]→L[ℝ] F) ∞
@@ -149,8 +156,8 @@ theorem contDiffOn_mpullbackWithin_symm (Φ : PartialDiffeomorph I 𝓘(ℝ, V) 
     (ContMDiffOn.mpullbackWithin_form (φ.contMDiff.contMDiffOn (s := univ))
       Φ.contMDiffOn_invFun (by simp) (mapsTo_univ _ _) Φ.open_target.uniqueMDiffOn p hp)
 
-/-- Read through a smooth partial diffeomorphism `Φ` into a normed space, a continuous form is
-continuous: its pullback along `Φ⁻¹` is continuous on `Φ.target`. -/
+/-- Read through a smooth partial diffeomorphism {lean}`Φ` into a normed space, a continuous form is
+continuous: its pullback along $`\Phi^{-1}` is continuous on {lean}`Φ.target`. -/
 theorem continuousOn_mpullback_symm (Φ : PartialDiffeomorph I 𝓘(ℝ, V) M V ∞)
     {φ : RoughForm I M F k} (hφ : IsSmoothForm I 0 φ) :
     ContinuousOn (X := V) (Y := V [⋀^Fin k]→L[ℝ] F) (mpullback 𝓘(ℝ, V) I Φ.symm φ)
@@ -160,8 +167,8 @@ theorem continuousOn_mpullback_symm (Φ : PartialDiffeomorph I 𝓘(ℝ, V) M V 
       (Φ.symm.contMDiffOn.contMDiffAt (Φ.open_target.mem_nhds hp)) (by simp)).contMDiffWithinAt
     ).continuousWithinAt
 
-/-- Read through a smooth partial diffeomorphism `Φ` into a normed space, a closed form is closed:
-the exterior derivative of its pullback along `Φ⁻¹` vanishes on `Φ.target`. -/
+/-- Read through a smooth partial diffeomorphism {lean}`Φ` into a normed space, a closed form is
+closed: the exterior derivative of its pullback along $`\Phi^{-1}` vanishes on {lean}`Φ.target`. -/
 theorem extDeriv_mpullbackWithin_symm_eq_zero [IsManifold I 2 M]
     (Φ : PartialDiffeomorph I 𝓘(ℝ, V) M V ∞)
     {φ : SmoothForm I M F k} (hφ : φ.IsClosed) {p : V} (hp : p ∈ Φ.target) :
@@ -179,9 +186,10 @@ section Manifold
 
 variable {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ M] [IsManifold I ∞ N]
 
-/-- **Exterior derivatives of forms related by `Φ` are related by `Φ`.** If `Φ` pulls a smooth form
-`α` on `M` back to the smooth form `β` on its source, then it pulls `dα` back to `dβ` there: the
-source is open, and pullback commutes with the exterior derivative. -/
+/-- *Exterior derivatives of forms related by {lean}`Φ` are related by {lean}`Φ`.* If {lean}`Φ`
+pulls a smooth form {lean}`α` on {lean}`M` back to the smooth form {lean}`β` on its source, then it
+pulls $`d\alpha` back to $`d\beta` there: the source is open, and pullback commutes with the
+exterior derivative. -/
 theorem mpullback_mextDerivₗ_apply (Φ : PartialDiffeomorph I I N M ∞) {α : SmoothForm I M F k}
     {β : SmoothForm I N F k} (hαβ : ∀ y ∈ Φ.source, mpullback I I Φ α.val y = β.val y)
     {y : N} (hy : y ∈ Φ.source) :

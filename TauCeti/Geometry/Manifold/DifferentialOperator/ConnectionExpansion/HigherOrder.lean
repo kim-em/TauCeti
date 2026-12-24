@@ -6,54 +6,62 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.IteratedCovariantDerivative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Operators of the form `∑ A_j ∘ ∇ʲ`
+# Operators of the form $`\sum A_j \circ \nabla^j`
 
-Let `V` and `W` be smooth real vector bundles over a finite-dimensional manifold `M`, with a
-smooth connection `∇` on `V` and a smooth connection `∇ᵀ` on the tangent bundle, and let `∇ʲσ`
-be the `j`-th covariant derivative of a section `σ` of `V`, a section of the bundle
-`Mult^j(TM, V)` of `V`-valued covariant tensors of rank `j`
-(`CovariantDerivative.iteratedCovariantDerivative`). This file proves that every operator of the
-form
+Let $`V` and $`W` be smooth real vector bundles over a finite-dimensional manifold $`M`, with a
+smooth connection $`\nabla` on $`V` and a smooth connection $`\nabla^T` on the tangent bundle, and
+let $`\nabla^j \sigma` be the $`j`-th covariant derivative of a section $`\sigma` of $`V`, a section
+of the bundle $`\operatorname{Mult}^j(TM, V)` of $`V`-valued covariant tensors of rank $`j`
+({name}`CovariantDerivative.iteratedCovariantDerivative`). This file proves that every operator of
+the form
 
-`(Q σ)(x) = ∑_{j ≤ m} A_{j,x}((∇ʲσ)(x))`,
+$`(Q \sigma)(x) = \sum_{j \le m} A_{j,x}((\nabla^j \sigma)(x))`,
 
-for any fibrewise linear maps `A_{j,x} : Mult^j(T_xM, V_x) → W_x`, is a differential operator of
-order at most `m` in Grothendieck's sense (`TauCeti.differentialOperators`), and computes its
-symbols from the top coefficient `A_m` alone:
+for any fibrewise linear maps $`A_{j,x} : \operatorname{Mult}^j(T_xM, V_x) \to W_x`, is a
+differential operator of order at most $`m` in Grothendieck's sense
+({name}`TauCeti.differentialOperators`), and computes its symbols from the top coefficient $`A_m`
+alone:
 
-* its commutator symbol is `[⋯[Q, ξ₁], …, ξₘ] v = A_m(∑_τ ξ_{τ 1} ⊗ ⋯ ⊗ ξ_{τ m} ⊗ v)`, which is
-  `m! A_m(ξ₁ ⊗ ⋯ ⊗ ξₘ ⊗ v)` when `A_m` is symmetric;
-* its principal symbol is `σ(Q)(ξ) v = A_m(ξ ⊗ ⋯ ⊗ ξ ⊗ v)`.
+* its commutator symbol is
+  $`[\cdots[Q, \xi_1], \ldots, \xi_m] v = A_m(\sum_{\tau} \xi_{\tau 1} \otimes \cdots \otimes \xi_{\tau m} \otimes v)`,
+  which is $`m! A_m(\xi_1 \otimes \cdots \otimes \xi_m \otimes v)` when $`A_m` is symmetric;
+* its principal symbol is $`\sigma(Q)(\xi) v = A_m(\xi \otimes \cdots \otimes \xi \otimes v)`.
 
-So the values of the top coefficient on the tensors `ξ ⊗ ⋯ ⊗ ξ ⊗ v` are those of the principal
-symbol, whichever connections are used to write the operator. Both symbol formulas only need the
-expansion at the point where the symbols are taken.
+So the values of the top coefficient on the tensors $`\xi \otimes \cdots \otimes \xi \otimes v` are
+those of the principal symbol, whichever connections are used to write the operator. Both symbol
+formulas only need the expansion at the point where the symbols are taken.
 
-This is the converse half of the expansion of a differential operator of order `m` through
-connections, `P σ = ∑_{j ≤ m} A_j(∇ʲσ)`; the cases `m = 1` and `m = 2` are
-`CovariantDerivative.mem_differentialOperators_one_of_forall_apply_eq_add` and
-`CovariantDerivative.mem_differentialOperators_two_of_forall_apply_eq_add_add`.
+This is the converse half of the expansion of a differential operator of order $`m` through
+connections, $`P \sigma = \sum_{j \le m} A_j(\nabla^j \sigma)`; the cases $`m = 1` and $`m = 2` are
+{name (scope := "TauCeti.Geometry.Manifold.DifferentialOperator.ConnectionExpansion")}`CovariantDerivative.mem_differentialOperators_one_of_forall_apply_eq_add`
+and
+{name (scope := "TauCeti.Geometry.Manifold.DifferentialOperator.ConnectionExpansion.SecondOrder")}`CovariantDerivative.mem_differentialOperators_two_of_forall_apply_eq_add_add`.
 
-The coefficients need not be smooth, so the summands `σ ↦ A_j(∇ʲσ)` are in general not operators
-on smooth sections, and the order of `Q` cannot be read off from those of the summands. Instead,
-the commutator of `Q` with multiplication by a function `f` is again of this form, with each `∇ʲ`
-replaced by its commutator with `f`; iterating, the `n`-fold commutators of `Q` are the
-`A_j`-images of those of the `∇ʲ`, and those vanish for `n > j`.
+The coefficients need not be smooth, so the summands $`\sigma \mapsto A_j(\nabla^j \sigma)` are in
+general not operators on smooth sections, and the order of $`Q` cannot be read off from those of the
+summands. Instead, the commutator of $`Q` with multiplication by a function $`f` is again of this
+form, with each $`\nabla^j` replaced by its commutator with $`f`; iterating, the $`n`-fold
+commutators of $`Q` are the $`A_j`-images of those of the $`\nabla^j`, and those vanish for
+$`n > j`.
 
 ## Main results
 
-* `CovariantDerivative.mem_differentialOperators_of_forall_apply_eq_sum`: an operator of the form
-  `∑_{j ≤ m} A_j ∘ ∇ʲ` has order at most `m`.
-* `CovariantDerivative.sectionCommutatorSymbol_eq_of_forall_apply_eq_sum`,
-  `CovariantDerivative.sectionCommutatorSymbol_eq_factorial_smul_of_forall_apply_eq_sum`: its
-  commutator symbol, in general and for a symmetric top coefficient.
-* `CovariantDerivative.sectionPrincipalSymbol_eq_of_forall_apply_eq_sum`: its principal symbol.
+* {forward}`CovariantDerivative.mem_differentialOperators_of_forall_apply_eq_sum`: an operator of
+  the form $`\sum_{j \le m} A_j \circ \nabla^j` has order at most $`m`.
+* {forward}`CovariantDerivative.sectionCommutatorSymbol_eq_of_forall_apply_eq_sum`,
+  {forward}`CovariantDerivative.sectionCommutatorSymbol_eq_factorial_smul_of_forall_apply_eq_sum`:
+  its commutator symbol, in general and for a symmetric top coefficient.
+* {forward}`CovariantDerivative.sectionPrincipalSymbol_eq_of_forall_apply_eq_sum`: its principal
+  symbol.
 
 ## References
 
-* I. Kolář, P. W. Michor, J. Slovák, *Natural Operations in Differential Geometry*, Springer,
+* I. Kolář, P. W. Michor, J. Slovák, _Natural Operations in Differential Geometry_, Springer,
   1993, §§12, 19 (jets and linear differential operators between vector bundles).
 -/
 
@@ -85,8 +93,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 omit [FiniteDimensional ℝ E] [T2Space M] [ContMDiffVectorBundle ∞ F V I]
   [ContMDiffCovariantDerivative covT ∞] [ContMDiffCovariantDerivative cov ∞] in
 /-- Iterated commutators with multiplication by functions pass through fibrewise linear maps: if
-`(Q σ)(x) = ∑_{j ∈ s} A_{j,x}((D_j σ)(x))` for all smooth sections `σ` at a point `x`, then the
-same holds at `x` for the iterated commutators of `Q` and of the `D_j` with the same functions. -/
+$`(Q \sigma)(x) = \sum_{j \in s} A_{j,x}((D_j \sigma)(x))` for all smooth sections {lean}`σ` at a
+point {lean}`x`, then the same holds at {lean}`x` for the iterated commutators of {lean}`Q` and of
+the $`D_j` with the same functions. -/
 private theorem list_prod_smulCommutator_apply_of_forall_apply_eq_sum {s : Finset ℕ}
     {Q : Cₛ^∞⟮I; F, V⟯ →ₗ[ℝ] Cₛ^∞⟮I; F', W⟯}
     (D : ∀ j : ℕ, Cₛ^∞⟮I; F, V⟯ →ₗ[ℝ] Cₛ^∞⟮I; ContinuousMultilinearMap ℝ (fun _ : Fin j ↦ E) F,
@@ -107,9 +116,10 @@ private theorem list_prod_smulCommutator_apply_of_forall_apply_eq_sum {s : Finse
       ContMDiffSection.smul_apply, h, Finset.smul_sum, ← Finset.sum_sub_distrib, map_sub,
       map_smul]
 
-/-- **Operators of the form `∑_{j ≤ m} A_j ∘ ∇ʲ` have order at most `m`.** If
-`(Q σ)(x) = ∑_{j ≤ m} A_{j,x}((∇ʲσ)(x))` for all smooth sections `σ`, for any fibrewise linear maps
-`A_{j,x} : Mult^j(T_xM, V_x) → W_x`, then `Q` is a differential operator of order at most `m`. -/
+/-- *Operators of the form $`\sum_{j \le m} A_j \circ \nabla^j` have order at most {lean}`m`.* If
+$`(Q \sigma)(x) = \sum_{j \le m} A_{j,x}((\nabla^j \sigma)(x))` for all smooth sections $`\sigma`,
+for any fibrewise linear maps $`A_{j,x} : \operatorname{Mult}^j(T_xM, V_x) \to W_x`, then {lean}`Q`
+is a differential operator of order at most {lean}`m`. -/
 theorem mem_differentialOperators_of_forall_apply_eq_sum {m : ℕ}
     {Q : Cₛ^∞⟮I; F, V⟯ →ₗ[ℝ] Cₛ^∞⟮I; F', W⟯}
     (A : ∀ (j : ℕ) (x : M),
@@ -130,11 +140,12 @@ theorem mem_differentialOperators_of_forall_apply_eq_sum {m : ℕ}
 
 variable [FiniteDimensional ℝ F] {x : M}
 
-/-- **The commutator symbol of `∑_{j ≤ m} A_j ∘ ∇ʲ`.** If an operator `P` of order at most `m`
-satisfies `(P σ)(x) = ∑_{j ≤ m} A_{j,x}((∇ʲσ)(x))` for all smooth sections `σ` at an interior
-point `x`, then its commutator symbol at `x` is
-`[⋯[P, ξ₁], …, ξₘ] v = A_{m,x}(∑_τ ξ_{τ 1} ⊗ ⋯ ⊗ ξ_{τ m} ⊗ v)`, the top coefficient applied to the
-commutator symbol of `∇ᵐ`. -/
+/-- *The commutator symbol of $`\sum_{j \le m} A_j \circ \nabla^j`.* If an operator {lean}`P` of
+order at most {lean}`m` satisfies $`(P \sigma)(x) = \sum_{j \le m} A_{j,x}((\nabla^j \sigma)(x))`
+for all smooth sections $`\sigma` at an interior point {lean}`x`, then its commutator symbol at
+{lean}`x` is
+$`[\cdots[P, \xi_1], \ldots, \xi_m] v = A_{m,x}(\sum_{\tau} \xi_{\tau 1} \otimes \cdots \otimes \xi_{\tau m} \otimes v)`,
+the top coefficient applied to the commutator symbol of $`\nabla^m`. -/
 theorem sectionCommutatorSymbol_eq_of_forall_apply_eq_sum {m : ℕ}
     (P : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F', W⟯ m)
     (A : ∀ (j : ℕ) (x : M),
@@ -157,11 +168,13 @@ theorem sectionCommutatorSymbol_eq_of_forall_apply_eq_sum {m : ℕ}
     (Finset.mem_range.1 hj) f]
   simp
 
-/-- **The commutator symbol of `∑_{j ≤ m} A_j ∘ ∇ʲ` with a symmetric top coefficient.** If an
-operator `P` of order at most `m` satisfies `(P σ)(x) = ∑_{j ≤ m} A_{j,x}((∇ʲσ)(x))` for all
-smooth sections `σ` at an interior point `x`, and `A_{m,x}` is invariant under permuting the
-arguments of a tensor, then
-`[⋯[P, ξ₁], …, ξₘ] v = m! A_{m,x}(ξ₁ ⊗ ⋯ ⊗ ξₘ ⊗ v)`. -/
+/-- *The commutator symbol of $`\sum_{j \le m} A_j \circ \nabla^j` with a symmetric top
+coefficient.* If an operator {lean}`P` of order at most {lean}`m` satisfies
+$`(P \sigma)(x) = \sum_{j \le m} A_{j,x}((\nabla^j \sigma)(x))` for all smooth sections $`\sigma` at
+an interior point {lean}`x`, and $`A_{m,x}` is invariant under permuting the arguments of a tensor,
+then
+$`[\cdots[P, \xi_1], \ldots, \xi_m] v = m! A_{m,x}(\xi_1 \otimes \cdots \otimes \xi_m \otimes v)`.
+-/
 theorem sectionCommutatorSymbol_eq_factorial_smul_of_forall_apply_eq_sum {m : ℕ}
     (P : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F', W⟯ m)
     (A : ∀ (j : ℕ) (x : M),
@@ -189,11 +202,12 @@ theorem sectionCommutatorSymbol_eq_factorial_smul_of_forall_apply_eq_sum {m : �
     exact congrArg (· • v) (Equiv.prod_comp τ fun i ↦ ξ i (u i))
   simp [hτ, Fintype.card_perm]
 
-/-- **The principal symbol of `∑_{j ≤ m} A_j ∘ ∇ʲ`.** If an operator `P` of order at most `m`
-satisfies `(P σ)(x) = ∑_{j ≤ m} A_{j,x}((∇ʲσ)(x))` for all smooth sections `σ` at an interior
-point `x`, then its principal symbol at `x` is
-`σ(P)(ξ) v = A_{m,x}(ξ ⊗ ⋯ ⊗ ξ ⊗ v)`, the top coefficient applied to the multilinear map
-`(u₁, …, uₘ) ↦ ξ(u₁) ⋯ ξ(uₘ) v`. -/
+/-- *The principal symbol of $`\sum_{j \le m} A_j \circ \nabla^j`.* If an operator {lean}`P` of
+order at most {lean}`m` satisfies $`(P \sigma)(x) = \sum_{j \le m} A_{j,x}((\nabla^j \sigma)(x))`
+for all smooth sections $`\sigma` at an interior point {lean}`x`, then its principal symbol at
+{lean}`x` is $`\sigma(P)(\xi) v = A_{m,x}(\xi \otimes \cdots \otimes \xi \otimes v)`, the top
+coefficient applied to the multilinear map $`(u_1, \ldots, u_m) \mapsto \xi(u_1) \cdots \xi(u_m) v`.
+-/
 theorem sectionPrincipalSymbol_eq_of_forall_apply_eq_sum {m : ℕ}
     (P : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F', W⟯ m)
     (A : ∀ (j : ℕ) (x : M),

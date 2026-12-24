@@ -6,17 +6,20 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Geometry.Manifold.Diffeomorph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Swapping two disjoint clopen pieces of a manifold
 
-Let `U` and `V` be disjoint open subsets of a manifold `M` that are also closed, for instance two
-distinct connected components of a locally connected manifold. A diffeomorphism `φ : U ≃ₘ V`
-between them, each carrying the charts Mathlib restricts to it, extends to a self-diffeomorphism
-of `M`: it acts as `φ` on `U`, as `φ⁻¹` on `V`, and as the identity on the rest of `M`
-(`Diffeomorph.clopenSwap`). The extension is an involution. Closedness of `U` and `V` is what makes
-the extension smooth: near a point outside both sets it is the identity, because the complement of
-`U ∪ V` is open.
+Let $`U` and $`V` be disjoint open subsets of a manifold $`M` that are also closed, for instance two
+distinct connected components of a locally connected manifold. A diffeomorphism
+$`\varphi : U \simeq_{m} V` between them, each carrying the charts Mathlib restricts to it, extends
+to a self-diffeomorphism of $`M`: it acts as $`\varphi` on $`U`, as $`\varphi^{-1}` on $`V`, and as
+the identity on the rest of $`M` ({forward}`Diffeomorph.clopenSwap`). The extension is an
+involution. Closedness of $`U` and $`V` is what makes the extension smooth: near a point outside
+both sets it is the identity, because the complement of $`U \cup V` is open.
 
 This is how a diffeomorphism between two components of a disconnected manifold is realized by a
 global diffeomorphism, so that the diffeomorphism group can move a point of one component to a
@@ -24,10 +27,13 @@ point of the other.
 
 ## Main declarations
 
-* `Diffeomorph.clopenSwap`: the self-diffeomorphism of `M` exchanging `U` and `V` along `φ`.
-* `Diffeomorph.clopenSwap_apply_coe_left`, `Diffeomorph.clopenSwap_apply_coe_right` and
-  `Diffeomorph.clopenSwap_apply_of_notMem`: its values on `U`, on `V` and off `U ∪ V`.
-* `Diffeomorph.clopenSwap_symm`: it is its own inverse.
+* {forward}`Diffeomorph.clopenSwap`: the self-diffeomorphism of $`M` exchanging $`U` and $`V` along
+  $`\varphi`.
+* {forward}`Diffeomorph.clopenSwap_apply_coe_left`,
+  {forward}`Diffeomorph.clopenSwap_apply_coe_right` and
+  {forward}`Diffeomorph.clopenSwap_apply_of_notMem`: its values on $`U`, on $`V` and off
+  $`U \cup V`.
+* {forward}`Diffeomorph.clopenSwap_symm`: it is its own inverse.
 -/
 
 public section
@@ -45,8 +51,8 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] {U V : Opens M}
 
 open scoped Classical in
-/-- The underlying map of `Diffeomorph.clopenSwap`: `φ` on `U`, `φ⁻¹` on `V` and the identity
-elsewhere. -/
+/-- The underlying map of {forward}`Diffeomorph.clopenSwap`: {lean}`φ` on {lean}`U`, $`\varphi^{-1}`
+on {lean}`V` and the identity elsewhere. -/
 private def clopenSwapFun (φ : U ≃ₘ^n⟮I, I⟯ V) (x : M) : M :=
   if hU : x ∈ U then φ ⟨x, hU⟩ else if hV : x ∈ V then φ.symm ⟨x, hV⟩ else x
 
@@ -94,9 +100,10 @@ private theorem contMDiff_clopenSwapFun (φ : U ≃ₘ^n⟮I, I⟯ V) (hU : IsCl
     simp only [mem_compl_iff, mem_union, not_or] at hy
     exact clopenSwapFun_of_notMem hy.1 hy.2
 
-/-- **Swapping two disjoint clopen pieces.** Given disjoint open subsets `U` and `V` of `M` that
-are also closed, and a diffeomorphism `φ : U ≃ₘ V`, the self-diffeomorphism of `M` that acts as `φ`
-on `U`, as `φ⁻¹` on `V` and as the identity on the rest of `M`. -/
+/-- *Swapping two disjoint clopen pieces.* Given disjoint open subsets {lean}`U` and {lean}`V` of
+{lean}`M` that are also closed, and a diffeomorphism $`\varphi : U \simeq_{m} V`, the
+self-diffeomorphism of {lean}`M` that acts as {lean}`φ` on {lean}`U`, as $`\varphi^{-1}` on
+{lean}`V` and as the identity on the rest of {lean}`M`. -/
 def clopenSwap (φ : U ≃ₘ^n⟮I, I⟯ V) (hU : IsClosed (U : Set M)) (hV : IsClosed (V : Set M))
     (hUV : Disjoint U V) : M ≃ₘ^n⟮I, I⟯ M where
   toEquiv := (involutive_clopenSwapFun φ hUV).toPerm _
@@ -106,22 +113,22 @@ def clopenSwap (φ : U ≃ₘ^n⟮I, I⟯ V) (hU : IsClosed (U : Set M)) (hV : I
 variable (φ : U ≃ₘ^n⟮I, I⟯ V) (hU : IsClosed (U : Set M)) (hV : IsClosed (V : Set M))
   (hUV : Disjoint U V)
 
-/-- On `U`, the swap `Diffeomorph.clopenSwap` acts as `φ`. -/
+/-- On {lean}`U`, the swap {name}`Diffeomorph.clopenSwap` acts as {lean}`φ`. -/
 @[simp]
 theorem clopenSwap_apply_coe_left (x : U) : clopenSwap φ hU hV hUV x = φ x :=
   clopenSwapFun_of_mem_left φ x
 
-/-- On `V`, the swap `Diffeomorph.clopenSwap` acts as `φ⁻¹`. -/
+/-- On {lean}`V`, the swap {name}`Diffeomorph.clopenSwap` acts as $`\varphi^{-1}`. -/
 @[simp]
 theorem clopenSwap_apply_coe_right (y : V) : clopenSwap φ hU hV hUV y = φ.symm y :=
   clopenSwapFun_of_mem_right φ hUV y
 
-/-- Off `U ∪ V`, the swap `Diffeomorph.clopenSwap` is the identity. -/
+/-- Off $`U \cup V`, the swap {name}`Diffeomorph.clopenSwap` is the identity. -/
 theorem clopenSwap_apply_of_notMem {x : M} (hxU : x ∉ U) (hxV : x ∉ V) :
     clopenSwap φ hU hV hUV x = x :=
   clopenSwapFun_of_notMem (φ := φ) hxU hxV
 
-/-- The swap `Diffeomorph.clopenSwap` is its own inverse. -/
+/-- The swap {name}`Diffeomorph.clopenSwap` is its own inverse. -/
 @[simp]
 theorem clopenSwap_symm : (clopenSwap φ hU hV hUV).symm = clopenSwap φ hU hV hUV :=
   (rfl)

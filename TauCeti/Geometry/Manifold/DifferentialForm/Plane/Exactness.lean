@@ -9,36 +9,41 @@ public import TauCeti.Geometry.Manifold.DifferentialForm.Plane.Opens
 import TauCeti.Analysis.Complex.Wirtinger.DolbeaultLemma
 import TauCeti.Analysis.Normed.Module.Complexification
 import TauCeti.Geometry.Manifold.ContMDiff.Subtype
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Banach-valued two-form exactness on open subsets of `ℂ`
+# Banach-valued two-form exactness on open subsets of $`\mathbb{C}`
 
-Combining the planar coordinate calculus on open subsets `U : TopologicalSpace.Opens ℂ`
-(`TauCeti.Geometry.Manifold.DifferentialForm.Plane.Opens`) with global `\bar∂` solvability on
-arbitrary open subsets of `ℂ` (`IsOpen.exists_contDiffOn_conjWirtingerDeriv_apply_one_eq`)
-yields:
+Combining the planar coordinate calculus on open subsets
+{lean}`∀ U : TopologicalSpace.Opens ℂ, U = U`
+({module}`TauCeti.Geometry.Manifold.DifferentialForm.Plane.Opens`) with global $`\bar\partial`
+solvability on arbitrary open subsets of $`\mathbb{C}`
+({name}`IsOpen.exists_contDiffOn_conjWirtingerDeriv_apply_one_eq`) yields:
 
-* **Form-level closed completion**
-  (`TauCeti.exists_contMDiff_mextDeriv_wedgeWith_complexDz_add_eq_zero`): for every `C^n` function
-  `f` (`1 ≤ m`, `m + 1 ≤ n`) into a complex Banach space `W`, there is a `C^m` function `g` with
-  `d(g dz + f dbar z) = 0`.
-* **Explicit `(1, 0)`-primitive for complex Banach-valued two-forms**
-  (`TauCeti.exists_contMDiff_mextDeriv_wedgeWith_complexDz_eq`): every `C^n` (`1 ≤ n`) two-form
-  `η` on `U` with values in a complex Banach space `W` equals `d(g dz)` for a `C^n` function
-  `g : U → W`.
-* **Banach-valued two-form exactness**
-  (`TauCeti.exists_isSmoothForm_mextDeriv_eq_of_opens_complex`,
-  `TauCeti.exists_mextDerivₗ_eq_of_opens_complex`): by passing to the Banach complexification
-  `TauCeti.Complexification F` and taking the real part via `TauCeti.RoughForm.mapCoeff`, every
-  `C^n` (`1 ≤ n`) two-form on `U` with values in any real Banach space `F` (including `ℝ`, `ℂ`,
-  and every complex Banach space) is exact.
+* *Form-level closed completion*
+  ({forward}`TauCeti.exists_contMDiff_mextDeriv_wedgeWith_complexDz_add_eq_zero`): for every $`C^n`
+  function $`f` ($`1 \le m`, $`m + 1 \le n`) into a complex Banach space $`W`, there is a $`C^m`
+  function $`g` with $`d(g\,dz + f\,d\bar z) = 0`.
+* *Explicit $`(1, 0)`-primitive for complex Banach-valued two-forms*
+  ({forward}`TauCeti.exists_contMDiff_mextDeriv_wedgeWith_complexDz_eq`): every $`C^n` ($`1 \le n`)
+  two-form $`\eta` on $`U` with values in a complex Banach space $`W` equals $`d(g\,dz)` for a
+  $`C^n` function $`g : U \to W`.
+* *Banach-valued two-form exactness*
+  ({forward}`TauCeti.exists_isSmoothForm_mextDeriv_eq_of_opens_complex`,
+  {forward}`TauCeti.exists_mextDerivₗ_eq_of_opens_complex`): by passing to the Banach
+  complexification {forward_lean}`TauCeti.Complexification F` and taking the real part via
+  {name}`TauCeti.RoughForm.mapCoeff`, every $`C^n` ($`1 \le n`) two-form on $`U` with values in any
+  real Banach space $`F` (including $`\mathbb{R}`, $`\mathbb{C}`, and every complex Banach space) is
+  exact.
 
-No connectedness, simple connectivity, or nonemptiness hypothesis on `U` is assumed.
+No connectedness, simple connectivity, or nonemptiness hypothesis on $`U` is assumed.
 
 ## References
 
-* A. Rainer, *Advanced Complex Analysis*, §10 and Theorem 12.2.
-* L. Hörmander, *An Introduction to Complex Analysis in Several Variables*, 3rd ed.,
+* A. Rainer, _Advanced Complex Analysis_, §10 and Theorem 12.2.
+* L. Hörmander, _An Introduction to Complex Analysis in Several Variables_, 3rd ed.,
   North-Holland, 1990, Chapter I.
 -/
 
@@ -49,13 +54,14 @@ open scoped ContDiff Manifold ComplexConjugate Topology
 
 namespace TauCeti
 
-/-! ### Closed completion and two-form exactness on open subsets of `ℂ` -/
+/-! ### Closed completion and two-form exactness on open subsets of $`\mathbb{C}` -/
 
 section Exactness
 
-/-- **Form-level closed completion (Banach-valued).** For any `C^n` function `f : U → W` on an
-open subset `U ⊆ ℂ` into a complex Banach space `W`, with `1 ≤ m` and `m + 1 ≤ n`, there exists
-a `C^m` function `g : U → W` such that the `W`-valued one-form `g dz + f dbar z` is closed. -/
+/-- *Form-level closed completion (Banach-valued).* For any $`C^n` function $`f : U \to W` on an
+open subset $`U \subseteq \mathbb{C}` into a complex Banach space {lean}`W`, with $`1 \le m` and
+$`m + 1 \le n`, there exists a $`C^m` function $`g : U \to W` such that the {lean}`W`-valued
+one-form $`g\,dz + f\,d\bar z` is closed. -/
 theorem exists_contMDiff_mextDeriv_wedgeWith_complexDz_add_eq_zero {U : Opens ℂ} {W : Type*}
     [NormedAddCommGroup W] [NormedSpace ℂ W] [CompleteSpace W] {m n : ℕ∞}
     (hm : 1 ≤ m) (hmn : m + 1 ≤ n) {f : U → W}
@@ -93,9 +99,10 @@ theorem exists_contMDiff_mextDeriv_wedgeWith_complexDz_add_eq_zero {U : Opens �
     planarTwoFormCoeff_mextDeriv_wedgeWith_complexDzBar hf'_eq hfd, hsol z z.property, ← add_smul]
   simp
 
-/-- **Explicit `(1, 0)`-primitive for complex Banach-valued two-forms on open subsets of `ℂ`.**
-Every `C^n` (`1 ≤ n`) two-form `η` on an arbitrary open subset `U ⊆ ℂ` with values in a
-complex Banach space `W` equals `d(g dz)` for a `C^n` function `g : U → W`. -/
+/-- *Explicit $`(1, 0)`-primitive for complex Banach-valued two-forms on open subsets of
+$`\mathbb{C}`.* Every $`C^n` ($`1 \le n`) two-form {lean}`η` on an arbitrary open subset
+$`U \subseteq \mathbb{C}` with values in a complex Banach space {lean}`W` equals $`d(g\,dz)` for a
+$`C^n` function $`g : U \to W`. -/
 theorem exists_contMDiff_mextDeriv_wedgeWith_complexDz_eq {U : Opens ℂ} {W : Type*}
     [NormedAddCommGroup W] [NormedSpace ℂ W] [CompleteSpace W] {n : ℕ∞} (hn : 1 ≤ n)
     {η : RoughForm 𝓘(ℝ, ℂ) U W 2} (hη : IsSmoothForm 𝓘(ℝ, ℂ) n η) :
@@ -125,9 +132,10 @@ theorem exists_contMDiff_mextDeriv_wedgeWith_complexDz_eq {U : Opens ℂ} {W : T
   have hne : (2 * Complex.I : ℂ) ≠ 0 := by simp [Complex.I_ne_zero]
   simp only [h, smul_smul, mul_inv_cancel₀ hne, one_smul]
 
-/-- **Banach-valued two-form exactness on open subsets of `ℂ` (`C^n`).** Every `C^n` (`1 ≤ n`)
-two-form on an arbitrary open subset `U ⊆ ℂ` with values in any real Banach space `F` (including
-`ℝ`, `ℂ`, and every complex Banach space) is the exterior derivative of a `C^n` one-form. -/
+/-- *Banach-valued two-form exactness on open subsets of $`\mathbb{C}` ($`C^n`).* Every $`C^n`
+($`1 \le n`) two-form on an arbitrary open subset $`U \subseteq \mathbb{C}` with values in any real
+Banach space {lean}`F` (including $`\mathbb{R}`, $`\mathbb{C}`, and every complex Banach space) is
+the exterior derivative of a $`C^n` one-form. -/
 theorem exists_isSmoothForm_mextDeriv_eq_of_opens_complex {U : Opens ℂ} {F : Type*}
     [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F] {n : ℕ∞} (hn : 1 ≤ n)
     {η : RoughForm 𝓘(ℝ, ℂ) U F 2} (hη : IsSmoothForm 𝓘(ℝ, ℂ) n η) :
@@ -146,10 +154,10 @@ theorem exists_isSmoothForm_mextDeriv_eq_of_opens_complex {U : Opens ℂ} {F : T
   rw [mextDeriv_mapCoeff _ (hβℂ.of_le (by exact_mod_cast hn)), hdg]
   simp
 
-/-- **Banach-valued two-form exactness on open subsets of `ℂ` (bundled smooth forms).** Every
-smooth two-form on an arbitrary open subset `U ⊆ ℂ` with values in any real Banach space `F`
-(including `ℝ`, `ℂ`, and every complex Banach space) is the exterior derivative of a smooth
-one-form. -/
+/-- *Banach-valued two-form exactness on open subsets of $`\mathbb{C}` (bundled smooth forms).*
+Every smooth two-form on an arbitrary open subset $`U \subseteq \mathbb{C}` with values in any real
+Banach space {lean}`F` (including $`\mathbb{R}`, $`\mathbb{C}`, and every complex Banach space) is
+the exterior derivative of a smooth one-form. -/
 theorem exists_mextDerivₗ_eq_of_opens_complex {U : Opens ℂ} {F : Type*}
     [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
     (η : SmoothForm 𝓘(ℝ, ℂ) U F 2) :

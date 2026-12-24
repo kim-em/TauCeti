@@ -8,23 +8,27 @@ module
 public import TauCeti.Geometry.Manifold.DifferentialForm.Integration.Path
 import TauCeti.Geometry.Manifold.DifferentialForm.Continuity
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.JointConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Line integrals along converging curves
 
-Let `φ` be a continuous `1`-form on a manifold `M`, and let `C¹` curves `γ i` converge to a curve
-`x` in the `C¹` sense: the points `γ i t` together with the velocities `(γ i)' t` converge in the
-tangent bundle to `x t₀` and `x' t₀`, jointly as `i` tends along a filter and `t` tends to `t₀`
-within `[a, b]`. Then the line integrals of `φ` along `γ i` over `a..b` converge to the line
-integral along `x` (`TauCeti.IsSmoothForm.tendsto_pathIntegral`). No regularity of `x` is assumed:
-the limit of the integrands is continuous because the convergence is joint.
+Let $`\varphi` be a continuous $`1`-form on a manifold $`M`, and let $`C^1` curves $`\gamma i`
+converge to a curve $`x` in the $`C^1` sense: the points $`\gamma i t` together with the velocities
+$`(\gamma i)' t` converge in the tangent bundle to $`x t_0` and $`x' t_0`, jointly as $`i` tends
+along a filter and $`t` tends to $`t_0` within $`[a, b]`. Then the line integrals of $`\varphi`
+along $`\gamma i` over $`a..b` converge to the line integral along $`x`
+({forward}`TauCeti.IsSmoothForm.tendsto_pathIntegral`). No regularity of $`x` is assumed: the limit
+of the integrands is continuous because the convergence is joint.
 
 The convergence is stated in the tangent bundle because a manifold carries no uniform structure in
-which to ask for uniform convergence of the velocities. Joint convergence at every parameter of
-the compact interval `[a, b]` is the manifold form of uniform `C¹` convergence there. It is how the
-loops `t ↦ u (s, t)` of a cylinder converge to an asymptotic loop at an end `s → ±∞`, along which
-the action `-∫_γ α - ∫₀¹ H(t, γ(t)) dt` of an exact symplectic form `dα` converges to the action of
-the asymptotic loop.
+which to ask for uniform convergence of the velocities. Joint convergence at every parameter of the
+compact interval $`[a, b]` is the manifold form of uniform $`C^1` convergence there. It is how the
+loops $`t \mapsto u (s, t)` of a cylinder converge to an asymptotic loop at an end
+$`s \to \pm\infty`, along which the action $`-\int_\gamma \alpha - \int_0^1 H(t, \gamma(t))\, dt` of
+an exact symplectic form $`d\alpha` converges to the action of the asymptotic loop.
 -/
 
 public section
@@ -38,11 +42,11 @@ variable {E H M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topologic
   {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I 1 M]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- **Line integrals along curves converging in `C¹`.** Let `φ` be a continuous `1`-form, and let
-the curves `γ i` be eventually `C¹`. If, for every `t₀ ∈ [a, b]`, the tangent vectors `(γ i)' t`
-at `γ i t` tend to `x' t₀` at `x t₀` in the tangent bundle as `i` tends along `l` and `t` tends to
-`t₀` within `[a, b]`, then the line integrals of `φ` along `γ i` over `a..b` tend to the line
-integral along `x`. -/
+/-- *Line integrals along curves converging in $`C^1`.* Let {lean}`φ` be a continuous $`1`-form, and
+let the curves $`\gamma i` be eventually $`C^1`. If, for every $`t_0 \in [a, b]`, the tangent
+vectors $`(\gamma i)' t` at $`\gamma i t` tend to $`x' t_0` at $`x t_0` in the tangent bundle as
+$`i` tends along {lean}`l` and $`t` tends to $`t_0` within $`[a, b]`, then the line integrals of
+{lean}`φ` along $`\gamma i` over $`a..b` tend to the line integral along {lean}`x`. -/
 theorem IsSmoothForm.tendsto_pathIntegral {φ : RoughForm I M F 1} (hφ : IsSmoothForm I 0 φ)
     {ι : Type*} {l : Filter ι} [l.IsCountablyGenerated] {γ : ι → ℝ → M} {x : ℝ → M} {a b : ℝ}
     (hγ : ∀ᶠ i in l, ContMDiff 𝓘(ℝ, ℝ) I 1 (γ i))

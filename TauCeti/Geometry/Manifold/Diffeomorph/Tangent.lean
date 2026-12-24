@@ -9,6 +9,9 @@ public import TauCeti.Geometry.Manifold.Algebra.SMul.Basic
 public import TauCeti.Geometry.Manifold.Diffeomorph.Basic
 public import TauCeti.Geometry.Manifold.MFDeriv.Curve.Lift
 import TauCeti.Geometry.Manifold.ContMDiff.MFDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tangent lifts of diffeomorphisms
@@ -19,24 +22,27 @@ diffeomorphism. This packages the tangent map in a form suitable for transportin
 integral curves, and their maximal domains.
 
 The construction is functorial: tangent lifts preserve identity maps, inverses, and composition.
-The underlying function is Mathlib's `tangentMap`; no parallel tangent-map API is introduced.
+The underlying function is Mathlib's {name}`tangentMap`; no parallel tangent-map API is introduced.
 
 ## Main definitions and results
 
-* `Diffeomorph.tangent`: the tangent lift of a smooth diffeomorphism.
-* `Diffeomorph.tangentHomeomorph`: the tangent map of a `C^n` diffeomorphism, `n ≥ 1`, as a
-  homeomorphism of tangent bundles.
-* `Diffeomorph.tangent_symm`: taking a tangent lift commutes with inversion.
-* `Diffeomorph.tangent_symm_mk`: the inverse tangent lift acts on fibres by `(dh_x)⁻¹`.
-* `Diffeomorph.tangent_refl`: the tangent lift of the identity is the identity.
-* `Diffeomorph.tangent_trans`: taking a tangent lift commutes with composition.
-* `Diffeomorph.tangent_curveVelocityLift`: tangent lifts carry the velocity lift of a curve to
-  the velocity lift of its image.
-* `TangentBundle.instMulAction`: the tangent lift `g • v = dg_x v` of an action of a group by
-  smooth maps, again an action by smooth maps (`TangentBundle.instContMDiffConstSMul`), and jointly
-  smooth when the action is (`TangentBundle.instContMDiffSMul`).
-* `TangentBundle.smul_mk`: the tangent-lifted action sends `v` at `x` to `dg_x v` at `g • x`.
-* `Diffeomorph.tangent_constSmul`: the tangent lift of `x ↦ g • x` is `v ↦ g • v`.
+* {forward}`Diffeomorph.tangent`: the tangent lift of a smooth diffeomorphism.
+* {forward}`Diffeomorph.tangentHomeomorph`: the tangent map of a $`C^n` diffeomorphism, $`n \ge 1`,
+  as a homeomorphism of tangent bundles.
+* {forward}`Diffeomorph.tangent_symm`: taking a tangent lift commutes with inversion.
+* {forward}`Diffeomorph.tangent_symm_mk`: the inverse tangent lift acts on fibres by $`(dh_x)^{-1}`.
+* {forward}`Diffeomorph.tangent_refl`: the tangent lift of the identity is the identity.
+* {forward}`Diffeomorph.tangent_trans`: taking a tangent lift commutes with composition.
+* {forward}`Diffeomorph.tangent_curveVelocityLift`: tangent lifts carry the velocity lift of a curve
+  to the velocity lift of its image.
+* {forward}`TangentBundle.instMulAction`: the tangent lift $`g \cdot v = dg_x v` of an action of a
+  group by smooth maps, again an action by smooth maps
+  ({forward}`TangentBundle.instContMDiffConstSMul`), and jointly smooth when the action is
+  ({forward}`TangentBundle.instContMDiffSMul`).
+* {forward}`TangentBundle.smul_mk`: the tangent-lifted action sends $`v` at $`x` to $`dg_x v` at
+  $`g \cdot x`.
+* {forward}`Diffeomorph.tangent_constSmul`: the tangent lift of $`x \mapsto g \cdot x` is
+  $`v \mapsto g \cdot v`.
 -/
 
 public section
@@ -61,8 +67,9 @@ namespace Diffeomorph
 
 open TauCeti.Manifold
 
-/-- The tangent lift of a smooth diffeomorphism. Its value at `(x, v)` is
-`(h x, mfderiv I J h x v)`, and its inverse is the tangent lift of `h.symm`. -/
+/-- The tangent lift of a smooth diffeomorphism. Its value at $`(x, v)` is
+$`(h(x), \operatorname{mfderiv}(I, J, h, x, v))`, and its inverse is the tangent lift of
+{lean}`h.symm`. -/
 protected def tangent (h : M ≃ₘ⟮I, J⟯ N) :
     TangentBundle I M ≃ₘ⟮I.tangent, J.tangent⟯ TangentBundle J N where
   toEquiv :=
@@ -73,7 +80,7 @@ protected def tangent (h : M ≃ₘ⟮I, J⟯ N) :
   contMDiff_toFun := h.contMDiff.contMDiff_tangentMap (by simp)
   contMDiff_invFun := h.symm.contMDiff.contMDiff_tangentMap (by simp)
 
-/-- The underlying function of the tangent lift is Mathlib's `tangentMap`. -/
+/-- The underlying function of the tangent lift is Mathlib's {name}`tangentMap`. -/
 @[simp]
 theorem coe_tangent (h : M ≃ₘ⟮I, J⟯ N) :
     ⇑h.tangent = tangentMap I J h := by
@@ -86,7 +93,7 @@ theorem tangent_symm (h : M ≃ₘ⟮I, J⟯ N) :
     h.tangent.symm = h.symm.tangent :=
   Diffeomorph.ext fun _ ↦ rfl
 
-/-- The inverse tangent lift sends `(h x, w)` to `(x, (dh_x)⁻¹ w)`. -/
+/-- The inverse tangent lift sends {lean}`(h x, w)` to $`(x, (dh_x)^{-1} w)`. -/
 theorem tangent_symm_mk (h : M ≃ₘ⟮I, J⟯ N) (x : M) (w : TangentSpace J (h x)) :
     h.tangent.symm (TotalSpace.mk' F (h x) w) =
       TotalSpace.mk' E x ((mfderiv I J h x).inverse w) := by
@@ -112,9 +119,10 @@ theorem tangent_trans (h : M ≃ₘ⟮I, J⟯ N) (g : N ≃ₘ⟮J, K⟯ P) :
     tangentMap_comp_at z ((g.mdifferentiable (by simp)) (h z.proj))
       ((h.mdifferentiable (by simp)) z.proj)
 
-/-- The tangent map of a `C^n` diffeomorphism, `n ≥ 1`, as a homeomorphism of tangent bundles.
-Its value at `(x, v)` is `(h x, mfderiv I J h x v)`, and its inverse is the tangent map of
-`h.symm`. For smooth diffeomorphisms, `Diffeomorph.tangent` upgrades it to a diffeomorphism. -/
+/-- The tangent map of a $`C^n` diffeomorphism, $`n \ge 1`, as a homeomorphism of tangent bundles.
+Its value at $`(x, v)` is $`(h(x), \operatorname{mfderiv}(I, J, h, x, v))`, and its inverse is the
+tangent map of {lean}`h.symm`. For smooth diffeomorphisms, {name}`Diffeomorph.tangent` upgrades it
+to a diffeomorphism. -/
 def tangentHomeomorph {n : WithTop ℕ∞} (h : M ≃ₘ^n⟮I, J⟯ N) (hn : 1 ≤ n) :
     TangentBundle I M ≃ₜ TangentBundle J N where
   toFun := tangentMap I J h
@@ -124,13 +132,14 @@ def tangentHomeomorph {n : WithTop ℕ∞} (h : M ≃ₘ^n⟮I, J⟯ N) (hn : 1 
   continuous_toFun := h.contMDiff.continuous_tangentMap hn
   continuous_invFun := h.symm.contMDiff.continuous_tangentMap hn
 
-/-- The underlying function of `Diffeomorph.tangentHomeomorph` is Mathlib's `tangentMap`. -/
+/-- The underlying function of {name}`Diffeomorph.tangentHomeomorph` is Mathlib's
+{name}`tangentMap`. -/
 @[simp]
 theorem coe_tangentHomeomorph {n : WithTop ℕ∞} (h : M ≃ₘ^n⟮I, J⟯ N) (hn : 1 ≤ n) :
     ⇑(h.tangentHomeomorph hn) = tangentMap I J h :=
   (rfl)
 
-/-- The inverse of `Diffeomorph.tangentHomeomorph` is the tangent map of the inverse. -/
+/-- The inverse of {name}`Diffeomorph.tangentHomeomorph` is the tangent map of the inverse. -/
 @[simp]
 theorem coe_tangentHomeomorph_symm {n : WithTop ℕ∞} (h : M ≃ₘ^n⟮I, J⟯ N) (hn : 1 ≤ n) :
     ⇑(h.tangentHomeomorph hn).symm = tangentMap J I h.symm :=
@@ -138,7 +147,7 @@ theorem coe_tangentHomeomorph_symm {n : WithTop ℕ∞} (h : M ≃ₘ^n⟮I, J�
 
 /-- A tangent lift carries the velocity lift of a curve to the velocity lift of the image curve.
 This is the bundled tangent-map form of the chain rule; if the curve is not differentiable, both
-velocities are the junk value `0`. -/
+velocities are the junk value $`0`. -/
 theorem tangent_curveVelocityLift (h : M ≃ₘ⟮I, J⟯ N) {γ : 𝕜 → M} {t : 𝕜} :
     h.tangent (curveVelocityLift I γ t) = curveVelocityLift J (h ∘ γ) t := by
   rw [coe_tangent, curveVelocityLift_apply, curveVelocityLift_apply, curveVelocity_apply,
@@ -151,18 +160,19 @@ namespace TangentBundle
 
 variable {G : Type*} [Group G] [MulAction G M] [ContMDiffConstSMul I ∞ G M]
 
-/-- The **tangent lift of a smooth group action**: an element `g` acts on `TM` by the tangent lift
-of the diffeomorphism `x ↦ g • x`, sending a tangent vector `v` at `x` to the tangent vector
-`dg_x v` at `g • x` (`TangentBundle.smul_eq_tangentMap`). -/
+/-- The *tangent lift of a smooth group action*: an element $`g` acts on $`TM` by the tangent lift
+of the diffeomorphism $`x \mapsto g \cdot x`, sending a tangent vector $`v` at $`x` to the tangent
+vector $`dg_x v` at $`g \cdot x` ({forward}`TangentBundle.smul_eq_tangentMap`). -/
 instance instSMul : SMul G (TangentBundle I M) where
   smul g := (Diffeomorph.constSmul I ∞ g).tangent
 
-/-- The tangent-lifted action of `g` is the tangent lift of the diffeomorphism `x ↦ g • x`. -/
+/-- The tangent-lifted action of {lean}`g` is the tangent lift of the diffeomorphism
+$`x \mapsto g \cdot x`. -/
 theorem smul_def (g : G) (v : TangentBundle I M) :
     g • v = (Diffeomorph.constSmul I ∞ g).tangent v :=
   (rfl)
 
-/-- The tangent-lifted action of `g` is the tangent map of `x ↦ g • x`. -/
+/-- The tangent-lifted action of {lean}`g` is the tangent map of $`x \mapsto g \cdot x`. -/
 theorem smul_eq_tangentMap (g : G) (v : TangentBundle I M) :
     g • v = tangentMap I I (fun x : M ↦ g • x) v := by
   rw [smul_def, Diffeomorph.coe_tangent, Diffeomorph.coe_constSmul]
@@ -172,14 +182,14 @@ theorem smul_eq_tangentMap (g : G) (v : TangentBundle I M) :
 theorem proj_smul (g : G) (v : TangentBundle I M) : (g • v).proj = g • v.proj := by
   rw [smul_eq_tangentMap, tangentMap]
 
-/-- The tangent-lifted action sends a tangent vector `v` at `x` to `dg_x v`. -/
+/-- The tangent-lifted action sends a tangent vector {lean}`v` at $`x` to $`dg_x v`. -/
 @[simp]
 theorem snd_smul (g : G) (v : TangentBundle I M) :
     (g • v).snd = mfderiv I I (fun x : M ↦ g • x) v.proj v.snd := by
   rw [smul_eq_tangentMap, tangentMap]
 
-/-- The tangent-lifted action sends the tangent vector `v` at `x` to the tangent vector `dg_x v` at
-`g • x`. -/
+/-- The tangent-lifted action sends the tangent vector {lean}`v` at {lean}`x` to the tangent vector
+$`dg_x v` at $`g \cdot x`. -/
 @[simp]
 theorem smul_mk (g : G) (x : M) (v : TangentSpace I x) :
     g • (⟨x, v⟩ : TangentBundle I M) = ⟨g • x, mfderiv I I (fun y : M ↦ g • y) x v⟩ := by
@@ -198,9 +208,9 @@ instance instMulAction : MulAction G (TangentBundle I M) where
 instance instContMDiffConstSMul : ContMDiffConstSMul I.tangent ∞ G (TangentBundle I M) where
   contMDiff_const_smul g := (Diffeomorph.constSmul I ∞ g).tangent.contMDiff.congr (smul_def g)
 
-/-- **The tangent lift of a smooth action is smooth.** If `G` acts smoothly on `M`, then
-`(g, v) ↦ g • v` is smooth on `G × TM`: the tangent vector `g • v` is the image of `(0, v)` under
-the tangent map of the action `G × M → M`. -/
+/-- *The tangent lift of a smooth action is smooth.* If {lean}`G` acts smoothly on {lean}`M`, then
+$`(g, v) \mapsto g \cdot v` is smooth on $`G \times TM`: the tangent vector $`g \cdot v` is the
+image of $`(0, v)` under the tangent map of the action $`G \times M \to M`. -/
 instance instContMDiffSMul {EG HG : Type*} [NormedAddCommGroup EG] [NormedSpace 𝕜 EG]
     [TopologicalSpace HG] {IG : ModelWithCorners 𝕜 EG HG} [TopologicalSpace G]
     [ChartedSpace HG G] [IsManifold IG ∞ G] [ContMDiffSMul IG I ∞ G M] :
@@ -215,8 +225,8 @@ namespace Diffeomorph
 
 variable {G : Type*} [Group G] [MulAction G M] [ContMDiffConstSMul I ∞ G M]
 
-/-- The tangent lift of the diffeomorphism `x ↦ g • x` is the diffeomorphism `v ↦ g • v` of the
-tangent-lifted action. -/
+/-- The tangent lift of the diffeomorphism $`x \mapsto g \cdot x` is the diffeomorphism
+$`v \mapsto g \cdot v` of the tangent-lifted action. -/
 @[simp]
 theorem tangent_constSmul (g : G) :
     (constSmul I ∞ g : M ≃ₘ⟮I, I⟯ M).tangent = constSmul I.tangent ∞ g :=

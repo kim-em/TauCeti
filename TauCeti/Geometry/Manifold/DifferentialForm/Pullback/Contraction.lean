@@ -7,67 +7,77 @@ module
 
 public import TauCeti.Geometry.Manifold.DifferentialForm.Pullback.Smooth
 public import TauCeti.Geometry.Manifold.DifferentialForm.Wedge.Interior
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Contraction of differential forms along a map
 
-Let `p : M → N` be a map of manifolds and `V` a section of the pullback bundle `p^*TN`, that is a
-family of tangent vectors `V x ∈ T_{p x} N`. For a form `ω` on `N` of degree `k + 1`, the
-contraction of `ω` along `(p, V)` is the form of degree `k` on `M`
+Let $`p : M \to N` be a map of manifolds and $`V` a section of the pullback bundle $`p^*TN`, that is
+a family of tangent vectors $`V x \in T_{p x} N`. For a form $`\omega` on $`N` of degree $`k + 1`,
+the contraction of $`\omega` along $`(p, V)` is the form of degree $`k` on $`M`
 
-`C_(p,V)(ω)_x (v₁, …, v_k) = ω_{p x} (V x, dp_x v₁, …, dp_x v_k)`
-(`TauCeti.contractionAlongMap`).
+$`C_{p,V}(\omega)_x (v_1, \ldots, v_k) = \omega_{p x} (V x, dp_x v_1, \ldots, dp_x v_k)`
+({forward}`TauCeti.contractionAlongMap`).
 
-It inserts `V` into the first slot and pulls the remaining slots back along `p`. The section
-`V` need not come from a vector field on `N`: for a family of maps `p_t` the velocity `∂_t p_t`
-is such a section, and contraction along it is the operation entering the derivative of the
-pullbacks `p_t^* ω` (Cartan's formula for a moving map) and the homotopy operator of a homotopy.
+It inserts $`V` into the first slot and pulls the remaining slots back along $`p`. The section $`V`
+need not come from a vector field on $`N`: for a family of maps $`p_t` the velocity
+$`\partial_t p_t` is such a section, and contraction along it is the operation entering the
+derivative of the pullbacks $`p_t^* \omega` (Cartan's formula for a moving map) and the homotopy
+operator of a homotopy.
 
 Contraction along a map specializes to both operations it is built from.
 
-* For `p = id` it is the interior product `ι_X ω` (`TauCeti.contractionAlongMap_id`).
-* For the section `V = Y ∘ p` of a vector field `Y` on `N`, it is the pullback `p^*(ι_Y ω)`
-  (`TauCeti.contractionAlongMap_eq_mpullback_interior`), and for the pushforward `V = dp ∘ X` of a
-  vector field `X` on `M`, it is `ι_X (p^* ω)` (`TauCeti.contractionAlongMap_mfderiv`). The
-  naturality of interior products under pullback, `TauCeti.mpullback_interior`, is the combination
-  of the two.
+* For $`p = \operatorname{id}` it is the interior product $`\iota_X \omega`
+  ({forward}`TauCeti.contractionAlongMap_id`).
+* For the section $`V = Y \circ p` of a vector field $`Y` on $`N`, it is the pullback
+  $`p^*(\iota_Y \omega)` ({forward}`TauCeti.contractionAlongMap_eq_mpullback_interior`), and for the
+  pushforward $`V = dp \circ X` of a vector field $`X` on $`M`, it is $`\iota_X (p^* \omega)`
+  ({forward}`TauCeti.contractionAlongMap_mfderiv`). The naturality of interior products under
+  pullback, {name}`TauCeti.mpullback_interior`, is the combination of the two.
 
-It is natural in the source and in the target. For `p`, `h : L → M` and `q : N → Q`
-differentiable, `C_(p ∘ h, V ∘ h) ω = h^*(C_(p,V) ω)` (`TauCeti.mpullback_contractionAlongMap`)
-and `C_(p,V)(q^* η) = C_(q ∘ p, dq ∘ V) η` (`TauCeti.contractionAlongMap_mpullback`). It commutes
-with restriction to open subsets of the source, with no differentiability hypothesis
-(`TauCeti.mpullback_subtypeVal_contractionAlongMap`).
+It is natural in the source and in the target. For $`p`, $`h : L \to M` and $`q : N \to Q`
+differentiable, $`C_{p \circ h, V \circ h} \omega = h^*(C_{p,V} \omega)`
+({forward}`TauCeti.mpullback_contractionAlongMap`) and
+$`C_{p,V}(q^* \eta) = C_{q \circ p, dq \circ V} \eta`
+({forward}`TauCeti.contractionAlongMap_mpullback`). It commutes with restriction to open subsets of
+the source, with no differentiability hypothesis
+({forward}`TauCeti.mpullback_subtypeVal_contractionAlongMap`).
 
 Like the interior product, it is an antiderivation, now along the pullback: for forms of positive
-degrees, `C_(p,V)(φ ∧ ψ) = C_(p,V) φ ∧ p^* ψ + (-1)^(deg φ) p^* φ ∧ C_(p,V) ψ`
-(`TauCeti.contractionAlongMap_wedgeWith_apply`, for any continuous bilinear pairing of the
+degrees,
+$`C_{p,V}(\varphi \wedge \psi) = C_{p,V} \varphi \wedge p^* \psi + (-1)^{\deg \varphi} p^* \varphi \wedge C_{p,V} \psi`
+({forward}`TauCeti.contractionAlongMap_wedgeWith_apply`, for any continuous bilinear pairing of the
 coefficients).
 
-For normed coefficients, the contraction of a `C^m` form along a `C^(m+1)` map `p` and a `C^m`
-section `V` of `p^*TN` is a `C^m` form (`TauCeti.IsSmoothForm.contractionAlongMap`). In bundle
-coordinates it is Mathlib's `ContinuousAlternatingMap.curryLeft` of the coordinates of `ω`,
-applied to the coordinates of `V` and precomposed with the coordinates of `dp`.
+For normed coefficients, the contraction of a $`C^m` form along a $`C^{m+1}` map $`p` and a $`C^m`
+section $`V` of $`p^*TN` is a $`C^m` form ({forward}`TauCeti.IsSmoothForm.contractionAlongMap`). In
+bundle coordinates it is Mathlib's {name}`ContinuousAlternatingMap.curryLeft` of the coordinates of
+$`\omega`, applied to the coordinates of $`V` and precomposed with the coordinates of $`dp`.
 
 ## Main definitions
 
-* `TauCeti.contractionAlongMap I I' p V`: contraction along `(p, V)`, a linear map from forms of
-  degree `k + 1` on `N` to forms of degree `k` on `M`.
+* {forward}`TauCeti.contractionAlongMap` applied to $`I`, $`I'`, $`p` and $`V`: contraction along
+  $`(p, V)`, a linear map from forms of degree $`k + 1` on $`N` to forms of degree $`k` on $`M`.
 
 ## Main results
 
-* `TauCeti.contractionAlongMap_apply`: the defining evaluation formula.
-* `TauCeti.contractionAlongMap_id`, `TauCeti.contractionAlongMap_eq_mpullback_interior` and
-  `TauCeti.contractionAlongMap_mfderiv`: the interior product and the pullback as special cases.
-* `TauCeti.mpullback_contractionAlongMap` and `TauCeti.contractionAlongMap_mpullback`: naturality
-  in the source and in the target.
-* `TauCeti.contractionAlongMap_wedgeWith_apply`: the antiderivation law for wedges.
-* `TauCeti.IsSmoothForm.contractionAlongMap`: regularity.
+* {forward}`TauCeti.contractionAlongMap_apply`: the defining evaluation formula.
+* {forward}`TauCeti.contractionAlongMap_id`,
+  {forward}`TauCeti.contractionAlongMap_eq_mpullback_interior` and
+  {forward}`TauCeti.contractionAlongMap_mfderiv`: the interior product and the pullback as special
+  cases.
+* {forward}`TauCeti.mpullback_contractionAlongMap` and
+  {forward}`TauCeti.contractionAlongMap_mpullback`: naturality in the source and in the target.
+* {forward}`TauCeti.contractionAlongMap_wedgeWith_apply`: the antiderivation law for wedges.
+* {forward}`TauCeti.IsSmoothForm.contractionAlongMap`: regularity.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Chapter 14 (interior multiplication and
+* John M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Chapter 14 (interior multiplication and
   pullback) and the proof of Theorem 17.10 (the homotopy operator).
-* R. Bott and L. W. Tu, *Differential Forms in Algebraic Topology*, §4 (the homotopy operator along
+* R. Bott and L. W. Tu, _Differential Forms in Algebraic Topology_, §4 (the homotopy operator along
   a homotopy).
 -/
 
@@ -94,14 +104,17 @@ section Algebraic
 variable {F : Type*} [AddCommGroup F] [Module ℝ F] [TopologicalSpace F] [ContinuousAdd F]
   [ContinuousConstSMul ℝ F]
 
-/-- **Contraction along a map.** For a map `p : M → M'` and a section `V` of the pullback bundle
-`p^*TM'`, a family of tangent vectors `V x ∈ T_{p x} M'`, the contraction `C_(p,V) ω` of a form
-`ω` of degree `k + 1` on `M'` is the form of degree `k` on `M` inserting `V` into the first slot of
-`ω` and pulling the remaining slots back along `p`:
-`C_(p,V)(ω)_x (v₁, …, v_k) = ω_{p x} (V x, dp_x v₁, …, dp_x v_k)`. It is linear in `ω`.
+/-- *Contraction along a map.* For a map $`p : M \to M'` and a section {lean}`V` of the pullback
+bundle $`p^*TM'`, a family of tangent vectors $`V x \in T_{p x} M'`, the contraction
+$`C_{p,V} \omega` of a form $`\omega` of degree $`k + 1` on {lean}`M'` is the form of degree
+{lean}`k` on {lean}`M` inserting {lean}`V` into the first slot of $`\omega` and pulling the
+remaining slots back along {lean}`p`:
+$`C_{p,V}(\omega)_x (v_1, \ldots, v_k) = \omega_{p x} (V x, dp_x v_1, \ldots, dp_x v_k)`. It is
+linear in $`\omega`.
 
-The section `V` need not be the composite of a vector field on `M'` with `p`. No regularity of
-`p`, `V` or `ω` is required; where `p` is not differentiable, `dp` is zero. -/
+The section {lean}`V` need not be the composite of a vector field on {lean}`M'` with {lean}`p`. No
+regularity of {lean}`p`, {lean}`V` or $`\omega` is required; where {lean}`p` is not differentiable,
+$`dp` is zero. -/
 def contractionAlongMap (I : ModelWithCorners ℝ E H) (I' : ModelWithCorners ℝ E' H')
     (p : M → M') (V : (x : M) → TangentSpace I' (p x)) :
     RoughForm I' M' F (k + 1) →ₗ[ℝ] RoughForm I M F k where
@@ -126,7 +139,8 @@ theorem contractionAlongMap_apply (p : M → M') (V : (x : M) → TangentSpace I
     ContinuousAlternatingMap.compContinuousLinearMap_apply,
     ContinuousAlternatingMap.curryLeftTopological_apply_apply, Function.comp_def]
 
-/-- At a point `x`, contraction along a map only depends on the value of the form at `p x`. -/
+/-- At a point {lean}`x`, contraction along a map only depends on the value of the form at
+{lean}`p x`. -/
 theorem contractionAlongMap_apply_congr {p : M → M'} {V : (x : M) → TangentSpace I' (p x)}
     {ω η : RoughForm I' M' F (k + 1)} {x : M} (h : ω (p x) = η (p x)) :
     contractionAlongMap I I' p V ω x = contractionAlongMap I I' p V η x := by
@@ -161,7 +175,7 @@ theorem contractionAlongMap_smul_section (p : M → M') (a : M → ℝ)
   simp only [contractionAlongMap_apply, smul_apply]
   exact (ω (p x)).toAlternatingMap.map_vecCons_smul _ (a x) (V x)
 
-/-- **Contraction along the identity is the interior product.** -/
+/-- *Contraction along the identity is the interior product.* -/
 @[simp]
 theorem contractionAlongMap_id (X : (x : M) → TangentSpace I x) (ω : RoughForm I M F (k + 1)) :
     contractionAlongMap I I id X ω = ω.interior X := by
@@ -171,17 +185,17 @@ theorem contractionAlongMap_id (X : (x : M) → TangentSpace I x) (ω : RoughFor
   -- `id x` and `x` are the same point, so both sides evaluate `ω x` on the same vectors.
   rfl
 
-/-- **Contraction along the section of a vector field.** For a vector field `Y` on `M'`, the
-contraction along `p` and the section `Y ∘ p` of `p^*TM'` is the pullback along `p` of the
-interior product `ι_Y ω`. No regularity is needed. -/
+/-- *Contraction along the section of a vector field.* For a vector field {lean}`Y` on {lean}`M'`,
+the contraction along {lean}`p` and the section $`Y \circ p` of $`p^*TM'` is the pullback along
+{lean}`p` of the interior product $`\iota_Y \omega`. No regularity is needed. -/
 theorem contractionAlongMap_eq_mpullback_interior (p : M → M')
     (Y : (y : M') → TangentSpace I' y) (ω : RoughForm I' M' F (k + 1)) :
     contractionAlongMap I I' p (fun x ↦ Y (p x)) ω = mpullback I I' p (ω.interior Y) := by
   ext x v
   simp
 
-/-- At a single point, contraction along `(p, V)` is the pullback of the interior product with any
-vector field `Y` on `M'` taking the value `V x` at `p x`. -/
+/-- At a single point, contraction along $`(p, V)` is the pullback of the interior product with any
+vector field {lean}`Y` on {lean}`M'` taking the value {lean}`V x` at {lean}`p x`. -/
 theorem contractionAlongMap_apply_eq_mpullback_interior_apply {p : M → M'}
     {V : (x : M) → TangentSpace I' (p x)} {Y : (y : M') → TangentSpace I' y} {x : M}
     (hY : Y (p x) = V x) (ω : RoughForm I' M' F (k + 1)) :
@@ -189,9 +203,9 @@ theorem contractionAlongMap_apply_eq_mpullback_interior_apply {p : M → M'}
   ext v
   simp [hY]
 
-/-- **Contraction along the pushforward of a vector field.** For a vector field `X` on `M`, the
-contraction along `p` and the section `dp ∘ X` of `p^*TM'` is the interior product
-`ι_X (p^* ω)`. No regularity is needed. -/
+/-- *Contraction along the pushforward of a vector field.* For a vector field {lean}`X` on
+{lean}`M`, the contraction along {lean}`p` and the section $`dp \circ X` of $`p^*TM'` is the
+interior product $`\iota_X (p^* \omega)`. No regularity is needed. -/
 theorem contractionAlongMap_mfderiv (p : M → M') (X : (x : M) → TangentSpace I x)
     (ω : RoughForm I' M' F (k + 1)) :
     contractionAlongMap I I' p (fun x ↦ mfderiv I I' p x (X x)) ω =
@@ -202,9 +216,10 @@ theorem contractionAlongMap_mfderiv (p : M → M') (X : (x : M) → TangentSpace
   funext i
   cases i using Fin.cases <;> simp
 
-/-- **Naturality of contraction along a map in the source**, at a point. If `h : M'' → M` is
-differentiable at `y` and `p` is differentiable at `h y`, then pulling `C_(p,V) ω` back along `h`
-gives, at `y`, the contraction along `p ∘ h` and the section `V ∘ h`. -/
+/-- *Naturality of contraction along a map in the source*, at a point. If $`h : M'' \to M` is
+differentiable at {lean}`y` and {lean}`p` is differentiable at {lean}`h y`, then pulling
+$`C_{p,V} \omega` back along {lean}`h` gives, at {lean}`y`, the contraction along $`p \circ h` and
+the section $`V \circ h`. -/
 theorem mpullback_contractionAlongMap_at {h : M'' → M} {p : M → M'}
     (V : (x : M) → TangentSpace I' (p x)) (ω : RoughForm I' M' F (k + 1)) {y : M''}
     (hh : MDifferentiableAt I'' I h y) (hp : MDifferentiableAt I I' p (h y)) :
@@ -213,8 +228,8 @@ theorem mpullback_contractionAlongMap_at {h : M'' → M} {p : M → M'}
   ext v
   simp [mfderiv_comp_apply y hp hh]
 
-/-- **Naturality of contraction along a map in the source.** For differentiable `h : M'' → M` and
-`p : M → M'`, `h^*(C_(p,V) ω) = C_(p ∘ h, V ∘ h) ω`. -/
+/-- *Naturality of contraction along a map in the source.* For differentiable $`h : M'' \to M` and
+$`p : M \to M'`, $`h^*(C_{p,V} \omega) = C_{p \circ h, V \circ h} \omega`. -/
 theorem mpullback_contractionAlongMap {h : M'' → M} {p : M → M'}
     (V : (x : M) → TangentSpace I' (p x)) (ω : RoughForm I' M' F (k + 1))
     (hh : MDifferentiable I'' I h) (hp : MDifferentiable I I' p) :
@@ -222,9 +237,9 @@ theorem mpullback_contractionAlongMap {h : M'' → M} {p : M → M'}
       contractionAlongMap I'' I' (p ∘ h) (fun z ↦ V (h z)) ω :=
   funext fun y ↦ mpullback_contractionAlongMap_at V ω (hh y) (hp (h y))
 
-/-- **Contraction along a map commutes with restriction to open subsets of the source.** Pulling
-`C_(p,V) ω` back to an open subset `U` of `M` gives the contraction along the restrictions of `p`
-and `V` to `U`. No differentiability is needed. -/
+/-- *Contraction along a map commutes with restriction to open subsets of the source.* Pulling
+$`C_{p,V} \omega` back to an open subset {lean}`U` of {lean}`M` gives the contraction along the
+restrictions of {lean}`p` and {lean}`V` to {lean}`U`. No differentiability is needed. -/
 theorem mpullback_subtypeVal_contractionAlongMap (U : TopologicalSpace.Opens M) (p : M → M')
     (V : (x : M) → TangentSpace I' (p x)) (ω : RoughForm I' M' F (k + 1)) :
     mpullback I I (Subtype.val : U → M) (contractionAlongMap I I' p V ω) =
@@ -239,9 +254,10 @@ theorem mpullback_subtypeVal_contractionAlongMap (U : TopologicalSpace.Opens M) 
     simp only [Matrix.cons_val_succ, Manifold.mfderiv_subtype_val_apply]
     exact (Manifold.mfderiv_comp_subtype_val_apply (v i)).symm
 
-/-- **Naturality of contraction along a map in the target**, at a point. If `p` is differentiable at
-`x` and `q : M' → M''` is differentiable at `p x`, then contracting the pullback `q^* η` along
-`(p, V)` gives, at `x`, the contraction of `η` along `q ∘ p` and the section `dq ∘ V`. -/
+/-- *Naturality of contraction along a map in the target*, at a point. If {lean}`p` is
+differentiable at {lean}`x` and $`q : M' \to M''` is differentiable at {lean}`p x`, then contracting
+the pullback $`q^* \eta` along $`(p, V)` gives, at {lean}`x`, the contraction of {lean}`η` along
+$`q \circ p` and the section $`dq \circ V`. -/
 theorem contractionAlongMap_mpullback_at {p : M → M'} {q : M' → M''}
     (V : (x : M) → TangentSpace I' (p x)) (η : RoughForm I'' M'' F (k + 1)) {x : M}
     (hp : MDifferentiableAt I I' p x) (hq : MDifferentiableAt I' I'' q (p x)) :
@@ -254,8 +270,8 @@ theorem contractionAlongMap_mpullback_at {p : M → M'} {q : M' → M''}
   funext i
   cases i using Fin.cases <;> simp
 
-/-- **Naturality of contraction along a map in the target.** For differentiable `p : M → M'` and
-`q : M' → M''`, `C_(p,V)(q^* η) = C_(q ∘ p, dq ∘ V) η`. -/
+/-- *Naturality of contraction along a map in the target.* For differentiable $`p : M \to M'` and
+$`q : M' \to M''`, $`C_{p,V}(q^* \eta) = C_{q \circ p, dq \circ V} \eta`. -/
 theorem contractionAlongMap_mpullback {p : M → M'} {q : M' → M''}
     (V : (x : M) → TangentSpace I' (p x)) (η : RoughForm I'' M'' F (k + 1))
     (hp : MDifferentiable I I' p) (hq : MDifferentiable I' I'' q) :
@@ -271,14 +287,14 @@ variable {F₁ F₂ F₃ : Type*} [SeminormedAddCommGroup F₁] [NormedSpace ℝ
   [SeminormedAddCommGroup F₂] [NormedSpace ℝ F₂]
   [SeminormedAddCommGroup F₃] [NormedSpace ℝ F₃] {l : ℕ}
 
-/-- **Contraction along a map is an antiderivation along the pullback.** For forms `φ` and `ψ` of
-positive degrees `k + 1` and `l + 1` on `M'` and a continuous bilinear pairing `μ` of their
-coefficients,
-`C_(p,V)(φ ∧_μ ψ) = C_(p,V) φ ∧_μ p^* ψ + (-1)^(k+1) p^* φ ∧_μ C_(p,V) ψ`.
+/-- *Contraction along a map is an antiderivation along the pullback.* For forms {lean}`φ` and
+{lean}`ψ` of positive degrees $`k + 1` and $`l + 1` on {lean}`M'` and a continuous bilinear pairing
+{lean}`μ` of their coefficients,
+$`C_{p,V}(\varphi \wedge_\mu \psi) = C_{p,V} \varphi \wedge_\mu p^* \psi + (-1)^{k+1} p^* \varphi \wedge_\mu C_{p,V} \psi`.
 
-The first term has degree `k + (l + 1)`, while the left side is indexed by `k + 1 + l`; the
-displayed `Fin.cast` reindexes it along the arithmetic equality of the two degrees. For `p = id`
-this is `TauCeti.RoughForm.interior_wedgeWith_apply`. -/
+The first term has degree $`k + (l + 1)`, while the left side is indexed by $`k + 1 + l`; the
+displayed {name}`Fin.cast` reindexes it along the arithmetic equality of the two degrees. For
+$`p = \operatorname{id}` this is {name}`TauCeti.RoughForm.interior_wedgeWith_apply`. -/
 theorem contractionAlongMap_wedgeWith_apply (p : M → M') (V : (x : M) → TangentSpace I' (p x))
     (μ : F₁ →L[ℝ] F₂ →L[ℝ] F₃) (φ : RoughForm I' M' F₁ (k + 1))
     (ψ : RoughForm I' M' F₂ (l + 1)) (x : M) (v : Fin (k + 1 + l) → TangentSpace I x) :
@@ -313,7 +329,7 @@ section Normed
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
 /-- For normed coefficients, contraction along a map at a point is Mathlib's continuous currying
-operation `ContinuousAlternatingMap.curryLeft` applied to the section, precomposed with the
+operation {name}`ContinuousAlternatingMap.curryLeft` applied to the section, precomposed with the
 differential of the map. -/
 theorem contractionAlongMap_apply_eq_curryLeft (p : M → M')
     (V : (x : M) → TangentSpace I' (p x)) (ω : RoughForm I' M' F (k + 1)) (x : M) :
@@ -328,9 +344,10 @@ theorem contractionAlongMap_apply_eq_curryLeft (p : M → M')
 
 variable [IsManifold I 1 M] [IsManifold I' 1 M']
 
-/-- Read in the tangent trivializations at `x` and at `p x`, the contraction along `(p, V)` at `y`
-is the coordinate expression of `ω` at `p y`, curried at the coordinates of `V y` and precomposed
-with the coordinates of `dp_y`. The trivialization at `p x` must be valid at `p y`. -/
+/-- Read in the tangent trivializations at {lean}`x` and at {lean}`p x`, the contraction along
+$`(p, V)` at {lean}`y` is the coordinate expression of {lean}`ω` at {lean}`p y`, curried at the
+coordinates of {lean}`V y` and precomposed with the coordinates of $`dp_y`. The trivialization at
+{lean}`p x` must be valid at {lean}`p y`. -/
 theorem inCoordinates_contractionAlongMap (p : M → M') (V : (x : M) → TangentSpace I' (p x))
     (ω : RoughForm I' M' F (k + 1)) (x y : M)
     (hy : p y ∈ (trivializationAt E' (TangentSpace I') (p x)).baseSet) :
@@ -359,9 +376,10 @@ theorem inCoordinates_contractionAlongMap (p : M → M') (V : (x : M) → Tangen
     simp only [Matrix.cons_val_succ]
     rw [Trivialization.symmL_continuousLinearMapAt _ hy]
 
-/-- **Regularity of contraction along a map**, at a point. If `ω` is `C^m` at `p x`, `p` is `C^n`
-at `x` with `m + 1 ≤ n`, and the section `V` of `p^*TM'` is `C^m` at `x` as a map into the tangent
-bundle, then the contraction `C_(p,V) ω` is `C^m` at `x`. -/
+/-- *Regularity of contraction along a map*, at a point. If {lean}`ω` is $`C^m` at {lean}`p x`,
+{lean}`p` is $`C^n` at {lean}`x` with $`m + 1 \le n`, and the section {lean}`V` of $`p^*TM'` is
+$`C^m` at {lean}`x` as a map into the tangent bundle, then the contraction $`C_{p,V} \omega` is
+$`C^m` at {lean}`x`. -/
 theorem _root_.ContMDiffAt.contractionAlongMap_form {m n : WithTop ℕ∞} {p : M → M'}
     {V : (x : M) → TangentSpace I' (p x)} {ω : RoughForm I' M' F (k + 1)} {x : M}
     (hω : ContMDiffAt I' (I'.prod 𝓘(ℝ, E' [⋀^Fin (k + 1)]→L[ℝ] F)) m
@@ -395,9 +413,9 @@ theorem _root_.ContMDiffAt.contractionAlongMap_form {m n : WithTop ℕ∞} {p : 
     LinearIsometry.coe_toContinuousLinearMap, ContinuousAlternatingMap.curryLeftLI_apply]
     using inCoordinates_contractionAlongMap p V ω x y hy
 
-/-- **Regularity of contraction along a map.** The contraction of a `C^m` form along a `C^(m+1)`
-map `p` and a section `V` of `p^*TM'` which is `C^m` as a map into the tangent bundle is a `C^m`
-form. -/
+/-- *Regularity of contraction along a map.* The contraction of a $`C^m` form along a $`C^{m+1}` map
+{lean}`p` and a section {lean}`V` of $`p^*TM'` which is $`C^m` as a map into the tangent bundle is a
+$`C^m` form. -/
 theorem IsSmoothForm.contractionAlongMap {m : WithTop ℕ∞} {p : M → M'}
     {V : (x : M) → TangentSpace I' (p x)} {ω : RoughForm I' M' F (k + 1)}
     (hω : IsSmoothForm I' m ω) (hp : ContMDiff I I' (m + 1) p)

@@ -10,82 +10,94 @@ public import TauCeti.Geometry.Manifold.DifferentialOperator.FormalAdjoint.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Complexification
 public import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.WithFiberMetric
 import TauCeti.Geometry.Manifold.VectorBundle.Section.CompactSupport.Complexification.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Formal adjoints of complexified operators between Riemannian bundles
 
-Let `V` and `W` be real vector bundles over a manifold `M` with Riemannian metrics `g` and `h`,
-let `μ` be a measure on `M`, and let `P : Γ(V) → Γ(W)` and `Q : Γ(W) → Γ(V)` be real-linear
-operators on smooth sections. Formal adjunction for the metrics `g` and `h` is
-`LinearMap.IsFormalAdjoint` for the copies `TauCeti.WithFiberMetric` of `V` and `W` carrying them:
-`∫ h(P s, t) dμ = ∫ g(s, Q t) dμ` whenever `s` or `t` has compact support.
+Let $`V` and $`W` be real vector bundles over a manifold $`M` with Riemannian metrics $`g` and $`h`,
+let $`\mu` be a measure on $`M`, and let $`P : \Gamma(V) \to \Gamma(W)` and
+$`Q : \Gamma(W) \to \Gamma(V)` be real-linear operators on smooth sections. Formal adjunction for
+the metrics $`g` and $`h` is {name}`LinearMap.IsFormalAdjoint` for the copies
+{name}`TauCeti.WithFiberMetric` of $`V` and $`W` carrying them:
+$`\int h(P s, t) \, d\mu = \int g(s, Q t) \, d\mu` whenever $`s` or $`t` has compact support.
 
-The complexifications `P_ℂ` and `Q_ℂ` (`ContMDiffSection.complexifyLinearMap`) act on the sections
-of the complexified bundles `ℂ ⊗ V` and `ℂ ⊗ W` by `P` and `Q` on real and imaginary parts. These
-bundles carry the Hermitian metrics of the complexifications of `g` and `h`
-(`Bundle.ContMDiffRiemannianMetric.complexificationInnerProductSpace`),
+The complexifications $`P_{\mathbb{C}}` and $`Q_{\mathbb{C}}`
+({name}`ContMDiffSection.complexifyLinearMap`) act on the sections of the complexified bundles
+$`\mathbb{C} \otimes V` and $`\mathbb{C} \otimes W` by $`P` and $`Q` on real and imaginary parts.
+These bundles carry the Hermitian metrics of the complexifications of $`g` and $`h`
+({name}`Bundle.ContMDiffRiemannianMetric.complexificationInnerProductSpace`),
 
-`⟪s + i t, s' + i t'⟫ = g(s, s') + g(t, t') + i (g(s, t') - g(t, s'))`.
+$`\langle s + i t, s' + i t' \rangle = g(s, s') + g(t, t') + i (g(s, t') - g(t, s'))`.
 
-This file shows that if `P` and `Q` are formally adjoint for `g` and `h`, then `P_ℂ` and `Q_ℂ`
-satisfy the Hermitian adjoint identity
+This file shows that if $`P` and $`Q` are formally adjoint for $`g` and $`h`, then $`P_{\mathbb{C}}`
+and $`Q_{\mathbb{C}}` satisfy the Hermitian adjoint identity
 
-`∫ ⟪P_ℂ u, v⟫ dμ = ∫ ⟪u, Q_ℂ v⟫ dμ`
+$`\int \langle P_{\mathbb{C}} u, v \rangle \, d\mu = \int \langle u, Q_{\mathbb{C}} v \rangle \, d\mu`
 
-for compactly supported sections `u` of `ℂ ⊗ V` and `v` of `ℂ ⊗ W` (both supports compact)
-(`LinearMap.IsFormalAdjoint.integral_inner_complexifyLinearMap`). Expanding `u` and `v` into real
-and imaginary parts, the real part of `⟪P_ℂ u, v⟫` is a sum of two real pairings `h(P a, c)` and
-its imaginary part a difference of two, so the identity follows from four real ones. Conversely,
-on sections `1 ⊗ s` and `1 ⊗ t` included from the real bundles the Hermitian pairing is the real
-one; so on a compact manifold, formal adjunction of `P` and `Q` is equivalent to the Hermitian
+for compactly supported sections $`u` of $`\mathbb{C} \otimes V` and $`v` of $`\mathbb{C} \otimes W`
+(both supports compact) ({forward}`LinearMap.IsFormalAdjoint.integral_inner_complexifyLinearMap`).
+Expanding $`u` and $`v` into real and imaginary parts, the real part of
+$`\langle P_{\mathbb{C}} u, v \rangle` is a sum of two real pairings $`h(P a, c)` and its imaginary
+part a difference of two, so the identity follows from four real ones. Conversely, on sections
+$`1 \otimes s` and $`1 \otimes t` included from the real bundles the Hermitian pairing is the real
+one; so on a compact manifold, formal adjunction of $`P` and $`Q` is equivalent to the Hermitian
 adjoint identity for all sections
-(`LinearMap.isFormalAdjoint_iff_forall_integral_inner_complexifyLinearMap_eq`).
+({forward}`LinearMap.isFormalAdjoint_iff_forall_integral_inner_complexifyLinearMap_eq`).
 
-This is the form in which the Hodge theory of elliptic complexes of complex bundles takes the
-formal adjoints of its operators, and it is how formal adjoints of complexified real operators,
-such as the complexified exterior derivative on the bundles `ℂ ⊗ Λᵏ T*M` of complex-valued forms,
-are computed from their real formal adjoints.
+This is the form in which the Hodge theory of elliptic complexes of complex bundles takes the formal
+adjoints of its operators, and it is how formal adjoints of complexified real operators, such as the
+complexified exterior derivative on the bundles $`\mathbb{C} \otimes \Lambda^k(T)\cdot M` of
+complex-valued forms, are computed from their real formal adjoints.
 
-The Hermitian adjoint identity above needs both supports compact but no hypothesis on `P` and
-`Q`. A second version needs only one compact support, for operators not enlarging supports, as
-differential operators do, on bundles whose fibre inner products are already given by the
-Riemannian metrics `g_V` and `g_W` (so that `LinearMap.IsFormalAdjoint` is formal adjunction for
-them directly). Then the complexified operators satisfy
+The Hermitian adjoint identity above needs both supports compact but no hypothesis on $`P` and $`Q`.
+A second version needs only one compact support, for operators not enlarging supports, as
+differential operators do, on bundles whose fibre inner products are already given by the Riemannian
+metrics $`g_V` and $`g_W` (so that {name}`LinearMap.IsFormalAdjoint` is formal adjunction for them
+directly). Then the complexified operators satisfy
 
-`∫ g_ℂ(P_ℂ σ, τ) dμ = ∫ g_ℂ(σ, Q_ℂ τ) dμ` and `∫ ⟪P_ℂ σ, τ⟫_ℂ dμ = ∫ ⟪σ, Q_ℂ τ⟫_ℂ dμ`
+$`\int g_{\mathbb{C}}(P_{\mathbb{C}} \sigma, \tau) \, d\mu = \int g_{\mathbb{C}}(\sigma, Q_{\mathbb{C}} \tau) \, d\mu`
+and
+$`\int \langle P_{\mathbb{C}} \sigma, \tau \rangle_{\mathbb{C}} \, d\mu = \int \langle \sigma, Q_{\mathbb{C}} \tau \rangle_{\mathbb{C}} \, d\mu`
 
-for all smooth sections `σ` of `ℂ ⊗ V` and `τ` of `ℂ ⊗ W` one of which has compact support, both
-for the complexified metrics `g_ℂ(s + i t, s' + i t') = g(s, s') + g(t, t')`
-(`Bundle.ContMDiffRiemannianMetric.complexification`) and for the Hermitian metrics. Writing
-`σ = σ₁ + i σ₂` and `τ = τ₁ + i τ₂`, the pairing `g_ℂ(P_ℂ σ, τ)` is
-`g_W(P σ₁, τ₁) + g_W(P σ₂, τ₂)`, so the first identity follows from the real ones for the real
-parts and for the imaginary parts. This is the bundle version of the identity for the
-complexifications of formal transposes of operators on functions,
-`LinearMap.IsFormalTranspose.integral_inner_complexifyLinearMap`, and its proof follows the same
-route. The Hermitian metric is `⟪v, w⟫_ℂ = g_ℂ(v, w) + i g_ℂ(i v, w)`
-(`Bundle.ContMDiffRiemannianMetric.complexificationInnerProductSpace_inner_eq_complexification`)
-and `i P_ℂ σ = P_ℂ (i σ)`, so the second identity is the first one applied to `σ` and to `i σ`.
+for all smooth sections $`\sigma` of $`\mathbb{C} \otimes V` and $`\tau` of $`\mathbb{C} \otimes W`
+one of which has compact support, both for the complexified metrics
+$`g_{\mathbb{C}}(s + i t, s' + i t') = g(s, s') + g(t, t')`
+({name}`Bundle.ContMDiffRiemannianMetric.complexification`) and for the Hermitian metrics. Writing
+$`\sigma = \sigma_1 + i \sigma_2` and $`\tau = \tau_1 + i \tau_2`, the pairing
+$`g_{\mathbb{C}}(P_{\mathbb{C}} \sigma, \tau)` is
+$`g_W(P \sigma_1, \tau_1) + g_W(P \sigma_2, \tau_2)`, so the first identity follows from the real
+ones for the real parts and for the imaginary parts. This is the bundle version of the identity for
+the complexifications of formal transposes of operators on functions,
+{name (scope := "TauCeti.Geometry.Manifold.DifferentialOperator.Transpose.Complex.Basic")}`LinearMap.IsFormalTranspose.integral_inner_complexifyLinearMap`,
+and its proof follows the same route. The Hermitian metric is
+$`\langle v, w \rangle_{\mathbb{C}} = g_{\mathbb{C}}(v, w) + i \, g_{\mathbb{C}}(i v, w)`
+({name}`Bundle.ContMDiffRiemannianMetric.complexificationInnerProductSpace_inner_eq_complexification`)
+and $`i P_{\mathbb{C}} \sigma = P_{\mathbb{C}} (i \sigma)`, so the second identity is the first one
+applied to $`\sigma` and to $`i \sigma`.
 
 ## Main results
 
-* `LinearMap.IsFormalAdjoint.integral_inner_complexifyLinearMap`: complexifications of formally
-  adjoint real operators satisfy the Hermitian adjoint identity, for the Hermitian metrics of the
-  complexifications, on pairs of compactly supported sections.
-* `LinearMap.isFormalAdjoint_iff_forall_integral_inner_complexifyLinearMap_eq`: on a compact
-  manifold, real operators are formally adjoint exactly when their complexifications satisfy the
-  Hermitian adjoint identity for all sections.
-* `LinearMap.IsFormalAdjoint.integral_complexification_inner_complexifyLinearMap`: for operators
-  not enlarging supports, the adjoint identity for the complexified metrics `g_ℂ` when one of the
-  two sections has compact support.
-* `LinearMap.IsFormalAdjoint.integral_complexificationInnerProductSpace_inner_complexifyLinearMap`:
-  for operators not enlarging supports, the Hermitian adjoint identity when one of the two
-  sections has compact support.
+* {forward}`LinearMap.IsFormalAdjoint.integral_inner_complexifyLinearMap`: complexifications of
+  formally adjoint real operators satisfy the Hermitian adjoint identity, for the Hermitian metrics
+  of the complexifications, on pairs of compactly supported sections.
+* {forward}`LinearMap.isFormalAdjoint_iff_forall_integral_inner_complexifyLinearMap_eq`: on a
+  compact manifold, real operators are formally adjoint exactly when their complexifications satisfy
+  the Hermitian adjoint identity for all sections.
+* {forward}`LinearMap.IsFormalAdjoint.integral_complexification_inner_complexifyLinearMap`: for
+  operators not enlarging supports, the adjoint identity for the complexified metrics
+  $`g_{\mathbb{C}}` when one of the two sections has compact support.
+* {forward}`LinearMap.IsFormalAdjoint.integral_complexificationInnerProductSpace_inner_complexifyLinearMap`:
+  for operators not enlarging supports, the Hermitian adjoint identity when one of the two sections
+  has compact support.
 
 ## References
 
-* R. O. Wells, *Differential Analysis on Complex Manifolds*, 3rd ed., Springer GTM 65 (2008),
+* R. O. Wells, _Differential Analysis on Complex Manifolds_, 3rd ed., Springer GTM 65 (2008),
   Chapter IV, §2 (adjoints of differential operators between Hermitian bundles).
-* D. Huybrechts, *Complex Geometry: An Introduction*, Springer (2005), §1.2 (the Hermitian
+* D. Huybrechts, _Complex Geometry: An Introduction_, Springer (2005), §1.2 (the Hermitian
   structure of the complexification of a real Euclidean vector space).
 -/
 
@@ -112,9 +124,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace (TotalSpace G W)] [FiberBundle G W] [VectorBundle ℝ G W]
   [∀ x, TopologicalSpace (ℂ ⊗[ℝ] W x)] [∀ x, IsComplexificationTopology (W x)]
 
-/-- The Hermitian pairing of two smooth sections of `ℂ ⊗ V`, for the Hermitian metric of the
-complexification of `g`, in terms of the real pairings of their real and imaginary parts, read
-on the copy of `V` carrying `g`. -/
+/-- The Hermitian pairing of two smooth sections of $`\mathbb{C} \otimes V`, for the Hermitian
+metric of the complexification of {lean}`g`, in terms of the real pairings of their real and
+imaginary parts, read on the copy of {lean}`V` carrying {lean}`g`. -/
 private theorem inner_complexification_apply (g : ContMDiffRiemannianMetric I n F V)
     (s t : Cₛ^∞⟮I; Complexification F, fun x ↦ ℂ ⊗[ℝ] V x⟯) (x : M) :
     letI := fun x ↦ g.complexificationNormedAddCommGroup x
@@ -133,8 +145,8 @@ private theorem inner_complexification_apply (g : ContMDiffRiemannianMetric I n 
   exact g.complexificationInnerProductSpace_inner x (s x) (t x)
 
 omit [∀ x, IsTopologicalAddGroup (V x)] [∀ x, ContinuousSMul ℝ (V x)] in
-/-- The real and imaginary parts of a compactly supported section of `ℂ ⊗ V`, read on the copy of
-`V` carrying a metric `g`, have compact support. -/
+/-- The real and imaginary parts of a compactly supported section of $`\mathbb{C} \otimes V`, read
+on the copy of {lean}`V` carrying a metric {lean}`g`, have compact support. -/
 private theorem isCompact_tsupport_parts (g : ContMDiffRiemannianMetric I n F V)
     {σ : Cₛ^∞⟮I; Complexification F, fun x ↦ ℂ ⊗[ℝ] V x⟯} (hσ : IsCompact σ.tsupport) :
     IsCompact (WithFiberMetric.contMDiffSectionEquiv (IB := I) (n := ∞)
@@ -145,9 +157,9 @@ private theorem isCompact_tsupport_parts (g : ContMDiffRiemannianMetric I n F V)
   exact ⟨hσ.of_isClosed_subset (isClosed_tsupport _) (tsupport_realPartLinearMap_subset σ),
     hσ.of_isClosed_subset (isClosed_tsupport _) (tsupport_imaginaryPartLinearMap_subset σ)⟩
 
-/-- The integral of the Hermitian pairing of two smooth sections of `ℂ ⊗ V`, one of which has
-compact support, in terms of the integrals of the real pairings of their real and imaginary
-parts. -/
+/-- The integral of the Hermitian pairing of two smooth sections of $`\mathbb{C} \otimes V`, one of
+which has compact support, in terms of the integrals of the real pairings of their real and
+imaginary parts. -/
 private theorem integral_inner_complexification [MeasurableSpace M] [OpensMeasurableSpace M]
     {μ : Measure M} [IsFiniteMeasureOnCompacts μ] (g : ContMDiffRiemannianMetric I n F V)
     {s t : Cₛ^∞⟮I; Complexification F, fun x ↦ ℂ ⊗[ℝ] V x⟯}
@@ -178,12 +190,14 @@ private theorem integral_inner_complexification [MeasurableSpace M] [OpensMeasur
 
 namespace LinearMap
 
-/-- **Complexified formal adjoints satisfy the Hermitian adjoint identity.** Let `Q` be a formal
-adjoint of `P` for the Riemannian metrics `gV` on `V` and `gW` on `W` and the measure `μ`, that
-is, on the copies of `V` and `W` carrying these metrics. Then their complexifications satisfy the
-Hermitian adjoint identity for the Hermitian metrics of the complexifications of `gV` and `gW`:
-`∫ ⟪P_ℂ u, v⟫ dμ = ∫ ⟪u, Q_ℂ v⟫ dμ` for sections `u` of `ℂ ⊗ V` and `v` of `ℂ ⊗ W` that are both
-compactly supported. -/
+/-- *Complexified formal adjoints satisfy the Hermitian adjoint identity.* Let {lean}`Q` be a formal
+adjoint of {lean}`P` for the Riemannian metrics {lean}`gV` on {lean}`V` and {lean}`gW` on {lean}`W`
+and the measure {lean}`μ`, that is, on the copies of {lean}`V` and {lean}`W` carrying these metrics.
+Then their complexifications satisfy the Hermitian adjoint identity for the Hermitian metrics of the
+complexifications of {lean}`gV` and {lean}`gW`:
+$`\int \langle P_{\mathbb{C}} u, v \rangle \, d\mu = \int \langle u, Q_{\mathbb{C}} v \rangle \, d\mu`
+for sections {lean}`u` of $`\mathbb{C} \otimes V` and {lean}`v` of $`\mathbb{C} \otimes W` that are
+both compactly supported. -/
 theorem IsFormalAdjoint.integral_inner_complexifyLinearMap [MeasurableSpace M]
     [OpensMeasurableSpace M] {μ : Measure M} [IsFiniteMeasureOnCompacts μ]
     {gV : ContMDiffRiemannianMetric I n F V} {gW : ContMDiffRiemannianMetric I n G W}
@@ -217,11 +231,12 @@ theorem IsFormalAdjoint.integral_inner_complexifyLinearMap [MeasurableSpace M]
   obtain ⟨h₁, h₂⟩ := isCompact_tsupport_parts gV hu
   rw [key _ _ h₁, key _ _ h₂, key _ _ h₁, key _ _ h₂]
 
-/-- **Formal adjunction through complexification.** On a compact manifold, the real operators `P`
-and `Q` are formally adjoint for the Riemannian metrics `gV` on `V` and `gW` on `W` and the
-measure `μ` exactly when their complexifications satisfy `∫ ⟪P_ℂ u, v⟫ dμ = ∫ ⟪u, Q_ℂ v⟫ dμ`
-for all smooth sections `u` of `ℂ ⊗ V` and `v` of `ℂ ⊗ W`, for the Hermitian metrics of the
-complexifications of `gV` and `gW`. -/
+/-- *Formal adjunction through complexification.* On a compact manifold, the real operators
+{lean}`P` and {lean}`Q` are formally adjoint for the Riemannian metrics {lean}`gV` on {lean}`V` and
+{lean}`gW` on {lean}`W` and the measure {lean}`μ` exactly when their complexifications satisfy
+$`\int \langle P_{\mathbb{C}} u, v \rangle \, d\mu = \int \langle u, Q_{\mathbb{C}} v \rangle \, d\mu`
+for all smooth sections $`u` of $`\mathbb{C} \otimes V` and $`v` of $`\mathbb{C} \otimes W`, for the
+Hermitian metrics of the complexifications of {lean}`gV` and {lean}`gW`. -/
 theorem isFormalAdjoint_iff_forall_integral_inner_complexifyLinearMap_eq [CompactSpace M]
     [MeasurableSpace M] [OpensMeasurableSpace M] {μ : Measure M} [IsFiniteMeasureOnCompacts μ]
     {gV : ContMDiffRiemannianMetric I n F V} {gW : ContMDiffRiemannianMetric I n G W}
@@ -284,8 +299,9 @@ local notation "Γℂ⟮" A ", " U "⟯" => Cₛ^∞⟮I; Complexification A, fu
 
 namespace LinearMap
 
-/-- If `σ` or `τ` has compact support, then so does `s` or `t`, for sections whose supports lie
-in those of `σ` and `τ`, such as their real parts or their imaginary parts. -/
+/-- If {lean}`σ` or {lean}`τ` has compact support, then so does {lean}`s` or {lean}`t`, for sections
+whose supports lie in those of {lean}`σ` and {lean}`τ`, such as their real parts or their imaginary
+parts. -/
 private theorem isCompact_tsupport_or_of_subset {σ : Γℂ⟮F, V⟯} {τ : Γℂ⟮F', W⟯}
     {s : Cₛ^∞⟮I; F, V⟯} {t : Cₛ^∞⟮I; F', W⟯} (hs : s.tsupport ⊆ σ.tsupport)
     (ht : t.tsupport ⊆ τ.tsupport) (hστ : IsCompact σ.tsupport ∨ IsCompact τ.tsupport) :
@@ -296,9 +312,10 @@ private theorem isCompact_tsupport_or_of_subset {σ : Γℂ⟮F, V⟯} {τ : Γ�
 variable [MeasurableSpace M] [OpensMeasurableSpace M] {μ : Measure M} [IsFiniteMeasureOnCompacts μ]
   {P : Cₛ^∞⟮I; F, V⟯ →ₗ[ℝ] Cₛ^∞⟮I; F', W⟯} {Q : Cₛ^∞⟮I; F', W⟯ →ₗ[ℝ] Cₛ^∞⟮I; F, V⟯}
 
-/-- Let `Q` be a formal adjoint of `P`, neither enlarging supports. If `σ` or `τ` has compact
-support, then the pairings `g_ℂ(P_ℂ σ, τ)` and `g_ℂ(σ, Q_ℂ τ)` for the complexified metrics are
-integrable and have the same integral. -/
+/-- Let {lean}`Q` be a formal adjoint of {lean}`P`, neither enlarging supports. If {lean}`σ` or
+{lean}`τ` has compact support, then the pairings $`g_{\mathbb{C}}(P_{\mathbb{C}} \sigma, \tau)` and
+$`g_{\mathbb{C}}(\sigma, Q_{\mathbb{C}} \tau)` for the complexified metrics are integrable and have
+the same integral. -/
 private theorem IsFormalAdjoint.integrable_and_integral_complexification_inner_complexifyLinearMap
     (h : P.IsFormalAdjoint Q μ) (hP : ∀ s, (P s).tsupport ⊆ s.tsupport)
     (hQ : ∀ t, (Q t).tsupport ⊆ t.tsupport) (hgV : ∀ x v w, gV.inner x v w = ⟪v, w⟫)
@@ -327,10 +344,12 @@ private theorem IsFormalAdjoint.integrable_and_integral_complexification_inner_c
     integral_add (integrable_inner_apply_right hQ hre) (integrable_inner_apply_right hQ him),
     h.integral_inner_eq hre, h.integral_inner_eq him]
 
-/-- **Complexified formal adjoints for the complexified metrics.** Let `Q` be a formal adjoint of
-`P` for `μ`, neither enlarging supports, for fibre inner products given by Riemannian metrics `g_V`
-and `g_W`. Then `∫ g_ℂ(P_ℂ σ, τ) dμ = ∫ g_ℂ(σ, Q_ℂ τ) dμ` for the complexified operators and the
-complexified metrics, whenever `σ` or `τ` has compact support. -/
+/-- *Complexified formal adjoints for the complexified metrics.* Let {lean}`Q` be a formal adjoint
+of {lean}`P` for {lean}`μ`, neither enlarging supports, for fibre inner products given by Riemannian
+metrics $`g_V` and $`g_W`. Then
+$`\int g_{\mathbb{C}}(P_{\mathbb{C}} \sigma, \tau) \, d\mu = \int g_{\mathbb{C}}(\sigma, Q_{\mathbb{C}} \tau) \, d\mu`
+for the complexified operators and the complexified metrics, whenever {lean}`σ` or {lean}`τ` has
+compact support. -/
 theorem IsFormalAdjoint.integral_complexification_inner_complexifyLinearMap
     (h : P.IsFormalAdjoint Q μ) (hP : ∀ s, (P s).tsupport ⊆ s.tsupport)
     (hQ : ∀ t, (Q t).tsupport ⊆ t.tsupport) (hgV : ∀ x v w, gV.inner x v w = ⟪v, w⟫)
@@ -340,12 +359,13 @@ theorem IsFormalAdjoint.integral_complexification_inner_complexifyLinearMap
       ∫ x, gV.complexification.inner x (σ x) (complexifyLinearMap Q τ x) ∂μ :=
   (h.integrable_and_integral_complexification_inner_complexifyLinearMap hP hQ hgV hgW hστ).2.2
 
-/-- **Complexified formal adjoints for the Hermitian metrics.** Let `Q` be a formal adjoint of `P`
-for `μ`, neither enlarging supports, for fibre inner products given by Riemannian metrics `g_V`
-and `g_W`. Then `∫ ⟪P_ℂ σ, τ⟫_ℂ dμ = ∫ ⟪σ, Q_ℂ τ⟫_ℂ dμ` for the complexified operators and the
-Hermitian metrics of the complexified bundles
-(`Bundle.ContMDiffRiemannianMetric.complexificationInnerProductSpace`), whenever `σ` or `τ` has
-compact support. -/
+/-- *Complexified formal adjoints for the Hermitian metrics.* Let {lean}`Q` be a formal adjoint of
+{lean}`P` for {lean}`μ`, neither enlarging supports, for fibre inner products given by Riemannian
+metrics $`g_V` and $`g_W`. Then
+$`\int \langle P_{\mathbb{C}} \sigma, \tau \rangle_{\mathbb{C}} \, d\mu = \int \langle \sigma, Q_{\mathbb{C}} \tau \rangle_{\mathbb{C}} \, d\mu`
+for the complexified operators and the Hermitian metrics of the complexified bundles
+({name}`Bundle.ContMDiffRiemannianMetric.complexificationInnerProductSpace`), whenever {lean}`σ` or
+{lean}`τ` has compact support. -/
 theorem IsFormalAdjoint.integral_complexificationInnerProductSpace_inner_complexifyLinearMap
     (h : P.IsFormalAdjoint Q μ) (hP : ∀ s, (P s).tsupport ⊆ s.tsupport)
     (hQ : ∀ t, (Q t).tsupport ⊆ t.tsupport) (hgV : ∀ x v w, gV.inner x v w = ⟪v, w⟫)

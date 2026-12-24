@@ -13,39 +13,43 @@ import TauCeti.Analysis.Calculus.BumpFunction.Basic
 import TauCeti.Analysis.InnerProductSpace.OrthogonalSpanSingleton
 import TauCeti.Geometry.Manifold.ContMDiff.ChartCutoff
 import TauCeti.Geometry.Manifold.MFDeriv.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maps to a sphere with a regular value of one preimage
 
-Let `M` be a Hausdorff boundaryless smooth manifold modelled on a real normed space `W` of
-dimension `n`, and let `Sⁿ` be the unit sphere of a real inner product space `E` of dimension
-`n + 1`. For every point `x₀ ∈ M` this file constructs a smooth map `f : M → Sⁿ` and a point
-`y ∈ Sⁿ` such that `y` is a regular value of `f` whose fibre is the single point `x₀`
-(`TauCeti.exists_contMDiff_sphere_isRegularValue_preimage_eq_singleton`). For orientations of `M`
-and of `Sⁿ` the signed count of this fibre is therefore `1` or `-1`
-(`TauCeti.exists_contMDiff_sphere_degreeAtRegularValue_eq_one_or_eq_neg_one`), so when `M` is
-compact and `1 ≤ n`, so that `Sⁿ` is connected, the map has degree `±1`: it is a smooth model of
-the map collapsing the complement of a coordinate ball to a point.
+Let $`M` be a Hausdorff boundaryless smooth manifold modelled on a real normed space $`W` of
+dimension $`n`, and let $`S^n` be the unit sphere of a real inner product space $`E` of dimension
+$`n + 1`. For every point $`x_0 \in M` this file constructs a smooth map $`f : M \to S^n` and a
+point $`y \in S^n` such that $`y` is a regular value of $`f` whose fibre is the single point $`x_0`
+({forward}`TauCeti.exists_contMDiff_sphere_isRegularValue_preimage_eq_singleton`). For orientations
+of $`M` and of $`S^n` the signed count of this fibre is therefore $`1` or $`-1`
+({forward}`TauCeti.exists_contMDiff_sphere_degreeAtRegularValue_eq_one_or_eq_neg_one`), so when $`M`
+is compact and $`1 \le n`, so that $`S^n` is connected, the map has degree $`\pm1`: it is a smooth
+model of the map collapsing the complement of a coordinate ball to a point.
 
-The map is built in a chart at `x₀`. Fix a unit vector `e` of `E` and a linear isomorphism `L` of
-`W` onto the hyperplane `e^⊥`, and a smooth bump function `β` on `W` equal to `1` near the image
-`c` of `x₀` and vanishing outside a ball `B` around `c` inside the chart. The vector
-`v z = β z • L (z - c) + (1 - 2 β z) • e` never vanishes, so `z ↦ v z / ‖v z‖` is a smooth map
-`W → Sⁿ`. It equals the north pole `e` outside `B`, so read in the chart it extends by `e` to a
-smooth map on `M` (`TauCeti.Manifold.exists_contMDiff_eq_comp_extChartAt`). It takes the value
-`-e` only at `c`, and its projection to `e^⊥ ≅ W` is `(β z / ‖v z‖) • (z - c)`, whose derivative at
-`c` is the identity, so its derivative at `c` is injective.
+The map is built in a chart at $`x_0`. Fix a unit vector $`e` of $`E` and a linear isomorphism $`L`
+of $`W` onto the hyperplane $`e^\perp`, and a smooth bump function $`\beta` on $`W` equal to $`1`
+near the image $`c` of $`x_0` and vanishing outside a ball $`B` around $`c` inside the chart. The
+vector $`v z = \beta z \cdot L (z - c) + (1 - 2 \beta z) \cdot e` never vanishes, so
+$`z \mapsto v z / \|v z\|` is a smooth map $`W \to S^n`. It equals the north pole $`e` outside $`B`,
+so read in the chart it extends by $`e` to a smooth map on $`M`
+({name}`TauCeti.Manifold.exists_contMDiff_eq_comp_extChartAt`). It takes the value $`-e` only at
+$`c`, and its projection to $`e^\perp \cong W` is $`(\beta z / \|v z\|) \cdot (z - c)`, whose
+derivative at $`c` is the identity, so its derivative at $`c` is injective.
 
 ## Main results
 
-* `TauCeti.exists_contMDiff_sphere_isRegularValue_preimage_eq_singleton`: a smooth map
-  `M → Sⁿ` with a regular value whose fibre is one given point.
-* `TauCeti.exists_contMDiff_sphere_degreeAtRegularValue_eq_one_or_eq_neg_one`: for orientations
-  of `M` and `Sⁿ`, the signed count of that fibre is `±1`.
+* {forward}`TauCeti.exists_contMDiff_sphere_isRegularValue_preimage_eq_singleton`: a smooth map
+  $`M \to S^n` with a regular value whose fibre is one given point.
+* {forward}`TauCeti.exists_contMDiff_sphere_degreeAtRegularValue_eq_one_or_eq_neg_one`: for
+  orientations of $`M` and $`S^n`, the signed count of that fibre is $`\pm1`.
 
 ## References
 
-* J. W. Milnor, *Topology from the Differentiable Viewpoint*, University Press of Virginia, 1965,
+* J. W. Milnor, _Topology from the Differentiable Viewpoint_, University Press of Virginia, 1965,
   §§5–7 (the degree and the collapse maps of the Pontryagin construction).
 -/
 
@@ -66,25 +70,26 @@ variable {W : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W] [FiniteDimension
   {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {c : W} (β : ContDiffBump c) (L : W →L[ℝ] E) (P : E →L[ℝ] W) (e : E)
 
-/-- The vector `β z • L (z - c) + (1 - 2 β z) • e`, which never vanishes when `L` is injective
-onto a complement of `e` (`TauCeti.bubbleVec_ne_zero`). -/
+/-- The vector $`\beta z \cdot L (z - c) + (1 - 2 \beta z) \cdot e`, which never vanishes when
+{lean}`L` is injective onto a complement of {lean}`e` ({forward}`TauCeti.bubbleVec_ne_zero`). -/
 private def bubbleVec (z : W) : E :=
   β z • L (z - c) + (1 - 2 * β z) • e
 
-/-- The normalized bubble vector, a map from `W` to the unit sphere when the bubble vector does
-not vanish. -/
+/-- The normalized bubble vector, a map from {lean}`W` to the unit sphere when the bubble vector
+does not vanish. -/
 private def bubbleNormalized (z : W) : E :=
   ‖bubbleVec β L e z‖⁻¹ • bubbleVec β L e z
 
 variable {L P e}
 
-/-- At the centre the bubble vector is `-e`. -/
+/-- At the centre the bubble vector is $`-e`. -/
 private theorem bubbleVec_center : bubbleVec β L e c = -e := by
   rw [bubbleVec, β.apply_center, sub_self, map_zero, smul_zero, zero_add]
   norm_num
 
-/-- The bubble vector never vanishes: its component along `e` is `1 - 2 β z`, and its component
-`β z • (z - c)` in `W` vanishes only where `β z = 0` or `z = c`, where `β = 1`. -/
+/-- The bubble vector never vanishes: its component along {lean}`e` is $`1 - 2 \beta z`, and its
+component {lean}`β z • (z - c)` in {lean}`W` vanishes only where {lean}`β z = 0` or $`z = c`, where
+$`\beta = 1`. -/
 private theorem bubbleVec_ne_zero (hPL : ∀ w, P (L w) = w) (hPe : P e = 0)
     (hLe : ∀ w, ⟪L w, e⟫ = 0) (he : ‖e‖ = 1) (z : W) : bubbleVec β L e z ≠ 0 := by
   intro h
@@ -98,22 +103,23 @@ private theorem bubbleVec_ne_zero (hPL : ∀ w, P (L w) = w) (hPe : P e = 0)
   · rw [sub_eq_zero.1 h₃, β.apply_center] at hβ
     norm_num at hβ
 
-/-- The projection of the normalized bubble vector to `W` is `(β z / ‖v z‖) • (z - c)`. -/
+/-- The projection of the normalized bubble vector to {lean}`W` is
+$`(\beta z / \|v z\|) \cdot (z - c)`. -/
 private theorem apply_bubbleNormalized (hPL : ∀ w, P (L w) = w) (hPe : P e = 0) (z : W) :
     P (bubbleNormalized β L e z) = (‖bubbleVec β L e z‖⁻¹ * β z) • (z - c) := by
   simp [bubbleNormalized, bubbleVec, hPL, hPe, smul_smul]
 
-/-- Outside the outer ball of the bump, the normalized bubble vector is `e`. -/
+/-- Outside the outer ball of the bump, the normalized bubble vector is {lean}`e`. -/
 private theorem bubbleNormalized_of_le_dist (he : ‖e‖ = 1) {z : W} (hz : β.rOut ≤ dist z c) :
     bubbleNormalized β L e z = e := by
   simp only [bubbleNormalized, bubbleVec, β.zero_of_le_dist hz, map_sub, zero_smul, mul_zero,
     sub_zero, one_smul, zero_add, he, inv_one]
 
-/-- At the centre the normalized bubble vector is `-e`. -/
+/-- At the centre the normalized bubble vector is $`-e`. -/
 private theorem bubbleNormalized_self (he : ‖e‖ = 1) : bubbleNormalized β L e c = -e := by
   rw [bubbleNormalized, bubbleVec_center, norm_neg, he, inv_one, one_smul]
 
-/-- The normalized bubble vector is `-e` only at the centre. -/
+/-- The normalized bubble vector is $`-e` only at the centre. -/
 private theorem eq_of_bubbleNormalized_eq_neg (hPL : ∀ w, P (L w) = w) (hPe : P e = 0)
     (hLe : ∀ w, ⟪L w, e⟫ = 0) (he : ‖e‖ = 1) {z : W} (hz : bubbleNormalized β L e z = -e) :
     z = c := by
@@ -141,7 +147,7 @@ private theorem contDiff_bubbleNormalized (hPL : ∀ w, P (L w) = w) (hPe : P e 
     (contDiff_bubbleVec β)
 
 /-- The derivative of the normalized bubble vector at the centre is injective: its projection
-to `W` has derivative the identity there. -/
+to {lean}`W` has derivative the identity there. -/
 private theorem injective_fderiv_bubbleNormalized (hPL : ∀ w, P (L w) = w) (hPe : P e = 0)
     (hLe : ∀ w, ⟪L w, e⟫ = 0) (he : ‖e‖ = 1) :
     Injective (fderiv ℝ (bubbleNormalized β L e) c) := by
@@ -203,8 +209,8 @@ variable {W H M : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W] [FiniteDimen
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {n : ℕ} [Fact (finrank ℝ E = n + 1)]
 
-/-- The collapse map: a smooth map `f : M → Sⁿ` and a point `y` whose fibre is the single point
-`x₀`, at which the derivative of `f` is injective. -/
+/-- The collapse map: a smooth map $`f : M \to S^n` and a point $`y` whose fibre is the single point
+{lean}`x₀`, at which the derivative of $`f` is injective. -/
 private theorem exists_collapse (hW : finrank ℝ W = n) (x₀ : M) :
     ∃ (f : M → sphere (0 : E) 1) (y : sphere (0 : E) 1), ContMDiff I (𝓡 n) ∞ f ∧
       f ⁻¹' {y} = {x₀} ∧ Injective (mfderiv I (𝓡 n) f x₀) := by
@@ -246,10 +252,10 @@ private theorem exists_collapse (hW : finrank ℝ W = n) (x₀ : M) :
       (injective_mfderiv_codRestrict_bubbleNormalized β hPL hPe hLe he hS)
       (Filter.eventually_of_mem ((chartAt H x₀).open_source.mem_nhds hx₀) hfg)
 
-/-- **A map to the sphere with a regular value of one preimage.** On a Hausdorff boundaryless
-smooth manifold `M` of dimension `n`, for every point `x₀` there is a smooth map `f : M → Sⁿ` to
-the unit sphere of a real inner product space of dimension `n + 1`, and a regular value `y` of
-`f` whose fibre is `{x₀}`. -/
+/-- *A map to the sphere with a regular value of one preimage.* On a Hausdorff boundaryless smooth
+manifold {lean}`M` of dimension {lean}`n`, for every point {lean}`x₀` there is a smooth map
+$`f : M \to S^n` to the unit sphere of a real inner product space of dimension $`n + 1`, and a
+regular value $`y` of $`f` whose fibre is {lean}`({x₀} : Set M)`. -/
 theorem exists_contMDiff_sphere_isRegularValue_preimage_eq_singleton (hW : finrank ℝ W = n)
     (x₀ : M) : ∃ (f : M → sphere (0 : E) 1) (y : sphere (0 : E) 1),
       ContMDiff I (𝓡 n) ∞ f ∧ IsRegularValue I (𝓡 n) f y ∧ f ⁻¹' {y} = {x₀} := by
@@ -263,11 +269,12 @@ theorem exists_contMDiff_sphere_isRegularValue_preimage_eq_singleton (hW : finra
   exact isRegularPoint_iff.2 ((LinearMap.injective_iff_surjective_of_finrank_eq_finrank hdim
     (f := (mfderiv I (𝓡 n) f x : TangentSpace I x →ₗ[ℝ] TangentSpace (𝓡 n) (f x)))).1 hinj)
 
-/-- **A map to the sphere of degree `±1` at a regular value.** For orientations `o` of a
-Hausdorff boundaryless smooth manifold `M` of dimension `n` and `o'` of the unit sphere `Sⁿ` of a
-real inner product space of dimension `n + 1`, there are a smooth map `f : M → Sⁿ` and a regular
-value `y` of `f` at which the signed count of the fibre is `1` or `-1`. When `M` is compact and
-`1 ≤ n`, so that `Sⁿ` is connected, `f` therefore has degree `±1`. -/
+/-- *A map to the sphere of degree $`\pm1` at a regular value.* For orientations {lean}`o` of a
+Hausdorff boundaryless smooth manifold {lean}`M` of dimension {lean}`n` and {lean}`o'` of the unit
+sphere $`S^n` of a real inner product space of dimension $`n + 1`, there are a smooth map
+$`f : M \to S^n` and a regular value $`y` of $`f` at which the signed count of the fibre is $`1` or
+$`-1`. When {lean}`M` is compact and $`1 \le n`, so that $`S^n` is connected, $`f` therefore has
+degree $`\pm1`. -/
 theorem exists_contMDiff_sphere_degreeAtRegularValue_eq_one_or_eq_neg_one [Nonempty M]
     (hW : finrank ℝ W = n) (o : Manifold.Orientation I M (Fin n))
     (o' : Manifold.Orientation (𝓡 n) (sphere (0 : E) 1) (Fin n)) :

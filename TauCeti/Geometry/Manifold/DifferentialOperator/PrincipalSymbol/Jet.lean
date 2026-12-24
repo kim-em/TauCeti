@@ -10,85 +10,95 @@ public import TauCeti.Geometry.Manifold.DifferentialOperator.PrincipalSymbol.Sec
 public import TauCeti.Geometry.Manifold.VectorBundle.Jet.Symbol
 import TauCeti.Geometry.Manifold.Algebra.SmoothFunctions
 import TauCeti.RingTheory.Ideal.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Top-order jets and the principal symbol
 
-Let `V` be a smooth real vector bundle of finite rank over a finite-dimensional Hausdorff
-boundaryless manifold `M`, and `JᵣV` its bundle of `r`-jets. A differential operator
-`P : Γ(V) → Γ(W)` of order at most `r`, in Grothendieck's sense of iterated commutators with
-multiplication operators, factors at every point through jets: `(P s)(x) = A_x (jʳs(x))` for a
-unique linear map `A_x : (JᵣV)_x → W_x`, its jet factor
-(`LinearMap.jetFactorOfMemDifferentialOperators`). Its principal symbol is defined through
-`r`-fold commutators (`TauCeti.sectionCommutatorSymbol`). This file compares the two descriptions,
-through the jets of top order.
+Let $`V` be a smooth real vector bundle of finite rank over a finite-dimensional Hausdorff
+boundaryless manifold $`M`, and $`J_rV` its bundle of $`r`-jets. A differential operator
+$`P : \Gamma(V) \to \Gamma(W)` of order at most $`r`, in Grothendieck's sense of iterated
+commutators with multiplication operators, factors at every point through jets:
+$`(P s)(x) = A_x (j^rs(x))` for a unique linear map $`A_x : (J_rV)_x \to W_x`, its jet factor
+({name}`LinearMap.jetFactorOfMemDifferentialOperators`). Its principal symbol is defined through
+$`r`-fold commutators ({name}`TauCeti.sectionCommutatorSymbol`). This file compares the two
+descriptions, through the jets of top order.
 
-The `r`-jet prolongation `jʳ : Γ(V) → Γ(JᵣV)` (`TauCeti.JetBundle.jetProlongation`) is itself a
-differential operator of order at most `r`. Its commutator symbol at `x`
-(`TauCeti.JetBundle.jetSymbol`) is the symmetric multilinear map
+The $`r`-jet prolongation $`j^r : \Gamma(V) \to \Gamma(J_rV)`
+({name}`TauCeti.JetBundle.jetProlongation`) is itself a differential operator of order at most $`r`.
+Its commutator symbol at $`x` ({forward}`TauCeti.JetBundle.jetSymbol`) is the symmetric multilinear
+map
 
-`(T_x*M)ʳ → Hom(V_x, (JᵣV)_x)`, `(df₁(x), …, dfᵣ(x)) ↦ (s(x) ↦ jʳ(f₁ ⋯ fᵣ • s)(x))`
+`(T_x*M)ʳ → Hom(V_x, (JᵣV)_x)`,
+$`(df_1(x), \ldots, df_r(x)) \mapsto (s(x) \mapsto j^r(f_1 \cdots f_r \cdot s)(x))`
 
-for smooth functions `fᵢ` vanishing at `x` (`TauCeti.JetBundle.jetSymbol_mvfderiv`). Its values
-span the jets of top order: for `r = k + 1`, the kernel of the truncation
-`(J_{k+1}V)_x → (J_kV)_x` (`TauCeti.JetBundle.ker_truncate_eq_span_jetSymbol`), which is onto
-(`TauCeti.JetBundle.truncate_surjective`). So through symmetric tensors the symbol induces a
-linear map from `Sym^(k+1) T_x*M ⊗ V_x` onto this kernel. Indeed a jet with vanishing truncation is
-the jet of a section in `I_x ^ (k + 1) Γ(V)`, a finite sum of products `f₁ ⋯ f_{k+1} • s` of
-functions vanishing at `x` with a section (`Ideal.pow_smul_eq_span_prod_smul`).
+for smooth functions $`f_i` vanishing at $`x` ({forward}`TauCeti.JetBundle.jetSymbol_mvfderiv`). Its
+values span the jets of top order: for $`r = k + 1`, the kernel of the truncation
+`(J_{k+1}V)_x → (J_kV)_x` ({forward}`TauCeti.JetBundle.ker_truncate_eq_span_jetSymbol`), which is
+onto ({name}`TauCeti.JetBundle.truncate_surjective`). So through symmetric tensors the symbol
+induces a linear map from $`\operatorname{Sym}^{k+1} T_x\cdot M \otimes V_x` onto this kernel.
+Indeed a jet with vanishing truncation is the jet of a section in $`I_x^{k + 1} \Gamma(V)`, a finite
+sum of products $`f_1 \cdots f_{k+1} \cdot s` of functions vanishing at $`x` with a section
+({name}`Ideal.pow_smul_eq_span_prod_smul`).
 
-On these jets the jet factor of an operator `P` of order at most `r` is its commutator symbol:
+On these jets the jet factor of an operator $`P` of order at most $`r` is its commutator symbol:
 
 `A_x (jetSymbol(ξ₁, …, ξᵣ) v) = σ(P)(ξ₁, …, ξᵣ) v`
 
-(`LinearMap.jetFactorOfMemDifferentialOperators_jetSymbol`), so the principal symbol is
+({forward}`LinearMap.jetFactorOfMemDifferentialOperators_jetSymbol`), so the principal symbol is
 `σ(P)(ξ) v = (1 / r!) A_x (jetSymbol(ξ, …, ξ) v)`
-(`LinearMap.jetFactorOfMemDifferentialOperators_jetSymbol_const`). Both sides are
-`(P (f₁ ⋯ fᵣ • s))(x)`: in the expanded iterated commutator every other term carries a factor
-`fᵢ(x) = 0`. Consequently an operator of order at most `k + 1` has vanishing commutator symbol at
-`x` exactly when its jet factor kills the jets of top order there
-(`TauCeti.sectionCommutatorSymbol_eq_zero_iff_ker_truncate_le`), and it has order at
-most `k` exactly when its jet factors all factor through the truncation to `k`-jets
-(`TauCeti.mem_differentialOperators_iff_forall_ker_truncate_le`); for `r' ≤ r`, the jet factor of
-order `r` of an operator of order at most `r'` is its jet factor of order `r'` composed with the
-truncation (`LinearMap.jetFactorOfMemDifferentialOperators_eq_comp_truncate`).
+({forward}`LinearMap.jetFactorOfMemDifferentialOperators_jetSymbol_const`). Both sides are
+$`(P (f_1 \cdots f_r \cdot s))(x)`: in the expanded iterated commutator every other term carries a
+factor $`f_i(x) = 0`. Consequently an operator of order at most $`k + 1` has vanishing commutator
+symbol at $`x` exactly when its jet factor kills the jets of top order there
+({forward}`TauCeti.sectionCommutatorSymbol_eq_zero_iff_ker_truncate_le`), and it has order at most
+$`k` exactly when its jet factors all factor through the truncation to $`k`-jets
+({forward}`TauCeti.mem_differentialOperators_iff_forall_ker_truncate_le`); for $`r' \le r`, the jet
+factor of order $`r` of an operator of order at most $`r'` is its jet factor of order $`r'` composed
+with the truncation ({forward}`LinearMap.jetFactorOfMemDifferentialOperators_eq_comp_truncate`).
 
-The jets of top order are also the image of the inclusion `TauCeti.JetBundle.ofTop` of continuous
-multilinear maps `TₓM × ⋯ × TₓM → Vₓ`. Through it the principal symbol is the restriction of the
-jet factor `A_x` to the top-order jets,
+The jets of top order are also the image of the inclusion {name}`TauCeti.JetBundle.ofTop` of
+continuous multilinear maps $`T_xM \times \cdots \times T_xM \to V_x`. Through it the principal
+symbol is the restriction of the jet factor $`A_x` to the top-order jets,
 
 `σ(P)(ξ) v = A_x (ofTop (ξ ⊗ ⋯ ⊗ ξ ⊗ v))`,
 
-where `ξ ⊗ ⋯ ⊗ ξ ⊗ v` is the multilinear map `(v₁, …, vᵣ) ↦ ξ(v₁) ⋯ ξ(vᵣ) v`
-(`TauCeti.sectionPrincipalSymbol_apply_eq_jetFactorOfMemDifferentialOperators`), and the
+where $`\xi \otimes \cdots \otimes \xi \otimes v` is the multilinear map
+$`(v_1, \ldots, v_r) \mapsto \xi(v_1) \cdots \xi(v_r) v`
+({forward}`TauCeti.sectionPrincipalSymbol_apply_eq_jetFactorOfMemDifferentialOperators`), and the
 commutator symbol is `[⋯[P, ξ₁], …, ξᵣ] v = A_x (ofTop (r! • (ξ₁ ⊗ ⋯ ⊗ ξᵣ ⊗ v)))`
-(`TauCeti.sectionCommutatorSymbol_apply_eq_jetFactorOfMemDifferentialOperators`), since the jet of
-`f₁ ⋯ fᵣ s` at `x` is `ofTop (r! • (dₓf₁ ⊗ ⋯ ⊗ dₓfᵣ ⊗ s(x)))` (`TauCeti.JetBundle.jet_prod_smul`).
+({forward}`TauCeti.sectionCommutatorSymbol_apply_eq_jetFactorOfMemDifferentialOperators`), since the
+jet of $`f_1 \cdots f_r s` at $`x` is
+$`\operatorname{ofTop}(r! \cdot (d_xf_1 \otimes \cdots \otimes d_xf_r \otimes s(x)))`
+({name}`TauCeti.JetBundle.jet_prod_smul`).
 
 ## Main definitions
 
-* `TauCeti.JetBundle.jetSymbol`: the commutator symbol at a point of the `r`-jet prolongation
-  `TauCeti.JetBundle.jetProlongation`.
+* {forward}`TauCeti.JetBundle.jetSymbol`: the commutator symbol at a point of the $`r`-jet
+  prolongation {name}`TauCeti.JetBundle.jetProlongation`.
 
 ## Main results
 
-* `TauCeti.JetBundle.jetSymbol_mvfderiv`: the symbol on differentials of functions vanishing at
-  `x` is the jet of their product with a section.
-* `TauCeti.JetBundle.ker_truncate_eq_span_jetSymbol`: the jets of order `k + 1` with vanishing
-  truncation to order `k` are spanned by the values of the symbol.
-* `LinearMap.jetFactorOfMemDifferentialOperators_jetSymbol`: the jet factor of an operator
+* {forward}`TauCeti.JetBundle.jetSymbol_mvfderiv`: the symbol on differentials of functions
+  vanishing at $`x` is the jet of their product with a section.
+* {forward}`TauCeti.JetBundle.ker_truncate_eq_span_jetSymbol`: the jets of order $`k + 1` with
+  vanishing truncation to order $`k` are spanned by the values of the symbol.
+* {forward}`LinearMap.jetFactorOfMemDifferentialOperators_jetSymbol`: the jet factor of an operator
   on the values of the symbol is the commutator symbol of the operator.
-* `TauCeti.mem_differentialOperators_iff_forall_ker_truncate_le`: the order filtration
+* {forward}`TauCeti.mem_differentialOperators_iff_forall_ker_truncate_le`: the order filtration
   of differential operators through truncation of jets.
-* `TauCeti.sectionCommutatorSymbol_apply_eq_jetFactorOfMemDifferentialOperators`,
-  `TauCeti.sectionPrincipalSymbol_apply_eq_jetFactorOfMemDifferentialOperators`: the commutator
-  and principal symbols are the jet factor on the top-order jets `TauCeti.JetBundle.ofTop`.
+* {forward}`TauCeti.sectionCommutatorSymbol_apply_eq_jetFactorOfMemDifferentialOperators`,
+  {forward}`TauCeti.sectionPrincipalSymbol_apply_eq_jetFactorOfMemDifferentialOperators`: the
+  commutator and principal symbols are the jet factor on the top-order jets
+  {name}`TauCeti.JetBundle.ofTop`.
 
 ## References
 
-* I. Kolář, P. W. Michor and J. Slovák, *Natural Operations in Differential Geometry*,
+* I. Kolář, P. W. Michor and J. Slovák, _Natural Operations in Differential Geometry_,
   §§12, 19 (jets and the symbol of a linear differential operator).
-* A. Grothendieck, *Éléments de géométrie algébrique IV*, Quatrième partie, §16.8.
+* A. Grothendieck, _Éléments de géométrie algébrique IV_, Quatrième partie, §16.8.
 -/
 
 public section
@@ -117,13 +127,15 @@ namespace JetBundle
 /-! ### The symbol of the jet prolongation -/
 
 variable (I F V r) in
-/-- The **symbol of the `r`-jet prolongation** at `x`: the commutator symbol of
-`jʳ : Γ(V) → Γ(JᵣV)` (`TauCeti.sectionCommutatorSymbol`), a symmetric real-multilinear map on the
-cotangent space `T_x*M` with values in `Hom(V_x, (JᵣV)_x)`. It sends `(df₁(x), …, dfᵣ(x))` and
-`s(x)` to the `r`-jet `jʳ(f₁ ⋯ fᵣ • s)(x)` whenever the functions `fᵢ` vanish at `x`
-(`TauCeti.JetBundle.jetSymbol_mvfderiv`). Its values span the jets of top order, the kernel of the
-truncation to lower order (`TauCeti.JetBundle.ker_truncate_eq_span_jetSymbol`), so through
-symmetric tensors it induces a linear map from `Sym^r T_x*M ⊗ V_x` onto these jets. -/
+/-- The *symbol of the {lean}`r`-jet prolongation* at {lean}`x`: the commutator symbol of
+$`j^r : \Gamma(V) \to \Gamma(J_rV)` ({name}`TauCeti.sectionCommutatorSymbol`), a symmetric
+real-multilinear map on the cotangent space $`T_x\cdot M` with values in
+$`\operatorname{Hom}(V_x, (J_rV)_x)`. It sends $`(df_1(x), \ldots, df_r(x))` and $`s(x)` to the
+{lean}`r`-jet $`j^r(f_1 \cdots f_r \cdot s)(x)` whenever the functions $`f_i` vanish at {lean}`x`
+({forward}`TauCeti.JetBundle.jetSymbol_mvfderiv`). Its values span the jets of top order, the kernel
+of the truncation to lower order ({forward}`TauCeti.JetBundle.ker_truncate_eq_span_jetSymbol`), so
+through symmetric tensors it induces a linear map from
+$`\operatorname{Sym}^r T_x\cdot M \otimes V_x` onto these jets. -/
 def jetSymbol (x : M) :
     MultilinearMap (RingHom.id ℝ) (fun _ : Fin r ↦ TangentSpace I x →L[ℝ] ℝ)
       (V x →ₗ[ℝ] JetBundle I F V r x) :=
@@ -136,9 +148,9 @@ theorem jetSymbol_def (x : M) :
         ⟨jetProlongation I F V r, jetProlongation_mem_differentialOperators⟩ :=
   (rfl)
 
-/-- **The symbol of the jet prolongation on differentials.** For smooth functions `f₁, …, fᵣ`
-vanishing at `x` and a smooth section `s`, the symbol at `(df₁(x), …, dfᵣ(x))` sends `s(x)` to the
-`r`-jet at `x` of `f₁ ⋯ fᵣ • s`. -/
+/-- *The symbol of the jet prolongation on differentials.* For smooth functions $`f_1, \ldots, f_r`
+vanishing at {lean}`x` and a smooth section {lean}`s`, the symbol at $`(df_1(x), \ldots, df_r(x))`
+sends $`s(x)` to the {lean}`r`-jet at {lean}`x` of $`f_1 \cdots f_r \cdot s`. -/
 theorem jetSymbol_mvfderiv {x : M} {f : Fin r → C^∞⟮I, M; ℝ⟯} (hf : ∀ i, f i x = 0)
     (s : Cₛ^∞⟮I; F, V⟯) :
     jetSymbol I F V r x (fun i ↦ mvfderiv I (f i) x) (s x) =
@@ -155,8 +167,8 @@ theorem jetSymbol_comp_perm (x : M) (ξ : Fin r → TangentSpace I x →L[ℝ] �
 
 /-! ### Jets of top order -/
 
-/-- **The symbol takes values in the jets of top order.** The values of the symbol of the
-`(k + 1)`-jet prolongation have vanishing truncation to `k`-jets. -/
+/-- *The symbol takes values in the jets of top order.* The values of the symbol of the
+$`(k + 1)`-jet prolongation have vanishing truncation to {lean}`k`-jets. -/
 @[simp]
 theorem truncate_jetSymbol {k : ℕ} (x : M) (ξ : Fin (k + 1) → TangentSpace I x →L[ℝ] ℝ)
     (v : V x) :
@@ -168,12 +180,13 @@ theorem truncate_jetSymbol {k : ℕ} (x : M) (ξ : Fin (k + 1) → TangentSpace 
     ((Ideal.pow_smul_eq_span_prod_smul _ _ _).ge (Submodule.subset_span
       ⟨f, fun i ↦ mem_smoothVanishingIdeal_iff.2 (hf i), s, Submodule.mem_top, rfl⟩))
 
-/-- **The jets of top order.** The `(k + 1)`-jets at `x` with vanishing truncation to `k`-jets are
-the linear combinations of the values of the symbol of the jet prolongation: a jet with vanishing
-truncation is the jet of a section in `I_x ^ (k + 1) Γ(V)`, a finite sum of sections
-`f₁ ⋯ f_{k+1} • s` with all `fᵢ` vanishing at `x`. Together with
-`TauCeti.JetBundle.truncate_surjective`, this describes the truncation sequence of jets
-`(J_{k+1}V)_x → (J_kV)_x → 0`: its kernel is spanned by the image of `Sym^(k+1) T_x*M ⊗ V_x`. -/
+/-- *The jets of top order.* The $`(k + 1)`-jets at {lean}`x` with vanishing truncation to
+{lean}`k`-jets are the linear combinations of the values of the symbol of the jet prolongation: a
+jet with vanishing truncation is the jet of a section in $`I_x^{k + 1} \Gamma(V)`, a finite sum of
+sections $`f_1 \cdots f_{k+1} \cdot s` with all $`f_i` vanishing at {lean}`x`. Together with
+{name}`TauCeti.JetBundle.truncate_surjective`, this describes the truncation sequence of jets
+`(J_{k+1}V)_x → (J_kV)_x → 0`: its kernel is spanned by the image of
+$`\operatorname{Sym}^{k+1} T_x\cdot M \otimes V_x`. -/
 theorem ker_truncate_eq_span_jetSymbol {k : ℕ} (x : M) :
     LinearMap.ker
         (truncate (I := I) (F := F) (V := V) (Nat.le_add_right k 1) x).toLinearMap =
@@ -212,11 +225,11 @@ end JetBundle
 
 open JetBundle
 
-/-- **The jet factor on jets of top order is the commutator symbol.** For a differential operator
-`P` of order at most `r`, its jet factor at `x` sends the value of the symbol of the jet
-prolongation at `(ξ₁, …, ξᵣ)` and `v` to the value of the commutator symbol of `P`. Both are
-`(P (f₁ ⋯ fᵣ • s))(x)` for functions `fᵢ` vanishing at `x` with `dfᵢ(x) = ξᵢ` and a section `s`
-with `s(x) = v`. -/
+/-- *The jet factor on jets of top order is the commutator symbol.* For a differential operator
+{lean}`P` of order at most {lean}`r`, its jet factor at {lean}`x` sends the value of the symbol of
+the jet prolongation at $`(\xi_1, \ldots, \xi_r)` and {lean}`v` to the value of the commutator
+symbol of {lean}`P`. Both are $`(P (f_1 \cdots f_r \cdot s))(x)` for functions $`f_i` vanishing at
+{lean}`x` with $`df_i(x) = \xi_i` and a section $`s` with $`s(x) = v`. -/
 theorem _root_.LinearMap.jetFactorOfMemDifferentialOperators_jetSymbol
     {P : Cₛ^∞⟮I; F, V⟯ →ₗ[ℝ] Cₛ^∞⟮I; F', W⟯}
     (hP : P ∈ differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F', W⟯ r) (x : M)
@@ -227,9 +240,10 @@ theorem _root_.LinearMap.jetFactorOfMemDifferentialOperators_jetSymbol
   rw [jetSymbol_mvfderiv hf, LinearMap.jetFactorOfMemDifferentialOperators_jet,
     sectionCommutatorSymbol_mvfderiv_of_forall_apply_eq_zero _ _ hf]
 
-/-- **The principal symbol through jets.** For a differential operator `P` of order at most `r`,
-its jet factor at `x` sends the value of the symbol of the jet prolongation at `(ξ, …, ξ)` and `v`
-to `r! σ(P)(ξ) v`, where `σ(P)` is the principal symbol. -/
+/-- *The principal symbol through jets.* For a differential operator {lean}`P` of order at most
+{lean}`r`, its jet factor at {lean}`x` sends the value of the symbol of the jet prolongation at
+$`(\xi, \ldots, \xi)` and {lean}`v` to $`r! \sigma(P)(\xi) v`, where $`\sigma(P)` is the principal
+symbol. -/
 theorem _root_.LinearMap.jetFactorOfMemDifferentialOperators_jetSymbol_const
     {P : Cₛ^∞⟮I; F, V⟯ →ₗ[ℝ] Cₛ^∞⟮I; F', W⟯}
     (hP : P ∈ differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F', W⟯ r) (x : M)
@@ -240,9 +254,9 @@ theorem _root_.LinearMap.jetFactorOfMemDifferentialOperators_jetSymbol_const
   rw [LinearMap.jetFactorOfMemDifferentialOperators_jetSymbol, sectionPrincipalSymbol_def,
     LinearMap.smul_apply, smul_inv_smul₀ (by exact_mod_cast r.factorial_ne_zero)]
 
-/-- **The jet factor of an operator of lower order.** For `r' ≤ r`, the jet factor at `x` of order
-`r` of a differential operator of order at most `r'` is its jet factor of order `r'` composed with
-the truncation of `r`-jets to `r'`-jets. -/
+/-- *The jet factor of an operator of lower order.* For $`r' \le r`, the jet factor at {lean}`x` of
+order {lean}`r` of a differential operator of order at most {lean}`r'` is its jet factor of order
+{lean}`r'` composed with the truncation of {lean}`r`-jets to {lean}`r'`-jets. -/
 theorem _root_.LinearMap.jetFactorOfMemDifferentialOperators_eq_comp_truncate {r' : ℕ}
     (hr : r' ≤ r) {P : Cₛ^∞⟮I; F, V⟯ →ₗ[ℝ] Cₛ^∞⟮I; F', W⟯}
     (hP : P ∈ differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F', W⟯ r')
@@ -254,9 +268,9 @@ theorem _root_.LinearMap.jetFactorOfMemDifferentialOperators_eq_comp_truncate {r
     rw [LinearMap.comp_apply, ContinuousLinearMap.coe_coe, truncate_jet,
       LinearMap.jetFactorOfMemDifferentialOperators_jet]).symm
 
-/-- **Vanishing of the commutator symbol through jets.** An operator of order at most `k + 1` has
-vanishing commutator symbol at `x` if and only if its jet factor at `x` kills the jets of order
-`k + 1` with vanishing truncation to `k`-jets. -/
+/-- *Vanishing of the commutator symbol through jets.* An operator of order at most $`k + 1` has
+vanishing commutator symbol at {lean}`x` if and only if its jet factor at {lean}`x` kills the jets
+of order $`k + 1` with vanishing truncation to {lean}`k`-jets. -/
 theorem sectionCommutatorSymbol_eq_zero_iff_ker_truncate_le {k : ℕ}
     {P : Cₛ^∞⟮I; F, V⟯ →ₗ[ℝ] Cₛ^∞⟮I; F', W⟯}
     (hP : P ∈ differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F', W⟯ (k + 1))
@@ -277,10 +291,10 @@ theorem sectionCommutatorSymbol_eq_zero_iff_ker_truncate_le {k : ℕ}
     rw [← LinearMap.jetFactorOfMemDifferentialOperators_jetSymbol]
     exact h (truncate_jetSymbol x ξ v)
 
-/-- **The order filtration through truncation of jets.** For a smooth real vector bundle `W`, an
-operator of order at most `k + 1` has order at most `k` if and only if at every point its jet
-factor kills the jets of order `k + 1` with vanishing truncation to `k`-jets, that is, factors
-through the truncation to `k`-jets. -/
+/-- *The order filtration through truncation of jets.* For a smooth real vector bundle {lean}`W`, an
+operator of order at most $`k + 1` has order at most {lean}`k` if and only if at every point its jet
+factor kills the jets of order $`k + 1` with vanishing truncation to {lean}`k`-jets, that is,
+factors through the truncation to {lean}`k`-jets. -/
 theorem mem_differentialOperators_iff_forall_ker_truncate_le {k : ℕ}
     {P : Cₛ^∞⟮I; F, V⟯ →ₗ[ℝ] Cₛ^∞⟮I; F', W⟯}
     (hP : P ∈ differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F', W⟯ (k + 1)) :
@@ -291,16 +305,18 @@ theorem mem_differentialOperators_iff_forall_ker_truncate_le {k : ℕ}
   rw [← forall_sectionCommutatorSymbol_eq_zero_iff ⟨P, hP⟩]
   exact forall_congr' fun x ↦ sectionCommutatorSymbol_eq_zero_iff_ker_truncate_le hP x
 
-/-! ### The principal symbol on the top-order jets `ofTop` -/
+/-! ### The principal symbol on the top-order jets {name}`ofTop` -/
 
 section OfTop
 
 variable [∀ x, IsTopologicalAddGroup (V x)] [∀ x, ContinuousSMul ℝ (V x)] {x : M}
 
-/-- **The commutator symbol through jets.** The commutator symbol of a differential operator `P`
-of order at most `m` at `(ξ₁, …, ξₘ)`, applied to `v`, is its jet factor at `x` applied to the
-top-order jet `ofTop (m! • (ξ₁ ⊗ ⋯ ⊗ ξₘ ⊗ v))`, where `ξ₁ ⊗ ⋯ ⊗ ξₘ ⊗ v` is the multilinear map
-`(v₁, …, vₘ) ↦ ξ₁(v₁) ⋯ ξₘ(vₘ) v`. -/
+/-- *The commutator symbol through jets.* The commutator symbol of a differential operator {lean}`P`
+of order at most {lean}`m` at $`(\xi_1, \ldots, \xi_m)`, applied to {lean}`v`, is its jet factor at
+{lean}`x` applied to the top-order jet
+$`\operatorname{ofTop}(m! \cdot (\xi_1 \otimes \cdots \otimes \xi_m \otimes v))`, where
+$`\xi_1 \otimes \cdots \otimes \xi_m \otimes v` is the multilinear map
+$`(v_1, \ldots, v_m) \mapsto \xi_1(v_1) \cdots \xi_m(v_m) v`. -/
 theorem sectionCommutatorSymbol_apply_eq_jetFactorOfMemDifferentialOperators
     (hx : I.IsInteriorPoint x) {m : ℕ}
     (P : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F', W⟯ m)
@@ -318,11 +334,12 @@ theorem sectionCommutatorSymbol_apply_eq_jetFactorOfMemDifferentialOperators
   rw [sectionCommutatorSymbol_mvfderiv_of_forall_apply_eq_zero hx P hf s,
     ← LinearMap.jetFactorOfMemDifferentialOperators_jet P.property, hprod, jet_prod_smul f hf s]
 
-/-- **The principal symbol through jets.** The principal symbol `σ(P)(ξ)` of a differential operator
-`P` of order at most `m`, applied to `v`, is its jet factor at `x` applied to the top-order jet
-`ofTop (ξ ⊗ ⋯ ⊗ ξ ⊗ v)`, where `ξ ⊗ ⋯ ⊗ ξ ⊗ v` is the multilinear map
-`(v₁, …, vₘ) ↦ ξ(v₁) ⋯ ξ(vₘ) v`. The principal symbol is the top-order part of the factorization of
-`P` through jets. -/
+/-- *The principal symbol through jets.* The principal symbol $`\sigma(P)(\xi)` of a differential
+operator {lean}`P` of order at most {lean}`m`, applied to {lean}`v`, is its jet factor at {lean}`x`
+applied to the top-order jet $`\operatorname{ofTop}(\xi \otimes \cdots \otimes \xi \otimes v)`,
+where $`\xi \otimes \cdots \otimes \xi \otimes v` is the multilinear map
+$`(v_1, \ldots, v_m) \mapsto \xi(v_1) \cdots \xi(v_m) v`. The principal symbol is the top-order part
+of the factorization of {lean}`P` through jets. -/
 theorem sectionPrincipalSymbol_apply_eq_jetFactorOfMemDifferentialOperators
     (hx : I.IsInteriorPoint x) {m : ℕ}
     (P : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F', W⟯ m)

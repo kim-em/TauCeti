@@ -9,6 +9,8 @@ public import TauCeti.Geometry.Manifold.DifferentialForm.Pullback.Basic
 public import TauCeti.Topology.Algebra.Module.Alternating.Wedge.Basic
 import TauCeti.Analysis.Normed.Operator.Bilinear
 
+set_option doc.verso true
+
 /-!
 # Wedge products of bundle-valued rough differential forms
 
@@ -20,9 +22,9 @@ need only continuity of multiplication by each fixed scalar. A pairing that turn
 by one scalar into multiplication by another, such as a complex-bilinear pairing or a Hermitian
 metric, makes the wedge semilinear in the same way.
 
-The normalization follows Lee, *Introduction to Smooth Manifolds*, second edition, Chapter 14.
+The normalization follows Lee, _Introduction to Smooth Manifolds_, second edition, Chapter 14.
 The algebraic alternatization follows the paired-wedge construction of Yury Kudryashov's
-`DeRhamCohomology` project and Mathlib's `MultilinearMap.alternatization`.
+DeRhamCohomology project and Mathlib's {name}`MultilinearMap.alternatization`.
 -/
 
 public section
@@ -145,8 +147,8 @@ theorem bundleWedgeWith_smul_right [∀ x, ContinuousConstSMul ℝ (V₂ x)]
   funext x
   exact ContinuousAlternatingMap.pairedWedge_smul_right (μ x) (hμ x) c (φ x) (ψ x)
 
-/-- If each fibrewise pairing turns multiplication by `c` in its first argument into
-multiplication by `d`, then so does the fibrewise paired wedge in its first form. This covers
+/-- If each fibrewise pairing turns multiplication by {lean}`c` in its first argument into
+multiplication by {lean}`d`, then so does the fibrewise paired wedge in its first form. This covers
 complex-bilinear pairings, and pairings that are conjugate-linear in the first argument, such as
 Hermitian metrics. -/
 theorem bundleWedgeWith_smul_left_of_map_smul {S S' : Type*} [Monoid S]
@@ -162,8 +164,8 @@ theorem bundleWedgeWith_smul_left_of_map_smul {S S' : Type*} [Monoid S]
   exact ContinuousAlternatingMap.pairedWedge_smul_left_of_map_smul (μ x) (hμ x) (hcd x)
     (φ x) (ψ x)
 
-/-- If each fibrewise pairing turns multiplication by `c` in its second argument into
-multiplication by `d`, then so does the fibrewise paired wedge in its second form. -/
+/-- If each fibrewise pairing turns multiplication by {lean}`c` in its second argument into
+multiplication by {lean}`d`, then so does the fibrewise paired wedge in its second form. -/
 theorem bundleWedgeWith_smul_right_of_map_smul {S S' : Type*} [Monoid S]
     [∀ x, DistribMulAction S (V₂ x)] [∀ x, ContinuousConstSMul S (V₂ x)]
     [∀ x, SMulCommClass ℝ S (V₂ x)] [Monoid S'] [∀ x, DistribMulAction S' (V₃ x)]
@@ -235,7 +237,7 @@ variable {E H M E' H' M' F₁ F₂ F₃ : Type*}
 namespace RoughForm
 
 /-- The paired wedge of fixed-coefficient rough forms. It is the trivial-value-bundle
-specialization of `bundleWedgeWith`. -/
+specialization of {name}`bundleWedgeWith`. -/
 def wedgeWith (μ : F₁ →L[ℝ] F₂ →L[ℝ] F₃)
     (φ : RoughForm I M F₁ k) (ψ : RoughForm I M F₂ l) : RoughForm I M F₃ (k + l) :=
   bundleWedgeWith (fun _ ↦ μ) (fun _ ↦ μ.continuous₂) φ ψ
@@ -316,9 +318,9 @@ theorem wedgeWith_smul_right (μ : F₁ →L[ℝ] F₂ →L[ℝ] F₃) (c : ℝ)
   simpa only [wedgeWith] using
     (bundleWedgeWith_smul_right (fun _ ↦ μ) (fun _ ↦ μ.continuous₂) c φ ψ)
 
-/-- If the pairing turns multiplication by `c` in its first argument into multiplication by `d`,
-then so does the paired rough-form wedge in its first form. For a complex-bilinear pairing of
-complex coefficient spaces this is complex-linearity in the first form. -/
+/-- If the pairing turns multiplication by {lean}`c` in its first argument into multiplication by
+{lean}`d`, then so does the paired rough-form wedge in its first form. For a complex-bilinear
+pairing of complex coefficient spaces this is complex-linearity in the first form. -/
 theorem wedgeWith_smul_left_of_map_smul {S S' : Type*} [Monoid S] [DistribMulAction S F₁]
     [ContinuousConstSMul S F₁] [SMulCommClass ℝ S F₁] [Monoid S'] [DistribMulAction S' F₃]
     [ContinuousConstSMul S' F₃] [SMulCommClass ℝ S' F₃] (μ : F₁ →L[ℝ] F₂ →L[ℝ] F₃)
@@ -328,9 +330,9 @@ theorem wedgeWith_smul_left_of_map_smul {S S' : Type*} [Monoid S] [DistribMulAct
   simpa only [wedgeWith] using
     (bundleWedgeWith_smul_left_of_map_smul (fun _ ↦ μ) (fun _ ↦ μ.continuous₂) (fun _ ↦ hcd) φ ψ)
 
-/-- If the pairing turns multiplication by `c` in its second argument into multiplication by
-`d`, then so does the paired rough-form wedge in its second form. For a complex-bilinear pairing
-of complex coefficient spaces this is complex-linearity in the second form. -/
+/-- If the pairing turns multiplication by {lean}`c` in its second argument into multiplication by
+{lean}`d`, then so does the paired rough-form wedge in its second form. For a complex-bilinear
+pairing of complex coefficient spaces this is complex-linearity in the second form. -/
 theorem wedgeWith_smul_right_of_map_smul {S S' : Type*} [Monoid S] [DistribMulAction S F₂]
     [ContinuousConstSMul S F₂] [SMulCommClass ℝ S F₂] [Monoid S'] [DistribMulAction S' F₃]
     [ContinuousConstSMul S' F₃] [SMulCommClass ℝ S' F₃] (μ : F₁ →L[ℝ] F₂ →L[ℝ] F₃)
@@ -401,8 +403,8 @@ theorem wedgeWith_comm (μ : F₁ →L[ℝ] F₁ →L[ℝ] F₃)
   rw [wedgeWith_flip, hflip]
 
 /-- An antisymmetric fibrewise pairing, such as a Lie bracket, makes the paired rough-form wedge
-graded-anticommutative: swapping a `k`-form and an `l`-form changes the wedge by the sign
-`-(-1) ^ (k * l)`. -/
+graded-anticommutative: swapping a {lean}`k`-form and an {lean}`l`-form changes the wedge by the
+sign $`-(-1)^{k \cdot l}`. -/
 theorem wedgeWith_comm_of_antisymm (μ : F₁ →L[ℝ] F₁ →L[ℝ] F₃)
     (hμ : ∀ a b, μ a b = -μ b a) (φ : RoughForm I M F₁ k) (ψ : RoughForm I M F₁ l) (x : M)
     (v : Fin (k + l) → TangentSpace I x) :
@@ -422,7 +424,7 @@ def wedge (φ : RoughForm I M ℝ k) (ψ : RoughForm I M ℝ l) :
 theorem wedge_def (φ : RoughForm I M ℝ k) (ψ : RoughForm I M ℝ l) :
     φ.wedge ψ = φ.wedgeWith (ContinuousLinearMap.mul ℝ ℝ) ψ := (rfl)
 
-/-- The real wedge `φ ∧ ψ` has compact support when `ψ` does. -/
+/-- The real wedge $`\varphi \land \psi` has compact support when {lean}`ψ` does. -/
 theorem isCompact_tsupport_wedge_of_right (φ : RoughForm I M ℝ k) {ψ : RoughForm I M ℝ l}
     (hψ : IsCompact (_root_.tsupport (α := E [⋀^Fin l]→L[ℝ] ℝ) ψ)) :
     IsCompact (_root_.tsupport (α := E [⋀^Fin (k + l)]→L[ℝ] ℝ) (φ.wedge ψ)) :=
@@ -458,8 +460,8 @@ theorem wedge_apply_one_one (φ : RoughForm I M ℝ 1) (ψ : RoughForm I M ℝ 1
     (bundleWedgeWith_apply_one_one (μ := fun _ ↦ ContinuousLinearMap.mul ℝ ℝ)
       (fun _ ↦ (ContinuousLinearMap.mul ℝ ℝ).continuous₂) φ ψ x v w)
 
-/-- The wedge of the `0`-form of a function `f` with an `l`-form `φ` is the pointwise product
-`f • φ`, read in degree `0 + l`. -/
+/-- The wedge of the $`0`-form of a function {lean}`f` with an {lean}`l`-form {lean}`φ` is the
+pointwise product $`f \cdot \varphi`, read in degree $`0 + l`. -/
 theorem ofFunction_wedge_apply (f : M → ℝ) (φ : RoughForm I M ℝ l) (x : M)
     (v : Fin (0 + l) → TangentSpace I x) :
     (ofFunction I f).wedge φ x v = f x * φ x (fun i ↦ v (Fin.cast (zero_add l).symm i)) := by
@@ -534,7 +536,7 @@ theorem wedge_self_of_odd (hk : Odd k) (α : RoughForm I M ℝ k) : α.wedge α 
   exact ContinuousAlternatingMap.pairedWedge_self_eq_zero_of_odd
     (ContinuousLinearMap.mul ℝ ℝ).continuous₂ mul_comm hk (α x)
 
-/-- Wedging with the `0`-form of a function on the right multiplies a form pointwise by the
+/-- Wedging with the $`0`-form of a function on the right multiplies a form pointwise by the
 function. -/
 @[simp]
 theorem wedge_ofFunction (φ : RoughForm I M ℝ k) (f : M → ℝ) :

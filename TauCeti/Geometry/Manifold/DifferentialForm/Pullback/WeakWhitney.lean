@@ -11,44 +11,49 @@ public import Mathlib.Topology.Algebra.Group.ClosedSubgroup
 import TauCeti.Geometry.Manifold.ContMDiffMap.Chart.Differential
 import TauCeti.Geometry.Manifold.DifferentialForm.Continuity
 import TauCeti.Geometry.Manifold.DifferentialForm.Pullback.Chart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pullback of forms in the weak Whitney topology, and closed stabilizers
 
-At a point `x`, the pullback `(f^* φ)_x = φ_(f x) ∘ (df_x)^k` of a continuous differential form
-`φ` depends only on the value and the first derivative of the map `f` at `x`. Both are controlled
-by the weak Whitney `C^1` topology, so for `1 ≤ n` the map `f ↦ (f^* φ)_x` is continuous on the
-space `C^n⟮I, M; J, N⟯` of `C^n` maps
-(`TauCeti.IsSmoothForm.continuous_mpullback_apply_manifoldWeakWhitney`). In the chart at `f₀ x`
-this is the formula of `TauCeti.RoughForm.mpullback_eq_compContinuousLinearMap`: the coordinate
-expression of `φ` at the moving point `f x` precomposed with the coordinate differential of `f`,
-each of which varies continuously with `f`.
+At a point $`x`, the pullback $`(f^* \varphi)_x = \varphi_{f(x)} \circ (df_x)^k` of a continuous
+differential form $`\varphi` depends only on the value and the first derivative of the map $`f` at
+$`x`. Both are controlled by the weak Whitney $`C^1` topology, so for $`1 \le n` the map
+$`f \mapsto (f^* \varphi)_x` is continuous on the space $`C^n\langle I, M; J, N\rangle` of $`C^n`
+maps ({forward}`TauCeti.IsSmoothForm.continuous_mpullback_apply_manifoldWeakWhitney`). In the chart
+at $`f_0 x` this is the formula of {name}`TauCeti.RoughForm.mpullback_eq_compContinuousLinearMap`:
+the coordinate expression of $`\varphi` at the moving point $`f(x)` precomposed with the coordinate
+differential of $`f`, each of which varies continuously with $`f`.
 
-Consequently, on a compact manifold `M`, the diffeomorphisms preserving a smooth form `σ`,
-`φ^* σ = σ`, form a closed subgroup of the diffeomorphism group with its weak Whitney `C^∞`
-topology (`TauCeti.SmoothForm.isClosed_diffeomorphStabilizer`,
-`TauCeti.SmoothForm.closedDiffeomorphStabilizer`): it is the intersection, over the points `x`,
-of the sets where the continuous map `φ ↦ (φ^* σ)_x` takes the value `σ_x`. Since the
-diffeomorphism group of a compact Hausdorff manifold with locally compact model is a topological
-group (`Diffeomorph.isTopologicalGroup`), so is this subgroup. For a symplectic form `ω` it is the
-symplectomorphism group `Symp(M, ω)`, a closed topological subgroup of `Diff(M)`; for a volume form
-it is the group of volume-preserving diffeomorphisms. Neither closedness nor nondegeneracy of `σ`
-is used.
+Consequently, on a compact manifold $`M`, the diffeomorphisms preserving a smooth form $`\sigma`,
+$`\varphi^* \sigma = \sigma`, form a closed subgroup of the diffeomorphism group with its weak
+Whitney $`C^{\infty}` topology ({forward}`TauCeti.SmoothForm.isClosed_diffeomorphStabilizer`,
+{forward}`TauCeti.SmoothForm.closedDiffeomorphStabilizer`): it is the intersection, over the points
+$`x`, of the sets where the continuous map $`\varphi \mapsto (\varphi^* \sigma)_x` takes the value
+$`\sigma_x`. Since the diffeomorphism group of a compact Hausdorff manifold with locally compact
+model is a topological group
+({name (scope := "TauCeti.Geometry.Diffeomorphism.Inversion")}`Diffeomorph.isTopologicalGroup`), so
+is this subgroup. For a symplectic form $`\omega` it is the symplectomorphism group
+$`\operatorname{Symp}(M, \omega)`, a closed topological subgroup of $`\operatorname{Diff}(M)`; for a
+volume form it is the group of volume-preserving diffeomorphisms. Neither closedness nor
+nondegeneracy of $`\sigma` is used.
 
 ## Main results
 
-* `TauCeti.IsSmoothForm.continuous_mpullback_apply_manifoldWeakWhitney`: for `1 ≤ n`, the value
-  at a fixed point of the pullback of a continuous form along a `C^n` map is continuous in the
-  map.
-* `TauCeti.SmoothForm.isClosed_diffeomorphStabilizer`: the stabilizer of a smooth form in the
-  diffeomorphism group of a compact manifold is closed.
-* `TauCeti.SmoothForm.closedDiffeomorphStabilizer`: the stabilizer as a closed subgroup.
+* {forward}`TauCeti.IsSmoothForm.continuous_mpullback_apply_manifoldWeakWhitney`: for $`1 \le n`,
+  the value at a fixed point of the pullback of a continuous form along a $`C^n` map is continuous
+  in the map.
+* {forward}`TauCeti.SmoothForm.isClosed_diffeomorphStabilizer`: the stabilizer of a smooth form in
+  the diffeomorphism group of a compact manifold is closed.
+* {forward}`TauCeti.SmoothForm.closedDiffeomorphStabilizer`: the stabilizer as a closed subgroup.
 
 ## References
 
-* M. Hirsch, *Differential Topology*, Graduate Texts in Mathematics 33, Springer, 1976,
-  Chapter 2, §1 (the weak `C^r` topology).
-* D. McDuff, D. Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford, 2017,
+* M. Hirsch, _Differential Topology_, Graduate Texts in Mathematics 33, Springer, 1976,
+  Chapter 2, §1 (the weak $`C^r` topology).
+* D. McDuff, D. Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford, 2017,
   Chapter 10 (the group of symplectomorphisms).
 -/
 
@@ -65,10 +70,10 @@ variable {E H M E' H' N F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {J : ModelWithCorners ℝ E' H'} [TopologicalSpace N] [ChartedSpace H' N]
   [NormedAddCommGroup F] [NormedSpace ℝ F] {k : ℕ} [LocallyCompactSpace E]
 
-/-- For `1 ≤ n`, the value at a fixed point `x` of the pullback of a continuous (for instance
-smooth) form `φ` along a `C^n` map `f` is continuous in `f` for the weak Whitney topology,
-provided the source model is locally compact. The `C^1` structure of `N` is the one on which the
-regularity of `φ` is measured. -/
+/-- For $`1 \le n`, the value at a fixed point {lean}`x` of the pullback of a continuous (for
+instance smooth) form {lean}`φ` along a $`C^n` map $`f` is continuous in $`f` for the weak Whitney
+topology, provided the source model is locally compact. The $`C^1` structure of {lean}`N` is the one
+on which the regularity of {lean}`φ` is measured. -/
 theorem IsSmoothForm.continuous_mpullback_apply_manifoldWeakWhitney {n : ℕ∞ω}
     [IsManifold I n M] [IsManifold J n N] [IsManifold J 1 N] (hn : 1 ≤ n) {m : WithTop ℕ∞}
     {φ : RoughForm J N F k} (hφ : IsSmoothForm J m φ) (x : M) :
@@ -111,9 +116,10 @@ open scoped TauCeti.DiffeomorphWeakWhitney
 
 variable [IsManifold I ∞ M] [CompactSpace M]
 
-/-- The stabilizer of a smooth form in the diffeomorphism group of a compact manifold is closed
-for the weak Whitney topology, provided the model space is locally compact. For a symplectic form
-this is the closedness of the symplectomorphism group `Symp(M, ω)` in `Diff(M)`. -/
+/-- The stabilizer of a smooth form in the diffeomorphism group of a compact manifold is closed for
+the weak Whitney topology, provided the model space is locally compact. For a symplectic form this
+is the closedness of the symplectomorphism group $`\operatorname{Symp}(M, \omega)` in
+$`\operatorname{Diff}(M)`. -/
 theorem isClosed_diffeomorphStabilizer (σ : SmoothForm I M F k) :
     IsClosed (diffeomorphStabilizer σ : Set (M ≃ₘ⟮I, I⟯ M)) := by
   have hset : (diffeomorphStabilizer σ : Set (M ≃ₘ⟮I, I⟯ M)) =
@@ -126,7 +132,8 @@ theorem isClosed_diffeomorphStabilizer (σ : SmoothForm I M F k) :
       x).comp Diffeomorph.continuous_toContMDiffMap) continuous_const
 
 /-- The stabilizer of a smooth form, as a closed subgroup of the diffeomorphism group of a compact
-manifold with its weak Whitney topology. For a symplectic form `ω` this is `Symp(M, ω)`. -/
+manifold with its weak Whitney topology. For a symplectic form $`\omega` this is
+$`\operatorname{Symp}(M, \omega)`. -/
 def closedDiffeomorphStabilizer (σ : SmoothForm I M F k) : ClosedSubgroup (M ≃ₘ⟮I, I⟯ M) :=
   ⟨diffeomorphStabilizer σ, isClosed_diffeomorphStabilizer σ⟩
 

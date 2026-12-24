@@ -12,65 +12,76 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Differe
 import TauCeti.Geometry.Manifold.MFDeriv.Exp
 import TauCeti.Geometry.Manifold.Riemannian.Basic
 import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Support
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The formal adjoint of a covariant derivative along a vector field
 
-Let `∇` be a smooth connection on a vector bundle `V` over a smooth manifold `M`, and let `X` be a
-smooth vector field. The covariant derivative along `X`, `∇_X σ = ∇σ(X)`
-(`CovariantDerivative.alongVectorField`), is a first-order differential operator on the smooth
-sections of `V` (`CovariantDerivative.alongVectorField_mem_differentialOperators_one`).
+Let $`\nabla` be a smooth connection on a vector bundle $`V` over a smooth manifold $`M`, and let
+$`X` be a smooth vector field. The covariant derivative along $`X`,
+$`\nabla_X \sigma = \nabla\sigma(X)` ({name}`CovariantDerivative.alongVectorField`), is a
+first-order differential operator on the smooth sections of $`V`
+({name}`CovariantDerivative.alongVectorField_mem_differentialOperators_one`).
 
-If `M` is a Riemannian manifold without boundary, `V` carries a smooth fibre metric and `∇` is
-compatible with it, then with respect to the Riemannian volume `dV` the formal adjoint of `∇_X` is
+If $`M` is a Riemannian manifold without boundary, $`V` carries a smooth fibre metric and $`\nabla`
+is compatible with it, then with respect to the Riemannian volume $`dV` the formal adjoint of
+$`\nabla_X` is
 
-`(∇_X)* = -∇_X - div X`
+$`(\nabla_X)^* = -\nabla_X - \operatorname{div}(X)`
 
-(`CovariantDerivative.IsMetricCompatible.isFormalAdjoint_alongVectorField`). Indeed metric
-compatibility gives `X ⟪σ, τ⟫ = ⟪∇_X σ, τ⟫ + ⟪σ, ∇_X τ⟫`, and integrating by parts against the
-divergence, `∫ X(f) dV = -∫ f div X dV` for compactly supported `f`
-(`TauCeti.Manifold.integral_mul_divergence`), moves `∇_X` to the other side. For the trivial line
-bundle with the flat connection this is the formula `-X - div X` for the formal transpose of a
-vector field acting on functions. Merely negating `∇_X` is wrong unless `X` is divergence-free.
-For the weighted density `e^φ dV` the formal adjoint acquires the extra term `-(X φ)`:
-it is `-∇_X - (div X + X φ)`
-(`CovariantDerivative.IsMetricCompatible.isFormalAdjoint_alongVectorField_withDensity_exp`).
+({forward}`CovariantDerivative.IsMetricCompatible.isFormalAdjoint_alongVectorField`). Indeed metric
+compatibility gives
+$`X\langle\sigma, \tau\rangle = \langle\nabla_X \sigma, \tau\rangle + \langle\sigma, \nabla_X \tau\rangle`,
+and integrating by parts against the divergence,
+$`\int X(f)\,dV = -\int f \operatorname{div}(X)\,dV` for compactly supported $`f`
+({name}`TauCeti.Manifold.integral_mul_divergence`), moves $`\nabla_X` to the other side. For the
+trivial line bundle with the flat connection this is the formula $`-X - \operatorname{div}(X)` for
+the formal transpose of a vector field acting on functions. Merely negating $`\nabla_X` is wrong
+unless $`X` is divergence-free. For the weighted density $`e^{\varphi}\,dV` the formal adjoint
+acquires the extra term $`-(X \varphi)`: it is $`-\nabla_X - (\operatorname{div}(X) + X\varphi)`
+({forward}`CovariantDerivative.IsMetricCompatible.isFormalAdjoint_alongVectorField_withDensity_exp`).
 
-When `X` is divergence-free, for instance a Killing field
-(`TauCeti.Manifold.IsKillingField.divergence_eq_zero`), `∇_X` is formally skew-adjoint, and so
-`∫ ⟪∇_X ∇_X σ, σ⟫ dV = -∫ ‖∇_X σ‖² dV` for compactly supported `σ`. If moreover `A` is a bundle
-map which is skew-adjoint at every point and commutes with `∇_X`, then `A ∇_X` is formally
-self-adjoint: `(A ∇_X)* = (∇_X)* A* = (-∇_X)(-A) = A ∇_X`. On a product `S¹ × Y` with the product
-metric, the Dirac operator of a Clifford module splits as `D = c(T) ∇_T + B_T` along the parallel
-unit field `T = ∂ₛ`, which is Killing
-(`CovariantDerivative.IsMetricCompatible.isKillingField_of_forall_eq_zero`). Clifford
-multiplication `c(T)` is skew-adjoint, and it commutes with `∇_T` when the connection is
-compatible with Clifford multiplication, since `∇_T T = 0`. So the summand `c(T) ∇_T` of the
-split Dirac operator is formally self-adjoint, and `-∇_T²` is a nonnegative operator; these are
-the integrations by parts in the `T` direction behind the energy identity
-`0 = ‖∇_T ψ‖² + ‖B_A ψ‖² + ‖ι_T F_A‖² + 2π² ⟨c₁(L)², [S¹ × Y]⟩` for the unperturbed
-Seiberg–Witten equations on `S¹ × Y`.
+When $`X` is divergence-free, for instance a Killing field
+({name (scope := "TauCeti.Geometry.Manifold.Riemannian.Killing.Basic")}`TauCeti.Manifold.IsKillingField.divergence_eq_zero`),
+$`\nabla_X` is formally skew-adjoint, and so
+$`\int \langle\nabla_X \nabla_X \sigma, \sigma\rangle\,dV = -\int \|\nabla_X \sigma\|^2\,dV` for
+compactly supported $`\sigma`. If moreover $`A` is a bundle map which is skew-adjoint at every point
+and commutes with $`\nabla_X`, then $`A \nabla_X` is formally self-adjoint:
+$`(A \nabla_X)^* = (\nabla_X)^* A^* = (-\nabla_X)(-A) = A \nabla_X`. On a product $`S^1 \times Y`
+with the product metric, the Dirac operator of a Clifford module splits as
+$`D = c(T) \nabla_T + B_T` along the parallel unit field $`T = \partial_s`, which is Killing
+({name (scope := "TauCeti.Geometry.Manifold.Riemannian.Killing.Basic")}`CovariantDerivative.IsMetricCompatible.isKillingField_of_forall_eq_zero`).
+Clifford multiplication $`c(T)` is skew-adjoint, and it commutes with $`\nabla_T` when the
+connection is compatible with Clifford multiplication, since $`\nabla_T T = 0`. So the summand
+$`c(T) \nabla_T` of the split Dirac operator is formally self-adjoint, and $`-\nabla_T^2` is a
+nonnegative operator; these are the integrations by parts in the $`T` direction behind the energy
+identity
+$`0 = \|\nabla_T \psi\|^2 + \|B_A \psi\|^2 + \|\iota_T F_A\|^2 + 2\pi^2 \langle c_1(L)^2, [S^1 \times Y]\rangle`
+for the unperturbed Seiberg–Witten equations on $`S^1 \times Y`.
 
 ## Main results
 
-* `CovariantDerivative.IsMetricCompatible.isFormalAdjoint_alongVectorField`,
-  `CovariantDerivative.IsMetricCompatible.formalAdjoint_alongVectorField_apply`: the formal
-  adjoint of `∇_X` for the Riemannian volume is `-∇_X - div X`.
-* `CovariantDerivative.IsMetricCompatible.isFormalAdjoint_alongVectorField_withDensity_exp`: for
-  the density `e^φ dV` it is `-∇_X - (div X + X φ)`.
-* `CovariantDerivative.IsMetricCompatible.isFormalAdjoint_alongVectorField_neg`: along a
-  divergence-free field, in particular along a Killing field, `∇_X` is formally skew-adjoint.
-* `CovariantDerivative.IsMetricCompatible.integral_inner_alongVectorField_alongVectorField`:
-  `∫ ⟪∇_X ∇_X σ, σ⟫ dV = -∫ ‖∇_X σ‖² dV` along a divergence-free field.
-* `CovariantDerivative.IsMetricCompatible.isFormalAdjoint_comp_alongVectorField`: for a pointwise
-  skew-adjoint bundle map `A` commuting with `∇_X`, `A ∇_X` is formally self-adjoint along a
-  divergence-free field.
+* {forward}`CovariantDerivative.IsMetricCompatible.isFormalAdjoint_alongVectorField`,
+  {forward}`CovariantDerivative.IsMetricCompatible.formalAdjoint_alongVectorField_apply`: the formal
+  adjoint of $`\nabla_X` for the Riemannian volume is $`-\nabla_X - \operatorname{div}(X)`.
+* {forward}`CovariantDerivative.IsMetricCompatible.isFormalAdjoint_alongVectorField_withDensity_exp`:
+  for the density $`e^{\varphi}\,dV` it is $`-\nabla_X - (\operatorname{div}(X) + X\varphi)`.
+* {forward}`CovariantDerivative.IsMetricCompatible.isFormalAdjoint_alongVectorField_neg`: along a
+  divergence-free field, in particular along a Killing field, $`\nabla_X` is formally skew-adjoint.
+* {forward}`CovariantDerivative.IsMetricCompatible.integral_inner_alongVectorField_alongVectorField`:
+  $`\int \langle\nabla_X \nabla_X \sigma, \sigma\rangle\,dV = -\int \|\nabla_X \sigma\|^2\,dV` along
+  a divergence-free field.
+* {forward}`CovariantDerivative.IsMetricCompatible.isFormalAdjoint_comp_alongVectorField`: for a
+  pointwise skew-adjoint bundle map $`A` commuting with $`\nabla_X`, $`A \nabla_X` is formally
+  self-adjoint along a divergence-free field.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry*, Princeton University Press (1989),
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_, Princeton University Press (1989),
   Chapter II, §8 (formal adjoints of connections and the connection Laplacian).
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018),
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018),
   Chapter 2 (the divergence theorem).
 -/
 
@@ -106,11 +117,13 @@ local instance : IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)
   IsContMDiffRiemannianBundle.toIsContinuousRiemannianBundle
     (IB := I) (n := ∞) (F := E) (V := fun x : M ↦ TangentSpace I x)
 
-/-- **The formal adjoint of a covariant derivative along a vector field.** For a metric connection
-`∇` on a Riemannian vector bundle over a Riemannian manifold without boundary, and a smooth vector
-field `X`, an operator `Q` acting by `Q τ = -∇_X τ - (div X) τ` is the formal adjoint of `∇_X` with
-respect to the Riemannian volume: `∫ ⟪∇_X σ, τ⟫ dV = ∫ ⟪σ, Q τ⟫ dV` whenever `σ` or `τ` has compact
-support. -/
+/-- *The formal adjoint of a covariant derivative along a vector field.* For a metric connection
+$`\nabla` on a Riemannian vector bundle over a Riemannian manifold without boundary, and a smooth
+vector field {lean}`X`, an operator {lean}`Q` acting by
+$`Q\tau = -\nabla_X \tau - (\operatorname{div}(X))\,\tau` is the formal adjoint of $`\nabla_X` with
+respect to the Riemannian volume:
+$`\int \langle\nabla_X \sigma, \tau\rangle\,dV = \int \langle\sigma, Q\tau\rangle\,dV` whenever
+$`\sigma` or $`\tau` has compact support. -/
 theorem IsMetricCompatible.isFormalAdjoint_alongVectorField (hcov : cov.IsMetricCompatible)
     {Q : Cₛ^∞⟮I; F, V⟯ →ₗ[ℝ] Cₛ^∞⟮I; F, V⟯}
     (hQ : ∀ τ x, Q τ x = -cov τ x (X x) - divergence I (fun y ↦ X y) x • τ x) :
@@ -154,9 +167,9 @@ theorem IsMetricCompatible.isFormalAdjoint_alongVectorField (hcov : cov.IsMetric
           real_inner_smul_right, f]
         ring
 
-/-- **The formal adjoint of a covariant derivative along a vector field.** For a metric connection
+/-- *The formal adjoint of a covariant derivative along a vector field.* For a metric connection
 on a Riemannian vector bundle over a Riemannian manifold without boundary, the formal adjoint of
-`∇_X` with respect to the Riemannian volume is `-∇_X - div X`. -/
+$`\nabla_X` with respect to the Riemannian volume is $`-\nabla_X - \operatorname{div}(X)`. -/
 theorem IsMetricCompatible.formalAdjoint_alongVectorField_apply (hcov : cov.IsMetricCompatible)
     (τ : Cₛ^∞⟮I; F, V⟯) (x : M) :
     (cov.alongVectorField X).formalAdjoint (riemannianVolume I M) τ x =
@@ -170,10 +183,11 @@ theorem IsMetricCompatible.formalAdjoint_alongVectorField_apply (hcov : cov.IsMe
   rw [h.formalAdjoint_eq]
   simp [hd]
 
-/-- **The formal adjoint of `∇_X` for a weighted density.** For a metric connection on a
-Riemannian vector bundle over a Riemannian manifold without boundary, a smooth vector field `X`
-and a smooth function `φ`, an operator `Q` acting by `Q τ = -∇_X τ - (div X + X φ) τ` is the
-formal adjoint of `∇_X` with respect to the density `e^φ dV`. -/
+/-- *The formal adjoint of $`\nabla_X` for a weighted density.* For a metric connection on a
+Riemannian vector bundle over a Riemannian manifold without boundary, a smooth vector field
+{lean}`X` and a smooth function {lean}`φ`, an operator {lean}`Q` acting by
+$`Q\tau = -\nabla_X \tau - (\operatorname{div}(X) + X\varphi)\,\tau` is the formal adjoint of
+$`\nabla_X` with respect to the density $`e^{\varphi}\,dV`. -/
 theorem IsMetricCompatible.isFormalAdjoint_alongVectorField_withDensity_exp
     (hcov : cov.IsMetricCompatible) (φ : C^∞⟮I, M; ℝ⟯) {Q : Cₛ^∞⟮I; F, V⟯ →ₗ[ℝ] Cₛ^∞⟮I; F, V⟯}
     (hQ : ∀ τ x, Q τ x =
@@ -201,18 +215,19 @@ theorem IsMetricCompatible.isFormalAdjoint_alongVectorField_withDensity_exp
   simp only [alongVectorField_apply, hQ, hd]
   module
 
-/-- **`∇_X` is formally skew-adjoint along a divergence-free field.** For a metric connection on a
-Riemannian vector bundle over a Riemannian manifold without boundary, and a smooth vector field
-`X` with `div X = 0`, the formal adjoint of `∇_X` for the Riemannian volume is `-∇_X`. -/
+/-- *$`\nabla_X` is formally skew-adjoint along a divergence-free field.* For a metric connection on
+a Riemannian vector bundle over a Riemannian manifold without boundary, and a smooth vector field
+{lean}`X` with $`\operatorname{div}(X) = 0`, the formal adjoint of $`\nabla_X` for the Riemannian
+volume is $`-\nabla_X`. -/
 theorem IsMetricCompatible.isFormalAdjoint_alongVectorField_neg (hcov : cov.IsMetricCompatible)
     (hX : ∀ x, divergence I (fun y ↦ X y) x = 0) :
     (cov.alongVectorField X).IsFormalAdjoint (-cov.alongVectorField X) (riemannianVolume I M) :=
   hcov.isFormalAdjoint_alongVectorField X fun τ x ↦ by simp [hX x]
 
-/-- **The energy identity along a divergence-free field.** For a metric connection on a
-Riemannian vector bundle over a Riemannian manifold without boundary, a smooth vector field `X`
-with `div X = 0` and a compactly supported smooth section `σ`,
-`∫ ⟪∇_X ∇_X σ, σ⟫ dV = -∫ ‖∇_X σ‖² dV`. -/
+/-- *The energy identity along a divergence-free field.* For a metric connection on a Riemannian
+vector bundle over a Riemannian manifold without boundary, a smooth vector field {lean}`X` with
+$`\operatorname{div}(X) = 0` and a compactly supported smooth section {lean}`σ`,
+$`\int \langle\nabla_X \nabla_X \sigma, \sigma\rangle\,dV = -\int \|\nabla_X \sigma\|^2\,dV`. -/
 theorem IsMetricCompatible.integral_inner_alongVectorField_alongVectorField
     (hcov : cov.IsMetricCompatible) (hX : ∀ x, divergence I (fun y ↦ X y) x = 0)
     {σ : Cₛ^∞⟮I; F, V⟯} (hσ : IsCompact σ.tsupport) :
@@ -222,13 +237,13 @@ theorem IsMetricCompatible.integral_inner_alongVectorField_alongVectorField
     ← integral_neg]
   simp
 
-/-- **Formal self-adjointness of a skew-adjoint bundle map composed with `∇_X`.** Let `X` be a
-smooth vector field with `div X = 0` and let `A` act on smooth sections by a bundle map `a`,
-`(A s)(x) = a(x) (s x)`, which is skew-adjoint at every point and commutes with `∇_X`. Then, for a
-metric connection on a Riemannian vector bundle over a Riemannian manifold without boundary,
-`A ∇_X` is its own formal adjoint for the Riemannian volume. For Clifford multiplication
-`A = c(T)` by a parallel unit field `T`, this is the formal self-adjointness of the summand
-`c(T) ∇_T` of the split Dirac operator. -/
+/-- *Formal self-adjointness of a skew-adjoint bundle map composed with $`\nabla_X`.* Let {lean}`X`
+be a smooth vector field with $`\operatorname{div}(X) = 0` and let {lean}`A` act on smooth sections
+by a bundle map {lean}`a`, $`(A s)(x) = a(x)(s(x))`, which is skew-adjoint at every point and
+commutes with $`\nabla_X`. Then, for a metric connection on a Riemannian vector bundle over a
+Riemannian manifold without boundary, $`A \nabla_X` is its own formal adjoint for the Riemannian
+volume. For Clifford multiplication $`A = c(T)` by a parallel unit field $`T`, this is the formal
+self-adjointness of the summand $`c(T) \nabla_T` of the split Dirac operator. -/
 theorem IsMetricCompatible.isFormalAdjoint_comp_alongVectorField (hcov : cov.IsMetricCompatible)
     (hX : ∀ x, divergence I (fun y ↦ X y) x = 0) {A : Cₛ^∞⟮I; F, V⟯ →ₗ[ℝ] Cₛ^∞⟮I; F, V⟯}
     (a : Π x : M, V x →L[ℝ] V x) (hA : ∀ s x, A s x = a x (s x))

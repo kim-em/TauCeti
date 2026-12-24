@@ -8,66 +8,80 @@ module
 public import TauCeti.Geometry.Manifold.DifferentialForm.DegreeOne.ModPresheaf
 public import TauCeti.Topology.Sheaves.Cech.LongExactSequence
 public import Mathlib.CategoryTheory.Sites.LocallySurjective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The short exact sequence `0 → Λ → P/0 → P/Λ → 0`
+# The short exact sequence $`0 \to \Lambda \to P/0 \to P/\Lambda \to 0`
 
-Let `B` be a manifold, let `Λ b ≤ T*_b B` be a family of additive subgroups of its cotangent
-spaces, for instance the period lattices of a regular Lagrangian torus fibration over `B`, let
-`P b` be a family of additive subgroups of the smooth one-forms on `B`, and let `P/Λ` be the sheaf
-of local one-forms satisfying `P` modulo `Λ` (`TauCeti.formModPresheaf J P Λ`), so that `P/0` is
-the sheaf of local one-forms satisfying `P`. This file builds the short exact sequence of sheaves of
-abelian groups
+Let $`B` be a manifold, let $`\Lambda(b) \le T^*_b B` be a family of additive subgroups of its
+cotangent spaces, for instance the period lattices of a regular Lagrangian torus fibration over
+$`B`, let $`P(b)` be a family of additive subgroups of the smooth one-forms on $`B`, and let
+$`P/\Lambda` be the sheaf of local one-forms satisfying $`P` modulo $`\Lambda`
+({name}`TauCeti.formModPresheaf`), so that $`P/0` is the sheaf of local one-forms satisfying $`P`.
+This file builds the short exact sequence of sheaves of abelian groups
 
-`0 → Λ → P/0 → P/Λ → 0`
+$`0 \to \Lambda \to P/0 \to P/\Lambda \to 0`
 
-(`TauCeti.formModSequence`, `TauCeti.formModSequence_shortExact`). For the one-forms closed at each
-point (`TauCeti.closedAtForms`) it is Duistermaat's sequence `0 → Λ → Z¹ → Z¹/Λ → 0`, whose
-connecting map `H¹(B; Z¹/Λ) → H²(B; Λ)` relates the Lagrangian class of a regular Lagrangian torus
-fibration with classes with coefficients in its period lattice. For all one-forms (`P b = ⊤`) it is
-the sequence `0 → Λ → Ω¹ → Ω¹/Λ → 0`; when `Λ` is a smooth lattice subbundle of `T*B`, such as the
-period lattice of a regular Lagrangian torus fibration, `Ω¹/Λ` is the sheaf of smooth sections of
-the torus bundle `T*B/Λ`.
+({forward}`TauCeti.formModSequence`, {forward}`TauCeti.formModSequence_shortExact`). For the
+one-forms closed at each point
+({name (scope := "TauCeti.Geometry.Manifold.DifferentialForm.Closed.Basic")}`TauCeti.closedAtForms`)
+it is Duistermaat's sequence $`0 \to \Lambda \to Z^1 \to Z^1/\Lambda \to 0`, whose connecting map
+$`H^1(B; Z^1/\Lambda) \to H^2(B; \Lambda)` relates the Lagrangian class of a regular Lagrangian
+torus fibration with classes with coefficients in its period lattice. For all one-forms
+($`P b = \top`) it is the sequence $`0 \to \Lambda \to \Omega^1 \to \Omega^1/\Lambda \to 0`; when
+$`\Lambda` is a smooth lattice subbundle of $`T\cdot B`, such as the period lattice of a regular
+Lagrangian torus fibration, $`\Omega^1/\Lambda` is the sheaf of smooth sections of the torus bundle
+$`T\cdot B/\Lambda`.
 
-* **The reduction maps.** For `Λ ≤ Λ'`, reducing classes modulo `Λ'` is a morphism
-  `TauCeti.formModSheafMap J P hΛ : P/Λ ⟶ P/Λ'` of the sheaves `TauCeti.formModSheaf`.
-* **Local surjectivity.** A section of `P/Λ'` is near every point the class of a one-form
-  satisfying `P` near that point, whose class modulo `Λ` is a local preimage. So `P/Λ ⟶ P/Λ'` is
-  locally surjective (`TauCeti.isLocallySurjective_formModPresheafMap`), hence an epimorphism of
-  sheaves (`TauCeti.epi_formModSheafMap`), although it need not be surjective on sections.
-* **The kernel.** The sheaf `Λ` of the sequence is the kernel of `P/0 ⟶ P/Λ`
-  (`TauCeti.formLatticeSheaf`). A local one-form satisfying `P` is killed by `P/0 ⟶ P/Λ` exactly
-  when its values lie in `Λ` (`TauCeti.formModPresheafMap_bot_app_eq_zero_iff`), so the sections of
-  `Λ` are the local one-forms satisfying `P` with values in `Λ`
-  (`TauCeti.mem_range_formModSequence_f_app_iff`).
-* **Weakening the condition.** For `P ≤ P'`, the inclusions of local one-forms satisfying `P` into
-  local one-forms satisfying `P'` form a morphism of short exact sequences
-  (`TauCeti.formModSequenceMap`). For the one-forms closed at each point and `P' = ⊤`, it maps
-  Duistermaat's sequence to `0 → Λ → Ω¹ → Ω¹/Λ → 0`, so the connecting maps of the two sequences
-  are compatible. When every local one-form satisfying `P'` with values in `Λ` satisfies `P`
-  locally, the map between the two sheaves `Λ` is an isomorphism
-  (`TauCeti.isIso_formModSequenceMap_τ₁`).
+* *The reduction maps.* For $`\Lambda \le \Lambda'`, reducing classes modulo $`\Lambda'` is a
+  morphism {forward}`TauCeti.formModSheafMap` from $`P/\Lambda` to $`P/\Lambda'` of the sheaves
+  {name}`TauCeti.formModSheaf`.
+* *Local surjectivity.* A section of $`P/\Lambda'` is near every point the class of a one-form
+  satisfying $`P` near that point, whose class modulo $`\Lambda` is a local preimage. So
+  $`P/\Lambda \longrightarrow P/\Lambda'` is locally surjective
+  ({forward}`TauCeti.isLocallySurjective_formModPresheafMap`), hence an epimorphism of sheaves
+  ({forward}`TauCeti.epi_formModSheafMap`), although it need not be surjective on sections.
+* *The kernel.* The sheaf $`\Lambda` of the sequence is the kernel of
+  $`P/0 \longrightarrow P/\Lambda` ({forward}`TauCeti.formLatticeSheaf`). A local one-form
+  satisfying $`P` is killed by $`P/0 \longrightarrow P/\Lambda` exactly when its values lie in
+  $`\Lambda` ({forward}`TauCeti.formModPresheafMap_bot_app_eq_zero_iff`), so the sections of
+  $`\Lambda` are the local one-forms satisfying $`P` with values in $`\Lambda`
+  ({forward}`TauCeti.mem_range_formModSequence_f_app_iff`).
+* *Weakening the condition.* For $`P \le P'`, the inclusions of local one-forms satisfying $`P` into
+  local one-forms satisfying $`P'` form a morphism of short exact sequences
+  ({forward}`TauCeti.formModSequenceMap`). For the one-forms closed at each point and $`P' = \top`,
+  it maps Duistermaat's sequence to $`0 \to \Lambda \to \Omega^1 \to \Omega^1/\Lambda \to 0`, so the
+  connecting maps of the two sequences are compatible. When every local one-form satisfying $`P'`
+  with values in $`\Lambda` satisfies $`P` locally, the map between the two sheaves $`\Lambda` is an
+  isomorphism ({forward}`TauCeti.isIso_formModSequenceMap_τ₁`).
 
 ## Main definitions
 
-* `TauCeti.formModSheafMap`: the reduction `P/Λ ⟶ P/Λ'` for `Λ ≤ Λ'`.
-* `TauCeti.formLatticeSheaf`: the sheaf of local one-forms satisfying `P` with values in `Λ`.
-* `TauCeti.formModSequence`: the sequence `Λ ⟶ P/0 ⟶ P/Λ`.
-* `TauCeti.formModSheafInclusion`: the inclusion `P/Λ ⟶ P'/Λ` for `P ≤ P'`.
-* `TauCeti.formModSequenceMap`: the morphism of sequences induced by `P ≤ P'`.
+* {forward}`TauCeti.formModSheafMap`: the reduction $`P/\Lambda \longrightarrow P/\Lambda'` for
+  $`\Lambda \le \Lambda'`.
+* {forward}`TauCeti.formLatticeSheaf`: the sheaf of local one-forms satisfying $`P` with values in
+  $`\Lambda`.
+* {forward}`TauCeti.formModSequence`: the sequence
+  $`\Lambda \longrightarrow P/0 \longrightarrow P/\Lambda`.
+* {forward}`TauCeti.formModSheafInclusion`: the inclusion $`P/\Lambda \longrightarrow P'/\Lambda`
+  for $`P \le P'`.
+* {forward}`TauCeti.formModSequenceMap`: the morphism of sequences induced by $`P \le P'`.
 
 ## Main results
 
-* `TauCeti.epi_formModSheafMap`: the reduction `P/Λ ⟶ P/Λ'` is an epimorphism of sheaves.
-* `TauCeti.formModSequence_shortExact`: the sequence is short exact.
-* `TauCeti.isIso_formModSequenceMap_τ₁`: the sheaves `Λ` of the sequences for `P ≤ P'` agree
-  when `P'` adds no local one-forms with values in `Λ`.
+* {forward}`TauCeti.epi_formModSheafMap`: the reduction $`P/\Lambda \longrightarrow P/\Lambda'` is
+  an epimorphism of sheaves.
+* {forward}`TauCeti.formModSequence_shortExact`: the sequence is short exact.
+* {forward}`TauCeti.isIso_formModSequenceMap_τ₁`: the sheaves $`\Lambda` of the sequences for
+  $`P \le P'` agree when $`P'` adds no local one-forms with values in $`\Lambda`.
 
 ## References
 
-* J. J. Duistermaat, *On global action-angle coordinates*, Comm. Pure Appl. Math. 33 (1980),
-  687–706, Section 2 (the sequence `0 → Λ → Z¹ → Z¹/Λ → 0`).
-* R. Sjamaar, *Hans Duistermaat's contributions to Poisson geometry*, Bull. Braz. Math. Soc. 42
+* J. J. Duistermaat, _On global action-angle coordinates_, Comm. Pure Appl. Math. 33 (1980),
+  687–706, Section 2 (the sequence $`0 \to \Lambda \to Z^1 \to Z^1/\Lambda \to 0`).
+* R. Sjamaar, _Hans Duistermaat's contributions to Poisson geometry_, Bull. Braz. Math. Soc. 42
   (2011), 783–803, Section 2.
 -/
 
@@ -91,28 +105,31 @@ variable {F : Type v} {H : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [To
 
 /-! ### The reduction maps of sheaves -/
 
-/-- **The reduction `P/Λ ⟶ P/Λ'`** modulo larger subgroups `Λ' b ≥ Λ b`, as a morphism of
-sheaves. For `Λ = 0` it is the projection `P/0 ⟶ P/Λ'`. -/
+/-- *The reduction $`P/\Lambda \longrightarrow P/\Lambda'`* modulo larger subgroups
+$`\Lambda' b \ge \Lambda b`, as a morphism of sheaves. For $`\Lambda = 0` it is the projection
+$`P/0 \longrightarrow P/\Lambda'`. -/
 def formModSheafMap (hΛ : ∀ b, Λ b ≤ Λ' b) :
     formModSheaf J P Λ ⟶ formModSheaf J P Λ' where
   hom := formModPresheafMap J P hΛ
 
 /-- The underlying morphism of presheaves of the reduction is
-`TauCeti.formModPresheafMap J P hΛ`. -/
+{lean}`TauCeti.formModPresheafMap J P hΛ`. -/
 @[simp]
 theorem formModSheafMap_hom (hΛ : ∀ b, Λ b ≤ Λ' b) :
     (formModSheafMap J P hΛ).hom = formModPresheafMap J P hΛ :=
   (rfl)
 
 variable (Λ) in
-/-- The reduction `P/Λ ⟶ P/Λ` modulo the same subgroups is the identity. -/
+/-- The reduction $`P/\Lambda \longrightarrow P/\Lambda` modulo the same subgroups is the identity.
+-/
 @[simp]
 theorem formModSheafMap_id :
     formModSheafMap J P (fun b ↦ le_refl (Λ b)) = 𝟙 (formModSheaf J P Λ) :=
   Sheaf.hom_ext (formModPresheafMap_id J P Λ)
 
-/-- Composing the reductions `P/Λ ⟶ P/Λ'` and `P/Λ' ⟶ P/Λ''` gives the reduction
-`P/Λ ⟶ P/Λ''`. -/
+/-- Composing the reductions $`P/\Lambda \longrightarrow P/\Lambda'` and
+$`P/\Lambda' \longrightarrow P/\Lambda''` gives the reduction
+$`P/\Lambda \longrightarrow P/\Lambda''`. -/
 @[reassoc (attr := simp)]
 theorem formModSheafMap_comp
     {Λ'' : (b : B) → AddSubgroup (TangentSpace J b →L[ℝ] ℝ)} (hΛ : ∀ b, Λ b ≤ Λ' b)
@@ -121,9 +138,9 @@ theorem formModSheafMap_comp
       formModSheafMap J P fun b ↦ (hΛ b).trans (hΛ' b) :=
   Sheaf.hom_ext (formModPresheafMap_comp J P hΛ hΛ')
 
-/-- **The reduction `P/Λ ⟶ P/Λ'` is locally surjective.** Near every point, a section of
-`P/Λ'` is the class of a one-form `α` satisfying `P` near that point, and the class of `α` modulo
-`Λ` is a local preimage. -/
+/-- *The reduction $`P/\Lambda \longrightarrow P/\Lambda'` is locally surjective.* Near every point,
+a section of $`P/\Lambda'` is the class of a one-form $`\alpha` satisfying {lean}`P` near that
+point, and the class of $`\alpha` modulo {lean}`Λ` is a local preimage. -/
 theorem isLocallySurjective_formModPresheafMap (hΛ : ∀ b, Λ b ≤ Λ' b) :
     Presheaf.IsLocallySurjective (Opens.grothendieckTopology (TopCat.of B))
       (formModPresheafMap J P hΛ) := by
@@ -140,14 +157,15 @@ theorem isLocallySurjective_formModPresheafMap (hΛ : ∀ b, Λ b ≤ Λ' b) :
   exact formModPresheaf.ext fun z ↦ by
     simpa using ((hW z z.property).1.2 ⟨z, hVU z.property⟩ rfl).symm
 
-/-- **The reduction `P/Λ ⟶ P/Λ'` is an epimorphism of sheaves**, being locally surjective. -/
+/-- *The reduction $`P/\Lambda \longrightarrow P/\Lambda'` is an epimorphism of sheaves*, being
+locally surjective. -/
 theorem epi_formModSheafMap (hΛ : ∀ b, Λ b ≤ Λ' b) : Epi (formModSheafMap J P hΛ) := by
   have : Sheaf.IsLocallySurjective (formModSheafMap J P hΛ) :=
     isLocallySurjective_formModPresheafMap J P hΛ
   infer_instance
 
-/-- The projection `P/0 ⟶ P/Λ` sends a section `τ` of `P/0` to the classes modulo `Λ` of its
-covectors (`TauCeti.formModPresheaf.sectionRep`). -/
+/-- The projection $`P/0 \longrightarrow P/\Lambda` sends a section {lean}`τ` of $`P/0` to the
+classes modulo {lean}`Λ` of its covectors ({name}`TauCeti.formModPresheaf.sectionRep`). -/
 theorem formModPresheafMap_bot_app_val {V : Opens (TopCat.of B)}
     (τ : (formModPresheaf J P fun b ↦ (⊥ : AddSubgroup (TangentSpace J b →L[ℝ] ℝ))).obj
       (op V)) (y : (V : Set B)) :
@@ -157,9 +175,10 @@ theorem formModPresheafMap_bot_app_val {V : Opens (TopCat.of B)}
   rw [formModPresheafMap_app_apply, ← formModPresheaf.mk_sectionRep τ y.property]
   exact QuotientAddGroup.map_mk _ _ _ _ _
 
-/-- **A local one-form satisfying `P` is killed by `P/0 ⟶ P/Λ` exactly when its values lie in
-`Λ`**: the projection kills a section `τ` of `P/0` over `V` exactly when at every point `y` of
-`V` the covector `τ y` (`TauCeti.formModPresheaf.sectionRep`) lies in `Λ y`. -/
+/-- *A local one-form satisfying {lean}`P` is killed by $`P/0 \longrightarrow P/\Lambda` exactly
+when its values lie in {lean}`Λ`*: the projection kills a section {lean}`τ` of $`P/0` over {lean}`V`
+exactly when at every point $`y` of {lean}`V` the covector $`\tau y`
+({name}`TauCeti.formModPresheaf.sectionRep`) lies in $`\Lambda y`. -/
 theorem formModPresheafMap_bot_app_eq_zero_iff {V : Opens (TopCat.of B)}
     (τ : (formModPresheaf J P fun b ↦ (⊥ : AddSubgroup (TangentSpace J b →L[ℝ] ℝ))).obj
       (op V)) :
@@ -176,29 +195,30 @@ theorem formModPresheafMap_bot_app_eq_zero_iff {V : Opens (TopCat.of B)}
 variable {P} {P' : (b : B) → AddSubgroup (SmoothForm J B ℝ 1)}
 
 variable (Λ) in
-/-- **The inclusion `P/Λ ⟶ P'/Λ`** for a weaker condition `P' ≥ P` on the one-forms, as a
-morphism of sheaves. For the one-forms closed at each point and `P' = ⊤`, it is the inclusion
-`Z¹/Λ ⟶ Ω¹/Λ`. -/
+/-- *The inclusion $`P/\Lambda \longrightarrow P'/\Lambda`* for a weaker condition $`P' \ge P` on
+the one-forms, as a morphism of sheaves. For the one-forms closed at each point and $`P' = \top`, it
+is the inclusion $`Z^1/\Lambda \longrightarrow \Omega^1/\Lambda`. -/
 def formModSheafInclusion (hP : ∀ b, P b ≤ P' b) : formModSheaf J P Λ ⟶ formModSheaf J P' Λ where
   hom := formModPresheafInclusion J Λ hP
 
 /-- The underlying morphism of presheaves of the inclusion is
-`TauCeti.formModPresheafInclusion J Λ hP`. -/
+{lean}`TauCeti.formModPresheafInclusion J Λ hP`. -/
 @[simp]
 theorem formModSheafInclusion_hom (hP : ∀ b, P b ≤ P' b) :
     (formModSheafInclusion J Λ hP).hom = formModPresheafInclusion J Λ hP :=
   (rfl)
 
 variable (P Λ) in
-/-- The inclusion `P/Λ ⟶ P/Λ` for the same condition is the identity. -/
+/-- The inclusion $`P/\Lambda \longrightarrow P/\Lambda` for the same condition is the identity. -/
 @[simp]
 theorem formModSheafInclusion_id :
     formModSheafInclusion J Λ (fun b ↦ le_refl (P b)) = 𝟙 (formModSheaf J P Λ) :=
   Sheaf.hom_ext (formModPresheafInclusion_id J P Λ)
 
 variable (Λ) in
-/-- Composing the inclusions `P/Λ ⟶ P'/Λ` and `P'/Λ ⟶ P''/Λ` gives the inclusion
-`P/Λ ⟶ P''/Λ`. -/
+/-- Composing the inclusions $`P/\Lambda \longrightarrow P'/\Lambda` and
+$`P'/\Lambda \longrightarrow P''/\Lambda` gives the inclusion
+$`P/\Lambda \longrightarrow P''/\Lambda`. -/
 @[reassoc (attr := simp)]
 theorem formModSheafInclusion_comp {P'' : (b : B) → AddSubgroup (SmoothForm J B ℝ 1)}
     (hP : ∀ b, P b ≤ P' b) (hP' : ∀ b, P' b ≤ P'' b) :
@@ -206,7 +226,8 @@ theorem formModSheafInclusion_comp {P'' : (b : B) → AddSubgroup (SmoothForm J 
       formModSheafInclusion J Λ fun b ↦ (hP b).trans (hP' b) :=
   Sheaf.hom_ext (formModPresheafInclusion_comp J Λ hP hP')
 
-/-- The inclusion `P/Λ ⟶ P'/Λ` commutes with the reductions modulo larger subgroups `Λ' ≥ Λ`. -/
+/-- The inclusion $`P/\Lambda \longrightarrow P'/\Lambda` commutes with the reductions modulo larger
+subgroups $`\Lambda' \ge \Lambda`. -/
 @[reassoc]
 theorem formModSheafInclusion_comp_formModSheafMap (hP : ∀ b, P b ≤ P' b)
     (hΛ : ∀ b, Λ b ≤ Λ' b) :
@@ -216,10 +237,10 @@ theorem formModSheafInclusion_comp_formModSheafMap (hP : ∀ b, P b ≤ P' b)
 
 end General
 
-/-! ### The sheaf `Λ` and the short exact sequence
+/-! ### The sheaf $`\Lambda` and the short exact sequence
 
-The category of sheaves of `ℤ`-modules on `B` is abelian when the modules live in the universe of
-`B`, so from here on the model space `F` of `B` lives in that universe too. -/
+The category of sheaves of $`\mathbb{Z}`-modules on $`B` is abelian when the modules live in the
+universe of $`B`, so from here on the model space $`F` of $`B` lives in that universe too. -/
 
 section Sequence
 
@@ -228,34 +249,36 @@ variable {F : Type u} [NormedAddCommGroup F] [NormedSpace ℝ F] {H : Type*} [To
   [IsManifold J 1 B] (P : (b : B) → AddSubgroup (SmoothForm J B ℝ 1))
   (Λ : (b : B) → AddSubgroup (TangentSpace J b →L[ℝ] ℝ))
 
-/-- **The sheaf `Λ` of local one-forms satisfying `P` with values in `Λ`**: the kernel of the
-projection `P/0 ⟶ P/Λ`. By `TauCeti.mem_range_formModSequence_f_app_iff`, its local sections are
-the local one-forms satisfying `P` whose values lie in `Λ`. It is the first object of
-`TauCeti.formModSequence` (`TauCeti.formModSequence_X₁`). -/
+/-- *The sheaf {lean}`Λ` of local one-forms satisfying {lean}`P` with values in {lean}`Λ`*: the
+kernel of the projection $`P/0 \longrightarrow P/\Lambda`. By
+{forward}`TauCeti.mem_range_formModSequence_f_app_iff`, its local sections are the local one-forms
+satisfying {lean}`P` whose values lie in {lean}`Λ`. It is the first object of
+{forward}`TauCeti.formModSequence` ({forward}`TauCeti.formModSequence_X₁`). -/
 def formLatticeSheaf : TopCat.Sheaf (ModuleCat.{u} ℤ) (TopCat.of B) :=
   kernel (formModSheafMap J P fun b ↦ (bot_le : ⊥ ≤ Λ b))
 
-/-- **The sequence `Λ ⟶ P/0 ⟶ P/Λ`** of sheaves of abelian groups: the inclusion of the local
-one-forms satisfying `P` with values in `Λ` into the local one-forms satisfying `P`, followed by the
-reduction modulo `Λ`. -/
+/-- *The sequence $`\Lambda \longrightarrow P/0 \longrightarrow P/\Lambda`* of sheaves of abelian
+groups: the inclusion of the local one-forms satisfying {lean}`P` with values in {lean}`Λ` into the
+local one-forms satisfying {lean}`P`, followed by the reduction modulo {lean}`Λ`. -/
 abbrev formModSequence : ShortComplex (TopCat.Sheaf (ModuleCat.{u} ℤ) (TopCat.of B)) :=
   ShortComplex.kernelSequence (formModSheafMap J P fun b ↦ (bot_le : ⊥ ≤ Λ b))
 
-/-- The first object of the sequence `Λ ⟶ P/0 ⟶ P/Λ` is the sheaf `Λ` of local one-forms
-satisfying `P` with values in `Λ`. -/
+/-- The first object of the sequence $`\Lambda \longrightarrow P/0 \longrightarrow P/\Lambda` is the
+sheaf {lean}`Λ` of local one-forms satisfying {lean}`P` with values in {lean}`Λ`. -/
 theorem formModSequence_X₁ :
     (formModSequence J P Λ).X₁ = formLatticeSheaf J P Λ :=
   (rfl)
 
-/-- **The sequence `0 → Λ → P/0 → P/Λ → 0` is short exact**: `Λ` is the kernel of the
-projection `P/0 ⟶ P/Λ`, which is an epimorphism of sheaves. -/
+/-- *The sequence $`0 \to \Lambda \to P/0 \to P/\Lambda \to 0` is short exact*: {lean}`Λ` is the
+kernel of the projection $`P/0 \longrightarrow P/\Lambda`, which is an epimorphism of sheaves. -/
 theorem formModSequence_shortExact : (formModSequence J P Λ).ShortExact :=
   have : Epi (formModSequence J P Λ).g := epi_formModSheafMap J P fun _ ↦ bot_le
   { exact := ShortComplex.kernelSequence_exact _ }
 
-/-- **The local sections of the sheaf `Λ` are the local one-forms satisfying `P` with values in
-`Λ`**: a section `τ` of `P/0` over `V` comes from a section of `Λ` exactly when at every point
-`y` of `V` the covector `τ y` (`TauCeti.formModPresheaf.sectionRep`) lies in `Λ y`. -/
+/-- *The local sections of the sheaf {lean}`Λ` are the local one-forms satisfying {lean}`P` with
+values in {lean}`Λ`*: a section {lean}`τ` of $`P/0` over {lean}`V` comes from a section of {lean}`Λ`
+exactly when at every point $`y` of {lean}`V` the covector $`\tau y`
+({name}`TauCeti.formModPresheaf.sectionRep`) lies in $`\Lambda y`. -/
 theorem mem_range_formModSequence_f_app_iff {V : Opens (TopCat.of B)}
     (τ : (formModPresheaf J P fun b ↦ (⊥ : AddSubgroup (TangentSpace J b →L[ℝ] ℝ))).obj
       (op V)) :
@@ -269,7 +292,8 @@ theorem mem_range_formModSequence_f_app_iff {V : Opens (TopCat.of B)}
   exact (SetLike.ext_iff.1 hS.moduleCat_range_eq_ker τ).trans
     (formModPresheafMap_bot_app_eq_zero_iff J P τ)
 
-/-- The covectors of a section of the sheaf `Λ`, seen as a section of `P/0`, lie in `Λ`. -/
+/-- The covectors of a section of the sheaf {lean}`Λ`, seen as a section of $`P/0`, lie in
+{lean}`Λ`. -/
 theorem sectionRep_formModSequence_f_app_mem {V : Opens (TopCat.of B)}
     (σ : (formModSequence J P Λ).X₁.obj.obj (op V)) {y : B} (hy : y ∈ V) :
     formModPresheaf.sectionRep ((formModSequence J P Λ).f.hom.app (op V) σ) y ∈ Λ y :=
@@ -277,11 +301,12 @@ theorem sectionRep_formModSequence_f_app_mem {V : Opens (TopCat.of B)}
 
 variable {P} {P' : (b : B) → AddSubgroup (SmoothForm J B ℝ 1)}
 
-/-- **The morphism of short exact sequences** from `0 → Λ → P/0 → P/Λ → 0` to
-`0 → Λ → P'/0 → P'/Λ → 0` for a weaker condition `P' ≥ P` on the one-forms: the inclusions of
-local one-forms satisfying `P` into local one-forms satisfying `P'`, with and without values in
-`Λ`, and modulo `Λ`. For the one-forms closed at each point and `P' = ⊤`, it compares
-Duistermaat's sequence `0 → Λ → Z¹ → Z¹/Λ → 0` with `0 → Λ → Ω¹ → Ω¹/Λ → 0`. -/
+/-- *The morphism of short exact sequences* from $`0 \to \Lambda \to P/0 \to P/\Lambda \to 0` to
+$`0 \to \Lambda \to P'/0 \to P'/\Lambda \to 0` for a weaker condition $`P' \ge P` on the one-forms:
+the inclusions of local one-forms satisfying {lean}`P` into local one-forms satisfying {lean}`P'`,
+with and without values in {lean}`Λ`, and modulo {lean}`Λ`. For the one-forms closed at each point
+and $`P' = \top`, it compares Duistermaat's sequence $`0 \to \Lambda \to Z^1 \to Z^1/\Lambda \to 0`
+with $`0 \to \Lambda \to \Omega^1 \to \Omega^1/\Lambda \to 0`. -/
 def formModSequenceMap (hP : ∀ b, P b ≤ P' b) :
     formModSequence J P Λ ⟶ formModSequence J P' Λ where
   τ₁ := kernel.map _ _ (formModSheafInclusion J _ hP) (formModSheafInclusion J Λ hP)
@@ -291,30 +316,33 @@ def formModSequenceMap (hP : ∀ b, P b ≤ P' b) :
   comm₁₂ := kernel.lift_ι _ _ _
   comm₂₃ := formModSheafInclusion_comp_formModSheafMap J hP _
 
-/-- The first component of `TauCeti.formModSequenceMap` is the restriction of the inclusion
-`P/0 ⟶ P'/0` to the sheaves `Λ` of local one-forms with values in `Λ`: it commutes with the
-inclusions `(formModSequence J P Λ).f` of `Λ`, which simp writes as the kernel inclusions. -/
+/-- The first component of {name}`TauCeti.formModSequenceMap` is the restriction of the inclusion
+$`P/0 \longrightarrow P'/0` to the sheaves {lean}`Λ` of local one-forms with values in {lean}`Λ`: it
+commutes with the inclusions {lean}`(formModSequence J P Λ).f` of {lean}`Λ`, which simp writes as
+the kernel inclusions. -/
 @[simp, reassoc]
 theorem formModSequenceMap_τ₁_comp_kernel_ι (hP : ∀ b, P b ≤ P' b) :
     (formModSequenceMap J Λ hP).τ₁ ≫ kernel.ι (formModSheafMap J P' fun b ↦ (bot_le : ⊥ ≤ Λ b)) =
       kernel.ι (formModSheafMap J P fun b ↦ (bot_le : ⊥ ≤ Λ b)) ≫ formModSheafInclusion J _ hP :=
   (formModSequenceMap J Λ hP).comm₁₂
 
-/-- The middle component of `TauCeti.formModSequenceMap` is the inclusion `P/0 ⟶ P'/0`. -/
+/-- The middle component of {name}`TauCeti.formModSequenceMap` is the inclusion
+$`P/0 \longrightarrow P'/0`. -/
 @[simp]
 theorem formModSequenceMap_τ₂ (hP : ∀ b, P b ≤ P' b) :
     (formModSequenceMap J Λ hP).τ₂ = formModSheafInclusion J _ hP :=
   (rfl)
 
-/-- The last component of `TauCeti.formModSequenceMap` is the inclusion `P/Λ ⟶ P'/Λ`. -/
+/-- The last component of {name}`TauCeti.formModSequenceMap` is the inclusion
+$`P/\Lambda \longrightarrow P'/\Lambda`. -/
 @[simp]
 theorem formModSequenceMap_τ₃ (hP : ∀ b, P b ≤ P' b) :
     (formModSequenceMap J Λ hP).τ₃ = formModSheafInclusion J Λ hP :=
   (rfl)
 
-/-- **The morphism of the sheaves `Λ` keeps the local one-forms**: a section of the sheaf `Λ` of
-the sequence for `P` and its image in the sheaf `Λ` of the sequence for `P'` have the same class at
-every point. -/
+/-- *The morphism of the sheaves {lean}`Λ` keeps the local one-forms*: a section of the sheaf
+{lean}`Λ` of the sequence for {lean}`P` and its image in the sheaf {lean}`Λ` of the sequence for
+{lean}`P'` have the same class at every point. -/
 theorem val_formModSequence_f_app_formModSequenceMap_τ₁_app (hP : ∀ b, P b ≤ P' b)
     {V : Opens (TopCat.of B)} (σ : (formModSequence J P Λ).X₁.obj.obj (op V)) (y : (V : Set B)) :
     formModPresheaf.val ((formModSequence J P' Λ).f.hom.app (op V)
@@ -329,9 +357,9 @@ theorem val_formModSequence_f_app_formModSequenceMap_τ₁_app (hP : ∀ b, P b 
   rw [e]
   exact formModPresheafInclusion_app_apply hP _ y
 
-/-- A section of the sheaf `Λ` of the sequence for `P'` is a family of classes of local one-forms
-satisfying `P`, when every local one-form satisfying `P'` with values in `Λ` satisfies `P`
-locally. -/
+/-- A section of the sheaf {lean}`Λ` of the sequence for {lean}`P'` is a family of classes of local
+one-forms satisfying {lean}`P`, when every local one-form satisfying {lean}`P'` with values in
+{lean}`Λ` satisfies {lean}`P` locally. -/
 private theorem val_formModSequence_f_app_mem_formModSections
     (h : ∀ (γ : SmoothForm J B ℝ 1) (b : B), (∀ᶠ y in 𝓝 b, γ ∈ P' y) →
       (∀ᶠ y in 𝓝 b, SmoothForm.degreeOneEquiv γ y ∈ Λ y) → ∀ᶠ y in 𝓝 b, γ ∈ P y)
@@ -350,12 +378,14 @@ private theorem val_formModSequence_f_app_mem_formModSections
   subst hz'
   exact (formModPresheaf.sectionRep_eq_iff z'.property).1 hz
 
-/-- **When the weaker condition adds no local one-forms with values in `Λ`, the sheaves `Λ`
-agree.** If every local one-form satisfying `P'` near a point with values in `Λ` near that point
-satisfies `P` near it, the first component of `TauCeti.formModSequenceMap`, the morphism of the
-sheaves `Λ` induced by the inclusion `P/0 ⟶ P'/0`, is an isomorphism. For a closed lattice family
-`Λ`, a local one-form with values in `Λ` is closed, so the sequences `0 → Λ → Z¹ → Z¹/Λ → 0` and
-`0 → Λ → Ω¹ → Ω¹/Λ → 0` have the same sheaf `Λ`. -/
+/-- *When the weaker condition adds no local one-forms with values in {lean}`Λ`, the sheaves
+{lean}`Λ` agree.* If every local one-form satisfying {lean}`P'` near a point with values in
+{lean}`Λ` near that point satisfies {lean}`P` near it, the first component of
+{name}`TauCeti.formModSequenceMap`, the morphism of the sheaves {lean}`Λ` induced by the inclusion
+$`P/0 \longrightarrow P'/0`, is an isomorphism. For a closed lattice family {lean}`Λ`, a local
+one-form with values in {lean}`Λ` is closed, so the sequences
+$`0 \to \Lambda \to Z^1 \to Z^1/\Lambda \to 0` and
+$`0 \to \Lambda \to \Omega^1 \to \Omega^1/\Lambda \to 0` have the same sheaf {lean}`Λ`. -/
 theorem isIso_formModSequenceMap_τ₁ (hP : ∀ b, P b ≤ P' b)
     (h : ∀ (γ : SmoothForm J B ℝ 1) (b : B), (∀ᶠ y in 𝓝 b, γ ∈ P' y) →
       (∀ᶠ y in 𝓝 b, SmoothForm.degreeOneEquiv γ y ∈ Λ y) → ∀ᶠ y in 𝓝 b, γ ∈ P y) :

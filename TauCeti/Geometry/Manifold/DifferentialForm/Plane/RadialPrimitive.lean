@@ -12,32 +12,36 @@ public import TauCeti.Geometry.Manifold.DifferentialForm.Plane.Opens
 import TauCeti.Analysis.Complex.OperatorNorm
 import TauCeti.Analysis.Convex.Star
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The homotopy operator of a planar straight-line contraction in coordinates
 
-Let `U ⊆ ℂ` be open and star-shaped about `a`, for instance a disc `{p | |p - a| < r}`, and let
-`H (p, t) = a + t (p - a)` be its straight-line contraction (`StarConvex.opensContraction`). This
-file computes the homotopy operator `h` of the cylinder `U × [0, 1]` on pullbacks along `H` in the
-coordinates `x + i y` of the plane, writing `u + i v = p - a`.
+Let $`U \subseteq \mathbb{C}` be open and star-shaped about $`a`, for instance a disc
+$`\{p \mid |p - a| < r\}`, and let $`H(p, t) = a + t(p - a)` be its straight-line contraction
+({name}`StarConvex.opensContraction`). This file computes the homotopy operator $`h` of the cylinder
+$`U \times [0, 1]` on pullbacks along $`H` in the coordinates $`x + i y` of the plane, writing
+$`u + i v = p - a`.
 
-* For a one-form `ω = P dx + Q dy`, `h (H^* ω)` is the function
-  `p ↦ u ∫₀¹ P (a + t (p - a)) dt + v ∫₀¹ Q (a + t (p - a)) dt`, the coordinate radial integral
-  `TauCeti.planarRadialPrimitive P Q a`
-  (`TauCeti.homotopyOperator_mpullback_opensContraction_eq_ofFunction_planarRadialPrimitive`).
-  When `ω` is closed and `C¹` this function is a primitive of `ω` on `U`
-  (`TauCeti.mextDeriv_ofFunction_planarRadialPrimitive`), and it vanishes at `a`
-  (`TauCeti.planarRadialPrimitive_self`).
-* For a two-form `ω = A dx ∧ dy`, `h (H^* ω)` is the one-form `-v I dx + u I dy` with
-  `I (p) = ∫₀¹ t A (a + t (p - a)) dt`
-  (`TauCeti.flatOneFormEquiv_homotopyOperator_mpullback_opensContraction_apply`).
+* For a one-form $`\omega = P dx + Q dy`, $`h(H^* \omega)` is the function
+  $`p \mapsto u \int_0^1 P(a + t(p - a))\,dt + v \int_0^1 Q(a + t(p - a))\,dt`, the coordinate
+  radial integral {name}`TauCeti.planarRadialPrimitive` applied to $`P`, $`Q` and $`a`
+  ({forward}`TauCeti.homotopyOperator_mpullback_opensContraction_eq_ofFunction_planarRadialPrimitive`).
+  When $`\omega` is closed and $`C^1` this function is a primitive of $`\omega` on $`U`
+  ({forward}`TauCeti.mextDeriv_ofFunction_planarRadialPrimitive`), and it vanishes at $`a`
+  ({name}`TauCeti.planarRadialPrimitive_self`).
+* For a two-form $`\omega = A dx \land dy`, $`h(H^* \omega)` is the one-form $`-v I\,dx + u I\,dy`
+  with $`I(p) = \int_0^1 t A(a + t(p - a))\,dt`
+  ({forward}`TauCeti.flatOneFormEquiv_homotopyOperator_mpullback_opensContraction_apply`).
 
-Both are instances of the comparison of `h (H^* ω)` with the flat Poincaré homotopy operator
-(`TauCeti.homotopyOperator_mpullback_opensContraction_apply_eq_poincareHomotopy`).
+Both are instances of the comparison of $`h(H^* \omega)` with the flat Poincaré homotopy operator
+({name}`TauCeti.homotopyOperator_mpullback_opensContraction_apply_eq_poincareHomotopy`).
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Theorem 17.14 (the Poincaré lemma).
+* John M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Theorem 17.14 (the Poincaré lemma).
 -/
 
 public section
@@ -55,11 +59,12 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {U : Opens ℂ} 
 
 variable (hU : StarConvex ℝ a (U : Set ℂ))
 
-/-- **The radial primitive of a planar one-form is the homotopy operator.** Let `U ⊆ ℂ` be open
-and star-shaped about `a`, and let `ω = P dx + Q dy` be a one-form on `U` with coefficients
-continuous on `U`. The homotopy operator of the pullback of `ω` along the straight-line
-contraction `H (p, t) = a + t (p - a)` is the function
-`p ↦ u ∫₀¹ P (a + t (p - a)) dt + v ∫₀¹ Q (a + t (p - a)) dt`, where `u + i v = p - a`. -/
+/-- *The radial primitive of a planar one-form is the homotopy operator.* Let
+$`U \subseteq \mathbb{C}` be open and star-shaped about {lean}`a`, and let $`\omega = P dx + Q dy`
+be a one-form on {lean}`U` with coefficients continuous on {lean}`U`. The homotopy operator of the
+pullback of {lean}`ω` along the straight-line contraction $`H(p, t) = a + t(p - a)` is the function
+$`p \mapsto u \int_0^1 P(a + t(p - a))\,dt + v \int_0^1 Q(a + t(p - a))\,dt`, where
+$`u + i v = p - a`. -/
 theorem homotopyOperator_mpullback_opensContraction_eq_ofFunction_planarRadialPrimitive
     {P Q : ℂ → F} (hP : ContinuousOn P U) (hQ : ContinuousOn Q U) {ω : RoughForm 𝓘(ℝ, ℂ) U F 1}
     (hω : ∀ z : U, RoughForm.flatOneFormEquiv U ω z =
@@ -110,10 +115,11 @@ theorem homotopyOperator_mpullback_opensContraction_eq_ofFunction_planarRadialPr
     intervalIntegral.integral_smul, planarRadialPrimitive_def]
 
 include hU in
-/-- **The radial primitive of a closed planar one-form is a primitive.** Let `U ⊆ ℂ` be open and
-star-shaped about `a`, and let `ω = P dx + Q dy` be a closed `C¹` one-form on `U` with values in a
-Banach space. Then `g (p) = u ∫₀¹ P (a + t (p - a)) dt + v ∫₀¹ Q (a + t (p - a)) dt`, where
-`u + i v = p - a`, satisfies `d g = ω` on `U`. -/
+/-- *The radial primitive of a closed planar one-form is a primitive.* Let $`U \subseteq \mathbb{C}`
+be open and star-shaped about {lean}`a`, and let $`\omega = P dx + Q dy` be a closed $`C^1` one-form
+on {lean}`U` with values in a Banach space. Then
+$`g(p) = u \int_0^1 P(a + t(p - a))\,dt + v \int_0^1 Q(a + t(p - a))\,dt`, where $`u + i v = p - a`,
+satisfies $`d g = \omega` on {lean}`U`. -/
 theorem mextDeriv_ofFunction_planarRadialPrimitive [CompleteSpace F] {P Q : ℂ → F}
     {ω : RoughForm 𝓘(ℝ, ℂ) U F 1} (hω₁ : IsSmoothForm 𝓘(ℝ, ℂ) 1 ω) (hclosed : mextDeriv ω = 0)
     (hω : ∀ z : U, RoughForm.flatOneFormEquiv U ω z =
@@ -126,11 +132,11 @@ theorem mextDeriv_ofFunction_planarRadialPrimitive [CompleteSpace F] {P Q : ℂ 
     (continuousOn_iff_continuous_domRestrict.2 hQ) hω]
   exact mextDeriv_homotopyOperator_mpullback_opensContraction hU hω₁ hclosed
 
-/-- **The homotopy operator on a planar two-form.** Let `U ⊆ ℂ` be open and star-shaped about
-`a`, and let `ω = A dx ∧ dy` be a two-form on `U` with values in a Banach space, with coefficient
-`A` continuous on `U`. Write `u + i v = p - a` and `I (p) = ∫₀¹ t A (a + t (p - a)) dt`. The
-homotopy operator of the pullback of `ω` along the straight-line contraction is the one-form
-`-v I dx + u I dy`. -/
+/-- *The homotopy operator on a planar two-form.* Let $`U \subseteq \mathbb{C}` be open and
+star-shaped about {lean}`a`, and let $`\omega = A dx \land dy` be a two-form on {lean}`U` with
+values in a Banach space, with coefficient {lean}`A` continuous on {lean}`U`. Write
+$`u + i v = p - a` and $`I(p) = \int_0^1 t A(a + t(p - a))\,dt`. The homotopy operator of the
+pullback of {lean}`ω` along the straight-line contraction is the one-form $`-v I\,dx + u I\,dy`. -/
 theorem flatOneFormEquiv_homotopyOperator_mpullback_opensContraction_apply [CompleteSpace F]
     {A : ℂ → F} (hA : ContinuousOn A U) {ω : RoughForm 𝓘(ℝ, ℂ) U F 2}
     (hω : ∀ z : U, planarTwoFormCoeff ω z = A z) (p : U) :

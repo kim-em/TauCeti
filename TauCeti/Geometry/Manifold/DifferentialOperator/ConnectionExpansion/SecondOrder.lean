@@ -10,73 +10,85 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.SecondC
 import TauCeti.Geometry.Manifold.MFDeriv.Localized
 import TauCeti.Geometry.Manifold.VectorField.CoordinateFrame
 import TauCeti.Topology.Algebra.Module.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Second-order operators through a connection
 
-Let `V` and `W` be smooth real vector bundles over a boundaryless finite-dimensional manifold `M`,
-with `V` of finite rank, let `∇` be a smooth connection on `V` and `∇ᵀ` a smooth connection on the
-tangent bundle. This file proves that every differential operator `P : Γ(V) → Γ(W)` of order at
-most two, in Grothendieck's sense (`TauCeti.differentialOperators`), is
+Let $`V` and $`W` be smooth real vector bundles over a boundaryless finite-dimensional manifold
+$`M`, with $`V` of finite rank, let $`\nabla` be a smooth connection on $`V` and $`\nabla^T` a
+smooth connection on the tangent bundle. This file proves that every differential operator
+$`P : \Gamma(V) \to \Gamma(W)` of order at most two, in Grothendieck's sense
+({name}`TauCeti.differentialOperators`), is
 
-`(P σ)(x) = A₂((∇²σ)(x)) + A₁((∇σ)(x)) + A₀(σ(x))`,
+$`(P \sigma)(x) = A_2((\nabla^2\sigma)(x)) + A_1((\nabla\sigma)(x)) + A_0(\sigma(x))`,
 
-where `∇²σ = ∇(∇σ)` is the covariant derivative of the section `∇σ` of `Hom(TM, V)` for the
-connection induced by `∇ᵀ` and `∇` (equal to the second covariant derivative
-`CovariantDerivative.secondCovariantDerivative`, by
-`CovariantDerivative.secondCovariantDerivative_eq_hom_apply`), and `A₂`, `A₁`, `A₀` are bundle
-maps on `Hom(TM, Hom(TM, V))`, `Hom(TM, V)` and `V`. This is the second-order case of the
-expansion of a differential operator of order `m` in the covariant derivatives `∇ʲ`, `j ≤ m`; for
-the first-order case see
-`CovariantDerivative.apply_eq_sectionPrincipalCoefficient_add_zerothCoefficient`.
+where $`\nabla^2\sigma = \nabla(\nabla\sigma)` is the covariant derivative of the section
+$`\nabla\sigma` of $`\operatorname{Hom}(TM, V)` for the connection induced by $`\nabla^T` and
+$`\nabla` (equal to the second covariant derivative
+{name}`CovariantDerivative.secondCovariantDerivative`, by
+{name}`CovariantDerivative.secondCovariantDerivative_eq_hom_apply`), and $`A_2`, $`A_1`, $`A_0` are
+bundle maps on $`\operatorname{Hom}(TM, \operatorname{Hom}(TM, V))`, $`\operatorname{Hom}(TM, V)`
+and $`V`. This is the second-order case of the expansion of a differential operator of order $`m` in
+the covariant derivatives $`\nabla^j`, $`j \le m`; for the first-order case see
+{name}`CovariantDerivative.apply_eq_sectionPrincipalCoefficient_add_zerothCoefficient`.
 
-* The leading coefficient `A₂` (`TauCeti.sectionSecondOrderCoefficient`) does not depend on the
-  connections: it is determined by the commutator symbol of `P`, the symmetric bilinear map
-  `(df, dg) ↦ [[P, f], g]` (`TauCeti.sectionCommutatorSymbol`), through
-  `A₂(ξ ⊗ η ⊗ v) = ½ [[P, ξ], η] v`, where `ξ ⊗ η ⊗ v` is the bilinear map `(u, w) ↦ ξ(u) η(w) v`
-  (`TauCeti.sectionSecondOrderCoefficient_smulRight_smulRight`). It is symmetric, so it only sees
-  the symmetrization of `∇²σ` (`TauCeti.sectionSecondOrderCoefficient_eq_of_apply_swap`), and on
-  the symmetric tensors `ξ ⊗ ξ ⊗ v` it is the principal symbol, `A₂(ξ ⊗ ξ ⊗ v) = σ(P)(ξ) v`
-  (`TauCeti.sectionSecondOrderCoefficient_smulRight_smulRight_self`). Near each point it is given
-  by double commutators of `P` with cut-off coordinate functions, so it sends smooth sections of
-  `Hom(TM, Hom(TM, V))` to smooth sections of `W`
-  (`TauCeti.contMDiff_sectionSecondOrderCoefficient`).
-* By the Leibniz rule, the double commutator of `∇²` with multiplication by `f` and `g` is
-  `(df ⊗ dg + dg ⊗ df) σ` (`CovariantDerivative.secondCovariantDerivative_smul_smul_sub`), so the
-  operator `σ ↦ A₂(∇²σ)` (`CovariantDerivative.secondOrderPart`) has the same double commutators
-  as `P` (`CovariantDerivative.secondOrderPart_smul_smul_sub`). Hence `P - A₂ ∘ ∇²`
-  (`CovariantDerivative.firstOrderRemainder`) has order at most one, and the first-order expansion
-  applies to it: `A₁` is its leading coefficient `TauCeti.sectionPrincipalCoefficient` and `A₀` its
-  zeroth-order coefficient `CovariantDerivative.zerothCoefficient`.
+* The leading coefficient $`A_2` ({forward}`TauCeti.sectionSecondOrderCoefficient`) does not depend
+  on the connections: it is determined by the commutator symbol of $`P`, the symmetric bilinear map
+  $`(df, dg) \mapsto [[P, f], g]` ({name}`TauCeti.sectionCommutatorSymbol`), through
+  $`A_2(\xi \otimes \eta \otimes v) = \frac{1}{2} [[P, \xi], \eta] v`, where
+  $`\xi \otimes \eta \otimes v` is the bilinear map $`(u, w) \mapsto \xi(u) \eta(w) v`
+  ({forward}`TauCeti.sectionSecondOrderCoefficient_smulRight_smulRight`). It is symmetric, so it
+  only sees the symmetrization of $`\nabla^2\sigma`
+  ({forward}`TauCeti.sectionSecondOrderCoefficient_eq_of_apply_swap`), and on the symmetric tensors
+  $`\xi \otimes \xi \otimes v` it is the principal symbol,
+  $`A_2(\xi \otimes \xi \otimes v) = \sigma(P)(\xi) v`
+  ({forward}`TauCeti.sectionSecondOrderCoefficient_smulRight_smulRight_self`). Near each point it is
+  given by double commutators of $`P` with cut-off coordinate functions, so it sends smooth sections
+  of $`\operatorname{Hom}(TM, \operatorname{Hom}(TM, V))` to smooth sections of $`W`
+  ({forward}`TauCeti.contMDiff_sectionSecondOrderCoefficient`).
+* By the Leibniz rule, the double commutator of $`\nabla^2` with multiplication by $`f` and $`g` is
+  $`(df \otimes dg + dg \otimes df) \sigma`
+  ({name}`CovariantDerivative.secondCovariantDerivative_smul_smul_sub`), so the operator
+  $`\sigma \mapsto A_2(\nabla^2\sigma)` ({forward}`CovariantDerivative.secondOrderPart`) has the
+  same double commutators as $`P` ({forward}`CovariantDerivative.secondOrderPart_smul_smul_sub`).
+  Hence $`P - A_2 \circ \nabla^2` ({forward}`CovariantDerivative.firstOrderRemainder`) has order at
+  most one, and the first-order expansion applies to it: $`A_1` is its leading coefficient
+  {name}`TauCeti.sectionPrincipalCoefficient` and $`A_0` its zeroth-order coefficient
+  {name}`CovariantDerivative.zerothCoefficient`.
 
 ## Main definitions
 
-* `TauCeti.sectionSecondOrderCoefficient I hx P`: the leading coefficient `A₂` at `x`, a linear
-  map from `Hom(T_xM, Hom(T_xM, V_x))` to `W_x`.
-* `CovariantDerivative.secondOrderPart cov covT P`: the operator `σ ↦ A₂(∇²σ)`.
-* `CovariantDerivative.firstOrderRemainder cov covT P`: the operator `P - A₂ ∘ ∇²`, of order at most
-  one.
+* {forward}`TauCeti.sectionSecondOrderCoefficient` applied to I, hx and P: the leading coefficient
+  $`A_2` at $`x`, a linear map from $`\operatorname{Hom}(T_xM, \operatorname{Hom}(T_xM, V_x))` to
+  $`W_x`.
+* {forward}`CovariantDerivative.secondOrderPart` applied to cov, covT and P: the operator
+  $`\sigma \mapsto A_2(\nabla^2\sigma)`.
+* {forward}`CovariantDerivative.firstOrderRemainder` applied to cov, covT and P: the operator
+  $`P - A_2 \circ \nabla^2`, of order at most one.
 
 ## Main results
 
-* `TauCeti.eq_sectionSecondOrderCoefficient_iff`: `A₂` is the unique linear map with
-  `A₂(ξ ⊗ η ⊗ v) = ½ [[P, ξ], η] v`.
-* `CovariantDerivative.apply_eq_sectionSecondOrderCoefficient_add`: the expansion
-  `(P σ)(x) = A₂((∇²σ)(x)) + A₁((∇σ)(x)) + A₀(σ(x))`.
-* `CovariantDerivative.eq_secondOrderPart_add_principalPart_add_mapLinearMap`: the same expansion
-  as operators, with `A₀` a smooth bundle map.
-* `CovariantDerivative.forall_apply_eq_add_add_iff`: uniqueness of the coefficients, among
-  fibrewise linear families with `A₂` symmetric.
-* `CovariantDerivative.mem_differentialOperators_two_of_forall_apply_eq_add_add`,
-  `CovariantDerivative.sectionPrincipalSymbol_eq_of_forall_apply_eq_add_add`: conversely, an
-  operator of the form `A ∘ ∇² + B ∘ ∇ + C` has order at most two and principal symbol
-  `ξ ↦ A(ξ ⊗ ξ ⊗ ·)`.
+* {forward}`TauCeti.eq_sectionSecondOrderCoefficient_iff`: $`A_2` is the unique linear map with
+  $`A_2(\xi \otimes \eta \otimes v) = \frac{1}{2} [[P, \xi], \eta] v`.
+* {forward}`CovariantDerivative.apply_eq_sectionSecondOrderCoefficient_add`: the expansion
+  $`(P \sigma)(x) = A_2((\nabla^2\sigma)(x)) + A_1((\nabla\sigma)(x)) + A_0(\sigma(x))`.
+* {forward}`CovariantDerivative.eq_secondOrderPart_add_principalPart_add_mapLinearMap`: the same
+  expansion as operators, with $`A_0` a smooth bundle map.
+* {forward}`CovariantDerivative.forall_apply_eq_add_add_iff`: uniqueness of the coefficients, among
+  fibrewise linear families with $`A_2` symmetric.
+* {forward}`CovariantDerivative.mem_differentialOperators_two_of_forall_apply_eq_add_add`,
+  {forward}`CovariantDerivative.sectionPrincipalSymbol_eq_of_forall_apply_eq_add_add`: conversely,
+  an operator of the form $`A \circ \nabla^2 + B \circ \nabla + C` has order at most two and
+  principal symbol $`\xi \mapsto A(\xi \otimes \xi \otimes \cdot)`.
 
 ## References
 
-* I. Kolář, P. W. Michor, J. Slovák, *Natural Operations in Differential Geometry*, Springer,
+* I. Kolář, P. W. Michor, J. Slovák, _Natural Operations in Differential Geometry_, Springer,
   1993, §§12, 19 (jets and linear differential operators between vector bundles).
-* R. O. Wells, *Differential Analysis on Complex Manifolds*, 3rd ed., Springer GTM 65 (2008),
+* R. O. Wells, _Differential Analysis on Complex Manifolds_, 3rd ed., Springer GTM 65 (2008),
   Chapter IV, §2 (differential operators and their symbols).
 -/
 
@@ -129,8 +141,9 @@ private theorem sectionCommutatorSymbolBilin_apply (hx : I.IsInteriorPoint x)
   (rfl)
 
 omit [∀ x, IsTopologicalAddGroup (V x)] [∀ x, ContinuousSMul ℝ (V x)] in
-/-- For a family of covectors `cⱼ` and vectors `eⱼ` with `∑ⱼ ξ(eⱼ) cⱼ = ξ` for every covector `ξ`,
-the contraction `∑ⱼₖ [[P, cⱼ], cₖ] (ξ(eⱼ) η(eₖ) v)` is `[[P, ξ], η] v`. -/
+/-- For a family of covectors $`c_j` and vectors $`e_j` with $`\sum_j \xi(e_j) c_j = \xi` for every
+covector {lean}`ξ`, the contraction $`\sum_{j,k} [[P, c_j], c_k] (\xi(e_j) \eta(e_k) v)` is
+$`[[P, \xi], \eta] v`. -/
 private theorem sum_sum_sectionCommutatorSymbol_smul (hx : I.IsInteriorPoint x)
     (P : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F', W⟯ 2)
     {ι : Type*} [Fintype ι] (c : ι → TangentSpace I x →L[ℝ] ℝ) (e : ι → TangentSpace I x)
@@ -146,8 +159,8 @@ private theorem sum_sum_sectionCommutatorSymbol_smul (hx : I.IsInteriorPoint x)
 
 /-! ### The leading coefficient at a point -/
 
-/-- The linear map `B ↦ ½ ∑ⱼₖ [[P, cⱼ], cₖ](B(eⱼ, eₖ))` attached to a family of covectors `cⱼ` and
-vectors `eⱼ`. -/
+/-- The linear map $`B \mapsto \frac{1}{2} \sum_{j,k} [[P, c_j], c_k](B(e_j, e_k))` attached to a
+family of covectors $`c_j` and vectors $`e_j`. -/
 private def sectionSecondOrderContraction (hx : I.IsInteriorPoint x)
     (P : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F', W⟯ 2)
     {ι : Type*} [Fintype ι] (c : ι → TangentSpace I x →L[ℝ] ℝ) (e : ι → TangentSpace I x) :
@@ -157,22 +170,25 @@ private def sectionSecondOrderContraction (hx : I.IsInteriorPoint x)
   map_smul' a B := by simp [Finset.smul_sum, smul_comm _ a]
 
 variable (I) in
-/-- **The leading coefficient of a second-order operator** at an interior point `x`: the linear
-map `A_x : Hom(T_xM, Hom(T_xM, V_x)) → W_x`, `A_x(B) = ½ ∑ₖₗ [[P, eᵏ], eˡ](B(eₖ, eₗ))`,
-contracting a `V_x`-valued bilinear form `B` with the commutator symbol of an operator
-`P : Γ(V) → Γ(W)` of order at most two, for a basis `(eₖ)` of `T_xM` with dual basis `(eᵏ)`. It does
-not depend on the basis: it is the unique linear map with `A_x(ξ ⊗ η ⊗ v) = ½ [[P, ξ], η] v`
-(`TauCeti.eq_sectionSecondOrderCoefficient_iff`). For smooth connections `∇` on `V` and `∇ᵀ` on
-the tangent bundle over a boundaryless manifold, `P σ = A(∇²σ) + A₁(∇σ) + A₀ σ`
-(`CovariantDerivative.apply_eq_sectionSecondOrderCoefficient_add`). -/
+/-- *The leading coefficient of a second-order operator* at an interior point {lean}`x`: the linear
+map $`A_x : \operatorname{Hom}(T_xM, \operatorname{Hom}(T_xM, V_x)) \to W_x`,
+$`A_x(B) = \frac{1}{2} \sum_{k,l} [[P, e^k], e^l](B(e_k, e_l))`, contracting a $`V_x`-valued
+bilinear form $`B` with the commutator symbol of an operator $`P : \Gamma(V) \to \Gamma(W)` of order
+at most two, for a basis $`(e_k)` of $`T_xM` with dual basis $`(e^k)`. It does not depend on the
+basis: it is the unique linear map with
+$`A_x(\xi \otimes \eta \otimes v) = \frac{1}{2} [[P, \xi], \eta] v`
+({forward}`TauCeti.eq_sectionSecondOrderCoefficient_iff`). For smooth connections $`\nabla` on
+{lean}`V` and $`\nabla^T` on the tangent bundle over a boundaryless manifold,
+$`P \sigma = A(\nabla^2\sigma) + A_1(\nabla\sigma) + A_0 \sigma`
+({forward}`CovariantDerivative.apply_eq_sectionSecondOrderCoefficient_add`). -/
 def sectionSecondOrderCoefficient (hx : I.IsInteriorPoint x)
     (P : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F', W⟯ 2) :
     (TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] V x) →ₗ[ℝ] W x :=
   let b := Module.finBasis ℝ (TangentSpace I x)
   sectionSecondOrderContraction hx P (fun k ↦ LinearMap.toContinuousLinearMap (b.coord k)) b
 
-/-- The contraction along a family with `∑ⱼ ξ(eⱼ) cⱼ = ξ` sends `ξ ⊗ η ⊗ v` to
-`½ [[P, ξ], η] v`. -/
+/-- The contraction along a family with $`\sum_j \xi(e_j) c_j = \xi` sends
+$`\xi \otimes \eta \otimes v` to $`\frac{1}{2} [[P, \xi], \eta] v`. -/
 private theorem sectionSecondOrderContraction_smulRight_smulRight (hx : I.IsInteriorPoint x)
     (P : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F', W⟯ 2)
     {ι : Type*} [Fintype ι] (c : ι → TangentSpace I x →L[ℝ] ℝ) (e : ι → TangentSpace I x)
@@ -183,8 +199,8 @@ private theorem sectionSecondOrderContraction_smulRight_smulRight (hx : I.IsInte
   rw [← sum_sum_sectionCommutatorSymbol_smul hx P c e hce ξ η v]
   simp [sectionSecondOrderContraction]
 
-/-- **The leading coefficient on rank-one maps** is half the commutator symbol:
-`A_x(ξ ⊗ η ⊗ v) = ½ [[P, ξ], η] v`. -/
+/-- *The leading coefficient on rank-one maps* is half the commutator symbol:
+$`A_x(\xi \otimes \eta \otimes v) = \frac{1}{2} [[P, \xi], \eta] v`. -/
 @[simp]
 theorem sectionSecondOrderCoefficient_smulRight_smulRight (hx : I.IsInteriorPoint x)
     (P : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F', W⟯ 2)
@@ -194,8 +210,9 @@ theorem sectionSecondOrderCoefficient_smulRight_smulRight (hx : I.IsInteriorPoin
   sectionSecondOrderContraction_smulRight_smulRight hx P _ _
     (Module.finBasis ℝ _).sum_apply_smul_coord_toContinuousLinearMap ξ η v
 
-/-- **Characterization of the leading coefficient.** It is the unique linear map on
-`Hom(T_xM, Hom(T_xM, V_x))` sending each rank-one map `ξ ⊗ η ⊗ v` to `½ [[P, ξ], η] v`. -/
+/-- *Characterization of the leading coefficient.* It is the unique linear map on
+$`\operatorname{Hom}(T_xM, \operatorname{Hom}(T_xM, V_x))` sending each rank-one map
+$`\xi \otimes \eta \otimes v` to $`\frac{1}{2} [[P, \xi], \eta] v`. -/
 theorem eq_sectionSecondOrderCoefficient_iff (hx : I.IsInteriorPoint x)
     (P : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F', W⟯ 2)
     (T : (TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] V x) →ₗ[ℝ] W x) :
@@ -206,9 +223,9 @@ theorem eq_sectionSecondOrderCoefficient_iff (hx : I.IsInteriorPoint x)
     fun h ↦ LinearMap.ext_smulRight_smulRight fun ξ η v ↦ by
       rw [h, sectionSecondOrderCoefficient_smulRight_smulRight]⟩
 
-/-- For finitely many covectors `cⱼ` and vectors `eⱼ` at `x` with `∑ⱼ ξ(eⱼ) cⱼ = ξ` for every
-covector `ξ`, for instance dual bases, the leading coefficient is
-`A_x(B) = ½ ∑ⱼₖ [[P, cⱼ], cₖ](B(eⱼ, eₖ))`. -/
+/-- For finitely many covectors $`c_j` and vectors $`e_j` at {lean}`x` with
+$`\sum_j \xi(e_j) c_j = \xi` for every covector $`\xi`, for instance dual bases, the leading
+coefficient is $`A_x(B) = \frac{1}{2} \sum_{j,k} [[P, c_j], c_k](B(e_j, e_k))`. -/
 theorem sectionSecondOrderCoefficient_apply_eq_sum (hx : I.IsInteriorPoint x)
     (P : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F', W⟯ 2)
     {ι : Type*} [Fintype ι] (c : ι → TangentSpace I x →L[ℝ] ℝ) (e : ι → TangentSpace I x)
@@ -221,8 +238,9 @@ theorem sectionSecondOrderCoefficient_apply_eq_sum (hx : I.IsInteriorPoint x)
       (sectionSecondOrderContraction_smulRight_smulRight hx P c e hce)
   simp only [← h, sectionSecondOrderContraction, LinearMap.coe_mk, AddHom.coe_mk]
 
-/-- **The leading coefficient is symmetric**: it takes the same value on a bilinear map `B` and on
-its transpose `(u, w) ↦ B(w, u)`. So it only depends on the symmetric part of `B`. -/
+/-- *The leading coefficient is symmetric*: it takes the same value on a bilinear map {lean}`B` and
+on its transpose $`(u, w) \mapsto B(w, u)`. So it only depends on the symmetric part of {lean}`B`.
+-/
 theorem sectionSecondOrderCoefficient_eq_of_apply_swap (hx : I.IsInteriorPoint x)
     (P : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F', W⟯ 2)
     {B B' : TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] V x} (h : ∀ u w, B' u w = B w u) :
@@ -236,8 +254,8 @@ theorem sectionSecondOrderCoefficient_eq_of_apply_swap (hx : I.IsInteriorPoint x
   refine Finset.sum_congr rfl fun k _ ↦ Finset.sum_congr rfl fun j _ ↦ ?_
   rw [h, sectionCommutatorSymbol_comm hx P (c j)]
 
-/-- **On symmetric rank-one maps the leading coefficient is the principal symbol**:
-`A_x(ξ ⊗ ξ ⊗ v) = σ(P)(ξ) v`. -/
+/-- *On symmetric rank-one maps the leading coefficient is the principal symbol*:
+$`A_x(\xi \otimes \xi \otimes v) = \sigma(P)(\xi) v`. -/
 theorem sectionSecondOrderCoefficient_smulRight_smulRight_self (hx : I.IsInteriorPoint x)
     (P : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F', W⟯ 2)
     (ξ : TangentSpace I x →L[ℝ] ℝ) (v : V x) :
@@ -248,9 +266,10 @@ theorem sectionSecondOrderCoefficient_smulRight_smulRight_self (hx : I.IsInterio
 
 /-! ### Smoothness of the leading coefficient -/
 
-/-- **The leading coefficient sends smooth sections to smooth sections.** On a boundaryless
-manifold, the leading coefficient of an operator of order at most two sends a smooth section `θ`
-of `Hom(TM, Hom(TM, V))` to the smooth section `x ↦ A_x(θ x)` of `W`. -/
+/-- *The leading coefficient sends smooth sections to smooth sections.* On a boundaryless manifold,
+the leading coefficient of an operator of order at most two sends a smooth section {lean}`θ` of
+$`\operatorname{Hom}(TM, \operatorname{Hom}(TM, V))` to the smooth section
+$`x \mapsto A_x(\theta x)` of {lean}`W`. -/
 theorem contMDiff_sectionSecondOrderCoefficient [BoundarylessManifold I M]
     (P : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F', W⟯ 2)
     {θ : Π x : M, TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] V x}
@@ -310,8 +329,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 omit [BoundarylessManifold I M] [FiniteDimensional ℝ F] [ContMDiffVectorBundle ∞ F V I]
   [ContMDiffCovariantDerivative covT ∞] in
-/-- For an operator of the form `A ∘ ∇² + B ∘ ∇ + C`, the double commutator with multiplication by
-`f` and `g` is `σ ↦ A((df ⊗ dg + dg ⊗ df) σ)`. -/
+/-- For an operator of the form $`A \circ \nabla^2 + B \circ \nabla + C`, the double commutator with
+multiplication by {lean}`f` and {lean}`g` is
+$`\sigma \mapsto A((df \otimes dg + dg \otimes df) \sigma)`. -/
 private theorem apply_smul_smul_sub_of_forall_apply_eq_add
     {Q : Cₛ^∞⟮I; F, V⟯ →ₗ[ℝ] Cₛ^∞⟮I; F', W⟯}
     (A : ∀ x, (TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] V x) →ₗ[ℝ] W x)
@@ -333,13 +353,14 @@ private theorem apply_smul_smul_sub_of_forall_apply_eq_add
 
 /-! ### The second-order part -/
 
-/-- **The second-order part of an operator relative to connections**: the operator
-`σ ↦ A(∇²σ)` on smooth sections, where `A` is the leading coefficient
-`TauCeti.sectionSecondOrderCoefficient` of an operator `P : Γ(V) → Γ(W)` of order at most two and
-`∇²σ` is the covariant derivative of `∇σ` for the connection induced on `Hom(TM, V)` by `∇ᵀ` and
-`∇`. Its double commutators with multiplication by functions are those of `P`
-(`CovariantDerivative.secondOrderPart_smul_smul_sub`), so `P` minus it has order at most one
-(`CovariantDerivative.sub_secondOrderPart_mem_differentialOperators_one`). -/
+/-- *The second-order part of an operator relative to connections*: the operator
+$`\sigma \mapsto A(\nabla^2\sigma)` on smooth sections, where $`A` is the leading coefficient
+{name}`TauCeti.sectionSecondOrderCoefficient` of an operator $`P : \Gamma(V) \to \Gamma(W)` of order
+at most two and $`\nabla^2\sigma` is the covariant derivative of $`\nabla\sigma` for the connection
+induced on $`\operatorname{Hom}(TM, V)` by $`\nabla^T` and $`\nabla`. Its double commutators with
+multiplication by functions are those of {lean}`P`
+({forward}`CovariantDerivative.secondOrderPart_smul_smul_sub`), so {lean}`P` minus it has order at
+most one ({forward}`CovariantDerivative.sub_secondOrderPart_mem_differentialOperators_one`). -/
 def secondOrderPart (P : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F', W⟯ 2) :
     Cₛ^∞⟮I; F, V⟯ →ₗ[ℝ] Cₛ^∞⟮I; F', W⟯ where
   toFun σ := ⟨fun x ↦ sectionSecondOrderCoefficient I BoundarylessManifold.isInteriorPoint P
@@ -361,7 +382,9 @@ theorem secondOrderPart_apply
   (rfl)
 
 /-- The double commutators of the second-order part with multiplication by functions are those of
-`P`: `A(∇²(f g σ)) - f A(∇²(g σ)) - g A(∇²(f σ)) + f g A(∇²σ) = [[P, df], dg] σ`. -/
+{lean}`P`:
+$`A(\nabla^2(f g \sigma)) - f A(\nabla^2(g \sigma)) - g A(\nabla^2(f \sigma)) + f g A(\nabla^2\sigma) = [[P, df], dg] \sigma`.
+-/
 theorem secondOrderPart_smul_smul_sub
     (P : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F', W⟯ 2)
     (f g : C^∞⟮I, M; ℝ⟯) (σ : Cₛ^∞⟮I; F, V⟯) (x : M) :
@@ -377,9 +400,9 @@ theorem secondOrderPart_smul_smul_sub
     sectionCommutatorSymbol_comm _ P (mvfderiv I g x), ← add_smul]
   norm_num
 
-/-- **A second-order operator minus its second-order part has order at most one.** For an operator
-`P` of order at most two and smooth connections `∇` and `∇ᵀ`, the operator
-`σ ↦ P σ - A(∇²σ)` is a differential operator of order at most one. -/
+/-- *A second-order operator minus its second-order part has order at most one.* For an operator
+{lean}`P` of order at most two and smooth connections $`\nabla` and $`\nabla^T`, the operator
+$`\sigma \mapsto P \sigma - A(\nabla^2\sigma)` is a differential operator of order at most one. -/
 theorem sub_secondOrderPart_mem_differentialOperators_one
     (P : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F', W⟯ 2) :
     (P : Cₛ^∞⟮I; F, V⟯ →ₗ[ℝ] Cₛ^∞⟮I; F', W⟯) - cov.secondOrderPart covT P ∈
@@ -393,11 +416,11 @@ theorem sub_secondOrderPart_mem_differentialOperators_one
     Pi.sub_apply, ContMDiffSection.smul_apply]
   linear_combination (norm := module) -hP - hQ
 
-/-- **The first-order remainder of a second-order operator relative to connections**: the
-operator `P - A ∘ ∇²` of order at most one, where `A ∘ ∇²` is the second-order part
-`CovariantDerivative.secondOrderPart`. Its leading and zeroth-order coefficients
-(`TauCeti.sectionPrincipalCoefficient`, `CovariantDerivative.zerothCoefficient`) are the remaining
-coefficients of the expansion of `P`. -/
+/-- *The first-order remainder of a second-order operator relative to connections*: the operator
+$`P - A \circ \nabla^2` of order at most one, where $`A \circ \nabla^2` is the second-order part
+{name}`CovariantDerivative.secondOrderPart`. Its leading and zeroth-order coefficients
+({name}`TauCeti.sectionPrincipalCoefficient`, {name}`CovariantDerivative.zerothCoefficient`) are the
+remaining coefficients of the expansion of {lean}`P`. -/
 def firstOrderRemainder
     (P : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F', W⟯ 2) :
     differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F', W⟯ 1 :=
@@ -410,15 +433,18 @@ theorem coe_firstOrderRemainder
       P - cov.secondOrderPart covT P :=
   (rfl)
 
-/-- **The expansion of a second-order operator through connections.** For an operator `P` of order
-at most two and smooth connections `∇` on `V` and `∇ᵀ` on the tangent bundle,
+/-- *The expansion of a second-order operator through connections.* For an operator {lean}`P` of
+order at most two and smooth connections $`\nabla` on {lean}`V` and $`\nabla^T` on the tangent
+bundle,
 
-`(P σ)(x) = A₂((∇²σ)(x)) + A₁((∇σ)(x)) + A₀(σ(x))`,
+$`(P \sigma)(x) = A_2((\nabla^2\sigma)(x)) + A_1((\nabla\sigma)(x)) + A_0(\sigma(x))`,
 
-where `∇²σ` is the covariant derivative of `∇σ` for the connection induced on `Hom(TM, V)`, the
-leading coefficient `A₂` (`TauCeti.sectionSecondOrderCoefficient`) is determined by the commutator
-symbol of `P` and does not depend on the connections, and `A₁` and `A₀` are the leading and
-zeroth-order coefficients of the first-order remainder `P - A₂ ∘ ∇²`. -/
+where $`\nabla^2\sigma` is the covariant derivative of $`\nabla\sigma` for the connection induced on
+$`\operatorname{Hom}(TM, V)`, the leading coefficient $`A_2`
+({name}`TauCeti.sectionSecondOrderCoefficient`) is determined by the commutator symbol of {lean}`P`
+and does not depend on the connections, and $`A_1` and $`A_0` are the leading and zeroth-order
+coefficients of the first-order remainder $`P - A_2 \circ \nabla^2`.
+-/
 theorem apply_eq_sectionSecondOrderCoefficient_add
     (P : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F', W⟯ 2)
     (σ : Cₛ^∞⟮I; F, V⟯) (x : M) :
@@ -431,7 +457,7 @@ theorem apply_eq_sectionSecondOrderCoefficient_add
   rw [add_assoc, ← cov.apply_eq_sectionPrincipalCoefficient_add_zerothCoefficient]
   simp
 
-/-- **The expansion as operators**: a second-order operator is its second-order part, plus the
+/-- *The expansion as operators*: a second-order operator is its second-order part, plus the
 principal part of its first-order remainder, plus the action of the smooth zeroth-order
 coefficient of that remainder. -/
 theorem eq_secondOrderPart_add_principalPart_add_mapLinearMap [ContMDiffVectorBundle ∞ F' W I]
@@ -447,10 +473,10 @@ theorem eq_secondOrderPart_add_principalPart_add_mapLinearMap [ContMDiffVectorBu
 
 omit [BoundarylessManifold I M] [FiniteDimensional ℝ F] [ContMDiffVectorBundle ∞ F V I]
   [ContMDiffCovariantDerivative covT ∞] in
-/-- **Operators of the form `A ∘ ∇² + B ∘ ∇ + C` have order at most two.** If
-`(Q σ)(x) = A_x((∇²σ)(x)) + B_x((∇σ)(x)) + C_x(σ(x))` for all smooth sections `σ`, for any
-fibrewise linear maps `A_x`, `B_x` and `C_x`, then `Q` is a differential operator of order at most
-two. -/
+/-- *Operators of the form $`A \circ \nabla^2 + B \circ \nabla + C` have order at most two.* If
+$`(Q \sigma)(x) = A_x((\nabla^2\sigma)(x)) + B_x((\nabla\sigma)(x)) + C_x(\sigma(x))` for all smooth
+sections $`\sigma`, for any fibrewise linear maps $`A_x`, $`B_x` and $`C_x`, then {lean}`Q` is a
+differential operator of order at most two. -/
 theorem mem_differentialOperators_two_of_forall_apply_eq_add_add
     {Q : Cₛ^∞⟮I; F, V⟯ →ₗ[ℝ] Cₛ^∞⟮I; F', W⟯}
     (A : ∀ x, (TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] V x) →ₗ[ℝ] W x)
@@ -477,9 +503,10 @@ theorem mem_differentialOperators_two_of_forall_apply_eq_add_add
   linear_combination (norm := module) haσ
 
 omit [BoundarylessManifold I M] [ContMDiffCovariantDerivative covT ∞] in
-/-- **The principal symbol of `A ∘ ∇² + B ∘ ∇ + C`.** If an operator `P` of order at most two is
-`(P σ)(x) = A_x((∇²σ)(x)) + B_x((∇σ)(x)) + C_x(σ(x))`, then its principal symbol is
-`σ(P)(ξ) v = A_x(ξ ⊗ ξ ⊗ v)`. -/
+/-- *The principal symbol of $`A \circ \nabla^2 + B \circ \nabla + C`.* If an operator {lean}`P` of
+order at most two is
+$`(P \sigma)(x) = A_x((\nabla^2\sigma)(x)) + B_x((\nabla\sigma)(x)) + C_x(\sigma(x))`, then its
+principal symbol is $`\sigma(P)(\xi) v = A_x(\xi \otimes \xi \otimes v)`. -/
 theorem sectionPrincipalSymbol_eq_of_forall_apply_eq_add_add
     (P : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F', W⟯ 2)
     (A : ∀ x, (TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] V x) →ₗ[ℝ] W x)
@@ -496,12 +523,13 @@ theorem sectionPrincipalSymbol_eq_of_forall_apply_eq_add_add
     apply_smul_smul_sub_of_forall_apply_eq_add cov covT A B C h f f σ x, map_add]
   module
 
-/-- **Uniqueness of the coefficients.** An operator `P` of order at most two satisfies
-`(P σ)(x) = A_x((∇²σ)(x)) + B_x((∇σ)(x)) + C_x(σ(x))` for all smooth sections `σ`, with `A_x`
-symmetric, exactly when `A`, `B` and `C` are the coefficients of its expansion: `A` its leading
-coefficient, and `B` and `C` the leading and zeroth-order coefficients of its first-order
-remainder. The symmetry of `A_x` cannot be dropped, since an antisymmetric map composed with `∇²`
-only sees the curvature and torsion terms, of order zero and one. -/
+/-- *Uniqueness of the coefficients.* An operator {lean}`P` of order at most two satisfies
+$`(P \sigma)(x) = A_x((\nabla^2\sigma)(x)) + B_x((\nabla\sigma)(x)) + C_x(\sigma(x))` for all smooth
+sections $`\sigma`, with $`A_x` symmetric, exactly when {lean}`A`, {lean}`B` and {lean}`C` are the
+coefficients of its expansion: {lean}`A` its leading coefficient, and {lean}`B` and {lean}`C` the
+leading and zeroth-order coefficients of its first-order remainder. The symmetry of $`A_x` cannot be
+dropped, since an antisymmetric map composed with $`\nabla^2` only sees the curvature and torsion
+terms, of order zero and one. -/
 theorem forall_apply_eq_add_add_iff
     (P : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F', W⟯ 2)
     (A : ∀ x, (TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] V x) →ₗ[ℝ] W x)

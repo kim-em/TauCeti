@@ -14,73 +14,83 @@ import TauCeti.Geometry.Manifold.DifferentialForm.Opens.Wedge
 import TauCeti.Geometry.Manifold.DifferentialForm.Integration.BoundarylessStokes
 import TauCeti.Geometry.Manifold.DifferentialForm.Integration.ByParts
 import Mathlib.LinearAlgebra.Isomorphisms
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integration on compactly supported cohomology and the Poincaré pairing
 
 On an oriented boundaryless manifold, Stokes' theorem says that the exterior derivative of a
-compactly supported form integrates to zero. Hence integration of compactly supported closed
-top forms descends to a linear map `∫_M : H^n_c(M) → ℝ` on compactly supported de Rham
+compactly supported form integrates to zero. Hence integration of compactly supported closed top
+forms descends to a linear map $`\int_M : H^n_c(M) \to \mathbb{R}` on compactly supported de Rham
 cohomology, computed on classes by integrating a representative.
 
-Composing it with the wedge product `H^k_dR(M) → H^l_c(M) → H^(k+l)_c(M)` gives the Poincaré
-pairing `⟨[φ], [ψ]⟩ = ∫_M φ ∧ ψ` between de Rham cohomology and compactly supported de Rham
-cohomology in complementary degrees `k + l = n`. Poincaré duality asserts that this pairing
-identifies `H^k_dR(M)` with the dual of `H^l_c(M)`; it is proved in
-`TauCeti.Geometry.Manifold.DeRham.PoincarePairing.Duality` (`TauCeti.bijective_poincarePairing`).
+Composing it with the wedge product $`H^k_{dR}(M) \to H^l_c(M) \to H^{k+l}_c(M)` gives the Poincaré
+pairing $`\langle[\varphi], [\psi]\rangle = \int_M \varphi \land \psi` between de Rham cohomology
+and compactly supported de Rham cohomology in complementary degrees $`k + l = n`. Poincaré duality
+asserts that this pairing identifies $`H^k_{dR}(M)` with the dual of $`H^l_c(M)`; it is proved in
+{module -checked}`TauCeti.Geometry.Manifold.DeRham.PoincarePairing.Duality`
+({name (scope := "TauCeti.Geometry.Manifold.DeRham.PoincarePairing.Duality")}`TauCeti.bijective_poincarePairing`).
 
-Both maps need the manifold to be boundaryless. On `M = [0, 1]` the form `dx` is exact, yet the
-representative formula pairs it with the class of the constant function `1` to give
-`∫₀¹ dx = 1`; integration does not descend to cohomology there.
+Both maps need the manifold to be boundaryless. On $`M = [0, 1]` the form $`dx` is exact, yet the
+representative formula pairs it with the class of the constant function $`1` to give
+$`\int_0^1 dx = 1`; integration does not descend to cohomology there.
 
 ## Main definitions and results
 
-* `TauCeti.integralTopForm_eq_zero_of_mem_exactCompactlySupportedForms`: on a boundaryless
+* {forward}`TauCeti.integralTopForm_eq_zero_of_mem_exactCompactlySupportedForms`: on a boundaryless
   manifold, the exterior derivative of a compactly supported form integrates to zero.
-* `TauCeti.integralTopForm_eq_zero_of_mem_exactForms`: on a compact boundaryless manifold, every
-  exact top form integrates to zero.
-* `TauCeti.integralTopForm_wedge_eq_zero_of_mem_exactForms`: the wedge of an exact form with a
-  compactly supported closed form integrates to zero.
-* `TauCeti.integralTopForm_add_of_mem_compactlySupportedForms` and
-  `TauCeti.integralTopForm_sub_of_mem_compactlySupportedForms`: the integral is additive on
+* {forward}`TauCeti.integralTopForm_eq_zero_of_mem_exactForms`: on a compact boundaryless manifold,
+  every exact top form integrates to zero.
+* {forward}`TauCeti.integralTopForm_wedge_eq_zero_of_mem_exactForms`: the wedge of an exact form
+  with a compactly supported closed form integrates to zero.
+* {forward}`TauCeti.integralTopForm_add_of_mem_compactlySupportedForms` and
+  {forward}`TauCeti.integralTopForm_sub_of_mem_compactlySupportedForms`: the integral is additive on
   compactly supported smooth top forms.
-* `TauCeti.integralTopForm_wedge_sub_left`: wedging with a fixed compactly supported form and
-  integrating is additive in the other form, `∫ (A - B) ∧ θ = ∫ A ∧ θ - ∫ B ∧ θ`.
-* `TauCeti.integralTopForm_wedge_eq_of_sub_mem_exactForms`: forms whose difference is exact have
-  the same pairing `∫ A ∧ φ = ∫ B ∧ φ` with a compactly supported closed form `φ`.
-* `TauCeti.integralTopForm_cast_mextDerivₗ_wedge`: integration by parts,
-  `∫ dα ∧ a = -(-1)^k ∫ α ∧ da` for a compactly supported form `a`.
-* `TauCeti.integralTopForm_wedge_extendByZero`: for open subsets `U ≤ W`,
-  `∫_W φ ∧ ext ψ = ∫_U φ|_U ∧ ψ`, from `φ ∧ ext ψ = ext (φ|_U ∧ ψ)`
-  (`TauCeti.RoughForm.extendByZero_mpullback_inclusion_wedge`).
-* `TauCeti.compactlySupportedDeRhamCohomology.integral`: integration `H^n_c(M) → ℝ`, computed on
-  classes by `TauCeti.compactlySupportedDeRhamCohomology.integral_mk`.
-* `TauCeti.compactlySupportedDeRhamCohomology.integral_extendByZero` and
-  `TauCeti.compactlySupportedDeRhamCohomology.integral_extendByZeroTop`: integration commutes with
-  extension by zero `H^n_c(U) → H^n_c(W)` along open subsets `U ≤ W`, and with extension by zero
-  `H^n_c(U) → H^n_c(M)` into the whole manifold.
-* `TauCeti.compactlySupportedDeRhamCohomology.integral_map_diffeomorph`: integration is
+* {forward}`TauCeti.integralTopForm_wedge_sub_left`: wedging with a fixed compactly supported form
+  and integrating is additive in the other form,
+  $`\int (A - B) \land \theta = \int A \land \theta - \int B \land \theta`.
+* {forward}`TauCeti.integralTopForm_wedge_eq_of_sub_mem_exactForms`: forms whose difference is exact
+  have the same pairing $`\int A \land \varphi = \int B \land \varphi` with a compactly supported
+  closed form $`\varphi`.
+* {forward}`TauCeti.integralTopForm_cast_mextDerivₗ_wedge`: integration by parts,
+  $`\int d\alpha \land a = -(-1)^k \int \alpha \land da` for a compactly supported form $`a`.
+* {forward}`TauCeti.integralTopForm_wedge_extendByZero`: for open subsets $`U \le W`,
+  $`\int_W \varphi \land \operatorname{ext}(\psi) = \int_U \varphi|_U \land \psi`, from
+  $`\varphi \land \operatorname{ext}(\psi) = \operatorname{ext}(\varphi|_U \land \psi)`
+  ({name}`TauCeti.RoughForm.extendByZero_mpullback_inclusion_wedge`).
+* {forward}`TauCeti.compactlySupportedDeRhamCohomology.integral`: integration
+  $`H^n_c(M) \to \mathbb{R}`, computed on classes by
+  {forward}`TauCeti.compactlySupportedDeRhamCohomology.integral_mk`.
+* {forward}`TauCeti.compactlySupportedDeRhamCohomology.integral_extendByZero` and
+  {forward}`TauCeti.compactlySupportedDeRhamCohomology.integral_extendByZeroTop`: integration
+  commutes with extension by zero $`H^n_c(U) \to H^n_c(W)` along open subsets $`U \le W`, and with
+  extension by zero $`H^n_c(U) \to H^n_c(M)` into the whole manifold.
+* {forward}`TauCeti.compactlySupportedDeRhamCohomology.integral_map_diffeomorph`: integration is
   preserved by orientation-preserving diffeomorphisms.
-* `TauCeti.deRhamCohomology.integral`: integration `H^n_dR(M) → ℝ` on a compact manifold, where
-  the comparison map `H^n_c(M) → H^n_dR(M)` is bijective, computed on classes by
-  `TauCeti.deRhamCohomology.integral_mk`.
-* `TauCeti.poincarePairing`: the pairing `H^k_dR(M) → H^l_c(M) → ℝ`, the wedge product followed
-  by integration (`TauCeti.poincarePairing_apply`), computed on classes by
-  `TauCeti.poincarePairing_mk`.
-* `TauCeti.poincarePairing_extendByZero`: for open subsets `U ≤ W`, the pairing intertwines
-  restriction `H^k_dR(W) → H^k_dR(U)` and extension by zero `H^l_c(U) → H^l_c(W)`.
-* `TauCeti.poincarePairing_map_map`: an orientation-preserving diffeomorphism intertwines the
-  Poincaré pairings.
-* `TauCeti.bijective_poincarePairing_iff_of_diffeomorph`: the pairing of `M` is bijective exactly
-  when that of an orientation-preservingly diffeomorphic manifold is.
-* `TauCeti.integralTopForm_wedge_self_eq_of_sub_mem_exactForms`: in every middle degree, the
-  integral `∫_M φ ∧ φ` of a compactly supported closed form depends only on its de Rham class.
+* {forward}`TauCeti.deRhamCohomology.integral`: integration $`H^n_{dR}(M) \to \mathbb{R}` on a
+  compact manifold, where the comparison map $`H^n_c(M) \to H^n_{dR}(M)` is bijective, computed on
+  classes by {forward}`TauCeti.deRhamCohomology.integral_mk`.
+* {forward}`TauCeti.poincarePairing`: the pairing $`H^k_{dR}(M) \to H^l_c(M) \to \mathbb{R}`, the
+  wedge product followed by integration ({forward}`TauCeti.poincarePairing_apply`), computed on
+  classes by {forward}`TauCeti.poincarePairing_mk`.
+* {forward}`TauCeti.poincarePairing_extendByZero`: for open subsets $`U \le W`, the pairing
+  intertwines restriction $`H^k_{dR}(W) \to H^k_{dR}(U)` and extension by zero
+  $`H^l_c(U) \to H^l_c(W)`.
+* {forward}`TauCeti.poincarePairing_map_map`: an orientation-preserving diffeomorphism intertwines
+  the Poincaré pairings.
+* {forward}`TauCeti.bijective_poincarePairing_iff_of_diffeomorph`: the pairing of $`M` is bijective
+  exactly when that of an orientation-preservingly diffeomorphic manifold is.
+* {forward}`TauCeti.integralTopForm_wedge_self_eq_of_sub_mem_exactForms`: in every middle degree,
+  the integral $`\int_M \varphi \land \varphi` of a compactly supported closed form depends only on
+  its de Rham class.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Chapter 17, the integration map on
+* John M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Chapter 17, the integration map on
   compactly supported top-degree cohomology, and Problems 18-6 to 18-8 (Poincaré duality).
-* R. Bott and L. W. Tu, *Differential Forms in Algebraic Topology*, GTM 82, §5.
+* R. Bott and L. W. Tu, _Differential Forms in Algebraic Topology_, GTM 82, §5.
 -/
 
 public section
@@ -115,7 +125,7 @@ theorem integralTopForm_eq_zero_of_mem_exactCompactlySupportedForms
       ((mem_compactlySupportedForms I).mp hβ)
 
 omit [SigmaCompactSpace M] in
-/-- **Stokes' theorem on a closed manifold**: on a compact oriented boundaryless manifold, every
+/-- *Stokes' theorem on a closed manifold*: on a compact oriented boundaryless manifold, every
 exact top form integrates to zero. -/
 theorem integralTopForm_eq_zero_of_mem_exactForms [CompactSpace M]
     (o : Manifold.Orientation I M (Fin n)) {φ : SmoothForm I M ℝ n}
@@ -131,9 +141,9 @@ theorem integralTopForm_eq_zero_of_mem_exactForms [CompactSpace M]
     rw [← SmoothForm.integralTopFormₗ_apply]
     exact SmoothForm.integralTopFormₗ_mextDerivₗ_eq_zero o β
 
-/-- On an oriented boundaryless manifold, the wedge `ψ ∧ φ` of an exact form `ψ` with a compactly
-supported closed form `φ` integrates to zero. The primitive of `ψ` need not be compactly
-supported. -/
+/-- On an oriented boundaryless manifold, the wedge $`\psi \land \varphi` of an exact form {lean}`ψ`
+with a compactly supported closed form {lean}`φ` integrates to zero. The primitive of {lean}`ψ` need
+not be compactly supported. -/
 theorem integralTopForm_wedge_eq_zero_of_mem_exactForms
     (o : Manifold.Orientation I M (Fin (k + l))) {ψ : SmoothForm I M ℝ k}
     (hψ : ψ ∈ exactForms I M k) {φ : SmoothForm I M ℝ l}
@@ -175,9 +185,9 @@ theorem integralTopForm_wedge_sub_left (o : Manifold.Orientation I M (Fin (k + l
     (SmoothForm.wedge_mem_compactlySupportedForms _ hθ)
     (SmoothForm.wedge_mem_compactlySupportedForms _ hθ)
 
-/-- On an oriented boundaryless manifold, forms `A` and `B` whose difference is exact have the same
-pairing `∫ A ∧ φ = ∫ B ∧ φ` with every compactly supported closed form `φ`. The primitive of
-`A - B` need not be compactly supported. -/
+/-- On an oriented boundaryless manifold, forms {lean}`A` and {lean}`B` whose difference is exact
+have the same pairing $`\int A \land \varphi = \int B \land \varphi` with every compactly supported
+closed form {lean}`φ`. The primitive of $`A - B` need not be compactly supported. -/
 theorem integralTopForm_wedge_eq_of_sub_mem_exactForms
     (o : Manifold.Orientation I M (Fin (k + l))) {A B : SmoothForm I M ℝ k}
     (hAB : A - B ∈ exactForms I M k) {φ : SmoothForm I M ℝ l}
@@ -189,12 +199,12 @@ theorem integralTopForm_wedge_eq_of_sub_mem_exactForms
     integralTopForm_wedge_sub_left o A B ((mem_compactlySupportedClosedForms I).1 hφ).1] at hz
   exact sub_eq_zero.1 hz
 
-/-- **Integration by parts against a compactly supported form.** On an oriented boundaryless
-manifold of dimension `k + l + 1`, a smooth `k`-form `α` and a compactly supported smooth `l`-form
-`a` satisfy `∫ dα ∧ a = -(-1)^k ∫ α ∧ da`, the first integrand being transported to degree
-`k + l + 1`. This is the smooth case of the `C¹` integration by parts
-`TauCeti.integralTopForm_wedge_mextDeriv`, itself Stokes' theorem for the compactly supported form
-`α ∧ a`. -/
+/-- *Integration by parts against a compactly supported form.* On an oriented boundaryless manifold
+of dimension $`k + l + 1`, a smooth {lean}`k`-form {lean}`α` and a compactly supported smooth
+{lean}`l`-form {lean}`a` satisfy $`\int d\alpha \land a = -(-1)^k \int \alpha \land da`, the first
+integrand being transported to degree $`k + l + 1`. This is the smooth case of the $`C^1`
+integration by parts {name}`TauCeti.integralTopForm_wedge_mextDeriv`, itself Stokes' theorem for the
+compactly supported form $`\alpha \land a`. -/
 theorem integralTopForm_cast_mextDerivₗ_wedge (o : Manifold.Orientation I M (Fin (k + l + 1)))
     (α : SmoothForm I M ℝ k) {a : SmoothForm I M ℝ l} (ha : a ∈ compactlySupportedForms I M l) :
     integralTopForm o (LinearEquiv.cast (R := ℝ) (M := fun q : ℕ ↦ SmoothForm I M ℝ q)
@@ -217,9 +227,10 @@ theorem integralTopForm_cast_mextDerivₗ_wedge (o : Manifold.Orientation I M (F
     ((mextDeriv α.val).wedge a.val)) * hsq
 
 omit [BoundarylessManifold I M] [SigmaCompactSpace M] in
-/-- **Integration against an extension by zero.** For open subsets `U ≤ W`, a smooth form `φ` on
-`W` and a compactly supported smooth form `ψ` on `U`, `∫_W φ ∧ ext ψ = ∫_U φ|_U ∧ ψ`, for the
-orientations restricted from `M`. -/
+/-- *Integration against an extension by zero.* For open subsets $`U \le W`, a smooth form {lean}`φ`
+on {lean}`W` and a compactly supported smooth form {lean}`ψ` on {lean}`U`,
+$`\int_W \varphi \land \operatorname{ext}(\psi) = \int_U \varphi|_U \land \psi`, for the
+orientations restricted from {lean}`M`. -/
 theorem integralTopForm_wedge_extendByZero (o : Manifold.Orientation I M (Fin (k + l)))
     {U W : Opens M} (h : U ≤ W) (φ : SmoothForm I W ℝ k) {ψ : SmoothForm I U ℝ l}
     (hψ : ψ ∈ compactlySupportedForms I U l) :
@@ -250,8 +261,8 @@ private theorem ker_mk_le_ker_integralClosedForms (o : Manifold.Orientation I M 
   rw [LinearMap.mem_ker, mk_eq_zero_iff] at hφ
   exact integralTopForm_eq_zero_of_mem_exactCompactlySupportedForms o hφ
 
-/-- Integration `H^n_c(M) → ℝ` over an oriented boundaryless manifold, induced by integrating
-compactly supported closed top forms. -/
+/-- Integration $`H^n_c(M) \to \mathbb{R}` over an oriented boundaryless manifold, induced by
+integrating compactly supported closed top forms. -/
 def integral (o : Manifold.Orientation I M (Fin n)) :
     compactlySupportedDeRhamCohomology I M n →ₗ[ℝ] ℝ :=
   LinearMap.liftOfSurjective (R := ℝ) (M := compactlySupportedClosedForms I M n)
@@ -274,8 +285,9 @@ theorem integral_neg (o : Manifold.Orientation I M (Fin n)) : integral (-o) = -i
   rw [LinearMap.neg_apply, integral_mk, integral_mk, integralTopForm_neg]
 
 omit [SigmaCompactSpace M] in
-/-- Integration on compactly supported cohomology commutes with extension by zero: for open
-subsets `U ≤ W`, `∫_W ext x = ∫_U x` for the orientations restricted from `M`. -/
+/-- Integration on compactly supported cohomology commutes with extension by zero: for open subsets
+$`U \le W`, $`\int_W \operatorname{ext}(x) = \int_U x` for the orientations restricted from
+{lean}`M`. -/
 @[simp]
 theorem integral_extendByZero (o : Manifold.Orientation I M (Fin n)) {U W : Opens M}
     [SigmaCompactSpace U] [SigmaCompactSpace W] (h : U ≤ W)
@@ -302,7 +314,8 @@ theorem integral_equivOfDiffeomorph_ofTop (o : Manifold.Orientation I M (Fin n))
   exact congrArg _ (compactlySupportedClosedForms.coe_coe_mpullback _ _ _ n φ)
 
 /-- Integration on compactly supported cohomology commutes with extension by zero from an open
-subset `U` into `M`: `∫_M ext x = ∫_U x` for the orientation restricted to `U`. -/
+subset {lean}`U` into {lean}`M`: $`\int_M \operatorname{ext}(x) = \int_U x` for the orientation
+restricted to {lean}`U`. -/
 @[simp]
 theorem integral_extendByZeroTop (o : Manifold.Orientation I M (Fin n)) (U : Opens M)
     [SigmaCompactSpace U] (x : compactlySupportedDeRhamCohomology I U n) :
@@ -333,9 +346,10 @@ theorem integral_map_diffeomorph
 end compactlySupportedDeRhamCohomology
 
 variable (I M) in
-/-- The Poincaré pairing `H^k_dR(M) → H^l_c(M) → ℝ` on an oriented boundaryless manifold of
-dimension `k + l`, sending classes `[φ]` and `[ψ]` to `∫_M φ ∧ ψ`. It is the wedge product
-`H^k_dR(M) → H^l_c(M) → H^(k+l)_c(M)` followed by integration. -/
+/-- The Poincaré pairing $`H^k_{dR}(M) \to H^l_c(M) \to \mathbb{R}` on an oriented boundaryless
+manifold of dimension $`k + l`, sending classes $`[\varphi]` and $`[\psi]` to
+$`\int_M \varphi \land \psi`. It is the wedge product $`H^k_{dR}(M) \to H^l_c(M) \to H^{k+l}_c(M)`
+followed by integration. -/
 def poincarePairing (o : Manifold.Orientation I M (Fin (k + l))) :
     deRhamCohomology I M k →ₗ[ℝ] compactlySupportedDeRhamCohomology I M l →ₗ[ℝ] ℝ :=
   (compactlySupportedDeRhamCohomology.wedge I M k l).compr₂
@@ -349,8 +363,8 @@ theorem poincarePairing_apply (o : Manifold.Orientation I M (Fin (k + l)))
         (compactlySupportedDeRhamCohomology.wedge I M k l x y) :=
   (rfl)
 
-/-- The Poincaré pairing of the classes of a closed form `φ` and a compactly supported closed
-form `ψ` is `∫_M φ ∧ ψ`. -/
+/-- The Poincaré pairing of the classes of a closed form {lean}`φ` and a compactly supported closed
+form {lean}`ψ` is $`\int_M \varphi \land \psi`. -/
 @[simp]
 theorem poincarePairing_mk (o : Manifold.Orientation I M (Fin (k + l)))
     (φ : closedForms I M k) (ψ : compactlySupportedClosedForms I M l) :
@@ -361,10 +375,11 @@ theorem poincarePairing_mk (o : Manifold.Orientation I M (Fin (k + l)))
     compactlySupportedDeRhamCohomology.integral_mk, SmoothForm.coe_wedge]
 
 omit [SigmaCompactSpace M] in
-/-- **The Poincaré pairing intertwines restriction and extension by zero.** For open subsets
-`U ≤ W` of an oriented boundaryless manifold of dimension `k + l`, a de Rham class `x` on `W` and
-a compactly supported class `y` on `U`, `⟨x, ext y⟩_W = ⟨x|_U, y⟩_U` for the orientations
-restricted from `M`. -/
+/-- *The Poincaré pairing intertwines restriction and extension by zero.* For open subsets
+$`U \le W` of an oriented boundaryless manifold of dimension $`k + l`, a de Rham class {lean}`x` on
+{lean}`W` and a compactly supported class {lean}`y` on {lean}`U`,
+$`\langle x, \operatorname{ext}(y)\rangle_W = \langle x|_U, y\rangle_U` for the orientations
+restricted from {lean}`M`. -/
 theorem poincarePairing_extendByZero (o : Manifold.Orientation I M (Fin (k + l))) {U W : Opens M}
     [SigmaCompactSpace U] [SigmaCompactSpace W] (h : U ≤ W) (x : deRhamCohomology I W k)
     (y : compactlySupportedDeRhamCohomology I U l) :
@@ -387,8 +402,9 @@ variable {H' N : Type*} [TopologicalSpace H'] {J : ModelWithCorners ℝ E H'} [T
   [ChartedSpace H' N] [IsManifold J ∞ N] [BoundarylessManifold J N] [T2Space N]
   [SigmaCompactSpace N]
 
-/-- **Naturality of the Poincaré pairing.** An orientation-preserving diffeomorphism `Φ : M ≃ N`
-intertwines the Poincaré pairings: `⟨Φ^* x, Φ^* y⟩_M = ⟨x, y⟩_N`. -/
+/-- *Naturality of the Poincaré pairing.* An orientation-preserving diffeomorphism
+$`\Phi : M \simeq N` intertwines the Poincaré pairings:
+$`\langle \Phi^* x, \Phi^* y\rangle_M = \langle x, y\rangle_N`. -/
 theorem poincarePairing_map_map (o : Manifold.Orientation I M (Fin (k + l)))
     (o' : Manifold.Orientation J N (Fin (k + l))) (Φ : M ≃ₘ⟮I, J⟯ N)
     (hΦ : ∀ x, o.IsOrientationPreservingAt o' Φ x) (x : deRhamCohomology J N k)
@@ -407,9 +423,9 @@ theorem poincarePairing_map_map (o : Manifold.Orientation I M (Fin (k + l)))
     Φ.toHomeomorph.isOpenEmbedding.integralTopForm_mpullback_of_isOrientationPreservingAt
       hΦ (fun y _ ↦ ⟨Φ.symm y, Φ.apply_symm_apply y⟩)
 
-/-- **Poincaré duality is invariant under orientation-preserving diffeomorphisms.** If
-`Φ : M ≃ N` preserves the orientations `o` of `M` and `o'` of `N`, the Poincaré pairing of `M` is
-bijective exactly when that of `N` is. -/
+/-- *Poincaré duality is invariant under orientation-preserving diffeomorphisms.* If
+$`\Phi : M \simeq N` preserves the orientations {lean}`o` of {lean}`M` and {lean}`o'` of {lean}`N`,
+the Poincaré pairing of {lean}`M` is bijective exactly when that of {lean}`N` is. -/
 theorem bijective_poincarePairing_iff_of_diffeomorph
     (o : Manifold.Orientation I M (Fin (k + l))) (o' : Manifold.Orientation J N (Fin (k + l)))
     (Φ : M ≃ₘ⟮I, J⟯ N) (hΦ : ∀ x, o.IsOrientationPreservingAt o' Φ x) :
@@ -429,11 +445,12 @@ theorem bijective_poincarePairing_iff_of_diffeomorph
 
 end Diffeomorph
 
-/-- **The integral of a wedge square depends only on the de Rham class**: on an oriented
-boundaryless manifold of dimension `k + k`, compactly supported `k`-forms `φ` and `ψ` with
-`φ` closed and `ψ - φ` exact satisfy `∫_M ψ ∧ ψ = ∫_M φ ∧ φ`. The primitive of `ψ - φ`
-need not be compactly supported. For the curvature forms of two connections on a line bundle
-over a closed four-manifold, this is the independence of `∫_M F ∧ F` from the connection. -/
+/-- *The integral of a wedge square depends only on the de Rham class*: on an oriented boundaryless
+manifold of dimension $`k + k`, compactly supported {lean}`k`-forms {lean}`φ` and {lean}`ψ` with
+{lean}`φ` closed and $`\psi - \varphi` exact satisfy
+$`\int_M \psi \land \psi = \int_M \varphi \land \varphi`. The primitive of $`\psi - \varphi` need
+not be compactly supported. For the curvature forms of two connections on a line bundle over a
+closed four-manifold, this is the independence of $`\int_M F \land F` from the connection. -/
 theorem integralTopForm_wedge_self_eq_of_sub_mem_exactForms
     (o : Manifold.Orientation I M (Fin (k + k))) {φ ψ : SmoothForm I M ℝ k}
     (hφ : φ ∈ compactlySupportedClosedForms I M k)
@@ -472,8 +489,9 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   [ChartedSpace H M] [IsManifold I ∞ M] [BoundarylessManifold I M]
   [T2Space M] [CompactSpace M] {n : ℕ}
 
-/-- Integration `H^n_dR(M) → ℝ` on a compact oriented boundaryless manifold: on a compact manifold
-de Rham cohomology is compactly supported de Rham cohomology, on which integration is defined. -/
+/-- Integration $`H^n_{dR}(M) \to \mathbb{R}` on a compact oriented boundaryless manifold: on a
+compact manifold de Rham cohomology is compactly supported de Rham cohomology, on which integration
+is defined. -/
 def integral (o : Manifold.Orientation I M (Fin n)) : deRhamCohomology I M n →ₗ[ℝ] ℝ :=
   compactlySupportedDeRhamCohomology.integral o ∘ₗ (LinearEquiv.ofBijective _
     (compactlySupportedDeRhamCohomology.toDeRhamCohomology_bijective I n)).symm.toLinearMap

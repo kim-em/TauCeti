@@ -15,38 +15,43 @@ import TauCeti.Geometry.Manifold.DifferentialForm.Integration.Regularity
 import TauCeti.Geometry.Manifold.Instances.OnePoint.FubiniStudy
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 import TauCeti.Geometry.Manifold.Riemannian.Sphere.Stereographic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The area of the unit two-sphere
 
-For an orientation `o` of `ℝ³ = EuclideanSpace ℝ (Fin 3)`, the outward-normal top form
-`o.sphereVolumeForm` of the unit sphere `S²` sends two tangent vectors `a, b` at `u` to
-`vol(u, a, b)`. For the standard orientation this is the triple product
-`u ⬝ᵥ (a ⨯₃ b)` (`EuclideanSpace.volumeForm_basisFun_orientation_three`), the area form of the
-round sphere. This file proves that its integral over `S²` with the outward-normal orientation is
-the area `4π` of the unit sphere (`Orientation.integralTopForm_sphereOrientation_sphereVolumeForm`),
-for either orientation of `ℝ³`.
+For an orientation $`o` of $`\mathbb{R}^3` = {lean}`EuclideanSpace ℝ (Fin 3)`, the outward-normal
+top form of the unit sphere $`S^2`, {name}`Orientation.sphereVolumeForm` applied to $`o`, sends two
+tangent vectors $`a, b` at $`u` to $`\operatorname{vol}(u, a, b)`. For the standard orientation
+this is the triple product $`u \cdot (a \times b)`
+({name}`EuclideanSpace.volumeForm_basisFun_orientation_three`), the area form of the round sphere.
+This file proves that its integral over $`S^2` with the outward-normal orientation is the area
+$`4\pi` of the unit sphere
+({forward}`Orientation.integralTopForm_sphereOrientation_sphereVolumeForm`), for either orientation
+of $`\mathbb{R}^3`.
 
 The integral is computed through inverse stereographic projection from the south pole,
 
-`q(x, y) = (2x, 2y, 1 - x² - y²) / (1 + x² + y²)`,
+$`q(x, y) = (2x, 2y, 1 - x^2 - y^2) / (1 + x^2 + y^2)`,
 
-Mathlib's `stereoInvFunAux` from `(0, 0, -1)` read on the equatorial plane through
-`(x, y) ↦ (2x, 2y, 0)`. It is a smooth injective parametrization of the sphere minus the south
-pole. Its derivative is given by `TauCeti.fderiv_stereoInvFunAux_apply`, and in coordinates the
-triple product of `q` with its two partial derivatives is `4 / (1 + x² + y²)²`. This is positive,
-so `q` is positively oriented for the outward normal, and the integral of the area form is the
-integral of this density over the plane. The density is `4π` times the Fubini–Study density,
-whose total integral is one (`OnePoint.integral_fubiniStudyDensity`).
+Mathlib's {name}`stereoInvFunAux` from $`(0, 0, -1)` read on the equatorial plane through
+$`(x, y) \mapsto (2x, 2y, 0)`. It is a smooth injective parametrization of the sphere minus the
+south pole. Its derivative is given by {name}`TauCeti.fderiv_stereoInvFunAux_apply`, and in
+coordinates the triple product of $`q` with its two partial derivatives is $`4 / (1 + x^2 + y^2)^2`.
+This is positive, so $`q` is positively oriented for the outward normal, and the integral of the
+area form is the integral of this density over the plane. The density is $`4\pi` times the
+Fubini–Study density, whose total integral is one ({name}`OnePoint.integral_fubiniStudyDensity`).
 
 ## Main results
 
-* `Orientation.integralTopForm_sphereOrientation_sphereVolumeForm`: the outward-normal area form
-  of the unit sphere of `ℝ³` integrates to `4π`.
+* {forward}`Orientation.integralTopForm_sphereOrientation_sphereVolumeForm`: the outward-normal area
+  form of the unit sphere of $`\mathbb{R}^3` integrates to $`4\pi`.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+* John M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
   Springer, 2013, Chapter 15 (the outward-normal orientation and the Riemannian volume form of a
   hypersurface) and Chapter 16 (integration over parametrizations).
 -/
@@ -68,13 +73,13 @@ namespace TauCeti
 
 /-! ### Inverse stereographic projection from the south pole -/
 
-/-- The coordinates `(2x, 2y, 1 - x² - y²) / (1 + x² + y²)` of inverse stereographic projection
+/-- The coordinates $`(2x, 2y, 1 - x^2 - y^2) / (1 + x^2 + y^2)` of inverse stereographic projection
 from the south pole. -/
 private def stereoVec (x y : ℝ) : Fin 3 → ℝ :=
   ![2 * x / (1 + x ^ 2 + y ^ 2), 2 * y / (1 + x ^ 2 + y ^ 2),
     (1 - x ^ 2 - y ^ 2) / (1 + x ^ 2 + y ^ 2)]
 
-/-- The south pole `(0, 0, -1)` of the unit sphere, as a vector of `ℝ³`. -/
+/-- The south pole $`(0, 0, -1)` of the unit sphere, as a vector of $`\mathbb{R}^3`. -/
 private def southPoleVec : ℝ³ :=
   WithLp.toLp 2 ![0, 0, -1]
 
@@ -82,7 +87,7 @@ private theorem norm_southPoleVec : ‖southPoleVec‖ = 1 := by
   rw [southPoleVec, EuclideanSpace.norm_eq, Real.sqrt_eq_one]
   simp [Fin.sum_univ_three]
 
-/-- The linear map `z ↦ (2 z₀, 2 z₁, 0)` onto the plane orthogonal to the south pole. -/
+/-- The linear map $`z \mapsto (2 z_0, 2 z_1, 0)` onto the plane orthogonal to the south pole. -/
 private def planeEmbed : ℝ² →L[ℝ] ℝ³ :=
   LinearMap.toContinuousLinearMap
     { toFun z := WithLp.toLp 2 ![2 * z 0, 2 * z 1, 0]
@@ -98,13 +103,13 @@ private theorem norm_planeEmbed_sq (z : ℝ²) : ‖planeEmbed z‖ ^ 2 = 4 * (z
   simp [planeEmbed_apply, Fin.sum_univ_three]
   ring
 
-/-- Inverse stereographic projection from the south pole, as a map `ℝ² → ℝ³`: Mathlib's
-`stereoInvFunAux` from the south pole, after the identification `z ↦ (2 z₀, 2 z₁, 0)` of `ℝ²` with
-the equatorial plane. -/
+/-- Inverse stereographic projection from the south pole, as a map $`\mathbb{R}^2 \to \mathbb{R}^3`:
+Mathlib's {name}`stereoInvFunAux` from the south pole, after the identification
+$`z \mapsto (2 z_0, 2 z_1, 0)` of $`\mathbb{R}^2` with the equatorial plane. -/
 private def stereoParam (z : ℝ²) : ℝ³ :=
   stereoInvFunAux southPoleVec (planeEmbed z)
 
-/-- In coordinates, `stereoParam z = (2x, 2y, 1 - x² - y²) / (1 + x² + y²)`. -/
+/-- In coordinates, $`\operatorname{stereoParam}(z) = (2x, 2y, 1 - x^2 - y^2) / (1 + x^2 + y^2)`. -/
 private theorem stereoParam_eq (z : ℝ²) :
     stereoParam z = WithLp.toLp 2 (stereoVec (z 0) (z 1)) := by
   have hs : 1 + z 0 ^ 2 + z 1 ^ 2 ≠ 0 := by positivity
@@ -138,7 +143,7 @@ private theorem fderiv_stereoParam_apply (z a : ℝ²) :
   rw [h.fderiv, ContinuousLinearMap.comp_apply]
 
 /-- The triple product of the parametrization with its two partial derivatives is the area
-density `4 / (1 + x² + y²)²`. -/
+density $`4 / (1 + x^2 + y^2)^2`. -/
 private theorem dotProduct_cross_fderiv_stereoParam (z : ℝ²) :
     (stereoParam z).ofLp ⬝ᵥ (fderiv ℝ stereoParam z (EuclideanSpace.single 0 1)).ofLp ⨯₃
       (fderiv ℝ stereoParam z (EuclideanSpace.single 1 1)).ofLp =
@@ -167,7 +172,7 @@ private theorem mvfderiv_coe_mfderiv_stereoSphere (z : ℝ²) (v : TangentSpace 
       (mvfderiv_eq_fderiv_apply stereoParam z v)
 
 /-- On the derivatives of the parametrization, the area form is the density
-`4 / (1 + x² + y²)²`. -/
+$`4 / (1 + x^2 + y^2)^2`. -/
 private theorem sphereVolumeForm_mfderiv_stereoSphere (z : ℝ²) :
     (EuclideanSpace.basisFun (Fin 3) ℝ).toBasis.orientation.sphereVolumeForm.val (stereoSphere z)
       (fun i ↦ mfderiv 𝓘(ℝ, ℝ²) (𝓡 2) stereoSphere z
@@ -239,8 +244,8 @@ private theorem map_stereoDerivEquiv_orientation (z : ℝ²) :
 
 /-! ### The image of the parametrization -/
 
-/-- The identification `z ↦ (2 z₀, 2 z₁, 0)` of `ℝ²` with the plane orthogonal to the south
-pole. -/
+/-- The identification $`z \mapsto (2 z_0, 2 z_1, 0)` of $`\mathbb{R}^2` with the plane orthogonal
+to the south pole. -/
 private def planeMk (z : ℝ²) : (ℝ ∙ southPoleVec)ᗮ :=
   ⟨planeEmbed z, planeEmbed_mem_orthogonal z⟩
 
@@ -262,7 +267,7 @@ private theorem surjective_planeMk : Function.Surjective planeMk := by
   fin_cases i <;> simp [planeMk, planeEmbed_apply, hw2, mul_div_cancel₀]
 
 /-- The parametrization is Mathlib's inverse stereographic projection from the south pole, read
-on `ℝ²` through `planeMk`. -/
+on $`\mathbb{R}^2` through {name}`planeMk`. -/
 private theorem stereoSphere_eq_comp :
     stereoSphere = (stereographic norm_southPoleVec).symm ∘ planeMk :=
   rfl
@@ -271,7 +276,7 @@ private theorem injective_stereoSphere : Function.Injective stereoSphere := by
   rw [stereoSphere_eq_comp]
   exact (isOpenEmbedding_stereographic_symm norm_southPoleVec).injective.comp injective_planeMk
 
-/-- The south pole `(0, 0, -1)` of the unit sphere. -/
+/-- The south pole $`(0, 0, -1)` of the unit sphere. -/
 private def southPole : S² :=
   ⟨southPoleVec, mem_sphere_zero_iff_norm.2 norm_southPoleVec⟩
 
@@ -283,8 +288,8 @@ private theorem range_stereoSphere : Set.range stereoSphere = {southPole}ᶜ := 
 
 /-! ### The area -/
 
-/-- The area density `4 / (1 + x² + y²)²` integrates to `4π` over the plane: it is `4π` times
-the Fubini–Study density. -/
+/-- The area density $`4 / (1 + x^2 + y^2)^2` integrates to $`4\pi` over the plane: it is $`4\pi`
+times the Fubini–Study density. -/
 private theorem integral_stereoDensity :
     ∫ z : ℝ², 4 / (1 + z 0 ^ 2 + z 1 ^ 2) ^ 2 = 4 * Real.pi := by
   have hn (z : ℝ²) : 1 + z 0 ^ 2 + z 1 ^ 2 = 1 + ‖z‖ ^ 2 := by
@@ -298,7 +303,7 @@ private theorem integral_stereoDensity :
   simp_rw [h]
   rw [integral_const_mul, OnePoint.integral_fubiniStudyDensity, mul_one]
 
-/-- The outward-normal area form of the standard orientation integrates to `4π`. -/
+/-- The outward-normal area form of the standard orientation integrates to $`4\pi`. -/
 private theorem integralTopForm_sphereVolumeForm_basisFun :
     integralTopForm (EuclideanSpace.basisFun (Fin 3) ℝ).toBasis.orientation.sphereOrientation
       (EuclideanSpace.basisFun (Fin 3) ℝ).toBasis.orientation.sphereVolumeForm.val =
@@ -326,9 +331,9 @@ private theorem integralTopForm_sphereVolumeForm_basisFun :
 
 end TauCeti
 
-/-- **The area of the unit sphere is `4π`.** For either orientation `o` of `ℝ³`, the
-outward-normal area form `(a, b) ↦ vol(u, a, b)` of the unit sphere integrates to `4π` over the
-sphere with its outward-normal orientation. -/
+/-- *The area of the unit sphere is $`4\pi`.* For either orientation {lean}`o` of $`\mathbb{R}^3`,
+the outward-normal area form $`(a, b) \mapsto \operatorname{vol}(u, a, b)` of the unit sphere
+integrates to $`4\pi` over the sphere with its outward-normal orientation. -/
 theorem Orientation.integralTopForm_sphereOrientation_sphereVolumeForm
     (o : Orientation ℝ ℝ³ (Fin 3)) :
     TauCeti.integralTopForm o.sphereOrientation o.sphereVolumeForm.val = 4 * Real.pi := by

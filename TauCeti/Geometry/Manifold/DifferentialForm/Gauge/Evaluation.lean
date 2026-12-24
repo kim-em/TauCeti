@@ -7,51 +7,60 @@ module
 
 public import TauCeti.Geometry.Manifold.DifferentialForm.Gauge.Stabilizer
 import TauCeti.Geometry.Manifold.DifferentialForm.LinearUniqueness
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Parallel sections and based gauge transformations are determined by one value
 
-Let `𝔨` be a real normed space with a continuous bilinear bracket `β`, for instance a Lie algebra,
-and let `A` be a `𝔨`-valued one-form on a preconnected manifold `M`, the connection `d + A` of the
-trivial bundle. A `𝔨`-valued function `ξ` is parallel for the covariant derivative
-`d_A ξ = dξ + [A, ξ]` (`TauCeti.gaugeCovariantDeriv`) when `d_A ξ = 0`, that is, when it solves the
-linear first-order equation `dξ = -[A, ξ]`. By uniqueness for such equations
-(`TauCeti.eq_of_mvfderiv_eq_clm_apply`), a parallel section is determined by its value at any
-single point `x₀` (`TauCeti.eq_of_gaugeCovariantDeriv_eq_zero`). So evaluation at `x₀`
-(`TauCeti.kerGaugeCovariantDerivEval`) embeds the space `H⁰_A` of parallel sections in `𝔨`: for
-finite-dimensional `𝔨`, the space `H⁰_A` is finite-dimensional
-(`TauCeti.finiteDimensional_ker_gaugeCovariantDeriv`) with `dim H⁰_A ≤ dim 𝔨`
-(`TauCeti.finrank_ker_gaugeCovariantDeriv_le`), however large `M` is.
+Let $`\mathfrak{k}` be a real normed space with a continuous bilinear bracket $`\beta`, for instance
+a Lie algebra, and let $`A` be a $`\mathfrak{k}`-valued one-form on a preconnected manifold $`M`,
+the connection $`d + A` of the trivial bundle. A $`\mathfrak{k}`-valued function $`\xi` is parallel
+for the covariant derivative $`d_A \xi = d\xi + [A, \xi]` ({name}`TauCeti.gaugeCovariantDeriv`) when
+$`d_A \xi = 0`, that is, when it solves the linear first-order equation $`d\xi = -[A, \xi]`. By
+uniqueness for such equations ({name}`TauCeti.eq_of_mvfderiv_eq_clm_apply`), a parallel section is
+determined by its value at any single point $`x_0`
+({forward}`TauCeti.eq_of_gaugeCovariantDeriv_eq_zero`). So evaluation at $`x_0`
+({forward}`TauCeti.kerGaugeCovariantDerivEval`) embeds the space $`H^0_A` of parallel sections in
+$`\mathfrak{k}`: for finite-dimensional $`\mathfrak{k}`, the space $`H^0_A` is finite-dimensional
+({forward}`TauCeti.finiteDimensional_ker_gaugeCovariantDeriv`) with
+$`\dim H^0_A \le \dim \mathfrak{k}` ({forward}`TauCeti.finrank_ker_gaugeCovariantDeriv_le`), however
+large $`M` is.
 
-For the gauge group `C^∞(M, 𝔸)ˣ` of a normed algebra `𝔸`, acting on connections by
-`g · A = g A g⁻¹ - (dg) g⁻¹` (`TauCeti.mgaugeAction`), the stabilizer of `A` consists of the gauge
-transformations that are parallel for the commutator bracket
-(`TauCeti.mgaugeAction_eq_self_iff`), and the constant gauge transformation `1` is one of them.
-Hence a **based** gauge transformation, one with `g x₀ = 1`, fixing a connection is the identity
-(`TauCeti.eq_one_of_mgaugeAction_eq_self`). Equivalently, two gauge transformations with the same
-value at `x₀` that move `A` to the same connection are equal
-(`TauCeti.eq_of_mgaugeAction_eq_mgaugeAction`): the based gauge group acts freely on the
-connections, and evaluation at `x₀` embeds the stabilizer of every connection in `𝔸ˣ`. This
-freeness does not depend on flatness or irreducibility of the connection.
+For the gauge group $`C^{\infty}(M, \mathbb{A})^x` of a normed algebra $`\mathbb{A}`, acting on
+connections by $`g \cdot A = g A g^{-1} - (dg) g^{-1}` ({name}`TauCeti.mgaugeAction`), the
+stabilizer of $`A` consists of the gauge transformations that are parallel for the commutator
+bracket ({name}`TauCeti.mgaugeAction_eq_self_iff`), and the constant gauge transformation $`1` is
+one of them. Hence a *based* gauge transformation, one with $`g x_0 = 1`, fixing a connection is the
+identity ({forward}`TauCeti.eq_one_of_mgaugeAction_eq_self`). Equivalently, two gauge
+transformations with the same value at $`x_0` that move $`A` to the same connection are equal
+({forward}`TauCeti.eq_of_mgaugeAction_eq_mgaugeAction`): the based gauge group acts freely on the
+connections, and evaluation at $`x_0` embeds the stabilizer of every connection in $`\mathbb{A}^x`.
+This freeness does not depend on flatness or irreducibility of the connection.
 
 ## Main results
 
-* `TauCeti.eq_of_gaugeCovariantDeriv_eq_zero`: two parallel sections agreeing at a point are equal.
-* `TauCeti.kerGaugeCovariantDerivEval`, `TauCeti.kerGaugeCovariantDerivEval_injective`: evaluation
-  at a point, an injective linear map from `H⁰_A` to `𝔨`.
-* `TauCeti.finiteDimensional_ker_gaugeCovariantDeriv`,
-  `TauCeti.finrank_ker_gaugeCovariantDeriv_le`: evaluation at a point embeds the parallel sections
-  in `𝔨`, so `H⁰_A` is finite-dimensional with `dim H⁰_A ≤ dim 𝔨`.
-* `TauCeti.eq_one_of_mgaugeAction_eq_self`: a based gauge transformation fixing a connection is the
-  identity.
-* `TauCeti.eq_of_mgaugeAction_eq_mgaugeAction`: the based gauge group acts freely on connections.
+* {forward}`TauCeti.eq_of_gaugeCovariantDeriv_eq_zero`: two parallel sections agreeing at a point
+  are equal.
+* {forward}`TauCeti.kerGaugeCovariantDerivEval`,
+  {forward}`TauCeti.kerGaugeCovariantDerivEval_injective`: evaluation at a point, an injective
+  linear map from $`H^0_A` to $`\mathfrak{k}`.
+* {forward}`TauCeti.finiteDimensional_ker_gaugeCovariantDeriv`,
+  {forward}`TauCeti.finrank_ker_gaugeCovariantDeriv_le`: evaluation at a point embeds the parallel
+  sections in $`\mathfrak{k}`, so $`H^0_A` is finite-dimensional with
+  $`\dim H^0_A \le \dim \mathfrak{k}`.
+* {forward}`TauCeti.eq_one_of_mgaugeAction_eq_self`: a based gauge transformation fixing a
+  connection is the identity.
+* {forward}`TauCeti.eq_of_mgaugeAction_eq_mgaugeAction`: the based gauge group acts freely on
+  connections.
 
 ## References
 
 * J. Huebschmann, *The singularities of Yang–Mills connections for bundles on a surface. I. The
   local model*, Math. Z. 220 (1995), 595–609, arXiv:dg-ga/9411006, §2, p. 8 (a based gauge
   transformation fixing a connection is the identity).
-* M. F. Atiyah and R. Bott, *The Yang–Mills equations over Riemann surfaces*, Philos. Trans.
+* M. F. Atiyah and R. Bott, _The Yang–Mills equations over Riemann surfaces_, Philos. Trans.
   Roy. Soc. London Ser. A 308 (1983), 523–615, Section 6 (stabilizers of connections and the
   based gauge group).
 -/
@@ -75,8 +84,8 @@ section Parallel
 variable {𝔨 : Type*} [NormedAddCommGroup 𝔨] [NormedSpace ℝ 𝔨] (β : 𝔨 →L[ℝ] 𝔨 →L[ℝ] 𝔨)
   {A : SmoothForm I M 𝔨 1}
 
-/-- A parallel section `ξ` of `d_A` solves the linear equation `dξ = -β(A)ξ`, whose coefficient is
-the one-form `-β(A)` with values in the endomorphisms of `𝔨`. -/
+/-- A parallel section {lean}`ξ` of $`d_A` solves the linear equation $`d\xi = -\beta(A)\xi`, whose
+coefficient is the one-form $`-\beta(A)` with values in the endomorphisms of {lean}`𝔨`. -/
 private theorem mvfderiv_eq_of_gaugeCovariantDeriv_eq_zero {ξ : SmoothForm I M 𝔨 0}
     (hξ : gaugeCovariantDeriv β A ξ = 0) (x : M) (v : TangentSpace I x) :
     mvfderiv I (fun y ↦ ξ.val y 0) x v = RoughForm.mapCoeff (-β) A.val x ![v] (ξ.val x 0) := by
@@ -86,9 +95,9 @@ private theorem mvfderiv_eq_of_gaugeCovariantDeriv_eq_zero {ξ : SmoothForm I M 
   simp only [RoughForm.mapCoeff_apply, neg_apply]
   exact eq_neg_iff_add_eq_zero.2 h
 
-/-- **Parallel sections are determined by one value.** On a preconnected manifold, two `𝔨`-valued
-functions that are parallel for the covariant derivative `d_A ξ = dξ + [A, ξ]` and agree at one
-point are equal. -/
+/-- *Parallel sections are determined by one value.* On a preconnected manifold, two
+{lean}`𝔨`-valued functions that are parallel for the covariant derivative
+$`d_A \xi = d\xi + [A, \xi]` and agree at one point are equal. -/
 theorem eq_of_gaugeCovariantDeriv_eq_zero [PreconnectedSpace M] {ξ η : SmoothForm I M 𝔨 0}
     (hξ : gaugeCovariantDeriv β A ξ = 0) (hη : gaugeCovariantDeriv β A η = 0) {x₀ : M}
     (h₀ : ξ.val x₀ 0 = η.val x₀ 0) : ξ = η := by
@@ -101,8 +110,8 @@ theorem eq_of_gaugeCovariantDeriv_eq_zero [PreconnectedSpace M] {ξ η : SmoothF
   congr 1
   exact ContMDiffMap.ext fun x ↦ congr_fun hfun x
 
-/-- **Evaluation of parallel sections at a point.** The linear map sending a section `ξ` in the
-space `H⁰_A` of parallel sections of `d_A` to its value `ξ(x₀) ∈ 𝔨`. -/
+/-- *Evaluation of parallel sections at a point.* The linear map sending a section $`\xi` in the
+space $`H^0_A` of parallel sections of $`d_A` to its value $`\xi(x_0) \in \mathfrak{k}`. -/
 def kerGaugeCovariantDerivEval (A : SmoothForm I M 𝔨 1) (x₀ : M) :
     LinearMap.ker (gaugeCovariantDeriv β A) →ₗ[ℝ] 𝔨 where
   toFun ξ := (ξ : SmoothForm I M 𝔨 0).val x₀ 0
@@ -115,21 +124,22 @@ theorem kerGaugeCovariantDerivEval_apply (A : SmoothForm I M 𝔨 1) (x₀ : M)
     kerGaugeCovariantDerivEval β A x₀ ξ = (ξ : SmoothForm I M 𝔨 0).val x₀ 0 :=
   (rfl)
 
-/-- **Evaluation at a point embeds the parallel sections in `𝔨`.** On a preconnected manifold,
-evaluation at any point `x₀` is injective on the space `H⁰_A` of parallel sections of `d_A`. -/
+/-- *Evaluation at a point embeds the parallel sections in {lean}`𝔨`.* On a preconnected manifold,
+evaluation at any point {lean}`x₀` is injective on the space $`H^0_A` of parallel sections of
+$`d_A`. -/
 theorem kerGaugeCovariantDerivEval_injective [PreconnectedSpace M] (A : SmoothForm I M 𝔨 1)
     (x₀ : M) : Function.Injective (kerGaugeCovariantDerivEval β A x₀) := fun ξ η h ↦
   Subtype.ext <| eq_of_gaugeCovariantDeriv_eq_zero β ξ.property η.property h
 
-/-- On the empty manifold every form is zero, so the space `H⁰_A` of parallel sections is
+/-- On the empty manifold every form is zero, so the space $`H^0_A` of parallel sections is
 trivial. -/
 private theorem subsingleton_ker_gaugeCovariantDeriv [IsEmpty M] :
     Subsingleton (LinearMap.ker (gaugeCovariantDeriv β A)) :=
   ⟨fun _ _ ↦ Subtype.ext <| SmoothBundleForm.ext fun x ↦ isEmptyElim x⟩
 
-/-- **The parallel sections form a finite-dimensional space.** On a preconnected manifold, the
-space `H⁰_A` of sections parallel for `d_A` is finite-dimensional when `𝔨` is, since evaluation at
-a point embeds it in `𝔨`. -/
+/-- *The parallel sections form a finite-dimensional space.* On a preconnected manifold, the space
+$`H^0_A` of sections parallel for $`d_A` is finite-dimensional when {lean}`𝔨` is, since evaluation
+at a point embeds it in {lean}`𝔨`. -/
 instance finiteDimensional_ker_gaugeCovariantDeriv [PreconnectedSpace M]
     [FiniteDimensional ℝ 𝔨] : FiniteDimensional ℝ (LinearMap.ker (gaugeCovariantDeriv β A)) := by
   rcases isEmpty_or_nonempty M with hM | ⟨⟨x₀⟩⟩
@@ -137,9 +147,9 @@ instance finiteDimensional_ker_gaugeCovariantDeriv [PreconnectedSpace M]
     infer_instance
   · exact Module.Finite.of_injective _ (kerGaugeCovariantDerivEval_injective β A x₀)
 
-/-- **The parallel sections form a space of dimension at most `dim 𝔨`.** On a preconnected
-manifold, the space `H⁰_A` of sections parallel for `d_A` embeds in `𝔨` by evaluation at a
-point. -/
+/-- *The parallel sections form a space of dimension at most $`\dim \mathfrak{k}`.* On a
+preconnected manifold, the space $`H^0_A` of sections parallel for $`d_A` embeds in {lean}`𝔨` by
+evaluation at a point. -/
 theorem finrank_ker_gaugeCovariantDeriv_le [PreconnectedSpace M] [FiniteDimensional ℝ 𝔨] :
     Module.finrank ℝ (LinearMap.ker (gaugeCovariantDeriv β A)) ≤ Module.finrank ℝ 𝔨 := by
   rcases isEmpty_or_nonempty M with hM | ⟨⟨x₀⟩⟩
@@ -155,8 +165,8 @@ section Based
 
 variable {𝔸 : Type*} [NormedRing 𝔸] [NormedAlgebra ℝ 𝔸] [ContMDiffRing 𝓘(ℝ, 𝔸) ∞ 𝔸]
 
-/-- **A based gauge transformation fixing a connection is the identity.** On a preconnected
-manifold, a gauge transformation `g` with `g · A = A` and `g x₀ = 1` is `1`. -/
+/-- *A based gauge transformation fixing a connection is the identity.* On a preconnected
+manifold, a gauge transformation {lean}`g` with $`g \cdot A = A` and $`g x_0 = 1` is $`1`. -/
 theorem eq_one_of_mgaugeAction_eq_self [PreconnectedSpace M] {g : (C^∞⟮I, M; 𝓘(ℝ, 𝔸), 𝔸⟯)ˣ}
     {A : SmoothForm I M 𝔸 1} (hg : mgaugeAction g A = A) {x₀ : M}
     (h₀ : (g : C^∞⟮I, M; 𝓘(ℝ, 𝔸), 𝔸⟯) x₀ = 1) : g = 1 := by
@@ -168,9 +178,10 @@ theorem eq_one_of_mgaugeAction_eq_self [PreconnectedSpace M] {g : (C^∞⟮I, M;
   simpa only [SmoothForm.coe_ofFunction, RoughForm.ofFunction_apply] using
     congrArg (fun φ : SmoothForm I M 𝔸 0 ↦ φ.val x 0) h
 
-/-- **The based gauge group acts freely on connections.** On a preconnected manifold, two gauge
-transformations that agree at a point `x₀` and send a connection `A` to the same connection are
-equal. In particular evaluation at `x₀` is injective on the stabilizer of `A`. -/
+/-- *The based gauge group acts freely on connections.* On a preconnected manifold, two gauge
+transformations that agree at a point {lean}`x₀` and send a connection {lean}`A` to the same
+connection are equal. In particular evaluation at {lean}`x₀` is injective on the stabilizer of
+{lean}`A`. -/
 theorem eq_of_mgaugeAction_eq_mgaugeAction [PreconnectedSpace M]
     {g h : (C^∞⟮I, M; 𝓘(ℝ, 𝔸), 𝔸⟯)ˣ} {A : SmoothForm I M 𝔸 1}
     (hgh : mgaugeAction g A = mgaugeAction h A) {x₀ : M}

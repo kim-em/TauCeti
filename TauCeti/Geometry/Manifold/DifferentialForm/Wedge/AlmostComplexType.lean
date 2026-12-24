@@ -8,37 +8,42 @@ module
 public import TauCeti.Geometry.Manifold.DifferentialForm.AlmostComplexType
 public import TauCeti.Geometry.Manifold.DifferentialForm.Wedge.MapCoeff
 public import TauCeti.Topology.Algebra.Module.Alternating.Wedge.AlmostComplexType
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `(p,q)` type of wedge products of smooth forms on an almost complex manifold
+# The $`(p,q)` type of wedge products of smooth forms on an almost complex manifold
 
-Let `J` be a smooth almost complex structure on a manifold `M`. This file shows that the type
+Let $`J` be a smooth almost complex structure on a manifold $`M`. This file shows that the type
 decomposition of complex-valued smooth forms is compatible with the paired wedge
-`TauCeti.SmoothForm.wedgeWith μ` for every complex-bilinear pairing `μ` of the coefficients, by
-applying the fibrewise statements of
-`TauCeti.Topology.Algebra.Module.Alternating.Wedge.AlmostComplexType` in every tangent space.
+{name}`TauCeti.SmoothForm.wedgeWith` μ for every complex-bilinear pairing $`\mu` of the
+coefficients, by applying the fibrewise statements of
+{module}`TauCeti.Topology.Algebra.Module.Alternating.Wedge.AlmostComplexType` in every tangent
+space.
 
-The derivation of smooth forms along a smooth endomorphism field `A` of the tangent bundle is a
-derivation of the paired wedge, for every continuous real-bilinear pairing. For `A = J` and a
-complex-bilinear pairing, it follows that the wedge of smooth forms of types `(p,q)` and
-`(p',q')` has type `(p + p', q + q')`, and that the type-`(P,Q)` component of a wedge is the sum
-of the wedges of the type components of the factors whose types add up to `(P,Q)`.
+The derivation of smooth forms along a smooth endomorphism field $`A` of the tangent bundle is a
+derivation of the paired wedge, for every continuous real-bilinear pairing. For $`A = J` and a
+complex-bilinear pairing, it follows that the wedge of smooth forms of types $`(p,q)` and
+$`(p',q')` has type $`(p + p', q + q')`, and that the type-$`(P,Q)` component of a wedge is the sum
+of the wedges of the type components of the factors whose types add up to $`(P,Q)`.
 
 ## Main declarations
 
-* `ContMDiffSection.alternatingDerivation_wedgeWith`: the Leibniz rule for the derivation along a
-  smooth endomorphism field.
-* `TauCeti.SmoothForm.IsOfType.wedgeWith`: types add under the wedge of smooth forms.
-* `TauCeti.SmoothAlmostComplexStructure.wedgeWithType`: the complex-bilinear paired wedge
+* {forward}`ContMDiffSection.alternatingDerivation_wedgeWith`: the Leibniz rule for the derivation
+  along a smooth endomorphism field.
+* {forward}`TauCeti.SmoothForm.IsOfType.wedgeWith`: types add under the wedge of smooth forms.
+* {forward}`TauCeti.SmoothAlmostComplexStructure.wedgeWithType`: the complex-bilinear paired wedge
   on the submodules of type forms, with the total degree regrouped into type degrees.
-* `TauCeti.SmoothAlmostComplexStructure.typeProjection_wedgeWith`: the type components of a
+* {forward}`TauCeti.SmoothAlmostComplexStructure.typeProjection_wedgeWith`: the type components of a
   wedge of smooth forms.
-* `TauCeti.SmoothAlmostComplexStructure.covectorComplexStructure_wedge_zero_right`: right
-  `C^∞(M)`-linearity of `covectorComplexStructure`.
+* {forward}`TauCeti.SmoothAlmostComplexStructure.covectorComplexStructure_wedge_zero_right`: right
+  $`C^{\infty}(M)`-linearity of
+  {name (full := TauCeti.SmoothAlmostComplexStructure.covectorComplexStructure)}`covectorComplexStructure`.
 
 ## References
 
-* Daniel Huybrechts, *Complex Geometry: An Introduction*, Universitext, Springer, 2005,
+* Daniel Huybrechts, _Complex Geometry: An Introduction_, Universitext, Springer, 2005,
   Sections 1.2 and 2.6.
 -/
 
@@ -60,8 +65,9 @@ open TauCeti
 
 variable [IsManifold I 1 M]
 
-/-- The derivation of smooth forms along a smooth endomorphism field `A` of the tangent bundle is
-a derivation of the paired wedge: `D_A (φ ∧ ψ) = D_A φ ∧ ψ + φ ∧ D_A ψ`. -/
+/-- The derivation of smooth forms along a smooth endomorphism field {lean}`A` of the tangent bundle
+is a derivation of the paired wedge:
+$`D_A (\varphi \land \psi) = D_A \varphi \land \psi + \varphi \land D_A \psi`. -/
 theorem alternatingDerivation_wedgeWith
     (A : ContMDiffSection I (E →L[ℝ] E) ∞ fun x : M ↦ TangentSpace I x →L[ℝ] TangentSpace I x)
     (φ : SmoothForm I M F₁ k) (ψ : SmoothForm I M F₂ l) :
@@ -83,8 +89,8 @@ namespace SmoothForm
 
 variable {φ : SmoothForm I M F₁ k} {ψ : SmoothForm I M F₂ l} {p q p' q' : ℕ}
 
-/-- For a complex-bilinear pairing, the wedge of smooth forms of types `(p,q)` and `(p',q')` has
-type `(p + p', q + q')`. -/
+/-- For a complex-bilinear pairing, the wedge of smooth forms of types $`(p,q)` and $`(p',q')` has
+type $`(p + p', q + q')`. -/
 theorem IsOfType.wedgeWith (hμ₁ : ∀ (c : ℂ) a b, μ (c • a) b = c • μ a b)
     (hμ₂ : ∀ (c : ℂ) a b, μ a (c • b) = c • μ a b) (hφ : φ.IsOfType J p q)
     (hψ : ψ.IsOfType J p' q') : (wedgeWith μ φ ψ).IsOfType J (p + p') (q + q') :=
@@ -140,9 +146,9 @@ namespace SmoothAlmostComplexStructure
 
 variable (J)
 
-/-- For a complex-bilinear pairing, the type-`(P,Q)` component of the wedge of smooth forms is
-the sum of the wedges of the type-`(p,q)` component of the first factor with the type-`(p',q')`
-component of the second, over the types with `(p + p', q + q') = (P,Q)`. -/
+/-- For a complex-bilinear pairing, the type-$`(P,Q)` component of the wedge of smooth forms is
+the sum of the wedges of the type-$`(p,q)` component of the first factor with the type-$`(p',q')`
+component of the second, over the types with $`(p + p', q + q') = (P,Q)`. -/
 theorem typeProjection_wedgeWith (hμ₁ : ∀ (c : ℂ) a b, μ (c • a) b = c • μ a b)
     (hμ₂ : ∀ (c : ℂ) a b, μ a (c • b) = c • μ a b) (φ : SmoothForm I M F₁ k)
     (ψ : SmoothForm I M F₂ l) (P Q : ℕ) :
@@ -154,7 +160,7 @@ theorem typeProjection_wedgeWith (hμ₁ : ∀ (c : ℂ) a b, μ (c • a) b = c
       RoughForm.wedgeWith_apply']
     exact ContinuousLinearMap.typeProjection_pairedWedge (J.apply_apply x) hμ₁ hμ₂ _ _ P Q
 
-/-- `covectorComplexStructure J` commutes with right multiplication by smooth functions. -/
+/-- {lean}`covectorComplexStructure J` commutes with right multiplication by smooth functions. -/
 theorem covectorComplexStructure_wedge_zero_right (a : SmoothForm I M ℝ 1)
     (f : SmoothForm I M ℝ 0) :
     J.covectorComplexStructure (SmoothForm.wedge a f) =

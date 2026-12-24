@@ -12,59 +12,71 @@ import TauCeti.Geometry.Manifold.DifferentialForm.Naturality
 import TauCeti.Geometry.Manifold.ExtChartAt
 import TauCeti.Geometry.Manifold.MFDeriv.Prod
 import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pullback of differential forms along smooth families of maps
 
-Let `f : N → M → M'` be a family of maps depending jointly `C^n` on the parameter `p ∈ N` and the
-point `y ∈ M`, and let `g : N → M` be `C^m`, with `m + 1 ≤ n`. For a `C^m` form `φ` on `M'`, the
-pullbacks `(f p)^* φ` evaluated at `g p` form a section of the bundle of alternating maps on `TM`
-along `g`, and this section is `C^m` (`ContMDiffAt.mpullback_form_family`). For the constant
-family `f p = f₀` and `g = id` this is `ContMDiffAt.mpullback_form`. The form may itself vary with
-the parameter: for forms `φ p` whose section `(p, y) ↦ φ p y` is jointly `C^m`, the pullbacks
-`(f p)^* (φ p)` at `g p` again form a `C^m` section along `g`
-(`ContMDiffAt.mpullback_form_family_of_family`).
+Let $`f : N \to M \to M'` be a family of maps depending jointly $`C^n` on the parameter $`p \in N`
+and the point $`y \in M`, and let $`g : N \to M` be $`C^m`, with $`m + 1 \le n`. For a $`C^m` form
+$`\varphi` on $`M'`, the pullbacks $`(f(p))^* \varphi` evaluated at $`g(p)` form a section of the
+bundle of alternating maps on $`TM` along $`g`, and this section is $`C^m`
+({forward}`ContMDiffAt.mpullback_form_family`). For the constant family $`f p = f_0` and
+$`g = \operatorname{id}` this is {name}`ContMDiffAt.mpullback_form`. The form may itself vary with
+the parameter: for forms $`\varphi p` whose section $`(p, y) \mapsto \varphi p y` is jointly $`C^m`,
+the pullbacks $`(f(p))^* (\varphi(p))` at $`g(p)` again form a $`C^m` section along $`g`
+({forward}`ContMDiffAt.mpullback_form_family_of_family`).
 
-The main instance is the family of **slices** of a form `α` on a product `N × M`: the forms
-`α_t = ι_t^* α` on `M` pulled back along the inclusions `ι_t : y ↦ (t, y)`. They depend smoothly on
-`(t, y)` (`TauCeti.contMDiff_mpullback_prodMk_form`). So do their exterior derivatives, which are
-the slices of the exterior derivative (`TauCeti.SmoothForm.contMDiff_mextDeriv_mpullback_prodMk`).
-A smooth form on `ℝ × M` is how a smooth time-dependent family of forms on `M` is represented,
-and this joint smoothness is what makes pointwise constructions from the slices, such as Reeb and
-Moser vector fields, into smooth time-dependent vector fields. The basic example is the linear
-interpolation `α₀ + c(t) (α₁ - α₀)` of two forms (`TauCeti.SmoothForm.lineMapFamily`).
+The main instance is the family of *slices* of a form $`\alpha` on a product $`N \times M`: the
+forms $`\alpha_t = \iota_t^* \alpha` on $`M` pulled back along the inclusions
+$`\iota_t : y \mapsto (t, y)`. They depend smoothly on $`(t, y)`
+({forward}`TauCeti.contMDiff_mpullback_prodMk_form`). So do their exterior derivatives, which are
+the slices of the exterior derivative
+({forward}`TauCeti.SmoothForm.contMDiff_mextDeriv_mpullback_prodMk`). A smooth form on
+$`\mathbb{R} \times M` is how a smooth time-dependent family of forms on $`M` is represented, and
+this joint smoothness is what makes pointwise constructions from the slices, such as Reeb and Moser
+vector fields, into smooth time-dependent vector fields. The basic example is the linear
+interpolation $`\alpha_0 + c(t) (\alpha_1 - \alpha_0)` of two forms
+({forward}`TauCeti.SmoothForm.lineMapFamily`).
 
-In coordinates, the coordinate expression of a slice in a chart of `M` is that of `α` in a product
-chart, precomposed with the inclusion of the second factor (`TauCeti.inChartAt_mpullback_prodMk`).
-So for a `C^m` form `α` the coordinate expressions of the slices are jointly `C^m` in the chart
-coordinates of the parameter and the point
-(`TauCeti.IsSmoothForm.contDiffOn_inChartAt_mpullback_prodMk`).
+In coordinates, the coordinate expression of a slice in a chart of $`M` is that of $`\alpha` in a
+product chart, precomposed with the inclusion of the second factor
+({forward}`TauCeti.inChartAt_mpullback_prodMk`). So for a $`C^m` form $`\alpha` the coordinate
+expressions of the slices are jointly $`C^m` in the chart coordinates of the parameter and the point
+({forward}`TauCeti.IsSmoothForm.contDiffOn_inChartAt_mpullback_prodMk`).
 
 ## Main results
 
-* `ContMDiffAt.mpullback_form_family`: pullbacks along a jointly smooth family of maps, evaluated
-  along a smooth map, depend smoothly on the parameter.
-* `ContMDiffAt.mpullback_form_family_of_family`: the same for a jointly smooth family of forms.
-* `TauCeti.isSmoothForm_of_contMDiffAt_family`: each form of a jointly `C^n` family is `C^n`.
-* `ContMDiffAt.continuousAt_apply_curveVelocity_family_of_family`: a jointly continuous family of
-  one-forms evaluated on the velocities of a jointly `C¹` family of curves is jointly continuous in
-  the parameter and the time.
-* `TauCeti.contMDiff_mpullback_prodMk_form`: the slices `ι_t^* α` of a smooth form on `N × M` are
-  jointly smooth in `(t, y)`.
-* `TauCeti.SmoothForm.contMDiff_mpullback_prodMk`: the same for smooth pullback of smooth forms.
-* `TauCeti.SmoothForm.contMDiff_mextDeriv_mpullback_prodMk`: the exterior derivatives of the slices
-  of a smooth form on `N × M` are jointly smooth in `(t, y)`.
-* `TauCeti.inChartAt_mpullback_prodMk`: the coordinate expression of a slice of a form on `N × M`
-  in terms of that of the form in a product chart.
-* `TauCeti.IsSmoothForm.contDiffOn_inChartAt_mpullback_prodMk`: the coordinate expressions of the
-  slices of a `C^m` form on `N × M` are jointly `C^m` in the chart coordinates of the parameter and
-  the point, on the product chart target.
-* `TauCeti.SmoothForm.mpullback_prodMk_mpullback_prodMap_id`: reparametrizing a family along
-  `g × id` replaces the slice at `u` by the slice at `g u`.
-* `TauCeti.SmoothForm.lineMapFamily`, `TauCeti.SmoothForm.mpullback_prodMk_lineMapFamily`: the
-  family `t ↦ α₀ + c(t) (α₁ - α₀)` interpolating two forms, as a form on `ℝ × M`.
-* `TauCeti.mpullback_prodMk_mpullback_prodMap`: the slices of the pullback of a family along
-  `id × g` are the pullbacks along `g` of the slices.
+* {forward}`ContMDiffAt.mpullback_form_family`: pullbacks along a jointly smooth family of maps,
+  evaluated along a smooth map, depend smoothly on the parameter.
+* {forward}`ContMDiffAt.mpullback_form_family_of_family`: the same for a jointly smooth family of
+  forms.
+* {forward}`TauCeti.isSmoothForm_of_contMDiffAt_family`: each form of a jointly $`C^n` family is
+  $`C^n`.
+* {forward}`ContMDiffAt.continuousAt_apply_curveVelocity_family_of_family`: a jointly continuous
+  family of one-forms evaluated on the velocities of a jointly $`C^1` family of curves is jointly
+  continuous in the parameter and the time.
+* {forward}`TauCeti.contMDiff_mpullback_prodMk_form`: the slices $`\iota_t^* \alpha` of a smooth
+  form on $`N \times M` are jointly smooth in $`(t, y)`.
+* {forward}`TauCeti.SmoothForm.contMDiff_mpullback_prodMk`: the same for smooth pullback of smooth
+  forms.
+* {forward}`TauCeti.SmoothForm.contMDiff_mextDeriv_mpullback_prodMk`: the exterior derivatives of
+  the slices of a smooth form on $`N \times M` are jointly smooth in $`(t, y)`.
+* {forward}`TauCeti.inChartAt_mpullback_prodMk`: the coordinate expression of a slice of a form on
+  $`N \times M` in terms of that of the form in a product chart.
+* {forward}`TauCeti.IsSmoothForm.contDiffOn_inChartAt_mpullback_prodMk`: the coordinate expressions
+  of the slices of a $`C^m` form on $`N \times M` are jointly $`C^m` in the chart coordinates of the
+  parameter and the point, on the product chart target.
+* {forward}`TauCeti.SmoothForm.mpullback_prodMk_mpullback_prodMap_id`: reparametrizing a family
+  along $`g \times id` replaces the slice at $`u` by the slice at $`g(u)`.
+* {forward}`TauCeti.SmoothForm.lineMapFamily`,
+  {forward}`TauCeti.SmoothForm.mpullback_prodMk_lineMapFamily`: the family
+  $`t \mapsto \alpha_0 + c(t) (\alpha_1 - \alpha_0)` interpolating two forms, as a form on
+  $`\mathbb{R} \times M`.
+* {forward}`TauCeti.mpullback_prodMk_mpullback_prodMap`: the slices of the pullback of a family
+  along $`id \times g` are the pullbacks along $`g` of the slices.
 -/
 
 public section
@@ -88,9 +100,10 @@ variable {E H M E' H' M' EN HN N F : Type*}
   {k : ℕ} {m n : WithTop ℕ∞}
 
 omit [TopologicalSpace N] in
-/-- In fibre coordinates centred at `g p₀` and `f p₀ (g p₀)`, the pullback of `φ` along `f p` at
-`g p` precomposes the coordinates of `φ` with the coordinates of the derivative of `f p`. The
-target tangent trivialization must be valid at `f p (g p)`. -/
+/-- In fibre coordinates centred at {lean}`g p₀` and {lean}`f p₀ (g p₀)`, the pullback of {lean}`φ`
+along {lean}`f p` at {lean}`g p` precomposes the coordinates of {lean}`φ` with the coordinates of
+the derivative of {lean}`f p`. The target tangent trivialization must be valid at {lean}`f p (g p)`.
+-/
 theorem inCoordinates_mpullback_family (φ : RoughForm I' M' F k) (f : N → M → M') (g : N → M)
     (p₀ p : N)
     (hp : f p (g p) ∈ (trivializationAt E' (TangentSpace I') (f p₀ (g p₀))).baseSet) :
@@ -114,11 +127,12 @@ theorem inCoordinates_mpullback_family (φ : RoughForm I' M' F k) (f : N → M �
     ContinuousLinearMap.id_apply, inTangentCoordinates, id_eq, mpullback_apply]
     using congrArg (fun a ↦ a v) h
 
-/-- **Pullback of a smooth family of forms along a smooth family of maps.** Let `φ : N → M' → ⋯`
-be a family of forms on `M'` whose section `(p, y) ↦ φ p y` along the projection to `M'` is `C^m`
-at `(p₀, f p₀ (g p₀))`, let `f : N → M → M'` be jointly `C^n` at `(p₀, g p₀)` and `g : N → M` be
-`C^m` at `p₀`, with `m + 1 ≤ n`. Then the pullbacks `(f p)^* (φ p)` at `g p` form a `C^m` section
-along `g` at `p₀`. -/
+/-- *Pullback of a smooth family of forms along a smooth family of maps.* Let
+$`\varphi : N \to M' \to \cdots` be a family of forms on {lean}`M'` whose section
+$`(p, y) \mapsto \varphi p y` along the projection to {lean}`M'` is $`C^m` at
+{lean}`(p₀, f p₀ (g p₀))`, let $`f : N \to M \to M'` be jointly $`C^n` at {lean}`(p₀, g p₀)` and
+$`g : N \to M` be $`C^m` at {lean}`p₀`, with $`m + 1 \le n`. Then the pullbacks
+$`(f(p))^* (\varphi(p))` at $`g(p)` form a $`C^m` section along {lean}`g` at {lean}`p₀`. -/
 theorem _root_.ContMDiffAt.mpullback_form_family_of_family [IsManifold J 1 N]
     {φ : N → RoughForm I' M' F k} {f : N → M → M'} {g : N → M} {p₀ : N}
     (hφ : ContMDiffAt (J.prod I') (I'.prod 𝓘(ℝ, E' [⋀^Fin k]→L[ℝ] F)) m
@@ -151,9 +165,10 @@ theorem _root_.ContMDiffAt.mpullback_form_family_of_family [IsManifold J 1 N]
   simpa only [Function.comp_apply, ContinuousAlternatingMap.compContinuousLinearMapCLM_apply,
     id_eq] using inCoordinates_mpullback_family (I := I) (φ p) f g p₀ p hp
 
-/-- **Pullback along a smooth family of maps.** Let `f : N → M → M'` be jointly `C^n` at
-`(p₀, g p₀)` and `g : N → M` be `C^m` at `p₀`, with `m + 1 ≤ n`. If the form `φ` is `C^m` at
-`f p₀ (g p₀)`, then the pullbacks `(f p)^* φ` at `g p` form a `C^m` section along `g` at `p₀`. -/
+/-- *Pullback along a smooth family of maps.* Let $`f : N \to M \to M'` be jointly $`C^n` at
+{lean}`(p₀, g p₀)` and $`g : N \to M` be $`C^m` at {lean}`p₀`, with $`m + 1 \le n`. If the form
+{lean}`φ` is $`C^m` at {lean}`f p₀ (g p₀)`, then the pullbacks $`(f(p))^* \varphi` at $`g(p)` form a
+$`C^m` section along {lean}`g` at {lean}`p₀`. -/
 theorem _root_.ContMDiffAt.mpullback_form_family [IsManifold J 1 N] {φ : RoughForm I' M' F k}
     {f : N → M → M'} {g : N → M} {p₀ : N}
     (hφ : ContMDiffAt I' (I'.prod 𝓘(ℝ, E' [⋀^Fin k]→L[ℝ] F)) m
@@ -167,9 +182,9 @@ theorem _root_.ContMDiffAt.mpullback_form_family [IsManifold J 1 N] {φ : RoughF
   ContMDiffAt.mpullback_form_family_of_family (φ := fun _ ↦ φ)
     (hφ.comp (p₀, f p₀ (g p₀)) contMDiffAt_snd) hf hg hmn
 
-/-- **The forms of a jointly regular family are regular.** If the section `(p, x) ↦ θ_p x` of a
-family of forms is `C^n` at every point `(a, x)` of the slice through `a`, then the form `θ a` is
-`C^n`. -/
+/-- *The forms of a jointly regular family are regular.* If the section $`(p, x) \mapsto \theta_p x`
+of a family of forms is $`C^n` at every point $`(a, x)` of the slice through {lean}`a`, then the
+form {lean}`θ a` is $`C^n`. -/
 theorem isSmoothForm_of_contMDiffAt_family {θ : N → RoughForm I M F k} {a : N}
     (hθ : ∀ x, ContMDiffAt (J.prod I) (I.prod 𝓘(ℝ, E [⋀^Fin k]→L[ℝ] F)) n
       (fun q : N × M ↦ TotalSpace.mk' (E [⋀^Fin k]→L[ℝ] F)
@@ -184,9 +199,9 @@ section Readings
 
 variable [IsManifold I ∞ M] {θ : N → RoughForm I M F k}
 
-/-- In the trivialization at `x₀`, a family of forms whose section `(a, x) ↦ θ_a x` is jointly `C^n`
-at `p` is jointly `C^n` in the parameter and the point at `p`, when `p` lies over the trivializing
-set. -/
+/-- In the trivialization at {lean}`x₀`, a family of forms whose section
+$`(a, x) \mapsto \theta_a x` is jointly $`C^n` at {lean}`p` is jointly $`C^n` in the parameter and
+the point at {lean}`p`, when {lean}`p` lies over the trivializing set. -/
 theorem _root_.ContMDiffAt.contMDiffAt_trivializationAt_family {n : ℕ∞} {p : N × M}
     (hθ : ContMDiffAt (J.prod I) (I.prod 𝓘(ℝ, E [⋀^Fin k]→L[ℝ] F)) n
       (fun q : N × M ↦ TotalSpace.mk' (E [⋀^Fin k]→L[ℝ] F)
@@ -198,8 +213,8 @@ theorem _root_.ContMDiffAt.contMDiffAt_trivializationAt_family {n : ℕ∞} {p :
         ⟨q.2, θ q.1 q.2⟩).2) p :=
   ((Trivialization.contMDiffAt_iff (by simpa using hp)).1 hθ).2
 
-/-- The values at `x` of a family of forms whose section `(a, x) ↦ θ_a x` is jointly continuous at
-`(a, x)` depend continuously on the parameter at `a`. -/
+/-- The values at {lean}`x` of a family of forms whose section $`(a, x) \mapsto \theta_a x` is
+jointly continuous at $`(a, x)` depend continuously on the parameter at {lean}`a`. -/
 theorem _root_.ContMDiffAt.continuousAt_apply_family {x : M} {a : N}
     (hθ : ContMDiffAt (J.prod I) (I.prod 𝓘(ℝ, E [⋀^Fin k]→L[ℝ] F)) 0
       (fun q : N × M ↦ TotalSpace.mk' (E [⋀^Fin k]→L[ℝ] F)
@@ -215,9 +230,9 @@ theorem _root_.ContMDiffAt.continuousAt_apply_family {x : M} {a : N}
   exact (L.symm.continuous.continuousAt.comp h).congr
     (Eventually.of_forall fun b ↦ L.symm_apply_apply _)
 
-/-- In the chart at `x`, the coordinate expressions of a family of forms whose section
-`(a, x) ↦ θ_a x` is jointly `C^n` at `(a, x)` are jointly `C^n` in the chart point and the
-parameter, at the chart point of `x`. -/
+/-- In the chart at {lean}`x`, the coordinate expressions of a family of forms whose section
+$`(a, x) \mapsto \theta_a x` is jointly $`C^n` at $`(a, x)` are jointly $`C^n` in the chart point
+and the parameter, at the chart point of {lean}`x`. -/
 theorem _root_.ContMDiffAt.contMDiffAt_inChartAt_family [I.Boundaryless] {n : ℕ∞} {x : M} {a : N}
     (hθ : ContMDiffAt (J.prod I) (I.prod 𝓘(ℝ, E [⋀^Fin k]→L[ℝ] F)) n
       (fun q : N × M ↦ TotalSpace.mk' (E [⋀^Fin k]→L[ℝ] F)
@@ -241,11 +256,11 @@ theorem _root_.ContMDiffAt.contMDiffAt_inChartAt_family [I.Boundaryless] {n : �
   exact RoughForm.inChartAt_eq_trivializationAt _ x hq.1
 
 omit [IsManifold I ∞ M] in
-/-- A family of one-forms whose section `(s, x) ↦ θ_s x` is jointly continuous at `(s, γ_s t)`,
-evaluated on the velocities of a family of curves `γ_s` that is jointly `C¹` at `(s, t)`, is jointly
-continuous in the parameter and the time at `(s, t)`: pulled back to the parameter line, the family
-is a jointly continuous family of forms on the model space `ℝ`, whose values are their own
-coordinates. -/
+/-- A family of one-forms whose section $`(s, x) \mapsto \theta_s x` is jointly continuous at
+$`(s, \gamma_s t)`, evaluated on the velocities of a family of curves $`\gamma_s` that is jointly
+$`C^1` at $`(s, t)`, is jointly continuous in the parameter and the time at $`(s, t)`: pulled back
+to the parameter line, the family is a jointly continuous family of forms on the model space
+$`\mathbb{R}`, whose values are their own coordinates. -/
 theorem _root_.ContMDiffAt.continuousAt_apply_curveVelocity_family_of_family [IsManifold J 1 N]
     {θ : N → RoughForm I M F 1} {γ : N → ℝ → M} {s : N} {t : ℝ}
     (hθ : ContMDiffAt (J.prod I) (I.prod 𝓘(ℝ, E [⋀^Fin 1]→L[ℝ] F)) 0
@@ -276,10 +291,10 @@ theorem _root_.ContMDiffAt.continuousAt_apply_curveVelocity_family_of_family [Is
   exact mpullback_apply (γ q.1) (θ q.1) q.2 _
 
 omit [IsManifold I ∞ M] in
-/-- A family of one-forms whose section `(s, x) ↦ θ_s x` is jointly continuous at `(s, γ t)`,
-evaluated on the velocity of a curve `γ` that is `C¹` at `t`, is jointly continuous in the parameter
-and the time at `(s, t)`. This is the case of a constant family of curves in
-`ContMDiffAt.continuousAt_apply_curveVelocity_family_of_family`. -/
+/-- A family of one-forms whose section $`(s, x) \mapsto \theta_s x` is jointly continuous at
+{lean}`(s, γ t)`, evaluated on the velocity of a curve {lean}`γ` that is $`C^1` at {lean}`t`, is
+jointly continuous in the parameter and the time at $`(s, t)`. This is the case of a constant family
+of curves in {name}`ContMDiffAt.continuousAt_apply_curveVelocity_family_of_family`. -/
 theorem _root_.ContMDiffAt.continuousAt_apply_curveVelocity_family [IsManifold J 1 N]
     {θ : N → RoughForm I M F 1} {γ : ℝ → M} {s : N} {t : ℝ}
     (hθ : ContMDiffAt (J.prod I) (I.prod 𝓘(ℝ, E [⋀^Fin 1]→L[ℝ] F)) 0
@@ -293,9 +308,9 @@ theorem _root_.ContMDiffAt.continuousAt_apply_curveVelocity_family [IsManifold J
 
 end Readings
 
-/-- **Slices of a form on a product are jointly smooth.** For a `C^m` form `α` on `N × M`, the
-slices `ι_t^* α`, pulled back along the inclusions `ι_t : y ↦ (t, y)`, form a `C^m` section along
-the projection `(t, y) ↦ y`. -/
+/-- *Slices of a form on a product are jointly smooth.* For a $`C^m` form {lean}`α` on
+$`N \times M`, the slices $`\iota_t^* \alpha`, pulled back along the inclusions
+$`\iota_t : y \mapsto (t, y)`, form a $`C^m` section along the projection $`(t, y) \mapsto y`. -/
 theorem contMDiff_mpullback_prodMk_form [IsManifold J 1 N]
     {α : RoughForm (J.prod I) (N × M) F k}
     (hα : ContMDiff (J.prod I) ((J.prod I).prod 𝓘(ℝ, (EN × E) [⋀^Fin k]→L[ℝ] F)) m
@@ -309,8 +324,9 @@ theorem contMDiff_mpullback_prodMk_form [IsManifold J 1 N]
     (f := fun q : N × M ↦ Prod.mk q.1) (g := Prod.snd) (n := ω)
     ((contMDiff_fst.comp contMDiff_fst).prodMk contMDiff_snd).contMDiffAt contMDiffAt_snd le_top
 
-/-- The slices `ι_t^* α` of a smooth form `α` on `N × M` form a smooth section along the projection
-`(t, y) ↦ y`. This is `TauCeti.contMDiff_mpullback_prodMk_form` for smooth pullback. -/
+/-- The slices $`\iota_t^* \alpha` of a smooth form {lean}`α` on $`N \times M` form a smooth section
+along the projection $`(t, y) \mapsto y`. This is {name}`TauCeti.contMDiff_mpullback_prodMk_form`
+for smooth pullback. -/
 theorem SmoothForm.contMDiff_mpullback_prodMk [IsManifold J ∞ N]
     (α : SmoothForm (J.prod I) (N × M) F k) :
     ContMDiff (J.prod I) (I.prod 𝓘(ℝ, E [⋀^Fin k]→L[ℝ] F)) ∞
@@ -319,9 +335,9 @@ theorem SmoothForm.contMDiff_mpullback_prodMk [IsManifold J ∞ N]
         ((mpullback (Prod.mk p.1) (contMDiff_const.prodMk contMDiff_id) α).val p.2)) := by
   simpa only [coe_mpullback] using contMDiff_mpullback_prodMk_form α.contMDiff
 
-/-- **Exterior derivatives of slices are jointly smooth.** For a smooth form `α` on `N × M`, the
-exterior derivatives `d(ι_t^* α)` of its slices form a smooth section along the projection
-`(t, y) ↦ y`. -/
+/-- *Exterior derivatives of slices are jointly smooth.* For a smooth form {lean}`α` on
+$`N \times M`, the exterior derivatives $`d(\iota_t^* \alpha)` of its slices form a smooth section
+along the projection $`(t, y) \mapsto y`. -/
 theorem SmoothForm.contMDiff_mextDeriv_mpullback_prodMk [IsManifold I 2 M] [IsManifold J 2 N]
     (α : SmoothForm (J.prod I) (N × M) F k) :
     ContMDiff (J.prod I) (I.prod 𝓘(ℝ, E [⋀^Fin (k + 1)]→L[ℝ] F)) ∞
@@ -332,10 +348,10 @@ theorem SmoothForm.contMDiff_mextDeriv_mpullback_prodMk [IsManifold I 2 M] [IsMa
   convert contMDiff_mpullback_prodMk_form (contMDiff_mextDeriv α) using 3 with p
   rw [← mextDerivₗ_apply, mextDerivₗ_mpullback, coe_mpullback, mextDerivₗ_apply]
 
-/-- **Coordinates of a slice.** In the chart of `M` at `a.2`, the coordinate expression of the
-slice `ι_p^* φ` of a form `φ` on `N × M`, for `p` in the chart of `N` at `a.1`, is the coordinate
-expression of `φ` in the product chart at `a`, at the coordinates of `p`, precomposed with the
-inclusion of the second factor. -/
+/-- *Coordinates of a slice.* In the chart of {lean}`M` at {lean}`a.2`, the coordinate expression of
+the slice $`\iota_p^* \varphi` of a form {lean}`φ` on $`N \times M`, for {lean}`p` in the chart of
+{lean}`N` at {lean}`a.1`, is the coordinate expression of {lean}`φ` in the product chart at
+{lean}`a`, at the coordinates of {lean}`p`, precomposed with the inclusion of the second factor. -/
 theorem inChartAt_mpullback_prodMk [IsManifold J 1 N]
     (φ : RoughForm (J.prod I) (N × M) F k) (a : N × M) {p : N}
     (hp : p ∈ (extChartAt J a.1).source) {w : E} (hw : w ∈ (extChartAt I a.2).target) :
@@ -358,10 +374,11 @@ theorem inChartAt_mpullback_prodMk [IsManifold J 1 N]
   -- The first component of `inr ℝ _ _ u` is `0`, and the second is `u`.
   exact Prod.ext (map_zero _).symm rfl
 
-/-- **The slices of a smooth form are jointly smooth in coordinates.** For a `C^m` form `φ` on
-`N × M`, the coordinate expression in the chart of `M` at `a.2` of the slice `ι_p^* φ`, at the
-point of `N` with coordinate `X.1` in the chart at `a.1` and at the coordinate `X.2`, is jointly
-`C^m` in `X` on the target of the product chart at `a`. -/
+/-- *The slices of a smooth form are jointly smooth in coordinates.* For a $`C^m` form {lean}`φ` on
+$`N \times M`, the coordinate expression in the chart of {lean}`M` at {lean}`a.2` of the slice
+$`\iota_p^* \varphi`, at the point of {lean}`N` with coordinate $`X_1` in the chart at {lean}`a.1`
+and at the coordinate $`X_2`, is jointly $`C^m` in $`X` on the target of the product chart at
+{lean}`a`. -/
 theorem IsSmoothForm.contDiffOn_inChartAt_mpullback_prodMk [IsManifold J 1 N]
     [IsManifold I (m + 1) M] [IsManifold J (m + 1) N] {φ : RoughForm (J.prod I) (N × M) F k}
     (hφ : IsSmoothForm (J.prod I) m φ) (a : N × M) :
@@ -386,20 +403,23 @@ theorem IsSmoothForm.contDiffOn_inChartAt_mpullback_prodMk [IsManifold J 1 N]
   exact ContinuousAlternatingMap.compContinuousLinearMapCLM_apply _ _
 /-! ### Linear interpolation of two forms -/
 
-/-- **The linear interpolation of two forms, as a form on `ℝ × M`.** For smooth forms `α₀`, `α₁`
-on `M` and a smooth function `c : ℝ → ℝ`, the smooth form on `ℝ × M` whose slice at time `t` is
-`α₀ + c(t) (α₁ - α₀)` (`TauCeti.SmoothForm.mpullback_prodMk_lineMapFamily`). It is the pullback
-of `α₀` along the projection to `M`, plus `c(t)` times the pullback of `α₁ - α₀`. Reparametrizing
-the segment by a smooth step function `c` gives a family which is constant for `t ≤ 0` and for
-`t ≥ 1`, as Moser's and Gray's arguments use. -/
+/-- *The linear interpolation of two forms, as a form on $`\mathbb{R} \times M`.* For smooth forms
+{lean}`α₀`, {lean}`α₁` on {lean}`M` and a smooth function $`c : \mathbb{R} \to \mathbb{R}`, the
+smooth form on $`\mathbb{R} \times M` whose slice at time $`t` is
+$`\alpha_0 + c(t) (\alpha_1 - \alpha_0)`
+({forward}`TauCeti.SmoothForm.mpullback_prodMk_lineMapFamily`). It is the pullback of {lean}`α₀`
+along the projection to {lean}`M`, plus $`c(t)` times the pullback of $`\alpha_1 - \alpha_0`.
+Reparametrizing the segment by a smooth step function {lean}`c` gives a family which is constant for
+$`t \le 0` and for $`t \ge 1`, as Moser's and Gray's arguments use. -/
 def SmoothForm.lineMapFamily (α₀ α₁ : SmoothForm I M F k) {c : ℝ → ℝ} (hc : ContDiff ℝ ∞ c) :
     SmoothForm (𝓘(ℝ, ℝ).prod I) (ℝ × M) F k :=
   mpullback Prod.snd contMDiff_snd α₀ +
     funSMulₗ ⟨fun p ↦ c p.1, by exact hc.contMDiff.comp contMDiff_fst⟩
       (mpullback Prod.snd contMDiff_snd (α₁ - α₀))
 
-/-- The slices of the pullback of a form `τ` on `M` along the projection `N × M → M` are `τ`:
-`ι_t^* pr₂^* τ = τ`, since `Prod.snd ∘ Prod.mk t` is the identity of `M`. -/
+/-- The slices of the pullback of a form {lean}`τ` on {lean}`M` along the projection
+$`N \times M \to M` are {lean}`τ`: $`\iota_t^* \operatorname{pr}_2^* \tau = \tau`, since
+{lean}`Prod.snd ∘ Prod.mk t` is the identity of {lean}`M`. -/
 @[simp]
 theorem SmoothForm.mpullback_prodMk_mpullback_snd [IsManifold J 1 N] (τ : SmoothForm I M F k)
     (t : N) :
@@ -409,9 +429,10 @@ theorem SmoothForm.mpullback_prodMk_mpullback_snd [IsManifold J 1 N] (τ : Smoot
     (contMDiff_const.prodMk contMDiff_id) contMDiff_snd τ).trans
       (LinearMap.congr_fun mpullback_id τ)
 
-/-- **Reparametrizing a family.** The slices of the pullback of a form `β` on `N' × M` along
-`g × id` are slices of `β`: `ι_u^* (g × id)^* β = ι_(g u)^* β`, since
-`Prod.map g id ∘ Prod.mk u = Prod.mk (g u)`. -/
+/-- *Reparametrizing a family.* The slices of the pullback of a form {lean}`β` on $`N' \times M`
+along $`g \times id` are slices of {lean}`β`:
+$`\iota_u^* (g \times \operatorname{id})^* \beta = \iota_{g(u)}^* \beta`, since
+{lean}`Prod.map g id ∘ Prod.mk u = Prod.mk (g u)`. -/
 theorem SmoothForm.mpullback_prodMk_mpullback_prodMap_id {EN' HN' N' : Type*}
     [NormedAddCommGroup EN'] [NormedSpace ℝ EN'] [TopologicalSpace HN'] [TopologicalSpace N']
     [ChartedSpace HN' N'] {J' : ModelWithCorners ℝ EN' HN'} [IsManifold J 1 N] [IsManifold J' 1 N']
@@ -423,8 +444,8 @@ theorem SmoothForm.mpullback_prodMk_mpullback_prodMap_id {EN' HN' N' : Type*}
   mpullback_mpullback (Prod.mk u) (Prod.map g id) (I' := J.prod I)
     (contMDiff_const.prodMk contMDiff_id) (hg.prodMap contMDiff_id) β
 
-/-- The slices of `TauCeti.SmoothForm.lineMapFamily α₀ α₁ hc` are the forms
-`α₀ + c(t) (α₁ - α₀)`. -/
+/-- The slices of {lean}`TauCeti.SmoothForm.lineMapFamily α₀ α₁ hc` are the forms
+$`\alpha_0 + c(t) (\alpha_1 - \alpha_0)`. -/
 @[simp]
 theorem SmoothForm.mpullback_prodMk_lineMapFamily (α₀ α₁ : SmoothForm I M F k) {c : ℝ → ℝ}
     (hc : ContDiff ℝ ∞ c) (t : ℝ) :
@@ -443,8 +464,9 @@ theorem SmoothForm.mpullback_prodMk_lineMapFamily (α₀ α₁ : SmoothForm I M 
   rfl
 
 omit [IsManifold I 1 M] [IsManifold I' 1 M'] in
-/-- The slices of the pullback of a family of forms along `id × g` are the pullbacks along `g` of
-the slices: `ι_p^* (id × g)^* η = g^* ι_p^* η`, for a differentiable map `g`. -/
+/-- The slices of the pullback of a family of forms along $`id \times g` are the pullbacks along
+{lean}`g` of the slices: $`\iota_p^* (\operatorname{id} \times g)^* \eta = g^* \iota_p^* \eta`, for
+a differentiable map {lean}`g`. -/
 theorem mpullback_prodMk_mpullback_prodMap {g : M → M'} (hg : MDifferentiable I I' g)
     (η : RoughForm (J.prod I') (N × M') F k) (p : N) :
     mpullback I (J.prod I) (Prod.mk p) (mpullback (J.prod I) (J.prod I') (Prod.map id g) η) =

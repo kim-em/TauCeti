@@ -8,23 +8,27 @@ module
 public import TauCeti.Geometry.Manifold.DifferentialForm.Regularity
 public import TauCeti.Geometry.Manifold.DifferentialForm.Pullback.Smooth
 public import Mathlib.Analysis.Complex.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coefficient maps and coefficient scalars of differential forms
 
-A continuous real-linear map `L : F →L[ℝ] G` of coefficient spaces sends an `F`-valued
-differential form to the `G`-valued form `RoughForm.mapCoeff L φ`, obtained by applying `L` to
-each value. This preserves regularity, commutes with pullback, and commutes with the exterior
-derivative of differentiable forms. On smooth forms it is the real-linear map
-`SmoothForm.mapCoeff L`.
+A continuous real-linear map $`L` from $`F` to $`G` of coefficient spaces sends an $`F`-valued
+differential form to the $`G`-valued form {forward}`TauCeti.RoughForm.mapCoeff` applied to $`L` and
+$`φ`, obtained by applying $`L` to each value. This preserves regularity, commutes with pullback,
+and commutes with the exterior derivative of differentiable forms. On smooth forms it is the
+real-linear map {forward}`TauCeti.SmoothForm.mapCoeff` applied to $`L`.
 
 Scalars acting on the coefficients act on smooth forms through the coefficient map given by
-multiplication by the scalar. When `F` is a complex vector space, this makes
-`SmoothForm I M F k` a complex vector space whose complex scalars restrict to its existing real
-scalars, as needed for complex-valued forms on complex manifolds, and the exterior derivative
-and pullback are complex-linear. The scalar action is defined on underlying forms pointwise,
-so for real scalars it agrees with the submodule action on `SmoothForm I M F k` up to reducible
-unfolding of instances. Coefficient conjugation of complex-valued forms is conjugate-linear.
+multiplication by the scalar. When $`F` is a complex vector space, this makes
+{name}`TauCeti.SmoothForm` $`I` $`M` $`F` $`k` a complex vector space whose complex scalars restrict
+to its existing real scalars, as needed for complex-valued forms on complex manifolds, and the
+exterior derivative and pullback are complex-linear. The scalar action is defined on underlying
+forms pointwise, so for real scalars it agrees with the submodule action on
+{name}`TauCeti.SmoothForm` $`I` $`M` $`F` $`k` up to reducible unfolding of instances. Coefficient
+conjugation of complex-valued forms is conjugate-linear.
 
 The paired wedge is natural for coefficient maps intertwining two pairings. A pairing that turns
 multiplication by one scalar into multiplication by another makes the wedge of smooth forms
@@ -34,35 +38,37 @@ the wedge of complex-valued forms given by complex multiplication.
 
 ## Main declarations
 
-* `TauCeti.RoughForm.mapCoeff`, `TauCeti.SmoothForm.mapCoeff`: coefficient maps of forms.
-* `TauCeti.IsSmoothForm.mapCoeff`: coefficient maps preserve regularity.
-* `TauCeti.SmoothForm.mapCoeff_add_left`, `TauCeti.SmoothForm.mapCoeff_smul_left`,
-  `TauCeti.SmoothForm.mapCoeff_sum_left`: the coefficient map is linear in the map of
+* {forward}`TauCeti.RoughForm.mapCoeff`, {forward}`TauCeti.SmoothForm.mapCoeff`: coefficient maps of
+  forms.
+* {forward}`TauCeti.IsSmoothForm.mapCoeff`: coefficient maps preserve regularity.
+* {forward}`TauCeti.SmoothForm.mapCoeff_add_left`, {forward}`TauCeti.SmoothForm.mapCoeff_smul_left`,
+  {forward}`TauCeti.SmoothForm.mapCoeff_sum_left`: the coefficient map is linear in the map of
   coefficient spaces.
-* `TauCeti.SmoothForm.exists_mapCoeff_flip_ne_zero`: a nonzero form has a nonzero real component
-  under a nondegenerate real-valued pairing.
-* `TauCeti.mextDerivWithin_mapCoeff`, `TauCeti.mextDeriv_mapCoeff`: naturality of the exterior
-  derivative in the coefficient space.
-* `TauCeti.mpullbackWithin_mapCoeff`, `TauCeti.mpullback_mapCoeff`: coefficient maps commute
-  with pullback.
-* `TauCeti.SmoothForm.instModule`: the action of scalars on the coefficients, for instance
-  complex scalars on complex-valued forms, with `TauCeti.SmoothForm.smul_toRoughForm` and
-  `TauCeti.SmoothForm.smul_eq_mapCoeff`.
-* `TauCeti.SmoothForm.mextDerivₗ_smul`, `TauCeti.SmoothForm.mpullback_smul`: the exterior
-  derivative and pullback are linear for these scalars.
-* `TauCeti.SmoothForm.mapCoeff_conj_smul`, `TauCeti.SmoothForm.mapCoeff_conj_mapCoeff_conj`:
-  coefficient conjugation is a conjugate-linear involution.
-* `TauCeti.RoughForm.mapCoeff_wedgeWith`, `TauCeti.SmoothForm.mapCoeff_wedgeWith`: naturality of
-  the paired wedge in the coefficients.
-* `TauCeti.SmoothForm.wedgeWith_smul_left_of_map_smul`,
-  `TauCeti.SmoothForm.wedgeWith_smul_right_of_map_smul`: the paired wedge is linear, or
+* {forward}`TauCeti.SmoothForm.exists_mapCoeff_flip_ne_zero`: a nonzero form has a nonzero real
+  component under a nondegenerate real-valued pairing.
+* {forward}`TauCeti.mextDerivWithin_mapCoeff`, {forward}`TauCeti.mextDeriv_mapCoeff`: naturality of
+  the exterior derivative in the coefficient space.
+* {forward}`TauCeti.mpullbackWithin_mapCoeff`, {forward}`TauCeti.mpullback_mapCoeff`: coefficient
+  maps commute with pullback.
+* {forward}`TauCeti.SmoothForm.instModule`: the action of scalars on the coefficients, for instance
+  complex scalars on complex-valued forms, with {forward}`TauCeti.SmoothForm.smul_toRoughForm` and
+  {forward}`TauCeti.SmoothForm.smul_eq_mapCoeff`.
+* {forward}`TauCeti.SmoothForm.mextDerivₗ_smul`, {forward}`TauCeti.SmoothForm.mpullback_smul`: the
+  exterior derivative and pullback are linear for these scalars.
+* {forward}`TauCeti.SmoothForm.mapCoeff_conj_smul`,
+  {forward}`TauCeti.SmoothForm.mapCoeff_conj_mapCoeff_conj`: coefficient conjugation is a
+  conjugate-linear involution.
+* {forward}`TauCeti.RoughForm.mapCoeff_wedgeWith`, {forward}`TauCeti.SmoothForm.mapCoeff_wedgeWith`:
+  naturality of the paired wedge in the coefficients.
+* {forward}`TauCeti.SmoothForm.wedgeWith_smul_left_of_map_smul`,
+  {forward}`TauCeti.SmoothForm.wedgeWith_smul_right_of_map_smul`: the paired wedge is linear, or
   semilinear, for scalars acting on the coefficients compatibly with the pairing.
-* `TauCeti.SmoothForm.mapCoeff_conj_wedgeWith_mul`: coefficient conjugation of the wedge of
+* {forward}`TauCeti.SmoothForm.mapCoeff_conj_wedgeWith_mul`: coefficient conjugation of the wedge of
   complex-valued forms.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+* John M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
   Springer, 2013, Chapter 14.
 -/
 
@@ -132,8 +138,8 @@ theorem smul_eq_mapCoeff {S : Type*} [Monoid S] [DistribMulAction S F]
   ext x v
   simp
 
-/-- A coefficient map that is semilinear for scalars `c ↦ d` turns multiplication by `c` into
-multiplication by `d`. -/
+/-- A coefficient map that is semilinear for scalars $`c \mapsto d` turns multiplication by
+{lean}`c` into multiplication by {lean}`d`. -/
 theorem mapCoeff_smul_of_map_smul {S S' : Type*} [Monoid S] [DistribMulAction S F]
     [ContinuousConstSMul S F] [SMulCommClass ℝ S F] [Monoid S'] [DistribMulAction S' G]
     [ContinuousConstSMul S' G] [SMulCommClass ℝ S' G] (L : F →L[ℝ] G) {c : S} {d : S'}
@@ -171,7 +177,7 @@ theorem mextDerivWithin_mapCoeff (L : F →L[ℝ] G) {φ : RoughForm I M F k} {s
   rw [mextDerivWithin_def, mextDerivWithin_def, RoughForm.inChartAt_mapCoeff]
   exact L.extDerivWithin_compContinuousAlternatingMap hs hφ
 
-/-- The exterior derivative of a `C¹` form is natural in the coefficient space. -/
+/-- The exterior derivative of a $`C^1` form is natural in the coefficient space. -/
 theorem mextDeriv_mapCoeff [IsManifold I 1 M] (L : F →L[ℝ] G) {φ : RoughForm I M F k}
     (hφ : IsSmoothForm I 1 φ) :
     mextDeriv (RoughForm.mapCoeff L φ) = RoughForm.mapCoeff L (mextDeriv φ) := by
@@ -250,10 +256,12 @@ theorem mapCoeff_sum_left {ι : Type*} (s : Finset ι) (L : ι → F →L[ℝ] G
     (G := SmoothForm I M F k →ₗ[ℝ] SmoothForm I M G k) mapCoeff mapCoeff_add_left) L s
 
 /-- Applying two coefficient maps in turn is applying their composite. Unlike
-`TauCeti.RoughForm.mapCoeff_mapCoeff` this is not a simp lemma: simp keeps the real and imaginary
-parts `mapCoeff Complex.reCLM ω` and `mapCoeff Complex.imCLM ω` of a complex-valued smooth form
-intact under the inclusion `mapCoeff Complex.ofRealCLM`
-(`TauCeti.SmoothForm.ofReal_realPart_add_I_smul_ofReal_imaginaryPart`). -/
+{name}`TauCeti.RoughForm.mapCoeff_mapCoeff` this is not a simp lemma: simp keeps the real and
+imaginary parts {name}`mapCoeff` {name}`Complex.reCLM` applied to $`ω` and {name}`mapCoeff`
+{name}`Complex.imCLM` applied to $`ω` of a complex-valued smooth form intact under the inclusion
+{lean}`(mapCoeff Complex.ofRealCLM : SmoothForm I M ℝ k → SmoothForm I M ℂ k)`
+({name (scope := "TauCeti.Geometry.Manifold.DifferentialForm.Complexification")}`TauCeti.SmoothForm.ofReal_realPart_add_I_smul_ofReal_imaginaryPart`).
+-/
 theorem mapCoeff_mapCoeff (L' : G →L[ℝ] G') (L : F →L[ℝ] G) (φ : SmoothForm I M F k) :
     mapCoeff L' (mapCoeff L φ) = mapCoeff (L'.comp L) φ :=
   (rfl)
@@ -265,8 +273,8 @@ theorem mapCoeff_cast {l : ℕ} (h : k = l) (L : F →L[ℝ] G) (φ : SmoothForm
   cases h
   rfl
 
-/-- For a nondegenerate real-valued pairing `μ`, a nonzero smooth `F`-valued form has a nonzero
-real component `μ(φ, z)` for some `z`. -/
+/-- For a nondegenerate real-valued pairing {lean}`μ`, a nonzero smooth {lean}`F`-valued form has a
+nonzero real component $`\mu(\varphi, z)` for some $`z`. -/
 theorem exists_mapCoeff_flip_ne_zero {μ : F →L[ℝ] G →L[ℝ] ℝ}
     (hμ : ∀ u, (∀ z, μ u z = 0) → u = 0) {φ : SmoothForm I M F k} (hφ : φ ≠ 0) :
     ∃ z, mapCoeff (μ.flip z) φ ≠ 0 := by
@@ -337,7 +345,7 @@ instance instModule [Semiring S] [Module S F] [ContinuousConstSMul S F] [SMulCom
     Subtype.val_injective fun _ _ ↦ (rfl)
 
 /-- When the coefficient scalars restrict to real scalars, so do their actions on smooth forms;
-for complex coefficients, `RCLike.real_smul_eq_coe_smul` then identifies the real action on
+for complex coefficients, {name}`RCLike.real_smul_eq_coe_smul` then identifies the real action on
 smooth forms with the action of real numbers viewed as complex numbers. -/
 instance [SMul ℝ S] [Monoid S] [DistribMulAction S F] [ContinuousConstSMul S F]
     [SMulCommClass ℝ S F] [IsScalarTower ℝ S F] : IsScalarTower ℝ S (SmoothForm I M F k) where
@@ -351,8 +359,8 @@ instance [Monoid S] [DistribMulAction S F] [ContinuousConstSMul S F] [SMulCommCl
     SMulCommClass S ℝ (SmoothForm I M F k) :=
   .symm _ _ _
 
-/-- A coefficient map that is semilinear for scalars `c ↦ d` turns multiplication of smooth
-forms by `c` into multiplication by `d`. -/
+/-- A coefficient map that is semilinear for scalars $`c \mapsto d` turns multiplication of smooth
+forms by {lean}`c` into multiplication by {lean}`d`. -/
 theorem mapCoeff_smul_of_map_smul {S' : Type*} [Monoid S] [DistribMulAction S F]
     [ContinuousConstSMul S F] [SMulCommClass ℝ S F] [Monoid S'] [DistribMulAction S' G]
     [ContinuousConstSMul S' G] [SMulCommClass ℝ S' G] (L : F →L[ℝ] G) {c : S} {d : S'}
@@ -406,9 +414,9 @@ variable {F₁ F₂ F₃ G₁ G₂ G₃ : Type*}
   [NormedAddCommGroup G₂] [NormedSpace ℝ G₂] [NormedAddCommGroup G₃] [NormedSpace ℝ G₃]
   {l : ℕ}
 
-/-- The paired rough-form wedge is natural in the coefficients: if coefficient maps `L₁`, `L₂`,
-`L` intertwine the pairings `μ` and `μ'`, then the coefficient map `L` of the wedge of `φ` and `ψ`
-is the wedge of their coefficient maps. -/
+/-- The paired rough-form wedge is natural in the coefficients: if coefficient maps {lean}`L₁`,
+{lean}`L₂`, {lean}`L` intertwine the pairings {lean}`μ` and {lean}`μ'`, then the coefficient map
+{lean}`L` of the wedge of {lean}`φ` and {lean}`ψ` is the wedge of their coefficient maps. -/
 theorem RoughForm.mapCoeff_wedgeWith (μ : F₁ →L[ℝ] F₂ →L[ℝ] F₃) (μ' : G₁ →L[ℝ] G₂ →L[ℝ] G₃)
     (L₁ : F₁ →L[ℝ] G₁) (L₂ : F₂ →L[ℝ] G₂) (L : F₃ →L[ℝ] G₃)
     (hL : ∀ a b, L (μ a b) = μ' (L₁ a) (L₂ b)) (φ : RoughForm I M F₁ k)
@@ -423,9 +431,9 @@ namespace SmoothForm
 
 variable [IsManifold I 1 M]
 
-/-- The paired wedge of smooth forms is natural in the coefficients: if coefficient maps `L₁`,
-`L₂`, `L` intertwine the pairings `μ` and `μ'`, then the coefficient map `L` of the wedge of `φ`
-and `ψ` is the wedge of their coefficient maps. -/
+/-- The paired wedge of smooth forms is natural in the coefficients: if coefficient maps {lean}`L₁`,
+{lean}`L₂`, {lean}`L` intertwine the pairings {lean}`μ` and {lean}`μ'`, then the coefficient map
+{lean}`L` of the wedge of {lean}`φ` and {lean}`ψ` is the wedge of their coefficient maps. -/
 theorem mapCoeff_wedgeWith (μ : F₁ →L[ℝ] F₂ →L[ℝ] F₃) (μ' : G₁ →L[ℝ] G₂ →L[ℝ] G₃)
     (L₁ : F₁ →L[ℝ] G₁) (L₂ : F₂ →L[ℝ] G₂) (L : F₃ →L[ℝ] G₃)
     (hL : ∀ a b, L (μ a b) = μ' (L₁ a) (L₂ b)) (φ : SmoothForm I M F₁ k)
@@ -440,9 +448,9 @@ section Scalars
 variable {S S' : Type*} [Monoid S'] [DistribMulAction S' F₃] [ContinuousConstSMul S' F₃]
   [SMulCommClass ℝ S' F₃]
 
-/-- If the pairing turns multiplication by `c` in its first argument into multiplication by `d`,
-then so does the paired wedge of smooth forms in its first form. For a complex-bilinear pairing
-of complex coefficient spaces this is complex-linearity in the first form; it also covers
+/-- If the pairing turns multiplication by {lean}`c` in its first argument into multiplication by
+{lean}`d`, then so does the paired wedge of smooth forms in its first form. For a complex-bilinear
+pairing of complex coefficient spaces this is complex-linearity in the first form; it also covers
 pairings that are conjugate-linear in the first argument. -/
 theorem wedgeWith_smul_left_of_map_smul [Monoid S] [DistribMulAction S F₁]
     [ContinuousConstSMul S F₁] [SMulCommClass ℝ S F₁] (μ : F₁ →L[ℝ] F₂ →L[ℝ] F₃) {c : S} {d : S'}
@@ -453,8 +461,8 @@ theorem wedgeWith_smul_left_of_map_smul [Monoid S] [DistribMulAction S F₁]
     simpa only [coe_wedgeWith, smul_toRoughForm] using
       RoughForm.wedgeWith_smul_left_of_map_smul μ hcd φ.val ψ.val
 
-/-- If the pairing turns multiplication by `c` in its second argument into multiplication by
-`d`, then so does the paired wedge of smooth forms in its second form. For a complex-bilinear
+/-- If the pairing turns multiplication by {lean}`c` in its second argument into multiplication by
+{lean}`d`, then so does the paired wedge of smooth forms in its second form. For a complex-bilinear
 pairing of complex coefficient spaces this is complex-linearity in the second form. -/
 theorem wedgeWith_smul_right_of_map_smul [Monoid S] [DistribMulAction S F₂]
     [ContinuousConstSMul S F₂] [SMulCommClass ℝ S F₂] (μ : F₁ →L[ℝ] F₂ →L[ℝ] F₃) {c : S} {d : S'}

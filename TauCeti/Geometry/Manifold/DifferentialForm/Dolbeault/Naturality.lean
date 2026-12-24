@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.Manifold.DifferentialForm.Dolbeault.Cohomology
 public import TauCeti.Geometry.Manifold.DifferentialForm.Dolbeault.Wedge
 
+set_option doc.verso true
+
 /-!
 # Naturality of Dolbeault products
 
@@ -22,7 +24,7 @@ No finite-dimensionality, completeness, compactness or connectedness assumptions
 
 ## References
 
-* Daniel Huybrechts, *Complex Geometry: An Introduction*, Sections 1.3 and 2.6.
+* Daniel Huybrechts, _Complex Geometry: An Introduction_, Sections 1.3 and 2.6.
 -/
 
 public noncomputable section

@@ -12,68 +12,85 @@ public import TauCeti.Geometry.Manifold.Riemannian.Codifferential.Basic
 public import TauCeti.Topology.Algebra.Module.FiniteDimension
 import TauCeti.Geometry.Manifold.Riemannian.Codifferential.Symbol
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Extension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The codifferential and the Hodge Laplacian as differential operators between form bundles
 
-Let `M` be an oriented Riemannian manifold of dimension `m`. Real differential `k`-forms on `M`
-are the smooth sections of the bundle `Λᵏ T*M` with fibres `T_x M [⋀^Fin k]→L[ℝ] ℝ`. The
-codifferential `d* = ± ⋆ d ⋆` and the Hodge Laplacian `Δ = d*d + dd*` of smooth forms
-(`TauCeti.SmoothForm.codifferential`, `TauCeti.SmoothForm.hodgeLaplacian`) act on these sections
-(`TauCeti.codifferentialSection`, `TauCeti.hodgeLaplacianSection`). This file places them in the
-theory of differential operators between sections of vector bundles, in Grothendieck's sense of
-iterated commutators with multiplication by smooth functions (`TauCeti.differentialOperators`),
-and computes their principal symbols, as is done for the exterior derivative in
-`TauCeti.Geometry.Manifold.DifferentialOperator.ExteriorDerivative`.
+Let $`M` be an oriented Riemannian manifold of dimension $`m`. Real differential $`k`-forms on $`M`
+are the smooth sections of the bundle $`\Lambda^k(T)\cdot M` whose fibre at $`x` is the space of
+continuous alternating $`k`-linear maps $`(T_x M)^k \to \mathbb{R}`.
+The codifferential $`d^* = \pm \star d \star` and the Hodge Laplacian $`\Delta = d\cdot d + dd^*` of
+smooth forms ({name}`TauCeti.SmoothForm.codifferential`, {name}`TauCeti.SmoothForm.hodgeLaplacian`)
+act on these sections ({forward}`TauCeti.codifferentialSection`,
+{forward}`TauCeti.hodgeLaplacianSection`). This file places them in the theory of differential
+operators between sections of vector bundles, in Grothendieck's sense of iterated commutators with
+multiplication by smooth functions ({name}`TauCeti.differentialOperators`), and computes their
+principal symbols, as is done for the exterior derivative in
+{module}`TauCeti.Geometry.Manifold.DifferentialOperator.ExteriorDerivative`.
 
-By the Leibniz rule `d*(f β) = f d*β - ι_(grad f) β` (`TauCeti.codifferentialSection_smul_apply`),
-the commutator `[d*, f]` is the contraction `-ι_(grad f)`, which is linear over the smooth
-functions, so `d*` is a differential operator of order at most one
-(`TauCeti.codifferentialSection_mem_differentialOperators_one`). Its principal symbol at a
-covector `ξ ∈ T_x*M`, in the geometric convention, is minus the contraction with the vector `ξ♯`
-dual to `ξ` for the metric (`TauCeti.sectionPrincipalSymbol_codifferentialSection_apply`):
+By the Leibniz rule $`d\cdot(f(\beta)) = f(d)\cdot\beta - \iota_{\operatorname{grad}(f)}(\beta)`
+({forward}`TauCeti.codifferentialSection_smul_apply`), the commutator $`[d^*, f]` is the contraction
+$`-\iota_{\operatorname{grad}(f)}`, which is linear over the smooth functions, so $`d^*` is a
+differential operator of order at most one
+({forward}`TauCeti.codifferentialSection_mem_differentialOperators_one`). Its principal symbol at a
+covector $`\xi \in T_x\cdot M`, in the geometric convention, is minus the contraction with the
+vector $`\xi^\sharp` dual to $`\xi` for the metric
+({forward}`TauCeti.sectionPrincipalSymbol_codifferentialSection_apply`):
 
-`σ_geom(d*)(ξ) β = -ι_(ξ♯) β`.
+$`\sigma_{\operatorname{geom}}(d^*)(\xi)\,\beta = -\iota_{\xi^\sharp}\,\beta`.
 
-The double commutator of the Hodge Laplacian with multiplication by smooth functions `f` and `g`
-is multiplication by `-2 ⟪grad f, grad g⟫`
-(`TauCeti.smulCommutator_smulCommutator_hodgeLaplacianSection_apply`). So `Δ` is a differential
-operator of order at most two (`TauCeti.hodgeLaplacianSection_mem_differentialOperators_two`)
-with geometric principal symbol `-‖ξ‖² Id`, the norm being the one the metric induces on `T_x*M`
-(`TauCeti.sectionPrincipalSymbol_hodgeLaplacianSection`). In the Fourier convention, where `∂ⱼ`
-has symbol `i ξⱼ`, this is `‖ξ‖² Id`: the Hodge Laplacian is of Laplace type with constant `1`
-(`TauCeti.isSectionLaplaceType_hodgeLaplacianSection`), and in particular elliptic, in every
-degree, including degree `0`, where it is `d*d`, and the top degree, where it is `dd*`.
+The double commutator of the Hodge Laplacian with multiplication by smooth functions $`f` and $`g`
+is multiplication by $`-2 \langle \operatorname{grad}(f), \operatorname{grad}(g) \rangle`
+({forward}`TauCeti.smulCommutator_smulCommutator_hodgeLaplacianSection_apply`). So $`\Delta` is a
+differential operator of order at most two
+({forward}`TauCeti.hodgeLaplacianSection_mem_differentialOperators_two`) with geometric principal
+symbol $`-\|\xi\|^2 \operatorname{Id}`, the norm being the one the metric induces on $`T_x\cdot M`
+({forward}`TauCeti.sectionPrincipalSymbol_hodgeLaplacianSection`). In the Fourier convention, where
+$`\partial_j` has symbol $`i \xi_j`, this is $`\|\xi\|^2 \operatorname{Id}`: the Hodge Laplacian is
+of Laplace type with constant $`1` ({forward}`TauCeti.isSectionLaplaceType_hodgeLaplacianSection`),
+and in particular elliptic, in every degree, including degree $`0`, where it is $`d\cdot d`, and the
+top degree, where it is $`dd^*`.
 
 ## Main definitions
 
-* `TauCeti.codifferentialSection`: the codifferential `d* : Γ(Λᵏ⁺¹ T*M) → Γ(Λᵏ T*M)`.
-* `TauCeti.hodgeLaplacianSection`: the Hodge Laplacian `Δ : Γ(Λᵏ T*M) → Γ(Λᵏ T*M)`.
+* {forward}`TauCeti.codifferentialSection`: the codifferential
+  $`d^* : \Gamma(\Lambda^{k+1}(T)\cdot M) \to \Gamma(\Lambda^k(T)\cdot M)`.
+* {forward}`TauCeti.hodgeLaplacianSection`: the Hodge Laplacian
+  $`\Delta : \Gamma(\Lambda^k(T)\cdot M) \to \Gamma(\Lambda^k(T)\cdot M)`.
 
 ## Main results
 
-* `TauCeti.ofContMDiffSection_codifferentialSection`,
-  `TauCeti.ofContMDiffSection_hodgeLaplacianSection`: `d*` and `Δ` on sections are the
-  codifferential and the Hodge Laplacian of the corresponding smooth forms.
-* `TauCeti.codifferentialSection_comp_codifferentialSection`: `d* ∘ d* = 0` on sections.
-* `TauCeti.codifferentialSection_smul_apply`: the Leibniz rule `d*(f β) = f d*β - ι_(grad f) β`.
-* `TauCeti.codifferentialSection_mem_differentialOperators_one`: `d*` has order at most one.
-* `TauCeti.sectionPrincipalSymbol_codifferentialSection_apply`: the principal symbol of `d*` at
-  `ξ` is `-ι_(ξ♯)`.
-* `TauCeti.smulCommutator_smulCommutator_hodgeLaplacianSection_apply`:
-  `[[Δ, f], g] = -2 ⟪grad f, grad g⟫`.
-* `TauCeti.hodgeLaplacianSection_mem_differentialOperators_two`: `Δ` has order at most two.
-* `TauCeti.sectionPrincipalSymbol_hodgeLaplacianSection`: the principal symbol of `Δ` at `ξ` is
-  `-‖ξ‖² Id`.
-* `TauCeti.isSectionLaplaceType_hodgeLaplacianSection`: `Δ` is of Laplace type with constant `1`.
-* `TauCeti.hodgeLaplacianSection_add_one_add_one_eq_comp_add_comp`: `Δ = d* ∘ d + d ∘ d*` on
-  sections, with `Δ = d* ∘ d` in degree `0` and `Δ = d ∘ d*` in the top degree.
+* {forward}`TauCeti.ofContMDiffSection_codifferentialSection`,
+  {forward}`TauCeti.ofContMDiffSection_hodgeLaplacianSection`: $`d^*` and $`\Delta` on sections are
+  the codifferential and the Hodge Laplacian of the corresponding smooth forms.
+* {forward}`TauCeti.codifferentialSection_comp_codifferentialSection`: $`d^* \circ d^* = 0` on
+  sections.
+* {forward}`TauCeti.codifferentialSection_smul_apply`: the Leibniz rule
+  $`d\cdot(f(\beta)) = f(d)\cdot\beta - \iota_{\operatorname{grad}(f)}(\beta)`.
+* {forward}`TauCeti.codifferentialSection_mem_differentialOperators_one`: $`d^*` has order at most
+  one.
+* {forward}`TauCeti.sectionPrincipalSymbol_codifferentialSection_apply`: the principal symbol of
+  $`d^*` at $`\xi` is $`-\iota_{\xi^\sharp}`.
+* {forward}`TauCeti.smulCommutator_smulCommutator_hodgeLaplacianSection_apply`:
+  $`[[\Delta, f], g] = -2 \langle \operatorname{grad}(f), \operatorname{grad}(g) \rangle`.
+* {forward}`TauCeti.hodgeLaplacianSection_mem_differentialOperators_two`: $`\Delta` has order at
+  most two.
+* {forward}`TauCeti.sectionPrincipalSymbol_hodgeLaplacianSection`: the principal symbol of $`\Delta`
+  at $`\xi` is $`-\|\xi\|^2 \operatorname{Id}`.
+* {forward}`TauCeti.isSectionLaplaceType_hodgeLaplacianSection`: $`\Delta` is of Laplace type with
+  constant $`1`.
+* {forward}`TauCeti.hodgeLaplacianSection_add_one_add_one_eq_comp_add_comp`:
+  $`\Delta = d^* \circ d + d \circ d^*` on sections, with $`\Delta = d^* \circ d` in degree $`0` and
+  $`\Delta = d \circ d^*` in the top degree.
 
 ## References
 
-* F. W. Warner, *Foundations of Differentiable Manifolds and Lie Groups*, Springer GTM 94,
+* F. W. Warner, _Foundations of Differentiable Manifolds and Lie Groups_, Springer GTM 94,
   Chapter 6 (differential operators, their symbols and the Hodge Laplacian).
-* N. Berline, E. Getzler, M. Vergne, *Heat Kernels and Dirac Operators*, Springer, 1992, §2.1
+* N. Berline, E. Getzler, M. Vergne, _Heat Kernels and Dirac Operators_, Springer, 1992, §2.1
   (generalized Laplacians).
 -/
 
@@ -93,8 +110,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 /-! ### Transporting operators on forms to operators on sections -/
 
-/-- If the operator `P` on sections of the form bundles is the operator `L` on smooth forms, then
-its commutator with multiplication by `f` is the commutator `L ∘ f - f ∘ L`. -/
+/-- If the operator {lean}`P` on sections of the form bundles is the operator {lean}`L` on smooth
+forms, then its commutator with multiplication by {lean}`f` is the commutator
+$`L \circ f - f \circ L`. -/
 private theorem ofContMDiffSection_smulCommutator {i j : ℕ}
     {P : Cₛ^∞⟮I; E [⋀^Fin i]→L[ℝ] ℝ, fun x : M ↦ TangentSpace I x [⋀^Fin i]→L[ℝ] Trivial M ℝ x⟯
       →ₗ[ℝ] Cₛ^∞⟮I; E [⋀^Fin j]→L[ℝ] ℝ, fun x : M ↦ TangentSpace I x [⋀^Fin j]→L[ℝ] Trivial M ℝ x⟯}
@@ -124,10 +142,11 @@ section Codifferential
 
 variable (o : Manifold.Orientation I M (Fin m)) (hkl : k + 1 + l = m)
 
-/-- **The codifferential** `d* : Γ(Λᵏ⁺¹ T*M) → Γ(Λᵏ T*M)` on the smooth sections of the bundles of
-real differential forms of an oriented Riemannian manifold of dimension `m = k + 1 + l`, whose fibre
-at `x` is `T_x M [⋀^Fin (k + 1)]→L[ℝ] ℝ`: the codifferential `TauCeti.SmoothForm.codifferential`
-of the corresponding smooth forms. -/
+/-- *The codifferential* $`d^* : \Gamma(\Lambda^{k+1}(T)\cdot M) \to \Gamma(\Lambda^k(T)\cdot M)` on
+the smooth sections of the bundles of real differential forms of an oriented Riemannian manifold of
+dimension $`m = k + 1 + l`, whose fibre at $`x` is the space of continuous alternating
+$`(k + 1)`-linear maps $`(T_x M)^{k+1} \to \mathbb{R}`: the
+codifferential {name}`TauCeti.SmoothForm.codifferential` of the corresponding smooth forms. -/
 def codifferentialSection :
     Cₛ^∞⟮I; E [⋀^Fin (k + 1)]→L[ℝ] ℝ,
         fun x : M ↦ TangentSpace I x [⋀^Fin (k + 1)]→L[ℝ] Trivial M ℝ x⟯ →ₗ[ℝ]
@@ -141,7 +160,8 @@ def codifferentialSection :
     ext x : 1
     simp
 
-/-- The value of `d* s` at `x` is the value of the codifferential of the smooth form `s`. -/
+/-- The value of $`d^* s` at {lean}`x` is the value of the codifferential of the smooth form
+{lean}`s`. -/
 @[simp]
 theorem codifferentialSection_apply
     (s : Cₛ^∞⟮I; E [⋀^Fin (k + 1)]→L[ℝ] ℝ,
@@ -150,7 +170,7 @@ theorem codifferentialSection_apply
       (SmoothForm.codifferential o hkl (SmoothBundleForm.ofContMDiffSection s)).val x :=
   SmoothForm.toContMDiffSection_apply _ x
 
-/-- The section `d* s` is the codifferential of the smooth form `s`. -/
+/-- The section $`d^* s` is the codifferential of the smooth form {lean}`s`. -/
 @[simp]
 theorem ofContMDiffSection_codifferentialSection
     (s : Cₛ^∞⟮I; E [⋀^Fin (k + 1)]→L[ℝ] ℝ,
@@ -160,14 +180,14 @@ theorem ofContMDiffSection_codifferentialSection
   Subtype.ext (funext fun x ↦ by
     rw [SmoothBundleForm.coe_ofContMDiffSection, codifferentialSection_apply])
 
-/-- `d* ∘ d* = 0` on the smooth sections of the form bundles. -/
+/-- $`d^* \circ d^* = 0` on the smooth sections of the form bundles. -/
 @[simp]
 theorem codifferentialSection_comp_codifferentialSection {l' : ℕ} (hkl' : k + 1 + 1 + l' = m) :
     codifferentialSection o hkl ∘ₗ codifferentialSection o hkl' = 0 := by
   ext s x : 2
   simp [SmoothForm.codifferential_codifferential]
 
-/-- `d* (d* s) = 0` for every smooth section `s` of the form bundle. -/
+/-- {forward_lean}`d* (d* s) = 0` for every smooth section {lean}`s` of the form bundle. -/
 @[simp]
 theorem codifferentialSection_codifferentialSection {l' : ℕ} (hkl' : k + 1 + 1 + l' = m)
     (s : Cₛ^∞⟮I; E [⋀^Fin (k + 1 + 1)]→L[ℝ] ℝ,
@@ -175,9 +195,11 @@ theorem codifferentialSection_codifferentialSection {l' : ℕ} (hkl' : k + 1 + 1
     codifferentialSection o hkl (codifferentialSection o hkl' s) = 0 :=
   LinearMap.congr_fun (codifferentialSection_comp_codifferentialSection o hkl hkl') s
 
-/-- **The Leibniz rule for the codifferential** `d*(f β) = f d*β - ι_(grad f) β` for a smooth
-function `f` and a smooth section `β` of `Λᵏ⁺¹ T*M`, evaluated on tangent vectors: the contraction
-`ι_(grad f) β` inserts the gradient of `f` into the first slot of `β`. -/
+/-- *The Leibniz rule for the codifferential*
+$`d\cdot(f(\beta)) = f(d)\cdot\beta - \iota_{\operatorname{grad}(f)}(\beta)` for a smooth function
+{lean}`f` and a smooth section $`\beta` of $`\Lambda^{k+1}(T)\cdot M`, evaluated on tangent vectors:
+the contraction $`\iota_{\operatorname{grad}(f)}(\beta)` inserts the gradient of {lean}`f` into the
+first slot of $`\beta`. -/
 theorem codifferentialSection_smul_apply (f : C^∞⟮I, M; ℝ⟯)
     (s : Cₛ^∞⟮I; E [⋀^Fin (k + 1)]→L[ℝ] ℝ,
       fun x : M ↦ TangentSpace I x [⋀^Fin (k + 1)]→L[ℝ] Trivial M ℝ x⟯)
@@ -191,9 +213,9 @@ theorem codifferentialSection_smul_apply (f : C^∞⟮I, M; ℝ⟯)
     SmoothBundleForm.ofContMDiffSection_smul_eq_funSMulₗ]
   simpa using h
 
-/-- **The codifferential is a differential operator of order at most one**: by the Leibniz rule,
-its commutator with multiplication by a smooth function `f` is the contraction `-ι_(grad f)`,
-which is linear over the smooth functions. -/
+/-- *The codifferential is a differential operator of order at most one*: by the Leibniz rule, its
+commutator with multiplication by a smooth function $`f` is the contraction
+$`-\iota_{\operatorname{grad}(f)}`, which is linear over the smooth functions. -/
 theorem codifferentialSection_mem_differentialOperators_one :
     codifferentialSection o hkl ∈ differentialOperators ℝ C^∞⟮I, M; ℝ⟯
       Cₛ^∞⟮I; E [⋀^Fin (k + 1)]→L[ℝ] ℝ,
@@ -215,9 +237,10 @@ theorem tsupport_codifferentialSection_apply_subset [T2Space M]
   tsupport_differentialOperators_section_apply_subset
     (codifferentialSection_mem_differentialOperators_one o hkl) s
 
-/-- **The principal symbol of the codifferential** at a covector `ξ ∈ T_x*M` is minus the
-contraction with the vector `ξ♯` dual to `ξ` for the metric, `σ_geom(d*)(ξ) β = -ι_(ξ♯) β`:
-`ξ♯` is inserted into the first slot of `β`. -/
+/-- *The principal symbol of the codifferential* at a covector $`\xi \in T_x\cdot M` is minus the
+contraction with the vector $`\xi^\sharp` dual to {lean}`ξ` for the metric,
+$`\sigma_{\operatorname{geom}}(d^*)(\xi)\,\beta = -\iota_{\xi^\sharp}\,\beta`: $`\xi^\sharp` is
+inserted into the first slot of {lean}`β`. -/
 @[simp]
 theorem sectionPrincipalSymbol_codifferentialSection_apply [T2Space M] {x : M}
     (hx : I.IsInteriorPoint x) (ξ : TangentSpace I x →L[ℝ] ℝ)
@@ -244,9 +267,11 @@ section HodgeLaplacian
 
 variable (o : Manifold.Orientation I M (Fin m)) (hkl : k + l = m)
 
-/-- **The Hodge Laplacian** `Δ = d*d + dd* : Γ(Λᵏ T*M) → Γ(Λᵏ T*M)` on the smooth sections of the
-bundle of real differential `k`-forms of an oriented Riemannian manifold of dimension `m = k + l`:
-the Hodge Laplacian `TauCeti.SmoothForm.hodgeLaplacian` of the corresponding smooth forms. -/
+/-- *The Hodge Laplacian*
+$`\Delta = d\cdot d + dd^* : \Gamma(\Lambda^k(T)\cdot M) \to \Gamma(\Lambda^k(T)\cdot M)` on the
+smooth sections of the bundle of real differential {lean}`k`-forms of an oriented Riemannian
+manifold of dimension $`m = k + l`: the Hodge Laplacian {name}`TauCeti.SmoothForm.hodgeLaplacian` of
+the corresponding smooth forms. -/
 def hodgeLaplacianSection :
     Cₛ^∞⟮I; E [⋀^Fin k]→L[ℝ] ℝ, fun x : M ↦ TangentSpace I x [⋀^Fin k]→L[ℝ] Trivial M ℝ x⟯ →ₗ[ℝ]
       Cₛ^∞⟮I; E [⋀^Fin k]→L[ℝ] ℝ, fun x : M ↦ TangentSpace I x [⋀^Fin k]→L[ℝ] Trivial M ℝ x⟯ where
@@ -259,7 +284,8 @@ def hodgeLaplacianSection :
     ext x : 1
     simp
 
-/-- The value of `Δ s` at `x` is the value of the Hodge Laplacian of the smooth form `s`. -/
+/-- The value of $`\Delta s` at {lean}`x` is the value of the Hodge Laplacian of the smooth form
+{lean}`s`. -/
 @[simp]
 theorem hodgeLaplacianSection_apply
     (s : Cₛ^∞⟮I; E [⋀^Fin k]→L[ℝ] ℝ, fun x : M ↦ TangentSpace I x [⋀^Fin k]→L[ℝ] Trivial M ℝ x⟯)
@@ -268,7 +294,7 @@ theorem hodgeLaplacianSection_apply
       (SmoothForm.hodgeLaplacian o hkl (SmoothBundleForm.ofContMDiffSection s)).val x :=
   SmoothForm.toContMDiffSection_apply _ x
 
-/-- The section `Δ s` is the Hodge Laplacian of the smooth form `s`. -/
+/-- The section $`\Delta s` is the Hodge Laplacian of the smooth form {lean}`s`. -/
 @[simp]
 theorem ofContMDiffSection_hodgeLaplacianSection
     (s : Cₛ^∞⟮I; E [⋀^Fin k]→L[ℝ] ℝ, fun x : M ↦ TangentSpace I x [⋀^Fin k]→L[ℝ] Trivial M ℝ x⟯) :
@@ -278,7 +304,7 @@ theorem ofContMDiffSection_hodgeLaplacianSection
     rw [SmoothBundleForm.coe_ofContMDiffSection, hodgeLaplacianSection_apply])
 
 /-- On a compact manifold, the Hodge Laplacian of the compactly supported form of a smooth section
-`s` is the compactly supported form of the section `Δ s`. -/
+{lean}`s` is the compactly supported form of the section $`\Delta s`. -/
 theorem compactlySupportedForms.hodgeLaplacian_ofCompactSpace_ofContMDiffSection [CompactSpace M]
     (s : Cₛ^∞⟮I; E [⋀^Fin k]→L[ℝ] ℝ, fun x : M ↦ TangentSpace I x [⋀^Fin k]→L[ℝ] Trivial M ℝ x⟯) :
     compactlySupportedForms.hodgeLaplacian o hkl
@@ -289,9 +315,9 @@ theorem compactlySupportedForms.hodgeLaplacian_ofCompactSpace_ofContMDiffSection
     compactlySupportedForms.coe_ofCompactSpace, compactlySupportedForms.coe_ofCompactSpace,
     ofContMDiffSection_hodgeLaplacianSection])
 
-/-- **The double commutator of the Hodge Laplacian** with multiplication by smooth functions is
-multiplication by `-2` times the inner product of their gradients:
-`[[Δ, f], g] s = -2 ⟪grad f, grad g⟫ s`. -/
+/-- *The double commutator of the Hodge Laplacian* with multiplication by smooth functions is
+multiplication by $`-2` times the inner product of their gradients:
+$`[[\Delta, f], g]\, s = -2 \langle \operatorname{grad}(f), \operatorname{grad}(g) \rangle\, s`. -/
 theorem smulCommutator_smulCommutator_hodgeLaplacianSection_apply (f g : C^∞⟮I, M; ℝ⟯)
     (s : Cₛ^∞⟮I; E [⋀^Fin k]→L[ℝ] ℝ, fun x : M ↦ TangentSpace I x [⋀^Fin k]→L[ℝ] Trivial M ℝ x⟯)
     (x : M) :
@@ -325,9 +351,10 @@ theorem tsupport_hodgeLaplacianSection_apply_subset [T2Space M]
   tsupport_differentialOperators_section_apply_subset
     (hodgeLaplacianSection_mem_differentialOperators_two o hkl) s
 
-/-- **The principal symbol of the Hodge Laplacian.** The geometric principal symbol of
-`Δ = d*d + dd*` is `ξ ↦ -‖ξ‖² Id`, the norm being the one the metric induces on `T_x*M`; in the
-Fourier convention it is `‖ξ‖² Id`. -/
+/-- *The principal symbol of the Hodge Laplacian.* The geometric principal symbol of
+$`\Delta = d\cdot d + dd^*` is $`\xi \mapsto -\|\xi\|^2 \operatorname{Id}`, the norm being the one
+the metric induces on $`T_x\cdot M`; in the Fourier convention it is $`\|\xi\|^2 \operatorname{Id}`.
+-/
 @[simp]
 theorem sectionPrincipalSymbol_hodgeLaplacianSection [T2Space M] {x : M}
     (hx : I.IsInteriorPoint x) (ξ : TangentSpace I x →L[ℝ] ℝ) :
@@ -337,8 +364,8 @@ theorem sectionPrincipalSymbol_hodgeLaplacianSection [T2Space M] {x : M}
   sectionPrincipalSymbol_of_smulCommutator_smulCommutator
     (smulCommutator_smulCommutator_hodgeLaplacianSection_apply o hkl) hx ξ
 
-/-- **The Hodge Laplacian is of Laplace type** with constant `1`: its geometric principal symbol
-is `-‖ξ‖² Id`. In particular it is elliptic in every degree. -/
+/-- *The Hodge Laplacian is of Laplace type* with constant $`1`: its geometric principal symbol
+is $`-\|\xi\|^2 \operatorname{Id}`. In particular it is elliptic in every degree. -/
 theorem isSectionLaplaceType_hodgeLaplacianSection [T2Space M] :
     IsSectionLaplaceType
       ⟨hodgeLaplacianSection o hkl, hodgeLaplacianSection_mem_differentialOperators_two o hkl⟩ 1 :=
@@ -347,27 +374,28 @@ theorem isSectionLaplaceType_hodgeLaplacianSection [T2Space M] :
 
 end HodgeLaplacian
 
-/-! ### The Hodge Laplacian as `d*d + dd*` on sections -/
+/-! ### The Hodge Laplacian as $`d^*d + dd^*` on sections -/
 
 section Decomposition
 
 variable (o : Manifold.Orientation I M (Fin m))
 
-/-- In positive dimension the Hodge Laplacian on sections of `Λ⁰ T*M` is `Δ = d* ∘ d`. -/
+/-- In positive dimension the Hodge Laplacian on sections of $`\Lambda^0(T)\cdot M` is
+$`\Delta = d^* \circ d`. -/
 theorem hodgeLaplacianSection_zero_add_one_eq_comp (hkl : 0 + (l + 1) = m)
     (hkl' : 0 + 1 + l = m) :
     hodgeLaplacianSection o hkl = codifferentialSection o hkl' ∘ₗ mextDerivSection I M 0 := by
   refine LinearMap.ext fun s ↦ SmoothBundleForm.ofContMDiffSection_injective ?_
   simp [SmoothForm.hodgeLaplacian_zero_add_one o hkl hkl']
 
-/-- In the top degree the Hodge Laplacian on sections is `Δ = d ∘ d*`. -/
+/-- In the top degree the Hodge Laplacian on sections is $`\Delta = d \circ d^*`. -/
 theorem hodgeLaplacianSection_add_one_zero_eq_comp (hkl : k + 1 + 0 = m) :
     hodgeLaplacianSection o hkl = mextDerivSection I M k ∘ₗ codifferentialSection o hkl := by
   refine LinearMap.ext fun s ↦ SmoothBundleForm.ofContMDiffSection_injective ?_
   simp [SmoothForm.hodgeLaplacian_add_one_zero o hkl]
 
-/-- Strictly between degree `0` and the top degree the Hodge Laplacian on sections is
-`Δ = d* ∘ d + d ∘ d*`. -/
+/-- Strictly between degree $`0` and the top degree the Hodge Laplacian on sections is
+$`\Delta = d^* \circ d + d \circ d^*`. -/
 theorem hodgeLaplacianSection_add_one_add_one_eq_comp_add_comp (hkl : k + 1 + (l + 1) = m)
     (hkl' : k + 1 + 1 + l = m) :
     hodgeLaplacianSection o hkl =

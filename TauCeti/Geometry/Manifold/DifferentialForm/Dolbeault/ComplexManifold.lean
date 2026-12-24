@@ -9,51 +9,56 @@ public import TauCeti.Geometry.Manifold.Complex.AlmostComplexStructure
 public import TauCeti.Geometry.Manifold.DifferentialForm.Dolbeault.Basic
 import TauCeti.Analysis.Calculus.FDeriv.AlmostComplexType
 import TauCeti.Geometry.Manifold.MFDeriv.RestrictScalars
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Dolbeault operators on a complex manifold
 
-Let `M` be a complex manifold modelled on `𝓘(ℂ, E)`, regarded as a real manifold modelled on
-`𝓘(ℝ, E)` with the same charts, and let `J = ofComplexManifold E M` be its almost complex
-structure, multiplication by `i` on every tangent space. On an arbitrary almost complex manifold
-the exterior derivative of a form of type `(p,q)` has components of the four types `(p+2,q-1)`,
-`(p+1,q)`, `(p,q+1)` and `(p-1,q+2)`. On a complex manifold the outer two vanish, so that
-`d = ∂ + ∂bar` on complex-valued smooth forms of every degree. Taking the components of
-`d² = 0` of the three possible types, as in
-`TauCeti.SmoothAlmostComplexStructure.del_del_eq_zero_of_mextDerivₗ_eq_del_add_delBar` and its
+Let $`M` be a complex manifold modelled on $`\mathcal{I}(\mathbb{C}, E)`, regarded as a real
+manifold modelled on $`\mathcal{I}(\mathbb{R}, E)` with the same charts, and let
+$`J = \operatorname{ofComplexManifold}(E, M)` be its almost complex structure, multiplication by
+$`i` on every tangent space. On an arbitrary almost complex manifold the exterior derivative of a
+form of type $`(p,q)` has components of the four types $`(p+2,q-1)`, $`(p+1,q)`, $`(p,q+1)` and
+$`(p-1,q+2)`. On a complex manifold the outer two vanish, so that $`d = \partial + \bar{\partial}`
+on complex-valued smooth forms of every degree. Taking the components of $`d^2 = 0` of the three
+possible types, as in
+{name}`TauCeti.SmoothAlmostComplexStructure.del_del_eq_zero_of_mextDerivₗ_eq_del_add_delBar` and its
 companions, then gives
 
-* `∂² = 0`,
-* `∂bar² = 0`,
-* `∂ ∂bar + ∂bar ∂ = 0`,
+* $`\partial^2 = 0`,
+* $`\bar{\partial}^2 = 0`,
+* $`\partial \bar{\partial} + \bar{\partial} \partial = 0`,
 
-so that `∂bar` is the differential of the Dolbeault complexes of a complex manifold.
+so that $`\bar{\partial}` is the differential of the Dolbeault complexes of a complex manifold.
 
 The vanishing is checked in the holomorphic chart at each point. There the tangent coordinates are
 related by the derivatives of holomorphic coordinate changes, which are complex linear, so the
-coordinate expression of a form of type `(p,q)` has type `(p,q)` for the constant structure given
-by multiplication by `i`, and so do its derivatives. The pointwise statement
-`ContinuousAlternatingMap.typeProjection_alternatizeUncurryFin_eq_zero_of_forall_isOfType` then
-shows that the alternation of the derivative, the exterior derivative, has components of the types
-`(p+1,q)` and `(p,q+1)` only. No finite-dimensionality of `E` is needed.
+coordinate expression of a form of type $`(p,q)` has type $`(p,q)` for the constant structure given
+by multiplication by $`i`, and so do its derivatives. The pointwise statement
+{name}`ContinuousAlternatingMap.typeProjection_alternatizeUncurryFin_eq_zero_of_forall_isOfType`
+then shows that the alternation of the derivative, the exterior derivative, has components of the
+types $`(p+1,q)` and $`(p,q+1)` only. No finite-dimensionality of $`E` is needed.
 
 ## Main declarations
 
-* `TauCeti.SmoothForm.IsOfType.typeProjection_mextDerivₗ_eq_zero_ofComplexManifold`: on a complex
-  manifold, the exterior derivative of a form of type `(p,q)` has components of the types
-  `(p+1,q)` and `(p,q+1)` only.
-* `TauCeti.SmoothAlmostComplexStructure.mextDerivₗ_eq_del_add_delBar_ofComplexManifold`:
-  `d = ∂ + ∂bar` on a complex manifold.
-* `TauCeti.SmoothAlmostComplexStructure.del_del_ofComplexManifold`,
-  `TauCeti.SmoothAlmostComplexStructure.delBar_delBar_ofComplexManifold`,
-  `TauCeti.SmoothAlmostComplexStructure.del_delBar_add_delBar_del_ofComplexManifold`:
-  `∂² = 0`, `∂bar² = 0` and `∂ ∂bar + ∂bar ∂ = 0` on a complex manifold.
-* `TauCeti.SmoothAlmostComplexStructure.delBarType_delBarType_ofComplexManifold`: `∂bar² = 0` on
-  forms of type `(p,q)`.
+* {forward}`TauCeti.SmoothForm.IsOfType.typeProjection_mextDerivₗ_eq_zero_ofComplexManifold`: on a
+  complex manifold, the exterior derivative of a form of type $`(p,q)` has components of the types
+  $`(p+1,q)` and $`(p,q+1)` only.
+* {forward}`TauCeti.SmoothAlmostComplexStructure.mextDerivₗ_eq_del_add_delBar_ofComplexManifold`:
+  $`d = \partial + \bar{\partial}` on a complex manifold.
+* {forward}`TauCeti.SmoothAlmostComplexStructure.del_del_ofComplexManifold`,
+  {forward}`TauCeti.SmoothAlmostComplexStructure.delBar_delBar_ofComplexManifold`,
+  {forward}`TauCeti.SmoothAlmostComplexStructure.del_delBar_add_delBar_del_ofComplexManifold`:
+  $`\partial^2 = 0`, $`\bar{\partial}^2 = 0` and
+  $`\partial \bar{\partial} + \bar{\partial} \partial = 0` on a complex manifold.
+* {forward}`TauCeti.SmoothAlmostComplexStructure.delBarType_delBarType_ofComplexManifold`:
+  $`\bar{\partial}^2 = 0` on forms of type $`(p,q)`.
 
 ## References
 
-* Daniel Huybrechts, *Complex Geometry: An Introduction*, Universitext, Springer, 2005,
+* Daniel Huybrechts, _Complex Geometry: An Introduction_, Universitext, Springer, 2005,
   Sections 1.3 and 2.6.
 -/
 
@@ -76,8 +81,8 @@ namespace SmoothForm
 
 variable {φ : SmoothForm 𝓘(ℝ, E) M F k} {p q P Q : ℕ}
 
-/-- In the chart at `x`, the coordinate expression of a form of type `(p,q)` has type `(p,q)` for
-multiplication by `i`. -/
+/-- In the chart at {lean}`x`, the coordinate expression of a form of type $`(p,q)` has type
+$`(p,q)` for multiplication by $`i`. -/
 private theorem IsOfType.inChartAt_isOfType (hφ : φ.IsOfType (ofComplexManifold E M) p q) (x : M)
     {z : E} (hz : z ∈ (extChartAt 𝓘(ℝ, E) x).target) :
     (RoughForm.inChartAt φ.val x z).IsOfType (Complex.I • ContinuousLinearMap.id ℝ E) p q := by
@@ -93,9 +98,9 @@ private theorem IsOfType.inChartAt_isOfType (hφ : φ.IsOfType (ofComplexManifol
   exact h.compContinuousLinearMap fun w ↦
     (mfderivWithin_extChartAt_symm_smul ℝ (𝕜' := ℂ) hz Complex.I w).symm
 
-/-- **`d` has two bidegrees on a complex manifold.** The exterior derivative of a smooth form of
-type `(p,q)` on a complex manifold has no component of type `(P,Q)` other than `(p+1,q)` and
-`(p,q+1)`. -/
+/-- *$`d` has two bidegrees on a complex manifold.* The exterior derivative of a smooth form of
+type $`(p,q)` on a complex manifold has no component of type $`(P,Q)` other than $`(p+1,q)` and
+$`(p,q+1)`. -/
 theorem IsOfType.typeProjection_mextDerivₗ_eq_zero_ofComplexManifold
     (hφ : φ.IsOfType (ofComplexManifold E M) p q) (h₁ : (P, Q) ≠ (p + 1, q))
     (h₂ : (P, Q) ≠ (p, q + 1)) :
@@ -119,7 +124,7 @@ theorem IsOfType.typeProjection_mextDerivₗ_eq_zero_ofComplexManifold
     exact ContinuousAlternatingMap.typeProjection_alternatizeUncurryFin_eq_zero_of_forall_isOfType
       (J := L) hL hη h₁ h₂
 
-/-- On a smooth form of type `(p,q)` on a complex manifold, `d = ∂ + ∂bar`. -/
+/-- On a smooth form of type $`(p,q)` on a complex manifold, $`d = \partial + \bar{\partial}`. -/
 private theorem IsOfType.mextDerivₗ_eq_del_add_delBar_ofComplexManifold
     (hφ : φ.IsOfType (ofComplexManifold E M) p q) :
     mextDerivₗ 𝓘(ℝ, E) k φ = (ofComplexManifold E M).del φ + (ofComplexManifold E M).delBar φ := by
@@ -132,30 +137,31 @@ end SmoothForm
 
 namespace SmoothAlmostComplexStructure
 
-/-- **`d = ∂ + ∂bar` on a complex manifold.** On the complex-valued smooth forms of every degree
-on a complex manifold, the exterior derivative is the sum of `∂` and `∂bar`. -/
+/-- *$`d = \partial + \bar{\partial}` on a complex manifold.* On the complex-valued smooth forms of
+every degree on a complex manifold, the exterior derivative is the sum of $`\partial` and
+$`\bar{\partial}`. -/
 theorem mextDerivₗ_eq_del_add_delBar_ofComplexManifold (φ : SmoothForm 𝓘(ℝ, E) M F k) :
     mextDerivₗ 𝓘(ℝ, E) k φ = (ofComplexManifold E M).del φ + (ofComplexManifold E M).delBar φ :=
   (ofComplexManifold E M).map_eq_of_forall_isOfType
     (g := (ofComplexManifold E M).del + (ofComplexManifold E M).delBar)
     (fun _ _ _ _ hψ ↦ hψ.mextDerivₗ_eq_del_add_delBar_ofComplexManifold) φ
 
-/-- **`∂² = 0` on a complex manifold.** -/
+/-- *$`\partial^2 = 0` on a complex manifold.* -/
 @[simp]
 theorem del_del_ofComplexManifold (φ : SmoothForm 𝓘(ℝ, E) M F k) :
     (ofComplexManifold E M).del ((ofComplexManifold E M).del φ) = 0 :=
   del_del_eq_zero_of_mextDerivₗ_eq_del_add_delBar mextDerivₗ_eq_del_add_delBar_ofComplexManifold
     mextDerivₗ_eq_del_add_delBar_ofComplexManifold φ
 
-/-- **`∂bar² = 0` on a complex manifold.** This is the identity making the forms of types `(p,•)`
-with the operator `∂bar` the Dolbeault complex. -/
+/-- *$`\bar{\partial}^2 = 0` on a complex manifold.* This is the identity making the forms of types
+$`(p,\cdot)` with the operator $`\bar{\partial}` the Dolbeault complex. -/
 @[simp]
 theorem delBar_delBar_ofComplexManifold (φ : SmoothForm 𝓘(ℝ, E) M F k) :
     (ofComplexManifold E M).delBar ((ofComplexManifold E M).delBar φ) = 0 :=
   delBar_delBar_eq_zero_of_mextDerivₗ_eq_del_add_delBar
     mextDerivₗ_eq_del_add_delBar_ofComplexManifold mextDerivₗ_eq_del_add_delBar_ofComplexManifold φ
 
-/-- `∂bar² = 0` on the forms of type `(p,q)` of a complex manifold. -/
+/-- $`\bar{\partial}^2 = 0` on the forms of type $`(p,q)` of a complex manifold. -/
 @[simp]
 theorem delBarType_delBarType_ofComplexManifold (p q : ℕ)
     (φ : (ofComplexManifold E M).typeForms (F := F) p q) :
@@ -163,14 +169,15 @@ theorem delBarType_delBarType_ofComplexManifold (p q : ℕ)
   Subtype.ext <| by
     rw [coe_delBarType, coe_delBarType, delBar_delBar_ofComplexManifold, Submodule.coe_zero]
 
-/-- **`∂` and `∂bar` anticommute on a complex manifold**: `∂ ∂bar φ + ∂bar ∂φ = 0`. -/
+/-- *$`\partial` and $`\bar{\partial}` anticommute on a complex manifold*:
+$`\partial \bar{\partial} \varphi + \bar{\partial} \partial \varphi = 0`. -/
 theorem del_delBar_add_delBar_del_ofComplexManifold (φ : SmoothForm 𝓘(ℝ, E) M F k) :
     (ofComplexManifold E M).del ((ofComplexManifold E M).delBar φ) +
       (ofComplexManifold E M).delBar ((ofComplexManifold E M).del φ) = 0 :=
   del_delBar_add_delBar_del_of_mextDerivₗ_eq_del_add_delBar
     mextDerivₗ_eq_del_add_delBar_ofComplexManifold mextDerivₗ_eq_del_add_delBar_ofComplexManifold φ
 
-/-- On a complex manifold, `∂bar ∂φ = -∂ ∂bar φ`. -/
+/-- On a complex manifold, $`\bar{\partial} \partial \varphi = -\partial \bar{\partial} \varphi`. -/
 theorem delBar_del_ofComplexManifold (φ : SmoothForm 𝓘(ℝ, E) M F k) :
     (ofComplexManifold E M).delBar ((ofComplexManifold E M).del φ) =
       -(ofComplexManifold E M).del ((ofComplexManifold E M).delBar φ) :=

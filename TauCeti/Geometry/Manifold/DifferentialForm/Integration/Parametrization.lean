@@ -12,6 +12,8 @@ import Mathlib.Geometry.Manifold.MFDeriv.Tangent
 import Mathlib.MeasureTheory.Function.Jacobian
 import TauCeti.MeasureTheory.Integral.Bochner.Set
 
+set_option doc.verso true
+
 /-!
 # Integration along oriented parametrizations
 
@@ -19,16 +21,16 @@ The absolute Jacobian in change of variables cancels the chart sign when the par
 preserves the tangent orientation. The resulting coefficient is evaluation on its tangent map.
 Finite chart partitions then compute canonical integration from parametrizations, including
 disconnected manifolds. The seams left uncovered may form any chartwise null set
-(`TauCeti.IsNullSet`), for example a countable set in positive dimension or the manifold boundary.
-The parametrizations are defined on the model space `E` of the manifold, and the parameter
-integrals are taken for the Haar measure of a basis of `E` on which the tangent orientation is
-tested.
+({name}`TauCeti.IsNullSet`), for example a countable set in positive dimension or the manifold
+boundary. The parametrizations are defined on the model space $`E` of the manifold, and the
+parameter integrals are taken for the Haar measure of a basis of $`E` on which the tangent
+orientation is tested.
 
 ## Formal sources
 
 The integral and integrability comparisons use Mathlib.MeasureTheory.Function.Jacobian,
-specifically `MeasureTheory.integral_image_eq_integral_abs_det_fderiv_smul` and
-`MeasureTheory.integrableOn_image_iff_integrableOn_abs_det_fderiv_smul`.
+specifically {name}`MeasureTheory.integral_image_eq_integral_abs_det_fderiv_smul` and
+{name}`MeasureTheory.integrableOn_image_iff_integrableOn_abs_det_fderiv_smul`.
 -/
 
 public section
@@ -224,10 +226,10 @@ private theorem integralTopForm_eq_sum_parameter_integrals {ι : Type*} [Fintype
       (fun j ↦ (hsm j).measurableSet_inter_preimage (hQ i) hD (α j) (hsrc j)) (hSpair i)
       (fun j ↦ (hA j).1 i), hSD i]
 
-/-- Finitely many disjoint positively oriented parametrizations compute the canonical integral
-of a compact manifold outside a chartwise null set of seams. The parametrizations
-are defined on the model space `E`, the tangent orientation is tested on a basis `B` of `E`, and
-the parameter integrals are taken for the Haar measure of `B`. Parameter integrability follows
+/-- Finitely many disjoint positively oriented parametrizations compute the canonical integral of a
+compact manifold outside a chartwise null set of seams. The parametrizations are defined on the
+model space {lean}`E`, the tangent orientation is tested on a basis {lean}`B` of {lean}`E`, and the
+parameter integrals are taken for the Haar measure of {lean}`B`. Parameter integrability follows
 from intrinsic integrability. -/
 theorem integralTopForm_eq_oriented_parametrizations {ι : Type*} [Fintype ι]
     [CompactSpace N] (l : Manifold.OrientationLift I N (Fin k)) (B : Module.Basis (Fin k) ℝ E)

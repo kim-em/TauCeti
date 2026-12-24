@@ -10,73 +10,78 @@ public import TauCeti.Geometry.Manifold.SmoothSingular.DeRham.Basic
 import TauCeti.Algebra.Homology.Embedding.Extend
 import TauCeti.Algebra.Homology.ModuleCat.LinearYoneda
 import TauCeti.AlgebraicTopology.SimplicialSet.Homology.Coproduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative integration over smooth chains
 
-Let `W` be an open subset of a manifold `M`. Integration of forms over smooth singular simplices
-(`TauCeti.deRhamIntegration`) commutes with restriction to `W`, so it induces a map of mapping
-cocones from the relative de Rham complex of `(M, W)` (`TauCeti.relativeDeRhamComplex`) to the
-cocone of the restriction of real smooth singular cochains from `M` to `W`
-(`TauCeti.relativeSmoothCochainComplex`). This map is *relative integration*
-`TauCeti.relativeDeRhamIntegration`. In relative coordinates it integrates both components: it
-sends `(α, β)` to `(∫ α, ∫ β)`, where `α` is a form on `M` and `β` a form on `W`
-(`TauCeti.relativeCoordinates_relativeDeRhamIntegration_f`).
+Let $`W` be an open subset of a manifold $`M`. Integration of forms over smooth singular simplices
+({name}`TauCeti.deRhamIntegration`) commutes with restriction to $`W`, so it induces a map of
+mapping cocones from the relative de Rham complex of $`(M, W)`
+({name}`TauCeti.relativeDeRhamComplex`) to the cocone of the restriction of real smooth singular
+cochains from $`M` to $`W` ({forward}`TauCeti.relativeSmoothCochainComplex`). This map is _relative
+integration_ {forward}`TauCeti.relativeDeRhamIntegration`. In relative coordinates it integrates
+both components: it sends $`(\alpha, \beta)` to $`(\int \alpha, \int \beta)`, where $`\alpha` is a
+form on $`M` and $`\beta` a form on $`W`
+({forward}`TauCeti.relativeCoordinates_relativeDeRhamIntegration_f`).
 
-A relative smooth cycle of degree `k + 1` is a smooth `(k + 1)`-chain `c` of `M` whose boundary
-lies in `W`: `∂c = c'` for a smooth `k`-chain `c'` of `W`, read in `M`. A cochain of the mapping
-cocone of restriction with coordinates `(a, b)` takes the value `a(c) - b(c')` on it
-(`TauCeti.relativeSmoothCochainComplex.eval`). This pairing vanishes on coboundaries
-(`TauCeti.relativeSmoothCochainComplex.eval_d`): in coordinates `d (a, b) = (da, a|_W - db)`, and
-`da(c) = a(∂c) = a(c')` cancels `a|_W (c')`, while `db(c') = b(∂c') = 0`. On the relative
-integral of `(α, β)` it is
+A relative smooth cycle of degree $`k + 1` is a smooth $`(k + 1)`-chain $`c` of $`M` whose boundary
+lies in $`W`: $`\partial c = c'` for a smooth $`k`-chain $`c'` of $`W`, read in $`M`. A cochain of
+the mapping cocone of restriction with coordinates $`(a, b)` takes the value $`a(c) - b(c')` on it
+({forward}`TauCeti.relativeSmoothCochainComplex.eval`). This pairing vanishes on coboundaries
+({forward}`TauCeti.relativeSmoothCochainComplex.eval_d`): in coordinates
+$`d (a, b) = (da, a|_W - db)`, and $`da(c) = a(\partial c) = a(c')` cancels $`a|_W (c')`, while
+$`db(c') = b(\partial c') = 0`. On the relative integral of $`(\alpha, \beta)` it is
 
-`∫_c α - ∫_{c'} β`
+$`\int_c \alpha - \int_{c'} \beta`
 
-(`TauCeti.relativeSmoothCochainComplex.eval_relativeDeRhamIntegration_f_coord_symm`). Hence every
-relative smooth cycle integrates relative de Rham classes: there is a linear map
-`TauCeti.relativeDeRhamCohomology.integral` from `H^(k+1)(M, W)` to `ℝ` taking the class of a
-relative cocycle `(α, β)` to `∫_c α - ∫_{c'} β`
-(`TauCeti.relativeDeRhamCohomology.integral_mk`).
+({forward}`TauCeti.relativeSmoothCochainComplex.eval_relativeDeRhamIntegration_f_coord_symm`). Hence
+every relative smooth cycle integrates relative de Rham classes: there is a linear map
+{forward}`TauCeti.relativeDeRhamCohomology.integral` from $`H^{k+1}(M, W)` to $`\mathbb{R}` taking
+the class of a relative cocycle $`(\alpha, \beta)` to $`\int_c \alpha - \int_{c'} \beta`
+({forward}`TauCeti.relativeDeRhamCohomology.integral_mk`).
 
-For a closed form `α` vanishing on `W` this is `∫_c α`, the integral of `α` over a chain whose
-boundary avoids the region where `α` is nonzero. This is how the integral of a compactly
-supported top form is compared with the fundamental class of a manifold along its support: a
-positively oriented simplex around the support is a relative cycle of the pair formed by the
-manifold and the complement of the support.
+For a closed form $`\alpha` vanishing on $`W` this is $`\int_c \alpha`, the integral of $`\alpha`
+over a chain whose boundary avoids the region where $`\alpha` is nonzero. This is how the integral
+of a compactly supported top form is compared with the fundamental class of a manifold along its
+support: a positively oriented simplex around the support is a relative cycle of the pair formed by
+the manifold and the complement of the support.
 
-Relative integration is natural in smooth maps of open pairs `f : (M, W) → (M', W')`
-(`TauCeti.relativeDeRhamIntegration_naturality`). On the target, `f` acts by pulling back smooth
-cochains along `f` and along its restriction `W → W'`
-(`TauCeti.relativeSmoothCochainComplex.map`).
+Relative integration is natural in smooth maps of open pairs $`f : (M, W) \to (M', W')`
+({forward}`TauCeti.relativeDeRhamIntegration_naturality`). On the target, $`f` acts by pulling back
+smooth cochains along $`f` and along its restriction $`W \to W'`
+({forward}`TauCeti.relativeSmoothCochainComplex.map`).
 
 The cochain-level construction needs no finite dimensionality, separation or countability of
-`M`.
+$`M`.
 
 ## Main definitions
 
-* `TauCeti.smoothCochainRestriction I W`: restriction of real smooth singular cochains from `M`
-  to `W`, extended to `ℤ`.
-* `TauCeti.relativeSmoothCochainComplex I W`: its mapping cocone.
-* `TauCeti.relativeDeRhamIntegration I W`: relative integration, a cochain map from the relative de
-  Rham complex to the mapping cocone of the restriction of smooth cochains.
-* `TauCeti.relativeSmoothCochainComplex.eval`: the pairing of cochains of the mapping cocone of
-  restriction with pairs of smooth chains.
-* `TauCeti.relativeDeRhamCohomology.integral`: the integral of relative de Rham classes over a
-  relative smooth cycle.
-* `TauCeti.relativeSmoothCochainComplex.map`: the map of mapping cocones of restriction induced by
-  a smooth map of open pairs.
+* {forward}`TauCeti.smoothCochainRestriction` applied to $`I` and $`W`: restriction of real smooth
+  singular cochains from $`M` to $`W`, extended to $`\mathbb{Z}`.
+* {forward}`TauCeti.relativeSmoothCochainComplex` applied to $`I` and $`W`: its mapping cocone.
+* {forward}`TauCeti.relativeDeRhamIntegration` applied to $`I` and $`W`: relative integration, a
+  cochain map from the relative de Rham complex to the mapping cocone of the restriction of smooth
+  cochains.
+* {forward}`TauCeti.relativeSmoothCochainComplex.eval`: the pairing of cochains of the mapping
+  cocone of restriction with pairs of smooth chains.
+* {forward}`TauCeti.relativeDeRhamCohomology.integral`: the integral of relative de Rham classes
+  over a relative smooth cycle.
+* {forward}`TauCeti.relativeSmoothCochainComplex.map`: the map of mapping cocones of restriction
+  induced by a smooth map of open pairs.
 
 ## Main results
 
-* `TauCeti.relativeDeRhamIntegration_naturality`: relative integration is natural in smooth maps
-  of open pairs.
+* {forward}`TauCeti.relativeDeRhamIntegration_naturality`: relative integration is natural in smooth
+  maps of open pairs.
 
 ## References
 
-* R. Bott and L. W. Tu, *Differential Forms in Algebraic Topology*, Graduate Texts in Mathematics
+* R. Bott and L. W. Tu, _Differential Forms in Algebraic Topology_, Graduate Texts in Mathematics
   82, Springer, 1982, Chapter I, §6 (the relative de Rham complex of a map).
-* John M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Chapter 18 (integration over smooth
+* John M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Chapter 18 (integration over smooth
   chains and the de Rham homomorphism).
 -/
 
@@ -100,25 +105,25 @@ local notation "𝒮[" X "]" =>
 /-- The complex of real smooth singular cochains of `X`. -/
 local notation "𝒞[" X "]" => ChainComplex.linearYonedaObj 𝒮[X] ℝ (ModuleCat.of ℝ ℝ)
 
-/-- The restriction of real smooth singular cochains from `M` to the open subset `W`, as a map of
-cochain complexes extended by zero to `ℤ`: precomposition with the chain map induced by the
-inclusion of `W`. -/
+/-- The restriction of real smooth singular cochains from {lean}`M` to the open subset {lean}`W`, as
+a map of cochain complexes extended by zero to $`\mathbb{Z}`: precomposition with the chain map
+induced by the inclusion of {lean}`W`. -/
 def smoothCochainRestriction :
     𝒞[M].extend ComplexShape.embeddingUpNat ⟶ 𝒞[W].extend ComplexShape.embeddingUpNat :=
   extendMap (SSet.cochainComplexMap
     (smoothSingularSubcomplexMap (Subtype.val : W → M) contMDiff_subtypeVal)) _
 
 omit [IsManifold I 2 M] in
-/-- The restriction of smooth cochains is the extension to `ℤ` of precomposition with the chain map
-induced by the inclusion of `W`. -/
+/-- The restriction of smooth cochains is the extension to $`\mathbb{Z}` of precomposition with the
+chain map induced by the inclusion of {lean}`W`. -/
 theorem smoothCochainRestriction_def :
     smoothCochainRestriction I W = extendMap (SSet.cochainComplexMap
       (smoothSingularSubcomplexMap (Subtype.val : W → M) contMDiff_subtypeVal)) _ :=
   (rfl)
 
 omit [IsManifold I 2 M] in
-/-- In degree `k`, read on the unextended cochain complexes, the restriction of smooth cochains is
-precomposition with the chain map induced by the inclusion of `W`. -/
+/-- In degree {lean}`k`, read on the unextended cochain complexes, the restriction of smooth
+cochains is precomposition with the chain map induced by the inclusion of {lean}`W`. -/
 @[reassoc, elementwise]
 theorem smoothCochainRestriction_f_comp_extendXIso_hom {k : ℕ} {p : ℤ}
     (h : ComplexShape.embeddingUpNat.f k = p) :
@@ -128,14 +133,17 @@ theorem smoothCochainRestriction_f_comp_extendXIso_hom {k : ℕ} {p : ℤ}
           (smoothSingularSubcomplexMap (Subtype.val : W → M) contMDiff_subtypeVal)).f k :=
   extendMap_f_comp_extendXIso_hom _ _ h
 
-/-- The cocone model of the relative smooth singular cochains of the open pair `(M, W)`, with real
-coefficients: the mapping cocone of the restriction of smooth cochains from `M` to `W`. It is not
-literally the complex of cochains of the smooth singular pair `TauCeti.smoothSingularPair I W`, but
-is quasi-isomorphic to it through `TauCeti.relativeSmoothCochainLift`. -/
+/-- The cocone model of the relative smooth singular cochains of the open pair $`(M, W)`, with real
+coefficients: the mapping cocone of the restriction of smooth cochains from {lean}`M` to {lean}`W`.
+It is not literally the complex of cochains of the smooth singular pair
+{name (scope := "TauCeti.Geometry.Manifold.SmoothSingular.Relative")}`TauCeti.smoothSingularPair`
+applied to $`I` and $`W`, but is quasi-isomorphic to it through
+{name (scope := "TauCeti.Geometry.Manifold.DeRham.Relative.SingularCohomology")}`TauCeti.relativeSmoothCochainLift`.
+-/
 abbrev relativeSmoothCochainComplex : CochainComplex (ModuleCat ℝ) ℤ :=
   CochainComplex.mappingCocone (smoothCochainRestriction I W)
 
-/-- Integration over smooth simplices commutes with restriction to `W`. -/
+/-- Integration over smooth simplices commutes with restriction to {lean}`W`. -/
 @[reassoc]
 theorem deRhamRestriction_comp_extendMap_deRhamIntegration :
     deRhamRestriction I W ≫ extendMap (deRhamIntegration I W) ComplexShape.embeddingUpNat =
@@ -144,15 +152,15 @@ theorem deRhamRestriction_comp_extendMap_deRhamIntegration :
   rw [deRhamRestriction_def, smoothCochainRestriction_def, ← extendMap_comp, ← extendMap_comp,
     deRhamIntegration_naturality]
 
-/-- **Relative integration.** The cochain map from the relative de Rham complex of `(M, W)` to the
+/-- *Relative integration.* The cochain map from the relative de Rham complex of $`(M, W)` to the
 mapping cocone of the restriction of smooth cochains, induced by integration over smooth simplices.
-In relative coordinates it sends `(α, β)` to `(∫ α, ∫ β)`. -/
+In relative coordinates it sends $`(\alpha, \beta)` to $`(\int \alpha, \int \beta)`. -/
 def relativeDeRhamIntegration : relativeDeRhamComplex I W ⟶ relativeSmoothCochainComplex I W :=
   CochainComplex.mappingCocone.map _ _ _ _
     (deRhamRestriction_comp_extendMap_deRhamIntegration I W)
 
-/-- Relative integration is the map of mapping cocones induced by integration on `M` and on
-`W`. -/
+/-- Relative integration is the map of mapping cocones induced by integration on {lean}`M` and on
+{lean}`W`. -/
 theorem relativeDeRhamIntegration_def :
     relativeDeRhamIntegration I W = CochainComplex.mappingCocone.map _ _ _ _
       (deRhamRestriction_comp_extendMap_deRhamIntegration I W) :=
@@ -171,7 +179,7 @@ theorem relativeCoordinates_relativeDeRhamIntegration_f (p q : ℤ) (hpq : p + -
   relativeCoordinates_map _ _ _ _ _ p q hpq x
 
 /-- Relative integration is compatible with the first projections of the two cocones: the first
-component of the relative integral of `(α, β)` is the integral of `α`. -/
+component of the relative integral of $`(\alpha, \beta)` is the integral of $`\alpha`. -/
 @[reassoc]
 theorem relativeDeRhamIntegration_fst :
     relativeDeRhamIntegration I W ≫ fst (smoothCochainRestriction I W) =
@@ -187,8 +195,8 @@ variable {E' H' : Type} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [Topologica
 
 omit [IsManifold I 2 M] in
 /-- Restriction of smooth cochains to open subsets is natural in smooth maps of open pairs:
-restricting to `W'` and pulling back along the restriction `g : W → W'` of `f` is pulling back
-along `f` and restricting to `W`. -/
+restricting to {lean}`W'` and pulling back along the restriction $`g : W \to W'` of {lean}`f` is
+pulling back along {lean}`f` and restricting to {lean}`W`. -/
 @[reassoc]
 theorem smoothCochainRestriction_naturality (hf : ContMDiff I I' ∞ f) (hg : ContMDiff I I' ∞ g)
     (hfg : ∀ x, (g x : M') = f x) :
@@ -206,8 +214,8 @@ theorem smoothCochainRestriction_naturality (hf : ContMDiff I I' ∞ f) (hg : Co
 
 omit [IsManifold I 2 M] in
 /-- The cochain map of mapping cocones of restriction of smooth cochains induced by a smooth map of
-open pairs `f : (M, W) → (M', W')`, given with its restriction `g : W → W'`: pullback of smooth
-cochains along `f` and along `g`. -/
+open pairs $`f : (M, W) \to (M', W')`, given with its restriction $`g : W \to W'`: pullback of
+smooth cochains along {lean}`f` and along {lean}`g`. -/
 def relativeSmoothCochainComplex.map (hf : ContMDiff I I' ∞ f) (hg : ContMDiff I I' ∞ g)
     (hfg : ∀ x, (g x : M') = f x) :
     relativeSmoothCochainComplex I' W' ⟶ relativeSmoothCochainComplex I W :=
@@ -224,9 +232,9 @@ theorem relativeSmoothCochainComplex.map_def (hf : ContMDiff I I' ∞ f) (hg : C
 
 variable [IsManifold I' 2 M']
 
-/-- **Naturality of relative integration**: for a smooth map of open pairs `f : (M, W) → (M', W')`
-with restriction `g : W → W'`, relative integration commutes with pullback of relative forms and of
-relative smooth cochains. -/
+/-- *Naturality of relative integration*: for a smooth map of open pairs $`f : (M, W) \to (M', W')`
+with restriction $`g : W \to W'`, relative integration commutes with pullback of relative forms and
+of relative smooth cochains. -/
 @[reassoc]
 theorem relativeDeRhamIntegration_naturality (hf : ContMDiff I I' ∞ f) (hg : ContMDiff I I' ∞ g)
     (hfg : ∀ x, (g x : M') = f x) :
@@ -243,10 +251,11 @@ end Map
 
 namespace relativeSmoothCochainComplex
 
-/-- **The pairing of cocone cochains with pairs of chains.** For a smooth `(k + 1)`-chain `c` of
-`M` and a smooth `k`-chain `c'` of `W`, a cochain of degree `k + 1` of the mapping cocone of
-restriction with relative coordinates `(a, b)` takes the value `a(c) - b(c')`. On relative cycles,
-`∂c = c'` read in `M`, it vanishes on coboundaries (`eval_d`). -/
+/-- *The pairing of cocone cochains with pairs of chains.* For a smooth $`(k + 1)`-chain {lean}`c`
+of {lean}`M` and a smooth {lean}`k`-chain {lean}`c'` of {lean}`W`, a cochain of degree $`k + 1` of
+the mapping cocone of restriction with relative coordinates $`(a, b)` takes the value
+$`a(c) - b(c')`. On relative cycles, $`\partial c = c'` read in {lean}`M`, it vanishes on
+coboundaries ({forward}`eval_d`). -/
 def eval (k : ℕ)
     (c : 𝒮[M].X (k + 1))
     (c' : 𝒮[W].X k) :
@@ -261,7 +270,7 @@ def eval (k : ℕ)
           (by push_cast; lia)).toLinearMap
 
 omit [IsManifold I 2 M] in
-/-- The pairing of a relative cochain with coordinates `(a, b)` is `a(c) - b(c')`. -/
+/-- The pairing of a relative cochain with coordinates $`(a, b)` is $`a(c) - b(c')`. -/
 theorem eval_apply (k : ℕ)
     (c : 𝒮[M].X (k + 1))
     (c' : 𝒮[W].X k)
@@ -281,8 +290,8 @@ theorem eval_apply (k : ℕ)
   rfl
 
 omit [IsManifold I 2 M] in
-/-- The boundary of the `W`-part of a relative smooth cycle vanishes: the chain map induced by
-the inclusion of `W` is injective and carries `∂c'` to `∂∂c = 0`. -/
+/-- The boundary of the {lean}`W`-part of a relative smooth cycle vanishes: the chain map induced by
+the inclusion of {lean}`W` is injective and carries $`\partial c'` to $`\partial\partial c = 0`. -/
 private theorem d_eq_zero_of_d_eq (j : ℕ)
     {c : 𝒮[M].X (j + 1 + 1)}
     {c' : 𝒮[W].X (j + 1)}
@@ -296,9 +305,9 @@ private theorem d_eq_zero_of_d_eq (j : ℕ)
     (by rw [← hc, ← ModuleCat.comp_apply, HomologicalComplex.d_comp_d]; simp)
 
 omit [IsManifold I 2 M] in
-/-- On the `W`-part `c'` of a relative smooth cycle, the coboundary `db` of a cochain of `W` of
-degree `k - 1` vanishes: `(db)(c') = b(∂c')` and `∂c' = 0`. In degree `0` the cochain `b` lies in
-a zero module. -/
+/-- On the {lean}`W`-part {lean}`c'` of a relative smooth cycle, the coboundary $`db` of a cochain
+of {lean}`W` of degree $`k - 1` vanishes: $`(db)(c') = b(\partial c')` and $`\partial c' = 0`. In
+degree $`0` the cochain {lean}`b` lies in a zero module. -/
 private theorem hom_extendXIso_hom_extend_d_apply_eq_zero (k : ℕ) {c : 𝒮[M].X (k + 1)}
     {c' : 𝒮[W].X k}
     (hc : 𝒮[M].d (k + 1) k c =
@@ -326,8 +335,8 @@ private theorem hom_extendXIso_hom_extend_d_apply_eq_zero (k : ℕ) {c : 𝒮[M]
     rw [d_eq_zero_of_d_eq I W j hc, map_zero]
 
 omit [IsManifold I 2 M] in
-/-- **Relative cycles annihilate coboundaries.** If `∂c = c'` in `M`, the pairing with `(c, c')`
-vanishes on the differential of every cochain of the mapping cocone of restriction. -/
+/-- *Relative cycles annihilate coboundaries.* If $`\partial c = c'` in {lean}`M`, the pairing with
+$`(c, c')` vanishes on the differential of every cochain of the mapping cocone of restriction. -/
 theorem eval_d (k : ℕ)
     {c : 𝒮[M].X (k + 1)}
     {c' : 𝒮[W].X k}
@@ -363,8 +372,8 @@ theorem eval_d (k : ℕ)
     hc, sub_sub_cancel]
   exact hom_extendXIso_hom_extend_d_apply_eq_zero I W k hc b
 
-/-- **The evaluation formula.** The relative integral of `(α, β)` pairs with `(c, c')` to
-`∫_c α - ∫_{c'} β`. -/
+/-- *The evaluation formula.* The relative integral of $`(\alpha, \beta)` pairs with $`(c, c')` to
+$`\int_c \alpha - \int_{c'} \beta`. -/
 theorem eval_relativeDeRhamIntegration_f_coord_symm (k : ℕ)
     (c : 𝒮[M].X (k + 1))
     (c' : 𝒮[W].X k)
@@ -389,16 +398,16 @@ namespace relativeDeRhamCohomology
 
 open relativeDeRhamComplex
 
-/-- The integral over `(c, c')` of a relative cocycle `(α, β)` of degree `k + 1`, through relative
-integration. -/
+/-- The integral over $`(c, c')` of a relative cocycle $`(\alpha, \beta)` of degree $`k + 1`,
+through relative integration. -/
 private def cocycleIntegral (k : ℕ) (c : 𝒮[M].X (k + 1)) (c' : 𝒮[W].X k) :
     cocycles I W k →ₗ[ℝ] ℝ :=
   relativeSmoothCochainComplex.eval I W k c c' ∘ₗ
     ((relativeDeRhamIntegration I W).f (k + 1 : ℕ)).hom ∘ₗ
       (coord I W k).symm.toLinearMap ∘ₗ (cocycles I W k).subtype
 
-/-- `cocycleIntegral` vanishes on relative cocycles with zero class, because relative integration
-is a cochain map and relative cycles annihilate coboundaries. -/
+/-- {name}`cocycleIntegral` vanishes on relative cocycles with zero class, because relative
+integration is a cochain map and relative cycles annihilate coboundaries. -/
 private theorem ker_mk_le_ker_cocycleIntegral (k : ℕ) {c : 𝒮[M].X (k + 1)} {c' : 𝒮[W].X k}
     (hc : 𝒮[M].d (k + 1) k c =
       (SSet.chainComplexMap (smoothSingularSubcomplexMap (Subtype.val : W → M)
@@ -411,10 +420,10 @@ private theorem ker_mk_le_ker_cocycleIntegral (k : ℕ) {c : 𝒮[M].X (k + 1)} 
   rw [h'] at h0
   exact LinearMap.mem_ker.mpr h0
 
-/-- **The integral of relative de Rham classes over a relative smooth cycle.** For a smooth
-`(k + 1)`-chain `c` of `M` whose boundary is a smooth `k`-chain `c'` of `W`, the linear map on
-`H^(k+1)(M, W)` taking the class of a relative cocycle `(α, β)` to `∫_c α - ∫_{c'} β`
-(`integral_mk`). -/
+/-- *The integral of relative de Rham classes over a relative smooth cycle.* For a smooth
+$`(k + 1)`-chain {lean}`c` of {lean}`M` whose boundary is a smooth {lean}`k`-chain {lean}`c'` of
+{lean}`W`, the linear map on $`H^{k+1}(M, W)` taking the class of a relative cocycle
+$`(\alpha, \beta)` to $`\int_c \alpha - \int_{c'} \beta` ({forward}`integral_mk`). -/
 def integral (k : ℕ) {c : 𝒮[M].X (k + 1)} {c' : 𝒮[W].X k}
     (hc : 𝒮[M].d (k + 1) k c =
       (SSet.chainComplexMap (smoothSingularSubcomplexMap (Subtype.val : W → M)
@@ -425,8 +434,8 @@ def integral (k : ℕ) {c : 𝒮[M].X (k + 1)} {c' : 𝒮[W].X k}
     (f := relativeDeRhamCohomology.mk I W k) (mk_surjective I W k)
     ⟨cocycleIntegral I W k c c', ker_mk_le_ker_cocycleIntegral I W k hc⟩
 
-/-- The integral of the class of a relative cocycle `(α, β)` over `(c, c')` is
-`∫_c α - ∫_{c'} β`. -/
+/-- The integral of the class of a relative cocycle $`(\alpha, \beta)` over $`(c, c')` is
+$`\int_c \alpha - \int_{c'} \beta`. -/
 theorem integral_mk (k : ℕ) {c : 𝒮[M].X (k + 1)} {c' : 𝒮[W].X k}
     (hc : 𝒮[M].d (k + 1) k c =
       (SSet.chainComplexMap (smoothSingularSubcomplexMap (Subtype.val : W → M)

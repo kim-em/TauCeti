@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Geometry.Manifold.DifferentialForm.Integration.OrientationLift
 
+set_option doc.verso true
+
 /-!
 # Linearity of actual signed chart integrals
 

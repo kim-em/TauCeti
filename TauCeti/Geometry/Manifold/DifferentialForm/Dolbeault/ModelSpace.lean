@@ -8,57 +8,70 @@ module
 public import TauCeti.Geometry.Manifold.DifferentialForm.Dolbeault.Opens.Basic
 public import TauCeti.Analysis.Complex.Wirtinger.Forms
 import TauCeti.Geometry.Manifold.DifferentialForm.Closed.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dolbeault differentiation on a complex vector space
 
 On a complex vector space, the Dolbeault differential of a smooth function is its conjugate
-Wirtinger derivative. On an arbitrary smooth `k`-form `η` it is the alternating sum
-`∂bar η(v₀, …, v_k) = ∑ i, (-1)^i ∂bar(η(v₀, …, v_k without vᵢ))(vᵢ)` of the conjugate
-Wirtinger derivatives of its evaluations on constant vectors. For a form of pure type `(p,q)`,
-the real derivative splits into complex-linear and conjugate-linear parts; alternatizing them
-gives the components of `dη` of types `(p+1,q)` and `(p,q+1)`. Additivity and the type
-decomposition give the same formula without a type hypothesis. This allows the coordinate
-calculus to be applied to mixed types as well as purely antiholomorphic forms. In degree one,
-`∂bar η(v,w) = ∂bar(η(w))(v) - ∂bar(η(v))(w)`, so the conjugate coordinate derivatives of the
-coordinate evaluations of a Dolbeault-closed one-form on `ι → ℂ` are symmetric.
+Wirtinger derivative. On an arbitrary smooth $`k`-form $`\eta` it is the alternating sum
+$`\partial\operatorname{bar}\,\eta(v_0, \dots, v_k) = \sum_i (-1)^i \partial\operatorname{bar}(\eta(v_0, \dots, v_k \text{ without } v_i))(v_i)`
+of the conjugate Wirtinger derivatives of its evaluations on constant vectors. For a form of pure
+type $`(p,q)`, the real derivative splits into complex-linear and conjugate-linear parts;
+alternatizing them gives the components of $`d\eta` of types $`(p+1,q)` and $`(p,q+1)`. Additivity
+and the type decomposition give the same formula without a type hypothesis. This allows the
+coordinate calculus to be applied to mixed types as well as purely antiholomorphic forms. In degree
+one,
+$`\partial\operatorname{bar}\,\eta(v,w) = \partial\operatorname{bar}(\eta(w))(v) - \partial\operatorname{bar}(\eta(v))(w)`,
+so the conjugate coordinate derivatives of the coordinate evaluations of a Dolbeault-closed one-form
+on $`\iota \to \mathbb{C}` are symmetric.
 
-On `ι → ℂ` for a linearly ordered finite `ι`, the coefficients `SmoothForm.conjCoeff` of a form
-are its values on increasing families of coordinate vectors. Those of `∂bar η` are obtained from
-those of `η` by the coordinate operator `TauCeti.delBarCoeff` of the coordinate
-Dolbeault–Grothendieck lemma (`SmoothForm.conjCoeff_delBar`). Forms of type `(0,k)`
-correspond exactly to their families of smooth coefficients: they are determined by their
-coefficients (`SmoothForm.IsOfType.ext_conjCoeff`), and every family of smooth coefficients is
-that of the form `∑_J u_J d(conj z)_J` (`SmoothForm.exists_isOfType_conjCoeff_eq`).
+On $`\iota \to \mathbb{C}` for a linearly ordered finite $`\iota`, the coefficients
+{forward (full := TauCeti.SmoothForm.conjCoeff)}`SmoothForm.conjCoeff` of a form are its values on
+increasing families of coordinate vectors. Those of $`\partial\operatorname{bar}(\eta)` are obtained
+from those of $`\eta` by the coordinate operator {name}`TauCeti.delBarCoeff` of the coordinate
+Dolbeault–Grothendieck lemma
+({forward (full := TauCeti.SmoothForm.conjCoeff_delBar)}`SmoothForm.conjCoeff_delBar`). Forms of
+type $`(0,k)` correspond exactly to their families of smooth coefficients: they are determined by
+their coefficients
+({forward (full := TauCeti.SmoothForm.IsOfType.ext_conjCoeff)}`SmoothForm.IsOfType.ext_conjCoeff`),
+and every family of smooth coefficients is that of the form
+$`\sum_J u_J \, d(\operatorname{conj}(z))_J`
+({forward (full := TauCeti.SmoothForm.exists_isOfType_conjCoeff_eq)}`SmoothForm.exists_isOfType_conjCoeff_eq`).
 
 ## Main declarations
 
-* `TauCeti.SmoothForm.dz`, `TauCeti.SmoothForm.isOfType_dz`, `TauCeti.SmoothForm.delBar_dz`:
-  holomorphic coordinate one-forms on `ι → ℂ`.
-* `TauCeti.SmoothForm.sum_wedgeWith_dz_apply`: the coordinate Euler identity.
-* `TauCeti.SmoothForm.delBar_apply_eq_conjWirtingerDeriv`: `∂bar` of a function.
-* `TauCeti.SmoothForm.IsOfType.apply_modelSpace`: the type equation of a form at a point.
-* `TauCeti.SmoothForm.delBar_eq_alternatizeUncurryFin`: `∂bar` as alternation of the
-  conjugate-linear derivative.
-* `TauCeti.SmoothForm.delBar_apply`: evaluation of `∂bar` of an arbitrary smooth form.
-* `TauCeti.SmoothForm.conjWirtingerDeriv_apply_single_eq`: the symmetry of conjugate
+* {forward}`TauCeti.SmoothForm.dz`, {forward}`TauCeti.SmoothForm.isOfType_dz`,
+  {forward}`TauCeti.SmoothForm.delBar_dz`: holomorphic coordinate one-forms on
+  $`\iota \to \mathbb{C}`.
+* {forward}`TauCeti.SmoothForm.sum_wedgeWith_dz_apply`: the coordinate Euler identity.
+* {forward}`TauCeti.SmoothForm.delBar_apply_eq_conjWirtingerDeriv`: $`\partial\operatorname{bar}` of
+  a function.
+* {forward}`TauCeti.SmoothForm.IsOfType.apply_modelSpace`: the type equation of a form at a point.
+* {forward}`TauCeti.SmoothForm.delBar_eq_alternatizeUncurryFin`: $`\partial\operatorname{bar}` as
+  alternation of the conjugate-linear derivative.
+* {forward}`TauCeti.SmoothForm.delBar_apply`: evaluation of $`\partial\operatorname{bar}` of an
+  arbitrary smooth form.
+* {forward}`TauCeti.SmoothForm.conjWirtingerDeriv_apply_single_eq`: the symmetry of conjugate
   coordinate derivatives of a Dolbeault-closed one-form.
-* `TauCeti.SmoothForm.conjCoeff`: the coefficients of a form on `ι → ℂ`.
-* `TauCeti.SmoothForm.conjCoeff_delBar`: coordinate evaluation intertwines `∂bar` with
-  `TauCeti.delBarCoeff`.
-* `TauCeti.SmoothForm.delBar_val_apply_orderEmbOfFin_of_opens`: the same comparison on open
-  subsets of `ι → ℂ`, through an ambient representative.
-* `TauCeti.SmoothForm.IsOfType.apply_eq_of_conjCoeff_eq`,
-  `TauCeti.SmoothForm.IsOfType.ext_conjCoeff`: `(0,k)`-forms are determined by their
+* {forward}`TauCeti.SmoothForm.conjCoeff`: the coefficients of a form on $`\iota \to \mathbb{C}`.
+* {forward}`TauCeti.SmoothForm.conjCoeff_delBar`: coordinate evaluation intertwines
+  $`\partial\operatorname{bar}` with {name}`TauCeti.delBarCoeff`.
+* {forward}`TauCeti.SmoothForm.delBar_val_apply_orderEmbOfFin_of_opens`: the same comparison on open
+  subsets of $`\iota \to \mathbb{C}`, through an ambient representative.
+* {forward}`TauCeti.SmoothForm.IsOfType.apply_eq_of_conjCoeff_eq`,
+  {forward}`TauCeti.SmoothForm.IsOfType.ext_conjCoeff`: $`(0,k)`-forms are determined by their
   coefficients.
-* `TauCeti.SmoothForm.exists_isOfType_conjCoeff_eq`: `(0,k)`-forms with prescribed smooth
+* {forward}`TauCeti.SmoothForm.exists_isOfType_conjCoeff_eq`: $`(0,k)`-forms with prescribed smooth
   coefficients.
 
 ## References
 
-* L. Hörmander, *An Introduction to Complex Analysis in Several Variables*, 3rd ed.,
+* L. Hörmander, _An Introduction to Complex Analysis in Several Variables_, 3rd ed.,
   North-Holland, 1990, Section 2.1.
-* P. Griffiths and J. Harris, *Principles of Algebraic Geometry*, Wiley, 1978, Chapter 0, §2.
+* P. Griffiths and J. Harris, _Principles of Algebraic Geometry_, Wiley, 1978, Chapter 0, §2.
 -/
 
 public section
@@ -86,8 +99,8 @@ theorem delBar_apply_eq_conjWirtingerDeriv (f : SmoothForm 𝓘(ℝ, E) E F 0) (
   rw [conjWirtingerDeriv_apply]
   convert h using 1; rfl
 
-/-- On a complex model space, the value at a point of a form of type `(p,q)` has type `(p,q)` for
-multiplication by `i`. -/
+/-- On a complex model space, the value at a point of a form of type $`(p,q)` has type $`(p,q)` for
+multiplication by $`i`. -/
 theorem IsOfType.apply_modelSpace {k p q : ℕ} {φ : SmoothForm 𝓘(ℝ, E) E F k}
     (hφ : φ.IsOfType (ofComplexManifold E E) p q) (z : E) :
     (φ.val z : E [⋀^Fin k]→L[ℝ] F).IsOfType (I • ContinuousLinearMap.id ℝ E) p q := by
@@ -100,9 +113,9 @@ section ModelSpace
 
 variable {k : ℕ}
 
-/-- **The Dolbeault differential on a complex vector space.** On any smooth form, `∂bar` is
-obtained by alternatizing the conjugate-linear part of the real derivative of its coefficient
-field. No purity-of-type assumption is required. -/
+/-- *The Dolbeault differential on a complex vector space.* On any smooth form,
+$`\partial\operatorname{bar}` is obtained by alternatizing the conjugate-linear part of the real
+derivative of its coefficient field. No purity-of-type assumption is required. -/
 theorem delBar_eq_alternatizeUncurryFin (η : SmoothForm 𝓘(ℝ, E) E F k) (z : E) :
     ((ofComplexManifold E E).delBar η).val z =
       ContinuousAlternatingMap.alternatizeUncurryFin (E := E) (F := F)
@@ -112,9 +125,10 @@ theorem delBar_eq_alternatizeUncurryFin (η : SmoothForm 𝓘(ℝ, E) E F k) (z 
   exact delBar_eq_alternatizeUncurryFin_of_opens _
     (fun y ↦ coe_mpullback_subtype_val_apply η y) ⟨z, mem_univ z⟩
 
-/-- **Evaluation of `∂bar` on a complex vector space.** For an arbitrary smooth `k`-form `η`,
-`∂bar η(v₀, …, v_k) = ∑ i, (-1)^i ∂bar(η(v₀, …, v_k without vᵢ))(vᵢ)`, using evaluations on
-constant tangent vectors and the conjugate Wirtinger derivative. -/
+/-- *Evaluation of $`\partial\operatorname{bar}` on a complex vector space.* For an arbitrary smooth
+{lean}`k`-form {lean}`η`,
+$`\partial\operatorname{bar}\,\eta(v_0, \dots, v_k) = \sum_i (-1)^i \partial\operatorname{bar}(\eta(v_0, \dots, v_k \text{ without } v_i))(v_i)`,
+using evaluations on constant tangent vectors and the conjugate Wirtinger derivative. -/
 theorem delBar_apply (η : SmoothForm 𝓘(ℝ, E) E F k) (z : E) (v : Fin (k + 1) → E) :
     ((ofComplexManifold E E).delBar η).val z v =
       ∑ i : Fin (k + 1), (-1 : ℂ) ^ (i : ℕ) •
@@ -165,20 +179,21 @@ open Finset
 
 variable {ι : Type*} [LinearOrder ι] [Fintype ι] {k : ℕ}
 
-/-- The value of a `k`-form `φ` on `ι → ℂ` on the coordinate vectors `e_j`, `j ∈ J`, in
-increasing order; it vanishes unless `J` has `k` elements. When `φ` has type `(0,k)`, this is its
-coefficient of `d(conj z)_J`, the wedge product of the `d(conj z_j)`, `j ∈ J`, in increasing
-order: these are the coefficients consumed by the coordinate operator `TauCeti.delBarCoeff`. -/
+/-- The value of a {lean}`k`-form {lean}`φ` on $`\iota \to \mathbb{C}` on the coordinate vectors
+$`e_j`, $`j \in J`, in increasing order; it vanishes unless {lean}`J` has {lean}`k` elements. When
+{lean}`φ` has type $`(0,k)`, this is its coefficient of $`d(\operatorname{conj}(z))_J`, the wedge
+product of the $`d(\operatorname{conj}(z_j))`, $`j \in J`, in increasing order: these are the
+coefficients consumed by the coordinate operator {name}`TauCeti.delBarCoeff`. -/
 def conjCoeff (φ : SmoothForm 𝓘(ℝ, ι → ℂ) (ι → ℂ) F k) (J : Finset ι) (z : ι → ℂ) : F :=
   ContinuousAlternatingMap.conjCoeff (φ.val z : (ι → ℂ) [⋀^Fin k]→L[ℝ] F) J
 
-/-- A coefficient indexed by a set with `k` elements is a value of the form. -/
+/-- A coefficient indexed by a set with {lean}`k` elements is a value of the form. -/
 theorem conjCoeff_of_card_eq (φ : SmoothForm 𝓘(ℝ, ι → ℂ) (ι → ℂ) F k) {J : Finset ι}
     (h : #J = k) (z : ι → ℂ) :
     φ.conjCoeff J z = φ.val z fun a ↦ Pi.single (J.orderEmbOfFin h a) 1 := by
   exact ContinuousAlternatingMap.conjCoeff_of_card_eq _ h
 
-/-- The coefficients indexed by sets without `k` elements vanish. -/
+/-- The coefficients indexed by sets without {lean}`k` elements vanish. -/
 theorem conjCoeff_of_card_ne (φ : SmoothForm 𝓘(ℝ, ι → ℂ) (ι → ℂ) F k) {J : Finset ι}
     (h : #J ≠ k) : φ.conjCoeff J = 0 :=
   funext fun _ ↦ ContinuousAlternatingMap.conjCoeff_of_card_ne _ h
@@ -193,8 +208,8 @@ theorem contDiff_conjCoeff (φ : SmoothForm 𝓘(ℝ, ι → ℂ) (ι → ℂ) F
   · rw [φ.conjCoeff_of_card_ne h]
     exact contDiff_const
 
-/-- Coordinate evaluation intertwines the Dolbeault differential of an arbitrary smooth form
-with `TauCeti.delBarCoeff`. For forms of type `(0,q)` these evaluations are the coefficients in
+/-- Coordinate evaluation intertwines the Dolbeault differential of an arbitrary smooth form with
+{name}`TauCeti.delBarCoeff`. For forms of type $`(0,q)` these evaluations are the coefficients in
 the antiholomorphic coordinate coframe. -/
 theorem conjCoeff_delBar {q : ℕ} (η : SmoothForm 𝓘(ℝ, ι → ℂ) (ι → ℂ) F q) :
     ((ofComplexManifold (ι → ℂ) (ι → ℂ)).delBar η).conjCoeff = delBarCoeff η.conjCoeff := by
@@ -213,10 +228,10 @@ theorem conjCoeff_delBar {q : ℕ} (η : SmoothForm 𝓘(ℝ, ι → ℂ) (ι �
     rw [η.conjCoeff_of_card_ne hcard, conjWirtingerDeriv_apply]
     simp
 
-/-- On an open subset of `ι → ℂ`, evaluations of `∂bar φ` on increasing tuples of coordinate
-vectors are obtained by `TauCeti.delBarCoeff` from the corresponding evaluations of an ambient
-representative. For forms of type `(0,k)`, these evaluations are the antiholomorphic coframe
-coefficients. -/
+/-- On an open subset of $`\iota \to \mathbb{C}`, evaluations of
+$`\partial\operatorname{bar}(\varphi)` on increasing tuples of coordinate vectors are obtained by
+{name}`TauCeti.delBarCoeff` from the corresponding evaluations of an ambient representative. For
+forms of type $`(0,k)`, these evaluations are the antiholomorphic coframe coefficients. -/
 theorem delBar_val_apply_orderEmbOfFin_of_opens {U : TopologicalSpace.Opens (ι → ℂ)}
     {φ : SmoothForm 𝓘(ℝ, ι → ℂ) U F k} {φ₀ : (ι → ℂ) → (ι → ℂ) [⋀^Fin k]→L[ℝ] F}
     (hφ₀ : ∀ x : U, φ.val x = φ₀ x) {a : Finset ι → (ι → ℂ) → F}
@@ -232,15 +247,16 @@ theorem delBar_val_apply_orderEmbOfFin_of_opens {U : TopologicalSpace.Opens (ι 
       filter_upwards [U.isOpen.mem_nhds z.property] with y hy
       rw [ha J hJ y hy, ContinuousAlternatingMap.conjCoeff_of_card_eq _ hJ]).symm
 
-/-- Two smooth forms of type `(0,k)` on `ι → ℂ` agree at a point where all their coefficients
-agree. -/
+/-- Two smooth forms of type $`(0,k)` on $`\iota \to \mathbb{C}` agree at a point where all their
+coefficients agree. -/
 theorem IsOfType.apply_eq_of_conjCoeff_eq {φ ψ : SmoothForm 𝓘(ℝ, ι → ℂ) (ι → ℂ) F k}
     (hφ : φ.IsOfType (ofComplexManifold (ι → ℂ) (ι → ℂ)) 0 k)
     (hψ : ψ.IsOfType (ofComplexManifold (ι → ℂ) (ι → ℂ)) 0 k) {z : ι → ℂ}
     (h : ∀ J, #J = k → φ.conjCoeff J z = ψ.conjCoeff J z) : φ.val z = ψ.val z := by
   exact (hφ.apply_modelSpace z).eq_of_conjCoeff_eq (hψ.apply_modelSpace z) h
 
-/-- Smooth forms of type `(0,k)` on `ι → ℂ` are determined by their coefficients. -/
+/-- Smooth forms of type $`(0,k)` on $`\iota \to \mathbb{C}` are determined by their coefficients.
+-/
 theorem IsOfType.ext_conjCoeff {φ ψ : SmoothForm 𝓘(ℝ, ι → ℂ) (ι → ℂ) F k}
     (hφ : φ.IsOfType (ofComplexManifold (ι → ℂ) (ι → ℂ)) 0 k)
     (hψ : ψ.IsOfType (ofComplexManifold (ι → ℂ) (ι → ℂ)) 0 k)
@@ -248,7 +264,7 @@ theorem IsOfType.ext_conjCoeff {φ ψ : SmoothForm 𝓘(ℝ, ι → ℂ) (ι →
   Subtype.ext <| funext fun z ↦ hφ.apply_eq_of_conjCoeff_eq hψ fun J hJ ↦ congrFun (h J hJ) z
 
 /-- Smooth coefficient functions on an open coordinate domain assemble into a smooth form
-of type `(0,k)` with those coefficients. -/
+of type $`(0,k)` with those coefficients. -/
 theorem exists_isOfType_conjCoeff_eq_of_opens {U : TopologicalSpace.Opens (ι → ℂ)}
     {u : Finset ι → (ι → ℂ) → F}
     (hu : ∀ J, #J = k → ContDiffOn ℝ ∞ (u J) U) :
@@ -266,9 +282,9 @@ theorem exists_isOfType_conjCoeff_eq_of_opens {U : TopologicalSpace.Opens (ι �
   · -- Tangent and coefficient fibres at `z` are definitionally the model spaces.
     exact conjCoeffForm_apply_orderEmbOfFin _ hJ
 
-/-- **Forms with prescribed coefficients.** Smooth functions `u_J`, indexed by the sets `J` with
-`k` elements, are the coefficients of a smooth form of type `(0,k)` on `ι → ℂ`, namely of
-`∑_J u_J d(conj z)_J`. -/
+/-- *Forms with prescribed coefficients.* Smooth functions $`u_J`, indexed by the sets $`J` with
+{lean}`k` elements, are the coefficients of a smooth form of type $`(0,k)` on
+$`\iota \to \mathbb{C}`, namely of $`\sum_J u_J \, d(\operatorname{conj}(z))_J`. -/
 theorem exists_isOfType_conjCoeff_eq {u : Finset ι → (ι → ℂ) → F}
     (hu : ∀ J, #J = k → ContDiff ℝ ∞ (u J)) :
     ∃ φ : SmoothForm 𝓘(ℝ, ι → ℂ) (ι → ℂ) F k,
@@ -292,7 +308,7 @@ section Coordinates
 
 variable {ι : Type*} [DecidableEq ι] [Fintype ι]
 
-/-- The holomorphic coordinate one-form `dz_i` on `ι → ℂ`. -/
+/-- The holomorphic coordinate one-form $`dz_i` on $`\iota \to \mathbb{C}`. -/
 def dz (i : ι) : SmoothForm 𝓘(ℝ, ι → ℂ) (ι → ℂ) ℂ 1 :=
   SmoothForm.const (ContinuousAlternatingMap.ofSubsingleton ℝ (ι → ℂ) ℂ (0 : Fin 1)
     (ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : ι ↦ ℂ) i))
@@ -309,7 +325,7 @@ theorem dz_val (i : ι) (z : ι → ℂ) :
   rfl
 
 omit [DecidableEq ι] in
-/-- A holomorphic coordinate one-form has type `(1,0)`. -/
+/-- A holomorphic coordinate one-form has type $`(1,0)`. -/
 theorem isOfType_dz (i : ι) : (dz i).IsOfType (ofComplexManifold (ι → ℂ) (ι → ℂ)) 1 0 :=
   isOfType_one_zero_iff.2 fun z v ↦ by
     simp only [toEndomorphism_ofComplexManifold, dz_val]
@@ -324,7 +340,8 @@ theorem delBar_dz (i : ι) : (ofComplexManifold (ι → ℂ) (ι → ℂ)).delBa
     map_zero]
 
 /-- The coordinate Euler identity at a point, for forms on any complex manifold modelled on
-`ι → ℂ`, given the values of the coordinate covectors and holomorphic contractions there. -/
+$`\iota \to \mathbb{C}`, given the values of the coordinate covectors and holomorphic contractions
+there. -/
 theorem sum_wedgeWith_dz_apply {M : Type*} [TopologicalSpace M]
     [ChartedSpace (ι → ℂ) M] [IsManifold 𝓘(ℂ, ι → ℂ) ∞ M] {k p q : ℕ}
     {η : SmoothForm 𝓘(ℝ, ι → ℂ) M F (k + 1)}

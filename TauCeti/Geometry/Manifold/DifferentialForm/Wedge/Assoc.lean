@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.Manifold.DifferentialForm.Wedge.Basic
 public import TauCeti.Topology.Algebra.Module.Alternating.Wedge.Assoc
 
+set_option doc.verso true
+
 /-!
 # Associativity of wedge products of rough forms
 
@@ -20,7 +22,7 @@ are special cases.
 
 These identities supply the algebraic associativity underlying products of smooth forms and
 cohomology classes. Degrees are identified by the canonical reassociation of finite tuples.
-The normalization follows John M. Lee, *Introduction to Smooth Manifolds*, second edition,
+The normalization follows John M. Lee, _Introduction to Smooth Manifolds_, second edition,
 Chapter 14.
 -/
 

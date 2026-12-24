@@ -10,45 +10,56 @@ public import TauCeti.Geometry.Manifold.Orientation.Sphere.Basic
 import Mathlib.RingTheory.RootsOfUnity.Complex
 import TauCeti.Analysis.Complex.Circle.Basic
 import TauCeti.Geometry.Sphere.Connected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The degree of the power maps of the circle
 
-The unit circle `S¹ = sphere (0 : ℂ) 1` is a group, and for every integer `k` the power map
-`z ↦ z ^ k` is a smooth self-map of it (`TauCeti.contMDiff_zpow_sphere`). Read in `ℂ`, its
-derivative at `z` is multiplication by `k z ^ (k - 1)` (`TauCeti.mvfderiv_coe_zpow_sphere_apply`).
-A self-map of the circle preserves (reverses) orientation at `z` exactly when it carries a tangent
-vector `w` at `z` with `Im (conj z * w) > 0` to a counterclockwise (clockwise) one
-(`TauCeti.isOrientationPreservingAt_sphere_iff_im_conj_mul`), and since `conj z = z⁻¹` on the
-circle, `Im (conj (z ^ k) * k z ^ (k - 1) w) = k Im (conj z * w)`. So the power map preserves the
-orientation of the circle at every point when `k > 0` and reverses it when `k < 0`, and its
-orientation sign is `Int.sign k` everywhere, for each of the two orientations of the circle
-(`TauCeti.Manifold.Orientation.orientationSign_zpow_sphere`).
+The unit circle $`S^1 = \operatorname{sphere}(0 : \mathbb{C}, 1)` is a group, and for every integer
+$`k` the power map $`z \mapsto z^k` is a smooth self-map of it
+({name}`TauCeti.contMDiff_zpow_sphere`). Read in $`\mathbb{C}`, its derivative at $`z` is
+multiplication by $`k z^{k - 1}` ({name}`TauCeti.mvfderiv_coe_zpow_sphere_apply`). A self-map of the
+circle preserves (reverses) orientation at $`z` exactly when it carries a tangent vector $`w` at
+$`z` with $`\operatorname{Im}(\operatorname{conj}(z) \cdot w) > 0` to a counterclockwise (clockwise)
+one ({name}`TauCeti.isOrientationPreservingAt_sphere_iff_im_conj_mul`), and since
+$`\operatorname{conj}(z) = z^{-1}` on the circle,
+$`\operatorname{Im}(\operatorname{conj}(z^k) \cdot k z^{k - 1} w) = k \operatorname{Im}(\operatorname{conj}(z) \cdot w)`.
+So the power map preserves the orientation of the circle at every point when $`k > 0` and reverses
+it when $`k < 0`, and its orientation sign is {forward_lean}`Int.sign k` everywhere, for each of the
+two orientations of the circle
+({forward}`TauCeti.Manifold.Orientation.orientationSign_zpow_sphere`).
 
-For `k ≠ 0` the fibre over `1` consists of the `|k|` roots of unity of order dividing `|k|`, so
-the signed count of that fibre is `|k| · sign k = k`. Every value is regular, and the degree does
-not depend on the regular value, so the power map `z ↦ z ^ k` has degree `k` at every value and
-mapping degree `k` (`TauCeti.Manifold.Orientation.degree_zpow_sphere`); for `k = 0` the map is
-constant and both are `0`. In particular `z ↦ z ^ n` has degree `n` for `n : ℕ`; for `k = -1`
-this recovers `TauCeti.degree_conjSphere`, since complex conjugation is `z ↦ z⁻¹` on the circle.
+For $`k \ne 0` the fibre over $`1` consists of the $`|k|` roots of unity of order dividing $`|k|`,
+so the signed count of that fibre is $`|k| \cdot \operatorname{sign}(k) = k`. Every value is
+regular, and the degree does not depend on the regular value, so the power map $`z \mapsto z^k` has
+degree $`k` at every value and mapping degree $`k`
+({forward}`TauCeti.Manifold.Orientation.degree_zpow_sphere`); for $`k = 0` the map is constant and
+both are $`0`. In particular $`z \mapsto z^n` has degree $`n` for $`n : \mathbb{N}`; for $`k = -1`
+this recovers {name}`TauCeti.degree_conjSphere`, since complex conjugation is $`z \mapsto z^{-1}` on
+the circle.
 
 ## Main results
 
-* `TauCeti.isOrientationPreservingAt_zpow_sphere`, `TauCeti.isOrientationReversingAt_zpow_sphere`:
-  the power map preserves the counterclockwise orientation for `k > 0` and reverses it for
-  `k < 0`.
-* `TauCeti.Manifold.Orientation.orientationSign_zpow_sphere`: for every orientation of the
-  circle, the orientation sign of `z ↦ z ^ k` is `Int.sign k` at every point.
-* `TauCeti.isRegularValue_zpow_sphere`: for `k ≠ 0` every value of `z ↦ z ^ k` is regular.
-* `TauCeti.Manifold.Orientation.degreeAtRegularValue_zpow_sphere`,
-  `TauCeti.Manifold.Orientation.degree_zpow_sphere`: the power map `z ↦ z ^ k` has degree `k`.
-* `TauCeti.Manifold.Orientation.degree_pow_sphere`: `z ↦ z ^ n` has degree `n` for `n : ℕ`.
+* {forward}`TauCeti.isOrientationPreservingAt_zpow_sphere`,
+  {forward}`TauCeti.isOrientationReversingAt_zpow_sphere`: the power map preserves the
+  counterclockwise orientation for $`k > 0` and reverses it for $`k < 0`.
+* {forward}`TauCeti.Manifold.Orientation.orientationSign_zpow_sphere`: for every orientation of the
+  circle, the orientation sign of $`z \mapsto z^k` is {forward_lean}`Int.sign k` at every point.
+* {forward}`TauCeti.isRegularValue_zpow_sphere`: for $`k \ne 0` every value of $`z \mapsto z^k` is
+  regular.
+* {forward}`TauCeti.Manifold.Orientation.degreeAtRegularValue_zpow_sphere`,
+  {forward}`TauCeti.Manifold.Orientation.degree_zpow_sphere`: the power map $`z \mapsto z^k` has
+  degree $`k`.
+* {forward}`TauCeti.Manifold.Orientation.degree_pow_sphere`: $`z \mapsto z^n` has degree $`n` for
+  $`n : \mathbb{N}`.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
   Springer, 2013, Chapter 17, section Degree Theory.
-* J. W. Milnor, *Topology from the Differentiable Viewpoint*, University Press of Virginia, 1965,
+* J. W. Milnor, _Topology from the Differentiable Viewpoint_, University Press of Virginia, 1965,
   §5.
 -/
 
@@ -63,8 +74,9 @@ namespace TauCeti
 
 attribute [local instance] finrank_real_complex_fact'
 
-/-- Read in `ℂ`, the derivative of `z ↦ z ^ k` multiplies the counterclockwise component
-`Im (conj z * w)` of a tangent vector `w` at `z` by `k`. -/
+/-- Read in $`\mathbb{C}`, the derivative of $`z \mapsto z^k` multiplies the counterclockwise
+component $`\operatorname{Im}(\operatorname{conj}(z) \cdot w)` of a tangent vector $`w` at {lean}`z`
+by {lean}`k`. -/
 private theorem im_conj_mul_mvfderiv_zpow_sphere (k : ℤ) (z : sphere (0 : ℂ) 1)
     (v : TangentSpace (𝓡 1) z) :
     (conj ((z ^ k : sphere (0 : ℂ) 1) : ℂ) *
@@ -80,8 +92,8 @@ private theorem im_conj_mul_mvfderiv_zpow_sphere (k : ℤ) (z : sphere (0 : ℂ)
   rw [mvfderiv_coe_zpow_sphere_apply, ← mul_assoc, key, mul_assoc]
   simp
 
-/-- For `k ≠ 0`, the derivative of `z ↦ z ^ k` does not vanish on the positive tangent vector
-`TauCeti.circleTangentBasis z 0`. -/
+/-- For $`k \ne 0`, the derivative of $`z \mapsto z^k` does not vanish on the positive tangent
+vector {lean}`TauCeti.circleTangentBasis z 0`. -/
 private theorem mfderiv_zpow_sphere_circleTangentBasis_ne_zero {k : ℤ} (hk : k ≠ 0)
     (z : sphere (0 : ℂ) 1) :
     mfderiv (𝓡 1) (𝓡 1) (fun w : sphere (0 : ℂ) 1 ↦ w ^ k) z (circleTangentBasis z 0) ≠ 0 :=
@@ -92,9 +104,9 @@ private theorem mfderiv_zpow_sphere_circleTangentBasis_ne_zero {k : ℤ} (hk : k
       ((Complex.orientation_eq_orientationAt_sphereOrientation_iff_im_conj_mul _).1
         (orientation_circleTangentBasis z)).ne') him.symm
 
-/-- **The positive power maps preserve the orientation of the circle.** For `k > 0`, the map
-`z ↦ z ^ k` preserves the counterclockwise orientation of the unit circle of `ℂ` at every
-point. -/
+/-- *The positive power maps preserve the orientation of the circle.* For $`k > 0`, the map
+$`z \mapsto z^k` preserves the counterclockwise orientation of the unit circle of $`\mathbb{C}` at
+every point. -/
 theorem isOrientationPreservingAt_zpow_sphere {k : ℤ} (hk : 0 < k) (z : sphere (0 : ℂ) 1) :
     Manifold.Orientation.IsOrientationPreservingAt Complex.orientation.sphereOrientation
       Complex.orientation.sphereOrientation (fun w : sphere (0 : ℂ) 1 ↦ w ^ k) z := by
@@ -104,9 +116,9 @@ theorem isOrientationPreservingAt_zpow_sphere {k : ℤ} (hk : 0 < k) (z : sphere
     ((Complex.orientation_eq_orientationAt_sphereOrientation_iff_im_conj_mul _).1
       (orientation_circleTangentBasis z))
 
-/-- **The negative power maps reverse the orientation of the circle.** For `k < 0`, the map
-`z ↦ z ^ k` reverses the counterclockwise orientation of the unit circle of `ℂ` at every
-point. -/
+/-- *The negative power maps reverse the orientation of the circle.* For $`k < 0`, the map
+$`z \mapsto z^k` reverses the counterclockwise orientation of the unit circle of $`\mathbb{C}` at
+every point. -/
 theorem isOrientationReversingAt_zpow_sphere {k : ℤ} (hk : k < 0) (z : sphere (0 : ℂ) 1) :
     Manifold.Orientation.IsOrientationReversingAt Complex.orientation.sphereOrientation
       Complex.orientation.sphereOrientation (fun w : sphere (0 : ℂ) 1 ↦ w ^ k) z := by
@@ -116,8 +128,8 @@ theorem isOrientationReversingAt_zpow_sphere {k : ℤ} (hk : k < 0) (z : sphere 
     ((Complex.orientation_eq_orientationAt_sphereOrientation_iff_im_conj_mul _).1
       (orientation_circleTangentBasis z))
 
-/-- **The orientation sign of a power map of the circle.** For every orientation of the unit
-circle of `ℂ`, the map `z ↦ z ^ k` has orientation sign `Int.sign k` at every point. -/
+/-- *The orientation sign of a power map of the circle.* For every orientation of the unit circle of
+$`\mathbb{C}`, the map $`z \mapsto z^k` has orientation sign {lean}`Int.sign k` at every point. -/
 @[simp]
 theorem Manifold.Orientation.orientationSign_zpow_sphere
     (o : Manifold.Orientation (𝓡 1) (sphere (0 : ℂ) 1) (Fin 1)) (k : ℤ)
@@ -142,7 +154,7 @@ theorem Manifold.Orientation.orientationSign_zpow_sphere
         (isOrientationPreservingAt_zpow_sphere hk z), Int.sign_eq_one_of_pos hk]
   exact (orientationSign_self_eq o Complex.orientation.sphereOrientation).trans key
 
-/-- For `k ≠ 0`, every value of the power map `z ↦ z ^ k` of the circle is regular. -/
+/-- For $`k \ne 0`, every value of the power map $`z \mapsto z^k` of the circle is regular. -/
 theorem isRegularValue_zpow_sphere {k : ℤ} (hk : k ≠ 0) (y : sphere (0 : ℂ) 1) :
     IsRegularValue (𝓡 1) (𝓡 1) (fun w : sphere (0 : ℂ) 1 ↦ w ^ k) y := by
   set o := Complex.orientation.sphereOrientation
@@ -150,7 +162,7 @@ theorem isRegularValue_zpow_sphere {k : ℤ} (hk : k ≠ 0) (y : sphere (0 : ℂ
     not_not.1 <| (Manifold.Orientation.orientationSign_eq_zero_iff (o := o) (o' := o)).not.1 <|
       (Manifold.Orientation.orientationSign_zpow_sphere o k x).trans_ne (by simpa using hk)
 
-/-- The fibre of `z ↦ z ^ k` over `1` consists of `|k|` points of the circle. -/
+/-- The fibre of $`z \mapsto z^k` over $`1` consists of $`|k|` points of the circle. -/
 private theorem exists_finset_zpow_sphere_eq_one {k : ℤ} (hk : k ≠ 0) :
     ∃ s : Finset (sphere (0 : ℂ) 1), (∀ z, z ∈ s ↔ z ^ k = 1) ∧ s.card = k.natAbs := by
   have hk' : 0 < k.natAbs := Int.natAbs_pos.2 hk
@@ -164,10 +176,10 @@ private theorem exists_finset_zpow_sphere_eq_one {k : ℤ} (hk : k ≠ 0) :
     rw [Polynomial.mem_nthRootsFinset hk'] at hx
     exact mem_sphere_zero_iff_norm.2 (Complex.norm_eq_one_of_pow_eq_one hx hk'.ne')
 
-/-- **The degree of a power map of the circle at a value.** For every orientation of the unit
-circle of `ℂ`, the map `z ↦ z ^ k` has degree `k` at every value `y`: for `k ≠ 0` every value
-has `|k|` preimages, each of orientation sign `Int.sign k`, and for `k = 0` the map is
-constant. -/
+/-- *The degree of a power map of the circle at a value.* For every orientation of the unit circle
+of $`\mathbb{C}`, the map $`z \mapsto z^k` has degree {lean}`k` at every value {lean}`y`: for
+$`k \ne 0` every value has $`|k|` preimages, each of orientation sign {lean}`Int.sign k`, and for
+$`k = 0` the map is constant. -/
 @[simp]
 theorem Manifold.Orientation.degreeAtRegularValue_zpow_sphere
     (o : Manifold.Orientation (𝓡 1) (sphere (0 : ℂ) 1) (Fin 1)) (k : ℤ)
@@ -187,8 +199,8 @@ theorem Manifold.Orientation.degreeAtRegularValue_zpow_sphere
   rw [mul_comm]
   exact Int.sign_mul_natAbs k
 
-/-- **The degree of a power map of the circle.** For every orientation of the unit circle of `ℂ`,
-the map `z ↦ z ^ k` has mapping degree `k`. -/
+/-- *The degree of a power map of the circle.* For every orientation of the unit circle of
+$`\mathbb{C}`, the map $`z \mapsto z^k` has mapping degree {lean}`k`. -/
 @[simp]
 theorem Manifold.Orientation.degree_zpow_sphere
     (o : Manifold.Orientation (𝓡 1) (sphere (0 : ℂ) 1) (Fin 1)) (k : ℤ) :
@@ -199,8 +211,8 @@ theorem Manifold.Orientation.degree_zpow_sphere
   rw [degree_eq_degreeAtRegularValue_choose ⟨1, isRegularValue_zpow_sphere hk 1⟩,
     degreeAtRegularValue_zpow_sphere]
 
-/-- For every orientation of the unit circle of `ℂ`, the map `z ↦ z ^ n` has mapping degree `n`,
-for `n : ℕ`. -/
+/-- For every orientation of the unit circle of $`\mathbb{C}`, the map $`z \mapsto z^n` has mapping
+degree {lean}`n`, for $`n : \mathbb{N}`. -/
 @[simp]
 theorem Manifold.Orientation.degree_pow_sphere
     (o : Manifold.Orientation (𝓡 1) (sphere (0 : ℂ) 1) (Fin 1)) (n : ℕ) :

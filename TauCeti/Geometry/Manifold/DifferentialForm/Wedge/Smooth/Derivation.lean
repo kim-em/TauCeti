@@ -7,21 +7,25 @@ module
 
 public import TauCeti.Analysis.Normed.Module.Alternating.Wedge.Derivation
 public import TauCeti.Geometry.Manifold.DifferentialForm.Wedge.Smooth.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Wedging smooth forms along a derivation pairing
 
-If continuous bilinear actions `σ`, `σ₁`, `σ₂` of a coefficient space `𝔨` act on a pairing `μ` by
-derivations, `σ a (μ u w) = μ (σ₁ a u) w + μ u (σ₂ a w)`, then wedging with a `𝔨`-valued smooth
-`j`-form `α` is a derivation of degree `j` of the paired wedge of smooth forms
-(`TauCeti.SmoothForm.wedgeWith_wedgeWith_of_derivation`):
+If continuous bilinear actions $`\sigma`, $`\sigma_1`, $`\sigma_2` of a coefficient space
+$`\mathfrak{k}` act on a pairing $`\mu` by derivations,
+$`\sigma(a, \mu(u, w)) = \mu(\sigma_1(a, u), w) + \mu(u, \sigma_2(a, w))`, then wedging with a
+$`\mathfrak{k}`-valued smooth $`j`-form $`\alpha` is a derivation of degree $`j` of the paired wedge
+of smooth forms ({forward}`TauCeti.SmoothForm.wedgeWith_wedgeWith_of_derivation`):
 
-`σ (α ∧ μ (φ ∧ ψ)) = μ (σ₁ (α ∧ φ) ∧ ψ) + (-1) ^ (j k) μ (φ ∧ σ₂ (α ∧ ψ))`,
+$`\sigma (\alpha \land \mu (\varphi \land \psi)) = \mu (\sigma_1 (\alpha \land \varphi) \land \psi) + (-1)^{j k} \mu (\varphi \land \sigma_2 (\alpha \land \psi))`,
 
-the two terms on the right transported to the degree `j + (k + l)` of the left side. This is the
-smooth-form version of `ContinuousAlternatingMap.pairedWedge_pairedWedge_of_derivation`. With the
-adjoint action of a Lie algebra it gives the bracket terms of the graded Leibniz rule of a
-covariant exterior derivative `d_A = d + [A ∧ ·]`.
+the two terms on the right transported to the degree $`j + (k + l)` of the left side. This is the
+smooth-form version of {name}`ContinuousAlternatingMap.pairedWedge_pairedWedge_of_derivation`. With
+the adjoint action of a Lie algebra it gives the bracket terms of the graded Leibniz rule of a
+covariant exterior derivative $`d_A = d + [A \land \cdot]`.
 -/
 
 public section
@@ -42,11 +46,12 @@ variable {E H M 𝔨 F₁ F₂ G : Type*}
   [NormedAddCommGroup F₂] [NormedSpace ℝ F₂]
   [NormedAddCommGroup G] [NormedSpace ℝ G] {j k l : ℕ}
 
-/-- **Wedging along a derivation pairing is a graded derivation.** If every `σ a` acts on the
-pairing `μ` as a derivation, `σ a (μ u w) = μ (σ₁ a u) w + μ u (σ₂ a w)`, then for smooth forms
-`α`, `φ`, `ψ` of degrees `j`, `k`, `l`,
-`σ (α ∧ μ (φ ∧ ψ)) = μ (σ₁ (α ∧ φ) ∧ ψ) + (-1) ^ (j k) μ (φ ∧ σ₂ (α ∧ ψ))`, the two terms on the
-right transported to degree `j + (k + l)`. -/
+/-- *Wedging along a derivation pairing is a graded derivation.* If every $`\sigma a` acts on the
+pairing {lean}`μ` as a derivation,
+$`\sigma(a, \mu(u, w)) = \mu(\sigma_1(a, u), w) + \mu(u, \sigma_2(a, w))`, then for smooth forms
+{lean}`α`, {lean}`φ`, {lean}`ψ` of degrees {lean}`j`, {lean}`k`, {lean}`l`,
+$`\sigma (\alpha \land \mu (\varphi \land \psi)) = \mu (\sigma_1 (\alpha \land \varphi) \land \psi) + (-1)^{j k} \mu (\varphi \land \sigma_2 (\alpha \land \psi))`,
+the two terms on the right transported to degree $`j + (k + l)`. -/
 theorem wedgeWith_wedgeWith_of_derivation (σ : 𝔨 →L[ℝ] G →L[ℝ] G)
     (σ₁ : 𝔨 →L[ℝ] F₁ →L[ℝ] F₁) (σ₂ : 𝔨 →L[ℝ] F₂ →L[ℝ] F₂) (μ : F₁ →L[ℝ] F₂ →L[ℝ] G)
     (h : ∀ a u w, σ a (μ u w) = μ (σ₁ a u) w + μ u (σ₂ a w))

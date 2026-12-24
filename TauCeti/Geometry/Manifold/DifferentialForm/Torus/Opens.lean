@@ -8,40 +8,45 @@ module
 public import TauCeti.Geometry.Manifold.DifferentialForm.Opens
 public import TauCeti.Geometry.Manifold.DifferentialForm.Pullback.Smooth
 public import TauCeti.Geometry.Manifold.DifferentialForm.Torus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Time forms on open subsets of circles and tori
 
-An open subset `U` of the circle `AddCircle p` or of a torus `∀ i, AddCircle (p i)` is a manifold
-with the charts restricted from the ambient manifold, and the time forms restrict to `U` by
-pullback along the inclusion. Let `A` be one of the maps between these manifolds and `f : U → V`
-its restriction to open subsets, `Subtype.val ∘ f = A ∘ Subtype.val`, which exists for every open
-`U ⊆ A⁻¹(V)`. Then `f` pulls the restricted time forms back as `A` pulls back the time forms
-(`TauCeti.mpullback_mpullback_subtype_val_of_comp_eq`,
-`TauCeti.SmoothForm.mpullback_mpullback_subtype_val_of_comp_eq`). This is recorded for the
+An open subset $`U` of the circle {forward_lean}`AddCircle (p : ℝ)` or of a torus
+{forward_lean}`∀ i, AddCircle ((p : ι → ℝ) i)` is a manifold with the charts restricted from the
+ambient manifold, and the time forms restrict to $`U` by pullback along the inclusion. Let $`A` be
+one of the maps between these manifolds and $`f : U \to V` its restriction to open subsets,
+{forward_lean}`Subtype.val ∘ f = A ∘ Subtype.val`, which exists for every open
+$`U \subseteq A^{-1}(V)`. Then $`f` pulls the restricted time forms back as $`A` pulls back the time
+forms ({name}`TauCeti.mpullback_mpullback_subtype_val_of_comp_eq`,
+{name}`TauCeti.SmoothForm.mpullback_mpullback_subtype_val_of_comp_eq`). This is recorded for the
 rescalings of circles and tori, the reindexings of tori, and the coordinate-fibre embeddings of
 tori, for every open subset, including those that are not products of open subsets of the factors.
-The corresponding orientation laws are in `TauCeti.Geometry.Manifold.Orientation.Torus.Opens`, and
-the families of tori are treated in `TauCeti.Geometry.Manifold.DifferentialForm.CircleFamily.Opens`.
+The corresponding orientation laws are in
+{module -checked}`TauCeti.Geometry.Manifold.Orientation.Torus.Opens`, and the families of tori are
+treated in {module -checked}`TauCeti.Geometry.Manifold.DifferentialForm.CircleFamily.Opens`.
 
-Successive restrictions to open subsets `U ≤ W` are compatible
-(`TauCeti.mpullback_inclusion_mpullback_subtype_val`).
+Successive restrictions to open subsets $`U \le W` are compatible
+({name}`TauCeti.mpullback_inclusion_mpullback_subtype_val`).
 
 ## Main results
 
-* `AddCircle.mpullback_mpullback_subtype_val_timeForm_of_comp_eq_diffeomorphAddCircle`:
+* {forward}`AddCircle.mpullback_mpullback_subtype_val_timeForm_of_comp_eq_diffeomorphAddCircle`:
   restricted rescalings of circles.
-* `TauCeti.mpullback_mpullback_subtype_val_torusTimeForm_of_comp_eq_reindex`: restricted
+* {forward}`TauCeti.mpullback_mpullback_subtype_val_torusTimeForm_of_comp_eq_reindex`: restricted
   reindexings of tori.
-* `TauCeti.mpullback_mpullback_subtype_val_torusTimeForm_of_comp_eq_piMap`: restricted rescalings
-  of tori.
-* `TauCeti.mpullback_mpullback_subtype_val_torusTimeForm_self_of_comp_eq_update`,
-  `TauCeti.mpullback_mpullback_subtype_val_torusTimeForm_of_ne_of_comp_eq_update`: restricted
-  coordinate-fibre embeddings.
+* {forward}`TauCeti.mpullback_mpullback_subtype_val_torusTimeForm_of_comp_eq_piMap`: restricted
+  rescalings of tori.
+* {forward}`TauCeti.mpullback_mpullback_subtype_val_torusTimeForm_self_of_comp_eq_update`,
+  {forward}`TauCeti.mpullback_mpullback_subtype_val_torusTimeForm_of_ne_of_comp_eq_update`:
+  restricted coordinate-fibre embeddings.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, second edition, Graduate Texts in
+* John M. Lee, _Introduction to Smooth Manifolds_, second edition, Graduate Texts in
   Mathematics 218, Springer, 2013, Chapter 14 (restriction of forms to open submanifolds).
 -/
 
@@ -56,8 +61,9 @@ namespace AddCircle
 
 variable {p q : ℝ} [Fact (0 < p)] [Fact (0 < q)]
 
-/-- A restriction `f : U → V` of the rescaling `AddCircle p ≃ AddCircle q` to open subsets pulls
-the restriction of the time form `dt_q` back to `p⁻¹ * q` times the restriction of `dt_p`. -/
+/-- A restriction $`f : U \to V` of the rescaling {lean}`AddCircle p ≃ AddCircle q` to open subsets
+pulls the restriction of the time form $`dt_q` back to $`p^{-1} \cdot q` times the restriction of
+$`dt_p`. -/
 theorem mpullback_mpullback_subtype_val_timeForm_of_comp_eq_diffeomorphAddCircle {n : ℕ∞ω}
     {U : Opens (AddCircle p)} {V : Opens (AddCircle q)} {f : U → V}
     (hf : Subtype.val ∘ f = diffeomorphAddCircle p q n ∘ Subtype.val) :
@@ -76,8 +82,10 @@ section Torus
 
 variable {ι : Type*} [Fintype ι] (p : ι → ℝ) [∀ i, Fact (0 < p i)]
 
-/-- A restriction `f : U → V` of the reindexing `x ↦ (j ↦ x (e j))` of tori to open subsets pulls
-the restriction of the `j`-th coordinate time form back to the restriction of the `e j`-th one. -/
+/-- A restriction $`f : U \to V` of the reindexing
+{lean}`fun (x : ∀ i, AddCircle (p i)) ↦ fun (j : ι') ↦ x (e j)` of tori to open subsets pulls the
+restriction of the {lean}`j`-th coordinate time form back to the restriction of the {lean}`e j`-th
+one. -/
 theorem mpullback_mpullback_subtype_val_torusTimeForm_of_comp_eq_reindex {ι' : Type*} [Fintype ι']
     (e : ι' → ι) {U : Opens (∀ i, AddCircle (p i))} {V : Opens (∀ l, AddCircle (p (e l)))}
     {f : U → V}
@@ -88,10 +96,10 @@ theorem mpullback_mpullback_subtype_val_torusTimeForm_of_comp_eq_reindex {ι' : 
       mpullback _ _ Subtype.val (torusTimeForm p (e j)).val :=
   SmoothForm.mpullback_mpullback_subtype_val_of_comp_eq hf (mpullback_reindex_torusTimeForm p e j)
 
-/-- A restriction `f : U → V` of the diagonal rescaling of the periods of a torus, by the
-rescalings `AddCircle (p j) ≃ AddCircle (q j)`, pulls the restriction of the coordinate time form
-`dt_i` of the periods `q` back to `(p i)⁻¹ * q i` times the restriction of that of the periods
-`p`. -/
+/-- A restriction $`f : U \to V` of the diagonal rescaling of the periods of a torus, by the
+rescalings {lean}`fun j ↦ AddCircle (p j) ≃ AddCircle (q j)`, pulls the restriction of the
+coordinate time form $`dt_i` of the periods {lean}`q` back to {lean}`(p i)⁻¹ * q i` times the
+restriction of that of the periods {lean}`p`. -/
 theorem mpullback_mpullback_subtype_val_torusTimeForm_of_comp_eq_piMap (q : ι → ℝ)
     [∀ i, Fact (0 < q i)]
     {U : Opens (∀ i, AddCircle (p i))} {V : Opens (∀ i, AddCircle (q i))} {f : U → V}
@@ -103,10 +111,10 @@ theorem mpullback_mpullback_subtype_val_torusTimeForm_of_comp_eq_piMap (q : ι �
   rw [SmoothForm.mpullback_mpullback_subtype_val_of_comp_eq hf
     (mpullback_piMap_diffeomorphAddCircle_torusTimeForm p q i), SetLike.val_smul, mpullback_smul]
 
-/-- A restriction `f : U → V` of the coordinate-fibre embedding `update x i` of the `i`-th circle
-into the torus to open subsets, for instance to the open preimage `U` of `V`, pulls the
-restriction of the coordinate time form `dt_i` back to the restriction of the time form of the
-`i`-th circle. -/
+/-- A restriction $`f : U \to V` of the coordinate-fibre embedding {lean}`Function.update x i` of
+the {lean}`i`-th circle into the torus to open subsets, for instance to the open preimage {lean}`U`
+of {lean}`V`, pulls the restriction of the coordinate time form $`dt_i` back to the restriction of
+the time form of the {lean}`i`-th circle. -/
 theorem mpullback_mpullback_subtype_val_torusTimeForm_self_of_comp_eq_update [DecidableEq ι]
     (x : ∀ i, AddCircle (p i)) (i : ι) {U : Opens (AddCircle (p i))}
     {V : Opens (∀ i, AddCircle (p i))} {f : U → V}
@@ -117,9 +125,9 @@ theorem mpullback_mpullback_subtype_val_torusTimeForm_self_of_comp_eq_update [De
   SmoothForm.mpullback_mpullback_subtype_val_of_comp_eq hf
     (mpullback_update_torusTimeForm_self p x i)
 
-/-- A restriction `f : U → V` of the coordinate-fibre embedding `update x i` of the `i`-th circle
-into the torus to open subsets pulls the restriction of every other coordinate time form `dt_j`
-back to zero. -/
+/-- A restriction $`f : U \to V` of the coordinate-fibre embedding {lean}`Function.update x i` of
+the {lean}`i`-th circle into the torus to open subsets pulls the restriction of every other
+coordinate time form $`dt_j` back to zero. -/
 theorem mpullback_mpullback_subtype_val_torusTimeForm_of_ne_of_comp_eq_update [DecidableEq ι]
     (x : ∀ i, AddCircle (p i)) {i j : ι} (h : j ≠ i) {U : Opens (AddCircle (p i))}
     {V : Opens (∀ i, AddCircle (p i))} {f : U → V}

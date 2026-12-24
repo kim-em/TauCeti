@@ -11,39 +11,49 @@ public import TauCeti.Analysis.Distribution.SchwartzSpace.Prod
 import TauCeti.Analysis.Distribution.TestFunction.LinearEquiv
 import TauCeti.Analysis.Distribution.TestFunction.PartitionOfUnity
 import TauCeti.Analysis.Distribution.TestFunction.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Product cutoffs on a product of manifolds
 
-Let `M` and `N` be real manifolds modelled on `ℝⁿ` and `ℝᵐ`, and chart `M × N` on `ℝⁿ⁺ᵐ` by
-`TauCeti.prodEuclideanChartedSpace`. Charts `e` of `M` and `e'` of `N` give the product chart
-`e.prodEuclidean e'` of `M × N`, `(x, y) ↦ Φ (e x, e' y)` with `Φ` the identification
-`EuclideanSpace.finAddEquivProd.symm` of `ℝⁿ × ℝᵐ` with `ℝⁿ⁺ᵐ`.
+Let $`M` and $`N` be real manifolds modelled on $`\mathbb{R}^n` and $`\mathbb{R}^m`, and chart
+$`M \times N` on $`\mathbb{R}^{n+m}` by {name}`TauCeti.prodEuclideanChartedSpace`. Charts $`e` of
+$`M` and $`e'` of $`N` give the product chart $`\operatorname{prodEuclidean}(e, e')` of
+$`M \times N`, $`(x, y) \mapsto \Phi(e(x), e'(y))` with $`\Phi` the identification
+{lean}`(EuclideanSpace.finAddEquivProd (𝕜 := ℝ)).symm` of $`\mathbb{R}^n \times \mathbb{R}^m` with
+$`\mathbb{R}^{n+m}`.
 
-Cutoffs `ψ` on the target of `e` and `φ` on the target of `e'` give the **product cutoff**
-`e.prodEuclideanCutoff e' ψ φ`, the test function `z ↦ ψ z₁ φ z₂` on the target of the product
-chart, where `(z₁, z₂) = Φ⁻¹ z`. Pulled back to `M × N` it is the product of the
-pullbacks of `ψ` and `φ` (`OpenPartialHomeomorph.cutoffPullback_prodEuclideanCutoff_one_apply`).
-So families of cutoffs whose pullbacks add up to `1` on `M` and on `N` give, indexed by pairs, a
-family of product cutoffs whose pullbacks add up to `1` on `M × N`
-(`OpenPartialHomeomorph.sum_cutoffPullback_prodEuclideanCutoff_one_apply`). Cutoffs `Ξ₁` and `Ξ₂`
-equal to `1` on the supports of `ψ` and `φ` give a product cutoff equal to `1` on the support of
-the product of `ψ` and `φ` (`OpenPartialHomeomorph.exists_prodEuclideanCutoff_eqOn_one`), also
-when pulled back to `M × N` (`OpenPartialHomeomorph.cutoffPullback_prodEuclideanCutoff_eq_one`).
-The chart reading `z ↦ θ z · u (e.prodEuclidean e')⁻¹ z` of a product function
-`u (x, y) = f x g y` through a product cutoff is the tensor product of the readings of `f` and `g`,
-read through `Φ⁻¹` (`OpenPartialHomeomorph.cutoffPushforwardSchwartz_prodEuclideanCutoff_apply`).
-Conversely, a function `z ↦ f z₁ g z₂` on `ℝⁿ⁺ᵐ` pulled back to `M × N` through a product cutoff
-is the product of the pullbacks of `f` through `ψ` and of `g` through `φ`
-(`OpenPartialHomeomorph.complexCutoffPullback_prodEuclideanCutoff_apply`).
+Cutoffs $`\psi` on the target of $`e` and $`\varphi` on the target of $`e'` give the *product
+cutoff* $`\operatorname{prodEuclideanCutoff}(e, e', \psi, \varphi)`, the test function
+$`z \mapsto \psi z_1 \varphi z_2` on the target of the product chart, where
+$`(z_1, z_2) = \Phi^{-1} z`. Pulled back to $`M \times N` it is the product of the pullbacks of
+$`\psi` and $`\varphi`
+({forward}`OpenPartialHomeomorph.cutoffPullback_prodEuclideanCutoff_one_apply`). So families of
+cutoffs whose pullbacks add up to $`1` on $`M` and on $`N` give, indexed by pairs, a family of
+product cutoffs whose pullbacks add up to $`1` on $`M \times N`
+({forward}`OpenPartialHomeomorph.sum_cutoffPullback_prodEuclideanCutoff_one_apply`). Cutoffs
+$`\Xi_1` and $`\Xi_2` equal to $`1` on the supports of $`\psi` and $`\varphi` give a product cutoff
+equal to $`1` on the support of the product of $`\psi` and $`\varphi`
+({forward}`OpenPartialHomeomorph.exists_prodEuclideanCutoff_eqOn_one`), also when pulled back to
+$`M \times N` ({forward}`OpenPartialHomeomorph.cutoffPullback_prodEuclideanCutoff_eq_one`). The
+chart reading $`z \mapsto \theta(z) \cdot u(\operatorname{prodEuclidean}(e, e')^{-1}(z))` of a
+product function $`u(x, y) = f(x) g(y)` through a product cutoff is the tensor product of the
+readings of $`f` and $`g`, read through $`\Phi^{-1}`
+({forward}`OpenPartialHomeomorph.cutoffPushforwardSchwartz_prodEuclideanCutoff_apply`). Conversely,
+a function $`z \mapsto f z_1 g z_2` on $`\mathbb{R}^{n+m}` pulled back to $`M \times N` through a
+product cutoff is the product of the pullbacks of $`f` through $`\psi` and of $`g` through
+$`\varphi` ({forward}`OpenPartialHomeomorph.complexCutoffPullback_prodEuclideanCutoff_apply`).
 
-These are the chart data, cutoffs and readings in which operators on `M` and on `N`, read in
-charts of the factors, are compared with operators on `M × N`, such as the external products
-`P ⊗ 1` and `1 ⊗ Q`.
+These are the chart data, cutoffs and readings in which operators on $`M` and on $`N`, read in
+charts of the factors, are compared with operators on $`M \times N`, such as the external products
+$`P \otimes 1` and $`1 \otimes Q`.
 
 ## Main definitions
 
-* `OpenPartialHomeomorph.prodEuclideanCutoff`: the product cutoff `z ↦ ψ z₁ φ z₂`.
+* {forward}`OpenPartialHomeomorph.prodEuclideanCutoff`: the product cutoff
+  $`z \mapsto \psi z_1 \varphi z_2`.
 -/
 
 public section
@@ -61,19 +71,20 @@ variable {n m : ℕ} {M N : Type*} [TopologicalSpace M] [TopologicalSpace N]
   (e : OpenPartialHomeomorph M (CoordinateSpace n))
   (e' : OpenPartialHomeomorph N (CoordinateSpace m))
 
-/-- `EuclideanSpace.finAddEquivProd.symm` maps `e.target ×ˢ e'.target` into the target of the
-product chart. -/
+/-- {lean}`(EuclideanSpace.finAddEquivProd (𝕜 := ℝ)).symm` maps {lean}`e.target ×ˢ e'.target` into
+the target of the product chart. -/
 private theorem mapsTo_finAddEquivProd_symm_prodEuclidean_target :
     MapsTo (EuclideanSpace.finAddEquivProd (𝕜 := ℝ) (n := n) (m := m)).symm
       (e.target ×ˢ e'.target) (e.prodEuclidean e').target := by
   intro p hp
   simpa [prodEuclidean_target] using hp
 
-/-- The **product cutoff** of cutoffs `ψ` on the target of the chart `e` of `M` and `φ` on the
-target of the chart `e'` of `N`: the test function `z ↦ ψ z₁ φ z₂` on the target of the product
-chart `e.prodEuclidean e'`, where `(z₁, z₂) = EuclideanSpace.finAddEquivProd z`. It is the tensor
-product `TestFunction.prodSMulCLM` of `ψ` and `φ`, transported along
-`EuclideanSpace.finAddEquivProd.symm`. -/
+/-- The *product cutoff* of cutoffs {lean}`ψ` on the target of the chart {lean}`e` of {lean}`M` and
+{lean}`φ` on the target of the chart {lean}`e'` of {lean}`N`: the test function
+$`z \mapsto \psi z_1 \varphi z_2` on the target of the product chart {lean}`e.prodEuclidean e'`,
+where $`(z_1, z_2)` the image of $`z` under {name}`EuclideanSpace.finAddEquivProd`. It is the tensor
+product {name}`TestFunction.prodSMulCLM` of {lean}`ψ` and {lean}`φ`, transported along
+{lean}`(EuclideanSpace.finAddEquivProd (𝕜 := ℝ)).symm`. -/
 def prodEuclideanCutoff (ψ : 𝓓(⟨e.target, e.open_target⟩, ℝ))
     (φ : 𝓓(⟨e'.target, e'.open_target⟩, ℝ)) :
     𝓓(⟨(e.prodEuclidean e').target, (e.prodEuclidean e').open_target⟩, ℝ) :=
@@ -92,7 +103,8 @@ theorem prodEuclideanCutoff_apply (ψ : 𝓓(⟨e.target, e.open_target⟩, ℝ)
   rw [prodEuclideanCutoff, ContinuousLinearEquiv.transportTestFunction_apply,
     TestFunction.prodSMulCLM_apply, ContinuousLinearEquiv.symm_symm, smul_eq_mul, mul_comm]
 
-/-- The product cutoff is supported in `Φ⁻¹ (tsupport ψ ×ˢ tsupport φ)`. -/
+/-- The product cutoff is supported in
+$`\Phi^{-1}(\operatorname{tsupport}(\psi) \times \operatorname{tsupport}(\varphi))`. -/
 theorem tsupport_prodEuclideanCutoff_subset (ψ : 𝓓(⟨e.target, e.open_target⟩, ℝ))
     (φ : 𝓓(⟨e'.target, e'.open_target⟩, ℝ)) :
     tsupport (e.prodEuclideanCutoff e' ψ φ) ⊆
@@ -104,9 +116,9 @@ theorem tsupport_prodEuclideanCutoff_subset (ψ : 𝓓(⟨e.target, e.open_targe
   rw [h, tsupport_comp_eq_preimage]
   exact preimage_mono (TestFunction.tsupport_prodSMulCLM_subset ψ)
 
-/-- For cutoffs `ψ` and `φ` in the targets of `e` and `e'` there are cutoffs `Ξ₁` and `Ξ₂` equal
-to `1` on their supports, and the product cutoff of `Ξ₁` and `Ξ₂` is then `1` on the support of
-that of `ψ` and `φ`. -/
+/-- For cutoffs {lean}`ψ` and {lean}`φ` in the targets of {lean}`e` and {lean}`e'` there are cutoffs
+$`\Xi_1` and $`\Xi_2` equal to $`1` on their supports, and the product cutoff of $`\Xi_1` and
+$`\Xi_2` is then $`1` on the support of that of {lean}`ψ` and {lean}`φ`. -/
 theorem exists_prodEuclideanCutoff_eqOn_one (ψ : 𝓓(⟨e.target, e.open_target⟩, ℝ))
     (φ : 𝓓(⟨e'.target, e'.open_target⟩, ℝ)) :
     ∃ (Ξ₁ : 𝓓(⟨e.target, e.open_target⟩, ℝ)) (Ξ₂ : 𝓓(⟨e'.target, e'.open_target⟩, ℝ)),
@@ -121,8 +133,8 @@ theorem exists_prodEuclideanCutoff_eqOn_one (ψ : 𝓓(⟨e.target, e.open_targe
     hΞ₁ () _ (subset_tsupport _ (left_ne_zero_of_mul hz)),
     hΞ₂ () _ (subset_tsupport _ (right_ne_zero_of_mul hz)), mul_one]
 
-/-- If the product chart carries the support of the product cutoff into `s`, then every point of
-its source at which the product cutoff is nonzero lies in `s`. -/
+/-- If the product chart carries the support of the product cutoff into {lean}`s`, then every point
+of its source at which the product cutoff is nonzero lies in {lean}`s`. -/
 theorem mem_of_prodEuclideanCutoff_ne_zero {ψ : 𝓓(⟨e.target, e.open_target⟩, ℝ)}
     {φ : 𝓓(⟨e'.target, e'.open_target⟩, ℝ)} {s : Set (M × N)}
     (hs : (e.prodEuclidean e').symm '' tsupport (e.prodEuclideanCutoff e' ψ φ) ⊆ s) {p : M × N}
@@ -139,7 +151,7 @@ variable [T2Space M] [T2Space N] [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M]
   (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M)
   (he' : e' ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace m) ∞ N)
 
-/-- **Pulled back to `M × N`, a product cutoff is the product of the pulled back cutoffs.** -/
+/-- *Pulled back to $`M \times N`, a product cutoff is the product of the pulled back cutoffs.* -/
 theorem cutoffPullback_prodEuclideanCutoff_one_apply (ψ : 𝓓(⟨e.target, e.open_target⟩, ℝ))
     (φ : 𝓓(⟨e'.target, e'.open_target⟩, ℝ)) (p : M × N) :
     (e.prodEuclidean e').cutoffPullback (prodEuclidean_mem_maximalAtlas he he')
@@ -154,10 +166,12 @@ theorem cutoffPullback_prodEuclideanCutoff_one_apply (ψ : 𝓓(⟨e.target, e.o
     · rw [cutoffPullback_apply_of_notMem he _ _ h, zero_mul]
     · rw [cutoffPullback_apply_of_notMem he' _ _ h, mul_zero]
 
-/-- **Pulled back through a product cutoff, a tensor product of functions is the product of the
-pullbacks.** If `u (z) = f z₁ g z₂` on `ℝⁿ⁺ᵐ`, with `(z₁, z₂) = EuclideanSpace.finAddEquivProd z`,
-then the function `(ψ ⊠ φ) u` read on `M × N` through the product chart `e.prodEuclidean e'` is
-`(x, y) ↦ ((ψ f) ∘ e) x · ((φ g) ∘ e') y`, each factor extended by `0` off its chart source. -/
+/-- *Pulled back through a product cutoff, a tensor product of functions is the product of the
+pullbacks.* If $`u (z) = f z_1 g z_2` on $`\mathbb{R}^{n+m}`, with $`(z_1, z_2)` the image of $`z`
+under {name}`EuclideanSpace.finAddEquivProd`, then the function $`(\psi \boxtimes \varphi) u` read
+on $`M \times N` through the product chart {lean}`e.prodEuclidean e'` is
+$`(x, y) \mapsto ((\psi f) \circ e) x \cdot ((\varphi g) \circ e') y`, each factor extended by $`0`
+off its chart source. -/
 theorem complexCutoffPullback_prodEuclideanCutoff_apply (ψ : 𝓓(⟨e.target, e.open_target⟩, ℝ))
     (φ : 𝓓(⟨e'.target, e'.open_target⟩, ℝ))
     (f : C^∞⟮𝓘(ℝ, CoordinateSpace n), CoordinateSpace n; 𝓘(ℝ, ℂ), ℂ⟯)
@@ -181,9 +195,9 @@ theorem complexCutoffPullback_prodEuclideanCutoff_apply (ψ : 𝓓(⟨e.target, 
     · rw [complexCutoffPullback_apply_of_notMem he _ _ h, zero_mul]
     · rw [complexCutoffPullback_apply_of_notMem he' _ _ h, mul_zero]
 
-/-- If cutoffs `Ξ₁` and `Ξ₂` equal `1` on the supports of `ψ` and `φ`, then their product cutoff,
-pulled back to `M × N`, equals `1` wherever the pullbacks of `ψ` and `φ` to `M` and `N` do not
-vanish. -/
+/-- If cutoffs {lean}`Ξ₁` and {lean}`Ξ₂` equal $`1` on the supports of {lean}`ψ` and {lean}`φ`, then
+their product cutoff, pulled back to $`M \times N`, equals $`1` wherever the pullbacks of {lean}`ψ`
+and {lean}`φ` to {lean}`M` and {lean}`N` do not vanish. -/
 theorem cutoffPullback_prodEuclideanCutoff_eq_one {ψ Ξ₁ : 𝓓(⟨e.target, e.open_target⟩, ℝ)}
     {φ Ξ₂ : 𝓓(⟨e'.target, e'.open_target⟩, ℝ)} (hΞ₁ : ∀ y ∈ tsupport ψ, Ξ₁ y = 1)
     (hΞ₂ : ∀ y ∈ tsupport φ, Ξ₂ y = 1) {p : M × N} (hψ : e.cutoffPullback he ψ 1 p.1 ≠ 0)
@@ -202,9 +216,10 @@ theorem cutoffPullback_prodEuclideanCutoff_eq_one {ψ Ξ₁ : 𝓓(⟨e.target, 
     cutoffPullback_one_apply_of_mem he' _ h₂, hΞ₁ _ (subset_tsupport _ hψ),
     hΞ₂ _ (subset_tsupport _ hφ), mul_one]
 
-/-- **Products of partitions of unity.** If the pullbacks of the cutoffs `ψ i` in charts `e i` of
-`M` add up to `1`, and those of the cutoffs `φ j` in charts `e' j` of `N` do too, then the
-pullbacks of the product cutoffs in the product charts add up to `1` on `M × N`. -/
+/-- *Products of partitions of unity.* If the pullbacks of the cutoffs $`\psi i` in charts $`e(i)`
+of {lean}`M` add up to $`1`, and those of the cutoffs $`\varphi j` in charts $`e'(j)` of {lean}`N`
+do too, then the pullbacks of the product cutoffs in the product charts add up to $`1` on
+$`M \times N`. -/
 theorem sum_cutoffPullback_prodEuclideanCutoff_one_apply {ι ι' : Type*} [Fintype ι] [Fintype ι']
     {e : ι → OpenPartialHomeomorph M (CoordinateSpace n)}
     (he : ∀ i, e i ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M)
@@ -222,10 +237,10 @@ theorem sum_cutoffPullback_prodEuclideanCutoff_one_apply {ι ι' : Type*} [Finty
   rw [← Finset.sum_mul_sum, hψ, hφ, mul_one]
 
 omit [T2Space M] [T2Space N] in
-/-- **The chart reading of a product function.** Read through a product cutoff in a product
-chart, the function `(x, y) ↦ f x g y` on `M × N` is the tensor product of the readings of `f`
-through `ψ` in `e` and of `g` through `φ` in `e'`, composed with
-`EuclideanSpace.finAddEquivProd`. -/
+/-- *The chart reading of a product function.* Read through a product cutoff in a product chart, the
+function $`(x, y) \mapsto f x g y` on $`M \times N` is the tensor product of the readings of
+{lean}`f` through {lean}`ψ` in {lean}`e` and of {lean}`g` through {lean}`φ` in {lean}`e'`, composed
+with {name}`EuclideanSpace.finAddEquivProd`. -/
 theorem cutoffPushforwardSchwartz_prodEuclideanCutoff_apply (ψ : 𝓓(⟨e.target, e.open_target⟩, ℝ))
     (φ : 𝓓(⟨e'.target, e'.open_target⟩, ℝ)) (f : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯)
     (g : C^∞⟮𝓘(ℝ, CoordinateSpace m), N; 𝓘(ℝ, ℂ), ℂ⟯)
@@ -250,9 +265,9 @@ variable {n m : ℕ} {M N : Type*} [TopologicalSpace M] [TopologicalSpace N]
 
 attribute [local instance] prodEuclideanChartedSpace
 
-/-- If `f = 1` on the support of the cutoff `ψ` read through the chart `e`, and `g = 1` on that of
-`φ` read through `e'`, then `(x, y) ↦ f x g y` is `1` on the support of the product cutoff read
-through the product chart. -/
+/-- If $`f = 1` on the support of the cutoff {lean}`ψ` read through the chart {lean}`e`, and
+$`g = 1` on that of {lean}`φ` read through {lean}`e'`, then $`(x, y) \mapsto f x g y` is $`1` on the
+support of the product cutoff read through the product chart. -/
 theorem prodEuclideanMul_prodEuclidean_symm_eq_one {f : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; ℝ⟯}
     {g : C^∞⟮𝓘(ℝ, CoordinateSpace m), N; ℝ⟯} {e : OpenPartialHomeomorph M (CoordinateSpace n)}
     {e' : OpenPartialHomeomorph N (CoordinateSpace m)} {ψ : 𝓓(⟨e.target, e.open_target⟩, ℝ)}

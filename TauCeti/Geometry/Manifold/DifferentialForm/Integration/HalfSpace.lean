@@ -9,12 +9,15 @@ public import TauCeti.Analysis.Calculus.DifferentialForm.HalfSpace
 public import TauCeti.Geometry.Manifold.Boundary.Model
 public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 
+set_option doc.verso true
+
 /-!
 # Stokes' theorem on the standard manifold half-space
 
-The volume normalization is the standard Euclidean volume in both dimensions. The negative
-boundary coefficient is precisely the outward-first orientation determined by `-e₀`, as
-identified by `TauCeti.orientationAt_boundaryOrientation_model` in `Boundary.InducedOrientation`.
+The volume normalization is the standard Euclidean volume in both dimensions. The negative boundary
+coefficient is precisely the outward-first orientation determined by $`-e_0`, as identified by
+{name (scope := "TauCeti.Geometry.Manifold.Boundary.InducedOrientation")}`TauCeti.orientationAt_boundaryOrientation_model`
+in {module -checked}`TauCeti.Geometry.Manifold.Boundary.InducedOrientation`.
 -/
 
 public section
@@ -26,8 +29,9 @@ open scoped Manifold
 
 namespace TauCeti
 
-/-- Transport of the flat half-space Stokes identity for `η` to the Euclidean half-space, given
-that `η` computes the exterior derivative and boundary coefficient of `ω` in coordinates. -/
+/-- Transport of the flat half-space Stokes identity for {lean}`η` to the Euclidean half-space,
+given that {lean}`η` computes the exterior derivative and boundary coefficient of {lean}`ω` in
+coordinates. -/
 private theorem integral_extDerivWithin_euclideanHalfSpace_of_coordinate {n : ℕ}
     {ω : EuclideanSpace ℝ (Fin (n + 1)) →
       EuclideanSpace ℝ (Fin (n + 1)) [⋀^Fin n]→L[ℝ] ℝ}

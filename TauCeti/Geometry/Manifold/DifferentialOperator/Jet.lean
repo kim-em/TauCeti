@@ -9,77 +9,84 @@ public import TauCeti.Geometry.Manifold.DifferentialOperator.Section
 public import TauCeti.Geometry.Manifold.VectorBundle.FrameTrivialization
 public import TauCeti.Geometry.Manifold.VectorBundle.Hom.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.Jet.VanishingIdeal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Differential operators factor fibrewise through jets
 
-Let `V` and `W` be smooth real vector bundles over a finite-dimensional Hausdorff boundaryless
-smooth manifold `M`, with `V` of finite rank. A real-linear map `P : Γ(V) → Γ(W)` between the
-modules of smooth sections is a differential operator of order at most `r` in Grothendieck's sense
-(`TauCeti.differentialOperators`) when all its `(r + 1)`-fold commutators with multiplication by
-smooth functions vanish. No continuity of `P` is assumed.
+Let $`V` and $`W` be smooth real vector bundles over a finite-dimensional Hausdorff boundaryless
+smooth manifold $`M`, with $`V` of finite rank. A real-linear map $`P : \Gamma(V) \to \Gamma(W)`
+between the modules of smooth sections is a differential operator of order at most $`r` in
+Grothendieck's sense ({name}`TauCeti.differentialOperators`) when all its $`(r + 1)`-fold
+commutators with multiplication by smooth functions vanish. No continuity of $`P` is assumed.
 
-Such an operator factors fibrewise through the fibres of the bundle `JᵣV` of `r`-jets
-(`TauCeti.JetBundle`): at every point `x` there is a unique real-linear map
-`A_x : (JᵣV)_x → W_x` with
+Such an operator factors fibrewise through the fibres of the bundle $`J_rV` of $`r`-jets
+({name}`TauCeti.JetBundle`): at every point $`x` there is a unique real-linear map
+$`A_x : (J_rV)_x \to W_x` with
 
-`(P s)(x) = A_x (jʳs(x))`
+$`(P s)(x) = A_x (j^rs(x))`
 
-for every smooth section `s`, where `jʳs(x)` is the `r`-jet of `s` at `x`. Conversely, when `W`
-also has finite rank, a linear map `P` of this form is a differential operator of order at most
-`r`. So for operators between sections of finite-rank bundles, the algebraic order filtration by
-iterated commutators agrees with the order filtration by fibrewise factorization through jets.
+for every smooth section $`s`, where $`j^rs(x)` is the $`r`-jet of $`s` at $`x`. Conversely, when
+$`W` also has finite rank, a linear map $`P` of this form is a differential operator of order at
+most $`r`. So for operators between sections of finite-rank bundles, the algebraic order filtration
+by iterated commutators agrees with the order filtration by fibrewise factorization through jets.
 
-The family `x ↦ A_x` is moreover smooth: it is a smooth section of the bundle `Hom(JᵣV, W)`, so
-that `P` factors through `jʳ` by a smooth bundle map `JᵣV → W`
-(`LinearMap.jetFactorSection`). Conversely every smooth bundle map `A : JᵣV → W` defines the
-differential operator `s ↦ (x ↦ A_x (jʳs(x)))` of order at most `r`. For `W` of finite rank this
-identifies the differential operators `Γ(V) → Γ(W)` of order at most `r` with the smooth sections
-of `Hom(JᵣV, W)` (`TauCeti.differentialOperatorsEquivJetHom`). Smoothness is local: near a point
-`x₀`, the jets of finitely many smooth sections `sₖ` whose jets at `x₀` form a basis of `(JᵣV)_x₀`
-form a local frame of `JᵣV` (`IsLocalFrameOn.exists_of_linearIndependent`), and a smooth section of
-`JᵣV` with coefficients `cₖ` in this frame is sent by `A` to the smooth section `∑ₖ cₖ P sₖ`. This
-only uses the identity `A_x (jʳs(x)) = (P s)(x)` and the smoothness of the `P s` on an open set, so
-every fibrewise factor through jets of an operator with values smooth on an open set is smooth
-there (`TauCeti.JetBundle.contMDiffOn_hom_of_forall_apply_jet_eq`).
+The family $`x \mapsto A_x` is moreover smooth: it is a smooth section of the bundle
+$`\operatorname{Hom}(J_rV, W)`, so that $`P` factors through $`j^r` by a smooth bundle map
+$`J_rV \to W` ({forward}`LinearMap.jetFactorSection`). Conversely every smooth bundle map
+$`A : J_rV \to W` defines the differential operator $`s \mapsto (x \mapsto A_x (j^rs(x)))` of order
+at most $`r`. For $`W` of finite rank this identifies the differential operators
+$`\Gamma(V) \to \Gamma(W)` of order at most $`r` with the smooth sections of
+$`\operatorname{Hom}(J_rV, W)` ({forward}`TauCeti.differentialOperatorsEquivJetHom`). Smoothness is
+local: near a point $`x_0`, the jets of finitely many smooth sections $`s_k` whose jets at $`x_0`
+form a basis of $`(J_rV)_{x_0}` form a local frame of $`J_rV`
+({name}`IsLocalFrameOn.exists_of_linearIndependent`), and a smooth section of $`J_rV` with
+coefficients $`c_k` in this frame is sent by $`A` to the smooth section $`\sum_k c_k P s_k`. This
+only uses the identity $`A_x (j^rs(x)) = (P s)(x)` and the smoothness of the $`P s` on an open set,
+so every fibrewise factor through jets of an operator with values smooth on an open set is smooth
+there ({forward}`TauCeti.JetBundle.contMDiffOn_hom_of_forall_apply_jet_eq`).
 
-The proof combines two identifications of the same filtration. An operator of order at most `r`
-sends `I_x ^ (r + 1) Γ(V)` into `I_x Γ(W)`, where `I_x` is the ideal of smooth functions vanishing
-at `x`, and the sections of `W` in `I_x Γ(W)` vanish at `x`
-(`TauCeti.apply_eq_zero_of_mem_smoothVanishingIdeal_smul_top`). The sections of `V` in
-`I_x ^ (r + 1) Γ(V)` are those with vanishing `r`-jet at `x`
-(`TauCeti.JetBundle.jet_eq_zero_iff_mem_smoothVanishingIdeal_pow_smul_top`), and every `r`-jet at
-`x` is the jet of a smooth section (`TauCeti.JetBundle.jetLinearMap_surjective`), so that
-`Γ(V) / I_x ^ (r + 1) Γ(V)` is the fibre of `JᵣV` at `x`
-(`TauCeti.JetBundle.smoothSectionJetEquiv`).
+The proof combines two identifications of the same filtration. An operator of order at most $`r`
+sends $`I_x^{r + 1} \Gamma(V)` into $`I_x \Gamma(W)`, where $`I_x` is the ideal of smooth functions
+vanishing at $`x`, and the sections of $`W` in $`I_x \Gamma(W)` vanish at $`x`
+({name}`TauCeti.apply_eq_zero_of_mem_smoothVanishingIdeal_smul_top`). The sections of $`V` in
+$`I_x^{r + 1} \Gamma(V)` are those with vanishing $`r`-jet at $`x`
+({name}`TauCeti.JetBundle.jet_eq_zero_iff_mem_smoothVanishingIdeal_pow_smul_top`), and every
+$`r`-jet at $`x` is the jet of a smooth section ({name}`TauCeti.JetBundle.jetLinearMap_surjective`),
+so that $`\Gamma(V) / I_x^{r + 1} \Gamma(V)` is the fibre of $`J_rV` at $`x`
+({name}`TauCeti.JetBundle.smoothSectionJetEquiv`).
 
 ## Main definitions and results
 
-* `TauCeti.differentialOperators_section_apply_eq_of_jet_eq`: a differential operator of order at
-  most `r` takes the same value at `x` on two smooth sections with the same `r`-jet at `x`.
-* `TauCeti.mem_differentialOperators_section_iff_forall_jet_eq`: for `W` of finite rank, this
-  characterizes the differential operators of order at most `r`.
-* `LinearMap.jetFactorOfMemDifferentialOperators`: the fibrewise linear map `(JᵣV)_x → W_x`
-  through which a differential operator of order at most `r` factors at `x`, characterized by
-  `LinearMap.jetFactorOfMemDifferentialOperators_jet` and
-  `LinearMap.eq_jetFactorOfMemDifferentialOperators`.
-* `TauCeti.JetBundle.jetProlongation`: the `r`-jet prolongation `s ↦ jʳs` as a linear map of
-  smooth sections, a differential operator of order at most `r`
-  (`TauCeti.JetBundle.jetProlongation_mem_differentialOperators`).
-* `TauCeti.mem_differentialOperators_section_iff_exists_linearMap`: for `W` of finite rank, the
-  differential operators of order at most `r` are exactly the linear maps that factor at each point
-  through a linear map on the fibre of `JᵣV`.
-* `TauCeti.JetBundle.contMDiffOn_hom_of_forall_apply_jet_eq`: a fibrewise factor through jets of
-  an operator whose values are smooth on an open set is a smooth bundle map there.
-* `LinearMap.jetFactorSection`: the jet factors of a differential operator of order at most `r`,
-  as a smooth section of `Hom(JᵣV, W)`; it is unique (`LinearMap.eq_jetFactorSection`).
-* `TauCeti.differentialOperatorsEquivJetHom`: for `W` of finite rank, the differential operators
-  of order at most `r` are the smooth bundle maps `JᵣV → W`.
+* {forward}`TauCeti.differentialOperators_section_apply_eq_of_jet_eq`: a differential operator of
+  order at most $`r` takes the same value at $`x` on two smooth sections with the same $`r`-jet at
+  $`x`.
+* {forward}`TauCeti.mem_differentialOperators_section_iff_forall_jet_eq`: for $`W` of finite rank,
+  this characterizes the differential operators of order at most $`r`.
+* {forward}`LinearMap.jetFactorOfMemDifferentialOperators`: the fibrewise linear map
+  $`(J_rV)_x \to W_x` through which a differential operator of order at most $`r` factors at $`x`,
+  characterized by {forward}`LinearMap.jetFactorOfMemDifferentialOperators_jet` and
+  {forward}`LinearMap.eq_jetFactorOfMemDifferentialOperators`.
+* {forward}`TauCeti.JetBundle.jetProlongation`: the $`r`-jet prolongation $`s \mapsto j^rs` as a
+  linear map of smooth sections, a differential operator of order at most $`r`
+  ({forward}`TauCeti.JetBundle.jetProlongation_mem_differentialOperators`).
+* {forward}`TauCeti.mem_differentialOperators_section_iff_exists_linearMap`: for $`W` of finite
+  rank, the differential operators of order at most $`r` are exactly the linear maps that factor at
+  each point through a linear map on the fibre of $`J_rV`.
+* {forward}`TauCeti.JetBundle.contMDiffOn_hom_of_forall_apply_jet_eq`: a fibrewise factor through
+  jets of an operator whose values are smooth on an open set is a smooth bundle map there.
+* {forward}`LinearMap.jetFactorSection`: the jet factors of a differential operator of order at most
+  $`r`, as a smooth section of $`\operatorname{Hom}(J_rV, W)`; it is unique
+  ({forward}`LinearMap.eq_jetFactorSection`).
+* {forward}`TauCeti.differentialOperatorsEquivJetHom`: for $`W` of finite rank, the differential
+  operators of order at most $`r` are the smooth bundle maps $`J_rV \to W`.
 
 ## References
 
-* A. Grothendieck, *Éléments de géométrie algébrique IV*, Quatrième partie, §16.8.
-* I. Kolář, P. W. Michor and J. Slovák, *Natural Operations in Differential Geometry*,
+* A. Grothendieck, _Éléments de géométrie algébrique IV_, Quatrième partie, §16.8.
+* I. Kolář, P. W. Michor and J. Slovák, _Natural Operations in Differential Geometry_,
   §§12.2–12.5.
 -/
 
@@ -106,9 +113,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [∀ x, AddCommGroup (W x)] [∀ x, Module ℝ (W x)] [∀ x, TopologicalSpace (W x)]
   [FiberBundle F' W] [VectorBundle ℝ F' W] {r : ℕ}
 
-/-- **Differential operators factor fibrewise through jets.** A differential operator of order at
-most `r` between sections, in Grothendieck's sense of iterated commutators with multiplication
-operators, takes the same value at `x` on two smooth sections with the same `r`-jet at `x`. -/
+/-- *Differential operators factor fibrewise through jets.* A differential operator of order at most
+{lean}`r` between sections, in Grothendieck's sense of iterated commutators with multiplication
+operators, takes the same value at {lean}`x` on two smooth sections with the same {lean}`r`-jet at
+{lean}`x`. -/
 theorem differentialOperators_section_apply_eq_of_jet_eq
     {P : Cₛ^∞⟮I; F, V⟯ →ₗ[ℝ] Cₛ^∞⟮I; F', W⟯}
     (hP : P ∈ differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F', W⟯ r) {x : M}
@@ -118,10 +126,10 @@ theorem differentialOperators_section_apply_eq_of_jet_eq
       ((jet_eq_jet_iff_sub_mem_smoothVanishingIdeal_pow_smul_top s t).1 hst))
   rwa [map_sub, ContMDiffSection.coe_sub, Pi.sub_apply, sub_eq_zero] at h
 
-/-- **Differential operators are the operators that factor fibrewise through jets.** For a smooth
-real vector bundle `W` of finite rank, a linear map `P : Γ(V) → Γ(W)` is a differential operator
-of order at most `r` in Grothendieck's sense if and only if, at every point `x`, the value
-`(P s)(x)` only depends on the `r`-jet of `s` at `x`. -/
+/-- *Differential operators are the operators that factor fibrewise through jets.* For a smooth real
+vector bundle {lean}`W` of finite rank, a linear map $`P : \Gamma(V) \to \Gamma(W)` is a
+differential operator of order at most {lean}`r` in Grothendieck's sense if and only if, at every
+point $`x`, the value $`(P s)(x)` only depends on the {lean}`r`-jet of $`s` at $`x`. -/
 theorem mem_differentialOperators_section_iff_forall_jet_eq
     [FiniteDimensional ℝ F'] [ContMDiffVectorBundle ∞ F' W I]
     {P : Cₛ^∞⟮I; F, V⟯ →ₗ[ℝ] Cₛ^∞⟮I; F', W⟯} :
@@ -135,12 +143,14 @@ theorem mem_differentialOperators_section_iff_forall_jet_eq
       jet_zero])
   rwa [map_zero, ContMDiffSection.coe_zero, Pi.zero_apply] at h
 
-/-- The **jet factor** of a differential operator `P : Γ(V) → Γ(W)` of order at most `r` at a
-point `x`: the real-linear map `(JᵣV)_x → W_x` sending the `r`-jet `jʳs(x)` of a smooth section
-`s` to `(P s)(x)` (`LinearMap.jetFactorOfMemDifferentialOperators_jet`). It is the unique such map
-(`LinearMap.eq_jetFactorOfMemDifferentialOperators`). It is induced on
-`(JᵣV)_x ≃ Γ(V) / I_x ^ (r + 1) Γ(V)` (`TauCeti.JetBundle.smoothSectionJetEquiv`) by `s ↦ (P s)(x)`,
-which kills `I_x ^ (r + 1) Γ(V)`. -/
+/-- The *jet factor* of a differential operator $`P : \Gamma(V) \to \Gamma(W)` of order at most
+{lean}`r` at a point {lean}`x`: the real-linear map $`(J_rV)_x \to W_x` sending the {lean}`r`-jet
+$`j^rs(x)` of a smooth section $`s` to $`(P s)(x)`
+({forward}`LinearMap.jetFactorOfMemDifferentialOperators_jet`). It is the unique such map
+({forward}`LinearMap.eq_jetFactorOfMemDifferentialOperators`). It is induced on
+$`(J_rV)_x \simeq \Gamma(V) / I_x^{r + 1} \Gamma(V)`
+({name}`TauCeti.JetBundle.smoothSectionJetEquiv`) by $`s \mapsto (P s)(x)`, which kills
+$`I_x^{r + 1} \Gamma(V)`. -/
 def _root_.LinearMap.jetFactorOfMemDifferentialOperators (P : Cₛ^∞⟮I; F, V⟯ →ₗ[ℝ] Cₛ^∞⟮I; F', W⟯)
     (hP : P ∈ differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F', W⟯ r) (x : M) :
     JetBundle I F V r x →ₗ[ℝ] W x :=
@@ -153,8 +163,8 @@ def _root_.LinearMap.jetFactorOfMemDifferentialOperators (P : Cₛ^∞⟮I; F, V
     (Submodule.Quotient.restrictScalarsEquiv ℝ _).symm.toLinearMap ∘ₗ
     (smoothSectionJetEquiv I F V r x).symm.toLinearMap
 
-/-- The jet factor of a differential operator `P` at `x` sends the `r`-jet of a smooth section `s`
-at `x` to `(P s)(x)`. -/
+/-- The jet factor of a differential operator {lean}`P` at {lean}`x` sends the {lean}`r`-jet of a
+smooth section {lean}`s` at {lean}`x` to $`(P s)(x)`. -/
 @[simp]
 theorem _root_.LinearMap.jetFactorOfMemDifferentialOperators_jet
     {P : Cₛ^∞⟮I; F, V⟯ →ₗ[ℝ] Cₛ^∞⟮I; F', W⟯}
@@ -163,8 +173,9 @@ theorem _root_.LinearMap.jetFactorOfMemDifferentialOperators_jet
     P.jetFactorOfMemDifferentialOperators hP x (jet I F r s x) = P s x := by
   simp [LinearMap.jetFactorOfMemDifferentialOperators]
 
-/-- **Uniqueness of the jet factor.** A linear map `(JᵣV)_x → W_x` sending the `r`-jet at `x` of
-every smooth section `s` to `(P s)(x)` is the jet factor of `P` at `x`. -/
+/-- *Uniqueness of the jet factor.* A linear map $`(J_rV)_x \to W_x` sending the {lean}`r`-jet at
+{lean}`x` of every smooth section $`s` to $`(P s)(x)` is the jet factor of {lean}`P` at {lean}`x`.
+-/
 theorem _root_.LinearMap.eq_jetFactorOfMemDifferentialOperators
     {P : Cₛ^∞⟮I; F, V⟯ →ₗ[ℝ] Cₛ^∞⟮I; F', W⟯}
     (hP : P ∈ differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F', W⟯ r) {x : M}
@@ -174,10 +185,10 @@ theorem _root_.LinearMap.eq_jetFactorOfMemDifferentialOperators
   obtain ⟨s, rfl⟩ := jetLinearMap_surjective x B
   rw [jetLinearMap_apply, hA, LinearMap.jetFactorOfMemDifferentialOperators_jet]
 
-/-- **Fibrewise factorization through jets.** For a smooth real vector bundle `W` of finite rank, a
-linear map `P : Γ(V) → Γ(W)` is a differential operator of order at most `r` in Grothendieck's
-sense if and only if at every point `x` there is a linear map `A : (JᵣV)_x → W_x` with
-`(P s)(x) = A (jʳs(x))` for every smooth section `s`. -/
+/-- *Fibrewise factorization through jets.* For a smooth real vector bundle {lean}`W` of finite
+rank, a linear map $`P : \Gamma(V) \to \Gamma(W)` is a differential operator of order at most
+{lean}`r` in Grothendieck's sense if and only if at every point $`x` there is a linear map
+$`A : (J_rV)_x \to W_x` with $`(P s)(x) = A (j^rs(x))` for every smooth section $`s`. -/
 theorem mem_differentialOperators_section_iff_exists_linearMap
     [FiniteDimensional ℝ F'] [ContMDiffVectorBundle ∞ F' W I]
     {P : Cₛ^∞⟮I; F, V⟯ →ₗ[ℝ] Cₛ^∞⟮I; F', W⟯} :
@@ -192,8 +203,8 @@ theorem mem_differentialOperators_section_iff_exists_linearMap
 /-! ### The jet prolongation -/
 
 variable (I F V r) in
-/-- The **`r`-jet prolongation** `s ↦ jʳs`, sending a smooth section of `V` to the smooth section
-`x ↦ jʳs(x)` of the jet bundle `JᵣV`, as a real-linear map. -/
+/-- The *{lean}`r`-jet prolongation* $`s \mapsto j^rs`, sending a smooth section of {lean}`V` to the
+smooth section $`x \mapsto j^rs(x)` of the jet bundle $`J_rV`, as a real-linear map. -/
 def JetBundle.jetProlongation :
     Cₛ^∞⟮I; F, V⟯ →ₗ[ℝ] Cₛ^∞⟮I; SymmetricJet ℝ E F r, JetBundle I F V r⟯ where
   toFun s := ⟨jet I F r s, contMDiff_infty_jet s.contMDiff⟩
@@ -210,8 +221,8 @@ theorem JetBundle.jetProlongation_apply (s : Cₛ^∞⟮I; F, V⟯) (x : M) :
     jetProlongation I F V r s x = jet I F r s x :=
   (rfl)
 
-/-- The `r`-jet prolongation is a differential operator of order at most `r`: its value at `x`
-only depends on the `r`-jet at `x`. -/
+/-- The {lean}`r`-jet prolongation is a differential operator of order at most {lean}`r`: its value
+at $`x` only depends on the {lean}`r`-jet at $`x`. -/
 theorem JetBundle.jetProlongation_mem_differentialOperators :
     jetProlongation I F V r ∈ differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯
       Cₛ^∞⟮I; SymmetricJet ℝ E F r, JetBundle I F V r⟯ r :=
@@ -224,10 +235,11 @@ section Smooth
 variable [∀ x, IsTopologicalAddGroup (W x)] [∀ x, ContinuousSMul ℝ (W x)]
   [ContMDiffVectorBundle ∞ F' W I]
 
-/-- **A fibrewise factor through jets is smooth.** Let `P` assign to every smooth section `s` of
-`V` a section `P s` of `W` which is smooth on an open set `U`, and let `A_x : (JᵣV)_x → W_x` be
-continuous linear maps with `A_x (jʳs(x)) = (P s)(x)` for every `x ∈ U` and every smooth section
-`s`. Then `x ↦ A_x` is a smooth section of the bundle `Hom(JᵣV, W)` over `U`. -/
+/-- *A fibrewise factor through jets is smooth.* Let {lean}`P` assign to every smooth section $`s`
+of {lean}`V` a section $`P s` of {lean}`W` which is smooth on an open set {lean}`U`, and let
+$`A_x : (J_rV)_x \to W_x` be continuous linear maps with $`A_x (j^rs(x)) = (P s)(x)` for every
+$`x \in U` and every smooth section $`s`. Then $`x \mapsto A_x` is a smooth section of the bundle
+$`\operatorname{Hom}(J_rV, W)` over {lean}`U`. -/
 theorem JetBundle.contMDiffOn_hom_of_forall_apply_jet_eq {U : Set M} (hU : IsOpen U)
     {P : Cₛ^∞⟮I; F, V⟯ → Π x, W x}
     (hP : ∀ s, ContMDiffOn I (I.prod 𝓘(ℝ, F')) ∞ (fun x ↦ TotalSpace.mk' F' x (P s x)) U)
@@ -258,11 +270,11 @@ theorem JetBundle.contMDiffOn_hom_of_forall_apply_jet_eq {U : Set M} (hU : IsOpe
   conv_lhs => rw [hfr.coeff_sum_eq j hx]
   simp [hA x hxU]
 
-/-- **Differential operators factor through jets by a smooth bundle map.** The jet factors
-`A_x : (JᵣV)_x → W_x` of a differential operator `P : Γ(V) → Γ(W)` of order at most `r`
-(`LinearMap.jetFactorOfMemDifferentialOperators`) form a smooth section of the bundle
-`Hom(JᵣV, W)`, so that `(P s)(x) = A_x (jʳs(x))` for a smooth bundle map `A : JᵣV → W`
-(`LinearMap.jetFactorSection_apply_jet`). -/
+/-- *Differential operators factor through jets by a smooth bundle map.* The jet factors
+$`A_x : (J_rV)_x \to W_x` of a differential operator $`P : \Gamma(V) \to \Gamma(W)` of order at most
+{lean}`r` ({name}`LinearMap.jetFactorOfMemDifferentialOperators`) form a smooth section of the
+bundle $`\operatorname{Hom}(J_rV, W)`, so that $`(P s)(x) = A_x (j^rs(x))` for a smooth bundle map
+$`A : J_rV \to W` ({forward}`LinearMap.jetFactorSection_apply_jet`). -/
 def _root_.LinearMap.jetFactorSection (P : Cₛ^∞⟮I; F, V⟯ →ₗ[ℝ] Cₛ^∞⟮I; F', W⟯)
     (hP : P ∈ differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F', W⟯ r) :
     Cₛ^∞⟮I; SymmetricJet ℝ E F r →L[ℝ] F', fun x ↦ JetBundle I F V r x →L[ℝ] W x⟯ where
@@ -276,8 +288,8 @@ def _root_.LinearMap.jetFactorSection (P : Cₛ^∞⟮I; F, V⟯ →ₗ[ℝ] C�
     JetBundle.contMDiffOn_hom_of_forall_apply_jet_eq isOpen_univ
       (fun s ↦ (P s).contMDiff.contMDiffOn) fun x _ s ↦ by simp
 
-/-- The smooth bundle map through which a differential operator `P` of order at most `r` factors
-sends the `r`-jet at `x` of a smooth section `s` to `(P s)(x)`. -/
+/-- The smooth bundle map through which a differential operator {lean}`P` of order at most {lean}`r`
+factors sends the {lean}`r`-jet at {lean}`x` of a smooth section {lean}`s` to $`(P s)(x)`. -/
 @[simp]
 theorem _root_.LinearMap.jetFactorSection_apply_jet
     {P : Cₛ^∞⟮I; F, V⟯ →ₗ[ℝ] Cₛ^∞⟮I; F', W⟯}
@@ -295,8 +307,9 @@ theorem _root_.LinearMap.coe_jetFactorSection_apply
       P.jetFactorOfMemDifferentialOperators hP x := by
   simp [LinearMap.jetFactorSection]
 
-/-- **Uniqueness of the smooth jet factor.** A smooth bundle map `A : JᵣV → W` sending the
-`r`-jet at `x` of every smooth section `s` to `(P s)(x)` is the smooth jet factor of `P`. -/
+/-- *Uniqueness of the smooth jet factor.* A smooth bundle map $`A : J_rV \to W` sending the
+{lean}`r`-jet at $`x` of every smooth section $`s` to $`(P s)(x)` is the smooth jet factor of
+{lean}`P`. -/
 theorem _root_.LinearMap.eq_jetFactorSection {P : Cₛ^∞⟮I; F, V⟯ →ₗ[ℝ] Cₛ^∞⟮I; F', W⟯}
     (hP : P ∈ differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F', W⟯ r)
     {A : Cₛ^∞⟮I; SymmetricJet ℝ E F r →L[ℝ] F', fun x ↦ JetBundle I F V r x →L[ℝ] W x⟯}
@@ -305,7 +318,8 @@ theorem _root_.LinearMap.eq_jetFactorSection {P : Cₛ^∞⟮I; F, V⟯ →ₗ[�
   obtain ⟨s, rfl⟩ := jetLinearMap_surjective x j
   rw [jetLinearMap_apply, hA, LinearMap.jetFactorSection_apply_jet]
 
-/-- The operator `s ↦ (x ↦ A_x (jʳs(x)))` defined by a smooth bundle map `A : JᵣV → W`. -/
+/-- The operator $`s \mapsto (x \mapsto A_x (j^rs(x)))` defined by a smooth bundle map
+$`A : J_rV \to W`. -/
 private def jetOperator
     (A : Cₛ^∞⟮I; SymmetricJet ℝ E F r →L[ℝ] F', fun x ↦ JetBundle I F V r x →L[ℝ] W x⟯) :
     Cₛ^∞⟮I; F, V⟯ →ₗ[ℝ] Cₛ^∞⟮I; F', W⟯ where
@@ -335,12 +349,14 @@ private theorem jetOperator_mem_differentialOperators
     ⟨(A x : JetBundle I F V r x →ₗ[ℝ] W x), fun s ↦ jetOperator_apply A s x⟩
 
 variable (I F V F' W r) in
-/-- **Differential operators are the smooth bundle maps out of the jet bundle.** For a smooth real
-vector bundle `W` of finite rank, sending a differential operator `P : Γ(V) → Γ(W)` of order at
-most `r`, in Grothendieck's sense of iterated commutators with multiplication operators, to the
-smooth bundle map `A : JᵣV → W` with `(P s)(x) = A_x (jʳs(x))` (`LinearMap.jetFactorSection`) is a
-real-linear equivalence onto the smooth sections of `Hom(JᵣV, W)`. Its inverse sends `A` to the
-operator `s ↦ (x ↦ A_x (jʳs(x)))` (`TauCeti.differentialOperatorsEquivJetHom_symm_apply_apply`). -/
+/-- *Differential operators are the smooth bundle maps out of the jet bundle.* For a smooth real
+vector bundle {lean}`W` of finite rank, sending a differential operator
+$`P : \Gamma(V) \to \Gamma(W)` of order at most {lean}`r`, in Grothendieck's sense of iterated
+commutators with multiplication operators, to the smooth bundle map $`A : J_rV \to W` with
+$`(P s)(x) = A_x (j^rs(x))` ({name}`LinearMap.jetFactorSection`) is a real-linear equivalence onto
+the smooth sections of $`\operatorname{Hom}(J_rV, W)`. Its inverse sends $`A` to the operator
+$`s \mapsto (x \mapsto A_x (j^rs(x)))`
+({forward}`TauCeti.differentialOperatorsEquivJetHom_symm_apply_apply`). -/
 def differentialOperatorsEquivJetHom :
     differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F', W⟯ r ≃ₗ[ℝ]
       Cₛ^∞⟮I; SymmetricJet ℝ E F r →L[ℝ] F', fun x ↦ JetBundle I F V r x →L[ℝ] W x⟯ :=
@@ -361,16 +377,16 @@ def differentialOperatorsEquivJetHom :
         ext s x
         rw [jetOperator_apply, LinearMap.jetFactorSection_apply_jet] }
 
-/-- The equivalence `TauCeti.differentialOperatorsEquivJetHom` sends a differential operator to
-its smooth jet factor. -/
+/-- The equivalence {name}`TauCeti.differentialOperatorsEquivJetHom` sends a differential operator
+to its smooth jet factor. -/
 @[simp]
 theorem differentialOperatorsEquivJetHom_apply
     (P : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F', W⟯ r) :
     differentialOperatorsEquivJetHom I F V F' W r P = P.val.jetFactorSection P.property :=
   (rfl)
 
-/-- The differential operator corresponding to a smooth bundle map `A : JᵣV → W` sends a smooth
-section `s` to `x ↦ A_x (jʳs(x))`. -/
+/-- The differential operator corresponding to a smooth bundle map $`A : J_rV \to W` sends a smooth
+section {lean}`s` to $`x \mapsto A_x (j^rs(x))`. -/
 @[simp]
 theorem differentialOperatorsEquivJetHom_symm_apply_apply
     (A : Cₛ^∞⟮I; SymmetricJet ℝ E F r →L[ℝ] F', fun x ↦ JetBundle I F V r x →L[ℝ] W x⟯)

@@ -9,73 +9,82 @@ public import TauCeti.Geometry.Manifold.DeRham.AddCircle
 public import TauCeti.Geometry.Manifold.DifferentialForm.MappingTorus.Iterate
 public import TauCeti.Geometry.Manifold.Instances.MappingTorus.ClosedOrbit.Homology
 import TauCeti.Dynamics.PeriodicPts.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The time period homomorphism of a mapping torus
 
-Let `φ` be a diffeomorphism of a locally compact Hausdorff smooth manifold `M`, modelled on a
-finite-dimensional space, and let `Y_φ = (ℝ × M) / ((t, x) ∼ (t + 1, φ⁻¹ x))` be its smooth mapping
-torus, with projection `p : Y_φ → ℝ / ℤ` and closed time form `dt = p^* dt₁`
-(`TauCeti.SmoothMappingTorus.timeForm`). Integrating `dt` over singular `1`-cycles gives the
-**time period homomorphism**
+Let $`\varphi` be a diffeomorphism of a locally compact Hausdorff smooth manifold $`M`, modelled on
+a finite-dimensional space, and let
+$`Y_{\varphi} = (\mathbb{R} \times M) / ((t, x) \sim (t + 1, \varphi^{-1} x))` be its smooth mapping
+torus, with projection $`p : Y_{\varphi} \to \mathbb{R} / \mathbb{Z}` and closed time form
+$`dt = p^* dt_1` ({name}`TauCeti.SmoothMappingTorus.timeForm`). Integrating $`dt` over singular
+$`1`-cycles gives the *time period homomorphism*
 
-`N : H₁(Y_φ; ℤ) → ℝ`,  `N(h) = ∫_h dt`
+$`N : H_1(Y_{\varphi}; \mathbb{Z}) \to \mathbb{R}`,  $`N(h) = \int_h dt`
 
-(`TauCeti.SmoothMappingTorus.timePeriodHom`), the period homomorphism `TauCeti.homologyPeriodHom` of
-the time form. It is the grading by which the classes of closed orbits of the suspension flow are
-ordered in the Novikov completion of the group ring of `H₁(Y_φ; ℤ)`: the series counting closed
-orbits, or the orbit tori `S¹ × γ` of the symplectic suspension, are finite below every bound on
-`N`. In general `N` is not injective: it vanishes on torsion classes and on the classes carried by
-a fibre, so the completion is indexed by `H₁(Y_φ; ℤ)` itself and not by the values of `N`.
+({forward}`TauCeti.SmoothMappingTorus.timePeriodHom`), the period homomorphism
+{name}`TauCeti.homologyPeriodHom` of the time form. It is the grading by which the classes of closed
+orbits of the suspension flow are ordered in the Novikov completion of the group ring of
+$`H_1(Y_{\varphi}; \mathbb{Z})`: the series counting closed orbits, or the orbit tori
+$`S^1 \times \gamma` of the symplectic suspension, are finite below every bound on $`N`. In general
+$`N` is not injective: it vanishes on torsion classes and on the classes carried by a fibre, so the
+completion is indexed by $`H_1(Y_{\varphi}; \mathbb{Z})` itself and not by the values of $`N`.
 
-This file computes `N`:
+This file computes $`N`:
 
-* on the class `[γ]` of the closed orbit through a point of period `d`, `N [γ] = d`, so the classes
-  of closed orbits of positive period have positive period;
-* `N` vanishes on the classes carried by a fibre `x ↦ [t, x]`, and it factors through the
-  projection `p` and the period homomorphism of the circle `ℝ / ℤ`;
-* `N` takes integer values, since the periods of `dt₁` on `H₁(ℝ / ℤ; ℤ)` are integers
-  (`AddCircle.exists_homologyPeriodHom_timeForm_eq_intCast_mul`);
-* `N` is natural: on the image `f_* c` of a class under a smooth map `f : X → Y_φ` it is the
-  period of `f^* dt`, and the integer-iterate map `Y_(φ^k) → Y_φ` multiplies it by `k`. It is
-  preserved by every continuous map of mapping tori lying over the circle, such as the map induced
-  by a smooth semiconjugacy or the diffeomorphism induced by an isotopy of the monodromy;
-* if each positive iterate of `φ` has finitely many fixed points (for instance, `M` compact and `φ`
-  nondegenerate up to every period), then for distinct points `x i` of positive periods `d i` the
-  time periods `N [γ_(x i)] = d i` tend to infinity, so only finitely many of these closed orbit
-  classes lie below each bound on `N`.
+* on the class $`[\gamma]` of the closed orbit through a point of period $`d`, $`N [\gamma] = d`, so
+  the classes of closed orbits of positive period have positive period;
+* $`N` vanishes on the classes carried by a fibre $`x \mapsto [t, x]`, and it factors through the
+  projection $`p` and the period homomorphism of the circle $`\mathbb{R} / \mathbb{Z}`;
+* $`N` takes integer values, since the periods of $`dt_1` on
+  $`H_1(\mathbb{R} / \mathbb{Z}; \mathbb{Z})` are integers
+  ({name}`AddCircle.exists_homologyPeriodHom_timeForm_eq_intCast_mul`);
+* $`N` is natural: on the image $`f_* c` of a class under a smooth map $`f : X \to Y_{\varphi}` it
+  is the period of $`f^* dt`, and the integer-iterate map $`Y_{\varphi^k} \to Y_{\varphi}`
+  multiplies it by $`k`. It is preserved by every continuous map of mapping tori lying over the
+  circle, such as the map induced by a smooth semiconjugacy or the diffeomorphism induced by an
+  isotopy of the monodromy;
+* if each positive iterate of $`\varphi` has finitely many fixed points (for instance, $`M` compact
+  and $`\varphi` nondegenerate up to every period), then for distinct points $`x_i` of positive
+  periods $`d_i` the time periods $`N [\gamma_{x i}] = d i` tend to infinity, so only finitely many
+  of these closed orbit classes lie below each bound on $`N`.
 
-The opposite convention of circle-valued Morse theory integrates the closed form `α = -dt`, for
-which the suspension flow is the flow of `-α♯` in a metric making the suspension vector field dual
-to `dt`; its period homomorphism is `-N`
-(`TauCeti.SmoothMappingTorus.homologyPeriodHom_neg_timeForm`). The Novikov completions for `N` and
-`-N` are exchanged by inverting the exponents, `TauCeti.NovikovSeries.reverseContinuousAlgEquiv`.
+The opposite convention of circle-valued Morse theory integrates the closed form $`\alpha = -dt`,
+for which the suspension flow is the flow of $`-\alpha^\sharp` in a metric making the suspension
+vector field dual to $`dt`; its period homomorphism is $`-N`
+({forward}`TauCeti.SmoothMappingTorus.homologyPeriodHom_neg_timeForm`). The Novikov completions for
+$`N` and $`-N` are exchanged by inverting the exponents,
+{name (scope := "TauCeti.RingTheory.NovikovSeries.Equiv")}`TauCeti.NovikovSeries.reverseContinuousAlgEquiv`.
 
 ## Main definitions
 
-* `TauCeti.SmoothMappingTorus.timePeriodHom φ`: the homomorphism `N(h) = ∫_h dt` on
-  `H₁(Y_φ; ℤ)`.
-* `TauCeti.SmoothMappingTorus.intTimePeriodHom φ`: the same homomorphism with values in `ℤ`
-  (`TauCeti.SmoothMappingTorus.intCast_intTimePeriodHom`).
+* {forward}`TauCeti.SmoothMappingTorus.timePeriodHom` $`\varphi`: the homomorphism
+  $`N(h) = \int_h dt` on $`H_1(Y_{\varphi}; \mathbb{Z})`.
+* {forward}`TauCeti.SmoothMappingTorus.intTimePeriodHom` $`\varphi`: the same homomorphism with
+  values in $`\mathbb{Z}` ({forward}`TauCeti.SmoothMappingTorus.intCast_intTimePeriodHom`).
 
 ## Main results
 
-* `TauCeti.SmoothMappingTorus.timePeriodHom_closedOrbitHomologyClass`: `N [γ] = d` for the closed
-  orbit through a point of period `d`.
-* `TauCeti.SmoothMappingTorus.timePeriodHom_singularHomologyMap`: `N (f_* c) = ∫_c f^* dt` for a
-  smooth map `f` into `Y_φ`.
-* `TauCeti.SmoothMappingTorus.timePeriodHom_singularHomologyMap_mk`: `N` vanishes on fibre classes.
-* `TauCeti.SmoothMappingTorus.timePeriodHom_eq_homologyPeriodHom_singularHomologyMap_proj`: `N`
-  factors through the projection to the circle.
-* `TauCeti.SmoothMappingTorus.exists_timePeriodHom_eq_intCast`: `N` takes integer values.
-* `TauCeti.SmoothMappingTorus.timePeriodHom_singularHomologyMap_of_forall_proj_eq`: continuous maps
-  of mapping tori over the circle preserve time periods.
-* `TauCeti.SmoothMappingTorus.exists_period_rescale_singularHomologyMap_of_forall_proj_eq`: so
-  they are exponent maps for the Novikov completions along the time periods.
-* `TauCeti.SmoothMappingTorus.timePeriodHom_singularHomologyMap_map`,
-  `TauCeti.SmoothMappingTorus.timePeriodHom_singularHomologyMap_iterateMap`: naturality under
-  semiconjugacies, a corollary of the previous result, and the iterate law.
-* `TauCeti.SmoothMappingTorus.tendsto_timePeriodHom_closedOrbitHomologyClass`: for distinct
+* {forward}`TauCeti.SmoothMappingTorus.timePeriodHom_closedOrbitHomologyClass`: $`N [\gamma] = d`
+  for the closed orbit through a point of period $`d`.
+* {forward}`TauCeti.SmoothMappingTorus.timePeriodHom_singularHomologyMap`:
+  $`N(f_* c) = \int_c f^* dt` for a smooth map $`f` into $`Y_{\varphi}`.
+* {forward}`TauCeti.SmoothMappingTorus.timePeriodHom_singularHomologyMap_mk`: $`N` vanishes on fibre
+  classes.
+* {forward}`TauCeti.SmoothMappingTorus.timePeriodHom_eq_homologyPeriodHom_singularHomologyMap_proj`:
+  $`N` factors through the projection to the circle.
+* {forward}`TauCeti.SmoothMappingTorus.exists_timePeriodHom_eq_intCast`: $`N` takes integer values.
+* {forward}`TauCeti.SmoothMappingTorus.timePeriodHom_singularHomologyMap_of_forall_proj_eq`:
+  continuous maps of mapping tori over the circle preserve time periods.
+* {forward}`TauCeti.SmoothMappingTorus.exists_period_rescale_singularHomologyMap_of_forall_proj_eq`:
+  so they are exponent maps for the Novikov completions along the time periods.
+* {forward}`TauCeti.SmoothMappingTorus.timePeriodHom_singularHomologyMap_map`,
+  {forward}`TauCeti.SmoothMappingTorus.timePeriodHom_singularHomologyMap_iterateMap`: naturality
+  under semiconjugacies, a corollary of the previous result, and the iterate law.
+* {forward}`TauCeti.SmoothMappingTorus.tendsto_timePeriodHom_closedOrbitHomologyClass`: for distinct
   periodic points of a diffeomorphism each of whose positive iterates has finitely many fixed
   points, the time periods of their closed orbits tend to infinity.
 
@@ -83,7 +92,7 @@ to `dt`; its period homomorphism is `-N`
 
 * M. Hutchings and Y.-J. Lee, *Circle-valued Morse theory, Reidemeister torsion, and
   Seiberg–Witten invariants of 3-manifolds*, Topology 38 (1999), 861–888.
-* M. Farber, *Topology of Closed One-Forms*, Section 1.1 (the homomorphism of periods).
+* M. Farber, _Topology of Closed One-Forms_, Section 1.1 (the homomorphism of periods).
 -/
 
 public section
@@ -99,24 +108,25 @@ variable {E H M : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimens
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [LocallyCompactSpace M] (φ : M ≃ₘ⟮I, I⟯ M)
 
-/-- The **time period homomorphism** `N(h) = ∫_h dt` of the mapping torus `Y_φ`: the periods of the
-time form `dt` on the first singular homology group `H₁(Y_φ; ℤ)`. -/
+/-- The *time period homomorphism* $`N(h) = \int_h dt` of the mapping torus $`Y_{\varphi}`: the
+periods of the time form $`dt` on the first singular homology group $`H_1(Y_{\varphi}; \mathbb{Z})`.
+-/
 def timePeriodHom : ((singularChains ℤ).obj (TopCat.of (SmoothMappingTorus φ))).homology 1 →+ ℝ :=
   homologyPeriodHom (timeForm φ).val
 
 /-- The time period homomorphism is the period homomorphism of the time form. -/
 theorem timePeriodHom_def : timePeriodHom φ = homologyPeriodHom (timeForm φ).val := (rfl)
 
-/-- The periods of the form `α = -dt`, whose negative gradient flow is the suspension flow, are the
-negatives `-N` of the time periods. -/
+/-- The periods of the form $`\alpha = -dt`, whose negative gradient flow is the suspension flow,
+are the negatives $`-N` of the time periods. -/
 theorem homologyPeriodHom_neg_timeForm :
     homologyPeriodHom (-(timeForm φ).val) = -timePeriodHom φ := by
   rw [← neg_one_smul ℝ (timeForm φ).val, homologyPeriodHom_smul, neg_one_smul, timePeriodHom_def]
 
 variable {φ}
 
-/-- **Naturality of the time period.** The time period of the image `f_* c` of a class under a
-smooth map `f : X → Y_φ` is the period of the pulled-back time form `f^* dt` on `c`. -/
+/-- *Naturality of the time period.* The time period of the image $`f_* c` of a class under a smooth
+map $`f : X \to Y_{\varphi}` is the period of the pulled-back time form $`f^* dt` on {lean}`c`. -/
 theorem timePeriodHom_singularHomologyMap {E₀ H₀ X : Type} [NormedAddCommGroup E₀]
     [NormedSpace ℝ E₀] [FiniteDimensional ℝ E₀] [TopologicalSpace H₀]
     {I₀ : ModelWithCorners ℝ E₀ H₀} [TopologicalSpace X] [ChartedSpace H₀ X] [IsManifold I₀ ∞ X]
@@ -132,8 +142,8 @@ theorem timePeriodHom_singularHomologyMap {E₀ H₀ X : Type} [NormedAddCommGro
 
 variable (φ)
 
-/-- **Fibre classes have time period zero.** The time form vanishes on each fibre
-`x ↦ [t, x]`, so `N` vanishes on the image of `H₁(M; ℤ)` under the fibre inclusion. -/
+/-- *Fibre classes have time period zero.* The time form vanishes on each fibre $`x \mapsto [t, x]`,
+so $`N` vanishes on the image of $`H_1(M; \mathbb{Z})` under the fibre inclusion. -/
 @[simp]
 theorem timePeriodHom_singularHomologyMap_mk (t : ℝ)
     (c : ((singularChains ℤ).obj (TopCat.of M)).homology 1) :
@@ -142,8 +152,8 @@ theorem timePeriodHom_singularHomologyMap_mk (t : ℝ)
   rw [timePeriodHom_singularHomologyMap (contMDiff_mk φ t), mpullback_mk_timeForm]
   simp
 
-/-- **Classes of the fibre have time period zero.** `N` vanishes on the image of `H₁(M; ℤ)` under
-the inclusion `y ↦ [0, y]` of the fibre. -/
+/-- *Classes of the fibre have time period zero.* $`N` vanishes on the image of
+$`H_1(M; \mathbb{Z})` under the inclusion $`y \mapsto [0, y]` of the fibre. -/
 @[simp]
 theorem timePeriodHom_singularHomologyMap_fiberInclusion
     (c : ((singularChains ℤ).obj (TopCat.of M)).homology 1) :
@@ -152,8 +162,9 @@ theorem timePeriodHom_singularHomologyMap_fiberInclusion
     ContinuousMap.ext fun y ↦ fiberInclusion_apply y]
   exact timePeriodHom_singularHomologyMap_mk φ 0 c
 
-/-- **The time period factors through the circle.** `N` is the period of the time form `dt₁` of
-`ℝ / ℤ` on the image of a class under the projection `p : Y_φ → ℝ / ℤ`. -/
+/-- *The time period factors through the circle.* $`N` is the period of the time form $`dt_1` of
+$`\mathbb{R} / \mathbb{Z}` on the image of a class under the projection
+$`p : Y_{\varphi} \to \mathbb{R} / \mathbb{Z}`. -/
 theorem timePeriodHom_eq_homologyPeriodHom_singularHomologyMap_proj
     (c : ((singularChains ℤ).obj (TopCat.of (SmoothMappingTorus φ))).homology 1) :
     timePeriodHom φ c = homologyPeriodHom (AddCircle.timeForm 1).val
@@ -163,18 +174,20 @@ theorem timePeriodHom_eq_homologyPeriodHom_singularHomologyMap_proj
       ((SmoothForm.isClosed_def _).1 (AddCircle.isClosed_timeForm 1)),
     timePeriodHom_def, timeForm_def, SmoothForm.coe_mpullback]
 
-/-- **The time periods are integers.** Every class of `H₁(Y_φ; ℤ)` has integer time period, since
-`N` factors through `H₁(ℝ / ℤ; ℤ)`, which is generated by the circuit class of period `1`. -/
+/-- *The time periods are integers.* Every class of $`H_1(Y_{\varphi}; \mathbb{Z})` has integer time
+period, since $`N` factors through $`H_1(\mathbb{R} / \mathbb{Z}; \mathbb{Z})`, which is generated
+by the circuit class of period $`1`. -/
 theorem exists_timePeriodHom_eq_intCast
     (c : ((singularChains ℤ).obj (TopCat.of (SmoothMappingTorus φ))).homology 1) :
     ∃ n : ℤ, timePeriodHom φ c = n := by
   rw [timePeriodHom_eq_homologyPeriodHom_singularHomologyMap_proj]
   simpa using AddCircle.exists_homologyPeriodHom_timeForm_eq_intCast_mul (p := 1) _
 
-/-- The **integral time period homomorphism** `H₁(Y_φ; ℤ) → ℤ`: the time period `N(h) = ∫_h dt`,
-which takes integer values (`TauCeti.SmoothMappingTorus.exists_timePeriodHom_eq_intCast`), as an
-integer (`TauCeti.SmoothMappingTorus.intCast_intTimePeriodHom`). It is the exponent map
-specializing series indexed by `H₁(Y_φ; ℤ)` to series in one variable. -/
+/-- The *integral time period homomorphism* $`H_1(Y_{\varphi}; \mathbb{Z}) \to \mathbb{Z}`: the time
+period $`N(h) = \int_h dt`, which takes integer values
+({name}`TauCeti.SmoothMappingTorus.exists_timePeriodHom_eq_intCast`), as an integer
+({forward}`TauCeti.SmoothMappingTorus.intCast_intTimePeriodHom`). It is the exponent map
+specializing series indexed by $`H_1(Y_{\varphi}; \mathbb{Z})` to series in one variable. -/
 def intTimePeriodHom :
     ((singularChains ℤ).obj (TopCat.of (SmoothMappingTorus φ))).homology 1 →+ ℤ where
   toFun c := (exists_timePeriodHom_eq_intCast φ c).choose
@@ -199,16 +212,17 @@ theorem intTimePeriodHom_singularHomologyMap_fiberInclusion
     intTimePeriodHom φ (ContinuousMap.singularHomologyMap ℤ 1 (fiberInclusion φ) c) = 0 :=
   Int.cast_injective (α := ℝ) (by simp)
 
-/-- The integral time period rescales time periods by `1`: it is an exponent map along which
-Novikov series indexed by `H₁(Y_φ; ℤ)` push forward to series in one variable. -/
+/-- The integral time period rescales time periods by $`1`: it is an exponent map along which
+Novikov series indexed by $`H_1(Y_{\varphi}; \mathbb{Z})` push forward to series in one variable. -/
 theorem exists_period_rescale_intTimePeriodHom :
     ∃ c > 0, ∀ h, Int.castAddHom ℝ (intTimePeriodHom φ h) = c * timePeriodHom φ h :=
   ⟨1, one_pos, fun _ => by simp⟩
 
 variable {φ} in
-/-- **The period of a closed orbit.** The class `[γ] ∈ H₁(Y_φ; ℤ)` of the closed orbit
-`[t] ↦ [t, x]` through a point `x` of period `d` has time period `N [γ] = ∫_γ dt = d`: its
-projection to the circle `ℝ / ℤ` winds `d` times around it. -/
+/-- *The period of a closed orbit.* The class $`[\gamma] \in H_1(Y_{\varphi}; \mathbb{Z})` of the
+closed orbit $`[t] \mapsto [t, x]` through a point {lean}`x` of period {lean}`d` has time period
+$`N [\gamma] = \int_{\gamma} dt = d`: its projection to the circle $`\mathbb{R} / \mathbb{Z}` winds
+{lean}`d` times around it. -/
 @[simp]
 theorem timePeriodHom_closedOrbitHomologyClass {d : ℕ} {x : M} (hx : IsPeriodicPt φ d x) :
     timePeriodHom φ (closedOrbitHomologyClass hx) = d := by
@@ -225,7 +239,8 @@ theorem timePeriodHom_closedOrbitHomologyClass_pos {d : ℕ} {x : M} (hx : IsPer
   exact_mod_cast hd
 
 variable {φ} in
-/-- The class of the closed orbit through a point of period `d` has integral time period `d`. -/
+/-- The class of the closed orbit through a point of period {lean}`d` has integral time period
+{lean}`d`. -/
 @[simp]
 theorem intTimePeriodHom_closedOrbitHomologyClass {d : ℕ} {x : M} (hx : IsPeriodicPt φ d x) :
     intTimePeriodHom φ (closedOrbitHomologyClass hx) = d :=
@@ -239,9 +254,9 @@ variable {E' H' N : Type} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [FiniteDi
   (ψ : N ≃ₘ⟮J, J⟯ N) {g : M → N} (h : Semiconj g φ ψ) (hg : ContMDiff I J ∞ g)
 
 variable {φ ψ} in
-/-- **Maps over the circle preserve time periods.** A continuous map `F : Y_φ → Y_ψ` of mapping
-tori lying over the circle, `p ∘ F = p`, preserves time periods, since the time period factors
-through the projection `p` to the circle. -/
+/-- *Maps over the circle preserve time periods.* A continuous map $`F : Y_{\varphi} \to Y_{\psi}`
+of mapping tori lying over the circle, $`p \circ F = p`, preserves time periods, since the time
+period factors through the projection $`p` to the circle. -/
 theorem timePeriodHom_singularHomologyMap_of_forall_proj_eq
     (F : C(SmoothMappingTorus φ, SmoothMappingTorus ψ)) (hF : ∀ z, proj ψ (F z) = proj φ z)
     (c : ((singularChains ℤ).obj (TopCat.of (SmoothMappingTorus φ))).homology 1) :
@@ -264,8 +279,8 @@ theorem intTimePeriodHom_singularHomologyMap_of_forall_proj_eq
       timePeriodHom_singularHomologyMap_of_forall_proj_eq F hF]
 
 variable {φ ψ} in
-/-- A continuous map `F : Y_φ → Y_ψ` of mapping tori lying over the circle preserves time
-periods, so it is an exponent map for the Novikov completions along the time periods. -/
+/-- A continuous map $`F : Y_{\varphi} \to Y_{\psi}` of mapping tori lying over the circle preserves
+time periods, so it is an exponent map for the Novikov completions along the time periods. -/
 theorem exists_period_rescale_singularHomologyMap_of_forall_proj_eq
     (F : C(SmoothMappingTorus φ, SmoothMappingTorus ψ)) (hF : ∀ z, proj ψ (F z) = proj φ z) :
     ∃ c > 0, ∀ h, timePeriodHom ψ ((ContinuousMap.singularHomologyMap ℤ 1 F).toAddMonoidHom h) =
@@ -274,8 +289,9 @@ theorem exists_period_rescale_singularHomologyMap_of_forall_proj_eq
     rw [one_mul, LinearMap.toAddMonoidHom_coe,
       timePeriodHom_singularHomologyMap_of_forall_proj_eq F hF]⟩
 
-/-- **Naturality of the time period.** The map `[t, x] ↦ [t, g x]` of mapping tori induced by a
-smooth semiconjugacy `g ∘ φ = ψ ∘ g` preserves time periods, since it lies over the circle. -/
+/-- *Naturality of the time period.* The map $`[t, x] \mapsto [t, g x]` of mapping tori induced by a
+smooth semiconjugacy $`g \circ \varphi = \psi \circ g` preserves time periods, since it lies over
+the circle. -/
 @[simp]
 theorem timePeriodHom_singularHomologyMap_map
     (c : ((singularChains ℤ).obj (TopCat.of (SmoothMappingTorus φ))).homology 1) :
@@ -285,8 +301,8 @@ theorem timePeriodHom_singularHomologyMap_map
 
 end Map
 
-/-- **The iterate law.** The integer-iterate map `Y_(φ^k) → Y_φ`, `[t, x] ↦ [k t, x]`, multiplies
-time periods by `k`. -/
+/-- *The iterate law.* The integer-iterate map $`Y_{\varphi^k} \to Y_{\varphi}`,
+$`[t, x] \mapsto [k t, x]`, multiplies time periods by {lean}`k`. -/
 @[simp]
 theorem timePeriodHom_singularHomologyMap_iterateMap (k : ℤ)
     (c : ((singularChains ℤ).obj (TopCat.of (SmoothMappingTorus (φ ^ k)))).homology 1) :
@@ -304,12 +320,13 @@ variable {φ} (hfin : ∀ n, 0 < n → (ptsOfPeriod φ n).Finite) {ι : Type*}
   (hd : ∀ i, 0 < d i)
 
 include hfin hx hd in
-/-- **Finitely many closed orbits below each period.** If each positive iterate of `φ` has only
+/-- *Finitely many closed orbits below each period.* If each positive iterate of {lean}`φ` has only
 finitely many fixed points, as for a diffeomorphism of a compact manifold nondegenerate up to every
-period (`TauCeti.IsNondegenerateUpToPeriod.finite_ptsOfPeriod`), the time periods
-`N [γ_(x i)] = d i` of the closed orbits through distinct points `x i` of positive periods `d i`
-tend to infinity along the cofinite filter
-(`Function.tendsto_cofinite_atTop_of_finite_ptsOfPeriod`). -/
+period
+({name (scope := "TauCeti.Geometry.Manifold.MFDeriv.FixedPoint")}`TauCeti.IsNondegenerateUpToPeriod.finite_ptsOfPeriod`),
+the time periods $`N [\gamma_{x i}] = d i` of the closed orbits through distinct points $`x_i` of
+positive periods $`d_i` tend to infinity along the cofinite filter
+({name}`Function.tendsto_cofinite_atTop_of_finite_ptsOfPeriod`). -/
 theorem tendsto_timePeriodHom_closedOrbitHomologyClass :
     Tendsto (fun i ↦ timePeriodHom φ (closedOrbitHomologyClass (hxd i))) cofinite atTop := by
   simp only [timePeriodHom_closedOrbitHomologyClass]

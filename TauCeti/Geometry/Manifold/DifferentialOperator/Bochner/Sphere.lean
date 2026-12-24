@@ -10,62 +10,72 @@ public import TauCeti.Geometry.Manifold.DifferentialOperator.FormalAdjoint.Conne
 public import TauCeti.Geometry.Manifold.Riemannian.Sphere.Circle
 import TauCeti.Analysis.Complex.Inner
 import TauCeti.Geometry.Manifold.Riemannian.Sphere.Laplacian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The weighted Laplacian on the round sphere and the weighted circle
 
-On the unit sphere `Sⁿ` of an `(n + 1)`-dimensional real inner product space take as weight a
-height function `φ = ⟪a, ·⟫`. The weighted Laplacian `Δ_φ = Δ + ⟪grad φ, grad ·⟫`
-(`TauCeti.smoothWeightedLaplacian`) is formally self-adjoint for the density `e^φ dV`
-(`TauCeti.isFormalTranspose_smoothWeightedLaplacian`), and `-Δ_φ` is of Laplace type. Since
-`Δφ = -n φ` and `‖grad φ‖² = ‖a‖² - φ²`, its Bochner decomposition is
+On the unit sphere $`S^n` of an $`(n + 1)`-dimensional real inner product space take as weight a
+height function $`\varphi = \langle a, \cdot \rangle`. The weighted Laplacian
+$`\Delta_{\varphi} = \Delta + \langle \operatorname{grad} \varphi, \operatorname{grad} \cdot \rangle`
+({name}`TauCeti.smoothWeightedLaplacian`) is formally self-adjoint for the density $`e^{\varphi} dV`
+({name}`TauCeti.isFormalTranspose_smoothWeightedLaplacian`), and $`-\Delta_{\varphi}` is of Laplace
+type. Since $`\Delta\varphi = -n \varphi` and
+$`\|\operatorname{grad} \varphi\|^2 = \|a\|^2 - \varphi^2`, its Bochner decomposition is
 
-`-Δ_φ f = ∇*∇ f + (¼ (‖a‖² - φ²) - ½ n φ) f`,  `∇ = d + ½ ⟪grad φ, ·⟫`
+$`-\Delta_{\varphi} f = \nabla^*\nabla f + \left(\frac{1}{4} (\|a\|^2 - \varphi^2) - \frac{1}{2} n \varphi\right) f`,
+$`\nabla = d + \frac{1}{2} \langle \operatorname{grad} \varphi, \cdot \rangle`
 
-(`TauCeti.neg_smoothWeightedLaplacian_apply_eq_of_coe_eq_inner`). In positive dimension `dφ`
-vanishes identically only for `a = 0`, so this Bochner connection is compatible with the standard
-fibre metric exactly when `a = 0`
-(`TauCeti.isMetricCompatible_trivialAddInner_iff_eq_zero_of_coe_eq_inner`).
+({forward}`TauCeti.neg_smoothWeightedLaplacian_apply_eq_of_coe_eq_inner`). In positive dimension
+$`d\varphi` vanishes identically only for $`a = 0`, so this Bochner connection is compatible with
+the standard fibre metric exactly when $`a = 0`
+({forward}`TauCeti.isMetricCompatible_trivialAddInner_iff_eq_zero_of_coe_eq_inner`).
 
-On the unit circle `S¹ ⊂ ℂ`, with angle `z = e^(ix)` and rotation field `∂ₓ`
-(`TauCeti.circleRotationField`), the weight `sin x` is the imaginary part. This gives a formally
-self-adjoint operator of Laplace type on a closed manifold whose Bochner connection is not metric,
-because the density is not the Riemannian volume:
+On the unit circle $`S^1 \subset \mathbb{C}`, with angle $`z = e^{ix}` and rotation field
+$`\partial_x` ({name}`TauCeti.circleRotationField`), the weight $`\sin x` is the imaginary part.
+This gives a formally self-adjoint operator of Laplace type on a closed manifold whose Bochner
+connection is not metric, because the density is not the Riemannian volume:
 
-* the formal transpose of `∂ₓ` for the density `e^(sin x) dx` is `-∂ₓ - cos x`
-  (`TauCeti.isFormalTranspose_vectorFieldDerivation_circleRotationField_withDensity_exp`);
-* their product is `-Δ_φ = (-∂ₓ - cos x) ∘ ∂ₓ = -∂ₓ² - cos x ∂ₓ`
-  (`TauCeti.neg_smoothWeightedLaplacian_eq_comp_vectorFieldDerivation_circleRotationField`),
-  formally self-adjoint for the density `e^(sin x) dx`;
-* `grad sin = cos ∂ₓ` (`TauCeti.mgradient_im_eq_re_smul_circleRotationField`), so its Bochner
-  connection is `d + ½ cos x dx`, with potential `¼ cos² x - ½ sin x`, and it is not metric
-  (`TauCeti.not_isMetricCompatible_trivialAddInner_of_coe_eq_im`).
+* the formal transpose of $`\partial_x` for the density $`e^{\sin x} dx` is $`-\partial_x - \cos x`
+  ({forward}`TauCeti.isFormalTranspose_vectorFieldDerivation_circleRotationField_withDensity_exp`);
+* their product is
+  $`-\Delta_{\varphi} = (-\partial_x - \cos x) \circ \partial_x = -\partial_x^2 - \cos x \, \partial_x`
+  ({forward}`TauCeti.neg_smoothWeightedLaplacian_eq_comp_vectorFieldDerivation_circleRotationField`),
+  formally self-adjoint for the density $`e^{\sin x} dx`;
+* $`\operatorname{grad} \sin = \cos \partial_x`
+  ({name}`TauCeti.mgradient_im_eq_re_smul_circleRotationField`), so its Bochner connection is
+  $`d + \frac{1}{2} \cos x \, dx`, with potential $`\frac{1}{4} \cos^2 x - \frac{1}{2} \sin x`, and
+  it is not metric ({forward}`TauCeti.not_isMetricCompatible_trivialAddInner_of_coe_eq_im`).
 
-The operator `∂ₓ` here is of Dirac type: on the sections of the trivial line bundle with its
-standard fibre metric, `∂ₓ` is of Dirac type
-(`TauCeti.isDiracType_alongVectorField_circleRotationField`), and its formal adjoint for the
-density `e^(sin x) dx` is `-∂ₓ - cos x`
-(`TauCeti.isFormalAdjoint_alongVectorField_circleRotationField_withDensity_exp`). So the product
-`(-∂ₓ - cos x) ∘ ∂ₓ = -Δ_φ` is of the form `D* D` for an operator `D` of Dirac type, to which
-`TauCeti.IsDiracType.isSectionLaplaceType_comp` applies, although the density defining `D*` is not
-the Riemannian volume and the Bochner connection of `D* D` is not metric.
+The operator $`\partial_x` here is of Dirac type: on the sections of the trivial line bundle with
+its standard fibre metric, $`\partial_x` is of Dirac type
+({forward}`TauCeti.isDiracType_alongVectorField_circleRotationField`), and its formal adjoint for
+the density $`e^{\sin x} dx` is $`-\partial_x - \cos x`
+({forward}`TauCeti.isFormalAdjoint_alongVectorField_circleRotationField_withDensity_exp`). So the
+product $`(-\partial_x - \cos x) \circ \partial_x = -\Delta_{\varphi}` is of the form $`D^* D` for
+an operator $`D` of Dirac type, to which {name}`TauCeti.IsDiracType.isSectionLaplaceType_comp`
+applies, although the density defining $`D^*` is not the Riemannian volume and the Bochner
+connection of $`D^* D` is not metric.
 
 ## Main results
 
-* `TauCeti.neg_smoothWeightedLaplacian_apply_eq_of_coe_eq_inner`: the Bochner decomposition of
-  `-Δ_φ` for a height weight on the sphere.
-* `TauCeti.isMetricCompatible_trivialAddInner_iff_eq_zero_of_coe_eq_inner`: its Bochner connection
-  is metric only for `a = 0`.
-* `TauCeti.isFormalTranspose_vectorFieldDerivation_circleRotationField_withDensity_exp`,
-  `TauCeti.neg_smoothWeightedLaplacian_eq_comp_vectorFieldDerivation_circleRotationField`,
-  `TauCeti.not_isMetricCompatible_trivialAddInner_of_coe_eq_im`: the weighted circle.
-* `TauCeti.isDiracType_alongVectorField_circleRotationField`,
-  `TauCeti.isFormalAdjoint_alongVectorField_circleRotationField_withDensity_exp`: `∂ₓ` on the
-  trivial line bundle is of Dirac type, with formal adjoint `-∂ₓ - cos x` for `e^(sin x) dx`.
+* {forward}`TauCeti.neg_smoothWeightedLaplacian_apply_eq_of_coe_eq_inner`: the Bochner decomposition
+  of $`-\Delta_{\varphi}` for a height weight on the sphere.
+* {forward}`TauCeti.isMetricCompatible_trivialAddInner_iff_eq_zero_of_coe_eq_inner`: its Bochner
+  connection is metric only for $`a = 0`.
+* {forward}`TauCeti.isFormalTranspose_vectorFieldDerivation_circleRotationField_withDensity_exp`,
+  {forward}`TauCeti.neg_smoothWeightedLaplacian_eq_comp_vectorFieldDerivation_circleRotationField`,
+  {forward}`TauCeti.not_isMetricCompatible_trivialAddInner_of_coe_eq_im`: the weighted circle.
+* {forward}`TauCeti.isDiracType_alongVectorField_circleRotationField`,
+  {forward}`TauCeti.isFormalAdjoint_alongVectorField_circleRotationField_withDensity_exp`:
+  $`\partial_x` on the trivial line bundle is of Dirac type, with formal adjoint
+  $`-\partial_x - \cos x` for $`e^{\sin x} dx`.
 
 ## References
 
-* P. B. Gilkey, *The spectral geometry of operators of Dirac and Laplace type*, in Handbook of
+* P. B. Gilkey, _The spectral geometry of operators of Dirac and Laplace type_, in Handbook of
   Global Analysis, Elsevier, 2008, §2, Lemma 2.1 and the paragraph following it.
 -/
 
@@ -81,8 +91,10 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {n : ℕ}
   [Fact (finrank ℝ E = n + 1)]
 
-/-- **The Bochner decomposition of a weighted Laplacian on the round sphere.** For the weight
-`φ = ⟪a, ·⟫`, `-Δ_φ f = ∇*∇ f + (¼ (‖a‖² - φ²) - ½ n φ) f` with `∇ = d + ½ ⟪grad φ, ·⟫`. -/
+/-- *The Bochner decomposition of a weighted Laplacian on the round sphere.* For the weight
+$`\varphi = \langle a, \cdot \rangle`,
+$`-\Delta_{\varphi} f = \nabla^*\nabla f + \left(\frac{1}{4} (\|a\|^2 - \varphi^2) - \frac{1}{2} n \varphi\right) f`
+with $`\nabla = d + \frac{1}{2} \langle \operatorname{grad} \varphi, \cdot \rangle`. -/
 theorem neg_smoothWeightedLaplacian_apply_eq_of_coe_eq_inner (a : E)
     {φ : C^∞⟮𝓡 n, sphere (0 : E) 1; ℝ⟯} (hφ : ⇑φ = fun q : sphere (0 : E) 1 ↦ ⟪a, (q : E)⟫)
     (f : C^∞⟮𝓡 n, sphere (0 : E) 1; ℝ⟯) (x : sphere (0 : E) 1) :
@@ -94,10 +106,11 @@ theorem neg_smoothWeightedLaplacian_apply_eq_of_coe_eq_inner (a : E)
     laplaceBeltrami_inner_coe_sphere, norm_mgradient_inner_coe_sphere_sq]
   ring
 
-/-- **The Bochner connection of a weighted Laplacian on the round sphere.** On the unit sphere of
-positive dimension, with the weight `φ = ⟪a, ·⟫`, let `∇ = d + ⟪Y, ·⟫` be a connection on the
-trivial line bundle and `V` a function such that `-Δ_φ f = ∇*∇ f + V f` for every smooth `f`. Then
-`∇` is compatible with the standard fibre metric exactly when `a = 0`. -/
+/-- *The Bochner connection of a weighted Laplacian on the round sphere.* On the unit sphere of
+positive dimension, with the weight $`\varphi = \langle a, \cdot \rangle`, let
+$`\nabla = d + \langle Y, \cdot \rangle` be a connection on the trivial line bundle and {lean}`V` a
+function such that $`-\Delta_{\varphi}(f) = \nabla\cdot\nabla f + V(f)` for every smooth $`f`. Then
+$`\nabla` is compatible with the standard fibre metric exactly when $`a = 0`. -/
 theorem isMetricCompatible_trivialAddInner_iff_eq_zero_of_coe_eq_inner (hn : n ≠ 0) (a : E)
     {φ : C^∞⟮𝓡 n, sphere (0 : E) 1; ℝ⟯} (hφ : ⇑φ = fun q : sphere (0 : E) 1 ↦ ⟪a, (q : E)⟫)
     (Y : Cₛ^∞⟮𝓡 n; EuclideanSpace ℝ (Fin n),
@@ -117,11 +130,11 @@ section Circle
 
 attribute [local instance] finrank_real_complex_fact'
 
-/-- **The weighted Laplacian of the circle.** For the weight `φ = sin x`, the imaginary part, the
-weighted Laplacian is `Δ_φ = ∂ₓ² + cos x ∂ₓ`, where `ψ = cos x` is the real part. So
-`-Δ_φ = (-∂ₓ - cos x) ∘ ∂ₓ` is the product of `∂ₓ` with its formal transpose for the density
-`e^(sin x) dx`
-(`TauCeti.isFormalTranspose_vectorFieldDerivation_circleRotationField_withDensity_exp`). -/
+/-- *The weighted Laplacian of the circle.* For the weight $`\varphi = \sin x`, the imaginary part,
+the weighted Laplacian is $`\Delta_{\varphi} = \partial_x^2 + \cos x \, \partial_x`, where
+$`\psi = \cos x` is the real part. So $`-\Delta_{\varphi} = (-\partial_x - \cos x) \circ \partial_x`
+is the product of $`\partial_x` with its formal transpose for the density $`e^{\sin x} dx`
+({forward}`TauCeti.isFormalTranspose_vectorFieldDerivation_circleRotationField_withDensity_exp`). -/
 theorem neg_smoothWeightedLaplacian_eq_comp_vectorFieldDerivation_circleRotationField
     {φ ψ : C^∞⟮𝓡 1, sphere (0 : ℂ) 1; ℝ⟯}
     (hφ : ⇑φ = fun z : sphere (0 : ℂ) 1 ↦ (z : ℂ).im)
@@ -141,9 +154,10 @@ theorem neg_smoothWeightedLaplacian_eq_comp_vectorFieldDerivation_circleRotation
     ← ContMDiffSection.vectorFieldDerivation_apply_apply circleRotationField f]
   ring
 
-/-- **The formal transpose of `∂ₓ` for the density `e^(sin x) dx`** is `-∂ₓ - cos x`: with `φ` the
-imaginary part and `ψ` the real part of a point of the circle, the transpose of differentiation
-along the rotation field for the density `e^φ dV` is `-∂ₓ - ψ`. -/
+/-- *The formal transpose of $`\partial_x` for the density $`e^{\sin x} dx`* is
+$`-\partial_x - \cos x`: with {lean}`φ` the imaginary part and {lean}`ψ` the real part of a point of
+the circle, the transpose of differentiation along the rotation field for the density
+$`e^{\varphi} dV` is $`-\partial_x - \psi`. -/
 theorem isFormalTranspose_vectorFieldDerivation_circleRotationField_withDensity_exp
     {φ ψ : C^∞⟮𝓡 1, sphere (0 : ℂ) 1; ℝ⟯}
     (hφ : ⇑φ = fun z : sphere (0 : ℂ) 1 ↦ (z : ℂ).im)
@@ -165,14 +179,15 @@ theorem isFormalTranspose_vectorFieldDerivation_circleRotationField_withDensity_
       mvfderiv_im_circleRotationField]
   rwa [hdiv] at h
 
-/-- **A formally self-adjoint operator of Laplace type on the circle whose Bochner connection is
-not metric.** On the unit circle, with the weight `φ = sin x` given by the imaginary part, the
-operator `-Δ_φ = -∂ₓ² - cos x ∂ₓ`
-(`TauCeti.neg_smoothWeightedLaplacian_eq_comp_vectorFieldDerivation_circleRotationField`) is
-formally self-adjoint for the density `e^(sin x) dx`
-(`TauCeti.isFormalTranspose_smoothWeightedLaplacian`), but no connection `d + ⟪Y, ·⟫` with
-`-Δ_φ = ∇*∇ + V` is compatible with the standard fibre metric. Its Bochner connection is
-`d + ½ cos x dx` (`TauCeti.mgradient_im_eq_re_smul_circleRotationField`). -/
+/-- *A formally self-adjoint operator of Laplace type on the circle whose Bochner connection is not
+metric.* On the unit circle, with the weight $`\varphi = \sin x` given by the imaginary part, the
+operator $`-\Delta_{\varphi} = -\partial_x^2 - \cos x \, \partial_x`
+({name}`TauCeti.neg_smoothWeightedLaplacian_eq_comp_vectorFieldDerivation_circleRotationField`) is
+formally self-adjoint for the density $`e^{\sin x} dx`
+({name}`TauCeti.isFormalTranspose_smoothWeightedLaplacian`), but no connection
+$`d + \langle Y, \cdot \rangle` with $`-\Delta_{\varphi} = \nabla\cdot\nabla + V` is compatible with
+the standard fibre metric. Its Bochner connection is $`d + \frac{1}{2} \cos x \, dx`
+({name}`TauCeti.mgradient_im_eq_re_smul_circleRotationField`). -/
 theorem not_isMetricCompatible_trivialAddInner_of_coe_eq_im
     {φ : C^∞⟮𝓡 1, sphere (0 : ℂ) 1; ℝ⟯}
     (hφ : ⇑φ = fun z : sphere (0 : ℂ) 1 ↦ (z : ℂ).im)
@@ -187,20 +202,22 @@ theorem not_isMetricCompatible_trivialAddInner_of_coe_eq_im
     (hφ.trans (funext fun _ ↦ (Complex.real_inner_I_left _).symm)) Y V h).not.2
     Complex.I_ne_zero
 
-/-! ### `∂ₓ` as an operator of Dirac type on the trivial line bundle -/
+/-! ### $`\partial_x` as an operator of Dirac type on the trivial line bundle -/
 
-/-- **`∂ₓ` is of Dirac type.** On the sections of the trivial line bundle of the circle, with its
-standard fibre metric, differentiation along the rotation field, `∂ₓ = d_{∂ₓ}`, is of Dirac type:
-its principal symbol `ξ(∂ₓ)` satisfies `ξ(∂ₓ)² = ‖ξ‖²`. -/
+/-- *$`\partial_x` is of Dirac type.* On the sections of the trivial line bundle of the circle, with
+its standard fibre metric, differentiation along the rotation field, $`\partial_x = d_{\partial_x}`,
+is of Dirac type: its principal symbol $`\xi(\partial_x)` satisfies
+$`\xi(\partial_x)^2 = \|\xi\|^2`. -/
 theorem isDiracType_alongVectorField_circleRotationField :
     IsDiracType ⟨(trivial ℝ).alongVectorField circleRotationField,
       (trivial ℝ).alongVectorField_mem_differentialOperators_one circleRotationField⟩ :=
   (trivial ℝ).isDiracType_alongVectorField circleRotationField
     fun z _ v ↦ eq_inner_circleRotationField_smul z v
 
-/-- **The formal adjoint of `∂ₓ` for the density `e^(sin x) dx`**, on the sections of the trivial
-line bundle of the circle: with `φ` the imaginary part and `ψ` the real part of a point of the
-circle, the formal adjoint of `∂ₓ` for the density `e^φ dV` is `-∂ₓ - ψ`, that is `-∂ₓ - cos x`. -/
+/-- *The formal adjoint of $`\partial_x` for the density $`e^{\sin x} dx`*, on the sections of the
+trivial line bundle of the circle: with {lean}`φ` the imaginary part and {lean}`ψ` the real part of
+a point of the circle, the formal adjoint of $`\partial_x` for the density $`e^{\varphi} dV` is
+$`-\partial_x - \psi`, that is $`-\partial_x - \cos x`. -/
 theorem isFormalAdjoint_alongVectorField_circleRotationField_withDensity_exp
     {φ ψ : C^∞⟮𝓡 1, sphere (0 : ℂ) 1; ℝ⟯}
     (hφ : ⇑φ = fun z : sphere (0 : ℂ) 1 ↦ (z : ℂ).im)

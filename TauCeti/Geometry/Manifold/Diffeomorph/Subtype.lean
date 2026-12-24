@@ -7,58 +7,66 @@ module
 
 public import TauCeti.Geometry.Manifold.DifferentialForm.Pullback.Smooth
 public import TauCeti.Geometry.Manifold.SmoothEmbedding.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restricting a diffeomorphism to embedded submanifolds
 
-Let `F : M → N` be a `C^n` diffeomorphism, and let `s ⊆ M` and `t ⊆ N` carry manifold structures
-for which the inclusions `s → M` and `t → N` are `C^n` smooth embeddings. If `F` maps `s` onto `t`,
-in the sense that `x ∈ s ↔ F x ∈ t` for every `x`, then `F` restricts to a `C^n` diffeomorphism
-`s → t` (`Diffeomorph.subtypeOfIsSmoothEmbedding`), the analogue of Mathlib's
-`Homeomorph.subtype`. For open subsets carrying the restricted charts this is
-`Diffeomorph.subtype`. Both the restriction and its inverse are smooth because a map into a
-smoothly embedded manifold is smooth exactly when its composite with the embedding is
-(`Manifold.IsSmoothEmbedding.contMDiff_iff_comp`). For the same reason, a smoothly embedded subset
-`u ⊆ M × N` which is the product of smoothly embedded subsets `s ⊆ M` and `t ⊆ N`, in the sense
-that `z ∈ u ↔ z.1 ∈ s ∧ z.2 ∈ t`, is diffeomorphic to `s × t` by `z ↦ (z.1, z.2)`
-(`Diffeomorph.subtypeProdOfIsSmoothEmbedding`), the analogue of Mathlib's `Homeomorph.Set.prod`,
-whatever the manifold structures of `u`, `s` and `t`.
+Let $`F : M \to N` be a $`C^n` diffeomorphism, and let $`s \subseteq M` and $`t \subseteq N` carry
+manifold structures for which the inclusions $`s \to M` and $`t \to N` are $`C^n` smooth embeddings.
+If $`F` maps $`s` onto $`t`, in the sense that $`x \in s \leftrightarrow F x \in t` for every $`x`,
+then $`F` restricts to a $`C^n` diffeomorphism $`s \to t`
+({forward}`Diffeomorph.subtypeOfIsSmoothEmbedding`), the analogue of Mathlib's
+{name}`Homeomorph.subtype`. For open subsets carrying the restricted charts this is
+{name (scope := "TauCeti.Geometry.Manifold.Diffeomorph.OpenSubset")}`Diffeomorph.subtype`. Both the
+restriction and its inverse are smooth because a map into a smoothly embedded manifold is smooth
+exactly when its composite with the embedding is
+({name}`Manifold.IsSmoothEmbedding.contMDiff_iff_comp`). For the same reason, a smoothly embedded
+subset $`u \subseteq M \times N` which is the product of smoothly embedded subsets $`s \subseteq M`
+and $`t \subseteq N`, in the sense that $`z \in u \leftrightarrow z_1 \in s \land z_2 \in t`, is
+diffeomorphic to $`s \times t` by $`z \mapsto (z_1, z_2)`
+({forward}`Diffeomorph.subtypeProdOfIsSmoothEmbedding`), the analogue of Mathlib's
+{name}`Homeomorph.Set.prod`, whatever the manifold structures of $`u`, $`s` and $`t`.
 
-The restriction is compatible with forms: if `F` pulls a smooth form `τ` back to `σ`, then the
-restriction pulls the restriction of `τ` to `t` back to the restriction of `σ` to `s`
-(`Diffeomorph.mpullback_subtypeOfIsSmoothEmbedding_mpullback_subtype_val`). This is how
-restricted forms on embedded submanifolds, such as the symplectic forms on the parts `M^K_d` of the
-fixed locus of a group action, are transported along diffeomorphisms. Likewise the diffeomorphism
-`u ≃ s × t` identifies the pullback to `s × t` along a projection of the restriction of a form to
-`s` or `t` with the restriction to `u` of its pullback along that projection
-(`Diffeomorph.mpullback_subtypeProdOfIsSmoothEmbedding_mpullback_fst_mpullback_subtype_val`,
-`Diffeomorph.mpullback_subtypeProdOfIsSmoothEmbedding_mpullback_snd_mpullback_subtype_val`), so it
-carries the restriction of a product form to the product of the restrictions.
+The restriction is compatible with forms: if $`F` pulls a smooth form $`\tau` back to $`\sigma`,
+then the restriction pulls the restriction of $`\tau` to $`t` back to the restriction of $`\sigma`
+to $`s` ({forward}`Diffeomorph.mpullback_subtypeOfIsSmoothEmbedding_mpullback_subtype_val`). This is
+how restricted forms on embedded submanifolds, such as the symplectic forms on the parts $`M^K_d` of
+the fixed locus of a group action, are transported along diffeomorphisms. Likewise the
+diffeomorphism $`u \simeq s \times t` identifies the pullback to $`s \times t` along a projection of
+the restriction of a form to $`s` or $`t` with the restriction to $`u` of its pullback along that
+projection
+({forward}`Diffeomorph.mpullback_subtypeProdOfIsSmoothEmbedding_mpullback_fst_mpullback_subtype_val`,
+{forward}`Diffeomorph.mpullback_subtypeProdOfIsSmoothEmbedding_mpullback_snd_mpullback_subtype_val`),
+so it carries the restriction of a product form to the product of the restrictions.
 
 ## Main definitions
 
-* `Diffeomorph.subtypeOfIsSmoothEmbedding F hs ht h`: the restriction of `F` to a diffeomorphism
-  `s ≃ t`.
-* `Diffeomorph.subtypeProdOfIsSmoothEmbedding hu hs ht h`: the diffeomorphism `u ≃ s × t` of an
-  embedded product.
+* {forward}`Diffeomorph.subtypeOfIsSmoothEmbedding` applied to $`F`, $`hs`, $`ht` and $`h`: the
+  restriction of $`F` to a diffeomorphism $`s \simeq t`.
+* {forward}`Diffeomorph.subtypeProdOfIsSmoothEmbedding` applied to $`hu`, $`hs`, $`ht` and $`h`: the
+  diffeomorphism $`u \simeq s \times t` of an embedded product.
 
 ## Main results
 
-* `Diffeomorph.subtypeOfIsSmoothEmbedding_apply_coe`,
-  `Diffeomorph.subtypeOfIsSmoothEmbedding_symm_apply_coe`: the restriction and its inverse act as
-  `F` and `F.symm`.
-* `Diffeomorph.mpullback_subtypeOfIsSmoothEmbedding_mpullback_subtype_val`: the restriction
+* {forward}`Diffeomorph.subtypeOfIsSmoothEmbedding_apply_coe`,
+  {forward}`Diffeomorph.subtypeOfIsSmoothEmbedding_symm_apply_coe`: the restriction and its inverse
+  act as $`F` and {name}`Diffeomorph.symm` of $`F`.
+* {forward}`Diffeomorph.mpullback_subtypeOfIsSmoothEmbedding_mpullback_subtype_val`: the restriction
   transports restricted forms.
-* `Diffeomorph.subtypeProdOfIsSmoothEmbedding_apply_fst_coe`,
-  `Diffeomorph.subtypeProdOfIsSmoothEmbedding_apply_snd_coe`,
-  `Diffeomorph.subtypeProdOfIsSmoothEmbedding_symm_apply_coe`: the diffeomorphism `u ≃ s × t`
-  and its inverse act by `z ↦ (z.1, z.2)` and `(x, y) ↦ (x, y)`.
-* `Diffeomorph.subtype_val_comp_fst_comp_subtypeProdOfIsSmoothEmbedding`,
-  `Diffeomorph.subtype_val_comp_snd_comp_subtypeProdOfIsSmoothEmbedding`: read through the
+* {forward}`Diffeomorph.subtypeProdOfIsSmoothEmbedding_apply_fst_coe`,
+  {forward}`Diffeomorph.subtypeProdOfIsSmoothEmbedding_apply_snd_coe`,
+  {forward}`Diffeomorph.subtypeProdOfIsSmoothEmbedding_symm_apply_coe`: the diffeomorphism
+  $`u \simeq s \times t` and its inverse act by $`z \mapsto (z_1, z_2)` and
+  $`(x, y) \mapsto (x, y)`.
+* {forward}`Diffeomorph.subtype_val_comp_fst_comp_subtypeProdOfIsSmoothEmbedding`,
+  {forward}`Diffeomorph.subtype_val_comp_snd_comp_subtypeProdOfIsSmoothEmbedding`: read through the
   inclusions, it is the pair of projections.
-* `Diffeomorph.mpullback_subtypeProdOfIsSmoothEmbedding_mpullback_fst_mpullback_subtype_val`,
-  `Diffeomorph.mpullback_subtypeProdOfIsSmoothEmbedding_mpullback_snd_mpullback_subtype_val`: it
-  transports restricted forms pulled back from a factor.
+* {forward}`Diffeomorph.mpullback_subtypeProdOfIsSmoothEmbedding_mpullback_fst_mpullback_subtype_val`,
+  {forward}`Diffeomorph.mpullback_subtypeProdOfIsSmoothEmbedding_mpullback_snd_mpullback_subtype_val`:
+  it transports restricted forms pulled back from a factor.
 -/
 
 public section
@@ -83,8 +91,9 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {G' : Type*} [TopologicalSpace G'] {J' : ModelWithCorners 𝕜 F₁ G'}
   {n : WithTop ℕ∞} {s : Set M} {t : Set N} [ChartedSpace G s] [ChartedSpace G' t]
 
-/-- The restriction of a `C^n` diffeomorphism `F : M → N` to a `C^n` diffeomorphism between
-smoothly embedded subsets `s ⊆ M` and `t ⊆ N`, when `F` maps `s` onto `t`. -/
+/-- The restriction of a $`C^n` diffeomorphism $`F : M \to N` to a $`C^n` diffeomorphism between
+smoothly embedded subsets $`s \subseteq M` and $`t \subseteq N`, when {lean}`F` maps {lean}`s` onto
+{lean}`t`. -/
 def subtypeOfIsSmoothEmbedding (F : M ≃ₘ^n⟮I, I'⟯ N)
     (hs : IsSmoothEmbedding J I n (Subtype.val : s → M))
     (ht : IsSmoothEmbedding J' I' n (Subtype.val : t → N)) (h : ∀ x, x ∈ s ↔ F x ∈ t) :
@@ -108,7 +117,8 @@ theorem subtypeOfIsSmoothEmbedding_symm_apply_coe (y : t) :
     ((F.subtypeOfIsSmoothEmbedding hs ht h).symm y : M) = F.symm y :=
   (rfl)
 
-/-- The restriction is `F` read through the inclusions: `ι_t ∘ F|_s = F ∘ ι_s`. -/
+/-- The restriction is {lean}`F` read through the inclusions:
+$`\iota_t \circ F|_s = F \circ \iota_s`. -/
 theorem subtype_val_comp_subtypeOfIsSmoothEmbedding :
     Subtype.val ∘ F.subtypeOfIsSmoothEmbedding hs ht h = F ∘ Subtype.val :=
   (rfl)
@@ -120,10 +130,11 @@ variable {F₂ : Type*} [NormedAddCommGroup F₂] [NormedSpace 𝕜 F₂]
   {G₂ : Type*} [TopologicalSpace G₂] {J₂ : ModelWithCorners 𝕜 F₂ G₂}
   {u : Set (M × N)} [ChartedSpace G₂ u]
 
-/-- **Embedded products.** If a smoothly embedded subset `u ⊆ M × N` is the product of smoothly
-embedded subsets `s ⊆ M` and `t ⊆ N`, in the sense that `z ∈ u ↔ z.1 ∈ s ∧ z.2 ∈ t`, then
-`z ↦ (z.1, z.2)` is a `C^n` diffeomorphism `u ≃ s × t`, for any manifold structures on `u`, `s`
-and `t` making the inclusions `C^n` smooth embeddings. -/
+/-- *Embedded products.* If a smoothly embedded subset $`u \subseteq M \times N` is the product of
+smoothly embedded subsets $`s \subseteq M` and $`t \subseteq N`, in the sense that
+$`z \in u \leftrightarrow z_1 \in s \land z_2 \in t`, then $`z \mapsto (z_1, z_2)` is a $`C^n`
+diffeomorphism $`u \simeq s \times t`, for any manifold structures on {lean}`u`, {lean}`s` and
+{lean}`t` making the inclusions $`C^n` smooth embeddings. -/
 def subtypeProdOfIsSmoothEmbedding
     (hu : IsSmoothEmbedding J₂ (I.prod I') n (Subtype.val : u → M × N))
     (hs : IsSmoothEmbedding J I n (Subtype.val : s → M))
@@ -160,13 +171,13 @@ theorem subtypeProdOfIsSmoothEmbedding_symm_apply_coe (w : s × t) :
   (rfl)
 
 /-- The diffeomorphism of an embedded product followed by the first factor is the first projection
-read through the inclusions: `ι_s ∘ pr₁ ∘ e = pr₁ ∘ ι_u`. -/
+read through the inclusions: $`\iota_s \circ pr_1 \circ e = pr_1 \circ \iota_u`. -/
 theorem subtype_val_comp_fst_comp_subtypeProdOfIsSmoothEmbedding :
     Subtype.val ∘ Prod.fst ∘ subtypeProdOfIsSmoothEmbedding hu hs ht h = Prod.fst ∘ Subtype.val :=
   (rfl)
 
 /-- The diffeomorphism of an embedded product followed by the second factor is the second
-projection read through the inclusions: `ι_t ∘ pr₂ ∘ e = pr₂ ∘ ι_u`. -/
+projection read through the inclusions: $`\iota_t \circ pr_2 \circ e = pr_2 \circ \iota_u`. -/
 theorem subtype_val_comp_snd_comp_subtypeProdOfIsSmoothEmbedding :
     Subtype.val ∘ Prod.snd ∘ subtypeProdOfIsSmoothEmbedding hu hs ht h = Prod.snd ∘ Subtype.val :=
   (rfl)
@@ -193,10 +204,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {s : Set M} {t : Set N} [ChartedSpace G s] [ChartedSpace G' t]
   [IsManifold J ∞ s] [IsManifold J' ∞ t]
 
-/-- **Restricted diffeomorphisms transport restricted forms.** If a diffeomorphism `F` maps the
-embedded submanifold `s` onto the embedded submanifold `t` and pulls the smooth form `τ` back to
-`σ`, then its restriction `s → t` pulls the restriction of `τ` to `t` back to the restriction of
-`σ` to `s`. -/
+/-- *Restricted diffeomorphisms transport restricted forms.* If a diffeomorphism {lean}`F` maps the
+embedded submanifold {lean}`s` onto the embedded submanifold {lean}`t` and pulls the smooth form
+{lean}`τ` back to {lean}`σ`, then its restriction $`s \to t` pulls the restriction of {lean}`τ` to
+{lean}`t` back to the restriction of {lean}`σ` to {lean}`s`. -/
 theorem mpullback_subtypeOfIsSmoothEmbedding_mpullback_subtype_val (F : M ≃ₘ⟮I, I'⟯ N)
     (hs : IsSmoothEmbedding J I ∞ (Subtype.val : s → M))
     (ht : IsSmoothEmbedding J' I' ∞ (Subtype.val : t → N)) (h : ∀ x, x ∈ s ↔ F x ∈ t)
@@ -220,10 +231,10 @@ variable {F₂ : Type*} [NormedAddCommGroup F₂] [NormedSpace ℝ F₂]
   (hs : IsSmoothEmbedding J I ∞ (Subtype.val : s → M))
   (ht : IsSmoothEmbedding J' I' ∞ (Subtype.val : t → N)) (h : ∀ z, z ∈ u ↔ z.1 ∈ s ∧ z.2 ∈ t)
 
-/-- **Embedded products transport forms on the first factor.** The diffeomorphism `u ≃ s × t` of
-an embedded product pulls the pullback along the first projection of the restriction to `s` of a
-form `σ` on `M` back to the restriction to `u` of the pullback of `σ` along the first
-projection. -/
+/-- *Embedded products transport forms on the first factor.* The diffeomorphism
+$`u \simeq s \times t` of an embedded product pulls the pullback along the first projection of the
+restriction to {lean}`s` of a form {lean}`σ` on {lean}`M` back to the restriction to {lean}`u` of
+the pullback of {lean}`σ` along the first projection. -/
 theorem mpullback_subtypeProdOfIsSmoothEmbedding_mpullback_fst_mpullback_subtype_val
     (σ : SmoothForm I M V k) :
     SmoothForm.mpullback (subtypeProdOfIsSmoothEmbedding hu hs ht h)
@@ -238,10 +249,10 @@ theorem mpullback_subtypeProdOfIsSmoothEmbedding_mpullback_fst_mpullback_subtype
     (hs.contMDiff.comp contMDiff_fst) hu.contMDiff contMDiff_fst
     (subtype_val_comp_fst_comp_subtypeProdOfIsSmoothEmbedding hu hs ht h) σ
 
-/-- **Embedded products transport forms on the second factor.** The diffeomorphism `u ≃ s × t` of
-an embedded product pulls the pullback along the second projection of the restriction to `t` of a
-form `τ` on `N` back to the restriction to `u` of the pullback of `τ` along the second
-projection. -/
+/-- *Embedded products transport forms on the second factor.* The diffeomorphism
+$`u \simeq s \times t` of an embedded product pulls the pullback along the second projection of the
+restriction to {lean}`t` of a form {lean}`τ` on {lean}`N` back to the restriction to {lean}`u` of
+the pullback of {lean}`τ` along the second projection. -/
 theorem mpullback_subtypeProdOfIsSmoothEmbedding_mpullback_snd_mpullback_subtype_val
     (τ : SmoothForm I' N V k) :
     SmoothForm.mpullback (subtypeProdOfIsSmoothEmbedding hu hs ht h)

@@ -7,51 +7,59 @@ module
 
 public import TauCeti.Geometry.Manifold.DeRham.PoincarePairing.Basic
 public import TauCeti.Geometry.Manifold.DeRham.DisjointUnion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Poincaré pairing on a disjoint union of open sets
 
-Let `s i` be pairwise disjoint open subsets of an oriented boundaryless manifold `M` of
-dimension `k + l`, and let `W = ⨆ i, s i`. This file shows that Poincaré duality passes from the
-`s i` to `W`: if the Poincaré pairing `H^k_dR(s i) → (H^l_c(s i))^*` (`TauCeti.poincarePairing`) is
-injective, surjective or bijective for every `i`, then so is the pairing of `W`
-(`TauCeti.injective_poincarePairing_iSup_of_pairwise_disjoint`,
-`TauCeti.surjective_poincarePairing_iSup_of_pairwise_disjoint`,
-`TauCeti.bijective_poincarePairing_iSup_of_pairwise_disjoint`). The index set is arbitrary.
+Let $`s(i)` be pairwise disjoint open subsets of an oriented boundaryless manifold $`M` of dimension
+$`k + l`, and let $`W = \bigcup_i s(i)`. This file shows that Poincaré duality passes from the
+$`s(i)` to $`W`: if the Poincaré pairing $`H^k_{\mathrm{dR}}(s(i)) \to (H^l_c(s(i)))^*`
+({name}`TauCeti.poincarePairing`) is injective, surjective or bijective for every $`i`, then so is
+the pairing of $`W` ({forward}`TauCeti.injective_poincarePairing_iSup_of_pairwise_disjoint`,
+{forward}`TauCeti.surjective_poincarePairing_iSup_of_pairwise_disjoint`,
+{forward}`TauCeti.bijective_poincarePairing_iSup_of_pairwise_disjoint`). The index set is arbitrary.
 
-The two cohomologies decompose dually over the `s i`.
+The two cohomologies decompose dually over the $`s(i)`.
 
-* **De Rham cohomology is a product.** Restriction identifies `H^k_dR(W)` with
-  `∏ i, H^k_dR(s i)` (`TauCeti.deRhamCohomology.bijective_pi_map_inclusion_iSup`).
-* **Compactly supported cohomology is spanned by the pieces.** Every class of `H^l_c(W)` is a
-  finite sum of classes extended by zero from the `s i`
-  (`TauCeti.compactlySupportedDeRhamCohomology.exists_sum_extendByZero_of_pairwise_disjoint`).
+* *De Rham cohomology is a product.* Restriction identifies $`H^k_{\mathrm{dR}}(W)` with
+  $`\prod_i H^k_{\mathrm{dR}}(s(i))`
+  ({name}`TauCeti.deRhamCohomology.bijective_pi_map_inclusion_iSup`).
+* *Compactly supported cohomology is spanned by the pieces.* Every class of $`H^l_c(W)` is a
+  finite sum of classes extended by zero from the $`s(i)`
+  ({name}`TauCeti.compactlySupportedDeRhamCohomology.exists_sum_extendByZero_of_pairwise_disjoint`).
 
 The pairing intertwines restriction with extension by zero,
-`⟨x, ext y⟩_W = ⟨x|_{s i}, y⟩_{s i}` (`TauCeti.poincarePairing_extendByZero`). So a class `x` on
-`W` pairing to zero with everything restricts to classes pairing to zero with everything. For a
-linear form `f` on `H^l_c(W)`, classes `x i` on the `s i` with `⟨x i, ·⟩ = f ∘ ext` glue to a class
-`x` on `W`, and `⟨x, ·⟩ = f` because the extended classes span `H^l_c(W)`.
+$`\langle x, \operatorname{ext}(y)\rangle_W = \langle x|_{s(i)}, y\rangle_{s(i)}`
+({name}`TauCeti.poincarePairing_extendByZero`). So a class $`x` on $`W` pairing to zero with
+everything restricts to classes pairing to zero with everything. For a linear form $`f` on
+$`H^l_c(W)`, classes $`x(i)` on the $`s(i)` with
+$`\langle x(i), \cdot\rangle = f \circ \operatorname{ext}` glue to a class $`x` on $`W`, and
+$`\langle x, \cdot\rangle = f` because the extended classes span $`H^l_c(W)`.
 
-Together with the Mayer–Vietoris step `TauCeti.bijective_poincarePairing_sup`, this is the
-disjoint-union hypothesis of Mayer–Vietoris induction over open sets
-(`TauCeti.mayerVietoris_induction_extChartAt`), which reduces Poincaré duality on a manifold to
-its case of convex chart domains. Closure under countable disjoint unions cannot be replaced by
-closure under finite unions there, because cohomology does not commute with increasing unions.
+Together with the Mayer–Vietoris step
+{name (scope := "TauCeti.Geometry.Manifold.DeRham.PoincarePairing.MayerVietoris")}`TauCeti.bijective_poincarePairing_sup`,
+this is the disjoint-union hypothesis of Mayer–Vietoris induction over open sets
+({name (scope := "TauCeti.Geometry.Manifold.MayerVietoris")}`TauCeti.mayerVietoris_induction_extChartAt`),
+which reduces Poincaré duality on a manifold to its case of convex chart domains. Closure under
+countable disjoint unions cannot be replaced by closure under finite unions there, because
+cohomology does not commute with increasing unions.
 
 ## Main results
 
-* `TauCeti.injective_poincarePairing_iSup_of_pairwise_disjoint`,
-  `TauCeti.surjective_poincarePairing_iSup_of_pairwise_disjoint`: injectivity and surjectivity of
-  the Poincaré pairing pass to unions of pairwise disjoint open sets.
-* `TauCeti.bijective_poincarePairing_iSup_of_pairwise_disjoint`: Poincaré duality passes to unions
-  of pairwise disjoint open sets.
+* {forward}`TauCeti.injective_poincarePairing_iSup_of_pairwise_disjoint`,
+  {forward}`TauCeti.surjective_poincarePairing_iSup_of_pairwise_disjoint`: injectivity and
+  surjectivity of the Poincaré pairing pass to unions of pairwise disjoint open sets.
+* {forward}`TauCeti.bijective_poincarePairing_iSup_of_pairwise_disjoint`: Poincaré duality passes to
+  unions of pairwise disjoint open sets.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+* John M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
   Springer, 2013, Problems 18-6 to 18-8 (Poincaré duality by Mayer–Vietoris induction).
-* R. Bott and L. W. Tu, *Differential Forms in Algebraic Topology*, GTM 82, §5 (the direct sum
+* R. Bott and L. W. Tu, _Differential Forms in Algebraic Topology_, GTM 82, §5 (the direct sum
   and direct product of the two cohomologies of a disjoint union, and Poincaré duality).
 -/
 
@@ -73,10 +81,10 @@ section Pairing
 variable [FiniteDimensional ℝ E] [IsManifold I ∞ M] [BoundarylessManifold I M] {k l : ℕ}
   [∀ i, SigmaCompactSpace (s i)] [SigmaCompactSpace (⨆ i, s i : Opens M)]
 
-/-- **Injectivity of the Poincaré pairing passes to disjoint unions.** For pairwise disjoint open
-subsets `s i` of an oriented boundaryless manifold of dimension `k + l`, if the Poincaré pairing
-`H^k_dR(s i) → (H^l_c(s i))^*` is injective for every `i`, so is the pairing of `⨆ i, s i`, for the
-orientations restricted from `M`. -/
+/-- *Injectivity of the Poincaré pairing passes to disjoint unions.* For pairwise disjoint open
+subsets $`s(i)` of an oriented boundaryless manifold of dimension $`k + l`, if the Poincaré pairing
+$`H^k_{\mathrm{dR}}(s(i)) \to (H^l_c(s(i)))^*` is injective for every $`i`, so is the pairing of
+{lean}`⨆ i, s i`, for the orientations restricted from {lean}`M`. -/
 theorem injective_poincarePairing_iSup_of_pairwise_disjoint
     (o : Manifold.Orientation I M (Fin (k + l))) (hs : Pairwise (Disjoint on s))
     (h : ∀ i, Injective (poincarePairing I (s i) (o.restrict (s i)))) :
@@ -89,10 +97,10 @@ theorem injective_poincarePairing_iSup_of_pairwise_disjoint
   rw [LinearMap.pi_apply, ← poincarePairing_extendByZero o (le_iSup s i), hx, Pi.zero_apply,
     map_zero, LinearMap.zero_apply, LinearMap.zero_apply]
 
-/-- **Surjectivity of the Poincaré pairing passes to disjoint unions.** For pairwise disjoint open
-subsets `s i` of an oriented boundaryless manifold of dimension `k + l`, if the Poincaré pairing
-`H^k_dR(s i) → (H^l_c(s i))^*` is surjective for every `i`, so is the pairing of `⨆ i, s i`, for
-the orientations restricted from `M`. -/
+/-- *Surjectivity of the Poincaré pairing passes to disjoint unions.* For pairwise disjoint open
+subsets $`s(i)` of an oriented boundaryless manifold of dimension $`k + l`, if the Poincaré pairing
+$`H^k_{\mathrm{dR}}(s(i)) \to (H^l_c(s(i)))^*` is surjective for every $`i`, so is the pairing of
+{lean}`⨆ i, s i`, for the orientations restricted from {lean}`M`. -/
 theorem surjective_poincarePairing_iSup_of_pairwise_disjoint
     (o : Manifold.Orientation I M (Fin (k + l))) (hs : Pairwise (Disjoint on s))
     (h : ∀ i, Surjective (poincarePairing I (s i) (o.restrict (s i)))) :
@@ -110,10 +118,10 @@ theorem surjective_poincarePairing_iSup_of_pairwise_disjoint
   rw [← LinearMap.pi_apply (fun i ↦ deRhamCohomology.map (I := I) (I' := I)
     (Opens.inclusion (le_iSup s i)) (contMDiff_inclusion _) k) z i, hz, hx, LinearMap.comp_apply]
 
-/-- **Poincaré duality passes to disjoint unions.** For pairwise disjoint open subsets `s i` of an
-oriented boundaryless manifold of dimension `k + l`, if the Poincaré pairing
-`H^k_dR(s i) → (H^l_c(s i))^*` is bijective for every `i`, so is the pairing of `⨆ i, s i`, for the
-orientations restricted from `M`. -/
+/-- *Poincaré duality passes to disjoint unions.* For pairwise disjoint open subsets $`s(i)` of an
+oriented boundaryless manifold of dimension $`k + l`, if the Poincaré pairing
+$`H^k_{\mathrm{dR}}(s(i)) \to (H^l_c(s(i)))^*` is bijective for every $`i`, so is the pairing of
+{lean}`⨆ i, s i`, for the orientations restricted from {lean}`M`. -/
 theorem bijective_poincarePairing_iSup_of_pairwise_disjoint
     (o : Manifold.Orientation I M (Fin (k + l))) (hs : Pairwise (Disjoint on s))
     (h : ∀ i, Bijective (poincarePairing I (s i) (o.restrict (s i)))) :

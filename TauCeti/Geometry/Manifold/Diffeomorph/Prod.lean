@@ -9,41 +9,45 @@ public import Mathlib.Geometry.Manifold.Diffeomorph
 public import TauCeti.Geometry.Manifold.IsManifold.Prod
 public import TauCeti.Geometry.Manifold.VectorField.Prod
 import TauCeti.Geometry.Manifold.Diffeomorph.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Diffeomorphisms of products
 
-If a diffeomorphism between nonempty products has underlying map `Prod.map f g`, then
-both `f` and `g` are diffeomorphisms. No smoothness of the factor maps or their inverses
+If a diffeomorphism between nonempty products has underlying map {forward_lean}`Prod.map f g`, then
+both $`f` and $`g` are diffeomorphisms. No smoothness of the factor maps or their inverses
 is assumed: each is recovered as a slice of the product diffeomorphism or its inverse.
 This lets one promote separation of a smooth map into separation by bundled equivalences.
 
-`Diffeomorph.prodCongrOfModels` is the product of two diffeomorphisms whose four manifolds have
-independent model vector spaces, generalizing Mathlib's `Diffeomorph.prodCongr`, where the source
-and target of the second factor share one.
+{forward}`Diffeomorph.prodCongrOfModels` is the product of two diffeomorphisms whose four manifolds
+have independent model vector spaces, generalizing Mathlib's {name}`Diffeomorph.prodCongr`, where
+the source and target of the second factor share one.
 
-`Diffeomorph.prodAssocOfModels` reassociates three manifold factors with independent model
-vector spaces, generalizing Mathlib's `Diffeomorph.prodAssoc`, where the last two coincide.
-`Diffeomorph.prodUniqueOfModels` is the projection `M × N → M` onto the first factor when `N` is
-a single point, with independent models.
-`Diffeomorph.prodAssocSymmSelf` regroups a triple product of normed spaces `E × F × E'`, carrying
-its own model, as the product manifold `(E × F) × E'`.
+{forward}`Diffeomorph.prodAssocOfModels` reassociates three manifold factors with independent model
+vector spaces, generalizing Mathlib's {name}`Diffeomorph.prodAssoc`, where the last two coincide.
+{forward}`Diffeomorph.prodUniqueOfModels` is the projection $`M \times N \to M` onto the first
+factor when $`N` is a single point, with independent models.
+{forward}`Diffeomorph.prodAssocSymmSelf` regroups a triple product of normed spaces
+$`E \times F \times E'`, carrying its own model, as the product manifold $`(E \times F) \times E'`.
 
-The four-way exchange `((a, b), (c, d)) ↦ ((a, c), (b, d))` of a product of two products is
-the diffeomorphism `Diffeomorph.prodProdProdComm`, the smooth counterpart of
-`Equiv.prodProdProdComm`. It regroups a product of relations `M₁ ⇝ N₁` and `M₂ ⇝ N₂` as a
-relation `M₁ × M₂ ⇝ N₁ × N₂`.
+The four-way exchange $`((a, b), (c, d)) \mapsto ((a, c), (b, d))` of a product of two products is
+the diffeomorphism {forward}`Diffeomorph.prodProdProdComm`, the smooth counterpart of
+{name}`Equiv.prodProdProdComm`. It regroups a product of relations $`M_1 \rightsquigarrow N_1` and
+$`M_2 \rightsquigarrow N_2` as a relation $`M_1 \times M_2 \rightsquigarrow N_1 \times N_2`.
 
-The homeomorphism underlying Mathlib's factor swap `Diffeomorph.prodComm` is
-`Homeomorph.prodComm` (`Diffeomorph.toHomeomorph_prodComm`).
+The homeomorphism underlying Mathlib's factor swap {name}`Diffeomorph.prodComm` is
+{name}`Homeomorph.prodComm` ({forward}`Diffeomorph.toHomeomorph_prodComm`).
 
-For manifolds modelled on normed spaces `E` and `E'`, `Diffeomorph.prodCongrChartedSpaceProd` is the
-product of two diffeomorphisms for the product charts with values in `E × E'`
-(`TauCeti.chartedSpaceProd`) and the model `𝓘(𝕜, E × E')`, the form in which constructions made
-for manifolds modelled on a single normed space apply to a product. Its differential acts factorwise
-(`Diffeomorph.mfderiv_prodCongrChartedSpaceProd_apply`), so it pulls a product vector field back to
-the product of the pulled-back fields
-(`Diffeomorph.mpullback_prodCongrChartedSpaceProd_prodVectorField`).
+For manifolds modelled on normed spaces $`E` and $`E'`,
+{forward}`Diffeomorph.prodCongrChartedSpaceProd` is the product of two diffeomorphisms for the
+product charts with values in $`E \times E'` ({name}`TauCeti.chartedSpaceProd`) and the model
+$`\mathcal{I}(\mathbb{k}, E \times E')`, the form in which constructions made for manifolds modelled
+on a single normed space apply to a product. Its differential acts factorwise
+({forward}`Diffeomorph.mfderiv_prodCongrChartedSpaceProd_apply`), so it pulls a product vector field
+back to the product of the pulled-back fields
+({forward}`Diffeomorph.mpullback_prodCongrChartedSpaceProd_prodVectorField`).
 -/
 
 public section
@@ -68,7 +72,7 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {n : ℕ∞ω}
 
 /-- The factors of a diffeomorphism whose underlying map separates are themselves
-`C^n` diffeomorphisms. Nonemptiness excludes an empty product hiding an arbitrary factor. -/
+$`C^n` diffeomorphisms. Nonemptiness excludes an empty product hiding an arbitrary factor. -/
 theorem exists_factors_of_eq_prodMap
     (Q : (M × N) ≃ₘ^n⟮I.prod J, I'.prod J'⟯ (M' × N'))
     [Nonempty M] [Nonempty N] (f : M → M') (g : N → N')
@@ -127,12 +131,12 @@ def prodAssocOfModels :
   contMDiff_toFun := contMDiff_prod_assoc
   contMDiff_invFun := (contMDiff_fst.prodMk contMDiff_snd.fst).prodMk contMDiff_snd.snd
 
-/-- Reassociation sends `((x, y), z)` to `(x, (y, z))`. -/
+/-- Reassociation sends $`((x, y), z)` to $`(x, (y, z))`. -/
 @[simp]
 theorem prodAssocOfModels_apply (p : (M × N) × M') :
     prodAssocOfModels I J I' M N M' n p = (p.1.1, (p.1.2, p.2)) := (rfl)
 
-/-- Inverse reassociation sends `(x, (y, z))` to `((x, y), z)`. -/
+/-- Inverse reassociation sends $`(x, (y, z))` to $`((x, y), z)`. -/
 @[simp]
 theorem prodAssocOfModels_symm_apply (p : M × (N × M')) :
     (prodAssocOfModels I J I' M N M' n).symm p = ((p.1, p.2.1), p.2.2) := (rfl)
@@ -143,21 +147,21 @@ section prodUniqueOfModels
 
 variable (I J M N n) [Unique N]
 
-/-- The projection `M × N → M` onto the first factor, when the second factor is a single point, as
-a diffeomorphism; the models of the two factors are independent. -/
+/-- The projection $`M \times N \to M` onto the first factor, when the second factor is a single
+point, as a diffeomorphism; the models of the two factors are independent. -/
 def prodUniqueOfModels : (M × N) ≃ₘ^n⟮I.prod J, I⟯ M where
   toEquiv := Equiv.prodUnique M N
   contMDiff_toFun := contMDiff_fst
   contMDiff_invFun := contMDiff_id.prodMk contMDiff_const
 
-/-- The projection onto the first factor is `Prod.fst`. -/
+/-- The projection onto the first factor is {name}`Prod.fst`. -/
 @[simp]
 theorem coe_prodUniqueOfModels : ⇑(prodUniqueOfModels I J M N n) = Prod.fst := (rfl)
 
-/-- The projection onto the first factor sends `(x, y)` to `x`. -/
+/-- The projection onto the first factor sends $`(x, y)` to $`x`. -/
 theorem prodUniqueOfModels_apply (p : M × N) : prodUniqueOfModels I J M N n p = p.1 := (rfl)
 
-/-- The inverse of the projection sends `x` to `(x, default)`. -/
+/-- The inverse of the projection sends {lean}`x` to {lean}`((x, default) : M × N)`. -/
 @[simp]
 theorem prodUniqueOfModels_symm_apply (x : M) :
     (prodUniqueOfModels I J M N n).symm x = (x, default) := (rfl)
@@ -168,8 +172,8 @@ section prodAssocSymmSelf
 
 variable (𝕜 E F E' n)
 
-/-- The regrouping `(x, y, z) ↦ ((x, y), z)` from the normed space `E × F × E'`, with its own model,
-to the product manifold `(E × F) × E'`. -/
+/-- The regrouping $`(x, y, z) \mapsto ((x, y), z)` from the normed space $`E \times F \times E'`,
+with its own model, to the product manifold $`(E \times F) \times E'`. -/
 def prodAssocSymmSelf :
     (E × F × E') ≃ₘ^n⟮𝓘(𝕜, E × F × E'), 𝓘(𝕜, E × F).prod 𝓘(𝕜, E')⟯ ((E × F) × E') where
   toEquiv := (Equiv.prodAssoc E F E').symm
@@ -178,12 +182,12 @@ def prodAssocSymmSelf :
   contMDiff_invFun := (contDiff_fst.contMDiff.comp contMDiff_fst).prodMk_space
     ((contDiff_snd.contMDiff.comp contMDiff_fst).prodMk_space contMDiff_snd)
 
-/-- The regrouping sends `(x, y, z)` to `((x, y), z)`. -/
+/-- The regrouping sends $`(x, y, z)` to $`((x, y), z)`. -/
 @[simp]
 theorem prodAssocSymmSelf_apply (p : E × F × E') :
     prodAssocSymmSelf 𝕜 E F E' n p = ((p.1, p.2.1), p.2.2) := (rfl)
 
-/-- The inverse regrouping sends `((x, y), z)` to `(x, y, z)`. -/
+/-- The inverse regrouping sends $`((x, y), z)` to $`(x, y, z)`. -/
 @[simp]
 theorem prodAssocSymmSelf_symm_apply (p : (E × F) × E') :
     (prodAssocSymmSelf 𝕜 E F E' n).symm p = (p.1.1, p.1.2, p.2) := (rfl)
@@ -194,8 +198,8 @@ section prodProdProdComm
 
 variable (I J I' J' M N M' N' n)
 
-/-- `(M × N) × (M' × N')` is diffeomorphic to `(M × M') × (N × N')`, by exchanging the two
-middle factors. -/
+/-- $`(M \times N) \times (M' \times N')` is diffeomorphic to $`(M \times M') \times (N \times N')`,
+by exchanging the two middle factors. -/
 def prodProdProdComm :
     ((M × N) × (M' × N')) ≃ₘ^n⟮(I.prod J).prod (I'.prod J'), (I.prod I').prod (J.prod J')⟯
       ((M × M') × (N × N')) where
@@ -211,7 +215,7 @@ theorem prodProdProdComm_symm :
     (prodProdProdComm I J I' J' M N M' N' n).symm = prodProdProdComm I I' J J' M M' N N' n :=
   (rfl)
 
-/-- The underlying map of the four-way exchange is `Equiv.prodProdProdComm`. -/
+/-- The underlying map of the four-way exchange is {name}`Equiv.prodProdProdComm`. -/
 @[simp]
 theorem coe_prodProdProdComm :
     ⇑(prodProdProdComm I J I' J' M N M' N' n) = Equiv.prodProdProdComm M N M' N' :=
@@ -219,7 +223,8 @@ theorem coe_prodProdProdComm :
 
 end prodProdProdComm
 
-/-- The homeomorphism underlying the factor swap `M × N ≃ N × M` is the factor swap. -/
+/-- The homeomorphism underlying the factor swap $`M \times N \simeq N \times M` is the factor swap.
+-/
 @[simp]
 theorem toHomeomorph_prodComm :
     (Diffeomorph.prodComm I J M N n).toHomeomorph = Homeomorph.prodComm M N :=
@@ -227,7 +232,7 @@ theorem toHomeomorph_prodComm :
 
 end Diffeomorph
 
-/-! ### Products of diffeomorphisms in the product charts -/
+/-! ## Products of diffeomorphisms in the product charts -/
 
 namespace Diffeomorph
 
@@ -241,9 +246,10 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E E' : Type*} [NormedAdd
   [TopologicalSpace N] [ChartedSpace E' N] [TopologicalSpace N'] [ChartedSpace E' N']
   {n : ℕ∞ω}
 
-/-- The product of two diffeomorphisms of manifolds modelled on the normed spaces `E` and `E'`, for
-the product charts with values in `E × E'` (`TauCeti.chartedSpaceProd`) and the model
-`𝓘(𝕜, E × E')`, rather than Mathlib's product model of `Diffeomorph.prodCongr`. -/
+/-- The product of two diffeomorphisms of manifolds modelled on the normed spaces {lean}`E` and
+{lean}`E'`, for the product charts with values in $`E \times E'` ({name}`TauCeti.chartedSpaceProd`)
+and the model $`\mathcal{I}(\mathbb{k}, E \times E')`, rather than Mathlib's product model of
+{name}`Diffeomorph.prodCongr`. -/
 -- The body is exposed: the critical points and Morse charts of a function pulled back along the
 -- product attach to points whose types mention its value `(h₁ x, h₂ y)`, which must reduce.
 @[expose]
@@ -283,7 +289,7 @@ theorem mfderiv_prodCongrChartedSpaceProd_apply (hn : n ≠ 0) (z : M × N)
   -- `ContinuousLinearMap.coe_prodMap'` cannot be rewritten and `rfl` unfolds `prodMap` instead.
   rfl
 
-/-- **The pullback of a product vector field along a product of diffeomorphisms** is the product
+/-- *The pullback of a product vector field along a product of diffeomorphisms* is the product
 of the pulled-back fields. -/
 theorem mpullback_prodCongrChartedSpaceProd_prodVectorField (hn : n ≠ 0)
     (X : (x : M') → TangentSpace 𝓘(𝕜, E) x) (Y : (y : N') → TangentSpace 𝓘(𝕜, E') y) :

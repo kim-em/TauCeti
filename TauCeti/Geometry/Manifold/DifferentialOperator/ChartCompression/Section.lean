@@ -12,68 +12,79 @@ import TauCeti.Analysis.Distribution.TestFunction.PartitionOfUnity
 import TauCeti.Geometry.Manifold.ContMDiffMap.Extension
 import TauCeti.Geometry.Manifold.MFDeriv.Localized
 import TauCeti.Geometry.Manifold.VectorBundle.Section.LocalFrameCoeff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Differential operators between vector bundles, compressed to a chart
 
-Let `M` be a manifold modelled on a real normed space `E`, let `e` be a chart of its maximal smooth
-atlas, and let `V` and `W` be smooth vector bundles over `M` with model fibres `F` and `F'`, with
-frames (trivializations) `tV` and `tW` over the chart source. An operator `P : Γ(V) → Γ(W)` on the
-smooth sections is read in the chart and the frames as a matrix of operators on the smooth real
-functions on `E`: for a vector `v ∈ F` and a functional `ℓ` on `F'`, its **entry** is
+Let $`M` be a manifold modelled on a real normed space $`E`, let $`e` be a chart of its maximal
+smooth atlas, and let $`V` and $`W` be smooth vector bundles over $`M` with model fibres $`F` and
+$`F'`, with frames (trivializations) $`\operatorname{tV}` and $`\operatorname{tW}` over the chart
+source. An operator $`P : \Gamma(V) \to \Gamma(W)` on the smooth sections is read in the chart and
+the frames as a matrix of operators on the smooth real functions on $`E`: for a vector $`v \in F`
+and a functional $`\mathcal{l}` on $`F'`, its *entry* is
 
-`f ↦ φ · ℓ (tW (P (tV⁻¹ ((ψ f) • v) ∘ e)) ∘ e⁻¹)`
+$`f \mapsto \varphi \cdot \mathcal{l}(\operatorname{tW}(P(\operatorname{tV}^{-1}((\psi f) \cdot v) \circ e)) \circ e^{-1})`
 
-(`OpenPartialHomeomorph.sectionChartCompression`), where `φ` and `ψ` are cutoffs with compact
-supports in the chart target. Here `tV⁻¹ ((ψ f) • v) ∘ e` is the section of `V` whose frame
-coefficients are `(ψ f) • v` in the chart, extended by zero outside the chart source
-(`OpenPartialHomeomorph.sectionCutoffPullback`), and `φ · ℓ (tW h ∘ e⁻¹)` reads a section `h` of
-`W` in the frame `tW`, cut off by `φ` (`OpenPartialHomeomorph.sectionCutoffPushforward`). With
-`v` running over a basis of `F` and `ℓ` over the dual basis of `F'`, these entries are the matrix of
-the chart compression of `P` in the two frames. They are how an operator between bundles is
-described in local coordinates: in each chart, a differential operator between bundles is a matrix
-of scalar differential operators, and so the quantization of a matrix-valued polynomial symbol.
+({forward}`OpenPartialHomeomorph.sectionChartCompression`), where $`\varphi` and $`\psi` are cutoffs
+with compact supports in the chart target. Here $`\operatorname{tV}^{-1}((\psi f) \cdot v) \circ e`
+is the section of $`V` whose frame coefficients are $`(\psi f) \cdot v` in the chart, extended by
+zero outside the chart source ({forward}`OpenPartialHomeomorph.sectionCutoffPullback`), and
+$`\varphi \cdot \mathcal{l}(\operatorname{tW}(h) \circ e^{-1})` reads a section $`h` of $`W` in the
+frame $`\operatorname{tW}`, cut off by $`\varphi`
+({forward}`OpenPartialHomeomorph.sectionCutoffPushforward`). With $`v` running over a basis of $`F`
+and $`\mathcal{l}` over the dual basis of $`F'`, these entries are the matrix of the chart
+compression of $`P` in the two frames. They are how an operator between bundles is described in
+local coordinates: in each chart, a differential operator between bundles is a matrix of scalar
+differential operators, and so the quantization of a matrix-valued polynomial symbol.
 
 This file shows that the entries of the compression of a differential operator are differential
 operators, and computes their principal symbols. It is the bundle version of
-`OpenPartialHomeomorph.chartCompression`, which treats operators on the smooth functions.
+{name}`OpenPartialHomeomorph.chartCompression`, which treats operators on the smooth functions.
 
-* `OpenPartialHomeomorph.sectionChartCompression_mem_differentialOperators`: every entry of the
-  chart compression of a differential operator `P : Γ(V) → Γ(W)` of order at most `m`, in
-  Grothendieck's sense of iterated commutators with multiplication operators
-  (`TauCeti.differentialOperators`), with no continuity assumed, is a differential operator of
-  order at most `m` on `C^∞(E)`. If a cutoff `χ` equals `1` near the supports of `φ` and `ψ`, then
-  multiplication by `g ∈ C^∞(E)` is intertwined by the pullback and the pushforward with
-  multiplication by `(χ g) ∘ e`, so the commutator of an entry with `g` is the corresponding entry
-  of the commutator of `P` with `(χ g) ∘ e` (`TauCeti.comp_comp_mem_differentialOperators`).
-* `OpenPartialHomeomorph.smoothPrincipalSymbol_sectionChartCompressionDifferentialOperators`: at
-  a point `x` of the chart target, the principal symbol of the `(ℓ, v)` entry at a covector `η` is
-  `φ(x) ψ(x) ℓ (tW (σ(P)(e⁻¹ x)(η ∘ de) (tV⁻¹ v)))`, where `σ(P)` is the geometric principal
-  symbol of `P` (`TauCeti.sectionPrincipalSymbol`). So the matrix of principal symbols of the
-  entries is the matrix of `σ(P)` at the covector `η ∘ de` in the two frames, multiplied by the
+* {forward}`OpenPartialHomeomorph.sectionChartCompression_mem_differentialOperators`: every entry of
+  the chart compression of a differential operator $`P : \Gamma(V) \to \Gamma(W)` of order at most
+  $`m`, in Grothendieck's sense of iterated commutators with multiplication operators
+  ({name}`TauCeti.differentialOperators`), with no continuity assumed, is a differential operator of
+  order at most $`m` on $`C^{\infty}(E)`. If a cutoff $`\chi` equals $`1` near the supports of
+  $`\varphi` and $`\psi`, then multiplication by $`g \in C^{\infty}(E)` is intertwined by the
+  pullback and the pushforward with multiplication by $`(\chi g) \circ e`, so the commutator of an
+  entry with $`g` is the corresponding entry of the commutator of $`P` with $`(\chi g) \circ e`
+  ({name}`TauCeti.comp_comp_mem_differentialOperators`).
+* {forward}`OpenPartialHomeomorph.smoothPrincipalSymbol_sectionChartCompressionDifferentialOperators`:
+  at a point $`x` of the chart target, the principal symbol of the $`(\mathcal{l}, v)` entry at a
+  covector $`\eta` is
+  $`\varphi(x) \psi(x) \mathcal{l}(\operatorname{tW}(\sigma(P)(e^{-1}(x))(\eta \circ de)(\operatorname{tV}^{-1}(v))))`,
+  where $`\sigma(P)` is the geometric principal symbol of $`P`
+  ({name}`TauCeti.sectionPrincipalSymbol`). So the matrix of principal symbols of the entries is the
+  matrix of $`\sigma(P)` at the covector $`\eta \circ de` in the two frames, multiplied by the
   cutoffs: the principal symbol transforms as a function on the cotangent bundle with values in
-  `Hom(V, W)`.
-* `smoothPrincipalSymbol_sectionChartCompressionDifferentialOperators_ne_zero` (in the namespace
-  `OpenPartialHomeomorph`): for an injective `ℓ` and cutoffs not vanishing at `e x`, the `(ℓ, v)`
-  entry is noncharacteristic at `e x` at `η` when `σ(P)(x)(η ∘ de)` does not kill the vector with
-  coefficients `v`.
+  $`\operatorname{Hom}(V, W)`.
+* {forward (full := OpenPartialHomeomorph.smoothPrincipalSymbol_sectionChartCompressionDifferentialOperators_ne_zero)}`smoothPrincipalSymbol_sectionChartCompressionDifferentialOperators_ne_zero`
+  (in the namespace {name}`OpenPartialHomeomorph`): for an injective $`\mathcal{l}` and cutoffs not
+  vanishing at $`e(x)`, the $`(\mathcal{l}, v)` entry is noncharacteristic at $`e(x)` at $`\eta`
+  when $`\sigma(P)(x)(\eta \circ de)` does not kill the vector with coefficients $`v`.
 
 ## Main definitions
 
-* `OpenPartialHomeomorph.sectionCutoffPullback`: `f ↦ tV⁻¹ ((ψ f) • v) ∘ e`, extended by zero, as
-  a linear map `C^∞(E) → Γ(V)`.
-* `OpenPartialHomeomorph.sectionCutoffPushforward`: `h ↦ φ · ℓ (tW h ∘ e⁻¹)`, as a linear map
-  `Γ(W) → C^∞(E)`.
-* `OpenPartialHomeomorph.sectionChartCompression`: the `(ℓ, v)` entry of the chart compression of
-  an operator `Γ(V) → Γ(W)`.
-* `OpenPartialHomeomorph.sectionChartCompressionDifferentialOperators`: the same entry of the
-  compression of differential operators of order at most `m`.
+* {forward}`OpenPartialHomeomorph.sectionCutoffPullback`:
+  $`f \mapsto \operatorname{tV}^{-1}((\psi f) \cdot v) \circ e`, extended by zero, as a linear map
+  $`C^{\infty}(E) \to \Gamma(V)`.
+* {forward}`OpenPartialHomeomorph.sectionCutoffPushforward`:
+  $`h \mapsto \varphi \cdot \mathcal{l}(\operatorname{tW}(h) \circ e^{-1})`, as a linear map
+  $`\Gamma(W) \to C^{\infty}(E)`.
+* {forward}`OpenPartialHomeomorph.sectionChartCompression`: the $`(\mathcal{l}, v)` entry of the
+  chart compression of an operator $`\Gamma(V) \to \Gamma(W)`.
+* {forward}`OpenPartialHomeomorph.sectionChartCompressionDifferentialOperators`: the same entry of
+  the compression of differential operators of order at most $`m`.
 
 ## References
 
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture I, §8.
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, §18.1.
-* R. O. Wells, *Differential Analysis on Complex Manifolds*, 3rd ed., Springer GTM 65 (2008),
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture I, §8.
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, §18.1.
+* R. O. Wells, _Differential Analysis on Complex Manifolds_, 3rd ed., Springer GTM 65 (2008),
   Chapter IV, §2 (differential operators between vector bundles in local frames).
 -/
 
@@ -102,8 +113,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 /-! ### Pulling back and pushing forward through a chart and a frame -/
 
-/-- The test function `(ψ f) • v` on the chart target, for a cutoff `ψ` with compact support in the
-chart target, a smooth function `f` and a vector `v`. -/
+/-- The test function $`(\psi f) \cdot v` on the chart target, for a cutoff {lean}`ψ` with compact
+support in the chart target, a smooth function $`f` and a vector {lean}`v`. -/
 private def cutoffSmulRight (ψ : 𝓓(⟨e.target, e.open_target⟩, ℝ)) (v : F) :
     C^∞⟮𝓘(ℝ, E), E; ℝ⟯ →ₗ[ℝ] 𝓓(⟨e.target, e.open_target⟩, F) where
   toFun f :=
@@ -118,10 +129,11 @@ private def cutoffSmulRight (ψ : 𝓓(⟨e.target, e.open_target⟩, ℝ)) (v :
     simp [TestFunction.coe_mk, mul_left_comm, mul_smul]
 
 include he hV in
-/-- **Pulling a function on a chart back to a section.** For a cutoff `ψ` with compact support in
-the target of the chart `e`, a frame `tV` of `V` over the chart source and a vector `v` of the model
-fibre, the smooth section of `V` whose coefficients in the frame are `(ψ f)(e x) • v` on the chart
-source, and which vanishes elsewhere, as a linear map `C^∞(E) → Γ(V)` in `f`. -/
+/-- *Pulling a function on a chart back to a section.* For a cutoff {lean}`ψ` with compact support
+in the target of the chart {lean}`e`, a frame {lean}`tV` of {lean}`V` over the chart source and a
+vector {lean}`v` of the model fibre, the smooth section of {lean}`V` whose coefficients in the frame
+are $`(\psi f)(e x) \cdot v` on the chart source, and which vanishes elsewhere, as a linear map
+$`C^{\infty}(E) \to \Gamma(V)` in $`f`. -/
 def sectionCutoffPullback (ψ : 𝓓(⟨e.target, e.open_target⟩, ℝ)) (v : F) :
     C^∞⟮𝓘(ℝ, E), E; ℝ⟯ →ₗ[ℝ] Cₛ^∞⟮𝓘(ℝ, E); F, V⟯ :=
   (ContMDiffSection.compactlySupported 𝓘(ℝ, E) F ∞ V).subtype ∘ₗ
@@ -138,16 +150,18 @@ theorem sectionCutoffPullback_apply_of_notMem (ψ : 𝓓(⟨e.target, e.open_tar
     e.sectionCutoffPullback he tV hV ψ v f x = 0 :=
   tV.chartTestSection_apply_of_notMem (n := ⊤) e _ hV _ hx
 
-/-- Near a point `x` of the chart source such that the cutoff `ψ` is `1` near `e x`, the section
-`tV⁻¹ ((ψ f) • v) ∘ e` is `tV⁻¹ (f • v) ∘ e`. -/
+/-- Near a point {lean}`x` of the chart source such that the cutoff {lean}`ψ` is $`1` near
+{lean}`e x`, the section $`\operatorname{tV}^{-1}((\psi f) \cdot v) \circ e` is
+$`\operatorname{tV}^{-1}(f \cdot v) \circ e`. -/
 theorem sectionCutoffPullback_eventuallyEq {ψ : 𝓓(⟨e.target, e.open_target⟩, ℝ)} {x : M}
     (hx : x ∈ e.source) (hψ : (ψ : E → ℝ) =ᶠ[𝓝 (e x)] 1) (v : F) (f : C^∞⟮𝓘(ℝ, E), E; ℝ⟯) :
     ∀ᶠ x' in 𝓝 x, e.sectionCutoffPullback he tV hV ψ v f x' = tV.symmL ℝ x' (f (e x') • v) := by
   filter_upwards [e.open_source.mem_nhds hx, (e.continuousAt hx).eventually hψ] with x' hx' hψx'
   rw [sectionCutoffPullback_apply_of_mem he tV hV _ _ _ hx', hψx', Pi.one_apply, one_mul]
 
-/-- Near a point `y` of the chart target such that the cutoff `ψ` is `1` near `y`, the frame
-coefficients of the section `tV⁻¹ ((ψ f) • v) ∘ e` read through the chart are `f • v`. -/
+/-- Near a point {lean}`y` of the chart target such that the cutoff {lean}`ψ` is $`1` near
+{lean}`y`, the frame coefficients of the section $`\operatorname{tV}^{-1}((\psi f) \cdot v) \circ e`
+read through the chart are $`f \cdot v`. -/
 theorem sectionCutoffPullback_comp_symm_eventuallyEq {ψ : 𝓓(⟨e.target, e.open_target⟩, ℝ)}
     {y : E} (hy : y ∈ e.target) (hψ : (ψ : E → ℝ) =ᶠ[𝓝 y] 1) (v : F) (f : C^∞⟮𝓘(ℝ, E), E; ℝ⟯) :
     (fun z ↦ tV.continuousLinearMapAt ℝ (e.symm z)
@@ -158,8 +172,8 @@ theorem sectionCutoffPullback_comp_symm_eventuallyEq {ψ : 𝓓(⟨e.target, e.o
 
 omit [T2Space M] in
 include he hW in
-/-- The frame coefficients `ℓ (tW (h (e⁻¹ y)))` of a smooth section `h` of `W`, cut off by `φ`, are
-smooth on `E`. -/
+/-- The frame coefficients $`\mathcal{l}(\operatorname{tW}(h(e^{-1}(y))))` of a smooth section
+{lean}`h` of {lean}`W`, cut off by {lean}`φ`, are smooth on {lean}`E`. -/
 private theorem contMDiff_cutoffPushforwardFun (φ : 𝓓(⟨e.target, e.open_target⟩, ℝ))
     (ℓ : F' →L[ℝ] ℝ) (h : Cₛ^∞⟮𝓘(ℝ, E); F', W⟯) :
     ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞
@@ -171,10 +185,11 @@ private theorem contMDiff_cutoffPushforwardFun (φ : 𝓓(⟨e.target, e.open_ta
     e.open_target φ.contDiff.contMDiff.contMDiffOn φ.tsupport_subset
 
 include he hW in
-/-- **Pushing a section forward to a chart.** For a cutoff `φ` with compact support in the target
-of the chart `e`, a frame `tW` of `W` over the chart source and a functional `ℓ` on the model fibre,
-the smooth function `y ↦ φ(y) ℓ (tW (h (e⁻¹ y)))` on `E`, which vanishes outside the chart target,
-as a linear map `Γ(W) → C^∞(E)` in `h`. -/
+/-- *Pushing a section forward to a chart.* For a cutoff {lean}`φ` with compact support in the
+target of the chart {lean}`e`, a frame {lean}`tW` of {lean}`W` over the chart source and a
+functional {lean}`ℓ` on the model fibre, the smooth function
+$`y \mapsto \varphi(y) \mathcal{l}(\operatorname{tW}(h(e^{-1}(y))))` on {lean}`E`, which vanishes
+outside the chart target, as a linear map $`\Gamma(W) \to C^{\infty}(E)` in $`h`. -/
 def sectionCutoffPushforward (φ : 𝓓(⟨e.target, e.open_target⟩, ℝ)) (ℓ : F' →L[ℝ] ℝ) :
     Cₛ^∞⟮𝓘(ℝ, E); F', W⟯ →ₗ[ℝ] C^∞⟮𝓘(ℝ, E), E; ℝ⟯ where
   toFun h := ⟨_, contMDiff_cutoffPushforwardFun he tW hW φ ℓ h⟩
@@ -201,8 +216,9 @@ theorem sectionCutoffPushforward_apply (φ : 𝓓(⟨e.target, e.open_target⟩,
   (rfl)
 
 omit [T2Space M] in
-/-- Near a point `y` such that the cutoff `φ` is `1` near `y`, the pushforward
-`φ · ℓ (tW h ∘ e⁻¹)` is `ℓ (tW h ∘ e⁻¹)`. -/
+/-- Near a point {lean}`y` such that the cutoff {lean}`φ` is $`1` near {lean}`y`, the pushforward
+$`\varphi \cdot \mathcal{l}(\operatorname{tW}(h) \circ e^{-1})` is
+$`\mathcal{l}(\operatorname{tW}(h) \circ e^{-1})`. -/
 theorem sectionCutoffPushforward_eventuallyEq {φ : 𝓓(⟨e.target, e.open_target⟩, ℝ)} {y : E}
     (hφ : (φ : E → ℝ) =ᶠ[𝓝 y] 1) (ℓ : F' →L[ℝ] ℝ) (h : Cₛ^∞⟮𝓘(ℝ, E); F', W⟯) :
     (e.sectionCutoffPushforward he tW hW φ ℓ h : E → ℝ) =ᶠ[𝓝 y]
@@ -212,12 +228,15 @@ theorem sectionCutoffPushforward_eventuallyEq {φ : 𝓓(⟨e.target, e.open_tar
 
 /-! ### Chart compressions -/
 
-/-- The `(ℓ, v)` **entry of the chart compression** of an operator `P : Γ(V) → Γ(W)` by cutoffs
-`φ` and `ψ` with compact supports in the target of the chart `e`, in frames `tV` and `tW` over the
-chart source: the operator `f ↦ φ · ℓ (tW (P (tV⁻¹ ((ψ f) • v) ∘ e)) ∘ e⁻¹)` on the smooth
-functions on `E`, linear in `P`. With `v` running over a basis of the model fibre of `V` and `ℓ`
-over the dual basis of that of `W`, these are the entries of the matrix of `P` in the chart and the
-frames, localized on the left by `φ` and on the right by `ψ`. -/
+/-- The $`(\mathcal{l}, v)` *entry of the chart compression* of an operator
+$`P : \Gamma(V) \to \Gamma(W)` by cutoffs {lean}`φ` and {lean}`ψ` with compact supports in the
+target of the chart {lean}`e`, in frames {lean}`tV` and {lean}`tW` over the chart source: the
+operator
+$`f \mapsto \varphi \cdot \mathcal{l}(\operatorname{tW}(P(\operatorname{tV}^{-1}((\psi f) \cdot v) \circ e)) \circ e^{-1})`
+on the smooth functions on {lean}`E`, linear in $`P`. With {lean}`v` running over a basis of the
+model fibre of {lean}`V` and {lean}`ℓ` over the dual basis of that of {lean}`W`, these are the
+entries of the matrix of $`P` in the chart and the frames, localized on the left by {lean}`φ` and on
+the right by {lean}`ψ`. -/
 def sectionChartCompression (φ ψ : 𝓓(⟨e.target, e.open_target⟩, ℝ)) (ℓ : F' →L[ℝ] ℝ) (v : F) :
     (Cₛ^∞⟮𝓘(ℝ, E); F, V⟯ →ₗ[ℝ] Cₛ^∞⟮𝓘(ℝ, E); F', W⟯) →ₗ[ℝ]
       C^∞⟮𝓘(ℝ, E), E; ℝ⟯ →ₗ[ℝ] C^∞⟮𝓘(ℝ, E), E; ℝ⟯ where
@@ -245,8 +264,8 @@ section Intertwining
 
 variable {φ ψ χ : 𝓓(⟨e.target, e.open_target⟩, ℝ)}
 
-/-- Pulling back by `ψ` intertwines multiplication by `g` with multiplication by the pullback of
-`g` by a cutoff `χ` equal to `1` on the support of `ψ`. -/
+/-- Pulling back by {lean}`ψ` intertwines multiplication by {lean}`g` with multiplication by the
+pullback of {lean}`g` by a cutoff {lean}`χ` equal to $`1` on the support of {lean}`ψ`. -/
 theorem sectionCutoffPullback_smul (hχ : tsupport ψ ⊆ χ ⁻¹' {1}) (v : F)
     (g f : C^∞⟮𝓘(ℝ, E), E; ℝ⟯) :
     e.sectionCutoffPullback he tV hV ψ v (g • f) =
@@ -262,8 +281,8 @@ theorem sectionCutoffPullback_smul (hχ : tsupport ψ ⊆ χ ⁻¹' {1}) (v : F)
       ring_nf
   · simp [sectionCutoffPullback_apply_of_notMem he tV hV _ _ _ hx]
 
-/-- Pushing forward by `φ` intertwines multiplication by the pullback of `g` by a cutoff `χ` equal
-to `1` on the support of `φ` with multiplication by `g`. -/
+/-- Pushing forward by {lean}`φ` intertwines multiplication by the pullback of {lean}`g` by a cutoff
+{lean}`χ` equal to $`1` on the support of {lean}`φ` with multiplication by {lean}`g`. -/
 theorem sectionCutoffPushforward_smul (hχ : tsupport φ ⊆ χ ⁻¹' {1}) (ℓ : F' →L[ℝ] ℝ)
     (g : C^∞⟮𝓘(ℝ, E), E; ℝ⟯) (h : Cₛ^∞⟮𝓘(ℝ, E); F', W⟯) :
     e.sectionCutoffPushforward he tW hW φ ℓ (e.cutoffPullback he χ g • h) =
@@ -278,9 +297,9 @@ theorem sectionCutoffPushforward_smul (hχ : tsupport φ ⊆ χ ⁻¹' {1}) (ℓ
       show χ y = 1 from hχ (subset_tsupport _ hφ)]
     ring
 
-/-- Pulling back by `ψ` and pushing forward by `φ` intertwine multiplication by `g` with
-multiplication by the pullback of `g` by a cutoff `χ` equal to `1` on the supports of `φ` and
-`ψ`. -/
+/-- Pulling back by {lean}`ψ` and pushing forward by {lean}`φ` intertwine multiplication by
+{lean}`g` with multiplication by the pullback of {lean}`g` by a cutoff {lean}`χ` equal to $`1` on
+the supports of {lean}`φ` and {lean}`ψ`. -/
 private theorem smul_intertwining (hχ : tsupport φ ∪ tsupport ψ ⊆ χ ⁻¹' {1}) (ℓ : F' →L[ℝ] ℝ)
     (v : F) (g : C^∞⟮𝓘(ℝ, E), E; ℝ⟯) :
     (∀ f, e.sectionCutoffPullback he tV hV ψ v (g • f) =
@@ -290,9 +309,9 @@ private theorem smul_intertwining (hχ : tsupport φ ∪ tsupport ψ ⊆ χ ⁻�
   ⟨sectionCutoffPullback_smul he tV hV (subset_union_right.trans hχ) v g,
     sectionCutoffPushforward_smul he tW hW (subset_union_left.trans hχ) ℓ g⟩
 
-/-- The iterated commutator of an entry of a chart compression with `g` is the same entry of the
-compression of the iterated commutator with the pullback of `g` by a cutoff `χ` equal to `1` on the
-supports of `φ` and `ψ`. -/
+/-- The iterated commutator of an entry of a chart compression with {lean}`g` is the same entry of
+the compression of the iterated commutator with the pullback of {lean}`g` by a cutoff {lean}`χ`
+equal to $`1` on the supports of {lean}`φ` and {lean}`ψ`. -/
 theorem smulCommutator_pow_sectionChartCompression (hχ : tsupport φ ∪ tsupport ψ ⊆ χ ⁻¹' {1})
     (ℓ : F' →L[ℝ] ℝ) (v : F) (g : C^∞⟮𝓘(ℝ, E), E; ℝ⟯)
     (P : Cₛ^∞⟮𝓘(ℝ, E); F, V⟯ →ₗ[ℝ] Cₛ^∞⟮𝓘(ℝ, E); F', W⟯) (k : ℕ) :
@@ -304,9 +323,9 @@ theorem smulCommutator_pow_sectionChartCompression (hχ : tsupport φ ∪ tsuppo
 
 end Intertwining
 
-/-- **Chart compressions of differential operators between bundles.** Every entry of the chart
-compression of a differential operator `Γ(V) → Γ(W)` of order at most `m` is a differential
-operator of order at most `m` on `C^∞(E)`. -/
+/-- *Chart compressions of differential operators between bundles.* Every entry of the chart
+compression of a differential operator $`\Gamma(V) \to \Gamma(W)` of order at most {lean}`m` is a
+differential operator of order at most {lean}`m` on $`C^{\infty}(E)`. -/
 theorem sectionChartCompression_mem_differentialOperators
     (φ ψ : 𝓓(⟨e.target, e.open_target⟩, ℝ)) (ℓ : F' →L[ℝ] ℝ) (v : F)
     {P : Cₛ^∞⟮𝓘(ℝ, E); F, V⟯ →ₗ[ℝ] Cₛ^∞⟮𝓘(ℝ, E); F', W⟯} {m : ℕ}
@@ -319,8 +338,9 @@ theorem sectionChartCompression_mem_differentialOperators
   exact comp_comp_mem_differentialOperators
     (fun g ↦ ⟨_, smul_intertwining he tV hV tW hW hχ.self_of_nhdsSet ℓ v g⟩) hP
 
-/-- The `(ℓ, v)` entry of the chart compression of differential operators `Γ(V) → Γ(W)` of order at
-most `m`, as a linear map to the differential operators of order at most `m` on `C^∞(E)`. -/
+/-- The $`(\mathcal{l}, v)` entry of the chart compression of differential operators
+$`\Gamma(V) \to \Gamma(W)` of order at most {lean}`m`, as a linear map to the differential operators
+of order at most {lean}`m` on $`C^{\infty}(E)`. -/
 def sectionChartCompressionDifferentialOperators
     (φ ψ : 𝓓(⟨e.target, e.open_target⟩, ℝ)) (ℓ : F' →L[ℝ] ℝ) (v : F) (m : ℕ) :
     differentialOperators ℝ C^∞⟮𝓘(ℝ, E), M; ℝ⟯ Cₛ^∞⟮𝓘(ℝ, E); F, V⟯ Cₛ^∞⟮𝓘(ℝ, E); F', W⟯ m →ₗ[ℝ]
@@ -354,11 +374,11 @@ section PrincipalSymbol
 
 variable [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] [FiniteDimensional ℝ F]
 
-/-- **The principal symbol of a chart compression between bundles.** At a point `x` of the chart
-target, the principal symbol of the `(ℓ, v)` entry of the chart compression of `P` at a covector
-`η` is `φ(x) ψ(x)` times the coefficient along `ℓ`, in the frame `tW`, of the principal symbol of
-`P` at `e⁻¹ x` at the covector `η ∘ de`, applied to the vector of `V` with coefficients `v` in the
-frame `tV`. -/
+/-- *The principal symbol of a chart compression between bundles.* At a point {lean}`x` of the chart
+target, the principal symbol of the $`(\mathcal{l}, v)` entry of the chart compression of {lean}`P`
+at a covector {lean}`η` is $`\varphi(x) \psi(x)` times the coefficient along {lean}`ℓ`, in the frame
+{lean}`tW`, of the principal symbol of {lean}`P` at $`e^{-1} x` at the covector $`\eta \circ de`,
+applied to the vector of {lean}`V` with coefficients {lean}`v` in the frame {lean}`tV`. -/
 theorem smoothPrincipalSymbol_sectionChartCompressionDifferentialOperators
     (φ ψ : 𝓓(⟨e.target, e.open_target⟩, ℝ)) (ℓ : F' →L[ℝ] ℝ) (v : F) {m : ℕ}
     (P : differentialOperators ℝ C^∞⟮𝓘(ℝ, E), M; ℝ⟯ Cₛ^∞⟮𝓘(ℝ, E); F, V⟯
@@ -393,11 +413,12 @@ theorem smoothPrincipalSymbol_sectionChartCompressionDifferentialOperators
   simp only [map_smul, smul_eq_mul] at h
   linear_combination -h
 
-/-- **Entries of a chart compression into a line.** Let `ℓ` be an injective functional on the model
-fibre of `W`, which then has rank at most one, and let `x` be a point of the chart target with
-`φ x ≠ 0` and `ψ x ≠ 0`. The `(ℓ, v)` entry of the chart compression of `P` has nonzero principal
-symbol at `x` at a covector `η` exactly when the principal symbol of `P` at `e⁻¹ x` at the covector
-`η ∘ de` does not kill the vector of `V` with coefficients `v` in the frame `tV`. -/
+/-- *Entries of a chart compression into a line.* Let {lean}`ℓ` be an injective functional on the
+model fibre of {lean}`W`, which then has rank at most one, and let {lean}`x` be a point of the chart
+target with {lean}`φ x ≠ 0` and {lean}`ψ x ≠ 0`. The $`(\mathcal{l}, v)` entry of the chart
+compression of {lean}`P` has nonzero principal symbol at {lean}`x` at a covector {lean}`η` exactly
+when the principal symbol of {lean}`P` at $`e^{-1} x` at the covector $`\eta \circ de` does not kill
+the vector of {lean}`V` with coefficients {lean}`v` in the frame {lean}`tV`. -/
 theorem smoothPrincipalSymbol_sectionChartCompressionDifferentialOperators_ne_zero_iff
     {φ ψ : 𝓓(⟨e.target, e.open_target⟩, ℝ)} {ℓ : F' →L[ℝ] ℝ} (hℓ : Function.Injective ℓ) (v : F)
     {m : ℕ} (P : differentialOperators ℝ C^∞⟮𝓘(ℝ, E), M; ℝ⟯ Cₛ^∞⟮𝓘(ℝ, E); F, V⟯
@@ -415,11 +436,12 @@ theorem smoothPrincipalSymbol_sectionChartCompressionDifferentialOperators_ne_ze
   rw [← tW.symmL_continuousLinearMapAt (R := ℝ) (hW (e.map_target hx)) (sectionPrincipalSymbol _ _
     _ _ _), hℓ h, map_zero]
 
-/-- **Elliptic entries of a chart compression into a line.** Let `ℓ` be an injective functional on
-the model fibre of `W`, and `x` a point of the chart source with `φ (e x) ≠ 0` and `ψ (e x) ≠ 0`. If
-the principal symbol of `P` at `x` at the covector `η ∘ de` does not kill the vector of `V_x` with
-coefficients `v` in the frame `tV`, then the `(ℓ, v)` entry of the chart compression of `P` has
-nonzero principal symbol at `e x` at the covector `η`. -/
+/-- *Elliptic entries of a chart compression into a line.* Let {lean}`ℓ` be an injective functional
+on the model fibre of {lean}`W`, and {lean}`x` a point of the chart source with {lean}`φ (e x) ≠ 0`
+and {lean}`ψ (e x) ≠ 0`. If the principal symbol of {lean}`P` at {lean}`x` at the covector
+$`\eta \circ de` does not kill the vector of $`V_x` with coefficients {lean}`v` in the frame
+{lean}`tV`, then the $`(\mathcal{l}, v)` entry of the chart compression of {lean}`P` has nonzero
+principal symbol at {lean}`e x` at the covector {lean}`η`. -/
 theorem smoothPrincipalSymbol_sectionChartCompressionDifferentialOperators_ne_zero
     {φ ψ : 𝓓(⟨e.target, e.open_target⟩, ℝ)} {ℓ : F' →L[ℝ] ℝ} (hℓ : Function.Injective ℓ) {v : F}
     {m : ℕ} {P : differentialOperators ℝ C^∞⟮𝓘(ℝ, E), M; ℝ⟯ Cₛ^∞⟮𝓘(ℝ, E); F, V⟯

@@ -12,80 +12,89 @@ import TauCeti.Data.Set.InjOnUnion
 import TauCeti.Geometry.Manifold.ContMDiff.Subtype
 import TauCeti.Geometry.Manifold.Immersion.Family
 import TauCeti.Topology.Compactness.Injectivity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth families of diffeomorphisms
 
-Let `f p : M ≃ₘ^n⟮I, J⟯ N` be a family of `C^n` diffeomorphisms, `1 ≤ n`, indexed by the points
-`p` of a manifold `P`, which is jointly `C^n`: `(p, x) ↦ f p x` is `C^n` on `P × M`. Then the
-family of inverses `(p, y) ↦ (f p)⁻¹ y` is jointly `C^n` as well
-(`Diffeomorph.contMDiff_symm_family`), and the fibre-preserving map `(p, x) ↦ (p, f p x)` is a
-`C^n` diffeomorphism of `P × M` onto `P × N` (`Diffeomorph.prodCongrRight`), whose inverse is the
-map `(p, y) ↦ (p, (f p)⁻¹ y)` of the inverse family. This is the smooth counterpart of
-`Equiv.prodCongrRight`; `Diffeomorph.prodCongrLeft` is the counterpart of `Equiv.prodCongrLeft`,
-with the parameter in the second factor, `(x, p) ↦ (f p x, p)`. Smoothness of each inverse
-`(f p)⁻¹` separately does not give joint smoothness of the inverse family: the derivative of
-`(p, y) ↦ (f p)⁻¹ y` in the parameter direction also involves the parameter derivative of `f`.
-So a construction that modifies a product map fibre by fibre, through diffeomorphisms of the
-fibres depending smoothly on a parameter, yields a diffeomorphism of the total space.
+Let $`f(p)`, a $`C^n` diffeomorphism from $`M` to $`N` for the models $`I` and $`J`, be a family of
+$`C^n` diffeomorphisms, $`1 \le n`, indexed by the points $`p` of a manifold $`P`, which is jointly
+$`C^n`: $`(p, x) \mapsto f p x` is $`C^n` on $`P \times M`. Then the family of inverses
+$`(p, y) \mapsto (f p)^{-1} y` is jointly $`C^n` as well
+({forward}`Diffeomorph.contMDiff_symm_family`), and the fibre-preserving map
+$`(p, x) \mapsto (p, f p x)` is a $`C^n` diffeomorphism of $`P \times M` onto $`P \times N`
+({forward}`Diffeomorph.prodCongrRight`), whose inverse is the map
+$`(p, y) \mapsto (p, (f p)^{-1} y)` of the inverse family. This is the smooth counterpart of
+{name}`Equiv.prodCongrRight`; {forward}`Diffeomorph.prodCongrLeft` is the counterpart of
+{name}`Equiv.prodCongrLeft`, with the parameter in the second factor, $`(x, p) \mapsto (f p x, p)`.
+Smoothness of each inverse $`(f p)^{-1}` separately does not give joint smoothness of the inverse
+family: the derivative of $`(p, y) \mapsto (f p)^{-1} y` in the parameter direction also involves
+the parameter derivative of $`f`. So a construction that modifies a product map fibre by fibre,
+through diffeomorphisms of the fibres depending smoothly on a parameter, yields a diffeomorphism of
+the total space.
 
 Conversely, being a diffeomorphism is stable in smooth families with compact support: if
-`φ : P × M → N` is `C^n` near `{p₀} × M`, with `M` finite-dimensional and `N` Hausdorff, the slice
-`x ↦ φ (p₀, x)` is a diffeomorphism `f₀`, and the slices near `p₀` agree with `f₀` off a fixed
-compact set `K`, then every slice `x ↦ φ (p, x)` for `p` near `p₀` is a diffeomorphism
-(`TauCeti.eventually_exists_diffeomorph_coe_eq_of_isCompact`). Near each point `(p₀, x)` the map
-`(p, x) ↦ (p, φ (p, x))` is a local diffeomorphism, hence locally injective and locally onto.
-Compactness makes these local statements uniform on a compact neighbourhood `L` of `K` and on
-`f₀ '' K`: the slices near `p₀` are injective on `L`
-(`TauCeti.eventually_injOn_of_injOn_fst_prodMk`) and map `K` into `f₀ '' L`, so two points with
-the same image both lie in `L` unless both lie off `K`, where the slice is the injective map `f₀`.
-A point `w` off `f₀ '' K` is the image under the slice of `f₀⁻¹ w`, which lies off `K`, and the
-local inverses reach the points of the compact set `f₀ '' K`. No compactness of `M` is needed, and
-a compact `M` is the case `K = M` (`TauCeti.eventually_exists_diffeomorph_coe_eq`).
+$`\varphi : P \times M \to N` is $`C^n` near $`\{p_0\} \times M`, with $`M` finite-dimensional and
+$`N` Hausdorff, the slice $`x \mapsto \varphi (p_0, x)` is a diffeomorphism $`f_0`, and the slices
+near $`p_0` agree with $`f_0` off a fixed compact set $`K`, then every slice
+$`x \mapsto \varphi (p, x)` for $`p` near $`p_0` is a diffeomorphism
+({forward}`TauCeti.eventually_exists_diffeomorph_coe_eq_of_isCompact`). Near each point $`(p_0, x)`
+the map $`(p, x) \mapsto (p, \varphi (p, x))` is a local diffeomorphism, hence locally injective and
+locally onto. Compactness makes these local statements uniform on a compact neighbourhood $`L` of
+$`K` and on $`f_0 '' K`: the slices near $`p_0` are injective on $`L`
+({name}`TauCeti.eventually_injOn_of_injOn_fst_prodMk`) and map $`K` into $`f_0 '' L`, so two points
+with the same image both lie in $`L` unless both lie off $`K`, where the slice is the injective map
+$`f_0`. A point $`w` off $`f_0 '' K` is the image under the slice of $`f_0^{-1} w`, which lies off
+$`K`, and the local inverses reach the points of the compact set $`f_0 '' K`. No compactness of $`M`
+is needed, and a compact $`M` is the case $`K = M`
+({forward}`TauCeti.eventually_exists_diffeomorph_coe_eq`).
 
-The proof is the inverse function theorem
-(`TauCeti.isLocalDiffeomorph_of_mfderiv_eq`). For a jointly `C^n` map `φ : P × M → N`, the
-differential of `F (p, x) = (p, φ (p, x))` at `z` is block triangular,
+The proof is the inverse function theorem ({name}`TauCeti.isLocalDiffeomorph_of_mfderiv_eq`). For a
+jointly $`C^n` map $`\varphi : P \times M \to N`, the differential of
+$`F (p, x) = (p, \varphi (p, x))` at $`z` is block triangular,
 
-`(u, v) ↦ (u, A u + B v)`,
+$`(u, v) \mapsto (u, A u + B v)`,
 
-where `A` and `B` are the differentials of `φ` in the parameter and in the fibre. When `B` is
-invertible, so is this map (`ContinuousLinearMap.isInvertible_iff_of_fst_comp_eq`), with inverse
-`(u, w) ↦ (u, B⁻¹ (w - A u))`; this needs no finite-dimensionality. So `F` is a local
-diffeomorphism as soon as the differential of every slice `x ↦ φ (p, x)` is invertible
-(`TauCeti.isLocalDiffeomorph_fst_prodMk`), and a bijective local diffeomorphism is a
-diffeomorphism (`IsLocalDiffeomorph.diffeomorphOfBijective`). The global results use boundaryless
-source manifolds to apply the inverse function theorem at every point of `P × M`.
+where $`A` and $`B` are the differentials of $`\varphi` in the parameter and in the fibre. When $`B`
+is invertible, so is this map ({name}`ContinuousLinearMap.isInvertible_iff_of_fst_comp_eq`), with
+inverse $`(u, w) \mapsto (u, B^{-1}(w - A(u)))`; this needs no finite-dimensionality. So $`F` is a
+local diffeomorphism as soon as the differential of every slice $`x \mapsto \varphi (p, x)` is
+invertible ({forward}`TauCeti.isLocalDiffeomorph_fst_prodMk`), and a bijective local diffeomorphism
+is a diffeomorphism ({name}`IsLocalDiffeomorph.diffeomorphOfBijective`). The global results use
+boundaryless source manifolds to apply the inverse function theorem at every point of $`P \times M`.
 
 ## Main results
 
-* `TauCeti.isLocalDiffeomorphAt_fst_prodMk`: if `φ` is `C^n` on an open set, the map
-  `(p, x) ↦ (p, φ (p, x))` is a `C^n` local diffeomorphism at an interior point in that set
-  where the fibre differential is invertible.
-* `TauCeti.isLocalDiffeomorph_fst_prodMk`: if `φ` is `C^n` and every slice `x ↦ φ (p, x)` has
-  invertible differentials, then `(p, x) ↦ (p, φ (p, x))` is a `C^n` local diffeomorphism.
-* `TauCeti.eventually_isLocalDiffeomorph_of_isCompact`: over a finite-dimensional source, the
-  slices near a local diffeomorphism which agree with it off a fixed compact set are local
+* {forward}`TauCeti.isLocalDiffeomorphAt_fst_prodMk`: if $`\varphi` is $`C^n` on an open set, the
+  map $`(p, x) \mapsto (p, \varphi (p, x))` is a $`C^n` local diffeomorphism at an interior point in
+  that set where the fibre differential is invertible.
+* {forward}`TauCeti.isLocalDiffeomorph_fst_prodMk`: if $`\varphi` is $`C^n` and every slice
+  $`x \mapsto \varphi (p, x)` has invertible differentials, then
+  $`(p, x) \mapsto (p, \varphi (p, x))` is a $`C^n` local diffeomorphism.
+* {forward}`TauCeti.eventually_isLocalDiffeomorph_of_isCompact`: over a finite-dimensional source,
+  the slices near a local diffeomorphism which agree with it off a fixed compact set are local
   diffeomorphisms.
-* `TauCeti.eventually_exists_diffeomorph_coe_eq_of_isCompact`: over a finite-dimensional source,
-  the slices near a diffeomorphic slice which agree with it off a fixed compact set are
+* {forward}`TauCeti.eventually_exists_diffeomorph_coe_eq_of_isCompact`: over a finite-dimensional
+  source, the slices near a diffeomorphic slice which agree with it off a fixed compact set are
   diffeomorphisms.
-* `TauCeti.eventually_exists_diffeomorph_coe_eq`: over a compact finite-dimensional source, the
-  slices near a diffeomorphic slice are diffeomorphisms.
-* `TauCeti.eventually_exists_diffeomorph_comp_of_mem`: the same for a family of points of an open
-  set `W` followed by a smooth map out of `W`; near `p₀` the whole slice lies in `W`.
-* `Diffeomorph.contMDiff_symm_family`: the inverses of a jointly `C^n` family of diffeomorphisms
-  form a jointly `C^n` family.
-* `Diffeomorph.prodCongrRight`, `Diffeomorph.prodCongrLeft`: the diffeomorphisms
-  `(p, x) ↦ (p, f p x)` and `(x, p) ↦ (f p x, p)` of a jointly `C^n` family `f`.
+* {forward}`TauCeti.eventually_exists_diffeomorph_coe_eq`: over a compact finite-dimensional source,
+  the slices near a diffeomorphic slice are diffeomorphisms.
+* {forward}`TauCeti.eventually_exists_diffeomorph_comp_of_mem`: the same for a family of points of
+  an open set $`W` followed by a smooth map out of $`W`; near $`p_0` the whole slice lies in $`W`.
+* {forward}`Diffeomorph.contMDiff_symm_family`: the inverses of a jointly $`C^n` family of
+  diffeomorphisms form a jointly $`C^n` family.
+* {forward}`Diffeomorph.prodCongrRight`, {forward}`Diffeomorph.prodCongrLeft`: the diffeomorphisms
+  $`(p, x) \mapsto (p, f p x)` and $`(x, p) \mapsto (f p x, p)` of a jointly $`C^n` family $`f`.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
   Springer, 2013, Theorem 4.5 (the inverse function theorem for manifolds).
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS Colloquium
-  Publications **52**, 2012, proof of Theorem 9.4.7 (diffeomorphisms of `S² × S²` assembled from
-  families of diffeomorphisms of the fibres).
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS Colloquium
+  Publications *52*, 2012, proof of Theorem 9.4.7 (diffeomorphisms of $`S^2 \times S^2` assembled
+  from families of diffeomorphisms of the fibres).
 -/
 
 public section
@@ -149,9 +158,10 @@ theorem isLocalDiffeomorphAt_fst_prodMk {φ : P × M → N} {s : Set (P × M)} {
   exact isLocalDiffeomorphAt_of_mfderiv_eq (contMDiff_fst.contMDiffOn.prodMk hφ)
     hs hz hIz hn (he.trans hT.symm)
 
-/-- **A map with invertible fibre differentials, paired with the parameter, is a local
-diffeomorphism.** If `φ : P × M → N` is `C^n`, `1 ≤ n`, and every slice `x ↦ φ (p, x)` has
-invertible differentials, then `(p, x) ↦ (p, φ (p, x))` is a `C^n` local diffeomorphism. -/
+/-- *A map with invertible fibre differentials, paired with the parameter, is a local
+diffeomorphism.* If $`\varphi : P \times M \to N` is $`C^n`, $`1 \le n`, and every slice
+$`x \mapsto \varphi (p, x)` has invertible differentials, then $`(p, x) \mapsto (p, \varphi (p, x))`
+is a $`C^n` local diffeomorphism. -/
 theorem isLocalDiffeomorph_fst_prodMk {φ : P × M → N} (hφ : ContMDiff (I'.prod I) J n φ)
     (hn : 1 ≤ n) (hφ' : ∀ z : P × M, (mfderiv I J (fun x ↦ φ (z.1, x)) z.2).IsInvertible) :
     IsLocalDiffeomorph (I'.prod I) (I'.prod J) n fun z : P × M ↦ (z.1, φ z) :=
@@ -165,11 +175,12 @@ open Filter Function Set Topology
 variable [FiniteDimensional 𝕂 E]
 
 omit [CompleteSpace E'] [BoundarylessManifold I' P] in
-/-- **Local diffeomorphisms persist in smooth families with compact support.** Let `φ : P × M → N`
-be `C^n`, `1 ≤ n`, on an open set containing `{p₀} × K` for a closed compact subset `K` of a
-boundaryless finite-dimensional manifold `M`. If the slice `x ↦ φ (p₀, x)` is a `C^n` local
-diffeomorphism, and for `p` near `p₀` the slice `x ↦ φ (p, x)` agrees with it off `K`, then for
-every `p` near `p₀` the slice `x ↦ φ (p, x)` is a `C^n` local diffeomorphism. -/
+/-- *Local diffeomorphisms persist in smooth families with compact support.* Let
+$`\varphi : P \times M \to N` be $`C^n`, $`1 \le n`, on an open set containing $`\{p_0\} \times K`
+for a closed compact subset {lean}`K` of a boundaryless finite-dimensional manifold {lean}`M`. If
+the slice $`x \mapsto \varphi (p_0, x)` is a $`C^n` local diffeomorphism, and for $`p` near
+{lean}`p₀` the slice $`x \mapsto \varphi (p, x)` agrees with it off {lean}`K`, then for every $`p`
+near {lean}`p₀` the slice $`x \mapsto \varphi (p, x)` is a $`C^n` local diffeomorphism. -/
 theorem eventually_isLocalDiffeomorph_of_isCompact {φ : P × M → N} {s : Set (P × M)}
     (hφ : ContMDiffOn (I'.prod I) J n φ s) (hs : IsOpen s) (hn : 1 ≤ n) {p₀ : P} {K : Set M}
     (hK : IsCompact K) (hKc : IsClosed K) (hs₀ : ∀ x ∈ K, (p₀, x) ∈ s)
@@ -205,12 +216,13 @@ theorem eventually_isLocalDiffeomorph_of_isCompact {φ : P × M → N} {s : Set 
 
 variable [T2Space N]
 
-/-- **Diffeomorphisms persist in smooth families with compact support.** Let `φ : P × M → N` be
-`C^n`, `1 ≤ n`, on an open set containing `{p₀} × M`, where `M` is boundaryless and
-finite-dimensional and `N` is Hausdorff. Suppose that the slice `x ↦ φ (p₀, x)` is a
-diffeomorphism `f₀`, and that for `p` near `p₀` the slice `x ↦ φ (p, x)` agrees with `f₀` off a
-fixed compact set `K`. Then for every `p` near `p₀` the slice `x ↦ φ (p, x)` is a diffeomorphism
-as well. The manifold `M` need not be compact. -/
+/-- *Diffeomorphisms persist in smooth families with compact support.* Let
+$`\varphi : P \times M \to N` be $`C^n`, $`1 \le n`, on an open set containing $`\{p_0\} \times M`,
+where {lean}`M` is boundaryless and finite-dimensional and {lean}`N` is Hausdorff. Suppose that the
+slice $`x \mapsto \varphi (p_0, x)` is a diffeomorphism {lean}`f₀`, and that for $`p` near
+{lean}`p₀` the slice $`x \mapsto \varphi (p, x)` agrees with {lean}`f₀` off a fixed compact set
+{lean}`K`. Then for every $`p` near {lean}`p₀` the slice $`x \mapsto \varphi (p, x)` is a
+diffeomorphism as well. The manifold {lean}`M` need not be compact. -/
 theorem eventually_exists_diffeomorph_coe_eq_of_isCompact {φ : P × M → N} {s : Set (P × M)}
     (hφ : ContMDiffOn (I'.prod I) J n φ s) (hs : IsOpen s) (hn : 1 ≤ n) {p₀ : P}
     (hs₀ : ∀ x, (p₀, x) ∈ s) (f₀ : M ≃ₘ^n⟮I, J⟯ N) (hf₀ : ∀ x, φ (p₀, x) = f₀ x)
@@ -260,10 +272,11 @@ theorem eventually_exists_diffeomorph_coe_eq_of_isCompact {φ : P × M → N} {s
       hpm hpr
   exact ⟨hploc.diffeomorphOfBijective hbij, hploc.coe_diffeomorphOfBijective _⟩
 
-/-- **Diffeomorphisms persist in smooth families out of a compact manifold.** Let `φ : P × M → N`
-be `C^n`, `1 ≤ n`, on an open set containing `{p₀} × M`, where `M` is compact, boundaryless and
-finite-dimensional and `N` is Hausdorff. If the slice `x ↦ φ (p₀, x)` is a diffeomorphism, then
-for every `p` near `p₀` the slice `x ↦ φ (p, x)` is a diffeomorphism as well. -/
+/-- *Diffeomorphisms persist in smooth families out of a compact manifold.* Let
+$`\varphi : P \times M \to N` be $`C^n`, $`1 \le n`, on an open set containing $`\{p_0\} \times M`,
+where {lean}`M` is compact, boundaryless and finite-dimensional and {lean}`N` is Hausdorff. If the
+slice $`x \mapsto \varphi (p_0, x)` is a diffeomorphism, then for every $`p` near {lean}`p₀` the
+slice $`x \mapsto \varphi (p, x)` is a diffeomorphism as well. -/
 theorem eventually_exists_diffeomorph_coe_eq [CompactSpace M] {φ : P × M → N} {s : Set (P × M)}
     (hφ : ContMDiffOn (I'.prod I) J n φ s) (hs : IsOpen s) (hn : 1 ≤ n) {p₀ : P}
     (hs₀ : ∀ x, (p₀, x) ∈ s) (f₀ : M ≃ₘ^n⟮I, J⟯ N) (hf₀ : ∀ x, φ (p₀, x) = f₀ x) :
@@ -271,12 +284,13 @@ theorem eventually_exists_diffeomorph_coe_eq [CompactSpace M] {φ : P × M → N
   eventually_exists_diffeomorph_coe_eq_of_isCompact hφ hs hn hs₀ f₀ hf₀ isCompact_univ
     (.of_forall fun _ x hx ↦ absurd (mem_univ x) hx)
 
-/-- **Diffeomorphisms persist in smooth families read through an open set.** Let
-`u : P × M → X` be a `C^n` family of points of a manifold `X`, `1 ≤ n`, whose slice at `p₀` lies in
-an open set `W`, and let `ψ : W → N` be a `C^n` map such that `x ↦ ψ (u (p₀, x))` is a
-diffeomorphism `f₀`, where `M` is compact, boundaryless and finite-dimensional and `N` is
-Hausdorff. Then for every `p` near `p₀` the whole slice `u (p, ·)` lies in `W`, and
-`x ↦ ψ (u (p, x))` is a diffeomorphism. -/
+/-- *Diffeomorphisms persist in smooth families read through an open set.* Let
+$`u : P \times M \to X` be a $`C^n` family of points of a manifold {lean}`X`, $`1 \le n`, whose
+slice at {lean}`p₀` lies in an open set {lean}`W`, and let $`\psi : W \to N` be a $`C^n` map such
+that $`x \mapsto \psi (u (p_0, x))` is a diffeomorphism {lean}`f₀`, where {lean}`M` is compact,
+boundaryless and finite-dimensional and {lean}`N` is Hausdorff. Then for every $`p` near {lean}`p₀`
+the whole slice $`u (p, \cdot)` lies in {lean}`W`, and $`x \mapsto \psi (u (p, x))` is a
+diffeomorphism. -/
 theorem eventually_exists_diffeomorph_comp_of_mem [CompactSpace M] {EX HX X : Type*}
     [NormedAddCommGroup EX] [NormedSpace 𝕂 EX] [TopologicalSpace HX]
     {IX : ModelWithCorners 𝕂 EX HX} [TopologicalSpace X] [ChartedSpace HX X]
@@ -317,8 +331,9 @@ namespace Diffeomorph
 
 variable {f : P → M ≃ₘ^n⟮I, J⟯ N}
 
-/-- **The inverses of a smooth family of diffeomorphisms form a smooth family.** If
-`(p, x) ↦ f p x` is `C^n` on `P × M`, `1 ≤ n`, then so is `(p, y) ↦ (f p)⁻¹ y` on `P × N`. -/
+/-- *The inverses of a smooth family of diffeomorphisms form a smooth family.* If
+$`(p, x) \mapsto f p x` is $`C^n` on $`P \times M`, $`1 \le n`, then so is
+$`(p, y) \mapsto (f p)^{-1} y` on $`P \times N`. -/
 theorem contMDiff_symm_family (hf : ContMDiff (I'.prod I) J n fun z : P × M ↦ f z.1 z.2)
     (hn : 1 ≤ n) : ContMDiff (I'.prod J) I n fun z : P × N ↦ (f z.1).symm z.2 := by
   have hn0 : n ≠ 0 := by
@@ -335,11 +350,12 @@ theorem contMDiff_symm_family (hf : ContMDiff (I'.prod I) J n fun z : P × M ↦
       _ = e.symm z := Φ.symm_apply_apply _
   exact (contMDiff_snd.comp Φ.symm.contMDiff).congr fun z ↦ by simp [hΦ, e]
 
-/-- **A smooth family of diffeomorphisms is a diffeomorphism of the product.** For a family
-`f p : M ≃ₘ^n⟮I, J⟯ N` such that `(p, x) ↦ f p x` is `C^n` on `P × M`, `1 ≤ n`, the map
-`(p, x) ↦ (p, f p x)` is a `C^n` diffeomorphism of `P × M` onto `P × N`. Its inverse is
-`(p, y) ↦ (p, (f p)⁻¹ y)` (`Diffeomorph.prodCongrRight_symm_apply`). This is the smooth
-counterpart of `Equiv.prodCongrRight`. -/
+/-- *A smooth family of diffeomorphisms is a diffeomorphism of the product.* For a family
+{lean}`fun p ↦ (f p : M ≃ₘ^n⟮I, J⟯ N)` such that $`(p, x) \mapsto f p x` is $`C^n` on $`P \times M`,
+$`1 \le n`, the map $`(p, x) \mapsto (p, f p x)` is a $`C^n` diffeomorphism of $`P \times M` onto
+$`P \times N`. Its inverse is $`(p, y) \mapsto (p, (f p)^{-1} y)`
+({forward}`Diffeomorph.prodCongrRight_symm_apply`). This is the smooth counterpart of
+{name}`Equiv.prodCongrRight`. -/
 def prodCongrRight (f : P → M ≃ₘ^n⟮I, J⟯ N)
     (hf : ContMDiff (I'.prod I) J n fun z : P × M ↦ f z.1 z.2) (hn : 1 ≤ n) :
     (P × M) ≃ₘ^n⟮I'.prod I, I'.prod J⟯ (P × N) where
@@ -367,11 +383,12 @@ theorem prodCongrRight_symm_apply (p : P) (y : N) :
     (prodCongrRight f hf hn).symm (p, y) = (p, (f p).symm y) :=
   (rfl)
 
-/-- **A smooth family of diffeomorphisms, with the parameter in the second factor, is a
-diffeomorphism of the product.** For a family `f p : M ≃ₘ^n⟮I, J⟯ N` such that
-`(x, p) ↦ f p x` is `C^n` on `M × P`, `1 ≤ n`, the map `(x, p) ↦ (f p x, p)` is a `C^n`
-diffeomorphism of `M × P` onto `N × P`, with inverse `(y, p) ↦ ((f p)⁻¹ y, p)`. This is the smooth
-counterpart of `Equiv.prodCongrLeft`. -/
+/-- *A smooth family of diffeomorphisms, with the parameter in the second factor, is a
+diffeomorphism of the product.* For a family {lean}`fun p ↦ (f p : M ≃ₘ^n⟮I, J⟯ N)` such that
+$`(x, p) \mapsto f p x` is $`C^n` on $`M \times P`, $`1 \le n`, the map $`(x, p) \mapsto (f p x, p)`
+is a $`C^n` diffeomorphism of $`M \times P` onto $`N \times P`, with inverse
+$`(y, p) \mapsto ((f p)^{-1} y, p)`. This is the smooth counterpart of {name}`Equiv.prodCongrLeft`.
+-/
 def prodCongrLeft (f : P → M ≃ₘ^n⟮I, J⟯ N)
     (hf : ContMDiff (I.prod I') J n fun z : M × P ↦ f z.2 z.1) (hn : 1 ≤ n) :
     (M × P) ≃ₘ^n⟮I.prod I', J.prod I'⟯ (N × P) where
@@ -418,7 +435,7 @@ theorem prodCongrRight_trans_prodComm :
 section Symm
 
 /-! The inverse of a family diffeomorphism is the diffeomorphism of the inverse family; this
-needs the inverse family's hypotheses, a complete model and a boundaryless manifold `N`. -/
+needs the inverse family's hypotheses, a complete model and a boundaryless manifold $`N`. -/
 
 variable [CompleteSpace F] [BoundarylessManifold J N]
 

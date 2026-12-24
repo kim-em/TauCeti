@@ -17,37 +17,42 @@ import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 import TauCeti.Topology.Algebra.Module.Alternating.Basic
 import TauCeti.Topology.Algebra.Module.Alternating.TopDegree
 import TauCeti.Topology.FiberBundle.Separation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth bundle-valued differential forms
 
-This file packages smooth sections of the bundle of alternating maps on tangent fibres.  The
-underlying rough form remains an unbundled dependent function, while `IsSmoothBundleForm` records
-that its graph is a smooth section of the alternating bundle.  The corresponding `Submodule`
-provides the bundled carrier `SmoothBundleForm`; fixed coefficients are the `SmoothForm`
-specialization.  These carriers are the input for smooth wedge products and pullbacks.
+This file packages smooth sections of the bundle of alternating maps on tangent fibres. The
+underlying rough form remains an unbundled dependent function, while
+{forward (full := TauCeti.IsSmoothBundleForm)}`IsSmoothBundleForm` records that its graph is a
+smooth section of the alternating bundle. The corresponding {name}`Submodule` provides the bundled
+carrier {forward (full := TauCeti.SmoothBundleForm)}`SmoothBundleForm`; fixed coefficients are the
+{forward (full := TauCeti.SmoothForm)}`SmoothForm` specialization. These carriers are the input for
+smooth wedge products and pullbacks.
 
 The degree-two evaluation API below evaluates forms on ordered pairs and exposes real-valued fibres
 as alternating bilinear forms.
 
-In the trivialization at any point, the fiber coordinate of a form at `y` is the form pulled back
-along the inverse tangent trivialization at `y`
-(`FiberBundle.trivializationAt_continuousAlternatingMap_apply_snd`),
-with no chart-domain hypothesis. Hence a form is `C^n` exactly when its values on the frames of
-these trivializations are (`TauCeti.isSmoothForm_iff_forall_contMDiffAt_trivializationAt_apply`).
+In the trivialization at any point, the fiber coordinate of a form at $`y` is the form pulled back
+along the inverse tangent trivialization at $`y`
+({name}`FiberBundle.trivializationAt_continuousAlternatingMap_apply_snd`), with no chart-domain
+hypothesis. Hence a form is $`C^n` exactly when its values on the frames of these trivializations
+are ({forward}`TauCeti.isSmoothForm_iff_forall_contMDiffAt_trivializationAt_apply`).
 
 Smoothness is expressed through the total-space charts of the topological alternating bundle.  The
 module operations use Mathlib's smooth-section API, so this carrier does not require a chosen
 trivialization or a global smooth alternating-bundle instance.
 
 The fixed-coefficient section and degree-two evaluation adapters generalize the corresponding
-declarations in `TauCeti.Geometry.Manifold.TwoForm.Basic`.
+declarations in {module -checked}`TauCeti.Geometry.Manifold.TwoForm.Basic`.
 
 For degree two, use the ordered-pair evaluation to obtain the value in the fibre over a point.
-The accompanying API provides alternation, extensionality, and `C^n` smoothness after applying
-the form to `C^n` tangent fields; the fixed-coefficient section exposes the same operations in a
+The accompanying API provides alternation, extensionality, and $`C^n` smoothness after applying
+the form to $`C^n` tangent fields; the fixed-coefficient section exposes the same operations in a
 trivial bundle. On a Hausdorff manifold, two smooth forms agreeing on a dense set are equal
-(`TauCeti.SmoothBundleForm.eq_of_forall_mem_dense`).
+({forward}`TauCeti.SmoothBundleForm.eq_of_forall_mem_dense`).
 -/
 
 public section
@@ -68,8 +73,9 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   [∀ x, IsTopologicalAddGroup (V x)] [∀ x, ContinuousSMul ℝ (V x)]
   {k : ℕ}
 
-/-- A rough bundle-valued form has `C^n` regularity when its graph is a `C^n` section of the
-alternating bundle with fibres `TangentSpace I x [⋀^Fin k]→L[ℝ] V x`; `n = ∞` gives smoothness. -/
+/-- A rough bundle-valued form has $`C^n` regularity when its graph is a $`C^n` section of the
+alternating bundle with fibres continuous alternating maps in $`k` variables from
+$`\operatorname{TangentSpace}(I, x)` to $`V(x)`; $`n = \infty` gives smoothness. -/
 def IsSmoothBundleForm (I : ModelWithCorners ℝ E H) (F : Type*)
     [NormedAddCommGroup F] [NormedSpace ℝ F] (V : M → Type*)
     [∀ x, AddCommGroup (V x)] [∀ x, Module ℝ (V x)] [∀ x, TopologicalSpace (V x)]
@@ -79,7 +85,7 @@ def IsSmoothBundleForm (I : ModelWithCorners ℝ E H) (F : Type*)
   ContMDiff I (I.prod 𝓘(ℝ, E [⋀^Fin k]→L[ℝ] F)) n
     (fun x ↦ TotalSpace.mk' (E [⋀^Fin k]→L[ℝ] F) x (φ x))
 
-/-- The defining characterization of `IsSmoothBundleForm`. -/
+/-- The defining characterization of {name}`IsSmoothBundleForm`. -/
 theorem isSmoothBundleForm_def [IsManifold I 1 M] (n : WithTop ℕ∞)
     (φ : RoughBundleForm I M V k) :
     IsSmoothBundleForm (I := I) (F := F) (V := V) (k := k) n φ ↔
@@ -116,7 +122,7 @@ private lemma smoothSection_smul [IsManifold I 1 M] (c : ℝ)
   rw [isSmoothBundleForm_def]
   convert (c • sφ).contMDiff using 1
 
-/-- The submodule of smooth `V`-valued rough `k`-forms. -/
+/-- The submodule of smooth {lean}`V`-valued rough {lean}`k`-forms. -/
 def smoothBundleForms (I : ModelWithCorners ℝ E H) [IsManifold I 1 M] (F : Type*)
     [NormedAddCommGroup F] [NormedSpace ℝ F]
     (V : M → Type*) [∀ x, AddCommGroup (V x)] [∀ x, Module ℝ (V x)]
@@ -129,31 +135,37 @@ def smoothBundleForms (I : ModelWithCorners ℝ E H) [IsManifold I 1 M] (F : Typ
   add_mem' := fun hφ hψ ↦ smoothSection_add (I := I) (V := V) (k := k) hφ hψ
   smul_mem' := fun c _φ hφ ↦ smoothSection_smul (I := I) (V := V) (k := k) c hφ
 
-/-- Membership in `smoothBundleForms` is exactly smoothness of the corresponding section. -/
+/-- Membership in {name}`smoothBundleForms` is exactly smoothness of the corresponding section. -/
 @[simp] theorem mem_smoothBundleForms [IsManifold I 1 M] {φ : RoughBundleForm I M V k} :
     φ ∈ smoothBundleForms (I := I) F V k ↔
       IsSmoothBundleForm (I := I) (F := F) (V := V) (k := k) (n := ∞) φ :=
   Iff.rfl
 
-/-- A smooth real manifold is a `C¹` manifold. This instance is already derivable via Mathlib's
-`ENat.LEInfty` instance or Tau Ceti's shortcuts `IsManifold.one_of_two`,
-`IsManifold.two_of_three`, and `IsManifold.three_of_infty`
-(`TauCeti.Geometry.Manifold.IsManifold.Basic`); this high-priority copy fixes which term instance
-search returns, so that every `IsManifold I 1 M` found from `[IsManifold I ∞ M]` is the same short
-term. In particular the `C¹` structure inside `SmoothTwoForm I M` and the one found for
-`SmoothForm.mpullback` agree syntactically, and unification compares them without unfolding the
-abbreviation `SmoothForm`. It lives in this module rather than
-`TauCeti.Geometry.Manifold.IsManifold.Basic` so that it applies only in modules that transitively
-import smooth forms (for real models `ModelWithCorners ℝ E H`), leaving modules that import
-`IsManifold.Basic` without smooth forms unaffected (where product and `Opens` instances are ordered
-at default priority); in every downstream importer it is an unscoped global high-priority instance
-taking precedence over the `∞ → 3 → 2 → 1` chain and other lower-priority `IsManifold I 1 M`
-instances. -/
+/-- A smooth real manifold is a $`C^1` manifold. This instance is already derivable via Mathlib's
+{name}`ENat.LEInfty` instance or Tau Ceti's shortcuts
+{name (scope := "TauCeti.Geometry.Manifold.IsManifold.Basic")}`IsManifold.one_of_two`,
+{name (scope := "TauCeti.Geometry.Manifold.IsManifold.Basic")}`IsManifold.two_of_three`, and
+{name (scope := "TauCeti.Geometry.Manifold.IsManifold.Basic")}`IsManifold.three_of_infty`
+({module -checked}`TauCeti.Geometry.Manifold.IsManifold.Basic`); this high-priority copy fixes
+which term instance search returns, so that every {lean}`IsManifold I 1 M` found from an
+{lean}`IsManifold I ∞ M` instance is the same short term. In particular the $`C^1` structure
+inside {name (scope := "TauCeti.Geometry.Manifold.TwoForm.Basic")}`TauCeti.SmoothTwoForm` (at
+{lean}`I` and {lean}`M`) and the one found for
+{name (scope := "TauCeti.Geometry.Manifold.DifferentialForm.Pullback.Smooth")}`TauCeti.SmoothForm.mpullback`
+agree syntactically, and unification compares them without unfolding the abbreviation
+{forward (full := TauCeti.SmoothForm)}`SmoothForm`. It lives in this module rather than
+{module -checked}`TauCeti.Geometry.Manifold.IsManifold.Basic` so that it applies only in modules
+that transitively import smooth forms (for real models {lean}`ModelWithCorners ℝ E H`), leaving
+modules that import {module -checked}`TauCeti.Geometry.Manifold.IsManifold.Basic` without smooth
+forms unaffected (where product and {name (full := TopologicalSpace.Opens)}`Opens` instances are
+ordered at default priority); in every downstream importer it is an unscoped global high-priority
+instance taking precedence over the $`\infty \to 3 \to 2 \to 1` chain and other lower-priority
+{lean}`IsManifold I 1 M` instances. -/
 instance (priority := high) _root_.IsManifold.one_of_infty [IsManifold I ∞ M] :
     IsManifold I 1 M :=
   inferInstance
 
-/-- A smooth bundle-valued differential `k`-form. -/
+/-- A smooth bundle-valued differential {lean}`k`-form. -/
 abbrev SmoothBundleForm (I : ModelWithCorners ℝ E H) (F : Type*)
     [NormedAddCommGroup F] [NormedSpace ℝ F] (V : M → Type*)
     [∀ x, AddCommGroup (V x)] [∀ x, Module ℝ (V x)] [∀ x, TopologicalSpace (V x)]
@@ -311,8 +323,8 @@ end SmoothBundleForm
 
 section Equiv
 
-/-- The `ℝ`-linear equivalence between smooth bundle-valued differential forms and smooth sections
-of the alternating tangent bundle. -/
+/-- The $`\mathbb{R}`-linear equivalence between smooth bundle-valued differential forms and smooth
+sections of the alternating tangent bundle. -/
 def SmoothBundleForm.toContMDiffSectionEquiv {E H M : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [TopologicalSpace M]
     [ChartedSpace H M] (F : Type*) [NormedAddCommGroup F] [NormedSpace ℝ F] (V : M → Type*)
@@ -330,7 +342,8 @@ def SmoothBundleForm.toContMDiffSectionEquiv {E H M : Type*} [NormedAddCommGroup
   left_inv := SmoothBundleForm.ofContMDiffSection_toContMDiffSection
   right_inv := SmoothBundleForm.toContMDiffSection_ofContMDiffSection
 
-/-- Evaluating `SmoothBundleForm.toContMDiffSectionEquiv` gives `toContMDiffSection`. -/
+/-- Evaluating {name}`SmoothBundleForm.toContMDiffSectionEquiv` gives
+{name}`SmoothBundleForm.toContMDiffSection`. -/
 @[simp]
 theorem SmoothBundleForm.toContMDiffSectionEquiv_apply {E H M : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace M]
@@ -341,8 +354,8 @@ theorem SmoothBundleForm.toContMDiffSectionEquiv_apply {E H M : Type*} [NormedAd
     {k : ℕ} (φ : SmoothBundleForm I F V k) :
     SmoothBundleForm.toContMDiffSectionEquiv I F V k φ = φ.toContMDiffSection := (rfl)
 
-/-- Evaluating the inverse of `SmoothBundleForm.toContMDiffSectionEquiv` gives
-`ofContMDiffSection`. -/
+/-- Evaluating the inverse of {name}`SmoothBundleForm.toContMDiffSectionEquiv` gives
+{name}`SmoothBundleForm.ofContMDiffSection`. -/
 @[simp]
 theorem SmoothBundleForm.toContMDiffSectionEquiv_symm_apply {E H M : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace M]
@@ -517,8 +530,8 @@ section Evaluation
 variable {E' H' N : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [TopologicalSpace H']
   {I' : ModelWithCorners ℝ E' H'} [TopologicalSpace N] [ChartedSpace H' N]
 
-/-- Evaluating a smooth bundle-valued two-form on two tangent fields along a map, both `C^n` at
-`y₀`, is `C^n` at `y₀`. -/
+/-- Evaluating a smooth bundle-valued two-form on two tangent fields along a map, both $`C^n` at
+{lean}`y₀`, is $`C^n` at {lean}`y₀`. -/
 theorem contMDiffAt_eval₂ {n : WithTop ℕ∞} [ENat.LEInfty n]
     (φ : SmoothBundleForm I F V 2) {b : N → M}
     {U W : ∀ y : N, TangentSpace I (b y)} {y₀ : N}
@@ -551,8 +564,8 @@ theorem contMDiffAt_eval₂ {n : WithTop ℕ∞} [ENat.LEInfty n]
   funext i
   fin_cases i <;> rfl
 
-/-- Evaluating a smooth bundle-valued two-form on two `C^n` tangent fields along a `C^n` map is
-`C^n`. -/
+/-- Evaluating a smooth bundle-valued two-form on two $`C^n` tangent fields along a $`C^n` map is
+$`C^n`. -/
 theorem contMDiff_eval₂ {n : WithTop ℕ∞} [ENat.LEInfty n]
     (φ : SmoothBundleForm I F V 2) {b : N → M}
     {U W : ∀ y : N, TangentSpace I (b y)}
@@ -570,7 +583,7 @@ end SmoothBundleForm
 
 section FixedCoefficients
 
-/-- A fixed-coefficient rough form is `C^n` when it is a `C^n` section of the existing
+/-- A fixed-coefficient rough form is $`C^n` when it is a $`C^n` section of the existing
 alternating tangent bundle. Degree and coefficient space are inferred from the form. -/
 def IsSmoothForm (I : ModelWithCorners ℝ E H) [IsManifold I 1 M]
     (n : WithTop ℕ∞) (φ : RoughForm I M F k) : Prop :=
@@ -624,14 +637,14 @@ theorem IsSmoothForm.smul [IsManifold I 1 M] {n : WithTop ℕ∞}
   rw [isSmoothForm_def]
   exact hφ.contMDiff.const_smul_section
 
-/-- Multiplication by a scalar `C^n` function preserves the regularity of a rough form. -/
+/-- Multiplication by a scalar $`C^n` function preserves the regularity of a rough form. -/
 theorem IsSmoothForm.fun_smul [IsManifold I 1 M] {n : WithTop ℕ∞}
     {φ : RoughForm I M F k} (hφ : IsSmoothForm I n φ) {f : M → ℝ}
     (hf : ContMDiff I 𝓘(ℝ, ℝ) n f) : IsSmoothForm I n (fun x ↦ f x • φ x) := by
   rw [isSmoothForm_def]
   exact hf.smul_section hφ.contMDiff
 
-/-- A `C^n` form is `C^m` for every `m ≤ n`. -/
+/-- A $`C^n` form is $`C^m` for every $`m \le n`. -/
 theorem IsSmoothForm.of_le [IsManifold I 1 M] {m n : WithTop ℕ∞} {φ : RoughForm I M F k}
     (hφ : IsSmoothForm I n φ) (hmn : m ≤ n) : IsSmoothForm I m φ :=
   (isSmoothForm_def m φ).mpr (hφ.contMDiff.of_le hmn)
@@ -644,16 +657,16 @@ theorem RoughForm.isSmoothForm_cast_iff [IsManifold I 1 M] {m n : ℕ} (h : m = 
   subst h
   rfl
 
-/-- Multiplying a `C^n` form by a continuous scalar function gives a continuous (`C^0`) form. -/
+/-- Multiplying a $`C^n` form by a continuous scalar function gives a continuous ($`C^0`) form. -/
 theorem IsSmoothForm.fun_smul_of_continuous [IsManifold I 1 M] {n : WithTop ℕ∞}
     {φ : RoughForm I M F k} (hφ : IsSmoothForm I n φ) {f : M → ℝ} (hf : Continuous f) :
     IsSmoothForm I 0 (fun x ↦ f x • φ x) :=
   (hφ.of_le bot_le).fun_smul (contMDiff_zero_iff.2 hf)
 
-/-- **Smoothness of a form read in tangent trivializations**: for a finite-dimensional model
-space, a form is `C^n` exactly when, near each point `x`, its values on the frame
-`e.symmL y ∘ v` of the tangent trivialization `e` at `x`, for each fixed tuple `v` of model
-vectors, are `C^n` at `x`. -/
+/-- *Smoothness of a form read in tangent trivializations*: for a finite-dimensional model
+space, a form is $`C^n` exactly when, near each point $`x`, its values on the frame
+$`e^{-1}_y \circ v` of the tangent trivialization $`e` at $`x`, for each fixed tuple $`v` of model
+vectors, are $`C^n` at $`x`. -/
 theorem isSmoothForm_iff_forall_contMDiffAt_trivializationAt_apply [IsManifold I 1 M]
     [FiniteDimensional ℝ E]
     {n : WithTop ℕ∞} {φ : RoughForm I M F k} :
@@ -672,7 +685,7 @@ theorem IsSmoothForm.mem_smoothBundleForms [IsManifold I 1 M] {φ : RoughForm I 
   TauCeti.mem_smoothBundleForms.mpr
     ((isSmoothBundleForm_def ∞ φ).mpr ((isSmoothForm_def ∞ φ).mp hφ))
 
-/-- A smooth fixed-coefficient differential `k`-form. -/
+/-- A smooth fixed-coefficient differential {lean}`k`-form. -/
 abbrev SmoothForm (I : ModelWithCorners ℝ E H) (M : Type*) [TopologicalSpace M]
     [ChartedSpace H M] [IsManifold I 1 M] (F : Type*)
     [NormedAddCommGroup F] [NormedSpace ℝ F] (k : ℕ) : Type _ :=
@@ -780,14 +793,14 @@ theorem toContMDiffSection_injective {k : ℕ} :
           (fun x : M ↦ TangentSpace I x [⋀^Fin k]→L[ℝ] F)) :=
   SmoothBundleForm.toContMDiffSection_injective
 
-/-- Evaluating `SmoothBundleForm.toContMDiffSectionEquiv` on a fixed-coefficient smooth form
-gives `SmoothForm.toContMDiffSection`. -/
+/-- Evaluating {name}`SmoothBundleForm.toContMDiffSectionEquiv` on a fixed-coefficient smooth form
+gives {name}`SmoothForm.toContMDiffSection`. -/
 theorem toContMDiffSectionEquiv_apply {k : ℕ} (φ : SmoothForm I M F k) :
     SmoothBundleForm.toContMDiffSectionEquiv I F (Bundle.Trivial M F) k φ =
       φ.toContMDiffSection := (rfl)
 
-/-- Evaluating the inverse of `SmoothBundleForm.toContMDiffSectionEquiv` on a fixed-coefficient
-smooth section gives `SmoothForm.ofContMDiffSection`. -/
+/-- Evaluating the inverse of {name}`SmoothBundleForm.toContMDiffSectionEquiv` on a
+fixed-coefficient smooth section gives {name}`SmoothForm.ofContMDiffSection`. -/
 theorem toContMDiffSectionEquiv_symm_apply {k : ℕ}
     (s : ContMDiffSection I (E [⋀^Fin k]→L[ℝ] F) ∞
       (fun x : M ↦ TangentSpace I x [⋀^Fin k]→L[ℝ] F)) :
@@ -848,15 +861,15 @@ theorem coe_funSMulₗ {k : ℕ} (g : C^∞⟮I, M; ℝ⟯) (φ : SmoothForm I M
     (funSMulₗ g φ : RoughForm I M F k) = fun x ↦ g x • φ.val x :=
   (rfl)
 
-/-- The product `g φ` of a smooth form with a smooth function is supported in the support of
-`g`. -/
+/-- The product $`g \varphi` of a smooth form with a smooth function is supported in the support of
+{lean}`g`. -/
 theorem tsupport_funSMulₗ_subset_left {k : ℕ} (g : C^∞⟮I, M; ℝ⟯) (φ : SmoothForm I M F k) :
     _root_.tsupport (α := E [⋀^Fin k]→L[ℝ] F) (funSMulₗ g φ).val ⊆ _root_.tsupport g := by
   rw [coe_funSMulₗ]
   exact tsupport_smul_subset_left _ _
 
-/-- Multiplying twice by the members of a partition by squares, `∑ₐ Jₐ² = 1`, and summing gives
-back the form: `∑ₐ Jₐ (Jₐ φ) = φ`. -/
+/-- Multiplying twice by the members of a partition by squares, $`\sum_a J_a^2 = 1`, and summing
+gives back the form: $`\sum_a J_a (J_a \varphi) = \varphi`. -/
 theorem sum_funSMulₗ_funSMulₗ {ι : Type*} [Fintype ι] {J : ι → C^∞⟮I, M; ℝ⟯}
     (hJ : ∀ x, ∑ a, J a x ^ 2 = 1) {k : ℕ} (φ : SmoothForm I M F k) :
     ∑ a, funSMulₗ (J a) (funSMulₗ (J a) φ) = φ := by
@@ -865,8 +878,8 @@ theorem sum_funSMulₗ_funSMulₗ {ι : Type*} [Fintype ι] {J : ι → C^∞⟮
   simp only [Submodule.coe_sum, Finset.sum_apply, coe_funSMulₗ, smul_smul, ← Finset.sum_smul,
     ← sq, hJ, one_smul]
 
-/-- Multiplying a smooth section of the bundle of `F`-valued `k`-forms by a smooth function
-multiplies the corresponding smooth form by it. -/
+/-- Multiplying a smooth section of the bundle of {lean}`F`-valued {lean}`k`-forms by a smooth
+function multiplies the corresponding smooth form by it. -/
 @[simp]
 theorem _root_.TauCeti.SmoothBundleForm.ofContMDiffSection_smul_eq_funSMulₗ
     (g : C^∞⟮I, M; ℝ⟯)
@@ -883,7 +896,8 @@ theorem eq_zero_of_finrank_lt [FiniteDimensional ℝ E] (h : Module.finrank ℝ 
   Subtype.ext <| funext fun x ↦ ContinuousAlternatingMap.eq_zero_of_finrank_lt (φ.val x)
     (by rwa [Fintype.card_fin])
 
-/-- The constant smooth form whose value is the alternating map `A` in model-space coordinates. -/
+/-- The constant smooth form whose value is the alternating map {lean}`A` in model-space
+coordinates. -/
 def const {V F : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
     [NormedAddCommGroup F] [NormedSpace ℝ F] {k : ℕ}
     (A : V [⋀^Fin k]→L[ℝ] F) :
@@ -920,7 +934,7 @@ def const {V F : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
       rw [hcoord]
       exact contMDiffAt_const⟩
 
-/-- The underlying rough form of `const A` is `A` transported to each tangent fibre. -/
+/-- The underlying rough form of {lean}`const A` is {lean}`A` transported to each tangent fibre. -/
 theorem const_toRoughForm {V F : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
     [NormedAddCommGroup F] [NormedSpace ℝ F] {k : ℕ}
     (A : V [⋀^Fin k]→L[ℝ] F) :
@@ -946,11 +960,11 @@ theorem const_apply_one {V F : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
   simp only [const_apply, NormedSpace.fromTangentSpace_apply (𝕜 := ℝ), Matrix.cons_val_fin_one]
   exact congrArg A (funext fun i ↦ (Matrix.cons_val_fin_one v ![] i).symm)
 
-/-- The coordinate one-form `dz` of the real line. -/
+/-- The coordinate one-form $`dz` of the real line. -/
 def realLineCoordForm : SmoothForm 𝓘(ℝ) ℝ ℝ 1 :=
   const (ContinuousAlternatingMap.ofSubsingleton ℝ ℝ ℝ 0 (ContinuousLinearMap.id ℝ ℝ))
 
-/-- The coordinate one-form `dz` of the real line sends a tangent vector to itself. -/
+/-- The coordinate one-form $`dz` of the real line sends a tangent vector to itself. -/
 @[simp]
 theorem realLineCoordForm_apply (z : ℝ) (v : Fin 1 → TangentSpace 𝓘(ℝ) z) :
     realLineCoordForm.val z v = v 0 := by
@@ -964,9 +978,9 @@ section Evaluation
 variable {E' H' N : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [TopologicalSpace H']
   {I' : ModelWithCorners ℝ E' H'} [TopologicalSpace N] [ChartedSpace H' N]
 
-/-- Evaluating a smooth degree-two form on two `C^n` tangent fields along a `C^n` map is `C^n`.
+/-- Evaluating a smooth degree-two form on two $`C^n` tangent fields along a $`C^n` map is $`C^n`.
 
-This is the trivial-bundle specialization of `SmoothBundleForm.contMDiff_eval₂`. -/
+This is the trivial-bundle specialization of {name}`SmoothBundleForm.contMDiff_eval₂`. -/
 lemma contMDiff_apply {n : WithTop ℕ∞} [ENat.LEInfty n]
     (form : SmoothForm I M F 2)
     {b : N → M}
@@ -983,7 +997,7 @@ lemma contMDiff_apply {n : WithTop ℕ∞} [ENat.LEInfty n]
 end Evaluation
 
 /-- Evaluating a degree-two form at two equal points agrees after identifying their tangent spaces
-by `tangentSpaceCast`. -/
+by {name}`tangentSpaceCast`. -/
 theorem eval₂_tangentSpaceCast (φ : SmoothForm I M F 2) {x y : M} (h : x = y)
     (v w : TangentSpace I x) :
     φ.eval₂ y (tangentSpaceCast I x y v) (tangentSpaceCast I x y w) = φ.eval₂ x v w := by
@@ -993,9 +1007,10 @@ theorem eval₂_tangentSpaceCast (φ : SmoothForm I M F 2) {x y : M} (h : x = y)
 
 /-- The algebraic bilinear form represented by the value of a real degree-two smooth form.
 
-This generalizes `SmoothTwoForm.bilinFormAt` from
-`TauCeti.Geometry.Manifold.TwoForm.Basic`.  The view interoperates with APIs phrased in terms of
-`LinearMap.BilinForm`, including the symplectic constructions. -/
+This generalizes
+{name (scope := "TauCeti.Geometry.Manifold.TwoForm.Basic")}`TauCeti.SmoothTwoForm.bilinFormAt` from
+{module -checked}`TauCeti.Geometry.Manifold.TwoForm.Basic`. The view interoperates with APIs phrased
+in terms of {name}`LinearMap.BilinForm`, including the symplectic constructions. -/
 def bilinFormAt (φ : SmoothForm I M ℝ 2) (x : M) :
     LinearMap.BilinForm ℝ (TangentSpace I x) :=
   MultilinearMap.toBilinMap (φ.val x).toMultilinearMap

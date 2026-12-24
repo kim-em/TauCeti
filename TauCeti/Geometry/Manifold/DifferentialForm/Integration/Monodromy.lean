@@ -10,51 +10,60 @@ public import TauCeti.Geometry.Manifold.DifferentialForm.LocalPrimitive.Basic
 public import TauCeti.Geometry.Manifold.Topology
 public import Mathlib.Topology.Homotopy.Lifting
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Integrals of `1`-forms with local primitives along continuous paths
+# Integrals of $`1`-forms with local primitives along continuous paths
 
-A `1`-form `φ` *has local primitives* when every point lies in an open set carrying a primitive of
-`φ` (`TauCeti.IsPrimitiveOn`). Such a form can be integrated along every continuous path, with no
-regularity of the form, of the path or of the coefficients: the projection of the space
-`TauCeti.PrimitiveSpace φ` of points and values is then a covering map, and the integral
-`TauCeti.monodromyIntegral φ γ` of `φ` along a path `γ` is the change of value along a lift of `γ`
-to this covering. It is built from values of primitives and never from a derivative of the path.
+A $`1`-form $`\varphi` _has local primitives_ when every point lies in an open set carrying a
+primitive of $`\varphi` ({name}`TauCeti.IsPrimitiveOn`). Such a form can be integrated along every
+continuous path, with no regularity of the form, of the path or of the coefficients: the projection
+of the space {forward_lean (ns := TauCeti)}`PrimitiveSpace φ` of points and values is then a
+covering map, and the integral {forward_lean (ns := TauCeti)}`monodromyIntegral φ γ` of $`\varphi`
+along a path $`\gamma` is the change of value along a lift of $`\gamma` to this covering. It is
+built from values of primitives and never from a derivative of the path.
 
-The integral does not depend on the lift (`TauCeti.monodromyIntegral_eq_sub`). It is the sum of the
-increments of local primitives along any subdivision of the parameter interval into pieces mapped
-into their domains (`TauCeti.monodromyIntegral_eq_sum`), additive under concatenation, negated under
-reversal, invariant under homotopy relative to the endpoints, and natural under differentiable maps.
-For a continuous form with complete coefficients it is the line integral `TauCeti.pathIntegral`
-along `C¹` curves (`TauCeti.monodromyIntegral_eq_pathIntegral`). On a connected manifold a form with
-local primitives has a global primitive exactly when its integrals along loops at a base point
-vanish (`TauCeti.exists_isPrimitiveOn_univ_iff_forall_monodromyIntegral_eq_zero`).
+The integral does not depend on the lift ({forward}`TauCeti.monodromyIntegral_eq_sub`). It is the
+sum of the increments of local primitives along any subdivision of the parameter interval into
+pieces mapped into their domains ({forward}`TauCeti.monodromyIntegral_eq_sum`), additive under
+concatenation, negated under reversal, invariant under homotopy relative to the endpoints, and
+natural under differentiable maps. For a continuous form with complete coefficients it is the line
+integral {name}`TauCeti.pathIntegral` along $`C^1` curves
+({forward}`TauCeti.monodromyIntegral_eq_pathIntegral`). On a connected manifold a form with local
+primitives has a global primitive exactly when its integrals along loops at a base point vanish
+({forward}`TauCeti.exists_isPrimitiveOn_univ_iff_forall_monodromyIntegral_eq_zero`).
 
-Only a `C¹` manifold over a real model with corners is used: neither finite dimensionality, the
-Hausdorff property nor completeness of the coefficients. For closed `C¹` forms on finite-dimensional
-Hausdorff manifolds with complete coefficients, where the local primitives come from the Poincaré
-lemma, the integral is `TauCeti.pathClassIntegral` (`TauCeti.monodromyIntegral_eq_pathClassIntegral`
-in `TauCeti.Geometry.Manifold.DeRham.Period`).
+Only a $`C^1` manifold over a real model with corners is used: neither finite dimensionality, the
+Hausdorff property nor completeness of the coefficients. For closed $`C^1` forms on
+finite-dimensional Hausdorff manifolds with complete coefficients, where the local primitives come
+from the Poincaré lemma, the integral is
+{name (scope := "TauCeti.Geometry.Manifold.DeRham.Period")}`TauCeti.pathClassIntegral`
+({name (scope := "TauCeti.Geometry.Manifold.DeRham.Period")}`TauCeti.monodromyIntegral_eq_pathClassIntegral`
+in {module -checked}`TauCeti.Geometry.Manifold.DeRham.Period`).
 
 ## Main declarations
 
-* `TauCeti.monodromyIntegral φ γ`: the integral of a `1`-form with local primitives along a
-  continuous path.
-* `TauCeti.monodromyIntegral_eq_sub`: it is the change of value along any continuous lift.
-* `TauCeti.monodromyIntegral_eq_sum`: it is the sum of the increments of local primitives along a
-  subdivision.
-* `TauCeti.monodromyIntegral_trans`, `TauCeti.monodromyIntegral_symm`,
-  `TauCeti.monodromyIntegral_eq_of_homotopic`, `TauCeti.monodromyIntegral_mpullback`:
-  concatenation, reversal, homotopy invariance and naturality.
-* `TauCeti.monodromyIntegral_eq_pathIntegral`: agreement with line integrals along `C¹` curves.
-* `TauCeti.exists_isPrimitiveOn_univ_iff_forall_monodromyIntegral_eq_zero`: global primitives and
-  loop integrals.
+* {forward_lean (ns := TauCeti)}`monodromyIntegral φ γ`: the integral of a $`1`-form with local
+  primitives along a continuous path.
+* {forward}`TauCeti.monodromyIntegral_eq_sub`: it is the change of value along any continuous lift.
+* {forward}`TauCeti.monodromyIntegral_eq_sum`: it is the sum of the increments of local primitives
+  along a subdivision.
+* {forward}`TauCeti.monodromyIntegral_trans`, {forward}`TauCeti.monodromyIntegral_symm`,
+  {forward}`TauCeti.monodromyIntegral_eq_of_homotopic`,
+  {forward}`TauCeti.monodromyIntegral_mpullback`: concatenation, reversal, homotopy invariance and
+  naturality.
+* {forward}`TauCeti.monodromyIntegral_eq_pathIntegral`: agreement with line integrals along $`C^1`
+  curves.
+* {forward}`TauCeti.exists_isPrimitiveOn_univ_iff_forall_monodromyIntegral_eq_zero`: global
+  primitives and loop integrals.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Chapter 11, section *Conservative
+* John M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Chapter 11, section *Conservative
   Covector Fields*.
-* Allen Hatcher, *Algebraic Topology*, Propositions 1.30 (homotopy lifting) and 1.34 (uniqueness
+* Allen Hatcher, _Algebraic Topology_, Propositions 1.30 (homotopy lifting) and 1.34 (uniqueness
   of lifts).
 -/
 
@@ -73,10 +82,11 @@ variable {E H M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topologic
   {φ : RoughForm I M F 1} {g : M → F} {U : Set M} {x y z : M}
 
 open Classical in
-/-- The integral of a `1`-form `φ` along a continuous path `γ` from `x` to `y`: when every point
-lies in an open set carrying a primitive of `φ`, the value at the end of the lift of `γ` to the
-covering space `TauCeti.PrimitiveSpace φ` of local primitives which starts at `x` with value `0`.
-It is `0` when `φ` does not have local primitives. -/
+/-- The integral of a $`1`-form {lean}`φ` along a continuous path {lean}`γ` from {lean}`x` to
+{lean}`y`: when every point lies in an open set carrying a primitive of {lean}`φ`, the value at the
+end of the lift of {lean}`γ` to the covering space {lean}`TauCeti.PrimitiveSpace φ` of local
+primitives which starts at {lean}`x` with value $`0`. It is $`0` when {lean}`φ` does not have local
+primitives. -/
 def monodromyIntegral (φ : RoughForm I M F 1) (γ : Path x y) : F :=
   if hφ : ∀ z, ∃ g : M → F, ∃ U, z ∈ U ∧ IsPrimitiveOn φ g U then
     PrimitiveSpace.value φ
@@ -84,14 +94,14 @@ def monodromyIntegral (φ : RoughForm I M F 1) (γ : Path x y) : F :=
         γ.toContinuousMap (PrimitiveSpace.graph φ 0 x) (by simp) 1)
   else 0
 
-/-- The integral of a form without local primitives is `0` by convention. -/
+/-- The integral of a form without local primitives is $`0` by convention. -/
 theorem monodromyIntegral_undef (hφ : ¬∀ z, ∃ g : M → F, ∃ U, z ∈ U ∧ IsPrimitiveOn φ g U)
     (γ : Path x y) : monodromyIntegral φ γ = 0 :=
   dite_eq_right hφ
 
-/-- **The integral is the change of value along any lift.** If `Γ` is a continuous lift of the
-path `γ` to the covering space of local primitives of `φ`, the integral of `φ` along `γ` is the
-change of the value of `Γ`. -/
+/-- *The integral is the change of value along any lift.* If {lean}`Γ` is a continuous lift of the
+path {lean}`γ` to the covering space of local primitives of {lean}`φ`, the integral of {lean}`φ`
+along {lean}`γ` is the change of the value of {lean}`Γ`. -/
 theorem monodromyIntegral_eq_sub (hφ : ∀ z, ∃ g : M → F, ∃ U, z ∈ U ∧ IsPrimitiveOn φ g U)
     {γ : Path x y} {Γ : unitInterval → PrimitiveSpace φ} (hΓ : Continuous Γ)
     (hΓγ : ∀ t, PrimitiveSpace.proj φ (Γ t) = γ t) :
@@ -107,8 +117,8 @@ theorem monodromyIntegral_eq_sub (hφ : ∀ z, ∃ g : M → F, ∃ U, z ∈ U �
   rw [monodromyIntegral, dite_eq_left hφ, ← h]
   simp [Γ', sub_eq_add_neg]
 
-/-- **Integration inside the domain of a primitive.** The integral of `φ` along a path inside the
-domain `U` of a primitive `g` of `φ` is the increment of `g`. -/
+/-- *Integration inside the domain of a primitive.* The integral of {lean}`φ` along a path inside
+the domain {lean}`U` of a primitive {lean}`g` of {lean}`φ` is the increment of {lean}`g`. -/
 theorem IsPrimitiveOn.monodromyIntegral_eq_sub
     (hφ : ∀ z, ∃ g : M → F, ∃ U, z ∈ U ∧ IsPrimitiveOn φ g U) (hg : IsPrimitiveOn φ g U)
     {γ : Path x y} (hγU : ∀ t, γ t ∈ U) : monodromyIntegral φ γ = g y - g x := by
@@ -118,10 +128,11 @@ theorem IsPrimitiveOn.monodromyIntegral_eq_sub
     fun t ↦ PrimitiveSpace.proj_graph (γ t)]
   simp
 
-/-- **Integration along a subdivision.** If `0 = t₀, t₁, …, tₙ = 1` subdivide the parameter
-interval so that `γ` maps the interval between `tᵢ` and `tᵢ₊₁` into the domain of a primitive `gᵢ`
-of `φ`, then the integral of `φ` along `γ` is the sum of the increments of the `gᵢ`. The choice of
-the primitives does not matter, and the `tᵢ` need not be monotone. -/
+/-- *Integration along a subdivision.* If $`0 = t_0, t_1, \ldots, t_n = 1` subdivide the parameter
+interval so that {lean}`γ` maps the interval between $`t_i` and $`t_{i+1}` into the domain of a
+primitive $`g_i` of {lean}`φ`, then the integral of {lean}`φ` along {lean}`γ` is the sum of the
+increments of the $`g_i`. The choice of the primitives does not matter, and the $`t_i` need not be
+monotone. -/
 theorem monodromyIntegral_eq_sum (hφ : ∀ z, ∃ g : M → F, ∃ U, z ∈ U ∧ IsPrimitiveOn φ g U)
     (γ : Path x y) {n : ℕ} {t : ℕ → unitInterval} (ht₀ : t 0 = 0) (htn : t n = 1) {g : ℕ → M → F}
     {U : ℕ → Set M} (hg : ∀ i < n, IsPrimitiveOn φ (g i) (U i))
@@ -180,7 +191,7 @@ theorem monodromyIntegral_symm (γ : Path x y) :
     simp
   · simp [monodromyIntegral_undef hφ]
 
-/-- **Homotopy invariance.** Paths that are homotopic relative to their endpoints have the same
+/-- *Homotopy invariance.* Paths that are homotopic relative to their endpoints have the same
 integral. -/
 theorem monodromyIntegral_eq_of_homotopic {γ γ' : Path x y} (h : γ.Homotopic γ') :
     monodromyIntegral φ γ = monodromyIntegral φ γ' := by
@@ -196,8 +207,9 @@ variable {E' H' M' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [Topolo
   {I' : ModelWithCorners ℝ E' H'} [TopologicalSpace M'] [ChartedSpace H' M'] [IsManifold I' 1 M']
   {θ : RoughForm I' M' F 1} {f : M → M'}
 
-/-- **Naturality.** The integral of the pullback of a form `θ` with local primitives along a
-differentiable map `f` over a path `γ` is the integral of `θ` over the image of `γ`. -/
+/-- *Naturality.* The integral of the pullback of a form {lean}`θ` with local primitives along a
+differentiable map {lean}`f` over a path {lean}`γ` is the integral of {lean}`θ` over the image of
+{lean}`γ`. -/
 theorem monodromyIntegral_mpullback
     (hθ : ∀ z, ∃ g : M' → F, ∃ U, z ∈ U ∧ IsPrimitiveOn θ g U) (hf : MDifferentiable I I' f)
     (γ : Path x y) :
@@ -228,15 +240,16 @@ theorem monodromyIntegral_mpullback
 
 end Pullback
 
-/-! ### Line integrals along `C¹` curves -/
+/-! ### Line integrals along $`C^1` curves -/
 
 section PathIntegral
 
 variable [CompleteSpace F]
 
-/-- **The fundamental theorem of calculus inside the domain of a primitive.** The line integral of
-a continuous `1`-form `φ` along a `C¹` curve `c` over an interval mapped into the domain of a
-primitive `g` of `φ` is the increment of `g`. The primitive need only be differentiable. -/
+/-- *The fundamental theorem of calculus inside the domain of a primitive.* The line integral of a
+continuous $`1`-form {lean}`φ` along a $`C^1` curve {lean}`c` over an interval mapped into the
+domain of a primitive {lean}`g` of {lean}`φ` is the increment of {lean}`g`. The primitive need only
+be differentiable. -/
 theorem IsPrimitiveOn.pathIntegral_eq_sub (hg : IsPrimitiveOn φ g U) (hφ : IsSmoothForm I 0 φ)
     {c : ℝ → M} (hc : ContMDiff 𝓘(ℝ, ℝ) I 1 c) {a b : ℝ} (hab : ∀ t ∈ uIcc a b, c t ∈ U) :
     pathIntegral φ c a b = g (c b) - g (c a) := by
@@ -249,8 +262,8 @@ theorem IsPrimitiveOn.pathIntegral_eq_sub (hg : IsPrimitiveOn φ g U) (hφ : IsS
     ((hg.mdifferentiableOn _ (hab t ht)).mdifferentiableAt (hg.isOpen.mem_nhds (hab t ht)))
     (Manifold.hasMFDerivAt_curveVelocity ((hc t).mdifferentiableAt one_ne_zero))
 
-/-- **Paths following smooth curves.** The integral of a continuous `1`-form with local primitives
-along a path which follows a `C¹` curve `c` is the line integral along `c`. -/
+/-- *Paths following smooth curves.* The integral of a continuous $`1`-form with local primitives
+along a path which follows a $`C^1` curve {lean}`c` is the line integral along {lean}`c`. -/
 theorem monodromyIntegral_eq_pathIntegral
     (hφ : ∀ z, ∃ g : M → F, ∃ U, z ∈ U ∧ IsPrimitiveOn φ g U) (hφ₀ : IsSmoothForm I 0 φ)
     {c : ℝ → M} (hc : ContMDiff 𝓘(ℝ, ℝ) I 1 c) {γ : Path x y} (hγ : ∀ t : unitInterval, γ t = c t) :
@@ -286,9 +299,9 @@ end PathIntegral
 
 /-! ### Global primitives -/
 
-/-- **Global primitives and loop integrals.** On a connected manifold, a `1`-form with local
+/-- *Global primitives and loop integrals.* On a connected manifold, a $`1`-form with local
 primitives has a primitive on the whole manifold exactly when its integrals along all loops at a
-base point `x₀` vanish. The integral from `x₀` is then such a primitive. -/
+base point {lean}`x₀` vanish. The integral from {lean}`x₀` is then such a primitive. -/
 theorem exists_isPrimitiveOn_univ_iff_forall_monodromyIntegral_eq_zero [PreconnectedSpace M]
     (hφ : ∀ z, ∃ g : M → F, ∃ U, z ∈ U ∧ IsPrimitiveOn φ g U) (x₀ : M) :
     (∃ g : M → F, IsPrimitiveOn φ g univ) ↔ ∀ γ : Path x₀ x₀, monodromyIntegral φ γ = 0 := by

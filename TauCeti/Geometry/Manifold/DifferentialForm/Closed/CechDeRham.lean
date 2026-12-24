@@ -11,80 +11,92 @@ public import TauCeti.Geometry.Manifold.DifferentialForm.Pullback.PartitionOfUni
 import TauCeti.Geometry.Manifold.PartitionOfUnity.Basic
 import TauCeti.Topology.PartitionOfUnity.CechSplitting
 import TauCeti.Topology.Sets.OpenCover
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Čech–de Rham isomorphism in degree two
 
-Let `B` be a Hausdorff σ-compact manifold modelled on a finite-dimensional space, and let `Z¹` be
-the sheaf of closed one-forms on `B` (`TauCeti.closedFormModPresheaf J fun _ ↦ ⊥`). A closed
-two-form `η` with local primitives `α i` on the members `U i` of a cover determines the Čech
-one-cocycle `[α j - α i]` with values in `Z¹` (`TauCeti.primitiveCocycle`), whose class only
-depends on the de Rham class of `η` and vanishes exactly when `η` is exact
-(`TauCeti.toHomology_primitiveCocycle_bot_eq_zero_iff`). This file proves the converse direction
-of the Čech–de Rham comparison `H²_dR(B) ≅ H¹(B; Z¹)`: every one-cocycle `c` of `Z¹` on an open
-cover `U` of `B` is, on a shrinking `V i ⊆ U i` of the cover, the primitive cocycle of a closed
-two-form (`TauCeti.exists_primitiveCochain_eq_cochainsMap₁`). It then assembles the Čech–de Rham
-isomorphism `H²_dR(B) ≅ H¹(B; Z¹)` itself (`TauCeti.deRhamCohomologyTwoEquivCech`).
+Let $`B` be a Hausdorff σ-compact manifold modelled on a finite-dimensional space, and let $`Z^1` be
+the sheaf of closed one-forms on $`B` (the presheaf {name}`TauCeti.closedFormModPresheaf` with $`J`
+and the family $`\bot`). A closed two-form $`\eta` with local primitives $`\alpha i` on the members
+$`U i` of a cover determines the Čech one-cocycle $`[\alpha j - \alpha i]` with values in $`Z^1`
+({name}`TauCeti.primitiveCocycle`), whose class only depends on the de Rham class of $`\eta` and
+vanishes exactly when $`\eta` is exact
+({name}`TauCeti.toHomology_primitiveCocycle_bot_eq_zero_iff`). This file proves the converse
+direction of the Čech–de Rham comparison $`H^2_{dR}(B) \cong H^1(B; Z^1)`: every one-cocycle $`c` of
+$`Z^1` on an open cover $`U` of $`B` is, on a shrinking $`V i \subseteq U i` of the cover, the
+primitive cocycle of a closed two-form ({forward}`TauCeti.exists_primitiveCochain_eq_cochainsMap₁`).
+It then assembles the Čech–de Rham isomorphism $`H^2_{dR}(B) \cong H^1(B; Z^1)` itself
+({forward}`TauCeti.deRhamCohomologyTwoEquivCech`).
 
 The proof is the partition-of-unity argument of Bott and Tu. Choose a smooth partition of unity
-`ρ` subordinate to `U`. On `U i` the one-form `Σₖ ρₖ c k i` satisfies
+$`\rho` subordinate to $`U`. On $`U i` the one-form $`\Sigma_k \rho_k c k i` satisfies
 
-`Σₖ ρₖ c k j - Σₖ ρₖ c k i = Σₖ ρₖ (c k j - c k i) = Σₖ ρₖ c i j = c i j`
+$`\Sigma_k \rho_k c k j - \Sigma_k \rho_k c k i = \Sigma_k \rho_k (c k j - c k i) = \Sigma_k \rho_k c i j = c i j`
 
-on `U i ∩ U j`, by the cocycle identity `c k j - c k i = c i j` on `U k ∩ U i ∩ U j`. The
-primitive cocycle needs global one-forms, so this sum is multiplied by a cutoff function equal to
-`1` on the closed support of `ρ i` and supported in `U i`, giving a smooth one-form `α i` on `B`.
-On the open set `V i = {ρ i ≠ 0}` the differences `α j - α i = c i j` are closed, so the exterior
-derivatives `dα i` agree on the overlaps, and `η = Σᵢ ρᵢ dα i` is a closed two-form equal to
-`dα i` on `V i`. Its primitive cochain on the cover `V` is the restriction of `c`.
+on $`U i \cap U j`, by the cocycle identity $`c k j - c k i = c i j` on $`U k \cap U i \cap U j`.
+The primitive cocycle needs global one-forms, so this sum is multiplied by a cutoff function equal
+to $`1` on the closed support of $`\rho i` and supported in $`U i`, giving a smooth one-form
+$`\alpha i` on $`B`. On the open set $`V i = \{\rho i \ne 0\}` the differences
+$`\alpha j - \alpha i = c i j` are closed, so the exterior derivatives $`d\alpha i` agree on the
+overlaps, and $`\eta = \Sigma_i \rho_i d\alpha i` is a closed two-form equal to $`d\alpha i` on
+$`V i`. Its primitive cochain on the cover $`V` is the restriction of $`c`.
 
-Since `V` refines `U`, this identifies the class of `c`, restricted to `V`, with the class of `η`
-in the Čech cohomology of `V`
-(`TauCeti.exists_toHomology_primitiveCocycle_eq_toHomology_cocyclesMap₁`). This per-cover
-statement is made on a shrinking of the cover because the primitive cocycle uses one-forms
-defined on all of `B`, while the one-forms `Σₖ ρₖ c k i` live on the `U i` and need not extend
-to `B`. Only the coefficient sheaf `Z¹` is treated: modulo a nonzero family of subgroups `Λ`, as
-for the period lattices of a Lagrangian torus fibration, a cocycle of `Z¹/Λ` need not come from a
-two-form.
+Since $`V` refines $`U`, this identifies the class of $`c`, restricted to $`V`, with the class of
+$`\eta` in the Čech cohomology of $`V`
+({forward}`TauCeti.exists_toHomology_primitiveCocycle_eq_toHomology_cocyclesMap₁`). This per-cover
+statement is made on a shrinking of the cover because the primitive cocycle uses one-forms defined
+on all of $`B`, while the one-forms $`\Sigma_k \rho_k c k i` live on the $`U i` and need not extend
+to $`B`. Only the coefficient sheaf $`Z^1` is treated: modulo a nonzero family of subgroups
+$`\Lambda`, as for the period lattices of a Lagrangian torus fibration, a cocycle of $`Z^1/\Lambda`
+need not come from a two-form.
 
-Some shrinking is needed. Cover the sphere `S²` by the complements `U₁` and `U₂` of the two
-poles. If a global one-form `α` has `dα = η` on the dense set `U₁`, then `dα = η` on all of `S²` by
-continuity, so `η` is exact. On this cover only exact two-forms have primitive cocycles, while
-`H¹(U; Z¹)` contains the nonzero class of the angular form `dθ` on `U₁ ∩ U₂`.
+Some shrinking is needed. Cover the sphere $`S^2` by the complements $`U_1` and $`U_2` of the two
+poles. If a global one-form $`\alpha` has $`d\alpha = \eta` on the dense set $`U_1`, then
+$`d\alpha = \eta` on all of $`S^2` by continuity, so $`\eta` is exact. On this cover only exact
+two-forms have primitive cocycles, while $`H^1(U; Z^1)` contains the nonzero class of the angular
+form $`d\theta` on $`U_1 \cap U_2`.
 
-No shrinking is needed in the colimit. Every element of the Čech cohomology `H¹(B; Z¹)` of `B`,
+No shrinking is needed in the colimit. Every element of the Čech cohomology $`H^1(B; Z^1)` of $`B`,
 the colimit over all covers, is the class of a cocycle on some cover
-(`TauCeti.Topology.CechOne.exists_toCechCohomology_toHomology_eq`), so it is the class `[η]_0` of a
-closed two-form (`TauCeti.exists_primitiveCechClass_eq`). Together with the injectivity
-`TauCeti.primitiveCechClassHom_bot_injective`, this gives the **Čech–de Rham isomorphism**
+({name}`TauCeti.Topology.CechOne.exists_toCechCohomology_toHomology_eq`), so it is the class
+$`[\eta]_0` of a closed two-form ({forward}`TauCeti.exists_primitiveCechClass_eq`). Together with
+the injectivity {name}`TauCeti.primitiveCechClassHom_bot_injective`, this gives the *Čech–de Rham
+isomorphism*
 
-`H²_dR(B) ≅ H¹(B; Z¹)`
+$`H^2_{dR}(B) \cong H^1(B; Z^1)`
 
-(`TauCeti.deRhamCohomologyTwoEquivCech`), which sends the de Rham class of `η` to `[η]_0`. Followed
-by the map induced by `Z¹ → Z¹/Λ`, it is the class map `H²_dR(B) → H¹(B; Z¹/Λ)`
-(`TauCeti.cechCohomology_map_primitiveCechClassHom`); for the period lattice of a regular Lagrangian
-torus fibration with a smooth section `s`, the image of the de Rham class of `s^* σ` is the
-Lagrangian class (`lagrangianClass_eq_cechCohomology_map_deRhamCohomologyTwoEquivCech` in the
-namespace `TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration`).
+({forward}`TauCeti.deRhamCohomologyTwoEquivCech`), which sends the de Rham class of $`\eta` to
+$`[\eta]_0`. Followed by the map induced by $`Z^1 \to Z^1/\Lambda`, it is the class map
+$`H^2_{dR}(B) \to H^1(B; Z^1/\Lambda)` ({name}`TauCeti.cechCohomology_map_primitiveCechClassHom`);
+for the period lattice of a regular Lagrangian torus fibration with a smooth section $`s`, the image
+of the de Rham class of $`s^* \sigma` is the Lagrangian class
+({name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.Liouville.Period.Lagrangian.CechClass")}`TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.lagrangianClass_eq_cechCohomology_map_deRhamCohomologyTwoEquivCech`
+in the namespace
+{name (scope := "TauCeti.Geometry.Symplectic.Lagrangian.Fibration")}`TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration`).
 
 ## Main results
 
-* `TauCeti.exists_primitiveCochain_eq_cochainsMap₁`: a one-cocycle of `Z¹` on an open cover is,
-  on a shrinking of the cover, the primitive cocycle of a closed two-form.
-* `TauCeti.exists_toHomology_primitiveCocycle_eq_toHomology_cocyclesMap₁`: the same statement for
-  classes in degree one Čech cohomology, the surjectivity half of `H²_dR(B) ≅ H¹(B; Z¹)`.
-* `TauCeti.exists_toHomology_primitiveCocycle_eq_homologyMap`: the same statement with the
-  refinement applied to the class of `c`, through the map `H¹(U; Z¹) → H¹(V; Z¹)`.
-* `TauCeti.exists_primitiveCechClass_eq`: every class of `H¹(B; Z¹)` is the class of a closed
-  two-form.
-* `TauCeti.deRhamCohomologyTwoEquivCech`: the Čech–de Rham isomorphism `H²_dR(B) ≅ H¹(B; Z¹)`.
+* {forward}`TauCeti.exists_primitiveCochain_eq_cochainsMap₁`: a one-cocycle of $`Z^1` on an open
+  cover is, on a shrinking of the cover, the primitive cocycle of a closed two-form.
+* {forward}`TauCeti.exists_toHomology_primitiveCocycle_eq_toHomology_cocyclesMap₁`: the same
+  statement for classes in degree one Čech cohomology, the surjectivity half of
+  $`H^2_{dR}(B) \cong H^1(B; Z^1)`.
+* {forward}`TauCeti.exists_toHomology_primitiveCocycle_eq_homologyMap`: the same statement with the
+  refinement applied to the class of $`c`, through the map $`H^1(U; Z^1) \to H^1(V; Z^1)`.
+* {forward}`TauCeti.exists_primitiveCechClass_eq`: every class of $`H^1(B; Z^1)` is the class of a
+  closed two-form.
+* {forward}`TauCeti.deRhamCohomologyTwoEquivCech`: the Čech–de Rham isomorphism
+  $`H^2_{dR}(B) \cong H^1(B; Z^1)`.
 
 ## References
 
-* R. Bott and L. W. Tu, *Differential Forms in Algebraic Topology*, Graduate Texts in Mathematics
+* R. Bott and L. W. Tu, _Differential Forms in Algebraic Topology_, Graduate Texts in Mathematics
   82, Springer, 1982, Section 8 (the Čech–de Rham isomorphism), in particular Proposition 8.5
   (the generalized Mayer–Vietoris principle).
-* J. J. Duistermaat, *On global action-angle coordinates*, Comm. Pure Appl. Math. 33 (1980),
+* J. J. Duistermaat, _On global action-angle coordinates_, Comm. Pure Appl. Math. 33 (1980),
   687–706, Section 2.
 -/
 
@@ -115,15 +127,15 @@ variable {ι : Type w} {U : ι → Opens (TopCat.of B)}
     (closedFormModPresheaf J fun b ↦ (⊥ : AddSubgroup (TangentSpace J b →L[ℝ] ℝ))) U)
   (ρ : SmoothPartitionOfUnity ι J B univ) (f : ι → B → ℝ)
 
-/-- The covector field `f i • Σₖ ρₖ c k i`: the partition-of-unity primitive of the cocycle `c` on
-`U i`, multiplied by the cutoff function `f i`. -/
+/-- The covector field $`f i \cdot \Sigma_k \rho_k c k i`: the partition-of-unity primitive of the
+cocycle {lean}`c` on {lean}`U i`, multiplied by the cutoff function {lean}`f i`. -/
 private def cutoffPrimitive (i : ι) (y : B) : TangentSpace J y →L[ℝ] ℝ :=
   ∑ᶠ k, (f i y * ρ k y) • sectionRep (c.val k i) y
 
 variable {c ρ f}
 
-/-- The covector field `f i • Σₖ ρₖ c k i` is smooth when `f i` is smooth and supported in `U i`
-and `ρ` is subordinate to `U`. -/
+/-- The covector field $`f i \cdot \Sigma_k \rho_k c k i` is smooth when {lean}`f i` is smooth and
+supported in {lean}`U i` and {lean}`ρ` is subordinate to {lean}`U`. -/
 private theorem contMDiff_cutoffPrimitive (hρ : ρ.IsSubordinate fun i ↦ (U i : Set B))
     (hf : ∀ i, ContMDiff J 𝓘(ℝ) ∞ (f i)) (hfU : ∀ i, tsupport (f i) ⊆ U i) (i : ι) :
     ContMDiff J (J.prod 𝓘(ℝ, F →L[ℝ] ℝ)) ∞
@@ -140,13 +152,14 @@ private theorem contMDiff_cutoffPrimitive (hρ : ρ.IsSubordinate fun i ↦ (U i
         (tsupport_mul_subset_left.trans (hfU i)))
       fun y hy ↦ (contMDiffAt_sectionRep _ hy).contMDiffWithinAt
 
-/-- Where the cutoff `f i` is `1`, the covector field `f i • Σₖ ρₖ c k i` is `Σₖ ρₖ c k i`. -/
+/-- Where the cutoff {lean}`f i` is $`1`, the covector field $`f i \cdot \Sigma_k \rho_k c k i` is
+$`\Sigma_k \rho_k c k i`. -/
 private theorem cutoffPrimitive_eq_finsum {i : ι} {y : B} (hfy : f i y = 1) :
     cutoffPrimitive c ρ f i y = ∑ᶠ k, ρ k y • sectionRep (c.val k i) y := by
   simp only [cutoffPrimitive, hfy, one_mul]
 
-/-- **The cocycle identity at a point**: `c k j - c k i = c i j` at a point of
-`U k ∩ U i ∩ U j`. -/
+/-- *The cocycle identity at a point*: $`c k j - c k i = c i j` at a point of
+$`U k \cap U i \cap U j`. -/
 private theorem sectionRep_sub_sectionRep {i j k : ι} {y : B} (hk : y ∈ U k) (hi : y ∈ U i)
     (hj : y ∈ U j) :
     sectionRep (c.val k j) y - sectionRep (c.val k i) y = sectionRep (c.val i j) y := by
@@ -161,8 +174,9 @@ private theorem sectionRep_sub_sectionRep {i j k : ι} {y : B} (hk : y ∈ U k) 
 variable (hρ : ρ.IsSubordinate fun i ↦ (U i : Set B))
 include hρ
 
-/-- On the set where both cutoffs are `1`, the difference of the covector fields
-`f j • Σₖ ρₖ c k j` and `f i • Σₖ ρₖ c k i` is the cocycle `c i j`. -/
+/-- On the set where both cutoffs are $`1`, the difference of the covector fields
+$`f j \cdot \Sigma_k \rho_k c k j` and $`f i \cdot \Sigma_k \rho_k c k i` is the cocycle $`c i j`.
+-/
 private theorem cutoffPrimitive_sub_cutoffPrimitive {i j : ι} {y : B} (hi : y ∈ U i)
     (hj : y ∈ U j) (hfi : f i y = 1) (hfj : f j y = 1) :
     cutoffPrimitive c ρ f j y - cutoffPrimitive c ρ f i y = sectionRep (c.val i j) y := by
@@ -178,16 +192,17 @@ private theorem cutoffPrimitive_sub_cutoffPrimitive {i j : ι} {y : B} (hi : y �
 variable {hf : ∀ i, ContMDiff J 𝓘(ℝ) ∞ (f i)} {hfU : ∀ i, tsupport (f i) ⊆ U i}
 
 variable (c hf hfU) in
-/-- The smooth one-form on `B` of the covector field `f i • Σₖ ρₖ c k i`. -/
+/-- The smooth one-form on {lean}`B` of the covector field $`f i \cdot \Sigma_k \rho_k c k i`. -/
 private def cutoffForm (i : ι) : SmoothForm J B ℝ 1 :=
   SmoothForm.degreeOneEquiv.symm ⟨cutoffPrimitive c ρ f i, contMDiff_cutoffPrimitive hρ hf hfU i⟩
 
-/-- The one-form `α i` evaluates as the covector field `f i • Σₖ ρₖ c k i`. -/
+/-- The one-form $`\alpha i` evaluates as the covector field $`f i \cdot \Sigma_k \rho_k c k i`. -/
 private theorem degreeOneEquiv_cutoffForm (i : ι) (y : B) :
     SmoothForm.degreeOneEquiv (cutoffForm c hρ hf hfU i) y = cutoffPrimitive c ρ f i y := by
   rw [cutoffForm, LinearEquiv.apply_symm_apply, ContMDiffSection.coeFn_mk]
 
-/-- Where both cutoffs are `1`, the difference of the one-forms `α j - α i` is `c i j`. -/
+/-- Where both cutoffs are $`1`, the difference of the one-forms $`\alpha j - \alpha i` is $`c i j`.
+-/
 private theorem degreeOneEquiv_cutoffForm_sub {i j : ι} {y : B} (hi : y ∈ U i) (hj : y ∈ U j)
     (hfi : f i y = 1) (hfj : f j y = 1) :
     SmoothForm.degreeOneEquiv (cutoffForm c hρ hf hfU j - cutoffForm c hρ hf hfU i) y =
@@ -195,9 +210,9 @@ private theorem degreeOneEquiv_cutoffForm_sub {i j : ι} {y : B} (hi : y ∈ U i
   rw [SmoothForm.degreeOneEquiv_sub_apply, degreeOneEquiv_cutoffForm, degreeOneEquiv_cutoffForm,
     cutoffPrimitive_sub_cutoffPrimitive hρ hi hj hfi hfj]
 
-/-- **The primitives have the same exterior derivative on the overlaps.** If the cutoffs are `1`
-wherever the bumps do not vanish, then at a point where `ρ i` and `ρ j` do not vanish,
-`dα i = dα j`: near that point `α j - α i` is the closed one-form `c i j`. -/
+/-- *The primitives have the same exterior derivative on the overlaps.* If the cutoffs are $`1`
+wherever the bumps do not vanish, then at a point where {lean}`ρ i` and {lean}`ρ j` do not vanish,
+$`d\alpha i = d\alpha j`: near that point $`\alpha j - \alpha i` is the closed one-form $`c i j`. -/
 private theorem mextDerivₗ_cutoffForm_eq (hf1 : ∀ i y, ρ i y ≠ 0 → f i y = 1) {i j : ι} {y : B}
     (hi : ρ i y ≠ 0) (hj : ρ j y ≠ 0) :
     (mextDerivₗ J 1 (cutoffForm c hρ hf hfU j)).val y =
@@ -221,7 +236,8 @@ private theorem mextDerivₗ_cutoffForm_eq (hf1 : ∀ i y, ρ i y ≠ 0 → f i 
   rwa [SmoothForm.mextDerivₗ_sub_apply, sub_eq_zero] at hd
 
 variable (c hf hfU) in
-/-- The two-form `Σᵢ ρᵢ dα i` glued from the exterior derivatives of the primitives. -/
+/-- The two-form $`\Sigma_i \rho_i d\alpha i` glued from the exterior derivatives of the primitives.
+-/
 private def gluedForm : SmoothForm J B ℝ 2 :=
   ⟨fun y ↦ ∑ i ∈ ρ.finsupport y, ρ i y • (mextDerivₗ J 1 (cutoffForm c hρ hf hfU i)).val y,
     (isSmoothForm_sum_finsupport_smul hρ (fun i ↦ (U i).isOpen) contMDiff_id
@@ -232,7 +248,7 @@ private theorem gluedForm_apply (y : B) :
       ∑ i ∈ ρ.finsupport y, ρ i y • (mextDerivₗ J 1 (cutoffForm c hρ hf hfU i)).val y :=
   (rfl)
 
-/-- Where `ρ i` does not vanish, the glued two-form is `dα i`. -/
+/-- Where {lean}`ρ i` does not vanish, the glued two-form is $`d\alpha i`. -/
 private theorem gluedForm_apply_of_ne_zero (hf1 : ∀ i y, ρ i y ≠ 0 → f i y = 1) {i : ι} {y : B}
     (hi : ρ i y ≠ 0) :
     (gluedForm c hρ hf hfU).val y = (mextDerivₗ J 1 (cutoffForm c hρ hf hfU i)).val y := by
@@ -240,7 +256,7 @@ private theorem gluedForm_apply_of_ne_zero (hf1 : ∀ i y, ρ i y ≠ 0 → f i 
   exact ρ.sum_finsupport_smul_eq_of_forall_eq (mem_univ y) fun k hk ↦
     mextDerivₗ_cutoffForm_eq hρ hf1 hi ((ρ.mem_finsupport y).1 hk)
 
-/-- The glued two-form is closed, being near every point the exterior derivative `dα i`. -/
+/-- The glued two-form is closed, being near every point the exterior derivative $`d\alpha i`. -/
 private theorem isClosed_gluedForm (hf1 : ∀ i y, ρ i y ≠ 0 → f i y = 1) :
     (gluedForm c hρ hf hfU).IsClosed := by
   rw [SmoothForm.isClosed_iff_forall_mextDeriv_apply_eq_zero]
@@ -259,11 +275,12 @@ end Construction
 
 variable [FiniteDimensional ℝ F] [T2Space B] [SigmaCompactSpace B]
 
-/-- **Every Čech one-cocycle of closed one-forms is a primitive cocycle on a shrinking of the
-cover.** Let `c` be a one-cocycle of the sheaf `Z¹` of closed one-forms on an open cover `U` of
-`B`. Then there are opens `V i ⊆ U i` still covering `B`, a closed two-form `η` and one-forms
-`α i` on `B` with `dα i = η` on `V i`, such that the primitive cocycle `[α j - α i]` of `η` on `V`
-is the restriction of `c` to `V`. -/
+/-- *Every Čech one-cocycle of closed one-forms is a primitive cocycle on a shrinking of the cover.*
+Let {lean}`c` be a one-cocycle of the sheaf $`Z^1` of closed one-forms on an open cover {lean}`U` of
+{lean}`B`. Then there are opens $`V i \subseteq U i` still covering {lean}`B`, a closed two-form
+$`\eta` and one-forms $`\alpha i` on {lean}`B` with $`d\alpha i = \eta` on $`V i`, such that the
+primitive cocycle $`[\alpha j - \alpha i]` of $`\eta` on $`V` is the restriction of {lean}`c` to
+$`V`. -/
 theorem exists_primitiveCochain_eq_cochainsMap₁ {ι : Type w} {U : ι → Opens (TopCat.of B)}
     (hU : ∀ b, ∃ i, b ∈ U i)
     (c : Topology.CechOne.cocycles₁
@@ -302,10 +319,10 @@ theorem exists_primitiveCochain_eq_cochainsMap₁ {ι : Type w} {U : ι → Open
     -- The refinement `V ≤ U` has the identity as its map of indices.
     rfl
 
-/-- **Surjectivity of the Čech–de Rham map in degree two.** Every class in the degree one Čech
-cohomology of an open cover `U` of `B` with values in the sheaf `Z¹` of closed one-forms becomes,
-after restriction to a shrinking `V i ⊆ U i` of the cover, the class of the primitive cocycle of a
-closed two-form `η` with primitives `α i` on the `V i`. -/
+/-- *Surjectivity of the Čech–de Rham map in degree two.* Every class in the degree one Čech
+cohomology of an open cover {lean}`U` of {lean}`B` with values in the sheaf $`Z^1` of closed
+one-forms becomes, after restriction to a shrinking $`V i \subseteq U i` of the cover, the class of
+the primitive cocycle of a closed two-form $`\eta` with primitives $`\alpha i` on the $`V i`. -/
 theorem exists_toHomology_primitiveCocycle_eq_toHomology_cocyclesMap₁ {ι : Type u}
     {U : ι → Opens (TopCat.of B)} (hU : ∀ b, ∃ i, b ∈ U i)
     (c : Topology.CechOne.cocycles₁
@@ -325,11 +342,12 @@ theorem exists_toHomology_primitiveCocycle_eq_toHomology_cocyclesMap₁ {ι : Ty
   rw [coe_primitiveCocycle, Topology.CechOne.cocyclesMap₁_apply_coe]
   exact h
 
-/-- **Surjectivity of the Čech–de Rham map in degree two, on classes.** For every class in the
-degree one Čech cohomology `H¹(U; Z¹)` of an open cover `U` of `B` with values in the sheaf of
-closed one-forms, there are a shrinking `V i ⊆ U i` of the cover, still covering `B`, and a closed
-two-form `η` with local primitives `α i` on the `V i`, such that the class of the primitive cocycle
-of `η` on `V` is the image of the given class under the refinement map `H¹(U; Z¹) → H¹(V; Z¹)`. -/
+/-- *Surjectivity of the Čech–de Rham map in degree two, on classes.* For every class in the degree
+one Čech cohomology $`H^1(U; Z^1)` of an open cover {lean}`U` of {lean}`B` with values in the sheaf
+of closed one-forms, there are a shrinking $`V i \subseteq U i` of the cover, still covering
+{lean}`B`, and a closed two-form $`\eta` with local primitives $`\alpha i` on the $`V i`, such that
+the class of the primitive cocycle of $`\eta` on $`V` is the image of the given class under the
+refinement map $`H^1(U; Z^1) \to H^1(V; Z^1)`. -/
 theorem exists_toHomology_primitiveCocycle_eq_homologyMap {ι : Type u}
     {U : ι → Opens (TopCat.of B)} (hU : ∀ b, ∃ i, b ∈ U i)
     (c : Topology.CechOne.cocycles₁
@@ -351,9 +369,9 @@ theorem exists_toHomology_primitiveCocycle_eq_homologyMap {ι : Type u}
 /-! ### The Čech–de Rham isomorphism in degree two -/
 
 variable (J) in
-/-- **Every class of `H¹(B; Z¹)` is the class of a closed two-form.** Every element of the Čech
-cohomology `H¹(B; Z¹)` of `B` with values in the sheaf of closed one-forms is the class
-`[η]_0` (`TauCeti.primitiveCechClass`) of a closed two-form `η`. -/
+/-- *Every class of $`H^1(B; Z^1)` is the class of a closed two-form.* Every element of the Čech
+cohomology $`H^1(B; Z^1)` of {lean}`B` with values in the sheaf of closed one-forms is the class
+$`[\eta]_0` ({name}`TauCeti.primitiveCechClass`) of a closed two-form $`\eta`. -/
 theorem exists_primitiveCechClass_eq
     (x : (Topology.cechCohomology (TopCat.of B) (ModuleCat.{max u v} ℤ) 1).obj
       (closedFormModPresheaf J fun b ↦ (⊥ : AddSubgroup (TangentSpace J b →L[ℝ] ℝ)))) :
@@ -368,7 +386,7 @@ theorem exists_primitiveCechClass_eq
     Topology.homologyMap_cechComplexMap_comp_toCechCohomology_app]
 
 variable (J B) in
-/-- **The Čech–de Rham map is surjective in degree two**: every class of `H¹(B; Z¹)` is the image
+/-- *The Čech–de Rham map is surjective in degree two*: every class of $`H^1(B; Z^1)` is the image
 of a de Rham class. -/
 theorem primitiveCechClassHom_bot_surjective :
     Function.Surjective (primitiveCechClassHom (J := J) (B := B) fun _ ↦ ⊥) := fun x ↦ by
@@ -376,16 +394,18 @@ theorem primitiveCechClassHom_bot_surjective :
   exact ⟨deRhamCohomology.mk J 2 ⟨η, hη.mem_closedForms⟩, primitiveCechClassHom_mk _ _⟩
 
 variable (J B) in
-/-- **The Čech–de Rham isomorphism in degree two**, `H²_dR(B) ≅ H¹(B; Z¹)`, between the second de
-Rham cohomology of `B` and the first Čech cohomology of `B` with values in the sheaf `Z¹` of closed
-one-forms. It sends the class of a closed two-form `η` to the class of the cocycle `[α j - α i]` of
-local primitives `α i` of `η` (`TauCeti.primitiveCechClassHom_mk`). Followed by the map induced by
-`Z¹ → Z¹/Λ`, it is the class map modulo `Λ`
-(`TauCeti.cechCohomology_map_primitiveCechClassHom`). For the period lattice `Λ` of a regular
-Lagrangian torus fibration with a smooth section `s`, the class modulo `Λ` of the de Rham class of
-`s^* σ` is the Lagrangian class
-(`lagrangianClass_eq_cechCohomology_map_deRhamCohomologyTwoEquivCech` in the namespace
-`TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration`). -/
+/-- *The Čech–de Rham isomorphism in degree two*, $`H^2_{dR}(B) \cong H^1(B; Z^1)`, between the
+second de Rham cohomology of {lean}`B` and the first Čech cohomology of {lean}`B` with values in the
+sheaf $`Z^1` of closed one-forms. It sends the class of a closed two-form $`\eta` to the class of
+the cocycle $`[\alpha j - \alpha i]` of local primitives $`\alpha i` of $`\eta`
+({name}`TauCeti.primitiveCechClassHom_mk`). Followed by the map induced by $`Z^1 \to Z^1/\Lambda`,
+it is the class map modulo $`\Lambda` ({name}`TauCeti.cechCohomology_map_primitiveCechClassHom`).
+For the period lattice $`\Lambda` of a regular Lagrangian torus fibration with a smooth section
+$`s`, the class modulo $`\Lambda` of the de Rham class of $`s^* \sigma` is the Lagrangian class
+({name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.Liouville.Period.Lagrangian.CechClass")}`TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.lagrangianClass_eq_cechCohomology_map_deRhamCohomologyTwoEquivCech`
+in the namespace
+{name (scope := "TauCeti.Geometry.Symplectic.Lagrangian.Fibration")}`TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration`).
+-/
 def deRhamCohomologyTwoEquivCech :
     deRhamCohomology J B 2 ≃+
       (Topology.cechCohomology (TopCat.of B) (ModuleCat.{max u v} ℤ) 1).obj
@@ -393,14 +413,14 @@ def deRhamCohomologyTwoEquivCech :
   AddEquiv.ofBijective (primitiveCechClassHom fun _ ↦ ⊥)
     ⟨primitiveCechClassHom_bot_injective J, primitiveCechClassHom_bot_surjective J B⟩
 
-/-- The Čech–de Rham isomorphism is the class map with values in `Z¹`. -/
+/-- The Čech–de Rham isomorphism is the class map with values in $`Z^1`. -/
 @[simp]
 theorem deRhamCohomologyTwoEquivCech_apply (c : deRhamCohomology J B 2) :
     deRhamCohomologyTwoEquivCech J B c = primitiveCechClassHom (fun _ ↦ ⊥) c :=
   (rfl)
 
-/-- The inverse of the Čech–de Rham isomorphism sends the class `[η]_0` of a closed two-form to its
-de Rham class. -/
+/-- The inverse of the Čech–de Rham isomorphism sends the class $`[\eta]_0` of a closed two-form to
+its de Rham class. -/
 @[simp]
 theorem deRhamCohomologyTwoEquivCech_symm_primitiveCechClass {η : SmoothForm J B ℝ 2}
     (hη : η.IsClosed) :

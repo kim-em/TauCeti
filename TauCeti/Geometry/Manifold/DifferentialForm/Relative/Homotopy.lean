@@ -11,31 +11,34 @@ public import TauCeti.Geometry.Manifold.DifferentialForm.Opens
 public import TauCeti.Geometry.Manifold.DifferentialForm.Pullback.Smooth
 import TauCeti.Analysis.Calculus.DifferentialForm.Relative.FirstJet
 import TauCeti.Geometry.Manifold.ExtChartAt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Primitives from a homotopy on an open set
 
-Let `W` be an open subset of a manifold `M` and `S : W × [0, 1] → W` a smooth homotopy from
-`S (·, 0)` to the identity. For a closed form `Δ` on `M` vanishing at every point of the image of
-`S (·, 0)`, the homotopy operator gives a primitive `β = h (S^* Δ)` of the restriction of `Δ` to
-`W` (`TauCeti.exists_relative_primitive_of_homotopy`), by the homotopy formula
-`d β = S (·, 1)^* Δ - S (·, 0)^* Δ`. Moreover `β` vanishes at every point that `S` fixes at all
-times, and it is invariant under every diffeomorphism of `M` preserving `W` and `Δ` and commuting
-with `S`.
+Let $`W` be an open subset of a manifold $`M` and $`S : W \times [0, 1] \to W` a smooth homotopy
+from $`S (\cdot, 0)` to the identity. For a closed form $`\Delta` on $`M` vanishing at every point
+of the image of $`S (\cdot, 0)`, the homotopy operator gives a primitive $`\beta = h(S^* \Delta)` of
+the restriction of $`\Delta` to $`W` ({forward}`TauCeti.exists_relative_primitive_of_homotopy`), by
+the homotopy formula $`d \beta = S(\cdot, 1)^* \Delta - S(\cdot, 0)^* \Delta`. Moreover $`\beta`
+vanishes at every point that $`S` fixes at all times, and it is invariant under every diffeomorphism
+of $`M` preserving $`W` and $`\Delta` and commuting with $`S`.
 
-Moreover `β` has zero first jet at every point `x₀` that `S` fixes at all times and whose chart
-point is an interior point of the model (there `Δ` vanishes as a full ambient tensor, since
-`x₀ = S (x₀, 0)`): in the chart at `x₀`, the coordinate expression of `β` has zero derivative
-(`TauCeti.hasFDerivAt_inChartAt_homotopyOperator_mpullback_of_forall_apply_eq`). In the chart at
-`x₀` the homotopy operator is the flat cylinder homotopy operator of a pullback along the chart
-expression of `S`, which is stationary at `x₀`, and the flat operator has zero first jet there
-(`TauCeti.hasFDerivAt_cylinderHomotopy_pullback_of_forall_apply_eq`). This is the input to Moser's
-argument with identity differential along the fixed points of the homotopy.
+Moreover $`\beta` has zero first jet at every point $`x_0` that $`S` fixes at all times and whose
+chart point is an interior point of the model (there $`\Delta` vanishes as a full ambient tensor,
+since $`x_0 = S (x_0, 0)`): in the chart at $`x_0`, the coordinate expression of $`\beta` has zero
+derivative ({forward}`TauCeti.hasFDerivAt_inChartAt_homotopyOperator_mpullback_of_forall_apply_eq`).
+In the chart at $`x_0` the homotopy operator is the flat cylinder homotopy operator of a pullback
+along the chart expression of $`S`, which is stationary at $`x_0`, and the flat operator has zero
+first jet there ({name}`TauCeti.hasFDerivAt_cylinderHomotopy_pullback_of_forall_apply_eq`). This is
+the input to Moser's argument with identity differential along the fixed points of the homotopy.
 
 This is the relative Poincaré lemma for an arbitrary homotopy, without a vector bundle structure:
-for fibre scaling on a vector bundle, `S (·, 0)` is the retraction onto the zero section, which `S`
-fixes at all times. When `S` commutes with a group action, `β` is invariant, with no averaging over
-the group.
+for fibre scaling on a vector bundle, $`S (\cdot, 0)` is the retraction onto the zero section, which
+$`S` fixes at all times. When $`S` commutes with a group action, $`\beta` is invariant, with no
+averaging over the group.
 -/
 
 public section
@@ -58,10 +61,11 @@ variable {E' H' N : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [Topolog
   {I' : ModelWithCorners ℝ E' H'} [TopologicalSpace N] [ChartedSpace H' N]
 
 omit [IsManifold I ∞ M] in
-/-- **A tube around a stationary segment.** If `S : M × [0, 1] → N` is continuous and stationary at
-`x₀`, with value `y₀`, and the chart point of `x₀` is an interior point of the model, then some open
-neighbourhood `u` of that chart point lies in the chart target, and `S` maps the cylinder over `u`,
-read through `TauCeti.cylinderChart`, into the chart at `y₀`. -/
+/-- *A tube around a stationary segment.* If $`S : M \times [0, 1] \to N` is continuous and
+stationary at {lean}`x₀`, with value {lean}`y₀`, and the chart point of {lean}`x₀` is an interior
+point of the model, then some open neighbourhood $`u` of that chart point lies in the chart target,
+and {lean}`S` maps the cylinder over $`u`, read through {name}`TauCeti.cylinderChart`, into the
+chart at {lean}`y₀`. -/
 private theorem exists_isOpen_cylinderChart_mem_extChartAt_source {S : M × Icc (0 : ℝ) 1 → N}
     (hS : Continuous S) {x₀ : M} {y₀ : N} (hx₀ : ∀ t, S (x₀, t) = y₀)
     (hint : extChartAt I x₀ x₀ ∈ interior (range I)) :
@@ -95,9 +99,10 @@ private theorem exists_isOpen_cylinderChart_mem_extChartAt_source {S : M × Icc 
     fun p hp ↦ (huv ⟨hp.1, hv hp.2⟩).2⟩
 
 omit [IsManifold I ∞ M] [CompleteSpace F] in
-/-- On the flat cylinder over an open subset `u` of the chart target at `x₀` whose cylinder `S`
-maps into the chart at `y₀`, the pullback of `S^* Δ` is the flat pullback of the chart expression
-of `Δ` along the chart expression `extChartAt I' y₀ ∘ S ∘ cylinderChart I x₀` of `S`. -/
+/-- On the flat cylinder over an open subset {lean}`u` of the chart target at {lean}`x₀` whose
+cylinder {lean}`S` maps into the chart at {lean}`y₀`, the pullback of $`S^* \Delta` is the flat
+pullback of the chart expression of {lean}`Δ` along the chart expression
+{lean}`extChartAt I' y₀ ∘ S ∘ cylinderChart I x₀` of {lean}`S`. -/
 private theorem mpullbackWithin_cylinderChart_mpullback_eq [IsManifold I 1 M] [IsManifold I' 1 N]
     {S : M × Icc (0 : ℝ) 1 → N} (hS : ContMDiff (I.prod (𝓡∂ 1)) I' 1 S) {x₀ : M} {y₀ : N}
     {u : Set E} (hu : IsOpen u) (huT : u ⊆ (extChartAt I x₀).target)
@@ -129,12 +134,13 @@ private theorem mpullbackWithin_cylinderChart_mpullback_eq [IsManifold I 1 M] [I
   exact (mpullbackWithin_apply _ _ Δ _ v).trans (RoughForm.inChartAt_apply Δ y₀ _ v).symm
 
 omit [IsManifold I ∞ M] [CompleteSpace F] in
-/-- **The homotopy operator along a stationary homotopy has zero first jet.** Let
-`S : M × [0, 1] → N` be a `C¹` map which is stationary at `x₀`, with `S (x₀, t) = y₀` for all `t`,
-where the chart point of `x₀` is an interior point of the model, and let `Δ` be a form on `N`
-vanishing at `y₀`, whose coordinate expression in the chart at `y₀` is differentiable at the chart
-point. Then in the chart at `x₀`, the homotopy operator of `S^* Δ` has zero derivative at the chart
-point of `x₀`. It also vanishes at `x₀` (`TauCeti.homotopyOperator_mpullback_apply_eq_zero`). -/
+/-- *The homotopy operator along a stationary homotopy has zero first jet.* Let
+$`S : M \times [0, 1] \to N` be a $`C^1` map which is stationary at {lean}`x₀`, with
+$`S (x_0, t) = y_0` for all $`t`, where the chart point of {lean}`x₀` is an interior point of the
+model, and let {lean}`Δ` be a form on {lean}`N` vanishing at {lean}`y₀`, whose coordinate expression
+in the chart at {lean}`y₀` is differentiable at the chart point. Then in the chart at {lean}`x₀`,
+the homotopy operator of $`S^* \Delta` has zero derivative at the chart point of {lean}`x₀`. It also
+vanishes at {lean}`x₀` ({name}`TauCeti.homotopyOperator_mpullback_apply_eq_zero`). -/
 theorem hasFDerivAt_inChartAt_homotopyOperator_mpullback_of_forall_apply_eq [IsManifold I 1 M]
     [IsManifold I' 1 N] {S : M × Icc (0 : ℝ) 1 → N} (hS : ContMDiff (I.prod (𝓡∂ 1)) I' 1 S)
     {x₀ : M} {y₀ : N} (hx₀ : ∀ t, S (x₀, t) = y₀) (hint : extChartAt I x₀ x₀ ∈ interior (range I))
@@ -164,12 +170,13 @@ theorem hasFDerivAt_inChartAt_homotopyOperator_mpullback_of_forall_apply_eq [IsM
 
 end Stationary
 
-/-- **The homotopy-operator primitive on an open set.** Let `S` be a smooth homotopy of an open set
-`W` of `M`, from `S (·, 0)` to the identity, and let `Δ` be a closed form on `M` vanishing at every
-point of the image of `S (·, 0)`. Then `β = h (S^* Δ)` is a smooth primitive of `Δ` on `W`. It
-vanishes at every point which `S` fixes at all times, and has zero first jet at each such point
-whose chart point is an interior point of the model. It is invariant under every diffeomorphism of
-`M` preserving `W` and `Δ` and commuting with `S`. -/
+/-- *The homotopy-operator primitive on an open set.* Let {lean}`S` be a smooth homotopy of an open
+set {lean}`W` of {lean}`M`, from $`S (\cdot, 0)` to the identity, and let {lean}`Δ` be a closed form
+on {lean}`M` vanishing at every point of the image of $`S (\cdot, 0)`. Then $`\beta = h(S^* \Delta)`
+is a smooth primitive of {lean}`Δ` on {lean}`W`. It vanishes at every point which {lean}`S` fixes at
+all times, and has zero first jet at each such point whose chart point is an interior point of the
+model. It is invariant under every diffeomorphism of {lean}`M` preserving {lean}`W` and {lean}`Δ`
+and commuting with {lean}`S`. -/
 theorem exists_relative_primitive_of_homotopy {W : Opens M} {Δ : SmoothForm I M F (k + 1)}
     (hΔ : Δ.IsClosed) (S : W × Icc (0 : ℝ) 1 → W) (hS : ContMDiff (I.prod (𝓡∂ 1)) I ∞ S)
     (hS1 : ∀ x, S (x, 1) = x) (hS0 : ∀ x, Δ.val (S (x, 0) : M) = 0) :

@@ -7,25 +7,28 @@ module
 
 public import TauCeti.Geometry.Manifold.Algebra.ComplexSmoothFunctions
 public import TauCeti.RingTheory.Derivation.DifferentialOperator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complexification of differential operators on manifolds
 
-For a real manifold `N`, the complexification `ContMDiffMap.complexifyLinearMap D` of a real-linear
-operator `D` on the real-valued `C^r` functions acts on complex-valued functions by `D` on real
-and imaginary parts. This file relates it to differential operators in Grothendieck's sense of
-iterated commutators with multiplication operators (`TauCeti.differentialOperators`).
+For a real manifold $`N`, the complexification $`\operatorname{complexifyLinearMap}(D)` of a
+real-linear operator $`D` on the real-valued $`C^r` functions acts on complex-valued functions by
+$`D` on real and imaginary parts. This file relates it to differential operators in Grothendieck's
+sense of iterated commutators with multiplication operators ({name}`TauCeti.differentialOperators`).
 
 ## Main results
 
-* `TauCeti.smulCommutator_ofReal_complexifyLinearMap`: complexification commutes with commutators
-  with multiplication by real-valued functions;
-  `TauCeti.smulCommutator_ofReal_pow_complexifyLinearMap` is the iterated form.
-* `TauCeti.re_comp_restrictScalars_comp_ofReal_mem_differentialOperators`,
-  `TauCeti.im_comp_restrictScalars_comp_ofReal_mem_differentialOperators`: for a complex
-  differential operator `Q` of order at most `m` on the complex-valued functions, the real and
-  imaginary parts `u ↦ Re (Q u)` and `u ↦ Im (Q u)` on real-valued functions are real
-  differential operators of order at most `m`.
+* {forward}`TauCeti.smulCommutator_ofReal_complexifyLinearMap`: complexification commutes with
+  commutators with multiplication by real-valued functions;
+  {forward}`TauCeti.smulCommutator_ofReal_pow_complexifyLinearMap` is the iterated form.
+* {forward}`TauCeti.re_comp_restrictScalars_comp_ofReal_mem_differentialOperators`,
+  {forward}`TauCeti.im_comp_restrictScalars_comp_ofReal_mem_differentialOperators`: for a complex
+  differential operator $`Q` of order at most $`m` on the complex-valued functions, the real and
+  imaginary parts $`u \mapsto \operatorname{Re}(Q(u))` and $`u \mapsto \operatorname{Im}(Q(u))` on
+  real-valued functions are real differential operators of order at most $`m`.
 -/
 
 public section
@@ -39,9 +42,10 @@ namespace TauCeti
 variable {EM : Type*} [NormedAddCommGroup EM] [NormedSpace ℝ EM] {HM : Type*} [TopologicalSpace HM]
   {I : ModelWithCorners ℝ EM HM} {N : Type*} [TopologicalSpace N] [ChartedSpace HM N] {r : ℕ∞ω}
 
-/-- **Commutators with real functions commute with complexification.** The commutator of the
-complexification of `D` with multiplication by a real-valued smooth function `f`, viewed as a
-complex-valued function, is the complexification of the commutator of `D` with `f`. -/
+/-- *Commutators with real functions commute with complexification.* The commutator of the
+complexification of {lean}`D` with multiplication by a real-valued smooth function {lean}`f`, viewed
+as a complex-valued function, is the complexification of the commutator of {lean}`D` with {lean}`f`.
+-/
 @[simp]
 theorem smulCommutator_ofReal_complexifyLinearMap (f : C^r⟮I, N; ℝ⟯)
     (D : C^r⟮I, N; ℝ⟯ →ₗ[ℝ] C^r⟮I, N; ℝ⟯) :
@@ -50,7 +54,7 @@ theorem smulCommutator_ofReal_complexifyLinearMap (f : C^r⟮I, N; ℝ⟯)
   ext u x
   apply Complex.ext <;> simp [ContMDiffMap.mul_re, ContMDiffMap.mul_im]
 
-/-- The iterated form of `TauCeti.smulCommutator_ofReal_complexifyLinearMap`. -/
+/-- The iterated form of {name}`TauCeti.smulCommutator_ofReal_complexifyLinearMap`. -/
 @[simp]
 theorem smulCommutator_ofReal_pow_complexifyLinearMap (f : C^r⟮I, N; ℝ⟯)
     (D : C^r⟮I, N; ℝ⟯ →ₗ[ℝ] C^r⟮I, N; ℝ⟯) (j : ℕ) :
@@ -62,9 +66,9 @@ theorem smulCommutator_ofReal_pow_complexifyLinearMap (f : C^r⟮I, N; ℝ⟯)
     rw [pow_succ', mul_apply_eq_comp, ih, smulCommutator_ofReal_complexifyLinearMap, pow_succ',
       mul_apply_eq_comp]
 
-/-- Reading a complex differential operator `Q` on real-valued functions and composing with a
-real-linear map `σ` to real-valued functions that is linear over the real-valued functions gives a
-real differential operator of the same order. -/
+/-- Reading a complex differential operator {lean}`Q` on real-valued functions and composing with a
+real-linear map {lean}`σ` to real-valued functions that is linear over the real-valued functions
+gives a real differential operator of the same order. -/
 private theorem comp_restrictScalars_comp_ofReal_mem_differentialOperators {m : ℕ}
     {Q : C^r⟮I, N; 𝓘(ℝ, ℂ), ℂ⟯ →ₗ[ℂ] C^r⟮I, N; 𝓘(ℝ, ℂ), ℂ⟯}
     (hQ : Q ∈ differentialOperators ℂ C^r⟮I, N; 𝓘(ℝ, ℂ), ℂ⟯ C^r⟮I, N; 𝓘(ℝ, ℂ), ℂ⟯
@@ -79,10 +83,10 @@ private theorem comp_restrictScalars_comp_ofReal_mem_differentialOperators {m : 
     (fun b ↦ ⟨ContMDiffMap.ofReal b, fun x ↦ map_mul ContMDiffMap.ofReal b x, hσ b⟩)
     (restrictScalars_mem_differentialOperators hQ)
 
-/-- **The real part of a complex differential operator.** If `Q` is a complex-linear differential
-operator of order at most `m` on the complex-valued smooth functions, for commutators with
-complex-valued functions, then `u ↦ Re (Q u)` on the real-valued smooth functions is a real
-differential operator of order at most `m`. -/
+/-- *The real part of a complex differential operator.* If {lean}`Q` is a complex-linear
+differential operator of order at most {lean}`m` on the complex-valued smooth functions, for
+commutators with complex-valued functions, then $`u \mapsto \operatorname{Re}(Q(u))` on the
+real-valued smooth functions is a real differential operator of order at most {lean}`m`. -/
 theorem re_comp_restrictScalars_comp_ofReal_mem_differentialOperators {m : ℕ}
     {Q : C^r⟮I, N; 𝓘(ℝ, ℂ), ℂ⟯ →ₗ[ℂ] C^r⟮I, N; 𝓘(ℝ, ℂ), ℂ⟯}
     (hQ : Q ∈ differentialOperators ℂ C^r⟮I, N; 𝓘(ℝ, ℂ), ℂ⟯ C^r⟮I, N; 𝓘(ℝ, ℂ), ℂ⟯
@@ -91,10 +95,10 @@ theorem re_comp_restrictScalars_comp_ofReal_mem_differentialOperators {m : ℕ}
       differentialOperators ℝ C^r⟮I, N; ℝ⟯ C^r⟮I, N; ℝ⟯ C^r⟮I, N; ℝ⟯ m :=
   comp_restrictScalars_comp_ofReal_mem_differentialOperators hQ ContMDiffMap.re_ofReal_mul
 
-/-- **The imaginary part of a complex differential operator.** If `Q` is a complex-linear
-differential operator of order at most `m` on the complex-valued smooth functions, for commutators
-with complex-valued functions, then `u ↦ Im (Q u)` on the real-valued smooth functions is a real
-differential operator of order at most `m`. -/
+/-- *The imaginary part of a complex differential operator.* If {lean}`Q` is a complex-linear
+differential operator of order at most {lean}`m` on the complex-valued smooth functions, for
+commutators with complex-valued functions, then $`u \mapsto \operatorname{Im}(Q(u))` on the
+real-valued smooth functions is a real differential operator of order at most {lean}`m`. -/
 theorem im_comp_restrictScalars_comp_ofReal_mem_differentialOperators {m : ℕ}
     {Q : C^r⟮I, N; 𝓘(ℝ, ℂ), ℂ⟯ →ₗ[ℂ] C^r⟮I, N; 𝓘(ℝ, ℂ), ℂ⟯}
     (hQ : Q ∈ differentialOperators ℂ C^r⟮I, N; 𝓘(ℝ, ℂ), ℂ⟯ C^r⟮I, N; 𝓘(ℝ, ℂ), ℂ⟯

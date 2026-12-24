@@ -13,46 +13,51 @@ public import TauCeti.Geometry.Manifold.DifferentialForm.Regularity
 public import TauCeti.Geometry.Manifold.DifferentialForm.Vertical
 import Mathlib.Geometry.Manifold.BumpFunction
 import TauCeti.Geometry.Manifold.ExtChartAt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Poincaré lemma on manifolds
 
 A closed differential form of positive degree on a manifold is locally exact: near every point
 it is the exterior derivative of a globally defined form of the same regularity
-(`TauCeti.exists_mextDeriv_eq_nhds`). Boundary and corner points are included.
+({forward}`TauCeti.exists_mextDeriv_eq_nhds`). Boundary and corner points are included.
 
-The form is read in the preferred extended chart at the point. Mathlib's `range I` is convex, so
-the intersection of a small ball about the chart point with `range I` is a convex set with unique
-derivatives inside the chart target, although it need not be open. The relative flat Poincaré
-lemma (`Convex.extDerivWithin_poincareHomotopy`) makes the Poincaré homotopy operator, centred at
-the chart point, a primitive there. Its pullback along the chart is cut off by a smooth bump
-function supported in the chart domain, which gives a primitive on all of `M` near the point.
+The form is read in the preferred extended chart at the point. Mathlib's {name}`Set.range` of $`I`
+is convex, so the intersection of a small ball about the chart point with {name}`Set.range` of $`I`
+is a convex set with unique derivatives inside the chart target, although it need not be open. The
+relative flat Poincaré lemma ({name}`Convex.extDerivWithin_poincareHomotopy`) makes the Poincaré
+homotopy operator, centred at the chart point, a primitive there. Its pullback along the chart is
+cut off by a smooth bump function supported in the chart domain, which gives a primitive on all of
+$`M` near the point.
 
-The same construction applies to a smooth family of forms, recorded as a form `φ` on a product
-`N × M` with slices `ι_p^* φ` along the inclusions `ι_p : y ↦ (p, y)`
-(`TauCeti.exists_mextDeriv_eq_mpullback_prodMk_nhds`). If the slices are closed near `x`, uniformly
-in `p`, the primitives built from one chart and one bump function for all slices form a smooth
-family: their vertical form on `N × M` (`TauCeti.verticalForm`) is as smooth as `φ`. This is
-because the Poincaré homotopy operator depends smoothly on parameters
-(`Convex.contDiffOn_uncurry_poincareHomotopy`) and the coordinate expressions of the slices are
-jointly smooth (`TauCeti.IsSmoothForm.contDiffOn_inChartAt_mpullback_prodMk`). The primitives
-vanish at `x`, the centre of the homotopy. Smooth families of primitives of the time derivatives
-of a family of forms are what Moser's argument integrates.
+The same construction applies to a smooth family of forms, recorded as a form $`\varphi` on a
+product $`N \times M` with slices $`\iota_p^* \varphi` along the inclusions
+$`\iota_p : y \mapsto (p, y)` ({forward}`TauCeti.exists_mextDeriv_eq_mpullback_prodMk_nhds`). If the
+slices are closed near $`x`, uniformly in $`p`, the primitives built from one chart and one bump
+function for all slices form a smooth family: their vertical form on $`N \times M`
+({name}`TauCeti.verticalForm`) is as smooth as $`\varphi`. This is because the Poincaré homotopy
+operator depends smoothly on parameters ({name}`Convex.contDiffOn_uncurry_poincareHomotopy`) and the
+coordinate expressions of the slices are jointly smooth
+({name}`TauCeti.IsSmoothForm.contDiffOn_inChartAt_mpullback_prodMk`). The primitives vanish at $`x`,
+the centre of the homotopy. Smooth families of primitives of the time derivatives of a family of
+forms are what Moser's argument integrates.
 
-The cutoff is the only place where `[FiniteDimensional ℝ E]` and `[T2Space M]` are used: smooth
-bump functions need both. The coefficient space is complete because the flat primitive is an
-integral.
+The cutoff is the only place where {name}`FiniteDimensional` for $`E` (over $`\mathbb{R}`) and
+{name}`T2Space` for $`M` are used: smooth bump functions need both. The coefficient space is
+complete because the flat primitive is an integral.
 
 ## Main declarations
 
-* `TauCeti.exists_mextDeriv_eq_nhds`: the manifold Poincaré lemma.
-* `TauCeti.exists_mextDeriv_eq_mpullback_prodMk_nhds`: the Poincaré lemma for smooth families of
-  forms, with primitives depending smoothly on the parameter and vanishing at the point.
+* {forward}`TauCeti.exists_mextDeriv_eq_nhds`: the manifold Poincaré lemma.
+* {forward}`TauCeti.exists_mextDeriv_eq_mpullback_prodMk_nhds`: the Poincaré lemma for smooth
+  families of forms, with primitives depending smoothly on the parameter and vanishing at the point.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Theorem 17.14 and Corollary 17.15.
-* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford, 2017,
+* John M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Theorem 17.14 and Corollary 17.15.
+* D. McDuff and D. Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford, 2017,
   Section 3.2 (Moser's argument, which uses smooth families of primitives).
 -/
 
@@ -69,10 +74,10 @@ variable {E H M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topologic
   {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F] {k : ℕ}
 
-/-- A form which is closed over a ball about the chart point of `x`, intersected with the model
-range, has a flat primitive there in the chart at `x`: the Poincaré homotopy operator centred at
-the chart point of `x` of its coordinate expression. It is as smooth as the form and vanishes at
-the centre. -/
+/-- A form which is closed over a ball about the chart point of {lean}`x`, intersected with the
+model range, has a flat primitive there in the chart at {lean}`x`: the Poincaré homotopy operator
+centred at the chart point of {lean}`x` of its coordinate expression. It is as smooth as the form
+and vanishes at the centre. -/
 private theorem poincareHomotopy_inChartAt [IsManifold I ∞ M] {r : ℕ∞} (hr : 1 ≤ r)
     {φ : RoughForm I M F (k + 1)} (hφ : IsSmoothForm I r φ) {x : M} {ε : ℝ} (hε : 0 < ε)
     (hsub : ball (extChartAt I x x) ε ∩ range I ⊆
@@ -104,10 +109,10 @@ private theorem poincareHomotopy_inChartAt [IsManifold I ∞ M] {r : ℕ∞} (hr
     hconv.extDerivWithin_poincareHomotopy hsu hxs (hω.of_le (by exact_mod_cast hr)) hcl hz⟩
 
 omit [CompleteSpace F] in
-/-- A flat primitive `α` of the coordinate expression of `φ` over a ball about the chart point of
-`x`, intersected with the model range, pulled back along the chart and cut off by a bump function
-supported over that ball, is a primitive of `φ` on the interior of the set where the bump function
-is `1`. -/
+/-- A flat primitive {lean}`α` of the coordinate expression of {lean}`φ` over a ball about the chart
+point of {lean}`x`, intersected with the model range, pulled back along the chart and cut off by a
+bump function supported over that ball, is a primitive of {lean}`φ` on the interior of the set where
+the bump function is $`1`. -/
 private theorem mextDeriv_smul_mpullback_extChartAt_eq [IsManifold I ∞ M] {x : M} {ε : ℝ}
     {α : E → E [⋀^Fin k]→L[ℝ] F} {φ : RoughForm I M F (k + 1)}
     (hdα : ∀ z ∈ ball (extChartAt I x x) ε ∩ range I,
@@ -142,13 +147,13 @@ private theorem mextDeriv_smul_mpullback_extChartAt_eq [IsManifold I ∞ M] {x :
     extDerivWithin_congr_set hset]
   exact hψα.extDerivWithin_eq (hψα.self_of_nhdsWithin hyb.2)
 
-/-- **The Poincaré lemma on manifolds.** A `C^r` form of positive degree, `r ≥ 1`, that is closed
-near a point `x` is, on a neighbourhood of `x`, the exterior derivative of a `C^r` form defined on
-the whole manifold. The manifold may have boundary or corners.
+/-- *The Poincaré lemma on manifolds.* A $`C^r` form of positive degree, $`r \ge 1`, that is closed
+near a point {lean}`x` is, on a neighbourhood of {lean}`x`, the exterior derivative of a $`C^r` form
+defined on the whole manifold. The manifold may have boundary or corners.
 
-The coefficient space is complete: with values in the finitely supported sequences there is a
-smooth closed `1`-form on `ℝ` with no local primitive. Finite dimensionality of the model and the
-Hausdorff property are used only to cut the local primitive off by a smooth bump function. -/
+The coefficient space is complete: with values in the finitely supported sequences there is a smooth
+closed $`1`-form on $`\mathbb{R}` with no local primitive. Finite dimensionality of the model and
+the Hausdorff property are used only to cut the local primitive off by a smooth bump function. -/
 theorem exists_mextDeriv_eq_nhds [FiniteDimensional ℝ E] [T2Space M] [IsManifold I ∞ M]
     {r : ℕ∞} (hr : 1 ≤ r) {φ : RoughForm I M F (k + 1)} (hφ : IsSmoothForm I r φ) {x : M}
     (hclosed : ∀ᶠ y in 𝓝 x, mextDeriv φ y = 0) :
@@ -173,10 +178,10 @@ variable {EN HN N : Type*} [NormedAddCommGroup EN] [NormedSpace ℝ EN] [Topolog
   {J : ModelWithCorners ℝ EN HN} [TopologicalSpace N] [ChartedSpace HN N]
 
 omit [CompleteSpace F] in
-/-- The Poincaré homotopy operators, centred at the chart point of `x`, of the coordinate
-expressions in the chart at `x` of the slices of a `C^r` form on `N × M` are jointly `C^r` in the
-chart coordinates of the slice parameter and the point, over a ball about the chart point of `x`
-intersected with the model range and contained in the chart target. -/
+/-- The Poincaré homotopy operators, centred at the chart point of {lean}`x`, of the coordinate
+expressions in the chart at {lean}`x` of the slices of a $`C^r` form on $`N \times M` are jointly
+$`C^r` in the chart coordinates of the slice parameter and the point, over a ball about the chart
+point of {lean}`x` intersected with the model range and contained in the chart target. -/
 private theorem contDiffWithinAt_poincareHomotopy_inChartAt_mpullback_prodMk [IsManifold I ∞ M]
     [IsManifold J ∞ N] {r : ℕ∞} {φ : RoughForm (J.prod I) (N × M) F (k + 1)}
     (hφ : IsSmoothForm (J.prod I) r φ) {x : M} {ε : ℝ}
@@ -208,13 +213,14 @@ private theorem contDiffWithinAt_poincareHomotopy_inChartAt_mpullback_prodMk [Is
   exact (hK _ ⟨mem_of_mem_nhdsWithin (extChartAt_target_subset_range p₀
     (mem_extChartAt_target p₀)) htn, hw⟩).mono_of_mem_nhdsWithin hmem
 
-/-- **The Poincaré lemma for smooth families of forms.** Let `φ` be a `C^r` form of positive
-degree on `N × M`, `r ≥ 1`, whose slices `ι_p^* φ`, along the inclusions `ι_p : y ↦ (p, y)`, are
-closed near `x` uniformly in `p`. Then there are a neighbourhood `U` of `x` and a family `σ` of
-forms on `M`, jointly `C^r` in the sense that its vertical form on `N × M` is `C^r`, such that
-`d (σ p) = ι_p^* φ` on `U` and `σ p` vanishes at `x`, for every `p`.
+/-- *The Poincaré lemma for smooth families of forms.* Let {lean}`φ` be a $`C^r` form of positive
+degree on $`N \times M`, $`r \ge 1`, whose slices $`\iota_p^* \varphi`, along the inclusions
+$`\iota_p : y \mapsto (p, y)`, are closed near {lean}`x` uniformly in $`p`. Then there are a
+neighbourhood $`U` of {lean}`x` and a family $`\sigma` of forms on {lean}`M`, jointly $`C^r` in the
+sense that its vertical form on $`N \times M` is $`C^r`, such that
+$`d(\sigma(p)) = \iota_p^* \varphi` on $`U` and $`\sigma p` vanishes at {lean}`x`, for every $`p`.
 
-The parameter manifold `N` is arbitrary, and `M` may have boundary or corners. -/
+The parameter manifold {lean}`N` is arbitrary, and {lean}`M` may have boundary or corners. -/
 theorem exists_mextDeriv_eq_mpullback_prodMk_nhds [FiniteDimensional ℝ E] [T2Space M]
     [IsManifold I ∞ M] [IsManifold J ∞ N] {r : ℕ∞} (hr : 1 ≤ r)
     {φ : RoughForm (J.prod I) (N × M) F (k + 1)} (hφ : IsSmoothForm (J.prod I) r φ) {x : M}

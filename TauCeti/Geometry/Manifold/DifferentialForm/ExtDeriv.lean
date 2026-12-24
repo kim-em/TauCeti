@@ -13,51 +13,61 @@ public import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 public import TauCeti.Topology.Algebra.Module.Alternating.TopDegree
 public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 import TauCeti.Topology.Algebra.Module.Alternating.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The exterior derivative of differential forms on manifolds
 
-A rough form `φ : RoughForm I M F k` with values in a fixed normed space is read in the
-preferred extended chart at `x₀` as the flat form `φ.inChartAt x₀ : E → E [⋀^Fin k]→L[ℝ] F`:
-its pullback along `(extChartAt I x₀).symm`, with derivatives taken within `range I`. The
-exterior derivative `mextDerivWithin φ s x` is Mathlib's flat exterior derivative
-`extDerivWithin` of the coordinate expression in the chart at `x` itself, taken within
-`(extChartAt I x).symm ⁻¹' s ∩ range I` at the chart point of `x`; tangent vectors at `x` are
-read in that same chart. `mextDeriv φ` is the version on the whole manifold. This is the
-construction of Mathlib's manifold Lie bracket `VectorField.mlieBracketWithin`, transposed to
-forms. Like `mfderiv`, both are total, with junk values where the form is not differentiable;
-the real hypotheses are carried by the theorems. Working within `range I` makes the
-definition meaningful at boundary and corner points.
+A rough form $`\varphi : \operatorname{RoughForm}(I, M, F, k)` with values in a fixed normed space
+is read in the preferred extended chart at $`x_0` as the flat form
+$`\operatorname{inChartAt}(\varphi, x_0)`, a map from $`E` to the continuous alternating real-linear
+maps on $`E` with $`k` arguments indexed by $`\operatorname{Fin}(k)` and values in $`F`: its
+pullback along $`(\operatorname{extChartAt}(I, x_0))^{-1}`, with derivatives taken within
+{forward_lean (ns := TauCeti)}`Set.range I`. The exterior derivative
+$`\operatorname{mextDerivWithin}(\varphi, s, x)` is Mathlib's flat exterior derivative
+{name}`extDerivWithin` of the coordinate expression in the chart at $`x` itself, taken within
+$`(\operatorname{extChartAt}(I, x))^{-1}(s) \cap \operatorname{range}(I)` at the chart point of
+$`x`; tangent vectors at $`x` are read in that same chart. $`\operatorname{mextDeriv}(\varphi)` is
+the version on the whole manifold. This is the construction of Mathlib's manifold Lie bracket
+{name (scope := "Mathlib.Geometry.Manifold.VectorField.LieBracket")}`VectorField.mlieBracketWithin`,
+transposed to forms. Like {name}`mfderiv`, both are total, with junk values where the form is not
+differentiable; the real hypotheses are carried by the theorems. Working within
+{forward_lean (ns := TauCeti)}`Set.range I` makes the definition meaningful at boundary and corner
+points.
 
-The file proves the basic calculus of this operator: locality in the set and in the form,
-additivity and homogeneity, agreement with Mathlib's `extDerivWithin` over the model space
-`𝓘(ℝ, E)`, and the identification of the exterior derivative of the `0`-form of a function with
-the manifold derivative `mvfderivWithin` of the function. Consequently the `0`-form of a
-differentiable function is closed exactly when the function is locally constant.
+The file proves the basic calculus of this operator: locality in the set and in the form, additivity
+and homogeneity, agreement with Mathlib's {name}`extDerivWithin` over the model space
+$`\mathcal{I}(\mathbb{R}, E)`, and the identification of the exterior derivative of the $`0`-form of
+a function with the manifold derivative {name}`mvfderivWithin` of the function. Consequently the
+$`0`-form of a differentiable function is closed exactly when the function is locally constant.
 
 ## Main declarations
 
-* `TauCeti.RoughForm.inChartAt`: the coordinate expression of a rough form in a chart.
-* `TauCeti.mextDerivWithin`, `TauCeti.mextDeriv`: the exterior derivative of a rough form.
-* `TauCeti.mextDerivWithin_congr_of_eventuallyEq`, `TauCeti.mextDerivWithin_congr_set`: locality.
-* `TauCeti.mextDerivWithin_add`, `TauCeti.mextDerivWithin_smul`: linearity.
-* `TauCeti.mextDerivWithin_eq_extDerivWithin`, `TauCeti.mextDeriv_eq_extDeriv`: over the model
-  space, the manifold exterior derivative is the flat one.
-* `TauCeti.mextDerivWithin_ofFunction`, `TauCeti.mextDeriv_ofFunction`,
-  `TauCeti.mextDeriv_ofFunction_apply`: the exterior derivative of a function is its manifold
-  derivative.
-* `TauCeti.mextDeriv_ofFunction_continuousLinearMap`: on the model space, the exterior
-  derivative of a continuous linear map is the associated constant `1`-form.
-* `TauCeti.mextDeriv_ofFunction_eq_zero_iff`: the `0`-form of a differentiable function is closed
-  exactly when the function is locally constant.
-* `TauCeti.mextDeriv_ofFunction_snd_apply`: the differential of the second coordinate of `M × F`
-  reads the second coordinate of a tangent vector.
-* `TauCeti.mextDeriv_eq_zero_of_finrank_le`: on a manifold of dimension at most `k`, the exterior
-  derivative of every `k`-form vanishes.
+* {forward}`TauCeti.RoughForm.inChartAt`: the coordinate expression of a rough form in a chart.
+* {forward}`TauCeti.mextDerivWithin`, {forward}`TauCeti.mextDeriv`: the exterior derivative of a
+  rough form.
+* {forward}`TauCeti.mextDerivWithin_congr_of_eventuallyEq`,
+  {forward}`TauCeti.mextDerivWithin_congr_set`: locality.
+* {forward}`TauCeti.mextDerivWithin_add`, {forward}`TauCeti.mextDerivWithin_smul`: linearity.
+* {forward}`TauCeti.mextDerivWithin_eq_extDerivWithin`, {forward}`TauCeti.mextDeriv_eq_extDeriv`:
+  over the model space, the manifold exterior derivative is the flat one.
+* {forward}`TauCeti.mextDerivWithin_ofFunction`, {forward}`TauCeti.mextDeriv_ofFunction`,
+  {forward}`TauCeti.mextDeriv_ofFunction_apply`: the exterior derivative of a function is its
+  manifold derivative.
+* {forward}`TauCeti.mextDeriv_ofFunction_continuousLinearMap`: on the model space, the exterior
+  derivative of a continuous linear map is the associated constant $`1`-form.
+* {forward}`TauCeti.mextDeriv_ofFunction_eq_zero_iff`: the $`0`-form of a differentiable function is
+  closed exactly when the function is locally constant.
+* {forward}`TauCeti.mextDeriv_ofFunction_snd_apply`: the differential of the second coordinate of
+  $`M \times F` reads the second coordinate of a tangent vector.
+* {forward}`TauCeti.mextDeriv_eq_zero_of_finrank_le`: on a manifold of dimension at most $`k`, the
+  exterior derivative of every $`k`-form vanishes.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+* John M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
   Springer, 2013, Chapter 14.
 -/
 
@@ -78,10 +88,11 @@ variable {E H M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topologic
 
 namespace RoughForm
 
-/-- The coordinate expression of a rough form in the preferred extended chart at `x₀`: its
-pullback along `(extChartAt I x₀).symm`, with the derivative taken within `range I`. At a
-chart coordinate `z`, tangent vectors at `(extChartAt I x₀).symm z` are thus fed to the form in
-the coordinates of the chart at `x₀`. Outside the chart target the value is junk. -/
+/-- The coordinate expression of a rough form in the preferred extended chart at {lean}`x₀`: its
+pullback along {lean}`(extChartAt I x₀).symm`, with the derivative taken within {lean}`range I`. At
+a chart coordinate $`z`, tangent vectors at $`(\operatorname{extChartAt}(I, x_0))^{-1}(z)` are thus
+fed to the form in the coordinates of the chart at {lean}`x₀`. Outside the chart target the value is
+junk. -/
 def inChartAt (φ : RoughForm I M F k) (x₀ : M) : E → E [⋀^Fin k]→L[ℝ] F :=
   bundleMpullbackWithin 𝓘(ℝ, E) I (extChartAt I x₀).symm (range I) φ
 
@@ -136,10 +147,11 @@ end RoughForm
 
 /-! ### The exterior derivative -/
 
-/-- The exterior derivative of a rough form within a set `s`, at a point `x`: the flat exterior
-derivative of the coordinate expression of the form in the chart at `x`, within
-`(extChartAt I x).symm ⁻¹' s ∩ range I` at the chart point of `x`. Tangent vectors at `x` are
-read in the chart at `x`. Total, with junk values where the form is not differentiable. -/
+/-- The exterior derivative of a rough form within a set {lean}`s`, at a point {lean}`x`: the flat
+exterior derivative of the coordinate expression of the form in the chart at {lean}`x`, within
+{lean}`(extChartAt I x).symm ⁻¹' s ∩ range I` at the chart point of {lean}`x`. Tangent vectors at
+{lean}`x` are read in the chart at {lean}`x`. Total, with junk values where the form is not
+differentiable. -/
 def mextDerivWithin (φ : RoughForm I M F k) (s : Set M) (x : M) :
     TangentSpace I x [⋀^Fin (k + 1)]→L[ℝ] F :=
   extDerivWithin (E := E) (φ.inChartAt x) ((extChartAt I x).symm ⁻¹' s ∩ range I) (extChartAt I x x)
@@ -163,8 +175,8 @@ theorem mextDeriv_def (φ : RoughForm I M F k) (x : M) :
     mextDeriv φ x = extDerivWithin (E := E) (φ.inChartAt x) (range I) (extChartAt I x x) := by
   rw [← mextDerivWithin_univ, mextDerivWithin_def, preimage_univ, univ_inter]
 
-/-- For a boundaryless model, the exterior derivative of a rough form at `x` is the flat exterior
-derivative of its coordinate expression in the chart at `x`. -/
+/-- For a boundaryless model, the exterior derivative of a rough form at {lean}`x` is the flat
+exterior derivative of its coordinate expression in the chart at {lean}`x`. -/
 theorem mextDeriv_eq_extDeriv_inChartAt [I.Boundaryless] (φ : RoughForm I M F k) (x : M) :
     mextDeriv φ x = extDeriv (E := E) (φ.inChartAt x) (extChartAt I x x) := by
   rw [mextDeriv_def, I.range_eq_univ, extDerivWithin_univ]
@@ -172,7 +184,7 @@ theorem mextDeriv_eq_extDeriv_inChartAt [I.Boundaryless] (φ : RoughForm I M F k
 /-! ### Locality -/
 
 /-- The exterior derivative within a set does not change when the set is modified away from a
-point `y`, as long as it is unchanged near `x` (punctured at `y`). -/
+point {lean}`y`, as long as it is unchanged near {lean}`x` (punctured at {lean}`y`). -/
 theorem mextDerivWithin_congr_set' (y : M) (h : s =ᶠ[𝓝[{y}ᶜ] x] t) :
     mextDerivWithin φ s x = mextDerivWithin φ t x :=
   extDerivWithin_congr_set' _ (preimage_extChartAt_eventuallyEqSet_compl_singleton y h)
@@ -252,7 +264,7 @@ theorem mextDerivWithin_add (hs : UniqueMDiffWithinAt I s x)
   exact extDerivWithin_add hs hφ hη
 
 /-- The exterior derivative is additive on forms whose coordinate expressions in the chart at the
-point are differentiable within `range I` there. -/
+point are differentiable within {lean}`range I` there. -/
 theorem mextDeriv_add
     (hφ : DifferentiableWithinAt ℝ (φ.inChartAt x) (range I) (extChartAt I x x))
     (hη : DifferentiableWithinAt ℝ (η.inChartAt x) (range I) (extChartAt I x x)) :
@@ -263,7 +275,7 @@ theorem mextDeriv_add
 /-- The exterior derivative commutes with scalar multiplication of the coefficients wherever
 derivatives within the set are unique; no differentiability of the form is needed. The scalars
 are those of a division semiring acting continuously on the coefficient space and commuting with
-the real action, such as `ℝ` itself or `ℂ` on complex coefficients. -/
+the real action, such as $`\mathbb{R}` itself or $`\mathbb{C}` on complex coefficients. -/
 @[simp]
 theorem mextDerivWithin_smul {R : Type*} [DivisionSemiring R] [Module R F]
     [SMulCommClass ℝ R F] [ContinuousConstSMul R F] (c : R) (hs : UniqueMDiffWithinAt I s x) :
@@ -316,7 +328,8 @@ theorem mextDeriv_apply_smul_left (φ : RoughForm I M F 1) (x : M) (c : ℝ)
 
 /-! ### The model space -/
 
-/-- Over the model space `𝓘(ℝ, E)`, the coordinate expression of a form is the form itself. -/
+/-- Over the model space $`\mathcal{I}(\mathbb{R}, E)`, the coordinate expression of a form is the
+form itself. -/
 @[simp]
 theorem RoughForm.inChartAt_modelSpace (φ : RoughForm 𝓘(ℝ, E) E F k) (x : E) :
     φ.inChartAt x = φ := by
@@ -328,8 +341,8 @@ theorem RoughForm.inChartAt_modelSpace (φ : RoughForm 𝓘(ℝ, E) E F k) (x : 
   rw [mfderiv_id]
   rfl
 
-/-- Over the model space `𝓘(ℝ, E)`, the manifold exterior derivative within a set is the flat
-exterior derivative `extDerivWithin`. -/
+/-- Over the model space $`\mathcal{I}(\mathbb{R}, E)`, the manifold exterior derivative within a
+set is the flat exterior derivative {name}`extDerivWithin`. -/
 theorem mextDerivWithin_eq_extDerivWithin (φ : RoughForm 𝓘(ℝ, E) E F k) (s : Set E) (x : E) :
     mextDerivWithin φ s x = extDerivWithin (E := E) (F := F) φ s x := by
   simp only [mextDerivWithin_def, RoughForm.inChartAt_modelSpace, extChartAt_model_space_eq_id,
@@ -337,8 +350,8 @@ theorem mextDerivWithin_eq_extDerivWithin (φ : RoughForm 𝓘(ℝ, E) E F k) (s
     range_id, inter_univ, id_eq]
   rfl
 
-/-- Over the model space `𝓘(ℝ, E)`, the manifold exterior derivative is the flat exterior
-derivative `extDeriv`. -/
+/-- Over the model space $`\mathcal{I}(\mathbb{R}, E)`, the manifold exterior derivative is the flat
+exterior derivative {name}`extDeriv`. -/
 theorem mextDeriv_eq_extDeriv (φ : RoughForm 𝓘(ℝ, E) E F k) (x : E) :
     mextDeriv φ x = extDeriv (E := E) (F := F) φ x := by
   rw [← mextDerivWithin_univ, mextDerivWithin_eq_extDerivWithin]
@@ -355,7 +368,7 @@ theorem mextDeriv_const (ω : E [⋀^Fin k]→L[ℝ] F) :
 
 /-! ### Functions -/
 
-/-- The coordinate expression of the `0`-form of a function is the `0`-form of the function
+/-- The coordinate expression of the $`0`-form of a function is the $`0`-form of the function
 written in the chart. -/
 @[simp]
 theorem RoughForm.inChartAt_ofFunction (f : M → F) (x₀ : M) :
@@ -365,8 +378,8 @@ theorem RoughForm.inChartAt_ofFunction (f : M → F) (x₀ : M) :
   ext v
   rw [inChartAt_apply, ofFunction_apply, ContinuousAlternatingMap.constOfIsEmpty_apply]
 
-/-- The exterior derivative of the `0`-form of a function is its manifold derivative, read as a
-`1`-form. -/
+/-- The exterior derivative of the $`0`-form of a function is its manifold derivative, read as a
+$`1`-form. -/
 theorem mextDerivWithin_ofFunction (f : M → F) (hs : UniqueMDiffWithinAt I s x) :
     mextDerivWithin (RoughForm.ofFunction I f) s x =
       ContinuousAlternatingMap.ofSubsingleton ℝ (TangentSpace I x) F (0 : Fin 1)
@@ -389,8 +402,8 @@ theorem mextDerivWithin_ofFunction (f : M → F) (hs : UniqueMDiffWithinAt I s x
       ContinuousLinearMap.comp_zero]
     rfl
 
-/-- The exterior derivative of the `0`-form of a function is its manifold derivative, read as a
-`1`-form. -/
+/-- The exterior derivative of the $`0`-form of a function is its manifold derivative, read as a
+$`1`-form. -/
 theorem mextDeriv_ofFunction (f : M → F) (x : M) :
     mextDeriv (RoughForm.ofFunction I f) x =
       ContinuousAlternatingMap.ofSubsingleton ℝ (TangentSpace I x) F (0 : Fin 1)
@@ -398,10 +411,10 @@ theorem mextDeriv_ofFunction (f : M → F) (x : M) :
   rw [← mextDerivWithin_univ, mextDerivWithin_ofFunction f (uniqueMDiffWithinAt_univ I),
     mvfderivWithin_univ]
 
-/-- **The differential of a function in a chart.** In the extended chart `φ` at `x₀`, the
-coordinate expression of the differential `d f` of a function differentiable at `φ⁻¹ z` is, at
-`z`, the derivative of the coordinate expression `f ∘ φ⁻¹` within the chart target, read as a
-one-form. -/
+/-- *The differential of a function in a chart.* In the extended chart $`\varphi` at {lean}`x₀`, the
+coordinate expression of the differential $`d f` of a function differentiable at $`\varphi^{-1} z`
+is, at {lean}`z`, the derivative of the coordinate expression $`f \circ \varphi^{-1}` within the
+chart target, read as a one-form. -/
 theorem RoughForm.inChartAt_mextDeriv_ofFunction [IsManifold I 1 M] {f : M → F} {x₀ : M} {z : E}
     (hz : z ∈ (extChartAt I x₀).target)
     (hf : MDifferentiableAt I 𝓘(ℝ, F) f ((extChartAt I x₀).symm z)) :
@@ -433,7 +446,7 @@ theorem RoughForm.inChartAt_mextDeriv_ofFunction [IsManifold I 1 M] {f : M → F
   -- `ContinuousAlternatingMap.ofSubsingleton` and `ContinuousLinearMap.comp`.
   rfl
 
-/-- The exterior derivative of the `0`-form of a function, evaluated on a tangent vector, is the
+/-- The exterior derivative of the $`0`-form of a function, evaluated on a tangent vector, is the
 manifold derivative of the function applied to that vector. -/
 theorem mextDeriv_ofFunction_apply (f : M → F) (x : M) (v : TangentSpace I x) :
     mextDeriv (RoughForm.ofFunction I f) x ![v] = mfderiv I 𝓘(ℝ, F) f x v := by
@@ -441,7 +454,7 @@ theorem mextDeriv_ofFunction_apply (f : M → F) (x : M) (v : TangentSpace I x) 
     mvfderiv_apply_eq_fromTangentSpace_mfderiv_apply, Matrix.cons_val_zero]
   exact NormedSpace.fromTangentSpace_apply _ _
 
-/-- The differential `dt` of the coordinate of `ℝ` sends a tangent vector to itself. -/
+/-- The differential $`dt` of the coordinate of $`\mathbb{R}` sends a tangent vector to itself. -/
 theorem mextDeriv_ofFunction_id_apply (z : ℝ) (v : Fin 1 → TangentSpace 𝓘(ℝ) z) :
     mextDeriv (RoughForm.ofFunction 𝓘(ℝ) id) z v = v 0 := by
   rw [mextDeriv_ofFunction, ContinuousAlternatingMap.ofSubsingleton_apply_apply,
@@ -449,8 +462,9 @@ theorem mextDeriv_ofFunction_id_apply (z : ℝ) (v : Fin 1 → TangentSpace 𝓘
   -- Tangent vectors of `ℝ` are real numbers, on which the identity of `ℝ` acts.
   rfl
 
-/-- **The chain rule for the exterior derivative of a `0`-form.** If `f` is differentiable at `x`
-and `g` has derivative `g'` at `f x`, then `d (g ∘ f) = g' • df` at `x`. -/
+/-- *The chain rule for the exterior derivative of a $`0`-form.* If {lean}`f` is differentiable at
+{lean}`x` and {lean}`g` has derivative {lean}`g'` at {lean}`f x`, then
+$`d (g \circ f) = g' \cdot df` at {lean}`x`. -/
 theorem mextDeriv_ofFunction_comp_of_hasDerivAt {f : M → ℝ} {g : ℝ → ℝ} {g' : ℝ} {x : M}
     (hf : MDifferentiableAt I 𝓘(ℝ, ℝ) f x) (hg : HasDerivAt g g' (f x)) :
     mextDeriv (RoughForm.ofFunction I fun y ↦ g (f y)) x =
@@ -465,15 +479,15 @@ theorem mextDeriv_ofFunction_comp_of_hasDerivAt {f : M → ℝ} {g : ℝ → ℝ
   -- The derivative of a real function acts on a real number by multiplication.
   exact (ContinuousLinearMap.toSpanSingleton_apply _ _ _).trans (mul_comm _ _)
 
-/-- A function which near `x` differs by a constant from a function `g` has the same exterior
-derivative at `x` as `g`. -/
+/-- A function which near {lean}`x` differs by a constant from a function {lean}`g` has the same
+exterior derivative at {lean}`x` as {lean}`g`. -/
 theorem mextDeriv_ofFunction_eq_of_eventuallyEq_add_const {f g : M → F} {x : M} {c : F}
     (hfg : ∀ᶠ y in 𝓝 x, f y = g y + c) :
     mextDeriv (RoughForm.ofFunction I f) x = mextDeriv (RoughForm.ofFunction I g) x := by
   rw [mextDeriv_ofFunction, mextDeriv_ofFunction,
     Filter.EventuallyEq.mvfderiv_eq (f₁ := f) (f := fun y ↦ g y + c) hfg, mvfderiv_add_const]
 
-/-- The exterior derivative of the `0`-form of a function vanishes at a point exactly when the
+/-- The exterior derivative of the $`0`-form of a function vanishes at a point exactly when the
 manifold derivative of the function does. -/
 @[simp]
 theorem mextDeriv_ofFunction_apply_eq_zero_iff {f : M → F} {x : M} :
@@ -487,8 +501,8 @@ theorem mextDeriv_ofFunction_apply_eq_zero_iff {f : M → F} {x : M} :
     ext v
     simp [mvfderiv, h]
 
-/-- If two functions are differentiable at `x` and their `0`-forms have the same exterior
-derivative at `x`, then the manifold derivative of their difference vanishes at `x`. -/
+/-- If two functions are differentiable at {lean}`x` and their $`0`-forms have the same exterior
+derivative at {lean}`x`, then the manifold derivative of their difference vanishes at {lean}`x`. -/
 theorem mfderiv_sub_eq_zero_of_mextDeriv_ofFunction_eq {f g : M → F} {x : M}
     (hf : MDifferentiableAt I 𝓘(ℝ, F) f x) (hg : MDifferentiableAt I 𝓘(ℝ, F) g x)
     (hfg : mextDeriv (RoughForm.ofFunction I f) x = mextDeriv (RoughForm.ofFunction I g) x) :
@@ -499,7 +513,7 @@ theorem mfderiv_sub_eq_zero_of_mextDeriv_ofFunction_eq {f g : M → F} {x : M}
   simp only [mextDeriv_ofFunction_apply] at h
   exact sub_eq_zero.mpr h
 
-/-- The exterior derivative of the `0`-form of the zero function vanishes. -/
+/-- The exterior derivative of the $`0`-form of the zero function vanishes. -/
 theorem mextDeriv_ofFunction_zero : mextDeriv (RoughForm.ofFunction I (0 : M → F)) = 0 := by
   simp
 
@@ -511,7 +525,7 @@ theorem mextDeriv_ofFunction_eq_zero_of_eventuallyEq_const {g : M → F} {x : M}
   rw [mextDeriv_ofFunction_eq_of_eventuallyEq_add_const heq, mextDeriv_ofFunction_zero,
     Pi.zero_apply]
 
-/-- The `0`-form of a differentiable function is closed exactly when the function is locally
+/-- The $`0`-form of a differentiable function is closed exactly when the function is locally
 constant. The manifold may have boundary or corners. -/
 theorem mextDeriv_ofFunction_eq_zero_iff [IsManifold I 1 M] {f : M → F}
     (hf : MDifferentiable I 𝓘(ℝ, F) f) :
@@ -522,7 +536,7 @@ theorem mextDeriv_ofFunction_eq_zero_iff [IsManifold I 1 M] {f : M → F}
   have hfx : f =ᶠ[𝓝 x] fun _ ↦ f x := (IsLocallyConstant.iff_eventually_eq f).mp h x
   exact hfx.mfderiv_eq.trans (mfderiv_const ..)
 
-/-- The exterior derivative of the `0`-form of a sum of differentiable functions is the sum of
+/-- The exterior derivative of the $`0`-form of a sum of differentiable functions is the sum of
 their exterior derivatives. -/
 theorem mextDeriv_ofFunction_add {f g : M → F} (hf : MDifferentiable I 𝓘(ℝ, F) f)
     (hg : MDifferentiable I 𝓘(ℝ, F) g) :
@@ -532,8 +546,9 @@ theorem mextDeriv_ofFunction_add {f g : M → F} (hf : MDifferentiable I 𝓘(�
   ext v
   simp [mextDeriv_ofFunction, mvfderiv_add (hf x) (hg x)]
 
-/-- Over the model space `𝓘(ℝ, E)`, the exterior derivative of a continuous linear map `L` is the
-constant `1`-form associated with `L`, transported to each tangent fibre. -/
+/-- Over the model space $`\mathcal{I}(\mathbb{R}, E)`, the exterior derivative of a continuous
+linear map {lean}`L` is the constant $`1`-form associated with {lean}`L`, transported to each
+tangent fibre. -/
 theorem mextDeriv_ofFunction_continuousLinearMap (L : E →L[ℝ] F) :
     mextDeriv (RoughForm.ofFunction 𝓘(ℝ, E) L) =
       fun x ↦ (ContinuousAlternatingMap.ofSubsingleton ℝ E F (0 : Fin 1) L).compContinuousLinearMap
@@ -542,8 +557,8 @@ theorem mextDeriv_ofFunction_continuousLinearMap (L : E →L[ℝ] F) :
   ext v
   simp [mextDeriv_ofFunction, mvfderiv_eq_fderiv, ContinuousLinearMap.fderiv]
 
-/-- On a product `M × F` with a normed space `F`, the exterior derivative of the second coordinate
-reads the second coordinate of a tangent vector. -/
+/-- On a product $`M \times F` with a normed space {lean}`F`, the exterior derivative of the second
+coordinate reads the second coordinate of a tangent vector. -/
 @[simp]
 theorem mextDeriv_ofFunction_snd_apply (z : M × F) (v : TangentSpace (I.prod 𝓘(ℝ, F)) z) :
     mextDeriv (RoughForm.ofFunction (I.prod 𝓘(ℝ, F)) fun z : M × F ↦ z.2) z ![v] = v.2 := by
@@ -553,8 +568,9 @@ theorem mextDeriv_ofFunction_snd_apply (z : M × F) (v : TangentSpace (I.prod �
 
 /-! ### Forms of top degree -/
 
-/-- On a manifold of finite dimension at most `k`, the exterior derivative of every rough `k`-form
-vanishes, since there are no nonzero `(k + 1)`-forms. In particular, top-degree forms are closed. -/
+/-- On a manifold of finite dimension at most {lean}`k`, the exterior derivative of every rough
+{lean}`k`-form vanishes, since there are no nonzero $`(k + 1)`-forms. In particular, top-degree
+forms are closed. -/
 theorem mextDeriv_eq_zero_of_finrank_le [FiniteDimensional ℝ E]
     (h : Module.finrank ℝ E ≤ k) (φ : RoughForm I M F k) : mextDeriv φ = 0 := by
   funext x

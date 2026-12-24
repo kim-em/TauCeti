@@ -6,64 +6,70 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Manifold.DifferentialForm.Relative.FirstJet
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The relative Poincaré lemma for smooth families of forms
 
-Let `P` be a manifold of parameters and `η` a `C^r` form on `P × M`, read as the family of its
-slices `η_p = ι_p^* η` along the inclusions `ι_p : x ↦ (p, x)`. This file constructs primitives of
-the slices that depend jointly `C^r` on the parameter, by applying the homotopy operator to the
-family of homotopies that leaves the parameter alone.
+Let $`P` be a manifold of parameters and $`\eta` a $`C^r` form on $`P \times M`, read as the family
+of its slices $`\eta_p = \iota_p^* \eta` along the inclusions $`\iota_p : x \mapsto (p, x)`. This
+file constructs primitives of the slices that depend jointly $`C^r` on the parameter, by applying
+the homotopy operator to the family of homotopies that leaves the parameter alone.
 
-Let `h : M × [0, 1] → M` be a `C^(r + 1)` homotopy. Its *parameter-preserving* extension
-`H((p, x), t) = (p, h(x, t))` is a homotopy of `P × M`, and the homotopy operator of the cylinder
-of `P × M` applied to `H^* η` gives a single `C^r` form `β` on `P × M`. Pulling back along `ι_p`
-commutes with the homotopy operator, so the slice `β_p` is the homotopy operator applied to
-`h^* η_p`, and the homotopy formula for `h` gives
+Let $`h : M \times [0, 1] \to M` be a $`C^{r + 1}` homotopy. Its _parameter-preserving_ extension
+$`H((p, x), t) = (p, h(x, t))` is a homotopy of $`P \times M`, and the homotopy operator of the
+cylinder of $`P \times M` applied to $`H^* \eta` gives a single $`C^r` form $`\beta` on
+$`P \times M`. Pulling back along $`\iota_p` commutes with the homotopy operator, so the slice
+$`\beta_p` is the homotopy operator applied to $`h^* \eta_p`, and the homotopy formula for $`h`
+gives
 
-`d β_p = h₁^* η_p - h₀^* η_p`
+$`d \beta_p = h_1^* \eta_p - h_0^* \eta_p`
 
-whenever the slice `η_p` is closed, with `hₜ = h(·, t)`
-(`TauCeti.exists_isSmoothForm_mextDeriv_mpullback_prodMk_eq_sub`). Only the slices of `η` need to
-be closed: the form `η` on `P × M` is not, in general, since its derivative in the parameter
-direction is arbitrary. Moreover `β` vanishes as a full ambient tensor of `P × M`, including the
-parameter directions, at every `(p, x)` over which `h` is stationary in time, since `dH` kills the
-time direction there.
+whenever the slice $`\eta_p` is closed, with $`h_t = h(\cdot, t)`
+({forward}`TauCeti.exists_isSmoothForm_mextDeriv_mpullback_prodMk_eq_sub`). Only the slices of
+$`\eta` need to be closed: the form $`\eta` on $`P \times M` is not, in general, since its
+derivative in the parameter direction is arbitrary. Moreover $`\beta` vanishes as a full ambient
+tensor of $`P \times M`, including the parameter directions, at every $`(p, x)` over which $`h` is
+stationary in time, since $`dH` kills the time direction there.
 
-For fibre scaling on the total space of a vector bundle, transported along a diffeomorphism `Φ`
-onto `M` such as a tubular neighbourhood, `h₁ = id` and `h₀` is the retraction `ρ` onto the image
-of the zero section, which `h` fixes at all times. This gives the **relative Poincaré lemma for
-families on a tube** (`Diffeomorph.exists_isSmoothForm_family_mextDeriv_eq_sub_mpullback`,
-`Diffeomorph.exists_isSmoothForm_family_relative_primitive`): a family `η` with closed slices has
-a jointly `C^r` family `β` with `d β_p = η_p - ρ^* η_p`, vanishing along `P × i` for the
-zero-section inclusion `i = Φ ∘ 0`, and `d β_p = η_p` as soon as every slice restricts to zero
-along `i`. Through the tubular neighbourhood theorem this gives the relative Poincaré lemma for
-families near an embedded submanifold,
-`TauCeti.SmoothEmbedding.exists_isSmoothForm_family_relative_primitive` in
-`TauCeti.Geometry.Manifold.TubularNeighborhood.RelativePoincare`.
+For fibre scaling on the total space of a vector bundle, transported along a diffeomorphism $`\Phi`
+onto $`M` such as a tubular neighbourhood, $`h_1 = id` and $`h_0` is the retraction $`\rho` onto the
+image of the zero section, which $`h` fixes at all times. This gives the *relative Poincaré lemma
+for families on a tube*
+({forward}`Diffeomorph.exists_isSmoothForm_family_mextDeriv_eq_sub_mpullback`,
+{forward}`Diffeomorph.exists_isSmoothForm_family_relative_primitive`): a family $`\eta` with closed
+slices has a jointly $`C^r` family $`\beta` with $`d \beta_p = \eta_p - \rho^* \eta_p`, vanishing
+along $`P \times i` for the zero-section inclusion $`i = \Phi \circ 0`, and $`d \beta_p = \eta_p` as
+soon as every slice restricts to zero along $`i`. Through the tubular neighbourhood theorem this
+gives the relative Poincaré lemma for families near an embedded submanifold,
+{name (scope := "TauCeti.Geometry.Manifold.TubularNeighborhood.RelativePoincare")}`TauCeti.SmoothEmbedding.exists_isSmoothForm_family_relative_primitive`
+in {module -checked}`TauCeti.Geometry.Manifold.TubularNeighborhood.RelativePoincare`.
 
-When every slice restricts to zero along `i`, the slice `β_p` at each parameter `p` is a
-relative primitive of `η_p` in the sense of the relative Poincaré lemma for a single form
-(`Diffeomorph.exists_isSmoothForm_relative_primitive`): `d β_p = η_p` and `β_p` vanishes along
-`i`, but without that lemma's first-jet vanishing conclusion. What the family version adds is a
-choice of these primitives that is jointly `C^r` in the parameter. This is the input to Moser's
-argument relative to a submanifold for a smooth family of symplectic forms that agree along the
-submanifold, where the parameter is the time and the forms `η_p` are the velocities of the family.
+When every slice restricts to zero along $`i`, the slice $`\beta_p` at each parameter $`p` is a
+relative primitive of $`\eta_p` in the sense of the relative Poincaré lemma for a single form
+({name}`Diffeomorph.exists_isSmoothForm_relative_primitive`): $`d \beta_p = \eta_p` and $`\beta_p`
+vanishes along $`i`, but without that lemma's first-jet vanishing conclusion. What the family
+version adds is a choice of these primitives that is jointly $`C^r` in the parameter. This is the
+input to Moser's argument relative to a submanifold for a smooth family of symplectic forms that
+agree along the submanifold, where the parameter is the time and the forms $`\eta_p` are the
+velocities of the family.
 
 ## Main results
 
-* `TauCeti.exists_isSmoothForm_mextDeriv_mpullback_prodMk_eq_sub`: the homotopy formula for
-  families, with primitives jointly `C^r` in the parameter.
-* `Diffeomorph.exists_isSmoothForm_family_mextDeriv_eq_sub_mpullback`,
-  `Diffeomorph.exists_isSmoothForm_family_relative_primitive`: the relative Poincaré lemma for
-  families on a tube.
+* {forward}`TauCeti.exists_isSmoothForm_mextDeriv_mpullback_prodMk_eq_sub`: the homotopy formula for
+  families, with primitives jointly $`C^r` in the parameter.
+* {forward}`Diffeomorph.exists_isSmoothForm_family_mextDeriv_eq_sub_mpullback`,
+  {forward}`Diffeomorph.exists_isSmoothForm_family_relative_primitive`: the relative Poincaré lemma
+  for families on a tube.
 
 ## References
 
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, §6.2 (the relative Poincaré lemma) and §7.3 (its use in Moser's relative
   theorem).
-* R. Bott and L. W. Tu, *Differential Forms in Algebraic Topology*, GTM 82, §4.
+* R. Bott and L. W. Tu, _Differential Forms in Algebraic Topology_, GTM 82, §4.
 -/
 
 public section
@@ -84,13 +90,14 @@ variable {EP HP P E H M F : Type*}
 
 /-! ### The homotopy formula for families -/
 
-/-- **The homotopy formula for families of forms.** Let `h : M × [0, 1] → M` be a `C^(r + 1)`
-homotopy, with `1 ≤ r`, and `η` a `C^r` form of positive degree on `P × M` whose slices
-`η_p = ι_p^* η`, along `ι_p : x ↦ (p, x)`, are closed. Then there is a `C^r` form `β` on `P × M`
-whose slices satisfy `d β_p = h(·, 1)^* η_p - h(·, 0)^* η_p` for every parameter `p`. The form
-`β` vanishes, as a full ambient tensor of `P × M`, at every point `(p, x)` such that `h(x, t)`
-does not depend on `t`. It is the homotopy operator applied to the pullback of `η` along the
-parameter-preserving homotopy `((p, x), t) ↦ (p, h(x, t))`. -/
+/-- *The homotopy formula for families of forms.* Let $`h : M \times [0, 1] \to M` be a $`C^{r + 1}`
+homotopy, with $`1 \le r`, and {lean}`η` a $`C^r` form of positive degree on $`P \times M` whose
+slices $`\eta_p = \iota_p^* \eta`, along $`\iota_p : x \mapsto (p, x)`, are closed. Then there is a
+$`C^r` form $`\beta` on $`P \times M` whose slices satisfy
+$`d \beta_p = h(\cdot, 1)^* \eta_p - h(\cdot, 0)^* \eta_p` for every parameter $`p`. The form
+$`\beta` vanishes, as a full ambient tensor of $`P \times M`, at every point $`(p, x)` such that
+$`h(x, t)` does not depend on $`t`. It is the homotopy operator applied to the pullback of {lean}`η`
+along the parameter-preserving homotopy $`((p, x), t) \mapsto (p, h(x, t))`. -/
 theorem exists_isSmoothForm_mextDeriv_mpullback_prodMk_eq_sub {r : ℕ∞} (hr : 1 ≤ r)
     [IsManifold IP 1 P] [IsManifold I 1 M] [IsManifold IP (r + 1) P] [IsManifold I (r + 1) M]
     {h : M × Icc (0 : ℝ) 1 → M}
@@ -152,13 +159,14 @@ variable {B FV : Type*} {V : B → Type*} [∀ b, AddCommGroup (V b)] [∀ b, Mo
   [VectorBundle ℝ FV V] {n : WithTop ℕ∞} [ContMDiffVectorBundle n FV V IB]
   [IsManifold IP 1 P] [IsManifold I 1 M] [IsManifold IP n P] [IsManifold I n M]
 
-/-- **The relative Poincaré lemma for families on a tube.** Let `Φ` be a `C^n` diffeomorphism
-from the total space of a `C^n` vector bundle onto `M`, such as a tubular neighbourhood, with
-zero-section inclusion `i = Φ ∘ 0` and retraction `ρ = Φ ∘ 0 ∘ π ∘ Φ⁻¹` onto its image. Let `η`
-be a `C^r` form of positive degree on `P × M`, with `1 ≤ r` and `r + 1 ≤ n`, whose slices
-`η_p = ι_p^* η` are closed. Then there is a `C^r` form `β` on `P × M` whose slices satisfy
-`d β_p = η_p - ρ^* η_p`, and which vanishes as a full ambient tensor of `P × M` at every point
-`(p, i b)`. -/
+/-- *The relative Poincaré lemma for families on a tube.* Let {lean}`Φ` be a $`C^n` diffeomorphism
+from the total space of a $`C^n` vector bundle onto {lean}`M`, such as a tubular neighbourhood, with
+zero-section inclusion $`i = \Phi \circ 0` and retraction
+$`\rho = \Phi \circ 0 \circ \pi \circ \Phi^{-1}` onto its image. Let {lean}`η` be a $`C^r` form of
+positive degree on $`P \times M`, with $`1 \le r` and $`r + 1 \le n`, whose slices
+$`\eta_p = \iota_p^* \eta` are closed. Then there is a $`C^r` form $`\beta` on $`P \times M` whose
+slices satisfy $`d \beta_p = \eta_p - \rho^* \eta_p`, and which vanishes as a full ambient tensor of
+$`P \times M` at every point $`(p, i(b))`. -/
 theorem _root_.Diffeomorph.exists_isSmoothForm_family_mextDeriv_eq_sub_mpullback
     (Φ : TotalSpace FV V ≃ₘ^n⟮IB.prod 𝓘(ℝ, FV), I⟯ M) {r : ℕ∞} (hr : 1 ≤ r) (hn : r + 1 ≤ n)
     {η : RoughForm (IP.prod I) (P × M) F (k + 1)} (hη : IsSmoothForm (IP.prod I) r η)
@@ -187,13 +195,13 @@ theorem _root_.Diffeomorph.exists_isSmoothForm_family_mextDeriv_eq_sub_mpullback
     rw [hdβ p, h₁, h₀, mpullback_id]
   · simp only [h, Diffeomorph.symm_apply_apply, vectorBundleFiberScaling_zeroSection]
 
-/-- **The relative Poincaré lemma for families on a tube**, for families restricting to zero on
-the core. Let `Φ` be a `C^n` diffeomorphism from the total space of a `C^n` vector bundle onto
-`M`, such as a tubular neighbourhood, with zero-section inclusion `i = Φ ∘ 0`. Let `η` be a `C^r`
-form of positive degree on `P × M`, with `1 ≤ r` and `r + 1 ≤ n`, whose slices `η_p = ι_p^* η`
-are closed and satisfy `i^* η_p = 0`. Then there is a `C^r` form `β` on `P × M` whose slices are
-primitives, `d β_p = η_p`, and which vanishes as a full ambient tensor of `P × M` at every point
-`(p, i b)`. -/
+/-- *The relative Poincaré lemma for families on a tube*, for families restricting to zero on the
+core. Let {lean}`Φ` be a $`C^n` diffeomorphism from the total space of a $`C^n` vector bundle onto
+{lean}`M`, such as a tubular neighbourhood, with zero-section inclusion $`i = \Phi \circ 0`. Let
+{lean}`η` be a $`C^r` form of positive degree on $`P \times M`, with $`1 \le r` and $`r + 1 \le n`,
+whose slices $`\eta_p = \iota_p^* \eta` are closed and satisfy $`i^* \eta_p = 0`. Then there is a
+$`C^r` form $`\beta` on $`P \times M` whose slices are primitives, $`d \beta_p = \eta_p`, and which
+vanishes as a full ambient tensor of $`P \times M` at every point $`(p, i(b))`. -/
 theorem _root_.Diffeomorph.exists_isSmoothForm_family_relative_primitive
     (Φ : TotalSpace FV V ≃ₘ^n⟮IB.prod 𝓘(ℝ, FV), I⟯ M) {r : ℕ∞} (hr : 1 ≤ r) (hn : r + 1 ≤ n)
     {η : RoughForm (IP.prod I) (P × M) F (k + 1)} (hη : IsSmoothForm (IP.prod I) r η)

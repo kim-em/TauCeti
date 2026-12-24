@@ -8,54 +8,61 @@ module
 public import TauCeti.Geometry.Manifold.DifferentialOperator.FormalAdjoint.PrincipalSymbol
 public import TauCeti.Geometry.Manifold.DifferentialOperator.LaplaceType.Section
 public import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Riesz
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Operators of Dirac type
 
-Let `V` and `W` be smooth real vector bundles of finite rank with fibre metrics over a manifold `M`
-with a Riemannian metric `g`. A first-order differential operator `D : Γ(V) → Γ(W)`, in
-Grothendieck's sense (`TauCeti.differentialOperators`), is of *Dirac type* (`TauCeti.IsDiracType`)
-if its geometric principal symbol `σ(ξ) = σ_geom(D)(ξ) : V_x → W_x`
-(`TauCeti.sectionPrincipalSymbol`) satisfies
+Let $`V` and $`W` be smooth real vector bundles of finite rank with fibre metrics over a manifold
+$`M` with a Riemannian metric $`g`. A first-order differential operator
+$`D : \Gamma(V) \to \Gamma(W)`, in Grothendieck's sense ({name}`TauCeti.differentialOperators`), is
+of _Dirac type_ ({forward}`TauCeti.IsDiracType`) if its geometric principal symbol
+$`\sigma(\xi) = \sigma_{\operatorname{geom}}(D)(\xi) : V_x \to W_x`
+({name}`TauCeti.sectionPrincipalSymbol`) satisfies
 
-`⟪σ(ξ) v, σ(ξ) w⟫ = ‖ξ‖² ⟪v, w⟫`,
+$`\langle \sigma(\xi) v, \sigma(\xi) w \rangle = \|\xi\|^2 \langle v, w \rangle`,
 
-that is `σ(ξ)* σ(ξ) = ‖ξ‖² Id`, for every covector `ξ` at an interior point. Since `σ` is linear in
-`ξ` for a first-order operator, this is equivalent to the polarized Clifford relation
+that is $`\sigma(\xi)^* \sigma(\xi) = \|\xi\|^2 \operatorname{Id}`, for every covector $`\xi` at an
+interior point. Since $`\sigma` is linear in $`\xi` for a first-order operator, this is equivalent
+to the polarized Clifford relation
 
-`σ(α)* σ(β) + σ(β)* σ(α) = 2 g*(α, β) Id`,
+$`\sigma(\alpha)^* \sigma(\beta) + \sigma(\beta)^* \sigma(\alpha) = 2 g^*(\alpha, \beta) \operatorname{Id}`,
 
-where `g*(α, β) = ⟪α♯, β♯⟫` is the dual metric on covectors
-(`TauCeti.isDiracType_iff_inner_add_inner`). The basic examples are the Dirac operators of
-Clifford modules; for instance the symbol of the de Rham operator `d + d*` on families of forms
-satisfies this relation
-(`TauCeti.SmoothForm.coe_lie_deRhamOperator_piMap_funSMulₗ_mul_add_mul_apply`).
+where $`g^*(\alpha, \beta) = \langle \alpha^\sharp, \beta^\sharp \rangle` is the dual metric on
+covectors ({forward}`TauCeti.isDiracType_iff_inner_add_inner`). The basic examples are the Dirac
+operators of Clifford modules; for instance the symbol of the de Rham operator $`d + d^*` on
+families of forms satisfies this relation
+({name (scope := "TauCeti.Geometry.Manifold.Riemannian.DeRhamOperator")}`TauCeti.SmoothForm.coe_lie_deRhamOperator_piMap_funSMulₗ_mul_add_mul_apply`).
 
-If `D*` is a formal adjoint of `D` for a measure `μ` and the fibre metrics, then `D* D` is of
-Laplace type with constant `1` (`TauCeti.IsDiracType.isSectionLaplaceType_comp`). Indeed principal
-symbols multiply under composition, and the principal symbol of the formal adjoint is minus the
-fibrewise adjoint of that of `D` (`LinearMap.IsFormalAdjoint.inner_sectionPrincipalSymbol_apply`),
-so `σ_geom(D* D)(ξ) = -σ(ξ)* σ(ξ) = -‖ξ‖² Id`. In particular the principal symbol of an operator of
-Dirac type is injective at every nonzero covector
-(`TauCeti.IsDiracType.sectionPrincipalSymbol_injective`).
+If $`D^*` is a formal adjoint of $`D` for a measure $`\mu` and the fibre metrics, then $`D^* D` is
+of Laplace type with constant $`1` ({forward}`TauCeti.IsDiracType.isSectionLaplaceType_comp`).
+Indeed principal symbols multiply under composition, and the principal symbol of the formal adjoint
+is minus the fibrewise adjoint of that of $`D`
+({name}`LinearMap.IsFormalAdjoint.inner_sectionPrincipalSymbol_apply`), so
+$`\sigma_{\operatorname{geom}}(D^* D)(\xi) = -\sigma(\xi)^* \sigma(\xi) = -\|\xi\|^2 \operatorname{Id}`.
+In particular the principal symbol of an operator of Dirac type is injective at every nonzero
+covector ({forward}`TauCeti.IsDiracType.sectionPrincipalSymbol_injective`).
 
 ## Main definitions
 
-* `TauCeti.IsDiracType D`: `D` is of Dirac type.
+* {forward}`TauCeti.IsDiracType` $`D`: $`D` is of Dirac type.
 
 ## Main results
 
-* `TauCeti.isDiracType_iff_inner_add_inner`: the polarized form of the Clifford relation.
-* `TauCeti.IsDiracType.sectionPrincipalSymbol_injective`: the principal symbol of an operator of
-  Dirac type is injective at every nonzero covector.
-* `TauCeti.IsDiracType.isSectionLaplaceType_comp`: if `D` is of Dirac type and the first-order
-  operator `Q` is a formal adjoint of `D`, then `Q ∘ D` is of Laplace type with constant `1`.
+* {forward}`TauCeti.isDiracType_iff_inner_add_inner`: the polarized form of the Clifford relation.
+* {forward}`TauCeti.IsDiracType.sectionPrincipalSymbol_injective`: the principal symbol of an
+  operator of Dirac type is injective at every nonzero covector.
+* {forward}`TauCeti.IsDiracType.isSectionLaplaceType_comp`: if $`D` is of Dirac type and the
+  first-order operator $`Q` is a formal adjoint of $`D`, then $`Q \circ D` is of Laplace type with
+  constant $`1`.
 
 ## References
 
-* P. B. Gilkey, *The spectral geometry of operators of Dirac and Laplace type*, in Handbook of
+* P. B. Gilkey, _The spectral geometry of operators of Dirac and Laplace type_, in Handbook of
   Global Analysis, Elsevier, 2008, §2 (operators of Dirac type and their squares).
-* N. Berline, E. Getzler, M. Vergne, *Heat Kernels and Dirac Operators*, Springer, 1992,
+* N. Berline, E. Getzler, M. Vergne, _Heat Kernels and Dirac Operators_, Springer, 1992,
   Chapter 3 (Dirac operators, whose squares are generalized Laplacians).
 -/
 
@@ -81,12 +88,15 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [∀ x, NormedAddCommGroup (W x)] [∀ x, InnerProductSpace ℝ (W x)]
   [FiberBundle F' W] [VectorBundle ℝ F' W]
 
-/-- A first-order differential operator `D : Γ(V) → Γ(W)` between the smooth sections of bundles
-with fibre metrics, over a Riemannian manifold, is of **Dirac type** if at every interior point `x`
-and every covector `ξ ∈ T_x*M` its geometric principal symbol `σ(ξ) : V_x → W_x` satisfies
-`⟪σ(ξ) v, σ(ξ) w⟫ = ‖ξ‖² ⟪v, w⟫`, that is `σ(ξ)* σ(ξ) = ‖ξ‖² Id`. The polarized form of this
-condition is the Clifford relation `σ(α)* σ(β) + σ(β)* σ(α) = 2 g*(α, β) Id`
-(`TauCeti.isDiracType_iff_inner_add_inner`). -/
+/-- A first-order differential operator $`D : \Gamma(V) \to \Gamma(W)` between the smooth sections
+of bundles with fibre metrics, over a Riemannian manifold, is of *Dirac type* if at every interior
+point $`x` and every covector $`\xi \in T_x\cdot M` its geometric principal symbol
+$`\sigma(\xi) : V_x \to W_x` satisfies
+$`\langle \sigma(\xi) v, \sigma(\xi) w \rangle = \|\xi\|^2 \langle v, w \rangle`, that is
+$`\sigma(\xi)^* \sigma(\xi) = \|\xi\|^2 \operatorname{Id}`. The polarized form of this condition is
+the Clifford relation
+$`\sigma(\alpha)^* \sigma(\beta) + \sigma(\beta)^* \sigma(\alpha) = 2 g^*(\alpha, \beta) \operatorname{Id}`
+({forward}`TauCeti.isDiracType_iff_inner_add_inner`). -/
 def IsDiracType (D : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F', W⟯ 1) :
     Prop :=
   ∀ (x : M) (hx : I.IsInteriorPoint x) (ξ : TangentSpace I x →L[ℝ] ℝ) (v w : V x),
@@ -100,17 +110,19 @@ theorem isDiracType_iff : IsDiracType D ↔
         ‖ξ‖ ^ 2 * ⟪v, w⟫ :=
   Iff.rfl
 
-/-- The Clifford relation `σ(ξ)* σ(ξ) = ‖ξ‖² Id` of an operator of Dirac type, evaluated on two
-vectors. -/
+/-- The Clifford relation $`\sigma(\xi)^* \sigma(\xi) = \|\xi\|^2 \operatorname{Id}` of an operator
+of Dirac type, evaluated on two vectors. -/
 theorem IsDiracType.inner_sectionPrincipalSymbol (hD : IsDiracType D) {x : M}
     (hx : I.IsInteriorPoint x) (ξ : TangentSpace I x →L[ℝ] ℝ) (v w : V x) :
     ⟪sectionPrincipalSymbol I hx D ξ v, sectionPrincipalSymbol I hx D ξ w⟫ = ‖ξ‖ ^ 2 * ⟪v, w⟫ :=
   hD x hx ξ v w
 
-/-- **The polarized Clifford relation.** A first-order operator `D` is of Dirac type if and only
-if its geometric principal symbol satisfies `σ(α)* σ(β) + σ(β)* σ(α) = 2 g*(α, β) Id` for all
-covectors `α` and `β` at every interior point, where `g*(α, β) = ⟪α♯, β♯⟫` is the inner product of
-the dual tangent vectors (`Riemannian.Tensor.rieszDual`). -/
+/-- *The polarized Clifford relation.* A first-order operator {lean}`D` is of Dirac type if and only
+if its geometric principal symbol satisfies
+$`\sigma(\alpha)^* \sigma(\beta) + \sigma(\beta)^* \sigma(\alpha) = 2 g^*(\alpha, \beta) \operatorname{Id}`
+for all covectors $`\alpha` and $`\beta` at every interior point, where
+$`g^*(\alpha, \beta) = \langle \alpha^\sharp, \beta^\sharp \rangle` is the inner product of the dual
+tangent vectors ({name}`Riemannian.Tensor.rieszDual`). -/
 theorem isDiracType_iff_inner_add_inner : IsDiracType D ↔
     ∀ (x : M) (hx : I.IsInteriorPoint x) (α β : TangentSpace I x →L[ℝ] ℝ) (v w : V x),
       ⟪sectionPrincipalSymbol I hx D α v, sectionPrincipalSymbol I hx D β w⟫ +
@@ -131,8 +143,8 @@ theorem isDiracType_iff_inner_add_inner : IsDiracType D ↔
     rw [real_inner_self_eq_norm_sq, (rieszDual (I := I) x).norm_map] at hξ
     linear_combination hξ / 2
 
-/-- **The symbol of an operator of Dirac type is injective** at every nonzero covector at an
-interior point, since `‖σ(ξ) v‖ = ‖ξ‖ ‖v‖`. -/
+/-- *The symbol of an operator of Dirac type is injective* at every nonzero covector at an
+interior point, since $`\|\sigma(\xi) v\| = \|\xi\| \|v\|`. -/
 theorem IsDiracType.sectionPrincipalSymbol_injective (hD : IsDiracType D) {x : M}
     (hx : I.IsInteriorPoint x) {ξ : TangentSpace I x →L[ℝ] ℝ} (hξ : ξ ≠ 0) :
     Function.Injective (sectionPrincipalSymbol I hx D ξ) := by
@@ -150,10 +162,11 @@ variable [FiniteDimensional ℝ F'] [ContMDiffVectorBundle ∞ F' W I]
   [IsContinuousRiemannianBundle F V] [IsContinuousRiemannianBundle F' W]
   {μ : Measure M} [IsLocallyFiniteMeasure μ] [μ.IsOpenPosMeasure]
 
-/-- **`D* D` is of Laplace type.** If `D : Γ(V) → Γ(W)` is of Dirac type and the first-order
-operator `Q : Γ(W) → Γ(V)` is a formal adjoint of `D` with respect to a locally finite measure `μ`
-that is positive on open sets, then `Q ∘ D` is of Laplace type with constant `1`: its geometric
-principal symbol is `-σ(ξ)* σ(ξ) = -‖ξ‖² Id`. -/
+/-- *$`D^* D` is of Laplace type.* If $`D : \Gamma(V) \to \Gamma(W)` is of Dirac type and the
+first-order operator $`Q : \Gamma(W) \to \Gamma(V)` is a formal adjoint of {lean}`D` with respect to
+a locally finite measure {lean}`μ` that is positive on open sets, then $`Q \circ D` is of Laplace
+type with constant $`1`: its geometric principal symbol is
+$`-\sigma(\xi)^* \sigma(\xi) = -\|\xi\|^2 \operatorname{Id}`. -/
 theorem IsDiracType.isSectionLaplaceType_comp (hD : IsDiracType D)
     {Q : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F', W⟯ Cₛ^∞⟮I; F, V⟯ 1}
     (hQ : (D : Cₛ^∞⟮I; F, V⟯ →ₗ[ℝ] Cₛ^∞⟮I; F', W⟯).IsFormalAdjoint

@@ -7,22 +7,26 @@ module
 
 public import TauCeti.Geometry.Manifold.DifferentialForm.Integration.Homotopy
 import TauCeti.Geometry.Manifold.DifferentialForm.Pullback.Smooth
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The area of half-cylinders of maps defined near a rectangle
 
-The ends of a punctured surface are read over the half-cylinder `[0, ∞) × [0, 1]`. This file
-computes areas over it for maps that are only `C¹` on an open set, as happens for a map of a
+The ends of a punctured surface are read over the half-cylinder $`[0, \infty) \times [0, 1]`. This
+file computes areas over it for maps that are only $`C^1` on an open set, as happens for a map of a
 punctured surface read in a coordinate rectangle that does not reach the punctures, using the
-invariance of `TauCeti.rectangleIntegral` under a `C¹` change of the first coordinate for such maps
-(`TauCeti.rectangleIntegral_comp_prodMap_of_contMDiffOn`, in `Integration.Homotopy`).
+invariance of {name}`TauCeti.rectangleIntegral` under a $`C^1` change of the first coordinate for
+such maps ({name}`TauCeti.rectangleIntegral_comp_prodMap_of_contMDiffOn`, in
+{module}`TauCeti.Geometry.Manifold.DifferentialForm.Integration.Homotopy`).
 
-If a map reparametrized in the height by a `C¹` function that is constant at large heights agrees
-there with a `C¹` map of the plane, its area density is integrable over the half-cylinder, with
+If a map reparametrized in the height by a $`C^1` function that is constant at large heights agrees
+there with a $`C^1` map of the plane, its area density is integrable over the half-cylinder, with
 integral the integral over a rectangle
-(`TauCeti.integrableOn_Ici_prod_Icc_and_setIntegral_comp_prodMap`). Two maps with the same germs at
-the points of `(0, ∞) × (0, 1)` have the same area over the half-cylinder
-(`TauCeti.integrableOn_Ici_prod_Icc_iff_and_setIntegral_eq_of_eventuallyEq`).
+({forward}`TauCeti.integrableOn_Ici_prod_Icc_and_setIntegral_comp_prodMap`). Two maps with the same
+germs at the points of $`(0, \infty) \times (0, 1)` have the same area over the half-cylinder
+({forward}`TauCeti.integrableOn_Ici_prod_Icc_iff_and_setIntegral_eq_of_eventuallyEq`).
 -/
 
 public section
@@ -36,12 +40,13 @@ variable {E H M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topologic
   {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [IsManifold I 1 M]
 
-/-- **The area of a half-cylinder reparametrized in the height by a function constant at large
-heights.** Let `w` be `C¹` on an open set containing `[[c, d]] × ℝ`, and `g` a `C¹` function sending
-`[0, ∞)` into `[[c, d]]` whose derivative vanishes beyond the height `S ≥ 0`. If
-`(s, t) ↦ w (g s, t)` agrees on `s ≥ 0` with a `C¹` map of the plane, the pullback of `φ` by it is
-integrable over `[0, ∞) × [0, 1]`, with the integral of `φ` over `w` on the rectangle between the
-heights `g 0` and `g S`. -/
+/-- *The area of a half-cylinder reparametrized in the height by a function constant at large
+heights.* Let {lean}`w` be $`C^1` on an open set containing $`[[c, d]] \times \mathbb{R}`, and
+{lean}`g` a $`C^1` function sending $`[0, \infty)` into $`[[c, d]]` whose derivative vanishes beyond
+the height $`S \ge 0`. If {lean}`fun ((s, t) : ℝ × ℝ) => w (g s, t)` agrees on $`s \ge 0` with a
+$`C^1` map of the plane, the pullback of {lean}`φ` by it is integrable over
+$`[0, \infty) \times [0, 1]`, with the integral of {lean}`φ` over {lean}`w` on the rectangle between
+the heights {lean}`g 0` and {lean}`g S`. -/
 theorem integrableOn_Ici_prod_Icc_and_setIntegral_comp_prodMap {φ : RoughForm I M F 2}
     (hφ : IsSmoothForm I 0 φ)
     {w : ℝ × ℝ → M} {U : Set (ℝ × ℝ)} (hU : IsOpen U) (hw : ContMDiffOn 𝓘(ℝ, ℝ × ℝ) I 1 w U)
@@ -99,10 +104,10 @@ theorem integrableOn_Ici_prod_Icc_and_setIntegral_comp_prodMap {φ : RoughForm I
     fun z hz ↦ hcd ⟨hz.1, mem_univ _⟩
 
 omit [IsManifold I 1 M] in
-/-- **Maps with the same germs at positive heights have the same area over the half-cylinder.** If
-`v` and `w` have the same germ at every point of `(0, ∞) × (0, 1)`, which has full measure in the
-half-cylinder `[0, ∞) × [0, 1]`, then the integrand of `φ` over `v` is integrable there exactly when
-that over `w` is, and their integrals agree. -/
+/-- *Maps with the same germs at positive heights have the same area over the half-cylinder.* If
+{lean}`v` and {lean}`w` have the same germ at every point of $`(0, \infty) \times (0, 1)`, which has
+full measure in the half-cylinder $`[0, \infty) \times [0, 1]`, then the integrand of {lean}`φ` over
+{lean}`v` is integrable there exactly when that over {lean}`w` is, and their integrals agree. -/
 theorem integrableOn_Ici_prod_Icc_iff_and_setIntegral_eq_of_eventuallyEq (φ : RoughForm I M F 2)
     {v w : ℝ × ℝ → M} (h : ∀ z ∈ Ioi (0 : ℝ) ×ˢ Ioo (0 : ℝ) 1, v =ᶠ[𝓝 z] w) :
     (IntegrableOn (fun z ↦ φ (v z)

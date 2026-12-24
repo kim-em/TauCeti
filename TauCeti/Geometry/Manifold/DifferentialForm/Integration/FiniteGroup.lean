@@ -9,54 +9,58 @@ public import TauCeti.Geometry.Manifold.DifferentialForm.Integration.ChangeOfVar
 public import TauCeti.Geometry.Manifold.DifferentialForm.Integration.OpenSubset
 public import TauCeti.Geometry.Manifold.DifferentialForm.Integration.Regularity
 public import Mathlib.GroupTheory.GroupAction.Blocks
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrals of invariant top forms under finite group actions
 
-Let a finite group `G` act on an oriented manifold `M` by orientation-preserving homeomorphisms,
-and let `ω` be a compactly supported continuous top form on `M` invariant under `G`. On an
-orbifold chart `U / G` the integral of `ω` is weighted by the order of the full chart group,
-`|G|⁻¹ ∫_U ω`, so that every point is counted with the inverse order of its isotropy group. This
-file proves the formula that compares such weights for different groups: the **isotropy index
-formula**.
+Let a finite group $`G` act on an oriented manifold $`M` by orientation-preserving homeomorphisms,
+and let $`\omega` be a compactly supported continuous top form on $`M` invariant under $`G`. On an
+orbifold chart $`U / G` the integral of $`\omega` is weighted by the order of the full chart group,
+$`|G|^{-1} \int_U \omega`, so that every point is counted with the inverse order of its isotropy
+group. This file proves the formula that compares such weights for different groups: the *isotropy
+index formula*.
 
-Let `V ⊆ M` be an open set whose translates `g • V` are each equal to `V` or disjoint from it, a
-block of the action (`MulAction.IsBlock`), and let `H = {g | g • V = V}` be its stabilizer. If `ω`
-is supported in `G • V`, then
+Let $`V \subseteq M` be an open set whose translates $`g \cdot V` are each equal to $`V` or disjoint
+from it, a block of the action ({name}`MulAction.IsBlock`), and let $`H = \{g \mid g \cdot V = V\}`
+be its stabilizer. If $`\omega` is supported in $`G \cdot V`, then
 
-`|G|⁻¹ ∫_M ω = |H|⁻¹ ∫_V ω`
+$`|G|^{-1} \int_M \omega = |H|^{-1} \int_V \omega`
 
-(`TauCeti.inv_natCard_mul_integralTopForm_eq_of_isBlock`). The translates of `V`
-correspond to the cosets `G / H`, they cover the support of `ω`, and each contributes
-`∫_V ω`, since `ω` is invariant and `g` preserves orientations. So the chart `V / H` computes the
-same weighted integral as the chart `M / G`. For instance, `V` may be a slice chart around a point
-with isotropy group `H`, inside an ambient chart `M / G`, with `G • V` a neighbourhood of its
-orbit.
+({forward}`TauCeti.inv_natCard_mul_integralTopForm_eq_of_isBlock`). The translates of $`V`
+correspond to the cosets $`G / H`, they cover the support of $`\omega`, and each contributes
+$`\int_V \omega`, since $`\omega` is invariant and $`g` preserves orientations. So the chart
+$`V / H` computes the same weighted integral as the chart $`M / G`. For instance, $`V` may be a
+slice chart around a point with isotropy group $`H`, inside an ambient chart $`M / G`, with
+$`G \cdot V` a neighbourhood of its orbit.
 
-The splitting of `ω` along the translates uses the restriction of a form to a set, extended by
-zero (`TauCeti.RoughForm.indicator`), and the criterion `TauCeti.IsSmoothForm.indicator` for such
-a restriction to an open set to be `C^n`.
+The splitting of $`\omega` along the translates uses the restriction of a form to a set, extended by
+zero ({name}`TauCeti.RoughForm.indicator`), and the criterion {name}`TauCeti.IsSmoothForm.indicator`
+for such a restriction to an open set to be $`C^n`.
 
-The finite counting behind the weight `|G|⁻¹`, which assigns weight `|G_x|⁻¹` to a point `x` with
-stabilizer `G_x`, is `MulAction.inv_natCard_mul_sum_eq_sum_quotient`.
+The finite counting behind the weight $`|G|^{-1}`, which assigns weight $`|G_x|^{-1}` to a point
+$`x` with stabilizer $`G_x`, is
+{name (scope := "TauCeti.GroupTheory.GroupAction.Orbit.Card")}`MulAction.inv_natCard_mul_sum_eq_sum_quotient`.
 
 ## Main results
 
-* `TauCeti.IsSmoothForm.indicator_smul_set_of_isBlock`: the restrictions of a `C^n` form
-  supported in the translates of an open block to the translates are `C^n`.
-* `TauCeti.tsupport_indicator_subset_of_isBlock`: the restriction of such a form to the block `V`
-  has support in `V`.
-* `TauCeti.sum_indicator_smul_set_eq_natCard_smul`: for a form supported in the union of the
-  translates of a block, the restrictions of the form to the translates add up to the order of
+* {forward}`TauCeti.IsSmoothForm.indicator_smul_set_of_isBlock`: the restrictions of a $`C^n` form
+  supported in the translates of an open block to the translates are $`C^n`.
+* {forward}`TauCeti.tsupport_indicator_subset_of_isBlock`: the restriction of such a form to the
+  block $`V` has support in $`V`.
+* {forward}`TauCeti.sum_indicator_smul_set_eq_natCard_smul`: for a form supported in the union of
+  the translates of a block, the restrictions of the form to the translates add up to the order of
   the stabilizer of the block times the form.
-* `TauCeti.inv_natCard_mul_integralTopForm_eq_of_isBlock`: the isotropy index formula.
+* {forward}`TauCeti.inv_natCard_mul_integralTopForm_eq_of_isBlock`: the isotropy index formula.
 
 ## References
 
-* Alejandro Adem, Johann Leida and Yongbin Ruan, *Orbifolds and Stringy Topology*, Cambridge
+* Alejandro Adem, Johann Leida and Yongbin Ruan, _Orbifolds and Stringy Topology_, Cambridge
   Tracts in Mathematics 171, Cambridge University Press, 2007, Section 2.1 (integration on
   orbifolds).
-* Ieke Moerdijk and Dorette A. Pronk, *Orbifolds, sheaves and groupoids*, K-Theory 12 (1997),
+* Ieke Moerdijk and Dorette A. Pronk, _Orbifolds, sheaves and groupoids_, K-Theory 12 (1997),
   3–21.
 -/
 
@@ -75,9 +79,9 @@ variable {E H M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topologic
 
 variable {G : Type*} [Group G] [MulAction G M]
 
-/-- If `V` is a block of the action, its translates being pairwise equal or disjoint, then for a
-form supported in their union the restrictions of the form to the translates of `V` add up to `|H|`
-times the form, for the stabilizer `H` of `V`. -/
+/-- If {lean}`V` is a block of the action, its translates being pairwise equal or disjoint, then for
+a form supported in their union the restrictions of the form to the translates of {lean}`V` add up
+to $`|H|` times the form, for the stabilizer {lean}`H` of {lean}`V`. -/
 theorem sum_indicator_smul_set_eq_natCard_smul [Fintype G] {V : Set M} (hV : IsBlock G V)
     (ω : RoughForm I M F k)
     (hsupp : Function.support (M := E [⋀^Fin k]→L[ℝ] F) ω ⊆ ⋃ g : G, g • V) :
@@ -101,9 +105,9 @@ theorem sum_indicator_smul_set_eq_natCard_smul [Fintype G] {V : Set M} (hV : IsB
   rw [← Equiv.sum_comp (Equiv.mulLeft g₀)]
   simp [Finset.sum_ite, Nat.card_eq_fintype_card, Fintype.card_subtype, Nat.cast_smul_eq_nsmul]
 
-/-- Let `V` be an open block of the action, its translates being pairwise equal or disjoint, and
-let `ω` be supported in the union of the translates. Then the support of the restriction of `ω` to
-`V` lies in `V`. -/
+/-- Let {lean}`V` be an open block of the action, its translates being pairwise equal or disjoint,
+and let {lean}`ω` be supported in the union of the translates. Then the support of the restriction
+of {lean}`ω` to {lean}`V` lies in {lean}`V`. -/
 theorem tsupport_indicator_subset_of_isBlock [ContinuousConstSMul G M] {V : Set M}
     (hVo : IsOpen V) (hV : IsBlock G V) {ω : RoughForm I M F k}
     (hsupp : _root_.tsupport (α := E [⋀^Fin k]→L[ℝ] F) ω ⊆ ⋃ g : G, g • V) :
@@ -119,9 +123,9 @@ theorem tsupport_indicator_subset_of_isBlock [ContinuousConstSMul G M] {V : Set 
 
 variable [IsManifold I 1 M]
 
-/-- Let `V` be an open block of the action, its translates being pairwise equal or disjoint, and
-let `ω` be a `C^n` form supported in the union of the translates. Then the restriction of `ω` to
-each translate is `C^n`. -/
+/-- Let {lean}`V` be an open block of the action, its translates being pairwise equal or disjoint,
+and let {lean}`ω` be a $`C^n` form supported in the union of the translates. Then the restriction of
+{lean}`ω` to each translate is $`C^n`. -/
 theorem IsSmoothForm.indicator_smul_set_of_isBlock [ContinuousConstSMul G M] {n : WithTop ℕ∞}
     {ω : RoughForm I M F k} (hω : IsSmoothForm I n ω) {V : Set M} (hVo : IsOpen V)
     (hV : IsBlock G V) (hsupp : _root_.tsupport (α := E [⋀^Fin k]→L[ℝ] F) ω ⊆ ⋃ g : G, g • V)
@@ -144,11 +148,12 @@ theorem IsSmoothForm.indicator_smul_set_of_isBlock [ContinuousConstSMul G M] {n 
 
 variable [FiniteDimensional ℝ E]
 
-/-- **The isotropy index formula.** Let a finite group `G` act on an oriented manifold by
-orientation-preserving homeomorphisms, and let `ω` be a compactly supported continuous
-`G`-invariant top form. If `V` is an open block of the action, its translates being pairwise
-equal or disjoint, and `ω` is supported in `G • V`, then the weighted integrals over the charts
-`M / G` and `V / H`, for the stabilizer `H` of `V`, agree: `|G|⁻¹ ∫_M ω = |H|⁻¹ ∫_V ω`. -/
+/-- *The isotropy index formula.* Let a finite group {lean}`G` act on an oriented manifold by
+orientation-preserving homeomorphisms, and let {lean}`ω` be a compactly supported continuous
+{lean}`G`-invariant top form. If {lean}`V` is an open block of the action, its translates being
+pairwise equal or disjoint, and {lean}`ω` is supported in $`G \cdot V`, then the weighted integrals
+over the charts $`M / G` and $`V / H`, for the stabilizer {lean}`H` of {lean}`V`, agree:
+$`|G|^{-1} \int_M \omega = |H|^{-1} \int_V \omega`. -/
 theorem inv_natCard_mul_integralTopForm_eq_of_isBlock [Finite G]
     [ContinuousConstSMul G M] (o : Manifold.Orientation I M (Fin k))
     (ho : ∀ (g : G) x, Manifold.Orientation.IsOrientationPreservingAt o o (fun y : M ↦ g • y) x)

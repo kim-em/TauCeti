@@ -7,37 +7,44 @@ module
 
 public import TauCeti.Geometry.Manifold.DeRham.MappingTorus.FiberPeriod
 public import TauCeti.Geometry.Manifold.Instances.MappingTorus.Symm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The area transgressions of a diffeomorphism and of its inverse
 
-Let `φ` be a diffeomorphism of a manifold `M` preserving a closed two-form `σ`, so that `φ⁻¹`
-preserves `σ` as well. The fiber forms of `σ` on the mapping tori `Y_φ` and `Y_{φ⁻¹}`
-(`TauCeti.SmoothMappingTorus.fiberForm`) are both `σ` on the fibres, and the time reversal
-`[t, x] ↦ [1 - t, x]` (`TauCeti.SmoothMappingTorus.symmMap`) only reverses the circle coordinate,
-so it pulls one fiber form back to the other
-(`TauCeti.SmoothMappingTorus.mpullback_symmMap_fiberForm`). Hence the fiber periods agree under the
-time reversal (`TauCeti.SmoothMappingTorus.fiberPeriodHom_singularHomologyMap_symmMap`).
+Let $`\varphi` be a diffeomorphism of a manifold $`M` preserving a closed two-form $`\sigma`, so
+that $`\varphi^{-1}` preserves $`\sigma` as well. The fiber forms of $`\sigma` on the mapping tori
+$`Y_{\varphi}` and $`Y_{\varphi^{-1}}` ({name}`TauCeti.SmoothMappingTorus.fiberForm`) are both
+$`\sigma` on the fibres, and the time reversal $`[t, x] \mapsto [1 - t, x]`
+({name}`TauCeti.SmoothMappingTorus.symmMap`) only reverses the circle coordinate, so it pulls one
+fiber form back to the other ({forward}`TauCeti.SmoothMappingTorus.mpullback_symmMap_fiberForm`).
+Hence the fiber periods agree under the time reversal
+({forward}`TauCeti.SmoothMappingTorus.fiberPeriodHom_singularHomologyMap_symmMap`).
 
-Read on the topological mapping tori, this is the **period-sign transport of the area
-transgression**: through the reversal `Y_{φ⁻¹} ≃ₜ Y_φ`, `[x, t] ↦ [x, 1 - t]`, of the topological
-mapping tori (`TauCeti.MappingTorus.symmHomeomorph`), the area transgression of `φ⁻¹` reads as the
-area transgression of `φ`
-(`TauCeti.SmoothMappingTorus.areaTransgression_symm_singularHomologyMap_symmHomeomorph`). This is
-the hypothesis on the area transgressions under which reversal of seamed paths lifts to the
-reference-cylinder covers (`TauCeti.Floer.referenceCylinderCoverSymm`): the transgressions agree on
-the classes, and a reversed loop of seamed paths sweeps out the torus of the loop with the opposite
-orientation, so its period class is the negative of that of the loop
-(`TauCeti.Floer.seamedPeriodHom_ofMul_map_seamedPathComponentCongr_symmHomeomorph`).
+Read on the topological mapping tori, this is the *period-sign transport of the area transgression*:
+through the reversal $`Y_{\varphi^{-1}} \simeq_{t} Y_\varphi`, $`[x, t] \mapsto [x, 1 - t]`, of the
+topological mapping tori ({name}`TauCeti.MappingTorus.symmHomeomorph`), the area transgression of
+$`\varphi^{-1}` reads as the area transgression of $`\varphi`
+({forward}`TauCeti.SmoothMappingTorus.areaTransgression_symm_singularHomologyMap_symmHomeomorph`).
+This is the hypothesis on the area transgressions under which reversal of seamed paths lifts to the
+reference-cylinder covers
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.Seamed.Cover")}`TauCeti.Floer.referenceCylinderCoverSymm`):
+the transgressions agree on the classes, and a reversed loop of seamed paths sweeps out the torus of
+the loop with the opposite orientation, so its period class is the negative of that of the loop
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.Seamed.Cover")}`TauCeti.Floer.seamedPeriodHom_ofMul_map_seamedPathComponentCongr_symmHomeomorph`).
 
 ## Main results
 
-* `TauCeti.SmoothMappingTorus.mpullback_symmMap_fiberForm`: the time reversal pulls the fiber form
-  of `σ` on `Y_{φ⁻¹}` back to the fiber form of `σ` on `Y_φ`.
-* `TauCeti.SmoothMappingTorus.fiberPeriodHom_singularHomologyMap_symmMap`: the fiber periods agree
-  under the time reversal.
-* `TauCeti.SmoothMappingTorus.areaTransgression_symm_singularHomologyMap_symmHomeomorph`: the area
-  transgressions of `φ⁻¹` and `φ` agree through the reversal of the topological mapping tori.
+* {forward}`TauCeti.SmoothMappingTorus.mpullback_symmMap_fiberForm`: the time reversal pulls the
+  fiber form of $`\sigma` on $`Y_{\varphi^{-1}}` back to the fiber form of $`\sigma` on
+  $`Y_{\varphi}`.
+* {forward}`TauCeti.SmoothMappingTorus.fiberPeriodHom_singularHomologyMap_symmMap`: the fiber
+  periods agree under the time reversal.
+* {forward}`TauCeti.SmoothMappingTorus.areaTransgression_symm_singularHomologyMap_symmHomeomorph`:
+  the area transgressions of $`\varphi^{-1}` and $`\varphi` agree through the reversal of the
+  topological mapping tori.
 
 ## References
 
@@ -60,10 +67,11 @@ variable {E H M : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalS
   [T2Space M] [LocallyCompactSpace M] {φ : M ≃ₘ⟮I, I⟯ M} {σ : SmoothTwoForm I M}
   (hσ : SmoothForm.mpullback φ φ.contMDiff σ = σ)
 
-/-- **The time reversal pulls the fiber form back to the fiber form.** The time reversal
-`[t, x] ↦ [1 - t, x]` of the mapping tori of `φ` and `φ⁻¹` pulls the fiber form of `σ` on `Y_{φ⁻¹}`
-back to the fiber form of `σ` on `Y_φ`: on `ℝ × M` it is `(t, x) ↦ (1 - t, x)`, which does not
-change the second coordinate. -/
+/-- *The time reversal pulls the fiber form back to the fiber form.* The time reversal
+$`[t, x] \mapsto [1 - t, x]` of the mapping tori of {lean}`φ` and $`\varphi^{-1}` pulls the fiber
+form of {lean}`σ` on $`Y_{\varphi^{-1}}` back to the fiber form of {lean}`σ` on $`Y_{\varphi}`: on
+$`\mathbb{R} \times M` it is $`(t, x) \mapsto (1 - t, x)`, which does not change the second
+coordinate. -/
 theorem mpullback_symmMap_fiberForm :
     SmoothForm.mpullback (symmMap φ) (contMDiff_symmMap φ)
         (fiberForm φ.symm σ (SmoothForm.mpullback_symm_eq_of_mpullback_eq hσ)) =
@@ -78,8 +86,9 @@ theorem mpullback_symmMap_fiberForm :
 
 variable [FiniteDimensional ℝ E] [SigmaCompactSpace M] (hσc : σ.IsClosed)
 
-/-- **The fiber periods agree under the time reversal.** The fiber period on `Y_{φ⁻¹}` of the image
-of a class of `Y_φ` under the time reversal is its fiber period on `Y_φ`. -/
+/-- *The fiber periods agree under the time reversal.* The fiber period on $`Y_{\varphi^{-1}}` of
+the image of a class of $`Y_{\varphi}` under the time reversal is its fiber period on
+$`Y_{\varphi}`. -/
 theorem fiberPeriodHom_singularHomologyMap_symmMap
     (c : ((singularChains ℤ).obj (TopCat.of (SmoothMappingTorus φ))).homology 2) :
     fiberPeriodHom (SmoothForm.mpullback_symm_eq_of_mpullback_eq hσ) hσc
@@ -90,10 +99,12 @@ theorem fiberPeriodHom_singularHomologyMap_symmMap
   congr 2
   exact Subtype.ext (by rw [closedForms.coe_mpullback, mpullback_symmMap_fiberForm])
 
-/-- **Period-sign transport of the area transgression.** Through the reversal `[x, t] ↦ [x, 1 - t]`
-of the topological mapping tori (`TauCeti.MappingTorus.symmHomeomorph`), the area transgression of
-the inverse `φ⁻¹`, on the second homology of the topological mapping torus of `φ`, reads as the area
-transgression of `φ`, on the second homology of the topological mapping torus of `φ⁻¹`. -/
+/-- *Period-sign transport of the area transgression.* Through the reversal
+$`[x, t] \mapsto [x, 1 - t]` of the topological mapping tori
+({name}`TauCeti.MappingTorus.symmHomeomorph`), the area transgression of the inverse
+$`\varphi^{-1}`, on the second homology of the topological mapping torus of {lean}`φ`, reads as the
+area transgression of {lean}`φ`, on the second homology of the topological mapping torus of
+$`\varphi^{-1}`. -/
 theorem areaTransgression_symm_singularHomologyMap_symmHomeomorph
     (A : ((singularHomologyFunctor (ModuleCat.{0} ℤ) 2).obj (ModuleCat.of ℤ ℤ)).obj
       (TopCat.of (MappingTorus φ.toHomeomorph.symm))) :

@@ -11,17 +11,20 @@ import TauCeti.Geometry.Manifold.RegularValue.Fibre
 import TauCeti.Geometry.Manifold.Sard.EqualDimension
 import TauCeti.Topology.Maps.Proper.Basic
 import TauCeti.Topology.Sets.Opens
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Degree over the connected components of the source
 
 The degree of a proper smooth map between boundaryless manifolds, with connected target, is the
 sum of the degrees on the pieces of any disjoint open partition of the source
-(`TauCeti.degree_eq_finsum_of_iSup_eq_top`), in particular on its connected components
-(`TauCeti.degree_eq_finsum_connectedComponents`), with their restricted orientations.
+({forward}`TauCeti.degree_eq_finsum_of_iSup_eq_top`), in particular on its connected components
+({forward}`TauCeti.degree_eq_finsum_connectedComponents`), with their restricted orientations.
 Only finitely many components meet a regular fibre. The underlying additivity of the signed count
-over a disjoint open partition is `TauCeti.degreeAtRegularValue_eq_finsum_of_iSup_eq_top` in
-`TauCeti.Geometry.Manifold.Degree.Basic`.
+over a disjoint open partition is {name}`TauCeti.degreeAtRegularValue_eq_finsum_of_iSup_eq_top` in
+{module}`TauCeti.Geometry.Manifold.Degree.Basic`.
 -/
 
 public section
@@ -67,11 +70,12 @@ theorem degree_eq_finsum_of_iSup_eq_top
   exact (degree_eq_degreeAtRegularValue (o.restrict (U i)) o' (hf.comp hlocal.contMDiff)
     (hfp.restrict hclosed) (hlocal.isRegularValue_comp (by simp) hy)).symm
 
-/-- The degree of a proper smooth map between boundaryless manifolds, with connected target,
-is the sum of the degrees on the connected components of the source, with their restricted
-orientations. A manifold is locally path-connected
-(`ModelWithCorners.locallyPathConnectedSpace_of_chartedSpace`), so the local connectedness
-instance, which `ConnectedComponents.opens` needs, can always be supplied. -/
+/-- The degree of a proper smooth map between boundaryless manifolds, with connected target, is the
+sum of the degrees on the connected components of the source, with their restricted orientations. A
+manifold is locally path-connected
+({name (scope := "TauCeti.Geometry.Manifold.Topology")}`ModelWithCorners.locallyPathConnectedSpace_of_chartedSpace`),
+so the local connectedness instance, which {name}`ConnectedComponents.opens` needs, can always be
+supplied. -/
 theorem degree_eq_finsum_connectedComponents
     [IsManifold I ∞ M] [BoundarylessManifold I M] [T2Space M]
     [IsManifold J ∞ N] [BoundarylessManifold J N] [T2Space N] [SigmaCompactSpace N]

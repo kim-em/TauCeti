@@ -21,6 +21,8 @@ import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Order.Disjointed
 import Mathlib.Topology.PartitionOfUnity
 
+set_option doc.verso true
+
 /-!
 # Integration of compactly supported top forms
 
@@ -29,7 +31,7 @@ pieces requires no Hausdorff assumption or measurable structure on the manifold.
 is expressed in every chart and every model basis, independently of a cover or an orientation.
 
 For the mathematical construction of integration on oriented manifolds, see J. M. Lee,
-*Introduction to Smooth Manifolds*, Chapter 16. Here finite disjoint Borel chart pieces provide
+_Introduction to Smooth Manifolds_, Chapter 16. Here finite disjoint Borel chart pieces provide
 the localization, and their common refinement proves independence of the chosen cover.
 -/
 
@@ -294,7 +296,8 @@ public theorem IntegrableTopForm.isCompact {φ : RoughForm I M ℝ k}
   let : BorelSpace E := ⟨rfl⟩
   exact ((integrableTopForm_iff φ).mp hi).1
 
-/-- An integrable top form of degree `k` forces the model space to have dimension `k`. -/
+/-- An integrable top form of degree {lean}`k` forces the model space to have dimension {lean}`k`.
+-/
 public theorem IntegrableTopForm.nonempty_basis {φ : RoughForm I M ℝ k}
     (hi : IntegrableTopForm φ) : Nonempty (Module.Basis (Fin k) ℝ E) := by
   let : MeasurableSpace E := borel E
@@ -394,10 +397,11 @@ public theorem IntegrableTopForm.fun_smul {φ : RoughForm I M ℝ k} (hφ : Inte
   · simpa [indicator_of_mem hy] using hg'b _
   · simpa [indicator_of_notMem hy] using hC
 
-/-- **Restricting an integrable top form to a chart-measurable set keeps it integrable.** For an
-integrable top form `φ` and a chart-measurable set `s`, such as an open set, the restriction
-`φ.indicator s` of `φ` to `s`, extended by zero, is integrable. Such restrictions are not
-continuous, which is why they are rough forms; their integrals are the integrals of `φ` over `s`. -/
+/-- *Restricting an integrable top form to a chart-measurable set keeps it integrable.* For an
+integrable top form {lean}`φ` and a chart-measurable set {lean}`s`, such as an open set, the
+restriction {lean}`φ.indicator s` of {lean}`φ` to {lean}`s`, extended by zero, is integrable. Such
+restrictions are not continuous, which is why they are rough forms; their integrals are the
+integrals of {lean}`φ` over {lean}`s`. -/
 public theorem IntegrableTopForm.indicator [MeasurableSpace E] [BorelSpace E]
     {φ : RoughForm I M ℝ k} (hφ : IntegrableTopForm φ) {s : Set M} (hs : IsChartMeasurable I s) :
     IntegrableTopForm (φ.indicator s) := by
@@ -412,9 +416,9 @@ public theorem IntegrableTopForm.indicator [MeasurableSpace E] [BorelSpace E]
   rw [hφs, funext (RoughForm.signedInChartAt_indicator s φ b α _)]
   exact (hφ.2.2 b α).indicator ((isChartMeasurable_def s).1 hs α)
 
-/-- **A partition of unity localizes an integrable top form.** If every point `x` of the support of
-an integrable top form `φ` has a neighbourhood `V x`, then `φ` is a finite sum of integrable top
-forms, each supported in `V x` for some point `x` of the support. -/
+/-- *A partition of unity localizes an integrable top form.* If every point $`x` of the support of
+an integrable top form {lean}`φ` has a neighbourhood $`V(x)`, then {lean}`φ` is a finite sum of
+integrable top forms, each supported in $`V(x)` for some point $`x` of the support. -/
 public theorem IntegrableTopForm.exists_eq_sum_tsupport_subset [FiniteDimensional ℝ E]
     [T2Space M] {φ : RoughForm I M ℝ k} (hφ : IntegrableTopForm φ)
     (V : _root_.tsupport (α := E [⋀^Fin k]→L[ℝ] ℝ) φ → Set M)
@@ -646,7 +650,7 @@ public theorem integralTopForm_smul (o : Manifold.Orientation I M (Fin k))
       integralTopForm_eq_zero_of_not_integrable _ _ hi, mul_zero]
 
 /-- Constant factors of the coefficient function come out of the integral against a fixed top
-form, even for nonintegrable rough forms: `∫_M (c f)·φ = c ∫_M f·φ`. -/
+form, even for nonintegrable rough forms: $`\int_M (c f)\cdot\varphi = c \int_M f\cdot\varphi`. -/
 public theorem integralTopForm_mul_smul (o : Manifold.Orientation I M (Fin k)) (c : ℝ)
     (f : M → ℝ) (φ : RoughForm I M ℝ k) :
     integralTopForm o (fun x ↦ (c * f x) • φ x) = c * integralTopForm o (fun x ↦ f x • φ x) := by
@@ -703,8 +707,8 @@ public theorem integralTopForm_eq_chartIntegral [IsManifold I 1 M]
   intro x hx
   exact False.elim (hx.2 (hs (_root_.subset_tsupport (α := E [⋀^Fin _]→L[ℝ] ℝ) φ hx.1)))
 
-/-- Integrating a top form against an orientation reindexed along `Fin k ≃ Fin m` is integrating
-the form, transported to degree `k`, against the original orientation. -/
+/-- Integrating a top form against an orientation reindexed along {lean}`Fin k ≃ Fin m` is
+integrating the form, transported to degree {lean}`k`, against the original orientation. -/
 public theorem integralTopForm_reindex_finCongr {m : ℕ} (h : k = m)
     (o : Manifold.Orientation I M (Fin k)) (φ : RoughForm I M ℝ m) :
     integralTopForm (o.reindex (finCongr h)) φ =

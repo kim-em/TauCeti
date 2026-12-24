@@ -7,55 +7,64 @@ module
 
 public import TauCeti.Geometry.Manifold.DifferentialForm.CircleFamily
 public import TauCeti.Geometry.Manifold.Instances.CircleFamily.Pullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The angle form and the time form of a smooth family of circles
 
-For a positive period function `p : B → ℝ_{>0}` on a smooth manifold `B`, the family
-`TauCeti.CircleFamily.Pullback p` has the circle `AddCircle (p b)` as its fiber over `b`, and is
-normalized to `B × AddCircle 1` by `N_p (b, x) = (b, D_(p b, 1) x)`. This file puts on it the two
-one-forms that extend the time forms `dt_(p b)` of the individual circles across the family, as
-the total family `TauCeti.CircleFamily` of positive-period circles does for `p = id`.
+For a positive period function $`p : B \to \mathbb{R}_{>0}` on a smooth manifold $`B`, the family
+{forward_lean}`TauCeti.CircleFamily.Pullback p` has the circle {name}`AddCircle` of period $`p(b)`
+as its fiber over $`b`, and is normalized to $`B \times \operatorname{AddCircle}(1)` by
+$`N_p (b, x) = (b, D_{p b, 1} x)`. This file puts on it the two one-forms that extend the time forms
+$`dt_{p b}` of the individual circles across the family, as the total family
+{name}`TauCeti.CircleFamily` of positive-period circles does for $`p = \operatorname{id}`.
 
-* The **angle form** `β = (pr₂ ∘ N_p)^* dt_1` (`TauCeti.CircleFamily.Pullback.angleForm`) is the
-  pullback of the time form of the unit-period circle along the normalized angle. It is defined
-  and closed for every period function `p`, smooth or not, and restricts on the circle over `b`
-  to `(p b)⁻¹ • dt_(p b)`.
-* The **time form** `η = p • β` (`TauCeti.CircleFamily.Pullback.timeForm`), for a smooth period
-  function `p`, is the pullback of the time form of the total family along `(b, x) ↦ (p b, x)`.
-  It restricts on the circle over `b` to its time form `dt_(p b)`, and its exterior derivative is
-  `d(p ∘ base) ∧ β`. For the identity period function on `ℝ_{>0}` this is the time form of the
-  total family, which is not closed (`TauCeti.CircleFamily.not_isClosed_timeForm`).
+* The *angle form* $`\beta = (\operatorname{pr}_2 \circ N_p)^* dt_1`
+  ({forward}`TauCeti.CircleFamily.Pullback.angleForm`) is the pullback of the time form of the
+  unit-period circle along the normalized angle. It is defined and closed for every period function
+  $`p`, smooth or not, and restricts on the circle over $`b` to $`(p b)^{-1} \cdot dt_{p b}`.
+* The *time form* $`\eta = p \cdot \beta` ({forward}`TauCeti.CircleFamily.Pullback.timeForm`), for a
+  smooth period function $`p`, is the pullback of the time form of the total family along
+  $`(b, x) \mapsto (p b, x)`. It restricts on the circle over $`b` to its time form $`dt_{p b}`, and
+  its exterior derivative is $`d(p \circ \operatorname{base}) \wedge \beta`. For the identity period
+  function on $`\mathbb{R}_{>0}` this is the time form of the total family, which is not closed
+  ({name}`TauCeti.CircleFamily.not_isClosed_timeForm`).
 
-Both forms are natural. The map `(b, x) ↦ (p b, x)` to the total family pulls back its angle and
-time forms to `β` and `η`, and base change along a smooth map `f : B' → B` pulls back the forms
-of `p` to those of `p ∘ f`. In particular, along the inclusion of an open subset `U ⊆ B`, the
-forms of `p` restrict to those of the family over `U`.
-The fiberwise rescaling from the periods `p` to the periods `q` keeps the normalized angle, so it
-pulls the angle form of `q` back to that of `p`, and the time form `η_q` back to `(q / p) • η_p`.
+Both forms are natural. The map $`(b, x) \mapsto (p b, x)` to the total family pulls back its angle
+and time forms to $`\beta` and $`\eta`, and base change along a smooth map $`f : B' \to B` pulls
+back the forms of $`p` to those of $`p \circ f`. In particular, along the inclusion of an open
+subset $`U \subseteq B`, the forms of $`p` restrict to those of the family over $`U`. The fiberwise
+rescaling from the periods $`p` to the periods $`q` keeps the normalized angle, so it pulls the
+angle form of $`q` back to that of $`p`, and the time form $`\eta_q` back to
+$`(q / p) \cdot \eta_p`.
 
 ## Main definitions
 
-* `TauCeti.CircleFamily.Pullback.angleForm p IB`: the angle form `β = (pr₂ ∘ N_p)^* dt_1`.
-* `TauCeti.CircleFamily.Pullback.timeForm p IB hp`: the time form `η = p • β`.
+* {forward}`TauCeti.CircleFamily.Pullback.angleForm` applied to $`p` and $`IB`: the angle form
+  $`\beta = (\operatorname{pr}_2 \circ N_p)^* dt_1`.
+* {forward}`TauCeti.CircleFamily.Pullback.timeForm` applied to $`p`, $`IB` and $`hp`: the time form
+  $`\eta = p \cdot \beta`.
 
 ## Main results
 
-* `TauCeti.CircleFamily.Pullback.isClosed_angleForm`,
-  `TauCeti.CircleFamily.Pullback.mpullback_mk_angleForm`: the angle form is closed and restricts
-  to `(p b)⁻¹ • dt_(p b)` on the circle over `b`.
-* `TauCeti.CircleFamily.Pullback.timeForm_apply`,
-  `TauCeti.CircleFamily.Pullback.mpullback_mk_timeForm`: the time form is the angle form rescaled
-  by the period, and restricts to `dt_(p b)` on the circle over `b`.
-* `TauCeti.CircleFamily.Pullback.mextDeriv_timeForm`: `dη = d(p ∘ base) ∧ β`.
-* `TauCeti.CircleFamily.Pullback.mpullback_toCircleFamily_angleForm`,
-  `TauCeti.CircleFamily.Pullback.mpullback_toCircleFamily_timeForm`: compatibility with the total
-  family.
-* `TauCeti.CircleFamily.Pullback.mpullback_comap_angleForm`,
-  `TauCeti.CircleFamily.Pullback.mpullback_comap_timeForm`: compatibility with base change.
-* `TauCeti.CircleFamily.Pullback.mpullback_rescale_angleForm`,
-  `TauCeti.CircleFamily.Pullback.mpullback_rescale_timeForm`: the fiberwise rescaling preserves the
-  angle form and pulls `η_q` back to `(q / p) • η_p`.
+* {forward}`TauCeti.CircleFamily.Pullback.isClosed_angleForm`,
+  {forward}`TauCeti.CircleFamily.Pullback.mpullback_mk_angleForm`: the angle form is closed and
+  restricts to $`(p b)^{-1} \cdot dt_{p b}` on the circle over $`b`.
+* {forward}`TauCeti.CircleFamily.Pullback.timeForm_apply`,
+  {forward}`TauCeti.CircleFamily.Pullback.mpullback_mk_timeForm`: the time form is the angle form
+  rescaled by the period, and restricts to $`dt_{p b}` on the circle over $`b`.
+* {forward}`TauCeti.CircleFamily.Pullback.mextDeriv_timeForm`:
+  $`d\eta = d(p \circ \operatorname{base}) \wedge \beta`.
+* {forward}`TauCeti.CircleFamily.Pullback.mpullback_toCircleFamily_angleForm`,
+  {forward}`TauCeti.CircleFamily.Pullback.mpullback_toCircleFamily_timeForm`: compatibility with the
+  total family.
+* {forward}`TauCeti.CircleFamily.Pullback.mpullback_comap_angleForm`,
+  {forward}`TauCeti.CircleFamily.Pullback.mpullback_comap_timeForm`: compatibility with base change.
+* {forward}`TauCeti.CircleFamily.Pullback.mpullback_rescale_angleForm`,
+  {forward}`TauCeti.CircleFamily.Pullback.mpullback_rescale_timeForm`: the fiberwise rescaling
+  preserves the angle form and pulls $`\eta_q` back to $`(q / p) \cdot \eta_p`.
 -/
 
 public section
@@ -73,19 +82,20 @@ variable {B : Type*} (p : B → PositivePeriod) {EB HB : Type*} [NormedAddCommGr
   [ChartedSpace HB B] [IsManifold IB ∞ B]
 
 omit [IsManifold IB ∞ B] in
-/-- The normalized angle `pr₂ ∘ N_p` of the family is smooth. -/
+/-- The normalized angle $`pr_2 \circ N_p` of the family is smooth. -/
 private theorem contMDiff_angle :
     ContMDiff (IB.prod 𝓘(ℝ)) 𝓘(ℝ) ∞ fun z : Pullback p ↦ (normalization p IB ∞ z).2 :=
   contMDiff_snd.comp (normalization p IB ∞).contMDiff
 
 /-! ### The angle form -/
 
-/-- The angle form `β = (pr₂ ∘ N_p)^* dt_1` of the family of the circles `AddCircle (p b)`: the
-pullback of the time form of the unit-period circle along the normalized angle. -/
+/-- The angle form $`\beta = (\operatorname{pr}_2 \circ N_p)^* dt_1` of the family of the circles
+{name}`AddCircle` of period $`p(b)`: the pullback of the time form of the unit-period circle along
+the normalized angle. -/
 def angleForm : SmoothForm (IB.prod 𝓘(ℝ)) (Pullback p) ℝ 1 :=
   SmoothForm.mpullback _ (contMDiff_angle p IB) (AddCircle.timeForm 1)
 
-/-- The angle form is the differential of the normalized angle `pr₂ ∘ N_p`, read in the real
+/-- The angle form is the differential of the normalized angle $`pr_2 \circ N_p`, read in the real
 tangent lines of the unit-period circle. -/
 @[simp]
 theorem angleForm_apply (z : Pullback p) (v : Fin 1 → TangentSpace (IB.prod 𝓘(ℝ)) z) :
@@ -97,7 +107,7 @@ theorem angleForm_apply (z : Pullback p) (v : Fin 1 → TangentSpace (IB.prod �
 theorem isClosed_angleForm : (angleForm p IB).IsClosed :=
   (AddCircle.isClosed_timeForm 1).mpullback _ _
 
-/-- On the circle over `b`, the angle form restricts to `(p b)⁻¹ • dt_(p b)`. -/
+/-- On the circle over {lean}`b`, the angle form restricts to $`(p b)^{-1} \cdot dt_{p b}`. -/
 @[simp]
 theorem mpullback_mk_angleForm (b : B) :
     SmoothForm.mpullback (mk b) (contMDiff_mk p IB ∞ b) (angleForm p IB) =
@@ -112,8 +122,8 @@ theorem mpullback_mk_angleForm (b : B) :
       ((contMDiff_angle p IB).mdifferentiable (by simp)), hcomp,
     AddCircle.mpullback_diffeomorphAddCircle_timeForm, mul_one, SetLike.val_smul]
 
-/-- The map `(b, x) ↦ (p b, x)` to the total family pulls its angle form back to the angle form of
-the family of `p`. -/
+/-- The map $`(b, x) \mapsto (p b, x)` to the total family pulls its angle form back to the angle
+form of the family of {lean}`p`. -/
 @[simp]
 theorem mpullback_toCircleFamily_angleForm (hp : ContMDiff IB 𝓘(ℝ) ∞ p) :
     SmoothForm.mpullback (toCircleFamily p) (contMDiff_toCircleFamily p IB hp)
@@ -134,9 +144,11 @@ theorem mpullback_toCircleFamily_angleForm (hp : ContMDiff IB 𝓘(ℝ) ∞ p) :
 
 /-! ### The time form -/
 
-/-- The time form `η = p • β` of the family of the circles `AddCircle (p b)`, for a smooth period
-function `p`: the pullback of the time form of the total family along `(b, x) ↦ (p b, x)`. It
-restricts to the time form `dt_(p b)` on the circle over each `b`. -/
+/-- The time form $`\eta = p \cdot \beta` of the family of the circles {name}`AddCircle` of period
+$`p(b)`, for a smooth period function {lean}`p`: the pullback of the time form of the total family
+along $`(b, x) \mapsto (p b, x)`. It restricts to the time form $`dt_{p b}` on the circle over each
+$`b`.
+-/
 def timeForm (hp : ContMDiff IB 𝓘(ℝ) ∞ p) : SmoothForm (IB.prod 𝓘(ℝ)) (Pullback p) ℝ 1 :=
   SmoothForm.mpullback (toCircleFamily p) (contMDiff_toCircleFamily p IB hp)
     CircleFamily.timeForm
@@ -159,7 +171,7 @@ theorem timeForm_apply (hp : ContMDiff IB 𝓘(ℝ) ∞ p) (z : Pullback p)
   rw [← mpullback_toCircleFamily_timeForm, SmoothForm.mpullback_apply, CircleFamily.timeForm_apply,
     period_toCircleFamily, h]
 
-/-- On the circle over `b`, the time form restricts to its time form `dt_(p b)`. -/
+/-- On the circle over {lean}`b`, the time form restricts to its time form $`dt_{p b}`. -/
 @[simp]
 theorem mpullback_mk_timeForm (hp : ContMDiff IB 𝓘(ℝ) ∞ p) (b : B) :
     SmoothForm.mpullback (mk b) (contMDiff_mk p IB ∞ b) (timeForm p IB hp) =
@@ -173,7 +185,7 @@ theorem mpullback_mk_timeForm (hp : ContMDiff IB 𝓘(ℝ) ∞ p) (b : B) :
     ← SmoothForm.coe_mpullback _ (CircleFamily.contMDiff_mk (p b) ∞),
     CircleFamily.mpullback_mk_timeForm]
 
-/-- The exterior derivative of the time form is `d(p ∘ base) ∧ β`. -/
+/-- The exterior derivative of the time form is $`d(p \circ \operatorname{base}) \wedge \beta`. -/
 theorem mextDeriv_timeForm (hp : ContMDiff IB 𝓘(ℝ) ∞ p) :
     mextDeriv (timeForm p IB hp).val =
       RoughForm.wedge
@@ -198,8 +210,8 @@ variable {B' : Type*} (f : B' → B) {EB' HB' : Type*} [NormedAddCommGroup EB']
   [NormedSpace ℝ EB'] [TopologicalSpace HB'] {IB' : ModelWithCorners ℝ EB' HB'}
   [TopologicalSpace B'] [ChartedSpace HB' B'] [IsManifold IB' ∞ B']
 
-/-- Base change along a smooth map `f` pulls the angle form of the family of `p` back to the angle
-form of the family of `p ∘ f`. -/
+/-- Base change along a smooth map {lean}`f` pulls the angle form of the family of {lean}`p` back to
+the angle form of the family of $`p \circ f`. -/
 @[simp]
 theorem mpullback_comap_angleForm (hf : ContMDiff IB' IB ∞ f) :
     SmoothForm.mpullback (comap p f) (contMDiff_comap p f IB hf) (angleForm p IB) =
@@ -216,8 +228,8 @@ theorem mpullback_comap_angleForm (hf : ContMDiff IB' IB ∞ f) :
     SmoothForm.coe_mpullback, ← mpullback_comp ((contMDiff_comap p f IB hf).mdifferentiable
       (by simp)) ((contMDiff_angle p IB).mdifferentiable (by simp)), hcomp]
 
-/-- Base change along a smooth map `f` pulls the time form of the family of `p` back to the time
-form of the family of `p ∘ f`. -/
+/-- Base change along a smooth map {lean}`f` pulls the time form of the family of {lean}`p` back to
+the time form of the family of $`p \circ f`. -/
 @[simp]
 theorem mpullback_comap_timeForm (hp : ContMDiff IB 𝓘(ℝ) ∞ p) (hf : ContMDiff IB' IB ∞ f) :
     SmoothForm.mpullback (comap p f) (contMDiff_comap p f IB hf) (timeForm p IB hp) =
@@ -240,8 +252,8 @@ end BaseChange
 
 variable (q : B → PositivePeriod)
 
-/-- The fiberwise rescaling from the periods `p` to the periods `q` keeps the normalized angle, so
-it pulls the angle form of `q` back to the angle form of `p`. -/
+/-- The fiberwise rescaling from the periods {lean}`p` to the periods {lean}`q` keeps the normalized
+angle, so it pulls the angle form of {lean}`q` back to the angle form of {lean}`p`. -/
 @[simp]
 theorem mpullback_rescale_angleForm :
     SmoothForm.mpullback (rescale p IB q ∞) (rescale p IB q ∞).contMDiff (angleForm q IB) =
@@ -254,8 +266,8 @@ theorem mpullback_rescale_angleForm :
     SmoothForm.coe_mpullback, ← mpullback_comp ((rescale p IB q ∞).contMDiff.mdifferentiable
       (by simp)) ((contMDiff_angle q IB).mdifferentiable (by simp)), hcomp]
 
-/-- The fiberwise rescaling from the periods `p` to the periods `q` pulls the time form `η_q` back
-to `(q / p) • η_p`. -/
+/-- The fiberwise rescaling from the periods {lean}`p` to the periods {lean}`q` pulls the time form
+$`\eta_q` back to $`(q / p) \cdot \eta_p`. -/
 theorem mpullback_rescale_timeForm (hp : ContMDiff IB 𝓘(ℝ) ∞ p) (hq : ContMDiff IB 𝓘(ℝ) ∞ q) :
     (SmoothForm.mpullback (rescale p IB q ∞) (rescale p IB q ∞).contMDiff
         (timeForm q IB hq)).val =

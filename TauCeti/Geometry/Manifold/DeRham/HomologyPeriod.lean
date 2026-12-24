@@ -19,41 +19,43 @@ set_option doc.verso true
 A closed $`C^1` $`1`-form $`\varphi` on a manifold $`M` can be integrated along every singular
 $`1`-simplex, read as a continuous path ({name}`TauCeti.pathClassIntegral`), and hence along every
 singular $`1`-chain. The integral is additive under concatenation of paths, so it vanishes on the
-boundaries of singular $`2`-simplices and descends to a homomorphism `TauCeti.homologyPeriodHom φ`
-from the first singular homology group `H₁(M; ℤ)` to the coefficients.
+boundaries of singular $`2`-simplices and descends to a homomorphism
+{forward}`TauCeti.homologyPeriodHom` φ from the first singular homology group $`H_1(M; \mathbb{Z})`
+to the coefficients.
 
-Unlike the period homomorphism `TauCeti.periodHom φ x` on the fundamental group, it needs no base
-point, and it recovers the periods on loops at every base point: the period homomorphism factors as
-`π₁(M, x) → H₁(M; ℤ) → F` through the Hurewicz map ({forward}`TauCeti.homologyPeriodHom_hurewicz₁`).
-For a path-connected manifold, where the Hurewicz map identifies `H₁(M; ℤ)` with the abelianization
-of $`\pi_1(M, x)`, this determines `homologyPeriodHom φ`
+Unlike the period homomorphism {name}`TauCeti.periodHom` φ x on the fundamental group, it needs no
+base point, and it recovers the periods on loops at every base point: the period homomorphism
+factors as $`\pi_1(M, x) \to H_1(M; \mathbb{Z}) \to F` through the Hurewicz map
+({forward}`TauCeti.homologyPeriodHom_hurewicz₁`). For a path-connected manifold, where the Hurewicz
+map identifies $`H_1(M; \mathbb{Z})` with the abelianization of $`\pi_1(M, x)`, this determines
+{forward}`TauCeti.homologyPeriodHom` φ
 ({forward}`TauCeti.homologyPeriodHom_hurewiczHomologyAddEquiv`). The periods are natural: the
-periods of the pullback `f^* θ` along a $`C^2` map $`f` are those of $`\theta` composed with the
-induced map `f_* : H₁(M; ℤ) → H₁(M'; ℤ)` ({forward}`TauCeti.homologyPeriodHom_singularHomologyMap`),
-and they commute with continuous linear maps of the coefficients
-({forward}`TauCeti.homologyPeriodHom_mapCoeff`).
+periods of the pullback $`f^* \theta` along a $`C^2` map $`f` are those of $`\theta` composed with
+the induced map $`f_* : H_1(M; \mathbb{Z}) \to H_1(M'; \mathbb{Z})`
+({forward}`TauCeti.homologyPeriodHom_singularHomologyMap`), and they commute with continuous linear
+maps of the coefficients ({forward}`TauCeti.homologyPeriodHom_mapCoeff`).
 
 For smooth real forms the homomorphism only depends on the de Rham class, and it determines the
 class, with no connectedness assumption: {forward}`TauCeti.deRhamCohomology.homologyPeriod` is an
-injective linear map from `H¹_dR(M)` to the homomorphisms `H₁(M; ℤ) → ℝ`. A closed form with
-vanishing periods has a primitive on each path component, the integral from a base point of the
-component ({forward}`TauCeti.exists_mextDeriv_eq_of_homologyPeriodHom_eq_zero`, for any
-coefficients).
+injective linear map from $`H^1_{\mathrm{dR}}(M)` to the homomorphisms
+$`H_1(M; \mathbb{Z}) \to \mathbb{R}`. A closed form with vanishing periods has a primitive on each
+path component, the integral from a base point of the component
+({forward}`TauCeti.exists_mextDeriv_eq_of_homologyPeriodHom_eq_zero`, for any coefficients).
 
-The singular chains are those of `TopCat.of M` in {lean}`TopCat.{0}`, so $`M` and the coefficients
-live in {lean}`Type`.
+The singular chains are those of {name}`TopCat.of` M in {lean}`TopCat.{0}`, so $`M` and the
+coefficients live in {lean}`Type`.
 
 ## Main declarations
 
-* `TauCeti.homologyPeriodHom φ`: the integral of a closed $`C^1` $`1`-form on singular $`1`-cycles,
-  as a homomorphism from `H₁(M; ℤ)` to the coefficients.
+* {forward}`TauCeti.homologyPeriodHom` φ: the integral of a closed $`C^1` $`1`-form on singular
+  $`1`-cycles, as a homomorphism from $`H_1(M; \mathbb{Z})` to the coefficients.
 * {forward}`TauCeti.homologyPeriodHom_homologyπ`: its value on the class of a cycle
   $`\Sigma n_i \sigma_i` is $`\Sigma n_i \int_{\sigma_i} \varphi`.
 * {forward}`TauCeti.homologyPeriodHom_hurewicz₁`: the period of a loop is the value on its Hurewicz
   class.
 * {forward}`TauCeti.pathClassIntegral_mk_eq_zero_of_loopClass_eq_zero` and
   {forward}`TauCeti.pathIntegral_eq_zero_of_loopClass_eq_zero`: the integral along a loop whose
-  class in `H₁(M; R)` vanishes is zero, for any coefficient ring $`R` acting on the coefficients,
+  class in $`H_1(M; R)` vanishes is zero, for any coefficient ring $`R` acting on the coefficients,
   such as $`\mathbb{Z}` or $`\mathbb{R}`.
 * {forward}`TauCeti.homologyPeriodHom_mextDeriv`: exact forms have vanishing periods, for any
   coefficients.
@@ -63,18 +65,18 @@ live in {lean}`Type`.
   where a closed $`1`-form has a primitive $`g`, paths from the point integrate the form to the
   change of $`g`.
 * {forward}`TauCeti.exists_mextDeriv_eq_of_homologyPeriodHom_eq_zero`: a closed $`1`-form whose
-  periods on `H₁(M; ℤ)` vanish is exact.
+  periods on $`H_1(M; \mathbb{Z})` vanish is exact.
 * {forward}`TauCeti.homologyPeriodHom_singularHomologyMap`: naturality of the periods under
   pullback.
 * {forward}`TauCeti.mem_exactForms_one_iff_homologyPeriodHom_eq_zero`: a closed smooth real
-  $`1`-form is exact exactly when its periods on `H₁(M; ℤ)` vanish.
-* {forward}`TauCeti.deRhamCohomology.homologyPeriod`: the periods of de Rham classes on `H₁(M; ℤ)`,
-  an injective linear map.
+  $`1`-form is exact exactly when its periods on $`H_1(M; \mathbb{Z})` vanish.
+* {forward}`TauCeti.deRhamCohomology.homologyPeriod`: the periods of de Rham classes on
+  $`H_1(M; \mathbb{Z})`, an injective linear map.
 
 ## References
 
 * M. Farber, _Topology of Closed One-Forms_, Section 1.1 (the homomorphism of periods
-  `H₁(M; ℤ) → ℝ`).
+  $`H_1(M; \mathbb{Z}) \to \mathbb{R}`).
 * Allen Hatcher, _Algebraic Topology_, Theorem 2A.1.
 -/
 
@@ -95,7 +97,7 @@ variable {E H : Type*} {M F : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [
 
 variable (φ) in
 /-- The *period homomorphism on singular homology* of a $`1`-form {lean}`φ`: the integral of
-{lean}`φ` on singular $`1`-cycles of {lean}`M`, as a homomorphism from `H₁(M; ℤ)` to the
+{lean}`φ` on singular $`1`-cycles of {lean}`M`, as a homomorphism from $`H_1(M; \mathbb{Z})` to the
 coefficients. A singular $`1`-simplex is integrated as the continuous path it traces
 ({name}`TauCeti.pathClassIntegral`). It is meaningful for closed $`C^1` forms, and $`0` otherwise.
 -/
@@ -132,8 +134,8 @@ theorem homologyPeriodHom_loopClass {x : M} (γ : Path x x) :
 
 /-- *Loops that vanish in homology have zero periods*, for any coefficient ring {lean}`R` acting on
 the coefficients {lean}`F` of the form: the integral of a $`1`-form along a loop whose class in
-`H₁(M; R)` vanishes is zero. For $`R = \mathbb{R}` this is the vanishing of the periods on the loops
-that vanish in real homology. -/
+$`H_1(M; R)` vanishes is zero. For $`R = \mathbb{R}` this is the vanishing of the periods on the
+loops that vanish in real homology. -/
 theorem pathClassIntegral_mk_eq_zero_of_loopClass_eq_zero {R : Type} [Ring R] [Module R F]
     {x : M} {γ : Path x x} (h0 : loopClass R (X := .of M) γ = 0) :
     pathClassIntegral φ (.mk γ) = 0 := by
@@ -143,7 +145,7 @@ theorem pathClassIntegral_mk_eq_zero_of_loopClass_eq_zero {R : Type} [Ring R] [M
   exact h.symm
 
 /-- *Null-homologous loops have zero periods.* Let {lean}`c` be a $`C^1` curve whose restriction to
-$`[a, b]`, reparametrized affinely by $`[0, 1]`, is a loop {lean}`γ` whose class in `H₁(M; R)`
+$`[a, b]`, reparametrized affinely by $`[0, 1]`, is a loop {lean}`γ` whose class in $`H_1(M; R)`
 vanishes, for a coefficient ring {lean}`R` acting on {lean}`F`, such as $`\mathbb{Z}` or, for real
 forms, $`\mathbb{R}`. Then the line integral of a closed $`C^1` $`1`-form along {lean}`c` from
 {lean}`a` to {lean}`b` is zero. -/
@@ -155,8 +157,8 @@ theorem pathIntegral_eq_zero_of_loopClass_eq_zero {R : Type} [Ring R] [Module R 
   rw [← pathClassIntegral_mk_eq_pathIntegral_of_eq_mul_add hφ hclosed hc hγ]
   exact pathClassIntegral_mk_eq_zero_of_loopClass_eq_zero h0
 
-/-- *The periods factor through `H₁(M; ℤ)`*: the period of a loop class {lean}`g` at any base point
-is the value of {lean}`homologyPeriodHom φ` on the Hurewicz class of {lean}`g`. -/
+/-- *The periods factor through $`H_1(M; \mathbb{Z})`*: the period of a loop class {lean}`g` at any
+base point is the value of {lean}`homologyPeriodHom φ` on the Hurewicz class of {lean}`g`. -/
 theorem homologyPeriodHom_hurewicz₁ {x : M} (g : FundamentalGroup M x) :
     homologyPeriodHom φ
         (H₁AddEquivHomology ℤ (.of M) (Multiplicative.toAdd (hurewicz₁ ℤ (.of M) x g))) =
@@ -177,9 +179,9 @@ theorem homologyPeriodHom_hurewiczHomologyAddEquiv [PathConnectedSpace M] {x : M
       periodHom φ x (Additive.ofMul g) := by
   rw [hurewiczHomologyAddEquiv_apply, hurewiczAb_ofMul_of, homologyPeriodHom_hurewicz₁]
 
-/-- A homomorphism out of `H₁(M; ℤ)` is {lean}`homologyPeriodHom φ` once it is given on the classes
-of cycles by a linear map on singular $`1`-chains which integrates {lean}`φ` along each singular
-$`1`-simplex. -/
+/-- A homomorphism out of $`H_1(M; \mathbb{Z})` is {lean}`homologyPeriodHom φ` once it is given on
+the classes of cycles by a linear map on singular $`1`-chains which integrates {lean}`φ` along each
+singular $`1`-simplex. -/
 private theorem homologyPeriodHom_eq_of_simplexChain
     {g : ((singularChains ℤ).obj (.of M)).homology 1 →+ F}
     (L : ((singularChains ℤ).obj (.of M)).X 1 →ₗ[ℤ] F)
@@ -241,8 +243,8 @@ theorem homologyPeriodHom_undef (h : ¬(IsSmoothForm I 1 φ ∧ mextDeriv φ = 0
 theorem homologyPeriodHom_zero : homologyPeriodHom (0 : RoughForm I M F 1) = 0 := by
   simpa using homologyPeriodHom_smul (φ := (0 : RoughForm I M F 1)) 0
 
-/-- *Stokes' theorem on singular $`1`-chains.* The integral of `dψ` along a singular $`1`-chain is
-the evaluation of the $`0`-form {lean}`ψ` on its boundary. -/
+/-- *Stokes' theorem on singular $`1`-chains.* The integral of $`d\psi` along a singular $`1`-chain
+is the evaluation of the $`0`-form {lean}`ψ` on its boundary. -/
 theorem chainsDesc_pathClassIntegral_mextDeriv {ψ : RoughForm I M F 0} (hψ : IsSmoothForm I 2 ψ) :
     chainsDesc (fun s ↦ pathClassIntegral (mextDeriv ψ) (.mk (path₁ s))) =
       chainsDesc (fun v ↦ ψ (_root_.TopCat.toSSetObj₀Equiv v) 0) ∘ₗ
@@ -265,8 +267,8 @@ variable {E' H' : Type*} {M' : Type} [NormedAddCommGroup E'] [NormedSpace ℝ E'
   {f : M → M'}
 
 /-- *Naturality of the periods on singular homology.* For a closed $`C^1` form {lean}`θ` and a
-$`C^2` map {lean}`f`, the period of {lean}`θ` on the image `f_* c` of a class `c ∈ H₁(M; ℤ)` is the
-period of the pullback `f^* θ` on {lean}`c`. -/
+$`C^2` map {lean}`f`, the period of {lean}`θ` on the image $`f_* c` of a class
+$`c \in H_1(M; \mathbb{Z})` is the period of the pullback $`f^* \theta` on {lean}`c`. -/
 theorem homologyPeriodHom_singularHomologyMap (hf : ContMDiff I I' 2 f)
     (hθ : IsSmoothForm I' 1 θ) (hclosed : mextDeriv θ = 0)
     (c : ((singularChains ℤ).obj (.of M)).homology 1) :
@@ -326,7 +328,7 @@ private theorem pathClassIntegral_mk_eq_of_homologyPeriodHom_eq_zero
 
 /-- *Paths along a local primitive.* If {lean}`g` is a primitive of a closed $`C^1` $`1`-form
 {lean}`φ` on an open set containing {lean}`x`, then every point $`y` near {lean}`x` is joined to
-{lean}`x` by a path along which the integral of {lean}`φ` is `g y - g x`. -/
+{lean}`x` by a path along which the integral of {lean}`φ` is $`g(y) - g(x)`. -/
 theorem IsPrimitiveOn.eventually_exists_path_pathClassIntegral_eq_sub (hφ : IsSmoothForm I 1 φ)
     (hclosed : mextDeriv φ = 0) {g : M → F} {U : Set M} (hgU : IsPrimitiveOn φ g U) {x : M}
     (hxU : x ∈ U) : ∀ᶠ y in 𝓝 x, ∃ γ : Path x y, pathClassIntegral φ (.mk γ) = g y - g x := by
@@ -337,7 +339,8 @@ theorem IsPrimitiveOn.eventually_exists_path_pathClassIntegral_eq_sub (hφ : IsS
   exact ⟨γ, pathClassIntegral_mk_eq_sub_of_isPrimitiveOn hφ hclosed hgU γ fun t ↦ hcU t⟩
 
 /-- *Forms with vanishing periods on singular homology are exact.* A closed $`C^r` $`1`-form
-($`1 \le r`) whose periods on `H₁(M; ℤ)` vanish is the exterior derivative of a $`C^r` function. -/
+($`1 \le r`) whose periods on $`H_1(M; \mathbb{Z})` vanish is the exterior derivative of a $`C^r`
+function. -/
 theorem exists_mextDeriv_eq_of_homologyPeriodHom_eq_zero {r : ℕ∞} (hr : 1 ≤ r)
     (hφ : IsSmoothForm I r φ) (hclosed : mextDeriv φ = 0) (h : homologyPeriodHom φ = 0) :
     ∃ ψ : RoughForm I M F 0, IsSmoothForm I r ψ ∧ mextDeriv ψ = φ := by
@@ -357,7 +360,7 @@ theorem exists_mextDeriv_eq_of_homologyPeriodHom_eq_zero {r : ℕ∞} (hr : 1 �
   abel
 
 /-- *Periods on singular homology detect exactness.* A closed smooth real $`1`-form is exact
-exactly when its periods on `H₁(M; ℤ)` vanish. -/
+exactly when its periods on $`H_1(M; \mathbb{Z})` vanish. -/
 theorem mem_exactForms_one_iff_homologyPeriodHom_eq_zero {φ : SmoothForm I M ℝ 1}
     (hφ : φ ∈ closedForms I M 1) :
     φ ∈ exactForms I M 1 ↔ homologyPeriodHom (φ : RoughForm I M ℝ 1) = 0 := by
@@ -386,8 +389,8 @@ private theorem ker_mk_le_ker_homologyPeriodClosedForms :
   exact homologyPeriodHom_eq_zero_of_mem_exactForms hφ
 
 /-- The *periods of a de Rham class on singular homology* in degree one: the homomorphism
-{name}`homologyPeriodHom` of any closed form representing it, as a linear map from `H¹_dR(M)` to the
-homomorphisms `H₁(M; ℤ) → ℝ`. -/
+{name}`homologyPeriodHom` of any closed form representing it, as a linear map from
+$`H^1_{\mathrm{dR}}(M)` to the homomorphisms $`H_1(M; \mathbb{Z}) \to \mathbb{R}`. -/
 def homologyPeriod :
     deRhamCohomology I M 1 →ₗ[ℝ] ((singularChains ℤ).obj (.of M)).homology 1 →+ ℝ :=
   LinearMap.liftOfSurjective (R := ℝ) (M := closedForms I M 1)

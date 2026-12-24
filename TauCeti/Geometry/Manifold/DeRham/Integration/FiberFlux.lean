@@ -20,84 +20,96 @@ import TauCeti.Geometry.Manifold.DifferentialForm.Pullback.ModelSpace
 import TauCeti.Geometry.Manifold.ExtChartAt
 import TauCeti.Geometry.Manifold.MFDeriv.Prod
 import TauCeti.MeasureTheory.Measure.Haar.OfBasis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The fibre flux of a closed current and its pairing with a taming form
 
-Let `M` be a σ-compact preconnected oriented surface, for example an embedded pseudoholomorphic
-curve `C`, and let `M × ℂ` be a tubular neighbourhood of it with trivial normal line, oriented as
-the product of the orientation of `M` and the standard orientation of `ℂ`. A compactly supported
-two-form `T` on `M × ℂ` has a **fibre flux** through each normal fibre `{x} × ℂ`,
+Let $`M` be a σ-compact preconnected oriented surface, for example an embedded pseudoholomorphic
+curve $`C`, and let $`M \times \mathbb{C}` be a tubular neighbourhood of it with trivial normal
+line, oriented as the product of the orientation of $`M` and the standard orientation of
+$`\mathbb{C}`. A compactly supported two-form $`T` on $`M \times \mathbb{C}` has a *fibre flux*
+through each normal fibre $`\{x\} \times \mathbb{C}`,
 
-`RoughForm.fiberFlux T x = ∫_ℂ T(x, w)((0, 1), (0, i)) dw`
+$`\operatorname{fiberFlux}(T, x) = \int_{\mathbb{C}} T(x, w)((0, 1), (0, i))\, dw`
 
-(`TauCeti.RoughForm.fiberFlux`), the total mass of the normal slice `μ_x` of
-`TauCeti.Analysis.Calculus.DifferentialForm.SliceMoment` at `x`. In Taubes's analysis of
-Seiberg–Witten solutions concentrating along `C`, the role of `T` is played by the dilated cutoff
-curvature current, whose mass is controlled by its pairing with a taming form `Ω = K π^*β + dη`,
-where `β` is an area form on the curve and `π : M × ℂ → M` the projection. That current is the
-pullback `Φ^*Θ` of a closed two-form along a map `Φ : M × ℂ → X`, and its flux through `{x} × ℂ`
-is the integral of `Θ` over the normal disc `w ↦ Φ (x, w)`
-(`TauCeti.RoughForm.fiberFlux_mpullback`). The identification of the pulled-back cutoff current
-with a compactly supported closed form, and its taming pairing, are in
-`TauCeti.Analysis.PDE.SeibergWitten.Bundle.CutoffArea`.
+({forward}`TauCeti.RoughForm.fiberFlux`), the total mass of the normal slice $`\mu_x` of
+{module}`TauCeti.Analysis.Calculus.DifferentialForm.SliceMoment` at $`x`. In Taubes's analysis of
+Seiberg–Witten solutions concentrating along $`C`, the role of $`T` is played by the dilated cutoff
+curvature current, whose mass is controlled by its pairing with a taming form
+$`\Omega = K \pi^*\beta + d\eta`, where $`\beta` is an area form on the curve and
+$`\pi : M \times \mathbb{C} \to M` the projection. That current is the pullback $`\Phi^*\Theta` of a
+closed two-form along a map $`\Phi : M \times \mathbb{C} \to X`, and its flux through
+$`\{x\} \times \mathbb{C}` is the integral of $`\Theta` over the normal disc
+$`w \mapsto \Phi (x, w)` ({forward}`TauCeti.RoughForm.fiberFlux_mpullback`). The identification of
+the pulled-back cutoff current with a compactly supported closed form, and its taming pairing, are
+in {module -checked}`TauCeti.Analysis.PDE.SeibergWitten.Bundle.CutoffArea`.
 
-**The flux is constant.** If `T` is a closed smooth two-form on `M × ℂ` vanishing outside `M × K`
-for a compact `K ⊆ ℂ`, and `M` is preconnected and without boundary, then the fibre flux of `T`
-does not depend on the fibre (`TauCeti.SmoothForm.IsClosed.fiberFlux_eq_fiberFlux`). It suffices
-that the flux is locally constant. In the product chart `(extChartAt I x₀).symm × id` of `M × ℂ`,
-the flux of `T` over a point of the chart is the flux of `T` read in that chart, a closed smooth
-form on `(extChartAt I x₀).target × ℂ`, and differentiating under the integral sign, closedness
-trades the base derivative of the flux for fibre derivatives, which integrate to zero
-(`TauCeti.sliceMoment_const_eq_sliceMoment_const_of_isPreconnected`).
+*The flux is constant.* If $`T` is a closed smooth two-form on $`M \times \mathbb{C}` vanishing
+outside $`M \times K` for a compact $`K \subseteq \mathbb{C}`, and $`M` is preconnected and without
+boundary, then the fibre flux of $`T` does not depend on the fibre
+({forward}`TauCeti.SmoothForm.IsClosed.fiberFlux_eq_fiberFlux`). It suffices that the flux is
+locally constant. In the product chart
+$`\operatorname{extChartAt}(I, x_0)^{-1} \times \operatorname{id}` of $`M \times \mathbb{C}`, the
+flux of $`T` over a point of the chart is the flux of $`T` read in that chart, a closed smooth form
+on the product of the target of $`\operatorname{extChartAt}(I, x_0)` with $`\mathbb{C}`, and
+differentiating under the integral sign, closedness trades the base derivative of the flux for fibre
+derivatives, which integrate to zero
+({name}`TauCeti.sliceMoment_const_eq_sliceMoment_const_of_isPreconnected`).
 
-**The pairing is topological.** For a compactly supported closed `T` with flux `m`,
+*The pairing is topological.* For a compactly supported closed $`T` with flux $`m`,
 
-`∫_{M × ℂ} T ∧ (K π^*β + dη) = K m ∫_M β`
+$`\int_{M \times \mathbb{C}} T \wedge (K \pi^*\beta + d\eta) = K m \int_M \beta`
 
-(`TauCeti.integralTopForm_wedge_smul_mpullback_fst_add_mextDerivₗ`), which is
-`T(Ω) = K m area(C)` when `∫_M β = area(C)`. The proof replaces a partition of unity on the curve
-by de Rham theory on `M`.
+({forward}`TauCeti.integralTopForm_wedge_smul_mpullback_fst_add_mextDerivₗ`), which is
+$`T(\Omega) = K m \operatorname{area}(C)` when $`\int_M \beta = \operatorname{area}(C)`. The proof
+replaces a partition of unity on the curve by de Rham theory on $`M`.
 
-* **One chart.** If `θ` is supported in a chart of `M`, then the inverse chart of `M` times the
-  identity of `ℂ` is a chart of `M × ℂ` containing the support of `T ∧ π^*θ`. In it the coefficient
-  of `T ∧ π^*θ` on the product frame `(b₀, 0), (b₁, 0), (0, 1), (0, i)` is the slice density of
-  `T` times the coefficient of `θ` on `b`
-  (`TauCeti.wedge_compContinuousLinearMap_fst_apply`), so Fubini's theorem gives
-  `∫ T ∧ π^*θ = m ∫ θ` when the flux is `m` over the support of `θ`
-  (`TauCeti.integralTopForm_wedge_mpullback_fst_of_tsupport_subset_chart`). No closedness is needed.
-* **The whole base.** Fix such a `θ` with `∫_M θ = 1`. On a preconnected surface, for a compactly
-  supported `β` the form `β - (∫_M β) θ` has integral zero, so it is exact
-  (`TauCeti.mem_exactCompactlySupportedForms_iff_integralTopForm_eq_zero`), and so is its pullback.
-  Since `T` is closed and compactly supported, its wedge with an exact form is a compactly
-  supported exact form, which integrates to zero by Stokes' theorem
-  (`TauCeti.integralTopForm_wedge_eq_zero_of_mem_exactForms`). Hence
-  `∫ T ∧ π^*β = (∫_M β) ∫ T ∧ π^*θ = m ∫_M β`
-  (`TauCeti.integralTopForm_wedge_mpullback_fst`). The same argument kills `∫ T ∧ dη`.
+* *One chart.* If $`\theta` is supported in a chart of $`M`, then the inverse chart of $`M` times
+  the identity of $`\mathbb{C}` is a chart of $`M \times \mathbb{C}` containing the support of
+  $`T \wedge \pi^*\theta`. In it the coefficient of $`T \wedge \pi^*\theta` on the product frame
+  $`(b_0, 0), (b_1, 0), (0, 1), (0, i)` is the slice density of $`T` times the coefficient of
+  $`\theta` on $`b` ({name}`TauCeti.wedge_compContinuousLinearMap_fst_apply`), so Fubini's theorem
+  gives $`\int T \wedge \pi^*\theta = m \int \theta` when the flux is $`m` over the support of
+  $`\theta` ({forward}`TauCeti.integralTopForm_wedge_mpullback_fst_of_tsupport_subset_chart`). No
+  closedness is needed.
+* *The whole base.* Fix such a $`\theta` with $`\int_M \theta = 1`. On a preconnected surface, for a
+  compactly supported $`\beta` the form $`\beta - (\int_M \beta) \theta` has integral zero, so it is
+  exact ({name}`TauCeti.mem_exactCompactlySupportedForms_iff_integralTopForm_eq_zero`), and so is
+  its pullback. Since $`T` is closed and compactly supported, its wedge with an exact form is a
+  compactly supported exact form, which integrates to zero by Stokes' theorem
+  ({name}`TauCeti.integralTopForm_wedge_eq_zero_of_mem_exactForms`). Hence
+  $`\int T \wedge \pi^*\beta = (\int_M \beta) \int T \wedge \pi^*\theta = m \int_M \beta`
+  ({forward}`TauCeti.integralTopForm_wedge_mpullback_fst`). The same argument kills
+  $`\int T \wedge d\eta`.
 
 ## Main definitions and results
 
-* `TauCeti.RoughForm.fiberFlux`: the flux of a two-form on `M × ℂ` through a normal fibre.
-* `TauCeti.RoughForm.fiberFlux_mpullback`: the flux of a pullback `Φ^*θ` is the integral of `θ`
-  over a normal disc.
-* `TauCeti.SmoothForm.IsClosed.fiberFlux_eq_fiberFlux`: the flux of a closed form with compact
-  support in the fibres is the same through every fibre.
-* `TauCeti.SmoothForm.IsClosed.integral_mpullback_eq`: the integral of a closed form over the
-  normal discs `w ↦ Φ (x, w)` of a tube does not depend on `x`.
-* `TauCeti.integralTopForm_wedge_mpullback_fst_of_tsupport_subset_chart`: `∫ T ∧ π^*θ = m ∫ θ`
-  for `θ` supported in one chart of the base.
-* `TauCeti.integralTopForm_wedge_mpullback_fst`: `∫ T ∧ π^*β = m ∫_M β` for a compactly supported
-  closed `T` of flux `m` and a compactly supported `β` over a preconnected base.
-* `TauCeti.integralTopForm_wedge_smul_mpullback_fst_add_mextDerivₗ`: the taming pairing
-  `∫ T ∧ (K π^*β + dη) = K m ∫_M β`.
-* `TauCeti.SmoothForm.IsClosed.integralTopForm_mpullback_wedge_smul_mpullback_fst_add_mextDerivₗ`:
-  the taming pairing of a pullback `Φ^*θ` whose support has compact preimage.
+* {forward}`TauCeti.RoughForm.fiberFlux`: the flux of a two-form on $`M \times \mathbb{C}` through a
+  normal fibre.
+* {forward}`TauCeti.RoughForm.fiberFlux_mpullback`: the flux of a pullback $`\Phi^*\theta` is the
+  integral of $`\theta` over a normal disc.
+* {forward}`TauCeti.SmoothForm.IsClosed.fiberFlux_eq_fiberFlux`: the flux of a closed form with
+  compact support in the fibres is the same through every fibre.
+* {forward}`TauCeti.SmoothForm.IsClosed.integral_mpullback_eq`: the integral of a closed form over
+  the normal discs $`w \mapsto \Phi (x, w)` of a tube does not depend on $`x`.
+* {forward}`TauCeti.integralTopForm_wedge_mpullback_fst_of_tsupport_subset_chart`:
+  $`\int T \wedge \pi^*\theta = m \int \theta` for $`\theta` supported in one chart of the base.
+* {forward}`TauCeti.integralTopForm_wedge_mpullback_fst`:
+  $`\int T \wedge \pi^*\beta = m \int_M \beta` for a compactly supported closed $`T` of flux $`m`
+  and a compactly supported $`\beta` over a preconnected base.
+* {forward}`TauCeti.integralTopForm_wedge_smul_mpullback_fst_add_mextDerivₗ`: the taming pairing
+  $`\int T \wedge (K \pi^*\beta + d\eta) = K m \int_M \beta`.
+* {forward}`TauCeti.SmoothForm.IsClosed.integralTopForm_mpullback_wedge_smul_mpullback_fst_add_mextDerivₗ`:
+  the taming pairing of a pullback $`\Phi^*\theta` whose support has compact preimage.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918.
-* R. Bott and L. W. Tu, *Differential Forms in Algebraic Topology*, GTM 82, §4 and §6.
+* R. Bott and L. W. Tu, _Differential Forms in Algebraic Topology_, GTM 82, §4 and §6.
 -/
 
 public section
@@ -112,8 +124,9 @@ namespace TauCeti
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
 
-/-- The flux of a two-form `T` on `M × ℂ` through the normal fibre `{x} × ℂ`: the integral over
-`ℂ` of its value on the frame `(0, 1), (0, i)` of the fibre. -/
+/-- The flux of a two-form {lean}`T` on $`M \times \mathbb{C}` through the normal fibre
+$`\{x\} \times \mathbb{C}`: the integral over $`\mathbb{C}` of its value on the frame
+$`(0, 1), (0, i)` of the fibre. -/
 def RoughForm.fiberFlux (T : RoughForm (I.prod 𝓘(ℝ, ℂ)) (M × ℂ) ℝ 2) (x : M) : ℝ :=
   ∫ w : ℂ, T (x, w) ![((0 : E), (1 : ℂ)), (0, Complex.I)]
 
@@ -121,10 +134,11 @@ theorem RoughForm.fiberFlux_def (T : RoughForm (I.prod 𝓘(ℝ, ℂ)) (M × ℂ
     RoughForm.fiberFlux T x = ∫ w : ℂ, T (x, w) ![((0 : E), (1 : ℂ)), (0, Complex.I)] :=
   (rfl)
 
-/-- **The flux of a pullback is the integral over a normal disc.** For a map `Φ : M × ℂ → N`
-differentiable at each point of the fibre `{x} × ℂ`, the flux of the pullback `Φ^*θ` of a
-two-form `θ` through that fibre is the integral over `ℂ` of the pullback of `θ` along the normal
-disc `w ↦ Φ (x, w)`. -/
+/-- *The flux of a pullback is the integral over a normal disc.* For a map
+$`\Phi : M \times \mathbb{C} \to N` differentiable at each point of the fibre
+$`\{x\} \times \mathbb{C}`, the flux of the pullback $`\Phi^*\theta` of a two-form {lean}`θ` through
+that fibre is the integral over $`\mathbb{C}` of the pullback of {lean}`θ` along the normal disc
+$`w \mapsto \Phi (x, w)`. -/
 theorem RoughForm.fiberFlux_mpullback {E' H' N : Type*} [NormedAddCommGroup E']
     [NormedSpace ℝ E'] [TopologicalSpace H'] {I' : ModelWithCorners ℝ E' H'} [TopologicalSpace N]
     [ChartedSpace H' N] {Φ : M × ℂ → N} {x : M}
@@ -143,8 +157,8 @@ theorem RoughForm.fiberFlux_mpullback {E' H' N : Type*} [NormedAddCommGroup E']
 
 section chart
 
-/-- The wedge `T ∧ π^*θ` of a two-form on `M × ℂ` with the pullback of a two-form on `M` is
-supported in the support of `T` and over the support of `θ`. -/
+/-- The wedge $`T \wedge \pi^*\theta` of a two-form on $`M \times \mathbb{C}` with the pullback of a
+two-form on {lean}`M` is supported in the support of {lean}`T` and over the support of {lean}`θ`. -/
 private theorem tsupport_wedge_mpullback_fst_subset (T : RoughForm (I.prod 𝓘(ℝ, ℂ)) (M × ℂ) ℝ 2)
     (θ : RoughForm I M ℝ 2) :
     _root_.tsupport (α := (E × ℂ) [⋀^Fin (2 + 2)]→L[ℝ] ℝ)
@@ -160,8 +174,9 @@ variable [IsManifold I ∞ M]
 
 variable [I.Boundaryless]
 
-/-- In the chart `(extChartAt I x₀).symm × id` of `M × ℂ`, a two-form `T` on `M × ℂ` read on the
-fibre frame `(0, 1), (0, i)` is `T` on the same frame at the image point. -/
+/-- In the chart $`\operatorname{extChartAt}(I, x_0)^{-1} \times \operatorname{id}` of
+$`M \times \mathbb{C}`, a two-form {lean}`T` on $`M \times \mathbb{C}` read on the fibre frame
+$`(0, 1), (0, i)` is {lean}`T` on the same frame at the image point. -/
 private theorem mpullback_extChartAt_prod_symm_apply_fiberFrame
     (T : RoughForm (I.prod 𝓘(ℝ, ℂ)) (M × ℂ) ℝ 2) (x₀ : M) (w₀ : ℂ) {y : E × ℂ}
     (hy : y.1 ∈ (extChartAt I x₀).target) :
@@ -178,8 +193,10 @@ private theorem mpullback_extChartAt_prod_symm_apply_fiberFrame
   -- by `rfl`.
   rfl
 
-/-- Over a point of the chart at `x₀`, the flux of a two-form `T` on `M × ℂ` is the flux of `T` read
-in the product chart `(extChartAt I x₀).symm × id`, a slice moment of a form on `E × ℂ`. -/
+/-- Over a point of the chart at {lean}`x₀`, the flux of a two-form {lean}`T` on
+$`M \times \mathbb{C}` is the flux of {lean}`T` read in the product chart
+$`\operatorname{extChartAt}(I, x_0)^{-1} \times \operatorname{id}`, a slice moment of a form on
+$`E \times \mathbb{C}`. -/
 private theorem fiberFlux_extChartAt_symm (T : RoughForm (I.prod 𝓘(ℝ, ℂ)) (M × ℂ) ℝ 2) (x₀ : M)
     {a : E} (ha : a ∈ (extChartAt I x₀).target) :
     RoughForm.fiberFlux T ((extChartAt I x₀).symm a) =
@@ -192,9 +209,10 @@ private theorem fiberFlux_extChartAt_symm (T : RoughForm (I.prod 𝓘(ℝ, ℂ))
   rw [smul_eq_mul, mul_one]
   exact (mpullback_extChartAt_prod_symm_apply_fiberFrame T x₀ 0 (y := (a, w)) ha).symm
 
-/-- In the chart `(extChartAt I x₀).symm × id` of `M × ℂ`, the coefficient of `T ∧ π^*θ` on the
-product frame `(b₀, 0), (b₁, 0), (0, 1), (0, i)` is the slice density of `T` times the coefficient
-of `θ` on `b`. -/
+/-- In the chart $`\operatorname{extChartAt}(I, x_0)^{-1} \times \operatorname{id}` of
+$`M \times \mathbb{C}`, the coefficient of $`T \wedge \pi^*\theta` on the product frame
+$`(b_0, 0), (b_1, 0), (0, 1), (0, i)` is the slice density of {lean}`T` times the coefficient of
+{lean}`θ` on {lean}`b`. -/
 private theorem mpullback_extChartAt_prod_symm_wedge_apply
     (T : RoughForm (I.prod 𝓘(ℝ, ℂ)) (M × ℂ) ℝ 2) (θ : RoughForm I M ℝ 2) (x₀ : M) (w₀ : ℂ)
     {y : E × ℂ} (hy : y.1 ∈ (extChartAt I x₀).target) (b : Module.Basis (Fin 2) ℝ E) :
@@ -234,9 +252,10 @@ private theorem mpullback_extChartAt_prod_symm_wedge_apply
 
 variable [FiniteDimensional ℝ E]
 
-/-- Over a point `a` of the chart target of `M`, the fibre integral of the chart coefficient of
-`T ∧ π^*θ` on `M × ℂ` is the flux of `T` times the chart coefficient of `θ` on `M`, provided that
-the flux is `m` over the support of `θ`. -/
+/-- Over a point {lean}`a` of the chart target of {lean}`M`, the fibre integral of the chart
+coefficient of $`T \wedge \pi^*\theta` on $`M \times \mathbb{C}` is the flux of {lean}`T` times the
+chart coefficient of {lean}`θ` on {lean}`M`, provided that the flux is {lean}`m` over the support of
+{lean}`θ`. -/
 private theorem integral_signAt_mul_mpullback_wedge_eq {k : ℕ}
     (l : Manifold.OrientationLift I M (Fin k)) (h2 : Fintype.card (Fin 2) = Module.finrank ℝ ℂ)
     (T : RoughForm (I.prod 𝓘(ℝ, ℂ)) (M × ℂ) ℝ 2) (θ : RoughForm I M ℝ 2) (x₀ : M) {m : ℝ}
@@ -267,12 +286,13 @@ private theorem integral_signAt_mul_mpullback_wedge_eq {k : ℕ}
   · rw [hm _ (subset_tsupport _ hθa)]
     ring
 
-/-- **The pairing of a two-form with a pulled-back base form, in one chart of the base.** Let `T`
-be a compactly supported smooth two-form on `M × ℂ` and `θ` a compactly supported smooth two-form
-on a surface `M`, supported in the source of the chart at `x₀`. If the flux of `T` through the
-fibre `{x} × ℂ` is `m` at every point `x` of the support of `θ`, then
-`∫_{M × ℂ} T ∧ π^*θ = m ∫_M θ`, for the product of an orientation of `M` and the standard
-orientation of `ℂ`. -/
+/-- *The pairing of a two-form with a pulled-back base form, in one chart of the base.* Let
+{lean}`T` be a compactly supported smooth two-form on $`M \times \mathbb{C}` and {lean}`θ` a
+compactly supported smooth two-form on a surface {lean}`M`, supported in the source of the chart at
+{lean}`x₀`. If the flux of {lean}`T` through the fibre $`\{x\} \times \mathbb{C}` is {lean}`m` at
+every point $`x` of the support of {lean}`θ`, then
+$`\int_{M \times \mathbb{C}} T \wedge \pi^*\theta = m \int_M \theta`, for the product of an
+orientation of {lean}`M` and the standard orientation of $`\mathbb{C}`. -/
 theorem integralTopForm_wedge_mpullback_fst_of_tsupport_subset_chart
     (o : Manifold.Orientation I M (Fin 2)) {T : SmoothForm (I.prod 𝓘(ℝ, ℂ)) (M × ℂ) ℝ 2}
     (hT : IsCompact (_root_.tsupport (α := (E × ℂ) [⋀^Fin 2]→L[ℝ] ℝ) T.val))
@@ -338,10 +358,11 @@ section flux
 
 variable [IsManifold I ∞ M] [I.Boundaryless]
 
-/-- **The fibre flux of a closed form is constant.** Let `M` be a preconnected manifold without
-boundary and `T` a closed smooth two-form on `M × ℂ` vanishing over `M × (ℂ \ K)` for a compact set
-`K`, for instance a compactly supported closed form. Then the flux of `T` through the normal fibre
-`{x} × ℂ` does not depend on `x`. -/
+/-- *The fibre flux of a closed form is constant.* Let {lean}`M` be a preconnected manifold without
+boundary and {lean}`T` a closed smooth two-form on $`M \times \mathbb{C}` vanishing over
+$`M \times (\mathbb{C} \setminus K)` for a compact set {lean}`K`, for instance a compactly supported
+closed form. Then the flux of {lean}`T` through the normal fibre $`\{x\} \times \mathbb{C}` does not
+depend on {lean}`x`. -/
 theorem SmoothForm.IsClosed.fiberFlux_eq_fiberFlux [PreconnectedSpace M]
     {T : SmoothForm (I.prod 𝓘(ℝ, ℂ)) (M × ℂ) ℝ 2} (hT : T.IsClosed) {K : Set ℂ}
     (hK : IsCompact K) (hTK : ∀ x, ∀ w ∉ K, T.val (x, w) = 0) (x y : M) :
@@ -386,10 +407,11 @@ theorem SmoothForm.IsClosed.fiberFlux_eq_fiberFlux [PreconnectedSpace M]
       (fiberFlux_extChartAt_symm T.val x₀ (mem_extChartAt_target x₀)).symm
     _ = RoughForm.fiberFlux T.val x₀ := by rw [e.left_inv (mem_extChartAt_source x₀)]
 
-/-- **The flux of a closed form through the normal discs of a tube is constant.** Let `M` be a
-preconnected manifold without boundary, `θ` a closed smooth two-form on `N` and `Φ : M × ℂ → N` a
-smooth map such that the preimage `Φ⁻¹(supp θ)` lies over a compact set `K` of the fibre. Then the
-integral of `θ` over the normal disc `w ↦ Φ (x, w)` does not depend on `x`. -/
+/-- *The flux of a closed form through the normal discs of a tube is constant.* Let {lean}`M` be a
+preconnected manifold without boundary, {lean}`θ` a closed smooth two-form on {lean}`N` and
+$`\Phi : M \times \mathbb{C} \to N` a smooth map such that the preimage
+$`\Phi^{-1}(\operatorname{supp}(\theta))` lies over a compact set {lean}`K` of the fibre. Then the
+integral of {lean}`θ` over the normal disc $`w \mapsto \Phi (x, w)` does not depend on {lean}`x`. -/
 theorem SmoothForm.IsClosed.integral_mpullback_eq [PreconnectedSpace M] {E' H' N : Type*}
     [NormedAddCommGroup E'] [NormedSpace ℝ E'] [TopologicalSpace H']
     {I' : ModelWithCorners ℝ E' H'} [TopologicalSpace N] [ChartedSpace H' N] [IsManifold I' ∞ N]
@@ -414,12 +436,13 @@ section global
 
 variable [IsManifold I ∞ M] [I.Boundaryless] [FiniteDimensional ℝ E] [T2Space M]
 
-/-- **The pairing of a closed two-form with a pulled-back base form.** Let `M` be a σ-compact
-preconnected oriented surface and `T` a compactly supported closed two-form on `M × ℂ`. Its flux
-`m` through the fibre `{x} × ℂ` does not depend on `x`
-(`TauCeti.SmoothForm.IsClosed.fiberFlux_eq_fiberFlux`), and `∫_{M × ℂ} T ∧ π^*β = m ∫_M β` for
-every compactly supported two-form `β` on `M`, for the product of the orientation of `M` and the
-standard orientation of `ℂ`. -/
+/-- *The pairing of a closed two-form with a pulled-back base form.* Let {lean}`M` be a σ-compact
+preconnected oriented surface and {lean}`T` a compactly supported closed two-form on
+$`M \times \mathbb{C}`. Its flux $`m` through the fibre $`\{x\} \times \mathbb{C}` does not depend
+on $`x` ({name}`TauCeti.SmoothForm.IsClosed.fiberFlux_eq_fiberFlux`), and
+$`\int_{M \times \mathbb{C}} T \wedge \pi^*\beta = m \int_M \beta` for every compactly supported
+two-form {lean}`β` on {lean}`M`, for the product of the orientation of {lean}`M` and the standard
+orientation of $`\mathbb{C}`. -/
 theorem integralTopForm_wedge_mpullback_fst [SigmaCompactSpace M] [PreconnectedSpace M]
     (o : Manifold.Orientation I M (Fin 2)) {T : SmoothForm (I.prod 𝓘(ℝ, ℂ)) (M × ℂ) ℝ 2}
     (hT : T ∈ compactlySupportedClosedForms (I.prod 𝓘(ℝ, ℂ)) (M × ℂ) 2) (x₀ : M)
@@ -470,15 +493,16 @@ theorem integralTopForm_wedge_mpullback_fst [SigmaCompactSpace M] [PreconnectedS
     Submodule.coe_smul, integralTopForm_smul, hY] at h0
   linarith
 
-/-- **The taming pairing of a closed current.** Let `M` be a σ-compact preconnected oriented
-surface and `T` a compactly supported closed two-form on `M × ℂ`, whose flux `m` through the fibre
-`{x} × ℂ` does not depend on `x` (`TauCeti.SmoothForm.IsClosed.fiberFlux_eq_fiberFlux`). For a
-compactly supported two-form `β` on `M`, a one-form `η` on `M × ℂ` and a constant `K`, the two-form
-`Ω = K π^*β + dη` pairs with `T` to
+/-- *The taming pairing of a closed current.* Let {lean}`M` be a σ-compact preconnected oriented
+surface and {lean}`T` a compactly supported closed two-form on $`M \times \mathbb{C}`, whose flux
+$`m` through the fibre $`\{x\} \times \mathbb{C}` does not depend on $`x`
+({name}`TauCeti.SmoothForm.IsClosed.fiberFlux_eq_fiberFlux`). For a compactly supported two-form
+{lean}`β` on {lean}`M`, a one-form {lean}`η` on $`M \times \mathbb{C}` and a constant {lean}`K`, the
+two-form $`\Omega = K \pi^*\beta + d\eta` pairs with {lean}`T` to
 
-`∫_{M × ℂ} T ∧ (K π^*β + dη) = K m ∫_M β`,
+$`\int_{M \times \mathbb{C}} T \wedge (K \pi^*\beta + d\eta) = K m \int_M \beta`,
 
-for the product of the orientation of `M` and the standard orientation of `ℂ`. -/
+for the product of the orientation of {lean}`M` and the standard orientation of $`\mathbb{C}`. -/
 theorem integralTopForm_wedge_smul_mpullback_fst_add_mextDerivₗ [SigmaCompactSpace M]
     [PreconnectedSpace M] (o : Manifold.Orientation I M (Fin 2))
     {T : SmoothForm (I.prod 𝓘(ℝ, ℂ)) (M × ℂ) ℝ 2}
@@ -505,16 +529,19 @@ theorem integralTopForm_wedge_smul_mpullback_fst_add_mextDerivₗ [SigmaCompactS
       (by rw [exactForms_succ]; exact ⟨η, rfl⟩) hT]
   ring
 
-/-- **The taming pairing of a pulled-back closed form.** Let `M` be a σ-compact preconnected
-oriented surface, `θ` a closed smooth two-form on `N` and `Φ : M × ℂ → N` a smooth map such that
-the preimage `Φ⁻¹(supp θ)` is compact, so that `Φ^*θ` is a compactly supported closed two-form
-(`TauCeti.SmoothForm.mpullback_mem_compactlySupportedClosedForms`). For a compactly supported
-two-form `β` on `M`, a one-form `η` on `M × ℂ` and a constant `K`,
+/-- *The taming pairing of a pulled-back closed form.* Let {lean}`M` be a σ-compact preconnected
+oriented surface, {lean}`θ` a closed smooth two-form on {lean}`N` and
+$`\Phi : M \times \mathbb{C} \to N` a smooth map such that the preimage
+$`\Phi^{-1}(\operatorname{supp}(\theta))` is compact, so that $`\Phi^*\theta` is a compactly
+supported closed two-form ({name}`TauCeti.SmoothForm.mpullback_mem_compactlySupportedClosedForms`).
+For a compactly supported two-form {lean}`β` on {lean}`M`, a one-form {lean}`η` on
+$`M \times \mathbb{C}` and a constant {lean}`K`,
 
-`∫_{M × ℂ} Φ^*θ ∧ (K π^*β + dη) = K m ∫_M β`,
+$`\int_{M \times \mathbb{C}} \Phi^*\theta \wedge (K \pi^*\beta + d\eta) = K m \int_M \beta`,
 
-where `m` is the integral of `θ` over the normal disc `w ↦ Φ (x₀, w)` through any point `x₀`, for
-the product of the orientation of `M` and the standard orientation of `ℂ`. -/
+where $`m` is the integral of {lean}`θ` over the normal disc $`w \mapsto \Phi (x_0, w)` through any
+point {lean}`x₀`, for the product of the orientation of {lean}`M` and the standard orientation of
+$`\mathbb{C}`. -/
 theorem SmoothForm.IsClosed.integralTopForm_mpullback_wedge_smul_mpullback_fst_add_mextDerivₗ
     [SigmaCompactSpace M] [PreconnectedSpace M] {E' H' N : Type*} [NormedAddCommGroup E']
     [NormedSpace ℝ E'] [TopologicalSpace H'] {I' : ModelWithCorners ℝ E' H'} [TopologicalSpace N]

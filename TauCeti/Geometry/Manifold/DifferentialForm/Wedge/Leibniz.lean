@@ -10,36 +10,41 @@ public import TauCeti.Geometry.Manifold.DifferentialForm.Wedge.Basic
 public import TauCeti.Geometry.Manifold.DifferentialForm.Wedge.Smooth.Basic
 public import TauCeti.Analysis.Calculus.DifferentialForm.Wedge
 import TauCeti.Geometry.Manifold.DifferentialForm.Squared
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Leibniz rule for wedge products of differential forms
 
-For fixed-coefficient forms `φ` of degree `k` and `ψ`, and a fixed continuous bilinear pairing
-`μ` of their coefficient spaces, the manifold exterior derivative satisfies
+For fixed-coefficient forms $`\varphi` of degree $`k` and $`\psi`, and a fixed continuous bilinear
+pairing $`\mu` of their coefficient spaces, the manifold exterior derivative satisfies
 
-`d (φ ∧ ψ) = dφ ∧ ψ + (-1) ^ k • φ ∧ dψ`.
+$`d(\varphi \land \psi) = d\varphi \land \psi + (-1)^k \varphi \land d\psi`.
 
 The coordinate expression of a paired wedge in a chart is the paired wedge of the coordinate
-expressions, so the rule follows from the flat Leibniz rule `TauCeti.extDerivWithin_pairedWedge`.
-The within-set statement only needs differentiability of both forms at the point and unique
-derivatives there, so it applies at boundary and corner points. The degrees `k + 1 + l` and
-`k + (l + 1)` of the two terms are identified with `k + l + 1` by `Fin.cast`. The real wedge
-`TauCeti.RoughForm.wedge` is the specialization to multiplication.
+expressions, so the rule follows from the flat Leibniz rule
+{name}`TauCeti.extDerivWithin_pairedWedge`. The within-set statement only needs differentiability of
+both forms at the point and unique derivatives there, so it applies at boundary and corner points.
+The degrees $`k + 1 + l` and $`k + (l + 1)` of the two terms are identified with $`k + l + 1` by
+{name}`Fin.cast`. The real wedge {name}`TauCeti.RoughForm.wedge` is the specialization to
+multiplication.
 
 With this rule the wedge product descends to closed and exact forms, which is what makes de Rham
 cohomology a ring.
 
-For a smooth function `f`, exterior multiplication `ε_f = df ∧ ·` by its differential
-(`TauCeti.SmoothForm.extDerivWedgeₗ`) is the commutator of `d` with multiplication by `f`: the
-Leibniz rule reads `d (f φ) = f dφ + df ∧ φ` (`TauCeti.SmoothForm.mextDerivₗ_funSMulₗ`), and
-`ε_f` is linear over smooth functions (`TauCeti.SmoothForm.extDerivWedgeₗ_funSMulₗ`). Since this
-commutator is fibrewise, `d` has order one: `[[d, f], g] = 0`
-(`TauCeti.SmoothForm.mextDerivₗ_lie_lie_funSMulₗ_eq_zero`). Multiplication by `f` is also the
-wedge with its `0`-form (`TauCeti.SmoothForm.wedge_ofFunction`).
+For a smooth function $`f`, exterior multiplication $`\varepsilon_f = df \land \cdot` by its
+differential ({forward}`TauCeti.SmoothForm.extDerivWedgeₗ`) is the commutator of $`d` with
+multiplication by $`f`: the Leibniz rule reads $`d(f \varphi) = f\, d\varphi + df \land \varphi`
+({forward}`TauCeti.SmoothForm.mextDerivₗ_funSMulₗ`), and $`\varepsilon_f` is linear over smooth
+functions ({forward}`TauCeti.SmoothForm.extDerivWedgeₗ_funSMulₗ`). Since this commutator is
+fibrewise, $`d` has order one: $`[[d, f], g] = 0`
+({forward}`TauCeti.SmoothForm.mextDerivₗ_lie_lie_funSMulₗ_eq_zero`). Multiplication by $`f` is also
+the wedge with its $`0`-form ({forward}`TauCeti.SmoothForm.wedge_ofFunction`).
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Proposition 14.23.
+* John M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Proposition 14.23.
 -/
 
 public section
@@ -70,8 +75,8 @@ theorem inChartAt_wedgeWith (μ : F₁ →L[ℝ] F₂ →L[ℝ] F₃) (φ : Roug
   ext w
   simp only [inChartAt_apply, wedgeWith_apply, pairedWedge_apply]
 
-/-- The coordinate expression of a paired wedge is differentiable within a subset `s` at `z`
-whenever the coordinate expressions of both factors are. -/
+/-- The coordinate expression of a paired wedge is differentiable within a subset {lean}`s` at
+{lean}`z` whenever the coordinate expressions of both factors are. -/
 theorem differentiableWithinAt_inChartAt_wedgeWith (μ : F₁ →L[ℝ] F₂ →L[ℝ] F₃)
     {φ : RoughForm I M F₁ k} {ψ : RoughForm I M F₂ l} {x₀ : M} {s : Set E} {z : E}
     (hφ : DifferentiableWithinAt ℝ (φ.inChartAt x₀) s z)
@@ -85,8 +90,9 @@ end RoughForm
 variable [IsManifold I 1 M]
 
 /-- The Leibniz rule for the exterior derivative of a paired wedge within a set:
-`d (φ ∧ ψ) = dφ ∧ ψ + (-1) ^ k • φ ∧ dψ` for a `k`-form `φ` and a fixed continuous bilinear
-pairing `μ`, at a point of unique differentiability where both forms are differentiable. -/
+$`d(\varphi \land \psi) = d\varphi \land \psi + (-1)^k \varphi \land d\psi` for a {lean}`k`-form
+{lean}`φ` and a fixed continuous bilinear pairing {lean}`μ`, at a point of unique differentiability
+where both forms are differentiable. -/
 theorem mextDerivWithin_wedgeWith (μ : F₁ →L[ℝ] F₂ →L[ℝ] F₃) {φ : RoughForm I M F₁ k}
     {ψ : RoughForm I M F₂ l}
     (hφ : MDifferentiableWithinAt I (I.prod 𝓘(ℝ, E [⋀^Fin k]→L[ℝ] F₁))
@@ -111,8 +117,9 @@ theorem mextDerivWithin_wedgeWith (μ : F₁ →L[ℝ] F₂ →L[ℝ] F₃) {φ 
   rfl
 
 /-- The Leibniz rule for the exterior derivative of a paired wedge:
-`d (φ ∧ ψ) = dφ ∧ ψ + (-1) ^ k • φ ∧ dψ` for a `k`-form `φ` and a fixed continuous bilinear
-pairing `μ`, at a point where both forms are differentiable. -/
+$`d(\varphi \land \psi) = d\varphi \land \psi + (-1)^k \varphi \land d\psi` for a {lean}`k`-form
+{lean}`φ` and a fixed continuous bilinear pairing {lean}`μ`, at a point where both forms are
+differentiable. -/
 theorem mextDeriv_wedgeWith (μ : F₁ →L[ℝ] F₂ →L[ℝ] F₃) {φ : RoughForm I M F₁ k}
     {ψ : RoughForm I M F₂ l}
     (hφ : MDifferentiableAt I (I.prod 𝓘(ℝ, E [⋀^Fin k]→L[ℝ] F₁))
@@ -130,7 +137,8 @@ theorem mextDeriv_wedgeWith (μ : F₁ →L[ℝ] F₂ →L[ℝ] F₃) {φ : Roug
       (uniqueMDiffWithinAt_univ I) v
 
 /-- The Leibniz rule for the exterior derivative of the real wedge within a set:
-`d (φ ∧ ψ) = dφ ∧ ψ + (-1) ^ k • φ ∧ dψ` for a real `k`-form `φ`. -/
+$`d(\varphi \land \psi) = d\varphi \land \psi + (-1)^k \varphi \land d\psi` for a real
+{lean}`k`-form {lean}`φ`. -/
 theorem mextDerivWithin_wedge {φ : RoughForm I M ℝ k} {ψ : RoughForm I M ℝ l}
     (hφ : MDifferentiableWithinAt I (I.prod 𝓘(ℝ, E [⋀^Fin k]→L[ℝ] ℝ))
       (fun y ↦ TotalSpace.mk' (E [⋀^Fin k]→L[ℝ] ℝ) y (φ y)) s x)
@@ -146,7 +154,8 @@ theorem mextDerivWithin_wedge {φ : RoughForm I M ℝ k} {ψ : RoughForm I M ℝ
     mextDerivWithin_wedgeWith (ContinuousLinearMap.mul ℝ ℝ) hφ hψ hs v
 
 /-- The Leibniz rule for the exterior derivative of the real wedge:
-`d (φ ∧ ψ) = dφ ∧ ψ + (-1) ^ k • φ ∧ dψ` for a real `k`-form `φ`. -/
+$`d(\varphi \land \psi) = d\varphi \land \psi + (-1)^k \varphi \land d\psi` for a real
+{lean}`k`-form {lean}`φ`. -/
 theorem mextDeriv_wedge {φ : RoughForm I M ℝ k} {ψ : RoughForm I M ℝ l}
     (hφ : MDifferentiableAt I (I.prod 𝓘(ℝ, E [⋀^Fin k]→L[ℝ] ℝ))
       (fun y ↦ TotalSpace.mk' (E [⋀^Fin k]→L[ℝ] ℝ) y (φ y)) x)
@@ -162,8 +171,8 @@ theorem mextDeriv_wedge {φ : RoughForm I M ℝ k} {ψ : RoughForm I M ℝ l}
 
 omit [IsManifold I 1 M] in
 /-- Forms of propositionally equal degrees which agree after reindexing their arguments have
-exterior derivatives which agree after the same reindexing. This transports the wedge `f ∧ φ`,
-of degree `0 + l`, to the pointwise product `f φ`, of degree `l`. -/
+exterior derivatives which agree after the same reindexing. This transports the wedge
+$`f \land \varphi`, of degree $`0 + l`, to the pointwise product $`f \varphi`, of degree $`l`. -/
 private theorem mextDeriv_apply_eq_of_degree_eq {a b : ℕ} (h : a = b) {φ : RoughForm I M ℝ a}
     {ψ : RoughForm I M ℝ b} (hφψ : ∀ y u, φ y u = ψ y (u ∘ Fin.cast h.symm))
     (v : Fin (a + 1) → TangentSpace I x) :
@@ -173,9 +182,9 @@ private theorem mextDeriv_apply_eq_of_degree_eq {a b : ℕ} (h : a = b) {φ : Ro
     rw [hφψ, Fin.cast_refl, Function.comp_id]
   rw [hφψ', Fin.cast_refl, Function.comp_id]
 
-/-- The Leibniz rule for a function times a form: `d (f φ) = df ∧ φ + f dφ`, at a point where
-`f` and `φ` are differentiable. The degree `0 + 1 + l` of `df ∧ φ` is identified with
-`l + 1` by `Fin.cast`. -/
+/-- The Leibniz rule for a function times a form: $`d(f \varphi) = df \land \varphi + f\, d\varphi`,
+at a point where {lean}`f` and {lean}`φ` are differentiable. The degree $`0 + 1 + l` of
+$`df \land \varphi` is identified with $`l + 1` by {name}`Fin.cast`. -/
 theorem mextDeriv_fun_smul {f : M → ℝ} {φ : RoughForm I M ℝ l}
     (hf : MDifferentiableAt I 𝓘(ℝ, ℝ) f x)
     (hφ : MDifferentiableAt I (I.prod 𝓘(ℝ, E [⋀^Fin l]→L[ℝ] ℝ))
@@ -196,8 +205,9 @@ theorem mextDeriv_fun_smul {f : M → ℝ} {φ : RoughForm I M ℝ l}
     one_smul, RoughForm.ofFunction_wedge_apply]
   simp only [Function.comp_def, Fin.cast_cast, Fin.cast_eq_self]
 
-/-- The Leibniz rule for a function times a one-form: `d (f α) = df ∧ α + f dα`, evaluated on a
-pair of tangent vectors, at a point where `f` and `α` are differentiable. -/
+/-- The Leibniz rule for a function times a one-form:
+$`d(f \alpha) = df \land \alpha + f\, d\alpha`, evaluated on a pair of tangent vectors, at a point
+where {lean}`f` and {lean}`α` are differentiable. -/
 theorem mextDeriv_fun_smul_apply {f : M → ℝ} {α : RoughForm I M ℝ 1}
     (hf : MDifferentiableAt I 𝓘(ℝ, ℝ) f x)
     (hα : MDifferentiableAt I (I.prod 𝓘(ℝ, E [⋀^Fin 1]→L[ℝ] ℝ))
@@ -226,9 +236,10 @@ theorem mextDeriv_wedgeWith_apply (μ : F₁ →L[ℝ] F₂ →L[ℝ] F₃)
           (v ∘ Fin.cast (show k + (l + 1) = k + l + 1 by omega)) := by
   exact TauCeti.mextDeriv_wedgeWith μ (φ.mdifferentiableAt x) (ψ.mdifferentiableAt x) v
 
-/-- The exterior derivative of the paired wedge of a smooth `1`-form `φ` with a smooth function
-`ψ`, evaluated on two tangent vectors: `d(φ ψ)(v, w) = μ(dφ(v, w), ψ) - (μ(φ v, dψ w) -
-μ(φ w, dψ v))`. -/
+/-- The exterior derivative of the paired wedge of a smooth $`1`-form {lean}`φ` with a smooth
+function {lean}`ψ`, evaluated on two tangent vectors:
+$`d(\varphi \psi)(v, w) = \mu(d\varphi(v, w), \psi) - (\mu(\varphi(v), d\psi(w)) - \mu(\varphi(w), d\psi(v)))`.
+-/
 theorem mextDeriv_wedgeWith_apply_one_zero (μ : F₁ →L[ℝ] F₂ →L[ℝ] F₃)
     (φ : SmoothForm I M F₁ 1) (ψ : SmoothForm I M F₂ 0) (x : M) (v w : TangentSpace I x) :
     mextDeriv (RoughForm.wedgeWith μ φ.val ψ.val) x ![v, w] =
@@ -240,9 +251,9 @@ theorem mextDeriv_wedgeWith_apply_one_zero (μ : F₁ →L[ℝ] F₂ →L[ℝ] F
   rw [mextDeriv_wedgeWith_apply μ φ ψ x ![v, w], hvw, RoughForm.wedgeWith_apply_zero_right,
     RoughForm.wedgeWith_apply_one_one, pow_one, neg_one_smul, ← sub_eq_add_neg]
 
-/-- The exterior derivative of the real wedge `RoughForm.wedge` of the underlying forms of two
-smooth forms, evaluated on tangent vectors. See `SmoothForm.mextDerivₗ_wedge` for the bundled
-law. -/
+/-- The exterior derivative of the real wedge {name}`RoughForm.wedge` of the underlying forms of two
+smooth forms, evaluated on tangent vectors. See {forward}`SmoothForm.mextDerivₗ_wedge` for the
+bundled law. -/
 theorem mextDeriv_wedge_apply (φ : SmoothForm I M ℝ k) (ψ : SmoothForm I M ℝ l) (x : M)
     (v : Fin (k + l + 1) → TangentSpace I x) :
     mextDeriv (RoughForm.wedge φ.val ψ.val) x v =
@@ -284,9 +295,9 @@ theorem mextDerivₗ_wedge [IsManifold I 2 M] (φ : SmoothForm I M ℝ k)
   simpa only [SmoothForm.wedge_def] using
     mextDerivₗ_wedgeWith (ContinuousLinearMap.mul ℝ ℝ) φ ψ
 
-/-- The Leibniz rule `d (f φ) = df ∧ φ + f dφ` for a smooth function `f` times a smooth form `φ`,
-evaluated on tangent vectors. The degree `0 + 1 + k` of `df ∧ φ` is identified with `k + 1` by
-`Fin.cast`. -/
+/-- The Leibniz rule $`d(f \varphi) = df \land \varphi + f\, d\varphi` for a smooth function
+{lean}`f` times a smooth form {lean}`φ`, evaluated on tangent vectors. The degree $`0 + 1 + k` of
+$`df \land \varphi` is identified with $`k + 1` by {name}`Fin.cast`. -/
 theorem mextDerivₗ_funSMulₗ_apply [IsManifold I 2 M] (f : C^∞⟮I, M; ℝ⟯)
     (φ : SmoothForm I M ℝ k) (x : M) (v : Fin (k + 1) → TangentSpace I x) :
     (mextDerivₗ I k (funSMulₗ f φ)).val x v =
@@ -296,7 +307,7 @@ theorem mextDerivₗ_funSMulₗ_apply [IsManifold I 2 M] (f : C^∞⟮I, M; ℝ�
   simp only [mextDerivₗ_apply, coe_funSMulₗ]
   exact mextDeriv_fun_smul (f.contMDiff.mdifferentiableAt (by simp)) (φ.mdifferentiableAt x) v
 
-/-- Wedging a smooth real-valued form on the right with the `0`-form of a smooth function
+/-- Wedging a smooth real-valued form on the right with the $`0`-form of a smooth function
 multiplies the form by the function. -/
 @[simp]
 theorem wedge_ofFunction (φ : SmoothForm I M ℝ k) (g : C^∞⟮I, M; ℝ⟯) :
@@ -307,23 +318,25 @@ theorem wedge_ofFunction (φ : SmoothForm I M ℝ k) (g : C^∞⟮I, M; ℝ⟯) 
 
 variable [IsManifold I 2 M]
 
-/-- **Exterior multiplication by `df`**, `ε_f φ = df ∧ φ`, as a linear map from smooth `k`-forms
-to smooth `(k + 1)`-forms, for a smooth function `f`. The degree `0 + 1 + k` of the wedge is
-identified with `k + 1`. It is the commutator `[d, f]` of the exterior derivative with
-multiplication by `f` (`TauCeti.SmoothForm.mextDerivₗ_funSMulₗ`). -/
+/-- *Exterior multiplication by $`df`*, $`\varepsilon_f \varphi = df \land \varphi`, as a linear map
+from smooth {lean}`k`-forms to smooth $`(k + 1)`-forms, for a smooth function {lean}`f`. The degree
+$`0 + 1 + k` of the wedge is identified with $`k + 1`. It is the commutator $`[d, f]` of the
+exterior derivative with multiplication by {lean}`f`
+({forward}`TauCeti.SmoothForm.mextDerivₗ_funSMulₗ`). -/
 def extDerivWedgeₗ (f : C^∞⟮I, M; ℝ⟯) (k : ℕ) :
     SmoothForm I M ℝ k →ₗ[ℝ] SmoothForm I M ℝ (k + 1) :=
   (LinearEquiv.cast (R := ℝ) (M := fun q : ℕ ↦ SmoothForm I M ℝ q)
     (show 0 + 1 + k = k + 1 by omega)).toLinearMap ∘ₗ wedge (mextDerivₗ I 0 (ofFunction f))
 
-/-- `ε_f φ = df ∧ φ`, with the degree `0 + 1 + k` of the wedge identified with `k + 1`. -/
+/-- $`\varepsilon_f \varphi = df \land \varphi`, with the degree $`0 + 1 + k` of the wedge
+identified with $`k + 1`. -/
 theorem extDerivWedgeₗ_def (f : C^∞⟮I, M; ℝ⟯) (φ : SmoothForm I M ℝ k) :
     extDerivWedgeₗ f k φ =
       LinearEquiv.cast (R := ℝ) (M := fun q : ℕ ↦ SmoothForm I M ℝ q)
         (show 0 + 1 + k = k + 1 by omega) (wedge (mextDerivₗ I 0 (ofFunction f)) φ) :=
   (rfl)
 
-/-- Evaluation of `ε_f φ = df ∧ φ` on tangent vectors. -/
+/-- Evaluation of $`\varepsilon_f \varphi = df \land \varphi` on tangent vectors. -/
 theorem extDerivWedgeₗ_apply (f : C^∞⟮I, M; ℝ⟯) (φ : SmoothForm I M ℝ k) (x : M)
     (v : Fin (k + 1) → TangentSpace I x) :
     (extDerivWedgeₗ f k φ).val x v =
@@ -332,8 +345,9 @@ theorem extDerivWedgeₗ_apply (f : C^∞⟮I, M; ℝ⟯) (φ : SmoothForm I M �
   rw [extDerivWedgeₗ_def, cast_apply]
   simp [mextDerivₗ_apply]
 
-/-- **The Leibniz rule** `d (f φ) = df ∧ φ + f dφ` for a smooth function `f` times a smooth form
-`φ`, as an identity of smooth forms: the commutator `[d, f]` is exterior multiplication by `df`. -/
+/-- *The Leibniz rule* $`d(f \varphi) = df \land \varphi + f\, d\varphi` for a smooth function
+{lean}`f` times a smooth form {lean}`φ`, as an identity of smooth forms: the commutator $`[d, f]` is
+exterior multiplication by $`df`. -/
 theorem mextDerivₗ_funSMulₗ (f : C^∞⟮I, M; ℝ⟯) (φ : SmoothForm I M ℝ k) :
     mextDerivₗ I k (funSMulₗ f φ) = extDerivWedgeₗ f k φ + funSMulₗ f (mextDerivₗ I k φ) := by
   apply Subtype.ext
@@ -342,8 +356,8 @@ theorem mextDerivₗ_funSMulₗ (f : C^∞⟮I, M; ℝ⟯) (φ : SmoothForm I M 
     mextDerivₗ_funSMulₗ_apply, extDerivWedgeₗ_apply, coe_funSMulₗ,
     _root_.smul_apply, smul_eq_mul]
 
-/-- Exterior multiplication by `df` is linear over smooth functions:
-`df ∧ (g φ) = g (df ∧ φ)`. -/
+/-- Exterior multiplication by $`df` is linear over smooth functions:
+$`df \land (g \varphi) = g (df \land \varphi)`. -/
 @[simp]
 theorem extDerivWedgeₗ_funSMulₗ (f g : C^∞⟮I, M; ℝ⟯) (φ : SmoothForm I M ℝ k) :
     extDerivWedgeₗ f k (funSMulₗ g φ) = funSMulₗ g (extDerivWedgeₗ f k φ) := by
@@ -353,8 +367,10 @@ theorem extDerivWedgeₗ_funSMulₗ (f g : C^∞⟮I, M; ℝ⟯) (φ : SmoothFor
     RoughForm.wedgeWith_apply', ContinuousAlternatingMap.pairedWedge_smul_right,
     _root_.smul_apply]
 
-/-- The exterior derivative of `f dg` is `df ∧ dg`, for smooth functions `f` and `g`: evaluated on a
-pair of tangent vectors it is the determinant `df(v) dg(w) - df(w) dg(v)`. -/
+/-- The exterior derivative of $`f\, dg` is $`df \land dg`, for smooth functions {lean}`f` and
+{lean}`g`: evaluated on a pair of tangent vectors it is the determinant
+$`df(v)\, dg(w) - df(w)\, dg(v)`.
+-/
 theorem mextDerivₗ_funSMulₗ_mextDerivₗ_ofFunction_apply
     (f g : C^∞⟮I, M; ℝ⟯) (x : M) (v w : TangentSpace I x) :
     (mextDerivₗ I 1 (funSMulₗ f (mextDerivₗ I 0 (ofFunction g)))).val x ![v, w] =
@@ -366,8 +382,8 @@ theorem mextDerivₗ_funSMulₗ_mextDerivₗ_ofFunction_apply
     SmoothForm.mextDeriv_mextDeriv]
   simp
 
-/-- **The exterior derivative has order one**: its double commutator with multiplication by
-smooth functions `f` and `g` vanishes, `[[d, f], g] = 0`. Since `d` changes the degree, the
+/-- *The exterior derivative has order one*: its double commutator with multiplication by smooth
+functions {lean}`f` and {lean}`g` vanishes, $`[[d, f], g] = 0`. Since $`d` changes the degree, the
 commutators are written out as differences of composites. -/
 theorem mextDerivₗ_lie_lie_funSMulₗ_eq_zero (f g : C^∞⟮I, M; ℝ⟯) (k : ℕ) :
     (mextDerivₗ I k ∘ₗ funSMulₗ (F := ℝ) f - funSMulₗ f ∘ₗ mextDerivₗ I k) ∘ₗ funSMulₗ g -

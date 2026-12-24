@@ -14,16 +14,19 @@ import TauCeti.Analysis.Calculus.ContDiff.Cutoff
 import TauCeti.Analysis.Calculus.BumpFunction.Cutoff
 import TauCeti.Analysis.Calculus.FDeriv.Add
 import TauCeti.Analysis.Calculus.MeanValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Germs of diffeomorphisms with small compact support
 
-Let `E` be a finite-dimensional real normed space and let `g : E → E` be a `C^n` map near a point
-`c`, `1 ≤ n`, which fixes `c` and whose derivative at `c` has positive determinant. Then for every
-neighbourhood `U` of `c` there is a `C^n` diffeomorphism of `E` which is the identity outside a
-compact subset of `U` and agrees with `g` near `c`
-(`TauCeti.exists_diffeomorph_eventuallyEq_of_det_fderiv_pos`). So an orientation-preserving local
-diffeomorphism germ at a fixed point is the germ of a compactly supported diffeomorphism.
+Let $`E` be a finite-dimensional real normed space and let $`g : E \to E` be a $`C^n` map near a
+point $`c`, $`1 \le n`, which fixes $`c` and whose derivative at $`c` has positive determinant. Then
+for every neighbourhood $`U` of $`c` there is a $`C^n` diffeomorphism of $`E` which is the identity
+outside a compact subset of $`U` and agrees with $`g` near $`c`
+({forward}`TauCeti.exists_diffeomorph_eventuallyEq_of_det_fderiv_pos`). So an orientation-preserving
+local diffeomorphism germ at a fixed point is the germ of a compactly supported diffeomorphism.
 
 Read in a chart, this is what compares two orientation-compatible ball embeddings with the same
 centre in a manifold: the transition between them is such a germ, and the compactly supported
@@ -33,49 +36,51 @@ shows that a connected sum does not depend on the balls along which it is formed
 
 The construction does not integrate vector fields. It has two ingredients.
 
-* **Perturbations of the identity.** If `u : E → E` is `C^n` and `K`-Lipschitz with `K < 1`, then
-  `x ↦ x + u x` is a `C^n` diffeomorphism of `E`, for `E` a Banach space over any nontrivially
-  normed field (`LipschitzWith.idAddDiffeomorph`, in
-  `TauCeti.Geometry.Manifold.Diffeomorph.Perturbation`): it is a
-  homeomorphism because it approximates the identity (`ApproximatesLinearOn.toHomeomorph`), and
-  its derivative `1 + Du` is invertible everywhere, so its inverse is `C^n`
-  (`Homeomorph.contDiff_symm`).
-* **Cutting off.** If the derivative of `h` stays close to the identity on the closed ball of
-  radius `2 r` about a fixed point `c`, then `u = ρ • (h - id)`, for a bump function `ρ` equal to
-  `1` on the ball of radius `r` and supported in that of radius `2 r`, has small derivative: the
-  term `Dρ ⊗ (h - id)` is of size `r⁻¹ · r`, by the mean value inequality. So `id + u` is a
-  diffeomorphism which is `h` near `c` and the identity off the ball of radius `2 r`.
+* *Perturbations of the identity.* If $`u : E \to E` is $`C^n` and $`K`-Lipschitz with $`K < 1`,
+  then $`x \mapsto x + u x` is a $`C^n` diffeomorphism of $`E`, for $`E` a Banach space over any
+  nontrivially normed field ({name}`LipschitzWith.idAddDiffeomorph`, in
+  {module}`TauCeti.Geometry.Manifold.Diffeomorph.Perturbation`): it is a homeomorphism because it
+  approximates the identity ({name}`ApproximatesLinearOn.toHomeomorph`), and its derivative
+  $`1 + Du` is invertible everywhere, so its inverse is $`C^n` ({name}`Homeomorph.contDiff_symm`).
+* *Cutting off.* If the derivative of $`h` stays close to the identity on the closed ball of radius
+  $`2 r` about a fixed point $`c`, then $`u = \rho \cdot (h - id)`, for a bump function $`\rho`
+  equal to $`1` on the ball of radius $`r` and supported in that of radius $`2 r`, has small
+  derivative: the term $`D\rho \otimes (h - \operatorname{id})` is of size $`r^{-1} \cdot r`, by the
+  mean value inequality. So $`\operatorname{id} + u` is a diffeomorphism which is $`h` near $`c` and
+  the identity off the ball of radius $`2 r`.
 
 Cutting off applies directly to a germ tangent to the identity, and to an affine map
-`x ↦ c + L (x - c)` with `L` close to the identity. Germs realized in this way can be composed and
-inverted. Along a path `t ↦ γ t` of linear maps of positive determinant from the identity to any
-given one (`ContinuousLinearMap.exists_contDiff_det_pos`), the parameters `t` for which the
-affine map with linear part `γ t` is realized therefore form an open and closed subset of `ℝ`, so
-all of it. Composing the derivative `A` of `g` at `c` with
-the germ `A⁻¹ ∘ g`, tangent to the identity, gives `g`.
+$`x \mapsto c + L (x - c)` with $`L` close to the identity. Germs realized in this way can be
+composed and inverted. Along a path $`t \mapsto \gamma t` of linear maps of positive determinant
+from the identity to any given one ({name}`ContinuousLinearMap.exists_contDiff_det_pos`), the
+parameters $`t` for which the affine map with linear part $`\gamma t` is realized therefore form an
+open and closed subset of $`\mathbb{R}`, so all of it. Composing the derivative $`A` of $`g` at $`c`
+with the germ $`A^{-1} \circ g`, tangent to the identity, gives $`g`.
 
-Every local diffeomorphism germ, without a fixed point or an orientation condition, is then the
-germ of a diffeomorphism of `E` which is affine outside a compact set: normalize `g` to the germ
-`x ↦ c + A⁻¹ (g x - g c)`, which fixes `c` and is tangent to the identity, and compose the
-compactly supported diffeomorphism realizing it with the affine map `x ↦ g c + A (x - c)`. Such a
-diffeomorphism and its inverse have bounded derivatives of every positive order, which is what
-the invariance of the Sobolev and Besov scales on `E` under changes of variables asks for.
+Every local diffeomorphism germ, without a fixed point or an orientation condition, is then the germ
+of a diffeomorphism of $`E` which is affine outside a compact set: normalize $`g` to the germ
+$`x \mapsto c + A^{-1} (g(x) - g(c))`, which fixes $`c` and is tangent to the identity, and compose
+the compactly supported diffeomorphism realizing it with the affine map
+$`x \mapsto g c + A (x - c)`. Such a diffeomorphism and its inverse have bounded derivatives of
+every positive order, which is what the invariance of the Sobolev and Besov scales on $`E` under
+changes of variables asks for.
 
 ## Main results
 
-* `TauCeti.exists_diffeomorph_eventuallyEq_of_det_fderiv_pos`: an orientation-preserving `C^n`
-  germ at a fixed point is the germ of a `C^n` diffeomorphism supported in a compact subset of any
-  prescribed neighbourhood.
-* `TauCeti.exists_diffeomorph_eventuallyEq_of_det_fderiv_ne_zero`: a `C^n` germ with invertible
-  derivative is the germ of a `C^n` diffeomorphism which is affine outside a compact set.
-* `TauCeti.exists_equiv_eventuallyEq_of_det_fderiv_ne_zero`: a smooth germ with invertible
-  derivative is the germ of a bijection of `E` which, with its inverse, is smooth with bounded
+* {forward}`TauCeti.exists_diffeomorph_eventuallyEq_of_det_fderiv_pos`: an orientation-preserving
+  $`C^n` germ at a fixed point is the germ of a $`C^n` diffeomorphism supported in a compact subset
+  of any prescribed neighbourhood.
+* {forward}`TauCeti.exists_diffeomorph_eventuallyEq_of_det_fderiv_ne_zero`: a $`C^n` germ with
+  invertible derivative is the germ of a $`C^n` diffeomorphism which is affine outside a compact
+  set.
+* {forward}`TauCeti.exists_equiv_eventuallyEq_of_det_fderiv_ne_zero`: a smooth germ with invertible
+  derivative is the germ of a bijection of $`E` which, with its inverse, is smooth with bounded
   derivatives of every positive order.
 
 ## References
 
-* R. Palais, *Extending diffeomorphisms*, Proc. Amer. Math. Soc. 11 (1960), 274–277.
-* M. Hirsch, *Differential Topology*, Springer GTM 33 (1976), Chapter 8, §3 (the disc theorem).
+* R. Palais, _Extending diffeomorphisms_, Proc. Amer. Math. Soc. 11 (1960), 274–277.
+* M. Hirsch, _Differential Topology_, Springer GTM 33 (1976), Chapter 8, §3 (the disc theorem).
 -/
 
 public section
@@ -89,7 +94,7 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- The affine map `x ↦ c + L (x - c)` fixing `c` with linear part `L`. -/
+/-- The affine map $`x \mapsto c + L (x - c)` fixing {lean}`c` with linear part {lean}`L`. -/
 private def affineAt (c : E) (L : E →L[ℝ] E) (x : E) : E :=
   c + L (x - c)
 
@@ -109,8 +114,8 @@ private theorem contDiff_affineAt (c : E) (L : E →L[ℝ] E) {n : WithTop ℕ�
     ContDiff ℝ n (affineAt c L) :=
   contDiff_const.add (L.contDiff.comp (contDiff_id.sub contDiff_const))
 
-/-- The germ of `g` at `c` is the germ of a `C^n` diffeomorphism of `E` which is the identity
-outside a compact subset of any prescribed neighbourhood of `c`. -/
+/-- The germ of {lean}`g` at {lean}`c` is the germ of a $`C^n` diffeomorphism of {lean}`E` which is
+the identity outside a compact subset of any prescribed neighbourhood of {lean}`c`. -/
 private def Realizes (n : ℕ∞) (c : E) (g : E → E) : Prop :=
   ∀ U ∈ 𝓝 c, ∃ (φ : E ≃ₘ^n⟮𝓘(ℝ, E), 𝓘(ℝ, E)⟯ E) (K : Set E), IsCompact K ∧ K ⊆ U ∧
     EqOn φ id Kᶜ ∧ ⇑φ =ᶠ[𝓝 c] g
@@ -150,10 +155,11 @@ private theorem Realizes.of_leftInverse {n : ℕ∞} {c : E} {g g' : E → E} (h
 
 variable [FiniteDimensional ℝ E]
 
-/-- **Cutting off.** There is `δ > 0`, depending only on `E`, such that a `C^n` map `h` fixing `c`
-whose derivative is within `δ` of the identity on the closed ball of radius `2 r` about `c` agrees
-on the closed ball of radius `r` with a `C^n` diffeomorphism which is the identity off the closed
-ball of radius `2 r`. The diffeomorphism is `id + ρ • (h - id)` for a bump function `ρ`. -/
+/-- *Cutting off.* There is $`\delta > 0`, depending only on {lean}`E`, such that a $`C^n` map $`h`
+fixing $`c` whose derivative is within $`\delta` of the identity on the closed ball of radius $`2 r`
+about $`c` agrees on the closed ball of radius $`r` with a $`C^n` diffeomorphism which is the
+identity off the closed ball of radius $`2 r`. The diffeomorphism is $`id + \rho \cdot (h - id)` for
+a bump function $`\rho`. -/
 private theorem exists_pos_forall_exists_diffeomorph_eqOn :
     ∃ δ : ℝ, 0 < δ ∧ ∀ (n : ℕ∞), 1 ≤ n → ∀ (c : E) (h : E → E) (r : ℝ), 0 < r → h c = c →
       (∀ x ∈ closedBall c (2 * r), ContDiffAt ℝ n h x) →
@@ -289,11 +295,12 @@ private theorem realizes_affineAt {n : ℕ∞} (hn : 1 ≤ n) (c : E) {L : E →
     exact mem_univ _
   simpa [hγ1] using h1
 
-/-- **Orientation-preserving germs are germs of compactly supported diffeomorphisms.** Let `E` be
-a finite-dimensional real normed space and `1 ≤ n`. If `g : E → E` is `C^n` near `c`, fixes `c`,
-and has a derivative of positive determinant at `c`, then for every neighbourhood `U` of `c` there
-is a `C^n` diffeomorphism `φ` of `E` which is the identity outside a compact subset `K` of `U` and
-agrees with `g` near `c`. -/
+/-- *Orientation-preserving germs are germs of compactly supported diffeomorphisms.* Let {lean}`E`
+be a finite-dimensional real normed space and $`1 \le n`. If $`g : E \to E` is $`C^n` near
+{lean}`c`, fixes {lean}`c`, and has a derivative of positive determinant at {lean}`c`, then for
+every neighbourhood {lean}`U` of {lean}`c` there is a $`C^n` diffeomorphism $`\varphi` of {lean}`E`
+which is the identity outside a compact subset $`K` of {lean}`U` and agrees with {lean}`g` near
+{lean}`c`. -/
 theorem exists_diffeomorph_eventuallyEq_of_det_fderiv_pos {n : ℕ∞} (hn : 1 ≤ n) {c : E}
     {g : E → E} (hg : ∀ᶠ x in 𝓝 c, ContDiffAt ℝ n g x) (hgc : g c = c)
     (hdet : 0 < (fderiv ℝ g c).det) {U : Set E} (hU : U ∈ 𝓝 c) :
@@ -320,10 +327,11 @@ theorem exists_diffeomorph_eventuallyEq_of_det_fderiv_pos {n : ℕ∞} (hn : 1 �
       ContinuousLinearEquiv.coe_coe, ContinuousLinearEquiv.apply_symm_apply, add_sub_cancel]
   exact hg_eq ▸ (realizes_affineAt hn c hdet).comp hh hhc U hU
 
-/-- **Local diffeomorphisms are germs of diffeomorphisms which are affine at infinity.** Let `E`
-be a finite-dimensional real normed space and `1 ≤ n`. If `g : E → E` is `C^n` near `c` and its
-derivative `A` at `c` is invertible, then there is a `C^n` diffeomorphism `φ` of `E` which agrees
-with `g` near `c` and with the affine map `x ↦ g c + A (x - c)` outside a compact set `K`. -/
+/-- *Local diffeomorphisms are germs of diffeomorphisms which are affine at infinity.* Let {lean}`E`
+be a finite-dimensional real normed space and $`1 \le n`. If $`g : E \to E` is $`C^n` near {lean}`c`
+and its derivative $`A` at {lean}`c` is invertible, then there is a $`C^n` diffeomorphism $`\varphi`
+of {lean}`E` which agrees with {lean}`g` near {lean}`c` and with the affine map
+$`x \mapsto g c + A (x - c)` outside a compact set $`K`. -/
 theorem exists_diffeomorph_eventuallyEq_of_det_fderiv_ne_zero {n : ℕ∞} (hn : 1 ≤ n) {c : E}
     {g : E → E} (hg : ∀ᶠ x in 𝓝 c, ContDiffAt ℝ n g x) (hdet : (fderiv ℝ g c).det ≠ 0) :
     ∃ (φ : E ≃ₘ^n⟮𝓘(ℝ, E), 𝓘(ℝ, E)⟯ E) (K : Set E), IsCompact K ∧
@@ -367,11 +375,12 @@ theorem exists_diffeomorph_eventuallyEq_of_det_fderiv_ne_zero {n : ℕ∞} (hn :
     rw [Diffeomorph.coe_trans, Function.comp_apply, hx, hαapp]
     simp [h]
 
-/-- **Local diffeomorphisms are germs of diffeomorphisms with bounded derivatives.** Let `E` be a
-finite-dimensional real normed space. If `g : E → E` is smooth near `c` and its derivative at `c`
-is invertible, then there is a bijection `Φ` of `E` agreeing with `g` near `c` such that `Φ` and
-`Φ⁻¹` are smooth with bounded derivatives of every positive order. Such maps are the changes of
-variables under which the Sobolev and Besov scales on `E` are invariant. -/
+/-- *Local diffeomorphisms are germs of diffeomorphisms with bounded derivatives.* Let {lean}`E` be
+a finite-dimensional real normed space. If $`g : E \to E` is smooth near {lean}`c` and its
+derivative at {lean}`c` is invertible, then there is a bijection $`\Phi` of {lean}`E` agreeing with
+{lean}`g` near {lean}`c` such that $`\Phi` and $`\Phi^{-1}` are smooth with bounded derivatives of
+every positive order. Such maps are the changes of variables under which the Sobolev and Besov
+scales on {lean}`E` are invariant. -/
 theorem exists_equiv_eventuallyEq_of_det_fderiv_ne_zero {c : E} {g : E → E}
     (hg : ∀ᶠ x in 𝓝 c, ContDiffAt ℝ ∞ g x) (hdet : (fderiv ℝ g c).det ≠ 0) :
     ∃ Φ : E ≃ E, ContDiff ℝ ∞ Φ ∧ ContDiff ℝ ∞ Φ.symm ∧

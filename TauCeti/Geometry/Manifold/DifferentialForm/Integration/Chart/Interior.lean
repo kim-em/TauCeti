@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.Manifold.DifferentialForm.Integration.TopForm
 public import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
 
+set_option doc.verso true
+
 /-!
 # Integration in a chart containing the interior
 

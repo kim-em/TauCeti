@@ -10,37 +10,41 @@ import TauCeti.Geometry.Manifold.DifferentialForm.Regularity
 import TauCeti.Geometry.Manifold.DifferentialForm.Squared
 import TauCeti.Geometry.Manifold.DifferentialForm.Wedge.MapCoeff
 import TauCeti.Geometry.Manifold.DifferentialForm.Wedge.Assoc
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The square of the covariant exterior derivative and the Bianchi identity
 
-Let `A` be a `𝔨`-valued `1`-form, the connection `d + A` of a trivial principal bundle, or the
-connection form of a principal bundle on its total space. Its covariant exterior derivative
-`d_A α = dα + [A ∧ α]` acts on `𝔨`-valued forms of every degree
-(`TauCeti.gaugeCovariantExtDeriv`). For a bracket `β` which is skew-symmetric and satisfies the
-Jacobi identity this file proves:
+Let $`A` be a $`\mathfrak{k}`-valued $`1`-form, the connection $`d + A` of a trivial principal
+bundle, or the connection form of a principal bundle on its total space. Its covariant exterior
+derivative $`d_A \alpha = d\alpha + [A \land \alpha]` acts on $`\mathfrak{k}`-valued forms of every
+degree ({name}`TauCeti.gaugeCovariantExtDeriv`). For a bracket $`\beta` which is skew-symmetric and
+satisfies the Jacobi identity this file proves:
 
-* the graded Jacobi identity `[A ∧ [A ∧ α]] = ½ [[A ∧ A] ∧ α]` for a `1`-form `A` and a form `α`
-  of any degree (`TauCeti.SmoothForm.wedgeWith_wedgeWith_self`), and its special case
-  `[A ∧ [A ∧ A]] = 0` (`TauCeti.SmoothForm.wedgeWith_wedgeWith_self_self`);
+* the graded Jacobi identity $`[A \land [A \land \alpha]] = \frac{1}{2} [[A \land A] \land \alpha]`
+  for a $`1`-form $`A` and a form $`\alpha` of any degree
+  ({forward}`TauCeti.SmoothForm.wedgeWith_wedgeWith_self`), and its special case
+  $`[A \land [A \land A]] = 0` ({forward}`TauCeti.SmoothForm.wedgeWith_wedgeWith_self_self`);
 * the square of the covariant exterior derivative is the curvature,
-  `d_A (d_A α) = [F_A ∧ α]` in every degree
-  (`TauCeti.gaugeCovariantExtDeriv_gaugeCovariantExtDeriv`), with `F_A = dA + ½ [A ∧ A]`;
-* the **Bianchi identity** `d_A F_A = 0`, that is `dF_A = [F_A ∧ A]`
-  (`TauCeti.gaugeCovariantExtDeriv_gaugeCurvature`).
+  $`d_A (d_A \alpha) = [F_A \land \alpha]` in every degree
+  ({forward}`TauCeti.gaugeCovariantExtDeriv_gaugeCovariantExtDeriv`), with
+  $`F_A = dA + \frac{1}{2} [A \land A]`;
+* the *Bianchi identity* $`d_A F_A = 0`, that is $`dF_A = [F_A \land A]`
+  ({forward}`TauCeti.gaugeCovariantExtDeriv_gaugeCurvature`).
 
-By the square identity `d_A` is a differential, `d_A ∘ d_A = 0`, for a flat connection, which is
-what turns the forms with values in the Lie algebra into the deformation complex of a flat
-connection; the
-Bianchi identity makes every coefficient map killing brackets, such as a central projection, send
-the curvature to a closed form. The sign conventions are those of `TauCeti.gaugeCurvature`; the
-graded Leibniz rule `TauCeti.SmoothForm.mextDerivₗ_wedgeWith` supplies the derivatives of the
-wedges.
+By the square identity $`d_A` is a differential, $`d_A \circ d_A = 0`, for a flat connection, which
+is what turns the forms with values in the Lie algebra into the deformation complex of a flat
+connection; the Bianchi identity makes every coefficient map killing brackets, such as a central
+projection, send the curvature to a closed form. The sign conventions are those of
+{name}`TauCeti.gaugeCurvature`; the graded Leibniz rule
+{name}`TauCeti.SmoothForm.mextDerivₗ_wedgeWith` supplies the derivatives of the wedges.
 
 ## References
 
-* D. S. Freed, *Classical Chern–Simons theory, part 1*, Adv. Math. 113 (1995), equation (1.16).
-* I. Kolář, P. W. Michor, J. Slovák, *Natural operations in differential geometry*, Springer
+* D. S. Freed, _Classical Chern–Simons theory, part 1_, Adv. Math. 113 (1995), equation (1.16).
+* I. Kolář, P. W. Michor, J. Slovák, _Natural operations in differential geometry_, Springer
   (1993), §11.13 and Theorem 11.15.
 -/
 
@@ -62,9 +66,10 @@ namespace SmoothForm
 
 variable [IsManifold I 1 M]
 
-/-- **The graded Jacobi identity.** For a skew-symmetric bracket satisfying the Jacobi identity,
-a `𝔨`-valued `1`-form `A` and a `𝔨`-valued `k`-form `α`, `[A ∧ [A ∧ α]] = ½ [[A ∧ A] ∧ α]`, the
-wedge on the right transported from degree `1 + 1 + k` to degree `1 + (1 + k)`. -/
+/-- *The graded Jacobi identity.* For a skew-symmetric bracket satisfying the Jacobi identity, a
+{lean}`𝔨`-valued $`1`-form {lean}`A` and a {lean}`𝔨`-valued {lean}`k`-form {lean}`α`,
+$`[A \land [A \land \alpha]] = \frac{1}{2} [[A \land A] \land \alpha]`, the wedge on the right
+transported from degree $`1 + 1 + k` to degree $`1 + (1 + k)`. -/
 theorem wedgeWith_wedgeWith_self (hβ : ∀ a b, β a b = -β b a)
     (hJ : ∀ a b c, β a (β b c) = β (β a b) c + β b (β a c)) (A : SmoothForm I M 𝔨 1)
     (α : SmoothForm I M 𝔨 k) :
@@ -98,8 +103,8 @@ theorem wedgeWith_wedgeWith_self (hβ : ∀ a b, β a b = -β b a)
   rw [RoughForm.wedgeWith_assoc μ (ContinuousLinearMap.id ℝ (𝔨 →L[ℝ] 𝔨)) β β fun _ _ _ ↦ rfl]
   simp only [Function.comp_def, Fin.cast_cast, Fin.cast_refl, id]
 
-/-- **The triple bracket of a `1`-form vanishes.** For a skew-symmetric bracket satisfying the
-Jacobi identity, `[A ∧ [A ∧ A]] = 0` for every `𝔨`-valued `1`-form `A`. -/
+/-- *The triple bracket of a $`1`-form vanishes.* For a skew-symmetric bracket satisfying the
+Jacobi identity, $`[A \land [A \land A]] = 0` for every {lean}`𝔨`-valued $`1`-form {lean}`A`. -/
 theorem wedgeWith_wedgeWith_self_self (hβ : ∀ a b, β a b = -β b a)
     (hJ : ∀ a b c, β a (β b c) = β (β a b) c + β b (β a c)) (A : SmoothForm I M 𝔨 1) :
     SmoothForm.wedgeWith β A (SmoothForm.wedgeWith β A A) = 0 := by
@@ -118,10 +123,10 @@ end SmoothForm
 
 variable [IsManifold I 2 M]
 
-/-- **The square of the covariant exterior derivative is the curvature.** For a skew-symmetric
-bracket satisfying the Jacobi identity, `d_A (d_A α) = [F_A ∧ α]` for a `𝔨`-valued form `α` of
-any degree `k`, the wedge transported from degree `2 + k` to degree `k + 1 + 1`. In particular
-`d_A ∘ d_A = 0` when the connection is flat, `F_A = 0`. -/
+/-- *The square of the covariant exterior derivative is the curvature.* For a skew-symmetric bracket
+satisfying the Jacobi identity, $`d_A (d_A \alpha) = [F_A \land \alpha]` for a {lean}`𝔨`-valued form
+{lean}`α` of any degree {lean}`k`, the wedge transported from degree $`2 + k` to degree
+$`k + 1 + 1`. In particular $`d_A \circ d_A = 0` when the connection is flat, $`F_A = 0`. -/
 theorem gaugeCovariantExtDeriv_gaugeCovariantExtDeriv (hβ : ∀ a b, β a b = -β b a)
     (hJ : ∀ a b c, β a (β b c) = β (β a b) c + β b (β a c)) (A : SmoothForm I M 𝔨 1)
     (α : SmoothForm I M 𝔨 k) :
@@ -143,8 +148,9 @@ theorem gaugeCovariantExtDeriv_gaugeCovariantExtDeriv (hβ : ∀ a b, β a b = -
     neg_smul, one_smul, Pi.neg_apply, _root_.neg_apply]
   abel
 
-/-- **The Bianchi identity.** For a skew-symmetric bracket satisfying the Jacobi identity, the
-curvature `F_A = dA + ½ [A ∧ A]` is covariantly closed: `d_A F_A = dF_A + [A ∧ F_A] = 0`. -/
+/-- *The Bianchi identity.* For a skew-symmetric bracket satisfying the Jacobi identity, the
+curvature $`F_A = dA + \frac{1}{2} [A \land A]` is covariantly closed:
+$`d_A F_A = dF_A + [A \land F_A] = 0`. -/
 theorem gaugeCovariantExtDeriv_gaugeCurvature (hβ : ∀ a b, β a b = -β b a)
     (hJ : ∀ a b c, β a (β b c) = β (β a b) c + β b (β a c)) (A : SmoothForm I M 𝔨 1) :
     gaugeCovariantExtDeriv β A (gaugeCurvature β A) = 0 := by
@@ -163,10 +169,10 @@ theorem gaugeCovariantExtDeriv_gaugeCurvature (hβ : ∀ a b, β a b = -β b a)
     Function.comp_def, Fin.cast_refl, id]
   module
 
-/-- **The covariant derivative squares to the curvature.** On `𝔨`-valued functions,
-`d_A (d_A η) = [F_A, η]` when the bracket `β` is skew-symmetric and satisfies the Leibniz form
-`[a, [b, c]] = [[a, b], c] + [b, [a, c]]` of the Jacobi identity. This is the degree `0` case of
-`TauCeti.gaugeCovariantExtDeriv_gaugeCovariantExtDeriv`. -/
+/-- *The covariant derivative squares to the curvature.* On {lean}`𝔨`-valued functions,
+$`d_A (d_A \eta) = [F_A, \eta]` when the bracket {lean}`β` is skew-symmetric and satisfies the
+Leibniz form $`[a, [b, c]] = [[a, b], c] + [b, [a, c]]` of the Jacobi identity. This is the degree
+$`0` case of {name}`TauCeti.gaugeCovariantExtDeriv_gaugeCovariantExtDeriv`. -/
 theorem gaugeCovariantExtDeriv_gaugeCovariantDeriv (hβ : ∀ a b, β a b = -β b a)
     (hJ : ∀ a b c, β a (β b c) = β (β a b) c + β b (β a c)) (A : SmoothForm I M 𝔨 1)
     (η : SmoothForm I M 𝔨 0) :

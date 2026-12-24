@@ -11,29 +11,35 @@ public import Mathlib.Geometry.Manifold.Instances.Icc
 import TauCeti.Geometry.Manifold.DifferentialForm.Squared
 import TauCeti.Geometry.Manifold.DifferentialForm.Wedge.Leibniz
 import TauCeti.Geometry.Manifold.MFDeriv.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The one-form `F dt` on a cylinder
+# The one-form $`F\,dt` on a cylinder
 
-Let `M` be a manifold and `F` a function on the cylinder `M × [0, 1]`, with time coordinate `t`.
-This file defines the one-form `F dt` (`TauCeti.smulTimeForm`), whose value on a tangent vector
-is `F` times its time component. It is smooth when `F` is, it restricts to zero on every time
-slice `M × {c}`, and its exterior derivative is `dF ∧ dt`. Since it vanishes on both ends of the
-cylinder, the cochain-homotopy identity of the homotopy operator applies to it
-(`TauCeti.homotopyOperator_mextDeriv_of_mpullback_eq_zero`); this is how the integral
-`∫₀¹ F dt` of a Hamiltonian enters the flux of a Hamiltonian diffeotopy.
+Let $`M` be a manifold and $`F` a function on the cylinder $`M \times [0, 1]`, with time coordinate
+$`t`. This file defines the one-form $`F\,dt` ({forward}`TauCeti.smulTimeForm`), whose value on a
+tangent vector is $`F` times its time component. It is smooth when $`F` is, it restricts to zero on
+every time slice $`M \times \{c\}`, and its exterior derivative is $`dF \wedge dt`. Since it
+vanishes on both ends of the cylinder, the cochain-homotopy identity of the homotopy operator
+applies to it
+({name (scope := "TauCeti.Geometry.Manifold.DifferentialForm.HomotopyOperator")}`TauCeti.homotopyOperator_mextDeriv_of_mpullback_eq_zero`);
+this is how the integral $`\int_0^1 F\,dt` of a Hamiltonian enters the flux of a Hamiltonian
+diffeotopy.
 
 ## Main definitions
 
-* `TauCeti.smulTimeForm J F`: the one-form `F dt` on the cylinder `M × [0, 1]`.
+* {forward}`TauCeti.smulTimeForm` applied to $`J` and $`F`: the one-form $`F\,dt` on the cylinder
+  $`M \times [0, 1]`.
 
 ## Main results
 
-* `TauCeti.smulTimeForm_apply`: `(F dt)_p (v) = F p · dt(v)`.
-* `TauCeti.smulTimeForm_apply_unitTime`: `(F dt)_p (∂ₜ) = F p`.
-* `TauCeti.isSmoothForm_smulTimeForm`: `F dt` is smooth when `F` is.
-* `TauCeti.mpullback_smulTimeForm_eq_zero`: `F dt` restricts to zero on every time slice.
-* `TauCeti.mextDeriv_smulTimeForm_apply`: `d (F dt) = dF ∧ dt`.
+* {forward}`TauCeti.smulTimeForm_apply`: $`(F dt)_p (v) = F p \cdot dt(v)`.
+* {forward}`TauCeti.smulTimeForm_apply_unitTime`: $`(F\,dt)_p(\partial_t) = F(p)`.
+* {forward}`TauCeti.isSmoothForm_smulTimeForm`: $`F\,dt` is smooth when $`F` is.
+* {forward}`TauCeti.mpullback_smulTimeForm_eq_zero`: $`F\,dt` restricts to zero on every time slice.
+* {forward}`TauCeti.mextDeriv_smulTimeForm_apply`: $`d(F\,dt) = dF \wedge dt`.
 -/
 
 public section
@@ -48,7 +54,7 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSp
   {J : ModelWithCorners ℝ E H} {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold J ∞ M] {F : M × unitInterval → ℝ}
 
-/-- The time coordinate `(x, t) ↦ t` of the cylinder, as a real function. -/
+/-- The time coordinate $`(x, t) \mapsto t` of the cylinder, as a real function. -/
 private def timeCoord : M × unitInterval → ℝ := fun p ↦ (p.2 : ℝ)
 
 omit [IsManifold J ∞ M] in
@@ -65,8 +71,9 @@ private theorem mvfderiv_timeCoord (p : M × unitInterval)
   mvfderiv_comp_snd_apply Subtype.val p v
 
 variable (J) in
-/-- The one-form `F dt` on the cylinder `M × [0, 1]`, where `t` is the time coordinate. Its
-contraction with the unit time vector `∂ₜ` is `F`, and it vanishes on spatial vectors. -/
+/-- The one-form $`F\,dt` on the cylinder $`M \times [0, 1]`, where $`t` is the time coordinate. Its
+contraction with the unit time vector $`\partial_t` is {lean}`F`, and it vanishes on spatial
+vectors. -/
 def smulTimeForm (F : M × unitInterval → ℝ) :
     RoughForm (J.prod (𝓡∂ 1)) (M × unitInterval) ℝ 1 :=
   fun p ↦ F p • mextDeriv (RoughForm.ofFunction (J.prod (𝓡∂ 1)) timeCoord) p
@@ -77,8 +84,8 @@ private theorem isSmoothForm_mextDeriv_timeCoord :
   isSmoothForm_mextDeriv (isSmoothForm_ofFunction_iff.2 contMDiff_timeCoord) (by simp)
 
 omit [IsManifold J ∞ M] in
-/-- The value of the one-form `F dt` on a tangent vector `v` of the cylinder is `F` times the time
-component of `v`. -/
+/-- The value of the one-form $`F\,dt` on a tangent vector {lean}`v` of the cylinder is {lean}`F`
+times the time component of {lean}`v`. -/
 @[simp]
 theorem smulTimeForm_apply (F : M × unitInterval → ℝ) (p : M × unitInterval)
     (v : Fin 1 → TangentSpace (J.prod (𝓡∂ 1)) p) :
@@ -87,8 +94,8 @@ theorem smulTimeForm_apply (F : M × unitInterval → ℝ) (p : M × unitInterva
     ContinuousAlternatingMap.ofSubsingleton_apply_apply, mvfderiv_timeCoord, smul_eq_mul]
 
 omit [IsManifold J ∞ M] in
-/-- On the unit time vector `∂ₜ = (0, 1)` at a point `p` of the cylinder, the one-form `F dt` is
-`F p`. -/
+/-- On the unit time vector $`\partial_t = (0, 1)` at a point {lean}`p` of the cylinder, the
+one-form $`F\,dt` is {lean}`F p`. -/
 theorem smulTimeForm_apply_unitTime (F : M × unitInterval → ℝ) (p : M × unitInterval) :
     smulTimeForm J F p ![(((0 : E), (1 : TangentSpace (𝓡∂ 1) p.2)) :
       TangentSpace (J.prod (𝓡∂ 1)) p)] = F p := by
@@ -96,13 +103,14 @@ theorem smulTimeForm_apply_unitTime (F : M × unitInterval → ℝ) (p : M × un
   -- The time component of the single vector `(0, 1)` of the family is `1`.
   exact (congrArg (F p * ·) (mfderiv_subtypeVal_Icc_one p.2)).trans (mul_one _)
 
-/-- The one-form `F dt` is smooth when `F` is. -/
+/-- The one-form $`F\,dt` is smooth when {lean}`F` is. -/
 theorem isSmoothForm_smulTimeForm (hF : ContMDiff (J.prod (𝓡∂ 1)) 𝓘(ℝ) ∞ F) :
     IsSmoothForm (J.prod (𝓡∂ 1)) ∞ (smulTimeForm J F) :=
   (isSmoothForm_mextDeriv_timeCoord (J := J) (M := M)).fun_smul hF
 
 omit [IsManifold J ∞ M] in
-/-- The one-form `F dt` restricts to zero on every time slice `M × {c}` of the cylinder. -/
+/-- The one-form $`F\,dt` restricts to zero on every time slice $`M \times \{c\}` of the cylinder.
+-/
 @[simp]
 theorem mpullback_smulTimeForm_eq_zero (F : M × unitInterval → ℝ) (c : unitInterval) :
     mpullback J (J.prod (𝓡∂ 1)) (fun x ↦ (x, c)) (smulTimeForm J F) = 0 := by
@@ -113,7 +121,7 @@ theorem mpullback_smulTimeForm_eq_zero (F : M × unitInterval → ℝ) (c : unit
   exact (congrArg (F (x, c) • ·) (map_zero (mvfderiv (𝓡∂ 1)
     (Subtype.val : unitInterval → ℝ) c))).trans (mul_zero (F (x, c)))
 
-/-- The exterior derivative of `F dt` is `dF ∧ dt`. -/
+/-- The exterior derivative of $`F\,dt` is $`dF \wedge dt`. -/
 theorem mextDeriv_smulTimeForm_apply (hF : ContMDiff (J.prod (𝓡∂ 1)) 𝓘(ℝ) ∞ F)
     (p : M × unitInterval) (u w : TangentSpace (J.prod (𝓡∂ 1)) p) :
     mextDeriv (smulTimeForm J F) p ![u, w] =

@@ -8,19 +8,22 @@ module
 public import TauCeti.Geometry.Manifold.DifferentialForm.LocalPrimitive.Basic
 public import TauCeti.Geometry.Manifold.LocalDiffeomorph.OpenSubset
 public import Mathlib.Topology.Sets.OpenCover
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local primitives on an open cover
 
 Having local primitives can be checked on open submanifolds: a one-form has a primitive near
 every point if and only if its pullback to every member of an open cover does. This criterion
-uses the existing predicate `TauCeti.IsPrimitiveOn`, with no regularity assumption on the form
+uses the existing predicate {name}`TauCeti.IsPrimitiveOn`, with no regularity assumption on the form
 and no completeness assumption on its coefficients.
 
 Local primitives pull back along differentiable maps. Conversely, a local primitive of a
 pullback descends near a point at which the map is a local diffeomorphism, by composing with a
-local inverse (`IsLocalDiffeomorphAt.exists_isPrimitiveOn`). Applying this to open inclusions
-gives `TauCeti.forall_exists_isPrimitiveOn_iff_of_isOpenCover`.
+local inverse ({name}`IsLocalDiffeomorphAt.exists_isPrimitiveOn`). Applying this to open inclusions
+gives {forward}`TauCeti.forall_exists_isPrimitiveOn_iff_of_isOpenCover`.
 -/
 
 public section

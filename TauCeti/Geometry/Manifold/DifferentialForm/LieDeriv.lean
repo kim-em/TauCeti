@@ -13,50 +13,61 @@ public import TauCeti.Geometry.Manifold.DifferentialForm.VectorField
 import TauCeti.Geometry.Manifold.VectorField.LieBracket
 import TauCeti.Geometry.Manifold.VectorField.Regularity
 
+set_option doc.verso true
+
 /-!
 # The Lie derivative of differential forms on manifolds
 
-The Lie derivative `mlieDerivFormWithin V φ s x` of a rough fixed-coefficient form `φ` along a
-vector field `V` is the flat Lie derivative `TauCeti.lieDerivFormWithin` of the coordinate
-expressions of `φ` and `V` in the preferred chart at `x`, with derivatives taken within
-`(extChartAt I x).symm ⁻¹' s ∩ range I`. This is the construction of `mextDerivWithin` and of
-Mathlib's `VectorField.mlieBracketWithin`, so it is meaningful at boundary and corner points.
-Like them, it is total, with junk values where `φ` or `V` is not differentiable, and needs no
+The Lie derivative {forward_lean (ns := TauCeti)}`mlieDerivFormWithin V φ s x` of a rough
+fixed-coefficient form $`\varphi` along a vector field $`V` is the flat Lie derivative
+{name}`TauCeti.lieDerivFormWithin` of the coordinate expressions of $`\varphi` and $`V` in the
+preferred chart at $`x`, with derivatives taken within
+{forward_lean (ns := TauCeti)}`(extChartAt I x).symm ⁻¹' s ∩ range I`. This is the construction
+of {name (full := TauCeti.mextDerivWithin)}`mextDerivWithin` and of Mathlib's
+{name}`VectorField.mlieBracketWithin`, so it is meaningful at boundary and corner points. Like
+them, it is total, with junk values where $`\varphi` or $`V` is not differentiable, and needs no
 flow.
 
 The two characterizations below show that the definition is intrinsic.
 
-* **The bracket formula** [Lee, Cor. 12.33]: on differentiable vector fields `X₀, …, Xₖ₋₁`,
-  `L_V φ (X₀, …, Xₖ₋₁) = V (φ (X₀, …, Xₖ₋₁)) - ∑ i, φ (X₀, …, [V, Xᵢ], …, Xₖ₋₁)`.
-* **Cartan's magic formula** [Lee, Thm. 14.35]: `L_V φ = ι_V dφ + d (ι_V φ)` for a
-  differentiable form and a differentiable vector field, and `L_V f = ι_V df` in degree zero
-  without hypotheses. On a closed form it reads `L_V φ = d (ι_V φ)`.
+* *The bracket formula* \[Lee, Cor. 12.33\]: on differentiable vector fields
+  $`X_0, \ldots, X_{k-1}`,
+  $`L_V \varphi(X_0, \ldots, X_{k-1}) = V(\varphi(X_0, \ldots, X_{k-1}))`
+  $`{} - \sum_i \varphi(X_0, \ldots, [V, X_i], \ldots, X_{k-1})`.
+* *Cartan's magic formula* \[Lee, Thm. 14.35\]:
+  $`L_V \varphi = \iota_V d\varphi + d(\iota_V \varphi)` for a differentiable form and a
+  differentiable vector field, and $`L_V f = \iota_V df` in degree zero without hypotheses. On a
+  closed form it reads $`L_V \varphi = d(\iota_V \varphi)`.
 
 ## Main declarations
 
-* `TauCeti.mlieDerivFormWithin`, `TauCeti.mlieDerivForm`: the Lie derivative of a rough form.
-* `TauCeti.mlieDerivFormWithin_add`, `TauCeti.mlieDerivFormWithin_smul`: linearity in the form.
-* `TauCeti.mlieDerivFormWithin_add_left`, `TauCeti.mlieDerivForm_add_left`: additivity in the
-  vector field.
-* `TauCeti.mlieDerivFormWithin_apply_vectorField`, `TauCeti.mlieDerivForm_apply_vectorField`:
-  the bracket formula.
-* `TauCeti.mlieDerivForm_apply_one`: the bracket formula for a one-form.
-* `TauCeti.mlieDerivFormWithin_eq_interior_mextDerivWithin_add`,
-  `TauCeti.mlieDerivForm_eq_interior_mextDeriv_add`: Cartan's magic formula.
-* `TauCeti.mlieDerivForm_apply_eq_mextDeriv_add`: Cartan's magic formula for a one-form,
+* {forward}`TauCeti.mlieDerivFormWithin`, {forward}`TauCeti.mlieDerivForm`: the Lie derivative of a
+  rough form.
+* {forward}`TauCeti.mlieDerivFormWithin_add`, {forward}`TauCeti.mlieDerivFormWithin_smul`: linearity
+  in the form.
+* {forward}`TauCeti.mlieDerivFormWithin_add_left`, {forward}`TauCeti.mlieDerivForm_add_left`:
+  additivity in the vector field.
+* {forward}`TauCeti.mlieDerivFormWithin_apply_vectorField`,
+  {forward}`TauCeti.mlieDerivForm_apply_vectorField`: the bracket formula.
+* {forward}`TauCeti.mlieDerivForm_apply_one`: the bracket formula for a one-form.
+* {forward}`TauCeti.mlieDerivFormWithin_eq_interior_mextDerivWithin_add`,
+  {forward}`TauCeti.mlieDerivForm_eq_interior_mextDeriv_add`: Cartan's magic formula.
+* {forward}`TauCeti.mlieDerivForm_apply_eq_mextDeriv_add`: Cartan's magic formula for a one-form,
   evaluated on a tangent vector.
-* `TauCeti.mlieDerivFormWithin_eq_mextDerivWithin_interior`,
-  `TauCeti.mlieDerivForm_eq_mextDeriv_interior`: on closed forms, `L_V φ = d (ι_V φ)`.
-* `TauCeti.mlieDerivFormWithin_eq_lieDerivFormWithin`: over the model space, the manifold Lie
-  derivative is the flat one.
-* `TauCeti.SmoothForm.mlieDerivForm_eq_interior_mextDeriv_add`,
-  `TauCeti.SmoothForm.mlieDerivForm_eq_mextDeriv_interior`: bundled smooth-form entry points.
-* `TauCeti.SmoothForm.mlieDerivForm_mem_smoothBundleForms`: the Lie derivative of a smooth form
-  along a smooth vector field is smooth.
+* {forward}`TauCeti.mlieDerivFormWithin_eq_mextDerivWithin_interior`,
+  {forward}`TauCeti.mlieDerivForm_eq_mextDeriv_interior`: on closed forms,
+  $`L_V \varphi = d(\iota_V \varphi)`.
+* {forward}`TauCeti.mlieDerivFormWithin_eq_lieDerivFormWithin`: over the model space, the manifold
+  Lie derivative is the flat one.
+* {forward}`TauCeti.SmoothForm.mlieDerivForm_eq_interior_mextDeriv_add`,
+  {forward}`TauCeti.SmoothForm.mlieDerivForm_eq_mextDeriv_interior`: bundled smooth-form entry
+  points.
+* {forward}`TauCeti.SmoothForm.mlieDerivForm_mem_smoothBundleForms`: the Lie derivative of a smooth
+  form along a smooth vector field is smooth.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Corollary 12.33 and Theorem 14.35.
+* John M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Corollary 12.33 and Theorem 14.35.
 -/
 
 public section
@@ -72,11 +83,11 @@ variable {E H M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topologic
   {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
   [NormedAddCommGroup F] [NormedSpace ℝ F] {k : ℕ}
 
-/-- The Lie derivative of a rough form along a vector field within a set `s`, at a point `x`: the
-flat Lie derivative of the coordinate expressions of the form and of the field in the chart at
-`x`, within `(extChartAt I x).symm ⁻¹' s ∩ range I` at the chart point of `x`. Tangent vectors at
-`x` are read in that same chart. Total, with junk values where the form or the field is not
-differentiable. -/
+/-- The Lie derivative of a rough form along a vector field within a set {lean}`s`, at a point
+{lean}`x`: the flat Lie derivative of the coordinate expressions of the form and of the field in the
+chart at {lean}`x`, within {lean}`(extChartAt I x).symm ⁻¹' s ∩ range I` at the chart point of
+{lean}`x`. Tangent vectors at {lean}`x` are read in that same chart. Total, with junk values where
+the form or the field is not differentiable. -/
 def mlieDerivFormWithin (V : (x : M) → TangentSpace I x) (φ : RoughForm I M F k) (s : Set M)
     (x : M) : TangentSpace I x [⋀^Fin k]→L[ℝ] F :=
   lieDerivFormWithin (E := E)
@@ -108,7 +119,7 @@ theorem mlieDerivForm_def (V : (x : M) → TangentSpace I x) (φ : RoughForm I M
         (φ.inChartAt x) (range I) (extChartAt I x x) := by
   rw [← mlieDerivFormWithin_univ, mlieDerivFormWithin_def, preimage_univ, univ_inter]
 
-/-! ### Linearity in the form -/
+/-! # Linearity in the form -/
 
 @[simp]
 theorem mlieDerivFormWithin_zero (V : (x : M) → TangentSpace I x) (s : Set M) (x : M) :
@@ -134,7 +145,7 @@ theorem mlieDerivFormWithin_add {φ η : RoughForm I M F k} (hs : UniqueMDiffWit
   exact lieDerivFormWithin_add hs hφ hη
 
 /-- The Lie derivative is additive on forms whose coordinate expressions in the chart at the point
-are differentiable within `range I` there. -/
+are differentiable within {lean}`range I` there. -/
 theorem mlieDerivForm_add {φ η : RoughForm I M F k}
     (hφ : DifferentiableWithinAt ℝ (φ.inChartAt x) (range I) (extChartAt I x x))
     (hη : DifferentiableWithinAt ℝ (η.inChartAt x) (range I) (extChartAt I x x)) :
@@ -157,10 +168,10 @@ theorem mlieDerivForm_smul (c : ℝ) (φ : RoughForm I M F k) :
     mlieDerivForm V (c • φ) = c • mlieDerivForm V φ :=
   funext fun _ ↦ mlieDerivFormWithin_smul c φ (uniqueMDiffWithinAt_univ I)
 
-/-! ### The model space -/
+/-! # The model space -/
 
-/-- Over the model space `𝓘(ℝ, E)`, the manifold Lie derivative within a set is the flat Lie
-derivative `lieDerivFormWithin`. -/
+/-- Over the model space $`\mathcal{I}(\mathbb{R}, E)`, the manifold Lie derivative within a set is
+the flat Lie derivative {name}`lieDerivFormWithin`. -/
 theorem mlieDerivFormWithin_eq_lieDerivFormWithin (V : (x : E) → TangentSpace 𝓘(ℝ, E) x)
     (φ : RoughForm 𝓘(ℝ, E) E F k) (s : Set E) (x : E) :
     mlieDerivFormWithin V φ s x = lieDerivFormWithin (𝕜 := ℝ) V φ s x := by
@@ -170,8 +181,8 @@ theorem mlieDerivFormWithin_eq_lieDerivFormWithin (V : (x : E) → TangentSpace 
     VectorField.mpullback_id]
   rfl
 
-/-- Over the model space `𝓘(ℝ, E)`, the manifold Lie derivative is the flat Lie derivative
-`lieDerivForm`. -/
+/-- Over the model space $`\mathcal{I}(\mathbb{R}, E)`, the manifold Lie derivative is the flat Lie
+derivative {name}`lieDerivForm`. -/
 theorem mlieDerivForm_eq_lieDerivForm (V : (x : E) → TangentSpace 𝓘(ℝ, E) x)
     (φ : RoughForm 𝓘(ℝ, E) E F k) (x : E) :
     mlieDerivForm V φ x = lieDerivForm (𝕜 := ℝ) V φ x := by
@@ -180,7 +191,7 @@ theorem mlieDerivForm_eq_lieDerivForm (V : (x : E) → TangentSpace 𝓘(ℝ, E)
 
 variable [IsManifold I 1 M]
 
-/-! ### Linearity in the vector field -/
+/-! # Linearity in the vector field -/
 
 /-- The Lie derivative within a set is additive in the vector field, at a point where both fields
 are differentiable within the set and derivatives within it are unique. No differentiability of
@@ -206,12 +217,12 @@ theorem mlieDerivForm_add_left {W : (x : M) → TangentSpace I x} (φ : RoughFor
     mlieDerivFormWithin_add_left φ (uniqueMDiffWithinAt_univ I) hV.mdifferentiableWithinAt
       hW.mdifferentiableWithinAt
 
-/-! ### The bracket formula -/
+/-! # The bracket formula -/
 
-/-- **The bracket formula** within a set: evaluated on differentiable vector fields
-`X₀, …, Xₖ₋₁`, the Lie derivative of a differentiable form is the derivative of
-`φ (X₀, …, Xₖ₋₁)` along `V` minus the evaluations of `φ` with one field `Xᵢ` replaced by the
-bracket `[V, Xᵢ]`. No regularity of `V` is needed. -/
+/-- *The bracket formula* within a set: evaluated on differentiable vector fields
+$`X_0, \ldots, X_{k-1}`, the Lie derivative of a differentiable form is the derivative of
+$`\varphi (X_0, \ldots, X_{k-1})` along {lean}`V` minus the evaluations of {lean}`φ` with one field
+$`X_i` replaced by the bracket $`[V, X_i]`. No regularity of {lean}`V` is needed. -/
 theorem mlieDerivFormWithin_apply_vectorField {φ : RoughForm I M F k}
     {X : Fin k → (y : M) → TangentSpace I y}
     (hφ : MDifferentiableWithinAt I (I.prod 𝓘(ℝ, E [⋀^Fin k]→L[ℝ] F))
@@ -237,9 +248,10 @@ theorem mlieDerivFormWithin_apply_vectorField {φ : RoughForm I M F k}
   simp only [X', VectorField.lieBracketWithin_mpullbackWithin_extChartAt_symm]
   rfl
 
-/-- **The bracket formula**: evaluated on differentiable vector fields `X₀, …, Xₖ₋₁`, the Lie
-derivative of a differentiable form is the derivative of `φ (X₀, …, Xₖ₋₁)` along `V` minus the
-evaluations of `φ` with one field `Xᵢ` replaced by the bracket `[V, Xᵢ]`. -/
+/-- *The bracket formula*: evaluated on differentiable vector fields $`X_0, \ldots, X_{k-1}`, the
+Lie derivative of a differentiable form is the derivative of $`\varphi (X_0, \ldots, X_{k-1})` along
+{lean}`V` minus the evaluations of {lean}`φ` with one field $`X_i` replaced by the bracket
+$`[V, X_i]`. -/
 theorem mlieDerivForm_apply_vectorField {φ : RoughForm I M F k}
     {X : Fin k → (y : M) → TangentSpace I y}
     (hφ : MDifferentiableAt I (I.prod 𝓘(ℝ, E [⋀^Fin k]→L[ℝ] F))
@@ -252,8 +264,8 @@ theorem mlieDerivForm_apply_vectorField {φ : RoughForm I M F k}
     mlieDerivFormWithin_apply_vectorField (V := V) hφ.mdifferentiableWithinAt
       (fun i ↦ (hX i).mdifferentiableWithinAt) (uniqueMDiffWithinAt_univ I)
 
-/-- **The bracket formula** for a one-form `φ` and a differentiable vector field `W`:
-`L_V φ (W) = V (φ (W)) - φ ([V, W])`. -/
+/-- *The bracket formula* for a one-form {lean}`φ` and a differentiable vector field {lean}`W`:
+$`L_V \varphi (W) = V (\varphi (W)) - \varphi ([V, W])`. -/
 theorem mlieDerivForm_apply_one {φ : RoughForm I M F 1} {W : (y : M) → TangentSpace I y}
     (hφ : MDifferentiableAt I (I.prod 𝓘(ℝ, E [⋀^Fin 1]→L[ℝ] F))
       (fun y ↦ TotalSpace.mk' (E [⋀^Fin 1]→L[ℝ] F) y (φ y)) x)
@@ -273,10 +285,10 @@ theorem mlieDerivForm_apply_one {φ : RoughForm I M F 1} {W : (y : M) → Tangen
     rfl
   simpa only [htuple, Fin.sum_univ_one, Matrix.cons_val_zero, hupd] using h
 
-/-! ### Cartan's magic formula -/
+/-! # Cartan's magic formula -/
 
-/-- **Cartan's magic formula** within a set, `L_V φ = ι_V dφ + d (ι_V φ)`, for a form and a vector
-field differentiable within the set at the point. -/
+/-- *Cartan's magic formula* within a set, $`L_V \varphi = \iota_V d\varphi + d(\iota_V \varphi)`,
+for a form and a vector field differentiable within the set at the point. -/
 theorem mlieDerivFormWithin_eq_interior_mextDerivWithin_add {φ : RoughForm I M F (k + 1)}
     (hφ : MDifferentiableWithinAt I (I.prod 𝓘(ℝ, E [⋀^Fin (k + 1)]→L[ℝ] F))
       (fun y ↦ TotalSpace.mk' (E [⋀^Fin (k + 1)]→L[ℝ] F) y (φ y)) s x)
@@ -296,8 +308,8 @@ theorem mlieDerivFormWithin_eq_interior_mextDerivWithin_add {φ : RoughForm I M 
     with z hz
   exact (φ.inChartAt_interior V hz).symm
 
-/-- **Cartan's magic formula** at a point, `L_V φ = ι_V dφ + d (ι_V φ)`, for a form and a vector
-field differentiable at the point. -/
+/-- *Cartan's magic formula* at a point, $`L_V \varphi = \iota_V d\varphi + d(\iota_V \varphi)`, for
+a form and a vector field differentiable at the point. -/
 theorem mlieDerivForm_eq_interior_mextDeriv_add_apply {φ : RoughForm I M F (k + 1)}
     (hφ : MDifferentiableAt I (I.prod 𝓘(ℝ, E [⋀^Fin (k + 1)]→L[ℝ] F))
       (fun y ↦ TotalSpace.mk' (E [⋀^Fin (k + 1)]→L[ℝ] F) y (φ y)) x)
@@ -307,8 +319,9 @@ theorem mlieDerivForm_eq_interior_mextDeriv_add_apply {φ : RoughForm I M F (k +
     mlieDerivFormWithin_eq_interior_mextDerivWithin_add hφ.mdifferentiableWithinAt
       hV.mdifferentiableWithinAt (uniqueMDiffWithinAt_univ I)
 
-/-- **Cartan's magic formula** for a one-form `φ`, evaluated on a tangent vector:
-`L_V φ (v) = dφ (V, v) + df (v)`, where the function `f = φ(V)` is the contraction `ι_V φ`. -/
+/-- *Cartan's magic formula* for a one-form {lean}`φ`, evaluated on a tangent vector:
+$`L_V \varphi(v) = d\varphi(V, v) + df(v)`, where the function $`f = \varphi(V)` is the contraction
+$`\iota_V \varphi`. -/
 theorem mlieDerivForm_apply_eq_mextDeriv_add {φ : RoughForm I M F 1} {f : M → F}
     (hf : ∀ y, φ y ![V y] = f y)
     (hφ : MDifferentiableAt I (I.prod 𝓘(ℝ, E [⋀^Fin 1]→L[ℝ] F))
@@ -329,8 +342,8 @@ theorem mlieDerivForm_apply_eq_mextDeriv_add {φ : RoughForm I M F 1} {f : M →
   rw [mlieDerivForm_eq_interior_mextDeriv_add_apply hφ hV, hι]
   simp [mextDeriv_ofFunction]
 
-/-- **Cartan's magic formula** `L_V = ι_V ∘ d + d ∘ ι_V` on differentiable forms, along a
-differentiable vector field. -/
+/-- *Cartan's magic formula* $`L_V = \iota_V \circ d + d \circ \iota_V` on differentiable forms,
+along a differentiable vector field. -/
 theorem mlieDerivForm_eq_interior_mextDeriv_add {φ : RoughForm I M F (k + 1)}
     (hφ : MDifferentiable I (I.prod 𝓘(ℝ, E [⋀^Fin (k + 1)]→L[ℝ] F))
       (fun y ↦ TotalSpace.mk' (E [⋀^Fin (k + 1)]→L[ℝ] F) y (φ y)))
@@ -338,8 +351,8 @@ theorem mlieDerivForm_eq_interior_mextDeriv_add {φ : RoughForm I M F (k + 1)}
     mlieDerivForm V φ = (mextDeriv φ).interior V + mextDeriv (φ.interior V) :=
   funext fun x ↦ mlieDerivForm_eq_interior_mextDeriv_add_apply (hφ x) (hV x)
 
-/-- For a form whose exterior derivative within the set vanishes at the point, **Cartan's
-formula** within the set reduces to `L_V φ = d (ι_V φ)`. -/
+/-- For a form whose exterior derivative within the set vanishes at the point, *Cartan's
+formula* within the set reduces to $`L_V \varphi = d(\iota_V \varphi)`. -/
 theorem mlieDerivFormWithin_eq_mextDerivWithin_interior {φ : RoughForm I M F (k + 1)}
     (hφ : MDifferentiableWithinAt I (I.prod 𝓘(ℝ, E [⋀^Fin (k + 1)]→L[ℝ] F))
       (fun y ↦ TotalSpace.mk' (E [⋀^Fin (k + 1)]→L[ℝ] F) y (φ y)) s x)
@@ -350,8 +363,8 @@ theorem mlieDerivFormWithin_eq_mextDerivWithin_interior {φ : RoughForm I M F (k
   ext v
   simp [hdφ]
 
-/-- For a form whose exterior derivative vanishes at the point, **Cartan's formula** reduces to
-`L_V φ = d (ι_V φ)`. -/
+/-- For a form whose exterior derivative vanishes at the point, *Cartan's formula* reduces to
+$`L_V \varphi = d(\iota_V \varphi)`. -/
 theorem mlieDerivForm_eq_mextDeriv_interior_apply {φ : RoughForm I M F (k + 1)}
     (hφ : MDifferentiableAt I (I.prod 𝓘(ℝ, E [⋀^Fin (k + 1)]→L[ℝ] F))
       (fun y ↦ TotalSpace.mk' (E [⋀^Fin (k + 1)]→L[ℝ] F) y (φ y)) x)
@@ -362,8 +375,8 @@ theorem mlieDerivForm_eq_mextDeriv_interior_apply {φ : RoughForm I M F (k + 1)}
   ext v
   simp [hdφ]
 
-/-- On a differentiable closed form, along a differentiable vector field, **Cartan's formula**
-reduces to `L_V φ = d (ι_V φ)`. -/
+/-- On a differentiable closed form, along a differentiable vector field, *Cartan's formula*
+reduces to $`L_V \varphi = d(\iota_V \varphi)`. -/
 theorem mlieDerivForm_eq_mextDeriv_interior {φ : RoughForm I M F (k + 1)}
     (hφ : MDifferentiable I (I.prod 𝓘(ℝ, E [⋀^Fin (k + 1)]→L[ℝ] F))
       (fun y ↦ TotalSpace.mk' (E [⋀^Fin (k + 1)]→L[ℝ] F) y (φ y)))
@@ -373,8 +386,8 @@ theorem mlieDerivForm_eq_mextDeriv_interior {φ : RoughForm I M F (k + 1)}
   funext fun x ↦ mlieDerivForm_eq_mextDeriv_interior_apply (hφ x) (hV x) (congrFun hdφ x)
 
 omit [IsManifold I 1 M] in
-/-- Cartan's formula in degree zero within a set, `L_V f = ι_V df`, holds for every rough
-`0`-form and every vector field. -/
+/-- Cartan's formula in degree zero within a set, $`L_V f = \iota_V df`, holds for every rough
+$`0`-form and every vector field. -/
 theorem mlieDerivFormWithin_eq_interior_mextDerivWithin (V : (x : M) → TangentSpace I x)
     (φ : RoughForm I M F 0) (s : Set M) (x : M) :
     mlieDerivFormWithin V φ s x = RoughForm.interior V (mextDerivWithin φ s) x := by
@@ -384,8 +397,8 @@ theorem mlieDerivFormWithin_eq_interior_mextDerivWithin (V : (x : M) → Tangent
     mextDerivWithin_def]
 
 omit [IsManifold I 1 M] in
-/-- Cartan's formula in degree zero, `L_V f = ι_V df`, holds for every rough `0`-form and every
-vector field. -/
+/-- Cartan's formula in degree zero, $`L_V f = \iota_V df`, holds for every rough $`0`-form and
+every vector field. -/
 theorem mlieDerivForm_eq_interior_mextDeriv (V : (x : M) → TangentSpace I x)
     (φ : RoughForm I M F 0) : mlieDerivForm V φ = (mextDeriv φ).interior V := by
   funext x
@@ -395,7 +408,7 @@ theorem mlieDerivForm_eq_interior_mextDeriv (V : (x : M) → TangentSpace I x)
 namespace SmoothForm
 
 /-- Cartan's magic formula for a smooth fixed-coefficient form, exposed through the bundled
-`SmoothForm` carrier. The vector field is supplied as a differentiable tangent-valued map. -/
+{name}`SmoothForm` carrier. The vector field is supplied as a differentiable tangent-valued map. -/
 theorem mlieDerivForm_eq_interior_mextDeriv_add {φ : SmoothForm I M F (k + 1)}
     {V : (x : M) → TangentSpace I x}
     (hV : MDifferentiable I I.tangent (fun y ↦ (V y : TangentBundle I M))) :

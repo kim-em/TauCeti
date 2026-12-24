@@ -9,63 +9,69 @@ public import TauCeti.Geometry.Manifold.DifferentialForm.Integration.TopForm
 public import TauCeti.Geometry.Manifold.Orientation.Preserving
 import TauCeti.Geometry.Manifold.DifferentialForm.Pullback.Chart
 import TauCeti.Geometry.Manifold.ExtChartAt.Integral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Change of variables for top-form integrals
 
-Let `f : M → N` be an open embedding between manifolds modelled on finite-dimensional real
-vector spaces `E` and `E'` of the same dimension, with invertible manifold derivative at every
-point. Pulling back a top form supported in the range of `f` preserves integrability, and if `f`
+Let $`f : M \to N` be an open embedding between manifolds modelled on finite-dimensional real
+vector spaces $`E` and $`E'` of the same dimension, with invertible manifold derivative at every
+point. Pulling back a top form supported in the range of $`f` preserves integrability, and if $`f`
 preserves the given orientations then it preserves the integral:
-$$\int_M f^*\varphi = \int_N \varphi.$$
-An orientation-reversing `f` changes the sign of the integral, and homeomorphisms are the case
-`range f = univ`. The two model spaces need not coincide: for example `M` may be a surface
-modelled on `ℂ` or `EuclideanSpace ℝ (Fin 2)` and `N` a torus modelled on `ℝ × ℝ`. Manifolds with
-boundary and corners are allowed: derivatives in charts are taken within the model range.
+$$`\int_M f^*\varphi = \int_N \varphi.`
+An orientation-reversing $`f` changes the sign of the integral, and homeomorphisms are the case
+$`\operatorname{range} f = \operatorname{univ}`. The two model spaces need not coincide: for example
+$`M` may be a surface modelled on $`\mathbb{C}` or {lean}`EuclideanSpace ℝ (Fin 2)` and $`N` a torus
+modelled on $`\mathbb{R} \times \mathbb{R}`. Manifolds with boundary and corners are allowed:
+derivatives in charts are taken within the model range.
 
-The same holds locally. Let `e` be an open partial homeomorphism agreeing with a differentiable
-map `f` on its source, and let `φ` be an integrable top form supported in the target of `e`. A
-form `ψ` supported in the source that agrees there with `f^*φ` has integral `∫_N φ`
-when `f` preserves orientation on the source, and `-∫_N φ` when it reverses it. This is how the
-pullback along a map that is only locally a diffeomorphism, such as the sheets of a covering or of
-a map over a regular value, is integrated piece by piece.
+The same holds locally. Let $`e` be an open partial homeomorphism agreeing with a differentiable map
+$`f` on its source, and let $`\varphi` be an integrable top form supported in the target of $`e`. A
+form $`\psi` supported in the source that agrees there with $`f^*\varphi` has integral
+$`\int_N \varphi` when $`f` preserves orientation on the source, and $`-\int_N \varphi` when it
+reverses it. This is how the pullback along a map that is only locally a diffeomorphism, such as the
+sheets of a covering or of a map over a regular value, is integrated piece by piece.
 
-The proof is chartwise, after fixing a continuous linear equivalence `C : E ≃ E'`, which carries
-a basis `b` and its Haar measure on `E` to the basis `C ∘ b` and its Haar measure on `E'`. On a
-Borel piece `s` of the overlap of a chart at `β` of `M` with the preimage of a chart at `α` of
-`N`, the coefficient of `f^*φ` in the chart at `β` is the determinant of `C⁻¹ ∘ T`, for the
-coordinate expression `T` of `f`, times the coefficient of `φ` in the chart at `α`
-(`TauCeti.RoughForm.inChartAt_mpullback_apply_basis_eq_det_mul`). The chart signs of orientation
-lifts whose model orientations correspond under `C` compensate the sign of that determinant
-(`TauCeti.Manifold.OrientationLift.signAt_mul_signAt_mul_det_pos`). The Jacobian change of
-variables for the endomorphism `C⁻¹ ∘ T` of `E` then identifies the integrals over the two
-coordinate images of the piece. A finite cover of the support of `φ` by chart pieces in `N`,
-together with the corresponding pieces of `M`, assembles these pieces into the integrals over `N`
-and `M`.
+The proof is chartwise, after fixing a continuous linear equivalence $`C : E \simeq E'`, which
+carries a basis $`b` and its Haar measure on $`E` to the basis $`C \circ b` and its Haar measure on
+$`E'`. On a Borel piece $`s` of the overlap of a chart at $`\beta` of $`M` with the preimage of a
+chart at $`\alpha` of $`N`, the coefficient of $`f^*\varphi` in the chart at $`\beta` is the
+determinant of $`C^{-1} \circ T`, for the coordinate expression $`T` of $`f`, times the coefficient
+of $`\varphi` in the chart at $`\alpha`
+({name}`TauCeti.RoughForm.inChartAt_mpullback_apply_basis_eq_det_mul`). The chart signs of
+orientation lifts whose model orientations correspond under $`C` compensate the sign of that
+determinant ({name}`TauCeti.Manifold.OrientationLift.signAt_mul_signAt_mul_det_pos`). The Jacobian
+change of variables for the endomorphism $`C^{-1} \circ T` of $`E` then identifies the integrals
+over the two coordinate images of the piece. A finite cover of the support of $`\varphi` by chart
+pieces in $`N`, together with the corresponding pieces of $`M`, assembles these pieces into the
+integrals over $`N` and $`M`.
 
 ## Main results
 
-* `TauCeti.RoughForm.setLIntegral_ofReal_abs_inChartAt_mpullback`: on a chart piece, the lower
-  integral of the absolute coefficient of `f^*φ` is that of `φ` over the image piece.
-* `OpenPartialHomeomorph.integrableTopForm_of_eq_mpullback`: such a form is integrable when `φ`
-  is and the model spaces have the same dimension.
-* `OpenPartialHomeomorph.integralTopForm_of_eq_mpullback_of_isOrientationPreservingAt`,
-  `OpenPartialHomeomorph.integralTopForm_of_eq_mpullback_of_isOrientationReversingAt`: change of
-  variables along `e`.
-* `Topology.IsOpenEmbedding.integrableTopForm_mpullback_iff`: pullback along an open embedding
-  with invertible derivative preserves and reflects integrability of top forms supported in its
-  range.
-* `Topology.IsOpenEmbedding.integralTopForm_mpullback_of_isOrientationPreservingAt`: an
-  orientation-preserving such embedding preserves the integral of top forms supported in its
-  range, and `Topology.IsOpenEmbedding.integralTopForm_mpullback_of_isOrientationReversingAt`:
-  an orientation-reversing one negates it.
+* {forward}`TauCeti.RoughForm.setLIntegral_ofReal_abs_inChartAt_mpullback`: on a chart piece, the
+  lower integral of the absolute coefficient of $`f^*\varphi` is that of $`\varphi` over the image
+  piece.
+* {forward}`OpenPartialHomeomorph.integrableTopForm_of_eq_mpullback`: such a form is integrable when
+  $`\varphi` is and the model spaces have the same dimension.
+* {forward}`OpenPartialHomeomorph.integralTopForm_of_eq_mpullback_of_isOrientationPreservingAt`,
+  {forward}`OpenPartialHomeomorph.integralTopForm_of_eq_mpullback_of_isOrientationReversingAt`:
+  change of variables along $`e`.
+* {forward}`Topology.IsOpenEmbedding.integrableTopForm_mpullback_iff`: pullback along an open
+  embedding with invertible derivative preserves and reflects integrability of top forms supported
+  in its range.
+* {forward}`Topology.IsOpenEmbedding.integralTopForm_mpullback_of_isOrientationPreservingAt`: an
+  orientation-preserving such embedding preserves the integral of top forms supported in its range,
+  and {forward}`Topology.IsOpenEmbedding.integralTopForm_mpullback_of_isOrientationReversingAt`: an
+  orientation-reversing one negates it.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, second edition, Proposition 16.6.
+* J. M. Lee, _Introduction to Smooth Manifolds_, second edition, Proposition 16.6.
 
-The Jacobian step uses `MeasureTheory.integral_image_eq_integral_abs_det_fderiv_smul` and
-`MeasureTheory.integrableOn_image_iff_integrableOn_abs_det_fderiv_smul`.
+The Jacobian step uses {name}`MeasureTheory.integral_image_eq_integral_abs_det_fderiv_smul` and
+{name}`MeasureTheory.integrableOn_image_iff_integrableOn_abs_det_fderiv_smul`.
 -/
 
 public section
@@ -90,10 +96,11 @@ variable [MeasurableSpace E] [BorelSpace E] [MeasurableSpace E'] [BorelSpace E']
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ E'] [BorelSpace E] [MeasurableSpace E']
   [BorelSpace E'] in
-/-- The Jacobian data of the coordinate expression of `f`, read in `E` through `C : E ≃ E'`, on
-the chart image of a Borel piece of a chart overlap: the image is measurable, the coordinate
-expression is injective on it and has the within-range derivative followed by `C⁻¹` there, and it
-carries the piece onto the preimage under `C` of the chart image of `f '' s`. -/
+/-- The Jacobian data of the coordinate expression of {lean}`f`, read in {lean}`E` through
+$`C : E \simeq E'`, on the chart image of a Borel piece of a chart overlap: the image is measurable,
+the coordinate expression is injective on it and has the within-range derivative followed by
+$`C^{-1}` there, and it carries the piece onto the preimage under {lean}`C` of the chart image of
+$`f '' s`. -/
 private theorem coordinate_jacobian_data (C : E ≃L[ℝ] E') {f : M → N} {s : Set M}
     (hinj : InjOn f s) (hf : ∀ x ∈ s, MDifferentiableAt I J f x) {β : M} {α : N}
     (hs : IsChartMeasurable I s)
@@ -128,9 +135,10 @@ private theorem coordinate_jacobian_data (C : E ≃L[ℝ] E') {f : M → N} {s :
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ E'] [MeasurableSpace E] [BorelSpace E]
   [MeasurableSpace E'] [BorelSpace E'] in
-/-- On a Borel piece `s` of a chart overlap, the coefficient of `f^*φ` in the chart at `β` is the
-determinant of the coordinate expression of `f`, read in `E` through `C`, times the coefficient
-of `φ` in the chart at `α` and the basis `C ∘ b`, evaluated along the coordinate expression. -/
+/-- On a Borel piece {lean}`s` of a chart overlap, the coefficient of $`f^*\varphi` in the chart at
+{lean}`β` is the determinant of the coordinate expression of {lean}`f`, read in {lean}`E` through
+{lean}`C`, times the coefficient of {lean}`φ` in the chart at {lean}`α` and the basis $`C \circ b`,
+evaluated along the coordinate expression. -/
 private theorem RoughForm.signedInChartAt_mpullback_eq_det_mul (φ : RoughForm J N ℝ k)
     (b : Module.Basis (Fin k) ℝ E) (C : E ≃L[ℝ] E') {f : M → N} {s : Set M}
     (hf : ∀ x ∈ s, MDifferentiableAt I J f x) {β : M} {α : N}
@@ -155,11 +163,12 @@ private theorem RoughForm.signedInChartAt_mpullback_eq_det_mul (φ : RoughForm J
         φ.inChartAt α (extChartAt J α (f x)) (b.map C.toLinearEquiv)) * hσ
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ E'] in
-/-- On a Borel piece `s` of a chart overlap on which `f` is injective and differentiable, the
-unsigned coefficient of `f^*φ` is integrable on the chart image of `s` exactly when the unsigned
-coefficient of `φ` is integrable on the chart image of `f '' s`. The two model spaces are compared
-through `C : E ≃ E'`, which carries the basis `b` and the Haar measure `μ` of `E` to those used on
-`E'`. No orientation is involved. -/
+/-- On a Borel piece {lean}`s` of a chart overlap on which {lean}`f` is injective and
+differentiable, the unsigned coefficient of $`f^*\varphi` is integrable on the chart image of
+{lean}`s` exactly when the unsigned coefficient of {lean}`φ` is integrable on the chart image of
+$`f '' s`. The two model spaces are compared through $`C : E \simeq E'`, which carries the basis
+{lean}`b` and the Haar measure {lean}`μ` of {lean}`E` to those used on {lean}`E'`. No orientation is
+involved. -/
 theorem RoughForm.integrableOn_signedInChartAt_one_mpullback_iff (φ : RoughForm J N ℝ k)
     (b : Module.Basis (Fin k) ℝ E) (C : E ≃L[ℝ] E') {f : M → N} {s : Set M} (hinj : InjOn f s)
     (hf : ∀ x ∈ s, MDifferentiableAt I J f x) {β : M} {α : N} (hs : IsChartMeasurable I s)
@@ -193,12 +202,12 @@ theorem RoughForm.integrableOn_signedInChartAt_one_mpullback_iff (φ : RoughForm
     MeasureTheory.integrable_smul_iff_abs_smul (F := ℝ) hd
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ E'] in
-/-- On a Borel piece `s` of a chart overlap on which `f` is injective and differentiable, the
-lower integral of the absolute coefficient of `f^*φ` over the chart image of `s` equals the lower
-integral of the absolute coefficient of `φ` over the chart image of `f '' s`. The two model spaces
-are compared through `C : E ≃ E'`, which carries the basis `b` and the Haar measure `μ` of `E` to
-those used on `E'`. No orientation, and no measurability or integrability of the coefficients, is
-needed. -/
+/-- On a Borel piece {lean}`s` of a chart overlap on which {lean}`f` is injective and
+differentiable, the lower integral of the absolute coefficient of $`f^*\varphi` over the chart image
+of {lean}`s` equals the lower integral of the absolute coefficient of {lean}`φ` over the chart image
+of $`f '' s`. The two model spaces are compared through $`C : E \simeq E'`, which carries the basis
+{lean}`b` and the Haar measure {lean}`μ` of {lean}`E` to those used on {lean}`E'`. No orientation,
+and no measurability or integrability of the coefficients, is needed. -/
 theorem RoughForm.setLIntegral_ofReal_abs_inChartAt_mpullback (φ : RoughForm J N ℝ k)
     (b : Module.Basis (Fin k) ℝ E) (C : E ≃L[ℝ] E') {f : M → N} {s : Set M} (hinj : InjOn f s)
     (hf : ∀ x ∈ s, MDifferentiableAt I J f x) {β : M} {α : N} (hs : IsChartMeasurable I s)
@@ -219,11 +228,11 @@ theorem RoughForm.setLIntegral_ofReal_abs_inChartAt_mpullback (φ : RoughForm J 
     ENNReal.ofReal_mul (abs_nonneg _)]
   simp only [Function.comp_apply, C.apply_symm_apply, (extChartAt I β).left_inv (hsub hx).1]
 
-/-- On a Borel piece `s` of a chart overlap on which `f` is injective and orientation
-preserving, the signed chart integral of `f^*φ` over the chart image of `s` equals the signed
-chart integral of `φ` over the chart image of `f '' s`, for orientation lifts whose model
-orientations correspond under `C : E ≃ E'`. The integral on `E'` uses the basis `C ∘ b` and the
-image under `C` of the Haar measure `μ` of `E`. -/
+/-- On a Borel piece {lean}`s` of a chart overlap on which {lean}`f` is injective and orientation
+preserving, the signed chart integral of $`f^*\varphi` over the chart image of {lean}`s` equals the
+signed chart integral of {lean}`φ` over the chart image of $`f '' s`, for orientation lifts whose
+model orientations correspond under $`C : E \simeq E'`. The integral on {lean}`E'` uses the basis
+$`C \circ b` and the image under {lean}`C` of the Haar measure {lean}`μ` of {lean}`E`. -/
 theorem RoughForm.integral_signedInChartAt_mpullback_eq (φ : RoughForm J N ℝ k)
     (b : Module.Basis (Fin k) ℝ E) (C : E ≃L[ℝ] E') (l : Manifold.OrientationLift I M (Fin k))
     (l' : Manifold.OrientationLift J N (Fin k))
@@ -273,10 +282,10 @@ open TauCeti
 variable (e : OpenPartialHomeomorph M N) {f : M → N}
 
 omit [FiniteDimensional ℝ E'] in
-/-- Let `e` be an open partial homeomorphism agreeing with a map `f` on its source, where `f` is
-differentiable, and let `φ` be an integrable top form supported in the target of `e`. If the two
-model spaces have the same dimension, a form `ψ` supported in the source of `e` that agrees there
-with `f^*φ` is integrable. -/
+/-- Let {lean}`e` be an open partial homeomorphism agreeing with a map {lean}`f` on its source,
+where {lean}`f` is differentiable, and let {lean}`φ` be an integrable top form supported in the
+target of {lean}`e`. If the two model spaces have the same dimension, a form {lean}`ψ` supported in
+the source of {lean}`e` that agrees there with $`f^*\varphi` is integrable. -/
 theorem integrableTopForm_of_eq_mpullback (hfe : EqOn f e e.source)
     (hf : ∀ x ∈ e.source, MDifferentiableAt I J f x)
     (hE : Module.finrank ℝ E = Module.finrank ℝ E') {φ : RoughForm J N ℝ k}
@@ -314,9 +323,10 @@ theorem integrableTopForm_of_eq_mpullback (hfe : EqOn f e e.source)
   rw [Module.Basis.map_addHaar]
   exact (hi _ (e p)).integrableOn
 
-/-- One piece of the change of variables along `e`: for a subset `t` of the target of `e` inside
-a chart of `N`, whose preimage piece `e.source ∩ e ⁻¹' t` is chart measurable inside a chart of
-`M`, the signed chart integral of `ψ` over the preimage piece equals that of `φ` over `t`. -/
+/-- One piece of the change of variables along {lean}`e`: for a subset {lean}`t` of the target of
+{lean}`e` inside a chart of {lean}`N`, whose preimage piece {lean}`e.source ∩ e ⁻¹' t` is chart
+measurable inside a chart of {lean}`M`, the signed chart integral of {lean}`ψ` over the preimage
+piece equals that of {lean}`φ` over {lean}`t`. -/
 private theorem integral_signedInChartAt_source_inter_preimage_eq [MeasurableSpace E]
     [BorelSpace E] [MeasurableSpace E'] [BorelSpace E'] (hfe : EqOn f e e.source)
     (b : Module.Basis (Fin k) ℝ E) (C : E ≃L[ℝ] E') (l : Manifold.OrientationLift I M (Fin k))
@@ -346,11 +356,11 @@ private theorem integral_signedInChartAt_source_inter_preimage_eq [MeasurableSpa
   exact setIntegral_congr_fun (hs.image_extChartAt _ hβ)
     (RoughForm.eqOn_signedInChartAt_image (fun x hx ↦ hψφ x (hse hx)) b _ _ hβ)
 
-/-- **Change of variables for top forms along an open partial homeomorphism.** Let `e` agree on its
-source with a map `f` that is orientation preserving there, and let `φ` be an
-integrable top form supported in the target of `e`. A form `ψ` supported in the source of `e` that
-agrees there with `f^*φ` has the same integral as `φ`: `∫_M ψ = ∫_N φ`. The two manifolds may be
-modelled on different spaces. -/
+/-- *Change of variables for top forms along an open partial homeomorphism.* Let {lean}`e` agree on
+its source with a map {lean}`f` that is orientation preserving there, and let {lean}`φ` be an
+integrable top form supported in the target of {lean}`e`. A form {lean}`ψ` supported in the source
+of {lean}`e` that agrees there with $`f^*\varphi` has the same integral as {lean}`φ`:
+$`\int_M \psi = \int_N \varphi`. The two manifolds may be modelled on different spaces. -/
 theorem integralTopForm_of_eq_mpullback_of_isOrientationPreservingAt (hfe : EqOn f e e.source)
     {o : Manifold.Orientation I M (Fin k)}
     {o' : Manifold.Orientation J N (Fin k)}
@@ -423,8 +433,8 @@ theorem integralTopForm_of_eq_mpullback_of_isOrientationPreservingAt (hfe : EqOn
 
 /-- Change of variables for top forms along an open partial homeomorphism agreeing on its source
 with an orientation-reversing map: under the hypotheses of
-`integralTopForm_of_eq_mpullback_of_isOrientationPreservingAt` with `f` reversing orientation,
-`∫_M ψ = -∫_N φ`. -/
+{name}`integralTopForm_of_eq_mpullback_of_isOrientationPreservingAt` with {lean}`f` reversing
+orientation, $`\int_M \psi = -\int_N \varphi`. -/
 theorem integralTopForm_of_eq_mpullback_of_isOrientationReversingAt (hfe : EqOn f e e.source)
     {o : Manifold.Orientation I M (Fin k)}
     {o' : Manifold.Orientation J N (Fin k)}
@@ -492,10 +502,10 @@ theorem integrableTopForm_mpullback_iff {f : M → N} (hf : IsOpenEmbedding f)
     rw [hts]
     exact hf.isInducing.isCompact_preimage' hc hφ
 
-/-- **Change of variables for top forms along an open embedding.** Pullback along an
+/-- *Change of variables for top forms along an open embedding.* Pullback along an
 orientation-preserving open embedding preserves the integral of every top form supported in its
-range: `∫_M f^*φ = ∫_N φ`. The two manifolds may be modelled on different spaces. Both sides
-vanish together when `φ` is not integrable. -/
+range: $`\int_M f^*\varphi = \int_N \varphi`. The two manifolds may be modelled on different spaces.
+Both sides vanish together when {lean}`φ` is not integrable. -/
 theorem integralTopForm_mpullback_of_isOrientationPreservingAt {f : M → N}
     (hf : IsOpenEmbedding f) {o : Manifold.Orientation I M (Fin k)}
     {o' : Manifold.Orientation J N (Fin k)}
@@ -562,7 +572,7 @@ theorem integralTopForm_mpullback_of_isOrientationPreservingAt {f : M → N}
     (image_subset_range _ _)), ← hdisj, Module.Basis.map_addHaar] at h
 
 /-- Pullback along an orientation-reversing open embedding negates the integral of every top form
-supported in its range: `∫_M f^*φ = -∫_N φ`. -/
+supported in its range: $`\int_M f^*\varphi = -\int_N \varphi`. -/
 theorem integralTopForm_mpullback_of_isOrientationReversingAt {f : M → N}
     (hf : IsOpenEmbedding f) {o : Manifold.Orientation I M (Fin k)}
     {o' : Manifold.Orientation J N (Fin k)}

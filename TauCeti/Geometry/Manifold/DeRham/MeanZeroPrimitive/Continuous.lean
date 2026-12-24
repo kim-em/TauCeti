@@ -8,39 +8,44 @@ module
 public import TauCeti.Geometry.Manifold.ContMDiffMap.Chart.WithSeminorms
 public import TauCeti.Geometry.Manifold.DeRham.MeanZeroPrimitive.Estimate
 public import TauCeti.Geometry.Manifold.DifferentialForm.DegreeOne.Chart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The mean-zero primitive depends continuously on the form
 
-Let `M` be a compact Hausdorff manifold modelled on a finite-dimensional space, with a finite
-measure `μ` charging every nonempty open set, such as the Liouville measure of a symplectic form,
-and let `S = TauCeti.meanZeroPrimitive I μ` send an exact one-form `α` to its primitive with mean
-zero on every connected component of `M`. This file shows that `S` is continuous for the `C^∞`
-topologies, in the following sense: if exact one-forms `α_p`, for `p` in a topological space,
-have sections `f_p : M → T*M` depending continuously on `p` in the weak Whitney topology, then
-their mean-zero primitives `S α_p` depend continuously on `p` in the weak Whitney topology of
-`C^∞(M, ℝ)`
-(`TauCeti.continuous_meanZeroPrimitive_of_continuous_manifoldWeakWhitney`).
+Let $`M` be a compact Hausdorff manifold modelled on a finite-dimensional space, with a finite
+measure $`\mu` charging every nonempty open set, such as the Liouville measure of a symplectic form,
+and let $`S`, given by {name}`TauCeti.meanZeroPrimitive` applied to $`I` and $`\mu`, send an exact
+one-form $`\alpha` to its primitive with mean zero on every connected component of $`M`. This file
+shows that $`S` is continuous for the $`C^{\infty}` topologies, in the following sense: if exact
+one-forms $`\alpha_p`, for $`p` in a topological space, have sections $`f_p : M \to T\cdot M`
+depending continuously on $`p` in the weak Whitney topology, then their mean-zero primitives
+$`S \alpha_p` depend continuously on $`p` in the weak Whitney topology of
+$`C^{\infty}(M, \mathbb{R})`
+({forward}`TauCeti.continuous_meanZeroPrimitive_of_continuous_manifoldWeakWhitney`).
 
-Since `S` is linear, it is enough to bound `S (α_p - α_{p₀})` in each compact chart seminorm of
-`C^∞(M, ℝ)`, which generate its weak Whitney topology
-(`ContMDiffMap.withSeminorms_manifoldWeakWhitney`). Fix a finite chart atlas with compact
-coordinate pieces whose interiors cover `M`. Every compact chart `C^k` seminorm is bounded by a
-multiple of the `C^k` seminorm of the atlas
-(`ContMDiffMap.exists_chartCkSeminorm_le_finiteAtlasSeminorm`), and the `C^(k+1)` atlas seminorm of
-`S β` is bounded by a multiple of the size of the coordinate derivatives of `β` of order at most
-`k` on the pieces (`TauCeti.exists_forall_finiteAtlasSeminorm_meanZeroPrimitive_le_mul`). Finally
-the coordinate derivatives of `α_p` converge to those of `α_{p₀}`, uniformly on the pieces
-(`TauCeti.SmoothForm.tendstoUniformlyOn_iteratedFDerivWithin_inChartAt`), so those of
-`α_p - α_{p₀}` tend to zero. The topology on the forms is the one in which the Weinstein chart of
-the diagonal reads symplectomorphisms near the identity as small closed one-forms, and `S α` is the
-normalized Hamiltonian of the exact one-form `α`.
+Since $`S` is linear, it is enough to bound $`S (\alpha_p - \alpha_{p_0})` in each compact chart
+seminorm of $`C^{\infty}(M, \mathbb{R})`, which generate its weak Whitney topology
+({name}`ContMDiffMap.withSeminorms_manifoldWeakWhitney`). Fix a finite chart atlas with compact
+coordinate pieces whose interiors cover $`M`. Every compact chart $`C^k` seminorm is bounded by a
+multiple of the $`C^k` seminorm of the atlas
+({name}`ContMDiffMap.exists_chartCkSeminorm_le_finiteAtlasSeminorm`), and the $`C^{k+1}` atlas
+seminorm of $`S \beta` is bounded by a multiple of the size of the coordinate derivatives of
+$`\beta` of order at most $`k` on the pieces
+({name}`TauCeti.exists_forall_finiteAtlasSeminorm_meanZeroPrimitive_le_mul`). Finally the coordinate
+derivatives of $`\alpha_p` converge to those of $`\alpha_{p_0}`, uniformly on the pieces
+({name}`TauCeti.SmoothForm.tendstoUniformlyOn_iteratedFDerivWithin_inChartAt`), so those of
+$`\alpha_p - \alpha_{p_0}` tend to zero. The topology on the forms is the one in which the Weinstein
+chart of the diagonal reads symplectomorphisms near the identity as small closed one-forms, and
+$`S \alpha` is the normalized Hamiltonian of the exact one-form $`\alpha`.
 
 ## References
 
-* Augustin Banyaga, *The Structure of Classical Diffeomorphism Groups*, Mathematics and its
+* Augustin Banyaga, _The Structure of Classical Diffeomorphism Groups_, Mathematics and its
   Applications 400, Kluwer, 1997, Section 3.1 (normalized primitives and the flux homomorphism).
-* Dusa McDuff and Dietmar Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford
+* Dusa McDuff and Dietmar Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford
   Graduate Texts in Mathematics 27, Oxford University Press, 2017, Section 10.2 (Hamiltonian
   functions normalized to have mean zero, and the Weinstein chart of the diagonal).
 -/
@@ -56,9 +61,9 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSp
   {I : ModelWithCorners ℝ E H} {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M]
 
-/-- The coordinate derivatives of order `l` of `α_p - α_{p₀}` on a compact subset of a chart
-target are eventually at most `δ`, when the sections of the forms `α_p` depend continuously on `p`
-in the weak Whitney topology. -/
+/-- The coordinate derivatives of order {lean}`l` of $`\alpha_p - \alpha_{p_0}` on a compact subset
+of a chart target are eventually at most {lean}`δ`, when the sections of the forms $`\alpha_p`
+depend continuously on $`p` in the weak Whitney topology. -/
 private theorem eventually_norm_iteratedFDerivWithin_inChartAt_sub_le {P : Type*}
     [TopologicalSpace P]
     {f : P → C^∞⟮I, M; I.prod 𝓘(ℝ, E →L[ℝ] ℝ), CotangentBundle I M⟯} (hf : Continuous f)
@@ -91,11 +96,11 @@ private theorem eventually_norm_iteratedFDerivWithin_inChartAt_sub_le {P : Type*
 variable [FiniteDimensional ℝ E] [T2Space M] [CompactSpace M] [MeasurableSpace M]
   [OpensMeasurableSpace M] {μ : Measure M} [IsFiniteMeasure μ] [μ.IsOpenPosMeasure]
 
-/-- **The mean-zero primitive depends continuously on the form.** On a compact Hausdorff manifold,
-let `α_p`, for `p` in a topological space, be exact one-forms whose sections `f_p : M → T*M`
-depend continuously on `p` in the weak Whitney topology. Then their primitives `S α_p` with mean
-zero on every connected component depend continuously on `p` in the weak Whitney topology of
-`C^∞(M, ℝ)`. -/
+/-- *The mean-zero primitive depends continuously on the form.* On a compact Hausdorff manifold, let
+$`\alpha_p`, for $`p` in a topological space, be exact one-forms whose sections
+$`f_p : M \to T\cdot M` depend continuously on $`p` in the weak Whitney topology. Then their
+primitives $`S \alpha_p` with mean zero on every connected component depend continuously on $`p` in
+the weak Whitney topology of $`C^{\infty}(M, \mathbb{R})`. -/
 theorem continuous_meanZeroPrimitive_of_continuous_manifoldWeakWhitney {P : Type*}
     [TopologicalSpace P]
     {f : P → C^∞⟮I, M; I.prod 𝓘(ℝ, E →L[ℝ] ℝ), CotangentBundle I M⟯} (hf : Continuous f)

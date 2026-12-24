@@ -15,94 +15,107 @@ import Mathlib.Analysis.LocallyConvex.SeparatingDual
 import TauCeti.Analysis.Distribution.TestFunction.PartitionOfUnity
 import TauCeti.Geometry.Manifold.VectorBundle.Section.LocalFrameCoeff
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Differential operators between vector bundles in local coordinates
 
-Let `M` be a Hausdorff manifold modelled on a finite-dimensional real space `E`, and let `V` and
-`W` be smooth real vector bundles over `M` with finite-dimensional model fibres `F` and `F'`. A
-linear map `P : Γ(V) → Γ(W)` between the smooth sections is a differential operator of order at
-most `m` in Grothendieck's sense (`TauCeti.differentialOperators`) when all its `(m + 1)`-fold
-commutators with multiplication by smooth functions vanish; no continuity of `P` is assumed. The
-classical notion asks instead that in every chart `e` of the maximal atlas, with coordinates along a
-basis `b` of `E`, and in all frames `tV` of `V` and `tW` of `W` over the chart source, `P` be a
-finite coordinate expression with matrix-valued coefficients:
+Let $`M` be a Hausdorff manifold modelled on a finite-dimensional real space $`E`, and let $`V` and
+$`W` be smooth real vector bundles over $`M` with finite-dimensional model fibres $`F` and $`F'`. A
+linear map $`P : \Gamma(V) \to \Gamma(W)` between the smooth sections is a differential operator of
+order at most $`m` in Grothendieck's sense ({name}`TauCeti.differentialOperators`) when all its
+$`(m + 1)`-fold commutators with multiplication by smooth functions vanish; no continuity of $`P` is
+assumed. The classical notion asks instead that in every chart $`e` of the maximal atlas, with
+coordinates along a basis $`b` of $`E`, and in all frames $`\operatorname{tV}` of $`V` and
+$`\operatorname{tW}` of $`W` over the chart source, $`P` be a finite coordinate expression with
+matrix-valued coefficients:
 
-`tW (P s x) = ∑_{|α| ≤ m} c_α(e x) (∂^α (tV s ∘ e⁻¹)(e x))`,  `x ∈ e.source`,
+$`\operatorname{tW}(P(s, x)) = \sum_{|\alpha| \le m} c_{\alpha}(e(x)) \left(\partial^{\alpha}(\operatorname{tV}(s) \circ e^{-1})(e(x))\right)`,
+for $`x` in the source of $`e`,
 
-where `tV s ∘ e⁻¹ : y ↦ tV (s (e⁻¹ y))` reads the section `s` in the chart and the frame, `∂^α` is
-the iterated derivative along the basis vectors, each `bᵢ` taken `αᵢ` times
-(`TauCeti.multiIndexWord`), and the coefficients `c_α : E → (F →L[ℝ] F')` are smooth on the chart
-target. This file proves that the two notions agree
-(`Module.Basis.mem_differentialOperators_section_iff_forall_exists_contDiffOn_apply_eq_sum`) and
-that the coefficients are unique. It is the bundle version of
-`Module.Basis.mem_differentialOperators_iff_forall_exists_contDiffOn_apply_eq_sum`, for operators on
-the smooth functions.
+where $`\operatorname{tV}(s) \circ e^{-1} : y \mapsto \operatorname{tV}(s(e^{-1}(y)))` reads the
+section $`s` in the chart and the frame, $`\partial^{\alpha}` is the iterated derivative along the
+basis vectors, each $`b_i` taken $`\alpha_i` times ({name}`TauCeti.multiIndexWord`), and the
+coefficients $`c_{\alpha}`, maps from $`E` to the continuous $`\mathbb{R}`-linear maps from $`F` to
+$`F'`, are smooth on the chart target. This file proves that the two notions agree
+({forward}`Module.Basis.mem_differentialOperators_section_iff_forall_exists_contDiffOn_apply_eq_sum`)
+and that the coefficients are unique. It is the bundle version of
+{name}`Module.Basis.mem_differentialOperators_iff_forall_exists_contDiffOn_apply_eq_sum`, for
+operators on the smooth functions.
 
 * Grothendieck's operators have coordinate expressions in every chart and frames
-  (`OpenPartialHomeomorph.exists_contDiffOn_forall_continuousLinearMapAt_apply_eq_sum`). Near each
-  point `y` of the chart target choose a cutoff `θ` equal to `1` near `y`. Near `e⁻¹ y` a section
-  `s` is the sum of the sections `tV⁻¹ ((θ fⱼ) • vⱼ) ∘ e`, where `(vⱼ)` is a basis of `F` and `fⱼ`
-  is the `j`-th frame coefficient of `s` read in the chart and cut off by `θ`. So, `P` being local,
-  each coefficient of `tW (P s)` along the dual basis `(ℓᵢ)` of `F'` near `e⁻¹ y` is a sum of
-  values of the entries `(ℓᵢ, vⱼ)` of the chart compression of `P` by `θ`
-  (`OpenPartialHomeomorph.continuousLinearMapAt_apply_eq_sum_sectionChartCompression`). These
-  entries are differential operators on `C^∞(E)`
-  (`OpenPartialHomeomorph.sectionChartCompression_mem_differentialOperators`), hence coordinate
-  expressions with smooth coefficients, and the coefficients for two cutoffs agree near every point
-  where both are `1`, so they glue to smooth matrix-valued coefficients on the whole chart target.
-* The values `c_α(e x)`, `|α| ≤ m`, are determined by the values `tW (P s x)`
-  (`OpenPartialHomeomorph.eq_of_forall_sum_apply_iteratedFDeriv_continuousLinearMapAt_eq`): testing
-  on sections `f • σ`, where `σ` has constant frame coefficients `v` near `x`, reduces this to the
-  uniqueness of scalar coordinate expressions
-  (`OpenPartialHomeomorph.eq_of_forall_sum_mul_iteratedFDeriv_comp_symm_eq`).
-* Conversely, an operator whose value at each point `x` only depends on the derivatives of order at
-  most `m` at `e x` of the chart and frame expression `tV s ∘ e⁻¹` of `s`, for some chart `e` and
-  frame `tV` around `x`, is a differential operator of order at most `m`
-  (`TauCeti.mem_differentialOperators_section_of_forall_apply_eq_zero_of_iteratedFDeriv_eq_zero`):
-  a section in `I_x ^ (m + 1) Γ(V)`, for the ideal `I_x` of smooth functions vanishing at `x`, has
-  such a vanishing jet
-  (`iteratedFDeriv_continuousLinearMapAt_eq_zero_of_mem_smoothVanishingIdeal_pow_smul_top` in the
-  namespace `OpenPartialHomeomorph`), and `P` has order at most `m` exactly when it kills these
-  sections at `x` (`TauCeti.mem_differentialOperators_section_iff_forall_apply_eq_zero`).
+  ({forward}`OpenPartialHomeomorph.exists_contDiffOn_forall_continuousLinearMapAt_apply_eq_sum`).
+  Near each point $`y` of the chart target choose a cutoff $`\theta` equal to $`1` near $`y`. Near
+  $`e^{-1} y` a section $`s` is the sum of the sections
+  $`\operatorname{tV}^{-1}((\theta f_j) \cdot v_j) \circ e`, where $`(v_j)` is a basis of $`F` and
+  $`f_j` is the $`j`-th frame coefficient of $`s` read in the chart and cut off by $`\theta`. So,
+  $`P` being local, each coefficient of $`\operatorname{tW}(P(s))` along the dual basis
+  $`(\mathcal{l}_i)` of $`F'` near $`e^{-1} y` is a sum of values of the entries
+  $`(\mathcal{l}_i, v_j)` of the chart compression of $`P` by $`\theta`
+  ({forward}`OpenPartialHomeomorph.continuousLinearMapAt_apply_eq_sum_sectionChartCompression`).
+  These entries are differential operators on $`C^{\infty}(E)`
+  ({name}`OpenPartialHomeomorph.sectionChartCompression_mem_differentialOperators`), hence
+  coordinate expressions with smooth coefficients, and the coefficients for two cutoffs agree near
+  every point where both are $`1`, so they glue to smooth matrix-valued coefficients on the whole
+  chart target.
+* The values $`c_{\alpha}(e x)`, $`|\alpha| \le m`, are determined by the values
+  $`\operatorname{tW}(P(s, x))`
+  ({forward}`OpenPartialHomeomorph.eq_of_forall_sum_apply_iteratedFDeriv_continuousLinearMapAt_eq`):
+  testing on sections $`f \cdot \sigma`, where $`\sigma` has constant frame coefficients $`v` near
+  $`x`, reduces this to the uniqueness of scalar coordinate expressions
+  ({name}`OpenPartialHomeomorph.eq_of_forall_sum_mul_iteratedFDeriv_comp_symm_eq`).
+* Conversely, an operator whose value at each point $`x` only depends on the derivatives of order at
+  most $`m` at $`e(x)` of the chart and frame expression $`\operatorname{tV}(s) \circ e^{-1}` of
+  $`s`, for some chart $`e` and frame $`\operatorname{tV}` around $`x`, is a differential operator
+  of order at most $`m`
+  ({name}`TauCeti.mem_differentialOperators_section_of_forall_apply_eq_zero_of_iteratedFDeriv_eq_zero`):
+  a section in $`I_x^{m + 1} \Gamma(V)`, for the ideal $`I_x` of smooth functions vanishing at $`x`,
+  has such a vanishing jet
+  ({name (full := OpenPartialHomeomorph.iteratedFDeriv_continuousLinearMapAt_eq_zero_of_mem_smoothVanishingIdeal_pow_smul_top)}`iteratedFDeriv_continuousLinearMapAt_eq_zero_of_mem_smoothVanishingIdeal_pow_smul_top`
+  in the namespace {name}`OpenPartialHomeomorph`), and $`P` has order at most $`m` exactly when it
+  kills these sections at $`x`
+  ({name}`TauCeti.mem_differentialOperators_section_iff_forall_apply_eq_zero`).
 
-The principal symbol `TauCeti.sectionPrincipalSymbol`, defined by iterated commutators, is the
+The principal symbol {name}`TauCeti.sectionPrincipalSymbol`, defined by iterated commutators, is the
 top-order part of the coordinate expression: if
-`tW (P s x) = ∑_{|α| ≤ m} c_α (∂^α (tV s ∘ e⁻¹)(e x))` at a point `x` of the chart source, then at
-a covector `ξ` at `x` the principal symbol sends the vector with frame coefficients `v` to the
-vector with frame coefficients
+$`\operatorname{tW}(P(s, x)) = \sum_{|\alpha| \le m} c_{\alpha}\left(\partial^{\alpha}(\operatorname{tV}(s) \circ e^{-1})(e(x))\right)`
+at a point $`x` of the chart source, then at a covector $`\xi` at $`x` the principal symbol sends
+the vector with frame coefficients $`v` to the vector with frame coefficients
 
-`∑_{|α| = m} (∏ᵢ ξ(∂ᵢ) ^ αᵢ) c_α v`,
+$`\sum_{|\alpha| = m} \left(\prod_i \xi(\partial_i)^{\alpha_i}\right) c_{\alpha} v`,
 
-where `∂ᵢ = d(e⁻¹)(bᵢ)` are the coordinate tangent vectors at `x`
-(`OpenPartialHomeomorph.continuousLinearMapAt_sectionPrincipalSymbol_eq_sum_mfderiv_symm`). Each
-coefficient of this identity along a functional `ℓ` is the scalar identity for the `(ℓ, v)` entry
-of the compression of `P` by a cutoff equal to `1` near `e x`, whose coordinate expression at
-`e x` has the numbers `ℓ (c_α v)` and whose principal symbol is that of `P` read through the chart
-and the frames
-(`OpenPartialHomeomorph.smoothPrincipalSymbol_sectionChartCompressionDifferentialOperators`).
+where $`\partial_i = d(e^{-1})(b_i)` are the coordinate tangent vectors at $`x`
+({forward}`OpenPartialHomeomorph.continuousLinearMapAt_sectionPrincipalSymbol_eq_sum_mfderiv_symm`).
+Each coefficient of this identity along a functional $`\mathcal{l}` is the scalar identity for the
+$`(\mathcal{l}, v)` entry of the compression of $`P` by a cutoff equal to $`1` near $`e(x)`, whose
+coordinate expression at $`e(x)` has the numbers $`\ell(c_{\alpha} v)` and whose principal symbol is
+that of $`P` read through the chart and the frames
+({name}`OpenPartialHomeomorph.smoothPrincipalSymbol_sectionChartCompressionDifferentialOperators`).
 
 ## Main results
 
-* `OpenPartialHomeomorph.exists_contDiffOn_forall_continuousLinearMapAt_apply_eq_sum`: a
-  differential operator of order at most `m` between bundles is a coordinate expression of order
-  `m` with smooth matrix-valued coefficients in every chart and frames.
-* `OpenPartialHomeomorph.eq_of_forall_sum_apply_iteratedFDeriv_continuousLinearMapAt_eq`: the
-  coefficients are unique.
-* `Module.Basis.mem_differentialOperators_section_iff_forall_exists_contDiffOn_apply_eq_sum`: the
-  differential operators of order at most `m` between bundles are exactly the operators which are
-  coordinate expressions of order `m` with smooth matrix-valued coefficients in every chart and
+* {forward}`OpenPartialHomeomorph.exists_contDiffOn_forall_continuousLinearMapAt_apply_eq_sum`: a
+  differential operator of order at most $`m` between bundles is a coordinate expression of order
+  $`m` with smooth matrix-valued coefficients in every chart and frames.
+* {forward}`OpenPartialHomeomorph.eq_of_forall_sum_apply_iteratedFDeriv_continuousLinearMapAt_eq`:
+  the coefficients are unique.
+* {forward}`Module.Basis.mem_differentialOperators_section_iff_forall_exists_contDiffOn_apply_eq_sum`:
+  the differential operators of order at most $`m` between bundles are exactly the operators which
+  are coordinate expressions of order $`m` with smooth matrix-valued coefficients in every chart and
   frames.
-* `OpenPartialHomeomorph.continuousLinearMapAt_sectionPrincipalSymbol_comp_mfderiv_eq_sum`,
-  `OpenPartialHomeomorph.continuousLinearMapAt_sectionPrincipalSymbol_eq_sum_mfderiv_symm`: in a
-  chart and frames, the principal symbol is the matrix polynomial `∑_{|α| = m} ξ^α c_α` in the
-  top-order coefficients of the coordinate expression.
+* {forward}`OpenPartialHomeomorph.continuousLinearMapAt_sectionPrincipalSymbol_comp_mfderiv_eq_sum`,
+  {forward}`OpenPartialHomeomorph.continuousLinearMapAt_sectionPrincipalSymbol_eq_sum_mfderiv_symm`:
+  in a chart and frames, the principal symbol is the matrix polynomial
+  $`\sum_{|\alpha| = m} \xi^{\alpha} c_{\alpha}` in the top-order coefficients of the coordinate
+  expression.
 
 ## References
 
-* I. Kolář, P. W. Michor, J. Slovák, *Natural Operations in Differential Geometry*, Springer,
+* I. Kolář, P. W. Michor, J. Slovák, _Natural Operations in Differential Geometry_, Springer,
   1993, §§12, 19.
-* R. O. Wells, *Differential Analysis on Complex Manifolds*, 3rd ed., Springer GTM 65 (2008),
+* R. O. Wells, _Differential Analysis on Complex Manifolds_, 3rd ed., Springer GTM 65 (2008),
   Chapter IV, §2 (differential operators between vector bundles in local frames).
 -/
 
@@ -133,9 +146,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 omit [T2Space M] in
 include he hV in
-/-- Near a point `y` such that the cutoff `φ` is `1` near `y`, the derivatives at `y` of the
-`ℓ`-coefficient `φ · ℓ (tV s ∘ e⁻¹)` of a section `s` are `ℓ` applied to the derivatives of its
-frame coefficients `tV s ∘ e⁻¹`. -/
+/-- Near a point {lean}`y` such that the cutoff {lean}`φ` is $`1` near {lean}`y`, the derivatives at
+{lean}`y` of the {lean}`ℓ`-coefficient
+$`\varphi \cdot \mathcal{l}(\operatorname{tV}(s) \circ e^{-1})` of a section {lean}`s` are {lean}`ℓ`
+applied to the derivatives of its frame coefficients $`\operatorname{tV}(s) \circ e^{-1}`. -/
 theorem iteratedFDeriv_sectionCutoffPushforward {φ : 𝓓(⟨e.target, e.open_target⟩, ℝ)} {y : E}
     (hy : y ∈ e.target) (hφ : (φ : E → ℝ) =ᶠ[𝓝 y] 1) (ℓ : F →L[ℝ] ℝ) (s : Cₛ^∞⟮𝓘(ℝ, E); F, V⟯)
     (k : ℕ) :
@@ -156,9 +170,10 @@ variable {P : Cₛ^∞⟮𝓘(ℝ, E); F, V⟯ →ₗ[ℝ] Cₛ^∞⟮𝓘(ℝ, 
   (hP : ∀ (s : Cₛ^∞⟮𝓘(ℝ, E); F, V⟯) (x : M), (∀ᶠ y in 𝓝 x, s y = 0) → P s x = 0)
 include he hV hW hP
 
-/-- **Chart compressions between bundles agree where their cutoffs are `1`.** If two cutoffs `θ`
-and `θ'` are both `1` near `y`, the `(ℓ, v)` entries of the compressions of a local operator `P`
-by `θ` and by `θ'` take the same values near `y`. -/
+/-- *Chart compressions between bundles agree where their cutoffs are $`1`.* If two cutoffs
+{lean}`θ` and {lean}`θ'` are both $`1` near {lean}`y`, the $`(\mathcal{l}, v)` entries of the
+compressions of a local operator {lean}`P` by {lean}`θ` and by {lean}`θ'` take the same values near
+{lean}`y`. -/
 theorem eventually_sectionChartCompression_apply_eq {θ θ' : 𝓓(⟨e.target, e.open_target⟩, ℝ)}
     {y : E} (hy : y ∈ e.target) (hθ : (θ : E → ℝ) =ᶠ[𝓝 y] 1) (hθ' : (θ' : E → ℝ) =ᶠ[𝓝 y] 1)
     (ℓ : F' →L[ℝ] ℝ) (v : F) :
@@ -178,11 +193,12 @@ theorem eventually_sectionChartCompression_apply_eq {θ θ' : 𝓓(⟨e.target, 
   rw [sectionChartCompression_apply, sectionChartCompression_apply, hθz.eq_of_nhds,
     hθ'z.eq_of_nhds, hsub]
 
-/-- **A local operator between bundles read through chart compressions.** Let `(vⱼ)` be a basis of
-the model fibre of `V`, and let the cutoff `θ` be `1` near `e x`. The coefficient along `ℓ`, in the
-frame `tW`, of the value of a local operator `P` on a section `s` at `x` is the sum over `j` of the
-values at `e x` of the `(ℓ, vⱼ)` entries of the compression of `P` by `θ` on the `j`-th frame
-coefficient of `s`, read in the chart and cut off by `θ`. -/
+/-- *A local operator between bundles read through chart compressions.* Let $`(v_j)` be a basis of
+the model fibre of {lean}`V`, and let the cutoff {lean}`θ` be $`1` near {lean}`e x`. The coefficient
+along {lean}`ℓ`, in the frame {lean}`tW`, of the value of a local operator {lean}`P` on a section
+{lean}`s` at {lean}`x` is the sum over $`j` of the values at {lean}`e x` of the
+$`(\mathcal{l}, v_j)` entries of the compression of {lean}`P` by {lean}`θ` on the $`j`-th frame
+coefficient of {lean}`s`, read in the chart and cut off by {lean}`θ`. -/
 theorem continuousLinearMapAt_apply_eq_sum_sectionChartCompression [FiniteDimensional ℝ F]
     {ι : Type*} [Fintype ι] (bF : Module.Basis ι ℝ F) {θ : 𝓓(⟨e.target, e.open_target⟩, ℝ)}
     {x : M} (hx : x ∈ e.source) (hθ : (θ : E → ℝ) =ᶠ[𝓝 (e x)] 1) (ℓ : F' →L[ℝ] ℝ)
@@ -216,10 +232,12 @@ end Local
 variable [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] {n : ℕ} (b : Module.Basis (Fin n) ℝ E)
 
 include he hV hW in
-/-- The coordinate expression of a differential operator between bundles at a single point `x`,
-with the coefficients of the compressions by one cutoff `θ` equal to `1` near `e x`: the matrix of
-the coefficient of `∂^α` in the bases `bF` and `bF'` of the model fibres has the entries
-`coordinateCoeff b.smoothCoord` of the `(bF'.coord i, bF j)` entries of the compression by `θ`. -/
+/-- The coordinate expression of a differential operator between bundles at a single point
+{lean}`x`, with the coefficients of the compressions by one cutoff {lean}`θ` equal to $`1` near
+{lean}`e x`: the matrix of the coefficient of $`\partial^{\alpha}` in the bases {lean}`bF` and
+{lean}`bF'` of the model fibres has the entries {name}`TauCeti.coordinateCoeff` applied to
+{lean}`b.smoothCoord` of the $`(\operatorname{coord}(bF', i), bF(j))` entries of the compression by
+{lean}`θ`. -/
 private theorem continuousLinearMapAt_apply_eq_sum_coordinateCoeff {ι κ : Type*} [Fintype ι]
     [Fintype κ] [FiniteDimensional ℝ F] [FiniteDimensional ℝ F']
     (bF : Module.Basis ι ℝ F) (bF' : Module.Basis κ ℝ F')
@@ -278,14 +296,16 @@ private theorem continuousLinearMapAt_apply_eq_sum_coordinateCoeff {ι κ : Type
   rw [Finset.sum_comm]
 
 include he hV hW in
-/-- **Differential operators between bundles in local coordinates.** In every chart `e` of the
-maximal atlas and frames `tV` and `tW` over its source, a differential operator `P : Γ(V) → Γ(W)`
-of order at most `m` is a coordinate expression
+/-- *Differential operators between bundles in local coordinates.* In every chart {lean}`e` of the
+maximal atlas and frames {lean}`tV` and {lean}`tW` over its source, a differential operator
+$`P : \Gamma(V) \to \Gamma(W)` of order at most {lean}`m` is a coordinate expression
 
-`tW (P s x) = ∑_{|α| ≤ m} c_α(e x) (∂^α (tV s ∘ e⁻¹)(e x))`,  `x ∈ e.source`,
+$`\operatorname{tW}(P(s, x)) = \sum_{|\alpha| \le m} c_{\alpha}(e(x)) \left(\partial^{\alpha}(\operatorname{tV}(s) \circ e^{-1})(e(x))\right)`,
+for $`x` in the source of $`e`,
 
-with coefficients `c_α : E → (F →L[ℝ] F')` smooth on the chart target, where `∂^α` is the iterated
-derivative along the basis vectors `bᵢ`, each taken `αᵢ` times. -/
+with coefficients $`c_{\alpha}`, maps from $`E` to the continuous $`\mathbb{R}`-linear maps from
+$`F` to $`F'`, smooth on the chart target, where $`\partial^{\alpha}` is the iterated derivative
+along the basis vectors $`b_i`, each taken $`\alpha_i` times. -/
 theorem exists_contDiffOn_forall_continuousLinearMapAt_apply_eq_sum [FiniteDimensional ℝ F]
     [FiniteDimensional ℝ F'] {P : Cₛ^∞⟮𝓘(ℝ, E); F, V⟯ →ₗ[ℝ] Cₛ^∞⟮𝓘(ℝ, E); F', W⟯} {m : ℕ}
     (hP : P ∈ differentialOperators ℝ C^∞⟮𝓘(ℝ, E), M; ℝ⟯ Cₛ^∞⟮𝓘(ℝ, E); F, V⟯
@@ -335,11 +355,13 @@ theorem exists_contDiffOn_forall_continuousLinearMapAt_apply_eq_sum [FiniteDimen
 
 omit [IsManifold 𝓘(ℝ, E) ∞ M] in
 include he hV in
-/-- **Uniqueness of coordinate expressions between bundles.** If two families `a_α` and `a'_α` of
-linear maps `F →L[ℝ] F'` give the same value `∑_{|α| ≤ m} a_α (∂^α (tV s ∘ e⁻¹)(e x))` for every
-smooth section `s` of `V`, at a point `x` of the chart source, then `a_α = a'_α` for `|α| ≤ m`. In
-particular the coefficients of the coordinate expression of a differential operator between bundles
-in a chart and frames are unique on the chart target. -/
+/-- *Uniqueness of coordinate expressions between bundles.* If two families $`a_{\alpha}` and
+$`a'_{\alpha}` of linear maps {lean}`F →L[ℝ] F'` give the same value
+$`\sum_{|\alpha| \le m} a_{\alpha}\left(\partial^{\alpha}(\operatorname{tV}(s) \circ e^{-1})(e(x))\right)`
+for every smooth section $`s` of {lean}`V`, at a point {lean}`x` of the chart source, then
+$`a_{\alpha} = a'_{\alpha}` for $`|\alpha| \le m`. In particular the coefficients of the coordinate
+expression of a differential operator between bundles in a chart and frames are unique on the chart
+target. -/
 theorem eq_of_forall_sum_apply_iteratedFDeriv_continuousLinearMapAt_eq {x : M} (hx : x ∈ e.source)
     {m : ℕ} {a a' : (Fin n → ℕ) → F →L[ℝ] F'}
     (h : ∀ s : Cₛ^∞⟮𝓘(ℝ, E); F, V⟯,
@@ -386,18 +408,22 @@ theorem eq_of_forall_sum_apply_iteratedFDeriv_continuousLinearMapAt_eq {x : M} (
 /-! ### The principal symbol in a chart and frames -/
 
 include he hV hW in
-/-- **The principal symbol between bundles in local coordinates.** Let `P : Γ(V) → Γ(W)` be a
-differential operator of order at most `m`, and let `x` be a point of the source of a chart `e`
-at which `P` is, in frames `tV` and `tW` over the chart source, the coordinate expression
+/-- *The principal symbol between bundles in local coordinates.* Let $`P : \Gamma(V) \to \Gamma(W)`
+be a differential operator of order at most {lean}`m`, and let {lean}`x` be a point of the source of
+a chart {lean}`e` at which {lean}`P` is, in frames {lean}`tV` and {lean}`tW` over the chart source,
+the coordinate expression
 
-`tW (P s x) = ∑_{|α| ≤ m} c_α (∂^α (tV s ∘ e⁻¹)(e x))`
+$`\operatorname{tW}(P(s, x)) = \sum_{|\alpha| \le m} c_{\alpha}\left(\partial^{\alpha}(\operatorname{tV}(s) \circ e^{-1})(e(x))\right)`
 
-with linear maps `c_α : F →L[ℝ] F'`, as the values at `e x` of the coefficients of
-`OpenPartialHomeomorph.exists_contDiffOn_forall_continuousLinearMapAt_apply_eq_sum` are. Then the
-principal symbol of `P` at `x`, defined by iterated commutators, is the matrix polynomial in the
-top-order coefficients: at the covector `η ∘ de_x`, for a covector `η` on the model space read
-through the differential of the chart, it sends the vector with frame coefficients `v` to the
-vector with frame coefficients `∑_{|α| = m} η^α c_α v`, `η^α = ∏ᵢ η(bᵢ) ^ αᵢ`. -/
+with linear maps $`c_{\alpha}` from $`F` to $`F'` (continuous and $`\mathbb{R}`-linear), as the
+values at {lean}`e x` of the coefficients of
+{name}`OpenPartialHomeomorph.exists_contDiffOn_forall_continuousLinearMapAt_apply_eq_sum` are. Then
+the principal symbol of {lean}`P` at {lean}`x`, defined by iterated commutators, is the matrix
+polynomial in the top-order coefficients: at the covector $`\eta \circ de_x`, for a covector
+{lean}`η` on the model space read through the differential of the chart, it sends the vector with
+frame coefficients {lean}`v` to the vector with frame coefficients
+$`\sum_{|\alpha| = m} \eta^{\alpha} c_{\alpha} v`, $`\eta^{\alpha} = \prod_i \eta(b_i)^{\alpha_i}`.
+-/
 theorem continuousLinearMapAt_sectionPrincipalSymbol_comp_mfderiv_eq_sum [FiniteDimensional ℝ F]
     {m : ℕ} (P : differentialOperators ℝ C^∞⟮𝓘(ℝ, E), M; ℝ⟯ Cₛ^∞⟮𝓘(ℝ, E); F, V⟯
       Cₛ^∞⟮𝓘(ℝ, E); F', W⟯ m)
@@ -447,14 +473,17 @@ theorem continuousLinearMapAt_sectionPrincipalSymbol_comp_mfderiv_eq_sum [Finite
   exact Finset.sum_congr rfl fun α _ ↦ by rw [map_smul, smul_eq_mul, mul_comm]
 
 include he hV hW in
-/-- **The principal symbol between bundles in local coordinates**, at every covector. Let
-`P : Γ(V) → Γ(W)` be a differential operator of order at most `m`, and let `x` be a point of the
-source of a chart `e` at which `P` is, in frames `tV` and `tW` over the chart source, the
-coordinate expression `tW (P s x) = ∑_{|α| ≤ m} c_α (∂^α (tV s ∘ e⁻¹)(e x))` with linear maps
-`c_α : F →L[ℝ] F'`. Then the principal symbol of `P` at a covector `ξ` at `x` sends the vector
-with frame coefficients `v` to the vector with frame coefficients
-`∑_{|α| = m} (∏ᵢ ξ(∂ᵢ) ^ αᵢ) c_α v`, where `∂ᵢ = d(e⁻¹)(bᵢ)` are the coordinate tangent vectors of
-the chart at `x`: the covector `ξ` is read in the chart as `ξ ∘ d(e⁻¹)`. -/
+/-- *The principal symbol between bundles in local coordinates*, at every covector. Let
+$`P : \Gamma(V) \to \Gamma(W)` be a differential operator of order at most {lean}`m`, and let
+{lean}`x` be a point of the source of a chart {lean}`e` at which {lean}`P` is, in frames {lean}`tV`
+and {lean}`tW` over the chart source, the coordinate expression
+$`\operatorname{tW}(P(s, x)) = \sum_{|\alpha| \le m} c_{\alpha}\left(\partial^{\alpha}(\operatorname{tV}(s) \circ e^{-1})(e(x))\right)`
+with linear maps $`c_{\alpha}` from $`F` to $`F'` (continuous and $`\mathbb{R}`-linear). Then the
+principal symbol of {lean}`P` at a covector {lean}`ξ` at {lean}`x` sends the vector with frame
+coefficients {lean}`v` to the vector with frame coefficients
+$`\sum_{|\alpha| = m} \left(\prod_i \xi(\partial_i)^{\alpha_i}\right) c_{\alpha} v`, where
+$`\partial_i = d(e^{-1})(b_i)` are the coordinate tangent vectors of the chart at {lean}`x`: the
+covector {lean}`ξ` is read in the chart as $`\xi \circ d(e^{-1})`. -/
 theorem continuousLinearMapAt_sectionPrincipalSymbol_eq_sum_mfderiv_symm [FiniteDimensional ℝ F]
     {m : ℕ} (P : differentialOperators ℝ C^∞⟮𝓘(ℝ, E), M; ℝ⟯ Cₛ^∞⟮𝓘(ℝ, E); F, V⟯
       Cₛ^∞⟮𝓘(ℝ, E); F', W⟯ m)
@@ -494,16 +523,19 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [FiberBundle F' W] [VectorBundle ℝ F' W] [ContMDiffVectorBundle ∞ F' W 𝓘(ℝ, E)]
   {P : Cₛ^∞⟮𝓘(ℝ, E); F, V⟯ →ₗ[ℝ] Cₛ^∞⟮𝓘(ℝ, E); F', W⟯} {m : ℕ}
 
-/-- **Differential operators between bundles in local coordinates.** A linear map
-`P : Γ(V) → Γ(W)` between the smooth sections of bundles of finite rank is a differential operator
-of order at most `m`, in the sense of iterated commutators with multiplication operators, if and
-only if in every chart `e` of the maximal atlas and all frames `tV` and `tW` over its source it is a
-coordinate expression
+/-- *Differential operators between bundles in local coordinates.* A linear map
+$`P : \Gamma(V) \to \Gamma(W)` between the smooth sections of bundles of finite rank is a
+differential operator of order at most {lean}`m`, in the sense of iterated commutators with
+multiplication operators, if and only if in every chart $`e` of the maximal atlas and all frames
+$`\operatorname{tV}` and $`\operatorname{tW}` over its source it is a coordinate expression
 
-`tW (P s x) = ∑_{|α| ≤ m} c_α(e x) (∂^α (tV s ∘ e⁻¹)(e x))`,  `x ∈ e.source`,
+$`\operatorname{tW}(P(s, x)) = \sum_{|\alpha| \le m} c_{\alpha}(e(x)) \left(\partial^{\alpha}(\operatorname{tV}(s) \circ e^{-1})(e(x))\right)`,
+for $`x` in the source of $`e`,
 
-with coefficients `c_α : E → (F →L[ℝ] F')` smooth on the chart target, where `∂^α` is the iterated
-derivative along the basis vectors `bᵢ`, each taken `αᵢ` times. No continuity of `P` is assumed. -/
+with coefficients $`c_{\alpha}`, maps from $`E` to the continuous $`\mathbb{R}`-linear maps from
+$`F` to $`F'`, smooth on the chart target, where $`\partial^{\alpha}` is the iterated derivative
+along the basis vectors $`b_i`, each taken $`\alpha_i` times. No continuity of {lean}`P` is assumed.
+-/
 theorem mem_differentialOperators_section_iff_forall_exists_contDiffOn_apply_eq_sum {n : ℕ}
     (b : Module.Basis (Fin n) ℝ E) :
     P ∈ TauCeti.differentialOperators ℝ C^∞⟮𝓘(ℝ, E), M; ℝ⟯ Cₛ^∞⟮𝓘(ℝ, E); F, V⟯

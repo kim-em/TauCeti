@@ -15,31 +15,34 @@ set_option doc.verso true
 /-!
 # The first de Rham cohomology of a torus
 
-Let `Tⁱ = ∀ i, AddCircle (p i)` be the torus with positive periods `p i`, and let $`dt_j` be its
-coordinate time forms (`TauCeti.torusTimeForm p j`). The first integral homology of $`T^i` is
-$`\mathbb{Z}^i` ({name}`TauCeti.torusFirstHomologyEquiv`), the class of $`n` being that of the
-straight loop {forward_lean}`TauCeti.torusLoop p n` winding `n i` times around the $`i`-th circle.
-The period of $`dt_j` on this class is
+Let $`T^i`, the type {forward_lean}`∀ i, AddCircle (p i)`, be the torus with positive periods
+$`p(i)`, and let $`dt_j` be its coordinate time forms ({name}`TauCeti.torusTimeForm` applied to $`p`
+and $`j`). The first integral homology of $`T^i` is $`\mathbb{Z}^i`
+({name}`TauCeti.torusFirstHomologyEquiv`), the class of $`n` being that of the straight loop
+{forward_lean}`TauCeti.torusLoop p n` winding $`n(i)` times around the $`i`-th circle. The period of
+$`dt_j` on this class is
 
-`∮_n dt_j = n j * p j`
+$`\oint_n dt_j = n(j) \cdot p(j)`
 
 ({forward}`TauCeti.homologyPeriodHom_torusTimeForm_torusFirstHomologyEquiv_symm`). By the de Rham
 theorem in degree one ({name}`TauCeti.deRhamCohomology.homologyPeriodEquiv`) a de Rham class of
-degree one is the same as a homomorphism `H₁(Tⁱ; ℤ) → ℝ`, and such a homomorphism is the same as its
-values on the coordinate circles ({name}`TauCeti.torusFirstHomologyAddMonoidHomEquiv`). So the
-periods on the coordinate circles identify
+degree one is the same as a homomorphism $`H_1(T^i; \mathbb{Z}) \to \mathbb{R}`, and such a
+homomorphism is the same as its values on the coordinate circles
+({name}`TauCeti.torusFirstHomologyAddMonoidHomEquiv`). So the periods on the coordinate circles
+identify
 
-`H¹_dR(Tⁱ) ≃ₗ[ℝ] ℝⁱ` ({forward}`TauCeti.deRhamCohomology.torusPeriodEquiv`),
+$`H^1_{dR}(T^i) \simeq_{\mathbb{R}} \mathbb{R}^i`
+({forward}`TauCeti.deRhamCohomology.torusPeriodEquiv`),
 
-with $`[dt_j]` going to `p j` times the $`j`-th standard basis vector and the family $`v` coming
-from the class `∑ j, (v j / p j) [dt_j]`, and *the first Betti number of the torus $`T^i` is the
-number of circles* ({forward}`TauCeti.finrank_deRhamCohomology_torus_one`). For the two-torus this
-is $`b_1(T^2) = 2`.
+with $`[dt_j]` going to $`p(j)` times the $`j`-th standard basis vector and the family $`v` coming
+from the class $`\sum_j (v(j) / p(j)) [dt_j]`, and *the first Betti number of the torus $`T^i` is
+the number of circles* ({forward}`TauCeti.finrank_deRhamCohomology_torus_one`). For the two-torus
+this is $`b_1(T^2) = 2`.
 
 ## Main definitions
 
-* `TauCeti.deRhamCohomology.torusPeriodEquiv p`: the periods on the coordinate circles, a linear
-  equivalence `H¹_dR(Tⁱ) ≃ₗ[ℝ] ℝⁱ`.
+* {forward}`TauCeti.deRhamCohomology.torusPeriodEquiv` applied to $`p`: the periods on the
+  coordinate circles, a linear equivalence $`H^1_{dR}(T^i) \simeq_{\mathbb{R}} \mathbb{R}^i`.
 
 ## Main results
 
@@ -47,14 +50,15 @@ is $`b_1(T^2) = 2`.
   the class of $`n \in \mathbb{Z}^i` is its integral around the straight loop
   {forward_lean}`TauCeti.torusLoop p n`.
 * {forward}`TauCeti.pathClassIntegral_torusTimeForm_torusLoop_single`: the integral of $`dt_j`
-  around the $`i`-th coordinate circle is `p i` if $`i = j` and $`0` otherwise.
+  around the $`i`-th coordinate circle is $`p(i)` if $`i = j` and $`0` otherwise.
 * {forward}`TauCeti.homologyPeriodHom_torusTimeForm_torusFirstHomologyEquiv_symm`: the period of
   $`dt_j` on the class of $`n` is $`n(j) \cdot p(j)`.
 * {forward}`TauCeti.deRhamCohomology.torusPeriodEquiv_mk_torusTimeClosedForm`: the class $`[dt_j]`
-  has periods `p j` around the $`j`-th circle and $`0` around the others.
+  has periods $`p(j)` around the $`j`-th circle and $`0` around the others.
 * {forward}`TauCeti.deRhamCohomology.torusPeriodEquiv_symm_apply`: the class with periods $`v` is
-  `∑ j, (v j / p j) [dt_j]`.
-* {forward}`TauCeti.finrank_deRhamCohomology_torus_one`: `dim H¹_dR(Tⁱ)` is the number of circles.
+  $`\sum_j (v(j) / p(j)) [dt_j]`.
+* {forward}`TauCeti.finrank_deRhamCohomology_torus_one`: $`\dim H^1_{dR}(T^i)` is the number of
+  circles.
 
 ## References
 
@@ -75,7 +79,7 @@ namespace TauCeti
 variable {ι : Type} [Fintype ι] (p : ι → ℝ) [∀ i, Fact (0 < p i)]
 
 /-- The period of a $`1`-form on the class of $`n \in \mathbb{Z}^i` in the first homology of the
-torus is its integral around the straight loop {lean}`TauCeti.torusLoop p n`, which winds `n i`
+torus is its integral around the straight loop {lean}`TauCeti.torusLoop p n`, which winds $`n(i)`
 times around the $`i`-th circle. -/
 theorem homologyPeriodHom_torusFirstHomologyEquiv_symm (hp : ∀ i, p i ≠ 0)
     {F : Type} [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
@@ -137,9 +141,10 @@ namespace deRhamCohomology
 
 variable [DecidableEq ι]
 
-/-- *The first de Rham cohomology of a torus.* The periods around the coordinate circles
-identify `H¹_dR(Tⁱ)` with $`\mathbb{R}^i`: this is the de Rham theorem in degree one
-({name}`TauCeti.deRhamCohomology.homologyPeriodEquiv`) followed by `Hom(H₁(Tⁱ; ℤ), ℝ) ≃ ℝⁱ`
+/-- *The first de Rham cohomology of a torus.* The periods around the coordinate circles identify
+$`H^1_{dR}(T^i)` with $`\mathbb{R}^i`: this is the de Rham theorem in degree one
+({name}`TauCeti.deRhamCohomology.homologyPeriodEquiv`) followed by
+$`\operatorname{Hom}(H_1(T^i; \mathbb{Z}), \mathbb{R}) \simeq \mathbb{R}^i`
 ({name}`TauCeti.torusFirstHomologyAddMonoidHomEquiv`). -/
 def torusPeriodEquiv :
     deRhamCohomology (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)) (∀ i, AddCircle (p i)) 1 ≃ₗ[ℝ]
@@ -178,7 +183,8 @@ theorem torusPeriodEquiv_mk_torusTimeClosedForm (j : ι) :
   · simp
   · simp [hij]
 
-/-- The class with periods {lean}`v` around the coordinate circles is `∑ j, (v j / p j) [dt_j]`. -/
+/-- The class with periods {lean}`v` around the coordinate circles is
+$`\sum_j (v(j) / p(j)) [dt_j]`. -/
 @[simp]
 theorem torusPeriodEquiv_symm_apply (v : ι → ℝ) :
     (torusPeriodEquiv p).symm v = ∑ j, (v j / p j) • mk _ 1 (torusTimeClosedForm p j) := by

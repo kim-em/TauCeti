@@ -8,20 +8,24 @@ module
 public import TauCeti.Geometry.Manifold.DifferentialOperator.PrincipalSymbol.Section
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.ComplexModule
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Extension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Geometric principal symbols under complexification
 
-Let `D : Γ(V) → Γ(W)` be a real differential operator of order at most `m` between smooth real
-vector bundles, and `P : Γ(ℂ ⊗ V) → Γ(ℂ ⊗ W)` a differential operator of order at most `m`
-between the complexified bundles which agrees with `D` on the real sections: `P (1 ⊗ s) = 1 ⊗ D s`
-(for instance the complexification `ContMDiffSection.complexifyLinearMap D`). Since the real
-inclusion `s ↦ 1 ⊗ s` commutes with multiplication by real functions, it intertwines the iterated
-commutators of `P` and of `D` with any real function, hence their geometric principal symbols:
+Let $`D : \Gamma(V) \to \Gamma(W)` be a real differential operator of order at most $`m` between
+smooth real vector bundles, and $`P : \Gamma(\mathbb{C} \otimes V) \to \Gamma(\mathbb{C} \otimes W)`
+a differential operator of order at most $`m` between the complexified bundles which agrees with
+$`D` on the real sections: $`P (1 \otimes s) = 1 \otimes D s` (for instance the complexification
+{name}`ContMDiffSection.complexifyLinearMap` of $`D`). Since the real inclusion $`s \mapsto 1 \otimes s`
+commutes with multiplication by real functions, it intertwines the iterated commutators of $`P` and
+of $`D` with any real function, hence their geometric principal symbols:
 
-`σ_geom(P)(ξ) (1 ⊗ v) = 1 ⊗ σ_geom(D)(ξ) v`
+$`\sigma_{\mathrm{geom}}(P)(\xi)(1 \otimes v) = 1 \otimes \sigma_{\mathrm{geom}}(D)(\xi)(v)`
 
-(`TauCeti.sectionPrincipalSymbol_one_tmul_of_intertwining`).
+({forward}`TauCeti.sectionPrincipalSymbol_one_tmul_of_intertwining`).
 -/
 
 public noncomputable section
@@ -46,8 +50,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 local notation "Γℂ⟮" F ", " V "⟯" => Cₛ^∞⟮I; Complexification F, fun x ↦ ℂ ⊗[ℝ] V x⟯
 
-/-- The real inclusion of fibres intertwines the geometric principal symbols of order `m` if the
-real inclusion of sections intertwines the operators. -/
+/-- The real inclusion of fibres intertwines the geometric principal symbols of order {lean}`m` if
+the real inclusion of sections intertwines the operators. -/
 theorem sectionPrincipalSymbol_one_tmul_of_intertwining {m : ℕ}
     {D : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; G, W⟯ m}
     {P : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Γℂ⟮F, V⟯ Γℂ⟮G, W⟯ m}

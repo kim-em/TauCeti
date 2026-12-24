@@ -8,31 +8,34 @@ module
 public import TauCeti.Geometry.Manifold.DifferentialForm.Chart
 public import TauCeti.Geometry.Manifold.Boundary.Basic
 public import Mathlib.Topology.Maps.Proper.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Topological support of rough differential forms
 
-This file establishes how the topological support of a rough differential form behaves under
-scalar multiplication, pullback, exterior differentiation and finite decompositions.
-Pullback along a continuous open map with invertible derivative carries the support to its
-preimage.
-A form supported in the source of an open partial homeomorphism `e` and agreeing there with the
-pullback of `φ` along a map that coincides with `e` on that source has its support carried by `e`
-into that of `φ`, and compact when the support of `φ` is compact and lies in the target of `e`.
-Locality of the exterior derivative
-preserves support and compact support without any regularity assumption. A rough form is a dependent
-function whose fibre at `x` is
-`TangentSpace I x [⋀^Fin k]→L[ℝ] F`, so Mathlib's `tsupport` is used with the model-space codomain
-`E [⋀^Fin k]→L[ℝ] F` supplied explicitly.
+This file establishes how the topological support of a rough differential form behaves under scalar
+multiplication, pullback, exterior differentiation and finite decompositions. Pullback along a
+continuous open map with invertible derivative carries the support to its preimage. A form supported
+in the source of an open partial homeomorphism $`e` and agreeing there with the pullback of
+$`\varphi` along a map that coincides with $`e` on that source has its support carried by $`e` into
+that of $`\varphi`, and compact when the support of $`\varphi` is compact and lies in the target of
+$`e`. Locality of the exterior derivative preserves support and compact support without any
+regularity assumption. A rough form is a dependent function whose fibre at $`x` is the space of
+continuous alternating $`\mathbb{R}`-multilinear maps in $`k` arguments from {name}`TangentSpace`
+$`I` $`x` to $`F`, so Mathlib's {name}`tsupport` is used with the model-space codomain the space of
+continuous alternating $`\mathbb{R}`-multilinear maps in $`k` arguments from $`E` to $`F` supplied
+explicitly.
 
 Weights summing to one on the support of a form give a finite form decomposition.
 Extension by zero in a chart preserves compact support when the form is supported inside that
 chart; on its target the extension has the same germ within the model range.
 
-The restriction of a rough form to a set `s`, extended by zero (`TauCeti.RoughForm.indicator`), has
-support in both the support of the form and the closure of `s`, and pulls back along any map to
-the restriction of the pulled back form to the preimage of `s`
-(`TauCeti.RoughForm.mpullback_indicator`).
+The restriction of a rough form to a set $`s`, extended by zero
+({forward}`TauCeti.RoughForm.indicator`), has support in both the support of the form and the
+closure of $`s`, and pulls back along any map to the restriction of the pulled back form to the
+preimage of $`s` ({forward}`TauCeti.RoughForm.mpullback_indicator`).
 -/
 
 public section
@@ -106,7 +109,7 @@ theorem tsupport_cast [IsTopologicalAddGroup F] {m n : ℕ} (h : m = n) (φ : Ro
 end SMul
 
 /-- A point lies in the support of a rough form, taken with the model-space codomain
-`E [⋀^Fin k]→L[ℝ] F`, exactly when the form is nonzero in the tangent fibre there. -/
+{lean}`E [⋀^Fin k]→L[ℝ] F`, exactly when the form is nonzero in the tangent fibre there. -/
 theorem mem_support_iff {φ : RoughForm I X F k} {x : X} :
     x ∈ support (M := E [⋀^Fin k]→L[ℝ] F) φ ↔ φ x ≠ 0 :=
   Iff.rfl
@@ -175,19 +178,19 @@ theorem tsupport_mpullback_eq_preimage [ContinuousAdd F] [ContinuousConstSMul �
 
 section Indicator
 
-/-- The restriction of a rough form to a set `s`, extended by zero: it agrees with `ω` at the
-points of `s` and vanishes at the others. -/
+/-- The restriction of a rough form to a set {lean}`s`, extended by zero: it agrees with {lean}`ω`
+at the points of {lean}`s` and vanishes at the others. -/
 def indicator (s : Set X) (ω : RoughForm I X F k) : RoughForm I X F k :=
   (s.indicator (ω : X → E [⋀^Fin k]→L[ℝ] F) : X → E [⋀^Fin k]→L[ℝ] F)
 
-/-- The restriction of `ω` to `s` is the indicator function of `s` applied to the underlying
-function of `ω`. -/
+/-- The restriction of {lean}`ω` to {lean}`s` is the indicator function of {lean}`s` applied to the
+underlying function of {lean}`ω`. -/
 theorem indicator_def (s : Set X) (ω : RoughForm I X F k) :
     ω.indicator s = (s.indicator (ω : X → E [⋀^Fin k]→L[ℝ] F) : X → E [⋀^Fin k]→L[ℝ] F) :=
   (rfl)
 
-/-- The restriction of `ω` to `s` takes the value `ω x` at the points `x` of `s` and `0` at the
-others. -/
+/-- The restriction of {lean}`ω` to {lean}`s` takes the value {lean}`ω x` at the points {lean}`x` of
+{lean}`s` and $`0` at the others. -/
 theorem indicator_apply (s : Set X) (ω : RoughForm I X F k) (x : X) [Decidable (x ∈ s)] :
     ω.indicator s x = if x ∈ s then ω x else 0 :=
   Set.indicator_apply (M := E [⋀^Fin k]→L[ℝ] F) s ω x
@@ -226,7 +229,8 @@ theorem indicator_smul [ContinuousConstSMul ℝ F] (s : Set X) (c : ℝ) (ω : R
   -- continuous addition; scaling by `c` fixes `0`, which is all the indicator needs.
   Set.indicator_comp_of_zero (M := E [⋀^Fin k]→L[ℝ] F) (g := (c • ·)) (by ext; simp)
 
-/-- The support of the restriction of `ω` to `s` is the part of the support of `ω` in `s`. -/
+/-- The support of the restriction of {lean}`ω` to {lean}`s` is the part of the support of {lean}`ω`
+in {lean}`s`. -/
 @[simp]
 theorem support_indicator (s : Set X) (ω : RoughForm I X F k) :
     Function.support (M := E [⋀^Fin k]→L[ℝ] F) (ω.indicator s) =
@@ -239,13 +243,13 @@ theorem tsupport_indicator_subset (s : Set X) (ω : RoughForm I X F k) :
       _root_.tsupport (α := E [⋀^Fin k]→L[ℝ] F) ω :=
   closure_mono ((support_indicator s ω).trans_subset inter_subset_right)
 
-/-- The support of a restriction to `s` is contained in the closure of `s`. -/
+/-- The support of a restriction to {lean}`s` is contained in the closure of {lean}`s`. -/
 theorem tsupport_indicator_subset_closure (s : Set X) (ω : RoughForm I X F k) :
     _root_.tsupport (α := E [⋀^Fin k]→L[ℝ] F) (ω.indicator s) ⊆ closure s :=
   closure_mono (Set.support_indicator_subset (M := E [⋀^Fin k]→L[ℝ] F))
 
-/-- Pulling back the restriction of a form to `s` gives the restriction of the pulled back form to
-the preimage of `s`. -/
+/-- Pulling back the restriction of a form to {lean}`s` gives the restriction of the pulled back
+form to the preimage of {lean}`s`. -/
 theorem mpullback_indicator [ContinuousAdd F] [ContinuousConstSMul ℝ F]
     (f : X → Y) (s : Set Y) (ω : RoughForm I' Y F k) :
     mpullback I I' f (ω.indicator s) = (mpullback I I' f ω).indicator (f ⁻¹' s) := by
@@ -274,9 +278,9 @@ variable {E H X E' H' Y F : Type*}
   [AddCommGroup F] [Module ℝ F] [TopologicalSpace F] [ContinuousAdd F] [ContinuousConstSMul ℝ F]
   {k : ℕ} (e : OpenPartialHomeomorph X Y) {f : X → Y}
 
-/-- Let `e` be an open partial homeomorphism agreeing with a map `f` on its source. A form `ψ`
-supported in the source of `e` that agrees there with `f^*φ` has its support carried by `e` into
-the support of `φ`. -/
+/-- Let {lean}`e` be an open partial homeomorphism agreeing with a map {lean}`f` on its source. A
+form {lean}`ψ` supported in the source of {lean}`e` that agrees there with $`f^*\varphi` has its
+support carried by {lean}`e` into the support of {lean}`φ`. -/
 theorem mapsTo_tsupport_of_eq_mpullback (hfe : EqOn f e e.source) {φ : RoughForm I' Y F k}
     {ψ : RoughForm I X F k} (hψ : _root_.tsupport (α := E [⋀^Fin k]→L[ℝ] F) ψ ⊆ e.source)
     (hψφ : ∀ x ∈ e.source, ψ x = mpullback I I' f φ x) :
@@ -288,10 +292,10 @@ theorem mapsTo_tsupport_of_eq_mpullback (hfe : EqOn f e e.source) {φ : RoughFor
   have hφz' : φ (f z) = 0 := by rw [hfe hzs]; exact hφz
   exact hz ((hψφ z hzs).trans (mpullback_apply_eq_zero hφz'))
 
-/-- Let `e` be an open partial homeomorphism agreeing with a map `f` on its source, and let `φ` be
-a form with compact support in the target of `e`. A form `ψ` supported in the source of `e` that
-agrees there with `f^*φ` has compact support: a closed subset of the image of the support of `φ`
-under the inverse of `e`. -/
+/-- Let {lean}`e` be an open partial homeomorphism agreeing with a map {lean}`f` on its source, and
+let {lean}`φ` be a form with compact support in the target of {lean}`e`. A form {lean}`ψ` supported
+in the source of {lean}`e` that agrees there with $`f^*\varphi` has compact support: a closed subset
+of the image of the support of {lean}`φ` under the inverse of {lean}`e`. -/
 theorem isCompact_tsupport_of_eq_mpullback (hfe : EqOn f e e.source) {φ : RoughForm I' Y F k}
     {ψ : RoughForm I X F k} (hφ : IsCompact (_root_.tsupport (α := E' [⋀^Fin k]→L[ℝ] F) φ))
     (hφt : _root_.tsupport (α := E' [⋀^Fin k]→L[ℝ] F) φ ⊆ e.target)
@@ -302,10 +306,10 @@ theorem isCompact_tsupport_of_eq_mpullback (hfe : EqOn f e e.source) {φ : Rough
     (_root_.isClosed_tsupport (α := E [⋀^Fin k]→L[ℝ] F) _)
     fun x hx ↦ ⟨e x, e.mapsTo_tsupport_of_eq_mpullback hfe hψ hψφ hx, e.left_inv (hψ hx)⟩
 
-/-- Let `e` be an open partial homeomorphism agreeing with a map `f` on its source, and let `φ` be
-a form with compact support in the target of `e`. On a Hausdorff space, a form `ψ` vanishing off the
-source of `e` and agreeing there with `f^*φ`, such as `f^*φ` extended by zero off the source, is
-supported in the source of `e`. -/
+/-- Let {lean}`e` be an open partial homeomorphism agreeing with a map {lean}`f` on its source, and
+let {lean}`φ` be a form with compact support in the target of {lean}`e`. On a Hausdorff space, a
+form {lean}`ψ` vanishing off the source of {lean}`e` and agreeing there with $`f^*\varphi`, such as
+$`f^*\varphi` extended by zero off the source, is supported in the source of {lean}`e`. -/
 theorem tsupport_subset_source_of_eq_mpullback [T2Space X] (hfe : EqOn f e e.source)
     {φ : RoughForm I' Y F k} {ψ : RoughForm I X F k}
     (hφ : IsCompact (_root_.tsupport (α := E' [⋀^Fin k]→L[ℝ] F) φ))

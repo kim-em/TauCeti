@@ -12,6 +12,8 @@ public import Mathlib.Geometry.Manifold.PartitionOfUnity
 public import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
 import TauCeti.Topology.PartitionOfUnity.Basic
 
+set_option doc.verso true
+
 /-!
 # Finite smooth localization in oriented charts
 

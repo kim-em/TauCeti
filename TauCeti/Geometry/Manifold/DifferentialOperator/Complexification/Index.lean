@@ -7,17 +7,23 @@ module
 
 public import TauCeti.Algebra.Module.LinearMap.Index
 public import TauCeti.Geometry.Manifold.DifferentialOperator.Complexification.Section
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The index of a complexified operator on sections
 
-Let `D : Γ(V) → Γ(W)` be a real-linear operator between the smooth sections of real vector
-bundles and `D_ℂ : Γ(ℂ ⊗ V) → Γ(ℂ ⊗ W)` its complexification
-(`ContMDiffSection.complexifyLinearMap`). Through the identifications of the sections of `ℂ ⊗ V`
-and `ℂ ⊗ W` with `ℂ ⊗ Γ(V)` and `ℂ ⊗ Γ(W)` (`ContMDiffSection.complexificationEquiv`), `D_ℂ` is the
-base change of `D` (`ContMDiffSection.complexifyLinearMap_eq_arrowCongr`). So its kernel is
-`ℂ ⊗ ker D`, its cokernel is `ℂ ⊗ coker D`, and `D_ℂ` has the same index `dim ker - dim coker` as
-`D` (`ContMDiffSection.index_complexifyLinearMap`). This is how index statements for elliptic
+Let $`D : \Gamma(V) \to \Gamma(W)` be a real-linear operator between the smooth sections of real
+vector bundles and $`D_{\mathbb{C}} : \Gamma(\mathbb{C} \otimes V) \to \Gamma(\mathbb{C} \otimes W)`
+its complexification ({name}`ContMDiffSection.complexifyLinearMap`). Through the identifications of
+the sections of $`\mathbb{C} \otimes V` and $`\mathbb{C} \otimes W` with
+$`\mathbb{C} \otimes \Gamma(V)` and $`\mathbb{C} \otimes \Gamma(W)`
+({name}`ContMDiffSection.complexificationEquiv`), $`D_{\mathbb{C}}` is the base change of $`D`
+({forward}`ContMDiffSection.complexifyLinearMap_eq_arrowCongr`). So its kernel is
+$`\mathbb{C} \otimes \ker D`, its cokernel is $`\mathbb{C} \otimes \operatorname{coker}(D)`, and
+$`D_{\mathbb{C}}` has the same index $`\dim \ker - \dim \operatorname{coker}` as $`D`
+({forward}`ContMDiffSection.index_complexifyLinearMap`). This is how index statements for elliptic
 operators between complex bundles, applied to the complexification of a real elliptic operator,
 become statements about the real operator.
 -/
@@ -47,17 +53,17 @@ namespace ContMDiffSection
 
 variable (D : Cₛ^r⟮I; F, V⟯ →ₗ[ℝ] Cₛ^r'⟮I; G, W⟯)
 
-/-- The complexification of `D` is its base change `ℂ ⊗ D`, read on the sections of the
-complexified bundles. -/
+/-- The complexification of {lean}`D` is its base change $`\mathbb{C} \otimes D`, read on the
+sections of the complexified bundles. -/
 theorem complexifyLinearMap_eq_arrowCongr :
     complexifyLinearMap D = (complexificationEquiv I F r V).arrowCongr
       (complexificationEquiv I G r' W) (D.baseChange ℂ) := by
   refine (eq_complexifyLinearMap_iff.2 fun s ↦ ?_).symm
   simp [LinearEquiv.arrowCongr_apply, complexificationEquiv_tmul_eq_smul]
 
-/-- **The complexification of an operator on sections has the same index**
-`dim ker - dim coker` as the operator: the complex dimensions of the kernel and cokernel of the
-complexification are the real dimensions of those of the operator. -/
+/-- *The complexification of an operator on sections has the same index*
+$`\dim \ker - \dim \operatorname{coker}` as the operator: the complex dimensions of the kernel and
+cokernel of the complexification are the real dimensions of those of the operator. -/
 @[simp]
 theorem index_complexifyLinearMap : (complexifyLinearMap D).index = D.index := by
   rw [complexifyLinearMap_eq_arrowCongr, LinearMap.index_arrowCongr, LinearMap.index_baseChange]

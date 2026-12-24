@@ -7,20 +7,25 @@ module
 
 public import TauCeti.Geometry.Manifold.DifferentialForm.Integration.BoundarylessStokes
 public import TauCeti.Geometry.Manifold.DifferentialForm.Wedge.Leibniz
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integration by parts against a cutoff
 
-On an oriented boundaryless manifold, a form `α` and a compactly supported C¹ function `φ`
-satisfy `∫ dφ ∧ α = -∫ φ dα` if `α` is locally C¹ at every point of `tsupport φ` and `φ dα`
-is integrable. Stokes applies to the globally C¹, compactly supported form `φ α`.
-This permits forms whose regularity is only known near the support of the cutoff.
+On an oriented boundaryless manifold, a form $`\alpha` and a compactly supported C¹ function
+$`\varphi` satisfy $`\int d\varphi \wedge \alpha = -\int \varphi \, d\alpha` if $`\alpha` is locally
+C¹ at every point of $`\operatorname{tsupport}(\varphi)` and $`\varphi \, d\alpha` is integrable.
+Stokes applies to the globally C¹, compactly supported form $`\varphi \alpha`. This permits forms
+whose regularity is only known near the support of the cutoff.
 
-The file also records the elementary facts about `dψ ∧ β` used with such cutoffs: it vanishes
-where `ψ` is locally constant, hence off `tsupport ψ`, and it is continuous where `β` is. On a
-closed oriented `(k + 1)`-manifold, cutoffs `ψ p` around a finite set `Z` give
-`∫ (1 - ∑ ψ p) f = ∑ ∫ dψ p ∧ η` for a `k`-form `η` that is `C¹` with `dη = f` off `Z`
-(`TauCeti.integralTopForm_one_sub_sum_smul_eq_sum`).
+The file also records the elementary facts about $`d\psi \wedge \beta` used with such cutoffs: it
+vanishes where $`\psi` is locally constant, hence off $`\operatorname{tsupport}(\psi)`, and it is
+continuous where $`\beta` is. On a closed oriented $`(k + 1)`-manifold, cutoffs $`\psi p` around a
+finite set $`Z` give $`\int (1 - \sum_p \psi_p) f = \sum_p \int d\psi_p \wedge \eta` for a $`k`-form
+$`\eta` that is $`C^1` with $`d\eta = f` off $`Z`
+({forward}`TauCeti.integralTopForm_one_sub_sum_smul_eq_sum`).
 -/
 
 public section
@@ -41,10 +46,11 @@ section
 variable [FiniteDimensional ℝ E] [IsManifold I ∞ M] [T2Space M]
   [SigmaCompactSpace M] [BoundarylessManifold I M] {k : ℕ}
 
-/-- **Integration by parts against a cutoff.** A `k`-form `α` on an oriented boundaryless
-`(k + 1)`-manifold satisfies `∫ dφ ∧ α = -∫ φ dα` for every compactly supported C¹ function `φ`,
-assuming `α` is locally C¹ at every point of `tsupport φ` and `φ dα` is integrable. The cast
-identifies the degree `1 + k` of the wedge with `k + 1`. -/
+/-- *Integration by parts against a cutoff.* A {lean}`k`-form {lean}`α` on an oriented boundaryless
+$`(k + 1)`-manifold satisfies $`\int d\varphi \wedge \alpha = -\int \varphi \, d\alpha` for every
+compactly supported C¹ function {lean}`φ`, assuming {lean}`α` is locally C¹ at every point of
+{lean}`tsupport φ` and $`\varphi \, d\alpha` is integrable. The cast identifies the degree $`1 + k`
+of the wedge with $`k + 1`. -/
 theorem integralTopForm_mextDeriv_ofFunction_wedge_eq_neg
     (o : Manifold.Orientation I M (Fin (k + 1))) {α : RoughForm I M ℝ k} {φ : M → ℝ}
     (hα : ∀ x ∈ tsupport φ, ContMDiffAt I (I.prod 𝓘(ℝ, E [⋀^Fin k]→L[ℝ] ℝ)) 1
@@ -94,7 +100,8 @@ theorem integralTopForm_mextDeriv_ofFunction_wedge_eq_neg
 
 end
 
-/-- Where `ψ` is locally constant, `dψ ∧ β` vanishes, for every form `β`. -/
+/-- Where {lean}`ψ` is locally constant, $`d\psi \wedge \beta` vanishes, for every form {lean}`β`.
+-/
 theorem mextDeriv_ofFunction_wedge_apply_eq_zero {ψ : M → ℝ} {y : M}
     (h : ∀ᶠ y' in 𝓝 y, ψ y' = ψ y) {l : ℕ} (β : RoughForm I M ℝ l) :
     (mextDeriv (RoughForm.ofFunction I ψ)).wedge β y = 0 := by
@@ -104,7 +111,7 @@ theorem mextDeriv_ofFunction_wedge_apply_eq_zero {ψ : M → ℝ} {y : M}
   rw [RoughForm.wedge_def, RoughForm.wedgeWith_apply', hdψ,
     ContinuousAlternatingMap.pairedWedge_zero_left]
 
-/-- `dψ ∧ β` vanishes off the support of `ψ`. -/
+/-- $`d\psi \wedge \beta` vanishes off the support of {lean}`ψ`. -/
 theorem tsupport_mextDeriv_ofFunction_wedge_subset (ψ : M → ℝ) {l : ℕ} (β : RoughForm I M ℝ l) :
     _root_.tsupport (α := E [⋀^Fin (1 + l)]→L[ℝ] ℝ)
       ((mextDeriv (RoughForm.ofFunction I ψ)).wedge β) ⊆ tsupport ψ := by
@@ -113,8 +120,8 @@ theorem tsupport_mextDeriv_ofFunction_wedge_subset (ψ : M → ℝ) {l : ℕ} (�
   filter_upwards [notMem_tsupport_iff_eventuallyEq.mp h] with y' hy'
   rw [hy', image_eq_zero_of_notMem_tsupport h, Pi.zero_apply]
 
-/-- `dψ ∧ β` is continuous when `ψ` is `C¹`, provided that at every point either `ψ` is locally
-constant or `β` is continuous. -/
+/-- $`d\psi \wedge \beta` is continuous when {lean}`ψ` is $`C^1`, provided that at every point
+either {lean}`ψ` is locally constant or {lean}`β` is continuous. -/
 theorem isSmoothForm_mextDeriv_ofFunction_wedge [IsManifold I 2 M] {ψ : M → ℝ}
     (hψ : ContMDiff I 𝓘(ℝ) 1 ψ) {l : ℕ} {β : RoughForm I M ℝ l}
     (h : ∀ y, (∀ᶠ y' in 𝓝 y, ψ y' = ψ y) ∨
@@ -133,8 +140,8 @@ theorem isSmoothForm_mextDeriv_ofFunction_wedge [IsManifold I 2 M] {ψ : M → �
     exact ((IsSmoothForm.continuous_mextDeriv (isSmoothForm_ofFunction_iff.2 hψ)).contMDiff
       y).wedgeWith_form _ hβ
 
-/-- For differentiable functions `ψ i`, the differential of `1 - ∑ ψ i` wedged with a form `β`
-is `-∑ dψ i ∧ β`. -/
+/-- For differentiable functions $`\psi i`, the differential of $`1 - \sum_i \psi i` wedged with a
+form {lean}`β` is $`-\sum_i d\psi i \wedge \beta`. -/
 theorem mextDeriv_ofFunction_one_sub_sum_wedge {ι : Type*} (s : Finset ι) {ψ : ι → M → ℝ}
     (hψ : ∀ i ∈ s, MDifferentiable I 𝓘(ℝ) (ψ i)) {l : ℕ} (β : RoughForm I M ℝ l) :
     (mextDeriv (RoughForm.ofFunction I (1 - ∑ i ∈ s, ψ i : M → ℝ))).wedge β =
@@ -167,11 +174,12 @@ section
 variable [FiniteDimensional ℝ E] [IsManifold I ∞ M] [T2Space M]
   [SigmaCompactSpace M] [BoundarylessManifold I M] {k : ℕ}
 
-/-- **Stokes' theorem away from finitely many points.** On a closed oriented `(k + 1)`-manifold,
-let `η` be a `k`-form which is `C¹` off a finite set `Z`, with `dη = f` there, for a `C¹`
-`(k + 1)`-form `f`, and let `ψ p`, `p ∈ Z`, be `C¹` functions with `∑ ψ p = 1` near `Z` and
-`dψ p ∧ η` continuous. Then `∫ (1 - ∑ ψ p) f = ∑ ∫ dψ p ∧ η`. The cast identifies the degree
-`1 + k` of the wedge with `k + 1`. -/
+/-- *Stokes' theorem away from finitely many points.* On a closed oriented $`(k + 1)`-manifold, let
+{lean}`η` be a {lean}`k`-form which is $`C^1` off a finite set {lean}`Z`, with $`d\eta = f` there,
+for a $`C^1` $`(k + 1)`-form {lean}`f`, and let $`\psi p`, $`p \in Z`, be $`C^1` functions with
+$`\sum_p \psi p = 1` near {lean}`Z` and $`d\psi p \wedge \eta` continuous. Then
+$`\int (1 - \sum_p \psi_p) f = \sum_p \int d\psi_p \wedge \eta`. The cast identifies the degree
+$`1 + k` of the wedge with $`k + 1`. -/
 theorem integralTopForm_one_sub_sum_smul_eq_sum [CompactSpace M]
     (o : Manifold.Orientation I M (Fin (k + 1))) {f : RoughForm I M ℝ (k + 1)}
     (hf : IsSmoothForm I 1 f) {Z : Finset M} {η : RoughForm I M ℝ k}

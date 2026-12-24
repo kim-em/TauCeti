@@ -9,64 +9,77 @@ public import TauCeti.Geometry.Manifold.DifferentialForm.Flow.Eulerian
 public import TauCeti.Geometry.Manifold.DifferentialForm.Pullback.Product
 public import TauCeti.Geometry.Manifold.Instances.AddCircle
 import TauCeti.Topology.Algebra.Module.Alternating.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Forms on `S¹ × Y` pulled back from `Y`
+# Forms on $`S^1 \times Y` pulled back from $`Y`
 
-Let `Y` be a boundaryless manifold and `X = AddCircle p × Y`, with the unit vector field
-`∂ₛ = (1, 0)` of the circle factor. The rotations `(s, y) ↦ (s + [t], y)` of the circle factor
-move every point with velocity `∂ₛ`. A form `α` on `X` is the pullback of a form on `Y` when it is
-basic for the projection `pr₂`:
+Let $`Y` be a boundaryless manifold and $`X = \operatorname{AddCircle}(p) \times Y`, with the unit
+vector field $`\partial_s = (1, 0)` of the circle factor. The rotations
+$`(s, y) \mapsto (s + [t], y)` of the circle factor move every point with velocity $`\partial_s`. A
+form $`\alpha` on $`X` is the pullback of a form on $`Y` when it is basic for the projection
+$`pr_2`:
 
-* a differentiable form `α` is invariant under every rotation `(s, y) ↦ (s + c, y)` exactly when
-  its Lie derivative `L_{∂ₛ} α` vanishes
-  (`TauCeti.forall_mpullback_prodMap_add_right_eq_iff_mlieDerivForm_eq_zero`), since the
-  rotations form an isotopy whose velocity field is `∂ₛ`;
-* hence a differentiable form of positive degree with `ι_{∂ₛ} α = 0` and `L_{∂ₛ} α = 0` is the
-  pullback `pr₂^* β` of its restriction `β` to any slice `{c} × Y`
-  (`TauCeti.mpullback_snd_mpullback_prodMk_addCircle_of_mlieDerivForm_eq_zero`, with the smooth
-  version `TauCeti.SmoothForm.mpullback_snd_mpullback_prodMk_of_mlieDerivForm_eq_zero`), and a
-  smooth form of positive degree is a pullback from `Y` exactly when these two conditions hold
-  (`TauCeti.SmoothForm.exists_mpullback_snd_eq_iff`);
-* for a closed form the invariance follows from `ι_{∂ₛ} α = 0` by Cartan's formula
-  `L_{∂ₛ} α = ι_{∂ₛ} dα + d ι_{∂ₛ} α = 0`, so a smooth closed form is the pullback of a closed
-  form on `Y` exactly when `ι_{∂ₛ} α = 0`
-  (`TauCeti.SmoothForm.exists_isClosed_and_mpullback_snd_eq_iff_interior_eq_zero`). That form is
-  unique, since pullback along `pr₂` is injective (`TauCeti.SmoothForm.mpullback_snd_injective`);
-* without any closedness or smoothness, a two-form with `ι_{∂ₛ} α = 0` pulls back to zero along
-  the map `(s, t) ↦ (s, γ t)`, for every differentiable curve `γ` of `Y`, such as a loop
-  (`TauCeti.mpullback_prodMap_id_eq_zero_of_interior_eq_zero`): the derivative of this map takes
-  values in the span of `∂ₛ` and of one vector tangent to `Y`, on which `α` vanishes.
+* a differentiable form $`\alpha` is invariant under every rotation $`(s, y) \mapsto (s + c, y)`
+  exactly when its Lie derivative $`L_{\partial_s} \alpha` vanishes
+  ({forward}`TauCeti.forall_mpullback_prodMap_add_right_eq_iff_mlieDerivForm_eq_zero`), since the
+  rotations form an isotopy whose velocity field is $`\partial_s`;
+* hence a differentiable form of positive degree with $`\iota_{\partial_s} \alpha = 0` and
+  $`L_{\partial_s} \alpha = 0` is the pullback $`pr_2^* \beta` of its restriction $`\beta` to any
+  slice $`\{c\} \times Y`
+  ({forward}`TauCeti.mpullback_snd_mpullback_prodMk_addCircle_of_mlieDerivForm_eq_zero`, with the
+  smooth version
+  {forward}`TauCeti.SmoothForm.mpullback_snd_mpullback_prodMk_of_mlieDerivForm_eq_zero`), and a
+  smooth form of positive degree is a pullback from $`Y` exactly when these two conditions hold
+  ({forward}`TauCeti.SmoothForm.exists_mpullback_snd_eq_iff`);
+* for a closed form the invariance follows from $`\iota_{\partial_s} \alpha = 0` by Cartan's formula
+  $`L_{\partial_s} \alpha = \iota_{\partial_s} d\alpha + d \iota_{\partial_s} \alpha = 0`, so a
+  smooth closed form is the pullback of a closed form on $`Y` exactly when
+  $`\iota_{\partial_s} \alpha = 0`
+  ({forward}`TauCeti.SmoothForm.exists_isClosed_and_mpullback_snd_eq_iff_interior_eq_zero`). That
+  form is unique, since pullback along $`pr_2` is injective
+  ({name}`TauCeti.SmoothForm.mpullback_snd_injective`);
+* without any closedness or smoothness, a two-form with $`\iota_{\partial_s} \alpha = 0` pulls back
+  to zero along the map $`(s, t) \mapsto (s, \gamma t)`, for every differentiable curve $`\gamma` of
+  $`Y`, such as a loop ({forward}`TauCeti.mpullback_prodMap_id_eq_zero_of_interior_eq_zero`): the
+  derivative of this map takes values in the span of $`\partial_s` and of one vector tangent to
+  $`Y`, on which $`\alpha` vanishes.
 
-The closed case is the last step of the energy argument for the unperturbed Seiberg–Witten
-equations on a product `X = S¹ × Y` of a circle with a three-manifold, with the product metric.
-There the integrated energy identity forces the curvature of a solution to satisfy
-`ι_{∂ₛ} F_A = 0` when `⟨c₁(L)², [X]⟩ ≥ 0`. The real two-form `i F_A` is closed by the Bianchi
-identity, so it is the pullback of a closed two-form on `Y`, and the real first Chern class of the
-determinant line `L` is pulled back from `Y`. The energy identity itself is not proved here.
+The closed case is the last step of the energy argument for the unperturbed Seiberg–Witten equations
+on a product $`X = S^1 \times Y` of a circle with a three-manifold, with the product metric. There
+the integrated energy identity forces the curvature of a solution to satisfy
+$`\iota_{\partial_s} F_A = 0` when $`\langle c_1(L)^2, [X]\rangle \ge 0`. The real two-form $`i F_A`
+is closed by the Bianchi identity, so it is the pullback of a closed two-form on $`Y`, and the real
+first Chern class of the determinant line $`L` is pulled back from $`Y`. The energy identity itself
+is not proved here.
 
 ## Main results
 
-* `TauCeti.forall_mpullback_prodMap_add_right_eq_iff_mlieDerivForm_eq_zero`: a differentiable
-  form is invariant under the rotations of the circle factor exactly when `L_{∂ₛ} α = 0`.
-* `TauCeti.mpullback_snd_mpullback_prodMk_addCircle_of_mlieDerivForm_eq_zero`: if a
-  differentiable form satisfies `ι_{∂ₛ} α = 0` and `L_{∂ₛ} α = 0`, then `α` is the pullback along
-  `pr₂` of its restriction to any slice `{c} × Y`;
-  `TauCeti.SmoothForm.mpullback_snd_mpullback_prodMk_of_mlieDerivForm_eq_zero` is the smooth
-  version.
-* `TauCeti.SmoothForm.exists_mpullback_snd_eq_iff`: a smooth form is a pullback along `pr₂`
-  exactly when `ι_{∂ₛ} α = 0` and `L_{∂ₛ} α = 0`.
-* `TauCeti.SmoothForm.mpullback_snd_mpullback_prodMk_of_interior_eq_zero`: a smooth closed form
-  with `ι_{∂ₛ} α = 0` is the pullback along `pr₂` of its restriction to any slice.
-* `TauCeti.SmoothForm.exists_isClosed_and_mpullback_snd_eq_iff_interior_eq_zero`: a smooth
-  closed form is pulled back from a closed form on `Y` exactly when `ι_{∂ₛ} α = 0`.
-* `TauCeti.mpullback_prodMap_id_eq_zero_of_interior_eq_zero`: a two-form with `ι_{∂ₛ} α = 0`
-  pulls back to zero along the map `(s, t) ↦ (s, γ t)`, for every differentiable curve `γ` of `Y`,
-  in particular on the torus over a loop.
+* {forward}`TauCeti.forall_mpullback_prodMap_add_right_eq_iff_mlieDerivForm_eq_zero`: a
+  differentiable form is invariant under the rotations of the circle factor exactly when
+  $`L_{\partial_s} \alpha = 0`.
+* {forward}`TauCeti.mpullback_snd_mpullback_prodMk_addCircle_of_mlieDerivForm_eq_zero`: if a
+  differentiable form satisfies $`\iota_{\partial_s} \alpha = 0` and $`L_{\partial_s} \alpha = 0`,
+  then $`\alpha` is the pullback along $`pr_2` of its restriction to any slice $`\{c\} \times Y`;
+  {forward}`TauCeti.SmoothForm.mpullback_snd_mpullback_prodMk_of_mlieDerivForm_eq_zero` is the
+  smooth version.
+* {forward}`TauCeti.SmoothForm.exists_mpullback_snd_eq_iff`: a smooth form is a pullback along
+  $`pr_2` exactly when $`\iota_{\partial_s} \alpha = 0` and $`L_{\partial_s} \alpha = 0`.
+* {forward}`TauCeti.SmoothForm.mpullback_snd_mpullback_prodMk_of_interior_eq_zero`: a smooth closed
+  form with $`\iota_{\partial_s} \alpha = 0` is the pullback along $`pr_2` of its restriction to any
+  slice.
+* {forward}`TauCeti.SmoothForm.exists_isClosed_and_mpullback_snd_eq_iff_interior_eq_zero`: a smooth
+  closed form is pulled back from a closed form on $`Y` exactly when
+  $`\iota_{\partial_s} \alpha = 0`.
+* {forward}`TauCeti.mpullback_prodMap_id_eq_zero_of_interior_eq_zero`: a two-form with
+  $`\iota_{\partial_s} \alpha = 0` pulls back to zero along the map $`(s, t) \mapsto (s, \gamma t)`,
+  for every differentiable curve $`\gamma` of $`Y`, in particular on the torus over a loop.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, second edition, Graduate Texts in
+* John M. Lee, _Introduction to Smooth Manifolds_, second edition, Graduate Texts in
   Mathematics 218, Springer, 2013, Chapter 12 (Lie derivatives and invariance under flows) and
   Theorem 14.35 (Cartan's formula).
 * J. W. Morgan, *The Seiberg–Witten equations and applications to the topology of smooth
@@ -89,7 +102,7 @@ variable {E H Y F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topologic
 /-! ### Invariance under the rotations of the circle factor -/
 
 variable (Y p) in
-/-- The rotation of the circle factor of `AddCircle p × Y` by `[u]`, as an equivalence. -/
+/-- The rotation of the circle factor of {lean}`AddCircle p × Y` by $`[u]`, as an equivalence. -/
 private def rotation (u : ℝ) : AddCircle p × Y ≃ AddCircle p × Y :=
   (Equiv.addRight (u : AddCircle p)).prodCongr (Equiv.refl Y)
 
@@ -120,8 +133,8 @@ private theorem contMDiff_rotation_symm :
   exact ((contMDiff_snd.fst).add
     ((AddCircle.contMDiff_coe p 2).comp (contMDiff_fst.neg))).prodMk contMDiff_snd.snd
 
-/-- The Eulerian velocity field of the rotations is the unit field `∂ₛ = (1, 0)` of the circle
-factor. -/
+/-- The Eulerian velocity field of the rotations is the unit field $`\partial_s = (1, 0)` of the
+circle factor. -/
 private theorem eulerianField_rotation (t : ℝ) :
     eulerianField (𝓘(ℝ).prod I) (rotation Y p) t = fun _ ↦ ((1 : ℝ), (0 : E)) := by
   funext y
@@ -138,7 +151,7 @@ private theorem eulerianField_rotation (t : ℝ) :
   rw [h.mfderiv]
   exact hc
 
-/-- A rotation-invariant form has the same restriction to every slice `{s} × Y`. -/
+/-- A rotation-invariant form has the same restriction to every slice $`\{s\} \times Y`. -/
 private theorem mpullback_prodMk_eq_of_forall_mpullback_eq
     {α : RoughForm (𝓘(ℝ).prod I) (AddCircle p × Y) F k}
     (hα : ∀ c : AddCircle p,
@@ -157,9 +170,9 @@ section Rotation
 
 variable [I.Boundaryless] [IsManifold I 2 Y]
 
-/-- **Rotation invariance.** A differentiable form on `AddCircle p × Y` is invariant under every
-rotation `(s, y) ↦ (s + c, y)` of the circle factor exactly when its Lie derivative along the unit
-field `∂ₛ = (1, 0)` of the circle factor vanishes. -/
+/-- *Rotation invariance.* A differentiable form on {lean}`AddCircle p × Y` is invariant under every
+rotation $`(s, y) \mapsto (s + c, y)` of the circle factor exactly when its Lie derivative along the
+unit field $`\partial_s = (1, 0)` of the circle factor vanishes. -/
 theorem forall_mpullback_prodMap_add_right_eq_iff_mlieDerivForm_eq_zero
     {α : RoughForm (𝓘(ℝ).prod I) (AddCircle p × Y) F k}
     (hα : MDifferentiable (𝓘(ℝ).prod I) ((𝓘(ℝ).prod I).prod 𝓘(ℝ, (ℝ × E) [⋀^Fin k]→L[ℝ] F))
@@ -184,9 +197,10 @@ theorem forall_mpullback_prodMap_add_right_eq_iff_mlieDerivForm_eq_zero
   obtain ⟨u, rfl⟩ := QuotientAddGroup.mk_surjective c
   rw [hst u 0, h0, mpullback_id]
 
-/-- **Descent.** If a differentiable form `α` on `AddCircle p × Y` has vanishing contraction with
-and vanishing Lie derivative along the unit field `∂ₛ = (1, 0)` of the circle factor, then `α` is
-the pullback along the projection to `Y` of its restriction to any slice `{c} × Y`. -/
+/-- *Descent.* If a differentiable form {lean}`α` on {lean}`AddCircle p × Y` has vanishing
+contraction with and vanishing Lie derivative along the unit field $`\partial_s = (1, 0)` of the
+circle factor, then {lean}`α` is the pullback along the projection to {lean}`Y` of its restriction
+to any slice $`\{c\} \times Y`. -/
 theorem mpullback_snd_mpullback_prodMk_addCircle_of_mlieDerivForm_eq_zero
     {α : RoughForm (𝓘(ℝ).prod I) (AddCircle p × Y) F (k + 1)}
     (hα : MDifferentiable (𝓘(ℝ).prod I)
@@ -200,15 +214,16 @@ theorem mpullback_snd_mpullback_prodMk_addCircle_of_mlieDerivForm_eq_zero
 
 end Rotation
 
-/-! ### Descent along the projection to `Y` -/
+/-! ### Descent along the projection to $`Y` -/
 
 namespace SmoothForm
 
 variable [I.Boundaryless] [IsManifold I 2 Y]
 
-/-- **Descent.** If a smooth form `α` on `AddCircle p × Y` has vanishing contraction with and
-vanishing Lie derivative along the unit field `∂ₛ = (1, 0)` of the circle factor, then `α` is the
-pullback along the projection to `Y` of its restriction to any slice `{c} × Y`. -/
+/-- *Descent.* If a smooth form {lean}`α` on {lean}`AddCircle p × Y` has vanishing contraction with
+and vanishing Lie derivative along the unit field $`\partial_s = (1, 0)` of the circle factor, then
+{lean}`α` is the pullback along the projection to {lean}`Y` of its restriction to any slice
+$`\{c\} \times Y`. -/
 theorem mpullback_snd_mpullback_prodMk_of_mlieDerivForm_eq_zero
     {α : SmoothForm (𝓘(ℝ).prod I) (AddCircle p × Y) F (k + 1)}
     (hL : mlieDerivForm (fun _ ↦ ((1 : ℝ), (0 : E))) α.val = 0)
@@ -222,9 +237,9 @@ theorem mpullback_snd_mpullback_prodMk_of_mlieDerivForm_eq_zero
   exact TauCeti.mpullback_snd_mpullback_prodMk_addCircle_of_mlieDerivForm_eq_zero
     α.mdifferentiable hL hι c
 
-/-- **Pullbacks from `Y`.** A smooth form of positive degree on `AddCircle p × Y` is the pullback
-of a smooth form on `Y` along the projection exactly when its contraction with and its Lie
-derivative along the unit field `∂ₛ = (1, 0)` of the circle factor vanish. -/
+/-- *Pullbacks from {lean}`Y`.* A smooth form of positive degree on {lean}`AddCircle p × Y` is the
+pullback of a smooth form on {lean}`Y` along the projection exactly when its contraction with and
+its Lie derivative along the unit field $`\partial_s = (1, 0)` of the circle factor vanish. -/
 theorem exists_mpullback_snd_eq_iff {α : SmoothForm (𝓘(ℝ).prod I) (AddCircle p × Y) F (k + 1)} :
     (∃ β : SmoothForm I Y F (k + 1), mpullback Prod.snd contMDiff_snd β = α) ↔
       RoughForm.interior (I := 𝓘(ℝ).prod I) (M := AddCircle p × Y) (F := F)
@@ -245,9 +260,10 @@ theorem exists_mpullback_snd_eq_iff {α : SmoothForm (𝓘(ℝ).prod I) (AddCirc
     -- `Prod.snd ∘ Prod.map (· + c) id` is `Prod.snd` by definition.
     rfl
 
-/-- On `AddCircle p × Y`, a smooth closed form `α` whose contraction with `∂ₛ = (1, 0)` vanishes is
-the pullback along the second projection of its restriction to any slice `{θ} × Y`:
-`α = pr₂^* (ι_θ^* α)`. By Cartan's formula, `L_{∂ₛ} α = d ι_{∂ₛ} α = 0`. -/
+/-- On {lean}`AddCircle p × Y`, a smooth closed form {lean}`α` whose contraction with
+$`\partial_s = (1, 0)` vanishes is the pullback along the second projection of its restriction to
+any slice $`\{\theta\} \times Y`: $`\alpha = pr_2^* (\iota_\theta^* \alpha)`. By Cartan's formula,
+$`L_{\partial_s} \alpha = d \iota_{\partial_s} \alpha = 0`. -/
 theorem mpullback_snd_mpullback_prodMk_of_interior_eq_zero
     {α : SmoothForm (𝓘(ℝ).prod I) (AddCircle p × Y) F (k + 1)} (hα : α.IsClosed)
     (hι : RoughForm.interior (I := 𝓘(ℝ).prod I) (M := AddCircle p × Y) (F := F)
@@ -269,10 +285,10 @@ theorem mpullback_snd_mpullback_prodMk_of_interior_eq_zero
   rw [TauCeti.mlieDerivForm_eq_mextDeriv_interior α.mdifferentiable hV ((isClosed_def _).1 hα), hι,
     mextDeriv_zero]
 
-/-- A smooth closed form `α` on `AddCircle p × Y` is the pullback of a closed smooth form on `Y`
-along the second projection exactly when its contraction with `∂ₛ = (1, 0)` vanishes. By
-`TauCeti.SmoothForm.mpullback_snd_injective`, that form is the only smooth form on `Y`, closed or
-not, whose pullback is `α`. -/
+/-- A smooth closed form {lean}`α` on {lean}`AddCircle p × Y` is the pullback of a closed smooth
+form on {lean}`Y` along the second projection exactly when its contraction with
+$`\partial_s = (1, 0)` vanishes. By {name}`TauCeti.SmoothForm.mpullback_snd_injective`, that form is
+the only smooth form on {lean}`Y`, closed or not, whose pullback is {lean}`α`. -/
 theorem exists_isClosed_and_mpullback_snd_eq_iff_interior_eq_zero
     {α : SmoothForm (𝓘(ℝ).prod I) (AddCircle p × Y) F (k + 1)} (hα : α.IsClosed) :
     (∃ β : SmoothForm I Y F (k + 1), β.IsClosed ∧ mpullback Prod.snd contMDiff_snd β = α) ↔
@@ -288,11 +304,12 @@ end SmoothForm
 
 /-! ### Pullback along curves -/
 
-/-- **A two-form without circle component vanishes on the surfaces swept by curves.** On
-`(ℝ / pℤ) × Y`, let `f` be a two-form whose contraction with the unit field `∂ₛ = (1, 0)` of the
-circle factor vanishes. For a differentiable curve `γ : N → Y` from a manifold `N` modelled on `ℝ`,
-such as a loop `ℝ / qℤ → Y`, the pullback of `f` along the map `(s, t) ↦ (s, γ t)` of
-`(ℝ / pℤ) × N` vanishes. -/
+/-- *A two-form without circle component vanishes on the surfaces swept by curves.* On
+$`(\mathbb{R} / p\mathbb{Z}) \times Y`, let {lean}`f` be a two-form whose contraction with the unit
+field $`\partial_s = (1, 0)` of the circle factor vanishes. For a differentiable curve
+$`\gamma : N \to Y` from a manifold {lean}`N` modelled on $`\mathbb{R}`, such as a loop
+$`\mathbb{R} / q\mathbb{Z} \to Y`, the pullback of {lean}`f` along the map
+$`(s, t) \mapsto (s, \gamma t)` of $`(\mathbb{R} / p\mathbb{Z}) \times N` vanishes. -/
 theorem mpullback_prodMap_id_eq_zero_of_interior_eq_zero
     {f : RoughForm (𝓘(ℝ).prod I) (AddCircle p × Y) F 2}
     (hι : RoughForm.interior (I := 𝓘(ℝ).prod I) (M := AddCircle p × Y) (F := F)

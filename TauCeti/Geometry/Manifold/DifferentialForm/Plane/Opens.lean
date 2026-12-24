@@ -16,46 +16,55 @@ import TauCeti.Geometry.Manifold.DifferentialForm.Opens.Wedge
 import TauCeti.Geometry.Manifold.DifferentialForm.Wedge.Leibniz
 import TauCeti.Geometry.Manifold.IsManifold.Basic
 import TauCeti.LinearAlgebra.Determinant.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Planar differential calculus on open subsets of `ℂ`
+# Planar differential calculus on open subsets of $`\mathbb{C}`
 
 This file develops the coordinate calculus for differential forms on an arbitrary open subset
-`U : TopologicalSpace.Opens ℂ`:
+$`U` of type {lean}`TopologicalSpace.Opens ℂ`:
 
-* **Pulled-back coordinate one-forms** (`TauCeti.mpullback_subtype_val_complexDx_eq_mextDeriv`,
-  `TauCeti.mpullback_subtype_val_complexDy_eq_mextDeriv`,
-  `TauCeti.mpullback_subtype_val_complexDz_eq_mextDeriv`,
-  `TauCeti.mpullback_subtype_val_complexDzBar_eq_mextDeriv`, their closedness
-  `TauCeti.mextDeriv_mpullback_subtype_val_complex*`, and regularity of planar `(1, 0)`/`(0, 1)`
-  forms `TauCeti.isSmoothForm_wedgeWith_ofFunction_mpullback_complexDz`,
-  `TauCeti.isSmoothForm_wedgeWith_ofFunction_mpullback_complexDzBar`): restrictions of
-  `dx, dy, dz, dbar z` to `U` are closed and equal the exterior derivatives of the restricted
-  coordinate functions. The iterated pullback of `dz` evaluates to the real derivative of a local
+* *Pulled-back coordinate one-forms*
+  ({forward}`TauCeti.mpullback_subtype_val_complexDx_eq_mextDeriv`,
+  {forward}`TauCeti.mpullback_subtype_val_complexDy_eq_mextDeriv`,
+  {forward}`TauCeti.mpullback_subtype_val_complexDz_eq_mextDeriv`,
+  {forward}`TauCeti.mpullback_subtype_val_complexDzBar_eq_mextDeriv`, their closedness
+  {forward}`TauCeti.mextDeriv_mpullback_subtype_val_complexDx`,
+  {forward}`TauCeti.mextDeriv_mpullback_subtype_val_complexDy`,
+  {forward}`TauCeti.mextDeriv_mpullback_subtype_val_complexDz`,
+  {forward}`TauCeti.mextDeriv_mpullback_subtype_val_complexDzBar`, and regularity of planar
+  $`(1, 0)`/$`(0, 1)` forms
+  {forward}`TauCeti.isSmoothForm_wedgeWith_ofFunction_mpullback_complexDz`,
+  {forward}`TauCeti.isSmoothForm_wedgeWith_ofFunction_mpullback_complexDzBar`): restrictions of
+  $`dx, dy, dz, d\bar{z}` to $`U` are closed and equal the exterior derivatives of the restricted
+  coordinate functions. The iterated pullback of $`dz` evaluates to the real derivative of a local
   ambient representative
-  (`TauCeti.Complex.mpullback_mpullback_subtype_val_complexDz_apply_one_eq_fderiv`).
-* **Coordinate differential decompositions** (`TauCeti.mextDeriv_ofFunction_opens_complex_real_eq`,
-  `TauCeti.mextDeriv_ofFunction_opens_complex_eq_wirtinger`): for any function on `U` with an
-  ambient representative, its exterior derivative decomposes along `dx, dy` and along `dz, dbar z`
-  without regularity assumptions.
-* **Canonical two-form coefficient** (`TauCeti.planarTwoFormCoeff`): every two-form `η` on `U` is
-  uniquely determined by its evaluation on the positive frame `(1, i)`
-  (`TauCeti.roughForm_two_eq_wedgeWith_complexDx_wedge_complexDy`,
-  `TauCeti.roughForm_two_eq_wedgeWith_complexDz_wedgeWith_complexDzBar`,
-  `TauCeti.planarTwoFormCoeff_injective`), and a `2`-form is `C^n` if and only if its coefficient
-  is `C^n` (`TauCeti.IsSmoothForm.contMDiff_planarTwoFormCoeff`,
-  `TauCeti.isSmoothForm_iff_contMDiff_planarTwoFormCoeff`).
-* **Exterior derivatives of planar one-forms**
-  (`TauCeti.planarTwoFormCoeff_mextDeriv_wedgeWith_complexDz`,
-  `TauCeti.planarTwoFormCoeff_mextDeriv_wedgeWith_complexDzBar`,
-  `TauCeti.planarTwoFormCoeff_mextDeriv_wedgeWith_complexDx_add_complexDy`): explicit coordinate
-  formulas for `d(g dz)`, `d(f dbar z)`, and `d(a dx + b dy)` in terms of Wirtinger and real
-  partial derivatives.
+  ({forward}`TauCeti.Complex.mpullback_mpullback_subtype_val_complexDz_apply_one_eq_fderiv`).
+* *Coordinate differential decompositions*
+  ({forward}`TauCeti.mextDeriv_ofFunction_opens_complex_real_eq`,
+  {forward}`TauCeti.mextDeriv_ofFunction_opens_complex_eq_wirtinger`): for any function on $`U` with
+  an ambient representative, its exterior derivative decomposes along $`dx, dy` and along
+  $`dz, d\bar{z}` without regularity assumptions.
+* *Canonical two-form coefficient* ({forward}`TauCeti.planarTwoFormCoeff`): every two-form $`\eta`
+  on $`U` is uniquely determined by its evaluation on the positive frame $`(1, i)`
+  ({forward}`TauCeti.roughForm_two_eq_wedgeWith_complexDx_wedge_complexDy`,
+  {forward}`TauCeti.roughForm_two_eq_wedgeWith_complexDz_wedgeWith_complexDzBar`,
+  {forward}`TauCeti.planarTwoFormCoeff_injective`), and a $`2`-form is $`C^n` if and only if its
+  coefficient is $`C^n` ({forward}`TauCeti.IsSmoothForm.contMDiff_planarTwoFormCoeff`,
+  {forward}`TauCeti.isSmoothForm_iff_contMDiff_planarTwoFormCoeff`).
+* *Exterior derivatives of planar one-forms*
+  ({forward}`TauCeti.planarTwoFormCoeff_mextDeriv_wedgeWith_complexDz`,
+  {forward}`TauCeti.planarTwoFormCoeff_mextDeriv_wedgeWith_complexDzBar`,
+  {forward}`TauCeti.planarTwoFormCoeff_mextDeriv_wedgeWith_complexDx_add_complexDy`): explicit
+  coordinate formulas for $`d(g\, dz)`, $`d(f\, d\bar{z})`, and $`d(a\, dx + b\, dy)` in terms of
+  Wirtinger and real partial derivatives.
 
 ## References
 
-* A. Rainer, *Advanced Complex Analysis*, §10 and Theorem 12.2.
-* L. Hörmander, *An Introduction to Complex Analysis in Several Variables*, 3rd ed.,
+* A. Rainer, _Advanced Complex Analysis_, §10 and Theorem 12.2.
+* L. Hörmander, _An Introduction to Complex Analysis in Several Variables_, 3rd ed.,
   North-Holland, 1990, Chapter I.
 -/
 
@@ -66,13 +75,14 @@ open scoped ContDiff Manifold ComplexConjugate Topology
 
 namespace TauCeti
 
-/-! ### Coordinate one-forms pulled back to an open subset `U ⊆ ℂ` -/
+/-! ### Coordinate one-forms pulled back to an open subset $`U \subseteq \mathbb{C}` -/
 
 section OpenCoords
 
 variable (U : Opens ℂ)
 
-/-- On an open subset `U ⊆ ℂ`, the pullback of `dx` is `d(Re ∘ ι)`. -/
+/-- On an open subset $`U \subseteq \mathbb{C}`, the pullback of $`dx` is
+$`d(\operatorname{Re} \circ \iota)`. -/
 theorem mpullback_subtype_val_complexDx_eq_mextDeriv :
     mpullback 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) (Subtype.val : U → ℂ) SmoothForm.complexDx.val =
       mextDeriv (RoughForm.ofFunction 𝓘(ℝ, ℂ) fun z : U ↦ (z : ℂ).re) := by
@@ -81,7 +91,8 @@ theorem mpullback_subtype_val_complexDx_eq_mextDeriv :
     (contMDiff_subtypeVal.mdifferentiable one_ne_zero)
     ((contMDiff_iff_contDiff.2 (Complex.reCLM.contDiff (n := 1))).mdifferentiable one_ne_zero)
 
-/-- On an open subset `U ⊆ ℂ`, the pullback of `dy` is `d(Im ∘ ι)`. -/
+/-- On an open subset $`U \subseteq \mathbb{C}`, the pullback of $`dy` is
+$`d(\operatorname{Im} \circ \iota)`. -/
 theorem mpullback_subtype_val_complexDy_eq_mextDeriv :
     mpullback 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) (Subtype.val : U → ℂ) SmoothForm.complexDy.val =
       mextDeriv (RoughForm.ofFunction 𝓘(ℝ, ℂ) fun z : U ↦ (z : ℂ).im) := by
@@ -90,7 +101,7 @@ theorem mpullback_subtype_val_complexDy_eq_mextDeriv :
     (contMDiff_subtypeVal.mdifferentiable one_ne_zero)
     ((contMDiff_iff_contDiff.2 (Complex.imCLM.contDiff (n := 1))).mdifferentiable one_ne_zero)
 
-/-- On an open subset `U ⊆ ℂ`, the pullback of `dz` is `d ι`. -/
+/-- On an open subset $`U \subseteq \mathbb{C}`, the pullback of $`dz` is $`d \iota`. -/
 theorem mpullback_subtype_val_complexDz_eq_mextDeriv :
     mpullback 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) (Subtype.val : U → ℂ) SmoothForm.complexDz.val =
       mextDeriv (RoughForm.ofFunction 𝓘(ℝ, ℂ) (Subtype.val : U → ℂ)) := by
@@ -101,8 +112,8 @@ theorem mpullback_subtype_val_complexDz_eq_mextDeriv :
 namespace Complex
 
 /-- For a map between planar open sets, the pointwise pullback of the restricted coordinate
-form `SmoothForm.complexDz` evaluates on a tangent vector as the real derivative of a local
-ambient representative `A`. -/
+form {name}`SmoothForm.complexDz` evaluates on a tangent vector as the real derivative of a local
+ambient representative {lean}`A`. -/
 theorem mpullback_mpullback_subtype_val_complexDz_apply_one_eq_fderiv
     {U V : Opens ℂ} (f : U → V) {A : ℂ → ℂ} {x : U}
     (hA : (Subtype.val ∘ f) =ᶠ[𝓝 x] (A ∘ Subtype.val))
@@ -125,7 +136,8 @@ theorem mpullback_mpullback_subtype_val_complexDz_apply_one_eq_fderiv
 
 end Complex
 
-/-- On an open subset `U ⊆ ℂ`, the pullback of `dbar z` is `d(conj ∘ ι)`. -/
+/-- On an open subset $`U \subseteq \mathbb{C}`, the pullback of $`\operatorname{dbar}(z)` is
+$`d(\operatorname{conj} \circ \iota)`. -/
 theorem mpullback_subtype_val_complexDzBar_eq_mextDeriv :
     mpullback 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) (Subtype.val : U → ℂ) SmoothForm.complexDzBar.val =
       mextDeriv (RoughForm.ofFunction 𝓘(ℝ, ℂ) fun z : U ↦ conj (z : ℂ)) := by
@@ -135,7 +147,7 @@ theorem mpullback_subtype_val_complexDzBar_eq_mextDeriv :
     ((contMDiff_iff_contDiff.2
       ((Complex.conjCLE : ℂ →L[ℝ] ℂ).contDiff (n := 1))).mdifferentiable one_ne_zero)
 
-/-- On an open subset `U ⊆ ℂ`, the pullback of `dx` is closed. -/
+/-- On an open subset $`U \subseteq \mathbb{C}`, the pullback of $`dx` is closed. -/
 @[simp]
 theorem mextDeriv_mpullback_subtype_val_complexDx :
     mextDeriv (mpullback 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) (Subtype.val : U → ℂ) SmoothForm.complexDx.val) =
@@ -143,7 +155,7 @@ theorem mextDeriv_mpullback_subtype_val_complexDx :
   (SmoothForm.complexDx.isSmoothForm.of_le (by simp)).mextDeriv_mpullback_eq_zero
     SmoothForm.mextDeriv_complexDx contMDiff_subtypeVal
 
-/-- On an open subset `U ⊆ ℂ`, the pullback of `dy` is closed. -/
+/-- On an open subset $`U \subseteq \mathbb{C}`, the pullback of $`dy` is closed. -/
 @[simp]
 theorem mextDeriv_mpullback_subtype_val_complexDy :
     mextDeriv (mpullback 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) (Subtype.val : U → ℂ) SmoothForm.complexDy.val) =
@@ -151,7 +163,7 @@ theorem mextDeriv_mpullback_subtype_val_complexDy :
   (SmoothForm.complexDy.isSmoothForm.of_le (by simp)).mextDeriv_mpullback_eq_zero
     SmoothForm.mextDeriv_complexDy contMDiff_subtypeVal
 
-/-- On an open subset `U ⊆ ℂ`, the pullback of `dz` is closed. -/
+/-- On an open subset $`U \subseteq \mathbb{C}`, the pullback of $`dz` is closed. -/
 @[simp]
 theorem mextDeriv_mpullback_subtype_val_complexDz :
     mextDeriv (mpullback 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) (Subtype.val : U → ℂ) SmoothForm.complexDz.val) =
@@ -159,7 +171,8 @@ theorem mextDeriv_mpullback_subtype_val_complexDz :
   (SmoothForm.complexDz.isSmoothForm.of_le (by simp)).mextDeriv_mpullback_eq_zero
     SmoothForm.mextDeriv_complexDz contMDiff_subtypeVal
 
-/-- On an open subset `U ⊆ ℂ`, the pullback of `dbar z` is closed. -/
+/-- On an open subset $`U \subseteq \mathbb{C}`, the pullback of $`\operatorname{dbar}(z)` is
+closed. -/
 @[simp]
 theorem mextDeriv_mpullback_subtype_val_complexDzBar :
     mextDeriv (mpullback 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) (Subtype.val : U → ℂ) SmoothForm.complexDzBar.val) =
@@ -167,7 +180,8 @@ theorem mextDeriv_mpullback_subtype_val_complexDzBar :
   (SmoothForm.complexDzBar.isSmoothForm.of_le (by simp)).mextDeriv_mpullback_eq_zero
     SmoothForm.mextDeriv_complexDzBar contMDiff_subtypeVal
 
-/-- On an open subset `U ⊆ ℂ`, `g dz` is `C^n` whenever `g` is `C^n`. -/
+/-- On an open subset $`U \subseteq \mathbb{C}`, $`g\, dz` is $`C^n` whenever {lean}`g` is $`C^n`.
+-/
 theorem isSmoothForm_wedgeWith_ofFunction_mpullback_complexDz {U : Opens ℂ} {W : Type*}
     [NormedAddCommGroup W] [NormedSpace ℂ W] {n : WithTop ℕ∞} {g : U → W}
     (hg : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, W) n g) :
@@ -179,7 +193,9 @@ theorem isSmoothForm_wedgeWith_ofFunction_mpullback_complexDz {U : Opens ℂ} {W
     ((SmoothForm.complexDz_eq_const ▸ SmoothForm.isSmoothForm_const _ n).mpullback
       contMDiff_subtypeVal)
 
-/-- On an open subset `U ⊆ ℂ`, `f dbar z` is `C^n` whenever `f` is `C^n`. -/
+/-- On an open subset $`U \subseteq \mathbb{C}`, $`f\, d\bar{z}` is $`C^n` whenever {lean}`f` is
+$`C^n`.
+-/
 theorem isSmoothForm_wedgeWith_ofFunction_mpullback_complexDzBar {U : Opens ℂ} {W : Type*}
     [NormedAddCommGroup W] [NormedSpace ℂ W] {n : WithTop ℕ∞} {f : U → W}
     (hf : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, W) n f) :
@@ -203,14 +219,15 @@ private def planarCoordEquiv {U : Opens ℂ} (z : U) : TangentSpace 𝓘(ℝ, �
 
 end Helpers
 
-/-! ### Differential decompositions on an open subset `U ⊆ ℂ` -/
+/-! ### Differential decompositions on an open subset $`U \subseteq \mathbb{C}` -/
 
 section Differentials
 
-/-- Real coordinate differential decomposition on an open subset `U ⊆ ℂ`: for any function
-`v : U → F` into a real normed space `F` and any ambient representative `v' : ℂ → F` agreeing
-with `v` on `U`, `dv = (∂_x v') dx + (∂_y v') dy`. No regularity hypothesis is required for
-this identity of totalized derivatives. -/
+/-- Real coordinate differential decomposition on an open subset $`U \subseteq \mathbb{C}`: for any
+function $`v : U \to F` into a real normed space {lean}`F` and any ambient representative
+$`v' : \mathbb{C} \to F` agreeing with {lean}`v` on {lean}`U`,
+$`dv = (\partial_x v')\, dx + (\partial_y v')\, dy`. No regularity hypothesis is required for this
+identity of totalized derivatives. -/
 theorem mextDeriv_ofFunction_opens_complex_real_eq {U : Opens ℂ} {F : Type*}
     [NormedAddCommGroup F] [NormedSpace ℝ F] {v : U → F} {v' : ℂ → F}
     (hv : ∀ z : U, v' z = v z) :
@@ -233,10 +250,11 @@ theorem mextDeriv_ofFunction_opens_complex_real_eq {U : Opens ℂ} {F : Type*}
     ContinuousLinearEquiv.apply_symm_apply]
   exact (fderiv ℝ v' (z : ℂ)).apply_eq_re_smul_one_add_im_smul_I a
 
-/-- Complex Wirtinger differential decomposition on an open subset `U ⊆ ℂ`: for any function
-`u : U → W` into a complex normed space `W` and any ambient representative `u' : ℂ → W`
-agreeing with `u` on `U`, `du = (∂_z u') dz + (\bar∂ u') dbar z`. No regularity hypothesis is
-required. -/
+/-- Complex Wirtinger differential decomposition on an open subset $`U \subseteq \mathbb{C}`: for
+any function $`u : U \to W` into a complex normed space {lean}`W` and any ambient representative
+$`u' : \mathbb{C} \to W` agreeing with {lean}`u` on {lean}`U`,
+$`du = (\partial_z u')\, dz + (\bar\partial u')\, d\bar{z}`. No regularity hypothesis is required.
+-/
 theorem mextDeriv_ofFunction_opens_complex_eq_wirtinger {U : Opens ℂ} {W : Type*}
     [NormedAddCommGroup W] [NormedSpace ℂ W] {u : U → W} {u' : ℂ → W}
     (hu : ∀ z : U, u' z = u z) :
@@ -266,8 +284,9 @@ end Differentials
 
 section TwoFormCoeff
 
-/-- The canonical `dx ∧ dy` coefficient of a `2`-form `η` on an open subset `U ⊆ ℂ` with values
-in a real normed space `F`: the evaluation of `η` at the positive coordinate frame `(1, i)`. -/
+/-- The canonical $`dx \land dy` coefficient of a $`2`-form {lean}`η` on an open subset
+$`U \subseteq \mathbb{C}` with values in a real normed space {lean}`F`: the evaluation of {lean}`η`
+at the positive coordinate frame $`(1, i)`. -/
 def planarTwoFormCoeff {U : Opens ℂ} {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (η : RoughForm 𝓘(ℝ, ℂ) U F 2) (z : U) : F :=
   η z ![(Manifold.tangentSpaceOpenEquiv (I := 𝓘(ℝ, ℂ)) z).symm
@@ -275,8 +294,8 @@ def planarTwoFormCoeff {U : Opens ℂ} {F : Type*} [NormedAddCommGroup F] [Norme
     (Manifold.tangentSpaceOpenEquiv (I := 𝓘(ℝ, ℂ)) z).symm
       ((NormedSpace.fromTangentSpace (z : ℂ)).symm Complex.I)]
 
-/-- Evaluating `planarTwoFormCoeff η` at `z : U` applies `η z` to the positive coordinate frame
-`(1, i)`. -/
+/-- Evaluating {lean}`planarTwoFormCoeff η` at $`z : U` applies {lean}`η z` to the positive
+coordinate frame $`(1, i)`. -/
 theorem planarTwoFormCoeff_apply {U : Opens ℂ} {F : Type*}
     [NormedAddCommGroup F] [NormedSpace ℝ F] (η : RoughForm 𝓘(ℝ, ℂ) U F 2) (z : U) :
     planarTwoFormCoeff η z =
@@ -346,7 +365,7 @@ theorem planarTwoFormCoeff_smul {U : Opens ℂ} {R F : Type*} [Semiring R]
     planarTwoFormCoeff (c • η) z = c • planarTwoFormCoeff η z := by
   simp [planarTwoFormCoeff_apply]
 
-/-- Mapping coefficients commutes with extracting `planarTwoFormCoeff`. -/
+/-- Mapping coefficients commutes with extracting {name}`planarTwoFormCoeff`. -/
 @[simp]
 theorem planarTwoFormCoeff_mapCoeff {U : Opens ℂ} {F G : Type*}
     [NormedAddCommGroup F] [NormedSpace ℝ F] [NormedAddCommGroup G] [NormedSpace ℝ G]
@@ -354,7 +373,7 @@ theorem planarTwoFormCoeff_mapCoeff {U : Opens ℂ} {F G : Type*}
     planarTwoFormCoeff (RoughForm.mapCoeff L η) z = L (planarTwoFormCoeff η z) := by
   simp [planarTwoFormCoeff_apply]
 
-/-- Evaluating `(h dx ∧ dy)` at the positive coordinate frame recovers `h`. -/
+/-- Evaluating $`(h dx \land dy)` at the positive coordinate frame recovers {lean}`h`. -/
 @[simp]
 theorem planarTwoFormCoeff_wedgeWith_complexDx_wedge_complexDy {U : Opens ℂ} {F : Type*}
     [NormedAddCommGroup F] [NormedSpace ℝ F] (h : U → F) (z : U) :
@@ -366,8 +385,8 @@ theorem planarTwoFormCoeff_wedgeWith_complexDx_wedge_complexDy {U : Opens ℂ} {
   rw [planarTwoFormCoeff_wedgeWith_ofFunction_mpullback]
   simp
 
-/-- Every alternating two-form on `U ⊆ ℂ` with values in a real normed space `F` equals
-`(planarTwoFormCoeff η) dx ∧ dy`. -/
+/-- Every alternating two-form on $`U \subseteq \mathbb{C}` with values in a real normed space
+{lean}`F` equals $`(\operatorname{planarTwoFormCoeff}(\eta))(dx) \land dy`. -/
 theorem roughForm_two_eq_wedgeWith_complexDx_wedge_complexDy {U : Opens ℂ} {F : Type*}
     [NormedAddCommGroup F] [NormedSpace ℝ F] (η : RoughForm 𝓘(ℝ, ℂ) U F 2) :
     η = RoughForm.wedgeWith (ContinuousLinearMap.lsmul ℝ ℝ).flip
@@ -393,7 +412,8 @@ theorem roughForm_two_eq_wedgeWith_complexDx_wedge_complexDy {U : Opens ℂ} {F 
   rw [hb, ← planarTwoFormCoeff_eq_apply_symm]
   exact (planarTwoFormCoeff_wedgeWith_complexDx_wedge_complexDy (planarTwoFormCoeff η) z).symm
 
-/-- Two planar `2`-forms on `U ⊆ ℂ` agree iff their `dx ∧ dy` coefficients agree. -/
+/-- Two planar $`2`-forms on $`U \subseteq \mathbb{C}` agree iff their $`dx \land dy` coefficients
+agree. -/
 theorem planarTwoFormCoeff_injective {U : Opens ℂ} {F : Type*}
     [NormedAddCommGroup F] [NormedSpace ℝ F] :
     Function.Injective (planarTwoFormCoeff (U := U) (F := F)) := by
@@ -401,8 +421,8 @@ theorem planarTwoFormCoeff_injective {U : Opens ℂ} {F : Type*}
   rw [roughForm_two_eq_wedgeWith_complexDx_wedge_complexDy η₁,
     roughForm_two_eq_wedgeWith_complexDx_wedge_complexDy η₂, h]
 
-/-- Two planar `2`-forms on `U ⊆ ℂ` are equal if and only if their `dx ∧ dy` coefficients are
-equal. -/
+/-- Two planar $`2`-forms on $`U \subseteq \mathbb{C}` are equal if and only if their $`dx \land dy`
+coefficients are equal. -/
 @[simp]
 theorem planarTwoFormCoeff_inj {U : Opens ℂ} {F : Type*}
     [NormedAddCommGroup F] [NormedSpace ℝ F] {η₁ η₂ : RoughForm 𝓘(ℝ, ℂ) U F 2} :
@@ -422,8 +442,8 @@ theorem planarTwoFormCoeff_apply_eq_zero_iff {U : Opens ℂ} {F : Type*}
     simp
   · simp only [planarTwoFormCoeff_apply, h, FunLike.coe_zero, Pi.zero_apply]
 
-/-- A planar two-form evaluates on a pair of vectors `(v, w)` of `ℂ` as its `dx ∧ dy` coefficient
-times the determinant `v.re * w.im - w.re * v.im`. -/
+/-- A planar two-form evaluates on a pair of vectors $`(v, w)` of $`\mathbb{C}` as its
+$`dx \land dy` coefficient times the determinant {lean}`v.re * w.im - w.re * v.im`. -/
 theorem roughForm_two_apply_eq_smul_planarTwoFormCoeff {U : Opens ℂ} {F : Type*}
     [NormedAddCommGroup F] [NormedSpace ℝ F] (η : RoughForm 𝓘(ℝ, ℂ) U F 2) (z : U)
     (v w : ℂ) :
@@ -439,8 +459,8 @@ theorem roughForm_two_apply_eq_smul_planarTwoFormCoeff {U : Opens ℂ} {F : Type
 
 attribute [local instance] _root_.Complex.finrank_real_complex_fact
 
-/-- A planar two-form agrees at each point with the area form `dx ∧ dy` of `ℂ`
-(`Complex.orientation.volumeFormL`) scaled by its `dx ∧ dy` coefficient there. -/
+/-- A planar two-form agrees at each point with the area form $`dx \land dy` of $`\mathbb{C}`
+({lean}`Complex.orientation.volumeFormL`) scaled by its $`dx \land dy` coefficient there. -/
 theorem roughForm_two_apply_eq_smulRight_planarTwoFormCoeff {U : Opens ℂ} {F : Type*}
     [NormedAddCommGroup F] [NormedSpace ℝ F] (η : RoughForm 𝓘(ℝ, ℂ) U F 2) (z : U) :
     η z = Complex.orientation.volumeFormL.smulRight (planarTwoFormCoeff η z) := by
@@ -456,7 +476,8 @@ theorem roughForm_two_apply_eq_smulRight_planarTwoFormCoeff {U : Opens ℂ} {F :
       (congrArg (· • planarTwoFormCoeff η z) hdet.symm)).trans
       (ContinuousAlternatingMap.smulRight_apply _ _ v).symm)
 
-/-- Evaluating `(h dz ∧ dbar z)` at the positive coordinate frame gives `-2i • h`. -/
+/-- Evaluating $`(h(dz) \land \operatorname{dbar}(z))` at the positive coordinate frame gives
+$`-2i \cdot h`. -/
 @[simp]
 theorem planarTwoFormCoeff_wedgeWith_complexDz_wedgeWith_complexDzBar {U : Opens ℂ} {W : Type*}
     [NormedAddCommGroup W] [NormedSpace ℂ W] (h : U → W) (z : U) :
@@ -469,8 +490,9 @@ theorem planarTwoFormCoeff_wedgeWith_complexDz_wedgeWith_complexDzBar {U : Opens
   rw [planarTwoFormCoeff_wedgeWith_ofFunction_mpullback]
   simp [SmoothForm.complexDz_wedgeWith_complexDzBar_apply]
 
-/-- Every alternating two-form on `U ⊆ ℂ` with values in a complex normed space `W` equals
-`((-2i)⁻¹ • planarTwoFormCoeff η) dz ∧ dbar z`. -/
+/-- Every alternating two-form on $`U \subseteq \mathbb{C}` with values in a complex normed space
+{lean}`W` equals $`((-2i)^{-1} \cdot c)\, dz \wedge d\bar{z}` where $`c` is
+{lean}`planarTwoFormCoeff η`. -/
 theorem roughForm_two_eq_wedgeWith_complexDz_wedgeWith_complexDzBar {U : Opens ℂ} {W : Type*}
     [NormedAddCommGroup W] [NormedSpace ℂ W] (η : RoughForm 𝓘(ℝ, ℂ) U W 2) :
     η = RoughForm.wedgeWith (ContinuousLinearMap.lsmul ℝ ℂ).flip
@@ -484,7 +506,8 @@ theorem roughForm_two_eq_wedgeWith_complexDz_wedgeWith_complexDzBar {U : Opens �
   rw [planarTwoFormCoeff_wedgeWith_complexDz_wedgeWith_complexDzBar, smul_smul,
     mul_inv_cancel₀ (by simp [Complex.I_ne_zero]), one_smul]
 
-/-- A `C^n` planar `2`-form on an open subset `U ⊆ ℂ` has a `C^n` coefficient function. -/
+/-- A $`C^n` planar $`2`-form on an open subset $`U \subseteq \mathbb{C}` has a $`C^n` coefficient
+function. -/
 theorem IsSmoothForm.contMDiff_planarTwoFormCoeff {U : Opens ℂ} {F : Type*}
     [NormedAddCommGroup F] [NormedSpace ℝ F] {n : WithTop ℕ∞}
     {η : RoughForm 𝓘(ℝ, ℂ) U F 2} (hη : IsSmoothForm 𝓘(ℝ, ℂ) n η) :
@@ -505,8 +528,8 @@ theorem IsSmoothForm.contMDiff_planarTwoFormCoeff {U : Opens ℂ} {F : Type*}
     rfl
   exact hfn ▸ hcomp.contMDiff_comp_subtypeVal
 
-/-- A planar `2`-form on an open subset `U ⊆ ℂ` is `C^n` if and only if its canonical `dx ∧ dy`
-coefficient is `C^n`. -/
+/-- A planar $`2`-form on an open subset $`U \subseteq \mathbb{C}` is $`C^n` if and only if its
+canonical $`dx \land dy` coefficient is $`C^n`. -/
 theorem isSmoothForm_iff_contMDiff_planarTwoFormCoeff {U : Opens ℂ} {F : Type*}
     [NormedAddCommGroup F] [NormedSpace ℝ F] {n : WithTop ℕ∞}
     {η : RoughForm 𝓘(ℝ, ℂ) U F 2} :
@@ -565,9 +588,9 @@ private theorem planarTwoFormCoeff_mextDeriv_wedgeWith_of_isClosed {U : Opens �
     Function.comp_def, Fin.cast_eq_self, RoughForm.wedgeWith_apply_one_one,
     hderiv, hα_eval]
 
-/-- For a differentiable function `g : U → W` into a complex normed space `W` with ambient
-representative `g' : ℂ → W`, the `dx ∧ dy` coefficient of `d(g dz)` at `z` is
-`2i • \bar∂ g'(z)`. -/
+/-- For a differentiable function $`g : U \to W` into a complex normed space {lean}`W` with ambient
+representative $`g' : \mathbb{C} \to W`, the $`dx \land dy` coefficient of $`d(g\, dz)` at {lean}`z`
+is $`2i \cdot \bar\partial g'(z)`. -/
 theorem planarTwoFormCoeff_mextDeriv_wedgeWith_complexDz {U : Opens ℂ} {W : Type*}
     [NormedAddCommGroup W] [NormedSpace ℂ W] {g : U → W} {g' : ℂ → W}
     (hg_eq : ∀ z : U, g' z = g z) {z : U}
@@ -587,9 +610,9 @@ theorem planarTwoFormCoeff_mextDeriv_wedgeWith_complexDz {U : Opens ℂ} {W : Ty
     show (2 * Complex.I) * ((2⁻¹ : ℂ) * Complex.I) = -1 by ring_nf; simp [Complex.I_sq]]
   module
 
-/-- For a differentiable function `f : U → W` into a complex normed space `W` with ambient
-representative `f' : ℂ → W`, the `dx ∧ dy` coefficient of `d(f dbar z)` at `z` is
-`-2i • ∂_z f'(z)`. -/
+/-- For a differentiable function $`f : U \to W` into a complex normed space {lean}`W` with ambient
+representative $`f' : \mathbb{C} \to W`, the $`dx \land dy` coefficient of $`d(f\, d\bar{z})` at
+{lean}`z` is $`-2i \cdot \partial_z f'(z)`. -/
 theorem planarTwoFormCoeff_mextDeriv_wedgeWith_complexDzBar {U : Opens ℂ} {W : Type*}
     [NormedAddCommGroup W] [NormedSpace ℂ W] {f : U → W} {f' : ℂ → W}
     (hf_eq : ∀ z : U, f' z = f z) {z : U}
@@ -649,9 +672,9 @@ private theorem mextDeriv_add_wedgeWith_ofFunction_mpullback {U : Opens ℂ}
     (differentiableWithinAt_inChartAt_wedgeWith_ofFunction_mpullback B₁ hf₁ α₁)
     (differentiableWithinAt_inChartAt_wedgeWith_ofFunction_mpullback B₂ hf₂ α₂)
 
-/-- For differentiable functions `a, b : U → F` into a real normed space `F` with ambient
-representatives `a', b' : ℂ → F`, the `dx ∧ dy` coefficient of `d(a dx + b dy)` at `z` is
-`∂_x b'(z) - ∂_y a'(z)`. -/
+/-- For differentiable functions $`a, b : U \to F` into a real normed space {lean}`F` with ambient
+representatives $`a', b' : \mathbb{C} \to F`, the $`dx \land dy` coefficient of
+$`d(a\, dx + b\, dy)` at {lean}`z` is $`\partial_x b'(z) - \partial_y a'(z)`. -/
 theorem planarTwoFormCoeff_mextDeriv_wedgeWith_complexDx_add_complexDy {U : Opens ℂ}
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {a b : U → F} {a' b' : ℂ → F}
     (ha_eq : ∀ z : U, a' z = a z) (hb_eq : ∀ z : U, b' z = b z)

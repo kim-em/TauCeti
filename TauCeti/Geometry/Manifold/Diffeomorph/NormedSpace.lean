@@ -7,32 +7,37 @@ module
 
 public import Mathlib.Geometry.Manifold.Diffeomorph
 import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Elementary diffeomorphisms of a normed space
 
-The map `x ↦ a - x` of a normed space `E` is a diffeomorphism of `E`, of any smoothness, which is
-its own inverse (`Diffeomorph.subLeft`, the smooth counterpart of `Equiv.subLeft`). On the real
-line, `Diffeomorph.subLeft 1` is the reflection `t ↦ 1 - t` exchanging `0` and `1`.
+The map $`x \mapsto a - x` of a normed space $`E` is a diffeomorphism of $`E`, of any smoothness,
+which is its own inverse ({forward}`Diffeomorph.subLeft`, the smooth counterpart of
+{name}`Equiv.subLeft`). On the real line, {forward}`Diffeomorph.subLeft` applied to $`1` is the
+reflection $`t \mapsto 1 - t` exchanging $`0` and $`1`.
 
 A continuous linear equivalence of normed spaces is a diffeomorphism of every smoothness
-(`ContinuousLinearEquiv.toContDiffDiffeomorph`). Mathlib's `ContinuousLinearEquiv.toDiffeomorph`
-provides only the `C^∞` one. Its manifold derivative is `L` at every point, and that of its
-inverse is `L.symm` (`ContinuousLinearEquiv.mfderiv_toContDiffDiffeomorph`,
-`ContinuousLinearEquiv.mfderiv_toContDiffDiffeomorph_symm`).
+({forward}`ContinuousLinearEquiv.toContDiffDiffeomorph`). Mathlib's
+{name}`ContinuousLinearEquiv.toDiffeomorph` provides only the $`C^{\infty}` one. Its manifold
+derivative is $`L` at every point, and that of its inverse is {name}`ContinuousLinearEquiv.symm` of
+$`L` ({forward}`ContinuousLinearEquiv.mfderiv_toContDiffDiffeomorph`,
+{forward}`ContinuousLinearEquiv.mfderiv_toContDiffDiffeomorph_symm`).
 
-For a nonzero scalar `a`, the affine map `x ↦ a • x + b` is a diffeomorphism of `E`, of any
-smoothness, with inverse `y ↦ a⁻¹ • (y - b)` (`Diffeomorph.smulAdd`). On the real line these are
-the affine changes of time `t ↦ a * t + b`.
+For a nonzero scalar $`a`, the affine map $`x \mapsto a \cdot x + b` is a diffeomorphism of $`E`, of
+any smoothness, with inverse $`y \mapsto a^{-1} \cdot (y - b)` ({forward}`Diffeomorph.smulAdd`). On
+the real line these are the affine changes of time $`t \mapsto a \cdot t + b`.
 
 A diffeomorphism between normed spaces of nonzero smoothness is differentiable
-(`Diffeomorph.differentiable`), and its Fréchet derivative composed with that of its inverse,
-in either order, is the identity (`Diffeomorph.fderiv_apply_fderiv_symm_apply`,
-`Diffeomorph.fderiv_comp_fderiv_symm`, `Diffeomorph.fderiv_symm_comp_fderiv`), so it is bijective
-at every point (`Diffeomorph.fderiv_bijective`). The derivative of a composition of
-diffeomorphisms is given by the chain rule (`Diffeomorph.fderiv_trans`), and for a `C^n`
-diffeomorphism `h` and `m + 1 ≤ n`, the derivative `y ↦ Dh(h⁻¹ y)` is `C^m` in the image
-point (`Diffeomorph.contDiff_fderiv_comp_symm`).
+({forward}`Diffeomorph.differentiable`), and its Fréchet derivative composed with that of its
+inverse, in either order, is the identity ({forward}`Diffeomorph.fderiv_apply_fderiv_symm_apply`,
+{forward}`Diffeomorph.fderiv_comp_fderiv_symm`, {forward}`Diffeomorph.fderiv_symm_comp_fderiv`), so
+it is bijective at every point ({forward}`Diffeomorph.fderiv_bijective`). The derivative of a
+composition of diffeomorphisms is given by the chain rule ({forward}`Diffeomorph.fderiv_trans`), and
+for a $`C^n` diffeomorphism $`h` and $`m + 1 \le n`, the derivative $`y \mapsto Dh(h^{-1}(y))` is
+$`C^m` in the image point ({forward}`Diffeomorph.contDiff_fderiv_comp_symm`).
 -/
 
 public section
@@ -86,15 +91,15 @@ theorem fderiv_trans {G : Type*} [NormedAddCommGroup G] [NormedSpace 𝕜 G]
   rw [coe_trans]
   exact fderiv_comp x (h₂.differentiable hn _) (h₁.differentiable hn x)
 
-/-- The derivative `y ↦ Dh(h⁻¹ y)` of a `C^n` diffeomorphism `h`, as a function of the image point
-`y`, is `C^m` for `m + 1 ≤ n`. -/
+/-- The derivative $`y \mapsto Dh(h^{-1}(y))` of a $`C^n` diffeomorphism {lean}`h`, as a function of
+the image point $`y`, is $`C^m` for $`m + 1 \le n`. -/
 theorem contDiff_fderiv_comp_symm {m : ℕ∞ω} (h : E ≃ₘ^n⟮𝓘(𝕜, E), 𝓘(𝕜, F)⟯ F) (hmn : m + 1 ≤ n) :
     ContDiff 𝕜 m fun y ↦ fderiv 𝕜 h (h.symm y) :=
   (h.contDiff.fderiv_right hmn).comp (h.symm.contDiff.of_le (le_self_add.trans hmn))
 
 variable (𝕜 n) in
-/-- The map `x ↦ a - x` of a normed space, as a diffeomorphism. It is its own inverse
-(`Diffeomorph.symm_subLeft`). -/
+/-- The map $`x \mapsto a - x` of a normed space, as a diffeomorphism. It is its own inverse
+({forward}`Diffeomorph.symm_subLeft`). -/
 def subLeft (a : E) : E ≃ₘ^n⟮𝓘(𝕜, E), 𝓘(𝕜, E)⟯ E where
   toFun x := a - x
   invFun x := a - x
@@ -103,19 +108,19 @@ def subLeft (a : E) : E ≃ₘ^n⟮𝓘(𝕜, E), 𝓘(𝕜, E)⟯ E where
   contMDiff_toFun := (contDiff_const.sub contDiff_id).contMDiff
   contMDiff_invFun := (contDiff_const.sub contDiff_id).contMDiff
 
-/-- `Diffeomorph.subLeft 𝕜 n a` sends `x` to `a - x`. -/
+/-- {lean}`Diffeomorph.subLeft 𝕜 n a` sends {lean}`x` to $`a - x`. -/
 @[simp]
 theorem subLeft_apply (a x : E) : subLeft 𝕜 n a x = a - x :=
   (rfl)
 
-/-- `Diffeomorph.subLeft 𝕜 n a` is its own inverse. -/
+/-- {lean}`Diffeomorph.subLeft 𝕜 n a` is its own inverse. -/
 @[simp]
 theorem symm_subLeft (a : E) : (subLeft 𝕜 n a).symm = subLeft 𝕜 n a :=
   (rfl)
 
 variable (n) in
-/-- The affine map `x ↦ a • x + b` of a normed space, for a nonzero scalar `a`, as a
-diffeomorphism. -/
+/-- The affine map $`x \mapsto a \cdot x + b` of a normed space, for a nonzero scalar {lean}`a`, as
+a diffeomorphism. -/
 def smulAdd (a : 𝕜) (b : E) (ha : a ≠ 0) : E ≃ₘ^n⟮𝓘(𝕜, E), 𝓘(𝕜, E)⟯ E where
   toFun x := a • x + b
   invFun y := a⁻¹ • (y - b)
@@ -124,12 +129,13 @@ def smulAdd (a : 𝕜) (b : E) (ha : a ≠ 0) : E ≃ₘ^n⟮𝓘(𝕜, E), 𝓘
   contMDiff_toFun := ((contDiff_const_smul a).add contDiff_const).contMDiff
   contMDiff_invFun := ((contDiff_id.sub contDiff_const).const_smul a⁻¹).contMDiff
 
-/-- `Diffeomorph.smulAdd n a b ha` sends `x` to `a • x + b`. -/
+/-- {lean}`Diffeomorph.smulAdd n a b ha` sends {lean}`x` to $`a \cdot x + b`. -/
 @[simp]
 theorem smulAdd_apply (a : 𝕜) (b : E) (ha : a ≠ 0) (x : E) : smulAdd n a b ha x = a • x + b :=
   (rfl)
 
-/-- The inverse of `Diffeomorph.smulAdd n a b ha` sends `y` to `a⁻¹ • (y - b)`. -/
+/-- The inverse of {lean}`Diffeomorph.smulAdd n a b ha` sends {lean}`y` to $`a^{-1} \cdot (y - b)`.
+-/
 @[simp]
 theorem smulAdd_symm_apply (a : 𝕜) (b : E) (ha : a ≠ 0) (y : E) :
     (smulAdd n a b ha).symm y = a⁻¹ • (y - b) :=
@@ -143,39 +149,41 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- A continuous linear equivalence of normed spaces, as a `C^n` diffeomorphism for any
-smoothness exponent `n`. Mathlib's `ContinuousLinearEquiv.toDiffeomorph` is the `C^∞` one. -/
+/-- A continuous linear equivalence of normed spaces, as a $`C^n` diffeomorphism for any smoothness
+exponent {lean}`n`. Mathlib's {name}`ContinuousLinearEquiv.toDiffeomorph` is the $`C^{\infty}` one.
+-/
 def toContDiffDiffeomorph (L : E ≃L[𝕜] F) (n : ℕ∞ω) : E ≃ₘ^n⟮𝓘(𝕜, E), 𝓘(𝕜, F)⟯ F where
   toEquiv := L.toEquiv
   contMDiff_toFun := L.contDiff.contMDiff
   contMDiff_invFun := L.symm.contDiff.contMDiff
 
-/-- `L.toContDiffDiffeomorph n` is `L`. -/
+/-- {lean}`L.toContDiffDiffeomorph n` is {lean}`L`. -/
 @[simp]
 theorem coe_toContDiffDiffeomorph (L : E ≃L[𝕜] F) (n : ℕ∞ω) :
     ⇑(L.toContDiffDiffeomorph n) = L :=
   (rfl)
 
-/-- The diffeomorphism of `L.symm` is the inverse of the diffeomorphism of `L`. -/
+/-- The diffeomorphism of {lean}`L.symm` is the inverse of the diffeomorphism of {lean}`L`. -/
 @[simp]
 theorem symm_toContDiffDiffeomorph (L : E ≃L[𝕜] F) (n : ℕ∞ω) :
     L.symm.toContDiffDiffeomorph n = (L.toContDiffDiffeomorph n).symm :=
   (rfl)
 
-/-- The inverse of `L.toContDiffDiffeomorph n` is `L.symm`. -/
+/-- The inverse of {lean}`L.toContDiffDiffeomorph n` is {lean}`L.symm`. -/
 @[simp]
 theorem coe_toContDiffDiffeomorph_symm (L : E ≃L[𝕜] F) (n : ℕ∞ω) :
     ⇑(L.toContDiffDiffeomorph n).symm = L.symm :=
   (rfl)
 
-/-- The derivative of the diffeomorphism of a continuous linear equivalence `L` is `L`. -/
+/-- The derivative of the diffeomorphism of a continuous linear equivalence {lean}`L` is {lean}`L`.
+-/
 theorem mfderiv_toContDiffDiffeomorph (L : E ≃L[𝕜] F) (n : ℕ∞ω) (x : E) :
     mfderiv 𝓘(𝕜, E) 𝓘(𝕜, F) (L.toContDiffDiffeomorph n) x = (L : E →L[𝕜] F) := by
   rw [coe_toContDiffDiffeomorph]
   exact L.mfderiv_eq
 
-/-- The derivative of the inverse of the diffeomorphism of a continuous linear equivalence `L` is
-`L.symm`. -/
+/-- The derivative of the inverse of the diffeomorphism of a continuous linear equivalence {lean}`L`
+is {lean}`L.symm`. -/
 theorem mfderiv_toContDiffDiffeomorph_symm (L : E ≃L[𝕜] F) (n : ℕ∞ω) (y : F) :
     mfderiv 𝓘(𝕜, F) 𝓘(𝕜, E) (L.toContDiffDiffeomorph n).symm y = (L.symm : F →L[𝕜] E) := by
   rw [coe_toContDiffDiffeomorph_symm]

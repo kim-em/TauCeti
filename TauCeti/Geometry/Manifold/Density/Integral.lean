@@ -10,46 +10,50 @@ public import TauCeti.Geometry.Manifold.ExtChartAt.Integral
 public import TauCeti.Geometry.Manifold.Measure
 import TauCeti.MeasureTheory.Measure.Haar.OfBasis
 import Mathlib.Order.Disjointed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integration of densities on manifolds
 
-A rough density `μ` of degree `m` is read in a preferred chart through a model basis `b` via
-`TauCeti.RoughDensity.inChartAt`. On a chart overlap two coefficients differ by the absolute
+A rough density $`\mu` of degree $`m` is read in a preferred chart through a model basis $`b` via
+{name}`TauCeti.RoughDensity.inChartAt`. On a chart overlap two coefficients differ by the absolute
 determinant of the transition derivative, and two bases change the coefficient by their absolute
 change-of-basis determinant. The absolute Jacobian change-of-variables formula therefore makes the
 chartwise integrals independent of chart, basis and cover, with no orientation.
 
-`TauCeti.integralDensity μ` is the integral of a compactly supported integrable rough density:
-the sum of its chart integrals over the disjointed pieces of a finite open chart cover of its
-support. `TauCeti.integralDensity_eq_sum_disjointed_chart_integrals` computes it with any
-finite chart-measurable chart cover of the points where the density is nonzero, and any model
-basis.
+{forward_lean (ns := TauCeti)}`integralDensity μ` is the integral of a compactly supported
+integrable rough density: the sum of its chart integrals over the disjointed pieces of a finite open
+chart cover of its support. {forward}`TauCeti.integralDensity_eq_sum_disjointed_chart_integrals`
+computes it with any finite chart-measurable chart cover of the points where the density is nonzero,
+and any model basis.
 
 As for top forms, the manifold needs no Hausdorff assumption or measurable structure, and may
 have boundary or corners: only the model carries its Borel measurable structure.
 
 ## Main definitions
 
-* `TauCeti.IntegrableDensity`: compact support and integrable coefficients in every chart.
-* `TauCeti.integralDensity`: the integral of a rough density.
+* {forward}`TauCeti.IntegrableDensity`: compact support and integrable coefficients in every chart.
+* {forward}`TauCeti.integralDensity`: the integral of a rough density.
 
 ## Main results
 
-* `TauCeti.integralDensity_eq_sum_disjointed_chart_integrals`: independence of chart, basis and
-  cover.
-* `TauCeti.integralDensity_modelSpace`: on the model space the integral is the Lebesgue integral
-  of the value on a model basis.
-* `TauCeti.integralDensity_eq_sum_chooseChartCover`,
-  `TauCeti.integralDensity_eq_integral_inChartAt_of_ae_support`: chosen-cover and almost-everywhere
-  single-chart formulas.
-* `TauCeti.integralDensity_real_eq_integral`: real-line specialization.
-* `TauCeti.integral_eq_integralDensity_of_forall_setIntegral_eq`: a measure on the manifold given
-  in charts by a density integrates continuous compactly supported functions as that density does.
+* {forward}`TauCeti.integralDensity_eq_sum_disjointed_chart_integrals`: independence of chart, basis
+  and cover.
+* {forward}`TauCeti.integralDensity_modelSpace`: on the model space the integral is the Lebesgue
+  integral of the value on a model basis.
+* {forward}`TauCeti.integralDensity_eq_sum_chooseChartCover`,
+  {forward}`TauCeti.integralDensity_eq_integral_inChartAt_of_ae_support`: chosen-cover and
+  almost-everywhere single-chart formulas.
+* {forward}`TauCeti.integralDensity_real_eq_integral`: real-line specialization.
+* {forward}`TauCeti.integral_eq_integralDensity_of_forall_setIntegral_eq`: a measure on the manifold
+  given in charts by a density integrates continuous compactly supported functions as that density
+  does.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, second edition, Chapter 16, Densities.
+* John M. Lee, _Introduction to Smooth Manifolds_, second edition, Chapter 16, Densities.
 -/
 
 public section
@@ -234,7 +238,7 @@ theorem integrableDensity_smul_iff {c : ℝ} (hc : c ≠ 0) (μ : RoughDensity I
   refine ⟨fun h ↦ ?_, fun h ↦ h.smul c⟩
   simpa only [smul_smul, inv_mul_cancel₀ hc, one_smul] using h.smul c⁻¹
 
-/-- In top degree, witnessed by a model basis `b` of the degree's size, the zero density is
+/-- In top degree, witnessed by a model basis {lean}`b` of the degree's size, the zero density is
 integrable. -/
 theorem IntegrableDensity.zero (b : Basis (Fin m) ℝ E) :
     IntegrableDensity (0 : RoughDensity I M m) := by
@@ -257,8 +261,8 @@ theorem IntegrableDensity.sub {μ ν : RoughDensity I M m} (hμ : IntegrableDens
     (hν : IntegrableDensity ν) : IntegrableDensity (μ - ν) := by
   simpa only [sub_eq_add_neg] using hμ.add hν.neg
 
-/-- In top degree, witnessed by a model basis `b` of the degree's size, finite sums of integrable
-densities are integrable. The basis is needed for the empty sum. -/
+/-- In top degree, witnessed by a model basis {lean}`b` of the degree's size, finite sums of
+integrable densities are integrable. The basis is needed for the empty sum. -/
 theorem IntegrableDensity.sum {ι : Type*} (b : Basis (Fin m) ℝ E)
     (μ : ι → RoughDensity I M m) (s : Finset ι) (hμ : ∀ i ∈ s, IntegrableDensity (μ i)) :
     IntegrableDensity (∑ i ∈ s, μ i) := by
@@ -277,7 +281,7 @@ private def coverSum [MeasurableSpace E] [BorelSpace E] (μ : RoughDensity I M m
     {n : ℕ} (α : Fin n → M) (u : Fin n → Set M) : ℝ :=
   ∑ i, ∫ y in (extChartAt I (α i)) '' disjointed u i, μ.inChartAt b (α i) y ∂b.addHaar
 
-/-- `coverSum` for the chosen finite open chart cover of a compact set `K`. -/
+/-- {name}`coverSum` for the chosen finite open chart cover of a compact set {lean}`K`. -/
 private def chosenCoverSum [MeasurableSpace E] [BorelSpace E] (μ : RoughDensity I M m)
     (b : Basis (Fin m) ℝ E) (K : Set M) (hK : IsCompact K) : ℝ :=
   let c := chooseChartCover (I := I) K hK
@@ -298,8 +302,8 @@ private theorem chosenCoverSum_smul [MeasurableSpace E] [BorelSpace E] (c : ℝ)
 /-- The integral of a rough density. It is zero unless the density is integrable, in particular
 unless its degree is the dimension of the model. The sum of chart integrals over the disjointed
 pieces of a chosen finite open chart cover of the support defines it; by
-`integralDensity_eq_sum_disjointed_chart_integrals` it does not depend on that cover or on the
-model basis. -/
+{forward}`integralDensity_eq_sum_disjointed_chart_integrals` it does not depend on that cover or on
+the model basis. -/
 def integralDensity (μ : RoughDensity I M m) : ℝ := by
   classical
   letI : MeasurableSpace E := borel E
@@ -363,7 +367,7 @@ theorem integralDensity_eq_integral_inChartAt [IsManifold I 1 M] [MeasurableSpac
   exact μ.inChartAt_of_notMem_target b α hy
 
 /-- The integral of an integrable density is the sum of its chart integrals over the disjointed
-pieces of `chooseChartCover` for its support. -/
+pieces of {name}`chooseChartCover` for its support. -/
 theorem integralDensity_eq_sum_chooseChartCover [IsManifold I 1 M]
     [MeasurableSpace E] [BorelSpace E] {μ : RoughDensity I M m} (hi : IntegrableDensity μ)
     (b : Basis (Fin m) ℝ E) :
@@ -376,8 +380,8 @@ theorem integralDensity_eq_sum_chooseChartCover [IsManifold I 1 M]
     (fun i ↦ (c.isOpen_domain i).isChartMeasurable) c.domain_subset
     fun x hx ↦ c.covers (subset_closure hx)
 
-/-- A single preferred chart computes `integralDensity` whenever `μ` vanishes outside that chart up
-to a chartwise null set. -/
+/-- A single preferred chart computes {name}`integralDensity` whenever {lean}`μ` vanishes outside
+that chart up to a chartwise null set. -/
 theorem integralDensity_eq_integral_inChartAt_of_ae_support [IsManifold I 1 M]
     [MeasurableSpace E] [BorelSpace E] {μ : RoughDensity I M m} (hi : IntegrableDensity μ)
     (b : Basis (Fin m) ℝ E) (α : M) (hs : IsNullSet I ({x | μ x ≠ 0} \ (extChartAt I α).source)) :
@@ -406,8 +410,9 @@ theorem integralDensity_modelSpace [MeasurableSpace E] [BorelSpace E]
   rw [integralDensity_eq_integral_inChartAt hi b 0 (by simp),
     RoughDensity.inChartAt_modelSpace]
 
-/-- On a model normed space `E`, `μ` is integrable iff `tsupport μ` is compact and `x ↦ μ x b` is
-Haar-integrable against `b.addHaar` in any model basis `b`. -/
+/-- On a model normed space {lean}`E`, {lean}`μ` is integrable iff $`\operatorname{tsupport}(\mu)`
+is compact and $`x \mapsto \mu x b` is Haar-integrable against {lean}`b.addHaar` in any model basis
+{lean}`b`. -/
 theorem integrableDensity_modelSpace_iff [MeasurableSpace E] [BorelSpace E]
     {μ : RoughDensity 𝓘(ℝ, E) E m} (b : Basis (Fin m) ℝ E) :
     IntegrableDensity μ ↔
@@ -418,14 +423,14 @@ theorem integrableDensity_modelSpace_iff [MeasurableSpace E] [BorelSpace E]
   · refine (μ.integrableDensity_iff_of_tsupport_subset_chart b 0 hc (by simp)).mpr ?_
     rwa [μ.inChartAt_modelSpace b 0]
 
-/-- Evaluating a `1`-density on `ℝ` at `Basis.singleton (Fin 1) ℝ` agrees with evaluating it on the
-constant tuple `fun _ ↦ 1`. -/
+/-- Evaluating a $`1`-density on $`\mathbb{R}` at {lean}`Basis.singleton (Fin 1) ℝ` agrees with
+evaluating it on the constant tuple {lean}`fun _ ↦ 1`. -/
 private theorem apply_basis_singleton (μ : RoughDensity 𝓘(ℝ, ℝ) ℝ 1) (t : ℝ) :
     μ t (Basis.singleton (Fin 1) ℝ) = μ t (fun _ ↦ (1 : ℝ)) :=
   congrArg (μ t) (by rw [Basis.coe_singleton, Pi.one_def])
 
-/-- On `ℝ`, a `1`-density `μ` is integrable iff `tsupport μ` is compact and
-`t ↦ μ t (fun _ ↦ 1)` is Lebesgue-integrable. -/
+/-- On $`\mathbb{R}`, a $`1`-density {lean}`μ` is integrable iff $`\operatorname{tsupport}(\mu)` is
+compact and {lean}`fun t ↦ μ t (fun _ ↦ (1 : ℝ))` is Lebesgue-integrable. -/
 theorem integrableDensity_real_iff {μ : RoughDensity 𝓘(ℝ, ℝ) ℝ 1} :
     IntegrableDensity μ ↔
       IsCompact (_root_.tsupport (α := Density ℝ 1) μ) ∧
@@ -433,7 +438,8 @@ theorem integrableDensity_real_iff {μ : RoughDensity 𝓘(ℝ, ℝ) ℝ 1} :
   simp only [integrableDensity_modelSpace_iff (Basis.singleton (Fin 1) ℝ),
     Basis.addHaar_singleton, apply_basis_singleton]
 
-/-- On `ℝ`, the integral of an integrable `1`-density is `∫ t, μ t (fun _ ↦ 1)`. -/
+/-- On $`\mathbb{R}`, the integral of an integrable $`1`-density is
+{lean}`∫ t, μ t (fun _ ↦ (1 : ℝ))`. -/
 theorem integralDensity_real_eq_integral {μ : RoughDensity 𝓘(ℝ, ℝ) ℝ 1}
     (hi : IntegrableDensity μ) : integralDensity μ = ∫ t, μ t (fun _ ↦ (1 : ℝ)) := by
   simp only [integralDensity_modelSpace hi (Basis.singleton (Fin 1) ℝ),
@@ -531,10 +537,11 @@ theorem integralDensity_cast {m' : ℕ} (h : m = m') (μ : RoughDensity I M m) :
   subst h
   simp only [LinearEquiv.cast_apply, cast_eq]
 
-/-- **Integration against a measure given in charts by a density.** Let `ν` be a measure on `M`
-which, over every measurable subset of a preferred chart source, integrates a continuous compactly
-supported function `f` as the coordinate integral of `f` weighted by the chart coefficient of a
-density `μ`. Then the integral of `f` against `ν` is the integral of the density `f μ`. -/
+/-- *Integration against a measure given in charts by a density.* Let {lean}`ν` be a measure on
+{lean}`M` which, over every measurable subset of a preferred chart source, integrates a continuous
+compactly supported function {lean}`f` as the coordinate integral of {lean}`f` weighted by the chart
+coefficient of a density {lean}`μ`. Then the integral of {lean}`f` against {lean}`ν` is the integral
+of the density $`f \mu`. -/
 theorem integral_eq_integralDensity_of_forall_setIntegral_eq [IsManifold I 1 M]
     [MeasurableSpace M] [BorelSpace M] [MeasurableSpace E] [BorelSpace E] {ν : Measure M}
     [IsFiniteMeasureOnCompacts ν] {μ : RoughDensity I M m} (b : Basis (Fin m) ℝ E) {f : M → ℝ}

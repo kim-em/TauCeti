@@ -9,6 +9,8 @@ public import TauCeti.Geometry.Manifold.Diffeomorph.Germ
 public import TauCeti.Analysis.Distribution.TemperateGrowth
 import TauCeti.Geometry.Manifold.Diffeomorph.NormedSpace
 
+set_option doc.verso true
+
 /-!
 # Affine extensions of local diffeomorphisms
 
@@ -19,7 +21,7 @@ positive order and temperate growth. These extensions supply the global coordina
 used in compactly localized Sobolev estimates.
 
 The construction adapts
-[`TauCeti.exists_diffeomorph_eventuallyEq_of_det_fderiv_pos`](Germ.lean#L287).
+{name}`TauCeti.exists_diffeomorph_eventuallyEq_of_det_fderiv_pos`.
 Applying the inverse derivative and translating the source and target normalizes the local map to
 a fixed-point germ tangent to the identity. The cited theorem supplies its compactly supported
 extension; composing with the affine tangent map gives the extension between the two model spaces.

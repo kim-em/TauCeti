@@ -10,35 +10,42 @@ import TauCeti.Geometry.Manifold.DifferentialForm.Chart
 import TauCeti.Geometry.Manifold.ExtChartAt
 import TauCeti.Geometry.Manifold.MFDeriv.Chart.Basic
 import TauCeti.Topology.Algebra.Module.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Chart coefficients of rough densities
 
-A rough density `μ` of degree `m` is read in a preferred chart through a model basis `b`: its
-coefficient `μ.inChartAt b α y` is the value of `μ` at `(extChartAt I α).symm y` on the image of
-`b` under the derivative of the inverse chart, extended by zero outside the chart target. On a
-chart overlap two coefficients differ by the absolute determinant of the transition derivative
-(`TauCeti.RoughDensity.inChartAt_changeChart`), and two bases change the coefficient by their
-absolute change-of-basis determinant (`TauCeti.RoughDensity.inChartAt_basis_change`).
+A rough density $`\mu` of degree $`m` is read in a preferred chart through a model basis $`b`: its
+coefficient $`\operatorname{inChartAt}(\mu, b, \alpha, y)` is the value of $`\mu` at
+$`(\operatorname{extChartAt}(I, \alpha))^{-1}(y)` on the image of $`b` under the derivative of the
+inverse chart, extended by zero outside the chart target. On a chart overlap two coefficients differ
+by the absolute determinant of the transition derivative
+({forward}`TauCeti.RoughDensity.inChartAt_changeChart`), and two bases change the coefficient by
+their absolute change-of-basis determinant ({forward}`TauCeti.RoughDensity.inChartAt_basis_change`).
 
 These pointwise identities, together with support, algebraic operations, and pointwise
-nonnegativity (`TauCeti.RoughDensity.inChartAt_nonneg`), are independent of integration and
+nonnegativity ({forward}`TauCeti.RoughDensity.inChartAt_nonneg`), are independent of integration and
 measure theory.
 
 ## Main definitions
 
-* `TauCeti.RoughDensity.inChartAt`: the coefficient of a rough density in a preferred chart.
+* {forward}`TauCeti.RoughDensity.inChartAt`: the coefficient of a rough density in a preferred
+  chart.
 
 ## Main results
 
-* `TauCeti.RoughDensity.inChartAt_changeChart`: the absolute determinant law on chart overlaps.
-* `TauCeti.RoughDensity.inChartAt_basis_change`: the absolute change-of-basis determinant law.
-* `TauCeti.RoughDensity.inChartAt_nonneg`: nonnegativity of chart coefficients for nonnegative
-  densities.
+* {forward}`TauCeti.RoughDensity.inChartAt_changeChart`: the absolute determinant law on chart
+  overlaps.
+* {forward}`TauCeti.RoughDensity.inChartAt_basis_change`: the absolute change-of-basis determinant
+  law.
+* {forward}`TauCeti.RoughDensity.inChartAt_nonneg`: nonnegativity of chart coefficients for
+  nonnegative densities.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, second edition, Chapter 16, Densities.
+* John M. Lee, _Introduction to Smooth Manifolds_, second edition, Chapter 16, Densities.
 -/
 
 public section
@@ -55,9 +62,9 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
 
 namespace RoughDensity
 
-/-- The coefficient of a rough density in the preferred chart at `α` and a model basis `b`: the
-value of the density on the image of `b` under the derivative of the inverse chart, extended by
-zero outside the chart target. -/
+/-- The coefficient of a rough density in the preferred chart at {lean}`α` and a model basis
+{lean}`b`: the value of the density on the image of {lean}`b` under the derivative of the inverse
+chart, extended by zero outside the chart target. -/
 def inChartAt (μ : RoughDensity I M m) (b : Basis (Fin m) ℝ E) (α : M) (y : E) : ℝ := by
   classical
   exact if y ∈ (extChartAt I α).target then
@@ -80,15 +87,15 @@ theorem inChartAt_of_notMem_target (μ : RoughDensity I M m) (b : Basis (Fin m) 
   unfold inChartAt
   exact ite_eq_right hy
 
-/-- If `μ ((extChartAt I α).symm y) = 0`, then `μ.inChartAt b α y = 0`. -/
+/-- If {lean}`μ ((extChartAt I α).symm y) = 0`, then {lean}`μ.inChartAt b α y = 0`. -/
 theorem inChartAt_eq_zero_of_apply_eq_zero {μ : RoughDensity I M m} (b : Basis (Fin m) ℝ E)
     (α : M) {y : E} (h : μ ((extChartAt I α).symm y) = 0) : μ.inChartAt b α y = 0 := by
   by_cases hy : y ∈ (extChartAt I α).target
   · rw [μ.inChartAt_of_mem_target b α hy, h, Density.zero_apply]
   · exact μ.inChartAt_of_notMem_target b α hy
 
-/-- If `x ∈ (extChartAt I α).source` lies outside `tsupport μ`, then
-`μ.inChartAt b α (extChartAt I α x) = 0`. -/
+/-- If {lean}`x ∈ (extChartAt I α).source` lies outside $`\operatorname{tsupport}(\mu)`, then
+{lean}`μ.inChartAt b α (extChartAt I α x) = 0`. -/
 theorem inChartAt_eq_zero_of_notMem_tsupport (μ : RoughDensity I M m)
     (b : Basis (Fin m) ℝ E) (α : M) {x : M} (hx : x ∈ (extChartAt I α).source)
     (hn : x ∉ _root_.tsupport (α := Density E m) μ) :
@@ -104,8 +111,8 @@ theorem support_inChartAt_subset_target (μ : RoughDensity I M m) (b : Basis (Fi
   by_contra hyt
   exact hy (μ.inChartAt_of_notMem_target b α hyt)
 
-/-- `Function.support (μ.inChartAt b α)` lies in the coordinate image of
-`(extChartAt I α).source ∩ tsupport μ`. -/
+/-- {lean}`Function.support (μ.inChartAt b α)` lies in the coordinate image of
+{lean}`(extChartAt I α).source ∩ _root_.tsupport (α := Density E m) μ`. -/
 theorem support_inChartAt_subset (μ : RoughDensity I M m) (b : Basis (Fin m) ℝ E) (α : M) :
     Function.support (μ.inChartAt b α) ⊆
       (extChartAt I α) '' ((extChartAt I α).source ∩ _root_.tsupport (α := Density E m) μ) := by
@@ -238,8 +245,8 @@ theorem inChartAt_basis_change (μ : RoughDensity I M m) (b b' : Basis (Fin m) �
       _ = |b.det b'| * ν (fun i ↦ L (b i)) := by rw [hL b]
   · rw [inChartAt_of_notMem_target μ b' α hy, inChartAt_of_notMem_target μ b α hy, mul_zero]
 
-/-- If `μ` is nonnegative on every tangent basis, then its chart coefficient `μ.inChartAt b α`
-is nonnegative everywhere. -/
+/-- If {lean}`μ` is nonnegative on every tangent basis, then its chart coefficient
+{lean}`μ.inChartAt b α` is nonnegative everywhere. -/
 theorem inChartAt_nonneg {μ : RoughDensity I M m}
     (hμ : ∀ x (c : Basis (Fin m) ℝ (TangentSpace I x)), 0 ≤ μ x c)
     (b : Basis (Fin m) ℝ E) (α : M) (y : E) : 0 ≤ μ.inChartAt b α y := by

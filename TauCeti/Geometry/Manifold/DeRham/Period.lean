@@ -12,79 +12,89 @@ public import TauCeti.Geometry.Manifold.DifferentialForm.LocalPrimitive.Basic
 public import Mathlib.Topology.Homotopy.Lifting
 import TauCeti.Geometry.Manifold.DifferentialForm.Naturality
 import TauCeti.LinearAlgebra.Dual.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Integrals of closed `1`-forms along continuous paths, and periods
+# Integrals of closed $`1`-forms along continuous paths, and periods
 
-A closed `C¹` `1`-form `φ` can be integrated along every continuous path, and the integral only
-depends on the homotopy class of the path relative to its endpoints. The integral along a path
-`γ` from `x` to `y` is `TauCeti.pathClassIntegral φ γ`. It is computed by lifting `γ` to the
-covering space `TauCeti.PrimitiveSpace φ` of local primitives: a lift is a primitive of `φ` along
-the path, and the integral is the change of its value (`TauCeti.pathClassIntegral_mk_eq_sub`).
-Equivalently, the monodromy of the covering along `γ` translates values by the integral
-(`TauCeti.PrimitiveSpace.value_monodromy`), which gives homotopy invariance for free. On the
-class of a path `γ` it is the integral `TauCeti.monodromyIntegral φ γ` of a `1`-form with local
-primitives along `γ` (`TauCeti.monodromyIntegral_eq_pathClassIntegral`).
+A closed $`C^1` $`1`-form $`\varphi` can be integrated along every continuous path, and the integral
+only depends on the homotopy class of the path relative to its endpoints. The integral along a path
+$`\gamma` from $`x` to $`y` is {forward}`TauCeti.pathClassIntegral` applied to $`\varphi` and
+$`\gamma`. It is computed by lifting $`\gamma` to the covering space {name}`TauCeti.PrimitiveSpace`
+of local primitives of $`\varphi`: a lift is a primitive of $`\varphi` along the path, and the
+integral is the change of its value ({forward}`TauCeti.pathClassIntegral_mk_eq_sub`).
+Equivalently, the monodromy of the covering along $`\gamma` translates values by the integral
+({forward}`TauCeti.PrimitiveSpace.value_monodromy`), which gives homotopy invariance for free. On
+the class of a path $`\gamma` it is the integral {name}`TauCeti.monodromyIntegral` of a $`1`-form
+with local primitives along $`\gamma` ({forward}`TauCeti.monodromyIntegral_eq_pathClassIntegral`).
 
-The integral is additive under concatenation (`TauCeti.pathClassIntegral_trans`), linear in the
-form (`TauCeti.pathClassIntegral_smul_add_smul`), natural in the coefficients
-(`TauCeti.pathClassIntegral_mapCoeff`), equal to the endpoint difference of a primitive
-for exact forms (`TauCeti.pathClassIntegral_mextDeriv_ofFunction`), and equal to the line integral
-`TauCeti.pathIntegral` along `C¹` curves (`TauCeti.pathClassIntegral_mk_eq_pathIntegral`, and
-`TauCeti.pathClassIntegral_mk_eq_pathIntegral_of_eq_mul_add` over an interval `[a, b]`).
+The integral is additive under concatenation ({forward}`TauCeti.pathClassIntegral_trans`), linear in
+the form ({forward}`TauCeti.pathClassIntegral_smul_add_smul`), natural in the coefficients
+({forward}`TauCeti.pathClassIntegral_mapCoeff`), equal to the endpoint difference of a primitive for
+exact forms ({forward}`TauCeti.pathClassIntegral_mextDeriv_ofFunction`), and equal to the line
+integral {name}`TauCeti.pathIntegral` along $`C^1` curves
+({forward}`TauCeti.pathClassIntegral_mk_eq_pathIntegral`, and
+{forward}`TauCeti.pathClassIntegral_mk_eq_pathIntegral_of_eq_mul_add` over an interval $`[a, b]`).
 
-On loops at `x` it is the **period homomorphism** `TauCeti.periodHom φ x` from the fundamental
-group to the coefficients. For smooth real closed forms it only depends on the de Rham class, and on
-a connected manifold a closed form is exact exactly when all its periods vanish
-(`TauCeti.mem_exactForms_one_iff_periodHom_eq_zero`). Hence the periods give an injective linear
-map `TauCeti.deRhamCohomology.period` from `H¹_dR(M)` to the homomorphisms `π₁(M, x) → ℝ`. When
-`H¹_dR(M)` is finite-dimensional, finitely many smooth loops already suffice: every linear
-functional on `H¹_dR(M)` is a finite combination of line integrals along smooth loops at a base
-point (`TauCeti.deRhamCohomology.exists_apply_mk_eq_sum_pathIntegral`). Without connectedness the
+On loops at $`x` it is the *period homomorphism* {forward}`TauCeti.periodHom` of $`\varphi` at $`x`
+from the fundamental group to the coefficients. For smooth real closed forms it only depends on the
+de Rham class, and on a connected manifold a closed form is exact exactly when all its periods
+vanish ({forward}`TauCeti.mem_exactForms_one_iff_periodHom_eq_zero`). Hence the periods give an
+injective linear map {forward}`TauCeti.deRhamCohomology.period` from $`H^1_{dR}(M)` to the
+homomorphisms $`\pi_1(M, x) \to \mathbb{R}`. When $`H^1_{dR}(M)` is finite-dimensional, finitely
+many smooth loops already suffice: every linear functional on $`H^1_{dR}(M)` is a finite combination
+of line integrals along smooth loops at a base point
+({forward}`TauCeti.deRhamCohomology.exists_apply_mk_eq_sum_pathIntegral`). Without connectedness the
 same holds with smooth loops based anywhere
-(`TauCeti.deRhamCohomology.exists_apply_mk_eq_sum_loop_pathIntegral`). So the coordinates of the
-de Rham classes of a family of closed forms depend smoothly on a parameter as soon as its line
-integrals along smooth loops do.
+({forward}`TauCeti.deRhamCohomology.exists_apply_mk_eq_sum_loop_pathIntegral`). So the coordinates
+of the de Rham classes of a family of closed forms depend smoothly on a parameter as soon as its
+line integrals along smooth loops do.
 
-Periods are natural under pullback: the integral of `f^* θ` along `γ` is the integral of `θ` along
-`f ∘ γ` (`TauCeti.pathClassIntegral_mpullback`), so the periods of `f^* θ` at `x` are those of `θ`
-at `f x` composed with `f_* : π₁(M, x) → π₁(M', f x)` (`TauCeti.periodHom_mpullback`,
-`TauCeti.deRhamCohomology.period_map`). Consequently, for a smooth map `f` from a connected
-manifold, `f^* θ` is exact exactly when the periods of `θ` vanish on the image of `f_*`
-(`TauCeti.mpullback_mem_exactForms_one_iff_periodHom_map_eq_zero`). For a covering map this image
-is the subgroup of loops lifting to loops, so this decides which covers make a closed form exact.
+Periods are natural under pullback: the integral of $`f^* \theta` along $`\gamma` is the integral of
+$`\theta` along $`f \circ \gamma` ({forward}`TauCeti.pathClassIntegral_mpullback`), so the periods
+of $`f^* \theta` at $`x` are those of $`\theta` at $`f(x)` composed with
+$`f_* : \pi_1(M, x) \to \pi_1(M', f(x))` ({forward}`TauCeti.periodHom_mpullback`,
+{forward}`TauCeti.deRhamCohomology.period_map`). Consequently, for a smooth map $`f` from a
+connected manifold, $`f^* \theta` is exact exactly when the periods of $`\theta` vanish on the image
+of $`f_*` ({forward}`TauCeti.mpullback_mem_exactForms_one_iff_periodHom_map_eq_zero`). For a
+covering map this image is the subgroup of loops lifting to loops, so this decides which covers make
+a closed form exact.
 
 ## Main declarations
 
-* `TauCeti.pathClassIntegral φ γ`: the integral of a closed `C¹` `1`-form along a homotopy class
-  of paths.
-* `TauCeti.monodromyIntegral_eq_pathClassIntegral`: on the class of a path it is the integral
-  along the path of a form with local primitives.
-* `TauCeti.periodHom φ x`: the period homomorphism of `φ` on the fundamental group at `x`.
-* `TauCeti.mem_exactForms_one_iff_periodHom_eq_zero`: a closed smooth real `1`-form on a connected
-  manifold is exact exactly when its periods vanish.
-* `TauCeti.deRhamCohomology.period`: the periods of de Rham classes in degree one, an injective
-  linear map on a connected manifold.
-* `TauCeti.deRhamCohomology.exists_apply_mk_eq_sum_pathIntegral`: on a connected manifold with
-  finite-dimensional `H¹_dR(M)`, every linear functional on `H¹_dR(M)` is a finite combination of
-  line integrals along smooth loops at a base point.
-* `TauCeti.deRhamCohomology.exists_apply_mk_eq_sum_loop_pathIntegral`: on any manifold with
-  finite-dimensional `H¹_dR(M)`, every linear functional on `H¹_dR(M)` is a finite combination of
-  line integrals along smooth loops.
-* `TauCeti.pathClassIntegral_mapCoeff`: integration commutes with continuous linear maps of the
-  coefficients.
-* `TauCeti.pathClassIntegral_mpullback`, `TauCeti.periodHom_mpullback`,
-  `TauCeti.deRhamCohomology.period_map`: naturality of integrals and periods under pullback.
-* `TauCeti.mpullback_mem_exactForms_one_iff_periodHom_map_eq_zero`: the pullback of a closed form
-  along a smooth map from a connected manifold is exact exactly when the periods vanish on the
-  image of the fundamental group.
+* {forward}`TauCeti.pathClassIntegral`: the integral of a closed $`C^1` $`1`-form along a homotopy
+  class of paths.
+* {forward}`TauCeti.monodromyIntegral_eq_pathClassIntegral`: on the class of a path it is the
+  integral along the path of a form with local primitives.
+* {forward}`TauCeti.periodHom`: the period homomorphism of $`\varphi` on the fundamental group at
+  $`x`.
+* {forward}`TauCeti.mem_exactForms_one_iff_periodHom_eq_zero`: a closed smooth real $`1`-form on a
+  connected manifold is exact exactly when its periods vanish.
+* {forward}`TauCeti.deRhamCohomology.period`: the periods of de Rham classes in degree one, an
+  injective linear map on a connected manifold.
+* {forward}`TauCeti.deRhamCohomology.exists_apply_mk_eq_sum_pathIntegral`: on a connected manifold
+  with finite-dimensional $`H^1_{dR}(M)`, every linear functional on $`H^1_{dR}(M)` is a finite
+  combination of line integrals along smooth loops at a base point.
+* {forward}`TauCeti.deRhamCohomology.exists_apply_mk_eq_sum_loop_pathIntegral`: on any manifold with
+  finite-dimensional $`H^1_{dR}(M)`, every linear functional on $`H^1_{dR}(M)` is a finite
+  combination of line integrals along smooth loops.
+* {forward}`TauCeti.pathClassIntegral_mapCoeff`: integration commutes with continuous linear maps of
+  the coefficients.
+* {forward}`TauCeti.pathClassIntegral_mpullback`, {forward}`TauCeti.periodHom_mpullback`,
+  {forward}`TauCeti.deRhamCohomology.period_map`: naturality of integrals and periods under
+  pullback.
+* {forward}`TauCeti.mpullback_mem_exactForms_one_iff_periodHom_map_eq_zero`: the pullback of a
+  closed form along a smooth map from a connected manifold is exact exactly when the periods vanish
+  on the image of the fundamental group.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Chapter 11, section *Conservative
+* John M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Chapter 11, section *Conservative
   Covector Fields*, and Chapter 17.
-* Allen Hatcher, *Algebraic Topology*, Section 1.3 (path lifting and monodromy).
-* M. Farber, *Topology of Closed One-Forms*, Section 1.1 (the homomorphism of periods).
+* Allen Hatcher, _Algebraic Topology_, Section 1.3 (path lifting and monodromy).
+* M. Farber, _Topology of Closed One-Forms_, Section 1.1 (the homomorphism of periods).
 -/
 
 public section
@@ -107,23 +117,24 @@ variable {E' H' M' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [Topolo
   [FiniteDimensional ℝ E'] [T2Space M'] [IsManifold I' ∞ M'] {θ : RoughForm I' M' F 1} {f : M → M'}
 
 open Classical in
-/-- The integral of a closed `C¹` `1`-form `φ` along a homotopy class `γ` of paths from `x` to `y`:
-the value at the end of the lift of `γ` to the covering space of local primitives of `φ` which
-starts at `x` with value `0`. It is `0` when `φ` is not a closed `C¹` form. -/
+/-- The integral of a closed $`C^1` $`1`-form {lean}`φ` along a homotopy class {lean}`γ` of paths
+from {lean}`x` to {lean}`y`: the value at the end of the lift of {lean}`γ` to the covering space of
+local primitives of {lean}`φ` which starts at {lean}`x` with value $`0`. It is $`0` when {lean}`φ`
+is not a closed $`C^1` form. -/
 def pathClassIntegral (φ : RoughForm I M F 1) (γ : Path.Homotopic.Quotient x y) : F :=
   if h : IsSmoothForm I 1 φ ∧ mextDeriv φ = 0 then
     PrimitiveSpace.value φ ((PrimitiveSpace.isCoveringMap_proj (r := 1) le_rfl h.1 h.2).monodromy
       γ ⟨PrimitiveSpace.graph φ 0 x, PrimitiveSpace.proj_graph x⟩)
   else 0
 
-/-- The integral of a form which is not a closed `C¹` form is `0` by convention. -/
+/-- The integral of a form which is not a closed $`C^1` form is $`0` by convention. -/
 theorem pathClassIntegral_undef (h : ¬(IsSmoothForm I 1 φ ∧ mextDeriv φ = 0))
     (γ : Path.Homotopic.Quotient x y) : pathClassIntegral φ γ = 0 :=
   dite_eq_right h
 
-/-- **Path classes and continuous paths.** For a closed `C¹` form, the integral along the class of
-a path is the integral `TauCeti.monodromyIntegral` along the path, both being the change of value
-along a lift to the covering space of local primitives. -/
+/-- *Path classes and continuous paths.* For a closed $`C^1` form, the integral along the class of a
+path is the integral {name}`TauCeti.monodromyIntegral` along the path, both being the change of
+value along a lift to the covering space of local primitives. -/
 theorem monodromyIntegral_eq_pathClassIntegral (hφ : IsSmoothForm I 1 φ)
     (hclosed : mextDeriv φ = 0) (γ : Path x y) :
     monodromyIntegral φ γ = pathClassIntegral φ (.mk γ) := by
@@ -135,9 +146,9 @@ theorem monodromyIntegral_eq_pathClassIntegral (hφ : IsSmoothForm I 1 φ)
       (forall_exists_isPrimitiveOn le_rfl hφ hclosed) Γ.continuous (congrFun hΓγ), hΓ0]
   simp
 
-/-- **Integration along a lift.** If `Γ` is a continuous lift of the path `γ` to the covering space
-of local primitives of a closed `C¹` form `φ`, then the integral of `φ` along `γ` is the change of
-the value of `Γ`. -/
+/-- *Integration along a lift.* If {lean}`Γ` is a continuous lift of the path {lean}`γ` to the
+covering space of local primitives of a closed $`C^1` form {lean}`φ`, then the integral of {lean}`φ`
+along {lean}`γ` is the change of the value of {lean}`Γ`. -/
 theorem pathClassIntegral_mk_eq_sub (hφ : IsSmoothForm I 1 φ) (hclosed : mextDeriv φ = 0)
     {γ : Path x y} {Γ : unitInterval → PrimitiveSpace φ} (hΓ : Continuous Γ)
     (hΓγ : ∀ t, PrimitiveSpace.proj φ (Γ t) = γ t) :
@@ -145,9 +156,9 @@ theorem pathClassIntegral_mk_eq_sub (hφ : IsSmoothForm I 1 φ) (hclosed : mextD
   rw [← monodromyIntegral_eq_pathClassIntegral hφ hclosed]
   exact monodromyIntegral_eq_sub (forall_exists_isPrimitiveOn le_rfl hφ hclosed) hΓ hΓγ
 
-/-- **Integration inside the domain of a primitive.** The integral of a closed `C¹` form along a
-path inside an open set `U` is the difference of the values at the endpoints of any primitive of
-the form on `U`. -/
+/-- *Integration inside the domain of a primitive.* The integral of a closed $`C^1` form along a
+path inside an open set {lean}`U` is the difference of the values at the endpoints of any primitive
+of the form on {lean}`U`. -/
 theorem pathClassIntegral_mk_eq_sub_of_isPrimitiveOn (hφ : IsSmoothForm I 1 φ)
     (hclosed : mextDeriv φ = 0) {g : M → F} {U : Set M} (hgU : IsPrimitiveOn φ g U)
     (γ : Path x y) (hγU : ∀ t, γ t ∈ U) :
@@ -155,8 +166,8 @@ theorem pathClassIntegral_mk_eq_sub_of_isPrimitiveOn (hφ : IsSmoothForm I 1 φ)
   rw [← monodromyIntegral_eq_pathClassIntegral hφ hclosed]
   exact hgU.monodromyIntegral_eq_sub (forall_exists_isPrimitiveOn le_rfl hφ hclosed) hγU
 
-/-- The monodromy of the covering space of local primitives along `γ` translates values by the
-integral of `φ` along `γ`. -/
+/-- The monodromy of the covering space of local primitives along {lean}`γ` translates values by the
+integral of {lean}`φ` along {lean}`γ`. -/
 theorem PrimitiveSpace.value_monodromy (hφ : IsSmoothForm I 1 φ) (hclosed : mextDeriv φ = 0)
     (γ : Path.Homotopic.Quotient x y) (e : PrimitiveSpace.proj φ ⁻¹' {x}) :
     PrimitiveSpace.value φ
@@ -210,8 +221,8 @@ theorem pathClassIntegral_symm (γ : Path.Homotopic.Quotient x y) :
   rw [eq_neg_iff_add_eq_zero, ← pathClassIntegral_trans, Path.Homotopic.Quotient.symm_trans,
     pathClassIntegral_refl]
 
-/-- **The fundamental theorem of calculus for path classes.** The integral of the differential of
-a `C²` function along a path class is the difference of the values of the function at the
+/-- *The fundamental theorem of calculus for path classes.* The integral of the differential of
+a $`C^2` function along a path class is the difference of the values of the function at the
 endpoints. -/
 theorem pathClassIntegral_mextDeriv_ofFunction {g : M → F} (hg : ContMDiff I 𝓘(ℝ, F) 2 g)
     (γ : Path.Homotopic.Quotient x y) :
@@ -225,9 +236,9 @@ theorem pathClassIntegral_mextDeriv_ofFunction {g : M → F} (hg : ContMDiff I �
   exact pathClassIntegral_mk_eq_sub_of_isPrimitiveOn hφ (mextDeriv_mextDeriv_ofFunction hg) hgU γ
     fun _ ↦ mem_univ _
 
-/-- **The fundamental theorem of calculus for path classes**, for a `C²` form `ψ` of degree zero:
-the integral of `dψ` along a path class is the difference of the values of `ψ` at the
-endpoints. -/
+/-- *The fundamental theorem of calculus for path classes*, for a $`C^2` form {lean}`ψ` of degree
+zero: the integral of $`d\psi` along a path class is the difference of the values of {lean}`ψ` at
+the endpoints. -/
 theorem pathClassIntegral_mextDeriv {ψ : RoughForm I M F 0} (hψ : IsSmoothForm I 2 ψ)
     (γ : Path.Homotopic.Quotient x y) :
     pathClassIntegral (mextDeriv ψ) γ = ψ y 0 - ψ x 0 := by
@@ -235,8 +246,8 @@ theorem pathClassIntegral_mextDeriv {ψ : RoughForm I M F 0} (hψ : IsSmoothForm
   have h := pathClassIntegral_mextDeriv_ofFunction hψ γ
   rwa [← RoughForm.eq_ofFunction] at h
 
-/-- **Path classes of smooth curves.** The integral of a closed `C¹` form along the class of a
-path which follows a `C¹` curve `c` is the line integral along `c`. -/
+/-- *Path classes of smooth curves.* The integral of a closed $`C^1` form along the class of a
+path which follows a $`C^1` curve {lean}`c` is the line integral along {lean}`c`. -/
 theorem pathClassIntegral_mk_eq_pathIntegral (hφ : IsSmoothForm I 1 φ)
     (hclosed : mextDeriv φ = 0) {c : ℝ → M} (hc : ContMDiff 𝓘(ℝ, ℝ) I 1 c) {γ : Path x y}
     (hγ : ∀ t : unitInterval, γ t = c t) : pathClassIntegral φ (.mk γ) = pathIntegral φ c 0 1 := by
@@ -244,9 +255,9 @@ theorem pathClassIntegral_mk_eq_pathIntegral (hφ : IsSmoothForm I 1 φ)
   exact monodromyIntegral_eq_pathIntegral
     (forall_exists_isPrimitiveOn le_rfl hφ hclosed) (hφ.of_le (by norm_num)) hc hγ
 
-/-- **Path classes of reparametrized smooth curves.** The integral of a closed `C¹` form along the
-class of a path which follows a `C¹` curve `c` over `[a, b]`, reparametrized affinely by `[0, 1]`,
-is the line integral along `c` from `a` to `b`. -/
+/-- *Path classes of reparametrized smooth curves.* The integral of a closed $`C^1` form along the
+class of a path which follows a $`C^1` curve {lean}`c` over $`[a, b]`, reparametrized affinely by
+$`[0, 1]`, is the line integral along {lean}`c` from {lean}`a` to {lean}`b`. -/
 theorem pathClassIntegral_mk_eq_pathIntegral_of_eq_mul_add (hφ : IsSmoothForm I 1 φ)
     (hclosed : mextDeriv φ = 0) {c : ℝ → M} (hc : ContMDiff 𝓘(ℝ, ℝ) I 1 c) {a b : ℝ}
     {γ : Path x y} (hγ : ∀ t : unitInterval, γ t = c ((b - a) * t + a)) :
@@ -267,7 +278,7 @@ theorem pathClassIntegral_mk_eq_of_apply_eq {x' y' : M} (γ : Path x y) (γ' : P
 
 /-! ### Linearity in the form -/
 
-/-- Integration along path classes is linear in the closed `C¹` form. -/
+/-- Integration along path classes is linear in the closed $`C^1` form. -/
 theorem pathClassIntegral_smul_add_smul (hφ : IsSmoothForm I 1 φ) (hφc : mextDeriv φ = 0)
     (hψ : IsSmoothForm I 1 ψ) (hψc : mextDeriv ψ = 0) (a b : ℝ)
     (γ : Path.Homotopic.Quotient x y) :
@@ -317,7 +328,7 @@ theorem pathClassIntegral_smul_add_smul (hφ : IsSmoothForm I 1 φ) (hφc : mext
   simp only [PrimitiveSpace.value_graph, Λ, smul_sub]
   abel
 
-/-- Integration along path classes is additive in the closed `C¹` form. -/
+/-- Integration along path classes is additive in the closed $`C^1` form. -/
 theorem pathClassIntegral_add (hφ : IsSmoothForm I 1 φ) (hφc : mextDeriv φ = 0)
     (hψ : IsSmoothForm I 1 ψ) (hψc : mextDeriv ψ = 0) (γ : Path.Homotopic.Quotient x y) :
     pathClassIntegral (φ + ψ) γ = pathClassIntegral φ γ + pathClassIntegral ψ γ := by
@@ -346,9 +357,9 @@ section MapCoeff
 
 variable {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G] [CompleteSpace G]
 
-/-- **Integrals are natural in the coefficients.** A continuous linear map `L` of coefficient
-spaces carries the integral of a closed `C¹` form `φ` along a path class to the integral of the
-form `L ∘ φ`. -/
+/-- *Integrals are natural in the coefficients.* A continuous linear map {lean}`L` of coefficient
+spaces carries the integral of a closed $`C^1` form {lean}`φ` along a path class to the integral of
+the form $`L \circ \varphi`. -/
 theorem pathClassIntegral_mapCoeff (L : F →L[ℝ] G) (hφ : IsSmoothForm I 1 φ)
     (hclosed : mextDeriv φ = 0) (γ : Path.Homotopic.Quotient x y) :
     pathClassIntegral (RoughForm.mapCoeff L φ) γ = L (pathClassIntegral φ γ) := by
@@ -380,9 +391,9 @@ end MapCoeff
 /-! ### The period homomorphism -/
 
 variable (φ) in
-/-- The **period homomorphism** of a `1`-form `φ` at `x`: the integral of `φ` along loops at `x`,
-as a homomorphism from the fundamental group to the coefficients. It is meaningful for closed
-`C¹` forms, and `0` otherwise. -/
+/-- The *period homomorphism* of a $`1`-form {lean}`φ` at {lean}`x`: the integral of {lean}`φ` along
+loops at {lean}`x`, as a homomorphism from the fundamental group to the coefficients. It is
+meaningful for closed $`C^1` forms, and $`0` otherwise. -/
 def periodHom (x : M) : Additive (FundamentalGroup M x) →+ F where
   toFun γ := pathClassIntegral φ (Additive.toMul γ).toPath
   map_zero' := pathClassIntegral_refl x
@@ -395,7 +406,7 @@ theorem periodHom_apply (x : M) (γ : Additive (FundamentalGroup M x)) :
     periodHom φ x γ = pathClassIntegral φ (Additive.toMul γ).toPath :=
   (rfl)
 
-/-- The periods of a sum of closed `C¹` forms are the sums of their periods. -/
+/-- The periods of a sum of closed $`C^1` forms are the sums of their periods. -/
 theorem periodHom_add (hφ : IsSmoothForm I 1 φ) (hφc : mextDeriv φ = 0)
     (hψ : IsSmoothForm I 1 ψ) (hψc : mextDeriv ψ = 0) (x : M) :
     periodHom (φ + ψ) x = periodHom φ x + periodHom ψ x :=
@@ -411,14 +422,15 @@ theorem periodHom_smul (a : ℝ) (x : M) : periodHom (a • φ) x = a • period
 theorem periodHom_zero (x : M) : periodHom (0 : RoughForm I M F 1) x = 0 :=
   AddMonoidHom.ext fun _ ↦ pathClassIntegral_zero _
 
-/-- **Periods are natural in the coefficients.** A continuous linear map `L` of coefficient spaces
-carries the periods of a closed `C¹` form `φ` to the periods of the form `L ∘ φ`. -/
+/-- *Periods are natural in the coefficients.* A continuous linear map {lean}`L` of coefficient
+spaces carries the periods of a closed $`C^1` form {lean}`φ` to the periods of the form
+$`L \circ \varphi`. -/
 theorem periodHom_mapCoeff {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G] [CompleteSpace G]
     (L : F →L[ℝ] G) (hφ : IsSmoothForm I 1 φ) (hclosed : mextDeriv φ = 0) (x : M) :
     periodHom (RoughForm.mapCoeff L φ) x = (L : F →+ G).comp (periodHom φ x) :=
   AddMonoidHom.ext fun _ ↦ pathClassIntegral_mapCoeff L hφ hclosed _
 
-/-- The period of a closed `C¹` form along the class of a `C¹` loop is its line integral. -/
+/-- The period of a closed $`C^1` form along the class of a $`C^1` loop is its line integral. -/
 theorem periodHom_ofMul_eq_pathIntegral (hφ : IsSmoothForm I 1 φ) (hclosed : mextDeriv φ = 0)
     {c : ℝ → M} (hc : ContMDiff 𝓘(ℝ, ℝ) I 1 c) {γ : Path x x} (hγ : ∀ t : unitInterval, γ t = c t) :
     periodHom φ x (Additive.ofMul (.of (.mk γ))) = pathIntegral φ c 0 1 :=
@@ -426,8 +438,9 @@ theorem periodHom_ofMul_eq_pathIntegral (hφ : IsSmoothForm I 1 φ) (hclosed : m
 
 /-! ### Naturality under pullback -/
 
-/-- **Naturality of path class integrals.** The integral of the pullback of a closed `C¹` form `θ`
-along a `C²` map `f` over a path class `γ` is the integral of `θ` over the image of `γ`. -/
+/-- *Naturality of path class integrals.* The integral of the pullback of a closed $`C^1` form
+{lean}`θ` along a $`C^2` map {lean}`f` over a path class {lean}`γ` is the integral of {lean}`θ` over
+the image of {lean}`γ`. -/
 theorem pathClassIntegral_mpullback (hf : ContMDiff I I' 2 f) (hθ : IsSmoothForm I' 1 θ)
     (hclosed : mextDeriv θ = 0) (γ : Path.Homotopic.Quotient x y) :
     pathClassIntegral (mpullback I I' f θ) γ = pathClassIntegral θ (γ.map ⟨f, hf.continuous⟩) := by
@@ -438,8 +451,9 @@ theorem pathClassIntegral_mpullback (hf : ContMDiff I I' 2 f) (hθ : IsSmoothFor
   exact monodromyIntegral_mpullback
     (forall_exists_isPrimitiveOn le_rfl hθ hclosed) (hf.mdifferentiable (by norm_num)) γ
 
-/-- **Naturality of periods.** The periods of the pullback of a closed `C¹` form `θ` along a `C²`
-map `f` are the periods of `θ` composed with the induced map of fundamental groups. -/
+/-- *Naturality of periods.* The periods of the pullback of a closed $`C^1` form {lean}`θ` along a
+$`C^2` map {lean}`f` are the periods of {lean}`θ` composed with the induced map of fundamental
+groups. -/
 theorem periodHom_mpullback (hf : ContMDiff I I' 2 f) (hθ : IsSmoothForm I' 1 θ)
     (hclosed : mextDeriv θ = 0) (x : M) :
     periodHom (mpullback I I' f θ) x =
@@ -449,7 +463,7 @@ theorem periodHom_mpullback (hf : ContMDiff I I' 2 f) (hθ : IsSmoothForm I' 1 �
 
 /-! ### Periods of smooth real forms and de Rham cohomology -/
 
-/-- Exact smooth real `1`-forms have vanishing periods. -/
+/-- Exact smooth real $`1`-forms have vanishing periods. -/
 theorem periodHom_eq_zero_of_mem_exactForms {φ : SmoothForm I M ℝ 1}
     (hφ : φ ∈ exactForms I M 1) (x : M) : periodHom (φ : RoughForm I M ℝ 1) x = 0 := by
   rw [exactForms_succ, LinearMap.mem_range] at hφ
@@ -458,8 +472,8 @@ theorem periodHom_eq_zero_of_mem_exactForms {φ : SmoothForm I M ℝ 1}
   rw [periodHom_apply, AddMonoidHom.zero_apply, mextDerivₗ_apply,
     pathClassIntegral_mextDeriv (ψ.isSmoothForm.of_le (by simp)), sub_self]
 
-/-- **Periods detect exactness.** A closed smooth real `1`-form on a connected manifold is exact
-exactly when all its periods at a base point `x₀` vanish. -/
+/-- *Periods detect exactness.* A closed smooth real $`1`-form on a connected manifold is exact
+exactly when all its periods at a base point {lean}`x₀` vanish. -/
 theorem mem_exactForms_one_iff_periodHom_eq_zero [PreconnectedSpace M]
     {φ : SmoothForm I M ℝ 1} (hφ : φ ∈ closedForms I M 1) (x₀ : M) :
     φ ∈ exactForms I M 1 ↔ periodHom (φ : RoughForm I M ℝ 1) x₀ = 0 := by
@@ -472,10 +486,10 @@ theorem mem_exactForms_one_iff_periodHom_eq_zero [PreconnectedSpace M]
     ((mem_closedForms I φ).mp hφ) (hc.of_le (by simp)) (γ := γ) fun _ ↦ rfl, h,
     AddMonoidHom.zero_apply]
 
-/-- **Exactness of pullbacks.** The pullback of a closed smooth real `1`-form `θ` along a smooth
-map `f` from a connected manifold is exact exactly when the periods of `θ` vanish on the image of
-the fundamental group under `f`. For a covering map, this says that `θ` becomes exact on the cover
-exactly when its periods vanish on the loops which lift to loops. -/
+/-- *Exactness of pullbacks.* The pullback of a closed smooth real $`1`-form {lean}`θ` along a
+smooth map {lean}`f` from a connected manifold is exact exactly when the periods of {lean}`θ` vanish
+on the image of the fundamental group under {lean}`f`. For a covering map, this says that {lean}`θ`
+becomes exact on the cover exactly when its periods vanish on the loops which lift to loops. -/
 theorem mpullback_mem_exactForms_one_iff_periodHom_map_eq_zero [PreconnectedSpace M]
     (hf : ContMDiff I I' ∞ f) {θ : SmoothForm I' M' ℝ 1} (hθ : θ ∈ closedForms I' M' 1) (x₀ : M) :
     SmoothForm.mpullback f hf θ ∈ exactForms I M 1 ↔
@@ -491,7 +505,7 @@ theorem mpullback_mem_exactForms_one_iff_periodHom_map_eq_zero [PreconnectedSpac
 
 namespace deRhamCohomology
 
-/-- The periods of closed smooth real `1`-forms, as a linear map. -/
+/-- The periods of closed smooth real $`1`-forms, as a linear map. -/
 private def periodClosedForms (x : M) :
     closedForms I M 1 →ₗ[ℝ] Additive (FundamentalGroup M x) →+ ℝ where
   toFun φ := periodHom (φ.val : RoughForm I M ℝ 1) x
@@ -507,9 +521,9 @@ private theorem ker_mk_le_ker_periodClosedForms (x : M) :
   rw [LinearMap.mem_ker, mk_eq_zero_iff] at hφ
   exact periodHom_eq_zero_of_mem_exactForms hφ x
 
-/-- The **periods of a de Rham class** in degree one: the period homomorphism of any closed form
-representing it, as a linear map from `H¹_dR(M)` to the homomorphisms from the fundamental group
-at `x` to `ℝ`. -/
+/-- The *periods of a de Rham class* in degree one: the period homomorphism of any closed form
+representing it, as a linear map from $`H^1_{dR}(M)` to the homomorphisms from the fundamental group
+at {lean}`x` to $`\mathbb{R}`. -/
 def period (x : M) : deRhamCohomology I M 1 →ₗ[ℝ] Additive (FundamentalGroup M x) →+ ℝ :=
   LinearMap.liftOfSurjective (R := ℝ) (M := closedForms I M 1)
     (M₂ := deRhamCohomology I M 1) (M₃ := Additive (FundamentalGroup M x) →+ ℝ)
@@ -522,7 +536,7 @@ theorem period_mk (x : M) (φ : closedForms I M 1) :
     period x (mk I 1 φ) = periodHom (φ.val : RoughForm I M ℝ 1) x :=
   LinearMap.equivOfSurjective_apply _ _
 
-/-- **De Rham classes of degree one are determined by their periods** on a connected manifold. -/
+/-- *De Rham classes of degree one are determined by their periods* on a connected manifold. -/
 theorem period_injective [PreconnectedSpace M] (x : M) :
     Function.Injective (period (I := I) (M := M) x) := by
   refine (injective_iff_map_eq_zero _).mpr fun c hc ↦ ?_
@@ -532,9 +546,9 @@ theorem period_injective [PreconnectedSpace M] (x : M) :
   exact hc
 
 /-- Line integrals along a class of smooth loops span the dual of a finite-dimensional
-`H¹_dR(M)` as soon as they detect the vanishing of de Rham classes: if a closed form whose
-integrals along all smooth loops satisfying `Q` vanish is exact, then every linear functional on
-`H¹_dR(M)` is a finite linear combination of integrals along such loops. -/
+$`H^1_{dR}(M)` as soon as they detect the vanishing of de Rham classes: if a closed form whose
+integrals along all smooth loops satisfying {lean}`Q` vanish is exact, then every linear functional
+on $`H^1_{dR}(M)` is a finite linear combination of integrals along such loops. -/
 private theorem exists_apply_mk_eq_sum_pathIntegral_of_forall
     [FiniteDimensional ℝ (deRhamCohomology I M 1)] (Q : (ℝ → M) → Prop)
     (hQ : ∀ φ : closedForms I M 1, (∀ γ : ℝ → M, ContMDiff 𝓘(ℝ, ℝ) I ∞ γ → γ 0 = γ 1 → Q γ →
@@ -566,11 +580,12 @@ private theorem exists_apply_mk_eq_sum_pathIntegral_of_forall
   refine ⟨n, fun j ↦ (p j).val, c, fun j ↦ (p j).property, fun φ ↦ ?_⟩
   simp only [hf, LinearMap.sum_apply, LinearMap.smul_apply, hℓ, smul_eq_mul]
 
-/-- **Line integrals along loops span the dual of `H¹_dR`.** On a connected manifold whose first
+/-- *Line integrals along loops span the dual of $`H^1_{dR}`.* On a connected manifold whose first
 de Rham cohomology is finite-dimensional, for instance a compact boundaryless one, every linear
-functional `f` on `H¹_dR(M)` is a finite linear combination of line integrals along smooth loops at
-a base point `x₀`: there are smooth loops `γ j` at `x₀` and real numbers `c j` with
-`f [φ] = ∑ j, c j ∫_{γ j} φ` for every closed form `φ`. -/
+functional {lean}`f` on $`H^1_{dR}(M)` is a finite linear combination of line integrals along smooth
+loops at a base point {lean}`x₀`: there are smooth loops $`\gamma j` at {lean}`x₀` and real numbers
+$`c(j)` with $`f([\varphi]) = \sum_j c(j) \int_{\gamma(j)} \varphi` for every closed form
+$`\varphi`. -/
 theorem exists_apply_mk_eq_sum_pathIntegral [PreconnectedSpace M]
     [FiniteDimensional ℝ (deRhamCohomology I M 1)] (x₀ : M)
     (f : Module.Dual ℝ (deRhamCohomology I M 1)) :
@@ -583,11 +598,11 @@ theorem exists_apply_mk_eq_sum_pathIntegral [PreconnectedSpace M]
       h γ hγ (h₀.trans h₁.symm) h₀) f
   exact ⟨n, γ, c, fun j ↦ ⟨(hγ j).1, (hγ j).2.2, (hγ j).2.1.symm.trans (hγ j).2.2⟩, hf⟩
 
-/-- **Line integrals along loops span the dual of `H¹_dR`, without connectedness.** On a manifold
+/-- *Line integrals along loops span the dual of $`H^1_{dR}`, without connectedness.* On a manifold
 whose first de Rham cohomology is finite-dimensional, for instance a compact boundaryless one, every
-linear functional `f` on `H¹_dR(M)` is a finite linear combination of line integrals along smooth
-loops: there are smooth loops `γ j` and real numbers `c j` with `f [φ] = ∑ j, c j ∫_{γ j} φ` for
-every closed form `φ`. -/
+linear functional {lean}`f` on $`H^1_{dR}(M)` is a finite linear combination of line integrals along
+smooth loops: there are smooth loops $`\gamma j` and real numbers $`c(j)` with
+$`f([\varphi]) = \sum_j c(j) \int_{\gamma(j)} \varphi` for every closed form $`\varphi`. -/
 theorem exists_apply_mk_eq_sum_loop_pathIntegral [FiniteDimensional ℝ (deRhamCohomology I M 1)]
     (f : Module.Dual ℝ (deRhamCohomology I M 1)) :
     ∃ (n : ℕ) (γ : Fin n → ℝ → M) (c : Fin n → ℝ),
@@ -599,8 +614,9 @@ theorem exists_apply_mk_eq_sum_loop_pathIntegral [FiniteDimensional ℝ (deRhamC
       h γ hγ h₀₁ trivial) f
   exact ⟨n, γ, c, fun j ↦ ⟨(hγ j).1, (hγ j).2.1⟩, hf⟩
 
-/-- **Naturality of periods of de Rham classes.** The periods of the pullback of a class along a
-smooth map `f` are the periods of the class composed with the induced map of fundamental groups. -/
+/-- *Naturality of periods of de Rham classes.* The periods of the pullback of a class along a
+smooth map {lean}`f` are the periods of the class composed with the induced map of fundamental
+groups. -/
 theorem period_map (hf : ContMDiff I I' ∞ f) (x : M) (c : deRhamCohomology I' M' 1) :
     period x (map f hf 1 c) =
       (period (f x) c).comp (FundamentalGroup.map ⟨f, hf.continuous⟩ x).toAdditive := by

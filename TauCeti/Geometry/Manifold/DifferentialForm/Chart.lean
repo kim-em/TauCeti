@@ -12,28 +12,31 @@ public import Mathlib.Geometry.Manifold.MFDeriv.UniqueDifferential
 public import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Basic
 import Mathlib.Analysis.Calculus.FDeriv.ContinuousAlternatingMap
 import TauCeti.Geometry.Manifold.MFDeriv.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Change of chart for rough differential forms
 
 The coordinate expression of a rough form in two overlapping preferred charts is related by the
-pullback along the coordinate change. Exterior differentiation within a manifold subset obeys
-the same transport law, provided the subset has unique derivatives and accumulates from its
-interior at the point. Consequently, reading `mextDerivWithin` in any preferred chart gives the
+pullback along the coordinate change. Exterior differentiation within a manifold subset obeys the
+same transport law, provided the subset has unique derivatives and accumulates from its interior at
+the point. Consequently, reading {name}`TauCeti.mextDerivWithin` in any preferred chart gives the
 flat exterior derivative of the coordinate expression. These identities allow naturality and
 iteration of the exterior derivative to be checked in a fixed chart, including at boundary and
 corner points. The unrestricted results are the specializations to the whole manifold.
 
-On a product `M × N`, the preferred chart is the product of the preferred charts, so the
-coefficient of a form on `M × N` differentiates the two inverse charts componentwise
-(`TauCeti.RoughForm.inChartAt_prod_apply`). On a family `(vᵢ, 0), (0, wⱼ)` the two charts act on
-the two blocks separately (`TauCeti.RoughForm.inChartAt_prod_apply_append`).
+On a product $`M \times N`, the preferred chart is the product of the preferred charts, so the
+coefficient of a form on $`M \times N` differentiates the two inverse charts componentwise
+({forward}`TauCeti.RoughForm.inChartAt_prod_apply`). On a family $`(v_i, 0), (0, w_j)` the two
+charts act on the two blocks separately ({forward}`TauCeti.RoughForm.inChartAt_prod_apply_append`).
 
-The transport uses Mathlib's `extDerivWithin_pullback`, localized to the chart overlap.
+The transport uses Mathlib's {name}`extDerivWithin_pullback`, localized to the chart overlap.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Chapter 14.
+* John M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Chapter 14.
 -/
 
 public section
@@ -186,10 +189,11 @@ theorem extDerivWithin_inChartAt_set_eq [IsManifold I 2 M]
     (by norm_num) ha hac hza hst, hderiv hza hx]
   rfl
 
-/-- If the coordinate expression of a rough form in the preferred chart at `x₀` is differentiable
-within the model range at a chart point `z`, then so is its expression in the preferred chart at
-any `x` whose source contains the corresponding point of the manifold: by the change of chart, the
-second expression is the pullback of the first by a `C²` coordinate change. -/
+/-- If the coordinate expression of a rough form in the preferred chart at {lean}`x₀` is
+differentiable within the model range at a chart point {lean}`z`, then so is its expression in the
+preferred chart at any {lean}`x` whose source contains the corresponding point of the manifold: by
+the change of chart, the second expression is the pullback of the first by a $`C^2` coordinate
+change. -/
 theorem differentiableWithinAt_inChartAt_of_differentiableWithinAt_inChartAt [IsManifold I 2 M]
     (φ : RoughForm I M F k) {x₀ x : M} {z : E}
     (hz : z ∈ (extChartAt I x₀).target)
@@ -234,7 +238,7 @@ theorem differentiableWithinAt_inChartAt_of_differentiableWithinAt_inChartAt [Is
   · exact φ.inChartAt_eq_compContinuousLinearMap hp hx'
 
 /-- The exterior derivative of a rough form's coordinate expression is transported by a change of
-preferred chart.  This is the chart-independence statement behind `mextDerivWithin`. Where the
+preferred chart.  This is the chart-independence statement behind {name}`mextDerivWithin`. Where the
 expression is not differentiable in either chart, both sides are zero. -/
 theorem extDerivWithin_inChartAt_eq [IsManifold I 2 M]
     (φ : RoughForm I M F k) {x₀ x : M} {z : E}
@@ -306,10 +310,10 @@ section Prod
 variable {E' H' N : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [TopologicalSpace H']
   {J : ModelWithCorners ℝ E' H'} [TopologicalSpace N] [ChartedSpace H' N] {l p : ℕ}
 
-/-- **A form on a product in the product chart.** In the preferred chart of `M × N` at `(α, β)`,
-the product of the preferred charts at `α` and `β`, the coefficient of a form `φ` on `M × N` on a
-family `u` is the value of `φ` on the family of tangent vectors obtained by differentiating the two
-inverse charts componentwise. -/
+/-- *A form on a product in the product chart.* In the preferred chart of $`M \times N` at
+$`(\alpha, \beta)`, the product of the preferred charts at {lean}`α` and {lean}`β`, the coefficient
+of a form {lean}`φ` on $`M \times N` on a family {lean}`u` is the value of {lean}`φ` on the family
+of tangent vectors obtained by differentiating the two inverse charts componentwise. -/
 theorem inChartAt_prod_apply [IsManifold I 1 M] [IsManifold J 1 N]
     (φ : RoughForm (I.prod J) (M × N) F k) (α : M) (β : N) {y : E} {z : E'}
     (hy : y ∈ (extChartAt I α).target) (hz : z ∈ (extChartAt J β).target) (u : Fin k → E × E') :
@@ -329,9 +333,9 @@ theorem inChartAt_prod_apply [IsManifold I 1 M] [IsManifold J 1 N]
   -- `tangentSpaceProdEquiv` is the identity.
   exact (Manifold.tangentSpaceProdEquiv_symm_apply (I := I) (J := J) _ _).symm
 
-/-- `TauCeti.RoughForm.inChartAt_prod_apply` on the family
-`(v₁, 0), …, (vₖ, 0), (0, w₁), …, (0, wₗ)`: the two inverse charts differentiate the two blocks
-separately. -/
+/-- {name}`TauCeti.RoughForm.inChartAt_prod_apply` on the family
+$`(v_1, 0), \ldots, (v_k, 0), (0, w_1), \ldots, (0, w_l)`: the two inverse charts differentiate the
+two blocks separately. -/
 theorem inChartAt_prod_apply_append [IsManifold I 1 M] [IsManifold J 1 N]
     (φ : RoughForm (I.prod J) (M × N) F p) (hp : k + l = p) (α : M) (β : N) {y : E} {z : E'}
     (hy : y ∈ (extChartAt I α).target) (hz : z ∈ (extChartAt J β).target) (v : Fin k → E)

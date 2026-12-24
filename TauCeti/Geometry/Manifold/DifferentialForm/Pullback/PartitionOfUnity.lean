@@ -7,18 +7,22 @@ module
 
 public import TauCeti.Geometry.Manifold.DifferentialForm.Pullback.Smooth
 public import Mathlib.Geometry.Manifold.PartitionOfUnity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gluing pullbacks of differential forms with a partition of unity
 
-Given a smooth partition of unity `ρ` on `M` subordinate to an open cover `U`, a smooth map
-`b : X → M`, and maps `g i : X → Z` that are smooth only over `b ⁻¹' U i`, the weighted sum
-`x ↦ ∑ᵢ ρᵢ (b x) • (g i)^* φ` of pullbacks of a smooth form `φ` on `Z` is a smooth form on `X`
-(`TauCeti.isSmoothForm_sum_finsupport_smul_mpullback`). The sum is taken over the finite set
-`ρ.finsupport (b x)` of indices whose bump does not vanish at `b x`, so it is pointwise finite and
-only involves maps `g i` near points where they are smooth. The same holds for any family of forms
-`ψ i` on `X` which are smooth only over `b ⁻¹' U i`
-(`TauCeti.isSmoothForm_sum_finsupport_smul`), of which the pullbacks are an instance.
+Given a smooth partition of unity $`\rho` on $`M` subordinate to an open cover $`U`, a smooth map
+$`b : X \to M`, and maps $`g i : X \to Z` that are smooth only over $`b^{-1}(U(i))`, the weighted
+sum $`x \mapsto \sum_i \rho_i(b(x)) \cdot (g(i))^* \varphi` of pullbacks of a smooth form $`\varphi`
+on $`Z` is a smooth form on $`X` ({forward}`TauCeti.isSmoothForm_sum_finsupport_smul_mpullback`).
+The sum is taken over the finite set $`\operatorname{finsupport}_\rho(b(x))` of indices whose bump
+does not vanish at $`b(x)`, so it is pointwise finite and only involves maps $`g(i)` near points
+where they are smooth. The same holds for any family of forms $`\psi i` on $`X` which are smooth
+only over $`b^{-1}(U(i))` ({forward}`TauCeti.isSmoothForm_sum_finsupport_smul`), of which the
+pullbacks are an instance.
 
 This is the smoothness half of the standard partition-of-unity constructions of homotopy
 operators and descended forms from local sections, for instance the contracting homotopy of the
@@ -26,7 +30,7 @@ alternating pullback complex of a surjective submersion.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer GTM 218 (2013), Chapter 2
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer GTM 218 (2013), Chapter 2
   (partitions of unity) and Chapter 14 (pullbacks of differential forms).
 -/
 
@@ -47,10 +51,11 @@ variable {EX HX X EZ HZ Z EM HM M F : Type*}
   [NormedAddCommGroup F] [NormedSpace ℝ F] {k : ℕ}
   [IsManifold IX ∞ X] [IsManifold IZ ∞ Z]
 
-/-- **Gluing forms with a partition of unity.** Let `ρ` be a smooth partition of unity on `M`
-subordinate to an open cover `U`, read on `X` through a smooth map `b : X → M`. If each form `ψ i`
-on `X` is smooth at every point of `b ⁻¹' U i`, then the form `x ↦ ∑ᵢ ρᵢ (b x) • ψ i x` is smooth,
-although no `ψ i` need be smooth globally. -/
+/-- *Gluing forms with a partition of unity.* Let {lean}`ρ` be a smooth partition of unity on
+{lean}`M` subordinate to an open cover {lean}`U`, read on {lean}`X` through a smooth map
+$`b : X \to M`. If each form $`\psi i` on {lean}`X` is smooth at every point of $`b^{-1}(U(i))`,
+then the form $`x \mapsto \sum_i \rho_i(b(x)) \cdot \psi(i)(x)` is smooth, although no $`\psi i`
+need be smooth globally. -/
 theorem isSmoothForm_sum_finsupport_smul {ι : Type*}
     {ρ : SmoothPartitionOfUnity ι IM M univ} {U : ι → Set M} (hρ : ρ.IsSubordinate U)
     (hU : ∀ i, IsOpen (U i)) {b : X → M} (hb : ContMDiff IX IM ∞ b) {ψ : ι → RoughForm IX X F k}
@@ -70,11 +75,11 @@ theorem isSmoothForm_sum_finsupport_smul {ι : Type*}
       ((tsupport_comp_subset_preimage _ hb.continuous).trans (preimage_mono (hρ i)))
       fun x hx ↦ (hψ i x hx).contMDiffWithinAt
 
-/-- **Gluing pullbacks with a partition of unity.** Let `ρ` be a smooth partition of unity on `M`
-subordinate to an open cover `U`, read on `X` through a smooth map `b : X → M`. If each
-`g i : X → Z` is smooth at every point of `b ⁻¹' U i`, then for every smooth form `φ` on `Z` the
-form `x ↦ ∑ᵢ ρᵢ (b x) • (g i)^* φ` on `X` is smooth, although no `g i` need be smooth
-globally. -/
+/-- *Gluing pullbacks with a partition of unity.* Let {lean}`ρ` be a smooth partition of unity on
+{lean}`M` subordinate to an open cover {lean}`U`, read on {lean}`X` through a smooth map
+$`b : X \to M`. If each $`g i : X \to Z` is smooth at every point of $`b^{-1}(U(i))`, then for every
+smooth form {lean}`φ` on {lean}`Z` the form $`x \mapsto \sum_i \rho_i(b(x)) \cdot (g(i))^* \varphi`
+on {lean}`X` is smooth, although no $`g(i)` need be smooth globally. -/
 theorem isSmoothForm_sum_finsupport_smul_mpullback {ι : Type*}
     {ρ : SmoothPartitionOfUnity ι IM M univ} {U : ι → Set M} (hρ : ρ.IsSubordinate U)
     (hU : ∀ i, IsOpen (U i)) {b : X → M} (hb : ContMDiff IX IM ∞ b) {g : ι → X → Z}

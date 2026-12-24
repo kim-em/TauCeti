@@ -9,34 +9,37 @@ public import TauCeti.Geometry.Manifold.DifferentialForm.Integration.Path
 public import Mathlib.Geometry.Manifold.Riemannian.PathELength
 public import Mathlib.Topology.VectorBundle.Riemannian
 import TauCeti.Geometry.Manifold.Riemannian.ArcLength
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Line integrals are bounded by the length of the curve
 
-Fix a Riemannian metric on a manifold `M`, so that every tangent space carries a norm. A
-`1`-form `φ` with values in a normed space `F` is bounded by `C` when `‖φ_x(v)‖ ≤ C ‖v‖` for every
-tangent vector `v` at every point `x`, in the Riemannian norm; the least such `C` is the uniform
-(`C⁰`) norm of `φ`. The line integral `TauCeti.pathIntegral φ γ a b` of such a form along a curve
-`γ` is bounded by `C` times the Riemannian length `Manifold.pathELength I γ a b` of `γ` on `[a, b]`:
+Fix a Riemannian metric on a manifold $`M`, so that every tangent space carries a norm. A $`1`-form
+$`\varphi` with values in a normed space $`F` is bounded by $`C` when
+$`\|\varphi_x(v)\| \le C \|v\|` for every tangent vector $`v` at every point $`x`, in the Riemannian
+norm; the least such $`C` is the uniform ($`C^0`) norm of $`\varphi`. The line integral
+$`\int_\gamma \varphi` of such a form along a curve $`\gamma` is bounded by $`C` times the
+Riemannian length $`\operatorname{pathELength}(I, \gamma, a, b)` of $`\gamma` on $`[a, b]`:
 
-`‖∫_γ φ‖ ≤ C L(γ)`
+$`\|\int_{\gamma} \varphi\| \le C L(\gamma)`
 
-(`TauCeti.enorm_pathIntegral_le_mul_pathELength`). No regularity of `γ` or `φ` is needed: when the
-integrand is not integrable the integral is `0`, and when `γ` is not differentiable its velocity
-is `0` in both integrands. For a curve that is `C¹` on `[a, b]` the length is finite
-(`ContMDiffOn.pathELength_eq_ofReal_integral_norm_curveVelocityWithin`), which gives the real-valued
-form
-`TauCeti.norm_pathIntegral_le_mul_toReal_pathELength`.
+({forward}`TauCeti.enorm_pathIntegral_le_mul_pathELength`). No regularity of $`\gamma` or $`\varphi`
+is needed: when the integrand is not integrable the integral is $`0`, and when $`\gamma` is not
+differentiable its velocity is $`0` in both integrands. For a curve that is $`C^1` on $`[a, b]` the
+length is finite ({name}`ContMDiffOn.pathELength_eq_ofReal_integral_norm_curveVelocityWithin`),
+which gives the real-valued form {forward}`TauCeti.norm_pathIntegral_le_mul_toReal_pathELength`.
 
 These bounds make integration along a fixed curve of finite length (for instance one that is
-`C¹` on `[a, b]`) a bounded linear functional for the uniform norm of forms. They underlie the
+$`C^1` on $`[a, b]`) a bounded linear functional for the uniform norm of forms. They underlie the
 uniform estimates for the periods of closed forms in
-`TauCeti.Geometry.Manifold.DeRham.FiniteDimensional.Estimate`.
+{module -checked}`TauCeti.Geometry.Manifold.DeRham.FiniteDimensional.Estimate`.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
-  Springer, 2013, Chapter 11, section *Line Integrals*.
+* John M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
+  Springer, 2013, Chapter 11, section _Line Integrals_.
 -/
 
 public section
@@ -51,9 +54,10 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSp
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 
-/-- **Line integrals are bounded by length.** If a `1`-form `φ` satisfies `‖φ_x(v)‖ ≤ C ‖v‖` for
-every tangent vector `v`, in the Riemannian norm, then its line integral along any curve `γ` over
-`[a, b]` is at most `C` times the Riemannian length of `γ` on `[a, b]`. -/
+/-- *Line integrals are bounded by length.* If a $`1`-form {lean}`φ` satisfies
+$`\|\varphi_x(v)\| \le C \|v\|` for every tangent vector $`v`, in the Riemannian norm, then its line
+integral along any curve {lean}`γ` over $`[a, b]` is at most {lean}`C` times the Riemannian length
+of {lean}`γ` on $`[a, b]`. -/
 theorem enorm_pathIntegral_le_mul_pathELength {φ : RoughForm I M F 1} {C : ℝ≥0}
     (hφ : ∀ x (v : TangentSpace I x), ‖φ x ![v]‖ ≤ C * ‖v‖) (γ : ℝ → M) {a b : ℝ}
     (hab : a ≤ b) :
@@ -66,9 +70,10 @@ theorem enorm_pathIntegral_le_mul_pathELength {φ : RoughForm I M F 1} {C : ℝ�
   simpa [← ofReal_norm, ENNReal.ofReal_mul, Matrix.vec_single_eq_const] using
     ENNReal.ofReal_le_ofReal (hφ _ _)
 
-/-- **Line integrals along `C¹` curves are bounded by length.** If a `1`-form `φ` satisfies
-`‖φ_x(v)‖ ≤ C ‖v‖` for every tangent vector `v`, in the Riemannian norm, and `γ` is `C¹` on
-`[a, b]`, then `‖∫_γ φ‖ ≤ C L`, where `L` is the (finite) Riemannian length of `γ` on `[a, b]`. -/
+/-- *Line integrals along $`C^1` curves are bounded by length.* If a $`1`-form {lean}`φ` satisfies
+$`\|\varphi_x(v)\| \le C \|v\|` for every tangent vector $`v`, in the Riemannian norm, and {lean}`γ`
+is $`C^1` on $`[a, b]`, then $`\|\int_{\gamma} \varphi\| \le C L`, where $`L` is the (finite)
+Riemannian length of {lean}`γ` on $`[a, b]`. -/
 theorem norm_pathIntegral_le_mul_toReal_pathELength [IsManifold I 1 M]
     [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)] {φ : RoughForm I M F 1}
     {C : ℝ≥0} (hφ : ∀ x (v : TangentSpace I x), ‖φ x ![v]‖ ≤ C * ‖v‖) {γ : ℝ → M} {a b : ℝ}

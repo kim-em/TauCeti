@@ -8,56 +8,67 @@ module
 public import TauCeti.Geometry.Manifold.DifferentialForm.HomotopyOperator
 public import TauCeti.Geometry.Manifold.DifferentialForm.Naturality
 public import TauCeti.Geometry.Manifold.VectorBundle.FiberScaling
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The relative Poincaré lemma on the total space of a vector bundle
 
-Let `V → B` be a smooth real vector bundle. Fibre scaling
-`H : V × [0, 1] → V`, `(v, t) ↦ t • v` (`TauCeti.vectorBundleFiberScaling`), is a smooth homotopy
-from the retraction `ρ = 0 ∘ π` of `V` onto its zero section to the identity, and it fixes the
-zero section at all times. Applying the homotopy operator of the cylinder `V × [0, 1]` to `H^* η`
-gives the *relative Poincaré operator* `P` (`TauCeti.vectorBundlePoincareHomotopy`)
+Let $`V \to B` be a smooth real vector bundle. Fibre scaling $`H : V \times [0, 1] \to V`,
+$`(v, t) \mapsto t \cdot v` ({name}`TauCeti.vectorBundleFiberScaling`), is a smooth homotopy from
+the retraction $`\rho = 0 \circ \pi` of $`V` onto its zero section to the identity, and it fixes the
+zero section at all times. Applying the homotopy operator of the cylinder $`V \times [0, 1]` to
+$`H^* \eta` gives the _relative Poincaré operator_ $`P`
+({forward}`TauCeti.vectorBundlePoincareHomotopy`)
 
-`β = P η = h (H^* η)`, `β(v)(w₁, …, wₖ) = ∫₀¹ η(t • v)(dH ∂ₜ, dH w₁, …, dH wₖ) dt`.
+$`\beta = P \eta = h(H^* \eta)`,
+$`\beta(v)(w_1, \ldots, w_k) = \int_0^1 \eta(t \cdot v)(dH\,\partial_t, dH\,w_1, \ldots, dH\,w_k)\,dt`.
 
-Since `H` is constant in time along the zero section, `dH ∂ₜ = 0` there, so `β` vanishes at
-every point of the zero section as a full ambient tensor, for every form `η`
-(`TauCeti.vectorBundlePoincareHomotopy_zeroSection`), even when `η` does not. For a `C¹` form `η`
-of positive degree, the cochain-homotopy identity of the homotopy operator gives
+Since $`H` is constant in time along the zero section, $`dH\,\partial_t = 0` there, so $`\beta`
+vanishes at every point of the zero section as a full ambient tensor, for every form $`\eta`
+({forward}`TauCeti.vectorBundlePoincareHomotopy_zeroSection`), even when $`\eta` does not. For a
+$`C^1` form $`\eta` of positive degree, the cochain-homotopy identity of the homotopy operator gives
 
-`d (P η) + P (d η) = η - ρ^* η`
+$`d(P \eta) + P(d \eta) = \eta - \rho^* \eta`
 
-(`TauCeti.mextDeriv_vectorBundlePoincareHomotopy_add_vectorBundlePoincareHomotopy_mextDeriv`), so
-`d β = η - ρ^* η` when `η` is closed (`TauCeti.mextDeriv_vectorBundlePoincareHomotopy`), and
-`ρ^* η = π^* (i^* η)` only depends on the restriction `i^* η` of `η` to the zero section `i`
-(`TauCeti.mpullback_zeroSection_comp_proj`). Hence `d β = η` as soon as `i^* η = 0`
-(`TauCeti.mextDeriv_vectorBundlePoincareHomotopy_of_mpullback_zeroSection_eq_zero`), although `η`
-need not vanish as a full ambient tensor along the zero section. The operator preserves `C^r`
-regularity over a `C^(r + 1)` bundle (`TauCeti.IsSmoothForm.vectorBundlePoincareHomotopy`) and is
-additive on continuous forms (`TauCeti.vectorBundlePoincareHomotopy_add`). The identities above
-need only a `C²` bundle.
+({forward}`TauCeti.mextDeriv_vectorBundlePoincareHomotopy_add_vectorBundlePoincareHomotopy_mextDeriv`),
+so $`d \beta = \eta - \rho^* \eta` when $`\eta` is closed
+({forward}`TauCeti.mextDeriv_vectorBundlePoincareHomotopy`), and $`\rho^* \eta = \pi^*(i^* \eta)`
+only depends on the restriction $`i^* \eta` of $`\eta` to the zero section $`i`
+({name}`TauCeti.mpullback_zeroSection_comp_proj`). Hence $`d \beta = \eta` as soon as
+$`i^* \eta = 0`
+({forward}`TauCeti.mextDeriv_vectorBundlePoincareHomotopy_of_mpullback_zeroSection_eq_zero`),
+although $`\eta` need not vanish as a full ambient tensor along the zero section. The operator
+preserves $`C^r` regularity over a $`C^{r + 1}` bundle
+({forward}`TauCeti.IsSmoothForm.vectorBundlePoincareHomotopy`) and is additive on continuous forms
+({forward}`TauCeti.vectorBundlePoincareHomotopy_add`). The identities above need only a $`C^2`
+bundle.
 
 The transport of these primitives along a diffeomorphism from the total space onto a manifold,
 such as a tubular neighbourhood of an embedded submanifold, together with their first jets, is in
-`TauCeti.Geometry.Manifold.DifferentialForm.Relative.FirstJet`.
+{module -checked}`TauCeti.Geometry.Manifold.DifferentialForm.Relative.FirstJet`.
 
 The flat counterpart on an open set stable under scaling the normal coordinate is
-`IsOpen.exists_contDiffOn_relative_primitive`. The base may have boundary or corners and the
-coefficient space is any Banach space.
+{name (scope := "TauCeti.Analysis.Calculus.DifferentialForm.Relative.Basic")}`IsOpen.exists_contDiffOn_relative_primitive`.
+The base may have boundary or corners and the coefficient space is any Banach space.
 
 ## Main declarations
 
-* `TauCeti.vectorBundlePoincareHomotopy`: the relative Poincaré operator `β = h (H^* η)`.
-* `TauCeti.vectorBundlePoincareHomotopy_zeroSection`: `β` vanishes along the zero section.
-* `TauCeti.mextDeriv_vectorBundlePoincareHomotopy_add_vectorBundlePoincareHomotopy_mextDeriv`:
-  `d (P η) + P (d η) = η - ρ^* η`.
-* `TauCeti.mextDeriv_vectorBundlePoincareHomotopy`: `d β = η - ρ^* η` for closed `η`.
+* {forward}`TauCeti.vectorBundlePoincareHomotopy`: the relative Poincaré operator
+  $`\beta = h(H^* \eta)`.
+* {forward}`TauCeti.vectorBundlePoincareHomotopy_zeroSection`: $`\beta` vanishes along the zero
+  section.
+* {forward}`TauCeti.mextDeriv_vectorBundlePoincareHomotopy_add_vectorBundlePoincareHomotopy_mextDeriv`:
+  $`d(P \eta) + P(d \eta) = \eta - \rho^* \eta`.
+* {forward}`TauCeti.mextDeriv_vectorBundlePoincareHomotopy`: $`d \beta = \eta - \rho^* \eta` for
+  closed $`\eta`.
 
 ## References
 
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, §6.2 (the relative Poincaré lemma by fibre scaling).
-* R. Bott and L. W. Tu, *Differential Forms in Algebraic Topology*, GTM 82, §4.
+* R. Bott and L. W. Tu, _Differential Forms in Algebraic Topology_, GTM 82, §4.
 -/
 
 public section
@@ -79,14 +90,14 @@ variable {EB HB : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB] [Topologic
 
 /-! ### The relative Poincaré operator -/
 
-/-- The **relative Poincaré operator** of a vector bundle: the homotopy operator of the cylinder
-`V × [0, 1]` applied to the pullback of `η` by fibre scaling `H(v, t) = t • v`,
+/-- The *relative Poincaré operator* of a vector bundle: the homotopy operator of the cylinder
+$`V \times [0, 1]` applied to the pullback of {lean}`η` by fibre scaling $`H(v, t) = t \cdot v`,
 
-`β(v)(w₁, …, wₖ) = ∫₀¹ η(t • v)(dH ∂ₜ, dH (w₁, 0), …, dH (wₖ, 0)) dt`.
+$`\beta(v)(w_1, \ldots, w_k) = \int_0^1 \eta(t \cdot v)(dH\,\partial_t, dH(w_1, 0), \ldots, dH(w_k, 0))\,dt`.
 
-It vanishes along the zero section (`TauCeti.vectorBundlePoincareHomotopy_zeroSection`), and for a
-closed `C¹` form `η`, `d β = η - ρ^* η` with `ρ` the retraction onto the zero section
-(`TauCeti.mextDeriv_vectorBundlePoincareHomotopy`). -/
+It vanishes along the zero section ({forward}`TauCeti.vectorBundlePoincareHomotopy_zeroSection`),
+and for a closed $`C^1` form {lean}`η`, $`d \beta = \eta - \rho^* \eta` with $`\rho` the retraction
+onto the zero section ({forward}`TauCeti.mextDeriv_vectorBundlePoincareHomotopy`). -/
 def vectorBundlePoincareHomotopy
     (η : RoughForm (IB.prod 𝓘(ℝ, FV)) (TotalSpace FV V) F (k + 1)) :
     RoughForm (IB.prod 𝓘(ℝ, FV)) (TotalSpace FV V) F k :=
@@ -119,8 +130,8 @@ theorem vectorBundlePoincareHomotopy_smul (c : ℝ)
 
 variable [VectorBundle ℝ FV V]
 
-/-- **The relative Poincaré operator vanishes along the zero section**, as a full ambient tensor,
-for every form `η`: fibre scaling kills the time direction there. -/
+/-- *The relative Poincaré operator vanishes along the zero section*, as a full ambient tensor,
+for every form {lean}`η`: fibre scaling kills the time direction there. -/
 @[simp]
 theorem vectorBundlePoincareHomotopy_zeroSection
     (η : RoughForm (IB.prod 𝓘(ℝ, FV)) (TotalSpace FV V) F (k + 1)) (b : B) :
@@ -129,8 +140,8 @@ theorem vectorBundlePoincareHomotopy_zeroSection
     rw [mpullback_apply]
     exact (η _).map_coord_zero 0 (mfderiv_vectorBundleFiberScaling_zeroSection_time b t _)
 
-/-- The relative Poincaré operator is additive on continuous forms, over a `C¹` vector bundle on a
-`C¹` base. -/
+/-- The relative Poincaré operator is additive on continuous forms, over a $`C^1` vector bundle on a
+$`C^1` base. -/
 theorem vectorBundlePoincareHomotopy_add [IsManifold IB 1 B] [ContMDiffVectorBundle 1 FV V IB]
     {η₁ η₂ : RoughForm (IB.prod 𝓘(ℝ, FV)) (TotalSpace FV V) F (k + 1)}
     (h₁ : IsSmoothForm (IB.prod 𝓘(ℝ, FV)) 0 η₁) (h₂ : IsSmoothForm (IB.prod 𝓘(ℝ, FV)) 0 η₂) :
@@ -141,8 +152,8 @@ theorem vectorBundlePoincareHomotopy_add [IsManifold IB 1 B] [ContMDiffVectorBun
       (h₂.mpullback contMDiff_vectorBundleFiberScaling)]
   rfl
 
-/-- The relative Poincaré operator preserves `C^r` regularity of forms, over a `C^(r + 1)` vector
-bundle on a `C^(r + 1)` base. -/
+/-- The relative Poincaré operator preserves $`C^r` regularity of forms, over a $`C^{r + 1}` vector
+bundle on a $`C^{r + 1}` base. -/
 theorem IsSmoothForm.vectorBundlePoincareHomotopy {r : ℕ∞} [IsManifold IB 1 B]
     [ContMDiffVectorBundle 1 FV V IB] [IsManifold IB (r + 1) B]
     [ContMDiffVectorBundle (r + 1) FV V IB]
@@ -153,9 +164,10 @@ theorem IsSmoothForm.vectorBundlePoincareHomotopy {r : ℕ∞} [IsManifold IB 1 
 
 variable [CompleteSpace F]
 
-/-- **The relative cochain-homotopy identity.** For a `C¹` form `η` of positive degree on the total
-space of a `C²` vector bundle over a `C²` base, `d β + P (d η) = η - ρ^* η`, where `P` is the
-relative Poincaré operator, `β = P η`, and `ρ = 0 ∘ π` is the retraction onto the zero section. -/
+/-- *The relative cochain-homotopy identity.* For a $`C^1` form {lean}`η` of positive degree on the
+total space of a $`C^2` vector bundle over a $`C^2` base,
+$`d \beta + P(d \eta) = \eta - \rho^* \eta`, where $`P` is the relative Poincaré operator,
+$`\beta = P \eta`, and $`\rho = 0 \circ \pi` is the retraction onto the zero section. -/
 theorem mextDeriv_vectorBundlePoincareHomotopy_add_vectorBundlePoincareHomotopy_mextDeriv
     [IsManifold IB 2 B] [ContMDiffVectorBundle 2 FV V IB]
     {η : RoughForm (IB.prod 𝓘(ℝ, FV)) (TotalSpace FV V) F (k + 1)}
@@ -172,9 +184,10 @@ theorem mextDeriv_vectorBundlePoincareHomotopy_add_vectorBundlePoincareHomotopy_
   rwa [← vectorBundlePoincareHomotopy_def, ← vectorBundlePoincareHomotopy_def, h₁, h₀,
     mpullback_id] at h
 
-/-- **The relative Poincaré identity.** For a closed `C¹` form `η` of positive degree on the total
-space of a `C²` vector bundle over a `C²` base, `d β = η - ρ^* η`, where `β` is the relative
-Poincaré operator of `η` and `ρ = 0 ∘ π` is the retraction onto the zero section. -/
+/-- *The relative Poincaré identity.* For a closed $`C^1` form {lean}`η` of positive degree on the
+total space of a $`C^2` vector bundle over a $`C^2` base, $`d \beta = \eta - \rho^* \eta`, where
+$`\beta` is the relative Poincaré operator of {lean}`η` and $`\rho = 0 \circ \pi` is the retraction
+onto the zero section. -/
 theorem mextDeriv_vectorBundlePoincareHomotopy [IsManifold IB 2 B]
     [ContMDiffVectorBundle 2 FV V IB]
     {η : RoughForm (IB.prod 𝓘(ℝ, FV)) (TotalSpace FV V) F (k + 1)}
@@ -185,11 +198,11 @@ theorem mextDeriv_vectorBundlePoincareHomotopy [IsManifold IB 2 B]
   rw [← mextDeriv_vectorBundlePoincareHomotopy_add_vectorBundlePoincareHomotopy_mextDeriv hη,
     hclosed, vectorBundlePoincareHomotopy_zero, add_zero]
 
-/-- **The relative Poincaré lemma on the total space of a vector bundle.** If a closed `C¹` form
-`η` of positive degree, on the total space of a `C²` vector bundle over a `C²` base, restricts to
-zero on the zero section, then the relative Poincaré operator is a primitive of `η`, which
-vanishes along the zero section as a full ambient tensor. The form `η` itself need not vanish as
-an ambient tensor there. -/
+/-- *The relative Poincaré lemma on the total space of a vector bundle.* If a closed $`C^1` form
+{lean}`η` of positive degree, on the total space of a $`C^2` vector bundle over a $`C^2` base,
+restricts to zero on the zero section, then the relative Poincaré operator is a primitive of
+{lean}`η`, which vanishes along the zero section as a full ambient tensor. The form {lean}`η` itself
+need not vanish as an ambient tensor there. -/
 theorem mextDeriv_vectorBundlePoincareHomotopy_of_mpullback_zeroSection_eq_zero
     [IsManifold IB 2 B] [ContMDiffVectorBundle 2 FV V IB]
     {η : RoughForm (IB.prod 𝓘(ℝ, FV)) (TotalSpace FV V) F (k + 1)}

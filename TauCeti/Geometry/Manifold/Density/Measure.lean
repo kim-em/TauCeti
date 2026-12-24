@@ -9,18 +9,21 @@ public import TauCeti.Geometry.Manifold.Density.Chart
 public import Mathlib.MeasureTheory.Group.Measure
 import TauCeti.Geometry.Manifold.MFDeriv.Chart.Basic
 import TauCeti.MeasureTheory.Function.Jacobian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mass of a density on a chart overlap
 
 Fix a basis and an additive Haar measure on the model space of a C¹ manifold.
-`TauCeti.RoughDensity.setLIntegral_ofReal_inChartAt_changeChart` is the integral form of
-the absolute Jacobian law `TauCeti.RoughDensity.inChartAt_changeChart`. On any subset of
+{forward}`TauCeti.RoughDensity.setLIntegral_ofReal_inChartAt_changeChart` is the integral form of
+the absolute Jacobian law {name}`TauCeti.RoughDensity.inChartAt_changeChart`. On any subset of
 the overlap of two preferred charts, integrating the positive part of the coefficient in
 either chart gives the same mass, possibly infinite. The model space carries its Borel
 σ-algebra and the manifold needs no measurable structure.
 
-For a nonnegative density, `TauCeti.RoughDensity.inChartAt_nonneg` ensures that taking
+For a nonnegative density, {name}`TauCeti.RoughDensity.inChartAt_nonneg` ensures that taking
 the positive part leaves the coefficient unchanged. With Haar measure normalized by the
 basis, the equality gives the overlap identity needed to glue the local measures of a
 smooth positive density.

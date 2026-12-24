@@ -8,41 +8,48 @@ module
 public import TauCeti.Geometry.Manifold.DifferentialOperator.ChartCompression.Basic
 import TauCeti.Analysis.Distribution.TestFunction.Basic
 import TauCeti.Geometry.Manifold.IsManifold.MaximalAtlas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Splitting operators along cutoffs in common charts
 
-Let `M` be a manifold modelled on a nontrivial finite-dimensional real space `E`, and let `ρ` and
-`τ` be cutoffs in two charts of its maximal atlas. This file shows that for every complex-linear
-operator `P` on the complex-valued smooth functions on `M`, the operator `ρ P τ` splits as a finite
-sum `∑ᵢ φᵢ P ψᵢ`, where for each `i` the cutoffs `φᵢ` and `ψᵢ` are read on `M` through one chart
-`eᵢ` of the maximal atlas, with the same charts and cutoffs for every `P`. For a partition of unity
-`σᵢ` on the support of `τ`, `ρ P τ = ∑ᵢ ρ P (σᵢ τ)`. The supports of `ρ` and `σᵢ` may be far apart,
-but the maximal atlas contains a chart whose source contains both, with disjoint images in `E`
-(`IsCompact.exists_smoothPartition_mem_maximalAtlas_eqOn_symm`). Since chart compressions are taken
-in every chart of the maximal atlas, each piece `φᵢ P ψᵢ` is then described by a single chart
-compression of `P`. No compactness of `M` is needed, since `ρ` and `τ` have compact supports.
+Let $`M` be a manifold modelled on a nontrivial finite-dimensional real space $`E`, and let $`\rho`
+and $`\tau` be cutoffs in two charts of its maximal atlas. This file shows that for every
+complex-linear operator $`P` on the complex-valued smooth functions on $`M`, the operator
+$`\rho P \tau` splits as a finite sum $`\sum_i \varphi_i P \psi_i`, where for each $`i` the cutoffs
+$`\varphi_i` and $`\psi_i` are read on $`M` through one chart $`e_i` of the maximal atlas, with the
+same charts and cutoffs for every $`P`. For a partition of unity $`\sigma_i` on the support of
+$`\tau`, $`\rho P \tau = \sum_i \rho P (\sigma_i \tau)`. The supports of $`\rho` and $`\sigma_i` may
+be far apart, but the maximal atlas contains a chart whose source contains both, with disjoint
+images in $`E` ({name}`IsCompact.exists_smoothPartition_mem_maximalAtlas_eqOn_symm`). Since chart
+compressions are taken in every chart of the maximal atlas, each piece $`\varphi_i P \psi_i` is then
+described by a single chart compression of $`P`. No compactness of $`M` is needed, since $`\rho` and
+$`\tau` have compact supports.
 
-On a compact manifold `ρ P` and `P` itself are such finite sums: for cutoffs `ρₖ` in charts whose
-pullbacks add up to `1` (`IsCompact.exists_sum_cutoffPullback_eq_one`), every operator is
-`ρ P = ∑ₗ ρ P ρₗ` and `P = ∑ₖ ∑ₗ ρₖ P ρₗ`, and each piece splits as above.
+On a compact manifold $`\rho P` and $`P` itself are such finite sums: for cutoffs $`\rho_k` in
+charts whose pullbacks add up to $`1` ({name}`IsCompact.exists_sum_cutoffPullback_eq_one`), every
+operator is $`\rho P = \sum_l \rho P \rho_l` and $`P = \sum_k \sum_l \rho_k P \rho_l`, and each
+piece splits as above.
 
 ## Main results
 
-* `TauCeti.exists_forall_mulLeft_comp_comp_mulLeft_eq_sum_mulLeft_comp_comp_mulLeft`: for cutoffs
-  `ρ` and `τ` in charts, finitely many pairs of cutoffs `φᵢ`, `ψᵢ`, each pair in one chart, split
-  every operator as `ρ P τ = ∑ᵢ φᵢ P ψᵢ`.
-* `TauCeti.exists_forall_mulLeft_comp_eq_sum_mulLeft_comp_comp_mulLeft`: on a compact manifold,
-  for a cutoff `ρ` in a chart, finitely many pairs of cutoffs `φᵢ`, `ψᵢ`, each pair in one chart,
-  split every operator as `ρ P = ∑ᵢ φᵢ P ψᵢ`.
-* `TauCeti.exists_forall_eq_sum_mulLeft_comp_comp_mulLeft`: on a compact manifold, finitely many
-  pairs of cutoffs `φᵢ`, `ψᵢ`, each pair in one chart, split every operator as `P = ∑ᵢ φᵢ P ψᵢ`.
+* {forward}`TauCeti.exists_forall_mulLeft_comp_comp_mulLeft_eq_sum_mulLeft_comp_comp_mulLeft`: for
+  cutoffs $`\rho` and $`\tau` in charts, finitely many pairs of cutoffs $`\varphi_i`, $`\psi_i`,
+  each pair in one chart, split every operator as $`\rho P \tau = \sum_i \varphi_i P \psi_i`.
+* {forward}`TauCeti.exists_forall_mulLeft_comp_eq_sum_mulLeft_comp_comp_mulLeft`: on a compact
+  manifold, for a cutoff $`\rho` in a chart, finitely many pairs of cutoffs $`\varphi_i`, $`\psi_i`,
+  each pair in one chart, split every operator as $`\rho P = \sum_i \varphi_i P \psi_i`.
+* {forward}`TauCeti.exists_forall_eq_sum_mulLeft_comp_comp_mulLeft`: on a compact manifold, finitely
+  many pairs of cutoffs $`\varphi_i`, $`\psi_i`, each pair in one chart, split every operator as
+  $`P = \sum_i \varphi_i P \psi_i`.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, §18.1.
-* R. Melrose, *Introduction to Microlocal Analysis*, §5.3.
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture I, §8.
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, §18.1.
+* R. Melrose, _Introduction to Microlocal Analysis_, §5.3.
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture I, §8.
 -/
 
 public section
@@ -58,11 +65,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [Nontrivial E] {M : Type u} [TopologicalSpace M] [ChartedSpace E M] [T2Space M]
   [IsManifold 𝓘(ℝ, E) ∞ M]
 
-/-- **Splitting `ρ P τ` along cutoffs in common charts.** Let `ρ` and `τ` be cutoffs in charts `e`
-and `e'` of a manifold modelled on a nontrivial finite-dimensional real space. There are finitely
-many charts `eᵢ` of the maximal atlas and cutoffs `φᵢ`, `ψᵢ` in their targets such that every
-complex-linear operator `P` on the complex-valued smooth functions on `M` satisfies
-`ρ P τ = ∑ᵢ φᵢ P ψᵢ`, with the cutoffs read on `M` through the charts. -/
+/-- *Splitting $`\rho P \tau` along cutoffs in common charts.* Let {lean}`ρ` and {lean}`τ` be
+cutoffs in charts {lean}`e` and {lean}`e'` of a manifold modelled on a nontrivial finite-dimensional
+real space. There are finitely many charts $`e_i` of the maximal atlas and cutoffs $`\varphi_i`,
+$`\psi_i` in their targets such that every complex-linear operator $`P` on the complex-valued smooth
+functions on {lean}`M` satisfies $`\rho P \tau = \sum_i \varphi_i P \psi_i`, with the cutoffs read
+on {lean}`M` through the charts. -/
 theorem exists_forall_mulLeft_comp_comp_mulLeft_eq_sum_mulLeft_comp_comp_mulLeft
     {e : OpenPartialHomeomorph M E} (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, E) ∞ M)
     (ρ : 𝓓(⟨e.target, e.open_target⟩, ℝ)) {e' : OpenPartialHomeomorph M E}
@@ -115,11 +123,12 @@ section Compact
 
 variable [CompactSpace M]
 
-/-- **Splitting `ρ P` along cutoffs in common charts.** Let `ρ` be a cutoff in a chart `e` of a
-compact manifold modelled on a nontrivial finite-dimensional real space. There are finitely many
-charts `eᵢ` of the maximal atlas and cutoffs `φᵢ`, `ψᵢ` in their targets such that every
-complex-linear operator `P` on the complex-valued smooth functions on `M` satisfies
-`ρ P = ∑ᵢ φᵢ P ψᵢ`, with the cutoffs read on `M` through the charts. -/
+/-- *Splitting $`\rho P` along cutoffs in common charts.* Let {lean}`ρ` be a cutoff in a chart
+{lean}`e` of a compact manifold modelled on a nontrivial finite-dimensional real space. There are
+finitely many charts $`e_i` of the maximal atlas and cutoffs $`\varphi_i`, $`\psi_i` in their
+targets such that every complex-linear operator $`P` on the complex-valued smooth functions on
+{lean}`M` satisfies $`\rho P = \sum_i \varphi_i P \psi_i`, with the cutoffs read on {lean}`M`
+through the charts. -/
 theorem exists_forall_mulLeft_comp_eq_sum_mulLeft_comp_comp_mulLeft
     {e : OpenPartialHomeomorph M E} (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, E) ∞ M)
     (ρ : 𝓓(⟨e.target, e.open_target⟩, ℝ)) :
@@ -145,12 +154,13 @@ theorem exists_forall_mulLeft_comp_eq_sum_mulLeft_comp_comp_mulLeft
     ← Finset.mul_sum, ← map_sum, ← Finset.sum_mul, sum_complexCutoffPullback_one_eq_one _ τ
       fun q ↦ hτ q (mem_univ q), one_mul]
 
-/-- **Splitting operators along pairs of cutoffs in common charts.** On a compact manifold modelled
-on a nontrivial finite-dimensional real space, there are finitely many charts `eᵢ` of the maximal
-atlas and cutoffs `φᵢ`, `ψᵢ` with compact supports in their targets such that every complex-linear
-operator `P` on the complex-valued smooth functions on `M` is `∑ᵢ φᵢ P ψᵢ`, with the cutoffs read on
-`M` through the charts. The supports of `φᵢ` and `ψᵢ` may be far apart on `M`: the maximal atlas
-contains charts whose source has two components with disjoint images in the model space. -/
+/-- *Splitting operators along pairs of cutoffs in common charts.* On a compact manifold modelled on
+a nontrivial finite-dimensional real space, there are finitely many charts $`e_i` of the maximal
+atlas and cutoffs $`\varphi_i`, $`\psi_i` with compact supports in their targets such that every
+complex-linear operator $`P` on the complex-valued smooth functions on {lean}`M` is
+$`\sum_i \varphi_i P \psi_i`, with the cutoffs read on {lean}`M` through the charts. The supports of
+$`\varphi_i` and $`\psi_i` may be far apart on {lean}`M`: the maximal atlas contains charts whose
+source has two components with disjoint images in the model space. -/
 theorem exists_forall_eq_sum_mulLeft_comp_comp_mulLeft :
     ∃ (ι : Type u) (_ : Fintype ι) (e : ι → OpenPartialHomeomorph M E)
       (he : ∀ i, e i ∈ IsManifold.maximalAtlas 𝓘(ℝ, E) ∞ M)

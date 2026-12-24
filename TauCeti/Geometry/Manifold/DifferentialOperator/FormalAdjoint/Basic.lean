@@ -8,80 +8,95 @@ module
 public import TauCeti.Geometry.Manifold.DifferentialOperator.Section
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.Inner
 import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Formal adjoints of operators between sections of Riemannian bundles
 
-Let `V` and `W` be real vector bundles over a manifold `M` whose fibres carry inner products, and
-let `μ` be a measure on `M`. A linear operator `Q : Γ(W) → Γ(V)` between smooth sections is a
-*formal adjoint* of `P : Γ(V) → Γ(W)` with respect to `μ` (`LinearMap.IsFormalAdjoint`) when
+Let $`V` and $`W` be real vector bundles over a manifold $`M` whose fibres carry inner products, and
+let $`\mu` be a measure on $`M`. A linear operator $`Q : \Gamma(W) \to \Gamma(V)` between smooth
+sections is a _formal adjoint_ of $`P : \Gamma(V) \to \Gamma(W)` with respect to $`\mu`
+({forward}`LinearMap.IsFormalAdjoint`) when
 
-`∫ ⟪P s, t⟫ dμ = ∫ ⟪s, Q t⟫ dμ`
+$`\int \langle P(s), t\rangle \, d\mu = \int \langle s, Q(t)\rangle \, d\mu`
 
-for all smooth sections `s` and `t` one of which has compact support. This is the operator through
-which `P` acts on distributional sections and on the `L²` sections of the two bundles; it depends
-on the fibre metrics and on the density `μ`. For operators on real-valued functions the analogous
-notion is the formal transpose `LinearMap.IsFormalTranspose`.
+for all smooth sections $`s` and $`t` one of which has compact support. This is the operator through
+which $`P` acts on distributional sections and on the $`L^2` sections of the two bundles; it depends
+on the fibre metrics and on the density $`\mu`. For operators on real-valued functions the analogous
+notion is the formal transpose
+{name (scope := "TauCeti.Geometry.Manifold.DifferentialOperator.Transpose.Basic")}`LinearMap.IsFormalTranspose`.
 
 For a continuous Riemannian bundle and a locally finite measure that is positive on open sets of a
-Hausdorff σ-compact manifold, formal adjoints are unique (`LinearMap.IsFormalAdjoint.unique`), by
-the fundamental lemma for sections (`ContMDiffSection.eq_zero_of_forall_integral_inner_eq_zero`).
-`LinearMap.formalAdjoint` picks the formal adjoint when there is one.
+Hausdorff σ-compact manifold, formal adjoints are unique
+({forward}`LinearMap.IsFormalAdjoint.unique`), by the fundamental lemma for sections
+({name}`ContMDiffSection.eq_zero_of_forall_integral_inner_eq_zero`).
+{forward}`LinearMap.formalAdjoint` picks the formal adjoint when there is one.
 
 Formal adjoints of operators that do not enlarge supports reverse compositions; differential
-operators between sections, in Grothendieck's sense (`TauCeti.differentialOperators`), are such
-operators. Multiplication by a smooth function is its own formal adjoint, so the formal adjoint
-of a commutator `[P, a]` is `-[Q, a]`. Hence a formal adjoint of a differential operator of order
-at most `m` that does not enlarge supports is a differential operator of order at most `m`: its
-`(m + 1)`-fold commutators are formal adjoints of zero, hence zero by uniqueness. No continuity of
+operators between sections, in Grothendieck's sense ({name}`TauCeti.differentialOperators`), are
+such operators. Multiplication by a smooth function is its own formal adjoint, so the formal adjoint
+of a commutator $`[P, a]` is $`-[Q, a]`. Hence a formal adjoint of a differential operator of order
+at most $`m` that does not enlarge supports is a differential operator of order at most $`m`: its
+$`(m + 1)`-fold commutators are formal adjoints of zero, hence zero by uniqueness. No continuity of
 the operators is assumed anywhere.
 
-For operators of order zero, which are `C^∞(M)`-linear, formal adjunction is pointwise: if `Q` is a
-formal adjoint of such a `P`, then `⟪P s x, t x⟫ = ⟪s x, Q t x⟫` at every point. Indeed
-`∫ φ (⟪P s, t⟫ - ⟪s, Q t⟫) dμ` is the integration by parts identity for `φ s`, hence zero, for
-every compactly supported smooth function `φ`.
+For operators of order zero, which are $`C^{\infty}(M)`-linear, formal adjunction is pointwise: if
+$`Q` is a formal adjoint of such a $`P`, then
+$`\langle P(s)(x), t(x)\rangle = \langle s(x), Q(t)(x)\rangle` at every point. Indeed
+$`\int \varphi \, (\langle P(s), t\rangle - \langle s, Q(t)\rangle) \, d\mu` is the integration by
+parts identity for $`\varphi s`, hence zero, for every compactly supported smooth function
+$`\varphi`.
 
 ## Main definitions
 
-* `LinearMap.IsFormalAdjoint P Q μ`: `Q` is a formal adjoint of `P` with respect to `μ`.
-* `LinearMap.formalAdjoint P μ`: the formal adjoint of `P`, if it has one, and `0` otherwise.
+* {forward_lean}`LinearMap.IsFormalAdjoint P Q μ`: $`Q` is a formal adjoint of $`P` with respect to
+  $`\mu`.
+* {forward_lean}`LinearMap.formalAdjoint P μ`: the formal adjoint of $`P`, if it has one, and
+  $`0` otherwise.
 
 ## Main results
 
-* `LinearMap.IsFormalAdjoint.symm`, `.comp`, `.add`, `.sub`, `.smul`, `.neg`: the algebra of
-  formal adjoints; compositions and sums need operators that do not enlarge supports.
-* `LinearMap.isFormalAdjoint_of_forall_inner_eq`: a pointwise adjoint, such as the fibrewise
-  adjoint of a bundle map, is a formal adjoint for every measure; in particular multiplication by
-  a smooth function is its own formal adjoint (`LinearMap.isFormalAdjoint_lsmul`).
-* `LinearMap.IsFormalAdjoint.withDensity`: change of density, from `μ` to `ρ μ` for a smooth
-  `ρ ≥ 0`.
-* `LinearMap.IsFormalAdjoint.integral_inner_comp_add_comp_apply_self`: the quadratic form
-  `∫ ⟪(P Q + R' R) u, u⟫ dμ = ∫ ‖Q u‖² dμ + ∫ ‖R u‖² dμ` of a Laplacian built from formal adjoints,
-  on compactly supported sections.
-* `LinearMap.IsFormalAdjoint.isFormalAdjoint_comp_add_comp`: on a compact manifold such a
+* {forward}`LinearMap.IsFormalAdjoint.symm`, {forward}`LinearMap.IsFormalAdjoint.comp`,
+  {forward}`LinearMap.IsFormalAdjoint.add`, {forward}`LinearMap.IsFormalAdjoint.sub`,
+  {forward}`LinearMap.IsFormalAdjoint.smul`, {forward}`LinearMap.IsFormalAdjoint.neg`: the algebra
+  of formal adjoints; compositions and sums need operators that do not enlarge supports.
+* {forward}`LinearMap.isFormalAdjoint_of_forall_inner_eq`: a pointwise adjoint, such as the
+  fibrewise adjoint of a bundle map, is a formal adjoint for every measure; in particular
+  multiplication by a smooth function is its own formal adjoint
+  ({forward}`LinearMap.isFormalAdjoint_lsmul`).
+* {forward}`LinearMap.IsFormalAdjoint.withDensity`: change of density, from $`\mu` to $`\rho \mu`
+  for a smooth $`\rho \ge 0`.
+* {forward}`LinearMap.IsFormalAdjoint.integral_inner_comp_add_comp_apply_self`: the quadratic form
+  $`\int \langle (P Q + R' R)(u), u\rangle \, d\mu = \int \lVert Q(u)\rVert^2 \, d\mu + \int \lVert R(u)\rVert^2 \, d\mu`
+  of a Laplacian built from formal adjoints, on compactly supported sections.
+* {forward}`LinearMap.IsFormalAdjoint.isFormalAdjoint_comp_add_comp`: on a compact manifold such a
   Laplacian is formally self-adjoint.
-* `LinearMap.IsFormalAdjoint.disjoint_range_ker`: on a compact manifold the range of an operator
-  meets the kernel of its formal adjoint trivially.
-* `LinearMap.IsFormalAdjoint.ker_comp_add_comp_eq_inf_ker`: on a compact manifold, the kernel of a
-  Laplacian `P Q + R' R` built from formal adjoints is `ker Q ⊓ ker R`.
-* `LinearMap.IsFormalAdjoint.unique`: uniqueness of formal adjoints.
-* `LinearMap.IsFormalAdjoint.formalAdjoint_eq`,
-  `LinearMap.IsFormalAdjoint.formalAdjoint_formalAdjoint`: the formal adjoint is characterized by
-  integration by parts and is an involution.
-* `LinearMap.IsFormalAdjoint.smulCommutator`: the formal adjoint of `[P, a]` is `-[Q, a]`.
-* `LinearMap.IsFormalAdjoint.smulCommutator_pow`: the formal adjoint of the `j`-fold commutator
-  `[⋯[P, a], …, a]` is the `j`-fold commutator `[⋯[Q, -a], …, -a]`.
-* `LinearMap.IsFormalAdjoint.inner_apply_eq_of_mem_differentialOperators_zero`: a formal adjoint of
-  an operator of order zero is a pointwise adjoint.
-* `LinearMap.IsFormalAdjoint.mem_differentialOperators`: a formal adjoint of a differential
-  operator of order at most `m` that does not enlarge supports is a differential operator of order
-  at most `m`.
+* {forward}`LinearMap.IsFormalAdjoint.disjoint_range_ker`: on a compact manifold the range of an
+  operator meets the kernel of its formal adjoint trivially.
+* {forward}`LinearMap.IsFormalAdjoint.ker_comp_add_comp_eq_inf_ker`: on a compact manifold, the
+  kernel of a Laplacian $`P Q + R' R` built from formal adjoints is $`\ker Q \sqcap \ker R`.
+* {forward}`LinearMap.IsFormalAdjoint.unique`: uniqueness of formal adjoints.
+* {forward}`LinearMap.IsFormalAdjoint.formalAdjoint_eq`,
+  {forward}`LinearMap.IsFormalAdjoint.formalAdjoint_formalAdjoint`: the formal adjoint is
+  characterized by integration by parts and is an involution.
+* {forward}`LinearMap.IsFormalAdjoint.smulCommutator`: the formal adjoint of $`[P, a]` is
+  $`-[Q, a]`.
+* {forward}`LinearMap.IsFormalAdjoint.smulCommutator_pow`: the formal adjoint of the $`j`-fold
+  commutator $`[\cdots[P, a], \ldots, a]` is the $`j`-fold commutator
+  $`[\cdots[Q, -a], \ldots, -a]`.
+* {forward}`LinearMap.IsFormalAdjoint.inner_apply_eq_of_mem_differentialOperators_zero`: a formal
+  adjoint of an operator of order zero is a pointwise adjoint.
+* {forward}`LinearMap.IsFormalAdjoint.mem_differentialOperators`: a formal adjoint of a differential
+  operator of order at most $`m` that does not enlarge supports is a differential operator of order
+  at most $`m`.
 
 ## References
 
-* R. O. Wells, *Differential Analysis on Complex Manifolds*, 3rd ed., Springer GTM 65 (2008),
+* R. O. Wells, _Differential Analysis on Complex Manifolds_, 3rd ed., Springer GTM 65 (2008),
   Chapter IV, §2 (differential operators between vector bundles and their adjoints).
-* A. Grothendieck, *Éléments de géométrie algébrique IV*, Quatrième partie, §16.8.
+* A. Grothendieck, _Éléments de géométrie algébrique IV_, Quatrième partie, §16.8.
 -/
 
 public section
@@ -113,19 +128,21 @@ variable [MeasurableSpace M]
 
 /-! ### Formal adjoints -/
 
-/-- A linear operator `Q : Γ(W) → Γ(V)` is a *formal adjoint* of `P : Γ(V) → Γ(W)` with respect to
-the measure `μ` if `∫ ⟪P s, t⟫ dμ = ∫ ⟪s, Q t⟫ dμ` for all smooth sections `s` and `t` one of
-which has compact support. -/
+/-- A linear operator $`Q : \Gamma(W) \to \Gamma(V)` is a _formal adjoint_ of
+$`P : \Gamma(V) \to \Gamma(W)` with respect to the measure {lean}`μ` if
+$`\int \langle P(s), t\rangle \, d\mu = \int \langle s, Q(t)\rangle \, d\mu` for all smooth sections
+$`s` and $`t` one of which has compact support. -/
 def IsFormalAdjoint (P : Cₛ^∞⟮I; F, V⟯ →ₗ[ℝ] Cₛ^∞⟮I; F', W⟯)
     (Q : Cₛ^∞⟮I; F', W⟯ →ₗ[ℝ] Cₛ^∞⟮I; F, V⟯) (μ : Measure M) : Prop :=
   ∀ s t, IsCompact s.tsupport ∨ IsCompact t.tsupport →
     ∫ x, ⟪P s x, t x⟫ ∂μ = ∫ x, ⟪s x, Q t x⟫ ∂μ
 
 open Classical in
-/-- The formal adjoint of a linear operator `P : Γ(V) → Γ(W)` with respect to the measure `μ`: an
-operator `Q` with `∫ ⟪P s, t⟫ dμ = ∫ ⟪s, Q t⟫ dμ` whenever `s` or `t` has compact support
-(`LinearMap.IsFormalAdjoint`), if there is one, and `0` otherwise. It is unique under the
-hypotheses of `LinearMap.IsFormalAdjoint.unique`. -/
+/-- The formal adjoint of a linear operator $`P : \Gamma(V) \to \Gamma(W)` with respect to the
+measure {lean}`μ`: an operator $`Q` with
+$`\int \langle P(s), t\rangle \, d\mu = \int \langle s, Q(t)\rangle \, d\mu` whenever $`s` or $`t`
+has compact support ({name}`LinearMap.IsFormalAdjoint`), if there is one, and $`0` otherwise. It is
+unique under the hypotheses of {forward}`LinearMap.IsFormalAdjoint.unique`. -/
 def formalAdjoint (P : Cₛ^∞⟮I; F, V⟯ →ₗ[ℝ] Cₛ^∞⟮I; F', W⟯) (μ : Measure M) :
     Cₛ^∞⟮I; F', W⟯ →ₗ[ℝ] Cₛ^∞⟮I; F, V⟯ :=
   if h : ∃ Q, P.IsFormalAdjoint Q μ then h.choose else 0
@@ -133,26 +150,28 @@ def formalAdjoint (P : Cₛ^∞⟮I; F, V⟯ →ₗ[ℝ] Cₛ^∞⟮I; F', W⟯)
 variable {P P₁ P₂ : Cₛ^∞⟮I; F, V⟯ →ₗ[ℝ] Cₛ^∞⟮I; F', W⟯}
   {Q Q₁ Q₂ : Cₛ^∞⟮I; F', W⟯ →ₗ[ℝ] Cₛ^∞⟮I; F, V⟯} {μ : Measure M}
 
-/-- Unfolding `LinearMap.IsFormalAdjoint`: `Q` is a formal adjoint of `P` if and only if
-`∫ ⟪P s, t⟫ dμ = ∫ ⟪s, Q t⟫ dμ` whenever `s` or `t` has compact support. -/
+/-- Unfolding {name}`LinearMap.IsFormalAdjoint`: {lean}`Q` is a formal adjoint of {lean}`P` if and
+only if $`\int \langle P(s), t\rangle \, d\mu = \int \langle s, Q(t)\rangle \, d\mu` whenever $`s`
+or $`t` has compact support. -/
 theorem isFormalAdjoint_iff : P.IsFormalAdjoint Q μ ↔
     ∀ s t, IsCompact s.tsupport ∨ IsCompact t.tsupport →
       ∫ x, ⟪P s x, t x⟫ ∂μ = ∫ x, ⟪s x, Q t x⟫ ∂μ :=
   Iff.rfl
 
-/-- Integration by parts against a formal adjoint: if `Q` is a formal adjoint of `P`, then
-`∫ ⟪P s, t⟫ dμ = ∫ ⟪s, Q t⟫ dμ` whenever `s` or `t` has compact support. -/
+/-- Integration by parts against a formal adjoint: if {lean}`Q` is a formal adjoint of {lean}`P`,
+then $`\int \langle P(s), t\rangle \, d\mu = \int \langle s, Q(t)\rangle \, d\mu` whenever {lean}`s`
+or {lean}`t` has compact support. -/
 theorem IsFormalAdjoint.integral_inner_eq (h : P.IsFormalAdjoint Q μ)
     {s : Cₛ^∞⟮I; F, V⟯} {t : Cₛ^∞⟮I; F', W⟯} (hst : IsCompact s.tsupport ∨ IsCompact t.tsupport) :
     ∫ x, ⟪P s x, t x⟫ ∂μ = ∫ x, ⟪s x, Q t x⟫ ∂μ :=
   h s t hst
 
-/-- An operator without a formal adjoint has formal adjoint `0` by convention. -/
+/-- An operator without a formal adjoint has formal adjoint $`0` by convention. -/
 theorem formalAdjoint_eq_zero_of_not_exists (h : ¬∃ Q, P.IsFormalAdjoint Q μ) :
     P.formalAdjoint μ = 0 := by
   simp [formalAdjoint, h]
 
-/-- If `P` has a formal adjoint, then `LinearMap.formalAdjoint P μ` is one. -/
+/-- If {lean}`P` has a formal adjoint, then {lean}`LinearMap.formalAdjoint P μ` is one. -/
 theorem IsFormalAdjoint.isFormalAdjoint_formalAdjoint (h : P.IsFormalAdjoint Q μ) :
     P.IsFormalAdjoint (P.formalAdjoint μ) μ := by
   have hex : ∃ Q, P.IsFormalAdjoint Q μ := ⟨Q, h⟩
@@ -161,18 +180,21 @@ theorem IsFormalAdjoint.isFormalAdjoint_formalAdjoint (h : P.IsFormalAdjoint Q �
 
 /-! ### The algebra of formal adjoints -/
 
-/-- Formal adjunction is symmetric: if `Q` is a formal adjoint of `P`, then `P` is one of `Q`. -/
+/-- Formal adjunction is symmetric: if {lean}`Q` is a formal adjoint of {lean}`P`, then {lean}`P` is
+one of {lean}`Q`. -/
 theorem IsFormalAdjoint.symm (h : P.IsFormalAdjoint Q μ) : Q.IsFormalAdjoint P μ := by
   intro t s hts
   simpa only [real_inner_comm] using (h s t hts.symm).symm
 
-/-- `Q` is a formal adjoint of `P` exactly when `P` is a formal adjoint of `Q`. -/
+/-- {lean}`Q` is a formal adjoint of {lean}`P` exactly when {lean}`P` is a formal adjoint of
+{lean}`Q`. -/
 theorem isFormalAdjoint_comm : P.IsFormalAdjoint Q μ ↔ Q.IsFormalAdjoint P μ :=
   ⟨.symm, .symm⟩
 
-/-- A pointwise adjoint is a formal adjoint for every measure: if `⟪P s, t⟫ = ⟪s, Q t⟫` at every
-point, for instance when `P` and `Q` are given by mutually adjoint bundle maps, then `Q` is a formal
-adjoint of `P`. -/
+/-- A pointwise adjoint is a formal adjoint for every measure: if
+$`\langle P(s), t\rangle = \langle s, Q(t)\rangle` at every point, for instance when {lean}`P` and
+{lean}`Q` are given by mutually adjoint bundle maps, then {lean}`Q` is a formal adjoint of
+{lean}`P`. -/
 theorem isFormalAdjoint_of_forall_inner_eq (h : ∀ s t x, ⟪P s x, t x⟫ = ⟪s x, Q t x⟫) :
     P.IsFormalAdjoint Q μ :=
   fun s t _ ↦ integral_congr_ae (.of_forall (h s t))
@@ -202,16 +224,16 @@ theorem IsFormalAdjoint.neg (h : P.IsFormalAdjoint Q μ) : (-P).IsFormalAdjoint 
     inner_neg_right, integral_neg, h s t hst]
 
 omit [MeasurableSpace M] [∀ x, InnerProductSpace ℝ (U x)] [VectorBundle ℝ F'' U] in
-/-- If `P` does not enlarge supports, then `P s` or `t` has compact support whenever `s` or `t`
-does. -/
+/-- If {lean}`P` does not enlarge supports, then {lean}`P s` or {lean}`t` has compact support
+whenever {lean}`s` or {lean}`t` does. -/
 private theorem isCompact_tsupport_apply_or (hP : ∀ s, (P s).tsupport ⊆ s.tsupport)
     {s : Cₛ^∞⟮I; F, V⟯} {t : Cₛ^∞⟮I; F'', U⟯} (hst : IsCompact s.tsupport ∨ IsCompact t.tsupport) :
     IsCompact (P s).tsupport ∨ IsCompact t.tsupport :=
   hst.imp (·.of_isClosed_subset (P s).isClosed_tsupport (hP s)) _root_.id
 
 omit [MeasurableSpace M] [∀ x, InnerProductSpace ℝ (U x)] [VectorBundle ℝ F'' U] in
-/-- If `Q` does not enlarge supports, then `s` or `Q t` has compact support whenever `s` or `t`
-does. -/
+/-- If {lean}`Q` does not enlarge supports, then {lean}`s` or {lean}`Q t` has compact support
+whenever {lean}`s` or {lean}`t` does. -/
 private theorem isCompact_tsupport_or_apply (hQ : ∀ t, (Q t).tsupport ⊆ t.tsupport)
     {s : Cₛ^∞⟮I; F'', U⟯} {t : Cₛ^∞⟮I; F', W⟯} (hst : IsCompact s.tsupport ∨ IsCompact t.tsupport) :
     IsCompact s.tsupport ∨ IsCompact (Q t).tsupport :=
@@ -236,16 +258,16 @@ variable [OpensMeasurableSpace M] [IsFiniteMeasureOnCompacts μ]
   [IsContinuousRiemannianBundle F V] [IsContinuousRiemannianBundle F' W]
 
 omit [IsContinuousRiemannianBundle F V] in
-/-- If `P` does not enlarge supports, then `⟪P s, t⟫` is integrable whenever `s` or `t` has
-compact support. -/
+/-- If {lean}`P` does not enlarge supports, then $`\langle P(s), t\rangle` is integrable whenever
+{lean}`s` or {lean}`t` has compact support. -/
 theorem integrable_inner_apply_left (hP : ∀ s, (P s).tsupport ⊆ s.tsupport)
     {s : Cₛ^∞⟮I; F, V⟯} {t : Cₛ^∞⟮I; F', W⟯} (hst : IsCompact s.tsupport ∨ IsCompact t.tsupport) :
     Integrable (fun x ↦ ⟪P s x, t x⟫) μ :=
   ContMDiffSection.integrable_inner (isCompact_tsupport_apply_or hP hst)
 
 omit [IsContinuousRiemannianBundle F' W] in
-/-- If `Q` does not enlarge supports, then `⟪s, Q t⟫` is integrable whenever `s` or `t` has
-compact support. -/
+/-- If {lean}`Q` does not enlarge supports, then $`\langle s, Q(t)\rangle` is integrable whenever
+{lean}`s` or {lean}`t` has compact support. -/
 theorem integrable_inner_apply_right (hQ : ∀ t, (Q t).tsupport ⊆ t.tsupport)
     {s : Cₛ^∞⟮I; F, V⟯} {t : Cₛ^∞⟮I; F', W⟯} (hst : IsCompact s.tsupport ∨ IsCompact t.tsupport) :
     Integrable (fun x ↦ ⟪s x, Q t x⟫) μ :=
@@ -284,11 +306,13 @@ section Laplacian
 variable [OpensMeasurableSpace M] [IsFiniteMeasureOnCompacts μ] [IsContinuousRiemannianBundle F' W]
   {R : Cₛ^∞⟮I; F', W⟯ →ₗ[ℝ] Cₛ^∞⟮I; F'', U⟯} {R' : Cₛ^∞⟮I; F'', U⟯ →ₗ[ℝ] Cₛ^∞⟮I; F', W⟯}
 
-/-- **The quadratic form of a Laplacian.** If `Q` is a formal adjoint of `P : Γ(V) → Γ(W)` and
-`R'` one of `R : Γ(W) → Γ(U)`, then on a compactly supported section `u` of `W` the Laplacian
-`P Q + R' R` at `W` has the quadratic form
+/-- *The quadratic form of a Laplacian.* If {lean}`Q` is a formal adjoint of
+$`P : \Gamma(V) \to \Gamma(W)` and {lean}`R'` one of $`R : \Gamma(W) \to \Gamma(U)`, then on a
+compactly supported section {lean}`u` of {lean}`W` the Laplacian $`P Q + R' R` at {lean}`W` has the
+quadratic form
 
-`∫ ⟪(P Q + R' R) u, u⟫ dμ = ∫ ‖Q u‖² dμ + ∫ ‖R u‖² dμ`. -/
+$`\int \langle (P Q + R' R)(u), u\rangle \, d\mu = \int \lVert Q(u)\rVert^2 \, d\mu + \int \lVert R(u)\rVert^2 \, d\mu`.
+-/
 theorem IsFormalAdjoint.integral_inner_comp_add_comp_apply_self (hPQ : P.IsFormalAdjoint Q μ)
     (hRR' : R.IsFormalAdjoint R' μ) {u : Cₛ^∞⟮I; F', W⟯} (hu : IsCompact u.tsupport) :
     ∫ x, ⟪(P ∘ₗ Q + R' ∘ₗ R) u x, u x⟫ ∂μ =
@@ -299,10 +323,11 @@ theorem IsFormalAdjoint.integral_inner_comp_add_comp_apply_self (hPQ : P.IsForma
       (ContMDiffSection.integrable_inner (.inr hu)),
     hPQ.integral_inner_eq (.inr hu), hRR'.symm.integral_inner_eq (.inr hu)]
 
-/-- **Laplacians are formally self-adjoint.** On a compact manifold, if `Q` is a formal adjoint of
-`P : Γ(V) → Γ(W)` and `R'` one of `R : Γ(W) → Γ(U)`, then the Laplacian `P Q + R' R` at `W` is
-its own formal adjoint: `∫ ⟪(P Q + R' R) s, t⟫ dμ = ∫ ⟪Q s, Q t⟫ dμ + ∫ ⟪R s, R t⟫ dμ`, which
-is symmetric in `s` and `t`. -/
+/-- *Laplacians are formally self-adjoint.* On a compact manifold, if {lean}`Q` is a formal adjoint
+of $`P : \Gamma(V) \to \Gamma(W)` and {lean}`R'` one of $`R : \Gamma(W) \to \Gamma(U)`, then the
+Laplacian $`P Q + R' R` at {lean}`W` is its own formal adjoint:
+$`\int \langle (P Q + R' R)(s), t\rangle \, d\mu = \int \langle Q(s), Q(t)\rangle \, d\mu + \int \langle R(s), R(t)\rangle \, d\mu`,
+which is symmetric in {lean}`s` and {lean}`t`. -/
 theorem IsFormalAdjoint.isFormalAdjoint_comp_add_comp [CompactSpace M]
     (hPQ : P.IsFormalAdjoint Q μ) (hRR' : R.IsFormalAdjoint R' μ) :
     (P ∘ₗ Q + R' ∘ₗ R).IsFormalAdjoint (P ∘ₗ Q + R' ∘ₗ R) μ := by
@@ -317,10 +342,10 @@ theorem IsFormalAdjoint.isFormalAdjoint_comp_add_comp [CompactSpace M]
     hPQ.integral_inner_eq (.inr hK), hRR'.symm.integral_inner_eq (.inr hK),
     hPQ.symm.integral_inner_eq (.inl hK), hRR'.integral_inner_eq (.inl hK)]
 
-/-- **The range of an operator meets the kernel of its formal adjoint trivially.** On a compact
-manifold, for a measure that is positive on nonempty open sets, if `Q` is a formal adjoint of
-`P : Γ(V) → Γ(W)`, then `Q (P s) = 0` forces `P s = 0`, since
-`∫ ‖P s‖² dμ = ∫ ⟪s, Q (P s)⟫ dμ`. -/
+/-- *The range of an operator meets the kernel of its formal adjoint trivially.* On a compact
+manifold, for a measure that is positive on nonempty open sets, if {lean}`Q` is a formal adjoint of
+$`P : \Gamma(V) \to \Gamma(W)`, then $`Q(P(s)) = 0` forces $`P(s) = 0`, since
+$`\int \lVert P(s)\rVert^2 \, d\mu = \int \langle s, Q(P(s))\rangle \, d\mu`. -/
 theorem IsFormalAdjoint.disjoint_range_ker [CompactSpace M] [μ.IsOpenPosMeasure]
     (hPQ : P.IsFormalAdjoint Q μ) : Disjoint (range P) (ker Q) := by
   rw [Submodule.disjoint_def]
@@ -333,12 +358,13 @@ theorem IsFormalAdjoint.disjoint_range_ker [CompactSpace M] [μ.IsOpenPosMeasure
 variable [CompactSpace M] [μ.IsOpenPosMeasure] [IsContinuousRiemannianBundle F V]
   [IsContinuousRiemannianBundle F'' U]
 
-/-- **Kernels of Laplacians.** Let `P : Γ(V) → Γ(W)` and `R : Γ(W) → Γ(U)` be linear operators
-between the smooth sections of continuous Riemannian bundles over a compact manifold, with formal
-adjoints `Q` and `R'` for a measure `μ` that is finite on compact sets and positive on nonempty open
-sets. Then the smooth sections killed by the Laplacian `P Q + R' R` are those killed by both `Q`
-and `R`, since `∫ ⟪(P Q + R' R) u, u⟫ dμ = ∫ ‖Q u‖² dμ + ∫ ‖R u‖² dμ`
-(`LinearMap.IsFormalAdjoint.integral_inner_comp_add_comp_apply_self`). -/
+/-- *Kernels of Laplacians.* Let $`P : \Gamma(V) \to \Gamma(W)` and $`R : \Gamma(W) \to \Gamma(U)`
+be linear operators between the smooth sections of continuous Riemannian bundles over a compact
+manifold, with formal adjoints {lean}`Q` and {lean}`R'` for a measure {lean}`μ` that is finite on
+compact sets and positive on nonempty open sets. Then the smooth sections killed by the Laplacian
+$`P Q + R' R` are those killed by both {lean}`Q` and {lean}`R`, since
+$`\int \langle (P Q + R' R)(u), u\rangle \, d\mu = \int \lVert Q(u)\rVert^2 \, d\mu + \int \lVert R(u)\rVert^2 \, d\mu`
+({name}`LinearMap.IsFormalAdjoint.integral_inner_comp_add_comp_apply_self`). -/
 theorem IsFormalAdjoint.ker_comp_add_comp_eq_inf_ker (hPQ : P.IsFormalAdjoint Q μ)
     (hRR' : R.IsFormalAdjoint R' μ) : ker (P ∘ₗ Q + R' ∘ₗ R) = ker Q ⊓ ker R := by
   ext u
@@ -370,10 +396,10 @@ end Multiplication
 
 /-! ### Change of density -/
 
-/-- **Change of density.** Let `Q` be a formal adjoint of `P` with respect to `μ`, and let
-`ρ ≥ 0` be smooth. An operator `Q'` with `ρ Q' t = Q (ρ t)` for every section `t` is a formal
-adjoint of `P` with respect to the weighted measure `ρ μ`. For `ρ > 0` this says
-`Q' t = ρ⁻¹ Q (ρ t)`. -/
+/-- *Change of density.* Let {lean}`Q` be a formal adjoint of {lean}`P` with respect to {lean}`μ`,
+and let $`\rho \ge 0` be smooth. An operator {lean}`Q'` with $`\rho \, Q'(t) = Q(\rho t)` for every
+section {lean}`t` is a formal adjoint of {lean}`P` with respect to the weighted measure $`\rho \mu`.
+For $`\rho > 0` this says $`Q'(t) = \rho^{-1} Q(\rho t)`. -/
 theorem IsFormalAdjoint.withDensity [OpensMeasurableSpace M] (h : P.IsFormalAdjoint Q μ)
     {Q' : Cₛ^∞⟮I; F', W⟯ →ₗ[ℝ] Cₛ^∞⟮I; F, V⟯} {ρ : C^∞⟮I, M; ℝ⟯} (hρ : ∀ x, 0 ≤ ρ x)
     (hQ' : ∀ t, ρ • Q' t = Q (ρ • t)) :
@@ -401,7 +427,7 @@ variable [FiniteDimensional ℝ E] [IsManifold I ∞ M] [T2Space M] [SigmaCompac
   [BorelSpace M] [IsLocallyFiniteMeasure μ] [μ.IsOpenPosMeasure]
   [IsContinuousRiemannianBundle F V]
 
-/-- **Uniqueness of formal adjoints.** For bundles with continuous fibre metrics and a locally
+/-- *Uniqueness of formal adjoints.* For bundles with continuous fibre metrics and a locally
 finite measure that is positive on open sets of a Hausdorff σ-compact manifold, a linear operator
 between smooth sections has at most one formal adjoint. -/
 theorem IsFormalAdjoint.unique (h₁ : P.IsFormalAdjoint Q₁ μ) (h₂ : P.IsFormalAdjoint Q₂ μ) :
@@ -414,18 +440,18 @@ theorem IsFormalAdjoint.unique (h₁ : P.IsFormalAdjoint Q₁ μ) (h₂ : P.IsFo
     (ContMDiffSection.integrable_inner (.inl hs)), ← h₁ s t (.inl hs), ← h₂ s t (.inl hs),
     sub_self]
 
-/-- A formal adjoint of `P` is `LinearMap.formalAdjoint P μ`. -/
+/-- A formal adjoint of {lean}`P` is {lean}`LinearMap.formalAdjoint P μ`. -/
 theorem IsFormalAdjoint.formalAdjoint_eq (h : P.IsFormalAdjoint Q μ) : P.formalAdjoint μ = Q :=
   h.isFormalAdjoint_formalAdjoint.unique h
 
-/-- If `P` has a formal adjoint, then `LinearMap.formalAdjoint P μ` is characterized as the formal
-adjoint of `P`. -/
+/-- If {lean}`P` has a formal adjoint, then {lean}`LinearMap.formalAdjoint P μ` is characterized as
+the formal adjoint of {lean}`P`. -/
 theorem IsFormalAdjoint.formalAdjoint_eq_iff (h : P.IsFormalAdjoint Q μ) :
     P.formalAdjoint μ = Q₁ ↔ P.IsFormalAdjoint Q₁ μ := by
   rw [h.formalAdjoint_eq]
   exact ⟨fun h' ↦ h' ▸ h, h.unique⟩
 
-/-- If `P` has a formal adjoint, then taking the formal adjoint twice gives back `P`. -/
+/-- If {lean}`P` has a formal adjoint, then taking the formal adjoint twice gives back {lean}`P`. -/
 theorem IsFormalAdjoint.formalAdjoint_formalAdjoint [IsContinuousRiemannianBundle F' W]
     (h : P.IsFormalAdjoint Q μ) :
     (P.formalAdjoint μ).formalAdjoint μ = P := by
@@ -479,10 +505,10 @@ section DifferentialOperator
 variable [OpensMeasurableSpace M] [IsFiniteMeasureOnCompacts μ] [IsContinuousRiemannianBundle F V]
   [IsContinuousRiemannianBundle F' W]
 
-/-- **The formal adjoint of a commutator.** If `Q` is a formal adjoint of `P` and neither enlarges
-supports, then `-[Q, a]` is a formal adjoint of the commutator `[P, a]` with multiplication by
-`a`: multiplication operators are their own formal adjoints and formal adjunction reverses
-compositions. -/
+/-- *The formal adjoint of a commutator.* If {lean}`Q` is a formal adjoint of {lean}`P` and neither
+enlarges supports, then $`-[Q, a]` is a formal adjoint of the commutator $`[P, a]` with
+multiplication by {lean}`a`: multiplication operators are their own formal adjoints and formal
+adjunction reverses compositions. -/
 theorem IsFormalAdjoint.smulCommutator (h : P.IsFormalAdjoint Q μ)
     (hPs : ∀ s, (P s).tsupport ⊆ s.tsupport) (hQs : ∀ t, (Q t).tsupport ⊆ t.tsupport)
     (a : C^∞⟮I, M; ℝ⟯) :
@@ -498,9 +524,9 @@ theorem IsFormalAdjoint.smulCommutator (h : P.IsFormalAdjoint Q μ)
     (fun t ↦ (haV _).trans (hQs t)) (fun t ↦ (hQs _).trans (haW t))
   convert h' using 1 <;> ext <;> simp [sub_eq_neg_add]
 
-/-- **The formal adjoint of an iterated commutator.** If `Q` is a formal adjoint of `P` and neither
-enlarges supports, then the `j`-fold commutator `[⋯[Q, -a], …, -a]` is a formal adjoint of the
-`j`-fold commutator `[⋯[P, a], …, a]`. -/
+/-- *The formal adjoint of an iterated commutator.* If {lean}`Q` is a formal adjoint of {lean}`P`
+and neither enlarges supports, then the {lean}`j`-fold commutator $`[\cdots[Q, -a], \ldots, -a]` is
+a formal adjoint of the {lean}`j`-fold commutator $`[\cdots[P, a], \ldots, a]`. -/
 theorem IsFormalAdjoint.smulCommutator_pow (h : P.IsFormalAdjoint Q μ)
     (hPs : ∀ s, (P s).tsupport ⊆ s.tsupport) (hQs : ∀ t, (Q t).tsupport ⊆ t.tsupport)
     (a : C^∞⟮I, M; ℝ⟯) (j : ℕ) :
@@ -520,8 +546,8 @@ theorem IsFormalAdjoint.smulCommutator_pow (h : P.IsFormalAdjoint Q μ)
 variable [FiniteDimensional ℝ E] [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
   [BorelSpace M] [IsLocallyFiniteMeasure μ] [μ.IsOpenPosMeasure]
 
-/-- **The order of a formal adjoint.** A formal adjoint of a differential operator of order at most
-`m` that does not enlarge supports is a differential operator of order at most `m`. -/
+/-- *The order of a formal adjoint.* A formal adjoint of a differential operator of order at most
+{lean}`m` that does not enlarge supports is a differential operator of order at most {lean}`m`. -/
 theorem IsFormalAdjoint.mem_differentialOperators {m : ℕ} (h : P.IsFormalAdjoint Q μ)
     (hP : P ∈ differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F', W⟯ m)
     (hQs : ∀ t, (Q t).tsupport ⊆ t.tsupport) :
@@ -544,9 +570,10 @@ theorem IsFormalAdjoint.mem_differentialOperators {m : ℕ} (h : P.IsFormalAdjoi
       (tsupport_differentialOperators_section_apply_subset
         (smulCommutator_mem_differentialOperators hP a))
 
-/-- **Formal adjoints of operators of order zero are pointwise adjoints.** If `P` is a
-differential operator of order zero, that is a `C^∞(M)`-linear map, and `Q` is a formal adjoint of
-`P`, then `⟪P s x, t x⟫ = ⟪s x, Q t x⟫` for all smooth sections `s`, `t` and every point `x`. -/
+/-- *Formal adjoints of operators of order zero are pointwise adjoints.* If {lean}`P` is a
+differential operator of order zero, that is a $`C^{\infty}(M)`-linear map, and {lean}`Q` is a
+formal adjoint of {lean}`P`, then {lean}`⟪P s x, t x⟫ = ⟪s x, Q t x⟫` for all smooth sections
+{lean}`s`, {lean}`t` and every point {lean}`x`. -/
 theorem IsFormalAdjoint.inner_apply_eq_of_mem_differentialOperators_zero
     (h : P.IsFormalAdjoint Q μ)
     (hP : P ∈ differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F', W⟯ 0)

@@ -17,48 +17,52 @@ import TauCeti.Geometry.Manifold.DifferentialForm.Regularity
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 import TauCeti.Geometry.Manifold.MFDeriv.Parametric.Basic
 import TauCeti.Geometry.Manifold.Topology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth families of primitives of exact one-forms
 
-Let `M` be a manifold and `P` a manifold of parameters, both possibly with boundary or
-corners, and let `B` be a `C^r` one-form on `M × P`. For each `p ∈ P` its *slice*
-`β_p = B (·, p) ((·, 0))` is the one-form on `M` obtained by feeding `B` the tangent vectors of `M`.
-If every slice is exact, then the slices have primitives depending on `p` as smoothly as `B` does:
-there is a `C^r` function `F` on `M × P` with `d (F (·, p)) = β_p` for every `p`, normalized by
-`F (x₀, p) = 0` at a chosen base point (`TauCeti.exists_contMDiff_mvfderiv_eq_of_forall_exists`).
-Two primitives of `β_p` differ by a constant on each connected component of `M`, so when `M` is
-connected `F (·, p)` is the unique primitive of `β_p` vanishing at `x₀`; the content of the
-theorem is its joint regularity. This is
-the smooth selection of primitives along a smooth path of exact forms needed, for instance, to
-produce a jointly smooth Hamiltonian `H_t` from the exact contraction forms `ι_(X_t) ω` of a
-symplectic isotopy.
+Let $`M` be a manifold and $`P` a manifold of parameters, both possibly with boundary or corners,
+and let $`B` be a $`C^r` one-form on $`M \times P`. For each $`p \in P` its _slice_
+$`\beta_p = B (\cdot, p) ((\cdot, 0))` is the one-form on $`M` obtained by feeding $`B` the tangent
+vectors of $`M`. If every slice is exact, then the slices have primitives depending on $`p` as
+smoothly as $`B` does: there is a $`C^r` function $`F` on $`M \times P` with
+$`d (F (\cdot, p)) = \beta_p` for every $`p`, normalized by $`F (x_0, p) = 0` at a chosen base point
+({forward}`TauCeti.exists_contMDiff_mvfderiv_eq_of_forall_exists`). Two primitives of $`\beta_p`
+differ by a constant on each connected component of $`M`, so when $`M` is connected $`F (\cdot, p)`
+is the unique primitive of $`\beta_p` vanishing at $`x_0`; the content of the theorem is its joint
+regularity. This is the smooth selection of primitives along a smooth path of exact forms needed,
+for instance, to produce a jointly smooth Hamiltonian $`H_t` from the exact contraction forms
+$`\iota_{X_t} \omega` of a symplectic isotopy.
 
-The proof is local in the parameter and needs no paths from the base point. Fix `x₁ ∈ M` and
-`p₁ ∈ P`, and read `B` in the product chart at `(x₁, p₁)`. On the convex set `s` where a small ball
-about the chart point of `x₁` meets the model range, the fundamental theorem of calculus along
-segments expresses `F (x, p) - F (x₁, p)` as the integral of the chart expression of `β_p` along
-the segment from the chart point of `x₁` to that of `x`
-(`StarConvex.sub_eq_intervalIntegral_lineMap_apply`). This segment integral is jointly `C^r` in the
-point and the parameter (`Convex.contDiffOn_intervalIntegral_lineMap_apply`). Hence, for a base
-point `c`, the set of points `x₁` for which `p ↦ F (x₁, p) - F (c, p)` is `C^r` is open and closed;
-it contains `c`, so it contains the connected component of `c`. Normalizing the primitives at a
-chosen point of each connected component, which is locally constant since the connected components
-of a manifold are open, the local formula then gives joint regularity at every point.
+The proof is local in the parameter and needs no paths from the base point. Fix $`x_1 \in M` and
+$`p_1 \in P`, and read $`B` in the product chart at $`(x_1, p_1)`. On the convex set $`s` where a
+small ball about the chart point of $`x_1` meets the model range, the fundamental theorem of
+calculus along segments expresses $`F (x, p) - F (x_1, p)` as the integral of the chart expression
+of $`\beta_p` along the segment from the chart point of $`x_1` to that of $`x`
+({name}`StarConvex.sub_eq_intervalIntegral_lineMap_apply`). This segment integral is jointly $`C^r`
+in the point and the parameter ({name}`Convex.contDiffOn_intervalIntegral_lineMap_apply`). Hence,
+for a base point $`c`, the set of points $`x_1` for which $`p \mapsto F (x_1, p) - F (c, p)` is
+$`C^r` is open and closed; it contains $`c`, so it contains the connected component of $`c`.
+Normalizing the primitives at a chosen point of each connected component, which is locally constant
+since the connected components of a manifold are open, the local formula then gives joint regularity
+at every point.
 
 ## Main results
 
-* `TauCeti.exists_contMDiff_mvfderiv_eq_of_forall_exists`: a `C^r` family of exact one-forms has
-  a `C^r` family of primitives vanishing at a base point.
-* `TauCeti.exists_contMDiff_eventuallyEq_sub`: given primitives of the slices, a `C^r` function
-  on `M × P` differing from each of them by a locally constant function.
-* `TauCeti.exists_isSmoothForm_forall_apply_eq_deriv`: for a real parameter, the parameter
+* {forward}`TauCeti.exists_contMDiff_mvfderiv_eq_of_forall_exists`: a $`C^r` family of exact
+  one-forms has a $`C^r` family of primitives vanishing at a base point.
+* {forward}`TauCeti.exists_contMDiff_eventuallyEq_sub`: given primitives of the slices, a $`C^r`
+  function on $`M \times P` differing from each of them by a locally constant function.
+* {forward}`TauCeti.exists_isSmoothForm_forall_apply_eq_deriv`: for a real parameter, the parameter
   derivatives of a smooth family of exact one-forms are a smooth family of exact one-forms.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Theorem 11.49 and Chapter 17.
-* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford University Press,
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Theorem 11.49 and Chapter 17.
+* D. McDuff and D. Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford University Press,
   2017, Section 10.2 (smooth choice of Hamiltonians for a symplectic isotopy with exact contraction
   forms).
 -/
@@ -78,8 +82,8 @@ variable {E H M G HP P V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [To
   {IP : ModelWithCorners ℝ G HP} [TopologicalSpace P] [ChartedSpace HP P] [IsManifold IP ∞ P]
   [NormedAddCommGroup V] [NormedSpace ℝ V]
 
-/-- The spatial part of a one-form on `E × G`: its restriction to `E × {0}`, as a linear map on
-`E`. -/
+/-- The spatial part of a one-form on $`E \times G`: its restriction to $`E \times \{0\}`, as a
+linear map on {lean}`E`. -/
 private def spatialCLM : ((E × G) [⋀^Fin 1]→L[ℝ] V) →L[ℝ] (E →L[ℝ] V) :=
   ((ContinuousAlternatingMap.ofSubsingletonLIE (𝕜 := ℝ) (E := E) (F := V)
       (0 : Fin 1)).symm.toContinuousLinearEquiv : (E [⋀^Fin 1]→L[ℝ] V) →L[ℝ] (E →L[ℝ] V)).comp
@@ -90,8 +94,9 @@ private theorem spatialCLM_apply (φ : (E × G) [⋀^Fin 1]→L[ℝ] V) (v : E) 
   simp [spatialCLM, ContinuousAlternatingMap.ofSubsingletonLIE_symm_apply, Function.comp_def,
     Matrix.vec_single_eq_const]
 
-/-- The slice of `B` at `p`, read in the chart at `x₁`, is the spatial part of the chart
-expression of `B` in the product chart at `(x₁, p₁)`, at the chart point of `p`. -/
+/-- The slice of {lean}`B` at {lean}`p`, read in the chart at {lean}`x₁`, is the spatial part of the
+chart expression of {lean}`B` in the product chart at $`(x_1, p_1)`, at the chart point of
+{lean}`p`. -/
 private theorem spatialCLM_inChartAt_apply (B : RoughForm (I.prod IP) (M × P) V 1)
     (x₁ : M) (p₁ : P) {p : P} (hp : p ∈ (extChartAt IP p₁).source) {y : E}
     (hy : y ∈ (extChartAt I x₁).target) (v : E) :
@@ -139,9 +144,9 @@ private theorem spatialCLM_inChartAt_apply (B : RoughForm (I.prod IP) (M × P) V
   -- `inl w = (w, 0)`, up to the tangent-space synonyms.
   exact ContinuousLinearMap.inl_apply _
 
-/-- In the product chart at `(x₁, p₁)`, the derivative within the model range of a primitive `f` of
-the slice of `B` at `p`, read in the chart at `x₁`, is the spatial part of the chart expression of
-`B` at the chart point of `p`. -/
+/-- In the product chart at $`(x_1, p_1)`, the derivative within the model range of a primitive
+{lean}`f` of the slice of {lean}`B` at {lean}`p`, read in the chart at {lean}`x₁`, is the spatial
+part of the chart expression of {lean}`B` at the chart point of {lean}`p`. -/
 private theorem hasFDerivWithinAt_comp_extChartAt_symm
     {B : RoughForm (I.prod IP) (M × P) V 1} {f : M → V} {p : P}
     (hf : MDifferentiable I 𝓘(ℝ, V) f)
@@ -170,8 +175,8 @@ private theorem hasFDerivWithinAt_comp_extChartAt_symm
   rw [hchain, spatialCLM_inChartAt_apply B x₁ p₁ hp hy]
   exact (hfB (c.symm y) (mfderivWithin 𝓘(ℝ, E) I c.symm (range I) y v)).symm
 
-/-- The spatial part of the chart expression of a `C^r` one-form on `M × P` is `C^r` on the target
-of the product chart. -/
+/-- The spatial part of the chart expression of a $`C^r` one-form on $`M \times P` is $`C^r` on the
+target of the product chart. -/
 private theorem contDiffOn_spatialCLM_inChartAt {r : ℕ∞} {B : RoughForm (I.prod IP) (M × P) V 1}
     (hB : IsSmoothForm (I.prod IP) r B) (z₀ : M × P) :
     ContDiffOn ℝ r (fun w ↦ spatialCLM (B.inChartAt z₀ w))
@@ -183,11 +188,11 @@ private theorem contDiffOn_spatialCLM_inChartAt {r : ℕ∞} {B : RoughForm (I.p
     (mem_extChartAt_source _) (hB.contDiffWithinAt_inChartAt_self _)).mono
       (extChartAt_target_subset_range z₀)
 
-/-- **The local formula** at `(x₁, p₁)`, for a ball of radius `ε` about the chart point of `x₁`
-whose intersection with the model range lies in the chart target: for parameters near `p₁`, the
-difference `f p x - f p x₁` of the primitives of the slices of `B` is a `C^r` function of
-`(x, p)`, namely the segment integral of the chart expression of the slice from the chart point of
-`x₁` to that of `x`. -/
+/-- *The local formula* at $`(x_1, p_1)`, for a ball of radius {lean}`ε` about the chart point of
+{lean}`x₁` whose intersection with the model range lies in the chart target: for parameters near
+{lean}`p₁`, the difference $`f p x - f p x_1` of the primitives of the slices of {lean}`B` is a
+$`C^r` function of $`(x, p)`, namely the segment integral of the chart expression of the slice from
+the chart point of {lean}`x₁` to that of $`x`. -/
 private theorem exists_eq_sub_of_slices_of_ball {r : ℕ∞} {B : RoughForm (I.prod IP) (M × P) V 1}
     (hB : IsSmoothForm (I.prod IP) r B) [CompleteSpace V] {f : P → M → V}
     (hf : ∀ p, MDifferentiable I 𝓘(ℝ, V) (f p))
@@ -242,9 +247,9 @@ private theorem exists_eq_sub_of_slices_of_ball {r : ℕ∞} {B : RoughForm (I.p
     simp only [Function.comp_apply, c.left_inv hx.1, c.left_inv (mem_extChartAt_source x₁)] at h
     rw [h, extChartAt_prod, PartialEquiv.prod_coe]
 
-/-- **The local formula.** Near `x₁`, uniformly for parameters near any `p₁`, the difference
-`f p x - f p x₁` of the primitives of the slices of `B` is a `C^r` function of `(x, p)`. The
-neighbourhood of `x₁` does not depend on `p₁`. -/
+/-- *The local formula.* Near {lean}`x₁`, uniformly for parameters near any $`p_1`, the difference
+$`f p x - f p x_1` of the primitives of the slices of {lean}`B` is a $`C^r` function of $`(x, p)`.
+The neighbourhood of {lean}`x₁` does not depend on $`p_1`. -/
 private theorem exists_eq_sub_of_slices {r : ℕ∞} {B : RoughForm (I.prod IP) (M × P) V 1}
     (hB : IsSmoothForm (I.prod IP) r B) [CompleteSpace V] {f : P → M → V}
     (hf : ∀ p, MDifferentiable I 𝓘(ℝ, V) (f p))
@@ -260,8 +265,9 @@ private theorem exists_eq_sub_of_slices {r : ℕ∞} {B : RoughForm (I.prod IP) 
     exists_eq_sub_of_slices_of_ball hB hf hfB hε hεs⟩
 
 omit [IsManifold I ∞ M] [IsManifold IP ∞ P] in
-/-- If the local formula at `x₁` holds on an open set `U` containing `x`, then the primitive at
-`x₁` is a `C^r` function of the parameter exactly when the primitive at `x` is. -/
+/-- If the local formula at {lean}`x₁` holds on an open set {lean}`U` containing {lean}`x`, then the
+primitive at {lean}`x₁` is a $`C^r` function of the parameter exactly when the primitive at
+{lean}`x` is. -/
 private theorem contMDiff_sub_iff_of_eq_sub {r : ℕ∞} {f : P → M → V} {x₀ x₁ x : M} {U : Set M}
     (hUo : IsOpen U) (hx : x ∈ U) (hU : ∀ p₁ : P, ∃ W : Set P, IsOpen W ∧ p₁ ∈ W ∧
       ∃ g : M × P → V, ContMDiffOn (I.prod IP) 𝓘(ℝ, V) r g (U ×ˢ W) ∧
@@ -286,9 +292,9 @@ private theorem contMDiff_sub_iff_of_eq_sub {r : ℕ∞} {f : P → M → V} {x�
     rw [hp]
     abel
 
-/-- On the connected component of a base point `c`, the primitive at `x` differs from the
-primitive at `c` by a `C^r` function of the parameter: the points where this holds form an open
-and closed set containing `c`. -/
+/-- On the connected component of a base point {lean}`c`, the primitive at {lean}`x` differs from
+the primitive at {lean}`c` by a $`C^r` function of the parameter: the points where this holds form
+an open and closed set containing {lean}`c`. -/
 private theorem contMDiff_sub_of_mem_connectedComponent {r : ℕ∞}
     {B : RoughForm (I.prod IP) (M × P) V 1} (hB : IsSmoothForm (I.prod IP) r B) [CompleteSpace V]
     {f : P → M → V} (hf : ∀ p, MDifferentiable I 𝓘(ℝ, V) (f p))
@@ -309,10 +315,11 @@ private theorem contMDiff_sub_of_mem_connectedComponent {r : ℕ∞}
     exact contMDiff_const
   exact hclopen.connectedComponent_subset hc hx
 
-/-- **Primitives normalized on each connected component.** Let `B` be a `C^r` one-form on `M × P`
-and let each `f p` be a differentiable primitive of the slice of `B` at `p`. There is a `C^r`
-function on `M × P` which near every point of each slice `M × {p}` differs from `f p` by a
-constant: the primitives normalized at a chosen base point of each connected component. -/
+/-- *Primitives normalized on each connected component.* Let {lean}`B` be a $`C^r` one-form on
+$`M \times P` and let each $`f(p)` be a differentiable primitive of the slice of {lean}`B` at $`p`.
+There is a $`C^r` function on $`M \times P` which near every point of each slice $`M \times \{p\}`
+differs from $`f(p)` by a constant: the primitives normalized at a chosen base point of each
+connected component. -/
 theorem exists_contMDiff_eventuallyEq_sub {r : ℕ∞}
     {B : RoughForm (I.prod IP) (M × P) V 1} (hB : IsSmoothForm (I.prod IP) r B) [CompleteSpace V]
     {f : P → M → V} (hf : ∀ p, MDifferentiable I 𝓘(ℝ, V) (f p))
@@ -348,12 +355,12 @@ theorem exists_contMDiff_eventuallyEq_sub {r : ℕ∞}
   · filter_upwards [hcc x] with y hy
     rw [hrep_eq hy]
 
-/-- **Smooth families of primitives.** Let `B` be a `C^r` one-form on `M × P` such that for every
-parameter `p` the slice `v ↦ B (x, p) (v, 0)` is the differential of a differentiable function on
-`M`. Then there is a `C^r` function `F` on `M × P` whose restriction to every slice `M × {p}` is a
-primitive of the slice of `B`, normalized by `F (x₀, p) = 0`. The manifold `M` need not be
-connected. Both manifolds may have boundary or corners, and the coefficient space is any Banach
-space. -/
+/-- *Smooth families of primitives.* Let {lean}`B` be a $`C^r` one-form on $`M \times P` such that
+for every parameter $`p` the slice $`v \mapsto B (x, p) (v, 0)` is the differential of a
+differentiable function on {lean}`M`. Then there is a $`C^r` function $`F` on $`M \times P` whose
+restriction to every slice $`M \times \{p\}` is a primitive of the slice of {lean}`B`, normalized by
+$`F (x_0, p) = 0`. The manifold {lean}`M` need not be connected. Both manifolds may have boundary or
+corners, and the coefficient space is any Banach space. -/
 theorem exists_contMDiff_mvfderiv_eq_of_forall_exists [CompleteSpace V]
     {r : ℕ∞} {B : RoughForm (I.prod IP) (M × P) V 1} (hB : IsSmoothForm (I.prod IP) r B)
     (hexact : ∀ p : P, ∃ f : M → V, MDifferentiable I 𝓘(ℝ, V) f ∧
@@ -379,15 +386,18 @@ theorem exists_contMDiff_mvfderiv_eq_of_forall_exists [CompleteSpace V]
   exact hfB p x v
 
 
-/-- **The parameter derivatives of a smooth family of exact one-forms.** Let `α_s`, for `s ∈ ℝ`, be
-exact one-forms on `M` which are the slices `v ↦ B_(x, s)(v, 0)` of a smooth one-form `B` on
-`M × ℝ`. Then their parameter derivatives form a family of the same kind: there are a smooth
-one-form `B'` on `M × ℝ` and exact one-forms `α'_s`, the slices of `B'`, whose values are the
-derivatives in `s` of the values of the `α_s`. No compactness of `M` is needed.
+/-- *The parameter derivatives of a smooth family of exact one-forms.* Let $`\alpha_s`, for
+$`s \in \mathbb{R}`, be exact one-forms on {lean}`M` which are the slices
+$`v \mapsto B_{x, s}(v, 0)` of a smooth one-form {lean}`B` on $`M \times \mathbb{R}`. Then their
+parameter derivatives form a family of the same kind: there are a smooth one-form $`B'` on
+$`M \times \mathbb{R}` and exact one-forms $`\alpha'_s`, the slices of $`B'`, whose values are the
+derivatives in $`s` of the values of the $`\alpha_s`. No compactness of {lean}`M` is needed.
 
-On a compact manifold, `TauCeti.hasDerivAt_meanZeroPrimitive_apply` then computes the parameter
-derivative of the mean-zero primitives as `∂ₛ (S α_s) = S α'_s`, and iterating computes every
-higher parameter derivative as the mean-zero primitive of a smooth family of exact one-forms. -/
+On a compact manifold,
+{name (scope := "TauCeti.Geometry.Manifold.DeRham.MeanZeroPrimitive.Parametric")}`TauCeti.hasDerivAt_meanZeroPrimitive_apply`
+then computes the parameter derivative of the mean-zero primitives as
+$`\partial_s (S(\alpha_s)) = S(\alpha'_s)`, and iterating computes every higher parameter derivative
+as the mean-zero primitive of a smooth family of exact one-forms. -/
 theorem exists_isSmoothForm_forall_apply_eq_deriv
     {B : RoughForm (I.prod 𝓘(ℝ, ℝ)) (M × ℝ) ℝ 1} (hB : IsSmoothForm (I.prod 𝓘(ℝ, ℝ)) ∞ B)
     {α : ℝ → exactForms I M 1}

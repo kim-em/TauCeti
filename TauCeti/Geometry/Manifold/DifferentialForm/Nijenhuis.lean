@@ -9,66 +9,74 @@ public import TauCeti.Geometry.Manifold.DifferentialForm.AlmostComplexType
 public import TauCeti.Geometry.Manifold.DifferentialForm.VectorField
 public import TauCeti.Geometry.Symplectic.Manifold.Nijenhuis
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Nijenhuis tensor and the exterior derivative
 
-Let `J` be a smooth almost complex structure on a finite-dimensional manifold and let `F` be a
-complex normed space. The exterior derivative of a complex-valued smooth form of type `(p,q)` has
-components of the four types `(p+2,q-1)`, `(p+1,q)`, `(p,q+1)` and `(p-1,q+2)`. The two outer
-components, of bidegrees `(2,-1)` and `(-1,2)`, involve no derivative of the form at all: they are
-given by the Nijenhuis tensor `N_J = TauCeti.SmoothAlmostComplexStructure.nijenhuis`.
+Let $`J` be a smooth almost complex structure on a finite-dimensional manifold and let $`F` be a
+complex normed space. The exterior derivative of a complex-valued smooth form of type $`(p,q)` has
+components of the four types $`(p+2,q-1)`, $`(p+1,q)`, $`(p,q+1)` and $`(p-1,q+2)`. The two outer
+components, of bidegrees $`(2,-1)` and $`(-1,2)`, involve no derivative of the form at all: they are
+given by the Nijenhuis tensor $`N_J` = {name}`TauCeti.SmoothAlmostComplexStructure.nijenhuis`.
 
-On one-forms this is explicit. The `(0,2)` component of `dα` for a one-form `α` of type `(1,0)`
-is the tensor `(v, w) ↦ α (N_J (v, w)) / 4`, and symmetrically the `(2,0)` component of `dα` for
-a one-form `α` of type `(0,1)` is `(v, w) ↦ α (N_J (v, w)) / 4`. These components vanish exactly
-when `α ∘ N_J = 0`. For a real one-form `a` and its rotation `J₁ a`, `(J₁ a)(v) = -a(J v)`, the
-same computation gives `d(J₁ a)(v, w) - d(J₁ a)(J v, J w) + da(J v, w) + da(v, J w) =
-(J₁ a)(N_J(v, w))`: the `J`-anti-invariant part of `d(J₁ a)` is that of `-da(J ·, ·)` up to the
-Nijenhuis tensor.
+On one-forms this is explicit. The $`(0,2)` component of $`d\alpha` for a one-form $`\alpha` of type
+$`(1,0)` is the tensor $`(v, w) \mapsto \alpha (N_J (v, w)) / 4`, and symmetrically the $`(2,0)`
+component of $`d\alpha` for a one-form $`\alpha` of type $`(0,1)` is
+$`(v, w) \mapsto \alpha (N_J (v, w)) / 4`. These components vanish exactly when
+$`\alpha \circ N_J = 0`. For a real one-form $`a` and its rotation $`J_1 a`,
+$`(J_1 a)(v) = -a(J v)`, the same computation gives
+$`d(J_1 a)(v, w) - d(J_1 a)(J v, J w) + da(J v, w) + da(v, J w) = (J_1 a)(N_J(v, w))`: the
+$`J`-anti-invariant part of $`d(J_1 a)` is that of $`-da(J \cdot, \cdot)` up to the Nijenhuis
+tensor.
 
-In every degree, the components of types `(p+2,q-1)` and `(p-1,q+2)` of `dφ` at `x` are `1 / 8`
-times those of the alternation of `v ↦ (N_J(v, ·)).alternatingDerivation (φ x)`, which inserts
-`N_J` into `φ x`. Consequently they vanish whenever `N_J = 0`, so that then `d = ∂ + ∂bar` on forms
-of every degree, as on a complex manifold.
+In every degree, the components of types $`(p+2,q-1)` and $`(p-1,q+2)` of $`d\varphi` at $`x` are
+$`1 / 8` times those of the alternation of
+$`v \mapsto \operatorname{alternatingDerivation}(N_J(v, \cdot), \varphi x)`, which inserts $`N_J`
+into $`\varphi x`. Consequently they vanish whenever $`N_J = 0`, so that then
+$`d = \partial + \bar\partial` on forms of every degree, as on a complex manifold.
 
 ## Main declarations
 
-* `TauCeti.SmoothForm.IsOfType.typeProjection_zero_two_mextDerivₗ_apply`: the `(0,2)` component
-  of the exterior derivative of a `(1,0)`-form `α` is `α ∘ N_J / 4`.
-* `TauCeti.SmoothForm.IsOfType.typeProjection_two_zero_mextDerivₗ_apply`: the `(2,0)` component
-  of the exterior derivative of a `(0,1)`-form `α` is `α ∘ N_J / 4`.
-* `TauCeti.SmoothForm.IsOfType.typeProjection_zero_two_mextDerivₗ_eq_zero_iff`,
-  `TauCeti.SmoothForm.IsOfType.typeProjection_two_zero_mextDerivₗ_eq_zero_iff`: these components
-  vanish exactly when `α ∘ N_J = 0`.
-* `TauCeti.SmoothAlmostComplexStructure.mextDeriv_covectorComplexStructure_sub_add_eq_nijenhuis`:
-  the real form of the one-form statement, for a real one-form `a` and its rotation `J₁ a`.
-* `TauCeti.SmoothForm.IsOfType.typeProjection_mextDeriv_apply_eq_inv_eight_smul`: the components
-  of bidegrees `(2,-1)` and `(-1,2)` of `d` on forms of every degree through `N_J`.
-* `TauCeti.SmoothForm.IsOfType.typeProjection_mextDerivₗ_eq_zero_of_nijenhuis_eq_zero`: these
-  components vanish when `N_J = 0`.
+* {forward}`TauCeti.SmoothForm.IsOfType.typeProjection_zero_two_mextDerivₗ_apply`: the $`(0,2)`
+  component of the exterior derivative of a $`(1,0)`-form $`\alpha` is $`\alpha \circ N_J / 4`.
+* {forward}`TauCeti.SmoothForm.IsOfType.typeProjection_two_zero_mextDerivₗ_apply`: the $`(2,0)`
+  component of the exterior derivative of a $`(0,1)`-form $`\alpha` is $`\alpha \circ N_J / 4`.
+* {forward}`TauCeti.SmoothForm.IsOfType.typeProjection_zero_two_mextDerivₗ_eq_zero_iff`,
+  {forward}`TauCeti.SmoothForm.IsOfType.typeProjection_two_zero_mextDerivₗ_eq_zero_iff`: these
+  components vanish exactly when $`\alpha \circ N_J = 0`.
+* {forward}`TauCeti.SmoothAlmostComplexStructure.mextDeriv_covectorComplexStructure_sub_add_eq_nijenhuis`:
+  the real form of the one-form statement, for a real one-form $`a` and its rotation $`J_1 a`.
+* {forward}`TauCeti.SmoothForm.IsOfType.typeProjection_mextDeriv_apply_eq_inv_eight_smul`: the
+  components of bidegrees $`(2,-1)` and $`(-1,2)` of $`d` on forms of every degree through $`N_J`.
+* {forward}`TauCeti.SmoothForm.IsOfType.typeProjection_mextDerivₗ_eq_zero_of_nijenhuis_eq_zero`:
+  these components vanish when $`N_J = 0`.
 
 ## Implementation notes
 
-For one-forms, both sides are evaluated on vector fields extending the given tangent vectors. By
-the invariant formula `dα(X, Y) = X (α Y) - Y (α X) - α [X, Y]`, the combination
-`dα(X, Y) - dα(JX, JY) + c • (dα(JX, Y) + dα(X, JY))`, where `α (J v) = c • α v` and `c² = -1`,
-has no derivative terms left, and its bracket terms are `α (N_J (X, Y))`. By the fibrewise
-formulas `ContinuousLinearMap.typeProjection_zero_two_apply` and
-`ContinuousLinearMap.typeProjection_two_zero_apply`, this combination is four times the `(0,2)`
-component of `dα` when `c = I`, and four times its `(2,0)` component when `c = -I`.
+For one-forms, both sides are evaluated on vector fields extending the given tangent vectors. By the
+invariant formula $`d\alpha(X, Y) = X(\alpha(Y)) - Y(\alpha(X)) - \alpha([X, Y])`, the combination
+$`d\alpha(X, Y) - d\alpha(JX, JY) + c \cdot (d\alpha(JX, Y) + d\alpha(X, JY))`, where
+$`\alpha(J v) = c \cdot \alpha(v)` and $`c^2 = -1`, has no derivative terms left, and its bracket
+terms are $`\alpha (N_J (X, Y))`. By the fibrewise formulas
+{name}`ContinuousLinearMap.typeProjection_zero_two_apply` and
+{name}`ContinuousLinearMap.typeProjection_two_zero_apply`, this combination is four times the
+$`(0,2)` component of $`d\alpha` when $`c = I`, and four times its $`(2,0)` component when
+$`c = -I`.
 
-In every degree, the form and `J` are read in the chart at `x`. Their derivatives form a
-first-order variation of the pair `(φ x, J x)` preserving the type, and the fibrewise theorem
-`ContinuousAlternatingMap.IsOfType.typeProjection_alternatizeUncurryFin_eq_inv_eight_smul`
-computes the outer components of its alternation, which is `dφ` at `x`, through the bilinear map
-`A (J v) w + A v (J w) - A (J w) v - A w (J v)` built from the derivative `A` of `J` in the chart.
-This bilinear map is `N_J` by
-`TauCeti.SmoothAlmostComplexStructure.nijenhuis_apply_eq_fderivWithin_inChart`.
+In every degree, the form and $`J` are read in the chart at $`x`. Their derivatives form a
+first-order variation of the pair $`(\varphi x, J x)` preserving the type, and the fibrewise theorem
+{name}`ContinuousAlternatingMap.IsOfType.typeProjection_alternatizeUncurryFin_eq_inv_eight_smul`
+computes the outer components of its alternation, which is $`d\varphi` at $`x`, through the bilinear
+map $`A(J v)(w) + A(v)(J w) - A(J w)(v) - A(w)(J v)` built from the derivative $`A` of $`J` in the
+chart. This bilinear map is $`N_J` by
+{name}`TauCeti.SmoothAlmostComplexStructure.nijenhuis_apply_eq_fderivWithin_inChart`.
 
 ## References
 
-* Daniel Huybrechts, *Complex Geometry: An Introduction*, Universitext, Springer, 2005,
+* Daniel Huybrechts, _Complex Geometry: An Introduction_, Universitext, Springer, 2005,
   Section 2.6.
 -/
 
@@ -90,8 +98,9 @@ namespace SmoothForm
 variable [IsManifold I ∞ M] [FiniteDimensional ℝ E] {J : SmoothAlmostComplexStructure I M}
   {α : SmoothForm I M F 1}
 
-/-- If `α (J v) = c • α v` with `c² = -1`, then
-`dα(v, w) - dα(Jv, Jw) + c • (dα(Jv, w) + dα(v, Jw)) = α (N_J (v, w))`. -/
+/-- If $`\alpha(J v) = c \cdot \alpha(v)` with $`c^2 = -1`, then
+$`d\alpha(v, w) - d\alpha(Jv, Jw) + c \cdot (d\alpha(Jv, w) + d\alpha(v, Jw)) = \alpha(N_J(v, w))`.
+-/
 private theorem mextDeriv_sub_add_smul_eq_nijenhuis {c : ℂ} (hc : c * c = -1)
     (hα : ∀ y z, α.val y ![J y z] = c • α.val y ![z]) (x : M) (v w : TangentSpace I x) :
     mextDeriv α.val x ![v, w] - mextDeriv α.val x ![J x v, J x w] +
@@ -141,8 +150,9 @@ private theorem mextDeriv_sub_add_smul_eq_nijenhuis {c : ℂ} (hc : c * c = -1)
   linear_combination (norm := module) hc • (mvfderiv I (fun y ↦ α.val y ![Y y]) x (X x) -
     mvfderiv I (fun y ↦ α.val y ![X y]) x (Y x))
 
-/-- **The `(-1,2)` component of `d` on `(1,0)`-forms is the Nijenhuis tensor.** For a smooth
-one-form `α` of type `(1,0)`, the `(0,2)` component of `dα` is `(v, w) ↦ α (N_J (v, w)) / 4`. -/
+/-- *The $`(-1,2)` component of $`d` on $`(1,0)`-forms is the Nijenhuis tensor.* For a smooth
+one-form {lean}`α` of type $`(1,0)`, the $`(0,2)` component of $`d\alpha` is
+$`(v, w) \mapsto \alpha (N_J (v, w)) / 4`. -/
 theorem IsOfType.typeProjection_zero_two_mextDerivₗ_apply (hα : α.IsOfType J 1 0) (x : M)
     (v w : TangentSpace I x) :
     (J.typeProjection 0 2 (mextDerivₗ I 1 α)).val x ![v, w] =
@@ -151,8 +161,9 @@ theorem IsOfType.typeProjection_zero_two_mextDerivₗ_apply (hα : α.IsOfType J
     ContinuousLinearMap.typeProjection_zero_two_apply (J.apply_apply x),
     ← mextDeriv_sub_add_smul_eq_nijenhuis Complex.I_mul_I (isOfType_one_zero_iff.1 hα)]
 
-/-- **The `(2,-1)` component of `d` on `(0,1)`-forms is the Nijenhuis tensor.** For a smooth
-one-form `α` of type `(0,1)`, the `(2,0)` component of `dα` is `(v, w) ↦ α (N_J (v, w)) / 4`. -/
+/-- *The $`(2,-1)` component of $`d` on $`(0,1)`-forms is the Nijenhuis tensor.* For a smooth
+one-form {lean}`α` of type $`(0,1)`, the $`(2,0)` component of $`d\alpha` is
+$`(v, w) \mapsto \alpha (N_J (v, w)) / 4`. -/
 theorem IsOfType.typeProjection_two_zero_mextDerivₗ_apply (hα : α.IsOfType J 0 1) (x : M)
     (v w : TangentSpace I x) :
     (J.typeProjection 2 0 (mextDerivₗ I 1 α)).val x ![v, w] =
@@ -162,8 +173,8 @@ theorem IsOfType.typeProjection_two_zero_mextDerivₗ_apply (hα : α.IsOfType J
     ← mextDeriv_sub_add_smul_eq_nijenhuis (by simp) (isOfType_zero_one_iff.1 hα)]
   module
 
-/-- The exterior derivative of a smooth one-form `α` of type `(1,0)` has no `(0,2)` component
-exactly when `α ∘ N_J = 0`. -/
+/-- The exterior derivative of a smooth one-form {lean}`α` of type $`(1,0)` has no $`(0,2)`
+component exactly when $`\alpha \circ N_J = 0`. -/
 theorem IsOfType.typeProjection_zero_two_mextDerivₗ_eq_zero_iff (hα : α.IsOfType J 1 0) :
     J.typeProjection 0 2 (mextDerivₗ I 1 α) = 0 ↔
       ∀ x (v w : TangentSpace I x), α.val x ![J.nijenhuis x v w] = 0 := by
@@ -174,8 +185,8 @@ theorem IsOfType.typeProjection_zero_two_mextDerivₗ_eq_zero_iff (hα : α.IsOf
   · rw [SmoothBundleForm.eval₂_apply, hα.typeProjection_zero_two_mextDerivₗ_apply, h, smul_zero]
     simp
 
-/-- The exterior derivative of a smooth one-form `α` of type `(0,1)` has no `(2,0)` component
-exactly when `α ∘ N_J = 0`. -/
+/-- The exterior derivative of a smooth one-form {lean}`α` of type $`(0,1)` has no $`(2,0)`
+component exactly when $`\alpha \circ N_J = 0`. -/
 theorem IsOfType.typeProjection_two_zero_mextDerivₗ_eq_zero_iff (hα : α.IsOfType J 0 1) :
     J.typeProjection 2 0 (mextDerivₗ I 1 α) = 0 ↔
       ∀ x (v w : TangentSpace I x), α.val x ![J.nijenhuis x v w] = 0 := by
@@ -194,14 +205,15 @@ namespace SmoothAlmostComplexStructure
 
 variable [IsManifold I ∞ M] [FiniteDimensional ℝ E] (J : SmoothAlmostComplexStructure I M)
 
-/-- **The `J`-anti-invariant part of `d` on a real one-form is the Nijenhuis tensor.** For a smooth
-real one-form `a` and its rotation `J₁ a = J.covectorComplexStructure a`, `(J₁ a)(v) = -a(J v)`,
+/-- *The {lean}`J`-anti-invariant part of $`d` on a real one-form is the Nijenhuis tensor.* For a
+smooth real one-form {lean}`a` and its rotation $`J_1 a` = {lean}`J.covectorComplexStructure a`,
+$`(J_1 a)(v) = -a(J v)`,
 
-`d(J₁ a)(v, w) - d(J₁ a)(J v, J w) + da(J v, w) + da(v, J w) = (J₁ a)(N_J(v, w))`.
+$`d(J_1 a)(v, w) - d(J_1 a)(J v, J w) + da(J v, w) + da(v, J w) = (J_1 a)(N_J(v, w))`.
 
-This is the imaginary part of the statement that the `(0,2)` component of `d` of the `(1,0)`-form
-`a + i J₁ a` is `(a + i J₁ a) ∘ N_J / 4`. In particular the left side vanishes when `J` is
-integrable. -/
+This is the imaginary part of the statement that the $`(0,2)` component of $`d` of the $`(1,0)`-form
+$`a + i J_1 a` is $`(a + i J_1 a) \circ N_J / 4`. In particular the left side vanishes when
+{lean}`J` is integrable. -/
 theorem mextDeriv_covectorComplexStructure_sub_add_eq_nijenhuis (a : SmoothForm I M ℝ 1) (x : M)
     (v w : TangentSpace I x) :
     mextDeriv (J.covectorComplexStructure a).val x ![v, w] -
@@ -258,10 +270,10 @@ variable [IsManifold I ∞ M] [FiniteDimensional ℝ E] {J : SmoothAlmostComplex
 
 open ContinuousAlternatingMap (alternatizeUncurryFin)
 
-/-- The components of bidegrees `(2,-1)` and `(-1,2)` of `d`, for any bilinear map `N` on the
-model space with the values of the Nijenhuis tensor at `x`. Stating this for such an `N`, rather
-than for `J.nijenhuis x` itself, keeps the bilinear map a map of the normed model space, where the
-alternation lives, rather than of the tangent space. -/
+/-- The components of bidegrees $`(2,-1)` and $`(-1,2)` of $`d`, for any bilinear map {lean}`N` on
+the model space with the values of the Nijenhuis tensor at {lean}`x`. Stating this for such an
+{lean}`N`, rather than for {lean}`J.nijenhuis x` itself, keeps the bilinear map a map of the normed
+model space, where the alternation lives, rather than of the tangent space. -/
 private theorem IsOfType.typeProjection_mextDeriv_apply_eq_inv_eight_smul_of_forall_eq
     (hφ : φ.IsOfType J p q) (x : M) (hP : P = p + 2 ∨ P + 1 = p) {N : E →L[ℝ] E →L[ℝ] E}
     (hN : ∀ v w, N v w = J.nijenhuis x v w) :
@@ -287,12 +299,13 @@ private theorem IsOfType.typeProjection_mextDeriv_apply_eq_inv_eight_smul_of_for
   rw [mextDeriv_def, extDerivWithin]
   exact h
 
-/-- **The components of bidegrees `(2,-1)` and `(-1,2)` of `d` are given by the Nijenhuis
-tensor.** Let `φ` be a smooth form of type `(p,q)`. At each point `x`, the components of types
-`(p+2,q-1)` and `(p-1,q+2)` of `dφ` are `1 / 8` times those of the alternation of
-`v ↦ (N_J(v, ·)).alternatingDerivation (φ x)`, the form
-`(v₀, …, v_k) ↦ ∑_{i ≠ j} ± φ x (…, N_J(v_i, v_j), …)` that inserts the Nijenhuis tensor into
-`φ x`. In particular they involve no derivative of `φ`. -/
+/-- *The components of bidegrees $`(2,-1)` and $`(-1,2)` of $`d` are given by the Nijenhuis tensor.*
+Let {lean}`φ` be a smooth form of type $`(p,q)`. At each point {lean}`x`, the components of types
+$`(p+2,q-1)` and $`(p-1,q+2)` of $`d\varphi` are $`1 / 8` times those of the alternation of
+$`v \mapsto \operatorname{alternatingDerivation}(N_J(v, \cdot), \varphi x)`, the form
+$`(v_0, \ldots, v_k) \mapsto \sum_{i \ne j} \pm \varphi x (\ldots, N_J(v_i, v_j), \ldots)` that
+inserts the Nijenhuis tensor into $`\varphi x`. In particular they involve no derivative of
+{lean}`φ`. -/
 theorem IsOfType.typeProjection_mextDeriv_apply_eq_inv_eight_smul (hφ : φ.IsOfType J p q)
     (x : M) (hP : P = p + 2 ∨ P + 1 = p) :
     (J.toEndomorphism x).typeProjection P Q (mextDeriv φ.val x) =
@@ -301,8 +314,8 @@ theorem IsOfType.typeProjection_mextDeriv_apply_eq_inv_eight_smul (hφ : φ.IsOf
           (.id ℝ E) ∘L (J.nijenhuis x : E →L[ℝ] E →L[ℝ] E)) : E [⋀^Fin (k + 1)]→L[ℝ] F) :=
   hφ.typeProjection_mextDeriv_apply_eq_inv_eight_smul_of_forall_eq x hP fun _ _ ↦ rfl
 
-/-- If the Nijenhuis tensor vanishes, the exterior derivative of a smooth form of type `(p,q)` has
-no components of types `(p+2,q-1)` and `(p-1,q+2)`. -/
+/-- If the Nijenhuis tensor vanishes, the exterior derivative of a smooth form of type $`(p,q)` has
+no components of types $`(p+2,q-1)` and $`(p-1,q+2)`. -/
 theorem IsOfType.typeProjection_mextDerivₗ_eq_zero_of_nijenhuis_eq_zero (hφ : φ.IsOfType J p q)
     (hJ : J.nijenhuis = 0) (hP : P = p + 2 ∨ P + 1 = p) :
     J.typeProjection P Q (mextDerivₗ I k φ) = 0 :=

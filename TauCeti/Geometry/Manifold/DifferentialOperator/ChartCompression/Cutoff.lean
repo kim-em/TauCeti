@@ -7,16 +7,21 @@ module
 
 public import TauCeti.Geometry.Manifold.DifferentialOperator.ChartCompression.Basic
 import TauCeti.Analysis.Distribution.TestFunction.PartitionOfUnity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cutoffs nested between cutoffs in a chart
 
-Localizing an operator in a chart `e` repeatedly needs a cutoff between two given ones.
-If `ψ = 1` near the support of `φ`, some cutoff `χ` is `1` near the support of `φ` while, read on
-the manifold through the chart, `χ ψ = χ` and `1 - ψ` and `χ` have disjoint supports
-(`OpenPartialHomeomorph.exists_complexCutoffPullback_mul_eq_and_disjoint`). A pseudodifferential
-operator `P` then splits as `(1 - ψ) P = (1 - ψ) P χ + (1 - ψ) P (1 - χ)`, where `(1 - ψ) P χ`
-is smoothing.
+Localizing an operator in a chart $`e` repeatedly needs a cutoff between two given ones. If
+$`\psi = 1` near the support of $`\varphi`, some cutoff $`\chi` is $`1` near the support of
+$`\varphi` while, read on the manifold through the chart, $`\chi \psi = \chi` and $`1 - \psi` and
+$`\chi` have disjoint supports
+({forward}`OpenPartialHomeomorph.exists_complexCutoffPullback_mul_eq_and_disjoint`). A
+pseudodifferential operator $`P` then splits as
+$`(1 - \psi) P = (1 - \psi) P \chi + (1 - \psi) P (1 - \chi)`, where $`(1 - \psi) P \chi` is
+smoothing.
 -/
 
 public section
@@ -30,9 +35,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [T2Space M]
   {e : OpenPartialHomeomorph M E}
 
-/-- **A cutoff around a test of any order.** If `ψ = 1` near the support of `φ`, a cutoff `χ` is `1`
-near the support of `φ` while, read on `M` through the chart, `ψ = 1` on the support of `χ`
-(`χ ψ = χ`) and `1 - ψ` and `χ` have disjoint supports. -/
+/-- *A cutoff around a test of any order.* If $`\psi = 1` near the support of {lean}`φ`, a cutoff
+$`\chi` is $`1` near the support of {lean}`φ` while, read on {lean}`M` through the chart,
+$`\psi = 1` on the support of $`\chi` ($`\chi \psi = \chi`) and $`1 - \psi` and $`\chi` have
+disjoint supports. -/
 theorem exists_complexCutoffPullback_mul_eq_and_disjoint
     (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, E) ∞ M)
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {n : ℕ∞}

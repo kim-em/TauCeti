@@ -8,58 +8,68 @@ module
 public import TauCeti.Geometry.Manifold.DifferentialForm.DegreeOne
 public import TauCeti.Topology.Sheaves.Cech.Cocycle.Basic
 import Mathlib.Topology.Sheaves.LocalPredicate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local one-forms of a prescribed kind modulo a family of covector subgroups
 
-Let `B` be a manifold modelled on `F`, let `Λ b ≤ T*_b B` be a family of additive subgroups of
-its cotangent spaces, for instance the period lattices of a regular Lagrangian torus fibration
-over `B`, and let `P b` be a family of additive subgroups of the smooth one-forms on `B`, a
-condition on one-forms at each point. This file builds the presheaf `P/Λ` of local one-forms
-satisfying `P` modulo `Λ` (`TauCeti.formModPresheaf J P Λ`), with values in abelian groups
-(`ℤ`-modules). Over an open set `V`, its sections are the families `τ b ∈ T*_b B ⧸ Λ b`, `b ∈ V`,
-which near every point of `V` are the classes of a smooth one-form satisfying `P` near that point
-(`TauCeti.formModSections`). Since being, near every point, the class of such a one-form is a
-local condition, `P/Λ` is a sheaf (`TauCeti.formModPresheaf.isSheaf`, bundled as
-`TauCeti.formModSheaf`), with no sheafification needed.
+Let $`B` be a manifold modelled on $`F`, let $`\Lambda(b) \le T^*_b B` be a family of additive
+subgroups of its cotangent spaces, for instance the period lattices of a regular Lagrangian torus
+fibration over $`B`, and let $`P(b)` be a family of additive subgroups of the smooth one-forms on
+$`B`, a condition on one-forms at each point. This file builds the presheaf $`P/\Lambda` of local
+one-forms satisfying $`P` modulo $`\Lambda` ({forward}`TauCeti.formModPresheaf` applied to J, P and
+Λ), with values in abelian groups ($`\mathbb{Z}`-modules). Over an open set $`V`, its sections are
+the families $`\tau(b) \in T^*_b B / \Lambda(b)`, $`b \in V`, which near every point of $`V` are the
+classes of a smooth one-form satisfying $`P` near that point ({forward}`TauCeti.formModSections`).
+Since being, near every point, the class of such a one-form is a local condition, $`P/\Lambda` is a
+sheaf ({forward}`TauCeti.formModPresheaf.isSheaf`, bundled as {forward}`TauCeti.formModSheaf`), with
+no sheafification needed.
 
 The two instances in view are:
 
-* `P b` the one-forms closed at `b` (`TauCeti.closedAtForms`), for which `P/Λ` is the sheaf `Z¹/Λ`
-  of closed one-forms modulo `Λ` (`TauCeti.closedFormModPresheaf`), the coefficients of
-  Duistermaat's Lagrangian class of a regular Lagrangian torus fibration;
-* `P b = ⊤`, for which `P/Λ` is the sheaf `Ω¹/Λ` of all smooth one-forms modulo `Λ`. When `Λ` is
-  a smooth lattice subbundle of `T*B`, such as the period lattice of a regular Lagrangian torus
-  fibration, this is the sheaf of smooth sections of the torus bundle `T*B/Λ`.
+* $`P(b)` the one-forms closed at $`b`
+  ({name (scope := "TauCeti.Geometry.Manifold.DifferentialForm.Closed.Basic")}`TauCeti.closedAtForms`),
+  for which $`P/\Lambda` is the sheaf $`Z^1/\Lambda` of closed one-forms modulo $`\Lambda`
+  ({name (scope := "TauCeti.Geometry.Manifold.DifferentialForm.Closed.ModPresheaf")}`TauCeti.closedFormModPresheaf`),
+  the coefficients of Duistermaat's Lagrangian class of a regular Lagrangian torus fibration;
+* $`P b = \top`, for which $`P/\Lambda` is the sheaf $`\Omega^1/\Lambda` of all smooth one-forms
+  modulo $`\Lambda`. When $`\Lambda` is a smooth lattice subbundle of $`T\cdot B`, such as the
+  period lattice of a regular Lagrangian torus fibration, this is the sheaf of smooth sections of
+  the torus bundle $`T\cdot B/\Lambda`.
 
-For `Λ ≤ Λ'` pointwise, reduction of classes is a morphism of presheaves `P/Λ → P/Λ'`
-(`TauCeti.formModPresheafMap`), and for `P ≤ P'` pointwise, inclusion is a morphism of presheaves
-`P/Λ → P'/Λ` (`TauCeti.formModPresheafInclusion`) commuting with the reductions. With `Λ = 0`,
-the presheaf `P/0` is the sheaf of local one-forms satisfying `P`, and the covectors of its
-sections are recorded by `TauCeti.formModPresheaf.sectionRep`.
+For $`\Lambda \le \Lambda'` pointwise, reduction of classes is a morphism of presheaves
+$`P/\Lambda \to P/\Lambda'` ({forward}`TauCeti.formModPresheafMap`), and for $`P \le P'` pointwise,
+inclusion is a morphism of presheaves $`P/\Lambda \to P'/\Lambda`
+({forward}`TauCeti.formModPresheafInclusion`) commuting with the reductions. With $`\Lambda = 0`,
+the presheaf $`P/0` is the sheaf of local one-forms satisfying $`P`, and the covectors of its
+sections are recorded by {forward}`TauCeti.formModPresheaf.sectionRep`.
 
 ## Main definitions
 
-* `TauCeti.formModSections J P Λ V`: the classes modulo `Λ` of local one-forms satisfying `P`
-  over `V`.
-* `TauCeti.formModPresheaf J P Λ`: the presheaf `P/Λ` of these classes.
-* `TauCeti.formModSheaf J P Λ`: the same presheaf, bundled as a sheaf.
-* `TauCeti.formModPresheaf.val`, `TauCeti.formModPresheaf.mk`: the class of a section of `P/Λ` at
-  a point, and the section given by a family of classes.
-* `TauCeti.formModPresheaf.sectionRep`: the covector field of a section of `P/0`.
-* `TauCeti.formModPresheafMap`: the morphism `P/Λ → P/Λ'` for `Λ ≤ Λ'`.
-* `TauCeti.formModPresheafInclusion`: the inclusion `P/Λ → P'/Λ` for `P ≤ P'`, such as
-  `Z¹/Λ → Ω¹/Λ`.
+* {forward}`TauCeti.formModSections` applied to J, P, Λ and V: the classes modulo $`\Lambda` of
+  local one-forms satisfying $`P` over $`V`.
+* {forward}`TauCeti.formModPresheaf` applied to J, P and Λ: the presheaf $`P/\Lambda` of these
+  classes.
+* {forward}`TauCeti.formModSheaf` applied to J, P and Λ: the same presheaf, bundled as a sheaf.
+* {forward}`TauCeti.formModPresheaf.val`, {forward}`TauCeti.formModPresheaf.mk`: the class of a
+  section of $`P/\Lambda` at a point, and the section given by a family of classes.
+* {forward}`TauCeti.formModPresheaf.sectionRep`: the covector field of a section of $`P/0`.
+* {forward}`TauCeti.formModPresheafMap`: the morphism $`P/\Lambda \to P/\Lambda'` for
+  $`\Lambda \le \Lambda'`.
+* {forward}`TauCeti.formModPresheafInclusion`: the inclusion $`P/\Lambda \to P'/\Lambda` for
+  $`P \le P'`, such as $`Z^1/\Lambda \to \Omega^1/\Lambda`.
 
 ## Main results
 
-* `TauCeti.formModPresheaf.isSheaf`: `P/Λ` is a sheaf.
-* `TauCeti.formModPresheaf_d₀₁_apply`: the Čech coboundary of a zero-cochain of `P/Λ` is the
-  family of differences of classes.
+* {forward}`TauCeti.formModPresheaf.isSheaf`: $`P/\Lambda` is a sheaf.
+* {forward}`TauCeti.formModPresheaf_d₀₁_apply`: the Čech coboundary of a zero-cochain of
+  $`P/\Lambda` is the family of differences of classes.
 
 ## References
 
-* J. J. Duistermaat, *On global action-angle coordinates*, Comm. Pure Appl. Math. 33 (1980),
+* J. J. Duistermaat, _On global action-angle coordinates_, Comm. Pure Appl. Math. 33 (1980),
   687–706, Section 2 (the sheaves of closed and of all one-forms modulo the period lattice).
 -/
 
@@ -79,11 +89,12 @@ variable {F : Type v} {H : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [To
   [IsManifold J 1 B] (P : (b : B) → AddSubgroup (SmoothForm J B ℝ 1))
   (Λ : (b : B) → AddSubgroup (TangentSpace J b →L[ℝ] ℝ))
 
-/-! ### The presheaf of local one-forms satisfying `P` modulo `Λ` -/
+/-! ### The presheaf of local one-forms satisfying $`P` modulo $`\Lambda` -/
 
-/-- **Local one-forms satisfying `P` modulo `Λ` over `V`.** The families `τ b ∈ T*_b B ⧸ Λ b`,
-`b ∈ V`, which near every point `b` of `V` are the classes of a smooth one-form `α` on `B` with
-`α ∈ P y` for every `y` near `b`. -/
+/-- *Local one-forms satisfying {lean}`P` modulo {lean}`Λ` over {lean}`V`.* The families
+$`\tau(b) \in T^*_b B / \Lambda(b)`, $`b \in V`, which near every point $`b` of {lean}`V` are the
+classes of a smooth one-form $`\alpha` on {lean}`B` with $`\alpha \in P y` for every $`y` near $`b`.
+-/
 def formModSections (V : Set B) :
     AddSubgroup ((b : V) → (TangentSpace J (b : B) →L[ℝ] ℝ) ⧸ Λ b) where
   carrier := {τ | ∀ b : V, ∃ α : SmoothForm J B ℝ 1, (∀ᶠ y in 𝓝 (b : B), α ∈ P y) ∧
@@ -109,8 +120,8 @@ theorem mem_formModSections_iff {V : Set B}
         ∀ᶠ y in 𝓝 b, τ y = QuotientAddGroup.mk (s := Λ y) (SmoothForm.degreeOneEquiv α y) :=
   Iff.rfl
 
-/-- The class of a smooth one-form satisfying `P` at every point of an open set `V` is a section
-of `P/Λ` over `V`. -/
+/-- The class of a smooth one-form satisfying {lean}`P` at every point of an open set {lean}`V` is a
+section of $`P/\Lambda` over {lean}`V`. -/
 theorem mk_mem_formModSections {V : Set B} (hV : IsOpen V) (α : SmoothForm J B ℝ 1)
     (hα : ∀ y ∈ V, α ∈ P y) :
     (fun y : V ↦ QuotientAddGroup.mk (s := Λ y) (SmoothForm.degreeOneEquiv α y)) ∈
@@ -118,8 +129,9 @@ theorem mk_mem_formModSections {V : Set B} (hV : IsOpen V) (α : SmoothForm J B 
   fun b ↦ ⟨α, Filter.mem_of_superset (hV.mem_nhds b.property) hα, Eventually.of_forall fun _ ↦ rfl⟩
 
 variable {J P Λ} in
-/-- The restriction to a smaller set `W` of a local one-form satisfying `P` modulo `Λ` over `V` is
-a local one-form satisfying `P` modulo `Λ` over `W`. -/
+/-- The restriction to a smaller set {lean}`W` of a local one-form satisfying {lean}`P` modulo
+{lean}`Λ` over {lean}`V` is a local one-form satisfying {lean}`P` modulo {lean}`Λ` over {lean}`W`.
+-/
 theorem restrict_mem_formModSections {V W : Set B} (hWV : W ⊆ V)
     {τ : (b : V) → (TangentSpace J (b : B) →L[ℝ] ℝ) ⧸ Λ b} (hτ : τ ∈ formModSections J P Λ V) :
     (fun y : W ↦ τ ⟨y, hWV y.property⟩) ∈ formModSections J P Λ W :=
@@ -128,7 +140,8 @@ theorem restrict_mem_formModSections {V W : Set B} (hWV : W ⊆ V)
     exact ⟨α, hα, ((continuous_subtypeVal.subtype_mk fun y : W ↦ hWV y.property).continuousAt
       (x := b)).eventually hτα⟩
 
-/-- Restriction of local one-forms satisfying `P` modulo `Λ` from `V` to a smaller set `W`. -/
+/-- Restriction of local one-forms satisfying {lean}`P` modulo {lean}`Λ` from {lean}`V` to a smaller
+set {lean}`W`. -/
 def formModSectionsRestrict {V W : Set B} (hWV : W ⊆ V) :
     formModSections J P Λ V →+ formModSections J P Λ W where
   toFun τ := ⟨fun y ↦ τ.val (Set.inclusion hWV y), restrict_mem_formModSections hWV τ.property⟩
@@ -142,9 +155,9 @@ theorem coe_formModSectionsRestrict_apply {V W : Set B} (hWV : W ⊆ V)
     (formModSectionsRestrict J P Λ hWV τ).val y = τ.val (Set.inclusion hWV y) :=
   (rfl)
 
-/-- **The presheaf `P/Λ` of local one-forms satisfying `P` modulo `Λ`**, with values in
-`ℤ`-modules: over an open set `V`, the classes modulo `Λ` of local one-forms satisfying `P`
-(`TauCeti.formModSections`), with restriction of families. -/
+/-- *The presheaf $`P/\Lambda` of local one-forms satisfying {lean}`P` modulo {lean}`Λ`*, with
+values in $`\mathbb{Z}`-modules: over an open set $`V`, the classes modulo {lean}`Λ` of local
+one-forms satisfying {lean}`P` ({name}`TauCeti.formModSections`), with restriction of families. -/
 def formModPresheaf : (Opens (TopCat.of B))ᵒᵖ ⥤ ModuleCat.{max u v} ℤ where
   obj V := ModuleCat.of ℤ (formModSections J P Λ (V.unop : Set B))
   map f := ModuleCat.ofHom (formModSectionsRestrict J P Λ f.unop.le).toIntLinearMap
@@ -155,7 +168,7 @@ def formModPresheaf : (Opens (TopCat.of B))ᵒᵖ ⥤ ModuleCat.{max u v} ℤ wh
       ((coe_formModSectionsRestrict_apply J P Λ f.unop.le τ _).symm.trans
         (coe_formModSectionsRestrict_apply J P Λ g.unop.le _ y).symm)))
 
-/-- A section of `P/Λ` over `V` is a family of classes over the points of `V`. -/
+/-- A section of $`P/\Lambda` over {lean}`V` is a family of classes over the points of {lean}`V`. -/
 theorem formModPresheaf_obj (V : (Opens (TopCat.of B))ᵒᵖ) :
     (formModPresheaf J P Λ).obj V = ModuleCat.of ℤ (formModSections J P Λ (V.unop : Set B)) :=
   (rfl)
@@ -164,13 +177,14 @@ namespace formModPresheaf
 
 variable {J P Λ}
 
-/-- The class at a point `y` of `V` of a section `τ` of `P/Λ` over `V`. -/
+/-- The class at a point {lean}`y` of {lean}`V` of a section {lean}`τ` of $`P/\Lambda` over
+{lean}`V`. -/
 def val {V : (Opens (TopCat.of B))ᵒᵖ} (τ : (formModPresheaf J P Λ).obj V)
     (y : (V.unop : Set B)) : (TangentSpace J (y : B) →L[ℝ] ℝ) ⧸ Λ y :=
   (τ : formModSections J P Λ (V.unop : Set B)).val y
 
-/-- The section of `P/Λ` over an open set `V` given by a family of local one-forms satisfying `P`
-modulo `Λ` over `V`. -/
+/-- The section of $`P/\Lambda` over an open set {lean}`V` given by a family of local one-forms
+satisfying {lean}`P` modulo {lean}`Λ` over {lean}`V`. -/
 def mk {V : Opens (TopCat.of B)} (τ : (y : (V : Set B)) → (TangentSpace J (y : B) →L[ℝ] ℝ) ⧸ Λ y)
     (hτ : τ ∈ formModSections J P Λ (V : Set B)) : (formModPresheaf J P Λ).obj (op V) :=
   (⟨τ, hτ⟩ : formModSections J P Λ (V : Set B))
@@ -183,13 +197,13 @@ theorem val_mk {V : Opens (TopCat.of B)}
     val (mk τ hτ) y = τ y :=
   (rfl)
 
-/-- Two sections of `P/Λ` with the same classes at every point are equal. -/
+/-- Two sections of $`P/\Lambda` with the same classes at every point are equal. -/
 theorem ext {V : (Opens (TopCat.of B))ᵒᵖ} {τ τ' : (formModPresheaf J P Λ).obj V}
     (h : ∀ y, val τ y = val τ' y) : τ = τ' :=
   Subtype.ext (funext h)
 
-/-- A section of `P/Λ` is near every point the class of a one-form satisfying `P` near that
-point. -/
+/-- A section of $`P/\Lambda` is near every point the class of a one-form satisfying {lean}`P` near
+that point. -/
 theorem exists_eventually_val_eq {V : (Opens (TopCat.of B))ᵒᵖ}
     (τ : (formModPresheaf J P Λ).obj V) (b : (V.unop : Set B)) :
     ∃ α : SmoothForm J B ℝ 1, (∀ᶠ y in 𝓝 (b : B), α ∈ P y) ∧
@@ -197,16 +211,16 @@ theorem exists_eventually_val_eq {V : (Opens (TopCat.of B))ᵒᵖ}
   mem_formModSections_iff.1 (τ : formModSections J P Λ (V.unop : Set B)).property b
 
 open Classical in
-/-- The covector field of a section `τ` of the sheaf `P/0` of local one-forms satisfying `P` over
-`W`: at the points of `W` the covector whose class modulo `0` is the value of `τ`, and zero
-elsewhere. -/
+/-- The covector field of a section {lean}`τ` of the sheaf $`P/0` of local one-forms satisfying
+{lean}`P` over {lean}`W`: at the points of {lean}`W` the covector whose class modulo $`0` is the
+value of {lean}`τ`, and zero elsewhere. -/
 def sectionRep {W : Opens (TopCat.of B)}
     (τ : (formModPresheaf J P fun b ↦ (⊥ : AddSubgroup (TangentSpace J b →L[ℝ] ℝ))).obj
       (op W)) (y : B) : TangentSpace J y →L[ℝ] ℝ :=
   if hy : y ∈ W then QuotientAddGroup.quotientBot (val τ ⟨y, hy⟩) else 0
 
-/-- At a point of `W`, the covector field of a section of `P/0` over `W` is the covector whose
-class modulo `0` is the value of the section. -/
+/-- At a point of {lean}`W`, the covector field of a section of $`P/0` over {lean}`W` is the
+covector whose class modulo $`0` is the value of the section. -/
 theorem sectionRep_eq_iff {W : Opens (TopCat.of B)}
     {τ : (formModPresheaf J P fun b ↦ (⊥ : AddSubgroup (TangentSpace J b →L[ℝ] ℝ))).obj
       (op W)} {y : B} (hy : y ∈ W) {v : TangentSpace J y →L[ℝ] ℝ} :
@@ -214,8 +228,8 @@ theorem sectionRep_eq_iff {W : Opens (TopCat.of B)}
   rw [sectionRep, dite_eq_left hy, ← AddEquiv.eq_symm_apply,
     QuotientAddGroup.quotientBot_symm_apply]
 
-/-- Near each point of `W`, the covector field of a section of `P/0` over `W` is the section of a
-smooth one-form satisfying `P` near that point. -/
+/-- Near each point of {lean}`W`, the covector field of a section of $`P/0` over {lean}`W` is the
+section of a smooth one-form satisfying {lean}`P` near that point. -/
 theorem exists_eventually_sectionRep_eq {W : Opens (TopCat.of B)}
     (τ : (formModPresheaf J P fun b ↦ (⊥ : AddSubgroup (TangentSpace J b →L[ℝ] ℝ))).obj
       (op W)) {y : B} (hy : y ∈ W) :
@@ -226,7 +240,8 @@ theorem exists_eventually_sectionRep_eq {W : Opens (TopCat.of B)}
   exact ⟨γ, hγ, (hτγ.and (W.isOpen.mem_nhds hy)).mono fun z hz ↦
     (sectionRep_eq_iff hz.2).2 (hz.1 ⟨z, hz.2⟩ rfl)⟩
 
-/-- The covector field of a section of `P/0` over `W` is smooth at every point of `W`. -/
+/-- The covector field of a section of $`P/0` over {lean}`W` is smooth at every point of {lean}`W`.
+-/
 theorem contMDiffAt_sectionRep {W : Opens (TopCat.of B)}
     (τ : (formModPresheaf J P fun b ↦ (⊥ : AddSubgroup (TangentSpace J b →L[ℝ] ℝ))).obj
       (op W)) {y : B} (hy : y ∈ W) :
@@ -238,7 +253,7 @@ theorem contMDiffAt_sectionRep {W : Opens (TopCat.of B)}
 
 end formModPresheaf
 
-/-- Restriction in `P/Λ` restricts the family of classes. -/
+/-- Restriction in $`P/\Lambda` restricts the family of classes. -/
 @[simp]
 theorem formModPresheaf_map_apply {V W : (Opens (TopCat.of B))ᵒᵖ} (f : V ⟶ W)
     (τ : (formModPresheaf J P Λ).obj V) (y : (W.unop : Set B)) :
@@ -246,27 +261,27 @@ theorem formModPresheaf_map_apply {V W : (Opens (TopCat.of B))ᵒᵖ} (f : V ⟶
       formModPresheaf.val τ ⟨y, f.unop.le y.property⟩ :=
   (rfl)
 
-/-- The zero section of `P/Λ` is the family of zero classes. -/
+/-- The zero section of $`P/\Lambda` is the family of zero classes. -/
 @[simp]
 theorem formModPresheaf_zero_apply {V : (Opens (TopCat.of B))ᵒᵖ} (y : (V.unop : Set B)) :
     formModPresheaf.val (0 : (formModPresheaf J P Λ).obj V) y = 0 :=
   (rfl)
 
-/-- Sums in `P/Λ` are pointwise sums of classes. -/
+/-- Sums in $`P/\Lambda` are pointwise sums of classes. -/
 @[simp]
 theorem formModPresheaf_add_apply {V : (Opens (TopCat.of B))ᵒᵖ}
     (τ τ' : (formModPresheaf J P Λ).obj V) (y : (V.unop : Set B)) :
     formModPresheaf.val (τ + τ') y = formModPresheaf.val τ y + formModPresheaf.val τ' y :=
   (rfl)
 
-/-- Negatives in `P/Λ` are pointwise negatives of classes. -/
+/-- Negatives in $`P/\Lambda` are pointwise negatives of classes. -/
 @[simp]
 theorem formModPresheaf_neg_apply {V : (Opens (TopCat.of B))ᵒᵖ}
     (τ : (formModPresheaf J P Λ).obj V) (y : (V.unop : Set B)) :
     formModPresheaf.val (-τ) y = -formModPresheaf.val τ y :=
   (rfl)
 
-/-- Differences in `P/Λ` are pointwise differences of classes. -/
+/-- Differences in $`P/\Lambda` are pointwise differences of classes. -/
 @[simp]
 theorem formModPresheaf_sub_apply {V : (Opens (TopCat.of B))ᵒᵖ}
     (τ τ' : (formModPresheaf J P Λ).obj V) (y : (V.unop : Set B)) :
@@ -277,8 +292,8 @@ namespace formModPresheaf
 
 variable {J P}
 
-/-- At a point of `W`, the class modulo `0` of the covector field of a section of `P/0` over `W`
-is the value of the section. -/
+/-- At a point of {lean}`W`, the class modulo $`0` of the covector field of a section of $`P/0` over
+{lean}`W` is the value of the section. -/
 @[simp]
 theorem mk_sectionRep {W : Opens (TopCat.of B)}
     (τ : (formModPresheaf J P fun b ↦ (⊥ : AddSubgroup (TangentSpace J b →L[ℝ] ℝ))).obj
@@ -287,7 +302,7 @@ theorem mk_sectionRep {W : Opens (TopCat.of B)}
       val τ ⟨y, hy⟩ :=
   ((sectionRep_eq_iff hy).1 rfl).symm
 
-/-- The covector field of the zero section of `P/0` vanishes. -/
+/-- The covector field of the zero section of $`P/0` vanishes. -/
 @[simp]
 theorem sectionRep_zero {W : Opens (TopCat.of B)} (y : B) :
     sectionRep (0 : (formModPresheaf J P fun b ↦
@@ -296,7 +311,7 @@ theorem sectionRep_zero {W : Opens (TopCat.of B)} (y : B) :
   · rw [sectionRep_eq_iff hy, formModPresheaf_zero_apply, QuotientAddGroup.mk_zero]
   · simp [sectionRep, hy]
 
-/-- The covector field of a sum of sections of `P/0` is the sum of their covector fields. -/
+/-- The covector field of a sum of sections of $`P/0` is the sum of their covector fields. -/
 @[simp]
 theorem sectionRep_add {W : Opens (TopCat.of B)}
     (τ τ' : (formModPresheaf J P fun b ↦ (⊥ : AddSubgroup (TangentSpace J b →L[ℝ] ℝ))).obj
@@ -307,7 +322,7 @@ theorem sectionRep_add {W : Opens (TopCat.of B)}
       mk_sectionRep, mk_sectionRep]
   · simp [sectionRep, hy]
 
-/-- The covector field of a difference of sections of `P/0` is the difference of their covector
+/-- The covector field of a difference of sections of $`P/0` is the difference of their covector
 fields. -/
 @[simp]
 theorem sectionRep_sub {W : Opens (TopCat.of B)}
@@ -320,7 +335,7 @@ theorem sectionRep_sub {W : Opens (TopCat.of B)}
   · simp [sectionRep, hy]
 
 /-- At a point of the smaller open set, the covector field of the restriction of a section of
-`P/0` is the covector field of the section. -/
+$`P/0` is the covector field of the section. -/
 @[simp]
 theorem sectionRep_map {V W : Opens (TopCat.of B)} (f : op V ⟶ op W)
     (τ : (formModPresheaf J P fun b ↦ (⊥ : AddSubgroup (TangentSpace J b →L[ℝ] ℝ))).obj
@@ -330,8 +345,8 @@ theorem sectionRep_map {V W : Opens (TopCat.of B)} (f : op V ⟶ op W)
 
 end formModPresheaf
 
-/-- **The Čech coboundary in `P/Λ`**: on `U i ∩ U j`, the coboundary of a zero-cochain `b` is
-the family of differences `b j - b i` of classes. -/
+/-- *The Čech coboundary in $`P/\Lambda`*: on $`U i \cap U j`, the coboundary of a zero-cochain
+{lean}`b` is the family of differences $`b(j) - b(i)` of classes. -/
 theorem formModPresheaf_d₀₁_apply {ι : Type w} (U : ι → Opens (TopCat.of B))
     (b : ∀ i, (formModPresheaf J P Λ).obj (op (U i))) (i j : ι)
     (y : ((U i ⊓ U j : Opens (TopCat.of B)) : Set B)) :
@@ -347,7 +362,7 @@ namespace formModPresheaf
 
 variable {J P}
 
-/-- Lying in `TauCeti.formModSections`, as a local predicate on families of classes. -/
+/-- Lying in {name}`TauCeti.formModSections`, as a local predicate on families of classes. -/
 private def localPredicate :
     TopCat.LocalPredicate fun b : TopCat.of B ↦ (TangentSpace J (b : B) →L[ℝ] ℝ) ⧸ Λ b where
   pred {V} τ := τ ∈ formModSections J P Λ (V : Set B)
@@ -362,7 +377,7 @@ private def localPredicate :
     rw [← (Opens.isOpenEmbedding_of_le i.le).map_nhds_eq ⟨b, hbW⟩, eventually_map]
     exact hτα
 
-/-- The sections of `P/Λ` over `V` are the families of classes satisfying the local
+/-- The sections of $`P/\Lambda` over {lean}`V` are the families of classes satisfying the local
 predicate. -/
 private def sectionsEquiv (V : (Opens (TopCat.of B))ᵒᵖ) :
     (TopCat.subpresheafToTypes (localPredicate (J := J) (P := P) Λ).toPrelocalPredicate).obj V ≃
@@ -378,8 +393,8 @@ private theorem val_sectionsEquiv {V : (Opens (TopCat.of B))ᵒᵖ}
   val_mk _ _ y
 
 variable (J P) in
-/-- **`P/Λ` is a sheaf**: its sections are the families of classes which near every point are
-classes of a one-form satisfying `P` near that point, a local condition. -/
+/-- *$`P/\Lambda` is a sheaf*: its sections are the families of classes which near every point are
+classes of a one-form satisfying {lean}`P` near that point, a local condition. -/
 theorem isSheaf : TopCat.Presheaf.IsSheaf (formModPresheaf J P Λ) := by
   have : Limits.HasLimitsOfSize.{u, u} (ModuleCat.{max u v} ℤ) :=
     ModuleCat.hasLimitsOfSize.{u, u, max u v}
@@ -397,13 +412,14 @@ theorem isSheaf : TopCat.Presheaf.IsSheaf (formModPresheaf J P Λ) := by
 
 end formModPresheaf
 
-/-- **The sheaf `P/Λ` of local one-forms satisfying `P` modulo `Λ`**: the presheaf
-`TauCeti.formModPresheaf J P Λ`, which is a sheaf (`TauCeti.formModPresheaf.isSheaf`). -/
+/-- *The sheaf $`P/\Lambda` of local one-forms satisfying {lean}`P` modulo {lean}`Λ`*: the presheaf
+{lean}`TauCeti.formModPresheaf J P Λ`, which is a sheaf ({name}`TauCeti.formModPresheaf.isSheaf`).
+-/
 @[expose] def formModSheaf : TopCat.Sheaf (ModuleCat.{max u v} ℤ) (TopCat.of B) where
   obj := formModPresheaf J P Λ
   property := formModPresheaf.isSheaf J P Λ
 
-/-- The underlying presheaf of `P/Λ` is `TauCeti.formModPresheaf J P Λ`. -/
+/-- The underlying presheaf of $`P/\Lambda` is {lean}`TauCeti.formModPresheaf J P Λ`. -/
 @[simp]
 theorem formModSheaf_obj : (formModSheaf J P Λ).obj = formModPresheaf J P Λ :=
   (rfl)
@@ -414,9 +430,10 @@ section Map
 
 variable {J P Λ} {Λ' : (b : B) → AddSubgroup (TangentSpace J b →L[ℝ] ℝ)}
 
-/-- **Reduction modulo a larger family of subgroups.** If `Λ b ≤ Λ' b` at every point, reducing the
-classes modulo `Λ'` sends local one-forms satisfying `P` modulo `Λ` to local one-forms satisfying
-`P` modulo `Λ'`. For `Λ = 0` this is the projection `P/0 → P/Λ'`. -/
+/-- *Reduction modulo a larger family of subgroups.* If $`\Lambda b \le \Lambda' b` at every point,
+reducing the classes modulo {lean}`Λ'` sends local one-forms satisfying {lean}`P` modulo {lean}`Λ`
+to local one-forms satisfying {lean}`P` modulo {lean}`Λ'`. For $`\Lambda = 0` this is the projection
+$`P/0 \to P/\Lambda'`. -/
 def formModSectionsMap (hΛ : ∀ b, Λ b ≤ Λ' b) (V : Set B) :
     formModSections J P Λ V →+ formModSections J P Λ' V where
   toFun τ := ⟨fun y ↦ QuotientAddGroup.map (Λ y) (Λ' y) (AddMonoidHom.id _)
@@ -441,7 +458,8 @@ theorem formModSectionsMap_id (V : Set B) :
     formModSectionsMap (P := P) (fun b ↦ le_refl (Λ b)) V = AddMonoidHom.id _ :=
   AddMonoidHom.ext fun _ ↦ Subtype.ext (funext fun _ ↦ QuotientAddGroup.map_id_apply _ _ _)
 
-/-- Reducing modulo `Λ'` and then modulo `Λ'' ≥ Λ'` is reducing modulo `Λ''`. -/
+/-- Reducing modulo {lean}`Λ'` and then modulo $`\Lambda'' \ge \Lambda'` is reducing modulo
+{lean}`Λ''`. -/
 @[simp]
 theorem formModSectionsMap_comp {Λ'' : (b : B) → AddSubgroup (TangentSpace J b →L[ℝ] ℝ)}
     (hΛ : ∀ b, Λ b ≤ Λ' b) (hΛ' : ∀ b, Λ' b ≤ Λ'' b) (V : Set B) :
@@ -451,15 +469,15 @@ theorem formModSectionsMap_comp {Λ'' : (b : B) → AddSubgroup (TangentSpace J 
     QuotientAddGroup.map_map _ _ _ _ _ _ _ _ (τ.val y))
 
 variable (J P) in
-/-- **The morphism of presheaves `P/Λ → P/Λ'`** reducing classes modulo the larger subgroups
-`Λ' b ≥ Λ b`. For `Λ = 0` it is the projection `P/0 → P/Λ'` from the sheaf of local one-forms
-satisfying `P`. -/
+/-- *The morphism of presheaves $`P/\Lambda \to P/\Lambda'`* reducing classes modulo the larger
+subgroups $`\Lambda' b \ge \Lambda b`. For $`\Lambda = 0` it is the projection $`P/0 \to P/\Lambda'`
+from the sheaf of local one-forms satisfying {lean}`P`. -/
 def formModPresheafMap (hΛ : ∀ b, Λ b ≤ Λ' b) :
     formModPresheaf J P Λ ⟶ formModPresheaf J P Λ' where
   app V := ModuleCat.ofHom (formModSectionsMap hΛ (V.unop : Set B)).toIntLinearMap
   naturality _ _ _ := ModuleCat.hom_ext (LinearMap.ext fun _ ↦ Subtype.ext (funext fun _ ↦ rfl))
 
-/-- The morphism `P/Λ → P/Λ'` reduces the class at every point modulo `Λ'`. -/
+/-- The morphism $`P/\Lambda \to P/\Lambda'` reduces the class at every point modulo {lean}`Λ'`. -/
 @[simp]
 theorem formModPresheafMap_app_apply (hΛ : ∀ b, Λ b ≤ Λ' b)
     {V : (Opens (TopCat.of B))ᵒᵖ} (τ : (formModPresheaf J P Λ).obj V) (y : (V.unop : Set B)) :
@@ -469,7 +487,7 @@ theorem formModPresheafMap_app_apply (hΛ : ∀ b, Λ b ≤ Λ' b)
   (rfl)
 
 variable (J P Λ) in
-/-- The morphism `P/Λ → P/Λ` reducing modulo the same subgroups is the identity. -/
+/-- The morphism $`P/\Lambda \to P/\Lambda` reducing modulo the same subgroups is the identity. -/
 @[simp]
 theorem formModPresheafMap_id :
     formModPresheafMap J P (fun b ↦ le_refl (Λ b)) = 𝟙 (formModPresheaf J P Λ) :=
@@ -477,8 +495,8 @@ theorem formModPresheafMap_id :
     DFunLike.congr_fun (formModSectionsMap_id (J := J) (P := P) (Λ := Λ) (V.unop : Set B)) τ))
 
 variable (J P) in
-/-- Composing the reductions `P/Λ → P/Λ'` and `P/Λ' → P/Λ''` gives the reduction
-`P/Λ → P/Λ''`. -/
+/-- Composing the reductions $`P/\Lambda \to P/\Lambda'` and $`P/\Lambda' \to P/\Lambda''` gives the
+reduction $`P/\Lambda \to P/\Lambda''`. -/
 @[reassoc (attr := simp)]
 theorem formModPresheafMap_comp
     {Λ'' : (b : B) → AddSubgroup (TangentSpace J b →L[ℝ] ℝ)} (hΛ : ∀ b, Λ b ≤ Λ' b)
@@ -494,23 +512,25 @@ section Inclusion
 
 variable {J P Λ} {P' : (b : B) → AddSubgroup (SmoothForm J B ℝ 1)}
 
-/-- Local one-forms satisfying `P` modulo `Λ` also satisfy any weaker condition `P' ≥ P`. -/
+/-- Local one-forms satisfying {lean}`P` modulo {lean}`Λ` also satisfy any weaker condition
+$`P' \ge P`. -/
 theorem formModSections_mono (hP : ∀ b, P b ≤ P' b) (V : Set B) :
     formModSections J P Λ V ≤ formModSections J P' Λ V := fun τ hτ b ↦ by
   obtain ⟨α, hα, hτα⟩ := mem_formModSections_iff.1 hτ b
   exact ⟨α, hα.mono fun y hy ↦ hP y hy, hτα⟩
 
 variable (J Λ) in
-/-- **The inclusion `P/Λ → P'/Λ`** of local one-forms satisfying `P` modulo `Λ` into local
-one-forms satisfying a weaker condition `P' ≥ P` modulo `Λ`, as a morphism of presheaves. For the
-one-forms closed at each point and `P' = ⊤`, it is the inclusion `Z¹/Λ → Ω¹/Λ`. -/
+/-- *The inclusion $`P/\Lambda \to P'/\Lambda`* of local one-forms satisfying {lean}`P` modulo
+{lean}`Λ` into local one-forms satisfying a weaker condition $`P' \ge P` modulo {lean}`Λ`, as a
+morphism of presheaves. For the one-forms closed at each point and $`P' = \top`, it is the inclusion
+$`Z^1/\Lambda \to \Omega^1/\Lambda`. -/
 def formModPresheafInclusion (hP : ∀ b, P b ≤ P' b) :
     formModPresheaf J P Λ ⟶ formModPresheaf J P' Λ where
   app V := ModuleCat.ofHom
     (AddSubgroup.inclusion (formModSections_mono hP (V.unop : Set B))).toIntLinearMap
   naturality _ _ _ := ModuleCat.hom_ext (LinearMap.ext fun _ ↦ Subtype.ext (funext fun _ ↦ rfl))
 
-/-- The inclusion `P/Λ → P'/Λ` keeps the class at every point. -/
+/-- The inclusion $`P/\Lambda \to P'/\Lambda` keeps the class at every point. -/
 @[simp]
 theorem formModPresheafInclusion_app_apply (hP : ∀ b, P b ≤ P' b)
     {V : (Opens (TopCat.of B))ᵒᵖ} (τ : (formModPresheaf J P Λ).obj V) (y : (V.unop : Set B)) :
@@ -519,7 +539,7 @@ theorem formModPresheafInclusion_app_apply (hP : ∀ b, P b ≤ P' b)
   (rfl)
 
 variable (J P Λ) in
-/-- The inclusion `P/Λ → P/Λ` for the same condition is the identity. -/
+/-- The inclusion $`P/\Lambda \to P/\Lambda` for the same condition is the identity. -/
 @[simp]
 theorem formModPresheafInclusion_id :
     formModPresheafInclusion J Λ (fun b ↦ le_refl (P b)) = 𝟙 (formModPresheaf J P Λ) :=
@@ -527,8 +547,8 @@ theorem formModPresheafInclusion_id :
     Subtype.ext (funext fun _ ↦ rfl)))
 
 variable (J Λ) in
-/-- Composing the inclusions `P/Λ → P'/Λ` and `P'/Λ → P''/Λ` gives the inclusion
-`P/Λ → P''/Λ`. -/
+/-- Composing the inclusions $`P/\Lambda \to P'/\Lambda` and $`P'/\Lambda \to P''/\Lambda` gives the
+inclusion $`P/\Lambda \to P''/\Lambda`. -/
 @[reassoc (attr := simp)]
 theorem formModPresheafInclusion_comp {P'' : (b : B) → AddSubgroup (SmoothForm J B ℝ 1)}
     (hP : ∀ b, P b ≤ P' b) (hP' : ∀ b, P' b ≤ P'' b) :
@@ -537,7 +557,8 @@ theorem formModPresheafInclusion_comp {P'' : (b : B) → AddSubgroup (SmoothForm
   NatTrans.ext (funext fun _ ↦ ModuleCat.hom_ext (LinearMap.ext fun _ ↦
     Subtype.ext (funext fun _ ↦ rfl)))
 
-/-- The inclusion `P/Λ → P'/Λ` commutes with the reductions modulo larger subgroups `Λ' ≥ Λ`. -/
+/-- The inclusion $`P/\Lambda \to P'/\Lambda` commutes with the reductions modulo larger subgroups
+$`\Lambda' \ge \Lambda`. -/
 @[reassoc]
 theorem formModPresheafInclusion_comp_formModPresheafMap
     {Λ' : (b : B) → AddSubgroup (TangentSpace J b →L[ℝ] ℝ)} (hP : ∀ b, P b ≤ P' b)

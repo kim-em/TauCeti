@@ -9,6 +9,9 @@ public import TauCeti.Geometry.Manifold.DifferentialForm.Wedge.Basic
 public import TauCeti.Geometry.Manifold.DifferentialForm.Smooth
 public import TauCeti.Geometry.Manifold.VectorBundle.ContinuousAlternatingMap
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.Alternating
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth paired wedges with bundle coefficients
@@ -17,16 +20,19 @@ A smooth fibrewise bilinear pairing sends two smooth bundle-valued differential 
 smooth form in its target bundle. The pairing may vary with the base point, and none of the
 value bundles needs a global trivialization or a norm on its individual fibres.
 
-`ContMDiffAt.pairedWedge_bundle` (from
-`TauCeti.Geometry.Manifold.VectorBundle.ContinuousAlternatingMap`) shows that a `C^n` bundle pairing
-preserves `C^n` bundle-valued differential forms (`TauCeti.IsSmoothBundleForm.bundleWedgeWith`).
-On smooth forms, `SmoothBundleForm.wedgeWith` packages the product directly from
-`ContMDiffSection.wedgeWith` via `SmoothBundleForm.toContMDiffSectionEquiv`, with conversion
-lemma `SmoothBundleForm.wedgeWith_toContMDiffSection`.
+{name}`ContMDiffAt.pairedWedge_bundle` (from
+{module}`TauCeti.Geometry.Manifold.VectorBundle.ContinuousAlternatingMap`) shows that a $`C^n`
+bundle pairing preserves $`C^n` bundle-valued differential forms
+({forward}`TauCeti.IsSmoothBundleForm.bundleWedgeWith`). On smooth forms,
+{forward (full := TauCeti.SmoothBundleForm.wedgeWith)}`SmoothBundleForm.wedgeWith` packages the
+product directly from {name}`ContMDiffSection.wedgeWith` via
+{name (full := TauCeti.SmoothBundleForm.toContMDiffSectionEquiv)}`SmoothBundleForm.toContMDiffSectionEquiv`,
+with conversion lemma
+{forward (full := TauCeti.SmoothBundleForm.wedgeWith_toContMDiffSection)}`SmoothBundleForm.wedgeWith_toContMDiffSection`.
 
 The wedge normalization and bundle-valued construction follow John M. Lee,
-*Introduction to Smooth Manifolds*, second edition, Chapter 14, and the paired-wedge design
-of Yury Kudryashov's `DeRhamCohomology`.
+_Introduction to Smooth Manifolds_, second edition, Chapter 14, and the paired-wedge design
+of Yury Kudryashov's [DeRhamCohomology](https://github.com/urkud/DeRhamCohomology) project.
 -/
 
 public section
@@ -56,7 +62,7 @@ variable {E H M F₁ F₂ F₃ : Type*}
   [∀ x, IsTopologicalAddGroup (V₁ x)] [∀ x, ContinuousSMul ℝ (V₁ x)]
   [∀ x, IsTopologicalAddGroup (V₂ x)] [∀ x, ContinuousSMul ℝ (V₂ x)]
 
-/-- A `C^n` pairing preserves `C^n` bundle-valued forms. -/
+/-- A $`C^n` pairing preserves $`C^n` bundle-valued forms. -/
 theorem IsSmoothBundleForm.bundleWedgeWith
     {μ : (y : M) → V₁ y →L[ℝ] V₂ y →L[ℝ] V₃ y}
     (hμ : ∀ y, Continuous (Function.uncurry fun a b ↦ μ y a b))
@@ -73,7 +79,7 @@ theorem IsSmoothBundleForm.bundleWedgeWith
 namespace SmoothBundleForm
 
 /-- The wedge induced by a smooth bundle pairing, as a bilinear map on smooth forms, obtained from
-`ContMDiffSection.wedgeWith`. -/
+{name}`ContMDiffSection.wedgeWith`. -/
 def wedgeWith (μ : (y : M) → V₁ y →L[ℝ] V₂ y →L[ℝ] V₃ y)
     (hμ : ∀ y, Continuous (Function.uncurry fun a b ↦ μ y a b))
     (hpair : ContMDiff I (I.prod 𝓘(ℝ, F₁ →L[ℝ] F₂ →L[ℝ] F₃)) ∞
@@ -89,7 +95,7 @@ def wedgeWith (μ : (y : M) → V₁ y →L[ℝ] V₂ y →L[ℝ] V₃ y)
     (fun c φ ψ ↦ toContMDiffSection_injective <| by simp)
 
 /-- Converting the smooth bundle wedge of two forms to a section gives
-`ContMDiffSection.wedgeWith` of their converted sections. -/
+{name}`ContMDiffSection.wedgeWith` of their converted sections. -/
 @[simp]
 theorem wedgeWith_toContMDiffSection (μ : (y : M) → V₁ y →L[ℝ] V₂ y →L[ℝ] V₃ y)
     (hμ : ∀ y, Continuous (Function.uncurry fun a b ↦ μ y a b))

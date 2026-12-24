@@ -7,32 +7,38 @@ module
 
 public import Mathlib.Geometry.Manifold.Diffeomorph
 public import TauCeti.Geometry.Manifold.ContMDiff.RestrictScalars
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restricting the scalars of diffeomorphisms
 
-Let `𝕜'` be a normed algebra over `𝕜`, and let the model spaces be normed spaces over both fields,
-compatibly. A `C^n` diffeomorphism for boundaryless models over `𝕜'` is, with the same underlying
-equivalence, a `C^n` diffeomorphism for their scalar restrictions over `𝕜`, since a `C^n` map over
-`𝕜'` is `C^n` over `𝕜` (`ContMDiff.restrictScalars`). This file bundles that diffeomorphism and
-records its compatibility with the identity, inverses, and composition.
+Let $`\mathbb{k}'` be a normed algebra over $`\mathbb{k}`, and let the model spaces be normed spaces
+over both fields, compatibly. A $`C^n` diffeomorphism for boundaryless models over $`\mathbb{k}'`
+is, with the same underlying equivalence, a $`C^n` diffeomorphism for their scalar restrictions over
+$`\mathbb{k}`, since a $`C^n` map over $`\mathbb{k}'` is $`C^n` over $`\mathbb{k}`
+({name}`ContMDiff.restrictScalars`). This file bundles that diffeomorphism and records its
+compatibility with the identity, inverses, and composition.
 
-The main example is a biholomorphism between complex manifolds modelled on `𝓘(ℂ, E)` and
-`𝓘(ℂ, E')`, which is a diffeomorphism between the underlying real manifolds modelled on
-`𝓘(ℝ, E)` and `𝓘(ℝ, E')`.
+The main example is a biholomorphism between complex manifolds modelled on
+$`\mathcal{I}(\mathbb{C}, E)` and $`\mathcal{I}(\mathbb{C}, E')`, which is a diffeomorphism between
+the underlying real manifolds modelled on $`\mathcal{I}(\mathbb{R}, E)` and
+$`\mathcal{I}(\mathbb{R}, E')`.
 
 ## Main definitions
 
-* `Diffeomorph.restrictScalars`: a diffeomorphism over `𝕜'` regarded as a diffeomorphism over `𝕜`.
+* {forward}`Diffeomorph.restrictScalars`: a diffeomorphism over $`\mathbb{k}'` regarded as a
+  diffeomorphism over $`\mathbb{k}`.
 
 ## Main results
 
-* `Diffeomorph.coe_restrictScalars`: it has the same underlying map.
-* `Diffeomorph.restrictScalars_refl`, `Diffeomorph.restrictScalars_symm`,
-  `Diffeomorph.restrictScalars_trans`: restriction of scalars commutes with the identity, inverses,
-  and composition.
-* `Diffeomorph.contMDiff_modelWithCornersSelf_restrictScalars`: for models `𝓘(𝕜', E)`, the
-  diffeomorphism is `C^n` for `𝓘(𝕜, E)`.
+* {forward}`Diffeomorph.coe_restrictScalars`: it has the same underlying map.
+* {forward}`Diffeomorph.restrictScalars_refl`, {forward}`Diffeomorph.restrictScalars_symm`,
+  {forward}`Diffeomorph.restrictScalars_trans`: restriction of scalars commutes with the identity,
+  inverses, and composition.
+* {forward}`Diffeomorph.contMDiff_modelWithCornersSelf_restrictScalars`: for models
+  $`\mathcal{I}(\mathbb{k}', E)`, the diffeomorphism is $`C^n` for $`\mathcal{I}(\mathbb{k}, E)`.
 -/
 
 public section
@@ -56,8 +62,8 @@ namespace Diffeomorph
 
 variable (𝕜)
 
-/-- A `C^n` diffeomorphism for boundaryless models over `𝕜'` is a `C^n` diffeomorphism for
-their scalar restrictions to `𝕜`, with the same underlying equivalence. For instance, a
+/-- A $`C^n` diffeomorphism for boundaryless models over {lean}`𝕜'` is a $`C^n` diffeomorphism for
+their scalar restrictions to {lean}`𝕜`, with the same underlying equivalence. For instance, a
 biholomorphism between complex manifolds is a diffeomorphism of the underlying real manifolds. -/
 def restrictScalars (Φ : M ≃ₘ^n⟮I, I'⟯ N) :
     M ≃ₘ^n⟮I.restrictScalars 𝕜, I'.restrictScalars 𝕜⟯ N where
@@ -105,9 +111,10 @@ theorem restrictScalars_trans (Ψ : N ≃ₘ^n⟮I', J⟯ P) :
     (Φ.trans Ψ).restrictScalars 𝕜 = (Φ.restrictScalars 𝕜).trans (Ψ.restrictScalars 𝕜) :=
   (rfl)
 
-/-- A `C^n` diffeomorphism between manifolds modelled on the `𝕜'`-normed spaces `E` and `E'` is
-`C^n` for the models `𝓘(𝕜, E)` and `𝓘(𝕜, E')`. For instance, a biholomorphism of Riemann surfaces
-is smooth as a map of the underlying real surfaces. -/
+/-- A $`C^n` diffeomorphism between manifolds modelled on the {lean}`𝕜'`-normed spaces {lean}`E` and
+{lean}`E'` is $`C^n` for the models $`\mathcal{I}(\mathbb{k}, E)` and
+$`\mathcal{I}(\mathbb{k}, E')`. For instance, a biholomorphism of Riemann surfaces is smooth as a
+map of the underlying real surfaces. -/
 theorem contMDiff_modelWithCornersSelf_restrictScalars {M N : Type*} [TopologicalSpace M]
     [ChartedSpace E M] [TopologicalSpace N] [ChartedSpace E' N]
     (Φ : M ≃ₘ^n⟮𝓘(𝕜', E), 𝓘(𝕜', E')⟯ N) : ContMDiff 𝓘(𝕜, E) 𝓘(𝕜, E') n Φ := by

@@ -11,6 +11,8 @@ public import TauCeti.Geometry.Manifold.DifferentialForm.Support
 public import TauCeti.Geometry.Manifold.DifferentialForm.Continuity
 public import Mathlib.MeasureTheory.Function.LocallyIntegrable
 
+set_option doc.verso true
+
 /-!
 # Integrability of chart-supported signed top forms
 
@@ -242,7 +244,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   [MeasurableSpace E] [BorelSpace E] {k : ℕ} {n : WithTop ℕ∞}
 
 /-- A regular form with compact support in one chart has a genuinely integrable signed
-coefficient. `C⁰` regularity already suffices. -/
+coefficient. $`C^0` regularity already suffices. -/
 theorem IsSmoothForm.integrable_signedInChartAt {φ : RoughForm I M ℝ k}
     (hφ : IsSmoothForm I n φ) (b : Module.Basis (Fin k) ℝ E) (α : M)
     (σ : {x : M // x ∈ (extChartAt I α).source} → ℤˣ) (hσ : Continuous σ)

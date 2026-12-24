@@ -8,28 +8,31 @@ module
 public import TauCeti.Analysis.Calculus.CoordinateDeriv
 public import TauCeti.Geometry.Manifold.DifferentialOperator.Codifferential
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.LocalOperator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bundle tests of the bundle of forms as compactly supported forms
 
-Let `M` be a manifold modelled on `ℝⁿ`. The bundle tests of the bundle of `k`-forms, its
-compactly supported smooth sections with the test topology, are the compactly supported smooth
-`k`-forms. This file identifies the bundle tests with the compactly supported smooth forms by a
+Let $`M` be a manifold modelled on $`\mathbb{R}^n`. The bundle tests of the bundle of $`k`-forms,
+its compactly supported smooth sections with the test topology, are the compactly supported smooth
+$`k`-forms. This file identifies the bundle tests with the compactly supported smooth forms by a
 linear equivalence, and shows that the Hodge Laplacian of sections, acting on bundle tests as a
 local operator, is the Hodge Laplacian of compactly supported smooth forms.
 
 ## Main definitions
 
-* `TauCeti.BundleTest.toCompactlySupportedForms`: the linear equivalence between test forms and
-  compactly supported smooth forms.
+* {forward}`TauCeti.BundleTest.toCompactlySupportedForms`: the linear equivalence between test forms
+  and compactly supported smooth forms.
 
 ## Main results
 
-* `TauCeti.BundleTest.toCompactlySupportedForms_apply`,
-  `TauCeti.BundleTest.toCompactlySupportedForms_symm_apply`: the form and the test take the same
-  values.
-* `TauCeti.BundleTest.toCompactlySupportedForms_localOperatorCLM_hodgeLaplacianSection`: the
-  Hodge Laplacian of sections acts on test forms as the Hodge Laplacian of forms.
+* {forward}`TauCeti.BundleTest.toCompactlySupportedForms_apply`,
+  {forward}`TauCeti.BundleTest.toCompactlySupportedForms_symm_apply`: the form and the test take the
+  same values.
+* {forward}`TauCeti.BundleTest.toCompactlySupportedForms_localOperatorCLM_hodgeLaplacianSection`:
+  the Hodge Laplacian of sections acts on test forms as the Hodge Laplacian of forms.
 -/
 
 public section
@@ -47,7 +50,8 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CoordinateSpa
 namespace BundleTest
 
 variable (M k) in
-/-- The bundle tests of the bundle of `k`-forms are the compactly supported smooth `k`-forms. -/
+/-- The bundle tests of the bundle of {lean}`k`-forms are the compactly supported smooth
+{lean}`k`-forms. -/
 def toCompactlySupportedForms :
     BundleTest 𝓘(ℝ, CoordinateSpace n) (CoordinateSpace n [⋀^Fin k]→L[ℝ] ℝ)
         (fun x : M ↦ TangentSpace 𝓘(ℝ, CoordinateSpace n) x [⋀^Fin k]→L[ℝ] Trivial M ℝ x) ≃ₗ[ℝ]

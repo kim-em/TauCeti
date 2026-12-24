@@ -15,13 +15,16 @@ import TauCeti.Geometry.Manifold.VectorBundle.FrameTrivialization
 import TauCeti.Geometry.Manifold.VectorBundle.Hom.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric.Affine
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Extension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Bochner connection of an operator on the sections of a vector bundle
 
 Let `V` be a smooth real vector bundle of finite rank over a Riemannian manifold `M`, let `c ≠ 0`
 and let `P : Γ(V) → Γ(V)` be an operator on the smooth sections. A smooth connection `∇` on `V` is
-a **Bochner connection** of `P` with constant `c` when
+a *Bochner connection* of `P` with constant `c` when
 
 `P = c ∇*∇ + E`
 
@@ -89,17 +92,17 @@ density `e^(sin x) dx`, but its Bochner connection `d + ½ cos x dx` is not metr
 * `CovariantDerivative.smoothRoughLaplacian_sub_mem_differentialOperators_zero_iff`: two smooth
   connections have rough Laplacians differing by an operator of order zero exactly when their
   difference vanishes.
-* `CovariantDerivative.difference_eq_zero_of_sub_smul_smoothRoughLaplacian_mem`: **uniqueness of
-  the Bochner connection**.
-* `CovariantDerivative.sub_smul_smoothRoughLaplacian_bochnerConnection_mem`: **existence of the
-  Bochner connection**: for the Bochner connection `∇'`, `P - c ∇'*∇'` has order zero. Any other
+* `CovariantDerivative.difference_eq_zero_of_sub_smul_smoothRoughLaplacian_mem`: *uniqueness of
+  the Bochner connection*.
+* `CovariantDerivative.sub_smul_smoothRoughLaplacian_bochnerConnection_mem`: *existence of the
+  Bochner connection*: for the Bochner connection `∇'`, `P - c ∇'*∇'` has order zero. Any other
   such connection agrees with it (`CovariantDerivative.difference_bochnerConnection_eq_zero`), and
   `CovariantDerivative.exists_sub_smul_smoothRoughLaplacian_mem_differentialOperators_zero` is the
   existential form.
 * `TauCeti.IsSectionLaplaceType.sub_smul_smoothRoughLaplacian_mem_differentialOperators_one`: an
   operator of Laplace type differs from `c ∇*∇` by an operator of order at most one.
-* `TauCeti.IsSectionLaplaceType.exists_sub_smul_smoothRoughLaplacian_mem_differentialOperators_zero`
-  : every operator of Laplace type has a Bochner connection.
+* Every operator of Laplace type has a Bochner connection:
+  `TauCeti.IsSectionLaplaceType.exists_sub_smul_smoothRoughLaplacian_mem_differentialOperators_zero`.
 * `LinearMap.IsFormalAdjoint.isMetricCompatible_of_sub_smul_smoothRoughLaplacian_mem`,
   `LinearMap.IsFormalAdjoint.isMetricCompatible_bochnerConnection`: the Bochner connection of a
   formally self-adjoint operator is metric.
@@ -111,9 +114,9 @@ density `e^(sin x) dx`, but its Bochner connection `d + ½ cos x dx` is not metr
 
 ## References
 
-* P. B. Gilkey, *The spectral geometry of operators of Dirac and Laplace type*, in Handbook of
+* P. B. Gilkey, _The spectral geometry of operators of Dirac and Laplace type_, in Handbook of
   Global Analysis, Elsevier, 2008, §2, Lemma 2.1 and the paragraph following it.
-* N. Berline, E. Getzler, M. Vergne, *Heat Kernels and Dirac Operators*, Springer, 1992,
+* N. Berline, E. Getzler, M. Vergne, _Heat Kernels and Dirac Operators_, Springer, 1992,
   Proposition 2.5 (the connection and potential of a generalized Laplacian).
 -/
 
@@ -143,12 +146,12 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimension
   {cov cov' : _root_.CovariantDerivative I F V} [ContMDiffCovariantDerivative cov ∞]
   [ContMDiffCovariantDerivative cov' ∞]
 
-/-! ### Uniqueness of the Bochner connection -/
+/-! # Uniqueness of the Bochner connection -/
 
-/-- **Rough Laplacians determine connections.** The rough Laplacians of two smooth connections
-`∇`, `∇'`, built with the Levi-Civita connection on the tangent bundle, differ by an operator of
-order zero exactly when their difference `∇ - ∇'` vanishes, that is they agree on differentiable
-sections. -/
+/-- *Rough Laplacians determine connections.* The rough Laplacians of two smooth connections
+$`\nabla`, $`\nabla'`, built with the Levi-Civita connection on the tangent bundle, differ by an
+operator of order zero exactly when their difference $`\nabla - \nabla'` vanishes, that is they
+agree on differentiable sections. -/
 theorem smoothRoughLaplacian_sub_mem_differentialOperators_zero_iff :
     cov.smoothRoughLaplacian (leviCivitaConnection I M) -
         cov'.smoothRoughLaplacian (leviCivitaConnection I M) ∈
@@ -185,9 +188,10 @@ theorem smoothRoughLaplacian_sub_mem_differentialOperators_zero_iff :
     rw [h, Pi.zero_apply, zero_apply] at hd
     exact sub_eq_zero.1 hd.symm
 
-/-- **Uniqueness of the Bochner connection.** If `P - c ∇*∇` and `P - c ∇'*∇'` are both operators
-of order zero for smooth connections `∇`, `∇'` and a constant `c ≠ 0`, then their difference
-`∇ - ∇'` vanishes, so `∇` and `∇'` agree on differentiable sections. -/
+/-- *Uniqueness of the Bochner connection.* If $`P - c \nabla\cdot\nabla` and
+$`P - c \nabla'\cdot\nabla'` are both operators of order zero for smooth connections $`\nabla`,
+$`\nabla'` and a constant $`c \ne 0`, then their difference $`\nabla - \nabla'` vanishes, so
+$`\nabla` and $`\nabla'` agree on differentiable sections. -/
 theorem difference_eq_zero_of_sub_smul_smoothRoughLaplacian_mem
     {P : Cₛ^∞⟮I; F, V⟯ →ₗ[ℝ] Cₛ^∞⟮I; F, V⟯} {c : ℝ} (hc : c ≠ 0)
     (h : P - c • cov.smoothRoughLaplacian (leviCivitaConnection I M) ∈
@@ -204,16 +208,17 @@ theorem difference_eq_zero_of_sub_smul_smoothRoughLaplacian_mem
   rw [e]
   exact Submodule.smul_mem _ _ (Submodule.sub_mem _ h' h)
 
-/-! ### Existence of the Bochner connection -/
+/-! # Existence of the Bochner connection -/
 
 section Existence
 
 variable [BoundarylessManifold I M]
   {Q : Cₛ^∞⟮I; F, V⟯ →ₗ[ℝ] Cₛ^∞⟮I; F, V⟯}
 
-/-- The endomorphism-valued one-form `A(u, w) = -(2 c)⁻¹ σ(Q)(⟪w, ·⟫) u` built from the principal
-symbol of a first-order operator `Q`. For `Q = P - c ∇*∇`, adding it to `∇` absorbs `Q` into the
-rough Laplacian. -/
+/-- The endomorphism-valued one-form $`A(u, w) = -(2 c)^{-1} \sigma(Q)(\langle w, \cdot\rangle) u`
+built from the principal symbol of a first-order operator {lean}`Q`. For
+$`Q = P - c \nabla\cdot\nabla`, adding it to $`\nabla` absorbs {lean}`Q` into the rough Laplacian.
+-/
 private def bochnerForm
     (hQ : Q ∈ differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F, V⟯ 1) (c : ℝ)
     (x : M) : V x →L[ℝ] TangentSpace I x →L[ℝ] V x :=
@@ -230,7 +235,8 @@ private def bochnerForm
         (fun a u w ↦ by simp [smul_comm a, -sectionPrincipalSymbolₗ_apply]))
 
 omit [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)] in
-/-- On a gradient, the one-form is a commutator: `A(s, grad f) = -(2 c)⁻¹ [Q, f] s`. -/
+/-- On a gradient, the one-form is a commutator:
+$`A(s, \operatorname{grad}(f)) = -(2 c)^{-1} [Q, f] s`. -/
 private theorem bochnerForm_apply_mgradient
     (hQ : Q ∈ differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F, V⟯ 1) (c : ℝ)
     (f : C^∞⟮I, M; ℝ⟯) (s : Cₛ^∞⟮I; F, V⟯) (x : M) :
@@ -244,7 +250,7 @@ private theorem bochnerForm_apply_mgradient
   rw [h]
 
 /-- The one-form is smooth: near each point, the gradients of finitely many functions form a frame
-of the tangent bundle, and on that frame it is given by commutators of `Q`. -/
+of the tangent bundle, and on that frame it is given by commutators of {lean}`Q`. -/
 private theorem contMDiff_bochnerForm
     (hQ : Q ∈ differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F, V⟯ 1) (c : ℝ) :
     ContMDiff I (I.prod 𝓘(ℝ, F →L[ℝ] E →L[ℝ] F)) ∞
@@ -281,14 +287,15 @@ private theorem contMDiff_bochnerForm
   simp [τ, ContMDiffSection.smul_apply]
 
 variable (cov) in
-/-- **The Bochner connection.** Let `∇` be a smooth connection on `V` and `c` a constant, and let
-`P` be an operator for which `P - c ∇*∇` has order at most one. The Bochner connection of `P` is
-`∇ + A` for the endomorphism-valued one-form `A(u, w) = -(2 c)⁻¹ σ(P - c ∇*∇)(⟪w, ·⟫) u` built from
-the principal symbol of `P - c ∇*∇`, which absorbs its first-order part. For `c ≠ 0` it is a smooth
-connection `∇'` for which `P - c ∇'*∇'` has order zero
-(`CovariantDerivative.sub_smul_smoothRoughLaplacian_bochnerConnection_mem`),
-and this property determines it on differentiable sections
-(`CovariantDerivative.difference_bochnerConnection_eq_zero`). -/
+/-- *The Bochner connection.* Let $`\nabla` be a smooth connection on {lean}`V` and {lean}`c` a
+constant, and let {lean}`P` be an operator for which $`P - c \nabla\cdot\nabla` has order at most
+one. The Bochner connection of {lean}`P` is $`\nabla + A` for the endomorphism-valued one-form
+$`A(u, w) = -(2 c)^{-1} \sigma(P - c \nabla^*\nabla)(\langle w, \cdot\rangle) u` built from the
+principal symbol of $`P - c \nabla\cdot\nabla`, which absorbs its first-order part. For $`c \ne 0`
+it is a smooth connection $`\nabla'` for which $`P - c \nabla'\cdot\nabla'` has order zero
+({forward}`CovariantDerivative.sub_smul_smoothRoughLaplacian_bochnerConnection_mem`), and this
+property determines it on differentiable sections
+({forward}`CovariantDerivative.difference_bochnerConnection_eq_zero`). -/
 def bochnerConnection {P : Cₛ^∞⟮I; F, V⟯ →ₗ[ℝ] Cₛ^∞⟮I; F, V⟯} {c : ℝ}
     (h1 : P - c • cov.smoothRoughLaplacian (leviCivitaConnection I M) ∈
       differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F, V⟯ 1) :
@@ -303,7 +310,9 @@ instance ContMDiffCovariantDerivative.bochnerConnection {P : Cₛ^∞⟮I; F, V�
   (inferInstance : ContMDiffCovariantDerivative cov ∞).addOneForm (contMDiff_bochnerForm h1 c)
 
 /-- Evaluation of the Bochner connection on any section, including sections that are not
-differentiable: `∇'_w σ = ∇_w σ - (2 c)⁻¹ σ(P - c ∇*∇)(⟪w, ·⟫) (σ x)`. -/
+differentiable:
+$`\nabla'_w \sigma = \nabla_w \sigma - (2 c)^{-1} \sigma(P - c \nabla^*\nabla)(\langle w, \cdot\rangle)(\sigma(x))`.
+-/
 @[simp]
 theorem bochnerConnection_apply {P : Cₛ^∞⟮I; F, V⟯ →ₗ[ℝ] Cₛ^∞⟮I; F, V⟯} {c : ℝ}
     (h1 : P - c • cov.smoothRoughLaplacian (leviCivitaConnection I M) ∈
@@ -314,9 +323,9 @@ theorem bochnerConnection_apply {P : Cₛ^∞⟮I; F, V⟯ →ₗ[ℝ] Cₛ^∞�
         (σ x) := by
   simp [bochnerConnection, bochnerForm, addOneForm_apply, sub_eq_add_neg]
 
-/-- **The Bochner connection absorbs the first-order part.** Let `∇` be a smooth connection on `V`
-and `c ≠ 0`. If `P - c ∇*∇` is an operator of order at most one, then for the Bochner connection
-`∇'` the operator `P - c ∇'*∇'` has order zero. -/
+/-- *The Bochner connection absorbs the first-order part.* Let $`\nabla` be a smooth connection on
+{lean}`V` and $`c \ne 0`. If $`P - c \nabla\cdot\nabla` is an operator of order at most one, then
+for the Bochner connection $`\nabla'` the operator $`P - c \nabla'\cdot\nabla'` has order zero. -/
 theorem sub_smul_smoothRoughLaplacian_bochnerConnection_mem
     {P : Cₛ^∞⟮I; F, V⟯ →ₗ[ℝ] Cₛ^∞⟮I; F, V⟯} {c : ℝ} (hc : c ≠ 0)
     (h1 : P - c • cov.smoothRoughLaplacian (leviCivitaConnection I M) ∈
@@ -340,9 +349,9 @@ theorem sub_smul_smoothRoughLaplacian_bochnerConnection_mem
     bochnerForm_apply_mgradient h1 c f σ x, hQc]
   match_scalars <;> field_simp <;> ring
 
-/-- **Uniqueness of the Bochner connection.** If `P - c ∇'*∇'` has order zero for a smooth
-connection `∇'` and `c ≠ 0`, then `∇'` agrees with the Bochner connection on differentiable
-sections: their difference vanishes. -/
+/-- *Uniqueness of the Bochner connection.* If $`P - c \nabla'\cdot\nabla'` has order zero for a
+smooth connection $`\nabla'` and $`c \ne 0`, then $`\nabla'` agrees with the Bochner connection on
+differentiable sections: their difference vanishes. -/
 theorem difference_bochnerConnection_eq_zero {P : Cₛ^∞⟮I; F, V⟯ →ₗ[ℝ] Cₛ^∞⟮I; F, V⟯} {c : ℝ}
     (hc : c ≠ 0)
     (h1 : P - c • cov.smoothRoughLaplacian (leviCivitaConnection I M) ∈
@@ -353,10 +362,10 @@ theorem difference_bochnerConnection_eq_zero {P : Cₛ^∞⟮I; F, V⟯ →ₗ[�
   difference_eq_zero_of_sub_smul_smoothRoughLaplacian_mem hc h0
     (sub_smul_smoothRoughLaplacian_bochnerConnection_mem hc h1)
 
-/-- **Existence of the Bochner connection.** Let `∇` be a smooth connection on `V` and `c ≠ 0`. If
-`P - c ∇*∇` is an operator of order at most one, then there is a smooth connection `∇'` for which
-`P - c ∇'*∇'` has order zero, namely the Bochner connection
-`CovariantDerivative.bochnerConnection`. -/
+/-- *Existence of the Bochner connection.* Let $`\nabla` be a smooth connection on {lean}`V` and
+$`c \ne 0`. If $`P - c \nabla\cdot\nabla` is an operator of order at most one, then there is a
+smooth connection $`\nabla'` for which $`P - c \nabla'\cdot\nabla'` has order zero, namely the
+Bochner connection {name}`CovariantDerivative.bochnerConnection`. -/
 theorem exists_sub_smul_smoothRoughLaplacian_mem_differentialOperators_zero
     {P : Cₛ^∞⟮I; F, V⟯ →ₗ[ℝ] Cₛ^∞⟮I; F, V⟯} {c : ℝ} (hc : c ≠ 0)
     (h1 : P - c • cov.smoothRoughLaplacian (leviCivitaConnection I M) ∈
@@ -373,7 +382,7 @@ end Bochner
 
 end CovariantDerivative
 
-/-! ### Operators of Laplace type -/
+/-! # Operators of Laplace type -/
 
 namespace TauCeti.IsSectionLaplaceType
 
@@ -388,8 +397,9 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimension
   [BoundarylessManifold I M]
   {P : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F, V⟯ 2} {c : ℝ}
 
-/-- An operator `P` of Laplace type with constant `c` differs from `c ∇*∇` by an operator of order
-at most one, for every smooth connection `∇`: both have principal symbol `ξ ↦ -(c ‖ξ‖²) Id`. -/
+/-- An operator {lean}`P` of Laplace type with constant {lean}`c` differs from
+$`c \nabla\cdot\nabla` by an operator of order at most one, for every smooth connection $`\nabla`:
+both have principal symbol $`\xi \mapsto -(c \|\xi\|^2) \operatorname{Id}`. -/
 theorem sub_smul_smoothRoughLaplacian_mem_differentialOperators_one
     (hP : IsSectionLaplaceType P c) (cov : _root_.CovariantDerivative I F V)
     [ContMDiffCovariantDerivative cov ∞] :
@@ -403,10 +413,10 @@ theorem sub_smul_smoothRoughLaplacian_mem_differentialOperators_one
     sectionPrincipalSymbol_smoothRoughLaplacian, smul_smul]
   simp
 
-/-- **Every operator of Laplace type has a Bochner connection** (Gilkey, Lemma 2.1). If `P` is of
-Laplace type with constant `c` on a bundle with a smooth connection, then there is a smooth
-connection `∇'` for which `P - c ∇'*∇'` is an operator of order zero. It is unique by
-`CovariantDerivative.difference_eq_zero_of_sub_smul_smoothRoughLaplacian_mem`. -/
+/-- *Every operator of Laplace type has a Bochner connection* (Gilkey, Lemma 2.1). If {lean}`P` is
+of Laplace type with constant {lean}`c` on a bundle with a smooth connection, then there is a smooth
+connection $`\nabla'` for which $`P - c \nabla'\cdot\nabla'` is an operator of order zero. It is
+unique by {name}`CovariantDerivative.difference_eq_zero_of_sub_smul_smoothRoughLaplacian_mem`. -/
 theorem exists_sub_smul_smoothRoughLaplacian_mem_differentialOperators_zero
     (hP : IsSectionLaplaceType P c) (cov : _root_.CovariantDerivative I F V)
     [ContMDiffCovariantDerivative cov ∞] :
@@ -419,7 +429,7 @@ theorem exists_sub_smul_smoothRoughLaplacian_mem_differentialOperators_zero
 
 end TauCeti.IsSectionLaplaceType
 
-/-! ### Formally self-adjoint operators -/
+/-! # Formally self-adjoint operators -/
 
 namespace LinearMap.IsFormalAdjoint
 
@@ -440,7 +450,8 @@ local instance : IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)
 
 omit [FiniteDimensional ℝ F] [IsContMDiffRiemannianBundle I ∞ F V] [I.Boundaryless]
   [SigmaCompactSpace M] [MeasurableSpace M] [BorelSpace M] in
-/-- An operator differing from `c ∇*∇` by an operator of order zero has order at most two. -/
+/-- An operator differing from $`c \nabla\cdot\nabla` by an operator of order zero has order at most
+two. -/
 private theorem mem_differentialOperators_two_of_sub_smul_smoothRoughLaplacian_mem
     (h0 : P - c • cov.smoothRoughLaplacian (leviCivitaConnection I M) ∈
       differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F, V⟯ 0) :
@@ -450,10 +461,11 @@ private theorem mem_differentialOperators_two_of_sub_smul_smoothRoughLaplacian_m
       (cov.smoothRoughLaplacian_mem_differentialOperators_two (leviCivitaConnection I M)))
 
 omit [FiniteDimensional ℝ F] [I.Boundaryless] in
-/-- Covariant derivatives along gradients behave as for a metric connection: if `P` is its own
-formal adjoint for the Riemannian volume and `P - c ∇*∇` has order zero with `c ≠ 0`, then the
-formal adjoint of `∇_X` for `X = grad f` is `-∇_X - div X`. Indeed `[P, f] = c (-2 ∇_X - Δ f)` is
-formally skew-adjoint, and `div X = Δ f`. -/
+/-- Covariant derivatives along gradients behave as for a metric connection: if {lean}`P` is its own
+formal adjoint for the Riemannian volume and $`P - c \nabla\cdot\nabla` has order zero with
+$`c \ne 0`, then the formal adjoint of $`\nabla_X` for $`X = \operatorname{grad}(f)` is
+$`-\nabla_X - \operatorname{div}(X)`. Indeed $`[P, f] = c (-2 \nabla_X - \Delta(f))` is formally
+skew-adjoint, and $`\operatorname{div}(X) = \Delta(f)`. -/
 private theorem isFormalAdjoint_alongVectorField_of_sub_smul_smoothRoughLaplacian_mem
     (hP : P.IsFormalAdjoint P (riemannianVolume I M)) (hc : c ≠ 0)
     (h0 : P - c • cov.smoothRoughLaplacian (leviCivitaConnection I M) ∈
@@ -510,9 +522,11 @@ private theorem isFormalAdjoint_alongVectorField_of_sub_smul_smoothRoughLaplacia
   rw [e₁, e₂]
   exact h
 
-/-- **The Bochner connection of a formally self-adjoint operator is metric.** If `P` is its own
-formal adjoint for the Riemannian volume and `P - c ∇*∇` is an operator of order zero for a smooth
-connection `∇` and a constant `c ≠ 0`, then `∇` is compatible with the fibre metric. -/
+/-- *The Bochner connection of a formally self-adjoint operator is metric.* If {lean}`P` is its own
+formal adjoint for the Riemannian volume and $`P - c \nabla\cdot\nabla` is an operator of order zero
+for a smooth connection $`\nabla` and a constant $`c \ne 0`, then $`\nabla` is compatible with the
+fibre metric.
+-/
 theorem isMetricCompatible_of_sub_smul_smoothRoughLaplacian_mem
     (hP : P.IsFormalAdjoint P (riemannianVolume I M)) (hc : c ≠ 0)
     (h0 : P - c • cov.smoothRoughLaplacian (leviCivitaConnection I M) ∈
@@ -568,10 +582,10 @@ theorem isMetricCompatible_of_sub_smul_smoothRoughLaplacian_mem
     ContMDiffSection.coeFn_mk, hX, hf] at hpt
   linarith
 
-/-- **The Bochner connection of a formally self-adjoint operator is metric.** If `P` is its own
-formal adjoint for the Riemannian volume, `c ≠ 0` and `P - c ∇*∇` has order at most one for a smooth
-connection `∇`, then the Bochner connection `CovariantDerivative.bochnerConnection` is compatible
-with the fibre metric. -/
+/-- *The Bochner connection of a formally self-adjoint operator is metric.* If {lean}`P` is its own
+formal adjoint for the Riemannian volume, $`c \ne 0` and $`P - c \nabla\cdot\nabla` has order at
+most one for a smooth connection $`\nabla`, then the Bochner connection
+{name}`CovariantDerivative.bochnerConnection` is compatible with the fibre metric. -/
 theorem isMetricCompatible_bochnerConnection
     (hP : P.IsFormalAdjoint P (riemannianVolume I M)) (hc : c ≠ 0)
     (h1 : P - c • cov.smoothRoughLaplacian (leviCivitaConnection I M) ∈
@@ -580,10 +594,11 @@ theorem isMetricCompatible_bochnerConnection
   hP.isMetricCompatible_of_sub_smul_smoothRoughLaplacian_mem hc
     (sub_smul_smoothRoughLaplacian_bochnerConnection_mem hc h1)
 
-/-- **The zeroth-order remainder of a formally self-adjoint operator is self-adjoint.** If `P` is
-its own formal adjoint for the Riemannian volume and `E = P - c ∇*∇` is an operator of order zero
-for a smooth connection `∇`, then `E` is fibrewise self-adjoint:
-`⟪E σ (x), τ (x)⟫ = ⟪σ (x), E τ (x)⟫` for all smooth sections `σ`, `τ` and every point `x`. -/
+/-- *The zeroth-order remainder of a formally self-adjoint operator is self-adjoint.* If {lean}`P`
+is its own formal adjoint for the Riemannian volume and $`E = P - c \nabla\cdot\nabla` is an
+operator of order zero for a smooth connection $`\nabla`, then {lean}`E` is fibrewise self-adjoint:
+$`\langle E \sigma(x), \tau(x)\rangle = \langle \sigma(x), E \tau(x)\rangle` for all smooth sections
+{lean}`σ`, {lean}`τ` and every point {lean}`x`. -/
 theorem inner_sub_smul_smoothRoughLaplacian_apply
     (hP : P.IsFormalAdjoint P (riemannianVolume I M))
     (h0 : P - c • cov.smoothRoughLaplacian (leviCivitaConnection I M) ∈
@@ -611,11 +626,12 @@ theorem inner_sub_smul_smoothRoughLaplacian_apply
     (tsupport_differentialOperators_section_apply_subset hcL)
   exact hE.inner_apply_eq_of_mem_differentialOperators_zero h0 σ τ x
 
-/-- **Formally self-adjoint operators and their Bochner connections.** Let `c ≠ 0` and let `P`
-be an operator of order zero on the smooth sections of a Riemannian bundle over a Riemannian
-manifold without boundary. Then `c ∇*∇ + P` is formally self-adjoint for the Riemannian volume if
-and only if the connection `∇` is compatible with the fibre metric and `P` is fibrewise
-self-adjoint: `⟪P s x, t x⟫ = ⟪s x, P t x⟫` for all smooth sections `s`, `t` and every point `x`.
+/-- *Formally self-adjoint operators and their Bochner connections.* Let $`c \ne 0` and let
+{lean}`P` be an operator of order zero on the smooth sections of a Riemannian bundle over a
+Riemannian manifold without boundary. Then $`c \nabla\cdot\nabla + P` is formally self-adjoint for
+the Riemannian volume if and only if the connection $`\nabla` is compatible with the fibre metric
+and {lean}`P` is fibrewise self-adjoint: {lean}`∀ s t x, ⟪P s x, t x⟫ = ⟪s x, P t x⟫` for all smooth
+sections $`s`, $`t` and every point $`x`.
 -/
 theorem _root_.CovariantDerivative.isFormalAdjoint_smul_smoothRoughLaplacian_add_iff (hc : c ≠ 0)
     (hP : P ∈ differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F, V⟯ 0) :

@@ -9,52 +9,62 @@ public import TauCeti.Geometry.Manifold.DeRham.Integration.Bijective
 public import TauCeti.Geometry.Manifold.DifferentialForm.Integration.FubiniStudySphere
 public import TauCeti.Geometry.Manifold.DifferentialForm.Integration.RiemannSphere
 public import TauCeti.Geometry.Manifold.DifferentialForm.Integration.Sphere.Hurewicz
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The area of a map of the Riemann sphere is a homological period
 
-Let `M` be a compact boundaryless manifold, `φ` a smooth closed real two-form on `M`, and
-`u : OnePoint ℂ → M` a smooth map of the Riemann sphere. This file proves that the area
-`∫_{S²} u^*φ`, the integral over the Riemann sphere with the orientation of its complex structure,
-is the integral of `φ` over the class `u_*[S²]` of `u` in the second homotopy group
-`π₂(M, u ∞)` (`TauCeti.integralTopForm_mpullback_eq_sphereIntegral`), where `[S²]` is the class
-of the standard sphere `TauCeti.riemannSphereSquare`. Read through the Hurewicz map, it is the value
-`P(A)` on the homology class `A = u_*[S²] ∈ H₂(M; ℤ)` of any homomorphism `P : H₂(M; ℤ) → ℝ`
-that extends the integrals of `φ` over spheres
-(`TauCeti.integralTopForm_mpullback_eq_apply_singularHomologyFunctor_map`), and such a period `P`
-exists (`TauCeti.exists_addMonoidHom_hurewiczIntHom_eq_sphereIntegralHom`); for a simply connected
-`M` it is the integral of `φ` on `H₂(M; ℤ)`
-(`TauCeti.integralTopForm_mpullback_eq_homologySphereIntegralHom`). For the symplectic
-form of a closed symplectic manifold this is the identity `∫ u^*ω = ω(A)`: the symplectic area of
-a sphere depends only on its homology class. With the energy identity it gives the energy of
-pseudoholomorphic spheres (`TauCeti.SmoothTwoForm.energy_eq_sphereIntegral`).
+Let $`M` be a compact boundaryless manifold, $`\varphi` a smooth closed real two-form on $`M`, and
+$`u \colon \operatorname{OnePoint}(\mathbb{C}) \to M` a smooth map of the Riemann sphere. This file
+proves that the area $`\int_{S^2} u^*\varphi`, the integral over the Riemann sphere with the
+orientation of its complex structure, is the integral of $`\varphi` over the class $`u_*[S^2]` of
+$`u` in the second homotopy group $`\pi_2(M, u \infty)`
+({forward}`TauCeti.integralTopForm_mpullback_eq_sphereIntegral`), where $`[S^2]` is the class of the
+standard sphere {name}`TauCeti.riemannSphereSquare`. Read through the Hurewicz map, it is the value
+$`P(A)` on the homology class $`A = u_*[S^2] \in H_2(M; \mathbb{Z})` of any homomorphism
+$`P \colon H_2(M; \mathbb{Z}) \to \mathbb{R}` that extends the integrals of $`\varphi` over spheres
+({forward}`TauCeti.integralTopForm_mpullback_eq_apply_singularHomologyFunctor_map`), and such a
+period $`P` exists
+({name (scope := "TauCeti.Geometry.Manifold.SmoothSingular.Sphere")}`TauCeti.exists_addMonoidHom_hurewiczIntHom_eq_sphereIntegralHom`);
+for a simply connected $`M` it is the integral of $`\varphi` on $`H_2(M; \mathbb{Z})`
+({forward}`TauCeti.integralTopForm_mpullback_eq_homologySphereIntegralHom`). For the symplectic form
+of a closed symplectic manifold this is the identity $`\int u^*\omega = \omega(A)`: the symplectic
+area of a sphere depends only on its homology class. With the energy identity it gives the energy of
+pseudoholomorphic spheres
+({name (scope := "TauCeti.Geometry.Symplectic.Manifold.Energy.Sphere")}`TauCeti.SmoothTwoForm.energy_eq_sphereIntegral`).
 
-The proof is a top-degree de Rham argument on the sphere. The Fubini–Study form `ω_FS` integrates
-to `1` both over the Riemann sphere (`OnePoint.integralTopForm_fubiniStudyForm`) and over the class
-of the standard sphere (`OnePoint.sphereIntegral_fubiniStudyForm_riemannSphereSquare`). With
-`c = ∫_{S²} u^*φ`, the top form `u^*φ - c ω_FS` therefore has integral `0`, so it is exact
-(`TauCeti.mem_exactCompactlySupportedForms_iff_integralTopForm_eq_zero`), and exact forms have
-zero integral over every class of `π₂` (`TauCeti.sphereIntegral_mextDeriv`). Hence the integral of
-`u^*φ` over `[S²]` is `c`, and by naturality (`TauCeti.sphereIntegral_mpullback`) it is the
-integral of `φ` over `u_*[S²]`.
+The proof is a top-degree de Rham argument on the sphere. The Fubini–Study form $`\omega_{FS}`
+integrates to $`1` both over the Riemann sphere ({name}`OnePoint.integralTopForm_fubiniStudyForm`)
+and over the class of the standard sphere
+({name}`OnePoint.sphereIntegral_fubiniStudyForm_riemannSphereSquare`). With
+$`c = \int_{S^2} u^*\varphi`, the top form $`u^*\varphi - c\,\omega_{FS}` therefore has integral
+$`0`, so it is exact ({name}`TauCeti.mem_exactCompactlySupportedForms_iff_integralTopForm_eq_zero`),
+and exact forms have zero integral over every class of $`\pi_2`
+({name}`TauCeti.sphereIntegral_mextDeriv`). Hence the integral of $`u^*\varphi` over $`[S^2]` is
+$`c`, and by naturality ({name}`TauCeti.sphereIntegral_mpullback`) it is the integral of $`\varphi`
+over $`u_*[S^2]`.
 
 ## Main results
 
-* `TauCeti.integralTopForm_mpullback_eq_sphereIntegral`: `∫_{S²} u^*φ` is the integral of `φ`
-  over the class `u_*[S²]` in `π₂(M, u ∞)`.
-* `TauCeti.integralTopForm_mpullback_eq_apply_singularHomologyFunctor_map`: it is `P(u_*[S²])` for
-  every homomorphism `P : H₂(M; ℤ) → ℝ` extending the integrals of `φ` over spheres.
-* `TauCeti.integralTopForm_mpullback_eq_homologySphereIntegralHom`: for a simply connected `M`,
-  `P` can be taken to be the integral of `φ` on `H₂(M; ℤ)`, `TauCeti.homologySphereIntegralHom`.
+* {forward}`TauCeti.integralTopForm_mpullback_eq_sphereIntegral`: $`\int_{S^2} u^*\varphi` is the
+  integral of $`\varphi` over the class $`u_*[S^2]` in $`\pi_2(M, u \infty)`.
+* {forward}`TauCeti.integralTopForm_mpullback_eq_apply_singularHomologyFunctor_map`: it is
+  $`P(u_*[S^2])` for every homomorphism $`P \colon H_2(M; \mathbb{Z}) \to \mathbb{R}` extending the
+  integrals of $`\varphi` over spheres.
+* {forward}`TauCeti.integralTopForm_mpullback_eq_homologySphereIntegralHom`: for a simply connected
+  $`M`, $`P` can be taken to be the integral of $`\varphi` on $`H_2(M; \mathbb{Z})`,
+  {name}`TauCeti.homologySphereIntegralHom`.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., GTM 218, Springer, 2013, Chapter 17,
+* John M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., GTM 218, Springer, 2013, Chapter 17,
   section Cohomology with Compact Support (a top form on a compact connected oriented manifold is
   exact exactly when its integral vanishes).
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
   Colloquium Publications 52, 2012, Section 2.2 (the energy of a pseudoholomorphic sphere is the
-  symplectic area `ω(A)` of its homology class).
+  symplectic area $`\omega(A)` of its homology class).
 -/
 
 public section
@@ -76,11 +86,12 @@ section Sphere
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [CompactSpace M]
   [T2Space M] {φ : SmoothForm I M ℝ 2}
 
-/-- **The area of a map of the Riemann sphere is the integral over its class in `π₂`.** For a
-smooth closed real two-form `φ` on a compact boundaryless manifold `M` and a smooth map
-`u : OnePoint ℂ → M`, the integral of `u^*φ` over the Riemann sphere, with the orientation of its
-complex structure, is the integral of `φ` over the class `u_*[S²] ∈ π₂(M, u ∞)` of the image of
-the standard sphere `TauCeti.riemannSphereSquare`. -/
+/-- *The area of a map of the Riemann sphere is the integral over its class in $`\pi_2`.* For a
+smooth closed real two-form {lean}`φ` on a compact boundaryless manifold {lean}`M` and a smooth map
+{lean}`u : OnePoint ℂ → M`, the integral of $`u^*\varphi` over the Riemann sphere, with the
+orientation of its complex structure, is the integral of {lean}`φ` over the class
+$`u_*[S^2] \in \pi_2(M, u(\infty))` of the image of the standard sphere
+{name}`TauCeti.riemannSphereSquare`. -/
 theorem integralTopForm_mpullback_eq_sphereIntegral (hφ : φ.IsClosed) {u : OnePoint ℂ → M}
     (hu : ContMDiff 𝓘(ℝ, ℂ) I ∞ u) :
     integralTopForm ((complexManifoldOrientation ℂ (OnePoint ℂ)).reindex
@@ -131,12 +142,15 @@ open scoped Topology
 variable {M : Type} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [CompactSpace M]
   [T2Space M] {φ : SmoothForm I M ℝ 2}
 
-/-- **The area of a map of the Riemann sphere is a homological period.** Let `φ` be a smooth closed
-real two-form on a compact boundaryless manifold `M`, and `P : H₂(M; ℤ) → ℝ` a homomorphism that
-takes the Hurewicz class of every sphere to the integral of `φ` over it. Then the area
-`∫_{S²} u^*φ` of a smooth map `u : OnePoint ℂ → M` is `P(u_*[S²])`, where `[S²]` is the Hurewicz
-class of the standard sphere `TauCeti.riemannSphereSquare`, which generates `H₂(OnePoint ℂ; ℤ)`
-(`TauCeti.zmultiples_hurewiczIntHom_riemannSphereSquare`). -/
+/-- *The area of a map of the Riemann sphere is a homological period.* Let {lean}`φ` be a smooth
+closed real two-form on a compact boundaryless manifold {lean}`M`, and
+$`P \colon H_2(M; \mathbb{Z}) \to \mathbb{R}` a homomorphism that takes the Hurewicz class of every
+sphere to the integral of {lean}`φ` over it. Then the area $`\int_{S^2} u^*\varphi` of a smooth map
+{lean}`u : OnePoint ℂ → M` is $`P(u_*[S^2])`, where $`[S^2]` is the Hurewicz class of the standard
+sphere {name}`TauCeti.riemannSphereSquare`, which generates
+$`H_2(\operatorname{OnePoint}(\mathbb{C}); \mathbb{Z})`
+({name (scope := "TauCeti.Geometry.Manifold.Instances.OnePoint.Hurewicz")}`TauCeti.zmultiples_hurewiczIntHom_riemannSphereSquare`).
+-/
 theorem integralTopForm_mpullback_eq_apply_singularHomologyFunctor_map (hφ : φ.IsClosed)
     {P : ((singularHomologyFunctor (ModuleCat.{0} ℤ) 2).obj (ModuleCat.of ℤ ℤ)).obj
       (TopCat.of M) →+ ℝ}
@@ -155,10 +169,11 @@ theorem integralTopForm_mpullback_eq_apply_singularHomologyFunctor_map (hφ : φ
       (Additive.ofMul (map ⟨u, hu.continuous⟩ rfl ⟦riemannSphereSquare⟧))).symm.trans
         (congrArg P (hurewiczIntHom_map (n := 1) ⟨u, hu.continuous⟩ rfl ⟦riemannSphereSquare⟧))
 
-/-- **The area of a map of the Riemann sphere into a simply connected manifold.** For a smooth
-closed real two-form `φ` on a compact boundaryless simply connected manifold `M`, the area
-`∫_{S²} u^*φ` of a smooth map `u : OnePoint ℂ → M` is the integral of `φ` on second homology
-(`TauCeti.homologySphereIntegralHom`) evaluated at the class `u_*[S²] ∈ H₂(M; ℤ)`. -/
+/-- *The area of a map of the Riemann sphere into a simply connected manifold.* For a smooth closed
+real two-form {lean}`φ` on a compact boundaryless simply connected manifold {lean}`M`, the area
+$`\int_{S^2} u^*\varphi` of a smooth map {lean}`u : OnePoint ℂ → M` is the integral of {lean}`φ` on
+second homology ({name}`TauCeti.homologySphereIntegralHom`) evaluated at the class
+$`u_*[S^2] \in H_2(M; \mathbb{Z})`. -/
 theorem integralTopForm_mpullback_eq_homologySphereIntegralHom [SimplyConnectedSpace M]
     (hφ : φ.IsClosed) {u : OnePoint ℂ → M} (hu : ContMDiff 𝓘(ℝ, ℂ) I ∞ u) :
     integralTopForm ((complexManifoldOrientation ℂ (OnePoint ℂ)).reindex

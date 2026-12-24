@@ -11,6 +11,8 @@ public import TauCeti.Geometry.Manifold.Boundary.Restriction
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.ContDiff
 import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 
+set_option doc.verso true
+
 /-!
 # The fundamental theorem of calculus as interval Stokes
 
@@ -31,7 +33,7 @@ namespace TauCeti
 
 variable {a b : ℝ} [hab : Fact (a < b)]
 
-/-- The integral of the actual exterior derivative of a function that is `C¹` on an increasing
+/-- The integral of the actual exterior derivative of a function that is $`C^1` on an increasing
 closed interval is its endpoint difference. No regularity outside the interval is required. -/
 theorem integralTopForm_mextDeriv_ofFunction_Icc (f : ℝ → ℝ)
     (hf : ContDiffOn ℝ 1 f (Icc a b)) :

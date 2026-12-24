@@ -10,41 +10,50 @@ public import TauCeti.Geometry.Manifold.DifferentialOperator.FormalAdjoint.Basic
 public import TauCeti.Geometry.Manifold.DifferentialOperator.PrincipalSymbol.Section
 import TauCeti.Geometry.Manifold.MFDeriv.Localized
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Extension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The principal symbol of a formal adjoint
 
-Let `V` and `W` be smooth real vector bundles of finite rank over a manifold `M`, with continuous
-fibre metrics, and let `μ` be a locally finite measure on `M` that is positive on open sets. If
-`Q : Γ(W) → Γ(V)` is a formal adjoint (`LinearMap.IsFormalAdjoint`) of a differential operator
-`P : Γ(V) → Γ(W)` of order at most `m`, and both are differential operators of order at most `m`,
-then the geometric principal symbol (`TauCeti.sectionPrincipalSymbol`) of `Q` is `(-1) ^ m` times
-the fibrewise adjoint of that of `P`:
+Let $`V` and $`W` be smooth real vector bundles of finite rank over a manifold $`M`, with continuous
+fibre metrics, and let $`\mu` be a locally finite measure on $`M` that is positive on open sets. If
+$`Q : \Gamma(W) \to \Gamma(V)` is a formal adjoint ({name}`LinearMap.IsFormalAdjoint`) of a
+differential operator $`P : \Gamma(V) \to \Gamma(W)` of order at most $`m`, and both are
+differential operators of order at most $`m`, then the geometric principal symbol
+({name}`TauCeti.sectionPrincipalSymbol`) of $`Q` is $`(-1)^m` times the fibrewise adjoint of that of
+$`P`:
 
-`⟪σ_geom(P)(ξ) v, w⟫ = (-1) ^ m ⟪v, σ_geom(Q)(ξ) w⟫` for `ξ ∈ T_x*M`, `v ∈ V_x`, `w ∈ W_x`.
+$`\langle \sigma_{\mathrm{geom}}(P)(\xi)\, v, w\rangle = (-1)^m \langle v, \sigma_{\mathrm{geom}}(Q)(\xi)\, w\rangle`
+for $`\xi \in T_x\cdot M`, $`v \in V_x`, $`w \in W_x`.
 
-In the Fourier convention, where `∂ⱼ` has symbol `i ξⱼ` and an operator of order `m` has Fourier
-symbol `i ^ m σ_geom`, the factor `(-1) ^ m` is absorbed by complex conjugation of `i ^ m`, and the
-statement reads `σ_F(Q) = σ_F(P)*`. The measure `μ` affects only the lower-order terms of `Q`, not
-its principal symbol. This is the vector bundle version of
-`LinearMap.IsFormalTranspose.smoothPrincipalSymbol_eq` for operators on the smooth functions.
+In the Fourier convention, where $`\partial_j` has symbol $`i \xi_j` and an operator of order $`m`
+has Fourier symbol $`i^m \sigma_{\mathrm{geom}}`, the factor $`(-1)^m` is absorbed by complex
+conjugation of $`i^m`, and the statement reads $`\sigma_F(Q) = \sigma_F(P)^*`. The measure $`\mu`
+affects only the lower-order terms of $`Q`, not its principal symbol. This is the vector bundle
+version of
+{name (scope := "TauCeti.Geometry.Manifold.DifferentialOperator.Transpose.Basic")}`LinearMap.IsFormalTranspose.smoothPrincipalSymbol_eq`
+for operators on the smooth functions.
 
-The proof reads the symbols off the iterated commutators. With `ξ = df_x`, the `m`-fold commutator
-`[⋯[P, f], …, f]` is an operator of order zero whose fibre map at `x` is `m!` times
-`σ_geom(P)(ξ)`, and its formal adjoint is the `m`-fold commutator `[⋯[Q, -f], …, -f]`
-(`LinearMap.IsFormalAdjoint.smulCommutator_pow`), whose fibre map is `m!` times
-`σ_geom(Q)(-ξ) = (-1) ^ m σ_geom(Q)(ξ)`. Formal adjoints of operators of order zero are pointwise
-adjoints (`LinearMap.IsFormalAdjoint.inner_apply_eq_of_mem_differentialOperators_zero`).
+The proof reads the symbols off the iterated commutators. With $`\xi = df_x`, the $`m`-fold
+commutator $`[\cdots[P, f], \ldots, f]` is an operator of order zero whose fibre map at $`x` is
+$`m!` times $`\sigma_{\mathrm{geom}}(P)(\xi)`, and its formal adjoint is the $`m`-fold commutator
+$`[\cdots[Q, -f], \ldots, -f]` ({name}`LinearMap.IsFormalAdjoint.smulCommutator_pow`), whose fibre
+map is $`m!` times $`\sigma_{\mathrm{geom}}(Q)(-\xi) = (-1)^m \sigma_{\mathrm{geom}}(Q)(\xi)`.
+Formal adjoints of operators of order zero are pointwise adjoints
+({name}`LinearMap.IsFormalAdjoint.inner_apply_eq_of_mem_differentialOperators_zero`).
 
 ## Main results
 
-* `LinearMap.IsFormalAdjoint.inner_sectionPrincipalSymbol_apply`: the identity above.
-* `LinearMap.IsFormalAdjoint.sectionPrincipalSymbol_eq_smul_adjoint`: the same identity as an
-  equality of linear maps, `σ_geom(Q)(ξ) = (-1) ^ m σ_geom(P)(ξ)†`.
+* {forward}`LinearMap.IsFormalAdjoint.inner_sectionPrincipalSymbol_apply`: the identity above.
+* {forward}`LinearMap.IsFormalAdjoint.sectionPrincipalSymbol_eq_smul_adjoint`: the same identity as
+  an equality of linear maps,
+  $`\sigma_{\mathrm{geom}}(Q)(\xi) = (-1)^m \sigma_{\mathrm{geom}}(P)(\xi)^\dagger`.
 
 ## References
 
-* R. O. Wells, *Differential Analysis on Complex Manifolds*, 3rd ed., Springer GTM 65 (2008),
+* R. O. Wells, _Differential Analysis on Complex Manifolds_, 3rd ed., Springer GTM 65 (2008),
   Chapter IV, §2 (the symbol of the adjoint operator).
 -/
 
@@ -74,10 +83,13 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {μ : Measure M} [IsLocallyFiniteMeasure μ] [μ.IsOpenPosMeasure]
   {x : M} {m : ℕ}
 
-/-- **The principal symbol of a formal adjoint.** If the differential operator `Q : Γ(W) → Γ(V)`
-of order at most `m` is a formal adjoint of the differential operator `P : Γ(V) → Γ(W)` of order at
-most `m`, then at every interior point the geometric principal symbol of `Q` is `(-1) ^ m` times the
-fibrewise adjoint of that of `P`: `⟪σ_geom(P)(ξ) v, w⟫ = (-1) ^ m ⟪v, σ_geom(Q)(ξ) w⟫`. -/
+/-- *The principal symbol of a formal adjoint.* If the differential operator
+$`Q : \Gamma(W) \to \Gamma(V)` of order at most {lean}`m` is a formal adjoint of the differential
+operator $`P : \Gamma(V) \to \Gamma(W)` of order at most {lean}`m`, then at every interior point the
+geometric principal symbol of {lean}`Q` is $`(-1)^m` times the fibrewise adjoint of that of
+{lean}`P`:
+$`\langle \sigma_{\mathrm{geom}}(P)(\xi)\, v, w\rangle = (-1)^m \langle v, \sigma_{\mathrm{geom}}(Q)(\xi)\, w\rangle`.
+-/
 theorem IsFormalAdjoint.inner_sectionPrincipalSymbol_apply
     {P : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F', W⟯ m}
     {Q : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F', W⟯ Cₛ^∞⟮I; F, V⟯ m}
@@ -106,9 +118,10 @@ theorem IsFormalAdjoint.inner_sectionPrincipalSymbol_apply
     sectionPrincipalSymbol_mvfderiv, real_inner_smul_left, real_inner_smul_right, hC]
   simp [← mul_assoc, ← mul_pow]
 
-/-- **The principal symbol of a formal adjoint**, as a linear map: if `Q` is a formal adjoint of
-`P`, both of order at most `m`, then `σ_geom(Q)(ξ)` is `(-1) ^ m` times the adjoint of
-`σ_geom(P)(ξ)`, read as a continuous linear map between the finite-dimensional fibres. -/
+/-- *The principal symbol of a formal adjoint*, as a linear map: if {lean}`Q` is a formal adjoint of
+{lean}`P`, both of order at most {lean}`m`, then $`\sigma_{\mathrm{geom}}(Q)(\xi)` is $`(-1)^m`
+times the adjoint of $`\sigma_{\mathrm{geom}}(P)(\xi)`, read as a continuous linear map between the
+finite-dimensional fibres. -/
 theorem IsFormalAdjoint.sectionPrincipalSymbol_eq_smul_adjoint
     {P : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F', W⟯ m}
     {Q : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F', W⟯ Cₛ^∞⟮I; F, V⟯ m}

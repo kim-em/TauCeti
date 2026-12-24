@@ -11,43 +11,55 @@ public import TauCeti.Geometry.Manifold.ContMDiffMap.Basic
 public import TauCeti.Geometry.Manifold.ContMDiffMap.CompLeftLinearMap
 public import TauCeti.Geometry.Manifold.DifferentialOperator.ChartCompression.Section
 public import TauCeti.Geometry.Manifold.VectorBundle.Complexification
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sections of a complexified vector bundle, read in a chart and a frame
 
-Let `M` be a manifold modelled on `ℝⁿ`, `e` a chart of its maximal smooth atlas, `V` a smooth real
-vector bundle over `M` with a frame (trivialization) `t` over the chart source, and `b` a basis of
-the model fibre. This file reads the smooth sections of the complexification `ℂ ⊗ V` in the chart
-and the frame as functions on `ℝⁿ` with values in `ℂ^ι`, and pulls such functions back to sections
-of `ℂ ⊗ V`: the bundle forms of `OpenPartialHomeomorph.cutoffPushforwardSchwartz` and
-`OpenPartialHomeomorph.complexCutoffPullback`, built from the real
-`OpenPartialHomeomorph.sectionCutoffPullback` and `OpenPartialHomeomorph.sectionCutoffPushforward`.
+Let $`M` be a manifold modelled on $`\mathbb{R}^n`, $`e` a chart of its maximal smooth atlas, $`V` a
+smooth real vector bundle over $`M` with a frame (trivialization) $`t` over the chart source, and
+$`b` a basis of the model fibre. This file reads the smooth sections of the complexification
+$`\mathbb{C} \otimes V` in the chart and the frame as functions on $`\mathbb{R}^n` with values in
+$`\mathbb{C}^{\iota}`, and pulls such functions back to sections of $`\mathbb{C} \otimes V`: the
+bundle forms of
+{name (scope := "TauCeti.Geometry.Manifold.DifferentialOperator.ChartCompression.Schwartz")}`OpenPartialHomeomorph.cutoffPushforwardSchwartz`
+and {name}`OpenPartialHomeomorph.complexCutoffPullback`, built from the real
+{name}`OpenPartialHomeomorph.sectionCutoffPullback` and
+{name}`OpenPartialHomeomorph.sectionCutoffPushforward`.
 
-* A smooth function `h : ℝⁿ → ℂ^ι` and a real-linear functional `ℓ` on `ℂ`, such as the real or the
-  imaginary part, give the real section of `V` with frame coefficients `θ(e x) ℓ(h(e x))` along `b`
-  on the chart source, extended by zero
-  (`OpenPartialHomeomorph.sectionFrameCutoffPullback`). A real section vanishing off
-  `e⁻¹(supp ψ)` and with these coefficients on `e⁻¹(supp ψ)`, where `θ = 1`, is this section
-  (`OpenPartialHomeomorph.eq_sectionFrameCutoffPullback`).
-* The pullback of `h` through `θ` is the section of `ℂ ⊗ V` whose real and imaginary parts have the
-  frame coefficients `θ Re h` and `θ Im h` (`OpenPartialHomeomorph.sectionComplexCutoffPullback`).
-* The reading of a section `u` of `ℂ ⊗ V` through a cutoff `φ` is the Schwartz function
-  `φ · t(u ∘ e⁻¹)` with values in `ℂ^ι` whose components are the frame coefficients of the real and
-  imaginary parts of `u` (`OpenPartialHomeomorph.sectionComplexCutoffPushforwardSchwartz`).
-  Pulling it back through `θ`, with `θ = 1` on the support of `φ`, gives `(φ ∘ e) u` by
-`OpenPartialHomeomorph.sectionComplexCutoffPullback_sectionComplexCutoffPushforwardSchwartz_apply`,
-  so over a finite atlas whose cutoffs `φᵢ ∘ eᵢ` add up to `1` the readings of `u`, pulled back and
-  summed, give back `u`
-  (`TauCeti.sum_sectionComplexCutoffPullback_sectionComplexCutoffPushforwardSchwartz`).
+* A smooth function $`h : \mathbb{R}^n \to \mathbb{C}^{\iota}` and a real-linear functional
+  $`\mathcal{l}` on $`\mathbb{C}`, such as the real or the imaginary part, give the real section of
+  $`V` with frame coefficients $`\theta(e x) \mathcal{l}(h(e x))` along $`b` on the chart source,
+  extended by zero ({forward}`OpenPartialHomeomorph.sectionFrameCutoffPullback`). A real section
+  vanishing off $`e^{-1}(\operatorname{supp}(\psi))` and with these coefficients on
+  $`e^{-1}(\operatorname{supp}(\psi))`, where $`\theta = 1`, is this section
+  ({forward}`OpenPartialHomeomorph.eq_sectionFrameCutoffPullback`).
+* The pullback of $`h` through $`\theta` is the section of $`\mathbb{C} \otimes V` whose real and
+  imaginary parts have the frame coefficients $`\theta \operatorname{Re} h` and
+  $`\theta \operatorname{Im} h` ({forward}`OpenPartialHomeomorph.sectionComplexCutoffPullback`).
+* The reading of a section $`u` of $`\mathbb{C} \otimes V` through a cutoff $`\varphi` is the
+  Schwartz function $`\varphi \cdot t(u \circ e^{-1})` with values in $`\mathbb{C}^{\iota}` whose
+  components are the frame coefficients of the real and imaginary parts of $`u`
+  ({forward}`OpenPartialHomeomorph.sectionComplexCutoffPushforwardSchwartz`). Pulling it back
+  through $`\theta`, with $`\theta = 1` on the support of $`\varphi`, gives $`(\varphi \circ e) u`
+  by
+  {forward}`OpenPartialHomeomorph.sectionComplexCutoffPullback_sectionComplexCutoffPushforwardSchwartz_apply`,
+  so over a finite atlas whose cutoffs $`\varphi_i \circ e_i` add up to $`1` the readings of $`u`,
+  pulled back and summed, give back $`u`
+  ({forward}`TauCeti.sum_sectionComplexCutoffPullback_sectionComplexCutoffPushforwardSchwartz`).
 
 ## Main definitions
 
-* `OpenPartialHomeomorph.sectionFrameCutoffPullback`: a function with values in `ℂ^ι` on a chart,
-  composed with a real functional on `ℂ`, pulled back to a real section of `V`.
-* `OpenPartialHomeomorph.sectionComplexCutoffPullback`: a function with values in `ℂ^ι` on a chart
-  pulled back to a section of `ℂ ⊗ V`.
-* `OpenPartialHomeomorph.sectionComplexCutoffPushforwardSchwartz`: a section of `ℂ ⊗ V` read in a
-  chart and a frame, as a Schwartz function with values in `ℂ^ι`.
+* {forward}`OpenPartialHomeomorph.sectionFrameCutoffPullback`: a function with values in
+  $`\mathbb{C}^{\iota}` on a chart, composed with a real functional on $`\mathbb{C}`, pulled back to
+  a real section of $`V`.
+* {forward}`OpenPartialHomeomorph.sectionComplexCutoffPullback`: a function with values in
+  $`\mathbb{C}^{\iota}` on a chart pulled back to a section of $`\mathbb{C} \otimes V`.
+* {forward}`OpenPartialHomeomorph.sectionComplexCutoffPushforwardSchwartz`: a section of
+  $`\mathbb{C} \otimes V` read in a chart and a frame, as a Schwartz function with values in
+  $`\mathbb{C}^{\iota}`.
 -/
 
 public section
@@ -77,8 +89,8 @@ namespace OpenPartialHomeomorph
 /-! ### Real sections with given frame coefficients in a chart -/
 
 omit [FiniteDimensional ℝ F] in
-/-- At a point of the chart source, the real section with frame coefficients `θ g_j` along `b` reads
-in the frame as `θ(e x) • ∑ⱼ g_j(e x) • b j`. -/
+/-- At a point of the chart source, the real section with frame coefficients $`\theta g_j` along
+{lean}`b` reads in the frame as $`\theta(e(x)) \cdot \sum_j g_j(e(x)) \cdot b_j`. -/
 private theorem continuousLinearMapAt_sum_sectionCutoffPullback
     (θ : 𝓓(⟨e.target, e.open_target⟩, ℝ))
     (g : ι → C^∞⟮𝓘(ℝ, CoordinateSpace n), CoordinateSpace n; ℝ⟯)
@@ -90,8 +102,8 @@ private theorem continuousLinearMapAt_sum_sectionCutoffPullback
     t.continuousLinearMapAt_symmL (ht hx)]
 
 omit [FiniteDimensional ℝ F] in
-/-- At a point of the chart source, the coefficient along `b i` of the real section with frame
-coefficients `θ g_j` along `b` is `θ(e x) g_i(e x)`. -/
+/-- At a point of the chart source, the coefficient along {lean}`b i` of the real section with frame
+coefficients $`\theta g_j` along {lean}`b` is $`\theta(e x) g_i(e x)`. -/
 private theorem repr_continuousLinearMapAt_sum_sectionCutoffPullback
     (θ : 𝓓(⟨e.target, e.open_target⟩, ℝ))
     (g : ι → C^∞⟮𝓘(ℝ, CoordinateSpace n), CoordinateSpace n; ℝ⟯)
@@ -102,8 +114,9 @@ private theorem repr_continuousLinearMapAt_sum_sectionCutoffPullback
   rw [continuousLinearMapAt_sum_sectionCutoffPullback he t ht b θ g hx, b.repr_sum_self]
 
 omit [FiniteDimensional ℝ F] in
-/-- Off the compact set `e⁻¹(supp ψ)`, the real section with frame coefficients `θ g_j` vanishes
-near every point, if every `g_j` vanishes off the support of `ψ`. -/
+/-- Off the compact set $`e^{-1}(\operatorname{supp}(\psi))`, the real section with frame
+coefficients $`\theta g_j` vanishes near every point, if every $`g_j` vanishes off the support of
+{lean}`ψ`. -/
 private theorem eventually_sum_sectionCutoffPullback_eq_zero
     {ψ : 𝓓(⟨e.target, e.open_target⟩, ℝ)} (θ : 𝓓(⟨e.target, e.open_target⟩, ℝ))
     {g : ι → C^∞⟮𝓘(ℝ, CoordinateSpace n), CoordinateSpace n; ℝ⟯}
@@ -120,11 +133,12 @@ private theorem eventually_sum_sectionCutoffPullback_eq_zero
   · simp [ContMDiffSection.coe_sum, e.sectionCutoffPullback_apply_of_notMem he t ht _ _ _ hx's]
 
 include he ht in
-/-- **Real sections with frame coefficients given on a chart.** For a cutoff `θ` with compact
-support in the target of the chart `e`, a frame `t` of `V` over the chart source, a basis `b` of the
-model fibre and a real-linear functional `ℓ` on `ℂ` such as the real or the imaginary part, the
-real section of `V` with frame coefficients `θ(e x) ℓ(h(e x))` along `b` on the chart source,
-vanishing elsewhere, as a real-linear map in the smooth function `h : ℝⁿ → ℂ^ι`. -/
+/-- *Real sections with frame coefficients given on a chart.* For a cutoff {lean}`θ` with compact
+support in the target of the chart {lean}`e`, a frame {lean}`t` of {lean}`V` over the chart source,
+a basis {lean}`b` of the model fibre and a real-linear functional {lean}`ℓ` on $`\mathbb{C}` such as
+the real or the imaginary part, the real section of {lean}`V` with frame coefficients
+$`\theta(e x) \mathcal{l}(h(e x))` along {lean}`b` on the chart source, vanishing elsewhere, as a
+real-linear map in the smooth function $`h : \mathbb{R}^n \to \mathbb{C}^{\iota}`. -/
 def sectionFrameCutoffPullback (θ : 𝓓(⟨e.target, e.open_target⟩, ℝ))
     (ℓ : ℂ →L[ℝ] ℝ) : 𝒞ℂ →ₗ[ℝ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); F, V⟯ :=
   ∑ j, e.sectionCutoffPullback he t ht θ (b j) ∘ₗ
@@ -132,8 +146,8 @@ def sectionFrameCutoffPullback (θ : 𝓓(⟨e.target, e.open_target⟩, ℝ))
       (ℓ ∘L ContinuousLinearMap.proj j)
 
 omit [FiniteDimensional ℝ F] in
-/-- `sectionFrameCutoffPullback θ ℓ h` is the sum over `j` of the real sections with frame
-coefficients `θ ℓ(h_j)` along `b j`. -/
+/-- {lean}`e.sectionFrameCutoffPullback he t ht b θ ℓ h` is the sum over $`j` of the real sections
+with frame coefficients $`\theta \mathcal{l}(h_j)` along $`b_j`. -/
 theorem sectionFrameCutoffPullback_apply
     (θ : 𝓓(⟨e.target, e.open_target⟩, ℝ)) (ℓ : ℂ →L[ℝ] ℝ) (h : 𝒞ℂ) :
     e.sectionFrameCutoffPullback he t ht b θ ℓ h =
@@ -143,8 +157,8 @@ theorem sectionFrameCutoffPullback_apply
   simp [OpenPartialHomeomorph.sectionFrameCutoffPullback]
 
 omit [FiniteDimensional ℝ F] in
-/-- At a point of the chart source, the coefficient along `b i` of
-`sectionFrameCutoffPullback θ ℓ h` is `θ(e x) ℓ(h(e x)ᵢ)`. -/
+/-- At a point of the chart source, the coefficient along {lean}`b i` of
+{lean}`e.sectionFrameCutoffPullback he t ht b θ ℓ h` is $`\theta(e x) \mathcal{l}(h(e x)_i)`. -/
 theorem repr_continuousLinearMapAt_sectionFrameCutoffPullback_apply
     (θ : 𝓓(⟨e.target, e.open_target⟩, ℝ)) (ℓ : ℂ →L[ℝ] ℝ) (h : 𝒞ℂ) {x : M} (hx : x ∈ e.source)
     (i : ι) :
@@ -156,7 +170,7 @@ theorem repr_continuousLinearMapAt_sectionFrameCutoffPullback_apply
     ContinuousLinearMap.proj_apply]
 
 omit [FiniteDimensional ℝ F] in
-/-- Off the chart source, `sectionFrameCutoffPullback θ ℓ h` vanishes. -/
+/-- Off the chart source, {lean}`e.sectionFrameCutoffPullback he t ht b θ ℓ h` vanishes. -/
 theorem sectionFrameCutoffPullback_apply_of_notMem
     (θ : 𝓓(⟨e.target, e.open_target⟩, ℝ)) (ℓ : ℂ →L[ℝ] ℝ) (h : 𝒞ℂ) {x : M} (hx : x ∉ e.source) :
     e.sectionFrameCutoffPullback he t ht b θ ℓ h x = 0 := by
@@ -164,8 +178,9 @@ theorem sectionFrameCutoffPullback_apply_of_notMem
     e.sectionCutoffPullback_apply_of_notMem he t ht _ _ _ hx]
 
 omit [FiniteDimensional ℝ F] in
-/-- Off the compact set `e⁻¹(supp ψ)`, `sectionFrameCutoffPullback θ ℓ h` vanishes near every point,
-if `h` vanishes off the support of `ψ`. -/
+/-- Off the compact set $`e^{-1}(\operatorname{supp}(\psi))`,
+{lean}`e.sectionFrameCutoffPullback he t ht b θ ℓ h` vanishes near every point, if {lean}`h`
+vanishes off the support of {lean}`ψ`. -/
 theorem eventually_sectionFrameCutoffPullback_apply_eq_zero
     {ψ : 𝓓(⟨e.target, e.open_target⟩, ℝ)} (θ : 𝓓(⟨e.target, e.open_target⟩, ℝ)) (ℓ : ℂ →L[ℝ] ℝ)
     {h : 𝒞ℂ} (hh : ∀ y ∉ tsupport ψ, h y = 0) {x : M} (hx : x ∉ e.symm '' tsupport ψ) :
@@ -175,10 +190,12 @@ theorem eventually_sectionFrameCutoffPullback_apply_eq_zero
     (fun j y hy ↦ by simp [hh y hy]) hx
 
 omit [FiniteDimensional ℝ F] in
-/-- **Real sections determined by their coefficients on `e⁻¹(supp ψ)`.** If `θ = 1` on the support
-of `ψ` and `h` vanishes at the points of the chart source off `e⁻¹(supp ψ)`, then a real section of
-`V` vanishing off `e⁻¹(supp ψ)`, with coefficients `ℓ(h(y)ᵢ)` along `b i` at `e⁻¹ y` for
-`y ∈ supp ψ`, is `sectionFrameCutoffPullback θ ℓ h`. -/
+/-- *Real sections determined by their coefficients on $`e^{-1}(\operatorname{supp}(\psi))`.* If
+$`\theta = 1` on the support of {lean}`ψ` and {lean}`h` vanishes at the points of the chart source
+off $`e^{-1}(\operatorname{supp}(\psi))`, then a real section of {lean}`V` vanishing off
+$`e^{-1}(\operatorname{supp}(\psi))`, with coefficients $`\mathcal{l}(h(y)_i)` along $`b_i` at
+$`e^{-1} y` for $`y \in \operatorname{supp}(\psi)`, is
+{lean}`e.sectionFrameCutoffPullback he t ht b θ ℓ h`. -/
 theorem eq_sectionFrameCutoffPullback
     {ψ θ : 𝓓(⟨e.target, e.open_target⟩, ℝ)} (hθψ : ∀ x ∈ tsupport ψ, θ x = 1) (ℓ : ℂ →L[ℝ] ℝ)
     {h : 𝒞ℂ} {S : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); F, V⟯}
@@ -208,7 +225,7 @@ theorem eq_sectionFrameCutoffPullback
 
 end OpenPartialHomeomorph
 
-/-! ### Pulling functions on a chart back to sections of `ℂ ⊗ V` -/
+/-! ### Pulling functions on a chart back to sections of $`\mathbb{C} \otimes V` -/
 
 section Complexification
 
@@ -223,12 +240,14 @@ local notation "Γℂ" => Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); Complexificat
 namespace OpenPartialHomeomorph
 
 include he ht in
-/-- **Pulling a function on a chart back to a section of `ℂ ⊗ V`.** For a cutoff `θ` with compact
-support in the target of the chart `e`, a frame `t` of `V` over the chart source and a basis `b` of
-the model fibre, the smooth section of the complexification `ℂ ⊗ V` whose real and imaginary parts
-have the coefficients `θ(e x) Re h(e x)` and `θ(e x) Im h(e x)` in the frame along `b`, on the chart
-source, and which vanishes elsewhere, as a real-linear map in the smooth function `h : ℝⁿ → ℂ^ι`.
-It is the bundle form of `OpenPartialHomeomorph.complexCutoffPullback`. -/
+/-- *Pulling a function on a chart back to a section of $`\mathbb{C} \otimes V`.* For a cutoff
+{lean}`θ` with compact support in the target of the chart {lean}`e`, a frame {lean}`t` of {lean}`V`
+over the chart source and a basis {lean}`b` of the model fibre, the smooth section of the
+complexification $`\mathbb{C} \otimes V` whose real and imaginary parts have the coefficients
+$`\theta(e x) \operatorname{Re} h(e x)` and $`\theta(e x) \operatorname{Im} h(e x)` in the frame
+along {lean}`b`, on the chart source, and which vanishes elsewhere, as a real-linear map in the
+smooth function $`h : \mathbb{R}^n \to \mathbb{C}^{\iota}`. It is the bundle form of
+{name}`OpenPartialHomeomorph.complexCutoffPullback`. -/
 def sectionComplexCutoffPullback
     (θ : 𝓓(⟨e.target, e.open_target⟩, ℝ)) : 𝒞ℂ →ₗ[ℝ] Γℂ :=
   ContMDiffSection.oneTmulLinearMap 𝓘(ℝ, CoordinateSpace n) F ∞ V ∘ₗ
@@ -237,8 +256,9 @@ def sectionComplexCutoffPullback
       e.sectionFrameCutoffPullback he t ht b θ Complex.imCLM
 
 omit [FiniteDimensional ℝ F] in
-/-- The pullback of `h` is `1 ⊗ S_re + i ⊗ S_im`, with `S_re` and `S_im` the real sections with
-frame coefficients `θ Re h` and `θ Im h`. -/
+/-- The pullback of {lean}`h` is $`1 \otimes S_{\mathrm{re}} + i \otimes S_{\mathrm{im}}`, with
+$`S_{\mathrm{re}}` and $`S_{\mathrm{im}}` the real sections with frame coefficients
+$`\theta \operatorname{Re} h` and $`\theta \operatorname{Im} h`. -/
 theorem sectionComplexCutoffPullback_apply
     (θ : 𝓓(⟨e.target, e.open_target⟩, ℝ)) (h : 𝒞ℂ) :
     e.sectionComplexCutoffPullback he t ht b θ h =
@@ -249,7 +269,8 @@ theorem sectionComplexCutoffPullback_apply
   (rfl)
 
 omit [FiniteDimensional ℝ F] in
-/-- The real part of the pullback of `h` is the real section with frame coefficients `θ Re h`. -/
+/-- The real part of the pullback of {lean}`h` is the real section with frame coefficients
+$`\theta \operatorname{Re} h`. -/
 @[simp]
 theorem realPartLinearMap_sectionComplexCutoffPullback
     (θ : 𝓓(⟨e.target, e.open_target⟩, ℝ)) (h : 𝒞ℂ) :
@@ -259,8 +280,8 @@ theorem realPartLinearMap_sectionComplexCutoffPullback
   simp [OpenPartialHomeomorph.sectionComplexCutoffPullback_apply]
 
 omit [FiniteDimensional ℝ F] in
-/-- The imaginary part of the pullback of `h` is the real section with frame coefficients
-`θ Im h`. -/
+/-- The imaginary part of the pullback of {lean}`h` is the real section with frame coefficients
+$`\theta \operatorname{Im} h`. -/
 @[simp]
 theorem imaginaryPartLinearMap_sectionComplexCutoffPullback
     (θ : 𝓓(⟨e.target, e.open_target⟩, ℝ)) (h : 𝒞ℂ) :
@@ -270,8 +291,8 @@ theorem imaginaryPartLinearMap_sectionComplexCutoffPullback
   simp [OpenPartialHomeomorph.sectionComplexCutoffPullback_apply]
 
 omit [FiniteDimensional ℝ F] in
-/-- On the chart source, the real part of the pullback of `h` through `θ` has the frame
-coefficients `θ(e x) Re h(e x)` along `b`. -/
+/-- On the chart source, the real part of the pullback of {lean}`h` through {lean}`θ` has the frame
+coefficients $`\theta(e x) \operatorname{Re} h(e x)` along {lean}`b`. -/
 theorem realPart_sectionComplexCutoffPullback_apply_of_mem
     (θ : 𝓓(⟨e.target, e.open_target⟩, ℝ)) (h : 𝒞ℂ) {x : M} (hx : x ∈ e.source) :
     realPart (V x) (e.sectionComplexCutoffPullback he t ht b θ h x) =
@@ -281,8 +302,8 @@ theorem realPart_sectionComplexCutoffPullback_apply_of_mem
   simp [ContMDiffSection.coe_sum, e.sectionCutoffPullback_apply_of_mem he t ht _ _ _ hx]
 
 omit [FiniteDimensional ℝ F] in
-/-- On the chart source, the imaginary part of the pullback of `h` through `θ` has the frame
-coefficients `θ(e x) Im h(e x)` along `b`. -/
+/-- On the chart source, the imaginary part of the pullback of {lean}`h` through {lean}`θ` has the
+frame coefficients $`\theta(e x) \operatorname{Im} h(e x)` along {lean}`b`. -/
 theorem imaginaryPart_sectionComplexCutoffPullback_apply_of_mem
     (θ : 𝓓(⟨e.target, e.open_target⟩, ℝ)) (h : 𝒞ℂ) {x : M} (hx : x ∈ e.source) :
     imaginaryPart (V x) (e.sectionComplexCutoffPullback he t ht b θ h x) =
@@ -293,7 +314,7 @@ theorem imaginaryPart_sectionComplexCutoffPullback_apply_of_mem
   simp [ContMDiffSection.coe_sum, e.sectionCutoffPullback_apply_of_mem he t ht _ _ _ hx]
 
 omit [FiniteDimensional ℝ F] in
-/-- Off the chart source, the pullback of `h` through `θ` vanishes. -/
+/-- Off the chart source, the pullback of {lean}`h` through {lean}`θ` vanishes. -/
 theorem sectionComplexCutoffPullback_apply_of_notMem
     (θ : 𝓓(⟨e.target, e.open_target⟩, ℝ)) (h : 𝒞ℂ) {x : M} (hx : x ∉ e.source) :
     e.sectionComplexCutoffPullback he t ht b θ h x = 0 := by
@@ -301,11 +322,14 @@ theorem sectionComplexCutoffPullback_apply_of_notMem
     OpenPartialHomeomorph.sectionFrameCutoffPullback_apply_of_notMem he t ht b θ _ h hx]
 
 include he ht in
-/-- **Reading a section of `ℂ ⊗ V` in a chart and a frame.** For a cutoff `φ` with compact support
-in the target of the chart `e`, a frame `t` of `V` over the chart source and a basis `b` of the
-model fibre, the Schwartz function on `ℝⁿ` with values in `ℂ^ι` whose `j`-th component at `y` is
-`φ(y) (b_j*(t(Re u(e⁻¹ y))) + i b_j*(t(Im u(e⁻¹ y))))`, as a real-linear map in the section `u` of
-`ℂ ⊗ V`. It is the bundle form of `OpenPartialHomeomorph.cutoffPushforwardSchwartz`. -/
+/-- *Reading a section of $`\mathbb{C} \otimes V` in a chart and a frame.* For a cutoff {lean}`φ`
+with compact support in the target of the chart {lean}`e`, a frame {lean}`t` of {lean}`V` over the
+chart source and a basis {lean}`b` of the model fibre, the Schwartz function on $`\mathbb{R}^n` with
+values in $`\mathbb{C}^{\iota}` whose $`j`-th component at $`y` is
+$`\varphi(y) \left(b_j^*(t(\operatorname{Re}(u(e^{-1}(y))))) + i\, b_j^*(t(\operatorname{Im}(u(e^{-1}(y)))))\right)`,
+as a real-linear map in the section $`u` of $`\mathbb{C} \otimes V`. It is the bundle form of
+{name (scope := "TauCeti.Geometry.Manifold.DifferentialOperator.ChartCompression.Schwartz")}`OpenPartialHomeomorph.cutoffPushforwardSchwartz`.
+-/
 def sectionComplexCutoffPushforwardSchwartz
     (φ : 𝓓(⟨e.target, e.open_target⟩, ℝ)) : Γℂ →ₗ[ℝ] 𝓢(CoordinateSpace n, ι → ℂ) where
   toFun u := HasCompactSupport.toSchwartzMap
@@ -344,9 +368,10 @@ theorem sectionComplexCutoffPushforwardSchwartz_apply
           (imaginaryPart (V (e.symm y)) (u (e.symm y)))) : ℝ) : ℂ) := by
   simp [OpenPartialHomeomorph.sectionComplexCutoffPushforwardSchwartz]
 
-/-- **Pulling back the reading of a section.** If `θ = 1` on the support of `φ`, pulling back
-through `θ` the reading `φ · t(u ∘ e⁻¹)` of a section `u` of `ℂ ⊗ V` in the chart and the frame
-gives `(φ ∘ e) u`, where `φ ∘ e` is extended by `0` off the chart source. -/
+/-- *Pulling back the reading of a section.* If $`\theta = 1` on the support of {lean}`φ`, pulling
+back through {lean}`θ` the reading $`\varphi \cdot t(u \circ e^{-1})` of a section {lean}`u` of
+$`\mathbb{C} \otimes V` in the chart and the frame gives $`(\varphi \circ e) u`, where
+$`\varphi \circ e` is extended by $`0` off the chart source. -/
 theorem sectionComplexCutoffPullback_sectionComplexCutoffPushforwardSchwartz_apply
     {φ θ : 𝓓(⟨e.target, e.open_target⟩, ℝ)} (hθφ : ∀ x ∈ tsupport φ, θ x = 1) (u : Γℂ) (x : M) :
     e.sectionComplexCutoffPullback he t ht b θ
@@ -380,10 +405,12 @@ end OpenPartialHomeomorph
 
 namespace TauCeti
 
-/-- **The readings of a section, pulled back and summed over a partition.** Let `φᵢ` be cutoffs in
-charts `eᵢ`, over whose sources `V` has frames `tᵢ`, such that the readings `φᵢ ∘ eᵢ` on `M` add up
-to `1`, and `θᵢ = 1` on the support of `φᵢ`. Then pulling back through `θᵢ` the readings
-`φᵢ · tᵢ(u ∘ eᵢ⁻¹)` of a section `u` of `ℂ ⊗ V` and summing over `i` gives back `u`. -/
+/-- *The readings of a section, pulled back and summed over a partition.* Let $`\varphi_i` be
+cutoffs in charts $`e_i`, over whose sources {lean}`V` has frames $`t_i`, such that the readings
+$`\varphi_i \circ e_i` on {lean}`M` add up to $`1`, and $`\theta_i = 1` on the support of
+$`\varphi_i`. Then pulling back through $`\theta_i` the readings
+$`\varphi_i \cdot t_i(u \circ e_i^{-1})` of a section {lean}`u` of $`\mathbb{C} \otimes V` and
+summing over $`i` gives back {lean}`u`. -/
 theorem sum_sectionComplexCutoffPullback_sectionComplexCutoffPushforwardSchwartz {κ : Type*}
     [Fintype κ] {e : κ → OpenPartialHomeomorph M (CoordinateSpace n)}
     (he : ∀ i, e i ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M)

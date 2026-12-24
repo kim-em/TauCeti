@@ -8,51 +8,57 @@ module
 public import TauCeti.Geometry.Manifold.DifferentialForm.Flow.Family
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.Topology
 import TauCeti.Geometry.Manifold.ContMDiff.ParametricIntegral.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth families of forms are differentiable curves of sections
 
-A smooth form `α` on `ℝ × M` represents the time-dependent family of its slices
-`α_t = ι_t^* α`, and its time derivative `∂_t α` (`TauCeti.SmoothForm.timeDeriv`) represents their
-velocities: at every point `x`, `d/dt (α_t)ₓ = ((∂_t α)_t)ₓ`
-(`TauCeti.SmoothForm.hasDerivAt_mpullback_prodMk_timeDeriv`). This file upgrades this pointwise
-statement to the `C^∞` topology `ContMDiffSection.frameTopology` of the smooth sections of the
-form bundle: the difference quotients `(α_u - α_t) / (u - t)` converge to `(∂_t α)_t` uniformly
-on compact sets of chart coordinates together with all their chart derivatives, in any family of
-frames (`TauCeti.SmoothForm.tendsto_slope_toContMDiffSection_mpullback_prodMk`). In particular the
+A smooth form $`\alpha` on $`\mathbb{R} \times M` represents the time-dependent family of its slices
+$`\alpha_t = \iota_t^* \alpha`, and its time derivative $`\partial_t \alpha`
+({name}`TauCeti.SmoothForm.timeDeriv`) represents their velocities: at every point $`x`,
+$`\frac{d}{dt} (\alpha_t)_x = ((\partial_t \alpha)_t)_x`
+({name}`TauCeti.SmoothForm.hasDerivAt_mpullback_prodMk_timeDeriv`). This file upgrades this
+pointwise statement to the $`C^{\infty}` topology {name}`ContMDiffSection.frameTopology` of the
+smooth sections of the form bundle: the difference quotients $`(\alpha_u - \alpha_t) / (u - t)`
+converge to $`(\partial_t \alpha)_t` uniformly on compact sets of chart coordinates together with
+all their chart derivatives, in any family of frames
+({forward}`TauCeti.SmoothForm.tendsto_slope_toContMDiffSection_mpullback_prodMk`). In particular the
 slices form a continuous curve of sections
-(`TauCeti.SmoothForm.continuous_toContMDiffSection_mpullback_prodMk`).
+({forward}`TauCeti.SmoothForm.continuous_toContMDiffSection_mpullback_prodMk`).
 
-Consequently every continuous linear operator `T` on smooth sections, such as a pseudodifferential
+Consequently every continuous linear operator $`T` on smooth sections, such as a pseudodifferential
 operator on a compact manifold, maps the curve of slices to a curve whose difference quotients
-converge to `T ((∂_t α)_t)`
-(`TauCeti.SmoothForm.tendsto_slope_comp_toContMDiffSection_mpullback_prodMk`). This is the step of
-Moser's argument that differentiates the primitives `S (∂_t ω_t)` chosen by a continuous linear
-right inverse `S` of the exterior derivative with respect to the time.
+converge to $`T((\partial_t \alpha)_t)`
+({forward}`TauCeti.SmoothForm.tendsto_slope_comp_toContMDiffSection_mpullback_prodMk`). This is the
+step of Moser's argument that differentiates the primitives $`S(\partial_t \omega_t)` chosen by a
+continuous linear right inverse $`S` of the exterior derivative with respect to the time.
 
 The proof writes the difference quotient as an average of velocities,
 
-`(α_u - α_t) / (u - t) = ∫₀¹ (∂_t α)_{t + s (u - t)} ds`,
+$`(\alpha_u - \alpha_t) / (u - t) = \int_0^1 (\partial_t \alpha)_{t + s (u - t)} \, ds`,
 
-by the fundamental theorem of calculus at each point. The right-hand side is defined for every `u`
-and equals `(∂_t α)_t` at `u = t`. It is a jointly smooth family of sections of `(u, x)`: in a
-trivialization of the form bundle the fibre coordinate is continuous linear on each fibre, so it
-commutes with the integral, and integrals over a compact interval of smooth families are smooth
-(`IsCompact.contMDiffAt_parametric_setIntegral`). So it is a continuous curve in the `C^∞` topology
-(`ContMDiffSection.continuous_frameTopology_of_contMDiff`).
+by the fundamental theorem of calculus at each point. The right-hand side is defined for every $`u`
+and equals $`(\partial_t \alpha)_t` at $`u = t`. It is a jointly smooth family of sections of
+$`(u, x)`: in a trivialization of the form bundle the fibre coordinate is continuous linear on each
+fibre, so it commutes with the integral, and integrals over a compact interval of smooth families
+are smooth ({name}`IsCompact.contMDiffAt_parametric_setIntegral`). So it is a continuous curve in
+the $`C^{\infty}` topology ({name}`ContMDiffSection.continuous_frameTopology_of_contMDiff`).
 
 ## Main results
 
-* `TauCeti.SmoothForm.continuous_toContMDiffSection_mpullback_prodMk`: the slices of a smooth form
-  on `ℝ × M` form a continuous curve in the `C^∞` topology.
-* `TauCeti.SmoothForm.tendsto_slope_toContMDiffSection_mpullback_prodMk`: the difference quotients
-  of the slices converge to the slice of the time derivative in the `C^∞` topology.
-* `TauCeti.SmoothForm.tendsto_slope_comp_toContMDiffSection_mpullback_prodMk`: the same for the
-  image of the slices under a continuous linear operator.
+* {forward}`TauCeti.SmoothForm.continuous_toContMDiffSection_mpullback_prodMk`: the slices of a
+  smooth form on $`\mathbb{R} \times M` form a continuous curve in the $`C^{\infty}` topology.
+* {forward}`TauCeti.SmoothForm.tendsto_slope_toContMDiffSection_mpullback_prodMk`: the difference
+  quotients of the slices converge to the slice of the time derivative in the $`C^{\infty}`
+  topology.
+* {forward}`TauCeti.SmoothForm.tendsto_slope_comp_toContMDiffSection_mpullback_prodMk`: the same for
+  the image of the slices under a continuous linear operator.
 
 ## References
 
-* D. McDuff, D. Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford, 2017, Section 3.2
+* D. McDuff, D. Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford, 2017, Section 3.2
   (Moser's argument for a smooth family of cohomologous symplectic forms, which needs primitives
   depending smoothly on the time).
 -/
@@ -73,7 +79,7 @@ variable {E H M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F] {k : ℕ}
 
-/-- The value at `x` of the slice `β_w = ι_w^* β`, read in the model fibre. -/
+/-- The value at {lean}`x` of the slice $`\beta_w = \iota_w^* \beta`, read in the model fibre. -/
 private def sliceValue (β : SmoothForm (𝓘(ℝ, ℝ).prod I) (ℝ × M) F k) (w : ℝ) (x : M) :
     E [⋀^Fin k]→L[ℝ] F :=
   (SmoothForm.mpullback (Prod.mk w) (contMDiff_const.prodMk contMDiff_id) β).val x
@@ -84,8 +90,8 @@ private theorem continuous_sliceValue (β : SmoothForm (𝓘(ℝ, ℝ).prod I) (
     Continuous fun w ↦ sliceValue β w x :=
   continuous_iff_continuousAt.2 fun w ↦ (β.hasDerivAt_mpullback_prodMk_timeDeriv w x).continuousAt
 
-/-- The average `∫₀¹ (β_{t + s (u - t)})ₓ ds` of the slices of `β` along the segment from `t` to
-`u`. -/
+/-- The average $`\int_0^1 (\beta_{t + s (u - t)})_x \, ds` of the slices of {lean}`β` along the
+segment from {lean}`t` to {lean}`u`. -/
 private def averageSlice (β : SmoothForm (𝓘(ℝ, ℝ).prod I) (ℝ × M) F k) (t u : ℝ) (x : M) :
     E [⋀^Fin k]→L[ℝ] F :=
   ∫ s in (0 : ℝ)..1, sliceValue β (t + s * (u - t)) x
@@ -143,8 +149,9 @@ private theorem averageSlice_self (β : SmoothForm (𝓘(ℝ, ℝ).prod I) (ℝ 
     (x : M) : averageSlice β t t x = sliceValue β t x := by
   simp [averageSlice]
 
-/-- **Difference quotients are averages of velocities**:
-`(u - t) • ∫₀¹ ((∂_t α)_{t + s (u - t)})ₓ ds = (α_u)ₓ - (α_t)ₓ`. -/
+/-- *Difference quotients are averages of velocities*:
+$`(u - t) \cdot \int_0^1 ((\partial_t \alpha)_{t + s (u - t)})_x \, ds = (\alpha_u)_x - (\alpha_t)_x`.
+-/
 private theorem smul_averageSlice_timeDeriv (α : SmoothForm (𝓘(ℝ, ℝ).prod I) (ℝ × M) F k)
     (t u : ℝ) (x : M) :
     (u - t) • averageSlice α.timeDeriv t u x = sliceValue α u x - sliceValue α t x := by
@@ -172,8 +179,8 @@ variable {ι : Type*}
   (hU : ∀ i, (U i : Set M) ⊆ (e i).baseSet)
 
 omit [I.Boundaryless] [CompleteSpace F] in
-/-- **The slices of a smooth form on `ℝ × M` form a continuous curve in the `C^∞` topology** of
-any family of frames of the form bundle. -/
+/-- *The slices of a smooth form on $`\mathbb{R} \times M` form a continuous curve in the
+$`C^{\infty}` topology* of any family of frames of the form bundle. -/
 theorem continuous_toContMDiffSection_mpullback_prodMk
     (α : SmoothForm (𝓘(ℝ, ℝ).prod I) (ℝ × M) F k) :
     letI := frameTopology (I := I) (n := ∞) e U hU
@@ -183,10 +190,10 @@ theorem continuous_toContMDiffSection_mpullback_prodMk
     simpa only [SmoothBundleForm.toContMDiffSection_apply] using
       SmoothForm.contMDiff_mpullback_prodMk α
 
-/-- **The slices of a smooth form on `ℝ × M` are differentiable in the `C^∞` topology.** The
-difference quotients `(α_u - α_t) / (u - t)` of the slices converge, as `u → t`, to the slice
-`(∂_t α)_t` of the time derivative, in the `C^∞` topology of any family of frames of the form
-bundle. -/
+/-- *The slices of a smooth form on $`\mathbb{R} \times M` are differentiable in the $`C^{\infty}`
+topology.* The difference quotients $`(\alpha_u - \alpha_t) / (u - t)` of the slices converge, as
+$`u \to t`, to the slice $`(\partial_t \alpha)_t` of the time derivative, in the $`C^{\infty}`
+topology of any family of frames of the form bundle. -/
 theorem tendsto_slope_toContMDiffSection_mpullback_prodMk
     (α : SmoothForm (𝓘(ℝ, ℝ).prod I) (ℝ × M) F k) (t : ℝ) :
     letI := frameTopology (I := I) (n := ∞) e U hU
@@ -215,10 +222,10 @@ theorem tendsto_slope_toContMDiffSection_mpullback_prodMk
     SmoothBundleForm.toContMDiffSection_apply]
   exact ((inv_smul_eq_iff₀ hut).2 (smul_averageSlice_timeDeriv α t u x).symm).symm
 
-/-- **Continuous linear operators preserve the differentiability of the slices.** If `T` is a
-linear map from the smooth sections of the form bundle to a topological vector space, continuous
-for the `C^∞` topology of some family of frames, then the difference quotients of `u ↦ T α_u`
-converge to `T (∂_t α)_t`. -/
+/-- *Continuous linear operators preserve the differentiability of the slices.* If {lean}`T` is a
+linear map from the smooth sections of the form bundle to a topological vector space, continuous for
+the $`C^{\infty}` topology of some family of frames, then the difference quotients of
+$`u \mapsto T \alpha_u` converge to $`T (\partial_t \alpha)_t`. -/
 theorem tendsto_slope_comp_toContMDiffSection_mpullback_prodMk {W : Type*} [AddCommGroup W]
     [Module ℝ W] [TopologicalSpace W]
     (T : Cₛ^∞⟮I; E [⋀^Fin k]→L[ℝ] F,

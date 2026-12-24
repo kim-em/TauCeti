@@ -9,59 +9,65 @@ public import TauCeti.Geometry.Manifold.DifferentialOperator.Elliptic
 
 import TauCeti.Geometry.Manifold.MFDeriv.Localized
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Extension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Naturality of the principal symbol under pullback of sections
 
-Let `V` and `W` be smooth real vector bundles over a finite-dimensional Hausdorff manifold `M`,
-with `V` of finite rank, and let `P : Γ(V) → Γ(W)` be a differential operator of order at most
-`m`. Let `g : N → M` be a smooth map, and let `P' : Γ(g*V) → Γ(g*W)` be a differential operator of
-order at most `m` between the sections of the pullback bundles which is intertwined with `P` by
-the pullback of sections:
+Let $`V` and $`W` be smooth real vector bundles over a finite-dimensional Hausdorff manifold $`M`,
+with $`V` of finite rank, and let $`P : \Gamma(V) \to \Gamma(W)` be a differential operator of order
+at most $`m`. Let $`g : N \to M` be a smooth map, and let
+$`P' : \Gamma(g\cdot V) \to \Gamma(g\cdot W)` be a differential operator of order at most $`m`
+between the sections of the pullback bundles which is intertwined with $`P` by the pullback of
+sections:
 
-`P' (s ∘ g) = (P s) ∘ g` for every smooth section `s` of `V`.
+$`P' (s \circ g) = (P s) \circ g` for every smooth section $`s` of $`V`.
 
-Since `(f s) ∘ g = (f ∘ g) (s ∘ g)`, the iterated commutators of `P'` with the pulled back functions
-`f ∘ g` are the pullbacks of the iterated commutators of `P` with the functions `f`
-(`TauCeti.commutatorSymbol_apply_of_intertwining`). As `d(f ∘ g)_y = df_{g y} ∘ dg_y`, this says
-that at an interior point `y` of `N` whose image `g y` is interior, the commutator symbols satisfy
+Since $`(f s) \circ g = (f \circ g) (s \circ g)`, the iterated commutators of $`P'` with the pulled
+back functions $`f \circ g` are the pullbacks of the iterated commutators of $`P` with the functions
+$`f` ({name}`TauCeti.commutatorSymbol_apply_of_intertwining`). As
+$`d(f \circ g)_y = df_{g y} \circ dg_y`, this says that at an interior point $`y` of $`N` whose
+image $`g(y)` is interior, the commutator symbols satisfy
 
-`σ(P')_y(η₁ ∘ dg_y, …, ηₘ ∘ dg_y) = σ(P)_{g y}(η₁, …, ηₘ) : V_{g y} → W_{g y}`
+$`\sigma(P')_y(\eta_1 \circ dg_y, \ldots, \eta_m \circ dg_y) = \sigma(P)_{g y}(\eta_1, \ldots, \eta_m) : V_{g y} \to W_{g y}`
 
-for all covectors `ηᵢ` at `g y`, the fibres of `g*V` and `g*W` at `y` being those of `V` and `W`
-at `g y` (`TauCeti.sectionCommutatorSymbol_comp_mfderiv_of_intertwining`), and likewise for the
-principal symbols (`TauCeti.sectionPrincipalSymbol_comp_mfderiv_of_intertwining`). No condition
-on `g` is needed. When `g` is a local diffeomorphism at `y`, for instance a diffeomorphism or the
-inclusion of an open subset, every covector at `y` is of the form `η ∘ dg_y`, so the principal
-symbol of `P'` at `y` is determined:
+for all covectors $`\eta_i` at $`g(y)`, the fibres of $`g\cdot V` and $`g\cdot W` at $`y` being those
+of $`V` and $`W` at $`g(y)` ({forward}`TauCeti.sectionCommutatorSymbol_comp_mfderiv_of_intertwining`),
+and likewise for the principal symbols
+({forward}`TauCeti.sectionPrincipalSymbol_comp_mfderiv_of_intertwining`). No condition on $`g` is
+needed. When $`g` is a local diffeomorphism at $`y`, for instance a diffeomorphism or the inclusion
+of an open subset, every covector at $`y` is of the form $`\eta \circ dg_y`, so the principal symbol
+of $`P'` at $`y` is determined:
 
-`σ(P')_y(ξ) = σ(P)_{g y}(ξ ∘ (dg_y)⁻¹)`
+$`\sigma(P')_y(\xi) = \sigma(P)_{g y}(\xi \circ (dg_y)^{-1})`
 
-(`TauCeti.sectionPrincipalSymbol_eq_comp_symm_of_intertwining`). In particular, provided `y` and
-`g y` are both interior or both boundary points, `P'` is elliptic at `y` exactly when `P` is
-elliptic at `g y` (`TauCeti.isSectionEllipticAt_iff_of_intertwining`).
+({forward}`TauCeti.sectionPrincipalSymbol_eq_comp_symm_of_intertwining`). In particular, provided
+$`y` and $`g(y)` are both interior or both boundary points, $`P'` is elliptic at $`y` exactly when
+$`P` is elliptic at $`g(y)` ({forward}`TauCeti.isSectionEllipticAt_iff_of_intertwining`).
 
-Typical instances of `P'` are the transport `s' ↦ (P (s' ∘ g⁻¹)) ∘ g` of `P` along a
-diffeomorphism `g`, the restriction of `P` to an open subset, and the lift of `P` along a smooth
-covering map that is a local diffeomorphism. The intertwining relation is all that the
+Typical instances of $`P'` are the transport $`s' \mapsto (P (s' \circ g^{-1})) \circ g` of $`P`
+along a diffeomorphism $`g`, the restriction of $`P` to an open subset, and the lift of $`P` along a
+smooth covering map that is a local diffeomorphism. The intertwining relation is all that the
 statements use. The scalar analogue for functions, with conjugation by a diffeomorphism, is
-`TauCeti.smoothPrincipalSymbol_conjDifferentialOperators`.
+{name}`TauCeti.smoothPrincipalSymbol_conjDifferentialOperators`.
 
 ## Main results
 
-* `TauCeti.sectionCommutatorSymbol_comp_mfderiv_of_intertwining`,
-  `TauCeti.sectionPrincipalSymbol_comp_mfderiv_of_intertwining`: naturality of the commutator and
-  principal symbols under pullback along a smooth map.
-* `TauCeti.sectionPrincipalSymbol_eq_comp_symm_of_intertwining`: for a local diffeomorphism, the
-  principal symbol of the pulled back operator at every covector.
-* `TauCeti.isSectionEllipticAt_iff_of_intertwining`: ellipticity is preserved and reflected by
-  pullback along a local diffeomorphism.
+* {forward}`TauCeti.sectionCommutatorSymbol_comp_mfderiv_of_intertwining`,
+  {forward}`TauCeti.sectionPrincipalSymbol_comp_mfderiv_of_intertwining`: naturality of the
+  commutator and principal symbols under pullback along a smooth map.
+* {forward}`TauCeti.sectionPrincipalSymbol_eq_comp_symm_of_intertwining`: for a local
+  diffeomorphism, the principal symbol of the pulled back operator at every covector.
+* {forward}`TauCeti.isSectionEllipticAt_iff_of_intertwining`: ellipticity is preserved and reflected
+  by pullback along a local diffeomorphism.
 
 ## References
 
-* I. Kolář, P. W. Michor, J. Slovák, *Natural Operations in Differential Geometry*, Springer,
+* I. Kolář, P. W. Michor, J. Slovák, _Natural Operations in Differential Geometry_, Springer,
   1993, §19 (linear differential operators between vector bundles and their symbols).
-* R. O. Wells, *Differential Analysis on Complex Manifolds*, 3rd ed., Springer GTM 65 (2008),
+* R. O. Wells, _Differential Analysis on Complex Manifolds_, 3rd ed., Springer GTM 65 (2008),
   Chapter IV, §2 (the symbol of a differential operator).
 -/
 
@@ -94,11 +100,11 @@ variable (g : C^∞⟮J, N; I, M⟯) {m : ℕ}
   {P' : differentialOperators ℝ C^∞⟮J, N; ℝ⟯ Cₛ^∞⟮J; F, (ContinuousMap.ofClass g) *ᵖ V⟯
     Cₛ^∞⟮J; F', (ContinuousMap.ofClass g) *ᵖ W⟯ m}
 
-/-- **Naturality of the commutator symbol under pullback.** Let `g : N → M` be a smooth map and
-let `P'` be an operator between the sections of the pullback bundles with
-`P' (s ∘ g) = (P s) ∘ g` for every smooth section `s`. At an interior point `y` with `g y`
-interior, the commutator symbol of `P'` on the pullbacks `ηᵢ ∘ dg_y` of covectors at `g y` is the
-commutator symbol of `P` on the covectors `ηᵢ`. -/
+/-- *Naturality of the commutator symbol under pullback.* Let $`g : N \to M` be a smooth map and let
+{lean}`P'` be an operator between the sections of the pullback bundles with
+$`P' (s \circ g) = (P s) \circ g` for every smooth section $`s`. At an interior point {lean}`y` with
+{lean}`g y` interior, the commutator symbol of {lean}`P'` on the pullbacks $`\eta_i \circ dg_y` of
+covectors at {lean}`g y` is the commutator symbol of {lean}`P` on the covectors $`\eta_i`. -/
 theorem sectionCommutatorSymbol_comp_mfderiv_of_intertwining {y : N} (hy : J.IsInteriorPoint y)
     (hx : I.IsInteriorPoint (g y))
     (h : ∀ s, (P' : Cₛ^∞⟮J; F, (ContinuousMap.ofClass g) *ᵖ V⟯ →ₗ[ℝ] _) (s.pullback g) =
@@ -131,9 +137,9 @@ theorem sectionCommutatorSymbol_comp_mfderiv_of_intertwining {y : N} (hy : J.IsI
   rw [ContMDiffSection.evalLinearMap_apply]
   exact h1.trans (sectionCommutatorSymbol_mvfderiv hx P f s).symm
 
-/-- **Naturality of the principal symbol under pullback.** If `P' (s ∘ g) = (P s) ∘ g` for every
-smooth section `s`, then `σ(P')_y(η ∘ dg_y) = σ(P)_{g y}(η)` for every covector `η` at `g y`, at
-an interior point `y` with `g y` interior. -/
+/-- *Naturality of the principal symbol under pullback.* If $`P' (s \circ g) = (P s) \circ g` for
+every smooth section $`s`, then $`\sigma(P')_y(\eta \circ dg_y) = \sigma(P)_{g y}(\eta)` for every
+covector {lean}`η` at {lean}`g y`, at an interior point {lean}`y` with {lean}`g y` interior. -/
 theorem sectionPrincipalSymbol_comp_mfderiv_of_intertwining {y : N} (hy : J.IsInteriorPoint y)
     (hx : I.IsInteriorPoint (g y))
     (h : ∀ s, (P' : Cₛ^∞⟮J; F, (ContinuousMap.ofClass g) *ᵖ V⟯ →ₗ[ℝ] _) (s.pullback g) =
@@ -146,9 +152,10 @@ theorem sectionPrincipalSymbol_comp_mfderiv_of_intertwining {y : N} (hy : J.IsIn
   -- The two sides agree up to the instances on the fibres of the pullback bundles.
   rfl
 
-/-- **The principal symbol of a pullback along a local diffeomorphism.** If `g` is a local
-diffeomorphism at `y` and `P' (s ∘ g) = (P s) ∘ g` for every smooth section `s`, then
-`σ(P')_y(ξ) = σ(P)_{g y}(ξ ∘ (dg_y)⁻¹)` for every covector `ξ` at `y`. -/
+/-- *The principal symbol of a pullback along a local diffeomorphism.* If {lean}`g` is a local
+diffeomorphism at {lean}`y` and $`P' (s \circ g) = (P s) \circ g` for every smooth section $`s`,
+then $`\sigma(P')_y(\xi) = \sigma(P)_{g y}(\xi \circ (dg_y)^{-1})` for every covector {lean}`ξ` at
+{lean}`y`. -/
 theorem sectionPrincipalSymbol_eq_comp_symm_of_intertwining {y : N}
     (hg : IsLocalDiffeomorphAt J I ∞ g y) (hy : J.IsInteriorPoint y)
     (hx : I.IsInteriorPoint (g y))
@@ -164,10 +171,10 @@ theorem sectionPrincipalSymbol_eq_comp_symm_of_intertwining {y : N}
   simp [← hg.mfderivToContinuousLinearEquiv_coe (by simp),
     -IsLocalDiffeomorphAt.mfderivToContinuousLinearEquiv_coe]
 
-/-- **Ellipticity under pullback along a local diffeomorphism.** If `g` is a local diffeomorphism
-at `y` and `P' (s ∘ g) = (P s) ∘ g` for every smooth section `s`, then `P'` is elliptic at `y`
-exactly when `P` is elliptic at `g y`, provided `y` and `g y` are both interior or both boundary
-points. -/
+/-- *Ellipticity under pullback along a local diffeomorphism.* If {lean}`g` is a local
+diffeomorphism at {lean}`y` and $`P' (s \circ g) = (P s) \circ g` for every smooth section $`s`,
+then {lean}`P'` is elliptic at {lean}`y` exactly when {lean}`P` is elliptic at {lean}`g y`, provided
+{lean}`y` and {lean}`g y` are both interior or both boundary points. -/
 theorem isSectionEllipticAt_iff_of_intertwining {y : N} (hg : IsLocalDiffeomorphAt J I ∞ g y)
     (hint : J.IsInteriorPoint y ↔ I.IsInteriorPoint (g y))
     (h : ∀ s, (P' : Cₛ^∞⟮J; F, (ContinuousMap.ofClass g) *ᵖ V⟯ →ₗ[ℝ] _) (s.pullback g) =

@@ -12,39 +12,48 @@ import TauCeti.Geometry.Manifold.ExtChartAt.Prod
 import TauCeti.Geometry.Manifold.Measure.Prod
 import TauCeti.LinearAlgebra.Basis.Fin
 import TauCeti.MeasureTheory.Integral.Lebesgue.Alternating
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The measure of a product of top forms
 
-Let `φ₁` and `φ₂` be top forms on manifolds `M` and `N` of dimensions `k` and `l`, and let `φ` be a
-top form on `M × N` which factors on product frames: for tangent vectors `v₁, …, vₖ` at `x` and
-`w₁, …, wₗ` at `y`, read in the tangent space at `(x, y)` through `Manifold.tangentSpaceProdEquiv`,
+Let $`\varphi_1` and $`\varphi_2` be top forms on manifolds $`M` and $`N` of dimensions $`k` and
+$`l`, and let $`\varphi` be a top form on $`M \times N` which factors on product frames: for tangent
+vectors $`v_1, \ldots, v_k` at $`x` and $`w_1, \ldots, w_l` at $`y`, read in the tangent space at
+$`(x, y)` through
+{name (full := TauCeti.Manifold.tangentSpaceProdEquiv)}`Manifold.tangentSpaceProdEquiv`,
 
-`φ_(x, y)((v₁, 0), …, (vₖ, 0), (0, w₁), …, (0, wₗ)) = φ₁_x(v₁, …, vₖ) φ₂_y(w₁, …, wₗ)`.
+$`\varphi_{x, y}((v_1, 0), \ldots, (v_k, 0), (0, w_1), \ldots, (0, w_l)) = {\varphi_1}_x(v_1, \ldots, v_k) {\varphi_2}_y(w_1, \ldots, w_l)`.
 
-Then the measure `|φ|` of `TauCeti.RoughForm.measure` is the product measure `|φ₁| ⊗ |φ₂|`
-(`TauCeti.RoughForm.measure_eq_prod`), provided `φ₁` and `φ₂` are continuous and `M`, `N` are
-second countable. The symplectic volume form of a product form factors in this way
-(`TauCeti.SmoothTwoForm.volumeForm_prod_apply_append`), which gives the product formula for
-Liouville measures (`TauCeti.SmoothTwoForm.liouvilleMeasure_prod`).
+Then the measure $`|\varphi|` of {name}`TauCeti.RoughForm.measure` is the product measure
+$`|\varphi_1| \otimes |\varphi_2|` ({forward}`TauCeti.RoughForm.measure_eq_prod`), provided
+$`\varphi_1` and $`\varphi_2` are continuous and $`M`, $`N` are second countable. The symplectic
+volume form of a product form factors in this way
+({name (scope := "TauCeti.Geometry.Symplectic.Manifold.Prod")}`TauCeti.SmoothTwoForm.volumeForm_prod_apply_append`),
+which gives the product formula for Liouville measures
+({name (scope := "TauCeti.Geometry.Symplectic.Manifold.LiouvilleMeasure.Prod")}`TauCeti.SmoothTwoForm.liouvilleMeasure_prod`).
 
-In the preferred chart of `M × N`, the product of the preferred charts of `M` and `N`, the
-coefficient of `φ` in the product of coordinate bases is the product of the coefficients of `φ₁`
-and `φ₂` (`TauCeti.RoughForm.inChartAt_prod_apply_append`). Since the coordinate measure
-of `TauCeti.RoughForm.measure` does not depend on the basis used to normalize it, and the Haar
-measure of a product basis is the product of the Haar measures, the two measures agree on products
-of measurable subsets of chart sources (`Module.Basis.setLIntegral_ofReal_abs_apply_prod`).
-Continuity of `φ₁` and `φ₂` and second countability of `M` and `N` make the factor measures
-`|φ₁|` and `|φ₂|` `σ`-finite, so `|φ|` and `|φ₁| ⊗ |φ₂|` agree everywhere
-(`TauCeti.eq_prod_of_apply_prod_chart_source`).
+In the preferred chart of $`M \times N`, the product of the preferred charts of $`M` and $`N`, the
+coefficient of $`\varphi` in the product of coordinate bases is the product of the coefficients of
+$`\varphi_1` and $`\varphi_2` ({name}`TauCeti.RoughForm.inChartAt_prod_apply_append`). Since the
+coordinate measure of {name}`TauCeti.RoughForm.measure` does not depend on the basis used to
+normalize it, and the Haar measure of a product basis is the product of the Haar measures, the two
+measures agree on products of measurable subsets of chart sources
+({name}`Module.Basis.setLIntegral_ofReal_abs_apply_prod`). Continuity of $`\varphi_1` and
+$`\varphi_2` and second countability of $`M` and $`N` make the factor measures $`|\varphi_1|` and
+$`|\varphi_2|` $`\sigma`-finite, so $`|\varphi|` and $`|\varphi_1| \otimes |\varphi_2|` agree
+everywhere ({name}`TauCeti.eq_prod_of_apply_prod_chart_source`).
 
 ## Main results
 
-* `TauCeti.RoughForm.measure_eq_prod`: the measure of a factoring top form is the product measure.
+* {forward}`TauCeti.RoughForm.measure_eq_prod`: the measure of a factoring top form is the product
+  measure.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer GTM 218 (2013), Chapter 16
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer GTM 218 (2013), Chapter 16
   (densities and their integrals).
 -/
 
@@ -106,11 +115,12 @@ private theorem measure_prod_of_subset (hp : k + l = p) (hφ₁ : IsSmoothForm I
     inChartAt_prod_apply_append φ hp α β (hA₁ hz.1) (hA₂ hz.2), h, ← inChartAt_apply,
     ← inChartAt_apply, abs_mul, ENNReal.ofReal_mul (abs_nonneg _)]
 
-/-- **The measure of a product of top forms is the product measure.** Let `φ₁` and `φ₂` be
-continuous top forms on second countable manifolds `M` and `N` of dimensions `k` and `l`, and let
-`φ` be a top form on `M × N` taking the value `φ₁_x(v) φ₂_y(w)` on every family
-`(v₁, 0), …, (vₖ, 0), (0, w₁), …, (0, wₗ)` of tangent vectors at `(x, y)`. Then
-`|φ| = |φ₁| ⊗ |φ₂|`. -/
+/-- *The measure of a product of top forms is the product measure.* Let {lean}`φ₁` and {lean}`φ₂` be
+continuous top forms on second countable manifolds {lean}`M` and {lean}`N` of dimensions {lean}`k`
+and {lean}`l`, and let {lean}`φ` be a top form on $`M \times N` taking the value
+$`{\varphi_1}_x(v) {\varphi_2}_y(w)` on every family
+$`(v_1, 0), \ldots, (v_k, 0), (0, w_1), \ldots, (0, w_l)` of tangent vectors at $`(x, y)`. Then
+$`|\varphi| = |\varphi_1| \otimes |\varphi_2|`. -/
 theorem measure_eq_prod (hp : k + l = p) (hφ₁ : IsSmoothForm I 0 φ₁) (hφ₂ : IsSmoothForm J 0 φ₂)
     (h : ∀ (x : M) (y : N) (v : Fin k → TangentSpace I x) (w : Fin l → TangentSpace J y),
       φ (x, y) (fun r ↦ (Manifold.tangentSpaceProdEquiv (x, y)).symm

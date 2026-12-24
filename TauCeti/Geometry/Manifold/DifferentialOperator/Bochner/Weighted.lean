@@ -12,68 +12,80 @@ import TauCeti.Geometry.Manifold.MFDeriv.Exp
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 import TauCeti.Geometry.Manifold.Riemannian.Gradient.NormedSpace
 import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.InnerProductSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The weighted Laplacian and its Bochner connection
 
-Let `M` be a Riemannian manifold without boundary with Riemannian volume `dV`, and let `φ` be a
-smooth function. The **weighted Laplacian** of the density `e^φ dV` is
+Let $`M` be a Riemannian manifold without boundary with Riemannian volume $`dV`, and let $`\varphi`
+be a smooth function. The *weighted Laplacian* of the density $`e^{\varphi} dV` is
 
-`Δ_φ f = Δ f + ⟪grad φ, grad f⟫ = e^(-φ) div (e^φ grad f)`
+$`\Delta_{\varphi} f = \Delta f + \langle \operatorname{grad} \varphi, \operatorname{grad} f\rangle = e^{-\varphi} \operatorname{div}(e^{\varphi} \operatorname{grad} f)`
 
-(`TauCeti.smoothWeightedLaplacian`, `TauCeti.exp_mul_smoothWeightedLaplacian_apply`). It plays for
-the density `e^φ dV` the role that the Laplace–Beltrami operator `Δ = div ∘ grad` plays for `dV`:
-the divergence theorem gives the weighted Green identity
+({forward}`TauCeti.smoothWeightedLaplacian`,
+{forward}`TauCeti.exp_mul_smoothWeightedLaplacian_apply`). It plays for the density
+$`e^{\varphi} dV` the role that the Laplace–Beltrami operator
+$`\Delta = \operatorname{div} \circ \operatorname{grad}` plays for $`dV`: the divergence theorem
+gives the weighted Green identity
 
-`∫ (Δ_φ f) g e^φ dV = -∫ ⟪grad f, grad g⟫ e^φ dV`
+$`\int (\Delta_{\varphi} f) g e^{\varphi} dV = -\int \langle \operatorname{grad} f, \operatorname{grad} g\rangle e^{\varphi} dV`
 
-whenever `f` or `g` has compact support (`TauCeti.integral_smoothWeightedLaplacian_mul`), so
-`Δ_φ` is formally self-adjoint for `e^φ dV`
-(`TauCeti.isFormalTranspose_smoothWeightedLaplacian`). The operator `-Δ_φ` is of Laplace type with
-constant `1`, since it differs from `-Δ` by a vector field.
+whenever $`f` or $`g` has compact support ({forward}`TauCeti.integral_smoothWeightedLaplacian_mul`),
+so $`\Delta_{\varphi}` is formally self-adjoint for $`e^{\varphi} dV`
+({forward}`TauCeti.isFormalTranspose_smoothWeightedLaplacian`). The operator $`-\Delta_{\varphi}` is
+of Laplace type with constant $`1`, since it differs from $`-\Delta` by a vector field.
 
-Its **Bochner connection** is computed by the formula for the rough Laplacian of `d + ⟪Y, ·⟫`
-on the trivial line bundle (`CovariantDerivative.roughLaplacian_trivialAddInner`): with
-`Y = ½ grad φ`,
+Its *Bochner connection* is computed by the formula for the rough Laplacian of
+$`d + \langle Y, \cdot\rangle` on the trivial line bundle
+({name}`CovariantDerivative.roughLaplacian_trivialAddInner`): with
+$`Y = \tfrac{1}{2} \operatorname{grad} \varphi`,
 
-`-Δ_φ f = ∇*∇ f + (½ Δφ + ¼ ‖grad φ‖²) f`
+$`-\Delta_{\varphi} f = \nabla^*\nabla f + (\tfrac{1}{2} \Delta\varphi + \tfrac{1}{4} \|\operatorname{grad} \varphi\|^2) f`
 
-(`TauCeti.neg_smoothWeightedLaplacian_apply_eq`). The connection `d + ⟪Y, ·⟫` is metric only for
-`Y = 0`, and the Bochner connection is unique, so the Bochner connection of `-Δ_φ` is compatible
-with the standard fibre metric exactly when `dφ = 0`
-(`TauCeti.isMetricCompatible_trivialAddInner_iff_of_neg_smoothWeightedLaplacian_eq`).
+({forward}`TauCeti.neg_smoothWeightedLaplacian_apply_eq`). The connection
+$`d + \langle Y, \cdot\rangle` is metric only for $`Y = 0`, and the Bochner connection is unique, so
+the Bochner connection of $`-\Delta_{\varphi}` is compatible with the standard fibre metric exactly
+when $`d\varphi = 0`
+({forward}`TauCeti.isMetricCompatible_trivialAddInner_iff_of_neg_smoothWeightedLaplacian_eq`).
 
 This shows that the metric compatibility of the Bochner connection of a formally self-adjoint
-operator of Laplace type (`CovariantDerivative.isMetricCompatible_bochnerConnection`) depends on
-the density being the Riemannian volume. For instance, for the weight `φ = sin` on the real line,
-the operator `-Δ_φ = -∂ₓ² - cos x ∂ₓ` is formally self-adjoint for the density `e^(sin x) dx`, but
-its Bochner connection `d + ½ cos x dx` is not metric
-(`TauCeti.not_isMetricCompatible_trivialAddInner_of_neg_smoothWeightedLaplacian_sin_eq`).
+operator of Laplace type
+({name (scope := "TauCeti.Geometry.Manifold.DifferentialOperator.Bochner.Section")}`CovariantDerivative.isMetricCompatible_bochnerConnection`)
+depends on the density being the Riemannian volume. For instance, for the weight $`\varphi = \sin`
+on the real line, the operator $`-\Delta_{\varphi} = -\partial_x^2 - \cos x\, \partial_x` is
+formally self-adjoint for the density $`e^{\sin x} dx`, but its Bochner connection
+$`d + \tfrac{1}{2} \cos x\, dx` is not metric
+({forward}`TauCeti.not_isMetricCompatible_trivialAddInner_of_neg_smoothWeightedLaplacian_sin_eq`).
 
 ## Main definitions
 
-* `TauCeti.smoothWeightedLaplacian φ`: the weighted Laplacian `Δ + ⟪grad φ, grad ·⟫`.
+* {forward}`TauCeti.smoothWeightedLaplacian` φ: the weighted Laplacian
+  $`\Delta + \langle \operatorname{grad} \varphi, \operatorname{grad} \cdot\rangle`.
 
 ## Main results
 
-* `TauCeti.integral_smoothWeightedLaplacian_mul`: the weighted Green identity.
-* `TauCeti.isFormalTranspose_smoothWeightedLaplacian`: `Δ_φ` is formally self-adjoint for the
-  density `e^φ dV`.
-* `TauCeti.isLaplaceType_neg_smoothWeightedLaplacian`: `-Δ_φ` is of Laplace type with
-  constant `1`.
-* `TauCeti.neg_smoothWeightedLaplacian_apply_eq`: the Bochner connection of `-Δ_φ` is
-  `d + ½ ⟪grad φ, ·⟫`, with remainder `½ Δφ + ¼ ‖grad φ‖²`.
-* `TauCeti.isMetricCompatible_trivialAddInner_iff_of_neg_smoothWeightedLaplacian_eq`: the
-  Bochner connection of `-Δ_φ` is metric if and only if `dφ = 0`.
-* `TauCeti.smoothWeightedLaplacian_real_apply`,
-  `TauCeti.not_isMetricCompatible_trivialAddInner_of_neg_smoothWeightedLaplacian_sin_eq`: on the
-  real line `Δ_φ f = f'' + φ' f'`, and for `φ = sin` the Bochner connection is not metric.
+* {forward}`TauCeti.integral_smoothWeightedLaplacian_mul`: the weighted Green identity.
+* {forward}`TauCeti.isFormalTranspose_smoothWeightedLaplacian`: $`\Delta_{\varphi}` is formally
+  self-adjoint for the density $`e^{\varphi} dV`.
+* {forward}`TauCeti.isLaplaceType_neg_smoothWeightedLaplacian`: $`-\Delta_{\varphi}` is of Laplace
+  type with constant $`1`.
+* {forward}`TauCeti.neg_smoothWeightedLaplacian_apply_eq`: the Bochner connection of
+  $`-\Delta_{\varphi}` is $`d + \tfrac{1}{2} \langle \operatorname{grad} \varphi, \cdot\rangle`,
+  with remainder $`\tfrac{1}{2} \Delta\varphi + \tfrac{1}{4} \|\operatorname{grad} \varphi\|^2`.
+* {forward}`TauCeti.isMetricCompatible_trivialAddInner_iff_of_neg_smoothWeightedLaplacian_eq`: the
+  Bochner connection of $`-\Delta_{\varphi}` is metric if and only if $`d\varphi = 0`.
+* {forward}`TauCeti.smoothWeightedLaplacian_real_apply`,
+  {forward}`TauCeti.not_isMetricCompatible_trivialAddInner_of_neg_smoothWeightedLaplacian_sin_eq`:
+  on the real line $`\Delta_{\varphi} f = f'' + \varphi' f'`, and for $`\varphi = \sin` the Bochner
+  connection is not metric.
 
 ## References
 
-* P. B. Gilkey, *The spectral geometry of operators of Dirac and Laplace type*, in Handbook of
+* P. B. Gilkey, _The spectral geometry of operators of Dirac and Laplace type_, in Handbook of
   Global Analysis, Elsevier, 2008, §2, Lemma 2.1 and the paragraph following it.
-* A. Grigor'yan, *Heat Kernel and Analysis on Manifolds*, AMS/IP Studies in Advanced
+* A. Grigor'yan, _Heat Kernel and Analysis on Manifolds_, AMS/IP Studies in Advanced
   Mathematics 47, 2009, §3.6 (weighted manifolds and the weighted Laplacian).
 -/
 
@@ -94,10 +106,13 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 /-! ### The weighted Laplacian -/
 
-/-- The **weighted Laplacian** `Δ_φ f = Δ f + ⟪grad φ, grad f⟫` of the density `e^φ dV`, where
-`Δ = div ∘ grad` is the Laplace–Beltrami operator. It equals `e^(-φ) div (e^φ grad f)`
-(`TauCeti.exp_mul_smoothWeightedLaplacian_apply`) and is formally self-adjoint for `e^φ dV`
-(`TauCeti.isFormalTranspose_smoothWeightedLaplacian`). -/
+/-- The *weighted Laplacian*
+$`\Delta_{\varphi} f = \Delta f + \langle \operatorname{grad} \varphi, \operatorname{grad} f\rangle`
+of the density $`e^{\varphi} dV`, where $`\Delta = \operatorname{div} \circ \operatorname{grad}` is
+the Laplace–Beltrami operator. It equals
+$`e^{-\varphi} \operatorname{div}(e^{\varphi} \operatorname{grad} f)`
+({forward}`TauCeti.exp_mul_smoothWeightedLaplacian_apply`) and is formally self-adjoint for
+$`e^{\varphi} dV` ({forward}`TauCeti.isFormalTranspose_smoothWeightedLaplacian`). -/
 def smoothWeightedLaplacian (φ : C^∞⟮I, M; ℝ⟯) : C^∞⟮I, M; ℝ⟯ →ₗ[ℝ] C^∞⟮I, M; ℝ⟯ :=
   smoothLaplaceBeltrami I M +
     (vectorFieldDerivation (smoothGradient I M φ) : C^∞⟮I, M; ℝ⟯ →ₗ[ℝ] C^∞⟮I, M; ℝ⟯)
@@ -107,7 +122,7 @@ theorem smoothWeightedLaplacian_apply (φ f : C^∞⟮I, M; ℝ⟯) (x : M) :
     smoothWeightedLaplacian φ f x = laplaceBeltrami I f x + mvfderiv I f x (mgradient I φ x) := by
   simp [smoothWeightedLaplacian]
 
-/-- For `φ = 0` the weighted Laplacian is the Laplace–Beltrami operator. -/
+/-- For $`\varphi = 0` the weighted Laplacian is the Laplace–Beltrami operator. -/
 @[simp]
 theorem smoothWeightedLaplacian_zero : smoothWeightedLaplacian (0 : C^∞⟮I, M; ℝ⟯) =
     smoothLaplaceBeltrami I M := by
@@ -128,7 +143,8 @@ theorem smoothWeightedLaplacian_mem_differentialOperators_two (φ : C^∞⟮I, M
   exact add_mem smoothLaplaceBeltrami_mem_differentialOperators_two
     (differentialOperators_le_succ 1 hX)
 
-/-- **The divergence form of the weighted Laplacian**: `e^φ Δ_φ f = div (e^φ grad f)`. -/
+/-- *The divergence form of the weighted Laplacian*:
+$`e^{\varphi} \Delta_{\varphi} f = \operatorname{div}(e^{\varphi} \operatorname{grad} f)`. -/
 theorem exp_mul_smoothWeightedLaplacian_apply (φ f : C^∞⟮I, M; ℝ⟯) (x : M) :
     Real.exp (φ x) * smoothWeightedLaplacian φ f x =
       divergence I (fun y ↦ Real.exp (φ y) • mgradient I f y) x := by
@@ -149,7 +165,8 @@ theorem exp_mul_smoothWeightedLaplacian_apply (φ f : C^∞⟮I, M; ℝ⟯) (x :
 
 variable [T2Space M]
 
-/-- **The weighted Laplacian is of Laplace type**: `-Δ_φ` is of Laplace type with constant `1`. -/
+/-- *The weighted Laplacian is of Laplace type*: $`-\Delta_{\varphi}` is of Laplace type with
+constant $`1`. -/
 theorem isLaplaceType_neg_smoothWeightedLaplacian (φ : C^∞⟮I, M; ℝ⟯) :
     IsLaplaceType
       (-⟨smoothWeightedLaplacian φ, smoothWeightedLaplacian_mem_differentialOperators_two φ⟩)
@@ -163,9 +180,11 @@ theorem isLaplaceType_neg_smoothWeightedLaplacian (φ : C^∞⟮I, M; ℝ⟯) :
 
 /-! ### The Bochner connection -/
 
-/-- **The Bochner connection of the weighted Laplacian.** With the connection
-`∇ = d + ½ ⟪grad φ, ·⟫` on the trivial line bundle and the Levi-Civita connection on the tangent
-bundle, `-Δ_φ f = ∇*∇ f + (½ Δφ + ¼ ‖grad φ‖²) f`. -/
+/-- *The Bochner connection of the weighted Laplacian.* With the connection
+$`\nabla = d + \tfrac{1}{2} \langle \operatorname{grad} \varphi, \cdot\rangle` on the trivial line
+bundle and the Levi-Civita connection on the tangent bundle,
+$`-\Delta_{\varphi} f = \nabla^*\nabla f + (\tfrac{1}{2} \Delta\varphi + \tfrac{1}{4} \|\operatorname{grad} \varphi\|^2) f`.
+-/
 theorem neg_smoothWeightedLaplacian_apply_eq (φ f : C^∞⟮I, M; ℝ⟯) (x : M) :
     -smoothWeightedLaplacian φ f x =
       (trivialAddInner ⇑((2⁻¹ : ℝ) • smoothGradient I M φ)).roughLaplacian
@@ -179,13 +198,15 @@ theorem neg_smoothWeightedLaplacian_apply_eq (φ f : C^∞⟮I, M; ℝ⟯) (x : 
     smul_eq_mul, inner_smul_left, inner_smul_right, RCLike.conj_to_real]
   ring
 
-/-- **The Bochner connection of the weighted Laplacian is not metric.** If a connection
-`∇ = d + ⟪Y, ·⟫` on the trivial line bundle, for a smooth vector field `Y`, and a smooth function
-`V` satisfy `-Δ_φ f = ∇*∇ f + V f` for every smooth `f`, then `∇` is compatible with the standard
-fibre metric if and only if `dφ = 0`. Indeed `Y = ½ grad φ` by the uniqueness of the Bochner
-connection. So although `Δ_φ` is formally self-adjoint for the density `e^φ dV`
-(`TauCeti.isFormalTranspose_smoothWeightedLaplacian`), its Bochner connection is metric only when
-the density is a constant multiple of the Riemannian volume on each component. -/
+/-- *The Bochner connection of the weighted Laplacian is not metric.* If a connection
+$`\nabla = d + \langle Y, \cdot\rangle` on the trivial line bundle, for a smooth vector field
+{lean}`Y`, and a smooth function {lean}`V` satisfy
+$`-\Delta_{\varphi}(f) = \nabla\cdot\nabla f + V(f)` for every smooth $`f`, then $`\nabla` is
+compatible with the standard fibre metric if and only if $`d\varphi = 0`. Indeed
+$`Y = \tfrac{1}{2} \operatorname{grad} \varphi` by the uniqueness of the Bochner connection. So
+although $`\Delta_{\varphi}` is formally self-adjoint for the density $`e^{\varphi} dV`
+({forward}`TauCeti.isFormalTranspose_smoothWeightedLaplacian`), its Bochner connection is metric
+only when the density is a constant multiple of the Riemannian volume on each component. -/
 theorem isMetricCompatible_trivialAddInner_iff_of_neg_smoothWeightedLaplacian_eq
     (φ : C^∞⟮I, M; ℝ⟯) (Y : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (V : M → ℝ)
     (h : ∀ (f : C^∞⟮I, M; ℝ⟯) (x : M), -smoothWeightedLaplacian φ f x =
@@ -223,8 +244,10 @@ local instance instIsContinuousRiemannianBundleTangentSpaceWeighted :
   IsContMDiffRiemannianBundle.toIsContinuousRiemannianBundle
     (IB := I) (n := ∞) (F := E) (V := fun x : M ↦ TangentSpace I x)
 
-/-- **The weighted Green identity.** For smooth functions `f` and `g`, one of which has compact
-support, `∫ (Δ_φ f) g e^φ dV = -∫ ⟪grad f, grad g⟫ e^φ dV`. -/
+/-- *The weighted Green identity.* For smooth functions {lean}`f` and {lean}`g`, one of which has
+compact support,
+$`\int (\Delta_{\varphi} f) g e^{\varphi} dV = -\int \langle \operatorname{grad} f, \operatorname{grad} g\rangle e^{\varphi} dV`.
+-/
 theorem integral_smoothWeightedLaplacian_mul (φ f g : C^∞⟮I, M; ℝ⟯)
     (hfg : HasCompactSupport f ∨ HasCompactSupport g) :
     ∫ x, smoothWeightedLaplacian φ f x * g x
@@ -258,8 +281,9 @@ theorem integral_smoothWeightedLaplacian_mul (φ f g : C^∞⟮I, M; ℝ⟯)
   refine congrArg Neg.neg (integral_congr_ae (.of_forall fun x ↦ ?_))
   simp only [X, map_smul, smul_eq_mul, inner_mgradient_right]
 
-/-- **The weighted Laplacian is formally self-adjoint** for the density `e^φ dV`:
-`∫ (Δ_φ f) g e^φ dV = ∫ f (Δ_φ g) e^φ dV` whenever `f` or `g` has compact support. -/
+/-- *The weighted Laplacian is formally self-adjoint* for the density $`e^{\varphi} dV`:
+$`\int (\Delta_{\varphi} f) g e^{\varphi} dV = \int f (\Delta_{\varphi} g) e^{\varphi} dV` whenever
+{lean}`f` or {lean}`g` has compact support. -/
 theorem isFormalTranspose_smoothWeightedLaplacian (φ : C^∞⟮I, M; ℝ⟯) :
     (smoothWeightedLaplacian φ).IsFormalTranspose (smoothWeightedLaplacian φ)
       ((riemannianVolume I M).withDensity fun x ↦ ENNReal.ofReal (Real.exp (φ x))) := by
@@ -277,7 +301,7 @@ end Integral
 section Line
 
 /-- On the real line with its Euclidean metric, the weighted Laplacian is
-`Δ_φ f = f'' + φ' f'`. -/
+$`\Delta_{\varphi} f = f'' + \varphi' f'`. -/
 theorem smoothWeightedLaplacian_real_apply (φ f : C^∞⟮𝓘(ℝ), ℝ; ℝ⟯) (x : ℝ) :
     smoothWeightedLaplacian φ f x = iteratedDeriv 2 f x + deriv φ x * deriv f x := by
   rw [smoothWeightedLaplacian_apply,
@@ -286,20 +310,22 @@ theorem smoothWeightedLaplacian_real_apply (φ f : C^∞⟮𝓘(ℝ), ℝ; ℝ�
     mgradient_eq_gradient]
   simp [gradient_eq_deriv']
 
-/-- On the real line, the weighted Laplacian `Δ_φ f = f'' + φ' f'` is formally self-adjoint for
-the density `e^(φ x) dx`. -/
+/-- On the real line, the weighted Laplacian $`\Delta_{\varphi} f = f'' + \varphi' f'` is formally
+self-adjoint for the density $`e^{\varphi x} dx`. -/
 theorem isFormalTranspose_smoothWeightedLaplacian_real (φ : C^∞⟮𝓘(ℝ), ℝ; ℝ⟯) :
     (smoothWeightedLaplacian φ).IsFormalTranspose (smoothWeightedLaplacian φ)
       (volume.withDensity fun x ↦ ENNReal.ofReal (Real.exp (φ x))) := by
   simpa using isFormalTranspose_smoothWeightedLaplacian φ
 
-/-- **A formally self-adjoint operator of Laplace type whose Bochner connection is not metric.**
-On the real line take the weight `φ = sin`. The operator `-Δ_φ f = -f'' - cos x f'`
-(`TauCeti.smoothWeightedLaplacian_real_apply`) is formally self-adjoint for the density
-`e^(sin x) dx` (`TauCeti.isFormalTranspose_smoothWeightedLaplacian_real`), but no connection
-`d + ⟪Y, ·⟫` absorbing its first-order part, `-Δ_φ = ∇*∇ + V`, is compatible with the standard
-fibre metric. Its Bochner connection is `d + ½ cos x dx`
-(`TauCeti.neg_smoothWeightedLaplacian_apply_eq`). -/
+/-- *A formally self-adjoint operator of Laplace type whose Bochner connection is not metric.* On
+the real line take the weight $`\varphi = \sin`. The operator
+$`-\Delta_{\varphi} f = -f'' - \cos x f'` ({name}`TauCeti.smoothWeightedLaplacian_real_apply`) is
+formally self-adjoint for the density $`e^{\sin x} dx`
+({name}`TauCeti.isFormalTranspose_smoothWeightedLaplacian_real`), but no connection
+$`d + \langle Y, \cdot\rangle` absorbing its first-order part,
+$`-\Delta_{\varphi} = \nabla\cdot\nabla + V`, is compatible with the standard fibre metric. Its
+Bochner connection is $`d + \tfrac{1}{2} \cos x\, dx`
+({name}`TauCeti.neg_smoothWeightedLaplacian_apply_eq`). -/
 theorem not_isMetricCompatible_trivialAddInner_of_neg_smoothWeightedLaplacian_sin_eq
     (φ : C^∞⟮𝓘(ℝ), ℝ; ℝ⟯) (hφ : ⇑φ = Real.sin)
     (Y : Cₛ^∞⟮𝓘(ℝ); ℝ, (TangentSpace 𝓘(ℝ) : ℝ → Type _)⟯) (V : ℝ → ℝ)

@@ -11,69 +11,73 @@ import TauCeti.Geometry.Manifold.ContMDiff.ParametricIntegral.ConnectedComponent
 import TauCeti.Geometry.Manifold.ContMDiff.ParametricIntegral.Deriv
 import TauCeti.Geometry.Manifold.DifferentialForm.ParametricPrimitive
 import TauCeti.Geometry.Manifold.MFDeriv.Parametric.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mean-zero primitives of smooth families of exact one-forms
 
-Let `M` be a compact manifold with a finite measure `μ` charging every nonempty open set, such as
-the Liouville measure of a symplectic form, and let `S = TauCeti.meanZeroPrimitive I μ` send an
-exact one-form on `M` to its primitive with mean zero on every connected component. This file
-shows that `S` depends smoothly on parameters: if `α_p`, for `p` in a manifold `P`, possibly with
-boundary and corners, is a family of exact one-forms on `M` which is jointly `C^r` in the point and
-the parameter, that is, `α_p` is the slice `v ↦ B_(x, p)(v, 0)` of a `C^r` one-form `B` on
-`M × P`, then
+Let $`M` be a compact manifold with a finite measure $`\mu` charging every nonempty open set, such
+as the Liouville measure of a symplectic form, and let $`S` = {name}`TauCeti.meanZeroPrimitive`
+applied to $`I` and $`\mu` send an exact one-form on $`M` to its primitive with mean zero on every
+connected component. This file shows that $`S` depends smoothly on parameters: if $`\alpha_p`, for
+$`p` in a manifold $`P`, possibly with boundary and corners, is a family of exact one-forms on $`M`
+which is jointly $`C^r` in the point and the parameter, that is, $`\alpha_p` is the slice
+$`v \mapsto B_{x, p}(v, 0)` of a $`C^r` one-form $`B` on $`M \times P`, then
 
-`(x, p) ↦ (S α_p)(x)`
+$`(x, p) \mapsto (S \alpha_p)(x)`
 
-is `C^r` on `M × P` (`TauCeti.contMDiff_meanZeroPrimitive`). Unlike an arbitrary choice of
-primitives, which need not even be continuous in `p`, the mean-zero primitives are determined by
-the forms, so this is a canonical jointly smooth family of primitives.
+is $`C^r` on $`M \times P` ({forward}`TauCeti.contMDiff_meanZeroPrimitive`). Unlike an arbitrary
+choice of primitives, which need not even be continuous in $`p`, the mean-zero primitives are
+determined by the forms, so this is a canonical jointly smooth family of primitives.
 
 The proof combines two smooth constructions. The smooth selection of primitives
-(`TauCeti.exists_contMDiff_eventuallyEq_sub`) gives a `C^r` function `F` on `M × P` which on each
-slice differs from `S α_p` by a locally constant function, so its slices are differentiable
-primitives of the `α_p`. Subtracting from `F` its average over the connected component of each
-point, which is `C^r` in the point and the parameter (`ContMDiff.setAverage_connectedComponent`),
-gives a `C^r` function whose slices are the `S α_p`, by
-`TauCeti.meanZeroPrimitive_apply_eq_sub_setAverage`.
+({name}`TauCeti.exists_contMDiff_eventuallyEq_sub`) gives a $`C^r` function $`F` on $`M \times P`
+which on each slice differs from $`S \alpha_p` by a locally constant function, so its slices are
+differentiable primitives of the $`\alpha_p`. Subtracting from $`F` its average over the connected
+component of each point, which is $`C^r` in the point and the parameter
+({name}`ContMDiff.setAverage_connectedComponent`), gives a $`C^r` function whose slices are the
+$`S \alpha_p`, by {name}`TauCeti.meanZeroPrimitive_apply_eq_sub_setAverage`.
 
 Normalizing primitives in this way gives jointly smooth, componentwise normalized Hamiltonians
 for smooth families of exact symplectic vector fields.
 
-**Parameter derivatives.** For a real parameter `s`, differentiation in `s` commutes with `S`.
-Let `B` be `C^r` on `M × ℝ` with `r ≥ 2`, and let `α'` be an exact one-form whose values are the
-derivatives at `t` of the values of the `α_s`. Then
+*Parameter derivatives.* For a real parameter $`s`, differentiation in $`s` commutes with $`S`. Let
+$`B` be $`C^r` on $`M \times \mathbb{R}` with $`r \ge 2`, and let $`\alpha'` be an exact one-form
+whose values are the derivatives at $`t` of the values of the $`\alpha_s`. Then
 
-`∂ₜ (S α_t)(x) = (S α')(x)`
+$`\partial_t (S \alpha_t)(x) = (S \alpha')(x)`
 
-(`TauCeti.hasDerivAt_meanZeroPrimitive_apply`). The parameter derivative `g` of the mean-zero
-primitives at `t` is a primitive of `α'`, by the symmetry of mixed derivatives on a manifold
-(`TauCeti.Manifold.hasDerivAt_mvfderiv_apply`). It has integral zero over every connected
-component, because the integrals of the `S α_s` over a component vanish for every `s` and may be
-differentiated under the integral sign (`TauCeti.hasDerivAt_parametric_integral`). So `g = S α'`
-by the characterization of `S`. The parameter derivatives of a smooth family of exact one-forms
-form a smooth family of exact one-forms again
-(`TauCeti.exists_isSmoothForm_forall_apply_eq_deriv`, in
-`TauCeti.Geometry.Manifold.DifferentialForm.ParametricPrimitive`), so every higher parameter
+({forward}`TauCeti.hasDerivAt_meanZeroPrimitive_apply`). The parameter derivative $`g` of the
+mean-zero primitives at $`t` is a primitive of $`\alpha'`, by the symmetry of mixed derivatives on a
+manifold ({name}`TauCeti.Manifold.hasDerivAt_mvfderiv_apply`). It has integral zero over every
+connected component, because the integrals of the $`S \alpha_s` over a component vanish for every
+$`s` and may be differentiated under the integral sign
+({name}`TauCeti.hasDerivAt_parametric_integral`). So $`g = S \alpha'` by the characterization of
+$`S`. The parameter derivatives of a smooth family of exact one-forms form a smooth family of exact
+one-forms again ({name}`TauCeti.exists_isSmoothForm_forall_apply_eq_deriv`, in
+{module}`TauCeti.Geometry.Manifold.DifferentialForm.ParametricPrimitive`), so every higher parameter
 derivative of the mean-zero primitives of a smooth family is the mean-zero primitive of a smooth
 family of exact one-forms. In particular the estimates of
-`TauCeti.Geometry.Manifold.DeRham.MeanZeroPrimitive.Estimate`, applied to `α'`, bound the
-parameter derivatives of `S α_s` by those of `α_s`: `‖∂ₜ (S α_t)‖_(C^(k+1)) ≤ C ‖∂ₜ α_t‖_(C^k)`.
+{module -checked}`TauCeti.Geometry.Manifold.DeRham.MeanZeroPrimitive.Estimate`, applied to
+$`\alpha'`, bound the parameter derivatives of $`S \alpha_s` by those of $`\alpha_s`:
+$`\|\partial_t (S \alpha_t)\|_{C^{k+1}} \le C \|\partial_t \alpha_t\|_{C^k}`.
 
 ## Main results
 
-* `TauCeti.contMDiff_meanZeroPrimitive`: the mean-zero primitives of a `C^r` family of exact
-  one-forms form a `C^r` function of the point and the parameter.
-* `TauCeti.hasDerivAt_meanZeroPrimitive_apply`: the parameter derivative of the mean-zero
-  primitives of a `C²` family of exact one-forms is the mean-zero primitive of the parameter
+* {forward}`TauCeti.contMDiff_meanZeroPrimitive`: the mean-zero primitives of a $`C^r` family of
+  exact one-forms form a $`C^r` function of the point and the parameter.
+* {forward}`TauCeti.hasDerivAt_meanZeroPrimitive_apply`: the parameter derivative of the mean-zero
+  primitives of a $`C^2` family of exact one-forms is the mean-zero primitive of the parameter
   derivative of the forms.
 
 ## References
 
-* Dusa McDuff and Dietmar Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford
+* Dusa McDuff and Dietmar Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford
   Graduate Texts in Mathematics 27, Oxford University Press, 2017, Section 10.2 (Hamiltonian
   functions normalized to have mean zero).
-* Augustin Banyaga, *The Structure of Classical Diffeomorphism Groups*, Kluwer, 1997,
+* Augustin Banyaga, _The Structure of Classical Diffeomorphism Groups_, Kluwer, 1997,
   Section 3.1.
 -/
 
@@ -92,10 +96,11 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSp
   {IP : ModelWithCorners ℝ G HP} {P : Type*} [TopologicalSpace P]
   [ChartedSpace HP P] [IsManifold IP ∞ P]
 
-/-- **Mean-zero primitives depend smoothly on parameters.** Let `α_p`, for `p` in a manifold `P`
-with boundary and corners allowed, be exact one-forms on a compact manifold `M` which are the slices
-`v ↦ B_(x, p)(v, 0)` of a `C^r` one-form `B` on `M × P`. Then their primitives with mean zero on
-every connected component of `M` form a `C^r` function `(x, p) ↦ (S α_p)(x)` on `M × P`. -/
+/-- *Mean-zero primitives depend smoothly on parameters.* Let $`\alpha_p`, for $`p` in a manifold
+{lean}`P` with boundary and corners allowed, be exact one-forms on a compact manifold {lean}`M`
+which are the slices $`v \mapsto B_{x, p}(v, 0)` of a $`C^r` one-form {lean}`B` on $`M \times P`.
+Then their primitives with mean zero on every connected component of {lean}`M` form a $`C^r`
+function $`(x, p) \mapsto (S \alpha_p)(x)` on $`M \times P`. -/
 theorem contMDiff_meanZeroPrimitive {r : ℕ∞} {B : RoughForm (I.prod IP) (M × P) ℝ 1}
     (hB : IsSmoothForm (I.prod IP) r B) {α : P → exactForms I M 1}
     (hα : ∀ (p : P) (x : M) (v : E),
@@ -133,13 +138,14 @@ section Deriv
 
 /-! ### Parameter derivatives -/
 
-/-- **Parameter derivatives of mean-zero primitives.** Let `α_s`, for `s ∈ ℝ`, be exact one-forms
-on a compact manifold `M` which are the slices `v ↦ B_(x, s)(v, 0)` of a `C^r` one-form `B` on
-`M × ℝ`, with `r ≥ 2`, and let `α'` be an exact one-form whose values are the derivatives at `t` of
-the values of the `α_s`. Then the mean-zero primitive `S α_s` is differentiable in `s` at `t` at
-every point `x`, with derivative `(S α')(x)`:
+/-- *Parameter derivatives of mean-zero primitives.* Let $`\alpha_s`, for $`s \in \mathbb{R}`, be
+exact one-forms on a compact manifold {lean}`M` which are the slices $`v \mapsto B_{x, s}(v, 0)` of
+a $`C^r` one-form {lean}`B` on $`M \times \mathbb{R}`, with $`r \ge 2`, and let {lean}`α'` be an
+exact one-form whose values are the derivatives at {lean}`t` of the values of the $`\alpha_s`. Then
+the mean-zero primitive $`S \alpha_s` is differentiable in $`s` at {lean}`t` at every point
+{lean}`x`, with derivative $`(S \alpha')(x)`:
 
-`∂ₜ (S α_t) = S (∂ₜ α_t)`. -/
+$`\partial_t (S \alpha_t) = S (\partial_t \alpha_t)`. -/
 theorem hasDerivAt_meanZeroPrimitive_apply {r : ℕ∞} (hr : 2 ≤ r)
     {B : RoughForm (I.prod 𝓘(ℝ, ℝ)) (M × ℝ) ℝ 1} (hB : IsSmoothForm (I.prod 𝓘(ℝ, ℝ)) r B)
     {α : ℝ → exactForms I M 1}

@@ -8,63 +8,68 @@ module
 public import TauCeti.Geometry.Manifold.Degree.LocallyConstant
 public import TauCeti.Geometry.Manifold.DifferentialForm.Integration.ChangeOfVariables
 import TauCeti.Geometry.Manifold.RegularValue.Covering
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The integral formula for the degree
 
-Let `f : M → N` be a proper `C¹` map from a Hausdorff boundaryless manifold to a manifold of the
-same dimension, with orientations `o` of `M` and `o'` of `N`, and let `y` be a regular value of `f`;
-every continuous map from a compact space to a Hausdorff space is proper. The fibre over `y` is
-finite, and over a small neighbourhood `V` of `y` the map `f` is trivialized
-(`TauCeti.IsRegularValue.exists_trivialization_contMDiffOn_symm`). The preimage of `V` is therefore
-a finite disjoint union of open sheets, labelled by the points of the fibre, each carried
-homeomorphically onto `V` by `f`; shrinking `V`, `f` either preserves or reverses orientation on
+Let $`f : M \to N` be a proper $`C^1` map from a Hausdorff boundaryless manifold to a manifold of
+the same dimension, with orientations $`o` of $`M` and $`o'` of $`N`, and let $`y` be a regular
+value of $`f`; every continuous map from a compact space to a Hausdorff space is proper. The fibre
+over $`y` is finite, and over a small neighbourhood $`V` of $`y` the map $`f` is trivialized
+({name}`TauCeti.IsRegularValue.exists_trivialization_contMDiffOn_symm`). The preimage of $`V` is
+therefore a finite disjoint union of open sheets, labelled by the points of the fibre, each carried
+homeomorphically onto $`V` by $`f`; shrinking $`V`, $`f` either preserves or reverses orientation on
 each sheet, according to its orientation sign at the point of the fibre. This is the *stack of
-records* over `y`.
+records* over $`y`.
 
-Splitting the pullback `f^*φ` of an integrable top form `φ` supported in `V` along the sheets and
-changing variables on each of them gives
-$$\int_M f^*\varphi = \deg_y(f) \int_N \varphi$$
-(`TauCeti.exists_mem_nhds_integralTopForm_mpullback_eq_degreeAtRegularValue_mul`), where
-`deg_y(f) = TauCeti.degreeAtRegularValue o o' f y` is the signed count of the fibre. A partition of
-unity subordinate to finitely many such neighbourhoods
-(`TauCeti.IntegrableTopForm.exists_eq_sum_tsupport_subset`) globalizes the formula: if every point
-of the support of `φ` is a regular value, then `f^*φ` is integrable, with no orientation needed
-(`TauCeti.integrableTopForm_mpullback_of_isRegularValue_on_tsupport`), and if moreover the degree is
-`c` at each of them, then `∫_M f^*φ = c ∫_N φ`
-(`TauCeti.integralTopForm_mpullback_eq_mul_of_isRegularValue_and_const_degree_on_tsupport`). When
-every value is regular and `N` is preconnected, the degree is constant
-(`TauCeti.degreeAtRegularValue_eq_of_forall_isRegularValue`, in
-`TauCeti/Geometry/Manifold/Degree/LocallyConstant.lean`), so the formula holds for every
-integrable top form, with `c` the degree at any point
-(`TauCeti.integralTopForm_mpullback_eq_degreeAtRegularValue_mul_of_forall_isRegularValue`). This
-is the integral formula for the degree [Lee, Thm. 17.35] for `C¹` maps all of whose values in the
-support of `φ` are regular; no Sard theorem is used. For smooth proper maps to a connected
-σ-compact Hausdorff boundaryless manifold, `TauCeti/Geometry/Manifold/Degree/Global.lean` proves
-the formula for every compactly supported smooth top form and every regular value.
+Splitting the pullback $`f^*\varphi` of an integrable top form $`\varphi` supported in $`V` along
+the sheets and changing variables on each of them gives
+$$`\int_M f^*\varphi = \deg_y(f) \int_N \varphi`
+({forward}`TauCeti.exists_mem_nhds_integralTopForm_mpullback_eq_degreeAtRegularValue_mul`), where
+$`\deg_y(f)` = {forward_lean}`TauCeti.degreeAtRegularValue o o' f y` is the signed count of the
+fibre. A partition of unity subordinate to finitely many such neighbourhoods
+({name}`TauCeti.IntegrableTopForm.exists_eq_sum_tsupport_subset`) globalizes the formula: if every
+point of the support of $`\varphi` is a regular value, then $`f^*\varphi` is integrable, with no
+orientation needed ({forward}`TauCeti.integrableTopForm_mpullback_of_isRegularValue_on_tsupport`),
+and if moreover the degree is $`c` at each of them, then $`\int_M f^*\varphi = c \int_N \varphi`
+({forward}`TauCeti.integralTopForm_mpullback_eq_mul_of_isRegularValue_and_const_degree_on_tsupport`).
+When every value is regular and $`N` is preconnected, the degree is constant
+({name}`TauCeti.degreeAtRegularValue_eq_of_forall_isRegularValue`, in
+{module}`TauCeti.Geometry.Manifold.Degree.LocallyConstant`), so the formula holds for every
+integrable top form, with $`c` the degree at any point
+({forward}`TauCeti.integralTopForm_mpullback_eq_degreeAtRegularValue_mul_of_forall_isRegularValue`).
+This is the integral formula for the degree \[Lee, Thm. 17.35\] for $`C^1` maps all of whose values
+in the support of $`\varphi` are regular; no Sard theorem is used. For smooth proper maps to a
+connected σ-compact Hausdorff boundaryless manifold,
+{module -checked}`TauCeti.Geometry.Manifold.Degree.Global` proves the formula for every compactly
+supported smooth top form and every regular value.
 
 The two manifolds may be modelled on different spaces of the same dimension.
 
 ## Main results
 
-* `TauCeti.exists_mem_nhds_integralTopForm_mpullback_eq_degreeAtRegularValue_mul`: every regular
-  value `y` has a neighbourhood `V` such that `∫_M f^*φ = deg_y(f) · ∫_N φ` for every integrable
-  top form `φ` supported in `V`.
-* `TauCeti.integrableTopForm_mpullback_of_isRegularValue_on_tsupport`: the pullback of an
+* {forward}`TauCeti.exists_mem_nhds_integralTopForm_mpullback_eq_degreeAtRegularValue_mul`: every
+  regular value $`y` has a neighbourhood $`V` such that
+  $`\int_M f^*\varphi = \deg_y(f) \cdot \int_N \varphi` for every integrable top form $`\varphi`
+  supported in $`V`.
+* {forward}`TauCeti.integrableTopForm_mpullback_of_isRegularValue_on_tsupport`: the pullback of an
   integrable top form supported in regular values is integrable.
-* `TauCeti.integralTopForm_mpullback_eq_mul_of_isRegularValue_and_const_degree_on_tsupport`: the
-  integral formula for top forms supported in regular values of a fixed degree.
-* `TauCeti.integralTopForm_mpullback_eq_degreeAtRegularValue_mul_of_forall_isRegularValue`: the
-  integral formula when every value is regular and `N` is preconnected.
-* `IsLocalDiffeomorph.integralTopForm_mpullback_eq_ncard_mul`: an orientation-preserving local
-  diffeomorphism onto a preconnected manifold integrates every integrable top form as the number
-  of preimages of any point times its integral.
+* {forward}`TauCeti.integralTopForm_mpullback_eq_mul_of_isRegularValue_and_const_degree_on_tsupport`:
+  the integral formula for top forms supported in regular values of a fixed degree.
+* {forward}`TauCeti.integralTopForm_mpullback_eq_degreeAtRegularValue_mul_of_forall_isRegularValue`:
+  the integral formula when every value is regular and $`N` is preconnected.
+* {forward}`IsLocalDiffeomorph.integralTopForm_mpullback_eq_ncard_mul`: an orientation-preserving
+  local diffeomorphism onto a preconnected manifold integrates every integrable top form as the
+  number of preimages of any point times its integral.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
   Springer, 2013, Chapter 17, section Degree Theory, proof of Theorem 17.35.
-* J. W. Milnor, *Topology from the Differentiable Viewpoint*, University Press of Virginia, 1965,
+* J. W. Milnor, _Topology from the Differentiable Viewpoint_, University Press of Virginia, 1965,
   §1 (the stack of records) and §5.
 -/
 
@@ -87,14 +92,14 @@ variable {E E' H H' M N : Type*}
 
 open Manifold.Orientation
 
-/-- **The stack of records.** Over a regular value `y` of a proper `C¹` map `f` from a Hausdorff
-boundaryless manifold to a manifold of the same dimension, the points `x` of the fibre label
-pairwise disjoint open sheets, the sources of open partial homeomorphisms `e x` agreeing with `f`,
-on which a property `P x` that holds near `x` holds throughout; and `y` has a neighbourhood whose
-preimage is covered by these sheets and which lies in each of their images. The sheets are the
-slices of a trivialization of `f` near `y`
-(`TauCeti.IsRegularValue.exists_trivialization_contMDiffOn_symm`), over a neighbourhood of `y`
-small enough for the finitely many conditions `P x`. -/
+/-- *The stack of records.* Over a regular value {lean}`y` of a proper $`C^1` map {lean}`f` from a
+Hausdorff boundaryless manifold to a manifold of the same dimension, the points $`x` of the fibre
+label pairwise disjoint open sheets, the sources of open partial homeomorphisms $`e(x)` agreeing
+with {lean}`f`, on which a property $`P(x)` that holds near $`x` holds throughout; and {lean}`y` has
+a neighbourhood whose preimage is covered by these sheets and which lies in each of their images.
+The sheets are the slices of a trivialization of {lean}`f` near {lean}`y`
+({name}`TauCeti.IsRegularValue.exists_trivialization_contMDiffOn_symm`), over a neighbourhood of
+{lean}`y` small enough for the finitely many conditions $`P(x)`. -/
 private theorem exists_stack_of_records [T2Space M] [BoundarylessManifold I M]
     (hdim : Module.finrank ℝ E = Module.finrank ℝ E') {f : M → N} (hf : ContMDiff I J 1 f)
     (hfp : IsProperMap f) {y : N} (hy : IsRegularValue I J f y) {P : M → M → Prop}
@@ -151,10 +156,10 @@ private theorem exists_stack_of_records [T2Space M] [BoundarylessManifold I M]
   exact ⟨hz, rfl⟩
 
 omit [FiniteDimensional ℝ E'] in
-/-- **One sheet of the stack of records: integrability.** Let `e` be an open partial homeomorphism
-agreeing with a `C¹` map `f` between manifolds of the same dimension on its source. For an
-integrable top form `φ` supported in the target of `e`, the part of `f^*φ` on the source of `e` is
-integrable. -/
+/-- *One sheet of the stack of records: integrability.* Let {lean}`e` be an open partial
+homeomorphism agreeing with a $`C^1` map {lean}`f` between manifolds of the same dimension on its
+source. For an integrable top form {lean}`φ` supported in the target of {lean}`e`, the part of
+$`f^*\varphi` on the source of {lean}`e` is integrable. -/
 private theorem integrableTopForm_sheet [T2Space M]
     (hdim : Module.finrank ℝ E = Module.finrank ℝ E') {f : M → N} (hf : ContMDiff I J 1 f)
     (e : OpenPartialHomeomorph M N) (hfe : EqOn f e e.source) {φ : RoughForm J N ℝ k}
@@ -168,10 +173,11 @@ private theorem integrableTopForm_sheet [T2Space M]
     (e.tsupport_subset_source_of_eq_mpullback hfe hφ.isCompact hφt
       (fun _ hz ↦ by rw [indicator_of_notMem hz, zero_smul]) hψφ) hψφ
 
-/-- **One sheet of the stack of records: the integral.** Let `e` be an open partial homeomorphism
-agreeing with `f` on its source, on which the orientation sign of `f` is constant, equal to its
-value at a regular point `x`. For an integrable top form `φ` supported in the target of `e`, the
-part `ψ` of `f^*φ` on the source of `e` satisfies `∫_M ψ = sign_x(f) · ∫_N φ`. -/
+/-- *One sheet of the stack of records: the integral.* Let {lean}`e` be an open partial
+homeomorphism agreeing with {lean}`f` on its source, on which the orientation sign of {lean}`f` is
+constant, equal to its value at a regular point {lean}`x`. For an integrable top form {lean}`φ`
+supported in the target of {lean}`e`, the part $`\psi` of $`f^*\varphi` on the source of {lean}`e`
+satisfies $`\int_M \psi = \operatorname{sign}_x(f) \cdot \int_N \varphi`. -/
 private theorem integralTopForm_sheet [T2Space M]
     (o : Manifold.Orientation I M (Fin k)) (o' : Manifold.Orientation J N (Fin k)) {f : M → N}
     (e : OpenPartialHomeomorph M N) (hfe : EqOn f e e.source) {x : M}
@@ -196,8 +202,9 @@ private theorem integralTopForm_sheet [T2Space M]
       (fun z hz ↦ orientationSign_eq_neg_one_iff.mp ((hsgn z hz).trans h)) hφ hφt hψs hψφ
 
 omit [FiniteDimensional ℝ E] [IsManifold I 1 M] [FiniteDimensional ℝ E'] [IsManifold J 1 N] in
-/-- **The sheets decompose the pullback.** If the preimage of `V` is covered by pairwise disjoint
-sheets, the pullback of a form supported in `V` is the sum of its parts on the sheets. -/
+/-- *The sheets decompose the pullback.* If the preimage of {lean}`V` is covered by pairwise
+disjoint sheets, the pullback of a form supported in {lean}`V` is the sum of its parts on the
+sheets. -/
 private theorem mpullback_eq_sum_indicator {ι : Type*} [Fintype ι] {f : M → N}
     (e : ι → OpenPartialHomeomorph M N)
     (hdisj : Pairwise (fun x x' ↦ Disjoint (e x).source (e x').source)) {V : Set N}
@@ -220,8 +227,8 @@ private theorem mpullback_eq_sum_indicator {ι : Type*} [Fintype ι] {f : M → 
     exact hz x hx
 
 omit [FiniteDimensional ℝ E'] [IsManifold J 1 N] in
-/-- An integrable top form of degree `k` on `N` forces `E'`, and hence `E` when the two have the
-same dimension, to have dimension `k`. -/
+/-- An integrable top form of degree {lean}`k` on {lean}`N` forces {lean}`E'`, and hence {lean}`E`
+when the two have the same dimension, to have dimension {lean}`k`. -/
 private theorem nonempty_basis_of_integrableTopForm
     (hdim : Module.finrank ℝ E = Module.finrank ℝ E') {φ : RoughForm J N ℝ k}
     (hφ : IntegrableTopForm φ) : Nonempty (Module.Basis (Fin k) ℝ E) := by
@@ -230,10 +237,11 @@ private theorem nonempty_basis_of_integrableTopForm
     (hdim.trans ((Module.finrank_eq_card_basis b).trans (Fintype.card_fin k)))⟩
 
 omit [FiniteDimensional ℝ E'] in
-/-- **The stack of records: integrability.** If the preimage of `V` is covered by pairwise
-disjoint sheets of open partial homeomorphisms agreeing with a `C¹` map `f` between manifolds of
-the same dimension, each containing `V` in its image, then the pullback of an integrable top form
-supported in `V` is integrable: it is the sum of its integrable parts on the sheets. -/
+/-- *The stack of records: integrability.* If the preimage of {lean}`V` is covered by pairwise
+disjoint sheets of open partial homeomorphisms agreeing with a $`C^1` map {lean}`f` between
+manifolds of the same dimension, each containing {lean}`V` in its image, then the pullback of an
+integrable top form supported in {lean}`V` is integrable: it is the sum of its integrable parts on
+the sheets. -/
 private theorem integrableTopForm_mpullback_of_stack [T2Space M]
     (hdim : Module.finrank ℝ E = Module.finrank ℝ E') {f : M → N} (hf : ContMDiff I J 1 f)
     {ι : Type*} [Finite ι] (e : ι → OpenPartialHomeomorph M N)
@@ -248,8 +256,8 @@ private theorem integrableTopForm_mpullback_of_stack [T2Space M]
   exact IntegrableTopForm.sum b _ Finset.univ fun x _ ↦
     integrableTopForm_sheet hdim hf (e x) (hfe x) hφ (hφV.trans (hVt x))
 
-/-- Pullbacks near a regular value are integrable: `y` has a neighbourhood `V` such that for every
-integrable top form `φ` supported in `V`, the pullback `f^*φ` is integrable. -/
+/-- Pullbacks near a regular value are integrable: {lean}`y` has a neighbourhood $`V` such that for
+every integrable top form $`\varphi` supported in $`V`, the pullback $`f^*\varphi` is integrable. -/
 private theorem exists_mem_nhds_integrableTopForm [T2Space M] [BoundarylessManifold I M]
     (hdim : Module.finrank ℝ E = Module.finrank ℝ E') {f : M → N} (hf : ContMDiff I J 1 f)
     (hfp : IsProperMap f) {y : N} (hy : IsRegularValue I J f y) :
@@ -262,8 +270,9 @@ private theorem exists_mem_nhds_integrableTopForm [T2Space M] [BoundarylessManif
     integrableTopForm_mpullback_of_stack hdim hf e hfe hdisj hVt hVs hφ hφV⟩
 
 /-- The integral formula near a regular value, together with the integrability of the pullback:
-`y` has a neighbourhood `V` such that for every integrable top form `φ` supported in `V`, the
-pullback `f^*φ` is integrable and `∫_M f^*φ = deg_y(f) · ∫_N φ`. -/
+{lean}`y` has a neighbourhood $`V` such that for every integrable top form $`\varphi` supported in
+$`V`, the pullback $`f^*\varphi` is integrable and
+$`\int_M f^*\varphi = \deg_y(f) \cdot \int_N \varphi`. -/
 private theorem exists_mem_nhds_integrableTopForm_and_integralTopForm [T2Space M]
     [BoundarylessManifold I M] (o : Manifold.Orientation I M (Fin k))
     (o' : Manifold.Orientation J N (Fin k)) {f : M → N} (hf : ContMDiff I J 1 f)
@@ -291,11 +300,12 @@ private theorem exists_mem_nhds_integrableTopForm_and_integralTopForm [T2Space M
   exact Finset.sum_congr rfl fun x _ ↦ integralTopForm_sheet o o' (e x) (hfe x)
     (hy.isRegularPoint x.property) (hsgn x) hφ (hφV.trans (hVt x))
 
-/-- **The integral formula for the degree near a regular value.** Let `f : M → N` be a proper `C¹`
-map from a Hausdorff boundaryless manifold to a manifold of the same dimension,
-with orientations `o` and `o'`, and let `y` be a regular value of `f`. Then `y` has a neighbourhood
-`V` such that every integrable top form `φ` on `N` supported in `V` satisfies
-`∫_M f^*φ = deg_y(f) · ∫_N φ`, where `deg_y(f)` is the signed count of the fibre over `y`. -/
+/-- *The integral formula for the degree near a regular value.* Let $`f : M \to N` be a proper
+$`C^1` map from a Hausdorff boundaryless manifold to a manifold of the same dimension, with
+orientations {lean}`o` and {lean}`o'`, and let {lean}`y` be a regular value of {lean}`f`. Then
+{lean}`y` has a neighbourhood $`V` such that every integrable top form $`\varphi` on {lean}`N`
+supported in $`V` satisfies $`\int_M f^*\varphi = \deg_y(f) \cdot \int_N \varphi`, where
+$`\deg_y(f)` is the signed count of the fibre over {lean}`y`. -/
 theorem exists_mem_nhds_integralTopForm_mpullback_eq_degreeAtRegularValue_mul [T2Space M]
     [BoundarylessManifold I M] (o : Manifold.Orientation I M (Fin k))
     (o' : Manifold.Orientation J N (Fin k)) {f : M → N} (hf : ContMDiff I J 1 f)
@@ -307,10 +317,10 @@ theorem exists_mem_nhds_integralTopForm_mpullback_eq_degreeAtRegularValue_mul [T
   obtain ⟨V, hV, h⟩ := exists_mem_nhds_integrableTopForm_and_integralTopForm o o' hf hfp hy
   exact ⟨V, hV, fun φ hφ hφV ↦ (h φ hφ hφV).2⟩
 
-/-- **Integrability of pullbacks of top forms supported in regular values.** Let `f : M → N` be a
-proper `C¹` map from a Hausdorff boundaryless manifold to a Hausdorff manifold of the same
-dimension, and let `φ` be an integrable top form on `N` every point of whose support is a regular
-value of `f`. Then `f^*φ` is integrable. No orientation is needed. -/
+/-- *Integrability of pullbacks of top forms supported in regular values.* Let $`f : M \to N` be a
+proper $`C^1` map from a Hausdorff boundaryless manifold to a Hausdorff manifold of the same
+dimension, and let {lean}`φ` be an integrable top form on {lean}`N` every point of whose support is
+a regular value of {lean}`f`. Then $`f^*\varphi` is integrable. No orientation is needed. -/
 theorem integrableTopForm_mpullback_of_isRegularValue_on_tsupport [T2Space M] [T2Space N]
     [BoundarylessManifold I M] (hdim : Module.finrank ℝ E = Module.finrank ℝ E') {f : M → N}
     (hf : ContMDiff I J 1 f) (hfp : IsProperMap f) {φ : RoughForm J N ℝ k}
@@ -325,10 +335,11 @@ theorem integrableTopForm_mpullback_of_isRegularValue_on_tsupport [T2Space M] [T
   rw [hsum, map_sum]
   exact IntegrableTopForm.sum b _ Finset.univ fun i _ ↦ hVφ i (φ' i) (hφ' i) (hφ'V i)
 
-/-- **The integral formula for the degree.** Let `f : M → N` be a proper `C¹` map from a Hausdorff
-boundaryless manifold to a Hausdorff manifold of the same dimension, with orientations
-`o` and `o'`, and let `φ` be an integrable top form on `N` every point of whose support is a
-regular value of `f` at which the degree is `c`. Then `∫_M f^*φ = c · ∫_N φ`. -/
+/-- *The integral formula for the degree.* Let $`f : M \to N` be a proper $`C^1` map from a
+Hausdorff boundaryless manifold to a Hausdorff manifold of the same dimension, with orientations
+{lean}`o` and {lean}`o'`, and let {lean}`φ` be an integrable top form on {lean}`N` every point of
+whose support is a regular value of {lean}`f` at which the degree is {lean}`c`. Then
+$`\int_M f^*\varphi = c \cdot \int_N \varphi`. -/
 theorem integralTopForm_mpullback_eq_mul_of_isRegularValue_and_const_degree_on_tsupport
     [T2Space M] [T2Space N] [BoundarylessManifold I M] (o : Manifold.Orientation I M (Fin k))
     (o' : Manifold.Orientation J N (Fin k)) {f : M → N} (hf : ContMDiff I J 1 f)
@@ -347,10 +358,11 @@ theorem integralTopForm_mpullback_eq_mul_of_isRegularValue_and_const_degree_on_t
   refine Finset.sum_congr rfl fun i _ ↦ ?_
   rw [(hloc i).2, (hc i (i : _root_.tsupport (α := E' [⋀^Fin k]→L[ℝ] ℝ) φ).property).2]
 
-/-- **The integral formula for a map without critical values.** If every value of a proper `C¹`
-map `f` from a Hausdorff boundaryless manifold to a preconnected Hausdorff manifold of the same
-dimension is regular, as for a local diffeomorphism, then `∫_M f^*φ = deg_y(f) · ∫_N φ` for every
-integrable top form `φ` and every value `y`. -/
+/-- *The integral formula for a map without critical values.* If every value of a proper $`C^1` map
+{lean}`f` from a Hausdorff boundaryless manifold to a preconnected Hausdorff manifold of the same
+dimension is regular, as for a local diffeomorphism, then
+$`\int_M f^*\varphi = \deg_y(f) \cdot \int_N \varphi` for every integrable top form {lean}`φ` and
+every value {lean}`y`. -/
 theorem integralTopForm_mpullback_eq_degreeAtRegularValue_mul_of_forall_isRegularValue
     [T2Space M] [T2Space N] [PreconnectedSpace N] [BoundarylessManifold I M]
     (o : Manifold.Orientation I M (Fin k)) (o' : Manifold.Orientation J N (Fin k)) {f : M → N}
@@ -360,11 +372,12 @@ theorem integralTopForm_mpullback_eq_degreeAtRegularValue_mul_of_forall_isRegula
   integralTopForm_mpullback_eq_mul_of_isRegularValue_and_const_degree_on_tsupport o o' hf hfp hφ
     fun y' _ ↦ ⟨hreg y', degreeAtRegularValue_eq_of_forall_isRegularValue o o' hf hfp hreg y' y⟩
 
-/-- **The integral formula for an orientation-preserving local diffeomorphism.** Let `f : M → N`
-be a proper `C¹` local diffeomorphism from a Hausdorff boundaryless manifold to a preconnected
-Hausdorff manifold, preserving the orientations `o` and `o'` at every point. Then
-`∫_M f^*φ = |f⁻¹(p)| · ∫_N φ` for every integrable top form `φ` and every point `p` of `N`: the
-fibres all have the same finite number of points, the degree of `f`. -/
+/-- *The integral formula for an orientation-preserving local diffeomorphism.* Let $`f : M \to N` be
+a proper $`C^1` local diffeomorphism from a Hausdorff boundaryless manifold to a preconnected
+Hausdorff manifold, preserving the orientations {lean}`o` and {lean}`o'` at every point. Then
+$`\int_M f^*\varphi = |f^{-1}(p)| \cdot \int_N \varphi` for every integrable top form {lean}`φ` and
+every point {lean}`p` of {lean}`N`: the fibres all have the same finite number of points, the degree
+of {lean}`f`. -/
 theorem _root_.IsLocalDiffeomorph.integralTopForm_mpullback_eq_ncard_mul [T2Space M] [T2Space N]
     [PreconnectedSpace N] [BoundarylessManifold I M] {n : WithTop ℕ∞}
     (o : Manifold.Orientation I M (Fin k)) (o' : Manifold.Orientation J N (Fin k)) {f : M → N}

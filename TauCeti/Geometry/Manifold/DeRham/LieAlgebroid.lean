@@ -9,27 +9,36 @@ public import TauCeti.Geometry.Manifold.DeRham.Basic
 public import TauCeti.Geometry.Manifold.LieAlgebroid.ChevalleyEilenberg
 public import TauCeti.Geometry.Manifold.LieAlgebroid.Tangent
 import TauCeti.Geometry.Manifold.DifferentialForm.VectorField
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Comparison of the tangent Lie algebroid complex and the de Rham complex
 
-Specializing the Chevalley–Eilenberg complex (`TauCeti.LieAlgebroid.cochainComplex`) of a Lie
-algebroid to the tangent Lie algebroid `TauCeti.LieAlgebroid.tangent I M` recovers the de Rham
-complex `TauCeti.deRhamComplex I M` of smooth real-valued differential forms:
+Specializing the Chevalley–Eilenberg complex ({name}`TauCeti.LieAlgebroid.cochainComplex`) of a Lie
+algebroid to the tangent Lie algebroid {name}`TauCeti.LieAlgebroid.tangent` of $`I` and $`M`
+recovers the de Rham complex {name}`TauCeti.deRhamComplex` of smooth real-valued differential forms:
 
-* `TauCeti.LieAlgebroid.tangent_extDeriv_toContMDiffSection`: under `SmoothForm.toContMDiffSection`,
-  the algebroid exterior derivative `(tangent I M).extDeriv k` coincides with `mextDerivₗ I k`;
-* `TauCeti.LieAlgebroid.tangentCochainComplexIso`: canonical isomorphism of cochain complexes
-  `(tangent I M).cochainComplex ≅ deRhamComplex I M` built from
-  `SmoothBundleForm.toContMDiffSectionEquiv`;
-* `TauCeti.LieAlgebroid.tangentCohomologyIso`: induced isomorphism between Lie algebroid
-  cohomology `(tangent I M).cohomology k` and de Rham cohomology `(deRhamComplex I M).homology k`.
+* {forward}`TauCeti.LieAlgebroid.tangent_extDeriv_toContMDiffSection`: under
+  {name (full := TauCeti.SmoothForm.toContMDiffSection)}`SmoothForm.toContMDiffSection`, the
+  algebroid exterior derivative {name}`TauCeti.LieAlgebroid.extDeriv` of
+  {name}`TauCeti.LieAlgebroid.tangent` $`I`, $`M` in degree $`k` coincides with
+  {name}`TauCeti.mextDerivₗ` for $`I` in degree $`k`;
+* {forward}`TauCeti.LieAlgebroid.tangentCochainComplexIso`: canonical isomorphism of cochain
+  complexes {name}`TauCeti.LieAlgebroid.cochainComplex` of {name}`TauCeti.LieAlgebroid.tangent`
+  $`I`, $`M`, isomorphic to {name}`TauCeti.deRhamComplex` of $`I` and $`M` built from
+  {name (full := TauCeti.SmoothBundleForm.toContMDiffSectionEquiv)}`SmoothBundleForm.toContMDiffSectionEquiv`;
+* {forward}`TauCeti.LieAlgebroid.tangentCohomologyIso`: induced isomorphism between Lie algebroid
+  cohomology {name}`TauCeti.LieAlgebroid.cohomology` of {name}`TauCeti.LieAlgebroid.tangent` $`I`,
+  $`M` in degree $`k` and de Rham cohomology the degree-$`k` homology of
+  {name}`TauCeti.deRhamComplex` of $`I` and $`M`.
 
 ## References
 
-* K. C. H. Mackenzie, *General theory of Lie groupoids and Lie algebroids*, London Math. Soc.
+* K. C. H. Mackenzie, _General theory of Lie groupoids and Lie algebroids_, London Math. Soc.
   Lecture Note Ser. 213, Cambridge University Press (2005), §7.1.
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
   Springer (2013), Chapter 17.
 -/
 
@@ -46,9 +55,9 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} {M : Type*}
   [TopologicalSpace M] [ChartedSpace H M] [T2Space M] [IsManifold I ∞ M]
 
-/-- On the tangent Lie algebroid `TauCeti.LieAlgebroid.tangent I M`, the algebroid exterior
-derivative `extDeriv` coincides with the manifold exterior derivative `TauCeti.mextDerivₗ` via
-`SmoothForm.toContMDiffSection`. -/
+/-- On the tangent Lie algebroid {lean}`TauCeti.LieAlgebroid.tangent I M`, the algebroid exterior
+derivative {name}`extDeriv` coincides with the manifold exterior derivative
+{name}`TauCeti.mextDerivₗ` via {name}`SmoothForm.toContMDiffSection`. -/
 theorem tangent_extDeriv_toContMDiffSection (k : ℕ) (φ : SmoothForm I M ℝ k) :
     (tangent I M).extDeriv k (SmoothForm.toContMDiffSection φ) =
       SmoothForm.toContMDiffSection (mextDerivₗ I k φ) := by
@@ -89,9 +98,9 @@ theorem tangent_extDeriv_toContMDiffSection (k : ℕ) (φ : SmoothForm I M ℝ k
       neg_mul, Finset.sum_neg_distrib, ← sub_eq_add_neg]
 
 variable (I M) in
-/-- The Chevalley–Eilenberg cochain complex of the tangent Lie algebroid `tangent I M` is
-canonically isomorphic to the de Rham complex `deRhamComplex I M`, via
-`SmoothBundleForm.toContMDiffSectionEquiv`. -/
+/-- The Chevalley–Eilenberg cochain complex of the tangent Lie algebroid {lean}`tangent I M` is
+canonically isomorphic to the de Rham complex {lean}`deRhamComplex I M`, via
+{name}`SmoothBundleForm.toContMDiffSectionEquiv`. -/
 def tangentCochainComplexIso : (tangent I M).cochainComplex ≅ deRhamComplex I M :=
   HomologicalComplex.Hom.isoOfComponents
     (fun k ↦ (tangent I M).cochainComplexXIso k ≪≫
@@ -116,8 +125,9 @@ def tangentCochainComplexIso : (tangent I M).cochainComplex ≅ deRhamComplex I 
       (Iso.eq_comp_inv _).mpr ((tangent I M).cochainComplex_d_succ k)]
     simp only [Iso.trans_hom, Iso.symm_hom, Category.assoc, Iso.inv_hom_id_assoc, reassoc_of% hcomm]
 
-/-- On degree-`k` components read through `cochainComplexXIso` and `deRhamComplexXIso`, the
-forward isomorphism `(tangentCochainComplexIso I M).hom.f k` is `SmoothForm.ofContMDiffSection`. -/
+/-- On degree-{lean}`k` components read through {name}`cochainComplexXIso` and
+{name}`deRhamComplexXIso`, the forward isomorphism {lean}`(tangentCochainComplexIso I M).hom.f k` is
+{name}`SmoothForm.ofContMDiffSection`. -/
 @[simp]
 theorem deRhamComplexXIso_hom_tangentCochainComplexIso_hom_f (k : ℕ)
     (x : (tangent I M).cochainComplex.X k) :
@@ -126,8 +136,9 @@ theorem deRhamComplexXIso_hom_tangentCochainComplexIso_hom_f (k : ℕ)
   simp [tangentCochainComplexIso, -SmoothBundleForm.toContMDiffSectionEquiv_symm_apply,
     SmoothForm.toContMDiffSectionEquiv_symm_apply]
 
-/-- On degree-`k` components read through `deRhamComplexXIso` and `cochainComplexXIso`, the
-inverse isomorphism `(tangentCochainComplexIso I M).inv.f k` is `SmoothForm.toContMDiffSection`. -/
+/-- On degree-{lean}`k` components read through {name}`deRhamComplexXIso` and
+{name}`cochainComplexXIso`, the inverse isomorphism {lean}`(tangentCochainComplexIso I M).inv.f k`
+is {name}`SmoothForm.toContMDiffSection`. -/
 @[simp]
 theorem cochainComplexXIso_hom_tangentCochainComplexIso_inv_f (k : ℕ)
     (x : (deRhamComplex I M).X k) :
@@ -136,8 +147,9 @@ theorem cochainComplexXIso_hom_tangentCochainComplexIso_inv_f (k : ℕ)
   simp [tangentCochainComplexIso, -SmoothBundleForm.toContMDiffSectionEquiv_apply,
     SmoothForm.toContMDiffSectionEquiv_apply]
 
-/-- Evaluating `(tangentCochainComplexIso I M).hom.f k` on a section inserted via
-`cochainComplexXIso` yields `SmoothForm.ofContMDiffSection` inserted via `deRhamComplexXIso`. -/
+/-- Evaluating {lean}`(tangentCochainComplexIso I M).hom.f k` on a section inserted via
+{name}`cochainComplexXIso` yields {name}`SmoothForm.ofContMDiffSection` inserted via
+{name}`deRhamComplexXIso`. -/
 @[simp]
 theorem tangentCochainComplexIso_hom_f_inv_apply (k : ℕ)
     (s : Cₛ^∞⟮I; E [⋀^Fin k]→L[ℝ] ℝ, fun x ↦ TangentSpace I x [⋀^Fin k]→L[ℝ] ℝ⟯) :
@@ -146,8 +158,9 @@ theorem tangentCochainComplexIso_hom_f_inv_apply (k : ℕ)
   simp [tangentCochainComplexIso, -SmoothBundleForm.toContMDiffSectionEquiv_symm_apply,
     SmoothForm.toContMDiffSectionEquiv_symm_apply]
 
-/-- Evaluating `(tangentCochainComplexIso I M).inv.f k` on a smooth form inserted via
-`deRhamComplexXIso` yields `SmoothForm.toContMDiffSection` inserted via `cochainComplexXIso`. -/
+/-- Evaluating {lean}`(tangentCochainComplexIso I M).inv.f k` on a smooth form inserted via
+{name}`deRhamComplexXIso` yields {name}`SmoothForm.toContMDiffSection` inserted via
+{name}`cochainComplexXIso`. -/
 @[simp]
 theorem tangentCochainComplexIso_inv_f_inv_apply (k : ℕ) (φ : SmoothForm I M ℝ k) :
     (tangentCochainComplexIso I M).inv.f k ((deRhamComplexXIso I k).inv φ) =
@@ -156,8 +169,8 @@ theorem tangentCochainComplexIso_inv_f_inv_apply (k : ℕ) (φ : SmoothForm I M 
     SmoothForm.toContMDiffSectionEquiv_apply]
 
 variable (I M) in
-/-- The `k`-th Chevalley–Eilenberg cohomology of the tangent Lie algebroid `tangent I M` is
-canonically isomorphic to the `k`-th de Rham cohomology of `M`. -/
+/-- The {lean}`k`-th Chevalley–Eilenberg cohomology of the tangent Lie algebroid {lean}`tangent I M`
+is canonically isomorphic to the {lean}`k`-th de Rham cohomology of {lean}`M`. -/
 def tangentCohomologyIso (k : ℕ) :
     (tangent I M).cohomology k ≅ (deRhamComplex I M).homology k :=
   (HomologicalComplex.homologyFunctor _ _ k).mapIso (tangentCochainComplexIso I M)

@@ -13,6 +13,8 @@ public import Mathlib.MeasureTheory.Function.Jacobian
 import TauCeti.Geometry.Manifold.ExtChartAt.Integral
 import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
 
+set_option doc.verso true
+
 /-!
 # Signed top-form integrals in preferred charts
 
@@ -111,9 +113,9 @@ theorem signedInChartAt_eq_zero_of_notMem_tsupport (φ : RoughForm I M ℝ k)
 
 variable [MeasurableSpace E] [BorelSpace E]
 
-/-- Signed preferred-chart integrals and integrability agree on an actual overlap. The
-compatibility condition is the signed transition Jacobian, not an assumed integral identity.
-The derivatives are taken within `range I`, so the result includes boundary and corner models. -/
+/-- Signed preferred-chart integrals and integrability agree on an actual overlap. The compatibility
+condition is the signed transition Jacobian, not an assumed integral identity. The derivatives are
+taken within {lean}`range I`, so the result includes boundary and corner models. -/
 theorem signedInChartAt_changeChart [IsManifold I 1 M]
     (φ : RoughForm I M ℝ k) (b : Module.Basis (Fin k) ℝ E) (α β : M)
     (σα : {x : M // x ∈ (extChartAt I α).source} → ℤˣ)

@@ -16,103 +16,121 @@ import TauCeti.Geometry.Manifold.DifferentialForm.Pullback.Chart
 import TauCeti.Geometry.Manifold.DifferentialForm.Regularity
 import TauCeti.Geometry.Manifold.MFDeriv.Parametric.Basic
 import TauCeti.Geometry.Manifold.VectorField.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lie derivatives of differential forms along flows
 
-Let `Z` be a `C¹` vector field on a finite-dimensional manifold without boundary, with maximal
-flow `φ` (`TauCeti.flowOf`), and let `α` be a differential form. Wherever the flow through a point
-`x` is defined at time `t`, the pullbacks `φₜ^* α` at `x` form a curve in the alternating maps on
-`T_x M`, and its velocity is the pullback of the Lie derivative:
+Let $`Z` be a $`C^1` vector field on a finite-dimensional manifold without boundary, with maximal
+flow $`\varphi` ({name}`TauCeti.flowOf`), and let $`\alpha` be a differential form. Wherever the
+flow through a point $`x` is defined at time $`t`, the pullbacks $`\varphi_t^* \alpha` at $`x` form
+a curve in the alternating maps on $`T_x M`, and its velocity is the pullback of the Lie derivative:
 
-`d/dt (φₜ^* α)ₓ = (φₜ^* L_Z α)ₓ`
+$`\frac{d}{dt} (\varphi_t^* \alpha)_x = (\varphi_t^* L_Z \alpha)_x`
 
-(`TauCeti.hasDerivAt_mpullback_flowOf`). Here `L_Z α` is `TauCeti.mlieDerivForm`, which is
-defined in charts with no reference to flows, so this is the flow characterization of the Lie
-derivative of forms. At `t = 0` it reads `d/dt|₀ (φₜ^* α)ₓ = (L_Z α)ₓ`. No completeness is
-needed.
+({forward}`TauCeti.hasDerivAt_mpullback_flowOf`). Here $`L_Z \alpha` is
+{name}`TauCeti.mlieDerivForm`, which is defined in charts with no reference to flows, so this is the
+flow characterization of the Lie derivative of forms. At $`t = 0` it reads
+$`\left.\frac{d}{dt}\right|_{0} (\varphi_t^* \alpha)_x = (L_Z \alpha)_x`. No completeness is needed.
 
-Integrating it along the open interval of times at which the flow through `x` is defined: if
-`L_Z α = g • α` for a continuous function `g`, then `(φₜ^* α)ₓ = exp (∫₀ᵗ g (φₛ x) ds) • αₓ`
-(`TauCeti.mpullback_flowOf_apply_eq_exp_integral_smul`). This is how the local flow of a contact
-Hamiltonian vector field rescales the contact form. Only the trajectory from `x` to `φₜ x` enters:
-it suffices that `L_Z α = g s • α` at each of its points `φₛ x`
-(`TauCeti.mpullback_flowOf_apply_eq_exp_integral_smul_of_forall_mem_uIcc`). When `αₓ ≠ 0`, the
-flow preserves `α` at `x` at all times at which it is defined exactly when `g` vanishes along the
-trajectory of `x`
-(`TauCeti.forall_mpullback_flowOf_apply_eq_self_iff_of_mlieDerivForm_eq_smul`). For a closed form
-`β` with closed contraction `ι_Z β`, Cartan's formula gives `L_Z β = 0`, so `(φₜ^* β)ₓ = βₓ`
-wherever the flow through `x` is defined at time `t`
-(`TauCeti.mpullback_flowOf_apply_of_mextDeriv_interior_eq_zero`). Likewise a one-form `α` taking
-a constant value on `Z`, with `ι_Z dα = 0`, has `L_Z α = 0` and is preserved by the local flow
-(`TauCeti.mpullback_flowOf_apply_of_interior_mextDeriv_eq_zero`); this applies to the Reeb flow of
-a contact form.
+Integrating it along the open interval of times at which the flow through $`x` is defined: if
+$`L_Z \alpha = g \cdot \alpha` for a continuous function $`g`, then
+$`(\varphi_t^* \alpha)_x = \exp\left(\int_0^t g(\varphi_s(x))\,ds\right) \cdot \alpha_x`
+({forward}`TauCeti.mpullback_flowOf_apply_eq_exp_integral_smul`). This is how the local flow of a
+contact Hamiltonian vector field rescales the contact form. Only the trajectory from $`x` to
+$`\varphi_t x` enters: it suffices that $`L_Z \alpha = g s \cdot \alpha` at each of its points
+$`\varphi_s x` ({forward}`TauCeti.mpullback_flowOf_apply_eq_exp_integral_smul_of_forall_mem_uIcc`).
+When $`\alpha_x \ne 0`, the flow preserves $`\alpha` at $`x` at all times at which it is defined
+exactly when $`g` vanishes along the trajectory of $`x`
+({forward}`TauCeti.forall_mpullback_flowOf_apply_eq_self_iff_of_mlieDerivForm_eq_smul`). For a
+closed form $`\beta` with closed contraction $`\iota_Z \beta`, Cartan's formula gives
+$`L_Z \beta = 0`, so $`(\varphi_t^* \beta)_x = \beta_x` wherever the flow through $`x` is defined at
+time $`t` ({forward}`TauCeti.mpullback_flowOf_apply_of_mextDeriv_interior_eq_zero`). Likewise a
+one-form $`\alpha` taking a constant value on $`Z`, with $`\iota_Z d\alpha = 0`, has
+$`L_Z \alpha = 0` and is preserved by the local flow
+({forward}`TauCeti.mpullback_flowOf_apply_of_interior_mextDeriv_eq_zero`); this applies to the Reeb
+flow of a contact form.
 
-When `Z` is complete its maximal flow is the global flow `ψ` (`TauCeti.globalFlow`), and these
-statements hold at every time and point (`TauCeti.hasDerivAt_mpullback_globalFlow`,
-`TauCeti.mpullback_globalFlow_apply_eq_exp_integral_smul`). In particular, if `L_Z α = c • α` for a
-real number `c`, then `ψₜ^* α = e^{ct} α` for every time `t`
-(`TauCeti.mpullback_globalFlow_eq_exp_smul`). This is how a Liouville flow rescales the
-symplectic form and its primitive, which turns hypersurfaces of contact type and the boundary of a
-Liouville domain into one-parameter families with conjugate characteristic foliations. For a
-closed form with closed contraction `ι_Z α`, Cartan's formula gives `L_Z α = 0`, so the flow
-preserves the form (`TauCeti.mpullback_globalFlow_of_mextDeriv_interior_eq_zero`); this is why
-Hamiltonian flows are symplectic.
+When $`Z` is complete its maximal flow is the global flow $`\psi` ({name}`TauCeti.globalFlow`), and
+these statements hold at every time and point ({forward}`TauCeti.hasDerivAt_mpullback_globalFlow`,
+{forward}`TauCeti.mpullback_globalFlow_apply_eq_exp_integral_smul`). In particular, if
+$`L_Z \alpha = c \cdot \alpha` for a real number $`c`, then $`\psi_t^* \alpha = e^{ct} \alpha` for
+every time $`t` ({forward}`TauCeti.mpullback_globalFlow_eq_exp_smul`). This is how a Liouville flow
+rescales the symplectic form and its primitive, which turns hypersurfaces of contact type and the
+boundary of a Liouville domain into one-parameter families with conjugate characteristic foliations.
+For a closed form with closed contraction $`\iota_Z \alpha`, Cartan's formula gives
+$`L_Z \alpha = 0`, so the flow preserves the form
+({forward}`TauCeti.mpullback_globalFlow_of_mextDeriv_interior_eq_zero`); this is why Hamiltonian
+flows are symplectic.
 
 In the preferred chart at a point the statement reduces to its flat counterpart
-`TauCeti.hasDerivAt_compContinuousLinearMap_fderiv`, once the spatial derivative of the flow read
-in the chart is known to solve the variational equation. This reduction holds for every jointly
-`C²` family of maps `ψᵤ` which is the identity near `y` at a time `t` and moves the points near `y`
-with the velocity of a vector field `V` at time `t`: then `d/du|_{u = t} (ψᵤ^* α)_y = (L_V α)_y`
-(`TauCeti.hasDerivAt_mpullback_of_eq_id`). Smooth isotopies with their Eulerian velocity fields
-(`TauCeti.Geometry.Manifold.DifferentialForm.Flow.Eulerian`) are further instances. The maximal
-flow of a `C¹` field is only a `C¹` family, but it moves the points near `y` with the velocity of
-`V` at every time near `t`; then the spatial derivative of its chart expression solves the
-variational equation by `TauCeti.hasDerivAt_fderiv_slice_of_contDiffAt_velocity`, with no second
-derivative of the family, and the same conclusion holds
-(`TauCeti.hasDerivAt_mpullback_of_eq_id_of_eventually_nhds_prod`).
-The velocity may also be that of a field `V u` depending on the time `u`, jointly `C¹`, as for the
-time-dependent flow of a jointly `C¹` time-dependent vector field
-(`TauCeti.Geometry.Manifold.DifferentialForm.Flow.TimeDependent`); the Lie derivative is then
-along `V t`.
+{name}`TauCeti.hasDerivAt_compContinuousLinearMap_fderiv`, once the spatial derivative of the flow
+read in the chart is known to solve the variational equation. This reduction holds for every jointly
+$`C^2` family of maps $`\psi_u` which is the identity near $`y` at a time $`t` and moves the points
+near $`y` with the velocity of a vector field $`V` at time $`t`: then
+$`\left.\frac{d}{du}\right|_{u = t} (\psi_u^* \alpha)_y = (L_V \alpha)_y`
+({forward}`TauCeti.hasDerivAt_mpullback_of_eq_id`). Smooth isotopies with their Eulerian velocity
+fields ({module -checked}`TauCeti.Geometry.Manifold.DifferentialForm.Flow.Eulerian`) are further
+instances. The maximal flow of a $`C^1` field is only a $`C^1` family, but it moves the points near
+$`y` with the velocity of $`V` at every time near $`t`; then the spatial derivative of its chart
+expression solves the variational equation by
+{name}`TauCeti.hasDerivAt_fderiv_slice_of_contDiffAt_velocity`, with no second derivative of the
+family, and the same conclusion holds
+({forward}`TauCeti.hasDerivAt_mpullback_of_eq_id_of_eventually_nhds_prod`). The velocity may also be
+that of a field $`V(u)` depending on the time $`u`, jointly $`C^1`, as for the time-dependent flow
+of a jointly $`C^1` time-dependent vector field
+({module -checked}`TauCeti.Geometry.Manifold.DifferentialForm.Flow.TimeDependent`); the Lie
+derivative is then along $`V(t)`.
 
 ## Main results
 
-* `TauCeti.hasDerivAt_mpullback_of_eq_id`: along a `C²` family of maps which is the identity
-  near `y` at time `t`, the velocity of the pullbacks at `y` at time `t` is the Lie derivative.
-* `TauCeti.hasDerivAt_mpullback_of_eq_id_of_eventually_nhds_prod`: the same along a `C¹` family
-  moving with the velocity of a jointly `C¹`, possibly time-dependent, field at all times near
-  `t`, such as the flow of a `C¹` field.
-* `TauCeti.hasDerivAt_mpullback_of_eq_comp`: for a family factoring as `ψᵤ = χᵤ ∘ g`, the
-  velocity of the pullbacks by `ψᵤ` is the pullback by `g` of the velocity of those by `χᵤ`.
-* `TauCeti.mpullback_eq_of_forall_mlieDerivForm_eq_zero`: pullbacks whose velocities are the
-  pullbacks of vanishing Lie derivatives are independent of time.
-* `TauCeti.hasDerivAt_mpullback_flowOf_zero`, `TauCeti.hasDerivAt_mpullback_globalFlow_zero`: the
-  velocity of the pullbacks along the maximal or global flow at `t = 0` is `L_Z α`.
-* `TauCeti.hasDerivAt_mpullback_flowOf`: wherever the maximal flow is defined, the time derivative
-  of `φₜ^* α` is `φₜ^* L_Z α`.
-* `TauCeti.mpullback_flowOf_apply_eq_exp_integral_smul`: if `L_Z α = g • α`, then
-  `(φₜ^* α)ₓ = exp (∫₀ᵗ g (φₛ x) ds) • αₓ` wherever the maximal flow is defined.
-* `TauCeti.mpullback_flowOf_apply_eq_exp_integral_smul_of_forall_mem_uIcc`: the same when
-  `L_Z α = g s • α` holds only at the points `φₛ x` of the trajectory from `x` to `φₜ x`.
-* `TauCeti.forall_mpullback_flowOf_apply_eq_self_iff_of_mlieDerivForm_eq_smul`,
-  `TauCeti.forall_mpullback_globalFlow_apply_eq_self_iff_of_mlieDerivForm_eq_smul`: if
-  `L_Z α = g • α` and `αₓ ≠ 0`, the flow preserves `α` at `x` at all times exactly when `g`
-  vanishes along the trajectory of `x`.
-* `TauCeti.mpullback_flowOf_apply_of_mextDeriv_interior_eq_zero`: if `β` is closed and `ι_Z β` is
-  closed, then `(φₜ^* β)ₓ = βₓ` wherever the maximal flow is defined.
-* `TauCeti.mpullback_flowOf_apply_of_interior_mextDeriv_eq_zero`: if `α(Z)` is constant and
-  `ι_Z dα = 0`, then `(φₜ^* α)ₓ = αₓ` wherever the maximal flow is defined.
-* `TauCeti.hasDerivAt_mpullback_globalFlow`: the time derivative of `ψₜ^* α` is `ψₜ^* L_Z α`.
-* `TauCeti.mpullback_globalFlow_apply_eq_exp_integral_smul`: if `L_Z α = g • α`, then
-  `(ψₜ^* α)ₓ = exp (∫₀ᵗ g (ψₛ x) ds) • αₓ`.
-* `TauCeti.mpullback_globalFlow_eq_exp_smul`: if `L_Z α = c • α`, then `ψₜ^* α = e^{ct} α`.
-* `TauCeti.mpullback_globalFlow_of_mextDeriv_interior_eq_zero`: if `α` is closed and `ι_Z α` is
-  closed, then `ψₜ^* α = α`.
+* {forward}`TauCeti.hasDerivAt_mpullback_of_eq_id`: along a $`C^2` family of maps which is the
+  identity near $`y` at time $`t`, the velocity of the pullbacks at $`y` at time $`t` is the Lie
+  derivative.
+* {forward}`TauCeti.hasDerivAt_mpullback_of_eq_id_of_eventually_nhds_prod`: the same along a $`C^1`
+  family moving with the velocity of a jointly $`C^1`, possibly time-dependent, field at all times
+  near $`t`, such as the flow of a $`C^1` field.
+* {forward}`TauCeti.hasDerivAt_mpullback_of_eq_comp`: for a family factoring as
+  $`\psi_u = \chi_u \circ g`, the velocity of the pullbacks by $`\psi_u` is the pullback by $`g` of
+  the velocity of those by $`\chi_u`.
+* {forward}`TauCeti.mpullback_eq_of_forall_mlieDerivForm_eq_zero`: pullbacks whose velocities are
+  the pullbacks of vanishing Lie derivatives are independent of time.
+* {forward}`TauCeti.hasDerivAt_mpullback_flowOf_zero`,
+  {forward}`TauCeti.hasDerivAt_mpullback_globalFlow_zero`: the velocity of the pullbacks along the
+  maximal or global flow at $`t = 0` is $`L_Z \alpha`.
+* {forward}`TauCeti.hasDerivAt_mpullback_flowOf`: wherever the maximal flow is defined, the time
+  derivative of $`\varphi_t^* \alpha` is $`\varphi_t^* L_Z \alpha`.
+* {forward}`TauCeti.mpullback_flowOf_apply_eq_exp_integral_smul`: if $`L_Z \alpha = g \cdot \alpha`,
+  then $`(\varphi_t^* \alpha)_x = \exp\left(\int_0^t g(\varphi_s(x))\,ds\right) \cdot \alpha_x`
+  wherever the maximal flow is defined.
+* {forward}`TauCeti.mpullback_flowOf_apply_eq_exp_integral_smul_of_forall_mem_uIcc`: the same when
+  $`L_Z \alpha = g s \cdot \alpha` holds only at the points $`\varphi_s x` of the trajectory from
+  $`x` to $`\varphi_t x`.
+* {forward}`TauCeti.forall_mpullback_flowOf_apply_eq_self_iff_of_mlieDerivForm_eq_smul`,
+  {forward}`TauCeti.forall_mpullback_globalFlow_apply_eq_self_iff_of_mlieDerivForm_eq_smul`: if
+  $`L_Z \alpha = g \cdot \alpha` and $`\alpha_x \ne 0`, the flow preserves $`\alpha` at $`x` at all
+  times exactly when $`g` vanishes along the trajectory of $`x`.
+* {forward}`TauCeti.mpullback_flowOf_apply_of_mextDeriv_interior_eq_zero`: if $`\beta` is closed and
+  $`\iota_Z \beta` is closed, then $`(\varphi_t^* \beta)_x = \beta_x` wherever the maximal flow is
+  defined.
+* {forward}`TauCeti.mpullback_flowOf_apply_of_interior_mextDeriv_eq_zero`: if $`\alpha(Z)` is
+  constant and $`\iota_Z d\alpha = 0`, then $`(\varphi_t^* \alpha)_x = \alpha_x` wherever the
+  maximal flow is defined.
+* {forward}`TauCeti.hasDerivAt_mpullback_globalFlow`: the time derivative of $`\psi_t^* \alpha` is
+  $`\psi_t^* L_Z \alpha`.
+* {forward}`TauCeti.mpullback_globalFlow_apply_eq_exp_integral_smul`: if
+  $`L_Z \alpha = g \cdot \alpha`, then
+  $`(\psi_t^* \alpha)_x = \exp\left(\int_0^t g(\psi_s(x))\,ds\right) \cdot \alpha_x`.
+* {forward}`TauCeti.mpullback_globalFlow_eq_exp_smul`: if $`L_Z \alpha = c \cdot \alpha`, then
+  $`\psi_t^* \alpha = e^{ct} \alpha`.
+* {forward}`TauCeti.mpullback_globalFlow_of_mextDeriv_interior_eq_zero`: if $`\alpha` is closed and
+  $`\iota_Z \alpha` is closed, then $`\psi_t^* \alpha = \alpha`.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer, 2012, Theorem 12.37 and
+* John M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer, 2012, Theorem 12.37 and
   Proposition 12.36.
 -/
 
@@ -134,11 +152,12 @@ variable {E H M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
 /-! ### Pullbacks along a family of maps -/
 
 omit [FiniteDimensional ℝ E] [T2Space M] in
-/-- The common step of `TauCeti.hasDerivAt_mpullback_of_eq_id` and
-`TauCeti.hasDerivAt_mpullback_of_eq_id_of_eventually_nhds_prod`: read in the chart at `y`, a
-`C¹` family which is the identity near `y` at time `t`, moves the chart centre with the coordinate
-velocity `W` of `V` and has spatial derivative solving the variational equation `∂ᵤ D_z G = DW` at
-time `t`, pulls `α` back with velocity `L_V α`. -/
+/-- The common step of {forward}`TauCeti.hasDerivAt_mpullback_of_eq_id` and
+{forward}`TauCeti.hasDerivAt_mpullback_of_eq_id_of_eventually_nhds_prod`: read in the chart at
+{lean}`y`, a $`C^1` family which is the identity near {lean}`y` at time {lean}`t`, moves the chart
+centre with the coordinate velocity $`W` of {lean}`V` and has spatial derivative solving the
+variational equation $`\partial_u D_z G = DW` at time {lean}`t`, pulls {lean}`α` back with velocity
+$`L_V \alpha`. -/
 private theorem hasDerivAt_mpullback_of_eq_id_of_hasDerivAt_fderiv {ψ : ℝ → M → M}
     {V : (x : M) → TangentSpace I x} {t : ℝ} (y : M) (hid : ∀ᶠ x in 𝓝 y, ψ t x = x)
     (hsmooth : ContMDiffAt (𝓘(ℝ, ℝ).prod I) I 1 (fun p : ℝ × M ↦ ψ p.1 p.2) (t, y))
@@ -180,10 +199,11 @@ private theorem hasDerivAt_mpullback_of_eq_id_of_hasDerivAt_fderiv {ψ : ℝ →
   simp
 
 omit [FiniteDimensional ℝ E] [T2Space M] in
-/-- **The Lie derivative is the velocity of pulled-back forms along a family of maps.** Let `ψᵤ` be
-a family of maps of `M` which is the identity near `y` at time `t`, is jointly `C²` near `(t, y)`,
-and moves the points near `y` at time `t` with the velocity of a vector field `V`. Then for a form
-`α` differentiable at `y`, `d/du|_{u = t} (ψᵤ^* α)_y = (L_V α)_y`. -/
+/-- *The Lie derivative is the velocity of pulled-back forms along a family of maps.* Let $`\psi_u`
+be a family of maps of {lean}`M` which is the identity near {lean}`y` at time {lean}`t`, is jointly
+$`C^2` near $`(t, y)`, and moves the points near {lean}`y` at time {lean}`t` with the velocity of a
+vector field {lean}`V`. Then for a form {lean}`α` differentiable at {lean}`y`,
+$`\left.\frac{d}{du}\right|_{u = t} (\psi_u^* \alpha)_y = (L_V \alpha)_y`. -/
 theorem hasDerivAt_mpullback_of_eq_id {ψ : ℝ → M → M} {V : (x : M) → TangentSpace I x} {t : ℝ}
     (y : M) (hid : ∀ᶠ x in 𝓝 y, ψ t x = x)
     (hsmooth : ContMDiffAt (𝓘(ℝ, ℝ).prod I) I 2 (fun p : ℝ × M ↦ ψ p.1 p.2) (t, y))
@@ -204,15 +224,16 @@ theorem hasDerivAt_mpullback_of_eq_id {ψ : ℝ → M → M} {V : (x : M) → Ta
     hvel'.self_of_nhds (hGsmooth.hasDerivAt_fderiv_slice_of_eventually_hasDerivAt hvel') hα
 
 omit [T2Space M] in
-/-- **The Lie derivative is the velocity of pulled-back forms along a `C¹` family of maps.** Let
-`ψᵤ` be a family of maps of `M` which is the identity near `y` at time `t`, is jointly `C¹` near
-`(t, y)`, and moves the points near `y` at every time `u` near `t` with the velocity of a vector
-field `V u`, where `(u, x) ↦ V u x` is jointly `C¹` at `(t, y)`. Then for a form `α`
-differentiable at `y`, `d/du|_{u = t} (ψᵤ^* α)_y = (L_{V t} α)_y`. Unlike
-`TauCeti.hasDerivAt_mpullback_of_eq_id`, no second derivative of the family is needed; the
-velocity is required at all times near `t` instead. The maximal flow of a `C¹` vector field, with
-`V` constant in time, and the time-dependent flow of a jointly `C¹` time-dependent vector field
-are such families. -/
+/-- *The Lie derivative is the velocity of pulled-back forms along a $`C^1` family of maps.* Let
+$`\psi_u` be a family of maps of {lean}`M` which is the identity near {lean}`y` at time {lean}`t`,
+is jointly $`C^1` near $`(t, y)`, and moves the points near {lean}`y` at every time $`u` near
+{lean}`t` with the velocity of a vector field $`V(u)`, where $`(u, x) \mapsto V u x` is jointly
+$`C^1` at $`(t, y)`. Then for a form {lean}`α` differentiable at {lean}`y`,
+$`\left.\frac{d}{du}\right|_{u = t} (\psi_u^* \alpha)_y = (L_{V(t)} \alpha)_y`. Unlike
+{name}`TauCeti.hasDerivAt_mpullback_of_eq_id`, no second derivative of the family is needed; the
+velocity is required at all times near {lean}`t` instead. The maximal flow of a $`C^1` vector field,
+with {lean}`V` constant in time, and the time-dependent flow of a jointly $`C^1` time-dependent
+vector field are such families. -/
 theorem hasDerivAt_mpullback_of_eq_id_of_eventually_nhds_prod {ψ : ℝ → M → M}
     {V : ℝ → (x : M) → TangentSpace I x} {t : ℝ} (y : M) (hid : ∀ᶠ x in 𝓝 y, ψ t x = x)
     (hsmooth : ContMDiffAt (𝓘(ℝ, ℝ).prod I) I 1 (fun p : ℝ × M ↦ ψ p.1 p.2) (t, y))
@@ -258,10 +279,11 @@ theorem hasDerivAt_mpullback_of_eq_id_of_eventually_nhds_prod {ψ : ℝ → M �
   exact h
 
 omit [FiniteDimensional ℝ E] [T2Space M] [I.Boundaryless] [IsManifold I 2 M] in
-/-- **Moving the base point of pulled-back forms.** Let the maps `ψᵤ : M → N` factor near time `t`
-and near `x` as `χᵤ ∘ g` through a map `g : M → N` differentiable at `x`, with each `χᵤ : N → N`
-differentiable at `g x`. If the pullbacks `(χᵤ^* α)_{g x}` of a form `α` on `N` have velocity
-`β (g x)` at time `t`, then the pullbacks `(ψᵤ^* α)ₓ` have velocity `(g^* β)ₓ` there. -/
+/-- *Moving the base point of pulled-back forms.* Let the maps $`\psi_u : M \to N` factor near time
+{lean}`t` and near {lean}`x` as $`\chi_u \circ g` through a map $`g : M \to N` differentiable at
+{lean}`x`, with each $`\chi_u : N \to N` differentiable at {lean}`g x`. If the pullbacks
+$`(\chi_u^* \alpha)_{g(x)}` of a form {lean}`α` on {lean}`N` have velocity {lean}`β (g x)` at time
+{lean}`t`, then the pullbacks $`(\psi_u^* \alpha)_x` have velocity $`(g^* \beta)_x` there. -/
 theorem hasDerivAt_mpullback_of_eq_comp {E' H' N : Type*} [NormedAddCommGroup E']
     [NormedSpace ℝ E'] [TopologicalSpace H'] {I' : ModelWithCorners ℝ E' H'} [TopologicalSpace N]
     [ChartedSpace H' N] {α β : RoughForm I' N F k} {ψ : ℝ → M → N} {χ : ℝ → N → N} {g : M → N}
@@ -281,9 +303,10 @@ theorem hasDerivAt_mpullback_of_eq_comp {E' H' N : Type*} [NormedAddCommGroup E'
   · exact (mpullback_apply_eq_compContinuousLinearMapCLM g β x).symm
 
 omit [FiniteDimensional ℝ E] [T2Space M] [I.Boundaryless] [IsManifold I 2 M] in
-/-- **Pullbacks with vanishing Lie derivatives are constant.** If at every time `u` and point `x`
-the pullbacks `(ψᵤ^* α)ₓ` have velocity `(ψᵤ^* L_{Vᵤ} α)ₓ`, and every Lie derivative `L_{Vᵤ} α`
-vanishes, then `ψₛ^* α = ψₜ^* α` for all times `s` and `t`. -/
+/-- *Pullbacks with vanishing Lie derivatives are constant.* If at every time $`u` and point $`x`
+the pullbacks $`(\psi_u^* \alpha)_x` have velocity $`(\psi_u^* L_{V_u} \alpha)_x`, and every Lie
+derivative $`L_{V_u} \alpha` vanishes, then $`\psi_s^* \alpha = \psi_t^* \alpha` for all times
+{lean}`s` and {lean}`t`. -/
 theorem mpullback_eq_of_forall_mlieDerivForm_eq_zero {ψ : ℝ → M → M}
     {V : ℝ → (x : M) → TangentSpace I x}
     (hd : ∀ u x, HasDerivAt (F := E [⋀^Fin k]→L[ℝ] F) (fun u ↦ mpullback I I (ψ u) α x)
@@ -302,15 +325,16 @@ theorem mpullback_eq_of_forall_mlieDerivForm_eq_zero {ψ : ℝ → M → M}
 
 section MaximalFlow
 
-/-- The flow lemmas are applied at smoothness `1`, read in `ℕ∞`. -/
+/-- The flow lemmas are applied at smoothness $`1`, read in {lean}`ℕ∞`. -/
 local instance : IsManifold I ((1 : ℕ∞) : WithTop ℕ∞) M := IsManifold.of_le (n := 2) (by norm_num)
 
 variable (hZ : ContMDiff I I.tangent 1 (fun y ↦ (⟨y, Z y⟩ : TangentBundle I M)))
 include hZ
 
-/-- **The Lie derivative is the velocity of pulled-back forms at time zero.** For a `C¹` vector
-field `Z` with maximal flow `φ` and a form `α` differentiable at `y`,
-`d/dt|₀ (φₜ^* α)_y = (L_Z α)_y`. The field need not be complete. -/
+/-- *The Lie derivative is the velocity of pulled-back forms at time zero.* For a $`C^1` vector
+field {lean}`Z` with maximal flow $`\varphi` and a form {lean}`α` differentiable at {lean}`y`,
+$`\left.\frac{d}{dt}\right|_{0} (\varphi_t^* \alpha)_y = (L_Z \alpha)_y`. The field need not be
+complete. -/
 theorem hasDerivAt_mpullback_flowOf_zero (y : M)
     (hα : MDifferentiableAt I (I.prod 𝓘(ℝ, E [⋀^Fin k]→L[ℝ] F))
       (fun z ↦ TotalSpace.mk' (E [⋀^Fin k]→L[ℝ] F) z (α z)) y) :
@@ -325,9 +349,10 @@ theorem hasDerivAt_mpullback_flowOf_zero (y : M)
   filter_upwards [hD.mem_nhds (mem_flowDomain_zero (hZ y))] with p hp
   exact (isMIntegralCurveAt_flowOf hZ hp).hasMFDerivAt
 
-/-- **Lie derivatives along maximal flows.** For a `C¹` vector field `Z` with maximal flow `φ`, a
-time `t` at which the flow through `x` is defined, and a form `α` differentiable at `φₜ x`, the
-pullbacks `(φₛ^* α)ₓ` have velocity `(φₜ^* L_Z α)ₓ` at time `t`. -/
+/-- *Lie derivatives along maximal flows.* For a $`C^1` vector field {lean}`Z` with maximal flow
+$`\varphi`, a time {lean}`t` at which the flow through {lean}`x` is defined, and a form {lean}`α`
+differentiable at $`\varphi_t x`, the pullbacks $`(\varphi_s^* \alpha)_x` have velocity
+$`(\varphi_t^* L_Z \alpha)_x` at time {lean}`t`. -/
 theorem hasDerivAt_mpullback_flowOf {t : ℝ} {x : M} (hx : (t, x) ∈ flowDomain Z)
     (hα : MDifferentiableAt I (I.prod 𝓘(ℝ, E [⋀^Fin k]→L[ℝ] F))
       (fun z ↦ TotalSpace.mk' (E [⋀^Fin k]→L[ℝ] F) z (α z)) (flowOf Z t x)) :
@@ -361,11 +386,13 @@ theorem hasDerivAt_mpullback_flowOf {t : ℝ} {x : M} (hx : (t, x) ∈ flowDomai
     exact (contMDiffAt_flowOf_comp (n := 1) le_rfl hZ contMDiffAt_const contMDiffAt_id
       hs.self_of_nhds.2).mdifferentiableAt (by norm_num)
 
-/-- **Rescaling along one trajectory.** Let the maximal flow `φ` of a `C¹` vector field `Z` through
-`x` be defined at time `t`. If at each point `φₛ x` of the trajectory, for times `s` between `0` and
-`t`, the form `α` is differentiable and its Lie derivative along `Z` is `g s • α`, for a function
-`g` continuous on these times, then the time-`t` map pulls `α` back at `x` to
-`exp (∫₀ᵗ g s ds) • α x`. Only the trajectory from `x` to `φₜ x` enters. -/
+/-- *Rescaling along one trajectory.* Let the maximal flow $`\varphi` of a $`C^1` vector field
+{lean}`Z` through {lean}`x` be defined at time {lean}`t`. If at each point $`\varphi_s x` of the
+trajectory, for times $`s` between $`0` and {lean}`t`, the form {lean}`α` is differentiable and its
+Lie derivative along {lean}`Z` is $`g s \cdot \alpha`, for a function {lean}`g` continuous on these
+times, then the time-{lean}`t` map pulls {lean}`α` back at {lean}`x` to
+$`\exp\left(\int_0^t g(s)\,ds\right) \cdot \alpha(x)`. Only the trajectory from {lean}`x` to
+$`\varphi_t x` enters. -/
 theorem mpullback_flowOf_apply_eq_exp_integral_smul_of_forall_mem_uIcc {g : ℝ → ℝ} {t : ℝ}
     {x : M} (hx : (t, x) ∈ flowDomain Z) (hg : ContinuousOn g (uIcc 0 t))
     (hα : ∀ s ∈ uIcc 0 t, MDifferentiableAt I (I.prod 𝓘(ℝ, E [⋀^Fin k]→L[ℝ] F))
@@ -387,10 +414,11 @@ theorem mpullback_flowOf_apply_eq_exp_integral_smul_of_forall_mem_uIcc {g : ℝ 
   exact eq_exp_integral_smul_of_hasDerivWithinAt_smul (V := E [⋀^Fin k]→L[ℝ] F) ordConnected_uIcc
     hg (fun s hs ↦ (hP s hs).hasDerivWithinAt) left_mem_uIcc right_mem_uIcc
 
-/-- **Rescaling along a maximal flow.** If the Lie derivative of a differentiable form `α` along a
-`C¹` vector field `Z` is `g • α` for a continuous function `g`, then wherever the maximal flow `φ`
-of `Z` through `x` is defined at time `t`, the time-`t` map pulls `α` back at `x` to
-`exp (∫₀ᵗ g (φₛ x) ds) • α x`. -/
+/-- *Rescaling along a maximal flow.* If the Lie derivative of a differentiable form {lean}`α` along
+a $`C^1` vector field {lean}`Z` is $`g \cdot \alpha` for a continuous function {lean}`g`, then
+wherever the maximal flow $`\varphi` of {lean}`Z` through {lean}`x` is defined at time {lean}`t`,
+the time-{lean}`t` map pulls {lean}`α` back at {lean}`x` to
+$`\exp\left(\int_0^t g(\varphi_s(x))\,ds\right) \cdot \alpha(x)`. -/
 theorem mpullback_flowOf_apply_eq_exp_integral_smul {g : M → ℝ} (hg : Continuous g)
     (hα : MDifferentiable I (I.prod 𝓘(ℝ, E [⋀^Fin k]→L[ℝ] F))
       (fun z ↦ TotalSpace.mk' (E [⋀^Fin k]→L[ℝ] F) z (α z)))
@@ -401,11 +429,12 @@ theorem mpullback_flowOf_apply_eq_exp_integral_smul {g : M → ℝ} (hg : Contin
       (uIcc_subset_setOf_mem_flowDomain hx)))
     (fun _ _ ↦ hα _) fun _ _ ↦ congrFun hL _
 
-/-- **Preservation of a form along one trajectory.** Let the Lie derivative of a differentiable
-form `α` along a `C¹` vector field `Z` be `g • α` for a continuous function `g`, and let `α` not
-vanish at `x`. Then the maximal flow `φ` of `Z` satisfies `(φₜ^* α)ₓ = αₓ` at every time `t` at
-which the flow through `x` is defined exactly when `g` vanishes along the trajectory of `x`:
-`g (φₜ x) = 0` for all those times. -/
+/-- *Preservation of a form along one trajectory.* Let the Lie derivative of a differentiable form
+{lean}`α` along a $`C^1` vector field {lean}`Z` be $`g \cdot \alpha` for a continuous function
+{lean}`g`, and let {lean}`α` not vanish at {lean}`x`. Then the maximal flow $`\varphi` of {lean}`Z`
+satisfies $`(\varphi_t^* \alpha)_x = \alpha_x` at every time $`t` at which the flow through
+{lean}`x` is defined exactly when {lean}`g` vanishes along the trajectory of {lean}`x`:
+$`g(\varphi_t(x)) = 0` for all those times. -/
 theorem forall_mpullback_flowOf_apply_eq_self_iff_of_mlieDerivForm_eq_smul {g : M → ℝ}
     (hg : Continuous g)
     (hα : MDifferentiable I (I.prod 𝓘(ℝ, E [⋀^Fin k]→L[ℝ] F))
@@ -437,10 +466,12 @@ theorem forall_mpullback_flowOf_apply_eq_self_iff_of_mlieDerivForm_eq_smul {g : 
     rw [mpullback_flowOf_apply_eq_exp_integral_smul hZ hg hα hL ht, hint, Real.exp_zero,
       one_smul]
 
-/-- **Maximal flows preserve closed forms with closed contraction.** For a closed smooth form `β`
-whose contraction `ι_Z β` with a `C¹` vector field `Z` is closed, the time-`t` map of the maximal
-flow `φ` of `Z` satisfies `(φₜ^* β)ₓ = βₓ` wherever the flow through `x` is defined at time `t`,
-because Cartan's formula gives `L_Z β = d(ι_Z β) = 0`. The field need not be complete. -/
+/-- *Maximal flows preserve closed forms with closed contraction.* For a closed smooth form
+{lean}`β` whose contraction $`\iota_Z \beta` with a $`C^1` vector field {lean}`Z` is closed, the
+time-{lean}`t` map of the maximal flow $`\varphi` of {lean}`Z` satisfies
+$`(\varphi_t^* \beta)_x = \beta_x` wherever the flow through {lean}`x` is defined at time {lean}`t`,
+because Cartan's formula gives $`L_Z \beta = d(\iota_Z \beta) = 0`. The field need not be complete.
+-/
 theorem mpullback_flowOf_apply_of_mextDeriv_interior_eq_zero {β : SmoothForm I M F (k + 1)}
     (hβ : β.IsClosed) (hZβ : mextDeriv (RoughForm.interior Z β.val) = 0) {t : ℝ} {x : M}
     (hx : (t, x) ∈ flowDomain Z) :
@@ -453,12 +484,12 @@ theorem mpullback_flowOf_apply_of_mextDeriv_interior_eq_zero {β : SmoothForm I 
   simpa only [intervalIntegral.integral_zero, Real.exp_zero, one_smul] using
     mpullback_flowOf_apply_eq_exp_integral_smul hZ continuous_const β.mdifferentiable hL hx
 
-/-- **Maximal flows preserve one-forms of constant value whose derivative annihilates the field.**
-If a smooth one-form `α` takes a constant value `c` on a `C¹` vector field `Z` and
-`ι_Z dα = 0`, then the time-`t` map of the maximal flow `φ` of `Z` satisfies `(φₜ^* α)ₓ = αₓ`
-wherever the flow through `x` is defined at time `t`, because Cartan's formula gives
-`L_Z α = ι_Z dα + d(α(Z)) = 0`. This applies to the Reeb vector field of a contact form. The field
-need not be complete. -/
+/-- *Maximal flows preserve one-forms of constant value whose derivative annihilates the field.* If
+a smooth one-form {lean}`α` takes a constant value {lean}`c` on a $`C^1` vector field {lean}`Z` and
+$`\iota_Z d\alpha = 0`, then the time-{lean}`t` map of the maximal flow $`\varphi` of {lean}`Z`
+satisfies $`(\varphi_t^* \alpha)_x = \alpha_x` wherever the flow through {lean}`x` is defined at
+time {lean}`t`, because Cartan's formula gives $`L_Z \alpha = \iota_Z d\alpha + d(\alpha(Z)) = 0`.
+This applies to the Reeb vector field of a contact form. The field need not be complete. -/
 theorem mpullback_flowOf_apply_of_interior_mextDeriv_eq_zero {α : SmoothForm I M F 1} {c : F}
     (hαZ : ∀ y, α.val y ![Z y] = c) (hZα : (mextDeriv α.val).interior Z = 0) {t : ℝ} {x : M}
     (hx : (t, x) ∈ flowDomain Z) :
@@ -484,9 +515,9 @@ variable (hc : IsCompleteVectorField Z)
   (hZ : ContMDiff I I.tangent 1 (fun y ↦ (⟨y, Z y⟩ : TangentBundle I M)))
 include hc hZ
 
-/-- **The Lie derivative is the velocity of pulled-back forms at time zero.** For a complete `C¹`
-vector field `Z` with flow `ψ` and a form `α` differentiable at `y`,
-`d/dt|₀ (ψₜ^* α)_y = (L_Z α)_y`. -/
+/-- *The Lie derivative is the velocity of pulled-back forms at time zero.* For a complete $`C^1`
+vector field {lean}`Z` with flow $`\psi` and a form {lean}`α` differentiable at {lean}`y`,
+$`\left.\frac{d}{dt}\right|_{0} (\psi_t^* \alpha)_y = (L_Z \alpha)_y`. -/
 theorem hasDerivAt_mpullback_globalFlow_zero (y : M)
     (hα : MDifferentiableAt I (I.prod 𝓘(ℝ, E [⋀^Fin k]→L[ℝ] F))
       (fun z ↦ TotalSpace.mk' (E [⋀^Fin k]→L[ℝ] F) z (α z)) y) :
@@ -496,9 +527,9 @@ theorem hasDerivAt_mpullback_globalFlow_zero (y : M)
   rw [← flowOf_eq_globalFlow hZ hc]
   exact hasDerivAt_mpullback_flowOf_zero hZ y hα
 
-/-- **Lie derivatives along flows.** For a complete `C¹` vector field `Z` with flow `ψ` and a form
-`α` differentiable at `ψₜ x`, the pullbacks `(ψₛ^* α)ₓ` have velocity `(ψₜ^* L_Z α)ₓ` at time
-`t`. -/
+/-- *Lie derivatives along flows.* For a complete $`C^1` vector field {lean}`Z` with flow $`\psi`
+and a form {lean}`α` differentiable at $`\psi_t x`, the pullbacks $`(\psi_s^* \alpha)_x` have
+velocity $`(\psi_t^* L_Z \alpha)_x` at time {lean}`t`. -/
 theorem hasDerivAt_mpullback_globalFlow (x : M) (t : ℝ)
     (hα : MDifferentiableAt I (I.prod 𝓘(ℝ, E [⋀^Fin k]→L[ℝ] F))
       (fun z ↦ TotalSpace.mk' (E [⋀^Fin k]→L[ℝ] F) z (α z))
@@ -509,9 +540,10 @@ theorem hasDerivAt_mpullback_globalFlow (x : M) (t : ℝ)
   rw [← flowOf_eq_globalFlow hZ hc] at hα ⊢
   exact hasDerivAt_mpullback_flowOf hZ (hc.mem_flowDomain t x) hα
 
-/-- **Rescaling along a flow.** If the Lie derivative of a differentiable form `α` along a
-complete `C¹` vector field `Z` is `g • α` for a continuous function `g`, then the time-`t` map of
-the flow `ψ` of `Z` pulls `α` back at `x` to `exp (∫₀ᵗ g (ψₛ x) ds) • α x`. -/
+/-- *Rescaling along a flow.* If the Lie derivative of a differentiable form {lean}`α` along a
+complete $`C^1` vector field {lean}`Z` is $`g \cdot \alpha` for a continuous function {lean}`g`,
+then the time-{lean}`t` map of the flow $`\psi` of {lean}`Z` pulls {lean}`α` back at {lean}`x` to
+$`\exp\left(\int_0^t g(\psi_s(x))\,ds\right) \cdot \alpha(x)`. -/
 theorem mpullback_globalFlow_apply_eq_exp_integral_smul {g : M → ℝ} (hg : Continuous g)
     (hα : MDifferentiable I (I.prod 𝓘(ℝ, E [⋀^Fin k]→L[ℝ] F))
       (fun z ↦ TotalSpace.mk' (E [⋀^Fin k]→L[ℝ] F) z (α z)))
@@ -521,10 +553,11 @@ theorem mpullback_globalFlow_apply_eq_exp_integral_smul {g : M → ℝ} (hg : Co
   rw [← flowOf_eq_globalFlow hZ hc]
   exact mpullback_flowOf_apply_eq_exp_integral_smul hZ hg hα hL (hc.mem_flowDomain t x)
 
-/-- **Preservation of a form along one orbit.** Let the Lie derivative of a differentiable form
-`α` along a complete `C¹` vector field `Z` be `g • α` for a continuous function `g`, and let `α`
-not vanish at `x`. Then the flow `ψ` of `Z` satisfies `(ψₜ^* α)ₓ = αₓ` for every time `t` exactly
-when `g` vanishes along the orbit of `x`. -/
+/-- *Preservation of a form along one orbit.* Let the Lie derivative of a differentiable form
+{lean}`α` along a complete $`C^1` vector field {lean}`Z` be $`g \cdot \alpha` for a continuous
+function {lean}`g`, and let {lean}`α` not vanish at {lean}`x`. Then the flow $`\psi` of {lean}`Z`
+satisfies $`(\psi_t^* \alpha)_x = \alpha_x` for every time $`t` exactly when {lean}`g` vanishes
+along the orbit of {lean}`x`. -/
 theorem forall_mpullback_globalFlow_apply_eq_self_iff_of_mlieDerivForm_eq_smul {g : M → ℝ}
     (hg : Continuous g)
     (hα : MDifferentiable I (I.prod 𝓘(ℝ, E [⋀^Fin k]→L[ℝ] F))
@@ -535,9 +568,9 @@ theorem forall_mpullback_globalFlow_apply_eq_self_iff_of_mlieDerivForm_eq_smul {
   simpa [← flowOf_eq_globalFlow hZ hc, hc.mem_flowDomain] using
     forall_mpullback_flowOf_apply_eq_self_iff_of_mlieDerivForm_eq_smul hZ hg hα hL hx
 
-/-- **Exponential rescaling along a flow.** If the Lie derivative of a differentiable form `α`
-along a complete `C¹` vector field `Z` is `c • α`, then the time-`t` map of the flow of `Z` pulls
-`α` back to `e^{ct} α`. -/
+/-- *Exponential rescaling along a flow.* If the Lie derivative of a differentiable form {lean}`α`
+along a complete $`C^1` vector field {lean}`Z` is $`c \cdot \alpha`, then the time-{lean}`t` map of
+the flow of {lean}`Z` pulls {lean}`α` back to $`e^{ct} \alpha`. -/
 theorem mpullback_globalFlow_eq_exp_smul {c : ℝ}
     (hα : MDifferentiable I (I.prod 𝓘(ℝ, E [⋀^Fin k]→L[ℝ] F))
       (fun z ↦ TotalSpace.mk' (E [⋀^Fin k]→L[ℝ] F) z (α z)))
@@ -547,9 +580,10 @@ theorem mpullback_globalFlow_eq_exp_smul {c : ℝ}
   rw [mpullback_globalFlow_apply_eq_exp_integral_smul hc hZ continuous_const hα hL t x,
     intervalIntegral.integral_const, sub_zero, smul_eq_mul, mul_comm, Pi.smul_apply]
 
-/-- **Flows preserve closed forms with closed contraction.** For a closed smooth form `β` whose
-contraction `ι_Z β` with a complete `C¹` vector field `Z` is closed, the flow `ψ` of `Z` satisfies
-`ψₜ^* β = β` for every time `t`, because Cartan's formula gives `L_Z β = d(ι_Z β) = 0`. -/
+/-- *Flows preserve closed forms with closed contraction.* For a closed smooth form {lean}`β` whose
+contraction $`\iota_Z \beta` with a complete $`C^1` vector field {lean}`Z` is closed, the flow
+$`\psi` of {lean}`Z` satisfies $`\psi_t^* \beta = \beta` for every time {lean}`t`, because Cartan's
+formula gives $`L_Z \beta = d(\iota_Z \beta) = 0`. -/
 theorem mpullback_globalFlow_of_mextDeriv_interior_eq_zero {β : SmoothForm I M F (k + 1)}
     (hβ : β.IsClosed) (hZβ : mextDeriv (RoughForm.interior Z β.val) = 0) (t : ℝ) :
     mpullback (F := F) I I (globalFlow Z hZ hc t) β.val = β.val := by

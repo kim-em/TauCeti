@@ -10,17 +10,24 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Density
 public import Mathlib.Topology.PartitionOfUnity
 import TauCeti.Topology.Algebra.Support
 import TauCeti.Topology.PartitionOfUnity.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regularity and partitions of unity for density integration
 
-Provides bundle-continuity lemmas for `RoughDensity.inChartAt`, the change of the preferred frame
-of the density line between two charts (`DensityBundle.trivializationAt_apply_eq_abs_det_mul`),
-integrability under continuous scalar multiplication (`IntegrableDensity.fun_smul`) and for
-continuous or `C^n` sections of `TauCeti.DensityBundle`
-(`RoughDensity.integrableDensity_of_continuous_section`,
-`RoughDensity.integrableDensity_of_contMDiff_section`), and partition-of-unity decompositions
-(`integralDensity_eq_finsum_partitionOfUnity`).
+Provides bundle-continuity lemmas for
+{name (full := TauCeti.RoughDensity.inChartAt)}`RoughDensity.inChartAt`, the change of the preferred
+frame of the density line between two charts
+({forward (full := TauCeti.DensityBundle.trivializationAt_apply_eq_abs_det_mul)}`DensityBundle.trivializationAt_apply_eq_abs_det_mul`),
+integrability under continuous scalar multiplication
+({forward (full := TauCeti.IntegrableDensity.fun_smul)}`IntegrableDensity.fun_smul`) and for
+continuous or $`C^n` sections of {name}`TauCeti.DensityBundle`
+({forward (full := TauCeti.RoughDensity.integrableDensity_of_continuous_section)}`RoughDensity.integrableDensity_of_continuous_section`,
+{forward (full := TauCeti.RoughDensity.integrableDensity_of_contMDiff_section)}`RoughDensity.integrableDensity_of_contMDiff_section`),
+and partition-of-unity decompositions
+({forward (full := TauCeti.integralDensity_eq_finsum_partitionOfUnity)}`integralDensity_eq_finsum_partitionOfUnity`).
 -/
 
 public section
@@ -39,8 +46,8 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
 
 namespace RoughDensity
 
-/-- On a chart target, `μ.inChartAt (finBasis ℝ E) α z` is the fiber coordinate of `μ` in the
-preferred trivialization of `TauCeti.DensityBundle`. -/
+/-- On a chart target, {lean}`RoughDensity.inChartAt (I := I) μ (finBasis ℝ E) α z` is the fiber
+coordinate of {lean}`μ` in the preferred trivialization of {name}`TauCeti.DensityBundle`. -/
 theorem inChartAt_finBasis_eq_trivializationAt [FiniteDimensional ℝ E] [IsManifold I 1 M]
     (μ : (x : M) → DensityBundle I M x) (α : M) {z : E} (hz : z ∈ (extChartAt I α).target) :
     RoughDensity.inChartAt (I := I) μ (finBasis ℝ E) α z =
@@ -63,7 +70,7 @@ theorem inChartAt_finBasis_eq_trivializationAt [FiniteDimensional ℝ E] [IsMani
     Trivialization.density_apply]
   exact congrArg (μ ((extChartAt I α).symm z)) (funext fun i ↦ htriv (finBasis ℝ E i))
 
-/-- A section of `TauCeti.DensityBundle` continuous on a chart source has continuous chart
+/-- A section of {name}`TauCeti.DensityBundle` continuous on a chart source has continuous chart
 coefficients in every model basis on that chart's target, including at boundary and corner
 points. -/
 theorem continuousOn_inChartAt_of_continuousOn_section [FiniteDimensional ℝ E] [IsManifold I 1 M]
@@ -91,10 +98,11 @@ theorem continuousOn_inChartAt_of_continuousOn_section [FiniteDimensional ℝ E]
 
 end RoughDensity
 
-/-- **The density frames of two charts differ by the Jacobian of the transition.** At a point `x`
-of the chart domains at `α` and `β`, the coordinates of a density `d` in the preferred frames of
-the density line at `α` and at `β` differ by the absolute determinant of the derivative of the
-chart transition `ext_β ∘ ext_α⁻¹`. -/
+/-- *The density frames of two charts differ by the Jacobian of the transition.* At a point
+{lean}`x` of the chart domains at {lean}`α` and {lean}`β`, the coordinates of a density {lean}`d` in
+the preferred frames of the density line at {lean}`α` and at {lean}`β` differ by the absolute
+determinant of the derivative of the chart transition
+$`\operatorname{ext}_\beta \circ \operatorname{ext}_\alpha^{-1}`. -/
 theorem DensityBundle.trivializationAt_apply_eq_abs_det_mul [FiniteDimensional ℝ E]
     [IsManifold I 1 M] {α β x : M} (hα : x ∈ (extChartAt I α).source)
     (hβ : x ∈ (extChartAt I β).source) (d : DensityBundle I M x) :
@@ -118,8 +126,8 @@ section Regularity
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M] {m : ℕ}
 
-/-- Pointwise multiplication by a continuous scalar function preserves `IntegrableDensity`, with no
-Hausdorff assumption on the manifold. -/
+/-- Pointwise multiplication by a continuous scalar function preserves {name}`IntegrableDensity`,
+with no Hausdorff assumption on the manifold. -/
 theorem IntegrableDensity.fun_smul {μ : RoughDensity I M m} (hμ : IntegrableDensity μ)
     {f : M → ℝ} (hf : Continuous f) : IntegrableDensity (fun x ↦ f x • μ x) := by
   let : MeasurableSpace E := borel E
@@ -158,7 +166,7 @@ theorem RoughDensity.integrableDensity_of_continuousOn_inChartAt [IsManifold I 1
   exact μ.integrableDensity_of_open_cover hc b c.center c.domain c.isOpen_domain
     (fun i ↦ by simpa only [extChartAt_source] using c.domain_subset i) c.covers hc'
 
-/-- Every compactly supported continuous section of `TauCeti.DensityBundle` is integrable. -/
+/-- Every compactly supported continuous section of {name}`TauCeti.DensityBundle` is integrable. -/
 theorem RoughDensity.integrableDensity_of_continuous_section
     [FiniteDimensional ℝ E] [IsManifold I 1 M] {μ : (x : M) → DensityBundle I M x}
     (hμ : Continuous fun x ↦ TotalSpace.mk' ℝ x (μ x))
@@ -167,22 +175,24 @@ theorem RoughDensity.integrableDensity_of_continuous_section
     (fun _ ↦ RoughDensity.continuousOn_inChartAt_of_continuousOn_section
       (finBasis ℝ E) hμ.continuousOn) hc
 
-/-- On a compact manifold, every continuous section of `TauCeti.DensityBundle` is integrable. -/
+/-- On a compact manifold, every continuous section of {name}`TauCeti.DensityBundle` is integrable.
+-/
 theorem RoughDensity.integrableDensity_of_continuous_section_of_compactSpace
     [FiniteDimensional ℝ E] [IsManifold I 1 M] [CompactSpace M]
     {μ : (x : M) → DensityBundle I M x}
     (hμ : Continuous fun x ↦ TotalSpace.mk' ℝ x (μ x)) : IntegrableDensity μ :=
   RoughDensity.integrableDensity_of_continuous_section hμ (_root_.isClosed_tsupport _).isCompact
 
-/-- Every compactly supported `C^n` section of `TauCeti.DensityBundle` is integrable. -/
+/-- Every compactly supported $`C^n` section of {name}`TauCeti.DensityBundle` is integrable. -/
 theorem RoughDensity.integrableDensity_of_contMDiff_section
     [FiniteDimensional ℝ E] [IsManifold I 1 M] {n : ℕ∞ω} {μ : (x : M) → DensityBundle I M x}
     (hμ : ContMDiff I (I.prod 𝓘(ℝ)) n fun x ↦ TotalSpace.mk' ℝ x (μ x))
     (hc : IsCompact (_root_.tsupport (α := Density E (finrank ℝ E)) μ)) : IntegrableDensity μ :=
   RoughDensity.integrableDensity_of_continuous_section hμ.continuous hc
 
-/-- A partition of unity covering `tsupport μ` decomposes `integralDensity μ` into a finite sum of
-localized integrals, with all remaining terms vanishing. -/
+/-- A partition of unity covering $`\operatorname{tsupport}(\mu)` decomposes
+{lean}`integralDensity μ` into a finite sum of localized integrals, with all remaining terms
+vanishing. -/
 theorem exists_finset_integralDensity_eq_sum_partitionOfUnity [IsManifold I 1 M] {ι : Type*}
     {μ : RoughDensity I M m} (hi : IntegrableDensity μ) {t : Set M} (ρ : PartitionOfUnity ι M t)
     (ht : _root_.tsupport (α := Density E m) μ ⊆ t) :
@@ -202,8 +212,8 @@ theorem exists_finset_integralDensity_eq_sum_partitionOfUnity [IsManifold I 1 M]
     (integralDensity_sum _ s fun i _ ↦ hi.fun_smul (ρ i).continuous),
     fun i his ↦ by rw [hzero' i his, integralDensity_zero]⟩
 
-/-- For any partition of unity `ρ` covering `tsupport μ`, `integralDensity μ` equals
-`∑ᶠ i, integralDensity (fun x ↦ ρ i x • μ x)`. -/
+/-- For any partition of unity {lean}`ρ` covering $`\operatorname{tsupport}(\mu)`,
+{lean}`integralDensity μ` equals {lean}`∑ᶠ i, integralDensity (fun x ↦ ρ i x • μ x)`. -/
 theorem integralDensity_eq_finsum_partitionOfUnity [IsManifold I 1 M] {ι : Type*}
     {μ : RoughDensity I M m} (hi : IntegrableDensity μ) {t : Set M} (ρ : PartitionOfUnity ι M t)
     (ht : _root_.tsupport (α := Density E m) μ ⊆ t) :

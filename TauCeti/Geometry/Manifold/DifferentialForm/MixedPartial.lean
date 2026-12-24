@@ -12,42 +12,47 @@ import TauCeti.Geometry.Manifold.VectorField.LieBracket
 import TauCeti.Geometry.Manifold.VectorField.Constant
 import TauCeti.Geometry.Manifold.VectorField.Prod
 import TauCeti.Topology.Algebra.Module.Alternating.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mixed partial derivatives of closed two-forms over a parameter space
 
-Let `η` be a smooth two-form on the product `P × M` of a real Banach space `P` of parameters with
-a manifold `M`. For a parameter direction `a ∈ P`, contracting `η` with the constant field
-`∂_a = (a, 0)` and reading the result on vertical tangent vectors `(0, v)` gives a family of
-one-forms on `M` indexed by the parameter,
+Let $`\eta` be a smooth two-form on the product $`P \times M` of a real Banach space $`P` of
+parameters with a manifold $`M`. For a parameter direction $`a \in P`, contracting $`\eta` with the
+constant field $`\partial_a = (a, 0)` and reading the result on vertical tangent vectors $`(0, v)`
+gives a family of one-forms on $`M` indexed by the parameter,
 
-`β_a(p)ₓ(v) = η_(p, x)((a, 0), (0, v))`,
+$`\beta_a(p)_x(v) = \eta_{p, x}((a, 0), (0, v))`,
 
-and evaluating `η` on two constant fields gives a family of functions on `M`,
-`f_(a, b)(p)(x) = η_(p, x)((a, 0), (b, 0))`. The exterior derivative of `η` on the corresponding
-three vectors is
+and evaluating $`\eta` on two constant fields gives a family of functions on $`M`,
+$`f_{a, b}(p)(x) = \eta_{p, x}((a, 0), (b, 0))`. The exterior derivative of $`\eta` on the
+corresponding three vectors is
 
-`dη((a, 0), (b, 0), (0, v)) = ∂_a β_b(v) - ∂_b β_a(v) + d_M f_(a, b)(v)`
+$`d\eta((a, 0), (b, 0), (0, v)) = \partial_a \beta_b(v) - \partial_b \beta_a(v) + d_M f_{(a, b)}(v)`
 
-(`TauCeti.SmoothForm.mextDeriv_apply_eq_fderiv_sub_fderiv_add_mvfderiv`), where `∂_a` and `∂_b`
-differentiate in the parameter and `d_M` differentiates along `M`. It is the invariant formula for
-the exterior derivative (`TauCeti.mextDeriv_apply_vectorField_of_mlieBracket_eq_zero`) on the three
-pairwise commuting fields `∂_a`, `∂_b` and a vertical extension of `v`. Hence, if `η` is closed at
-`(p, x)`, the families satisfy the mixed-partial identity
+({forward}`TauCeti.SmoothForm.mextDeriv_apply_eq_fderiv_sub_fderiv_add_mvfderiv`), where
+$`\partial_a` and $`\partial_b` differentiate in the parameter and $`d_M` differentiates along $`M`.
+It is the invariant formula for the exterior derivative
+({name}`TauCeti.mextDeriv_apply_vectorField_of_mlieBracket_eq_zero`) on the three pairwise commuting
+fields $`\partial_a`, $`\partial_b` and a vertical extension of $`v`. Hence, if $`\eta` is closed at
+$`(p, x)`, the families satisfy the mixed-partial identity
 
-`∂_b β_a - ∂_a β_b = d_M f_(a, b)`
+$`\partial_b \beta_a - \partial_a \beta_b = d_M f_{(a, b)}`
 
-(`TauCeti.SmoothForm.fderiv_apply_sub_fderiv_apply_eq_mvfderiv_apply`). The parameter derivatives
-exist: the coefficients of a smooth form along a slice `q ↦ (q, x)` are differentiable in `q`
-(`TauCeti.SmoothForm.differentiableAt_apply_prodMk`).
+({forward}`TauCeti.SmoothForm.fderiv_apply_sub_fderiv_apply_eq_mvfderiv_apply`). The parameter
+derivatives exist: the coefficients of a smooth form along a slice $`q \mapsto (q, x)` are
+differentiable in $`q` ({forward}`TauCeti.SmoothForm.differentiableAt_apply_prodMk`).
 
-For a two-parameter family of maps `φ_(t, u)` of `M` and a closed two-form `σ` on `M`, applied to
-the pullback of `σ` along `((t, u), x) ↦ φ_(t, u) x`, the mixed-partial identity is the
-two-parameter identity of flux forms in `TauCeti.Geometry.Symplectic.Flux.TwoParameter`.
+For a two-parameter family of maps $`\varphi_{t, u}` of $`M` and a closed two-form $`\sigma` on
+$`M`, applied to the pullback of $`\sigma` along $`((t, u), x) \mapsto \varphi_{t, u} x`, the
+mixed-partial identity is the two-parameter identity of flux forms in
+{module -checked}`TauCeti.Geometry.Symplectic.Flux.TwoParameter`.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Proposition 14.32 (the invariant
+* John M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Proposition 14.32 (the invariant
   formula for the exterior derivative).
 -/
 
@@ -64,8 +69,8 @@ variable {E H M F P : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [NormedAddCommGroup P] [NormedSpace ℝ P]
 
-/-- The coefficients of a smooth form on `P × M` along the slice `q ↦ (q, x)`, against fixed
-tangent vectors of `P × M`, are differentiable in the parameter. -/
+/-- The coefficients of a smooth form on $`P \times M` along the slice $`q \mapsto (q, x)`, against
+fixed tangent vectors of $`P \times M`, are differentiable in the parameter. -/
 theorem differentiableAt_apply_prodMk [IsManifold I 1 M] {k : ℕ}
     (η : SmoothForm (𝓘(ℝ, P).prod I) (P × M) F k) (p : P) (x : M) (w : Fin k → P × E) :
     DifferentiableAt ℝ (fun q ↦ η.val (q, x) w) p := by
@@ -88,8 +93,8 @@ theorem differentiableAt_apply_prodMk [IsManifold I 1 M] {k : ℕ}
 
 /-! ### The coordinate frame of a parameter product -/
 
-/-- The frame of `P × M` on which exterior derivatives are evaluated: the constant fields
-`(a, 0)` and `(b, 0)` and the vertical field `(0, W)`. -/
+/-- The frame of $`P \times M` on which exterior derivatives are evaluated: the constant fields
+$`(a, 0)` and $`(b, 0)` and the vertical field $`(0, W)`. -/
 private def paramFrame (a b : P) (W : (y : M) → TangentSpace I y) :
     Fin 3 → (q : P × M) → TangentSpace (𝓘(ℝ, P).prod I) q :=
   fun i ↦ Manifold.prodVectorField (fun _ ↦ ![a, b, 0] i) (![0, 0, W] i)
@@ -139,7 +144,8 @@ private theorem removeNth_paramFrame (η : SmoothForm (𝓘(ℝ, P).prod I) (P �
   funext m
   fin_cases m <;> simp [Fin.removeNth, hjl]
 
-/-- The vertical components `0`, `0` and `W` of the frame are differentiable where `W` is. -/
+/-- The vertical components $`0`, $`0` and {lean}`W` of the frame are differentiable where {lean}`W`
+is. -/
 private theorem mdifferentiableAt_vertical
     (hW : MDifferentiableAt I I.tangent (fun y ↦ (W y : TangentBundle I M)) x) (i : Fin 3) :
     MDifferentiableAt I I.tangent (fun y ↦ (![0, 0, W] i y : TangentBundle I M)) x := by
@@ -157,7 +163,7 @@ private theorem mdifferentiableAt_paramFrame
     (mdifferentiableAt_vertical hW i)
 
 /-- Evaluating a smooth two-form on two fields of the frame and differentiating along a third
-splits into a parameter derivative and a derivative along `M`. -/
+splits into a parameter derivative and a derivative along {lean}`M`. -/
 private theorem mvfderiv_apply_paramFrame (η : SmoothForm (𝓘(ℝ, P).prod I) (P × M) F 2)
     (hW : MDifferentiableAt I I.tangent (fun y ↦ (W y : TangentBundle I M)) x) (i j k : Fin 3) :
     mvfderiv (𝓘(ℝ, P).prod I) (fun q ↦ η.val q ![paramFrame a b W j q, paramFrame a b W k q])
@@ -201,11 +207,11 @@ private theorem mlieBracket_paramFrame
 
 /-! ### The exterior derivative in product coordinates -/
 
-/-- **The exterior derivative of a two-form on a parameter product.** For a smooth two-form `η`
-on `P × M`, parameter directions `a, b ∈ P` and `v ∈ T_x M`,
-`dη((a, 0), (b, 0), (0, v))` is the parameter derivative along `a` of `η((b, 0), (0, v))`, minus
-the parameter derivative along `b` of `η((a, 0), (0, v))`, plus the derivative along `v` of
-`y ↦ η_(p, y)((a, 0), (b, 0))`. -/
+/-- *The exterior derivative of a two-form on a parameter product.* For a smooth two-form {lean}`η`
+on $`P \times M`, parameter directions $`a, b \in P` and $`v \in T_x M`,
+$`d\eta((a, 0), (b, 0), (0, v))` is the parameter derivative along {lean}`a` of
+$`\eta((b, 0), (0, v))`, minus the parameter derivative along {lean}`b` of $`\eta((a, 0), (0, v))`,
+plus the derivative along {lean}`v` of $`y \mapsto \eta_{p, y}((a, 0), (b, 0))`. -/
 theorem mextDeriv_apply_eq_fderiv_sub_fderiv_add_mvfderiv
     (η : SmoothForm (𝓘(ℝ, P).prod I) (P × M) F 2) (p : P) (x : M) (a b : P)
     (v : TangentSpace I x) :
@@ -246,11 +252,11 @@ theorem mextDeriv_apply_eq_fderiv_sub_fderiv_add_mvfderiv
     pow_zero, pow_one, one_smul, neg_smul, even_two, Even.neg_one_pow]
   abel
 
-/-- **Mixed partial derivatives of a closed two-form over a parameter space.** Let `η` be a
-smooth two-form on `P × M`, closed at `(p, x)`. For parameter directions `a, b ∈ P` and
-`v ∈ T_x M`, the parameter derivative in the direction `b` of `η((a, 0), (0, v))`, minus that in
-the direction `a` of `η((b, 0), (0, v))`, is the derivative along `v` of the function
-`y ↦ η_(p, y)((a, 0), (b, 0))`. -/
+/-- *Mixed partial derivatives of a closed two-form over a parameter space.* Let {lean}`η` be a
+smooth two-form on $`P \times M`, closed at $`(p, x)`. For parameter directions $`a, b \in P` and
+$`v \in T_x M`, the parameter derivative in the direction {lean}`b` of $`\eta((a, 0), (0, v))`,
+minus that in the direction {lean}`a` of $`\eta((b, 0), (0, v))`, is the derivative along {lean}`v`
+of the function $`y \mapsto \eta_{p, y}((a, 0), (b, 0))`. -/
 theorem fderiv_apply_sub_fderiv_apply_eq_mvfderiv_apply
     (η : SmoothForm (𝓘(ℝ, P).prod I) (P × M) F 2) {p : P} {x : M}
     (hη : mextDeriv η.val (p, x) = 0) (a b : P) (v : TangentSpace I x) :

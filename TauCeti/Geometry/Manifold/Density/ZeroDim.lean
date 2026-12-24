@@ -8,15 +8,18 @@ module
 public import TauCeti.Geometry.Manifold.Density.Integral
 import TauCeti.MeasureTheory.Measure.Haar.OfBasis
 import Mathlib.Order.Disjointed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Direct integration of zero-dimensional densities
 
-On a zero-dimensional charted manifold, every tangent space is trivial, charts are locally
-constant, and the normalized Haar measure of the empty basis is a Dirac mass. A rough `0`-density
-is therefore integrable iff its support is finite (`TauCeti.integrableDensity_zeroDim_iff`), and
-its integral is unconditionally the finite sum `∑ᶠ x : M, μ x 0`
-(`TauCeti.integralDensity_zeroDim`), with specializations to singleton support and finite
+On a zero-dimensional charted manifold, every tangent space is trivial, charts are locally constant,
+and the normalized Haar measure of the empty basis is a Dirac mass. A rough $`0`-density is
+therefore integrable iff its support is finite ({forward}`TauCeti.integrableDensity_zeroDim_iff`),
+and its integral is unconditionally the finite sum $`\sum^{\mathrm{f}}_{x : M} \mu(x, 0)`
+({forward}`TauCeti.integralDensity_zeroDim`), with specializations to singleton support and finite
 manifolds.
 -/
 
@@ -45,8 +48,8 @@ theorem integrableDensity_zeroDim_iff (μ : RoughDensity I M 0) :
     rw [Basis.addHaar_eq_dirac]
     exact integrable_dirac (by simp)⟩⟩
 
-/-- On a zero-dimensional charted manifold, `integralDensity μ = ∑ᶠ x : M, μ x 0` unconditionally,
-with no orientation signs or smoothness hypothesis. -/
+/-- On a zero-dimensional charted manifold, {lean}`integralDensity μ = ∑ᶠ x : M, μ x 0`
+unconditionally, with no orientation signs or smoothness hypothesis. -/
 theorem integralDensity_zeroDim (μ : RoughDensity I M 0) :
     integralDensity μ = ∑ᶠ x : M, μ x 0 := by
   classical
@@ -89,13 +92,16 @@ theorem integralDensity_zeroDim (μ : RoughDensity I M 0) :
   exact (Fintype.sum_equiv e.symm (fun i ↦ μ (α i) 0) (fun x : s ↦ μ x.val 0) fun _ ↦ rfl).trans
     (Finset.sum_attach s fun x ↦ μ x 0)
 
-/-- On a zero-dimensional charted manifold, any rough density supported in `{x}` is integrable. -/
+/-- On a zero-dimensional charted manifold, any rough density supported in {lean}`({x} : Set M)` is
+integrable. -/
 theorem integrableDensity_zeroDim_singleton (μ : RoughDensity I M 0) (x : M)
     (hs : _root_.tsupport (α := Density E 0) μ ⊆ {x}) : IntegrableDensity μ :=
   (integrableDensity_zeroDim_iff μ).mpr
     ((finite_singleton x).subset fun _ hy ↦ hs (_root_.subset_tsupport (α := Density E 0) μ hy))
 
-/-- On a zero-dimensional manifold, a rough density supported in `{x}` integrates to `μ x 0`. -/
+/-- On a zero-dimensional manifold, a rough density supported in {lean}`({x} : Set M)` integrates to
+{lean}`μ x 0`.
+-/
 theorem integralDensity_zeroDim_singleton (μ : RoughDensity I M 0) (x : M)
     (hs : _root_.tsupport (α := Density E 0) μ ⊆ {x}) : integralDensity μ = μ x 0 := by
   rw [integralDensity_zeroDim, finsum_eq_single _ x]
@@ -103,7 +109,7 @@ theorem integralDensity_zeroDim_singleton (μ : RoughDensity I M 0) (x : M)
   have h0 : μ y = 0 := _root_.image_eq_zero_of_notMem_tsupport (α := Density E 0) fun h ↦ hy (hs h)
   rw [h0, Density.zero_apply]
 
-/-- On a finite zero-dimensional charted manifold, `integralDensity μ = ∑ x : M, μ x 0`. -/
+/-- On a finite zero-dimensional charted manifold, {lean}`integralDensity μ = ∑ x : M, μ x 0`. -/
 theorem integralDensity_finite_zeroDim [Fintype M] (μ : RoughDensity I M 0) :
     integralDensity μ = ∑ x : M, μ x 0 := by
   rw [integralDensity_zeroDim, finsum_eq_sum_of_fintype]

@@ -12,74 +12,81 @@ public import TauCeti.Geometry.Manifold.DeRham.Integration.Surjective
 public import TauCeti.Geometry.Manifold.DifferentialForm.Integration.Regularity
 public import TauCeti.Geometry.Manifold.Sard.EqualDimension
 import TauCeti.Topology.Maps.Proper.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The mapping degree
 
-Let `f : M → N` be a proper smooth map from an oriented boundaryless manifold to a connected
-oriented boundaryless manifold of the same dimension `k`, both Hausdorff, with `N` σ-compact.
-Every smooth map from a compact manifold is proper, but `M` need not be compact: a proper smooth
-self-map of an open disc is an example. For a regular value `y` of `f`, the signed count
-`TauCeti.degreeAtRegularValue o o' f y` of the fibre over `y` computes integrals of pulled-back top
+Let $`f : M \to N` be a proper smooth map from an oriented boundaryless manifold to a connected
+oriented boundaryless manifold of the same dimension $`k`, both Hausdorff, with $`N` σ-compact.
+Every smooth map from a compact manifold is proper, but $`M` need not be compact: a proper smooth
+self-map of an open disc is an example. For a regular value $`y` of $`f`, the signed count
+$`\deg_y(f)` of the fibre over $`y` computes integrals of pulled-back top
 forms:
-$$\int_M f^*\varphi = \deg_y(f) \int_N \varphi$$
-for every compactly supported smooth `k`-form `φ` on `N`
-(`TauCeti.integralTopForm_mpullback_eq_degreeAtRegularValue_mul`), and not only for forms
-supported near `y`. Equivalently, on top compactly supported de Rham cohomology, integration
-over `M` after pullback is `deg_y(f)` times integration over `N`
-(`TauCeti.compactlySupportedDeRhamCohomology.integral_map_eq_degreeAtRegularValue_mul`).
+$$`\int_M f^*\varphi = \deg_y(f) \int_N \varphi`
+for every compactly supported smooth $`k`-form $`\varphi` on $`N`
+({forward}`TauCeti.integralTopForm_mpullback_eq_degreeAtRegularValue_mul`), and not only for forms
+supported near $`y`. Equivalently, on top compactly supported de Rham cohomology, integration
+over $`M` after pullback is $`\deg_y(f)` times integration over $`N`
+({forward}`TauCeti.compactlySupportedDeRhamCohomology.integral_map_eq_degreeAtRegularValue_mul`).
 
-The left side does not mention `y`, so the signed count is the same at every regular value
-(`TauCeti.degreeAtRegularValue_eq_of_isRegularValue`). Hence the *mapping degree*
-`TauCeti.degree o o' f`, defined as the signed count at some regular value (and `0` when there
-is none), equals the signed count at every regular value
-(`TauCeti.degree_eq_degreeAtRegularValue`). Regular values exist by Sard's theorem, which applies
-because `M` is σ-compact, as the domain of a proper map to a σ-compact space
-(`IsProperMap.sigmaCompactSpace`). So the formula `∫_M f^*φ = deg(f) ∫_N φ` holds with no regular
-value named (`TauCeti.integralTopForm_mpullback_eq_degree_mul`). A proper map of nonzero degree is
-surjective (`TauCeti.surjective_of_degree_ne_zero`).
+The left side does not mention $`y`, so the signed count is the same at every regular value
+({forward}`TauCeti.degreeAtRegularValue_eq_of_isRegularValue`). Hence the _mapping degree_
+{forward}`TauCeti.degree` of $`o`, $`o'` and $`f`, defined as the signed count at some regular value
+(and $`0` when there is none), equals the signed count at every regular value
+({forward}`TauCeti.degree_eq_degreeAtRegularValue`). Regular values exist by Sard's theorem, which
+applies because $`M` is σ-compact, as the domain of a proper map to a σ-compact space
+({name}`IsProperMap.sigmaCompactSpace`). So the formula
+$`\int_M f^*\varphi = \deg(f) \int_N \varphi` holds with no regular value named
+({forward}`TauCeti.integralTopForm_mpullback_eq_degree_mul`). A proper map of nonzero degree is
+surjective ({forward}`TauCeti.surjective_of_degree_ne_zero`).
 
-The cohomological form of the formula gives the basic calculus of the degree. Pullback along
-proper maps is contravariantly functorial, so the degree is multiplicative,
-`deg (g ∘ f) = deg g · deg f`, for proper maps between connected manifolds
-(`TauCeti.degree_comp`). Smoothly homotopic maps induce the same map on top compactly supported
-cohomology of a compact manifold `M`
-(`TauCeti.compactlySupportedDeRhamCohomology.map_eq_of_homotopy`), so for compact `M` they have
-the same degree (`TauCeti.degree_eq_of_homotopy`).
+The cohomological form of the formula gives the basic calculus of the degree. Pullback along proper
+maps is contravariantly functorial, so the degree is multiplicative,
+$`\deg (g \circ f) = \deg g \cdot \deg f`, for proper maps between connected manifolds
+({forward}`TauCeti.degree_comp`). Smoothly homotopic maps induce the same map on top compactly
+supported cohomology of a compact manifold $`M`
+({name}`TauCeti.compactlySupportedDeRhamCohomology.map_eq_of_homotopy`), so for compact $`M` they
+have the same degree ({forward}`TauCeti.degree_eq_of_homotopy`).
 
-The proof is Lee's. Near `y` the formula holds by the stack-of-records computation
-`TauCeti.exists_mem_nhds_integralTopForm_mpullback_eq_degreeAtRegularValue_mul`; choose a closed
-top form `θ` of integral one supported there. On the connected manifold `N` integration is an
-isomorphism `H^k_c(N) ≃ ℝ` (`TauCeti.compactlySupportedDeRhamCohomology.injective_integral`), so
-every class is `(∫_N c) • [θ]`. Pullback along the proper map `f` and integration over `M` are
-linear, and the integral over `M` of `f^*θ` is `deg_y(f)`.
+The proof is Lee's. Near $`y` the formula holds by the stack-of-records computation
+{name}`TauCeti.exists_mem_nhds_integralTopForm_mpullback_eq_degreeAtRegularValue_mul`; choose a
+closed top form $`\theta` of integral one supported there. On the connected manifold $`N`
+integration is an isomorphism $`H^k_c(N) \simeq \mathbb{R}`
+({name}`TauCeti.compactlySupportedDeRhamCohomology.injective_integral`), so every class is
+$`(\int_N c) \cdot [\theta]`. Pullback along the proper map $`f` and integration over $`M` are
+linear, and the integral over $`M` of $`f^*\theta` is $`\deg_y(f)`.
 
 ## Main results
 
-* `TauCeti.compactlySupportedDeRhamCohomology.integral_map_eq_degreeAtRegularValue_mul`,
-  `TauCeti.compactlySupportedDeRhamCohomology.integral_map_eq_degree_mul`: pullback on top
+* {forward}`TauCeti.compactlySupportedDeRhamCohomology.integral_map_eq_degreeAtRegularValue_mul`,
+  {forward}`TauCeti.compactlySupportedDeRhamCohomology.integral_map_eq_degree_mul`: pullback on top
   compactly supported cohomology, read through integration, is multiplication by the degree.
-* `TauCeti.integralTopForm_mpullback_eq_degreeAtRegularValue_mul`,
-  `TauCeti.integralTopForm_mpullback_eq_degree_mul`: `∫_M f^*φ = deg(f) ∫_N φ`.
-* `TauCeti.integralTopForm_mpullback_comp_eq_degree_mul`: for compact `N` and a smooth map
-  `g : N → P`, `∫_M (g ∘ f)^*β = deg(f) ∫_N g^*β`.
-* `TauCeti.degreeAtRegularValue_eq_of_isRegularValue`: the signed count does not depend on the
-  regular value.
-* `TauCeti.degree_eq_degreeAtRegularValue`: the degree is the signed count at every regular value.
-* `TauCeti.degree_eq_ncard_of_isOrientationPreservingAt`: the degree of a map preserving
+* {forward}`TauCeti.integralTopForm_mpullback_eq_degreeAtRegularValue_mul`,
+  {forward}`TauCeti.integralTopForm_mpullback_eq_degree_mul`:
+  $`\int_M f^*\varphi = \deg(f) \int_N \varphi`.
+* {forward}`TauCeti.integralTopForm_mpullback_comp_eq_degree_mul`: for compact $`N` and a smooth map
+  $`g : N \to P`, $`\int_M (g \circ f)^*\beta = \deg(f) \int_N g^*\beta`.
+* {forward}`TauCeti.degreeAtRegularValue_eq_of_isRegularValue`: the signed count does not depend on
+  the regular value.
+* {forward}`TauCeti.degree_eq_degreeAtRegularValue`: the degree is the signed count at every regular
+  value.
+* {forward}`TauCeti.degree_eq_ncard_of_isOrientationPreservingAt`: the degree of a map preserving
   orientations along a fibre is the number of points of that fibre.
-* `TauCeti.surjective_of_degree_ne_zero`: a proper map of nonzero degree is surjective.
-* `TauCeti.degree_comp`: the degree of a composite is the product of the degrees.
-* `TauCeti.degree_eq_of_homotopy`: smoothly homotopic maps from a compact manifold have the same
-  degree.
+* {forward}`TauCeti.surjective_of_degree_ne_zero`: a proper map of nonzero degree is surjective.
+* {forward}`TauCeti.degree_comp`: the degree of a composite is the product of the degrees.
+* {forward}`TauCeti.degree_eq_of_homotopy`: smoothly homotopic maps from a compact manifold have the
+  same degree.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
   Springer, 2013, Chapter 17, section Degree Theory, Theorem 17.35.
-* J. W. Milnor, *Topology from the Differentiable Viewpoint*, University Press of Virginia, 1965,
+* J. W. Milnor, _Topology from the Differentiable Viewpoint_, University Press of Virginia, 1965,
   §5.
-* R. Bott and L. W. Tu, *Differential Forms in Algebraic Topology*, GTM 82, Springer, 1982, §4
+* R. Bott and L. W. Tu, _Differential Forms in Algebraic Topology_, GTM 82, Springer, 1982, §4
   (the degree through top compactly supported cohomology).
 -/
 
@@ -103,8 +110,9 @@ variable {E E' H H' M N : Type*}
 
 namespace compactlySupportedDeRhamCohomology
 
-/-- Pulling a top compactly supported class back along a proper map `f` and integrating over `M`
-gives `deg_y(f)` times its integral over `N`, for any regular value `y` of `f`. -/
+/-- Pulling a top compactly supported class back along a proper map {lean}`f` and integrating over
+{lean}`M` gives $`\deg_y(f)` times its integral over {lean}`N`, for any regular value {lean}`y` of
+{lean}`f`. -/
 theorem integral_map_eq_degreeAtRegularValue_mul [SigmaCompactSpace M]
     (o : Manifold.Orientation I M (Fin k))
     (o' : Manifold.Orientation J N (Fin k)) {f : M → N} (hf : ContMDiff I J ∞ f)
@@ -131,9 +139,9 @@ theorem integral_map_eq_degreeAtRegularValue_mul [SigmaCompactSpace M]
 
 end compactlySupportedDeRhamCohomology
 
-/-- **The degree formula** at a regular value: for a proper smooth map `f` and a compactly
-supported smooth top form `φ` on `N`, `∫_M f^*φ = deg_y(f) ∫_N φ`, for any regular value `y` of
-`f`. -/
+/-- *The degree formula* at a regular value: for a proper smooth map {lean}`f` and a compactly
+supported smooth top form {lean}`φ` on {lean}`N`, $`\int_M f^*\varphi = \deg_y(f) \int_N \varphi`,
+for any regular value {lean}`y` of {lean}`f`. -/
 theorem integralTopForm_mpullback_eq_degreeAtRegularValue_mul
     (o : Manifold.Orientation I M (Fin k)) (o' : Manifold.Orientation J N (Fin k)) {f : M → N}
     (hf : ContMDiff I J ∞ f) (hfp : IsProperMap f) {y : N} (hy : IsRegularValue I J f y)
@@ -151,8 +159,8 @@ theorem integralTopForm_mpullback_eq_degreeAtRegularValue_mul
     compactlySupportedClosedForms.coe_coe_mpullback,
     compactlySupportedForms.coe_toClosedOfFinrankLe] at h
 
-/-- **Independence of the regular value.** The signed counts of the fibres of a proper smooth map
-`f` over any two regular values agree. -/
+/-- *Independence of the regular value.* The signed counts of the fibres of a proper smooth map
+{lean}`f` over any two regular values agree. -/
 theorem degreeAtRegularValue_eq_of_isRegularValue (o : Manifold.Orientation I M (Fin k))
     (o' : Manifold.Orientation J N (Fin k)) {f : M → N} (hf : ContMDiff I J ∞ f)
     (hfp : IsProperMap f) {y y' : N} (hy : IsRegularValue I J f y)
@@ -178,9 +186,10 @@ theorem degree_eq_degreeAtRegularValue (o : Manifold.Orientation I M (Fin k))
   rw [degree_eq_degreeAtRegularValue_choose h]
   exact degreeAtRegularValue_eq_of_isRegularValue o o' hf hfp h.choose_spec hy
 
-/-- **The degree of an orientation-preserving map counts its fibres.** If a proper smooth map
-preserves the orientations at every point of the fibre over `y`, its derivatives there are
-invertible, so `y` is a regular value, and its degree is the number of points of that fibre. -/
+/-- *The degree of an orientation-preserving map counts its fibres.* If a proper smooth map
+preserves the orientations at every point of the fibre over {lean}`y`, its derivatives there are
+invertible, so {lean}`y` is a regular value, and its degree is the number of points of that fibre.
+-/
 theorem degree_eq_ncard_of_isOrientationPreservingAt
     (o : Manifold.Orientation I M (Fin k)) (o' : Manifold.Orientation J N (Fin k)) {f : M → N}
     (hf : ContMDiff I J ∞ f) (hfp : IsProperMap f) {y : N}
@@ -203,8 +212,9 @@ theorem compactlySupportedDeRhamCohomology.integral_map_eq_degree_mul [SigmaComp
   rw [degree_eq_degreeAtRegularValue o o' hf hfp hy]
   exact integral_map_eq_degreeAtRegularValue_mul o o' hf hfp hy c
 
-/-- **The degree formula** [Lee, Thm. 17.35]: for a proper smooth map `f` and a compactly supported
-smooth top form `φ` on `N`, `∫_M f^*φ = deg(f) ∫_N φ`. -/
+/-- *The degree formula* \[Lee, Thm. 17.35\]: for a proper smooth map {lean}`f` and a
+compactly supported smooth top form {lean}`φ` on {lean}`N`,
+$`\int_M f^*\varphi = \deg(f) \int_N \varphi`. -/
 theorem integralTopForm_mpullback_eq_degree_mul (o : Manifold.Orientation I M (Fin k))
     (o' : Manifold.Orientation J N (Fin k)) {f : M → N} (hf : ContMDiff I J ∞ f)
     (hfp : IsProperMap f) {φ : RoughForm J N ℝ k} (hφ : IsSmoothForm J ∞ φ)
@@ -219,9 +229,9 @@ theorem integralTopForm_mpullback_eq_degree_mul (o : Manifold.Orientation I M (F
   exact integralTopForm_mpullback_eq_degreeAtRegularValue_mul o o' hf hfp hy hφ hc
 
 omit [SigmaCompactSpace N] in
-/-- **The degree formula for forms pulled back through a compact manifold.** For a proper smooth
-map `f : M → N` to a compact manifold, a smooth map `g : N → P` and a smooth top form `β` on `P`,
-`∫_M (g ∘ f)^*β = deg(f) ∫_N g^*β`. -/
+/-- *The degree formula for forms pulled back through a compact manifold.* For a proper smooth map
+$`f : M \to N` to a compact manifold, a smooth map $`g : N \to P` and a smooth top form {lean}`β` on
+{lean}`P`, $`\int_M (g \circ f)^*\beta = \deg(f) \int_N g^*\beta`. -/
 theorem integralTopForm_mpullback_comp_eq_degree_mul {E'' H'' P : Type*}
     [NormedAddCommGroup E''] [NormedSpace ℝ E''] [TopologicalSpace H'']
     {K : ModelWithCorners ℝ E'' H''} [TopologicalSpace P] [ChartedSpace H'' P] [IsManifold K ∞ P]
@@ -248,9 +258,9 @@ theorem surjective_of_degree_ne_zero (o : Manifold.Orientation I M (Fin k))
     (degreeAtRegularValue_of_notMem_range hy))
 
 omit [SigmaCompactSpace N] in
-/-- **Multiplicativity of the degree.** For proper smooth maps `f : M → N` and `g : N → P` between
-oriented boundaryless manifolds of the same dimension, with `N` and `P` connected,
-`deg (g ∘ f) = deg g · deg f`. -/
+/-- *Multiplicativity of the degree.* For proper smooth maps $`f : M \to N` and $`g : N \to P`
+between oriented boundaryless manifolds of the same dimension, with {lean}`N` and {lean}`P`
+connected, $`\deg (g \circ f) = \deg g \cdot \deg f`. -/
 theorem degree_comp {E'' H'' P : Type*} [NormedAddCommGroup E''] [NormedSpace ℝ E'']
     [FiniteDimensional ℝ E''] [TopologicalSpace H''] {K : ModelWithCorners ℝ E'' H''}
     [TopologicalSpace P] [ChartedSpace H'' P] [IsManifold K ∞ P] [BoundarylessManifold K P]
@@ -271,8 +281,9 @@ theorem degree_comp {E'' H'' P : Type*} [NormedAddCommGroup E''] [NormedSpace �
     mul_one, mul_comm] at h
   exact_mod_cast h.symm
 
-/-- **Homotopy invariance of the degree.** If `F : M × [0, 1] → N` is a smooth homotopy from `f`
-to `g`, with `M` compact, then `f` and `g` have the same degree. -/
+/-- *Homotopy invariance of the degree.* If $`F : M \times [0, 1] \to N` is a smooth homotopy from
+{lean}`f` to {lean}`g`, with {lean}`M` compact, then {lean}`f` and {lean}`g` have the same degree.
+-/
 theorem degree_eq_of_homotopy [CompactSpace M] (o : Manifold.Orientation I M (Fin k))
     (o' : Manifold.Orientation J N (Fin k)) {f g : M → N} (hf : ContMDiff I J ∞ f)
     (hg : ContMDiff I J ∞ g) {F : M × Icc (0 : ℝ) 1 → N} (hF : ContMDiff (I.prod (𝓡∂ 1)) J ∞ F)

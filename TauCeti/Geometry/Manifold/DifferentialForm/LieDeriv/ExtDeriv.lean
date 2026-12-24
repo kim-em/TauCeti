@@ -7,27 +7,30 @@ module
 
 public import TauCeti.Geometry.Manifold.DifferentialForm.LieDeriv
 import TauCeti.Geometry.Manifold.DifferentialForm.Squared
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Lie derivative commutes with the exterior derivative
 
-For a smooth form `φ` and a smooth vector field `V` on a manifold,
+For a smooth form $`\varphi` and a smooth vector field $`V` on a manifold,
 
-`d (L_V φ) = L_V (d φ)` (`TauCeti.SmoothForm.mextDeriv_mlieDerivForm`).
+$`d(L_V \varphi) = L_V(d \varphi)` ({forward}`TauCeti.SmoothForm.mextDeriv_mlieDerivForm`).
 
-This follows from Cartan's formula `L_V = ι_V d + d ι_V`
-(`TauCeti.SmoothForm.mlieDerivForm_eq_interior_mextDeriv_add`) and `d ∘ d = 0`
-(`TauCeti.SmoothForm.mextDeriv_mextDeriv`): both sides equal `d ι_V d φ`. In particular the Lie
-derivative of a closed smooth form along a smooth vector field is closed.
+This follows from Cartan's formula $`L_V = \iota_V d + d \iota_V`
+({name}`TauCeti.SmoothForm.mlieDerivForm_eq_interior_mextDeriv_add`) and $`d \circ d = 0`
+({name}`TauCeti.SmoothForm.mextDeriv_mextDeriv`): both sides equal $`d \iota_V d \varphi`. In
+particular the Lie derivative of a closed smooth form along a smooth vector field is closed.
 
 ## Main results
 
-* `TauCeti.SmoothForm.mextDeriv_mlieDerivForm`: `d (L_V φ) = L_V (d φ)`.
+* {forward}`TauCeti.SmoothForm.mextDeriv_mlieDerivForm`: $`d(L_V \varphi) = L_V(d \varphi)`.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer, 2012, Theorem 14.35
-  (Cartan's formula) and Corollary 14.36 (the Lie derivative commutes with `d`).
+* John M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer, 2012, Theorem 14.35
+  (Cartan's formula) and Corollary 14.36 (the Lie derivative commutes with $`d`).
 -/
 
 public section
@@ -46,8 +49,8 @@ variable {E H M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I 2 M]
   [NormedAddCommGroup F] [NormedSpace ℝ F] {k : ℕ}
 
-/-- **The exterior derivative commutes with the Lie derivative**, `d (L_V φ) = L_V (d φ)`, for a
-smooth form `φ` and a smooth vector field `V`. -/
+/-- *The exterior derivative commutes with the Lie derivative*, $`d(L_V \varphi) = L_V(d \varphi)`,
+for a smooth form {lean}`φ` and a smooth vector field {lean}`V`. -/
 theorem mextDeriv_mlieDerivForm (φ : SmoothForm I M F (k + 1)) {V : (x : M) → TangentSpace I x}
     (hV : ContMDiff I I.tangent ∞ (fun y ↦ (V y : TangentBundle I M))) :
     mextDeriv (mlieDerivForm V φ.val) = mlieDerivForm V (mextDeriv φ.val) := by

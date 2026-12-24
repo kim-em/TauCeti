@@ -9,6 +9,8 @@ public import TauCeti.Geometry.Manifold.DifferentialForm.Integration.TopForm
 public import TauCeti.Geometry.Manifold.MFDeriv.Chart.Basic
 public import TauCeti.Geometry.Manifold.DifferentialForm.Pullback.Chart
 
+set_option doc.verso true
+
 /-!
 # Integration along orientation-preserving embeddings
 
@@ -19,8 +21,8 @@ manifold integration with Haar integration over the image, including boundary an
 ## Formal sources
 
 The integral and integrability comparisons use Mathlib.MeasureTheory.Function.Jacobian,
-specifically `MeasureTheory.integral_image_eq_integral_abs_det_fderiv_smul` and
-`MeasureTheory.integrableOn_image_iff_integrableOn_abs_det_fderiv_smul`.
+specifically {name}`MeasureTheory.integral_image_eq_integral_abs_det_fderiv_smul` and
+{name}`MeasureTheory.integrableOn_image_iff_integrableOn_abs_det_fderiv_smul`.
 -/
 
 public section

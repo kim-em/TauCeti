@@ -8,25 +8,30 @@ module
 public import TauCeti.Geometry.Manifold.DifferentialForm.Wedge.Smooth.Basic
 public import TauCeti.Topology.Algebra.Module.Alternating.Wedge.Pow.Basic
 import TauCeti.Geometry.Manifold.DifferentialForm.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Wedge powers of smooth differential forms
 
-For a smooth real differential form `φ` of degree `k`, the wedge power
-`TauCeti.SmoothForm.wedgePow φ m` is the smooth form `φ ∧ ⋯ ∧ φ` of degree `k * m`, with `m`
-factors. The empty power is the constant function `1`, and `φ ^ (m + 1) = φ ^ m ∧ φ`. At every
-point it is the wedge power `ContinuousAlternatingMap.wedgePow` of the value of `φ`
-(`TauCeti.SmoothForm.wedgePow_apply`), so the pointwise identities for wedge powers apply to it.
-The symplectic volume form `σⁿ / n!` is built from the top power of a symplectic form
-(`TauCeti.SmoothTwoForm.volumeForm`).
+For a smooth real differential form $`\varphi` of degree $`k`, the wedge power
+{forward_lean}`TauCeti.SmoothForm.wedgePow φ m` is the smooth form
+$`\varphi \land \cdots \land \varphi` of degree $`k \cdot m`, with $`m` factors. The empty
+power is the constant function $`1`, and $`\varphi^{m + 1} = \varphi^m \land \varphi`. At every
+point it is the wedge power
+{name}`ContinuousAlternatingMap.wedgePow` of the value of $`\varphi`
+({forward}`TauCeti.SmoothForm.wedgePow_apply`), so the pointwise identities for wedge powers apply
+to it. The symplectic volume form $`\sigma^n / n!` is built from the top power of a symplectic form
+({name (scope := "TauCeti.Geometry.Symplectic.Manifold.Volume")}`TauCeti.SmoothTwoForm.volumeForm`).
 
 ## Main definitions
 
-* `TauCeti.SmoothForm.wedgePow φ m`: the `m`-th wedge power of a smooth real form.
+* {forward_lean}`TauCeti.SmoothForm.wedgePow φ m`: the $`m`-th wedge power of a smooth real form.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+* John M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
   Springer, 2013, Chapter 14.
 -/
 
@@ -44,14 +49,15 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   [TopologicalSpace M] [ChartedSpace H M] {I : ModelWithCorners ℝ E H} [IsManifold I 1 M]
   {k : ℕ}
 
-/-- The `m`-th wedge power `φ ∧ ⋯ ∧ φ` of a smooth real form `φ` of degree `k`, a smooth form of
-degree `k * m`. The empty power is the constant function `1`, and `φ ^ (m + 1) = φ ^ m ∧ φ`. -/
+/-- The {lean}`m`-th wedge power $`\varphi \land \cdots \land \varphi` of a smooth real form
+{lean}`φ` of degree {lean}`k`, a smooth form of degree $`k \cdot m`. The empty power is the constant
+function $`1`, and $`\varphi^{m + 1} = \varphi^m \land \varphi`. -/
 def wedgePow (φ : SmoothForm I M ℝ k) : (m : ℕ) → SmoothForm I M ℝ (k * m)
   | 0 => ⟨RoughForm.ofFunction I fun _ ↦ (1 : ℝ),
       (isSmoothForm_ofFunction_iff.mpr contMDiff_const).mem_smoothBundleForms⟩
   | m + 1 => wedge (wedgePow φ m) φ
 
-/-- The empty wedge power is the constant function `1`. -/
+/-- The empty wedge power is the constant function $`1`. -/
 theorem wedgePow_zero (φ : SmoothForm I M ℝ k) :
     (φ.wedgePow 0).val = RoughForm.ofFunction I fun _ ↦ (1 : ℝ) := (rfl)
 

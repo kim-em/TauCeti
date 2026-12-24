@@ -9,6 +9,8 @@ public import TauCeti.Geometry.Manifold.DifferentialForm.Dolbeault.Complex
 public import TauCeti.Geometry.Manifold.DifferentialForm.Dolbeault.Leibniz
 public import Mathlib.LinearAlgebra.Quotient.Bilinear
 
+set_option doc.verso true
+
 /-!
 # Paired wedge products in Dolbeault cohomology
 
@@ -16,16 +18,17 @@ A continuous complex-bilinear coefficient pairing induces a complex-bilinear pro
 Dolbeault classes. The product adds both type degrees. The graded Leibniz rule makes the
 product of closed forms closed and makes its class independent of both representatives.
 All forms use the generic real-manifold form carrier with complex coefficients. Taking the
-pairing to be `ContinuousLinearMap.mul ℂ ℂ` gives the scalar wedge product. Neither finite
+pairing to be {lean}`ContinuousLinearMap.mul ℂ ℂ` gives the scalar wedge product. Neither finite
 dimensionality nor completeness is required.
 
-The descent uses Mathlib's `LinearMap.liftQ₂` and the existing `dolbeaultCohomology.quotientEquiv`;
-the result lives in native categorical cohomology. The right-exactness primitive has the sign
-`(-1)^(p+q)`, determined by the total degree of the left factor.
+The descent uses Mathlib's {name}`LinearMap.liftQ₂` and the existing
+{name (full := TauCeti.dolbeaultCohomology.quotientEquiv)}`dolbeaultCohomology.quotientEquiv`; the
+result lives in native categorical cohomology. The right-exactness primitive has the sign
+$`(-1)^{p+q}`, determined by the total degree of the left factor.
 
 ## References
 
-* Daniel Huybrechts, *Complex Geometry: An Introduction*, Sections 1.3 and 2.6.
+* Daniel Huybrechts, _Complex Geometry: An Introduction_, Sections 1.3 and 2.6.
 -/
 
 public section

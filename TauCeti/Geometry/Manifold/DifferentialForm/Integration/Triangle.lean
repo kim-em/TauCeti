@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Calculus.DifferentialForm.Stokes.Triangle
 public import TauCeti.Geometry.Manifold.DifferentialForm.Integration.CurveIntegral
 
+set_option doc.verso true
+
 /-!
 # Stokes' theorem for path integrals on a triangle
 

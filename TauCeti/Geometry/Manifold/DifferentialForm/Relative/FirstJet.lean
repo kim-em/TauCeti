@@ -8,71 +8,77 @@ module
 public import TauCeti.Geometry.Manifold.DifferentialForm.Relative.Basic
 public import TauCeti.Analysis.Calculus.DifferentialForm.Relative.FirstJet
 import TauCeti.Geometry.Manifold.VectorBundle.Submersion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # First jets of relative Poincaré primitives on a vector bundle and on a tube
 
-Let `V → B` be a `C¹` real vector bundle, and let `P` be its relative Poincaré operator
-(`TauCeti.vectorBundlePoincareHomotopy`), which integrates the time contraction of the pullback of
-a form `η` by fibre scaling `(v, t) ↦ t • v`.
+Let $`V \to B` be a $`C^1` real vector bundle, and let $`P` be its relative Poincaré operator
+({name}`TauCeti.vectorBundlePoincareHomotopy`), which integrates the time contraction of the
+pullback of a form $`\eta` by fibre scaling $`(v, t) \mapsto t \cdot v`.
 
 A preferred chart of the total space is a chart of the base followed by the fibre coordinate of a
 local trivialization, so it is linear in the fibre and turns fibre scaling into the scaling
-`(q, w) ↦ (q, t • w)` of the second coordinate
-(`TauCeti.vectorBundleFiberScaling_extChartAt_symm`). Consequently, in every preferred chart of
-the total space, `P` is the flat relative Poincaré operator `TauCeti.fiberwisePoincareHomotopy` of
-the chart expression of `η` (`TauCeti.inChartAt_vectorBundlePoincareHomotopy`).
+$`(q, w) \mapsto (q, t \cdot w)` of the second coordinate
+({name}`TauCeti.vectorBundleFiberScaling_extChartAt_symm`). Consequently, in every preferred chart
+of the total space, $`P` is the flat relative Poincaré operator
+{name}`TauCeti.fiberwisePoincareHomotopy` of the chart expression of $`\eta`
+({forward}`TauCeti.inChartAt_vectorBundlePoincareHomotopy`).
 
 The flat operator has zero first jet along the zero section wherever its input is continuous and
 vanishes there as a full ambient tensor
-(`TauCeti.hasFDerivAt_fiberwisePoincareHomotopy_zeroSection`).
-So if a continuous form `η` vanishes at the zero vector `0_b`, the chart expression of `P η` at
-`0_b` has zero derivative at the chart point of `0_b`, within the range of the model
-(`TauCeti.hasFDerivWithinAt_inChartAt_vectorBundlePoincareHomotopy_zeroSection`), and outright
-over a boundaryless base
-(`TauCeti.hasFDerivAt_inChartAt_vectorBundlePoincareHomotopy_zeroSection`). Since `P η`
-vanishes along the zero section for every form `η`
-(`TauCeti.vectorBundlePoincareHomotopy_zeroSection`), its value and first derivative both vanish
-at `0_b`. For a closed `C¹` form `η` on a `C²` bundle over a `C²` base, vanishing as a full
-ambient tensor along the whole zero section, `P η` is moreover a primitive of `η`
-(`TauCeti.mextDeriv_vectorBundlePoincareHomotopy`, whose correction term `ρ^* η` vanishes), so it
-is a primitive with zero first jet along the zero section. Vanishing of `η` as a full ambient
-tensor is needed here: vanishing of its restriction to the zero section alone does not make the
-first jet of `P η` vanish.
+({name}`TauCeti.hasFDerivAt_fiberwisePoincareHomotopy_zeroSection`). So if a continuous form $`\eta`
+vanishes at the zero vector $`0_b`, the chart expression of $`P \eta` at $`0_b` has zero derivative
+at the chart point of $`0_b`, within the range of the model
+({forward}`TauCeti.hasFDerivWithinAt_inChartAt_vectorBundlePoincareHomotopy_zeroSection`), and
+outright over a boundaryless base
+({forward}`TauCeti.hasFDerivAt_inChartAt_vectorBundlePoincareHomotopy_zeroSection`). Since $`P \eta`
+vanishes along the zero section for every form $`\eta`
+({name}`TauCeti.vectorBundlePoincareHomotopy_zeroSection`), its value and first derivative both
+vanish at $`0_b`. For a closed $`C^1` form $`\eta` on a $`C^2` bundle over a $`C^2` base, vanishing
+as a full ambient tensor along the whole zero section, $`P \eta` is moreover a primitive of $`\eta`
+({name}`TauCeti.mextDeriv_vectorBundlePoincareHomotopy`, whose correction term $`\rho^* \eta`
+vanishes), so it is a primitive with zero first jet along the zero section. Vanishing of $`\eta` as
+a full ambient tensor is needed here: vanishing of its restriction to the zero section alone does
+not make the first jet of $`P \eta` vanish.
 
-Everything transports along a diffeomorphism `Φ` from the total space onto a manifold `M`, such as
-a tubular neighbourhood of an embedded submanifold
-(`TauCeti.SmoothEmbedding.exists_isSmoothForm_relative_primitive`). With the zero-section inclusion
-`i = Φ ∘ 0` and the retraction `ρ = Φ ∘ 0 ∘ π ∘ Φ⁻¹`, every closed `C^r` form `η` of positive
-degree on `M`, with `r ≥ 1`, has a `C^r` form `β` with `d β = η - ρ^* η` that vanishes along
-`i` as a full ambient tensor (`Diffeomorph.exists_isSmoothForm_mextDeriv_eq_sub_mpullback`), and
-`d β = η` when `i^* η = 0` (`Diffeomorph.exists_isSmoothForm_relative_primitive`). This needs `Φ`
-and the bundle to be `C^(r + 1)`. Since pullback along a `C¹` map preserves zero first jets
-(`TauCeti.hasFDerivWithinAt_inChartAt_mpullback_of_apply_eq_zero`), `β` moreover has zero first
-jet at every point of `i` where `η` vanishes as a full ambient tensor.
+Everything transports along a diffeomorphism $`\Phi` from the total space onto a manifold $`M`, such
+as a tubular neighbourhood of an embedded submanifold
+({name (scope := "TauCeti.Geometry.Manifold.TubularNeighborhood.RelativePoincare")}`TauCeti.SmoothEmbedding.exists_isSmoothForm_relative_primitive`).
+With the zero-section inclusion $`i = \Phi \circ 0` and the retraction
+$`\rho = \Phi \circ 0 \circ \pi \circ \Phi^{-1}`, every closed $`C^r` form $`\eta` of positive
+degree on $`M`, with $`r \ge 1`, has a $`C^r` form $`\beta` with $`d \beta = \eta - \rho^* \eta`
+that vanishes along $`i` as a full ambient tensor
+({forward}`Diffeomorph.exists_isSmoothForm_mextDeriv_eq_sub_mpullback`), and $`d \beta = \eta` when
+$`i^* \eta = 0` ({forward}`Diffeomorph.exists_isSmoothForm_relative_primitive`). This needs $`\Phi`
+and the bundle to be $`C^{r + 1}`. Since pullback along a $`C^1` map preserves zero first jets
+({name}`TauCeti.hasFDerivWithinAt_inChartAt_mpullback_of_apply_eq_zero`), $`\beta` moreover has zero
+first jet at every point of $`i` where $`\eta` vanishes as a full ambient tensor.
 
 A primitive with zero first jet along a submanifold is the input to the relative Moser argument
 which, for two symplectic forms agreeing on the full ambient tangent spaces along a compact
 submanifold, produces a neighbourhood diffeomorphism fixing the submanifold whose differential is
 the identity along it
-(`TauCeti.SmoothTwoForm.exists_diffeomorph_fix_embedding_eventually_mpullback_eq`).
+({name (scope := "TauCeti.Geometry.Symplectic.Manifold.RelativeMoser")}`TauCeti.SmoothTwoForm.exists_diffeomorph_fix_embedding_eventually_mpullback_eq`).
 
 ## Main results
 
-* `TauCeti.inChartAt_vectorBundlePoincareHomotopy`: in a preferred chart of the total space, the
-  relative Poincaré operator is the flat fibre-scaling operator of the chart expression.
-* `TauCeti.hasFDerivWithinAt_inChartAt_vectorBundlePoincareHomotopy_zeroSection`,
-  `TauCeti.hasFDerivAt_inChartAt_vectorBundlePoincareHomotopy_zeroSection`: the relative
-  Poincaré primitive of a form vanishing at `0_b` has zero first jet at `0_b`.
-* `Diffeomorph.exists_isSmoothForm_mextDeriv_eq_sub_mpullback`,
-  `Diffeomorph.exists_isSmoothForm_relative_primitive`: the relative Poincaré lemma on a tube,
-  with primitives of zero first jet where the form vanishes along the core.
+* {forward}`TauCeti.inChartAt_vectorBundlePoincareHomotopy`: in a preferred chart of the total
+  space, the relative Poincaré operator is the flat fibre-scaling operator of the chart expression.
+* {forward}`TauCeti.hasFDerivWithinAt_inChartAt_vectorBundlePoincareHomotopy_zeroSection`,
+  {forward}`TauCeti.hasFDerivAt_inChartAt_vectorBundlePoincareHomotopy_zeroSection`: the relative
+  Poincaré primitive of a form vanishing at $`0_b` has zero first jet at $`0_b`.
+* {forward}`Diffeomorph.exists_isSmoothForm_mextDeriv_eq_sub_mpullback`,
+  {forward}`Diffeomorph.exists_isSmoothForm_relative_primitive`: the relative Poincaré lemma on a
+  tube, with primitives of zero first jet where the form vanishes along the core.
 
 ## References
 
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, §§6–7 (the relative Poincaré lemma and Moser's relative theorem).
-* R. Bott and L. W. Tu, *Differential Forms in Algebraic Topology*, GTM 82, §4.
+* R. Bott and L. W. Tu, _Differential Forms in Algebraic Topology_, GTM 82, §4.
 -/
 
 public section
@@ -97,8 +103,8 @@ section Chart
 variable [IsManifold IB 1 B] [ContMDiffVectorBundle 1 FV V IB]
 
 /-- On the flat cylinder over the target of a preferred chart of the total space, the pullback of
-`H^* η`, for fibre scaling `H`, is the pullback of the chart expression of `η` by the flat fibre
-scaling `TauCeti.fiberScaling`: in the chart, `H` is that scaling. -/
+$`H^* \eta`, for fibre scaling $`H`, is the pullback of the chart expression of {lean}`η` by the
+flat fibre scaling {name}`TauCeti.fiberScaling`: in the chart, $`H` is that scaling. -/
 private theorem mpullbackWithin_cylinderChart_mpullback_vectorBundleFiberScaling
     (η : RoughForm (IB.prod 𝓘(ℝ, FV)) (TotalSpace FV V) F (k + 1)) (p : TotalSpace FV V)
     {y : EB × FV} (hy : y ∈ (extChartAt (IB.prod 𝓘(ℝ, FV)) p).target) {t : ℝ}
@@ -135,10 +141,10 @@ private theorem mpullbackWithin_cylinderChart_mpullback_vectorBundleFiberScaling
   ext v
   exact (mpullbackWithin_apply _ _ η _ v).trans (RoughForm.inChartAt_apply η p _ v).symm
 
-/-- **The relative Poincaré operator in a chart.** In the preferred chart at any point `p` of the
-total space of a vector bundle, the relative Poincaré operator of a form `η` is the flat relative
-Poincaré operator `TauCeti.fiberwisePoincareHomotopy` of the chart expression of `η`, at every
-point of the chart target. -/
+/-- *The relative Poincaré operator in a chart.* In the preferred chart at any point {lean}`p` of
+the total space of a vector bundle, the relative Poincaré operator of a form {lean}`η` is the flat
+relative Poincaré operator {name}`TauCeti.fiberwisePoincareHomotopy` of the chart expression of
+{lean}`η`, at every point of the chart target. -/
 theorem inChartAt_vectorBundlePoincareHomotopy
     (η : RoughForm (IB.prod 𝓘(ℝ, FV)) (TotalSpace FV V) F (k + 1)) (p : TotalSpace FV V)
     {y : EB × FV} (hy : y ∈ (extChartAt (IB.prod 𝓘(ℝ, FV)) p).target) :
@@ -150,11 +156,12 @@ theorem inChartAt_vectorBundlePoincareHomotopy
   exact cylinderHomotopy_congr fun t ht ↦
     mpullbackWithin_cylinderChart_mpullback_vectorBundleFiberScaling η p hy ht
 
-/-- **Zero first jet of the relative Poincaré primitive.** Let `η` be a continuous form on the
-total space of a `C¹` vector bundle which vanishes, as a full ambient tensor, at the zero vector
-`0_b`. In the preferred chart at `0_b`, the relative Poincaré primitive `P η` has zero derivative
-within the range of the model at the chart point of `0_b`. Since `P η` also vanishes at `0_b`
-(`TauCeti.vectorBundlePoincareHomotopy_zeroSection`), its whole first jet vanishes there. -/
+/-- *Zero first jet of the relative Poincaré primitive.* Let {lean}`η` be a continuous form on the
+total space of a $`C^1` vector bundle which vanishes, as a full ambient tensor, at the zero vector
+$`0_b`. In the preferred chart at $`0_b`, the relative Poincaré primitive $`P \eta` has zero
+derivative within the range of the model at the chart point of $`0_b`. Since $`P \eta` also vanishes
+at $`0_b` ({name}`TauCeti.vectorBundlePoincareHomotopy_zeroSection`), its whole first jet vanishes
+there. -/
 theorem hasFDerivWithinAt_inChartAt_vectorBundlePoincareHomotopy_zeroSection
     {η : RoughForm (IB.prod 𝓘(ℝ, FV)) (TotalSpace FV V) F (k + 1)}
     (hη : IsSmoothForm (IB.prod 𝓘(ℝ, FV)) 0 η) {b : B} (hb : η (zeroSection FV V b) = 0) :
@@ -182,10 +189,10 @@ theorem hasFDerivWithinAt_inChartAt_vectorBundlePoincareHomotopy_zeroSection
   · exact inChartAt_vectorBundlePoincareHomotopy η _
       (hx ▸ mem_extChartAt_target (zeroSection FV V b))
 
-/-- **Zero first jet of the relative Poincaré primitive over a boundaryless base.** Let `η` be a
-continuous form on the total space of a `C¹` vector bundle over a boundaryless base, vanishing as
-a full ambient tensor at the zero vector `0_b`. In the preferred chart at `0_b`, the relative
-Poincaré primitive `P η` has zero derivative at the chart point of `0_b`. -/
+/-- *Zero first jet of the relative Poincaré primitive over a boundaryless base.* Let {lean}`η` be a
+continuous form on the total space of a $`C^1` vector bundle over a boundaryless base, vanishing as
+a full ambient tensor at the zero vector $`0_b`. In the preferred chart at $`0_b`, the relative
+Poincaré primitive $`P \eta` has zero derivative at the chart point of $`0_b`. -/
 theorem hasFDerivAt_inChartAt_vectorBundlePoincareHomotopy_zeroSection [IB.Boundaryless]
     {η : RoughForm (IB.prod 𝓘(ℝ, FV)) (TotalSpace FV V) F (k + 1)}
     (hη : IsSmoothForm (IB.prod 𝓘(ℝ, FV)) 0 η) {b : B} (hb : η (zeroSection FV V b) = 0) :
@@ -205,13 +212,14 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I 2 M]
   {n : WithTop ℕ∞} [IsManifold IB n B] [ContMDiffVectorBundle n FV V IB] [CompleteSpace F]
 
-/-- **The relative Poincaré lemma on a tube.** Let `Φ` be a `C^n` diffeomorphism from the total
-space of a `C^n` vector bundle onto `M`, such as a tubular neighbourhood, with zero-section
-inclusion `i = Φ ∘ 0` and retraction `ρ = Φ ∘ 0 ∘ π ∘ Φ⁻¹` onto its image. Every closed `C^r`
-form `η` of positive degree on `M`, with `1 ≤ r` and `r + 1 ≤ n`, has a `C^r` form `β` with
-`d β = η - ρ^* η` that vanishes along `i` as a full ambient tensor. Moreover `β` has zero first
-jet at every point of `i` where `η` vanishes as a full ambient tensor: its coordinate expression
-in the chart at that point has zero derivative within the model range at its chart point. -/
+/-- *The relative Poincaré lemma on a tube.* Let {lean}`Φ` be a $`C^n` diffeomorphism from the total
+space of a $`C^n` vector bundle onto {lean}`M`, such as a tubular neighbourhood, with zero-section
+inclusion $`i = \Phi \circ 0` and retraction $`\rho = \Phi \circ 0 \circ \pi \circ \Phi^{-1}` onto
+its image. Every closed $`C^r` form {lean}`η` of positive degree on {lean}`M`, with $`1 \le r` and
+$`r + 1 \le n`, has a $`C^r` form $`\beta` with $`d \beta = \eta - \rho^* \eta` that vanishes along
+$`i` as a full ambient tensor. Moreover $`\beta` has zero first jet at every point of $`i` where
+{lean}`η` vanishes as a full ambient tensor: its coordinate expression in the chart at that point
+has zero derivative within the model range at its chart point. -/
 theorem _root_.Diffeomorph.exists_isSmoothForm_mextDeriv_eq_sub_mpullback
     (Φ : TotalSpace FV V ≃ₘ^n⟮IB.prod 𝓘(ℝ, FV), I⟯ M) {r : ℕ∞} (hr : 1 ≤ r) (hn : r + 1 ≤ n)
     {η : RoughForm I M F (k + 1)} (hη : IsSmoothForm I r η) (hclosed : mextDeriv η = 0) :
@@ -262,9 +270,9 @@ theorem _root_.Diffeomorph.exists_isSmoothForm_mextDeriv_eq_sub_mpullback
         (hη₀.of_le (by simp)) hη0
 
 omit [IsManifold I 2 M] [IsManifold IB n B] [ContMDiffVectorBundle n FV V IB] [CompleteSpace F] in
-/-- A form that restricts to zero along the zero-section inclusion `i = Φ ∘ 0` of a tube also
-pulls back to zero along the retraction `ρ = Φ ∘ 0 ∘ π ∘ Φ⁻¹` onto its image, since `ρ` factors
-through `i` as `ρ = i ∘ (π ∘ Φ⁻¹)`. -/
+/-- A form that restricts to zero along the zero-section inclusion $`i = \Phi \circ 0` of a tube
+also pulls back to zero along the retraction $`\rho = \Phi \circ 0 \circ \pi \circ \Phi^{-1}` onto
+its image, since $`\rho` factors through $`i` as $`\rho = i \circ (\pi \circ \Phi^{-1})`. -/
 theorem _root_.Diffeomorph.mpullback_retraction_eq_zero
     (Φ : TotalSpace FV V ≃ₘ^n⟮IB.prod 𝓘(ℝ, FV), I⟯ M) (hn : n ≠ 0) {η : RoughForm I M F k}
     (hi : mpullback IB I (Φ ∘ zeroSection FV V) η = 0) :
@@ -275,12 +283,13 @@ theorem _root_.Diffeomorph.mpullback_retraction_eq_zero
   rw [← Function.comp_assoc (Φ : TotalSpace FV V → M) (zeroSection FV V),
     mpullback_comp (hp.comp (Φ.symm.mdifferentiable hn)) hiΦ, hi, map_zero]
 
-/-- **The relative Poincaré lemma on a tube**, for forms restricting to zero on the core. Let `Φ`
-be a `C^n` diffeomorphism from the total space of a `C^n` vector bundle onto `M`, such as a
-tubular neighbourhood, with zero-section inclusion `i = Φ ∘ 0`. Every closed `C^r` form `η` of
-positive degree on `M` with `i^* η = 0`, where `1 ≤ r` and `r + 1 ≤ n`, is the exterior
-derivative of a `C^r` form `β` that vanishes along `i` as a full ambient tensor, and has zero
-first jet at every point of `i` where `η` vanishes as a full ambient tensor. -/
+/-- *The relative Poincaré lemma on a tube*, for forms restricting to zero on the core. Let
+{lean}`Φ` be a $`C^n` diffeomorphism from the total space of a $`C^n` vector bundle onto {lean}`M`,
+such as a tubular neighbourhood, with zero-section inclusion $`i = \Phi \circ 0`. Every closed
+$`C^r` form {lean}`η` of positive degree on {lean}`M` with $`i^* \eta = 0`, where $`1 \le r` and
+$`r + 1 \le n`, is the exterior derivative of a $`C^r` form $`\beta` that vanishes along $`i` as a
+full ambient tensor, and has zero first jet at every point of $`i` where {lean}`η` vanishes as a
+full ambient tensor. -/
 theorem _root_.Diffeomorph.exists_isSmoothForm_relative_primitive
     (Φ : TotalSpace FV V ≃ₘ^n⟮IB.prod 𝓘(ℝ, FV), I⟯ M) {r : ℕ∞} (hr : 1 ≤ r) (hn : r + 1 ≤ n)
     {η : RoughForm I M F (k + 1)} (hη : IsSmoothForm I r η) (hclosed : mextDeriv η = 0)

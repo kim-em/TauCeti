@@ -12,67 +12,76 @@ import TauCeti.Geometry.Manifold.DifferentialForm.Integration.OpenSubset
 import TauCeti.LinearAlgebra.Exact
 import Mathlib.Algebra.FiveLemma
 import Mathlib.LinearAlgebra.Dual.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Poincaré pairing and the Mayer–Vietoris sequences
 
-Let `M` be an oriented boundaryless manifold of dimension `n`, and let `U` and `V` be open
-subsets. The Poincaré pairing `⟨[φ], [ψ]⟩ = ∫ φ ∧ ψ` between de Rham cohomology and compactly
-supported de Rham cohomology (`TauCeti.poincarePairing`) intertwines the Mayer–Vietoris sequence of
-de Rham cohomology,
+Let $`M` be an oriented boundaryless manifold of dimension $`n`, and let $`U` and $`V` be open
+subsets. The Poincaré pairing $`\langle[\varphi], [\psi]\rangle = \int \varphi \land \psi` between
+de Rham cohomology and compactly supported de Rham cohomology ({name}`TauCeti.poincarePairing`)
+intertwines the Mayer–Vietoris sequence of de Rham cohomology,
 
-`⋯ → H^k(U ⊔ V) → H^k(U) ⊕ H^k(V) → H^k(U ⊓ V) → H^{k+1}(U ⊔ V) → ⋯`,
+$`\cdots \to H^k(U \sqcup V) \to H^k(U) \oplus H^k(V) \to H^k(U \sqcap V) \to H^{k+1}(U \sqcup V) \to \cdots`,
 
 with the dual of the Mayer–Vietoris sequence of compactly supported cohomology,
 
-`⋯ → H^l_c(U ⊓ V) → H^l_c(U) ⊕ H^l_c(V) → H^l_c(U ⊔ V) → H^{l+1}_c(U ⊓ V) → ⋯`,
+$`\cdots \to H^l_c(U \sqcap V) \to H^l_c(U) \oplus H^l_c(V) \to H^l_c(U \sqcup V) \to H^{l+1}_c(U \sqcap V) \to \cdots`,
 
-for `k + l = n`. With these compatibilities, the five lemma for this ladder of exact sequences
-passes Poincaré duality from `U`, `V` and `U ⊓ V` to `U ⊔ V`
-(`TauCeti.bijective_poincarePairing_sup`). This is the Mayer–Vietoris step of the proof of
+for $`k + l = n`. With these compatibilities, the five lemma for this ladder of exact sequences
+passes Poincaré duality from $`U`, $`V` and $`U \sqcap V` to $`U \sqcup V`
+({forward}`TauCeti.bijective_poincarePairing_sup`). This is the Mayer–Vietoris step of the proof of
 Poincaré duality by induction over open covers; the base case and the induction itself are not
 carried out in this file.
 
-* **Restriction and extension by zero.** For open subsets `U ≤ W`, the restriction
-  `H^k(W) → H^k(U)` is adjoint to the extension by zero `H^l_c(U) → H^l_c(W)`:
-  `⟨x, ext y⟩_W = ⟨x|_U, y⟩_U` (`TauCeti.poincarePairing_extendByZero`). At the level of forms,
-  `φ ∧ ext ψ = ext (φ|_U ∧ ψ)` (`TauCeti.RoughForm.extendByZero_mpullback_inclusion_wedge`), and
-  integration commutes with extension by zero. The maps of the two Mayer–Vietoris sequences other
-  than the connecting maps are built from these, so the corresponding squares of the ladder
+* *Restriction and extension by zero.* For open subsets $`U \le W`, the restriction
+  $`H^k(W) \to H^k(U)` is adjoint to the extension by zero $`H^l_c(U) \to H^l_c(W)`:
+  $`\langle x, \operatorname{ext}(y)\rangle_W = \langle x|_U, y\rangle_U`
+  ({name}`TauCeti.poincarePairing_extendByZero`). At the level of forms,
+  $`\varphi \land \operatorname{ext}(\psi) = \operatorname{ext}(\varphi|_U \land \psi)`
+  ({name (scope := "TauCeti.Geometry.Manifold.DifferentialForm.Opens.Wedge")}`TauCeti.RoughForm.extendByZero_mpullback_inclusion_wedge`),
+  and integration commutes with extension by zero. The maps of the two Mayer–Vietoris sequences
+  other than the connecting maps are built from these, so the corresponding squares of the ladder
   commute.
-* **The connecting maps.** The connecting maps `δ : H^k(U ⊓ V) → H^{k+1}(U ⊔ V)`
-  (`TauCeti.deRhamCohomology.mayerVietorisδ`) and `δ_c : H^l_c(U ⊔ V) → H^{l+1}_c(U ⊓ V)`
-  (`TauCeti.compactlySupportedDeRhamCohomology.mayerVietorisδ`) are adjoint up to a sign:
-  `⟨δ x, y⟩_{U ⊔ V} = (-1)^(k+1) ⟨x, δ_c y⟩_{U ⊓ V}`
-  (`TauCeti.poincarePairing_mayerVietorisδ`). Write `x = [φ]` with `φ = α|_{U ⊓ V} - β|_{U ⊓ V}`, so
-  that `δ x` is represented by the form equal to `dα` on `U` and `dβ` on `V`, and write `y = [τ]`
-  with `τ = ext a + ext b`, so that `δ_c y` is represented by the form `θ` on `U ⊓ V` with
-  `ext θ = da` and `ext θ = -db`. Integration by parts,
-  `∫ dα ∧ a = -(-1)^k ∫ α ∧ da` for compactly supported `a`
-  (`TauCeti.integralTopForm_cast_mextDerivₗ_wedge`), which is Stokes' theorem for `α ∧ a`, then
-  turns `∫ dα ∧ a + ∫ dβ ∧ b` into `-(-1)^k ∫ (α - β) ∧ θ = (-1)^(k+1) ∫ φ ∧ θ`.
+* *The connecting maps.* The connecting maps $`\delta : H^k(U \sqcap V) \to H^{k+1}(U \sqcup V)`
+  ({name}`TauCeti.deRhamCohomology.mayerVietorisδ`) and
+  $`\delta_c : H^l_c(U \sqcup V) \to H^{l+1}_c(U \sqcap V)`
+  ({name}`TauCeti.compactlySupportedDeRhamCohomology.mayerVietorisδ`) are adjoint up to a sign:
+  $`\langle\delta x, y\rangle_{U \sqcup V} = (-1)^{k+1} \langle x, \delta_c y\rangle_{U \sqcap V}`
+  ({forward}`TauCeti.poincarePairing_mayerVietorisδ`). Write $`x = [\varphi]` with
+  $`\varphi = \alpha|_{U \sqcap V} - \beta|_{U \sqcap V}`, so that $`\delta x` is represented by the
+  form equal to $`d\alpha` on $`U` and $`d\beta` on $`V`, and write $`y = [\tau]` with
+  $`\tau = \operatorname{ext}(a) + \operatorname{ext}(b)`, so that $`\delta_c y` is represented by
+  the form $`\theta` on $`U \sqcap V` with $`\operatorname{ext}(\theta) = da` and
+  $`\operatorname{ext}(\theta) = -db`. Integration by parts,
+  $`\int d\alpha \land a = -(-1)^k \int \alpha \land da` for compactly supported $`a`
+  ({name}`TauCeti.integralTopForm_cast_mextDerivₗ_wedge`), which is Stokes' theorem for
+  $`\alpha \land a`, then turns $`\int d\alpha \land a + \int d\beta \land b` into
+  $`-(-1)^k \int (\alpha - \beta) \land \theta = (-1)^{k+1} \int \varphi \land \theta`.
 
-The pairing on `U ⊔ V` in degrees `(k + 1, l)` and the pairing on `U ⊓ V` in degrees `(k, l + 1)`
-are taken for one orientation of `M`, indexed by `Fin (k + 1 + l)` for the first and reindexed
-along `k + 1 + l = k + l + 1` for the second.
+The pairing on $`U \sqcup V` in degrees $`(k + 1, l)` and the pairing on $`U \sqcap V` in degrees
+$`(k, l + 1)` are taken for one orientation of $`M`, indexed by {forward_lean}`Fin (k + 1 + l)` for
+the first and reindexed along $`k + 1 + l = k + l + 1` for the second.
 
-* **Duality passes to unions.** If the Poincaré pairing `H^k(W) → (H^l_c(W))^*` is bijective in
-  all complementary degrees `k + l = n` for `W = U`, `V` and `U ⊓ V`, then so it is for `U ⊔ V`
-  (`TauCeti.bijective_poincarePairing_sup`). In degrees `(k + 1, l)` this is the five lemma for the
-  ladder from the de Rham sequence
-  `H^k(U) × H^k(V) → H^k(U ⊓ V) → H^{k+1}(U ⊔ V) → H^{k+1}(U) × H^{k+1}(V) → H^{k+1}(U ⊓ V)`
+* *Duality passes to unions.* If the Poincaré pairing $`H^k(W) \to (H^l_c(W))^*` is bijective in all
+  complementary degrees $`k + l = n` for $`W = U`, $`V` and $`U \sqcap V`, then so it is for
+  $`U \sqcup V` ({forward}`TauCeti.bijective_poincarePairing_sup`). In degrees $`(k + 1, l)` this is
+  the five lemma for the ladder from the de Rham sequence
+  $`H^k(U) \times H^k(V) \to H^k(U \sqcap V) \to H^{k+1}(U \sqcup V) \to H^{k+1}(U) \times H^{k+1}(V) \to H^{k+1}(U \sqcap V)`
   to the dual of the compactly supported sequence
-  `H^l_c(U ⊓ V) → H^l_c(U) × H^l_c(V) → H^l_c(U ⊔ V) → H^{l+1}_c(U ⊓ V) → ⋯`. Its rows are exact
-  because both Mayer–Vietoris sequences are and transposition of linear maps is exact
-  (`Function.Exact.dualMap`), and the sign of the connecting square is absorbed into the first
-  two vertical maps. In degrees `(0, l)` the ladder is cut off on the left: the de Rham
-  sequence starts with an injection, and the compactly supported one ends with a surjection
-  because there are no compactly supported forms of degree above the dimension `l`.
+  $`H^l_c(U \sqcap V) \to H^l_c(U) \times H^l_c(V) \to H^l_c(U \sqcup V) \to H^{l+1}_c(U \sqcap V) \to \cdots`.
+  Its rows are exact because both Mayer–Vietoris sequences are and transposition of linear maps is
+  exact ({name}`Function.Exact.dualMap`), and the sign of the connecting square is absorbed into the
+  first two vertical maps. In degrees $`(0, l)` the ladder is cut off on the left: the de Rham
+  sequence starts with an injection, and the compactly supported one ends with a surjection because
+  there are no compactly supported forms of degree above the dimension $`l`.
 
 ## References
 
-* R. Bott and L. W. Tu, *Differential Forms in Algebraic Topology*, GTM 82, §5, Lemma 5.6.
-* John M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Problems 18-6 to 18-8.
+* R. Bott and L. W. Tu, _Differential Forms in Algebraic Topology_, GTM 82, §5, Lemma 5.6.
+* John M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Problems 18-6 to 18-8.
 -/
 
 public section
@@ -92,10 +101,12 @@ section Pairing
 variable [FiniteDimensional ℝ E] [IsManifold I ∞ M] [BoundarylessManifold I M] [T2Space M]
   [SigmaCompactSpace M]
 
-/-- One half of the computation of `⟨δ x, y⟩`. Let `S ≤ W` and `T ≤ S` be open subsets, `σ` a
-smooth `(k + 1)`-form on `W` restricting to `dα` on `S`, `a` a compactly supported `l`-form on `S`,
-and `θ` a compactly supported `(l + 1)`-form on `T` extending by zero to `da`. Then
-`∫_W σ ∧ ext a = -(-1)^k ∫_T α|_T ∧ θ`, by integration by parts on `S`. -/
+/-- One half of the computation of $`\langle\delta x, y\rangle`. Let $`S \le W` and $`T \le S` be
+open subsets, {lean}`σ` a smooth $`(k + 1)`-form on {lean}`W` restricting to $`d\alpha` on
+{lean}`S`, {lean}`a` a compactly supported {lean}`l`-form on {lean}`S`, and {lean}`θ` a compactly
+supported $`(l + 1)`-form on {lean}`T` extending by zero to $`da`. Then
+$`\int_W \sigma \land \operatorname{ext}(a) = -(-1)^k \int_T \alpha|_T \land \theta`, by integration
+by parts on {lean}`S`. -/
 private theorem integralTopForm_wedge_extendByZero_eq_neg
     (o : Manifold.Orientation I M (Fin (k + 1 + l)))
     {S W T : Opens M} (hSW : S ≤ W) (hTS : T ≤ S) (σ : SmoothForm I W ℝ (k + 1))
@@ -123,9 +134,11 @@ private theorem integralTopForm_wedge_extendByZero_eq_neg
   congr 2
   exact integralTopForm_wedge_extendByZero (k := k) (l := l + 1) _ hTS α θ.property
 
-/-- The computation of `⟨δ x, y⟩` on representatives: with `σ` restricting to `dα` on `U` and to
-`dβ` on `V`, and `θ` extending by zero to `da` on `U` and to `-db` on `V`,
-`∫ σ ∧ (ext a + ext b) = -(-1)^k (∫ α ∧ θ - ∫ β ∧ θ)`, the last two integrals over `U ⊓ V`. -/
+/-- The computation of $`\langle\delta x, y\rangle` on representatives: with {lean}`σ` restricting
+to $`d\alpha` on {lean}`U` and to $`d\beta` on {lean}`V`, and {lean}`θ` extending by zero to $`da`
+on {lean}`U` and to $`-db` on {lean}`V`,
+$`\int \sigma \land (\operatorname{ext}(a) + \operatorname{ext}(b)) = -(-1)^k \left(\int \alpha \land \theta - \int \beta \land \theta\right)`,
+the last two integrals over $`U \sqcap V`. -/
 private theorem integralTopForm_wedge_add_extendByZero
     (o : Manifold.Orientation I M (Fin (k + 1 + l))) {U V : Opens M}
     (σ : SmoothForm I (U ⊔ V : Opens M) ℝ (k + 1)) (α : SmoothForm I U ℝ k)
@@ -173,12 +186,13 @@ private theorem integralTopForm_wedge_add_extendByZero
     integralTopForm_wedge_extendByZero_eq_neg o le_sup_left inf_le_left σ α hσU a θ hθU]
   linarith
 
-/-- **The Poincaré pairing intertwines the Mayer–Vietoris connecting maps.** For open subsets `U`
-and `V` of an oriented boundaryless manifold of dimension `k + 1 + l`, a de Rham class `x` on
-`U ⊓ V` and a compactly supported class `y` on `U ⊔ V`,
-`⟨δ x, y⟩_{U ⊔ V} = (-1)^(k+1) ⟨x, δ_c y⟩_{U ⊓ V}`, where `δ` and `δ_c` are the connecting maps of
-the Mayer–Vietoris sequences of de Rham cohomology and of compactly supported cohomology, and the
-orientation of `M` is reindexed along `k + 1 + l = k + l + 1` for the second pairing. -/
+/-- *The Poincaré pairing intertwines the Mayer–Vietoris connecting maps.* For open subsets
+{lean}`U` and {lean}`V` of an oriented boundaryless manifold of dimension $`k + 1 + l`, a de Rham
+class {lean}`x` on $`U \sqcap V` and a compactly supported class {lean}`y` on $`U \sqcup V`,
+$`\langle\delta x, y\rangle_{U \sqcup V} = (-1)^{k+1} \langle x, \delta_c y\rangle_{U \sqcap V}`,
+where $`\delta` and $`\delta_c` are the connecting maps of the Mayer–Vietoris sequences of de Rham
+cohomology and of compactly supported cohomology, and the orientation of {lean}`M` is reindexed
+along $`k + 1 + l = k + l + 1` for the second pairing. -/
 theorem poincarePairing_mayerVietorisδ (o : Manifold.Orientation I M (Fin (k + 1 + l)))
     {U V : Opens M} [SigmaCompactSpace (U ⊓ V : Opens M)] [SigmaCompactSpace (U ⊔ V : Opens M)]
     (x : deRhamCohomology I (U ⊓ V : Opens M) k)
@@ -221,8 +235,9 @@ section Duality
 variable [FiniteDimensional ℝ E] [IsManifold I ∞ M] [BoundarylessManifold I M] [T2Space M]
   [SigmaCompactSpace M]
 
-/-- The Poincaré pairings of `U` and of `V` together, as a map from `H^k(U) × H^k(V)` to the dual
-of `H^l_c(U) × H^l_c(V)`: `(x, y) ↦ ((a, b) ↦ ⟨x, a⟩_U + ⟨y, b⟩_V)`. -/
+/-- The Poincaré pairings of {lean}`U` and of {lean}`V` together, as a map from
+$`H^k(U) \times H^k(V)` to the dual of $`H^l_c(U) \times H^l_c(V)`:
+$`(x, y) \mapsto ((a, b) \mapsto \langle x, a\rangle_U + \langle y, b\rangle_V)`. -/
 private def prodPoincarePairing (o : Manifold.Orientation I M (Fin (k + l))) (U V : Opens M)
     [SigmaCompactSpace U] [SigmaCompactSpace V] :
     deRhamCohomology I U k × deRhamCohomology I V k →ₗ[ℝ]
@@ -249,9 +264,9 @@ private theorem bijective_prodPoincarePairing (o : Manifold.Orientation I M (Fin
   (Module.dualProdDualEquivDual ℝ _ _).bijective.comp (hU.prodMap hV)
 
 omit [SigmaCompactSpace M] in
-/-- The square of the Poincaré ladder at `H^k(U ⊔ V)`: the pairing intertwines the restrictions
-`H^k(U ⊔ V) → H^k(U) × H^k(V)` with the dual of the sum of the extensions by zero
-`H^l_c(U) × H^l_c(V) → H^l_c(U ⊔ V)`. -/
+/-- The square of the Poincaré ladder at $`H^k(U \sqcup V)`: the pairing intertwines the
+restrictions $`H^k(U \sqcup V) \to H^k(U) \times H^k(V)` with the dual of the sum of the extensions
+by zero $`H^l_c(U) \times H^l_c(V) \to H^l_c(U \sqcup V)`. -/
 private theorem dualMap_mayerVietorisFromProd_comp_poincarePairing
     (o : Manifold.Orientation I M (Fin (k + l))) {U V : Opens M} [SigmaCompactSpace U]
     [SigmaCompactSpace V] [SigmaCompactSpace (U ⊔ V : Opens M)] :
@@ -262,9 +277,9 @@ private theorem dualMap_mayerVietorisFromProd_comp_poincarePairing
   simp [prodPoincarePairing_apply, poincarePairing_extendByZero]
 
 omit [SigmaCompactSpace M] in
-/-- The square of the Poincaré ladder at `H^k(U) × H^k(V)`: the pairings intertwine the difference
-of the restrictions `H^k(U) × H^k(V) → H^k(U ⊓ V)` with the dual of `(ext, -ext)`,
-`H^l_c(U ⊓ V) → H^l_c(U) × H^l_c(V)`. -/
+/-- The square of the Poincaré ladder at $`H^k(U) \times H^k(V)`: the pairings intertwine the
+difference of the restrictions $`H^k(U) \times H^k(V) \to H^k(U \sqcap V)` with the dual of
+$`(\operatorname{ext}, -\operatorname{ext})`, $`H^l_c(U \sqcap V) \to H^l_c(U) \times H^l_c(V)`. -/
 private theorem dualMap_mayerVietorisToProd_comp_prodPoincarePairing
     (o : Manifold.Orientation I M (Fin (k + l))) {U V : Opens M} [SigmaCompactSpace U]
     [SigmaCompactSpace V] [SigmaCompactSpace (U ⊓ V : Opens M)] :
@@ -275,9 +290,9 @@ private theorem dualMap_mayerVietorisToProd_comp_prodPoincarePairing
   refine LinearMap.ext fun x ↦ LinearMap.ext fun y ↦ ?_
   simp [prodPoincarePairing_apply, poincarePairing_extendByZero, sub_eq_add_neg]
 
-/-- Poincaré duality in degrees `(0, l)` passes from `U`, `V` and `U ⊓ V` to `U ⊔ V`; in degree
-`0` the de Rham Mayer–Vietoris sequence starts with an injection, and in the top degree `l` the
-compactly supported one ends with a surjection. -/
+/-- Poincaré duality in degrees $`(0, l)` passes from {lean}`U`, {lean}`V` and $`U \sqcap V` to
+$`U \sqcup V`; in degree $`0` the de Rham Mayer–Vietoris sequence starts with an injection, and in
+the top degree {lean}`l` the compactly supported one ends with a surjection. -/
 private theorem bijective_poincarePairing_sup_zero (o : Manifold.Orientation I M (Fin (0 + l)))
     {U V : Opens M} [SigmaCompactSpace U] [SigmaCompactSpace V]
     [SigmaCompactSpace (U ⊓ V : Opens M)] [SigmaCompactSpace (U ⊔ V : Opens M)]
@@ -301,11 +316,11 @@ private theorem bijective_poincarePairing_sup_zero (o : Manifold.Orientation I M
       (compactlySupportedDeRhamCohomology.mayerVietorisFromProd_surjective U V
         (o.card_eq.symm.trans (by simp)).le))
 
-/-- Poincaré duality in degrees `(k + 1, l)` passes to `U ⊔ V` from duality on `U`, `V` and
-`U ⊓ V` in degrees `(k, l + 1)` and `(k + 1, l)`, by the five lemma for the ladder formed by the
-Mayer–Vietoris sequence of de Rham cohomology and the dual of the compactly supported one. The
-connecting square commutes up to the sign `(-1)^(k+1)`, which is absorbed into the first two
-vertical maps. -/
+/-- Poincaré duality in degrees $`(k + 1, l)` passes to $`U \sqcup V` from duality on {lean}`U`,
+{lean}`V` and $`U \sqcap V` in degrees $`(k, l + 1)` and $`(k + 1, l)`, by the five lemma for the
+ladder formed by the Mayer–Vietoris sequence of de Rham cohomology and the dual of the compactly
+supported one. The connecting square commutes up to the sign $`(-1)^{k+1}`, which is absorbed into
+the first two vertical maps. -/
 private theorem bijective_poincarePairing_sup_succ
     (o : Manifold.Orientation I M (Fin (k + 1 + l))) {U V : Opens M} [SigmaCompactSpace U]
     [SigmaCompactSpace V] [SigmaCompactSpace (U ⊓ V : Opens M)]
@@ -355,11 +370,11 @@ private theorem bijective_poincarePairing_sup_succ
   · rw [LinearMap.coe_smul]
     exact ((isUnit_neg_one (α := ℝ)).pow (k + 1)).smul_bijective.comp hUV
 
-/-- **The Mayer–Vietoris step of Poincaré duality.** Let `M` be an oriented boundaryless manifold
-of dimension `n`, and `U` and `V` open subsets of `M`, with the orientations restricted from `M`.
-If the Poincaré pairing `H^k_dR(W) → (H^l_c(W))^*` is bijective in all complementary degrees
-`k + l = n` for `W = U`, `V` and `U ⊓ V`, then it is bijective in all complementary degrees for
-`W = U ⊔ V`. -/
+/-- *The Mayer–Vietoris step of Poincaré duality.* Let {lean}`M` be an oriented boundaryless
+manifold of dimension {lean}`n`, and {lean}`U` and {lean}`V` open subsets of {lean}`M`, with the
+orientations restricted from {lean}`M`. If the Poincaré pairing $`H^k_{dR}(W) \to (H^l_c(W))^*` is
+bijective in all complementary degrees $`k + l = n` for $`W = U`, {lean}`V` and $`U \sqcap V`, then
+it is bijective in all complementary degrees for $`W = U \sqcup V`. -/
 theorem bijective_poincarePairing_sup {n : ℕ} (o : Manifold.Orientation I M (Fin n))
     {U V : Opens M} [SigmaCompactSpace U] [SigmaCompactSpace V]
     [SigmaCompactSpace (U ⊓ V : Opens M)] [SigmaCompactSpace (U ⊔ V : Opens M)]

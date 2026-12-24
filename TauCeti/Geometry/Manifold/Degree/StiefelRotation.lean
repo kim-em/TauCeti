@@ -15,56 +15,64 @@ public import TauCeti.Geometry.Manifold.Orientation.Stiefel
 import TauCeti.Geometry.Manifold.MFDeriv.IsInvertible
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 import TauCeti.Geometry.Manifold.MFDeriv.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The degree of the Stiefel rotation family
 
-Let `E` be a real inner product space of dimension `n + 2`, with unit sphere `Sⁿ⁺¹` and unit
-tangent bundle the Stiefel manifold `TauCeti.stiefel E 2` of orthonormal pairs `(u, v)`. The
-Stiefel rotation family (`TauCeti.stiefelRotationFamily`)
+Let $`E` be a real inner product space of dimension $`n + 2`, with unit sphere $`S^{n+1}` and unit
+tangent bundle the Stiefel manifold $`\operatorname{stiefel}(E, 2)` of orthonormal pairs $`(u, v)`.
+The Stiefel rotation family ({name}`TauCeti.stiefelRotationFamily`)
 
-`τ : T¹Sⁿ⁺¹ × S¹ → Sⁿ⁺¹ × Sⁿ⁺¹`, `τ ((u, v), z) = (u, Re z • u + Im z • v)`,
+$`\tau : T^1S^{n+1} \times S^1 \to S^{n+1} \times S^{n+1}`,
+$`\tau ((u, v), z) = (u, \operatorname{Re} z \cdot u + \operatorname{Im} z \cdot v)`,
 
 is the map of the proof of Proposition 6.17 of Barraud–Damian–Humilière–Oancea. This file
 computes its degree.
 
-Its derivative is computed in `TauCeti.mvfderiv_coe_snd_stiefelRotationFamily_apply`. At a point
-with `Im z ≠ 0` it is invertible (`TauCeti.isInvertible_mfderiv_stiefelRotationFamily`). A point
-`(u, q)` with `q ≠ ±u` has exactly two preimages, both with `Im z ≠ 0` and exchanged by the
-involution `((u, v), z) ↦ ((u, -v), conj z)` (`TauCeti.stiefelRotationInvolution`), so it is a
-regular value (`TauCeti.isRegularValue_stiefelRotationFamily`). Because `τ` is unchanged by this
+Its derivative is computed in {forward}`TauCeti.mvfderiv_coe_snd_stiefelRotationFamily_apply`. At a
+point with $`\operatorname{Im} z \ne 0` it is invertible
+({forward}`TauCeti.isInvertible_mfderiv_stiefelRotationFamily`). A point $`(u, q)` with
+$`q \ne \pm u` has exactly two preimages, both with $`\operatorname{Im} z \ne 0` and exchanged by
+the involution $`((u, v), z) \mapsto ((u, -v), \operatorname{conj}(z))`
+({name}`TauCeti.stiefelRotationInvolution`), so it is a regular value
+({forward}`TauCeti.isRegularValue_stiefelRotationFamily`). Because $`\tau` is unchanged by this
 involution, the orientation signs at the two preimages differ by the orientation sign of the
-involution. That sign is computed from the frame reflection `(u, v) ↦ (u, -v)` of the Stiefel
-manifold, of sign `(-1)ⁿ⁺¹` for the normal orientations `O.stiefelTwoOrientation`, and from complex
-conjugation on `S¹`, which reverses its orientation. So it is `(-1)ⁿ`, and the degree of `τ` at a
-regular value is `±(1 + (-1)ⁿ)`
-(`TauCeti.exists_degreeAtRegularValue_stiefelRotationFamily_eq`), for every orientation of the
-target:`±2` when the fibre sphere `Sⁿ` has even dimension and `0` when it has
-odd dimension. This is the degree computation of the proof of Proposition 6.17 (for the
-even-dimensional sphere `Sⁿ⁺²` of the paper's `H_{2m−3}(Ω²Sᵐ)`, `m = n + 2`), together with the
-vanishing of its footnote 16.
+involution. That sign is computed from the frame reflection $`(u, v) \mapsto (u, -v)` of the Stiefel
+manifold, of sign $`(-1)^{n+1}` for the normal orientations
+{name}`Orientation.stiefelTwoOrientation` of $`O`, and from complex conjugation on $`S^1`, which
+reverses its orientation. So it is $`(-1)^n`, and the degree of $`\tau` at a regular value is
+$`\pm(1 + (-1)^n)` ({forward}`TauCeti.exists_degreeAtRegularValue_stiefelRotationFamily_eq`), for
+every orientation of the target:$`\pm2` when the fibre sphere $`S^n` has even dimension and $`0`
+when it has odd dimension. This is the degree computation of the proof of Proposition 6.17 (for the
+even-dimensional sphere $`S^{n+2}` of the paper's $`H_{2m-3}(\Omega^2S^m)`, $`m = n + 2`), together
+with the vanishing of its footnote 16.
 
 ## Main declarations
 
-* `TauCeti.mvfderiv_stiefel_coe_fst_apply`: the derivative of a frame vector, read in `E`.
-* `TauCeti.mvfderiv_coe_fst_stiefelRotationFamily_apply`,
-  `TauCeti.mvfderiv_coe_snd_stiefelRotationFamily_apply`: the derivative, read in `E`.
-* `TauCeti.injective_mfderiv_stiefelRotationFamily`,
-  `TauCeti.isInvertible_mfderiv_stiefelRotationFamily`: it is injective, hence invertible, where
-  `Im z ≠ 0`.
-* `TauCeti.isRegularValue_stiefelRotationFamily`: points `(u, q)` with `q ≠ ±u` are regular values.
-* `TauCeti.orientationSign_stiefelRotationInvolution`: the involution has orientation sign `(-1)ⁿ`.
-* `TauCeti.exists_degreeAtRegularValue_stiefelRotationFamily_eq`: the degree is `±(1 + (-1)ⁿ)`
-  there.
-* `TauCeti.abs_degreeAtRegularValue_stiefelRotationFamily_of_even`,
-  `TauCeti.degreeAtRegularValue_stiefelRotationFamily_of_odd`: it is `±2` for even `n` and `0` for
-  odd `n`.
+* {forward}`TauCeti.mvfderiv_stiefel_coe_fst_apply`: the derivative of a frame vector, read in $`E`.
+* {forward}`TauCeti.mvfderiv_coe_fst_stiefelRotationFamily_apply`,
+  {forward}`TauCeti.mvfderiv_coe_snd_stiefelRotationFamily_apply`: the derivative, read in $`E`.
+* {forward}`TauCeti.injective_mfderiv_stiefelRotationFamily`,
+  {forward}`TauCeti.isInvertible_mfderiv_stiefelRotationFamily`: it is injective, hence invertible,
+  where $`\operatorname{Im} z \ne 0`.
+* {forward}`TauCeti.isRegularValue_stiefelRotationFamily`: points $`(u, q)` with $`q \ne \pm u` are
+  regular values.
+* {forward}`TauCeti.orientationSign_stiefelRotationInvolution`: the involution has orientation sign
+  $`(-1)^n`.
+* {forward}`TauCeti.exists_degreeAtRegularValue_stiefelRotationFamily_eq`: the degree is
+  $`\pm(1 + (-1)^n)` there.
+* {forward}`TauCeti.abs_degreeAtRegularValue_stiefelRotationFamily_of_even`,
+  {forward}`TauCeti.degreeAtRegularValue_stiefelRotationFamily_of_odd`: it is $`\pm2` for even $`n`
+  and $`0` for odd $`n`.
 
 ## References
 
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, §6.4.2 (proof of Proposition 6.17).
-* J. W. Milnor, *Topology from the Differentiable Viewpoint*, University Press of Virginia, 1965,
+* J. W. Milnor, _Topology from the Differentiable Viewpoint_, University Press of Virginia, 1965,
   §5 (the degree as a signed count of preimages).
 -/
 
@@ -87,8 +95,8 @@ local notation "𝓢" => 𝓘(ℝ, Fin (2 * finrank ℝ E - Nat.choose (2 + 1) 2
 
 /-! ### The derivative -/
 
-/-- Read in `E`, the derivative of the `i`th frame vector `((u₀, u₁), z) ↦ uᵢ` sends a tangent
-vector `(t, c)` to the `i`th vector of `t`, read in `Fin 2 → E`. -/
+/-- Read in {lean}`E`, the derivative of the {lean}`i`th frame vector $`((u_0, u_1), z) \mapsto u_i`
+sends a tangent vector $`(t, c)` to the {lean}`i`th vector of $`t`, read in {lean}`Fin 2 → E`. -/
 theorem mvfderiv_stiefel_coe_fst_apply (x : stiefel E 2 × sphere (0 : ℂ) 1)
     (p : TangentSpace ((𝓢).prod (𝓡 1)) x) (i : Fin 2) :
     mvfderiv ((𝓢).prod (𝓡 1)) (fun y : stiefel E 2 × sphere (0 : ℂ) 1 ↦ (y.1 : Fin 2 → E) i) x p =
@@ -98,8 +106,9 @@ theorem mvfderiv_stiefel_coe_fst_apply (x : stiefel E 2 × sphere (0 : ℂ) 1)
   exact (ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin 2 ↦ E) i).mvfderiv_comp_fst_apply
     (((contMDiff_coe_stiefel E 2 (r := 1)) x.1).mdifferentiableAt one_ne_zero) p
 
-/-- Read in `E`, the derivative of the first component `((u, v), z) ↦ u` of the Stiefel rotation
-family sends a tangent vector `(t, c)` to the first vector of `t`, read in `Fin 2 → E`. -/
+/-- Read in {lean}`E`, the derivative of the first component $`((u, v), z) \mapsto u` of the Stiefel
+rotation family sends a tangent vector $`(t, c)` to the first vector of $`t`, read in
+{lean}`Fin 2 → E`. -/
 theorem mvfderiv_coe_fst_stiefelRotationFamily_apply (x : stiefel E 2 × sphere (0 : ℂ) 1)
     (p : TangentSpace ((𝓢).prod (𝓡 1)) x) :
     mvfderiv ((𝓢).prod (𝓡 1)) (fun y ↦ ((stiefelRotationFamily y).1 : E)) x p =
@@ -110,10 +119,11 @@ theorem mvfderiv_coe_fst_stiefelRotationFamily_apply (x : stiefel E 2 × sphere 
   rw [hf]
   exact mvfderiv_stiefel_coe_fst_apply x p 0
 
-/-- **The derivative of the Stiefel rotation family.** Read in `E`, the derivative of the second
-component `((u, v), z) ↦ Re z • u + Im z • v` sends a tangent vector `(t, c)` at `((u, v), z)` to
-`Re γ • u + Im γ • v + Re z • a + Im z • b`, where `(a, b)` is `t` read in `Fin 2 → E` and `γ` is
-`c` read in `ℂ`. -/
+/-- *The derivative of the Stiefel rotation family.* Read in {lean}`E`, the derivative of the second
+component $`((u, v), z) \mapsto \operatorname{Re} z \cdot u + \operatorname{Im} z \cdot v` sends a
+tangent vector $`(t, c)` at $`((u, v), z)` to
+$`\operatorname{Re} \gamma \cdot u + \operatorname{Im} \gamma \cdot v + \operatorname{Re} z \cdot a + \operatorname{Im} z \cdot b`,
+where $`(a, b)` is $`t` read in {lean}`Fin 2 → E` and $`\gamma` is $`c` read in $`\mathbb{C}`. -/
 theorem mvfderiv_coe_snd_stiefelRotationFamily_apply (x : stiefel E 2 × sphere (0 : ℂ) 1)
     (p : TangentSpace ((𝓢).prod (𝓡 1)) x) :
     mvfderiv ((𝓢).prod (𝓡 1)) (fun y ↦ ((stiefelRotationFamily y).2 : E)) x p =
@@ -150,8 +160,8 @@ theorem mvfderiv_coe_snd_stiefelRotationFamily_apply (x : stiefel E 2 × sphere 
   simp only [Complex.reCLM_apply, Complex.imCLM_apply]
   abel
 
-/-- At a point `((u, v), z)` with `Im z ≠ 0`, the derivative of the Stiefel rotation family is
-injective. -/
+/-- At a point $`((u, v), z)` with $`\operatorname{Im} z \ne 0`, the derivative of the Stiefel
+rotation family is injective. -/
 theorem injective_mfderiv_stiefelRotationFamily {x : stiefel E 2 × sphere (0 : ℂ) 1}
     (hx : (x.2 : ℂ).im ≠ 0) :
     Function.Injective
@@ -220,8 +230,8 @@ theorem injective_mfderiv_stiefelRotationFamily {x : stiefel E 2 × sphere (0 : 
   rw [map_zero]
   exact Prod.ext ht hc
 
-/-- At a point `((u, v), z)` with `Im z ≠ 0`, the derivative of the Stiefel rotation family is
-invertible. -/
+/-- At a point $`((u, v), z)` with $`\operatorname{Im} z \ne 0`, the derivative of the Stiefel
+rotation family is invertible. -/
 theorem isInvertible_mfderiv_stiefelRotationFamily {x : stiefel E 2 × sphere (0 : ℂ) 1}
     (hx : (x.2 : ℂ).im ≠ 0) :
     (mfderiv ((𝓢).prod (𝓡 1)) ((𝓡 (n + 1)).prod (𝓡 (n + 1))) stiefelRotationFamily
@@ -231,8 +241,8 @@ theorem isInvertible_mfderiv_stiefelRotationFamily {x : stiefel E 2 × sphere (0
     finrank_euclideanSpace_fin]
   ring
 
-/-- Every point `(u, q)` of `Sⁿ⁺¹ × Sⁿ⁺¹` with `q ≠ ±u` is a regular value of the Stiefel
-rotation family. -/
+/-- Every point $`(u, q)` of $`S^{n+1} \times S^{n+1}` with $`q \ne \pm u` is a regular value of the
+Stiefel rotation family. -/
 theorem isRegularValue_stiefelRotationFamily {y : sphere (0 : E) 1 × sphere (0 : E) 1}
     (hy : y.2 ≠ y.1) (hy' : y.2 ≠ -y.1) :
     IsRegularValue ((𝓢).prod (𝓡 1)) ((𝓡 (n + 1)).prod (𝓡 (n + 1))) stiefelRotationFamily y := by
@@ -244,8 +254,8 @@ theorem isRegularValue_stiefelRotationFamily {y : sphere (0 : E) 1 × sphere (0 
 
 /-! ### Orientation signs -/
 
-/-- The orientation sign of the involution `((u, v), z) ↦ ((u, -v), conj z)` is `(-1)ⁿ`: the
-frame reflection has sign `(-1)ⁿ⁺¹` and conjugation reverses `S¹`. -/
+/-- The orientation sign of the involution $`((u, v), z) \mapsto ((u, -v), \operatorname{conj}(z))`
+is $`(-1)^n`: the frame reflection has sign $`(-1)^{n+1}` and conjugation reverses $`S^1`. -/
 theorem orientationSign_stiefelRotationInvolution
     (O : _root_.Orientation ℝ (Fin 2 → E) (Fin (2 * n + 4)))
     (x : stiefel E 2 × sphere (0 : ℂ) 1) :
@@ -268,12 +278,14 @@ theorem orientationSign_stiefelRotationInvolution
 
 /-! ### The degree -/
 
-/-- **The degree of the Stiefel rotation family.** At every point `(u, q)` of `Sⁿ⁺¹ × Sⁿ⁺¹` with
-`q ≠ ±u`, a regular value (`TauCeti.isRegularValue_stiefelRotationFamily`), the Stiefel rotation
-family `T¹Sⁿ⁺¹ × S¹ → Sⁿ⁺¹ × Sⁿ⁺¹` has degree `±(1 + (-1)ⁿ)` for the normal orientation
-`O.stiefelTwoOrientation` of `T¹Sⁿ⁺¹`, the standard orientation of `S¹`, and any orientation of the
-target. The two preimages of `(u, q)` are exchanged by an involution of orientation sign `(-1)ⁿ`
-that leaves the map unchanged, so they contribute `s` and `(-1)ⁿ s` with `s = ±1`. -/
+/-- *The degree of the Stiefel rotation family.* At every point $`(u, q)` of
+$`S^{n+1} \times S^{n+1}` with $`q \ne \pm u`, a regular value
+({name}`TauCeti.isRegularValue_stiefelRotationFamily`), the Stiefel rotation family
+$`T^1S^{n+1} \times S^1 \to S^{n+1} \times S^{n+1}` has degree $`\pm(1 + (-1)^n)` for the normal
+orientation {lean}`O.stiefelTwoOrientation` of $`T^1S^{n+1}`, the standard orientation of $`S^1`,
+and any orientation of the target. The two preimages of $`(u, q)` are exchanged by an involution of
+orientation sign $`(-1)^n` that leaves the map unchanged, so they contribute $`s` and $`(-1)^n s`
+with $`s = \pm1`. -/
 theorem exists_degreeAtRegularValue_stiefelRotationFamily_eq
     (O : _root_.Orientation ℝ (Fin 2 → E) (Fin (2 * n + 4)))
     (o : Manifold.Orientation ((𝓡 (n + 1)).prod (𝓡 (n + 1)))
@@ -317,8 +329,9 @@ theorem exists_degreeAtRegularValue_stiefelRotationFamily_eq
   rw [Finset.mem_insert, Finset.mem_singleton,
     stiefelRotationFamily_eq_iff_eq_or_eq_stiefelRotationInvolution hxim.ne']
 
-/-- For even `n`, the Stiefel rotation family `T¹Sⁿ⁺¹ × S¹ → Sⁿ⁺¹ × Sⁿ⁺¹` has degree `±2` at
-every point `(u, q)` with `q ≠ ±u`. -/
+/-- For even {lean}`n`, the Stiefel rotation family
+$`T^1S^{n+1} \times S^1 \to S^{n+1} \times S^{n+1}` has degree $`\pm2` at every point $`(u, q)` with
+$`q \ne \pm u`. -/
 theorem abs_degreeAtRegularValue_stiefelRotationFamily_of_even (hn : Even n)
     (O : _root_.Orientation ℝ (Fin 2 → E) (Fin (2 * n + 4)))
     (o : Manifold.Orientation ((𝓡 (n + 1)).prod (𝓡 (n + 1)))
@@ -330,8 +343,9 @@ theorem abs_degreeAtRegularValue_stiefelRotationFamily_of_even (hn : Even n)
   rw [h, hn.neg_one_pow]
   rcases hs with rfl | rfl <;> norm_num
 
-/-- For odd `n`, the Stiefel rotation family `T¹Sⁿ⁺¹ × S¹ → Sⁿ⁺¹ × Sⁿ⁺¹` has degree `0` at every
-point `(u, q)` with `q ≠ ±u`. -/
+/-- For odd {lean}`n`, the Stiefel rotation family
+$`T^1S^{n+1} \times S^1 \to S^{n+1} \times S^{n+1}` has degree $`0` at every point $`(u, q)` with
+$`q \ne \pm u`. -/
 theorem degreeAtRegularValue_stiefelRotationFamily_of_odd (hn : Odd n)
     (O : _root_.Orientation ℝ (Fin 2 → E) (Fin (2 * n + 4)))
     (o : Manifold.Orientation ((𝓡 (n + 1)).prod (𝓡 (n + 1)))

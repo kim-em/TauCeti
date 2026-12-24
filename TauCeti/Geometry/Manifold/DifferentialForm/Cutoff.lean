@@ -10,30 +10,33 @@ public import TauCeti.Geometry.Manifold.DifferentialForm.Pullback.Smooth
 public import Mathlib.Geometry.Manifold.PartitionOfUnity
 import TauCeti.Geometry.Manifold.DifferentialForm.Pullback.LocalDiffeomorph
 import TauCeti.Geometry.Manifold.PartitionOfUnity.Compact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cutting off a differential form that is regular on an open set
 
-Let `φ` be a differential form on a finite-dimensional Hausdorff σ-compact manifold, which is a
-`C^n` section of the bundle of forms at every point of an open set `U`, and let `K ⊆ U` be closed.
-Multiplying `φ` by a smooth function equal to one near `K` and to zero near the complement of `U`
-gives a globally `C^n` form that agrees with `φ` near `K` and vanishes near the complement of `U`
-(`TauCeti.RoughForm.exists_isSmoothForm_eventuallyEq_nhdsSet`).
+Let $`\varphi` be a differential form on a finite-dimensional Hausdorff σ-compact manifold, which is
+a $`C^n` section of the bundle of forms at every point of an open set $`U`, and let $`K \subseteq U`
+be closed. Multiplying $`\varphi` by a smooth function equal to one near $`K` and to zero near the
+complement of $`U` gives a globally $`C^n` form that agrees with $`\varphi` near $`K` and vanishes
+near the complement of $`U` ({forward}`TauCeti.RoughForm.exists_isSmoothForm_eventuallyEq_nhdsSet`).
 
 This applies for instance to a form only defined, or only regular, away from a closed set, such
-as the logarithmic derivative `dlog u` of a function `u` away from its zeros.
+as the logarithmic derivative $`\operatorname{dlog}(u)` of a function $`u` away from its zeros.
 
-In the same way a smooth form `α` on an open subset `U` of a finite-dimensional Hausdorff
-manifold, not necessarily σ-compact, agrees near any point of `U` with the restriction to `U` of
-a smooth form on the whole manifold
-(`TauCeti.SmoothForm.exists_eventually_mpullback_subtype_val_eq`): extend `α` by zero after
-multiplying it by a smooth function equal to one near the point and supported in `U`. This lets
-statements about forms that are local near a point be transported from an open subset to the
+In the same way a smooth form $`\alpha` on an open subset $`U` of a finite-dimensional Hausdorff
+manifold, not necessarily σ-compact, agrees near any point of $`U` with the restriction to $`U` of a
+smooth form on the whole manifold
+({forward}`TauCeti.SmoothForm.exists_eventually_mpullback_subtype_val_eq`): extend $`\alpha` by zero
+after multiplying it by a smooth function equal to one near the point and supported in $`U`. This
+lets statements about forms that are local near a point be transported from an open subset to the
 ambient manifold.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, second edition, Chapter 2 (smooth bump
+* J. M. Lee, _Introduction to Smooth Manifolds_, second edition, Chapter 2 (smooth bump
   functions).
 -/
 
@@ -51,9 +54,9 @@ variable {E H M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M] [NormedAddCommGroup F] [NormedSpace ℝ F]
   {k : ℕ}
 
-/-- **Cutting off a form.** A form `φ` which is a `C^n` section at every point of an open set `U`
-agrees near a closed set `K ⊆ U` with a globally `C^n` form vanishing near the complement of
-`U`. -/
+/-- *Cutting off a form.* A form {lean}`φ` which is a $`C^n` section at every point of an open set
+{lean}`U` agrees near a closed set $`K \subseteq U` with a globally $`C^n` form vanishing near the
+complement of {lean}`U`. -/
 theorem exists_isSmoothForm_eventuallyEq_nhdsSet {n : ℕ∞} {φ : RoughForm I M F k}
     {U K : Set M} (hU : IsOpen U) (hK : IsClosed K) (hKU : K ⊆ U)
     (hφ : ∀ x ∈ U, ContMDiffAt I (I.prod 𝓘(ℝ, E [⋀^Fin k]→L[ℝ] F)) n
@@ -84,9 +87,9 @@ variable {E H M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   [IsManifold I ∞ M] [T2Space M] [NormedAddCommGroup F] [NormedSpace ℝ F] {k : ℕ}
 
 open TopologicalSpace in
-/-- **A form on an open subset is locally the restriction of a global form.** A smooth form `α`
-on an open subset `U` agrees near any point `x` of `U` with the restriction to `U` of some smooth
-form on `M`. -/
+/-- *A form on an open subset is locally the restriction of a global form.* A smooth form {lean}`α`
+on an open subset {lean}`U` agrees near any point {lean}`x` of {lean}`U` with the restriction to
+{lean}`U` of some smooth form on {lean}`M`. -/
 theorem exists_eventually_mpullback_subtype_val_eq {U : Opens M} (α : SmoothForm I U F k)
     (x : U) :
     ∃ ψ : SmoothForm I M F k, ∀ᶠ y in 𝓝 x,

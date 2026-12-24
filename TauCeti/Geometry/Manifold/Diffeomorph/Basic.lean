@@ -13,37 +13,40 @@ import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 
 -- Access the constructor only to supply its missing public characterization.
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Differentials of diffeomorphisms
 
 The differentials of a diffeomorphism and its inverse undo each other, so the differential is
 nonzero exactly where the tangent space is nontrivial, pulls back only the zero covector to zero
-(`Diffeomorph.comp_mfderiv_eq_zero_iff`), pulls back covectors bijectively
-(`Diffeomorph.comp_mfderiv_bijective`), and undoes the pullback of vector fields along the
-diffeomorphism. Pulling vector fields back is functorial on diffeomorphisms: pulling back along
-`h` and along `h⁻¹` are inverse operations (`Diffeomorph.mpullback_symm_mpullback`,
-`Diffeomorph.mpullback_mpullback_symm`), and pulling back along a composite is pulling back along
-each factor in turn (`Diffeomorph.mpullback_trans`). These are the global forms, for
-diffeomorphisms, of Mathlib's pointwise chain rules `VectorField.mpullbackWithin_comp_of_left` and
-`VectorField.mpullbackWithin_comp_of_right`.
-Differentiability at a point is also preserved by postcomposition with a diffeomorphism, so the
-chain rule for postcomposition holds without differentiability assumptions (both for `mfderiv`
-and for vector-valued maps via `Diffeomorph.mvfderiv_diffeomorph_comp`), including for maps
-intertwined by diffeomorphisms near a point, injectivity of the differential is preserved by
-postcomposition, and the tangent images of a map, the ranges of its differentials, are mapped by
-the differential under postcomposition. (The corresponding precomposition results hold more
-generally for local diffeomorphisms in `TauCeti.Geometry.Manifold.LocalDiffeomorph.Composition`.)
-These facts support inverse isometries, calibrated immersions, and transport of curve
-differentiability through diffeomorphisms. The underlying equivalence and function of a
-diffeomorphism viewed as a partial diffeomorphism are also characterized, for composition with
-partial coordinates, and pulling back a `C^m` maximal-atlas chart along a `C^n` diffeomorphism
-(`m ≤ n`) preserves membership in the maximal `C^m` atlas (`Diffeomorph.trans_mem_maximalAtlas`,
-`Diffeomorph.trans_mem_maximalAtlas_iff`).
-The linear map underlying the differential of a diffeomorphism viewed as a linear equivalence
-(`Diffeomorph.mfderivToContinuousLinearEquiv_toLinearMap`) is the differential. A diffeomorphism
-that is the `k`-th iterate of `f` has the `k`-th iterate of `f⁻¹` as its inverse
-(`Diffeomorph.coe_symm_eq_iterate`).
+({forward}`Diffeomorph.comp_mfderiv_eq_zero_iff`), pulls back covectors bijectively
+({forward}`Diffeomorph.comp_mfderiv_bijective`), and undoes the pullback of vector fields along the
+diffeomorphism. Pulling vector fields back is functorial on diffeomorphisms: pulling back along $`h`
+and along $`h^{-1}` are inverse operations ({forward}`Diffeomorph.mpullback_symm_mpullback`,
+{forward}`Diffeomorph.mpullback_mpullback_symm`), and pulling back along a composite is pulling back
+along each factor in turn ({forward}`Diffeomorph.mpullback_trans`). These are the global forms, for
+diffeomorphisms, of Mathlib's pointwise chain rules {name}`VectorField.mpullbackWithin_comp_of_left`
+and {name}`VectorField.mpullbackWithin_comp_of_right`. Differentiability at a point is also
+preserved by postcomposition with a diffeomorphism, so the chain rule for postcomposition holds
+without differentiability assumptions (both for {name}`mfderiv` and for vector-valued maps via
+{forward}`Diffeomorph.mvfderiv_diffeomorph_comp`), including for maps intertwined by diffeomorphisms
+near a point, injectivity of the differential is preserved by postcomposition, and the tangent
+images of a map, the ranges of its differentials, are mapped by the differential under
+postcomposition. (The corresponding precomposition results hold more generally for local
+diffeomorphisms in {module}`TauCeti.Geometry.Manifold.LocalDiffeomorph.Composition`.) These facts
+support inverse isometries, calibrated immersions, and transport of curve differentiability through
+diffeomorphisms. The underlying equivalence and function of a diffeomorphism viewed as a partial
+diffeomorphism are also characterized, for composition with partial coordinates, and pulling back a
+$`C^m` maximal-atlas chart along a $`C^n` diffeomorphism ($`m \le n`) preserves membership in the
+maximal $`C^m` atlas ({forward}`Diffeomorph.trans_mem_maximalAtlas`,
+{forward}`Diffeomorph.trans_mem_maximalAtlas_iff`). The linear map underlying the differential of a
+diffeomorphism viewed as a linear equivalence
+({forward}`Diffeomorph.mfderivToContinuousLinearEquiv_toLinearMap`) is the differential. A
+diffeomorphism that is the $`k`-th iterate of $`f` has the $`k`-th iterate of $`f^{-1}` as its
+inverse ({forward}`Diffeomorph.coe_symm_eq_iterate`).
 -/
 
 public section
@@ -67,8 +70,8 @@ namespace Diffeomorph
 theorem symm_symm (h : M ≃ₘ^n⟮I, J⟯ N) : h.symm.symm = h :=
   Diffeomorph.ext fun _ ↦ rfl
 
-/-- If a diffeomorphism `g` is the `k`-th iterate of `f`, its inverse is the `k`-th iterate of
-`f⁻¹`. -/
+/-- If a diffeomorphism {lean}`g` is the {lean}`k`-th iterate of {lean}`f`, its inverse is the
+{lean}`k`-th iterate of $`f^{-1}`. -/
 theorem coe_symm_eq_iterate {f g : M ≃ₘ^n⟮I, I⟯ M} {k : ℕ} (hg : ⇑g = (⇑f)^[k]) :
     ⇑g.symm = (⇑f.symm)^[k] := by
   funext x
@@ -82,11 +85,12 @@ theorem toPartialDiffeomorph_toPartialEquiv (h : M ≃ₘ^n⟮I, J⟯ N) :
     h.toPartialDiffeomorph.toPartialEquiv = h.toEquiv.toPartialEquiv := (rfl)
 
 /-- A diffeomorphism viewed as a partial diffeomorphism has the diffeomorphism as its function.
-Not a simp lemma: `toPartialDiffeomorph_toPartialEquiv` already lets simp prove it. -/
+Not a simp lemma: {name}`toPartialDiffeomorph_toPartialEquiv` already lets simp prove it. -/
 theorem coe_toPartialDiffeomorph (h : M ≃ₘ^n⟮I, J⟯ N) : ⇑h.toPartialDiffeomorph = h := (rfl)
 
-/-- Pulling back a chart `φ` of the maximal `C^m` atlas of `N'` along a `C^n` diffeomorphism
-`h : M ≃ₘ^n⟮I, I⟯ N'` (`m ≤ n`) produces a chart of the maximal `C^m` atlas of `M`. -/
+/-- Pulling back a chart {lean}`φ` of the maximal $`C^m` atlas of {lean}`N'` along a $`C^n`
+diffeomorphism {lean}`h : M ≃ₘ^n⟮I, I⟯ N'` ($`m \le n`) produces a chart of the maximal $`C^m` atlas
+of {lean}`M`. -/
 theorem trans_mem_maximalAtlas {N' : Type*} [TopologicalSpace N'] [ChartedSpace H N']
     {m : ℕ∞ω} [IsManifold I m M] (h : M ≃ₘ^n⟮I, I⟯ N') (hm : m ≤ n)
     {φ : OpenPartialHomeomorph N' H} (hφ : φ ∈ IsManifold.maximalAtlas I m N') :
@@ -97,8 +101,9 @@ theorem trans_mem_maximalAtlas {N' : Type*} [TopologicalSpace N'] [ChartedSpace 
     (h.symm.contMDiff.of_le hm).comp_contMDiffOn
       ((contMDiffOn_symm_of_mem_maximalAtlas hφ).mono Set.inter_subset_left)⟩
 
-/-- Pulling back `φ` along a `C^n` diffeomorphism `h : M ≃ₘ^n⟮I, I⟯ N'` (`m ≤ n`) produces a chart
-of the maximal `C^m` atlas of `M` iff `φ` lies in the maximal `C^m` atlas of `N'`. -/
+/-- Pulling back {lean}`φ` along a $`C^n` diffeomorphism {lean}`h : M ≃ₘ^n⟮I, I⟯ N'` ($`m \le n`)
+produces a chart of the maximal $`C^m` atlas of {lean}`M` iff {lean}`φ` lies in the maximal $`C^m`
+atlas of {lean}`N'`. -/
 theorem trans_mem_maximalAtlas_iff {N' : Type*} [TopologicalSpace N'] [ChartedSpace H N']
     {m : ℕ∞ω} [IsManifold I m M] [IsManifold I m N'] (h : M ≃ₘ^n⟮I, I⟯ N') (hm : m ≤ n)
     {φ : OpenPartialHomeomorph N' H} :
@@ -132,8 +137,8 @@ theorem mfderiv_symm_apply_mfderiv_apply (h : M ≃ₘ^n⟮I, J⟯ N) (hn : n �
   rw [h.symm_symm, h.symm_apply_apply] at hh
   exact hh
 
-/-- The differential of a diffeomorphism at `x` is nonzero exactly when the tangent space at `h x`
-is nontrivial. -/
+/-- The differential of a diffeomorphism at {lean}`x` is nonzero exactly when the tangent space at
+{lean}`h x` is nontrivial. -/
 theorem mfderiv_ne_zero_iff (h : M ≃ₘ^n⟮I, J⟯ N) (hn : n ≠ 0) {x : M} :
     mfderiv I J h x ≠ 0 ↔ Nontrivial (TangentSpace J (h x)) := by
   refine ⟨fun h0 ↦ ?_, fun _ h0 ↦ ?_⟩
@@ -160,15 +165,15 @@ theorem comp_mfderiv_eq_zero_iff {G : Type*} [TopologicalSpace G] [AddCommMonoid
   exact (congrArg ξ (h.mfderiv_apply_mfderiv_symm_apply hn x v)).symm.trans h'
 
 /-- Pulling covectors back along the differential of a diffeomorphism is a bijection from the
-covectors at `h x` to the covectors at `x`. -/
+covectors at {lean}`h x` to the covectors at {lean}`x`. -/
 theorem comp_mfderiv_bijective {G : Type*} [TopologicalSpace G] [AddCommMonoid G]
     [Module 𝕜 G] (h : M ≃ₘ^n⟮I, J⟯ N) (hn : n ≠ 0) (x : M) :
     Function.Bijective fun ξ : TangentSpace J (h x) →L[𝕜] G ↦ ξ.comp (mfderiv I J h x) :=
   ((h.mfderivToContinuousLinearEquiv hn x).symm.arrowCongrEquiv
     (ContinuousLinearEquiv.refl 𝕜 G)).bijective
 
-/-- The differential of a diffeomorphism maps the pullback of a vector field at `x` to the value
-of the field at `h x`. -/
+/-- The differential of a diffeomorphism maps the pullback of a vector field at {lean}`x` to the
+value of the field at {lean}`h x`. -/
 @[simp]
 theorem mfderiv_apply_mpullback (h : M ≃ₘ^n⟮I, J⟯ N) (hn : n ≠ 0) (V : Π y : N, TangentSpace J y)
     (x : M) : mfderiv I J h x (VectorField.mpullback I J h V x) = V (h x) :=
@@ -276,9 +281,9 @@ variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace 𝕜 E']
   {G' : Type*} [TopologicalSpace G'] {L : ModelWithCorners 𝕜 F' G'}
   {Q : Type*} [TopologicalSpace Q] [ChartedSpace G' Q]
 
-/-- **Chain rule for postcomposition with a diffeomorphism.** The differential of `h ∘ f` at `x`
-is `dh ∘ df`. No differentiability of `f` is assumed: when `f` is not differentiable at `x`,
-neither is `h ∘ f`, and both sides are zero. -/
+/-- *Chain rule for postcomposition with a diffeomorphism.* The differential of $`h \circ f` at
+{lean}`x` is $`dh \circ df`. No differentiability of {lean}`f` is assumed: when {lean}`f` is not
+differentiable at {lean}`x`, neither is $`h \circ f`, and both sides are zero. -/
 theorem mfderiv_diffeomorph_comp (h : M ≃ₘ^n⟮I, J⟯ N) (hn : n ≠ 0) (f : P → M) (x : P) :
     mfderiv K J (h ∘ f) x = (mfderiv I J h (f x)).comp (mfderiv K I f x) := by
   by_cases hf : MDifferentiableAt K I f x
@@ -288,10 +293,10 @@ theorem mfderiv_diffeomorph_comp (h : M ≃ₘ^n⟮I, J⟯ N) (hn : n ≠ 0) (f 
     rw [mfderiv_zero_of_not_mdifferentiableAt hf, mfderiv_zero_of_not_mdifferentiableAt hhf,
       ContinuousLinearMap.comp_zero]
 
-/-- **Chain rule for postcomposition with a normed-space diffeomorphism.** For a map `f` from a
-manifold to `E`, the derivative of `h ∘ f` at `x`, read in `F`, is `Dh(f x) ∘ df`. No
-differentiability of `f` is assumed: when `f` is not differentiable at `x`, neither is `h ∘ f`,
-and both sides vanish. -/
+/-- *Chain rule for postcomposition with a normed-space diffeomorphism.* For a map {lean}`f` from a
+manifold to {lean}`E`, the derivative of $`h \circ f` at {lean}`x`, read in {lean}`F`, is
+$`Dh(f(x)) \circ df`. No differentiability of {lean}`f` is assumed: when {lean}`f` is not
+differentiable at {lean}`x`, neither is $`h \circ f`, and both sides vanish. -/
 theorem mvfderiv_diffeomorph_comp (h : E ≃ₘ^n⟮𝓘(𝕜, E), 𝓘(𝕜, F)⟯ F) (hn : n ≠ 0)
     (f : P → E) (x : P) :
     mvfderiv K (h ∘ f) x = (fderiv 𝕜 h (f x)).comp (mvfderiv K f x) := by
@@ -305,16 +310,17 @@ theorem mvfderiv_diffeomorph_comp (h : E ≃ₘ^n⟮𝓘(𝕜, E), 𝓘(𝕜, F)
       TauCeti.mvfderiv_eq_zero_iff.mpr (mfderiv_zero_of_not_mdifferentiableAt hhf),
       ContinuousLinearMap.comp_zero]
 
-/-- The linear equivalence `Diffeomorph.mfderivToContinuousLinearEquiv` acts on tangent vectors
-by the differential. -/
+/-- The linear equivalence {name}`Diffeomorph.mfderivToContinuousLinearEquiv` acts on tangent
+vectors by the differential. -/
 @[simp]
 theorem mfderivToContinuousLinearEquiv_apply (h : M ≃ₘ^n⟮I, J⟯ N) (hn : n ≠ 0) (x : M)
     (v : TangentSpace I x) : h.mfderivToContinuousLinearEquiv hn x v = mfderiv I J h x v := by
   rw [← ContinuousLinearEquiv.coe_coe, h.mfderivToContinuousLinearEquiv_coe hn]
 
-/-- **Chain rule for a square of diffeomorphisms.** If `h' ∘ f` and `g ∘ h` agree near `x`, for
-diffeomorphisms `h` and `h'`, then `dg_(h x) ∘ dh_x = dh'_(f x) ∘ df_x`. This covers conjugation by
-a diffeomorphism, `h' = h`. No differentiability of `f` or `g` is assumed. -/
+/-- *Chain rule for a square of diffeomorphisms.* If $`h' \circ f` and $`g \circ h` agree near
+{lean}`x`, for diffeomorphisms {lean}`h` and {lean}`h'`, then
+$`dg_{h x} \circ dh_x = dh'_{f x} \circ df_x`. This covers conjugation by a diffeomorphism,
+$`h' = h`. No differentiability of {lean}`f` or {lean}`g` is assumed. -/
 theorem mfderiv_apply_mfderiv_of_comp_eventuallyEq (h : M ≃ₘ^n⟮I, J⟯ N)
     {h' : P ≃ₘ^n⟮K, L⟯ Q} (hn : n ≠ 0) {f : M → P} {g : N → Q} {x : M}
     (hfg : h' ∘ f =ᶠ[𝓝 x] g ∘ h) (v : TangentSpace I x) :
@@ -325,10 +331,10 @@ theorem mfderiv_apply_mfderiv_of_comp_eventuallyEq (h : M ≃ₘ^n⟮I, J⟯ N)
   simp only [h₁, h₂, ContinuousLinearMap.comp_apply] at h₃
   exact h₃.symm
 
-/-- Postcomposition with a diffeomorphism maps tangent images by its differential: the range of
-the differential of `h ∘ f` at `x` is the image of the range of the differential of `f` under the
-linear equivalence `dh`, `Diffeomorph.mfderivToContinuousLinearEquiv`.
-No differentiability of `f` is assumed. -/
+/-- Postcomposition with a diffeomorphism maps tangent images by its differential: the range of the
+differential of $`h \circ f` at {lean}`x` is the image of the range of the differential of {lean}`f`
+under the linear equivalence $`dh`, {name}`Diffeomorph.mfderivToContinuousLinearEquiv`. No
+differentiability of {lean}`f` is assumed. -/
 theorem range_mfderiv_diffeomorph_comp (h : M ≃ₘ^n⟮I, J⟯ N) (hn : n ≠ 0) (f : P → M) (x : P) :
     LinearMap.range (mfderiv K J (h ∘ f) x).toLinearMap =
       (LinearMap.range (mfderiv K I f x).toLinearMap).map
@@ -337,7 +343,7 @@ theorem range_mfderiv_diffeomorph_comp (h : M ≃ₘ^n⟮I, J⟯ N) (hn : n ≠ 
     h.mfderivToContinuousLinearEquiv_toLinearMap hn]
 
 /-- Postcomposition with a diffeomorphism preserves injectivity of the differential at the point.
-No differentiability of `f` is assumed. -/
+No differentiability of {lean}`f` is assumed. -/
 theorem mfderiv_diffeomorph_comp_injective_iff (h : M ≃ₘ^n⟮I, J⟯ N) (hn : n ≠ 0) {f : P → M}
     {x : P} :
     Function.Injective (mfderiv K J (h ∘ f) x) ↔ Function.Injective (mfderiv K I f x) := by

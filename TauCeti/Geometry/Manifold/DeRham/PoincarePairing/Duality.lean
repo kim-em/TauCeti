@@ -12,39 +12,46 @@ public import TauCeti.Geometry.Manifold.MayerVietoris
 public import TauCeti.Geometry.Manifold.Orientation.Pullback
 public import TauCeti.Geometry.Manifold.Orientation.OpenSubset
 public import TauCeti.Geometry.Manifold.ContMDiff.Atlas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Poincaré duality
 
-Let `M` be an oriented boundaryless Hausdorff σ-compact smooth manifold of finite dimension
-`n = k + l`; `M` need not be compact. The Poincaré pairing
-`H^k_dR(M) → (H^l_c(M))^*`, `[φ] ↦ ([ψ] ↦ ∫_M φ ∧ ψ)` (`TauCeti.poincarePairing`), is a linear
-isomorphism (`TauCeti.bijective_poincarePairing`).
+Let $`M` be an oriented boundaryless Hausdorff σ-compact smooth manifold of finite dimension
+$`n = k + l`; $`M` need not be compact. The Poincaré pairing
+$`H^k_{\mathrm{dR}}(M) \to (H^l_c(M))^*`,
+$`[\varphi] \mapsto ([\psi] \mapsto \int_M \varphi \land \psi)` ({name}`TauCeti.poincarePairing`),
+is a linear isomorphism ({forward}`TauCeti.bijective_poincarePairing`).
 
 The proof is Mayer–Vietoris induction over convex chart domains
-(`TauCeti.mayerVietoris_induction_extChartAt`), applied to the property of an open subset that the
-pairing is bijective on it in all complementary degrees:
+({name}`TauCeti.mayerVietoris_induction_extChartAt`), applied to the property of an open subset that
+the pairing is bijective on it in all complementary degrees:
 
 * it holds on the empty set, a union of the empty family;
-* on a convex chart domain `(chartAt H x).source ∩ (extChartAt I x)⁻¹' C`, the extended chart is
-  a diffeomorphism onto `C ∩ interior (range I)` (all points of `M` being interior points), an
-  open convex subset of the model space, on which duality holds
-  (`StarConvex.bijective_poincarePairing`); duality transfers along diffeomorphisms
-  preserving orientation (`TauCeti.bijective_poincarePairing_iff_of_diffeomorph`), since they
-  intertwine the pairings (`TauCeti.poincarePairing_map_map`);
-* it passes from `U`, `V` and `U ∩ V` to `U ∪ V` by the five lemma
-  (`TauCeti.bijective_poincarePairing_sup`), and to countable disjoint unions
-  (`TauCeti.bijective_poincarePairing_iSup_of_pairwise_disjoint`).
+* on a convex chart domain
+  $`\operatorname{chartAt}(H, x).\mathrm{source} \cap \operatorname{extChartAt}(I, x)^{-1}(C)`, the
+  extended chart is a diffeomorphism onto
+  $`C \cap \operatorname{interior}(\operatorname{range}(I))` (all points of $`M` being interior
+  points), an open convex subset of the model space, on which duality holds
+  ({name}`StarConvex.bijective_poincarePairing`); duality transfers along diffeomorphisms preserving
+  orientation ({name}`TauCeti.bijective_poincarePairing_iff_of_diffeomorph`), since they intertwine
+  the pairings ({name}`TauCeti.poincarePairing_map_map`);
+* it passes from $`U`, $`V` and $`U \cap V` to $`U \cup V` by the five lemma
+  ({name}`TauCeti.bijective_poincarePairing_sup`), and to countable disjoint unions
+  ({name}`TauCeti.bijective_poincarePairing_iSup_of_pairwise_disjoint`).
 
 ## Main results
 
-* `TauCeti.bijective_poincarePairing`: **Poincaré duality**, `H^k_dR(M) ≃ (H^l_c(M))^*`.
+* {forward}`TauCeti.bijective_poincarePairing`: *Poincaré duality*,
+  $`H^k_{\mathrm{dR}}(M) \simeq (H^l_c(M))^*`.
 
 ## References
 
-* R. Bott and L. W. Tu, *Differential Forms in Algebraic Topology*, GTM 82, §5 (Poincaré duality
+* R. Bott and L. W. Tu, _Differential Forms in Algebraic Topology_, GTM 82, §5 (Poincaré duality
   by Mayer–Vietoris induction).
-* John M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Problems 18-6 to 18-8 (Poincaré
+* John M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Problems 18-6 to 18-8 (Poincaré
   duality for de Rham cohomology).
 -/
 
@@ -63,10 +70,9 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   [T2Space M] [SigmaCompactSpace M] {k l : ℕ}
 
 omit [SigmaCompactSpace M] in
-/-- **Poincaré duality on a convex chart domain.** On an oriented boundaryless manifold, the
-Poincaré pairing is bijective on a nonempty open subset
-`(chartAt H x).source ∩ (extChartAt I x)⁻¹' C` for a convex open `C` with `C ∩ range I` in the
-target of the chart. -/
+/-- *Poincaré duality on a convex chart domain.* On an oriented boundaryless manifold, the Poincaré
+pairing is bijective on a nonempty open subset {lean}`(chartAt H x).source ∩ (extChartAt I x)⁻¹' C`
+for a convex open {lean}`C` with {lean}`C ∩ range I` in the target of the chart. -/
 private theorem bijective_poincarePairing_of_convex_chart
     (o : Manifold.Orientation I M (Fin (k + l))) (x : M) {C : Set E} {U : Opens M}
     (hC : IsOpen C) (hCc : Convex ℝ C) (hCt : C ∩ range I ⊆ (extChartAt I x).target)
@@ -95,9 +101,10 @@ private theorem bijective_poincarePairing_of_convex_chart
     (Manifold.Orientation.isOrientationPreservingAt_pullback _ _ _ _)).mp
     (((hCc.inter I.convex_range.interior).starConvex hy.2).bijective_poincarePairing hy.2 oC)
 
-/-- **Poincaré duality.** On an oriented boundaryless Hausdorff σ-compact smooth manifold `M` of
-finite dimension `k + l`, with no compactness hypothesis, the Poincaré pairing
-`H^k_dR(M) → (H^l_c(M))^*`, `[φ] ↦ ([ψ] ↦ ∫_M φ ∧ ψ)`, is a linear isomorphism. -/
+/-- *Poincaré duality.* On an oriented boundaryless Hausdorff σ-compact smooth manifold {lean}`M` of
+finite dimension $`k + l`, with no compactness hypothesis, the Poincaré pairing
+$`H^k_{\mathrm{dR}}(M) \to (H^l_c(M))^*`,
+$`[\varphi] \mapsto ([\psi] \mapsto \int_M \varphi \land \psi)`, is a linear isomorphism. -/
 theorem bijective_poincarePairing (o : Manifold.Orientation I M (Fin (k + l))) :
     Bijective (poincarePairing I M o) := by
   have : LocallyCompactSpace H := I.locallyCompactSpace

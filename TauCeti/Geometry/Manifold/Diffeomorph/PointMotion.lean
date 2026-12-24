@@ -10,26 +10,31 @@ public import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
 import TauCeti.Geometry.Manifold.Diffeomorph.Extend
 import TauCeti.Geometry.Manifold.Diffeomorph.Perturbation
 import TauCeti.Geometry.Manifold.ExtChartAt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth families of point motions
 
-Let `M` be a Hausdorff boundaryless `C^n` manifold, `1 ≤ n`, modelled on a finite-dimensional
-real normed space `E`. Near a point `y`, read in the chart at `y`, the maps `p ↦ p + ρ(p) • d`,
-with `ρ` a bump function equal to `1` near `y`, are compactly supported diffeomorphisms of the
-model space carrying the chart point `extChartAt I y y` to `extChartAt I y y + d`. Extended by
-the identity outside the chart they form a family of diffeomorphisms of `M`, indexed by `d ∈ E`
-and depending jointly smoothly on `d` and the point of `M`, carrying `y` to
-`(extChartAt I y).symm (extChartAt I y y + d)` for small `d`, hence to every nearby point.
+Let $`M` be a Hausdorff boundaryless $`C^n` manifold, $`1 \le n`, modelled on a finite-dimensional
+real normed space $`E`. Near a point $`y`, read in the chart at $`y`, the maps
+$`p \mapsto p + \rho(p) \cdot d`, with $`\rho` a bump function equal to $`1` near $`y`, are
+compactly supported diffeomorphisms of the model space carrying the chart point
+$`\operatorname{extChartAt}(I, y, y)` to $`\operatorname{extChartAt}(I, y, y) + d`. Extended by the
+identity outside the chart they form a family of diffeomorphisms of $`M`, indexed by $`d \in E` and
+depending jointly smoothly on $`d` and the point of $`M`, carrying $`y` to
+$`\operatorname{extChartAt}(I, y)^{-1}(\operatorname{extChartAt}(I, y, y) + d)` for small $`d`,
+hence to every nearby point.
 
 ## Main results
 
-* `TauCeti.exists_contMDiff_family_apply_eq`: jointly smooth families of diffeomorphisms
+* {forward}`TauCeti.exists_contMDiff_family_apply_eq`: jointly smooth families of diffeomorphisms
   moving a point to every nearby point.
 
 ## References
 
-* J. W. Milnor, *Topology from the Differentiable Viewpoint* (1965), §4, Homogeneity Lemma.
+* J. W. Milnor, _Topology from the Differentiable Viewpoint_ (1965), §4, Homogeneity Lemma.
 -/
 
 public section
@@ -44,12 +49,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [T2Space M]
   [BoundarylessManifold I M] {n : ℕ∞} [IsManifold I n M]
 
-/-- **Smooth families of point motions.** For `1 ≤ n`, every point `y` of an open set `V` of a
-Hausdorff boundaryless `C^n` manifold `M` has an open neighbourhood `U` with a family `S d`,
-`d ∈ E`, of `C^n` diffeomorphisms of `M`, depending jointly `C^n`-smoothly on `d` and the point of
-`M`, and a map `f : M → E`, continuous on `U`, such that `S (f z)` carries `y` to `z` for every
-`z ∈ U` and `S (f y)` is the identity. Every `S d` fixes each point outside a compact subset `K`
-of `V`. -/
+/-- *Smooth families of point motions.* For $`1 \le n`, every point {lean}`y` of an open set
+{lean}`V` of a Hausdorff boundaryless $`C^n` manifold {lean}`M` has an open neighbourhood $`U` with
+a family $`S(d)`, $`d \in E`, of $`C^n` diffeomorphisms of {lean}`M`, depending jointly
+$`C^n`-smoothly on $`d` and the point of {lean}`M`, and a map $`f : M \to E`, continuous on $`U`,
+such that $`S(f(z))` carries {lean}`y` to $`z` for every $`z \in U` and $`S(f(y))` is the identity.
+Every $`S(d)` fixes each point outside a compact subset $`K` of {lean}`V`. -/
 theorem exists_contMDiff_family_apply_eq (hn : 1 ≤ n) {V : Set M} (hV : IsOpen V) {y : M}
     (hy : y ∈ V) :
     ∃ U : Set M, IsOpen U ∧ y ∈ U ∧ ∃ (K : Set M) (S : E → M ≃ₘ^n⟮I, I⟯ M) (f : M → E),

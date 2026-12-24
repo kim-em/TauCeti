@@ -16,6 +16,9 @@ import TauCeti.Geometry.Manifold.DifferentialForm.Pullback.Chart
 import TauCeti.Geometry.Manifold.ContMDiffMap.Basic
 import TauCeti.Geometry.Manifold.ExtChartAt
 public import TauCeti.Geometry.Manifold.IsManifold.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regularity of differential forms in charts
@@ -26,67 +29,78 @@ regularity needed for exterior differentiation, including within subsets at boun
 
 Conversely, flat regularity of a coordinate expression gives regularity of the section. The
 manifold exterior derivative takes
-`C^p` sections to `C^n` sections whenever `n + 1 ≤ p`, on any manifold of class `C²` over any
+$`C^p` sections to $`C^n` sections whenever $`n + 1 \le p`, on any manifold of class $`C^2` over any
 model with corners.
-In particular it maps smooth `k`-forms to smooth `(k+1)`-forms. A form supported compactly inside
+In particular it maps smooth $`k`-forms to smooth $`(k+1)`-forms. A form supported compactly inside
 a chart extends by zero with the same regularity within the model range, and exterior
 differentiation commutes with this extension.
 
 ## Main declarations
 
-* `TauCeti.RoughForm.contDiffWithinAt_inChartAt`: a `C^n` section has `C^n` chart expressions.
-* `TauCeti.RoughForm.contDiffWithinAt_of_contMDiffWithinAt_modelSpace`: over the model space, a
-  `C^n` section within a set is a `C^n` function within that set.
-* `TauCeti.RoughForm.contDiffWithinAt_inChartAt_of_contDiffWithinAt_inChartAt`: on a `C^(n+1)`
-  manifold, `C^n` regularity of chart expressions transfers between overlapping charts;
-  `TauCeti.RoughForm.contDiffOn_inChartAt_of_contMDiffOn` (for forms `C^n` on an open set),
-  `TauCeti.IsSmoothForm.contDiffOn_inChartAt_interior_target` and
-  `TauCeti.IsSmoothForm.inChartAt_mextDeriv_eq_extDeriv` deduce `ContDiffOn` and ordinary flat
-  `extDeriv` on the interior of any preferred chart target.
-* `TauCeti.contMDiffAt_mpullback_extChartAt`: a flat form that is `C^n` within the model range
-  pulls back along a chart to a `C^n` section.
-* `TauCeti.contMDiffOn_mextDerivWithin`, `TauCeti.isSmoothBundleForm_mextDeriv`,
-  `TauCeti.isSmoothForm_mextDeriv`: the exterior derivative lowers regularity by one.
-* `TauCeti.mextDeriv_mem_smoothBundleForms`: the exterior derivative preserves smooth forms.
-* `TauCeti.exists_mextDeriv_eq_of_forall_eventuallyEq_add_const`: a global function which near
-  every point differs by a constant from a local primitive of a `1`-form is itself a primitive.
-* `TauCeti.mextDerivₗ`: the exterior derivative as a linear map on smooth fixed-coefficient forms,
-  which vanishes in degrees at least the dimension (`TauCeti.mem_ker_mextDerivₗ_of_finrank_le`).
-* `TauCeti.contMDiffAt_ofFunction_iff`, `TauCeti.isSmoothForm_ofFunction_iff`: the `0`-form of a
-  function is as regular as the function, pointwise and globally.
-* `TauCeti.mdifferentiableAt_ofFunction`: the `0`-form of a differentiable function is a
+* {forward}`TauCeti.RoughForm.contDiffWithinAt_inChartAt`: a $`C^n` section has $`C^n` chart
+  expressions.
+* {forward}`TauCeti.RoughForm.contDiffWithinAt_of_contMDiffWithinAt_modelSpace`: over the model
+  space, a $`C^n` section within a set is a $`C^n` function within that set.
+* {forward}`TauCeti.RoughForm.contDiffWithinAt_inChartAt_of_contDiffWithinAt_inChartAt`: on a
+  $`C^{n+1}` manifold, $`C^n` regularity of chart expressions transfers between overlapping charts;
+  {forward}`TauCeti.RoughForm.contDiffOn_inChartAt_of_contMDiffOn` (for forms $`C^n` on an open
+  set), {forward}`TauCeti.IsSmoothForm.contDiffOn_inChartAt_interior_target` and
+  {forward}`TauCeti.IsSmoothForm.inChartAt_mextDeriv_eq_extDeriv` deduce {name}`ContDiffOn` and
+  ordinary flat {name}`extDeriv` on the interior of any preferred chart target.
+* {forward}`TauCeti.contMDiffAt_mpullback_extChartAt`: a flat form that is $`C^n` within the model
+  range pulls back along a chart to a $`C^n` section.
+* {forward}`TauCeti.contMDiffOn_mextDerivWithin`, {forward}`TauCeti.isSmoothBundleForm_mextDeriv`,
+  {forward}`TauCeti.isSmoothForm_mextDeriv`: the exterior derivative lowers regularity by one.
+* {forward}`TauCeti.mextDeriv_mem_smoothBundleForms`: the exterior derivative preserves smooth
+  forms.
+* {forward}`TauCeti.exists_mextDeriv_eq_of_forall_eventuallyEq_add_const`: a global function which
+  near every point differs by a constant from a local primitive of a $`1`-form is itself a
+  primitive.
+* {forward}`TauCeti.mextDerivₗ`: the exterior derivative as a linear map on smooth fixed-coefficient
+  forms, which vanishes in degrees at least the dimension
+  ({forward}`TauCeti.mem_ker_mextDerivₗ_of_finrank_le`).
+* {forward}`TauCeti.contMDiffAt_ofFunction_iff`, {forward}`TauCeti.isSmoothForm_ofFunction_iff`: the
+  $`0`-form of a function is as regular as the function, pointwise and globally.
+* {forward}`TauCeti.mdifferentiableAt_ofFunction`: the $`0`-form of a differentiable function is a
   differentiable section.
-* `TauCeti.mdifferentiableAt_form_of_differentiableWithinAt_inChartAt_self`: a form whose
+* {forward}`TauCeti.mdifferentiableAt_form_of_differentiableWithinAt_inChartAt_self`: a form whose
   coordinate expression in its own preferred chart is differentiable is a differentiable section.
-* `TauCeti.mextDeriv_sum`, `TauCeti.IsSmoothForm.mextDeriv_add`: exterior differentiation
-  commutes with finite sums of `C¹` forms.
-* `TauCeti.isSmoothForm_zeroDim`, `TauCeti.isSmoothForm_modelSpace_iff`: over a zero-dimensional
-  model every form is smooth, and over the model space a form is a `C^n` section exactly when it
-  is a `C^n` function.
-* `TauCeti.SmoothForm.ofFunction`: the `0`-form of a smooth function as a smooth form, which for a
-  real function `u` is `u` times the constant `0`-form `1`
-  (`TauCeti.SmoothForm.ofFunction_eq_funSMulₗ_one`), `TauCeti.SmoothForm.isSmoothForm_const`
-  (constant smooth forms are `C^n` for every `n`, including `ω`), and conversely
-  `TauCeti.SmoothForm.contMDiff_apply_zero`: the function underlying a smooth `0`-form is smooth,
-  and every smooth `0`-form is the `0`-form of that function (`TauCeti.SmoothForm.eq_ofFunction`);
-  `TauCeti.SmoothForm.mextDerivₗ_cast` shows `mextDerivₗ` commutes with casts of the degree,
-  `TauCeti.SmoothForm.mextDerivₗ_sub_apply` evaluates `mextDerivₗ` of a difference pointwise, and
-  `TauCeti.SmoothForm.mextDeriv_eq_bilinFormAt` identifies, for a real-valued smooth `1`-form `α`,
-  `mextDeriv α.1 x ![v, w]` with `(mextDerivₗ I 1 α).bilinFormAt x v w`.
-* `TauCeti.RoughForm.contDiffOn_indicator_inChartAt`,
-  `TauCeti.IsSmoothForm.extDerivWithin_indicator_inChartAt`,
-  `TauCeti.IsSmoothForm.contDiff_indicator_inChartAt`: extending the chart expression
-  `φ.inChartAt α` of a form with compact `tsupport` inside `(extChartAt I α).source` by zero
-  outside `(extChartAt I α).target` preserves `C^r` regularity on `range I`; on a `C²` manifold,
-  `extDerivWithin` on `range I` of this extension agrees with the extension of the chart
-  expression of `mextDeriv φ` for a `C¹` form `φ`; and the extension is `C¹` on all of `E` when
-  moreover `tsupport φ` is disjoint from `I.boundary M`.
+* {forward}`TauCeti.mextDeriv_sum`, {forward}`TauCeti.IsSmoothForm.mextDeriv_add`: exterior
+  differentiation commutes with finite sums of $`C^1` forms.
+* {forward}`TauCeti.isSmoothForm_zeroDim`, {forward}`TauCeti.isSmoothForm_modelSpace_iff`: over a
+  zero-dimensional model every form is smooth, and over the model space a form is a $`C^n` section
+  exactly when it is a $`C^n` function.
+* {forward}`TauCeti.SmoothForm.ofFunction`: the $`0`-form of a smooth function as a smooth form,
+  which for a real function $`u` is $`u` times the constant $`0`-form $`1`
+  ({forward}`TauCeti.SmoothForm.ofFunction_eq_funSMulₗ_one`),
+  {forward}`TauCeti.SmoothForm.isSmoothForm_const` (constant smooth forms are $`C^n` for every $`n`,
+  including $`\omega`), and conversely {forward}`TauCeti.SmoothForm.contMDiff_apply_zero`: the
+  function underlying a smooth $`0`-form is smooth, and every smooth $`0`-form is the $`0`-form of
+  that function ({forward}`TauCeti.SmoothForm.eq_ofFunction`);
+  {forward}`TauCeti.SmoothForm.mextDerivₗ_cast` shows
+  {forward (full := TauCeti.mextDerivₗ)}`mextDerivₗ` commutes with casts of the degree,
+  {forward}`TauCeti.SmoothForm.mextDerivₗ_sub_apply` evaluates
+  {forward (full := TauCeti.mextDerivₗ)}`mextDerivₗ` of a difference pointwise, and
+  {forward}`TauCeti.SmoothForm.mextDeriv_eq_bilinFormAt` identifies, for a real-valued smooth
+  $`1`-form $`\alpha`, $`\operatorname{mextDeriv}(\alpha)(x)(v, w)` with
+  $`\operatorname{bilinFormAt}(\operatorname{mextDeriv}_\ell(I, 1, \alpha), x, v, w)`.
+* {forward}`TauCeti.RoughForm.contDiffOn_indicator_inChartAt`,
+  {forward}`TauCeti.IsSmoothForm.extDerivWithin_indicator_inChartAt`,
+  {forward}`TauCeti.IsSmoothForm.contDiff_indicator_inChartAt`: extending the chart expression
+  $`\operatorname{inChartAt}(\varphi, \alpha)` of a form with compact {name}`tsupport` inside the
+  source of {name}`extChartAt` of $`I` at $`\alpha` by zero outside the target of {name}`extChartAt`
+  of $`I` at $`\alpha` preserves $`C^r` regularity on {forward_lean (ns := TauCeti)}`Set.range I`;
+  on a $`C^2` manifold, {name}`extDerivWithin` on {forward_lean (ns := TauCeti)}`Set.range I` of
+  this extension agrees with the extension of the chart expression of
+  $`\operatorname{mextDeriv}(\varphi)` for a $`C^1` form $`\varphi`; and the extension is $`C^1` on
+  all of $`E` when moreover $`\operatorname{tsupport}(\varphi)` is disjoint from
+  {name}`ModelWithCorners.boundary` $`M` of $`I`.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Chapter 14.
-* Mathlib's alternating-bundle coordinates (`ContinuousAlternatingMap.inCoordinates`) and
-  inverse tangent coordinates (`TangentBundle.symmL_trivializationAt`).
+* John M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Chapter 14.
+* Mathlib's alternating-bundle coordinates ({name}`ContinuousAlternatingMap.inCoordinates`) and
+  inverse tangent coordinates ({name}`TangentBundle.symmL_trivializationAt`).
 -/
 
 public section
@@ -138,8 +152,8 @@ theorem differentiableWithinAt_inChartAt [IsManifold I 1 M]
   exact hflat.congr_of_eventuallyEq (heq.symm.filter_mono (nhdsWithin_mono _ inter_subset_right))
     (heq.self_of_nhdsWithin (extChartAt_target_subset_range x (mem_extChartAt_target x))).symm
 
-/-- A section differentiable at `x` has a coordinate expression in the chart centred at `x`
-that is differentiable within the model range at the chart image of `x`. -/
+/-- A section differentiable at {lean}`x` has a coordinate expression in the chart centred at
+{lean}`x` that is differentiable within the model range at the chart image of {lean}`x`. -/
 theorem differentiableWithinAt_range_inChartAt_of_mdifferentiableAt [IsManifold I 1 M]
     (φ : RoughForm I M F k) {x : M}
     (hφ : MDifferentiableAt I (I.prod 𝓘(ℝ, E [⋀^Fin k]→L[ℝ] F))
@@ -148,8 +162,8 @@ theorem differentiableWithinAt_range_inChartAt_of_mdifferentiableAt [IsManifold 
   simpa only [preimage_univ, univ_inter] using
     φ.differentiableWithinAt_inChartAt (s := univ) hφ.mdifferentiableWithinAt
 
-/-- On a boundaryless manifold, a section differentiable at `x` has a coordinate expression in the
-chart centred at `x` that is differentiable at the chart image of `x`. -/
+/-- On a boundaryless manifold, a section differentiable at {lean}`x` has a coordinate expression in
+the chart centred at {lean}`x` that is differentiable at the chart image of {lean}`x`. -/
 theorem differentiableAt_inChartAt [IsManifold I 1 M] [I.Boundaryless]
     (φ : RoughForm I M F k) {x : M}
     (hφ : MDifferentiableAt I (I.prod 𝓘(ℝ, E [⋀^Fin k]→L[ℝ] F))
@@ -172,8 +186,8 @@ theorem contDiffWithinAt_inChartAt [IsManifold I 1 M] {n : WithTop ℕ∞}
   exact hφ.congr_of_eventuallyEq (heq.symm.filter_mono (nhdsWithin_mono _ inter_subset_right))
     (heq.self_of_nhdsWithin (extChartAt_target_subset_range x (mem_extChartAt_target x))).symm
 
-/-- A `C^n` section has a `C^n` coordinate expression in the chart centred at `x`, within the
-model range at the chart image of `x`. -/
+/-- A $`C^n` section has a $`C^n` coordinate expression in the chart centred at {lean}`x`, within
+the model range at the chart image of {lean}`x`. -/
 theorem contDiffWithinAt_range_inChartAt_of_contMDiffAt [IsManifold I 1 M] {n : WithTop ℕ∞}
     (φ : RoughForm I M F k) {x : M}
     (hφ : ContMDiffAt I (I.prod 𝓘(ℝ, E [⋀^Fin k]→L[ℝ] F)) n
@@ -182,10 +196,10 @@ theorem contDiffWithinAt_range_inChartAt_of_contMDiffAt [IsManifold I 1 M] {n : 
   simpa only [preimage_univ, univ_inter] using
     φ.contDiffWithinAt_inChartAt (s := univ) hφ.contMDiffWithinAt
 
-/-- Near the chart point, the coordinate expression of `mextDerivWithin φ s` in the chart centred
-at `x` is the flat exterior derivative of the coordinate expression of `φ` within the coordinate
-set. The form is `C¹` as a section on `s`, which has unique derivatives and is contained in the
-closure of its interior. -/
+/-- Near the chart point, the coordinate expression of {lean}`mextDerivWithin φ s` in the chart
+centred at {lean}`x` is the flat exterior derivative of the coordinate expression of {lean}`φ`
+within the coordinate set. The form is $`C^1` as a section on {lean}`s`, which has unique
+derivatives and is contained in the closure of its interior. -/
 theorem inChartAt_mextDerivWithin_eventuallyEq [IsManifold I 2 M] (φ : RoughForm I M F k)
     {s : Set M}
     (hφ : ContMDiffOn I (I.prod 𝓘(ℝ, E [⋀^Fin k]→L[ℝ] F)) 1
@@ -201,9 +215,10 @@ theorem inChartAt_mextDerivWithin_eventuallyEq [IsManifold I 2 M] (φ : RoughFor
 
 end RoughForm
 
-/-- The exterior derivative within a subset costs one derivative: if `φ` is a `C^(n+1)` section on
-`s`, then `mextDerivWithin φ s` is a `C^n` section on `s`. The subset has unique derivatives and is
-contained in the closure of its interior; it may contain boundary and corner points. -/
+/-- The exterior derivative within a subset costs one derivative: if {lean}`φ` is a $`C^{n+1}`
+section on {lean}`s`, then {lean}`mextDerivWithin φ s` is a $`C^n` section on {lean}`s`. The subset
+has unique derivatives and is contained in the closure of its interior; it may contain boundary and
+corner points. -/
 theorem contMDiffOn_mextDerivWithin [IsManifold I 2 M] (φ : RoughForm I M F k) {s : Set M}
     {n : WithTop ℕ∞}
     (hφ : ContMDiffOn I (I.prod 𝓘(ℝ, E [⋀^Fin k]→L[ℝ] F)) (n + 1)
@@ -242,8 +257,8 @@ theorem contMDiffOn_mextDerivWithin [IsManifold I 2 M] (φ : RoughForm I M F k) 
   rw [RoughForm.inCoordinates_eq_inChartAt _ ((extChartAt I x).map_target hzT),
     (extChartAt I x).right_inv hzT, hz]
 
-/-- The exterior derivative takes `C^p` fixed-coefficient forms to `C^n` forms when `n + 1 ≤ p`,
-including infinite regularity, over any model with corners. -/
+/-- The exterior derivative takes $`C^p` fixed-coefficient forms to $`C^n` forms when
+$`n + 1 \le p`, including infinite regularity, over any model with corners. -/
 theorem isSmoothBundleForm_mextDeriv [IsManifold I 2 M] {p n : WithTop ℕ∞}
     (φ : RoughForm I M F k)
     (hφ : IsSmoothBundleForm (I := I) (F := F) (V := Trivial M F) p φ)
@@ -254,7 +269,7 @@ theorem isSmoothBundleForm_mextDeriv [IsManifold I 2 M] {p n : WithTop ℕ∞}
   exact contMDiffOn_mextDerivWithin φ (hφ.of_le hnp).contMDiffOn
     (uniqueMDiffOn_univ (I := I)) (by simp)
 
-/-- The exterior derivative takes `C^p` forms to `C^n` forms when `n + 1 ≤ p`. -/
+/-- The exterior derivative takes $`C^p` forms to $`C^n` forms when $`n + 1 \le p`. -/
 theorem isSmoothForm_mextDeriv [IsManifold I 2 M] {p n : WithTop ℕ∞}
     {φ : RoughForm I M F k} (hφ : IsSmoothForm I p φ) (hnp : n + 1 ≤ p) :
     IsSmoothForm I n (mextDeriv φ) := by
@@ -262,7 +277,7 @@ theorem isSmoothForm_mextDeriv [IsManifold I 2 M] {p n : WithTop ℕ∞}
   exact (isSmoothBundleForm_def n _).mp
     (isSmoothBundleForm_mextDeriv φ ((isSmoothBundleForm_def p _).mpr hφ.contMDiff) hnp)
 
-/-- The exterior derivative of a `C¹` form is a continuous section. -/
+/-- The exterior derivative of a $`C^1` form is a continuous section. -/
 theorem IsSmoothForm.continuous_mextDeriv [IsManifold I 2 M]
     {φ : RoughForm I M F k} (hφ : IsSmoothForm I 1 φ) :
     IsSmoothForm I 0 (mextDeriv φ) :=
@@ -304,7 +319,7 @@ theorem mextDeriv_sum [IsManifold I 1 M] {ι : Type*}
     exact congrArg (fun ψ : RoughForm I M F (k + 1) ↦ TauCeti.mextDeriv (φ i) x + ψ x)
       (ih hrest)
 
-/-- Exterior differentiation is additive on `C¹` forms. -/
+/-- Exterior differentiation is additive on $`C^1` forms. -/
 theorem IsSmoothForm.mextDeriv_add [IsManifold I 1 M] {φ ψ : RoughForm I M F k}
     (hφ : IsSmoothForm I 1 φ) (hψ : IsSmoothForm I 1 ψ) :
     mextDeriv (φ + ψ) = mextDeriv φ + mextDeriv ψ :=
@@ -312,10 +327,10 @@ theorem IsSmoothForm.mextDeriv_add [IsManifold I 1 M] {φ ψ : RoughForm I M F k
     ((hφ.contDiffWithinAt_inChartAt_self x).differentiableWithinAt one_ne_zero)
     ((hψ.contDiffWithinAt_inChartAt_self x).differentiableWithinAt one_ne_zero)
 
-/-- Coordinate regularity of a form transfers between preferred charts: regularity within the
-model range in the chart at `β`, at the image of a point of the overlap, gives the same regularity
-in the chart at `α`. The coordinate change and its derivative must have one more order of
-regularity, so the manifold is `C^(n+1)`. -/
+/-- Coordinate regularity of a form transfers between preferred charts: regularity within the model
+range in the chart at {lean}`β`, at the image of a point of the overlap, gives the same regularity
+in the chart at {lean}`α`. The coordinate change and its derivative must have one more order of
+regularity, so the manifold is $`C^{n+1}`. -/
 theorem RoughForm.contDiffWithinAt_inChartAt_of_contDiffWithinAt_inChartAt {n : WithTop ℕ∞}
     [IsManifold I (n + 1) M] (φ : RoughForm I M F k) {α β : M} {z : E}
     (hz : z ∈ (extChartAt I α).target) (hβ : (extChartAt I α).symm z ∈ (extChartAt I β).source)
@@ -356,7 +371,7 @@ theorem IsSmoothForm.contDiffWithinAt_inChartAt [IsManifold I 2 M]
   φ.contDiffWithinAt_inChartAt_of_contDiffWithinAt_inChartAt (n := 1) hz
     (mem_extChartAt_source _) (hφ.contDiffWithinAt_inChartAt_self _)
 
-/-- On a `C²` manifold, the actual exterior derivative read in any preferred chart is the
+/-- On a $`C^2` manifold, the actual exterior derivative read in any preferred chart is the
 flat exterior derivative of the original coordinate expression. -/
 theorem IsSmoothForm.inChartAt_mextDeriv_eq [IsManifold I 2 M]
     {φ : RoughForm I M F k} (hφ : IsSmoothForm I 1 φ) (α : M) {z : E}
@@ -365,8 +380,9 @@ theorem IsSmoothForm.inChartAt_mextDeriv_eq [IsManifold I 2 M]
   φ.inChartAt_mextDeriv hz
     ((hφ.contDiffWithinAt_inChartAt_self _).differentiableWithinAt one_ne_zero)
 
-/-- On a `C^(n+1)` manifold, a form which is `C^n` on an open set `U` has `C^n` coordinate
-expression in any preferred chart on the interior points of the chart target lying over `U`. -/
+/-- On a $`C^{n+1}` manifold, a form which is $`C^n` on an open set {lean}`U` has $`C^n` coordinate
+expression in any preferred chart on the interior points of the chart target lying over {lean}`U`.
+-/
 theorem RoughForm.contDiffOn_inChartAt_of_contMDiffOn {n : WithTop ℕ∞} [IsManifold I 1 M]
     [IsManifold I (n + 1) M] (φ : RoughForm I M F k) {U : Set M} (hU : IsOpen U)
     (hφ : ContMDiffOn I (I.prod 𝓘(ℝ, E [⋀^Fin k]→L[ℝ] F)) n
@@ -383,8 +399,8 @@ theorem RoughForm.contDiffOn_inChartAt_of_contMDiffOn {n : WithTop ℕ∞} [IsMa
       (interior_subset.trans (extChartAt_target_subset_range α))
   exact (hrange.contDiffAt hnhds).contDiffWithinAt
 
-/-- On a `C^(n+1)` manifold, a `C^n` form has `C^n` coordinate expression in any preferred chart on
-the interior of the chart target. -/
+/-- On a $`C^{n+1}` manifold, a $`C^n` form has $`C^n` coordinate expression in any preferred chart
+on the interior of the chart target. -/
 theorem IsSmoothForm.contDiffOn_inChartAt_interior_target {n : WithTop ℕ∞} [IsManifold I 1 M]
     [IsManifold I (n + 1) M] {φ : RoughForm I M F k}
     (hφ : IsSmoothForm I n φ) (α : M) :
@@ -392,8 +408,9 @@ theorem IsSmoothForm.contDiffOn_inChartAt_interior_target {n : WithTop ℕ∞} [
   simpa only [preimage_univ, inter_univ] using
     φ.contDiffOn_inChartAt_of_contMDiffOn isOpen_univ hφ.contMDiff.contMDiffOn α
 
-/-- On the interior of a preferred chart target on a `C²` manifold, the manifold exterior derivative
-of a `C¹` form read in that chart is the ordinary flat exterior derivative `extDeriv`. -/
+/-- On the interior of a preferred chart target on a $`C^2` manifold, the manifold exterior
+derivative of a $`C^1` form read in that chart is the ordinary flat exterior derivative
+{name}`extDeriv`. -/
 theorem IsSmoothForm.inChartAt_mextDeriv_eq_extDeriv [IsManifold I 2 M]
     {φ : RoughForm I M F k} (hφ : IsSmoothForm I 1 φ) (α : M) {z : E}
     (hz : z ∈ interior (extChartAt I α).target) :
@@ -444,8 +461,8 @@ theorem contMDiffAt_form_of_contDiffWithinAt_inChartAt {n : WithTop ℕ∞} [IsM
   exact φ.contDiffWithinAt_inChartAt_of_contDiffWithinAt_inChartAt
     (mem_extChartAt_target x) hx hφ
 
-/-- The pullback of a flat form along a preferred extended chart is `C^n` at a point of the chart
-source when the flat form is `C^n` within the model range at the chart image of the point. The flat
+/-- The pullback of a flat form along a preferred extended chart is $`C^n` at a point of the chart
+source when the flat form is $`C^n` within the model range at the chart image of the point. The flat
 form need not be regular on a neighbourhood in the model space, which matters at boundary
 points. -/
 theorem contMDiffAt_mpullback_extChartAt {n : WithTop ℕ∞} [IsManifold I 1 M]
@@ -462,9 +479,9 @@ theorem contMDiffAt_mpullback_extChartAt {n : WithTop ℕ∞} [IsManifold I 1 M]
   exact contMDiffAt_form_of_contDiffWithinAt_inChartAt hx (hη.congr_of_eventuallyEq heq
     (heq.self_of_nhdsWithin (extChartAt_target_subset_range α ((extChartAt I α).map_source hx))))
 
-/-- A `C^r` form `α` on an open set `s` intersected with the model range, pulled back along the
-chart at `x` and cut off by a `C^r` function supported where the chart lands in `s`, is a `C^r`
-form on all of `M`. -/
+/-- A $`C^r` form {lean}`α` on an open set {lean}`s` intersected with the model range, pulled back
+along the chart at {lean}`x` and cut off by a $`C^r` function supported where the chart lands in
+{lean}`s`, is a $`C^r` form on all of {lean}`M`. -/
 theorem isSmoothForm_smul_mpullback_extChartAt {r : WithTop ℕ∞} [IsManifold I 1 M]
     [IsManifold I (r + 1) M] {x : M} {s : Set E} (hs : IsOpen s)
     {α : E → E [⋀^Fin k]→L[ℝ] F} (hα : ContDiffOn ℝ r α (s ∩ range I)) {χ : M → ℝ}
@@ -488,8 +505,8 @@ theorem IsSmoothForm.of_contDiffWithinAt_inChartAt_self [IsManifold I 1 M]
   rw [isSmoothForm_def]
   exact fun x ↦ contMDiffAt_form_of_contDiffWithinAt_inChartAt_self (hφ x)
 
-/-- The `0`-form of a function is a `C^n` section at `x` exactly when the function is `C^n` at
-`x`. -/
+/-- The $`0`-form of a function is a $`C^n` section at {lean}`x` exactly when the function is $`C^n`
+at {lean}`x`. -/
 @[simp]
 theorem contMDiffAt_ofFunction_iff [IsManifold I 1 M] {n : WithTop ℕ∞} {f : M → F} {x : M} :
     ContMDiffAt I (I.prod 𝓘(ℝ, E [⋀^Fin 0]→L[ℝ] F)) n
@@ -505,13 +522,13 @@ theorem contMDiffAt_ofFunction_iff [IsManifold I 1 M] {n : WithTop ℕ∞} {f : 
     (key.2 h)⟩
   exact (RoughForm.ofFunction I f).contDiffWithinAt_range_inChartAt_of_contMDiffAt h
 
-/-- The `0`-form of a function is a `C^n` form exactly when the function is `C^n`. -/
+/-- The $`0`-form of a function is a $`C^n` form exactly when the function is $`C^n`. -/
 @[simp]
 theorem isSmoothForm_ofFunction_iff [IsManifold I 1 M] {n : WithTop ℕ∞} {f : M → F} :
     IsSmoothForm I n (RoughForm.ofFunction I f) ↔ ContMDiff I 𝓘(ℝ, F) n f :=
   (isSmoothForm_def n _).trans (forall_congr' fun _ ↦ contMDiffAt_ofFunction_iff)
 
-/-- The `0`-form of a function differentiable at a point is a section differentiable there. -/
+/-- The $`0`-form of a function differentiable at a point is a section differentiable there. -/
 theorem mdifferentiableAt_ofFunction [IsManifold I 1 M] {f : M → F} {x : M}
     (hf : MDifferentiableAt I 𝓘(ℝ, F) f x) :
     MDifferentiableAt I (I.prod 𝓘(ℝ, E [⋀^Fin 0]→L[ℝ] F))
@@ -529,9 +546,9 @@ theorem mdifferentiableAt_ofFunction [IsManifold I 1 M] {f : M → F} {x : M}
   exact ((ContinuousAlternatingMap.constOfIsEmptyLIE ℝ E F (Fin 0)).toContinuousLinearEquiv
     : F →L[ℝ] E [⋀^Fin 0]→L[ℝ] F).mdifferentiableAt.comp x hf
 
-/-- **Local primitives glue to a global one.** If near every point `x` the function `f` differs by
-a constant from a function `g` which is `C^r` at `x` with `d g = φ` at `x`, then the
-`0`-form of `f` is a `C^r` primitive of `φ`. -/
+/-- *Local primitives glue to a global one.* If near every point $`x` the function {lean}`f` differs
+by a constant from a function $`g` which is $`C^r` at $`x` with $`d g = \varphi` at $`x`, then the
+$`0`-form of {lean}`f` is a $`C^r` primitive of {lean}`φ`. -/
 theorem exists_mextDeriv_eq_of_forall_eventuallyEq_add_const [IsManifold I 1 M]
     {r : WithTop ℕ∞} {φ : RoughForm I M F 1} {f : M → F}
     (hloc : ∀ x, ∃ g : M → F, ∃ c : F, ContMDiffAt I 𝓘(ℝ, F) r g x ∧
@@ -559,8 +576,8 @@ theorem isSmoothForm_zeroDim {E H M : Type*} [NormedAddCommGroup E]
   rw [he]
   exact contDiffWithinAt_const
 
-/-- Over the model space `𝓘(ℝ, E)`, a form is a `C^n` section exactly when it is a `C^n`
-function into the space of alternating maps. -/
+/-- Over the model space $`\mathcal{I}(\mathbb{R}, E)`, a form is a $`C^n` section exactly when it
+is a $`C^n` function into the space of alternating maps. -/
 @[simp] theorem isSmoothForm_modelSpace_iff {n : WithTop ℕ∞} {φ : RoughForm 𝓘(ℝ, E) E F k} :
     IsSmoothForm 𝓘(ℝ, E) n φ ↔ ContDiff ℝ (E := E) (F := E [⋀^Fin k]→L[ℝ] F) n φ := by
   have key (x : E) : ContDiffWithinAt ℝ n (φ.inChartAt x) (range 𝓘(ℝ, E))
@@ -571,8 +588,9 @@ function into the space of alternating maps. -/
       (key x).mp (h.contDiffWithinAt_inChartAt_self x),
     fun h ↦ IsSmoothForm.of_contDiffWithinAt_inChartAt_self fun x ↦ (key x).mpr h.contDiffAt⟩
 
-/-- Over the model space `𝓘(ℝ, E)`, a form that is a `C^n` section within `s` at `x` is a `C^n`
-function into the space of alternating maps within `s` at `x`. -/
+/-- Over the model space $`\mathcal{I}(\mathbb{R}, E)`, a form that is a $`C^n` section within
+{lean}`s` at {lean}`x` is a $`C^n` function into the space of alternating maps within {lean}`s` at
+{lean}`x`. -/
 theorem RoughForm.contDiffWithinAt_of_contMDiffWithinAt_modelSpace {n : WithTop ℕ∞}
     {φ : RoughForm 𝓘(ℝ, E) E F k} {s : Set E} {x : E}
     (hφ : ContMDiffWithinAt 𝓘(ℝ, E) (𝓘(ℝ, E).prod 𝓘(ℝ, E [⋀^Fin k]→L[ℝ] F)) n
@@ -604,14 +622,14 @@ theorem mextDerivₗ_apply [IsManifold I 2 M] (k : ℕ) (φ : SmoothForm I M F k
     (mextDerivₗ I k φ : RoughForm I M F (k + 1)) = mextDeriv φ.val :=
   (rfl)
 
-/-- On a manifold of finite dimension at most `k`, every smooth `k`-form is closed: it lies in the
-kernel of the exterior derivative. -/
+/-- On a manifold of finite dimension at most {lean}`k`, every smooth {lean}`k`-form is closed: it
+lies in the kernel of the exterior derivative. -/
 theorem mem_ker_mextDerivₗ_of_finrank_le [IsManifold I 2 M] [FiniteDimensional ℝ E]
     (h : Module.finrank ℝ E ≤ k) (φ : SmoothForm I M F k) : φ ∈ LinearMap.ker (mextDerivₗ I k) :=
   LinearMap.mem_ker.2 (Subtype.ext ((mextDerivₗ_apply I k φ).trans
     (mextDeriv_eq_zero_of_finrank_le h φ.val)))
 
-/-- The exterior derivative of a smooth function, regarded as a `0`-form, evaluated on a tangent
+/-- The exterior derivative of a smooth function, regarded as a $`0`-form, evaluated on a tangent
 vector, is the derivative of the function applied to that vector. -/
 theorem mextDerivₗ_zero_apply [IsManifold I 2 M] (f : SmoothForm I M F 0) (x : M)
     (v : TangentSpace I x) :
@@ -625,35 +643,36 @@ theorem mextDerivₗ_zero_apply [IsManifold I 2 M] (f : SmoothForm I M F 0) (x :
 
 namespace SmoothForm
 
-/-- The `0`-form of a smooth function, as a smooth form. -/
+/-- The $`0`-form of a smooth function, as a smooth form. -/
 def ofFunction [IsManifold I 1 M] (f : C^∞⟮I, M; 𝓘(ℝ, F), F⟯) : SmoothForm I M F 0 :=
   ⟨RoughForm.ofFunction I f, (isSmoothForm_ofFunction_iff.mpr f.contMDiff).mem_smoothBundleForms⟩
 
-/-- The rough form underlying the smooth `0`-form of a function is its rough `0`-form. -/
+/-- The rough form underlying the smooth $`0`-form of a function is its rough $`0`-form. -/
 @[simp]
 theorem coe_ofFunction [IsManifold I 1 M] (f : C^∞⟮I, M; 𝓘(ℝ, F), F⟯) :
     (ofFunction f : RoughForm I M F 0) = RoughForm.ofFunction I f :=
   (rfl)
 
-/-- Evaluating the smooth `0`-form of a function on the empty tuple of tangent vectors recovers the
+/-- Evaluating the smooth $`0`-form of a function on the empty tuple of tangent vectors recovers the
 function. -/
 theorem ofFunction_apply_zero [IsManifold I 1 M] (f : C^∞⟮I, M; 𝓘(ℝ, F), F⟯) :
     (fun y ↦ (ofFunction f).val y 0) = f :=
   funext fun y ↦ by rw [coe_ofFunction, RoughForm.ofFunction_apply]
 
-/-- The function underlying a smooth `0`-form is smooth. -/
+/-- The function underlying a smooth $`0`-form is smooth. -/
 theorem contMDiff_apply_zero [IsManifold I 1 M] (f : SmoothForm I M F 0) :
     ContMDiff I 𝓘(ℝ, F) ∞ fun y ↦ f.val y 0 := by
   rw [← isSmoothForm_ofFunction_iff, ← RoughForm.eq_ofFunction]
   exact f.isSmoothForm
 
-/-- Every smooth `0`-form is the `0`-form of its underlying smooth function. -/
+/-- Every smooth $`0`-form is the $`0`-form of its underlying smooth function. -/
 theorem eq_ofFunction [IsManifold I 1 M] (f : SmoothForm I M F 0) :
     f = ofFunction (show C^∞⟮I, M; 𝓘(ℝ, F), F⟯ from ⟨_, f.contMDiff_apply_zero⟩) :=
   Subtype.ext <| funext fun x ↦ ContinuousAlternatingMap.ext fun v ↦ by
     rw [coe_ofFunction, RoughForm.ofFunction_apply, Subsingleton.elim v 0, ContMDiffMap.coeFn_mk]
 
-/-- The smooth `0`-form of a real function `u` is `u` times the constant `0`-form `1`. -/
+/-- The smooth $`0`-form of a real function {lean}`u` is {lean}`u` times the constant $`0`-form
+$`1`. -/
 theorem ofFunction_eq_funSMulₗ_one [IsManifold I 1 M] (u : C^∞⟮I, M; ℝ⟯) :
     ofFunction u = funSMulₗ u (ofFunction (ContMDiffMap.const 1)) := by
   apply Subtype.ext
@@ -661,8 +680,8 @@ theorem ofFunction_eq_funSMulₗ_one [IsManifold I 1 M] (u : C^∞⟮I, M; ℝ�
   ext v
   simp [RoughForm.ofFunction_apply, ContMDiffMap.const_apply]
 
-/-- A constant smooth form on a normed space has `C^n` regularity for every
-`n : WithTop ℕ∞`, including `ω`. -/
+/-- A constant smooth form on a normed space has $`C^n` regularity for every
+{lean}`n : WithTop ℕ∞`, including $`\omega`. -/
 theorem isSmoothForm_const {V F : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
     [NormedAddCommGroup F] [NormedSpace ℝ F] {k : ℕ}
     (A : V [⋀^Fin k]→L[ℝ] F) (n : WithTop ℕ∞) :
@@ -693,21 +712,22 @@ theorem mextDerivₗ_cast [IsManifold I 2 M]
   cases h
   simp
 
-/-- The exterior derivative of a difference of forms at `x` is the difference of their exterior
-derivatives at `x`. (Not a simp lemma: `simp` proves it through `map_sub`.) -/
+/-- The exterior derivative of a difference of forms at {lean}`x` is the difference of their
+exterior derivatives at {lean}`x`. (Not a simp lemma: {tactic}`simp` proves it through
+{name}`map_sub`.) -/
 theorem mextDerivₗ_sub_apply [IsManifold I 2 M] (φ ψ : SmoothForm I M F k) (x : M) :
     (mextDerivₗ I k (φ - ψ)).val x = (mextDerivₗ I k φ).val x - (mextDerivₗ I k ψ).val x := by
   rw [map_sub, AddSubgroupClass.coe_sub, Pi.sub_apply]
 
 /-- The exterior derivative of a one-form, evaluated on two tangent vectors, is the bilinear form
-of the two-form `dα`. -/
+of the two-form $`d\alpha`. -/
 theorem mextDeriv_eq_bilinFormAt [IsManifold I 2 M] (α : SmoothForm I M ℝ 1) (x : M)
     (v w : TangentSpace I x) :
     mextDeriv α.val x ![v, w] = (mextDerivₗ I 1 α).bilinFormAt x v w := by
   rw [bilinFormAt_apply, SmoothBundleForm.eval₂_apply, mextDerivₗ_apply]
 
-/-- A tangent vector lies in the kernel of the bilinear form of `dα` exactly when `dα` vanishes on
-every pair with that vector as its first argument. -/
+/-- A tangent vector lies in the kernel of the bilinear form of $`d\alpha` exactly when $`d\alpha`
+vanishes on every pair with that vector as its first argument. -/
 theorem mem_ker_bilinFormAt_mextDerivₗ_iff [IsManifold I 2 M] {α : SmoothForm I M ℝ 1} {x : M}
     {v : TangentSpace I x} :
     v ∈ LinearMap.ker ((mextDerivₗ I 1 α).bilinFormAt x) ↔ ∀ w, mextDeriv α.val x ![v, w] = 0 := by
@@ -759,7 +779,7 @@ theorem IsSmoothForm.extDerivWithin_indicator_inChartAt [IsManifold I 2 M]
         (I.uniqueDiffOn z hz)]
     exact map_zero _
 
-/-- A compact chart-supported `C¹` form whose support avoids the boundary has a globally `C¹`
+/-- A compact chart-supported $`C^1` form whose support avoids the boundary has a globally $`C^1`
 coordinate extension by zero. No integration or finite-dimensional hypothesis is required. -/
 theorem IsSmoothForm.contDiff_indicator_inChartAt [IsManifold I 2 M]
     {φ : RoughForm I M F k} (hφ : IsSmoothForm I 1 φ) (α : M)

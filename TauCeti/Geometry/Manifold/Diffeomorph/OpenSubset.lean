@@ -8,6 +8,8 @@ module
 public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 import TauCeti.Geometry.Manifold.ContMDiff.Subtype
 
+set_option doc.verso true
+
 /-!
 # Restricting diffeomorphisms to open subsets
 
@@ -32,9 +34,9 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F] {G : Type*} [To
   {J : ModelWithCorners 𝕜 F G} {N : Type*} [TopologicalSpace N] [ChartedSpace G N]
   {U : TopologicalSpace.Opens M} {V : TopologicalSpace.Opens N}
 
-/-- A diffeomorphism `g : M ≃ₘ N` restricts to a diffeomorphism between open subsets `U` and `V`
-that it maps onto each other, each carrying the charts Mathlib restricts to it. This is the smooth
-form of Mathlib's `Homeomorph.subtype`. -/
+/-- A diffeomorphism {lean}`(g : M ≃ₘ^n⟮I, J⟯ N)` restricts to a diffeomorphism between open subsets
+{lean}`U` and {lean}`V` that it maps onto each other, each carrying the charts Mathlib restricts to
+it. This is the smooth form of Mathlib's {name}`Homeomorph.subtype`. -/
 def subtype (g : M ≃ₘ^n⟮I, J⟯ N) (h_iff : ∀ x, x ∈ U ↔ g x ∈ V) : U ≃ₘ^n⟮I, J⟯ V where
   toEquiv := g.toEquiv.subtypeEquiv h_iff
   contMDiff_toFun := (TauCeti.ContMDiff.subtypeVal_comp_iff _ _).1
@@ -42,13 +44,13 @@ def subtype (g : M ≃ₘ^n⟮I, J⟯ N) (h_iff : ∀ x, x ∈ U ↔ g x ∈ V) 
   contMDiff_invFun := (TauCeti.ContMDiff.subtypeVal_comp_iff _ _).1
     (g.symm.contMDiff.comp contMDiff_subtypeVal)
 
-/-- The restriction `Diffeomorph.subtype` evaluates as the diffeomorphism. -/
+/-- The restriction {name}`Diffeomorph.subtype` evaluates as the diffeomorphism. -/
 @[simp]
 theorem subtype_apply_coe (g : M ≃ₘ^n⟮I, J⟯ N) (h_iff : ∀ x, x ∈ U ↔ g x ∈ V) (x : U) :
     (g.subtype h_iff x : N) = g x :=
   (rfl)
 
-/-- The inverse of the restriction `Diffeomorph.subtype` evaluates as the inverse
+/-- The inverse of the restriction {name}`Diffeomorph.subtype` evaluates as the inverse
 diffeomorphism. -/
 @[simp]
 theorem subtype_symm_apply_coe (g : M ≃ₘ^n⟮I, J⟯ N) (h_iff : ∀ x, x ∈ U ↔ g x ∈ V) (y : V) :

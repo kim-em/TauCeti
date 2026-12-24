@@ -12,49 +12,54 @@ import TauCeti.Geometry.Manifold.DifferentialForm.Integration.Parametrization
 import TauCeti.Geometry.Manifold.DifferentialForm.Integration.Regularity
 import TauCeti.Geometry.Manifold.Measure
 import TauCeti.MeasureTheory.Measure.Haar.OfBasis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrals over the Riemann sphere, and the total integral of the Fubini–Study form
 
-The Riemann sphere `OnePoint ℂ`, regarded as a real surface through its holomorphic charts, carries
-the canonical orientation of its complex structure (`TauCeti.complexManifoldOrientation`), in which
-every holomorphic chart is positively oriented. This file proves that the Fubini–Study form
-`ω_FS` (`OnePoint.fubiniStudyForm`) integrates to `1` over the sphere with this orientation
-(`OnePoint.integralTopForm_fubiniStudyForm`): `∫ ω_FS = 1`. This is the normalization with which
-symplectic areas on the sphere are measured. The sphere of area `a` carries `a • ω_FS`, whose
-integral is then `a` by `TauCeti.integralTopForm_smul`, and the opposite orientation gives `-1`
-by `TauCeti.integralTopForm_neg`.
+The Riemann sphere {lean}`OnePoint ℂ`, regarded as a real surface through its holomorphic charts,
+carries the canonical orientation of its complex structure
+({name}`TauCeti.complexManifoldOrientation`), in which every holomorphic chart is positively
+oriented. This file proves that the Fubini–Study form $`\omega_{FS}`
+({name}`OnePoint.fubiniStudyForm`) integrates to $`1` over the sphere with this orientation
+({forward}`OnePoint.integralTopForm_fubiniStudyForm`): $`\int \omega_{FS} = 1`. This is the
+normalization with which symplectic areas on the sphere are measured. The sphere of area $`a`
+carries $`a \cdot \omega_{FS}`, whose integral is then $`a` by {name}`TauCeti.integralTopForm_smul`,
+and the opposite orientation gives $`-1` by {name}`TauCeti.integralTopForm_neg`.
 
-The integral is computed through the inclusion `ℂ → OnePoint ℂ`, the inverse of the affine chart.
-It parametrizes the sphere minus the single point `∞`, a null set; its derivative is the identity
-of `ℂ` (`OnePoint.hasMFDerivAt_coe`), so it is positively oriented, and on the oriented basis
-`(1, i)` of `ℂ` the form `ω_FS` takes the value of the Fubini–Study density
-`ρ(z) = 1 / (π (1 + |z|²)²)`. The integral of the form is therefore the integral of `ρ` over the
-plane, which is `1` (`OnePoint.integral_fubiniStudyDensity`).
+The integral is computed through the inclusion {lean}`ℂ → OnePoint ℂ`, the inverse of the affine
+chart. It parametrizes the sphere minus the single point $`\infty`, a null set; its derivative is
+the identity of $`\mathbb{C}` ({name}`OnePoint.hasMFDerivAt_coe`), so it is positively oriented, and
+on the oriented basis $`(1, i)` of $`\mathbb{C}` the form $`\omega_{FS}` takes the value of the
+Fubini–Study density $`\rho(z) = 1 / (\pi (1 + |z|^2)^2)`. The integral of the form is therefore the
+integral of $`\rho` over the plane, which is $`1` ({name}`OnePoint.integral_fubiniStudyDensity`).
 
-The same parametrization computes the integral of every integrable top form `φ`: it is the
-planar integral of the coefficient `z ↦ φ z ![1, i]` of `φ` in the affine coordinate
-(`OnePoint.integralTopForm_eq_integral_apply_coe`), which is integrable
-(`OnePoint.integrable_apply_coe`). For instance, the symplectic area of a map of the Riemann
-sphere is the planar integral of its area density in the affine coordinate.
+The same parametrization computes the integral of every integrable top form $`\varphi`: it is the
+planar integral of the coefficient $`z \mapsto \varphi(z)(1, i)` of $`\varphi` in the affine
+coordinate ({forward}`OnePoint.integralTopForm_eq_integral_apply_coe`), which is integrable
+({forward}`OnePoint.integrable_apply_coe`). For instance, the symplectic area of a map of the
+Riemann sphere is the planar integral of its area density in the affine coordinate.
 
-The same computation without orientations shows that the measure `|ω_FS|` of the form gives the
-sphere total mass one (`OnePoint.measure_fubiniStudyForm_univ`): in the affine chart it is
-Lebesgue measure with density `ρ`, and the remaining point `∞` is null.
+The same computation without orientations shows that the measure $`|\omega_{FS}|` of the form gives
+the sphere total mass one ({forward}`OnePoint.measure_fubiniStudyForm_univ`): in the affine chart it
+is Lebesgue measure with density $`\rho`, and the remaining point $`\infty` is null.
 
 ## Main results
 
-* `OnePoint.integralTopForm_eq_integral_apply_coe`, `OnePoint.integrable_apply_coe`: top forms on
-  the Riemann sphere are integrated in the affine coordinate.
-* `OnePoint.integralTopForm_fubiniStudyForm`: the Fubini–Study form integrates to `1` over the
-  Riemann sphere with its complex orientation.
-* `OnePoint.measure_fubiniStudyForm_univ`: its measure gives the sphere total mass one.
+* {forward}`OnePoint.integralTopForm_eq_integral_apply_coe`,
+  {forward}`OnePoint.integrable_apply_coe`: top forms on the Riemann sphere are integrated in the
+  affine coordinate.
+* {forward}`OnePoint.integralTopForm_fubiniStudyForm`: the Fubini–Study form integrates to $`1` over
+  the Riemann sphere with its complex orientation.
+* {forward}`OnePoint.measure_fubiniStudyForm_univ`: its measure gives the sphere total mass one.
 
 ## References
 
-* P. Griffiths and J. Harris, *Principles of Algebraic Geometry*, Wiley, 1978, Chapter 0,
+* P. Griffiths and J. Harris, _Principles of Algebraic Geometry_, Wiley, 1978, Chapter 0,
   Section 2 (the Fubini–Study metric, normalized so that a line has area one).
-* John M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+* John M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
   Springer, 2013, Chapter 16 (integration of top forms over parametrizations).
 -/
 
@@ -69,8 +74,8 @@ namespace OnePoint
 
 attribute [local instance] Complex.finrank_real_complex_fact
 
-/-- On the oriented basis `(1, i)` of `ℂ`, the Fubini–Study form at a finite point `z` takes the
-value `ρ(z)` of the Fubini–Study density. -/
+/-- On the oriented basis $`(1, i)` of $`\mathbb{C}`, the Fubini–Study form at a finite point
+{lean}`z` takes the value $`\rho(z)` of the Fubini–Study density. -/
 private theorem fubiniStudyForm_coe_basisOneI (z : ℂ) :
     fubiniStudyForm.val (z : OnePoint ℂ) Complex.basisOneI = fubiniStudyDensity z := by
   have hz := (SmoothBundleForm.eval₂_apply fubiniStudyForm (z : OnePoint ℂ) (1 : ℂ)
@@ -79,10 +84,10 @@ private theorem fubiniStudyForm_coe_basisOneI (z : ℂ) :
   refine (congrArg _ (funext fun i ↦ ?_)).trans hz
   fin_cases i <;> simp
 
-/-- The inclusion `ℂ → OnePoint ℂ`, with the identity as derivative, parametrizes the sphere minus
-the null set `{∞}` and is positively oriented for the complex orientation. So an integrable top
-form `φ` has integrable coefficient `z ↦ φ z ![1, i]` on the plane, and its integral is the
-integral of that coefficient. -/
+/-- The inclusion {lean}`ℂ → OnePoint ℂ`, with the identity as derivative, parametrizes the sphere
+minus the null set $`\{\infty\}` and is positively oriented for the complex orientation. So an
+integrable top form {lean}`φ` has integrable coefficient $`z \mapsto \varphi(z)(1, i)` on the plane,
+and its integral is the integral of that coefficient. -/
 private theorem integrable_and_integralTopForm_eq_integral {φ : RoughForm 𝓘(ℝ, ℂ) (OnePoint ℂ) ℝ 2}
     (hφ : IntegrableTopForm φ) :
     Integrable (fun z : ℂ ↦ φ (z : OnePoint ℂ) ![(1 : ℂ), Complex.I]) ∧
@@ -111,19 +116,19 @@ private theorem integrable_and_integralTopForm_eq_integral {φ : RoughForm 𝓘(
   -- the claim after that rewrite, which holds definitionally.
   exact h
 
-/-- **Integrals over the Riemann sphere in the affine coordinate.** The coefficient
-`z ↦ φ z ![1, i]` of an integrable top form `φ` on the Riemann sphere in the affine coordinate is
-integrable over the plane. -/
+/-- *Integrals over the Riemann sphere in the affine coordinate.* The coefficient
+$`z \mapsto \varphi(z)(1, i)` of an integrable top form {lean}`φ` on the Riemann sphere in the
+affine coordinate is integrable over the plane. -/
 theorem integrable_apply_coe {φ : RoughForm 𝓘(ℝ, ℂ) (OnePoint ℂ) ℝ 2}
     (hφ : IntegrableTopForm φ) :
     Integrable (fun z : ℂ ↦ φ (z : OnePoint ℂ) ![(1 : ℂ), Complex.I]) :=
   (integrable_and_integralTopForm_eq_integral hφ).1
 
-/-- **Integrals over the Riemann sphere in the affine coordinate.** Over the Riemann sphere with
-the canonical orientation of its complex structure, reindexed from `Fin (2 * finrank ℂ ℂ)` to
-`Fin 2`, the integral of an integrable top form `φ` is the planar integral of its coefficient
-`z ↦ φ z ![1, i]` in the affine coordinate. The point `∞` missed by the affine coordinate is a
-null set. -/
+/-- *Integrals over the Riemann sphere in the affine coordinate.* Over the Riemann sphere with the
+canonical orientation of its complex structure, reindexed from {lean}`Fin (2 * finrank ℂ ℂ)` to
+{lean}`Fin 2`, the integral of an integrable top form {lean}`φ` is the planar integral of its
+coefficient $`z \mapsto \varphi(z)(1, i)` in the affine coordinate. The point $`\infty` missed by
+the affine coordinate is a null set. -/
 theorem integralTopForm_eq_integral_apply_coe {φ : RoughForm 𝓘(ℝ, ℂ) (OnePoint ℂ) ℝ 2}
     (hφ : IntegrableTopForm φ) :
     integralTopForm ((complexManifoldOrientation ℂ (OnePoint ℂ)).reindex
@@ -131,9 +136,9 @@ theorem integralTopForm_eq_integral_apply_coe {φ : RoughForm 𝓘(ℝ, ℂ) (On
       ∫ z : ℂ, φ (z : OnePoint ℂ) ![(1 : ℂ), Complex.I] :=
   (integrable_and_integralTopForm_eq_integral hφ).2
 
-/-- **The Fubini–Study form has total integral one.** Over the Riemann sphere with the canonical
-orientation of its complex structure, reindexed from `Fin (2 * finrank ℂ ℂ)` to `Fin 2`, the
-Fubini–Study form `ω_FS` integrates to `1`. -/
+/-- *The Fubini–Study form has total integral one.* Over the Riemann sphere with the canonical
+orientation of its complex structure, reindexed from {lean}`Fin (2 * finrank ℂ ℂ)` to {lean}`Fin 2`,
+the Fubini–Study form $`\omega_{FS}` integrates to $`1`. -/
 theorem integralTopForm_fubiniStudyForm :
     integralTopForm ((complexManifoldOrientation ℂ (OnePoint ℂ)).reindex
       (finCongr ((finrank_real_of_complex ℂ).symm.trans Complex.finrank_real_complex)))
@@ -148,10 +153,10 @@ theorem integralTopForm_fubiniStudyForm :
   rw [Complex.coe_basisOneI] at h
   exact h
 
-/-- **The Fubini–Study form has total area one.** The measure `|ω_FS|` of the Fubini–Study form
-gives the Riemann sphere measure `1`: in the affine chart it is Lebesgue measure with density
-`ρ(z) = 1 / (π (1 + |z|²)²)`, which integrates to one (`OnePoint.integral_fubiniStudyDensity`),
-and the remaining point `∞` is null. -/
+/-- *The Fubini–Study form has total area one.* The measure $`|\omega_{FS}|` of the Fubini–Study
+form gives the Riemann sphere measure $`1`: in the affine chart it is Lebesgue measure with density
+$`\rho(z) = 1 / (\pi (1 + |z|^2)^2)`, which integrates to one
+({name}`OnePoint.integral_fubiniStudyDensity`), and the remaining point $`\infty` is null. -/
 @[simp]
 theorem measure_fubiniStudyForm_univ {m : MeasurableSpace (OnePoint ℂ)}
     [BorelSpace (OnePoint ℂ)] :

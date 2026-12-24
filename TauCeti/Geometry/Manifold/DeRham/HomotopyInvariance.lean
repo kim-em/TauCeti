@@ -19,17 +19,20 @@ set_option doc.verso true
 Smoothly homotopic maps induce the same map on de Rham cohomology
 ({forward}`TauCeti.deRhamCohomology.map_eq_of_homotopy`). A homotopy from $`f` to $`g` is a smooth
 map $`F : M \times [0, 1] \to M'` with $`F(x, 0) = f(x)` and $`F(x, 1) = g(x)`, where the cylinder
-$`M \times [0, 1]` is a manifold over `I.prod (𝓡∂ 1)`. The source $`M` may have boundary or corners.
+$`M \times [0, 1]` is a manifold over the product ({name}`ModelWithCorners.prod`) of the model
+$`I` of $`M` and the half-space model {lean}`modelWithCornersEuclideanHalfSpace 1`. The source $`M`
+may have boundary or corners.
 
 Since $`f` and $`g` factor through $`F` along the slice inclusions $`x \mapsto (x, 0)` and
 $`x \mapsto (x, 1)`, functoriality reduces the statement to the cylinder itself: the two slice
 inclusions induce the same map on cohomology
 ({forward}`TauCeti.deRhamCohomology.map_prodMk_left_zero_eq_map_prodMk_left_one`). In positive
 degree this is the cochain-homotopy identity of the homotopy operator: for a closed form $`\varphi`
-on $`M \times [0, 1]`, $`\iota_1^* \varphi - \iota_0^* \varphi = d(h(\varphi))` ({name}`TauCeti.mextDeriv_homotopyOperator`), and
-$`h \varphi` is again smooth. In degree zero a closed form is a locally constant function, which is
-constant along each segment $`\{x\} \times [0, 1]`. A constant map pulls forms of positive degree back to
-zero, so a smoothly contractible manifold has no cohomology in positive degrees
+on $`M \times [0, 1]`, $`\iota_1^* \varphi - \iota_0^* \varphi = d(h(\varphi))`
+({name}`TauCeti.mextDeriv_homotopyOperator`), and $`h \varphi` is again smooth. In degree zero a
+closed form is a locally constant function, which is constant along each segment
+$`\{x\} \times [0, 1]`. A constant map pulls forms of positive degree back to zero, so a smoothly
+contractible manifold has no cohomology in positive degrees
 ({forward}`TauCeti.subsingleton_deRhamCohomology_of_contraction`).
 
 On a compact manifold compactly supported and ordinary de Rham cohomology agree

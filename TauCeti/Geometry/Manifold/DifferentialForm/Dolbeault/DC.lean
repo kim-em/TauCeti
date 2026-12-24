@@ -7,22 +7,25 @@ module
 
 public import TauCeti.Geometry.Manifold.DifferentialForm.Dolbeault.ComplexManifold
 
+set_option doc.verso true
+
 /-!
 # The real operator dᶜ on complex-valued forms
 
-We use the normalization `dᶜ = i (∂bar - ∂)`, hence `ddᶜ = 2i ∂∂bar` on a complex
-manifold. The operator is complex linear on the existing smooth-form carrier. It commutes
-with conjugation, so preserves real forms, and is natural under smooth pseudoholomorphic
-pullback. Its definition and naturality work for almost complex structures. The square-zero
-and anticommutation identities assume `d = ∂ + ∂bar` in two consecutive degrees, and
-specialize to complex manifolds using the complex-manifold Dolbeault identities.
+We use the normalization $`d^c = i(\bar\partial - \partial)`, hence
+$`dd^c = 2i\,\partial\bar\partial` on a complex manifold. The operator is complex linear on the
+existing smooth-form carrier. It commutes with conjugation, so preserves real forms, and is natural
+under smooth pseudoholomorphic pullback. Its definition and naturality work for almost complex
+structures. The square-zero and anticommutation identities assume $`d = \partial + \bar\partial` in
+two consecutive degrees, and specialize to complex manifolds using the complex-manifold Dolbeault
+identities.
 
 These formulas fix the sign and factor used in potentials for fundamental forms and in
 Kähler commutator identities. No metric or compactness assumption is involved.
 
 ## References
 
-* Daniel Huybrechts, *Complex Geometry: An Introduction*, Sections 1.3 and 3.1.
+* Daniel Huybrechts, _Complex Geometry: An Introduction_, Sections 1.3 and 3.1.
   Here the normalization of dᶜ is explicitly the one displayed above.
 -/
 
@@ -42,16 +45,16 @@ namespace SmoothAlmostComplexStructure
 
 variable (J : SmoothAlmostComplexStructure I M)
 
-/-- The complex-linear operator `dᶜ = i (∂bar - ∂)` on smooth forms. -/
+/-- The complex-linear operator $`d^c = i(\bar\partial - \partial)` on smooth forms. -/
 def dC : SmoothForm I M F k →ₗ[ℂ] SmoothForm I M F (k + 1) :=
   Complex.I • (J.delBar - J.del)
 
-/-- The normalization of `dᶜ` on each form. -/
+/-- The normalization of $`d^c` on each form. -/
 theorem dC_apply (φ : SmoothForm I M F k) :
     J.dC φ = Complex.I • (J.delBar φ - J.del φ) := (rfl)
 
-/-- **`dᶜ` on functions.** For every almost complex structure `J` and every smooth function `f`,
-`dᶜ f(v) = -df(J v)`. -/
+/-- *$`d^c` on functions.* For every almost complex structure {lean}`J` and every smooth function
+{lean}`f`, $`d^c f(v) = -df(J v)`. -/
 theorem dC_apply_apply (f : SmoothForm I M F 0) (x : M) (v : TangentSpace I x) :
     (J.dC f).val x ![v] = -mvfderiv I (fun y ↦ f.val y 0) x (J x v) := by
   simp only [dC_apply, SmoothForm.smul_toRoughForm, AddSubgroupClass.coe_sub, Pi.smul_apply,
@@ -65,15 +68,15 @@ section Coefficients
 
 variable {G : Type*} [NormedAddCommGroup G] [NormedSpace ℂ G] {L : F →L[ℝ] G}
 
-/-- Complex-linear changes of coefficients commute with `dᶜ`. -/
+/-- Complex-linear changes of coefficients commute with $`d^c`. -/
 theorem mapCoeff_dC (hL : ∀ (c : ℂ) v, L (c • v) = c • L v)
     (φ : SmoothForm I M F k) :
     SmoothForm.mapCoeff L (J.dC φ) = J.dC (SmoothForm.mapCoeff L φ) := by
   simp only [dC_apply, SmoothForm.mapCoeff_smul_of_map_smul L (hL _), map_sub,
     J.mapCoeff_del hL, J.mapCoeff_delBar hL]
 
-/-- Conjugate-linear changes of coefficients also commute with `dᶜ`: the sign from
-conjugating `i` cancels the exchange of `∂` and `∂bar`. -/
+/-- Conjugate-linear changes of coefficients also commute with $`d^c`: the sign from
+conjugating $`i` cancels the exchange of $`\partial` and $`\bar\partial`. -/
 theorem mapCoeff_dC_of_map_smul_conj
     (hL : ∀ (c : ℂ) v, L (c • v) = conj c • L v) (φ : SmoothForm I M F k) :
     SmoothForm.mapCoeff L (J.dC φ) = J.dC (SmoothForm.mapCoeff L φ) := by
@@ -84,7 +87,7 @@ theorem mapCoeff_dC_of_map_smul_conj
 
 end Coefficients
 
-/-- Conjugation commutes with `dᶜ`, so `dᶜ` preserves conjugation-invariant forms. -/
+/-- Conjugation commutes with $`d^c`, so $`d^c` preserves conjugation-invariant forms. -/
 @[simp]
 theorem mapCoeff_conj_dC (φ : SmoothForm I M ℂ k) :
     SmoothForm.mapCoeff (Complex.conjCLE : ℂ →L[ℝ] ℂ) (J.dC φ) =
@@ -97,7 +100,7 @@ variable {E' H' M' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [Topolo
   {I' : ModelWithCorners ℝ E' H'} [TopologicalSpace M'] [ChartedSpace H' M']
   [IsManifold I' ∞ M'] {J' : SmoothAlmostComplexStructure I' M'} {u : M → M'}
 
-/-- Pullback by a smooth pseudoholomorphic map commutes with `dᶜ`. -/
+/-- Pullback by a smooth pseudoholomorphic map commutes with $`d^c`. -/
 theorem mpullback_dC (hu : ContMDiff I I' ∞ u) (hJ : IsPseudoholomorphic J J' u)
     (φ : SmoothForm I' M' F k) :
     SmoothForm.mpullback u hu (J'.dC φ) = J.dC (SmoothForm.mpullback u hu φ) := by
@@ -113,7 +116,8 @@ variable {J}
   (hd' : ∀ φ : SmoothForm I M F (k + 1), mextDerivₗ I (k + 1) φ = J.del φ + J.delBar φ)
 include hd hd'
 
-/-- If `d = ∂ + ∂bar` in degrees `k` and `k+1`, then `ddᶜ = 2i ∂∂bar` on `k`-forms. -/
+/-- If $`d = \partial + \bar\partial` in degrees {lean}`k` and $`k+1`, then
+$`dd^c = 2i\,\partial\bar\partial` on {lean}`k`-forms. -/
 theorem mextDerivₗ_dC_of_mextDerivₗ_eq_del_add_delBar (φ : SmoothForm I M F k) :
     mextDerivₗ I (k + 1) (J.dC φ) = (2 * Complex.I) • J.del (J.delBar φ) := by
   rw [dC_apply, SmoothForm.mextDerivₗ_smul, map_sub, hd', hd']
@@ -122,7 +126,8 @@ theorem mextDerivₗ_dC_of_mextDerivₗ_eq_del_add_delBar (φ : SmoothForm I M F
     delBar_del_of_mextDerivₗ_eq_del_add_delBar hd hd', add_zero, zero_add]
   module
 
-/-- If `d = ∂ + ∂bar` in degrees `k` and `k+1`, then `dᶜd = -ddᶜ` on `k`-forms. -/
+/-- If $`d = \partial + \bar\partial` in degrees {lean}`k` and $`k+1`, then $`d^cd = -dd^c` on
+{lean}`k`-forms. -/
 theorem dC_mextDerivₗ_of_mextDerivₗ_eq_del_add_delBar (φ : SmoothForm I M F k) :
     J.dC (mextDerivₗ I k φ) = -mextDerivₗ I (k + 1) (J.dC φ) := by
   rw [mextDerivₗ_dC_of_mextDerivₗ_eq_del_add_delBar hd hd', dC_apply, hd, map_add, map_add]
@@ -131,7 +136,8 @@ theorem dC_mextDerivₗ_of_mextDerivₗ_eq_del_add_delBar (φ : SmoothForm I M F
     delBar_del_of_mextDerivₗ_eq_del_add_delBar hd hd', add_zero, zero_add]
   module
 
-/-- If `d = ∂ + ∂bar` in degrees `k` and `k+1`, then `(dᶜ)² = 0` on `k`-forms. -/
+/-- If $`d = \partial + \bar\partial` in degrees {lean}`k` and $`k+1`, then $`(d^c)^2 = 0` on
+{lean}`k`-forms. -/
 theorem dC_dC_of_mextDerivₗ_eq_del_add_delBar (φ : SmoothForm I M F k) :
     J.dC (J.dC φ) = 0 := by
   rw [dC_apply, dC_apply, map_smul, map_smul, map_sub, map_sub]
@@ -152,7 +158,7 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V]
 open scoped TauCeti.ComplexManifold
 open SmoothAlmostComplexStructure
 
-/-- On a complex manifold, `ddᶜ = 2i ∂∂bar` in every degree. -/
+/-- On a complex manifold, $`dd^c = 2i\,\partial\bar\partial` in every degree. -/
 theorem SmoothAlmostComplexStructure.mextDerivₗ_dC_ofComplexManifold
     (φ : SmoothForm 𝓘(ℝ, V) N F k) :
     mextDerivₗ 𝓘(ℝ, V) (k + 1) ((ofComplexManifold V N).dC φ) =
@@ -160,7 +166,7 @@ theorem SmoothAlmostComplexStructure.mextDerivₗ_dC_ofComplexManifold
   mextDerivₗ_dC_of_mextDerivₗ_eq_del_add_delBar mextDerivₗ_eq_del_add_delBar_ofComplexManifold
     mextDerivₗ_eq_del_add_delBar_ofComplexManifold φ
 
-/-- On a complex manifold, `dᶜd = -ddᶜ` in every degree. -/
+/-- On a complex manifold, $`d^cd = -dd^c` in every degree. -/
 theorem SmoothAlmostComplexStructure.dC_mextDerivₗ_ofComplexManifold
     (φ : SmoothForm 𝓘(ℝ, V) N F k) :
     (ofComplexManifold V N).dC (mextDerivₗ 𝓘(ℝ, V) k φ) =
@@ -168,7 +174,7 @@ theorem SmoothAlmostComplexStructure.dC_mextDerivₗ_ofComplexManifold
   dC_mextDerivₗ_of_mextDerivₗ_eq_del_add_delBar mextDerivₗ_eq_del_add_delBar_ofComplexManifold
     mextDerivₗ_eq_del_add_delBar_ofComplexManifold φ
 
-/-- On a complex manifold, `(dᶜ)² = 0` in every degree. -/
+/-- On a complex manifold, $`(d^c)^2 = 0` in every degree. -/
 @[simp]
 theorem SmoothAlmostComplexStructure.dC_dC_ofComplexManifold
     (φ : SmoothForm 𝓘(ℝ, V) N F k) :

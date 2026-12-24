@@ -11,51 +11,59 @@ public import TauCeti.Geometry.Manifold.Instances.OnePoint.Tangent.Clutching
 import TauCeti.Analysis.Calculus.FDeriv.Prod
 import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 import TauCeti.MeasureTheory.Integral.PolarCoord
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Fubini–Study area of the standard sphere of the Riemann sphere
 
-The standard sphere `TauCeti.riemannSphereSquare` of the Riemann sphere `OnePoint ℂ` is the based
-sphere `I² / ∂I² → OnePoint ℂ`, based at `∞`, that maps the open square onto `ℂ` along rays from its
-centre. On it the clutching number of the complex tangent bundle, its first Chern number, is `2`
-(`TauCeti.clutchingNumber_tangentSpace_riemannSphereSquare`). This file computes its symplectic
-area: the integral of the Fubini–Study form `ω_FS` (`OnePoint.fubiniStudyForm`) over its class in
-`π₂(OnePoint ℂ, ∞)` is `1` (`OnePoint.sphereIntegral_fubiniStudyForm_riemannSphereSquare`), the
-total area of the sphere. For the form `a • ω_FS` of the sphere of area `a` the area of the class is
-`a` (by `TauCeti.sphereIntegral_smul`). The area and the first Chern number of a sphere class are
+The standard sphere {name}`TauCeti.riemannSphereSquare` of the Riemann sphere {lean}`OnePoint ℂ` is
+the based sphere $`I^2 / \partial I^2 \to \operatorname{OnePoint}(\mathbb{C})`, based at $`\infty`,
+that maps the open square onto $`\mathbb{C}` along rays from its centre. On it the clutching number
+of the complex tangent bundle, its first Chern number, is $`2`
+({name}`TauCeti.clutchingNumber_tangentSpace_riemannSphereSquare`). This file computes its
+symplectic area: the integral of the Fubini–Study form $`\omega_{FS}`
+({name}`OnePoint.fubiniStudyForm`) over its class in
+$`\pi_2(\operatorname{OnePoint}(\mathbb{C}), \infty)` is $`1`
+({forward}`OnePoint.sphereIntegral_fubiniStudyForm_riemannSphereSquare`), the total area of the
+sphere. For the form $`a \cdot \omega_{FS}` of the sphere of area $`a` the area of the class is $`a`
+(by {name}`TauCeti.sphereIntegral_smul`). The area and the first Chern number of a sphere class are
 the two periods with which capped Hamiltonian Floer theory on the two-sphere filters and grades its
 Novikov coefficients.
 
-The integral of a closed form over a class of `π₂` is computed on a smooth representative
-(`TauCeti.sphereIntegral_mk_of_contMDiff`). The standard sphere itself is not smooth: its radial
-rescaling `2 c / √(1 - r²)` uses the sup radius `r` of the offset `c = (s - 1/2) + (t - 1/2) i`
-from the centre of the square. Instead, with `q = |c|²` and the smooth profile
-`ψ(q) = expNegInvGlue (1/4 - q)`, which is positive for `q < 1/4` and vanishes for `q ≥ 1/4`,
-consider the map `w = c / ψ(q)` of the plane, equal to `∞` where `ψ(q) = 0`. It is smooth: near a
-point with `ψ(q) ≠ 0` it is the smooth `ℂ`-valued map `c / ψ(q)`, and near a point with
-`ψ(q) = 0`, where `c ≠ 0`, it is the inverted chart's preimage of the smooth map `ψ(q) / c`. Both
-maps rescale each ray from the centre of the square by a positive factor, so in the inverted
-coordinate the straight line `c / ((1 - τ) √(1 - r²) / 2 + τ ψ(q))` joins them through spheres
-based at `∞` (the denominator only vanishes on the boundary of the square, and for `τ = 1` outside
-the disc `q < 1/4`). Hence `w` represents the class of the standard sphere.
+The integral of a closed form over a class of $`\pi_2` is computed on a smooth representative
+({name}`TauCeti.sphereIntegral_mk_of_contMDiff`). The standard sphere itself is not smooth: its
+radial rescaling $`2 c / \sqrt{1 - r^2}` uses the sup radius $`r` of the offset
+$`c = (s - 1/2) + (t - 1/2) i` from the centre of the square. Instead, with $`q = |c|^2` and the
+smooth profile $`\psi(q) = \operatorname{expNegInvGlue}(1/4 - q)`, which is positive for $`q < 1/4`
+and vanishes for $`q \ge 1/4`, consider the map $`w = c / \psi(q)` of the plane, equal to $`\infty`
+where $`\psi(q) = 0`. It is smooth: near a point with $`\psi(q) \ne 0` it is the smooth
+$`\mathbb{C}`-valued map $`c / \psi(q)`, and near a point with $`\psi(q) = 0`, where $`c \ne 0`, it
+is the inverted chart's preimage of the smooth map $`\psi(q) / c`. Both maps rescale each ray from
+the centre of the square by a positive factor, so in the inverted coordinate the straight line
+$`c / ((1 - \tau) \sqrt{1 - r^2} / 2 + \tau \psi(q))` joins them through spheres based at $`\infty`
+(the denominator only vanishes on the boundary of the square, and for $`\tau = 1` outside the disc
+$`q < 1/4`). Hence $`w` represents the class of the standard sphere.
 
-On the disc `q < 1/4` the derivatives of `w = c / ψ(q)` give the integrand
-`ω_FS(∂s w, ∂t w) = ρ(w) Im (conj (∂s w) ∂t w) = G'(q) / π` for the primitive
-`G(q) = q / (ψ(q)² + q)`, which is `0` at `q = 0` and `1` for `q ≥ 1/4`; at the remaining points
-`ψ` attains its minimum `0`, so the derivative of `w`, read in the inverted chart, vanishes, and so
-does `G'(q)`. Integrating in polar coordinates, the integral is
-`2π ∫₀^∞ r G'(r²) / π dr = G(1/4) - G(0) = 1`.
+On the disc $`q < 1/4` the derivatives of $`w = c / \psi(q)` give the integrand
+$`\omega_{FS}(\partial_s w, \partial_t w) = \rho(w) \operatorname{Im}(\overline{\partial_s w} \, \partial_t w) = G'(q) / \pi`
+for the primitive $`G(q) = q / (\psi(q)^2 + q)`, which is $`0` at $`q = 0` and $`1` for
+$`q \ge 1/4`; at the remaining points $`\psi` attains its minimum $`0`, so the derivative of $`w`,
+read in the inverted chart, vanishes, and so does $`G'(q)`. Integrating in polar coordinates, the
+integral is $`2\pi \int_0^\infty r G'(r^2) / \pi \, dr = G(1/4) - G(0) = 1`.
 
 ## Main results
 
-* `OnePoint.sphereIntegral_fubiniStudyForm_riemannSphereSquare`: the Fubini–Study form integrates
-  to `1` over the class of the standard sphere in `π₂(OnePoint ℂ, ∞)`.
+* {forward}`OnePoint.sphereIntegral_fubiniStudyForm_riemannSphereSquare`: the Fubini–Study form
+  integrates to $`1` over the class of the standard sphere in
+  $`\pi_2(\operatorname{OnePoint}(\mathbb{C}), \infty)`.
 
 ## References
 
-* P. Griffiths and J. Harris, *Principles of Algebraic Geometry*, Wiley, 1978, Chapter 0,
+* P. Griffiths and J. Harris, _Principles of Algebraic Geometry_, Wiley, 1978, Chapter 0,
   Section 2 (the Fubini–Study metric, normalized so that a line has area one).
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS (2012),
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS (2012),
   Section 11.1 (the symplectic area and first Chern number of spherical classes).
 -/
 
@@ -68,9 +76,10 @@ open scoped Manifold Topology TauCeti.ComplexManifold Topology.Homotopy
 
 namespace OnePoint
 
-/-! ### The point `c / d` of the Riemann sphere -/
+/-! ### The point $`c / d` of the Riemann sphere -/
 
-/-- The point `c / d` of the Riemann sphere for `c : ℂ` and real `d`, read as `∞` when `d = 0`. -/
+/-- The point $`c / d` of the Riemann sphere for $`c : \mathbb{C}` and real {lean}`d`, read as
+$`\infty` when $`d = 0`. -/
 private def divPoint (c : ℂ) (d : ℝ) : OnePoint ℂ :=
   if d = 0 then ∞ else ((c / d : ℂ) : OnePoint ℂ)
 
@@ -81,8 +90,8 @@ private theorem divPoint_of_ne_zero (c : ℂ) {d : ℝ} (hd : d ≠ 0) :
 private theorem divPoint_zero (c : ℂ) : divPoint c 0 = ∞ := by
   simp [divPoint]
 
-/-- Away from `c = 0` the point `c / d` is read in the inverted chart as `d / c`, including
-`d = 0`. -/
+/-- Away from $`c = 0` the point $`c / d` is read in the inverted chart as $`d / c`, including
+$`d = 0`. -/
 private theorem divPoint_eq_invChart_symm {c : ℂ} (hc : c ≠ 0) (d : ℝ) :
     divPoint c d = invChart.symm (d • c⁻¹) := by
   rcases eq_or_ne d 0 with rfl | hd
@@ -91,24 +100,24 @@ private theorem divPoint_eq_invChart_symm {c : ℂ} (hc : c ≠ 0) (d : ℝ) :
     rw [divPoint_of_ne_zero c hd, invChart_symm_of_ne_zero h, Complex.real_smul, mul_inv, inv_inv,
       div_eq_mul_inv, mul_comm]
 
-/-- Near a point where `d ≠ 0`, the map `x ↦ c x / d x` into the Riemann sphere is the inclusion
-of the `ℂ`-valued map `c / d`. -/
+/-- Near a point where $`d \ne 0`, the map $`x \mapsto c x / d x` into the Riemann sphere is the
+inclusion of the $`\mathbb{C}`-valued map $`c / d`. -/
 private theorem divPoint_eventuallyEq_coe {X : Type*} [TopologicalSpace X] {c : X → ℂ}
     {d : X → ℝ} (hd : Continuous d) {x : X} (hx : d x ≠ 0) :
     (fun y ↦ divPoint (c y) (d y)) =ᶠ[𝓝 x] fun y ↦ ((c y / d y : ℂ) : OnePoint ℂ) := by
   filter_upwards [hd.continuousAt.eventually_ne hx] with y hy
   exact divPoint_of_ne_zero _ hy
 
-/-- Near a point where `c ≠ 0`, the map `x ↦ c x / d x` into the Riemann sphere is read in the
-inverted chart as `d / c`. -/
+/-- Near a point where $`c \ne 0`, the map $`x \mapsto c x / d x` into the Riemann sphere is read in
+the inverted chart as $`d / c`. -/
 private theorem divPoint_eventuallyEq_invChart_symm {X : Type*} [TopologicalSpace X] {c : X → ℂ}
     {d : X → ℝ} (hc : Continuous c) {x : X} (hx : c x ≠ 0) :
     (fun y ↦ divPoint (c y) (d y)) =ᶠ[𝓝 x] fun y ↦ invChart.symm (d y • (c y)⁻¹) := by
   filter_upwards [hc.continuousAt.eventually_ne hx] with y hy
   exact divPoint_eq_invChart_symm hy _
 
-/-- The map `x ↦ c x / d x` into the Riemann sphere is continuous when `c` and `d` are, provided
-`c` does not vanish where `d` does. -/
+/-- The map $`x \mapsto c x / d x` into the Riemann sphere is continuous when {lean}`c` and
+{lean}`d` are, provided {lean}`c` does not vanish where {lean}`d` does. -/
 private theorem continuous_divPoint {X : Type*} [TopologicalSpace X] {c : X → ℂ} {d : X → ℝ}
     (hc : Continuous c) (hd : Continuous d) (h : ∀ x, d x = 0 → c x ≠ 0) :
     Continuous fun x ↦ divPoint (c x) (d x) := by
@@ -123,8 +132,8 @@ private theorem continuous_divPoint {X : Type*} [TopologicalSpace X] {c : X → 
       (hc.continuousAt.div (Complex.continuous_ofReal.comp hd).continuousAt
         (by exact_mod_cast hx))
 
-/-- The map `p ↦ c p / d p` from the plane into the Riemann sphere is smooth when `c` and `d` are,
-provided `c` does not vanish where `d` does. -/
+/-- The map $`p \mapsto c p / d p` from the plane into the Riemann sphere is smooth when {lean}`c`
+and {lean}`d` are, provided {lean}`c` does not vanish where {lean}`d` does. -/
 private theorem contMDiff_divPoint {c : ℝ × ℝ → ℂ} {d : ℝ × ℝ → ℝ} (hc : ContDiff ℝ (⊤ : ℕ∞) c)
     (hd : ContDiff ℝ (⊤ : ℕ∞) d) (h : ∀ x, d x = 0 → c x ≠ 0) :
     ContMDiff 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, ℂ) (⊤ : ℕ∞) fun x ↦ divPoint (c x) (d x) := by
@@ -143,8 +152,8 @@ private theorem contMDiff_divPoint {c : ℝ × ℝ → ℂ} {d : ℝ × ℝ → 
       exact h
     exact contMDiff_coe_real.contMDiffAt.comp x hg.contMDiffAt
 
-/-- Where `d ≠ 0`, the derivative of `p ↦ c p / d p`, read in the affine chart, is that of the
-`ℂ`-valued map `p ↦ (d p)⁻¹ • c p`. -/
+/-- Where $`d \ne 0`, the derivative of $`p \mapsto c p / d p`, read in the affine chart, is that of
+the $`\mathbb{C}`-valued map $`p \mapsto (d p)^{-1} \cdot c p`. -/
 private theorem mfderiv_divPoint_of_ne_zero {c : ℝ × ℝ → ℂ} {d : ℝ × ℝ → ℝ} (hd : Continuous d)
     {x : ℝ × ℝ} (hx : d x ≠ 0) {D : ℝ × ℝ →L[ℝ] ℂ}
     (hD : HasFDerivAt (fun y ↦ (d y)⁻¹ • c y) D x) (v : ℝ × ℝ) :
@@ -160,9 +169,9 @@ private theorem mfderiv_divPoint_of_ne_zero {c : ℝ × ℝ → ℂ} {d : ℝ ×
   -- definitional cast between tangent spaces, which has no rewriting API.
   rfl
 
-/-- Where `d` attains the value `0` as its minimum and `c ≠ 0`, the map `p ↦ c p / d p` has zero
-derivative: read in the inverted chart it is `d / c`, whose derivative vanishes there with that
-of `d`. -/
+/-- Where {lean}`d` attains the value $`0` as its minimum and $`c \ne 0`, the map
+$`p \mapsto c p / d p` has zero derivative: read in the inverted chart it is $`d / c`, whose
+derivative vanishes there with that of {lean}`d`. -/
 private theorem mfderiv_divPoint_of_isLocalMin {c : ℝ × ℝ → ℂ} {d : ℝ × ℝ → ℝ}
     (hc : ContDiff ℝ (⊤ : ℕ∞) c) (hd : ContDiff ℝ (⊤ : ℕ∞) d) {x : ℝ × ℝ} (hcx : c x ≠ 0)
     (hx : d x = 0) (hmin : IsLocalMin d x) :
@@ -186,22 +195,22 @@ private theorem mfderiv_divPoint_of_isLocalMin {c : ℝ × ℝ → ℂ} {d : ℝ
 
 /-! ### A smooth representative of the standard sphere -/
 
-/-- The offset `(s - 1/2) + (t - 1/2) i` of a point of the plane from the centre of the unit
+/-- The offset $`(s - 1/2) + (t - 1/2) i` of a point of the plane from the centre of the unit
 square. -/
 private def offset (p : ℝ × ℝ) : ℂ :=
   ((p.1 - 1 / 2 : ℝ) : ℂ) + ((p.2 - 1 / 2 : ℝ) : ℂ) * Complex.I
 
-/-- The squared distance `(s - 1/2)² + (t - 1/2)²` from the centre of the unit square. -/
+/-- The squared distance $`(s - 1/2)^2 + (t - 1/2)^2` from the centre of the unit square. -/
 private def radiusSq (p : ℝ × ℝ) : ℝ :=
   (p.1 - 1 / 2) ^ 2 + (p.2 - 1 / 2) ^ 2
 
-/-- The profile `ψ(q) = expNegInvGlue (1/4 - q)`, positive for `q < 1/4` and zero for
-`q ≥ 1/4`. -/
+/-- The profile $`\psi(q) = \operatorname{expNegInvGlue}(1/4 - q)`, positive for $`q < 1/4` and zero
+for $`q \ge 1/4`. -/
 private def profile (q : ℝ) : ℝ :=
   expNegInvGlue (1 / 4 - q)
 
-/-- The smooth representative `w = c / ψ(|c|²)` of the standard sphere, `∞` outside the disc
-`|c|² < 1/4`. -/
+/-- The smooth representative $`w = c / \psi(|c|^2)` of the standard sphere, $`\infty` outside the
+disc $`|c|^2 < 1/4`. -/
 private def smoothSphere (p : ℝ × ℝ) : OnePoint ℂ :=
   divPoint (offset p) (profile (radiusSq p))
 
@@ -249,8 +258,8 @@ private theorem contMDiff_smoothSphere : ContMDiff 𝓘(ℝ, ℝ × ℝ) 𝓘(�
   contMDiff_divPoint contDiff_offset contDiff_profile_radiusSq
     fun _ ↦ offset_ne_zero_of_profile_eq_zero
 
-/-- The derivative of `expNegInvGlue` at `1/4 - q`, which is minus the derivative of the
-profile at `q`. -/
+/-- The derivative of {name}`expNegInvGlue` at $`1/4 - q`, which is minus the derivative of the
+profile at {lean}`q`. -/
 private theorem hasDerivAt_profile (q : ℝ) :
     HasDerivAt profile (-deriv expNegInvGlue (1 / 4 - q)) q := by
   have h := ((expNegInvGlue.contDiff (n := 1)).differentiable (by simp)
@@ -260,23 +269,23 @@ private theorem hasDerivAt_profile (q : ℝ) :
 
 /-! ### The integrand -/
 
-/-- The derivative `G'(q) = ψ(q) (ψ(q) - 2 q ψ'(q)) / (ψ(q)² + q)²` of the primitive
-`G(q) = q / (ψ(q)² + q)`; the integrand of the Fubini–Study form along the smooth sphere at a
-point with `|c|² = q` is `G'(q) / π`. -/
+/-- The derivative $`G'(q) = \psi(q) (\psi(q) - 2 q \psi'(q)) / (\psi(q)^2 + q)^2` of the primitive
+$`G(q) = q / (\psi(q)^2 + q)`; the integrand of the Fubini–Study form along the smooth sphere at a
+point with $`|c|^2 = q` is $`G'(q) / \pi`. -/
 private def areaDensity (q : ℝ) : ℝ :=
   profile q * (profile q + 2 * q * deriv expNegInvGlue (1 / 4 - q)) / (profile q ^ 2 + q) ^ 2
 
-/-- The primitive `G(q) = q / (ψ(q)² + q)` of `areaDensity`. -/
+/-- The primitive $`G(q) = q / (\psi(q)^2 + q)` of {name}`areaDensity`. -/
 private def areaPrimitive (q : ℝ) : ℝ :=
   q / (profile q ^ 2 + q)
 
 private theorem areaDensity_of_le {q : ℝ} (hq : 1 / 4 ≤ q) : areaDensity q = 0 := by
   simp [areaDensity, profile_eq_zero_iff.2 hq]
 
-/-- The derivative of `ψ(|c|²)⁻¹ c` along a curve `γ` in the plane, at a time where
-`ψ = ψ(|c|²) ≠ 0`: if `c ∘ γ` has derivative `v` and `|c|² ∘ γ` has derivative `r'`, it is
-`ψ⁻¹ v + r' e ψ⁻² c`, for `e = expNegInvGlue' (1/4 - |c|²)`, which is minus the derivative of the
-profile. -/
+/-- The derivative of $`\psi(|c|^2)^{-1} c` along a curve {lean}`γ` in the plane, at a time where
+$`\psi = \psi(|c|^2) \ne 0`: if $`c \circ \gamma` has derivative {lean}`v` and $`|c|^2 \circ \gamma`
+has derivative {lean}`r'`, it is $`\psi^{-1} v + r' e \psi^{-2} c`, for
+$`e = \operatorname{expNegInvGlue}'(1/4 - |c|^2)`, which is minus the derivative of the profile. -/
 private theorem hasDerivAt_profile_inv_smul_offset {γ : ℝ → ℝ × ℝ} {τ : ℝ} {v : ℂ} {r' : ℝ}
     (ho : HasDerivAt (fun τ ↦ offset (γ τ)) v τ) (hr : HasDerivAt (fun τ ↦ radiusSq (γ τ)) r' τ)
     (h : profile (radiusSq (γ τ)) ≠ 0) :
@@ -291,8 +300,9 @@ private theorem hasDerivAt_profile_inv_smul_offset {γ : ℝ → ℝ × ℝ} {τ
   convert hp.smul ho using 3
   ring
 
-/-- The partial derivative `∂s (ψ⁻¹ c)` of the smooth sphere in the affine chart, at a point where
-`ψ = ψ(|c|²) ≠ 0`: it is `ψ⁻¹ + 2 (s - 1/2) e ψ⁻² c`, for `e = expNegInvGlue' (1/4 - |c|²)`. -/
+/-- The partial derivative $`\partial_s (\psi^{-1} c)` of the smooth sphere in the affine chart, at
+a point where $`\psi = \psi(|c|^2) \ne 0`: it is $`\psi^{-1} + 2 (s - 1/2) e \psi^{-2} c`, for
+$`e = \operatorname{expNegInvGlue}'(1/4 - |c|^2)`. -/
 private theorem hasDerivAt_fst {s t : ℝ} (h : profile (radiusSq (s, t)) ≠ 0) :
     HasDerivAt (fun s' ↦ (profile (radiusSq (s', t)))⁻¹ • offset (s', t))
       ((profile (radiusSq (s, t)))⁻¹ • (1 : ℂ) +
@@ -306,8 +316,9 @@ private theorem hasDerivAt_fst {s t : ℝ} (h : profile (radiusSq (s, t)) ≠ 0)
       (((hasDerivAt_id s).sub_const (1 / 2 : ℝ)).pow 2).add_const ((t - 1 / 2) ^ 2)
   exact hasDerivAt_profile_inv_smul_offset (γ := fun s' ↦ (s', t)) ho hr h
 
-/-- The partial derivative `∂t (ψ⁻¹ c)` of the smooth sphere in the affine chart, at a point where
-`ψ = ψ(|c|²) ≠ 0`: it is `ψ⁻¹ i + 2 (t - 1/2) e ψ⁻² c`, for `e = expNegInvGlue' (1/4 - |c|²)`. -/
+/-- The partial derivative $`\partial_t (\psi^{-1} c)` of the smooth sphere in the affine chart, at
+a point where $`\psi = \psi(|c|^2) \ne 0`: it is $`\psi^{-1} i + 2 (t - 1/2) e \psi^{-2} c`, for
+$`e = \operatorname{expNegInvGlue}'(1/4 - |c|^2)`. -/
 private theorem hasDerivAt_snd {s t : ℝ} (h : profile (radiusSq (s, t)) ≠ 0) :
     HasDerivAt (fun t' ↦ (profile (radiusSq (s, t')))⁻¹ • offset (s, t'))
       ((profile (radiusSq (s, t)))⁻¹ • Complex.I +
@@ -321,8 +332,8 @@ private theorem hasDerivAt_snd {s t : ℝ} (h : profile (radiusSq (s, t)) ≠ 0)
       (((hasDerivAt_id t).sub_const (1 / 2 : ℝ)).pow 2).const_add ((s - 1 / 2) ^ 2)
   exact hasDerivAt_profile_inv_smul_offset (γ := fun t' ↦ (s, t')) ho hr h
 
-/-- The smooth sphere has derivative `0` where the profile vanishes: there the profile attains its
-minimum `0`. -/
+/-- The smooth sphere has derivative $`0` where the profile vanishes: there the profile attains its
+minimum $`0`. -/
 private theorem mfderiv_smoothSphere_of_profile_eq_zero {p : ℝ × ℝ}
     (h : profile (radiusSq p) = 0) : mfderiv 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, ℂ) smoothSphere p = 0 := by
   have hmin : IsLocalMin (fun p ↦ profile (radiusSq p)) p :=
@@ -330,7 +341,7 @@ private theorem mfderiv_smoothSphere_of_profile_eq_zero {p : ℝ × ℝ}
   exact mfderiv_divPoint_of_isLocalMin contDiff_offset contDiff_profile_radiusSq
     (offset_ne_zero_of_profile_eq_zero h) h hmin
 
-/-- **The integrand of the Fubini–Study form along the smooth sphere** is `G'(|c|²) / π`. -/
+/-- *The integrand of the Fubini–Study form along the smooth sphere* is $`G'(|c|^2) / \pi`. -/
 private theorem fubiniStudyForm_smoothSphere (p : ℝ × ℝ) :
     fubiniStudyForm.val (smoothSphere p) ![mfderiv 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, ℂ) smoothSphere p (1, 0),
       mfderiv 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, ℂ) smoothSphere p (0, 1)] =
@@ -397,8 +408,8 @@ private theorem continuousAt_areaDensity {q : ℝ} (hq : 0 ≤ q) : ContinuousAt
     ((((hψ.pow 2).add continuous_id).pow 2).continuousAt)
     (pow_ne_zero 2 (profile_sq_add_pos hq).ne')
 
-/-- The radial profile of the integrand integrates against `r dr` to `1 / (2π)`, through the
-primitive `r ↦ G(r²) / (2π)`. -/
+/-- The radial profile of the integrand integrates against $`r \, dr` to $`1 / (2\pi)`, through the
+primitive $`r \mapsto G(r^2) / (2\pi)`. -/
 private theorem integral_Ioi_mul_areaDensity :
     ∫ r in Ioi (0 : ℝ), r * (Real.pi⁻¹ * areaDensity (r ^ 2)) = (2 * Real.pi)⁻¹ := by
   have hderiv (r : ℝ) : HasDerivAt (fun r : ℝ ↦ Real.pi⁻¹ * areaPrimitive (r ^ 2) / 2)
@@ -432,14 +443,14 @@ private theorem integral_Ioi_mul_areaDensity :
   simp only [zero_pow two_ne_zero, areaPrimitive_zero]
   ring
 
-/-- The integrand integrates to `1` over `ℂ`, in polar coordinates. -/
+/-- The integrand integrates to $`1` over $`\mathbb{C}`, in polar coordinates. -/
 private theorem integral_areaDensity_norm_sq :
     ∫ z : ℂ, Real.pi⁻¹ * areaDensity (‖z‖ ^ 2) = 1 := by
   rw [integral_fun_norm_complex fun r ↦ Real.pi⁻¹ * areaDensity (r ^ 2)]
   simp only [smul_eq_mul, integral_Ioi_mul_areaDensity]
   field_simp
 
-/-- The integrand integrates to `1` over the plane `ℝ × ℝ`. -/
+/-- The integrand integrates to $`1` over the plane $`\mathbb{R} \times \mathbb{R}`. -/
 private theorem integral_areaDensity_radiusSq :
     ∫ p : ℝ × ℝ, Real.pi⁻¹ * areaDensity (radiusSq p) = 1 := by
   rw [← Complex.volume_preserving_equiv_real_prod.integral_comp']
@@ -452,7 +463,7 @@ private theorem integral_areaDensity_radiusSq :
   rw [h, integral_sub_right_eq_self (fun w : ℂ ↦ Real.pi⁻¹ * areaDensity (‖w‖ ^ 2)),
     integral_areaDensity_norm_sq]
 
-/-- Outside the unit square the point is outside the disc `|c|² < 1/4`. -/
+/-- Outside the unit square the point is outside the disc $`|c|^2 < 1/4`. -/
 private theorem one_fourth_le_radiusSq_of_notMem {p : ℝ × ℝ}
     (hp : p ∉ Icc ((0 : ℝ), (0 : ℝ)) (1, 1)) : 1 / 4 ≤ radiusSq p := by
   obtain ⟨a, b⟩ := p
@@ -461,7 +472,7 @@ private theorem one_fourth_le_radiusSq_of_notMem {p : ℝ × ℝ}
   refine hp ⟨Prod.mk_le_mk.2 ⟨?_, ?_⟩, Prod.mk_le_mk.2 ⟨?_, ?_⟩⟩ <;>
     nlinarith [sq_nonneg (a - 1 / 2), sq_nonneg (b - 1 / 2)]
 
-/-- **The Fubini–Study integral of the smooth sphere over the unit square is `1`.** -/
+/-- *The Fubini–Study integral of the smooth sphere over the unit square is $`1`.* -/
 private theorem rectangleIntegral_smoothSphere :
     rectangleIntegral fubiniStudyForm.val smoothSphere (0, 0) (1, 1) = 1 := by
   rw [← IsSmoothForm.setIntegral_eq_rectangleIntegral (fubiniStudyForm.isSmoothForm.of_le (by simp))
@@ -481,7 +492,7 @@ private theorem radiusSq_eq_norm_sq (y : Fin 2 → unitInterval) :
     radiusSq ((y 0 : ℝ), (y 1 : ℝ)) = ‖squareCenterOffset y‖ ^ 2 := by
   rw [← offset_eq_squareCenterOffset, norm_offset_sq]
 
-/-- On the boundary of the unit square the point is outside the disc `|c|² < 1/4`. -/
+/-- On the boundary of the unit square the point is outside the disc $`|c|^2 < 1/4`. -/
 private theorem profile_eq_zero_of_mem_boundary {y : Fin 2 → unitInterval}
     (hy : y ∈ Cube.boundary (Fin 2)) : profile (radiusSq ((y 0 : ℝ), (y 1 : ℝ))) = 0 := by
   refine profile_eq_zero_iff.2 ?_
@@ -489,13 +500,13 @@ private theorem profile_eq_zero_of_mem_boundary {y : Fin 2 → unitInterval}
     simp only [radiusSq, hi, Set.Icc.coe_zero, Set.Icc.coe_one] <;>
     nlinarith [sq_nonneg ((y 0 : ℝ) - 1 / 2), sq_nonneg ((y 1 : ℝ) - 1 / 2)]
 
-/-- The smooth sphere on the unit square, a sphere based at `∞`. -/
+/-- The smooth sphere on the unit square, a sphere based at $`\infty`. -/
 private def smoothSphereGenLoop : Ω^ (Fin 2) (OnePoint ℂ) ∞ :=
   ⟨⟨fun y ↦ smoothSphere ((y 0 : ℝ), (y 1 : ℝ)),
     contMDiff_smoothSphere.continuous.comp (by fun_prop)⟩, fun y hy ↦ by
       simp [smoothSphere, profile_eq_zero_of_mem_boundary hy, divPoint_zero]⟩
 
-/-- The denominator `√(1 - r²) / 2` of the standard sphere `c / (√(1 - r²) / 2)`. -/
+/-- The denominator $`\sqrt{1 - r^2} / 2` of the standard sphere $`c / (\sqrt{1 - r^2} / 2)`. -/
 private def squareScale (y : Fin 2 → unitInterval) : ℝ :=
   √(1 - cubeRadius y ^ 2) / 2
 
@@ -537,8 +548,8 @@ private theorem squareCenterOffset_ne_zero_of_homotopyScale_eq_zero
     linarith
   · simp [homotopyScale, ht', hb.ne'] at hx
 
-/-- **The smooth sphere represents the standard sphere.** In the inverted coordinate the
-straight line `c / ((1 - τ) √(1 - r²) / 2 + τ ψ(|c|²))` joins the standard sphere to the smooth
+/-- *The smooth sphere represents the standard sphere.* In the inverted coordinate the straight line
+$`c / ((1 - \tau) \sqrt{1 - r^2} / 2 + \tau \psi(|c|^2))` joins the standard sphere to the smooth
 sphere relative to the boundary of the square. -/
 private def smoothSphereHomotopy :
     (riemannSphereSquare : C(Fin 2 → unitInterval, OnePoint ℂ)).HomotopyRel
@@ -564,10 +575,11 @@ private def smoothSphereHomotopy :
 
 /-! ### The Fubini–Study area of the standard sphere -/
 
-/-- **The Fubini–Study area of the standard sphere is `1`.** The integral of the Fubini–Study form
-`ω_FS` over the class of the standard sphere `TauCeti.riemannSphereSquare` in
-`π₂(OnePoint ℂ, ∞)` is `1`, the total area of the Riemann sphere. On the same class the first Chern
-number of the tangent bundle is `2` (`TauCeti.clutchingNumber_tangentSpace_riemannSphereSquare`). -/
+/-- *The Fubini–Study area of the standard sphere is $`1`.* The integral of the Fubini–Study form
+$`\omega_{FS}` over the class of the standard sphere {name}`TauCeti.riemannSphereSquare` in
+$`\pi_2(\operatorname{OnePoint}(\mathbb{C}), \infty)` is $`1`, the total area of the Riemann sphere.
+On the same class the first Chern number of the tangent bundle is $`2`
+({name}`TauCeti.clutchingNumber_tangentSpace_riemannSphereSquare`). -/
 theorem sphereIntegral_fubiniStudyForm_riemannSphereSquare :
     sphereIntegral fubiniStudyForm.val ∞ ⟦riemannSphereSquare⟧ = 1 := by
   rw [show (⟦riemannSphereSquare⟧ : HomotopyGroup (Fin 2) (OnePoint ℂ) ∞) =

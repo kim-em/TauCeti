@@ -7,16 +7,20 @@ module
 
 public import TauCeti.Geometry.Manifold.Boundary.Interior
 public import TauCeti.Geometry.Manifold.DifferentialForm.Pullback.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pulling forms back to the interior of a manifold with corners
 
-The interior of a manifold with corners `M` modelled on a finite-dimensional space `E` is a
-manifold without boundary, with its charts in `E` (`ModelWithCorners.instChartedSpaceInterior`),
-and the inclusion of the interior has the identity of `E` as its differential
-(`ModelWithCorners.mfderiv_subtypeVal_interior`). So pulling a form back along this inclusion does
-not change its value at any interior point (`TauCeti.mpullback_subtypeVal_interior_apply`): a form
-on `M` is determined at the interior points by its restriction to the interior.
+The interior of a manifold with corners $`M` modelled on a finite-dimensional space $`E` is a
+manifold without boundary, with its charts in $`E`
+({name}`ModelWithCorners.instChartedSpaceInterior`), and the inclusion of the interior has the
+identity of $`E` as its differential ({name}`ModelWithCorners.mfderiv_subtypeVal_interior`). So
+pulling a form back along this inclusion does not change its value at any interior point
+({forward}`TauCeti.mpullback_subtypeVal_interior_apply`): a form on $`M` is determined at the
+interior points by its restriction to the interior.
 -/
 
 public section

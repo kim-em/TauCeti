@@ -9,20 +9,24 @@ public import TauCeti.Geometry.Manifold.DifferentialForm.Integration.TopForm
 public import TauCeti.Geometry.Manifold.DifferentialForm.Wedge.Smooth.Basic
 import TauCeti.Geometry.Manifold.DifferentialForm.Wedge.MapCoeff
 import TauCeti.Geometry.Manifold.Riemannian.HodgeStar.Pairing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nondegeneracy of the integrated paired wedge
 
-On an oriented manifold of positive dimension `m = k + l`, the integration pairing
-`(α, β) ↦ ∫_M α ∧ β` of real forms is nondegenerate on compactly supported forms
-(`TauCeti.SmoothForm.exists_integralTopForm_wedge_ne_zero`). This file extends the statement to
-vector-valued forms paired by a nondegenerate continuous bilinear form
-`μ : F →L[ℝ] G →L[ℝ] ℝ`: a nonzero compactly supported `F`-valued `k`-form `φ` has a `G`-valued
-`l`-form `ψ` with `∫_M μ(φ ∧ ψ) ≠ 0`
-(`TauCeti.SmoothForm.exists_integralTopForm_wedgeWith_ne_zero`).
+On an oriented manifold of positive dimension $`m = k + l`, the integration pairing
+$`(\alpha, \beta) \mapsto \int_M \alpha \land \beta` of real forms is nondegenerate on compactly
+supported forms ({name}`TauCeti.SmoothForm.exists_integralTopForm_wedge_ne_zero`). This file extends
+the statement to vector-valued forms paired by a nondegenerate continuous bilinear form $`\mu`, a
+continuous $`\mathbb{R}`-linear map from $`F` to the continuous $`\mathbb{R}`-linear maps from $`G`
+to $`\mathbb{R}`: a nonzero compactly supported $`F`-valued $`k`-form $`\varphi` has a $`G`-valued
+$`l`-form $`\psi` with $`\int_M \mu(\varphi \land \psi) \ne 0`
+({forward}`TauCeti.SmoothForm.exists_integralTopForm_wedgeWith_ne_zero`).
 
 This is the nondegeneracy statement behind integrated pairings of Lie-algebra-valued forms such as
-the Atiyah–Bott form `∫_M B(a ∧ b)` on connections.
+the Atiyah–Bott form $`\int_M B(a \land b)` on connections.
 -/
 
 public section
@@ -39,11 +43,11 @@ variable {E H M F G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteD
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [NormedAddCommGroup G] [NormedSpace ℝ G]
 
-/-- **Paired wedges are nondegenerate**: for a nondegenerate real-valued pairing `μ`, a nonzero
-compactly supported smooth `F`-valued `k`-form `φ` on an oriented manifold of positive dimension
-`m = k + l` pairs nontrivially with some smooth `G`-valued form `ψ` of the complementary degree,
-`∫_M μ(φ ∧ ψ) ≠ 0`. For `F = G = ℝ` and `μ` the product this is
-`TauCeti.SmoothForm.exists_integralTopForm_wedge_ne_zero`. -/
+/-- *Paired wedges are nondegenerate*: for a nondegenerate real-valued pairing {lean}`μ`, a nonzero
+compactly supported smooth {lean}`F`-valued {lean}`k`-form {lean}`φ` on an oriented manifold of
+positive dimension $`m = k + l` pairs nontrivially with some smooth {lean}`G`-valued form $`\psi` of
+the complementary degree, $`\int_M \mu(\varphi \land \psi) \ne 0`. For $`F = G = \mathbb{R}` and
+{lean}`μ` the product this is {name}`TauCeti.SmoothForm.exists_integralTopForm_wedge_ne_zero`. -/
 theorem exists_integralTopForm_wedgeWith_ne_zero {m k l : ℕ} [NeZero m]
     (o : Manifold.Orientation I M (Fin m)) (hkl : k + l = m)
     {μ : F →L[ℝ] G →L[ℝ] ℝ} (hμ : ∀ u, (∀ z, μ u z = 0) → u = 0) {φ : SmoothForm I M F k}

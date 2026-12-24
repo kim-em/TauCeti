@@ -9,57 +9,62 @@ public import TauCeti.Geometry.Manifold.DeRham.PoincarePairing.Basic
 public import TauCeti.Geometry.Manifold.Orientation.Cover.Descent
 import TauCeti.Geometry.Manifold.DeRham.Integration.Bijective
 import TauCeti.Geometry.Manifold.Orientation.Cover.Integration
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # De Rham cohomology and the orientation double cover
 
-Let `π : M' → M` be the orientation double cover of a manifold `M`, and `τ` its deck involution,
-which reverses the canonical orientation of `M'`.
+Let $`\pi : M' \to M` be the orientation double cover of a manifold $`M`, and $`\tau` its deck
+involution, which reverses the canonical orientation of $`M'`.
 
-**Pullback to the cover is injective on cohomology.** If `π^*φ = dη` on `M'`, then the
-deck-invariant part `(η + τ^*η) / 2` of the primitive is still a primitive of `π^*φ`, because
-`π ∘ τ = π`. Being deck-invariant, it is the pullback `π^*ψ` of a smooth form `ψ` on `M`, and
-`dψ = φ` because pullback along the surjective local diffeomorphism `π` is injective
-(`TauCeti.Manifold.OrientationCover.exists_mextDerivₗ_eq_of_mextDerivₗ_eq_mpullback_proj`).
-The support of `ψ` is the image under `π` of the support of the invariant part, so `ψ` is
-compactly supported when `η` is. Hence `π^*` is injective on de Rham cohomology and on
-compactly supported de Rham cohomology, in every degree and with no orientability, connectedness
-or compactness assumption.
+*Pullback to the cover is injective on cohomology.* If $`\pi^*\varphi = d\eta` on $`M'`, then the
+deck-invariant part $`(\eta + \tau^*\eta) / 2` of the primitive is still a primitive of
+$`\pi^*\varphi`, because $`\pi \circ \tau = \pi`. Being deck-invariant, it is the pullback
+$`\pi^*\psi` of a smooth form $`\psi` on $`M`, and $`d\psi = \varphi` because pullback along the
+surjective local diffeomorphism $`\pi` is injective
+({name}`TauCeti.Manifold.OrientationCover.exists_mextDerivₗ_eq_of_mextDerivₗ_eq_mpullback_proj`).
+The support of $`\psi` is the image under $`\pi` of the support of the invariant part, so $`\psi` is
+compactly supported when $`\eta` is. Hence $`\pi^*` is injective on de Rham cohomology and on
+compactly supported de Rham cohomology, in every degree and with no orientability, connectedness or
+compactness assumption.
 
-**Integrals of pulled-back top forms vanish.** Since `τ` reverses the canonical orientation, the
-integral of a `τ`-invariant top form on `M'` equals its own negative. Pullbacks along `π` are
-`τ`-invariant, so `∫_{M'} π^*φ = 0` for every top form `φ` on `M`
-(`TauCeti.Manifold.OrientationCover.integralTopForm_mpullback_proj_eq_zero`), and integration
-`H^n_c(M') → ℝ` vanishes on the image of `π^*`.
+*Integrals of pulled-back top forms vanish.* Since $`\tau` reverses the canonical orientation, the
+integral of a $`\tau`-invariant top form on $`M'` equals its own negative. Pullbacks along $`\pi`
+are $`\tau`-invariant, so $`\int_{M'} \pi^*\varphi = 0` for every top form $`\varphi` on $`M`
+({name}`TauCeti.Manifold.OrientationCover.integralTopForm_mpullback_proj_eq_zero`), and integration
+$`H^n_c(M') \to \mathbb{R}` vanishes on the image of $`\pi^*`.
 
-**Top cohomology of a nonorientable manifold vanishes.** These two steps reduce top-degree
-cohomology of a nonorientable manifold to the orientable case. When `M` is connected and
-nonorientable, `M'` is connected and oriented, so integration is injective on `H^n_c(M')`. The
-class `π^*[φ]` has integral zero, hence vanishes, and then `[φ] = 0` in `H^n_c(M)`. Together with
-the orientable case, `H^n_c(M)` is nonzero exactly when `M` is orientable, for connected
-boundaryless Hausdorff σ-compact `M`; for compact `M` the same holds for `H^n_dR(M)`.
+*Top cohomology of a nonorientable manifold vanishes.* These two steps reduce top-degree cohomology
+of a nonorientable manifold to the orientable case. When $`M` is connected and nonorientable, $`M'`
+is connected and oriented, so integration is injective on $`H^n_c(M')`. The class $`\pi^*[\varphi]`
+has integral zero, hence vanishes, and then $`[\varphi] = 0` in $`H^n_c(M)`. Together with the
+orientable case, $`H^n_c(M)` is nonzero exactly when $`M` is orientable, for connected boundaryless
+Hausdorff σ-compact $`M`; for compact $`M` the same holds for $`H^n_{dR}(M)`.
 
 ## Main results
 
-* `TauCeti.Manifold.OrientationCover.deRhamCohomology_map_proj_injective`: pullback to the
+* {forward}`TauCeti.Manifold.OrientationCover.deRhamCohomology_map_proj_injective`: pullback to the
   orientation cover is injective on de Rham cohomology.
-* `TauCeti.Manifold.OrientationCover.compactlySupportedDeRhamCohomology_map_proj_injective`:
+* {forward}`TauCeti.Manifold.OrientationCover.compactlySupportedDeRhamCohomology_map_proj_injective`:
   pullback to the orientation cover is injective on compactly supported de Rham cohomology.
-* `TauCeti.Manifold.OrientationCover.integral_map_proj_eq_zero`: integration on top compactly
-  supported cohomology of the cover vanishes on classes pulled back from `M`.
-* `TauCeti.subsingleton_compactlySupportedDeRhamCohomology_of_not_orientable`: `H^n_c(M) = 0` for
-  a preconnected nonorientable boundaryless Hausdorff σ-compact manifold `M` of dimension `n`.
-* `TauCeti.nontrivial_compactlySupportedDeRhamCohomology_iff_orientable`: for connected such `M`,
-  `H^n_c(M) ≠ 0` if and only if `M` is orientable.
-* `TauCeti.subsingleton_deRhamCohomology_of_not_orientable`,
-  `TauCeti.nontrivial_deRhamCohomology_iff_orientable`: the same for `H^n_dR(M)` when `M` is
-  compact.
+* {forward}`TauCeti.Manifold.OrientationCover.integral_map_proj_eq_zero`: integration on top
+  compactly supported cohomology of the cover vanishes on classes pulled back from $`M`.
+* {forward}`TauCeti.subsingleton_compactlySupportedDeRhamCohomology_of_not_orientable`:
+  $`H^n_c(M) = 0` for a preconnected nonorientable boundaryless Hausdorff σ-compact manifold $`M` of
+  dimension $`n`.
+* {forward}`TauCeti.nontrivial_compactlySupportedDeRhamCohomology_iff_orientable`: for connected
+  such $`M`, $`H^n_c(M) \ne 0` if and only if $`M` is orientable.
+* {forward}`TauCeti.subsingleton_deRhamCohomology_of_not_orientable`,
+  {forward}`TauCeti.nontrivial_deRhamCohomology_iff_orientable`: the same for $`H^n_{dR}(M)` when
+  $`M` is compact.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, second edition, Graduate Texts in
+* John M. Lee, _Introduction to Smooth Manifolds_, second edition, Graduate Texts in
   Mathematics 218, Springer, 2013, Theorem 17.34 and its proof.
-* R. Bott and L. W. Tu, *Differential Forms in Algebraic Topology*, GTM 82, Chapter I, §6
+* R. Bott and L. W. Tu, _Differential Forms in Algebraic Topology_, GTM 82, Chapter I, §6
   (forms on a covering invariant under the deck transformations).
 -/
 
@@ -132,7 +137,7 @@ end Primitive
 section Integral
 
 /-- Integration on top compactly supported cohomology of the orientation double cover, for its
-canonical orientation, vanishes on every class pulled back from `M`. -/
+canonical orientation, vanishes on every class pulled back from {lean}`M`. -/
 @[simp]
 theorem integral_map_proj_eq_zero [IsManifold I ∞ M] [BoundarylessManifold I M] [T2Space M]
     [SigmaCompactSpace M] (c : compactlySupportedDeRhamCohomology I M (Module.finrank ℝ E)) :
@@ -155,9 +160,9 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [IsManifold I ∞ M] [BoundarylessManifold I M] [T2Space M]
 
 open Manifold.OrientationCover in
-/-- **Top compactly supported cohomology of a nonorientable manifold.** On a preconnected,
-nonorientable, boundaryless, Hausdorff, σ-compact finite-dimensional smooth manifold `M` of
-dimension `n`, the top compactly supported de Rham cohomology `H^n_c(M)` vanishes. -/
+/-- *Top compactly supported cohomology of a nonorientable manifold.* On a preconnected,
+nonorientable, boundaryless, Hausdorff, σ-compact finite-dimensional smooth manifold {lean}`M` of
+dimension $`n`, the top compactly supported de Rham cohomology $`H^n_c(M)` vanishes. -/
 theorem subsingleton_compactlySupportedDeRhamCohomology_of_not_orientable [SigmaCompactSpace M]
     [PreconnectedSpace M] (h : ¬ Orientable I M) :
     Subsingleton (compactlySupportedDeRhamCohomology I M (Module.finrank ℝ E)) := by
@@ -178,9 +183,9 @@ theorem subsingleton_compactlySupportedDeRhamCohomology_of_not_orientable [Sigma
     (compactlySupportedDeRhamCohomology.injective_integral canonicalOrientation) _
     (integral_map_proj_eq_zero c)
 
-/-- On a connected boundaryless Hausdorff σ-compact finite-dimensional smooth manifold `M` of
-dimension `n`, the top compactly supported de Rham cohomology `H^n_c(M)` is nonzero if and only
-if `M` is orientable. -/
+/-- On a connected boundaryless Hausdorff σ-compact finite-dimensional smooth manifold {lean}`M` of
+dimension $`n`, the top compactly supported de Rham cohomology $`H^n_c(M)` is nonzero if and only
+if {lean}`M` is orientable. -/
 theorem nontrivial_compactlySupportedDeRhamCohomology_iff_orientable [SigmaCompactSpace M]
     [ConnectedSpace M] :
     Nontrivial (compactlySupportedDeRhamCohomology I M (Module.finrank ℝ E)) ↔ Orientable I M :=
@@ -188,16 +193,16 @@ theorem nontrivial_compactlySupportedDeRhamCohomology_iff_orientable [SigmaCompa
     (subsingleton_compactlySupportedDeRhamCohomology_of_not_orientable h) hc, fun ⟨⟨o⟩⟩ ↦
     (compactlySupportedDeRhamCohomologyIntegralEquiv o).symm.injective.nontrivial⟩
 
-/-- **Top de Rham cohomology of a compact nonorientable manifold.** On a compact, preconnected,
-nonorientable, boundaryless, Hausdorff finite-dimensional smooth manifold `M` of dimension `n`,
-the top de Rham cohomology `H^n_dR(M)` vanishes. -/
+/-- *Top de Rham cohomology of a compact nonorientable manifold.* On a compact, preconnected,
+nonorientable, boundaryless, Hausdorff finite-dimensional smooth manifold {lean}`M` of dimension
+$`n`, the top de Rham cohomology $`H^n_{dR}(M)` vanishes. -/
 theorem subsingleton_deRhamCohomology_of_not_orientable [CompactSpace M] [PreconnectedSpace M]
     (h : ¬ Orientable I M) : Subsingleton (deRhamCohomology I M (Module.finrank ℝ E)) :=
   have := subsingleton_compactlySupportedDeRhamCohomology_of_not_orientable h
   (compactlySupportedDeRhamCohomology.toDeRhamCohomology_bijective I _).surjective.subsingleton
 
-/-- A compact connected boundaryless Hausdorff finite-dimensional smooth manifold `M` of
-dimension `n` is orientable if and only if its top de Rham cohomology `H^n_dR(M)` is nonzero. -/
+/-- A compact connected boundaryless Hausdorff finite-dimensional smooth manifold {lean}`M` of
+dimension $`n` is orientable if and only if its top de Rham cohomology $`H^n_{dR}(M)` is nonzero. -/
 theorem nontrivial_deRhamCohomology_iff_orientable [CompactSpace M] [ConnectedSpace M] :
     Nontrivial (deRhamCohomology I M (Module.finrank ℝ E)) ↔ Orientable I M := by
   rw [← nontrivial_compactlySupportedDeRhamCohomology_iff_orientable]

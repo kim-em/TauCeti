@@ -7,20 +7,24 @@ module
 
 public import TauCeti.Geometry.Manifold.DifferentialForm.Regularity
 import TauCeti.Geometry.Manifold.MFDeriv.Localized
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Values of exact one-forms at a point
 
-On a finite-dimensional Hausdorff manifold of positive dimension, every vector `a` of the
-coefficient space is the value of an exact smooth `1`-form `df` on some tangent vector at a given
-point (`TauCeti.exists_mextDerivₗ_ofFunction_val_eq`). The function `f` is taken with derivative
-`ℓ (·) • a` at the point, for a linear form `ℓ` taking the value `1` on a nonzero vector, using
-the smooth functions with a prescribed derivative of `TauCeti.exists_contMDiffMap_mvfderiv_eq`.
+On a finite-dimensional Hausdorff manifold of positive dimension, every vector $`a` of the
+coefficient space is the value of an exact smooth $`1`-form $`df` on some tangent vector at a given
+point ({forward}`TauCeti.exists_mextDerivₗ_ofFunction_val_eq`). The function $`f` is taken with
+derivative $`\mathcal{l} (\cdot) \cdot a` at the point, for a linear form $`\mathcal{l}` taking the
+value $`1` on a nonzero vector, using the smooth functions with a prescribed derivative of
+{name}`TauCeti.exists_contMDiffMap_mvfderiv_eq`.
 
 ## Main results
 
-* `TauCeti.exists_mextDerivₗ_ofFunction_val_eq`: every vector is the value of an exact smooth
-  `1`-form on some tangent vector at a given point.
+* {forward}`TauCeti.exists_mextDerivₗ_ofFunction_val_eq`: every vector is the value of an exact
+  smooth $`1`-form on some tangent vector at a given point.
 -/
 
 public section
@@ -35,9 +39,9 @@ variable {E H M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- On a finite-dimensional Hausdorff manifold of positive dimension, every vector `a` of the
-coefficient space is the value of an exact smooth `1`-form `df` on some tangent vector `v` at a
-given point `x`: `df(v) = a`. -/
+/-- On a finite-dimensional Hausdorff manifold of positive dimension, every vector {lean}`a` of the
+coefficient space is the value of an exact smooth $`1`-form $`df` on some tangent vector $`v` at a
+given point {lean}`x`: $`\operatorname{df}(v) = a`. -/
 theorem exists_mextDerivₗ_ofFunction_val_eq [Nontrivial E] (x : M) (a : F) :
     ∃ (f : C^∞⟮I, M; 𝓘(ℝ, F), F⟯) (v : TangentSpace I x),
       (mextDerivₗ I 0 (SmoothForm.ofFunction f)).val x ![v] = a := by

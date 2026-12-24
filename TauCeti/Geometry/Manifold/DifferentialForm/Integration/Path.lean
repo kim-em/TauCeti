@@ -13,71 +13,81 @@ public import TauCeti.Geometry.Manifold.MFDeriv.Curve
 public import TauCeti.Geometry.Manifold.PiecewisePath
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integration of one-forms along curves
 
-The integral of a `1`-form `φ` on a manifold `M` along a curve `γ : ℝ → M` over the oriented
-interval `a..b` is the interval integral of `φ` evaluated on the velocity of `γ`,
+The integral of a $`1`-form $`\varphi` on a manifold $`M` along a curve $`\gamma : \mathbb{R} \to M`
+over the oriented interval $`a..b` is the interval integral of $`\varphi` evaluated on the velocity
+of $`\gamma`,
 
-`∫_γ φ = ∫ t in a..b, φ (γ t) (γ' t)`,
+$`\int_\gamma \varphi = \int_a^b \varphi(\gamma(t))(\gamma'(t))\,dt`,
 
-where the velocity `TauCeti.Manifold.curveVelocity I γ t` is the manifold derivative of `γ` on
-the unit vector. Equivalently, it is the interval integral of the pullback `γ^* φ`, a `1`-form on
-`ℝ`, evaluated on the unit vector (`TauCeti.pathIntegral_eq_integral_mpullback`). For a
-real-valued form and `a < b`, it is the canonical oriented integral over `[a, b]` of the pullback
-of `φ` along `γ` (`TauCeti.integralTopForm_mpullback_Icc_eq_pathIntegral`).
+where the velocity {forward_lean}`TauCeti.Manifold.curveVelocity I γ t` is the manifold derivative
+of $`\gamma` on the unit vector. Equivalently, it is the interval integral of the pullback
+$`\gamma^* \varphi`, a $`1`-form on $`\mathbb{R}`, evaluated on the unit vector
+({forward}`TauCeti.pathIntegral_eq_integral_mpullback`). For a real-valued form and $`a < b`, it is
+the canonical oriented integral over $`[a, b]` of the pullback of $`\varphi` along $`\gamma`
+({forward}`TauCeti.integralTopForm_mpullback_Icc_eq_pathIntegral`).
 
 Line integrals are the basic tool for detecting de Rham cohomology classes in degree one. The
-integral of the differential of a `C¹` function is its endpoint difference
-(`TauCeti.pathIntegral_mextDeriv_ofFunction`, `TauCeti.pathIntegral_mextDeriv`), so exact forms
-integrate to zero around closed curves (`TauCeti.pathIntegral_eq_zero_of_mem_exactForms`). The
-integral is invariant under `C¹` reparametrization (`TauCeti.pathIntegral_comp`), changes sign
-when the curve is reversed (`TauCeti.pathIntegral_comp_sub_left`), is additive under
-concatenation of curves (`TauCeti.pathIntegral_curveConcat`), is natural under pullback
-(`TauCeti.pathIntegral_mpullback`), and only depends on the values of the form along the curve
-(`TauCeti.pathIntegral_congr`) and on the curve away from the endpoints
-(`TauCeti.pathIntegral_congr_of_eqOn_uIoo`).
+integral of the differential of a $`C^1` function is its endpoint difference
+({forward}`TauCeti.pathIntegral_mextDeriv_ofFunction`, {forward}`TauCeti.pathIntegral_mextDeriv`),
+so exact forms integrate to zero around closed curves
+({forward}`TauCeti.pathIntegral_eq_zero_of_mem_exactForms`). The integral is invariant under $`C^1`
+reparametrization ({forward}`TauCeti.pathIntegral_comp`), changes sign when the curve is reversed
+({forward}`TauCeti.pathIntegral_comp_sub_left`), is additive under concatenation of curves
+({forward}`TauCeti.pathIntegral_curveConcat`), is natural under pullback
+({forward}`TauCeti.pathIntegral_mpullback`), and only depends on the values of the form along the
+curve ({forward}`TauCeti.pathIntegral_congr`) and on the curve away from the endpoints
+({forward}`TauCeti.pathIntegral_congr_of_eqOn_uIoo`).
 
-Along a map `i : N → M` pulling `φ` back to the differential of `f`, the line integral of `φ` along
-`i ∘ c` is the change of `f` along `c` (`TauCeti.pathIntegral_comp_eq_sub_of_mpullback_eq`). For a
-family of such maps `i s` with primitives `f s`, along a curve `s ↦ i s (c s)` moving with the
-family, the change of `f s (c s)` acquires a correction: the integral of the moving-primitive term
-`φ(∂_s i) - ∂_s f` (`TauCeti.movingPrimitiveTerm`,
-`TauCeti.pathIntegral_eq_sub_add_integral_movingPrimitiveTerm`). This is how the boundary of a
-Floer strip contributes to its energy when the boundary Lagrangians move.
+Along a map $`i : N \to M` pulling $`\varphi` back to the differential of $`f`, the line integral of
+$`\varphi` along $`i \circ c` is the change of $`f` along $`c`
+({forward}`TauCeti.pathIntegral_comp_eq_sub_of_mpullback_eq`). For a family of such maps $`i(s)`
+with primitives $`f(s)`, along a curve $`s \mapsto i(s)(c(s))` moving with the family, the change of
+$`f(s)(c(s))` acquires a correction: the integral of the moving-primitive term
+$`\varphi(\partial_s i) - \partial_s f` ({forward}`TauCeti.movingPrimitiveTerm`,
+{forward}`TauCeti.pathIntegral_eq_sub_add_integral_movingPrimitiveTerm`). This is how the boundary
+of a Floer strip contributes to its energy when the boundary Lagrangians move.
 
 ## Main declarations
 
-* `TauCeti.pathIntegral φ γ a b`: the integral of the `1`-form `φ` along `γ` from `a` to `b`;
-  `TauCeti.pathIntegralₗ`: along a `C¹` curve, the same integral as a linear map on smooth forms.
-* `TauCeti.continuousAt_apply_curveVelocity` and
-  `TauCeti.IsSmoothForm.continuous_apply_curveVelocity`: the integrand is continuous at every
-  parameter where the curve is `C¹` and the form is continuous at the point of the curve, so for
-  a continuous form along a `C¹` curve it is continuous.
-* `TauCeti.pathIntegral_mextDeriv_ofFunction` and `TauCeti.pathIntegral_mextDeriv`: the
-  fundamental theorem of calculus for line integrals.
-* `TauCeti.pathIntegral_eq_zero_of_mem_exactForms`: exact `1`-forms integrate to zero around
-  closed `C¹` curves.
-* `TauCeti.pathIntegral_eq_sum_of_eqOn`: decomposition into integrable pieces, with
-  `TauCeti.intervalIntegrable_apply_curveVelocity_of_contMDiffOn` providing integrability from
-  regularity within each closed piece and continuity of the form along it.
-* `TauCeti.Manifold.IsPiecewiseContMDiffOn.intervalIntegrable_apply_curveVelocity`: integrability
-  along piecewise `C¹` curves.
-* `Function.Periodic.pathIntegral_add_eq`: the integral over a period is independent of its origin.
-* `TauCeti.pathIntegral_comp`, `TauCeti.pathIntegral_comp_of_contDiff`: invariance under `C¹`
-  reparametrization.
-* `TauCeti.pathIntegral_curveConcat`: additivity under concatenation of curves.
-* `TauCeti.exists_contMDiff_loop_pathIntegral_eq_sub`: two smooth curves with common endpoints
-  form a smooth loop whose line integral is the difference of theirs.
-* `TauCeti.pathIntegral_mpullback`: naturality under pullback.
-* `TauCeti.movingPrimitiveTerm` and `TauCeti.pathIntegral_eq_sub_add_integral_movingPrimitiveTerm`:
-  the fundamental theorem of calculus along a moving family of maps with exact pullbacks.
+* {forward_lean}`TauCeti.pathIntegral φ γ a b`: the integral of the $`1`-form $`\varphi` along
+  $`\gamma` from $`a` to $`b`; {forward}`TauCeti.pathIntegralₗ`: along a $`C^1` curve, the same
+  integral as a linear map on smooth forms.
+* {forward}`TauCeti.continuousAt_apply_curveVelocity` and
+  {forward}`TauCeti.IsSmoothForm.continuous_apply_curveVelocity`: the integrand is continuous at
+  every parameter where the curve is $`C^1` and the form is continuous at the point of the curve, so
+  for a continuous form along a $`C^1` curve it is continuous.
+* {forward}`TauCeti.pathIntegral_mextDeriv_ofFunction` and
+  {forward}`TauCeti.pathIntegral_mextDeriv`: the fundamental theorem of calculus for line integrals.
+* {forward}`TauCeti.pathIntegral_eq_zero_of_mem_exactForms`: exact $`1`-forms integrate to zero
+  around closed $`C^1` curves.
+* {forward}`TauCeti.pathIntegral_eq_sum_of_eqOn`: decomposition into integrable pieces, with
+  {forward}`TauCeti.intervalIntegrable_apply_curveVelocity_of_contMDiffOn` providing integrability
+  from regularity within each closed piece and continuity of the form along it.
+* {forward}`TauCeti.Manifold.IsPiecewiseContMDiffOn.intervalIntegrable_apply_curveVelocity`:
+  integrability along piecewise $`C^1` curves.
+* {forward}`Function.Periodic.pathIntegral_add_eq`: the integral over a period is independent of its
+  origin.
+* {forward}`TauCeti.pathIntegral_comp`, {forward}`TauCeti.pathIntegral_comp_of_contDiff`: invariance
+  under $`C^1` reparametrization.
+* {forward}`TauCeti.pathIntegral_curveConcat`: additivity under concatenation of curves.
+* {forward}`TauCeti.exists_contMDiff_loop_pathIntegral_eq_sub`: two smooth curves with common
+  endpoints form a smooth loop whose line integral is the difference of theirs.
+* {forward}`TauCeti.pathIntegral_mpullback`: naturality under pullback.
+* {forward}`TauCeti.movingPrimitiveTerm` and
+  {forward}`TauCeti.pathIntegral_eq_sub_add_integral_movingPrimitiveTerm`: the fundamental theorem
+  of calculus along a moving family of maps with exact pullbacks.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Chapter 11, section
-  *Line Integrals*.
+* John M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Chapter 11, section
+  _Line Integrals_.
 -/
 
 public section
@@ -93,8 +103,10 @@ variable {E H M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topologic
   {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- The integral of a `1`-form `φ` along a curve `γ : ℝ → M` over the oriented interval `a..b`:
-the interval integral of `φ` evaluated on the velocity of `γ`. -/
+/-- The integral of a $`1`-form {lean}`φ` along a curve $`\gamma : \mathbb{R} \to M` over the
+oriented interval $`a..b`: the interval integral of {lean}`φ` evaluated on the velocity of
+{lean}`γ`.
+-/
 def pathIntegral (φ : RoughForm I M F 1) (γ : ℝ → M) (a b : ℝ) : F :=
   ∫ t in a..b, φ (γ t) fun _ ↦ Manifold.curveVelocity I γ t
 
@@ -103,7 +115,7 @@ theorem pathIntegral_def (φ : RoughForm I M F 1) (γ : ℝ → M) (a b : ℝ) :
     pathIntegral φ γ a b = ∫ t in a..b, φ (γ t) fun _ ↦ Manifold.curveVelocity I γ t :=
   (rfl)
 
-/-- On a real normed space, the line integral of a rough `1`-form is the
+/-- On a real normed space, the line integral of a rough $`1`-form is the
 interval integral of its ordinary derivative formula. -/
 theorem pathIntegral_eq_integral_deriv {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup F] [NormedSpace ℝ F] (φ : RoughForm 𝓘(ℝ, E) E F 1)
@@ -171,8 +183,8 @@ theorem pathIntegral_symm (φ : RoughForm I M F 1) (γ : ℝ → M) (a b : ℝ) 
   intervalIntegral.integral_symm a b
 
 /-- Line integrals over adjacent intervals add up, as soon as the form evaluated on the velocity
-is interval integrable on both intervals. For a continuous form along a `C¹` curve this is
-`TauCeti.IsSmoothForm.intervalIntegrable_apply_curveVelocity`. -/
+is interval integrable on both intervals. For a continuous form along a $`C^1` curve this is
+{forward}`TauCeti.IsSmoothForm.intervalIntegrable_apply_curveVelocity`. -/
 theorem pathIntegral_add_adjacent {φ : RoughForm I M F 1} {γ : ℝ → M} {a b c : ℝ}
     (hab : IntervalIntegrable (fun t ↦ φ (γ t) fun _ ↦ Manifold.curveVelocity I γ t) volume a b)
     (hbc : IntervalIntegrable (fun t ↦ φ (γ t) fun _ ↦ Manifold.curveVelocity I γ t) volume b c) :
@@ -244,8 +256,8 @@ theorem pathIntegral_smul (c : ℝ) (φ : RoughForm I M F 1) (γ : ℝ → M) (a
   simp [pathIntegral_def, intervalIntegral.integral_smul]
 
 /-- The line integral of a sum of forms is the sum of the line integrals, as soon as both forms
-evaluated on the velocity are interval integrable. For continuous forms along a `C¹` curve this
-is `TauCeti.IsSmoothForm.intervalIntegrable_apply_curveVelocity`. -/
+evaluated on the velocity are interval integrable. For continuous forms along a $`C^1` curve this
+is {forward}`TauCeti.IsSmoothForm.intervalIntegrable_apply_curveVelocity`. -/
 theorem pathIntegral_add {φ ψ : RoughForm I M F 1} {γ : ℝ → M} {a b : ℝ}
     (hφ : IntervalIntegrable (fun t ↦ φ (γ t) fun _ ↦ Manifold.curveVelocity I γ t) volume a b)
     (hψ : IntervalIntegrable (fun t ↦ ψ (γ t) fun _ ↦ Manifold.curveVelocity I γ t) volume a b) :
@@ -255,7 +267,7 @@ theorem pathIntegral_add {φ ψ : RoughForm I M F 1} {γ : ℝ → M} {a b : ℝ
 
 /-- The line integral of a difference of forms is the difference of the line integrals, as soon
 as both forms evaluated on the velocity are interval integrable. For continuous forms along a
-`C¹` curve this is `TauCeti.IsSmoothForm.intervalIntegrable_apply_curveVelocity`. -/
+$`C^1` curve this is {forward}`TauCeti.IsSmoothForm.intervalIntegrable_apply_curveVelocity`. -/
 theorem pathIntegral_sub {φ ψ : RoughForm I M F 1} {γ : ℝ → M} {a b : ℝ}
     (hφ : IntervalIntegrable (fun t ↦ φ (γ t) fun _ ↦ Manifold.curveVelocity I γ t) volume a b)
     (hψ : IntervalIntegrable (fun t ↦ ψ (γ t) fun _ ↦ Manifold.curveVelocity I γ t) volume a b) :
@@ -265,7 +277,7 @@ theorem pathIntegral_sub {φ ψ : RoughForm I M F 1} {γ : ℝ → M} {a b : ℝ
 
 /-! ### Periodic curves -/
 
-/-- A `1`-form evaluated on the velocity of a `T`-periodic curve is `T`-periodic. -/
+/-- A $`1`-form evaluated on the velocity of a {lean}`T`-periodic curve is {lean}`T`-periodic. -/
 theorem _root_.Function.Periodic.apply_curveVelocity {γ : ℝ → M} {T : ℝ}
     (hγ : Function.Periodic γ T) (φ : RoughForm I M F 1) :
     Function.Periodic (fun s ↦ φ (γ s) fun _ ↦ Manifold.curveVelocity I γ s) T := fun s ↦ by
@@ -273,15 +285,15 @@ theorem _root_.Function.Periodic.apply_curveVelocity {γ : ℝ → M} {T : ℝ}
   rw [← Manifold.curveVelocity_comp_add_right]
   exact congrArg (fun δ : ℝ → M ↦ φ (δ s) fun _ ↦ Manifold.curveVelocity I δ s) hγ.funext
 
-/-- The line integral of a `1`-form along a `T`-periodic curve over an interval of length `T`
-does not depend on the interval. -/
+/-- The line integral of a $`1`-form along a {lean}`T`-periodic curve over an interval of length
+{lean}`T` does not depend on the interval. -/
 theorem _root_.Function.Periodic.pathIntegral_add_eq {γ : ℝ → M} {T : ℝ}
     (hγ : Function.Periodic γ T) (φ : RoughForm I M F 1) (a b : ℝ) :
     pathIntegral φ γ a (a + T) = pathIntegral φ γ b (b + T) := by
   simpa only [pathIntegral_def] using (hγ.apply_curveVelocity φ).intervalIntegral_add_eq a b
 
-/-- A `1`-form evaluated on the velocity of a `T`-periodic curve, integrable over one period, is
-integrable over every interval. -/
+/-- A $`1`-form evaluated on the velocity of a {lean}`T`-periodic curve, integrable over one period,
+is integrable over every interval. -/
 theorem _root_.Function.Periodic.intervalIntegrable_apply_curveVelocity
     {φ : RoughForm I M F 1} {γ : ℝ → M} {T : ℝ} (hγ : Function.Periodic γ T)
     (hT : T ≠ 0) {a : ℝ}
@@ -294,8 +306,8 @@ section Continuous
 
 variable [IsManifold I 1 M]
 
-/-- A `1`-form evaluated on the velocity of a curve is continuous, as a function of the
-parameter, at every parameter where the curve is `C¹` and the form is continuous at the point of
+/-- A $`1`-form evaluated on the velocity of a curve is continuous, as a function of the
+parameter, at every parameter where the curve is $`C^1` and the form is continuous at the point of
 the curve. -/
 theorem continuousAt_apply_curveVelocity {φ : RoughForm I M F 1} {γ : ℝ → M} {t : ℝ}
     (hφ : ContMDiffAt I (I.prod 𝓘(ℝ, E [⋀^Fin 1]→L[ℝ] F)) 0
@@ -310,21 +322,21 @@ theorem continuousAt_apply_curveVelocity {φ : RoughForm I M F 1} {γ : ℝ → 
   -- the unit tangent vector of the parameter line is the real number `1`
   exact mpullback_apply γ φ u _
 
-/-- Along a `C¹` curve, a continuous `1`-form evaluated on the velocity is a continuous function
+/-- Along a $`C^1` curve, a continuous $`1`-form evaluated on the velocity is a continuous function
 of the parameter. -/
 theorem IsSmoothForm.continuous_apply_curveVelocity {φ : RoughForm I M F 1}
     (hφ : IsSmoothForm I 0 φ) {γ : ℝ → M} (hγ : ContMDiff 𝓘(ℝ, ℝ) I 1 γ) :
     Continuous fun t ↦ φ (γ t) fun _ ↦ Manifold.curveVelocity I γ t :=
   continuous_iff_continuousAt.2 fun t ↦ continuousAt_apply_curveVelocity (hφ.contMDiff _) (hγ t)
 
-/-- A continuous `1`-form is interval integrable along a `C¹` curve. -/
+/-- A continuous $`1`-form is interval integrable along a $`C^1` curve. -/
 theorem IsSmoothForm.intervalIntegrable_apply_curveVelocity {φ : RoughForm I M F 1}
     (hφ : IsSmoothForm I 0 φ) {γ : ℝ → M} (hγ : ContMDiff 𝓘(ℝ, ℝ) I 1 γ) (a b : ℝ) :
     IntervalIntegrable (fun t ↦ φ (γ t) fun _ ↦ Manifold.curveVelocity I γ t) volume a b :=
   (hφ.continuous_apply_curveVelocity hγ).intervalIntegrable a b
 
-/-- The line integral along a `C¹` curve `γ` over the oriented interval `a..b`, as a linear map
-on smooth `1`-forms (`TauCeti.pathIntegralₗ_apply`). -/
+/-- The line integral along a $`C^1` curve {lean}`γ` over the oriented interval $`a..b`, as a linear
+map on smooth $`1`-forms ({forward}`TauCeti.pathIntegralₗ_apply`). -/
 def pathIntegralₗ {γ : ℝ → M} (hγ : ContMDiff 𝓘(ℝ, ℝ) I 1 γ) (a b : ℝ) :
     SmoothForm I M F 1 →ₗ[ℝ] F where
   toFun φ := pathIntegral φ.val γ a b
@@ -333,15 +345,17 @@ def pathIntegralₗ {γ : ℝ → M} (hγ : ContMDiff 𝓘(ℝ, ℝ) I 1 γ) (a 
     ((ψ.isSmoothForm.of_le (by simp)).intervalIntegrable_apply_curveVelocity hγ a b)
   map_smul' c φ := pathIntegral_smul c φ.val γ a b
 
-/-- The linear map `TauCeti.pathIntegralₗ hγ a b` is the line integral along `γ` over `a..b`. -/
+/-- The linear map {name}`TauCeti.pathIntegralₗ` applied to {lean}`hγ`, {lean}`a` and {lean}`b` is
+the line integral along {lean}`γ` over $`a..b`.
+-/
 @[simp]
 theorem pathIntegralₗ_apply {γ : ℝ → M} (hγ : ContMDiff 𝓘(ℝ, ℝ) I 1 γ) (a b : ℝ)
     (φ : SmoothForm I M F 1) :
     pathIntegralₗ hγ a b φ = pathIntegral φ.val γ a b :=
   (rfl)
 
-/-- A form continuous at the points of a `C¹` arc is interval integrable along the arc.
-The curve only needs to be `C¹` within the closed interval, including at its endpoints. -/
+/-- A form continuous at the points of a $`C^1` arc is interval integrable along the arc.
+The curve only needs to be $`C^1` within the closed interval, including at its endpoints. -/
 theorem intervalIntegrable_apply_curveVelocity_of_contMDiffOn {φ : RoughForm I M F 1}
     {γ : ℝ → M} {a b : ℝ}
     (hφ : ∀ t ∈ uIcc a b, ContMDiffAt I (I.prod 𝓘(ℝ, E [⋀^Fin 1]→L[ℝ] F)) 0
@@ -365,9 +379,9 @@ theorem intervalIntegrable_apply_curveVelocity_of_contMDiffOn {φ : RoughForm I 
     rw [mfderivWithin_of_mem_nhds (I := 𝓘(ℝ, ℝ)) (I' := I) (f := γ) hn] at hm
     simpa only [Manifold.curveVelocity_apply] using hm
 
-/-- A continuous `1`-form evaluated on the velocity of a curve agreeing with `C¹` pieces on
+/-- A continuous $`1`-form evaluated on the velocity of a curve agreeing with $`C^1` pieces on
 consecutive open intervals is integrable over the whole interval. Each piece only needs to be
-`C¹` within its closed parameter interval. -/
+$`C^1` within its closed parameter interval. -/
 theorem IsSmoothForm.intervalIntegrable_apply_curveVelocity_of_eqOn {φ : RoughForm I M F 1}
     (hφ : IsSmoothForm I 0 φ) {γ : ℝ → M} {f : ℕ → ℝ → M} {t : ℕ → ℝ} {n : ℕ}
     (hf : ∀ i < n, ContMDiffOn 𝓘(ℝ, ℝ) I 1 (f i) (uIcc (t i) (t (i + 1))))
@@ -377,7 +391,7 @@ theorem IsSmoothForm.intervalIntegrable_apply_curveVelocity_of_eqOn {φ : RoughF
   TauCeti.intervalIntegrable_apply_curveVelocity_of_eqOn (fun i hi ↦
     intervalIntegrable_apply_curveVelocity_of_contMDiffOn (fun _ _ ↦ hφ.contMDiff _) (hf i hi)) hγ
 
-/-- A form continuous at the points of a piecewise `C¹` curve is interval integrable along it. -/
+/-- A form continuous at the points of a piecewise $`C^1` curve is interval integrable along it. -/
 theorem Manifold.IsPiecewiseContMDiffOn.intervalIntegrable_apply_curveVelocity
     {φ : RoughForm I M F 1} {γ : ℝ → M} {a b : ℝ}
     (hγ : Manifold.IsPiecewiseContMDiffOn I 1 γ a b)
@@ -393,9 +407,9 @@ theorem Manifold.IsPiecewiseContMDiffOn.intervalIntegrable_apply_curveVelocity
     exact (h₁ fun t ht ↦ hφ t ⟨ht.1, ht.2.trans hvw.le⟩).trans
       (h₂ fun t ht ↦ hφ t ⟨huv.le.trans ht.1, ht.2⟩)
 
-/-- **Reparametrization invariance.** The line integral of a continuous form along `γ ∘ σ`, for
-a `C¹` change of parameter `σ`, is the line integral along `γ` between the image endpoints. The
-change of parameter need not be monotone. -/
+/-- *Reparametrization invariance.* The line integral of a continuous form along
+$`\gamma \circ \sigma`, for a $`C^1` change of parameter {lean}`σ`, is the line integral along
+{lean}`γ` between the image endpoints. The change of parameter need not be monotone. -/
 theorem pathIntegral_comp {φ : RoughForm I M F 1} (hφ : IsSmoothForm I 0 φ) {γ : ℝ → M}
     (hγ : ContMDiff 𝓘(ℝ, ℝ) I 1 γ) {σ σ' : ℝ → ℝ} {a b : ℝ}
     (hσ : ∀ t ∈ uIcc a b, HasDerivAt σ (σ' t) t) (hσ' : ContinuousOn σ' (uIcc a b)) :
@@ -407,24 +421,25 @@ theorem pathIntegral_comp {φ : RoughForm I M F 1} (hφ : IsSmoothForm I 0 φ) {
     ((hγ (σ t)).mdifferentiableAt one_ne_zero)]
   simpa using (φ (γ (σ t))).map_smul_univ (fun _ ↦ σ' t) fun _ ↦ Manifold.curveVelocity I γ (σ t)
 
-/-- The line integral along an affine reparametrization `t ↦ γ (c * t + d)` is the line integral
-along `γ` between the image endpoints. -/
+/-- The line integral along an affine reparametrization {lean}`fun t ↦ γ (c * t + d)` is the line
+integral along {lean}`γ` between the image endpoints. -/
 theorem pathIntegral_comp_mul_add {φ : RoughForm I M F 1} (hφ : IsSmoothForm I 0 φ)
     {γ : ℝ → M} (hγ : ContMDiff 𝓘(ℝ, ℝ) I 1 γ) (c d a b : ℝ) :
     pathIntegral φ (fun t ↦ γ (c * t + d)) a b = pathIntegral φ γ (c * a + d) (c * b + d) :=
   pathIntegral_comp hφ hγ (σ := fun t ↦ c * t + d) (σ' := fun _ ↦ c)
     (fun t _ ↦ by simpa using ((hasDerivAt_id t).const_mul c).add_const d) continuousOn_const
 
-/-- The line integral along a reparametrization `γ ∘ σ` by a `C¹` map `σ : ℝ → ℝ` is the line
-integral along `γ` between the image endpoints. -/
+/-- The line integral along a reparametrization $`\gamma \circ \sigma` by a $`C^1` map
+$`\sigma : \mathbb{R} \to \mathbb{R}` is the line integral along {lean}`γ` between the image
+endpoints. -/
 theorem pathIntegral_comp_of_contDiff {φ : RoughForm I M F 1} (hφ : IsSmoothForm I 0 φ)
     {γ : ℝ → M} (hγ : ContMDiff 𝓘(ℝ, ℝ) I 1 γ) {σ : ℝ → ℝ} (hσ : ContDiff ℝ 1 σ) (a b : ℝ) :
     pathIntegral φ (γ ∘ σ) a b = pathIntegral φ γ (σ a) (σ b) :=
   pathIntegral_comp hφ hγ (σ' := deriv σ) (fun t _ ↦ (hσ.differentiable one_ne_zero t).hasDerivAt)
     (hσ.continuous_deriv le_rfl).continuousOn
 
-/-- The line integral along the reversed curve `t ↦ γ (d - t)` is the negative of the line integral
-along `γ` between the image endpoints. -/
+/-- The line integral along the reversed curve $`t \mapsto \gamma (d - t)` is the negative of the
+line integral along {lean}`γ` between the image endpoints. -/
 theorem pathIntegral_comp_sub_left {φ : RoughForm I M F 1} (hφ : IsSmoothForm I 0 φ)
     {γ : ℝ → M} (hγ : ContMDiff 𝓘(ℝ, ℝ) I 1 γ) (d a b : ℝ) :
     pathIntegral φ (fun t ↦ γ (d - t)) a b = -pathIntegral φ γ (d - b) (d - a) := by
@@ -432,7 +447,7 @@ theorem pathIntegral_comp_sub_left {φ : RoughForm I M F 1} (hφ : IsSmoothForm 
   simp only [neg_one_mul, neg_add_eq_sub] at h
   rw [h, pathIntegral_symm]
 
-/-- The line integral along a concatenation of two `C¹` curves, constant near the junction point,
+/-- The line integral along a concatenation of two $`C^1` curves, constant near the junction point,
 is the sum of the line integrals. -/
 theorem pathIntegral_curveConcat {φ : RoughForm I M F 1} (hφ : IsSmoothForm I 0 φ)
     {γ₁ γ₂ : ℝ → M} {y : M} (hγ₁ : ContMDiff 𝓘(ℝ, ℝ) I 1 γ₁)
@@ -463,9 +478,10 @@ theorem pathIntegral_curveConcat {φ : RoughForm I M F 1} (hφ : IsSmoothForm I 
     norm_num
   rw [hl, hm, hr, zero_add]
 
-/-- Two smooth curves from `x₀` to `y`, constant on `(-∞, 0]` and on `[1, ∞)`, form a smooth loop
-at `x₀`, the first followed by the reversed second. The line integral of a continuous form along
-this loop is the difference of the line integrals along the two curves. -/
+/-- Two smooth curves from {lean}`x₀` to {lean}`y`, constant on $`(-\infty, 0]` and on
+$`[1, \infty)`, form a smooth loop at {lean}`x₀`, the first followed by the reversed second. The
+line integral of a continuous form along this loop is the difference of the line integrals along the
+two curves. -/
 theorem exists_contMDiff_loop_pathIntegral_eq_sub {φ : RoughForm I M F 1}
     (hφ : IsSmoothForm I 0 φ) {x₀ y : M} {γ γ' : ℝ → M} (hγ : ContMDiff 𝓘(ℝ, ℝ) I ∞ γ)
     (hγ₀ : ∀ t ≤ 0, γ t = x₀) (hγ₁ : ∀ t, 1 ≤ t → γ t = y) (hγ' : ContMDiff 𝓘(ℝ, ℝ) I ∞ γ')
@@ -490,9 +506,9 @@ section Pullback
 variable {E' H' M' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [TopologicalSpace H']
   {I' : ModelWithCorners ℝ E' H'} [TopologicalSpace M'] [ChartedSpace H' M']
 
-/-- **Naturality of line integrals.** The line integral of the pullback `f^* φ` along `γ` is the
-line integral of `φ` along `f ∘ γ`, as soon as `f` and `γ` are differentiable along the interval
-of integration. -/
+/-- *Naturality of line integrals.* The line integral of the pullback $`f^* \varphi` along {lean}`γ`
+is the line integral of {lean}`φ` along $`f \circ \gamma`, as soon as {lean}`f` and {lean}`γ` are
+differentiable along the interval of integration. -/
 theorem pathIntegral_mpullback {f : M → M'} (φ : RoughForm I' M' F 1) {γ : ℝ → M} {a b : ℝ}
     (hf : ∀ t ∈ uIcc a b, MDifferentiableAt I I' f (γ t))
     (hγ : ∀ t ∈ uIcc a b, MDifferentiableAt 𝓘(ℝ, ℝ) I γ t) :
@@ -506,8 +522,8 @@ theorem pathIntegral_mpullback {f : M → M'} (φ : RoughForm I' M' F 1) {γ : �
         (hγ t ht).mdifferentiableWithinAt
   simp only [Function.comp_apply, hv]
 
-/-- The line integral of a one-form along the curve `t ↦ u (x, t)` is the integral of the pullback
-of the form along `u` on the second coordinate vector. -/
+/-- The line integral of a one-form along the curve $`t \mapsto u (x, t)` is the integral of the
+pullback of the form along {lean}`u` on the second coordinate vector. -/
 theorem pathIntegral_apply_snd {α : RoughForm I M F 1} {u : ℝ × ℝ → M}
     (hu : ContMDiff 𝓘(ℝ, ℝ × ℝ) I 1 u) (x a b : ℝ) :
     pathIntegral α (fun t ↦ u (x, t)) a b =
@@ -522,8 +538,8 @@ theorem pathIntegral_apply_snd {α : RoughForm I M F 1} {u : ℝ × ℝ → M}
   refine (ContinuousAlternatingMap.compContinuousLinearMap_apply _ _ _).trans ?_
   congr 1
 
-/-- The line integral of a one-form along the curve `s ↦ u (s, y)` is the integral of the pullback
-of the form along `u` on the first coordinate vector. -/
+/-- The line integral of a one-form along the curve $`s \mapsto u (s, y)` is the integral of the
+pullback of the form along {lean}`u` on the first coordinate vector. -/
 theorem pathIntegral_apply_fst {α : RoughForm I M F 1} {u : ℝ × ℝ → M}
     (hu : ContMDiff 𝓘(ℝ, ℝ × ℝ) I 1 u) (y a b : ℝ) :
     pathIntegral α (fun s ↦ u (s, y)) a b =
@@ -546,8 +562,8 @@ section FTC
 
 variable [CompleteSpace F]
 
-/-- **The fundamental theorem of calculus for line integrals.** The line integral of the
-differential of a `C¹` function along a `C¹` curve is the difference of the values of the
+/-- *The fundamental theorem of calculus for line integrals.* The line integral of the
+differential of a $`C^1` function along a $`C^1` curve is the difference of the values of the
 function at the endpoints. -/
 theorem pathIntegral_mextDeriv_ofFunction {f : M → F} (hf : ContMDiff I 𝓘(ℝ, F) 1 f)
     {γ : ℝ → M} (hγ : ContMDiff 𝓘(ℝ, ℝ) I 1 γ) (a b : ℝ) :
@@ -565,9 +581,9 @@ theorem pathIntegral_mextDeriv_ofFunction {f : M → F} (hf : ContMDiff I 𝓘(�
   rw [← hderiv]
   exact hfγ.continuous_deriv_one.intervalIntegrable a b
 
-/-- **The fundamental theorem of calculus for line integrals**, for a `C¹` form `ψ` of degree
-zero: the line integral of `dψ` along a `C¹` curve is the difference of the values of `ψ` at the
-endpoints. -/
+/-- *The fundamental theorem of calculus for line integrals*, for a $`C^1` form {lean}`ψ` of degree
+zero: the line integral of $`d\psi` along a $`C^1` curve is the difference of the values of
+{lean}`ψ` at the endpoints. -/
 theorem pathIntegral_mextDeriv [IsManifold I 1 M] {ψ : RoughForm I M F 0}
     (hψ : IsSmoothForm I 1 ψ) {γ : ℝ → M} (hγ : ContMDiff 𝓘(ℝ, ℝ) I 1 γ) (a b : ℝ) :
     pathIntegral (mextDeriv ψ) γ a b = ψ (γ b) 0 - ψ (γ a) 0 := by
@@ -575,11 +591,11 @@ theorem pathIntegral_mextDeriv [IsManifold I 1 M] {ψ : RoughForm I M F 0}
   have h := pathIntegral_mextDeriv_ofFunction hψ hγ a b
   rwa [← RoughForm.eq_ofFunction] at h
 
-/-- **The fundamental theorem of calculus along a map with an exact pullback.** If a
-differentiable map `i : N → M` pulls the one-form `φ` back to the differential of a `C¹` function
-`f` on `N`, then the line integral of `φ` along `i ∘ c`, for a `C¹` curve `c` in `N`, is the
-difference of the values of `f` at the endpoints of `c`. For instance, `i` may be an exact
-Lagrangian map and `f` its primitive. -/
+/-- *The fundamental theorem of calculus along a map with an exact pullback.* If a differentiable
+map $`i : N \to M` pulls the one-form {lean}`φ` back to the differential of a $`C^1` function
+{lean}`f` on {lean}`N`, then the line integral of {lean}`φ` along $`i \circ c`, for a $`C^1` curve
+{lean}`c` in {lean}`N`, is the difference of the values of {lean}`f` at the endpoints of {lean}`c`.
+For instance, {lean}`i` may be an exact Lagrangian map and {lean}`f` its primitive. -/
 theorem pathIntegral_comp_eq_sub_of_mpullback_eq {E' H' N : Type*} [NormedAddCommGroup E']
     [NormedSpace ℝ E'] [TopologicalSpace H'] {J : ModelWithCorners ℝ E' H'} [TopologicalSpace N]
     [ChartedSpace H' N] {φ : RoughForm I M F 1} {i : N → M} {f : N → F}
@@ -592,7 +608,7 @@ theorem pathIntegral_comp_eq_sub_of_mpullback_eq {E' H' N : Type*} [NormedAddCom
 
 end FTC
 
-/-- Exact smooth `1`-forms integrate to zero around closed `C¹` curves. -/
+/-- Exact smooth $`1`-forms integrate to zero around closed $`C^1` curves. -/
 theorem pathIntegral_eq_zero_of_mem_exactForms [IsManifold I 2 M] {φ : SmoothForm I M ℝ 1}
     (hφ : φ ∈ exactForms I M 1) {γ : ℝ → M} (hγ : ContMDiff 𝓘(ℝ, ℝ) I 1 γ) {a b : ℝ}
     (hab : γ a = γ b) : pathIntegral (φ : RoughForm I M ℝ 1) γ a b = 0 := by
@@ -608,16 +624,16 @@ section Family
 
 variable {N : Type*}
 
-/-- The **moving-primitive term** of a family of maps `i s : N → M` and functions `f s : N → F`,
-at the parameter `s` and the point `y`:
+/-- The *moving-primitive term* of a family of maps {lean}`i s : N → M` and functions
+{lean}`f s : N → F`, at the parameter {lean}`s` and the point {lean}`y`:
 
-`φ(∂_s i(s, y)) - ∂_s f(s, y)`.
+$`\varphi(\partial_s i(s, y)) - \partial_s f(s, y)`.
 
-When each `i s` pulls `φ` back to the differential of `f s`, as for a family of exact Lagrangians
-with their primitives, this is the correction to the fundamental theorem of calculus along a curve
-`s ↦ i s (c s)` which moves with the family
-(`TauCeti.pathIntegral_eq_sub_add_integral_movingPrimitiveTerm`). It vanishes for a family
-constant in `s` (`TauCeti.movingPrimitiveTerm_const`). -/
+When each {lean}`i s` pulls {lean}`φ` back to the differential of {lean}`f s`, as for a family of
+exact Lagrangians with their primitives, this is the correction to the fundamental theorem of
+calculus along a curve $`s \mapsto i(s)(c(s))` which moves with the family
+({forward}`TauCeti.pathIntegral_eq_sub_add_integral_movingPrimitiveTerm`). It vanishes for a family
+constant in {lean}`s` ({forward}`TauCeti.movingPrimitiveTerm_const`). -/
 def movingPrimitiveTerm (φ : RoughForm I M F 1) (i : ℝ → N → M) (f : ℝ → N → F) (s : ℝ)
     (y : N) : F :=
   φ (i s y) (fun _ ↦ Manifold.curveVelocity I (fun σ ↦ i σ y) s) - deriv (fun σ ↦ f σ y) s
@@ -638,12 +654,13 @@ theorem movingPrimitiveTerm_const (φ : RoughForm I M F 1) (i : N → M) (f : N 
 variable {E' H' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [TopologicalSpace H']
   {J : ModelWithCorners ℝ E' H'} [TopologicalSpace N] [ChartedSpace H' N]
 
-/-- **The derivative of a moving primitive along a curve.** Let `i σ : N → M` be a family of
-maps and `f σ : N → F` a family of functions, both differentiable jointly in `(σ, y)` at
-`(s, c s)`, such that `i s` pulls the one-form `φ` back to the differential of `f s`. Along a curve
-`c` in `N`, differentiable at `s`, the derivative of `σ ↦ f σ (c σ)` at `s` is `φ` evaluated on the
-velocity of `σ ↦ i σ (c σ)`, minus the moving-primitive term
-`TauCeti.movingPrimitiveTerm φ i f s (c s)`. -/
+/-- *The derivative of a moving primitive along a curve.* Let $`i \sigma : N \to M` be a family of
+maps and $`f \sigma : N \to F` a family of functions, both differentiable jointly in $`(\sigma, y)`
+at {lean}`(s, c s)`, such that {lean}`i s` pulls the one-form {lean}`φ` back to the differential of
+{lean}`f s`. Along a curve {lean}`c` in {lean}`N`, differentiable at {lean}`s`, the derivative of
+{lean}`fun σ ↦ f σ (c σ)` at {lean}`s` is {lean}`φ` evaluated on the velocity of
+{lean}`fun σ ↦ i σ (c σ)`, minus the moving-primitive term
+{lean}`TauCeti.movingPrimitiveTerm φ i f s (c s)`. -/
 theorem hasDerivAt_apply_sub_movingPrimitiveTerm {φ : RoughForm I M F 1} {i : ℝ → N → M}
     {f : ℝ → N → F} {c : ℝ → N} {s : ℝ}
     (hi : MDifferentiableAt (𝓘(ℝ, ℝ).prod J) I (Function.uncurry i) (s, c s))
@@ -674,15 +691,16 @@ theorem hasDerivAt_apply_sub_movingPrimitiveTerm {φ : RoughForm I M F 1} {i : �
 
 variable [CompleteSpace F]
 
-/-- **The fundamental theorem of calculus along a moving family with exact pullbacks.** Let
-`i s : N → M` be a family of maps, jointly differentiable in `(s, y)`, pulling the one-form `φ`
-back to the differentials of the functions `f s`, jointly `C¹`. For a `C¹` curve `c` in `N`,
-provided `φ` is interval-integrable along `s ↦ i s (c s)` on `[a, b]`, the line integral of `φ`
-along `s ↦ i s (c s)` from `a` to `b` is the change of the moving primitive `f s (c s)`, plus the
-integral of the moving-primitive term
-`TauCeti.movingPrimitiveTerm φ i f s (c s) = φ(∂_s i) - ∂_s f`.
-For a family constant in `s` this specialises `TauCeti.pathIntegral_comp_eq_sub_of_mpullback_eq`,
-up to the integrability hypothesis, which that theorem does not need. -/
+/-- *The fundamental theorem of calculus along a moving family with exact pullbacks.* Let
+$`i s : N \to M` be a family of maps, jointly differentiable in $`(s, y)`, pulling the one-form
+{lean}`φ` back to the differentials of the functions $`f(s)`, jointly $`C^1`. For a $`C^1` curve
+{lean}`c` in {lean}`N`, provided {lean}`φ` is interval-integrable along $`s \mapsto i(s)(c(s))` on
+$`[a, b]`, the line integral of {lean}`φ` along $`s \mapsto i(s)(c(s))` from {lean}`a` to {lean}`b`
+is the change of the moving primitive $`f(s)(c(s))`, plus the integral of the moving-primitive term
+$`\operatorname{movingPrimitiveTerm}(\varphi, i, f, s, c(s)) = \varphi(\partial_s i) - \partial_s f`.
+For a family constant in $`s` this specialises
+{name}`TauCeti.pathIntegral_comp_eq_sub_of_mpullback_eq`, up to the integrability hypothesis, which
+that theorem does not need. -/
 theorem pathIntegral_eq_sub_add_integral_movingPrimitiveTerm {φ : RoughForm I M F 1}
     {i : ℝ → N → M} {f : ℝ → N → F}
     (hi : MDifferentiable (𝓘(ℝ, ℝ).prod J) I (Function.uncurry i))
@@ -715,8 +733,8 @@ end Family
 
 /-! ### Comparison with oriented interval integration -/
 
-/-- For `a < b`, the line integral of a continuous real `1`-form along a `C¹` curve is the
-canonical oriented integral over `[a, b]` of the pullback of the form along the curve. -/
+/-- For $`a < b`, the line integral of a continuous real $`1`-form along a $`C^1` curve is the
+canonical oriented integral over $`[a, b]` of the pullback of the form along the curve. -/
 theorem integralTopForm_mpullback_Icc_eq_pathIntegral [IsManifold I 1 M] {a b : ℝ}
     [Fact (a < b)] {φ : RoughForm I M ℝ 1} (hφ : IsSmoothForm I 0 φ) {γ : ℝ → M}
     (hγ : ContMDiff 𝓘(ℝ, ℝ) I 1 γ) :

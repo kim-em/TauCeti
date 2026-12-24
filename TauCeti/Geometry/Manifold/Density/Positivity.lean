@@ -7,18 +7,23 @@ module
 
 public import TauCeti.Geometry.Manifold.Density.Regularity
 import TauCeti.MeasureTheory.Measure.Haar.OfBasis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Positivity and monotonicity of density integration
 
-Proves nonnegativity (`TauCeti.integralDensity_nonneg`), monotonicity
-(`TauCeti.integralDensity_mono`), and strict positivity (`TauCeti.integralDensity_pos`,
-`TauCeti.integralDensity_pos_of_continuousOn_inChartAt`) for `TauCeti.integralDensity`, in all
-dimensions including manifolds with boundary or corners and zero-dimensional manifolds.
+Proves nonnegativity ({forward}`TauCeti.integralDensity_nonneg`), monotonicity
+({forward}`TauCeti.integralDensity_mono`), and strict positivity
+({forward}`TauCeti.integralDensity_pos`,
+{forward}`TauCeti.integralDensity_pos_of_continuousOn_inChartAt`) for
+{name}`TauCeti.integralDensity`, in all dimensions including manifolds with boundary or corners and
+zero-dimensional manifolds.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, second edition, Chapter 16,
+* John M. Lee, _Introduction to Smooth Manifolds_, second edition, Chapter 16,
   Proposition 16.42.
 -/
 
@@ -34,8 +39,9 @@ namespace TauCeti
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M] {m : ℕ}
 
-/-- **Nonnegativity of density integration.** A rough density nonnegative on every tangent basis
-has nonnegative integral, in every dimension `m : ℕ` (no regularity, support, or orientation). -/
+/-- *Nonnegativity of density integration.* A rough density nonnegative on every tangent basis has
+nonnegative integral, in every dimension $`m : \mathbb{N}` (no regularity, support, or orientation).
+-/
 theorem integralDensity_nonneg [IsManifold I 1 M] {μ : RoughDensity I M m}
     (hμ : ∀ x (c : Basis (Fin m) ℝ (TangentSpace I x)), 0 ≤ μ x c) : 0 ≤ integralDensity μ := by
   by_cases hi : IntegrableDensity μ
@@ -50,7 +56,7 @@ theorem integralDensity_nonneg [IsManifold I 1 M] {μ : RoughDensity I M m}
   exact Finset.sum_nonneg fun _ _ ↦
     integral_nonneg fun y ↦ RoughDensity.inChartAt_nonneg hμ b _ y
 
-/-- Pointwise dominance on tangent bases implies monotonicity of `integralDensity` in all
+/-- Pointwise dominance on tangent bases implies monotonicity of {name}`integralDensity` in all
 dimensions. -/
 theorem integralDensity_mono [IsManifold I 1 M] {μ ν : RoughDensity I M m}
     (hμ : IntegrableDensity μ) (hν : IntegrableDensity ν)
@@ -59,9 +65,9 @@ theorem integralDensity_mono [IsManifold I 1 M] {μ ν : RoughDensity I M m}
   rw [← sub_nonneg, ← integralDensity_sub hν hμ]
   exact integralDensity_nonneg fun x c ↦ sub_nonneg.mpr (hle x c)
 
-/-- **Strict positivity of density integration.** An integrable rough density nonnegative on every
-tangent basis, positive on one at `x₀`, and continuous in one basis on `(extChartAt I x₀).target`
-satisfies `0 < integralDensity μ`. -/
+/-- *Strict positivity of density integration.* An integrable rough density nonnegative on every
+tangent basis, positive on one at {lean}`x₀`, and continuous in one basis on
+{lean}`(extChartAt I x₀).target` satisfies {lean}`0 < integralDensity μ`. -/
 theorem integralDensity_pos_of_continuousOn_inChartAt [IsManifold I 1 M]
     {μ : RoughDensity I M m} (hi : IntegrableDensity μ)
     (hnn : ∀ x (c : Basis (Fin m) ℝ (TangentSpace I x)), 0 ≤ μ x c)
@@ -89,9 +95,9 @@ theorem integralDensity_pos_of_continuousOn_inChartAt [IsManifold I 1 M]
     (hi.integrable_inChartAt b₀ x₀).integrableOn
     hcont (mem_extChartAt_target x₀) hg₀
 
-/-- **Strict positivity for continuous density sections** [Lee, Prop. 16.42(b)]: a compactly
+/-- *Strict positivity for continuous density sections* \[Lee, Prop. 16.42(b)\]: a compactly
 supported continuous section nonnegative everywhere and positive at some point satisfies
-`0 < integralDensity μ`. -/
+{lean}`0 < integralDensity μ`. -/
 theorem integralDensity_pos [FiniteDimensional ℝ E] [IsManifold I 1 M]
     {μ : (x : M) → DensityBundle I M x} (hμ : Continuous fun x ↦ TotalSpace.mk' ℝ x (μ x))
     (hc : IsCompact (_root_.tsupport (α := Density E (finrank ℝ E)) μ))

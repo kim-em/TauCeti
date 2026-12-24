@@ -7,20 +7,24 @@ module
 
 public import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
 import TauCeti.Topology.Algebra.Support
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Supports of functions transported by diffeomorphisms
 
-Transporting a function `F : M → α` along a diffeomorphism `ψ : M → N` gives `F ∘ ψ⁻¹`, whose
-topological support is the image `ψ(tsupport F)` (`Homeomorph.tsupport_comp_symm`, applied to the
-underlying homeomorphism). Consequently `F ∘ ψ⁻¹` is supported away from the boundary of `N` when
-`F` is supported away from the boundary of `M`. This is one of the support conditions that
-transport of compactly supported Hamiltonians along symplectomorphisms needs.
+Transporting a function $`F : M \to \alpha` along a diffeomorphism $`\psi : M \to N` gives
+$`F \circ \psi^{-1}`, whose topological support is the image $`\psi(\operatorname{tsupport}(F))`
+({name}`Homeomorph.tsupport_comp_symm`, applied to the underlying homeomorphism). Consequently
+$`F \circ \psi^{-1}` is supported away from the boundary of $`N` when $`F` is supported away from
+the boundary of $`M`. This is one of the support conditions that transport of compactly supported
+Hamiltonians along symplectomorphisms needs.
 
 ## Main results
 
-* `Diffeomorph.tsupport_comp_symm_subset_interior_manifold`: support away from the boundary of the
-  manifold is transported to support away from the boundary.
+* {forward}`Diffeomorph.tsupport_comp_symm_subset_interior_manifold`: support away from the boundary
+  of the manifold is transported to support away from the boundary.
 -/
 
 public section
@@ -39,8 +43,8 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 
 namespace Diffeomorph
 
-/-- A function supported away from the boundary of `M`, transported along a diffeomorphism `ψ`,
-is supported away from the boundary of `N`. -/
+/-- A function supported away from the boundary of {lean}`M`, transported along a diffeomorphism
+{lean}`ψ`, is supported away from the boundary of {lean}`N`. -/
 theorem tsupport_comp_symm_subset_interior_manifold (hn : n ≠ 0) (ψ : M ≃ₘ^n⟮I, J⟯ N) {F : M → α}
     (h : tsupport F ⊆ I.interior M) : tsupport (F ∘ ψ.symm) ⊆ J.interior N := by
   rw [← ψ.coe_toHomeomorph_symm, ψ.toHomeomorph.tsupport_comp_symm, ψ.coe_toHomeomorph,

@@ -9,66 +9,88 @@ public import TauCeti.Geometry.Manifold.DifferentialForm.Nijenhuis
 public import TauCeti.Geometry.Manifold.DifferentialForm.Naturality
 public import TauCeti.Geometry.Manifold.DifferentialForm.Squared
 public import TauCeti.Geometry.Manifold.VectorBundle.CauchyRiemann.Trivial.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The operators `∂` and `∂bar` on an almost complex manifold
+# The operators $`\partial` and $`\partial\operatorname{bar}` on an almost complex manifold
 
-Let `J` be a smooth almost complex structure on a manifold `M` and let `F` be a complex normed
-space. On a complex-valued smooth form `φ` of type `(p,q)`, the operators `∂` and `∂bar` of `J` are
-the components of type `(p+1,q)` and `(p,q+1)` of the exterior derivative `dφ`; on an arbitrary
-smooth form they are defined by additivity over its type decomposition. They are complex-linear,
-raise the bidegree by `(1,0)` and `(0,1)`, are exchanged by complex conjugation of the
-coefficients, and commute with pullback along smooth pseudoholomorphic maps.
+Let $`J` be a smooth almost complex structure on a manifold $`M` and let $`F` be a complex normed
+space. On a complex-valued smooth form $`\varphi` of type $`(p,q)`, the operators $`\partial` and
+$`\partial\operatorname{bar}` of $`J` are the components of type $`(p+1,q)` and $`(p,q+1)` of the
+exterior derivative $`d\varphi`; on an arbitrary smooth form they are defined by additivity over its
+type decomposition. They are complex-linear, raise the bidegree by $`(1,0)` and $`(0,1)`, are
+exchanged by complex conjugation of the coefficients, and commute with pullback along smooth
+pseudoholomorphic maps.
 
-On an almost complex manifold `d` has two further components, of bidegrees `(2,-1)` and
-`(-1,2)`, so `d ≠ ∂ + ∂bar` in general and `∂`, `∂bar` need not square to zero. On functions
-`d = ∂ + ∂bar` always holds, and the squares of `∂` and `∂bar` on functions are given by the
-Nijenhuis tensor `N_J = TauCeti.SmoothAlmostComplexStructure.nijenhuis`:
-`∂bar ∂bar f(v, w) = -∂f(N_J(v, w)) / 4` and `∂∂f(v, w) = -∂bar f(N_J(v, w)) / 4`. These are the
-evaluations of the components `∂bar ∂bar f` and `∂∂f` of `d²f = 0`, by the formulas of
-`TauCeti.Geometry.Manifold.DifferentialForm.Nijenhuis` for the components of bidegree `(-1,2)`
-and `(2,-1)` of `d` on one-forms. The component of type `(1,1)` of `d²f = 0` gives
-`∂ ∂bar f + ∂bar ∂f = 0` on every almost complex manifold. Wherever `d = ∂ + ∂bar` on the forms of
-two consecutive degrees, the components of `d² = 0` give `∂² = 0`, `∂bar² = 0` and
-`∂ ∂bar + ∂bar ∂ = 0`. When `N_J = 0`, the components of bidegrees `(2,-1)` and `(-1,2)` of `d`
-vanish in every degree, so `d = ∂ + ∂bar`, `∂² = 0`, `∂bar² = 0` and `∂ ∂bar + ∂bar ∂ = 0` on all
-smooth forms.
+On an almost complex manifold $`d` has two further components, of bidegrees $`(2,-1)` and $`(-1,2)`,
+so $`d \ne \partial + \partial\operatorname{bar}` in general and $`\partial`,
+$`\partial\operatorname{bar}` need not square to zero. On functions
+$`d = \partial + \partial\operatorname{bar}` always holds, and the squares of $`\partial` and
+$`\partial\operatorname{bar}` on functions are given by the Nijenhuis tensor $`N_J` =
+{name}`TauCeti.SmoothAlmostComplexStructure.nijenhuis`:
+$`\partial\operatorname{bar}\,\partial\operatorname{bar} f(v, w) = -\partial f(N_J(v, w)) / 4` and
+$`\partial\partial f(v, w) = -\partial\operatorname{bar} f(N_J(v, w)) / 4`. These are the
+evaluations of the components $`\partial\operatorname{bar}\,\partial\operatorname{bar} f` and
+$`\partial\partial f` of $`d^2f = 0`, by the formulas of
+{module}`TauCeti.Geometry.Manifold.DifferentialForm.Nijenhuis` for the components of bidegree
+$`(-1,2)` and $`(2,-1)` of $`d` on one-forms. The component of type $`(1,1)` of $`d^2f = 0` gives
+$`\partial\,\partial\operatorname{bar} f + \partial\operatorname{bar}\,\partial f = 0` on every
+almost complex manifold. Wherever $`d = \partial + \partial\operatorname{bar}` on the forms of two
+consecutive degrees, the components of $`d^2 = 0` give $`\partial^2 = 0`,
+$`\partial\operatorname{bar}^2 = 0` and
+$`\partial\,\partial\operatorname{bar} + \partial\operatorname{bar}\,\partial = 0`. When $`N_J = 0`,
+the components of bidegrees $`(2,-1)` and $`(-1,2)` of $`d` vanish in every degree, so
+$`d = \partial + \partial\operatorname{bar}`, $`\partial^2 = 0`, $`\partial\operatorname{bar}^2 = 0`
+and $`\partial\,\partial\operatorname{bar} + \partial\operatorname{bar}\,\partial = 0` on all smooth
+forms.
 
 ## Main declarations
 
-* `TauCeti.SmoothAlmostComplexStructure.del`, `TauCeti.SmoothAlmostComplexStructure.delBar`: the
-  operators `∂` and `∂bar` on complex-valued smooth forms.
-* `TauCeti.SmoothForm.IsOfType.del_eq`, `TauCeti.SmoothForm.IsOfType.delBar_eq`: on a form of type
-  `(p,q)`, they are the type-`(p+1,q)` and type-`(p,q+1)` components of `d`.
-* `TauCeti.SmoothForm.IsOfType.mextDerivₗ_eq_add_del_add_delBar_add`: the four bidegrees of `d`.
-* `TauCeti.SmoothAlmostComplexStructure.del_del_eq_zero_of_mextDerivₗ_eq_del_add_delBar`,
-  `TauCeti.SmoothAlmostComplexStructure.delBar_delBar_eq_zero_of_mextDerivₗ_eq_del_add_delBar`,
-  `TauCeti.SmoothAlmostComplexStructure.del_delBar_add_delBar_del_of_mextDerivₗ_eq_del_add_delBar`:
-  wherever `d = ∂ + ∂bar`, `∂² = 0`, `∂bar² = 0` and `∂ ∂bar + ∂bar ∂ = 0`.
-* `TauCeti.SmoothAlmostComplexStructure.delBar_delBar_apply`,
-  `TauCeti.SmoothAlmostComplexStructure.del_del_apply`: the squares of `∂bar` and `∂` on functions
-  through the Nijenhuis tensor.
-* `TauCeti.SmoothAlmostComplexStructure.del_delBar_add_delBar_del`: `∂ ∂bar f + ∂bar ∂f = 0`.
-* `TauCeti.SmoothAlmostComplexStructure.del_apply_apply_eq_delFunction`,
-  `TauCeti.SmoothAlmostComplexStructure.delBar_apply_apply_eq_dbarFunction`: on functions, `∂`
-  and `∂bar` are the operators `TauCeti.SmoothAlmostComplexStructure.delFunction` and
-  `TauCeti.SmoothAlmostComplexStructure.dbarFunction` on the underlying function.
-* `TauCeti.SmoothAlmostComplexStructure.del_apply_apply`,
-  `TauCeti.SmoothAlmostComplexStructure.delBar_apply_apply`: on functions,
-  `∂f(v) = (df(v) - i df(J v)) / 2` and `∂bar f(v) = (df(v) + i df(J v)) / 2`.
-* `TauCeti.SmoothAlmostComplexStructure.delBar_apply_eq_zero_iff`,
-  `TauCeti.SmoothAlmostComplexStructure.del_apply_eq_zero_iff`: `∂bar f` (respectively `∂f`)
-  vanishes at a point exactly when `df ∘ J = i df` (respectively `-i df`).
-* `TauCeti.SmoothAlmostComplexStructure.mextDerivₗ_eq_del_add_delBar_of_nijenhuis_eq_zero`:
-  `d = ∂ + ∂bar` when `N_J = 0`.
-* `TauCeti.SmoothAlmostComplexStructure.del_del_eq_zero_of_nijenhuis_eq_zero`,
-  `TauCeti.SmoothAlmostComplexStructure.delBar_delBar_eq_zero_of_nijenhuis_eq_zero`,
-  `TauCeti.SmoothAlmostComplexStructure.del_delBar_add_delBar_del_of_nijenhuis_eq_zero`:
-  `∂² = 0`, `∂bar² = 0` and `∂ ∂bar + ∂bar ∂ = 0` when `N_J = 0`.
+* {forward}`TauCeti.SmoothAlmostComplexStructure.del`,
+  {forward}`TauCeti.SmoothAlmostComplexStructure.delBar`: the operators $`\partial` and
+  $`\partial\operatorname{bar}` on complex-valued smooth forms.
+* {forward}`TauCeti.SmoothForm.IsOfType.del_eq`, {forward}`TauCeti.SmoothForm.IsOfType.delBar_eq`:
+  on a form of type $`(p,q)`, they are the type-$`(p+1,q)` and type-$`(p,q+1)` components of $`d`.
+* {forward}`TauCeti.SmoothForm.IsOfType.mextDerivₗ_eq_add_del_add_delBar_add`: the four bidegrees of
+  $`d`.
+* {forward}`TauCeti.SmoothAlmostComplexStructure.del_del_eq_zero_of_mextDerivₗ_eq_del_add_delBar`,
+  {forward}`TauCeti.SmoothAlmostComplexStructure.delBar_delBar_eq_zero_of_mextDerivₗ_eq_del_add_delBar`,
+  {forward}`TauCeti.SmoothAlmostComplexStructure.del_delBar_add_delBar_del_of_mextDerivₗ_eq_del_add_delBar`:
+  wherever $`d = \partial + \partial\operatorname{bar}`, $`\partial^2 = 0`,
+  $`\partial\operatorname{bar}^2 = 0` and
+  $`\partial\,\partial\operatorname{bar} + \partial\operatorname{bar}\,\partial = 0`.
+* {forward}`TauCeti.SmoothAlmostComplexStructure.delBar_delBar_apply`,
+  {forward}`TauCeti.SmoothAlmostComplexStructure.del_del_apply`: the squares of
+  $`\partial\operatorname{bar}` and $`\partial` on functions through the Nijenhuis tensor.
+* {forward}`TauCeti.SmoothAlmostComplexStructure.del_delBar_add_delBar_del`:
+  $`\partial\,\partial\operatorname{bar} f + \partial\operatorname{bar}\,\partial f = 0`.
+* {forward}`TauCeti.SmoothAlmostComplexStructure.del_apply_apply_eq_delFunction`,
+  {forward}`TauCeti.SmoothAlmostComplexStructure.delBar_apply_apply_eq_dbarFunction`: on functions,
+  $`\partial` and $`\partial\operatorname{bar}` are the operators
+  {name}`TauCeti.SmoothAlmostComplexStructure.delFunction` and
+  {name}`TauCeti.SmoothAlmostComplexStructure.dbarFunction` on the underlying function.
+* {forward}`TauCeti.SmoothAlmostComplexStructure.del_apply_apply`,
+  {forward}`TauCeti.SmoothAlmostComplexStructure.delBar_apply_apply`: on functions,
+  $`\partial f(v) = (df(v) - i df(J v)) / 2` and
+  $`\partial\operatorname{bar} f(v) = (df(v) + i df(J v)) / 2`.
+* {forward}`TauCeti.SmoothAlmostComplexStructure.delBar_apply_eq_zero_iff`,
+  {forward}`TauCeti.SmoothAlmostComplexStructure.del_apply_eq_zero_iff`:
+  $`\partial\operatorname{bar}(f)` (respectively $`\partial f`) vanishes at a point exactly when
+  $`df \circ J = i df` (respectively $`-i df`).
+* {forward}`TauCeti.SmoothAlmostComplexStructure.mextDerivₗ_eq_del_add_delBar_of_nijenhuis_eq_zero`:
+  $`d = \partial + \partial\operatorname{bar}` when $`N_J = 0`.
+* {forward}`TauCeti.SmoothAlmostComplexStructure.del_del_eq_zero_of_nijenhuis_eq_zero`,
+  {forward}`TauCeti.SmoothAlmostComplexStructure.delBar_delBar_eq_zero_of_nijenhuis_eq_zero`,
+  {forward}`TauCeti.SmoothAlmostComplexStructure.del_delBar_add_delBar_del_of_nijenhuis_eq_zero`:
+  $`\partial^2 = 0`, $`\partial\operatorname{bar}^2 = 0` and
+  $`\partial\,\partial\operatorname{bar} + \partial\operatorname{bar}\,\partial = 0` when
+  $`N_J = 0`.
 
 ## References
 
-* Daniel Huybrechts, *Complex Geometry: An Introduction*, Universitext, Springer, 2005,
+* Daniel Huybrechts, _Complex Geometry: An Introduction_, Universitext, Springer, 2005,
   Sections 1.3 and 2.6.
 -/
 
@@ -84,39 +106,39 @@ variable {E H M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topologic
 
 namespace TauCeti
 
-/-! ### The operators `∂` and `∂bar` -/
+/-! ### The operators $`\partial` and $`\partial\operatorname{bar}` -/
 
 namespace SmoothAlmostComplexStructure
 
 variable (J : SmoothAlmostComplexStructure I M)
 
-/-- The operator `∂` of an almost complex structure `J` on complex-valued smooth `k`-forms. On a
-form of type `(p,q)` it is the type-`(p+1,q)` component of the exterior derivative, and it is
-additive over the type decomposition. -/
+/-- The operator $`\partial` of an almost complex structure {lean}`J` on complex-valued smooth
+{lean}`k`-forms. On a form of type $`(p,q)` it is the type-$`(p+1,q)` component of the exterior
+derivative, and it is additive over the type decomposition. -/
 def del : SmoothForm I M F k →ₗ[ℂ] SmoothForm I M F (k + 1) where
   toFun φ := ∑ pq ∈ Finset.antidiagonal k,
     J.typeProjection (pq.1 + 1) pq.2 (mextDerivₗ I k (J.typeProjection pq.1 pq.2 φ))
   map_add' φ ψ := by simp [Finset.sum_add_distrib]
   map_smul' c φ := by simp [Finset.smul_sum]
 
-/-- The operator `∂bar` of an almost complex structure `J` on complex-valued smooth `k`-forms. On a
-form of type `(p,q)` it is the type-`(p,q+1)` component of the exterior derivative, and it is
-additive over the type decomposition. -/
+/-- The operator $`\partial\operatorname{bar}` of an almost complex structure {lean}`J` on
+complex-valued smooth {lean}`k`-forms. On a form of type $`(p,q)` it is the type-$`(p,q+1)`
+component of the exterior derivative, and it is additive over the type decomposition. -/
 def delBar : SmoothForm I M F k →ₗ[ℂ] SmoothForm I M F (k + 1) where
   toFun φ := ∑ pq ∈ Finset.antidiagonal k,
     J.typeProjection pq.1 (pq.2 + 1) (mextDerivₗ I k (J.typeProjection pq.1 pq.2 φ))
   map_add' φ ψ := by simp [Finset.sum_add_distrib]
   map_smul' c φ := by simp [Finset.smul_sum]
 
-/-- `∂φ` is the sum over all types `(p,q)` of the type-`(p+1,q)` component of the exterior
-derivative of the type-`(p,q)` component of `φ`. -/
+/-- $`\partial\varphi` is the sum over all types $`(p,q)` of the type-$`(p+1,q)` component of the
+exterior derivative of the type-$`(p,q)` component of {lean}`φ`. -/
 theorem del_apply (φ : SmoothForm I M F k) :
     J.del φ = ∑ pq ∈ Finset.antidiagonal k,
       J.typeProjection (pq.1 + 1) pq.2 (mextDerivₗ I k (J.typeProjection pq.1 pq.2 φ)) :=
   (rfl)
 
-/-- `∂bar φ` is the sum over all types `(p,q)` of the type-`(p,q+1)` component of the exterior
-derivative of the type-`(p,q)` component of `φ`. -/
+/-- $`\partial\operatorname{bar}(\varphi)` is the sum over all types $`(p,q)` of the type-$`(p,q+1)`
+component of the exterior derivative of the type-$`(p,q)` component of {lean}`φ`. -/
 theorem delBar_apply (φ : SmoothForm I M F k) :
     J.delBar φ = ∑ pq ∈ Finset.antidiagonal k,
       J.typeProjection pq.1 (pq.2 + 1) (mextDerivₗ I k (J.typeProjection pq.1 pq.2 φ)) :=
@@ -138,7 +160,7 @@ open SmoothAlmostComplexStructure
 
 variable {J : SmoothAlmostComplexStructure I M} {φ : SmoothForm I M F k} {p q : ℕ}
 
-/-- On a smooth form of type `(p,q)`, `∂` is the type-`(p+1,q)` component of the exterior
+/-- On a smooth form of type $`(p,q)`, $`\partial` is the type-$`(p+1,q)` component of the exterior
 derivative. -/
 theorem IsOfType.del_eq (h : φ.IsOfType J p q) :
     J.del φ = J.typeProjection (p + 1) q (mextDerivₗ I k φ) := by
@@ -146,26 +168,28 @@ theorem IsOfType.del_eq (h : φ.IsOfType J p q) :
   exact h.sum_typeProjection_eq (fun pq ψ ↦ J.typeProjection (pq.1 + 1) pq.2 (mextDerivₗ I k ψ))
     fun _ ↦ by simp
 
-/-- On a smooth form of type `(p,q)`, `∂bar` is the type-`(p,q+1)` component of the exterior
-derivative. -/
+/-- On a smooth form of type $`(p,q)`, $`\partial\operatorname{bar}` is the type-$`(p,q+1)`
+component of the exterior derivative. -/
 theorem IsOfType.delBar_eq (h : φ.IsOfType J p q) :
     J.delBar φ = J.typeProjection p (q + 1) (mextDerivₗ I k φ) := by
   rw [delBar_apply]
   exact h.sum_typeProjection_eq (fun pq ψ ↦ J.typeProjection pq.1 (pq.2 + 1) (mextDerivₗ I k ψ))
     fun _ ↦ by simp
 
-/-- `∂` maps smooth forms of type `(p,q)` to smooth forms of type `(p+1,q)`. -/
+/-- $`\partial` maps smooth forms of type $`(p,q)` to smooth forms of type $`(p+1,q)`. -/
 theorem IsOfType.del (h : φ.IsOfType J p q) : (J.del φ).IsOfType J (p + 1) q := by
   rw [h.del_eq]
   exact J.isOfType_typeProjection (by rw [← h.add_eq]; ring) _
 
-/-- `∂bar` maps smooth forms of type `(p,q)` to smooth forms of type `(p,q+1)`. -/
+/-- $`\partial\operatorname{bar}` maps smooth forms of type $`(p,q)` to smooth forms of type
+$`(p,q+1)`. -/
 theorem IsOfType.delBar (h : φ.IsOfType J p q) : (J.delBar φ).IsOfType J p (q + 1) := by
   rw [h.delBar_eq]
   exact J.isOfType_typeProjection (by rw [← h.add_eq]; ring) _
 
-/-- **The four bidegrees of `d`.** The exterior derivative of a smooth form of type `(p,q)` is the
-sum of its components of types `(p+2,q-1)` and `(p-1,q+2)` and of `∂φ` and `∂bar φ`. -/
+/-- *The four bidegrees of $`d`.* The exterior derivative of a smooth form of type $`(p,q)` is the
+sum of its components of types $`(p+2,q-1)` and $`(p-1,q+2)` and of $`\partial\varphi` and
+$`\partial\operatorname{bar}(\varphi)`. -/
 theorem IsOfType.mextDerivₗ_eq_add_del_add_delBar_add (h : φ.IsOfType J p q) :
     mextDerivₗ I k φ =
       J.typeProjection (p + 2) (q - 1) (mextDerivₗ I k φ) + J.del φ + J.delBar φ +
@@ -179,21 +203,23 @@ namespace SmoothAlmostComplexStructure
 
 variable (J : SmoothAlmostComplexStructure I M)
 
-/-- The restriction of `∂bar` to forms of type `(p,q)`, with codomain the forms of type
-`(p,q+1)`. This restriction is available even without integrability. -/
+/-- The restriction of $`\partial\operatorname{bar}` to forms of type $`(p,q)`, with codomain the
+forms of type $`(p,q+1)`. This restriction is available even without integrability. -/
 def delBarType (p q : ℕ) :
     J.typeForms (F := F) p q →ₗ[ℂ] J.typeForms (F := F) p (q + 1) :=
   (J.delBar.comp (J.typeForms (F := F) p q).subtype).codRestrict _ fun φ ↦
     (J.mem_typeForms p (q + 1) _).mpr ((J.mem_typeForms p q _).mp φ.property).delBar
 
-/-- The differential on type forms agrees with `∂bar` on the underlying smooth forms. -/
+/-- The differential on type forms agrees with $`\partial\operatorname{bar}` on the underlying
+smooth forms. -/
 @[simp]
 theorem coe_delBarType (p q : ℕ) (φ : J.typeForms (F := F) p q) :
     (J.delBarType p q φ : SmoothForm I M F (p + (q + 1))) = J.delBar φ.val := (rfl)
 
-/-! ### Type components of `∂` and `∂bar` -/
+/-! ### Type components of $`\partial` and $`\partial\operatorname{bar}` -/
 
-/-- The type-`(p+1,q)` component of `∂φ` is `∂` of the type-`(p,q)` component of `φ`. -/
+/-- The type-$`(p+1,q)` component of $`\partial\varphi` is $`\partial` of the type-$`(p,q)`
+component of {lean}`φ`. -/
 theorem typeProjection_del (p q : ℕ) (φ : SmoothForm I M F k) :
     J.typeProjection (p + 1) q (J.del φ) = J.del (J.typeProjection p q φ) := by
   by_cases hpq : p + q = k
@@ -208,7 +234,8 @@ theorem typeProjection_del (p q : ℕ) (φ : SmoothForm I M F k) :
   · simp [J.typeProjection_eq_zero hpq,
       J.typeProjection_eq_zero (show p + 1 + q ≠ k + 1 by omega)]
 
-/-- The type-`(p,q+1)` component of `∂bar φ` is `∂bar` of the type-`(p,q)` component of `φ`. -/
+/-- The type-$`(p,q+1)` component of $`\partial\operatorname{bar}(\varphi)` is
+$`\partial\operatorname{bar}` of the type-$`(p,q)` component of {lean}`φ`. -/
 theorem typeProjection_delBar (p q : ℕ) (φ : SmoothForm I M F k) :
     J.typeProjection p (q + 1) (J.delBar φ) = J.delBar (J.typeProjection p q φ) := by
   by_cases hpq : p + q = k
@@ -223,7 +250,7 @@ theorem typeProjection_delBar (p q : ℕ) (φ : SmoothForm I M F k) :
   · simp [J.typeProjection_eq_zero hpq,
       J.typeProjection_eq_zero (show p + (q + 1) ≠ k + 1 by omega)]
 
-/-- `∂φ` has no component of type `(0,q)`. -/
+/-- $`\partial\varphi` has no component of type $`(0,q)`. -/
 @[simp]
 theorem typeProjection_zero_left_del_eq_zero (q : ℕ) (φ : SmoothForm I M F k) :
     J.typeProjection 0 q (J.del φ) = 0 := by
@@ -233,7 +260,7 @@ theorem typeProjection_zero_left_del_eq_zero (q : ℕ) (φ : SmoothForm I M F k)
   exact (J.isOfType_typeProjection (Finset.mem_antidiagonal.1 hmem) φ).del.typeProjection_of_ne
     (by simp)
 
-/-- `∂bar φ` has no component of type `(p,0)`. -/
+/-- $`\partial\operatorname{bar}(\varphi)` has no component of type $`(p,0)`. -/
 @[simp]
 theorem typeProjection_zero_right_delBar_eq_zero (p : ℕ) (φ : SmoothForm I M F k) :
     J.typeProjection p 0 (J.delBar φ) = 0 := by
@@ -249,17 +276,18 @@ section MapCoeff
 
 variable {G : Type*} [NormedAddCommGroup G] [NormedSpace ℂ G] {L : F →L[ℝ] G}
 
-/-- A complex-linear coefficient map commutes with `∂`. -/
+/-- A complex-linear coefficient map commutes with $`\partial`. -/
 theorem mapCoeff_del (hL : ∀ (c : ℂ) v, L (c • v) = c • L v) (φ : SmoothForm I M F k) :
     SmoothForm.mapCoeff L (J.del φ) = J.del (SmoothForm.mapCoeff L φ) := by
   simp only [del_apply, map_sum, J.mapCoeff_typeProjection hL, ← SmoothForm.mextDerivₗ_mapCoeff]
 
-/-- A complex-linear coefficient map commutes with `∂bar`. -/
+/-- A complex-linear coefficient map commutes with $`\partial\operatorname{bar}`. -/
 theorem mapCoeff_delBar (hL : ∀ (c : ℂ) v, L (c • v) = c • L v) (φ : SmoothForm I M F k) :
     SmoothForm.mapCoeff L (J.delBar φ) = J.delBar (SmoothForm.mapCoeff L φ) := by
   simp only [delBar_apply, map_sum, J.mapCoeff_typeProjection hL, ← SmoothForm.mextDerivₗ_mapCoeff]
 
-/-- A conjugate-linear coefficient map, such as complex conjugation, turns `∂` into `∂bar`. -/
+/-- A conjugate-linear coefficient map, such as complex conjugation, turns $`\partial` into
+$`\partial\operatorname{bar}`. -/
 theorem mapCoeff_del_of_map_smul_conj (hL : ∀ (c : ℂ) v, L (c • v) = conj c • L v)
     (φ : SmoothForm I M F k) :
     SmoothForm.mapCoeff L (J.del φ) = J.delBar (SmoothForm.mapCoeff L φ) := by
@@ -269,7 +297,8 @@ theorem mapCoeff_del_of_map_smul_conj (hL : ∀ (c : ℂ) v, L (c • v) = conj 
     J.typeProjection pq.1 (pq.2 + 1)
       (mextDerivₗ I k (J.typeProjection pq.1 pq.2 (SmoothForm.mapCoeff L φ))))
 
-/-- A conjugate-linear coefficient map, such as complex conjugation, turns `∂bar` into `∂`. -/
+/-- A conjugate-linear coefficient map, such as complex conjugation, turns
+$`\partial\operatorname{bar}` into $`\partial`. -/
 theorem mapCoeff_delBar_of_map_smul_conj (hL : ∀ (c : ℂ) v, L (c • v) = conj c • L v)
     (φ : SmoothForm I M F k) :
     SmoothForm.mapCoeff L (J.delBar φ) = J.del (SmoothForm.mapCoeff L φ) := by
@@ -287,20 +316,21 @@ variable {E' H' M' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [Topolo
   {I' : ModelWithCorners ℝ E' H'} [TopologicalSpace M'] [ChartedSpace H' M'] [IsManifold I' ∞ M']
   {J' : SmoothAlmostComplexStructure I' M'} {u : M → M'}
 
-/-- Pullback along a smooth pseudoholomorphic map commutes with `∂`. -/
+/-- Pullback along a smooth pseudoholomorphic map commutes with $`\partial`. -/
 theorem mpullback_del (hu : ContMDiff I I' ∞ u) (hJ : IsPseudoholomorphic J J' u)
     (φ : SmoothForm I' M' F k) :
     SmoothForm.mpullback u hu (J'.del φ) = J.del (SmoothForm.mpullback u hu φ) := by
   simp only [del_apply, map_sum, mpullback_typeProjection hu hJ, ← SmoothForm.mextDerivₗ_mpullback]
 
-/-- Pullback along a smooth pseudoholomorphic map commutes with `∂bar`. -/
+/-- Pullback along a smooth pseudoholomorphic map commutes with $`\partial\operatorname{bar}`. -/
 theorem mpullback_delBar (hu : ContMDiff I I' ∞ u) (hJ : IsPseudoholomorphic J J' u)
     (φ : SmoothForm I' M' F k) :
     SmoothForm.mpullback u hu (J'.delBar φ) = J.delBar (SmoothForm.mpullback u hu φ) := by
   simp only [delBar_apply, map_sum, mpullback_typeProjection hu hJ,
     ← SmoothForm.mextDerivₗ_mpullback]
 
-/-- Pullback of type forms along a smooth pseudoholomorphic map commutes with `∂bar`. -/
+/-- Pullback of type forms along a smooth pseudoholomorphic map commutes with
+$`\partial\operatorname{bar}`. -/
 theorem delBarType_mpullbackType (hu : ContMDiff I I' ∞ u) (hJ : IsPseudoholomorphic J J' u)
     (p q : ℕ) (φ : J'.typeForms (F := F) p q) :
     J.delBarType p q (mpullbackType hu hJ p q φ) =
@@ -310,7 +340,7 @@ theorem delBarType_mpullbackType (hu : ContMDiff I I' ∞ u) (hJ : IsPseudoholom
 
 end Pullback
 
-/-! ### Squares when `d = ∂ + ∂bar` -/
+/-! ### Squares when $`d = \partial + \partial\operatorname{bar}` -/
 
 section DelAddDelBar
 
@@ -319,9 +349,12 @@ variable {J}
   (hd' : ∀ φ : SmoothForm I M F (k + 1), mextDerivₗ I (k + 1) φ = J.del φ + J.delBar φ)
 include hd hd'
 
-/-- If `d = ∂ + ∂bar` on `k`-forms and on `(k+1)`-forms, then on a `k`-form `φ` of type `(p,q)`
-the components of `d²φ = 0` of the types `(p+2,q)`, `(p+1,q+1)` and `(p,q+2)` are `∂∂φ`,
-`∂ ∂bar φ + ∂bar ∂φ` and `∂bar ∂bar φ`, so these vanish. -/
+/-- If $`d = \partial + \partial\operatorname{bar}` on {lean}`k`-forms and on $`(k+1)`-forms, then
+on a {lean}`k`-form {lean}`φ` of type $`(p,q)` the components of $`d^2\varphi = 0` of the types
+$`(p+2,q)`, $`(p+1,q+1)` and $`(p,q+2)` are $`\partial\partial\varphi`,
+$`\partial\,\partial\operatorname{bar}\varphi + \partial\operatorname{bar}\,\partial\varphi` and
+$`\partial\operatorname{bar}\,\partial\operatorname{bar}\varphi`, so these vanish.
+-/
 private theorem del_del_and_delBar_delBar_of_isOfType {φ : SmoothForm I M F k} {p q : ℕ}
     (hφ : φ.IsOfType J p q) :
     J.del (J.del φ) = 0 ∧ J.del (J.delBar φ) + J.delBar (J.del φ) = 0 ∧
@@ -345,28 +378,31 @@ private theorem del_del_and_delBar_delBar_of_isOfType {φ : SmoothForm I M F k} 
   rw [h₂₀, h₀₂, zero_add, add_zero] at h
   exact (add_comm _ _).trans h
 
-/-- If `d = ∂ + ∂bar` on `k`-forms and on `(k+1)`-forms, then `∂∂φ = 0` for every `k`-form `φ`. -/
+/-- If $`d = \partial + \partial\operatorname{bar}` on {lean}`k`-forms and on $`(k+1)`-forms, then
+$`\partial\partial\varphi = 0` for every {lean}`k`-form {lean}`φ`. -/
 theorem del_del_eq_zero_of_mextDerivₗ_eq_del_add_delBar (φ : SmoothForm I M F k) :
     J.del (J.del φ) = 0 :=
   J.map_eq_zero_of_forall_isOfType (f := J.del ∘ₗ J.del)
     (fun _ _ _ _ hψ ↦ (del_del_and_delBar_delBar_of_isOfType hd hd' hψ).1) φ
 
-/-- If `d = ∂ + ∂bar` on `k`-forms and on `(k+1)`-forms, then `∂bar ∂bar φ = 0` for every
-`k`-form `φ`. -/
+/-- If $`d = \partial + \partial\operatorname{bar}` on {lean}`k`-forms and on $`(k+1)`-forms, then
+$`\partial\operatorname{bar}\,\partial\operatorname{bar}\varphi = 0` for every {lean}`k`-form
+{lean}`φ`. -/
 theorem delBar_delBar_eq_zero_of_mextDerivₗ_eq_del_add_delBar (φ : SmoothForm I M F k) :
     J.delBar (J.delBar φ) = 0 :=
   J.map_eq_zero_of_forall_isOfType (f := J.delBar ∘ₗ J.delBar)
     (fun _ _ _ _ hψ ↦ (del_del_and_delBar_delBar_of_isOfType hd hd' hψ).2.2) φ
 
-/-- If `d = ∂ + ∂bar` on `k`-forms and on `(k+1)`-forms, then `∂ ∂bar φ + ∂bar ∂φ = 0` for every
-`k`-form `φ`. -/
+/-- If $`d = \partial + \partial\operatorname{bar}` on {lean}`k`-forms and on $`(k+1)`-forms, then
+$`\partial\,\partial\operatorname{bar}\varphi + \partial\operatorname{bar}\,\partial\varphi = 0` for
+every {lean}`k`-form {lean}`φ`. -/
 theorem del_delBar_add_delBar_del_of_mextDerivₗ_eq_del_add_delBar (φ : SmoothForm I M F k) :
     J.del (J.delBar φ) + J.delBar (J.del φ) = 0 :=
   J.map_eq_zero_of_forall_isOfType (f := J.del ∘ₗ J.delBar + J.delBar ∘ₗ J.del)
     (fun _ _ _ _ hψ ↦ (del_del_and_delBar_delBar_of_isOfType hd hd' hψ).2.1) φ
 
-/-- If `d = ∂ + ∂bar` on `k`-forms and on `(k+1)`-forms, then
-`∂bar ∂φ = -∂ ∂bar φ`. -/
+/-- If $`d = \partial + \partial\operatorname{bar}` on {lean}`k`-forms and on $`(k+1)`-forms, then
+$`\partial\operatorname{bar}\,\partial\varphi = -\partial\,\partial\operatorname{bar}\varphi`. -/
 theorem delBar_del_of_mextDerivₗ_eq_del_add_delBar (φ : SmoothForm I M F k) :
     J.delBar (J.del φ) = -J.del (J.delBar φ) :=
   eq_neg_of_add_eq_zero_right
@@ -376,28 +412,31 @@ end DelAddDelBar
 
 /-! ### Functions -/
 
-/-- On functions, `d = ∂ + ∂bar`. -/
+/-- On functions, $`d = \partial + \partial\operatorname{bar}`. -/
 theorem del_add_delBar_eq_mextDerivₗ (f : SmoothForm I M F 0) :
     J.del f + J.delBar f = mextDerivₗ I 0 f := by
   have hf := SmoothForm.isOfType_zero_zero f J
   rw [hf.del_eq, hf.delBar_eq]
   exact J.typeProjection_one_zero_add_zero_one _
 
-/-- On functions, the exterior derivative of `∂bar f` is minus that of `∂f`. -/
+/-- On functions, the exterior derivative of $`\partial\operatorname{bar}(f)` is minus that of
+$`\partial f`. -/
 private theorem mextDerivₗ_delBar (f : SmoothForm I M F 0) :
     mextDerivₗ I 1 (J.delBar f) = -mextDerivₗ I 1 (J.del f) := by
   rw [eq_neg_iff_add_eq_zero, ← map_add, add_comm (J.delBar f), del_add_delBar_eq_mextDerivₗ,
     ← LinearMap.comp_apply, mextDerivₗ_comp_mextDerivₗ, LinearMap.zero_apply]
 
-/-- On every almost complex manifold, `∂ ∂bar f + ∂bar ∂f = 0` for functions `f`. This is the
-type-`(1,1)` component of `d²f = 0`. -/
+/-- On every almost complex manifold,
+$`\partial\,\partial\operatorname{bar} f + \partial\operatorname{bar}\,\partial f = 0` for functions
+{lean}`f`. This is the type-$`(1,1)` component of $`d^2f = 0`. -/
 theorem del_delBar_add_delBar_del (f : SmoothForm I M F 0) :
     J.del (J.delBar f) + J.delBar (J.del f) = 0 := by
   have hf := SmoothForm.isOfType_zero_zero f J
   rw [hf.delBar.del_eq, hf.del.delBar_eq, mextDerivₗ_delBar, map_neg, neg_add_cancel]
 
-/-- On functions, `∂` of the `0`-form `f` is the operator `∂` on the function `y ↦ f y`:
-`∂f(v) = (J.delFunction f)(v)`. -/
+/-- On functions, $`\partial` of the $`0`-form {lean}`f` is the operator $`\partial` on the function
+$`y \mapsto f y`: $`\partial f(v)` equals {name}`TauCeti.SmoothAlmostComplexStructure.delFunction`
+of $`J` and $`f` applied to $`v`. -/
 theorem del_apply_apply_eq_delFunction (f : SmoothForm I M F 0) (x : M) (v : TangentSpace I x) :
     (J.del f).val x ![v] = J.delFunction (fun y ↦ f.val y 0) x v := by
   rw [(SmoothForm.isOfType_zero_zero f J).del_eq, delFunction_apply, ← Complex.coe_smul,
@@ -408,8 +447,10 @@ theorem del_apply_apply_eq_delFunction (f : SmoothForm I M F 0) (x : M) (v : Tan
   rw [ContinuousLinearMap.alternatingDerivation_apply_vecCons_fin_one, mextDerivₗ_zero_apply,
     mextDerivₗ_zero_apply]
 
-/-- On functions, `∂bar` of the `0`-form `f` is the operator `∂bar` on the function `y ↦ f y`:
-`∂bar f(v) = (J.dbarFunction f)(v)`. -/
+/-- On functions, $`\partial\operatorname{bar}` of the $`0`-form {lean}`f` is the operator
+$`\partial\operatorname{bar}` on the function $`y \mapsto f y`: $`\partial\operatorname{bar} f(v)`
+equals {name}`TauCeti.SmoothAlmostComplexStructure.dbarFunction` of $`J` and $`f` applied to $`v`.
+-/
 theorem delBar_apply_apply_eq_dbarFunction (f : SmoothForm I M F 0) (x : M)
     (v : TangentSpace I x) :
     (J.delBar f).val x ![v] = J.dbarFunction (fun y ↦ f.val y 0) x v := by
@@ -421,35 +462,40 @@ theorem delBar_apply_apply_eq_dbarFunction (f : SmoothForm I M F 0) (x : M)
   rw [ContinuousLinearMap.alternatingDerivation_apply_vecCons_fin_one, mextDerivₗ_zero_apply,
     mextDerivₗ_zero_apply]
 
-/-- **`∂` on functions.** For a smooth function `f`, `∂f(v) = (df(v) - i df(J v)) / 2`. -/
+/-- *$`\partial` on functions.* For a smooth function {lean}`f`,
+$`\partial f(v) = (df(v) - i df(J v)) / 2`.
+-/
 theorem del_apply_apply (f : SmoothForm I M F 0) (x : M) (v : TangentSpace I x) :
     (J.del f).val x ![v] = (2 : ℂ)⁻¹ • (mvfderiv I (fun y ↦ f.val y 0) x v -
       Complex.I • mvfderiv I (fun y ↦ f.val y 0) x (J x v)) := by
   rw [del_apply_apply_eq_delFunction, delFunction_apply, ← Complex.coe_smul, Complex.ofReal_inv,
     Complex.ofReal_ofNat]
 
-/-- **`∂bar` on functions.** For a smooth function `f`, `∂bar f(v) = (df(v) + i df(J v)) / 2`. -/
+/-- *$`\partial\operatorname{bar}` on functions.* For a smooth function {lean}`f`,
+$`\partial\operatorname{bar} f(v) = (df(v) + i df(J v)) / 2`.
+-/
 theorem delBar_apply_apply (f : SmoothForm I M F 0) (x : M) (v : TangentSpace I x) :
     (J.delBar f).val x ![v] = (2 : ℂ)⁻¹ • (mvfderiv I (fun y ↦ f.val y 0) x v +
       Complex.I • mvfderiv I (fun y ↦ f.val y 0) x (J x v)) := by
   rw [delBar_apply_apply_eq_dbarFunction, dbarFunction_apply, ← Complex.coe_smul,
     Complex.ofReal_inv, Complex.ofReal_ofNat]
 
-/-- `∂bar f` vanishes at a point exactly when `∂bar` of the function `y ↦ f y` does. -/
+/-- $`\partial\operatorname{bar}(f)` vanishes at a point exactly when $`\partial\operatorname{bar}`
+of the function $`y \mapsto f y` does. -/
 theorem delBar_apply_eq_zero_iff_dbarFunction_eq_zero (f : SmoothForm I M F 0) (x : M) :
     (J.delBar f).val x = 0 ↔ J.dbarFunction (fun y ↦ f.val y 0) x = 0 := by
   rw [ContinuousAlternatingMap.eq_zero_iff_forall_apply_fin_one, ContinuousLinearMap.ext_iff]
   simp only [delBar_apply_apply_eq_dbarFunction, zero_apply]
 
-/-- `∂bar f` vanishes at a point exactly when the differential of `f` there is complex linear
-for `J`: `df(J v) = i df(v)`. -/
+/-- $`\partial\operatorname{bar}(f)` vanishes at a point exactly when the differential of {lean}`f`
+there is complex linear for {lean}`J`: $`df(J v) = i df(v)`. -/
 theorem delBar_apply_eq_zero_iff (f : SmoothForm I M F 0) (x : M) :
     (J.delBar f).val x = 0 ↔ ∀ v, mvfderiv I (fun y ↦ f.val y 0) x (J x v) =
       Complex.I • mvfderiv I (fun y ↦ f.val y 0) x v :=
   (J.delBar_apply_eq_zero_iff_dbarFunction_eq_zero f x).trans (J.dbarFunction_eq_zero_iff _ x)
 
-/-- `∂f` vanishes at a point exactly when the differential of `f` there is conjugate linear for
-`J`: `df(J v) = -i df(v)`. -/
+/-- $`\partial f` vanishes at a point exactly when the differential of {lean}`f` there is conjugate
+linear for {lean}`J`: $`df(J v) = -i df(v)`. -/
 theorem del_apply_eq_zero_iff (f : SmoothForm I M F 0) (x : M) :
     (J.del f).val x = 0 ↔ ∀ v, mvfderiv I (fun y ↦ f.val y 0) x (J x v) =
       -Complex.I • mvfderiv I (fun y ↦ f.val y 0) x v := by
@@ -462,8 +508,9 @@ theorem del_apply_eq_zero_iff (f : SmoothForm I M F 0) (x : M) :
 
 variable [FiniteDimensional ℝ E]
 
-/-- **`∂bar²` on functions is the Nijenhuis tensor.** For a smooth function `f`,
-`∂bar ∂bar f(v, w) = -∂f(N_J(v, w)) / 4`. -/
+/-- *$`\partial\operatorname{bar}^2` on functions is the Nijenhuis tensor.* For a smooth function
+{lean}`f`,
+$`\partial\operatorname{bar}\,\partial\operatorname{bar} f(v, w) = -\partial f(N_J(v, w)) / 4`. -/
 theorem delBar_delBar_apply (f : SmoothForm I M F 0) (x : M) (v w : TangentSpace I x) :
     (J.delBar (J.delBar f)).val x ![v, w] = -(4 : ℂ)⁻¹ • (J.del f).val x ![J.nijenhuis x v w] := by
   have hf := SmoothForm.isOfType_zero_zero f J
@@ -471,8 +518,8 @@ theorem delBar_delBar_apply (f : SmoothForm I M F 0) (x : M) (v w : TangentSpace
     _root_.neg_apply, neg_smul]
   exact congrArg Neg.neg (hf.del.typeProjection_zero_two_mextDerivₗ_apply x v w)
 
-/-- **`∂²` on functions is the Nijenhuis tensor.** For a smooth function `f`,
-`∂∂f(v, w) = -∂bar f(N_J(v, w)) / 4`. -/
+/-- *$`\partial^2` on functions is the Nijenhuis tensor.* For a smooth function {lean}`f`,
+$`\partial\partial f(v, w) = -\partial\operatorname{bar} f(N_J(v, w)) / 4`. -/
 theorem del_del_apply (f : SmoothForm I M F 0) (x : M) (v w : TangentSpace I x) :
     (J.del (J.del f)).val x ![v, w] = -(4 : ℂ)⁻¹ • (J.delBar f).val x ![J.nijenhuis x v w] := by
   have hf := SmoothForm.isOfType_zero_zero f J
@@ -482,7 +529,8 @@ theorem del_del_apply (f : SmoothForm I M F 0) (x : M) (v w : TangentSpace I x) 
 
 /-! ### Vanishing Nijenhuis tensor -/
 
-/-- If the Nijenhuis tensor vanishes, `d = ∂ + ∂bar` on smooth forms of every degree. -/
+/-- If the Nijenhuis tensor vanishes, $`d = \partial + \partial\operatorname{bar}` on smooth forms
+of every degree. -/
 theorem mextDerivₗ_eq_del_add_delBar_of_nijenhuis_eq_zero (hJ : J.nijenhuis = 0)
     (φ : SmoothForm I M F k) : mextDerivₗ I k φ = J.del φ + J.delBar φ :=
   J.map_eq_of_forall_isOfType (f := mextDerivₗ I k) (g := J.del + J.delBar)
@@ -495,21 +543,26 @@ theorem mextDerivₗ_eq_del_add_delBar_of_nijenhuis_eq_zero (hJ : J.nijenhuis = 
         hψ.typeProjection_mextDerivₗ_eq_zero_of_nijenhuis_eq_zero hJ (Or.inl rfl), h₀₂, zero_add,
         add_zero]) φ
 
-/-- If the Nijenhuis tensor vanishes, `∂∂φ = 0` for every smooth form `φ`. -/
+/-- If the Nijenhuis tensor vanishes, $`\partial\partial\varphi = 0` for every smooth form
+{lean}`φ`. -/
 theorem del_del_eq_zero_of_nijenhuis_eq_zero (hJ : J.nijenhuis = 0) (φ : SmoothForm I M F k) :
     J.del (J.del φ) = 0 :=
   del_del_eq_zero_of_mextDerivₗ_eq_del_add_delBar
     (J.mextDerivₗ_eq_del_add_delBar_of_nijenhuis_eq_zero hJ)
     (J.mextDerivₗ_eq_del_add_delBar_of_nijenhuis_eq_zero hJ) φ
 
-/-- If the Nijenhuis tensor vanishes, `∂bar ∂bar φ = 0` for every smooth form `φ`. -/
+/-- If the Nijenhuis tensor vanishes,
+$`\partial\operatorname{bar}\,\partial\operatorname{bar}\varphi = 0` for every smooth form
+{lean}`φ`. -/
 theorem delBar_delBar_eq_zero_of_nijenhuis_eq_zero (hJ : J.nijenhuis = 0)
     (φ : SmoothForm I M F k) : J.delBar (J.delBar φ) = 0 :=
   delBar_delBar_eq_zero_of_mextDerivₗ_eq_del_add_delBar
     (J.mextDerivₗ_eq_del_add_delBar_of_nijenhuis_eq_zero hJ)
     (J.mextDerivₗ_eq_del_add_delBar_of_nijenhuis_eq_zero hJ) φ
 
-/-- If the Nijenhuis tensor vanishes, `∂ ∂bar φ + ∂bar ∂φ = 0` for every smooth form `φ`. -/
+/-- If the Nijenhuis tensor vanishes,
+$`\partial\,\partial\operatorname{bar}\varphi + \partial\operatorname{bar}\,\partial\varphi = 0` for
+every smooth form {lean}`φ`. -/
 theorem del_delBar_add_delBar_del_of_nijenhuis_eq_zero (hJ : J.nijenhuis = 0)
     (φ : SmoothForm I M F k) : J.del (J.delBar φ) + J.delBar (J.del φ) = 0 :=
   del_delBar_add_delBar_del_of_mextDerivₗ_eq_del_add_delBar

@@ -11,33 +11,40 @@ public import TauCeti.Geometry.Manifold.DifferentialForm.Dolbeault.Basic
 public import TauCeti.Geometry.Manifold.DifferentialForm.Plane.Complex
 import TauCeti.Analysis.Calculus.DifferentialForm.Basic
 import TauCeti.Geometry.Manifold.DifferentialForm.Plane.Opens
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Holomorphic one-forms on the plane
 
-On the complex plane `ℂ`, regarded as a real manifold with its complex structure (multiplication
-by `i`), a complex-valued one-form `η` of type `(1,0)` is complex-linear at every point, so it is
-`η = c dz` for its coefficient `c(z) = η_z(1)` (`TauCeti.SmoothForm.IsOfType.apply_eq_smul`).
-Its exterior derivative is `dη = dc ∧ dz`, and `∂bar η` is the type-`(1,1)` component of `dη`.
-On the pair of tangent vectors `(1, i)` this component is `i ∂c/∂x - ∂c/∂y`, which vanishes
-exactly when `c` satisfies the Cauchy–Riemann equation.
+On the complex plane $`\mathbb{C}`, regarded as a real manifold with its complex structure
+(multiplication by $`i`), a complex-valued one-form $`\eta` of type $`(1,0)` is complex-linear at
+every point, so it is $`\eta = c dz` for its coefficient $`c(z) = \eta_z(1)`
+({forward}`TauCeti.SmoothForm.IsOfType.apply_eq_smul`). Its exterior derivative is
+$`d\eta = dc \land dz`, and $`\partial\operatorname{bar}(\eta)` is the type-$`(1,1)` component of
+$`d\eta`. On the pair of tangent vectors $`(1, i)` this component is
+$`i \partial c/\partial x - \partial c/\partial y`, which vanishes exactly when $`c` satisfies the
+Cauchy–Riemann equation.
 
-Hence a `(1,0)`-form on the plane is `∂bar`-closed at a point exactly when its coefficient is
-complex differentiable there (`TauCeti.SmoothForm.IsOfType.delBar_apply_eq_zero_iff`), and
-`∂bar η = 0` exactly when the coefficient is an entire function
-(`TauCeti.SmoothForm.IsOfType.delBar_eq_zero_iff`). These are the holomorphic one-forms
-`c(z) dz` of the plane, the one-form counterpart of the identification of `∂bar`-closed functions
-with holomorphic functions in `TauCeti.Geometry.Manifold.DifferentialForm.Dolbeault.Holomorphic`.
-Pulling a one-form on a Riemann surface back along holomorphic coordinates reduces questions about
-its holomorphy to this case.
+Hence a $`(1,0)`-form on the plane is $`\partial\operatorname{bar}`-closed at a point exactly when
+its coefficient is complex differentiable there
+({forward}`TauCeti.SmoothForm.IsOfType.delBar_apply_eq_zero_iff`), and
+$`\partial\operatorname{bar}(\eta) = 0` exactly when the coefficient is an entire function
+({forward}`TauCeti.SmoothForm.IsOfType.delBar_eq_zero_iff`). These are the holomorphic one-forms
+$`c(z)\, dz` of the plane, the one-form counterpart of the identification of
+$`\partial\operatorname{bar}`-closed functions with holomorphic functions in
+{module -checked}`TauCeti.Geometry.Manifold.DifferentialForm.Dolbeault.Holomorphic`. Pulling a
+one-form on a Riemann surface back along holomorphic coordinates reduces questions about its
+holomorphy to this case.
 
 For maps between planar open sets, the pointwise pullback of the restricted coordinate form
-`SmoothForm.complexDz` has type `(1,0)` exactly when the conjugate Wirtinger coefficient of
-a local ambient representative vanishes.
+{name (full := TauCeti.SmoothForm.complexDz)}`SmoothForm.complexDz` has type $`(1,0)` exactly when
+the conjugate Wirtinger coefficient of a local ambient representative vanishes.
 
 ## References
 
-* Daniel Huybrechts, *Complex Geometry: An Introduction*, Universitext, Springer, 2005,
+* Daniel Huybrechts, _Complex Geometry: An Introduction_, Universitext, Springer, 2005,
   Sections 1.3 and 2.6.
 -/
 
@@ -55,10 +62,10 @@ namespace Complex
 open TopologicalSpace
 open scoped Topology
 
-/-- At `x`, the pullback of the target coordinate form `dz` has type `(1,0)` for multiplication
-by `I` exactly when the conjugate Wirtinger coefficient of a local ambient representative
-`A` vanishes. The pointwise pullback and the Wirtinger derivative both use the zero
-differential at a point of non-differentiability. -/
+/-- At {lean}`x`, the pullback of the target coordinate form $`dz` has type $`(1,0)` for
+multiplication by {name}`I` exactly when the conjugate Wirtinger coefficient of a local ambient
+representative {lean}`A` vanishes. The pointwise pullback and the Wirtinger derivative both use the
+zero differential at a point of non-differentiability. -/
 theorem
 isOfType_one_zero_mpullback_mpullback_subtype_val_complexDz_iff_conjWirtingerDeriv_apply_one_eq_zero
     {U V : Opens ℂ} (f : U → V) {A : ℂ → ℂ} {x : U}
@@ -89,8 +96,8 @@ namespace SmoothForm
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F] {η : SmoothForm 𝓘(ℝ, ℂ) ℂ F 1}
 
-/-- **A `(1,0)`-form on the plane is a multiple of `dz`.** At every point it is complex-linear,
-so its value on a tangent vector `v` is `v` times its coefficient, its value on `1`. -/
+/-- *A $`(1,0)`-form on the plane is a multiple of $`dz`.* At every point it is complex-linear,
+so its value on a tangent vector {lean}`v` is {lean}`v` times its coefficient, its value on $`1`. -/
 theorem IsOfType.apply_eq_smul (hη : η.IsOfType (ofComplexManifold ℂ ℂ) 1 0) (z v : ℂ) :
     η.val z ![v] = v • η.val z ![(1 : ℂ)] := by
   have h : (η.val z : ℂ [⋀^Fin 1]→L[ℝ] F).IsOfType (Complex.I • ContinuousLinearMap.id ℝ ℂ) 1 0
@@ -100,8 +107,9 @@ theorem IsOfType.apply_eq_smul (hη : η.IsOfType (ofComplexManifold ℂ ℂ) 1 
   rw [smul_eq_mul, mul_one] at h'
   exact h'
 
-/-- The exterior derivative of `c dz` is `dc ∧ dz`: on the tangent vectors `v` and `w` it is
-`w • dc(v) - v • dc(w)`, where `c` is the coefficient of the `(1,0)`-form. -/
+/-- The exterior derivative of $`c\, dz` is $`dc \land dz`: on the tangent vectors {lean}`v` and
+{lean}`w` it is $`w \cdot dc(v) - v \cdot dc(w)`, where $`c` is the coefficient of the
+$`(1,0)`-form. -/
 private theorem IsOfType.mextDerivₗ_apply_vecCons (hη : η.IsOfType (ofComplexManifold ℂ ℂ) 1 0)
     (z v w : ℂ) :
     (mextDerivₗ 𝓘(ℝ, ℂ) 1 η).val z ![v, w] =
@@ -126,8 +134,10 @@ private theorem IsOfType.mextDerivₗ_apply_vecCons (hη : η.IsOfType (ofComple
   rw [hcoeff, hcoeff, fderiv_fun_const_smul hc, fderiv_fun_const_smul hc]
   rfl
 
-/-- **Holomorphic one-forms on the plane, pointwise.** A `(1,0)`-form `c dz` on `ℂ` is
-`∂bar`-closed at `z` exactly when its coefficient `c` is complex differentiable at `z`. -/
+/-- *Holomorphic one-forms on the plane, pointwise.* A $`(1,0)`-form $`c\, dz` on $`\mathbb{C}` is
+$`\partial\operatorname{bar}`-closed at {lean}`z` exactly when its coefficient $`c` is complex
+differentiable at {lean}`z`.
+-/
 theorem IsOfType.delBar_apply_eq_zero_iff (hη : η.IsOfType (ofComplexManifold ℂ ℂ) 1 0)
     (z : ℂ) :
     ((ofComplexManifold ℂ ℂ).delBar η).val z = 0 ↔
@@ -172,8 +182,8 @@ theorem IsOfType.delBar_apply_eq_zero_iff (hη : η.IsOfType (ofComplexManifold 
     rw [hβ0, map_zero]
     rfl
 
-/-- **Holomorphic one-forms on the plane.** A `(1,0)`-form `c dz` on `ℂ` is `∂bar`-closed exactly
-when its coefficient `c` is an entire function. -/
+/-- *Holomorphic one-forms on the plane.* A $`(1,0)`-form $`c\, dz` on $`\mathbb{C}` is
+$`\partial\operatorname{bar}`-closed exactly when its coefficient $`c` is an entire function. -/
 theorem IsOfType.delBar_eq_zero_iff (hη : η.IsOfType (ofComplexManifold ℂ ℂ) 1 0) :
     (ofComplexManifold ℂ ℂ).delBar η = 0 ↔ Differentiable ℂ (fun y ↦ η.val y ![(1 : ℂ)]) := by
   refine ⟨fun h z ↦ (hη.delBar_apply_eq_zero_iff z).1 (by rw [h]; rfl), fun h ↦ ?_⟩

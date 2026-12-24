@@ -12,68 +12,74 @@ public import TauCeti.Geometry.Manifold.ExtChartAt
 public import TauCeti.Geometry.Manifold.LocalDiffeomorph.OpenSubset
 public import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Basic
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Constructions
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Differential forms on nested open subsets
 
-For open subsets `U ≤ W` of a manifold, a rough form on `W` restricts to `U` by pullback along the
-inclusion `TopologicalSpace.Opens.inclusion`. The differential of that inclusion is the identity of
-the model space, so restriction does not change the values of the form
-(`TauCeti.mpullback_inclusion_apply`), and the charts of `U` are restrictions of those of `W`, so
-the coordinate expressions agree near every point of `U`. The same holds for restriction from `M`
-itself (`TauCeti.mpullback_subtype_val_apply`), and pulling back along the restriction of a map to
-an open subset is pulling back along the map (`TauCeti.mpullback_comp_subtype_val_apply`).
-Restricting to `W` and then to `U` is restricting to `U`
-(`TauCeti.mpullback_inclusion_mpullback_subtype_val`), and a restriction `f : U → V` of a map
-`A : M → M'` to open subsets pulls the restriction of a form back to the restriction of its
-pullback along `A` (`TauCeti.mpullback_mpullback_subtype_val_of_comp_eq`), with no
-differentiability assumption.
+For open subsets $`U \le W` of a manifold, a rough form on $`W` restricts to $`U` by pullback along
+the inclusion {name}`TopologicalSpace.Opens.inclusion`. The differential of that inclusion is the
+identity of the model space, so restriction does not change the values of the form
+({forward}`TauCeti.mpullback_inclusion_apply`), and the charts of $`U` are restrictions of those of
+$`W`, so the coordinate expressions agree near every point of $`U`. The same holds for restriction
+from $`M` itself ({forward}`TauCeti.mpullback_subtype_val_apply`), and pulling back along the
+restriction of a map to an open subset is pulling back along the map
+({forward}`TauCeti.mpullback_comp_subtype_val_apply`). Restricting to $`W` and then to $`U` is
+restricting to $`U` ({forward}`TauCeti.mpullback_inclusion_mpullback_subtype_val`), and a
+restriction $`f : U \to V` of a map $`A : M \to M'` to open subsets pulls the restriction of a form
+back to the restriction of its pullback along $`A`
+({forward}`TauCeti.mpullback_mpullback_subtype_val_of_comp_eq`), with no differentiability
+assumption.
 
-Consequently regularity of forms is local (`TauCeti.contMDiffAt_mpullback_inclusion_iff`): a form
-on `W` is `C^n` as soon as its restrictions to the members of an open cover of `W` are
-(`TauCeti.IsSmoothForm.of_mpullback_inclusion`). Conversely, a form on `U` extends by zero to `W`
-(`TauCeti.RoughForm.extendByZero`), and the extension is `C^n` when it vanishes near every point
-of `W` outside `U` (`TauCeti.IsSmoothForm.extendByZero`); this applies in particular to the
-product of a form with a cut-off function (`TauCeti.IsSmoothForm.extendByZero_smul`), and, on a
-Hausdorff manifold, to every compactly supported form on `U`, whose extension vanishes near the
-points outside `U` (`TauCeti.RoughForm.eventually_extendByZero_eq_zero`) and is again compactly
-supported (`TauCeti.RoughForm.isCompact_tsupport_extendByZero`). Likewise, the restriction of a
-`C^n` form on `M` to an open set, extended by zero, is `C^n` when it vanishes near every point
-outside the open set (`TauCeti.IsSmoothForm.indicator`).
+Consequently regularity of forms is local ({forward}`TauCeti.contMDiffAt_mpullback_inclusion_iff`):
+a form on $`W` is $`C^n` as soon as its restrictions to the members of an open cover of $`W` are
+({forward}`TauCeti.IsSmoothForm.of_mpullback_inclusion`). Conversely, a form on $`U` extends by zero
+to $`W` ({forward}`TauCeti.RoughForm.extendByZero`), and the extension is $`C^n` when it vanishes
+near every point of $`W` outside $`U` ({forward}`TauCeti.IsSmoothForm.extendByZero`); this applies
+in particular to the product of a form with a cut-off function
+({forward}`TauCeti.IsSmoothForm.extendByZero_smul`), and, on a Hausdorff manifold, to every
+compactly supported form on $`U`, whose extension vanishes near the points outside $`U`
+({forward}`TauCeti.RoughForm.eventually_extendByZero_eq_zero`) and is again compactly supported
+({forward}`TauCeti.RoughForm.isCompact_tsupport_extendByZero`). Likewise, the restriction of a
+$`C^n` form on $`M` to an open set, extended by zero, is $`C^n` when it vanishes near every point
+outside the open set ({forward}`TauCeti.IsSmoothForm.indicator`).
 
 The exterior derivative is local, so, without any regularity assumption, it commutes with
-restriction to an open subset (`TauCeti.mpullback_inclusion_mextDeriv`) and with extension by zero
-whenever the extension vanishes near every point of `W` outside `U`
-(`TauCeti.RoughForm.mextDeriv_extendByZero`).
+restriction to an open subset ({forward}`TauCeti.mpullback_inclusion_mextDeriv`) and with extension
+by zero whenever the extension vanishes near every point of $`W` outside $`U`
+({forward}`TauCeti.RoughForm.mextDeriv_extendByZero`).
 
 These are the gluing and cut-off steps of the Mayer–Vietoris sequence of de Rham cohomology, and
 the extension step of its compactly supported variant.
 
-A partial diffeomorphism `Ψ` between open subsets `U` and `V`, read in the ambient manifolds
-(`PartialDiffeomorph.liftOpens`), pulls a form back as `Ψ` pulls back its restriction to `V`
-(`TauCeti.mpullback_liftOpens_apply_coe`). When `U = V` and `Ψ` fixes the points of a set `K ⊆ U`,
-some partial diffeomorphism of the ambient manifold fixing `K` pulls forms back in the same way,
-has the same differential and takes the same values, also when `U` is empty
-(`TauCeti.exists_partialDiffeomorph_mpullback_apply_eq_of_opens`). A partial diffeomorphism,
-viewed as a diffeomorphism between its source and target, pulls back the restriction of a form to
-its target as it pulls back the form itself
-(`TauCeti.mpullback_toDiffeomorphSourceTarget_apply`), and the restriction to open subsets of a
-diffeomorphism pulls back restricted forms as the diffeomorphism pulls back the forms themselves
-(`TauCeti.mpullback_subtype_mpullback_subtype_val`). These three comparisons hold even at order zero
-because the maps agree through the inclusions. The coefficients need only be real modules with
-continuous addition and continuous multiplication by each fixed scalar. Thus a construction on an
-open submanifold, such as a flow defined only where some condition on the forms holds, transfers
-to the ambient manifold. In particular, a partial diffeomorphism of the source of a partial
-diffeomorphism `Ψ` fixing a set `K` corrects `Ψ` to a partial diffeomorphism agreeing with `Ψ` on
-`K` (`PartialDiffeomorph.exists_eqOn_mpullback_apply_eq_of_opens`).
+A partial diffeomorphism $`\Psi` between open subsets $`U` and $`V`, read in the ambient manifolds
+({name}`PartialDiffeomorph.liftOpens`), pulls a form back as $`\Psi` pulls back its restriction to
+$`V` ({forward}`TauCeti.mpullback_liftOpens_apply_coe`). When $`U = V` and $`\Psi` fixes the points
+of a set $`K \subseteq U`, some partial diffeomorphism of the ambient manifold fixing $`K` pulls
+forms back in the same way, has the same differential and takes the same values, also when $`U` is
+empty ({forward}`TauCeti.exists_partialDiffeomorph_mpullback_apply_eq_of_opens`). A partial
+diffeomorphism, viewed as a diffeomorphism between its source and target, pulls back the restriction
+of a form to its target as it pulls back the form itself
+({forward}`TauCeti.mpullback_toDiffeomorphSourceTarget_apply`), and the restriction to open subsets
+of a diffeomorphism pulls back restricted forms as the diffeomorphism pulls back the forms
+themselves ({forward}`TauCeti.mpullback_subtype_mpullback_subtype_val`). These three comparisons
+hold even at order zero because the maps agree through the inclusions. The coefficients need only be
+real modules with continuous addition and continuous multiplication by each fixed scalar. Thus a
+construction on an open submanifold, such as a flow defined only where some condition on the forms
+holds, transfers to the ambient manifold. In particular, a partial diffeomorphism of the source of a
+partial diffeomorphism $`\Psi` fixing a set $`K` corrects $`\Psi` to a partial diffeomorphism
+agreeing with $`\Psi` on $`K`
+({forward}`PartialDiffeomorph.exists_eqOn_mpullback_apply_eq_of_opens`).
 
-On a product `U × M` with an open subset `U` of a normed space, the differential of the first
+On a product $`U \times M` with an open subset $`U` of a normed space, the differential of the first
 coordinate reads the first coordinate of a tangent vector
-(`TauCeti.mextDeriv_ofFunction_coe_fst_apply`).
+({forward}`TauCeti.mextDeriv_ofFunction_coe_fst_apply`).
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Chapters 14 and 17.
+* John M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Chapters 14 and 17.
 -/
 
 public section
@@ -101,7 +107,7 @@ theorem mpullback_inclusion_apply {U W : Opens M} (h : U ≤ W) (γ : RoughForm 
   simp only [Manifold.mfderiv_inclusion_apply]
   rfl
 
-/-- Restricting a form on `M` to an open subset does not change its value at any point. -/
+/-- Restricting a form on {lean}`M` to an open subset does not change its value at any point. -/
 @[simp]
 theorem mpullback_subtype_val_apply {U : Opens M} (γ : RoughForm I M F k) (x : U) :
     mpullback I I (Subtype.val : U → M) γ x = γ x := by
@@ -110,9 +116,9 @@ theorem mpullback_subtype_val_apply {U : Opens M} (γ : RoughForm I M F k) (x : 
     Manifold.tangentSpaceOpenEquiv_apply]
   rfl
 
-/-- Pulling a form back along the restriction of a map `f : M → M'` to an open subset `U` is, at
-every point of `U`, pulling it back along `f`. No differentiability is needed: where `f` is not
-differentiable, neither is its restriction. -/
+/-- Pulling a form back along the restriction of a map $`f : M \to M'` to an open subset {lean}`U`
+is, at every point of {lean}`U`, pulling it back along {lean}`f`. No differentiability is needed:
+where {lean}`f` is not differentiable, neither is its restriction. -/
 theorem mpullback_comp_subtype_val_apply {E' H' M' : Type*} [NormedAddCommGroup E']
     [NormedSpace ℝ E'] [TopologicalSpace H'] {I' : ModelWithCorners ℝ E' H'} [TopologicalSpace M']
     [ChartedSpace H' M'] {V : Type*} [AddCommGroup V] [Module ℝ V] [TopologicalSpace V]
@@ -124,8 +130,8 @@ theorem mpullback_comp_subtype_val_apply {E' H' M' : Type*} [NormedAddCommGroup 
   exact (congrArg _ (funext fun i ↦ Manifold.mfderiv_comp_subtype_val_apply (I := I') (f := f)
     (v i))).trans (mpullback_apply f γ (x : M) v).symm
 
-/-- Restricting a form on `M` to an open subset `W` and then to an open subset `U ≤ W` is
-restricting it to `U`. -/
+/-- Restricting a form on {lean}`M` to an open subset {lean}`W` and then to an open subset
+$`U \le W` is restricting it to {lean}`U`. -/
 @[simp]
 theorem mpullback_inclusion_mpullback_subtype_val {U W : Opens M} (h : U ≤ W)
     (γ : RoughForm I M F k) :
@@ -134,10 +140,11 @@ theorem mpullback_inclusion_mpullback_subtype_val {U W : Opens M} (h : U ≤ W)
   funext x
   rw [mpullback_inclusion_apply, mpullback_subtype_val_apply, mpullback_subtype_val_apply]
 
-/-- **Pullback along a restricted map.** Let `f : U → V` be the restriction of a map `A : M → M'`
-to open subsets, that is `Subtype.val ∘ f = A ∘ Subtype.val`. Then `f` pulls the restriction to `V`
-of a form `γ` on `M'` back to the restriction to `U` of the pullback of `γ` along `A`. No
-differentiability is needed: where `A` is not differentiable, neither is `f`. -/
+/-- *Pullback along a restricted map.* Let $`f : U \to V` be the restriction of a map
+$`A : M \to M'` to open subsets, that is {lean}`Subtype.val ∘ f = A ∘ Subtype.val`. Then {lean}`f`
+pulls the restriction to {lean}`V` of a form {lean}`γ` on {lean}`M'` back to the restriction to
+{lean}`U` of the pullback of {lean}`γ` along {lean}`A`. No differentiability is needed: where
+{lean}`A` is not differentiable, neither is {lean}`f`. -/
 theorem mpullback_mpullback_subtype_val_of_comp_eq {E' H' M' : Type*} [NormedAddCommGroup E']
     [NormedSpace ℝ E'] [TopologicalSpace H'] {I' : ModelWithCorners ℝ E' H'} [TopologicalSpace M']
     [ChartedSpace H' M'] {U : Opens M} {V : Opens M'} {f : U → V} {A : M → M'}
@@ -159,14 +166,15 @@ section NormedCoefficients
 
 variable [NormedAddCommGroup F] [NormedSpace ℝ F] {k : ℕ}
 
-/-- Restricting a form on `M` to an open subset `U` does not see the points outside `U`. -/
+/-- Restricting a form on {lean}`M` to an open subset {lean}`U` does not see the points outside
+{lean}`U`. -/
 @[simp]
 theorem RoughForm.mpullback_subtypeVal_indicator (U : Opens M) (ω : RoughForm I M F k) :
     mpullback I I ((↑) : U → M) (ω.indicator U) = mpullback I I ((↑) : U → M) ω := by
   rw [mpullback_indicator, Subtype.coe_preimage_self, indicator_univ]
 
-/-- The extension by zero of a rough form on an open subset `U` to an open subset `W`: it agrees
-with the form at the points of `W` lying in `U` and vanishes at the others. -/
+/-- The extension by zero of a rough form on an open subset {lean}`U` to an open subset {lean}`W`:
+it agrees with the form at the points of {lean}`W` lying in {lean}`U` and vanishes at the others. -/
 def RoughForm.extendByZero {U : Opens M} (W : Opens M) (ω : RoughForm I U F k) :
     RoughForm I W F k := by
   classical
@@ -205,7 +213,8 @@ theorem mpullback_inclusion_extendByZero {U W : Opens M} (h : U ≤ W) (ω : Rou
 theorem extendByZero_self {U : Opens M} (ω : RoughForm I U F k) : extendByZero U ω = ω :=
   funext (extendByZero_inclusion le_rfl ω)
 
-/-- Extending by zero in two steps along `U ≤ V ≤ W` is extending by zero from `U` to `W`. -/
+/-- Extending by zero in two steps along $`U \le V \le W` is extending by zero from {lean}`U` to
+{lean}`W`. -/
 theorem extendByZero_extendByZero {U V : Opens M} (h : U ≤ V) (W : Opens M)
     (ω : RoughForm I U F k) : extendByZero W (extendByZero V ω) = extendByZero W ω := by
   funext x
@@ -258,8 +267,8 @@ theorem extendByZero_smul {U : Opens M} (W : Opens M) (c : ℝ) (ω : RoughForm 
   · rw [Pi.smul_apply, extendByZero_apply_of_notMem _ hx, extendByZero_apply_of_notMem _ hx,
       smul_zero]
 
-/-- Viewed as a function to the model fibre, the extension by zero is `Function.extend` along the
-inclusion, so Mathlib's support theory for `Function.extend` applies to it. -/
+/-- Viewed as a function to the model fibre, the extension by zero is {name}`Function.extend` along
+the inclusion, so Mathlib's support theory for {name}`Function.extend` applies to it. -/
 private theorem extendByZero_eq_extend {U W : Opens M} (h : U ≤ W) (ω : RoughForm I U F k) :
     (extendByZero W ω : W → E [⋀^Fin k]→L[ℝ] F) =
       Function.extend (Opens.inclusion h) (ω : U → E [⋀^Fin k]→L[ℝ] F)
@@ -279,7 +288,7 @@ section T2
 variable [T2Space M]
 
 /-- On a Hausdorff manifold, the extension by zero of a compactly supported form on an open subset
-`U ≤ W` is supported in the image of the support of the form. -/
+$`U \le W` is supported in the image of the support of the form. -/
 theorem tsupport_extendByZero_subset {U W : Opens M} (h : U ≤ W) {ω : RoughForm I U F k}
     (hω : IsCompact (_root_.tsupport (α := E [⋀^Fin k]→L[ℝ] F) ω)) :
     _root_.tsupport (α := E [⋀^Fin k]→L[ℝ] F) (extendByZero W ω) ⊆
@@ -288,7 +297,7 @@ theorem tsupport_extendByZero_subset {U W : Opens M} (h : U ≤ W) {ω : RoughFo
   exact HasCompactSupport.tsupport_extend_zero_subset hω (continuous_inclusion h)
 
 /-- On a Hausdorff manifold, the extension by zero of a compactly supported form on an open subset
-`U ≤ W` is compactly supported. -/
+$`U \le W` is compactly supported. -/
 theorem isCompact_tsupport_extendByZero {U W : Opens M} (h : U ≤ W) {ω : RoughForm I U F k}
     (hω : IsCompact (_root_.tsupport (α := E [⋀^Fin k]→L[ℝ] F) ω)) :
     IsCompact (_root_.tsupport (α := E [⋀^Fin k]→L[ℝ] F) (extendByZero W ω)) := by
@@ -296,7 +305,7 @@ theorem isCompact_tsupport_extendByZero {U W : Opens M} (h : U ≤ W) {ω : Roug
   exact HasCompactSupport.extend_zero hω (continuous_inclusion h)
 
 /-- On a Hausdorff manifold, the extension by zero of a compactly supported form on an open subset
-`U ≤ W` vanishes near every point of `W` outside `U`. -/
+$`U \le W` vanishes near every point of {lean}`W` outside {lean}`U`. -/
 theorem eventually_extendByZero_eq_zero {U W : Opens M} (h : U ≤ W) {ω : RoughForm I U F k}
     (hω : IsCompact (_root_.tsupport (α := E [⋀^Fin k]→L[ℝ] F) ω)) {x : W} (hx : (x : M) ∉ U) :
     ∀ᶠ y in 𝓝 x, extendByZero W ω y = 0 := by
@@ -310,7 +319,8 @@ theorem eventually_extendByZero_eq_zero {U W : Opens M} (h : U ≤ W) {ω : Roug
 
 end T2
 
-/-- Restricting the extension by zero to an open subset `V ≤ W` is the extension by zero to `V`. -/
+/-- Restricting the extension by zero to an open subset $`V \le W` is the extension by zero to
+{lean}`V`. -/
 @[simp]
 theorem mpullback_inclusion_extendByZero_eq_extendByZero {U V W : Opens M} (h : V ≤ W)
     (ω : RoughForm I U F k) :
@@ -320,8 +330,8 @@ theorem mpullback_inclusion_extendByZero_eq_extendByZero {U V W : Opens M} (h : 
   -- Both sides test membership of the same underlying point of `M` in `U`.
   rfl
 
-/-- The extension by zero of the product of a form on `U ≤ W` with a function on `W` vanishes near
-every point of `W` outside `U` near which the function vanishes. -/
+/-- The extension by zero of the product of a form on $`U \le W` with a function on {lean}`W`
+vanishes near every point of {lean}`W` outside {lean}`U` near which the function vanishes. -/
 theorem eventually_extendByZero_smul_eq_zero {U W : Opens M} (h : U ≤ W) (ω : RoughForm I U F k)
     {g : W → ℝ} {x : W} (hx : ∀ᶠ y in 𝓝 x, g y = 0) :
     ∀ᶠ y in 𝓝 x, extendByZero W (fun y : U ↦ g (Opens.inclusion h y) • ω y) y = 0 := by
@@ -335,9 +345,9 @@ theorem eventually_extendByZero_smul_eq_zero {U W : Opens M} (h : U ≤ W) (ω :
 
 end RoughForm
 
-/-- On a product `U × M` of an open subset `U` of a normed space `F` with a manifold `M`, the
-exterior derivative of the first coordinate, read in `F`, reads the first coordinate of a tangent
-vector. -/
+/-- On a product $`U \times M` of an open subset {lean}`U` of a normed space {lean}`F` with a
+manifold {lean}`M`, the exterior derivative of the first coordinate, read in {lean}`F`, reads the
+first coordinate of a tangent vector. -/
 @[simp]
 theorem mextDeriv_ofFunction_coe_fst_apply {U : Opens F} (z : U × M)
     (v : TangentSpace (𝓘(ℝ, F).prod I) z) :
@@ -353,8 +363,8 @@ theorem mextDeriv_ofFunction_coe_fst_apply {U : Opens F} (z : U × M)
 
 variable [IsManifold I 1 M]
 
-/-- Near the chart image of a point of an open subset `U ≤ W`, the coordinate expression of the
-restriction of a form on `W` agrees with that of the form itself. -/
+/-- Near the chart image of a point of an open subset $`U \le W`, the coordinate expression of the
+restriction of a form on {lean}`W` agrees with that of the form itself. -/
 theorem RoughForm.inChartAt_mpullback_inclusion_eventuallyEq {U W : Opens M} (h : U ≤ W)
     (γ : RoughForm I W F k) (x : U) :
     (mpullback I I (Opens.inclusion h) γ).inChartAt x =ᶠ[𝓝[range I] (extChartAt I x x)]
@@ -383,8 +393,8 @@ theorem mpullback_inclusion_mextDeriv {U W : Opens M} (h : U ≤ W) (γ : RoughF
   rw [mpullback_inclusion_apply, mextDeriv_def, mextDeriv_def, extChartAt_inclusion_self]
   exact (heq.extDerivWithin_eq (heq.self_of_nhdsWithin (mem_range_self _))).symm
 
-/-- The exterior derivative commutes with extension by zero from an open subset `U ≤ W`, provided
-the extension vanishes near every point of `W` outside `U`. No regularity is needed. -/
+/-- The exterior derivative commutes with extension by zero from an open subset $`U \le W`, provided
+the extension vanishes near every point of {lean}`W` outside {lean}`U`. No regularity is needed. -/
 theorem RoughForm.mextDeriv_extendByZero {U W : Opens M} (h : U ≤ W) {ω : RoughForm I U F k}
     (hzero : ∀ x : W, (x : M) ∉ U → ∀ᶠ y in 𝓝 x, RoughForm.extendByZero W ω y = 0) :
     mextDeriv (RoughForm.extendByZero W ω) = RoughForm.extendByZero W (mextDeriv ω) := by
@@ -420,8 +430,8 @@ theorem contMDiffAt_mpullback_inclusion_iff {U W : Opens M} (h : U ≤ W) {n : W
     rw [extChartAt_inclusion_self] at hc
     exact hc.congr_of_eventuallyEq heq (heq.self_of_nhdsWithin hpt)
 
-/-- A form on an open subset `W` is `C^n` when its restrictions to the members of a family of open
-subsets of `W` covering it are `C^n`. -/
+/-- A form on an open subset {lean}`W` is $`C^n` when its restrictions to the members of a family of
+open subsets of {lean}`W` covering it are $`C^n`. -/
 theorem IsSmoothForm.of_mpullback_inclusion {W : Opens M} {ι : Type*} {U : ι → Opens M}
     (hU : ∀ i, U i ≤ W) (hcover : ∀ x : W, ∃ i, (x : M) ∈ U i) {n : WithTop ℕ∞}
     {γ : RoughForm I W F k}
@@ -432,7 +442,7 @@ theorem IsSmoothForm.of_mpullback_inclusion {W : Opens M} {ι : Type*} {U : ι �
   obtain ⟨i, hi⟩ := hcover x
   exact (contMDiffAt_mpullback_inclusion_iff (hU i) γ ⟨x, hi⟩).mp ((hγ i).contMDiff _)
 
-/-- A form on the union of two open subsets is `C^n` when both restrictions are `C^n`. -/
+/-- A form on the union of two open subsets is $`C^n` when both restrictions are $`C^n`. -/
 theorem IsSmoothForm.of_mpullback_inclusion_sup {U V : Opens M} {n : WithTop ℕ∞}
     {γ : RoughForm I (U ⊔ V : Opens M) F k}
     (hU : IsSmoothForm I n (mpullback I I (Opens.inclusion le_sup_left) γ))
@@ -446,8 +456,8 @@ theorem IsSmoothForm.of_mpullback_inclusion_sup {U V : Opens M} {n : WithTop ℕ
     · exact hV
     · exact hU
 
-/-- The extension by zero of a `C^n` form on an open subset `U ≤ W` is `C^n`, provided it vanishes
-near every point of `W` outside `U`. -/
+/-- The extension by zero of a $`C^n` form on an open subset $`U \le W` is $`C^n`, provided it
+vanishes near every point of {lean}`W` outside {lean}`U`. -/
 theorem IsSmoothForm.extendByZero {U W : Opens M} (h : U ≤ W) {n : WithTop ℕ∞}
     {ω : RoughForm I U F k} (hω : IsSmoothForm I n ω)
     (hzero : ∀ x : W, (x : M) ∉ U → ∀ᶠ y in 𝓝 x, RoughForm.extendByZero W ω y = 0) :
@@ -464,8 +474,8 @@ theorem IsSmoothForm.extendByZero {U W : Opens M} (h : U ≤ W) {n : WithTop ℕ
     rw [hy]
     rfl
 
-/-- The restriction of a `C^n` form to an open set `U`, extended by zero, is `C^n` provided it
-vanishes near every point outside `U`. -/
+/-- The restriction of a $`C^n` form to an open set {lean}`U`, extended by zero, is $`C^n` provided
+it vanishes near every point outside {lean}`U`. -/
 theorem IsSmoothForm.indicator {n : WithTop ℕ∞} {ω : RoughForm I M F k}
     (hω : IsSmoothForm I n ω) {U : Set M} (hU : IsOpen U)
     (hzero : ∀ x ∉ U, ∀ᶠ y in 𝓝 x, ω.indicator U y = 0) :
@@ -483,8 +493,9 @@ theorem IsSmoothForm.indicator {n : WithTop ℕ∞} {ω : RoughForm I M F k}
     -- The zero form takes the value `0` of the model fibre at every point.
     rfl
 
-/-- Multiplying a `C^n` form on an open subset `U ≤ W` by a `C^n` function on `W` that vanishes near
-every point of `W` outside `U`, and extending by zero, gives a `C^n` form on `W`. -/
+/-- Multiplying a $`C^n` form on an open subset $`U \le W` by a $`C^n` function on {lean}`W` that
+vanishes near every point of {lean}`W` outside {lean}`U`, and extending by zero, gives a $`C^n` form
+on {lean}`W`. -/
 theorem IsSmoothForm.extendByZero_smul {U W : Opens M} (h : U ≤ W) {n : WithTop ℕ∞}
     {ω : RoughForm I U F k} (hω : IsSmoothForm I n ω) {g : W → ℝ}
     (hg : ContMDiff I 𝓘(ℝ) n g) (hzero : ∀ x : W, (x : M) ∉ U → ∀ᶠ y in 𝓝 x, g y = 0) :
@@ -498,10 +509,10 @@ end NormedCoefficients
 variable [AddCommGroup F] [Module ℝ F] [TopologicalSpace F] [ContinuousAdd F]
   [ContinuousConstSMul ℝ F] {k : ℕ}
 
-/-- **Pullback along a partial diffeomorphism between open subsets.** Let `Ψ` be a partial
-diffeomorphism from an open subset `U` of `M` to an open subset `V` of `M'`, read in the ambient
-manifolds as `Ψ.liftOpens`. At any point of `U`, pulling a form on `M'` back along the lift is
-pulling its restriction to `V` back along `Ψ`. -/
+/-- *Pullback along a partial diffeomorphism between open subsets.* Let {lean}`Ψ` be a partial
+diffeomorphism from an open subset {lean}`U` of {lean}`M` to an open subset {lean}`V` of {lean}`M'`,
+read in the ambient manifolds as {lean}`Ψ.liftOpens`. At any point of {lean}`U`, pulling a form on
+{lean}`M'` back along the lift is pulling its restriction to {lean}`V` back along {lean}`Ψ`. -/
 theorem mpullback_liftOpens_apply_coe {E' H' M' : Type*} [NormedAddCommGroup E']
     [NormedSpace ℝ E'] [TopologicalSpace H'] {I' : ModelWithCorners ℝ E' H'} [TopologicalSpace M']
     [ChartedSpace H' M'] {n : WithTop ℕ∞} {U : Opens M} {V : Opens M'}
@@ -511,12 +522,13 @@ theorem mpullback_liftOpens_apply_coe {E' H' M' : Type*} [NormedAddCommGroup E']
   rw [mpullback_mpullback_subtype_val_of_comp_eq (Ψ.liftOpens_comp_subtypeVal ⟨x⟩).symm,
     mpullback_subtype_val_apply]
 
-/-- **A partial diffeomorphism of an open subset fixing a set, read in the ambient manifold.** Let
-`Ψ` be a partial diffeomorphism of an open subset `W` of `M`, whose source contains the points of a
-set `K ⊆ W` and which fixes them. Then there is a partial diffeomorphism `Φ` of `M` whose source
-and target contain `K`, which fixes every point of `K`, and which at each point of its source pulls
-every form back as `Ψ` pulls back the restriction of the form to `W`, has the differential of `Ψ`,
-and takes the value of `Ψ`. For nonempty `W` it is `Ψ.liftOpens`. -/
+/-- *A partial diffeomorphism of an open subset fixing a set, read in the ambient manifold.* Let
+{lean}`Ψ` be a partial diffeomorphism of an open subset {lean}`W` of {lean}`M`, whose source
+contains the points of a set $`K \subseteq W` and which fixes them. Then there is a partial
+diffeomorphism $`\Phi` of {lean}`M` whose source and target contain {lean}`K`, which fixes every
+point of {lean}`K`, and which at each point of its source pulls every form back as {lean}`Ψ` pulls
+back the restriction of the form to {lean}`W`, has the differential of {lean}`Ψ`, and takes the
+value of {lean}`Ψ`. For nonempty {lean}`W` it is {lean}`Ψ.liftOpens`. -/
 theorem exists_partialDiffeomorph_mpullback_apply_eq_of_opens {n : WithTop ℕ∞}
     {W : Opens M} {K : Set M} (hKW : K ⊆ W) (Ψ : PartialDiffeomorph I I W W n)
     (hsrc : Subtype.val ⁻¹' K ⊆ Ψ.source) (hfix : ∀ y ∈ Subtype.val ⁻¹' K, Ψ y = y) :
@@ -543,10 +555,10 @@ theorem exists_partialDiffeomorph_mpullback_apply_eq_of_opens {n : WithTop ℕ�
     exact ⟨y, hy, rfl, fun ω ↦ mpullback_liftOpens_apply_coe Ψ ω y,
       Ψ.mfderiv_liftOpens_apply_coe y, Ψ.liftOpens_apply_coe y⟩
 
-/-- **Pullback along the restriction of a diffeomorphism to open subsets.** Let `g : M → M'` be a
-diffeomorphism carrying an open subset `U` onto an open subset `V`. Pulling the restriction of a
-form on `M'` to `V` back along the restriction `U → V` of `g` is restricting to `U` its pullback
-along `g`. -/
+/-- *Pullback along the restriction of a diffeomorphism to open subsets.* Let $`g : M \to M'` be a
+diffeomorphism carrying an open subset {lean}`U` onto an open subset {lean}`V`. Pulling the
+restriction of a form on {lean}`M'` to {lean}`V` back along the restriction $`U \to V` of {lean}`g`
+is restricting to {lean}`U` its pullback along {lean}`g`. -/
 @[simp]
 theorem mpullback_subtype_mpullback_subtype_val {E' H' M' : Type*} [NormedAddCommGroup E']
     [NormedSpace ℝ E'] [TopologicalSpace H'] {I' : ModelWithCorners ℝ E' H'} [TopologicalSpace M']
@@ -556,9 +568,10 @@ theorem mpullback_subtype_mpullback_subtype_val {E' H' M' : Type*} [NormedAddCom
       mpullback I I (Subtype.val : U → M) (mpullback I I' g ω) :=
   mpullback_mpullback_subtype_val_of_comp_eq (funext (g.subtype_apply_coe h)) ω
 
-/-- **Pullback along a partial diffeomorphism, as a diffeomorphism of open subsets.** Pulling the
-restriction of a form on `M'` to the target of `Ψ` back along `Ψ.toDiffeomorphSourceTarget` is, at
-each point of the source, pulling the form back along `Ψ`. -/
+/-- *Pullback along a partial diffeomorphism, as a diffeomorphism of open subsets.* Pulling the
+restriction of a form on {lean}`M'` to the target of {lean}`Ψ` back along
+{lean}`Ψ.toDiffeomorphSourceTarget` is, at each point of the source, pulling the form back along
+{lean}`Ψ`. -/
 @[simp]
 theorem mpullback_toDiffeomorphSourceTarget_apply {E' H' M' : Type*} [NormedAddCommGroup E']
     [NormedSpace ℝ E'] [TopologicalSpace H'] {I' : ModelWithCorners ℝ E' H'} [TopologicalSpace M']
@@ -570,13 +583,14 @@ theorem mpullback_toDiffeomorphSourceTarget_apply {E' H' M' : Type*} [NormedAddC
     funext Ψ.toDiffeomorphSourceTarget_apply_coe
   rw [mpullback_mpullback_subtype_val_of_comp_eq hcomp, mpullback_subtype_val_apply]
 
-/-- **Correcting a partial diffeomorphism on its source.** Let `Ψ` be a partial diffeomorphism from
-`M` to `M'`, let `K` be a subset of its source, and let `Θ` be a partial diffeomorphism of the
-source of `Ψ`, read as an open subset of `M`, whose source contains the points of `K` and which
-fixes them. Then there is a partial diffeomorphism `φ` from `M` to `M'` (`Θ` read in `M`, followed
-by `Ψ`) whose source contains `K`, which agrees with `Ψ` on `K`, and which at each point of its
-source pulls every form back as `Θ` pulls back the pullback of the form along the restriction of
-`Ψ` to its source, and differentiates as `Ψ ∘ Θ`. -/
+/-- *Correcting a partial diffeomorphism on its source.* Let {lean}`Ψ` be a partial diffeomorphism
+from {lean}`M` to {lean}`M'`, let {lean}`K` be a subset of its source, and let {lean}`Θ` be a
+partial diffeomorphism of the source of {lean}`Ψ`, read as an open subset of {lean}`M`, whose source
+contains the points of {lean}`K` and which fixes them. Then there is a partial diffeomorphism
+$`\varphi` from {lean}`M` to {lean}`M'` ({lean}`Θ` read in {lean}`M`, followed by {lean}`Ψ`) whose
+source contains {lean}`K`, which agrees with {lean}`Ψ` on {lean}`K`, and which at each point of its
+source pulls every form back as {lean}`Θ` pulls back the pullback of the form along the restriction
+of {lean}`Ψ` to its source, and differentiates as $`\Psi \circ \Theta`. -/
 theorem _root_.PartialDiffeomorph.exists_eqOn_mpullback_apply_eq_of_opens {E' H' M' : Type*}
     [NormedAddCommGroup E'] [NormedSpace ℝ E'] [TopologicalSpace H']
     {I' : ModelWithCorners ℝ E' H'} [TopologicalSpace M'] [ChartedSpace H' M'] {n : WithTop ℕ∞}

@@ -11,56 +11,61 @@ public import TauCeti.Geometry.Manifold.DifferentialForm.Pullback.Smooth
 public import TauCeti.Geometry.Manifold.DifferentialForm.Pullback.Submersion
 public import TauCeti.Geometry.Manifold.IsManifold.Basic
 public import TauCeti.LinearAlgebra.Multilinear.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closed forms with vertical null directions descend along submersions with connected fibres
 
-Let `f : M → M'` be a smooth submersion out of a boundaryless manifold, and let `σ` be a closed
-smooth form of positive degree on `M` that vanishes as soon as one of its arguments is vertical,
-that is, lies in the kernel of the derivative of `f`. If the fibres of `f` are preconnected, then
-`σ` is basic for `f` (`TauCeti.SmoothForm.IsClosed.isBasic`): `σ_x(v) = σ_y(w)` whenever
-`f x = f y` and `df_x vᵢ = df_y wᵢ` for every `i`. So along a surjective submersion `σ` is the
-pullback of a unique smooth form on `M'` (`TauCeti.SmoothForm.descendedForm`). No group action
-along the fibres is needed, unlike for `TauCeti.RoughForm.isBasic_of_mpullback_eq`: closedness
-replaces invariance. For `(x, y, z) ↦ (x, y)` from `ℝ³` to `ℝ²`, the form `z dx ∧ dy` has the
-vertical vector `∂_z` as a null direction but is not basic; it is not closed either, since its
-exterior derivative is `dz ∧ dx ∧ dy`.
+Let $`f : M \to M'` be a smooth submersion out of a boundaryless manifold, and let $`\sigma` be a
+closed smooth form of positive degree on $`M` that vanishes as soon as one of its arguments is
+vertical, that is, lies in the kernel of the derivative of $`f`. If the fibres of $`f` are
+preconnected, then $`\sigma` is basic for $`f` ({forward}`TauCeti.SmoothForm.IsClosed.isBasic`):
+$`\sigma_x(v) = \sigma_y(w)` whenever $`f(x) = f(y)` and $`df_x v_i = df_y w_i` for every $`i`. So
+along a surjective submersion $`\sigma` is the pullback of a unique smooth form on $`M'`
+({name}`TauCeti.SmoothForm.descendedForm`). No group action along the fibres is needed, unlike for
+{name}`TauCeti.RoughForm.isBasic_of_mpullback_eq`: closedness replaces invariance. For
+$`(x, y, z) \mapsto (x, y)` from $`\mathbb{R}^3` to $`\mathbb{R}^2`, the form $`z dx \land dy` has
+the vertical vector $`\partial_z` as a null direction but is not basic; it is not closed either,
+since its exterior derivative is $`dz \land dx \land dy`.
 
 The proof has a local and a global step.
 
-* **Locally constant along the fibres.** Near `x`, read `σ` in the normal-form chart `φ` of the
-  submersion, in which `f` becomes the projection `u ↦ (L u).1` for a linear equivalence
-  `L : E ≃ E' × F`. The coordinate expression `ω` of `σ` is a closed form on the open target of
-  `φ`, and every vector of the kernel `K` of the projection is a null direction of it, because the
-  derivative of `φ⁻¹` carries `K` to the vertical vectors. On a ball, a closed form is constant
-  along a subspace of null directions (`Convex.eq_of_extDeriv_eq_zero_of_sub_mem`), and two points
-  of a fibre near `x` have chart images differing by an element of `K`. Since `ω` only sees the
-  projections of its arguments, which are the images under `df`, `σ_x(v) = σ_y(w)` for every `y`
-  of the fibre near `x`.
-* **Connected fibres.** The relation `P y z`, which says that `σ_y(v) = σ_z(w)` whenever
-  `df_y vᵢ = df_z wᵢ`, is symmetric and transitive on a fibre, because the derivatives of `f` are
-  surjective, and by the local step it holds for `z` near `y`. On a preconnected fibre it
-  therefore holds for all pairs (`IsPreconnected.induction₂`).
+* *Locally constant along the fibres.* Near $`x`, read $`\sigma` in the normal-form chart $`\varphi`
+  of the submersion, in which $`f` becomes the projection $`u \mapsto (L(u))_1` for a linear
+  equivalence $`L : E \simeq E' \times F`. The coordinate expression $`\omega` of $`\sigma` is a
+  closed form on the open target of $`\varphi`, and every vector of the kernel $`K` of the
+  projection is a null direction of it, because the derivative of $`\varphi^{-1}` carries $`K` to
+  the vertical vectors. On a ball, a closed form is constant along a subspace of null directions
+  ({name}`Convex.eq_of_extDeriv_eq_zero_of_sub_mem`), and two points of a fibre near $`x` have chart
+  images differing by an element of $`K`. Since $`\omega` only sees the projections of its
+  arguments, which are the images under $`df`, $`\sigma_x(v) = \sigma_y(w)` for every $`y` of the
+  fibre near $`x`.
+* *Connected fibres.* The relation $`P(y, z)`, which says that $`\sigma_y(v) = \sigma_z(w)` whenever
+  $`df_y v_i = df_z w_i`, is symmetric and transitive on a fibre, because the derivatives of $`f`
+  are surjective, and by the local step it holds for $`z` near $`y`. On a preconnected fibre it
+  therefore holds for all pairs ({name}`IsPreconnected.induction₂`).
 
-Connectedness of the fibres cannot be dropped: for the map `M ⊕ M → M` that is the identity on
-both copies, whose fibres are pairs of points and which has no nonzero vertical vectors, the form
-equal to a nonzero closed form `β` on the first copy and to `0` on the second is closed but not
-basic. Neither finite dimension, nor second countability, nor surjectivity of `f` is used.
+Connectedness of the fibres cannot be dropped: for the map $`M \oplus M \to M` that is the identity
+on both copies, whose fibres are pairs of points and which has no nonzero vertical vectors, the form
+equal to a nonzero closed form $`\beta` on the first copy and to $`0` on the second is closed but
+not basic. Neither finite dimension, nor second countability, nor surjectivity of $`f` is used.
 
 This is the descent of a presymplectic form to the leaf space of its characteristic foliation when
 that foliation is given by the fibres of a submersion, as in coisotropic reduction.
 
 ## Main results
 
-* `TauCeti.SmoothForm.IsClosed.isBasic`: a closed form with vertical null directions is basic for
-  a submersion with preconnected fibres.
+* {forward}`TauCeti.SmoothForm.IsClosed.isBasic`: a closed form with vertical null directions is
+  basic for a submersion with preconnected fibres.
 
 ## References
 
-* M. J. Gotay, *On coisotropic imbeddings of presymplectic manifolds*, Proceedings of the
+* M. J. Gotay, _On coisotropic imbeddings of presymplectic manifolds_, Proceedings of the
   American Mathematical Society 84 (1982), 111–114 (presymplectic forms and the reduction by their
   characteristic foliation).
-* Ana Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* Ana Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Lecture 23 (descent of a closed form along the projection of a reduction).
 -/
 
@@ -88,8 +93,8 @@ namespace TauCeti.SmoothForm.IsClosed
 section Chart
 
 variable (σ) (e : OpenPartialHomeomorph M H) in
-/-- The coordinate expression `(e.extend I)⁻¹^* σ` of a form in a chart, as a flat form on the
-model space. -/
+/-- The coordinate expression $`(\operatorname{extend}(e, I))^{-1\,*} \sigma` of a form in a chart,
+as a flat form on the model space. -/
 private def coordForm : E → E [⋀^Fin (k + 1)]→L[ℝ] F :=
   fun p ↦ TauCeti.mpullback 𝓘(ℝ, E) I (e.extend I).symm σ.val p
 
@@ -119,9 +124,9 @@ end Chart
 
 /-! ### Closed forms with vertical null directions -/
 
-/-- In the normal-form chart of a submersion, the vectors killed by the projection `u ↦ (L u).1`
-are null directions of the coordinate expression of a form with vertical null directions, since
-the derivative of the inverse chart carries them to vertical vectors. -/
+/-- In the normal-form chart of a submersion, the vectors killed by the projection
+$`u \mapsto (L(u))_1` are null directions of the coordinate expression of a form with vertical null
+directions, since the derivative of the inverse chart carries them to vertical vectors. -/
 private theorem coordForm_apply_eq_zero_of_projection_eq_zero
     (hvert : ∀ x (v : Fin (k + 1) → TangentSpace I x) j, mfderiv I I' f x (v j) = 0 →
       σ.val x v = 0) {x : M} {F' : Type*} [NormedAddCommGroup F'] [NormedSpace ℝ F']
@@ -142,7 +147,7 @@ private theorem coordForm_apply_eq_zero_of_projection_eq_zero
   simpa using hj
 
 /-- The local step: a closed form with vertical null directions satisfies the basic condition
-between `x` and every point of the fibre of `x` near `x`. -/
+between {lean}`x` and every point of the fibre of {lean}`x` near {lean}`x`. -/
 private theorem eventually_apply_eq (hσ : σ.IsClosed) (hf : IsSubmersion I I' ∞ f)
     (hvert : ∀ x (v : Fin (k + 1) → TangentSpace I x) j, mfderiv I I' f x (v j) = 0 →
       σ.val x v = 0) (x : M) :
@@ -194,11 +199,11 @@ private theorem eventually_apply_eq (hσ : σ.IsClosed) (hf : IsSubmersion I I' 
   exact (apply_eq_of_tangentSpaceCast
     (fun b (u : TangentSpace I' b) ↦ mfderiv I' 𝓘(ℝ, E') (h.codChart.extend I') b u) hfy rfl).symm
 
-/-- **Closed forms with vertical null directions are basic.** Let `f` be a smooth submersion out of
-a boundaryless manifold whose fibres are preconnected, and let `σ` be a closed smooth form of
-positive degree that vanishes as soon as one of its arguments is vertical, that is, killed by the
-derivative of `f`. Then `σ` is basic for `f`: `σ_x(v) = σ_y(w)` whenever `f x = f y` and
-`df_x vᵢ = df_y wᵢ` for every `i`. -/
+/-- *Closed forms with vertical null directions are basic.* Let {lean}`f` be a smooth submersion out
+of a boundaryless manifold whose fibres are preconnected, and let {lean}`σ` be a closed smooth form
+of positive degree that vanishes as soon as one of its arguments is vertical, that is, killed by the
+derivative of {lean}`f`. Then {lean}`σ` is basic for {lean}`f`: $`\sigma_x(v) = \sigma_y(w)`
+whenever {lean}`f x = f y` and $`df_x v_i = df_y w_i` for every $`i`. -/
 theorem isBasic (hσ : σ.IsClosed) (hf : IsSubmersion I I' ∞ f)
     (hconn : ∀ b, IsPreconnected (f ⁻¹' {b}))
     (hvert : ∀ x (v : Fin (k + 1) → TangentSpace I x) j, mfderiv I I' f x (v j) = 0 →

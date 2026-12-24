@@ -9,13 +9,15 @@ public import TauCeti.Analysis.Calculus.DifferentialForm.VerticalPrimitive
 public import TauCeti.Geometry.Manifold.DifferentialForm.Plane.Opens
 import TauCeti.Geometry.Manifold.ContMDiff.Subtype
 
+set_option doc.verso true
+
 /-!
 # A primitive of a two-form on a planar disk
 
-For a two-form `η₀ = f dy ∧ dx`, integrate `f` vertically from the horizontal diameter
-to obtain a coefficient `p` with `d(p dx) = η₀`. Since `planarTwoFormCoeff` uses the
-opposite order `dx ∧ dy`, the integrand is the negative of that coefficient.
-The construction works with Banach space coefficients and preserves regularity.
+For a two-form $`\eta_0 = f dy \land dx`, integrate $`f` vertically from the horizontal diameter to
+obtain a coefficient $`p` with $`d(p dx) = \eta_0`. Since {name}`TauCeti.planarTwoFormCoeff` uses
+the opposite order $`dx \land dy`, the integrand is the negative of that coefficient. The
+construction works with Banach space coefficients and preserves regularity.
 -/
 
 public section
@@ -28,8 +30,8 @@ namespace TauCeti
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   {U : Opens ℂ} {a : ℂ} {r : ℝ}
 
-/-- On a disk, the vertical primitive of the `dy ∧ dx` coefficient gives a primitive
-of the two-form. The representative `f` may take arbitrary values outside the disk. -/
+/-- On a disk, the vertical primitive of the $`dy \land dx` coefficient gives a primitive
+of the two-form. The representative {lean}`f` may take arbitrary values outside the disk. -/
 theorem mextDeriv_planarVerticalPrimitive_wedgeWith_complexDx [CompleteSpace F]
     (hU : (U : Set ℂ) = ball a r) {η₀ : RoughForm 𝓘(ℝ, ℂ) U F 2} {f : ℂ → F}
     (hf : ContDiffOn ℝ 1 f (ball a r)) (heq : ∀ z : U, f z = -planarTwoFormCoeff η₀ z) :
@@ -48,8 +50,8 @@ theorem mextDeriv_planarVerticalPrimitive_wedgeWith_complexDx [CompleteSpace F]
   have hz : (z : ℂ) ∈ ball a r := hU ▸ z.property
   simpa [hf.fderiv_planarVerticalPrimitive_I hz, heq] using hd
 
-/-- Every Banach-valued two-form of class `C^n`, `1 ≤ n ≤ ∞`, on a disk has a
-`C^n` primitive of the form `p dx`, where `p` is the vertical integral from the
+/-- Every Banach-valued two-form of class $`C^n`, $`1 \le n \le \infty`, on a disk has a
+$`C^n` primitive of the form $`p\, dx`, where $`p` is the vertical integral from the
 horizontal diameter. Only the values of the integrand on the disk are prescribed. -/
 theorem IsSmoothForm.exists_planarVerticalPrimitive [CompleteSpace F] {n : ℕ∞}
     {η₀ : RoughForm 𝓘(ℝ, ℂ) U F 2} (hη₀ : IsSmoothForm 𝓘(ℝ, ℂ) n η₀)

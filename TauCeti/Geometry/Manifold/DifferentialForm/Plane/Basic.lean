@@ -8,13 +8,15 @@ module
 public import TauCeti.Geometry.Manifold.DifferentialForm.ExtDeriv
 public import TauCeti.Analysis.Calculus.DifferentialForm.Plane
 
+set_option doc.verso true
+
 /-!
 # Constant coordinate one-forms on the manifold real plane
 
 This file records the manifold exterior derivative identities for the canonical constant coordinate
-forms `dx` and `dy` on the self-model manifold `ℝ × ℝ`. These are instances of
-`TauCeti.mextDeriv_const`, the vanishing of the manifold exterior derivative of a constant form
-on a self-model space.
+forms $`dx` and $`dy` on the self-model manifold $`\mathbb{R} \times \mathbb{R}`. These are
+instances of {name}`TauCeti.mextDeriv_const`, the vanishing of the manifold exterior derivative of a
+constant form on a self-model space.
 -/
 
 public section
@@ -27,7 +29,7 @@ namespace TauCeti
 
 namespace Prod
 
-/-- The manifold exterior derivative of `dx` vanishes. -/
+/-- The manifold exterior derivative of $`dx` vanishes. -/
 @[simp]
 theorem mextDeriv_realPlaneDx :
     mextDeriv (I := 𝓘(ℝ, ℝ × ℝ)) (M := ℝ × ℝ) (F := ℝ) (k := 1)
@@ -37,7 +39,7 @@ theorem mextDeriv_realPlaneDx :
   rw [_root_.Prod.realPlaneDx_eq_const]
   exact mextDeriv_const (_root_.Prod.realPlaneDx (0, 0))
 
-/-- The manifold exterior derivative of `dy` vanishes. -/
+/-- The manifold exterior derivative of $`dy` vanishes. -/
 @[simp]
 theorem mextDeriv_realPlaneDy :
     mextDeriv (I := 𝓘(ℝ, ℝ × ℝ)) (M := ℝ × ℝ) (F := ℝ) (k := 1)

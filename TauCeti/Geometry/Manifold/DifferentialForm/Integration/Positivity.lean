@@ -8,17 +8,20 @@ module
 public import TauCeti.Geometry.Manifold.DifferentialForm.Integration.Regularity
 public import TauCeti.Geometry.Manifold.Orientation.TopForm
 import TauCeti.Geometry.Manifold.ExtChartAt.Integral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Positivity of the integral of top forms
 
-A top form on an oriented manifold is nonnegative when it takes nonnegative values on the
-positively oriented bases of every tangent space. The integral of such a form is nonnegative
-(`TauCeti.integralTopForm_nonneg`), and it is positive as soon as the form is continuous,
-compactly supported and positive at one point (`TauCeti.integralTopForm_pos`). The manifold may
-have boundary or corners, and it need not be Hausdorff. In particular, on a nonempty compact
-manifold of positive dimension a nowhere-vanishing continuous top form has positive integral for
-the orientation it defines (`TauCeti.integralTopForm_ofTopForm_pos`).
+A top form on an oriented manifold is nonnegative when it takes nonnegative values on the positively
+oriented bases of every tangent space. The integral of such a form is nonnegative
+({forward}`TauCeti.integralTopForm_nonneg`), and it is positive as soon as the form is continuous,
+compactly supported and positive at one point ({forward}`TauCeti.integralTopForm_pos`). The manifold
+may have boundary or corners, and it need not be Hausdorff. In particular, on a nonempty compact
+manifold of positive dimension a nowhere-vanishing continuous top form has positive integral for the
+orientation it defines ({forward}`TauCeti.integralTopForm_ofTopForm_pos`).
 
 These statements need positive degree. A zero-dimensional tangent space has a unique basis, and its
 orientation may be the opposite of the given one; the hypothesis on positively oriented bases is
@@ -26,26 +29,28 @@ then vacuous at that point, where the form contributes its value with a negative
 
 ## Main results
 
-* `TauCeti.integralTopForm_nonneg`: the integral of a nonnegative top form is nonnegative.
-* `TauCeti.integralTopForm_pos`: the integral of a continuous, compactly supported, nonnegative
-  top form that is positive somewhere is positive.
-* `TauCeti.integralTopForm_ofTopForm_pos`: on a nonempty compact manifold of positive dimension,
-  a nowhere-vanishing continuous top form has positive integral for the orientation it defines.
-* `TauCeti.integralTopForm_smul_nonneg`, `TauCeti.integralTopForm_smul_mono_of_compactSpace`:
-  against a top form that is nonnegative on positively oriented bases, `∫_M f·φ` is nonnegative
-  for `f ≥ 0`, and on a compact manifold it is monotone in continuous `f` when `φ` is `C^n`.
+* {forward}`TauCeti.integralTopForm_nonneg`: the integral of a nonnegative top form is nonnegative.
+* {forward}`TauCeti.integralTopForm_pos`: the integral of a continuous, compactly supported,
+  nonnegative top form that is positive somewhere is positive.
+* {forward}`TauCeti.integralTopForm_ofTopForm_pos`: on a nonempty compact manifold of positive
+  dimension, a nowhere-vanishing continuous top form has positive integral for the orientation it
+  defines.
+* {forward}`TauCeti.integralTopForm_smul_nonneg`,
+  {forward}`TauCeti.integralTopForm_smul_mono_of_compactSpace`: against a top form that is
+  nonnegative on positively oriented bases, $`\int_M f\cdot\varphi` is nonnegative for $`f \ge 0`,
+  and on a compact manifold it is monotone in continuous $`f` when $`\varphi` is $`C^n`.
 
 ## Implementation notes
 
 In a preferred chart of an orientation lift, the signed coordinate coefficient of a top form is a
 positive multiple of the form's value on a positively oriented tangent basis, so every chart
-integral computing `TauCeti.integralTopForm` has a nonnegative integrand. In the chart at a point
-where the form is positive, that integrand is positive on a nonempty open subset of the chart
+integral computing {name}`TauCeti.integralTopForm` has a nonnegative integrand. In the chart at a
+point where the form is positive, that integrand is positive on a nonempty open subset of the chart
 target, which has positive Haar measure even when the point lies on the boundary.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Proposition 16.6.
+* John M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Proposition 16.6.
 -/
 
 public section
@@ -61,9 +66,9 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I 1 M] {k : ℕ}
 
-/-- In a preferred chart, the signed coefficient of a top form at the chart image of `x`, with the
-sign of the model basis, is a positive multiple of the form's value on any positively oriented
-basis of the tangent space at `x`. -/
+/-- In a preferred chart, the signed coefficient of a top form at the chart image of {lean}`x`, with
+the sign of the model basis, is a positive multiple of the form's value on any positively oriented
+basis of the tangent space at {lean}`x`. -/
 private theorem exists_pos_signBasis_mul_signedInChartAt_eq
     (l : Manifold.OrientationLift I M (Fin k)) (φ : RoughForm I M ℝ k)
     (b : Module.Basis (Fin k) ℝ E) {α x : M} (hx : x ∈ (extChartAt I α).source)
@@ -154,7 +159,7 @@ private theorem setIntegral_signBasis_mul_signedInChartAt_pos [NeZero k] [Measur
   exact setIntegral_pos_of_nonneg_of_pos_at_extChartAt_target (μ := b.addHaar) α
     (signBasis_mul_signedInChartAt_nonneg l hnn b α) hint.integrableOn hcont hy₀ hg₀
 
-/-- **Nonnegativity of integration.** On an oriented manifold of positive dimension, a top form
+/-- *Nonnegativity of integration.* On an oriented manifold of positive dimension, a top form
 that is nonnegative on every positively oriented tangent basis has nonnegative integral. No
 regularity or support condition is needed, since the integral is zero for nonintegrable forms. -/
 theorem integralTopForm_nonneg [NeZero k] (o : Manifold.Orientation I M (Fin k))
@@ -178,7 +183,7 @@ theorem integralTopForm_nonneg [NeZero k] (o : Manifold.Orientation I M (Fin k))
   rw [← integral_const_mul]
   exact integral_nonneg fun y ↦ signBasis_mul_signedInChartAt_nonneg l hφ b (α i) y
 
-/-- **Positivity of integration** [Lee, Prop. 16.6]. On an oriented manifold of positive
+/-- *Positivity of integration* \[Lee, Prop. 16.6\]. On an oriented manifold of positive
 dimension, a continuous, compactly supported top form that is nonnegative on every positively
 oriented tangent basis, and positive on one, has positive integral. -/
 theorem integralTopForm_pos [NeZero k] (o : Manifold.Orientation I M (Fin k))
@@ -213,7 +218,7 @@ theorem integralTopForm_pos [NeZero k] (o : Manifold.Orientation I M (Fin k))
   exact setIntegral_signBasis_mul_signedInChartAt_pos l hφ hi hnn b
     (mem_extChartAt_source x₀) c₀ hc₀ hφ₀
 
-/-- **A nowhere-vanishing top form has positive integral for the orientation it defines**, on a
+/-- *A nowhere-vanishing top form has positive integral for the orientation it defines*, on a
 nonempty compact manifold of positive dimension. -/
 theorem integralTopForm_ofTopForm_pos [NeZero k] [CompactSpace M] [Nonempty M]
     (hk : Module.finrank ℝ E = k) {φ : RoughForm I M ℝ k} (hφ : IsSmoothForm I 0 φ)
@@ -232,9 +237,9 @@ theorem integralTopForm_ofTopForm_pos [NeZero k] [CompactSpace M] [Nonempty M]
   exact ⟨x, b, hb,
     (Manifold.Orientation.orientation_eq_orientationAt_ofTopForm_iff hk hφ h0 b).mp hb⟩
 
-/-- **Nonnegativity against a fixed top form.** On an oriented manifold of positive dimension, if a
-top form `φ` is nonnegative on every positively oriented tangent basis, then `∫_M f·φ ≥ 0` for
-every nonnegative function `f`. -/
+/-- *Nonnegativity against a fixed top form.* On an oriented manifold of positive dimension, if a
+top form {lean}`φ` is nonnegative on every positively oriented tangent basis, then
+$`\int_M f\cdot\varphi \ge 0` for every nonnegative function {lean}`f`. -/
 theorem integralTopForm_smul_nonneg [NeZero k] (o : Manifold.Orientation I M (Fin k))
     {φ : RoughForm I M ℝ k}
     (hφ : ∀ x (c : Module.Basis (Fin k) ℝ (TangentSpace I x)),
@@ -245,9 +250,9 @@ theorem integralTopForm_smul_nonneg [NeZero k] (o : Manifold.Orientation I M (Fi
     rw [_root_.smul_apply, smul_eq_mul]
     exact mul_nonneg (hf x) (hφ x c hc)
 
-/-- **Monotonicity against a fixed top form.** On a compact oriented manifold of positive
-dimension, if a `C^n` top form `φ` is nonnegative on every positively oriented tangent basis,
-then continuous functions with `f ≤ g` satisfy `∫_M f·φ ≤ ∫_M g·φ`. -/
+/-- *Monotonicity against a fixed top form.* On a compact oriented manifold of positive dimension,
+if a $`C^n` top form {lean}`φ` is nonnegative on every positively oriented tangent basis, then
+continuous functions with $`f \le g` satisfy $`\int_M f\cdot\varphi \le \int_M g\cdot\varphi`. -/
 theorem integralTopForm_smul_mono_of_compactSpace [NeZero k] [CompactSpace M]
     (o : Manifold.Orientation I M (Fin k)) {n : WithTop ℕ∞} {φ : RoughForm I M ℝ k}
     (hφs : IsSmoothForm I n φ)

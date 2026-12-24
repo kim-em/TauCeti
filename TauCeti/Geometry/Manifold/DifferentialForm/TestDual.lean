@@ -10,11 +10,13 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Density
 public import TauCeti.Geometry.Manifold.VectorBundle.DoubleDual.Line
 import TauCeti.Topology.Algebra.Module.FiniteDimension
 
+set_option doc.verso true
+
 /-!
 # Differential forms as density-valued double duals
 
-The coefficient bundle for distributional `k`-currents is the density-valued dual of
-the bundle of real `k`-forms. Its test fibres are the second density-valued duals.
+The coefficient bundle for distributional $`k`-currents is the density-valued dual of
+the bundle of real $`k`-forms. Its test fibres are the second density-valued duals.
 Fibrewise evaluation identifies these test fibres with the original form fibres and
 gives a diffeomorphism of total spaces. This uses the intrinsic density line and the
 native alternating-map bundle, in every degree and without a metric or orientation.
@@ -33,7 +35,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [TopologicalSpace H] (I : ModelWithCorners ℝ E H)
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I 1 M]
 
-/-- The fibre of real `k`-forms identified with its double dual with values in the
+/-- The fibre of real {lean}`k`-forms identified with its double dual with values in the
 intrinsic density line. The map from the double dual to the form fibre is the inverse. -/
 def formDensityDoubleDualEquiv (k : ℕ) (x : M) :=
   bundleLineDoubleDualEquiv (𝕜 := ℝ) (F := E [⋀^Fin k]→L[ℝ] ℝ)
@@ -67,8 +69,8 @@ theorem apply_formDensityDoubleDualEquiv_symm (k : ℕ) (x : M)
 attribute [local instance] Bundle.ContinuousLinearMap.topologicalSpaceTotalSpace
   Bundle.ContinuousLinearMap.fiberBundle Bundle.ContinuousLinearMap.vectorBundle
 
-/-- The real `k`-form bundle and the bundle of test fibres for distributional
-`k`-currents have smoothly isomorphic total spaces. -/
+/-- The real {lean}`k`-form bundle and the bundle of test fibres for distributional
+{lean}`k`-currents have smoothly isomorphic total spaces. -/
 def formDensityDoubleDualDiffeomorph (k : ℕ) :=
   bundleLineDoubleDualDiffeomorph (I := I) (n := ∞) (F := E [⋀^Fin k]→L[ℝ] ℝ)
     (fun x : M ↦ TangentSpace I x [⋀^Fin k]→L[ℝ] ℝ) (DensityBundle I M)

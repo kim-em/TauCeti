@@ -8,6 +8,9 @@ module
 public import TauCeti.Geometry.Manifold.DifferentialForm.Integration.BoundarylessStokes
 import TauCeti.Geometry.Manifold.DifferentialForm.Naturality
 import TauCeti.Geometry.Manifold.DifferentialForm.SmoothPartition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stokes' theorem on manifolds with boundary
@@ -17,8 +20,8 @@ patches and patches avoiding the boundary. Chart signs are constant on each patc
 half-space theorem and finite additivity then give Stokes for the outward-first orientation.
 
 Since pullback commutes with the exterior derivative, the pullback of a closed form along a map
-`F : M → N` integrates to zero over the oriented boundary
-(`TauCeti.integralTopForm_mpullback_comp_subtypeVal_eq_zero`).
+$`F : M \to N` integrates to zero over the oriented boundary
+({forward}`TauCeti.integralTopForm_mpullback_comp_subtypeVal_eq_zero`).
 -/
 
 public section
@@ -84,10 +87,10 @@ theorem integralTopForm_mextDeriv
     exact integralTopForm_mextDeriv_eq_zero_of_tsupport_subset_chart l (hψ i hi) i
       (hcψ i hi) hs hσ hd
 
-/-- **Stokes' theorem for a pulled-back closed form.** For a `C²` map `F : M → N` from an oriented
-manifold with boundary and a closed `C¹` form `θ` on `N` whose pullback to `M` has compact support,
-the integral of `θ` pulled back to the oriented boundary `∂M` vanishes: it is the integral over `M`
-of `d(F^*θ) = F^*(dθ) = 0`. -/
+/-- *Stokes' theorem for a pulled-back closed form.* For a $`C^2` map $`F : M \to N` from an
+oriented manifold with boundary and a closed $`C^1` form {lean}`θ` on {lean}`N` whose pullback to
+{lean}`M` has compact support, the integral of {lean}`θ` pulled back to the oriented boundary
+$`\partial M` vanishes: it is the integral over {lean}`M` of $`d(F^*\theta) = F^*(d\theta) = 0`. -/
 theorem integralTopForm_mpullback_comp_subtypeVal_eq_zero {E' H' N : Type*}
     [NormedAddCommGroup E'] [NormedSpace ℝ E'] [TopologicalSpace H'] {J : ModelWithCorners ℝ E' H'}
     [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J 2 N]

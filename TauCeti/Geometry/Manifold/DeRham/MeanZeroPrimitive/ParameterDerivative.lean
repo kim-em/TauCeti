@@ -11,61 +11,70 @@ import TauCeti.Analysis.Calculus.ParametricIntegral.Basic
 import TauCeti.Geometry.Manifold.ContMDiff.MFDeriv
 import TauCeti.Geometry.Manifold.MFDeriv.Parametric.Mixed
 import TauCeti.MeasureTheory.Integral.ContinuousMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Parameter derivatives of mean-zero primitives
 
-Let `M` be a compact manifold with a finite measure `μ` charging every nonempty open set, such as
-the Liouville measure of a symplectic form, and let `S = TauCeti.meanZeroPrimitive I μ` send an
-exact one-form on `M` to its primitive with mean zero on every connected component. Let `α_z`,
-for `z` in a normed space `G` of parameters, be a smooth family of exact one-forms on `M`: the
-slices `v ↦ B_(x, z)(v, 0)` of a smooth one-form `B` on `M × G`. Its mean-zero primitives form a
-smooth function `(x, z) ↦ (S α_z)(x)` (`TauCeti.contMDiff_meanZeroPrimitive`). This file shows
-that `S` commutes with every parameter derivative: for directions `b₁, …, bₙ ∈ G`, the parameter
-derivatives `∂_b^n α_z` are again exact, and
+Let $`M` be a compact manifold with a finite measure $`\mu` charging every nonempty open set, such
+as the Liouville measure of a symplectic form, and let $`S`, that is
+{name}`TauCeti.meanZeroPrimitive` for $`I` and $`\mu`, send an exact one-form on $`M` to its
+primitive with mean zero on every connected component. Let $`\alpha_z`, for $`z` in a normed space
+$`G` of parameters, be a smooth family of exact one-forms on $`M`: the slices
+$`v \mapsto B_{x, z}(v, 0)` of a smooth one-form $`B` on $`M \times G`. Its mean-zero primitives
+form a smooth function $`(x, z) \mapsto (S \alpha_z)(x)`
+({name}`TauCeti.contMDiff_meanZeroPrimitive`). This file shows that $`S` commutes with every
+parameter derivative: for directions $`b_1, \ldots, b_n \in G`, the parameter derivatives
+$`\partial_b^n \alpha_z` are again exact, and
 
-`∂_b^n (S α_z) = S (∂_b^n α_z)`
+$`\partial_b^n (S \alpha_z) = S (\partial_b^n \alpha_z)`
 
-(`TauCeti.exists_meanZeroPrimitive_eq_iteratedFDeriv`), where `∂_b^n` is the `n`-th derivative in
-the parameter, `iteratedFDeriv ℝ n · z b`, taken pointwise on `M`.
+({forward}`TauCeti.exists_meanZeroPrimitive_eq_iteratedFDeriv`), where $`\partial_b^n` is the
+$`n`-th derivative in the parameter, $`\operatorname{iteratedFDeriv}(\mathbb{R}, n) \cdot z(b)`,
+taken pointwise on $`M`.
 
-Hence every estimate for `S` holds after each parameter derivative. With the finite-atlas estimate
-`‖S α‖_(C^(k+1)) ≤ C ‖α‖_(C^k)`
-(`TauCeti.exists_forall_finiteAtlasSeminorm_meanZeroPrimitive_le_mul`), one constant `C` serves
-for every parameter derivative of every smooth family:
+Hence every estimate for $`S` holds after each parameter derivative. With the finite-atlas estimate
+$`\|S \alpha\|_{C^{k+1}} \le C \|\alpha\|_{C^k}`
+({name}`TauCeti.exists_forall_finiteAtlasSeminorm_meanZeroPrimitive_le_mul`), one constant $`C`
+serves for every parameter derivative of every smooth family:
 
-`‖∂_b^n (S α_z)‖_(C^(k+1)) ≤ C ‖∂_b^n α_z‖_(C^k)`
+$`\|\partial_b^n (S \alpha_z)\|_{C^{k+1}} \le C \|\partial_b^n \alpha_z\|_{C^k}`
 
-(`TauCeti.exists_forall_finiteAtlasSeminorm_iteratedFDeriv_meanZeroPrimitive_le_mul`). So the
-parameter derivatives of the normalized Hamiltonians of a smooth family of exact symplectic
+({forward}`TauCeti.exists_forall_finiteAtlasSeminorm_iteratedFDeriv_meanZeroPrimitive_le_mul`). So
+the parameter derivatives of the normalized Hamiltonians of a smooth family of exact symplectic
 vector fields are controlled by those of the family.
 
-The proof checks the two properties characterizing `S (∂_b^n α_z)`
-(`TauCeti.eq_meanZeroPrimitive_iff`) for the function `x ↦ ∂_b^n (S α_z)(x)`, which is smooth.
+The proof checks the two properties characterizing $`S (\partial_b^n \alpha_z)`
+({name}`TauCeti.eq_meanZeroPrimitive_iff`) for the function
+$`x \mapsto \partial_b^n (S \alpha_z)(x)`, which is smooth.
 
-* **It is a primitive of `∂_b^n α_z`.** Parameter derivatives of a jointly smooth function on
-  `G × M` commute with its differential on `M`
-  (`TauCeti.Manifold.iteratedFDeriv_mvfderiv_apply`), and the differential of `S α_z` is `α_z`.
-* **It has integral zero over every connected component.** The integral of `S α_z` over a
-  connected component vanishes for every `z`, and since the parameter derivatives of the jointly
-  smooth function `(z, x) ↦ (S α_z)(x)` are jointly continuous, the integral of a parameter
-  derivative over the compact manifold is the parameter derivative of the integral
-  (`TauCeti.iteratedFDeriv_integral_of_continuous_jets`).
+* *It is a primitive of $`\partial_b^n \alpha_z`.* Parameter derivatives of a jointly smooth
+  function on $`G \times M` commute with its differential on $`M`
+  ({name}`TauCeti.Manifold.iteratedFDeriv_mvfderiv_apply`), and the differential of $`S \alpha_z` is
+  $`\alpha_z`.
+* *It has integral zero over every connected component.* The integral of $`S \alpha_z` over a
+  connected component vanishes for every $`z`, and since the parameter derivatives of the jointly
+  smooth function $`(z, x) \mapsto (S \alpha_z)(x)` are jointly continuous, the integral of a
+  parameter derivative over the compact manifold is the parameter derivative of the integral
+  ({name}`TauCeti.iteratedFDeriv_integral_of_continuous_jets`).
 
 ## Main results
 
-* `TauCeti.exists_meanZeroPrimitive_eq_iteratedFDeriv`: the parameter derivatives of a smooth
-  family of exact one-forms are exact, and their mean-zero primitives are the parameter
+* {forward}`TauCeti.exists_meanZeroPrimitive_eq_iteratedFDeriv`: the parameter derivatives of a
+  smooth family of exact one-forms are exact, and their mean-zero primitives are the parameter
   derivatives of the mean-zero primitives of the family.
-* `TauCeti.exists_forall_finiteAtlasSeminorm_iteratedFDeriv_meanZeroPrimitive_le_mul`: in a
-  covering finite atlas, `‖∂_b^n (S α_z)‖_(C^(k+1)) ≤ C ‖∂_b^n α_z‖_(C^k)` with one constant `C`
-  for every family, every order of parameter derivative and every `k`.
+* {forward}`TauCeti.exists_forall_finiteAtlasSeminorm_iteratedFDeriv_meanZeroPrimitive_le_mul`: in a
+  covering finite atlas,
+  $`\|\partial_b^n (S \alpha_z)\|_{C^{k+1}} \le C \|\partial_b^n \alpha_z\|_{C^k}` with one constant
+  $`C` for every family, every order of parameter derivative and every $`k`.
 
 ## References
 
-* Augustin Banyaga, *The Structure of Classical Diffeomorphism Groups*, Kluwer, 1997,
+* Augustin Banyaga, _The Structure of Classical Diffeomorphism Groups_, Kluwer, 1997,
   Section 3.1.
-* Dusa McDuff and Dietmar Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford
+* Dusa McDuff and Dietmar Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford
   Graduate Texts in Mathematics 27, Oxford University Press, 2017, Section 10.2 (Hamiltonian
   functions normalized to have mean zero).
 -/
@@ -118,12 +127,13 @@ private theorem setIntegral_connectedComponent_iteratedFDeriv_meanZeroPrimitive
     iteratedFDeriv_zero]
   rfl
 
-/-- **Mean-zero primitives commute with parameter derivatives.** Let `α_z`, for `z` in a normed
-space `G`, be exact one-forms on a compact manifold `M` which are the slices
-`v ↦ B_(x, z)(v, 0)` of a smooth one-form `B` on `M × G`. For directions `b₁, …, bₙ ∈ G`, the
-`n`-th parameter derivative `∂_b^n α_z`, taken pointwise, is an exact one-form `β`, and its
-primitive with mean zero on every connected component is the `n`-th parameter derivative of the
-mean-zero primitives: `S β = ∂_b^n (S α_z)`. -/
+/-- *Mean-zero primitives commute with parameter derivatives.* Let $`\alpha_z`, for {lean}`z` in a
+normed space {lean}`G`, be exact one-forms on a compact manifold {lean}`M` which are the slices
+$`v \mapsto B_{x, z}(v, 0)` of a smooth one-form {lean}`B` on $`M \times G`. For directions
+$`b_1, \ldots, b_n \in G`, the {lean}`n`-th parameter derivative $`\partial_b^n \alpha_z`, taken
+pointwise, is an exact one-form $`\beta`, and its primitive with mean zero on every connected
+component is the {lean}`n`-th parameter derivative of the mean-zero primitives:
+$`S \beta = \partial_b^n (S \alpha_z)`. -/
 theorem exists_meanZeroPrimitive_eq_iteratedFDeriv
     {B : RoughForm (I.prod 𝓘(ℝ, G)) (M × G) ℝ 1} (hB : IsSmoothForm (I.prod 𝓘(ℝ, G)) ∞ B)
     {α : G → exactForms I M 1}
@@ -177,14 +187,15 @@ variable {ι : Type*} [Fintype ι] (c : ι → M)
   (K : ∀ i, TopologicalSpace.Compacts (extChartAt I (c i)).target)
 
 variable (I μ G) in
-/-- **The `C^k → C^(k+1)` estimate after parameter derivatives.** On a compact Hausdorff manifold
+/-- *The $`C^k \to C^{k+1}` estimate after parameter derivatives.* On a compact Hausdorff manifold
 modelled on a finite-dimensional space, fix a finite chart atlas whose compact coordinate pieces
-`K i` cover `M`. There is a constant `C` with the following property. Let `α_z` be the slices of
-a smooth one-form on `M × G`, all exact, and let `β = ∂_b^n α_z` be one of their parameter
-derivatives. If the coordinate expressions of `β` have derivatives of order at most `k` bounded
-by `r` on the pieces, then the parameter derivative `∂_b^n (S α_z)` of the mean-zero primitives
-is a smooth function of `C^(k+1)` atlas seminorm at most `C r`. One constant serves for every
-family, every order `n` of parameter derivative and every `k`. -/
+$`K(i)` cover {lean}`M`. There is a constant $`C` with the following property. Let $`\alpha_z` be
+the slices of a smooth one-form on $`M \times G`, all exact, and let
+$`\beta = \partial_b^n \alpha_z` be one of their parameter derivatives. If the coordinate
+expressions of $`\beta` have derivatives of order at most $`k` bounded by $`r` on the pieces, then
+the parameter derivative $`\partial_b^n (S \alpha_z)` of the mean-zero primitives is a smooth
+function of $`C^{k+1}` atlas seminorm at most $`C r`. One constant serves for every family, every
+order $`n` of parameter derivative and every $`k`. -/
 theorem exists_forall_finiteAtlasSeminorm_iteratedFDeriv_meanZeroPrimitive_le_mul
     [FiniteDimensional ℝ E]
     (hK : ∀ y : M, ∃ i, ∃ hy : y ∈ (extChartAt I (c i)).source,

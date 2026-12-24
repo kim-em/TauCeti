@@ -11,6 +11,9 @@ public import TauCeti.Geometry.Manifold.DifferentialForm.Integration.Pullback
 public import Mathlib.Geometry.Manifold.Instances.Icc
 import TauCeti.Geometry.Manifold.ExtChartAt.Integral
 import TauCeti.MeasureTheory.Measure.Haar.OfBasis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrability of compactly supported continuous top forms
@@ -22,11 +25,11 @@ manifold is needed; a model basis records the actual top degree.
 
 The resulting chart formula characterizes the oriented integral of such forms; on a
 finite-dimensional normed space with a constant orientation it is the Haar integral of the
-coefficient in a positively oriented basis. On `ℝ` with its standard orientation
-`TauCeti.Manifold.Orientation.real` it is the Lebesgue integral of the value on `1`
-(`TauCeti.integralTopForm_real_eq_integral`). On compactly supported forms the integral is
+coefficient in a positively oriented basis. On $`\mathbb{R}` with its standard orientation
+{name}`TauCeti.Manifold.Orientation.real` it is the Lebesgue integral of the value on $`1`
+({forward}`TauCeti.integralTopForm_real_eq_integral`). On compactly supported forms the integral is
 additive and respects subtraction, and on a compact manifold integration of smooth top forms is a
-linear functional (`TauCeti.SmoothForm.integralTopFormₗ`).
+linear functional ({forward}`TauCeti.SmoothForm.integralTopFormₗ`).
 -/
 
 public section
@@ -59,9 +62,9 @@ theorem IsSmoothForm.integrableTopForm (hφ : IsSmoothForm I n φ)
   exact φ.integrableTopForm_of_open_cover hc b c.center c.domain c.isOpen_domain
     (fun i ↦ by simpa only [extChartAt_source] using c.domain_subset i) c.covers hc'
 
-/-- **A smooth top form on a compact manifold restricted to a chart-measurable set is
-integrable.** For a smooth top form `φ` on a compact manifold and a chart-measurable set `s`, such
-as an open set, the restriction of `φ` to `s` is integrable. -/
+/-- *A smooth top form on a compact manifold restricted to a chart-measurable set is integrable.*
+For a smooth top form {lean}`φ` on a compact manifold and a chart-measurable set {lean}`s`, such as
+an open set, the restriction of {lean}`φ` to {lean}`s` is integrable. -/
 theorem SmoothForm.integrableTopForm_indicator [CompactSpace M]
     (φ : SmoothForm I M ℝ (Module.finrank ℝ E)) {s : Set M} (hs : IsChartMeasurable I s) :
     IntegrableTopForm (RoughForm.indicator s φ.val) :=
@@ -128,8 +131,8 @@ theorem integralTopForm_model_eq_integral (o : _root_.Orientation ℝ E (Fin k))
       ∫ x, φ x b ∂b.addHaar :=
   integralTopForm_model_eq_integral_of_integrableTopForm o hk (hφ.integrableTopForm hc b) b hb
 
-/-- Against the standard orientation of `ℝ`, the oriented integral of a compactly supported
-continuous `1`-form is the Lebesgue integral of its value on the unit vector. -/
+/-- Against the standard orientation of $`\mathbb{R}`, the oriented integral of a compactly
+supported continuous $`1`-form is the Lebesgue integral of its value on the unit vector. -/
 theorem integralTopForm_real_eq_integral {φ : RoughForm 𝓘(ℝ, ℝ) ℝ ℝ 1}
     (hφ : IsSmoothForm 𝓘(ℝ, ℝ) 0 φ)
     (hc : IsCompact (_root_.tsupport (α := ℝ [⋀^Fin 1]→L[ℝ] ℝ) φ)) :
@@ -196,8 +199,9 @@ theorem SmoothForm.integralTopFormₗ_apply [CompactSpace M] (o : Manifold.Orien
   (rfl)
 
 omit [MeasurableSpace E] [BorelSpace E] in
-/-- On a compact manifold, the oriented integral against a fixed `C^n` top form `φ` is additive in
-continuous functions: `∫_M (f + g)·φ = ∫_M f·φ + ∫_M g·φ`. -/
+/-- On a compact manifold, the oriented integral against a fixed $`C^n` top form {lean}`φ` is
+additive in continuous functions:
+$`\int_M (f + g)\cdot\varphi = \int_M f\cdot\varphi + \int_M g\cdot\varphi`. -/
 theorem integralTopForm_add_smul_of_compactSpace [CompactSpace M]
     (o : Manifold.Orientation I M (Fin k)) (hφ : IsSmoothForm I n φ) {f g : M → ℝ}
     (hf : Continuous f) (hg : Continuous g) :

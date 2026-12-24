@@ -9,50 +9,55 @@ public import TauCeti.Geometry.Manifold.DeRham.HomotopyInvariance
 public import TauCeti.Geometry.Manifold.DeRham.PoincarePairing.Basic
 public import Mathlib.Topology.Homotopy.Contractible
 import TauCeti.Geometry.Manifold.SmoothApprox.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrals of closed forms along homotopic maps
 
-Let `M` be a compact oriented boundaryless manifold of dimension `n`. Integration on top de Rham
-cohomology, `∫_M : H^n_dR(M) → ℝ` (`TauCeti.deRhamCohomology.integral`), is computed on the class
-of a closed form by integrating the form (`TauCeti.deRhamCohomology.integral_mk`). Since homotopic
-smooth maps induce the same map on de Rham cohomology, the integral of the pullback of a closed form
-along a map out of `M` only depends on the homotopy class of the map. For a closed `n`-form `φ` on
-a manifold `N` of any dimension and smooth maps `f g : M → N`,
+Let $`M` be a compact oriented boundaryless manifold of dimension $`n`. Integration on top de Rham
+cohomology, $`\int_M : H^n_{dR}(M) \to \mathbb{R}` ({name}`TauCeti.deRhamCohomology.integral`), is
+computed on the class of a closed form by integrating the form
+({name}`TauCeti.deRhamCohomology.integral_mk`). Since homotopic smooth maps induce the same map on
+de Rham cohomology, the integral of the pullback of a closed form along a map out of $`M` only
+depends on the homotopy class of the map. For a closed $`n`-form $`\varphi` on a manifold $`N` of
+any dimension and smooth maps $`f g : M \to N`,
 
-`∫_M f^*φ = ∫_M g^*φ`
+$`\int_M f^*\varphi = \int_M g^*\varphi`
 
-as soon as `f` and `g` are joined by a smooth homotopy
-(`TauCeti.integralTopForm_mpullback_eq_of_homotopy`), or merely by a continuous one when `N` is a
-finite-dimensional Hausdorff manifold without boundary points
-(`TauCeti.integralTopForm_mpullback_eq_of_homotopic`): Whitney approximation replaces a continuous
-homotopy between smooth maps out of the compact `M` by a smooth one
-(`ContinuousMap.Homotopic.exists_contMDiff_homotopy_Icc`). The pullback of a form of positive
-degree along a constant map vanishes (`TauCeti.mpullback_const`), so for such `N` a null-homotopic
-smooth map pulls every closed form of positive degree back to a form of integral zero
-(`TauCeti.integralTopForm_mpullback_eq_zero_of_nullhomotopic`). Contrapositively, a smooth map
-pulling some closed form of positive degree back to a form of nonzero integral is not
-null-homotopic (`TauCeti.not_nullhomotopic_of_integralTopForm_mpullback_ne_zero`).
+as soon as $`f` and $`g` are joined by a smooth homotopy
+({forward}`TauCeti.integralTopForm_mpullback_eq_of_homotopy`), or merely by a continuous one when
+$`N` is a finite-dimensional Hausdorff manifold without boundary points
+({forward}`TauCeti.integralTopForm_mpullback_eq_of_homotopic`): Whitney approximation replaces a
+continuous homotopy between smooth maps out of the compact $`M` by a smooth one
+({name}`ContinuousMap.Homotopic.exists_contMDiff_homotopy_Icc`). The pullback of a form of positive
+degree along a constant map vanishes ({name}`TauCeti.mpullback_const`), so for such $`N` a
+null-homotopic smooth map pulls every closed form of positive degree back to a form of integral zero
+({forward}`TauCeti.integralTopForm_mpullback_eq_zero_of_nullhomotopic`). Contrapositively, a smooth
+map pulling some closed form of positive degree back to a form of nonzero integral is not
+null-homotopic ({forward}`TauCeti.not_nullhomotopic_of_integralTopForm_mpullback_ne_zero`).
 
 This is the de Rham obstruction by which Barraud, Damian, Humilière and Oancea detect higher
 homotopy of compact Lie groups: the bi-invariant Cartan three-form of a compact semisimple group
-pulls back along a root homomorphism `SU(2) → K` to a nowhere-vanishing top form of `SU(2) ≅ S³`,
-whose integral is nonzero, so the root homomorphism represents a nonzero element of `π₃(K)`.
+pulls back along a root homomorphism $`\operatorname{SU}(2) \to K` to a nowhere-vanishing top form
+of $`\operatorname{SU}(2) \cong S^3`, whose integral is nonzero, so the root homomorphism represents
+a nonzero element of $`\pi_3(K)`.
 
 ## Main results
 
-* `TauCeti.integralTopForm_mpullback_eq_of_homotopy`: smoothly homotopic maps pull a closed form
-  back to forms with the same integral.
-* `TauCeti.integralTopForm_mpullback_eq_of_homotopic`: the same for smooth maps joined by a
+* {forward}`TauCeti.integralTopForm_mpullback_eq_of_homotopy`: smoothly homotopic maps pull a closed
+  form back to forms with the same integral.
+* {forward}`TauCeti.integralTopForm_mpullback_eq_of_homotopic`: the same for smooth maps joined by a
   continuous homotopy, into a finite-dimensional Hausdorff manifold without boundary points.
-* `TauCeti.integralTopForm_mpullback_eq_zero_of_nullhomotopic` and
-  `TauCeti.not_nullhomotopic_of_integralTopForm_mpullback_ne_zero`: a null-homotopic smooth map
-  into a finite-dimensional Hausdorff manifold without boundary points pulls closed forms of
+* {forward}`TauCeti.integralTopForm_mpullback_eq_zero_of_nullhomotopic` and
+  {forward}`TauCeti.not_nullhomotopic_of_integralTopForm_mpullback_ne_zero`: a null-homotopic smooth
+  map into a finite-dimensional Hausdorff manifold without boundary points pulls closed forms of
   positive degree back to forms of integral zero.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Chapter 17 (homotopy invariance of de
+* John M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Chapter 17 (homotopy invariance of de
   Rham cohomology) and Theorem 6.29 (smooth homotopies between homotopic smooth maps).
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, §6.4, proof of Proposition 6.31.
@@ -75,9 +80,10 @@ variable {E H E' H' : Type*}
   [BoundarylessManifold I M] [T2Space M] [CompactSpace M]
   [TopologicalSpace N] [ChartedSpace H' N] {n : ℕ}
 
-/-- **Integrals of closed forms along smoothly homotopic maps.** Let `M` be a compact oriented
-boundaryless manifold of dimension `n` and `φ` a closed smooth `n`-form on a manifold `N`. If
-`F : M × [0, 1] → N` is a smooth homotopy from `f` to `g`, then `∫_M f^*φ = ∫_M g^*φ`. -/
+/-- *Integrals of closed forms along smoothly homotopic maps.* Let {lean}`M` be a compact oriented
+boundaryless manifold of dimension {lean}`n` and {lean}`φ` a closed smooth {lean}`n`-form on a
+manifold {lean}`N`. If $`F : M \times [0, 1] \to N` is a smooth homotopy from {lean}`f` to
+{lean}`g`, then $`\int_M f^*\varphi = \int_M g^*\varphi`. -/
 theorem integralTopForm_mpullback_eq_of_homotopy [IsManifold I' 2 N]
     (o : Manifold.Orientation I M (Fin n)) {f g : M → N} (hf : ContMDiff I I' ∞ f)
     (hg : ContMDiff I I' ∞ g) {F : M × Icc (0 : ℝ) 1 → N}
@@ -89,11 +95,12 @@ theorem integralTopForm_mpullback_eq_of_homotopy [IsManifold I' 2 N]
   simpa only [deRhamCohomology.map_mk, deRhamCohomology.integral_mk, closedForms.coe_mpullback,
     SmoothForm.coe_mpullback] using h
 
-/-- **Integrals of closed forms along homotopic maps.** Let `M` be a compact oriented boundaryless
-manifold of dimension `n` and `φ` a closed smooth `n`-form on a finite-dimensional Hausdorff
-manifold `N` without boundary points. If two smooth maps `f g : M → N` are homotopic, then
-`∫_M f^*φ = ∫_M g^*φ`. The homotopy need not be smooth: by Whitney approximation, homotopic smooth
-maps out of the compact `M` are smoothly homotopic. -/
+/-- *Integrals of closed forms along homotopic maps.* Let {lean}`M` be a compact oriented
+boundaryless manifold of dimension {lean}`n` and {lean}`φ` a closed smooth {lean}`n`-form on a
+finite-dimensional Hausdorff manifold {lean}`N` without boundary points. If two smooth maps
+$`f g : M \to N` are homotopic, then $`\int_M f^*\varphi = \int_M g^*\varphi`. The homotopy need not
+be smooth: by Whitney approximation, homotopic smooth maps out of the compact {lean}`M` are smoothly
+homotopic. -/
 theorem integralTopForm_mpullback_eq_of_homotopic [FiniteDimensional ℝ E'] [IsManifold I' ∞ N]
     [BoundarylessManifold I' N] [T2Space N] (o : Manifold.Orientation I M (Fin n))
     {f g : C(M, N)} (hf : ContMDiff I I' ∞ f) (hg : ContMDiff I I' ∞ g) (h : f.Homotopic g)
@@ -102,10 +109,10 @@ theorem integralTopForm_mpullback_eq_of_homotopic [FiniteDimensional ℝ E'] [Is
   obtain ⟨F, hF, hF₀, hF₁⟩ := h.exists_contMDiff_homotopy_Icc ⊤ hf hg
   exact integralTopForm_mpullback_eq_of_homotopy o hf hg hF hF₀ hF₁ hφ
 
-/-- **A null-homotopic map pulls closed forms back to forms of integral zero.** Let `M` be a
-compact oriented boundaryless manifold of dimension `n + 1` and `φ` a closed smooth `(n + 1)`-form
-on a finite-dimensional Hausdorff manifold `N` without boundary points. If a smooth map
-`f : M → N` is null-homotopic, then `∫_M f^*φ = 0`. -/
+/-- *A null-homotopic map pulls closed forms back to forms of integral zero.* Let {lean}`M` be a
+compact oriented boundaryless manifold of dimension $`n + 1` and {lean}`φ` a closed smooth
+$`(n + 1)`-form on a finite-dimensional Hausdorff manifold {lean}`N` without boundary points. If a
+smooth map $`f : M \to N` is null-homotopic, then $`\int_M f^*\varphi = 0`. -/
 theorem integralTopForm_mpullback_eq_zero_of_nullhomotopic [FiniteDimensional ℝ E']
     [IsManifold I' ∞ N] [BoundarylessManifold I' N] [T2Space N]
     (o : Manifold.Orientation I M (Fin (n + 1))) {f : C(M, N)} (hf : ContMDiff I I' ∞ f)
@@ -116,10 +123,11 @@ theorem integralTopForm_mpullback_eq_zero_of_nullhomotopic [FiniteDimensional �
     contMDiff_const h hφ, ContinuousMap.coe_const, ← Function.const_def,
     mpullback_const n.succ_ne_zero, integralTopForm_zero]
 
-/-- **A map pulling a closed form back to a form of nonzero integral is not null-homotopic.** Let
-`M` be a compact oriented boundaryless manifold of dimension `n + 1` and `φ` a closed smooth
-`(n + 1)`-form on a finite-dimensional Hausdorff manifold `N` without boundary points. If a smooth
-map `f : M → N` satisfies `∫_M f^*φ ≠ 0`, then `f` is not null-homotopic. -/
+/-- *A map pulling a closed form back to a form of nonzero integral is not null-homotopic.* Let
+{lean}`M` be a compact oriented boundaryless manifold of dimension $`n + 1` and {lean}`φ` a closed
+smooth $`(n + 1)`-form on a finite-dimensional Hausdorff manifold {lean}`N` without boundary points.
+If a smooth map $`f : M \to N` satisfies $`\int_M f^*\varphi \neq 0`, then {lean}`f` is not
+null-homotopic. -/
 theorem not_nullhomotopic_of_integralTopForm_mpullback_ne_zero [FiniteDimensional ℝ E']
     [IsManifold I' ∞ N] [BoundarylessManifold I' N] [T2Space N]
     (o : Manifold.Orientation I M (Fin (n + 1))) {f : C(M, N)} (hf : ContMDiff I I' ∞ f)

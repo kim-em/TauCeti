@@ -9,13 +9,15 @@ public import TauCeti.Geometry.Manifold.DifferentialForm.Dolbeault.Basic
 public import TauCeti.Geometry.Manifold.DifferentialForm.Wedge.AlmostComplexType
 public import TauCeti.Geometry.Manifold.DifferentialForm.Wedge.Leibniz
 
+set_option doc.verso true
+
 /-!
 # Graded Leibniz rules for the Dolbeault operators
 
-The operators `∂` and `∂bar` are graded derivations of the paired wedge of smooth forms on
-an almost complex manifold. The pairing of coefficient spaces must be complex bilinear.
-No integrability assumption is needed: taking the components of bidegrees `(1,0)` and
-`(0,1)` in the Leibniz rule for `d` gives the two rules separately.
+The operators $`\partial` and $`\bar\partial` are graded derivations of the paired wedge of smooth
+forms on an almost complex manifold. The pairing of coefficient spaces must be complex bilinear. No
+integrability assumption is needed: taking the components of bidegrees $`(1,0)` and $`(0,1)` in the
+Leibniz rule for $`d` gives the two rules separately.
 
 The sign is determined by the total degree of the first factor, not just its holomorphic
 degree. These identities provide the differential compatibility needed for products in
@@ -23,7 +25,7 @@ Dolbeault cohomology once the relevant operator squares to zero.
 
 ## References
 
-* Daniel Huybrechts, *Complex Geometry: An Introduction*, Sections 1.3 and 2.6.
+* Daniel Huybrechts, _Complex Geometry: An Introduction_, Sections 1.3 and 2.6.
 -/
 
 public section
@@ -71,7 +73,7 @@ private theorem IsOfType.typeProjection_mextDerivₗ_wedgeWith
   rw [mextDerivₗ_wedgeWith]
   simp only [map_add, LinearMap.map_smul_of_tower, J.typeProjection_cast, hleft, hright]
 
-/-- The graded Leibniz rule for `∂` on a paired wedge of forms of pure type. -/
+/-- The graded Leibniz rule for $`\partial` on a paired wedge of forms of pure type. -/
 private theorem IsOfType.del_wedgeWith {φ : SmoothForm I M F₁ k} {ψ : SmoothForm I M F₂ l}
     (hφ : φ.IsOfType J p q) (hψ : ψ.IsOfType J r s) :
     J.del (SmoothForm.wedgeWith μ φ ψ) =
@@ -83,7 +85,7 @@ private theorem IsOfType.del_wedgeWith {φ : SmoothForm I M F₁ k} {ψ : Smooth
   simpa only [Nat.add_zero] using
     hφ.typeProjection_mextDerivₗ_wedgeWith hμ₁ hμ₂ hψ 1 0 rfl
 
-/-- The graded Leibniz rule for `∂bar` on a paired wedge of forms of pure type. -/
+/-- The graded Leibniz rule for $`\bar\partial` on a paired wedge of forms of pure type. -/
 private theorem IsOfType.delBar_wedgeWith {φ : SmoothForm I M F₁ k} {ψ : SmoothForm I M F₂ l}
     (hφ : φ.IsOfType J p q) (hψ : ψ.IsOfType J r s) :
     J.delBar (SmoothForm.wedgeWith μ φ ψ) =
@@ -131,7 +133,7 @@ namespace SmoothAlmostComplexStructure
 
 variable (J)
 
-/-- On any almost complex manifold, `∂` is a graded derivation of paired wedges with a
+/-- On any almost complex manifold, $`\partial` is a graded derivation of paired wedges with a
 complex-bilinear coefficient pairing. -/
 theorem del_wedgeWith (φ : SmoothForm I M F₁ k) (ψ : SmoothForm I M F₂ l) :
     J.del (SmoothForm.wedgeWith μ φ ψ) =
@@ -142,7 +144,7 @@ theorem del_wedgeWith (φ : SmoothForm I M F₁ k) (ψ : SmoothForm I M F₂ l) 
   exact SmoothForm.leibniz_of_isOfType J.del J.del J.del
     (fun hφ hψ ↦ hφ.del_wedgeWith hμ₁ hμ₂ hψ) φ ψ
 
-/-- On any almost complex manifold, `∂bar` is a graded derivation of paired wedges with a
+/-- On any almost complex manifold, $`\bar\partial` is a graded derivation of paired wedges with a
 complex-bilinear coefficient pairing. -/
 theorem delBar_wedgeWith (φ : SmoothForm I M F₁ k) (ψ : SmoothForm I M F₂ l) :
     J.delBar (SmoothForm.wedgeWith μ φ ψ) =

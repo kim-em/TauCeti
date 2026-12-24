@@ -8,49 +8,52 @@ module
 public import TauCeti.Geometry.Manifold.DifferentialForm.Continuity
 import TauCeti.Analysis.ODE.Gronwall.Uniqueness
 import TauCeti.Topology.Connected.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniqueness for linear first-order equations on manifolds
 
-Let `M` be a `C¹` manifold, possibly with boundary or corners, and let `A` be a continuous
-one-form on `M` whose values are continuous linear endomorphisms of a real normed space `F`. A
-function `f : M → F`, differentiable on an open set `s`, solves the linear first-order equation
+Let $`M` be a $`C^1` manifold, possibly with boundary or corners, and let $`A` be a continuous
+one-form on $`M` whose values are continuous linear endomorphisms of a real normed space $`F`. A
+function $`f : M \to F`, differentiable on an open set $`s`, solves the linear first-order equation
 
-`df = A f`
+$`df = A f`
 
-on `s` when `df_x(v) = A_x(v)(f x)` for every point `x ∈ s` and tangent vector `v` at `x`. Such
-an `f` is a parallel section of the trivial bundle `M × F` for the connection `d - A`. For
-instance, a function `ξ` with values in a Lie algebra is parallel for the covariant derivative
-`d_A ξ = dξ + [A, ξ]` of a connection form `A` exactly when it solves the equation with
-coefficient `-[A, ·]`.
+on $`s` when $`df_x(v) = A_x(v)(f x)` for every point $`x \in s` and tangent vector $`v` at $`x`.
+Such an $`f` is a parallel section of the trivial bundle $`M \times F` for the connection $`d - A`.
+For instance, a function $`\xi` with values in a Lie algebra is parallel for the covariant
+derivative $`d_A \xi = d\xi + [A, \xi]` of a connection form $`A` exactly when it solves the
+equation with coefficient $`-[A, \cdot]`.
 
 This file proves that two solutions of the same equation which agree at one point of an open
-preconnected set agree on the whole set (`TauCeti.eqOn_of_mvfderiv_eq_clm_apply`), and that on a
-preconnected manifold two solutions agreeing at one point are equal
-(`TauCeti.eq_of_mvfderiv_eq_clm_apply`). So a parallel section is determined by its value at any
-single point.
+preconnected set agree on the whole set ({forward}`TauCeti.eqOn_of_mvfderiv_eq_clm_apply`), and that
+on a preconnected manifold two solutions agreeing at one point are equal
+({forward}`TauCeti.eq_of_mvfderiv_eq_clm_apply`). So a parallel section is determined by its value
+at any single point.
 
 In the preferred chart at a point, the coordinate expressions of two solutions solve the linear
-system with coefficient the coordinate expression of `A` (`TauCeti.RoughForm.inChartAt`), which is
-continuous on the chart target (`TauCeti.IsSmoothForm.continuousOn_inChartAt`). The model range is
-convex, so the uniqueness theorem for linear systems on convex sets
-(`Convex.eqOn_of_hasFDerivWithinAt_clm_apply`) makes two solutions that agree at the centre of the
-chart agree on a neighbourhood of it. Hence the set where two solutions agree is open, and it is
-closed by continuity. Neither completeness nor finite dimension of `F` or of the model space is
+system with coefficient the coordinate expression of $`A` ({name}`TauCeti.RoughForm.inChartAt`),
+which is continuous on the chart target ({name}`TauCeti.IsSmoothForm.continuousOn_inChartAt`). The
+model range is convex, so the uniqueness theorem for linear systems on convex sets
+({name}`Convex.eqOn_of_hasFDerivWithinAt_clm_apply`) makes two solutions that agree at the centre of
+the chart agree on a neighbourhood of it. Hence the set where two solutions agree is open, and it is
+closed by continuity. Neither completeness nor finite dimension of $`F` or of the model space is
 needed.
 
 ## Main results
 
-* `TauCeti.eventuallyEq_of_mvfderiv_eq_clm_apply`: two solutions agreeing at a point agree near
-  it.
-* `TauCeti.eqOn_of_mvfderiv_eq_clm_apply`: two solutions on an open preconnected set agreeing at
-  one of its points agree on it.
-* `TauCeti.eq_of_mvfderiv_eq_clm_apply`: on a preconnected manifold, two solutions agreeing at a
-  point are equal.
+* {forward}`TauCeti.eventuallyEq_of_mvfderiv_eq_clm_apply`: two solutions agreeing at a point agree
+  near it.
+* {forward}`TauCeti.eqOn_of_mvfderiv_eq_clm_apply`: two solutions on an open preconnected set
+  agreeing at one of its points agree on it.
+* {forward}`TauCeti.eq_of_mvfderiv_eq_clm_apply`: on a preconnected manifold, two solutions agreeing
+  at a point are equal.
 
 ## References
 
-* S. Kobayashi and K. Nomizu, *Foundations of Differential Geometry*, Vol. I, Interscience,
+* S. Kobayashi and K. Nomizu, _Foundations of Differential Geometry_, Vol. I, Interscience,
   1963, Chapter II, Section 3 (parallel sections are determined by their value at one point).
 -/
 
@@ -67,8 +70,8 @@ variable {E H M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topologic
   {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I 1 M]
   [NormedAddCommGroup F] [NormedSpace ℝ F] {A : RoughForm I M (F →L[ℝ] F) 1}
 
-/-- The coefficient of the equation `df = A f` in the preferred chart at `x₀`: the coordinate
-expression of `A`, read as a continuous linear map on the model space. -/
+/-- The coefficient of the equation $`df = A f` in the preferred chart at {lean}`x₀`: the coordinate
+expression of {lean}`A`, read as a continuous linear map on the model space. -/
 private def chartCoeff (A : RoughForm I M (F →L[ℝ] F) 1) (x₀ : M) (z : E) :
     E →L[ℝ] F →L[ℝ] F :=
   (ContinuousAlternatingMap.ofSubsingletonLIE (𝕜 := ℝ) (0 : Fin 1)).symm (A.inChartAt x₀ z)
@@ -79,9 +82,9 @@ private theorem chartCoeff_apply (x₀ : M) (z : E) (w : E) :
   rw [chartCoeff, ContinuousAlternatingMap.ofSubsingletonLIE_symm_apply,
     ContinuousAlternatingMap.ofSubsingleton_symm_apply_apply, Matrix.vec_single_eq_const]
 
-/-- In the preferred chart at `x₀`, a solution of `df = A f` at the point with coordinate `z`
-reads as a solution of the linear system with coefficient `chartCoeff A x₀`, within the model
-range. -/
+/-- In the preferred chart at {lean}`x₀`, a solution of $`df = A f` at the point with coordinate
+{lean}`z` reads as a solution of the linear system with coefficient {lean}`chartCoeff A x₀`, within
+the model range. -/
 private theorem hasFDerivWithinAt_comp_extChartAt_symm {f : M → F} (x₀ : M) {z : E}
     (hz : z ∈ (extChartAt I x₀).target)
     (hf : MDifferentiableAt I 𝓘(ℝ, F) f ((extChartAt I x₀).symm z))
@@ -101,9 +104,9 @@ private theorem hasFDerivWithinAt_comp_extChartAt_symm {f : M → F} (x₀ : M) 
     simp [chartCoeff_apply, RoughForm.inChartAt_apply, Matrix.vec_single_eq_const]
   exact h.congr_fderiv (ContinuousLinearMap.ext key).symm
 
-/-- **Local uniqueness for linear first-order equations.** Let `A` be a continuous
-`(F →L[ℝ] F)`-valued one-form. Two functions `f`, `g : M → F` that are differentiable and solve
-`df = A f` near `x₀`, and agree at `x₀`, agree near `x₀`. -/
+/-- *Local uniqueness for linear first-order equations.* Let {lean}`A` be a continuous
+{lean}`(F →L[ℝ] F)`-valued one-form. Two functions {lean}`f`, $`g : M \to F` that are differentiable
+and solve $`df = A f` near {lean}`x₀`, and agree at {lean}`x₀`, agree near {lean}`x₀`. -/
 theorem eventuallyEq_of_mvfderiv_eq_clm_apply (hA : IsSmoothForm I 0 A) {f g : M → F} {x₀ : M}
     (hf : ∀ᶠ x in 𝓝 x₀, MDifferentiableAt I 𝓘(ℝ, F) f x ∧
       ∀ v, mvfderiv I f x v = A x ![v] (f x))
@@ -144,10 +147,10 @@ theorem eventuallyEq_of_mvfderiv_eq_clm_apply (hA : IsSmoothForm I 0 A) {f g : M
   have hyS : c y ∈ S := ⟨extChartAt_target_subset_range x₀ (c.map_source hys), hy⟩
   simpa only [Function.comp_apply, c.left_inv hys] using heq hyS
 
-/-- **Uniqueness for linear first-order equations on a preconnected open set.** Let `A` be a
-continuous `(F →L[ℝ] F)`-valued one-form and `s` an open preconnected set. Two functions `f`,
-`g : M → F` that are differentiable on `s` and solve `df = A f` there, and agree at one point of
-`s`, agree on `s`. -/
+/-- *Uniqueness for linear first-order equations on a preconnected open set.* Let {lean}`A` be a
+continuous {lean}`(F →L[ℝ] F)`-valued one-form and {lean}`s` an open preconnected set. Two functions
+{lean}`f`, $`g : M \to F` that are differentiable on {lean}`s` and solve $`df = A f` there, and
+agree at one point of {lean}`s`, agree on {lean}`s`. -/
 theorem eqOn_of_mvfderiv_eq_clm_apply (hA : IsSmoothForm I 0 A) {s : Set M} (hs : IsOpen s)
     (hs' : IsPreconnected s) {f g : M → F} (hf : MDifferentiableOn I 𝓘(ℝ, F) f s)
     (hg : MDifferentiableOn I 𝓘(ℝ, F) g s)
@@ -169,9 +172,9 @@ theorem eqOn_of_mvfderiv_eq_clm_apply (hA : IsSmoothForm I 0 A) {s : Set M} (hs 
       simp [hy, h₀]
   exact fun x hx ↦ by simpa [h₀, sub_eq_zero] using hfg hx
 
-/-- **Parallel sections are determined by one value.** Let `A` be a continuous
-`(F →L[ℝ] F)`-valued one-form on a preconnected manifold. Two differentiable functions
-`f`, `g : M → F` solving `df = A f` that agree at one point are equal. -/
+/-- *Parallel sections are determined by one value.* Let {lean}`A` be a continuous
+{lean}`(F →L[ℝ] F)`-valued one-form on a preconnected manifold. Two differentiable functions
+{lean}`f`, $`g : M \to F` solving $`df = A f` that agree at one point are equal. -/
 theorem eq_of_mvfderiv_eq_clm_apply [PreconnectedSpace M] (hA : IsSmoothForm I 0 A)
     {f g : M → F} (hf : MDifferentiable I 𝓘(ℝ, F) f) (hg : MDifferentiable I 𝓘(ℝ, F) g)
     (hfA : ∀ x v, mvfderiv I f x v = A x ![v] (f x))

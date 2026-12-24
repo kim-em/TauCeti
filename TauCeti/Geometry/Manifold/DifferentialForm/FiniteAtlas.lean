@@ -10,36 +10,39 @@ public import Mathlib.Topology.VectorBundle.Riemannian
 public import Mathlib.Topology.Sets.Compacts
 import TauCeti.Geometry.Manifold.DifferentialForm.Regularity
 import TauCeti.Topology.VectorBundle.Riemannian.Hermitian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Forms bounded by their coordinate expressions in a finite atlas
 
-Let `M` be modelled on a finite-dimensional space. Fix a continuous Riemannian metric on `M` and a
-finite chart atlas with compact coordinate pieces `K i` in the extended chart targets at points
-`c i`, such that every point of `M` has coordinates in some piece. Over the compact set of points
-with coordinates in a piece, the coordinates of a tangent vector in the chart are bounded by a
-fixed multiple of its Riemannian norm
-(`Bundle.Trivialization.exists_norm_symm_le_and_norm_le_of_isCompact`). Reading a form in the chart
-through its bundle coordinates (`TauCeti.RoughForm.inCoordinates_eq_inChartAt`), there is one
-constant `A` such that every `k`-form whose coordinate expressions are bounded by `r` on the pieces
-satisfies
+Let $`M` be modelled on a finite-dimensional space. Fix a continuous Riemannian metric on $`M` and a
+finite chart atlas with compact coordinate pieces $`K(i)` in the extended chart targets at points
+$`c(i)`, such that every point of $`M` has coordinates in some piece. Over the compact set of points
+with coordinates in a piece, the coordinates of a tangent vector in the chart are bounded by a fixed
+multiple of its Riemannian norm
+({name}`Bundle.Trivialization.exists_norm_symm_le_and_norm_le_of_isCompact`). Reading a form in the
+chart through its bundle coordinates ({name}`TauCeti.RoughForm.inCoordinates_eq_inChartAt`), there
+is one constant $`A` such that every $`k`-form whose coordinate expressions are bounded by $`r` on
+the pieces satisfies
 
-`‖φ_x(v₁, …, v_k)‖ ≤ r A^k ‖v₁‖ ⋯ ‖v_k‖`
+$`\|\varphi_x(v_1, \ldots, v_k)\| \le r A^k \|v_1\| \cdots \|v_k\|`
 
 for the Riemannian norms of the tangent vectors
-(`TauCeti.RoughForm.exists_forall_norm_apply_le_of_norm_inChartAt_le`). This compares the atlas
-`C⁰` size of a form with its uniform Riemannian norm, as needed to measure forms and their
-primitives by the finite-atlas `C^k` norms alone.
+({forward}`TauCeti.RoughForm.exists_forall_norm_apply_le_of_norm_inChartAt_le`). This compares the
+atlas $`C^0` size of a form with its uniform Riemannian norm, as needed to measure forms and their
+primitives by the finite-atlas $`C^k` norms alone.
 
 ## Main results
 
-* `TauCeti.RoughForm.exists_forall_norm_apply_le_of_norm_inChartAt_le`: forms are bounded in a
-  continuous Riemannian metric by their coordinate expressions on the pieces of a covering finite
-  atlas.
+* {forward}`TauCeti.RoughForm.exists_forall_norm_apply_le_of_norm_inChartAt_le`: forms are bounded
+  in a continuous Riemannian metric by their coordinate expressions on the pieces of a covering
+  finite atlas.
 
 ## References
 
-* M. Hirsch, *Differential Topology*, GTM 33, Chapter 2, §1, for norms of sections defined by
+* M. Hirsch, _Differential Topology_, GTM 33, Chapter 2, §1, for norms of sections defined by
   finitely many charts.
 -/
 
@@ -63,12 +66,13 @@ variable [FiniteDimensional ℝ E] [RiemannianBundle (fun x : M ↦ TangentSpace
   {ι : Type*} [Finite ι] (c : ι → M)
   (K : ∀ i, TopologicalSpace.Compacts (extChartAt I (c i)).target)
 
-/-- **Forms are bounded by their coordinate expressions in a covering finite atlas.** Let `M`,
+/-- *Forms are bounded by their coordinate expressions in a covering finite atlas.* Let {lean}`M`,
 modelled on a finite-dimensional space, carry a continuous Riemannian metric, and let the compact
-pieces `K i` of the extended chart targets at the points `c i` cover `M`. Then there is a
-constant `A` such that every `k`-form whose coordinate expressions `φ.inChartAt (c i)` are bounded
-by `r` on the pieces satisfies `‖φ_x(v)‖ ≤ r A^k ∏ ‖v j‖` for all tangent vectors `v j`, measured
-in the Riemannian norm. -/
+pieces $`K(i)` of the extended chart targets at the points $`c(i)` cover {lean}`M`. Then there is a
+constant $`A` such that every $`k`-form whose coordinate expressions
+$`\operatorname{inChartAt}(\varphi, c(i))` are bounded by $`r` on the pieces satisfies
+$`\|\varphi_x(v)\| \le r A^k \prod_j \|v(j)\|` for all tangent vectors $`v(j)`, measured in the
+Riemannian norm. -/
 theorem exists_forall_norm_apply_le_of_norm_inChartAt_le
     (hK : ∀ y : M, ∃ i, ∃ hy : y ∈ (extChartAt I (c i)).source,
       (⟨extChartAt I (c i) y, (extChartAt I (c i)).map_source hy⟩ :

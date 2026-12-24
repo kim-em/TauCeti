@@ -6,23 +6,26 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.ComplexModule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complexification of differential operators between vector bundles
 
 Base change of an operator on real sections acts on the real and imaginary parts of sections
 of the complexified bundles. The identification of complexified real sections with sections of
-the complexified bundle is the native `ContMDiffSection.complexificationEquiv`.
+the complexified bundle is the native {name}`ContMDiffSection.complexificationEquiv`.
 
 At every regularity level, complexification preserves the order filtration of differential
 operators. The key identity is that commutators with real functions commute with
-complexification. For a complex multiplier, decompose it into its real part plus `i` times its
+complexification. For a complex multiplier, decompose it into its real part plus $`i` times its
 imaginary part and use complex linearity of the commutator in the multiplier.
 
 If the complexified operator has a finite-dimensional kernel, so does the original one
-(`ContMDiffSection.finiteDimensional_ker_of_complexifyLinearMap`). A section lies in the kernel of
-the complexified operator exactly when its real and imaginary parts lie in the kernel of the
-original one (`ContMDiffSection.mem_ker_complexifyLinearMap_iff`).
+({forward}`ContMDiffSection.finiteDimensional_ker_of_complexifyLinearMap`). A section lies in the
+kernel of the complexified operator exactly when its real and imaginary parts lie in the kernel of
+the original one ({forward}`ContMDiffSection.mem_ker_complexifyLinearMap_iff`).
 -/
 
 public noncomputable section
@@ -80,9 +83,9 @@ theorem complexifyLinearMap_oneTmulLinearMap (D : Cₛ^r⟮I; F, V⟯ →ₗ[ℝ
     complexifyLinearMap D (oneTmulLinearMap I F r V s) = oneTmulLinearMap I G r' W (D s) := by
   simp [complexifyLinearMap_apply]
 
-/-- A complex-linear operator between complexified sections is the complexification of `D`
-exactly when it agrees with `D` on the sections included from the real bundle: the real and
-imaginary inclusions of the real sections span the complexified sections over `ℂ`. -/
+/-- A complex-linear operator between complexified sections is the complexification of {lean}`D`
+exactly when it agrees with {lean}`D` on the sections included from the real bundle: the real and
+imaginary inclusions of the real sections span the complexified sections over $`\mathbb{C}`. -/
 theorem eq_complexifyLinearMap_iff {D : Cₛ^r⟮I; F, V⟯ →ₗ[ℝ] Cₛ^r'⟮I; G, W⟯}
     {Q : Γℂ⟮F, V; r⟯ →ₗ[ℂ] Γℂ⟮G, W; r'⟯} :
     Q = complexifyLinearMap D ↔
@@ -117,8 +120,9 @@ theorem imaginaryPartLinearMap_complexifyLinearMap (D : Cₛ^r⟮I; F, V⟯ →�
       D (imaginaryPartLinearMap I F r V s) := by
   simp [complexifyLinearMap_apply]
 
-/-- **Complexified operators commute with conjugation**: the complexification of a real operator
-`D` applies `D` to the real and imaginary parts, and conjugation negates the imaginary part. -/
+/-- *Complexified operators commute with conjugation*: the complexification of a real operator
+{lean}`D` applies {lean}`D` to the real and imaginary parts, and conjugation negates the imaginary
+part. -/
 @[simp]
 theorem complexifyLinearMap_conjEquiv (D : Cₛ^r⟮I; F, V⟯ →ₗ[ℝ] Cₛ^r'⟮I; G, W⟯)
     (σ : Γℂ⟮F, V; r⟯) :
@@ -127,8 +131,8 @@ theorem complexifyLinearMap_conjEquiv (D : Cₛ^r⟮I; F, V⟯ →ₗ[ℝ] Cₛ^
   simp
 
 /-- If the complexification of a section operator has a finite-dimensional kernel, so does the
-operator: `s ↦ 1 ⊗ s` embeds `ker D` into `ker D_ℂ`, injectively since the real part of `1 ⊗ s`
-is `s`. -/
+operator: $`s \mapsto 1 \otimes s` embeds $`\ker D` into $`\ker D_{\mathbb{C}}`, injectively since
+the real part of $`1 \otimes s` is $`s`. -/
 theorem finiteDimensional_ker_of_complexifyLinearMap {D : Cₛ^r⟮I; F, V⟯ →ₗ[ℝ] Cₛ^r'⟮I; G, W⟯}
     (h : FiniteDimensional ℝ ((LinearMap.ker (complexifyLinearMap D)).restrictScalars ℝ)) :
     FiniteDimensional ℝ (LinearMap.ker D) := by
@@ -138,8 +142,8 @@ theorem finiteDimensional_ker_of_complexifyLinearMap {D : Cₛ^r⟮I; F, V⟯ �
   · intro s t hst
     simpa using congrArg (realPartLinearMap I F r V ∘ Subtype.val) hst
 
-/-- A section of the complexified bundle lies in the kernel of the complexification of `D`
-exactly when its real and imaginary parts lie in the kernel of `D`. -/
+/-- A section of the complexified bundle lies in the kernel of the complexification of {lean}`D`
+exactly when its real and imaginary parts lie in the kernel of {lean}`D`. -/
 theorem mem_ker_complexifyLinearMap_iff {D : Cₛ^r⟮I; F, V⟯ →ₗ[ℝ] Cₛ^r'⟮I; G, W⟯}
     {σ : Γℂ⟮F, V; r⟯} :
     σ ∈ LinearMap.ker (complexifyLinearMap D) ↔

@@ -12,84 +12,88 @@ public import TauCeti.Geometry.Manifold.LocalDiffeomorph.Basic
 import TauCeti.Geometry.Manifold.Diffeomorph.Basic
 import TauCeti.Geometry.Manifold.DifferentialForm.Pullback.Chart
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pullback of forms along local diffeomorphisms
 
-Pullback along a map `f` only sees the value of a form at `f x` through the derivative of `f`
-at `x`. When that derivative is surjective, the pullback at `x` therefore determines the form at
-`f x` (`TauCeti.mpullback_apply_eq_mpullback_apply_iff`), so pullback along a surjective local
-diffeomorphism is injective (`IsLocalDiffeomorph.mpullback_injective`).
+Pullback along a map $`f` only sees the value of a form at $`f(x)` through the derivative of $`f` at
+$`x`. When that derivative is surjective, the pullback at $`x` therefore determines the form at
+$`f(x)` ({name}`TauCeti.mpullback_apply_eq_mpullback_apply_iff`), so pullback along a surjective
+local diffeomorphism is injective ({forward}`IsLocalDiffeomorph.mpullback_injective`).
 
-Regularity transfers in both directions as well. Near `f x`, a form `ω` is the pullback of
-`f^* ω` along a local inverse of `f`, so `ω` is `C^m` near `f x` exactly when `f^* ω` is `C^m`
-near `x`, for a `C^n` local diffeomorphism with `m + 1 ≤ n`
-(`IsLocalDiffeomorphAt.contMDiffAt_mpullback_form_iff`). For a surjective local diffeomorphism
-this gives `IsLocalDiffeomorph.isSmoothForm_mpullback_iff`, and, since pullback commutes with the
-exterior derivative, a smooth form is closed exactly when its pullback is
-(`IsLocalDiffeomorph.isClosed_mpullback_iff`).
+Regularity transfers in both directions as well. Near $`f(x)`, a form $`\omega` is the pullback of
+$`f^* \omega` along a local inverse of $`f`, so $`\omega` is $`C^m` near $`f(x)` exactly when
+$`f^* \omega` is $`C^m` near $`x`, for a $`C^n` local diffeomorphism with $`m + 1 \le n`
+({forward}`IsLocalDiffeomorphAt.contMDiffAt_mpullback_form_iff`). For a surjective local
+diffeomorphism this gives {forward}`IsLocalDiffeomorph.isSmoothForm_mpullback_iff`, and, since
+pullback commutes with the exterior derivative, a smooth form is closed exactly when its pullback is
+({forward}`IsLocalDiffeomorph.isClosed_mpullback_iff`).
 
-These facts are what let forms on a covering space whose deck group acts transitively on each
-fibre descend to the base when they are invariant under the deck group. Given a family of
-self-maps of the source lying over `f` and transitive on its fibres, a form invariant under the
-family is basic for `f` (`IsLocalDiffeomorph.isBasic_of_mpullback_eq`), so it is the pullback of
-its descent `TauCeti.RoughForm.descendedForm`. Hence a form is a pullback along `f` exactly
-when it is invariant under the family (`IsLocalDiffeomorph.exists_mpullback_eq_iff`). For a
-surjective smooth local diffeomorphism the descended form of a smooth form is smooth
-(`IsLocalDiffeomorph.exists_smoothForm_mpullback_eq_iff`).
+These facts are what let forms on a covering space whose deck group acts transitively on each fibre
+descend to the base when they are invariant under the deck group. Given a family of self-maps of the
+source lying over $`f` and transitive on its fibres, a form invariant under the family is basic for
+$`f` ({forward}`IsLocalDiffeomorph.isBasic_of_mpullback_eq`), so it is the pullback of its descent
+{name}`TauCeti.RoughForm.descendedForm`. Hence a form is a pullback along $`f` exactly when it is
+invariant under the family ({forward}`IsLocalDiffeomorph.exists_mpullback_eq_iff`). For a surjective
+smooth local diffeomorphism the descended form of a smooth form is smooth
+({forward}`IsLocalDiffeomorph.exists_smoothForm_mpullback_eq_iff`).
 
-The fibres of `f` may instead be related by a correspondence: maps `l, r : P → M` over `f`, with
-`l` having onto derivatives, such that any two points of a fibre are `l p` and `r p` for some `p`.
-This is the situation of a groupoid acting on a space over its objects, where `P` consists of the
-pairs of an arrow and a point over its source, and an arrow moves only the points over its source.
-Then a form is a pullback along `f` exactly when its pullbacks along `l` and `r` agree
-(`IsLocalDiffeomorph.exists_mpullback_eq_iff_mpullback_eq_mpullback`,
-`IsLocalDiffeomorph.exists_smoothForm_mpullback_eq_iff_mpullback_eq_mpullback`).
+The fibres of $`f` may instead be related by a correspondence: maps $`l, r : P \to M` over $`f`,
+with $`l` having onto derivatives, such that any two points of a fibre are $`l(p)` and $`r(p)` for
+some $`p`. This is the situation of a groupoid acting on a space over its objects, where $`P`
+consists of the pairs of an arrow and a point over its source, and an arrow moves only the points
+over its source. Then a form is a pullback along $`f` exactly when its pullbacks along $`l` and $`r`
+agree ({forward}`IsLocalDiffeomorph.exists_mpullback_eq_iff_mpullback_eq_mpullback`,
+{forward}`IsLocalDiffeomorph.exists_smoothForm_mpullback_eq_iff_mpullback_eq_mpullback`).
 
 A pullback identity between coordinate expressions in a chart is carried to the manifold by
 conjugating with the chart
-(`TauCeti.RoughForm.exists_partialDiffeomorph_mpullback_eq_of_inChartAt`). Its flat counterpart
-conjugates by a partial diffeomorphism `Θ` of normed spaces: if a partial diffeomorphism `Ψ`
-pulls `Θ^* ω₁` back to `Θ^* ω₀`, then `Θ ∘ Ψ ∘ Θ⁻¹` pulls `ω₁` back to `ω₀`
-(`TauCeti.exists_partialDiffeomorph_compContinuousLinearMap_fderiv_eq_of_conj`).
+({forward}`TauCeti.RoughForm.exists_partialDiffeomorph_mpullback_eq_of_inChartAt`). Its flat
+counterpart conjugates by a partial diffeomorphism $`\Theta` of normed spaces: if a partial
+diffeomorphism $`\Psi` pulls $`\Theta^* \omega_1` back to $`\Theta^* \omega_0`, then
+$`\Theta \circ \Psi \circ \Theta^{-1}` pulls $`\omega_1` back to $`\omega_0`
+({forward}`TauCeti.exists_partialDiffeomorph_compContinuousLinearMap_fderiv_eq_of_conj`).
 
 ## Main results
 
-* `IsLocalDiffeomorph.mpullback_injective`: pullback along a surjective local diffeomorphism is
-  injective.
-* `IsLocalDiffeomorphAt.mpullback_apply_eq_zero_iff`: a pullback along a local diffeomorphism
-  vanishes at a point exactly when the form vanishes at its image.
-* `IsLocalDiffeomorphAt.contMDiffAt_mpullback_form_iff`,
-  `IsLocalDiffeomorph.isSmoothForm_mpullback_iff`: a form is `C^m` exactly when its pullback
-  along a (surjective) `C^n` local diffeomorphism is, for `m + 1 ≤ n`.
-* `IsLocalDiffeomorph.isClosed_mpullback_iff`: a smooth form is closed exactly when its pullback
-  along a surjective smooth local diffeomorphism is.
-* `IsLocalDiffeomorphAt.exists_partialDiffeomorph_mpullback_eq`: if a local diffeomorphism `f`
-  at `x` pulls `ω` back to `η`, some partial diffeomorphism defined near `f x` and sending it to
-  `x` pulls `η` back to `ω`.
-* `IsLocalDiffeomorph.isBasic_of_mpullback_eq`: a form invariant under a family of maps over a
-  local diffeomorphism that is transitive on its fibres is basic for it.
-* `IsLocalDiffeomorph.isBasic_of_mpullback_eq_mpullback`: a form with equal pullbacks along a
-  correspondence over a local diffeomorphism, transitive on its fibres, is basic for it.
-* `IsLocalDiffeomorph.exists_mpullback_eq_iff_mpullback_eq_mpullback`,
-  `IsLocalDiffeomorph.exists_smoothForm_mpullback_eq_iff_mpullback_eq_mpullback`: a (smooth) form
-  is the pullback of a (smooth) form along a local diffeomorphism exactly when its pullbacks along
-  such a correspondence agree.
-* `IsLocalDiffeomorph.mpullback_descendedForm_of_injective`: along an injective local
+* {forward}`IsLocalDiffeomorph.mpullback_injective`: pullback along a surjective local
+  diffeomorphism is injective.
+* {forward}`IsLocalDiffeomorphAt.mpullback_apply_eq_zero_iff`: a pullback along a local
+  diffeomorphism vanishes at a point exactly when the form vanishes at its image.
+* {forward}`IsLocalDiffeomorphAt.contMDiffAt_mpullback_form_iff`,
+  {forward}`IsLocalDiffeomorph.isSmoothForm_mpullback_iff`: a form is $`C^m` exactly when its
+  pullback along a (surjective) $`C^n` local diffeomorphism is, for $`m + 1 \le n`.
+* {forward}`IsLocalDiffeomorph.isClosed_mpullback_iff`: a smooth form is closed exactly when its
+  pullback along a surjective smooth local diffeomorphism is.
+* {forward}`IsLocalDiffeomorphAt.exists_partialDiffeomorph_mpullback_eq`: if a local diffeomorphism
+  $`f` at $`x` pulls $`\omega` back to $`\eta`, some partial diffeomorphism defined near $`f(x)` and
+  sending it to $`x` pulls $`\eta` back to $`\omega`.
+* {forward}`IsLocalDiffeomorph.isBasic_of_mpullback_eq`: a form invariant under a family of maps
+  over a local diffeomorphism that is transitive on its fibres is basic for it.
+* {forward}`IsLocalDiffeomorph.isBasic_of_mpullback_eq_mpullback`: a form with equal pullbacks along
+  a correspondence over a local diffeomorphism, transitive on its fibres, is basic for it.
+* {forward}`IsLocalDiffeomorph.exists_mpullback_eq_iff_mpullback_eq_mpullback`,
+  {forward}`IsLocalDiffeomorph.exists_smoothForm_mpullback_eq_iff_mpullback_eq_mpullback`: a
+  (smooth) form is the pullback of a (smooth) form along a local diffeomorphism exactly when its
+  pullbacks along such a correspondence agree.
+* {forward}`IsLocalDiffeomorph.mpullback_descendedForm_of_injective`: along an injective local
   diffeomorphism every form is the pullback of its descent.
-* `IsLocalDiffeomorph.exists_mpullback_eq_iff`,
-  `IsLocalDiffeomorph.exists_smoothForm_mpullback_eq_iff`: a (smooth) form is the pullback of a
-  (smooth) form along a local diffeomorphism exactly when it is invariant under a family of maps
-  over it that is transitive on its fibres.
-* `TauCeti.RoughForm.exists_partialDiffeomorph_mpullback_eq_of_inChartAt`: a partial
+* {forward}`IsLocalDiffeomorph.exists_mpullback_eq_iff`,
+  {forward}`IsLocalDiffeomorph.exists_smoothForm_mpullback_eq_iff`: a (smooth) form is the pullback
+  of a (smooth) form along a local diffeomorphism exactly when it is invariant under a family of
+  maps over it that is transitive on its fibres.
+* {forward}`TauCeti.RoughForm.exists_partialDiffeomorph_mpullback_eq_of_inChartAt`: a partial
   diffeomorphism of the model space relating the coordinate expressions of two forms in a chart
   gives a partial diffeomorphism of the manifold relating the forms.
-* `TauCeti.exists_partialDiffeomorph_compContinuousLinearMap_fderiv_eq_of_conj`: conjugating a
-  pullback identity of flat `k`-forms by a partial diffeomorphism.
+* {forward}`TauCeti.exists_partialDiffeomorph_compContinuousLinearMap_fderiv_eq_of_conj`:
+  conjugating a pullback identity of flat $`k`-forms by a partial diffeomorphism.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, second edition, Graduate Texts in
+* John M. Lee, _Introduction to Smooth Manifolds_, second edition, Graduate Texts in
   Mathematics 218, Springer, 2013, Chapter 14 (pullbacks of differential forms).
 -/
 
@@ -110,15 +114,15 @@ variable {E H M E' H' M' F : Type*}
 
 open TauCeti
 
-/-- Pullback along a surjective `C^n` local diffeomorphism, `n ≠ 0`, is injective on rough
+/-- Pullback along a surjective $`C^n` local diffeomorphism, $`n \ne 0`, is injective on rough
 forms. -/
 theorem IsLocalDiffeomorph.mpullback_injective (hf : IsLocalDiffeomorph I I' n f) (hn : n ≠ 0)
     (hsurj : Function.Surjective f) :
     Function.Injective (mpullback I I' f : RoughForm I' M' F k → RoughForm I M F k) :=
   mpullback_injective_of_surjective hsurj fun x ↦ (hf.isInvertible_mfderiv hn x).surjective
 
-/-- A form pulled back along a `C^n` local diffeomorphism at `x`, `n ≠ 0`, vanishes at `x` exactly
-when the form vanishes at `f x`. -/
+/-- A form pulled back along a $`C^n` local diffeomorphism at {lean}`x`, $`n \ne 0`, vanishes at
+{lean}`x` exactly when the form vanishes at {lean}`f x`. -/
 theorem IsLocalDiffeomorphAt.mpullback_apply_eq_zero_iff (hf : IsLocalDiffeomorphAt I I' n f x)
     (hn : n ≠ 0) {ω : RoughForm I' M' F k} : mpullback I I' f ω x = 0 ↔ ω (f x) = 0 := by
   simpa only [map_zero, Pi.zero_apply] using
@@ -129,11 +133,11 @@ section Descent
 variable {V : Type*} [AddCommGroup V] [Module ℝ V] [TopologicalSpace V] [ContinuousAdd V]
   [ContinuousConstSMul ℝ V]
 
-/-- Let `f` be a `C^n` local diffeomorphism, `n ≠ 0`, and let `σ` be a family of self-maps of `M`
-over `f` (`f ∘ σ i = f`) that is transitive on the fibres of `f`. Then a form invariant under every
-`σ i` is basic for `f`. No differentiability of `σ` is assumed: where `σ i` is not differentiable
-its derivative is the junk value `0`, and invariance then forces the form to vanish there (in
-positive degree). -/
+/-- Let {lean}`f` be a $`C^n` local diffeomorphism, $`n \ne 0`, and let {lean}`σ` be a family of
+self-maps of {lean}`M` over {lean}`f` ($`f \circ \sigma i = f`) that is transitive on the fibres of
+{lean}`f`. Then a form invariant under every $`\sigma i` is basic for {lean}`f`. No
+differentiability of {lean}`σ` is assumed: where $`\sigma i` is not differentiable its derivative is
+the junk value $`0`, and invariance then forces the form to vanish there (in positive degree). -/
 theorem IsLocalDiffeomorph.isBasic_of_mpullback_eq {ι : Type*} (hf : IsLocalDiffeomorph I I' n f)
     (hn : n ≠ 0) {σ : ι → M → M}
     (hfσ : ∀ i, f ∘ σ i = f) (hσf : ∀ x y, f x = f y → x = y ∨ ∃ i, σ i x = y)
@@ -170,12 +174,13 @@ theorem IsLocalDiffeomorph.isBasic_of_mpullback_eq {ι : Type*} (hf : IsLocalDif
       · rw [← congrFun (hα j) (σ i y), mpullback_apply]
         exact hy _ hj _
 
-/-- **Descent of forms along a local diffeomorphism.** Let `f` be a `C^n` local diffeomorphism,
-`n ≠ 0`, and let `σ` be a family of differentiable self-maps of `M` over `f` (`f ∘ σ i = f`) that
-is transitive on the fibres of `f`: two points with the same image are equal or are related by
-some `σ i`. Then a form on `M` is the pullback of a form on `M'` exactly when it is invariant
-under every `σ i`. For a covering map whose deck transformations act transitively on each fibre,
-one can take the `σ i` to be the deck transformations. -/
+/-- *Descent of forms along a local diffeomorphism.* Let {lean}`f` be a $`C^n` local diffeomorphism,
+$`n \ne 0`, and let {lean}`σ` be a family of differentiable self-maps of {lean}`M` over {lean}`f`
+($`f \circ \sigma i = f`) that is transitive on the fibres of {lean}`f`: two points with the same
+image are equal or are related by some $`\sigma i`. Then a form on {lean}`M` is the pullback of a
+form on {lean}`M'` exactly when it is invariant under every $`\sigma i`. For a covering map whose
+deck transformations act transitively on each fibre, one can take the $`\sigma i` to be the deck
+transformations. -/
 theorem IsLocalDiffeomorph.exists_mpullback_eq_iff {ι : Type*} (hf : IsLocalDiffeomorph I I' n f)
     (hn : n ≠ 0) {σ : ι → M → M} (hσ : ∀ i, MDifferentiable I I (σ i))
     (hfσ : ∀ i, f ∘ σ i = f) (hσf : ∀ x y, f x = f y → x = y ∨ ∃ i, σ i x = y)
@@ -190,14 +195,15 @@ theorem IsLocalDiffeomorph.exists_mpullback_eq_iff {ι : Type*} (hf : IsLocalDif
 variable {EP HP P : Type*} [NormedAddCommGroup EP] [NormedSpace ℝ EP] [TopologicalSpace HP]
   [TopologicalSpace P] [ChartedSpace HP P] {J : ModelWithCorners ℝ EP HP} {l r : P → M}
 
-/-- **Forms with equal pullbacks along a correspondence over a local diffeomorphism are basic.**
-Let `f` be a `C^n` local diffeomorphism, `n ≠ 0`, and let `l, r : P → M` be differentiable maps
-with `f ∘ l = f ∘ r`, the derivatives of `l` being onto, such that any two points of `M` with the
-same image under `f` are `l p` and `r p` for some `p`. A form on `M` whose pullbacks along `l` and
-`r` agree is basic for `f`. Unlike `IsLocalDiffeomorph.isBasic_of_mpullback_eq`, the fibres of
-`f` need not be related by self-maps of `M`: for the action of the arrows of a groupoid on a space
-over its objects, `P` is the space of pairs of an arrow and a point over its source, and each arrow
-only moves the points over its source. -/
+/-- *Forms with equal pullbacks along a correspondence over a local diffeomorphism are basic.* Let
+{lean}`f` be a $`C^n` local diffeomorphism, $`n \ne 0`, and let $`l, r : P \to M` be differentiable
+maps with $`f \circ l = f \circ r`, the derivatives of {lean}`l` being onto, such that any two
+points of {lean}`M` with the same image under {lean}`f` are $`l(p)` and $`r(p)` for some $`p`. A
+form on {lean}`M` whose pullbacks along {lean}`l` and {lean}`r` agree is basic for {lean}`f`. Unlike
+{name}`IsLocalDiffeomorph.isBasic_of_mpullback_eq`, the fibres of {lean}`f` need not be related by
+self-maps of {lean}`M`: for the action of the arrows of a groupoid on a space over its objects,
+{lean}`P` is the space of pairs of an arrow and a point over its source, and each arrow only moves
+the points over its source. -/
 theorem IsLocalDiffeomorph.isBasic_of_mpullback_eq_mpullback (hf : IsLocalDiffeomorph I I' n f)
     (hn : n ≠ 0) (hl : MDifferentiable J I l) (hl' : ∀ p, Function.Surjective (mfderiv J I l p))
     (hr : MDifferentiable J I r) (hlr : f ∘ l = f ∘ r)
@@ -219,11 +225,12 @@ theorem IsLocalDiffeomorph.isBasic_of_mpullback_eq_mpullback (hf : IsLocalDiffeo
     _ = mpullback J I r α p u := by rw [hα]
     _ = α (r p) w := by rw [mpullback_apply, hw]
 
-/-- **Descent of forms along a local diffeomorphism through a correspondence.** Let `f` be a `C^n`
-local diffeomorphism, `n ≠ 0`, and let `l, r : P → M` be differentiable maps with `f ∘ l = f ∘ r`,
-the derivatives of `l` being onto, such that any two points of `M` with the same image under `f`
-are `l p` and `r p` for some `p`. Then a form on `M` is the pullback of a form on `M'` exactly when
-its pullbacks along `l` and `r` agree. -/
+/-- *Descent of forms along a local diffeomorphism through a correspondence.* Let {lean}`f` be a
+$`C^n` local diffeomorphism, $`n \ne 0`, and let $`l, r : P \to M` be differentiable maps with
+$`f \circ l = f \circ r`, the derivatives of {lean}`l` being onto, such that any two points of
+{lean}`M` with the same image under {lean}`f` are $`l(p)` and $`r(p)` for some $`p`. Then a form on
+{lean}`M` is the pullback of a form on {lean}`M'` exactly when its pullbacks along {lean}`l` and
+{lean}`r` agree. -/
 theorem IsLocalDiffeomorph.exists_mpullback_eq_iff_mpullback_eq_mpullback
     (hf : IsLocalDiffeomorph I I' n f) (hn : n ≠ 0) (hl : MDifferentiable J I l)
     (hl' : ∀ p, Function.Surjective (mfderiv J I l p)) (hr : MDifferentiable J I r)
@@ -240,16 +247,17 @@ theorem IsLocalDiffeomorph.exists_mpullback_eq_iff_mpullback_eq_mpullback
 
 end Descent
 
-/-- Along an injective `C^n` local diffeomorphism, `n ≠ 0`, such as the inclusion of a piece of a
-gluing, every form is basic, so it is the pullback of its descent. -/
+/-- Along an injective $`C^n` local diffeomorphism, $`n \ne 0`, such as the inclusion of a piece of
+a gluing, every form is basic, so it is the pullback of its descent. -/
 theorem IsLocalDiffeomorph.mpullback_descendedForm_of_injective (hf : IsLocalDiffeomorph I I' n f)
     (hn : n ≠ 0) (hinj : Function.Injective f) (α : RoughForm I M F k) :
     mpullback I I' f (RoughForm.descendedForm I I' f α) = α :=
   (RoughForm.isBasic_of_injective hinj (fun x ↦ (hf.isInvertible_mfderiv hn x).injective)
     α).mpullback_descendedForm fun x ↦ .of_isInvertible (hf.isInvertible_mfderiv hn x)
 
-/-- For a `C^n` local diffeomorphism `f` at `x` and `m + 1 ≤ n`, a form is a `C^m` section near
-`f x` exactly when its pullback along `f` is a `C^m` section near `x`. -/
+/-- For a $`C^n` local diffeomorphism {lean}`f` at {lean}`x` and $`m + 1 \le n`, a form is a $`C^m`
+section near {lean}`f x` exactly when its pullback along {lean}`f` is a $`C^m` section near
+{lean}`x`. -/
 theorem IsLocalDiffeomorphAt.contMDiffAt_mpullback_form_iff [IsManifold I 1 M]
     [IsManifold I' 1 M'] (hf : IsLocalDiffeomorphAt I I' n f x) (hmn : m + 1 ≤ n)
     {ω : RoughForm I' M' F k} :
@@ -262,8 +270,8 @@ theorem IsLocalDiffeomorphAt.contMDiffAt_mpullback_form_iff [IsManifold I 1 M]
     (hf.localInverse_left_inv hf.localInverse_mem_target) hf.contMDiffOn_localInverse
     (fun _ hy ↦ hf.localInverse_right_inv hy) hf.contMDiffAt hmn
 
-/-- For a surjective `C^n` local diffeomorphism `f` and `m + 1 ≤ n`, a form is `C^m` exactly when
-its pullback along `f` is. -/
+/-- For a surjective $`C^n` local diffeomorphism {lean}`f` and $`m + 1 \le n`, a form is $`C^m`
+exactly when its pullback along {lean}`f` is. -/
 theorem IsLocalDiffeomorph.isSmoothForm_mpullback_iff [IsManifold I 1 M] [IsManifold I' 1 M']
     (hf : IsLocalDiffeomorph I I' n f) (hsurj : Function.Surjective f) (hmn : m + 1 ≤ n)
     {ω : RoughForm I' M' F k} :
@@ -273,9 +281,10 @@ theorem IsLocalDiffeomorph.isSmoothForm_mpullback_iff [IsManifold I 1 M] [IsMani
   obtain ⟨x, rfl⟩ := hsurj y
   exact ((hf x).contMDiffAt_mpullback_form_iff hmn).mp (h x)
 
-/-- **Inverting a local pullback identity.** Let `f` be a `C^n` local diffeomorphism at `x`,
-`n ≠ 0`, which pulls `ω` back to `η` near `x`. Then a `C^n` partial diffeomorphism from `M'` to
-`M`, defined near `f x` and sending it to `x`, pulls `η` back to `ω` on its source. -/
+/-- *Inverting a local pullback identity.* Let {lean}`f` be a $`C^n` local diffeomorphism at
+{lean}`x`, $`n \ne 0`, which pulls {lean}`ω` back to {lean}`η` near {lean}`x`. Then a $`C^n` partial
+diffeomorphism from {lean}`M'` to {lean}`M`, defined near {lean}`f x` and sending it to {lean}`x`,
+pulls {lean}`η` back to {lean}`ω` on its source. -/
 theorem IsLocalDiffeomorphAt.exists_partialDiffeomorph_mpullback_eq
     (hf : IsLocalDiffeomorphAt I I' n f x) (hn : n ≠ 0) {ω : RoughForm I' M' F k}
     {η : RoughForm I M F k} (hfω : ∀ᶠ y in 𝓝 x, mpullback I I' f ω y = η y) :
@@ -307,10 +316,10 @@ theorem IsLocalDiffeomorphAt.exists_partialDiffeomorph_mpullback_eq
     _ = ω y := by rw [hid.mpullback_eq, mpullback_id]
 
 open scoped ContDiff in
-/-- **Descent of smooth forms along a surjective local diffeomorphism.** For a surjective smooth
-local diffeomorphism `f` and a family of smooth self-maps `σ i` of `M` over `f` that is transitive
-on the fibres of `f`, a smooth form on `M` is the pullback of a smooth form on `M'` exactly when it
-is invariant under every `σ i`. -/
+/-- *Descent of smooth forms along a surjective local diffeomorphism.* For a surjective smooth local
+diffeomorphism {lean}`f` and a family of smooth self-maps $`\sigma i` of {lean}`M` over {lean}`f`
+that is transitive on the fibres of {lean}`f`, a smooth form on {lean}`M` is the pullback of a
+smooth form on {lean}`M'` exactly when it is invariant under every $`\sigma i`. -/
 theorem IsLocalDiffeomorph.exists_smoothForm_mpullback_eq_iff [IsManifold I ∞ M]
     [IsManifold I' ∞ M'] {ι : Type*} (hf : IsLocalDiffeomorph I I' ∞ f)
     (hsurj : Function.Surjective f) {σ : ι → M → M} (hσ : ∀ i, ContMDiff I I ∞ (σ i))
@@ -326,11 +335,12 @@ theorem IsLocalDiffeomorph.exists_smoothForm_mpullback_eq_iff [IsManifold I ∞ 
     ((hf.isSmoothForm_mpullback_iff hsurj (by simp)).mp (hβ ▸ α.isSmoothForm))
 
 open scoped ContDiff in
-/-- **Descent of smooth forms along a surjective local diffeomorphism through a correspondence.**
-Let `f` be a surjective smooth local diffeomorphism, and let `l, r : P → M` be smooth maps with
-`f ∘ l = f ∘ r`, the derivatives of `l` being onto, such that any two points of `M` with the same
-image under `f` are `l p` and `r p` for some `p`. Then a smooth form on `M` is the pullback of a
-smooth form on `M'` exactly when its pullbacks along `l` and `r` agree. -/
+/-- *Descent of smooth forms along a surjective local diffeomorphism through a correspondence.* Let
+{lean}`f` be a surjective smooth local diffeomorphism, and let $`l, r : P \to M` be smooth maps with
+$`f \circ l = f \circ r`, the derivatives of {lean}`l` being onto, such that any two points of
+{lean}`M` with the same image under {lean}`f` are $`l(p)` and $`r(p)` for some $`p`. Then a smooth
+form on {lean}`M` is the pullback of a smooth form on {lean}`M'` exactly when its pullbacks along
+{lean}`l` and {lean}`r` agree. -/
 theorem IsLocalDiffeomorph.exists_smoothForm_mpullback_eq_iff_mpullback_eq_mpullback
     [IsManifold I 1 M] [IsManifold I' 1 M'] {EP HP P : Type*} [NormedAddCommGroup EP]
     [NormedSpace ℝ EP] [TopologicalSpace HP] [TopologicalSpace P] [ChartedSpace HP P]
@@ -350,8 +360,8 @@ theorem IsLocalDiffeomorph.exists_smoothForm_mpullback_eq_iff_mpullback_eq_mpull
     ((hf.isSmoothForm_mpullback_iff hsurj (by simp)).mp (hβ ▸ α.isSmoothForm))
 
 open scoped ContDiff in
-/-- For a surjective smooth local diffeomorphism `f`, a smooth form is closed exactly when its
-pullback along `f` is. -/
+/-- For a surjective smooth local diffeomorphism {lean}`f`, a smooth form is closed exactly when its
+pullback along {lean}`f` is. -/
 theorem IsLocalDiffeomorph.isClosed_mpullback_iff [IsManifold I 2 M] [IsManifold I' 2 M']
     (hf : IsLocalDiffeomorph I I' ∞ f) (hsurj : Function.Surjective f)
     {φ : SmoothForm I' M' F k} : (SmoothForm.mpullback f hf.contMDiff φ).IsClosed ↔ φ.IsClosed :=
@@ -360,11 +370,12 @@ theorem IsLocalDiffeomorph.isClosed_mpullback_iff [IsManifold I 2 M] [IsManifold
 
 namespace TauCeti
 
-/-- **Conjugating a pullback identity by a coordinate change.** Let `Θ` be a `C^r` partial
-diffeomorphism from `F` to `E`, and let `Ψ` be a `C^r` partial diffeomorphism of `F` whose
-source contains an open set `O ⊆ Θ.source`, which maps `O` into `Θ.source` and pulls `Θ^* ω₁`
-back to `Θ^* ω₀` on `O`. Then the conjugate `Θ ∘ Ψ ∘ Θ⁻¹`, defined on `Θ '' O`, is a `C^r`
-partial diffeomorphism of `E` which pulls `ω₁` back to `ω₀` on its source. -/
+/-- *Conjugating a pullback identity by a coordinate change.* Let {lean}`Θ` be a $`C^r` partial
+diffeomorphism from {lean}`F` to {lean}`E`, and let {lean}`Ψ` be a $`C^r` partial diffeomorphism of
+{lean}`F` whose source contains an open set {lean}`O ⊆ Θ.source`, which maps {lean}`O` into
+{lean}`Θ.source` and pulls $`\Theta^* \omega_1` back to $`\Theta^* \omega_0` on {lean}`O`. Then the
+conjugate $`\Theta \circ \Psi \circ \Theta^{-1}`, defined on $`\Theta '' O`, is a $`C^r` partial
+diffeomorphism of {lean}`E` which pulls {lean}`ω₁` back to {lean}`ω₀` on its source. -/
 theorem exists_partialDiffeomorph_compContinuousLinearMap_fderiv_eq_of_conj
     {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G] {ω₀ ω₁ : E → E [⋀^Fin k]→L[ℝ] G}
     {r : ℕ∞} (hr : 1 ≤ r)
@@ -431,11 +442,12 @@ end TauCeti
 
 namespace TauCeti.RoughForm
 
-/-- **Transport through a chart.** Let `φ` be the preferred chart at `x₀`, and let `Φf` be a `C^n`
-partial diffeomorphism of the model space, `1 ≤ n`, which pulls the coordinate expression of `ω₁`
-in `φ` back to that of `ω₀` on its source. Then `φ⁻¹ ∘ Φf ∘ φ`, defined where `φ` and `Φf` take
-values in the interior of the chart target, is a `C^n` partial diffeomorphism of `M` which pulls
-`ω₁` back to `ω₀` on its source. -/
+/-- *Transport through a chart.* Let $`\varphi` be the preferred chart at {lean}`x₀`, and let
+{lean}`Φf` be a $`C^n` partial diffeomorphism of the model space, $`1 \le n`, which pulls the
+coordinate expression of {lean}`ω₁` in $`\varphi` back to that of {lean}`ω₀` on its source. Then
+$`\varphi^{-1} \circ` {lean}`Φf` $`\circ \varphi`, defined where $`\varphi` and {lean}`Φf` take
+values in the interior of the chart target, is a $`C^n` partial diffeomorphism of {lean}`M` which
+pulls {lean}`ω₁` back to {lean}`ω₀` on its source. -/
 theorem exists_partialDiffeomorph_mpullback_eq_of_inChartAt [IsManifold I n M] (hn : 1 ≤ n)
     {ω₀ ω₁ : RoughForm I M F k} (x₀ : M) (Φf : PartialDiffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) E E n)
     (hpb : ∀ z ∈ Φf.source,

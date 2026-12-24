@@ -11,6 +11,8 @@ public import TauCeti.Geometry.Manifold.DifferentialForm.Integration.Regularity
 public import TauCeti.Geometry.Manifold.Boundary.InducedOrientation
 public import TauCeti.Geometry.Manifold.Boundary.Restriction
 
+set_option doc.verso true
+
 /-!
 # Stokes' theorem in boundary charts
 

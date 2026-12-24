@@ -8,22 +8,24 @@ module
 public import TauCeti.Geometry.Manifold.DifferentialForm.Pullback.Smooth
 public import TauCeti.Topology.VectorBundle.Pullback
 
+set_option doc.verso true
+
 /-!
 # Regularity of pullback for bundle-valued forms
 
-Pullback along a `C^(n+1)` map preserves `C^n` regularity of differential forms with values in
+Pullback along a $`C^{n+1}` map preserves $`C^n` regularity of differential forms with values in
 an arbitrary vector bundle. The resulting form takes values in the pullback coefficient bundle,
 not in a chosen trivialization of the original bundle. The relative statements use derivatives
 within a unique-differentiability set and apply to manifolds with boundary or corners.
 
 The proof uses the coordinate formula for rough bundle pullback from
-`TauCeti.Geometry.Manifold.DifferentialForm.Pullback.Smooth`: the coefficient trivialization of
-the pullback bundle is the original coefficient trivialization at the image point. Neither
-finite dimensionality nor completeness is required.
+{module}`TauCeti.Geometry.Manifold.DifferentialForm.Pullback.Smooth`: the coefficient trivialization
+of the pullback bundle is the original coefficient trivialization at the image point. Neither finite
+dimensionality nor completeness is required.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Chapter 14.
+* John M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Chapter 14.
 -/
 
 public section
@@ -71,9 +73,10 @@ theorem _root_.ContinuousMap.inCoordinates_bundleMpullbackWithin
 
 variable [∀ y, IsTopologicalAddGroup (V y)] [∀ y, ContinuousSMul ℝ (V y)]
 
-/-- A bundle-valued `C^m` form pulls back to a `C^m` form within a unique-differentiability set
-along a `C^n` map, provided `m + 1 ≤ n`. The continuous map supplies the canonical topology on
-the pullback coefficient bundle; its differentiability is only required within `s` at `x`. -/
+/-- A bundle-valued $`C^m` form pulls back to a $`C^m` form within a unique-differentiability set
+along a $`C^n` map, provided $`m + 1 \le n`. The continuous map supplies the canonical topology on
+the pullback coefficient bundle; its differentiability is only required within {lean}`s` at
+{lean}`x`. -/
 theorem _root_.ContMDiffWithinAt.bundleMpullbackWithin_form
     (hω : ContMDiffWithinAt I' (I'.prod 𝓘(ℝ, E' [⋀^Fin k]→L[ℝ] F)) m
       (fun y ↦ TotalSpace.mk' (E' [⋀^Fin k]→L[ℝ] F) y (ω y)) t (f x))
@@ -128,7 +131,7 @@ theorem _root_.ContMDiffAt.bundleMpullback_form
       hω.contMDiffWithinAt hf.contMDiffWithinAt hmn (mapsTo_univ _ _) (mem_univ x)
       uniqueMDiffOn_univ
 
-/-- Pullback along a `C^n` map preserves `C^m` bundle-valued forms if `m + 1 ≤ n`.
+/-- Pullback along a $`C^n` map preserves $`C^m` bundle-valued forms if $`m + 1 \le n`.
 The coefficients live in the canonical pullback bundle. No smoothness assumption on the
 coefficient bundle's transition maps is needed beyond the displayed regularity of the form. -/
 theorem IsSmoothBundleForm.bundleMpullback (hω : IsSmoothBundleForm I' F V m ω)

@@ -15,37 +15,41 @@ set_option doc.verso true
 /-!
 # The integral lattice in the first de Rham cohomology
 
-A class $`x \in H^1_{\mathrm{dR}}(M)` is *integral* when its periods $`\langle x, c\rangle` on all classes
-$`c \in H_1(M; \mathbb{Z})` of the first integral singular homology group are integers. The integral classes form
-a subgroup, the *integral lattice* {forward}`TauCeti.deRhamCohomology.integralLattice`. On a
-path-connected σ-compact manifold, under the de Rham isomorphism $`H^1_{\mathrm{dR}}(M) \simeq \operatorname{Hom}(H_1(M; \mathbb{Z}), \mathbb{R})` it is
-the image of $`\operatorname{Hom}(H_1(M; \mathbb{Z}), \mathbb{Z})` ({forward}`TauCeti.deRhamCohomology.integralLatticeEquiv`), the
-integral cohomology $`H^1(M; \mathbb{Z})` by the universal coefficient theorem.
+A class $`x \in H^1_{\mathrm{dR}}(M)` is *integral* when its periods $`\langle x, c\rangle` on all
+classes $`c \in H_1(M; \mathbb{Z})` of the first integral singular homology group are integers. The
+integral classes form a subgroup, the *integral lattice*
+{forward}`TauCeti.deRhamCohomology.integralLattice`. On a path-connected σ-compact manifold, under
+the de Rham isomorphism
+$`H^1_{\mathrm{dR}}(M) \simeq \operatorname{Hom}(H_1(M; \mathbb{Z}), \mathbb{R})` it is the image of
+$`\operatorname{Hom}(H_1(M; \mathbb{Z}), \mathbb{Z})`
+({forward}`TauCeti.deRhamCohomology.integralLatticeEquiv`), the integral cohomology
+$`H^1(M; \mathbb{Z})` by the universal coefficient theorem.
 
 Integral classes are the classes of the logarithmic derivatives of gauge transformations: on a
 path-connected σ-compact manifold, $`x` is integral exactly when $`2\pi i x` has the periods of
 $`\operatorname{dlog}(u)` for a smooth map $`u : M \to U(1)`
 ({forward}`TauCeti.deRhamCohomology.mem_integralLattice_iff_exists_circle`). In the abelian gauge
 theory of a Hermitian line bundle, the integral lattice is therefore the image of the gauge group
-under $`u \mapsto (2\pi i)^{-1} [\operatorname{dlog}(u)]`; these are the classes by which large gauge transformations translate
-the harmonic part of a connection.
+under $`u \mapsto (2\pi i)^{-1} [\operatorname{dlog}(u)]`; these are the classes by which large
+gauge transformations translate the harmonic part of a connection.
 
-When $`M` is moreover compact and boundaryless, or more generally when $`H_1(M; \mathbb{Z})` is finitely
-generated, the integral lattice is a full lattice: it is the $`\mathbb{Z}`-span of a basis
+When $`M` is moreover compact and boundaryless, or more generally when $`H_1(M; \mathbb{Z})` is
+finitely generated, the integral lattice is a full lattice: it is the $`\mathbb{Z}`-span of a basis
 $`\theta_1, \ldots, \theta_b` of $`H^1_{\mathrm{dR}}(M)`, $`b = \dim H^1_{\mathrm{dR}}(M)`
 ({forward}`TauCeti.deRhamCohomology.span_integralBasis`). In the coordinates of this basis, a linear
 isomorphism $`H^1_{\mathrm{dR}}(M) \simeq \mathbb{R}^b`, it is $`\mathbb{Z}^b`
 ({forward}`TauCeti.deRhamCohomology.mem_integralLattice_iff_integralBasis_repr`), and it is a free
 abelian group of rank $`b` ({forward}`TauCeti.deRhamCohomology.finrank_integralLattice`). The
-coordinates are the periods on integral classes $`c_1, \ldots, c_b \in H_1(M; \mathbb{Z})` dual to the basis:
-$`\langle\theta_i, c_j\rangle = \delta_{ij}`. Torsion classes have vanishing real periods, so they
-do not obstruct integrality. The basis comes from the corresponding statement for the real dual of a
-finitely generated abelian group ({name}`AddCommGroup.exists_basis_addMonoidHom`), transported along
-the de Rham isomorphism {name}`TauCeti.deRhamCohomology.homologyPeriodEquiv`.
+coordinates are the periods on integral classes $`c_1, \ldots, c_b \in H_1(M; \mathbb{Z})` dual to
+the basis: $`\langle\theta_i, c_j\rangle = \delta_{ij}`. Torsion classes have vanishing real
+periods, so they do not obstruct integrality. The basis comes from the corresponding statement for
+the real dual of a finitely generated abelian group
+({name}`AddCommGroup.exists_basis_addMonoidHom`), transported along the de Rham isomorphism
+{name}`TauCeti.deRhamCohomology.homologyPeriodEquiv`.
 
 Unlike the period-dual basis {name}`TauCeti.deRhamCohomology.periodDualBasis`, whose period classes
-are only required to give coordinates on $`H^1_{\mathrm{dR}}(M)`, the integral basis spans exactly the integral
-classes over $`\mathbb{Z}`.
+are only required to give coordinates on $`H^1_{\mathrm{dR}}(M)`, the integral basis spans exactly
+the integral classes over $`\mathbb{Z}`.
 
 ## Main definitions
 
@@ -53,14 +57,15 @@ classes over $`\mathbb{Z}`.
   $`H_1(M; \mathbb{Z})`.
 * {forward}`TauCeti.deRhamCohomology.integralLatticeEquiv`: the integral lattice is
   $`\operatorname{Hom}(H_1(M; \mathbb{Z}), \mathbb{Z})`.
-* {forward}`TauCeti.deRhamCohomology.integralBasis`: a basis of $`H^1_{\mathrm{dR}}(M)` whose $`\mathbb{Z}`-span
-  is the integral lattice.
+* {forward}`TauCeti.deRhamCohomology.integralBasis`: a basis of $`H^1_{\mathrm{dR}}(M)` whose
+  $`\mathbb{Z}`-span is the integral lattice.
 * {forward}`TauCeti.deRhamCohomology.integralHomologyClass`: the integral classes on which the
   periods are the coordinates in the integral basis.
 * {forward}`TauCeti.deRhamCohomology.integralLatticeBasis`: the integral basis as a
   $`\mathbb{Z}`-basis of the integral lattice.
-* {forward}`TauCeti.deRhamCohomology.integralPeriodBasis`: the basis of $`\operatorname{Hom}(H_1(M; \mathbb{Z}), \mathbb{Z})` dual to
-  the integral homology classes, the integral lattice basis read through the periods.
+* {forward}`TauCeti.deRhamCohomology.integralPeriodBasis`: the basis of
+  $`\operatorname{Hom}(H_1(M; \mathbb{Z}), \mathbb{Z})` dual to the integral homology classes, the
+  integral lattice basis read through the periods.
 
 ## Main results
 
@@ -100,8 +105,8 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
 /-! ### Integral classes -/
 
 variable (I M) in
-/-- The *integral lattice* of $`H^1_{\mathrm{dR}}(M)`: the classes whose periods on every class of the first
-integral singular homology group $`H_1(M; \mathbb{Z})` are integers. -/
+/-- The *integral lattice* of $`H^1_{\mathrm{dR}}(M)`: the classes whose periods on every class of
+the first integral singular homology group $`H_1(M; \mathbb{Z})` are integers. -/
 def integralLattice : Submodule ℤ (deRhamCohomology I M 1) where
   carrier := {x | ∀ c, ∃ n : ℤ, homologyPeriod x c = n}
   add_mem' {x y} hx hy c := by
@@ -125,7 +130,8 @@ section Connected
 
 variable [SigmaCompactSpace M] [PathConnectedSpace M]
 
-/-- The class with periods $`g`, for a homomorphism $`g : H_1(M; \mathbb{Z}) \to \mathbb{Z}`, as an integral class. -/
+/-- The class with periods $`g`, for a homomorphism $`g : H_1(M; \mathbb{Z}) \to \mathbb{Z}`, as an
+integral class. -/
 private def integralLatticeMap :
     (((singularChains ℤ).obj (.of M)).homology 1 →+ ℤ) →ₗ[ℤ] integralLattice I M where
   toFun g := ⟨(homologyPeriodEquiv I M).symm ((Int.castAddHom ℝ).comp g), fun c ↦ ⟨g c, by simp⟩⟩
@@ -151,10 +157,10 @@ private theorem bijective_integralLatticeMap :
     rw [homologyPeriod_integralLatticeMap, AddMonoidHom.mk'_apply, hn]
 
 variable (I M) in
-/-- *The integral lattice is $`\operatorname{Hom}(H_1(M; \mathbb{Z}), \mathbb{Z})`*, the first integral cohomology by the universal
-coefficient theorem. On a path-connected σ-compact manifold, every homomorphism
-$`g : H_1(M; \mathbb{Z}) \to \mathbb{Z}` is the period homomorphism of exactly one integral class
-({forward}`TauCeti.deRhamCohomology.homologyPeriod_integralLatticeEquiv`). -/
+/-- *The integral lattice is $`\operatorname{Hom}(H_1(M; \mathbb{Z}), \mathbb{Z})`*, the first
+integral cohomology by the universal coefficient theorem. On a path-connected σ-compact manifold,
+every homomorphism $`g : H_1(M; \mathbb{Z}) \to \mathbb{Z}` is the period homomorphism of exactly
+one integral class ({forward}`TauCeti.deRhamCohomology.homologyPeriod_integralLatticeEquiv`). -/
 def integralLatticeEquiv :
     (((singularChains ℤ).obj (.of M)).homology 1 →+ ℤ) ≃ₗ[ℤ] integralLattice I M :=
   .ofBijective integralLatticeMap bijective_integralLatticeMap
@@ -168,8 +174,8 @@ theorem homologyPeriod_integralLatticeEquiv
     homologyPeriod (integralLatticeEquiv I M g : deRhamCohomology I M 1) c = g c :=
   homologyPeriod_integralLatticeMap g c
 
-/-- The homomorphism $`H_1(M; \mathbb{Z}) \to \mathbb{Z}` attached to an integral class {lean}`x` takes the periods of
-{lean}`x`. -/
+/-- The homomorphism $`H_1(M; \mathbb{Z}) \to \mathbb{Z}` attached to an integral class {lean}`x`
+takes the periods of {lean}`x`. -/
 @[simp]
 theorem intCast_integralLatticeEquiv_symm_apply (x : integralLattice I M)
     (c : ((singularChains ℤ).obj (.of M)).homology 1) :
@@ -179,9 +185,10 @@ theorem intCast_integralLatticeEquiv_symm_apply (x : integralLattice I M)
   rw [homologyPeriod_integralLatticeEquiv]
 
 /-- *Integral classes are the classes of gauge transformations.* On a path-connected σ-compact
-manifold, a class $`x \in H^1_{\mathrm{dR}}(M)` is integral exactly when there is a smooth circle-valued map $`u`
-with $`\int_c \operatorname{dlog}(u) = 2\pi i \langle x, c\rangle` for every class $`c \in H_1(M; \mathbb{Z})`, that is, when $`2\pi i x` is the class
-of $`\operatorname{dlog}(u)`. -/
+manifold, a class $`x \in H^1_{\mathrm{dR}}(M)` is integral exactly when there is a smooth
+circle-valued map $`u` with $`\int_c \operatorname{dlog}(u) = 2\pi i \langle x, c\rangle` for every
+class $`c \in H_1(M; \mathbb{Z})`, that is, when $`2\pi i x` is the class of
+$`\operatorname{dlog}(u)`. -/
 theorem mem_integralLattice_iff_exists_circle {x : deRhamCohomology I M 1} :
     x ∈ integralLattice I M ↔ ∃ u : C^∞⟮I, M; 𝓡 1, Circle⟯, ∀ c,
       homologyPeriodHom (mlogDeriv I fun y ↦ (u y : ℂ)) c =
@@ -203,9 +210,10 @@ theorem mem_integralLattice_iff_exists_circle {x : deRhamCohomology I M 1} :
 
 variable [AddGroup.FG (((singularChains ℤ).obj (.of M)).homology 1)]
 
-/-- *The integral lattice is a full lattice.* If $`H_1(M; \mathbb{Z})` is finitely generated, there are
-integral classes $`c_1, \ldots, c_b \in H_1(M; \mathbb{Z})`, $`b = \dim H^1_{\mathrm{dR}}(M)`, and a basis of $`H^1_{\mathrm{dR}}(M)` whose
-coordinates are the periods on the $`c_i` and whose $`\mathbb{Z}`-span is the integral lattice. -/
+/-- *The integral lattice is a full lattice.* If $`H_1(M; \mathbb{Z})` is finitely generated, there
+are integral classes $`c_1, \ldots, c_b \in H_1(M; \mathbb{Z})`, $`b = \dim H^1_{\mathrm{dR}}(M)`,
+and a basis of $`H^1_{\mathrm{dR}}(M)` whose coordinates are the periods on the $`c_i` and whose
+$`\mathbb{Z}`-span is the integral lattice. -/
 theorem exists_integralBasis :
     ∃ (c : Fin (finrank ℝ (deRhamCohomology I M 1)) →
         ((singularChains ℤ).obj (.of M)).homology 1)
@@ -228,15 +236,15 @@ theorem exists_integralBasis :
 
 variable (I M)
 
-/-- The *integral homology classes* $`c_1, \ldots, c_b \in H_1(M; \mathbb{Z})`, $`b = \dim H^1_{\mathrm{dR}}(M)`: the periods on
-them are the coordinates in the integral basis. -/
+/-- The *integral homology classes* $`c_1, \ldots, c_b \in H_1(M; \mathbb{Z})`,
+$`b = \dim H^1_{\mathrm{dR}}(M)`: the periods on them are the coordinates in the integral basis. -/
 def integralHomologyClass :
     Fin (finrank ℝ (deRhamCohomology I M 1)) → ((singularChains ℤ).obj (.of M)).homology 1 :=
   (exists_integralBasis (I := I) (M := M)).choose
 
-/-- The *integral basis* $`\theta_1, \ldots, \theta_b` of $`H^1_{\mathrm{dR}}(M)`: its $`\mathbb{Z}`-span is the
-integral lattice ({forward}`TauCeti.deRhamCohomology.span_integralBasis`), and its coordinates are
-the periods on the integral homology classes
+/-- The *integral basis* $`\theta_1, \ldots, \theta_b` of $`H^1_{\mathrm{dR}}(M)`: its
+$`\mathbb{Z}`-span is the integral lattice ({forward}`TauCeti.deRhamCohomology.span_integralBasis`),
+and its coordinates are the periods on the integral homology classes
 ({forward}`TauCeti.deRhamCohomology.integralBasis_repr_apply`). -/
 def integralBasis :
     Basis (Fin (finrank ℝ (deRhamCohomology I M 1))) ℝ (deRhamCohomology I M 1) :=
@@ -313,8 +321,8 @@ theorem finrank_integralLattice :
   rw [finrank_eq_card_basis (integralLatticeBasis I M), Fintype.card_fin]
 
 variable (I M) in
-/-- The *integral period basis*: the basis of $`\operatorname{Hom}(H_1(M; \mathbb{Z}), \mathbb{Z})` dual to the integral homology
-classes $`c_1, \ldots, c_b`
+/-- The *integral period basis*: the basis of $`\operatorname{Hom}(H_1(M; \mathbb{Z}), \mathbb{Z})`
+dual to the integral homology classes $`c_1, \ldots, c_b`
 ({forward}`TauCeti.deRhamCohomology.integralPeriodBasis_apply_integralHomologyClass`), so that the
 coordinates of a homomorphism are its values on them
 ({forward}`TauCeti.deRhamCohomology.integralPeriodBasis_repr_apply`). It is the integral basis of
@@ -324,8 +332,8 @@ def integralPeriodBasis :
       (((singularChains ℤ).obj (.of M)).homology 1 →+ ℤ) :=
   (integralLatticeBasis I M).map (integralLatticeEquiv I M).symm
 
-/-- The coordinates of a homomorphism $`H_1(M; \mathbb{Z}) \to \mathbb{Z}` in the integral period basis are its values
-on the integral homology classes. -/
+/-- The coordinates of a homomorphism $`H_1(M; \mathbb{Z}) \to \mathbb{Z}` in the integral period
+basis are its values on the integral homology classes. -/
 @[simp]
 theorem integralPeriodBasis_repr_apply (p : ((singularChains ℤ).obj (.of M)).homology 1 →+ ℤ)
     (j : Fin (finrank ℝ (deRhamCohomology I M 1))) :

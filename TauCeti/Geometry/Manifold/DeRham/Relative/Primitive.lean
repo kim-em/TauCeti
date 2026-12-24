@@ -8,43 +8,46 @@ module
 public import TauCeti.Geometry.Manifold.DeRham.ExtendByZero
 import Mathlib.Geometry.Manifold.PartitionOfUnity
 import TauCeti.Geometry.Manifold.Metrizable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative primitives
 
-Let `η` be a smooth `(k + 1)`-form on a manifold `W` which is exact on an open subset `U`, say
-`η = dθ` on `U`, and let `K ⊆ U` be closed in `W`. Cutting `θ` off by a smooth function equal to
-one near `K` and vanishing near the points outside `U`, and extending by zero, gives a smooth
-`k`-form `μ` on `W` with `dμ = η` near `K` (`TauCeti.exists_eventuallyEq_mextDerivₗ`). The form
-`η - dμ` then has the same exterior derivative and the same de Rham class as `η` when `η` is
-closed, and it vanishes near `K`. Multiplying `η` itself by the cut-off function would not do: it
-changes the exterior derivative by the wedge product of the differential of the cut-off function
-with `η`.
+Let $`\eta` be a smooth $`(k + 1)`-form on a manifold $`W` which is exact on an open subset $`U`,
+say $`\eta = d\theta` on $`U`, and let $`K \subseteq U` be closed in $`W`. Cutting $`\theta` off by
+a smooth function equal to one near $`K` and vanishing near the points outside $`U`, and extending
+by zero, gives a smooth $`k`-form $`\mu` on $`W` with $`d\mu = \eta` near $`K`
+({forward}`TauCeti.exists_eventuallyEq_mextDerivₗ`). The form $`\eta - d\mu` then has the same
+exterior derivative and the same de Rham class as $`\eta` when $`\eta` is closed, and it vanishes
+near $`K`. Multiplying $`\eta` itself by the cut-off function would not do: it changes the exterior
+derivative by the wedge product of the differential of the cut-off function with $`\eta`.
 
-Exactness on `U` is automatic for a `(k + 1)`-form that is closed on `U` once `U` has no de Rham
-cohomology in degree `k + 1`
-(`TauCeti.exists_eventuallyEq_mextDerivₗ_of_subsingleton_deRhamCohomology`), for instance in degree
-one when `U` is simply connected. This is the form in which a primitive of a difference of two
-symplectic forms that agree near a set is made to vanish near a smaller set, before a relative
-Moser argument.
+Exactness on $`U` is automatic for a $`(k + 1)`-form that is closed on $`U` once $`U` has no de Rham
+cohomology in degree $`k + 1`
+({forward}`TauCeti.exists_eventuallyEq_mextDerivₗ_of_subsingleton_deRhamCohomology`), for instance
+in degree one when $`U` is simply connected. This is the form in which a primitive of a difference
+of two symplectic forms that agree near a set is made to vanish near a smaller set, before a
+relative Moser argument.
 
-As elsewhere in the de Rham theory of open subsets, `W` is an open subset of an ambient manifold
-`M`, and `U ≤ W`; the case of `M` itself is `W = ⊤`, which is transported to `M` along the
-diffeomorphism `Diffeomorph.ofTop`.
+As elsewhere in the de Rham theory of open subsets, $`W` is an open subset of an ambient manifold
+$`M`, and $`U \le W`; the case of $`M` itself is $`W = \top`, which is transported to $`M` along the
+diffeomorphism {name}`Diffeomorph.ofTop`.
 
 ## Main results
 
-* `TauCeti.exists_eventuallyEq_mextDerivₗ`: a form exact on `U` is exact near a closed subset of
-  `U`, with a primitive vanishing near the points outside `U`.
-* `TauCeti.exists_eventuallyEq_mextDerivₗ_of_subsingleton_deRhamCohomology`: a `(k + 1)`-form
-  closed on an open subset `U` without cohomology in degree `k + 1` is exact near a closed subset
-  of `U`.
-* `TauCeti.exists_eventuallyEq_mextDerivₗ_of_forall_mem_mextDeriv_eq_zero`: the same for a form on
-  `M` itself whose exterior derivative vanishes at the points of `U`.
+* {forward}`TauCeti.exists_eventuallyEq_mextDerivₗ`: a form exact on $`U` is exact near a closed
+  subset of $`U`, with a primitive vanishing near the points outside $`U`.
+* {forward}`TauCeti.exists_eventuallyEq_mextDerivₗ_of_subsingleton_deRhamCohomology`: a
+  $`(k + 1)`-form closed on an open subset $`U` without cohomology in degree $`k + 1` is exact near
+  a closed subset of $`U`.
+* {forward}`TauCeti.exists_eventuallyEq_mextDerivₗ_of_forall_mem_mextDeriv_eq_zero`: the same for a
+  form on $`M` itself whose exterior derivative vanishes at the points of $`U`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   proof of Theorem 9.4.7 (a primitive vanishing near the two cap spheres, before the relative
   Moser argument).
 -/
@@ -62,10 +65,11 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M] [FiniteDimensional ℝ E]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M] {U W : Opens M} (h : U ≤ W)
 
-/-- **Relative primitives.** Let `η` be a smooth `(k + 1)`-form on `W` which is exact on an open
-subset `U ≤ W`, and let `K ⊆ U` be closed in `W`. Then there is a smooth `k`-form `μ` on `W`,
-vanishing near every point of `W` outside `U`, with `dμ = η` near `K`. So `η - dμ` vanishes near
-`K` and differs from `η` by an exact form. -/
+/-- *Relative primitives.* Let {lean}`η` be a smooth $`(k + 1)`-form on {lean}`W` which is exact on
+an open subset $`U \le W`, and let $`K \subseteq U` be closed in {lean}`W`. Then there is a smooth
+{lean}`k`-form $`\mu` on {lean}`W`, vanishing near every point of {lean}`W` outside {lean}`U`, with
+$`d\mu = \eta` near {lean}`K`. So $`\eta - d\mu` vanishes near {lean}`K` and differs from {lean}`η`
+by an exact form. -/
 theorem exists_eventuallyEq_mextDerivₗ {K : Set W} (hK : IsClosed K)
     (hKU : ∀ x ∈ K, (x : M) ∈ U) {k : ℕ} {η : SmoothForm I W ℝ (k + 1)}
     (hη : SmoothForm.mpullback (Opens.inclusion h) (contMDiff_inclusion h) η ∈
@@ -93,11 +97,11 @@ theorem exists_eventuallyEq_mextDerivₗ {K : Set W} (hK : IsClosed K)
   rw [mextDerivₗ_apply]
   exact mextDeriv_extendByZero_smul_apply_of_eventuallyEq_one h hρU hθ hx
 
-/-- **Relative primitives of closed forms.** Let `U ≤ W` be an open subset without de Rham
-cohomology in degree `k + 1` and `η` a smooth `(k + 1)`-form on `W` which is closed on `U`; in
-degree one, `U` may for instance be simply connected. For every `K ⊆ U` closed in `W` there is a
-smooth `k`-form `μ` on `W`, vanishing near every point of `W` outside `U`, with `dμ = η` near
-`K`. -/
+/-- *Relative primitives of closed forms.* Let $`U \le W` be an open subset without de Rham
+cohomology in degree $`k + 1` and {lean}`η` a smooth $`(k + 1)`-form on {lean}`W` which is closed on
+{lean}`U`; in degree one, {lean}`U` may for instance be simply connected. For every $`K \subseteq U`
+closed in {lean}`W` there is a smooth {lean}`k`-form $`\mu` on {lean}`W`, vanishing near every point
+of {lean}`W` outside {lean}`U`, with $`d\mu = \eta` near {lean}`K`. -/
 theorem exists_eventuallyEq_mextDerivₗ_of_subsingleton_deRhamCohomology {k : ℕ}
     (hU : Subsingleton (deRhamCohomology I U (k + 1))) {K : Set W} (hK : IsClosed K)
     (hKU : ∀ x ∈ K, (x : M) ∈ U) {η : SmoothForm I W ℝ (k + 1)}
@@ -108,11 +112,11 @@ theorem exists_eventuallyEq_mextDerivₗ_of_subsingleton_deRhamCohomology {k : �
   exists_eventuallyEq_mextDerivₗ h hK hKU <|
     (deRhamCohomology.mk_eq_zero_iff I (k + 1) ⟨_, hη⟩).mp (hU.elim _ _)
 
-/-- **Relative primitives of forms closed on an open subset.** Let `U` be an open subset of `M`
-without de Rham cohomology in degree `k + 1` and `η` a smooth `(k + 1)`-form on `M` whose exterior
-derivative vanishes at every point of `U`. For every closed `K ⊆ U` there is a smooth `k`-form `μ`
-on `M` with `dμ = η` near `K`. So `η - dμ` vanishes near `K` and differs from `η` by an exact
-form. -/
+/-- *Relative primitives of forms closed on an open subset.* Let {lean}`U` be an open subset of
+{lean}`M` without de Rham cohomology in degree $`k + 1` and {lean}`η` a smooth $`(k + 1)`-form on
+{lean}`M` whose exterior derivative vanishes at every point of {lean}`U`. For every closed
+$`K \subseteq U` there is a smooth {lean}`k`-form $`\mu` on {lean}`M` with $`d\mu = \eta` near
+{lean}`K`. So $`\eta - d\mu` vanishes near {lean}`K` and differs from {lean}`η` by an exact form. -/
 theorem exists_eventuallyEq_mextDerivₗ_of_forall_mem_mextDeriv_eq_zero {U : Opens M} {k : ℕ}
     (hU : Subsingleton (deRhamCohomology I U (k + 1))) {K : Set M} (hK : IsClosed K)
     (hKU : K ⊆ U) {η : SmoothForm I M ℝ (k + 1)} (hη : ∀ x ∈ U, mextDeriv η.val x = 0) :

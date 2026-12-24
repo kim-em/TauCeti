@@ -8,46 +8,51 @@ module
 public import TauCeti.Geometry.Manifold.DifferentialForm.Gauge.Curvature
 public import TauCeti.Geometry.Manifold.DifferentialForm.Integration.BoundarylessStokes
 import TauCeti.Geometry.Manifold.DifferentialForm.Wedge.Smooth.Derivation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The graded Leibniz rules of the covariant exterior derivative
 
-Let `A` be a `𝔨`-valued `1`-form, the connection `d + A` of a trivial principal bundle, with the
-bracket of `𝔨` given by a continuous bilinear map `β`, and let
-`d_A α = dα + [A ∧ α]` be its covariant exterior derivative on `𝔨`-valued forms of every degree
-(`TauCeti.gaugeCovariantExtDeriv`). For a `k`-form `α` and an `l`-form `ψ` this file proves:
+Let $`A` be a $`\mathfrak{k}`-valued $`1`-form, the connection $`d + A` of a trivial principal
+bundle, with the bracket of $`\mathfrak{k}` given by a continuous bilinear map $`\beta`, and let
+$`d_A \alpha = d\alpha + [A \land \alpha]` be its covariant exterior derivative on
+$`\mathfrak{k}`-valued forms of every degree ({name}`TauCeti.gaugeCovariantExtDeriv`). For a
+$`k`-form $`\alpha` and an $`l`-form $`\psi` this file proves:
 
-* **the graded Leibniz rule for a pairing**: if `μ : 𝔨 × 𝔨 → F` is a pairing on which a bilinear
-  action `γ` of `𝔨` on `F` acts through the bracket by derivations,
-  `γ a (μ u w) = μ ([a, u], w) + μ (u, [a, w])`, then the induced covariant derivative
-  `d + γ (A ∧ ·)` of the `F`-valued form `μ (α ∧ ψ)` is
-  `μ (d_A α ∧ ψ) + (-1) ^ k μ (α ∧ d_A ψ)`
-  (`TauCeti.mextDerivₗ_wedgeWith_add_cast_wedgeWith`);
-* **the graded Leibniz rule for the bracket**: for a bracket satisfying the Jacobi identity,
-  `d_A [α ∧ ψ] = [d_A α ∧ ψ] + (-1) ^ k [α ∧ d_A ψ]`
-  (`TauCeti.gaugeCovariantExtDeriv_wedgeWith`);
-* **the paired Leibniz rule**: for an `ad`-invariant real pairing `B`,
-  `B ([a, u], w) + B (u, [a, w]) = 0`, the real form `B (α ∧ ψ)` has
-  `d B (α ∧ ψ) = B (d_A α ∧ ψ) + (-1) ^ k B (α ∧ d_A ψ)`
-  (`TauCeti.mextDerivₗ_wedgeWith_of_invariant`);
-* **integration by parts**: on a closed oriented manifold of dimension `k + l + 1`,
-  `∫ B (d_A α ∧ ψ) = (-1) ^ (k + 1) ∫ B (α ∧ d_A ψ)`
-  (`TauCeti.integralTopFormₗ_wedgeWith_gaugeCovariantExtDeriv`). For a function `α` and an
-  `(n - 1)`-form `ψ` this reads `∫ B (d_A α ∧ ψ) = -∫ B (α ∧ d_A ψ)`.
+* *the graded Leibniz rule for a pairing*: if $`\mu : \mathfrak{k} \times \mathfrak{k} \to F` is a
+  pairing on which a bilinear action $`\gamma` of $`\mathfrak{k}` on $`F` acts through the bracket
+  by derivations, $`\gamma(a, \mu(u, w)) = \mu([a, u], w) + \mu(u, [a, w])`, then the induced
+  covariant derivative $`d + \gamma (A \land \cdot)` of the $`F`-valued form
+  $`\mu (\alpha \land \psi)` is $`\mu (d_A \alpha \land \psi) + (-1)^k \mu (\alpha \land d_A \psi)`
+  ({forward}`TauCeti.mextDerivₗ_wedgeWith_add_cast_wedgeWith`);
+* *the graded Leibniz rule for the bracket*: for a bracket satisfying the Jacobi identity,
+  $`d_A [\alpha \land \psi] = [d_A \alpha \land \psi] + (-1)^k [\alpha \land d_A \psi]`
+  ({forward}`TauCeti.gaugeCovariantExtDeriv_wedgeWith`);
+* *the paired Leibniz rule*: for an $`\operatorname{ad}`-invariant real pairing $`B`,
+  $`B([a, u], w) + B(u, [a, w]) = 0`, the real form $`B (\alpha \land \psi)` has
+  $`d B (\alpha \land \psi) = B (d_A \alpha \land \psi) + (-1)^k B (\alpha \land d_A \psi)`
+  ({forward}`TauCeti.mextDerivₗ_wedgeWith_of_invariant`);
+* *integration by parts*: on a closed oriented manifold of dimension $`k + l + 1`,
+  $`\int B(d_A \alpha \land \psi) = (-1)^{k + 1} \int B(\alpha \land d_A \psi)`
+  ({forward}`TauCeti.integralTopFormₗ_wedgeWith_gaugeCovariantExtDeriv`). For a function $`\alpha`
+  and an $`(n - 1)`-form $`\psi` this reads
+  $`\int B(d_A \alpha \land \psi) = -\int B(\alpha \land d_A \psi)`.
 
-In each identity the wedges on the right have degrees `k + 1 + l` and `k + (l + 1)`; they are
-transported to the degree `k + l + 1` of the left side, as in the Leibniz rule
-`TauCeti.SmoothForm.mextDerivₗ_wedgeWith` of the exterior derivative. The bracket terms are
-handled by `TauCeti.SmoothForm.wedgeWith_wedgeWith_of_derivation`: wedging with `A` along an
-action by derivations is a derivation of degree `1`. The case of a `1`-form and a function of the
-paired rule, written with `-d_A ξ` for a symmetric `B`, is
-`TauCeti.wedgeWith_gaugeCovariantExtDeriv`.
+In each identity the wedges on the right have degrees $`k + 1 + l` and $`k + (l + 1)`; they are
+transported to the degree $`k + l + 1` of the left side, as in the Leibniz rule
+{name}`TauCeti.SmoothForm.mextDerivₗ_wedgeWith` of the exterior derivative. The bracket terms are
+handled by {name}`TauCeti.SmoothForm.wedgeWith_wedgeWith_of_derivation`: wedging with $`A` along an
+action by derivations is a derivation of degree $`1`. The case of a $`1`-form and a function of the
+paired rule, written with $`-d_A \xi` for a symmetric $`B`, is
+{forward}`TauCeti.wedgeWith_gaugeCovariantExtDeriv`.
 
 ## References
 
-* I. Kolář, P. W. Michor, J. Slovák, *Natural operations in differential geometry*, Springer
+* I. Kolář, P. W. Michor, J. Slovák, _Natural operations in differential geometry_, Springer
   (1993), §§11.5 and 11.13.
-* D. S. Freed, *Classical Chern–Simons theory, part 1*, Adv. Math. 113 (1995), §1.
+* D. S. Freed, _Classical Chern–Simons theory, part 1_, Adv. Math. 113 (1995), §1.
 -/
 
 public section
@@ -68,11 +73,13 @@ section Leibniz
 
 variable [IsManifold I 2 M]
 
-/-- **The graded Leibniz rule for a pairing.** Let `γ` be a bilinear action of `𝔨` on `F` under
-which every `γ a` acts on the pairing `μ` through the bracket by derivations,
-`γ a (μ u w) = μ ([a, u], w) + μ (u, [a, w])`. Then for a `𝔨`-valued `k`-form `α` and `l`-form
-`ψ`, the induced covariant derivative `d + γ (A ∧ ·)` of `μ (α ∧ ψ)` is
-`μ (d_A α ∧ ψ) + (-1) ^ k μ (α ∧ d_A ψ)`, all terms transported to degree `k + l + 1`. -/
+/-- *The graded Leibniz rule for a pairing.* Let {lean}`γ` be a bilinear action of {lean}`𝔨` on
+{lean}`F` under which every $`\gamma a` acts on the pairing {lean}`μ` through the bracket by
+derivations, $`\gamma(a, \mu(u, w)) = \mu([a, u], w) + \mu(u, [a, w])`. Then for a {lean}`𝔨`-valued
+{lean}`k`-form {lean}`α` and {lean}`l`-form {lean}`ψ`, the induced covariant derivative
+$`d + \gamma (A \land \cdot)` of $`\mu (\alpha \land \psi)` is
+$`\mu (d_A \alpha \land \psi) + (-1)^k \mu (\alpha \land d_A \psi)`, all terms transported to degree
+$`k + l + 1`. -/
 theorem mextDerivₗ_wedgeWith_add_cast_wedgeWith (γ : 𝔨 →L[ℝ] F →L[ℝ] F)
     (μ : 𝔨 →L[ℝ] 𝔨 →L[ℝ] F) (h : ∀ a u w, γ a (μ u w) = μ (β a u) w + μ u (β a w))
     (A : SmoothForm I M 𝔨 1) (α : SmoothForm I M 𝔨 k) (ψ : SmoothForm I M 𝔨 l) :
@@ -96,11 +103,11 @@ theorem mextDerivₗ_wedgeWith_add_cast_wedgeWith (γ : 𝔨 →L[ℝ] F →L[�
     Fin.cast_cast, one_mul]
   abel
 
-/-- **The graded Leibniz rule for the bracket.** For a bracket satisfying the Jacobi identity in
-the form `[a, [u, w]] = [[a, u], w] + [u, [a, w]]`, the covariant exterior derivative of the
-bracket of a `𝔨`-valued `k`-form `α` and `l`-form `ψ` is
-`d_A [α ∧ ψ] = [d_A α ∧ ψ] + (-1) ^ k [α ∧ d_A ψ]`, the terms on the right transported from
-degrees `k + 1 + l` and `k + (l + 1)` to degree `k + l + 1`. -/
+/-- *The graded Leibniz rule for the bracket.* For a bracket satisfying the Jacobi identity in the
+form $`[a, [u, w]] = [[a, u], w] + [u, [a, w]]`, the covariant exterior derivative of the bracket of
+a {lean}`𝔨`-valued {lean}`k`-form {lean}`α` and {lean}`l`-form {lean}`ψ` is
+$`d_A [\alpha \land \psi] = [d_A \alpha \land \psi] + (-1)^k [\alpha \land d_A \psi]`, the terms on
+the right transported from degrees $`k + 1 + l` and $`k + (l + 1)` to degree $`k + l + 1`. -/
 theorem gaugeCovariantExtDeriv_wedgeWith
     (hJ : ∀ a b c, β a (β b c) = β (β a b) c + β b (β a c)) (A : SmoothForm I M 𝔨 1)
     (α : SmoothForm I M 𝔨 k) (ψ : SmoothForm I M 𝔨 l) :
@@ -114,10 +121,11 @@ theorem gaugeCovariantExtDeriv_wedgeWith
   rw [gaugeCovariantExtDeriv_def]
   exact mextDerivₗ_wedgeWith_add_cast_wedgeWith β β β hJ A α ψ
 
-/-- **The paired Leibniz rule.** For a real pairing `B` invariant under the bracket,
-`B ([a, u], w) + B (u, [a, w]) = 0`, the exterior derivative of the real form `B (α ∧ ψ)` of a
-`𝔨`-valued `k`-form `α` and `l`-form `ψ` is `B (d_A α ∧ ψ) + (-1) ^ k B (α ∧ d_A ψ)`, the terms
-transported from degrees `k + 1 + l` and `k + (l + 1)` to degree `k + l + 1`. -/
+/-- *The paired Leibniz rule.* For a real pairing {lean}`B` invariant under the bracket,
+$`B([a, u], w) + B(u, [a, w]) = 0`, the exterior derivative of the real form
+$`B (\alpha \land \psi)` of a {lean}`𝔨`-valued {lean}`k`-form {lean}`α` and {lean}`l`-form {lean}`ψ`
+is $`B (d_A \alpha \land \psi) + (-1)^k B (\alpha \land d_A \psi)`, the terms transported from
+degrees $`k + 1 + l` and $`k + (l + 1)` to degree $`k + l + 1`. -/
 theorem mextDerivₗ_wedgeWith_of_invariant (B : 𝔨 →L[ℝ] 𝔨 →L[ℝ] ℝ)
     (hB : ∀ a u w, B (β a u) w + B u (β a w) = 0) (A : SmoothForm I M 𝔨 1)
     (α : SmoothForm I M 𝔨 k) (ψ : SmoothForm I M 𝔨 l) :
@@ -136,11 +144,12 @@ theorem mextDerivₗ_wedgeWith_of_invariant (B : 𝔨 →L[ℝ] 𝔨 →L[ℝ] �
       simp [RoughForm.wedgeWith_apply]
   rwa [h0, map_zero, add_zero] at h
 
-/-- **The covariant Leibniz rule for a pairing.** For an `ad`-invariant symmetric bilinear form
-`B` and a skew-symmetric bracket, `B(d_A b, ξ) = d B(b, ξ) + B(-d_A ξ ∧ b)` for a `𝔨`-valued
-one-form `b` and a `𝔨`-valued function `ξ`: the case `k = 1`, `l = 0` of
-`TauCeti.mextDerivₗ_wedgeWith_of_invariant`, with the last wedge swapped by the
-symmetry of `B`. -/
+/-- *The covariant Leibniz rule for a pairing.* For an $`\operatorname{ad}`-invariant symmetric
+bilinear form {lean}`B` and a skew-symmetric bracket,
+$`B(d_A b, \xi) = d B(b, \xi) + B(-d_A \xi \land b)` for a {lean}`𝔨`-valued one-form {lean}`b` and a
+{lean}`𝔨`-valued function {lean}`ξ`: the case $`k = 1`, $`l = 0` of
+{name}`TauCeti.mextDerivₗ_wedgeWith_of_invariant`, with the last wedge swapped by the symmetry of
+{lean}`B`. -/
 theorem wedgeWith_gaugeCovariantExtDeriv (B : 𝔨 →L[ℝ] 𝔨 →L[ℝ] ℝ) (hB : ∀ u v, B u v = B v u)
     (hBβ : ∀ u v w, B (β u v) w = B u (β v w)) (hβ : ∀ a b, β a b = -β b a)
     (A b : SmoothForm I M 𝔨 1) (ξ : SmoothForm I M 𝔨 0) :
@@ -162,11 +171,12 @@ section Integral
 variable [FiniteDimensional ℝ E] [IsManifold I ∞ M] [T2Space M] [CompactSpace M]
   [BoundarylessManifold I M]
 
-/-- **Integration by parts for the covariant exterior derivative.** On a closed oriented manifold
-of dimension `k + l + 1`, for a real pairing `B` invariant under the bracket,
-`B ([a, u], w) + B (u, [a, w]) = 0`, and `𝔨`-valued forms `α` of degree `k` and `ψ` of degree `l`,
-`∫ B (d_A α ∧ ψ) = (-1) ^ (k + 1) ∫ B (α ∧ d_A ψ)`, both integrands transported to degree
-`k + l + 1`. -/
+/-- *Integration by parts for the covariant exterior derivative.* On a closed oriented manifold of
+dimension $`k + l + 1`, for a real pairing {lean}`B` invariant under the bracket,
+$`B([a, u], w) + B(u, [a, w]) = 0`, and {lean}`𝔨`-valued forms {lean}`α` of degree {lean}`k` and
+{lean}`ψ` of degree {lean}`l`,
+$`\int B(d_A \alpha \land \psi) = (-1)^{k + 1} \int B(\alpha \land d_A \psi)`, both integrands
+transported to degree $`k + l + 1`. -/
 theorem integralTopFormₗ_wedgeWith_gaugeCovariantExtDeriv (B : 𝔨 →L[ℝ] 𝔨 →L[ℝ] ℝ)
     (hB : ∀ a u w, B (β a u) w + B u (β a w) = 0)
     (o : Manifold.Orientation I M (Fin (k + l + 1))) (A : SmoothForm I M 𝔨 1)

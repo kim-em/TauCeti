@@ -9,36 +9,41 @@ public import TauCeti.Analysis.Calculus.DifferentialForm.Poincare
 public import TauCeti.Geometry.Manifold.DifferentialForm.HomotopyOperator
 public import TauCeti.Geometry.Manifold.VectorBundle.Tangent.OpensModelSpace
 import TauCeti.Geometry.Manifold.DifferentialForm.Pullback.Smooth
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The homotopy operator of a straight-line contraction
 
-Let `U` be an open subset of a real normed space `V`, star-shaped about a point `a`. The
-straight-line contraction `H (p, t) = a + t • (p - a)` (`StarConvex.opensContraction`) is a
-smooth map `U × [0, 1] → U` from the constant map at `a` to the identity. For a closed `C¹`
-`(k + 1)`-form `ω` on `U` with values in a Banach space, the homotopy operator `h` of the cylinder
-applied to `H^* ω` is therefore a primitive of `ω`. This file computes `h (H^* ω)` in coordinates
-for any `(k + 1)`-form `ω` on `U`: it is the flat Poincaré homotopy operator centred at `a`,
-`(h (H^* ω))_p (v₁, …, v_k) = ∫₀¹ t ^ k ω_{a + t (p - a)} (p - a, v₁, …, v_k) dt`,
-evaluated on any ambient representative of `ω`. The operator `h` is defined intrinsically, by
+Let $`U` be an open subset of a real normed space $`V`, star-shaped about a point $`a`. The
+straight-line contraction $`H (p, t) = a + t \cdot (p - a)` ({name}`StarConvex.opensContraction`) is
+a smooth map $`U \times [0, 1] \to U` from the constant map at $`a` to the identity. For a closed
+$`C^1` $`(k + 1)`-form $`\omega` on $`U` with values in a Banach space, the homotopy operator $`h`
+of the cylinder applied to $`H^* \omega` is therefore a primitive of $`\omega`. This file computes
+$`h(H^* \omega)` in coordinates for any $`(k + 1)`-form $`\omega` on $`U`: it is the flat Poincaré
+homotopy operator centred at $`a`,
+$`(h(H^* \omega))_p(v_1, \ldots, v_k) = \int_0^1 t^k \, \omega_{a + t (p - a)}(p - a, v_1, \ldots, v_k) \, dt`,
+evaluated on any ambient representative of $`\omega`. The operator $`h` is defined intrinsically, by
 contracting with the time vector of the cylinder and integrating; the comparison pins it to the
 explicit radial formula.
 
 ## Main results
 
-* `TauCeti.homotopyOperator_mpullback_opensContraction_apply_eq_poincareHomotopy`: `h (H^* ω)`
-  is the flat Poincaré homotopy operator `TauCeti.poincareHomotopy a` of any ambient
-  representative of `ω`.
-* `TauCeti.homotopyOperator_mpullback_opensContraction_apply_center_eq_zero`: it vanishes at `a`.
-* `TauCeti.mextDeriv_homotopyOperator_mpullback_opensContraction`: for a closed `C¹` form `ω` of
-  positive degree, `d (h (H^* ω)) = ω`.
+* {forward}`TauCeti.homotopyOperator_mpullback_opensContraction_apply_eq_poincareHomotopy`:
+  $`h(H^* \omega)` is the flat Poincaré homotopy operator {forward}`TauCeti.poincareHomotopy`
+  applied to $`a` of any ambient representative of $`\omega`.
+* {forward}`TauCeti.homotopyOperator_mpullback_opensContraction_apply_center_eq_zero`: it vanishes
+  at $`a`.
+* {forward}`TauCeti.mextDeriv_homotopyOperator_mpullback_opensContraction`: for a closed $`C^1` form
+  $`\omega` of positive degree, $`d(h(H^* \omega)) = \omega`.
 
 The straight-line contraction itself, with its smoothness and derivative, is in
-`TauCeti.Geometry.Manifold.VectorBundle.Tangent.OpensModelSpace`.
+{module}`TauCeti.Geometry.Manifold.VectorBundle.Tangent.OpensModelSpace`.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Theorem 17.14 (the Poincaré lemma)
+* John M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Theorem 17.14 (the Poincaré lemma)
   and the homotopy operator of Chapter 17, section Homotopy Invariance.
 -/
 
@@ -54,12 +59,12 @@ namespace TauCeti
 variable {V F : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [NormedAddCommGroup F]
   [NormedSpace ℝ F] {U : Opens V} {a : V} (hU : StarConvex ℝ a (U : Set V)) {k : ℕ}
 
-/-- **The homotopy operator of a straight-line contraction is the Poincaré homotopy operator.**
-For an open set `U` star-shaped about `a`, a `(k + 1)`-form `ω` on `U` and any ambient
-representative `ω₀` of `ω`, the homotopy operator of the pullback of `ω` along the straight-line
-contraction `H (p, t) = a + t • (p - a)` is, at every point `p` of `U`,
-`∫₀¹ t ^ k ω₀ (a + t (p - a)) (p - a, ·) dt`, the flat Poincaré homotopy operator centred at
-`a`. -/
+/-- *The homotopy operator of a straight-line contraction is the Poincaré homotopy operator.* For an
+open set {lean}`U` star-shaped about {lean}`a`, a $`(k + 1)`-form {lean}`ω` on {lean}`U` and any
+ambient representative {lean}`ω₀` of {lean}`ω`, the homotopy operator of the pullback of {lean}`ω`
+along the straight-line contraction $`H (p, t) = a + t \cdot (p - a)` is, at every point {lean}`p`
+of {lean}`U`, $`\int_0^1 t^k \, \omega_0(a + t (p - a))(p - a, \cdot) \, dt`, the flat Poincaré
+homotopy operator centred at {lean}`a`. -/
 theorem homotopyOperator_mpullback_opensContraction_apply_eq_poincareHomotopy
     {ω : RoughForm 𝓘(ℝ, V) U F (k + 1)} {ω₀ : V → V [⋀^Fin (k + 1)]→L[ℝ] F}
     (hω₀ : ∀ x : U, ω x = ω₀ x) (p : U) :
@@ -111,10 +116,10 @@ theorem homotopyOperator_mpullback_opensContraction_apply_center_eq_zero (ha : a
       0 :=
   homotopyOperator_mpullback_apply_eq_zero (hU.opensContraction_center ha) ω
 
-/-- **The Poincaré lemma on a star-shaped open set, through the homotopy operator.** For a closed
-`C¹` form `ω` of positive degree on an open set `U` star-shaped about `a`, with values in a Banach
-space, the homotopy operator of its pullback along the straight-line contraction is a primitive:
-`d (h (H^* ω)) = ω`. -/
+/-- *The Poincaré lemma on a star-shaped open set, through the homotopy operator.* For a closed
+$`C^1` form {lean}`ω` of positive degree on an open set {lean}`U` star-shaped about {lean}`a`, with
+values in a Banach space, the homotopy operator of its pullback along the straight-line contraction
+is a primitive: $`d(h(H^* \omega)) = \omega`. -/
 theorem mextDeriv_homotopyOperator_mpullback_opensContraction [CompleteSpace F]
     {ω : RoughForm 𝓘(ℝ, V) U F (k + 1)} (hω : IsSmoothForm 𝓘(ℝ, V) 1 ω)
     (hclosed : mextDeriv ω = 0) :

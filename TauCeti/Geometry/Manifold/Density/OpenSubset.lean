@@ -7,43 +7,47 @@ module
 
 public import TauCeti.Geometry.Manifold.Density.Integral
 import TauCeti.Geometry.Manifold.MFDeriv.Opens
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrals of densities over open subsets
 
-An open subset `U` of a manifold `M` is a manifold with the same model, whose tangent space at
-`x ∈ U` is that of `M`. So a rough density `μ` on `M` restricts to a rough density `μ|_U` on `U`
-(`TauCeti.RoughDensity.restrict`), with the same value at each point. The preferred charts of `U`
-are those of `M` cut down to `U`, so the chart coefficients of `μ|_U` are those of `μ` as soon as
-`μ` vanishes off `U` (`TauCeti.RoughDensity.inChartAt_restrict`). Consequently, a density whose
-closed support lies in `U` has the same integral over `U` as over `M`, and is integrable over one
-exactly when it is integrable over the other:
+An open subset $`U` of a manifold $`M` is a manifold with the same model, whose tangent space at
+$`x \in U` is that of $`M`. So a rough density $`\mu` on $`M` restricts to a rough density $`\mu|_U`
+on $`U` ({forward}`TauCeti.RoughDensity.restrict`), with the same value at each point. The preferred
+charts of $`U` are those of $`M` cut down to $`U`, so the chart coefficients of $`\mu|_U` are those
+of $`\mu` as soon as $`\mu` vanishes off $`U` ({forward}`TauCeti.RoughDensity.inChartAt_restrict`).
+Consequently, a density whose closed support lies in $`U` has the same integral over $`U` as over
+$`M`, and is integrable over one exactly when it is integrable over the other:
 
-`∫_U μ|_U = ∫_M μ`
+$`\int_U \mu|_U = \int_M \mu`
 
-(`TauCeti.RoughDensity.integralDensity_restrict`,
-`TauCeti.RoughDensity.integrableDensity_restrict_iff`). No metric, measure or orientation is
-involved. This is the density counterpart of `TauCeti.integralTopForm_mpullback_subtypeVal` for
-top forms, and it lets integration by parts against densities, such as the defining identity of a
-density transpose, be localized to open subsets.
+({forward}`TauCeti.RoughDensity.integralDensity_restrict`,
+{forward}`TauCeti.RoughDensity.integrableDensity_restrict_iff`). No metric, measure or orientation
+is involved. This is the density counterpart of
+{name (scope := "TauCeti.Geometry.Manifold.DifferentialForm.Integration.OpenSubset")}`TauCeti.integralTopForm_mpullback_subtypeVal`
+for top forms, and it lets integration by parts against densities, such as the defining identity of
+a density transpose, be localized to open subsets.
 
 ## Main definitions
 
-* `TauCeti.RoughDensity.restrict`: the restriction of a rough density to an open subset.
+* {forward}`TauCeti.RoughDensity.restrict`: the restriction of a rough density to an open subset.
 
 ## Main results
 
-* `TauCeti.RoughDensity.inChartAt_restrict`: the chart coefficients of `μ|_U` are those of `μ`
-  when `μ` vanishes off `U`.
-* `TauCeti.RoughDensity.integrableDensity_restrict_iff`,
-  `TauCeti.RoughDensity.integralDensity_restrict`: for `μ` with closed support in `U`, `μ|_U` is
-  integrable exactly when `μ` is, and `∫_U μ|_U = ∫_M μ`.
-* `TauCeti.RoughDensity.integralDensity_eq_of_forall_eq`: the same for a density on `U` given
-  pointwise as the values of `μ`.
+* {forward}`TauCeti.RoughDensity.inChartAt_restrict`: the chart coefficients of $`\mu|_U` are those
+  of $`\mu` when $`\mu` vanishes off $`U`.
+* {forward}`TauCeti.RoughDensity.integrableDensity_restrict_iff`,
+  {forward}`TauCeti.RoughDensity.integralDensity_restrict`: for $`\mu` with closed support in $`U`,
+  $`\mu|_U` is integrable exactly when $`\mu` is, and $`\int_U \mu|_U = \int_M \mu`.
+* {forward}`TauCeti.RoughDensity.integralDensity_eq_of_forall_eq`: the same for a density on $`U`
+  given pointwise as the values of $`\mu`.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, second edition, Springer, 2013, Chapter 16
+* J. M. Lee, _Introduction to Smooth Manifolds_, second edition, Springer, 2013, Chapter 16
   (densities and their integrals).
 -/
 
@@ -59,15 +63,15 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
 
 namespace TauCeti.RoughDensity
 
-/-- The restriction `μ|_U` of a rough density `μ` on `M` to an open subset `U`: at `x ∈ U` it is the
-density `μ x` on the tangent space `T_x U = T_x M`. -/
+/-- The restriction $`\mu|_U` of a rough density {lean}`μ` on {lean}`M` to an open subset {lean}`U`:
+at $`x \in U` it is the density {lean}`μ x` on the tangent space $`T_x U = T_x M`. -/
 def restrict (μ : RoughDensity I M m) (U : Opens M) : RoughDensity I U m := fun x ↦ μ x
 
 @[simp]
 theorem restrict_apply (μ : RoughDensity I M m) (U : Opens M) (x : U) : μ.restrict U x = μ x :=
   (rfl)
 
-/-- The closed support of `μ|_U` is the trace on `U` of the closed support of `μ`. -/
+/-- The closed support of $`\mu|_U` is the trace on {lean}`U` of the closed support of {lean}`μ`. -/
 theorem tsupport_restrict (μ : RoughDensity I M m) (U : Opens M) :
     _root_.tsupport (α := Density E m) (μ.restrict U) =
       (↑) ⁻¹' _root_.tsupport (α := Density E m) μ := by
@@ -76,9 +80,9 @@ theorem tsupport_restrict (μ : RoughDensity I M m) (U : Opens M) :
   -- `μ|_U` is `μ ∘ (↑)` as a function to `Density E m`, so its support is the preimage.
   rfl
 
-/-- **Chart coefficients of a restriction.** If `μ` vanishes off the open subset `U`, then in the
-preferred chart of `U` at `α` the coefficient of `μ|_U` is the coefficient of `μ` in the preferred
-chart of `M` at `α`. -/
+/-- *Chart coefficients of a restriction.* If {lean}`μ` vanishes off the open subset {lean}`U`, then
+in the preferred chart of {lean}`U` at {lean}`α` the coefficient of $`\mu|_U` is the coefficient of
+{lean}`μ` in the preferred chart of {lean}`M` at {lean}`α`. -/
 theorem inChartAt_restrict [IsManifold I 1 M] (μ : RoughDensity I M m) {U : Opens M}
     (hμ : {x | μ x ≠ 0} ⊆ U) (b : Module.Basis (Fin m) ℝ E) (α : U) :
     (μ.restrict U).inChartAt b α = μ.inChartAt b α := by
@@ -99,13 +103,13 @@ theorem inChartAt_restrict [IsManifold I 1 M] (μ : RoughDensity I M m) {U : Ope
       exact hy (by rw [U.extChartAt_target_eq]; exact ⟨hyM, hμ h⟩)
     · exact (inChartAt_of_notMem_target μ b (α : M) hyM).symm
 
-/-- A density whose closed support lies in `U` vanishes off `U`. -/
+/-- A density whose closed support lies in {lean}`U` vanishes off {lean}`U`. -/
 private theorem setOf_ne_zero_subset {μ : RoughDensity I M m} {U : Opens M}
     (hμ : _root_.tsupport (α := Density E m) μ ⊆ U) : {x | μ x ≠ 0} ⊆ U :=
   (subset_tsupport (α := Density E m) μ).trans hμ
 
-/-- **Integrability over an open subset.** A density whose closed support lies in the open subset
-`U` is integrable over `U` exactly when it is integrable over `M`. -/
+/-- *Integrability over an open subset.* A density whose closed support lies in the open subset
+{lean}`U` is integrable over {lean}`U` exactly when it is integrable over {lean}`M`. -/
 theorem integrableDensity_restrict_iff [IsManifold I 1 M] {μ : RoughDensity I M m} {U : Opens M}
     (hμ : _root_.tsupport (α := Density E m) μ ⊆ U) :
     IntegrableDensity (μ.restrict U) ↔ IntegrableDensity μ := by
@@ -130,8 +134,8 @@ theorem integrableDensity_restrict_iff [IsManifold I 1 M] {μ : RoughDensity I M
   simpa only [extChartAt_source] using
     (U.mem_extChartAt_source_iff (I := I) x y).1 (by rwa [extChartAt_source])
 
-/-- **Integration over an open subset.** The integral over `M` of a density whose closed support
-lies in the open subset `U` is its integral over `U`: `∫_U μ|_U = ∫_M μ`. -/
+/-- *Integration over an open subset.* The integral over {lean}`M` of a density whose closed support
+lies in the open subset {lean}`U` is its integral over {lean}`U`: $`\int_U \mu|_U = \int_M \mu`. -/
 theorem integralDensity_restrict [IsManifold I 1 M] {μ : RoughDensity I M m} {U : Opens M}
     (hμ : _root_.tsupport (α := Density E m) μ ⊆ U) :
     integralDensity (μ.restrict U) = integralDensity μ := by
@@ -176,8 +180,8 @@ theorem integralDensity_restrict [IsManifold I 1 M] {μ : RoughDensity I M m} {U
       (show μ.restrict U ⟨y, hyU⟩ ≠ 0 from hy)))
     exact mem_iUnion.2 ⟨i, ⟨y, hyU⟩, hi, rfl⟩
 
-/-- A density on `U` that agrees at every point with a density `μ` on `M` whose closed support lies
-in `U` has the integral of `μ`. -/
+/-- A density on {lean}`U` that agrees at every point with a density {lean}`μ` on {lean}`M` whose
+closed support lies in {lean}`U` has the integral of {lean}`μ`. -/
 theorem integralDensity_eq_of_forall_eq [IsManifold I 1 M] {μ : RoughDensity I M m}
     {U : Opens M} (hμ : _root_.tsupport (α := Density E m) μ ⊆ U) {ν : RoughDensity I U m}
     (h : ∀ x, ν x = μ x) : integralDensity ν = integralDensity μ := by

@@ -10,57 +10,63 @@ public import TauCeti.Geometry.Manifold.Algebra.VanishingIdeal.Pow
 import TauCeti.Analysis.Calculus.LocalOperator
 import TauCeti.Geometry.Manifold.Algebra.SmoothFunctions
 import TauCeti.Geometry.Manifold.ContMDiffMap.ExtChartAt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Peetre's theorem on manifolds
 
-Let `M` be a finite-dimensional Hausdorff boundaryless real manifold and `P` a linear map from the
-smooth functions `M → ℝ` to functions `M → G`. Suppose that on an open set `U` the operator `P` is
-*local*, that is `(P f) x = 0` whenever `f` vanishes on a neighbourhood of `x ∈ U`, and that every
-`P f` is continuous on `U`. No continuity of `P` itself is assumed. Peetre's theorem says that `P`
-then has locally finite order: for every compact `K ⊆ U` there is `r` such that `(P f) x = 0`
-whenever `x ∈ K` and `f` lies in the `(r + 1)`-st power of the ideal `I_x` of smooth functions
-vanishing at `x` (`LinearMap.exists_apply_eq_zero_of_mem_smoothVanishingIdeal_pow`). Equivalently,
-`(P f) x = (P g) x` whenever the chart expressions of `f` and `g` have the same derivatives of
-order at most `r` at `x`, that is, whenever `f` and `g` have the same `r`-jet at `x`
-(`LinearMap.exists_apply_eq_apply_of_iteratedFDeriv_comp_extChartAt_symm_eq`).
+Let $`M` be a finite-dimensional Hausdorff boundaryless real manifold and $`P` a linear map from the
+smooth functions $`M \to \mathbb{R}` to functions $`M \to G`. Suppose that on an open set $`U` the
+operator $`P` is _local_, that is $`P(f)(x) = 0` whenever $`f` vanishes on a neighbourhood of
+$`x \in U`, and that every $`P(f)` is continuous on $`U`. No continuity of $`P` itself is assumed.
+Peetre's theorem says that $`P` then has locally finite order: for every compact $`K \subseteq U`
+there is $`r` such that $`P(f)(x) = 0` whenever $`x \in K` and $`f` lies in the $`(r + 1)`-st power
+of the ideal $`I_x` of smooth functions vanishing at $`x`
+({forward}`LinearMap.exists_apply_eq_zero_of_mem_smoothVanishingIdeal_pow`)). Equivalently,
+$`P(f)(x) = P(g)(x)` whenever the chart expressions of $`f` and $`g` have the same derivatives of
+order at most $`r` at $`x`, that is, whenever $`f` and $`g` have the same $`r`-jet at $`x`
+({forward}`LinearMap.exists_apply_eq_apply_of_iteratedFDeriv_comp_extChartAt_symm_eq`).
 
 The proof reduces to the Euclidean theorem
-`LinearMap.exists_apply_eq_zero_of_iteratedFDeriv_eq_zero`. Near a point `x₀ ∈ U`, a smooth
-function `g` on the model space becomes the smooth function `y ↦ β y • g (φ y)` on `M`, where
-`φ = extChartAt I x₀` and `β` is a bump function at `x₀`; applying `P` and reading the result in
-the chart gives a local operator on the model space. Its finite order near `φ x₀` gives a common
-order at all points of a neighbourhood of `x₀`, and a function in `I_y ^ (r + 1)` has a chart
-expression in `φ` whose `r`-jet vanishes at `φ y`
-(the `_of_mem_source` form of
-`TauCeti.iteratedFDeriv_comp_extChartAt_symm_eq_zero_of_mem_smoothVanishingIdeal_pow`). A finite
-cover of `K` gives the uniform order.
+{name}`LinearMap.exists_apply_eq_zero_of_iteratedFDeriv_eq_zero`. Near a point $`x_0 \in U`, a
+smooth function $`g` on the model space becomes the smooth function
+$`y \mapsto \beta(y) \cdot g(\varphi(y))` on $`M`, where
+$`\varphi = \operatorname{extChartAt}(I, x_0)` and $`\beta` is a bump function at $`x_0`; applying
+$`P` and reading the result in the chart gives a local operator on the model space. Its finite order
+near $`\varphi x_0` gives a common order at all points of a neighbourhood of $`x_0`, and a function
+in $`I_y^{r + 1}` has a chart expression in $`\varphi` whose $`r`-jet vanishes at $`\varphi y` (this is
+{name}`TauCeti.iteratedFDeriv_comp_extChartAt_symm_eq_zero_of_mem_smoothVanishingIdeal_pow_of_mem_source`
+(a variant of
+{name}`TauCeti.iteratedFDeriv_comp_extChartAt_symm_eq_zero_of_mem_smoothVanishingIdeal_pow`). A
+finite cover of $`K` gives the uniform order.
 
 On a compact manifold the order is therefore bounded, and the algebraic criterion
-`TauCeti.mem_differentialOperators_iff_forall_apply_mem_smul_top` turns the vanishing on
-`I_x ^ (r + 1)` at every point into the vanishing of all `(r + 1)`-fold commutators with
-multiplication operators. So for compact `M`, a linear endomorphism of `C^∞(M)` is local if
+{name}`TauCeti.mem_differentialOperators_iff_forall_apply_mem_smul_top` turns the vanishing on
+$`I_x^{r + 1}` at every point into the vanishing of all $`(r + 1)`-fold commutators with
+multiplication operators. So for compact $`M`, a linear endomorphism of $`C^{\infty}(M)` is local if
 and only if it is a differential operator of finite order in Grothendieck's sense
-(`LinearMap.exists_mem_differentialOperators_iff_apply_eq_zero_of_eventuallyEq`). On a noncompact
-manifold the order need not be bounded: on a disjoint union of circles, the operator acting by the
-`j`-th derivative on the `j`-th circle is local but has no finite order
-(`AddCircle.sigmaOperator_pow_timeDerivation_notMem_differentialOperators`).
+({forward}`LinearMap.exists_mem_differentialOperators_iff_apply_eq_zero_of_eventuallyEq`). On a
+noncompact manifold the order need not be bounded: on a disjoint union of circles, the operator
+acting by the $`j`-th derivative on the $`j`-th circle is local but has no finite order
+({name (scope := "TauCeti.Geometry.Manifold.DifferentialOperator.Peetre.Sigma")}`AddCircle.sigmaOperator_pow_timeDerivation_notMem_differentialOperators`).
 
 ## Main results
 
-* `LinearMap.exists_apply_eq_zero_of_mem_smoothVanishingIdeal_pow`,
-  `LinearMap.exists_apply_eq_apply_of_iteratedFDeriv_comp_extChartAt_symm_eq`: **Peetre's
-  theorem** on manifolds.
-* `LinearMap.exists_mem_differentialOperators_iff_apply_eq_zero_of_eventuallyEq`: on a compact
-  manifold the local operators on `C^∞(M)` are exactly the differential operators.
+* {forward}`LinearMap.exists_apply_eq_zero_of_mem_smoothVanishingIdeal_pow`,
+  {forward}`LinearMap.exists_apply_eq_apply_of_iteratedFDeriv_comp_extChartAt_symm_eq`: *Peetre's
+  theorem* on manifolds.
+* {forward}`LinearMap.exists_mem_differentialOperators_iff_apply_eq_zero_of_eventuallyEq`: on a
+  compact manifold the local operators on $`C^{\infty}(M)` are exactly the differential operators.
 
 ## References
 
 * J. Peetre, *Réctification à l'article « Une caractérisation abstraite des opérateurs
   différentiels »*, Math. Scand. 8 (1960), 116–120.
-* I. Kolář, P. W. Michor, J. Slovák, *Natural Operations in Differential Geometry*, Springer,
+* I. Kolář, P. W. Michor, J. Slovák, _Natural Operations in Differential Geometry_, Springer,
   1993, Theorem 19.1.
-* A. Grothendieck, *Éléments de géométrie algébrique IV*, Quatrième partie, §16.8.
+* A. Grothendieck, _Éléments de géométrie algébrique IV_, Quatrième partie, §16.8.
 -/
 
 public section
@@ -77,8 +83,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
 
-/-- Multiplication by a bump function `β` at `x₀` turns a smooth function `g` on the model space
-into the smooth function `y ↦ β y • g (extChartAt I x₀ y)` on `M`. -/
+/-- Multiplication by a bump function {lean}`β` at {lean}`x₀` turns a smooth function $`g` on the
+model space into the smooth function
+$`y \mapsto \beta(y) \cdot g(\operatorname{extChartAt}(I, x_0)(y))` on {lean}`M`. -/
 private def chartLift {x₀ : M} (β : SmoothBumpFunction I x₀) :
     C^∞⟮𝓘(ℝ, E), E; ℝ⟯ →ₗ[ℝ] C^∞⟮I, M; ℝ⟯ where
   toFun g := ⟨fun y ↦ β y • g (extChartAt I x₀ y),
@@ -92,8 +99,8 @@ private theorem chartLift_apply {x₀ : M} (β : SmoothBumpFunction I x₀) (g :
 
 variable [BoundarylessManifold I M]
 
-/-- **Peetre's theorem**, local form: near each point `x₀` of `U` there is a common order `r` such
-that `(P f) y = 0` for every `y` near `x₀` and every `f ∈ I_y ^ (r + 1)`. -/
+/-- *Peetre's theorem*, local form: near each point {lean}`x₀` of {lean}`U` there is a common order
+$`r` such that $`P(f)(y) = 0` for every $`y` near {lean}`x₀` and every $`f \in I_y^{r + 1}`. -/
 private theorem exists_mem_nhds_forall_apply_eq_zero (P : C^∞⟮I, M; ℝ⟯ →ₗ[ℝ] M → G)
     {U : Set M} (hU : IsOpen U)
     (hloc : ∀ f : C^∞⟮I, M; ℝ⟯, ∀ x ∈ U, (f : M → ℝ) =ᶠ[𝓝 x] 0 → P f x = 0)
@@ -162,11 +169,12 @@ private theorem exists_mem_nhds_forall_apply_eq_zero (P : C^∞⟮I, M; ℝ⟯ �
   exact iteratedFDeriv_comp_extChartAt_symm_eq_zero_of_mem_smoothVanishingIdeal_pow_of_mem_source
     hys hint hf hk
 
-/-- **Peetre's theorem** on manifolds. Let `P` be a linear map from smooth functions `M → ℝ` to
-functions `M → G`, local on the open set `U` (`(P f) x = 0` whenever `f` vanishes near `x ∈ U`)
-and with `P f` continuous on `U` for every `f`. Then `P` has locally finite order: for every
-compact `K ⊆ U` there is `r` such that `(P f) x = 0` whenever `x ∈ K` and `f` is a finite sum of
-products of `r + 1` smooth functions vanishing at `x`. No continuity of `P` is assumed. -/
+/-- *Peetre's theorem* on manifolds. Let {lean}`P` be a linear map from smooth functions
+$`M \to \mathbb{R}` to functions $`M \to G`, local on the open set {lean}`U` ($`P(f)(x) = 0`
+whenever $`f` vanishes near $`x \in U`) and with $`P(f)` continuous on {lean}`U` for every $`f`.
+Then {lean}`P` has locally finite order: for every compact $`K \subseteq U` there is $`r` such that
+$`P(f)(x) = 0` whenever $`x \in K` and $`f` is a finite sum of products of $`r + 1` smooth functions
+vanishing at $`x`. No continuity of {lean}`P` is assumed. -/
 theorem exists_apply_eq_zero_of_mem_smoothVanishingIdeal_pow (P : C^∞⟮I, M; ℝ⟯ →ₗ[ℝ] M → G)
     {U : Set M} (hU : IsOpen U)
     (hloc : ∀ f : C^∞⟮I, M; ℝ⟯, ∀ x ∈ U, (f : M → ℝ) =ᶠ[𝓝 x] 0 → P f x = 0)
@@ -180,9 +188,9 @@ theorem exists_apply_eq_zero_of_mem_smoothVanishingIdeal_pow (P : C^∞⟮I, M; 
   exact hr c (hKU (htK c hct)) x hxc f
     (Ideal.pow_le_pow_right (Nat.succ_le_succ (Finset.le_sup hct)) hf)
 
-/-- **Peetre's theorem** on manifolds, in jet form: for every compact `K ⊆ U` there is `r` such
-that `(P f) x = (P g) x` whenever `x ∈ K` and the chart expressions of `f` and `g` in the extended
-chart at `x` have the same derivatives of order at most `r` at the image of `x`. -/
+/-- *Peetre's theorem* on manifolds, in jet form: for every compact $`K \subseteq U` there is $`r`
+such that $`P(f)(x) = P(g)(x)` whenever $`x \in K` and the chart expressions of $`f` and $`g` in the
+extended chart at $`x` have the same derivatives of order at most $`r` at the image of $`x`. -/
 theorem exists_apply_eq_apply_of_iteratedFDeriv_comp_extChartAt_symm_eq
     (P : C^∞⟮I, M; ℝ⟯ →ₗ[ℝ] M → G) {U : Set M} (hU : IsOpen U)
     (hloc : ∀ f : C^∞⟮I, M; ℝ⟯, ∀ x ∈ U, (f : M → ℝ) =ᶠ[𝓝 x] 0 → P f x = 0)
@@ -201,11 +209,12 @@ theorem exists_apply_eq_apply_of_iteratedFDeriv_comp_extChartAt_symm_eq
   have h := hr x hx _ hmem
   rwa [map_sub, Pi.sub_apply, sub_eq_zero] at h
 
-/-- **Local operators on a compact manifold are differential operators.** On a compact
-finite-dimensional Hausdorff boundaryless manifold, a linear endomorphism `P` of `C^∞(M)` is local,
-that is `(P f) x = 0` whenever `f` vanishes near `x`, if and only if it is a differential operator
-of some finite order in Grothendieck's sense: for some `r`, all its `(r + 1)`-fold commutators with
-multiplication operators vanish. No continuity of `P` is assumed. -/
+/-- *Local operators on a compact manifold are differential operators.* On a compact
+finite-dimensional Hausdorff boundaryless manifold, a linear endomorphism {lean}`P` of
+$`C^{\infty}(M)` is local, that is $`P(f)(x) = 0` whenever $`f` vanishes near $`x`, if and only if
+it is a differential operator of some finite order in Grothendieck's sense: for some $`r`, all its
+$`(r + 1)`-fold commutators with multiplication operators vanish. No continuity of {lean}`P` is
+assumed. -/
 theorem exists_mem_differentialOperators_iff_apply_eq_zero_of_eventuallyEq [CompactSpace M]
     (P : C^∞⟮I, M; ℝ⟯ →ₗ[ℝ] C^∞⟮I, M; ℝ⟯) :
     (∃ r, P ∈ TauCeti.differentialOperators ℝ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ r) ↔

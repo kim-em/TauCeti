@@ -11,49 +11,55 @@ public import TauCeti.Geometry.Manifold.DeRham.PoincarePairing.Duality
 
 import TauCeti.Geometry.Manifold.Orientation.OpenSubset
 import TauCeti.Geometry.Manifold.SmoothGoodCover.DeRham
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compactly supported classes with support in a compact set
 
-Let `M` be a boundaryless Hausdorff finite-dimensional smooth manifold, possibly noncompact,
-nonorientable and not second countable. Its compactly supported de Rham cohomology `H^l_c(M)` can
+Let $`M` be a boundaryless Hausdorff finite-dimensional smooth manifold, possibly noncompact,
+nonorientable and not second countable. Its compactly supported de Rham cohomology $`H^l_c(M)` can
 be infinite-dimensional, for instance in degree one for a surface of infinite genus. This file
-shows that the classes of the compactly supported closed `l`-forms supported in a fixed compact set
-`K` nevertheless span a finite-dimensional subspace of `H^l_c(M)`
-(`TauCeti.compactlySupportedDeRhamCohomology.exists_finiteDimensional_mk_mem`).
+shows that the classes of the compactly supported closed $`l`-forms supported in a fixed compact set
+$`K` nevertheless span a finite-dimensional subspace of $`H^l_c(M)`
+({forward}`TauCeti.compactlySupportedDeRhamCohomology.exists_finiteDimensional_mk_mem`).
 
-* **Duality.** On an oriented `σ`-compact manifold of dimension `k + l`, Poincaré duality
-  identifies `H^k_dR(M)` with the dual of `H^l_c(M)` (`TauCeti.bijective_poincarePairing`), so
-  `H^l_c(M)` is finite-dimensional as soon as `H^k_dR(M)` is
-  (`TauCeti.finiteDimensional_compactlySupportedDeRhamCohomology_of_orientation`).
-* **A neighbourhood of `K`.** The compact set `K` has a second countable open neighbourhood `W`
+* *Duality.* On an oriented $`\sigma`-compact manifold of dimension $`k + l`, Poincaré duality
+  identifies $`H^k_{dR}(M)` with the dual of $`H^l_c(M)`
+  ({name}`TauCeti.bijective_poincarePairing`), so $`H^l_c(M)` is finite-dimensional as soon as
+  $`H^k_{dR}(M)` is
+  ({forward}`TauCeti.finiteDimensional_compactlySupportedDeRhamCohomology_of_orientation`).
+* *A neighbourhood of $`K`.* The compact set $`K` has a second countable open neighbourhood $`W`
   whose de Rham cohomology is finite-dimensional, from a finite good cover
-  (`TauCeti.exists_opens_finiteDimensional_deRhamCohomology`). On an oriented manifold,
-  `H^l_c(W)` is then finite-dimensional, and a form supported in `K` is the extension by zero of a
-  form on `W` (`TauCeti.compactlySupportedDeRhamCohomology.mk_mem_range_extendByZeroTop`). So its
-  class lies in the finite-dimensional image of `H^l_c(W)` in `H^l_c(M)`.
-* **The orientation cover.** Without an orientation, pull back to the orientation double cover
-  `π : M' → M`, which carries a canonical orientation. Pullback along `π` is injective on compactly
-  supported cohomology
-  (`TauCeti.Manifold.OrientationCover.compactlySupportedDeRhamCohomology_map_proj_injective`), and
-  `π` is proper, so a form supported in `K` pulls back to a form supported in the compact set
-  `π⁻¹ K`.
+  ({name}`TauCeti.exists_opens_finiteDimensional_deRhamCohomology`). On an oriented manifold,
+  $`H^l_c(W)` is then finite-dimensional, and a form supported in $`K` is the extension by zero of a
+  form on $`W` ({name}`TauCeti.compactlySupportedDeRhamCohomology.mk_mem_range_extendByZeroTop`). So
+  its class lies in the finite-dimensional image of $`H^l_c(W)` in $`H^l_c(M)`.
+* *The orientation cover.* Without an orientation, pull back to the orientation double cover
+  $`\pi : M' \to M`, which carries a canonical orientation. Pullback along $`\pi` is injective on
+  compactly supported cohomology
+  ({name}`TauCeti.Manifold.OrientationCover.compactlySupportedDeRhamCohomology_map_proj_injective`),
+  and $`\pi` is proper, so a form supported in $`K` pulls back to a form supported in the compact
+  set $`\pi^{-1} K`.
 
-The finite-dimensional subspace depends on `K`, and it can grow without bound with `K`. This is
+The finite-dimensional subspace depends on $`K`, and it can grow without bound with $`K`. This is
 what makes finitely many compactly supported closed forms enough to express the classes of a
 family of forms with a common compact support, for instance the velocity forms of a compactly
 supported symplectic isotopy.
 
 ## Main results
 
-* `TauCeti.finiteDimensional_compactlySupportedDeRhamCohomology_of_orientation`: on an oriented
-  manifold, `H^l_c(M)` is finite-dimensional when `H^k_dR(M)` is, for `k + l = dim M`.
-* `TauCeti.compactlySupportedDeRhamCohomology.exists_finiteDimensional_mk_mem`: the classes of the
-  compactly supported closed forms supported in a compact set lie in a finite-dimensional subspace.
+* {forward}`TauCeti.finiteDimensional_compactlySupportedDeRhamCohomology_of_orientation`: on an
+  oriented manifold, $`H^l_c(M)` is finite-dimensional when $`H^k_{dR}(M)` is, for
+  $`k + l = \dim M`.
+* {forward}`TauCeti.compactlySupportedDeRhamCohomology.exists_finiteDimensional_mk_mem`: the classes
+  of the compactly supported closed forms supported in a compact set lie in a finite-dimensional
+  subspace.
 
 ## References
 
-* R. Bott and L. W. Tu, *Differential Forms in Algebraic Topology*, GTM 82, Springer, 1982,
+* R. Bott and L. W. Tu, _Differential Forms in Algebraic Topology_, GTM 82, Springer, 1982,
   §5 (Poincaré duality and finite good covers).
 -/
 
@@ -70,10 +76,10 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} {M : Type*} [TopologicalSpace M]
   [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] {k l : ℕ}
 
-/-- **Finite-dimensional compactly supported cohomology by Poincaré duality.** On an oriented
-boundaryless Hausdorff `σ`-compact manifold of dimension `k + l` whose de Rham cohomology in degree
-`k` is finite-dimensional, the compactly supported de Rham cohomology in degree `l` is
-finite-dimensional: Poincaré duality identifies its dual with `H^k_dR(M)`. -/
+/-- *Finite-dimensional compactly supported cohomology by Poincaré duality.* On an oriented
+boundaryless Hausdorff $`\sigma`-compact manifold of dimension $`k + l` whose de Rham cohomology in
+degree {lean}`k` is finite-dimensional, the compactly supported de Rham cohomology in degree
+{lean}`l` is finite-dimensional: Poincaré duality identifies its dual with $`H^k_{dR}(M)`. -/
 theorem finiteDimensional_compactlySupportedDeRhamCohomology_of_orientation
     [BoundarylessManifold I M] [SigmaCompactSpace M] (o : Manifold.Orientation I M (Fin (k + l)))
     [FiniteDimensional ℝ (deRhamCohomology I M k)] :
@@ -86,10 +92,10 @@ namespace compactlySupportedDeRhamCohomology
 
 variable [I.Boundaryless]
 
-/-- On an oriented boundaryless Hausdorff manifold of dimension `k + l`, the classes of the
-compactly supported closed `l`-forms supported in a compact set `K` lie in the image of `H^l_c(W)`
-for an open neighbourhood `W` of `K` with finite-dimensional de Rham cohomology, which is
-finite-dimensional by Poincaré duality on `W`. -/
+/-- On an oriented boundaryless Hausdorff manifold of dimension $`k + l`, the classes of the
+compactly supported closed {lean}`l`-forms supported in a compact set {lean}`K` lie in the image of
+$`H^l_c(W)` for an open neighbourhood $`W` of {lean}`K` with finite-dimensional de Rham cohomology,
+which is finite-dimensional by Poincaré duality on $`W`. -/
 private theorem exists_finiteDimensional_mk_mem_of_orientation
     (o : Manifold.Orientation I M (Fin (k + l))) {K : Set M} (hK : IsCompact K) :
     ∃ V : Submodule ℝ (compactlySupportedDeRhamCohomology I M l), FiniteDimensional ℝ V ∧
@@ -103,10 +109,10 @@ private theorem exists_finiteDimensional_mk_mem_of_orientation
   exact ⟨LinearMap.range (extendByZeroTop W l), LinearMap.finiteDimensional_range _,
     fun φ hφ ↦ mk_mem_range_extendByZeroTop W φ (hφ.trans hKW)⟩
 
-/-- **Classes supported in a compact set span a finite-dimensional subspace.** On a boundaryless
-Hausdorff manifold, orientable or not, the classes in `H^l_c(M)` of the compactly supported closed
-`l`-forms supported in a compact set `K` lie in a finite-dimensional subspace, although `H^l_c(M)`
-itself need not be finite-dimensional. -/
+/-- *Classes supported in a compact set span a finite-dimensional subspace.* On a boundaryless
+Hausdorff manifold, orientable or not, the classes in $`H^l_c(M)` of the compactly supported closed
+{lean}`l`-forms supported in a compact set {lean}`K` lie in a finite-dimensional subspace, although
+$`H^l_c(M)` itself need not be finite-dimensional. -/
 theorem exists_finiteDimensional_mk_mem {K : Set M} (hK : IsCompact K) (l : ℕ) :
     ∃ V : Submodule ℝ (compactlySupportedDeRhamCohomology I M l), FiniteDimensional ℝ V ∧
       ∀ φ : compactlySupportedClosedForms I M l,

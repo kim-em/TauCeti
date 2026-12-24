@@ -12,6 +12,8 @@ public import TauCeti.MeasureTheory.Measure.Haar.EuclideanSpace
 import Mathlib.MeasureTheory.Group.MeasurableEquiv
 import Mathlib.MeasureTheory.Group.Prod
 
+set_option doc.verso true
+
 /-!
 # Integration on the rectangle manifold with corners
 

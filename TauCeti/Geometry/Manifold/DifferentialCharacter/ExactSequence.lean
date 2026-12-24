@@ -9,46 +9,53 @@ public import TauCeti.Geometry.Manifold.DifferentialCharacter.Basic
 public import TauCeti.Geometry.Manifold.SmoothSingular.SingularCohomology
 public import Mathlib.Algebra.Exact.Basic
 import TauCeti.GroupTheory.Divisible.Extension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The curvature exact sequence of differential characters
 
-Let `M` be a boundaryless smooth manifold. Cheeger and Simons' first exact sequence for the
-differential characters of degree `k` (integral differential cohomology of degree `k + 1`) is
+Let $`M` be a boundaryless smooth manifold. Cheeger and Simons' first exact sequence for the
+differential characters of degree $`k` (integral differential cohomology of degree $`k + 1`) is
 
-`0 → Hᵏ(M; ℝ/ℤ) → Hᵏ_diff(M) → Ω^{k+1}_ℤ(M) → 0`,
+$`0 \to H^k(M; \mathbb{R}/\mathbb{Z}) \to H^k_{\operatorname{diff}}(M) \to \Omega^{k+1}_{\mathbb{Z}}(M) \to 0`,
 
-where `Hᵏ_diff(M)` is the group `TauCeti.differentialCharacters I M k`, the second map is the
-curvature and `Ω^{k+1}_ℤ(M)` is the group of smooth `(k + 1)`-forms with integral periods
-(`TauCeti.integralPeriodForms`). This file proves it.
+where $`H^k_{\operatorname{diff}}(M)` is the group {name}`TauCeti.differentialCharacters` applied to
+$`I`, $`M` and $`k`, the second map is the curvature and $`\Omega^{k+1}_{\mathbb{Z}}(M)` is the
+group of smooth $`(k + 1)`-forms with integral periods ({name}`TauCeti.integralPeriodForms`). This
+file proves it.
 
-* **The flat characters.** A homomorphism `f : H_k(M; ℤ) → ℝ/ℤ` from the smooth singular homology
-  composed with the class map from cycles is a character vanishing on boundaries
-  (`TauCeti.differentialCharacters.ofHomology`). This is injective
-  (`TauCeti.differentialCharacters.ofHomology_injective`), and its image is the kernel of the
-  curvature (`TauCeti.differentialCharacters.exact_ofHomology_curvature`): a character of curvature
-  zero vanishes on boundaries, so it factors through homology. Flat characters are natural: they
-  pull back along the map induced on homology
-  (`TauCeti.differentialCharacters.pullback_ofHomology`).
-* **The image of the curvature.** A smooth `(k + 1)`-form `φ` is a curvature exactly when it has
-  integral periods (`TauCeti.differentialCharacters.range_curvature`). Given `φ` with integral
-  periods, `c ↦ ∫_c φ mod ℤ` on `(k + 1)`-chains vanishes on cycles, so it defines a homomorphism
-  on the boundaries of `M`. Since `ℝ/ℤ` is divisible, hence an injective abelian group, it extends
-  from the boundaries to all `k`-cycles, and the extension is a character of curvature `φ`.
-* **Singular cohomology.** When `M` is moreover finite-dimensional, Hausdorff and `σ`-compact, the
-  kernel is identified with the singular cohomology `Hᵏ(M; ℝ/ℤ)`
-  (`TauCeti.singularCohomologyUnitAddCircleAddEquiv`,
-  `TauCeti.differentialCharacters.ofSingularCohomology`,
-  `TauCeti.differentialCharacters.exact_ofSingularCohomology_curvature`): singular cohomology is
-  the cohomology of smooth singular cochains by the smoothing theorem
-  (`TauCeti.smoothSingularCohomologyIso`), and as `ℝ/ℤ` is injective, the Kronecker pairing
-  identifies the cohomology of `Hom(C_*^∞(M; ℤ), ℝ/ℤ)` with `Hom(H_k(M; ℤ), ℝ/ℤ)`
-  (`TauCeti.ChainComplex.kroneckerEquiv`), the universal coefficient theorem for divisible
+* *The flat characters.* A homomorphism $`f : H_k(M; \mathbb{Z}) \to \mathbb{R}/\mathbb{Z}` from the
+  smooth singular homology composed with the class map from cycles is a character vanishing on
+  boundaries ({forward}`TauCeti.differentialCharacters.ofHomology`). This is injective
+  ({forward}`TauCeti.differentialCharacters.ofHomology_injective`), and its image is the kernel of
+  the curvature ({forward}`TauCeti.differentialCharacters.exact_ofHomology_curvature`): a character
+  of curvature zero vanishes on boundaries, so it factors through homology. Flat characters are
+  natural: they pull back along the map induced on homology
+  ({forward}`TauCeti.differentialCharacters.pullback_ofHomology`).
+* *The image of the curvature.* A smooth $`(k + 1)`-form $`\varphi` is a curvature exactly when it
+  has integral periods ({forward}`TauCeti.differentialCharacters.range_curvature`). Given $`\varphi`
+  with integral periods, $`c \mapsto \int_c \varphi \bmod \mathbb{Z}` on $`(k + 1)`-chains vanishes
+  on cycles, so it defines a homomorphism on the boundaries of $`M`. Since $`\mathbb{R}/\mathbb{Z}`
+  is divisible, hence an injective abelian group, it extends from the boundaries to all $`k`-cycles,
+  and the extension is a character of curvature $`\varphi`.
+* *Singular cohomology.* When $`M` is moreover finite-dimensional, Hausdorff and $`\sigma`-compact,
+  the kernel is identified with the singular cohomology $`H^k(M; \mathbb{R}/\mathbb{Z})`
+  ({name}`TauCeti.singularCohomologyUnitAddCircleAddEquiv`,
+  {forward}`TauCeti.differentialCharacters.ofSingularCohomology`,
+  {forward}`TauCeti.differentialCharacters.exact_ofSingularCohomology_curvature`): singular
+  cohomology is the cohomology of smooth singular cochains by the smoothing theorem
+  ({name}`TauCeti.smoothSingularCohomologyIso`), and as $`\mathbb{R}/\mathbb{Z}` is injective, the
+  Kronecker pairing identifies the cohomology of
+  $`\operatorname{Hom}(C_*^\infty(M; \mathbb{Z}), \mathbb{R}/\mathbb{Z})` with
+  $`\operatorname{Hom}(H_k(M; \mathbb{Z}), \mathbb{R}/\mathbb{Z})`
+  ({name}`TauCeti.ChainComplex.kroneckerEquiv`), the universal coefficient theorem for divisible
   coefficients.
 
 ## References
 
-* J. Cheeger and J. Simons, *Differential characters and geometric invariants*, Geometry and
+* J. Cheeger and J. Simons, _Differential characters and geometric invariants_, Geometry and
   Topology (College Park, 1983/84), Lecture Notes in Math. 1167, Springer, 1985, §1, Theorem 1.1.
 -/
 
@@ -70,9 +77,10 @@ section OfHomology
 
 variable [IsManifold I 1 M]
 
-/-- The **flat differential character** of a homomorphism `f : H_k(M; ℤ) → ℝ/ℤ` out of the smooth
-singular homology of `M`: the composite of `f` with the class map from `k`-cycles to homology. It
-vanishes on boundaries, so the zero form is a curvature for it. -/
+/-- The *flat differential character* of a homomorphism
+$`f : H_k(M; \mathbb{Z}) \to \mathbb{R}/\mathbb{Z}` out of the smooth singular homology of
+{lean}`M`: the composite of $`f` with the class map from {lean}`k`-cycles to homology. It vanishes
+on boundaries, so the zero form is a curvature for it. -/
 def ofHomology :
     (((smoothSingularSubcomplex I M : SSet).chainComplex (ModuleCat.of ℤ ℤ)).homology k →+
       UnitAddCircle) →+ differentialCharacters I M k where
@@ -86,7 +94,8 @@ def ofHomology :
   map_zero' := rfl
   map_add' _ _ := rfl
 
-/-- The flat character of `f` evaluates a cycle by applying `f` to its homology class. -/
+/-- The flat character of {lean}`f` evaluates a cycle by applying {lean}`f` to its homology class.
+-/
 @[simp]
 theorem ofHomology_apply
     (f : ((smoothSingularSubcomplex I M : SSet).chainComplex (ModuleCat.of ℤ ℤ)).homology k →+
@@ -113,8 +122,9 @@ variable {E' H' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [Topologic
   {J : ModelWithCorners ℝ E' H'} {N : Type} [TopologicalSpace N] [ChartedSpace H' N]
   [IsManifold I 1 M] [IsManifold J 1 N] {f : M → N}
 
-/-- **Naturality of flat characters.** The pullback along `f` of the flat character of
-`g : H_k(N; ℤ) → ℝ/ℤ` is the flat character of `g` composed with the map `f_*` on homology. -/
+/-- *Naturality of flat characters.* The pullback along {lean}`f` of the flat character of
+$`g : H_k(N; \mathbb{Z}) \to \mathbb{R}/\mathbb{Z}` is the flat character of {lean}`g` composed with
+the map $`f_*` on homology. -/
 @[simp]
 theorem pullback_ofHomology (hf : ContMDiff I J ∞ f)
     (g : ((smoothSingularSubcomplex J N : SSet).chainComplex (ModuleCat.of ℤ ℤ)).homology k →+
@@ -142,7 +152,7 @@ theorem curvature_ofHomology
     rw [ofHomology_apply, ← ModuleCat.comp_apply, toCycles_comp_homologyπ]
     simp
 
-/-- **Exactness at the characters.** The characters of curvature zero are exactly the flat
+/-- *Exactness at the characters.* The characters of curvature zero are exactly the flat
 characters of homomorphisms out of homology. -/
 theorem exact_ofHomology_curvature :
     Function.Exact (ofHomology (I := I) (M := M) (k := k)) curvature := by
@@ -164,8 +174,8 @@ theorem exact_ofHomology_curvature :
   · rintro ⟨f, rfl⟩
     exact curvature_ofHomology f
 
-/-- **The image of the curvature.** On a boundaryless manifold, the curvatures of the differential
-characters of degree `k` are exactly the smooth `(k + 1)`-forms with integral periods. -/
+/-- *The image of the curvature.* On a boundaryless manifold, the curvatures of the differential
+characters of degree {lean}`k` are exactly the smooth $`(k + 1)`-forms with integral periods. -/
 theorem range_curvature :
     (curvature (I := I) (M := M) (k := k)).range = integralPeriodForms I M (k + 1) := by
   refine le_antisymm ?_ fun φ hφ ↦ ?_
@@ -201,9 +211,10 @@ variable [FiniteDimensional ℝ E] [T2Space M] [SigmaCompactSpace M] [IsManifold
 namespace differentialCharacters
 
 variable (I) in
-/-- The **flat differential character of a singular cohomology class** `x ∈ Hᵏ(M; ℝ/ℤ)`: the flat
-character of the homomorphism `H_k(M; ℤ) → ℝ/ℤ` that `x` defines by the universal coefficient
-theorem (`TauCeti.singularCohomologyUnitAddCircleAddEquiv`). -/
+/-- The *flat differential character of a singular cohomology class*
+$`x \in H^k(M; \mathbb{R}/\mathbb{Z})`: the flat character of the homomorphism
+$`H_k(M; \mathbb{Z}) \to \mathbb{R}/\mathbb{Z}` that $`x` defines by the universal coefficient
+theorem ({name}`TauCeti.singularCohomologyUnitAddCircleAddEquiv`). -/
 def ofSingularCohomology :
     (TopCat.of M).singularCohomology (ModuleCat.of ℤ ℤ) ℤ (ModuleCat.of ℤ UnitAddCircle) k →+
       differentialCharacters I M k :=
@@ -228,15 +239,15 @@ theorem curvature_ofSingularCohomology [BoundarylessManifold I M]
     curvature (ofSingularCohomology I x) = 0 :=
   curvature_ofHomology _
 
-/-- **Exactness at `Hᵏ(M; ℝ/ℤ)`.** The flat character map from singular cohomology with
-coefficients in `ℝ/ℤ` is injective. -/
+/-- *Exactness at $`H^k(M; \mathbb{R}/\mathbb{Z})`.* The flat character map from singular cohomology
+with coefficients in $`\mathbb{R}/\mathbb{Z}` is injective. -/
 theorem ofSingularCohomology_injective :
     Function.Injective (ofSingularCohomology I (M := M) (k := k)) :=
   ofHomology_injective.comp (singularCohomologyUnitAddCircleAddEquiv I M k).injective
 
-/-- **Exactness at the characters, singular form.** On a finite-dimensional Hausdorff `σ`-compact
-boundaryless manifold, the characters of curvature zero are exactly the flat characters of the
-singular cohomology classes in `Hᵏ(M; ℝ/ℤ)`. -/
+/-- *Exactness at the characters, singular form.* On a finite-dimensional Hausdorff
+$`\sigma`-compact boundaryless manifold, the characters of curvature zero are exactly the flat
+characters of the singular cohomology classes in $`H^k(M; \mathbb{R}/\mathbb{Z})`. -/
 theorem exact_ofSingularCohomology_curvature [BoundarylessManifold I M] :
     Function.Exact (ofSingularCohomology I (M := M) (k := k)) curvature := fun χ ↦ by
   rw [exact_ofHomology_curvature χ, ofSingularCohomology, AddMonoidHom.coe_comp]

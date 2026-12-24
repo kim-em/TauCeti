@@ -10,71 +10,77 @@ public import TauCeti.Geometry.Manifold.DifferentialOperator.PrincipalSymbol.Bas
 import TauCeti.Geometry.Manifold.Algebra.VanishingIdeal.Pow
 import TauCeti.Geometry.Manifold.ContMDiffMap.Extension
 import TauCeti.Geometry.Manifold.MFDeriv.Localized
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restricting differential operators to open subsets
 
-Let `M` be a finite-dimensional Hausdorff smooth manifold and `U ⊆ M` an open subset. A
-differential operator `D` of order at most `m` on `C^∞(M)`, in Grothendieck's sense of iterated
-commutators with multiplication operators (`TauCeti.differentialOperators`), is local: `(D g)(x)`
-only depends on the germ of `g` at `x` (`TauCeti.differentialOperators_apply_eq_of_eventuallyEq`).
-Every smooth function `f` on `U` agrees near each point `x ∈ U` with the restriction of a smooth
-function `g` on `M`, so
+Let $`M` be a finite-dimensional Hausdorff smooth manifold and $`U \subseteq M` an open subset. A
+differential operator $`D` of order at most $`m` on $`C^{\infty}(M)`, in Grothendieck's sense of
+iterated commutators with multiplication operators ({name}`TauCeti.differentialOperators`), is
+local: `(D g)(x)` only depends on the germ of $`g` at $`x`
+({name}`TauCeti.differentialOperators_apply_eq_of_eventuallyEq`). Every smooth function $`f` on $`U`
+agrees near each point $`x \in U` with the restriction of a smooth function $`g` on $`M`, so
 
-`(D|_U f)(x) = (D g)(x)`
+$`(D|_U f)(x) = (D g)(x)`
 
-is well defined. This gives the restriction `D|_U`, a differential operator of order at most `m` on
-`C^∞(U)` (`TopologicalSpace.Opens.restrictDifferentialOperators`). It is the unique operator on
-`U` with `D|_U (g|_U) = (D g)|_U` for all `g ∈ C^∞(M)`
-(`TopologicalSpace.Opens.eq_coe_restrictDifferentialOperators`). No continuity of `D` is assumed,
-and boundary points are allowed.
+is well defined. This gives the restriction $`D|_U`, a differential operator of order at most $`m`
+on $`C^{\infty}(U)` ({forward}`TopologicalSpace.Opens.restrictDifferentialOperators`). It is the
+unique operator on $`U` with $`D|_U (g|_U) = (D g)|_U` for all $`g \in C^{\infty}(M)`
+({forward}`TopologicalSpace.Opens.eq_coe_restrictDifferentialOperators`). No continuity of $`D` is
+assumed, and boundary points are allowed.
 
-Restriction is linear in `D`, commutes with composition and with commutators by multiplication
-operators, and preserves the principal symbol: at an interior point `x ∈ U` the principal symbol
-of `D|_U` is that of `D`, the cotangent spaces of `U` and `M` at `x` being identified through the
-tangent spaces (`TauCeti.Manifold.tangentSpaceOpenEquiv`). A derivation of `C^∞(M)` restricts to a
-derivation of `C^∞(U)` (`TopologicalSpace.Opens.restrictDerivation`); this restriction is linear
-over the smooth functions and commutes with the Lie bracket of derivations, and on a boundaryless
-manifold the vector field of the restricted derivation is the restriction of its vector field
-(`Derivation.vectorField_restrictDerivation`).
+Restriction is linear in $`D`, commutes with composition and with commutators by multiplication
+operators, and preserves the principal symbol: at an interior point $`x \in U` the principal symbol
+of $`D|_U` is that of $`D`, the cotangent spaces of $`U` and $`M` at $`x` being identified through
+the tangent spaces ({name}`TauCeti.Manifold.tangentSpaceOpenEquiv`). A derivation of
+$`C^{\infty}(M)` restricts to a derivation of $`C^{\infty}(U)`
+({forward}`TopologicalSpace.Opens.restrictDerivation`); this restriction is linear over the smooth
+functions and commutes with the Lie bracket of derivations, and on a boundaryless manifold the
+vector field of the restricted derivation is the restriction of its vector field
+({forward}`Derivation.vectorField_restrictDerivation`).
 
-Restriction is how the global algebraic operators on `M` are compared with local coordinate
-expressions: on a chart domain `U` the restriction is transported to the chart image, where
+Restriction is how the global algebraic operators on $`M` are compared with local coordinate
+expressions: on a chart domain $`U` the restriction is transported to the chart image, where
 differential operators are the finite coordinate expressions `∑_{|α| ≤ m} c_α ∂^α`.
 
 ## Main definitions
 
-* `TopologicalSpace.Opens.restrictDifferentialOperators U m`: restriction `D ↦ D|_U` of the
-  differential operators of order at most `m` on `C^∞(M)` to the open subset `U`, as a linear map.
-* `TopologicalSpace.Opens.restrictDerivation U`: restriction `δ ↦ δ|_U` of the derivations of
-  `C^∞(M)` to the open subset `U`, as a linear map.
+* `TopologicalSpace.Opens.restrictDifferentialOperators U m`: restriction $`D \mapsto D|_U` of the
+  differential operators of order at most $`m` on $`C^{\infty}(M)` to the open subset $`U`, as a
+  linear map.
+* `TopologicalSpace.Opens.restrictDerivation U`: restriction $`\delta \mapsto \delta|_U` of the
+  derivations of $`C^{\infty}(M)` to the open subset $`U`, as a linear map.
 
 ## Main results
 
-* `TopologicalSpace.Opens.restrictDifferentialOperators_apply_of_eventuallyEq`:
-  `(D|_U f)(x) = (D g)(x)` for any `g` whose restriction agrees with `f` near `x`.
-* `TopologicalSpace.Opens.restrictDifferentialOperators_apply_restrict`:
-  `D|_U (g|_U) = (D g)|_U`.
-* `TopologicalSpace.Opens.eq_coe_restrictDifferentialOperators`: uniqueness of the restriction.
-* `TopologicalSpace.Opens.restrictDifferentialOperators_comp`: restriction commutes with
+* {forward}`TopologicalSpace.Opens.restrictDifferentialOperators_apply_of_eventuallyEq`:
+  $`(D|_U f)(x) = (D g)(x)` for any $`g` whose restriction agrees with $`f` near $`x`.
+* {forward}`TopologicalSpace.Opens.restrictDifferentialOperators_apply_restrict`:
+  $`D|_U (g|_U) = (D g)|_U`.
+* {forward}`TopologicalSpace.Opens.eq_coe_restrictDifferentialOperators`: uniqueness of the
+  restriction.
+* {forward}`TopologicalSpace.Opens.restrictDifferentialOperators_comp`: restriction commutes with
   composition.
-* `TauCeti.smulCommutator_restrictDifferentialOperators`,
-  `TauCeti.commutatorSymbol_restrictDifferentialOperators_apply_restrict`: restriction commutes with
-  commutators and with the commutator symbol.
-* `TauCeti.smoothPrincipalSymbol_restrictDifferentialOperators`: restriction preserves the
+* {forward}`TauCeti.smulCommutator_restrictDifferentialOperators`,
+  {forward}`TauCeti.commutatorSymbol_restrictDifferentialOperators_apply_restrict`: restriction
+  commutes with commutators and with the commutator symbol.
+* {forward}`TauCeti.smoothPrincipalSymbol_restrictDifferentialOperators`: restriction preserves the
   principal symbol.
-* `TopologicalSpace.Opens.eq_restrictDerivation_iff`: uniqueness of the restriction of a
+* {forward}`TopologicalSpace.Opens.eq_restrictDerivation_iff`: uniqueness of the restriction of a
   derivation.
-* `TopologicalSpace.Opens.restrictDerivation_smul`,
-  `TopologicalSpace.Opens.restrictDerivation_lie`: restriction of derivations is linear over the
-  smooth functions and commutes with the Lie bracket.
-* `Derivation.vectorField_restrictDerivation`: the vector field of a restricted derivation.
+* {forward}`TopologicalSpace.Opens.restrictDerivation_smul`,
+  {forward}`TopologicalSpace.Opens.restrictDerivation_lie`: restriction of derivations is linear
+  over the smooth functions and commutes with the Lie bracket.
+* {forward}`Derivation.vectorField_restrictDerivation`: the vector field of a restricted derivation.
 
 ## References
 
-* I. Kolář, P. W. Michor, J. Slovák, *Natural Operations in Differential Geometry*, Springer,
+* I. Kolář, P. W. Michor, J. Slovák, _Natural Operations in Differential Geometry_, Springer,
   1993, §§1.3–1.6 (germs and localization of smooth functions) and §19 (local operators).
-* A. Grothendieck, *Éléments de géométrie algébrique IV*, Quatrième partie, §16.8.
+* A. Grothendieck, _Éléments de géométrie algébrique IV_, Quatrième partie, §16.8.
 -/
 
 public section
@@ -93,8 +99,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 /-! ### Germs on an open subset -/
 
-/-- The value at `x ∈ U` of the restriction of `D` to `U` on `f`: the value at `x` of `D` on a
-smooth function on `M` whose restriction agrees with `f` near `x`. -/
+/-- The value at $`x \in U` of the restriction of {lean}`D` to {lean}`U` on {lean}`f`: the value at
+{lean}`x` of {lean}`D` on a smooth function on {lean}`M` whose restriction agrees with {lean}`f`
+near {lean}`x`. -/
 private def restrictValue (D : C^∞⟮I, M; ℝ⟯ →ₗ[ℝ] C^∞⟮I, M; ℝ⟯) (f : C^∞⟮I, U; ℝ⟯) (x : U) : ℝ :=
   D (f.contMDiff.exists_contMDiffMap_eventuallyEq_comp_subtype_val (x := x)).choose x
 
@@ -119,7 +126,7 @@ private theorem contMDiff_restrictValue {D : C^∞⟮I, M; ℝ⟯ →ₗ[ℝ] C^
   filter_upwards [hg.eventuallyEq_nhds] with y hy
   exact restrictValue_eq hD hy
 
-/-- The restriction of `D` applied to `f`, as a smooth function on `U`. -/
+/-- The restriction of {lean}`D` applied to {lean}`f`, as a smooth function on {lean}`U`. -/
 private def restrictFun {D : C^∞⟮I, M; ℝ⟯ →ₗ[ℝ] C^∞⟮I, M; ℝ⟯}
     (hD : D ∈ differentialOperators ℝ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ m)
     (f : C^∞⟮I, U; ℝ⟯) : C^∞⟮I, U; ℝ⟯ :=
@@ -130,7 +137,7 @@ private theorem restrictFun_apply {D : C^∞⟮I, M; ℝ⟯ →ₗ[ℝ] C^∞⟮
     (f : C^∞⟮I, U; ℝ⟯) (x : U) : restrictFun hD f x = restrictValue U D f x :=
   (rfl)
 
-/-- The restriction of a differential operator as a linear map on `C^∞(U)`. -/
+/-- The restriction of a differential operator as a linear map on $`C^{\infty}(U)`. -/
 private def restrictLinearMap {D : C^∞⟮I, M; ℝ⟯ →ₗ[ℝ] C^∞⟮I, M; ℝ⟯}
     (hD : D ∈ differentialOperators ℝ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ m) :
     C^∞⟮I, U; ℝ⟯ →ₗ[ℝ] C^∞⟮I, U; ℝ⟯ where
@@ -169,13 +176,13 @@ private theorem restrictLinearMap_mem {D : C^∞⟮I, M; ℝ⟯ →ₗ[ℝ] C^�
 /-! ### Restriction of differential operators -/
 
 variable (U m) in
-/-- **Restriction of differential operators to an open subset.** For a differential operator `D`
-of order at most `m` on `C^∞(M)` and an open subset `U`, the restriction `D|_U` is the
-differential operator of order at most `m` on `C^∞(U)` whose value on `f` at `x ∈ U` is
-`(D g)(x)` for any smooth `g` on `M` agreeing with `f` near `x`
-(`TopologicalSpace.Opens.restrictDifferentialOperators_apply_of_eventuallyEq`). It is
-characterized by `D|_U (g|_U) = (D g)|_U`
-(`TopologicalSpace.Opens.eq_coe_restrictDifferentialOperators`). -/
+/-- *Restriction of differential operators to an open subset.* For a differential operator $`D` of
+order at most {lean}`m` on $`C^{\infty}(M)` and an open subset {lean}`U`, the restriction $`D|_U` is
+the differential operator of order at most {lean}`m` on $`C^{\infty}(U)` whose value on $`f` at
+$`x \in U` is `(D g)(x)` for any smooth $`g` on {lean}`M` agreeing with $`f` near $`x`
+({forward}`TopologicalSpace.Opens.restrictDifferentialOperators_apply_of_eventuallyEq`). It is
+characterized by $`D|_U (g|_U) = (D g)|_U`
+({forward}`TopologicalSpace.Opens.eq_coe_restrictDifferentialOperators`). -/
 def _root_.TopologicalSpace.Opens.restrictDifferentialOperators :
     differentialOperators ℝ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ m →ₗ[ℝ]
       differentialOperators ℝ C^∞⟮I, U; ℝ⟯ C^∞⟮I, U; ℝ⟯ C^∞⟮I, U; ℝ⟯ m where
@@ -193,8 +200,8 @@ def _root_.TopologicalSpace.Opens.restrictDifferentialOperators :
       RingHom.id_apply, restrictLinearMap_apply,
       restrictValue_eq (Submodule.smul_mem _ c D.property) hg, restrictValue_eq D.property hg]
 
-/-- **The values of a restricted operator.** If the restriction of `g ∈ C^∞(M)` agrees with
-`f ∈ C^∞(U)` near `x`, then `(D|_U f)(x) = (D g)(x)`. -/
+/-- *The values of a restricted operator.* If the restriction of $`g \in C^{\infty}(M)` agrees with
+$`f \in C^{\infty}(U)` near {lean}`x`, then $`(D|_U f)(x) = (D g)(x)`. -/
 theorem _root_.TopologicalSpace.Opens.restrictDifferentialOperators_apply_of_eventuallyEq
     (D : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ m)
     {f : C^∞⟮I, U; ℝ⟯} {x : U} {g : C^∞⟮I, M; ℝ⟯} (hg : (g : M → ℝ) ∘ Subtype.val =ᶠ[𝓝 x] f) :
@@ -202,7 +209,7 @@ theorem _root_.TopologicalSpace.Opens.restrictDifferentialOperators_apply_of_eve
       (D : C^∞⟮I, M; ℝ⟯ →ₗ[ℝ] C^∞⟮I, M; ℝ⟯) g x :=
   restrictValue_eq D.property hg
 
-/-- The restriction of `D` sends the restriction of `g` to the restriction of `D g`. -/
+/-- The restriction of {lean}`D` sends the restriction of {lean}`g` to the restriction of `D g`. -/
 @[simp]
 theorem _root_.TopologicalSpace.Opens.restrictDifferentialOperators_apply_restrict
     (D : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ m) (g : C^∞⟮I, M; ℝ⟯) :
@@ -213,8 +220,9 @@ theorem _root_.TopologicalSpace.Opens.restrictDifferentialOperators_apply_restri
   exact Opens.restrictDifferentialOperators_apply_of_eventuallyEq D
     (EventuallyEq.of_eq (ContMDiffMap.coe_restrict g U).symm)
 
-/-- **Uniqueness of the restriction.** A differential operator `P` of any order on `C^∞(U)` with
-`P (g|_U) = (D g)|_U` for every `g ∈ C^∞(M)` is the restriction of `D`. -/
+/-- *Uniqueness of the restriction.* A differential operator {lean}`P` of any order on
+$`C^{\infty}(U)` with $`P (g|_U) = (D g)|_U` for every $`g \in C^{\infty}(M)` is the restriction of
+{lean}`D`. -/
 theorem _root_.TopologicalSpace.Opens.eq_coe_restrictDifferentialOperators
     {P : C^∞⟮I, U; ℝ⟯ →ₗ[ℝ] C^∞⟮I, U; ℝ⟯}
     (hP : P ∈ differentialOperators ℝ C^∞⟮I, U; ℝ⟯ C^∞⟮I, U; ℝ⟯ C^∞⟮I, U; ℝ⟯ k)
@@ -229,8 +237,8 @@ theorem _root_.TopologicalSpace.Opens.eq_coe_restrictDifferentialOperators
       (hg.symm.trans (EventuallyEq.of_eq (ContMDiffMap.coe_restrict g U).symm)), h g,
     ContMDiffMap.restrict_apply]
 
-/-- A differential operator on `C^∞(U)` is the restriction of `D` exactly when it sends the
-restriction of every `g ∈ C^∞(M)` to the restriction of `D g`. -/
+/-- A differential operator on $`C^{\infty}(U)` is the restriction of {lean}`D` exactly when it
+sends the restriction of every $`g \in C^{\infty}(M)` to the restriction of `D g`. -/
 theorem _root_.TopologicalSpace.Opens.eq_restrictDifferentialOperators_iff
     {P : differentialOperators ℝ C^∞⟮I, U; ℝ⟯ C^∞⟮I, U; ℝ⟯ C^∞⟮I, U; ℝ⟯ m}
     {D : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ m} :
@@ -241,8 +249,8 @@ theorem _root_.TopologicalSpace.Opens.eq_restrictDifferentialOperators_iff
   rintro rfl g
   exact Opens.restrictDifferentialOperators_apply_restrict D g
 
-/-- **Restriction commutes with composition.** The restriction of `D ∘ D'`, an operator of order
-at most `m + k`, is the composition of the restrictions. -/
+/-- *Restriction commutes with composition.* The restriction of $`D \circ D'`, an operator of order
+at most $`m + k`, is the composition of the restrictions. -/
 theorem _root_.TopologicalSpace.Opens.restrictDifferentialOperators_comp
     (D : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ m)
     (D' : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ k) :
@@ -256,8 +264,8 @@ theorem _root_.TopologicalSpace.Opens.restrictDifferentialOperators_comp
     (comp_mem_differentialOperators (U.restrictDifferentialOperators m D).property
       (U.restrictDifferentialOperators k D').property) _ fun g ↦ by simp).symm
 
-/-- **Restriction commutes with commutators.** The commutator of `D|_U` with multiplication by
-the restriction of `f` is the restriction of the commutator `[D, f]`. -/
+/-- *Restriction commutes with commutators.* The commutator of $`D|_U` with multiplication by
+the restriction of {lean}`f` is the restriction of the commutator $`[D, f]`. -/
 theorem smulCommutator_restrictDifferentialOperators
     (D : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ (m + 1))
     (f : C^∞⟮I, M; ℝ⟯) :
@@ -273,9 +281,9 @@ theorem smulCommutator_restrictDifferentialOperators
       simp only [smulCommutator_apply_apply, smul_eq_mul, ← ContMDiffMap.restrict_mul,
         Opens.restrictDifferentialOperators_apply_restrict, ContMDiffMap.restrict_sub]
 
-/-- **Restriction commutes with the commutator symbol.** The iterated commutator of `D|_U` with
-the restrictions of `f₁, …, fₘ`, applied to the restriction of `g`, is the restriction of the
-iterated commutator `[⋯[D, f₁], …, fₘ] g`. -/
+/-- *Restriction commutes with the commutator symbol.* The iterated commutator of $`D|_U` with the
+restrictions of $`f_1, \ldots, f_m`, applied to the restriction of {lean}`g`, is the restriction of
+the iterated commutator $`[\cdots[D, f_1], \ldots, f_m] g`. -/
 theorem commutatorSymbol_restrictDifferentialOperators_apply_restrict
     (D : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ m)
     (f : Fin m → C^∞⟮I, M; ℝ⟯) (g : C^∞⟮I, M; ℝ⟯) :
@@ -292,9 +300,10 @@ theorem commutatorSymbol_restrictDifferentialOperators_apply_restrict
       (fun i ↦ (f i.succ).restrict U) (g.restrict U))
       (Subtype.ext (smulCommutator_restrictDifferentialOperators D (f 0)))
 
-/-- **Restriction preserves the commutator symbol.** At an interior point `x ∈ U`, the commutator
-symbol of `D|_U` on covectors `ηᵢ ∘ ι` is the commutator symbol of `D` on the covectors `ηᵢ`, where
-`ι : T_x U ≃ T_x M` is the identification of the tangent spaces. -/
+/-- *Restriction preserves the commutator symbol.* At an interior point $`x \in U`, the commutator
+symbol of $`D|_U` on covectors $`\eta_i \circ \iota` is the commutator symbol of {lean}`D` on the
+covectors $`\eta_i`, where $`\iota : T_x U \simeq T_x M` is the identification of the tangent
+spaces. -/
 theorem smoothCommutatorSymbol_restrictDifferentialOperators {x : U}
     (hx : I.IsInteriorPoint (x : M))
     (D : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ m)
@@ -310,9 +319,9 @@ theorem smoothCommutatorSymbol_restrictDifferentialOperators {x : U}
     ← ContMDiffMap.restrict_one U, commutatorSymbol_restrictDifferentialOperators_apply_restrict,
     ContMDiffMap.restrict_apply]
 
-/-- **Restriction preserves the principal symbol.** At an interior point `x ∈ U`, the principal
-symbol of `D|_U` at `ξ ∘ ι` is the principal symbol of `D` at `ξ`, where `ι : T_x U ≃ T_x M` is the
-identification of the tangent spaces. -/
+/-- *Restriction preserves the principal symbol.* At an interior point $`x \in U`, the principal
+symbol of $`D|_U` at $`\xi \circ \iota` is the principal symbol of {lean}`D` at {lean}`ξ`, where
+$`\iota : T_x U \simeq T_x M` is the identification of the tangent spaces. -/
 theorem smoothPrincipalSymbol_restrictDifferentialOperators {x : U}
     (hx : I.IsInteriorPoint (x : M))
     (D : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ m)
@@ -350,10 +359,10 @@ private theorem restrictDifferentialOperators_leibniz
   simp [Derivation.leibniz]
 
 variable (U) in
-/-- **Restriction of derivations to an open subset.** The restriction of a derivation `δ` of
-`C^∞(M)`, a differential operator of order at most one, is a derivation of `C^∞(U)`: its value on
-`f` at `x ∈ U` is `(δ g)(x)` for any `g ∈ C^∞(M)` agreeing with `f` near `x`. Restriction is linear
-in `δ`. -/
+/-- *Restriction of derivations to an open subset.* The restriction of a derivation $`\delta` of
+$`C^{\infty}(M)`, a differential operator of order at most one, is a derivation of $`C^{\infty}(U)`:
+its value on $`f` at $`x \in U` is $`(\delta g)(x)` for any $`g \in C^{\infty}(M)` agreeing with
+$`f` near $`x`. Restriction is linear in $`\delta`. -/
 def _root_.TopologicalSpace.Opens.restrictDerivation :
     Derivation ℝ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ →ₗ[ℝ] Derivation ℝ C^∞⟮I, U; ℝ⟯ C^∞⟮I, U; ℝ⟯ where
   toFun δ := Derivation.mk' (Opens.restrictDifferentialOperators (I := I) U 1
@@ -371,7 +380,8 @@ def _root_.TopologicalSpace.Opens.restrictDerivation :
       RingHom.id_apply, Opens.restrictDifferentialOperators_apply_of_eventuallyEq _ hg,
       Derivation.coeFn_coe]
 
-/-- The restriction of `δ` sends the restriction of `g` to the restriction of `δ g`. -/
+/-- The restriction of {lean}`δ` sends the restriction of {lean}`g` to the restriction of
+{lean}`δ g`. -/
 @[simp]
 theorem _root_.TopologicalSpace.Opens.restrictDerivation_apply_restrict
     (δ : Derivation ℝ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯) (g : C^∞⟮I, M; ℝ⟯) :
@@ -379,8 +389,8 @@ theorem _root_.TopologicalSpace.Opens.restrictDerivation_apply_restrict
   Opens.restrictDifferentialOperators_apply_restrict (I := I) (U := U) (m := 1)
     ⟨δ, δ.mem_differentialOperators_one⟩ g
 
-/-- If the restriction of `g ∈ C^∞(M)` agrees with `f ∈ C^∞(U)` near `x`, then the restriction of
-`δ` takes the value `(δ g)(x)` on `f` at `x`. -/
+/-- If the restriction of $`g \in C^{\infty}(M)` agrees with $`f \in C^{\infty}(U)` near {lean}`x`,
+then the restriction of {lean}`δ` takes the value $`(\delta g)(x)` on {lean}`f` at {lean}`x`. -/
 theorem _root_.TopologicalSpace.Opens.restrictDerivation_apply_of_eventuallyEq
     (δ : Derivation ℝ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯)
     {f : C^∞⟮I, U; ℝ⟯} {x : U} {g : C^∞⟮I, M; ℝ⟯} (hg : (g : M → ℝ) ∘ Subtype.val =ᶠ[𝓝 x] f) :
@@ -397,8 +407,9 @@ theorem _root_.TopologicalSpace.Opens.coe_restrictDerivation
         C^∞⟮I, U; ℝ⟯ →ₗ[ℝ] C^∞⟮I, U; ℝ⟯) :=
   (rfl)
 
-/-- **Uniqueness of the restriction of a derivation.** A derivation of `C^∞(U)` is the restriction
-of `δ` exactly when it sends the restriction of every `g ∈ C^∞(M)` to the restriction of `δ g`. -/
+/-- *Uniqueness of the restriction of a derivation.* A derivation of $`C^{\infty}(U)` is the
+restriction of {lean}`δ` exactly when it sends the restriction of every $`g \in C^{\infty}(M)` to
+the restriction of $`\delta g`. -/
 theorem _root_.TopologicalSpace.Opens.eq_restrictDerivation_iff
     {δ' : Derivation ℝ C^∞⟮I, U; ℝ⟯ C^∞⟮I, U; ℝ⟯} {δ : Derivation ℝ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯} :
     δ' = U.restrictDerivation δ ↔ ∀ g : C^∞⟮I, M; ℝ⟯, δ' (g.restrict U) = (δ g).restrict U := by
@@ -410,16 +421,16 @@ theorem _root_.TopologicalSpace.Opens.eq_restrictDerivation_iff
     rw [← Derivation.coeFn_coe, ← Derivation.coeFn_coe (U.restrictDerivation δ),
       Opens.coe_restrictDerivation, h']
 
-/-- Restriction is linear over the smooth functions: the restriction of `f • δ` is
-`f|_U • δ|_U`. -/
+/-- Restriction is linear over the smooth functions: the restriction of $`f \cdot \delta` is
+$`f|_U \cdot \delta|_U`. -/
 @[simp]
 theorem _root_.TopologicalSpace.Opens.restrictDerivation_smul (f : C^∞⟮I, M; ℝ⟯)
     (δ : Derivation ℝ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯) :
     U.restrictDerivation (f • δ) = f.restrict U • U.restrictDerivation δ :=
   (Opens.eq_restrictDerivation_iff.2 fun g ↦ by simp).symm
 
-/-- **Restriction commutes with the Lie bracket.** The restriction of the commutator `⁅δ₁, δ₂⁆` of
-two derivations is the commutator of their restrictions. -/
+/-- *Restriction commutes with the Lie bracket.* The restriction of the commutator {lean}`⁅δ₁, δ₂⁆`
+of two derivations is the commutator of their restrictions. -/
 @[simp]
 theorem _root_.TopologicalSpace.Opens.restrictDerivation_lie
     (δ₁ δ₂ : Derivation ℝ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯) :
@@ -427,9 +438,9 @@ theorem _root_.TopologicalSpace.Opens.restrictDerivation_lie
   (Opens.eq_restrictDerivation_iff.2 fun g ↦ by
     simp [Derivation.commutator_apply, ContMDiffMap.restrict_sub]).symm
 
-/-- **The vector field of a restricted derivation.** On a boundaryless manifold, the vector field
-of the restriction of `δ` to `U` is the vector field of `δ` at the points of `U`, read in the
-tangent spaces of `U`. -/
+/-- *The vector field of a restricted derivation.* On a boundaryless manifold, the vector field of
+the restriction of {lean}`δ` to {lean}`U` is the vector field of {lean}`δ` at the points of
+{lean}`U`, read in the tangent spaces of {lean}`U`. -/
 theorem _root_.Derivation.vectorField_restrictDerivation [BoundarylessManifold I M]
     (δ : Derivation ℝ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯) (x : U) :
     (U.restrictDerivation δ).vectorField x =

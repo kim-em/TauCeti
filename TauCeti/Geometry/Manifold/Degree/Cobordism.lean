@@ -12,50 +12,56 @@ public import TauCeti.Geometry.Manifold.RegularValue.Fibre
 import TauCeti.Geometry.Manifold.Boundary.SmoothMap
 import TauCeti.Geometry.Manifold.SmoothApprox.Basic
 import TauCeti.Topology.IsLocalHomeomorph.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cobordism invariance of the mapping degree
 
-Let `W` be an oriented manifold with boundary of dimension `n + 1`, and let `F : W → N` be a proper
-smooth map to a connected oriented boundaryless manifold of dimension `n`. The restriction of `F`
-to the boundary `∂W`, with its outward-first orientation, has degree zero
-(`TauCeti.degree_boundaryOrientation_comp_subtypeVal_eq_zero`).
+Let $`W` be an oriented manifold with boundary of dimension $`n + 1`, and let $`F : W \to N` be a
+proper smooth map to a connected oriented boundaryless manifold of dimension $`n`. The restriction
+of $`F` to the boundary $`\partial W`, with its outward-first orientation, has degree zero
+({forward}`TauCeti.degree_boundaryOrientation_comp_subtypeVal_eq_zero`).
 
-The proof is Stokes' theorem. For a top form `θ` on `N`, the pullback `F^*θ` is closed, since
-pullback commutes with the exterior derivative and every `(n + 1)`-form on `N` vanishes. Hence
-`∫_{∂W} F^*θ = ∫_W d(F^*θ) = 0` (`TauCeti.integralTopForm_mpullback_comp_subtypeVal_eq_zero`
-in `TauCeti.Geometry.Manifold.DifferentialForm.Integration.Stokes`). Choosing `θ` of
-integral one, the degree formula `∫_{∂W} F^*θ = deg(F|∂W) ∫_N θ` gives `deg(F|∂W) = 0`.
+The proof is Stokes' theorem. For a top form $`\theta` on $`N`, the pullback $`F^*\theta` is closed,
+since pullback commutes with the exterior derivative and every $`(n + 1)`-form on $`N` vanishes.
+Hence $`\int_{\partial W} F^*\theta = \int_W d(F^*\theta) = 0`
+({name}`TauCeti.integralTopForm_mpullback_comp_subtypeVal_eq_zero` in
+{module}`TauCeti.Geometry.Manifold.DifferentialForm.Integration.Stokes`). Choosing $`\theta` of
+integral one, the degree formula $`\int_{\partial W} F^*\theta = \deg(F|\partial W) \int_N \theta`
+gives $`\deg(F|\partial W) = 0`.
 
-When the boundary is split into an incoming part `M₀` and an outgoing part `M₁`, that is, when
-`∂W` is the disjoint union of the images of injective local diffeomorphisms `j₀ : M₀ → ∂W` reversing
-and `j₁ : M₁ → ∂W` preserving orientation, the signed count over `∂W` is the signed count over `M₁`
-minus that over `M₀` (`TauCeti.degreeAtRegularValue_eq_add_of_isCompl_range` in
-`TauCeti.Geometry.Manifold.Degree.Basic`). So the two ends of
-the cobordism have the same degree: `deg (F ∘ j₀) = deg (F ∘ j₁)`
-(`TauCeti.degree_eq_of_cobordism`). The ends need not be compact, only the map `F` proper.
+When the boundary is split into an incoming part $`M_0` and an outgoing part $`M_1`, that is, when
+$`\partial W` is the disjoint union of the images of injective local diffeomorphisms
+$`j_0 : M_0 \to \partial W` reversing and $`j_1 : M_1 \to \partial W` preserving orientation, the
+signed count over $`\partial W` is the signed count over $`M_1` minus that over $`M_0`
+({name}`TauCeti.degreeAtRegularValue_eq_add_of_isCompl_range` in
+{module}`TauCeti.Geometry.Manifold.Degree.Basic`). So the two ends of the cobordism have the same
+degree: $`\deg (F \circ j_0) = \deg (F \circ j_1)` ({forward}`TauCeti.degree_eq_of_cobordism`). The
+ends need not be compact, only the map $`F` proper.
 
-This is the invariance used for evaluation maps of moduli spaces: along a compact oriented
-universal family whose boundary is the final minus the initial moduli space, the evaluation degree
-is unchanged. The homotopy invariance `TauCeti.degree_eq_of_homotopy` is the special case of the
-cylinder `M × [0, 1]`, proved there directly.
+This is the invariance used for evaluation maps of moduli spaces: along a compact oriented universal
+family whose boundary is the final minus the initial moduli space, the evaluation degree is
+unchanged. The homotopy invariance {name}`TauCeti.degree_eq_of_homotopy` is the special case of the
+cylinder $`M \times [0, 1]`, proved there directly.
 
 ## Main results
 
-* `TauCeti.degree_boundaryOrientation_comp_subtypeVal_eq_zero`,
-  `TauCeti.degreeAtRegularValue_boundaryOrientation_comp_subtypeVal_eq_zero`: the restriction of a
-  proper smooth map to the oriented boundary has degree zero, and signed count zero over every
-  regular value.
-* `TauCeti.continuousDegree_boundaryOrientation_comp_subtypeVal_eq_zero`: a continuous map
+* {forward}`TauCeti.degree_boundaryOrientation_comp_subtypeVal_eq_zero`,
+  {forward}`TauCeti.degreeAtRegularValue_boundaryOrientation_comp_subtypeVal_eq_zero`: the
+  restriction of a proper smooth map to the oriented boundary has degree zero, and signed count zero
+  over every regular value.
+* {forward}`TauCeti.continuousDegree_boundaryOrientation_comp_subtypeVal_eq_zero`: a continuous map
   extending across a compact oriented manifold has degree zero on its outward-oriented boundary.
-* `TauCeti.degree_eq_of_cobordism`: the two ends of an oriented cobordism over `N` have the same
-  degree.
+* {forward}`TauCeti.degree_eq_of_cobordism`: the two ends of an oriented cobordism over $`N` have
+  the same degree.
 
 ## References
 
-* J. W. Milnor, *Topology from the Differentiable Viewpoint*, University Press of Virginia, 1965,
+* J. W. Milnor, _Topology from the Differentiable Viewpoint_, University Press of Virginia, 1965,
   §5, Lemma 1.
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
   Springer, 2013, Chapter 17, section Degree Theory.
 -/
 
@@ -80,10 +86,10 @@ variable {n : ℕ} {W : Type*} [TopologicalSpace W] [ChartedSpace (EuclideanHalf
 local instance : IsManifold 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ ((𝓡∂ (n + 1)).boundary W) :=
   isManifold_boundary W
 
-/-- **The boundary of a manifold maps with degree zero.** The restriction of a proper smooth map
-`F : W → N`, from an oriented manifold with boundary of dimension `n + 1` to a connected oriented
-boundaryless manifold of dimension `n`, to the boundary `∂W` with its outward-first orientation
-has degree zero. -/
+/-- *The boundary of a manifold maps with degree zero.* The restriction of a proper smooth map
+$`F : W \to N`, from an oriented manifold with boundary of dimension $`n + 1` to a connected
+oriented boundaryless manifold of dimension {lean}`n`, to the boundary $`\partial W` with its
+outward-first orientation has degree zero. -/
 theorem degree_boundaryOrientation_comp_subtypeVal_eq_zero
     (o : Manifold.Orientation (𝓡∂ (n + 1)) W (Fin (n + 1))) (o' : Manifold.Orientation J N (Fin n))
     {F : W → N} (hF : ContMDiff (𝓡∂ (n + 1)) J ∞ F) (hFp : IsProperMap F) :
@@ -103,8 +109,8 @@ theorem degree_boundaryOrientation_comp_subtypeVal_eq_zero
     (RoughForm.isCompact_tsupport_mpullback hFp hθc)] at h
   exact_mod_cast h.symm
 
-/-- The restriction of a proper smooth map to the oriented boundary `∂W` has signed count zero
-over every regular value. -/
+/-- The restriction of a proper smooth map to the oriented boundary $`\partial W` has signed count
+zero over every regular value. -/
 theorem degreeAtRegularValue_boundaryOrientation_comp_subtypeVal_eq_zero
     (o : Manifold.Orientation (𝓡∂ (n + 1)) W (Fin (n + 1))) (o' : Manifold.Orientation J N (Fin n))
     {F : W → N} (hF : ContMDiff (𝓡∂ (n + 1)) J ∞ F) (hFp : IsProperMap F) {y : N}
@@ -129,12 +135,12 @@ theorem continuousDegree_boundaryOrientation_comp_subtypeVal_eq_zero
     hG.comp_subtypeVal_boundary (hFG.comp (.refl _))).trans
       (degree_boundaryOrientation_comp_subtypeVal_eq_zero o o' hG hG.continuous.isProperMap)
 
-/-- **Cobordism invariance of the degree.** Let `F : W → N` be a proper smooth map from an
-oriented manifold with boundary of dimension `n + 1` to a connected oriented boundaryless manifold
-of dimension `n`. Suppose the boundary `∂W` is the disjoint union of the images of injective
-smooth local diffeomorphisms `j₀ : M₀ → ∂W`, reversing orientation, and `j₁ : M₁ → ∂W`, preserving
-it, so that `∂W = M₁ - M₀` as oriented manifolds. Then the maps `f₀ = F ∘ j₀` and `f₁ = F ∘ j₁`
-have the same degree. -/
+/-- *Cobordism invariance of the degree.* Let $`F : W \to N` be a proper smooth map from an oriented
+manifold with boundary of dimension $`n + 1` to a connected oriented boundaryless manifold of
+dimension {lean}`n`. Suppose the boundary $`\partial W` is the disjoint union of the images of
+injective smooth local diffeomorphisms $`j_0 : M_0 \to \partial W`, reversing orientation, and
+$`j_1 : M_1 \to \partial W`, preserving it, so that $`\partial W = M_1 - M_0` as oriented manifolds.
+Then the maps $`f_0 = F \circ j_0` and $`f_1 = F \circ j_1` have the same degree. -/
 theorem degree_eq_of_cobordism {E₀ H₀ M₀ : Type*} [NormedAddCommGroup E₀] [NormedSpace ℝ E₀]
     [FiniteDimensional ℝ E₀] [TopologicalSpace H₀] {I₀ : ModelWithCorners ℝ E₀ H₀}
     [TopologicalSpace M₀] [ChartedSpace H₀ M₀] [IsManifold I₀ ∞ M₀] [BoundarylessManifold I₀ M₀]

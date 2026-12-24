@@ -10,6 +10,8 @@ public import TauCeti.Geometry.Manifold.DifferentialForm.Opens.ModelSpace
 public import TauCeti.Analysis.Normed.Module.Alternating.Complex
 import TauCeti.Analysis.Calculus.FDeriv.AlmostComplexType
 
+set_option doc.verso true
+
 /-!
 # Flat formula for Dolbeault differentiation on open subsets
 
@@ -32,8 +34,9 @@ open SmoothAlmostComplexStructure
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [NormedAddCommGroup F] [NormedSpace ℂ F] {k : ℕ}
 
-/-- Restriction to the whole open domain preserves the value of `∂bar`. The tangent and
-coefficient fibres at `⟨z, mem_univ z⟩` identify definitionally with their model spaces. -/
+/-- Restriction to the whole open domain preserves the value of $`\bar{\partial}`. The tangent and
+coefficient fibres at {lean}`(⟨z, mem_univ z⟩ : (⊤ : TopologicalSpace.Opens E))` identify
+definitionally with their model spaces. -/
 theorem delBar_val_eq_mpullback_top (η : SmoothForm 𝓘(ℝ, E) E F k) (z : E) :
     ((ofComplexManifold E E).delBar η).val z =
       ((ofComplexManifold E (⊤ : TopologicalSpace.Opens E)).delBar
@@ -43,7 +46,7 @@ theorem delBar_val_eq_mpullback_top (η : SmoothForm 𝓘(ℝ, E) E F k) (z : E)
     (isPseudoholomorphic_ofComplexManifold_subtype_val (⊤ : TopologicalSpace.Opens E)),
     coe_mpullback_subtype_val_apply]
 
-/-- On a form of pure type, `∂bar` is the alternation of the conjugate-linear part of the
+/-- On a form of pure type, $`\bar{\partial}` is the alternation of the conjugate-linear part of the
 real derivative of its coefficient field. -/
 private theorem delBar_eq_alternatizeUncurryFin_of_isOfType {p q : ℕ}
     {U : TopologicalSpace.Opens E} {η : SmoothForm 𝓘(ℝ, E) U F k}
@@ -84,7 +87,7 @@ private theorem delBar_eq_alternatizeUncurryFin_of_isOfType {p q : ℕ}
     _root_.smul_apply, _root_.add_apply, ContinuousLinearMap.comp_apply,
     ContinuousLinearMap.id_apply, ← ofReal_ofNat, ← ofReal_inv, Complex.coe_smul]
 
-/-- On an open subset of a complex normed space, `∂bar` is the alternation of the
+/-- On an open subset of a complex normed space, $`\bar{\partial}` is the alternation of the
 conjugate-linear part of the derivative of any ambient representative. Its values outside the
 open subset are irrelevant; no finite-dimensionality or boundary extension is required. -/
 theorem delBar_eq_alternatizeUncurryFin_of_opens {U : TopologicalSpace.Opens E}

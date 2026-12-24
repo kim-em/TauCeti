@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Geometry.Manifold.Diffeomorph
 
+set_option doc.verso true
+
 /-!
 # Lowering the regularity of a diffeomorphism
 
@@ -29,7 +31,7 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {N : Type*} [TopologicalSpace N] [ChartedSpace H' N]
   {m n : ℕ∞ω}
 
-/-- A `C^n` diffeomorphism as a `C^m` diffeomorphism for `m ≤ n`. -/
+/-- A $`C^n` diffeomorphism as a $`C^m` diffeomorphism for $`m \le n`. -/
 def ofLE (e : M ≃ₘ^n⟮I, J⟯ N) (h : m ≤ n) : M ≃ₘ^m⟮I, J⟯ N where
   toEquiv := e.toEquiv
   contMDiff_toFun := e.contMDiff.of_le h

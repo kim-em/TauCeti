@@ -15,62 +15,75 @@ import TauCeti.Analysis.InnerProductSpace.Projection.OrthogonalVector
 import TauCeti.Geometry.Manifold.MFDeriv.IsInvertible
 import TauCeti.Geometry.Manifold.MFDeriv.Prod
 import TauCeti.LinearAlgebra.Alternating.ConsCons
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The rotation family of a sphere and its degree
 
-Let `E` be an oriented real inner product space of dimension `n + 1`, with unit sphere `Sⁿ`, and
-fix `p ∈ Sⁿ`. The unit tangent vectors of `Sⁿ` at `p` are the unit vectors `v` of the hyperplane
-`p^⊥ = (ℝ ∙ p)ᗮ`, the image of the tangent space at `p` in `E` (`range_mvfderiv_subtypeVal`), so
-they form the unit sphere `Sⁿ⁻¹` of `p^⊥`. Rotating `p` towards `v` traces the great circle
-`z ↦ Re z • p + Im z • v`. These circles assemble into the **rotation family**
-(`TauCeti.sphereRotationFamily`)
+Let $`E` be an oriented real inner product space of dimension $`n + 1`, with unit sphere $`S^n`, and
+fix $`p \in S^n`. The unit tangent vectors of $`S^n` at $`p` are the unit vectors $`v` of the
+hyperplane $`p^\perp = (\mathbb{R} \cdot p)^\perp`, the image of the tangent space at $`p` in $`E`
+({name}`range_mvfderiv_subtypeVal`), so they form the unit sphere $`S^{n-1}` of $`p^\perp`. Rotating
+$`p` towards $`v` traces the great circle
+$`z \mapsto \operatorname{Re} z \cdot p + \operatorname{Im} z \cdot v`. These circles assemble into
+the *rotation family* ({forward}`TauCeti.sphereRotationFamily`)
 
-`F : Sⁿ⁻¹ × S¹ → Sⁿ`, `F (v, z) = Re z • p + Im z • v`,
+$`F : S^{n-1} \times S^1 \to S^n`,
+$`F (v, z) = \operatorname{Re} z \cdot p + \operatorname{Im} z \cdot v`,
 
-with `S¹` the unit circle of `ℂ`. Each point `q ≠ ±p` has exactly two preimages under `F`,
-`(v₀, z₀)` and `(-v₀, conj z₀)`, which trace the same great circle through `p` and `q` in opposite
-directions (`TauCeti.sphereRotationFamily_eq_sphereRotationFamily_iff`), while `F` collapses
-`Sⁿ⁻¹ × {±1}` to `±p`.
+with $`S^1` the unit circle of $`\mathbb{C}`. Each point $`q \ne \pm p` has exactly two preimages
+under $`F`, $`(v_0, z_0)` and $`(-v_0, \operatorname{conj}(z_0))`, which trace the same great circle
+through $`p` and $`q` in opposite directions
+({forward}`TauCeti.sphereRotationFamily_eq_sphereRotationFamily_iff`), while $`F` collapses
+$`S^{n-1} \times \{\pm 1\}` to $`\pm p`.
 
-We orient `Sⁿ` and `Sⁿ⁻¹ ⊆ p^⊥` by their outward normals (`Orientation.sphereOrientation`), the
-hyperplane `p^⊥` with `p` as positive normal (`Orientation.orthogonalSpanSingleton`), `S¹` as the
-unit circle of `ℂ`, and `Sⁿ⁻¹ × S¹` as a product with the first factor first. The derivative of `F`
-is computed in `TauCeti.mvfderiv_coe_sphereRotationFamily_apply`. At a point with `Im z ≠ 0` it is
-invertible (`TauCeti.isInvertible_mfderiv_sphereRotationFamily`), with orientation sign
-`(-1)ⁿ⁻¹ · sign(Im z)ⁿ⁻¹` (`Orientation.orientationSign_sphereRotationFamily`). The two preimages of
-`q ≠ ±p` have `Im z` of opposite signs, so every such `q` is a regular value
-(`TauCeti.isRegularValue_sphereRotationFamily`) at which the degree of `F` is `1 + (-1)ⁿ⁻¹`
-(`Orientation.degreeAtRegularValue_sphereRotationFamily`). For odd `n` the degree is `2`
-(`Orientation.degreeAtRegularValue_sphereRotationFamily_of_even`), and for even `n` it is `0`.
+We orient $`S^n` and $`S^{n-1} \subseteq p^\perp` by their outward normals
+({name}`Orientation.sphereOrientation`), the hyperplane $`p^\perp` with $`p` as positive normal
+({name}`Orientation.orthogonalSpanSingleton`), $`S^1` as the unit circle of $`\mathbb{C}`, and
+$`S^{n-1} \times S^1` as a product with the first factor first. The derivative of $`F` is computed
+in {forward}`TauCeti.mvfderiv_coe_sphereRotationFamily_apply`. At a point with
+$`\operatorname{Im} z \ne 0` it is invertible
+({forward}`TauCeti.isInvertible_mfderiv_sphereRotationFamily`), with orientation sign
+$`(-1)^{n-1} \cdot \operatorname{sign}(\operatorname{Im} z)^{n-1}`
+({forward}`Orientation.orientationSign_sphereRotationFamily`). The two preimages of $`q \ne \pm p`
+have $`\operatorname{Im} z` of opposite signs, so every such $`q` is a regular value
+({forward}`TauCeti.isRegularValue_sphereRotationFamily`) at which the degree of $`F` is
+$`1 + (-1)^{n-1}` ({forward}`Orientation.degreeAtRegularValue_sphereRotationFamily`). For odd $`n`
+the degree is $`2` ({forward}`Orientation.degreeAtRegularValue_sphereRotationFamily_of_even`), and
+for even $`n` it is $`0`.
 
-Evaluated at `p`, the rotation of `Sⁿ` by the angle of `z` in the plane spanned by `p` and `v`
-gives `F (v, z)`. So `F` is the evaluation at `p` of a family of rotations, and its degree two
+Evaluated at $`p`, the rotation of $`S^n` by the angle of $`z` in the plane spanned by $`p` and $`v`
+gives $`F(v, z)`. So $`F` is the evaluation at $`p` of a family of rotations, and its degree two
 in odd dimensions is the input to the direct proof that odd spheres are covered by
 diffeomorphisms (Barraud–Damian–Humilière–Oancea, Proposition 6.34).
 
-In the statements, `n = m + 1`, so that `Sⁿ⁻¹ = Sᵐ` is modelled on `ℝᵐ`.
+In the statements, $`n = m + 1`, so that $`S^{n-1} = S^m` is modelled on $`\mathbb{R}^m`.
 
 ## Main declarations
 
-* `TauCeti.sphereRotationFamily`: the rotation family `(v, z) ↦ Re z • p + Im z • v`.
-* `TauCeti.contMDiff_sphereRotationFamily`: it is smooth.
-* `TauCeti.mvfderiv_coe_sphereRotationFamily_apply`: its derivative.
-* `TauCeti.sphereRotationFamily_eq_sphereRotationFamily_iff`: the two preimages of a point
-  `q ≠ ±p`.
-* `TauCeti.sphereRotationFamily_eq_or_eq_neg_of_im_eq_zero`: points with `Im z = 0` are sent to
-  `±p`.
-* `TauCeti.isInvertible_mfderiv_sphereRotationFamily`: its derivative is invertible where
-  `Im z ≠ 0`.
-* `Orientation.orientationSign_sphereRotationFamily`: its orientation sign there.
-* `TauCeti.isRegularValue_sphereRotationFamily`: every point other than `±p` is a regular value.
-* `Orientation.degreeAtRegularValue_sphereRotationFamily`: the degree is `1 + (-1)ⁿ⁻¹` there.
+* {forward}`TauCeti.sphereRotationFamily`: the rotation family
+  $`(v, z) \mapsto \operatorname{Re} z \cdot p + \operatorname{Im} z \cdot v`.
+* {forward}`TauCeti.contMDiff_sphereRotationFamily`: it is smooth.
+* {forward}`TauCeti.mvfderiv_coe_sphereRotationFamily_apply`: its derivative.
+* {forward}`TauCeti.sphereRotationFamily_eq_sphereRotationFamily_iff`: the two preimages of a point
+  $`q \ne \pm p`.
+* {forward}`TauCeti.sphereRotationFamily_eq_or_eq_neg_of_im_eq_zero`: points with
+  $`\operatorname{Im} z = 0` are sent to $`\pm p`.
+* {forward}`TauCeti.isInvertible_mfderiv_sphereRotationFamily`: its derivative is invertible where
+  $`\operatorname{Im} z \ne 0`.
+* {forward}`Orientation.orientationSign_sphereRotationFamily`: its orientation sign there.
+* {forward}`TauCeti.isRegularValue_sphereRotationFamily`: every point other than $`\pm p` is a
+  regular value.
+* {forward}`Orientation.degreeAtRegularValue_sphereRotationFamily`: the degree is $`1 + (-1)^{n-1}`
+  there.
 
 ## References
 
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, §6.4 (Proposition 6.34).
-* J. W. Milnor, *Topology from the Differentiable Viewpoint*, University Press of Virginia, 1965,
+* J. W. Milnor, _Topology from the Differentiable Viewpoint_, University Press of Virginia, 1965,
   §5 (the degree as a signed count of preimages).
 -/
 
@@ -94,10 +107,11 @@ private theorem inner_coe_coe_sphere (p : sphere (0 : E) 1)
     (v : sphere (0 : (ℝ ∙ (p : E))ᗮ) 1) : ⟪(p : E), ((v : (ℝ ∙ (p : E))ᗮ) : E)⟫ = 0 :=
   Submodule.mem_orthogonal_singleton_iff_inner_right.1 (v : (ℝ ∙ (p : E))ᗮ).property
 
-/-- The **rotation family** at a point `p` of the unit sphere `Sⁿ` of `E`: a unit vector `v` of
-`p^⊥`, that is a unit tangent vector of `Sⁿ` at `p`, and a point `z` of the unit circle of `ℂ` are
-sent to `Re z • p + Im z • v`, the point reached by rotating `p` towards `v` by the angle of
-`z`. -/
+/-- The *rotation family* at a point {lean}`p` of the unit sphere $`S^n` of {lean}`E`: a unit vector
+$`v` of $`p^\perp`, that is a unit tangent vector of $`S^n` at {lean}`p`, and a point $`z` of the
+unit circle of $`\mathbb{C}` are sent to
+$`\operatorname{Re} z \cdot p + \operatorname{Im} z \cdot v`, the point reached by rotating
+{lean}`p` towards $`v` by the angle of $`z`. -/
 def sphereRotationFamily (p : sphere (0 : E) 1) :
     sphere (0 : (ℝ ∙ (p : E))ᗮ) 1 × sphere (0 : ℂ) 1 → sphere (0 : E) 1 := fun x ↦
   ⟨(x.2 : ℂ).re • (p : E) + (x.2 : ℂ).im • ((x.1 : (ℝ ∙ (p : E))ᗮ) : E), by
@@ -136,9 +150,11 @@ theorem contMDiff_sphereRotationFamily (p : sphere (0 : E) 1) :
       ((Complex.imCLM.contDiff.contMDiff.comp hz).smul hv))
     fun x ↦ (sphereRotationFamily p x).property
 
-/-- **The derivative of the rotation family.** Read in `E`, a tangent vector `(a, b)` at `(v, z)`
-is sent to `Re b • p + Im b • v + Im z • a`, where `a` and `b` are read in `p^⊥` and in `ℂ` through
-the derivatives of the inclusions. -/
+/-- *The derivative of the rotation family.* Read in {lean}`E`, a tangent vector $`(a, b)` at
+$`(v, z)` is sent to
+$`\operatorname{Re} b \cdot p + \operatorname{Im} b \cdot v + \operatorname{Im} z \cdot a`, where
+$`a` and $`b` are read in $`p^\perp` and in $`\mathbb{C}` through the derivatives of the inclusions.
+-/
 theorem mvfderiv_coe_sphereRotationFamily_apply (p : sphere (0 : E) 1)
     (x : sphere (0 : (ℝ ∙ (p : E))ᗮ) 1 × sphere (0 : ℂ) 1)
     (w : TangentSpace ((𝓡 m).prod (𝓡 1)) x) :
@@ -189,8 +205,9 @@ theorem mvfderiv_coe_sphereRotationFamily_apply (p : sphere (0 : E) 1)
 
 /-! ### Fibres -/
 
-/-- Two points of the domain, one of them off `Sᵐ × {±1}`, have the same image exactly when they
-are equal or exchanged by the involution `(v, z) ↦ (-v, conj z)`. -/
+/-- Two points of the domain, one of them off $`S^m \times \{\pm 1\}`, have the same image exactly
+when they are equal or exchanged by the involution $`(v, z) \mapsto (-v, \operatorname{conj}(z))`.
+-/
 theorem sphereRotationFamily_eq_sphereRotationFamily_iff (p : sphere (0 : E) 1)
     {x y : sphere (0 : (ℝ ∙ (p : E))ᗮ) 1 × sphere (0 : ℂ) 1} (hx : (x.2 : ℂ).im ≠ 0) :
     sphereRotationFamily p y = sphereRotationFamily p x ↔
@@ -228,7 +245,7 @@ theorem sphereRotationFamily_eq_sphereRotationFamily_iff (p : sphere (0 : E) 1)
       simp only [coe_sphereRotationFamily, hv, hz, Complex.conj_re, Complex.conj_im, neg_smul,
         smul_neg, neg_neg]
 
-/-- A point with `Im z = 0` is sent to `p` or to `-p`. -/
+/-- A point with $`\operatorname{Im} z = 0` is sent to {lean}`p` or to $`-p`. -/
 theorem sphereRotationFamily_eq_or_eq_neg_of_im_eq_zero (p : sphere (0 : E) 1)
     {x : sphere (0 : (ℝ ∙ (p : E))ᗮ) 1 × sphere (0 : ℂ) 1} (hx : (x.2 : ℂ).im = 0) :
     sphereRotationFamily p x = p ∨ sphereRotationFamily p x = -p := by
@@ -238,7 +255,8 @@ theorem sphereRotationFamily_eq_or_eq_neg_of_im_eq_zero (p : sphere (0 : E) 1)
   · exact .inl (Subtype.ext (by simp [h, hx]))
   · exact .inr (Subtype.ext (by simp [h, hx]))
 
-/-- Every point of the sphere other than `±p` is the image of a point with `Im z > 0`. -/
+/-- Every point of the sphere other than $`\pm p` is the image of a point with
+$`\operatorname{Im} z > 0`. -/
 theorem exists_sphereRotationFamily_eq (p : sphere (0 : E) 1) {q : sphere (0 : E) 1}
     (hqp : q ≠ p) (hqp' : q ≠ -p) :
     ∃ x, 0 < (x.2 : ℂ).im ∧ sphereRotationFamily p x = q := by
@@ -283,8 +301,8 @@ theorem exists_sphereRotationFamily_eq (p : sphere (0 : E) 1) {q : sphere (0 : E
 
 /-! ### Orientation signs -/
 
-/-- The derivative of the rotation family followed by that of the inclusion of `Sᵐ⁺¹` is the
-derivative of the family read in `E`. -/
+/-- The derivative of the rotation family followed by that of the inclusion of $`S^{m+1}` is the
+derivative of the family read in {lean}`E`. -/
 private theorem mvfderiv_coe_mfderiv_sphereRotationFamily_apply (p : sphere (0 : E) 1)
     (x : sphere (0 : (ℝ ∙ (p : E))ᗮ) 1 × sphere (0 : ℂ) 1)
     (w : TangentSpace ((𝓡 m).prod (𝓡 1)) x) :
@@ -295,9 +313,9 @@ private theorem mvfderiv_coe_mfderiv_sphereRotationFamily_apply (p : sphere (0 :
     ((contMDiff_coe_sphere (E := E) (n := m + 1) (m := 1) _).mdifferentiableAt one_ne_zero)
     ((contMDiff_sphereRotationFamily p x).mdifferentiableAt (by simp)) w).symm
 
-/-- A tangent basis `b` of the unit sphere of `p^⊥` at `v` is positive for the outward-normal
-orientation exactly when `p, v, b₁, …, bₘ`, read in `E`, has positive volume, and this volume does
-not vanish. -/
+/-- A tangent basis {lean}`b` of the unit sphere of $`p^\perp` at {lean}`v` is positive for the
+outward-normal orientation exactly when $`p, v, b_1, \ldots, b_m`, read in {lean}`E`, has positive
+volume, and this volume does not vanish. -/
 private theorem volumeForm_cons_cons_mvfderiv (o : Orientation ℝ E (Fin (m + 1 + 1)))
     (p : sphere (0 : E) 1) (v : sphere (0 : (ℝ ∙ (p : E))ᗮ) 1)
     (b : Basis (Fin m) ℝ (TangentSpace (𝓡 m) v)) :
@@ -335,24 +353,27 @@ private theorem volumeForm_cons_cons_mvfderiv (o : Orientation ℝ E (Fin (m + 1
       Orientation.volumeForm_apply_pos_iff, Orientation.orientation_eq_orthogonalSpanSingleton_iff,
       hW]
 
-/-- A tangent basis of the unit sphere `Sᵐ` of `p^⊥` at `v`, positively or negatively oriented
-(when `m = 0` it is empty). -/
+/-- A tangent basis of the unit sphere $`S^m` of $`p^\perp` at {lean}`v`, positively or negatively
+oriented (when $`m = 0` it is empty). -/
 private def sphereTangentBasis {p : sphere (0 : E) 1} (v : sphere (0 : (ℝ ∙ (p : E))ᗮ) 1) :
     Basis (Fin m) ℝ (TangentSpace (𝓡 m) v) :=
   finBasisOfFinrankEq ℝ (TangentSpace (𝓡 m) v) (finrank_euclideanSpace_fin (𝕜 := ℝ) (n := m))
 
-/-- The product of tangent bases `b` of `Sᵐ` at `v` and `c` of `S¹` at `z`, with `b` first, as a
-basis of the tangent space of `Sᵐ × S¹` at `(v, z)`. -/
+/-- The product of tangent bases {lean}`b` of $`S^m` at $`v` and {lean}`c` of $`S^1` at $`z`, with
+{lean}`b` first, as a basis of the tangent space of $`S^m \times S^1` at $`(v, z)`. -/
 private def prodTangentBasis {p : sphere (0 : E) 1}
     {x : sphere (0 : (ℝ ∙ (p : E))ᗮ) 1 × sphere (0 : ℂ) 1}
     (b : Basis (Fin m) ℝ (TangentSpace (𝓡 m) x.1)) (c : Basis (Fin 1) ℝ (TangentSpace (𝓡 1) x.2)) :
     Basis (Fin (m + 1)) ℝ (TangentSpace ((𝓡 m).prod (𝓡 1)) x) :=
   (b.prod c).reindex finSumFinEquiv
 
-/-- The derivative of the rotation family at `x = (v, z)`, read in `E`, carries the product basis
-of a tangent basis `b` at `v` and a tangent basis `c` at `z` to `Im z • a₁, …, Im z • aₘ, β`, where
-`a` and `β` are `b` and `c` read in `p^⊥` and in `ℂ`. So the volume of `F x` followed by this image
-is that of `p, v, a₁, …, aₘ` times `(-1)ᵐ (Im z)ᵐ (Re z Im β - Im z Re β)`. -/
+/-- The derivative of the rotation family at $`x = (v, z)`, read in {lean}`E`, carries the product
+basis of a tangent basis {lean}`b` at $`v` and a tangent basis {lean}`c` at $`z` to
+$`\operatorname{Im} z \cdot a_1, \ldots, \operatorname{Im} z \cdot a_m, \beta`, where $`a` and
+$`\beta` are {lean}`b` and {lean}`c` read in $`p^\perp` and in $`\mathbb{C}`. So the volume of
+$`F(x)` followed by this image is that of $`p, v, a_1, \ldots, a_m` times
+$`(-1)^m (\operatorname{Im} z)^m (\operatorname{Re} z \operatorname{Im} \beta - \operatorname{Im} z \operatorname{Re} \beta)`.
+-/
 private theorem volumeForm_cons_mfderiv_sphereRotationFamily
     (o : Orientation ℝ E (Fin (m + 1 + 1))) (p : sphere (0 : E) 1)
     (x : sphere (0 : (ℝ ∙ (p : E))ᗮ) 1 × sphere (0 : ℂ) 1)
@@ -393,10 +414,10 @@ private theorem volumeForm_cons_mfderiv_sphereRotationFamily
   -- with the factor `Re z Im β - Im z Re β`.
   exact (o.volumeForm.map_cons_snoc_smul_add_smul (p : E) v a _ _ _ _ _).trans (smul_eq_mul _ _)
 
-/-- At a point `(v, z)` with `Im z ≠ 0`, the derivative of the rotation family carries the product
-basis of a tangent basis `b` at `v` and a positively oriented tangent basis `c` at `z` to a linearly
-independent family: the volume computed in `volumeForm_cons_mfderiv_sphereRotationFamily` does not
-vanish. -/
+/-- At a point $`(v, z)` with $`\operatorname{Im} z \ne 0`, the derivative of the rotation family
+carries the product basis of a tangent basis {lean}`b` at $`v` and a positively oriented tangent
+basis {lean}`c` at $`z` to a linearly independent family: the volume computed in
+{name}`volumeForm_cons_mfderiv_sphereRotationFamily` does not vanish. -/
 private theorem linearIndependent_mfderiv_sphereRotationFamily
     (o : Orientation ℝ E (Fin (m + 1 + 1))) (p : sphere (0 : E) 1)
     {x : sphere (0 : (ℝ ∙ (p : E))ᗮ) 1 × sphere (0 : ℂ) 1} (hx : (x.2 : ℂ).im ≠ 0)
@@ -414,9 +435,9 @@ private theorem linearIndependent_mfderiv_sphereRotationFamily
   exact LinearIndependent.of_comp (mvfderiv (𝓡 (m + 1)) ((↑) : sphere (0 : E) 1 → E)
     (sphereRotationFamily p x)).toLinearMap (linearIndependent_finCons.1 h).1
 
-/-- At a point `(v, z)` with `Im z ≠ 0`, the derivative of the rotation family carries the product
-basis of a tangent basis `b` at `v` and a positively oriented tangent basis `c` at `z` onto a basis
-of the tangent space of the target. -/
+/-- At a point $`(v, z)` with $`\operatorname{Im} z \ne 0`, the derivative of the rotation family
+carries the product basis of a tangent basis {lean}`b` at $`v` and a positively oriented tangent
+basis {lean}`c` at $`z` onto a basis of the tangent space of the target. -/
 private theorem exists_basis_eq_mfderiv_sphereRotationFamily
     (o : Orientation ℝ E (Fin (m + 1 + 1))) (p : sphere (0 : E) 1)
     {x : sphere (0 : (ℝ ∙ (p : E))ᗮ) 1 × sphere (0 : ℂ) 1} (hx : (x.2 : ℂ).im ≠ 0)
@@ -429,7 +450,8 @@ private theorem exists_basis_eq_mfderiv_sphereRotationFamily
     (linearIndependent_mfderiv_sphereRotationFamily o p hx b hc)
     ((Fintype.card_fin _).trans (finrank_euclideanSpace_fin (𝕜 := ℝ)).symm), fun i ↦ by simp⟩
 
-/-- At a point with `Im z ≠ 0`, the derivative of the rotation family is invertible. -/
+/-- At a point with $`\operatorname{Im} z \ne 0`, the derivative of the rotation family is
+invertible. -/
 theorem isInvertible_mfderiv_sphereRotationFamily (p : sphere (0 : E) 1)
     {x : sphere (0 : (ℝ ∙ (p : E))ᗮ) 1 × sphere (0 : ℂ) 1} (hx : (x.2 : ℂ).im ≠ 0) :
     (mfderiv ((𝓡 m).prod (𝓡 1)) (𝓡 (m + 1)) (sphereRotationFamily p) x).IsInvertible := by
@@ -441,8 +463,8 @@ theorem isInvertible_mfderiv_sphereRotationFamily (p : sphere (0 : E) 1)
     (sphereTangentBasis x.1) (orientation_circleTangentBasis x.2)
   exact isInvertible_mfderiv_of_basis _ b' hb'
 
-/-- At a point `(v, z)` with `Im z ≠ 0`, the orientation sign of the rotation family is the sign
-of `(-1)ᵐ (Im z)ᵐ`. -/
+/-- At a point $`(v, z)` with $`\operatorname{Im} z \ne 0`, the orientation sign of the rotation
+family is the sign of $`(-1)^m (\operatorname{Im} z)^m`. -/
 theorem _root_.Orientation.orientationSign_sphereRotationFamily
     (o : Orientation ℝ E (Fin (m + 1 + 1))) (p : sphere (0 : E) 1)
     {x : sphere (0 : (ℝ ∙ (p : E))ᗮ) 1 × sphere (0 : ℂ) 1} (hx : (x.2 : ℂ).im ≠ 0) :
@@ -480,7 +502,8 @@ theorem _root_.Orientation.orientationSign_sphereRotationFamily
     simp only [← hb', volumeForm_cons_mfderiv_sphereRotationFamily]
     exact (mul_pos_iff_of_pos_left (mul_pos hκ h₂)).symm
 
-/-- At a point with `Im z > 0`, the orientation sign of the rotation family is `(-1)ᵐ`. -/
+/-- At a point with $`\operatorname{Im} z > 0`, the orientation sign of the rotation family is
+$`(-1)^m`. -/
 theorem _root_.Orientation.orientationSign_sphereRotationFamily_of_im_pos
     (o : Orientation ℝ E (Fin (m + 1 + 1)))
     (p : sphere (0 : E) 1) {x : sphere (0 : (ℝ ∙ (p : E))ᗮ) 1 × sphere (0 : ℂ) 1}
@@ -493,7 +516,7 @@ theorem _root_.Orientation.orientationSign_sphereRotationFamily_of_im_pos
     one_pow, mul_one]
   simp
 
-/-- At a point with `Im z < 0`, the rotation family preserves orientations. -/
+/-- At a point with $`\operatorname{Im} z < 0`, the rotation family preserves orientations. -/
 theorem _root_.Orientation.orientationSign_sphereRotationFamily_of_im_neg
     (o : Orientation ℝ E (Fin (m + 1 + 1)))
     (p : sphere (0 : E) 1) {x : sphere (0 : (ℝ ∙ (p : E))ᗮ) 1 × sphere (0 : ℂ) 1}
@@ -507,7 +530,7 @@ theorem _root_.Orientation.orientationSign_sphereRotationFamily_of_im_neg
 
 /-! ### Regular values and the degree -/
 
-/-- Every point of the sphere other than `±p` is a regular value of the rotation family. -/
+/-- Every point of the sphere other than $`\pm p` is a regular value of the rotation family. -/
 theorem isRegularValue_sphereRotationFamily (p : sphere (0 : E) 1) {q : sphere (0 : E) 1}
     (hqp : q ≠ p) (hqp' : q ≠ -p) :
     IsRegularValue ((𝓡 m).prod (𝓡 1)) (𝓡 (m + 1)) (sphereRotationFamily p) q := by
@@ -519,10 +542,10 @@ theorem isRegularValue_sphereRotationFamily (p : sphere (0 : E) 1) {q : sphere (
   rw [isRegularPoint_iff]
   exact (isInvertible_mfderiv_sphereRotationFamily p him).surjective
 
-/-- **The degree of the rotation family.** At every point `q ≠ ±p` of `Sᵐ⁺¹`, a regular value
-(`TauCeti.isRegularValue_sphereRotationFamily`), the rotation family `Sᵐ × S¹ → Sᵐ⁺¹` has degree
-`1 + (-1)ᵐ` for the outward-normal orientations. The two preimages of `q` contribute `(-1)ᵐ` and
-`1`. -/
+/-- *The degree of the rotation family.* At every point $`q \ne \pm p` of $`S^{m+1}`, a regular
+value ({name}`TauCeti.isRegularValue_sphereRotationFamily`), the rotation family
+$`S^m \times S^1 \to S^{m+1}` has degree $`1 + (-1)^m` for the outward-normal orientations. The two
+preimages of {lean}`q` contribute $`(-1)^m` and $`1`. -/
 theorem _root_.Orientation.degreeAtRegularValue_sphereRotationFamily
     (o : Orientation ℝ E (Fin (m + 1 + 1)))
     (p : sphere (0 : E) 1) {q : sphere (0 : E) 1} (hqp : q ≠ p) (hqp' : q ≠ -p) :
@@ -558,8 +581,8 @@ theorem _root_.Orientation.degreeAtRegularValue_sphereRotationFamily
     exact ⟨by simp [x'], rfl⟩
   · simp [x', h₁]
 
-/-- For odd `n = m + 1`, the rotation family `Sⁿ⁻¹ × S¹ → Sⁿ` has degree `2` at every point
-`q ≠ ±p`. -/
+/-- For odd $`n = m + 1`, the rotation family $`S^{n-1} \times S^1 \to S^n` has degree $`2` at every
+point $`q \ne \pm p`. -/
 theorem _root_.Orientation.degreeAtRegularValue_sphereRotationFamily_of_even
     (o : Orientation ℝ E (Fin (m + 1 + 1)))
     (p : sphere (0 : E) 1) (hm : Even m) {q : sphere (0 : E) 1} (hqp : q ≠ p) (hqp' : q ≠ -p) :

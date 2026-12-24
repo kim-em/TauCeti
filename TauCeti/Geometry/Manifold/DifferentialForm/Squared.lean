@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Manifold.DifferentialForm.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The exterior derivative squares to zero
@@ -15,14 +18,15 @@ derivative vanishes. The relative theorem applies to subsets with unique derivat
 contained in the closure of their interior. The unrestricted theorem therefore includes manifolds
 with boundary and corners and needs neither finite dimensionality nor completeness.
 
-The unbundled results assume `C²` section regularity; differentiability of the exterior derivative
+The unbundled results assume $`C^2` section regularity; differentiability of the exterior derivative
 is not a separate hypothesis. A simp theorem gives the square-zero identity for bundled smooth
-forms, and `TauCeti.mextDerivₗ_comp_mextDerivₗ` gives the identity for the bundled linear maps.
+forms, and {forward}`TauCeti.mextDerivₗ_comp_mextDerivₗ` gives the identity for the bundled linear
+maps.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Chapter 14.
-* Mathlib's flat square-zero theorem (`extDerivWithin_extDerivWithin_apply`).
+* John M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Chapter 14.
+* Mathlib's flat square-zero theorem ({name}`extDerivWithin_extDerivWithin_apply`).
 -/
 
 public section
@@ -38,7 +42,7 @@ variable {E H M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topologic
   {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
   [NormedAddCommGroup F] [NormedSpace ℝ F] {k : ℕ} [IsManifold I 2 M]
 
-/-- The exterior derivative within a subset squares to zero for a `C²` section. The subset has
+/-- The exterior derivative within a subset squares to zero for a $`C^2` section. The subset has
 unique derivatives and is contained in the closure of its interior. -/
 theorem mextDerivWithin_mextDerivWithin (φ : RoughForm I M F k) {s : Set M}
     (hφ : ContMDiffOn I (I.prod 𝓘(ℝ, E [⋀^Fin k]→L[ℝ] F)) 2
@@ -87,7 +91,7 @@ theorem SmoothForm.mextDeriv_mextDeriv (φ : SmoothForm I M F k) :
     exact φ.contMDiff.of_le (by simp)
   exact TauCeti.mextDeriv_mextDeriv φ.val hφ
 
-/-- The second exterior derivative of the `0`-form of a `C²` function vanishes. -/
+/-- The second exterior derivative of the $`0`-form of a $`C^2` function vanishes. -/
 @[simp]
 theorem mextDeriv_mextDeriv_ofFunction {f : M → F} (hf : ContMDiff I 𝓘(ℝ, F) 2 f) :
     mextDeriv (mextDeriv (RoughForm.ofFunction I f)) = 0 :=

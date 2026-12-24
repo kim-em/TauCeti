@@ -7,19 +7,23 @@ module
 
 public import TauCeti.Geometry.Manifold.DifferentialOperator.Complexification.Section
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.Complexification
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuity of complexified section operators
 
-Let `D : Γ(V) → Γ(W)` be a real-linear operator between the `C^r` and `C^{r'}` sections of real
-vector bundles, and `D_ℂ` its complexification (`ContMDiffSection.complexifyLinearMap`), acting
-on the sections of `ℂ ⊗ V` and `ℂ ⊗ W`. Give the real sections the topologies
-`ContMDiffSection.frameTopology` of families of frames, and the complexified sections those of
-the complexified frames. Then `D_ℂ` is continuous exactly when `D` is
-(`ContMDiffSection.continuous_complexifyLinearMap_iff`): `D` is the real part of `D_ℂ` on the real
-sections included as `1 ⊗ s`, and `D_ℂ` applies `D` to the real and imaginary parts of a section,
-and these inclusions and projections are continuous (`ContMDiffSection.oneTmulCLM`,
-`ContMDiffSection.realPartCLM`).
+Let $`D : \Gamma(V) \to \Gamma(W)` be a real-linear operator between the $`C^r` and $`C^{r'}`
+sections of real vector bundles, and $`D_{\mathbb{C}}` its complexification
+({name}`ContMDiffSection.complexifyLinearMap`), acting on the sections of $`\mathbb{C} \otimes V`
+and $`\mathbb{C} \otimes W`. Give the real sections the topologies
+{name}`ContMDiffSection.frameTopology` of families of frames, and the complexified sections those of
+the complexified frames. Then $`D_{\mathbb{C}}` is continuous exactly when $`D` is
+({forward}`ContMDiffSection.continuous_complexifyLinearMap_iff`): $`D` is the real part of
+$`D_{\mathbb{C}}` on the real sections included as $`1 \otimes s`, and $`D_{\mathbb{C}}` applies
+$`D` to the real and imaginary parts of a section, and these inclusions and projections are
+continuous ({name}`ContMDiffSection.oneTmulCLM`, {name}`ContMDiffSection.realPartCLM`).
 
 Analytic properties of complex operators thus transfer to the real operators they complexify:
 for instance the continuity of pseudodifferential operators, which are defined on complex
@@ -52,10 +56,10 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {κ : Type*} (e' : κ → Trivialization G (π G W)) [∀ j, MemTrivializationAtlas (e' j)]
   (U' : κ → Opens M) (hU' : ∀ j, (U' j : Set M) ⊆ (e' j).baseSet)
 
-/-- **A section operator is continuous exactly when its complexification is.** For the
-`C^r` and `C^{r'}` topologies of families of frames of the real bundles, and those of the
-complexified frames on the complexified bundles, the complexification `D_ℂ` of a real-linear
-operator `D` between sections is continuous if and only if `D` is. -/
+/-- *A section operator is continuous exactly when its complexification is.* For the $`C^r` and
+$`C^{r'}` topologies of families of frames of the real bundles, and those of the complexified frames
+on the complexified bundles, the complexification $`D_{\mathbb{C}}` of a real-linear operator
+{lean}`D` between sections is continuous if and only if {lean}`D` is. -/
 theorem continuous_complexifyLinearMap_iff {D : Cₛ^r⟮I; F, V⟯ →ₗ[ℝ] Cₛ^r'⟮I; G, W⟯} :
     letI := frameTopology (I := I) (n := r) e U hU
     letI := frameTopology (I := I) (n := r) (fun i ↦ (e i).complexification) U

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Geometry.Manifold.Diffeomorph
 
+set_option doc.verso true
+
 /-!
 # Descending diffeomorphisms through smooth retractions
 
@@ -16,7 +18,7 @@ for both the induced map and its inverse, so no smooth structure on a quotient n
 be constructed. This applies, for example, to the hyperbolic base of the universal cover
 of the unit tangent bundle of the hyperbolic plane.
 
-Reference: P. Scott, *The geometries of 3-manifolds*, Section 4, pp. 464–465
+Reference: P. Scott, _The geometries of 3-manifolds_, Section 4, pp. 464–465
 (descent of isometries to the hyperbolic base).
 -/
 

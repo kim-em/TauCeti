@@ -8,6 +8,9 @@ module
 public import TauCeti.Geometry.Manifold.DifferentialForm.Integration.CompactSupport
 public import TauCeti.Geometry.Manifold.DifferentialForm.Integration.Operations
 public import TauCeti.Geometry.Manifold.Orientation.Lift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Chart integrals against actual orientation lifts
@@ -33,7 +36,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   {k : ℕ}
 
 /-- The chart integral against a lift, with actual source-indexed chart signs and normalized
-Haar measure. Its basis choice is removed by `chartIntegral_eq_integral`. -/
+Haar measure. Its basis choice is removed by {forward}`chartIntegral_eq_integral`. -/
 def chartIntegral (l : OrientationLift I M (Fin k)) (φ : TauCeti.RoughForm I M ℝ k)
     (α : M) : ℝ :=
   let b := Module.finBasisOfFinrankEq ℝ E (by simpa using l.card_eq.symm)

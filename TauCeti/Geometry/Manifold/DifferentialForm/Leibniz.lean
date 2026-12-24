@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Geometry.Manifold.DifferentialForm.ExtDeriv
 
+set_option doc.verso true
+
 /-!
 # The degree-zero Leibniz rule for manifold forms
 
@@ -29,7 +31,8 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
 /-- The exterior derivative obeys the Leibniz rule on products of differentiable scalar functions.
 
 This is the degree-zero case of the fixed-pairing wedge rule: the two functions are represented by
-`RoughForm.ofFunction`, and the result is an equality of their 1-form derivatives at `x`. -/
+{name}`RoughForm.ofFunction`, and the result is an equality of their 1-form derivatives at
+{lean}`x`. -/
 theorem mextDeriv_ofFunction_mul {f g : M → ℝ} {x : M}
     (hf : MDifferentiableAt I 𝓘(ℝ, ℝ) f x)
     (hg : MDifferentiableAt I 𝓘(ℝ, ℝ) g x) :

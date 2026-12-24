@@ -7,30 +7,34 @@ module
 
 public import TauCeti.Geometry.Manifold.DifferentialForm.Integration.Measure
 import TauCeti.Geometry.Manifold.DifferentialForm.Opens
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The measure of a top form in a parametrization
 
-Let `ψ` be a top form on a `k`-dimensional manifold `N`, with measure `|ψ|`
-(`TauCeti.RoughForm.measure`), and let `q : P → N` be a map from a `k`-dimensional real vector
-space, differentiable and injective on an open set `V ⊆ P`: for instance the inverse of a chart, or
-a slice of a section of a moment map read in a reduced space. Then `|ψ|` on the image `q(V)` is the
-Haar measure of a basis `b` of `P` on `V`, carried by `q` and weighted by the absolute value of the
-coefficient
+Let $`\psi` be a top form on a $`k`-dimensional manifold $`N`, with measure $`|\psi|`
+({name}`TauCeti.RoughForm.measure`), and let $`q : P \to N` be a map from a $`k`-dimensional real
+vector space, differentiable and injective on an open set $`V \subseteq P`: for instance the inverse
+of a chart, or a slice of a section of a moment map read in a reduced space. Then $`|\psi|` on the
+image $`q(V)` is the Haar measure of a basis $`b` of $`P` on $`V`, carried by $`q` and weighted by
+the absolute value of the coefficient
 
-`ψ_(q x)(dq_x b₁, …, dq_x bₖ)`
+$`\psi_{q x}(dq_x b_1, \ldots, dq_x b_k)`
 
-of `ψ` on the images of the basis vectors
-(`TauCeti.RoughForm.map_withDensity_restrict_eq_restrict_image`). In particular the mass
-`|ψ|(q(W))` of the image of a measurable subset `W ⊆ V` is the integral of this coefficient over
-`W` (`TauCeti.RoughForm.lintegral_ofReal_abs_apply_mfderiv_eq_measure_image`). For `P = ℝᵏ` and
-its standard basis, the Haar measure is Lebesgue measure.
+of $`\psi` on the images of the basis vectors
+({forward}`TauCeti.RoughForm.map_withDensity_restrict_eq_restrict_image`). In particular the mass
+$`|\psi|(q(W))` of the image of a measurable subset $`W \subseteq V` is the integral of this
+coefficient over $`W`
+({forward}`TauCeti.RoughForm.lintegral_ofReal_abs_apply_mfderiv_eq_measure_image`). For
+$`P = \mathbb{R}^k` and its standard basis, the Haar measure is Lebesgue measure.
 
-No invertibility of the differential of `q` is assumed: where it is not invertible the coefficient
-vanishes. This is the change of variables `MeasurableEmbedding.map_measure_mpullback` for `|ψ|`,
-read in the linear coordinates of `P`, in which the measure of the pulled-back form `q^* ψ` is the
-Haar measure of `b` with the coefficient above as density
-(`TauCeti.RoughForm.measure_smul_continuousDet`).
+No invertibility of the differential of $`q` is assumed: where it is not invertible the coefficient
+vanishes. This is the change of variables {name}`MeasurableEmbedding.map_measure_mpullback` for
+$`|\psi|`, read in the linear coordinates of $`P`, in which the measure of the pulled-back form
+$`q^* \psi` is the Haar measure of $`b` with the coefficient above as density
+({name}`TauCeti.RoughForm.measure_smul_continuousDet`).
 -/
 
 public section
@@ -50,10 +54,11 @@ variable {k : ℕ} {E H N : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [F
   [LindelofSpace N] {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
   [MeasurableSpace P] [BorelSpace P]
 
-/-- **The measure of a top form in a parametrization.** If `q : P → N` is differentiable and
-injective on an open set `V`, then it carries the Haar measure of a basis `b` of `P` on `V`,
-weighted by the absolute value of the coefficient `ψ_(q x)(dq_x b₁, …, dq_x bₖ)` of the top form
-`ψ`, to the restriction of the measure `|ψ|` to `q(V)`. -/
+/-- *The measure of a top form in a parametrization.* If $`q : P \to N` is differentiable and
+injective on an open set {lean}`V`, then it carries the Haar measure of a basis {lean}`b` of
+{lean}`P` on {lean}`V`, weighted by the absolute value of the coefficient
+$`\psi_{q x}(dq_x b_1, \ldots, dq_x b_k)` of the top form {lean}`ψ`, to the restriction of the
+measure $`|\psi|` to $`q(V)`. -/
 theorem map_withDensity_restrict_eq_restrict_image (ψ : RoughForm I N ℝ k) (b : Basis (Fin k) ℝ P)
     {q : P → N} {V : Set P} (hV : IsOpen V) (hq : MDifferentiableOn 𝓘(ℝ, P) I q V)
     (hinj : InjOn q V) :
@@ -97,10 +102,10 @@ theorem map_withDensity_restrict_eq_restrict_image (ψ : RoughForm I N ℝ k) (b
     ← hrange]
   exact hf.map_measure_mpullback hfd _
 
-/-- **The mass of a parametrized set.** If `q : P → N` is differentiable and injective on an open
-set `V`, then the measure `|ψ|` of the image `q(W)` of a measurable subset `W ⊆ V` is the integral
-over `W`, for the Haar measure of a basis `b` of `P`, of the absolute value of the coefficient
-`ψ_(q x)(dq_x b₁, …, dq_x bₖ)`. -/
+/-- *The mass of a parametrized set.* If $`q : P \to N` is differentiable and injective on an open
+set {lean}`V`, then the measure $`|\psi|` of the image $`q(W)` of a measurable subset
+$`W \subseteq V` is the integral over {lean}`W`, for the Haar measure of a basis {lean}`b` of
+{lean}`P`, of the absolute value of the coefficient $`\psi_{q x}(dq_x b_1, \ldots, dq_x b_k)`. -/
 theorem lintegral_ofReal_abs_apply_mfderiv_eq_measure_image (ψ : RoughForm I N ℝ k)
     (b : Basis (Fin k) ℝ P) {q : P → N} {V W : Set P} (hV : IsOpen V)
     (hq : MDifferentiableOn 𝓘(ℝ, P) I q V) (hinj : InjOn q V) (hW : MeasurableSet W)

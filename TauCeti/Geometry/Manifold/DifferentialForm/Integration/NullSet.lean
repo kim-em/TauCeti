@@ -6,33 +6,37 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Manifold.DifferentialForm.Integration.TopForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Null sets do not contribute to top-form integrals
 
-The integral `∫_M φ` of a top form (`TauCeti.integralTopForm`) is computed in charts, so a set
-whose images in all charts are null (`TauCeti.IsNullSet`) does not contribute to it: a top form
-whose nonzero values lie in a null set has integral zero
-(`TauCeti.integralTopForm_eq_zero_of_isNullSet`), and two integrable top forms that differ only on a
-null set have the same integral (`TauCeti.integralTopForm_congr_of_isNullSet`).
+The integral $`\int_M \varphi` of a top form ({name}`TauCeti.integralTopForm`) is computed in
+charts, so a set whose images in all charts are null ({name}`TauCeti.IsNullSet`) does not contribute
+to it: a top form whose nonzero values lie in a null set has integral zero
+({forward}`TauCeti.integralTopForm_eq_zero_of_isNullSet`), and two integrable top forms that differ
+only on a null set have the same integral ({forward}`TauCeti.integralTopForm_congr_of_isNullSet`).
 
-Together with the restriction `φ.indicator s` of a top form to a chart-measurable set
-(`TauCeti.IntegrableTopForm.indicator`; for smooth forms on a compact manifold,
-`TauCeti.SmoothForm.integrableTopForm_indicator`), these compute an integral over `M` from a
-decomposition of `M` into chart-measurable pieces up to a null set, such as the decomposition of a
-closed manifold into the unstable manifolds of a gradient-like flow, where the unstable manifolds
-of the critical points of nonmaximal index are null.
+Together with the restriction $`\mathbf{1}_s \varphi` of a top form to a chart-measurable set
+({name}`TauCeti.IntegrableTopForm.indicator`; for smooth forms on a compact manifold,
+{name (scope := "TauCeti.Geometry.Manifold.DifferentialForm.Integration.Regularity")}`TauCeti.SmoothForm.integrableTopForm_indicator`),
+these compute an integral over $`M` from a decomposition of $`M` into chart-measurable pieces up to
+a null set, such as the decomposition of a closed manifold into the unstable manifolds of a
+gradient-like flow, where the unstable manifolds of the critical points of nonmaximal index are
+null.
 
 ## Main results
 
-* `TauCeti.integralTopForm_eq_zero_of_isNullSet`: a top form vanishing off a null set has integral
-  zero.
-* `TauCeti.integralTopForm_congr_of_isNullSet`: integrable top forms agreeing off a null set have
-  the same integral.
+* {forward}`TauCeti.integralTopForm_eq_zero_of_isNullSet`: a top form vanishing off a null set has
+  integral zero.
+* {forward}`TauCeti.integralTopForm_congr_of_isNullSet`: integrable top forms agreeing off a null
+  set have the same integral.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer GTM 218 (2013), Chapter 16
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer GTM 218 (2013), Chapter 16
   (integration of top forms) and Chapter 6 (sets of measure zero in manifolds).
 -/
 public section
@@ -49,8 +53,8 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 variable [FiniteDimensional ℝ E] [IsManifold I 1 M]
 
-/-- **A top form vanishing off a null set has integral zero.** If the points where a rough top
-form `φ` does not vanish form a null set, then `∫_M φ = 0` for every orientation. -/
+/-- *A top form vanishing off a null set has integral zero.* If the points where a rough top
+form {lean}`φ` does not vanish form a null set, then $`\int_M \varphi = 0` for every orientation. -/
 theorem integralTopForm_eq_zero_of_isNullSet (o : Manifold.Orientation I M (Fin k))
     {φ : RoughForm I M ℝ k} (hs : IsNullSet I {x | φ x ≠ 0}) : integralTopForm o φ = 0 := by
   by_cases hi : IntegrableTopForm φ
@@ -75,7 +79,7 @@ theorem integralTopForm_eq_zero_of_isNullSet (o : Manifold.Orientation I M (Fin 
     exact mul_eq_zero_of_right _ rfl
   · rfl
 
-/-- **Integrable top forms agreeing off a null set have the same integral.** -/
+/-- *Integrable top forms agreeing off a null set have the same integral.* -/
 theorem integralTopForm_congr_of_isNullSet (o : Manifold.Orientation I M (Fin k))
     {φ ψ : RoughForm I M ℝ k} (hφ : IntegrableTopForm φ) (hψ : IntegrableTopForm ψ)
     (hs : IsNullSet I {x | φ x ≠ ψ x}) : integralTopForm o φ = integralTopForm o ψ := by

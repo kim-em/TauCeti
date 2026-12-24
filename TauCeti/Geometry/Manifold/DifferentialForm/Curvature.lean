@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.Manifold.DifferentialForm.Smooth
 public import Mathlib.Geometry.Manifold.VectorBundle.Hom
 
+set_option doc.verso true
+
 /-!
 # Endomorphism-valued differential forms
 
@@ -27,7 +29,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
 
 /-- Smooth endomorphism-valued two-forms on a vector bundle.
 
-The coefficient bundle is the continuous-linear endomorphism bundle of `V`; the form degree is
+The coefficient bundle is the continuous-linear endomorphism bundle of {lean}`V`; the form degree is
 two.
 -/
 abbrev CurvatureForm (I : ModelWithCorners ℝ E H) (F : Type*)

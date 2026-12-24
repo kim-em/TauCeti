@@ -8,72 +8,78 @@ module
 public import TauCeti.Geometry.Manifold.DeRham.CompactSupport.Primitive
 import TauCeti.MeasureTheory.Integral.ConnectedComponent
 import TauCeti.MeasureTheory.Integral.ContinuousMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mean-zero primitives of exact one-forms
 
-Let `M` be a compact smooth manifold and `μ` a finite measure on `M` which charges every nonempty
-open set, such as the Liouville measure `|ωⁿ / n!|` of a symplectic form. An exact one-form `α` has
-a smooth primitive `f`, with `df = α`, and any two primitives differ by a locally constant
-function. Exactly one primitive has mean zero on every connected component `M_j`: if `f` is any
-primitive, it is
+Let $`M` be a compact smooth manifold and $`\mu` a finite measure on $`M` which charges every
+nonempty open set, such as the Liouville measure $`|\omega^n / n!|` of a symplectic form. An exact
+one-form $`\alpha` has a smooth primitive $`f`, with $`df = \alpha`, and any two primitives differ
+by a locally constant function. Exactly one primitive has mean zero on every connected component
+$`M_j`: if $`f` is any primitive, it is
 
-`(S α)(x) = f(x) - ⨍_{M_j} f dμ`  for `x ∈ M_j`
+$`(S \alpha)(x) = f(x) - \frac{1}{\mu(M_j)} \int_{M_j} f \, d\mu`  for $`x \in M_j`
 
-(`TauCeti.meanZeroPrimitive_apply_eq_sub_setAverage`). This file defines the selector
-`S = TauCeti.meanZeroPrimitive I μ` as a linear map from the exact one-forms to the smooth real
-functions on `M`. Every form on a compact manifold has compact support, so `S` is the compactly
-supported primitive `TauCeti.compactlySupportedPrimitive I μ`
-(`TauCeti.compactlySupportedPrimitive_eq_meanZeroPrimitive`), and its properties are derived from
-those of that selector. Its value `S α` is a primitive of `α`
-(`TauCeti.mextDeriv_ofFunction_meanZeroPrimitive`) with integral zero over every connected component
-(`TauCeti.setIntegral_connectedComponent_meanZeroPrimitive`), and these two properties
-characterize it (`TauCeti.eq_meanZeroPrimitive_iff`). It is injective, and `S α` has integral
-zero over `M` (`TauCeti.integral_meanZeroPrimitive`).
+({forward}`TauCeti.meanZeroPrimitive_apply_eq_sub_setAverage`). This file defines the selector $`S`
+= {forward}`TauCeti.meanZeroPrimitive` applied to I and μ as a linear map from the exact one-forms
+to the smooth real functions on $`M`. Every form on a compact manifold has compact support, so $`S`
+is the compactly supported primitive {name}`TauCeti.compactlySupportedPrimitive` applied to I and μ
+({forward}`TauCeti.compactlySupportedPrimitive_eq_meanZeroPrimitive`), and its properties are
+derived from those of that selector. Its value $`S \alpha` is a primitive of $`\alpha`
+({forward}`TauCeti.mextDeriv_ofFunction_meanZeroPrimitive`) with integral zero over every connected
+component ({forward}`TauCeti.setIntegral_connectedComponent_meanZeroPrimitive`), and these two
+properties characterize it ({forward}`TauCeti.eq_meanZeroPrimitive_iff`). It is injective, and
+$`S \alpha` has integral zero over $`M` ({forward}`TauCeti.integral_meanZeroPrimitive`).
 
-The normalization must be imposed on each component. On a connected manifold `S α` is the unique
-primitive of `α` with integral zero over `M` (`TauCeti.eq_meanZeroPrimitive_iff_integral_eq_zero`),
-but on a disconnected one this single condition does not determine the primitive: if `U` is a
-clopen set other than `∅` and `M`, adding the locally constant function equal to `μ(Uᶜ)` on `U` and
-to `-μ(U)` off `U` gives another primitive with integral zero
-(`TauCeti.exists_ne_meanZeroPrimitive_of_not_preconnectedSpace`). So, for each `α`, the global
-condition picks out `S α` exactly when `M` is preconnected
-(`TauCeti.forall_eq_meanZeroPrimitive_iff_preconnectedSpace`). For `α = 0` on `M = M₁ ⊔ M₂`, the
-primitives are the functions equal to constants `c₁` on `M₁` and `c₂` on `M₂`; the componentwise
-condition forces `c₁ = c₂ = 0`, while the global one leaves the line
-`c₁ μ(M₁) + c₂ μ(M₂) = 0`.
+The normalization must be imposed on each component. On a connected manifold $`S \alpha` is the
+unique primitive of $`\alpha` with integral zero over $`M`
+({forward}`TauCeti.eq_meanZeroPrimitive_iff_integral_eq_zero`), but on a disconnected one this
+single condition does not determine the primitive: if $`U` is a clopen set other than $`\emptyset`
+and $`M`, adding the locally constant function equal to $`\mu(U^c)` on $`U` and to $`-\mu(U)` off
+$`U` gives another primitive with integral zero
+({forward}`TauCeti.exists_ne_meanZeroPrimitive_of_not_preconnectedSpace`). So, for each $`\alpha`,
+the global condition picks out $`S \alpha` exactly when $`M` is preconnected
+({forward}`TauCeti.forall_eq_meanZeroPrimitive_iff_preconnectedSpace`). For $`\alpha = 0` on
+$`M = M_1 \sqcup M_2`, the primitives are the functions equal to constants $`c_1` on $`M_1` and
+$`c_2` on $`M_2`; the componentwise condition forces $`c_1 = c_2 = 0`, while the global one leaves
+the line $`c_1 \mu(M_1) + c_2 \mu(M_2) = 0`.
 
-The selector is natural: if a diffeomorphism `Φ : M → N` carries `μ` to a measure `ν` on `N`, then
-the mean-zero primitive of the pullback `Φ^* α` is the composite `(S α) ∘ Φ`
-(`TauCeti.meanZeroPrimitive_eq_comp_of_measurePreserving`). For the Liouville measure this applies
-to every symplectomorphism.
+The selector is natural: if a diffeomorphism $`\Phi : M \to N` carries $`\mu` to a measure $`\nu` on
+$`N`, then the mean-zero primitive of the pullback $`\Phi^* \alpha` is the composite
+$`(S \alpha) \circ \Phi` ({forward}`TauCeti.meanZeroPrimitive_eq_comp_of_measurePreserving`). For
+the Liouville measure this applies to every symplectomorphism.
 
 Normalizing primitives in this way picks out a canonical Hamiltonian for each exact symplectic
 vector field, the normalization used to compare Hamiltonian isotopies with paths of zero flux.
 
 ## Main definitions
 
-* `TauCeti.meanZeroPrimitive I μ`: the linear map sending an exact one-form to its primitive with
-  mean zero on every connected component.
+* {forward}`TauCeti.meanZeroPrimitive` applied to I and μ: the linear map sending an exact one-form
+  to its primitive with mean zero on every connected component.
 
 ## Main results
 
-* `TauCeti.mextDeriv_ofFunction_meanZeroPrimitive`: `d (S α) = α`.
-* `TauCeti.setIntegral_connectedComponent_meanZeroPrimitive`: `S α` has integral zero over every
-  connected component.
-* `TauCeti.eq_meanZeroPrimitive_iff`: these two properties characterize `S α` among differentiable
-  functions.
-* `TauCeti.meanZeroPrimitive_apply_eq_sub_setAverage`: `S α = f - ⨍_{M_j} f dμ` on each component
-  `M_j`, for any primitive `f`.
-* `TauCeti.meanZeroPrimitive_apply_eq_sub_average`: on a connected manifold, `S α = f - ⨍_M f dμ`.
-* `TauCeti.forall_eq_meanZeroPrimitive_iff_preconnectedSpace`: a single global mean-zero condition
-  determines the primitive of `α` exactly on a preconnected manifold.
-* `TauCeti.meanZeroPrimitive_eq_comp_of_measurePreserving`: naturality under measure-preserving
-  diffeomorphisms.
+* {forward}`TauCeti.mextDeriv_ofFunction_meanZeroPrimitive`: $`d(S \alpha) = \alpha`.
+* {forward}`TauCeti.setIntegral_connectedComponent_meanZeroPrimitive`: $`S \alpha` has integral zero
+  over every connected component.
+* {forward}`TauCeti.eq_meanZeroPrimitive_iff`: these two properties characterize $`S \alpha` among
+  differentiable functions.
+* {forward}`TauCeti.meanZeroPrimitive_apply_eq_sub_setAverage`:
+  $`S \alpha = f - \frac{1}{\mu(M_j)} \int_{M_j} f \, d\mu` on each component $`M_j`, for any
+  primitive $`f`.
+* {forward}`TauCeti.meanZeroPrimitive_apply_eq_sub_average`: on a connected manifold,
+  $`S \alpha = f - \frac{1}{\mu(M)} \int_M f \, d\mu`.
+* {forward}`TauCeti.forall_eq_meanZeroPrimitive_iff_preconnectedSpace`: a single global mean-zero
+  condition determines the primitive of $`\alpha` exactly on a preconnected manifold.
+* {forward}`TauCeti.meanZeroPrimitive_eq_comp_of_measurePreserving`: naturality under
+  measure-preserving diffeomorphisms.
 
 ## References
 
-* Dusa McDuff and Dietmar Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford
+* Dusa McDuff and Dietmar Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford
   Graduate Texts in Mathematics 27, Oxford University Press, 2017, Section 10.2 (Hamiltonian
   functions normalized to have mean zero, and the flux homomorphism).
 -/
@@ -98,16 +104,17 @@ section Primitive
 variable [OpensMeasurableSpace M] [CompactSpace M] [IsFiniteMeasure μ] [μ.IsOpenPosMeasure]
 
 variable (I μ) in
-/-- The **mean-zero primitive** of an exact one-form `α` on a compact manifold with a finite
-measure `μ` charging every nonempty open set: the unique smooth function `S α` with `d (S α) = α`
-and with integral zero over every connected component of `M`. If `f` is any primitive of `α`,
-then `S α = f - ⨍_{M_j} f dμ` on each component `M_j`. The selector `S` is linear. Every exact form
-on a compact manifold is compactly supported, and `S` is `TauCeti.compactlySupportedPrimitive`. -/
+/-- The *mean-zero primitive* of an exact one-form $`\alpha` on a compact manifold with a finite
+measure {lean}`μ` charging every nonempty open set: the unique smooth function $`S \alpha` with
+$`d(S \alpha) = \alpha` and with integral zero over every connected component of {lean}`M`. If $`f`
+is any primitive of $`\alpha`, then $`S \alpha = f - \frac{1}{\mu(M_j)} \int_{M_j} f \, d\mu` on
+each component $`M_j`. The selector $`S` is linear. Every exact form on a compact manifold is
+compactly supported, and $`S` is {name}`TauCeti.compactlySupportedPrimitive`. -/
 def meanZeroPrimitive : exactForms I M 1 →ₗ[ℝ] C^∞⟮I, M; ℝ⟯ :=
   (compactlySupportedPrimitive I μ).comp
     (LinearEquiv.ofEq _ _ (exactCompactlySupportedForms_eq_exactForms I 1).symm).toLinearMap
 
-/-- **On a compact manifold the compactly supported primitive is the mean-zero primitive.** -/
+/-- *On a compact manifold the compactly supported primitive is the mean-zero primitive.* -/
 theorem compactlySupportedPrimitive_eq_meanZeroPrimitive (α : exactCompactlySupportedForms I M 1) :
     compactlySupportedPrimitive I μ α =
       meanZeroPrimitive I μ ⟨α, exactCompactlySupportedForms_le_exactForms I 1 α.property⟩ := by
@@ -121,7 +128,7 @@ private theorem meanZeroPrimitive_eq_compactlySupportedPrimitive (α : exactForm
   rw [meanZeroPrimitive, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap]
   exact congrArg (compactlySupportedPrimitive I μ) <| Subtype.ext (LinearEquiv.coe_ofEq_apply _ _)
 
-/-- The mean-zero primitive of `α` is a primitive of `α`: `d (S α) = α`. -/
+/-- The mean-zero primitive of {lean}`α` is a primitive of {lean}`α`: $`d(S \alpha) = \alpha`. -/
 @[simp]
 theorem mextDeriv_ofFunction_meanZeroPrimitive (α : exactForms I M 1) :
     mextDeriv (RoughForm.ofFunction I (meanZeroPrimitive I μ α)) =
@@ -129,7 +136,8 @@ theorem mextDeriv_ofFunction_meanZeroPrimitive (α : exactForms I M 1) :
   rw [meanZeroPrimitive_eq_compactlySupportedPrimitive]
   exact mextDeriv_ofFunction_compactlySupportedPrimitive _
 
-/-- The mean-zero primitive of `α` is a primitive of `α`, as an identity of smooth forms. -/
+/-- The mean-zero primitive of {lean}`α` is a primitive of {lean}`α`, as an identity of smooth
+forms. -/
 theorem mextDerivₗ_ofFunction_meanZeroPrimitive (α : exactForms I M 1) :
     mextDerivₗ I 0 (SmoothForm.ofFunction (meanZeroPrimitive I μ α)) = α :=
   Subtype.ext <| by
@@ -143,8 +151,8 @@ theorem setIntegral_connectedComponent_meanZeroPrimitive (α : exactForms I M 1)
   exact setIntegral_connectedComponent_compactlySupportedPrimitive _
     isClosed_connectedComponent.isCompact
 
-/-- **The characterization of the mean-zero primitive.** A differentiable function is the
-mean-zero primitive of `α` exactly when it is a primitive of `α` with integral zero over every
+/-- *The characterization of the mean-zero primitive.* A differentiable function is the mean-zero
+primitive of {lean}`α` exactly when it is a primitive of {lean}`α` with integral zero over every
 connected component. -/
 theorem eq_meanZeroPrimitive_iff {α : exactForms I M 1} {f : M → ℝ}
     (hf : MDifferentiable I 𝓘(ℝ, ℝ) f) :
@@ -155,9 +163,9 @@ theorem eq_meanZeroPrimitive_iff {α : exactForms I M 1} {f : M → ℝ}
     and_iff_right (HasCompactSupport.of_compactSpace f)]
   exact and_congr_right' (forall_congr' fun _ ↦ imp_iff_right isClosed_connectedComponent.isCompact)
 
-/-- **The mean-zero primitive from any primitive.** If `f` is a differentiable primitive of `α`,
-then at a point of the connected component `M_j` the mean-zero primitive of `α` is
-`f - ⨍_{M_j} f dμ`. -/
+/-- *The mean-zero primitive from any primitive.* If {lean}`f` is a differentiable primitive of
+{lean}`α`, then at a point of the connected component $`M_j` the mean-zero primitive of {lean}`α` is
+$`f - \frac{1}{\mu(M_j)} \int_{M_j} f \, d\mu`. -/
 theorem meanZeroPrimitive_apply_eq_sub_setAverage {α : exactForms I M 1} {f : M → ℝ}
     (hf : MDifferentiable I 𝓘(ℝ, ℝ) f)
     (hdf : mextDeriv (RoughForm.ofFunction I f) = ((α : SmoothForm I M ℝ 1) : RoughForm I M ℝ 1))
@@ -167,8 +175,8 @@ theorem meanZeroPrimitive_apply_eq_sub_setAverage {α : exactForms I M 1} {f : M
   exact compactlySupportedPrimitive_apply_eq_sub_setAverage isClosed_connectedComponent.isCompact
     hf.mdifferentiableOn fun y _ ↦ congrFun hdf y
 
-/-- On a connected manifold, the mean-zero primitive of `α` is `f - ⨍_M f dμ` for any
-differentiable primitive `f` of `α`. -/
+/-- On a connected manifold, the mean-zero primitive of {lean}`α` is
+$`f - \frac{1}{\mu(M)} \int_M f \, d\mu` for any differentiable primitive {lean}`f` of {lean}`α`. -/
 theorem meanZeroPrimitive_apply_eq_sub_average [PreconnectedSpace M] {α : exactForms I M 1}
     {f : M → ℝ} (hf : MDifferentiable I 𝓘(ℝ, ℝ) f)
     (hdf : mextDeriv (RoughForm.ofFunction I f) = ((α : SmoothForm I M ℝ 1) : RoughForm I M ℝ 1))
@@ -177,7 +185,7 @@ theorem meanZeroPrimitive_apply_eq_sub_average [PreconnectedSpace M] {α : exact
   rw [meanZeroPrimitive_apply_eq_sub_setAverage hf hdf,
     PreconnectedSpace.connectedComponent_eq_univ, Measure.restrict_univ]
 
-/-- The mean-zero primitive has integral zero over `M`, connected or not. -/
+/-- The mean-zero primitive has integral zero over {lean}`M`, connected or not. -/
 @[simp]
 theorem integral_meanZeroPrimitive (α : exactForms I M 1) :
     ∫ y, meanZeroPrimitive I μ α y ∂μ = 0 :=
@@ -185,9 +193,9 @@ theorem integral_meanZeroPrimitive (α : exactForms I M 1) :
   integral_eq_zero_of_forall_setIntegral_connectedComponent_eq_zero
     (setIntegral_connectedComponent_meanZeroPrimitive α)
 
-/-- **The mean-zero primitive on a connected manifold.** On a preconnected manifold, a
-differentiable function is the mean-zero primitive of `α` exactly when it is a primitive of `α`
-with integral zero over `M`. -/
+/-- *The mean-zero primitive on a connected manifold.* On a preconnected manifold, a differentiable
+function is the mean-zero primitive of {lean}`α` exactly when it is a primitive of {lean}`α` with
+integral zero over {lean}`M`. -/
 theorem eq_meanZeroPrimitive_iff_integral_eq_zero [PreconnectedSpace M] {α : exactForms I M 1}
     {f : M → ℝ} (hf : MDifferentiable I 𝓘(ℝ, ℝ) f) :
     f = meanZeroPrimitive I μ α ↔ mextDeriv (RoughForm.ofFunction I f) =
@@ -196,10 +204,10 @@ theorem eq_meanZeroPrimitive_iff_integral_eq_zero [PreconnectedSpace M] {α : ex
     fun ⟨hdf, hint⟩ ↦ (eq_meanZeroPrimitive_iff hf).2 ⟨hdf, fun x ↦ ?_⟩⟩
   rwa [PreconnectedSpace.connectedComponent_eq_univ, Measure.restrict_univ]
 
-/-- **A single global mean-zero condition does not determine the primitive on a disconnected
-manifold.** If `M` is not preconnected, every exact one-form `α` has a smooth primitive with
-integral zero over `M` other than its mean-zero primitive, namely `S α + c` for a nonzero locally
-constant function `c` with integral zero. -/
+/-- *A single global mean-zero condition does not determine the primitive on a disconnected
+manifold.* If {lean}`M` is not preconnected, every exact one-form {lean}`α` has a smooth primitive
+with integral zero over {lean}`M` other than its mean-zero primitive, namely $`S \alpha + c` for a
+nonzero locally constant function $`c` with integral zero. -/
 theorem exists_ne_meanZeroPrimitive_of_not_preconnectedSpace (hM : ¬PreconnectedSpace M)
     (α : exactForms I M 1) :
     ∃ f : C^∞⟮I, M; ℝ⟯, f ≠ meanZeroPrimitive I μ α ∧
@@ -218,10 +226,11 @@ theorem exists_ne_meanZeroPrimitive_of_not_preconnectedSpace (hM : ¬Preconnecte
   · rw [ContMDiffMap.coeFn_mk, integral_add' hS.continuous.integrable_of_compactSpace
       (hc.continuous.integrable_of_compactSpace), integral_meanZeroPrimitive, hint, add_zero]
 
-/-- **The global mean-zero condition determines primitives exactly on a connected manifold.**
-For each exact one-form `α`, every differentiable primitive of `α` with integral zero over `M` is
-the mean-zero primitive of `α` exactly when `M` is preconnected. On a disconnected manifold the
-mean-zero condition must be imposed on each connected component, as in `meanZeroPrimitive`. -/
+/-- *The global mean-zero condition determines primitives exactly on a connected manifold.* For each
+exact one-form {lean}`α`, every differentiable primitive of {lean}`α` with integral zero over
+{lean}`M` is the mean-zero primitive of {lean}`α` exactly when {lean}`M` is preconnected. On a
+disconnected manifold the mean-zero condition must be imposed on each connected component, as in
+{name}`meanZeroPrimitive`. -/
 theorem forall_eq_meanZeroPrimitive_iff_preconnectedSpace (α : exactForms I M 1) :
     (∀ f : M → ℝ, MDifferentiable I 𝓘(ℝ, ℝ) f →
       mextDeriv (RoughForm.ofFunction I f) = ((α : SmoothForm I M ℝ 1) : RoughForm I M ℝ 1) →
@@ -232,7 +241,7 @@ theorem forall_eq_meanZeroPrimitive_iff_preconnectedSpace (α : exactForms I M 1
   exact hne (ContMDiffMap.ext fun x ↦ congrFun (h f (f.contMDiff.mdifferentiable (by simp)) hdf
     hint) x)
 
-/-- The mean-zero primitive determines the exact form: `S` is injective. -/
+/-- The mean-zero primitive determines the exact form: $`S` is injective. -/
 theorem meanZeroPrimitive_injective : Function.Injective (meanZeroPrimitive I μ) :=
   compactlySupportedPrimitive_injective.comp (LinearEquiv.injective _)
 
@@ -248,9 +257,10 @@ variable {E' H' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [Topologic
   [BorelSpace M] [CompactSpace M] [IsFiniteMeasure μ] [μ.IsOpenPosMeasure]
   [BorelSpace N] [CompactSpace N] [IsFiniteMeasure ν] [ν.IsOpenPosMeasure]
 
-/-- **Naturality of the mean-zero primitive.** Let `Φ : M → N` be a diffeomorphism carrying the
-measure `μ` to `ν`. If the exact form `β` on `M` is the pullback `Φ^* α` of an exact form `α` on
-`N`, then the mean-zero primitive of `β` is the mean-zero primitive of `α` composed with `Φ`. -/
+/-- *Naturality of the mean-zero primitive.* Let $`\Phi : M \to N` be a diffeomorphism carrying the
+measure {lean}`μ` to {lean}`ν`. If the exact form {lean}`β` on {lean}`M` is the pullback
+$`\Phi^* \alpha` of an exact form {lean}`α` on {lean}`N`, then the mean-zero primitive of {lean}`β`
+is the mean-zero primitive of {lean}`α` composed with {lean}`Φ`. -/
 theorem meanZeroPrimitive_eq_comp_of_measurePreserving (Φ : M ≃ₘ⟮I, J⟯ N)
     (hΦ : MeasurePreserving Φ μ ν) {α : exactForms J N 1} {β : exactForms I M 1}
     (hβ : ((β : SmoothForm I M ℝ 1) : RoughForm I M ℝ 1) =

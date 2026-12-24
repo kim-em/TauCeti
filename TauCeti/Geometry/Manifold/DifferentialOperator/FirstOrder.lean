@@ -10,60 +10,67 @@ public import TauCeti.Geometry.Manifold.VectorField.Derivation
 public import TauCeti.RingTheory.Derivation.DifferentialOperator
 public import TauCeti.RingTheory.Derivation.FirstOrder
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # First-order scalar operators on smooth functions
 
 On a finite-dimensional Hausdorff boundaryless real manifold, a real-linear endomorphism of
 smooth functions has vanishing double commutators with multiplication if and only if it has
-the form `f ↦ df(X) + cf` for a unique smooth vector field `X` and smooth function `c`.
-The coefficient `c` is necessarily the value of the operator on the constant function one.
+the form $`f \mapsto df(X) + cf` for a unique smooth vector field $`X` and smooth function $`c`.
+The coefficient $`c` is necessarily the value of the operator on the constant function one.
 No continuity of the endomorphism is assumed.
 
-This file combines the algebraic splitting `firstOrderOperatorsEquivDerivationProd` with
-`derivationEquivSmoothVectorField`. The resulting geometric splitting also shows that these
-operators depend only on the value and differential of their input at each point, and in
-particular are local. The commutator `[D, u]` of such an operator with multiplication by `u` is
-multiplication by `du(X)`, which is the geometric principal symbol `ξ ↦ ξ(X)` evaluated at
-`ξ = du`.
+This file combines the algebraic splitting
+{forward_lean (ns := TauCeti.firstOrderOperators)}`firstOrderOperatorsEquivDerivationProd` with
+{forward}`TauCeti.derivationEquivSmoothVectorField`. The resulting geometric splitting also shows
+that these operators depend only on the value and differential of their input at each point, and in
+particular are local. The commutator $`[D, u]` of such an operator with multiplication by $`u` is
+multiplication by $`\operatorname{du}(X)`, which is the geometric principal symbol
+$`\xi \mapsto \xi(X)` evaluated at $`\xi = du`.
 
 The same holds for complex-linear endomorphisms of the complex-valued smooth functions
-`C^∞(M, ℂ)`, with complexified vector fields in place of vector fields. Composing the algebraic
-splitting over `ℂ` with `complexDerivationEquivComplexifiedVectorField`, an endomorphism with
-vanishing double commutators is `D = δ + c` for a unique complex derivation `δ`, corresponding to
-`1 ⊗ X + i ⊗ Y ∈ ℂ ⊗[ℝ] Γ(TM)`, and the smooth function `c = D 1`. On a real smooth function `u`
-it acts by `D u = X u + i Y u + u D 1`, and complex linearity determines it on `u + i v`. Its
-commutator with multiplication by a complex smooth `g` is multiplication by the derivative of `g`
-along `1 ⊗ X + i ⊗ Y`. For real `u` this is `du(X) + i du(Y)`, which is the symbol
-`ξ ↦ ξ(X) + i ξ(Y)` (ξ applied to the complexified field `1 ⊗ X + i ⊗ Y`) evaluated at `ξ = du`.
+$`C^{\infty}(M, \mathbb{C})`, with complexified vector fields in place of vector fields. Composing
+the algebraic splitting over $`\mathbb{C}` with
+{forward}`TauCeti.complexDerivationEquivComplexifiedVectorField`, an endomorphism with vanishing
+double commutators is $`D = \delta + c` for a unique complex derivation $`\delta`, corresponding to
+$`1 \otimes X + i \otimes Y \in \mathbb{C} \otimes_{\mathbb{R}} \Gamma(TM)`, and the smooth function
+$`c = D(1)`. On a real smooth function $`u` it acts by $`D(u) = X(u) + i Y(u) + u D(1)`, and complex
+linearity determines it on $`u + i v`. Its commutator with multiplication by a complex smooth $`g`
+is multiplication by the derivative of $`g` along $`1 \otimes X + i \otimes Y`. For real $`u` this
+is $`du(X) + i\, du(Y)`, which is the symbol $`\xi \mapsto \xi(X) + i \xi(Y)` (ξ applied to the
+complexified field $`1 \otimes X + i \otimes Y`) evaluated at $`\xi = du`.
 
 ## Main declarations
 
-* `TauCeti.firstOrderOperatorsEquivSmoothVectorFieldProd`: the splitting `D ↦ (X, D 1)` of real
-  first-order operators, linear over `C^∞(M)`.
-* `LinearMap.mem_firstOrderOperators_iff_existsUnique_vectorField_mul`: vanishing double
-  commutators characterize the operators `f ↦ df(X) + cf`.
-* `TauCeti.complexFirstOrderOperatorsEquivComplexifiedVectorFieldProd`: the splitting
-  `D ↦ (1 ⊗ X + i ⊗ Y, D 1)` of complex first-order operators, linear over `ℂ`.
-* `TauCeti.complexFirstOrderOperatorsEquivComplexifiedVectorFieldProd_fst_eq_iff`: the
-  complexified field of `D` is `1 ⊗ X + i ⊗ Y` exactly when `D u = X u + i Y u + u D 1` for real
-  smooth `u`.
-* `LinearMap.mem_firstOrderOperators_iff_existsUnique_complexifiedVectorField_mul`: vanishing
-  double commutators characterize the complex operators of this form.
-* `TauCeti.firstOrderOperators.lie_mulLeft_apply`: the commutator with multiplication by a real
-  smooth function.
-* `TauCeti.complexFirstOrderOperators.lie_mulLeft_apply`,
-  `TauCeti.complexFirstOrderOperators.lie_mulLeft_ofReal_apply`: the commutators with
+* {forward}`TauCeti.firstOrderOperatorsEquivSmoothVectorFieldProd`: the splitting
+  $`D \mapsto (X, D 1)` of real first-order operators, linear over $`C^{\infty}(M)`.
+* {forward}`LinearMap.mem_firstOrderOperators_iff_existsUnique_vectorField_mul`: vanishing double
+  commutators characterize the operators $`f \mapsto df(X) + cf`.
+* {forward}`TauCeti.complexFirstOrderOperatorsEquivComplexifiedVectorFieldProd`: the splitting
+  $`D \mapsto (1 \otimes X + i \otimes Y, D 1)` of complex first-order operators, linear over
+  $`\mathbb{C}`.
+* {forward}`TauCeti.complexFirstOrderOperatorsEquivComplexifiedVectorFieldProd_fst_eq_iff`: the
+  complexified field of $`D` is $`1 \otimes X + i \otimes Y` exactly when
+  $`D(u) = X(u) + i Y(u) + u D(1)` for real smooth $`u`.
+* {forward}`LinearMap.mem_firstOrderOperators_iff_existsUnique_complexifiedVectorField_mul`:
+  vanishing double commutators characterize the complex operators of this form.
+* {forward}`TauCeti.firstOrderOperators.lie_mulLeft_apply`: the commutator with multiplication by a
+  real smooth function.
+* {forward}`TauCeti.complexFirstOrderOperators.lie_mulLeft_apply`,
+  {forward}`TauCeti.complexFirstOrderOperators.lie_mulLeft_ofReal_apply`: the commutators with
   multiplication by a complex, respectively real, smooth function.
 
 The same decomposition holds for operators of order at most one in Grothendieck's sense
-(`TauCeti.differentialOperators`): such an operator is differentiation along a smooth vector
+({name}`TauCeti.differentialOperators`): such an operator is differentiation along a smooth vector
 field plus multiplication by its value on one
-(`LinearMap.eq_vectorFieldDerivation_add_mulLeft_of_mem_differentialOperators_one`).
+({forward}`LinearMap.eq_vectorFieldDerivation_add_mulLeft_of_mem_differentialOperators_one`).
 
 ## References
 
-* I. Kolář, P. W. Michor, J. Slovák, *Natural Operations in Differential Geometry*, Springer,
+* I. Kolář, P. W. Michor, J. Slovák, _Natural Operations in Differential Geometry_, Springer,
   1993, §3 (derivations and vector fields) and §19 (linear differential operators).
 -/
 
@@ -115,7 +122,7 @@ theorem firstOrderOperatorsEquivSmoothVectorFieldProd_symm_apply
       (vectorFieldDerivation p.1).toLinearMap + LinearMap.mulLeft ℝ p.2 := by
   simp [firstOrderOperatorsEquivSmoothVectorFieldProd]
 
-/-- The geometric splitting acts by `D f = df(X) + cf`. -/
+/-- The geometric splitting acts by $`D(f) = df(X) + cf`. -/
 theorem firstOrderOperators.apply_eq_mvfderiv_add_mul
     (D : firstOrderOperators ℝ C^∞⟮I, M; ℝ⟯) (f : C^∞⟮I, M; ℝ⟯) (x : M) :
     D.val f x =
@@ -163,7 +170,7 @@ theorem _root_.LinearMap.mem_firstOrderOperators_iff_existsUnique_vectorField_mu
     exact (firstOrderOperatorsEquivSmoothVectorFieldProd.symm p).property
 
 /-- An operator of order at most one is differentiation along its vector field plus multiplication
-by its value on `1`. -/
+by its value on $`1`. -/
 theorem _root_.LinearMap.eq_vectorFieldDerivation_add_mulLeft_of_mem_differentialOperators_one
     {D : C^∞⟮I, M; ℝ⟯ →ₗ[ℝ] C^∞⟮I, M; ℝ⟯}
     (hD : D ∈ differentialOperators ℝ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ 1) :
@@ -211,8 +218,8 @@ theorem firstOrderOperatorsEquivSmoothVectorFieldProd_fst_eq_zero_iff
       simpa using h
     rw [heq, LinearEquiv.apply_symm_apply]
 
-/-- The commutator of a first-order scalar operator with multiplication by `u` is multiplication by
-the derivative of `u` along its vector-field part. -/
+/-- The commutator of a first-order scalar operator with multiplication by {lean}`u` is
+multiplication by the derivative of {lean}`u` along its vector-field part. -/
 theorem firstOrderOperators.lie_mulLeft_apply
     (D : firstOrderOperators ℝ C^∞⟮I, M; ℝ⟯) (u f : C^∞⟮I, M; ℝ⟯) (x : M) :
     ⁅D.val, LinearMap.mulLeft ℝ u⁆ f x =
@@ -224,10 +231,10 @@ theorem firstOrderOperators.lie_mulLeft_apply
 
 section Complex
 
-/-- **First-order complex scalar operators.** A complex-linear endomorphism of `C^∞(M, ℂ)` with
-vanishing double commutators splits complex-linearly into a complexified smooth vector field
-`1 ⊗ X + i ⊗ Y` and multiplication by a complex smooth function. The second coordinate is its
-value on one. -/
+/-- *First-order complex scalar operators.* A complex-linear endomorphism of
+$`C^{\infty}(M, \mathbb{C})` with vanishing double commutators splits complex-linearly into a
+complexified smooth vector field $`1 \otimes X + i \otimes Y` and multiplication by a complex smooth
+function. The second coordinate is its value on one. -/
 def complexFirstOrderOperatorsEquivComplexifiedVectorFieldProd :
     firstOrderOperators ℂ C^∞⟮I, M; 𝓘(ℝ, ℂ), ℂ⟯ ≃ₗ[ℂ]
       (ℂ ⊗[ℝ] Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) × C^∞⟮I, M; 𝓘(ℝ, ℂ), ℂ⟯ :=
@@ -243,8 +250,9 @@ theorem complexFirstOrderOperatorsEquivComplexifiedVectorFieldProd_fst
         (firstOrderOperatorsEquivDerivationProd ℂ C^∞⟮I, M; 𝓘(ℝ, ℂ), ℂ⟯ D).1 := by
   simp [complexFirstOrderOperatorsEquivComplexifiedVectorFieldProd]
 
-/-- The complexified vector field of a first-order complex scalar operator is `1 ⊗ X + i ⊗ Y`,
-where `X` and `Y` are the vector fields of the real and imaginary parts of its derivation part. -/
+/-- The complexified vector field of a first-order complex scalar operator is
+$`1 \otimes X + i \otimes Y`, where $`X` and $`Y` are the vector fields of the real and imaginary
+parts of its derivation part. -/
 theorem complexFirstOrderOperatorsEquivComplexifiedVectorFieldProd_fst_eq
     (D : firstOrderOperators ℂ C^∞⟮I, M; 𝓘(ℝ, ℂ), ℂ⟯) :
     (complexFirstOrderOperatorsEquivComplexifiedVectorFieldProd D).1 =
@@ -272,8 +280,9 @@ theorem complexFirstOrderOperatorsEquivComplexifiedVectorFieldProd_symm_apply
         LinearMap.mulLeft ℂ p.2 := by
   simp [complexFirstOrderOperatorsEquivComplexifiedVectorFieldProd]
 
-/-- The complexified vector field of a first-order complex scalar operator `D` is `1 ⊗ X + i ⊗ Y`
-exactly when `D u = X u + i Y u + u D 1` for every real smooth function `u`. -/
+/-- The complexified vector field of a first-order complex scalar operator {lean}`D` is
+$`1 \otimes X + i \otimes Y` exactly when $`D(u) = X(u) + i Y(u) + u D(1)` for every real smooth
+function $`u`. -/
 theorem complexFirstOrderOperatorsEquivComplexifiedVectorFieldProd_fst_eq_iff
     {D : firstOrderOperators ℂ C^∞⟮I, M; 𝓘(ℝ, ℂ), ℂ⟯}
     {X Y : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯} :
@@ -290,8 +299,9 @@ theorem complexFirstOrderOperatorsEquivComplexifiedVectorFieldProd_fst_eq_iff
     ContMDiffMap.ofReal_apply]
   rw [sub_eq_iff_eq_add, mul_comm ((D : Module.End ℂ C^∞⟮I, M; 𝓘(ℝ, ℂ), ℂ⟯) 1 x)]
 
-/-- **The splitting on all inputs.** If the complexified vector field of `D` is `1 ⊗ X + i ⊗ Y`,
-then `D` acts on `f = u + i v` by `X u - Y v + i (Y u + X v) + f D 1`. -/
+/-- *The splitting on all inputs.* If the complexified vector field of {lean}`D` is
+$`1 \otimes X + i \otimes Y`, then {lean}`D` acts on $`f = u + i v` by
+$`X(u) - Y(v) + i (Y(u) + X(v)) + f D(1)`. -/
 theorem complexFirstOrderOperators.apply_eq_mvfderiv_add_mul
     {D : firstOrderOperators ℂ C^∞⟮I, M; 𝓘(ℝ, ℂ), ℂ⟯}
     {X Y : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯}
@@ -313,8 +323,8 @@ theorem complexFirstOrderOperators.apply_eq_mvfderiv_add_mul
   rw [complexDerivationEquivComplexifiedVectorField_symm_apply_apply, mul_comm (D.val 1 x)]
 
 /-- Vanishing double commutators characterize the unique expression of a complex scalar operator
-as a complexified smooth vector field plus multiplication: `D u = X u + i Y u + u c` for real
-smooth `u`. Complex linearity extends this to all complex inputs. -/
+as a complexified smooth vector field plus multiplication: $`D(u) = X(u) + i Y(u) + u c` for real
+smooth $`u`. Complex linearity extends this to all complex inputs. -/
 theorem _root_.LinearMap.mem_firstOrderOperators_iff_existsUnique_complexifiedVectorField_mul
     (D : Module.End ℂ C^∞⟮I, M; 𝓘(ℝ, ℂ), ℂ⟯) :
     D ∈ firstOrderOperators ℂ C^∞⟮I, M; 𝓘(ℝ, ℂ), ℂ⟯ ↔
@@ -388,8 +398,8 @@ theorem apply_eq_of_eventuallyEq
   apply_eq_of_apply_eq_of_mvfderiv_eq D h.eq_of_nhds h.mvfderiv_eq
 
 /-- The commutator of a first-order complex scalar operator with multiplication by a complex smooth
-function `g = u + i v` is multiplication by `X u - Y v + i (Y u + X v)`, its complexified field
-applied to `g`. -/
+function $`g = u + i v` is multiplication by $`X(u) - Y(v) + i (Y(u) + X(v))`, its complexified
+field applied to {lean}`g`. -/
 theorem lie_mulLeft_apply
     {D : firstOrderOperators ℂ C^∞⟮I, M; 𝓘(ℝ, ℂ), ℂ⟯}
     {X Y : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯}
@@ -407,7 +417,7 @@ theorem lie_mulLeft_apply
   ring
 
 /-- The commutator of a first-order complex scalar operator with multiplication by a real smooth
-function `u` is multiplication by the complexified derivative `X u + i Y u`. -/
+function {lean}`u` is multiplication by the complexified derivative $`X(u) + i Y(u)`. -/
 theorem lie_mulLeft_ofReal_apply
     {D : firstOrderOperators ℂ C^∞⟮I, M; 𝓘(ℝ, ℂ), ℂ⟯}
     {X Y : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯}

@@ -9,30 +9,36 @@ public import TauCeti.Geometry.Manifold.DifferentialOperator.Complexification.Se
 public import TauCeti.Geometry.Manifold.DifferentialOperator.FormalAdjoint.Basic
 public import TauCeti.Geometry.Manifold.Riemannian.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Complexification
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Formal adjoints of complexified operators for the complexified Riemannian metrics
 
-Let `V` and `W` be real vector bundles over a compact manifold `M` whose fibres carry the inner
-products of `C^n` Riemannian metrics, let `μ` be a measure on `M`, and let `D' : Γ(W) → Γ(V)` be a
-formal adjoint of `D : Γ(V) → Γ(W)` for `μ` (`LinearMap.IsFormalAdjoint`). Give the fibres of the
-complexified bundles `ℂ ⊗ V` and `ℂ ⊗ W` the real inner products of the complexified metrics
+Let $`V` and $`W` be real vector bundles over a compact manifold $`M` whose fibres carry the inner
+products of $`C^n` Riemannian metrics, let $`\mu` be a measure on $`M`, and let
+$`D' : \Gamma(W) \to \Gamma(V)` be a formal adjoint of $`D : \Gamma(V) \to \Gamma(W)` for $`\mu`
+({name}`LinearMap.IsFormalAdjoint`). Give the fibres of the complexified bundles
+$`\mathbb{C} \otimes V` and $`\mathbb{C} \otimes W` the real inner products of the complexified
+metrics
 
-`g_ℂ(s + i t, s' + i t') = g(s, s') + g(t, t')`
+$`g_{\mathbb{C}}(s + i t, s' + i t') = g(s, s') + g(t, t')`
 
-(`Bundle.ContMDiffRiemannianMetric.complexificationRealInnerProductSpace`). The complexifications
-`D_ℂ` and `D'_ℂ` (`ContMDiffSection.complexifyLinearMap`) act on real and imaginary parts
-separately, so `∫ g_ℂ(D_ℂ u, v) dμ` is the sum of the integrals of `g(D s, s')` and `g(D t, t')`,
-and `D'_ℂ` is a formal adjoint of `D_ℂ`, as real operators
-(`LinearMap.IsFormalAdjoint.complexifyLinearMap`).
+({name}`Bundle.ContMDiffRiemannianMetric.complexificationRealInnerProductSpace`). The
+complexifications $`D_{\mathbb{C}}` and $`D'_{\mathbb{C}}`
+({name}`ContMDiffSection.complexifyLinearMap`) act on real and imaginary parts separately, so
+$`\int g_{\mathbb{C}}(D_{\mathbb{C}} u, v) \, d\mu` is the sum of the integrals of $`g(D s, s')` and
+$`g(D t, t')`, and $`D'_{\mathbb{C}}` is a formal adjoint of $`D_{\mathbb{C}}`, as real operators
+({forward}`LinearMap.IsFormalAdjoint.complexifyLinearMap`).
 
 This is how the formal adjoint of a complexified real operator enters the complex elliptic theory,
-whose formal adjoints are taken for real inner products invariant under multiplication by `i`.
+whose formal adjoints are taken for real inner products invariant under multiplication by $`i`.
 
 ## Main results
 
-* `LinearMap.IsFormalAdjoint.complexifyLinearMap`: the complexification of a formal adjoint is a
-  formal adjoint of the complexification for the complexified metrics.
+* {forward}`LinearMap.IsFormalAdjoint.complexifyLinearMap`: the complexification of a formal adjoint
+  is a formal adjoint of the complexification for the complexified metrics.
 -/
 
 public section
@@ -58,10 +64,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 namespace LinearMap
 
-/-- **The complexification of a formal adjoint is a formal adjoint.** On a compact manifold, if
-`D'` is a formal adjoint of `D` for `μ` and the inner products of the fibres of `V` and `W`, then
-the complexification `D'_ℂ` is a formal adjoint of `D_ℂ`, as real operators, for `μ` and the
-complexified metrics `g_ℂ(s + i t, s' + i t') = g(s, s') + g(t, t')` on `ℂ ⊗ V` and `ℂ ⊗ W`. -/
+/-- *The complexification of a formal adjoint is a formal adjoint.* On a compact manifold, if
+{lean}`D'` is a formal adjoint of {lean}`D` for {lean}`μ` and the inner products of the fibres of
+{lean}`V` and {lean}`W`, then the complexification $`D'_{\mathbb{C}}` is a formal adjoint of
+$`D_{\mathbb{C}}`, as real operators, for {lean}`μ` and the complexified metrics
+$`g_{\mathbb{C}}(s + i t, s' + i t') = g(s, s') + g(t, t')` on $`\mathbb{C} \otimes V` and
+$`\mathbb{C} \otimes W`. -/
 theorem IsFormalAdjoint.complexifyLinearMap (h : D.IsFormalAdjoint D' μ) :
     letI : ∀ x, NormedAddCommGroup (ℂ ⊗[ℝ] V x) :=
       (ContMDiffRiemannianMetric.ofInnerProductSpace I n F V).complexificationNormedAddCommGroup

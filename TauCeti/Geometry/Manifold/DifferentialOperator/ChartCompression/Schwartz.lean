@@ -11,55 +11,64 @@ public import TauCeti.Geometry.Manifold.ContMDiffMap.Basic
 public import TauCeti.Geometry.Manifold.DifferentialOperator.ChartCompression.Basic
 import TauCeti.Analysis.Distribution.TestFunction.Basic
 import TauCeti.Analysis.Distribution.TestFunction.PartitionOfUnity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reading functions on a manifold in a chart as Schwartz functions
 
-Let `M` be a manifold modelled on `ℝⁿ`, `e` a chart of its maximal smooth atlas and `ψ` a cutoff
-with compact support in the chart target. A complex-valued smooth function `u` on `M` is read in
-the chart as the compactly supported smooth function `ψ · (u ∘ e⁻¹)` on `ℝⁿ`, which is a Schwartz
-function (`OpenPartialHomeomorph.cutoffPushforwardSchwartz`). Two cutoffs in different charts are
-combined on the chart overlap by the cutoff `φ' · (φ ∘ e ∘ e'⁻¹)`
-(`OpenPartialHomeomorph.overlapCutoff`).
+Let $`M` be a manifold modelled on $`\mathbb{R}^n`, $`e` a chart of its maximal smooth atlas and
+$`\psi` a cutoff with compact support in the chart target. A complex-valued smooth function $`u` on
+$`M` is read in the chart as the compactly supported smooth function $`\psi \cdot (u \circ e^{-1})`
+on $`\mathbb{R}^n`, which is a Schwartz function
+({forward}`OpenPartialHomeomorph.cutoffPushforwardSchwartz`). Two cutoffs in different charts are
+combined on the chart overlap by the cutoff $`\varphi' \cdot (\varphi \circ e \circ e'^{-1})`
+({forward}`OpenPartialHomeomorph.overlapCutoff`).
 
 ## Main definitions
 
-* `OpenPartialHomeomorph.cutoffPushforwardSchwartz`: a function `u` on `M` read in the chart `e`
-  through a cutoff `ψ`, as the Schwartz function `ψ · (u ∘ e⁻¹)` on `ℝⁿ`.
-* `OpenPartialHomeomorph.overlapCutoff`: the product `φ' · (φ ∘ e ∘ e'⁻¹)` of cutoffs in two charts,
-  read in the chart `e'`.
-* `OpenPartialHomeomorph.overlapTestFunction`: the overlap cutoff as a test function on the target
-  of `e'`.
+* {forward}`OpenPartialHomeomorph.cutoffPushforwardSchwartz`: a function $`u` on $`M` read in the
+  chart $`e` through a cutoff $`\psi`, as the Schwartz function $`\psi \cdot (u \circ e^{-1})` on
+  $`\mathbb{R}^n`.
+* {forward}`OpenPartialHomeomorph.overlapCutoff`: the product
+  $`\varphi' \cdot (\varphi \circ e \circ e'^{-1})` of cutoffs in two charts, read in the chart
+  $`e'`.
+* {forward}`OpenPartialHomeomorph.overlapTestFunction`: the overlap cutoff as a test function on the
+  target of $`e'`.
 
 ## Main results
 
-* `OpenPartialHomeomorph.overlapCutoff_spec`: the overlap cutoff is smooth with compact support in
-  the source of the transition map.
-* `OpenPartialHomeomorph.exists_symm_image_tsupport_subset_eq_one_overlapCutoff`: a cutoff in `e'`
-  supported over the chart overlap and equal to `1` on the support of an overlap cutoff.
-* `OpenPartialHomeomorph.tsupport_overlapCutoff_subset`: the overlap cutoff is supported where both
-  cutoffs are, read through the charts.
-* `OpenPartialHomeomorph.cutoffPushforwardSchwartz_mul_apply`: the reading of a product is the
-  product of two readings, through cutoffs `ψ` and `χ` with `χ = 1` on the support of `ψ`.
-* `OpenPartialHomeomorph.contDiff_cutoffPushforwardSchwartz_of_contMDiff`: the readings in a chart
-  of a family of functions jointly smooth in a parameter and the point of `M` are jointly smooth in
-  the parameter and the position.
-* `mulLeft_ofReal_cutoffPullback_one_complexCutoffPullback_eq_complexCutoffPullback` (in the
-  `OpenPartialHomeomorph` namespace): a cutoff `τ` read on `M` absorbs a pullback through a cutoff
-  equal to `1` on the support of `τ`.
-* `OpenPartialHomeomorph.mulLeft_ofReal_cutoffPullback_one_eq_complexCutoffPullback`: multiplying a
-  function by a cutoff `τ` read on `M` is pushing it forward to the chart by `τ` and pulling it back
-  by a cutoff equal to `1` on the support of `τ`.
-* `OpenPartialHomeomorph.cutoffPushforwardSchwartz_complexCutoffPullback_apply_of_eq_one`: reading
-  through `τ` the pullback of `G` by a cutoff equal to `1` on the support of `τ` gives `τ · G`.
-* `OpenPartialHomeomorph.complexCutoffPullback_ofContDiff_smulLeftCLM_of_eq_one`: multiplying a
-  Schwartz function by a function equal to `1` on the support of `χ` does not change its pullback
-  through `χ`.
-* `OpenPartialHomeomorph.smul_complexChartCompression_smulLeftCLM`: cutting a chart compression
-  down by a cutoff `φ`, on both sides, gives the chart compression by `φ` and `φ`.
-* `OpenPartialHomeomorph.eq_zero_of_forall_cutoffPushforwardSchwartz_eq_zero`: a function is
-  determined by its readings through cutoffs whose readings on `M` add up to `1`.
-* `OpenPartialHomeomorph.sum_indicator_cutoffPushforwardSchwartz_apply`: such a function is
+* {forward}`OpenPartialHomeomorph.overlapCutoff_spec`: the overlap cutoff is smooth with compact
+  support in the source of the transition map.
+* {forward}`OpenPartialHomeomorph.exists_symm_image_tsupport_subset_eq_one_overlapCutoff`: a cutoff
+  in $`e'` supported over the chart overlap and equal to $`1` on the support of an overlap cutoff.
+* {forward}`OpenPartialHomeomorph.tsupport_overlapCutoff_subset`: the overlap cutoff is supported
+  where both cutoffs are, read through the charts.
+* {forward}`OpenPartialHomeomorph.cutoffPushforwardSchwartz_mul_apply`: the reading of a product is
+  the product of two readings, through cutoffs $`\psi` and $`\chi` with $`\chi = 1` on the support
+  of $`\psi`.
+* {forward}`OpenPartialHomeomorph.contDiff_cutoffPushforwardSchwartz_of_contMDiff`: the readings in
+  a chart of a family of functions jointly smooth in a parameter and the point of $`M` are jointly
+  smooth in the parameter and the position.
+* {forward (full := OpenPartialHomeomorph.mulLeft_ofReal_cutoffPullback_one_complexCutoffPullback_eq_complexCutoffPullback)}`mulLeft_ofReal_cutoffPullback_one_complexCutoffPullback_eq_complexCutoffPullback`
+  (in the {name}`OpenPartialHomeomorph` namespace): a cutoff $`\tau` read on $`M` absorbs a pullback
+  through a cutoff equal to $`1` on the support of $`\tau`.
+* {forward}`OpenPartialHomeomorph.mulLeft_ofReal_cutoffPullback_one_eq_complexCutoffPullback`:
+  multiplying a function by a cutoff $`\tau` read on $`M` is pushing it forward to the chart by
+  $`\tau` and pulling it back by a cutoff equal to $`1` on the support of $`\tau`.
+* {forward}`OpenPartialHomeomorph.cutoffPushforwardSchwartz_complexCutoffPullback_apply_of_eq_one`:
+  reading through $`\tau` the pullback of $`G` by a cutoff equal to $`1` on the support of $`\tau`
+  gives $`\tau \cdot G`.
+* {forward}`OpenPartialHomeomorph.complexCutoffPullback_ofContDiff_smulLeftCLM_of_eq_one`:
+  multiplying a Schwartz function by a function equal to $`1` on the support of $`\chi` does not
+  change its pullback through $`\chi`.
+* {forward}`OpenPartialHomeomorph.smul_complexChartCompression_smulLeftCLM`: cutting a chart
+  compression down by a cutoff $`\varphi`, on both sides, gives the chart compression by $`\varphi`
+  and $`\varphi`.
+* {forward}`OpenPartialHomeomorph.eq_zero_of_forall_cutoffPushforwardSchwartz_eq_zero`: a function
+  is determined by its readings through cutoffs whose readings on $`M` add up to $`1`.
+* {forward}`OpenPartialHomeomorph.sum_indicator_cutoffPushforwardSchwartz_apply`: such a function is
   recovered by gluing its readings back along the charts.
 -/
 
@@ -78,8 +87,9 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CoordinateSpa
 
 include he
 
-/-- **Reading a function in a chart.** The compactly supported smooth function `ψ · (u ∘ e⁻¹)` on
-`ℝⁿ`, as a Schwartz function, complex-linear in the function `u` on `M`. -/
+/-- *Reading a function in a chart.* The compactly supported smooth function
+$`\psi \cdot (u \circ e^{-1})` on $`\mathbb{R}^n`, as a Schwartz function, complex-linear in the
+function $`u` on {lean}`M`. -/
 def cutoffPushforwardSchwartz (ψ : 𝓓(⟨e.target, e.open_target⟩, ℝ)) :
     C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯ →ₗ[ℂ] 𝓢(CoordinateSpace n, ℂ) where
   toFun u := HasCompactSupport.toSchwartzMap (f := e.complexCutoffPushforward he ψ u)
@@ -104,9 +114,9 @@ theorem cutoffPushforwardSchwartz_apply (ψ : 𝓓(⟨e.target, e.open_target⟩
   e.complexCutoffPushforward_apply he ψ u y
 
 omit [T2Space M] in
-/-- **Changing the chart of a reading.** If two charts have the same inverse on the support of the
-cutoff `ψ`, read as a test function on both chart targets, then reading a function through either
-chart gives the same Schwartz function. -/
+/-- *Changing the chart of a reading.* If two charts have the same inverse on the support of the
+cutoff {lean}`ψ`, read as a test function on both chart targets, then reading a function through
+either chart gives the same Schwartz function. -/
 theorem cutoffPushforwardSchwartz_congr {e' : OpenPartialHomeomorph M (CoordinateSpace n)}
     (he' : e' ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M)
     {ψ : 𝓓(⟨e.target, e.open_target⟩, ℝ)} {ψ' : 𝓓(⟨e'.target, e'.open_target⟩, ℝ)}
@@ -117,7 +127,8 @@ theorem cutoffPushforwardSchwartz_congr {e' : OpenPartialHomeomorph M (Coordinat
     ← complexCutoffPushforward_apply he, ← complexCutoffPushforward_apply he',
     complexCutoffPushforward_congr he he' hψ h]
 
-/-- On the chart source, the reading `ψ · (u ∘ e⁻¹)` composed with the chart is `(ψ ∘ e) u`. -/
+/-- On the chart source, the reading $`\psi \cdot (u \circ e^{-1})` composed with the chart is
+$`(\psi \circ e) u`. -/
 theorem cutoffPushforwardSchwartz_apply_eq_of_mem (ψ : 𝓓(⟨e.target, e.open_target⟩, ℝ))
     (u : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯) {x : M} (hx : x ∈ e.source) :
     e.cutoffPushforwardSchwartz he ψ u (e x) = (e.cutoffPullback he ψ 1 x : ℂ) * u x := by
@@ -125,16 +136,16 @@ theorem cutoffPushforwardSchwartz_apply_eq_of_mem (ψ : 𝓓(⟨e.target, e.open
     Complex.real_smul]
 
 omit [T2Space M] in
-/-- The reading `ψ · (u ∘ e⁻¹)` is supported in the support of `ψ`. -/
+/-- The reading $`\psi \cdot (u \circ e^{-1})` is supported in the support of {lean}`ψ`. -/
 theorem support_cutoffPushforwardSchwartz_subset (ψ : 𝓓(⟨e.target, e.open_target⟩, ℝ))
     (u : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯) :
     Function.support (e.cutoffPushforwardSchwartz he ψ u) ⊆ tsupport ψ := fun y hy ↦
   subset_tsupport _ fun h ↦ hy (by rw [cutoffPushforwardSchwartz_apply, h, zero_smul])
 
 omit [T2Space M] in
-/-- **Reading a product in a chart.** If the cutoff `χ` equals `1` on the support of the cutoff
-`ψ`, the reading `ψ · ((u v) ∘ e⁻¹)` of a product is the product of the readings
-`ψ · (u ∘ e⁻¹)` and `χ · (v ∘ e⁻¹)`. -/
+/-- *Reading a product in a chart.* If the cutoff {lean}`χ` equals $`1` on the support of the cutoff
+{lean}`ψ`, the reading $`\psi \cdot ((u v) \circ e^{-1})` of a product is the product of the
+readings $`\psi \cdot (u \circ e^{-1})` and $`\chi \cdot (v \circ e^{-1})`. -/
 theorem cutoffPushforwardSchwartz_mul_apply {ψ χ : 𝓓(⟨e.target, e.open_target⟩, ℝ)}
     (hχ : ∀ y ∈ tsupport ψ, χ y = 1) (u v : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯)
     (y : CoordinateSpace n) :
@@ -147,9 +158,10 @@ theorem cutoffPushforwardSchwartz_mul_apply {ψ χ : 𝓓(⟨e.target, e.open_ta
   · rw [image_eq_zero_of_notMem_tsupport hy, Complex.ofReal_zero, zero_mul, zero_mul, zero_mul]
 
 omit [T2Space M] in
-/-- For a family `g p` of complex-valued smooth functions on `M`, jointly smooth in a parameter `p`
-of a real normed space and the point of `M`, the readings `(p, y) ↦ ψ(y) g_p(e⁻¹ y)` in a chart are
-jointly smooth on the parameter space times `ℝⁿ`. -/
+/-- For a family $`g(p)` of complex-valued smooth functions on {lean}`M`, jointly smooth in a
+parameter $`p` of a real normed space and the point of {lean}`M`, the readings
+$`(p, y) \mapsto \psi(y) g_p(e^{-1} y)` in a chart are jointly smooth on the parameter space times
+$`\mathbb{R}^n`. -/
 theorem contDiff_cutoffPushforwardSchwartz_of_contMDiff {ψ : 𝓓(⟨e.target, e.open_target⟩, ℝ)}
     {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
     {g : P → C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯}
@@ -177,9 +189,9 @@ theorem contDiff_cutoffPushforwardSchwartz_of_contMDiff {ψ : 𝓓(⟨e.target, 
     have hψq' : ψ q'.2 = 0 := hq'
     simp [hψq']
 
-/-- **Absorbing a cutoff into a pullback.** Multiplying the pullback `(χ₁ f) ∘ e` by a cutoff `τ`
-read on `M` through the chart, where `χ₁` equals `1` on the support of `τ`, gives the pullback
-`(τ f) ∘ e`. -/
+/-- *Absorbing a cutoff into a pullback.* Multiplying the pullback $`(\chi_1 f) \circ e` by a cutoff
+{lean}`τ` read on {lean}`M` through the chart, where {lean}`χ₁` equals $`1` on the support of
+{lean}`τ`, gives the pullback $`(\tau f) \circ e`. -/
 theorem mulLeft_ofReal_cutoffPullback_one_complexCutoffPullback_eq_complexCutoffPullback
     {τ χ₁ : 𝓓(⟨e.target, e.open_target⟩, ℝ)} (hχ₁ : ∀ y ∈ tsupport τ, χ₁ y = 1)
     (f : C^∞⟮𝓘(ℝ, CoordinateSpace n), CoordinateSpace n; 𝓘(ℝ, ℂ), ℂ⟯) :
@@ -189,10 +201,11 @@ theorem mulLeft_ofReal_cutoffPullback_one_complexCutoffPullback_eq_complexCutoff
   ext p
   simp [complexCutoffPullback_one_apply]
 
-/-- **Multiplying by a cutoff read through a chart.** Multiplying a function `g` on `M` by a
-cutoff `τ` in the chart `e`, read on `M` as `τ ∘ e` extended by `0`, is pushing `g` forward to the
-chart as the Schwartz function `τ · (g ∘ e⁻¹)` and pulling it back to `M` through a cutoff `χ`
-equal to `1` on the support of `τ`. -/
+/-- *Multiplying by a cutoff read through a chart.* Multiplying a function {lean}`g` on {lean}`M` by
+a cutoff {lean}`τ` in the chart {lean}`e`, read on {lean}`M` as $`\tau \circ e` extended by $`0`, is
+pushing {lean}`g` forward to the chart as the Schwartz function $`\tau \cdot (g \circ e^{-1})` and
+pulling it back to {lean}`M` through a cutoff {lean}`χ` equal to $`1` on the support of {lean}`τ`.
+-/
 theorem mulLeft_ofReal_cutoffPullback_one_eq_complexCutoffPullback
     {τ χ : 𝓓(⟨e.target, e.open_target⟩, ℝ)} (hχ : ∀ y ∈ tsupport τ, χ y = 1)
     (g : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯) :
@@ -211,9 +224,9 @@ theorem mulLeft_ofReal_cutoffPullback_one_eq_complexCutoffPullback
   · simp [complexCutoffPullback_apply_of_notMem he _ _ hp,
       cutoffPullback_apply_of_notMem he _ _ hp]
 
-/-- **Reading a pullback in its own chart.** The reading through a cutoff `τ` of the pullback of a
-function `G` on `ℝⁿ` through a cutoff `χ` in the same chart, equal to `1` on the support of `τ`, is
-`τ · G`. -/
+/-- *Reading a pullback in its own chart.* The reading through a cutoff {lean}`τ` of the pullback of
+a function {lean}`G` on $`\mathbb{R}^n` through a cutoff {lean}`χ` in the same chart, equal to $`1`
+on the support of {lean}`τ`, is $`\tau \cdot G`. -/
 theorem cutoffPushforwardSchwartz_complexCutoffPullback_apply_of_eq_one
     {τ χ : 𝓓(⟨e.target, e.open_target⟩, ℝ)} (hχ : ∀ y ∈ tsupport τ, χ y = 1)
     (G : C^∞⟮𝓘(ℝ, CoordinateSpace n), CoordinateSpace n; 𝓘(ℝ, ℂ), ℂ⟯) (y : CoordinateSpace n) :
@@ -225,8 +238,9 @@ theorem cutoffPushforwardSchwartz_complexCutoffPullback_apply_of_eq_one
   rw [complexCutoffPullback_apply_of_mem he _ _ (e.map_target hy), e.right_inv hy,
     hχ _ (subset_tsupport _ hτ), one_smul]
 
-/-- **Reading a cut-off Schwartz function on `M`.** If `χ = 1` on the support of `φ`, the Schwartz
-function `φ u` read on `M` through `χ` is `u` read on `M` through `φ`. -/
+/-- *Reading a cut-off Schwartz function on {lean}`M`.* If $`\chi = 1` on the support of {lean}`φ`,
+the Schwartz function $`\varphi u` read on {lean}`M` through {lean}`χ` is {lean}`u` read on
+{lean}`M` through {lean}`φ`. -/
 theorem complexCutoffPullback_ofContDiff_smulLeftCLM {φ χ : 𝓓(⟨e.target, e.open_target⟩, ℝ)}
     (hχ : ∀ y ∈ tsupport φ, χ y = 1) (u : 𝓢(CoordinateSpace n, ℂ)) :
     e.complexCutoffPullback he χ (ContMDiffMap.ofContDiff (SchwartzMap.smulLeftCLM ℂ ⇑φ u)
@@ -243,9 +257,9 @@ theorem complexCutoffPullback_ofContDiff_smulLeftCLM {φ χ : 𝓓(⟨e.target, 
     · rw [hχ _ (subset_tsupport _ hφq), one_smul]
   · simp [complexCutoffPullback_apply_of_notMem he _ _ hq]
 
-/-- **A multiplier equal to `1` near the cutoff is invisible.** If a function `θ` of temperate
-growth equals `1` on the support of `χ`, then reading the Schwartz function `θ u` on `M` through
-`χ` is reading `u` on `M` through `χ`. -/
+/-- *A multiplier equal to $`1` near the cutoff is invisible.* If a function {lean}`θ` of temperate
+growth equals $`1` on the support of {lean}`χ`, then reading the Schwartz function $`\theta u` on
+{lean}`M` through {lean}`χ` is reading {lean}`u` on {lean}`M` through {lean}`χ`. -/
 theorem complexCutoffPullback_ofContDiff_smulLeftCLM_of_eq_one
     {χ : 𝓓(⟨e.target, e.open_target⟩, ℝ)} {θ : CoordinateSpace n → ℝ}
     (hθ : θ.HasTemperateGrowth) (hθχ : ∀ y ∈ tsupport χ, θ y = 1)
@@ -262,9 +276,10 @@ theorem complexCutoffPullback_ofContDiff_smulLeftCLM_of_eq_one
     · rw [hθχ _ (subset_tsupport _ hχq), one_smul]
   · simp [complexCutoffPullback_apply_of_notMem he _ _ hq]
 
-/-- **Compressing a chart compression.** If `χ` and `χ₂` equal `1` on the support of `φ`, then
-`φ · Cχ,χ₂(D) (φ u)` is the chart compression of `D` by `φ` and `φ`, where `Cχ,χ₂(D)` is the
-compression of `D` by `χ` and `χ₂`. -/
+/-- *Compressing a chart compression.* If {lean}`χ` and {lean}`χ₂` equal $`1` on the support of
+{lean}`φ`, then $`\varphi \cdot C_{\chi,\chi_2}(D)(\varphi u)` is the chart compression of {lean}`D`
+by {lean}`φ` and {lean}`φ`, where $`C_{\chi,\chi_2}(D)` is the compression of {lean}`D` by {lean}`χ`
+and {lean}`χ₂`. -/
 theorem smul_complexChartCompression_smulLeftCLM {φ χ χ₂ : 𝓓(⟨e.target, e.open_target⟩, ℝ)}
     (hχ : ∀ y ∈ tsupport φ, χ y = 1) (hχ₂ : ∀ y ∈ tsupport φ, χ₂ y = 1)
     (D : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯ →ₗ[ℂ]
@@ -280,9 +295,10 @@ theorem smul_complexChartCompression_smulLeftCLM {φ χ χ₂ : 𝓓(⟨e.target
   rw [hχ _ (subset_tsupport _ hφy), one_smul]
 
 omit he in
-/-- **A function is recovered from its readings.** If the readings `ψᵢ ∘ eᵢ` on `M` of finitely
-many cutoffs `ψᵢ` in charts `eᵢ` add up to `1`, then gluing the readings `ψᵢ · (u ∘ eᵢ⁻¹)` of a
-function `u` back along the charts, each extended by `0` outside the chart source, gives `u`. -/
+/-- *A function is recovered from its readings.* If the readings $`\psi_i \circ e_i` on {lean}`M` of
+finitely many cutoffs $`\psi_i` in charts $`e_i` add up to $`1`, then gluing the readings
+$`\psi_i \cdot (u \circ e_i^{-1})` of a function {lean}`u` back along the charts, each extended by
+$`0` outside the chart source, gives {lean}`u`. -/
 theorem sum_indicator_cutoffPushforwardSchwartz_apply {ι : Type*} [Fintype ι]
     {e : ι → OpenPartialHomeomorph M (CoordinateSpace n)}
     (he : ∀ i, e i ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M)
@@ -299,9 +315,10 @@ theorem sum_indicator_cutoffPushforwardSchwartz_apply {ι : Type*} [Fintype ι]
     _ = u x := by rw [← Finset.sum_smul, hψ x, one_smul]
 
 omit he in
-/-- **A function is determined by its readings.** If the readings `ψᵢ ∘ eᵢ` on `M` of finitely
-many cutoffs `ψᵢ` in charts `eᵢ` add up to `1`, a smooth function `u` on `M` all of whose readings
-`ψᵢ · (u ∘ eᵢ⁻¹)` vanish is zero, since `u = ∑ᵢ (ψᵢ ∘ eᵢ) u`. -/
+/-- *A function is determined by its readings.* If the readings $`\psi_i \circ e_i` on {lean}`M` of
+finitely many cutoffs $`\psi_i` in charts $`e_i` add up to $`1`, a smooth function {lean}`u` on
+{lean}`M` all of whose readings $`\psi_i \cdot (u \circ e_i^{-1})` vanish is zero, since
+$`u = \sum_i (\psi_i \circ e_i) u`. -/
 theorem eq_zero_of_forall_cutoffPushforwardSchwartz_eq_zero {ι : Type*} [Fintype ι]
     {e : ι → OpenPartialHomeomorph M (CoordinateSpace n)}
     (he : ∀ i, e i ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M)
@@ -320,13 +337,14 @@ variable {e' : OpenPartialHomeomorph M (CoordinateSpace n)}
 
 include he'
 
-/-- The cutoff `φ' · (φ ∘ e ∘ e'⁻¹)` on `ℝⁿ`, extended by `0` off the overlap of the charts: the
-product of a cutoff `φ'` in the chart `e'` with a cutoff `φ` in the chart `e` read through `e'`. -/
+/-- The cutoff $`\varphi' \cdot (\varphi \circ e \circ e'^{-1})` on $`\mathbb{R}^n`, extended by
+$`0` off the overlap of the charts: the product of a cutoff {lean}`φ'` in the chart {lean}`e'` with
+a cutoff {lean}`φ` in the chart {lean}`e` read through {lean}`e'`. -/
 def overlapCutoff (φ' : 𝓓(⟨e'.target, e'.open_target⟩, ℝ))
     (φ : 𝓓(⟨e.target, e.open_target⟩, ℝ)) : CoordinateSpace n → ℝ :=
   e'.cutoffPushforward he' φ' (e.cutoffPullback he φ 1)
 
-/-- The overlap cutoff is the coercion of a smooth function on `ℝⁿ`. -/
+/-- The overlap cutoff is the coercion of a smooth function on $`\mathbb{R}^n`. -/
 theorem overlapCutoff_eq (φ' : 𝓓(⟨e'.target, e'.open_target⟩, ℝ))
     (φ : 𝓓(⟨e.target, e.open_target⟩, ℝ)) :
     overlapCutoff he he' φ' φ = ⇑(e'.cutoffPushforward he' φ' (e.cutoffPullback he φ 1)) :=
@@ -351,8 +369,8 @@ theorem overlapCutoff_apply_of_notMem (φ' : 𝓓(⟨e'.target, e'.open_target�
   · rw [cutoffPullback_apply_of_notMem he _ _ (x := e'.symm x) fun h ↦ hx ⟨hx', h⟩, mul_zero]
   · rw [image_eq_zero_of_notMem_tsupport fun h ↦ hx' (φ'.tsupport_subset h), zero_mul]
 
-/-- The overlap cutoff is supported in the set of points of the support of `φ'` read through `e'`
-in the support of `φ` read through `e`. -/
+/-- The overlap cutoff is supported in the set of points of the support of {lean}`φ'` read through
+{lean}`e'` in the support of {lean}`φ` read through {lean}`e`. -/
 theorem tsupport_overlapCutoff_subset (φ' : 𝓓(⟨e'.target, e'.open_target⟩, ℝ))
     (φ : 𝓓(⟨e.target, e.open_target⟩, ℝ)) :
     tsupport (overlapCutoff he he' φ' φ) ⊆ tsupport φ' ∩ e'.symm ⁻¹' (e.symm '' tsupport φ) := by
@@ -365,7 +383,7 @@ theorem tsupport_overlapCutoff_subset (φ' : 𝓓(⟨e'.target, e'.open_target�
   exact ⟨subset_tsupport _ hx.1, tsupport_cutoffPullback_subset he φ 1 (subset_tsupport _ hx.2)⟩
 
 /-- The overlap cutoff is smooth, compactly supported, and supported in the source of the
-transition map `e ∘ e'⁻¹`. -/
+transition map $`e \circ e'^{-1}`. -/
 theorem overlapCutoff_spec (φ' : 𝓓(⟨e'.target, e'.open_target⟩, ℝ))
     (φ : 𝓓(⟨e.target, e.open_target⟩, ℝ)) :
     ContDiff ℝ ∞ (overlapCutoff he he' φ' φ) ∧ HasCompactSupport (overlapCutoff he he' φ' φ) ∧
@@ -376,8 +394,8 @@ theorem overlapCutoff_spec (φ' : 𝓓(⟨e'.target, e'.open_target⟩, ℝ))
   rw [trans_source, symm_source]
   exact ⟨φ'.tsupport_subset hx', mem_preimage.2 (hyx ▸ e.map_target (φ.tsupport_subset hy))⟩
 
-/-- The overlap cutoff `φ' · (φ ∘ e ∘ e'⁻¹)` (`OpenPartialHomeomorph.overlapCutoff`) as a test
-function on the target of `e'`. -/
+/-- The overlap cutoff $`\varphi' \cdot (\varphi \circ e \circ e'^{-1})`
+({name}`OpenPartialHomeomorph.overlapCutoff`) as a test function on the target of {lean}`e'`. -/
 def overlapTestFunction (φ' : 𝓓(⟨e'.target, e'.open_target⟩, ℝ))
     (φ : 𝓓(⟨e.target, e.open_target⟩, ℝ)) : 𝓓(⟨e'.target, e'.open_target⟩, ℝ) where
   toFun := overlapCutoff he he' φ' φ
@@ -392,8 +410,8 @@ theorem coe_overlapTestFunction (φ' : 𝓓(⟨e'.target, e'.open_target⟩, ℝ
     ⇑(overlapTestFunction he he' φ' φ) = overlapCutoff he he' φ' φ :=
   (rfl)
 
-/-- Read on `M` through `e'`, the overlap test function is supported in the support of `φ` read
-through `e`. -/
+/-- Read on {lean}`M` through {lean}`e'`, the overlap test function is supported in the support of
+{lean}`φ` read through {lean}`e`. -/
 theorem symm_image_tsupport_overlapTestFunction_subset (φ' : 𝓓(⟨e'.target, e'.open_target⟩, ℝ))
     (φ : 𝓓(⟨e.target, e.open_target⟩, ℝ)) :
     e'.symm '' tsupport (overlapTestFunction he he' φ' φ) ⊆ e.symm '' tsupport φ := by
@@ -401,9 +419,10 @@ theorem symm_image_tsupport_overlapTestFunction_subset (φ' : 𝓓(⟨e'.target,
   rintro _ ⟨x, hx, rfl⟩
   exact (tsupport_overlapCutoff_subset he he' φ' φ hx).2
 
-/-- **Cutoffs over the chart overlap.** For cutoffs `φ` in `e` and `ρ` in `e'`, there is a cutoff
-`χ` in `e'` with `e'⁻¹(supp χ)` in the source of `e`, equal to `1` on the support of the overlap
-cutoff `ρ · (φ ∘ e ∘ e'⁻¹)`. -/
+/-- *Cutoffs over the chart overlap.* For cutoffs {lean}`φ` in {lean}`e` and {lean}`ρ` in
+{lean}`e'`, there is a cutoff $`\chi` in {lean}`e'` with $`e'^{-1}(\operatorname{supp}(\chi))` in
+the source of {lean}`e`, equal to $`1` on the support of the overlap cutoff
+$`\rho \cdot (\varphi \circ e \circ e'^{-1})`. -/
 theorem exists_symm_image_tsupport_subset_eq_one_overlapCutoff
     (φ : 𝓓(⟨e.target, e.open_target⟩, ℝ)) (ρ : 𝓓(⟨e'.target, e'.open_target⟩, ℝ)) :
     ∃ χ : 𝓓(⟨e'.target, e'.open_target⟩, ℝ), e'.symm '' tsupport χ ⊆ e.source ∧

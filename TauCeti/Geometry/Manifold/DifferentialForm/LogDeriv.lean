@@ -18,63 +18,74 @@ import TauCeti.Geometry.Manifold.ContMDiffMap.Basic
 import TauCeti.Geometry.Manifold.DifferentialForm.DegreeOne
 import TauCeti.Topology.VectorBundle.Coordinates
 import TauCeti.Geometry.Manifold.DifferentialForm.Squared
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Logarithmic derivatives of nonvanishing complex functions
 
-The logarithmic derivative of a complex function `u` on a manifold is the complex-valued `1`-form
-`dlog u = u⁻¹ du` (`TauCeti.mlogDeriv`). Where `u` does not vanish it is locally the differential
-of a branch of `log u`, so it is closed (`TauCeti.mextDeriv_mlogDeriv`) and as regular as `du`
-(`TauCeti.isSmoothForm_mlogDeriv`). The logarithmic derivative turns products into sums
-(`TauCeti.mlogDeriv_mul`) and is the differential of the exponent on exponentials
-(`TauCeti.mlogDeriv_exp`). A primitive `g` of `dlog u` differs locally from a branch of `log u` by
-an additive constant: `u exp (-g)` is locally constant
-(`TauCeti.IsPrimitiveOn.eventually_mul_exp_neg_eq`). A function of modulus one, a `U(1)` gauge
-transformation, has an imaginary logarithmic derivative (`TauCeti.re_mlogDeriv_apply_eq_zero`).
-Conversely, a differentiable function with imaginary logarithmic derivative has locally constant
-modulus (`TauCeti.isLocallyConstant_norm_of_re_mlogDeriv_apply_eq_zero`), so constant modulus on a
-connected manifold (`TauCeti.norm_eq_of_re_mlogDeriv_apply_eq_zero`). On a connected manifold the
-nowhere-vanishing functions with vanishing logarithmic derivative are the constants
-(`TauCeti.mlogDeriv_eq_zero_iff_eq_const`), in particular among smooth circle-valued maps
-(`TauCeti.mlogDeriv_coe_eq_zero_iff`).
+The logarithmic derivative of a complex function $`u` on a manifold is the complex-valued $`1`-form
+$`\operatorname{dlog}(u) = u^{-1}(du)` ({forward}`TauCeti.mlogDeriv`). Where $`u` does not vanish it
+is locally the differential of a branch of $`\log u`, so it is closed
+({forward}`TauCeti.mextDeriv_mlogDeriv`) and as regular as $`du`
+({forward}`TauCeti.isSmoothForm_mlogDeriv`). The logarithmic derivative turns products into sums
+({forward}`TauCeti.mlogDeriv_mul`) and is the differential of the exponent on exponentials
+({forward}`TauCeti.mlogDeriv_exp`). A primitive $`g` of $`\operatorname{dlog}(u)` differs locally
+from a branch of $`\log u` by an additive constant: $`u \exp(-g)` is locally constant
+({forward}`TauCeti.IsPrimitiveOn.eventually_mul_exp_neg_eq`). A function of modulus one, a $`U(1)`
+gauge transformation, has an imaginary logarithmic derivative
+({forward}`TauCeti.re_mlogDeriv_apply_eq_zero`). Conversely, a differentiable function with
+imaginary logarithmic derivative has locally constant modulus
+({forward}`TauCeti.isLocallyConstant_norm_of_re_mlogDeriv_apply_eq_zero`), so constant modulus on a
+connected manifold ({forward}`TauCeti.norm_eq_of_re_mlogDeriv_apply_eq_zero`). On a connected
+manifold the nowhere-vanishing functions with vanishing logarithmic derivative are the constants
+({forward}`TauCeti.mlogDeriv_eq_zero_iff_eq_const`), in particular among smooth circle-valued maps
+({forward}`TauCeti.mlogDeriv_coe_eq_zero_iff`).
 
-The periods of `dlog u` and the construction of `u` from a closed form with periods in `2πiℤ` are
-in `TauCeti.Geometry.Manifold.DeRham.LogDeriv`.
+The periods of $`\operatorname{dlog}(u)` and the construction of $`u` from a closed form with
+periods in $`2\pi i\mathbb{Z}` are in {module -checked}`TauCeti.Geometry.Manifold.DeRham.LogDeriv`.
 
 ## Main declarations
 
-* `TauCeti.mlogDeriv I u`: the logarithmic derivative `dlog u = u⁻¹ du`, with
-  `TauCeti.mlogDeriv_def` and `TauCeti.mlogDeriv_apply`.
-* `TauCeti.mlogDeriv_eq_of_eventuallyEq_mul_exp`: near a point, if `u = c exp g` then
-  `dlog u = dg` there.
-* `TauCeti.isSmoothForm_mlogDeriv`: `dlog u` is a `C^n` form for a nowhere-vanishing `C^(n+1)`
-  function `u`; `TauCeti.contMDiffAt_mlogDeriv` is the pointwise statement at a point where `u`
-  does not vanish.
-* `TauCeti.mextDeriv_mlogDeriv`: `dlog u` is closed for a nowhere-vanishing `C²` function `u`;
-  `TauCeti.mextDeriv_mlogDeriv_apply` is the pointwise statement at a point where `u` does not
-  vanish.
-* `TauCeti.mlogDeriv_eq_zero_iff`: where `u` does not vanish, `dlog u` vanishes exactly when `du`
-  does; `TauCeti.mlogDeriv_const`: constants have vanishing logarithmic derivative.
-* `TauCeti.mlogDeriv_eq_zero_iff_eq_const`: on a connected manifold the kernel of `dlog` on
-  nowhere-vanishing functions is the constants.
-* `TauCeti.IsPrimitiveOn.eventually_mul_exp_neg_eq`: for a primitive `g` of `dlog u`, the
-  function `u exp (-g)` is locally constant.
-* `TauCeti.re_mlogDeriv_apply_eq_zero`: functions of modulus one have imaginary logarithmic
+* {forward}`TauCeti.mlogDeriv` $`I` $`u`: the logarithmic derivative
+  $`\operatorname{dlog}(u) = u^{-1}(du)`, with {forward}`TauCeti.mlogDeriv_def` and
+  {forward}`TauCeti.mlogDeriv_apply`.
+* {forward}`TauCeti.mlogDeriv_eq_of_eventuallyEq_mul_exp`: near a point, if $`u = c \exp(g)` then
+  $`\operatorname{dlog}(u) = dg` there.
+* {forward}`TauCeti.isSmoothForm_mlogDeriv`: $`\operatorname{dlog}(u)` is a $`C^n` form for a
+  nowhere-vanishing $`C^{n+1}` function $`u`; {forward}`TauCeti.contMDiffAt_mlogDeriv` is the
+  pointwise statement at a point where $`u` does not vanish.
+* {forward}`TauCeti.mextDeriv_mlogDeriv`: $`\operatorname{dlog}(u)` is closed for a
+  nowhere-vanishing $`C^2` function $`u`; {forward}`TauCeti.mextDeriv_mlogDeriv_apply` is the
+  pointwise statement at a point where $`u` does not vanish.
+* {forward}`TauCeti.mlogDeriv_eq_zero_iff`: where $`u` does not vanish, $`\operatorname{dlog}(u)`
+  vanishes exactly when $`du` does; {forward}`TauCeti.mlogDeriv_const`: constants have vanishing
+  logarithmic derivative.
+* {forward}`TauCeti.mlogDeriv_eq_zero_iff_eq_const`: on a connected manifold the kernel of
+  $`\operatorname{dlog}` on nowhere-vanishing functions is the constants.
+* {forward}`TauCeti.IsPrimitiveOn.eventually_mul_exp_neg_eq`: for a primitive $`g` of
+  $`\operatorname{dlog}(u)`, the function $`u \exp(-g)` is locally constant.
+* {forward}`TauCeti.re_mlogDeriv_apply_eq_zero`: functions of modulus one have imaginary logarithmic
   derivatives.
-* `TauCeti.isLocallyConstant_norm_of_re_mlogDeriv_apply_eq_zero`,
-  `TauCeti.norm_eq_of_re_mlogDeriv_apply_eq_zero`: an imaginary logarithmic derivative forces
-  locally constant modulus.
-* `ContMDiffMap.isSmoothForm_mlogDeriv_coe`, `ContMDiffMap.mextDeriv_mlogDeriv_coe`: `dlog` of a
-  smooth circle-valued map is a smooth closed form.
-* `ContMDiffMap.mlogDeriv_coe_mul`, `TauCeti.mlogDeriv_coe_eq_zero_iff`: `dlog` on smooth
-  circle-valued maps turns products into sums, and its kernel is the constants.
-* `ContMDiffMap.circleLogDeriv u`: the real logarithmic derivative `-i dlog u` of a smooth
-  circle-valued map, a closed real `1`-form (`ContMDiffMap.mextDeriv_circleLogDeriv`) with
-  `dlog u = i circleLogDeriv u`; it turns products into sums, its kernel on a connected manifold is
-  the constants, `circleLogDeriv (exp (i f)) = df` for the map `ContMDiffMap.circleExp f`
-  (`ContMDiffMap.circleLogDeriv_circleExp`), it vanishes on constant maps
-  (`ContMDiffMap.circleLogDeriv_const`), and it is natural: `λ_{u ∘ f} = f^* λ_u`
-  (`ContMDiffMap.circleLogDeriv_comp`).
+* {forward}`TauCeti.isLocallyConstant_norm_of_re_mlogDeriv_apply_eq_zero`,
+  {forward}`TauCeti.norm_eq_of_re_mlogDeriv_apply_eq_zero`: an imaginary logarithmic derivative
+  forces locally constant modulus.
+* {forward}`ContMDiffMap.isSmoothForm_mlogDeriv_coe`,
+  {forward}`ContMDiffMap.mextDeriv_mlogDeriv_coe`: $`\operatorname{dlog}` of a smooth circle-valued
+  map is a smooth closed form.
+* {forward}`ContMDiffMap.mlogDeriv_coe_mul`, {forward}`TauCeti.mlogDeriv_coe_eq_zero_iff`:
+  $`\operatorname{dlog}` on smooth circle-valued maps turns products into sums, and its kernel is
+  the constants.
+* {forward}`ContMDiffMap.circleLogDeriv` $`u`: the real logarithmic derivative
+  $`-i \operatorname{dlog}(u)` of a smooth circle-valued map, a closed real $`1`-form
+  ({forward}`ContMDiffMap.mextDeriv_circleLogDeriv`) with
+  $`\operatorname{dlog}(u) = i \operatorname{circleLogDeriv}(u)`; it turns products into sums, its
+  kernel on a connected manifold is the constants, $`\operatorname{circleLogDeriv}(\exp(i f)) = df`
+  for the map {forward}`ContMDiffMap.circleExp` $`f`
+  ({forward}`ContMDiffMap.circleLogDeriv_circleExp`), it vanishes on constant maps
+  ({forward}`ContMDiffMap.circleLogDeriv_const`), and it is natural:
+  $`\lambda_{u \circ f} = f^* \lambda_u` ({forward}`ContMDiffMap.circleLogDeriv_comp`).
 
 ## References
 
@@ -98,25 +109,26 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
 /-! ### The logarithmic derivative -/
 
 variable (I) in
-/-- The **logarithmic derivative** `dlog u = u⁻¹ du` of a complex function `u` on a manifold, a
-complex-valued `1`-form. It is meaningful where `u` does not vanish. -/
+/-- The *logarithmic derivative* $`\operatorname{dlog}(u) = u^{-1}(du)` of a complex function
+{lean}`u` on a manifold, a complex-valued $`1`-form. It is meaningful where {lean}`u` does not
+vanish. -/
 def mlogDeriv (u : M → ℂ) : RoughForm I M ℂ 1 :=
   fun x ↦ (u x)⁻¹ • mextDeriv (RoughForm.ofFunction I u) x
 
-/-- The logarithmic derivative is `u⁻¹` times the differential of `u`. -/
+/-- The logarithmic derivative is $`u^{-1}` times the differential of {lean}`u`. -/
 theorem mlogDeriv_def (u : M → ℂ) (x : M) :
     mlogDeriv I u x = (u x)⁻¹ • mextDeriv (RoughForm.ofFunction I u) x :=
   (rfl)
 
-/-- The logarithmic derivative on a tangent vector `v` is `u⁻¹ du(v)`. -/
+/-- The logarithmic derivative on a tangent vector {lean}`v` is $`u^{-1} du(v)`. -/
 @[simp]
 theorem mlogDeriv_apply (u : M → ℂ) (x : M) (v : Fin 1 → TangentSpace I x) :
     mlogDeriv I u x v = (u x)⁻¹ * mvfderiv I u x (v 0) := by
   simp only [mlogDeriv, _root_.smul_apply, mextDeriv_ofFunction,
     ContinuousAlternatingMap.ofSubsingleton_apply_apply, smul_eq_mul]
 
-/-- Near `x`, if `u = c exp g` with `c ≠ 0` and `g` differentiable at `x`, then `dlog u = dg`
-at `x`. -/
+/-- Near {lean}`x`, if $`u = c \exp(g)` with $`c \ne 0` and {lean}`g` differentiable at {lean}`x`,
+then $`\operatorname{dlog}(u) = dg` at {lean}`x`. -/
 theorem mlogDeriv_eq_of_eventuallyEq_mul_exp {u g : M → ℂ} {x : M} {c : ℂ} (hc : c ≠ 0)
     (hg : MDifferentiableAt I 𝓘(ℝ, ℂ) g x) (hug : ∀ᶠ y in 𝓝 x, u y = c * exp (g y)) :
     mlogDeriv I u x = mextDeriv (RoughForm.ofFunction I g) x := by
@@ -132,7 +144,7 @@ theorem mlogDeriv_eq_of_eventuallyEq_mul_exp {u g : M → ℂ} {x : M} {c : ℂ}
     smul_eq_mul]
   field_simp [hc]
 
-/-- The logarithmic derivative of `exp g` is the differential of `g`. -/
+/-- The logarithmic derivative of $`\exp g` is the differential of {lean}`g`. -/
 @[simp]
 theorem mlogDeriv_exp {g : M → ℂ} {x : M} (hg : MDifferentiableAt I 𝓘(ℝ, ℂ) g x) :
     mlogDeriv I (fun y ↦ exp (g y)) x = mextDeriv (RoughForm.ofFunction I g) x :=
@@ -146,7 +158,8 @@ theorem mlogDeriv_const (c : ℂ) : mlogDeriv I (fun _ : M ↦ c) = 0 := by
   ext v
   simp [mvfderiv_eq_zero_iff.mpr (mfderiv_const ..)]
 
-/-- Where `u` does not vanish, `dlog u` vanishes exactly when the differential of `u` does. -/
+/-- Where {lean}`u` does not vanish, $`\operatorname{dlog}(u)` vanishes exactly when the
+differential of {lean}`u` does. -/
 theorem mlogDeriv_eq_zero_iff {u : M → ℂ} {x : M} (hx : u x ≠ 0) :
     mlogDeriv I u x = 0 ↔ mfderiv I 𝓘(ℝ, ℂ) u x = 0 := by
   rw [← mvfderiv_eq_zero_iff]
@@ -157,9 +170,9 @@ theorem mlogDeriv_eq_zero_iff {u : M → ℂ} {x : M} (hx : u x ≠ 0) :
   · ext v
     simp [h]
 
-/-- **The kernel of `dlog` is the constants.** On a preconnected manifold, a differentiable
-nowhere-vanishing complex function has vanishing logarithmic derivative exactly when it is
-constant. -/
+/-- *The kernel of $`\operatorname{dlog}` is the constants.* On a preconnected manifold, a
+differentiable nowhere-vanishing complex function has vanishing logarithmic derivative exactly when
+it is constant. -/
 theorem mlogDeriv_eq_zero_iff_eq_const [IsManifold I 1 M] [PreconnectedSpace M] {u : M → ℂ}
     (hu : MDifferentiable I 𝓘(ℝ, ℂ) u) (hu₀ : ∀ x, u x ≠ 0) :
     mlogDeriv I u = 0 ↔ ∃ c, ∀ x, u x = c := by
@@ -169,7 +182,7 @@ theorem mlogDeriv_eq_zero_iff_eq_const [IsManifold I 1 M] [PreconnectedSpace M] 
   · exact ⟨0, isEmptyElim⟩
   · exact ⟨u x₀, fun x ↦ MDifferentiable.apply_eq_of_mfderiv_eq_zero hu hd x x₀⟩
 
-/-- **The logarithmic derivative turns products into sums.** -/
+/-- *The logarithmic derivative turns products into sums.* -/
 theorem mlogDeriv_mul {u v : M → ℂ} {x : M} (hu : MDifferentiableAt I 𝓘(ℝ, ℂ) u x)
     (hv : MDifferentiableAt I 𝓘(ℝ, ℂ) v x) (hux : u x ≠ 0) (hvx : v x ≠ 0) :
     mlogDeriv I (u * v) x = mlogDeriv I u x + mlogDeriv I v x := by
@@ -187,11 +200,11 @@ theorem mlogDeriv_mul {u v : M → ℂ} {x : M} (hu : MDifferentiableAt I 𝓘(�
   field_simp
   ring
 
-/-- Near a point `x` where it does not vanish, a `C^n` complex function `u` is `u x` times the
-exponential of a `C^n` function `g`, the branch `log (u / u x)` on the open set where `u / u x`
-lies in the slit plane, intersected with a neighborhood on which `u` is `C^n`. Here `n ≠ ∞`
-so pointwise regularity extends to such a neighborhood. There `dlog u` is the exterior derivative
-of `g` within that set. -/
+/-- Near a point {lean}`x` where it does not vanish, a $`C^n` complex function {lean}`u` is
+{lean}`u x` times the exponential of a $`C^n` function $`g`, the branch $`\log(u / u(x))` on the
+open set where $`u / u(x)` lies in the slit plane, intersected with a neighborhood on which
+{lean}`u` is $`C^n`. Here $`n \ne \infty` so pointwise regularity extends to such a neighborhood.
+There $`\operatorname{dlog}(u)` is the exterior derivative of $`g` within that set. -/
 private theorem exists_mlogDeriv_eq_mextDerivWithin {n : WithTop ℕ∞} [IsManifold I n M]
     (hn : n ≠ 0) (hn' : n ≠ ∞) {u : M → ℂ} {x : M}
     (hu : ContMDiffAt I 𝓘(ℝ, ℂ) n u x) (hx : u x ≠ 0) :
@@ -219,8 +232,8 @@ section Regularity
 
 variable [IsManifold I 1 M]
 
-/-- If `u` is `C^(n+1)` at a point where it does not vanish, its logarithmic derivative is a
-`C^n` section of the bundle of `1`-forms at that point. -/
+/-- If {lean}`u` is $`C^{n+1}` at a point where it does not vanish, its logarithmic derivative is a
+$`C^n` section of the bundle of $`1`-forms at that point. -/
 theorem contMDiffAt_mlogDeriv {n : WithTop ℕ∞} {u : M → ℂ} {x : M}
     (hu : ContMDiffAt I 𝓘(ℝ, ℂ) (n + 1) u x) (hx : u x ≠ 0) :
     ContMDiffAt I (I.prod 𝓘(ℝ, E [⋀^Fin 1]→L[ℝ] ℂ)) n
@@ -240,14 +253,14 @@ theorem contMDiffAt_mlogDeriv {n : WithTop ℕ∞} {u : M → ℂ} {x : M}
   exact ⟨contMDiffAt_id, contDiff_smul.comp_contMDiffAt
     (((contDiffAt_inv ℝ hx).comp_contMDiffAt hu.of_succ).prodMk_space hd.2)⟩
 
-/-- The logarithmic derivative of a nowhere-vanishing `C^(n+1)` function is a `C^n` form. -/
+/-- The logarithmic derivative of a nowhere-vanishing $`C^{n+1}` function is a $`C^n` form. -/
 theorem isSmoothForm_mlogDeriv {n : WithTop ℕ∞} {u : M → ℂ} (hu : ContMDiff I 𝓘(ℝ, ℂ) (n + 1) u)
     (hu₀ : ∀ x, u x ≠ 0) : IsSmoothForm I n (mlogDeriv I u) :=
   (isSmoothForm_def n _).mpr fun x ↦ contMDiffAt_mlogDeriv (hu x) (hu₀ x)
 
 variable [IsManifold I 2 M]
 
-/-- If `u` is `C²` at a point where it does not vanish, its logarithmic derivative is closed
+/-- If {lean}`u` is $`C^2` at a point where it does not vanish, its logarithmic derivative is closed
 at that point. -/
 @[simp]
 theorem mextDeriv_mlogDeriv_apply {u : M → ℂ} {x : M}
@@ -261,8 +274,8 @@ theorem mextDeriv_mlogDeriv_apply {u : M → ℂ} {x : M}
     (fun y hy ↦ (contMDiffAt_ofFunction_iff.mpr (hg y hy)).contMDiffWithinAt) hV.uniqueMDiffOn
     (hV.interior_eq.symm ▸ subset_closure) hxV
 
-/-- **The logarithmic derivative is closed**: `d (dlog u) = 0` for a nowhere-vanishing `C²`
-function `u`. -/
+/-- *The logarithmic derivative is closed*: $`d(\operatorname{dlog}(u)) = 0` for a nowhere-vanishing
+$`C^2` function {lean}`u`. -/
 @[simp]
 theorem mextDeriv_mlogDeriv {u : M → ℂ} (hu : ContMDiff I 𝓘(ℝ, ℂ) 2 u) (hu₀ : ∀ x, u x ≠ 0) :
     mextDeriv (mlogDeriv I u) = 0 :=
@@ -272,9 +285,10 @@ end Regularity
 
 /-! ### Primitives of logarithmic derivatives -/
 
-/-- **Primitives of `dlog u` are branches of `log u` up to additive constants.** Near each
-point `x` of an open set `U` on which `g` is a primitive of `dlog u`, for a differentiable `u`
-vanishing nowhere on `U`, `u exp (-g)` is constant. -/
+/-- *Primitives of $`\operatorname{dlog}(u)` are branches of $`\log u` up to additive constants.*
+Near each point {lean}`x` of an open set {lean}`U` on which {lean}`g` is a primitive of
+$`\operatorname{dlog}(u)`, for a differentiable {lean}`u` vanishing nowhere on {lean}`U`,
+$`u \exp(-g)` is constant. -/
 theorem IsPrimitiveOn.eventually_mul_exp_neg_eq [IsManifold I 1 M] {u g : M → ℂ} {U : Set M}
     (hg : IsPrimitiveOn (mlogDeriv I u) g U) (hu : MDifferentiableOn I 𝓘(ℝ, ℂ) u U)
     (hu₀ : ∀ y ∈ U, u y ≠ 0) {x : M} (hx : x ∈ U) :
@@ -304,8 +318,9 @@ theorem IsPrimitiveOn.eventually_mul_exp_neg_eq [IsManifold I 1 M] {u g : M → 
 
 /-! ### Logarithmic derivatives of circle-valued functions -/
 
-/-- **The logarithmic derivative of a circle-valued function is imaginary.** If `u` has modulus
-one near `x` and is differentiable at `x`, then `dlog u` is imaginary at `x`. -/
+/-- *The logarithmic derivative of a circle-valued function is imaginary.* If {lean}`u` has modulus
+one near {lean}`x` and is differentiable at {lean}`x`, then $`\operatorname{dlog}(u)` is imaginary
+at {lean}`x`. -/
 theorem re_mlogDeriv_apply_eq_zero {u : M → ℂ} {x : M} (hu : MDifferentiableAt I 𝓘(ℝ, ℂ) u x)
     (hu₁ : ∀ᶠ y in 𝓝 x, ‖u y‖ = 1) (v : Fin 1 → TangentSpace I x) :
     (mlogDeriv I u x v).re = 0 := by
@@ -333,8 +348,8 @@ theorem re_mlogDeriv_apply_eq_zero {u : M → ℂ} {x : M} (hu : MDifferentiable
   rw [hre.mvfderiv_eq, h0, Complex.reCLM_apply] at h
   simpa using h.symm
 
-/-- **A function with imaginary logarithmic derivative has locally constant modulus**, for a
-differentiable `u`, including near its zeros. -/
+/-- *A function with imaginary logarithmic derivative has locally constant modulus*, for a
+differentiable {lean}`u`, including near its zeros. -/
 theorem isLocallyConstant_norm_of_re_mlogDeriv_apply_eq_zero [IsManifold I 1 M] {u : M → ℂ}
     (hu : MDifferentiable I 𝓘(ℝ, ℂ) u) (hre : ∀ x v, (mlogDeriv I u x v).re = 0) :
     IsLocallyConstant fun x ↦ ‖u x‖ := by
@@ -360,7 +375,7 @@ theorem isLocallyConstant_norm_of_re_mlogDeriv_apply_eq_zero [IsManifold I 1 M] 
   filter_upwards [(IsLocallyConstant.iff_eventually_eq _).mp hloc x] with y hy
   exact (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).mp hy
 
-/-- **A function with imaginary logarithmic derivative has constant modulus** on a connected
+/-- *A function with imaginary logarithmic derivative has constant modulus* on a connected
 manifold. -/
 theorem norm_eq_of_re_mlogDeriv_apply_eq_zero [IsManifold I 1 M] [PreconnectedSpace M]
     {u : M → ℂ} (hu : MDifferentiable I 𝓘(ℝ, ℂ) u)
@@ -378,7 +393,7 @@ theorem _root_.ContMDiffMap.contMDiff_coe_circle (u : C^∞⟮I, M; 𝓡 1, Circ
     ContMDiff I 𝓘(ℝ, ℂ) ∞ fun x ↦ (u x : ℂ) :=
   (contMDiff_coe_sphere.of_le le_top).comp u.contMDiff
 
-/-- `dlog` turns products of smooth circle-valued maps into sums. -/
+/-- $`\operatorname{dlog}` turns products of smooth circle-valued maps into sums. -/
 theorem _root_.ContMDiffMap.mlogDeriv_coe_mul (u v : C^∞⟮I, M; 𝓡 1, Circle⟯) :
     mlogDeriv I (fun x ↦ ((u * v) x : ℂ)) =
       mlogDeriv I (fun x ↦ (u x : ℂ)) + mlogDeriv I (fun x ↦ (v x : ℂ)) := by
@@ -387,18 +402,19 @@ theorem _root_.ContMDiffMap.mlogDeriv_coe_mul (u v : C^∞⟮I, M; 𝓡 1, Circl
   have hv := (v.contMDiff_coe_circle x).mdifferentiableAt (by simp)
   exact mlogDeriv_mul hu hv (Circle.coe_ne_zero _) (Circle.coe_ne_zero _)
 
-/-- `dlog u` is a smooth form for a smooth circle-valued map `u`. -/
+/-- $`\operatorname{dlog}(u)` is a smooth form for a smooth circle-valued map {lean}`u`. -/
 theorem _root_.ContMDiffMap.isSmoothForm_mlogDeriv_coe [IsManifold I 2 M]
     (u : C^∞⟮I, M; 𝓡 1, Circle⟯) : IsSmoothForm I ∞ (mlogDeriv I fun x ↦ (u x : ℂ)) :=
   isSmoothForm_mlogDeriv (u.contMDiff_coe_circle.of_le (by simp)) fun x ↦ Circle.coe_ne_zero (u x)
 
-/-- `dlog u` is closed for a smooth circle-valued map `u`. -/
+/-- $`\operatorname{dlog}(u)` is closed for a smooth circle-valued map {lean}`u`. -/
 theorem _root_.ContMDiffMap.mextDeriv_mlogDeriv_coe [IsManifold I 2 M]
     (u : C^∞⟮I, M; 𝓡 1, Circle⟯) : mextDeriv (mlogDeriv I fun x ↦ (u x : ℂ)) = 0 :=
   mextDeriv_mlogDeriv (u.contMDiff_coe_circle.of_le (by simp)) fun x ↦ Circle.coe_ne_zero (u x)
 
-/-- **The kernel of `dlog` on circle-valued maps is the constants.** On a preconnected manifold, a
-smooth circle-valued map has vanishing logarithmic derivative exactly when it is constant. -/
+/-- *The kernel of $`\operatorname{dlog}` on circle-valued maps is the constants.* On a preconnected
+manifold, a smooth circle-valued map has vanishing logarithmic derivative exactly when it is
+constant. -/
 theorem mlogDeriv_coe_eq_zero_iff [IsManifold I 1 M] [PreconnectedSpace M]
     {u : C^∞⟮I, M; 𝓡 1, Circle⟯} :
     mlogDeriv I (fun x ↦ (u x : ℂ)) = 0 ↔ ∃ z : Circle, ∀ x, u x = z := by
@@ -409,7 +425,7 @@ theorem mlogDeriv_coe_eq_zero_iff [IsManifold I 1 M] [PreconnectedSpace M]
   · exact ⟨1, isEmptyElim⟩
   · exact ⟨u x₀, fun x ↦ Circle.ext ((hc x).trans (hc x₀).symm)⟩
 
-/-- The smooth circle-valued map `x ↦ exp (i f x)` of a smooth real function `f`. -/
+/-- The smooth circle-valued map $`x \mapsto \exp(i f(x))` of a smooth real function {lean}`f`. -/
 def _root_.ContMDiffMap.circleExp (f : C^∞⟮I, M; ℝ⟯) : C^∞⟮I, M; 𝓡 1, Circle⟯ :=
   ⟨fun x ↦ Circle.exp (f x), contMDiff_circleExp.comp f.contMDiff⟩
 
@@ -432,10 +448,11 @@ theorem _root_.ContMDiffMap.circleExp_zero :
 
 variable [IsManifold I 2 M]
 
-/-- The **real logarithmic derivative** `-i dlog u = -i u⁻¹ du` of a smooth circle-valued map `u`,
-a smooth real `1`-form: the imaginary part of the imaginary form `dlog u`, so that
-`dlog u = i circleLogDeriv u` (`ContMDiffMap.mlogDeriv_coe_apply_eq_circleLogDeriv_mul_I`). For
-`u = exp (i f)` it is `df` (`ContMDiffMap.circleLogDeriv_circleExp`). -/
+/-- The *real logarithmic derivative* $`-i \operatorname{dlog}(u) = -i u^{-1}(du)` of a smooth
+circle-valued map {lean}`u`, a smooth real $`1`-form: the imaginary part of the imaginary form
+$`\operatorname{dlog}(u)`, so that $`\operatorname{dlog}(u) = i \operatorname{circleLogDeriv}(u)`
+({forward}`ContMDiffMap.mlogDeriv_coe_apply_eq_circleLogDeriv_mul_I`). For $`u = \exp(i(f))` it is
+$`df` ({forward}`ContMDiffMap.circleLogDeriv_circleExp`). -/
 def _root_.ContMDiffMap.circleLogDeriv (u : C^∞⟮I, M; 𝓡 1, Circle⟯) : SmoothForm I M ℝ 1 :=
   SmoothForm.mapCoeff Complex.imCLM
     ⟨mlogDeriv I fun x ↦ (u x : ℂ), u.isSmoothForm_mlogDeriv_coe.mem_smoothBundleForms⟩
@@ -450,7 +467,8 @@ theorem _root_.ContMDiffMap.circleLogDeriv_apply (u : C^∞⟮I, M; 𝓡 1, Circ
     u.circleLogDeriv.val x v = (mlogDeriv I (fun y ↦ (u y : ℂ)) x v).im := by
   rw [u.coe_circleLogDeriv, RoughForm.mapCoeff_apply, Complex.imCLM_apply]
 
-/-- `dlog u` is `i` times the real logarithmic derivative of the circle-valued map `u`. -/
+/-- $`\operatorname{dlog}(u)` is $`i` times the real logarithmic derivative of the circle-valued map
+{lean}`u`. -/
 theorem _root_.ContMDiffMap.mlogDeriv_coe_apply_eq_circleLogDeriv_mul_I
     (u : C^∞⟮I, M; 𝓡 1, Circle⟯) (x : M) (v : Fin 1 → TangentSpace I x) :
     mlogDeriv I (fun y ↦ (u y : ℂ)) x v = u.circleLogDeriv.val x v * Complex.I := by
@@ -487,7 +505,7 @@ theorem _root_.ContMDiffMap.mextDeriv_circleLogDeriv (u : C^∞⟮I, M; 𝓡 1, 
   rw [← mextDerivₗ_apply, ContMDiffMap.circleLogDeriv, SmoothForm.mextDerivₗ_mapCoeff,
     SmoothForm.coe_mapCoeff, mextDerivₗ_apply, u.mextDeriv_mlogDeriv_coe, RoughForm.mapCoeff_zero]
 
-/-- **The kernel of the real logarithmic derivative is the constants.** On a preconnected manifold
+/-- *The kernel of the real logarithmic derivative is the constants.* On a preconnected manifold
 a smooth circle-valued map has vanishing real logarithmic derivative exactly when it is
 constant. -/
 theorem _root_.ContMDiffMap.circleLogDeriv_eq_zero_iff [PreconnectedSpace M]
@@ -503,7 +521,7 @@ theorem _root_.ContMDiffMap.circleLogDeriv_eq_zero_iff [PreconnectedSpace M]
     simp only [ZeroMemClass.coe_zero, Pi.zero_apply, FunLike.coe_zero,
       Complex.zero_im]
 
-/-- **The real logarithmic derivative of `exp (i f)` is `df`.** -/
+/-- *The real logarithmic derivative of $`\exp(i(f))` is $`df`.* -/
 @[simp]
 theorem _root_.ContMDiffMap.circleLogDeriv_circleExp (f : C^∞⟮I, M; ℝ⟯) :
     f.circleExp.circleLogDeriv = mextDerivₗ I 0 (SmoothForm.ofFunction f) := by
@@ -530,8 +548,8 @@ theorem _root_.ContMDiffMap.circleLogDeriv_const (z : Circle) :
   ext x v
   simp [ContMDiffMap.circleLogDeriv_apply]
 
-/-- **The real logarithmic derivative is natural**: for a smooth map `f`, the real logarithmic
-derivative of `u ∘ f` is the pullback along `f` of that of `u`. -/
+/-- *The real logarithmic derivative is natural*: for a smooth map {lean}`f`, the real logarithmic
+derivative of $`u \circ f` is the pullback along {lean}`f` of that of {lean}`u`. -/
 @[simp]
 theorem _root_.ContMDiffMap.circleLogDeriv_comp {E' H' M' : Type*} [NormedAddCommGroup E']
     [NormedSpace ℝ E'] [TopologicalSpace H'] {I' : ModelWithCorners ℝ E' H'} [TopologicalSpace M']

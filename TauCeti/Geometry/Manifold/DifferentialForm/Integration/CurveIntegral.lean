@@ -9,13 +9,16 @@ public import Mathlib.MeasureTheory.Integral.CurveIntegral.Basic
 public import TauCeti.Geometry.Manifold.DifferentialForm.Integration.Path
 import Mathlib.Analysis.Calculus.Deriv.AffineMap
 import TauCeti.MeasureTheory.Integral.CurveIntegral.Reparam
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Comparison with Mathlib's curve integral
 
-`TauCeti.pathIntegral_eq_curveIntegral` compares the manifold `pathIntegral` on a real normed
-space with Mathlib's `curveIntegral` along the affinely rescaled `Path.ofLine`, using
-`intervalIntegral.integral_oneForm_comp_lineMap`.
+{forward}`TauCeti.pathIntegral_eq_curveIntegral` compares the manifold {name}`TauCeti.pathIntegral`
+on a real normed space with Mathlib's {name}`curveIntegral` along the affinely rescaled
+{name}`Path.ofLine`, using {name}`intervalIntegral.integral_oneForm_comp_lineMap`.
 -/
 
 public section
@@ -25,9 +28,9 @@ open scoped Manifold
 
 namespace TauCeti
 
-/-- On a real normed space, the `pathIntegral` of a `1`-form over `a..b` is Mathlib's
-`curveIntegral` along the path obtained by affine rescaling. Only continuity of the curve on
-`uIcc a b` is needed to form this path; the equality requires no regularity of the form. -/
+/-- On a real normed space, the {name}`pathIntegral` of a $`1`-form over $`[a, b]` is Mathlib's
+{name}`curveIntegral` along the path obtained by affine rescaling. Only continuity of the curve on
+{lean}`uIcc a b` is needed to form this path; the equality requires no regularity of the form. -/
 theorem pathIntegral_eq_curveIntegral {E F : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
     (φ : RoughForm 𝓘(ℝ, E) E F 1) {γ : ℝ → E} {a b : ℝ} (hγ : ContinuousOn γ (uIcc a b)) :

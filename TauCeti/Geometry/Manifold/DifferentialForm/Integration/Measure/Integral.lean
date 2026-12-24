@@ -9,53 +9,61 @@ public import TauCeti.Geometry.Manifold.DifferentialForm.Integration.Measure
 public import TauCeti.Geometry.Manifold.Density.TopForm
 public import TauCeti.Geometry.Manifold.Orientation.TopForm
 import TauCeti.Geometry.Manifold.DifferentialForm.Integration.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Oriented integration of a top form against its measure
 
-A top form `φ` on a manifold `M` of dimension `k` can be integrated in two ways: as an oriented
-integral `∫_M φ` against an orientation `o` (`TauCeti.integralTopForm`), and through its measure
-`|φ|` (`TauCeti.RoughForm.measure`), which uses no orientation. This file proves that the two agree
-when `φ` is nonnegative for `o`, that is, when the density `φ.toDensity o` of `φ` is nonnegative:
-for a continuous such form and a continuous compactly supported function `f`,
+A top form $`\varphi` on a manifold $`M` of dimension $`k` can be integrated in two ways: as an
+oriented integral $`\int_M \varphi` against an orientation $`o` ({name}`TauCeti.integralTopForm`),
+and through its measure $`|\varphi|` ({name}`TauCeti.RoughForm.measure`), which uses no orientation.
+This file proves that the two agree when $`\varphi` is nonnegative for $`o`, that is, when the
+density $`\operatorname{toDensity}(\varphi, o)` of $`\varphi` is nonnegative: for a continuous such
+form and a continuous compactly supported function $`f`,
 
-`∫_M f φ = ∫ f d|φ|`
+$`\int_M f \varphi = \int f \, d|\varphi|`
 
-(`TauCeti.RoughForm.integralTopForm_fun_smul_eq_integral_measure`). On a compact manifold the
-integral of `φ` is the total mass of `|φ|`
-(`TauCeti.RoughForm.integralTopForm_eq_measureReal_univ`). A continuous nowhere-vanishing top form
-is nonnegative for the orientation it determines (`TauCeti.Manifold.Orientation.ofTopForm`), whose
-density is `|φ|` (`TauCeti.RoughForm.toDensity_ofTopForm_apply`), so its oriented integrals are
-integrals against its measure
-(`TauCeti.RoughForm.integralTopForm_ofTopForm_fun_smul_eq_integral_measure`). This turns identities
-proved for oriented integrals of forms, such as Stokes' theorem or the dependence of `∫_M φ` on the
-de Rham class of `φ` only, into statements about the measure `|φ|`, for instance about the
-Liouville measure of a symplectic form.
+({forward}`TauCeti.RoughForm.integralTopForm_fun_smul_eq_integral_measure`). On a compact manifold
+the integral of $`\varphi` is the total mass of $`|\varphi|`
+({forward}`TauCeti.RoughForm.integralTopForm_eq_measureReal_univ`). A continuous nowhere-vanishing
+top form is nonnegative for the orientation it determines
+({name}`TauCeti.Manifold.Orientation.ofTopForm`), whose density is $`|\varphi|`
+({name}`TauCeti.RoughForm.toDensity_ofTopForm_apply`), so its oriented integrals are integrals
+against its measure
+({forward}`TauCeti.RoughForm.integralTopForm_ofTopForm_fun_smul_eq_integral_measure`). This turns
+identities proved for oriented integrals of forms, such as Stokes' theorem or the dependence of
+$`\int_M \varphi` on the de Rham class of $`\varphi` only, into statements about the measure
+$`|\varphi|`, for instance about the Liouville measure of a symplectic form.
 
-The proof passes through the orientation-free integral of densities: `∫_M f φ` is the integral of
-the density `f · φ.toDensity o` (`TauCeti.integralTopForm_eq_integralDensity`). Over a measurable
-subset of a chart source, `∫ f d|φ|` is a coordinate integral of `f` weighted by the absolute
-coefficient of `φ` (`TauCeti.RoughForm.setIntegral_measure_of_subset`), and this is the chart
-coefficient of `φ.toDensity o` because a nonnegative density of a top form is the absolute value of
-the form (`TauCeti.RoughForm.toDensity_apply_eq_abs`). The chart-cover comparison
-`TauCeti.integral_eq_integralDensity_of_forall_setIntegral_eq` then concludes, as it does for the
-Riemannian comparison `TauCeti.integral_riemannianVolume_eq_integralDensity`, whose argument it
-follows. This holds in every dimension, including dimension `0`, and on manifolds with boundary or
-corners.
+The proof passes through the orientation-free integral of densities: $`\int_M f \varphi` is the
+integral of the density $`f \cdot \operatorname{toDensity}(\varphi, o)`
+({name}`TauCeti.integralTopForm_eq_integralDensity`). Over a measurable subset of a chart source,
+$`\int f \, d|\varphi|` is a coordinate integral of $`f` weighted by the absolute coefficient of
+$`\varphi` ({name}`TauCeti.RoughForm.setIntegral_measure_of_subset`), and this is the chart
+coefficient of $`\operatorname{toDensity}(\varphi, o)` because a nonnegative density of a top form
+is the absolute value of the form ({name}`TauCeti.RoughForm.toDensity_apply_eq_abs`). The
+chart-cover comparison {name}`TauCeti.integral_eq_integralDensity_of_forall_setIntegral_eq` then
+concludes, as it does for the Riemannian comparison
+{name (scope := "TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Density")}`TauCeti.integral_riemannianVolume_eq_integralDensity`,
+whose argument it follows. This holds in every dimension, including dimension $`0`, and on manifolds
+with boundary or corners.
 
 ## Main results
 
-* `TauCeti.RoughForm.integralTopForm_fun_smul_eq_integral_measure`: `∫_M f φ = ∫ f d|φ|` for a
-  continuous top form `φ` nonnegative for the orientation.
-* `TauCeti.RoughForm.integralTopForm_eq_measureReal_univ`: on a compact manifold `∫_M φ` is the
-  total mass of `|φ|`.
-* `TauCeti.RoughForm.integralTopForm_ofTopForm_fun_smul_eq_integral_measure`,
-  `TauCeti.RoughForm.integralTopForm_ofTopForm_eq_measureReal_univ`: the same identities for the
-  orientation determined by a nowhere-vanishing top form.
+* {forward}`TauCeti.RoughForm.integralTopForm_fun_smul_eq_integral_measure`:
+  $`\int_M f \varphi = \int f \, d|\varphi|` for a continuous top form $`\varphi` nonnegative for
+  the orientation.
+* {forward}`TauCeti.RoughForm.integralTopForm_eq_measureReal_univ`: on a compact manifold
+  $`\int_M \varphi` is the total mass of $`|\varphi|`.
+* {forward}`TauCeti.RoughForm.integralTopForm_ofTopForm_fun_smul_eq_integral_measure`,
+  {forward}`TauCeti.RoughForm.integralTopForm_ofTopForm_eq_measureReal_univ`: the same identities
+  for the orientation determined by a nowhere-vanishing top form.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer GTM 218 (2013), Chapter 16
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer GTM 218 (2013), Chapter 16
   (integration of top forms and of densities).
 -/
 
@@ -76,11 +84,12 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
 
 variable [MeasurableSpace M] [BorelSpace M] [LindelofSpace M] [hk : Fact (finrank ℝ E = k)]
 
-/-- **Oriented integration against a nonnegative top form is integration against its measure.**
-Let `φ` be a continuous top form whose density for the orientation `o` is nonnegative, so that `φ`
-is nonnegative on positively oriented bases and nonpositive on the others. For a continuous
-compactly supported function `f`, the oriented integral of the top form `f φ` is the integral of
-`f` against the measure `|φ|`: `∫_M f φ = ∫ f d|φ|`. -/
+/-- *Oriented integration against a nonnegative top form is integration against its measure.* Let
+{lean}`φ` be a continuous top form whose density for the orientation {lean}`o` is nonnegative, so
+that {lean}`φ` is nonnegative on positively oriented bases and nonpositive on the others. For a
+continuous compactly supported function {lean}`f`, the oriented integral of the top form
+$`f \varphi` is the integral of {lean}`f` against the measure $`|\varphi|`:
+$`\int_M f \varphi = \int f \, d|\varphi|`. -/
 theorem integralTopForm_fun_smul_eq_integral_measure (o : Manifold.Orientation I M (Fin k))
     {φ : RoughForm I M ℝ k} (hφ : IsSmoothForm I 0 φ)
     (hpos : ∀ x (v : Fin k → TangentSpace I x), 0 ≤ φ.toDensity o x v) {f : M → ℝ}
@@ -103,9 +112,9 @@ theorem integralTopForm_fun_smul_eq_integral_measure (o : Manifold.Orientation I
   rw [RoughDensity.inChartAt_of_mem_target _ b _ ((extChartAt I α).map_source (hsub hx)),
     φ.toDensity_apply_eq_abs (hpos _ b), RoughForm.inChartAt_apply, smul_eq_mul, mul_comm]
 
-/-- **The integral of a nonnegative top form is its total mass.** On a compact manifold, the
+/-- *The integral of a nonnegative top form is its total mass.* On a compact manifold, the
 oriented integral of a continuous top form whose density for the orientation is nonnegative is the
-total mass of its measure: `∫_M φ = |φ|(M)`. -/
+total mass of its measure: $`\int_M \varphi = |\varphi|(M)`. -/
 theorem integralTopForm_eq_measureReal_univ [CompactSpace M]
     (o : Manifold.Orientation I M (Fin k)) {φ : RoughForm I M ℝ k} (hφ : IsSmoothForm I 0 φ)
     (hpos : ∀ x (v : Fin k → TangentSpace I x), 0 ≤ φ.toDensity o x v) :
@@ -114,9 +123,9 @@ theorem integralTopForm_eq_measureReal_univ [CompactSpace M]
     integralTopForm_fun_smul_eq_integral_measure o hφ hpos (f := fun _ ↦ (1 : ℝ))
       continuous_const (HasCompactSupport.of_compactSpace _)
 
-/-- For the orientation determined by a continuous nowhere-vanishing top form `φ`, the oriented
-integral of `f φ`, for a continuous compactly supported function `f`, is the integral of `f`
-against the measure `|φ|`. -/
+/-- For the orientation determined by a continuous nowhere-vanishing top form {lean}`φ`, the
+oriented integral of $`f \varphi`, for a continuous compactly supported function {lean}`f`, is the
+integral of {lean}`f` against the measure $`|\varphi|`. -/
 theorem integralTopForm_ofTopForm_fun_smul_eq_integral_measure {φ : RoughForm I M ℝ k}
     (hφ : IsSmoothForm I 0 φ) (h0 : ∀ x, φ x ≠ 0) {f : M → ℝ} (hf : Continuous f)
     (hc : HasCompactSupport f) :

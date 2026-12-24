@@ -8,6 +8,9 @@ module
 public import TauCeti.Geometry.Manifold.DifferentialForm.Integration.Chart.Stokes
 import TauCeti.Geometry.Manifold.DifferentialForm.SmoothPartition
 import TauCeti.Analysis.Calculus.DifferentialForm.Integral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stokes' theorem away from the boundary
@@ -17,7 +20,7 @@ is supported away from the boundary. The manifold may use any model with corners
 Extension by zero reduces a chart-supported form to flat compact Stokes, and an actual finite
 smooth partition gives the global result. On a compact boundaryless manifold this says that the
 integration functional kills exact smooth top forms
-(`TauCeti.SmoothForm.integralTopFormₗ_mextDerivₗ_eq_zero`).
+({forward}`TauCeti.SmoothForm.integralTopFormₗ_mextDerivₗ_eq_zero`).
 -/
 
 public section
@@ -131,7 +134,7 @@ theorem integralTopForm_mextDeriv_eq_zero [BoundarylessManifold I M]
     (by simp only [ModelWithCorners.Boundaryless.boundary_eq_empty, disjoint_empty])
 
 /-- On a compact boundaryless smooth manifold, the integration functional vanishes on exact smooth
-top forms: `∫_M dφ = 0`. -/
+top forms: $`\int_M d\varphi = 0`. -/
 theorem SmoothForm.integralTopFormₗ_mextDerivₗ_eq_zero [BoundarylessManifold I M]
     [IsManifold I ∞ M] [T2Space M] [CompactSpace M]
     (o : Manifold.Orientation I M (Fin (n + 1))) (φ : SmoothForm I M ℝ n) :

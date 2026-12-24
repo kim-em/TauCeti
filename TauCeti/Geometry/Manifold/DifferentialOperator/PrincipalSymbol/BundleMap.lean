@@ -9,72 +9,78 @@ public import TauCeti.Geometry.Manifold.DifferentialOperator.Elliptic
 public import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.WithFiberMetric
 import TauCeti.Geometry.Manifold.MFDeriv.Localized
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Extension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The principal symbol under bundle maps
 
-Let `P : Γ(V) → Γ(W)` be a differential operator of order at most `m` between the smooth sections
-of vector bundles over a finite-dimensional Hausdorff manifold `M`, in Grothendieck's sense
-(`TauCeti.differentialOperators`), and let `L : Γ(V') → Γ(V)` and `R : Γ(W) → Γ(W')` be linear over
-the smooth functions, that is, bundle maps `L_x : V'_x → V_x` and `R_x : W_x → W'_x`
-(`TauCeti.smoothSectionFiberMap`). Since `L` and `R` commute with multiplication by smooth
-functions, the iterated commutators of `R ∘ P ∘ L` with multiplication operators are those of `P`
-sandwiched between `R` and `L` (`TauCeti.commutatorSymbol_apply_of_eq_comp_comp`), so
+Let $`P : \Gamma(V) \to \Gamma(W)` be a differential operator of order at most $`m` between the
+smooth sections of vector bundles over a finite-dimensional Hausdorff manifold $`M`, in
+Grothendieck's sense ({name}`TauCeti.differentialOperators`), and let
+$`L : \Gamma(V') \to \Gamma(V)` and $`R : \Gamma(W) \to \Gamma(W')` be linear over the smooth
+functions, that is, bundle maps $`L_x : V'_x \to V_x` and $`R_x : W_x \to W'_x`
+({name}`TauCeti.smoothSectionFiberMap`). Since $`L` and $`R` commute with multiplication by smooth
+functions, the iterated commutators of $`R \circ P \circ L` with multiplication operators are those
+of $`P` sandwiched between $`R` and $`L` ({name}`TauCeti.commutatorSymbol_apply_of_eq_comp_comp`),
+so
 
-`σ(R ∘ P ∘ L)_x(ξ) = R_x ∘ σ(P)_x(ξ) ∘ L_x`
+$`\sigma(R \circ P \circ L)_x(\xi) = R_x \circ \sigma(P)_x(\xi) \circ L_x`
 
 for the commutator symbols and the principal symbols
-(`TauCeti.sectionPrincipalSymbol_of_eq_comp_comp`). Here `L` and `R` are global bundle maps, so
-for global bundle isomorphisms this is the transformation of the principal symbol under a global
-change of trivialization. Changes of local frames follow by first restricting to an open set
-(`TauCeti.sectionPrincipalSymbol_restrictSectionDifferentialOperators`). The same holds when `L`
-and `R` are given as smooth families of fibre maps
-(`TauCeti.sectionPrincipalSymbol_of_eq_mapLinearMap_comp_comp`).
+({forward}`TauCeti.sectionPrincipalSymbol_of_eq_comp_comp`). Here $`L` and $`R` are global bundle
+maps, so for global bundle isomorphisms this is the transformation of the principal symbol under a
+global change of trivialization. Changes of local frames follow by first restricting to an open set
+({name}`TauCeti.sectionPrincipalSymbol_restrictSectionDifferentialOperators`). The same holds when
+$`L` and $`R` are given as smooth families of fibre maps
+({forward}`TauCeti.sectionPrincipalSymbol_of_eq_mapLinearMap_comp_comp`).
 
-A bundle map read on sections is itself an operator of order `0`: if `(P s)(x) = f (s x)` for a
-map of fibres `f : V_x → W_x`, its principal symbol at every covector is `f`, so `P` is elliptic at
-`x` when `f` is bijective (`TauCeti.isSectionEllipticAt_of_apply_eq`). In particular the
-identification of the smooth sections of a bundle with those of its copy carrying a metric
-(`TauCeti.WithFiberMetric.contMDiffSectionEquiv`), and its inverse, are elliptic
-(`TauCeti.WithFiberMetric.isSectionElliptic_contMDiffSectionEquiv`,
-`TauCeti.WithFiberMetric.isSectionElliptic_contMDiffSectionEquiv_symm`), so an elliptic operator
-between two bundles remains elliptic when read between copies carrying fibre metrics.
+A bundle map read on sections is itself an operator of order $`0`: if $`(P s)(x) = f(s(x))` for a
+map of fibres $`f : V_x \to W_x`, its principal symbol at every covector is $`f`, so $`P` is
+elliptic at $`x` when $`f` is bijective ({forward}`TauCeti.isSectionEllipticAt_of_apply_eq`). In
+particular the identification of the smooth sections of a bundle with those of its copy carrying a
+metric ({name}`TauCeti.WithFiberMetric.contMDiffSectionEquiv`), and its inverse, are elliptic
+({forward}`TauCeti.WithFiberMetric.isSectionElliptic_contMDiffSectionEquiv`,
+{forward}`TauCeti.WithFiberMetric.isSectionElliptic_contMDiffSectionEquiv_symm`), so an elliptic
+operator between two bundles remains elliptic when read between copies carrying fibre metrics.
 
 Consequently the notions defined through the principal symbol are preserved by global bundle maps
 of the following kinds:
 
-* ellipticity at `x` is preserved when `L_x` and `R_x` are bijective, and ellipticity is preserved
-  by function-linear isomorphisms of the section modules;
-* the Laplace-type condition `σ(P)(ξ) = -(c ‖ξ‖²) Id` is preserved by `P ↦ R ∘ P ∘ L` whenever
-  `R ∘ L = Id`, for instance by conjugation `P ↦ Φ⁻¹ ∘ P ∘ Φ` with a bundle isomorphism `Φ`, and by
-  compression to a direct summand;
-* the Dirac-type condition `σ(D)(ξ)* σ(D)(ξ) = ‖ξ‖² Id` is preserved by sandwiching between
-  global bundle maps that are fibrewise isometries.
+* ellipticity at $`x` is preserved when $`L_x` and $`R_x` are bijective, and ellipticity is
+  preserved by function-linear isomorphisms of the section modules;
+* the Laplace-type condition $`\sigma(P)(\xi) = -(c \|\xi\|^2) \operatorname{Id}` is preserved by
+  $`P \mapsto R \circ P \circ L` whenever {forward_lean}`R ∘ L = Id`, for instance by conjugation
+  $`P \mapsto \Phi^{-1} \circ P \circ \Phi` with a bundle isomorphism $`\Phi`, and by compression to
+  a direct summand;
+* the Dirac-type condition $`\sigma(D)(\xi)^* \sigma(D)(\xi) = \|\xi\|^2 \operatorname{Id}` is
+  preserved by sandwiching between global bundle maps that are fibrewise isometries.
 
 ## Main results
 
-* `TauCeti.sectionCommutatorSymbol_of_eq_comp_comp`,
-  `TauCeti.sectionPrincipalSymbol_of_eq_comp_comp`: the symbols of `R ∘ P ∘ L` are those of `P`
-  sandwiched between the fibre maps of `R` and `L`.
-* `TauCeti.sectionPrincipalSymbol_of_eq_mapLinearMap_comp_comp`: the same for smooth families of
-  fibre maps acting on sections.
-* `TauCeti.isSectionEllipticAt_iff_of_eq_comp_comp`,
-  `TauCeti.isSectionElliptic_iff_of_eq_comp_comp`: ellipticity does not change under bundle
+* {forward}`TauCeti.sectionCommutatorSymbol_of_eq_comp_comp`,
+  {forward}`TauCeti.sectionPrincipalSymbol_of_eq_comp_comp`: the symbols of $`R \circ P \circ L` are
+  those of $`P` sandwiched between the fibre maps of $`R` and $`L`.
+* {forward}`TauCeti.sectionPrincipalSymbol_of_eq_mapLinearMap_comp_comp`: the same for smooth
+  families of fibre maps acting on sections.
+* {forward}`TauCeti.isSectionEllipticAt_iff_of_eq_comp_comp`,
+  {forward}`TauCeti.isSectionElliptic_iff_of_eq_comp_comp`: ellipticity does not change under bundle
   isomorphisms.
-* `TauCeti.isSectionEllipticAt_of_apply_eq`: an operator of order zero acting at `x` through a
-  bijection of the fibres is elliptic at `x`.
-* `TauCeti.WithFiberMetric.isSectionElliptic_contMDiffSectionEquiv`,
-  `TauCeti.WithFiberMetric.isSectionElliptic_contMDiffSectionEquiv_symm`: the transports of sections
-  to and from the copy carrying a metric are elliptic.
-* `TauCeti.IsSectionLaplaceType.of_eq_comp_comp`: operators of Laplace type stay of Laplace type,
-  with the same constant.
-* `TauCeti.IsDiracType.of_eq_comp_comp`: operators of Dirac type stay of Dirac type under fibrewise
-  isometries.
+* {forward}`TauCeti.isSectionEllipticAt_of_apply_eq`: an operator of order zero acting at $`x`
+  through a bijection of the fibres is elliptic at $`x`.
+* {forward}`TauCeti.WithFiberMetric.isSectionElliptic_contMDiffSectionEquiv`,
+  {forward}`TauCeti.WithFiberMetric.isSectionElliptic_contMDiffSectionEquiv_symm`: the transports of
+  sections to and from the copy carrying a metric are elliptic.
+* {forward}`TauCeti.IsSectionLaplaceType.of_eq_comp_comp`: operators of Laplace type stay of Laplace
+  type, with the same constant.
+* {forward}`TauCeti.IsDiracType.of_eq_comp_comp`: operators of Dirac type stay of Dirac type under
+  fibrewise isometries.
 
 ## References
 
-* A. Grothendieck, *Éléments de géométrie algébrique IV*, Quatrième partie, §16.8.
-* I. Kolář, P. W. Michor, J. Slovák, *Natural Operations in Differential Geometry*, Springer,
+* A. Grothendieck, _Éléments de géométrie algébrique IV_, Quatrième partie, §16.8.
+* I. Kolář, P. W. Michor, J. Slovák, _Natural Operations in Differential Geometry_, Springer,
   1993, §19 (linear differential operators between vector bundles).
 -/
 
@@ -115,9 +121,10 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimension
   {L : Cₛ^∞⟮I; G, V'⟯ →ₗ[C^∞⟮I, M; ℝ⟯] Cₛ^∞⟮I; F, V⟯}
   {R : Cₛ^∞⟮I; F', W⟯ →ₗ[C^∞⟮I, M; ℝ⟯] Cₛ^∞⟮I; G', W'⟯}
 
-/-- **The commutator symbol under bundle maps.** If `Q = R ∘ P ∘ L` for maps `L` and `R` of
-sections that are linear over the smooth functions, then at an interior point `x` the commutator
-symbol of `Q` is that of `P` composed with the fibre maps `L_x` and `R_x`. -/
+/-- *The commutator symbol under bundle maps.* If $`Q = R \circ P \circ L` for maps {lean}`L` and
+{lean}`R` of sections that are linear over the smooth functions, then at an interior point {lean}`x`
+the commutator symbol of {lean}`Q` is that of {lean}`P` composed with the fibre maps $`L_x` and
+$`R_x`. -/
 theorem sectionCommutatorSymbol_of_eq_comp_comp (hx : I.IsInteriorPoint x)
     (h : ∀ s, (Q : Cₛ^∞⟮I; G, V'⟯ →ₗ[ℝ] Cₛ^∞⟮I; G', W'⟯) s =
       R ((P : Cₛ^∞⟮I; F, V⟯ →ₗ[ℝ] Cₛ^∞⟮I; F', W⟯) (L s)))
@@ -133,11 +140,11 @@ theorem sectionCommutatorSymbol_of_eq_comp_comp (hx : I.IsInteriorPoint x)
     smoothSectionFiberMap_apply, sectionCommutatorSymbol_mvfderiv hx,
     commutatorSymbol_apply_of_eq_comp_comp L R h]
 
-/-- **The principal symbol under bundle maps.** If `Q = R ∘ P ∘ L` for maps `L` and `R` of sections
-that are linear over the smooth functions, then at an interior point `x` the principal symbol of `Q`
-is `σ(Q)(ξ) = R_x ∘ σ(P)(ξ) ∘ L_x`, where `L_x` and `R_x` are the fibre maps of `L` and `R`. For
-global bundle isomorphisms this is the change of the principal symbol under a global change of
-trivialization. -/
+/-- *The principal symbol under bundle maps.* If $`Q = R \circ P \circ L` for maps {lean}`L` and
+{lean}`R` of sections that are linear over the smooth functions, then at an interior point {lean}`x`
+the principal symbol of {lean}`Q` is $`\sigma(Q)(\xi) = R_x \circ \sigma(P)(\xi) \circ L_x`, where
+$`L_x` and $`R_x` are the fibre maps of {lean}`L` and {lean}`R`. For global bundle isomorphisms this
+is the change of the principal symbol under a global change of trivialization. -/
 theorem sectionPrincipalSymbol_of_eq_comp_comp (hx : I.IsInteriorPoint x)
     (h : ∀ s, (Q : Cₛ^∞⟮I; G, V'⟯ →ₗ[ℝ] Cₛ^∞⟮I; G', W'⟯) s =
       R ((P : Cₛ^∞⟮I; F, V⟯ →ₗ[ℝ] Cₛ^∞⟮I; F', W⟯) (L s)))
@@ -148,9 +155,10 @@ theorem sectionPrincipalSymbol_of_eq_comp_comp (hx : I.IsInteriorPoint x)
   rw [sectionPrincipalSymbol_def, sectionPrincipalSymbol_def,
     sectionCommutatorSymbol_of_eq_comp_comp hx h, LinearMap.smul_comp, LinearMap.comp_smul]
 
-/-- **The principal symbol under smooth bundle maps.** If `Q = ψ ∘ P ∘ ϕ` for smooth families of
-linear fibre maps `ϕ x : V'_x → V_x` and `ψ x : W_x → W'_x` acting on sections, then at an interior
-point `x` the principal symbol of `Q` is `σ(Q)(ξ) = ψ x ∘ σ(P)(ξ) ∘ ϕ x`. -/
+/-- *The principal symbol under smooth bundle maps.* If $`Q = \psi \circ P \circ \phi` for smooth
+families of linear fibre maps $`\phi x : V'_x \to V_x` and $`\psi x : W_x \to W'_x` acting on
+sections, then at an interior point {lean}`x` the principal symbol of {lean}`Q` is
+$`\sigma(Q)(\xi) = \psi x \circ \sigma(P)(\xi) \circ \phi x`. -/
 theorem sectionPrincipalSymbol_of_eq_mapLinearMap_comp_comp (hx : I.IsInteriorPoint x)
     (ϕ : ∀ x, V' x →ₗ[ℝ] V x)
     (hϕ : ContMDiff (I.prod 𝓘(ℝ, G)) (I.prod 𝓘(ℝ, F)) ∞
@@ -168,9 +176,9 @@ theorem sectionPrincipalSymbol_of_eq_mapLinearMap_comp_comp (hx : I.IsInteriorPo
   rw [sectionPrincipalSymbol_of_eq_comp_comp hx h, smoothSectionFiberMap_mapFunctionLinearMap,
     smoothSectionFiberMap_mapFunctionLinearMap]
 
-/-- **Ellipticity under bundle maps.** If `Q = R ∘ P ∘ L` for maps `L` and `R` of sections that are
-linear over the smooth functions and whose fibre maps at `x` are bijective, then `Q` is elliptic at
-`x` exactly when `P` is. -/
+/-- *Ellipticity under bundle maps.* If $`Q = R \circ P \circ L` for maps {lean}`L` and {lean}`R` of
+sections that are linear over the smooth functions and whose fibre maps at {lean}`x` are bijective,
+then {lean}`Q` is elliptic at {lean}`x` exactly when {lean}`P` is. -/
 theorem isSectionEllipticAt_iff_of_eq_comp_comp
     (h : ∀ s, (Q : Cₛ^∞⟮I; G, V'⟯ →ₗ[ℝ] Cₛ^∞⟮I; G', W'⟯) s =
       R ((P : Cₛ^∞⟮I; F, V⟯ →ₗ[ℝ] Cₛ^∞⟮I; F', W⟯) (L s)))
@@ -182,9 +190,9 @@ theorem isSectionEllipticAt_iff_of_eq_comp_comp
   rw [sectionPrincipalSymbol_of_eq_comp_comp hx h, LinearMap.coe_comp, LinearMap.coe_comp,
     Function.Bijective.of_comp_iff' hR, Function.Bijective.of_comp_iff _ hL]
 
-/-- **Ellipticity under bundle isomorphisms.** If `Q = R ∘ P ∘ L` for isomorphisms `L` and `R` of
-the modules of sections over the smooth functions, that is, bundle isomorphisms `V' ≅ V` and
-`W ≅ W'`, then `Q` is elliptic exactly when `P` is. -/
+/-- *Ellipticity under bundle isomorphisms.* If $`Q = R \circ P \circ L` for isomorphisms $`L` and
+$`R` of the modules of sections over the smooth functions, that is, bundle isomorphisms
+$`V' \cong V` and $`W \cong W'`, then {lean}`Q` is elliptic exactly when {lean}`P` is. -/
 theorem isSectionElliptic_iff_of_eq_comp_comp [FiniteDimensional ℝ G']
     [ContMDiffVectorBundle ∞ G' W' I]
     (eL : Cₛ^∞⟮I; G, V'⟯ ≃ₗ[C^∞⟮I, M; ℝ⟯] Cₛ^∞⟮I; F, V⟯)
@@ -197,12 +205,14 @@ theorem isSectionElliptic_iff_of_eq_comp_comp [FiniteDimensional ℝ G']
     (L := eL.toLinearMap) (R := eR.toLinearMap) h (smoothSectionFiberMap_bijective x eL)
     (smoothSectionFiberMap_bijective x eR)
 
-/-- **Operators of Laplace type under bundle maps.** Let `P` be of Laplace type with constant `c`
-on the sections of `V`. If `Q = R ∘ P ∘ L` for maps `L : Γ(V') → Γ(V)` and `R : Γ(V) → Γ(V')`
-linear over the smooth functions with `R ∘ L = Id`, then `Q` is of Laplace type with constant `c`:
-its principal symbol is `R_x ∘ (-(c ‖ξ‖²) Id) ∘ L_x = -(c ‖ξ‖²) Id`. This applies to the conjugate
-`Φ⁻¹ ∘ P ∘ Φ` by a bundle isomorphism `Φ`, and to the compression of `P` to a direct summand of
-`V`. -/
+/-- *Operators of Laplace type under bundle maps.* Let {lean}`P` be of Laplace type with constant
+{lean}`c` on the sections of {lean}`V`. If $`Q = R \circ P \circ L` for maps
+$`L : \Gamma(V') \to \Gamma(V)` and $`R : \Gamma(V) \to \Gamma(V')` linear over the smooth functions
+with {forward_lean}`R ∘ L = Id`, then {lean}`Q` is of Laplace type with constant {lean}`c`: its
+principal symbol is
+$`R_x \circ (-(c \|\xi\|^2) \operatorname{Id}) \circ L_x = -(c \|\xi\|^2) \operatorname{Id}`. This
+applies to the conjugate $`\Phi^{-1} \circ P \circ \Phi` by a bundle isomorphism $`\Phi`, and to the
+compression of {lean}`P` to a direct summand of {lean}`V`. -/
 theorem IsSectionLaplaceType.of_eq_comp_comp [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
     {P : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F, V⟯ 2}
     {Q : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; G, V'⟯ Cₛ^∞⟮I; G, V'⟯ 2} {c : ℝ}
@@ -228,9 +238,10 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimension
   [∀ x, AddCommGroup (W x)] [∀ x, Module ℝ (W x)] [∀ x, TopologicalSpace (W x)]
   [FiberBundle F' W] [VectorBundle ℝ F' W] {x : M}
 
-/-- **Operators of order zero.** An operator of order `0` acting at `x` through a map of fibres
-`f : V_x → W_x`, that is `(P s)(x) = f (s x)` for every smooth section `s`, has principal symbol `f`
-at every covector. So it is elliptic at `x` when `f` is bijective, as for a bundle isomorphism. -/
+/-- *Operators of order zero.* An operator of order $`0` acting at {lean}`x` through a map of fibres
+$`f : V_x \to W_x`, that is $`(P s)(x) = f(s(x))` for every smooth section $`s`, has principal
+symbol {lean}`f` at every covector. So it is elliptic at {lean}`x` when {lean}`f` is bijective, as
+for a bundle isomorphism. -/
 theorem isSectionEllipticAt_of_apply_eq
     {P : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F', W⟯ 0} {f : V x → W x}
     (hf : Function.Bijective f)
@@ -249,7 +260,7 @@ namespace WithFiberMetric
 
 variable (g : ContinuousRiemannianMetric F V)
 
-/-- **Transport to the copy carrying a metric is elliptic**: it is an operator of order zero acting
+/-- *Transport to the copy carrying a metric is elliptic*: it is an operator of order zero acting
 through the identity of each fibre. -/
 theorem isSectionElliptic_contMDiffSectionEquiv :
     IsSectionElliptic (I := I)
@@ -258,7 +269,7 @@ theorem isSectionElliptic_contMDiffSectionEquiv :
   isSectionElliptic_iff.2 fun x ↦ isSectionEllipticAt_of_apply_eq
     (toWithFiberMetric g x).bijective fun s ↦ contMDiffSectionEquiv_apply g s x
 
-/-- **Transport from the copy carrying a metric is elliptic**: it is an operator of order zero
+/-- *Transport from the copy carrying a metric is elliptic*: it is an operator of order zero
 acting through the identity of each fibre. -/
 theorem isSectionElliptic_contMDiffSectionEquiv_symm :
     IsSectionElliptic (I := I)
@@ -291,10 +302,10 @@ variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [∀ x, NormedAddCommGroup (W' x)] [∀ x, InnerProductSpace ℝ (W' x)]
   [FiberBundle G' W'] [VectorBundle ℝ G' W']
 
-/-- **Operators of Dirac type under fibrewise isometries.** Let `D` be of Dirac type. If
-`D' = R ∘ D ∘ L` for maps `L` and `R` of sections that are linear over the smooth functions and
-whose fibre maps preserve the fibre metrics, then `D'` is of Dirac type:
-`⟪R σ(D)(ξ) L v, R σ(D)(ξ) L w⟫ = ⟪σ(D)(ξ) L v, σ(D)(ξ) L w⟫ = ‖ξ‖² ⟪L v, L w⟫ = ‖ξ‖² ⟪v, w⟫`.
+/-- *Operators of Dirac type under fibrewise isometries.* Let {lean}`D` be of Dirac type. If
+$`D' = R \circ D \circ L` for maps {lean}`L` and {lean}`R` of sections that are linear over the
+smooth functions and whose fibre maps preserve the fibre metrics, then {lean}`D'` is of Dirac type:
+$`\langle R \sigma(D)(\xi) L v, R \sigma(D)(\xi) L w \rangle = \langle \sigma(D)(\xi) L v, \sigma(D)(\xi) L w \rangle = \|\xi\|^2 \langle L v, L w \rangle = \|\xi\|^2 \langle v, w \rangle`.
 This applies to global bundle isometries, such as a change between global orthonormal
 trivializations. -/
 theorem IsDiracType.of_eq_comp_comp

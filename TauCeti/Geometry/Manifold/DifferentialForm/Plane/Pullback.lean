@@ -9,30 +9,34 @@ public import TauCeti.Geometry.Manifold.DifferentialForm.Naturality
 public import Mathlib.Algebra.Ring.Periodic
 import TauCeti.Analysis.Complex.OperatorNorm
 import TauCeti.Geometry.Manifold.MFDeriv.Translation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The exterior derivative of a one-form along a map of the plane
 
-Let `u : ℂ → M` be a map from the plane, with `s + i t` the coordinate on `ℂ`, and let `α` be a
-one-form on `M`. Along `u` the form `α` gives the two functions
+Let $`u : \mathbb{C} \to M` be a map from the plane, with $`s + i t` the coordinate on
+$`\mathbb{C}`, and let $`\alpha` be a one-form on $`M`. Along $`u` the form $`\alpha` gives the two
+functions
 
-`A = α(∂ₜu)` and `B = α(∂ₛu)`,
+$`A = \alpha(\partial_t u)` and $`B = \alpha(\partial_s u)`,
 
-the coefficients of the pullback `u^*α = B ds + A dt`. The exterior derivative of `α`, evaluated
-on the two coordinate directions of `u`, is the curl of these coefficients
-(`TauCeti.mextDeriv_apply_mfderiv_eq_fderiv_sub_fderiv`):
+the coefficients of the pullback $`u^*\alpha = B\,ds + A\,dt`. The exterior derivative of $`\alpha`,
+evaluated on the two coordinate directions of $`u`, is the curl of these coefficients
+({forward}`TauCeti.mextDeriv_apply_mfderiv_eq_fderiv_sub_fderiv`):
 
-`dα(∂ₛu, ∂ₜu) = ∂ₛA - ∂ₜB`.
+$`d\alpha(\partial_s u, \partial_t u) = \partial_s A - \partial_t B`.
 
 This is the naturality of the exterior derivative under pullback
-(`TauCeti.mpullback_mextDeriv_at`), read in the coordinates of the plane, and it needs no chart of
-`M`. It is how the Laplacian of a function along a map of the plane, whose first derivatives are
-expressed through `α`, is computed in terms of `dα`, as for the radial coordinate along Floer
-cylinders in a Liouville completion.
+({name}`TauCeti.mpullback_mextDeriv_at`), read in the coordinates of the plane, and it needs no
+chart of $`M`. It is how the Laplacian of a function along a map of the plane, whose first
+derivatives are expressed through $`\alpha`, is computed in terms of $`d\alpha`, as for the radial
+coordinate along Floer cylinders in a Liouville completion.
 
-If `u` is periodic, so are the coefficients `A` and `B`
-(`Function.Periodic.apply_mfderiv`): for `u` periodic of period `i`, a map from the cylinder,
-they are the coefficients of a one-form on the cylinder.
+If $`u` is periodic, so are the coefficients $`A` and $`B`
+({forward}`Function.Periodic.apply_mfderiv`): for $`u` periodic of period $`i`, a map from the
+cylinder, they are the coefficients of a one-form on the cylinder.
 -/
 
 public section
@@ -48,11 +52,12 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   {α : RoughForm I M ℝ 1} {u : ℂ → M} {z : ℂ}
 
-/-- **The exterior derivative of a one-form on the coordinate directions of a map of the plane.**
-Let `u : ℂ → M` be `C²` at `z` and `α` a one-form which is `C¹` at `u z`. If the coefficients
-`A = α(∂ₜu)` and `B = α(∂ₛu)` of the pullback `u^*α = B ds + A dt` are differentiable at `z`, then
+/-- *The exterior derivative of a one-form on the coordinate directions of a map of the plane.* Let
+$`u : \mathbb{C} \to M` be $`C^2` at {lean}`z` and {lean}`α` a one-form which is $`C^1` at
+{lean}`u z`. If the coefficients $`A = \alpha(\partial_t u)` and $`B = \alpha(\partial_s u)` of the
+pullback $`u^*\alpha = B\,ds + A\,dt` are differentiable at {lean}`z`, then
 
-`dα(∂ₛu, ∂ₜu) = ∂ₛA - ∂ₜB` at `z`. -/
+$`d\alpha(\partial_s u, \partial_t u) = \partial_s A - \partial_t B` at {lean}`z`. -/
 theorem mextDeriv_apply_mfderiv_eq_fderiv_sub_fderiv (hu : ContMDiffAt 𝓘(ℝ, ℂ) I 2 u z)
     (hα : ContMDiffAt I (I.prod 𝓘(ℝ, E [⋀^Fin 1]→L[ℝ] ℝ)) 1
       (fun y ↦ TotalSpace.mk' (E [⋀^Fin 1]→L[ℝ] ℝ) y (α y)) (u z))
@@ -100,8 +105,8 @@ theorem mextDeriv_apply_mfderiv_eq_fderiv_sub_fderiv (hu : ContMDiffAt 𝓘(ℝ,
   rw [← h₁, h₂, h₃, hβγ, extDeriv_apply_pair_of_differentiableAt hγd, hAγ, hBγ]
 
 omit [IsManifold I ∞ M] in
-/-- The coefficients `w ↦ α(du_w(v))` of the pullback `u^*α` along a map `u` of the plane which is
-periodic of period `c` are periodic of period `c`. -/
+/-- The coefficients $`w \mapsto \alpha(du_w(v))` of the pullback $`u^*\alpha` along a map {lean}`u`
+of the plane which is periodic of period {lean}`c` are periodic of period {lean}`c`. -/
 theorem _root_.Function.Periodic.apply_mfderiv {c : ℂ} (hper : Function.Periodic u c) (v : ℂ) :
     Function.Periodic (fun w ↦ α (u w) ![mfderiv 𝓘(ℝ, ℂ) I u w v]) c := fun w ↦ by
   dsimp only

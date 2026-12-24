@@ -11,62 +11,75 @@ public import TauCeti.Geometry.Manifold.DifferentialForm.Naturality
 public import TauCeti.Geometry.Manifold.DifferentialForm.Opens
 public import TauCeti.Geometry.Manifold.DifferentialForm.Wedge.Leibniz
 public import TauCeti.Geometry.Manifold.Instances.CircleFamily
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The angle, time and total forms of the family of positive-period circles
 
-The total family `C = {(p, x) : p > 0, x ∈ AddCircle p}` (`TauCeti.CircleFamily`) is normalized
-to `ℝ_{>0} × AddCircle 1` by `N(p, x) = (p, D_(p,1) x)`. This file puts on `C` the two one-forms
-that extend the time forms `dt_p` of the individual circles across the family, and the two-form
-that orients it.
+The total family $`C = \{(p, x) : p > 0, x \in \operatorname{AddCircle}(p)\}`
+({name}`TauCeti.CircleFamily`) is normalized to
+$`\mathbb{R}_{>0} \times \operatorname{AddCircle}(1)` by $`N(p, x) = (p, D_{p,1} x)`. This file puts
+on $`C` the two one-forms that extend the time forms $`dt_p` of the individual circles across the
+family, and the two-form that orients it.
 
-* The **angle form** `β = (pr₂ ∘ N)^* dt_1` (`TauCeti.CircleFamily.angleForm`) is the pullback of
-  the time form of the unit-period circle along the normalized angle. It is closed, and it
-  restricts on the circle of period `p` to `p⁻¹ • dt_p`.
-* The **time form** `η = p • β` (`TauCeti.CircleFamily.timeForm`) restricts on the circle of
-  period `p` to its time form `dt_p`. It is not closed: its exterior derivative is `dp ∧ β`.
-* The **total form** `dp ∧ η` (`TauCeti.CircleFamily.totalForm`) vanishes nowhere. On the circle
-  of period `p` it pairs a tangent vector `u` of the family with a tangent vector `w` of the circle
-  to `dp(u) * dt_p(w)`, so it orients the family by the base direction followed by the fiber
-  direction (`TauCeti.CircleFamily.orientation`).
+* The *angle form* $`\beta = (\operatorname{pr}_2 \circ N)^* dt_1`
+  ({forward}`TauCeti.CircleFamily.angleForm`) is the pullback of the time form of the unit-period
+  circle along the normalized angle. It is closed, and it restricts on the circle of period $`p` to
+  $`p^{-1} \cdot dt_p`.
+* The *time form* $`\eta = p \cdot \beta` ({forward}`TauCeti.CircleFamily.timeForm`) restricts on
+  the circle of period $`p` to its time form $`dt_p`. It is not closed: its exterior derivative is
+  $`dp \land \beta`.
+* The *total form* $`dp \land \eta` ({forward}`TauCeti.CircleFamily.totalForm`) vanishes nowhere. On
+  the circle of period $`p` it pairs a tangent vector $`u` of the family with a tangent vector $`w`
+  of the circle to $`dp(u) \cdot dt_p(w)`, so it orients the family by the base direction followed
+  by the fiber direction
+  ({name (scope := "TauCeti.Geometry.Manifold.Orientation.CircleFamily")}`TauCeti.CircleFamily.orientation`).
 
-On the real cover `Q(p, t) = (p, [t]_p)` (`TauCeti.CircleFamily.representative`) the angle form is
-the differential of the normalized time `t / p`, and the time form is `dt - (t / p) • dp`. This
-pullback is invariant under the deck translations `(p, t) ↦ (p, t + k p)`: the derivative `k dp` of
-the translated time coordinate is cancelled by the change `k dp` of `(t / p) • dp`. Moreover
-`Q^*(dη) = p⁻¹ • (dp ∧ dt)` and `Q^*(dp ∧ η) = dp ∧ dt`.
+On the real cover $`Q(p, t) = (p, [t]_p)` ({name}`TauCeti.CircleFamily.representative`) the angle
+form is the differential of the normalized time $`t / p`, and the time form is
+$`dt - (t / p) \cdot dp`. This pullback is invariant under the deck translations
+$`(p, t) \mapsto (p, t + k p)`: the derivative $`k \, dp` of the translated time coordinate is
+cancelled by the change $`k \, dp` of $`(t / p) \cdot dp`. Moreover
+$`Q^*(d\eta) = p^{-1} \cdot (dp \land dt)` and $`Q^*(dp \land \eta) = dp \land dt`.
 
-The fiber restrictions alone do not determine `η`: adding the pullback of a one-form on the
-positive base does not change them. The normalization by `N`, under which `β` annihilates the
+The fiber restrictions alone do not determine $`\eta`: adding the pullback of a one-form on the
+positive base does not change them. The normalization by $`N`, under which $`\beta` annihilates the
 direction in which the normalized angle is constant, fixes the extension.
 
 ## Main definitions
 
-* `TauCeti.CircleFamily.angleForm`: the angle form `β = (pr₂ ∘ N)^* dt_1`.
-* `TauCeti.CircleFamily.timeForm`: the time form `η = p • β`.
-* `TauCeti.CircleFamily.totalForm`: the total form `dp ∧ η`.
+* {forward}`TauCeti.CircleFamily.angleForm`: the angle form
+  $`\beta = (\operatorname{pr}_2 \circ N)^* dt_1`.
+* {forward}`TauCeti.CircleFamily.timeForm`: the time form $`\eta = p \cdot \beta`.
+* {forward}`TauCeti.CircleFamily.totalForm`: the total form $`dp \land \eta`.
 
 ## Main results
 
-* `TauCeti.CircleFamily.isClosed_angleForm`, `TauCeti.CircleFamily.mpullback_mk_angleForm`: the
-  angle form is closed and restricts to `p⁻¹ • dt_p` on the circle of period `p`.
-* `TauCeti.CircleFamily.mpullback_mk_timeForm`: the time form restricts to `dt_p` on the circle of
-  period `p`.
-* `TauCeti.CircleFamily.mextDeriv_timeForm`: `dη = dp ∧ β`.
-* `TauCeti.CircleFamily.not_isClosed_timeForm`: the time form is not closed.
-* `TauCeti.CircleFamily.mpullback_representative_angleForm`,
-  `TauCeti.CircleFamily.mpullback_representative_timeForm`: on the real cover,
-  `Q^* β = d(t / p)` and `Q^* η = dt - (t / p) • dp`.
-* `TauCeti.CircleFamily.mpullback_deck_mpullback_representative`: forms pulled back to the real
-  cover, such as `Q^* η`, are invariant under the deck translations.
-* `TauCeti.CircleFamily.mpullback_representative_mextDeriv_timeForm`: `Q^*(dη) = p⁻¹ • (dp ∧ dt)`.
-* `TauCeti.CircleFamily.mpullback_representative_totalForm`,
-  `TauCeti.CircleFamily.eval₂_totalForm_mfderiv_representative`: `Q^*(dp ∧ η) = dp ∧ dt`.
-* `TauCeti.CircleFamily.totalForm_apply_ne_zero`: the total form vanishes nowhere.
-* `TauCeti.CircleFamily.eval₂_totalForm_mfderiv_mk`: on a fiber, the total form is
-  `dp(u) * dt_p(w)`.
-* `TauCeti.CircleFamily.eval₂_totalForm_eq_mul`: read through the normalization, the total form
-  is `p` times the coordinate area form of `ℝ_{>0} × AddCircle 1`.
+* {forward}`TauCeti.CircleFamily.isClosed_angleForm`,
+  {forward}`TauCeti.CircleFamily.mpullback_mk_angleForm`: the angle form is closed and restricts to
+  $`p^{-1} \cdot dt_p` on the circle of period $`p`.
+* {forward}`TauCeti.CircleFamily.mpullback_mk_timeForm`: the time form restricts to $`dt_p` on the
+  circle of period $`p`.
+* {forward}`TauCeti.CircleFamily.mextDeriv_timeForm`: $`d\eta = dp \land \beta`.
+* {forward}`TauCeti.CircleFamily.not_isClosed_timeForm`: the time form is not closed.
+* {forward}`TauCeti.CircleFamily.mpullback_representative_angleForm`,
+  {forward}`TauCeti.CircleFamily.mpullback_representative_timeForm`: on the real cover,
+  $`Q^* \beta = d(t / p)` and $`Q^* \eta = dt - (t / p) \cdot dp`.
+* {forward}`TauCeti.CircleFamily.mpullback_deck_mpullback_representative`: forms pulled back to the
+  real cover, such as $`Q^* \eta`, are invariant under the deck translations.
+* {forward}`TauCeti.CircleFamily.mpullback_representative_mextDeriv_timeForm`:
+  $`Q^*(d\eta) = p^{-1} \cdot (dp \land dt)`.
+* {forward}`TauCeti.CircleFamily.mpullback_representative_totalForm`,
+  {forward}`TauCeti.CircleFamily.eval₂_totalForm_mfderiv_representative`:
+  $`Q^*(dp \land \eta) = dp \land dt`.
+* {forward}`TauCeti.CircleFamily.totalForm_apply_ne_zero`: the total form vanishes nowhere.
+* {forward}`TauCeti.CircleFamily.eval₂_totalForm_mfderiv_mk`: on a fiber, the total form is
+  $`dp(u) \cdot dt_p(w)`.
+* {forward}`TauCeti.CircleFamily.eval₂_totalForm_eq_mul`: read through the normalization, the total
+  form is $`p` times the coordinate area form of
+  $`\mathbb{R}_{>0} \times \operatorname{AddCircle}(1)`.
 -/
 
 public section
@@ -79,7 +92,7 @@ namespace TauCeti
 
 namespace CircleFamily
 
-/-- The normalized angle `pr₂ ∘ N` of the family, in the unit-period circle. -/
+/-- The normalized angle $`pr_2 \circ N` of the family, in the unit-period circle. -/
 private def angle (z : CircleFamily) : AddCircle (1 : ℝ) := (normalization ∞ z).2
 
 private theorem contMDiff_angle : ContMDiff (𝓘(ℝ).prod 𝓘(ℝ)) 𝓘(ℝ) ∞ angle :=
@@ -87,12 +100,12 @@ private theorem contMDiff_angle : ContMDiff (𝓘(ℝ).prod 𝓘(ℝ)) 𝓘(ℝ)
 
 /-! ### The angle form -/
 
-/-- The angle form `β = (pr₂ ∘ N)^* dt_1` of the family of positive-period circles: the pullback
-of the time form of the unit-period circle along the normalized angle. -/
+/-- The angle form $`\beta = (\operatorname{pr}_2 \circ N)^* dt_1` of the family of positive-period
+circles: the pullback of the time form of the unit-period circle along the normalized angle. -/
 def angleForm : SmoothForm (𝓘(ℝ).prod 𝓘(ℝ)) CircleFamily ℝ 1 :=
   SmoothForm.mpullback angle contMDiff_angle (AddCircle.timeForm 1)
 
-/-- The angle form is the differential of the normalized angle `pr₂ ∘ N`, read in the real
+/-- The angle form is the differential of the normalized angle $`pr_2 \circ N`, read in the real
 tangent lines of the unit-period circle. -/
 @[simp]
 theorem angleForm_apply (z : CircleFamily) (v : Fin 1 → TangentSpace (𝓘(ℝ).prod 𝓘(ℝ)) z) :
@@ -106,7 +119,7 @@ theorem angleForm_apply (z : CircleFamily) (v : Fin 1 → TangentSpace (𝓘(ℝ
 theorem isClosed_angleForm : angleForm.IsClosed :=
   (AddCircle.isClosed_timeForm 1).mpullback _ _
 
-/-- On the circle of period `p`, the angle form restricts to `p⁻¹ • dt_p`. -/
+/-- On the circle of period {lean}`p`, the angle form restricts to $`p^{-1} \cdot dt_p`. -/
 @[simp]
 theorem mpullback_mk_angleForm (p : PositivePeriod) :
     SmoothForm.mpullback (mk p) (contMDiff_mk p ∞) angleForm =
@@ -122,8 +135,8 @@ theorem mpullback_mk_angleForm (p : PositivePeriod) :
 
 /-! ### The time form -/
 
-/-- The time form `η = p • β` of the family of positive-period circles: the angle form rescaled
-by the period. It restricts to the time form `dt_p` on each circle of period `p`. -/
+/-- The time form $`\eta = p \cdot \beta` of the family of positive-period circles: the angle form
+rescaled by the period. It restricts to the time form $`dt_p` on each circle of period $`p`. -/
 def timeForm : SmoothForm (𝓘(ℝ).prod 𝓘(ℝ)) CircleFamily ℝ 1 :=
   ⟨fun z ↦ (z.period : ℝ) • angleForm.val z,
     (angleForm.isSmoothForm.fun_smul contMDiff_periodReal).mem_smoothBundleForms⟩
@@ -134,7 +147,7 @@ theorem timeForm_apply (z : CircleFamily) (v : Fin 1 → TangentSpace (𝓘(ℝ)
     timeForm.val z v = z.period * angleForm.val z v :=
   (rfl)
 
-/-- On the circle of period `p`, the time form restricts to its time form `dt_p`. -/
+/-- On the circle of period {lean}`p`, the time form restricts to its time form $`dt_p`. -/
 @[simp]
 theorem mpullback_mk_timeForm (p : PositivePeriod) :
     SmoothForm.mpullback (mk p) (contMDiff_mk p ∞) timeForm = AddCircle.timeForm (p : ℝ) := by
@@ -146,7 +159,7 @@ theorem mpullback_mk_timeForm (p : PositivePeriod) :
   simp only [SetLike.val_smul, Pi.smul_apply, _root_.smul_apply, smul_eq_mul]
   field_simp [(p.property.ne' : (p : ℝ) ≠ 0)]
 
-/-- The exterior derivative of the time form is `dp ∧ β`. -/
+/-- The exterior derivative of the time form is $`dp \land \beta`. -/
 theorem mextDeriv_timeForm :
     mextDeriv timeForm.val =
       RoughForm.wedge
@@ -208,8 +221,8 @@ private theorem contMDiff_normalizedTime {n : ℕ∞ω} :
     ContMDiff (𝓘(ℝ).prod 𝓘(ℝ)) 𝓘(ℝ, ℝ) n fun z : PositivePeriod × ℝ ↦ z.2 / (z.1 : ℝ) :=
   contMDiff_snd.div₀ (contMDiff_subtypeVal.comp contMDiff_fst) fun z ↦ z.1.property.ne'
 
-/-- On the real cover `Q(p, t) = (p, [t]_p)`, the angle form is the differential of the
-normalized time `t / p`. -/
+/-- On the real cover $`Q(p, t) = (p, [t]_p)`, the angle form is the differential of the
+normalized time $`t / p`. -/
 theorem mpullback_representative_angleForm :
     mpullback (𝓘(ℝ).prod 𝓘(ℝ)) (𝓘(ℝ).prod 𝓘(ℝ)) representative angleForm.val =
       mextDeriv (RoughForm.ofFunction (𝓘(ℝ).prod 𝓘(ℝ))
@@ -227,8 +240,8 @@ theorem mpullback_representative_angleForm :
       (contMDiff_normalizedTime (n := ∞).mdifferentiable (by simp)) mdifferentiable_id]
   rfl
 
-/-- On the real cover, the product rule for `t = p * (t / p)` expresses `dt` through `dp` and
-`d(t / p)`. -/
+/-- On the real cover, the product rule for $`t = p \cdot (t / p)` expresses $`dt` through $`dp` and
+$`d(t / p)`. -/
 private theorem mextDeriv_ofFunction_snd_eq_mul (z : PositivePeriod × ℝ) :
     mextDeriv (RoughForm.ofFunction (𝓘(ℝ).prod 𝓘(ℝ)) fun z : PositivePeriod × ℝ ↦ z.2) z =
       (z.1 : ℝ) • mextDeriv (RoughForm.ofFunction (𝓘(ℝ).prod 𝓘(ℝ))
@@ -244,7 +257,7 @@ private theorem mextDeriv_ofFunction_snd_eq_mul (z : PositivePeriod × ℝ) :
     ((contMDiff_subtypeVal.comp contMDiff_fst (n := ∞)).mdifferentiable (by simp) z)
     (contMDiff_normalizedTime (n := ∞).mdifferentiable (by simp) z)
 
-/-- On the real cover `Q(p, t) = (p, [t]_p)`, the time form is `dt - (t / p) • dp`. -/
+/-- On the real cover $`Q(p, t) = (p, [t]_p)`, the time form is $`dt - (t / p) \cdot dp`. -/
 theorem mpullback_representative_timeForm :
     mpullback (𝓘(ℝ).prod 𝓘(ℝ)) (𝓘(ℝ).prod 𝓘(ℝ)) representative timeForm.val =
       mextDeriv (RoughForm.ofFunction (𝓘(ℝ).prod 𝓘(ℝ)) fun z : PositivePeriod × ℝ ↦ z.2) -
@@ -264,9 +277,9 @@ private theorem period_comp_representative :
     (fun z : CircleFamily ↦ (z.period : ℝ)) ∘ representative = fun z ↦ (z.1 : ℝ) :=
   funext fun z ↦ congrArg Subtype.val (period_representative z)
 
-/-- Every form pulled back to the real cover `Q(p, t) = (p, [t]_p)` is invariant under the deck
-translations `(p, t) ↦ (p, t + k p)`, which fix `Q`. For the time form this is the invariance of
-`Q^* η = dt - (t / p) • dp`. -/
+/-- Every form pulled back to the real cover $`Q(p, t) = (p, [t]_p)` is invariant under the deck
+translations $`(p, t) \mapsto (p, t + k p)`, which fix $`Q`. For the time form this is the
+invariance of $`Q^* \eta = dt - (t / p) \cdot dp`. -/
 theorem mpullback_deck_mpullback_representative {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] {l : ℕ} (k : ℤ) (φ : RoughForm (𝓘(ℝ).prod 𝓘(ℝ)) CircleFamily F l) :
     mpullback (𝓘(ℝ).prod 𝓘(ℝ)) (𝓘(ℝ).prod 𝓘(ℝ))
@@ -283,8 +296,8 @@ theorem mpullback_deck_mpullback_representative {F : Type*} [NormedAddCommGroup 
   rw [← mpullback_comp (hdeck.mdifferentiable (by simp))
     ((contMDiff_representative ∞).mdifferentiable (by simp)), hcomp]
 
-/-- On the real cover `Q(p, t) = (p, [t]_p)`, the exterior derivative of the time form is
-`Q^*(dη) = p⁻¹ • (dp ∧ dt)`. -/
+/-- On the real cover $`Q(p, t) = (p, [t]_p)`, the exterior derivative of the time form is
+$`Q^*(d\eta) = p^{-1} \cdot (dp \land dt)`. -/
 theorem mpullback_representative_mextDeriv_timeForm :
     mpullback (𝓘(ℝ).prod 𝓘(ℝ)) (𝓘(ℝ).prod 𝓘(ℝ)) representative (mextDeriv timeForm.val) =
       fun z ↦ (z.1 : ℝ)⁻¹ •
@@ -309,16 +322,17 @@ theorem mpullback_representative_mextDeriv_timeForm :
 
 /-! ### The total form -/
 
-/-- The **total form** `dp ∧ η` of the family of positive-period circles: the wedge of the
+/-- The *total form* $`dp \land \eta` of the family of positive-period circles: the wedge of the
 differential of the period with the time form. It vanishes nowhere
-(`TauCeti.CircleFamily.totalForm_apply_ne_zero`), so it orients the family. -/
+({forward}`TauCeti.CircleFamily.totalForm_apply_ne_zero`), so it orients the family. -/
 def totalForm : SmoothForm (𝓘(ℝ).prod 𝓘(ℝ)) CircleFamily ℝ 2 :=
   SmoothForm.wedge
     (SmoothForm.mpullback (fun z : CircleFamily ↦ (z.period : ℝ)) contMDiff_periodReal
       SmoothForm.realLineCoordForm)
     timeForm
 
-/-- The total form is the wedge `dp ∧ η` of the differential of the period with the time form. -/
+/-- The total form is the wedge $`dp \land \eta` of the differential of the period with the time
+form. -/
 theorem coe_totalForm :
     totalForm.val =
       RoughForm.wedge
@@ -328,7 +342,8 @@ theorem coe_totalForm :
   rw [totalForm, SmoothForm.coe_wedge, SmoothForm.coe_mpullback,
     SmoothForm.mpullback_realLineCoordForm]
 
-/-- On the real cover `Q(p, t) = (p, [t]_p)`, the total form is `Q^*(dp ∧ η) = dp ∧ dt`. -/
+/-- On the real cover $`Q(p, t) = (p, [t]_p)`, the total form is
+$`Q^*(dp \land \eta) = dp \land dt`. -/
 theorem mpullback_representative_totalForm :
     mpullback (𝓘(ℝ).prod 𝓘(ℝ)) (𝓘(ℝ).prod 𝓘(ℝ)) representative totalForm.val =
       RoughForm.wedge
@@ -348,9 +363,9 @@ theorem mpullback_representative_totalForm :
     smul_eq_mul]
   ring
 
-/-- Read through the real cover `Q(p, t) = (p, [t]_p)`, the total form is the coordinate area form
-`dp ∧ dt`: it pairs the images of tangent vectors `v` and `w` of `ℝ_{>0} × ℝ` to
-`v.1 * w.2 - w.1 * v.2`. -/
+/-- Read through the real cover $`Q(p, t) = (p, [t]_p)`, the total form is the coordinate area form
+$`dp \land dt`: it pairs the images of tangent vectors {lean}`v` and {lean}`w` of
+$`\mathbb{R}_{>0} \times \mathbb{R}` to {lean}`v.1 * w.2 - w.1 * v.2`. -/
 theorem eval₂_totalForm_mfderiv_representative (y : PositivePeriod × ℝ)
     (v w : TangentSpace (𝓘(ℝ).prod 𝓘(ℝ)) y) :
     SmoothBundleForm.eval₂ totalForm (representative y)
@@ -364,7 +379,7 @@ theorem eval₂_totalForm_mfderiv_representative (y : PositivePeriod × ℝ)
   rw [SmoothBundleForm.eval₂_apply]
   exact (congrArg (totalForm.val (representative y)) (FinVec.etaExpand_eq _)).trans h
 
-/-- The total form `dp ∧ η` vanishes nowhere. -/
+/-- The total form $`dp \land \eta` vanishes nowhere. -/
 theorem totalForm_apply_ne_zero (z : CircleFamily) : totalForm.val z ≠ 0 := by
   obtain ⟨y, rfl⟩ := representative_surjective z
   intro h
@@ -374,8 +389,8 @@ theorem totalForm_apply_ne_zero (z : CircleFamily) : totalForm.val z ≠ 0 := by
   norm_num at h1
 
 /-- On a fiber, the total form is the product of the base and fiber directions: at a point of the
-circle of period `p`, it pairs a tangent vector `u` of the family with the image of a tangent
-vector `w` of `AddCircle p` to `dp(u) * dt_p(w)`. -/
+circle of period {lean}`p`, it pairs a tangent vector {lean}`u` of the family with the image of a
+tangent vector {lean}`w` of {lean}`AddCircle (p : ℝ)` to $`dp(u) \cdot dt_p(w)`. -/
 theorem eval₂_totalForm_mfderiv_mk (p : PositivePeriod) (x : AddCircle (p : ℝ))
     (u : TangentSpace (𝓘(ℝ).prod 𝓘(ℝ)) (mk p x)) (w : TangentSpace 𝓘(ℝ) x) :
     SmoothBundleForm.eval₂ totalForm (mk p x) u
@@ -404,10 +419,11 @@ theorem eval₂_totalForm_mfderiv_mk (p : PositivePeriod) (x : AddCircle (p : �
   rw [SmoothBundleForm.eval₂_apply, coe_totalForm, RoughForm.wedge_apply_one_one, hη, hp,
     zero_mul, sub_zero]
 
-/-- **The total form in normalized coordinates.** Read through the normalization
-`N : C → ℝ_{>0} × AddCircle 1`, whose tangent spaces are `ℝ × ℝ`, the total form `dp ∧ η` at a
-point of period `p` is `p` times the coordinate area form: it pairs `v` and `w` to
-`p * (a.1 * b.2 - b.1 * a.2)`, where `a = dN(v)` and `b = dN(w)`. -/
+/-- *The total form in normalized coordinates.* Read through the normalization
+$`N : C \to \mathbb{R}_{>0} \times \operatorname{AddCircle}(1)`, whose tangent spaces are
+$`\mathbb{R} \times \mathbb{R}`, the total form $`dp \land \eta` at a point of period $`p` is $`p`
+times the coordinate area form: it pairs {lean}`v` and {lean}`w` to $`p \cdot (a_1 b_2 - b_1 a_2)`,
+where $`a = \operatorname{dN}(v)` and $`b = \operatorname{dN}(w)`. -/
 theorem eval₂_totalForm_eq_mul (n : ℕ∞ω) (z : CircleFamily)
     (v w : TangentSpace (𝓘(ℝ).prod 𝓘(ℝ)) z) :
     SmoothBundleForm.eval₂ totalForm z v w =

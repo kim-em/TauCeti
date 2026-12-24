@@ -9,54 +9,59 @@ public import TauCeti.Geometry.Manifold.ContMDiff.Defs
 public import TauCeti.Geometry.Manifold.DifferentialForm.Flow.Family
 public import TauCeti.Geometry.Manifold.DifferentialForm.Pullback.Contraction
 public import TauCeti.Geometry.Manifold.MFDeriv.Curve
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The derivative of pullbacks along a family of maps
 
-Let `p : ℝ → M → N` be a family of maps, jointly `C²` in the time `u` and the point `y`, and
-write `V_t y = ∂_u p u y |_{u = t}` for its velocity at time `t`, a section of the pullback
-bundle `p_t^* TN` (`Manifold.curveVelocity`). For a `C¹` form `ω` on `N`, the pullbacks
-`p_u^* ω` vary differentiably with `u`, and their velocity is given by **Cartan's formula for a
-moving map**:
+Let $`p : \mathbb{R} \to M \to N` be a family of maps, jointly $`C^2` in the time $`u` and the point
+$`y`, and write $`V_t(y) = \partial_u p(u, y) |_{u = t}` for its velocity at time $`t`, a section of
+the pullback bundle $`p_t^* TN`
+({name (full := TauCeti.Manifold.curveVelocity)}`Manifold.curveVelocity`). For a $`C^1` form
+$`\omega` on $`N`, the pullbacks $`p_u^* \omega` vary differentiably with $`u`, and their velocity
+is given by *Cartan's formula for a moving map*:
 
-`∂_u (p_u^* ω) |_{u = t} = d (C_(p_t, V_t) ω) + C_(p_t, V_t) (dω)`
+$`\partial_u (p_u^* \omega) |_{u = t} = d(C_{p_t, V_t} \omega) + C_{p_t, V_t} (d\omega)`
 
-(`TauCeti.hasDerivAt_mpullback_family`), where `C_(p, V)` is the contraction along a map
-(`TauCeti.contractionAlongMap`). In degree zero the first term is absent:
-`∂_u (p_u^* f) |_{u = t} = C_(p_t, V_t) (df)` (`TauCeti.hasDerivAt_mpullback_family_zero`), and
-the formula is the chain rule.
-No invertibility of the maps `p_u` is needed, and the section `V_t` need not come from a vector
-field on `N`. When it does, as for the maps of a flow, `V_t = X ∘ p_t`, the contraction is
-`p_t^* (ι_X ω)` (`TauCeti.contractionAlongMap_eq_mpullback_interior`), and the formula is the
-pullback of Cartan's formula `L_X = d ι_X + ι_X d`.
+({forward}`TauCeti.hasDerivAt_mpullback_family`), where $`C_{p, V}` is the contraction along a map
+({name}`TauCeti.contractionAlongMap`). In degree zero the first term is absent:
+$`\partial_u (p_u^* f) |_{u = t} = C_{p_t, V_t} (df)`
+({forward}`TauCeti.hasDerivAt_mpullback_family_zero`), and the formula is the chain rule. No
+invertibility of the maps $`p_u` is needed, and the section $`V_t` need not come from a vector field
+on $`N`. When it does, as for the maps of a flow, $`V_t = X \circ p_t`, the contraction is
+$`p_t^* (\iota_X \omega)` ({name}`TauCeti.contractionAlongMap_eq_mpullback_interior`), and the
+formula is the pullback of Cartan's formula $`L_X = d \iota_X + \iota_X d`.
 
-The proof reads the family as the single map `P (u, y) = p u y` on `ℝ × M`, so that
-`p_u^* ω = ι_u^* (P^* ω)` for the slice inclusions `ι_u y = (u, y)`. The velocity of the slices
-of a form on `ℝ × M` is the slice of its Lie derivative along the unit time field `∂_t`
-(`TauCeti.hasDerivAt_mpullback_prodMk`); Cartan's formula on `ℝ × M` splits that Lie derivative
-as `d (ι_{∂_t} P^* ω) + ι_{∂_t} (P^* dω)`, and the slices of the contraction `ι_{∂_t} P^* ω` are
-the contractions along `p_t` and its velocity
-(`TauCeti.mpullback_prodMk_interior_mpullback_apply`).
+The proof reads the family as the single map $`P(u, y) = p(u, y)` on $`\mathbb{R} \times M`, so that
+$`p_u^* \omega = \iota_u^* (P^* \omega)` for the slice inclusions $`\iota_u y = (u, y)`. The
+velocity of the slices of a form on $`\mathbb{R} \times M` is the slice of its Lie derivative along
+the unit time field $`\partial_t` ({name}`TauCeti.hasDerivAt_mpullback_prodMk`); Cartan's formula on
+$`\mathbb{R} \times M` splits that Lie derivative as
+$`d(\iota_{\partial_t} P^* \omega) + \iota_{\partial_t} (P^* d\omega)`, and the slices of the
+contraction $`\iota_{\partial_t} P^* \omega` are the contractions along $`p_t` and its velocity
+({forward}`TauCeti.mpullback_prodMk_interior_mpullback_apply`).
 
-In positive degree the source `M` is a boundaryless manifold; the degree-zero case is the chain
-rule and needs only differentiability of the curve `u ↦ p u x` and of `f`. The target `N` may have
-boundary or corners, and the coefficient space `F` need not be complete.
+In positive degree the source $`M` is a boundaryless manifold; the degree-zero case is the chain
+rule and needs only differentiability of the curve $`u \mapsto p u x` and of $`f`. The target $`N`
+may have boundary or corners, and the coefficient space $`F` need not be complete.
 
 ## Main results
 
-* `TauCeti.mpullback_prodMk_interior_mpullback_apply`: the slice at time `t` of
-  `ι_{∂_t} P^* ω` is `C_(p_t, V_t) ω`.
-* `TauCeti.hasDerivAt_mpullback_family`: Cartan's formula for a moving map,
-  `∂_t (p_t^* ω) = d (C_(p_t, V_t) ω) + C_(p_t, V_t) (dω)`.
-* `TauCeti.hasDerivAt_mpullback_family_zero`: its degree-zero case,
-  `∂_t (p_t^* f) = C_(p_t, V_t) (df)`.
+* {forward}`TauCeti.mpullback_prodMk_interior_mpullback_apply`: the slice at time $`t` of
+  $`\iota_{\partial_t} P^* \omega` is $`C_{p_t, V_t} \omega`.
+* {forward}`TauCeti.hasDerivAt_mpullback_family`: Cartan's formula for a moving map,
+  $`\partial_t (p_t^* \omega) = d(C_{p_t, V_t} \omega) + C_{p_t, V_t} (d\omega)`.
+* {forward}`TauCeti.hasDerivAt_mpullback_family_zero`: its degree-zero case,
+  $`\partial_t (p_t^* f) = C_{p_t, V_t} (df)`.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer, 2012, Chapter 22 (the
+* John M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer, 2012, Chapter 22 (the
   derivative of pullbacks along a time-dependent flow, in Moser's argument) and the proof of
   Theorem 17.10 (the homotopy operator).
-* R. Bott and L. W. Tu, *Differential Forms in Algebraic Topology*, GTM 82, §4 (the homotopy
+* R. Bott and L. W. Tu, _Differential Forms in Algebraic Topology_, GTM 82, §4 (the homotopy
   operator along a homotopy).
 -/
 
@@ -76,10 +81,10 @@ variable {E H M E' H' N F : Type*}
   [TopologicalSpace N] [ChartedSpace H' N]
   [NormedAddCommGroup F] [NormedSpace ℝ F] {k : ℕ}
 
-/-- **Slices of the time contraction of a pulled-back form.** Let `P (u, y) = p u y` be
-differentiable at `(t, y)`. The slice at time `t` of the contraction of `P^* ω` with the unit time
-field `∂_t = (1, 0)` of `ℝ × M` is, at `y`, the contraction of `ω` along `p_t` and its velocity
-`V_t z = ∂_u p u z |_{u = t}`. -/
+/-- *Slices of the time contraction of a pulled-back form.* Let $`P(u, y) = p(u, y)` be
+differentiable at $`(t, y)`. The slice at time {lean}`t` of the contraction of $`P^* \omega` with
+the unit time field $`\partial_t = (1, 0)` of $`\mathbb{R} \times M` is, at {lean}`y`, the
+contraction of {lean}`ω` along $`p_t` and its velocity $`V_t(z) = \partial_u p(u, z) |_{u = t}`. -/
 theorem mpullback_prodMk_interior_mpullback_apply {p : ℝ → M → N} {t : ℝ} {y : M}
     (hp : MDifferentiableAt (𝓘(ℝ, ℝ).prod I) I' (fun q : ℝ × M ↦ p q.1 q.2) (t, y))
     (ω : RoughForm I' N F (k + 1)) :
@@ -99,11 +104,12 @@ theorem mpullback_prodMk_interior_mpullback_apply {p : ℝ → M → N} {t : ℝ
   ext v
   simp only [contractionAlongMap_apply, Function.comp_def, hvel]
 
-/-- **Cartan's formula for a moving map in degree zero.** Let `p : ℝ → M → N` be a family of maps
-whose curve `u ↦ p u x` is differentiable at `t`, with velocity `V_t y = ∂_u p u y |_{u = t}`, and
-let `f` be a `0`-form on `N` whose function is differentiable at `p t x`. Then the pullbacks
-`p_u^* f` at `x` have velocity `∂_u (p_u^* f) |_{u = t} = C_(p_t, V_t) (df)` at `x`. This is the
-chain rule, so neither `M` nor `N` needs further regularity. -/
+/-- *Cartan's formula for a moving map in degree zero.* Let $`p : \mathbb{R} \to M \to N` be a
+family of maps whose curve $`u \mapsto p u x` is differentiable at {lean}`t`, with velocity
+$`V_t(y) = \partial_u p(u, y) |_{u = t}`, and let {lean}`f` be a $`0`-form on {lean}`N` whose
+function is differentiable at {lean}`p t x`. Then the pullbacks $`p_u^* f` at {lean}`x` have
+velocity $`\partial_u (p_u^* f) |_{u = t} = C_{p_t, V_t} (df)` at {lean}`x`. This is the chain rule,
+so neither {lean}`M` nor {lean}`N` needs further regularity. -/
 theorem hasDerivAt_mpullback_family_zero {p : ℝ → M → N} {t : ℝ} {x : M}
     (hp : MDifferentiableAt 𝓘(ℝ, ℝ) I' (fun u ↦ p u x) t) {f : RoughForm I' N F 0}
     (hf : MDifferentiableAt I' 𝓘(ℝ, F) (fun y ↦ f y 0) (p t x)) :
@@ -138,9 +144,9 @@ theorem hasDerivAt_mpullback_family_zero {p : ℝ → M → N} {t : ℝ} {x : M}
 variable [IsManifold I 2 M] [I.Boundaryless] [IsManifold I' 2 N]
 
 omit [IsManifold I' 2 N] in
-/-- The velocity of the pullbacks `p_u^* ω` is the slice of the Lie derivative of `P^* ω` along
-the unit time field, for `P (u, y) = p u y` differentiable near `(t, x)` and `P^* ω`
-differentiable at `(t, x)`. -/
+/-- The velocity of the pullbacks $`p_u^* \omega` is the slice of the Lie derivative of
+$`P^* \omega` along the unit time field, for $`P(u, y) = p(u, y)` differentiable near $`(t, x)` and
+$`P^* \omega` differentiable at $`(t, x)`. -/
 private theorem hasDerivAt_mpullback_family_mlieDerivForm {p : ℝ → M → N} {t : ℝ} {x : M}
     (hp : ∀ᶠ q in 𝓝 (t, x), MDifferentiableAt (𝓘(ℝ, ℝ).prod I) I' (fun q : ℝ × M ↦ p q.1 q.2) q)
     {ω : RoughForm I' N F k}
@@ -163,9 +169,9 @@ private theorem hasDerivAt_mpullback_family_mlieDerivForm {p : ℝ → M → N} 
       (Prod.mk u : M → ℝ × M)).mdifferentiableAt one_ne_zero) hu ω
 
 omit [I.Boundaryless] in
-/-- The slice at time `t` of the contraction of `d (P^* ω)` with the unit time field is the
-contraction of `dω` along `p_t` and its velocity, for `P (u, y) = p u y` which is `C²` at `(t, x)`
-and `ω` which is `C¹` at `p t x`. -/
+/-- The slice at time {lean}`t` of the contraction of $`d(P^* \omega)` with the unit time field is
+the contraction of $`d\omega` along $`p_t` and its velocity, for $`P(u, y) = p(u, y)` which is
+$`C^2` at $`(t, x)` and {lean}`ω` which is $`C^1` at {lean}`p t x`. -/
 private theorem mpullback_prodMk_interior_mextDeriv_mpullback_apply {p : ℝ → M → N} {t : ℝ}
     {x : M} (hp : ContMDiffAt (𝓘(ℝ, ℝ).prod I) I' 2 (fun q : ℝ × M ↦ p q.1 q.2) (t, x))
     {ω : RoughForm I' N F k}
@@ -185,14 +191,16 @@ private theorem mpullback_prodMk_interior_mextDeriv_mpullback_apply {p : ℝ →
   rw [RoughForm.interior_apply (fun _ ↦ ((1 : ℝ), (0 : E))),
     RoughForm.interior_apply (fun _ ↦ ((1 : ℝ), (0 : E))), ← hd]
 
-/-- **Cartan's formula for a moving map.** Let `p : ℝ → M → N` be a family of maps such that
-`P (u, y) = p u y` is `C²` at `(t, x)`, with velocity `V_t y = ∂_u p u y |_{u = t}` at time `t`,
-and let `ω` be a form of positive degree on `N`, `C¹` at `p t x`. Then the pullbacks `p_u^* ω` at
-`x` have velocity
+/-- *Cartan's formula for a moving map.* Let $`p : \mathbb{R} \to M \to N` be a family of maps such
+that $`P(u, y) = p(u, y)` is $`C^2` at $`(t, x)`, with velocity
+$`V_t(y) = \partial_u p(u, y) |_{u = t}` at time {lean}`t`, and let {lean}`ω` be a form of positive
+degree on {lean}`N`, $`C^1` at {lean}`p t x`. Then the pullbacks $`p_u^* \omega` at {lean}`x` have
+velocity
 
-`∂_u (p_u^* ω) |_{u = t} = d (C_(p_t, V_t) ω) + C_(p_t, V_t) (dω)`
+$`\partial_u (p_u^* \omega) |_{u = t} = d(C_{p_t, V_t} \omega) + C_{p_t, V_t} (d\omega)`
 
-at `x`, where `C_(p_t, V_t)` is the contraction along `p_t` and the section `V_t` of `p_t^* TN`. -/
+at {lean}`x`, where $`C_{p_t, V_t}` is the contraction along $`p_t` and the section $`V_t` of
+$`p_t^* TN`. -/
 theorem hasDerivAt_mpullback_family {p : ℝ → M → N} {t : ℝ} {x : M}
     (hp : ContMDiffAt (𝓘(ℝ, ℝ).prod I) I' 2 (fun q : ℝ × M ↦ p q.1 q.2) (t, x))
     {ω : RoughForm I' N F (k + 1)}

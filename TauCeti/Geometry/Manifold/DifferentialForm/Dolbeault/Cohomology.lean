@@ -8,58 +8,75 @@ module
 public import TauCeti.Geometry.Manifold.DifferentialForm.Dolbeault.Complex
 public import TauCeti.Geometry.Manifold.DifferentialForm.Dolbeault.Holomorphic
 import TauCeti.Geometry.Manifold.Complex.Compact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functoriality and degree zero of Dolbeault cohomology
 
-Let `M` be a complex manifold modelled on `𝓘(ℂ, E)` and let `F` be a complex normed space. The
-Dolbeault cohomology `H^(p,q)_∂bar(M; F)`, `TauCeti.dolbeaultCohomology E M F p q`, is the
-cohomology of the Dolbeault complex `TauCeti.dolbeaultComplex E M F p`, with the class map
-`TauCeti.dolbeaultCohomology.mk` from the `∂bar`-closed forms of type `(p,q)`.
+Let $`M` be a complex manifold modelled on $`\mathcal{I}(\mathbb{C}, E)` and let $`F` be a complex
+normed space. The Dolbeault cohomology $`H^{p,q}_{\bar\partial}(M; F)`,
+{name}`TauCeti.dolbeaultCohomology` of $`E`, $`M`, $`F`, $`p`, $`q`, is the cohomology of the
+Dolbeault complex {name}`TauCeti.dolbeaultComplex` of $`E`, $`M`, $`F`, $`p`, with the class map
+{name}`TauCeti.dolbeaultCohomology.mk` from the $`\bar\partial`-closed forms of type $`(p,q)`.
 
 A holomorphic map of complex manifolds is a smooth map of the underlying real manifolds which is
-pseudoholomorphic for their almost complex structures. Pullback along it preserves `∂bar`-closed
-and `∂bar`-exact forms of type `(p,q)`, so it induces complex-linear maps on Dolbeault cohomology,
-contravariantly functorial in the map. They are the maps induced on cohomology by the cochain
-maps `TauCeti.dolbeaultComplex.map` of Dolbeault complexes. Continuous complex-linear coefficient
-maps also induce maps on closed forms and cohomology, covariantly functorial in the coefficients
-and commuting with holomorphic pullback.
+pseudoholomorphic for their almost complex structures. Pullback along it preserves
+$`\bar\partial`-closed and $`\bar\partial`-exact forms of type $`(p,q)`, so it induces
+complex-linear maps on Dolbeault cohomology, contravariantly functorial in the map. They are the
+maps induced on cohomology by the cochain maps {name}`TauCeti.dolbeaultComplex.map` of Dolbeault
+complexes. Continuous complex-linear coefficient maps also induce maps on closed forms and
+cohomology, covariantly functorial in the coefficients and commuting with holomorphic pullback.
 
-In degree `q = 0` there are no `∂bar`-exact forms, so `H^(p,0)_∂bar(M; F)` is the space of
-`∂bar`-closed forms of type `(p,0)`, the holomorphic `p`-forms. For `p = 0` these are the
-holomorphic functions `M → F` when the model `E` is finite-dimensional and `F` is complete.
+In degree $`q = 0` there are no $`\bar\partial`-exact forms, so $`H^{p,0}_{\bar\partial}(M; F)` is
+the space of $`\bar\partial`-closed forms of type $`(p,0)`, the holomorphic $`p`-forms. For $`p = 0`
+these are the holomorphic functions $`M \to F` when the model $`E` is finite-dimensional and $`F` is
+complete.
 
 ## Main declarations
 
-* `TauCeti.Dolbeault.closedForms.mpullback`: pullback of `∂bar`-closed forms of type `(p,q)` along
-  a holomorphic map, with `mpullback_id`, `mpullback_comp` and `mpullback_mem_exactForms`.
-* `TauCeti.dolbeaultCohomology.map`: the map induced by a holomorphic map, with `map_mk`, `map_id`
-  and `map_comp`.
-* `TauCeti.dolbeaultComplex.homologyMap_map`: the map induced on cohomology by the cochain map
-  `TauCeti.dolbeaultComplex.map` of a holomorphic map is `TauCeti.dolbeaultCohomology.map`.
-* `TauCeti.Dolbeault.closedForms.mapCoeff`: coefficient change on closed forms, with identity,
-  composition, exactness preservation and compatibility with pullback.
-* `TauCeti.dolbeaultCohomology.mapCoeff`: induced coefficient change on cohomology, with
-  `mapCoeff_mk`, `mapCoeff_id`, `mapCoeff_comp` and `map_mapCoeff`.
-* `TauCeti.dolbeaultCohomology.mkZeroEquiv`: `H^(p,0)_∂bar(M; F)` is the space of `∂bar`-closed
-  forms of type `(p,0)`.
-* `TauCeti.dolbeaultCohomology.zeroZeroEquiv`: `H^(0,0)_∂bar(M; F)` is the space of holomorphic
-  functions `M → F`.
-* `TauCeti.dolbeaultCohomology.zeroZeroEquivOfCompactSpace`: on a compact connected complex
-  manifold, `H^(0,0)_∂bar(M; F)` is `F`, the space of constants.
+* {forward}`TauCeti.Dolbeault.closedForms.mpullback`: pullback of $`\bar\partial`-closed forms of
+  type $`(p,q)` along a holomorphic map, with
+  {forward (full := TauCeti.Dolbeault.closedForms.mpullback_id)}`mpullback_id`,
+  {forward (full := TauCeti.Dolbeault.closedForms.mpullback_comp)}`mpullback_comp` and
+  {forward (full := TauCeti.Dolbeault.closedForms.mpullback_mem_exactForms)}`mpullback_mem_exactForms`.
+* {forward}`TauCeti.dolbeaultCohomology.map`: the map induced by a holomorphic map, with
+  {forward (full := TauCeti.dolbeaultCohomology.map_mk)}`map_mk`,
+  {forward (full := TauCeti.dolbeaultCohomology.map_id)}`map_id` and
+  {forward (full := TauCeti.dolbeaultCohomology.map_comp)}`map_comp`.
+* {forward}`TauCeti.dolbeaultComplex.homologyMap_map`: the map induced on cohomology by the cochain
+  map {name}`TauCeti.dolbeaultComplex.map` of a holomorphic map is
+  {forward}`TauCeti.dolbeaultCohomology.map`.
+* {forward}`TauCeti.Dolbeault.closedForms.mapCoeff`: coefficient change on closed forms, with
+  identity, composition, exactness preservation and compatibility with pullback.
+* {forward}`TauCeti.dolbeaultCohomology.mapCoeff`: induced coefficient change on cohomology, with
+  {forward (full := TauCeti.dolbeaultCohomology.mapCoeff_mk)}`mapCoeff_mk`,
+  {forward (full := TauCeti.dolbeaultCohomology.mapCoeff_id)}`mapCoeff_id`,
+  {forward (full := TauCeti.dolbeaultCohomology.mapCoeff_comp)}`mapCoeff_comp` and
+  {forward (full := TauCeti.dolbeaultCohomology.map_mapCoeff)}`map_mapCoeff`.
+* {forward}`TauCeti.dolbeaultCohomology.mkZeroEquiv`: $`H^{p,0}_{\bar\partial}(M; F)` is the space
+  of $`\bar\partial`-closed forms of type $`(p,0)`.
+* {forward}`TauCeti.dolbeaultCohomology.zeroZeroEquiv`: $`H^{0,0}_{\bar\partial}(M; F)` is the space
+  of holomorphic functions $`M \to F`.
+* {forward}`TauCeti.dolbeaultCohomology.zeroZeroEquivOfCompactSpace`: on a compact connected complex
+  manifold, $`H^{0,0}_{\bar\partial}(M; F)` is $`F`, the space of constants.
 
 ## Implementation notes
 
 The map induced by a holomorphic map descends pullback of closed forms along the surjective class
-map with `LinearMap.liftOfSurjective`, as `TauCeti.deRhamCohomology.map` in
-`TauCeti.Geometry.Manifold.DeRham.Map`. The comparison `TauCeti.dolbeaultComplex.homologyMap_map`
-likewise follows `TauCeti.deRhamComplex.homologyMap_map` in the same file.
+map with {name}`LinearMap.liftOfSurjective`, as
+{name (scope := "TauCeti.Geometry.Manifold.DeRham.Map")}`TauCeti.deRhamCohomology.map` in
+{module -checked}`TauCeti.Geometry.Manifold.DeRham.Map`. The comparison
+{forward}`TauCeti.dolbeaultComplex.homologyMap_map` likewise follows
+{name (scope := "TauCeti.Geometry.Manifold.DeRham.Map")}`TauCeti.deRhamComplex.homologyMap_map` in
+the same file.
 
 ## References
 
-* Daniel Huybrechts, *Complex Geometry: An Introduction*, Universitext, Springer, 2005,
+* Daniel Huybrechts, _Complex Geometry: An Introduction_, Universitext, Springer, 2005,
   Section 2.6.
-* P. Griffiths and J. Harris, *Principles of Algebraic Geometry*, Chapter 0, §2.
+* P. Griffiths and J. Harris, _Principles of Algebraic Geometry_, Chapter 0, §2.
 -/
 
 public section
@@ -76,26 +93,28 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℂ, E) ∞ M]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F]
 
-/-! ### Holomorphic `p`-forms -/
+/-! ### Holomorphic $`p`-forms -/
 
 namespace dolbeaultCohomology
 
-/-- **`H^(p,0)` is the space of holomorphic `p`-forms.** The class map identifies the
-`∂bar`-closed forms of type `(p,0)` with the Dolbeault cohomology `H^(p,0)_∂bar(M; F)`. -/
+/-- *$`H^{p,0}` is the space of holomorphic {lean}`p`-forms.* The class map identifies the
+$`\bar\partial`-closed forms of type $`(p,0)` with the Dolbeault cohomology
+$`H^{p,0}_{\bar\partial}(M; F)`. -/
 def mkZeroEquiv (p : ℕ) : closedForms E M F p 0 ≃ₗ[ℂ] dolbeaultCohomology E M F p 0 :=
   LinearEquiv.ofBijective (mk p 0)
     ⟨LinearMap.ker_eq_bot.1 <| by
       rw [ker_mk, exactForms_zero, Submodule.comap_bot, Submodule.ker_subtype],
       mk_surjective p 0⟩
 
-/-- The identification of `H^(p,0)` with the `∂bar`-closed forms of type `(p,0)` is the class
-map. -/
+/-- The identification of $`H^{p,0}` with the $`\bar\partial`-closed forms of type $`(p,0)` is the
+class map. -/
 @[simp]
 theorem mkZeroEquiv_apply (p : ℕ) (φ : closedForms E M F p 0) : mkZeroEquiv p φ = mk p 0 φ :=
   (rfl)
 
 variable (E M F) in
-/-- The `∂bar`-closed forms of type `(0,0)` are the smooth functions killed by `∂bar`. -/
+/-- The $`\bar\partial`-closed forms of type $`(0,0)` are the smooth functions killed by
+$`\bar\partial`. -/
 private def closedFormsZeroZeroEquiv :
     closedForms E M F 0 0 ≃ₗ[ℂ] LinearMap.ker ((ofComplexManifold E M).delBar (F := F) (k := 0))
     where
@@ -110,13 +129,14 @@ private def closedFormsZeroZeroEquiv :
 variable [FiniteDimensional ℂ E] [CompleteSpace F]
 
 variable (E M F) in
-/-- **`H^(0,0)` is the space of holomorphic functions.** On a complex manifold with
-finite-dimensional model, the Dolbeault cohomology `H^(0,0)_∂bar(M; F)` is the space of holomorphic
-functions `M → F`, the complex `C^∞` maps. -/
+/-- *$`H^{0,0}` is the space of holomorphic functions.* On a complex manifold with
+finite-dimensional model, the Dolbeault cohomology $`H^{0,0}_{\bar\partial}(M; F)` is the space of
+holomorphic functions $`M \to F`, the complex $`C^{\infty}` maps. -/
 def zeroZeroEquiv : dolbeaultCohomology E M F 0 0 ≃ₗ[ℂ] C^∞⟮𝓘(ℂ, E), M; 𝓘(ℂ, F), F⟯ :=
   (mkZeroEquiv 0).symm ≪≫ₗ closedFormsZeroZeroEquiv E M F ≪≫ₗ kerDelBarZeroEquiv E M F
 
-/-- The holomorphic function of the class of a `∂bar`-closed function is the function itself. -/
+/-- The holomorphic function of the class of a $`\bar\partial`-closed function is the function
+itself. -/
 @[simp]
 theorem zeroZeroEquiv_mk (φ : closedForms E M F 0 0) (x : M) :
     zeroZeroEquiv E M F (mk 0 0 φ) x = φ.val.val.val x 0 := by
@@ -129,21 +149,22 @@ section CompactSpace
 variable [CompactSpace M] [PreconnectedSpace M] [Nonempty M]
 
 variable (E M F) in
-/-- **`H^(0,0)` of a compact connected complex manifold is the space of constants.** The
+/-- *$`H^{0,0}` of a compact connected complex manifold is the space of constants.* The
 holomorphic functions on a compact connected complex manifold with finite-dimensional model are
-constant, so evaluation identifies `H^(0,0)_∂bar(M; F)` with `F`. -/
+constant, so evaluation identifies $`H^{0,0}_{\bar\partial}(M; F)` with {lean}`F`. -/
 def zeroZeroEquivOfCompactSpace : dolbeaultCohomology E M F 0 0 ≃ₗ[ℂ] F :=
   zeroZeroEquiv E M F ≪≫ₗ holomorphicEquivOfCompactSpace 𝓘(ℂ, E) M
 
-/-- The constant corresponding to the class of a `∂bar`-closed function on a compact connected
-complex manifold is the value of that function at any point. This is not a `simp` lemma, since the
-point `x` is free on the right. -/
+/-- The constant corresponding to the class of a $`\bar\partial`-closed function on a compact
+connected complex manifold is the value of that function at any point. This is not a {tactic}`simp`
+lemma, since the point {lean}`x` is free on the right. -/
 theorem zeroZeroEquivOfCompactSpace_mk (φ : closedForms E M F 0 0) (x : M) :
     zeroZeroEquivOfCompactSpace E M F (mk 0 0 φ) = φ.val.val.val x 0 := by
   rw [← zeroZeroEquiv_mk, zeroZeroEquivOfCompactSpace, LinearEquiv.trans_apply,
     holomorphicEquivOfCompactSpace_apply _ x]
 
-/-- The class corresponding to a vector `c` is the class of the constant function `c`. -/
+/-- The class corresponding to a vector {lean}`c` is the class of the constant function {lean}`c`.
+-/
 @[simp]
 theorem zeroZeroEquiv_zeroZeroEquivOfCompactSpace_symm_apply (c : F) (x : M) :
     zeroZeroEquiv E M F ((zeroZeroEquivOfCompactSpace E M F).symm c) x = c := by
@@ -165,8 +186,8 @@ variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℂ E']
 
 namespace Dolbeault.closedForms
 
-/-- Pullback of `∂bar`-closed forms of type `(p,q)` along a holomorphic map `f`, given as a smooth
-map of the underlying real manifolds whose differential is complex-linear. -/
+/-- Pullback of $`\bar\partial`-closed forms of type $`(p,q)` along a holomorphic map {lean}`f`,
+given as a smooth map of the underlying real manifolds whose differential is complex-linear. -/
 def mpullback {f : M → M'} (hf : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, E') ∞ f)
     (hJ : IsPseudoholomorphic (ofComplexManifold E M) (ofComplexManifold E' M') f) (p q : ℕ) :
     closedForms E' M' F p q →ₗ[ℂ] closedForms E M F p q :=
@@ -174,7 +195,7 @@ def mpullback {f : M → M'} (hf : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, E') ∞ f)
     rw [mem_closedForms, coe_mpullbackType, ← mpullback_delBar _ hf hJ,
       (mem_closedForms p q φ).1 hφ, map_zero]
 
-/-- The underlying smooth form of the pullback of a `∂bar`-closed form is its pullback. -/
+/-- The underlying smooth form of the pullback of a $`\bar\partial`-closed form is its pullback. -/
 @[simp]
 theorem coe_mpullback {f : M → M'} (hf : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, E') ∞ f)
     (hJ : IsPseudoholomorphic (ofComplexManifold E M) (ofComplexManifold E' M') f) (p q : ℕ)
@@ -182,14 +203,14 @@ theorem coe_mpullback {f : M → M'} (hf : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, E') 
     (mpullback hf hJ p q φ).val.val = SmoothForm.mpullback f hf φ.val.val :=
   coe_mpullbackType hf hJ p q φ.val
 
-/-- Pullback of `∂bar`-closed forms along the identity is the identity. -/
+/-- Pullback of $`\bar\partial`-closed forms along the identity is the identity. -/
 @[simp]
 theorem mpullback_id (p q : ℕ) :
     mpullback (F := F) (f := id) contMDiff_id (isPseudoholomorphic_id (ofComplexManifold E M))
       p q = LinearMap.id :=
   LinearMap.ext fun φ ↦ Subtype.ext <| LinearMap.congr_fun (mpullbackType_id _ p q) φ.val
 
-/-- Pullback of `∂bar`-closed forms reverses composition. -/
+/-- Pullback of $`\bar\partial`-closed forms reverses composition. -/
 theorem mpullback_comp {f : M → M'} {g : M' → M''} (hf : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, E') ∞ f)
     (hJ : IsPseudoholomorphic (ofComplexManifold E M) (ofComplexManifold E' M') f)
     (hg : ContMDiff 𝓘(ℝ, E') 𝓘(ℝ, E'') ∞ g)
@@ -200,7 +221,7 @@ theorem mpullback_comp {f : M → M'} {g : M' → M''} (hf : ContMDiff 𝓘(ℝ,
   LinearMap.ext fun φ ↦ Subtype.ext <|
     LinearMap.congr_fun (mpullbackType_comp hf hJ hg hJ' p q) φ.val
 
-/-- Pullback along a holomorphic map preserves `∂bar`-exact forms. -/
+/-- Pullback along a holomorphic map preserves $`\bar\partial`-exact forms. -/
 theorem mpullback_mem_exactForms {f : M → M'} (hf : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, E') ∞ f)
     (hJ : IsPseudoholomorphic (ofComplexManifold E M) (ofComplexManifold E' M') f) (p q : ℕ)
     (φ : closedForms E' M' F p q) (hφ : φ.val ∈ exactForms E' M' F p q) :
@@ -220,7 +241,7 @@ end Dolbeault.closedForms
 
 namespace dolbeaultCohomology
 
-/-- Pullback followed by the class map kills the `∂bar`-exact forms. -/
+/-- Pullback followed by the class map kills the $`\bar\partial`-exact forms. -/
 private theorem ker_mk_le_ker_mk_comp_mpullback {f : M → M'}
     (hf : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, E') ∞ f)
     (hJ : IsPseudoholomorphic (ofComplexManifold E M) (ofComplexManifold E' M') f) (p q : ℕ) :
@@ -231,9 +252,9 @@ private theorem ker_mk_le_ker_mk_comp_mpullback {f : M → M'}
   rw [LinearMap.mem_ker, LinearMap.comp_apply, mk_eq_zero_iff]
   exact closedForms.mpullback_mem_exactForms hf hJ p q φ hφ
 
-/-- The complex-linear map on Dolbeault cohomology induced by a holomorphic map `f`, given as a
-smooth map of the underlying real manifolds whose differential is complex-linear: it pulls back
-classes along `f`. -/
+/-- The complex-linear map on Dolbeault cohomology induced by a holomorphic map {lean}`f`, given as
+a smooth map of the underlying real manifolds whose differential is complex-linear: it pulls back
+classes along {lean}`f`. -/
 def map {f : M → M'} (hf : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, E') ∞ f)
     (hJ : IsPseudoholomorphic (ofComplexManifold E M) (ofComplexManifold E' M') f) (p q : ℕ) :
     dolbeaultCohomology E' M' F p q →ₗ[ℂ] dolbeaultCohomology E M F p q :=
@@ -242,8 +263,8 @@ def map {f : M → M'} (hf : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, E') ∞ f)
     (mk_surjective p q)
     ⟨(mk p q).comp (closedForms.mpullback hf hJ p q), ker_mk_le_ker_mk_comp_mpullback hf hJ p q⟩
 
-/-- The map induced by a holomorphic map sends the class of a `∂bar`-closed form to the class of
-its pullback. -/
+/-- The map induced by a holomorphic map sends the class of a $`\bar\partial`-closed form to the
+class of its pullback. -/
 @[simp]
 theorem map_mk {f : M → M'} (hf : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, E') ∞ f)
     (hJ : IsPseudoholomorphic (ofComplexManifold E M) (ofComplexManifold E' M') f) (p q : ℕ)

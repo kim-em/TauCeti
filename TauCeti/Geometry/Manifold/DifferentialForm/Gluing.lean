@@ -11,65 +11,72 @@ public import TauCeti.Geometry.Manifold.DifferentialForm.Pullback.Descent
 public import TauCeti.Geometry.Manifold.DifferentialForm.Pullback.LocalDiffeomorph
 public import TauCeti.Geometry.Manifold.DifferentialForm.Pullback.PartialDiffeomorph
 public import TauCeti.Geometry.Manifold.Gluing.PartialDiffeomorph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gluing differential forms along a partial diffeomorphism
 
-Let `Φ : Y ⇀ X` be a partial diffeomorphism between manifolds modelled on the same space, from an
-open subset of `Y` onto an open subset of `X`, and let `Z` be the gluing of `X` and `Y` along `Φ`
-(`OpenPartialHomeomorph.glueData`), with its canonical open embeddings `ι_X : X → Z` and
-`ι_Y : Y → Z`. Give `Z` a manifold structure for which `ι_X` and `ι_Y` are local diffeomorphisms,
-for instance the glued atlas (`PartialDiffeomorph.isLocalDiffeomorph_glueInl`,
-`PartialDiffeomorph.isLocalDiffeomorph_glueInr`).
+Let $`\Phi : Y \rightharpoonup X` be a partial diffeomorphism between manifolds modelled on the same
+space, from an open subset of $`Y` onto an open subset of $`X`, and let $`Z` be the gluing of $`X`
+and $`Y` along $`\Phi` ({name}`OpenPartialHomeomorph.glueData`), with its canonical open embeddings
+$`\iota_X : X \to Z` and $`\iota_Y : Y \to Z`. Give $`Z` a manifold structure for which $`\iota_X`
+and $`\iota_Y` are local diffeomorphisms, for instance the glued atlas
+({name}`PartialDiffeomorph.isLocalDiffeomorph_glueInl`,
+{name}`PartialDiffeomorph.isLocalDiffeomorph_glueInr`).
 
-A form `α` on `X` and a form `β` on `Y` that agree on the overlap, `Φ^* α = β` on the source of
-`Φ`, glue to a unique form on `Z` restricting to `α` on `X` and to `β` on `Y`
-(`PartialDiffeomorph.glueRoughForm`). At a point of `ι_X(X)` it is `α` read through the inverse of
-the derivative of `ι_X` (`TauCeti.RoughForm.descendedForm`), and elsewhere it is `β` read through
-the inverse of the derivative of `ι_Y`. Its pullbacks along the two embeddings are `α` and `β`
-(`PartialDiffeomorph.mpullback_glueInl_glueRoughForm`,
-`PartialDiffeomorph.mpullback_glueInr_glueRoughForm`), and a form on `Z` is determined by these
-two pullbacks (`PartialDiffeomorph.roughForm_ext`). Smoothness is local, and `ι_X` and `ι_Y` are
-local diffeomorphisms, so the glued form of two smooth forms is smooth
-(`PartialDiffeomorph.glueForm`). It commutes with the exterior derivative
-(`PartialDiffeomorph.mextDerivₗ_glueForm`), and it is closed exactly when both forms are
-(`PartialDiffeomorph.isClosed_glueForm_iff`).
+A form $`\alpha` on $`X` and a form $`\beta` on $`Y` that agree on the overlap,
+$`\Phi^* \alpha = \beta` on the source of $`\Phi`, glue to a unique form on $`Z` restricting to
+$`\alpha` on $`X` and to $`\beta` on $`Y` ({forward}`PartialDiffeomorph.glueRoughForm`). At a point
+of $`\iota_X(X)` it is $`\alpha` read through the inverse of the derivative of $`\iota_X`
+({name}`TauCeti.RoughForm.descendedForm`), and elsewhere it is $`\beta` read through the inverse of
+the derivative of $`\iota_Y`. Its pullbacks along the two embeddings are $`\alpha` and $`\beta`
+({forward}`PartialDiffeomorph.mpullback_glueInl_glueRoughForm`,
+{forward}`PartialDiffeomorph.mpullback_glueInr_glueRoughForm`), and a form on $`Z` is determined by
+these two pullbacks ({forward}`PartialDiffeomorph.roughForm_ext`). Smoothness is local, and
+$`\iota_X` and $`\iota_Y` are local diffeomorphisms, so the glued form of two smooth forms is smooth
+({forward}`PartialDiffeomorph.glueForm`). It commutes with the exterior derivative
+({forward}`PartialDiffeomorph.mextDerivₗ_glueForm`), and it is closed exactly when both forms are
+({forward}`PartialDiffeomorph.isClosed_glueForm_iff`).
 
-The intended application is the completion `W ∪ ([1, ∞) × ∂W)` of a Liouville domain `W`,
-glued from the interior of `W` and the cylinder `ℝ × ∂W` along the Liouville flow of the boundary,
-once the two are modelled on the same space. In the coordinate `t = log r`, the Liouville flow
-pulls the primitive `λ` of the domain back to the symplectization form `eᵗ λ|_{∂W}`
-(`TauCeti.mpullback_flowOf_comp_apply_eq_symplectization`), so `λ` and `eᵗ λ|_{∂W}` glue to the
-primitive of the completion, which is `r λ|_{∂W}` on its cylindrical end.
+The intended application is the completion $`W \cup ([1, \infty) \times \partial W)` of a Liouville
+domain $`W`, glued from the interior of $`W` and the cylinder $`\mathbb{R} \times \partial W` along
+the Liouville flow of the boundary, once the two are modelled on the same space. In the coordinate
+$`t = \log r`, the Liouville flow pulls the primitive $`\lambda` of the domain back to the
+symplectization form $`e^t \lambda|_{\partial W}`
+({name (scope := "TauCeti.Geometry.Symplectic.Liouville.Collar.Basic")}`TauCeti.mpullback_flowOf_comp_apply_eq_symplectization`),
+so $`\lambda` and $`e^t \lambda|_{\partial W}` glue to the primitive of the completion, which is
+$`r \lambda|_{\partial W}` on its cylindrical end.
 
 ## Main definitions
 
-* `PartialDiffeomorph.glueRoughForm Φ α β`: the form on the gluing along `Φ` restricting to `α`
-  and to `β`.
-* `PartialDiffeomorph.glueForm Φ α β`: the same for smooth forms, as a smooth form.
+* {forward}`PartialDiffeomorph.glueRoughForm` Φ α β: the form on the gluing along $`\Phi`
+  restricting to $`\alpha` and to $`\beta`.
+* {forward}`PartialDiffeomorph.glueForm` Φ α β: the same for smooth forms, as a smooth form.
 
 ## Main results
 
-* `PartialDiffeomorph.mpullback_glueInl_glueRoughForm`,
-  `PartialDiffeomorph.mpullback_glueInr_glueRoughForm`: the glued form restricts to `α` and to
-  `β`.
-* `PartialDiffeomorph.mpullback_mpullback_glueInl_apply`: the restrictions of a form on the
+* {forward}`PartialDiffeomorph.mpullback_glueInl_glueRoughForm`,
+  {forward}`PartialDiffeomorph.mpullback_glueInr_glueRoughForm`: the glued form restricts to
+  $`\alpha` and to $`\beta`.
+* {forward}`PartialDiffeomorph.mpullback_mpullback_glueInl_apply`: the restrictions of a form on the
   gluing agree on the overlap.
-* `PartialDiffeomorph.roughForm_ext`, `PartialDiffeomorph.eq_glueRoughForm_iff`,
-  `PartialDiffeomorph.eq_glueForm_iff`: the glued form is the unique form with these
+* {forward}`PartialDiffeomorph.roughForm_ext`, {forward}`PartialDiffeomorph.eq_glueRoughForm_iff`,
+  {forward}`PartialDiffeomorph.eq_glueForm_iff`: the glued form is the unique form with these
   restrictions.
-* `PartialDiffeomorph.isSmoothForm_glueRoughForm`: forms of class `C^m` glue to a form of class
-  `C^m`.
-* `PartialDiffeomorph.mextDerivₗ_glueForm`: the exterior derivative of the glued form is the
-  glued form of the exterior derivatives.
-* `PartialDiffeomorph.isClosed_glueForm_iff`: the glued form is closed exactly when both forms
-  are.
+* {forward}`PartialDiffeomorph.isSmoothForm_glueRoughForm`: forms of class $`C^m` glue to a form of
+  class $`C^m`.
+* {forward}`PartialDiffeomorph.mextDerivₗ_glueForm`: the exterior derivative of the glued form is
+  the glued form of the exterior derivatives.
+* {forward}`PartialDiffeomorph.isClosed_glueForm_iff`: the glued form is closed exactly when both
+  forms are.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, second edition, Graduate Texts in
+* John M. Lee, _Introduction to Smooth Manifolds_, second edition, Graduate Texts in
   Mathematics 218, Springer, 2013, Chapter 14 (pullbacks of differential forms).
-* P. Seidel, *A biased view of symplectic cohomology*, Current Developments in Mathematics 2006,
+* P. Seidel, _A biased view of symplectic cohomology_, Current Developments in Mathematics 2006,
   §2(a) (the completion of a Liouville domain).
 -/
 
@@ -97,12 +104,13 @@ variable {n : WithTop ℕ∞} (Φ : PartialDiffeomorph I I Y X n)
   [ChartedSpace H Φ.toOpenPartialHomeomorph.glueData.toGlueData.glued]
 
 open scoped Classical in
-/-- **The form glued from `α` on `X` and `β` on `Y`** on the gluing of `X` and `Y` along `Φ`: at a
-point in the image of `X` it is `α` read through the inverse of the derivative of the canonical map
-of `X`, and elsewhere it is `β` read through the inverse of the derivative of the canonical map of
-`Y`. When `Φ^* α = β` on the source of `Φ` and the canonical maps are local diffeomorphisms, it is
-the unique form restricting to `α` on `X` and to `β` on `Y`
-(`PartialDiffeomorph.eq_glueRoughForm_iff`). -/
+/-- *The form glued from {lean}`α` on {lean}`X` and {lean}`β` on {lean}`Y`* on the gluing of
+{lean}`X` and {lean}`Y` along {lean}`Φ`: at a point in the image of {lean}`X` it is {lean}`α` read
+through the inverse of the derivative of the canonical map of {lean}`X`, and elsewhere it is
+{lean}`β` read through the inverse of the derivative of the canonical map of {lean}`Y`. When
+$`\Phi^* \alpha = \beta` on the source of {lean}`Φ` and the canonical maps are local
+diffeomorphisms, it is the unique form restricting to {lean}`α` on {lean}`X` and to {lean}`β` on
+{lean}`Y` ({forward}`PartialDiffeomorph.eq_glueRoughForm_iff`). -/
 def glueRoughForm (α : RoughForm I X F k) (β : RoughForm I Y F k) :
     RoughForm I Φ.toOpenPartialHomeomorph.glueData.toGlueData.glued F k := fun p ↦
   if p ∈ range Φ.toOpenPartialHomeomorph.glueInl then
@@ -113,22 +121,22 @@ variable {Φ}
 
 variable {α : RoughForm I X F k} {β : RoughForm I Y F k}
 
-/-- At a point in the image of `X`, the glued form is `α` read through the inverse of the
-derivative of the canonical map of `X`. -/
+/-- At a point in the image of {lean}`X`, the glued form is {lean}`α` read through the inverse of
+the derivative of the canonical map of {lean}`X`. -/
 theorem glueRoughForm_apply_of_mem_range {p : Φ.toOpenPartialHomeomorph.glueData.toGlueData.glued}
     (hp : p ∈ range Φ.toOpenPartialHomeomorph.glueInl) :
     Φ.glueRoughForm α β p = RoughForm.descendedForm I I Φ.toOpenPartialHomeomorph.glueInl α p :=
   ite_eq_left hp
 
-/-- At a point outside the image of `X`, the glued form is `β` read through the inverse of the
-derivative of the canonical map of `Y`. -/
+/-- At a point outside the image of {lean}`X`, the glued form is {lean}`β` read through the inverse
+of the derivative of the canonical map of {lean}`Y`. -/
 theorem glueRoughForm_apply_of_notMem_range
     {p : Φ.toOpenPartialHomeomorph.glueData.toGlueData.glued}
     (hp : p ∉ range Φ.toOpenPartialHomeomorph.glueInl) :
     Φ.glueRoughForm α β p = RoughForm.descendedForm I I Φ.toOpenPartialHomeomorph.glueInr β p :=
   ite_eq_right hp
 
-/-- **The glued form restricts to `α` on `X`.** -/
+/-- *The glued form restricts to {lean}`α` on {lean}`X`.* -/
 @[simp]
 theorem mpullback_glueInl_glueRoughForm
     (hl : IsLocalDiffeomorph I I n Φ.toOpenPartialHomeomorph.glueInl) (hn : n ≠ 0) :
@@ -137,8 +145,8 @@ theorem mpullback_glueInl_glueRoughForm
   rw [mpullback_apply_congr (glueRoughForm_apply_of_mem_range (mem_range_self x)),
     hl.mpullback_descendedForm_of_injective hn (isOpenEmbedding_glueInl _).injective]
 
-/-- Pullback along the canonical map of `X` followed by `Φ` is pullback along the canonical map of
-`Y`, on the source of `Φ`: the two maps agree on this open set. -/
+/-- Pullback along the canonical map of {lean}`X` followed by {lean}`Φ` is pullback along the
+canonical map of {lean}`Y`, on the source of {lean}`Φ`: the two maps agree on this open set. -/
 theorem mpullback_mpullback_glueInl_apply
     (hl : IsLocalDiffeomorph I I n Φ.toOpenPartialHomeomorph.glueInl) (hn : n ≠ 0)
     (σ : RoughForm I Φ.toOpenPartialHomeomorph.glueData.toGlueData.glued F k) {y : Y}
@@ -151,7 +159,8 @@ theorem mpullback_mpullback_glueInl_apply
   rw [← heq.mpullback_eq, mpullback_comp_at (Φ.mdifferentiableAt hn hy)
     ((hl _).mdifferentiableAt hn)]
 
-/-- **The glued form restricts to `β` on `Y`**, when `α` and `β` agree on the overlap. -/
+/-- *The glued form restricts to {lean}`β` on {lean}`Y`*, when {lean}`α` and {lean}`β` agree on the
+overlap. -/
 @[simp]
 theorem mpullback_glueInr_glueRoughForm
     (hl : IsLocalDiffeomorph I I n Φ.toOpenPartialHomeomorph.glueInl)
@@ -168,7 +177,7 @@ theorem mpullback_glueInr_glueRoughForm
     rw [mpullback_apply_congr (glueRoughForm_apply_of_notMem_range hyX),
       hr.mpullback_descendedForm_of_injective hn (isOpenEmbedding_glueInr _).injective]
 
-/-- **Forms on the gluing are determined by their restrictions** to `X` and to `Y`. -/
+/-- *Forms on the gluing are determined by their restrictions* to {lean}`X` and to {lean}`Y`. -/
 theorem roughForm_ext (hl : IsLocalDiffeomorph I I n Φ.toOpenPartialHomeomorph.glueInl)
     (hr : IsLocalDiffeomorph I I n Φ.toOpenPartialHomeomorph.glueInr) (hn : n ≠ 0)
     {σ σ' : RoughForm I Φ.toOpenPartialHomeomorph.glueData.toGlueData.glued F k}
@@ -183,7 +192,8 @@ theorem roughForm_ext (hl : IsLocalDiffeomorph I I n Φ.toOpenPartialHomeomorph.
   · exact (mpullback_apply_eq_mpullback_apply_iff (hr y |>.isInvertible_mfderiv hn).surjective).1
       (congrFun hY y)
 
-/-- **The glued form is the unique form restricting to `α` on `X` and to `β` on `Y`.** -/
+/-- *The glued form is the unique form restricting to {lean}`α` on {lean}`X` and to {lean}`β` on
+{lean}`Y`.* -/
 theorem eq_glueRoughForm_iff (hl : IsLocalDiffeomorph I I n Φ.toOpenPartialHomeomorph.glueInl)
     (hr : IsLocalDiffeomorph I I n Φ.toOpenPartialHomeomorph.glueInr) (hn : n ≠ 0)
     (hαβ : ∀ y ∈ Φ.source, mpullback I I Φ α y = β y)
@@ -196,9 +206,9 @@ theorem eq_glueRoughForm_iff (hl : IsLocalDiffeomorph I I n Φ.toOpenPartialHome
   · rw [hX, mpullback_glueInl_glueRoughForm hl hn]
   · rw [hY, mpullback_glueInr_glueRoughForm hl hr hn hαβ]
 
-/-- **Forms of class `C^m` glue to a form of class `C^m`**, for `m + 1 ≤ n`: near each point of
-the gluing, the glued form is the pullback of `α` or of `β` along a local inverse of a canonical
-map. -/
+/-- *Forms of class $`C^m` glue to a form of class $`C^m`*, for $`m + 1 \le n`: near each point of
+the gluing, the glued form is the pullback of {lean}`α` or of {lean}`β` along a local inverse of a
+canonical map. -/
 theorem isSmoothForm_glueRoughForm [IsManifold I 1 X] [IsManifold I 1 Y]
     [IsManifold I 1 Φ.toOpenPartialHomeomorph.glueData.toGlueData.glued] {m : WithTop ℕ∞}
     (hmn : m + 1 ≤ n) (hl : IsLocalDiffeomorph I I n Φ.toOpenPartialHomeomorph.glueInl)
@@ -227,9 +237,10 @@ variable (Φ : PartialDiffeomorph I I Y X ∞) [IsManifold I ∞ X] [IsManifold 
 variable [ChartedSpace H Φ.toOpenPartialHomeomorph.glueData.toGlueData.glued]
   [IsManifold I ∞ Φ.toOpenPartialHomeomorph.glueData.toGlueData.glued]
 
-/-- **The smooth form glued from `α` on `X` and `β` on `Y`**, two smooth forms that agree on the
-overlap, `Φ^* α = β` on the source of `Φ`: the unique smooth form on the gluing along `Φ`
-restricting to `α` on `X` and to `β` on `Y` (`PartialDiffeomorph.eq_glueForm_iff`). -/
+/-- *The smooth form glued from {lean}`α` on {lean}`X` and {lean}`β` on {lean}`Y`*, two smooth forms
+that agree on the overlap, $`\Phi^* \alpha = \beta` on the source of {lean}`Φ`: the unique smooth
+form on the gluing along {lean}`Φ` restricting to {lean}`α` on {lean}`X` and to {lean}`β` on
+{lean}`Y` ({forward}`PartialDiffeomorph.eq_glueForm_iff`). -/
 def glueForm (hl : IsLocalDiffeomorph I I ∞ Φ.toOpenPartialHomeomorph.glueInl)
     (hr : IsLocalDiffeomorph I I ∞ Φ.toOpenPartialHomeomorph.glueInr) (α : SmoothForm I X F k)
     (β : SmoothForm I Y F k)
@@ -247,7 +258,7 @@ variable {Φ} {hl : IsLocalDiffeomorph I I ∞ Φ.toOpenPartialHomeomorph.glueIn
 @[simp]
 theorem coe_glueForm : (Φ.glueForm hl hr α β hαβ).val = Φ.glueRoughForm α.val β.val := (rfl)
 
-/-- **The glued smooth form restricts to `α` on `X`.** -/
+/-- *The glued smooth form restricts to {lean}`α` on {lean}`X`.* -/
 @[simp]
 theorem mpullback_glueInl_glueForm :
     SmoothForm.mpullback Φ.toOpenPartialHomeomorph.glueInl hl.contMDiff
@@ -255,7 +266,7 @@ theorem mpullback_glueInl_glueForm :
   Subtype.ext <| (SmoothForm.coe_mpullback _ _ _).trans <|
     mpullback_glueInl_glueRoughForm hl (by simp)
 
-/-- **The glued smooth form restricts to `β` on `Y`.** -/
+/-- *The glued smooth form restricts to {lean}`β` on {lean}`Y`.* -/
 @[simp]
 theorem mpullback_glueInr_glueForm :
     SmoothForm.mpullback Φ.toOpenPartialHomeomorph.glueInr hr.contMDiff
@@ -263,8 +274,8 @@ theorem mpullback_glueInr_glueForm :
   Subtype.ext <| (SmoothForm.coe_mpullback _ _ _).trans <|
     mpullback_glueInr_glueRoughForm hl hr (by simp) hαβ
 
-/-- **The glued smooth form is the unique smooth form restricting to `α` on `X` and to `β` on
-`Y`.** -/
+/-- *The glued smooth form is the unique smooth form restricting to {lean}`α` on {lean}`X` and to
+{lean}`β` on {lean}`Y`.* -/
 theorem eq_glueForm_iff
     {σ : SmoothForm I Φ.toOpenPartialHomeomorph.glueData.toGlueData.glued F k} :
     σ = Φ.glueForm hl hr α β hαβ ↔
@@ -273,7 +284,7 @@ theorem eq_glueForm_iff
   rw [Subtype.ext_iff, coe_glueForm, eq_glueRoughForm_iff hl hr (by simp) hαβ, Subtype.ext_iff,
     Subtype.ext_iff, SmoothForm.coe_mpullback, SmoothForm.coe_mpullback]
 
-/-- **The exterior derivative of the glued form is the glued form of the exterior derivatives.** -/
+/-- *The exterior derivative of the glued form is the glued form of the exterior derivatives.* -/
 theorem mextDerivₗ_glueForm :
     mextDerivₗ I k (Φ.glueForm hl hr α β hαβ) =
       Φ.glueForm hl hr (mextDerivₗ I k α) (mextDerivₗ I k β)
@@ -282,7 +293,7 @@ theorem mextDerivₗ_glueForm :
     mpullback_glueInl_glueForm, mpullback_glueInr_glueForm]
   exact ⟨rfl, rfl⟩
 
-/-- **The glued form is closed exactly when both forms are closed.** -/
+/-- *The glued form is closed exactly when both forms are closed.* -/
 @[simp]
 theorem isClosed_glueForm_iff : (Φ.glueForm hl hr α β hαβ).IsClosed ↔ α.IsClosed ∧ β.IsClosed := by
   simp only [SmoothForm.isClosed_iff_mextDerivₗ_eq_zero, mextDerivₗ_glueForm]

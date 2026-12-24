@@ -9,54 +9,58 @@ public import TauCeti.Geometry.Manifold.DeRham.CompactSupport
 public import TauCeti.Geometry.Manifold.DifferentialForm.Wedge.Smooth.Pow
 import TauCeti.Geometry.Manifold.DifferentialForm.Wedge.Leibniz
 import Mathlib.LinearAlgebra.Isomorphisms
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The wedge product on de Rham cohomology
 
-By the Leibniz rule `d (φ ∧ ψ) = dφ ∧ ψ + (-1) ^ k • φ ∧ dψ`, the wedge of two closed smooth
-real-valued forms is closed, and the wedge of an exact form with a closed form, in either order,
-is exact. Hence the wedge descends to a bilinear map
-`H^k_dR(M) → H^l_dR(M) → H^(k+l)_dR(M)` on de Rham cohomology, characterized by
-`[φ] ∧ [ψ] = [φ ∧ ψ]` on classes of closed forms.
+By the Leibniz rule
+$`d(\varphi \land \psi) = d\varphi \land \psi + (-1)^k \cdot \varphi \land d\psi`, the wedge of two
+closed smooth real-valued forms is closed, and the wedge of an exact form with a closed form, in
+either order, is exact. Hence the wedge descends to a bilinear map
+$`H^k_{dR}(M) \to H^l_{dR}(M) \to H^{k+l}_{dR}(M)` on de Rham cohomology, characterized by
+$`[\varphi] \land [\psi] = [\varphi \land \psi]` on classes of closed forms.
 
-The wedge of two forms is supported in the support of each factor, so it is compactly supported
-as soon as either factor is. The same Leibniz argument then shows that the wedge of a closed form
-with a compactly supported closed form is compactly supported and closed, and is the exterior
-derivative of a compactly supported form as soon as either factor is exact (compactly supported
-exact, for the second factor). Hence the wedge also descends to a bilinear map
-`H^k_dR(M) → H^l_c(M) → H^(k+l)_c(M)` into compactly supported de Rham cohomology. Followed by
-integration, this gives the Poincaré pairing.
+The wedge of two forms is supported in the support of each factor, so it is compactly supported as
+soon as either factor is. The same Leibniz argument then shows that the wedge of a closed form with
+a compactly supported closed form is compactly supported and closed, and is the exterior derivative
+of a compactly supported form as soon as either factor is exact (compactly supported exact, for the
+second factor). Hence the wedge also descends to a bilinear map
+$`H^k_{dR}(M) \to H^l_c(M) \to H^{k+l}_c(M)` into compactly supported de Rham cohomology. Followed
+by integration, this gives the Poincaré pairing.
 
-The construction applies to manifolds of class `C²` with corners and does not require finite
+The construction applies to manifolds of class $`C^2` with corners and does not require finite
 dimensionality, separation, or completeness of the model space.
 
 ## Main declarations
 
-* `TauCeti.SmoothForm.wedge_mem_closedForms`: the wedge of closed forms is closed.
-* `TauCeti.SmoothForm.wedge_mpullback_fst_snd_mem_closedForms`: in particular so is the wedge of
-  closed forms pulled back from the two factors of a product.
-* `TauCeti.SmoothForm.wedgePow_mem_closedForms`: so is every wedge power of a closed form.
-* `TauCeti.SmoothForm.wedgePow_sub_wedgePow_mem_exactForms`: wedge powers of cohomologous closed
-  forms are cohomologous.
-* `TauCeti.SmoothForm.wedge_mem_exactForms_of_left_mem`,
-  `TauCeti.SmoothForm.wedge_mem_exactForms_of_right_mem`: the wedge of an exact form with a
+* {forward}`TauCeti.SmoothForm.wedge_mem_closedForms`: the wedge of closed forms is closed.
+* {forward}`TauCeti.SmoothForm.wedge_mpullback_fst_snd_mem_closedForms`: in particular so is the
+  wedge of closed forms pulled back from the two factors of a product.
+* {forward}`TauCeti.SmoothForm.wedgePow_mem_closedForms`: so is every wedge power of a closed form.
+* {forward}`TauCeti.SmoothForm.wedgePow_sub_wedgePow_mem_exactForms`: wedge powers of cohomologous
+  closed forms are cohomologous.
+* {forward}`TauCeti.SmoothForm.wedge_mem_exactForms_of_left_mem`,
+  {forward}`TauCeti.SmoothForm.wedge_mem_exactForms_of_right_mem`: the wedge of an exact form with a
   closed form, in either order, is exact.
-* `TauCeti.deRhamCohomology.wedge`: the wedge product on de Rham cohomology.
-* `TauCeti.deRhamCohomology.wedge_mk`: its value on classes of closed forms.
-* `TauCeti.SmoothForm.wedge_mem_compactlySupportedForms`,
-  `TauCeti.SmoothForm.wedge_mem_compactlySupportedForms_of_left_mem`: the wedge with a compactly
-  supported form, in either order, is compactly supported.
-* `TauCeti.SmoothForm.wedge_mem_compactlySupportedClosedForms`,
-  `TauCeti.SmoothForm.wedge_mem_exactCompactlySupportedForms_of_left_mem`,
-  `TauCeti.SmoothForm.wedge_mem_exactCompactlySupportedForms_of_right_mem`: the compactly
+* {forward}`TauCeti.deRhamCohomology.wedge`: the wedge product on de Rham cohomology.
+* {forward}`TauCeti.deRhamCohomology.wedge_mk`: its value on classes of closed forms.
+* {forward}`TauCeti.SmoothForm.wedge_mem_compactlySupportedForms`,
+  {forward}`TauCeti.SmoothForm.wedge_mem_compactlySupportedForms_of_left_mem`: the wedge with a
+  compactly supported form, in either order, is compactly supported.
+* {forward}`TauCeti.SmoothForm.wedge_mem_compactlySupportedClosedForms`,
+  {forward}`TauCeti.SmoothForm.wedge_mem_exactCompactlySupportedForms_of_left_mem`,
+  {forward}`TauCeti.SmoothForm.wedge_mem_exactCompactlySupportedForms_of_right_mem`: the compactly
   supported analogues.
-* `TauCeti.compactlySupportedDeRhamCohomology.wedge`: the wedge of a de Rham class with a
+* {forward}`TauCeti.compactlySupportedDeRhamCohomology.wedge`: the wedge of a de Rham class with a
   compactly supported class, with its value on classes
-  `TauCeti.compactlySupportedDeRhamCohomology.wedge_mk`.
+  {forward}`TauCeti.compactlySupportedDeRhamCohomology.wedge_mk`.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Chapter 17.
+* John M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Chapter 17.
 -/
 
 public section
@@ -74,8 +78,9 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSp
 
 namespace SmoothForm
 
-/-- A smooth form which, up to the identification of degrees `n = m + 1`, is the exterior
-derivative of a smooth `m`-form `β` has every degree-indexed property that `dβ` has. -/
+/-- A smooth form which, up to the identification of degrees $`n = m + 1`, is the exterior
+derivative of a smooth {lean}`m`-form {lean}`β` has every degree-indexed property that $`d\beta`
+has. -/
 private theorem of_apply_eq_mextDeriv {n m : ℕ} (h : n = m + 1) {φ : SmoothForm I M ℝ n}
     (β : SmoothForm I M ℝ m)
     (hφ : ∀ x (v : Fin (m + 1) → TangentSpace I x), φ.val x (v ∘ Fin.cast h) = mextDeriv β.val x v)
@@ -86,8 +91,8 @@ private theorem of_apply_eq_mextDeriv {n m : ℕ} (h : n = m + 1) {φ : SmoothFo
   ext v
   simpa [Fin.cast_eq_self] using hφ x v
 
-/-- A smooth form is exact when, up to the identification of degrees `n = m + 1`, it is the
-exterior derivative of a smooth `m`-form. -/
+/-- A smooth form is exact when, up to the identification of degrees $`n = m + 1`, it is the
+exterior derivative of a smooth {lean}`m`-form. -/
 private theorem mem_exactForms_of_apply_eq {n m : ℕ} (h : n = m + 1) {φ : SmoothForm I M ℝ n}
     (β : SmoothForm I M ℝ m)
     (hφ : ∀ x (v : Fin (m + 1) → TangentSpace I x), φ.val x (v ∘ Fin.cast h) = mextDeriv β.val x v)
@@ -97,8 +102,8 @@ private theorem mem_exactForms_of_apply_eq {n m : ℕ} (h : n = m + 1) {φ : Smo
     (by rw [exactForms_succ]; exact LinearMap.mem_range_self _ β)
 
 /-- A smooth form is the exterior derivative of a compactly supported form when, up to the
-identification of degrees `n = m + 1`, it is the exterior derivative of a compactly supported
-smooth `m`-form. -/
+identification of degrees $`n = m + 1`, it is the exterior derivative of a compactly supported
+smooth {lean}`m`-form. -/
 private theorem mem_exactCompactlySupportedForms_of_apply_eq {n m : ℕ} (h : n = m + 1)
     {φ : SmoothForm I M ℝ n} {β : SmoothForm I M ℝ m} (hβc : β ∈ compactlySupportedForms I M m)
     (hφ : ∀ x (v : Fin (m + 1) → TangentSpace I x), φ.val x (v ∘ Fin.cast h) = mextDeriv β.val x v)
@@ -107,11 +112,12 @@ private theorem mem_exactCompactlySupportedForms_of_apply_eq {n m : ℕ} (h : n 
   of_apply_eq_mextDeriv h β hφ (fun n φ ↦ φ ∈ exactCompactlySupportedForms I M n)
     (by rw [exactCompactlySupportedForms_succ]; exact Submodule.mem_map_of_mem hβc)
 
-/-- The Leibniz rule with a closed left factor: `d (φ ∧ β) = (-1) ^ k • φ ∧ dβ`.
+/-- The Leibniz rule with a closed left factor:
+$`d(\varphi \land \beta) = (-1)^k \cdot \varphi \land d\beta`.
 
-The right-hand side is a `(k + (l + 1))`-form while the left-hand side is a `(k + l + 1)`-form,
-so its argument is reindexed along the associativity equality `k + (l + 1) = k + l + 1`, as in
-`mextDeriv_wedge`. -/
+The right-hand side is a $`(k + (l + 1))`-form while the left-hand side is a $`(k + l + 1)`-form,
+so its argument is reindexed along the associativity equality $`k + (l + 1) = k + l + 1`, as in
+{name}`mextDeriv_wedge`. -/
 private theorem mextDeriv_wedge_of_left_closed {φ : SmoothForm I M ℝ k}
     (hφ : mextDeriv φ.val = 0) (β : SmoothForm I M ℝ l) (x : M)
     (v : Fin (k + l + 1) → TangentSpace I x) :
@@ -189,8 +195,9 @@ theorem wedge_mem_exactForms_of_right_mem {φ : SmoothForm I M ℝ k} {ψ : Smoo
     refine mem_exactForms_of_apply_eq rfl ((-1 : ℝ) ^ k • wedge φ β) fun x v ↦ ?_
     simp [mextDeriv_wedge_of_left_closed hφ, ← mul_assoc, ← mul_pow]
 
-/-- Wedge powers of cohomologous closed forms are cohomologous: if `φ` is closed and `φ - ψ` is
-exact (so `ψ` is closed too), then `φ ^ m - ψ ^ m` is exact for every `m`. -/
+/-- Wedge powers of cohomologous closed forms are cohomologous: if {lean}`φ` is closed and
+$`\varphi - \psi` is exact (so {lean}`ψ` is closed too), then $`\varphi^m - \psi^m` is exact for
+every {lean}`m`. -/
 theorem wedgePow_sub_wedgePow_mem_exactForms {φ ψ : SmoothForm I M ℝ k}
     (hφ : φ ∈ closedForms I M k) (h : φ - ψ ∈ exactForms I M k) :
     ∀ m, φ.wedgePow m - ψ.wedgePow m ∈ exactForms I M (k * m)
@@ -347,7 +354,7 @@ private theorem ker_mk_le_ker_wedgeClassRight_flip (k l : ℕ) :
   exact SmoothForm.wedge_mem_exactForms_of_left_mem hφ ψ.property
 
 variable (I M) in
-/-- The wedge product on de Rham cohomology, `H^k_dR(M) → H^l_dR(M) → H^(k+l)_dR(M)`,
+/-- The wedge product on de Rham cohomology, $`H^k_{dR}(M) \to H^l_{dR}(M) \to H^{k+l}_{dR}(M)`,
 induced by the wedge of closed smooth forms. -/
 def wedge (k l : ℕ) :
     deRhamCohomology I M k →ₗ[ℝ] deRhamCohomology I M l →ₗ[ℝ] deRhamCohomology I M (k + l) :=
@@ -438,7 +445,7 @@ private theorem ker_mk_le_ker_wedgeClassRight_flip (k l : ℕ) :
   exact SmoothForm.wedge_mem_exactCompactlySupportedForms_of_left_mem hφ ψ.property
 
 variable (I M) in
-/-- The wedge product `H^k_dR(M) → H^l_c(M) → H^(k+l)_c(M)` of a de Rham class with a
+/-- The wedge product $`H^k_{dR}(M) \to H^l_c(M) \to H^{k+l}_c(M)` of a de Rham class with a
 compactly supported class, induced by the wedge of a closed smooth form with a compactly
 supported closed smooth form. -/
 def wedge (k l : ℕ) :

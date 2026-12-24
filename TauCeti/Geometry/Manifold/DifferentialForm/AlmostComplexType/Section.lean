@@ -8,27 +8,30 @@ module
 public import TauCeti.Geometry.Manifold.DifferentialForm.AlmostComplexType
 public import TauCeti.Geometry.Manifold.DifferentialOperator.Section
 public import TauCeti.Geometry.Symplectic.Transport
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The almost complex structure of one-forms on smooth sections
 
-Let `J` be a smooth almost complex structure on a manifold `M`. The almost complex structure `J₁`
-of smooth real one-forms, `(J₁ a)_x(v) = -a_x(J_x v)`
-(`TauCeti.SmoothAlmostComplexStructure.covectorComplexStructure`), is read here on the smooth
-sections of the bundle `Λ¹ T*M`. It acts pointwise, so it commutes with multiplication by smooth
-functions and is a differential operator of order `0`, a bundle map.
+Let $`J` be a smooth almost complex structure on a manifold $`M`. The almost complex structure
+$`J_1` of smooth real one-forms, $`(J_1 a)_x(v) = -a_x(J_x v)`
+({name}`TauCeti.SmoothAlmostComplexStructure.covectorComplexStructure`), is read here on the smooth
+sections of the bundle $`\Lambda^1(T)\cdot M`. It acts pointwise, so it commutes with multiplication
+by smooth functions and is a differential operator of order $`0`, a bundle map.
 
 ## Main definitions
 
-* `TauCeti.SmoothAlmostComplexStructure.covectorSectionComplexStructure`: `J₁` on smooth sections
-  of `Λ¹ T*M`.
+* {forward}`TauCeti.SmoothAlmostComplexStructure.covectorSectionComplexStructure`: $`J_1` on smooth
+  sections of $`\Lambda^1(T)\cdot M`.
 
 ## Main results
 
-* `TauCeti.SmoothAlmostComplexStructure.covectorSectionComplexStructure_apply_apply`: `J₁` acts at
-  every point by `a ↦ -a ∘ J_x`.
-* `covectorSectionComplexStructure_mem_differentialOperators_zero`: `J₁` is a differential operator
-  of order `0`.
+* {forward}`TauCeti.SmoothAlmostComplexStructure.covectorSectionComplexStructure_apply_apply`:
+  $`J_1` acts at every point by $`a \mapsto -a \circ J_x`.
+* {forward (full := TauCeti.SmoothAlmostComplexStructure.covectorSectionComplexStructure_mem_differentialOperators_zero)}`covectorSectionComplexStructure_mem_differentialOperators_zero`:
+  $`J_1` is a differential operator of order $`0`.
 -/
 
 public section
@@ -45,16 +48,17 @@ namespace TauCeti.SmoothAlmostComplexStructure
 
 variable (J : SmoothAlmostComplexStructure I M)
 
-/-- **The almost complex structure `J₁` of one-forms on smooth sections** of `Λ¹ T*M`, given by
-`(J₁ a)_x(v) = -a_x(J_x v)` (`TauCeti.SmoothAlmostComplexStructure.covectorComplexStructure`). -/
+/-- *The almost complex structure $`J_1` of one-forms on smooth sections* of $`\Lambda^1(T)\cdot M`,
+given by $`(J_1 a)_x(v) = -a_x(J_x v)`
+({name}`TauCeti.SmoothAlmostComplexStructure.covectorComplexStructure`). -/
 def covectorSectionComplexStructure :
     AlmostComplexStructure Cₛ^∞⟮I; E [⋀^Fin 1]→L[ℝ] ℝ,
       fun x : M ↦ TangentSpace I x [⋀^Fin 1]→L[ℝ] Trivial M ℝ x⟯ :=
   J.covectorComplexStructure.transport
     (SmoothBundleForm.toContMDiffSectionEquiv I ℝ (Trivial M ℝ) 1)
 
-/-- `J₁` on sections is `J₁` on forms read through the identification of smooth one-forms with
-smooth sections of `Λ¹ T*M`. -/
+/-- $`J_1` on sections is $`J_1` on forms read through the identification of smooth one-forms with
+smooth sections of $`\Lambda^1(T)\cdot M`. -/
 theorem covectorSectionComplexStructure_apply
     (s : Cₛ^∞⟮I; E [⋀^Fin 1]→L[ℝ] ℝ, fun x : M ↦ TangentSpace I x [⋀^Fin 1]→L[ℝ] Trivial M ℝ x⟯) :
     J.covectorSectionComplexStructure s =
@@ -62,7 +66,7 @@ theorem covectorSectionComplexStructure_apply
         ((SmoothBundleForm.toContMDiffSectionEquiv I ℝ (Trivial M ℝ) 1).symm s)) :=
   (rfl)
 
-/-- `J₁` on sections acts at every point by `a ↦ -a ∘ J_x`. -/
+/-- $`J_1` on sections acts at every point by $`a \mapsto -a \circ J_x`. -/
 @[simp]
 theorem covectorSectionComplexStructure_apply_apply
     (s : Cₛ^∞⟮I; E [⋀^Fin 1]→L[ℝ] ℝ, fun x : M ↦ TangentSpace I x [⋀^Fin 1]→L[ℝ] Trivial M ℝ x⟯)
@@ -73,14 +77,14 @@ theorem covectorSectionComplexStructure_apply_apply
   simp [covectorSectionComplexStructure, SmoothBundleForm.toContMDiffSectionEquiv_apply,
     SmoothBundleForm.toContMDiffSectionEquiv_symm_apply]
 
-/-- `J₁` on sections commutes with multiplication by smooth functions: it is a bundle map. -/
+/-- $`J_1` on sections commutes with multiplication by smooth functions: it is a bundle map. -/
 theorem covectorSectionComplexStructure_smul (f : C^∞⟮I, M; ℝ⟯)
     (s : Cₛ^∞⟮I; E [⋀^Fin 1]→L[ℝ] ℝ, fun x : M ↦ TangentSpace I x [⋀^Fin 1]→L[ℝ] Trivial M ℝ x⟯) :
     J.covectorSectionComplexStructure (f • s) = f • J.covectorSectionComplexStructure s := by
   ext x v
   simp
 
-/-- `J₁` on sections is a differential operator of order `0`, a bundle map. -/
+/-- $`J_1` on sections is a differential operator of order $`0`, a bundle map. -/
 theorem covectorSectionComplexStructure_mem_differentialOperators_zero :
     J.covectorSectionComplexStructure.toLinearMap ∈ differentialOperators ℝ C^∞⟮I, M; ℝ⟯
       Cₛ^∞⟮I; E [⋀^Fin 1]→L[ℝ] ℝ, fun x : M ↦ TangentSpace I x [⋀^Fin 1]→L[ℝ] Trivial M ℝ x⟯

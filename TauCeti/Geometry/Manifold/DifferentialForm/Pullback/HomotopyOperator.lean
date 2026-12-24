@@ -10,65 +10,77 @@ public import TauCeti.Geometry.Manifold.DifferentialForm.Pullback.Contraction
 public import TauCeti.Geometry.Manifold.MFDeriv.Curve
 import TauCeti.Geometry.Manifold.Instances.Icc
 import TauCeti.Geometry.Manifold.MFDeriv.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The homotopy operator along a family of maps
 
-Let `p : ℝ → M → N` be a family of maps, and write `p_t = p t` and `V_t y = ∂_u p u y |_{u = t}`
-for the velocity of the family at time `t`, a section of the pullback bundle `p_t^* TN`
-(`Manifold.curveVelocity`). For a form `ω` of degree `k + 1` on `N`, the **homotopy operator
-along `p`** (`TauCeti.familyHomotopyOperator`) is the `k`-form on `M`
+Let $`p : \mathbb{R} \to M \to N` be a family of maps, and write $`p_t = p t` and
+$`V_t(y) = \partial_u p(u)(y) |_{u = t}` for the velocity of the family at time $`t`, a section of
+the pullback bundle $`p_t^* TN`
+({name (full := TauCeti.Manifold.curveVelocity)}`Manifold.curveVelocity`). For a form $`\omega` of
+degree $`k + 1` on $`N`, the *homotopy operator along $`p`*
+({forward}`TauCeti.familyHomotopyOperator`) is the $`k`-form on $`M`
 
-`K_p ω = ∫₀¹ C_(p_t, V_t) ω dt`,
+$`K_p \omega = \int_0^1 C_{(p_t, V_t)} \omega \, dt`,
 
-the time integral of the contractions of `ω` along `p_t` and `V_t`
-(`TauCeti.contractionAlongMap`). It integrates Cartan's formula for a moving map,
-`∂_t (p_t^* ω) = d (C_(p_t, V_t) ω) + C_(p_t, V_t) (dω)` (`TauCeti.hasDerivAt_mpullback_family`),
-over the unit interval: for a family whose cylinder map `(x, t) ↦ p t x` on `M × [0, 1]` is `C²`
-and a `C¹` form `ω` with values in a Banach space,
+the time integral of the contractions of $`\omega` along $`p_t` and $`V_t`
+({name}`TauCeti.contractionAlongMap`). It integrates Cartan's formula for a moving map,
+$`\partial_t (p_t^* \omega) = d(C_{(p_t, V_t)} \omega) + C_{(p_t, V_t)}(d\omega)`
+({name (scope := "TauCeti.Geometry.Manifold.DifferentialForm.Pullback.Derivative")}`TauCeti.hasDerivAt_mpullback_family`),
+over the unit interval: for a family whose cylinder map $`(x, t) \mapsto p t x` on
+$`M \times [0, 1]` is $`C^2` and a $`C^1` form $`\omega` with values in a Banach space,
 
-`p₁^* ω - p₀^* ω = d (K_p ω) + K_p (dω)`
+$`p_1^* \omega - p_0^* \omega = d(K_p \omega) + K_p(d\omega)`
 
-(`TauCeti.mextDeriv_familyHomotopyOperator_add_familyHomotopyOperator_mextDeriv`). No
-invertibility of the maps `p_t` is required, the family need not be differentiable in `t` over `ℝ`
-at the ends `t = 0, 1`, and `M` and `N` may have boundary or corners.
+({forward}`TauCeti.mextDeriv_familyHomotopyOperator_add_familyHomotopyOperator_mextDeriv`). No
+invertibility of the maps $`p_t` is required, the family need not be differentiable in $`t` over
+$`\mathbb{R}` at the ends $`t = 0, 1`, and $`M` and $`N` may have boundary or corners.
 
-The identity is not proved by integrating the derivative. Instead `K_p` is identified with the
-homotopy operator `h` of forms on the cylinder `M × [0, 1]` (`TauCeti.homotopyOperator`), applied
-to the pullback of `ω` along the cylinder map `P (x, t) = p t x`, with the manifold variable first
-and the contraction slot first: `K_p ω = h (P^* ω)`
-(`TauCeti.homotopyOperator_mpullback_eq_familyHomotopyOperator`). This rests on a description of
-`h (Φ^* ω)` at `x` for every map `Φ : M × [0, 1] → N` differentiable at the points `(x, t)`: it is
-the time integral of the contractions of `ω` along the slices `Φ (·, t)` and the sections `dΦ (∂ₜ)`
-(`TauCeti.homotopyOperator_mpullback_apply_eq_integral_contractionAlongMap`). Through this
+The identity is not proved by integrating the derivative. Instead $`K_p` is identified with the
+homotopy operator $`h` of forms on the cylinder $`M \times [0, 1]`
+({name}`TauCeti.homotopyOperator`), applied to the pullback of $`\omega` along the cylinder map
+$`P(x, t) = p(t)(x)`, with the manifold variable first and the contraction slot first:
+$`K_p \omega = h(P^* \omega)`
+({forward}`TauCeti.homotopyOperator_mpullback_eq_familyHomotopyOperator`). This rests on a
+description of $`h(\Phi^* \omega)` at $`x` for every map $`\Phi : M \times [0, 1] \to N`
+differentiable at the points $`(x, t)`: it is the time integral of the contractions of $`\omega`
+along the slices $`\Phi (\cdot, t)` and the sections $`d\Phi(\partial_t)`
+({forward}`TauCeti.homotopyOperator_mpullback_apply_eq_integral_contractionAlongMap`). Through this
 identification, the homotopy formula, its corollary for closed forms, its degree-zero case, the
-preservation of `C^r` regularity and naturality transfer from `h` to `K_p`.
+preservation of $`C^r` regularity and naturality transfer from $`h` to $`K_p`.
 
 ## Main definitions
 
-* `TauCeti.familyHomotopyOperator I I' p`: the homotopy operator `K_p` along a family of maps.
+* {forward}`TauCeti.familyHomotopyOperator` applied to $`I`, $`I'` and $`p`: the homotopy operator
+  $`K_p` along a family of maps.
 
 ## Main results
 
-* `TauCeti.homotopyOperator_mpullback_apply_eq_integral_contractionAlongMap`: for a map
-  `Φ : M × [0, 1] → N` differentiable at the points `(x, t)`, `h (Φ^* ω)` at `x` is the integral
-  of the contractions along its slices.
-* `TauCeti.homotopyOperator_mpullback_eq_familyHomotopyOperator`: `h (P^* ω) = K_p ω`.
-* `TauCeti.mextDeriv_familyHomotopyOperator_add_familyHomotopyOperator_mextDeriv`: the homotopy
-  formula `d (K_p ω) + K_p (dω) = p₁^* ω - p₀^* ω`.
-* `TauCeti.mextDeriv_familyHomotopyOperator`: for a closed form, `d (K_p ω) = p₁^* ω - p₀^* ω`.
-* `TauCeti.familyHomotopyOperator_mextDeriv_eq_sub`: in degree zero, `K_p (dθ) = p₁^* θ - p₀^* θ`.
-* `TauCeti.IsSmoothForm.familyHomotopyOperator`: `K_p` preserves `C^r` regularity.
-* `TauCeti.mpullback_familyHomotopyOperator`, `TauCeti.familyHomotopyOperator_mpullback`:
-  naturality of `K_p` in the source and in the target, `g^* (K_p ω) = K_(p_t ∘ g) ω` and
-  `K_p (q^* η) = K_(q ∘ p_t) η`.
+* {forward}`TauCeti.homotopyOperator_mpullback_apply_eq_integral_contractionAlongMap`: for a map
+  $`\Phi : M \times [0, 1] \to N` differentiable at the points $`(x, t)`, $`h(\Phi^* \omega)` at
+  $`x` is the integral of the contractions along its slices.
+* {forward}`TauCeti.homotopyOperator_mpullback_eq_familyHomotopyOperator`:
+  $`h(P^* \omega) = K_p \omega`.
+* {forward}`TauCeti.mextDeriv_familyHomotopyOperator_add_familyHomotopyOperator_mextDeriv`: the
+  homotopy formula $`d(K_p \omega) + K_p(d\omega) = p_1^* \omega - p_0^* \omega`.
+* {forward}`TauCeti.mextDeriv_familyHomotopyOperator`: for a closed form,
+  $`d(K_p \omega) = p_1^* \omega - p_0^* \omega`.
+* {forward}`TauCeti.familyHomotopyOperator_mextDeriv_eq_sub`: in degree zero,
+  $`K_p(d\theta) = p_1^* \theta - p_0^* \theta`.
+* {forward}`TauCeti.IsSmoothForm.familyHomotopyOperator`: $`K_p` preserves $`C^r` regularity.
+* {forward}`TauCeti.mpullback_familyHomotopyOperator`,
+  {forward}`TauCeti.familyHomotopyOperator_mpullback`: naturality of $`K_p` in the source and in the
+  target, $`g^*(K_p \omega) = K_{p_t \circ g} \omega` and $`K_p(q^* \eta) = K_{q \circ p_t} \eta`.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer, 2012, the proof of
+* John M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer, 2012, the proof of
   Theorem 17.10 (the homotopy operator) and Chapter 22 (the derivative of pullbacks along a
   time-dependent flow, in Moser's argument).
-* R. Bott and L. W. Tu, *Differential Forms in Algebraic Topology*, GTM 82, §4 (the homotopy
+* R. Bott and L. W. Tu, _Differential Forms in Algebraic Topology_, GTM 82, §4 (the homotopy
   operator along a homotopy).
 -/
 
@@ -90,11 +102,12 @@ variable {E H M E' H' N F : Type*}
 
 /-! ### The homotopy operator of a pullback to the cylinder -/
 
-/-- **The homotopy operator of a pulled-back form.** Let `Φ : M × [0, 1] → N` be differentiable at
-every point `(x, t)` over `x`. Then `h (Φ^* ω)` at `x` is the time integral of the contractions of
-`ω` along the slices `Φ (·, t)` and the sections `y ↦ ∂ₜ Φ (y, t)` of their pullback bundles, the
-velocities of the curves `t ↦ Φ (y, t)` in the unit tangent vector of `[0, 1]`:
-`h (Φ^* ω)_x = ∫₀¹ C_(Φ (·, t), ∂ₜ Φ) ω x dt`. -/
+/-- *The homotopy operator of a pulled-back form.* Let $`\Phi : M \times [0, 1] \to N` be
+differentiable at every point $`(x, t)` over {lean}`x`. Then $`h(\Phi^* \omega)` at {lean}`x` is the
+time integral of the contractions of {lean}`ω` along the slices $`\Phi (\cdot, t)` and the sections
+$`y \mapsto \partial_t \Phi(y, t)` of their pullback bundles, the velocities of the curves
+$`t \mapsto \Phi (y, t)` in the unit tangent vector of $`[0, 1]`:
+$`h(\Phi^* \omega)_x = \int_0^1 (C_{(\Phi(\cdot, t), \partial_t \Phi)} \omega)(x) \, dt`. -/
 theorem homotopyOperator_mpullback_apply_eq_integral_contractionAlongMap
     {Φ : M × Icc (0 : ℝ) 1 → N} {x : M} (hΦ : ∀ s, MDifferentiableAt (I.prod (𝓡∂ 1)) I' Φ (x, s))
     (ω : RoughForm I' N F (k + 1)) :
@@ -129,12 +142,13 @@ theorem homotopyOperator_mpullback_apply_eq_integral_contractionAlongMap
 
 /-! ### The homotopy operator along a family of maps -/
 
-/-- The **homotopy operator along a family of maps** `p : ℝ → M → N`: the `k`-form
-`K_p ω = ∫₀¹ C_(p_t, V_t) ω dt` on `M` built from a `(k + 1)`-form `ω` on `N`, where
-`C_(p_t, V_t)` is the contraction along `p_t = p t` and its velocity
-`V_t y = ∂_u p u y |_{u = t}`. For a family whose cylinder map `(x, t) ↦ p t x` on `M × [0, 1]`
-is `C²` and a `C¹` form with values in a Banach space, `d (K_p ω) + K_p (dω) = p₁^* ω - p₀^* ω`
-(`TauCeti.mextDeriv_familyHomotopyOperator_add_familyHomotopyOperator_mextDeriv`). -/
+/-- The *homotopy operator along a family of maps* $`p : \mathbb{R} \to M \to N`: the {lean}`k`-form
+$`K_p \omega = \int_0^1 C_{(p_t, V_t)} \omega \, dt` on {lean}`M` built from a $`(k + 1)`-form
+{lean}`ω` on {lean}`N`, where $`C_{p_t, V_t}` is the contraction along $`p_t = p t` and its velocity
+$`V_t(y) = \partial_u p(u)(y) |_{u = t}`. For a family whose cylinder map $`(x, t) \mapsto p t x` on
+$`M \times [0, 1]` is $`C^2` and a $`C^1` form with values in a Banach space,
+$`d(K_p \omega) + K_p(d\omega) = p_1^* \omega - p_0^* \omega`
+({forward}`TauCeti.mextDeriv_familyHomotopyOperator_add_familyHomotopyOperator_mextDeriv`). -/
 def familyHomotopyOperator (I : ModelWithCorners ℝ E H) (I' : ModelWithCorners ℝ E' H')
     (p : ℝ → M → N) (ω : RoughForm I' N F (k + 1)) : RoughForm I M F k :=
   fun x ↦ intervalIntegral (E := E [⋀^Fin k]→L[ℝ] F) (fun t ↦
@@ -167,11 +181,12 @@ theorem familyHomotopyOperator_smul (p : ℝ → M → N) (c : ℝ) (ω : RoughF
   simp only [map_smul, Pi.smul_apply]
   exact intervalIntegral.integral_smul (E := E [⋀^Fin k]→L[ℝ] F) (μ := volume) (a := 0) (b := 1) c _
 
-/-- **The homotopy operator along a family is a homotopy operator on the cylinder.** Let
-`p : ℝ → M → N` be a family whose cylinder map `P (x, t) = p t x` on `M × [0, 1]`, manifold variable
-first, is differentiable at every point `(x, t)` over `x`. Then `h (P^* ω)` and `K_p ω` agree at
-`x`. The curve `u ↦ p u x` need not be differentiable over `ℝ` at the ends `t = 0, 1`: the two
-integrands agree at every interior time. -/
+/-- *The homotopy operator along a family is a homotopy operator on the cylinder.* Let
+$`p : \mathbb{R} \to M \to N` be a family whose cylinder map $`P(x, t) = p(t)(x)` on
+$`M \times [0, 1]`, manifold variable first, is differentiable at every point $`(x, t)` over
+{lean}`x`. Then $`h(P^* \omega)` and $`K_p \omega` agree at {lean}`x`. The curve $`u \mapsto p u x`
+need not be differentiable over $`\mathbb{R}` at the ends $`t = 0, 1`: the two integrands agree at
+every interior time. -/
 theorem homotopyOperator_mpullback_apply_eq_familyHomotopyOperator_apply {p : ℝ → M → N} {x : M}
     (hp : ∀ s : Icc (0 : ℝ) 1,
       MDifferentiableAt (I.prod (𝓡∂ 1)) I' (fun q : M × Icc (0 : ℝ) 1 ↦ p q.2 q.1) (x, s))
@@ -213,9 +228,10 @@ theorem homotopyOperator_mpullback_apply_eq_familyHomotopyOperator_apply {p : �
   -- definition of the coercion `Subtype.val`.
   rw [hV]
 
-/-- **The homotopy operator along a family is a homotopy operator on the cylinder.** Let
-`p : ℝ → M → N` be a family whose cylinder map `P (x, t) = p t x` on `M × [0, 1]`, manifold variable
-first, is differentiable. Then `h (P^* ω) = K_p ω`. -/
+/-- *The homotopy operator along a family is a homotopy operator on the cylinder.* Let
+$`p : \mathbb{R} \to M \to N` be a family whose cylinder map $`P(x, t) = p(t)(x)` on
+$`M \times [0, 1]`, manifold variable first, is differentiable. Then $`h(P^* \omega) = K_p \omega`.
+-/
 theorem homotopyOperator_mpullback_eq_familyHomotopyOperator {p : ℝ → M → N}
     (hp : MDifferentiable (I.prod (𝓡∂ 1)) I' (fun q : M × Icc (0 : ℝ) 1 ↦ p q.2 q.1))
     (ω : RoughForm I' N F (k + 1)) :
@@ -225,7 +241,7 @@ theorem homotopyOperator_mpullback_eq_familyHomotopyOperator {p : ℝ → M → 
     (fun s ↦ hp (x, s)) ω
 
 /-- The homotopy operator along a family is additive on continuous forms, for a family whose
-cylinder map `(x, t) ↦ p t x` on `M × [0, 1]` is `C¹`. -/
+cylinder map $`(x, t) \mapsto p t x` on $`M \times [0, 1]` is $`C^1`. -/
 theorem familyHomotopyOperator_add [IsManifold I 1 M] [IsManifold I' 1 N] {p : ℝ → M → N}
     (hp : ContMDiff (I.prod (𝓡∂ 1)) I' 1 (fun q : M × Icc (0 : ℝ) 1 ↦ p q.2 q.1))
     {ω η : RoughForm I' N F (k + 1)} (hω : IsSmoothForm I' 0 ω) (hη : IsSmoothForm I' 0 η) :
@@ -238,7 +254,7 @@ theorem familyHomotopyOperator_add [IsManifold I 1 M] [IsManifold I' 1 N] {p : �
   exact homotopyOperator_add (hω.mpullback (by simpa using hp)) (hη.mpullback (by simpa using hp))
 
 /-- The homotopy operator along a family commutes with subtraction of continuous forms, for a
-family whose cylinder map `(x, t) ↦ p t x` on `M × [0, 1]` is `C¹`. -/
+family whose cylinder map $`(x, t) \mapsto p t x` on $`M \times [0, 1]` is $`C^1`. -/
 theorem familyHomotopyOperator_sub [IsManifold I 1 M] [IsManifold I' 1 N] {p : ℝ → M → N}
     (hp : ContMDiff (I.prod (𝓡∂ 1)) I' 1 (fun q : M × Icc (0 : ℝ) 1 ↦ p q.2 q.1))
     {ω η : RoughForm I' N F (k + 1)} (hω : IsSmoothForm I' 0 ω) (hη : IsSmoothForm I' 0 η) :
@@ -250,9 +266,10 @@ theorem familyHomotopyOperator_sub [IsManifold I 1 M] [IsManifold I' 1 N] {p : �
     ← homotopyOperator_mpullback_eq_familyHomotopyOperator hd, map_sub]
   exact homotopyOperator_sub (hω.mpullback (by simpa using hp)) (hη.mpullback (by simpa using hp))
 
-/-- **The homotopy operator along a family preserves regularity.** On a `C^(r + 1)` manifold `M`,
-for a family `p : ℝ → M → N` whose cylinder map `(x, t) ↦ p t x` on `M × [0, 1]` is `C^(r + 1)`,
-the homotopy operator along `p` sends `C^r` forms to `C^r` forms. -/
+/-- *The homotopy operator along a family preserves regularity.* On a $`C^{r + 1}` manifold
+{lean}`M`, for a family $`p : \mathbb{R} \to M \to N` whose cylinder map $`(x, t) \mapsto p t x` on
+$`M \times [0, 1]` is $`C^{r + 1}`, the homotopy operator along {lean}`p` sends $`C^r` forms to
+$`C^r` forms. -/
 theorem IsSmoothForm.familyHomotopyOperator {r : ℕ∞} [IsManifold I 1 M] [IsManifold I (r + 1) M]
     [IsManifold I' 1 N] {p : ℝ → M → N}
     (hp : ContMDiff (I.prod (𝓡∂ 1)) I' (r + 1) (fun q : M × Icc (0 : ℝ) 1 ↦ p q.2 q.1))
@@ -261,10 +278,10 @@ theorem IsSmoothForm.familyHomotopyOperator {r : ℕ∞} [IsManifold I 1 M] [IsM
   rw [← homotopyOperator_mpullback_eq_familyHomotopyOperator (hp.mdifferentiable (by simp))]
   exact (hω.mpullback hp).homotopyOperator
 
-/-- **Naturality of the homotopy operator along a family in the source.** For a family
-`p : ℝ → M → N` whose cylinder map `(x, t) ↦ p t x` on `M × [0, 1]` is `C¹`, a differentiable map
-`g : M'' → M` and a continuous form `ω` on `N` with values in a Banach space,
-`g^* (K_p ω) = K_(p_t ∘ g) ω`. -/
+/-- *Naturality of the homotopy operator along a family in the source.* For a family
+$`p : \mathbb{R} \to M \to N` whose cylinder map $`(x, t) \mapsto p t x` on $`M \times [0, 1]` is
+$`C^1`, a differentiable map $`g : M'' \to M` and a continuous form {lean}`ω` on {lean}`N` with
+values in a Banach space, $`g^*(K_p \omega) = K_{p_t \circ g} \omega`. -/
 theorem mpullback_familyHomotopyOperator {E'' H'' M'' : Type*} [NormedAddCommGroup E'']
     [NormedSpace ℝ E''] [TopologicalSpace H''] {I'' : ModelWithCorners ℝ E'' H''}
     [TopologicalSpace M''] [ChartedSpace H'' M''] [IsManifold I 1 M] [IsManifold I' 1 N]
@@ -281,9 +298,10 @@ theorem mpullback_familyHomotopyOperator {E'' H'' M'' : Type*} [NormedAddCommGro
       (hω.mpullback (by simpa using hp)), ← mpullback_comp hgid hd]
   exact homotopyOperator_mpullback_eq_familyHomotopyOperator (p := fun t ↦ p t ∘ g) (hd.comp hgid) ω
 
-/-- **Naturality of the homotopy operator along a family in the target.** For a family
-`p : ℝ → M → N` whose cylinder map `(x, t) ↦ p t x` on `M × [0, 1]` is differentiable and a
-differentiable map `q : N → N''`, `K_p (q^* η) = K_(q ∘ p_t) η` for every form `η` on `N''`. -/
+/-- *Naturality of the homotopy operator along a family in the target.* For a family
+$`p : \mathbb{R} \to M \to N` whose cylinder map $`(x, t) \mapsto p t x` on $`M \times [0, 1]` is
+differentiable and a differentiable map $`q : N \to N''`, $`K_p(q^* \eta) = K_{q \circ p_t} \eta`
+for every form {lean}`η` on {lean}`N''`. -/
 theorem familyHomotopyOperator_mpullback {E'' H'' N'' : Type*} [NormedAddCommGroup E'']
     [NormedSpace ℝ E''] [TopologicalSpace H''] {I'' : ModelWithCorners ℝ E'' H''}
     [TopologicalSpace N''] [ChartedSpace H'' N''] {q : N → N''} (hq : MDifferentiable I' I'' q)
@@ -297,15 +315,17 @@ theorem familyHomotopyOperator_mpullback {E'' H'' N'' : Type*} [NormedAddCommGro
 
 variable [IsManifold I 2 M] [IsManifold I' 2 N] [CompleteSpace F]
 
-/-- **The homotopy formula along a family of maps.** Let `p : ℝ → M → N` be a family of maps
-between `C²` manifolds possibly with boundary or corners, whose cylinder map `(x, t) ↦ p t x` on
-`M × [0, 1]` is `C²`. For a `C¹` form `ω` on `N` with values in a Banach space, the homotopy
-operator `K_p ω = ∫₀¹ C_(p_t, V_t) ω dt` along `p` satisfies
+/-- *The homotopy formula along a family of maps.* Let $`p : \mathbb{R} \to M \to N` be a family of
+maps between $`C^2` manifolds possibly with boundary or corners, whose cylinder map
+$`(x, t) \mapsto p t x` on $`M \times [0, 1]` is $`C^2`. For a $`C^1` form {lean}`ω` on {lean}`N`
+with values in a Banach space, the homotopy operator
+$`K_p \omega = \int_0^1 C_{(p_t, V_t)} \omega \, dt` along {lean}`p` satisfies
 
-`d (K_p ω) + K_p (dω) = p₁^* ω - p₀^* ω`.
+$`d(K_p \omega) + K_p(d\omega) = p_1^* \omega - p_0^* \omega`.
 
-This is Cartan's formula for a moving map, `∂_t (p_t^* ω) = d (C_(p_t, V_t) ω) + C_(p_t, V_t) (dω)`,
-integrated over `[0, 1]`. -/
+This is Cartan's formula for a moving map,
+$`\partial_t (p_t^* \omega) = d(C_{(p_t, V_t)} \omega) + C_{(p_t, V_t)}(d\omega)`, integrated over
+$`[0, 1]`. -/
 theorem mextDeriv_familyHomotopyOperator_add_familyHomotopyOperator_mextDeriv {p : ℝ → M → N}
     (hp : ContMDiff (I.prod (𝓡∂ 1)) I' 2 (fun q : M × Icc (0 : ℝ) 1 ↦ p q.2 q.1))
     {ω : RoughForm I' N F (k + 1)} (hω : IsSmoothForm I' 1 ω) :
@@ -315,10 +335,11 @@ theorem mextDeriv_familyHomotopyOperator_add_familyHomotopyOperator_mextDeriv {p
     ← homotopyOperator_mpullback_eq_familyHomotopyOperator (hp.mdifferentiable two_ne_zero)]
   exact mextDeriv_homotopyOperator_mpullback_add_homotopyOperator_mpullback_mextDeriv hp hω
 
-/-- **The homotopy formula along a family for closed forms.** Let `p : ℝ → M → N` be a family of
-maps between `C²` manifolds possibly with boundary or corners, whose cylinder map `(x, t) ↦ p t x`
-on `M × [0, 1]` is `C²`. For a closed `C¹` form `ω` on `N` with values in a Banach space, the
-difference of the pullbacks along the ends is exact: `d (K_p ω) = p₁^* ω - p₀^* ω`. -/
+/-- *The homotopy formula along a family for closed forms.* Let $`p : \mathbb{R} \to M \to N` be a
+family of maps between $`C^2` manifolds possibly with boundary or corners, whose cylinder map
+$`(x, t) \mapsto p t x` on $`M \times [0, 1]` is $`C^2`. For a closed $`C^1` form {lean}`ω` on
+{lean}`N` with values in a Banach space, the difference of the pullbacks along the ends is exact:
+$`d(K_p \omega) = p_1^* \omega - p_0^* \omega`. -/
 theorem mextDeriv_familyHomotopyOperator {p : ℝ → M → N}
     (hp : ContMDiff (I.prod (𝓡∂ 1)) I' 2 (fun q : M × Icc (0 : ℝ) 1 ↦ p q.2 q.1))
     {ω : RoughForm I' N F (k + 1)} (hω : IsSmoothForm I' 1 ω) (hclosed : mextDeriv ω = 0) :
@@ -327,11 +348,12 @@ theorem mextDeriv_familyHomotopyOperator {p : ℝ → M → N}
   rw [← mextDeriv_familyHomotopyOperator_add_familyHomotopyOperator_mextDeriv hp hω, hclosed,
     familyHomotopyOperator_zero, add_zero]
 
-/-- **The homotopy formula along a family in degree zero.** Let `p : ℝ → M → N` be a family of
-maps between `C²` manifolds possibly with boundary or corners, whose cylinder map `(x, t) ↦ p t x`
-on `M × [0, 1]` is `C²`. For a `C¹` function `θ` on `N`, viewed as a `0`-form with values in a
-Banach space, `K_p (dθ) = p₁^* θ - p₀^* θ`: this is the fundamental theorem of calculus along the
-curves `t ↦ p t x`. -/
+/-- *The homotopy formula along a family in degree zero.* Let $`p : \mathbb{R} \to M \to N` be a
+family of maps between $`C^2` manifolds possibly with boundary or corners, whose cylinder map
+$`(x, t) \mapsto p t x` on $`M \times [0, 1]` is $`C^2`. For a $`C^1` function {lean}`θ` on
+{lean}`N`, viewed as a $`0`-form with values in a Banach space,
+$`K_p(d\theta) = p_1^* \theta - p_0^* \theta`: this is the fundamental theorem of calculus along the
+curves $`t \mapsto p t x`. -/
 theorem familyHomotopyOperator_mextDeriv_eq_sub {p : ℝ → M → N}
     (hp : ContMDiff (I.prod (𝓡∂ 1)) I' 2 (fun q : M × Icc (0 : ℝ) 1 ↦ p q.2 q.1))
     {θ : RoughForm I' N F 0} (hθ : IsSmoothForm I' 1 θ) :

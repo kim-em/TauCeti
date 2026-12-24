@@ -6,16 +6,19 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Manifold.DifferentialForm.DegreeOne
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # One-forms in tangent coordinates
 
-A smooth one-form `α` gives at each point `x` a linear functional `α_x` on `T_x M`
-(`TauCeti.SmoothForm.degreeOneEquiv`). Read in the preferred trivialization of the tangent bundle
-at `x₀`, whose base set contains `x`, this functional is `α_x` composed with the inverse
-trivialization (`TauCeti.SmoothForm.inCoordinates_degreeOneEquiv_apply`). Coordinate expressions of
-this form are the ones whose smoothness `TauCeti.SmoothForm.contMDiff_degreeOneEquiv_comp`
-describes.
+A smooth one-form $`\alpha` gives at each point $`x` a linear functional $`\alpha_x` on $`T_x M`
+({name}`TauCeti.SmoothForm.degreeOneEquiv`). Read in the preferred trivialization of the tangent
+bundle at $`x_0`, whose base set contains $`x`, this functional is $`\alpha_x` composed with the
+inverse trivialization ({forward}`TauCeti.SmoothForm.inCoordinates_degreeOneEquiv_apply`).
+Coordinate expressions of this form are the ones whose smoothness
+{name}`TauCeti.SmoothForm.contMDiff_degreeOneEquiv_comp` describes.
 -/
 
 public section
@@ -28,8 +31,8 @@ variable {E H M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topologic
   {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I 1 M]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- In the tangent coordinates at `x₀`, a one-form at a point `x` of the base set is read through
-the inverse trivialization. -/
+/-- In the tangent coordinates at {lean}`x₀`, a one-form at a point {lean}`x` of the base set is
+read through the inverse trivialization. -/
 theorem inCoordinates_degreeOneEquiv_apply (α : SmoothForm I M F 1) {x₀ x : M}
     (hx : x ∈ (trivializationAt E (TangentSpace I) x₀).baseSet) (a : E) :
     ContinuousLinearMap.inCoordinates E (TangentSpace I) F (Trivial M F) x₀ x x₀ x

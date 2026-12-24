@@ -7,34 +7,39 @@ module
 
 public import TauCeti.AlgebraicTopology.Homotopy.Hurewicz.Absolute
 public import TauCeti.Geometry.Manifold.DifferentialForm.Integration.Sphere
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrals of closed two-forms on the second homology of a simply connected manifold
 
-Let `M` be a simply connected compact boundaryless manifold and `φ` a closed `C¹` two-form on
-`M`. The Hurewicz map `π₂(M, x) → H₂(M; ℤ)` is then an isomorphism at every base point
-(`HomotopyGroup.hurewiczAddEquiv`), so the integral of `φ` over the second homotopy group
-(`TauCeti.sphereIntegralHom`) descends to a homomorphism
-`TauCeti.homologySphereIntegralHom : H₂(M; ℤ) →+ F`. Since both the sphere integral and the
-Hurewicz map are invariant under base-point change, it agrees with the sphere integral on the
-Hurewicz class of every sphere, at every base point
-(`TauCeti.homologySphereIntegralHom_hurewiczIntHom`). For the symplectic form of a simply
-connected symplectic manifold this is the symplectic area on `H₂(M; ℤ)` together with the agreement
-`hω` under which the capped action `TauCeti.Floer.SphericalCapClass.action` is defined.
+Let $`M` be a simply connected compact boundaryless manifold and $`\varphi` a closed $`C^1` two-form
+on $`M`. The Hurewicz map $`\pi_2(M, x) \to H_2(M; \mathbb{Z})` is then an isomorphism at every base
+point ({name}`HomotopyGroup.hurewiczAddEquiv`), so the integral of $`\varphi` over the second
+homotopy group ({name}`TauCeti.sphereIntegralHom`) descends to an additive homomorphism
+{forward}`TauCeti.homologySphereIntegralHom` from $`H_2(M; \mathbb{Z})` to $`F`. Since both the
+sphere integral and the Hurewicz map are invariant under base-point change, it agrees with the
+sphere integral on the Hurewicz class of every sphere, at every base point
+({forward}`TauCeti.homologySphereIntegralHom_hurewiczIntHom`). For the symplectic form of a simply
+connected symplectic manifold this is the symplectic area on
+$`H_2(M; \mathbb{Z})` together with the agreement hypothesis under which the capped action
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.Cap.Action")}`TauCeti.Floer.SphericalCapClass.action`
+is defined.
 
 ## Main definitions
 
-* `TauCeti.homologySphereIntegralHom`: the integral of a closed `C¹` two-form on `H₂(M; ℤ)` for a
-  simply connected `M`.
+* {forward}`TauCeti.homologySphereIntegralHom`: the integral of a closed $`C^1` two-form on
+  $`H_2(M; \mathbb{Z})` for a simply connected $`M`.
 
 ## Main results
 
-* `TauCeti.homologySphereIntegralHom_hurewiczIntHom`: it agrees with the sphere integral on
+* {forward}`TauCeti.homologySphereIntegralHom_hurewiczIntHom`: it agrees with the sphere integral on
   Hurewicz classes, at every base point.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 4.2 (the Hurewicz theorem).
+* A. Hatcher, _Algebraic Topology_, Section 4.2 (the Hurewicz theorem).
 -/
 
 public section
@@ -52,18 +57,18 @@ variable {E H F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   [IsManifold I ∞ M] [CompactSpace M] [T2Space M] [SimplyConnectedSpace M]
   {φ : RoughForm I M F 2}
 
-/-- **The integral of a closed `C¹` two-form on `H₂(M; ℤ)`** for a simply connected manifold `M`:
-the sphere integral at a base point, transported along the Hurewicz isomorphism
-`π₂(M, x) ≅ H₂(M; ℤ)` (`HomotopyGroup.hurewiczLift`). It does not depend on the base point: it
-agrees with the sphere integral on the Hurewicz class of every sphere, at every base point
-(`TauCeti.homologySphereIntegralHom_hurewiczIntHom`). -/
+/-- *The integral of a closed $`C^1` two-form on $`H_2(M; \mathbb{Z})`* for a simply connected
+manifold {lean}`M`: the sphere integral at a base point, transported along the Hurewicz isomorphism
+$`\pi_2(M, x) \cong H_2(M; \mathbb{Z})` ({name}`HomotopyGroup.hurewiczLift`). It does not depend on
+the base point: it agrees with the sphere integral on the Hurewicz class of every sphere, at every
+base point ({forward}`TauCeti.homologySphereIntegralHom_hurewiczIntHom`). -/
 def homologySphereIntegralHom (hφ : IsSmoothForm I 1 φ) (hdφ : mextDeriv φ = 0) :
     ((singularHomologyFunctor (ModuleCat.{0} ℤ) 2).obj (ModuleCat.of ℤ ℤ)).obj (TopCat.of M) →+
       F :=
   hurewiczLift fun x ↦ sphereIntegralHom x hφ hdφ
 
-/-- **The integral of a closed `C¹` two-form on `H₂(M; ℤ)` is the sphere integral on Hurewicz
-classes**, at every base point. -/
+/-- *The integral of a closed $`C^1` two-form on $`H_2(M; \mathbb{Z})` is the sphere integral on
+Hurewicz classes*, at every base point. -/
 @[simp]
 theorem homologySphereIntegralHom_hurewiczIntHom (hφ : IsSmoothForm I 1 φ)
     (hdφ : mextDeriv φ = 0) (x : M) (a : Additive (π_ 2 M x)) :

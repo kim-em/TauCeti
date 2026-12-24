@@ -9,6 +9,8 @@ public import TauCeti.Geometry.Manifold.DifferentialForm.Integration.Regularity
 public import TauCeti.Geometry.Manifold.DifferentialForm.Regularity
 import TauCeti.MeasureTheory.Measure.Haar.OfBasis
 
+set_option doc.verso true
+
 /-!
 # Direct integration of zero-dimensional forms
 
@@ -29,7 +31,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Subsingleto
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I 1 M]
 
-/-- A `0`-form on a zero-dimensional manifold is integrable if and only if its topological support
+/-- A $`0`-form on a zero-dimensional manifold is integrable if and only if its topological support
 is compact. -/
 theorem integrableTopForm_iff_isCompact_tsupport_zeroDim (φ : RoughForm I M ℝ 0) :
     IntegrableTopForm φ ↔ IsCompact (_root_.tsupport (α := E [⋀^Fin 0]→L[ℝ] ℝ) φ) :=
@@ -100,7 +102,7 @@ theorem integralTopForm_ofFunction_finite_zeroDim [Fintype M]
     (fun y ↦ if y = x then g x else 0) x (hs x)
   simpa only [δ, ite_true] using h
 
-/-- On a finite zero-dimensional manifold, the top-form integral of any `0`-form is the signed sum
+/-- On a finite zero-dimensional manifold, the top-form integral of any $`0`-form is the signed sum
 of its values on the empty tangent frame. -/
 theorem integralTopForm_finite_zeroDim [Fintype M]
     (o : Manifold.Orientation I M (Fin 0)) (b : Module.Basis (Fin 0) ℝ E) (φ : RoughForm I M ℝ 0) :

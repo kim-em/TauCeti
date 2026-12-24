@@ -20,101 +20,110 @@ import TauCeti.Geometry.Manifold.ModelTransport.Boundaryless
 import TauCeti.Geometry.Manifold.ModelWithCorners.RestrictScalars.LinearEquiv
 import TauCeti.Geometry.Manifold.Orientation.Pullback
 import TauCeti.Topology.Maps.Proper.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The smooth degree is the homological degree
 
-Let `M` and `N` be `C¹` manifolds with boundaryless models `I : ModelWithCorners ℝ E H` and
-`J : ModelWithCorners ℝ F H'` over real normed spaces `E` and `F` of the same dimension `n + 1`,
-with orientations `o` of `M` and `o'` of `N` (`TauCeti.Manifold.Orientation`). Through their local
-homology generators (`TauCeti.Manifold.Orientation.toHomologicalOrientation`) these are homological
-orientations, for which a continuous map `f : M → N` has a local index at every point
-(`TauCeti.HomologicalOrientation.localIndex`) and, when it is proper and `N` is preconnected, a
-degree (`TauCeti.HomologicalOrientation.degree`) characterized by `f_*[M] = deg f • [N]` for
-compact `M` and `N`.
+Let $`M` and $`N` be $`C^1` manifolds with boundaryless models
+$`I : \operatorname{ModelWithCorners}(\mathbb{R}, E, H)` and
+$`J : \operatorname{ModelWithCorners}(\mathbb{R}, F, H')` over real normed spaces $`E` and $`F` of
+the same dimension $`n + 1`, with orientations $`o` of $`M` and $`o'` of $`N`
+({name}`TauCeti.Manifold.Orientation`). Through their local homology generators
+({name}`TauCeti.Manifold.Orientation.toHomologicalOrientation`) these are homological orientations,
+for which a continuous map $`f : M \to N` has a local index at every point
+({name}`TauCeti.HomologicalOrientation.localIndex`) and, when it is proper and $`N` is preconnected,
+a degree ({name}`TauCeti.HomologicalOrientation.degree`) characterized by
+$`f_*[M] = \deg(f) \cdot [N]` for compact $`M` and $`N`.
 
-At a point `x` where the manifold derivative of `f` is invertible, the local index of `f` is the
-orientation sign of `f` at `x` (`TauCeti.Manifold.Orientation.localIndex_toHomologicalOrientation`):
-`1` where `f` preserves the orientations and `-1` where it reverses them. Reading the preferred
-charts at `x` and `f x` in the Euclidean model `ℝⁿ⁺¹` along linear equivalences matching the
-tangent orientations, the derivative of `f` acts on the local homology of the model by the sign of
-its Jacobian (`OpenPartialHomeomorph.localHomologyMap_restrict_localOrientationOfOrientedChart`).
-Only differentiability at `x` is used; it already makes `x` isolated in its fibre
-(`TauCeti.eventually_ne_of_mfderiv_injective`).
+At a point $`x` where the manifold derivative of $`f` is invertible, the local index of $`f` is the
+orientation sign of $`f` at $`x`
+({forward}`TauCeti.Manifold.Orientation.localIndex_toHomologicalOrientation`): $`1` where $`f`
+preserves the orientations and $`-1` where it reverses them. Reading the preferred charts at $`x`
+and $`f(x)` in the Euclidean model $`\mathbb{R}^{n+1}` along linear equivalences matching the
+tangent orientations, the derivative of $`f` acts on the local homology of the model by the sign of
+its Jacobian
+({name}`OpenPartialHomeomorph.localHomologyMap_restrict_localOrientationOfOrientedChart`). Only
+differentiability at $`x` is used; it already makes $`x` isolated in its fibre
+({name}`TauCeti.eventually_ne_of_mfderiv_injective`).
 
-The fibre of a proper map over a regular value `y` is compact and, by this isolation, discrete,
-hence finite (`TauCeti.IsRegularValue.finite_preimage_of_isProperMap`). Summing over it, the
+The fibre of a proper map over a regular value $`y` is compact and, by this isolation, discrete,
+hence finite ({name}`TauCeti.IsRegularValue.finite_preimage_of_isProperMap`). Summing over it, the
 homological degree of a proper map onto a preconnected manifold is the signed count of preimages
-`TauCeti.degreeAtRegularValue o o' f y`
-(`TauCeti.Manifold.Orientation.degree_toHomologicalOrientation`). For a map between compact
-manifolds, with `N` preconnected, this reads
-`f_*[M] = (degreeAtRegularValue o o' f y) • [N]` in `Hₙ₊₁(N; ℤ)`
-(`TauCeti.Manifold.Orientation.mapFundamentalClass_eq_degreeAtRegularValue_smul`), so a degree
-computed by counting preimages with signs computes the image of the fundamental class. Because all
-results hold for arbitrary boundaryless models `I.Boundaryless` and `J.Boundaryless`, they apply
-directly to product manifolds with models such as `𝓘(ℝ, E₁).prod 𝓘(ℝ, E₂)` and
-`TauCeti.chartedSpaceProd`. When the source `(M, I)` carries an arbitrary boundaryless model on `E`
-but no charted structure on `E` itself, transporting `o` to `TauCeti.BoundarylessModel I M` gives
-`TauCeti.Manifold.Orientation.degree_toBoundarylessModel_toHomologicalOrientation` and
-`TauCeti.Manifold.Orientation.mapFundamentalClass_toBoundarylessModel_eq_degreeAtRegularValue_smul`
+{name}`TauCeti.degreeAtRegularValue` of $`o`, $`o'`, $`f` and $`y`
+({forward}`TauCeti.Manifold.Orientation.degree_toHomologicalOrientation`). For a map between compact
+manifolds, with $`N` preconnected, this reads
+$`f_*[M] = \operatorname{degreeAtRegularValue}(o, o', f, y) \cdot [N]` in $`H_{n+1}(N; \mathbb{Z})`
+({forward}`TauCeti.Manifold.Orientation.mapFundamentalClass_eq_degreeAtRegularValue_smul`), so a
+degree computed by counting preimages with signs computes the image of the fundamental class.
+Because all results hold for arbitrary boundaryless models {name}`ModelWithCorners.Boundaryless` of
+$`I` and {name}`ModelWithCorners.Boundaryless` of $`J`, they apply directly to product manifolds
+with models such as $`\mathcal{I}(\mathbb{R}, E_1) \times \mathcal{I}(\mathbb{R}, E_2)` and
+{name}`TauCeti.chartedSpaceProd`. When the source $`(M, I)` carries an arbitrary boundaryless model
+on $`E` but no charted structure on $`E` itself, transporting $`o` to
+{name}`TauCeti.BoundarylessModel` of $`I` and $`M` gives
+{forward}`TauCeti.Manifold.Orientation.degree_toBoundarylessModel_toHomologicalOrientation` and
+{forward}`TauCeti.Manifold.Orientation.mapFundamentalClass_toBoundarylessModel_eq_degreeAtRegularValue_smul`
 for the homological degree and fundamental class.
 
-The same holds for compact connected boundaryless manifolds charted only in their model spaces,
-read through copies charted in `ℝᵏ⁺¹` (`TauCeti.BoundarylessModel`) with the orientations pulled
-back along the identities. Since `TauCeti.Manifold.Orientation.toHomologicalOrientation` also
-needs charts in the normed space of the model, `o` and `o'` do not name fundamental classes here,
-and the formula is stated up to sign for any integral fundamental classes
-(`TauCeti.IsFundamentalClass`) of `M` and `N`
-(`TauCeti.Manifold.Orientation.exists_singularHomologyMap_eq_degreeAtRegularValue_smul`).
+The same holds for compact connected boundaryless manifolds charted only in their model spaces, read
+through copies charted in $`\mathbb{R}^{k+1}` ({name}`TauCeti.BoundarylessModel`) with the
+orientations pulled back along the identities. Since
+{name}`TauCeti.Manifold.Orientation.toHomologicalOrientation` also needs charts in the normed space
+of the model, $`o` and $`o'` do not name fundamental classes here, and the formula is stated up to
+sign for any integral fundamental classes ({name}`TauCeti.IsFundamentalClass`) of $`M` and $`N`
+({forward}`TauCeti.Manifold.Orientation.exists_singularHomologyMap_eq_degreeAtRegularValue_smul`).
 
-When `N` is moreover σ-compact, a proper `C¹` map has a regular value by Sard's theorem, so its
-homological degree is the mapping degree `TauCeti.degree o o' f`
-(`TauCeti.Manifold.Orientation.degree_toHomologicalOrientation_eq_degree`). For a proper smooth
-map onto a connected σ-compact manifold, the degree formula of
-`TauCeti.Geometry.Manifold.Degree.Global` then computes the integrals of pulled-back compactly
-supported top forms through the homological degree, the integer `deg f` with
-`f_*[M]_{f⁻¹(K)} = deg f • [N]_K` for every compact `K ⊆ N`:
-$$\int_M f^*\varphi = \deg(f) \int_N \varphi$$
-(`TauCeti.Manifold.Orientation.integralTopForm_mpullback_eq_degree_toHomologicalOrientation_mul`).
-Neither manifold need be compact; for instance `f` may be a proper smooth self-map of an open
-disc.
+When $`N` is moreover σ-compact, a proper $`C^1` map has a regular value by Sard's theorem, so its
+homological degree is the mapping degree {name}`TauCeti.degree` of $`o`, $`o'` and $`f`
+({forward}`TauCeti.Manifold.Orientation.degree_toHomologicalOrientation_eq_degree`). For a proper
+smooth map onto a connected σ-compact manifold, the degree formula of
+{module}`TauCeti.Geometry.Manifold.Degree.Global` then computes the integrals of pulled-back
+compactly supported top forms through the homological degree, the integer $`\deg f` with
+$`f_*[M]_{f^{-1}(K)} = \deg(f) \cdot [N]_K` for every compact $`K \subseteq N`:
+$$`\int_M f^*\varphi = \deg(f) \int_N \varphi`
+({forward}`TauCeti.Manifold.Orientation.integralTopForm_mpullback_eq_degree_toHomologicalOrientation_mul`).
+Neither manifold need be compact; for instance $`f` may be a proper smooth self-map of an open disc.
 
 ## Main results
 
-* `TauCeti.Manifold.Orientation.localIndex_toHomologicalOrientation`: at a point of invertible
-  derivative the local index is the orientation sign.
-* `TauCeti.Manifold.Orientation.degree_toHomologicalOrientation`: the degree of a proper map onto
-  a preconnected manifold is the signed count of preimages of any regular value.
-* `TauCeti.Manifold.Orientation.mapFundamentalClass_eq_degreeAtRegularValue_smul`: for a map
-  between compact manifolds, with preconnected target, `f_*[M]` is the signed count of preimages
-  of a regular value times `[N]`; for the integral fundamental classes this is
-  `Manifold.Orientation.singularHomologyMap_intFundamentalClass_eq_degreeAtRegularValue_smul`.
-* `Diffeomorph.mapFundamentalClass_toHomologicalOrientation`: an orientation-preserving
-  diffeomorphism of compact manifolds carries `[M]` to `[N]`.
-* `Diffeomorph.mapFundamentalClass_symm_toHomologicalOrientation`: its inverse carries `[N]` to
-  `[M]`.
-* `TauCeti.Manifold.Orientation.exists_singularHomologyMap_eq_degreeAtRegularValue_smul`: for a
-  `C¹` map between compact connected boundaryless manifolds with any models, `f_* μ` is `±` the
-  signed count of preimages of a regular value times `ν`, for any integral fundamental classes `μ`
-  and `ν`; with coefficients in `ℤ` rather than `ULift ℤ` this is
-  `TauCeti.Manifold.Orientation.exists_singularHomologyMap_int_eq_degreeAtRegularValue_smul`.
-* `TauCeti.Manifold.Orientation.exists_singularHomologyMap_int_eq_degree_smul`: for a `C¹` map
-  between such manifolds, `f_* μ` is `±` the mapping degree `TauCeti.degree o o' f` times `ν`, with
-  no regular value named.
-* `TauCeti.Manifold.Orientation.degree_toHomologicalOrientation_eq_degree`: the homological
-  degree of a proper `C¹` map onto a preconnected σ-compact manifold is its mapping degree.
-* `TauCeti.Manifold.Orientation.integralTopForm_mpullback_eq_degree_toHomologicalOrientation_mul`:
-  `∫_M f^*φ = deg(f) ∫_N φ` for a proper smooth map, with the homological degree.
-* `TauCeti.Manifold.Orientation.degree_toBoundarylessModel_toHomologicalOrientation` and
-`TauCeti.Manifold.Orientation.mapFundamentalClass_toBoundarylessModel_eq_degreeAtRegularValue_smul`
-  give the corresponding formulas for a source `(M, I)` with an arbitrary boundaryless model on
-  `E`.
+* {forward}`TauCeti.Manifold.Orientation.localIndex_toHomologicalOrientation`: at a point of
+  invertible derivative the local index is the orientation sign.
+* {forward}`TauCeti.Manifold.Orientation.degree_toHomologicalOrientation`: the degree of a proper
+  map onto a preconnected manifold is the signed count of preimages of any regular value.
+* {forward}`TauCeti.Manifold.Orientation.mapFundamentalClass_eq_degreeAtRegularValue_smul`: for a
+  map between compact manifolds, with preconnected target, $`f_*[M]` is the signed count of
+  preimages of a regular value times $`[N]`; for the integral fundamental classes this is
+  {forward (full := TauCeti.Manifold.Orientation.singularHomologyMap_intFundamentalClass_eq_degreeAtRegularValue_smul)}`Manifold.Orientation.singularHomologyMap_intFundamentalClass_eq_degreeAtRegularValue_smul`.
+* {forward}`Diffeomorph.mapFundamentalClass_toHomologicalOrientation`: an orientation-preserving
+  diffeomorphism of compact manifolds carries $`[M]` to $`[N]`.
+* {forward}`Diffeomorph.mapFundamentalClass_symm_toHomologicalOrientation`: its inverse carries
+  $`[N]` to $`[M]`.
+* {forward}`TauCeti.Manifold.Orientation.exists_singularHomologyMap_eq_degreeAtRegularValue_smul`:
+  for a $`C^1` map between compact connected boundaryless manifolds with any models, $`f_* \mu` is
+  $`\pm` the signed count of preimages of a regular value times $`\nu`, for any integral fundamental
+  classes $`\mu` and $`\nu`; with coefficients in $`\mathbb{Z}` rather than {lean}`ULift ℤ` this is
+  {forward}`TauCeti.Manifold.Orientation.exists_singularHomologyMap_int_eq_degreeAtRegularValue_smul`.
+* {forward}`TauCeti.Manifold.Orientation.exists_singularHomologyMap_int_eq_degree_smul`: for a
+  $`C^1` map between such manifolds, $`f_* \mu` is $`\pm` the mapping degree {name}`TauCeti.degree`
+  of $`o`, $`o'` and $`f` times $`\nu`, with no regular value named.
+* {forward}`TauCeti.Manifold.Orientation.degree_toHomologicalOrientation_eq_degree`: the homological
+  degree of a proper $`C^1` map onto a preconnected σ-compact manifold is its mapping degree.
+* {forward}`TauCeti.Manifold.Orientation.integralTopForm_mpullback_eq_degree_toHomologicalOrientation_mul`:
+  $`\int_M f^*\varphi = \deg(f) \int_N \varphi` for a proper smooth map, with the homological
+  degree.
+* {forward}`TauCeti.Manifold.Orientation.degree_toBoundarylessModel_toHomologicalOrientation` and
+  {forward}`TauCeti.Manifold.Orientation.mapFundamentalClass_toBoundarylessModel_eq_degreeAtRegularValue_smul`
+  give the corresponding formulas for a source $`(M, I)` with an arbitrary boundaryless model on
+  $`E`.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 2.2, Proposition 2.30 (the degree as a sum of local degrees).
-* J. W. Milnor, *Topology from the Differentiable Viewpoint*, University Press of Virginia, 1965,
+* J. W. Milnor, _Topology from the Differentiable Viewpoint_, University Press of Virginia, 1965,
   §5 (the degree as a signed count of preimages).
 -/
 
@@ -129,8 +138,10 @@ namespace TauCeti
 
 namespace Manifold.Orientation
 
-/-- `ω.orientationAt p`, typed in the model space `G` (`TangentSpace I p = G` definitionally) so
-`rw` matches `_root_.Orientation.map` at `implicit` transparency. -/
+/-- {lean}`ω.orientationAt p`, typed in the model space {lean}`G` ({lean}`TangentSpace I p = G`
+definitionally) so {tactic}`rw` matches {name}`_root_.Orientation.map` at
+{name (full := Lean.Meta.TransparencyMode.implicit)}`implicit` transparency.
+-/
 private def modelOrientationAt {X G : Type} {H : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
     [FiniteDimensional ℝ G] [TopologicalSpace H] {I : ModelWithCorners ℝ G H}
     [TopologicalSpace X] [ChartedSpace H X] [IsManifold I 1 X] {k : ℕ}
@@ -162,8 +173,9 @@ variable [T2Space M] [IsManifold I 1 M] [T2Space N] [IsManifold J 1 N]
 
 omit [I.Boundaryless] [J.Boundaryless] [ChartedSpace E M] [ChartedSpace F N]
   [T2Space M] [T2Space N] in
-/-- When `L_E` and `L_F` transport the tangent orientations at `x` and `f x` to the same
-orientation of `ℝⁿ⁺¹`, the Jacobian sign of `L_F ∘ e ∘ L_E.symm` equals `orientationSign o o' f x`.
+/-- When {lean}`L_E` and {lean}`L_F` transport the tangent orientations at {lean}`x` and {lean}`f x`
+to the same orientation of $`\mathbb{R}^{n+1}`, the Jacobian sign of {lean}`L_F ∘ e ∘ L_E.symm`
+equals {lean}`orientationSign o o' f x`.
 -/
 private theorem coe_sign_det_conj_eq_orientationSign (f : C(M, N)) {x : M}
     (e : TangentSpace I x ≃L[ℝ] TangentSpace J (f x))
@@ -211,9 +223,9 @@ private theorem coe_sign_det_conj_eq_orientationSign (f : C(M, N)) {x : M}
     rw [sign_pos h, SignType.coe_one, orientationSign_of_isOrientationPreservingAt
       ((isOrientationPreservingAt_iff o o' f x).2 ⟨e, he, hmap⟩)]
 
-/-- The local index at a point of invertible derivative, when linear equivalences `L_E` and `L_F`
-to `ℝⁿ⁺¹` match the tangent orientations at `x` and `f x`: both sides are the sign of the Jacobian
-in the induced Euclidean charts. -/
+/-- The local index at a point of invertible derivative, when linear equivalences {lean}`L_E` and
+{lean}`L_F` to $`\mathbb{R}^{n+1}` match the tangent orientations at {lean}`x` and {lean}`f x`: both
+sides are the sign of the Jacobian in the induced Euclidean charts. -/
 private theorem localIndex_toHomologicalOrientation_of_map_orientationAt_eq (f : C(M, N)) {x : M}
     (hf : (mfderiv I J f x).IsInvertible)
     (L_E : E ≃L[ℝ] EuclideanSpace ℝ (Fin (n + 1)))
@@ -277,10 +289,10 @@ private theorem localIndex_toHomologicalOrientation_of_map_orientationAt_eq (f :
   rw [(HomologicalOrientation.localIndex_eq_iff _ _ hF f rfl hUo hxU hU).2 key, ← hg]
   exact coe_sign_det_conj_eq_orientationSign o o' f e he L_E L_F ho
 
-/-- **The local index at a point of invertible derivative is the orientation sign.** For a
-continuous map `f : M → N` whose manifold derivative at `x` is invertible, the local index of `f`
-at `x` with respect to the homological orientations of `o` and `o'` is `1` if `f` preserves the
-orientations at `x` and `-1` if it reverses them. -/
+/-- *The local index at a point of invertible derivative is the orientation sign.* For a continuous
+map $`f : M \to N` whose manifold derivative at {lean}`x` is invertible, the local index of
+{lean}`f` at {lean}`x` with respect to the homological orientations of {lean}`o` and {lean}`o'` is
+$`1` if {lean}`f` preserves the orientations at {lean}`x` and $`-1` if it reverses them. -/
 theorem localIndex_toHomologicalOrientation (f : C(M, N)) {x : M}
     (hf : (mfderiv I J f x).IsInvertible) :
     (o.toHomologicalOrientation hE).localIndex (o'.toHomologicalOrientation hF) f x =
@@ -302,9 +314,10 @@ theorem localIndex_toHomologicalOrientation (f : C(M, N)) {x : M}
     rwa [toHomologicalOrientation_neg, HomologicalOrientation.localIndex_neg_right,
       orientationSign_neg_right, neg_inj] at h
 
-/-- **The homological degree is the signed count of preimages.** For a proper map `f : M → N`
-onto a preconnected manifold and a regular value `y` of `f`, the degree of `f` with respect to the
-homological orientations of `o` and `o'` is `degreeAtRegularValue o o' f y`. -/
+/-- *The homological degree is the signed count of preimages.* For a proper map $`f : M \to N` onto
+a preconnected manifold and a regular value {lean}`y` of {lean}`f`, the degree of {lean}`f` with
+respect to the homological orientations of {lean}`o` and {lean}`o'` is
+{lean}`degreeAtRegularValue o o' f y`. -/
 theorem degree_toHomologicalOrientation [PreconnectedSpace N] {f : C(M, N)} (hf : IsProperMap f)
     {y : N} (hy : IsRegularValue I J f y) :
     (o.toHomologicalOrientation hE).degree (o'.toHomologicalOrientation hF) hE f =
@@ -317,7 +330,7 @@ theorem degree_toHomologicalOrientation [PreconnectedSpace N] {f : C(M, N)} (hf 
     ((isRegularPoint_iff_isInvertible_mfderiv hdim).1
       (hy.isRegularPoint (hfin.mem_toFinset.1 hx)))
 
-/-- The homological degree of a `C¹` self-diffeomorphism of a positive-dimensional preconnected
+/-- The homological degree of a $`C^1` self-diffeomorphism of a positive-dimensional preconnected
 boundaryless manifold equals its orientation sign at any point. -/
 theorem _root_.Diffeomorph.homologicalDegree_eq_orientationSign [PreconnectedSpace M]
     (f : M ≃ₘ^1⟮I, I⟯ M) (x : M) :
@@ -330,10 +343,11 @@ theorem _root_.Diffeomorph.homologicalDegree_eq_orientationSign [PreconnectedSpa
     Diffeomorph.coe_toHomeomorph, Diffeomorph.degreeAtRegularValue_eq_degreeHom one_ne_zero o,
     Diffeomorph.degreeHom_eq_orientationSign]
 
-/-- **The signed count of preimages computes the image of the fundamental class.** For a continuous
-map `f : M → N` between compact manifolds, with `N` preconnected, and a regular value `y` of `f`,
-`f_*[M] = (degreeAtRegularValue o o' f y) • [N]` in `Hₙ₊₁(N; ℤ)`, for the fundamental classes of
-the homological orientations of `o` and `o'`. -/
+/-- *The signed count of preimages computes the image of the fundamental class.* For a continuous
+map $`f : M \to N` between compact manifolds, with {lean}`N` preconnected, and a regular value
+{lean}`y` of {lean}`f`, $`f_*[M] = \operatorname{degreeAtRegularValue}(o, o', f, y) \cdot [N]` in
+$`H_{n+1}(N; \mathbb{Z})`, for the fundamental classes of the homological orientations of {lean}`o`
+and {lean}`o'`. -/
 theorem mapFundamentalClass_eq_degreeAtRegularValue_smul [CompactSpace M] [CompactSpace N]
     [PreconnectedSpace N] {f : C(M, N)} {y : N} (hy : IsRegularValue I J f y) :
     (o.toHomologicalOrientation hE).mapFundamentalClass hE f =
@@ -341,12 +355,14 @@ theorem mapFundamentalClass_eq_degreeAtRegularValue_smul [CompactSpace M] [Compa
   rw [HomologicalOrientation.mapFundamentalClass_eq_degree_smul _ _ hE hF,
     degree_toHomologicalOrientation hE hF o o' f.continuous.isProperMap hy]
 
-/-- **The signed count of preimages computes the image of the integral fundamental class.** For a
-continuous map `f : M → N` between compact manifolds, with `N` preconnected, and a regular value `y`
-of `f`, `f_*[M]_ℤ = (degreeAtRegularValue o o' f y) • [N]_ℤ` in `Hₙ₊₁(N; ℤ)`, for the integral
-fundamental classes of the homological orientations of `o` and `o'`: the formula
-`TauCeti.Manifold.Orientation.mapFundamentalClass_eq_degreeAtRegularValue_smul` with coefficients
-in `ℤ` rather than `ULift ℤ`. -/
+/-- *The signed count of preimages computes the image of the integral fundamental class.* For a
+continuous map $`f : M \to N` between compact manifolds, with {lean}`N` preconnected, and a regular
+value {lean}`y` of {lean}`f`,
+$`f_*[M]_{\mathbb{Z}} = \operatorname{degreeAtRegularValue}(o, o', f, y) \cdot [N]_{\mathbb{Z}}` in
+$`H_{n+1}(N; \mathbb{Z})`, for the integral fundamental classes of the homological orientations of
+{lean}`o` and {lean}`o'`: the formula
+{name}`TauCeti.Manifold.Orientation.mapFundamentalClass_eq_degreeAtRegularValue_smul` with
+coefficients in $`\mathbb{Z}` rather than {lean}`ULift ℤ`. -/
 theorem singularHomologyMap_intFundamentalClass_eq_degreeAtRegularValue_smul [CompactSpace M]
     [CompactSpace N] [PreconnectedSpace N] {f : C(M, N)} {y : N} (hy : IsRegularValue I J f y) :
     ContinuousMap.singularHomologyMap ℤ (n + 1) f
@@ -360,10 +376,10 @@ theorem singularHomologyMap_intFundamentalClass_eq_degreeAtRegularValue_smul [Co
   -- degree is pulled out of the change of coefficients.
   exact hint.symm.trans (map_zsmul (ModuleCat.Hom.hom _) _ _)
 
-/-- **Orientation-preserving diffeomorphisms preserve fundamental classes.** A `C^k`
-diffeomorphism `Φ : M ≃ N`, `k ≠ 0`, between compact manifolds with `N` preconnected, preserving
-the orientations `o` and `o'` at every point, carries the fundamental class of `M` to that of
-`N`. -/
+/-- *Orientation-preserving diffeomorphisms preserve fundamental classes.* A $`C^k` diffeomorphism
+$`\Phi : M \simeq N`, $`k \ne 0`, between compact manifolds with {lean}`N` preconnected, preserving
+the orientations {lean}`o` and {lean}`o'` at every point, carries the fundamental class of {lean}`M`
+to that of {lean}`N`. -/
 theorem _root_.Diffeomorph.mapFundamentalClass_toHomologicalOrientation [CompactSpace M]
     [CompactSpace N] [PreconnectedSpace N] {k : WithTop ℕ∞} (Φ : M ≃ₘ^k⟮I, J⟯ N) (hk : k ≠ 0)
     (hΦ : ∀ x, IsOrientationPreservingAt o o' Φ x) :
@@ -381,10 +397,10 @@ theorem _root_.Diffeomorph.mapFundamentalClass_toHomologicalOrientation [Compact
     (Φ.isLocalDiffeomorph.isRegularValue hk y)).trans ?_
   rw [Homeomorph.coe_toContinuousMap, Diffeomorph.coe_toHomeomorph, hdeg, one_smul]
 
-/-- **Inverses of orientation-preserving diffeomorphisms preserve fundamental classes.** If a
-`C^k` diffeomorphism `Φ : M ≃ N`, `k ≠ 0`, between compact manifolds with `M` preconnected
-preserves the orientations `o` and `o'` at every point, then its inverse carries the fundamental
-class of `N` to that of `M`. -/
+/-- *Inverses of orientation-preserving diffeomorphisms preserve fundamental classes.* If a $`C^k`
+diffeomorphism $`\Phi : M \simeq N`, $`k \ne 0`, between compact manifolds with {lean}`M`
+preconnected preserves the orientations {lean}`o` and {lean}`o'` at every point, then its inverse
+carries the fundamental class of {lean}`N` to that of {lean}`M`. -/
 theorem _root_.Diffeomorph.mapFundamentalClass_symm_toHomologicalOrientation [CompactSpace M]
     [CompactSpace N] [PreconnectedSpace M] {k : WithTop ℕ∞} (Φ : M ≃ₘ^k⟮I, J⟯ N) (hk : k ≠ 0)
     (hΦ : ∀ x, IsOrientationPreservingAt o o' Φ x) :
@@ -406,10 +422,10 @@ variable [T2Space M] [IsManifold 𝓘(ℝ, E) 1 M] [T2Space N] [IsManifold 𝓘(
   (o : Manifold.Orientation 𝓘(ℝ, E) M (Fin (n + 1)))
   (o' : Manifold.Orientation 𝓘(ℝ, E) N (Fin (n + 1)))
 
-/-- **The homological degree is the mapping degree.** For a proper `C¹` map `f : M → N` onto a
-preconnected σ-compact manifold, the degree of `f` with respect to the homological orientations of
-`o` and `o'` is the mapping degree `TauCeti.degree o o' f`, the signed count of preimages of a
-regular value. -/
+/-- *The homological degree is the mapping degree.* For a proper $`C^1` map $`f : M \to N` onto a
+preconnected σ-compact manifold, the degree of {lean}`f` with respect to the homological
+orientations of {lean}`o` and {lean}`o'` is the mapping degree {lean}`TauCeti.degree o o' f`, the
+signed count of preimages of a regular value. -/
 theorem degree_toHomologicalOrientation_eq_degree [SigmaCompactSpace N] [PreconnectedSpace N]
     {f : C(M, N)} (hf : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, E) 1 f) (hfp : IsProperMap f) :
     (o.toHomologicalOrientation hE).degree (o'.toHomologicalOrientation hE) hE f =
@@ -424,11 +440,11 @@ theorem degree_toHomologicalOrientation_eq_degree [SigmaCompactSpace N] [Preconn
   exact degree_toHomologicalOrientation hE hE o o' hfp h.choose_spec
 
 open scoped ContDiff in
-/-- **The degree formula for the homological degree.** For a proper smooth map `f : M → N` onto a
-connected σ-compact manifold and a compactly supported smooth top form `φ` on `N`,
-`∫_M f^*φ = deg(f) ∫_N φ`, where `deg(f)` is the degree of `f` with respect to the homological
-orientations of `o` and `o'`, so that `f_*[M]_{f⁻¹(K)} = deg(f) • [N]_K` for every compact
-`K ⊆ N`. -/
+/-- *The degree formula for the homological degree.* For a proper smooth map $`f : M \to N` onto a
+connected σ-compact manifold and a compactly supported smooth top form {lean}`φ` on {lean}`N`,
+$`\int_M f^*\varphi = \deg(f) \int_N \varphi`, where $`\deg(f)` is the degree of {lean}`f` with
+respect to the homological orientations of {lean}`o` and {lean}`o'`, so that
+$`f_*[M]_{f^{-1}(K)} = \deg(f) \cdot [N]_K` for every compact $`K \subseteq N`. -/
 theorem integralTopForm_mpullback_eq_degree_toHomologicalOrientation_mul
     [IsManifold 𝓘(ℝ, E) ∞ M] [IsManifold 𝓘(ℝ, E) ∞ N] [SigmaCompactSpace N] [ConnectedSpace N]
     {f : C(M, N)} (hf : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ f) (hfp : IsProperMap f)
@@ -450,10 +466,10 @@ variable {H M N E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Fini
   [TopologicalSpace N] [ChartedSpace E N] [T2Space N] [IsManifold 𝓘(ℝ, E) 1 N]
   {n : ℕ} (hE : finrank ℝ E = n + 1)
 
-/-- **The homological degree across a boundaryless source model.** For a proper map `f : M → N`
-from a boundaryless `C¹` manifold `(M, I)` modelled on `E` onto a preconnected manifold `N`
-modelled on `E` and a regular value `y` of `f`, the homological degree of `f` on
-`BoundarylessModel I M` is `degreeAtRegularValue o o' f y`. -/
+/-- *The homological degree across a boundaryless source model.* For a proper map $`f : M \to N`
+from a boundaryless $`C^1` manifold $`(M, I)` modelled on {lean}`E` onto a preconnected manifold
+{lean}`N` modelled on {lean}`E` and a regular value {lean}`y` of {lean}`f`, the homological degree
+of {lean}`f` on {lean}`BoundarylessModel I M` is {lean}`degreeAtRegularValue o o' f y`. -/
 theorem degree_toBoundarylessModel_toHomologicalOrientation [PreconnectedSpace N]
     (o : Manifold.Orientation I M (Fin (n + 1)))
     (o' : Manifold.Orientation 𝓘(ℝ, E) N (Fin (n + 1)))
@@ -478,11 +494,12 @@ theorem degree_toBoundarylessModel_toHomologicalOrientation [PreconnectedSpace N
   rw [degree_toHomologicalOrientation hE hE o.toBoundarylessModel o' hproper hy', hcoe,
     o.degreeAtRegularValue_toBoundarylessModel o' f y]
 
-/-- **Fundamental-class pushforward across a boundaryless source model.** For a continuous map
-`f : M → N` from a compact oriented boundaryless `C¹` manifold `(M, I, o)` modelled on `E` to a
-compact preconnected oriented `C¹` manifold `(N, 𝓘(ℝ, E), o')` and a regular value `y` of `f`,
-pushing forward the fundamental class of `BoundarylessModel I M` gives
-`degreeAtRegularValue o o' f y • [N]`. -/
+/-- *Fundamental-class pushforward across a boundaryless source model.* For a continuous map
+$`f : M \to N` from a compact oriented boundaryless $`C^1` manifold $`(M, I, o)` modelled on
+{lean}`E` to a compact preconnected oriented $`C^1` manifold $`(N, \mathcal{I}(\mathbb{R}, E), o')`
+and a regular value {lean}`y` of {lean}`f`, pushing forward the fundamental class of
+{lean}`BoundarylessModel I M` gives $`\operatorname{degreeAtRegularValue}(o, o', f, y) \cdot [N]`.
+-/
 theorem mapFundamentalClass_toBoundarylessModel_eq_degreeAtRegularValue_smul
     [CompactSpace M] [CompactSpace N] [PreconnectedSpace N]
     (o : Manifold.Orientation I M (Fin (n + 1)))
@@ -513,10 +530,11 @@ variable {W W' H H' M N : Type} [NormedAddCommGroup W] [NormedSpace ℝ W] [Fini
 omit [I.Boundaryless] [J.Boundaryless] [T2Space M] [CompactSpace M] [ConnectedSpace M]
   [T2Space N] [CompactSpace N] [ConnectedSpace N] in
 /-- The degree formula of
-`TauCeti.Manifold.Orientation.exists_singularHomologyMap_eq_degreeAtRegularValue_smul`, given `C¹`
-diffeomorphisms `ιM : M' → M` and `ιN : N' → N` from compact connected manifolds charted
-in one inner product space `V`: on these, `f` is read as `ιN⁻¹ ∘ f ∘ ιM`, whose degree is that of
-`f` for the pulled-back orientations, and the inner-product formula applies. -/
+{forward}`TauCeti.Manifold.Orientation.exists_singularHomologyMap_eq_degreeAtRegularValue_smul`,
+given $`C^1` diffeomorphisms {lean}`ιM : M' → M` and {lean}`ιN : N' → N` from compact connected
+manifolds charted in one inner product space {lean}`V`: on these, {lean}`f` is read as
+$`\iota_N^{-1} \circ f \circ \iota_M`, whose degree is that of {lean}`f` for the pulled-back
+orientations, and the inner-product formula applies. -/
 private theorem exists_singularHomologyMap_eq_degreeAtRegularValue_smul_of_diffeomorph
     {V M' N' : Type} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
     {k : ℕ} (hV : finrank ℝ V = k + 1)
@@ -586,14 +604,15 @@ private theorem exists_singularHomologyMap_eq_degreeAtRegularValue_smul_of_diffe
   exact (smul_smul _ _ _).trans ((congrArg (· • _) hs).trans (smul_smul _ _ _).symm)
 
 
-/-- **The smooth degree is the homological degree, for any models.** Let `f : M → N` be a `C¹`
-map between compact connected boundaryless manifolds of dimension `k + 1`, modelled on any
-finite-dimensional real normed spaces, with orientations `o` and `o'`, and let `y` be a regular
-value of `f`. Then `f` sends any integral fundamental class `μ` of `M` to `±` the signed count of
-preimages `degreeAtRegularValue o o' f y` times any integral fundamental class `ν` of `N`. Here the
-fundamental classes are those of `TauCeti.IsFundamentalClass`, which need no orientation datum;
-for manifolds charted in one inner product space, with the fundamental classes of `o` and `o'`, the
-sign is `1` (`TauCeti.Manifold.Orientation.mapFundamentalClass_eq_degreeAtRegularValue_smul`). -/
+/-- *The smooth degree is the homological degree, for any models.* Let $`f : M \to N` be a $`C^1`
+map between compact connected boundaryless manifolds of dimension $`k + 1`, modelled on any
+finite-dimensional real normed spaces, with orientations {lean}`o` and {lean}`o'`, and let {lean}`y`
+be a regular value of {lean}`f`. Then {lean}`f` sends any integral fundamental class {lean}`μ` of
+{lean}`M` to $`\pm` the signed count of preimages {lean}`degreeAtRegularValue o o' f y` times any
+integral fundamental class {lean}`ν` of {lean}`N`. Here the fundamental classes are those of
+{name}`TauCeti.IsFundamentalClass`, which need no orientation datum; for manifolds charted in one
+inner product space, with the fundamental classes of {lean}`o` and {lean}`o'`, the sign is $`1`
+({name}`TauCeti.Manifold.Orientation.mapFundamentalClass_eq_degreeAtRegularValue_smul`). -/
 theorem exists_singularHomologyMap_eq_degreeAtRegularValue_smul {k : ℕ}
     (hW : finrank ℝ W = k + 1) (hW' : finrank ℝ W' = k + 1)
     (o : Manifold.Orientation I M (Fin (k + 1))) (o' : Manifold.Orientation J N (Fin (k + 1)))
@@ -620,12 +639,12 @@ theorem exists_singularHomologyMap_eq_degreeAtRegularValue_smul {k : ℕ}
   exact exists_singularHomologyMap_eq_degreeAtRegularValue_smul_of_diffeomorph hV ιM ιN o o' hf
     hy hμ hν
 
-/-- **The smooth degree is the homological degree, with coefficients in `ℤ`.** The formula
-`f_* μ = ±(degreeAtRegularValue o o' f y) • ν` of
-`TauCeti.Manifold.Orientation.exists_singularHomologyMap_eq_degreeAtRegularValue_smul` for integral
-fundamental classes `μ` and `ν` with coefficients in `ℤ`, the coefficients of
-`TauCeti.singularChains ℤ`, rather than `ULift ℤ`. The two are identified along
-`TauCeti.integralCoeffIso`. -/
+/-- *The smooth degree is the homological degree, with coefficients in $`\mathbb{Z}`.* The formula
+$`f_* \mu = \pm \operatorname{degreeAtRegularValue}(o, o', f, y) \cdot \nu` of
+{name}`TauCeti.Manifold.Orientation.exists_singularHomologyMap_eq_degreeAtRegularValue_smul` for
+integral fundamental classes {lean}`μ` and {lean}`ν` with coefficients in $`\mathbb{Z}`, the
+coefficients of {lean}`TauCeti.singularChains ℤ`, rather than {lean}`ULift ℤ`. The two are
+identified along {name}`TauCeti.integralCoeffIso`. -/
 theorem exists_singularHomologyMap_int_eq_degreeAtRegularValue_smul {k : ℕ}
     (hW : finrank ℝ W = k + 1) (hW' : finrank ℝ W' = k + 1)
     (o : Manifold.Orientation I M (Fin (k + 1))) (o' : Manifold.Orientation J N (Fin (k + 1)))
@@ -651,13 +670,13 @@ theorem exists_singularHomologyMap_int_eq_degreeAtRegularValue_smul {k : ℕ}
       (TopCat.of N)).toLinearEquiv.injective
   exact hinj ((hnat.trans h).trans (map_zsmul (ModuleCat.Hom.hom _) _ ν).symm)
 
-/-- **The mapping degree computes the image of an integral fundamental class, for any models.**
-Let `f : M → N` be a `C¹` map between compact connected boundaryless manifolds of dimension
-`k + 1`, modelled on any finite-dimensional real normed spaces, with orientations `o` and `o'`.
-Then `f` sends any integral fundamental class `μ` of `M` to `±` its mapping degree
-`TauCeti.degree o o' f` times any integral fundamental class `ν` of `N`. No regular value is
-named: by Sard's theorem `f` has one, and the mapping degree is the signed count of preimages
-there. -/
+/-- *The mapping degree computes the image of an integral fundamental class, for any models.* Let
+$`f : M \to N` be a $`C^1` map between compact connected boundaryless manifolds of dimension
+$`k + 1`, modelled on any finite-dimensional real normed spaces, with orientations {lean}`o` and
+{lean}`o'`. Then {lean}`f` sends any integral fundamental class {lean}`μ` of {lean}`M` to $`\pm` its
+mapping degree {lean}`TauCeti.degree o o' f` times any integral fundamental class {lean}`ν` of
+{lean}`N`. No regular value is named: by Sard's theorem {lean}`f` has one, and the mapping degree is
+the signed count of preimages there. -/
 theorem exists_singularHomologyMap_int_eq_degree_smul {k : ℕ}
     (hW : finrank ℝ W = k + 1) (hW' : finrank ℝ W' = k + 1)
     (o : Manifold.Orientation I M (Fin (k + 1))) (o' : Manifold.Orientation J N (Fin (k + 1)))

@@ -8,13 +8,15 @@ module
 public import TauCeti.Geometry.Manifold.DifferentialForm.MappingTorus
 public import TauCeti.Geometry.Manifold.Instances.MappingTorus.Iterate.Basic
 
+set_option doc.verso true
+
 /-!
 # Forms under the integer-iterate map of mapping tori
 
-The natural map `Y_(φ^k) → Y_φ`, `[t, x] ↦ [k * t, x]`, pulls the time form back to
-`k • dt` and preserves the fiber form of every `φ`-invariant differential form. In particular,
-the fiber symplectic form has no time-rescaling factor. The statements also hold at `k = 0`,
-where the time form pulls back to zero.
+The natural map $`Y_{\varphi^k} \to Y_{\varphi}`, $`[t, x] \mapsto [k \cdot t, x]`, pulls the time
+form back to $`k \cdot dt` and preserves the fiber form of every $`\varphi`-invariant differential
+form. In particular, the fiber symplectic form has no time-rescaling factor. The statements also
+hold at $`k = 0`, where the time form pulls back to zero.
 
 All pullbacks use the existing smooth differential-form calculus and the quotient construction
 of the time and fiber forms.

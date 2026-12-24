@@ -10,6 +10,9 @@ public import TauCeti.Geometry.Manifold.DifferentialForm.Pullback.Smooth
 public import Mathlib.Geometry.Manifold.Diffeomorph
 import TauCeti.Geometry.Manifold.DifferentialForm.Naturality
 import Mathlib.LinearAlgebra.Isomorphisms
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functoriality of de Rham cohomology
@@ -18,17 +21,17 @@ A smooth map pulls smooth forms back and commutes with the exterior derivative. 
 induces a contravariant map on the de Rham complex and on de Rham cohomology. The induced map sends
 the class of a closed form to the class of its pullback, preserves identity maps, and reverses
 composition. In particular a diffeomorphism induces a linear equivalence on de Rham cohomology,
-`TauCeti.deRhamCohomology.equivOfDiffeomorph`. A constant map induces zero in positive degrees
-(`TauCeti.deRhamCohomology.map_const_eq_zero`).
+{forward}`TauCeti.deRhamCohomology.equivOfDiffeomorph`. A constant map induces zero in positive
+degrees ({forward}`TauCeti.deRhamCohomology.map_const_eq_zero`).
 
-Pullback also defines a cochain map of de Rham complexes, `TauCeti.deRhamComplex.map`, which
-induces the map on cohomology (`TauCeti.deRhamComplex.homologyMap_map`). It is stated for
-manifolds whose model vector spaces share one universe and whose underlying types share another,
+Pullback also defines a cochain map of de Rham complexes, {forward}`TauCeti.deRhamComplex.map`,
+which induces the map on cohomology ({forward}`TauCeti.deRhamComplex.homologyMap_map`). It is stated
+for manifolds whose model vector spaces share one universe and whose underlying types share another,
 so that their de Rham complexes live in the same category of complexes of modules.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Chapter 17.
+* John M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Chapter 17.
 -/
 
 public section
@@ -166,7 +169,8 @@ theorem map_comp (f : M → M') (g : M' → M'')
       (M := M) (M' := M') (M'' := M'') f g hf hg k]
   rfl
 
-/-- Pulling a class back along `g` and then along `f` is pulling it back along `g ∘ f`. -/
+/-- Pulling a class back along {lean}`g` and then along {lean}`f` is pulling it back along
+$`g \circ f`. -/
 @[simp]
 theorem map_map (f : M → M') (g : M' → M'')
     (hf : ContMDiff I I' ∞ f) (hg : ContMDiff I' I'' ∞ g) (k : ℕ)
@@ -194,8 +198,9 @@ theorem map_const_eq_zero {k : ℕ} (hk : k ≠ 0) (c : M') :
   rw [map_mk, LinearMap.zero_apply, mk_eq_zero_iff, h, Submodule.coe_zero]
   exact Submodule.zero_mem _
 
-/-- A smooth diffeomorphism `Φ : M ≃ M'` induces a linear equivalence `H^k(M') ≃ H^k(M)` on de Rham
-cohomology: pullback along `Φ`, with inverse pullback along `Φ.symm`. -/
+/-- A smooth diffeomorphism $`\Phi : M \simeq M'` induces a linear equivalence
+$`H^k(M') \simeq H^k(M)` on de Rham cohomology: pullback along {lean}`Φ`, with inverse pullback
+along {lean}`Φ.symm`. -/
 def equivOfDiffeomorph (Φ : M ≃ₘ⟮I, I'⟯ M') (k : ℕ) :
     deRhamCohomology I' M' k ≃ₗ[ℝ] deRhamCohomology I M k :=
   LinearEquiv.ofLinearMap (map Φ Φ.contMDiff k) (map Φ.symm Φ.symm.contMDiff k)
@@ -271,7 +276,7 @@ theorem map_f (f : M → M') (hf : ContMDiff I I' ∞ f) (k : ℕ) :
   simp [map]
 
 /-- The induced cochain map, on a form read through the canonical identification of the
-degree-`k` object, is pullback of that form. -/
+degree-{lean}`k` object, is pullback of that form. -/
 theorem map_f_inv_apply (f : M → M') (hf : ContMDiff I I' ∞ f) (k : ℕ)
     (φ : SmoothForm I' M' ℝ k) :
     (map f hf).f k ((deRhamComplexXIso I' k).inv φ) =

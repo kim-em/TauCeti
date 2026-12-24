@@ -8,77 +8,88 @@ module
 public import TauCeti.Geometry.Manifold.DeRham.MappingTorus.FiberPeriod
 public import TauCeti.Geometry.Manifold.DeRham.MappingTorus.FluxTransgression
 public import TauCeti.Geometry.Manifold.DifferentialForm.ParametricIntegral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The period character of loops of seamed paths
 
-Let `φ` be a diffeomorphism of a manifold `M` preserving a closed two-form `σ`, for instance a
-symplectomorphism and its symplectic form, and let `θ` be a closed one-form on `M`. In the Floer
-theory of `f = φ⁻¹` perturbed by a symplectic vector field `X_t`, the space of `f`-seamed paths
-`γ`, with `γ 1 = f (γ 0)`, carries the closed action one-form
+Let $`\varphi` be a diffeomorphism of a manifold $`M` preserving a closed two-form $`\sigma`, for
+instance a symplectomorphism and its symplectic form, and let $`\theta` be a closed one-form on
+$`M`. In the Floer theory of $`f = \varphi^{-1}` perturbed by a symplectic vector field $`X_t`, the
+space of $`f`-seamed paths $`\gamma`, with $`\gamma 1 = f (\gamma 0)`, carries the closed action
+one-form
 
-`Y_X(γ)(ξ) = -∫₀¹ σ(∂_t γ, ξ) dt + ∫₀¹ θ_(X,t)(ξ) dt`, with `θ_(X,t) = ι_(X_t) σ`.
+$`Y_X(\gamma)(\xi) = -\int_0^1 \sigma(\partial_t \gamma, \xi)\, dt + \int_0^1 \theta_{X,t}(\xi)\, dt`,
+with $`\theta_{X,t} = \iota_{X_t} \sigma`.
 
-A loop `s ↦ γ_s` of seamed paths sweeps out a torus `(t, s) ↦ [γ_s(t), t]` in the mapping torus,
-oriented by `dt ∧ ds`, with class `A` in its second homology (`TauCeti.SeamedPath.torusClassHom`).
-The **period character** of `θ` (`TauCeti.SmoothMappingTorus.periodCharacter`) is the
-homomorphism of this second homology
+A loop $`s \mapsto \gamma_s` of seamed paths sweeps out a torus $`(t, s) \mapsto [\gamma_s(t), t]`
+in the mapping torus, oriented by $`dt \land ds`, with class $`A` in its second homology
+({name}`TauCeti.SeamedPath.torusClassHom`). The *period character* of $`\theta`
+({forward}`TauCeti.SmoothMappingTorus.periodCharacter`) is the homomorphism of this second homology
 
-`P(A) = -⟨[σ^f], A⟩ + ⟨[θ], ∂f A⟩`,
+$`P(A) = -\langle[\sigma^f], A\rangle + \langle[\theta], \partial f A\rangle`,
 
-the flux transgression of `θ`, its period on the loop of start points
-(`TauCeti.MappingTorus.fluxTransgression`), minus the area transgression of `σ`, the period of the
-closed fiber form `σ^f` (`TauCeti.SmoothMappingTorus.areaTransgression`). For `θ` the time average
-`θ_X = ∫₀¹ θ_(X,t) dt` it is the period character `P_X` of `Y_X`, and `N_X = -P_X` is the character
-of the Novikov ring of the Floer–Novikov complex of `f`.
+the flux transgression of $`\theta`, its period on the loop of start points
+({name}`TauCeti.MappingTorus.fluxTransgression`), minus the area transgression of $`\sigma`, the
+period of the closed fiber form $`\sigma^f` ({name}`TauCeti.SmoothMappingTorus.areaTransgression`).
+For $`\theta` the time average $`\theta_X = \int_0^1 \theta_{X,t}\, dt` it is the period character
+$`P_X` of $`Y_X`, and $`N_X = -P_X` is the character of the Novikov ring of the Floer–Novikov
+complex of $`f`.
 
-The period character is computed from the swept integral of the action one-form. Let `s ↦ γ_s` be
-traced by a smooth map `u : ℝ × ℝ → M`, `γ_s(t) = u (s, t)`. Then the integral of `Y_X` along the
-loop, `∫₀¹ Y_X(γ_s)(∂_s γ_s) ds`, is
+The period character is computed from the swept integral of the action one-form. Let
+$`s \mapsto \gamma_s` be traced by a smooth map $`u : \mathbb{R} \times \mathbb{R} \to M`,
+$`\gamma_s(t) = u (s, t)`. Then the integral of $`Y_X` along the loop,
+$`\int_0^1 Y_X(\gamma_s)(\partial_s \gamma_s)\, ds`, is
 
-`-∫₀¹ ∫₀¹ σ(∂_t u, ∂_s u) dt ds + ∫₀¹ ∫₀¹ θ_(X,t)(∂_s u) ds dt`,
+$`-\int_0^1 \int_0^1 \sigma(\partial_t u, \partial_s u)\, dt\, ds + \int_0^1 \int_0^1 \theta_{X,t}(\partial_s u)\, ds\, dt`,
 
-and the first term is the integral `∫_u σ` of `σ` over `u` in the orientation `ds ∧ dt` of
-`TauCeti.rectangleIntegral`. If the periods of `θ` on `H₁(M; ℤ)` are the time averages of the
-periods of the `θ_(X,t)`, this swept integral is `P(A)`
-(`TauCeti.SmoothMappingTorus.periodCharacter_torusClassHom_of_timeAverage`). On a boundaryless
-manifold, the time average `θ_X = ∫₀¹ θ_(X,t) dt` (`TauCeti.RoughForm.parametricIntegral` for the
-Lebesgue measure on `[0, 1]`) of a family of closed one-forms that is jointly `C¹` in the time and
-the point is a closed `C¹` form whose line integrals are the time averages of those of the
-`θ_(X,t)`, and its period character is this swept integral
-(`TauCeti.SmoothMappingTorus.periodCharacter_parametricIntegral_torusClassHom`). For an autonomous
-one-form the second term is the line integral of `θ` along any of the loops `s ↦ u (s, t)`, which
-are freely homotopic to each other (`TauCeti.SmoothMappingTorus.periodCharacter_torusClassHom`).
-In particular a loop of constant seamed paths `γ_s ≡ x_s` has period character the flux `∮ θ` of
-`θ` along the circle `s ↦ x_s`, which vanishes for `θ = 0`
-(`TauCeti.SmoothMappingTorus.periodCharacter_torusClassHom_of_const`).
+and the first term is the integral $`\int_u \sigma` of $`\sigma` over $`u` in the orientation
+$`ds \land dt` of {name}`TauCeti.rectangleIntegral`. If the periods of $`\theta` on
+$`H_1(M; \mathbb{Z})` are the time averages of the periods of the $`\theta_{X,t}`, this swept
+integral is $`P(A)`
+({forward}`TauCeti.SmoothMappingTorus.periodCharacter_torusClassHom_of_timeAverage`). On a
+boundaryless manifold, the time average $`\theta_X = \int_0^1 \theta_{X,t}\, dt`
+({name}`TauCeti.RoughForm.parametricIntegral` for the Lebesgue measure on $`[0, 1]`) of a family of
+closed one-forms that is jointly $`C^1` in the time and the point is a closed $`C^1` form whose line
+integrals are the time averages of those of the $`\theta_{X,t}`, and its period character is this
+swept integral
+({forward}`TauCeti.SmoothMappingTorus.periodCharacter_parametricIntegral_torusClassHom`). For an
+autonomous one-form the second term is the line integral of $`\theta` along any of the loops
+$`s \mapsto u (s, t)`, which are freely homotopic to each other
+({forward}`TauCeti.SmoothMappingTorus.periodCharacter_torusClassHom`). In particular a loop of
+constant seamed paths $`\gamma_s \equiv x_s` has period character the flux $`\oint \theta` of
+$`\theta` along the circle $`s \mapsto x_s`, which vanishes for $`\theta = 0`
+({forward}`TauCeti.SmoothMappingTorus.periodCharacter_torusClassHom_of_const`).
 
 ## Main definitions
 
-* `TauCeti.SmoothMappingTorus.periodCharacter hσ hσc θ`: the period character
-  `A ↦ -⟨[σ^f], A⟩ + ⟨[θ], ∂f A⟩` on the second homology of the mapping torus of `φ⁻¹`.
+* {forward}`TauCeti.SmoothMappingTorus.periodCharacter` applied to hσ, hσc and θ: the period
+  character $`A \mapsto -\langle[\sigma^f], A\rangle + \langle[\theta], \partial f A\rangle` on the
+  second homology of the mapping torus of $`\varphi^{-1}`.
 
 ## Main results
 
-* `TauCeti.SmoothMappingTorus.periodCharacter_singularHomologyMap_sectionFamily`,
-  `TauCeti.SmoothMappingTorus.periodCharacter_torusClassHom`: the period character of the torus
-  swept out by a smooth loop of seamed paths is `∫_u σ` plus the line integral of `θ` along one of
-  its loops.
-* `TauCeti.SmoothMappingTorus.periodCharacter_torusClassHom_of_timeAverage`:
-  with time-dependent forms `θ_t` whose periods average to those of `θ`, it is the swept integral
+* {forward}`TauCeti.SmoothMappingTorus.periodCharacter_singularHomologyMap_sectionFamily`,
+  {forward}`TauCeti.SmoothMappingTorus.periodCharacter_torusClassHom`: the period character of the
+  torus swept out by a smooth loop of seamed paths is $`\int_u \sigma` plus the line integral of
+  $`\theta` along one of its loops.
+* {forward}`TauCeti.SmoothMappingTorus.periodCharacter_torusClassHom_of_timeAverage`: with
+  time-dependent forms $`\theta_t` whose periods average to those of $`\theta`, it is the swept
+  integral of the action one-form.
+* {forward}`TauCeti.SmoothMappingTorus.periodCharacter_parametricIntegral_torusClassHom`: the period
+  character of the time average of a jointly $`C^1` family of closed one-forms is the swept integral
   of the action one-form.
-* `TauCeti.SmoothMappingTorus.periodCharacter_parametricIntegral_torusClassHom`: the period
-  character of the time average of a jointly `C¹` family of closed one-forms is the swept integral
-  of the action one-form.
-* `TauCeti.SmoothMappingTorus.periodCharacter_torusClassHom_of_const`: a loop of constant seamed
-  paths has period character the flux of `θ` around the circle it traces.
+* {forward}`TauCeti.SmoothMappingTorus.periodCharacter_torusClassHom_of_const`: a loop of constant
+  seamed paths has period character the flux of $`\theta` around the circle it traces.
 
 ## References
 
 * Y.-J. Lee, *Reidemeister torsion in Floer–Novikov theory and counting pseudo-holomorphic tori,
   I*, J. Symplectic Geom. 3 (2005), 221–311, §3.1, on the closed action one-form of a
   symplectomorphism perturbed by a symplectic vector field and its period character.
-* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford University
+* D. McDuff and D. Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford University
   Press, 2017, Section 10.2, on flux.
 -/
 
@@ -98,13 +109,15 @@ variable {E H M : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimens
 
 variable (hσ : SmoothForm.mpullback φ φ.contMDiff σ = σ) (hσc : σ.IsClosed)
 
-/-- **The period character of loops of seamed paths**: for a closed two-form `σ` preserved by `φ`
-and a one-form `θ` on `M`, the homomorphism `A ↦ -⟨[σ^f], A⟩ + ⟨[θ], ∂f A⟩` on the second homology
-of the topological mapping torus of `φ⁻¹`, the negative of the area transgression of `σ` plus the
-flux transgression of `θ`. On the torus class of a loop of `φ⁻¹`-seamed paths it is the integral
-of the closed action one-form `-∫₀¹ σ(∂_t γ, ·) dt + θ` along the loop
-(`TauCeti.SmoothMappingTorus.periodCharacter_torusClassHom`); it is meaningful for closed `C¹`
-forms `θ`. -/
+/-- *The period character of loops of seamed paths*: for a closed two-form {lean}`σ` preserved by
+{lean}`φ` and a one-form {lean}`θ` on {lean}`M`, the homomorphism
+$`A \mapsto -\langle[\sigma^f], A\rangle + \langle[\theta], \partial f A\rangle` on the second
+homology of the topological mapping torus of $`\varphi^{-1}`, the negative of the area transgression
+of {lean}`σ` plus the flux transgression of {lean}`θ`. On the torus class of a loop of
+$`\varphi^{-1}`-seamed paths it is the integral of the closed action one-form
+$`-\int_0^1 \sigma(\partial_t \gamma, \cdot)\, dt + \theta` along the loop
+({forward}`TauCeti.SmoothMappingTorus.periodCharacter_torusClassHom`); it is meaningful for closed
+$`C^1` forms {lean}`θ`. -/
 def periodCharacter (θ : RoughForm I M ℝ 1) :
     ((singularHomologyFunctor (ModuleCat.{0} ℤ) 2).obj (ModuleCat.of ℤ ℤ)).obj
       (TopCat.of (MappingTorus φ.toHomeomorph.symm)) →+ ℝ :=
@@ -124,8 +137,8 @@ theorem periodCharacter_zero :
     periodCharacter hσ hσc (0 : RoughForm I M ℝ 1) = -areaTransgression hσ hσc := by
   rw [periodCharacter, MappingTorus.fluxTransgression_zero, add_zero]
 
-/-- The period character of `θ + ψ` adds the flux transgression of `ψ` to that of `θ`, for closed
-`C¹` one-forms `θ` and `ψ`. -/
+/-- The period character of $`\theta + \psi` adds the flux transgression of {lean}`ψ` to that of
+{lean}`θ`, for closed $`C^1` one-forms {lean}`θ` and {lean}`ψ`. -/
 theorem periodCharacter_add {θ ψ : RoughForm I M ℝ 1} (hθ : IsSmoothForm I 1 θ)
     (hθc : mextDeriv θ = 0) (hψ : IsSmoothForm I 1 ψ) (hψc : mextDeriv ψ = 0) :
     periodCharacter hσ hσc (θ + ψ) =
@@ -144,16 +157,19 @@ theorem periodCharacter_add_mextDeriv {θ : RoughForm I M ℝ 1} {g : RoughForm 
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [T2Space M] [LocallyCompactSpace M]
   [SigmaCompactSpace M] in
-/-- The loops `s ↦ u (s, t)` of a smooth map `u : ℝ × ℝ → M` are `C¹`. -/
+/-- The loops $`s \mapsto u (s, t)` of a smooth map $`u : \mathbb{R} \times \mathbb{R} \to M` are
+$`C^1`. -/
 private theorem contMDiff_apply_mk_const {u : ℝ × ℝ → M} (hu : ContMDiff 𝓘(ℝ, ℝ × ℝ) I ∞ u)
     (t : ℝ) : ContMDiff 𝓘(ℝ, ℝ) I 1 fun s ↦ u (s, t) :=
   (hu.comp (contDiff_id.prodMk contDiff_const).contMDiff).of_le (by simp)
 
-/-- **The period character of a smooth loop of seamed paths.** Let `u : ℝ × ℝ → M` be smooth with
-`u (s, t + 1) = φ⁻¹ (u (s, t))`, let `ℓ` be a circle of `φ⁻¹`-seamed paths with `ℓ [s] = u (s, ·)`
-on `[0, 1]`, and let `θ` be a closed `C¹` one-form. The period character of the torus swept out by
-`ℓ` is `∫_u σ = ∫₀¹ ∫₀¹ σ(∂_s u, ∂_t u) dt ds` plus the line integral of `θ` along the loop
-`s ↦ u (s, t)`, for any time `t ∈ [0, 1]`. -/
+/-- *The period character of a smooth loop of seamed paths.* Let
+$`u : \mathbb{R} \times \mathbb{R} \to M` be smooth with $`u (s, t + 1) = \varphi^{-1} (u (s, t))`,
+let {lean}`ℓ` be a circle of $`\varphi^{-1}`-seamed paths with $`\mathcal{l} [s] = u (s, \cdot)` on
+$`[0, 1]`, and let {lean}`θ` be a closed $`C^1` one-form. The period character of the torus swept
+out by {lean}`ℓ` is
+$`\int_u \sigma = \int_0^1 \int_0^1 \sigma(\partial_s u, \partial_t u)\, dt\, ds` plus the line
+integral of {lean}`θ` along the loop $`s \mapsto u (s, t)`, for any time $`t \in [0, 1]`. -/
 theorem periodCharacter_singularHomologyMap_sectionFamily {u : ℝ × ℝ → M}
     (hu : ContMDiff 𝓘(ℝ, ℝ × ℝ) I ∞ u) (hseam : ∀ s t, u (s, t + 1) = φ.symm (u (s, t)))
     (ℓ : C(UnitAddCircle, SeamedPath φ.toHomeomorph.symm))
@@ -173,13 +189,15 @@ theorem periodCharacter_singularHomologyMap_sectionFamily {u : ℝ × ℝ → M}
       (contMDiff_apply_mk_const hu t)
       fun s ↦ hℓ s t]
 
-/-- **The period character of the torus class of a smooth loop of seamed paths.** Let `p` be a
-loop of `φ⁻¹`-seamed paths traced by a smooth map `u : ℝ × ℝ → M`, so that `p s = u (s, ·)` on
-`[0, 1]`, with `u` periodic in `s` and `u (s, t + 1) = φ⁻¹ (u (s, t))`, and let `θ` be a closed
-`C¹` one-form. The period character of the torus class of `p` is
-`∫_u σ = ∫₀¹ ∫₀¹ σ(∂_s u, ∂_t u) dt ds` plus the line integral of `θ` along the loop
-`s ↦ u (s, t)`, for any time `t ∈ [0, 1]`: the integral along `p` of the closed action one-form
-`γ ↦ -∫₀¹ σ(∂_t γ, ·) dt + θ`. -/
+/-- *The period character of the torus class of a smooth loop of seamed paths.* Let {lean}`p` be a
+loop of $`\varphi^{-1}`-seamed paths traced by a smooth map
+$`u : \mathbb{R} \times \mathbb{R} \to M`, so that $`p s = u (s, \cdot)` on $`[0, 1]`, with
+{lean}`u` periodic in $`s` and $`u (s, t + 1) = \varphi^{-1} (u (s, t))`, and let {lean}`θ` be a
+closed $`C^1` one-form. The period character of the torus class of {lean}`p` is
+$`\int_u \sigma = \int_0^1 \int_0^1 \sigma(\partial_s u, \partial_t u)\, dt\, ds` plus the line
+integral of {lean}`θ` along the loop $`s \mapsto u (s, t)`, for any time $`t \in [0, 1]`: the
+integral along {lean}`p` of the closed action one-form
+$`\gamma \mapsto -\int_0^1 \sigma(\partial_t \gamma, \cdot)\, dt + \theta`. -/
 theorem periodCharacter_torusClassHom {u : ℝ × ℝ → M} (hu : ContMDiff 𝓘(ℝ, ℝ × ℝ) I ∞ u)
     (hseam : ∀ s t, u (s, t + 1) = φ.symm (u (s, t))) (hper : ∀ s t, u (s + 1, t) = u (s, t))
     {γ : SeamedPath φ.toHomeomorph.symm} (p : Ω^ (Fin 1) (SeamedPath φ.toHomeomorph.symm) γ)
@@ -194,18 +212,22 @@ theorem periodCharacter_torusClassHom {u : ℝ × ℝ → M} (hu : ContMDiff �
       (contMDiff_apply_mk_const hu t)
       fun s ↦ (congrArg (fun γ : SeamedPath _ ↦ γ.val t) (hℓ s)).trans (hp s t)]
 
-/-- **The period character is the swept integral of the action one-form.** Let `θ_t` be a family
-of closed `C¹` one-forms, `t ∈ [0, 1]`, and `θ` a one-form whose periods on `H₁(M; ℤ)` are the
-time averages of the periods of the `θ_t`, as those of `∫₀¹ θ_t dt` are for a family regular
-enough to integrate under the periods. Let `p` be a loop of
-`φ⁻¹`-seamed paths traced by a smooth map `u : ℝ × ℝ → M`, so that `p s = u (s, ·)` on `[0, 1]`,
-with `u` periodic in `s` and `u (s, t + 1) = φ⁻¹ (u (s, t))`. Then the period character of `θ` on
-the torus class of `p` is
+/-- *The period character is the swept integral of the action one-form.* Let $`\theta_t` be a family
+of closed $`C^1` one-forms, $`t \in [0, 1]`, and {lean}`θ` a one-form whose periods on
+$`H_1(M; \mathbb{Z})` are the time averages of the periods of the $`\theta_t`, as those of
+$`\int_0^1 \theta_t\, dt` are for a family regular enough to integrate under the periods. Let
+{lean}`p` be a loop of $`\varphi^{-1}`-seamed paths traced by a smooth map
+$`u : \mathbb{R} \times \mathbb{R} \to M`, so that $`p s = u (s, \cdot)` on $`[0, 1]`, with
+{lean}`u` periodic in $`s` and $`u (s, t + 1) = \varphi^{-1} (u (s, t))`. Then the period character
+of {lean}`θ` on the torus class of {lean}`p` is
 
-`∫_u σ + ∫₀¹ ∫₀¹ θ_t(∂_s u(s, t)) ds dt`,
+$`\int_u \sigma + \int_0^1 \int_0^1 \theta_t(\partial_s u(s, t))\, ds\, dt`,
 
-the integral along `p` of the closed action one-form `γ ↦ -∫₀¹ σ(∂_t γ, ·) dt + ∫₀¹ θ_t(·) dt`,
-where `∫_u σ = ∫₀¹ ∫₀¹ σ(∂_s u, ∂_t u) dt ds = -∫₀¹ ∫₀¹ σ(∂_t u, ∂_s u) dt ds`. -/
+the integral along {lean}`p` of the closed action one-form
+$`\gamma \mapsto -\int_0^1 \sigma(\partial_t \gamma, \cdot)\, dt + \int_0^1 \theta_t(\cdot)\, dt`,
+where
+$`\int_u \sigma = \int_0^1 \int_0^1 \sigma(\partial_s u, \partial_t u)\, dt\, ds = -\int_0^1 \int_0^1 \sigma(\partial_t u, \partial_s u)\, dt\, ds`.
+-/
 theorem periodCharacter_torusClassHom_of_timeAverage {u : ℝ × ℝ → M}
     (hu : ContMDiff 𝓘(ℝ, ℝ × ℝ) I ∞ u) (hseam : ∀ s t, u (s, t + 1) = φ.symm (u (s, t)))
     (hper : ∀ s t, u (s + 1, t) = u (s, t))
@@ -226,17 +248,21 @@ theorem periodCharacter_torusClassHom_of_timeAverage {u : ℝ × ℝ → M}
       fun s t ↦ (congrArg (fun γ : SeamedPath _ ↦ γ.val t) (hℓ s)).trans (hp s t)]
   simp only [MappingTorus.fluxTransgression_apply, hθ]
 
-/-- **The period character of the time average is the swept integral of the action one-form.**
-On a boundaryless manifold, let `θ_t` be a family of closed one-forms, `t ∈ [0, 1]`, jointly `C¹` in
-the time and the point, for instance the forms `θ_(X,t) = ι_(X_t) σ` of a smooth time-dependent
-symplectic vector field. Their time average `θ_X = ∫₀¹ θ_t dt`
-(`TauCeti.RoughForm.parametricIntegral` for the Lebesgue measure on `[0, 1]`) is a closed `C¹`
-one-form, and its period character on the torus class of a loop `p` of `φ⁻¹`-seamed paths traced by
-a smooth map `u : ℝ × ℝ → M`, periodic in `s` with `u (s, t + 1) = φ⁻¹ (u (s, t))`, is
+/-- *The period character of the time average is the swept integral of the action one-form.* On a
+boundaryless manifold, let $`\theta_t` be a family of closed one-forms, $`t \in [0, 1]`, jointly
+$`C^1` in the time and the point, for instance the forms $`\theta_{X,t} = \iota_{X_t} \sigma` of a
+smooth time-dependent symplectic vector field. Their time average
+$`\theta_X = \int_0^1 \theta_t\, dt` ({name}`TauCeti.RoughForm.parametricIntegral` for the Lebesgue
+measure on $`[0, 1]`) is a closed $`C^1` one-form, and its period character on the torus class of a
+loop {lean}`p` of $`\varphi^{-1}`-seamed paths traced by a smooth map
+$`u : \mathbb{R} \times \mathbb{R} \to M`, periodic in $`s` with
+$`u (s, t + 1) = \varphi^{-1} (u (s, t))`, is
 
-`∫_u σ + ∫₀¹ ∫₀¹ θ_t(∂_s u(s, t)) ds dt`,
+$`\int_u \sigma + \int_0^1 \int_0^1 \theta_t(\partial_s u(s, t))\, ds\, dt`,
 
-the integral along `p` of the closed action one-form `γ ↦ -∫₀¹ σ(∂_t γ, ·) dt + ∫₀¹ θ_t(·) dt`. -/
+the integral along {lean}`p` of the closed action one-form
+$`\gamma \mapsto -\int_0^1 \sigma(\partial_t \gamma, \cdot)\, dt + \int_0^1 \theta_t(\cdot)\, dt`.
+-/
 theorem periodCharacter_parametricIntegral_torusClassHom [I.Boundaryless] {u : ℝ × ℝ → M}
     (hu : ContMDiff 𝓘(ℝ, ℝ × ℝ) I ∞ u) (hseam : ∀ s t, u (s, t + 1) = φ.symm (u (s, t)))
     (hper : ∀ s t, u (s + 1, t) = u (s, t))
@@ -281,11 +307,11 @@ theorem periodCharacter_parametricIntegral_torusClassHom [I.Boundaryless] {u : �
     MeasureTheory.integral_Icc_eq_integral_Ioc, ← intervalIntegral.integral_of_le zero_le_one]
   simp only [pathIntegral_def]
 
-/-- **A loop of constant seamed paths has period character the flux around the circle it
-traces.** If each path of a loop `p` of `φ⁻¹`-seamed paths is constant, at a smooth `1`-periodic
-family `x s`, the torus it sweeps out lies over the circle `s ↦ x s` of fixed points of `φ`. Its
-area transgression vanishes, and its period character is the line integral of the closed `C¹`
-one-form `θ` around that circle. -/
+/-- *A loop of constant seamed paths has period character the flux around the circle it traces.* If
+each path of a loop {lean}`p` of $`\varphi^{-1}`-seamed paths is constant, at a smooth $`1`-periodic
+family $`x(s)`, the torus it sweeps out lies over the circle $`s \mapsto x s` of fixed points of
+{lean}`φ`. Its area transgression vanishes, and its period character is the line integral of the
+closed $`C^1` one-form {lean}`θ` around that circle. -/
 theorem periodCharacter_torusClassHom_of_const {x : ℝ → M} (hx : ContMDiff 𝓘(ℝ) I ∞ x)
     (hper : ∀ s, x (s + 1) = x s)
     {γ : SeamedPath φ.toHomeomorph.symm} (p : Ω^ (Fin 1) (SeamedPath φ.toHomeomorph.symm) γ)
