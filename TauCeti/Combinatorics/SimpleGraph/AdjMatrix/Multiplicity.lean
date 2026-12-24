@@ -12,6 +12,8 @@ import TauCeti.Analysis.Matrix.Eigenvalues.Basic
 import TauCeti.Combinatorics.SimpleGraph.LapMatrix.Basic
 import TauCeti.LinearAlgebra.Eigenspace.DiagonalBasis
 
+set_option doc.verso true
+
 /-!
 # Adjacency eigenvalue multiplicities
 
@@ -29,7 +31,7 @@ namespace SimpleGraph
 
 variable {V : Type*} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj]
 
-/-- The dimension of the eigenspace of `θ` for the real adjacency matrix of `G`. -/
+/-- The dimension of the eigenspace of {lean}`θ` for the real adjacency matrix of {lean}`G`. -/
 noncomputable def adjEigenMultiplicity (θ : ℝ) : ℕ :=
   Module.finrank ℝ (Module.End.eigenspace (G.adjMatrix ℝ).mulVecLin θ)
 
@@ -38,7 +40,7 @@ theorem adjEigenMultiplicity_def (θ : ℝ) :
     G.adjEigenMultiplicity θ =
       Module.finrank ℝ (Module.End.eigenspace (G.adjMatrix ℝ).mulVecLin θ) := (rfl)
 
-/-- The multiplicity of `θ` counts its entries in the sorted adjacency spectrum. -/
+/-- The multiplicity of {lean}`θ` counts its entries in the sorted adjacency spectrum. -/
 theorem adjEigenMultiplicity_eq_card [DecidableEq V] (θ : ℝ) :
     G.adjEigenMultiplicity θ = Nat.card {i // G.adjEigenvalues i = θ} := by
   obtain ⟨u, hu⟩ :=
@@ -51,12 +53,12 @@ theorem adjEigenMultiplicity_eq_card [DecidableEq V] (θ : ℝ) :
       id_eq] using hu i
   rw [adjEigenMultiplicity_def, b.finrank_eigenspace_eq_card hb]
 
-/-- The multiplicity of `θ` is its number of occurrences in the adjacency spectrum. -/
+/-- The multiplicity of {lean}`θ` is its number of occurrences in the adjacency spectrum. -/
 theorem adjEigenMultiplicity_eq_count_adjSpectrum [DecidableEq V] (θ : ℝ) :
     G.adjEigenMultiplicity θ = G.adjSpectrum.count θ := by
   rw [count_adjSpectrum, toLin'_apply', adjEigenMultiplicity_def]
 
-/-- Adjacency multiplicity counts the indices of the sorted eigenvalue list equal to `θ`. -/
+/-- Adjacency multiplicity counts the indices of the sorted eigenvalue list equal to {lean}`θ`. -/
 theorem adjEigenMultiplicity_eq_card_filter [DecidableEq V] (θ : ℝ)
     [DecidablePred (fun i ↦ G.adjEigenvalues i = θ)] :
     G.adjEigenMultiplicity θ = #{i | G.adjEigenvalues i = θ} := by

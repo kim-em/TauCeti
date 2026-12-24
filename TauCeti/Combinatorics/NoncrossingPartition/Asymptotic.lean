@@ -8,28 +8,34 @@ module
 public import Mathlib.Analysis.RCLike.Basic
 public import Mathlib.Analysis.SpecificLimits.Basic
 public import TauCeti.Combinatorics.NoncrossingPartition.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Sums over noncrossing partitions of quantities of order `1 / N`
+# Sums over noncrossing partitions of quantities of order $`1 / N`
 
-Let `m N k` be quantities with `N * m N k → κ k` as `N → ∞` for every `k ≥ 1`. In a weighted sum
-`∑_{σ ∈ NC(B)} w σ ∏_{D ∈ σ} m N #D` over the noncrossing partitions of a nonempty set `B`, the
-term of a partition with `j` parts is of order `N ^ (-j)`. So after multiplying by `N`, only the
-partition `1̂` with one part survives in the limit, and the sum tends to `w 1̂ * κ #B`.
+Let $`m(N, k)` be quantities with $`N \cdot m(N, k) \to \kappa(k)` as $`N \to \infty` for every
+$`k \ge 1`. In a weighted sum
+$`\sum_{\sigma \in \operatorname{NC}(B)} w(\sigma) \prod_{D \in \sigma} m(N, \#D)` over the
+noncrossing partitions of a nonempty set $`B`, the term of a partition with $`j` parts is of order
+$`N^{-j}`. So after multiplying by $`N`, only the partition $`\hat{1}` with one part survives in the
+limit, and the sum tends to $`w(\hat{1}) \cdot \kappa(\#B)`.
 
-With the Möbius weights `w σ = μ(σ, 1̂)` this says that `N` times the free cumulant computed from
-the moments `m N` tends to `κ #B`, which drives the limit theorem for sums of free, identically
-distributed elements. With the weights `1` it says that `N` times the moment computed from the
-free cumulants `m N` tends to `κ #B`.
+With the Möbius weights $`w(\sigma) = \mu(\sigma, \hat{1})` this says that $`N` times the free
+cumulant computed from the moments $`m(N)` tends to $`\kappa(\#B)`, which drives the limit theorem
+for sums of free, identically distributed elements. With the weights $`1` it says that $`N` times
+the moment computed from the free cumulants $`m(N)` tends to $`\kappa(\#B)`.
 
 ## Main results
 
-* `TauCeti.tendsto_natCast_mul_sum_mul_prod` — if `N * m N k → κ k` for every `k ≥ 1`, then for
-  weights `w` on `NC(B)`, `N * ∑_{σ ∈ NC(B)} w σ ∏_{D ∈ σ} m N #D → w 1̂ * κ #B`.
+* {forward}`TauCeti.tendsto_natCast_mul_sum_mul_prod` — if $`N \cdot m(N, k) \to \kappa(k)` for
+  every $`k \ge 1`, then for weights $`w` on $`\operatorname{NC}(B)`,
+  $`N \cdot \sum_{\sigma \in \operatorname{NC}(B)} w(\sigma) \prod_{D \in \sigma} m(N, \#D) \to w(\hat{1}) \cdot \kappa(\#B)`.
 
 ## References
 
-* A. Nica, R. Speicher, *Lectures on the Combinatorics of Free Probability*, Lecture 13 (the
+* A. Nica, R. Speicher, _Lectures on the Combinatorics of Free Probability_, Lecture 13 (the
   estimate in the proof of Theorem 13.1, the limit theorem for sums of free, identically
   distributed elements).
 -/
@@ -42,11 +48,14 @@ namespace TauCeti
 
 variable {𝕜 : Type*} [RCLike 𝕜]
 
-/-- If `N * m N k → κ k` for every `k ≥ 1`, then for a nonempty set `B` of positions and weights
-`w` on `NC(B)`, `N * ∑_{σ ∈ NC(B)} w σ ∏_{D ∈ σ} m N #D` tends to `w 1̂ * κ #B`: the term of
-`σ = 1̂` is `w 1̂ * N * m N #B`, and every other term has at least two parts, so it is `O(1 / N)`.
-For the Möbius weights `w σ = μ(σ, 1̂)` the sum is the free cumulant of an element with moments
-`m N`, and for the weights `1` it is the moment of an element with free cumulants `m N`. -/
+/-- If $`N \cdot m(N, k) \to \kappa(k)` for every $`k \ge 1`, then for a nonempty set {lean}`B` of
+positions and weights {lean}`w` on $`\operatorname{NC}(B)`,
+$`N \cdot \sum_{\sigma \in \operatorname{NC}(B)} w(\sigma) \prod_{D \in \sigma} m(N, \#D)` tends to
+$`w(\hat{1}) \cdot \kappa(\#B)`: the term of $`\sigma = \hat{1}` is
+$`w(\hat{1}) \cdot N \cdot m(N, \#B)`, and every other term has at least two parts, so it is
+$`O(1 / N)`. For the Möbius weights $`w(\sigma) = \mu(\sigma, \hat{1})` the sum is the free cumulant
+of an element with moments $`m(N)`, and for the weights $`1` it is the moment of an element with
+free cumulants $`m(N)`. -/
 theorem tendsto_natCast_mul_sum_mul_prod {α : Type*} [LinearOrder α] {m : ℕ → ℕ → 𝕜}
     {κ : ℕ → 𝕜} (hm : ∀ k, k ≠ 0 → Tendsto (fun N : ℕ => (N : 𝕜) * m N k) atTop (𝓝 (κ k)))
     {B : Finset α} (hB : B.Nonempty) (w : NoncrossingPartition B → 𝕜) :

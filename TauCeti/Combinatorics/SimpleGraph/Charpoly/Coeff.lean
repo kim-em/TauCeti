@@ -10,32 +10,37 @@ public import Mathlib.Combinatorics.SimpleGraph.Clique
 public import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
 import TauCeti.Combinatorics.SimpleGraph.AdjMatrix.Basic
 import TauCeti.Combinatorics.SimpleGraph.Clique.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The first coefficients of the characteristic polynomial of a graph
 
-Write `p_G(t) = det(tI - A)` for the characteristic polynomial of the adjacency matrix `A` of a
-finite simple graph `G` on `n` vertices, over a commutative ring, and `a_j` for its coefficient of
-`t^(n - j)`. By Mathlib's `Matrix.charpoly_coeff_eq_sum_minors`, for `j ≤ n` the coefficient `a_j`
-is `(-1)^j` times the sum of the principal minors of `A` of order `j`. The principal minors of small
-order are read off the graph: those of order `1` vanish, one of order `2` is `-1` on an edge and `0`
-otherwise, and one of order `3` is `2` on a triangle and `0` otherwise. Consequently `a₁ = 0`,
-`a₂ = -m` with `m` the number of edges, and `a₃ = -2t` with `t` the number of triangles. The first
-two hold on every nonempty vertex type and the third for `n ≥ 3`: the index `n - j` is truncated in
-`ℕ`, and for the graph `K₂` the coefficient at the truncated index `n - 3 = 0` is `a₂ = -1`, not
-`-2t = 0`.
+Write $`p_G(t) = \det(tI - A)` for the characteristic polynomial of the adjacency matrix $`A` of a
+finite simple graph $`G` on $`n` vertices, over a commutative ring, and $`a_j` for its coefficient
+of $`t^{n - j}`. By Mathlib's {name}`Matrix.charpoly_coeff_eq_sum_minors`, for $`j \le n` the
+coefficient $`a_j` is $`(-1)^j` times the sum of the principal minors of $`A` of order $`j`. The
+principal minors of small order are read off the graph: those of order $`1` vanish, one of order
+$`2` is $`-1` on an edge and $`0` otherwise, and one of order $`3` is $`2` on a triangle and $`0`
+otherwise. Consequently $`a_1 = 0`, $`a_2 = -m` with $`m` the number of edges, and $`a_3 = -2t` with
+$`t` the number of triangles. The first two hold on every nonempty vertex type and the third for
+$`n \ge 3`: the index $`n - j` is truncated in $`\mathbb{N}`, and for the graph $`K_2` the
+coefficient at the truncated index $`n - 3 = 0` is $`a_2 = -1`, not $`-2t = 0`.
 
-The small principal minors are computed in `TauCeti.Combinatorics.SimpleGraph.AdjMatrix.Basic`.
+The small principal minors are computed in
+{module}`TauCeti.Combinatorics.SimpleGraph.AdjMatrix.Basic`.
 
 ## Main results
 
-* `SimpleGraph.coeff_charpoly_adjMatrix_card_sub_one`,
-  `SimpleGraph.coeff_charpoly_adjMatrix_card_sub_two`,
-  `SimpleGraph.coeff_charpoly_adjMatrix_card_sub_three`: `a₁ = 0`, `a₂ = -m` and `a₃ = -2t`.
+* {forward}`SimpleGraph.coeff_charpoly_adjMatrix_card_sub_one`,
+  {forward}`SimpleGraph.coeff_charpoly_adjMatrix_card_sub_two`,
+  {forward}`SimpleGraph.coeff_charpoly_adjMatrix_card_sub_three`: $`a_1 = 0`, $`a_2 = -m` and
+  $`a_3 = -2t`.
 
 ## References
 
-* N. Biggs, *Algebraic Graph Theory*, 2nd ed., Cambridge University Press, 1993,
+* N. Biggs, _Algebraic Graph Theory_, 2nd ed., Cambridge University Press, 1993,
   Proposition 2.3, p. 8.
 -/
 
@@ -51,14 +56,14 @@ variable {V R : Type*} (G : SimpleGraph V) [DecidableRel G.Adj] [CommRing R]
 
 variable [DecidableEq V] [Fintype V]
 
-/-- The coefficient of `t^(n - 1)` in the characteristic polynomial of a graph on a nonempty
+/-- The coefficient of $`t^{n - 1}` in the characteristic polynomial of a graph on a nonempty
 vertex type vanishes. -/
 theorem coeff_charpoly_adjMatrix_card_sub_one [Nonempty V] :
     (G.adjMatrix R).charpoly.coeff (Fintype.card V - 1) = 0 := by
   rw [← neg_eq_zero, ← trace_eq_neg_charpoly_coeff, trace_adjMatrix]
 
-/-- The coefficient of `t^(n - 2)` in the characteristic polynomial of a graph on a nonempty
-vertex type is minus its number of edges. For `n = 1` the index `n - 2` is truncated to `0`, and
+/-- The coefficient of $`t^{n - 2}` in the characteristic polynomial of a graph on a nonempty
+vertex type is minus its number of edges. For $`n = 1` the index $`n - 2` is truncated to $`0`, and
 both sides vanish. -/
 theorem coeff_charpoly_adjMatrix_card_sub_two [Nonempty V] :
     (G.adjMatrix R).charpoly.coeff (Fintype.card V - 2) = -#G.edgeFinset := by
@@ -78,7 +83,7 @@ theorem coeff_charpoly_adjMatrix_card_sub_two [Nonempty V] :
     simpa [h1] using G.card_edgeFinset_le_card_choose_two
   simp [hA, hm, h1, charpoly_zero]
 
-/-- For `n ≥ 3`, the coefficient of `t^(n - 3)` in the characteristic polynomial of a graph is
+/-- For $`n \ge 3`, the coefficient of $`t^{n - 3}` in the characteristic polynomial of a graph is
 minus twice its number of triangles. -/
 theorem coeff_charpoly_adjMatrix_card_sub_three (hn : 3 ≤ Fintype.card V) :
     (G.adjMatrix R).charpoly.coeff (Fintype.card V - 3) = -2 * #(G.cliqueFinset 3) := by

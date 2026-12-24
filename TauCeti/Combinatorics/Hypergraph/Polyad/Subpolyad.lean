@@ -13,13 +13,13 @@ set_option doc.verso true
 /-!
 # Subpolyads of a triadic polyad
 
-A `Subpolyad3 P` selects arbitrary subgraphs of the three pair supports of $`P`. Its triple
-support is computed by requiring all three coordinate pairs to be selected. These are the
-subtriad tests used in hypergraph regularity; restricting the three vertex cells is only a
+A {forward}`TauCeti.Subpolyad3` of $`P` selects arbitrary subgraphs of the three pair supports of
+$`P`. Its triple support is computed by requiring all three coordinate pairs to be selected. These
+are the subtriad tests used in hypergraph regularity; restricting the three vertex cells is only a
 special case, supplied by {forward (full := TauCeti.Subpolyad3.ofSubcells)}`Subpolyad3.ofSubcells`.
 
 Subpolyads are extensional in their three selected pair graphs and form a finite type, even without
-a finite pair palette, with at most `2 ^ (3 * |V|²)` subpolyads per polyad
+a finite pair palette, with at most $`2^{3 |V|^2}` subpolyads per polyad
 ({forward}`TauCeti.card_subpolyad3_le`). Their supports lie in the parent support. Nonempty finite
 intersections are formed coordinatewise and their supports are the intersections of the supports.
 The subcell constructor accepts arbitrary vertex sets and intersects with the parent pair supports,
@@ -114,7 +114,7 @@ private theorem pairData_injective : Function.Injective
 
 end Subpolyad3
 
-/-- The number of subpolyads of a polyad on a host {lean}`V` is at most `2 ^ (3 * |V|²)`. -/
+/-- The number of subpolyads of a polyad on a host {lean}`V` is at most $`2^{3 |V|^2}`. -/
 theorem card_subpolyad3_le (P : Polyad3 S) :
     Fintype.card (Subpolyad3 P) ≤ 2 ^ (3 * Fintype.card V ^ 2) := by
   have hcard : Fintype.card (Subpolyad3 P) ≤

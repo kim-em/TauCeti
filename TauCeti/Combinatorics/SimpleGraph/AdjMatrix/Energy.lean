@@ -11,35 +11,40 @@ import Mathlib.Algebra.Order.Chebyshev
 import Mathlib.Analysis.MeanInequalities
 import Mathlib.RingTheory.Polynomial.RationalRoot
 import TauCeti.Algebra.BigOperators.Finset.OffDiagonal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The energy of a graph
 
-`SimpleGraph.energy` is the sum `E = ∑ |θᵢ|` of the absolute values of the adjacency eigenvalues
-of a finite simple graph. With `n` vertices and `m` edges:
+{forward}`SimpleGraph.energy` is the sum $`E = \sum_i |\theta_i|` of the absolute values of the
+adjacency eigenvalues of a finite simple graph. With $`n` vertices and $`m` edges:
 
-* `SimpleGraph.two_mul_sqrt_le_energy`: `2√m ≤ E`;
-* `SimpleGraph.energy_le_sqrt`: `E ≤ √(2mn)`;
-* `SimpleGraph.sqrt_det_le_energy`: `√(2m + n(n-1)|det A|^{2/n}) ≤ E`;
-* `SimpleGraph.energy_bounds`: the three bounds together;
-* `SimpleGraph.energy_eq_two_mul_of_rat`: a rational energy is an even integer.
+* {forward}`SimpleGraph.two_mul_sqrt_le_energy`: $`2\sqrt{m} \le E`;
+* {forward}`SimpleGraph.energy_le_sqrt`: $`E \le \sqrt{2mn}`;
+* {forward}`SimpleGraph.sqrt_det_le_energy`: $`\sqrt{2m + n(n-1)|\det A|^{2/n}} \le E`;
+* {forward}`SimpleGraph.energy_bounds`: the three bounds together;
+* {forward}`SimpleGraph.energy_eq_two_mul_of_rat`: a rational energy is an even integer.
 
-All the bounds start from `E² = 2m + ∑_{i ≠ j} |θᵢθⱼ|` (`SimpleGraph.sq_energy`), which combines
-`∑ θᵢ² = 2m` with the expansion of a squared sum. The off-diagonal sum is at least
-`|∑_{i ≠ j} θᵢθⱼ| = |(∑ θᵢ)² - ∑ θᵢ²| = 2m`, and at least `n(n-1)` times the geometric mean
-`|det A|^{2/n}` of its terms by the AM–GM inequality. The upper bound is Cauchy–Schwarz. For
-integrality, `E` is twice the sum of the positive parts of the eigenvalues
-(`SimpleGraph.energy_eq_two_mul_sum_posPart`), each eigenvalue is a root of the monic integer
-characteristic polynomial (`SimpleGraph.isIntegral_adjEigenvalues`), and a rational number
-integral over `ℤ` is an integer.
+All the bounds start from $`E^2 = 2m + \sum_{i \ne j} |\theta_i\theta_j|`
+({forward}`SimpleGraph.sq_energy`), which combines $`\sum_i \theta_i^2 = 2m` with the expansion of a
+squared sum. The off-diagonal sum is at least
+$`\left|\sum_{i \ne j} \theta_i\theta_j\right| = \left|\left(\sum_i \theta_i\right)^2 - \sum_i \theta_i^2\right| = 2m`,
+and at least $`n(n-1)` times the geometric mean $`|\det A|^{2/n}` of its terms by the AM–GM
+inequality. The upper bound is Cauchy–Schwarz. For integrality, $`E` is twice the sum of the
+positive parts of the eigenvalues ({forward}`SimpleGraph.energy_eq_two_mul_sum_posPart`), each
+eigenvalue is a root of the monic integer characteristic polynomial
+({name}`SimpleGraph.isIntegral_adjEigenvalues`), and a rational number integral over $`\mathbb{Z}`
+is an integer.
 
 ## References
 
-* A. E. Brouwer and W. H. Haemers, *Spectra of Graphs*, Springer Universitext (2012),
+* A. E. Brouwer and W. H. Haemers, _Spectra of Graphs_, Springer Universitext (2012),
   Exercise 3.10, p. 65.
-* D. Cvetković, P. Rowlinson and S. Simić, *An Introduction to the Theory of Graph Spectra*,
+* D. Cvetković, P. Rowlinson and S. Simić, _An Introduction to the Theory of Graph Spectra_,
   LMS Student Texts 75, Cambridge University Press (2010), Proposition 9.2.2, p. 270.
-* R. B. Bapat, *Graphs and Matrices*, 2nd ed., Universitext, Springer (2014), Theorem 3.27,
+* R. B. Bapat, _Graphs and Matrices_, 2nd ed., Universitext, Springer (2014), Theorem 3.27,
   p. 40.
 -/
 
@@ -51,7 +56,7 @@ namespace SimpleGraph
 
 variable {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]
 
-/-- The **energy** of a graph: the sum of the absolute values of its adjacency eigenvalues. -/
+/-- The *energy* of a graph: the sum of the absolute values of its adjacency eigenvalues. -/
 noncomputable def energy : ℝ :=
   ∑ i, |G.adjEigenvalues i|
 
@@ -75,8 +80,8 @@ theorem energy_bot [DecidableRel (⊥ : SimpleGraph V).Adj] :
     (⊥ : SimpleGraph V).energy = 0 :=
   (energy_eq_zero_iff _).mpr rfl
 
-/-- The square of the energy is twice the number of edges plus the sum of `|θᵢθⱼ|` over the
-pairs of distinct indices. -/
+/-- The square of the energy is twice the number of edges plus the sum of $`|\theta_i\theta_j|` over
+the pairs of distinct indices. -/
 theorem sq_energy :
     G.energy ^ 2 = 2 * #G.edgeFinset + ∑ p ∈ univ.offDiag,
       |G.adjEigenvalues p.1 * G.adjEigenvalues p.2| := by
@@ -94,7 +99,7 @@ theorem energy_eq_two_mul_sum_posPart : G.energy = 2 * ∑ i, (G.adjEigenvalues 
   rw [energy_def, ← sum_congr rfl fun i _ ↦ posPart_add_negPart (G.adjEigenvalues i),
     sum_add_distrib, ← h, two_mul]
 
-/-- **The lower bound** `2√m ≤ E`. -/
+/-- *The lower bound* $`2\sqrt{m} \le E`. -/
 theorem two_mul_sqrt_le_energy : 2 * √(#G.edgeFinset) ≤ G.energy := by
   have h := G.sq_energy
   have hsq := sq_sum_eq_sum_sq_add_sum_offDiag univ G.adjEigenvalues
@@ -105,15 +110,15 @@ theorem two_mul_sqrt_le_energy : 2 * √(#G.edgeFinset) ≤ G.energy := by
   rw [← Real.sqrt_sq G.energy_nonneg, ← Real.sqrt_sq zero_le_two, ← Real.sqrt_mul (sq_nonneg _)]
   exact Real.sqrt_le_sqrt (by linarith)
 
-/-- **The upper bound** `E ≤ √(2mn)`, by Cauchy–Schwarz. -/
+/-- *The upper bound* $`E \le \sqrt{2mn}`, by Cauchy–Schwarz. -/
 theorem energy_le_sqrt : G.energy ≤ √(2 * #G.edgeFinset * Fintype.card V) := by
   have h := sq_sum_le_card_mul_sum_sq (s := univ) (f := fun i ↦ |G.adjEigenvalues i|)
   simp only [sq_abs, sum_adjEigenvalues_sq, card_univ, Fintype.card_fin] at h
   rw [← Real.sqrt_sq G.energy_nonneg, energy_def]
   exact Real.sqrt_le_sqrt (by linarith)
 
-/-- The off-diagonal sum of `|θᵢθⱼ|` is at least `n(n-1)` times `|det A|^{2/n}`, by the AM–GM
-inequality on its `n(n-1)` terms. -/
+/-- The off-diagonal sum of $`|\theta_i\theta_j|` is at least $`n(n-1)` times $`|\det A|^{2/n}`, by
+the AM–GM inequality on its $`n(n-1)` terms. -/
 theorem card_mul_abs_det_rpow_le_sum_offDiag :
     Fintype.card V * (Fintype.card V - 1) * |(G.adjMatrix ℝ).det| ^ ((2 : ℝ) / Fintype.card V) ≤
       ∑ p ∈ univ.offDiag, |G.adjEigenvalues p.1 * G.adjEigenvalues p.2| := by
@@ -151,14 +156,15 @@ theorem card_mul_abs_det_rpow_le_sum_offDiag :
   push_cast [Nat.cast_sub (one_le_two.trans hn)]
   field_simp
 
-/-- **The determinant bound** `√(2m + n(n-1)|det A|^{2/n}) ≤ E`. -/
+/-- *The determinant bound* $`\sqrt{2m + n(n-1)|\det A|^{2/n}} \le E`. -/
 theorem sqrt_det_le_energy :
     √(2 * #G.edgeFinset + Fintype.card V * (Fintype.card V - 1) *
       |(G.adjMatrix ℝ).det| ^ ((2 : ℝ) / Fintype.card V)) ≤ G.energy := by
   rw [← Real.sqrt_sq G.energy_nonneg, G.sq_energy]
   exact Real.sqrt_le_sqrt (by linarith [G.card_mul_abs_det_rpow_le_sum_offDiag])
 
-/-- **Energy bounds.** `2√m ≤ E ≤ √(2mn)` and `E ≥ √(2m + n(n-1)|det A|^{2/n})`. -/
+/-- *Energy bounds.* $`2\sqrt{m} \le E \le \sqrt{2mn}` and
+$`E \ge \sqrt{2m + n(n-1)|\det A|^{2/n}}`. -/
 theorem energy_bounds :
     2 * √(#G.edgeFinset) ≤ G.energy ∧
       G.energy ≤ √(2 * #G.edgeFinset * Fintype.card V) ∧
@@ -166,7 +172,7 @@ theorem energy_bounds :
           |(G.adjMatrix ℝ).det| ^ ((2 : ℝ) / Fintype.card V)) ≤ G.energy :=
   ⟨G.two_mul_sqrt_le_energy, G.energy_le_sqrt, G.sqrt_det_le_energy⟩
 
-/-- **Rational energy is an even integer.** -/
+/-- *Rational energy is an even integer.* -/
 theorem energy_eq_two_mul_of_rat (h : ∃ q : ℚ, G.energy = q) : ∃ k : ℕ, G.energy = 2 * k := by
   obtain ⟨q, hq⟩ := h
   have hE := G.energy_eq_two_mul_sum_posPart

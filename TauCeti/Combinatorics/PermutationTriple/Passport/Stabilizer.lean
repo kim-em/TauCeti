@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Combinatorics.PermutationTriple.Passport.Normalizer
 
+set_option doc.verso true
+
 /-!
 # Stabilizers of generating triples
 
@@ -20,8 +22,8 @@ no connectedness or admissibility hypothesis is needed.
 
 ## References
 
-* S. K. Lando, A. K. Zvonkin, *Graphs on Surfaces and Their Applications*, §1.5.
-* M. Musty, S. Schiavone, J. Sijsling, J. Voight, *A database of Belyi maps*, §2.
+* S. K. Lando, A. K. Zvonkin, _Graphs on Surfaces and Their Applications_, §1.5.
+* M. Musty, S. Schiavone, J. Sijsling, J. Voight, _A database of Belyi maps_, §2.
 -/
 
 open Equiv MulAction

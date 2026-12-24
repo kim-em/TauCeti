@@ -10,46 +10,54 @@ public import Mathlib.Data.Set.Finite.Basic
 import Mathlib.Data.Fintype.Pigeonhole
 import Mathlib.Data.Nat.Nth
 import TauCeti.Data.Finset.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The infinite Ramsey theorem
 
-For every `m : ℕ`, every colouring of the `m`-element subsets of an infinite set with finitely
-many colours has an infinite monochromatic subset: an infinite set all of whose `m`-element
-subsets have the same colour. This is Ramsey's theorem `ω → (ω)ᵐ_k`. The finite Ramsey theorem
-for hypergraphs is `TauCeti.hypergraphRamseyProp_iff`.
+For every $`m : \mathbb{N}`, every colouring of the $`m`-element subsets of an infinite set with
+finitely many colours has an infinite monochromatic subset: an infinite set all of whose
+$`m`-element subsets have the same colour. This is Ramsey's theorem $`\omega \to (\omega)^m_k`. The
+finite Ramsey theorem for hypergraphs is
+{name (scope := "TauCeti.Combinatorics.Ramsey.Hypergraph")}`TauCeti.hypergraphRamseyProp_iff`.
 
-Colourings are functions `χ : Finset α → K`, of which only the values on `m`-element sets matter,
-as in `Finset.exists_monochromatic_subset_of_hypergraphRamseyNumber_le`. Finiteness of `K` cannot
-be dropped for `m ≥ 1`: an injective colouring of the finite subsets of `ℕ` by `ℕ` has no
-monochromatic set with two distinct `m`-element subsets, so no infinite monochromatic set.
+Colourings are functions $`\chi : \operatorname{Finset}(\alpha) \to K`, of which only the values on
+$`m`-element sets matter, as in
+{name (scope := "TauCeti.Combinatorics.Ramsey.Hypergraph")}`Finset.exists_monochromatic_subset_of_hypergraphRamseyNumber_le`.
+Finiteness of $`K` cannot be dropped for $`m \ge 1`: an injective colouring of the finite subsets of
+$`\mathbb{N}` by $`\mathbb{N}` has no monochromatic set with two distinct $`m`-element subsets, so
+no infinite monochromatic set.
 
 ## Main results
 
-* `Set.Infinite.exists_infinite_monochromatic_subset`: the infinite Ramsey theorem. Every
-  infinite set `S` has an infinite subset `H` whose `m`-element subsets all have one colour.
-* `Set.Infinite.exists_infinite_monochromatic_subset_list`: the same statement for colourings
-  of strictly increasing lists of length `m` in a linear order, the form in which `m`-element
-  subsets of `ℕ` are coded as increasing `m`-tuples in computability theory and reverse
-  mathematics.
-* `exists_strictMono_monochromatic`: the subsequence form over `ℕ`. Some strictly increasing
-  `φ : ℕ → ℕ` maps every `m`-element set to a set of one colour.
+* {forward}`Set.Infinite.exists_infinite_monochromatic_subset`: the infinite Ramsey theorem. Every
+  infinite set $`S` has an infinite subset $`H` whose $`m`-element subsets all have one colour.
+* {forward}`Set.Infinite.exists_infinite_monochromatic_subset_list`: the same statement for
+  colourings of strictly increasing lists of length $`m` in a linear order, the form in which
+  $`m`-element subsets of $`\mathbb{N}` are coded as increasing $`m`-tuples in computability theory
+  and reverse mathematics.
+* {forward (full := TauCeti.exists_strictMono_monochromatic)}`exists_strictMono_monochromatic`: the
+  subsequence form over $`\mathbb{N}`. Some strictly increasing
+  $`\varphi : \mathbb{N} \to \mathbb{N}` maps every $`m`-element set to a set of one colour.
 
 ## Implementation notes
 
-The theorem is proved first for subsets of `ℕ`, by induction on `m`. For an infinite `B ⊆ ℕ`
-with least element `a`, the induction hypothesis, applied to `A ↦ χ (insert a A)` on the elements
-of `B` above `a`, gives an infinite subset and a colour. Iterating this from `S` produces a
-strictly increasing sequence `a₀ < a₁ < ⋯` of least elements, each `aⱼ` with `j > i` lying in the
-set chosen at step `i`. By the pigeonhole principle infinitely many steps share a colour, and the
-corresponding `aᵢ` form the monochromatic set. An arbitrary infinite set contains a copy of `ℕ`
-(`Set.Infinite.natEmbedding`), which transfers the theorem.
+The theorem is proved first for subsets of $`\mathbb{N}`, by induction on $`m`. For an infinite
+$`B \subseteq \mathbb{N}` with least element $`a`, the induction hypothesis, applied to
+$`A \mapsto \chi(\operatorname{insert}(a, A))` on the elements of $`B` above $`a`, gives an infinite
+subset and a colour. Iterating this from $`S` produces a strictly increasing sequence
+$`a_0 < a_1 < \cdots` of least elements, each $`a_j` with $`j > i` lying in the set chosen at step
+$`i`. By the pigeonhole principle infinitely many steps share a colour, and the corresponding $`a_i`
+form the monochromatic set. An arbitrary infinite set contains a copy of $`\mathbb{N}`
+({name}`Set.Infinite.natEmbedding`), which transfers the theorem.
 
 ## References
 
-* F. P. Ramsey, *On a problem of formal logic*, Proceedings of the London Mathematical Society
+* F. P. Ramsey, _On a problem of formal logic_, Proceedings of the London Mathematical Society
   (2) 30 (1930), 264–286, Theorem A.
-* R. Diestel, *Graph Theory*, sixth edition, Theorem 9.1.2.
+* R. Diestel, _Graph Theory_, sixth edition, Theorem 9.1.2.
 -/
 
 public section
@@ -60,7 +68,8 @@ namespace TauCeti
 
 variable {K : Type*} [Finite K]
 
-/-- The induction step of the infinite Ramsey theorem on `ℕ`, from uniformity `m` to `m + 1`. -/
+/-- The induction step of the infinite Ramsey theorem on $`\mathbb{N}`, from uniformity {lean}`m` to
+$`m + 1`. -/
 private theorem exists_infinite_monochromatic_subset_nat_succ {m : ℕ}
     (ih : ∀ S : Set ℕ, S.Infinite → ∀ χ : Finset ℕ → K,
       ∃ k, ∃ H ⊆ S, H.Infinite ∧ ∀ A : Finset ℕ, ↑A ⊆ H → #A = m → χ A = k)
@@ -107,7 +116,7 @@ private theorem exists_infinite_monochromatic_subset_nat_succ {m : ℕ}
     rw [← hi]
     exact hcol (seq i) B hsub (by omega)
 
-/-- The infinite Ramsey theorem on `ℕ`. -/
+/-- The infinite Ramsey theorem on $`\mathbb{N}`. -/
 private theorem exists_infinite_monochromatic_subset_nat (m : ℕ) {S : Set ℕ} (hS : S.Infinite)
     (χ : Finset ℕ → K) :
     ∃ k, ∃ H ⊆ S, H.Infinite ∧ ∀ A : Finset ℕ, ↑A ⊆ H → #A = m → χ A = k := by
@@ -117,9 +126,9 @@ private theorem exists_infinite_monochromatic_subset_nat (m : ℕ) {S : Set ℕ}
 
 end TauCeti
 
-/-- **The infinite Ramsey theorem.** For a colouring `χ` of the finite subsets of a type with
-finitely many colours, every infinite set `S` has an infinite subset `H` all of whose
-`m`-element subsets have the same colour. -/
+/-- *The infinite Ramsey theorem.* For a colouring {lean}`χ` of the finite subsets of a type with
+finitely many colours, every infinite set {lean}`S` has an infinite subset $`H` all of whose
+{lean}`m`-element subsets have the same colour. -/
 theorem Set.Infinite.exists_infinite_monochromatic_subset {α K : Type*} [Finite K] {S : Set α}
     (hS : S.Infinite) (m : ℕ) (χ : Finset α → K) :
     ∃ k, ∃ H ⊆ S, H.Infinite ∧ ∀ A : Finset α, ↑A ⊆ H → #A = m → χ A = k := by
@@ -137,9 +146,10 @@ theorem Set.Infinite.exists_infinite_monochromatic_subset {α K : Type*} [Finite
     obtain ⟨B, hBH, rfl⟩ := Finset.subset_set_image_iff.1 hA
     exact hχ B hBH (by rwa [Finset.card_image_of_injective _ hf] at hcard)
 
-/-- **The infinite Ramsey theorem for increasing tuples.** For a colouring `χ` of the lists in a
-linear order with finitely many colours, every infinite set `S` has an infinite subset `H` such
-that all strictly increasing lists of length `m` with entries in `H` have the same colour. -/
+/-- *The infinite Ramsey theorem for increasing tuples.* For a colouring {lean}`χ` of the lists in a
+linear order with finitely many colours, every infinite set {lean}`S` has an infinite subset $`H`
+such that all strictly increasing lists of length {lean}`m` with entries in $`H` have the same
+colour. -/
 theorem Set.Infinite.exists_infinite_monochromatic_subset_list {α K : Type*} [LinearOrder α]
     [Finite K] {S : Set α} (hS : S.Infinite) (m : ℕ) (χ : List α → K) :
     ∃ k, ∃ H ⊆ S, H.Infinite ∧
@@ -156,9 +166,10 @@ namespace TauCeti
 
 variable {K : Type*} [Finite K]
 
-/-- **The infinite Ramsey theorem, subsequence form.** For a colouring `χ` of the finite sets of
-natural numbers with finitely many colours, some strictly increasing `φ : ℕ → ℕ` sends all
-`m`-element sets to sets of the same colour. -/
+/-- *The infinite Ramsey theorem, subsequence form.* For a colouring {lean}`χ` of the finite sets of
+natural numbers with finitely many colours, some strictly increasing
+$`\varphi : \mathbb{N} \to \mathbb{N}` sends all {lean}`m`-element sets to sets of the same colour.
+-/
 theorem exists_strictMono_monochromatic (χ : Finset ℕ → K) (m : ℕ) :
     ∃ φ : ℕ → ℕ, StrictMono φ ∧ ∃ k, ∀ A : Finset ℕ, #A = m → χ (A.image φ) = k := by
   obtain ⟨k, H, -, hH, hχ⟩ :=

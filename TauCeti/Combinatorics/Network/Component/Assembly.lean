@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Combinatorics.Network.Component.Basic
 
+set_option doc.verso true
+
 /-!
 # Assembling bounded assignments from weak components
 

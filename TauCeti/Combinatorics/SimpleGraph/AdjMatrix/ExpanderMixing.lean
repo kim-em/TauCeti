@@ -15,44 +15,49 @@ import TauCeti.Combinatorics.SimpleGraph.LapMatrix.AlgebraicConnectivity
 import TauCeti.Combinatorics.SimpleGraph.LapMatrix.Basic
 import TauCeti.Combinatorics.SimpleGraph.Spectrum
 import TauCeti.Data.Matrix.DotProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The expander mixing lemma
 
-Let `G` be a `d`-regular graph on `n` vertices with sorted adjacency eigenvalues
-`θ₁ ≥ θ₂ ≥ ⋯ ≥ θₙ` (`SimpleGraph.adjEigenvalues`), and let `β` bound `|θᵢ|` for every `i ≥ 2`.
-For sets `S`, `T` of `s` and `t` vertices, the number `e(S, T)` of ordered adjacent pairs in
-`S × T` (the cardinality of `SimpleGraph.interedges`) satisfies the **expander mixing lemma**
+Let $`G` be a $`d`-regular graph on $`n` vertices with sorted adjacency eigenvalues
+$`\theta_1 \ge \theta_2 \ge \cdots \ge \theta_n` ({name}`SimpleGraph.adjEigenvalues`), and let
+$`\beta` bound $`|\theta_i|` for every $`i \ge 2`. For sets $`S`, $`T` of $`s` and $`t` vertices,
+the number $`e(S, T)` of ordered adjacent pairs in $`S \times T` (the cardinality of
+{name}`SimpleGraph.interedges`) satisfies the *expander mixing lemma*
 
-  `|e(S, T) - d s t / n| ≤ β √(s t (1 - s/n) (1 - t/n))`.
+  $`|e(S, T) - d s t / n| \le \beta \sqrt{s t (1 - s/n) (1 - t/n)}`.
 
 So a regular graph whose nontrivial eigenvalues are small distributes its edges between any two
 sets of vertices almost as a random graph of the same density does. The hypothesis bounds the
 eigenvalues by their index in the sorted list, not by their value: in a disconnected regular graph
-the degree occurs again at index `1`, and `β` must then be at least `d`.
+the degree occurs again at index $`1`, and $`\beta` must then be at least $`d`.
 
-The proof writes `e(S, T)` as the adjacency bilinear form at the indicator vectors of `S` and `T`.
-Subtracting their means leaves vectors `x`, `y` with zero sum and contributes `d s t / n`. Since
-the constant vectors are eigenvectors for the largest eigenvalue `d`, the adjacency quadratic form
-on vectors with zero sum lies between `θₙ ‖z‖²` and `θ₂ ‖z‖²`, and polarisation turns this into
-`|xᵀ A y| ≤ β ‖x‖ ‖y‖`.
+The proof writes $`e(S, T)` as the adjacency bilinear form at the indicator vectors of $`S` and
+$`T`. Subtracting their means leaves vectors $`x`, $`y` with zero sum and contributes $`d s t / n`.
+Since the constant vectors are eigenvectors for the largest eigenvalue $`d`, the adjacency quadratic
+form on vectors with zero sum lies between $`\theta_n \|z\|^2` and $`\theta_2 \|z\|^2`, and
+polarisation turns this into $`|x^T A y| \le \beta \|x\| \|y\|`.
 
 ## Main results
 
-* `SimpleGraph.indicator_one_dotProduct_mulVec_adjMatrix_indicator_one`: `𝟙_Sᵀ A 𝟙_T = e(S, T)`.
-* `SimpleGraph.dotProduct_mulVec_adjMatrix_le_secondAdjEigenvalue_mul`: in a regular graph,
-  `xᵀ A x ≤ θ₂ ‖x‖²` for every `x` with zero sum.
-* `SimpleGraph.abs_dotProduct_mulVec_adjMatrix_le`: in a regular graph,
-  `|xᵀ A y| ≤ β ‖x‖ ‖y‖` for `x`, `y` with zero sum.
-* `SimpleGraph.abs_card_interedges_sub_le`: the expander mixing lemma.
-* `SimpleGraph.abs_card_interedges_sub_le_sqrt`: its simplified form
-  `|e(S, T) - d s t / n| ≤ β √(s t)` for `β ≥ 0`.
+* {forward}`SimpleGraph.indicator_one_dotProduct_mulVec_adjMatrix_indicator_one`:
+  $`𝟙_S^T A 𝟙_T = e(S, T)`.
+* {forward}`SimpleGraph.dotProduct_mulVec_adjMatrix_le_secondAdjEigenvalue_mul`: in a regular graph,
+  $`x^T A x \le \theta_2 \|x\|^2` for every $`x` with zero sum.
+* {forward}`SimpleGraph.abs_dotProduct_mulVec_adjMatrix_le`: in a regular graph,
+  $`|x^T A y| \le \beta \|x\| \|y\|` for $`x`, $`y` with zero sum.
+* {forward}`SimpleGraph.abs_card_interedges_sub_le`: the expander mixing lemma.
+* {forward}`SimpleGraph.abs_card_interedges_sub_le_sqrt`: its simplified form
+  $`|e(S, T) - d s t / n| \le \beta \sqrt{s t}` for $`\beta \ge 0`.
 
 ## References
 
-* N. Alon and F. R. K. Chung, *Explicit construction of linear sized tolerant networks*,
+* N. Alon and F. R. K. Chung, _Explicit construction of linear sized tolerant networks_,
   Discrete Mathematics 72 (1988), 15–19.
-* A. E. Brouwer and W. H. Haemers, *Spectra of Graphs*, Universitext, Springer, 2012,
+* A. E. Brouwer and W. H. Haemers, _Spectra of Graphs_, Universitext, Springer, 2012,
   Proposition 4.3.2, pp. 68–69.
 -/
 
@@ -66,8 +71,8 @@ variable {V : Type*} [Fintype V] [DecidableEq V] {G : SimpleGraph V} [DecidableR
 
 omit [DecidableEq V] in
 variable (G) in
-/-- The adjacency bilinear form at the indicator vectors of `S` and `T` counts the ordered
-adjacent pairs `e(S, T)` in `S × T`. -/
+/-- The adjacency bilinear form at the indicator vectors of {lean}`S` and {lean}`T` counts the
+ordered adjacent pairs $`e(S, T)` in $`S \times T`. -/
 theorem indicator_one_dotProduct_mulVec_adjMatrix_indicator_one {R : Type*} [NonAssocSemiring R]
     (S T : Finset V) :
     (S : Set V).indicator 1 ⬝ᵥ (G.adjMatrix R *ᵥ (T : Set V).indicator 1) =
@@ -80,9 +85,10 @@ theorem indicator_one_dotProduct_mulVec_adjMatrix_indicator_one {R : Type*} [Non
   ext y
   simp [and_comm]
 
-/-- **The Rayleigh bound by `θ₂` on vectors with zero sum.** In a `d`-regular graph the constant
-vectors are eigenvectors for the largest adjacency eigenvalue `d`, so every vector `x` with zero
-sum satisfies `xᵀ A x ≤ θ₂ ‖x‖²`, where `θ₂` is `SimpleGraph.secondAdjEigenvalue`. -/
+/-- *The Rayleigh bound by $`\theta_2` on vectors with zero sum.* In a {lean}`d`-regular graph the
+constant vectors are eigenvectors for the largest adjacency eigenvalue {lean}`d`, so every vector
+{lean}`x` with zero sum satisfies $`x^T A x \le \theta_2 \|x\|^2`, where $`\theta_2` is
+{name}`SimpleGraph.secondAdjEigenvalue`. -/
 theorem dotProduct_mulVec_adjMatrix_le_secondAdjEigenvalue_mul {d : ℕ}
     (hd : G.IsRegularOfDegree d) {x : V → ℝ} (hx : ∑ v, x v = 0) :
     x ⬝ᵥ (G.adjMatrix ℝ *ᵥ x) ≤ G.secondAdjEigenvalue * (x ⬝ᵥ x) := by
@@ -100,9 +106,9 @@ theorem dotProduct_mulVec_adjMatrix_le_secondAdjEigenvalue_mul {d : ℕ}
   · simp [show x = 0 from funext fun v ↦
       eq_of_card_le_one_of_sum_eq (card_univ.trans_le (by omega)) hx v (mem_univ v)]
 
-/-- **The adjacency bilinear form on vectors with zero sum.** In a `d`-regular graph whose
-adjacency eigenvalues `θᵢ` with `i ≥ 2` all satisfy `|θᵢ| ≤ β`, any two vectors `x`, `y` with
-zero sum satisfy `|xᵀ A y| ≤ β ‖x‖ ‖y‖`. -/
+/-- *The adjacency bilinear form on vectors with zero sum.* In a {lean}`d`-regular graph whose
+adjacency eigenvalues $`\theta_i` with $`i \ge 2` all satisfy $`|\theta_i| \le \beta`, any two
+vectors {lean}`x`, {lean}`y` with zero sum satisfy $`|x^T A y| \le \beta \|x\| \|y\|`. -/
 theorem abs_dotProduct_mulVec_adjMatrix_le {d : ℕ} (hd : G.IsRegularOfDegree d) {β : ℝ}
     (hβ : ∀ i : Fin (Fintype.card V), (i : ℕ) ≠ 0 → |G.adjEigenvalues i| ≤ β) {x y : V → ℝ}
     (hx : ∑ v, x v = 0) (hy : ∑ v, y v = 0) :
@@ -142,10 +148,12 @@ theorem abs_dotProduct_mulVec_adjMatrix_le {d : ℕ} (hd : G.IsRegularOfDegree d
   rw [← Real.sqrt_sq hβ0, ← Real.sqrt_mul (sq_nonneg β)]
   exact Real.abs_le_sqrt (by linear_combination hdisc / 4)
 
-/-- **The expander mixing lemma** (Alon–Chung). Let `G` be a `d`-regular graph on `n` vertices
-whose adjacency eigenvalues `θᵢ` with `i ≥ 2` all satisfy `|θᵢ| ≤ β`. For sets `S`, `T` of `s`
-and `t` vertices, the number `e(S, T)` of ordered adjacent pairs in `S × T` satisfies
-`|e(S, T) - d s t / n| ≤ β √(s t (1 - s/n) (1 - t/n))` (Brouwer–Haemers, Proposition 4.3.2). -/
+/-- *The expander mixing lemma* (Alon–Chung). Let {lean}`G` be a {lean}`d`-regular graph on $`n`
+vertices whose adjacency eigenvalues $`\theta_i` with $`i \ge 2` all satisfy
+$`|\theta_i| \le \beta`. For sets {lean}`S`, {lean}`T` of $`s` and $`t` vertices, the number
+$`e(S, T)` of ordered adjacent pairs in $`S \times T` satisfies
+$`|e(S, T) - d s t / n| \le \beta \sqrt{s t (1 - s/n) (1 - t/n)}` (Brouwer–Haemers, Proposition
+4.3.2). -/
 theorem abs_card_interedges_sub_le {d : ℕ} (hd : G.IsRegularOfDegree d) {β : ℝ}
     (hβ : ∀ i : Fin (Fintype.card V), (i : ℕ) ≠ 0 → |G.adjEigenvalues i| ≤ β)
     (S T : Finset V) :
@@ -192,10 +200,11 @@ theorem abs_card_interedges_sub_le {d : ℕ} (hd : G.IsRegularOfDegree d) {β : 
   congr 2
   ring
 
-/-- **The expander mixing lemma, simplified form.** Let `G` be a `d`-regular graph on `n`
-vertices whose adjacency eigenvalues `θᵢ` with `i ≥ 2` all satisfy `|θᵢ| ≤ β`, where `β ≥ 0`.
-For sets `S`, `T` of `s` and `t` vertices, the number `e(S, T)` of ordered adjacent pairs in
-`S × T` satisfies `|e(S, T) - d s t / n| ≤ β √(s t)`. -/
+/-- *The expander mixing lemma, simplified form.* Let {lean}`G` be a {lean}`d`-regular graph on $`n`
+vertices whose adjacency eigenvalues $`\theta_i` with $`i \ge 2` all satisfy
+$`|\theta_i| \le \beta`, where $`\beta \ge 0`. For sets {lean}`S`, {lean}`T` of $`s` and $`t`
+vertices, the number $`e(S, T)` of ordered adjacent pairs in $`S \times T` satisfies
+$`|e(S, T) - d s t / n| \le \beta \sqrt{s t}`. -/
 theorem abs_card_interedges_sub_le_sqrt {d : ℕ} (hd : G.IsRegularOfDegree d) {β : ℝ}
     (hβ : ∀ i : Fin (Fintype.card V), (i : ℕ) ≠ 0 → |G.adjEigenvalues i| ≤ β) (hβ0 : 0 ≤ β)
     (S T : Finset V) :

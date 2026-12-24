@@ -9,48 +9,60 @@ public import TauCeti.Algebra.BigOperators.Finset.WeightedCauchySchwarz
 public import TauCeti.Combinatorics.SimpleGraph.Density
 public import TauCeti.Order.Partition.Finpartition
 import Mathlib.Algebra.BigOperators.Field
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Size-weighted energy of a vertex partition
 
-For a finite simple graph `G` on `V` with `n = |V|` and a partition `P` of the vertex set, the
+For a finite simple graph $`G` on $`V` with $`n = |V|` and a partition $`P` of the vertex set, the
 size-weighted energy is
-`G.weightedEnergy P = ∑ A ∈ P, ∑ B ∈ P, (|A||B| / n²) · d_G(A, B)²`,
-where `d_G = SimpleGraph.edgeDensity`. It is the mean square of the block-average step function
-`(x, y) ↦ d_G(P.part x, P.part y)` (`SimpleGraph.weightedEnergy_eq_sum_part`).
+$`\operatorname{weightedEnergy}_G(P) = \sum_{A \in P} \sum_{B \in P} \frac{|A||B|}{n^2} \cdot d_G(A, B)^2`,
+where $`d_G` = {name}`SimpleGraph.edgeDensity`. It is the mean square of the block-average step
+function $`(x, y) \mapsto d_G(\operatorname{part}_P(x), \operatorname{part}_P(y))`
+({forward}`SimpleGraph.weightedEnergy_eq_sum_part`).
 
-Two conventions are deliberate. All ordered pairs of parts are summed, **including** the diagonal
-blocks `A = B`, and `d_G(A, A)` uses the denominator `|A|²` (ordered pairs, loops counted as
-non-edges), not `|A|(|A| - 1)`. Consequently the energy is *not* Mathlib's
-`Finpartition.energy`, which averages over off-diagonal pairs of parts without size weights and
-is not monotone under arbitrary refinement.
+Two conventions are deliberate. All ordered pairs of parts are summed, *including* the diagonal
+blocks $`A = B`, and $`d_G(A, A)` uses the denominator $`|A|^2` (ordered pairs, loops counted as
+non-edges), not $`|A|(|A| - 1)`. Consequently the energy is _not_ Mathlib's
+{name (scope := "Mathlib.Combinatorics.SimpleGraph.Regularity.Energy")}`Finpartition.energy`, which
+averages over off-diagonal pairs of parts without size weights and is not monotone under arbitrary
+refinement.
 
-The weighted energy is monotone under arbitrary refinement, with an exact defect: for `Q ≤ P`, the
-weighted mean square deviation between the densities of fine blocks and of their coarse parent
-blocks is the energy gap (`SimpleGraph.weightedDensityDeviation_sq`). By weighted Cauchy–Schwarz,
-an energy gap of at most `ε` bounds the weighted mean absolute deviation by `√ε`
-(`SimpleGraph.weightedDensityDeviation_abs_le`). Neither statement needs equitability or
-regularity; these are the energy-increment inputs of weak and strong regularity arguments.
+The weighted energy is monotone under arbitrary refinement, with an exact defect: for $`Q \le P`,
+the weighted mean square deviation between the densities of fine blocks and of their coarse parent
+blocks is the energy gap ({forward}`SimpleGraph.weightedDensityDeviation_sq`). By weighted
+Cauchy–Schwarz, an energy gap of at most $`\varepsilon` bounds the weighted mean absolute deviation
+by $`\sqrt{\varepsilon}` ({forward}`SimpleGraph.weightedDensityDeviation_abs_le`). Neither statement
+needs equitability or regularity; these are the energy-increment inputs of weak and strong
+regularity arguments.
 
 ## Main results
 
-* `SimpleGraph.weightedEnergy`: the size-weighted energy, with `weightedEnergy_nonneg` and
-  `weightedEnergy_le_one`.
-* `SimpleGraph.weightedEnergy_eq_sum_part`: the energy is the mean square of the block-average
-  step function.
-* `SimpleGraph.weightedEnergy_comap_symm`: the energy is invariant under relabelling the vertices.
-* `SimpleGraph.weightedDensityDeviation_sq`: the refinement defect identity.
-* `SimpleGraph.weightedEnergy_mono_of_refines`: refining a partition does not decrease energy.
-* `SimpleGraph.weightedDensityDeviation_abs_le`: the absolute-deviation bound from an energy gap.
-* `SimpleGraph.sum_sum_abs_edgeDensity_part_sub_le`: the same bound summed over pairs of vertices.
+* {forward}`SimpleGraph.weightedEnergy`: the size-weighted energy, with
+  {forward (full := SimpleGraph.weightedEnergy_nonneg)}`weightedEnergy_nonneg` and
+  {forward (full := SimpleGraph.weightedEnergy_le_one)}`weightedEnergy_le_one`.
+* {forward}`SimpleGraph.weightedEnergy_eq_sum_part`: the energy is the mean square of the
+  block-average step function.
+* {forward}`SimpleGraph.weightedEnergy_comap_symm`: the energy is invariant under relabelling the
+  vertices.
+* {forward}`SimpleGraph.weightedDensityDeviation_sq`: the refinement defect identity.
+* {forward}`SimpleGraph.weightedEnergy_mono_of_refines`: refining a partition does not decrease
+  energy.
+* {forward}`SimpleGraph.weightedDensityDeviation_abs_le`: the absolute-deviation bound from an
+  energy gap.
+* {forward}`SimpleGraph.sum_sum_abs_edgeDensity_part_sub_le`: the same bound summed over pairs of
+  vertices.
 
 ## References
 
-* L. Lovász, B. Szegedy, *Szemerédi's Lemma for the Analyst*, GAFA 17 (2007).
-* Y. Zhao, *Graph Theory and Additive Combinatorics* (2023), ch. 2.
-* The size-weighted energy and its refinement monotonicity also appear, for directed relations,
-  as `energy` and `energy_mono` in the Lean library `cameronfreer/regularity-lemmata`
-  (`Partition/Energy.lean`).
+* L. Lovász, B. Szegedy, _Szemerédi's Lemma for the Analyst_, GAFA 17 (2007).
+* Y. Zhao, _Graph Theory and Additive Combinatorics_ (2023), ch. 2.
+* The size-weighted energy and its refinement monotonicity also appear, for directed relations, as
+  its energy definition and its refinement-monotonicity lemma in the Lean library
+  [cameronfreer/regularity-lemmata](https://github.com/cameronfreer/regularity-lemmata)
+  ({module}`TauCeti.Combinatorics.Regularity.Partition.Energy`).
 -/
 
 public section
@@ -61,16 +73,17 @@ namespace SimpleGraph
 
 variable {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]
 
-/-- The **size-weighted energy** of a partition `P` of the vertices of `G`:
-`∑ A ∈ P, ∑ B ∈ P, (|A||B| / |V|²) · d_G(A, B)²`. It sums over all ordered pairs of parts,
-including the diagonal blocks `A = B`, where `d_G(A, A)` has denominator `|A|²`. Unlike Mathlib's
-`Finpartition.energy`, it is monotone under arbitrary refinement
-(`SimpleGraph.weightedEnergy_mono_of_refines`). -/
+/-- The *size-weighted energy* of a partition {lean}`P` of the vertices of {lean}`G`:
+$`\sum_{A \in P} \sum_{B \in P} \frac{|A||B|}{|V|^2} \cdot d_G(A, B)^2`. It sums over all ordered
+pairs of parts, including the diagonal blocks $`A = B`, where $`d_G(A, A)` has denominator $`|A|^2`.
+Unlike Mathlib's
+{name (scope := "Mathlib.Combinatorics.SimpleGraph.Regularity.Energy")}`Finpartition.energy`, it is
+monotone under arbitrary refinement ({forward}`SimpleGraph.weightedEnergy_mono_of_refines`). -/
 noncomputable def weightedEnergy (P : Finpartition (univ : Finset V)) : ℝ :=
   ∑ A ∈ P.parts, ∑ B ∈ P.parts,
     (#A * #B / (Fintype.card V : ℝ) ^ 2) * (G.edgeDensity A B : ℝ) ^ 2
 
-/-- Unfolding lemma for `SimpleGraph.weightedEnergy`. -/
+/-- Unfolding lemma for {name}`SimpleGraph.weightedEnergy`. -/
 theorem weightedEnergy_def (P : Finpartition (univ : Finset V)) :
     G.weightedEnergy P = ∑ A ∈ P.parts, ∑ B ∈ P.parts,
       (#A * #B / (Fintype.card V : ℝ) ^ 2) * (G.edgeDensity A B : ℝ) ^ 2 :=
@@ -87,7 +100,7 @@ private theorem weightedEnergy_eq_sum_subtype (P : Finpartition (univ : Finset V
 theorem weightedEnergy_nonneg (P : Finpartition (univ : Finset V)) : 0 ≤ G.weightedEnergy P :=
   sum_nonneg fun _ _ => sum_nonneg fun _ _ => by positivity
 
-/-- The weighted energy is at most one, since edge densities lie in `[0, 1]` and the block
+/-- The weighted energy is at most one, since edge densities lie in $`[0, 1]` and the block
 weights sum to at most one. -/
 theorem weightedEnergy_le_one (P : Finpartition (univ : Finset V)) : G.weightedEnergy P ≤ 1 := by
   rw [weightedEnergy_eq_sum_subtype]
@@ -98,7 +111,8 @@ theorem weightedEnergy_le_one (P : Finpartition (univ : Finset V)) : G.weightedE
   exact mul_le_of_le_one_right (by positivity) (pow_le_one₀ h0 h1)
 
 /-- The weighted energy is the mean square of the block-average step function
-`(x, y) ↦ d_G(P.part x, P.part y)` over all ordered pairs of vertices, diagonal included. -/
+$`(x, y) \mapsto d_G(\operatorname{part}_P(x), \operatorname{part}_P(y))` over all ordered pairs of
+vertices, diagonal included. -/
 theorem weightedEnergy_eq_sum_part (P : Finpartition (univ : Finset V)) :
     G.weightedEnergy P = (∑ x, ∑ y, (G.edgeDensity (P.part x) (P.part y) : ℝ) ^ 2) /
       (Fintype.card V : ℝ) ^ 2 := by
@@ -111,9 +125,9 @@ theorem weightedEnergy_eq_sum_part (P : Finpartition (univ : Finset V)) :
   rw [nsmul_eq_mul]
   ring
 
-/-- **The weighted energy is invariant under relabelling.** Relabel the vertices along `e`: the
-graph becomes `G.comap e.symm` and the partition becomes the pullback of `P` along `e.symm`. The
-size-weighted energy is unchanged. -/
+/-- *The weighted energy is invariant under relabelling.* Relabel the vertices along {lean}`e`: the
+graph becomes {lean}`G.comap e.symm` and the partition becomes the pullback of {lean}`P` along
+{lean}`e.symm`. The size-weighted energy is unchanged. -/
 @[simp]
 theorem weightedEnergy_comap_symm {W : Type*} [Fintype W] [DecidableEq W] (e : V ≃ W)
     (P : Finpartition (univ : Finset V)) :
@@ -174,7 +188,7 @@ private theorem sum_sum_weight_mul_parent_sq (h : Q ≤ P) :
         rw [← Nat.cast_sum, ← Nat.cast_sum, hA, hC]
         ring
 
-/-- **Refinement defect identity.** For a refinement `Q ≤ P`, the size-weighted mean square
+/-- *Refinement defect identity.* For a refinement $`Q \le P`, the size-weighted mean square
 deviation of the fine block densities from the densities of their coarse parent blocks equals
 the energy gap. All ordered pairs of fine parts are summed, diagonal blocks included; no
 equitability or regularity is assumed, and on the empty host both sides vanish. -/
@@ -198,17 +212,17 @@ theorem weightedDensityDeviation_sq (h : Q ≤ P) :
         simp only [mul_sum, ← sum_sub_distrib, ← sum_add_distrib]
     _ = _ := by ring
 
-/-- **Monotonicity under refinement.** If `P` refines `Q` (`P ≤ Q`), then the energy of `P` is at
-least that of `Q`. -/
+/-- *Monotonicity under refinement.* If {lean}`P` refines {lean}`Q` ($`P \le Q`), then the energy of
+{lean}`P` is at least that of {lean}`Q`. -/
 theorem weightedEnergy_mono_of_refines {P Q : Finpartition (univ : Finset V)} (h : P ≤ Q) :
     G.weightedEnergy Q ≤ G.weightedEnergy P := by
   rw [← sub_nonneg, ← G.weightedDensityDeviation_sq h]
   exact sum_nonneg fun _ _ => sum_nonneg fun _ _ => by positivity
 
-/-- **Energy gap controls absolute deviation.** For a refinement `Q ≤ P` whose energy gap is at
-most `ε`, the size-weighted mean absolute deviation of the fine block densities from their
-parent densities is at most `√ε`. This is weighted Cauchy–Schwarz applied to
-`SimpleGraph.weightedDensityDeviation_sq`, using that the block weights sum to at most one. -/
+/-- *Energy gap controls absolute deviation.* For a refinement $`Q \le P` whose energy gap is at
+most {lean}`ε`, the size-weighted mean absolute deviation of the fine block densities from their
+parent densities is at most $`\sqrt{\varepsilon}`. This is weighted Cauchy–Schwarz applied to
+{name}`SimpleGraph.weightedDensityDeviation_sq`, using that the block weights sum to at most one. -/
 theorem weightedDensityDeviation_abs_le (h : Q ≤ P) {ε : ℝ}
     (hgap : G.weightedEnergy Q - G.weightedEnergy P ≤ ε) :
     ∑ B : Q.parts, ∑ D : Q.parts,
@@ -227,9 +241,10 @@ theorem weightedDensityDeviation_abs_le (h : Q ≤ P) {ε : ℝ}
     (fun _ _ => by positivity) hw hgap
 
 /-- Summed over all ordered pairs of vertices, the edge densities between the parts through them
-change by at most `√ε * (card V) ^ 2` from a refinement `Q ≤ P` to `P` whose energy gap is at
-most `ε`. This is `SimpleGraph.weightedDensityDeviation_abs_le` with each pair of fine parts
-counted once for each pair of vertices in it. -/
+change by at most $`\sqrt{\varepsilon} \cdot (\operatorname{card} V)^2` from a refinement $`Q \le P`
+to {lean}`P` whose energy gap is at most {lean}`ε`. This is
+{name}`SimpleGraph.weightedDensityDeviation_abs_le` with each pair of fine parts counted once for
+each pair of vertices in it. -/
 theorem sum_sum_abs_edgeDensity_part_sub_le (h : Q ≤ P) {ε : ℝ}
     (hgap : G.weightedEnergy Q - G.weightedEnergy P ≤ ε) :
     ∑ x, ∑ y, |(G.edgeDensity (Q.part x) (Q.part y) : ℝ) -

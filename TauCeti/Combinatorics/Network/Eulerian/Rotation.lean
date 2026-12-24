@@ -9,6 +9,8 @@ public import Mathlib.SetTheory.Cardinal.Finite
 public import TauCeti.Combinatorics.Network.Eulerian.Basic
 public import TauCeti.Data.List.Rotate
 
+set_option doc.verso true
+
 /-!
 # Changing the first arrow of an Eulerian circuit
 
@@ -17,7 +19,7 @@ rotation of the circuit. This identifies the sets counted by the BEST theorem fo
 prescribed first arrows, even at different vertices. The bijection needs no assumptions
 on degrees, connectivity or finiteness.
 
-For the counting consequence see R. P. Stanley, *Topics in Algebraic Combinatorics*,
+For the counting consequence see R. P. Stanley, _Topics in Algebraic Combinatorics_,
 draft of 1 February 2013, Corollary 10.3, p. 193.
 -/
 
@@ -67,7 +69,7 @@ theorem isRotated_arrows_eulerianCircuitHeadEquiv (e : Q s t) (f : Q x y)
     List.IsRotated c.val.arrows (eulerianCircuitHeadEquiv e f c).val.arrows :=
   (c.property.1.existsUnique_isRotated_head f).exists.choose_spec
 
-/-- A circuit starting with `f` is the image of `c` exactly when their arrow lists
+/-- A circuit starting with {lean}`f` is the image of {lean}`c` exactly when their arrow lists
 agree up to cyclic rotation. -/
 theorem eulerianCircuitHeadEquiv_apply_eq_iff (e : Q s t) (f : Q x y)
     (c : {c : ArrowWalk Q s s // c.IsEulerianCircuit ∧ c.arrows.head? = some ⟨s, t, e⟩})

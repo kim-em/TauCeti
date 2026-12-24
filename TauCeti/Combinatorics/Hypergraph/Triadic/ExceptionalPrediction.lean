@@ -9,50 +9,56 @@ public import TauCeti.Combinatorics.Hypergraph.Triadic.SparseCounting
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The predicted mass of exceptional routes
 
-Fix a triadic complex `C` on `V`, a colored three-uniform pattern `F` on `k = F.k` vertices, and
-a coloring `H` of the triples of `V`. A route `ψ` over a placement `φ` of `F` is *top-regular*
-for `H` at `(η, r)` when `H` is `(η, r)`-top-regular over the polyad of every canonically ordered
-pattern triple. An induced counting lemma counts the copies of `F` along top-regular routes; the
-remaining routes pass through an exceptional polyad and are discarded. On the actual side, the
-copies along such routes are embeddings meeting an exceptional polyad, which
-`Colored3Graph.exceptional_route_mass_le` bounds by the exceptional polyad mass. This file bounds
-the discarded prediction, the sum `H.exceptionalPredictedMass3 C F η r` of the local predictions
-over the transversal placements and their routes that are not top-regular.
+Fix a triadic complex $`C` on $`V`, a colored three-uniform pattern $`F` on $`k` (the vertex count
+of $`F`) vertices, and a coloring $`H` of the triples of $`V`. A route $`\psi` over a placement
+$`\varphi` of $`F` is _top-regular_ for $`H` at $`(\eta, r)` when $`H` is $`(\eta, r)`-top-regular
+over the polyad of every canonically ordered pattern triple. An induced counting lemma counts the
+copies of $`F` along top-regular routes; the remaining routes pass through an exceptional polyad and
+are discarded. On the actual side, the copies along such routes are embeddings meeting an
+exceptional polyad, which
+{name (full := TauCeti.Colored3Graph.exceptional_route_mass_le)}`Colored3Graph.exceptional_route_mass_le`
+bounds by the exceptional polyad mass. This file bounds the discarded prediction, the sum
+$`\operatorname{exceptionalPredictedMass3}(H, C, F, \eta, r)` of the local predictions over the
+transversal placements and their routes that are not top-regular.
 
 The bound passes through the lower route, which forgets the top colors. Its prediction, the
-cell-size product times the pair-color densities, dominates the induced prediction. At a
-transversal placement in an `ε`-regular lower skeleton, lower-route counting
-(`abs_lowerRouteCountAt_sub_expectedLowerRouteCountAt_le`) shows that the lower-route prediction
-is within `(k choose 2) ε` times the cell-size product of the number of injective maps realizing
-the route. These maps, for the routes that are not top-regular, are again embeddings meeting an
-exceptional polyad, as distinct routes are realized by disjoint sets of maps. The counting error
-is paid once for each of the at most `m ^ (k choose 2)` routes of a placement, where `m` is the
-number of pair colors, and the cell-size products of the placements add up to `|V| ^ k`.
-No density floor on the routes is needed.
+cell-size product times the pair-color densities, dominates the induced prediction. At a transversal
+placement in an $`\varepsilon`-regular lower skeleton, lower-route counting
+({name (full := TauCeti.abs_lowerRouteCountAt_sub_expectedLowerRouteCountAt_le)}`abs_lowerRouteCountAt_sub_expectedLowerRouteCountAt_le`)
+shows that the lower-route prediction is within $`\binom{k}{2} \varepsilon` times the cell-size
+product of the number of injective maps realizing the route. These maps, for the routes that are not
+top-regular, are again embeddings meeting an exceptional polyad, as distinct routes are realized by
+disjoint sets of maps. The counting error is paid once for each of the at most $`m^{\binom{k}{2}}`
+routes of a placement, where $`m` is the number of pair colors, and the cell-size products of the
+placements add up to $`|V|^k`. No density floor on the routes is needed.
 
 ## Main definitions
 
-* `TauCeti.PairColorPlacement3.IsTopRegularRoute`: every polyad of the route is top-regular.
-* `TauCeti.Colored3Graph.exceptionalPredictedMass3`: the prediction of the transversal
+* {forward}`TauCeti.PairColorPlacement3.IsTopRegularRoute`: every polyad of the route is
+  top-regular.
+* {forward}`TauCeti.Colored3Graph.exceptionalPredictedMass3`: the prediction of the transversal
   placements along routes that are not top-regular.
 
 ## Main results
 
-* `TauCeti.Colored3Graph.sum_lowerRouteCountAt_not_isTopRegularRoute_le`: the maps realizing
-  routes that are not top-regular are controlled by the exceptional polyad mass.
-* `TauCeti.Colored3Graph.exceptional_route_prediction_mass_le`: the bound
-  `(k.choose 3 * μ + m ^ (k.choose 2) * k.choose 2 * ε) * |V| ^ k` on the exceptional predicted
-  mass, where `μ` is the exceptional polyad mass.
+* {forward}`TauCeti.Colored3Graph.sum_lowerRouteCountAt_not_isTopRegularRoute_le`: the maps
+  realizing routes that are not top-regular are controlled by the exceptional polyad mass.
+* {forward}`TauCeti.Colored3Graph.exceptional_route_prediction_mass_le`: the bound
+  $`\left(\binom{k}{3} \mu + m^{\binom{k}{2}} \binom{k}{2} \varepsilon\right) |V|^k` on the
+  exceptional predicted mass, where $`\mu` is the exceptional polyad mass.
 
 ## References
 
-* B. Nagle, V. Rödl and M. Schacht, *The counting lemma for regular k-uniform hypergraphs*,
+* B. Nagle, V. Rödl and M. Schacht, _The counting lemma for regular k-uniform hypergraphs_,
   Random Structures Algorithms 28 (2006).
-* V. Rödl and M. Schacht, *Regular partitions of hypergraphs: counting lemmas*,
+* V. Rödl and M. Schacht, _Regular partitions of hypergraphs: counting lemmas_,
   Combin. Probab. Comput. 16 (2007).
 -/
 
@@ -71,14 +77,14 @@ namespace PairColorPlacement3
 
 variable {κ' : Type*} [DecidableEq κ'] {φ : PatternPlacement3 C F}
 
-/-- A route is top-regular for a coloring `H` at `(η, r)` when `H` is `(η, r)`-top-regular over
-the polyad of every canonically ordered pattern triple. -/
+/-- A route is top-regular for a coloring {lean}`H` at $`(\eta, r)` when {lean}`H` is
+$`(\eta, r)`-top-regular over the polyad of every canonically ordered pattern triple. -/
 def IsTopRegularRoute (ψ : PairColorPlacement3 φ) (H : Colored3Graph κ' V) (η : ℝ) (r : ℕ) :
     Prop :=
   ∀ (i j l : Fin F.k) (hij : i < j) (hjl : j < l),
     H.IsTopRegularOverPolyad (ψ.polyad i j l hij hjl) η r
 
-/-- Unfolded form of `PairColorPlacement3.IsTopRegularRoute`. -/
+/-- Unfolded form of {name}`PairColorPlacement3.IsTopRegularRoute`. -/
 theorem isTopRegularRoute_iff (ψ : PairColorPlacement3 φ) (H : Colored3Graph κ' V) (η : ℝ)
     (r : ℕ) : ψ.IsTopRegularRoute H η r ↔ ∀ (i j l : Fin F.k) (hij : i < j) (hjl : j < l),
       H.IsTopRegularOverPolyad (ψ.polyad i j l hij hjl) η r :=
@@ -101,7 +107,8 @@ variable [DecidableEq κ] (H : Colored3Graph κ V)
 variable (C F) in
 open Classical in
 /-- The predicted mass of the exceptional routes: the sum of the local predictions over the
-transversal placements of `F` and their routes that are not `(η, r)`-top-regular for `H`. -/
+transversal placements of {lean}`F` and their routes that are not $`(\eta, r)`-top-regular for
+{lean}`H`. -/
 noncomputable def exceptionalPredictedMass3 (η : ℝ) (r : ℕ) : ℝ :=
   ∑ φ : PatternPlacement3 C F with φ.Transversal,
     ∑ ψ : PairColorPlacement3 φ with ¬ψ.IsTopRegularRoute H η r, H.expectedInducedCountAt φ ψ
@@ -123,9 +130,10 @@ theorem exceptionalPredictedMass3_nonneg (η : ℝ) (r : ℕ) :
 
 variable (C F) in
 open Classical in
-/-- **Maps along exceptional routes.** The injective maps realizing the cells and pair colors of
-routes that are not `(η, r)`-top-regular for `H`, over all placements of a pattern on `k`
-vertices, number at most `k.choose 3 * H.exceptionalPolyadMass C η r * |V| ^ k`. Each of them
+/-- *Maps along exceptional routes.* The injective maps realizing the cells and pair colors of
+routes that are not $`(\eta, r)`-top-regular for {lean}`H`, over all placements of a pattern on $`k`
+vertices, number at most
+$`\binom{k}{3} \cdot \operatorname{exceptionalPolyadMass}(H, C, \eta, r) \cdot |V|^k`. Each of them
 sends some increasing pattern triple into an irregular selected polyad, and distinct routes are
 realized by disjoint sets of maps. -/
 theorem sum_lowerRouteCountAt_not_isTopRegularRoute_le (η : ℝ) (r : ℕ) :
@@ -173,10 +181,10 @@ theorem sum_lowerRouteCountAt_not_isTopRegularRoute_le (η : ℝ) (r : ℕ) :
   exact_mod_cast hsum.le.trans ((card_le_card hsub).trans_eq (card_map _))
 
 variable {H} in
-/-- **The exceptional predicted mass.** For a pattern on `k` vertices and an `ε`-regular lower
-skeleton with `m` pair colors, the prediction of the transversal placements along routes that are
-not `(η, r)`-top-regular for `H` is at most
-`(k.choose 3 * H.exceptionalPolyadMass C η r + m ^ (k.choose 2) * k.choose 2 * ε) * |V| ^ k`.
+/-- *The exceptional predicted mass.* For a pattern on $`k` vertices and an {lean}`ε`-regular lower
+skeleton with $`m` pair colors, the prediction of the transversal placements along routes that are
+not $`(\eta, r)`-top-regular for {lean}`H` is at most
+$`\left(\binom{k}{3} \operatorname{exceptionalPolyadMass}(H, C, \eta, r) + m^{\binom{k}{2}} \binom{k}{2} \varepsilon\right) |V|^k`.
 The first term is the mass of the maps realizing these routes; the second pays the lower-route
 counting error once for each route of every placement. -/
 theorem exceptional_route_prediction_mass_le {ε : ℝ}

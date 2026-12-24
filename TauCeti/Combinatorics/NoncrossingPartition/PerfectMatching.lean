@@ -9,6 +9,8 @@ public import TauCeti.Combinatorics.ChordDiagram
 public import TauCeti.Combinatorics.NoncrossingPartition.Catalan
 public import TauCeti.Combinatorics.Enumerative.PerfectMatching.Pairing
 
+set_option doc.verso true
+
 /-!
 # Noncrossing perfect matchings as pair partitions
 
@@ -18,8 +20,8 @@ and transfers the Catalan count from noncrossing pair partitions. The underlying
 order need not be an initial interval of the natural numbers.
 
 The noncrossing compatibility uses
-`Function.Involutive.isNoncrossingMatching_iff`; the counting result uses the existing
-`TauCeti.NoncrossingPartition.card_isPairing_eq_catalan`.
+{name}`Function.Involutive.isNoncrossingMatching_iff`; the counting result uses the existing
+{name}`TauCeti.NoncrossingPartition.card_isPairing_eq_catalan`.
 -/
 
 public section
@@ -62,7 +64,8 @@ theorem noncrossingPairingEquiv_symm_apply_val
     (noncrossingPairingEquiv.symm P).val = P.prop.toPerfectMatching := by
   simp [noncrossingPairingEquiv]
 
-/-- A finite linear order with `2 * n` points has `catalan n` noncrossing perfect matchings. -/
+/-- A finite linear order with $`2 \cdot n` points has {lean}`catalan n` noncrossing perfect
+matchings. -/
 theorem card_isNoncrossingMatching_eq_catalan {n : ℕ} (hn : Fintype.card α = 2 * n) :
     Nat.card {D : PerfectMatching α // D.val.IsNoncrossingMatching} = catalan n := by
   rw [Nat.card_congr (noncrossingPairingEquiv (α := α)), Nat.card_eq_fintype_card]

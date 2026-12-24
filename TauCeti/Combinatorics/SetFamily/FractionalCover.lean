@@ -16,6 +16,9 @@ import TauCeti.Algebra.BigOperators.Finset.Filter
 import TauCeti.Algebra.Order.BigOperators.Ring.Finset
 import TauCeti.Analysis.Convex.Polyhedron.LinearProgram
 import TauCeti.Geometry.Convex.Cone.Farkas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fractional covers of finite set systems
@@ -28,11 +31,11 @@ Weak duality bounds the total price of the elements by the cost of any fractiona
 provided the prices are nonnegative and the elements of each set cost at most its budget.
 This is the price bound used in the analysis of greedy set cover.
 
-Let every element lie in at most `f` sets and let the costs be nonnegative. Then the sets `i`
-with `1 ≤ f * x i` form a cover whose cost is at most `f` times the cost of the fractional
-cover `x` (Hochbaum). For prices as in weak duality, call a set tight when its elements cost
-exactly its budget. If every element lies in at most `f` tight sets, then the tight sets have
-total cost at most `f` times the total price, and thus at most `f` times the cost of every
+Let every element lie in at most $`f` sets and let the costs be nonnegative. Then the sets $`i`
+with $`1 \le f \cdot x(i)` form a cover whose cost is at most $`f` times the cost of the fractional
+cover $`x` (Hochbaum). For prices as in weak duality, call a set tight when its elements cost
+exactly its budget. If every element lies in at most $`f` tight sets, then the tight sets have
+total cost at most $`f` times the total price, and thus at most $`f` times the cost of every
 fractional cover (Bar-Yehuda and Even).
 
 For nonnegative rational costs some fractional cover with rational weights has the least cost
@@ -40,21 +43,22 @@ among all fractional covers with real weights.
 
 ## Main statements
 
-* `TauCeti.IsFractionalCover.sum_le_sum_mul`: weak duality.
-* `TauCeti.exists_one_le_mul_and_mem`: an element that lies in at least one and at most `f`
-  sets, with total weight at least one on these sets, lies in a set `i` with `1 ≤ f * x i`.
-* `TauCeti.IsFractionalCover.covers_and_finsum_cost_le_mul_of_card_le`: rounding by frequency,
-  for nonnegative costs.
-* `TauCeti.finsum_tight_cost_le_mul_sum`: the tight sets of a pricing cost at most `f` times the
-  total price.
-* `TauCeti.IsFractionalCover.finsum_tight_cost_le_mul`: the tight sets of a pricing cost at most
-  `f` times the cost of a fractional cover.
-* `TauCeti.exists_isFractionalCover_ratCast_sum_mul_le`: for nonnegative rational costs, the
-  least cost of a fractional cover is attained, at rational weights.
+* {forward}`TauCeti.IsFractionalCover.sum_le_sum_mul`: weak duality.
+* {forward}`TauCeti.exists_one_le_mul_and_mem`: an element that lies in at least one and at most
+  $`f` sets, with total weight at least one on these sets, lies in a set $`i` with
+  $`1 \le f \cdot x(i)`.
+* {forward}`TauCeti.IsFractionalCover.covers_and_finsum_cost_le_mul_of_card_le`: rounding by
+  frequency, for nonnegative costs.
+* {forward}`TauCeti.finsum_tight_cost_le_mul_sum`: the tight sets of a pricing cost at most $`f`
+  times the total price.
+* {forward}`TauCeti.IsFractionalCover.finsum_tight_cost_le_mul`: the tight sets of a pricing cost at
+  most $`f` times the cost of a fractional cover.
+* {forward}`TauCeti.exists_isFractionalCover_ratCast_sum_mul_le`: for nonnegative rational costs,
+  the least cost of a fractional cover is attained, at rational weights.
 
 ## References
 
-* D. P. Williamson and D. B. Shmoys, *The Design of Approximation Algorithms*, §1.3 to §1.5,
+* D. P. Williamson and D. B. Shmoys, _The Design of Approximation Algorithms_, §1.3 to §1.5,
   pp. 19 to 24 (rounding by frequency: Lemma 1.5 and Theorem 1.6; weak duality: §1.4, p. 21;
   the pricing bound: proof of Theorem 1.8, p. 22).
 -/
@@ -67,7 +71,7 @@ open Finset
 
 variable {ι α : Type*} [Fintype ι] [DecidableEq α]
 
-/-- Nonnegative weights on the sets of `S` form a fractional cover if the weights of the sets
+/-- Nonnegative weights on the sets of {lean}`S` form a fractional cover if the weights of the sets
 containing each element of the system sum to at least one. -/
 @[mk_iff]
 structure IsFractionalCover (S : ι → Finset α) (x : ι → ℝ) : Prop where
@@ -120,9 +124,9 @@ theorem IsFractionalCover.sum_le_sum_mul (hx : IsFractionalCover S x) {y : α �
       exact and_iff_right_of_imp fun he ↦ subset_biUnion_of_mem S (mem_univ i) he
     _ ≤ _ := sum_le_sum fun i _ ↦ mul_le_mul_of_nonneg_right (hc i) (hx.nonneg i)
 
-/-- Rounding by frequency, for one element. If `e` lies in at most `f` sets of the system and
-the sets that contain `e` have total weight at least one, then one of them has weight at least
-`1 / f`, that is, `1 ≤ f * x i`. -/
+/-- Rounding by frequency, for one element. If {lean}`e` lies in at most {lean}`f` sets of the
+system and the sets that contain {lean}`e` have total weight at least one, then one of them has
+weight at least $`1 / f`, that is, $`1 \le f \cdot x(i)`. -/
 theorem exists_one_le_mul_and_mem {f : ℕ} {e : α} (hx : 1 ≤ ∑ i with e ∈ S i, x i)
     (hf : #{i | e ∈ S i} ≤ f) :
     ∃ i, 1 ≤ f * x i ∧ e ∈ S i := by
@@ -135,10 +139,10 @@ theorem exists_one_le_mul_and_mem {f : ℕ} {e : α} (hx : 1 ≤ ∑ i with e �
       _ = ∑ i with e ∈ S i, f * x i := mul_sum ..)
   exact ⟨i, h, by simpa using hi⟩
 
-/-- Rounding by frequency (Hochbaum). Let every element lie in at most `f` sets of the system
-and let the costs be nonnegative. Then the sets `i` of a fractional cover `x` with
-`1 ≤ f * x i` cover every element of the system, and their total cost is at most `f` times the
-cost of `x`. -/
+/-- Rounding by frequency (Hochbaum). Let every element lie in at most {lean}`f` sets of the system
+and let the costs be nonnegative. Then the sets $`i` of a fractional cover {lean}`x` with
+$`1 \le f \cdot x(i)` cover every element of the system, and their total cost is at most {lean}`f`
+times the cost of {lean}`x`. -/
 theorem IsFractionalCover.covers_and_finsum_cost_le_mul_of_card_le (hx : IsFractionalCover S x)
     (hc : ∀ i, 0 ≤ c i) {f : ℕ} (hf : ∀ e, #{i | e ∈ S i} ≤ f) :
     (∀ j, ∀ e ∈ S j, ∃ i, 1 ≤ f * x i ∧ e ∈ S i) ∧
@@ -149,9 +153,9 @@ theorem IsFractionalCover.covers_and_finsum_cost_le_mul_of_card_le (hx : IsFract
     fun i _ ↦ mul_nonneg f.cast_nonneg (hx.nonneg i)).trans_eq
       (sum_congr rfl fun i _ ↦ mul_left_comm _ _ _)
 
-/-- Pricing, the double counting step. Let `y` be nonnegative prices on the union, and call a
-set tight when its elements cost exactly its budget. If every element lies in at most `f` tight
-sets, then the tight sets have total cost at most `f` times the total price. -/
+/-- Pricing, the double counting step. Let {lean}`y` be nonnegative prices on the union, and call a
+set tight when its elements cost exactly its budget. If every element lies in at most {lean}`f`
+tight sets, then the tight sets have total cost at most {lean}`f` times the total price. -/
 theorem finsum_tight_cost_le_mul_sum {f : ℕ} {y : α → ℝ}
     (hf : ∀ e, #{i | ∑ a ∈ S i, y a = c i ∧ e ∈ S i} ≤ f)
     (hy₀ : ∀ e ∈ univ.biUnion S, 0 ≤ y e) :
@@ -168,10 +172,10 @@ theorem finsum_tight_cost_le_mul_sum {f : ℕ} {y : α → ℝ}
         rw [nsmul_eq_mul, filter_filter]
         exact mul_le_mul_of_nonneg_right (by exact_mod_cast hf e) (hy₀ e he)
 
-/-- Pricing (Bar-Yehuda and Even). Let `y` be nonnegative prices on the union under which the
+/-- Pricing (Bar-Yehuda and Even). Let {lean}`y` be nonnegative prices on the union under which the
 elements of each set cost at most its budget, and call a set tight when its elements cost
-exactly its budget. If every element lies in at most `f` tight sets, then the tight sets have
-total cost at most `f` times the cost of any fractional cover. -/
+exactly its budget. If every element lies in at most {lean}`f` tight sets, then the tight sets have
+total cost at most {lean}`f` times the cost of any fractional cover. -/
 theorem IsFractionalCover.finsum_tight_cost_le_mul (hx : IsFractionalCover S x) {f : ℕ}
     {y : α → ℝ} (hf : ∀ e, #{i | ∑ a ∈ S i, y a = c i ∧ e ∈ S i} ≤ f)
     (hy₀ : ∀ e ∈ univ.biUnion S, 0 ≤ y e) (hy : ∀ i, ∑ e ∈ S i, y e ≤ c i) :
@@ -179,7 +183,7 @@ theorem IsFractionalCover.finsum_tight_cost_le_mul (hx : IsFractionalCover S x) 
   (finsum_tight_cost_le_mul_sum hf hy₀).trans
     (mul_le_mul_of_nonneg_left (hx.sum_le_sum_mul hy₀ hy) (Nat.cast_nonneg f))
 
-/-- The least of the weights of a fractional cover and `1` again form a fractional cover. -/
+/-- The least of the weights of a fractional cover and $`1` again form a fractional cover. -/
 theorem IsFractionalCover.min_one (hx : IsFractionalCover S x) :
     IsFractionalCover S fun i ↦ min (x i) 1 where
   nonneg i := le_min (hx.nonneg i) zero_le_one
@@ -198,19 +202,19 @@ section LinearProgram
 variable (S) (𝕜 : Type*) [Ring 𝕜]
 
 /-- The constraint matrix of the linear program of the fractional covers with weights at most
-`1`: the negated incidence matrix of the elements of the union, then the rows of `-1` and `1`. -/
+$`1`: the negated incidence matrix of the elements of the union, then the rows of $`-1` and $`1`. -/
 private def coverMatrix [DecidableEq ι] :
     Matrix (univ.biUnion S ⊕ ι ⊕ ι) ι 𝕜 :=
   .fromRows (-.of fun e i ↦ if (e : α) ∈ S i then 1 else 0) (.fromRows (-1) 1)
 
-/-- The right-hand side of the linear program of `TauCeti.coverMatrix`. -/
+/-- The right-hand side of the linear program of {name}`TauCeti.coverMatrix`. -/
 private def coverBound : univ.biUnion S ⊕ ι ⊕ ι → 𝕜 :=
   Sum.elim (-1) (Sum.elim 0 1)
 
 variable {𝕜}
 
-/-- The product of the constraint matrix with `z` lists the negated total weights at the elements
-of the union, then `-z` and `z`. -/
+/-- The product of the constraint matrix with {lean}`z` lists the negated total weights at the
+elements of the union, then $`-z` and {lean}`z`. -/
 private theorem coverMatrix_mulVec [DecidableEq ι] (z : ι → 𝕜) :
     (coverMatrix S 𝕜).mulVec z =
       Sum.elim (fun e : univ.biUnion S ↦ -∑ i with (e : α) ∈ S i, z i) (Sum.elim (-z) z) := by
@@ -220,8 +224,8 @@ private theorem coverMatrix_mulVec [DecidableEq ι] (z : ι → 𝕜) :
   ext e
   simp [Matrix.mulVec, dotProduct, sum_filter]
 
-/-- The points of the linear program of `TauCeti.coverMatrix` are the weights in `[0, 1]` that
-give every element of the union total weight at least `1`. -/
+/-- The points of the linear program of {name}`TauCeti.coverMatrix` are the weights in $`[0, 1]`
+that give every element of the union total weight at least $`1`. -/
 private theorem coverMatrix_mulVec_le_iff [DecidableEq ι] [PartialOrder 𝕜]
     [IsOrderedRing 𝕜] {z : ι → 𝕜} :
     (coverMatrix S 𝕜).mulVec z ≤ coverBound S 𝕜 ↔
@@ -230,7 +234,7 @@ private theorem coverMatrix_mulVec_le_iff [DecidableEq ι] [PartialOrder 𝕜]
 
 end LinearProgram
 
-/-- **Rational optimal fractional covers.** For nonnegative rational costs, the least cost of a
+/-- *Rational optimal fractional covers.* For nonnegative rational costs, the least cost of a
 fractional cover is attained, and it is attained at rational weights. -/
 theorem exists_isFractionalCover_ratCast_sum_mul_le (S : ι → Finset α) {c : ι → ℚ}
     (hc : ∀ i, 0 ≤ c i) :

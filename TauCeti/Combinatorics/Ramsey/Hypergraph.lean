@@ -10,34 +10,42 @@ public import Mathlib.Data.Finset.Lattice.Fold
 public import Mathlib.Data.Finset.Preimage
 public import Mathlib.Order.Lattice.Nat
 import Mathlib.Data.Fintype.Powerset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ramsey numbers of complete uniform hypergraphs
 
-`HypergraphRamseyProp m f n` says that every colouring of the `m`-element subsets of `Fin n`
-contains a set of `f k` vertices whose `m`-element subsets all have colour `k`, for some colour
-`k`. For finitely many colours the least such `n` is `hypergraphRamseyNumber m f`.
+{forward_lean (ns := TauCeti.HypergraphRamseyProp)}`HypergraphRamseyProp m f n` says that every
+colouring of the $`m`-element subsets of {forward_lean}`Fin n` contains a set of $`f(k)` vertices
+whose $`m`-element subsets all have colour $`k`, for some colour $`k`. For finitely many colours the
+least such $`n` is {forward_lean (ns := TauCeti.HypergraphRamseyProp)}`hypergraphRamseyNumber m f`.
 
-For finitely many colours, `hypergraphRamseyProp_iff` identifies the property with the inequality
-`hypergraphRamseyNumber m f ≤ n`.
-`Finset.exists_monochromatic_subset_of_hypergraphRamseyNumber_le` applies
-`HypergraphRamseyProp.exists_monochromatic_subset` at the Ramsey number to colourings of finite
-subsets of an arbitrary vertex type. The recursive step in uniformity makes this form usable inside
-larger coloured hypergraphs. Uniformity zero is included: colouring the unique empty subset
-selects a colour, and every demand must fit.
+For finitely many colours,
+{forward (full := TauCeti.hypergraphRamseyProp_iff)}`hypergraphRamseyProp_iff` identifies the
+property with the inequality
+{forward_lean (ns := TauCeti.HypergraphRamseyProp)}`hypergraphRamseyNumber m f ≤ n`.
+{forward}`Finset.exists_monochromatic_subset_of_hypergraphRamseyNumber_le` applies
+{forward (full := TauCeti.HypergraphRamseyProp.exists_monochromatic_subset)}`HypergraphRamseyProp.exists_monochromatic_subset`
+at the Ramsey number to colourings of finite subsets of an arbitrary vertex type. The recursive step
+in uniformity makes this form usable inside larger coloured hypergraphs. Uniformity zero is
+included: colouring the unique empty subset selects a colour, and every demand must fit.
 
-Finiteness of the set of colours cannot be dropped at positive uniformity `m`. If every demand is
-at least `m` and infinitely many demands exceed `m`, the property fails on every number of
-vertices (`not_hypergraphRamseyProp_of_infinite`), because the `m`-element subsets can be given
-distinct colours; the infimum `hypergraphRamseyNumber m f` is then `0`
-(`hypergraphRamseyNumber_eq_zero_of_infinite`).
+Finiteness of the set of colours cannot be dropped at positive uniformity $`m`. If every demand is
+at least $`m` and infinitely many demands exceed $`m`, the property fails on every number of
+vertices
+({forward (full := TauCeti.not_hypergraphRamseyProp_of_infinite)}`not_hypergraphRamseyProp_of_infinite`),
+because the $`m`-element subsets can be given distinct colours; the infimum
+{forward_lean (ns := TauCeti.HypergraphRamseyProp)}`hypergraphRamseyNumber m f` is then $`0`
+({forward (full := TauCeti.hypergraphRamseyNumber_eq_zero_of_infinite)}`hypergraphRamseyNumber_eq_zero_of_infinite`).
 
 ## References
 
-* R. Diestel, *Graph Theory*, sixth edition, Theorem 9.1.3.
-* P. Erdős, *Some remarks on the theory of graphs*, Bulletin of the American Mathematical Society
+* R. Diestel, _Graph Theory_, sixth edition, Theorem 9.1.3.
+* P. Erdős, _Some remarks on the theory of graphs_, Bulletin of the American Mathematical Society
   53 (1947), 292–294, inequality (3), for the recursive step attributed there to Szekeres.
-* S. P. Radziszowski, *Small Ramsey numbers*, Electronic Journal of Combinatorics, DS1, §1.
+* S. P. Radziszowski, _Small Ramsey numbers_, Electronic Journal of Combinatorics, DS1, §1.
 -/
 
 public section
@@ -48,9 +56,9 @@ namespace TauCeti
 
 variable {K V : Type*} {f : K → ℕ} {m n N : ℕ}
 
-/-- Every colouring of the `m`-element subsets of `Fin n` has a set of `f k` vertices all of whose
-`m`-element subsets have colour `k`, for some colour `k`. Sets of fewer than `m` vertices are
-monochromatic in every colour. -/
+/-- Every colouring of the {lean}`m`-element subsets of {lean}`Fin n` has a set of $`f(k)` vertices
+all of whose {lean}`m`-element subsets have colour $`k`, for some colour $`k`. Sets of fewer than
+{lean}`m` vertices are monochromatic in every colour. -/
 def HypergraphRamseyProp (m : ℕ) (f : K → ℕ) (n : ℕ) : Prop :=
   ∀ c : {t : Finset (Fin n) // #t = m} → K,
     ∃ k, ∃ S : Finset (Fin n), #S = f k ∧ ∀ t, (ht : #t = m) → t ⊆ S → c ⟨t, ht⟩ = k
@@ -62,7 +70,7 @@ theorem hypergraphRamseyProp_iff_forall : HypergraphRamseyProp m f n ↔
   Iff.rfl
 
 /-- The infimum of the numbers of vertices with the hypergraph Ramsey property. For finitely
-many colours it is the least such number, by `hypergraphRamseyProp_iff`. -/
+many colours it is the least such number, by {forward}`hypergraphRamseyProp_iff`. -/
 noncomputable def hypergraphRamseyNumber (m : ℕ) (f : K → ℕ) : ℕ :=
   sInf {n | HypergraphRamseyProp m f n}
 
@@ -99,8 +107,9 @@ theorem HypergraphRamseyProp.mono (h : HypergraphRamseyProp m f n) (hn : n ≤ N
   obtain ⟨k, S, -, hS, hc⟩ := h.exists_monochromatic_subset c (A := univ) (by simpa using hn)
   exact ⟨k, S, hS, hc⟩
 
-/-- When some colour exists, the hypergraph Ramsey property on `n` vertices forces some demand to
-be at most `n`: the monochromatic set of a constant colouring has at most `n` vertices. -/
+/-- When some colour exists, the hypergraph Ramsey property on {lean}`n` vertices forces some demand
+to be at most {lean}`n`: the monochromatic set of a constant colouring has at most {lean}`n`
+vertices. -/
 theorem HypergraphRamseyProp.exists_le [Nonempty K] (h : HypergraphRamseyProp m f n) :
     ∃ k, f k ≤ n := by
   obtain ⟨k, S, hS, -⟩ := h fun _ ↦ Classical.arbitrary K
@@ -141,8 +150,8 @@ theorem hypergraphRamseyProp_zero_uniformity_iff :
     subst t
     rfl
 
-/-- The recursive step in uniformity: homogeneous `m`-subsets around one extra vertex reduce
-one colour's demand for `(m + 1)`-subsets by one. -/
+/-- The recursive step in uniformity: homogeneous {lean}`m`-subsets around one extra vertex reduce
+one colour's demand for $`(m + 1)`-subsets by one. -/
 theorem hypergraphRamseyProp_succ [DecidableEq K] {g : K → ℕ}
     (h : ∀ k, HypergraphRamseyProp (m + 1) (Function.update f k (f k - 1)) (g k))
     (hN : HypergraphRamseyProp m g N) : HypergraphRamseyProp (m + 1) f (N + 1) := by
@@ -184,7 +193,7 @@ theorem hypergraphRamseyProp_succ [DecidableEq K] {g : K → ℕ}
   · refine ⟨j, T, ?_, hc⟩
     simpa [Function.update_of_ne hj] using hT
 
-/-- **Finite Ramsey's theorem for uniform hypergraphs**: every demand in finitely many colours
+/-- *Finite Ramsey's theorem for uniform hypergraphs*: every demand in finitely many colours
 is met on some finite vertex set, at every uniformity. -/
 theorem exists_hypergraphRamseyProp [Finite K] (m : ℕ) (f : K → ℕ) :
     ∃ n, HypergraphRamseyProp m f n := by
@@ -220,16 +229,16 @@ theorem hypergraphRamseyProp_hypergraphRamseyNumber [Finite K] (m : ℕ) (f : K 
     HypergraphRamseyProp m f (hypergraphRamseyNumber m f) :=
   Nat.sInf_mem (s := {n | HypergraphRamseyProp m f n}) (exists_hypergraphRamseyProp m f)
 
-/-- **The finite hypergraph Ramsey theorem** in least-number form: with finitely many colours,
+/-- *The finite hypergraph Ramsey theorem* in least-number form: with finitely many colours,
 the property holds exactly from the hypergraph Ramsey number onward. -/
 theorem hypergraphRamseyProp_iff [Finite K] :
     HypergraphRamseyProp m f n ↔ hypergraphRamseyNumber m f ≤ n :=
   ⟨HypergraphRamseyProp.hypergraphRamseyNumber_le,
     (hypergraphRamseyProp_hypergraphRamseyNumber m f).mono⟩
 
-/-- If `S` has at least `TauCeti.hypergraphRamseyNumber m f` vertices, any colouring `χ`
-with finitely many colours has a subset `H ⊆ S` of size `f k` whose `m`-element
-subsets all have colour `k`. -/
+/-- If {lean}`S` has at least {lean}`TauCeti.hypergraphRamseyNumber m f` vertices, any colouring
+{lean}`χ` with finitely many colours has a subset $`H \subseteq S` of size $`f(k)` whose
+{lean}`m`-element subsets all have colour $`k`. -/
 theorem _root_.Finset.exists_monochromatic_subset_of_hypergraphRamseyNumber_le
     {α K : Type*} [Finite K]
     {m : ℕ} {f : K → ℕ} (S : Finset α) (hS : TauCeti.hypergraphRamseyNumber m f ≤ #S)
@@ -240,8 +249,8 @@ theorem _root_.Finset.exists_monochromatic_subset_of_hypergraphRamseyNumber_le
   obtain ⟨k, H, hHS, hH, hχ⟩ := hR.exists_monochromatic_subset (fun A ↦ χ A.val) hS
   exact ⟨k, H, hHS, hH, fun A hAH hA ↦ hχ A hA hAH⟩
 
-/-- The Szekeres upper bound: the Ramsey numbers for lowered demands at uniformity `m + 1`
-serve as demands at uniformity `m`, with one extra vertex. -/
+/-- The Szekeres upper bound: the Ramsey numbers for lowered demands at uniformity $`m + 1`
+serve as demands at uniformity {lean}`m`, with one extra vertex. -/
 theorem hypergraphRamseyNumber_succ_le [Finite K] [DecidableEq K] (m : ℕ) (f : K → ℕ) :
     hypergraphRamseyNumber (m + 1) f ≤ 1 + hypergraphRamseyNumber m
       (fun k ↦ hypergraphRamseyNumber (m + 1) (Function.update f k (f k - 1))) := by
@@ -265,7 +274,7 @@ theorem hypergraphRamseyNumber_of_eq_zero (hm : 0 < m) {k : K} (hk : f k = 0) :
     hypergraphRamseyNumber m f = 0 :=
   Nat.eq_zero_of_le_zero (hypergraphRamseyProp_of_eq_zero hm hk).hypergraphRamseyNumber_le
 
-/-- With no colours the hypergraph Ramsey property holds exactly when an `m`-element subset
+/-- With no colours the hypergraph Ramsey property holds exactly when an {lean}`m`-element subset
 exists: such a subset makes a colouring impossible. -/
 @[simp]
 theorem hypergraphRamseyProp_of_isEmpty_iff [IsEmpty K] :
@@ -310,11 +319,11 @@ theorem hypergraphRamseyNumber_of_unique [Unique K] (m : ℕ) (f : K → ℕ) :
   apply le_antisymm (hypergraphRamseyProp_of_unique_iff.2 le_rfl).hypergraphRamseyNumber_le
   exact hypergraphRamseyProp_of_unique_iff.1 (hypergraphRamseyProp_hypergraphRamseyNumber m f)
 
-/-- At positive uniformity `m`, if every demand is at least `m` and infinitely many demands exceed
-`m`, then the hypergraph Ramsey property fails on every number of vertices: some colouring of the
-`m`-element subsets of `Fin n` has, for every colour `k`, no set of `f k` vertices all of whose
-`m`-element subsets have colour `k`. So `exists_hypergraphRamseyProp` needs finitely many
-colours. -/
+/-- At positive uniformity {lean}`m`, if every demand is at least {lean}`m` and infinitely many
+demands exceed {lean}`m`, then the hypergraph Ramsey property fails on every number of vertices:
+some colouring of the {lean}`m`-element subsets of {lean}`Fin n` has, for every colour $`k`, no set
+of $`f(k)` vertices all of whose {lean}`m`-element subsets have colour $`k`. So
+{name}`exists_hypergraphRamseyProp` needs finitely many colours. -/
 theorem not_hypergraphRamseyProp_of_infinite (hm : m ≠ 0) (hf : ∀ k, m ≤ f k)
     (hinf : {k | m < f k}.Infinite) : ¬HypergraphRamseyProp m f n := by
   intro h
@@ -335,9 +344,10 @@ theorem not_hypergraphRamseyProp_of_infinite (hm : m ≠ 0) (hf : ∀ k, m ≤ f
     Subtype.ext ((hc _ hu huS).trans (hc t ht htS).symm)
   exact hat (Subtype.mk.inj (e.injective heq) ▸ mem_insert_self a _)
 
-/-- At positive uniformity `m`, if every demand is at least `m` and infinitely many demands exceed
-`m`, then the hypergraph Ramsey number is `0`: it is an infimum in `ℕ`, and no number of vertices
-has the hypergraph Ramsey property. So `hypergraphRamseyProp_iff` needs finitely many colours. -/
+/-- At positive uniformity {lean}`m`, if every demand is at least {lean}`m` and infinitely many
+demands exceed {lean}`m`, then the hypergraph Ramsey number is $`0`: it is an infimum in
+$`\mathbb{N}`, and no number of vertices has the hypergraph Ramsey property. So
+{name}`hypergraphRamseyProp_iff` needs finitely many colours. -/
 theorem hypergraphRamseyNumber_eq_zero_of_infinite (hm : m ≠ 0) (hf : ∀ k, m ≤ f k)
     (hinf : {k | m < f k}.Infinite) : hypergraphRamseyNumber m f = 0 :=
   Nat.sInf_eq_zero.2 <| .inr <| Set.eq_empty_of_forall_notMem fun _ ↦

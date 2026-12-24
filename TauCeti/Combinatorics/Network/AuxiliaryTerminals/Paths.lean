@@ -7,26 +7,30 @@ module
 
 public import TauCeti.Combinatorics.Network.AuxiliaryTerminals.Basic
 public import TauCeti.Combinatorics.Network.Walk
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Paths through auxiliary terminals
 
-Adding a fresh source and sink turns walks between vertex sets `A` and `B` into walks between
+Adding a fresh source and sink turns walks between vertex sets $`A` and $`B` into walks between
 single terminals. This file makes the three path operations in that reduction explicit.
 
-* `TauCeti.AuxTerminalHom.lift` adds the source and sink arrows to an original walk.
-* `TauCeti.AuxTerminalHom.project` removes those two arrows from an auxiliary-terminal walk.
-* `TauCeti.AuxTerminalHom.trim` shortens the projected walk to a path whose internal vertices
-  avoid both terminal sets.
+* {forward}`TauCeti.AuxTerminalHom.lift` adds the source and sink arrows to an original walk.
+* {forward}`TauCeti.AuxTerminalHom.project` removes those two arrows from an auxiliary-terminal
+  walk.
+* {forward}`TauCeti.AuxTerminalHom.trim` shortens the projected walk to a path whose internal
+  vertices avoid both terminal sets.
 
 The lifting formulas record the complete vertex and arrow lists. Projection is the inverse
 decomposition on walks from the fresh source to the fresh sink: lifting a projection gives back the
-original walk. `TauCeti.AuxTerminalHom.walkEquiv` packages both round trips. Projection is
-computed from the walk and does not trim its original segment. Trimming can shorten a projection,
-so it is characterized instead by containment of its vertices and arrows. These containment
-formulas imply that trimming turns pairwise internally vertex-disjoint families into pairwise
-vertex-disjoint original paths, and families whose original arrows are pairwise disjoint into
-pairwise arrow-disjoint original paths. A trimmed path may have length zero at a vertex of `A ∩ B`.
+original walk. {forward}`TauCeti.AuxTerminalHom.walkEquiv` packages both round trips. Projection is
+computed from the walk and does not trim its original segment. Trimming can shorten a projection, so
+it is characterized instead by containment of its vertices and arrows. These containment formulas
+imply that trimming turns pairwise internally vertex-disjoint families into pairwise vertex-disjoint
+original paths, and families whose original arrows are pairwise disjoint into pairwise
+arrow-disjoint original paths. A trimmed path may have length zero at a vertex of $`A \cap B`.
 -/
 
 public section
@@ -61,7 +65,7 @@ theorem liftFromSource_cons {a v w : V} (ha : a ∈ A) (q : ArrowWalk Q a v) (e 
     liftFromSource (B := B) ha (q.cons e) = (liftFromSource ha q).cons (original e) :=
   (rfl)
 
-/-- Lift a walk from `a ∈ A` to `b ∈ B` by adding the fresh-source arrow before it and the
+/-- Lift a walk from $`a \in A` to $`b \in B` by adding the fresh-source arrow before it and the
 fresh-sink arrow after it. -/
 def lift {a b : V} (ha : a ∈ A) (hb : b ∈ B) (q : ArrowWalk Q a b) :
     ArrowWalk (AuxTerminalHom Q A B) (inr false) (inr true) :=
@@ -137,11 +141,11 @@ structure Projection
     (p : ArrowWalk (AuxTerminalHom Q A B) (inr false) (inr true)) where
   /-- The first original vertex. -/
   source : V
-  /-- The first original vertex belongs to `A`. -/
+  /-- The first original vertex belongs to {lean}`A`. -/
   source_mem : source ∈ A
   /-- The last original vertex. -/
   target : V
-  /-- The last original vertex belongs to `B`. -/
+  /-- The last original vertex belongs to {lean}`B`. -/
   target_mem : target ∈ B
   /-- The original part of the auxiliary-terminal walk. -/
   walk : ArrowWalk Q source target
@@ -298,7 +302,7 @@ theorem isPath_projectFromSource {b : V}
     liftFromSource_projectFromSource]
 
 /-- Project an auxiliary-terminal walk to its untrimmed original segment. It may still pass
-through further vertices of `A ∪ B`, and it retains every original arrow occurrence. -/
+through further vertices of $`A \cup B`, and it retains every original arrow occurrence. -/
 def project
     (p : ArrowWalk (AuxTerminalHom Q A B) (inr false) (inr true)) : Projection p := by
   cases p with
@@ -382,7 +386,8 @@ instance instIsEmptyWalkSinkEmpty [IsEmpty B] :
 
 variable (Q A B) in
 /-- Walks through the auxiliary terminals correspond to original walks with first endpoint in
-`A` and last endpoint in `B`. Repetitions and zero-length original segments are allowed. -/
+{lean}`A` and last endpoint in {lean}`B`. Repetitions and zero-length original segments are allowed.
+-/
 def walkEquiv :
     (Σ a : A, Σ b : B, ArrowWalk Q a.val b.val) ≃
       ArrowWalk (AuxTerminalHom Q A B) (inr false) (inr true) where
@@ -427,9 +432,9 @@ theorem lift_inj {a b : V} (ha : a ∈ A) (hb : b ∈ B) {p q : ArrowWalk Q a b}
 
 end AuxTerminalHom
 
-/-- The fresh sink is reachable from the fresh source avoiding a set `X` not containing either
-terminal exactly when some vertex of `B` is reachable from some vertex of `A` while avoiding the
-original vertices in `X`. -/
+/-- The fresh sink is reachable from the fresh source avoiding a set {lean}`X` not containing either
+terminal exactly when some vertex of {lean}`B` is reachable from some vertex of {lean}`A` while
+avoiding the original vertices in {lean}`X`. -/
 theorem reachableAvoiding_auxTerminalHom_iff {X : Set (V ⊕ Bool)} (hσ : inr false ∉ X)
     (hτ : inr true ∉ X) :
     ReachableAvoiding (AuxTerminalHom Q A B) X (inr false) (inr true) ↔
@@ -458,11 +463,11 @@ structure Trimming
     (p : ArrowWalk (AuxTerminalHom Q A B) (inr false) (inr true)) where
   /-- The source of the trimmed path. -/
   source : V
-  /-- The trimmed source belongs to `A`. -/
+  /-- The trimmed source belongs to {lean}`A`. -/
   source_mem : source ∈ A
   /-- The target of the trimmed path. -/
   target : V
-  /-- The trimmed target belongs to `B`. -/
+  /-- The trimmed target belongs to {lean}`B`. -/
   target_mem : target ∈ B
   /-- The trimmed original path. -/
   walk : ArrowWalk Q source target
@@ -491,8 +496,8 @@ private theorem trimming_nonempty
   · rw [P.arrows_eq]
     exact List.Subset.trans (List.map_subset _ he) (by simp)
 
-/-- Trim an auxiliary-terminal walk to an `A`–`B` path whose internal vertices avoid `A ∪ B`.
-The path may have length zero when its endpoint belongs to `A ∩ B`. -/
+/-- Trim an auxiliary-terminal walk to an {lean}`A`–{lean}`B` path whose internal vertices avoid
+$`A \cup B`. The path may have length zero when its endpoint belongs to $`A \cap B`. -/
 noncomputable def trim
     (p : ArrowWalk (AuxTerminalHom Q A B) (inr false) (inr true)) : Trimming p :=
   Classical.choice (trimming_nonempty p)

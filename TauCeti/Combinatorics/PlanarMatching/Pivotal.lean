@@ -10,55 +10,65 @@ public import TauCeti.CategoryTheory.Monoidal.Pivotal.Basic
 public import TauCeti.Combinatorics.PlanarMatching.CornerDrag
 public import TauCeti.Combinatorics.PlanarMatching.Factorization
 public import TauCeti.Combinatorics.PlanarMatching.Rigid
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The pivotal structure of the Temperley–Lieb diagram category
 
-Every object of the Temperley–Lieb diagram category `TauCeti.TLDiagCat` is its own dual, by nested
-cups and caps. This file computes the right adjoint mate of a diagram for this self-duality: the
-right dual of a diagram `f : n → m` is its **half-turn** `m → n`, the diagram rotated by half a
-turn in the plane, which is `f` turned upside down and mirrored left to right
-(`TauCeti.TLDiagCat.diagram_rightAdjointMate`). Rotating twice by half a turn is a full turn, so
-the double dual of every diagram is the diagram itself
-(`TauCeti.TLDiagCat.rightAdjointMate_rightAdjointMate`).
+Every object of the Temperley–Lieb diagram category {name}`TauCeti.TLDiagCat` is its own dual, by
+nested cups and caps. This file computes the right adjoint mate of a diagram for this self-duality:
+the right dual of a diagram $`f : n \to m` is its *half-turn* $`m \to n`, the diagram rotated by
+half a turn in the plane, which is $`f` turned upside down and mirrored left to right
+({forward}`TauCeti.TLDiagCat.diagram_rightAdjointMate`). Rotating twice by half a turn is a full
+turn, so the double dual of every diagram is the diagram itself
+({forward}`TauCeti.TLDiagCat.rightAdjointMate_rightAdjointMate`).
 
-Every isomorphism `X ≅ X` of `TLDiagCat` is the identity
-(`TauCeti.TLDiagCat.isIso_iff_eq_id`): an invertible diagram keeps all its points on through
-strands and closes no circle (`TauCeti.TLDiagram.eq_id_of_comp_eq_id`). In particular the tensor
-comparisons of the double right dual functor, which are isomorphisms between the same objects, are
-identities, and compatibility with the unit comparison follows
-(`CategoryTheory.NatTrans.IsMonoidal.of_tensor`). Hence the identities `𝟙 X : X ⟶ Xᘁᘁ` form a
-monoidal natural isomorphism from the identity functor to the double right dual functor, a pivotal
-structure on `TLDiagCat` (`TauCeti.TLDiagCat.instPivotalCategory`).
+Every isomorphism $`X \cong X` of {forward_lean (ns := TauCeti.TLDiagCat)}`TLDiagCat` is the
+identity ({forward}`TauCeti.TLDiagCat.isIso_iff_eq_id`): an invertible diagram keeps all its points
+on through strands and closes no circle ({name}`TauCeti.TLDiagram.eq_id_of_comp_eq_id`). In
+particular the tensor comparisons of the double right dual functor, which are isomorphisms between
+the same objects, are identities, and compatibility with the unit comparison follows
+({name}`CategoryTheory.NatTrans.IsMonoidal.of_tensor`). Hence the identities
+$`\mathbb{1}_X : X \to X^{\vee\vee}` form a monoidal natural isomorphism from the identity functor
+to the double right dual functor, a pivotal structure on
+{forward_lean (ns := TauCeti.TLDiagCat)}`TLDiagCat`
+({forward}`TauCeti.TLDiagCat.instPivotalCategory`).
 
 ## Main results
 
-* `TauCeti.TLDiagCat.diagram_rightAdjointMate`: the right dual of a diagram is its half-turn.
-* `TauCeti.TLDiagCat.rightAdjointMate_rightAdjointMate`: the double dual of a diagram is itself.
-* `TauCeti.TLDiagCat.rightAdjointMate_cup`: the right dual of the cup is the cap.
-* `TauCeti.TLDiagCat.isIso_iff_eq_id`: an endomorphism of `TLDiagCat` is an isomorphism exactly
-  when it is the identity.
-* `TauCeti.TLDiagCat.instPivotalCategory`: the identities form a pivotal structure on
-  `TLDiagCat`, with components `TauCeti.TLDiagCat.pivotalIsoApp_hom` and
-  `TauCeti.TLDiagCat.pivotalIsoApp_inv`.
+* {forward}`TauCeti.TLDiagCat.diagram_rightAdjointMate`: the right dual of a diagram is its
+  half-turn.
+* {forward}`TauCeti.TLDiagCat.rightAdjointMate_rightAdjointMate`: the double dual of a diagram is
+  itself.
+* {forward}`TauCeti.TLDiagCat.rightAdjointMate_cup`: the right dual of the cup is the cap.
+* {forward}`TauCeti.TLDiagCat.isIso_iff_eq_id`: an endomorphism of
+  {forward_lean (ns := TauCeti.TLDiagCat)}`TLDiagCat` is an isomorphism exactly when it is the
+  identity.
+* {forward}`TauCeti.TLDiagCat.instPivotalCategory`: the identities form a pivotal structure on
+  {forward_lean (ns := TauCeti.TLDiagCat)}`TLDiagCat`, with components
+  {forward}`TauCeti.TLDiagCat.pivotalIsoApp_hom` and {forward}`TauCeti.TLDiagCat.pivotalIsoApp_inv`.
 
 ## Implementation notes
 
-The mate `fᘁ : m → n` of `f : n → m` is characterized by Frobenius reciprocity: the coevaluation of
-`of m` followed by `fᘁ` on the right strands equals the coevaluation of `of n` followed by `f` on
-the left strands (`CategoryTheory.coevaluation_comp_rightAdjointMate`). Composing a diagram with
-nested cups is dragging boundary points around the corners one at a time. The `n` nested cups
-below `f`, on the right, drag the `n` bottom points of `f` up past its bottom-right corner, which
-relabels no point; the `m` nested cups below `fᘁ`, on the left, drag its `m` bottom points up past
-its bottom-left corner, which rotates the labels back by `m` steps. These are
-`TauCeti.TLDiagram.dragRightN_comp` and `TauCeti.TLDiagram.dragLeftN_comp`, applied to the identity
-diagram, whose dragged versions are the nested cups (for the left corner because the half-turn
-fixes the nested matching, `TauCeti.PlanarMatching.rotate_pow_nested`). So the equation says that
-rotating `fᘁ` back by `m` steps gives `f`, and the half-turn of `f` satisfies it.
+The mate $`f^{\vee} : m \to n` of $`f : n \to m` is characterized by Frobenius reciprocity: the
+coevaluation of {forward_lean (ns := TauCeti.TLDiagCat)}`of m` followed by $`f^{\vee}` on the right
+strands equals the coevaluation of {forward_lean (ns := TauCeti.TLDiagCat)}`of n` followed by $`f`
+on the left strands ({name}`CategoryTheory.coevaluation_comp_rightAdjointMate`). Composing a diagram
+with nested cups is dragging boundary points around the corners one at a time. The $`n` nested cups
+below $`f`, on the right, drag the $`n` bottom points of $`f` up past its bottom-right corner, which
+relabels no point; the $`m` nested cups below $`f^{\vee}`, on the left, drag its $`m` bottom points
+up past its bottom-left corner, which rotates the labels back by $`m` steps. These are
+{name}`TauCeti.TLDiagram.dragRightN_comp` and {name}`TauCeti.TLDiagram.dragLeftN_comp`, applied to
+the identity diagram, whose dragged versions are the nested cups (for the left corner because the
+half-turn fixes the nested matching, {name}`TauCeti.PlanarMatching.rotate_pow_nested`). So the
+equation says that rotating $`f^{\vee}` back by $`m` steps gives $`f`, and the half-turn of $`f`
+satisfies it.
 
 ## References
 
-* J. Chen, *The Temperley–Lieb categories and skein modules*, arXiv:1502.06845, §2 and §5.1.
+* J. Chen, _The Temperley–Lieb categories and skein modules_, arXiv:1502.06845, §2 and §5.1.
 -/
 
 public section
@@ -71,8 +81,8 @@ namespace TLDiagCat
 
 /-! ### The right adjoint mate of a diagram -/
 
-/-- The coevaluation of `X` followed by `f` on its left strands is `f` with all its bottom points
-dragged up past its bottom-right corner. -/
+/-- The coevaluation of {lean}`X` followed by {lean}`f` on its left strands is {lean}`f` with all
+its bottom points dragged up past its bottom-right corner. -/
 private theorem diagram_coevaluation_comp_whiskerRight {X Y : TLDiagCat} (f : X ⟶ Y) :
     (η_ X X ≫ f ▷ X).diagram =
       TLDiagram.dragRightN X.as (TLDiagram.cast (Nat.zero_add _).symm rfl f.diagram) := by
@@ -83,8 +93,8 @@ private theorem diagram_coevaluation_comp_whiskerRight {X Y : TLDiagCat} (f : X 
   congr 1
   ext : 1 <;> simp
 
-/-- The coevaluation of `Y` followed by `g` on its right strands is `g` with all its bottom points
-dragged up past its bottom-left corner. -/
+/-- The coevaluation of {lean}`Y` followed by {lean}`g` on its right strands is {lean}`g` with all
+its bottom points dragged up past its bottom-left corner. -/
 private theorem diagram_coevaluation_comp_whiskerLeft {X Y : TLDiagCat} (g : Y ⟶ X) :
     (η_ Y Y ≫ Y ◁ g).diagram = TLDiagram.cast rfl (Nat.add_comm _ _)
       (TLDiagram.dragLeftN Y.as (TLDiagram.cast (Nat.zero_add _).symm rfl g.diagram)) := by
@@ -105,10 +115,11 @@ private theorem diagram_coevaluation_comp_whiskerLeft {X Y : TLDiagCat} (g : Y �
   rw [hN, ← TLDiagram.comp_cast]
   simp
 
-/-- **The right dual of a diagram is its half-turn**: for the self-duality of every object by
-nested cups and caps, the right adjoint mate `fᘁ : Y ⟶ X` of `f : X ⟶ Y` is `f` rotated by half a
-turn in the plane, that is, mirrored left to right and turned upside down. It has the same
-circles as `f`, and its matching is that of `f` rotated by `X.as` steps backwards. -/
+/-- *The right dual of a diagram is its half-turn*: for the self-duality of every object by nested
+cups and caps, the right adjoint mate {lean}`fᘁ : Y ⟶ X` of $`f : X \longrightarrow Y` is {lean}`f`
+rotated by half a turn in the plane, that is, mirrored left to right and turned upside down. It has
+the same circles as {lean}`f`, and its matching is that of {lean}`f` rotated by {lean}`X.as` steps
+backwards. -/
 @[simp]
 theorem diagram_rightAdjointMate {X Y : TLDiagCat} (f : X ⟶ Y) :
     (fᘁ).diagram = TLDiagram.verticalReflect X.as Y.as (TLDiagram.reflect X.as Y.as f.diagram) := by
@@ -135,7 +146,7 @@ theorem diagram_rightAdjointMate {X Y : TLDiagCat} (f : X ⟶ Y) :
   simp only [tensorLeftHomEquiv_symm_coevaluation_comp_whiskerLeft] at h
   exact (cancel_epi _).mp h
 
-/-- **The double dual of a diagram is the diagram itself**: two half-turns make a full turn. -/
+/-- *The double dual of a diagram is the diagram itself*: two half-turns make a full turn. -/
 @[simp]
 theorem rightAdjointMate_rightAdjointMate {X Y : TLDiagCat} (f : X ⟶ Y) : fᘁᘁ = f := by
   ext1
@@ -145,8 +156,8 @@ theorem rightAdjointMate_rightAdjointMate {X Y : TLDiagCat} (f : X ⟶ Y) : fᘁ
   rw [TLDiagram.reflect_verticalReflect, TLDiagram.reflect_reflect,
     TLDiagram.verticalReflect_verticalReflect]
 
-/-- **The right dual of the cup is the cap**: turning the cup by half a turn gives a diagram
-`2 → 0` without circles, and the cap is the only one. -/
+/-- *The right dual of the cup is the cap*: turning the cup by half a turn gives a diagram
+$`2 \to 0` without circles, and the cap is the only one. -/
 @[simp]
 theorem rightAdjointMate_cup : cupᘁ = cap :=
   hom_ext <| TLDiagram.ext ((PlanarMatching.subsingleton_of_le_two le_rfl).elim _ _)
@@ -154,7 +165,7 @@ theorem rightAdjointMate_cup : cupᘁ = cap :=
 
 /-! ### Isomorphisms are identities -/
 
-/-- **The only automorphism of an object of `TLDiagCat` is the identity.** -/
+/-- *The only automorphism of an object of {name}`TLDiagCat` is the identity.* -/
 theorem isIso_iff_eq_id {X : TLDiagCat} (f : X ⟶ X) : IsIso f ↔ f = 𝟙 X := by
   refine ⟨fun _ => hom_ext (TLDiagram.eq_id_of_comp_eq_id (g := (inv f).diagram) ?_), ?_⟩
   · rw [← diagram_comp, IsIso.hom_inv_id, diagram_id]
@@ -164,8 +175,8 @@ theorem isIso_iff_eq_id {X : TLDiagCat} (f : X ⟶ X) : IsIso f ↔ f = 𝟙 X :
 /-! ### The pivotal structure -/
 
 open Functor.LaxMonoidal in
-/-- **The Temperley–Lieb diagram category is pivotal**: the identities `X ⟶ Xᘁᘁ` form a monoidal
-natural isomorphism from the identity functor to the double right dual functor. -/
+/-- *The Temperley–Lieb diagram category is pivotal*: the identities $`X \to X^{\vee\vee}` form a
+monoidal natural isomorphism from the identity functor to the double right dual functor. -/
 noncomputable instance instPivotalCategory : PivotalCategory TLDiagCat where
   pivotalIso := NatIso.ofComponents (fun X => Iso.refl X) fun f => by
     simp only [Functor.id_map, doubleRightDualFunctor_map, Iso.refl_hom,
@@ -182,13 +193,13 @@ noncomputable instance instPivotalCategory : PivotalCategory TLDiagCat where
     -- The two sides now differ only in how the endpoints of `≫` are written.
     rfl
 
-/-- The components of the pivotal structure of `TLDiagCat` are identities. -/
+/-- The components of the pivotal structure of {name}`TLDiagCat` are identities. -/
 @[simp]
 theorem pivotalIsoApp_hom (X : TLDiagCat) : (pivotalIsoApp X).hom = 𝟙 X := by
   rw [← pivotalIso_hom_app]
   rfl
 
-/-- The inverse components of the pivotal structure of `TLDiagCat` are identities. -/
+/-- The inverse components of the pivotal structure of {name}`TLDiagCat` are identities. -/
 @[simp]
 theorem pivotalIsoApp_inv (X : TLDiagCat) : (pivotalIsoApp X).inv = 𝟙 X := by
   rw [← pivotalIso_inv_app]

@@ -11,58 +11,64 @@ import TauCeti.Combinatorics.SimpleGraph.AdjMatrix.Basic
 import TauCeti.Combinatorics.SimpleGraph.AdjMatrix.Irreducible
 import TauCeti.LinearAlgebra.Matrix.PerronFrobenius.Irreducible
 import TauCeti.LinearAlgebra.Matrix.PerronFrobenius.Nonnegative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Perron–Frobenius for graphs
 
-For a finite simple graph `G` on a nonempty vertex type, the largest adjacency eigenvalue
-`θ₁ = SimpleGraph.largestEigenvalue G` has a nonzero eigenvector with nonnegative entries. If `G`
-is connected, `θ₁` is a simple eigenvalue with an eigenvector whose entries are all strictly
-positive, and every nonzero nonnegative eigenvector belongs to `θ₁` and is positive.
+For a finite simple graph $`G` on a nonempty vertex type, the largest adjacency eigenvalue
+$`\theta_1 =` {name}`SimpleGraph.largestEigenvalue` $`G` has a nonzero eigenvector with nonnegative
+entries. If $`G` is connected, $`\theta_1` is a simple eigenvalue with an eigenvector whose entries
+are all strictly positive, and every nonzero nonnegative eigenvector belongs to $`\theta_1` and is
+positive.
 
-For a connected graph, `θ₁` equals the maximum degree `k_max` exactly when the graph is regular.
-With the average-degree bounds `SimpleGraph.card_mul_minDegree_lt_two_mul_card_edgeFinset` and
-`SimpleGraph.two_mul_card_edgeFinset_lt_card_mul_largestEigenvalue`, a connected graph on `n`
-vertices with `m` edges that is not regular has `k_min < 2m/n < θ₁ < k_max`.
+For a connected graph, $`\theta_1` equals the maximum degree $`k_{\max}` exactly when the graph is
+regular. With the average-degree bounds
+{name (scope := "TauCeti.Combinatorics.SimpleGraph.Degree")}`SimpleGraph.card_mul_minDegree_lt_two_mul_card_edgeFinset`
+and {name}`SimpleGraph.two_mul_card_edgeFinset_lt_card_mul_largestEigenvalue`, a connected graph on
+$`n` vertices with $`m` edges that is not regular has $`k_{\min} < 2m/n < \theta_1 < k_{\max}`.
 
 ## Main statements
 
-* `SimpleGraph.exists_nonneg_mulVec_eq_largestEigenvalue_smul`: `θ₁` has a nonzero nonnegative
-  eigenvector.
-* `SimpleGraph.Connected.eigenvalue_eq_of_nonneg`: for a connected graph, a nonzero nonnegative
-  eigenvector belongs to `θ₁` and is positive.
-* `SimpleGraph.Connected.largestEigenvalue_eq_of_pos`: for a connected graph, an eigenvector with
-  positive entries belongs to `θ₁`.
-* `SimpleGraph.Connected.perronFrobenius`: for a connected graph, `θ₁` has multiplicity `1` in
-  the adjacency spectrum and a positive eigenvector.
-* `SimpleGraph.Connected.largestEigenvalue_eq_maxDegree_iff`: for a connected graph, `θ₁` equals
-  the maximum degree exactly when the graph is regular.
-* `SimpleGraph.Connected.largestEigenvalue_lt_maxDegree`: for a connected graph that is not
-  regular, `θ₁` is strictly below the maximum degree.
+* {forward}`SimpleGraph.exists_nonneg_mulVec_eq_largestEigenvalue_smul`: $`\theta_1` has a nonzero
+  nonnegative eigenvector.
+* {forward}`SimpleGraph.Connected.eigenvalue_eq_of_nonneg`: for a connected graph, a nonzero
+  nonnegative eigenvector belongs to $`\theta_1` and is positive.
+* {forward}`SimpleGraph.Connected.largestEigenvalue_eq_of_pos`: for a connected graph, an
+  eigenvector with positive entries belongs to $`\theta_1`.
+* {forward}`SimpleGraph.Connected.perronFrobenius`: for a connected graph, $`\theta_1` has
+  multiplicity $`1` in the adjacency spectrum and a positive eigenvector.
+* {forward}`SimpleGraph.Connected.largestEigenvalue_eq_maxDegree_iff`: for a connected graph,
+  $`\theta_1` equals the maximum degree exactly when the graph is regular.
+* {forward}`SimpleGraph.Connected.largestEigenvalue_lt_maxDegree`: for a connected graph that is not
+  regular, $`\theta_1` is strictly below the maximum degree.
 
-The index of a `k`-regular graph is `SimpleGraph.IsRegularOfDegree.largestEigenvalue_eq`.
+The index of a $`k`-regular graph is {name}`SimpleGraph.IsRegularOfDegree.largestEigenvalue_eq`.
 
 ## Implementation notes
 
 The nonnegative eigenvector comes from the Perron–Frobenius theorem for nonnegative matrices
-(`Matrix.exists_mulVec_eq_smul_of_nonneg`): its eigenvalue `r` is the spectral radius, so
-`θ₁ ≤ |θ₁| ≤ r`, and the Rayleigh bound gives `r ≤ θ₁`. On at least two vertices the adjacency
-matrix of a connected graph is irreducible (`SimpleGraph.isIrreducible_adjMatrix_iff`), and the
-Perron–Frobenius theorem for irreducible matrices
-(`Matrix.IsIrreducible.exists_mulVec_eq_smul`,
-`Matrix.IsIrreducible.eq_of_mulVec_eq_smul_of_nonneg`, `Matrix.IsIrreducible.pos_of_mulVec_eq_smul`,
-`Matrix.IsIrreducible.rootMultiplicity_charpoly_eq_one`) gives the rest. The graph on one vertex
-is checked directly.
+({name}`Matrix.exists_mulVec_eq_smul_of_nonneg`): its eigenvalue $`r` is the spectral radius, so
+$`\theta_1 \le |\theta_1| \le r`, and the Rayleigh bound gives $`r \le \theta_1`. On at least two
+vertices the adjacency matrix of a connected graph is irreducible
+({name}`SimpleGraph.isIrreducible_adjMatrix_iff`), and the Perron–Frobenius theorem for irreducible
+matrices ({name}`Matrix.IsIrreducible.exists_mulVec_eq_smul`,
+{name}`Matrix.IsIrreducible.eq_of_mulVec_eq_smul_of_nonneg`,
+{name}`Matrix.IsIrreducible.pos_of_mulVec_eq_smul`,
+{name}`Matrix.IsIrreducible.rootMultiplicity_charpoly_eq_one`) gives the rest. The graph on one
+vertex is checked directly.
 
-For a connected graph with `θ₁ = k_max`, the sum over all vertices of `A v = θ₁ v` at the
-positive eigenvector `v` gives `∑ w, (k_max - deg w) v w = 0`. Each term is nonnegative, so each
-vertex has degree `k_max`.
+For a connected graph with $`\theta_1 = k_{\max}`, the sum over all vertices of $`A v = \theta_1 v`
+at the positive eigenvector $`v` gives $`\sum_w (k_{\max} - \deg(w))\, v(w) = 0`. Each term is
+nonnegative, so each vertex has degree $`k_{\max}`.
 
 ## References
 
-* A. E. Brouwer and W. H. Haemers, *Spectra of Graphs*, Springer Universitext (2012),
+* A. E. Brouwer and W. H. Haemers, _Spectra of Graphs_, Springer Universitext (2012),
   Theorem 2.2.1, p. 22, and Propositions 3.1.1 and 3.1.2, p. 33.
-* D. Cvetković, P. Rowlinson and S. Simić, *An Introduction to the Theory of Graph Spectra*,
+* D. Cvetković, P. Rowlinson and S. Simić, _An Introduction to the Theory of Graph Spectra_,
   LMS Student Texts 75, Cambridge University Press (2010), Theorem 1.3.6, p. 15, and
   Theorem 3.2.1, p. 55.
 -/
@@ -76,8 +82,8 @@ namespace SimpleGraph
 variable {V : Type*} [Fintype V] [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]
 
 variable (G) in
-/-- On a nonempty vertex type, the largest adjacency eigenvalue `θ₁` has a nonzero eigenvector
-with nonnegative entries. -/
+/-- On a nonempty vertex type, the largest adjacency eigenvalue $`\theta_1` has a nonzero
+eigenvector with nonnegative entries. -/
 theorem exists_nonneg_mulVec_eq_largestEigenvalue_smul [Nonempty V] :
     ∃ v : V → ℝ, 0 ≤ v ∧ v ≠ 0 ∧ G.adjMatrix ℝ *ᵥ v = G.largestEigenvalue • v := by
   have hA : ∀ v w, 0 ≤ G.adjMatrix ℝ v w := G.adjMatrix_apply_nonneg
@@ -100,9 +106,9 @@ theorem exists_nonneg_mulVec_eq_largestEigenvalue_smul [Nonempty V] :
     exact le_of_mul_le_mul_right h
       (by simpa only [star_trivial] using (dotProduct_self_star_pos_iff (v := v)).2 hv0)
 
-/-- **Nonnegative eigenvectors of a connected graph.** If `G` is connected, every nonzero
-nonnegative eigenvector of the adjacency matrix belongs to the largest eigenvalue `θ₁` and has
-strictly positive entries. -/
+/-- *Nonnegative eigenvectors of a connected graph.* If {lean}`G` is connected, every nonzero
+nonnegative eigenvector of the adjacency matrix belongs to the largest eigenvalue $`\theta_1` and
+has strictly positive entries. -/
 theorem Connected.eigenvalue_eq_of_nonneg [Nonempty V] (hG : G.Connected) {v : V → ℝ}
     {θ : ℝ} (hv : 0 ≤ v) (hv0 : v ≠ 0) (h : G.adjMatrix ℝ *ᵥ v = θ • v) :
     θ = G.largestEigenvalue ∧ ∀ x, 0 < v x := by
@@ -124,16 +130,16 @@ theorem Connected.eigenvalue_eq_of_nonneg [Nonempty V] (hG : G.Connected) {v : V
       (hA.eq_of_mulVec_eq_smul_of_nonneg hu hAu hw hw0 hAw).symm,
       hA.pos_of_mulVec_eq_smul hv hv0 h⟩
 
-/-- **Positive eigenvectors of a connected graph.** If `G` is connected, an eigenvector of the
-adjacency matrix with strictly positive entries belongs to the largest eigenvalue `θ₁`. -/
+/-- *Positive eigenvectors of a connected graph.* If {lean}`G` is connected, an eigenvector of the
+adjacency matrix with strictly positive entries belongs to the largest eigenvalue $`\theta_1`. -/
 theorem Connected.largestEigenvalue_eq_of_pos [Nonempty V] (hG : G.Connected) {v : V → ℝ}
     (hv : ∀ x, 0 < v x) {θ : ℝ} (h : G.adjMatrix ℝ *ᵥ v = θ • v) : G.largestEigenvalue = θ :=
   (hG.eigenvalue_eq_of_nonneg (fun x ↦ (hv x).le)
     (fun h0 ↦ (hv (Classical.arbitrary V)).ne' (congrFun h0 _)) h).1.symm
 
-/-- **Perron–Frobenius for connected graphs.** If `G` is connected, the largest adjacency
-eigenvalue `θ₁` is a simple eigenvalue, of multiplicity `1` in the adjacency spectrum, with an
-eigenvector whose entries are all strictly positive. -/
+/-- *Perron–Frobenius for connected graphs.* If {lean}`G` is connected, the largest adjacency
+eigenvalue $`\theta_1` is a simple eigenvalue, of multiplicity $`1` in the adjacency spectrum, with
+an eigenvector whose entries are all strictly positive. -/
 theorem Connected.perronFrobenius [Nonempty V] (hG : G.Connected) :
     G.adjSpectrum.count G.largestEigenvalue = 1 ∧
       ∃ v : V → ℝ, (∀ x, 0 < v x) ∧ G.adjMatrix ℝ *ᵥ v = G.largestEigenvalue • v := by
@@ -149,8 +155,8 @@ theorem Connected.perronFrobenius [Nonempty V] (hG : G.Connected) :
 
 /-! ### Degree bounds for connected graphs -/
 
-/-- **The index of a connected graph and its maximum degree.** If `G` is connected, its largest
-adjacency eigenvalue `θ₁` equals the maximum degree exactly when `G` is regular. -/
+/-- *The index of a connected graph and its maximum degree.* If {lean}`G` is connected, its largest
+adjacency eigenvalue $`\theta_1` equals the maximum degree exactly when {lean}`G` is regular. -/
 theorem Connected.largestEigenvalue_eq_maxDegree_iff [Nonempty V] (hG : G.Connected) :
     G.largestEigenvalue = G.maxDegree ↔ ∃ d : ℕ, G.IsRegularOfDegree d := by
   refine ⟨fun h ↦ ⟨G.maxDegree, fun w ↦ ?_⟩, fun ⟨d, hd⟩ ↦ by
@@ -168,8 +174,8 @@ theorem Connected.largestEigenvalue_eq_maxDegree_iff [Nonempty V] (hG : G.Connec
   rw [mul_eq_zero, sub_eq_zero, h] at hw
   exact_mod_cast (hw.resolve_right (hv w).ne').symm
 
-/-- **The index of a connected graph that is not regular.** If `G` is connected and not regular,
-its largest adjacency eigenvalue `θ₁` is strictly below the maximum degree. -/
+/-- *The index of a connected graph that is not regular.* If {lean}`G` is connected and not regular,
+its largest adjacency eigenvalue $`\theta_1` is strictly below the maximum degree. -/
 theorem Connected.largestEigenvalue_lt_maxDegree [Nonempty V] (hG : G.Connected)
     (h : ¬ ∃ d : ℕ, G.IsRegularOfDegree d) : G.largestEigenvalue < G.maxDegree :=
   G.largestEigenvalue_le_maxDegree.lt_of_ne (mt hG.largestEigenvalue_eq_maxDegree_iff.1 h)

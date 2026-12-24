@@ -15,64 +15,81 @@ import all TauCeti.Combinatorics.PlanarMatching.Tensor
 import all TauCeti.Combinatorics.PlanarMatching.Category
 import all TauCeti.Combinatorics.PlanarMatching.Glue
 import all TauCeti.Combinatorics.PlanarMatching.Associativity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The rigid structure of the Temperley–Lieb diagram category
 
-Every object of the Temperley–Lieb diagram category `TauCeti.TLDiagCat` is its own dual, so
-`TLDiagCat` is a rigid monoidal category.
+Every object of the Temperley–Lieb diagram category {name}`TauCeti.TLDiagCat` is its own dual, so
+{forward_lean (ns := TauCeti.TLDiagram)}`TLDiagCat` is a rigid monoidal category.
 
-The generating object `TLDiagCat.of 1`, a single boundary point, is self-dual with coevaluation
-the cup `TLDiagCat.cup : of 0 ⟶ of 2` and evaluation the cap `TLDiagCat.cap : of 2 ⟶ of 0`. The
-two zigzag identities are computations with diagrams on three boundary points, checked by
-evaluating the composite diagrams. The empty boundary `of 0` is the monoidal unit, with its
-canonical self-duality, and the self-duality of `of (n + 2)` is the tensor product of the
-self-dualities of `of 1` and `of (n + 1)` (Mathlib's `CategoryTheory.ExactPairing.tensor`),
-transported along `of (n + 2) = of 1 ⊗ of (n + 1)`. Pictorially, the coevaluation of `of n` is
-`n` nested cups and its evaluation `n` nested caps (`TLDiagCat.diagram_coevaluation`,
-`TLDiagCat.diagram_evaluation`); the examples at the end spell this out for two strands, and check
-that closing the identity of `of 2` produces two circles.
+The generating object {forward_lean (ns := TauCeti.TLDiagram)}`TLDiagCat.of 1`, a single boundary
+point, is self-dual with coevaluation the cup
+{forward_lean (ns := TauCeti.TLDiagCat)}`(TLDiagCat.cup : of 0 ⟶ of 2)` and evaluation the cap
+{forward_lean (ns := TauCeti.TLDiagCat)}`(TLDiagCat.cap : of 2 ⟶ of 0)`. The two zigzag identities
+are computations with diagrams on three boundary points, checked by evaluating the composite
+diagrams. The empty boundary {forward_lean (ns := TauCeti.TLDiagCat)}`of 0` is the monoidal unit,
+with its canonical self-duality, and the self-duality of
+{forward_lean (ns := TauCeti.TLDiagCat)}`of (n + 2)` is the tensor product of the self-dualities of
+{forward_lean (ns := TauCeti.TLDiagCat)}`of 1` and
+{forward_lean (ns := TauCeti.TLDiagCat)}`of (n + 1)` (Mathlib's
+{name}`CategoryTheory.ExactPairing.tensor`), transported along
+$`of (n + 2) = of 1 \otimes of (n + 1)`. Pictorially, the coevaluation of
+{forward_lean (ns := TauCeti.TLDiagCat)}`of n` is $`n` nested cups and its evaluation $`n` nested
+caps ({forward (full := TauCeti.TLDiagCat.diagram_coevaluation)}`TLDiagCat.diagram_coevaluation`,
+{forward (full := TauCeti.TLDiagCat.diagram_evaluation)}`TLDiagCat.diagram_evaluation`); the
+examples at the end spell this out for two strands, and check that closing the identity of
+{forward_lean (ns := TauCeti.TLDiagCat)}`of 2` produces two circles.
 
 ## Main definitions
 
-* `TauCeti.TLDiagCat.exactPairingOne`: the generating self-duality of `of 1`, by the cup and the
-  cap.
-* `TauCeti.TLDiagCat.exactPairingOf`: the self-duality of `of n`, for every `n`.
-* `TauCeti.TLDiagCat.instExactPairing`: every object is self-dual.
-* `TauCeti.TLDiagCat.instRigidCategory`: the Temperley–Lieb diagram category is rigid, with
+* {forward}`TauCeti.TLDiagCat.exactPairingOne`: the generating self-duality of
+  {forward_lean (ns := TauCeti.TLDiagCat)}`of 1`, by the cup and the cap.
+* {forward}`TauCeti.TLDiagCat.exactPairingOf`: the self-duality of
+  {forward_lean (ns := TauCeti.TLDiagCat)}`of n`, for every $`n`.
+* {forward}`TauCeti.TLDiagCat.instExactPairing`: every object is self-dual.
+* {forward}`TauCeti.TLDiagCat.instRigidCategory`: the Temperley–Lieb diagram category is rigid, with
   every object its own left and right dual.
 
 ## Main results
 
-* `TauCeti.TLDiagCat.coevaluation_one`, `TauCeti.TLDiagCat.evaluation_one`: the self-duality of
-  the generating object is given by the cup and the cap.
-* `TauCeti.TLDiagCat.coevaluation_zero`, `TauCeti.TLDiagCat.evaluation_zero`: the self-duality of
-  the empty boundary is trivial.
-* `TauCeti.TLDiagCat.coevaluation_add_two`, `TauCeti.TLDiagCat.evaluation_add_two`: the
-  self-duality of `of (n + 2)` is the tensor product of those of `of 1` and `of (n + 1)`.
-* `TauCeti.TLDiagCat.diagram_coevaluation`, `TauCeti.TLDiagCat.diagram_evaluation`: the
-  coevaluation of an object on `n` points is `n` nested cups and its evaluation `n` nested caps.
-* `TauCeti.TLDiagCat.rightDual_eq`, `TauCeti.TLDiagCat.leftDual_eq`: every object is its own
-  dual.
+* {forward}`TauCeti.TLDiagCat.coevaluation_one`, {forward}`TauCeti.TLDiagCat.evaluation_one`: the
+  self-duality of the generating object is given by the cup and the cap.
+* {forward}`TauCeti.TLDiagCat.coevaluation_zero`, {forward}`TauCeti.TLDiagCat.evaluation_zero`: the
+  self-duality of the empty boundary is trivial.
+* {forward}`TauCeti.TLDiagCat.coevaluation_add_two`,
+  {forward}`TauCeti.TLDiagCat.evaluation_add_two`: the self-duality of
+  {forward_lean (ns := TauCeti.TLDiagCat)}`of (n + 2)` is the tensor product of those of
+  {forward_lean (ns := TauCeti.TLDiagCat)}`of 1` and
+  {forward_lean (ns := TauCeti.TLDiagCat)}`of (n + 1)`.
+* {forward}`TauCeti.TLDiagCat.diagram_coevaluation`,
+  {forward}`TauCeti.TLDiagCat.diagram_evaluation`: the coevaluation of an object on $`n` points is
+  $`n` nested cups and its evaluation $`n` nested caps.
+* {forward}`TauCeti.TLDiagCat.rightDual_eq`, {forward}`TauCeti.TLDiagCat.leftDual_eq`: every object
+  is its own dual.
 
 ## Implementation notes
 
 The zigzag identities of the generating object, and the closed circles example at the end of the
-file, are proved by `decide +kernel`, which evaluates the composite diagrams. This needs the
+file, are proved by {tactic}`decide +kernel`, which evaluates the composite diagrams. This needs the
 definitions of composition and juxtaposition of diagrams, which this file imports with
-`import all`.
+{lit}`import all`.
 
-For general `n`, the diagrams of the coevaluation and the evaluation are computed through the
+For general $`n`, the diagrams of the coevaluation and the evaluation are computed through the
 partner functions of their matchings, with the private machinery of
-`TauCeti.Combinatorics.PlanarMatching.Associativity` and
-`TauCeti.Combinatorics.PlanarMatching.Tensor`, also imported with `import all`. The
-coevaluation of `of (n + 2)` is a cup below that of `of (n + 1)` with a straight strand on each
-side. The evaluation of `of (n + 2)` inserts a cap in the middle of that of `of (n + 1)`; by the
-interchange law, this reduces to a cap above nested caps with a straight strand on each side.
+{module}`TauCeti.Combinatorics.PlanarMatching.Associativity` and
+{module}`TauCeti.Combinatorics.PlanarMatching.Tensor`, also imported with {lit}`import all`. The
+coevaluation of {forward_lean (ns := TauCeti.TLDiagCat)}`of (n + 2)` is a cup below that of
+{forward_lean (ns := TauCeti.TLDiagCat)}`of (n + 1)` with a straight strand on each side. The
+evaluation of {forward_lean (ns := TauCeti.TLDiagCat)}`of (n + 2)` inserts a cap in the middle of
+that of {forward_lean (ns := TauCeti.TLDiagCat)}`of (n + 1)`; by the interchange law, this reduces
+to a cap above nested caps with a straight strand on each side.
 
 ## References
 
-* J. Chen, *The Temperley–Lieb categories and skein modules*, arXiv:1502.06845, §2.
+* J. Chen, _The Temperley–Lieb categories and skein modules_, arXiv:1502.06845, §2.
 -/
 
 public section
@@ -87,7 +104,7 @@ namespace TLDiagram
 
 open PlanarMatching
 
-/-- The partner function of the fully nested matching of `a` points. -/
+/-- The partner function of the fully nested matching of {lean}`a` points. -/
 private def nestedFn (a q : ℕ) : ℕ :=
   if q < a then a - 1 - q else q
 
@@ -121,8 +138,8 @@ private theorem eq_cast_of_pv {n m n' m' : ℕ} (hn : n = n') (hm : m = m') {f :
 
 /-! #### A cup around nested cups -/
 
-/-- Joining the second point of a cup to the first point of a matching with partner function `γ`
-on `L` points, juxtaposed after the cup, gives back `γ`. -/
+/-- Joining the second point of a cup to the first point of a matching with partner function
+{lean}`γ` on {lean}`L` points, juxtaposed after the cup, gives back {lean}`γ`. -/
 private theorem contractFn_one_appendFn_cup {L : ℕ} (γ : ℕ → ℕ) (hL : 0 < L)
     (hlt : ∀ q < L, γ q < L) (hle : ∀ q, L ≤ q → γ q = q) :
     contractFn 1 (appendFn 2 L (nestedFn 2) γ) = γ := by
@@ -150,7 +167,7 @@ private theorem contractFn_one_appendFn_cup {L : ℕ} (γ : ℕ → ℕ) (hL : 0
     rw [φq, rejoin_of_ne _ (by omega) (by omega), unskipN_of_le (by omega), hle q (by omega)]
     omega
 
-/-- The partner function of `id 1 ⊗ (D ⊗ id 1)`, for `D : 0 → a` nested cups. -/
+/-- The partner function of $`id 1 \otimes (D \otimes id 1)`, for $`D : 0 \to a` nested cups. -/
 private def cupSurroundFn (a q : ℕ) : ℕ :=
   if q = 0 then a + 3 else if q = 1 then 2 else if q = 2 then 1
   else if q < a + 3 then a + 5 - q else if q = a + 3 then 0 else q
@@ -166,8 +183,8 @@ private theorem contractFn_zero_cupSurroundFn (a : ℕ) :
   simp only [cupSurroundFn, nestedFn]
   split_ifs <;> first | omega | contradiction
 
-/-- A cup glued below `id 1 ⊗ (D ⊗ id 1)`, for `D` nested cups on `a` points, gives nested cups
-on `a + 2` points. -/
+/-- A cup glued below $`id 1 \otimes (D \otimes id 1)`, for {lean}`D` nested cups on {lean}`a`
+points, gives nested cups on $`a + 2` points. -/
 private theorem cup_surround {a : ℕ} (D : TLDiagram 0 a) (hD : pv D.matching = nestedFn a)
     (hc : D.circles = 0) :
     pv (cup.comp ((id 1).tensor (D.tensor (id 1)))).matching = nestedFn (a + 2) ∧
@@ -192,8 +209,8 @@ private theorem cup_surround {a : ℕ} (D : TLDiagram 0 a) (hD : pv D.matching =
 
 /-! #### A cap around nested caps -/
 
-/-- Joining the last point of a matching with partner function `γ` on `c + 1` points to the first
-point of a cap juxtaposed after it gives back `γ`. -/
+/-- Joining the last point of a matching with partner function {lean}`γ` on $`c + 1` points to the
+first point of a cap juxtaposed after it gives back {lean}`γ`. -/
 private theorem contractFn_appendFn_cap {c : ℕ} (γ : ℕ → ℕ) (hlt : ∀ q < c + 1, γ q < c + 1)
     (hle : ∀ q, c + 1 ≤ q → γ q = q) (hc : γ c ≠ c) :
     contractFn c (appendFn (c + 1) 2 γ (nestedFn 2)) = γ := by
@@ -224,7 +241,7 @@ private theorem contractFn_appendFn_cap {c : ℕ} (γ : ℕ → ℕ) (hlt : ∀ 
         unskipN_of_le (by omega), hle q (by omega)]
       omega
 
-/-- The partner function of `id 1 ⊗ (D ⊗ id 1)`, for `D : a → 0` nested caps. -/
+/-- The partner function of $`id 1 \otimes (D \otimes id 1)`, for $`D : a \to 0` nested caps. -/
 private def capSurroundFn (a q : ℕ) : ℕ :=
   if q = 0 then a + 3 else if q ≤ a then a + 1 - q else if q = a + 1 then a + 2
   else if q = a + 2 then a + 1 else if q = a + 3 then 0 else q
@@ -257,8 +274,8 @@ private theorem contractFn_capSurroundFn (a : ℕ) :
       rejoin_of_ne _ (by omega) (by omega), unskipN_of_le (by omega)]
     omega
 
-/-- A cap glued above `id 1 ⊗ (D ⊗ id 1)`, for `D` nested caps on `a` points, gives nested caps
-on `a + 2` points. -/
+/-- A cap glued above $`id 1 \otimes (D \otimes id 1)`, for {lean}`D` nested caps on {lean}`a`
+points, gives nested caps on $`a + 2` points. -/
 private theorem cap_surround {a : ℕ} (D : TLDiagram a 0) (hD : pv D.matching = nestedFn a)
     (hc : D.circles = 0) :
     pv (((id 1).tensor (D.tensor (id 1))).comp cap).matching = nestedFn (a + 2) ∧
@@ -287,7 +304,7 @@ private theorem cap_surround {a : ℕ} (D : TLDiagram a 0) (hD : pv D.matching =
 
 /-! #### A cap inside nested caps -/
 
-/-- The partner function of `id k ⊗ (cap ⊗ id k)`. -/
+/-- The partner function of {lean}`(id k).tensor (cap.tensor (id k))`. -/
 private def capMiddleFn (k q : ℕ) : ℕ :=
   if q < k then 4 * k + 1 - q else if q = k then k + 1 else if q = k + 1 then k
   else if q < 3 * k + 2 then 4 * k + 3 - q else if q < 4 * k + 2 then 4 * k + 1 - q else q
@@ -308,8 +325,8 @@ private theorem pv_capMiddle (k : ℕ) :
   simp only [insFn, ins, capMiddleFn, nestedFn]
   split_ifs <;> omega
 
-/-- `id (k + 1) ⊗ (cap ⊗ id (k + 1))` is `id 1 ⊗ ((id k ⊗ (cap ⊗ id k)) ⊗ id 1)`, on partner
-functions. -/
+/-- {lean}`(id (k + 1)).tensor (cap.tensor (id (k + 1)))` is
+{lean}`(id 1).tensor (((id k).tensor (cap.tensor (id k))).tensor (id 1))`, on partner functions. -/
 private theorem pv_surround_capMiddle (k : ℕ) :
     pv ((id 1).tensor (((id k).tensor (cap.tensor (id k))).tensor (id 1))).matching =
       capMiddleFn (k + 1) := by
@@ -337,8 +354,8 @@ private theorem pv_surround_capMiddle (k : ℕ) :
     simp only [ins, nestedFn]
     split_ifs <;> omega
 
-/-- Inserting a cap in the middle of `k` nested caps gives `k + 1` nested caps. The induction
-step peels off the outermost cap with the interchange law and `cap_surround`. -/
+/-- Inserting a cap in the middle of {lean}`k` nested caps gives $`k + 1` nested caps. The induction
+step peels off the outermost cap with the interchange law and {name}`cap_surround`. -/
 private theorem cap_middle : ∀ (k : ℕ) (D : TLDiagram (k + (0 + k)) 0),
     pv D.matching = nestedFn (k + (0 + k)) → D.circles = 0 →
     pv (((id k).tensor (cap.tensor (id k))).comp D).matching = nestedFn (k + (2 + k)) ∧
@@ -375,9 +392,9 @@ end TLDiagram
 
 namespace TLDiagCat
 
-/-- The generating self-duality: the single boundary point `of 1` is dual to itself, with the cup
-as coevaluation and the cap as evaluation. This is the instance at `of 1`, see `coevaluation_one`
-and `evaluation_one`. -/
+/-- The generating self-duality: the single boundary point {lean}`of 1` is dual to itself, with the
+cup as coevaluation and the cap as evaluation. This is the instance at {lean}`of 1`, see
+{forward}`coevaluation_one` and {forward}`evaluation_one`. -/
 @[instance_reducible]
 def exactPairingOne : ExactPairing (of 1) (of 1) where
   coevaluation' := cup
@@ -387,9 +404,9 @@ def exactPairingOne : ExactPairing (of 1) (of 1) where
   evaluation_coevaluation' := hom_ext <| TLDiagram.ext
     (PlanarMatching.ext fun a => Fin.ext (by revert a; decide +kernel)) (by decide +kernel)
 
-/-- The self-duality of `of n`, by recursion on `n`: the unit's for `n = 0`, the cup and cap for
-`n = 1`, and for `n + 2` the tensor product of those of `of 1` and `of (n + 1)`, transported
-along `of (n + 2) = of 1 ⊗ of (n + 1)`. -/
+/-- The self-duality of {lean}`of n`, by recursion on {lean}`n`: the unit's for $`n = 0`, the cup
+and cap for $`n = 1`, and for $`n + 2` the tensor product of those of {lean}`of 1` and
+{lean}`of (n + 1)`, transported along {lean}`of (n + 2) = of 1 ⊗ of (n + 1)`. -/
 @[instance_reducible]
 def exactPairingOf : (n : ℕ) → ExactPairing (of n) (of n)
   | 0 => exactPairingUnit
@@ -400,10 +417,11 @@ def exactPairingOf : (n : ℕ) → ExactPairing (of n) (of n)
     exactPairingCongrLeft (X := of (n + 2)) (X' := of 1 ⊗ of (n + 1)) (Y := of (n + 1) ⊗ of 1)
       (eqToIso (TLDiagCat.ext (Nat.add_comm 1 (n + 1)).symm))
 
-/-- **Every object of the Temperley–Lieb diagram category is self-dual.** The coevaluation and
-evaluation of the generating object `of 1` are the cup and the cap (`coevaluation_one`,
-`evaluation_one`), and those of `of (n + 2)` are built from those of `of 1` and `of (n + 1)`
-(`coevaluation_add_two`, `evaluation_add_two`). -/
+/-- *Every object of the Temperley–Lieb diagram category is self-dual.* The coevaluation and
+evaluation of the generating object {lean}`of 1` are the cup and the cap
+({forward}`coevaluation_one`, {forward}`evaluation_one`), and those of {forward_lean}`of (n + 2)`
+are built from those of {lean}`of 1` and {forward_lean}`of (n + 1)`
+({forward}`coevaluation_add_two`, {forward}`evaluation_add_two`). -/
 instance instExactPairing (X : TLDiagCat) : ExactPairing X X :=
   exactPairingOf X.as
 
@@ -423,24 +441,26 @@ theorem coevaluation_zero : η_ (of 0) (of 0) = 𝟙 (of 0) := (rfl)
 @[simp]
 theorem evaluation_zero : ε_ (of 0) (of 0) = 𝟙 (of 0) := (rfl)
 
-/-- The coevaluation of `of (n + 2)` is that of the tensor product of the self-dualities of `of 1`
-and `of (n + 1)`, followed by the identification `of 1 ⊗ of (n + 1) = of (n + 2)`. Mathlib's
-`CategoryTheory.ExactPairing.tensor_coevaluation` expands the first factor: it nests the
-coevaluation of `of (n + 1)` inside the cup. -/
+/-- The coevaluation of {lean}`of (n + 2)` is that of the tensor product of the self-dualities of
+{lean}`of 1` and {lean}`of (n + 1)`, followed by the identification
+{lean}`of 1 ⊗ of (n + 1) = of (n + 2)`. Mathlib's
+{name}`CategoryTheory.ExactPairing.tensor_coevaluation` expands the first factor: it nests the
+coevaluation of {lean}`of (n + 1)` inside the cup. -/
 theorem coevaluation_add_two (n : ℕ) :
     η_ (of (n + 2)) (of (n + 2)) = η_ (of 1 ⊗ of (n + 1)) (of (n + 1) ⊗ of 1) ≫
       eqToHom (TLDiagCat.ext (Nat.add_comm 1 (n + 1))) ▷ of (n + 2) := (rfl)
 
-/-- The evaluation of `of (n + 2)` is the identification `of (n + 2) = of 1 ⊗ of (n + 1)`
-followed by the evaluation of the tensor product of the self-dualities of `of 1` and
-`of (n + 1)`. Mathlib's `CategoryTheory.ExactPairing.tensor_evaluation` expands the second
-factor: it nests the cap inside the evaluation of `of (n + 1)`. -/
+/-- The evaluation of {lean}`of (n + 2)` is the identification
+{lean}`of (n + 2) = of 1 ⊗ of (n + 1)` followed by the evaluation of the tensor product of the
+self-dualities of {lean}`of 1` and {lean}`of (n + 1)`. Mathlib's
+{name}`CategoryTheory.ExactPairing.tensor_evaluation` expands the second factor: it nests the cap
+inside the evaluation of {lean}`of (n + 1)`. -/
 theorem evaluation_add_two (n : ℕ) :
     ε_ (of (n + 2)) (of (n + 2)) =
       of (n + 2) ◁ eqToHom (TLDiagCat.ext (Nat.add_comm 1 (n + 1)).symm) ≫
         ε_ (of 1 ⊗ of (n + 1)) (of (n + 1) ⊗ of 1) := (rfl)
 
-/-- **The Temperley–Lieb diagram category is rigid**: every object is its own left and right
+/-- *The Temperley–Lieb diagram category is rigid*: every object is its own left and right
 dual. -/
 instance instRigidCategory : RigidCategory TLDiagCat where
   rightDual X := ⟨X⟩
@@ -454,8 +474,8 @@ theorem rightDual_eq (X : TLDiagCat) : Xᘁ = X := (rfl)
 @[simp]
 theorem leftDual_eq (X : TLDiagCat) : (ᘁX : TLDiagCat) = X := (rfl)
 
-/-- **The coevaluation of an object on `n` points is `n` nested cups**: its diagram joins the
-top points `i` and `2 * n - 1 - i`, and has no circle. -/
+/-- *The coevaluation of an object on $`n` points is $`n` nested cups*: its diagram joins the
+top points $`i` and $`2 \cdot n - 1 - i`, and has no circle. -/
 @[simp]
 theorem diagram_coevaluation (X : TLDiagCat) :
     (η_ X X).diagram =
@@ -493,8 +513,8 @@ theorem diagram_coevaluation (X : TLDiagCat) :
         TLDiagram.pv_nested_eq, tensorObj_as, show n + 1 + (n + 1) + 2 = n + 2 + (n + 2) by omega]
     · rw [TLDiagram.circles_cast, hc]
 
-/-- **The evaluation of an object on `n` points is `n` nested caps**: its diagram joins the
-bottom points `i` and `2 * n - 1 - i`, and has no circle. -/
+/-- *The evaluation of an object on $`n` points is $`n` nested caps*: its diagram joins the
+bottom points $`i` and $`2 \cdot n - 1 - i`, and has no circle. -/
 @[simp]
 theorem diagram_evaluation (X : TLDiagCat) :
     (ε_ X X).diagram =

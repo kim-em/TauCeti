@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Combinatorics.PlanarMatching.Through
 import Mathlib.Order.Hom.Set
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniqueness of cutting a Temperley–Lieb diagram
@@ -16,13 +19,13 @@ halves, both read left to right. Thus the two halves determine all the strands: 
 cups are retained by cutting, and the through strands join corresponding defects in order.
 Together with the stored circle count, the halves determine the entire diagram.
 
-`TauCeti.TLDiagram.throughOrderIso` records the correspondence of defects.
-`TauCeti.TLDiagram.ext_halves` is the uniqueness statement needed to reconstruct diagrams from their
-halves; it does not assert existence of a gluing operation.
+{forward}`TauCeti.TLDiagram.throughOrderIso` records the correspondence of defects.
+{forward}`TauCeti.TLDiagram.ext_halves` is the uniqueness statement needed to reconstruct diagrams
+from their halves; it does not assert existence of a gluing operation.
 
 ## References
 
-* J. Chen, *The Temperley–Lieb categories and skein modules*, arXiv:1502.06845.
+* J. Chen, _The Temperley–Lieb categories and skein modules_, arXiv:1502.06845.
 * D. Ridout and Y. Saint-Aubin, *Standard modules, induction and the structure of the
   Temperley–Lieb algebra*, arXiv:1204.4505.
 -/
@@ -202,7 +205,7 @@ theorem ext_halves {D E : TLDiagram n m}
     (hc : D.circles = E.circles) : D = E :=
   TLDiagram.ext (matching_eq_of_halves hb ht) hc
 
-/-- An endomorphism diagram `n → n` whose strands all go through has the fully nested identity
+/-- An endomorphism diagram $`n \to n` whose strands all go through has the fully nested identity
 matching. -/
 theorem matching_eq_nested_of_through_eq {D : TLDiagram n n} (h : D.through = n) :
     D.matching = PlanarMatching.nested n :=
@@ -210,8 +213,8 @@ theorem matching_eq_nested_of_through_eq {D : TLDiagram n n} (h : D.through = n)
     ((HalfDiagram.val_eq_one_iff.mpr h).trans (bottomHalf_id_val n).symm)
     ((HalfDiagram.val_eq_one_iff.mpr h).trans (topHalf_id_val n).symm)).trans (matching_id n)
 
-/-- An endomorphism diagram `n → n` whose strands all go through is the identity matching together
-with its closed circles. -/
+/-- An endomorphism diagram $`n \to n` whose strands all go through is the identity matching
+together with its closed circles. -/
 theorem eq_mk_nested_of_through_eq {D : TLDiagram n n} (h : D.through = n) :
     D = ⟨PlanarMatching.nested n, D.circles⟩ :=
   TLDiagram.ext (matching_eq_nested_of_through_eq h) rfl

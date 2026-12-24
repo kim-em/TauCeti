@@ -15,36 +15,41 @@ import Mathlib.Data.Nat.Prime.Basic
 import Mathlib.Basic.Real.Basic
 import TauCeti.Combinatorics.SimpleGraph.AdjMatrix.Basic
 import TauCeti.Combinatorics.SimpleGraph.Bipartite.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The period of the adjacency matrix of a graph
 
-The period `A.period v` of an index `v` of a square matrix `A` is the gcd of the `k ≥ 1` with
-`0 < (A ^ k) v v`. The entry `(u, v)` of the `k`-th power of the adjacency matrix of a graph is
-the number of walks of length `k` from `u` to `v`, so the period of the adjacency matrix at `v`
-is the gcd of the lengths of the closed walks at `v`.
+The period $`\operatorname{period}_A(v)` of an index $`v` of a square matrix $`A` is the gcd of the
+$`k \ge 1` with $`0 < (A^k) v v`. The entry $`(u, v)` of the $`k`-th power of the adjacency matrix
+of a graph is the number of walks of length $`k` from $`u` to $`v`, so the period of the adjacency
+matrix at $`v` is the gcd of the lengths of the closed walks at $`v`.
 
-A vertex with a neighbour `w` has the closed walk `v → w → v` of length `2`, so its period
-divides `2`. In a bipartite graph every closed walk has even length, so the period is `2`. In a
-connected graph that is not bipartite, an odd closed walk at some vertex `u`, together with a
-walk from `v` to `u` and back, gives an odd closed walk at `v`, so the period is `1`.
+A vertex with a neighbour $`w` has the closed walk $`v \to w \to v` of length $`2`, so its period
+divides $`2`. In a bipartite graph every closed walk has even length, so the period is $`2`. In a
+connected graph that is not bipartite, an odd closed walk at some vertex $`u`, together with a
+walk from $`v` to $`u` and back, gives an odd closed walk at $`v`, so the period is $`1`.
 
-The statements hold over any ordered semiring in which `0 < 1`, such as `ℕ`, `ℤ` and `ℝ`.
+The statements hold over any ordered semiring in which $`0 < 1`, such as $`\mathbb{N}`,
+$`\mathbb{Z}` and $`\mathbb{R}`.
 
 ## Main statements
 
-* `SimpleGraph.Connected.period_adjMatrix_eq_two`: a connected bipartite graph on at least two
-  vertices has period `2` at every vertex.
-* `SimpleGraph.Connected.period_adjMatrix_eq_one`: a connected graph that is not bipartite has
-  period `1` at every vertex.
-* `SimpleGraph.period_adjMatrix`: the two statements above together.
+* {forward}`SimpleGraph.Connected.period_adjMatrix_eq_two`: a connected bipartite graph on at least
+  two vertices has period $`2` at every vertex.
+* {forward}`SimpleGraph.Connected.period_adjMatrix_eq_one`: a connected graph that is not bipartite
+  has period $`1` at every vertex.
+* {forward}`SimpleGraph.period_adjMatrix`: the two statements above together.
 
 ## References
 
-* Andries E. Brouwer and Willem H. Haemers, *Spectra of Graphs*, the authors' text on the first
-  author's page (`homepages.cwi.nl/~aeb/math/ipm/ipm.pdf`, file of 4 May 2025), published as a
-  book by Springer in the series Universitext: §3.4, p. 46, the sentence before
-  Proposition 3.4.1.
+* Andries E. Brouwer and Willem H. Haemers, _Spectra of Graphs_, the authors' text on the first
+  author's page
+  ([homepages.cwi.nl/~aeb/math/ipm/ipm.pdf](https://homepages.cwi.nl/~aeb/math/ipm/ipm.pdf), file of
+  4 May 2025), published as a book by Springer in the series Universitext: §3.4, p. 46, the sentence
+  before Proposition 3.4.1.
 -/
 
 public section
@@ -60,27 +65,27 @@ theorem Walk.period_adjMatrix_dvd_length {v : V} (p : G.Walk v v) :
     (G.adjMatrix R).period v ∣ p.length :=
   Matrix.period_dvd_of_pow_apply_pos <| G.adjMatrix_pow_apply_pos_iff.mpr ⟨p, rfl⟩
 
-/-- The period of the adjacency matrix at a vertex with a neighbour divides `2`: the closed walk
-`v → w → v` has length `2`. -/
+/-- The period of the adjacency matrix at a vertex with a neighbour divides $`2`: the closed walk
+$`v \to w \to v` has length $`2`. -/
 theorem Adj.period_adjMatrix_dvd_two {v w : V} (h : G.Adj v w) : (G.adjMatrix R).period v ∣ 2 :=
   (Walk.cons h (.cons h.symm .nil)).period_adjMatrix_dvd_length
 
 omit [AddLeftMono R] [ZeroLEOneClass R] [NeZero (1 : R)] in
-/-- For a bipartite graph, `2` divides the period of the adjacency matrix at each vertex. -/
+/-- For a bipartite graph, $`2` divides the period of the adjacency matrix at each vertex. -/
 theorem IsBipartite.two_dvd_period_adjMatrix (hG : G.IsBipartite) (v : V) :
     2 ∣ (G.adjMatrix R).period v := by
   refine Matrix.dvd_period_iff_forall_mem_returnLengths.mpr fun k hk ↦ ?_
   obtain ⟨p, rfl⟩ := exists_walk_of_adjMatrix_pow_apply_pos (Matrix.mem_returnLengths.mp hk).2
   exact (isBipartite_iff_forall_walk_even_length.mp hG v p).two_dvd
 
-/-- The adjacency matrix of a connected bipartite graph on at least two vertices has period `2`
+/-- The adjacency matrix of a connected bipartite graph on at least two vertices has period $`2`
 at every vertex. -/
 theorem Connected.period_adjMatrix_eq_two [Nontrivial V] (hG : G.Connected)
     (hb : G.IsBipartite) (v : V) : (G.adjMatrix R).period v = 2 := by
   obtain ⟨w, hvw⟩ := hG.preconnected.exists_adj_of_nontrivial v
   exact Nat.dvd_antisymm hvw.period_adjMatrix_dvd_two (hb.two_dvd_period_adjMatrix v)
 
-/-- The adjacency matrix of a connected graph that is not bipartite has period `1` at every
+/-- The adjacency matrix of a connected graph that is not bipartite has period $`1` at every
 vertex. -/
 theorem Connected.period_adjMatrix_eq_one (hG : G.Connected) (hb : ¬ G.IsBipartite) (v : V) :
     (G.adjMatrix R).period v = 1 := by
@@ -99,8 +104,8 @@ theorem Connected.period_adjMatrix_eq_one (hG : G.Connected) (hb : ¬ G.IsBipart
 
 variable (G)
 
-/-- The adjacency matrix of a connected graph with at least two vertices has period `2` if
-the graph is bipartite and period `1` otherwise. -/
+/-- The adjacency matrix of a connected graph with at least two vertices has period $`2` if
+the graph is bipartite and period $`1` otherwise. -/
 theorem period_adjMatrix [Nontrivial V] (hG : G.Connected) (v : V) :
     (G.IsBipartite → (G.adjMatrix R).period v = 2) ∧
       (¬ G.IsBipartite → (G.adjMatrix R).period v = 1) :=

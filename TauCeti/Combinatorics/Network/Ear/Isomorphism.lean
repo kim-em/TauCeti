@@ -8,6 +8,8 @@ module
 public import TauCeti.Combinatorics.Network.Ear.Basic
 public import TauCeti.Combinatorics.Network.Isomorphism.Subnetwork
 
+set_option doc.verso true
+
 /-!
 # Directed ear decompositions under network isomorphisms
 
@@ -208,7 +210,7 @@ theorem map_stage (D : EarDecomposition T) (e : N ≃ₙ N')
     (D.map e).stage i =
       e.subnetworkOrderIso (D.stage (i.cast (congrArg (· + 1) (D.map_length e)))) := (rfl)
 
-/-- Each displayed ear is the relabelled original ear, reindexed along `map_stage`. -/
+/-- Each displayed ear is the relabelled original ear, reindexed along {name}`map_stage`. -/
 @[simp]
 theorem map_ear (D : EarDecomposition T) (e : N ≃ₙ N') (i : Fin (D.map e).length) :
     (D.map e).ear i =

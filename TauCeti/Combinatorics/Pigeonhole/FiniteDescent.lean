@@ -6,24 +6,27 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.SetTheory.Cardinal.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounded descent on a finite set of states
 
-Let `V` be a finite set of states, `Q v w` a property of a state `v` and a weight `w` in a
-well-founded order, and `P v s` a property of a state `v` and a size `s`. Suppose that whenever
-`Q v w` holds, either `P v t` holds, or there are a state `v'` and a smaller weight `w'` with
-`Q v' w'` from which sizes are transported back at the cost of a function `f`:
-`P v' s → P v (f s)` for every `s`. Then every state with `Q v w` satisfies `P v (f^[k] t)` for
-some `k < |V|` (`TauCeti.exists_lt_card_iterate_of_descent`). The bound comes from the fact that
-a shortest chain of transport steps ending in a state with `P · t` visits each state at most
-once.
+Let $`V` be a finite set of states, $`Q(v, w)` a property of a state $`v` and a weight $`w` in a
+well-founded order, and $`P(v, s)` a property of a state $`v` and a size $`s`. Suppose that whenever
+$`Q(v, w)` holds, either $`P(v, t)` holds, or there are a state $`v'` and a smaller weight $`w'`
+with $`Q(v', w')` from which sizes are transported back at the cost of a function $`f`:
+$`P(v', s) \to P(v, f(s))` for every $`s`. Then every state with $`Q(v, w)` satisfies $`P v (f^k t)`
+for some $`k < |V|` ({forward}`TauCeti.exists_lt_card_iterate_of_descent`). The bound comes from the
+fact that a shortest chain of transport steps ending in a state with $`P \cdot t` visits each state
+at most once.
 
 This is the counting argument that turns a terminating rewriting procedure on a finite set of
 configurations into a bound. For word equations solved by recompression, the states are the
-equations of bounded size, `Q E w` says that `E` has a solution of weight `w`, `P E s` says that
-`E` has a solution of length at most `s`, and `f` is the cost of transporting a solution back
-through one compression step.
+equations of bounded size, $`Q(E, w)` says that $`E` has a solution of weight $`w`, $`P(E, s)` says
+that $`E` has a solution of length at most $`s`, and $`f` is the cost of transporting a solution
+back through one compression step.
 
 ## References
 
@@ -67,13 +70,14 @@ private theorem DescentChain.exists_min {V S : Type*} {P : V → S → Prop} {f 
     · exact ih (fun i hi hri ↦ hmin (i + 1) (by lia) (.step hT hri)) j (by lia)
     · exact ⟨v, .step hT hr, hmin⟩
 
-/-- **Bounded descent.** On a finite set of states `V`, suppose that every state `v` with a
-weight `w` (that is, `Q v w`) either satisfies `P v t` or leads to a state `v'` of smaller weight
-with `P v' s → P v (f s)` for all `s`. Then every state `v` with a weight satisfies
-`P v (f^[k] t)` for some `k < Nat.card V`.
+/-- *Bounded descent.* On a finite set of states {lean}`V`, suppose that every state {lean}`v` with
+a weight {lean}`w` (that is, {lean}`Q v w`) either satisfies {lean}`P v t` or leads to a state $`v'`
+of smaller weight with $`P(v', s) \to P(v, f(s))` for all $`s`. Then every state {lean}`v` with a
+weight satisfies $`P v (f^k t)` for some {forward_lean}`k < Nat.card V`.
 
-Neither `P` nor `f` needs to be monotone, and `k` depends on `v`; to get one bound for all states,
-compose with `s ≤ f s` and monotonicity of `P` in `s` where these hold. -/
+Neither {lean}`P` nor {lean}`f` needs to be monotone, and $`k` depends on {lean}`v`; to get one
+bound for all states, compose with $`s \le f s` and monotonicity of {lean}`P` in $`s` where these
+hold. -/
 theorem exists_lt_card_iterate_of_descent {V S W : Type*} [Finite V] [LT W] [WellFoundedLT W]
     {P : V → S → Prop} {Q : V → W → Prop} {f : S → S} {t : S}
     (hstep : ∀ v w, Q v w → P v t ∨ ∃ v' w', w' < w ∧ Q v' w' ∧ ∀ s, P v' s → P v (f s)) {v : V}

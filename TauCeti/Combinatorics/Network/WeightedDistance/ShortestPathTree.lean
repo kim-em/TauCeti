@@ -6,32 +6,36 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Combinatorics.Network.WeightedDistance.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Shortest-path trees
 
-For a weight `w : TauCeti.Assignment Q R` on the arrows of an arrow family `Q` and a source `s`, a
-shortest-path tree is a set `T` of arrows such that every vertex `v` reachable from `s` is the end
-of exactly one walk from `s` along arrows of `T`, and that walk is a shortest walk from `s` to `v`.
+For a weight $`w`, an element of {name}`TauCeti.Assignment` $`Q` $`R` on the arrows of an arrow
+family $`Q` and a source $`s`, a shortest-path tree is a set $`T` of arrows such that every vertex
+$`v` reachable from $`s` is the end of exactly one walk from $`s` along arrows of $`T`, and that
+walk is a shortest walk from $`s` to $`v`.
 
-The uniqueness half is `TauCeti.ArrowWalk.eq_of_forall_mem_arrows_mem`: if no arrow of `T` ends at
-`s` and no two arrows of `T` end at the same vertex, then a walk from `s` along `T` is determined
-by its end.
+The uniqueness half is {name}`TauCeti.ArrowWalk.eq_of_forall_mem_arrows_mem`: if no arrow of $`T`
+ends at $`s` and no two arrows of $`T` end at the same vertex, then a walk from $`s` along $`T` is
+determined by its end.
 
-For the existence, choose for every reachable vertex `v ≠ s` a shortest walk from `s` to `v` with
-the fewest arrows, and put its last arrow into `T`. Its initial segment is a shortest walk with
-fewer arrows, so induction on the number of arrows of a shortest walk gives a walk along `T` of
-the least weight.
+For the existence, choose for every reachable vertex $`v \ne s` a shortest walk from $`s` to $`v`
+with the fewest arrows, and put its last arrow into $`T`. Its initial segment is a shortest walk
+with fewer arrows, so induction on the number of arrows of a shortest walk gives a walk along $`T`
+of the least weight.
 
 ## Main statements
 
-* `TauCeti.exists_shortestPathTree`: on finitely many arrows, with linearly ordered weights, if
-  every closed walk at a vertex reachable from `s` has nonnegative weight, then a shortest-path
-  tree from `s` exists.
+* {forward}`TauCeti.exists_shortestPathTree`: on finitely many arrows, with linearly ordered
+  weights, if every closed walk at a vertex reachable from $`s` has nonnegative weight, then a
+  shortest-path tree from $`s` exists.
 
 ## References
 
-* [Schrijver2017] A. Schrijver, *A Course in Combinatorial Optimization*, lecture notes,
+* \[Schrijver2017\] A. Schrijver, _A Course in Combinatorial Optimization_, lecture notes,
   CWI/UvA, version of March 23, 2017, Section 1.1, p. 7.
 -/
 
@@ -41,9 +45,10 @@ namespace TauCeti
 
 variable {V : Type*} {Q : V → V → Type*} {R : Type*}
 
-/-- If some shortest walk from `s` to `v ≠ s` exists, then a shortest walk from `s` to `v` has the
-form `p.cons e`, where `p` is a shortest walk with fewer arrows than every shortest walk from `s`
-to `v`. -/
+/-- If some shortest walk from {lean}`s` to $`v \ne s` exists, then a shortest walk from {lean}`s`
+to {lean}`v` has the form {name}`TauCeti.ArrowWalk.cons` $`p` $`e` (the walk $`p` followed by an
+arrow $`e`), where $`p` is a shortest walk with fewer arrows than every shortest walk from {lean}`s`
+to {lean}`v`. -/
 private theorem exists_isShortest_cons_forall_length_lt [AddMonoid R] [LE R]
     [AddRightReflectLE R] {w : Assignment Q R} {s v : V} (hvs : v ≠ s)
     (h : ∃ p : ArrowWalk Q s v, IsShortest w p) :
@@ -63,12 +68,12 @@ section LinearOrder
 
 variable [AddMonoid R] [LinearOrder R] [AddLeftMono R] [AddRightReflectLE R]
 
-/-- **Shortest-path trees.** On finitely many arrows, with linearly ordered weights, if every
-closed walk at a vertex reachable from `s` has nonnegative weight, then there is a set `T` of
-arrows such that every vertex `v` reachable from `s` is the end of exactly one walk from `s` along
-arrows of `T`, and this walk is a shortest walk from `s` to `v`.
+/-- *Shortest-path trees.* On finitely many arrows, with linearly ordered weights, if every closed
+walk at a vertex reachable from {lean}`s` has nonnegative weight, then there is a set $`T` of arrows
+such that every vertex $`v` reachable from {lean}`s` is the end of exactly one walk from {lean}`s`
+along arrows of $`T`, and this walk is a shortest walk from {lean}`s` to $`v`.
 
-This is the shortest-path tree of [Schrijver2017, Section 1.1], there for nonnegative rational
+This is the shortest-path tree of \[Schrijver2017, Section 1.1\], there for nonnegative rational
 lengths. -/
 theorem exists_shortestPathTree [Finite (Σ x y, Q x y)] (w : Assignment Q R) (s : V)
     (hw : ∀ ⦃v : V⦄ (c : ArrowWalk Q v v), Nonempty (ArrowWalk Q s v) → 0 ≤ walkWeight w c) :

@@ -8,6 +8,8 @@ module
 public import Mathlib.Combinatorics.Quiver.ConnectedComponent
 public import TauCeti.Combinatorics.Network.Ear.Basic
 
+set_option doc.verso true
+
 /-!
 # Extending subnetworks by directed ears
 
@@ -21,7 +23,7 @@ iterated to construct a finite ear decomposition.
 
 ## References
 
-* J. Bang-Jensen and G. Gutin, *Digraphs: Theory, Algorithms and Applications*, Section 5.3.
+* J. Bang-Jensen and G. Gutin, _Digraphs: Theory, Algorithms and Applications_, Section 5.3.
 -/
 
 public section

@@ -7,49 +7,53 @@ module
 
 public import Mathlib.Order.Minimal
 public import TauCeti.Combinatorics.SimpleGraph.Connectivity.ArrowWalk
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Vertex separators of a pair of vertices
 
-A set `S` of vertices of a simple graph `G` *separates* `a` from `b` (`SimpleGraph.IsSeparator`)
-when `a, b ∉ S` and `b` is not reachable from `a` once the vertices of `S` are deleted, that is, in
-the subgraph `G.induce Sᶜ` induced on the remaining vertices. It is a *minimal* `a`–`b` separator
-(`SimpleGraph.IsMinimalSeparator`) when no proper subset separates `a` from `b`. Minimality is for
-the fixed pair: a minimal `a`–`b` separator may contain a minimal separator of another pair. No
-finiteness is assumed anywhere.
+A set $`S` of vertices of a simple graph $`G` _separates_ $`a` from $`b`
+({forward}`SimpleGraph.IsSeparator`) when $`a, b \notin S` and $`b` is not reachable from $`a` once
+the vertices of $`S` are deleted, that is, in the subgraph $`G[S^\complement]` induced on the
+remaining vertices. It is a _minimal_ $`a`–$`b` separator
+({forward}`SimpleGraph.IsMinimalSeparator`) when no proper subset separates $`a` from $`b`.
+Minimality is for the fixed pair: a minimal $`a`–$`b` separator may contain a minimal separator of
+another pair. No finiteness is assumed anywhere.
 
 Minimal separators are the separators of Dirac's characterization of chordal graphs. The facts
 about them proved here are the ones its proof uses: after deleting a separator, the parts reachable
-from `a` and from `b` are disjoint and joined by no edge; every vertex of a minimal `a`–`b`
-separator has a neighbour reachable from `a` after deleting the separator, so two of its vertices
-are joined by a walk through that part; and two distinct nonadjacent vertices `a`, `b` always have
-a minimal separator, which can be chosen among the neighbours of `a`.
+from $`a` and from $`b` are disjoint and joined by no edge; every vertex of a minimal $`a`–$`b`
+separator has a neighbour reachable from $`a` after deleting the separator, so two of its vertices
+are joined by a walk through that part; and two distinct nonadjacent vertices $`a`, $`b` always have
+a minimal separator, which can be chosen among the neighbours of $`a`.
 
 ## Main definitions
 
-* `SimpleGraph.IsSeparator G a b S`: `S` separates `a` from `b`.
-* `SimpleGraph.IsMinimalSeparator G a b S`: `S` is a minimal `a`–`b` separator.
+* {forward_lean}`SimpleGraph.IsSeparator G a b S`: $`S` separates $`a` from $`b`.
+* {forward_lean}`SimpleGraph.IsMinimalSeparator G a b S`: $`S` is a minimal $`a`–$`b` separator.
 
 ## Main results
 
-* `SimpleGraph.isSeparator_iff`: `S` separates `a` from `b` exactly when it avoids `a` and `b` and
-  meets every walk from `a` to `b`.
-* `SimpleGraph.isMinimalSeparator_iff`: a separator is minimal exactly when deleting any one of its
-  vertices gives a set that no longer separates.
-* `SimpleGraph.IsSeparator.not_reachable_of_reachable`,
-  `SimpleGraph.IsSeparator.not_adj_of_reachable`: after deleting a separator of `a` from `b`, no
-  vertex is reachable from both, and no edge joins the part reachable from `a` to the part
-  reachable from `b`.
-* `SimpleGraph.IsMinimalSeparator.exists_adj_reachable`: each vertex of a minimal `a`–`b`
-  separator has a neighbour in the part of the graph reachable from `a`.
-* `SimpleGraph.IsMinimalSeparator.exists_walk_of_mem`: two vertices of a minimal `a`–`b` separator
-  are joined by a walk through the part of the graph reachable from `a`.
-* `SimpleGraph.exists_isMinimalSeparator_subset_neighborSet`: distinct nonadjacent vertices have
-  a minimal separator consisting of neighbours of the first.
+* {forward}`SimpleGraph.isSeparator_iff`: $`S` separates $`a` from $`b` exactly when it avoids $`a`
+  and $`b` and meets every walk from $`a` to $`b`.
+* {forward}`SimpleGraph.isMinimalSeparator_iff`: a separator is minimal exactly when deleting any
+  one of its vertices gives a set that no longer separates.
+* {forward}`SimpleGraph.IsSeparator.not_reachable_of_reachable`,
+  {forward}`SimpleGraph.IsSeparator.not_adj_of_reachable`: after deleting a separator of $`a` from
+  $`b`, no vertex is reachable from both, and no edge joins the part reachable from $`a` to the part
+  reachable from $`b`.
+* {forward}`SimpleGraph.IsMinimalSeparator.exists_adj_reachable`: each vertex of a minimal $`a`–$`b`
+  separator has a neighbour in the part of the graph reachable from $`a`.
+* {forward}`SimpleGraph.IsMinimalSeparator.exists_walk_of_mem`: two vertices of a minimal $`a`–$`b`
+  separator are joined by a walk through the part of the graph reachable from $`a`.
+* {forward}`SimpleGraph.exists_isMinimalSeparator_subset_neighborSet`: distinct nonadjacent vertices
+  have a minimal separator consisting of neighbours of the first.
 
 ## References
 
-* L. Vandenberghe and M. S. Andersen, *Chordal Graphs and Semidefinite Optimization*, Foundations
+* L. Vandenberghe and M. S. Andersen, _Chordal Graphs and Semidefinite Optimization_, Foundations
   and Trends in Optimization 1 (4), 2014, Section 3.3.
 -/
 
@@ -59,16 +63,16 @@ namespace SimpleGraph
 
 variable {V : Type*} {G : SimpleGraph V} {a b x : V} {S T : Set V}
 
-/-- A set `S` of vertices *separates* `a` from `b` when neither `a` nor `b` lies in `S` and `b` is
-not reachable from `a` in the graph obtained by deleting `S`, that is, in the subgraph of `G`
-induced on the complement of `S`. -/
+/-- A set {lean}`S` of vertices _separates_ {lean}`a` from {lean}`b` when neither {lean}`a` nor
+{lean}`b` lies in {lean}`S` and {lean}`b` is not reachable from {lean}`a` in the graph obtained by
+deleting {lean}`S`, that is, in the subgraph of {lean}`G` induced on the complement of {lean}`S`. -/
 structure IsSeparator (G : SimpleGraph V) (a b : V) (S : Set V) : Prop where
   left_notMem : a ∉ S
   right_notMem : b ∉ S
   not_reachable : ¬(G.induce Sᶜ).Reachable ⟨a, left_notMem⟩ ⟨b, right_notMem⟩
 
-/-- A set separates `a` from `b` exactly when it avoids `a` and `b` and meets every walk from `a`
-to `b`. -/
+/-- A set separates {lean}`a` from {lean}`b` exactly when it avoids {lean}`a` and {lean}`b` and
+meets every walk from {lean}`a` to {lean}`b`. -/
 theorem isSeparator_iff :
     G.IsSeparator a b S ↔ a ∉ S ∧ b ∉ S ∧ ∀ p : G.Walk a b, ∃ v ∈ p.support, v ∈ S := by
   refine ⟨fun h ↦ ⟨h.left_notMem, h.right_notMem, fun p ↦ ?_⟩, fun ⟨ha, hb, h⟩ ↦ ⟨ha, hb, ?_⟩⟩
@@ -79,7 +83,7 @@ theorem isSeparator_iff :
     obtain ⟨v, hv, hvS⟩ := h p
     exact hp v hv hvS
 
-/-- A separator of `a` from `b` meets every walk from `a` to `b`. -/
+/-- A separator of {lean}`a` from {lean}`b` meets every walk from {lean}`a` to {lean}`b`. -/
 theorem IsSeparator.exists_mem_support (h : G.IsSeparator a b S) (p : G.Walk a b) :
     ∃ v ∈ p.support, v ∈ S :=
   (isSeparator_iff.1 h).2.2 p
@@ -101,28 +105,31 @@ theorem IsSeparator.ne (h : G.IsSeparator a b S) : a ≠ b := by
 theorem IsSeparator.not_adj (h : G.IsSeparator a b S) : ¬G.Adj a b := fun hab ↦
   h.not_reachable (induce_adj.2 hab).reachable
 
-/-- No vertex is reachable from both `a` and `b` after deleting a separator of `a` from `b`. -/
+/-- No vertex is reachable from both {lean}`a` and {lean}`b` after deleting a separator of {lean}`a`
+from {lean}`b`. -/
 theorem IsSeparator.not_reachable_of_reachable (h : G.IsSeparator a b S) {v : V} (hv : v ∉ S)
     (ha : (G.induce Sᶜ).Reachable ⟨a, h.left_notMem⟩ ⟨v, hv⟩) :
     ¬(G.induce Sᶜ).Reachable ⟨b, h.right_notMem⟩ ⟨v, hv⟩ := fun hb ↦
   h.not_reachable (ha.trans hb.symm)
 
-/-- After deleting a separator of `a` from `b`, no edge joins a vertex reachable from `a` to a
-vertex reachable from `b`. -/
+/-- After deleting a separator of {lean}`a` from {lean}`b`, no edge joins a vertex reachable from
+{lean}`a` to a vertex reachable from {lean}`b`. -/
 theorem IsSeparator.not_adj_of_reachable (h : G.IsSeparator a b S) {u w : V} (hu : u ∉ S)
     (hw : w ∉ S) (ha : (G.induce Sᶜ).Reachable ⟨a, h.left_notMem⟩ ⟨u, hu⟩)
     (hb : (G.induce Sᶜ).Reachable ⟨b, h.right_notMem⟩ ⟨w, hw⟩) : ¬G.Adj u w := fun huw ↦
   h.not_reachable_of_reachable hw (ha.trans (induce_adj.2 huw).reachable) hb
 
-/-- A set containing a separator of `a` from `b` and avoiding `a` and `b` separates them. -/
+/-- A set containing a separator of {lean}`a` from {lean}`b` and avoiding {lean}`a` and {lean}`b`
+separates them. -/
 theorem IsSeparator.mono (h : G.IsSeparator a b S) (hST : S ⊆ T) (ha : a ∉ T) (hb : b ∉ T) :
     G.IsSeparator a b T :=
   isSeparator_iff.2 ⟨ha, hb, fun p ↦
     let ⟨v, hv, hvS⟩ := h.exists_mem_support p
     ⟨v, hv, hST hvS⟩⟩
 
-/-- A *minimal* separator of `a` from `b` is a set separating `a` from `b` no proper subset of which
-separates `a` from `b`. Minimality refers to the fixed pair `a`, `b`. -/
+/-- A _minimal_ separator of {lean}`a` from {lean}`b` is a set separating {lean}`a` from {lean}`b`
+no proper subset of which separates {lean}`a` from {lean}`b`. Minimality refers to the fixed pair
+{lean}`a`, {lean}`b`. -/
 def IsMinimalSeparator (G : SimpleGraph V) (a b : V) (S : Set V) : Prop :=
   Minimal (G.IsSeparator a b) S
 
@@ -133,8 +140,8 @@ theorem isMinimalSeparator_def :
 theorem IsMinimalSeparator.isSeparator (h : G.IsMinimalSeparator a b S) : G.IsSeparator a b S :=
   (isMinimalSeparator_def.1 h).prop
 
-/-- A separator of `a` from `b` is minimal exactly when removing any one of its vertices leaves a
-set that does not separate `a` from `b`. -/
+/-- A separator of {lean}`a` from {lean}`b` is minimal exactly when removing any one of its vertices
+leaves a set that does not separate {lean}`a` from {lean}`b`. -/
 theorem isMinimalSeparator_iff :
     G.IsMinimalSeparator a b S ↔
       G.IsSeparator a b S ∧ ∀ x ∈ S, ¬G.IsSeparator a b (S \ {x}) := by
@@ -154,8 +161,8 @@ theorem IsMinimalSeparator.symm (h : G.IsMinimalSeparator a b S) : G.IsMinimalSe
 theorem isMinimalSeparator_comm : G.IsMinimalSeparator a b S ↔ G.IsMinimalSeparator b a S :=
   ⟨.symm, .symm⟩
 
-/-- Every vertex `x` of a minimal separator of `a` from `b` has a neighbour that is reachable from
-`a` after deleting the separator. -/
+/-- Every vertex {lean}`x` of a minimal separator of {lean}`a` from {lean}`b` has a neighbour that
+is reachable from {lean}`a` after deleting the separator. -/
 theorem IsMinimalSeparator.exists_adj_reachable (h : G.IsMinimalSeparator a b S) (hx : x ∈ S) :
     ∃ (w : V) (hw : w ∉ S), G.Adj x w ∧
       (G.induce Sᶜ).Reachable ⟨a, h.isSeparator.left_notMem⟩ ⟨w, hw⟩ := by
@@ -177,8 +184,9 @@ theorem IsMinimalSeparator.exists_adj_reachable (h : G.IsMinimalSeparator a b S)
     exact hp _ (p.dart_snd_mem_support_of_mem_darts hd) ⟨hdS, hdx⟩
   exact ⟨d.fst, hdS', hdx ▸ d.adj.symm, hr⟩
 
-/-- Two vertices `x` and `y` of a minimal separator of `a` from `b` are joined by a walk whose
-vertices other than `x` and `y` are reachable from `a` after deleting the separator. -/
+/-- Two vertices {lean}`x` and {lean}`y` of a minimal separator of {lean}`a` from {lean}`b` are
+joined by a walk whose vertices other than {lean}`x` and {lean}`y` are reachable from {lean}`a`
+after deleting the separator. -/
 theorem IsMinimalSeparator.exists_walk_of_mem (h : G.IsMinimalSeparator a b S) {x y : V}
     (hx : x ∈ S) (hy : y ∈ S) :
     ∃ p : G.Walk x y, ∀ w ∈ p.support, w = x ∨ w = y ∨
@@ -193,8 +201,9 @@ theorem IsMinimalSeparator.exists_walk_of_mem (h : G.IsMinimalSeparator a b S) {
       (w := q.induce Sᶜ hq) (Walk.start_mem_support _) (by simpa using hw))⟩)
   · exact .inr (.inl rfl)
 
-/-- **Existence of minimal separators.** Two distinct nonadjacent vertices `a` and `b` have a
-minimal separator all of whose vertices are neighbours of `a`. No finiteness is needed. -/
+/-- *Existence of minimal separators.* Two distinct nonadjacent vertices {lean}`a` and {lean}`b`
+have a minimal separator all of whose vertices are neighbours of {lean}`a`. No finiteness is needed.
+-/
 theorem exists_isMinimalSeparator_subset_neighborSet (hab : a ≠ b) (h : ¬G.Adj a b) :
     ∃ S ⊆ G.neighborSet a, G.IsMinimalSeparator a b S := by
   -- `D` is the set of vertices joined to `b` by a walk avoiding the neighbours of `a`, and the

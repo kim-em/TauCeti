@@ -12,65 +12,75 @@ import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Algebra.Order.Group.Int
 import Mathlib.Data.Fin.VecNotation
 import Mathlib.Tactic.FinCases
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Flows between vertex sets
 
-Let `Q` be an arrow family on a finite vertex type `V` with capacities `cap`, and let `A` and `B`
-be finite vertex sets. An *`A`–`B` flow* is an arrow assignment between zero and the capacities
-that is conserved at every vertex outside `A ∪ B`, has nonpositive excess at every vertex of `A`
-and nonnegative excess at every vertex of `B`. Its *value* is its total excess on `B`, which is
-minus its total excess on `A`. An `A`–`B` cut is a vertex set containing `A` and avoiding `B`, an
-admissible side in the sense of `TauCeti.TerminalCut.IsAdmissible`, and its capacity is the total
-capacity of the arrows leaving it. Either set may be empty, in which case every `A`–`B` flow has
-value zero.
+Let $`Q` be an arrow family on a finite vertex type $`V` with capacities $`\operatorname{cap}`, and
+let $`A` and $`B` be finite vertex sets. An _$`A`–$`B` flow_ is an arrow assignment between zero and
+the capacities that is conserved at every vertex outside $`A \cup B`, has nonpositive excess at
+every vertex of $`A` and nonnegative excess at every vertex of $`B`. Its _value_ is its total excess
+on $`B`, which is minus its total excess on $`A`. An $`A`–$`B` cut is a vertex set containing $`A`
+and avoiding $`B`, an admissible side in the sense of {name}`TauCeti.TerminalCut.IsAdmissible`, and
+its capacity is the total capacity of the arrows leaving it. Either set may be empty, in which case
+every $`A`–$`B` flow has value zero.
 
-For arbitrary `A` and `B` this file proves the existence of a maximum `A`–`B` flow, which can be
-taken with values in an additive subgroup containing the capacities. For disjoint `A` and `B` it
+For arbitrary $`A` and $`B` this file proves the existence of a maximum $`A`–$`B` flow, which can be
+taken with values in an additive subgroup containing the capacities. For disjoint $`A` and $`B` it
 proves the max-flow/min-cut theorem between vertex sets: weak duality, the augmenting-path
-optimality criterion, and the existence of an `A`–`B` flow and an `A`–`B` cut of equal value and
-capacity. Here an augmenting walk runs from a vertex of `A` to a vertex of `B` along residual
+optimality criterion, and the existence of an $`A`–$`B` flow and an $`A`–$`B` cut of equal value and
+capacity. Here an augmenting walk runs from a vertex of $`A` to a vertex of $`B` along residual
 arrows of positive capacity.
 
 The existence results come from the reduction to single terminals. Add a fresh source with an arrow
-to each `a ∈ A` of capacity the total capacity leaving `a`, and a fresh sink with an arrow from each
-`b ∈ B` of capacity the total capacity entering `b` (`TauCeti.setFlowCapacity`). For disjoint `A`
-and `B`, the `A`–`B` flows then correspond exactly to the ordinary flows between the fresh
-terminals, with the same values on the original arrows and the same value
-(`TauCeti.SetFlow.auxFlowEquiv`), and normalizing a minimum cut between the fresh terminals gives a
-minimum `A`–`B` cut of the same capacity (`TauCeti.TerminalCut.IsMinimum.isMinimum_union_sdiff`,
-in `TauCeti.Combinatorics.Network.AuxiliaryTerminals.Basic`). For arbitrary `A` and `B`, a vertex
-in both sets is conserved, so the `A`–`B` flows are the flows between the disjoint sets `A \ B`
-and `B \ A` with the same arrow assignments, values and maximum flows (`TauCeti.SetFlow.sdiffEquiv`,
-`TauCeti.SetFlow.isMaximum_toSdiff`), and the existence results pass to this disjoint pair.
+to each $`a \in A` of capacity the total capacity leaving $`a`, and a fresh sink with an arrow from
+each $`b \in B` of capacity the total capacity entering $`b` ({name}`TauCeti.setFlowCapacity`). For
+disjoint $`A` and $`B`, the $`A`–$`B` flows then correspond exactly to the ordinary flows between
+the fresh terminals, with the same values on the original arrows and the same value
+({forward}`TauCeti.SetFlow.auxFlowEquiv`), and normalizing a minimum cut between the fresh terminals
+gives a minimum $`A`–$`B` cut of the same capacity
+({name}`TauCeti.TerminalCut.IsMinimum.isMinimum_union_sdiff`, in
+{module}`TauCeti.Combinatorics.Network.AuxiliaryTerminals.Basic`). For arbitrary $`A` and $`B`, a
+vertex in both sets is conserved, so the $`A`–$`B` flows are the flows between the disjoint sets
+$`A \setminus B` and $`B \setminus A` with the same arrow assignments, values and maximum flows
+({forward}`TauCeti.SetFlow.sdiffEquiv`, {forward}`TauCeti.SetFlow.isMaximum_toSdiff`), and the
+existence results pass to this disjoint pair.
 
 ## Main definitions
 
-* `TauCeti.SetFlow cap A B`: `A`–`B` flows for the capacities `cap`, with value `SetFlow.val`.
-* `TauCeti.SetFlow.IsMaximum`: an `A`–`B` flow of largest value.
-* `TauCeti.SetFlow.toAuxFlow` and `TauCeti.Flow.toSetFlow`: the ordinary flow of the auxiliary
-  network corresponding to an `A`–`B` flow, and the `A`–`B` flow corresponding to an ordinary flow
-  of the auxiliary network.
-* `TauCeti.SetFlow.auxFlowEquiv`: the correspondence between `A`–`B` flows and ordinary flows of
-  the auxiliary network.
-* `TauCeti.SetFlow.toSdiff`, `TauCeti.SetFlow.ofSdiff` and `TauCeti.SetFlow.sdiffEquiv`: the
-  correspondence between `A`–`B` flows and flows between `A \ B` and `B \ A`.
+* {forward}`TauCeti.SetFlow` applied to $`\operatorname{cap}`, $`A` and $`B`: $`A`–$`B` flows for
+  the capacities $`\operatorname{cap}`, with value
+  {forward (full := TauCeti.SetFlow.val)}`SetFlow.val`.
+* {forward}`TauCeti.SetFlow.IsMaximum`: an $`A`–$`B` flow of largest value.
+* {forward}`TauCeti.SetFlow.toAuxFlow` and {forward}`TauCeti.Flow.toSetFlow`: the ordinary flow of
+  the auxiliary network corresponding to an $`A`–$`B` flow, and the $`A`–$`B` flow corresponding to
+  an ordinary flow of the auxiliary network.
+* {forward}`TauCeti.SetFlow.auxFlowEquiv`: the correspondence between $`A`–$`B` flows and ordinary
+  flows of the auxiliary network.
+* {forward}`TauCeti.SetFlow.toSdiff`, {forward}`TauCeti.SetFlow.ofSdiff` and
+  {forward}`TauCeti.SetFlow.sdiffEquiv`: the correspondence between $`A`–$`B` flows and flows
+  between $`A \setminus B` and $`B \setminus A`.
 
 ## Main results
 
-* `TauCeti.SetFlow.val_eq_arrowSum_sub`: the value is the net value across every `A`–`B` cut.
-* `TauCeti.SetFlow.val_le_arrowSum`: weak duality.
-* `TauCeti.SetFlow.tfae_isMaximum`: an `A`–`B` flow is maximum exactly when it has no augmenting
-  walk, and exactly when its value is the capacity of some `A`–`B` cut.
-* `TauCeti.TerminalCut.isAdmissible_filter_positiveReachable`: without augmenting walks, the
-  vertices positively reachable from `A` form an `A`–`B` cut.
-* `TauCeti.SetFlow.exists_isMaximum_mem`: integrality of maximum `A`–`B` flows.
-* `TauCeti.SetFlow.exists_val_eq_arrowSum`: the max-flow/min-cut theorem between vertex sets.
+* {forward}`TauCeti.SetFlow.val_eq_arrowSum_sub`: the value is the net value across every $`A`–$`B`
+  cut.
+* {forward}`TauCeti.SetFlow.val_le_arrowSum`: weak duality.
+* {forward}`TauCeti.SetFlow.tfae_isMaximum`: an $`A`–$`B` flow is maximum exactly when it has no
+  augmenting walk, and exactly when its value is the capacity of some $`A`–$`B` cut.
+* {forward}`TauCeti.TerminalCut.isAdmissible_filter_positiveReachable`: without augmenting walks,
+  the vertices positively reachable from $`A` form an $`A`–$`B` cut.
+* {forward}`TauCeti.SetFlow.exists_isMaximum_mem`: integrality of maximum $`A`–$`B` flows.
+* {forward}`TauCeti.SetFlow.exists_val_eq_arrowSum`: the max-flow/min-cut theorem between vertex
+  sets.
 
 ## References
 
-* L. R. Ford, D. R. Fulkerson, *Flows in Networks*, Princeton University Press, 1962.
-* A. Schrijver, *Combinatorial Optimization: Polyhedra and Efficiency*, Springer, 2003,
+* L. R. Ford, D. R. Fulkerson, _Flows in Networks_, Princeton University Press, 1962.
+* A. Schrijver, _Combinatorial Optimization: Polyhedra and Efficiency_, Springer, 2003,
   Chapter 10.
 -/
 
@@ -86,26 +96,26 @@ variable {V : Type u} {Q : V → V → Type v} {K : Type w}
 
 variable [Fintype V] [∀ v w, Fintype (Q v w)] [AddCommGroup K]
 
-/-- An *`A`–`B` flow* for the capacities `cap`: an arrow assignment between zero and `cap` that is
-conserved at every vertex outside `A ∪ B`, with nonpositive excess at every vertex of `A` and
-nonnegative excess at every vertex of `B`. -/
+/-- An _{lean}`A`–{lean}`B` flow_ for the capacities {lean}`cap`: an arrow assignment between zero
+and {lean}`cap` that is conserved at every vertex outside $`A \cup B`, with nonpositive excess at
+every vertex of {lean}`A` and nonnegative excess at every vertex of {lean}`B`. -/
 @[ext]
 structure SetFlow [Preorder K] (cap : Assignment Q K) (A B : Finset V) where
   /-- The value on each arrow. -/
   toFun : Assignment Q K
   /-- The assignment lies between zero and the capacities. -/
   mem_Icc : toFun ∈ Set.Icc 0 cap
-  /-- The assignment is conserved at every vertex outside `A ∪ B`. -/
+  /-- The assignment is conserved at every vertex outside $`A \cup B`. -/
   conserve : ∀ v, v ∉ A → v ∉ B → excessAt toFun v = 0
-  /-- Every vertex of `A` is a supply vertex. -/
+  /-- Every vertex of {lean}`A` is a supply vertex. -/
   excessAt_nonpos : ∀ a ∈ A, excessAt toFun a ≤ 0
-  /-- Every vertex of `B` is a demand vertex. -/
+  /-- Every vertex of {lean}`B` is a demand vertex. -/
   excessAt_nonneg : ∀ b ∈ B, 0 ≤ excessAt toFun b
 
 omit [∀ v w, Fintype (Q v w)] [AddCommGroup K] in
 open Classical in
-/-- If no vertex of `B` is positively reachable from a vertex of `A` for the capacities `c`, then
-the vertices positively reachable from `A` form an `A`–`B` cut. -/
+/-- If no vertex of {lean}`B` is positively reachable from a vertex of {lean}`A` for the capacities
+{lean}`c`, then the vertices positively reachable from {lean}`A` form an {lean}`A`–{lean}`B` cut. -/
 theorem TerminalCut.isAdmissible_filter_positiveReachable [Zero K] [LT K] {c : Assignment Q K}
     {A B : Finset V} (h : ∀ a ∈ A, ∀ b ∈ B, ¬PositiveReachable c a b) :
     TerminalCut.IsAdmissible A B (univ.filter fun v ↦ ∃ a ∈ A, PositiveReachable c a v) := by
@@ -127,15 +137,15 @@ theorem nonneg (f : SetFlow cap A B) {x y : V} (e : Q x y) : 0 ≤ f.toFun e :=
 theorem le_cap (f : SetFlow cap A B) {x y : V} (e : Q x y) : f.toFun e ≤ cap e :=
   f.mem_Icc.2 x y e
 
-/-- The *value* of an `A`–`B` flow: its total excess on `B`. -/
+/-- The _value_ of an {lean}`A`–{lean}`B` flow: its total excess on {lean}`B`. -/
 def val (f : SetFlow cap A B) : K :=
   ∑ b ∈ B, excessAt f.toFun b
 
 theorem val_def (f : SetFlow cap A B) : f.val = ∑ b ∈ B, excessAt f.toFun b :=
   (rfl)
 
-/-- An `A`–`B` flow is *maximum* when it maximizes the value among all `A`–`B` flows for the same
-capacities. -/
+/-- An {lean}`A`–{lean}`B` flow is _maximum_ when it maximizes the value among all
+{lean}`A`–{lean}`B` flows for the same capacities. -/
 def IsMaximum (f : SetFlow cap A B) : Prop :=
   IsMaxOn (fun g : SetFlow cap A B ↦ g.val) Set.univ f
 
@@ -149,12 +159,12 @@ section PartialOrder
 
 variable [PartialOrder K] {cap : Assignment Q K} {A B : Finset V}
 
-/-- An `A`–`B` flow is conserved at every vertex of `A ∩ B`. -/
+/-- An {lean}`A`–{lean}`B` flow is conserved at every vertex of $`A \cap B`. -/
 theorem excessAt_eq_zero_of_mem_of_mem (f : SetFlow cap A B) {v : V} (hA : v ∈ A) (hB : v ∈ B) :
     excessAt f.toFun v = 0 :=
   (f.excessAt_nonpos v hA).antisymm (f.excessAt_nonneg v hB)
 
-/-- The total excess of an `A`–`B` flow on `A` is minus its value. -/
+/-- The total excess of an {lean}`A`–{lean}`B` flow on {lean}`A` is minus its value. -/
 theorem sum_excessAt_source (f : SetFlow cap A B) :
     ∑ a ∈ A, excessAt f.toFun a = -f.val := by
   classical
@@ -167,18 +177,18 @@ theorem sum_excessAt_source (f : SetFlow cap A B) :
     sum_eq_zero fun v hv ↦ f.excessAt_eq_zero_of_mem_of_mem (mem_inter.1 hv).1 (mem_inter.1 hv).2
   rw [eq_neg_iff_add_eq_zero, val_def, ← sum_union_inter, hunion, hinter, add_zero]
 
-/-- An `A`–`B` flow with no demand vertices has value zero. -/
+/-- An {lean}`A`–$`B` flow with no demand vertices has value zero. -/
 @[simp]
 theorem val_empty_right (f : SetFlow cap A ∅) : f.val = 0 :=
   sum_empty
 
-/-- An `A`–`B` flow with no supply vertices has value zero. -/
+/-- An $`A`–{lean}`B` flow with no supply vertices has value zero. -/
 @[simp]
 theorem val_empty_left (f : SetFlow cap ∅ B) : f.val = 0 := by
   simpa [eq_comm] using f.sum_excessAt_source
 
-/-- The value of an `A`–`B` flow is the value on arrows leaving `S` minus the value on arrows
-entering `S`, for every `A`–`B` cut `S`. -/
+/-- The value of an {lean}`A`–{lean}`B` flow is the value on arrows leaving {lean}`S` minus the
+value on arrows entering {lean}`S`, for every {lean}`A`–{lean}`B` cut {lean}`S`. -/
 theorem val_eq_arrowSum_sub [DecidableEq V] (f : SetFlow cap A B) {S : Finset V}
     (hS : TerminalCut.IsAdmissible A B S) :
     f.val = arrowSum f.toFun S Sᶜ - arrowSum f.toFun Sᶜ S := by
@@ -187,8 +197,9 @@ theorem val_eq_arrowSum_sub [DecidableEq V] (f : SetFlow cap A B) {S : Finset V}
       f.conserve v hvA (disjoint_left.1 hS.disjoint hvS)).symm
   rw [← neg_sub, ← sum_excessAt_eq_arrowSum_sub, hsum, sum_excessAt_source, neg_neg]
 
-/-- **Residual cut gap.** For every `A`–`B` cut `S`, the capacity of `S` exceeds the value of an
-`A`–`B` flow by its total residual capacity on the residual arrows leaving `S`. -/
+/-- *Residual cut gap.* For every {lean}`A`–{lean}`B` cut {lean}`S`, the capacity of {lean}`S`
+exceeds the value of an {lean}`A`–{lean}`B` flow by its total residual capacity on the residual
+arrows leaving {lean}`S`. -/
 theorem arrowSum_sub_val [DecidableEq V] (f : SetFlow cap A B) {S : Finset V}
     (hS : TerminalCut.IsAdmissible A B S) :
     arrowSum cap S Sᶜ - f.val = arrowSum (residualCapacity 0 cap f.toFun) S Sᶜ := by
@@ -198,11 +209,12 @@ theorem arrowSum_sub_val [DecidableEq V] (f : SetFlow cap A B) {S : Finset V}
 
 variable [IsOrderedAddMonoid K]
 
-/-- The value of an `A`–`B` flow is nonnegative. -/
+/-- The value of an {lean}`A`–{lean}`B` flow is nonnegative. -/
 theorem val_nonneg (f : SetFlow cap A B) : 0 ≤ f.val :=
   sum_nonneg f.excessAt_nonneg
 
-/-- **Weak duality.** The value of an `A`–`B` flow is at most the capacity of every `A`–`B` cut. -/
+/-- *Weak duality.* The value of an {lean}`A`–{lean}`B` flow is at most the capacity of every
+{lean}`A`–{lean}`B` cut. -/
 theorem val_le_arrowSum [DecidableEq V] (f : SetFlow cap A B) {S : Finset V}
     (hS : TerminalCut.IsAdmissible A B S) : f.val ≤ arrowSum cap S Sᶜ := by
   rw [f.val_eq_arrowSum_sub hS]
@@ -210,8 +222,8 @@ theorem val_le_arrowSum [DecidableEq V] (f : SetFlow cap A B) {S : Finset V}
         sub_le_self _ (by simpa only [arrowSum_zero] using arrowSum_mono f.mem_Icc.1 Sᶜ S)
     _ ≤ arrowSum cap S Sᶜ := arrowSum_mono f.mem_Icc.2 _ _
 
-/-- An `A`–`B` flow attains the capacity of an `A`–`B` cut `S` exactly when every residual arrow
-leaving `S` has zero residual capacity. -/
+/-- An {lean}`A`–{lean}`B` flow attains the capacity of an {lean}`A`–{lean}`B` cut {lean}`S` exactly
+when every residual arrow leaving {lean}`S` has zero residual capacity. -/
 theorem val_eq_arrowSum_iff [DecidableEq V] (f : SetFlow cap A B) {S : Finset V}
     (hS : TerminalCut.IsAdmissible A B S) :
     f.val = arrowSum cap S Sᶜ ↔
@@ -220,15 +232,16 @@ theorem val_eq_arrowSum_iff [DecidableEq V] (f : SetFlow cap A B) {S : Finset V}
     arrowSum_eq_zero_iff_of_nonneg (residualCapacity_nonneg f.mem_Icc)]
   simp only [mem_compl]
 
-/-- An `A`–`B` flow whose value is the capacity of an `A`–`B` cut is maximum. -/
+/-- An {lean}`A`–{lean}`B` flow whose value is the capacity of an {lean}`A`–{lean}`B` cut is
+maximum. -/
 theorem isMaximum_of_val_eq_arrowSum [DecidableEq V] (f : SetFlow cap A B) {S : Finset V}
     (hS : TerminalCut.IsAdmissible A B S) (h : f.val = arrowSum cap S Sᶜ) : f.IsMaximum :=
   isMaximum_iff.2 fun g ↦ h ▸ g.val_le_arrowSum hS
 
 open Classical in
-/-- If no vertex of `B` is positively reachable from a vertex of `A` for the residual capacities
-of an `A`–`B` flow, then its value is the capacity of the set of vertices positively reachable
-from `A`, which is an `A`–`B` cut. -/
+/-- If no vertex of {lean}`B` is positively reachable from a vertex of {lean}`A` for the residual
+capacities of an {lean}`A`–{lean}`B` flow, then its value is the capacity of the set of vertices
+positively reachable from {lean}`A`, which is an {lean}`A`–{lean}`B` cut. -/
 theorem val_eq_arrowSum_of_not_positiveReachable [DecidableEq V] (f : SetFlow cap A B)
     (h : ∀ a ∈ A, ∀ b ∈ B, ¬PositiveReachable (residualCapacity 0 cap f.toFun) a b) :
     f.val = arrowSum cap
@@ -247,9 +260,10 @@ section LinearOrder
 
 variable [LinearOrder K] [IsOrderedAddMonoid K] {cap : Assignment Q K} {A B : Finset V}
 
-/-- **Augmentation.** If a vertex of `B` is positively reachable from a vertex of `A` for the
-residual capacities of an `A`–`B` flow, for disjoint `A` and `B`, then augmenting along an
-augmenting path by its bottleneck gives an `A`–`B` flow of larger value. -/
+/-- *Augmentation.* If a vertex of {lean}`B` is positively reachable from a vertex of {lean}`A` for
+the residual capacities of an {lean}`A`–{lean}`B` flow, for disjoint {lean}`A` and {lean}`B`, then
+augmenting along an augmenting path by its bottleneck gives an {lean}`A`–{lean}`B` flow of larger
+value. -/
 theorem exists_val_lt_of_positiveReachable (hAB : Disjoint A B) (f : SetFlow cap A B) {a b : V}
     (ha : a ∈ A) (hb : b ∈ B) (h : PositiveReachable (residualCapacity 0 cap f.toFun) a b) :
     ∃ g : SetFlow cap A B, f.val < g.val := by
@@ -291,17 +305,18 @@ theorem exists_val_lt_of_positiveReachable (hAB : Disjoint A B) (f : SetFlow cap
   rw [hval]
   exact lt_add_of_pos_right _ hq
 
-/-- A maximum `A`–`B` flow for disjoint `A` and `B` has no augmenting walk. -/
+/-- A maximum {lean}`A`–{lean}`B` flow for disjoint {lean}`A` and {lean}`B` has no augmenting walk.
+-/
 theorem IsMaximum.not_positiveReachable (hAB : Disjoint A B) {f : SetFlow cap A B}
     (hf : f.IsMaximum) {a b : V} (ha : a ∈ A) (hb : b ∈ B) :
     ¬PositiveReachable (residualCapacity 0 cap f.toFun) a b := fun h ↦
   have ⟨g, hg⟩ := exists_val_lt_of_positiveReachable hAB f ha hb h
   (hg.trans_le (isMaximum_iff.1 hf g)).false
 
-/-- **Augmenting-path optimality criterion for `A`–`B` flows.** For an `A`–`B` flow `f` between
-disjoint vertex sets, the following are equivalent: `f` is maximum; there is no augmenting walk
-for `f` from a vertex of `A` to a vertex of `B`; and the value of `f` equals the capacity of some
-`A`–`B` cut. -/
+/-- *Augmenting-path optimality criterion for {lean}`A`–{lean}`B` flows.* For an {lean}`A`–{lean}`B`
+flow {lean}`f` between disjoint vertex sets, the following are equivalent: {lean}`f` is maximum;
+there is no augmenting walk for {lean}`f` from a vertex of {lean}`A` to a vertex of {lean}`B`; and
+the value of {lean}`f` equals the capacity of some {lean}`A`–{lean}`B` cut. -/
 theorem tfae_isMaximum [DecidableEq V] (hAB : Disjoint A B) (f : SetFlow cap A B) :
     List.TFAE [f.IsMaximum,
       ∀ a ∈ A, ∀ b ∈ B, ¬PositiveReachable (residualCapacity 0 cap f.toFun) a b,
@@ -314,7 +329,8 @@ theorem tfae_isMaximum [DecidableEq V] (hAB : Disjoint A B) (f : SetFlow cap A B
   tfae_have 3 → 1 := fun ⟨S, hS, h⟩ ↦ f.isMaximum_of_val_eq_arrowSum hS h
   tfae_finish
 
-/-- A maximum `A`–`B` flow between disjoint vertex sets saturates some `A`–`B` cut. -/
+/-- A maximum {lean}`A`–{lean}`B` flow between disjoint vertex sets saturates some
+{lean}`A`–{lean}`B` cut. -/
 theorem IsMaximum.exists_val_eq_arrowSum [DecidableEq V] (hAB : Disjoint A B)
     {f : SetFlow cap A B} (hf : f.IsMaximum) :
     ∃ S : Finset V, TerminalCut.IsAdmissible A B S ∧ f.val = arrowSum cap S Sᶜ :=
@@ -345,8 +361,8 @@ theorem Flow.excessAt_auxTerminalRestrict
 
 namespace SetFlow
 
-/-- The assignment of the auxiliary network corresponding to an `A`–`B` flow is conserved at every
-original vertex. -/
+/-- The assignment of the auxiliary network corresponding to an {lean}`A`–{lean}`B` flow is
+conserved at every original vertex. -/
 theorem excessAt_auxTerminalCapacity_inl (f : SetFlow cap A B) (v : V) :
     excessAt (auxTerminalCapacity (A := A) (B := B) f.toFun (fun a ↦ -excessAt f.toFun a)
       fun b ↦ excessAt f.toFun b) (inl v) = 0 := by
@@ -361,8 +377,8 @@ theorem excessAt_auxTerminalCapacity_inl (f : SetFlow cap A B) (v : V) :
 variable [IsOrderedAddMonoid K]
 
 omit [DecidableEq V] in
-/-- The assignment of the auxiliary network corresponding to an `A`–`B` flow lies below the
-auxiliary capacities `setFlowCapacity cap A B`. -/
+/-- The assignment of the auxiliary network corresponding to an {lean}`A`–{lean}`B` flow lies below
+the auxiliary capacities {lean}`setFlowCapacity cap A B`. -/
 theorem auxTerminalCapacity_le_setFlowCapacity (f : SetFlow cap A B) :
     auxTerminalCapacity f.toFun (fun a ↦ -excessAt f.toFun a) (fun b ↦ excessAt f.toFun b) ≤
       setFlowCapacity cap A B :=
@@ -370,10 +386,10 @@ theorem auxTerminalCapacity_le_setFlowCapacity (f : SetFlow cap A B) :
     fun a _ ↦ by simpa using neg_excessAt_le_of_mem_Icc f.mem_Icc a,
     fun b _ ↦ by simpa using excessAt_le_of_mem_Icc f.mem_Icc b⟩
 
-/-- The ordinary flow from the fresh source to the fresh sink of the auxiliary network
-corresponding to an `A`–`B` flow. It keeps the values on the original arrows, and carries minus the
-excess at `a` on the arrow from the fresh source to `a ∈ A` and the excess at `b` on the arrow from
-`b ∈ B` to the fresh sink. -/
+/-- The ordinary flow from the fresh source to the fresh sink of the auxiliary network corresponding
+to an {lean}`A`–{lean}`B` flow. It keeps the values on the original arrows, and carries minus the
+excess at $`a` on the arrow from the fresh source to $`a \in A` and the excess at $`b` on the arrow
+from $`b \in B` to the fresh sink. -/
 def toAuxFlow (f : SetFlow cap A B) : Flow (setFlowCapacity cap A B) (inr false) (inr true) where
   toFun := auxTerminalCapacity f.toFun (fun a ↦ -excessAt f.toFun a) fun b ↦ excessAt f.toFun b
   mem_Icc := ⟨auxTerminalCapacity_nonneg f.mem_Icc.1
@@ -398,8 +414,9 @@ end SetFlow
 
 variable [IsOrderedAddMonoid K]
 
-/-- The `A`–`B` flow corresponding to an ordinary flow from the fresh source to the fresh sink of
-an auxiliary network, for disjoint `A` and `B`: its restriction to the original arrows. -/
+/-- The {lean}`A`–{lean}`B` flow corresponding to an ordinary flow from the fresh source to the
+fresh sink of an auxiliary network, for disjoint {lean}`A` and {lean}`B`: its restriction to the
+original arrows. -/
 def Flow.toSetFlow {auxCap : Assignment (AuxTerminalHom Q A B) K}
     (g : Flow auxCap (inr false) (inr true))
     (hcap : ∀ (x y : V) (e : Q x y), auxCap (AuxTerminalHom.original e) ≤ cap e)
@@ -428,11 +445,11 @@ theorem Flow.toSetFlow_toFun {auxCap : Assignment (AuxTerminalHom Q A B) K}
 
 namespace SetFlow
 
-/-- **Reduction to single terminals.** For disjoint `A` and `B`, the `A`–`B` flows correspond to
-the ordinary flows from the fresh source to the fresh sink for any larger auxiliary capacities
-that agree with `cap` on original arrows. An `A`–`B` flow keeps its values on the original arrows,
-and carries minus its excess at `a` on the arrow from the fresh source to `a ∈ A` and its excess at
-`b` on the arrow from `b ∈ B` to the fresh sink. -/
+/-- *Reduction to single terminals.* For disjoint {lean}`A` and {lean}`B`, the {lean}`A`–{lean}`B`
+flows correspond to the ordinary flows from the fresh source to the fresh sink for any larger
+auxiliary capacities that agree with {lean}`cap` on original arrows. An {lean}`A`–{lean}`B` flow
+keeps its values on the original arrows, and carries minus its excess at $`a` on the arrow from the
+fresh source to $`a \in A` and its excess at $`b` on the arrow from $`b \in B` to the fresh sink. -/
 def auxFlowEquiv {auxCap : Assignment (AuxTerminalHom Q A B) K} (hAB : Disjoint A B)
     (hle : setFlowCapacity cap A B ≤ auxCap)
     (hcap : ∀ (x y : V) (e : Q x y), auxCap (AuxTerminalHom.original e) ≤ cap e) :
@@ -477,8 +494,8 @@ theorem toAuxFlow_toSetFlow (hAB : Disjoint A B) (f : SetFlow cap A B) :
   simpa only [auxFlowEquiv_apply, auxFlowEquiv_symm_apply, Flow.mono_refl] using
     (auxFlowEquiv hAB le_rfl (setFlowCapacity_original_le cap)).symm_apply_apply f
 
-/-- The ordinary flow of the auxiliary network corresponding to an `A`–`B` flow has the same
-value. -/
+/-- The ordinary flow of the auxiliary network corresponding to an {lean}`A`–{lean}`B` flow has the
+same value. -/
 @[simp]
 theorem val_toAuxFlow (f : SetFlow cap A B) : f.toAuxFlow.val = f.val := by
   rw [BoundedFlow.val_def, AuxTerminalHom.excessAt_inr_true, toAuxFlow_toFun]
@@ -512,7 +529,8 @@ theorem Flow.val_toSetFlow {auxCap : Assignment (AuxTerminalHom Q A B) K}
     _ = ∑ b, ∑ e : AuxTerminalHom Q A B (inl b) (inr true), g.toFun e :=
       sum_subset (subset_univ B) fun b _ hb ↦ AuxTerminalHom.sum_sink_of_notMem hb _
 
-/-- An `A`–`B` flow is maximum exactly when the corresponding flow of the auxiliary network is. -/
+/-- An {lean}`A`–{lean}`B` flow is maximum exactly when the corresponding flow of the auxiliary
+network is. -/
 @[simp]
 theorem SetFlow.isMaximum_toAuxFlow (hAB : Disjoint A B) {f : SetFlow cap A B} :
     f.toAuxFlow.IsMaximum ↔ f.IsMaximum := by
@@ -528,15 +546,15 @@ section Sdiff
 
 variable [PartialOrder K] {cap : Assignment Q K} {A B : Finset V}
 
-/-- The value of an `A`–`B` flow is its total excess on `B \ A`, since a vertex in both `A` and `B`
-is conserved. -/
+/-- The value of an {lean}`A`–{lean}`B` flow is its total excess on {lean}`B \ A`, since a vertex in
+both {lean}`A` and {lean}`B` is conserved. -/
 theorem val_eq_sum_sdiff (f : SetFlow cap A B) : f.val = ∑ b ∈ B \ A, excessAt f.toFun b := by
   rw [val_def]
   exact (sum_subset sdiff_subset fun x hxB hx ↦
     f.excessAt_eq_zero_of_mem_of_mem (by simpa [hxB] using hx) hxB).symm
 
-/-- An `A`–`B` flow as a flow between the disjoint sets `A \ B` and `B \ A`, with the same arrow
-assignment: a vertex in both `A` and `B` is conserved. -/
+/-- An {lean}`A`–{lean}`B` flow as a flow between the disjoint sets {lean}`A \ B` and {lean}`B \ A`,
+with the same arrow assignment: a vertex in both {lean}`A` and {lean}`B` is conserved. -/
 def toSdiff (f : SetFlow cap A B) : SetFlow cap (A \ B) (B \ A) where
   toFun := f.toFun
   mem_Icc := f.mem_Icc
@@ -551,8 +569,9 @@ def toSdiff (f : SetFlow cap A B) : SetFlow cap (A \ B) (B \ A) where
 theorem toSdiff_toFun (f : SetFlow cap A B) : f.toSdiff.toFun = f.toFun :=
   (rfl)
 
-/-- A flow between `A \ B` and `B \ A` as an `A`–`B` flow, with the same arrow assignment: it is
-conserved at every vertex of `A ∩ B`, which lies in neither `A \ B` nor `B \ A`. -/
+/-- A flow between {lean}`A \ B` and {lean}`B \ A` as an {lean}`A`–{lean}`B` flow, with the same
+arrow assignment: it is conserved at every vertex of $`A \cap B`, which lies in neither
+{lean}`A \ B` nor {lean}`B \ A`. -/
 def ofSdiff (f : SetFlow cap (A \ B) (B \ A)) : SetFlow cap A B where
   toFun := f.toFun
   mem_Icc := f.mem_Icc
@@ -576,8 +595,9 @@ theorem ofSdiff_toSdiff (f : SetFlow cap A B) : f.toSdiff.ofSdiff = f :=
 theorem toSdiff_ofSdiff (f : SetFlow cap (A \ B) (B \ A)) : f.ofSdiff.toSdiff = f :=
   (rfl)
 
-/-- The `A`–`B` flows are the flows between the disjoint sets `A \ B` and `B \ A`, with the same
-arrow assignments, by `SetFlow.toSdiff` and `SetFlow.ofSdiff`. -/
+/-- The {lean}`A`–{lean}`B` flows are the flows between the disjoint sets {lean}`A \ B` and
+{lean}`B \ A`, with the same arrow assignments, by {name}`SetFlow.toSdiff` and
+{name}`SetFlow.ofSdiff`. -/
 def sdiffEquiv : SetFlow cap A B ≃ SetFlow cap (A \ B) (B \ A) where
   toFun := toSdiff
   invFun := ofSdiff
@@ -592,25 +612,27 @@ theorem sdiffEquiv_apply (f : SetFlow cap A B) : sdiffEquiv f = f.toSdiff :=
 theorem sdiffEquiv_symm_apply (f : SetFlow cap (A \ B) (B \ A)) : sdiffEquiv.symm f = f.ofSdiff :=
   (rfl)
 
-/-- An `A`–`B` flow has the same value as a flow between `A \ B` and `B \ A`. -/
+/-- An {lean}`A`–{lean}`B` flow has the same value as a flow between {lean}`A \ B` and
+{lean}`B \ A`. -/
 @[simp]
 theorem val_toSdiff (f : SetFlow cap A B) : f.toSdiff.val = f.val := by
   rw [f.val_eq_sum_sdiff, val_def, toSdiff_toFun]
 
-/-- A flow between `A \ B` and `B \ A` has the same value as an `A`–`B` flow. -/
+/-- A flow between {lean}`A \ B` and {lean}`B \ A` has the same value as an {lean}`A`–{lean}`B`
+flow. -/
 @[simp]
 theorem val_ofSdiff (f : SetFlow cap (A \ B) (B \ A)) : f.ofSdiff.val = f.val := by
   rw [f.ofSdiff.val_eq_sum_sdiff, ofSdiff_toFun, val_def]
 
-/-- An `A`–`B` flow is maximum exactly when it is maximum as a flow between `A \ B` and
-`B \ A`. -/
+/-- An {lean}`A`–{lean}`B` flow is maximum exactly when it is maximum as a flow between
+{lean}`A \ B` and {lean}`B \ A`. -/
 @[simp]
 theorem isMaximum_toSdiff {f : SetFlow cap A B} : f.toSdiff.IsMaximum ↔ f.IsMaximum := by
   rw [isMaximum_iff, isMaximum_iff, (sdiffEquiv (cap := cap) (A := A) (B := B)).forall_congr_left]
   simp
 
-/-- A flow between `A \ B` and `B \ A` is maximum exactly when it is maximum as an `A`–`B`
-flow. -/
+/-- A flow between {lean}`A \ B` and {lean}`B \ A` is maximum exactly when it is maximum as an
+{lean}`A`–{lean}`B` flow. -/
 @[simp]
 theorem isMaximum_ofSdiff {f : SetFlow cap (A \ B) (B \ A)} :
     f.ofSdiff.IsMaximum ↔ f.IsMaximum := by
@@ -621,10 +643,11 @@ end Sdiff
 variable [LinearOrder K] [IsOrderedAddMonoid K] {cap : Assignment Q K} {A B : Finset V}
 
 omit [DecidableEq V] in
-/-- **Integrality of maximum `A`–`B` flows.** For nonnegative capacities in an additive subgroup
-`H`, some maximum `A`–`B` flow takes values in `H`. A vertex in both `A` and `B` is conserved, so
-the `A`–`B` flows are the flows between the disjoint sets `A \ B` and `B \ A`
-(`SetFlow.sdiffEquiv`), with the same values. -/
+/-- *Integrality of maximum {lean}`A`–{lean}`B` flows.* For nonnegative capacities in an additive
+subgroup {lean}`H`, some maximum {lean}`A`–{lean}`B` flow takes values in {lean}`H`. A vertex in
+both {lean}`A` and {lean}`B` is conserved, so the {lean}`A`–{lean}`B` flows are the flows between
+the disjoint sets $`A \setminus B` and $`B \setminus A` ({name}`SetFlow.sdiffEquiv`), with the same
+values. -/
 theorem exists_isMaximum_mem (hcap : 0 ≤ cap) (H : AddSubgroup K)
     (hcapH : ∀ ⦃v w⦄ (e : Q v w), cap e ∈ H) :
     ∃ f : SetFlow cap A B, f.IsMaximum ∧ ∀ ⦃v w⦄ (e : Q v w), f.toFun e ∈ H := by
@@ -637,14 +660,15 @@ theorem exists_isMaximum_mem (hcap : 0 ≤ cap) (H : AddSubgroup K)
   rwa [isMaximum_ofSdiff, ← isMaximum_toAuxFlow hAB, Flow.toSetFlow_toAuxFlow]
 
 omit [DecidableEq V] in
-/-- For nonnegative capacities, a maximum `A`–`B` flow exists. -/
+/-- For nonnegative capacities, a maximum {lean}`A`–{lean}`B` flow exists. -/
 theorem exists_isMaximum (hcap : 0 ≤ cap) : ∃ f : SetFlow cap A B, f.IsMaximum :=
   let ⟨f, hf, _⟩ := exists_isMaximum_mem hcap ⊤ fun _ _ _ ↦ AddSubgroup.mem_top _
   ⟨f, hf⟩
 
-/-- **Max-flow/min-cut theorem between vertex sets.** For disjoint `A` and `B` and nonnegative
-capacities, some `A`–`B` flow has value equal to the capacity of some `A`–`B` cut. By weak duality
-(`TauCeti.SetFlow.val_le_arrowSum`) this flow is maximum and this cut is minimum. -/
+/-- *Max-flow/min-cut theorem between vertex sets.* For disjoint {lean}`A` and {lean}`B` and
+nonnegative capacities, some {lean}`A`–{lean}`B` flow has value equal to the capacity of some
+{lean}`A`–{lean}`B` cut. By weak duality ({name}`TauCeti.SetFlow.val_le_arrowSum`) this flow is
+maximum and this cut is minimum. -/
 theorem exists_val_eq_arrowSum (hAB : Disjoint A B) (hcap : 0 ≤ cap) :
     ∃ f : SetFlow cap A B, ∃ S : Finset V,
       TerminalCut.IsAdmissible A B S ∧ f.val = arrowSum cap S Sᶜ :=
@@ -656,17 +680,17 @@ end SetFlow
 /-!
 ## Example
 
-On the vertices `0, 1, 2, 3`, take unit capacities on the arrows `0 → 2`, `0 → 3` and `1 → 3`,
-and capacity zero on one arrow for every other ordered pair, loops included. For the supply
-vertices `A = {0, 1}` and the demand vertices `B = {2, 3}`, the assignment saturating every arrow is
-an `A`–`B` flow with excesses `-2, -1, 1, 2`, so of value `3`. This is the capacity of the cut `A`,
-so the flow is maximum. The corresponding flow of the auxiliary network also has value `3`, and
-carries `2` on the arrow from the fresh source to `0`.
+On the vertices $`0, 1, 2, 3`, take unit capacities on the arrows $`0 \to 2`, $`0 \to 3` and
+$`1 \to 3`, and capacity zero on one arrow for every other ordered pair, loops included. For the
+supply vertices $`A = \{0, 1\}` and the demand vertices $`B = \{2, 3\}`, the assignment saturating
+every arrow is an $`A`–$`B` flow with excesses $`-2, -1, 1, 2`, so of value $`3`. This is the
+capacity of the cut $`A`, so the flow is maximum. The corresponding flow of the auxiliary network
+also has value $`3`, and carries $`2` on the arrow from the fresh source to $`0`.
 
-For the same vertex and arrow types, take unit capacities in both directions between `0` and `1`
+For the same vertex and arrow types, take unit capacities in both directions between $`0` and $`1`
 and zero capacities elsewhere. Saturating these two arrows is a nonzero circulation. With no
-supply vertices and demand vertices `{2, 3}`, it is a set flow of value zero. Its corresponding
-auxiliary flow retains the unit value on the original arrow `0 → 1` and also has value zero.
+supply vertices and demand vertices $`\{2, 3\}`, it is a set flow of value zero. Its corresponding
+auxiliary flow retains the unit value on the original arrow $`0 \to 1` and also has value zero.
 -/
 
 private abbrev ExHom (_ _ : Fin 4) : Type := Unit

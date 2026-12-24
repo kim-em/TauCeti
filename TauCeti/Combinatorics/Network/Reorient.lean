@@ -8,33 +8,38 @@ module
 public import TauCeti.Combinatorics.Network.Flow
 public import TauCeti.Combinatorics.Network.Shift
 public import TauCeti.Combinatorics.Quiver.Reorient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reorienting network arrows
 
 A Boolean label on an explicit arrow family specifies which arrows to reverse.  Values on reversed
-arrows are negated, so an interval of allowed values `[l, u]` becomes `[-u, -l]`.  This operation
+arrows are negated, so an interval of allowed values $`[l, u]` becomes $`[-u, -l]`.  This operation
 preserves both feasibility and excess at every vertex.  It therefore lets bounded-network
 arguments choose convenient arrow directions without changing their supply and demand data.
 
-`TauCeti.ReorientedHom` is the explicit-arrow-family form of the hom sets of
-`TauCeti.Reorient`.  In particular, parallel arrows remain distinct, and reversing a loop retains
-it as a loop.
+{forward}`TauCeti.ReorientedHom` is the explicit-arrow-family form of the hom sets of
+{name}`TauCeti.Reorient`. In particular, parallel arrows remain distinct, and reversing a loop
+retains it as a loop.
 
 ## Main definitions
 
-* `TauCeti.ReorientedHom`: the arrow family obtained by reversing the selected arrows.
-* `TauCeti.reorientAssignmentEquiv`: the additive equivalence which negates reversed values.
-* `TauCeti.reorientLower` and `TauCeti.reorientUpper`: the transported bounds.
-* `TauCeti.Network.reorient`: a network with selected arrows reversed.
-* `TauCeti.ExcessFlow.reorientEquiv` and `TauCeti.ExcessIntervalFlow.reorientEquiv`: reorientation
-  of assignments with prescribed excess, or with excess in prescribed vertex intervals.
-* `TauCeti.BoundedFlow.reorientEquiv`: reorientation of bounded terminal assignments.
+* {forward}`TauCeti.ReorientedHom`: the arrow family obtained by reversing the selected arrows.
+* {forward}`TauCeti.reorientAssignmentEquiv`: the additive equivalence which negates reversed
+  values.
+* {forward}`TauCeti.reorientLower` and {forward}`TauCeti.reorientUpper`: the transported bounds.
+* {forward}`TauCeti.Network.reorient`: a network with selected arrows reversed.
+* {forward}`TauCeti.ExcessFlow.reorientEquiv` and
+  {forward}`TauCeti.ExcessIntervalFlow.reorientEquiv`: reorientation of assignments with prescribed
+  excess, or with excess in prescribed vertex intervals.
+* {forward}`TauCeti.BoundedFlow.reorientEquiv`: reorientation of bounded terminal assignments.
 
 ## Main results
 
-* `TauCeti.reorientAssignment_mem_Icc_iff`: reorientation preserves feasibility.
-* `TauCeti.excessAt_reorientAssignment`: reorientation preserves excess at every vertex.
+* {forward}`TauCeti.reorientAssignment_mem_Icc_iff`: reorientation preserves feasibility.
+* {forward}`TauCeti.excessAt_reorientAssignment`: reorientation preserves excess at every vertex.
 -/
 
 public section
@@ -45,14 +50,15 @@ universe u v w
 
 variable {V : Type u} {Q : V → V → Type v} {K : Type w}
 
-/-- The explicit arrow family obtained from `Q` by reversing exactly the arrows on which `σ` is
-true.  This is the hom family of `TauCeti.Reorient` with its quiver argument made explicit. -/
+/-- The explicit arrow family obtained from {lean}`Q` by reversing exactly the arrows on which
+{lean}`σ` is true. This is the hom family of {name}`TauCeti.Reorient` with its quiver argument made
+explicit. -/
 abbrev ReorientedHom (Q : V → V → Type v)
     (σ : ∀ ⦃x y : V⦄, Q x y → Bool) (x y : V) : Type v :=
   {e : Q x y // ¬ σ e} ⊕ {e : Q y x // σ e}
 
-/-- The explicit reoriented arrow family is the hom family of `TauCeti.Reorient` after packaging
-`Q` as a quiver. -/
+/-- The explicit reoriented arrow family is the hom family of {name}`TauCeti.Reorient` after
+packaging {lean}`Q` as a quiver. -/
 def reorientedHomEquivQuiver (Q : V → V → Type v)
     (σ : ∀ ⦃x y : V⦄, Q x y → Bool) (x y : V) :
     ReorientedHom Q σ x y ≃
@@ -112,12 +118,12 @@ theorem unreorientAssignment_flip (σ : ∀ ⦃x y : V⦄, Q x y → Bool)
     unreorientAssignment σ f e = -f (ReorientedHom.flip σ e h) := by
   simp [unreorientAssignment, h]
 
-/-- The lower bound after reorientation: a reversed interval `[l, u]` has lower endpoint `-u`. -/
+/-- The lower bound after reorientation: a reversed interval $`[l, u]` has lower endpoint $`-u`. -/
 def reorientLower (σ : ∀ ⦃x y : V⦄, Q x y → Bool) (lo hi : Assignment Q K) :
     Assignment (ReorientedHom Q σ) K :=
   fun _ _ e ↦ Sum.elim (fun e ↦ lo e.val) (fun e ↦ -hi e.val) e
 
-/-- The upper bound after reorientation: a reversed interval `[l, u]` has upper endpoint `-l`. -/
+/-- The upper bound after reorientation: a reversed interval $`[l, u]` has upper endpoint $`-l`. -/
 def reorientUpper (σ : ∀ ⦃x y : V⦄, Q x y → Bool) (lo hi : Assignment Q K) :
     Assignment (ReorientedHom Q σ) K :=
   fun _ _ e ↦ Sum.elim (fun e ↦ hi e.val) (fun e ↦ -lo e.val) e
@@ -267,8 +273,9 @@ theorem excessAt_reorientAssignment (σ : ∀ ⦃x y : V⦄, Q x y → Bool)
 
 variable [Preorder K] [AddLeftMono K]
 
-/-- Reversing the arrows selected by `σ` and negating their values identifies the assignments with
-prescribed excess `b` for the bounds `lo` and `hi` with those for the reoriented bounds. -/
+/-- Reversing the arrows selected by {lean}`σ` and negating their values identifies the assignments
+with prescribed excess {lean}`b` for the bounds {lean}`lo` and {lean}`hi` with those for the
+reoriented bounds. -/
 def ExcessFlow.reorientEquiv (σ : ∀ ⦃x y : V⦄, Q x y → Bool) (lo hi : Assignment Q K)
     (b : V → K) :
     ExcessFlow lo hi b ≃ ExcessFlow (reorientLower σ lo hi) (reorientUpper σ lo hi) b :=
@@ -290,8 +297,9 @@ theorem ExcessFlow.reorientEquiv_symm_apply_val (σ : ∀ ⦃x y : V⦄, Q x y �
     ((ExcessFlow.reorientEquiv σ lo hi b).symm g).val = unreorientAssignment σ g.val :=
   (rfl)
 
-/-- Reversing the arrows selected by `σ` and negating their values identifies the assignments with
-excess between `a` and `b` for the bounds `lo` and `hi` with those for the reoriented bounds. -/
+/-- Reversing the arrows selected by {lean}`σ` and negating their values identifies the assignments
+with excess between {lean}`a` and {lean}`b` for the bounds {lean}`lo` and {lean}`hi` with those for
+the reoriented bounds. -/
 def ExcessIntervalFlow.reorientEquiv (σ : ∀ ⦃x y : V⦄, Q x y → Bool) (lo hi : Assignment Q K)
     (a b : V → K) :
     ExcessIntervalFlow lo hi a b ≃
@@ -322,9 +330,9 @@ variable [Fintype V] [∀ x y, Fintype (Q x y)] [Preorder K] [AddLeftMono K]
 
 namespace BoundedFlow
 
-/-- Reversing the arrows selected by `σ` and negating their values identifies bounded terminal
-assignments for `lo` and `hi` with bounded terminal assignments for the reoriented bounds. The
-terminals, conservation equations, and terminal value are unchanged. -/
+/-- Reversing the arrows selected by {lean}`σ` and negating their values identifies bounded terminal
+assignments for {lean}`lo` and {lean}`hi` with bounded terminal assignments for the reoriented
+bounds. The terminals, conservation equations, and terminal value are unchanged. -/
 def reorientEquiv (σ : ∀ ⦃x y : V⦄, Q x y → Bool) (lo hi : Assignment Q K) (s t : V) :
     BoundedFlow lo hi s t ≃
       BoundedFlow (reorientLower σ lo hi) (reorientUpper σ lo hi) s t where
@@ -394,7 +402,7 @@ section LE
 variable [LE K] [AddLeftMono K]
 
 /-- Reverse the selected arrows of a network, negate their values, and replace every reversed
-interval `[l, u]` by `[-u, -l]`. The body is exposed because the dependent arrow family occurs in
+interval $`[l, u]` by $`[-u, -l]`. The body is exposed because the dependent arrow family occurs in
 the types of the projection lemmas below. -/
 @[expose]
 def reorient (N : Network K V) (σ : ∀ ⦃x y : V⦄, N.Hom x y → Bool) : Network K V where

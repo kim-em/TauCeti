@@ -11,22 +11,29 @@ public import Mathlib.Basic.Finite.Sum
 import Mathlib.Logic.Equiv.Option
 import Mathlib.SetTheory.Cardinal.NatCard
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Splitting a face of a polygonal complex
 
-Splitting a face `f` with sides `a₀ ⋯ aₙ₋₁` of a polygonal complex at the corner `p` cuts the
-polygon along a new side `d` running from the corner `p` to the corner `0`: the face is replaced
-by the two faces `a₀ ⋯ aₚ₋₁ d` and `d⁻¹ aₚ ⋯ aₙ₋₁`. This is the second of the two elementary
-subdivisions of Gallier and Xu, the operation (P2), which is the two-dimensional cutting of
-Seifert and Threlfall. For `p = 0` the first face is the monogon `d` and the new edge is a loop.
+Splitting a face $`f` with sides $`a_0 \cdots a_{n-1}` of a polygonal complex at the corner $`p`
+cuts the polygon along a new side $`d` running from the corner $`p` to the corner $`0`: the face is
+replaced by the two faces $`a_0 \cdots a_{p-1} d` and $`d^{-1} a_p \cdots a_{n-1}`. This is the
+second of the two elementary subdivisions of Gallier and Xu, the operation (P2), which is the
+two-dimensional cutting of Seifert and Threlfall. For $`p = 0` the first face is the monogon $`d`
+and the new edge is a loop.
 
-The one-skeleton of `C.splitFace f p` is `C.graph.addEdge _ _`, with the new dart `Sum.inr true`
-for `d` and `Sum.inr false` for its reverse. Its faces are the faces of `C` other than `f`,
-together with `Sum.inr true` for `a₀ ⋯ aₚ₋₁ d` and `Sum.inr false` for `d⁻¹ aₚ ⋯ aₙ₋₁`. The new
-dart and the new faces are fresh by construction. The side occurrences of the new complex are
-those of `C` together with the two occurrences of the new edge
-(`PolygonalComplex.splitFaceCornerEquiv`), one on each of the two new faces.
+The one-skeleton of {forward_lean (ns := TauCeti.PolygonalComplex)}`splitFace C f p` is
+{forward_lean (ns := TauCeti.PolygonalComplex)}`(C : PolygonalComplex).graph.addEdge _ _`, with the
+new dart {lean}`Sum.inr true` for $`d` and {lean}`Sum.inr false` for its reverse. Its faces are the
+faces of $`C` other than $`f`, together with {lean}`Sum.inr true` for
+$`a_0 \cdots a_{p-1} d` and {lean}`Sum.inr false` for $`d^{-1} a_p \cdots a_{n-1}`. The new dart and
+the new faces are fresh by construction. The side occurrences of the new complex are those of $`C`
+together with the two occurrences of the new edge
+({forward (full := TauCeti.PolygonalComplex.splitFaceCornerEquiv)}`PolygonalComplex.splitFaceCornerEquiv`),
+one on each of the two new faces.
 
 The move keeps the incidence counts: the old darts keep their side counts and link degrees, and
 each of the two new darts lies on exactly one face side, so the new germs have degree two. It adds
@@ -36,29 +43,29 @@ come from one orientation of the split face.
 
 ## Main definitions
 
-* `TauCeti.PolygonalComplex.splitFace`: the complex obtained by splitting a face.
-* `TauCeti.PolygonalComplex.splitFaceCornerOrigin`, `TauCeti.PolygonalComplex.splitFaceCornerEquiv`:
-  the side occurrences of the new complex are those of the old one and the two occurrences of the
-  new edge.
-* `TauCeti.PolygonalComplex.splitFaceOriginFace`: the face of the old complex containing a face of
-  the new one.
+* {forward}`TauCeti.PolygonalComplex.splitFace`: the complex obtained by splitting a face.
+* {forward}`TauCeti.PolygonalComplex.splitFaceCornerOrigin`,
+  {forward}`TauCeti.PolygonalComplex.splitFaceCornerEquiv`: the side occurrences of the new complex
+  are those of the old one and the two occurrences of the new edge.
+* {forward}`TauCeti.PolygonalComplex.splitFaceOriginFace`: the face of the old complex containing a
+  face of the new one.
 
 ## Main results
 
-* `TauCeti.PolygonalComplex.sideCount_splitFace_inl`,
-  `TauCeti.PolygonalComplex.sideCount_splitFace_inr`: the old darts keep their side counts, and
-  each of the two new darts lies on exactly one face side.
-* `TauCeti.PolygonalComplex.linkDegree_splitFace_inl`,
-  `TauCeti.PolygonalComplex.linkDegree_splitFace_inr`: the old germs keep their link degrees, and
-  the new germs have degree two.
-* `TauCeti.PolygonalComplex.eulerChar_splitFace`: the Euler characteristic is unchanged.
-* `TauCeti.PolygonalComplex.isOrientable_splitFace_iff`: orientability is unchanged.
+* {forward}`TauCeti.PolygonalComplex.sideCount_splitFace_inl`,
+  {forward}`TauCeti.PolygonalComplex.sideCount_splitFace_inr`: the old darts keep their side counts,
+  and each of the two new darts lies on exactly one face side.
+* {forward}`TauCeti.PolygonalComplex.linkDegree_splitFace_inl`,
+  {forward}`TauCeti.PolygonalComplex.linkDegree_splitFace_inr`: the old germs keep their link
+  degrees, and the new germs have degree two.
+* {forward}`TauCeti.PolygonalComplex.eulerChar_splitFace`: the Euler characteristic is unchanged.
+* {forward}`TauCeti.PolygonalComplex.isOrientable_splitFace_iff`: orientability is unchanged.
 
 ## References
 
-* J. Gallier, D. Xu, *A Guide to the Classification Theorem for Compact Surfaces*, Springer, 2013,
+* J. Gallier, D. Xu, _A Guide to the Classification Theorem for Compact Surfaces_, Springer, 2013,
   Chapter 6, Definition 6.3, operation (P2).
-* H. Seifert, W. Threlfall, *A Textbook of Topology*, Academic Press, 1980, Chapter VI, §37.
+* H. Seifert, W. Threlfall, _A Textbook of Topology_, Academic Press, 1980, Chapter VI, §37.
 -/
 
 public section
@@ -73,10 +80,10 @@ variable (C : PolygonalComplex.{u, v, w}) (f : C.Face) (p : Fin (C.sides f))
 
 /-! ### The split complex -/
 
-/-- The numbers of sides of the faces of `C.splitFace f p`: the faces other than `f` keep their
-sides, the face `a₀ ⋯ aₚ₋₁ d` has `p + 1` sides and the face `d⁻¹ aₚ ⋯ aₙ₋₁` has `n - p + 1`.
-It is reducible, so that the positions along the faces of `C.splitFace f p` are indices in these
-explicit ranges. -/
+/-- The numbers of sides of the faces of {lean}`C.splitFace f p`: the faces other than {lean}`f`
+keep their sides, the face $`a_0 \cdots a_{p-1} d` has $`p + 1` sides and the face
+$`d^{-1} a_p \cdots a_{n-1}` has $`n - p + 1`. It is reducible, so that the positions along the
+faces of {lean}`C.splitFace f p` are indices in these explicit ranges. -/
 abbrev splitFaceSides : {g : C.Face // g ≠ f} ⊕ Bool → ℕ
   | .inl g => C.sides g.val
   | .inr true => p + 1
@@ -86,11 +93,12 @@ theorem splitFaceSides_pos (g : {g : C.Face // g ≠ f} ⊕ Bool) : 0 < C.splitF
   obtain g | _ | _ := g
   exacts [C.sides_pos g.val, Nat.succ_pos _, Nat.succ_pos _]
 
-/-- The side occurrence of `C`, or the new dart, at a position along a face of `C.splitFace f p`.
-On the face `a₀ ⋯ aₚ₋₁ d` the positions before `p` are the sides `a₀, …, aₚ₋₁` of `f` and the
-position `p` is the new dart `d`, namely `Sum.inr true`. On the face `d⁻¹ aₚ ⋯ aₙ₋₁` the position
-`0` is the reverse `Sum.inr false` of the new dart and the position `k + 1` is the side `aₚ₊ₖ` of
-`f`. -/
+/-- The side occurrence of {lean}`C`, or the new dart, at a position along a face of
+{lean}`C.splitFace f p`. On the face $`a_0 \cdots a_{p-1} d` the positions before {lean}`p` are the
+sides $`a_0, \ldots, a_{p-1}` of {lean}`f` and the position {lean}`p` is the new dart $`d`, namely
+{lean}`Sum.inr true`. On the face $`d^{-1} a_p \cdots a_{n-1}` the position $`0` is the reverse
+{lean}`Sum.inr false` of the new dart and the position $`k + 1` is the side $`a_{p+k}` of {lean}`f`.
+-/
 def splitFaceCornerOrigin :
     (Σ g : {g : C.Face // g ≠ f} ⊕ Bool, Fin (C.splitFaceSides f p g)) → C.Corner ⊕ Bool
   | ⟨.inl g, k⟩ => .inl ⟨g.val, k⟩
@@ -99,7 +107,7 @@ def splitFaceCornerOrigin :
       .inl ⟨f, ⟨p + k - 1, by have := k.isLt; have := p.isLt; simp only
           [splitFaceSides] at *; omega⟩⟩
 
-/-- The dart of `C.splitFace f p` along which a side of one of its faces is attached. -/
+/-- The dart of {lean}`C.splitFace f p` along which a side of one of its faces is attached. -/
 def splitFaceSide (g : {g : C.Face // g ≠ f} ⊕ Bool) (k : Fin (C.splitFaceSides f p g)) :
     C.graph.E ⊕ Bool :=
   Sum.map C.outgoing id (C.splitFaceCornerOrigin f p ⟨g, k⟩)
@@ -151,7 +159,7 @@ private theorem splitFaceSide_false_of_ne_zero {k : Fin (C.sides f - p + 1)} (h 
 
 variable (C f p)
 
-/-- The sides of the face `a₀ ⋯ aₚ₋₁ d` form a closed dart sequence. -/
+/-- The sides of the face $`a_0 \cdots a_{p-1} d` form a closed dart sequence. -/
 private theorem tgt_splitFaceSide_true (k : Fin (p + 1)) :
     (C.graph.addEdge (C.graph.src (C.side f p)) (C.graph.src (C.side f ⟨0, C.sides_pos f⟩))).tgt
         (C.splitFaceSide f p (.inr true) k) =
@@ -173,7 +181,7 @@ private theorem tgt_splitFaceSide_true (k : Fin (p + 1)) :
     · rw [splitFaceSide_true_of_not_lt (by omega)]
       exact congrArg (fun j => C.graph.src (C.side f j)) (Fin.ext (by dsimp only; omega))
 
-/-- The sides of the face `d⁻¹ aₚ ⋯ aₙ₋₁` form a closed dart sequence. -/
+/-- The sides of the face $`d^{-1} a_p \cdots a_{n-1}` form a closed dart sequence. -/
 private theorem tgt_splitFaceSide_false (k : Fin (C.sides f - p + 1)) :
     (C.graph.addEdge (C.graph.src (C.side f p)) (C.graph.src (C.side f ⟨0, C.sides_pos f⟩))).tgt
         (C.splitFaceSide f p (.inr false) k) =
@@ -193,13 +201,13 @@ private theorem tgt_splitFaceSide_false (k : Fin (C.sides f - p + 1)) :
     · rw [splitFaceSide_false_of_ne_zero (by split_ifs at hr; omega)]
       exact C.tgt_side_eq_src_side (by dsimp only; split_ifs at hr ⊢ <;> omega)
 
-/-- The polygonal complex obtained from `C` by splitting the face `f = a₀ ⋯ aₙ₋₁` at its corner
-`p`, along a new edge from the corner `p` to the corner `0`. The new dart `Sum.inr true` runs from
-the start of `aₚ` to the start of `a₀`. The faces are those of `C` other than `f`, the face
-`Sum.inr true` attached along `a₀ ⋯ aₚ₋₁` followed by the new dart, and the face `Sum.inr false`
-attached along the reverse of the new dart followed by `aₚ ⋯ aₙ₋₁`. It is reducible, so that its
-one-skeleton and its faces are seen to be `C.graph.addEdge _ _` and
-`{g : C.Face // g ≠ f} ⊕ Bool`. -/
+/-- The polygonal complex obtained from {lean}`C` by splitting the face $`f = a_0 \cdots a_{n-1}` at
+its corner {lean}`p`, along a new edge from the corner {lean}`p` to the corner $`0`. The new dart
+{lean}`Sum.inr true` runs from the start of $`a_p` to the start of $`a_0`. The faces are those of
+{lean}`C` other than {lean}`f`, the face {lean}`Sum.inr true` attached along $`a_0 \cdots a_{p-1}`
+followed by the new dart, and the face {lean}`Sum.inr false` attached along the reverse of the new
+dart followed by $`a_p \cdots a_{n-1}`. It is reducible, so that its one-skeleton and its faces are
+seen to be {lean}`C.graph.addEdge _ _` and {lean}`{g : C.Face // g ≠ f} ⊕ Bool`. -/
 abbrev splitFace : PolygonalComplex.{u, v, w} where
   graph := C.graph.addEdge (C.graph.src (C.side f p)) (C.graph.src (C.side f ⟨0, C.sides_pos f⟩))
   Face := {g : C.Face // g ≠ f} ⊕ Bool
@@ -219,15 +227,15 @@ instance [Finite C.Face] : Finite (C.splitFace f p).Face :=
 
 /-! ### Side occurrences -/
 
-/-- The dart of a side occurrence of `C.splitFace f p` is the dart of the side occurrence of `C`
-it comes from, or the new dart. -/
+/-- The dart of a side occurrence of {lean}`C.splitFace f p` is the dart of the side occurrence of
+{lean}`C` it comes from, or the new dart. -/
 theorem outgoing_splitFace (c : (C.splitFace f p).Corner) :
     (C.splitFace f p).outgoing c = Sum.map C.outgoing id (C.splitFaceCornerOrigin f p c) :=
   (C.splitFace f p).outgoing_def c
 
 variable {C f p} in
-/-- A side of `C.splitFace f p` is attached along an old dart `e` exactly when it comes from a
-side of `C` attached along `e`. -/
+/-- A side of {lean}`C.splitFace f p` is attached along an old dart {lean}`e` exactly when it comes
+from a side of {lean}`C` attached along {lean}`e`. -/
 theorem outgoing_splitFace_eq_inl_iff {c : (C.splitFace f p).Corner} {e : C.graph.E} :
     (C.splitFace f p).outgoing c = .inl e ↔
       ∃ c₀, C.splitFaceCornerOrigin f p c = .inl c₀ ∧ C.outgoing c₀ = e := by
@@ -235,33 +243,34 @@ theorem outgoing_splitFace_eq_inl_iff {c : (C.splitFace f p).Corner} {e : C.grap
   rcases C.splitFaceCornerOrigin f p c with c₀ | b <;> simp
 
 variable {C f p} in
-/-- A side of `C.splitFace f p` is attached along one of the two new darts exactly when it is the
-corresponding occurrence of the new edge. -/
+/-- A side of {lean}`C.splitFace f p` is attached along one of the two new darts exactly when it is
+the corresponding occurrence of the new edge. -/
 theorem outgoing_splitFace_eq_inr_iff {c : (C.splitFace f p).Corner} {b : Bool} :
     (C.splitFace f p).outgoing c = .inr b ↔ C.splitFaceCornerOrigin f p c = .inr b := by
   rw [outgoing_splitFace]
   rcases C.splitFaceCornerOrigin f p c with c₀ | b' <;> simp
 
-/-- The new dart is the last side of the face `a₀ ⋯ aₚ₋₁ d`. -/
+/-- The new dart is the last side of the face $`a_0 \cdots a_{p-1} d`. -/
 theorem outgoing_splitFace_inr_true_last :
     (C.splitFace f p).outgoing ⟨.inr true, ⟨p, Nat.lt_succ_self _⟩⟩ = .inr true :=
   outgoing_splitFace_eq_inr_iff.2 (splitFaceCornerOrigin_inr_true_of_not_lt (lt_irrefl _))
 
-/-- The reverse of the new dart is the first side of the face `d⁻¹ aₚ ⋯ aₙ₋₁`. -/
+/-- The reverse of the new dart is the first side of the face $`d^{-1} a_p \cdots a_{n-1}`. -/
 theorem outgoing_splitFace_inr_false_zero :
     (C.splitFace f p).outgoing ⟨.inr false, ⟨0, Nat.succ_pos _⟩⟩ = .inr false :=
   outgoing_splitFace_eq_inr_iff.2 (splitFaceCornerOrigin_inr_false_of_eq_zero rfl)
 
-/-- The new dart is the incoming side of the first corner of the face `a₀ ⋯ aₚ₋₁ d`. -/
+/-- The new dart is the incoming side of the first corner of the face $`a_0 \cdots a_{p-1} d`. -/
 theorem incoming_splitFace_inr_true_zero :
     (C.splitFace f p).incoming ⟨.inr true, ⟨0, Nat.succ_pos _⟩⟩ = .inr true := by
   rw [(C.splitFace f p).incoming_mk_of_eq_zero (f := .inr true)
     (i := (⟨p, Nat.lt_succ_self _⟩ : Fin (p + 1))) rfl (Nat.add_sub_cancel _ _).symm]
   exact outgoing_splitFace_inr_true_last C f p
 
-/-- The side occurrence of `C.splitFace f p` coming from a side occurrence of `C`, and the two
-occurrences of the new edge: the side `aₖ` of `f` is the side `k` of the face `a₀ ⋯ aₚ₋₁ d` if
-`k < p` and the side `k - p + 1` of the face `d⁻¹ aₚ ⋯ aₙ₋₁` otherwise. -/
+/-- The side occurrence of {lean}`C.splitFace f p` coming from a side occurrence of {lean}`C`, and
+the two occurrences of the new edge: the side $`a_k` of {lean}`f` is the side $`k` of the face
+$`a_0 \cdots a_{p-1} d` if $`k < p` and the side $`k - p + 1` of the face
+$`d^{-1} a_p \cdots a_{n-1}` otherwise. -/
 def splitFaceCornerOfOrigin [DecidableEq C.Face] : C.Corner ⊕ Bool → (C.splitFace f p).Corner
   | .inl ⟨g, k⟩ => if h : g = f then
       if hk : (k : ℕ) < p then ⟨.inr true, ⟨k, Nat.lt_succ_of_lt hk⟩⟩
@@ -308,9 +317,10 @@ theorem splitFaceCornerOfOrigin_splitFaceCornerOrigin [DecidableEq C.Face]
     · rw [splitFaceCornerOrigin_inr_true_of_not_lt hk]
       exact congrArg (Sigma.mk _) (Fin.ext (by dsimp only; omega))
 
-/-- The side occurrences of `C.splitFace f p` are those of `C` together with the two occurrences
-of the new edge: `Sum.inr true` is the last side of the face `a₀ ⋯ aₚ₋₁ d` and `Sum.inr false` is
-the first side of the face `d⁻¹ aₚ ⋯ aₙ₋₁`. -/
+/-- The side occurrences of {lean}`C.splitFace f p` are those of {lean}`C` together with the two
+occurrences of the new edge: {lean}`Sum.inr true` is the last side of the face
+$`a_0 \cdots a_{p-1} d` and {lean}`Sum.inr false` is the first side of the face
+$`d^{-1} a_p \cdots a_{n-1}`. -/
 def splitFaceCornerEquiv [DecidableEq C.Face] : (C.splitFace f p).Corner ≃ C.Corner ⊕ Bool where
   toFun := C.splitFaceCornerOrigin f p
   invFun := C.splitFaceCornerOfOrigin f p
@@ -328,8 +338,8 @@ theorem splitFaceCornerOrigin_injective : Function.Injective (C.splitFaceCornerO
 
 /-! ### Side counts and link degrees -/
 
-/-- The side occurrences of `C.splitFace f p` attached along an old dart `e` are those of `C`
-attached along `e`. -/
+/-- The side occurrences of {lean}`C.splitFace f p` attached along an old dart {lean}`e` are those
+of {lean}`C` attached along {lean}`e`. -/
 private noncomputable def outgoingFiberSplitFaceEquiv (e : C.graph.E) :
     {c : C.Corner // C.outgoing c = e} ≃
       {c : (C.splitFace f p).Corner // (C.splitFace f p).outgoing c = .inl e} := by
@@ -396,7 +406,7 @@ theorem card_face_splitFace [Finite C.Face] :
 
 /-! ### Orientability -/
 
-/-- The face of `C` containing a face of `C.splitFace f p`. -/
+/-- The face of {lean}`C` containing a face of {lean}`C.splitFace f p`. -/
 def splitFaceOriginFace : (C.splitFace f p).Face → C.Face
   | .inl g => g.val
   | .inr _ => f
@@ -408,8 +418,8 @@ def splitFaceOriginFace : (C.splitFace f p).Face → C.Face
   (rfl)
 
 variable {C f p} in
-/-- A side occurrence of `C.splitFace f p` coming from a side occurrence of `C` lies on a face
-contained in the face of that occurrence. -/
+/-- A side occurrence of {lean}`C.splitFace f p` coming from a side occurrence of {lean}`C` lies on
+a face contained in the face of that occurrence. -/
 theorem splitFaceOriginFace_fst_of_eq_inl {c : (C.splitFace f p).Corner} {c₀ : C.Corner}
     (h : C.splitFaceCornerOrigin f p c = .inl c₀) : C.splitFaceOriginFace f p c.1 = c₀.1 := by
   obtain ⟨g | _ | _, k⟩ := c
@@ -437,8 +447,8 @@ theorem splitFaceOriginFace_fst_of_eq_inr {c : (C.splitFace f p).Corner} {b : Bo
   · rfl
 
 variable {C f p} in
-/-- The oriented side of a side occurrence of `C.splitFace f p` coming from a side occurrence of
-`C`, for orientations agreeing on the two faces. -/
+/-- The oriented side of a side occurrence of {lean}`C.splitFace f p` coming from a side occurrence
+of {lean}`C`, for orientations agreeing on the two faces. -/
 private theorem orientedSide_splitFace_of_eq_inl {σ' : (C.splitFace f p).Face → Bool}
     {σ : C.Face → Bool} {c : (C.splitFace f p).Corner} {c₀ : C.Corner}
     (h : C.splitFaceCornerOrigin f p c = .inl c₀) (hσ : σ' c.1 = σ c₀.1) :
@@ -492,8 +502,8 @@ private theorem splitFaceCornerOfOrigin_ne [DecidableEq C.Face] {x y : C.Corner 
   fun hxy => h ((C.splitFaceCornerEquiv f p).symm.injective hxy)
 
 variable {C f p} in
-/-- An orientation of `C.splitFace f p` compatible along the new edge orients the two new faces
-alike. -/
+/-- An orientation of {lean}`C.splitFace f p` compatible along the new edge orients the two new
+faces alike. -/
 private theorem orientation_inr_false_eq_inr_true {σ' : (C.splitFace f p).Face → Bool}
     (hσ' : ∀ c c' : (C.splitFace f p).Corner, c ≠ c' →
       (C.splitFace f p).graph.toGeomEdge ((C.splitFace f p).outgoing c) =

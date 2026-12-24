@@ -14,44 +14,49 @@ import TauCeti.Algebra.MvPolynomial.SchwartzZippel
 import TauCeti.RingTheory.MvPolynomial.Homogeneous.Basic
 import TauCeti.RingTheory.MvPolynomial.LineRestriction
 import TauCeti.RingTheory.MvPolynomial.VanishingOnFinset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kakeya sets over finite fields
 
-Let `F` be a finite field with `q` elements and `σ` a finite type with `n` elements. A set
-`K ⊆ F^σ` is a Kakeya set when it contains a full line `{y + a • x | a ∈ F}` in every direction
-`x`. Dvir's theorem, with the bound of Alon and Tao, says that such a set has at least
-`(q + n - 1 choose n)` points, and hence at least `qⁿ / n!`.
+Let $`F` be a finite field with $`q` elements and $`\sigma` a finite type with $`n` elements. A set
+$`K \subseteq F^{\sigma}` is a Kakeya set when it contains a full line
+$`\{y + a \cdot x \mid a \in F\}` in every direction $`x`. Dvir's theorem, with the bound of Alon
+and Tao, says that such a set has at least $`\binom{q + n - 1}{n}` points, and hence at least
+$`q^n / n!`.
 
-The proof is the polynomial method. If `K` had fewer points, a nonzero polynomial `P` of total
-degree at most `q - 1` would vanish on `K`. On each line of `K` the restriction of `P` is a
-polynomial in one variable of degree at most `q - 1` with `q` roots, hence zero; its coefficient
-in the degree of `P` is the top homogeneous component of `P` evaluated at the direction of the
-line. So the top homogeneous component vanishes on all of `F^σ`, and having degree below `q` in
-every variable it is zero, a contradiction.
+The proof is the polynomial method. If $`K` had fewer points, a nonzero polynomial $`P` of total
+degree at most $`q - 1` would vanish on $`K`. On each line of $`K` the restriction of $`P` is a
+polynomial in one variable of degree at most $`q - 1` with $`q` roots, hence zero; its coefficient
+in the degree of $`P` is the top homogeneous component of $`P` evaluated at the direction of the
+line. So the top homogeneous component vanishes on all of $`F^{\sigma}`, and having degree below
+$`q` in every variable it is zero, a contradiction.
 
-Dvir's earlier bound asks less of `K`: if more than `d qⁿ⁻¹` directions `y` each have a line
-`{z + a • y | a ∈ F}` meeting `K` in at least `d + 2` points, then `K` has at least
-`(d + n - 1 choose n - 1)` points. Otherwise a nonzero homogeneous polynomial `g` of degree `d`
-vanishes on `K`. Being homogeneous, it then vanishes at `a⁻¹ • (z + a • y) = y + a⁻¹ • z` for the
-nonzero parameters `a` of those points, at least `d + 1` points of the line through `y` in
-direction `z`, so it vanishes on that whole line, at `y` in particular. A nonzero polynomial of
-degree `d` has at most `d qⁿ⁻¹` zeros in `Fⁿ` by the Schwartz–Zippel lemma, a contradiction.
+Dvir's earlier bound asks less of $`K`: if more than $`d q^{n-1}` directions $`y` each have a line
+$`\{z + a \cdot y \mid a \in F\}` meeting $`K` in at least $`d + 2` points, then $`K` has at least
+$`\binom{d + n - 1}{n - 1}` points. Otherwise a nonzero homogeneous polynomial $`g` of degree $`d`
+vanishes on $`K`. Being homogeneous, it then vanishes at
+$`a^{-1} \cdot (z + a \cdot y) = y + a^{-1} \cdot z` for the nonzero parameters $`a` of those
+points, at least $`d + 1` points of the line through $`y` in direction $`z`, so it vanishes on that
+whole line, at $`y` in particular. A nonzero polynomial of degree $`d` has at most $`d q^{n-1}`
+zeros in $`F^n` by the Schwartz–Zippel lemma, a contradiction.
 
 ## Main results
 
-* `Finset.choose_le_card_of_isKakeya`: a Kakeya set in `F^σ` has at least
-  `(q + n - 1 choose n)` points.
-* `Finset.pow_le_factorial_mul_card_of_isKakeya`: a Kakeya set in `F^σ` has at least
-  `qⁿ / n!` points, stated as `qⁿ ≤ n! * #K`.
-* `Finset.choose_le_card_of_many_rich_lines`: a set meeting lines in more than `d qⁿ⁻¹`
-  directions in `d + 2` points each has at least `(d + n - 1 choose n - 1)` points.
+* {forward}`Finset.choose_le_card_of_isKakeya`: a Kakeya set in $`F^{\sigma}` has at least
+  $`\binom{q + n - 1}{n}` points.
+* {forward}`Finset.pow_le_factorial_mul_card_of_isKakeya`: a Kakeya set in $`F^{\sigma}` has at
+  least $`q^n / n!` points, stated as $`q^n \le n! \cdot \#K`.
+* {forward}`Finset.choose_le_card_of_many_rich_lines`: a set meeting lines in more than $`d q^{n-1}`
+  directions in $`d + 2` points each has at least $`\binom{d + n - 1}{n - 1}` points.
 
 ## References
 
-* Z. Dvir, *On the size of Kakeya sets in finite fields*, J. Amer. Math. Soc. 22 (2009),
+* Z. Dvir, _On the size of Kakeya sets in finite fields_, J. Amer. Math. Soc. 22 (2009),
   1093–1097, Theorem 3 of arXiv:0803.2336v3; the argument giving the bound
-  `(q + n - 1 choose n)` is credited there to N. Alon and T. Tao; the bound for sets meeting
+  $`\binom{q + n - 1}{n}` is credited there to N. Alon and T. Tao; the bound for sets meeting
   many lines in many points is Theorem 2 there, proved in its Section 2.
 -/
 
@@ -63,9 +68,10 @@ open MvPolynomial
 
 variable {σ F : Type*} [Fintype σ] [Field F] [Finite F]
 
-/-- **Dvir's theorem** (with the bound of Alon and Tao): a set `K` of points of `F^σ`, where `F`
-is a finite field with `q` elements and `σ` has `n` elements, that contains a line
-`{y + a • x | a ∈ F}` in every direction `x` has at least `(q + n - 1 choose n)` points. -/
+/-- *Dvir's theorem* (with the bound of Alon and Tao): a set {lean}`K` of points of $`F^{\sigma}`,
+where {lean}`F` is a finite field with $`q` elements and {lean}`σ` has $`n` elements, that contains
+a line $`\{y + a \cdot x \mid a \in F\}` in every direction $`x` has at least
+$`\binom{q + n - 1}{n}` points. -/
 theorem choose_le_card_of_isKakeya (K : Finset (σ → F))
     (hK : ∀ x : σ → F, ∃ y, ∀ a : F, y + a • x ∈ K) :
     (Nat.card F + Fintype.card σ - 1).choose (Fintype.card σ) ≤ #K := by
@@ -92,8 +98,8 @@ theorem choose_le_card_of_isKakeya (K : Finset (σ → F))
     rw [aeval_def, Polynomial.algebraMap_eq] at hline
     rwa [coe_eval₂Hom, RingHom.comp_id, hline, Polynomial.coeff_zero, eval₂_id, eq_comm] at hcoeff
 
-/-- A Kakeya set in `F^σ`, where `F` is a finite field with `q` elements and `σ` has `n`
-elements, has at least `qⁿ / n!` points. -/
+/-- A Kakeya set in $`F^{\sigma}`, where {lean}`F` is a finite field with $`q` elements and
+{lean}`σ` has $`n` elements, has at least $`q^n / n!` points. -/
 theorem pow_le_factorial_mul_card_of_isKakeya (K : Finset (σ → F))
     (hK : ∀ x : σ → F, ∃ y, ∀ a : F, y + a • x ∈ K) :
     Nat.card F ^ Fintype.card σ ≤ (Fintype.card σ).factorial * #K :=
@@ -105,14 +111,14 @@ theorem pow_le_factorial_mul_card_of_isKakeya (K : Finset (σ → F))
     _ ≤ (Fintype.card σ).factorial * #K :=
         Nat.mul_le_mul_left _ (choose_le_card_of_isKakeya K hK)
 
-/-- **Dvir's bound for sets meeting many lines in many points.** Let `F` be a finite field with
-`q` elements, `σ` a type with `n` elements and `K, L` sets of points of `F^σ`. If `L` has more
-than `d qⁿ⁻¹` elements and every `y ∈ L` is the direction of a line `{z + a • y | a ∈ F}` along
-which at least `d + 2` parameters `a` give points of `K`, then `K` has at least
-`(d + n - 1 choose n - 1)` points.
+/-- *Dvir's bound for sets meeting many lines in many points.* Let {lean}`F` be a finite field with
+$`q` elements, {lean}`σ` a type with $`n` elements and $`K, L` sets of points of $`F^{\sigma}`. If
+{lean}`L` has more than $`d q^{n-1}` elements and every $`y \in L` is the direction of a line
+$`\{z + a \cdot y \mid a \in F\}` along which at least $`d + 2` parameters $`a` give points of
+{lean}`K`, then {lean}`K` has at least $`\binom{d + n - 1}{n - 1}` points.
 
-For `y ≠ 0` distinct parameters give distinct points, so this is the bound for lines carrying
-`d + 2` points of `K`. For `y = 0` the hypothesis asks only for one point of `K`. -/
+For $`y \ne 0` distinct parameters give distinct points, so this is the bound for lines carrying
+$`d + 2` points of {lean}`K`. For $`y = 0` the hypothesis asks only for one point of {lean}`K`. -/
 theorem choose_le_card_of_many_rich_lines (K L : Finset (σ → F)) (d : ℕ)
     (hL : d * Nat.card F ^ (Fintype.card σ - 1) < #L)
     (hrich : ∀ y ∈ L, ∃ z : σ → F, ∃ T : Finset F, d + 2 ≤ #T ∧ ∀ a ∈ T, z + a • y ∈ K) :

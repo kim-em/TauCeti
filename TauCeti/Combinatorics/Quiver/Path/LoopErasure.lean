@@ -11,6 +11,8 @@ public import Mathlib.Combinatorics.Quiver.Path.Vertices
 public import Mathlib.Data.Fintype.Card
 import TauCeti.Combinatorics.Quiver.Path.Weight
 
+set_option doc.verso true
+
 /-!
 # Removing nonpositive loops from weighted quiver paths
 

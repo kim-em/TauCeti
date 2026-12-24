@@ -11,19 +11,22 @@ public import TauCeti.Combinatorics.WeightedDigraph.MatrixTree
 import TauCeti.Data.Finset.ListOrders
 import Mathlib.Data.Fintype.BigOperators
 
+set_option doc.verso true
+
 /-!
 # The BEST theorem
 
 For a finite balanced arrow family with positive out-degrees, the number of Eulerian circuits
 starting with a specified arrow is the arborescence sum at its source times the product of
-`(outDegree Q v - 1)!` over all vertices. Parallel arrows keep their identities and loops are
-allowed. No connectivity assumption is needed: in the disconnected case both counts vanish.
+$`(\operatorname{outDegree}(Q, v) - 1)!` over all vertices. Parallel arrows keep their identities
+and loops are allowed. No connectivity assumption is needed: in the disconnected case both counts
+vanish.
 
 The proof counts the departure orders in the last-exit bijection. At the root the first arrow
 is fixed; elsewhere one chooses an arrow to the parent as the final departure. All remaining
 arrows may be ordered freely.
 
-Reference: R. P. Stanley, *Topics in Algebraic Combinatorics*, author's draft of 1 February
+Reference: R. P. Stanley, _Topics in Algebraic Combinatorics_, author's draft of 1 February
 2013, Theorem 10.2 and its proof, pp. 191–192.
 -/
 
@@ -168,7 +171,7 @@ end LastExitOrders
 
 namespace ArrowWalk
 
-/-- **The BEST theorem.** In a finite balanced arrow family with positive out-degrees,
+/-- *The BEST theorem.* In a finite balanced arrow family with positive out-degrees,
 the number of Eulerian circuits beginning with a specified arrow equals the number of
 spanning arborescences toward its source times the product of the departure factorials. -/
 theorem card_isEulerianCircuit_head_eq (hbal : ∀ x, inDegree Q x = outDegree Q x)

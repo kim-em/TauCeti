@@ -8,39 +8,49 @@ module
 public import Mathlib.Logic.Equiv.Fin.Rotate
 public import TauCeti.Combinatorics.NoncrossingPartition.Basic
 public import TauCeti.Order.Partition.Pairing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rotation of noncrossing partitions
 
-The permutation `finRotate n` of `Fin n` moves each position `i` to `i + 1` and the last
-position to `0`. Placing the positions `0, …, n - 1` around a circle, it turns the circle by one
-step, so it preserves the cyclic order of any four positions. Since a crossing `a < b < c < d`
-between two parts depends only on the cyclic order of `a, b, c, d`, moving every part of a
-noncrossing partition of `Fin n` along `finRotate n` gives a noncrossing partition. This is an
-order automorphism of the lattice `NC(n)`: the rotation of `NC(n)`.
+The permutation {forward_lean}`finRotate n` of {forward_lean}`Fin n` moves each position $`i` to
+$`i + 1` and the last position to $`0`. Placing the positions $`0, \ldots, n - 1` around a circle,
+it turns the circle by one step, so it preserves the cyclic order of any four positions. Since a
+crossing $`a < b < c < d` between two parts depends only on the cyclic order of $`a, b, c, d`,
+moving every part of a noncrossing partition of {forward_lean}`Fin n` along
+{forward_lean}`finRotate n` gives a noncrossing partition. This is an order automorphism of the
+lattice $`\operatorname{NC}(n)`: the rotation of $`\operatorname{NC}(n)`.
 
 ## Main definitions
 
-* `TauCeti.NoncrossingPartition.rotate n` — the order automorphism of `NC(n)` whose value on `π`
-  has the parts `finRotate n '' B` for the parts `B` of `π`.
+* {forward_lean}`TauCeti.NoncrossingPartition.rotate n` — the order automorphism of
+  $`\operatorname{NC}(n)` whose value on $`\pi` has the parts {forward_lean}`finRotate n '' B` for
+  the parts $`B` of $`\pi`.
 
 ## Main results
 
-* `TauCeti.NoncrossingPartition.parts_rotate` and
-  `TauCeti.NoncrossingPartition.parts_rotate_symm` — the parts of `rotate n π` are the images of
-  the parts of `π` under `finRotate n`, and those of `(rotate n).symm π` their images under its
+* {forward}`TauCeti.NoncrossingPartition.parts_rotate` and
+  {forward}`TauCeti.NoncrossingPartition.parts_rotate_symm` — the parts of
+  {forward_lean (ns := TauCeti.NoncrossingPartition)}`rotate n π` are the images of the parts of
+  $`\pi` under {forward_lean}`finRotate n`, and those of
+  {forward_lean (ns := TauCeti.NoncrossingPartition)}`(rotate n).symm π` their images under its
   inverse.
-* `TauCeti.NoncrossingPartition.isPairing_rotate` — rotation preserves the pairing property.
-* `TauCeti.NoncrossingPartition.mem_part_rotate` and
-  `TauCeti.NoncrossingPartition.mem_part_rotate_symm` — two positions lie in a common part of
-  `rotate n π` (of `(rotate n).symm π`) exactly when the positions before (after) them lie in a
-  common part of `π`.
-* `TauCeti.NoncrossingPartition.prod_parts_rotate` — a product over the parts of `rotate n π` is
-  the product over the parts `B` of `π` evaluated at the rotated parts.
+* {forward}`TauCeti.NoncrossingPartition.isPairing_rotate` — rotation preserves the pairing
+  property.
+* {forward}`TauCeti.NoncrossingPartition.mem_part_rotate` and
+  {forward}`TauCeti.NoncrossingPartition.mem_part_rotate_symm` — two positions lie in a common part
+  of {forward_lean (ns := TauCeti.NoncrossingPartition)}`rotate n π` (of
+  {forward_lean (ns := TauCeti.NoncrossingPartition)}`(rotate n).symm π`) exactly when the positions
+  before (after) them lie in a common part of $`\pi`.
+* {forward}`TauCeti.NoncrossingPartition.prod_parts_rotate` — a product over the parts of
+  {forward_lean (ns := TauCeti.NoncrossingPartition)}`rotate n π` is the product over the parts $`B`
+  of $`\pi` evaluated at the rotated parts.
 
 ## References
 
-* A. Nica, R. Speicher, *Lectures on the Combinatorics of Free Probability*, Lecture 9.
+* A. Nica, R. Speicher, _Lectures on the Combinatorics of Free Probability_, Lecture 9.
 -/
 
 public section
@@ -51,9 +61,9 @@ namespace TauCeti.NoncrossingPartition
 
 variable {n : ℕ}
 
-/-- A permutation `g` of `Fin n` preserves the cyclic order of every four positions
-`a < b < c < d`: their images are increasing up to a cyclic shift that starts at `g a`, `g d` or
-`g b`. -/
+/-- A permutation {lean}`g` of {lean}`Fin n` preserves the cyclic order of every four positions
+$`a < b < c < d`: their images are increasing up to a cyclic shift that starts at $`g(a)`, $`g(d)`
+or $`g(b)`. -/
 private def PreservesCyclicOrder (g : Fin n ≃ Fin n) : Prop :=
   ∀ a b c d : Fin n, a < b → b < c → c < d →
     (g a < g b ∧ g b < g c ∧ g c < g d) ∨ (g d < g a ∧ g a < g b ∧ g b < g c) ∨
@@ -77,7 +87,7 @@ private theorem isNoncrossing_comap_copy {P : Finpartition (univ : Finset (Fin n
   · exact (hP D hD C hC _ hd _ ha _ hb _ hc h₁ h₂ h₃).symm
   · exact (hP D hD C hC _ hb _ hc _ hd _ ha h₁ h₂ h₃).symm
 
-/-- The rotation `i ↦ i + 1` preserves the cyclic order of positions. -/
+/-- The rotation $`i \mapsto i + 1` preserves the cyclic order of positions. -/
 private theorem preservesCyclicOrder_finRotate : PreservesCyclicOrder (finRotate n) := by
   intro a b c d hab hbc hcd
   cases n with
@@ -96,7 +106,7 @@ private theorem preservesCyclicOrder_finRotate : PreservesCyclicOrder (finRotate
       simp only [Fin.lt_def, ha, hb, hc, coe_finRotate_of_ne_last hd]
       omega
 
-/-- The rotation `i ↦ i - 1` preserves the cyclic order of positions. -/
+/-- The rotation $`i \mapsto i - 1` preserves the cyclic order of positions. -/
 private theorem preservesCyclicOrder_finRotate_symm : PreservesCyclicOrder (finRotate n).symm := by
   intro a b c d hab hbc hcd
   cases n with
@@ -119,9 +129,9 @@ private theorem preservesCyclicOrder_finRotate_symm : PreservesCyclicOrder (finR
       simp only [Fin.lt_def, hb, hc, hd, coe_finRotate_symm_of_ne_zero ha]
       omega
 
-/-- The *rotation* of noncrossing partitions of `Fin n`: each part `B` of `π` is moved along
-`i ↦ i + 1` (with the last position going to `0`) to the part `finRotate n '' B` of
-`rotate n π`. -/
+/-- The _rotation_ of noncrossing partitions of {lean}`Fin n`: each part $`B` of $`\pi` is moved
+along $`i \mapsto i + 1` (with the last position going to $`0`) to the part
+{forward_lean}`finRotate n '' B` of {forward_lean}`rotate n π`. -/
 def rotate (n : ℕ) :
     NoncrossingPartition (univ : Finset (Fin n)) ≃o NoncrossingPartition (univ : Finset (Fin n))
     where
@@ -137,44 +147,44 @@ def rotate (n : ℕ) :
     simp
   map_rel_iff' := Finpartition.comap_le_comap_iff
 
-/-- The parts of the rotation `rotate n π` are the images of the parts of `π` under
-`finRotate n`. -/
+/-- The parts of the rotation {lean}`rotate n π` are the images of the parts of {lean}`π` under
+{lean}`finRotate n`. -/
 @[simp]
 theorem parts_rotate (π : NoncrossingPartition (univ : Finset (Fin n))) :
     (rotate n π).val.parts = π.val.parts.image fun B => B.map (finRotate n).toEmbedding :=
   Finpartition.parts_comap_copy_equiv π.val (finRotate n).symm
 
-/-- `rotate` preserves `Finpartition.IsPairing` for noncrossing partitions. -/
+/-- {name}`rotate` preserves {name}`Finpartition.IsPairing` for noncrossing partitions. -/
 theorem isPairing_rotate {π : NoncrossingPartition (univ : Finset (Fin n))}
     (hπ : π.val.IsPairing) : (rotate n π).val.IsPairing :=
   (Finpartition.isPairing_comap_equiv_iff π.val (finRotate n).symm).2 hπ
 
-/-- The parts of the inverse rotation `(rotate n).symm π` are the images of the parts of `π` under
-`(finRotate n).symm`. -/
+/-- The parts of the inverse rotation {lean}`(rotate n).symm π` are the images of the parts of
+{lean}`π` under {lean}`(finRotate n).symm`. -/
 @[simp]
 theorem parts_rotate_symm (π : NoncrossingPartition (univ : Finset (Fin n))) :
     ((rotate n).symm π).val.parts = π.val.parts.image fun B => B.map (finRotate n).symm.toEmbedding
         :=
   Finpartition.parts_comap_copy_equiv π.val (finRotate n)
 
-/-- Two positions lie in a common part of the rotation `rotate n π` exactly when the positions
-before them lie in a common part of `π`. -/
+/-- Two positions lie in a common part of the rotation {lean}`rotate n π` exactly when the positions
+before them lie in a common part of {lean}`π`. -/
 @[simp]
 theorem mem_part_rotate (π : NoncrossingPartition (univ : Finset (Fin n))) {x y : Fin n} :
     y ∈ (rotate n π).val.part x ↔ (finRotate n).symm y ∈ π.val.part ((finRotate n).symm x) := by
   simp only [Finpartition.mem_part_iff_exists, parts_rotate, mem_image, exists_exists_and_eq_and,
     mem_map_equiv]
 
-/-- Two positions lie in a common part of the inverse rotation `(rotate n).symm π` exactly when
-the positions after them lie in a common part of `π`. -/
+/-- Two positions lie in a common part of the inverse rotation {lean}`(rotate n).symm π` exactly
+when the positions after them lie in a common part of {lean}`π`. -/
 @[simp]
 theorem mem_part_rotate_symm (π : NoncrossingPartition (univ : Finset (Fin n))) {x y : Fin n} :
     y ∈ ((rotate n).symm π).val.part x ↔ finRotate n y ∈ π.val.part (finRotate n x) := by
   simp only [Finpartition.mem_part_iff_exists, parts_rotate_symm, mem_image,
     exists_exists_and_eq_and, mem_map_equiv, Equiv.symm_symm]
 
-/-- A product over the parts of the rotation `rotate n π` is the product over the parts `B` of `π`
-evaluated at the rotated parts `finRotate n '' B`. -/
+/-- A product over the parts of the rotation {lean}`rotate n π` is the product over the parts $`B`
+of {lean}`π` evaluated at the rotated parts {forward_lean}`finRotate n '' B`. -/
 theorem prod_parts_rotate {M : Type*} [CommMonoid M]
     (π : NoncrossingPartition (univ : Finset (Fin n))) (g : Finset (Fin n) → M) :
     ∏ B ∈ (rotate n π).val.parts, g B = ∏ B ∈ π.val.parts, g (B.map (finRotate n).toEmbedding) := by

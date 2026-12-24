@@ -3833,3 +3833,6 @@
 2026-12-24 06:41:25 chunk 126: 500 files from TauCeti/Combinatorics/Additive/NoRelation.lean to TauCeti/Combinatorics/Graph/Isomorphism/Subgraph.lean
 2026-12-24 07:07:43 chunk 126 done in 1578s: 500 files, chunk cost $22.59, escalated 69, errors 0; total 30551 files, $2093.46
 2026-12-24 07:07:44 chunk 127: 500 files from TauCeti/Combinatorics/Graph/LineGraph.lean to TauCeti/Combinatorics/PlanarMatching/Rigid.lean
+2026-12-24 07:15:30 pause: avail 29 GB, swap free 33 GB, load 353
+2026-12-24 07:30:54 chunk 127 done in 1389s: 500 files, chunk cost $23.37, escalated 64, errors 0; total 31051 files, $2116.83
+2026-12-24 07:30:55 chunk 128: 500 files from TauCeti/Combinatorics/PlanarMatching/TLDiagram.lean to TauCeti/Combinatorics/SimpleGraph/Spectrum/Hamming.lean

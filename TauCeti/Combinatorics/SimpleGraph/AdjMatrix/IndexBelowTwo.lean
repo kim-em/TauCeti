@@ -8,33 +8,37 @@ module
 public import TauCeti.Combinatorics.SimpleGraph.AdjMatrix.DynkinIndex
 public import TauCeti.Combinatorics.SimpleGraph.AdjMatrix.Smith
 public import TauCeti.Combinatorics.SimpleGraph.SpectralDetermination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Connected graphs with index below two are determined by their spectrum
 
-A connected finite graph `G` whose index (largest adjacency eigenvalue) is below `2` is determined
-by its adjacency spectrum: every graph with the same spectrum is isomorphic to `G`. In particular
+A connected finite graph $`G` whose index (largest adjacency eigenvalue) is below $`2` is determined
+by its adjacency spectrum: every graph with the same spectrum is isomorphic to $`G`. In particular
 every path is determined by its spectrum.
 
-By Smith's theorem (`SimpleGraph.Connected.largestEigenvalue_lt_two_iff`) the graph `G` is the
-diagram of a simply-laced Dynkin type, and such diagrams are told apart by their spectra
-(`TauCeti.DynkinType.injOn_adjSpectrum_diagramGraph_cartanMatrix`). A graph `H` with the spectrum
-of `G` also has index below `2`, so it is a forest
-(`SimpleGraph.isAcyclic_of_largestEigenvalue_lt_two`). It has as many edges as the tree `G`, since
-the spectrum gives the number of edges, so it is a tree, and hence a Dynkin diagram too.
+By Smith's theorem ({name}`SimpleGraph.Connected.largestEigenvalue_lt_two_iff`) the graph $`G` is
+the diagram of a simply-laced Dynkin type, and such diagrams are told apart by their spectra
+({name}`TauCeti.DynkinType.injOn_adjSpectrum_diagramGraph_cartanMatrix`). A graph $`H` with the
+spectrum of $`G` also has index below $`2`, so it is a forest
+({name}`SimpleGraph.isAcyclic_of_largestEigenvalue_lt_two`). It has as many edges as the tree $`G`,
+since the spectrum gives the number of edges, so it is a tree, and hence a Dynkin diagram too.
 
-Connectivity of `G` is needed: `D₆ ⊔ P₄` and `P₉ ⊔ P₁` are cospectral [BH, Proposition 14.4.7(i)].
+Connectivity of $`G` is needed: $`D_6 \sqcup P_4` and $`P_9 \sqcup P_1` are cospectral \[BH,
+Proposition 14.4.7(i)\].
 
 ## Main results
 
-* `SimpleGraph.Connected.isDeterminedByAdjSpectrum_of_largestEigenvalue_lt_two`: a connected graph
-  with index below `2` is determined by its adjacency spectrum.
-* `SimpleGraph.isDeterminedByAdjSpectrum_pathGraph`: every path is determined by its adjacency
-  spectrum.
+* {forward}`SimpleGraph.Connected.isDeterminedByAdjSpectrum_of_largestEigenvalue_lt_two`: a
+  connected graph with index below $`2` is determined by its adjacency spectrum.
+* {forward}`SimpleGraph.isDeterminedByAdjSpectrum_pathGraph`: every path is determined by its
+  adjacency spectrum.
 
 ## References
 
-* [BH] A. E. Brouwer and W. H. Haemers, *Spectra of Graphs*, Springer Universitext (2012),
+* \[BH\] A. E. Brouwer and W. H. Haemers, _Spectra of Graphs_, Springer Universitext (2012),
   Proposition 14.4.6, p. 208, and Proposition 14.4.7, p. 209.
 -/
 
@@ -46,8 +50,8 @@ open Real TauCeti
 
 variable {V : Type*} [Fintype V] [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]
 
-/-- **Connected graphs with index below two are determined by their spectrum**: a connected graph
-whose largest adjacency eigenvalue is less than `2` is isomorphic to every graph with the same
+/-- *Connected graphs with index below two are determined by their spectrum*: a connected graph
+whose largest adjacency eigenvalue is less than $`2` is isomorphic to every graph with the same
 adjacency spectrum. -/
 theorem Connected.isDeterminedByAdjSpectrum_of_largestEigenvalue_lt_two [Nonempty V]
     (hG : G.Connected) (h : G.largestEigenvalue < 2) : G.IsDeterminedByAdjSpectrum := by
@@ -69,7 +73,7 @@ theorem Connected.isDeterminedByAdjSpectrum_of_largestEigenvalue_lt_two [Nonempt
     (e'.adjSpectrum_eq.symm.trans (hH.trans e.adjSpectrum_eq))
   exact ⟨e'.trans e.symm⟩
 
-/-- **Every path is determined by its adjacency spectrum.** -/
+/-- *Every path is determined by its adjacency spectrum.* -/
 theorem isDeterminedByAdjSpectrum_pathGraph (n : ℕ) :
     (pathGraph n).IsDeterminedByAdjSpectrum := by
   rcases n with _ | n

@@ -8,6 +8,8 @@ module
 public import TauCeti.Combinatorics.SimpleGraph.Connectivity.Fan
 import Mathlib.SetTheory.Cardinal.NatCard
 
+set_option doc.verso true
+
 /-!
 # Common cycles in two-vertex-connected graphs
 
@@ -17,7 +19,7 @@ connected graph, through every vertex and every edge, or through every pair of d
 These forms let later arguments choose whichever objects must be retained on the cycle.
 
 The proofs use the vertex forms of Menger's theorem, between two vertices and between two vertex
-sets, and the fan lemma. The characterizations are standard; see R. Diestel, *Graph Theory*,
+sets, and the fan lemma. The characterizations are standard; see R. Diestel, _Graph Theory_,
 5th ed., Graduate Texts in Mathematics 173, Springer, 2017, Section 3.1.
 -/
 

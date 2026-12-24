@@ -8,44 +8,50 @@ module
 public import Mathlib.Algebra.Group.Fin.Basic
 public import Mathlib.Combinatorics.Quiver.Path.Weight
 public import Mathlib.Data.Fintype.EquivFin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Powers of a closed path
 
-A closed path `p : Quiver.Path a a` can be concatenated with itself, so it has powers
-`p.loopPow n`, the path that runs around `p` exactly `n` times. Their lengths are the multiples
-`n * p.length` of the length of `p`, so a *nontrivial* closed path has pairwise distinct powers
-and the type of closed paths at `a` is infinite.
+A closed path $`p` of type {name}`Quiver.Path` from $`a` to $`a` can be concatenated with itself, so
+it has powers {forward}`Quiver.Path.loopPow` of $`p` and $`n`, the path that runs around $`p`
+exactly $`n` times. Their lengths are the multiples $`n \cdot \operatorname{length}(p)` of the
+length of $`p`, so a _nontrivial_ closed path has pairwise distinct powers and the type of closed
+paths at $`a` is infinite.
 
-That last statement is what arguments of the form *an oriented cycle makes something infinite*
-rest on. In `TauCeti.RepresentationTheory.Quiver.Acyclic.FinitePaths` it is what turns finiteness
-of the path space into acyclicity, and through the path basis it is what makes the path algebra
-of a quiver with an oriented cycle infinite-dimensional. Conversely, a cyclic family of arrows
-indexed by `Fin m` (`m ≠ 0`) concatenates into a closed path of length `m`.
+That last statement is what arguments of the form _an oriented cycle makes something infinite_ rest
+on. In {module -checked}`TauCeti.RepresentationTheory.Quiver.Acyclic.FinitePaths` it is what turns
+finiteness of the path space into acyclicity, and through the path basis it is what makes the path
+algebra of a quiver with an oriented cycle infinite-dimensional. Conversely, a cyclic family of
+arrows indexed by {forward_lean}`Fin m` ($`m \ne 0`) concatenates into a closed path of length $`m`.
 
 ## Main definitions
 
-* `Quiver.Path.loopPow`: the `n`-th power of a closed path, `p` concatenated with itself `n`
-  times; the empty concatenation is `Quiver.Path.nil`.
+* {forward}`Quiver.Path.loopPow`: the $`n`-th power of a closed path, $`p` concatenated with itself
+  $`n` times; the empty concatenation is {name}`Quiver.Path.nil`.
 
 ## Main results
 
-* `Quiver.Path.length_loopPow`: the `n`-th power of `p` has length `n * p.length`, and
-  `Quiver.Path.loopPow_add` adds exponents, which is what makes `loopPow` a power.
-* `Quiver.Path.loopPow_injective`: the powers of a closed path of positive length are pairwise
-  distinct.
-* `Quiver.Path.infinite_of_ne_nil`: **a nontrivial closed path forces infinitely many closed
-  paths**, and `Quiver.Path.eq_nil_of_finite` is the contrapositive: at a vertex carrying finitely
-  many closed paths, the trivial path is the only one.
-* `TauCeti.exists_path_length_eq_of_step`: iterating a `Fin m`-indexed family of arrows around a
-  cycle produces a closed path of length `m` at `u 0`.
+* {forward}`Quiver.Path.length_loopPow`: the $`n`-th power of $`p` has length
+  $`n \cdot \operatorname{length}(p)`, and {forward}`Quiver.Path.loopPow_add` adds exponents, which
+  is what makes {forward (full := Quiver.Path.loopPow)}`loopPow` a power.
+* {forward}`Quiver.Path.loopPow_injective`: the powers of a closed path of positive length are
+  pairwise distinct.
+* {forward}`Quiver.Path.infinite_of_ne_nil`: *a nontrivial closed path forces infinitely many closed
+  paths*, and {forward}`Quiver.Path.eq_nil_of_finite` is the contrapositive: at a vertex carrying
+  finitely many closed paths, the trivial path is the only one.
+* {forward}`TauCeti.exists_path_length_eq_of_step`: iterating a {forward_lean}`Fin m`-indexed family
+  of arrows around a cycle produces a closed path of length $`m` at $`u(0)`.
 
 ## Implementation notes
 
-The powers are stated for a closed path rather than for a general `p : Quiver.Path a b`, since
-concatenating `p` with itself is what needs `a = b`. They are not packaged as a `Monoid` structure
-on `Quiver.Path a a`: nothing here needs one, and it would put a multiplication on a type whose
-elements already compose partially, as arbitrary paths.
+The powers are stated for a closed path rather than for a general $`p` of type {name}`Quiver.Path`
+from $`a` to $`b`, since concatenating $`p` with itself is what needs $`a = b`. They are not
+packaged as a {name}`Monoid` structure on {name}`Quiver.Path` from $`a` to $`a`: nothing here needs
+one, and it would put a multiplication on a type whose elements already compose partially, as
+arbitrary paths.
 -/
 
 public section
@@ -56,8 +62,8 @@ universe u v
 
 variable {V : Type u} [Quiver.{v} V] {a : V}
 
-/-- The `n`-th power of a closed path: `p` concatenated with itself `n` times, with the empty
-concatenation the trivial path. -/
+/-- The $`n`-th power of a closed path: {lean}`p` concatenated with itself $`n` times, with the
+empty concatenation the trivial path. -/
 def loopPow (p : Quiver.Path a a) : ℕ → Quiver.Path a a
   | 0 => Quiver.Path.nil
   | n + 1 => (p.loopPow n).comp p
@@ -66,8 +72,8 @@ def loopPow (p : Quiver.Path a a) : ℕ → Quiver.Path a a
 theorem loopPow_zero (p : Quiver.Path a a) : p.loopPow 0 = Quiver.Path.nil :=
   (rfl)
 
-/-- **One more turn around `p` is one more concatenation**, the recursion `loopPow` is defined
-by. -/
+/-- *One more turn around {lean}`p` is one more concatenation*, the recursion {name}`loopPow` is
+defined by. -/
 @[simp]
 theorem loopPow_succ (p : Quiver.Path a a) (n : ℕ) :
     p.loopPow (n + 1) = (p.loopPow n).comp p :=
@@ -79,15 +85,15 @@ theorem loopPow_succ (p : Quiver.Path a a) (n : ℕ) :
 theorem loopPow_one (p : Quiver.Path a a) : p.loopPow 1 = p := by
   simp only [loopPow_succ, loopPow_zero, nil_comp]
 
-/-- **Every power of the trivial path is trivial**: running around a path of no arrows changes
+/-- *Every power of the trivial path is trivial*: running around a path of no arrows changes
 nothing. -/
 @[simp]
 theorem nil_loopPow (n : ℕ) :
     (Quiver.Path.nil : Quiver.Path a a).loopPow n = Quiver.Path.nil := by
   induction n <;> simp [*]
 
-/-- **The `n`-th power of a closed path has length `n * p.length`**: each of the `n` turns
-contributes the arrows of `p` once. -/
+/-- *The {lean}`n`-th power of a closed path has length {lean}`n * p.length`*: each of the {lean}`n`
+turns contributes the arrows of {lean}`p` once. -/
 @[simp]
 theorem length_loopPow (p : Quiver.Path a a) (n : ℕ) :
     (p.loopPow n).length = n * p.length := by
@@ -102,27 +108,27 @@ theorem addWeight_loopPow {M : Type*} [AddMonoid M]
   | zero => simp
   | succ n ih => simp [ih, succ_nsmul]
 
-/-- **The powers of a closed path add exponents.** With `Quiver.Path.loopPow_zero` this says that
-`n ↦ p.loopPow n` is a monoid homomorphism from `(ℕ, +)` into the closed paths at `a` under
-concatenation. -/
+/-- *The powers of a closed path add exponents.* With {name}`Quiver.Path.loopPow_zero` this says
+that {lean}`fun n => p.loopPow n` is a monoid homomorphism from $`(\mathbb{N}, +)` into the closed
+paths at {lean}`a` under concatenation. -/
 theorem loopPow_add (p : Quiver.Path a a) (m n : ℕ) :
     p.loopPow (m + n) = (p.loopPow m).comp (p.loopPow n) := by
   induction n <;> simp [← Nat.add_assoc, *]
 
-/-- **The powers of a closed path of positive length are pairwise distinct**, because their
-lengths are the distinct multiples of `p.length`. -/
+/-- *The powers of a closed path of positive length are pairwise distinct*, because their
+lengths are the distinct multiples of {lean}`p.length`. -/
 theorem loopPow_injective {p : Quiver.Path a a} (hp : 0 < p.length) :
     Function.Injective p.loopPow := fun _ _ hmn =>
   Nat.eq_of_mul_eq_mul_right hp (by simpa using congrArg Quiver.Path.length hmn)
 
-/-- **A nontrivial closed path forces infinitely many closed paths**, namely its powers. -/
+/-- *A nontrivial closed path forces infinitely many closed paths*, namely its powers. -/
 theorem infinite_of_ne_nil {p : Quiver.Path a a} (hp : p ≠ Quiver.Path.nil) :
     Infinite (Quiver.Path a a) :=
   Infinite.of_injective _ <| Quiver.Path.loopPow_injective <|
     Nat.pos_of_ne_zero fun h => hp (p.eq_nil_of_length_zero h)
 
-/-- **Finitely many closed paths at a vertex leave only the trivial one**, the contrapositive of
-`Quiver.Path.infinite_of_ne_nil`. -/
+/-- *Finitely many closed paths at a vertex leave only the trivial one*, the contrapositive of
+{name}`Quiver.Path.infinite_of_ne_nil`. -/
 theorem eq_nil_of_finite [Finite (Quiver.Path a a)] (p : Quiver.Path a a) :
     p = Quiver.Path.nil := by
   by_contra hp
@@ -147,8 +153,8 @@ namespace TauCeti
 
 universe u v
 
-/-- Iterating a family of arrows `u r ⟶ u (r + 1)` around `Fin m` yields a closed path of length
-`m` at `u 0`. -/
+/-- Iterating a family of arrows $`u r \longrightarrow u (r + 1)` around {lean}`Fin m` yields a
+closed path of length {lean}`m` at {lean}`u 0`. -/
 theorem exists_path_length_eq_of_step {Q : Type u} [_root_.Quiver.{v} Q] {m : ℕ} [NeZero m]
     (u : Fin m → Q) (step : ∀ r : Fin m, u r ⟶ u (r + 1)) :
     ∃ p : _root_.Quiver.Path (u 0) (u 0), p.length = m := by

@@ -14,47 +14,53 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Positivity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Narayana numbers: noncrossing partitions counted by their number of parts
 
-The noncrossing partitions of `n` ordered positions with `j` parts are counted by the Narayana
-number `N(n, j) = (1/n) C(n, j) C(n, j - 1)`. In the form without division this reads
-`n * N(n, j) = C(n, j) * C(n, j - 1)`; for `n = 4` and `j = 2` it gives `6`. Summing over `j`
-recovers the Catalan numbers.
+The noncrossing partitions of $`n` ordered positions with $`j` parts are counted by the Narayana
+number $`N(n, j) = \frac{1}{n} C(n, j) C(n, j - 1)`. In the form without division this reads
+$`n \cdot N(n, j) = C(n, j) \cdot C(n, j - 1)`; for $`n = 4` and $`j = 2` it gives $`6`. Summing
+over $`j` recovers the Catalan numbers.
 
-Let `q_n(t) = ∑_{π ∈ NC(n)} t ^ |π|` be the generating polynomial of the number of parts. The
-recurrence of noncrossing partitions by the part containing the first position
-(`TauCeti.NoncrossingPartition.sum_mul_prod_eq_sum_mul_sum`), with every part weighted by `t`,
-shows that `A(z) = ∑_{n ≥ 1} q_n(t) z ^ n` satisfies `A = z (t + A) (1 + A)`. Multiplying this by
-`A ^ (k - 1)` gives a three-term recurrence for the coefficients of the powers `A ^ k`, and the
-closed form `[z ^ n] A ^ k = (k / n) ∑_j C(n, j) C(n, j - k) t ^ j` for `n ≥ 1` is proved by
-induction from it: the induction step is the Pascal rule for the binomial coefficients combined
-with `(r + 1) C(n, r + 1) = (n - r) C(n, r)`. The case `k = 1` is the claim.
+Let $`q_n(t) = \sum_{\pi \in \operatorname{NC}(n)} t^{|\pi|}` be the generating polynomial of the
+number of parts. The recurrence of noncrossing partitions by the part containing the first position
+({name}`TauCeti.NoncrossingPartition.sum_mul_prod_eq_sum_mul_sum`), with every part weighted by
+$`t`, shows that $`A(z) = \sum_{n \ge 1} q_n(t) z^n` satisfies $`A = z (t + A) (1 + A)`. Multiplying
+this by $`A^{k - 1}` gives a three-term recurrence for the coefficients of the powers $`A^k`, and
+the closed form $`[z^n] A^k = (k / n) \sum_j C(n, j) C(n, j - k) t^j` for $`n \ge 1` is proved by
+induction from it: the induction step is the Pascal rule for the binomial coefficients combined with
+$`(r + 1) C(n, r + 1) = (n - r) C(n, r)`. The case $`k = 1` is the claim.
 
 ## Main results
 
-* `TauCeti.NoncrossingPartition.card_mul_card_parts_eq` — for a finite set `s` of positions in a
-  linear order, `|s| * #{π ∈ NC(s) | |π| = j + 1} = C(|s|, j + 1) * C(|s|, j)`.
-* `TauCeti.NoncrossingPartition.card_parts_eq_div` — the same count as the quotient
-  `C(|s|, j + 1) * C(|s|, j) / |s|`.
-* `TauCeti.NoncrossingPartition.card_fin_mul_card_parts_eq` — the multiplied form
-  `n * #{π ∈ NC(Fin n) | |π| = j + 1} = C(n, j + 1) * C(n, j)` for `Fin n`.
-* `TauCeti.NoncrossingPartition.card_filter_card_parts_eq_zero` — only the empty set has a
+* {forward}`TauCeti.NoncrossingPartition.card_mul_card_parts_eq` — for a finite set $`s` of
+  positions in a linear order,
+  $`|s| \cdot \#\{\pi \in \operatorname{NC}(s) \mid |\pi| = j + 1\} = C(|s|, j + 1) \cdot C(|s|, j)`.
+* {forward}`TauCeti.NoncrossingPartition.card_parts_eq_div` — the same count as the quotient
+  $`C(|s|, j + 1) \cdot C(|s|, j) / |s|`.
+* {forward}`TauCeti.NoncrossingPartition.card_fin_mul_card_parts_eq` — the multiplied form
+  $`n \cdot \#\{\pi \in \operatorname{NC}(\operatorname{Fin} n) \mid |\pi| = j + 1\} = C(n, j + 1) \cdot C(n, j)`
+  for {forward_lean}`Fin n`.
+* {forward}`TauCeti.NoncrossingPartition.card_filter_card_parts_eq_zero` — only the empty set has a
   noncrossing partition without parts.
-* `TauCeti.NoncrossingPartition.sum_comp_card_parts_eq_sum_range` — a sum over `NC(s)` of a
-  function of the number of parts, grouped by the number of parts.
-* `TauCeti.NoncrossingPartition.sum_comp_card_parts_eq_of_card_eq` — a sum over `NC(s)` of a
-  function of the number of parts depends only on `|s|`.
-* `TauCeti.NoncrossingPartition.sum_prod_mul_pow_card` — weighting each part `B` by `r * c ^ |B|`,
-  the noncrossing partitions of `s` have total weight `c ^ |s| * ∑_{π ∈ NC(|s|)} r ^ |π|`, the
-  moments of a free Poisson element.
+* {forward}`TauCeti.NoncrossingPartition.sum_comp_card_parts_eq_sum_range` — a sum over
+  $`\operatorname{NC}(s)` of a function of the number of parts, grouped by the number of parts.
+* {forward}`TauCeti.NoncrossingPartition.sum_comp_card_parts_eq_of_card_eq` — a sum over
+  $`\operatorname{NC}(s)` of a function of the number of parts depends only on $`|s|`.
+* {forward}`TauCeti.NoncrossingPartition.sum_prod_mul_pow_card` — weighting each part $`B` by
+  $`r \cdot c^{|B|}`, the noncrossing partitions of $`s` have total weight
+  $`c^{|s|} \cdot \sum_{\pi \in \operatorname{NC}(|s|)} r^{|\pi|}`, the moments of a free Poisson
+  element.
 
 ## References
 
 * P. Narayana, *Sur les treillis formés par les partitions d'un entier et leurs applications à la
   théorie des probabilités*, C. R. Acad. Sci. Paris 240 (1955), 1188–1189.
-* A. Nica, R. Speicher, *Lectures on the Combinatorics of Free Probability*, Lecture 9.
+* A. Nica, R. Speicher, _Lectures on the Combinatorics of Free Probability_, Lecture 9.
 -/
 
 public section
@@ -70,8 +76,8 @@ local notation "τ" => (Polynomial.X : Polynomial ℚ)
 
 /-! ### Rational binomial coefficients with an integer lower index -/
 
-/-- The binomial coefficient `C(n, r)` as a rational number, for an integer `r`; it is `0` for
-negative `r`. -/
+/-- The binomial coefficient $`C(n, r)` as a rational number, for an integer {lean}`r`; it is $`0`
+for negative {lean}`r`. -/
 private def bin (n : ℕ) (r : ℤ) : ℚ :=
   if 0 ≤ r then (n.choose r.toNat : ℚ) else 0
 
@@ -81,7 +87,7 @@ private theorem bin_natCast (n m : ℕ) : bin n (m : ℤ) = n.choose m := by
 private theorem bin_of_neg (n : ℕ) {r : ℤ} (hr : r < 0) : bin n r = 0 := by
   simp [bin, not_le.2 hr]
 
-/-- The Pascal rule for `bin`. -/
+/-- The Pascal rule for {name}`bin`. -/
 private theorem bin_succ (n : ℕ) (r : ℤ) : bin (n + 1) r = bin n r + bin n (r - 1) := by
   rcases lt_or_ge r 0 with h | h
   · rw [bin_of_neg _ h, bin_of_neg _ h, bin_of_neg _ (by omega)]
@@ -95,7 +101,7 @@ private theorem bin_succ (n : ℕ) (r : ℤ) : bin (n + 1) r = bin n r + bin n (
       push_cast
       ring
 
-/-- The identity `(r + 1) C(n, r + 1) = (n - r) C(n, r)` for `bin`. -/
+/-- The identity $`(r + 1) C(n, r + 1) = (n - r) C(n, r)` for {name}`bin`. -/
 private theorem bin_ratio (n : ℕ) (r : ℤ) :
     ((r : ℚ) + 1) * bin n (r + 1) = ((n : ℚ) - r) * bin n r := by
   rcases lt_or_ge r (-1) with h | h
@@ -139,8 +145,8 @@ private theorem key_identity (n : ℕ) (hn : 1 ≤ n) (K : ℕ) (M : ℤ) :
 
 /-! ### The generating polynomial of the number of parts -/
 
-/-- The generating polynomial `∑_{π ∈ NC(s)} t ^ |π|` of the number of parts of the noncrossing
-partitions of `s`. -/
+/-- The generating polynomial $`\sum_{\pi \in \operatorname{NC}(s)} t^{|\pi|}` of the number of
+parts of the noncrossing partitions of {lean}`s`. -/
 private noncomputable def blockPoly (s : Finset α) : Polynomial ℚ :=
   ∑ P : NoncrossingPartition s, τ ^ #P.val.parts
 
@@ -148,8 +154,9 @@ private theorem blockPoly_empty : blockPoly (∅ : Finset α) = 1 := by
   rw [blockPoly, Fintype.sum_unique, Finpartition.parts_eq_empty_iff.2 rfl]
   simp
 
-/-- The sum over `NC(t)` of `t ^ |π|`, written with the part through `m` separated: it is
-`blockPoly t`, except that for `t = ∅` the missing part through `m` contributes the factor `t`. -/
+/-- The sum over $`\operatorname{NC}(t)` of $`t^{|\pi|}`, written with the part through {lean}`m`
+separated: it is {lean}`blockPoly t`, except that for $`t = \emptyset` the missing part through
+{lean}`m` contributes the factor {lean}`t`. -/
 private theorem sum_X_mul_prod_filter (t : Finset α) (m : α) (hm : t.Nonempty → m ∈ t) :
     ∑ P : NoncrossingPartition t, τ * ∏ B ∈ P.val.parts with m ∉ B, τ =
       if #t = 0 then τ else blockPoly t := by
@@ -183,7 +190,7 @@ private theorem blockPoly_eq_sum (hs : s.Nonempty) :
   · simp [blockPoly]
 
 /-- The generating polynomials as a function of the number of positions, by the recurrence of
-`blockPoly_eq_sum`. -/
+{name}`blockPoly_eq_sum`. -/
 private noncomputable def narayanaPoly : ℕ → Polynomial ℚ
   | 0 => 1
   | n + 1 => ∑ i : Fin (n + 1),
@@ -200,7 +207,8 @@ private theorem narayanaPoly_succ (n : ℕ) :
   exact Fin.sum_univ_eq_sum_range (fun i => (if i = 0 then τ else narayanaPoly i) *
     narayanaPoly (n - i)) (n + 1)
 
-/-- The generating polynomial `∑_{π ∈ NC(s)} t ^ |π|` depends only on the number of positions. -/
+/-- The generating polynomial $`\sum_{\pi \in \operatorname{NC}(s)} t^{|\pi|}` depends only on the
+number of positions. -/
 private theorem blockPoly_eq_narayanaPoly (s : Finset α) : blockPoly s = narayanaPoly #s := by
   induction hn : #s using Nat.strong_induction_on generalizing s with
   | _ n ih =>
@@ -221,7 +229,7 @@ private theorem blockPoly_eq_narayanaPoly (s : Finset α) : blockPoly s = naraya
 
 /-! ### The generating series and its powers -/
 
-/-- The generating series `A(z) = ∑_{n ≥ 1} q_n(t) z ^ n`. -/
+/-- The generating series $`A(z) = \sum_{n \ge 1} q_n(t) z^n`. -/
 private noncomputable def narayanaSeries : PowerSeries (Polynomial ℚ) :=
   PowerSeries.mk fun n => if n = 0 then 0 else narayanaPoly n
 
@@ -235,7 +243,7 @@ private theorem constantCoeff_narayanaSeries : PowerSeries.constantCoeff 𝔸 = 
   rw [← PowerSeries.coeff_zero_eq_constantCoeff_apply, coeff_narayanaSeries]
   simp
 
-/-- The functional equation `A = z (t + A) (1 + A)` of the generating series. -/
+/-- The functional equation $`A = z (t + A) (1 + A)` of the generating series. -/
 private theorem narayanaSeries_eq :
     𝔸 = PowerSeries.X * (PowerSeries.C τ + 𝔸) * (1 + 𝔸) := by
   refine PowerSeries.ext fun n => ?_
@@ -274,8 +282,8 @@ private theorem coeff_succ_pow (k n : ℕ) :
   conv_lhs => rw [h]
   simp only [PowerSeries.coeff_succ_X_mul, map_add, PowerSeries.coeff_C_mul]
 
-/-- The closed form of the coefficients of the powers of the generating series: for `n ≥ 1`,
-`[z ^ n t ^ m] A ^ k = (k / n) C(n, m) C(n, m - k)`. -/
+/-- The closed form of the coefficients of the powers of the generating series: for $`n \ge 1`,
+$`[z^n t^m] A^k = (k / n) C(n, m) C(n, m - k)`. -/
 private theorem coeff_coeff_pow {n : ℕ} (hn : 1 ≤ n) (k m : ℕ) :
     (PowerSeries.coeff n (𝔸 ^ k)).coeff m = (k : ℚ) / n * bin n m * bin n ((m : ℤ) - k) := by
   induction n, hn using Nat.le_induction generalizing k m with
@@ -323,7 +331,8 @@ private theorem coeff_coeff_pow {n : ℕ} (hn : 1 ≤ n) (k m : ℕ) :
         rw [e2, e4]
         linear_combination -key
 
-/-- The coefficient of `t ^ j` in `∑_{π ∈ NC(s)} t ^ |π|` is the number of `π` with `j` parts. -/
+/-- The coefficient of $`t^j` in $`\sum_{\pi \in \operatorname{NC}(s)} t^{|\pi|}` is the number of
+$`\pi` with {lean}`j` parts. -/
 private theorem coeff_blockPoly (s : Finset α) (j : ℕ) :
     (blockPoly s).coeff j = (#{P : NoncrossingPartition s | #P.val.parts = j} : ℕ) := by
   rw [blockPoly, Polynomial.finsetSum_coeff, card_filter]
@@ -334,9 +343,9 @@ private theorem coeff_blockPoly (s : Finset α) (j : ℕ) :
   · simp [h]
   · simp [h, Ne.symm h]
 
-/-- *Narayana counts.* The number of noncrossing partitions of a finite set `s` of positions in a
-linear order with `j + 1` parts, multiplied by `|s|`, is `C(|s|, j + 1) * C(|s|, j)`; that is, the
-number is the Narayana number `(1 / |s|) C(|s|, j + 1) C(|s|, j)`. -/
+/-- _Narayana counts._ The number of noncrossing partitions of a finite set {lean}`s` of positions
+in a linear order with $`j + 1` parts, multiplied by $`|s|`, is $`C(|s|, j + 1) \cdot C(|s|, j)`;
+that is, the number is the Narayana number $`\frac{1}{|s|} C(|s|, j + 1) C(|s|, j)`. -/
 theorem card_mul_card_parts_eq (s : Finset α) (j : ℕ) :
     #s * #{P : NoncrossingPartition s | #P.val.parts = j + 1} =
       (#s).choose (j + 1) * (#s).choose j := by
@@ -357,8 +366,8 @@ theorem card_mul_card_parts_eq (s : Finset α) (j : ℕ) :
       simp
     exact_mod_cast h'
 
-/-- The number of noncrossing partitions of a finite set `s` of positions with `j + 1` parts is the
-Narayana number `C(|s|, j + 1) C(|s|, j) / |s|`, with natural-number division. -/
+/-- The number of noncrossing partitions of a finite set {lean}`s` of positions with $`j + 1` parts
+is the Narayana number $`C(|s|, j + 1) C(|s|, j) / |s|`, with natural-number division. -/
 theorem card_parts_eq_div (s : Finset α) (j : ℕ) :
     #{P : NoncrossingPartition s | #P.val.parts = j + 1} =
       (#s).choose (j + 1) * (#s).choose j / #s := by
@@ -369,8 +378,8 @@ theorem card_parts_eq_div (s : Finset α) (j : ℕ) :
     simp at h
   · rw [← card_mul_card_parts_eq s j, Nat.mul_div_cancel_left _ hs.card_pos]
 
-/-- The number of noncrossing partitions of `Fin n` with `j + 1` parts, multiplied by `n`, is
-`C(n, j + 1) * C(n, j)`. -/
+/-- The number of noncrossing partitions of {lean}`Fin n` with $`j + 1` parts, multiplied by
+{lean}`n`, is $`C(n, j + 1) \cdot C(n, j)`. -/
 theorem card_fin_mul_card_parts_eq (n j : ℕ) :
     n * #{P : NoncrossingPartition (univ : Finset (Fin n)) | #P.val.parts = j + 1} =
       n.choose (j + 1) * n.choose j := by
@@ -385,8 +394,8 @@ theorem card_filter_card_parts_eq_zero (s : Finset α) :
   · rw [filter_true_of_mem fun _ _ => hs, card_univ, card_eq_catalan, hs, card_empty, catalan_zero]
   · rw [filter_false_of_mem fun _ _ => hs, card_empty]
 
-/-- The number of noncrossing partitions of a finite set `s` of positions with `j` parts depends
-only on the number `|s|` of positions. -/
+/-- The number of noncrossing partitions of a finite set {lean}`s` of positions with {lean}`j` parts
+depends only on the number $`|s|` of positions. -/
 theorem card_filter_card_parts_eq_of_card_eq {β : Type*} [LinearOrder β] {t : Finset β}
     (h : #s = #t) (j : ℕ) :
     #{P : NoncrossingPartition s | #P.val.parts = j} =
@@ -395,8 +404,8 @@ theorem card_filter_card_parts_eq_of_card_eq {β : Type*} [LinearOrder β] {t : 
   | zero => rw [card_filter_card_parts_eq_zero, card_filter_card_parts_eq_zero, h]
   | succ j => rw [card_parts_eq_div, card_parts_eq_div, h]
 
-/-- A sum over the noncrossing partitions of `s` of a function of their number of parts, grouped
-by the number of parts. -/
+/-- A sum over the noncrossing partitions of {lean}`s` of a function of their number of parts,
+grouped by the number of parts. -/
 theorem sum_comp_card_parts_eq_sum_range {M : Type*} [AddCommMonoid M] (s : Finset α)
     (f : ℕ → M) :
     ∑ P : NoncrossingPartition s, f #P.val.parts =
@@ -406,16 +415,17 @@ theorem sum_comp_card_parts_eq_sum_range {M : Type*} [AddCommMonoid M] (s : Fins
   exact sum_congr rfl fun j _ => by
     rw [sum_congr rfl fun P hP => by rw [(mem_filter.1 hP).2], sum_const]
 
-/-- Over an empty set `s` of positions, a sum over the noncrossing partitions of `s` of a function
-`f` of their number of parts is `f 0`: the only such partition has no parts. -/
+/-- Over an empty set {lean}`s` of positions, a sum over the noncrossing partitions of {lean}`s` of
+a function {lean}`f` of their number of parts is {lean}`f 0`: the only such partition has no parts.
+-/
 theorem sum_comp_card_parts_of_card_eq_zero {M : Type*} [AddCommMonoid M] (hs : #s = 0)
     (f : ℕ → M) : ∑ P : NoncrossingPartition s, f #P.val.parts = f 0 := by
   rw [sum_comp_card_parts_eq_sum_range, hs, zero_add, sum_range_one,
     card_filter_card_parts_eq_zero, ite_eq_left hs, one_smul]
 
-/-- A sum over the noncrossing partitions of a finite set `s` of positions of a function of their
-number of parts depends only on the number `|s|` of positions. In particular, such a sum over
-`NC(s)` equals the same sum over `NC(Fin |s|)`. -/
+/-- A sum over the noncrossing partitions of a finite set {lean}`s` of positions of a function of
+their number of parts depends only on the number $`|s|` of positions. In particular, such a sum over
+$`\operatorname{NC}(s)` equals the same sum over $`\operatorname{NC}(\operatorname{Fin} |s|)`. -/
 theorem sum_comp_card_parts_eq_of_card_eq {β M : Type*} [LinearOrder β] [AddCommMonoid M]
     {t : Finset β} (h : #s = #t) (f : ℕ → M) :
     ∑ P : NoncrossingPartition s, f #P.val.parts = ∑ P : NoncrossingPartition t, f #P.val.parts
@@ -423,8 +433,9 @@ theorem sum_comp_card_parts_eq_of_card_eq {β M : Type*} [LinearOrder β] [AddCo
   rw [sum_comp_card_parts_eq_sum_range, sum_comp_card_parts_eq_sum_range, h]
   exact sum_congr rfl fun j _ => by rw [card_filter_card_parts_eq_of_card_eq h]
 
-/-- Weighting each part `B` of a noncrossing partition of `s` by `r * c ^ #B`, the total weight is
-`c ^ #s * ∑_{π ∈ NC(#s)} r ^ |π|`. For `c = 1` this is the Narayana polynomial of `#s`. -/
+/-- Weighting each part $`B` of a noncrossing partition of {lean}`s` by $`r \cdot c^{\#B}`, the
+total weight is $`c^{\#s} \cdot \sum_{\pi \in \operatorname{NC}(\#s)} r^{|\pi|}`. For $`c = 1` this
+is the Narayana polynomial of {lean}`#s`. -/
 theorem sum_prod_mul_pow_card {M : Type*} [CommSemiring M] (s : Finset α) (r c : M) :
     ∑ π : NoncrossingPartition s, ∏ B ∈ π.val.parts, r * c ^ #B =
       c ^ #s * ∑ π : NoncrossingPartition (univ : Finset (Fin #s)), r ^ #π.val.parts := by

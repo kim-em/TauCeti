@@ -7,43 +7,49 @@ module
 
 public import Mathlib.Data.Set.Card
 public import TauCeti.Combinatorics.SimpleGraph.Clique.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Clique tags
 
-Given a simple graph `H` on `V` and a colouring `κ : V → ℕ`, the clique-tagged graph
-`H.cliqueTag κ` lives on `V ⊕ Σ x : V, Fin (κ x + 3)`. It has the edges of `H` between the
-original vertices, a clique on the `κ x + 3` tag vertices `⟨x, i⟩` of each `x`, and one edge from
-`x` to its tag vertex `⟨x, 0⟩`. The size of the clique attached to `x` records the colour of `x`,
-so that the colouring becomes part of the uncoloured graph.
+Given a simple graph $`H` on $`V` and a colouring $`\kappa : V \to \mathbb{N}`, the clique-tagged
+graph {forward_lean (ns := SimpleGraph)}`(H : SimpleGraph V).cliqueTag κ` lives on
+$`V \oplus \Sigma_{x : V} \operatorname{Fin}(\kappa(x) + 3)`. It has the edges of $`H` between the
+original vertices, a clique on the $`\kappa x + 3` tag vertices $`\langle x, i\rangle` of each $`x`,
+and one edge from $`x` to its tag vertex $`\langle x, 0\rangle`. The size of the clique attached to
+$`x` records the colour of $`x`, so that the colouring becomes part of the uncoloured graph.
 
-When `H` is triangle-free, the tags can be recognised inside the tagged graph: a vertex lies in a
-triangle exactly when it is a tag vertex, the unique such neighbour of an original vertex `x` is
-`⟨x, 0⟩`, and `⟨x, 0⟩` has exactly `κ x + 2` neighbours lying in triangles. Consequently two
-triangle-free coloured graphs have isomorphic tagged graphs exactly when they are isomorphic
-through a colour-preserving isomorphism. This turns coloured graphs into plain graphs, the last
-step in coding a countable structure into a countable graph so that isomorphism is preserved and
-reflected (H. Friedman and L. Stanley, *A Borel reducibility theory for classes of countable
-structures*, J. Symbolic Logic 54 (1989), Theorem 1). Attaching gadgets to vertices that are told
-apart from the coded edges by the short cycles they create follows A. Montalbán, *Computable
-Structure Theory: Within the Arithmetic*, Theorem VI.27, whose gadgets differ from the cliques
-used here.
+When $`H` is triangle-free, the tags can be recognised inside the tagged graph: a vertex lies in a
+triangle exactly when it is a tag vertex, the unique such neighbour of an original vertex $`x` is
+$`\langle x, 0\rangle`, and $`\langle x, 0\rangle` has exactly $`\kappa x + 2` neighbours lying in
+triangles. Consequently two triangle-free coloured graphs have isomorphic tagged graphs exactly when
+they are isomorphic through a colour-preserving isomorphism. This turns coloured graphs into plain
+graphs, the last step in coding a countable structure into a countable graph so that isomorphism is
+preserved and reflected (H. Friedman and L. Stanley, *A Borel reducibility theory for classes of
+countable structures*, J. Symbolic Logic 54 (1989), Theorem 1). Attaching gadgets to vertices that
+are told apart from the coded edges by the short cycles they create follows A. Montalbán,
+*Computable Structure Theory: Within the Arithmetic*, Theorem VI.27, whose gadgets differ from the
+cliques used here.
 
-The two directions are `SimpleGraph.nonempty_iso_cliqueTag_of_iso`, which needs no hypothesis on
-the graphs, and `SimpleGraph.exists_iso_of_iso_cliqueTag`, which needs both to be triangle-free:
-in the tagged graph of a triangle the original vertices lie in triangles as well.
+The two directions are {forward}`SimpleGraph.nonempty_iso_cliqueTag_of_iso`, which needs no
+hypothesis on the graphs, and {forward}`SimpleGraph.exists_iso_of_iso_cliqueTag`, which needs both
+to be triangle-free: in the tagged graph of a triangle the original vertices lie in triangles as
+well.
 
 ## Main definitions and results
 
-* `SimpleGraph.cliqueTag`: the clique-tagged graph of a coloured graph.
-* `SimpleGraph.comap_inl_cliqueTag`: the tagged graph restricted to the original vertices is `H`.
-* `SimpleGraph.exists_isNClique_three_mem_cliqueTag_iff`: for triangle-free `H`, a vertex of the
-  tagged graph lies in a triangle exactly when it is a tag vertex.
-* `SimpleGraph.cliqueTag_adj_inl_and_isRight_iff`: the only tag neighbour of an original vertex
-  `x` is `⟨x, 0⟩`.
-* `SimpleGraph.ncard_setOf_cliqueTag_adj_inr_zero_and_isRight`: `⟨x, 0⟩` has `κ x + 2` tag
-  neighbours.
-* `SimpleGraph.nonempty_iso_cliqueTag_iff`: for triangle-free graphs, the tagged graphs are
+* {forward}`SimpleGraph.cliqueTag`: the clique-tagged graph of a coloured graph.
+* {forward}`SimpleGraph.comap_inl_cliqueTag`: the tagged graph restricted to the original vertices
+  is $`H`.
+* {forward}`SimpleGraph.exists_isNClique_three_mem_cliqueTag_iff`: for triangle-free $`H`, a vertex
+  of the tagged graph lies in a triangle exactly when it is a tag vertex.
+* {forward}`SimpleGraph.cliqueTag_adj_inl_and_isRight_iff`: the only tag neighbour of an original
+  vertex $`x` is $`\langle x, 0\rangle`.
+* {forward}`SimpleGraph.ncard_setOf_cliqueTag_adj_inr_zero_and_isRight`: $`\langle x, 0\rangle` has
+  $`\kappa x + 2` tag neighbours.
+* {forward}`SimpleGraph.nonempty_iso_cliqueTag_iff`: for triangle-free graphs, the tagged graphs are
   isomorphic exactly when there is a colour-preserving isomorphism of the coloured graphs.
 -/
 
@@ -53,10 +59,13 @@ namespace SimpleGraph
 
 variable {V V' : Type*}
 
-/-- The clique-tagged graph of `H` with colouring `κ`, on `V ⊕ Σ x : V, Fin (κ x + 3)`: the
-original vertices `Sum.inl v` carry the edges of `H`, the `κ x + 3` tag vertices
-`Sum.inr ⟨x, i⟩` of each `x` form a clique, and each `Sum.inl x` is joined to its tag vertex
-`Sum.inr ⟨x, 0⟩` and to no other tag vertex. -/
+/-- The clique-tagged graph of {lean}`H` with colouring {lean}`κ`, on
+{lean}`V ⊕ Σ x : V, Fin (κ x + 3)`: the original vertices {forward_lean}`Sum.inl v` carry the edges
+of {lean}`H`, the $`\kappa x + 3` tag vertices
+{forward_lean}`(Sum.inr ⟨x, i⟩ : V ⊕ Σ y, Fin ((κ : V → ℕ) y + 3))` of each $`x` form a clique,
+and each {forward_lean}`Sum.inl x` is joined to its tag vertex
+{forward_lean}`(Sum.inr ⟨x, 0⟩ : V ⊕ Σ y, Fin ((κ : V → ℕ) y + 3))` and to no other tag vertex.
+-/
 def cliqueTag (H : SimpleGraph V) (κ : V → ℕ) : SimpleGraph (V ⊕ Σ x : V, Fin (κ x + 3)) where
   Adj
     | .inl u, .inl v => H.Adj u v
@@ -132,7 +141,7 @@ theorem exists_isNClique_three_mem_cliqueTag_iff (hH : H.CliqueFree 3)
   · simpa using not_exists_isNClique_three_mem_cliqueTag_inl hH v
   · simpa using exists_isNClique_three_mem_cliqueTag_inr p
 
-/-- The only tag vertex adjacent to the original vertex `v` is `⟨v, 0⟩`. -/
+/-- The only tag vertex adjacent to the original vertex {lean}`v` is $`\langle v, 0\rangle`. -/
 theorem cliqueTag_adj_inl_and_isRight_iff {w : V ⊕ Σ x : V, Fin (κ x + 3)} :
     (H.cliqueTag κ).Adj (.inl v) w ∧ w.isRight ↔ w = .inr ⟨v, 0⟩ := by
   refine ⟨fun ⟨h, hw⟩ ↦ ?_, by rintro rfl; simp⟩
@@ -142,8 +151,8 @@ theorem cliqueTag_adj_inl_and_isRight_iff {w : V ⊕ Σ x : V, Fin (κ x + 3)} :
     obtain ⟨rfl, hi⟩ := h
     simp_all
 
-/-- The tag vertex `⟨v, 0⟩` has exactly `κ v + 2` neighbours among the tag vertices: the rest of
-the clique attached to `v`. -/
+/-- The tag vertex $`\langle v, 0\rangle` has exactly {lean}`κ v + 2` neighbours among the tag
+vertices: the rest of the clique attached to {lean}`v`. -/
 theorem ncard_setOf_cliqueTag_adj_inr_zero_and_isRight (v : V) :
     {w | (H.cliqueTag κ).Adj (.inr ⟨v, 0⟩) w ∧ w.isRight}.ncard = κ v + 2 := by
   have : {w | (H.cliqueTag κ).Adj (.inr ⟨v, 0⟩) w ∧ w.isRight} =
@@ -194,7 +203,7 @@ theorem exists_iso_of_iso_cliqueTag {H' : SimpleGraph V'} {κ' : V' → ℕ} (hH
     rw [← h0, ← Set.ncard_congr' hN, ncard_setOf_cliqueTag_adj_inr_zero_and_isRight] at hc
     exact (Nat.add_right_cancel hc).symm
 
-/-- **Clique tags.** Two triangle-free coloured graphs have isomorphic tagged graphs exactly when
+/-- *Clique tags.* Two triangle-free coloured graphs have isomorphic tagged graphs exactly when
 there is a colour-preserving isomorphism between them. -/
 theorem nonempty_iso_cliqueTag_iff {H' : SimpleGraph V'} {κ' : V' → ℕ} (hH : H.CliqueFree 3)
     (hH' : H'.CliqueFree 3) :

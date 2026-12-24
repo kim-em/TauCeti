@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Combinatorics.SimpleGraph.Connectivity.BlockCut.Basic
 
+set_option doc.verso true
+
 /-!
 # Isomorphisms of block--cut graphs
 

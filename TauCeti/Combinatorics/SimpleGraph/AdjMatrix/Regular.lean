@@ -11,41 +11,46 @@ import TauCeti.Analysis.Matrix.Eigenvalues.LagrangeProjection
 import TauCeti.Combinatorics.SimpleGraph.AdjMatrix.Basic
 import TauCeti.Combinatorics.SimpleGraph.LapMatrix.Basic
 import TauCeti.LinearAlgebra.Lagrange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regularity and the all-ones matrix: Hoffman's polynomial
 
-A finite graph is regular exactly when its adjacency matrix `A` commutes with the all-ones
-matrix `J` (`SimpleGraph.exists_isRegularOfDegree_iff_commute_adjMatrix`, in
-`TauCeti.Combinatorics.SimpleGraph.AdjMatrix.Basic`). For a connected graph more is true:
-it is regular exactly when `J` is a polynomial in `A` (Hoffman). If `G` is connected and
-`k`-regular, the eigenspace of `A` at `k` is spanned by the all-ones vector `𝟙`, so the
-Lagrange basis polynomial at `k` over the distinct eigenvalues of `A` maps `A` to the orthogonal
-projection `J / n` onto that line. The *Hoffman polynomial*
-`h(X) = n ∏_{θ ≠ k} (X - θ)/(k - θ)`, over the distinct adjacency eigenvalues `θ ≠ k`, therefore
-satisfies `h(A) = J`. It takes the value `n` at `k` and vanishes at the other eigenvalues.
+A finite graph is regular exactly when its adjacency matrix $`A` commutes with the all-ones matrix
+$`J` ({name}`SimpleGraph.exists_isRegularOfDegree_iff_commute_adjMatrix`, in
+{module}`TauCeti.Combinatorics.SimpleGraph.AdjMatrix.Basic`). For a connected graph more is true: it
+is regular exactly when $`J` is a polynomial in $`A` (Hoffman). If $`G` is connected and
+$`k`-regular, the eigenspace of $`A` at $`k` is spanned by the all-ones vector $`𝟙`, so the Lagrange
+basis polynomial at $`k` over the distinct eigenvalues of $`A` maps $`A` to the orthogonal
+projection $`J / n` onto that line. The _Hoffman polynomial_
+$`h(X) = n \prod_{\theta \ne k} (X - \theta)/(k - \theta)`, over the distinct adjacency eigenvalues
+$`\theta \ne k`, therefore satisfies $`h(A) = J`. It takes the value $`n` at $`k` and vanishes at
+the other eigenvalues.
 
 ## Main definitions
 
-* `SimpleGraph.hoffmanPolynomial G k`: the polynomial `n ∏_{θ ≠ k} (X - θ)/(k - θ)` over the
-  distinct adjacency eigenvalues `θ ≠ k` of `G`.
+* {forward}`SimpleGraph.hoffmanPolynomial` of $`G` and $`k`: the polynomial
+  $`n \prod_{\theta \ne k} (X - \theta)/(k - \theta)` over the distinct adjacency eigenvalues
+  $`\theta \ne k` of $`G`.
 
 ## Main results
 
-* `SimpleGraph.Connected.ones_eq_aeval_hoffmanPolynomial`: for a connected `k`-regular graph,
-  `J = h(A)`.
-* `SimpleGraph.isRegular_of_exists_aeval_eq_of_one`: a finite graph for which `J` is a
-  polynomial in `A`, with coefficients in any commutative semiring of characteristic zero, is
+* {forward}`SimpleGraph.Connected.ones_eq_aeval_hoffmanPolynomial`: for a connected $`k`-regular
+  graph, $`J = h(A)`.
+* {forward}`SimpleGraph.isRegular_of_exists_aeval_eq_of_one`: a finite graph for which $`J` is a
+  polynomial in $`A`, with coefficients in any commutative semiring of characteristic zero, is
   regular.
-* `SimpleGraph.Connected.isRegular_iff_exists_aeval_eq_of_one`: **Hoffman's criterion**, a
-  connected graph is regular if and only if `J` is a polynomial in `A`.
+* {forward}`SimpleGraph.Connected.isRegular_iff_exists_aeval_eq_of_one`: *Hoffman's criterion*, a
+  connected graph is regular if and only if $`J` is a polynomial in $`A`.
 
 ## References
 
-* A. J. Hoffman, *On the polynomial of a graph*, Amer. Math. Monthly 70 (1963), 30–36.
-* N. Biggs, *Algebraic Graph Theory*, 2nd ed., Cambridge Mathematical Library, Cambridge
+* A. J. Hoffman, _On the polynomial of a graph_, Amer. Math. Monthly 70 (1963), 30–36.
+* N. Biggs, _Algebraic Graph Theory_, 2nd ed., Cambridge Mathematical Library, Cambridge
   University Press (1993), Proposition 3.2 and Corollary 3.3, p. 15.
-* A. E. Brouwer and W. H. Haemers, *Spectra of Graphs*, Springer Universitext (2012),
+* A. E. Brouwer and W. H. Haemers, _Spectra of Graphs_, Springer Universitext (2012),
   Proposition 3.3.2, p. 38.
 -/
 
@@ -59,11 +64,12 @@ variable {V : Type*} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj]
 
 variable [DecidableEq V]
 
-/-- The **Hoffman polynomial** of `G` at `k`: `n ∏_{θ ≠ k} (X - θ)/(k - θ)`, where `n` is the
-number of vertices and `θ` runs over the distinct adjacency eigenvalues of `G` other than `k`.
-That is, `n` times the Lagrange basis polynomial at `k` for the distinct eigenvalues. For a
-connected `k`-regular graph it maps the adjacency matrix to the all-ones matrix
-(`SimpleGraph.Connected.ones_eq_aeval_hoffmanPolynomial`). -/
+/-- The *Hoffman polynomial* of {lean}`G` at {lean}`k`:
+$`n \prod_{\theta \ne k} (X - \theta)/(k - \theta)`, where $`n` is the number of vertices and
+$`\theta` runs over the distinct adjacency eigenvalues of {lean}`G` other than {lean}`k`. That is,
+$`n` times the Lagrange basis polynomial at {lean}`k` for the distinct eigenvalues. For a connected
+{lean}`k`-regular graph it maps the adjacency matrix to the all-ones matrix
+({forward}`SimpleGraph.Connected.ones_eq_aeval_hoffmanPolynomial`). -/
 noncomputable def hoffmanPolynomial (k : ℝ) : ℝ[X] :=
   C (Fintype.card V : ℝ) * Lagrange.basis G.adjSpectrum.toFinset id k
 
@@ -72,7 +78,7 @@ theorem hoffmanPolynomial_def (k : ℝ) :
     G.hoffmanPolynomial k = C (Fintype.card V : ℝ) * Lagrange.basis G.adjSpectrum.toFinset id k :=
   (rfl)
 
-/-- The Hoffman polynomial at `k` takes the value `n` at `k`. -/
+/-- The Hoffman polynomial at {lean}`k` takes the value $`n` at {lean}`k`. -/
 @[simp]
 theorem eval_hoffmanPolynomial_self (k : ℝ) :
     (G.hoffmanPolynomial k).eval k = Fintype.card V := by
@@ -80,15 +86,16 @@ theorem eval_hoffmanPolynomial_self (k : ℝ) :
     show eval k (Lagrange.basis (insert k G.adjSpectrum.toFinset) id k) = 1 from
       Lagrange.eval_basis_self (Set.injOn_id _) (mem_insert_self k _), mul_one]
 
-/-- The Hoffman polynomial at `k` vanishes at every adjacency eigenvalue other than `k`. -/
+/-- The Hoffman polynomial at {lean}`k` vanishes at every adjacency eigenvalue other than {lean}`k`.
+-/
 theorem eval_hoffmanPolynomial_of_mem_adjSpectrum {k θ : ℝ} (hθ : θ ∈ G.adjSpectrum)
     (hθk : θ ≠ k) : (G.hoffmanPolynomial k).eval θ = 0 := by
   rw [hoffmanPolynomial_def, eval_mul]
   exact mul_eq_zero_of_right _
     (Lagrange.eval_basis_of_ne (v := id) hθk.symm (Multiset.mem_toFinset.2 hθ))
 
-/-- The degree of the Hoffman polynomial at `k` is the number of distinct adjacency eigenvalues
-other than `k`. -/
+/-- The degree of the Hoffman polynomial at {lean}`k` is the number of distinct adjacency
+eigenvalues other than {lean}`k`. -/
 theorem natDegree_hoffmanPolynomial (k : ℝ) :
     (G.hoffmanPolynomial k).natDegree = #(G.adjSpectrum.toFinset.erase k) := by
   rcases isEmpty_or_nonempty V with _ | _
@@ -101,9 +108,9 @@ theorem natDegree_hoffmanPolynomial (k : ℝ) :
 
 variable {G}
 
-/-- **The Hoffman polynomial** (Biggs, Corollary 3.3). For a connected `k`-regular graph on `n`
-vertices, the all-ones matrix is `J = n ∏_{θ ≠ k} (A - θI)/(k - θ)`, the product running over
-the distinct adjacency eigenvalues `θ ≠ k`. -/
+/-- *The Hoffman polynomial* (Biggs, Corollary 3.3). For a connected {lean}`k`-regular graph on $`n`
+vertices, the all-ones matrix is $`J = n \prod_{\theta \ne k} (A - \theta I)/(k - \theta)`, the
+product running over the distinct adjacency eigenvalues $`\theta \ne k`. -/
 theorem Connected.ones_eq_aeval_hoffmanPolynomial (hG : G.Connected) {k : ℕ}
     (hk : G.IsRegularOfDegree k) :
     (of fun _ _ ↦ (1 : ℝ)) = aeval (G.adjMatrix ℝ) (G.hoffmanPolynomial k) := by
@@ -115,8 +122,9 @@ theorem Connected.ones_eq_aeval_hoffmanPolynomial (hG : G.Connected) {k : ℕ}
   ext
   simp [vecMulVec]
 
-/-- A finite graph for which the all-ones matrix `J` is a polynomial in the adjacency matrix `A`,
-with coefficients in a commutative semiring of characteristic zero, is regular. -/
+/-- A finite graph for which the all-ones matrix
+{name (scope := "Mathlib.LinearAlgebra.SymplecticGroup")}`Matrix.J` is a polynomial in the adjacency
+matrix $`A`, with coefficients in a commutative semiring of characteristic zero, is regular. -/
 theorem isRegular_of_exists_aeval_eq_of_one {R : Type*} [CommSemiring R] [CharZero R]
     (h : ∃ p : R[X], aeval (G.adjMatrix R) p = of fun _ _ ↦ (1 : R)) :
     ∃ k, G.IsRegularOfDegree k := by
@@ -124,7 +132,7 @@ theorem isRegular_of_exists_aeval_eq_of_one {R : Type*} [CommSemiring R] [CharZe
   refine (G.exists_isRegularOfDegree_iff_commute_adjMatrix R).2 ?_
   simpa only [aeval_X, hp] using (Commute.all X p).map (aeval (G.adjMatrix R))
 
-/-- **Hoffman's criterion** (Biggs, Proposition 3.2). A connected graph is regular if and only
+/-- *Hoffman's criterion* (Biggs, Proposition 3.2). A connected graph is regular if and only
 if the all-ones matrix is a polynomial in its adjacency matrix. -/
 theorem Connected.isRegular_iff_exists_aeval_eq_of_one (hG : G.Connected) :
     (∃ k, G.IsRegularOfDegree k) ↔

@@ -14,36 +14,40 @@ import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Erdős's lower bound for Ramsey numbers
 
-Erdős's counting argument bounds Ramsey numbers from below. With `r` colours there are
-`r ^ (n.choose 2)` colourings of the edges of the complete graph on `n` vertices, and for a fixed
-set of `k` vertices and a fixed colour, a proportion `r ^ (-(k.choose 2))` of them make that set
-monochromatic in that colour. By the union bound over the `n.choose k` sets of `k` vertices and the
-`r` colours, if `n.choose k * r < r ^ (k.choose 2)`, some colouring has no monochromatic set of `k`
-vertices, so `n` is less than the Ramsey number of `k` in each colour. The count of colourings for
-one set and one colour is `SimpleGraph.card_isClique_labelGraph_mul_pow`.
+Erdős's counting argument bounds Ramsey numbers from below. With $`r` colours there are
+$`r^{\binom{n}{2}}` colourings of the edges of the complete graph on $`n` vertices, and for a fixed
+set of $`k` vertices and a fixed colour, a proportion $`r^{-\binom{k}{2}}` of them make that set
+monochromatic in that colour. By the union bound over the $`\binom{n}{k}` sets of $`k` vertices and
+the $`r` colours, if $`\binom{n}{k} \cdot r < r^{\binom{k}{2}}`, some colouring has no monochromatic
+set of $`k` vertices, so $`n` is less than the Ramsey number of $`k` in each colour. The count of
+colourings for one set and one colour is {name}`SimpleGraph.card_isClique_labelGraph_mul_pow`.
 
-For two colours, choosing `n` as the integer square root of `2 ^ k` gives Erdős's exponential lower
-bound `R(k, k) > 2 ^ (k / 2)` for every `k ≥ 3`, written without real exponents as
-`2 ^ k < R(k, k) ^ 2`.
+For two colours, choosing $`n` as the integer square root of $`2^k` gives Erdős's exponential lower
+bound $`R(k, k) > 2^{k / 2}` for every $`k \ge 3`, written without real exponents as
+$`2^k < R(k, k)^2`.
 
 ## Main results
 
-* `TauCeti.lt_ramseyNumber_const_of_choose_mul_card_lt`: the counting criterion for any finite
-  nonempty type of colours and equal demands.
-* `TauCeti.lt_ramseyNumber_of_choose_mul_two_lt`: its two-colour case,
-  `n.choose k * 2 < 2 ^ k.choose 2 → n < R(k, k)`.
-* `TauCeti.two_pow_lt_ramseyNumber_sq`: Erdős's lower bound `2 ^ k < R(k, k) ^ 2` for `k ≥ 3`.
+* {forward}`TauCeti.lt_ramseyNumber_const_of_choose_mul_card_lt`: the counting criterion for any
+  finite nonempty type of colours and equal demands.
+* {forward}`TauCeti.lt_ramseyNumber_of_choose_mul_two_lt`: its two-colour case,
+  $`\binom{n}{k} \cdot 2 < 2^{\binom{k}{2}} \to n < R(k, k)`.
+* {forward}`TauCeti.two_pow_lt_ramseyNumber_sq`: Erdős's lower bound $`2^k < R(k, k)^2` for
+  $`k \ge 3`.
 
 ## References
 
-* P. Erdős, *Some remarks on the theory of graphs*, Bulletin of the American Mathematical Society
+* P. Erdős, _Some remarks on the theory of graphs_, Bulletin of the American Mathematical Society
   53 (1947), 292–294: Theorem 1 and inequality (1) in its proof.
-* R. Diestel, *Graph Theory*, Lemma 11.1.2 and Theorem 11.1.3.
-* S. P. Radziszowski, *Small Ramsey numbers*, Electronic Journal of Combinatorics, Dynamic Survey
+* R. Diestel, _Graph Theory_, Lemma 11.1.2 and Theorem 11.1.3.
+* S. P. Radziszowski, _Small Ramsey numbers_, Electronic Journal of Combinatorics, Dynamic Survey
   DS1, §2.4, item (1).
 -/
 
@@ -53,10 +57,10 @@ open Finset SimpleGraph Nat
 
 namespace TauCeti
 
-/-- **Erdős's counting criterion** for equal demands: if `n.choose k * r < r ^ k.choose 2` for the
-number `r` of colours, then some colouring of the edges of the complete graph on `n` vertices with
-`r` colours has no set of `k` vertices all of whose edges have one colour, so `n` is less than the
-Ramsey number with demand `k` in every colour. -/
+/-- *Erdős's counting criterion* for equal demands: if $`\binom{n}{k} \cdot r < r^{\binom{k}{2}}`
+for the number $`r` of colours, then some colouring of the edges of the complete graph on {lean}`n`
+vertices with $`r` colours has no set of {lean}`k` vertices all of whose edges have one colour, so
+{lean}`n` is less than the Ramsey number with demand {lean}`k` in every colour. -/
 theorem lt_ramseyNumber_const_of_choose_mul_card_lt {K : Type*} [Fintype K] [Nonempty K]
     {n k : ℕ} (h : n.choose k * Fintype.card K < Fintype.card K ^ k.choose 2) :
     n < ramseyNumber (fun _ : K ↦ k) := by
@@ -92,15 +96,15 @@ theorem lt_ramseyNumber_const_of_choose_mul_card_lt {K : Type*} [Fintype K] [Non
   exact hC (mem_biUnion.2 ⟨s, mem_powersetCard.2 ⟨subset_univ _, hs.card_eq⟩,
     mem_biUnion.2 ⟨c, mem_univ _, mem_filter.2 ⟨mem_univ _, hs.isClique⟩⟩⟩)
 
-/-- **Erdős's counting criterion** for two colours: if `n.choose k * 2 < 2 ^ k.choose 2`, then
-`n < R(k, k)`. -/
+/-- *Erdős's counting criterion* for two colours: if {lean}`n.choose k * 2 < 2 ^ k.choose 2`, then
+$`n < R(k, k)`. -/
 theorem lt_ramseyNumber_of_choose_mul_two_lt {n k : ℕ} (h : n.choose k * 2 < 2 ^ k.choose 2) :
     n < ramseyNumber ![k, k] := by
   rw [Matrix.vec_single_eq_const, Matrix.vecCons_const]
   exact lt_ramseyNumber_const_of_choose_mul_card_lt (by simpa using h)
 
-/-- **Erdős's lower bound** for diagonal two-colour Ramsey numbers: `2 ^ k < R(k, k) ^ 2` for every
-`k ≥ 3`, that is, `R(k, k) > 2 ^ (k / 2)` with a real exponent. -/
+/-- *Erdős's lower bound* for diagonal two-colour Ramsey numbers: $`2^k < R(k, k)^2` for every
+$`k \ge 3`, that is, $`R(k, k) > 2^{k / 2}` with a real exponent. -/
 theorem two_pow_lt_ramseyNumber_sq {k : ℕ} (hk : 3 ≤ k) : 2 ^ k < ramseyNumber ![k, k] ^ 2 := by
   -- The criterion applies to the integer square root `n` of `2 ^ k`.
   set n := Nat.sqrt (2 ^ k)

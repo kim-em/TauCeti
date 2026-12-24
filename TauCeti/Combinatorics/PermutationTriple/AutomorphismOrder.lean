@@ -6,16 +6,22 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Combinatorics.PermutationTriple.IsoClass
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Automorphism orders of permutation triple classes
 
 Relabeling the sheets of a permutation triple conjugates its automorphism group in
-`Equiv.Perm (Fin n)`, so the order `Nat.card t.automorphismGroup` depends only on the isomorphism
-class of `t`. This file descends that order to `TauCeti.PermutationTriple.IsoClass`,
-`TauCeti.ConnectedIsoClass`, and `TauCeti.MarkedIsoClass`, and pairs it with an executable finset
-count (`TauCeti.PermutationTriple.automorphismFinset` and
-`TauCeti.ConnectedIsoClass.computedAutomorphismOrder`) for kernel computations on finite quotients.
+{forward_lean}`Equiv.Perm (Fin n)`, so the order
+{forward_lean (ns := TauCeti)}`Nat.card (t : PermutationTriple n).automorphismGroup` depends only on
+the isomorphism class of $`t`. This file descends that order to
+{name}`TauCeti.PermutationTriple.IsoClass`, {name}`TauCeti.ConnectedIsoClass`, and
+{name}`TauCeti.MarkedIsoClass`, and pairs it with an executable finset count
+({forward}`TauCeti.PermutationTriple.automorphismFinset` and
+{forward}`TauCeti.ConnectedIsoClass.computedAutomorphismOrder`) for kernel computations on finite
+quotients.
 -/
 
 open Equiv MulAction
@@ -28,12 +34,13 @@ variable {n : ℕ}
 
 namespace PermutationTriple
 
-/-- The automorphisms of a permutation triple `t`, enumerated as a finset of sheet permutations. -/
+/-- The automorphisms of a permutation triple {lean}`t`, enumerated as a finset of sheet
+permutations. -/
 @[expose] def automorphismFinset (t : PermutationTriple n) : Finset (Perm (Fin n)) :=
   Finset.univ.filter fun τ ↦ τ • t = t
 
-/-- A sheet permutation belongs to `t.automorphismFinset` if and only if it belongs to
-`t.automorphismGroup`. -/
+/-- A sheet permutation belongs to {lean}`t.automorphismFinset` if and only if it belongs to
+{lean}`t.automorphismGroup`. -/
 @[simp]
 theorem mem_automorphismFinset {t : PermutationTriple n} {τ : Perm (Fin n)} :
     τ ∈ t.automorphismFinset ↔ τ ∈ t.automorphismGroup := by
@@ -42,14 +49,15 @@ theorem mem_automorphismFinset {t : PermutationTriple n} {τ : Perm (Fin n)} :
   exact ⟨fun h ↦ ⟨by rw [← smul_σ0, h], by rw [← smul_σ1, h]⟩,
     fun ⟨h0, h1⟩ ↦ ext_of_two (by rw [smul_σ0, h0]) (by rw [smul_σ1, h1])⟩
 
-/-- Coercing `t.automorphismFinset` to a set recovers the carrier of `t.automorphismGroup`. -/
+/-- Coercing {lean}`t.automorphismFinset` to a set recovers the carrier of
+{lean}`t.automorphismGroup`. -/
 @[simp]
 theorem coe_automorphismFinset (t : PermutationTriple n) :
     (t.automorphismFinset : Set (Perm (Fin n))) = t.automorphismGroup := by
   ext τ
   simp
 
-/-- The cardinality of `t.automorphismFinset` equals `Nat.card t.automorphismGroup`. -/
+/-- The cardinality of {lean}`t.automorphismFinset` equals {lean}`Nat.card t.automorphismGroup`. -/
 @[simp]
 theorem card_automorphismFinset (t : PermutationTriple n) :
     t.automorphismFinset.card = Nat.card t.automorphismGroup := by
@@ -76,7 +84,8 @@ namespace IsoClass
 noncomputable def automorphismOrder : IsoClass n → ℕ :=
   lift (fun t ↦ Nat.card t.automorphismGroup) fun _ _ h ↦ h.card_automorphismGroup_eq
 
-/-- On the class of `t`, `automorphismOrder` evaluates to `Nat.card t.automorphismGroup`. -/
+/-- On the class of {lean}`t`, {name}`automorphismOrder` evaluates to
+{lean}`Nat.card t.automorphismGroup`. -/
 @[simp]
 theorem automorphismOrder_mk (t : PermutationTriple n) :
     (mk t).automorphismOrder = Nat.card t.automorphismGroup :=
@@ -98,14 +107,14 @@ namespace ConnectedIsoClass
 noncomputable def automorphismOrder (C : ConnectedIsoClass n) : ℕ :=
   C.forget.automorphismOrder
 
-/-- On the connected class of `t`, `automorphismOrder` evaluates to
-`Nat.card t.1.automorphismGroup`. -/
+/-- On the connected class of {lean}`t`, {name}`automorphismOrder` evaluates to
+{lean}`Nat.card t.1.automorphismGroup`. -/
 @[simp]
 theorem automorphismOrder_mk (t : ConnectedTriple n) :
     (mk t).automorphismOrder = Nat.card t.val.automorphismGroup := by
   rw [automorphismOrder, forget_mk, PermutationTriple.IsoClass.automorphismOrder_mk]
 
-/-- Forgetting connectedness preserves `automorphismOrder`. -/
+/-- Forgetting connectedness preserves {name}`automorphismOrder`. -/
 theorem automorphismOrder_forget (C : ConnectedIsoClass n) :
     C.forget.automorphismOrder = C.automorphismOrder :=
   (rfl)
@@ -114,20 +123,22 @@ theorem automorphismOrder_forget (C : ConnectedIsoClass n) :
 theorem automorphismOrder_pos (C : ConnectedIsoClass n) : 0 < C.automorphismOrder :=
   C.forget.automorphismOrder_pos
 
-/-- For a connected isomorphism class of degree `n`, the automorphism order divides `n`. -/
+/-- For a connected isomorphism class of degree {lean}`n`, the automorphism order divides {lean}`n`.
+-/
 theorem automorphismOrder_dvd (C : ConnectedIsoClass n) : C.automorphismOrder ∣ n := by
   obtain ⟨t, rfl⟩ := mk_surjective C
   rw [automorphismOrder_mk]
   exact t.val.card_automorphismGroup_dvd t.property.isPretransitive
 
 /-- Executable automorphism order of a connected isomorphism class, computed from
-`TauCeti.PermutationTriple.automorphismFinset`. -/
+{name}`TauCeti.PermutationTriple.automorphismFinset`. -/
 @[expose] def computedAutomorphismOrder (C : ConnectedIsoClass n) : ℕ :=
   Quotient.liftOn' C (fun t ↦ t.val.automorphismFinset.card) fun t t' h ↦ by
     obtain ⟨τ, rfl⟩ := h
     simp
 
-/-- On `ConnectedIsoClass.mk t`, `computedAutomorphismOrder` is `t.1.automorphismFinset.card`. -/
+/-- On {lean}`ConnectedIsoClass.mk t`, {name}`computedAutomorphismOrder` is
+{lean}`t.1.automorphismFinset.card`. -/
 theorem computedAutomorphismOrder_mk (t : ConnectedTriple n) :
     (mk t).computedAutomorphismOrder = t.val.automorphismFinset.card :=
   (rfl)
@@ -147,13 +158,14 @@ namespace MarkedIsoClass
 noncomputable def automorphismOrder (m : MarkedIsoClass n) : ℕ :=
   m.forget.automorphismOrder
 
-/-- On `MarkedIsoClass.mk t i`, `automorphismOrder` is `Nat.card t.1.automorphismGroup`. -/
+/-- On {lean}`MarkedIsoClass.mk t i`, {name}`automorphismOrder` is
+{lean}`Nat.card t.1.automorphismGroup`. -/
 @[simp]
 theorem automorphismOrder_mk (t : ConnectedTriple n) (i : Fin n) :
     (mk t i).automorphismOrder = Nat.card t.val.automorphismGroup := by
   rw [automorphismOrder, forget_mk, ConnectedIsoClass.automorphismOrder_mk]
 
-/-- Forgetting the marked sheet preserves `automorphismOrder`. -/
+/-- Forgetting the marked sheet preserves {name}`automorphismOrder`. -/
 theorem automorphismOrder_forget (m : MarkedIsoClass n) :
     m.forget.automorphismOrder = m.automorphismOrder :=
   (rfl)

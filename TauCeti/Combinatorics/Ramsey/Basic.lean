@@ -10,55 +10,65 @@ public import Mathlib.Combinatorics.SimpleGraph.Clique
 public import Mathlib.Data.Fin.VecNotation
 public import TauCeti.Combinatorics.SimpleGraph.Coloring.EdgeLabeling
 import Mathlib.Tactic.FinCases
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ramsey numbers of complete graphs
 
-For a type of colours `K` and a demand `f : K → ℕ`, the Ramsey property `RamseyProp f n` says that
-every colouring of the edges of the complete graph on `Fin n` with colours in `K` (a
-`SimpleGraph.TopEdgeLabeling (Fin n) K`) has, for some colour `k`, a set of `f k` vertices any two
-of which are joined by an edge of colour `k`, that is, an `f k`-clique of `C.labelGraph k`. The
-Ramsey number `ramseyNumber f` is the infimum in `ℕ` of the `n` with this property. The
-two-colour Ramsey number `R(s, t)` is `ramseyNumber ![s, t]`.
+For a type of colours $`K` and a demand $`f : K \to \mathbb{N}`, the Ramsey property
+{forward_lean (ns := TauCeti.RamseyProp)}`RamseyProp f n` says that every colouring of the edges of
+the complete graph on {forward_lean}`Fin n` with colours in $`K` (a
+{forward_lean}`SimpleGraph.TopEdgeLabeling (Fin n) K`) has, for some colour $`k`, a set of $`f(k)`
+vertices any two of which are joined by an edge of colour $`k`, that is, an $`f(k)`-clique of
+$`\operatorname{labelGraph}(C, k)`. The Ramsey number
+{forward_lean (ns := TauCeti.RamseyProp)}`ramseyNumber f` is the infimum in $`\mathbb{N}` of the
+$`n` with this property. The two-colour Ramsey number $`R(s, t)` is
+{forward_lean (ns := TauCeti.RamseyProp)}`ramseyNumber ![s, t]`.
 
 Sets of zero or one vertex count as monochromatic, so the degenerate values are fixed by the
-definition: for finitely many colours the number is `0` exactly when some demand is `0`
-(`TauCeti.ramseyNumber_eq_zero_iff`), `1` exactly when every demand is positive and one of them is
-`1` (`TauCeti.ramseyNumber_eq_one_iff`), `2` when there are no colours
-(`TauCeti.ramseyNumber_of_isEmpty`), the demand itself for one colour
-(`TauCeti.ramseyNumber_of_unique`), and `R(2, t) = t` (`TauCeti.ramseyNumber_two_left`).
+definition: for finitely many colours the number is $`0` exactly when some demand is $`0`
+({forward}`TauCeti.ramseyNumber_eq_zero_iff`), $`1` exactly when every demand is positive and one of
+them is $`1` ({forward}`TauCeti.ramseyNumber_eq_one_iff`), $`2` when there are no colours
+({forward}`TauCeti.ramseyNumber_of_isEmpty`), the demand itself for one colour
+({forward}`TauCeti.ramseyNumber_of_unique`), and $`R(2, t) = t`
+({forward}`TauCeti.ramseyNumber_two_left`).
 
 ## Main results
 
-* `TauCeti.RamseyProp.exists_isNClique_subset`: the property on `m` vertices gives a monochromatic
-  clique inside every set of at least `m` vertices of a coloured complete graph, on any vertex
-  type; in particular the property is upward closed (`TauCeti.RamseyProp.mono`).
-* `TauCeti.RamseyProp.exists_isNClique_of_le_encard_neighborSet`: for a complete-graph colouring,
-  a large enough neighbourhood in colour `k` extends the Ramsey property with the demand for
-  colour `k` lowered by one to a clique for the original demand.
-* `TauCeti.ramseyProp_succ_of_sum_lt`: the recursive step of Greenwood and Gleason, stated for the
-  property: if `RamseyProp (f − eₖ) (n k)` for each colour `k`, then `RamseyProp f (N + 1)` as soon
-  as `∑ₖ (n k − 1) < N`.
-* `TauCeti.ramseyProp_iff_ramseyNumber_le`: the finite Ramsey theorem. For finitely many colours,
-  `RamseyProp f n` holds exactly when `ramseyNumber f ≤ n`.
-* `TauCeti.lt_ramseyNumber_of_forall_cliqueFree`: a colouring without monochromatic cliques of the
-  demanded sizes bounds the Ramsey number from below; for two colours,
-  `TauCeti.lt_ramseyNumber_of_indepSetFree_of_cliqueFree` states this for a graph.
-* `TauCeti.ramseyNumber_comp_equiv`: relabelling the colours by a bijection does not change the
-  Ramsey number; in particular `R(s, t) = R(t, s)` (`TauCeti.ramseyNumber_comm`).
-* `TauCeti.ramseyNumber_subtype_ne_of_eq_two`: a colour with demand `2` can be dropped without
-  changing the Ramsey number.
-* `TauCeti.ramseyProp_iff_forall_isNIndepSet_or_isNClique`: for two colours, the property says that
-  every graph on `n` vertices has an independent set of `s` vertices or a clique of `t` vertices.
+* {forward}`TauCeti.RamseyProp.exists_isNClique_subset`: the property on $`m` vertices gives a
+  monochromatic clique inside every set of at least $`m` vertices of a coloured complete graph, on
+  any vertex type; in particular the property is upward closed ({forward}`TauCeti.RamseyProp.mono`).
+* {forward}`TauCeti.RamseyProp.exists_isNClique_of_le_encard_neighborSet`: for a complete-graph
+  colouring, a large enough neighbourhood in colour $`k` extends the Ramsey property with the demand
+  for colour $`k` lowered by one to a clique for the original demand.
+* {forward}`TauCeti.ramseyProp_succ_of_sum_lt`: the recursive step of Greenwood and Gleason, stated
+  for the property: if $`\operatorname{RamseyProp}(f - e_k, n(k))` for each colour $`k`, then
+  {forward_lean (ns := TauCeti.RamseyProp)}`RamseyProp f (N + 1)` as soon as
+  $`\sum_k (n(k) - 1) < N`.
+* {forward}`TauCeti.ramseyProp_iff_ramseyNumber_le`: the finite Ramsey theorem. For finitely many
+  colours, {forward_lean (ns := TauCeti.RamseyProp)}`RamseyProp f n` holds exactly when
+  {forward_lean (ns := TauCeti.RamseyProp)}`ramseyNumber f ≤ n`.
+* {forward}`TauCeti.lt_ramseyNumber_of_forall_cliqueFree`: a colouring without monochromatic cliques
+  of the demanded sizes bounds the Ramsey number from below; for two colours,
+  {forward}`TauCeti.lt_ramseyNumber_of_indepSetFree_of_cliqueFree` states this for a graph.
+* {forward}`TauCeti.ramseyNumber_comp_equiv`: relabelling the colours by a bijection does not change
+  the Ramsey number; in particular $`R(s, t) = R(t, s)` ({forward}`TauCeti.ramseyNumber_comm`).
+* {forward}`TauCeti.ramseyNumber_subtype_ne_of_eq_two`: a colour with demand $`2` can be dropped
+  without changing the Ramsey number.
+* {forward}`TauCeti.ramseyProp_iff_forall_isNIndepSet_or_isNClique`: for two colours, the property
+  says that every graph on $`n` vertices has an independent set of $`s` vertices or a clique of $`t`
+  vertices.
 
 ## References
 
-* R. E. Greenwood and A. M. Gleason, *Combinatorial relations and chromatic graphs*, Canadian
+* R. E. Greenwood and A. M. Gleason, _Combinatorial relations and chromatic graphs_, Canadian
   Journal of Mathematics 7 (1955), 1–7: the definition (§1), Theorem 2 and Corollary 2 for the
   recursive step and the existence of the numbers.
-* S. P. Radziszowski, *Small Ramsey numbers*, Electronic Journal of Combinatorics, Dynamic Survey
+* S. P. Radziszowski, _Small Ramsey numbers_, Electronic Journal of Combinatorics, Dynamic Survey
   DS1, §1.
-* R. Diestel, *Graph Theory*, Theorems 9.1.1 and 9.1.3.
+* R. Diestel, _Graph Theory_, Theorems 9.1.1 and 9.1.3.
 -/
 
 public section
@@ -69,9 +79,9 @@ namespace TauCeti
 
 variable {K K' : Type*} {f : K → ℕ} {m n : ℕ}
 
-/-- The Ramsey property `RamseyProp f n`: every colouring of the edges of the complete graph on `n`
-vertices with colours in `K` has, for some colour `k`, a set of `f k` vertices all of whose edges
-have colour `k`. -/
+/-- The Ramsey property {lean}`RamseyProp f n`: every colouring of the edges of the complete graph
+on {lean}`n` vertices with colours in {lean}`K` has, for some colour $`k`, a set of $`f(k)` vertices
+all of whose edges have colour $`k`. -/
 def RamseyProp (f : K → ℕ) (n : ℕ) : Prop :=
   ∀ C : TopEdgeLabeling (Fin n) K, ∃ k, ∃ s : Finset (Fin n), (C.labelGraph k).IsNClique (f k) s
 
@@ -80,9 +90,9 @@ theorem ramseyProp_iff : RamseyProp f n ↔ ∀ C : TopEdgeLabeling (Fin n) K,
     ∃ k, ∃ s : Finset (Fin n), (C.labelGraph k).IsNClique (f k) s :=
   Iff.rfl
 
-/-- The Ramsey number `R(f)`: the infimum in `ℕ` of the numbers of vertices with the Ramsey
-property. For finitely many colours it is the least such number, and the property holds exactly
-from it on (`ramseyProp_iff_ramseyNumber_le`). -/
+/-- The Ramsey number $`R(f)`: the infimum in $`\mathbb{N}` of the numbers of vertices with the
+Ramsey property. For finitely many colours it is the least such number, and the property holds
+exactly from it on ({forward}`ramseyProp_iff_ramseyNumber_le`). -/
 noncomputable def ramseyNumber (f : K → ℕ) : ℕ :=
   sInf {n | RamseyProp f n}
 
@@ -94,9 +104,9 @@ theorem ramseyNumber_def (f : K → ℕ) : ramseyNumber f = sInf {n | RamseyProp
 theorem RamseyProp.ramseyNumber_le (h : RamseyProp f n) : ramseyNumber f ≤ n :=
   Nat.sInf_le h
 
-/-- If the Ramsey property holds on `m` vertices, then in every colouring of the edges of a complete
-graph, every set of at least `m` vertices contains, for some colour `k`, a set of `f k` vertices all
-of whose edges have colour `k`. -/
+/-- If the Ramsey property holds on {lean}`m` vertices, then in every colouring of the edges of a
+complete graph, every set of at least {lean}`m` vertices contains, for some colour $`k`, a set of
+$`f(k)` vertices all of whose edges have colour $`k`. -/
 theorem RamseyProp.exists_isNClique_subset {V : Type*} (h : RamseyProp f m)
     (C : TopEdgeLabeling V K) {A : Finset V} (hA : m ≤ #A) :
     ∃ k, ∃ s ⊆ A, (C.labelGraph k).IsNClique (f k) s := by
@@ -109,19 +119,19 @@ theorem RamseyProp.exists_isNClique_subset {V : Type*} (h : RamseyProp f m)
   · rw [TopEdgeLabeling.labelGraph_pullback] at hs
     exact hs.map.mono (map_comap_le _ _)
 
-/-- If the Ramsey property holds on `m` vertices, then every colouring of the edges of a complete
-graph on at least `m` vertices has, for some colour `k`, a set of `f k` vertices all of whose edges
-have colour `k`. -/
+/-- If the Ramsey property holds on {lean}`m` vertices, then every colouring of the edges of a
+complete graph on at least {lean}`m` vertices has, for some colour $`k`, a set of $`f(k)` vertices
+all of whose edges have colour $`k`. -/
 theorem RamseyProp.exists_isNClique {V : Type*} [Fintype V] (h : RamseyProp f m)
     (C : TopEdgeLabeling V K) (hV : m ≤ Fintype.card V) :
     ∃ k, ∃ s : Finset V, (C.labelGraph k).IsNClique (f k) s :=
   let ⟨k, s, _, hs⟩ := h.exists_isNClique_subset C (A := univ) (by simpa using hV)
   ⟨k, s, hs⟩
 
-/-- In a colouring of a complete graph, suppose the neighbourhood of `v` in colour `k` has at
-least `m` vertices. If the Ramsey property on `m` vertices holds after lowering only the demand
-for colour `k` by one, then the colouring has a monochromatic clique meeting the original
-demand `f`. -/
+/-- In a colouring of a complete graph, suppose the neighbourhood of {lean}`v` in colour {lean}`k`
+has at least {lean}`m` vertices. If the Ramsey property on {lean}`m` vertices holds after lowering
+only the demand for colour {lean}`k` by one, then the colouring has a monochromatic clique meeting
+the original demand {lean}`f`. -/
 theorem RamseyProp.exists_isNClique_of_le_encard_neighborSet {V : Type*} [DecidableEq K]
     {k : K} (h : RamseyProp (Function.update f k (f k - 1)) m)
     (C : TopEdgeLabeling V K) {v : V} (hv : (m : ℕ∞) ≤ ((C.labelGraph k).neighborSet v).encard) :
@@ -147,18 +157,18 @@ theorem RamseyProp.exists_isNClique_of_le_encard_neighborSet {V : Type*} [Decida
 theorem RamseyProp.mono (h : RamseyProp f m) (hmn : m ≤ n) : RamseyProp f n := fun C ↦
   h.exists_isNClique C (by simpa using hmn)
 
-/-- A demand of `0` is met by the empty set, so the Ramsey property holds on any number of
+/-- A demand of $`0` is met by the empty set, so the Ramsey property holds on any number of
 vertices. -/
 theorem ramseyProp_of_eq_zero {k : K} (hk : f k = 0) : RamseyProp f n := fun _ ↦
   ⟨k, ∅, by simp [hk]⟩
 
-/-- The Ramsey property holds on no vertices exactly when some demand is `0`. -/
+/-- The Ramsey property holds on no vertices exactly when some demand is $`0`. -/
 theorem ramseyProp_zero_iff : RamseyProp f 0 ↔ ∃ k, f k = 0 := by
   refine ⟨fun h ↦ ?_, fun ⟨k, hk⟩ ↦ ramseyProp_of_eq_zero hk⟩
   obtain ⟨k, s, hs⟩ := h (EdgeLabeling.mk (fun x _ _ ↦ x.elim0) fun x ↦ x.elim0)
   exact ⟨k, by simpa [hs.card_eq] using s.card_le_univ⟩
 
-/-- The Ramsey property holds on one vertex exactly when some demand is at most `1`. -/
+/-- The Ramsey property holds on one vertex exactly when some demand is at most $`1`. -/
 theorem ramseyProp_one_iff : RamseyProp f 1 ↔ ∃ k, f k ≤ 1 := by
   constructor
   · intro h
@@ -171,9 +181,10 @@ theorem ramseyProp_one_iff : RamseyProp f 1 ↔ ∃ k, f k ≤ 1 := by
     · exact ⟨k, ∅, by simp [hk]⟩
     · exact ⟨k, {0}, by simp [hk]⟩
 
-/-- **The recursive step of Greenwood and Gleason**, for the Ramsey property. Suppose that for each
-colour `k`, the property holds on `n k` vertices for the demand `f − eₖ`, which lowers the demand of
-`k` by one. Then the property holds for `f` on `N + 1` vertices as soon as `∑ₖ (n k − 1) < N`. -/
+/-- *The recursive step of Greenwood and Gleason*, for the Ramsey property. Suppose that for each
+colour $`k`, the property holds on $`n(k)` vertices for the demand $`f - e_k`, which lowers the
+demand of $`k` by one. Then the property holds for {lean}`f` on $`N + 1` vertices as soon as
+$`\sum_k (n(k) - 1) < N`. -/
 theorem ramseyProp_succ_of_sum_lt [Fintype K] [DecidableEq K] {n : K → ℕ} {N : ℕ}
     (h : ∀ k, RamseyProp (Function.update f k (f k - 1)) (n k)) (hN : ∑ k, (n k - 1) < N) :
     RamseyProp f (N + 1) := by
@@ -184,7 +195,7 @@ theorem ramseyProp_succ_of_sum_lt [Fintype K] [DecidableEq K] {n : K → ℕ} {N
   rw [encard_neighborSet, ENat.natCast_le_natCast]
   omega
 
-/-- **Ramsey's theorem** for complete graphs, in finitely many colours: for every demand, the
+/-- *Ramsey's theorem* for complete graphs, in finitely many colours: for every demand, the
 Ramsey property holds on some number of vertices. -/
 theorem exists_ramseyProp [Finite K] (f : K → ℕ) : ∃ n, RamseyProp f n := by
   classical
@@ -209,28 +220,28 @@ theorem exists_ramseyProp [Finite K] (f : K → ℕ) : ∃ n, RamseyProp f n := 
     choose n hn using key
     exact ⟨_, ramseyProp_succ_of_sum_lt hn (Nat.lt_succ_self _)⟩
 
-/-- For finitely many colours, the Ramsey property holds on `ramseyNumber f` vertices. -/
+/-- For finitely many colours, the Ramsey property holds on {lean}`ramseyNumber f` vertices. -/
 theorem ramseyProp_ramseyNumber [Finite K] (f : K → ℕ) : RamseyProp f (ramseyNumber f) :=
   Nat.sInf_mem (s := {n | RamseyProp f n}) (exists_ramseyProp f)
 
-/-- **The finite Ramsey theorem** for complete graphs: for finitely many colours, the Ramsey
-property holds on `n` vertices exactly when `n` is at least the Ramsey number. So the Ramsey number
-is the least number of vertices with the property, and the property persists for all larger
+/-- *The finite Ramsey theorem* for complete graphs: for finitely many colours, the Ramsey property
+holds on {lean}`n` vertices exactly when {lean}`n` is at least the Ramsey number. So the Ramsey
+number is the least number of vertices with the property, and the property persists for all larger
 numbers. -/
 theorem ramseyProp_iff_ramseyNumber_le [Finite K] : RamseyProp f n ↔ ramseyNumber f ≤ n :=
   ⟨RamseyProp.ramseyNumber_le, (ramseyProp_ramseyNumber f).mono⟩
 
 /-- For finitely many colours, every colouring of the edges of a complete graph on at least
-`ramseyNumber f` vertices has, for some colour `k`, a set of `f k` vertices all of whose edges have
-colour `k`. -/
+{lean}`ramseyNumber f` vertices has, for some colour $`k`, a set of $`f(k)` vertices all of whose
+edges have colour $`k`. -/
 theorem exists_isNClique_of_ramseyNumber_le [Finite K] {V : Type*} [Fintype V]
     (C : TopEdgeLabeling V K) (hV : ramseyNumber f ≤ Fintype.card V) :
     ∃ k, ∃ s : Finset V, (C.labelGraph k).IsNClique (f k) s :=
   (ramseyProp_ramseyNumber f).exists_isNClique C hV
 
 /-- For finitely many colours, a colouring of the edges of a complete graph on a finite vertex type
-with no set of `f k` vertices all of whose edges have colour `k`, for any colour `k`, shows that
-the number of vertices is less than `ramseyNumber f`. -/
+with no set of $`f(k)` vertices all of whose edges have colour $`k`, for any colour $`k`, shows that
+the number of vertices is less than {lean}`ramseyNumber f`. -/
 theorem lt_ramseyNumber_of_forall_cliqueFree [Finite K] {V : Type*} [Fintype V]
     (C : TopEdgeLabeling V K) (hC : ∀ k, (C.labelGraph k).CliqueFree (f k)) :
     Fintype.card V < ramseyNumber f := by
@@ -238,7 +249,7 @@ theorem lt_ramseyNumber_of_forall_cliqueFree [Finite K] {V : Type*} [Fintype V]
   obtain ⟨k, s, hs⟩ := exists_isNClique_of_ramseyNumber_le C h
   exact hC k s hs
 
-/-- For finitely many colours, the Ramsey number is `0` exactly when some demand is `0`. -/
+/-- For finitely many colours, the Ramsey number is $`0` exactly when some demand is $`0`. -/
 theorem ramseyNumber_eq_zero_iff [Finite K] : ramseyNumber f = 0 ↔ ∃ k, f k = 0 := by
   rw [← Nat.le_zero, ← ramseyProp_iff_ramseyNumber_le, ramseyProp_zero_iff]
 
@@ -248,13 +259,13 @@ theorem ramseyNumber_pos_iff [Finite K] : 0 < ramseyNumber f ↔ ∀ k, 0 < f k 
   rw [Nat.pos_iff_ne_zero, ne_eq, ramseyNumber_eq_zero_iff]
   simp only [not_exists, Nat.pos_iff_ne_zero]
 
-/-- For finitely many colours, the Ramsey number is at most `1` exactly when some demand is at
-most `1`. -/
+/-- For finitely many colours, the Ramsey number is at most $`1` exactly when some demand is at
+most $`1`. -/
 theorem ramseyNumber_le_one_iff [Finite K] : ramseyNumber f ≤ 1 ↔ ∃ k, f k ≤ 1 := by
   rw [← ramseyProp_iff_ramseyNumber_le, ramseyProp_one_iff]
 
-/-- For finitely many colours, the Ramsey number is `1` exactly when every demand is positive and
-some demand is `1`. -/
+/-- For finitely many colours, the Ramsey number is $`1` exactly when every demand is positive and
+some demand is $`1`. -/
 theorem ramseyNumber_eq_one_iff [Finite K] :
     ramseyNumber f = 1 ↔ (∀ k, f k ≠ 0) ∧ ∃ k, f k = 1 := by
   constructor
@@ -269,7 +280,7 @@ theorem ramseyNumber_eq_one_iff [Finite K] :
       h0 j hj
     omega
 
-/-- With no colours the Ramsey number is `2`. -/
+/-- With no colours the Ramsey number is $`2`. -/
 @[simp]
 theorem ramseyNumber_of_isEmpty [IsEmpty K] (f : K → ℕ) : ramseyNumber f = 2 := by
   refine le_antisymm (RamseyProp.ramseyNumber_le fun C ↦ isEmptyElim (C.get 0 1 (by simp))) ?_
@@ -312,15 +323,15 @@ theorem ramseyNumber_comp_equiv (f : K → ℕ) (e : K' ≃ K) :
     ramseyNumber (f ∘ e) = ramseyNumber f := by
   simp only [ramseyNumber, ramseyProp_comp_equiv]
 
-/-- The two-colour Ramsey number is symmetric: `R(s, t) = R(t, s)`. -/
+/-- The two-colour Ramsey number is symmetric: $`R(s, t) = R(t, s)`. -/
 theorem ramseyNumber_comm (s t : ℕ) : ramseyNumber ![s, t] = ramseyNumber ![t, s] := by
   rw [← ramseyNumber_comp_equiv ![s, t] (Equiv.swap 0 1)]
   congr 1
   ext i
   fin_cases i <;> simp
 
-/-- A colour with demand `2` can be dropped from the Ramsey property: the property for the remaining
-colours, with their demands, holds on the same numbers of vertices. -/
+/-- A colour with demand $`2` can be dropped from the Ramsey property: the property for the
+remaining colours, with their demands, holds on the same numbers of vertices. -/
 theorem ramseyProp_subtype_ne_iff_of_eq_two {k : K} (hk : f k = 2) :
     RamseyProp (fun j : {j // j ≠ k} ↦ f j) n ↔ RamseyProp f n := by
   constructor
@@ -350,15 +361,15 @@ theorem ramseyProp_subtype_ne_iff_of_eq_two {k : K} (hk : f k = 2) :
     · refine ⟨⟨j, hj⟩, s, ?_⟩
       rwa [← C.labelGraph_compRight_of_injective Subtype.val_injective]
 
-/-- A colour with demand `2` can be dropped without changing the Ramsey number; for instance
-`R(2, s, t) = R(s, t)`. -/
+/-- A colour with demand $`2` can be dropped without changing the Ramsey number; for instance
+$`R(2, s, t) = R(s, t)`. -/
 theorem ramseyNumber_subtype_ne_of_eq_two {k : K} (hk : f k = 2) :
     ramseyNumber (fun j : {j // j ≠ k} ↦ f j) = ramseyNumber f := by
   simp only [ramseyNumber, ramseyProp_subtype_ne_iff_of_eq_two hk]
 
-/-- For two colours, the Ramsey property says that every simple graph on `n` vertices has an
-independent set of `s` vertices or a clique of `t` vertices: colour `0` is a non-edge and colour
-`1` an edge. -/
+/-- For two colours, the Ramsey property says that every simple graph on {lean}`n` vertices has an
+independent set of {lean}`s` vertices or a clique of {lean}`t` vertices: colour $`0` is a non-edge
+and colour $`1` an edge. -/
 theorem ramseyProp_iff_forall_isNIndepSet_or_isNClique {s t : ℕ} :
     RamseyProp ![s, t] n ↔
       ∀ G : SimpleGraph (Fin n), (∃ u, G.IsNIndepSet s u) ∨ ∃ u, G.IsNClique t u := by
@@ -374,9 +385,9 @@ theorem ramseyProp_iff_forall_isNIndepSet_or_isNClique {s t : ℕ} :
     · exact ⟨0, u, by simpa [C.labelGraph_zero_eq_compl] using hu⟩
     · exact ⟨1, u, by simpa using hu⟩
 
-/-- A graph on a finite vertex type with no independent set of `s` vertices and no clique of `t`
-vertices shows that the number of vertices is less than `R(s, t)`: colour its non-edges `0` and
-its edges `1`. -/
+/-- A graph on a finite vertex type with no independent set of {lean}`s` vertices and no clique of
+{lean}`t` vertices shows that the number of vertices is less than $`R(s, t)`: colour its non-edges
+$`0` and its edges $`1`. -/
 theorem lt_ramseyNumber_of_indepSetFree_of_cliqueFree {V : Type*} [Fintype V]
     {G : SimpleGraph V} {s t : ℕ} (hs : G.IndepSetFree s) (ht : G.CliqueFree t) :
     Fintype.card V < ramseyNumber ![s, t] := by
@@ -385,7 +396,7 @@ theorem lt_ramseyNumber_of_indepSetFree_of_cliqueFree {V : Type*} [Fintype V]
   · exact fun u hu ↦ hs u (by simpa using hu)
   · exact fun u hu ↦ ht u (by simpa using hu)
 
-/-- The Ramsey property for the two-colour demand `(2, t)` holds exactly on at least `t`
+/-- The Ramsey property for the two-colour demand $`(2, t)` holds exactly on at least {lean}`t`
 vertices. -/
 theorem ramseyProp_two_left_iff {t : ℕ} : RamseyProp ![2, t] n ↔ t ≤ n := by
   rw [ramseyProp_iff_forall_isNIndepSet_or_isNClique]
@@ -404,13 +415,13 @@ theorem ramseyProp_two_left_iff {t : ℕ} : RamseyProp ![2, t] n ↔ t ≤ n := 
       obtain ⟨u, -, hu⟩ := exists_subset_card_eq (s := (univ : Finset (Fin n))) (by simpa using ht)
       exact .inr ⟨u, ⟨fun x _ y _ hxy ↦ hG x y hxy, hu⟩⟩
 
-/-- `R(2, t) = t`. -/
+/-- $`R(2, t) = t`. -/
 @[simp]
 theorem ramseyNumber_two_left (t : ℕ) : ramseyNumber ![2, t] = t :=
   le_antisymm (ramseyProp_two_left_iff.2 le_rfl).ramseyNumber_le
     (ramseyProp_two_left_iff.1 (ramseyProp_ramseyNumber _))
 
-/-- `R(s, 2) = s`. -/
+/-- $`R(s, 2) = s`. -/
 @[simp]
 theorem ramseyNumber_two_right (s : ℕ) : ramseyNumber ![s, 2] = s := by
   rw [ramseyNumber_comm, ramseyNumber_two_left]

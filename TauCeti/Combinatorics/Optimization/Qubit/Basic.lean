@@ -15,61 +15,71 @@ import Mathlib.Analysis.SpecialFunctions.Exponential
 import Mathlib.LinearAlgebra.Eigenspace.Matrix
 import TauCeti.LinearAlgebra.Eigenspace.DiagonalBasis
 import TauCeti.LinearAlgebra.Matrix.Hermitian.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Diagonal Hamiltonians and Pauli operators on qubits
 
-The state space of a register of qubits indexed by a finite type `ι` is `(ι → Bool) → ℂ`: a
-vector assigns an amplitude to each configuration `x : ι → Bool`, and the basis state of `x` is
-`Pi.single x 1`. Operators are complex matrices indexed by configurations.
+The state space of a register of qubits indexed by a finite type $`\iota` is
+{forward_lean}`(ι → Bool) → ℂ`: a vector assigns an amplitude to each configuration
+{forward_lean}`(x : ι → Bool)`, and the basis state of $`x` is {name}`Pi.single` at $`x` with value
+$`1`. Operators are complex matrices indexed by configurations.
 
-A real cost function `C : (ι → Bool) → ℝ` becomes an operator through its **diagonal
-Hamiltonian** `TauCeti.diagHam C`, the diagonal matrix with entries `C x`. The map
-`C ↦ diagHam C` is an injective homomorphism of real algebras whose values are Hermitian, so the
-algebra of cost functions sits inside the operators as the diagonal matrices. Its spectrum is the
-range of `C`, the eigenspace of a value `c` is spanned by the basis states of the configurations
-with cost `c`, and in particular the lowest eigenspace is spanned by the minimizers of `C`, and
-it is one-dimensional exactly when the minimizer is unique. Its exponential is diagonal with
-entries `exp (z * C x)`.
+A real cost function {forward_lean}`(C : (ι → Bool) → ℝ)` becomes an operator through its *diagonal
+Hamiltonian* {forward}`TauCeti.diagHam` $`C`, the diagonal matrix with entries $`C(x)`. The map
+$`C \mapsto \operatorname{diagHam}(C)` is an injective homomorphism of real algebras whose values
+are Hermitian, so the algebra of cost functions sits inside the operators as the diagonal matrices.
+Its spectrum is the range of $`C`, the eigenspace of a value $`c` is spanned by the basis states of
+the configurations with cost $`c`, and in particular the lowest eigenspace is spanned by the
+minimizers of $`C`, and it is one-dimensional exactly when the minimizer is unique. Its exponential
+is diagonal with entries $`\exp(z \cdot C(x))`.
 
-The Pauli operator `Z` on qubit `i` is the diagonal Hamiltonian `TauCeti.pauliZ i` of the spin
-`spin x i`, and the Pauli operator `X` on qubit `i` is the permutation matrix `TauCeti.pauliX i`
-of the bit flip `TauCeti.bitFlip i`. Through the algebra homomorphism, the diagonal Hamiltonian of
-the Ising energy `ising J h` is `∑ i, ∑ j, J i j • Z_i Z_j + ∑ i, h i • Z_i`, and that of the cut
-weight of a symmetric weight matrix `w` is `∑ i, ∑ j, (w i j / 4) • (1 - Z_i Z_j)`. Conjugating a
-diagonal Hamiltonian by `X_i` composes the cost function with the flip of bit `i`; this gives the
-relations `X_i² = Z_i² = 1`, `X_i Z_i = -Z_i X_i`, and the commutation of operators on distinct
-qubits.
+The Pauli operator $`Z` on qubit $`i` is the diagonal Hamiltonian {forward}`TauCeti.pauliZ` $`i` of
+the spin {forward_lean (ns := TauCeti)}`spin x i`, and the Pauli operator $`X` on qubit $`i` is the
+permutation matrix {forward}`TauCeti.pauliX` $`i` of the bit flip {forward}`TauCeti.bitFlip` $`i`.
+Through the algebra homomorphism, the diagonal Hamiltonian of the Ising energy
+$`\operatorname{ising}(J, h)` is $`\sum_i \sum_j J(i, j) \cdot Z_i Z_j + \sum_i h(i) \cdot Z_i`, and
+that of the cut weight of a symmetric weight matrix $`w` is
+$`\sum_i \sum_j \frac{w(i, j)}{4} \cdot (1 - Z_i Z_j)`. Conjugating a diagonal Hamiltonian by $`X_i`
+composes the cost function with the flip of bit $`i`; this gives the relations $`X_i^2 = Z_i^2 = 1`,
+$`X_i Z_i = -Z_i X_i`, and the commutation of operators on distinct qubits.
 
 ## Main definitions
 
-* `TauCeti.diagHam`: the diagonal Hamiltonian, as a homomorphism of real algebras.
-* `TauCeti.pauliZ i`, `TauCeti.pauliX i`: the Pauli operators `Z` and `X` on qubit `i`.
+* {forward}`TauCeti.diagHam`: the diagonal Hamiltonian, as a homomorphism of real algebras.
+* {forward}`TauCeti.pauliZ` $`i`, {forward}`TauCeti.pauliX` $`i`: the Pauli operators $`Z` and $`X`
+  on qubit $`i`.
 
 ## Main results
 
-* `TauCeti.diagHam_injective`, `TauCeti.isHermitian_diagHam`: `diagHam` is injective with
-  Hermitian values.
-* `TauCeti.diagHam_ising`, `Matrix.IsSymm.diagHam_cutWeight`: the diagonal Hamiltonians of Ising
-  energies and of symmetric cut weights in terms of the Pauli operators `Z`.
-* `TauCeti.spectrum_diagHam`: the real spectrum of `diagHam C` is the range of `C`.
-* `TauCeti.hasEigenvector_diagHam`: the basis state of `x` is an eigenvector of `diagHam C` with
-  eigenvalue `C x`.
-* `TauCeti.eigenspace_diagHam`, `TauCeti.finrank_eigenspace_diagHam`: the eigenspace of a value
-  `c` is spanned by the basis states of the configurations of cost `c`, and its dimension is
-  their number.
-* `TauCeti.eigenspace_diagHam_of_isLeast`, `TauCeti.finrank_eigenspace_diagHam_eq_one_iff`: the
-  lowest eigenspace is spanned by the basis states of the minimizers of `C`, and has dimension one
-  exactly when the minimizer is unique.
-* `TauCeti.exp_smul_diagHam`: `exp (z • diagHam C)` is diagonal with entries `exp (z * C x)`.
-* `TauCeti.pauliX_mul_diagHam`: `X_i * diagHam C = diagHam (C ∘ bitFlip i) * X_i`.
-* `TauCeti.pauliX_mul_self`, `TauCeti.pauliZ_mul_self`, `TauCeti.pauliX_mul_pauliZ_self`,
-  `TauCeti.commute_pauliX`, `TauCeti.commute_pauliZ`, `TauCeti.commute_pauliX_pauliZ`: the Pauli
-  relations.
+* {forward}`TauCeti.diagHam_injective`, {forward}`TauCeti.isHermitian_diagHam`:
+  {forward (full := TauCeti.diagHam)}`diagHam` is injective with Hermitian values.
+* {forward}`TauCeti.diagHam_ising`, {forward}`Matrix.IsSymm.diagHam_cutWeight`: the diagonal
+  Hamiltonians of Ising energies and of symmetric cut weights in terms of the Pauli operators $`Z`.
+* {forward}`TauCeti.spectrum_diagHam`: the real spectrum of $`\operatorname{diagHam}(C)` is the
+  range of $`C`.
+* {forward}`TauCeti.hasEigenvector_diagHam`: the basis state of $`x` is an eigenvector of
+  $`\operatorname{diagHam}(C)` with eigenvalue $`C(x)`.
+* {forward}`TauCeti.eigenspace_diagHam`, {forward}`TauCeti.finrank_eigenspace_diagHam`: the
+  eigenspace of a value $`c` is spanned by the basis states of the configurations of cost $`c`, and
+  its dimension is their number.
+* {forward}`TauCeti.eigenspace_diagHam_of_isLeast`,
+  {forward}`TauCeti.finrank_eigenspace_diagHam_eq_one_iff`: the lowest eigenspace is spanned by the
+  basis states of the minimizers of $`C`, and has dimension one exactly when the minimizer is
+  unique.
+* {forward}`TauCeti.exp_smul_diagHam`: $`\exp(z \cdot \operatorname{diagHam}(C))` is diagonal with
+  entries $`\exp(z \cdot C(x))`.
+* {forward}`TauCeti.pauliX_mul_diagHam`:
+  $`X_i \cdot \operatorname{diagHam}(C) = \operatorname{diagHam}(C \circ \operatorname{bitFlip}(i)) \cdot X_i`.
+* {forward}`TauCeti.pauliX_mul_self`, {forward}`TauCeti.pauliZ_mul_self`,
+  {forward}`TauCeti.pauliX_mul_pauliZ_self`, {forward}`TauCeti.commute_pauliX`,
+  {forward}`TauCeti.commute_pauliZ`, {forward}`TauCeti.commute_pauliX_pauliZ`: the Pauli relations.
 
 ## References
 
-* A. Lucas, *Ising formulations of many NP problems*, Front. Phys. **2** (2014), 5,
+* A. Lucas, _Ising formulations of many NP problems_, Front. Phys. *2* (2014), 5,
   arXiv:1302.5843, §1.1, equation (4).
 -/
 
@@ -87,9 +97,9 @@ variable {ι : Type*}
 
 variable [Fintype ι] [DecidableEq ι]
 
-/-- The **diagonal Hamiltonian** of a real cost function `C` on the configurations of the qubits
-`ι`: the complex diagonal matrix with entry `C x` at the basis state of `x`. It is a homomorphism
-of real algebras from the cost functions to the operators on the qubits. -/
+/-- The *diagonal Hamiltonian* of a real cost function $`C` on the configurations of the qubits
+{lean}`ι`: the complex diagonal matrix with entry $`C(x)` at the basis state of $`x`. It is a
+homomorphism of real algebras from the cost functions to the operators on the qubits. -/
 def diagHam : ((ι → Bool) → ℝ) →ₐ[ℝ] Matrix (ι → Bool) (ι → Bool) ℂ :=
   (diagonalAlgHom ℝ).comp ((Algebra.ofId ℝ ℂ).compLeft (ι → Bool))
 
@@ -134,10 +144,11 @@ theorem isHermitian_diagHam (C : (ι → Bool) → ℝ) : (diagHam C).IsHermitia
 theorem commute_diagHam (C D : (ι → Bool) → ℝ) : Commute (diagHam C) (diagHam D) :=
   (Commute.all C D).map diagHam
 
-/-! ### The Pauli operator `Z` -/
+/-! ### The Pauli operator $`Z` -/
 
-/-- The **Pauli operator `Z`** on qubit `i`: the diagonal Hamiltonian of the spin of bit `i`, with
-eigenvalue `1` on the basis states where bit `i` is `false` and `-1` where it is `true`. -/
+/-- The *Pauli operator $`Z`* on qubit {lean}`i`: the diagonal Hamiltonian of the spin of bit
+{lean}`i`, with eigenvalue $`1` on the basis states where bit {lean}`i` is {name}`false` and $`-1`
+where it is {name}`true`. -/
 def pauliZ (i : ι) : Matrix (ι → Bool) (ι → Bool) ℂ :=
   diagHam fun x ↦ spin x i
 
@@ -159,7 +170,7 @@ theorem pauliZ_apply_of_ne (i : ι) {x y : ι → Bool} (h : x ≠ y) : pauliZ i
 theorem isHermitian_pauliZ (i : ι) : (pauliZ i).IsHermitian :=
   isHermitian_diagHam _
 
-/-- The square of the Pauli operator `Z` on any qubit is the identity. -/
+/-- The square of the Pauli operator $`Z` on any qubit is the identity. -/
 @[simp]
 theorem pauliZ_mul_self (i : ι) : pauliZ i * pauliZ i = 1 := by
   rw [pauliZ_def, ← map_mul, ← map_one diagHam]
@@ -167,11 +178,11 @@ theorem pauliZ_mul_self (i : ι) : pauliZ i * pauliZ i = 1 := by
   ext x
   simp
 
-/-- Pauli operators `Z` on any two qubits commute. -/
+/-- Pauli operators $`Z` on any two qubits commute. -/
 theorem commute_pauliZ (i j : ι) : Commute (pauliZ i) (pauliZ j) :=
   commute_diagHam _ _
 
-/-- The diagonal Hamiltonian of the bit `i` is `(1 - Z_i) / 2`. -/
+/-- The diagonal Hamiltonian of the bit {lean}`i` is $`(1 - Z_i) / 2`. -/
 theorem diagHam_bit (i : ι) : diagHam (fun x ↦ bit x i) = (1 / 2 : ℝ) • (1 - pauliZ i) := by
   have : (fun x ↦ bit x i) = (1 / 2 : ℝ) • (1 - fun x : ι → Bool ↦ spin x i) := by
     ext x
@@ -179,8 +190,8 @@ theorem diagHam_bit (i : ι) : diagHam (fun x ↦ bit x i) = (1 / 2 : ℝ) • (
     ring
   rw [this, map_smul, map_sub, map_one, pauliZ_def]
 
-/-- The diagonal Hamiltonian of the Ising energy `ising J h` is
-`∑ i, ∑ j, J i j • Z_i Z_j + ∑ i, h i • Z_i`. -/
+/-- The diagonal Hamiltonian of the Ising energy {lean}`ising J h` is
+$`\sum_i \sum_j J(i, j) \cdot Z_i Z_j + \sum_i h(i) \cdot Z_i`. -/
 theorem diagHam_ising (J : Matrix ι ι ℝ) (h : ι → ℝ) :
     diagHam (ising J h) =
       ∑ i, ∑ j, J i j • (pauliZ i * pauliZ j) + ∑ i, h i • pauliZ i := by
@@ -198,8 +209,8 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
 open TauCeti
 
-/-- For a symmetric weight matrix `w`, the diagonal Hamiltonian of the cut weight is
-`∑ i, ∑ j, (w i j / 4) • (1 - Z_i Z_j)`. -/
+/-- For a symmetric weight matrix {lean}`w`, the diagonal Hamiltonian of the cut weight is
+$`\sum_i \sum_j \frac{w(i, j)}{4} \cdot (1 - Z_i Z_j)`. -/
 theorem diagHam_cutWeight {w : Matrix ι ι ℝ} (hw : w.IsSymm) :
     diagHam (cutWeight w) = ∑ i, ∑ j, (w i j / 4) • (1 - pauliZ i * pauliZ j) := by
   have : cutWeight w = (fun _ ↦ (∑ i, ∑ j, w i j) / 4) - ising ((1 / 4 : ℝ) • w) 0 := by
@@ -223,36 +234,37 @@ theorem spectrum_diagHam (C : (ι → Bool) → ℝ) : spectrum ℝ (diagHam C) 
   ext c
   simp
 
-/-- The basis state of `x` is an eigenvector of `diagHam C` with eigenvalue `C x`. -/
+/-- The basis state of {lean}`x` is an eigenvector of {lean}`diagHam C` with eigenvalue {lean}`C x`.
+-/
 theorem hasEigenvector_diagHam (C : (ι → Bool) → ℝ) (x : ι → Bool) :
     End.HasEigenvector (diagHam C).mulVecLin (C x : ℂ) (Pi.single x 1) := by
   rw [diagHam_eq_diagonal]
   exact hasEigenvector_mulVecLin_diagonal _ x
 
-/-- `hasEigenvector_diagHam` as an equation for the standard basis. -/
+/-- {name}`hasEigenvector_diagHam` as an equation for the standard basis. -/
 private theorem diagHam_mulVecLin_basisFun (C : (ι → Bool) → ℝ) (x : ι → Bool) :
     (diagHam C).mulVecLin (Pi.basisFun ℂ (ι → Bool) x) =
       (C x : ℂ) • Pi.basisFun ℂ (ι → Bool) x := by
   rw [Pi.basisFun_apply]
   exact (hasEigenvector_diagHam C x).apply_eq_smul
 
-/-- The eigenspace of a diagonal Hamiltonian for the value `c` is spanned by the basis states of
-the configurations of cost `c`. -/
+/-- The eigenspace of a diagonal Hamiltonian for the value {lean}`c` is spanned by the basis states
+of the configurations of cost {lean}`c`. -/
 theorem eigenspace_diagHam (C : (ι → Bool) → ℝ) (c : ℝ) :
     End.eigenspace (diagHam C).mulVecLin (c : ℂ) =
       Submodule.span ℂ (Pi.basisFun ℂ (ι → Bool) '' {x | C x = c}) := by
   simpa using (Pi.basisFun ℂ (ι → Bool)).eigenspace_eq_span_image
     (diagHam_mulVecLin_basisFun C) (c : ℂ)
 
-/-- The eigenspace of a diagonal Hamiltonian for the value `c` has dimension the number of
-configurations of cost `c`. -/
+/-- The eigenspace of a diagonal Hamiltonian for the value {lean}`c` has dimension the number of
+configurations of cost {lean}`c`. -/
 theorem finrank_eigenspace_diagHam (C : (ι → Bool) → ℝ) (c : ℝ) :
     finrank ℂ (End.eigenspace (diagHam C).mulVecLin (c : ℂ)) = Nat.card {x // C x = c} := by
   rw [(Pi.basisFun ℂ (ι → Bool)).finrank_eigenspace_eq_card (diagHam_mulVecLin_basisFun C)]
   exact Nat.card_congr (Equiv.subtypeEquivRight fun x ↦ Complex.ofReal_inj)
 
-/-- The configurations whose cost is the least eigenvalue of `diagHam C` are the minimizers of
-`C`. -/
+/-- The configurations whose cost is the least eigenvalue of {lean}`diagHam C` are the minimizers of
+{lean}`C`. -/
 private theorem setOf_eq_isMinOn_of_isLeast {C : (ι → Bool) → ℝ} {c : ℝ}
     (hc : IsLeast (spectrum ℝ (diagHam C)) c) :
     {x | C x = c} = {x | IsMinOn C Set.univ x} := by
@@ -285,18 +297,18 @@ theorem finrank_eigenspace_diagHam_eq_one_iff {C : (ι → Bool) → ℝ} {c : �
   · rintro ⟨x, hx, h⟩
     exact ⟨⟨x, (hset x).mpr hx⟩, fun y ↦ Subtype.ext (h y ((hset y).mp y.property))⟩
 
-/-- The exponential of a complex multiple `z • diagHam C` of a diagonal Hamiltonian is the
-diagonal matrix with entries `exp (z * C x)`; for `z = -(γ * I)` with real `γ`, these are the
-phases `exp (-(γ * C x) * I)`. -/
+/-- The exponential of a complex multiple {lean}`z • diagHam C` of a diagonal Hamiltonian is the
+diagonal matrix with entries $`\exp(z \cdot C(x))`; for $`z = -(\gamma \cdot I)` with real
+$`\gamma`, these are the phases $`\exp(-(\gamma \cdot C(x)) \cdot I)`. -/
 theorem exp_smul_diagHam (z : ℂ) (C : (ι → Bool) → ℝ) :
     NormedSpace.exp (z • diagHam C) = diagonal fun x ↦ Complex.exp (z * C x) := by
   rw [diagHam_eq_diagonal, ← diagonal_smul, exp_diagonal]
   simp [Pi.exp_def, Complex.exp_eq_exp_ℂ]
 
-/-! ### The Pauli operator `X` -/
+/-! ### The Pauli operator $`X` -/
 
-/-- The **Pauli operator `X`** on qubit `i`: the permutation matrix of the flip of bit `i`, which
-exchanges the basis states of `x` and `bitFlip i x`. -/
+/-- The *Pauli operator $`X`* on qubit {lean}`i`: the permutation matrix of the flip of bit
+{lean}`i`, which exchanges the basis states of $`x` and $`\operatorname{bitFlip}(i, x)`. -/
 def pauliX (i : ι) : Matrix (ι → Bool) (ι → Bool) ℂ :=
   (bitFlip i).permMatrix ℂ
 
@@ -314,18 +326,18 @@ theorem pauliX_mulVec (i : ι) (v : (ι → Bool) → ℂ) : pauliX i *ᵥ v = v
 theorem isHermitian_pauliX (i : ι) : (pauliX i).IsHermitian := by
   rw [IsHermitian, pauliX_def, conjTranspose_permMatrix, Equiv.Perm.inv_def, bitFlip_symm]
 
-/-- The square of the Pauli operator `X` on any qubit is the identity. -/
+/-- The square of the Pauli operator $`X` on any qubit is the identity. -/
 @[simp]
 theorem pauliX_mul_self (i : ι) : pauliX i * pauliX i = 1 := by
   rw [pauliX_def, ← permMatrix_mul, bitFlip_mul_self, permMatrix_one]
 
-/-- Pauli operators `X` on any two qubits commute. -/
+/-- Pauli operators $`X` on any two qubits commute. -/
 theorem commute_pauliX (i j : ι) : Commute (pauliX i) (pauliX j) := by
   rw [Commute, SemiconjBy, pauliX_def, pauliX_def, ← permMatrix_mul, ← permMatrix_mul,
     (commute_bitFlip i j).eq]
 
-/-- Moving a diagonal Hamiltonian past the Pauli operator `X` on qubit `i` composes the cost
-function with the flip of bit `i`. -/
+/-- Moving a diagonal Hamiltonian past the Pauli operator $`X` on qubit {lean}`i` composes the cost
+function with the flip of bit {lean}`i`. -/
 theorem pauliX_mul_diagHam (i : ι) (C : (ι → Bool) → ℝ) :
     pauliX i * diagHam C = diagHam (C ∘ bitFlip i) * pauliX i := by
   ext x y
@@ -334,14 +346,14 @@ theorem pauliX_mul_diagHam (i : ι) (C : (ι → Bool) → ℝ) :
   · simp [← h]
   · simp
 
-/-- The Pauli operators `X` and `Z` on the same qubit anticommute. -/
+/-- The Pauli operators $`X` and $`Z` on the same qubit anticommute. -/
 theorem pauliX_mul_pauliZ_self (i : ι) : pauliX i * pauliZ i = -(pauliZ i * pauliX i) := by
   rw [pauliZ_def, pauliX_mul_diagHam, ← neg_mul, ← map_neg]
   congr 2
   ext x
   simp
 
-/-- The Pauli operators `X` and `Z` on distinct qubits commute. -/
+/-- The Pauli operators $`X` and $`Z` on distinct qubits commute. -/
 theorem commute_pauliX_pauliZ {i j : ι} (h : i ≠ j) : Commute (pauliX i) (pauliZ j) := by
   rw [Commute, SemiconjBy, pauliZ_def, pauliX_mul_diagHam]
   congr 2

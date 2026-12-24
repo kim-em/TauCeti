@@ -8,66 +8,77 @@ module
 public import TauCeti.Combinatorics.PlanarMatching.Associativity
 public import TauCeti.Combinatorics.PlanarMatching.HalfDiagram.Glue
 import all TauCeti.Combinatorics.PlanarMatching.Glue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The through-strand factorization of Temperley–Lieb diagrams
 
-A Temperley–Lieb diagram `f : n → m` with `f.through = m` has every top point on a through strand;
-its strands look like a surjection from the bottom points onto the top points, and it is called
-*string-surjective*. Dually, `g : m → p` with `g.through = m` has every bottom point on a through
-strand and is called *string-injective*.
+A Temperley–Lieb diagram $`f : n \to m` with
+{forward_lean (ns := TauCeti)}`(f : TLDiagram n m).through = m` has every top point on a through
+strand; its strands look like a surjection from the bottom points onto the top points, and it is
+called _string-surjective_. Dually, $`g : m \to p` with
+{forward_lean (ns := TauCeti)}`(g : TLDiagram m p).through = m` has every bottom point on a through
+strand and is called _string-injective_.
 
 Composing with a string-surjective diagram on the bottom changes nothing at the top: if
-`f.through = m` then `f ≫ g` has the top half-diagram of `g`, hence the same number of through
-strands (`TauCeti.TLDiagram.topHalf_comp_val_of_through_eq_left`), and closes no new circle
-(`TauCeti.TLDiagram.circles_comp_of_through_eq_left`). Dually, composing with a string-injective
-diagram on top keeps the bottom half-diagram and closes no new circle
-(`TauCeti.TLDiagram.bottomHalf_comp_val_of_through_eq_right`). In particular string-surjective
-diagrams are closed under composition, and so are string-injective ones.
+{forward_lean (ns := TauCeti)}`(f : TLDiagram n m).through = m` then $`f \gg g` has the top
+half-diagram of $`g`, hence the same number of through strands
+({forward}`TauCeti.TLDiagram.topHalf_comp_val_of_through_eq_left`), and closes no new circle
+({forward}`TauCeti.TLDiagram.circles_comp_of_through_eq_left`). Dually, composing with a
+string-injective diagram on top keeps the bottom half-diagram and closes no new circle
+({forward}`TauCeti.TLDiagram.bottomHalf_comp_val_of_through_eq_right`). In particular
+string-surjective diagrams are closed under composition, and so are string-injective ones.
 
-Every diagram `D : n → m` with `k = D.through` through strands factors as
-`D = D.surjFactor ≫ D.injFactor` through `k` points: the string-surjective factor
-`D.surjFactor : n → k` keeps the caps of `D` along the bottom and its closed circles, and the
-string-injective factor `D.injFactor : k → m` keeps the cups of `D` along the top and has no
-circles. A factorization through `k` points into a string-surjective and a string-injective
-diagram is unique once the circles of the second factor are fixed
-(`TauCeti.TLDiagram.comp_eq_comp_iff_of_through_eq`). For a composite `D₁ ≫ D₂`, the factorization
-is computed from those of `D₁` and `D₂` by factoring the middle composite
-`D₁.injFactor ≫ D₂.surjFactor` (`TauCeti.TLDiagram.comp_eq_comp_comp_middle`).
+Every diagram $`D : n \to m` with {forward_lean (ns := TauCeti)}`k = (D : TLDiagram n m).through`
+through strands factors as
+{forward_lean (ns := TauCeti)}`(D : TLDiagram n m) = D.surjFactor.comp D.injFactor` through $`k`
+points: the string-surjective factor $`\operatorname{surjFactor}(D) : n \to k` keeps the caps of
+$`D` along the bottom and its closed circles, and the string-injective factor
+$`\operatorname{injFactor}(D) : k \to m` keeps the cups of $`D` along the top and has no circles. A
+factorization through $`k` points into a string-surjective and a string-injective diagram is unique
+once the circles of the second factor are fixed
+({forward}`TauCeti.TLDiagram.comp_eq_comp_iff_of_through_eq`). For a composite $`D_1 \gg D_2`, the
+factorization is computed from those of $`D_1` and $`D_2` by factoring the middle composite
+{forward_lean (ns := TauCeti)}`(D₁ : TLDiagram n m).injFactor.comp (D₂ : TLDiagram m p).surjFactor`
+({forward}`TauCeti.TLDiagram.comp_eq_comp_comp_middle`).
 
 The factorization underlies the through-strand filtration of the diagram algebras, whose
 layers are indexed by the number of through strands.
 
 ## Main definitions
 
-* `TauCeti.TLDiagram.surjFactor D`, `TauCeti.TLDiagram.injFactor D`: the string-surjective and
-  the string-injective factor of `D`.
+* {forward_lean}`TauCeti.TLDiagram.surjFactor D`, {forward_lean}`TauCeti.TLDiagram.injFactor D`: the
+  string-surjective and the string-injective factor of $`D`.
 
 ## Main results
 
-* `TauCeti.TLDiagram.topHalf_comp_val_of_through_eq_left`,
-  `TauCeti.TLDiagram.bottomHalf_comp_val_of_through_eq_right`: composing with a string-surjective
-  diagram below, or with a string-injective diagram above, keeps the far half-diagram.
-* `TauCeti.TLDiagram.surjFactor_comp_injFactor`: the factorization `D.surjFactor ≫ D.injFactor = D`.
-* `TauCeti.TLDiagram.comp_eq_comp_iff_of_through_eq`: uniqueness of the factorization.
-* `TauCeti.TLDiagram.comp_eq_comp_comp_middle`: the factorization of a composite.
-* `TauCeti.TLDiagram.eq_id_of_comp_eq_id`: a diagram `n → n` with a right inverse is the identity.
-* `TauCeti.TLDiagram.mk_glue_id_comp_mk_id_glue`: the diagram glued from two half-diagrams is
-  the string-surjective diagram of the bottom one followed by the string-injective diagram of the
+* {forward}`TauCeti.TLDiagram.topHalf_comp_val_of_through_eq_left`,
+  {forward}`TauCeti.TLDiagram.bottomHalf_comp_val_of_through_eq_right`: composing with a
+  string-surjective diagram below, or with a string-injective diagram above, keeps the far
+  half-diagram.
+* {forward}`TauCeti.TLDiagram.surjFactor_comp_injFactor`: the factorization
+  {forward_lean (ns := TauCeti)}`(D : TLDiagram n m).surjFactor.comp D.injFactor = D`.
+* {forward}`TauCeti.TLDiagram.comp_eq_comp_iff_of_through_eq`: uniqueness of the factorization.
+* {forward}`TauCeti.TLDiagram.comp_eq_comp_comp_middle`: the factorization of a composite.
+* {forward}`TauCeti.TLDiagram.eq_id_of_comp_eq_id`: a diagram $`n \to n` with a right inverse is the
+  identity.
+* {forward}`TauCeti.TLDiagram.mk_glue_id_comp_mk_id_glue`: the diagram glued from two half-diagrams
+  is the string-surjective diagram of the bottom one followed by the string-injective diagram of the
   top one.
 
 ## Implementation notes
 
-The partner of a top point in a composite is computed through the partner numbers of the
-boundary points, using the private index arithmetic of
-`TauCeti.Combinatorics.PlanarMatching.Glue`, which this file imports with `import all`. When every
-top point of the lower diagram goes straight down, each strand entering the middle boundary from
-above leaves it after one passage through the lower diagram, so gluing follows every strand for
-at most one step and closes no circle.
+The partner of a top point in a composite is computed through the partner numbers of the boundary
+points, using the private index arithmetic of {module}`TauCeti.Combinatorics.PlanarMatching.Glue`,
+which this file imports with {lit}`import all`. When every top point of the lower diagram goes
+straight down, each strand entering the middle boundary from above leaves it after one passage
+through the lower diagram, so gluing follows every strand for at most one step and closes no circle.
 
 ## References
 
-* J. Chen, *The Temperley–Lieb categories and skein modules*, arXiv:1502.06845.
+* J. Chen, _The Temperley–Lieb categories and skein modules_, arXiv:1502.06845.
 * D. Ridout and Y. Saint-Aubin, *Standard modules, induction and the structure of the
   Temperley–Lieb algebra*, arXiv:1204.4505.
 -/
@@ -82,9 +93,9 @@ variable {K n p : ℕ}
 
 /-! ### Gluing along through strands -/
 
-/-- The partner after gluing `j` middle pairs of the right outer point `n + 2 * j + t`, when every
-left middle point is joined to a left outer point: a right outer or left outer partner stays, and
-a right middle partner is followed once across the middle to the lower diagram. -/
+/-- The partner after gluing {lean}`j` middle pairs of the right outer point $`n + 2 \cdot j + t`,
+when every left middle point is joined to a left outer point: a right outer or left outer partner
+stays, and a right middle partner is followed once across the middle to the lower diagram. -/
 private def rightOuterPartner (x : PlanarMatching K) (n j t : ℕ) : ℕ :=
   if n + 2 * j ≤ pv x (n + 2 * j + t) then pv x (n + 2 * j + t) - 2 * j
   else if n + j ≤ pv x (n + 2 * j + t) then pv x (2 * n + 2 * j - 1 - pv x (n + 2 * j + t))
@@ -157,9 +168,9 @@ private theorem rightOuterPartner_contract {j : ℕ} (y : PlanarMatching (n + j 
         congr 1
         omega
 
-/-- **Gluing along through strands.** If every left middle point of `x` is joined to a left outer
-point, gluing across the middle closes no circle, and the partner of each right outer point is
-`rightOuterPartner`. -/
+/-- *Gluing along through strands.* If every left middle point of {lean}`x` is joined to a left
+outer point, gluing across the middle closes no circle, and the partner of each right outer point is
+{name}`rightOuterPartner`. -/
 private theorem glueMiddle_of_middle_lt :
     ∀ (j : ℕ) (x : PlanarMatching (n + j + (j + p))), (∀ s < j, pv x (n + s) < n) →
       glueMiddleCircles j x = 0 ∧
@@ -209,15 +220,15 @@ private theorem middle_lt_of_through_eq {f : TLDiagram n m} (hf : f.through = m)
   rw [PlanarMatching.pv_append_left _ _ (by omega)]
   exact pv_lt_of_through_eq hf hs
 
-/-- Composing with a string-surjective diagram `f` below closes no new circle. -/
+/-- Composing with a string-surjective diagram {lean}`f` below closes no new circle. -/
 theorem circles_comp_of_through_eq_left {f : TLDiagram n m} (hf : f.through = m)
     (g : TLDiagram m p) : (f.comp g).circles = f.circles + g.circles := by
   rw [circles_comp, (PlanarMatching.glueMiddle_of_middle_lt m _
     (middle_lt_of_through_eq hf g)).1, add_zero]
 
-/-- **Composing with a string-surjective diagram below keeps the top half-diagram**: if every top
-point of `f` lies on a through strand, then `f ≫ g` has the cups of `g` along its top, and its
-through strands end at the top endpoints of those of `g`. -/
+/-- *Composing with a string-surjective diagram below keeps the top half-diagram*: if every top
+point of {lean}`f` lies on a through strand, then $`f \gg g` has the cups of {lean}`g` along its
+top, and its through strands end at the top endpoints of those of {lean}`g`. -/
 theorem topHalf_comp_val_of_through_eq_left {f : TLDiagram n m} (hf : f.through = m)
     (g : TLDiagram m p) : (f.comp g).topHalf.val = g.topHalf.val := by
   ext j
@@ -272,7 +283,7 @@ theorem through_comp_of_through_eq_left {f : TLDiagram n m} (hf : f.through = m)
     (g : TLDiagram m p) : (f.comp g).through = g.through :=
   through_eq_of_topHalf_val_eq (topHalf_comp_val_of_through_eq_left hf g)
 
-/-- Composing with a string-injective diagram `g` above closes no new circle. -/
+/-- Composing with a string-injective diagram {lean}`g` above closes no new circle. -/
 theorem circles_comp_of_through_eq_right (f : TLDiagram n m) {g : TLDiagram m p}
     (hg : g.through = m) : (f.comp g).circles = f.circles + g.circles := by
   have h := circles_comp_of_through_eq_left (f := verticalReflect m p g)
@@ -281,9 +292,9 @@ theorem circles_comp_of_through_eq_right (f : TLDiagram n m) {g : TLDiagram m p}
     circles_verticalReflect] at h
   omega
 
-/-- **Composing with a string-injective diagram above keeps the bottom half-diagram**: if every
-bottom point of `g` lies on a through strand, then `f ≫ g` has the caps of `f` along its bottom,
-and its through strands start at the bottom endpoints of those of `f`. -/
+/-- *Composing with a string-injective diagram above keeps the bottom half-diagram*: if every bottom
+point of {lean}`g` lies on a through strand, then $`f \gg g` has the caps of {lean}`f` along its
+bottom, and its through strands start at the bottom endpoints of those of {lean}`f`. -/
 theorem bottomHalf_comp_val_of_through_eq_right (f : TLDiagram n m) {g : TLDiagram m p}
     (hg : g.through = m) : (f.comp g).bottomHalf.val = f.bottomHalf.val := by
   have h := topHalf_comp_val_of_through_eq_left (f := verticalReflect m p g)
@@ -297,30 +308,30 @@ theorem through_comp_of_through_eq_right (f : TLDiagram n m) {g : TLDiagram m p}
 
 /-! ### The factorization -/
 
-/-- The **string-surjective factor** of a diagram `D : n → m`: the diagram `n → D.through` with the
-caps of `D` along its bottom, each through strand of `D` running straight up to the top, and the
-closed circles of `D`. -/
+/-- The *string-surjective factor* of a diagram $`D : n \to m`: the diagram
+{lean}`TLDiagram n D.through` with the caps of {lean}`D` along its bottom, each through strand of
+{lean}`D` running straight up to the top, and the closed circles of {lean}`D`. -/
 def surjFactor (D : TLDiagram n m) : TLDiagram n D.through :=
   ⟨D.bottomHalf.glue (HalfDiagram.id D.through), D.circles⟩
 
-/-- The **string-injective factor** of a diagram `D : n → m`: the diagram `D.through → m` with each
-bottom point running up a through strand of `D`, the cups of `D` along its top, and no closed
-circle. -/
+/-- The *string-injective factor* of a diagram $`D : n \to m`: the diagram
+{lean}`TLDiagram D.through m` with each bottom point running up a through strand of {lean}`D`, the
+cups of {lean}`D` along its top, and no closed circle. -/
 def injFactor (D : TLDiagram n m) : TLDiagram D.through m :=
   ⟨(HalfDiagram.id D.through).glue D.topHalf, 0⟩
 
-/-- The matching of the string-surjective factor: the bottom half-diagram of `D` with each defect
-joined straight up to the top. -/
+/-- The matching of the string-surjective factor: the bottom half-diagram of {lean}`D` with each
+defect joined straight up to the top. -/
 @[simp]
 theorem matching_surjFactor (D : TLDiagram n m) :
     D.surjFactor.matching = D.bottomHalf.glue (HalfDiagram.id D.through) := (rfl)
 
-/-- The string-surjective factor carries the closed circles of `D`. -/
+/-- The string-surjective factor carries the closed circles of {lean}`D`. -/
 @[simp]
 theorem circles_surjFactor (D : TLDiagram n m) : D.surjFactor.circles = D.circles := (rfl)
 
 /-- The matching of the string-injective factor: each bottom point joined straight up to a defect
-of the top half-diagram of `D`. -/
+of the top half-diagram of {lean}`D`. -/
 @[simp]
 theorem matching_injFactor (D : TLDiagram n m) :
     D.injFactor.matching = (HalfDiagram.id D.through).glue D.topHalf := (rfl)
@@ -329,13 +340,13 @@ theorem matching_injFactor (D : TLDiagram n m) :
 @[simp]
 theorem circles_injFactor (D : TLDiagram n m) : D.injFactor.circles = 0 := (rfl)
 
-/-- The string-surjective factor of `D` has the bottom half-diagram of `D`. -/
+/-- The string-surjective factor of {lean}`D` has the bottom half-diagram of {lean}`D`. -/
 @[simp]
 theorem bottomHalf_surjFactor_val (D : TLDiagram n m) :
     D.surjFactor.bottomHalf.val = D.bottomHalf.val :=
   HalfDiagram.bottomHalf_glue_val _ _
 
-/-- The string-injective factor of `D` has the top half-diagram of `D`. -/
+/-- The string-injective factor of {lean}`D` has the top half-diagram of {lean}`D`. -/
 @[simp]
 theorem topHalf_injFactor_val (D : TLDiagram n m) : D.injFactor.topHalf.val = D.topHalf.val :=
   HalfDiagram.topHalf_glue_val _ _
@@ -352,19 +363,19 @@ half-diagram has no arc. -/
 theorem bottomHalf_injFactor_val (D : TLDiagram n m) : D.injFactor.bottomHalf.val = 1 :=
   (HalfDiagram.bottomHalf_glue_val _ _).trans (HalfDiagram.id_val _)
 
-/-- The string-surjective factor of `D` is string-surjective: all of its top points lie on through
-strands. -/
+/-- The string-surjective factor of {lean}`D` is string-surjective: all of its top points lie on
+through strands. -/
 @[simp]
 theorem through_surjFactor (D : TLDiagram n m) : D.surjFactor.through = D.through :=
   HalfDiagram.through_glue _ _
 
-/-- The string-injective factor of `D` is string-injective: all of its bottom points lie on through
-strands. -/
+/-- The string-injective factor of {lean}`D` is string-injective: all of its bottom points lie on
+through strands. -/
 @[simp]
 theorem through_injFactor (D : TLDiagram n m) : D.injFactor.through = D.through :=
   HalfDiagram.through_glue _ _
 
-/-- **The through-strand factorization**: every diagram is its string-surjective factor followed
+/-- *The through-strand factorization*: every diagram is its string-surjective factor followed
 by its string-injective factor. -/
 @[simp]
 theorem surjFactor_comp_injFactor (D : TLDiagram n m) : D.surjFactor.comp D.injFactor = D := by
@@ -374,15 +385,15 @@ theorem surjFactor_comp_injFactor (D : TLDiagram n m) : D.surjFactor.comp D.injF
   · rw [circles_comp_of_through_eq_left D.through_surjFactor, circles_surjFactor,
       circles_injFactor, add_zero]
 
-/-- A string-surjective diagram followed by a string-injective one through `k` points has exactly
-`k` through strands. -/
+/-- A string-surjective diagram followed by a string-injective one through {lean}`k` points has
+exactly {lean}`k` through strands. -/
 theorem through_comp_of_through_eq {f : TLDiagram n k} {g : TLDiagram k m} (hf : f.through = k)
     (hg : g.through = k) : (f.comp g).through = k :=
   (through_comp_of_through_eq_right f hg).trans hf
 
-/-- **Uniqueness of the through-strand factorization**: two factorizations through `k` points into
-a string-surjective and a string-injective diagram, whose string-injective factors carry the same
-number of circles, agree. -/
+/-- *Uniqueness of the through-strand factorization*: two factorizations through {lean}`k` points
+into a string-surjective and a string-injective diagram, whose string-injective factors carry the
+same number of circles, agree. -/
 theorem comp_eq_comp_iff_of_through_eq {f f' : TLDiagram n k} {g g' : TLDiagram k m}
     (hf : f.through = k) (hf' : f'.through = k) (hg : g.through = k) (hg' : g'.through = k)
     (hc : g.circles = g'.circles) : f.comp g = f'.comp g' ↔ f = f' ∧ g = g' := by
@@ -396,11 +407,14 @@ theorem comp_eq_comp_iff_of_through_eq {f f' : TLDiagram n k} {g g' : TLDiagram 
   · rw [HalfDiagram.val_eq_one_iff.mpr hg, HalfDiagram.val_eq_one_iff.mpr hg']
   · rw [← topHalf_comp_val_of_through_eq_left hf g, h, topHalf_comp_val_of_through_eq_left hf' g']
 
-/-- **The factorization of a composite**: `D₁ ≫ D₂` is the string-surjective factor of `D₁` and that
-of the middle composite `D₁.injFactor ≫ D₂.surjFactor`, followed by the string-injective factor of
-the middle composite and that of `D₂`. The two factors are string-surjective and string-injective
-(`TauCeti.TLDiagram.through_surjFactor_comp_surjFactor`,
-`TauCeti.TLDiagram.through_injFactor_comp_injFactor`), and the second has no closed circle. -/
+/-- *The factorization of a composite*: $`D_1 \gg D_2` is the string-surjective factor of {lean}`D₁`
+and that of the middle composite
+{forward_lean (ns := TauCeti)}`(D₁ : TLDiagram n m).injFactor.comp (D₂ : TLDiagram m p).surjFactor`,
+followed by the string-injective factor of the middle composite and that of {lean}`D₂`. The two
+factors are string-surjective and string-injective
+({forward}`TauCeti.TLDiagram.through_surjFactor_comp_surjFactor`,
+{forward}`TauCeti.TLDiagram.through_injFactor_comp_injFactor`), and the second has no closed circle.
+-/
 theorem comp_eq_comp_comp_middle (D₁ : TLDiagram n m) (D₂ : TLDiagram m p) :
     D₁.comp D₂ = (D₁.surjFactor.comp (D₁.injFactor.comp D₂.surjFactor).surjFactor).comp
       ((D₁.injFactor.comp D₂.surjFactor).injFactor.comp D₂.injFactor) := by
@@ -445,8 +459,8 @@ theorem through_comp_le_right (D₁ : TLDiagram n m) (D₂ : TLDiagram m p) :
     (D₁.comp D₂).through ≤ D₂.through :=
   (through_comp D₁ D₂).trans_le (through_le_top _)
 
-/-- **A diagram with a right inverse is the identity**: if `f ≫ g` is the identity diagram on `n`
-points, then `f` is the identity diagram. -/
+/-- *A diagram with a right inverse is the identity*: if $`f \gg g` is the identity diagram on
+{lean}`n` points, then {lean}`f` is the identity diagram. -/
 theorem eq_id_of_comp_eq_id {f g : TLDiagram n n} (h : f.comp g = id n) : f = id n := by
   have hf : f.through = n := by
     refine le_antisymm (through_le_bottom f) ?_
@@ -461,9 +475,9 @@ theorem eq_id_of_comp_eq_id {f g : TLDiagram n n} (h : f.comp g = id n) : f = id
 
 /-! ### Diagrams glued from half-diagrams -/
 
-/-- **Gluing factors through the defects**: the diagram glued from half-diagrams `B` and `T` with
-`k` defects is the string-surjective diagram with bottom half `B`, followed by the
-string-injective diagram with top half `T`, and their circles add up. -/
+/-- *Gluing factors through the defects*: the diagram glued from half-diagrams {lean}`B` and
+{lean}`T` with {lean}`k` defects is the string-surjective diagram with bottom half {lean}`B`,
+followed by the string-injective diagram with top half {lean}`T`, and their circles add up. -/
 theorem mk_glue_id_comp_mk_id_glue (B : HalfDiagram n k) (T : HalfDiagram m k) (c e : ℕ) :
     (⟨B.glue (HalfDiagram.id k), c⟩ : TLDiagram n k).comp ⟨(HalfDiagram.id k).glue T, e⟩ =
       ⟨B.glue T, c + e⟩ := by
@@ -474,9 +488,9 @@ theorem mk_glue_id_comp_mk_id_glue (B : HalfDiagram n k) (T : HalfDiagram m k) (
       HalfDiagram.topHalf_glue_val, HalfDiagram.topHalf_glue_val]
   · exact circles_comp_of_through_eq_left (HalfDiagram.through_glue _ _) _
 
-/-- The circle-free case of `TauCeti.TLDiagram.mk_glue_id_comp_mk_id_glue`: the diagram glued
-from half-diagrams `B` and `T` with `k` defects is the string-surjective diagram with bottom half
-`B` followed by the string-injective diagram with top half `T`. -/
+/-- The circle-free case of {name}`TauCeti.TLDiagram.mk_glue_id_comp_mk_id_glue`: the diagram glued
+from half-diagrams {lean}`B` and {lean}`T` with {lean}`k` defects is the string-surjective diagram
+with bottom half {lean}`B` followed by the string-injective diagram with top half {lean}`T`. -/
 theorem mk_glue_id_comp_mk_id_glue_zero (B : HalfDiagram n k) (T : HalfDiagram m k) :
     (⟨B.glue (HalfDiagram.id k), 0⟩ : TLDiagram n k).comp ⟨(HalfDiagram.id k).glue T, 0⟩ =
       ⟨B.glue T, 0⟩ :=

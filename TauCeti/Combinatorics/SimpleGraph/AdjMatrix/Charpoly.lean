@@ -12,43 +12,48 @@ import TauCeti.Combinatorics.SimpleGraph.AdjMatrix.Basic
 import TauCeti.LinearAlgebra.Matrix.Charpoly.Block
 import TauCeti.LinearAlgebra.Matrix.Charpoly.Derivative
 import TauCeti.LinearAlgebra.Matrix.Determinant.SparseRowCol
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The characteristic polynomial of a graph: vertex deletion
 
-Write `p_G = det(t I - A)` for the characteristic polynomial of the adjacency matrix `A` of a
-finite simple graph `G`, over a commutative ring. If `v` is an isolated vertex, the column of `A`
-at `v` vanishes, and the characteristic polynomial factors as `t` times that of the graph
-`G - v` induced on the other vertices: `p_G = t p_{G - v}`. On a single vertex this reads
-`p_{K₁} = t`, the characteristic polynomial of the empty graph being `1`. If `v` is a pendant
-vertex, of degree `1` with neighbour `u`, then `p_G = t p_{G - v} - p_{G - u - v}`. For every
-graph, the derivative of `p_G` is the sum of the characteristic polynomials of the vertex-deleted
-graphs: `p_G' = ∑_v p_{G - v}`.
+Write $`p_G = \det(t I - A)` for the characteristic polynomial of the adjacency matrix $`A` of a
+finite simple graph $`G`, over a commutative ring. If $`v` is an isolated vertex, the column of $`A`
+at $`v` vanishes, and the characteristic polynomial factors as $`t` times that of the graph
+$`G - v` induced on the other vertices: $`p_G = t p_{G - v}`. On a single vertex this reads
+$`p_{K_1} = t`, the characteristic polynomial of the empty graph being $`1`. If $`v` is a pendant
+vertex, of degree $`1` with neighbour $`u`, then $`p_G = t p_{G - v} - p_{G - u - v}`. For every
+graph, the derivative of $`p_G` is the sum of the characteristic polynomials of the vertex-deleted
+graphs: $`p_G' = \sum_v p_{G - v}`.
 
 ## Main results
 
-* `SimpleGraph.submatrix_charmatrix_adjMatrix`: a principal submatrix of the characteristic
-  matrix of `A` is the characteristic matrix of the adjacency matrix of the induced graph.
-* `SimpleGraph.charpoly_adjMatrix_of_degree_eq_zero`: if `v` has degree `0`, then
-  `p_G = t p_{G - v}`.
-* `SimpleGraph.charpoly_adjMatrix_of_leaf`: if `v` has degree `1` and neighbour `u`, then
-  `p_G = t p_{G - v} - p_{G - u - v}`.
-* `SimpleGraph.derivative_charpoly_adjMatrix`: `p_G' = ∑_v p_{G - v}`.
+* {forward}`SimpleGraph.submatrix_charmatrix_adjMatrix`: a principal submatrix of the characteristic
+  matrix of $`A` is the characteristic matrix of the adjacency matrix of the induced graph.
+* {forward}`SimpleGraph.charpoly_adjMatrix_of_degree_eq_zero`: if $`v` has degree $`0`, then
+  $`p_G = t p_{G - v}`.
+* {forward}`SimpleGraph.charpoly_adjMatrix_of_leaf`: if $`v` has degree $`1` and neighbour $`u`,
+  then $`p_G = t p_{G - v} - p_{G - u - v}`.
+* {forward}`SimpleGraph.derivative_charpoly_adjMatrix`: $`p_G' = \sum_v p_{G - v}`.
 
 ## References
 
-* D. Cvetkovic, P. Rowlinson, S. Simic, *An Introduction to the Theory of Graph Spectra*,
+* D. Cvetkovic, P. Rowlinson, S. Simic, _An Introduction to the Theory of Graph Spectra_,
   Cambridge University Press (2010), Section 2.3, Theorem 2.2.1, p. 30, and Theorem 2.3.1, p. 35.
-* N. Biggs, *Algebraic Graph Theory*, 2nd ed., Cambridge University Press (1993), Additional
+* N. Biggs, _Algebraic Graph Theory_, 2nd ed., Cambridge University Press (1993), Additional
   result 2a, p. 11.
 
-The statement over `ℤ` and a proof through Mathlib's `Matrix.twoBlockTriangular_det` are in
-lean-ASGT, `ASGT/GraphPolynomials/Characteristic.lean` (`charpoly_adjMatrix_of_degree_eq_zero`);
-the proof here goes through Tau Ceti's
-`Matrix.charpoly_eq_X_sub_C_mul_charpoly_toBlock`. The pendant-vertex recurrence is adapted from
-`charpoly_adjMatrix_of_leaf` in the same lean-ASGT file (https://github.com/bjbraams/lean-ASGT),
-stated there over `ℤ`; here it expands the determinant along the row and the column of the
-pendant vertex with `Matrix.det_eq_sub_of_sparse_row_col`, over any finite vertex type.
+The statement over $`\mathbb{Z}` and a proof through Mathlib's {name}`Matrix.twoBlockTriangular_det`
+are in lean-ASGT, [ASGT/GraphPolynomials/Characteristic.lean](https://github.com/bjbraams/lean-ASGT/blob/main/ASGT/GraphPolynomials/Characteristic.lean)
+({forward (full := SimpleGraph.charpoly_adjMatrix_of_degree_eq_zero)}`charpoly_adjMatrix_of_degree_eq_zero`);
+the proof here goes through Tau Ceti's {name}`Matrix.charpoly_eq_X_sub_C_mul_charpoly_toBlock`. The
+pendant-vertex recurrence is adapted from
+{forward (full := SimpleGraph.charpoly_adjMatrix_of_leaf)}`charpoly_adjMatrix_of_leaf` in the same
+lean-ASGT file (https://github.com/bjbraams/lean-ASGT), stated there over $`\mathbb{Z}`; here it
+expands the determinant along the row and the column of the pendant vertex with
+{name}`Matrix.det_eq_sub_of_sparse_row_col`, over any finite vertex type.
 -/
 
 public section
@@ -59,9 +64,9 @@ namespace SimpleGraph
 
 variable {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]
 
-/-- **The characteristic polynomial at an isolated vertex.** If the vertex `v` has degree `0`,
-the characteristic polynomial of the adjacency matrix of `G` over a commutative ring is `X` times
-that of the graph induced on the other vertices. -/
+/-- *The characteristic polynomial at an isolated vertex.* If the vertex {lean}`v` has degree $`0`,
+the characteristic polynomial of the adjacency matrix of {lean}`G` over a commutative ring is
+{name}`X` times that of the graph induced on the other vertices. -/
 theorem charpoly_adjMatrix_of_degree_eq_zero (R : Type*) [CommRing R] {v : V}
     (hv : G.degree v = 0) :
     (G.adjMatrix R).charpoly = X * ((G.induce ({v}ᶜ : Set V)).adjMatrix R).charpoly := by
@@ -79,8 +84,8 @@ theorem charpoly_adjMatrix_of_degree_eq_zero (R : Type*) [CommRing R] {v : V}
   simp [adjMatrix_apply]
 
 /-- A principal submatrix of the characteristic matrix of the adjacency matrix, on the rows and
-columns of a set `s` of vertices, is the characteristic matrix of the adjacency matrix of the graph
-induced on `s`. -/
+columns of a set {lean}`s` of vertices, is the characteristic matrix of the adjacency matrix of the
+graph induced on {lean}`s`. -/
 @[simp]
 theorem submatrix_charmatrix_adjMatrix (R : Type*) [CommRing R] (s : Set V) [Fintype s]
     [DecidableEq s] [DecidableRel (G.induce s).Adj] :
@@ -88,10 +93,10 @@ theorem submatrix_charmatrix_adjMatrix (R : Type*) [CommRing R] (s : Set V) [Fin
       ((G.induce s).adjMatrix R).charmatrix := by
   rw [← charmatrix_submatrix _ Subtype.val_injective, submatrix_adjMatrix_induce]
 
-/-- **The characteristic polynomial at a pendant vertex.** If `v` has degree `1` and neighbour
-`u`, the characteristic polynomial of the adjacency matrix of `G` over a commutative ring is
-`p_G = X p_{G - v} - p_{G - u - v}`, where `G - v` and `G - u - v` are the graphs induced on
-`{v}ᶜ` and `{u, v}ᶜ`. -/
+/-- *The characteristic polynomial at a pendant vertex.* If {lean}`v` has degree $`1` and neighbour
+{lean}`u`, the characteristic polynomial of the adjacency matrix of {lean}`G` over a commutative
+ring is $`p_G = X p_{G - v} - p_{G - u - v}`, where $`G - v` and $`G - u - v` are the graphs induced
+on $`\{v\}^\complement` and {lean}`({u, v}ᶜ : Set V)`. -/
 theorem charpoly_adjMatrix_of_leaf (R : Type*) [CommRing R] {u v : V} (huv : G.Adj u v)
     (hv : G.degree v = 1) :
     (G.adjMatrix R).charpoly =
@@ -112,9 +117,9 @@ theorem charpoly_adjMatrix_of_leaf (R : Type*) [CommRing R] {u v : V} (huv : G.A
   simp [charmatrix_apply_eq, charmatrix_apply_ne _ _ _ huv.ne,
     charmatrix_apply_ne _ _ _ huv.ne.symm, huv, huv.symm]
 
-/-- **The derivative of the characteristic polynomial of a graph.** Over a commutative ring,
-`p_G' = ∑_v p_{G - v}`, where `G - v` is the graph induced on `{v}ᶜ`: the principal submatrix of
-the adjacency matrix off `v` is the adjacency matrix of `G - v`. -/
+/-- *The derivative of the characteristic polynomial of a graph.* Over a commutative ring,
+$`p_G' = \sum_v p_{G - v}`, where $`G - v` is the graph induced on $`\{v\}^\complement`: the
+principal submatrix of the adjacency matrix off $`v` is the adjacency matrix of $`G - v`. -/
 theorem derivative_charpoly_adjMatrix (R : Type*) [CommRing R] :
     derivative (G.adjMatrix R).charpoly =
       ∑ v, ((G.induce ({v}ᶜ : Set V)).adjMatrix R).charpoly := by

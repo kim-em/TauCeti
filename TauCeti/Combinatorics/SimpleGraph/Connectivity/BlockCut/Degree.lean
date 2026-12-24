@@ -10,19 +10,21 @@ public import TauCeti.Combinatorics.SimpleGraph.Connectivity.BlockCut.Basic
 import TauCeti.Combinatorics.SimpleGraph.Connectivity.Connected
 import Mathlib.Combinatorics.SimpleGraph.Ends.Defs
 
+set_option doc.verso true
+
 /-!
 # Degrees of cut vertices in the block--cut forest
 
-For a cut vertex `v` of a simple graph, the blocks containing `v` are in bijection with
-the connected components of the original component of `v` after `v` is deleted.  Since those
-blocks are precisely the neighbours of `v` in the block--cut graph, this identifies the degree
-of `v` in the block--cut forest with the number of branches created inside its component.
+For a cut vertex $`v` of a simple graph, the blocks containing $`v` are in bijection with
+the connected components of the original component of $`v` after $`v` is deleted.  Since those
+blocks are precisely the neighbours of $`v` in the block--cut graph, this identifies the degree
+of $`v` in the block--cut forest with the number of branches created inside its component.
 
 For a finite vertex type, the resulting count is
 
-`components(G - v) + 1 = components(G) + degree(blockCutGraph G, v)`.
+$`\operatorname{components}(G - v) + 1 = \operatorname{components}(G) + \operatorname{degree}(\operatorname{blockCutGraph}(G), v)`.
 
-This is the degree formula for the block--cut forest in R. Diestel, *Graph Theory*, 5th ed.,
+This is the degree formula for the block--cut forest in R. Diestel, _Graph Theory_, 5th ed.,
 Graduate Texts in Mathematics 173, Springer, 2017, Section 3.1.
 -/
 
@@ -46,7 +48,7 @@ abbrev DeletedComponent :=
   {C : (G.induce ({(c : V)}ᶜ : Set V)).ConnectedComponent //
     C.map (Embedding.induce ({(c : V)}ᶜ : Set V)).toHom = G.connectedComponentMk c}
 
-/-- A chosen neighbour of `c` in an incident block. -/
+/-- A chosen neighbour of {lean}`c` in an incident block. -/
 private noncomputable def neighborInBlock
     (B : {B : G.BlockVertex // (c : V) ∈ (B : Set V)}) : V :=
   (B.val.property.exists_adj_of_not_isIsolated_mem c.property.not_isIsolated B.property).choose
@@ -68,9 +70,10 @@ private theorem neighborInBlock_ne
     c.neighborInBlock B ≠ c :=
   (c.adj_neighborInBlock B).ne'
 
-/-- The component after deleting `c` that contains the part of an incident block away from `c`.
+/-- The component after deleting {lean}`c` that contains the part of an incident block away from
+{lean}`c`.
 
-The definition chooses a neighbour of `c` in the block; injectivity below shows that the
+The definition chooses a neighbour of {lean}`c` in the block; injectivity below shows that the
 resulting component remembers exactly the block. -/
 private noncomputable def incidentBlockComponent
     (B : {B : G.BlockVertex // (c : V) ∈ (B : Set V)}) : c.DeletedComponent := by
@@ -193,8 +196,8 @@ theorem mem_incidentBlockEquivDeletedComponent
 
 /-- The neighbours of a cut vertex in the block--cut graph are in bijection with the components
 into which deleting it splits its original connected component, so the two cardinalities agree.
-Both sides are `0` when these sets are infinite, by the convention of `Set.ncard` and
-`Nat.card`. -/
+Both sides are $`0` when these sets are infinite, by the convention of {name}`Set.ncard` and
+{name}`Nat.card`. -/
 theorem ncard_neighborSet_blockCutGraph_eq_natCard_deletedComponent :
     (G.blockCutGraph.neighborSet (.inr c)).ncard = Nat.card c.DeletedComponent := by
   rw [← Nat.card_coe_set_eq]
@@ -210,7 +213,7 @@ theorem degree_blockCutGraph_eq_natCard_deletedComponent
 
 variable [Finite V]
 
-/-- **The block--cut degree formula.** Deleting a cut vertex adds its block--cut degree minus
+/-- *The block--cut degree formula.* Deleting a cut vertex adds its block--cut degree minus
 one to the number of connected components. -/
 theorem natCard_connectedComponent_induce_compl_singleton_add_one :
     Nat.card (G.induce ({(c : V)}ᶜ : Set V)).ConnectedComponent + 1 =
@@ -254,7 +257,7 @@ theorem natCard_connectedComponent_induce_compl_singleton_add_one :
   rw [htotal, hsplit, hdegree, hsum]
   omega
 
-/-- The block--cut component-count formula, stated with `SimpleGraph.degree`. -/
+/-- The block--cut component-count formula, stated with {name}`SimpleGraph.degree`. -/
 theorem natCard_connectedComponent_induce_compl_singleton_add_one_eq_add_degree
     [Fintype ↑(G.blockCutGraph.neighborSet (.inr c))] :
     Nat.card (G.induce ({(c : V)}ᶜ : Set V)).ConnectedComponent + 1 =

@@ -8,85 +8,92 @@ module
 public import Mathlib.Order.Interval.Finset.Defs
 public import TauCeti.Order.Partition.Finpartition
 public import TauCeti.Data.Finset.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Noncrossing partitions
 
-Let `s` be a finite set of positions in a linear order. A finite partition `P` of `s` is
-*noncrossing* if there are no positions `a < b < c < d` with `a` and `c` in one part of `P`
-and `b` and `d` in a different part. For `s = Finset.univ : Finset (Fin n)` these are the
-noncrossing partitions of `n` ordered positions, which index the moment–cumulant formula of free
-probability.
+Let $`s` be a finite set of positions in a linear order. A finite partition $`P` of $`s` is
+_noncrossing_ if there are no positions $`a < b < c < d` with $`a` and $`c` in one part of $`P` and
+$`b` and $`d` in a different part. For $`s` = {forward_lean}`(Finset.univ : Finset (Fin n))` these
+are the noncrossing partitions of $`n` ordered positions, which index the moment–cumulant formula of
+free probability.
 
-The noncrossing partitions of `s`, ordered by refinement, form a finite lattice `NC(s)`. Its
-meet is the common refinement of `Finpartition`, its bottom element is the partition into
-singletons and its top element is the partition with one part (no parts when `s = ∅`). Its join
-is the least noncrossing partition coarser than both arguments; mathematically it can be strictly
-coarser than their join among all partitions, which may cross. Mathlib's `Finpartition s` has
-only a meet, not a join, so the join in `NC(s)` is characterised by its universal property
-(`le_sup_left`, `le_sup_right`, `sup_le`) rather than by a comparison lemma.
+The noncrossing partitions of $`s`, ordered by refinement, form a finite lattice
+$`\operatorname{NC}(s)`. Its meet is the common refinement of {name}`Finpartition`, its bottom
+element is the partition into singletons and its top element is the partition with one part (no
+parts when $`s = \emptyset`). Its join is the least noncrossing partition coarser than both
+arguments; mathematically it can be strictly coarser than their join among all partitions, which may
+cross. Mathlib's {name}`Finpartition` $`s` has only a meet, not a join, so the join in
+$`\operatorname{NC}(s)` is characterised by its universal property ({name}`le_sup_left`,
+{name}`le_sup_right`, {name}`sup_le`) rather than by a comparison lemma.
 
 ## Main definitions
 
-* `Finpartition.IsNoncrossing P` — the finite partition `P` of `s` is noncrossing.
-* `TauCeti.NoncrossingPartition s` — the noncrossing partitions of `s`, with the refinement order
-  inherited from `Finpartition s`.
-* `TauCeti.NoncrossingPartition.restrict σ hB` — the restriction `σ|_B` of a noncrossing
-  partition of `s` to a subset `B ⊆ s`.
-* `TauCeti.NoncrossingPartition.singletonPartEquiv` — the noncrossing partitions of `s` in which
-  `i` forms a part on its own correspond to the noncrossing partitions of `s.erase i`.
+* {forward}`Finpartition.IsNoncrossing` $`P` — the finite partition $`P` of $`s` is noncrossing.
+* {forward}`TauCeti.NoncrossingPartition` $`s` — the noncrossing partitions of $`s`, with the
+  refinement order inherited from {name}`Finpartition` $`s`.
+* {forward}`TauCeti.NoncrossingPartition.restrict` applied to σ and a proof hB of $`B \subseteq s` —
+  the restriction $`\sigma|_B` of a noncrossing partition of $`s` to a subset $`B \subseteq s`.
+* {forward}`TauCeti.NoncrossingPartition.singletonPartEquiv` — the noncrossing partitions of $`s` in
+  which $`i` forms a part on its own correspond to the noncrossing partitions of
+  $`s \setminus \{i\}`.
 
 ## Main results
 
-* `Finpartition.isNoncrossing_bot`, `Finpartition.isNoncrossing_top` — the partitions into
-  singletons and into one part are noncrossing.
-* `Finpartition.IsNoncrossing.part_eq_part` — in a noncrossing partition, positions
-  `a < b < c < d` with `a, c` in one part and `b, d` in one part all lie in one part.
-* `Finpartition.IsNoncrossing.inf` — common refinements of noncrossing partitions are
+* {forward}`Finpartition.isNoncrossing_bot`, {forward}`Finpartition.isNoncrossing_top` — the
+  partitions into singletons and into one part are noncrossing.
+* {forward}`Finpartition.IsNoncrossing.part_eq_part` — in a noncrossing partition, positions
+  $`a < b < c < d` with $`a, c` in one part and $`b, d` in one part all lie in one part.
+* {forward}`Finpartition.IsNoncrossing.inf` — common refinements of noncrossing partitions are
   noncrossing.
-* `Finpartition.IsNoncrossing.restrict` — restricting a noncrossing partition of `s` to a subset
-  of `s` gives a noncrossing partition.
-* `Finpartition.IsNoncrossing.bind` — juxtaposing noncrossing partitions of the parts of a
+* {forward}`Finpartition.IsNoncrossing.restrict` — restricting a noncrossing partition of $`s` to a
+  subset of $`s` gives a noncrossing partition.
+* {forward}`Finpartition.IsNoncrossing.bind` — juxtaposing noncrossing partitions of the parts of a
   noncrossing partition gives a noncrossing partition.
-* `Finpartition.IsNoncrossing.extend_singleton` — adding a singleton part to a noncrossing
+* {forward}`Finpartition.IsNoncrossing.extend_singleton` — adding a singleton part to a noncrossing
   partition gives a noncrossing partition.
-* `Finpartition.IsNoncrossing.exists_interval_mem_parts` — a noncrossing partition of a nonempty
-  set has a part containing every position between two of its elements; hence
-  `Finpartition.IsNoncrossing.exists_mem_parts_card_eq_one_or_adjacent` — it has a singleton part
-  or a part containing two positions that are adjacent in `s`.
-* `Finpartition.IsNoncrossing.le_and_lt_of_mem_part` — for noncrossing `P ≤ Q`, the positions
-  from the first position of a part `B` of `P` up to the next position after `B` of the part of `Q`
-  containing `B` form a union of parts of `P`.
-* `Finpartition.IsNoncrossing.exists_part_eq_union` — merging the parts through two adjacent
-  positions of a noncrossing partition gives a noncrossing partition.
-* `Finpartition.isNoncrossing_pairPartition`, `Finpartition.isNoncrossing_splitPartition` — the
-  partition with one pair part and singletons elsewhere is noncrossing, and so is a cut along
-  `C` when `s ∩ C` is convex relative to `s`.
-* `TauCeti.NoncrossingPartition.instLattice` — the noncrossing partitions of `s` form a lattice,
-  with meets computed in `Finpartition s`; it is bounded, and locally finite so that its
-  incidence algebra is available.
-* `TauCeti.NoncrossingPartition.univ_eq_bot_top_of_card_le_two` — a set with at most two elements
-  has only the finest and coarsest partitions, which differ by
-  `TauCeti.NoncrossingPartition.bot_ne_top_of_one_lt_card` once it has two elements; a
+* {forward}`Finpartition.IsNoncrossing.exists_interval_mem_parts` — a noncrossing partition of a
+  nonempty set has a part containing every position between two of its elements; hence
+  {forward}`Finpartition.IsNoncrossing.exists_mem_parts_card_eq_one_or_adjacent` — it has a
+  singleton part or a part containing two positions that are adjacent in $`s`.
+* {forward}`Finpartition.IsNoncrossing.le_and_lt_of_mem_part` — for noncrossing $`P \le Q`, the
+  positions from the first position of a part $`B` of $`P` up to the next position after $`B` of the
+  part of $`Q` containing $`B` form a union of parts of $`P`.
+* {forward}`Finpartition.IsNoncrossing.exists_part_eq_union` — merging the parts through two
+  adjacent positions of a noncrossing partition gives a noncrossing partition.
+* {forward}`Finpartition.isNoncrossing_pairPartition`,
+  {forward}`Finpartition.isNoncrossing_splitPartition` — the partition with one pair part and
+  singletons elsewhere is noncrossing, and so is a cut along $`C` when $`s \cap C` is convex
+  relative to $`s`.
+* {forward}`TauCeti.NoncrossingPartition.instLattice` — the noncrossing partitions of $`s` form a
+  lattice, with meets computed in {name}`Finpartition` $`s`; it is bounded, and locally finite so
+  that its incidence algebra is available.
+* {forward}`TauCeti.NoncrossingPartition.univ_eq_bot_top_of_card_le_two` — a set with at most two
+  elements has only the finest and coarsest partitions, which differ by
+  {forward}`TauCeti.NoncrossingPartition.bot_ne_top_of_one_lt_card` once it has two elements; a
   one-element set has a unique noncrossing partition, and
-  `TauCeti.NoncrossingPartition.bot_eq_top_iff_card_le_one` says that these two partitions
+  {forward}`TauCeti.NoncrossingPartition.bot_eq_top_iff_card_le_one` says that these two partitions
   coincide exactly for sets with at most one element.
-* `TauCeti.NoncrossingPartition.sup_pairPartition_eq_top_iff` — for positions `i ≤ j` adjacent
-  in `s`, a noncrossing partition joins with the pair part `{i, j}` to the partition into one part
-  exactly when its parts through `i` and `j` cover `s`; the converse direction,
-  `TauCeti.NoncrossingPartition.sup_pairPartition_eq_top_of_union_eq`, needs no adjacency.
-* `TauCeti.NoncrossingPartition.part_union_eq_of_sup_pairPartition_eq_top` and
-  `TauCeti.NoncrossingPartition.splitPartition_mem_erase_top_sup_pairPartition` — for the two first
-  positions `m₁ < m₂` of `s`, the noncrossing partitions other than `1̂` joining with the pair part
-  `{m₁, m₂}` to `1̂` have distinct parts through `m₁` and `m₂` covering `s`. Any noncrossing split
-  separating these positions gives such a partition.
-* `TauCeti.NoncrossingPartition.sum_erase_top_eq_sum_splitPartition` — sum over these proper
-  partitions by indexing the initial segments of `s.erase m₁` by their last positions.
+* {forward}`TauCeti.NoncrossingPartition.sup_pairPartition_eq_top_iff` — for positions $`i \le j`
+  adjacent in $`s`, a noncrossing partition joins with the pair part $`\{i, j\}` to the partition
+  into one part exactly when its parts through $`i` and $`j` cover $`s`; the converse direction,
+  {forward}`TauCeti.NoncrossingPartition.sup_pairPartition_eq_top_of_union_eq`, needs no adjacency.
+* {forward}`TauCeti.NoncrossingPartition.part_union_eq_of_sup_pairPartition_eq_top` and
+  {forward}`TauCeti.NoncrossingPartition.splitPartition_mem_erase_top_sup_pairPartition` — for the
+  two first positions $`m_1 < m_2` of $`s`, the noncrossing partitions other than $`\hat{1}` joining
+  with the pair part $`\{m_1, m_2\}` to $`\hat{1}` have distinct parts through $`m_1` and $`m_2`
+  covering $`s`. Any noncrossing split separating these positions gives such a partition.
+* {forward}`TauCeti.NoncrossingPartition.sum_erase_top_eq_sum_splitPartition` — sum over these
+  proper partitions by indexing the initial segments of $`s \setminus \{m_1\}` by their last
+  positions.
 
 ## References
 
-* A. Nica, R. Speicher, *Lectures on the Combinatorics of Free Probability*, Lecture 9.
-* G. Kreweras, *Sur les partitions non croisées d'un cycle*, Discrete Math. 1 (1972), 333–350.
+* A. Nica, R. Speicher, _Lectures on the Combinatorics of Free Probability_, Lecture 9.
+* G. Kreweras, _Sur les partitions non croisées d'un cycle_, Discrete Math. 1 (1972), 333–350.
 -/
 
 public section
@@ -97,13 +104,13 @@ namespace Finpartition
 
 variable {α : Type*} [LinearOrder α] {s t : Finset α} {P Q : Finpartition s}
 
-/-- A finite partition of a set of positions in a linear order is *noncrossing* if whenever
-`a < b < c < d` with `a, c` in a part `B` and `b, d` in a part `C`, the parts coincide. -/
+/-- A finite partition of a set of positions in a linear order is _noncrossing_ if whenever
+$`a < b < c < d` with $`a, c` in a part $`B` and $`b, d` in a part $`C`, the parts coincide. -/
 def IsNoncrossing (P : Finpartition s) : Prop :=
   ∀ B ∈ P.parts, ∀ C ∈ P.parts, ∀ a ∈ B, ∀ b ∈ C, ∀ c ∈ B, ∀ d ∈ C,
     a < b → b < c → c < d → B = C
 
-/-- Unfolds `IsNoncrossing`. -/
+/-- Unfolds {name}`IsNoncrossing`. -/
 theorem isNoncrossing_iff :
     P.IsNoncrossing ↔ ∀ B ∈ P.parts, ∀ C ∈ P.parts, ∀ a ∈ B, ∀ b ∈ C, ∀ c ∈ B, ∀ d ∈ C,
       a < b → b < c → c < d → B = C :=
@@ -112,9 +119,9 @@ theorem isNoncrossing_iff :
 instance : DecidablePred (IsNoncrossing (s := s)) := fun _ =>
   decidable_of_iff _ isNoncrossing_iff.symm
 
-/-- Noncrossingness in terms of the part `P.part a` containing each position: if `a < b < c < d`
-are positions of `s` with `c` in the part of `a` and `d` in the part of `b`, then `a` and `b`
-lie in the same part. -/
+/-- Noncrossingness in terms of the part {lean}`P.part` $`a` containing each position: if
+$`a < b < c < d` are positions of {lean}`s` with $`c` in the part of $`a` and $`d` in the part of
+$`b`, then $`a` and $`b` lie in the same part. -/
 theorem isNoncrossing_iff_part :
     P.IsNoncrossing ↔ ∀ a ∈ s, ∀ b ∈ s, ∀ c ∈ P.part a, ∀ d ∈ P.part b,
       a < b → b < c → c < d → P.part a = P.part b := by
@@ -126,7 +133,7 @@ theorem isNoncrossing_iff_part :
   rw [← P.part_eq_of_mem hB ha, ← P.part_eq_of_mem hC hb]
   exact h a (P.le hB ha) b (P.le hC hb) c hc d hd hab hbc hcd
 
-/-- In a noncrossing partition, positions `a < b < c < d` with `a, c` in a common part and `b, d`
+/-- In a noncrossing partition, positions $`a < b < c < d` with $`a, c` in a common part and $`b, d`
 in a common part all lie in one part. -/
 theorem IsNoncrossing.part_eq_part (hP : P.IsNoncrossing) {a b c d : α} (ha : a ∈ s)
     (hb : b ∈ s) (hac : P.part a = P.part c) (hbd : P.part b = P.part d) (hab : a < b)
@@ -160,8 +167,8 @@ theorem IsNoncrossing.inf (hP : P.IsNoncrossing) (hQ : Q.IsNoncrossing) :
   rw [hP B₁ hB₁ C₁ hC₁ a ha.1 b hb.1 c hc.1 d hd.1 hab hbc hcd,
     hQ B₂ hB₂ C₂ hC₂ a ha.2 b hb.2 c hc.2 d hd.2 hab hbc hcd]
 
-/-- Restricting a noncrossing partition of `s` to a subset `t ⊆ s`, by intersecting each part
-with `t`, gives a noncrossing partition of `t`. -/
+/-- Restricting a noncrossing partition of {lean}`s` to a subset $`t \subseteq s`, by intersecting
+each part with {lean}`t`, gives a noncrossing partition of {lean}`t`. -/
 theorem IsNoncrossing.restrict (hP : P.IsNoncrossing) (hts : t ≤ s) :
     (P.restrict hts).IsNoncrossing := by
   intro B hB C hC a ha b hb c hc d hd hab hbc hcd
@@ -196,8 +203,8 @@ theorem IsNoncrossing.extend_singleton {P : Finpartition t} (hP : P.IsNoncrossin
     exact absurd (hbc.trans hcd) (hb ▸ hd ▸ lt_irrefl i)
   exact hP B hB C hC a ha b hb c hc d hd hab hbc hcd
 
-/-- A noncrossing partition of a nonempty set has an *interval part*: a part containing every
-position of `s` that lies between two of its elements. -/
+/-- A noncrossing partition of a nonempty set has an _interval part_: a part containing every
+position of {lean}`s` that lies between two of its elements. -/
 theorem IsNoncrossing.exists_interval_mem_parts (hP : P.IsNoncrossing) (hs : s.Nonempty) :
     ∃ B ∈ P.parts, ∀ x ∈ B, ∀ y ∈ B, ∀ z ∈ s, x < z → z < y → z ∈ B := by
   -- A part `B` with the fewest positions of `s` strictly between two of its elements.
@@ -232,7 +239,7 @@ theorem IsNoncrossing.exists_interval_mem_parts (hP : P.IsNoncrossing) (hs : s.N
     exact fun _ u hu _ _ hum _ => (hum.not_ge ((P.part z).min'_le u hu)).elim
 
 /-- A noncrossing partition of a nonempty set has a part that is a singleton or that contains two
-positions with no position of `s` strictly between them. -/
+positions with no position of {lean}`s` strictly between them. -/
 theorem IsNoncrossing.exists_mem_parts_card_eq_one_or_adjacent (hP : P.IsNoncrossing)
     (hs : s.Nonempty) :
     ∃ B ∈ P.parts, #B = 1 ∨ ∃ x ∈ B, ∃ y ∈ B, x < y ∧ ∀ z ∈ s, z ≤ x ∨ y ≤ z := by
@@ -252,10 +259,11 @@ theorem IsNoncrossing.exists_mem_parts_card_eq_one_or_adjacent (hP : P.IsNoncros
   have hzB := hint _ (B.min'_mem _) _ hy.2 z hz h.1 h.2
   exact h.2.not_ge ((B.erase _).min'_le z (mem_erase.2 ⟨h.1.ne', hzB⟩))
 
-/-- Let `P ≤ Q` be noncrossing partitions, let `m` and `M` be the first and the last position of
-the part of `P` through `m`, and let `t` be the first position after `M` of the part of `Q` through
-`m`. Then `[m, t)` is a union of parts of `P`: a part of `P` leaving it would cross the part of `P`
-through `m` or the part of `Q` through `m`. -/
+/-- Let $`P \le Q` be noncrossing partitions, let {lean}`m` and {lean}`M` be the first and the last
+position of the part of {lean}`P` through {lean}`m`, and let {lean}`t` be the first position after
+{lean}`M` of the part of {lean}`Q` through {lean}`m`. Then $`[m, t)` is a union of parts of
+{lean}`P`: a part of {lean}`P` leaving it would cross the part of {lean}`P` through {lean}`m` or the
+part of {lean}`Q` through {lean}`m`. -/
 theorem IsNoncrossing.le_and_lt_of_mem_part (hP : P.IsNoncrossing) (hQ : Q.IsNoncrossing)
     (hPQ : P ≤ Q) {m M t : α} (hM : M ∈ P.part m) (hmin : ∀ z ∈ P.part m, m ≤ z)
     (hmax : ∀ z ∈ P.part m, z ≤ M) (ht : t ∈ Q.part m) (hMt : M < t)
@@ -293,10 +301,11 @@ theorem IsNoncrossing.le_and_lt_of_mem_part (hP : P.IsNoncrossing) (hQ : Q.IsNon
       · rw [← hQ.part_eq_part hMs has (hQM.trans hQt.symm) hba'.symm haM hat htb, hQM]
       · rw [← hba', hQt]
 
-/-- In a noncrossing partition, let the part through `y` differ from the parts through `p` and
-`q` and lie entirely before both or after both of `p` and `q`. Then it does not cross the union of
-the parts through `p` and `q`: no `u < y < v` with `u` in the part of `p` and `v` in the part of `q`
-can have a position `w` in the part of `y` outside `[u, v]`. -/
+/-- In a noncrossing partition, let the part through {lean}`y` differ from the parts through
+{lean}`p` and {lean}`q` and lie entirely before both or after both of {lean}`p` and {lean}`q`. Then
+it does not cross the union of the parts through {lean}`p` and {lean}`q`: no $`u < y < v` with
+{lean}`u` in the part of {lean}`p` and {lean}`v` in the part of {lean}`q` can have a position
+{lean}`w` in the part of {lean}`y` outside $`[u, v]`. -/
 private theorem IsNoncrossing.false_of_lt_of_lt (hP : P.IsNoncrossing) {p q u v y w : α}
     (hu : u ∈ P.part p) (hv : v ∈ P.part q) (hw : w ∈ P.part y) (hyp : P.part y ≠ P.part p)
     (hyq : P.part y ≠ P.part q) (hD : ∀ z ∈ P.part y, z < p ∧ z < q ∨ p < z ∧ q < z)
@@ -321,10 +330,10 @@ private theorem IsNoncrossing.false_of_lt_of_lt (hP : P.IsNoncrossing) {p q u v 
       · exact hyp ((hP.part_eq_part hp hws hup.symm hwy hpw hwu huy).trans hwy).symm
     · exact hyq (hP.part_eq_part hq hy hvq.symm hwy.symm hqy hyv hvw).symm
 
-/-- In a noncrossing partition, let `i ≤ j` be positions of `s` with no position of `s` strictly
-between them. The part through a position `y` outside the union of the parts through `i` and `j`
-does not cross that union: no `u < y < v` with `u` and `v` in the union can have a position `w`
-in the part of `y` outside `[u, v]`. -/
+/-- In a noncrossing partition, let $`i \le j` be positions of {lean}`s` with no position of
+{lean}`s` strictly between them. The part through a position {lean}`y` outside the union of the
+parts through {lean}`i` and {lean}`j` does not cross that union: no $`u < y < v` with {lean}`u` and
+{lean}`v` in the union can have a position {lean}`w` in the part of {lean}`y` outside $`[u, v]`. -/
 private theorem IsNoncrossing.false_of_mem_union (hP : P.IsNoncrossing) {i j : α} (hi : i ∈ s)
     (hj : j ∈ s) (hij : i ≤ j) (hadj : ∀ z ∈ s, z ≤ i ∨ j ≤ z) {u v y w : α}
     (hu : u ∈ P.part i ∪ P.part j) (hv : v ∈ P.part i ∪ P.part j) (hy : y ∈ s)
@@ -355,9 +364,10 @@ private theorem IsNoncrossing.false_of_mem_union (hP : P.IsNoncrossing) {i j : �
     right
     rcases hp with rfl | rfl <;> rcases hq with rfl | rfl <;> exact ⟨‹_›, ‹_›⟩
 
-/-- Merging the parts through two adjacent positions `i ≤ j` of a noncrossing partition `P` keeps
-it noncrossing: a partition `Q` in which two positions share a part exactly when they lie in a
-common part of `P` or both lie in the union of the parts through `i` and `j` is noncrossing. -/
+/-- Merging the parts through two adjacent positions $`i \le j` of a noncrossing partition {lean}`P`
+keeps it noncrossing: a partition {lean}`Q` in which two positions share a part exactly when they
+lie in a common part of {lean}`P` or both lie in the union of the parts through {lean}`i` and
+{lean}`j` is noncrossing. -/
 private theorem IsNoncrossing.of_mem_part_iff (hP : P.IsNoncrossing) {i j : α} (hi : i ∈ s)
     (hj : j ∈ s) (hij : i ≤ j) (hadj : ∀ z ∈ s, z ≤ i ∨ j ≤ z) {Q : Finpartition s}
     (hQ : ∀ {x y}, y ∈ Q.part x ↔ x ∈ s ∧ y ∈ s ∧
@@ -383,10 +393,10 @@ private theorem IsNoncrossing.of_mem_part_iff (hP : P.IsNoncrossing) {i j : α} 
   · exact Or.inr ⟨hbM, haM⟩
 
 
-/-- Merging the parts through two positions `i ≤ j` of `s` with no position of `s` strictly
-between them keeps a noncrossing partition noncrossing: there is a coarser noncrossing partition
-whose part through `i` is the union of the parts through `i` and `j`. (If `j ∉ s`, its part is
-empty and `P` itself works.) -/
+/-- Merging the parts through two positions $`i \le j` of {lean}`s` with no position of {lean}`s`
+strictly between them keeps a noncrossing partition noncrossing: there is a coarser noncrossing
+partition whose part through {lean}`i` is the union of the parts through {lean}`i` and {lean}`j`.
+(If $`j \notin s`, its part is empty and {lean}`P` itself works.) -/
 theorem IsNoncrossing.exists_part_eq_union (hP : P.IsNoncrossing) {i j : α} (hi : i ∈ s)
     (hij : i ≤ j) (hadj : ∀ z ∈ s, z ≤ i ∨ j ≤ z) :
     ∃ Q : Finpartition s, Q.IsNoncrossing ∧ P ≤ Q ∧ Q.part i = P.part i ∪ P.part j := by
@@ -423,15 +433,16 @@ theorem IsNoncrossing.exists_part_eq_union (hP : P.IsNoncrossing) {i j : α} (hi
         rcases mem_union.1 h with h | h <;> exact P.part_subset _ h
       exact ⟨hi, hxs, Or.inr ⟨mem_union_left _ (P.mem_part_self.2 hi), h⟩⟩
 
-/-- The partition with one pair part `{i, j}` and singletons elsewhere is noncrossing. -/
+/-- The partition with one pair part $`\{i, j\}` and singletons elsewhere is noncrossing. -/
 theorem isNoncrossing_pairPartition {i j : α} (hij : {i, j} ⊆ s) :
     (pairPartition s i j hij).IsNoncrossing :=
   isNoncrossing_iff.2 fun _ hB _ hC _ ha _ hb _ hc _ hd hab hbc hcd =>
     (eq_pair_of_mem_parts_pairPartition hB ha hc (hab.trans hbc).ne).trans
       (eq_pair_of_mem_parts_pairPartition hC hb hd (hbc.trans hcd).ne).symm
 
-/-- Cutting `s` along `C` gives a noncrossing partition if `s ∩ C` contains every position of `s`
-between two of its elements. Points of `C` outside `s` impose no condition. -/
+/-- Cutting {lean}`s` along {lean}`C` gives a noncrossing partition if $`s \cap C` contains every
+position of {lean}`s` between two of its elements. Points of {lean}`C` outside {lean}`s` impose no
+condition. -/
 theorem isNoncrossing_splitPartition {C : Finset α}
     (hconv : ∀ a ∈ s ∩ C, ∀ c ∈ s ∩ C, ∀ b ∈ s, a < b → b < c → b ∈ C) :
     (splitPartition s C).IsNoncrossing := by
@@ -446,8 +457,8 @@ theorem isNoncrossing_splitPartition {C : Finset α}
     exact absurd (hconv b (mem_inter.2 ⟨hb, hbC⟩) d hd c hcs hbc hcd) hcC
   · rw [part_splitPartition_of_notMem ha haC, part_splitPartition_of_notMem hb hbC]
 
-/-- If `m` is a lower bound of `s`, splitting off the positions of `s.erase m` up to `y` gives a
-noncrossing partition of `s`. -/
+/-- If {lean}`m` is a lower bound of {lean}`s`, splitting off the positions of {lean}`s.erase m` up
+to {lean}`y` gives a noncrossing partition of {lean}`s`. -/
 theorem isNoncrossing_splitPartition_filter_erase_le {m : α} (hmin : ∀ z ∈ s, m ≤ z) (y : α) :
     (splitPartition s {z ∈ s.erase m | z ≤ y}).IsNoncrossing :=
   isNoncrossing_splitPartition fun a ha c hc =>
@@ -460,16 +471,16 @@ namespace TauCeti
 variable {α : Type*} [LinearOrder α] {s : Finset α}
 
 variable (s) in
-/-- The noncrossing partitions of a finite set `s` of positions in a linear order, ordered by
-refinement. For `s = Finset.univ : Finset (Fin n)` this is the lattice `NC(n)` of noncrossing
-partitions of `n` ordered positions. -/
+/-- The noncrossing partitions of a finite set {lean}`s` of positions in a linear order, ordered by
+refinement. For $`s` = {forward_lean}`(Finset.univ : Finset (Fin n))` this is the lattice
+$`\operatorname{NC}(n)` of noncrossing partitions of $`n` ordered positions. -/
 abbrev NoncrossingPartition : Type _ :=
   {P : Finpartition s // P.IsNoncrossing}
 
 namespace NoncrossingPartition
 
-/-- The noncrossing partitions of `s` form a lattice. The meet is the common refinement, and the
-join of `P` and `Q` is the meet of all noncrossing partitions coarser than both. -/
+/-- The noncrossing partitions of {lean}`s` form a lattice. The meet is the common refinement, and
+the join of $`P` and $`Q` is the meet of all noncrossing partitions coarser than both. -/
 instance instLattice : Lattice (NoncrossingPartition s) where
   __ := Subtype.partialOrder _
   inf P Q := ⟨P.val ⊓ Q.val, P.property.inf Q.property⟩
@@ -508,8 +519,8 @@ theorem coe_bot : ((⊥ : NoncrossingPartition s) : Finpartition s) = ⊥ :=
 theorem coe_top : ((⊤ : NoncrossingPartition s) : Finpartition s) = ⊤ :=
   rfl
 
-/-- The restriction `σ|_B` of a noncrossing partition `σ` of `s` to a subset `B` of `s`: its parts
-are the nonempty traces on `B` of the parts of `σ`. -/
+/-- The restriction $`\sigma|_B` of a noncrossing partition {lean}`σ` of {lean}`s` to a subset
+{lean}`B` of {lean}`s`: its parts are the nonempty traces on {lean}`B` of the parts of {lean}`σ`. -/
 def restrict (σ : NoncrossingPartition s) {B : Finset α} (hB : B ≤ s) : NoncrossingPartition B :=
   ⟨σ.val.restrict hB, σ.property.restrict hB⟩
 
@@ -542,8 +553,9 @@ theorem restrict_of_mem_parts (π : NoncrossingPartition s) {B : Finset α}
     (hB : B ∈ π.val.parts) : π.restrict (π.val.le hB) = ⊤ :=
   Subtype.ext <| (coe_restrict π _).trans (Finpartition.restrict_of_mem_parts hB)
 
-/-- The noncrossing partitions of `s` form a finite poset with decidable order, hence a locally
-finite order; this makes its incidence algebra, with its zeta and Möbius functions, available. -/
+/-- The noncrossing partitions of {lean}`s` form a finite poset with decidable order, hence a
+locally finite order; this makes its incidence algebra, with its zeta and Möbius functions,
+available. -/
 instance : LocallyFiniteOrder (NoncrossingPartition s) :=
   letI := decidableLTOfDecidableLE (α := NoncrossingPartition s)
   Fintype.toLocallyFiniteOrder
@@ -559,8 +571,8 @@ instance : Unique (NoncrossingPartition (∅ : Finset α)) where
   default := ⊥
   uniq := eq_bot_of_eq_empty rfl
 
-/-- Over an empty type of positions, such as `Fin 0`, the partition into no parts is the only
-noncrossing partition; in particular `NC(0)` has a single element. -/
+/-- Over an empty type of positions, such as {lean}`Fin 0`, the partition into no parts is the only
+noncrossing partition; in particular $`\operatorname{NC}(0)` has a single element. -/
 instance [IsEmpty α] : Unique (NoncrossingPartition s) where
   default := ⊥
   uniq := eq_bot_of_eq_empty s.eq_empty_of_isEmpty
@@ -572,8 +584,8 @@ instance (i : α) : Unique (NoncrossingPartition ({i} : Finset α)) where
   uniq P := le_bot_iff.1 <| le_top.trans_eq <| Subtype.ext <| Finpartition.ext <| by
     simp [Finpartition.parts_top (singleton_nonempty i).ne_empty]
 
-/-- If `s` has at least two elements, the partition into singletons and the partition into one
-part are different noncrossing partitions of `s`. -/
+/-- If {lean}`s` has at least two elements, the partition into singletons and the partition into one
+part are different noncrossing partitions of {lean}`s`. -/
 theorem bot_ne_top_of_one_lt_card (hs : 1 < #s) : (⊥ : NoncrossingPartition s) ≠ ⊤ := fun h => by
   have := congrArg (fun P : NoncrossingPartition s => #P.val.parts) h
   simp only [coe_bot, coe_top, Finpartition.card_bot,
@@ -581,7 +593,7 @@ theorem bot_ne_top_of_one_lt_card (hs : 1 < #s) : (⊥ : NoncrossingPartition s)
   omega
 
 /-- The partition into singletons and the partition into one part are the same noncrossing
-partition of `s` exactly when `s` has at most one element. -/
+partition of {lean}`s` exactly when {lean}`s` has at most one element. -/
 theorem bot_eq_top_iff_card_le_one : (⊥ : NoncrossingPartition s) = ⊤ ↔ #s ≤ 1 := by
   refine ⟨fun h => not_lt.1 fun hs => bot_ne_top_of_one_lt_card hs h, fun h => ?_⟩
   rcases Nat.le_one_iff_eq_zero_or_eq_one.1 h with h | h
@@ -590,23 +602,26 @@ theorem bot_eq_top_iff_card_le_one : (⊥ : NoncrossingPartition s) = ⊤ ↔ #s
   · obtain ⟨i, rfl⟩ := card_eq_one.1 h
     exact Subsingleton.elim _ _
 
-/-- A noncrossing partition of a set with at most two elements is either the finest partition `⊥`
-(into singletons) or the coarsest partition `⊤` (which has a single part when `s` is nonempty). -/
+/-- A noncrossing partition of a set with at most two elements is either the finest partition
+{lean}`(⊥ : NoncrossingPartition s)` (into singletons) or the coarsest partition
+{lean}`(⊤ : NoncrossingPartition s)` (which has a single part when {lean}`s` is nonempty). -/
 theorem eq_bot_or_eq_top_of_card_le_two (P : NoncrossingPartition s) (hs : #s ≤ 2) :
     P = ⊥ ∨ P = ⊤ :=
   (Finpartition.eq_bot_or_eq_top_of_card_le_two P.val hs).imp Subtype.ext Subtype.ext
 
-/-- The noncrossing partitions of a set with at most two elements are the finest partition `⊥` and
-the coarsest partition `⊤` (which has a single part when `s` is nonempty). -/
+/-- The noncrossing partitions of a set with at most two elements are the finest partition
+{lean}`(⊥ : NoncrossingPartition s)` and the coarsest partition {lean}`(⊤ : NoncrossingPartition s)`
+(which has a single part when {lean}`s` is nonempty). -/
 theorem univ_eq_bot_top_of_card_le_two (hs : #s ≤ 2) :
     (univ : Finset (NoncrossingPartition s)) = {⊥, ⊤} := by
   ext P
   simpa using eq_bot_or_eq_top_of_card_le_two P hs
 
 open Finpartition in
-/-- If the parts of a noncrossing partition `x` through two positions `i` and `j` of `s` cover
-`s`, then `x` joins with `pairPartition s i j` to the partition into one part. This direction of
-`sup_pairPartition_eq_top_iff` needs no adjacency of `i` and `j`. -/
+/-- If the parts of a noncrossing partition {lean}`x` through two positions {lean}`i` and {lean}`j`
+of {lean}`s` cover {lean}`s`, then {lean}`x` joins with {lean}`pairPartition s i j` to the partition
+into one part. This direction of {forward}`sup_pairPartition_eq_top_iff` needs no adjacency of
+{lean}`i` and {lean}`j`. -/
 theorem sup_pairPartition_eq_top_of_union_eq {i j : α} (hij : {i, j} ⊆ s)
     (x : NoncrossingPartition s) (hx : x.val.part i ∪ x.val.part j = s) :
     x ⊔ ⟨pairPartition s i j hij, isNoncrossing_pairPartition hij⟩ = ⊤ := by
@@ -626,9 +641,9 @@ theorem sup_pairPartition_eq_top_of_union_eq {i j : α} (hij : {i, j} ⊆ s)
   exact Subtype.ext (Finpartition.eq_top_of_mem_parts hR)
 
 open Finpartition in
-/-- Let `i ≤ j` be positions of `s` with no position of `s` strictly between them. A noncrossing
-partition `x` joins with `pairPartition s i j` to the partition into one part exactly when the
-parts of `x` through `i` and `j` cover `s`. -/
+/-- Let $`i \le j` be positions of {lean}`s` with no position of {lean}`s` strictly between them. A
+noncrossing partition {lean}`x` joins with {lean}`pairPartition s i j` to the partition into one
+part exactly when the parts of {lean}`x` through {lean}`i` and {lean}`j` cover {lean}`s`. -/
 theorem sup_pairPartition_eq_top_iff {i j : α} (hij : {i, j} ⊆ s) (hle : i ≤ j)
     (hadj : ∀ z ∈ s, z ≤ i ∨ j ≤ z) (x : NoncrossingPartition s) :
     x ⊔ ⟨pairPartition s i j hij, isNoncrossing_pairPartition hij⟩ = ⊤ ↔
@@ -646,8 +661,9 @@ theorem sup_pairPartition_eq_top_iff {i j : α} (hij : {i, j} ⊆ s) (hle : i �
       (Finpartition.part_top hi))
   · exact sup_pairPartition_eq_top_of_union_eq hij x hx
 
-/-- The noncrossing partitions of `s` in which `i` forms a part on its own correspond to the
-noncrossing partitions of `s.erase i`: delete the part `{i}`, or insert it back. -/
+/-- The noncrossing partitions of {lean}`s` in which {lean}`i` forms a part on its own correspond to
+the noncrossing partitions of {lean}`s.erase i`: delete the part {lean}`({i} : Finset α)`, or insert
+it back. -/
 def singletonPartEquiv {i : α} (hi : i ∈ s) :
     {π : NoncrossingPartition s // {i} ∈ π.val.parts} ≃ NoncrossingPartition (s.erase i) where
   toFun π := π.val.restrict (s.erase_subset i)
@@ -661,14 +677,14 @@ def singletonPartEquiv {i : α} (hi : i ∈ s) :
       Finpartition.parts_restrict_erase_of_singleton_mem π.property, insert_erase π.property]
   right_inv τ := Subtype.ext <| by simp
 
-/-- Deleting the singleton part `{i}` leaves the other parts. -/
+/-- Deleting the singleton part {lean}`({i} : Finset α)` leaves the other parts. -/
 @[simp]
 theorem parts_singletonPartEquiv_apply {i : α} (hi : i ∈ s)
     (π : {π : NoncrossingPartition s // {i} ∈ π.val.parts}) :
     (singletonPartEquiv hi π).val.parts = π.val.val.parts.erase {i} :=
   Finpartition.parts_restrict_erase_of_singleton_mem π.property
 
-/-- Inserting the singleton part `{i}` adds it to the parts. -/
+/-- Inserting the singleton part {lean}`({i} : Finset α)` adds it to the parts. -/
 @[simp]
 theorem parts_singletonPartEquiv_symm_apply {i : α} (hi : i ∈ s)
     (τ : NoncrossingPartition (s.erase i)) :
@@ -676,10 +692,10 @@ theorem parts_singletonPartEquiv_symm_apply {i : α} (hi : i ∈ s)
   simp [singletonPartEquiv]
 
 open Finpartition in
-/-- For positions `m₁ ≤ m₂` adjacent in `s` (every position of `s` is `≤ m₁` or `≥ m₂`), a
-noncrossing partition other than the partition into one part, whose join with the part
-`{m₁, m₂}` is the partition into one part, has distinct parts through `m₁` and `m₂` that cover
-`s`. -/
+/-- For positions $`m_1 \le m_2` adjacent in {lean}`s` (every position of {lean}`s` is $`\le m_1` or
+$`\ge m_2`), a noncrossing partition other than the partition into one part, whose join with the
+part $`\{m_1, m_2\}` is the partition into one part, has distinct parts through {lean}`m₁` and
+{lean}`m₂` that cover {lean}`s`. -/
 theorem part_union_eq_of_sup_pairPartition_eq_top {m₁ m₂ : α} (hpair : {m₁, m₂} ⊆ s)
     (hle : m₁ ≤ m₂) (hadj : ∀ z ∈ s, z ≤ m₁ ∨ m₂ ≤ z) {x : NoncrossingPartition s} (hxtop : x ≠ ⊤)
     (hx : x ⊔ ⟨pairPartition s m₁ m₂ hpair, isNoncrossing_pairPartition hpair⟩ = ⊤) :
@@ -691,8 +707,9 @@ theorem part_union_eq_of_sup_pairPartition_eq_top {m₁ m₂ : α} (hpair : {m�
   rwa [hu] at hpart
 
 open Finpartition in
-/-- If a noncrossing split of `s` separates `m₁` and `m₂`, it differs from `⊤` and its join
-with the pair partition `{m₁, m₂}` is `⊤`. -/
+/-- If a noncrossing split of {lean}`s` separates {lean}`m₁` and {lean}`m₂`, it differs from
+{lean}`(⊤ : NoncrossingPartition s)` and its join with the pair partition $`\{m_1, m_2\}` is
+{lean}`(⊤ : NoncrossingPartition s)`. -/
 theorem splitPartition_mem_erase_top_sup_pairPartition {m₁ m₂ : α} (hpair : {m₁, m₂} ⊆ s)
     {T : Finset α} (hnc : (splitPartition s T).IsNoncrossing) (hm₂T : m₂ ∈ T) (hm₁T : m₁ ∉ T) :
     (⟨splitPartition s T, hnc⟩ : NoncrossingPartition s) ∈
@@ -711,9 +728,9 @@ theorem splitPartition_mem_erase_top_sup_pairPartition {m₁ m₂ : α} (hpair :
   rw [part_splitPartition_of_notMem hm₁ hm₁T, coe_top, Finpartition.part_top hm₁] at h₁
   exact (mem_sdiff.1 (h₁.symm ▸ hm₂ : m₂ ∈ s \ T)).2 hm₂T
 
-/-- Let `m₁` be a lower bound of `s` and `m₂` the least position of `s.erase m₁`. If the parts
-through these points are distinct and cover `s`, the part through `m₂` is an initial segment of
-`s.erase m₁`. -/
+/-- Let {lean}`m₁` be a lower bound of {lean}`s` and {lean}`m₂` the least position of
+{lean}`s.erase m₁`. If the parts through these points are distinct and cover {lean}`s`, the part
+through {lean}`m₂` is an initial segment of {lean}`s.erase m₁`. -/
 private theorem filter_le_max'_eq_part {m₁ m₂ : α} {x : NoncrossingPartition s}
     (hm₂ : m₂ ∈ s) (hx : x.val.part m₁ ∪ x.val.part m₂ = s) (hne : x.val.part m₁ ≠ x.val.part m₂)
     (hmin₁ : ∀ z ∈ s, m₁ ≤ z) (hmin₂ : ∀ z ∈ s.erase m₁, m₂ ≤ z) :
@@ -739,9 +756,9 @@ private theorem filter_le_max'_eq_part {m₁ m₂ : α} {x : NoncrossingPartitio
     ((x.val.mem_part_iff_part_eq_part hys hm₂).1 hyC).symm h₁₂ h₂z hzy')
 
 open Finpartition in
-/-- Let `m₁ < m₂` be the first two positions of `s`. Sum over the proper partitions whose
-join with the pair partition is top by splitting off each initial segment of `s.erase m₁`
-that contains `m₂`. -/
+/-- Let $`m_1 < m_2` be the first two positions of {lean}`s`. Sum over the proper partitions whose
+join with the pair partition is top by splitting off each initial segment of {lean}`s.erase m₁`
+that contains {lean}`m₂`. -/
 theorem sum_erase_top_eq_sum_splitPartition {M : Type*} [AddCommMonoid M] {m₁ m₂ : α}
     (hpair : {m₁, m₂} ⊆ s) (hmin₁ : ∀ z ∈ s, m₁ ≤ z) (hm₂ : m₂ ∈ s.erase m₁)
     (hmin₂ : ∀ z ∈ s.erase m₁, m₂ ≤ z) (g : NoncrossingPartition s → M) :

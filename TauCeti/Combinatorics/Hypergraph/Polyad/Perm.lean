@@ -21,13 +21,18 @@ set_option doc.verso true
 # Permuting the roles of a triadic polyad
 
 An unordered triple of vertices has six injective orderings {forward_lean}`Fin 3 → V`, related by
-precomposition with permutations `σ : Equiv.Perm (Fin 3)`. When those orderings are classified by
-polyads over a lower skeleton $`S`, precomposing a triple $`x` with $`\sigma` permutes the three
-vertex cells of `Polyad3.ofTriple S x` and re-orients its three pair colors using the palette
-reversal `S.pairColors.rev` whenever $`\sigma` reverses a canonically oriented role pair.
+precomposition with permutations {forward_lean}`(σ : Equiv.Perm (Fin 3))`. When those orderings are
+classified by polyads over a lower skeleton $`S`, precomposing a triple $`x` with $`\sigma` permutes
+the three vertex cells of its polyad {name (full := TauCeti.Polyad3.ofTriple)}`Polyad3.ofTriple`
+and re-orients its three pair colors using the palette reversal
+{name (full := TauCeti.PairColorSystem.rev)}`PairColorSystem.rev` of
+{name (full := TauCeti.PairSkeleton3.pairColors)}`PairSkeleton3.pairColors` whenever $`\sigma`
+reverses a canonically oriented role pair.
 
-This file packages that right action as `Polyad3.perm P σ` (together with the induced left
-`MulAction (Equiv.Perm (Fin 3))ᵐᵒᵖ (Polyad3 S)` instance), mediated by the role-indexed accessors
+This file packages that right action of $`\sigma` on a polyad $`P` as
+{forward (full := TauCeti.Polyad3.perm)}`Polyad3.perm` (together with the induced left
+{lean}`MulAction (Equiv.Perm (Fin 3))ᵐᵒᵖ` instance on {name (full := TauCeti.Polyad3)}`Polyad3`),
+mediated by the role-indexed accessors
 {forward (full := TauCeti.Polyad3.cell)}`Polyad3.cell` and
 {forward (full := TauCeti.Polyad3.colorAt)}`Polyad3.colorAt`. These identities let random
 recolorings of unordered triples be chosen once per {lean}`Equiv.Perm (Fin 3)`-orbit of fine polyads
@@ -35,26 +40,27 @@ while simultaneously controlling subpolyad counts on all six role orientations.
 
 ## Main definitions
 
-* {forward}`TauCeti.Polyad3.cell`: the vertex cell of a polyad at role `i : Fin 3`.
+* {forward}`TauCeti.Polyad3.cell`: the vertex cell of a polyad at role {forward_lean}`(i : Fin 3)`.
 * {forward}`TauCeti.Polyad3.colorAt`: the directed pair color of a polyad on distinct roles
   $`(i, j)`.
 * {forward}`TauCeti.Polyad3.perm`: right action of {lean}`Equiv.Perm (Fin 3)` permuting the roles of
   a polyad.
-* {forward}`TauCeti.Polyad3.permEquiv`: role permutation by $`\sigma` as an equivalence on
-  `Polyad3 S`.
+* {forward}`TauCeti.Polyad3.permEquiv`: role permutation by $`\sigma` as an equivalence on the
+  polyads {name (full := TauCeti.Polyad3)}`Polyad3` over $`S`.
 
 ## Main results
 
 * {forward}`TauCeti.Polyad3.ofTriple_comp_perm`: precomposing an injective triple by $`\sigma`
   permutes its polyad by $`\sigma`.
-* {forward}`TauCeti.Polyad3.card_support_perm`: role permutation preserves `#P.support`.
+* {forward}`TauCeti.Polyad3.card_support_perm`: role permutation preserves
+  $`\#\operatorname{support}(P)`.
 * {forward}`TauCeti.Polyad3.map_perm`, {forward}`TauCeti.Polyad3.coarsen_perm`: role permutation
   commutes with reversal-compatible polyad maps and coarsenings.
 * {forward}`TauCeti.Polyad3.coarsen_perm_of_support_nonempty`: on any fine polyad with nonempty
   support, role permutation commutes with coarsening along any pair-color projection recovering the
   coarse pair coloring.
 * {forward}`TauCeti.Colored3Graph.relativeDensity_perm`: role permutation preserves
-  `H.relativeDensity c P`.
+  {name}`TauCeti.Colored3Graph.relativeDensity` of $`H` at $`c` and $`P`.
 -/
 
 public section
@@ -67,7 +73,7 @@ namespace Polyad3
 
 variable {κ V : Type*} [Fintype V] [DecidableEq V] {S : PairSkeleton3 κ V}
 
-/-- The vertex cell of {lean}`P` at role `i : Fin 3`. -/
+/-- The vertex cell of {lean}`P` at role {forward_lean}`(i : Fin 3)`. -/
 def cell (P : Polyad3 S) : Fin 3 → Finset V :=
   ![P.c₀, P.c₁, P.c₂]
 

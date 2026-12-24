@@ -8,74 +8,90 @@ module
 public import TauCeti.Combinatorics.PlanarMatching.Compose
 import all TauCeti.Combinatorics.PlanarMatching.Glue
 import all TauCeti.Combinatorics.PlanarMatching.Associativity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The tensor product of Temperley–Lieb diagrams
 
-The tensor product `f.tensor g : TLDiagram (n + n') (m + m')` of two Temperley–Lieb diagrams
-`f : n → m` and `g : n' → m'` places `g` to the right of `f` and keeps the circles of both.
+The tensor product
+{forward_lean (ns := TauCeti)}`((f : TLDiagram n m).tensor (g : TLDiagram n' m') : TLDiagram (n + n') (m + m'))`
+of two Temperley–Lieb diagrams
+$`f : n \to m` and $`g : n' \to m'` places $`g` to the right of $`f` and keeps the circles of both.
 
-In the counterclockwise numbering of the boundary, the points of `f.tensor g` are, in order, the
-`n` bottom points of `f`, the `n'` bottom points of `g`, the `m'` top points of `g` (from right to
-left) and the `m` top points of `f` (from right to left). So the boundary of `g` is a block of
-consecutive points inserted into the boundary of `f` between its bottom and its top points, and the
-matching of `f.tensor g` is `TauCeti.PlanarMatching.insertBlock f.matching g.matching`: the arcs of
-`g` on the block, and the arcs of `f` around it.
+In the counterclockwise numbering of the boundary, the points of
+{forward_lean (ns := TauCeti)}`(f : TLDiagram n m).tensor (g : TLDiagram n' m')` are, in order, the
+$`n` bottom points of $`f`, the $`n'` bottom points of $`g`, the $`m'` top points of $`g` (from
+right to left) and the $`m` top points of $`f` (from right to left). So the boundary of $`g` is a
+block of consecutive points inserted into the boundary of $`f` between its bottom and its top
+points, and the matching of {forward}`TauCeti.TLDiagram.tensor` of $`f` and $`g` is
+{forward_lean (ns := TauCeti)}`PlanarMatching.insertBlock (f : TLDiagram n m).matching
+(g : TLDiagram n' m').matching`: the arcs of $`g` on the block, and the arcs of $`f` around it.
 
-The tensor product is functorial for composition, `TauCeti.TLDiagram.tensor_comp_tensor` (the
-interchange law), sends identities to identities, and is associative and unital up to the
-transports `TauCeti.TLDiagram.cast` along the equalities of the numbers of points. These are the
-laws behind the strict monoidal structure of the Temperley–Lieb diagram category.
+The tensor product is functorial for composition, {forward}`TauCeti.TLDiagram.tensor_comp_tensor`
+(the interchange law), sends identities to identities, and is associative and unital up to the
+transports {name}`TauCeti.TLDiagram.cast` along the equalities of the numbers of points. These are
+the laws behind the strict monoidal structure of the Temperley–Lieb diagram category.
 
 ## Main definitions
 
-* `TauCeti.PlanarMatching.insertBlock x y`: the planar matching `y` inserted as a block of
-  consecutive points into the planar matching `x`.
-* `TauCeti.TLDiagram.tensor f g`: the tensor product of Temperley–Lieb diagrams, `g` to the right
-  of `f`.
+* {forward_lean}`TauCeti.PlanarMatching.insertBlock x y`: the planar matching $`y` inserted as a
+  block of consecutive points into the planar matching $`x`.
+* {forward_lean}`TauCeti.TLDiagram.tensor f g`: the tensor product of Temperley–Lieb diagrams, $`g`
+  to the right of $`f`.
 
 ## Main results
 
-* `TauCeti.TLDiagram.tensor_comp_tensor`: the interchange law
-  `(f₁ ⊗ f₂) ≫ (g₁ ⊗ g₂) = (f₁ ≫ g₁) ⊗ (f₂ ≫ g₂)`, for the matchings and for the circles.
-* `TauCeti.TLDiagram.id_tensor_id`: the tensor product of identity diagrams is an identity
+* {forward}`TauCeti.TLDiagram.tensor_comp_tensor`: the interchange law
+  $`(f_1 \otimes f_2) \gg (g_1 \otimes g_2) = (f_1 \gg g_1) \otimes (f_2 \gg g_2)`, for the
+  matchings and for the circles.
+* {forward}`TauCeti.TLDiagram.id_tensor_id`: the tensor product of identity diagrams is an identity
   diagram.
-* `TauCeti.TLDiagram.tensor_assoc`, `TauCeti.TLDiagram.id_zero_tensor`,
-  `TauCeti.TLDiagram.tensor_id_zero`: associativity and unitality of the tensor product.
-* `TauCeti.TLDiagram.matching_zero_tensor`, `TauCeti.TLDiagram.matching_tensor_zero`: a diagram
-  `0 → 0`, which only carries circles, does not change the matching of the other factor.
-* `TauCeti.TLDiagram.verticalReflect_tensor`: turning a tensor product upside down turns each
-  factor upside down.
-* `TauCeti.TLDiagram.matching_tensor_eq_iff`, `TauCeti.TLDiagram.tensor_left_inj`,
-  `TauCeti.TLDiagram.tensor_right_inj`: the tensor product is injective in each factor.
-* `TauCeti.PlanarMatching.insertBlock_zero`, `TauCeti.PlanarMatching.zero_insertBlock`,
-  `TauCeti.PlanarMatching.nested_insertBlock`,
-  `TauCeti.PlanarMatching.cast_insertBlock_insertBlock`: the unit, identity and associativity
-  laws of block insertion, from which the corresponding laws of the tensor product follow.
-* `TauCeti.PlanarMatching.insertBlock_append`, `TauCeti.PlanarMatching.append_insertBlock`,
-  `TauCeti.PlanarMatching.cast_insertBlock_insertBlock_eq_insertBlock_append`,
-  `TauCeti.PlanarMatching.add_zero_insertBlock`, `TauCeti.PlanarMatching.zero_add_insertBlock`:
-  block insertion and juxtaposition of planar matchings.
-* `TauCeti.PlanarMatching.insertBlock_eq_insertBlock_iff`: block insertion determines both the
-  outer and the inserted matching.
-* `TauCeti.PlanarMatching.insertAdjacentArcEquiv`: inserting the single nested arc is inverse to
-  contracting that arc. With `PlanarMatching.exists_val_apply_eq_val_add_one`, this yields
-  `TauCeti.PlanarMatching.exists_eq_insertBlock_nested_one`, which removes an innermost cup
-  from any nonempty planar matching.
+* {forward}`TauCeti.TLDiagram.tensor_assoc`, {forward}`TauCeti.TLDiagram.id_zero_tensor`,
+  {forward}`TauCeti.TLDiagram.tensor_id_zero`: associativity and unitality of the tensor product.
+* {forward}`TauCeti.TLDiagram.matching_zero_tensor`,
+  {forward}`TauCeti.TLDiagram.matching_tensor_zero`: a diagram $`0 \to 0`, which only carries
+  circles, does not change the matching of the other factor.
+* {forward}`TauCeti.TLDiagram.verticalReflect_tensor`: turning a tensor product upside down turns
+  each factor upside down.
+* {forward}`TauCeti.TLDiagram.matching_tensor_eq_iff`, {forward}`TauCeti.TLDiagram.tensor_left_inj`,
+  {forward}`TauCeti.TLDiagram.tensor_right_inj`: the tensor product is injective in each factor.
+* {forward}`TauCeti.PlanarMatching.insertBlock_zero`,
+  {forward}`TauCeti.PlanarMatching.zero_insertBlock`,
+  {forward}`TauCeti.PlanarMatching.nested_insertBlock`,
+  {forward}`TauCeti.PlanarMatching.cast_insertBlock_insertBlock`: the unit, identity and
+  associativity laws of block insertion, from which the corresponding laws of the tensor product
+  follow.
+* {forward}`TauCeti.PlanarMatching.insertBlock_append`,
+  {forward}`TauCeti.PlanarMatching.append_insertBlock`,
+  {forward}`TauCeti.PlanarMatching.cast_insertBlock_insertBlock_eq_insertBlock_append`,
+  {forward}`TauCeti.PlanarMatching.add_zero_insertBlock`,
+  {forward}`TauCeti.PlanarMatching.zero_add_insertBlock`: block insertion and juxtaposition of
+  planar matchings.
+* {forward}`TauCeti.PlanarMatching.insertBlock_eq_insertBlock_iff`: block insertion determines both
+  the outer and the inserted matching.
+* {forward}`TauCeti.PlanarMatching.insertAdjacentArcEquiv`: inserting the single nested arc is
+  inverse to contracting that arc. With
+  {name (full := TauCeti.PlanarMatching.exists_val_apply_eq_val_add_one)}`PlanarMatching.exists_val_apply_eq_val_add_one`,
+  this yields {forward}`TauCeti.PlanarMatching.exists_eq_insertBlock_nested_one`, which removes an
+  innermost cup from any nonempty planar matching.
 
 ## Implementation notes
 
-The proofs work with partner functions `ℕ → ℕ`, as in
-`TauCeti.Combinatorics.PlanarMatching.Associativity`, whose private machinery this file imports
-with `import all`. Composing two tensor products glues two blocks of nested pairs: the pairs between
-the top of `f₁` and the bottom of `g₁`, which lie between the two inserted blocks of `f₂` and `g₂`,
-and the pairs between the top of `f₂` and the bottom of `g₂`, inside the merged inserted block. The
-interchange law reduces to the fact that contracting a pair of consecutive points commutes with
-inserting a block, whether the pair lies before the block, after it, or inside it.
+The proofs work with partner functions $`\mathbb{N} \to \mathbb{N}`, as in
+{module}`TauCeti.Combinatorics.PlanarMatching.Associativity`, whose private machinery this file
+imports with {lit}`import all`. Composing two tensor products glues two blocks of nested pairs:
+the pairs between the top of $`f_1` and the bottom of $`g_1`, which lie between the two inserted
+blocks of
+$`f_2` and $`g_2`, and the pairs between the top of $`f_2` and the bottom of $`g_2`, inside the
+merged inserted block. The interchange law reduces to the fact that contracting a pair of
+consecutive points commutes with inserting a block, whether the pair lies before the block, after
+it, or inside it.
 
 ## References
 
-* J. Chen, *The Temperley–Lieb categories and skein modules*, arXiv:1502.06845, §2.
+* J. Chen, _The Temperley–Lieb categories and skein modules_, arXiv:1502.06845, §2.
 -/
 
 public section
@@ -86,8 +102,8 @@ namespace PlanarMatching
 
 /-! ### Inserting a block, on partner functions -/
 
-/-- The partner function of a matching with partner function `φ` into which a block with partner
-function `ψ` on `l` points is inserted before position `c`. -/
+/-- The partner function of a matching with partner function {lean}`φ` into which a block with
+partner function {lean}`ψ` on {lean}`l` points is inserted before position {lean}`c`. -/
 private def insFn (c l : ℕ) (φ ψ : ℕ → ℕ) (q : ℕ) : ℕ :=
   if q < c then ins c l (φ q) else if q < c + l then c + ψ (q - c) else ins c l (φ (q - l))
 
@@ -154,7 +170,7 @@ private theorem insFn_lt (x : PlanarMatching (a + b)) (y : PlanarMatching l) {q 
     rw [insFn_add _ _ hv]
     omega
 
-/-- The involution underlying `TauCeti.PlanarMatching.insertBlock`. -/
+/-- The involution underlying {forward}`TauCeti.PlanarMatching.insertBlock`. -/
 private def insertFun (x : PlanarMatching (a + b)) (y : PlanarMatching l) (i : Fin (a + l + b)) :
     Fin (a + l + b) :=
   ⟨insFn a l (pv x) (pv y) i, insFn_lt x y i.isLt⟩
@@ -207,10 +223,10 @@ private theorem insFn_not_lt (x : PlanarMatching (a + b)) (y : PlanarMatching l)
     have := pv_not_lt y hv' (by omega) (by omega : v' < pv y v)
     omega
 
-/-- **Inserting a block**: the planar matching `y` of `l` points inserted into the planar matching
-`x` of `a + b` points, between its first `a` and its last `b` points. The points `a, …, a + l - 1`
-of the result carry the arcs of `y`, and the other points the arcs of `x`, the last `b` of them
-shifted by `l`. -/
+/-- *Inserting a block*: the planar matching {lean}`y` of {lean}`l` points inserted into the planar
+matching {lean}`x` of $`a + b` points, between its first {lean}`a` and its last {lean}`b` points.
+The points $`a, \ldots, a + l - 1` of the result carry the arcs of {lean}`y`, and the other points
+the arcs of {lean}`x`, the last {lean}`b` of them shifted by {lean}`l`. -/
 def insertBlock (x : PlanarMatching (a + b)) (y : PlanarMatching l) : PlanarMatching (a + l + b) :=
   ⟨PerfectMatching.ofInvolutive (insertFun_involutive x y) (insertFun_ne x y),
     Equiv.Perm.isNoncrossingMatching_iff.mpr fun i j hij hji => by
@@ -228,7 +244,7 @@ private theorem pv_insertBlock (x : PlanarMatching (a + b)) (y : PlanarMatching 
     rw [pv_of_le x (show a + b ≤ q - l by omega), ins_of_le (show a ≤ q - l by omega)]
     omega
 
-/-- Inserting a block keeps the arcs of the inserted matching, shifted by `a`. -/
+/-- Inserting a block keeps the arcs of the inserted matching, shifted by {lean}`a`. -/
 @[simp]
 theorem insertBlock_val_castAdd_natAdd (x : PlanarMatching (a + b)) (y : PlanarMatching l)
     (j : Fin l) :
@@ -239,8 +255,8 @@ theorem insertBlock_val_castAdd_natAdd (x : PlanarMatching (a + b)) (y : PlanarM
   simp only [Fin.val_castAdd, Fin.val_natAdd]
   rw [insFn_add _ _ j.isLt, pv_coe]
 
-/-- Inserting a block keeps the arcs of the outer matching at its first `a` points: the partner of
-such a point is shifted past the block when it is one of the last `b` points. -/
+/-- Inserting a block keeps the arcs of the outer matching at its first {lean}`a` points: the
+partner of such a point is shifted past the block when it is one of the last {lean}`b` points. -/
 @[simp]
 theorem coe_insertBlock_val_castAdd_castAdd (x : PlanarMatching (a + b)) (y : PlanarMatching l)
     (i : Fin a) :
@@ -253,8 +269,9 @@ theorem coe_insertBlock_val_castAdd_castAdd (x : PlanarMatching (a + b)) (y : Pl
   simp only [Fin.val_castAdd]
   rw [h, ← Fin.val_castAdd b i, pv_coe, ins]
 
-/-- Inserting a block keeps the arcs of the outer matching at its last `b` points, shifted by `l`:
-the partner of such a point is shifted past the block when it is one of the last `b` points. -/
+/-- Inserting a block keeps the arcs of the outer matching at its last {lean}`b` points, shifted by
+{lean}`l`: the partner of such a point is shifted past the block when it is one of the last
+{lean}`b` points. -/
 @[simp]
 theorem coe_insertBlock_val_natAdd (x : PlanarMatching (a + b)) (y : PlanarMatching l)
     (j : Fin b) :
@@ -282,7 +299,7 @@ private theorem rejoin_ne {K : ℕ} (x : PlanarMatching K) {c q : ℕ} (hc : c +
   have h := splice_ne (pv_pv_eq x) (pv_ne x (by omega : c < K)) (pv_ne x hc) hs.1 hs.2
   rwa [splice_of_ne _ hs.1 hs.2] at h
 
-/-- **Contracting a pair inside the block** is contracting it in the inserted matching. -/
+/-- *Contracting a pair inside the block* is contracting it in the inserted matching. -/
 private theorem contractFn_insFn_add {c j : ℕ} (φ : ℕ → ℕ) (y : PlanarMatching l)
     (hj : j + 2 ≤ l) :
     contractFn (c + j) (insFn c l φ (pv y)) = insFn c (l - 2) φ (contractFn j (pv y)) ∧
@@ -327,7 +344,7 @@ private theorem rejoin_insFn_ins {c l j j' : ℕ} (φ ψ : ℕ → ℕ) (h₁ : 
   rw [rejoin_of_ne _ hw₁ hw₂, rejoin_of_ne _ (fun h => hw₁ (ins_injective c l (h.trans h₁.symm)))
     (fun h => hw₂ (ins_injective c l (h.trans h₂.symm)))]
 
-/-- **Contracting a pair before the block** is contracting it in the outer matching. -/
+/-- *Contracting a pair before the block* is contracting it in the outer matching. -/
 private theorem contractFn_insFn_of_lt {K c j : ℕ} (x : PlanarMatching K) (ψ : ℕ → ℕ)
     (hj : j ≤ c) (hc : c + 2 ≤ K) :
     contractFn j (insFn (c + 2) l (pv x) ψ) = insFn c l (contractFn j (pv x)) ψ ∧
@@ -355,7 +372,7 @@ private theorem contractFn_insFn_of_lt {K c j : ℕ} (x : PlanarMatching K) (ψ 
     simp only [ins]
     split_ifs <;> omega
 
-/-- **Contracting a pair after the block** is contracting it in the outer matching. -/
+/-- *Contracting a pair after the block* is contracting it in the outer matching. -/
 private theorem contractFn_insFn_of_le {K c j : ℕ} (x : PlanarMatching K) (y : PlanarMatching l)
     (hj : c ≤ j) (hK : j + 2 ≤ K) :
     contractFn (j + l) (insFn c l (pv x) (pv y)) = insFn c l (contractFn j (pv x)) (pv y) ∧
@@ -386,8 +403,8 @@ private theorem contractFn_insFn_of_le {K c j : ℕ} (x : PlanarMatching K) (y :
 
 /-! ### Gluing next to or inside an inserted block -/
 
-/-- Gluing a block of nested pairs splits into gluing its `i` innermost pairs, then its `j`
-outermost ones. -/
+/-- Gluing a block of nested pairs splits into gluing its {lean}`i` innermost pairs, then its
+{lean}`j` outermost ones. -/
 private theorem glueFn_add (c j : ℕ) :
     ∀ (i : ℕ) (φ : ℕ → ℕ), glueFn c (j + i) φ = glueFn c j (glueFn (c + j) i φ) ∧
       glueCircles c (j + i) φ = glueCircles (c + j) i φ + glueCircles c j (glueFn (c + j) i φ)
@@ -626,9 +643,9 @@ theorem nested_insertBlock (n n' : ℕ) :
   · rw [insFn_add _ _ hj, pv_nested n' hj]
     omega
 
-/-- **Block insertion is associative**: inserting `z` into the result of inserting `y` into `x`,
-at a point of the block of `y`, is inserting into `x` the result of inserting `z` into `y`, up to
-the relabelling of the sizes. -/
+/-- *Block insertion is associative*: inserting {lean}`z` into the result of inserting {lean}`y`
+into {lean}`x`, at a point of the block of {lean}`y`, is inserting into {lean}`x` the result of
+inserting {lean}`z` into {lean}`y`, up to the relabelling of the sizes. -/
 theorem cast_insertBlock_insertBlock {a' b' b'' : ℕ} (h : a + (a' + b') + b = a + a' + b'')
     (x : PlanarMatching (a + b)) (y : PlanarMatching (a' + b')) (z : PlanarMatching l) :
     (cast h (x.insertBlock y)).insertBlock z =
@@ -784,8 +801,8 @@ theorem insertBlock_nested_one_contract_cast (x : PlanarMatching (a + 2 + b))
   · rw [insFn_add _ _ hv, pv_nested 1 hv]
     grind
 
-/-- Inserting a single arc after the first `a` points identifies matchings on `a + b` points
-with matchings on `a + 2 + b` points that join `a` to `a + 1`. The inverse deletes that arc
+/-- Inserting a single arc after the first {lean}`a` points identifies matchings on $`a + b` points
+with matchings on $`a + 2 + b` points that join {lean}`a` to $`a + 1`. The inverse deletes that arc
 by contraction. -/
 def insertAdjacentArcEquiv (a b : ℕ) :
     PlanarMatching (a + b) ≃
@@ -834,9 +851,10 @@ open PlanarMatching
 
 variable {n m p n' m' p' n'' m'' : ℕ}
 
-/-- The **tensor product** of Temperley–Lieb diagrams `f : n → m` and `g : n' → m'`: the diagram
-`n + n' → m + m'` with `g` placed to the right of `f`. Its matching inserts the matching of `g`
-between the bottom and the top points of `f`, and its circles are those of `f` and of `g`. -/
+/-- The *tensor product* of Temperley–Lieb diagrams $`f : n \to m` and $`g : n' \to m'`: the diagram
+$`n + n' \to m + m'` with {lean}`g` placed to the right of {lean}`f`. Its matching inserts the
+matching of {lean}`g` between the bottom and the top points of {lean}`f`, and its circles are those
+of {lean}`f` and of {lean}`g`. -/
 def tensor (f : TLDiagram n m) (g : TLDiagram n' m') : TLDiagram (n + n') (m + m') where
   matching := PlanarMatching.cast (by omega) (f.matching.insertBlock g.matching)
   circles := f.circles + g.circles
@@ -873,9 +891,9 @@ private theorem pv_matching_tensor (f : TLDiagram n m) (g : TLDiagram n' m') :
     pv (f.tensor g).matching = insFn n (n' + m') (pv f.matching) (pv g.matching) := by
   rw [matching_tensor, pv_cast_eq, pv_insertBlock]
 
-/-- **The interchange law**: stacking two tensor products is the tensor product of the stacks,
-`(f₁ ⊗ f₂) ≫ (g₁ ⊗ g₂) = (f₁ ≫ g₁) ⊗ (f₂ ≫ g₂)`. Both sides have the same matching and close the
-same circles. -/
+/-- *The interchange law*: stacking two tensor products is the tensor product of the stacks,
+$`(f_1 \otimes f_2) \gg (g_1 \otimes g_2) = (f_1 \gg g_1) \otimes (f_2 \gg g_2)`. Both sides have
+the same matching and close the same circles. -/
 theorem tensor_comp_tensor (f₁ : TLDiagram n m) (f₂ : TLDiagram n' m') (g₁ : TLDiagram m p)
     (g₂ : TLDiagram m' p') :
     (f₁.tensor f₂).comp (g₁.tensor g₂) = (f₁.comp g₁).tensor (f₂.comp g₂) := by
@@ -921,16 +939,16 @@ theorem tensor_comp_tensor (f₁ : TLDiagram n m) (f₂ : TLDiagram n' m') (g₁
     simp only [pv_append_eq]
     omega
 
-/-- The tensor product of identity diagrams is an identity diagram: `n` straight strands next to
-`n'` straight strands are `n + n'` straight strands. -/
+/-- The tensor product of identity diagrams is an identity diagram: {lean}`n` straight strands next
+to {lean}`n'` straight strands are $`n + n'` straight strands. -/
 @[simp]
 theorem id_tensor_id (n n' : ℕ) : (id n).tensor (id n') = id (n + n') := by
   ext : 1
   · simp [matching_id]
   · simp
 
-/-- **Associativity of the tensor product**: `(f ⊗ g) ⊗ h` is `f ⊗ (g ⊗ h)`, transported along the
-associativity of the numbers of points. -/
+/-- *Associativity of the tensor product*: $`(f \otimes g) \otimes h` is $`f \otimes (g \otimes h)`,
+transported along the associativity of the numbers of points. -/
 theorem tensor_assoc (f : TLDiagram n m) (g : TLDiagram n' m') (h : TLDiagram n'' m'') :
     (f.tensor g).tensor h = TLDiagram.cast (Nat.add_assoc n n' n'').symm
       (Nat.add_assoc m m' m'').symm (f.tensor (g.tensor h)) := by
@@ -958,8 +976,8 @@ theorem tensor_id_zero (f : TLDiagram n m) : f.tensor (id 0) = f := by
   · simp [matching_id]
   · simp
 
-/-- One more straight strand to the right of `k` straight strands next to a diagram makes `k + 1`
-straight strands next to it. -/
+/-- One more straight strand to the right of {lean}`k` straight strands next to a diagram makes
+$`k + 1` straight strands next to it. -/
 theorem tensor_id_tensor_id_one {k : ℕ} (f : TLDiagram n m) :
     (f.tensor (id k)).tensor (id 1) = f.tensor (id (k + 1)) := by
   rw [tensor_assoc, id_tensor_id]
@@ -967,13 +985,13 @@ theorem tensor_id_tensor_id_one {k : ℕ} (f : TLDiagram n m) :
   · exact PlanarMatching.ext fun i => by simp
   · simp
 
-/-- Tensoring with a diagram `0 → 0` on the left keeps the matching, up to the relabelling of the
+/-- Tensoring with a diagram $`0 \to 0` on the left keeps the matching, up to the relabelling of the
 sizes. -/
 theorem matching_zero_tensor (g : TLDiagram 0 0) (f : TLDiagram n m) :
     (g.tensor f).matching = PlanarMatching.cast (by omega) f.matching := by
   rw [matching_tensor, zero_insertBlock, PlanarMatching.cast_cast]
 
-/-- Tensoring with a diagram `0 → 0` on the right keeps the matching. -/
+/-- Tensoring with a diagram $`0 \to 0` on the right keeps the matching. -/
 theorem matching_tensor_zero (f : TLDiagram n m) (g : TLDiagram 0 0) :
     (f.tensor g).matching = f.matching := by
   apply eq_of_pv_eq
@@ -1004,7 +1022,7 @@ theorem tensor_right_inj (f : TLDiagram n m) {g₁ g₂ : TLDiagram n' m'} :
   rw [circles_tensor, circles_tensor] at hc
   exact TLDiagram.ext (matching_tensor_eq_iff.mp (congrArg matching h)).2 (by omega)
 
-/-- **Vertical reflection is monoidal**: turning a tensor product upside down is the tensor product
+/-- *Vertical reflection is monoidal*: turning a tensor product upside down is the tensor product
 of the two factors turned upside down, in the same order. -/
 @[simp]
 theorem verticalReflect_tensor (f : TLDiagram n m) (g : TLDiagram n' m') :

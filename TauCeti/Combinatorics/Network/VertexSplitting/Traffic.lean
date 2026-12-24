@@ -8,6 +8,8 @@ module
 public import TauCeti.Combinatorics.Network.Augmentation
 public import TauCeti.Combinatorics.Network.VertexSplitting.Basic
 
+set_option doc.verso true
+
 /-!
 # Traffic carried by walks in a split network
 

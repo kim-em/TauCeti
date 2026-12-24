@@ -7,25 +7,28 @@ module
 
 public import TauCeti.Combinatorics.SimpleGraph.PathGraph.Basic
 import Mathlib.Combinatorics.SimpleGraph.Ends.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Components left by deleting a branch vertex of a tree
 
-Deleting a vertex `c` from a tree separates it into one component for each neighbour of `c`.
+Deleting a vertex $`c` from a tree separates it into one component for each neighbour of $`c`.
 When every vertex of the complement has degree at most two there, the resulting components are
-paths.  This is the graph-theoretic extraction step behind the `D` and `E` branches of the
+paths.  This is the graph-theoretic extraction step behind the $`D` and $`E` branches of the
 finite-type Dynkin-diagram classification.
 
 ## Main results
 
-* `TauCeti.IsTree.neighborSetEquivConnectedComponentCompl`: the neighbours of a vertex index the
-  connected components left after deleting that vertex from a tree.
-* `TauCeti.IsTree.exists_equiv_pathGraph_components`: deleting a vertex of degree `n` from a finite
-  tree leaves `n` components, each a path when the complement has degree at most two.
+* {forward}`TauCeti.IsTree.neighborSetEquivConnectedComponentCompl`: the neighbours of a vertex
+  index the connected components left after deleting that vertex from a tree.
+* {forward}`TauCeti.IsTree.exists_equiv_pathGraph_components`: deleting a vertex of degree $`n` from
+  a finite tree leaves $`n` components, each a path when the complement has degree at most two.
 
 ## References
 
-See J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, Section 11.4, for
+See J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, Section 11.4, for
 the corresponding extraction in the classification of Dynkin diagrams.
 -/
 
@@ -37,7 +40,8 @@ open SimpleGraph
 
 variable {V : Type*} {G : SimpleGraph V}
 
-/-- Distinct neighbours of `c` lie in distinct components of `G ∖ {c}`, whenever `G` is acyclic.
+/-- Distinct neighbours of {lean}`c` lie in distinct components of $`G \setminus \{c\}`, whenever
+{lean}`G` is acyclic.
 
 Only acyclicity is used; connectedness plays no part. -/
 private theorem connectedComponentMk_neighborSet_injective (hG : G.IsAcyclic) (c : V) :
@@ -77,7 +81,8 @@ private theorem connectedComponentMk_neighborSet_injective (hG : G.IsAcyclic) (c
   have hsupp := congrArg (fun p : G.Path x y => p.val.support) heq
   exact hcq (by rw [hsupp]; simp [r])
 
-/-- Every component of `G ∖ {c}` contains a neighbour of `c`, whenever `G` is preconnected.
+/-- Every component of $`G \setminus \{c\}` contains a neighbour of {lean}`c`, whenever {lean}`G` is
+preconnected.
 
 Only preconnectedness is used; acyclicity plays no part. -/
 private theorem connectedComponentMk_neighborSet_surjective (hG : G.Preconnected) (c : V) :
@@ -94,10 +99,11 @@ private theorem connectedComponentMk_neighborSet_surjective (hG : G.Preconnected
   refine ⟨⟨a, haz.symm⟩, ?_⟩
   rw [← haC.choose_spec]
 
-/-- **The components of a tree with one vertex deleted are indexed by its neighbours.**
+/-- *The components of a tree with one vertex deleted are indexed by its neighbours.*
 
-The forward map sends a neighbour of `c` to the component of the graph induced on `{c}ᶜ` that
-contains it; the inverse sends a component to the unique neighbour of `c` that it contains. -/
+The forward map sends a neighbour of {lean}`c` to the component of the graph induced on
+{lean}`({c}ᶜ : Set V)` that contains it; the inverse sends a component to the unique neighbour of
+{lean}`c` that it contains. -/
 noncomputable def IsTree.neighborSetEquivConnectedComponentCompl (hG : G.IsTree) (c : V) :
     ↥(G.neighborSet c) ≃ (G.induce ({c}ᶜ : Set V)).ConnectedComponent :=
   Equiv.ofBijective _
@@ -112,12 +118,12 @@ noncomputable def IsTree.neighborSetEquivConnectedComponentCompl (hG : G.IsTree)
         ⟨x, Set.mem_compl_singleton_iff.mpr (G.ne_of_adj x.property).symm⟩ := by
   rfl
 
-/-- **Deleting a vertex of degree `n` from a finite tree leaves `n` components, and they are paths
-as soon as the complement has degree at most two.**
+/-- *Deleting a vertex of degree {lean}`n` from a finite tree leaves {lean}`n` components, and they
+are paths as soon as the complement has degree at most two.*
 
-The equivalence `e` records which component begins at each neighbour of `c`.  The second conclusion
-is deliberately componentwise: each component carries its own natural path length, which is the arm
-length used in the subsequent reindexing onto a star. -/
+The equivalence $`e` records which component begins at each neighbour of {lean}`c`. The second
+conclusion is deliberately componentwise: each component carries its own natural path length, which
+is the arm length used in the subsequent reindexing onto a star. -/
 theorem IsTree.exists_equiv_pathGraph_components [Fintype V] [DecidableEq V] [DecidableRel G.Adj]
     (hG : G.IsTree) (c : V) {n : ℕ} (hc : G.degree c = n)
     (hdeg : ∀ v, (G.induce ({c}ᶜ : Set V)).degree v ≤ 2) :

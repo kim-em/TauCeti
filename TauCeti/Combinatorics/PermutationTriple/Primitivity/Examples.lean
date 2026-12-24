@@ -8,6 +8,8 @@ module
 public import TauCeti.Combinatorics.PermutationTriple.Primitivity.Basic
 public import TauCeti.Combinatorics.PermutationTriple.Examples
 
+set_option doc.verso true
+
 /-!
 # Examples of deciding primitivity of permutation triples
 
@@ -23,11 +25,11 @@ namespace PermutationTriple
 
 open MulAction
 
-/-- The torus triple is not primitive: `{0, 2}` is a nontrivial block. -/
+/-- The torus triple is not primitive: $`\{0, 2\}` is a nontrivial block. -/
 theorem not_isPrimitive_torusTriple : ¬ torusTriple.IsPrimitive := fun h =>
   not_isPreprimitive_torusTriple ((isPrimitive_iff _).mp h)
 
-/-- The torus triple is imprimitive: `{0, 2}` is a nontrivial block. -/
+/-- The torus triple is imprimitive: $`\{0, 2\}` is a nontrivial block. -/
 theorem isPrimitiveBool_torusTriple : torusTriple.isPrimitiveBool = false :=
   Bool.eq_false_iff.mpr fun h =>
     not_isPrimitive_torusTriple ((isPrimitiveBool_eq_true_iff _).mp h)

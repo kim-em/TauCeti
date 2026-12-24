@@ -10,45 +10,48 @@ public import TauCeti.GroupTheory.Perm.TransitiveCount
 import TauCeti.Combinatorics.PermutationTriple.Monodromy
 import TauCeti.GroupTheory.Finiteness
 import TauCeti.GroupTheory.FreeGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Counting connected triples and marked classes
 
-A permutation triple of degree `m` is a pair of permutations of `Fin m`, that is, a
-representation of the free group of rank two on `Fin m`, and for positive `m` it is connected
-exactly when that representation is transitive. Splitting a pair of permutations of
-`Fin (n + 1)` along the monodromy orbit of `0` therefore gives the recursion
+A permutation triple of degree $`m` is a pair of permutations of {forward_lean}`Fin m`, that is, a
+representation of the free group of rank two on {forward_lean}`Fin m`, and for positive $`m` it is
+connected exactly when that representation is transitive. Splitting a pair of permutations of
+{forward_lean}`Fin (n + 1)` along the monodromy orbit of $`0` therefore gives the recursion
 
-```text
+```
 ((n + 1)!)² = ∑_{k=0}^{n} C(n, k) · #ConnectedTriple (k + 1) · ((n - k)!)²
 ```
 
 which determines the number of connected triples in every positive degree. Relabeling acts
 freely on connected triples with a marked sheet
-(`TauCeti.MarkedIsoClass.natCard_mul_factorial`), so the number `a_m` of marked classes of
-degree `m > 0` satisfies Hall's recursion
+({name}`TauCeti.MarkedIsoClass.natCard_mul_factorial`), so the number $`a_m` of marked classes of
+degree $`m > 0` satisfies Hall's recursion
 
-```text
+```
 (n + 1) · (n + 1)! = ∑_{k=0}^{n} a_{k+1} · (n - k)!
 ```
 
-and the first values are `1, 3, 13, 71, 461`. For `m > 0`, marked classes of degree `m` are
-the combinatorial invariant of pointed connected `m`-sheeted covers of the thrice-punctured
-sphere, and so correspond to the subgroups of index `m` of its fundamental group, a free group
+and the first values are $`1, 3, 13, 71, 461`. For $`m > 0`, marked classes of degree $`m` are
+the combinatorial invariant of pointed connected $`m`-sheeted covers of the thrice-punctured
+sphere, and so correspond to the subgroups of index $`m` of its fundamental group, a free group
 of rank two; these are Hall's numbers of such subgroups.
 
 ## Main results
 
-* `TauCeti.ConnectedTriple.sum_choose_mul_card_mul_factorial_sq`: the recursion for the number
-  of connected triples.
-* `TauCeti.MarkedIsoClass.sum_natCard_mul_factorial`: Hall's recursion for the number of
+* {forward}`TauCeti.ConnectedTriple.sum_choose_mul_card_mul_factorial_sq`: the recursion for the
+  number of connected triples.
+* {forward}`TauCeti.MarkedIsoClass.sum_natCard_mul_factorial`: Hall's recursion for the number of
   marked classes.
-* `TauCeti.MarkedIsoClass.natCard_two`, …, `TauCeti.MarkedIsoClass.natCard_five`: there are
-  `3`, `13`, `71` and `461` marked classes in degrees two to five.
+* {forward}`TauCeti.MarkedIsoClass.natCard_two`, …, {forward}`TauCeti.MarkedIsoClass.natCard_five`:
+  there are $`3`, $`13`, $`71` and $`461` marked classes in degrees two to five.
 
 ## References
 
-* M. Hall, Jr., *Subgroups of finite index in free groups*, Canad. J. Math. 1 (1949), 187–190.
+* M. Hall, Jr., _Subgroups of finite index in free groups_, Canad. J. Math. 1 (1949), 187–190.
 -/
 
 public section
@@ -68,9 +71,9 @@ private def connectedTripleEquiv (k : ℕ) :
 
 namespace ConnectedTriple
 
-/-- **The orbit recursion for connected triples.** A pair of permutations of `Fin (n + 1)` is
-determined by the monodromy orbit of `0`, of some size `k + 1`, a connected triple on that
-orbit, and an arbitrary pair of permutations of the remaining `n - k` sheets. -/
+/-- *The orbit recursion for connected triples.* A pair of permutations of {lean}`Fin (n + 1)` is
+determined by the monodromy orbit of $`0`, of some size $`k + 1`, a connected triple on that
+orbit, and an arbitrary pair of permutations of the remaining $`n - k` sheets. -/
 theorem sum_choose_mul_card_mul_factorial_sq (n : ℕ) :
     ∑ k ∈ range (n + 1), n.choose k *
       (Fintype.card (ConnectedTriple (k + 1)) * (n - k).factorial ^ 2) =
@@ -86,11 +89,12 @@ end ConnectedTriple
 
 namespace MarkedIsoClass
 
-/-- **Hall's recursion** for the number of marked classes of connected triples: with `a_m` the
-number of marked classes of degree `m > 0`,
-`∑_{k=0}^{n} a_{k+1} · (n - k)! = (n + 1) · (n + 1)!`. Through
-`TauCeti.MarkedIsoClass.subgroupEquiv`, `a_m` is also the number of subgroups of index `m` of the
-fundamental group of the thrice-punctured sphere. -/
+/-- *Hall's recursion* for the number of marked classes of connected triples: with $`a_m` the number
+of marked classes of degree $`m > 0`,
+$`\sum_{k=0}^n a_{k+1} \cdot (n - k)! = (n + 1) \cdot (n + 1)!`. Through
+{name (scope := "TauCeti.AlgebraicTopology.ThricePuncturedSphere.SubgroupClassification")}`TauCeti.MarkedIsoClass.subgroupEquiv`,
+$`a_m` is also the number of subgroups of index $`m` of the fundamental group of the
+thrice-punctured sphere. -/
 theorem sum_natCard_mul_factorial (n : ℕ) :
     ∑ k ∈ range (n + 1), Nat.card (MarkedIsoClass (k + 1)) * (n - k).factorial =
       (n + 1) * (n + 1).factorial := by

@@ -12,25 +12,40 @@ import Mathlib.Data.Set.Finite.Lattice
 import Mathlib.LinearAlgebra.Finsupp.Pi
 import Mathlib.LinearAlgebra.Pi
 import TauCeti.LinearAlgebra.Finsupp.Option
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compactly supported cohomology of oriented graphs with legs
 
-For an `OrientedGraphWithLegs`, `compactlySupportedCoboundary` takes the difference of endpoint
-values, with missing endpoints contributing zero. The `LocallyFiniteNonLoop` condition ensures
-finite support; the kernel is `H0c` and the cokernel is `H1c`.
+For an {forward_lean (ns := TauCeti.OrientedGraphWithLegs)}`OrientedGraphWithLegs`,
+{forward (full := TauCeti.OrientedGraphWithLegs.compactlySupportedCoboundary)}`compactlySupportedCoboundary`
+takes the difference of endpoint values, with missing endpoints contributing zero. The
+{forward_lean (ns := TauCeti.OrientedGraphWithLegs)}`LocallyFiniteNonLoop` condition ensures finite
+support; the kernel is {forward (full := TauCeti.OrientedGraphWithLegs.H0c)}`H0c` and the cokernel
+is {forward (full := TauCeti.OrientedGraphWithLegs.H1c)}`H1c`.
 
-The `dualCoboundary` sends an edge cochain to its divergence at each vertex: the sum over the
-edges leaving the vertex minus the sum over the edges entering it. Its kernel `H1cDual` is the
-dual of `H1c`: the coboundary and the dual coboundary are adjoint up to sign
-(`linearCombination_comp_compactlySupportedCoboundary`), and for a commutative ring `R`,
-`H1cDualEquivLinearMap` identifies `H1cDual R M h` with the `R`-linear maps from `H1c R R h`
-to `M`. Any abelian group `M` is a `ℤ`-module, so taking `R = ℤ` identifies the kernel with the
-`ℤ`-linear maps from `H1c ℤ ℤ h` to `M`. The dual coboundary commutes with additive maps of
-coefficients (`dualCoboundary_map`), so such a map carries `H1cDual` with coefficients `M` into
-`H1cDual` with coefficients `N` (`comp_mem_H1cDual`).
+The {forward (full := TauCeti.OrientedGraphWithLegs.dualCoboundary)}`dualCoboundary` sends an edge
+cochain to its divergence at each vertex: the sum over the edges leaving the vertex minus the sum
+over the edges entering it. Its kernel
+{forward (full := TauCeti.OrientedGraphWithLegs.H1cDual)}`H1cDual` is the dual of
+{forward (full := TauCeti.OrientedGraphWithLegs.H1c)}`H1c`: the coboundary and the dual coboundary
+are adjoint up to sign
+({forward (full := TauCeti.OrientedGraphWithLegs.linearCombination_comp_compactlySupportedCoboundary)}`linearCombination_comp_compactlySupportedCoboundary`),
+and for a commutative ring $`R`,
+{forward (full := TauCeti.OrientedGraphWithLegs.H1cDualEquivLinearMap)}`H1cDualEquivLinearMap`
+identifies $`\operatorname{H1cDual}(R, M, h)` with the $`R`-linear maps from
+$`\operatorname{H1c}(R, R, h)` to $`M`. Any abelian group $`M` is a $`\mathbb{Z}`-module, so taking
+$`R = \mathbb{Z}` identifies the kernel with the $`\mathbb{Z}`-linear maps from
+$`\operatorname{H1c}(\mathbb{Z}, \mathbb{Z}, h)` to $`M`. The dual coboundary commutes with additive
+maps of coefficients
+({forward (full := TauCeti.OrientedGraphWithLegs.dualCoboundary_map)}`dualCoboundary_map`), so such
+a map carries {forward (full := TauCeti.OrientedGraphWithLegs.H1cDual)}`H1cDual` with coefficients
+$`M` into {forward (full := TauCeti.OrientedGraphWithLegs.H1cDual)}`H1cDual` with coefficients $`N`
+({forward (full := TauCeti.OrientedGraphWithLegs.comp_mem_H1cDual)}`comp_mem_H1cDual`).
 
-See Colmez, Dospinescu and Nizioł, *Cohomologie des courbes analytiques p-adiques*, §1.2.
+See Colmez, Dospinescu and Nizioł, _Cohomologie des courbes analytiques p-adiques_, §1.2.
 -/
 
 public section
@@ -93,8 +108,8 @@ theorem compactlySupportedCoboundary_apply (c : G.Vertex →₀ M) (e : G.Edge) 
     Finsupp.ofSupportFinite_coe, LinearMap.sub_apply, Pi.sub_apply, LinearMap.pi_apply,
     Option.finsuppLapply_apply]
 
-/-- The coboundary of a cochain supported at the single vertex `v` is supported on the non-loop
-edges at `v`. -/
+/-- The coboundary of a cochain supported at the single vertex {lean}`v` is supported on the
+non-loop edges at {lean}`v`. -/
 theorem support_compactlySupportedCoboundary_single_subset (v : G.Vertex) (m : M) :
     (G.compactlySupportedCoboundary R M h (Finsupp.single v m)).support ⊆
       (G.locallyFiniteNonLoop_iff.mp h v).toFinset := by
@@ -106,11 +121,11 @@ theorem support_compactlySupportedCoboundary_single_subset (v : G.Vertex) (m : M
   by_cases hs : G.src? e = some v <;> by_cases ht : G.tgt? e = some v <;>
     simp_all [eq_comm]
 
-/-- Degree-zero compactly supported cohomology `H0c` is the kernel of the coboundary. -/
+/-- Degree-zero compactly supported cohomology {name}`H0c` is the kernel of the coboundary. -/
 noncomputable abbrev H0c := (G.compactlySupportedCoboundary R M h).ker
 
-/-- A finitely supported vertex cochain belongs to `H0c` exactly when it agrees at the endpoints
-of every relatively compact edge and vanishes at the marked endpoint of each leg. -/
+/-- A finitely supported vertex cochain belongs to {name}`H0c` exactly when it agrees at the
+endpoints of every relatively compact edge and vanishes at the marked endpoint of each leg. -/
 @[simp high]
 theorem mem_H0c_iff {c : G.Vertex →₀ M} :
     c ∈ G.H0c R M h ↔
@@ -151,12 +166,12 @@ section
 variable (R M : Type*) [Ring R] [AddCommGroup M] [Module R M]
 variable (h : G.LocallyFiniteNonLoop)
 
-/-- Degree-one compactly supported cohomology `H1c` is the quotient of finitely supported edge
+/-- Degree-one compactly supported cohomology {name}`H1c` is the quotient of finitely supported edge
 cochains by the range of the coboundary. -/
 noncomputable abbrev H1c : Type _ :=
   (G.Edge →₀ M) ⧸ (G.compactlySupportedCoboundary R M h).range
 
-/-- A finitely supported edge cochain represents zero in `H1c` exactly when it is the endpoint
+/-- A finitely supported edge cochain represents zero in {name}`H1c` exactly when it is the endpoint
 difference of a finitely supported vertex cochain, with missing endpoints contributing zero. -/
 theorem H1c_mk_eq_zero_iff {c : G.Edge →₀ M} :
     Submodule.Quotient.mk c = (0 : G.H1c R M h) ↔
@@ -172,18 +187,18 @@ variable (R M : Type*) [Semiring R] [AddCommGroup M] [Module R M]
 variable (h : G.LocallyFiniteNonLoop)
 
 open Classical in
-/-- The dual coboundary sends an edge cochain `φ` to the vertex cochain whose value at `v` is the
-sum of `φ` over the edges with origin `v` minus its sum over the edges with end `v`. Legs count
-through their marked endpoint and loops contribute zero, so only the finitely many non-loop edges
-at `v` enter the sum. -/
+/-- The dual coboundary sends an edge cochain $`\varphi` to the vertex cochain whose value at $`v`
+is the sum of $`\varphi` over the edges with origin $`v` minus its sum over the edges with end $`v`.
+Legs count through their marked endpoint and loops contribute zero, so only the finitely many
+non-loop edges at $`v` enter the sum. -/
 noncomputable def dualCoboundary : (G.Edge → M) →ₗ[R] (G.Vertex → M) :=
   LinearMap.pi fun v ↦ ∑ e ∈ (G.locallyFiniteNonLoop_iff.mp h v).toFinset,
     ((if G.src? e = some v then LinearMap.proj e else 0) -
       if G.tgt? e = some v then LinearMap.proj e else 0)
 
 open Classical in
-/-- The value of the dual coboundary at `v` is the outflow minus the inflow of `φ` at `v`, summed
-over the non-loop edges at `v`. -/
+/-- The value of the dual coboundary at {lean}`v` is the outflow minus the inflow of {lean}`φ` at
+{lean}`v`, summed over the non-loop edges at {lean}`v`. -/
 @[simp]
 theorem dualCoboundary_apply (φ : G.Edge → M) (v : G.Vertex) :
     G.dualCoboundary R M h φ v =
@@ -193,8 +208,8 @@ theorem dualCoboundary_apply (φ : G.Edge → M) (v : G.Vertex) :
     apply_ite (fun f : (G.Edge → M) →ₗ[R] M ↦ f φ), LinearMap.proj_apply, LinearMap.zero_apply]
 
 open Classical in
-/-- The outflow minus the inflow at `v` may be summed over any finite set of edges that contains
-the non-loop edges at `v`. -/
+/-- The outflow minus the inflow at {lean}`v` may be summed over any finite set of edges that
+contains the non-loop edges at {lean}`v`. -/
 theorem dualCoboundary_apply_eq_sum_of_subset (φ : G.Edge → M) (v : G.Vertex)
     (s : Finset G.Edge)
     (hs : {e | G.src? e ≠ G.tgt? e ∧ (G.src? e = some v ∨ G.tgt? e = some v)} ⊆ s) :
@@ -208,27 +223,28 @@ theorem dualCoboundary_apply_eq_sum_of_subset (φ : G.Edge → M) (v : G.Vertex)
   · simp [(he hst).1, (he hst).2]
 
 open Classical in
-/-- On a graph with finitely many edges, the dual coboundary at `v` is the outflow minus the inflow
-at `v`, summed over all edges. -/
+/-- On a graph with finitely many edges, the dual coboundary at {lean}`v` is the outflow minus the
+inflow at {lean}`v`, summed over all edges. -/
 theorem dualCoboundary_apply_eq_sum [Fintype G.Edge] (φ : G.Edge → M) (v : G.Vertex) :
     G.dualCoboundary R M h φ v =
       ∑ e, ((if G.src? e = some v then φ e else 0) - if G.tgt? e = some v then φ e else 0) :=
   G.dualCoboundary_apply_eq_sum_of_subset R M h φ v _ (by simp)
 
 /-- The dual coboundary does not depend on the scalars: it agrees with the dual coboundary over
-`ℤ`. -/
+$`\mathbb{Z}`. -/
 theorem dualCoboundary_eq_int (φ : G.Edge → M) :
     G.dualCoboundary R M h φ = G.dualCoboundary ℤ M h φ := by
   ext v
   simp
 
-/-- The dual `H1cDual` of compactly supported first cohomology is the kernel of the dual
-coboundary: the edge cochains with zero divergence at every vertex. For a commutative ring `R`,
-`H1cDualEquivLinearMap` identifies it with the `R`-linear maps from `H1c R R h` to `M`. -/
+/-- The dual {name}`H1cDual` of compactly supported first cohomology is the kernel of the dual
+coboundary: the edge cochains with zero divergence at every vertex. For a commutative ring
+{lean}`R`, {forward}`H1cDualEquivLinearMap` identifies it with the {lean}`R`-linear maps from
+$`\operatorname{H1c}(R, R, h)` to {lean}`M`. -/
 noncomputable abbrev H1cDual := (G.dualCoboundary R M h).ker
 
 open Classical in
-/-- An edge cochain lies in `H1cDual` exactly when, at every vertex, its sum over the edges
+/-- An edge cochain lies in {name}`H1cDual` exactly when, at every vertex, its sum over the edges
 leaving the vertex equals its sum over the edges entering it, ignoring loops. -/
 @[simp high]
 theorem mem_H1cDual_iff {φ : G.Edge → M} :
@@ -265,8 +281,9 @@ variable {h : G.LocallyFiniteNonLoop}
 
 variable (R M h) in
 /-- The dual coboundary is minus the transpose of the compactly supported coboundary with
-coefficients in `R`: pairing an edge cochain `φ` with the coboundary of a finitely supported
-vertex cochain `c` gives minus the pairing of `c` with the dual coboundary of `φ`. -/
+coefficients in {lean}`R`: pairing an edge cochain {lean}`φ` with the coboundary of a finitely
+supported vertex cochain $`c` gives minus the pairing of $`c` with the dual coboundary of {lean}`φ`.
+-/
 theorem linearCombination_comp_compactlySupportedCoboundary (φ : G.Edge → M) :
     Finsupp.linearCombination R φ ∘ₗ G.compactlySupportedCoboundary R R h =
       -Finsupp.linearCombination R (G.dualCoboundary R M h φ) := by
@@ -284,16 +301,17 @@ theorem linearCombination_comp_compactlySupportedCoboundary (φ : G.Edge → M) 
     zero_smul, smul_sub, smul_ite, smul_zero, neg_sub]
 
 variable (R h) in
-/-- Pointwise form of `linearCombination_comp_compactlySupportedCoboundary`: pairing `φ` with the
-coboundary of `c` is minus pairing the dual coboundary of `φ` with `c`. -/
+/-- Pointwise form of {name}`linearCombination_comp_compactlySupportedCoboundary`: pairing {lean}`φ`
+with the coboundary of {lean}`c` is minus pairing the dual coboundary of {lean}`φ` with {lean}`c`.
+-/
 theorem linearCombination_compactlySupportedCoboundary (φ : G.Edge → M) (c : G.Vertex →₀ R) :
     Finsupp.linearCombination R φ (G.compactlySupportedCoboundary R R h c) =
       -Finsupp.linearCombination R (G.dualCoboundary R M h φ) c :=
   LinearMap.congr_fun (G.linearCombination_comp_compactlySupportedCoboundary R M h φ) c
 
 variable (R h) in
-/-- The value of the dual coboundary of `φ` at `v` is minus the pairing of `φ` with the coboundary
-of the basis vertex cochain at `v`. -/
+/-- The value of the dual coboundary of {lean}`φ` at {lean}`v` is minus the pairing of {lean}`φ`
+with the coboundary of the basis vertex cochain at {lean}`v`. -/
 theorem dualCoboundary_apply_eq_neg_linearCombination (φ : G.Edge → M) (v : G.Vertex) :
     G.dualCoboundary R M h φ v =
       -Finsupp.linearCombination R φ
@@ -315,8 +333,8 @@ private theorem range_le_ker_linearCombination (φ : G.H1cDual R M h) :
   rw [LinearMap.range_le_ker_iff, linearCombination_comp_compactlySupportedCoboundary,
     LinearMap.mem_ker.mp φ.property, Finsupp.linearCombination_zero, neg_zero]
 
-/-- Pairing with the values of a linear map on `H1c R R h` at the classes of the basis cochains
-recovers the linear map on representatives. -/
+/-- Pairing with the values of a linear map on {lean}`G.H1c R R h` at the classes of the basis
+cochains recovers the linear map on representatives. -/
 private theorem linearCombination_eval_single (f : G.H1c R R h →ₗ[R] M) :
     Finsupp.linearCombination R (fun e ↦ f (Submodule.Quotient.mk (Finsupp.single e 1))) =
       f ∘ₗ (G.compactlySupportedCoboundary R R h).range.mkQ := by
@@ -324,8 +342,8 @@ private theorem linearCombination_eval_single (f : G.H1c R R h →ₗ[R] M) :
   rw [LinearMap.comp_apply, Submodule.mkQ_apply, Finsupp.linearCombination_single, ← map_smul,
     ← Submodule.Quotient.mk_smul, Finsupp.smul_single_one]
 
-/-- A linear map on `H1c R R h` determines an edge cochain by evaluation on the classes of the
-basis cochains, and this cochain has zero dual coboundary. -/
+/-- A linear map on {lean}`G.H1c R R h` determines an edge cochain by evaluation on the classes of
+the basis cochains, and this cochain has zero dual coboundary. -/
 private theorem dualCoboundary_eval_single (f : G.H1c R R h →ₗ[R] M) :
     G.dualCoboundary R M h (fun e ↦ f (Submodule.Quotient.mk (Finsupp.single e 1))) = 0 := by
   -- The cochain pairs to zero with every coboundary, since `mkQ` kills the range, so by the
@@ -339,9 +357,11 @@ private theorem dualCoboundary_eval_single (f : G.H1c R R h →ₗ[R] M) :
     LinearMap.congr_fun hpair (Finsupp.single v 1)
 
 variable (R M h) in
-/-- For a commutative ring `R`, the dual `H1cDual R M h` of compactly supported first cohomology is
-the module of `R`-linear maps from `H1c R R h` to `M`: an edge cochain with zero divergence acts on
-a class by pairing with a representative. For `M = R` this is `Module.Dual R (G.H1c R R h)`. -/
+/-- For a commutative ring {lean}`R`, the dual {lean}`G.H1cDual R M h` of compactly supported first
+cohomology is the module of {lean}`R`-linear maps from {lean}`G.H1c R R h` to {lean}`M`: an edge
+cochain with zero divergence acts on a class by pairing with a representative. For $`M = R` this is
+the dual module {name (scope := "Mathlib.LinearAlgebra.Dual.Defs")}`Module.Dual` of
+{lean}`G.H1c R R h` over {lean}`R`. -/
 noncomputable def H1cDualEquivLinearMap : G.H1cDual R M h ≃ₗ[R] (G.H1c R R h →ₗ[R] M) where
   toFun φ := (G.compactlySupportedCoboundary R R h).range.liftQ
     (Finsupp.linearCombination R (φ : G.Edge → M)) (G.range_le_ker_linearCombination φ)
@@ -359,15 +379,16 @@ noncomputable def H1cDualEquivLinearMap : G.H1cDual R M h ≃ₗ[R] (G.H1c R R h
   right_inv f :=
     Submodule.linearMap_qext _ (by rw [Submodule.liftQ_mkQ, G.linearCombination_eval_single])
 
-/-- The linear map attached to `φ ∈ H1cDual R M h` pairs `φ` with a representative. -/
+/-- The linear map attached to {lean}`(φ : G.Edge → M) ∈ G.H1cDual R M h` pairs {lean}`φ` with a
+representative. -/
 @[simp]
 theorem H1cDualEquivLinearMap_apply_mk (φ : G.H1cDual R M h) (c : G.Edge →₀ R) :
     G.H1cDualEquivLinearMap R M h φ (Submodule.Quotient.mk c) =
       Finsupp.linearCombination R (φ : G.Edge → M) c := by
   simp [H1cDualEquivLinearMap]
 
-/-- The edge cochain attached to a linear map on `H1c R R h` is its value on the classes of the
-basis cochains. -/
+/-- The edge cochain attached to a linear map on {lean}`G.H1c R R h` is its value on the classes of
+the basis cochains. -/
 @[simp]
 theorem H1cDualEquivLinearMap_symm_apply_coe (f : G.H1c R R h →ₗ[R] M) (e : G.Edge) :
     ((G.H1cDualEquivLinearMap R M h).symm f : G.Edge → M) e =

@@ -17,91 +17,102 @@ import TauCeti.Combinatorics.SimpleGraph.Finite
 import TauCeti.Combinatorics.SimpleGraph.Counting
 import TauCeti.Combinatorics.SimpleGraph.Degree
 public import TauCeti.Combinatorics.SimpleGraph.Sum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The adjacency, degree and Laplacian matrices
 
-The adjacency matrix `G.adjMatrix R` and the degree matrix `G.degMatrix R` of a simple graph have
-entries built from `0`, `1` and natural-number casts, so applying a coefficient map entrywise
-gives the same matrix over the target ring; in particular an equality of characteristic
-polynomials of adjacency matrices over `ℚ` holds over every commutative ring. The entries of the
-square of the adjacency matrix count common neighbours, the trace of its cube is six times the
-number of triangles, and the row sums of the adjacency matrix of a `d`-regular graph are `d`.
+The adjacency matrix {name}`SimpleGraph.adjMatrix` of $`G` over $`R` and the degree matrix
+{name}`SimpleGraph.degMatrix` of a simple graph have entries built from $`0`, $`1` and
+natural-number casts, so applying a coefficient map entrywise gives the same matrix over the target
+ring; in particular an equality of characteristic polynomials of adjacency matrices over
+$`\mathbb{Q}` holds over every commutative ring. The entries of the square of the adjacency matrix
+count common neighbours, the trace of its cube is six times the number of triangles, and the row
+sums of the adjacency matrix of a $`d`-regular graph are $`d`.
 
 The minors of the adjacency matrix of small order are read off the graph: along a family
-`f : Fin k → V` of vertices, which need not be injective, the minor of order `2` is `-1` if the
-two vertices are adjacent and `0` otherwise, and that of order `3` is `2` if the three vertices
-are pairwise adjacent and `0` otherwise. Hence the principal minors of order `1` vanish, a
-principal minor of order `2` is `-1` on an edge and `0` otherwise, and one of order `3` is `2` on
-a triangle and `0` otherwise. They give the first coefficients of the characteristic polynomial.
+$`f : \operatorname{Fin}(k) \to V` of vertices, which need not be injective, the minor of order $`2`
+is $`-1` if the two vertices are adjacent and $`0` otherwise, and that of order $`3` is $`2` if the
+three vertices are pairwise adjacent and $`0` otherwise. Hence the principal minors of order $`1`
+vanish, a principal minor of order $`2` is $`-1` on an edge and $`0` otherwise, and one of order
+$`3` is $`2` on a triangle and $`0` otherwise. They give the first coefficients of the
+characteristic polynomial.
 
-The adjacency, degree and Laplacian matrices are additive over the union `G ⊔ H` of two
-edge-disjoint graphs on one vertex type. Consequently, for `G ≤ H` the Laplacian of the graph
-`H \ G` of the edges of `H` not in `G` is the difference `L(H) - L(G)`; comparisons of Laplacian
-spectra under adding edges rest on this decomposition.
+The adjacency, degree and Laplacian matrices are additive over the union $`G \sqcup H` of two
+edge-disjoint graphs on one vertex type. Consequently, for $`G \le H` the Laplacian of the graph
+$`H \setminus G` of the edges of $`H` not in $`G` is the difference $`L(H) - L(G)`; comparisons of
+Laplacian spectra under adding edges rest on this decomposition.
 
-The disjoint-union matrix identities are adapted from B. Braams, `lean-ASGT`
-(https://github.com/bjbraams/lean-ASGT), `ASGT/GraphSpectra/SpectralTheory.lean`.
+The disjoint-union matrix identities are adapted from B. Braams, lean-ASGT
+(https://github.com/bjbraams/lean-ASGT), file ASGT/GraphSpectra/SpectralTheory.lean.
 
 ## Main results
 
-* `SimpleGraph.adjMatrix_map`: the adjacency matrix is preserved by any map sending `0` to `0`
-  and `1` to `1`.
-* `SimpleGraph.degMatrix_map`: the degree matrix is preserved by any additive map sending `1`
-  to `1`.
-* `SimpleGraph.charpoly_adjMatrix_eq_of_rat`: two graphs whose rational adjacency matrices have
-  the same characteristic polynomial have this property over every commutative ring.
-* `SimpleGraph.adjMatrix_compl_eq_of_one_sub_one_sub_adjMatrix`: the adjacency matrix of the
-  complement is `J - I - A`, where `J` is the all-ones matrix.
-* `SimpleGraph.eq_of_reachable_of_adjMatrix`: for `C = φ A` with `φ ≠ 0`, the symmetry condition
-  `C v w κ w = C w v κ v` forces `κ` to be constant on connected components.
-* `SimpleGraph.sum_filter_adjMatrix_apply`: the sum of row `v` of `A` over the vertices
-  satisfying `p` is the number of neighbours of `v` satisfying `p`.
-* `SimpleGraph.one_dotProduct_mulVec_adjMatrix_eq_two_mul_card_edgeFinset`: the adjacency
+* {forward}`SimpleGraph.adjMatrix_map`: the adjacency matrix is preserved by any map sending $`0` to
+  $`0` and $`1` to $`1`.
+* {forward}`SimpleGraph.degMatrix_map`: the degree matrix is preserved by any additive map sending
+  $`1` to $`1`.
+* {forward}`SimpleGraph.charpoly_adjMatrix_eq_of_rat`: two graphs whose rational adjacency matrices
+  have the same characteristic polynomial have this property over every commutative ring.
+* {forward}`SimpleGraph.adjMatrix_compl_eq_of_one_sub_one_sub_adjMatrix`: the adjacency matrix of
+  the complement is $`J - I - A`, where $`J` is the all-ones matrix.
+* {forward}`SimpleGraph.eq_of_reachable_of_adjMatrix`: for $`C = \varphi A` with $`\varphi \ne 0`,
+  the symmetry condition $`C v w \kappa w = C w v \kappa v` forces $`\kappa` to be constant on
+  connected components.
+* {forward}`SimpleGraph.sum_filter_adjMatrix_apply`: the sum of row $`v` of $`A` over the vertices
+  satisfying $`p` is the number of neighbours of $`v` satisfying $`p`.
+* {forward}`SimpleGraph.one_dotProduct_mulVec_adjMatrix_eq_two_mul_card_edgeFinset`: the adjacency
   quadratic form at the all-ones vector counts each edge twice.
-* `SimpleGraph.one_dotProduct_mulVec_adjMatrix`: the entries of `A x` sum to
-  `∑ v, deg v * x v`.
-* `SimpleGraph.adjMatrix_apply_nonneg`, `SimpleGraph.adjMatrix_apply_pos_iff`: the entries of
-  the adjacency matrix are nonnegative, and positive exactly at the edges.
-* `SimpleGraph.exists_walk_of_adjMatrix_pow_apply_pos`, `SimpleGraph.adjMatrix_pow_apply_pos_iff`:
-  an entry of the `k`-th power of the adjacency matrix is positive exactly when a walk of length
-  `k` joins the two vertices.
-* `SimpleGraph.diagonal_mul_adjMatrix_eq_neg_adjMatrix_mul_diagonal`: a function `ε` with
-  `ε v = -ε w` on every edge makes `diagonal ε` anticommute with the adjacency matrix.
-* `SimpleGraph.adjMatrix_sq_apply`: the `(v, w)` entry of `A²` is the number of common neighbours
-  of `v` and `w`.
-* `SimpleGraph.trace_adjMatrix_pow_three`: `tr A³ = 6t`, where `t` is the number of triangles.
-* `SimpleGraph.IsRegularOfDegree.adjMatrix_mul_of_one`,
-  `SimpleGraph.IsRegularOfDegree.of_one_mul_adjMatrix`: for a `d`-regular graph,
-  `A J = J A = d J`, where `J` is the all-ones matrix; equivalently `(A - d I) J = 0`
-  (`SimpleGraph.IsRegularOfDegree.adjMatrix_sub_smul_one_mul_of_one`), every row of `A` sums
-  to `d` (`SimpleGraph.IsRegularOfDegree.sum_adjMatrix_apply`), and the all-ones vector is an
-  eigenvector for `d` (`SimpleGraph.IsRegularOfDegree.adjMatrix_mulVec_one`).
-* `SimpleGraph.exists_isRegularOfDegree_iff_commute_adjMatrix`: conversely, over a semiring of
-  characteristic zero, `G` is regular if and only if `A` commutes with `J`.
-* `SimpleGraph.IsRegularOfDegree.aeval_adjMatrix_mulVec_one`: on a `d`-regular graph, every row
-  of `p(A)` sums to `p(d)`.
-* `Matrix.of_one_mul_of_one`: the product of two all-ones matrices is `n J`, where `n` is the
-  inner dimension.
-* `Matrix.isIdempotentElem_inv_card_smul_of_one`: `J / n` is idempotent.
-* `SimpleGraph.adjMatrix_ne_smul_one_add_smul_of_one`: the adjacency matrix of a graph that is
-  neither complete nor edgeless is not a linear combination of the identity and `J`.
-* `SimpleGraph.submatrix_adjMatrix_induce`: a principal submatrix of the adjacency matrix is the
-  adjacency matrix of the induced graph.
-* `SimpleGraph.det_submatrix_adjMatrix_fin_two`, `SimpleGraph.det_submatrix_adjMatrix_fin_three`:
-  the minors of the adjacency matrix along a family of two or three vertices.
-* `SimpleGraph.det_submatrix_adjMatrix_of_card_eq_one`,
-  `SimpleGraph.det_submatrix_adjMatrix_of_card_eq_two`,
-  `SimpleGraph.det_submatrix_adjMatrix_of_card_eq_three`: the principal minors of the adjacency
-  matrix of orders `1`, `2` and `3`.
-* `SimpleGraph.adjMatrix_sup_of_disjoint`, `SimpleGraph.degMatrix_sup_of_disjoint`,
-  `SimpleGraph.lapMatrix_sup_of_disjoint`: the matrices of the union of two edge-disjoint graphs
-  are the sums of their matrices.
-* `SimpleGraph.lapMatrix_sdiff_of_le`: for `G ≤ H`, `L(H \ G) = L(H) - L(G)`.
-* `SimpleGraph.Copy.adjMatrix_mulVec_le_extend`, `SimpleGraph.Copy.adjMatrix_mulVec_lt_extend`:
-  along a copy `f` of `H` in `G`, the row of `A_H` at `a` evaluated at a nonnegative vector `x` is
-  at most the row of `A_G` at `f a` evaluated at the extension of `x` by zero; it is strictly
-  smaller when `G.Adj (f a) (f b)`, `¬ H.Adj a b` and `0 < x b`.
+* {forward}`SimpleGraph.one_dotProduct_mulVec_adjMatrix`: the entries of $`A x` sum to
+  $`\sum_v \operatorname{deg}(v) \, x(v)`.
+* {forward}`SimpleGraph.adjMatrix_apply_nonneg`, {forward}`SimpleGraph.adjMatrix_apply_pos_iff`: the
+  entries of the adjacency matrix are nonnegative, and positive exactly at the edges.
+* {forward}`SimpleGraph.exists_walk_of_adjMatrix_pow_apply_pos`,
+  {forward}`SimpleGraph.adjMatrix_pow_apply_pos_iff`: an entry of the $`k`-th power of the adjacency
+  matrix is positive exactly when a walk of length $`k` joins the two vertices.
+* {forward}`SimpleGraph.diagonal_mul_adjMatrix_eq_neg_adjMatrix_mul_diagonal`: a function
+  $`\varepsilon` with $`\varepsilon v = -\varepsilon w` on every edge makes
+  $`\operatorname{diagonal}(\varepsilon)` anticommute with the adjacency matrix.
+* {forward}`SimpleGraph.adjMatrix_sq_apply`: the $`(v, w)` entry of $`A^2` is the number of common
+  neighbours of $`v` and $`w`.
+* {forward}`SimpleGraph.trace_adjMatrix_pow_three`: $`tr A^3 = 6t`, where $`t` is the number of
+  triangles.
+* {forward}`SimpleGraph.IsRegularOfDegree.adjMatrix_mul_of_one`,
+  {forward}`SimpleGraph.IsRegularOfDegree.of_one_mul_adjMatrix`: for a $`d`-regular graph,
+  $`A J = J A = d J`, where $`J` is the all-ones matrix; equivalently $`(A - d I) J = 0`
+  ({forward}`SimpleGraph.IsRegularOfDegree.adjMatrix_sub_smul_one_mul_of_one`), every row of $`A`
+  sums to $`d` ({forward}`SimpleGraph.IsRegularOfDegree.sum_adjMatrix_apply`), and the all-ones
+  vector is an eigenvector for $`d` ({forward}`SimpleGraph.IsRegularOfDegree.adjMatrix_mulVec_one`).
+* {forward}`SimpleGraph.exists_isRegularOfDegree_iff_commute_adjMatrix`: conversely, over a semiring
+  of characteristic zero, $`G` is regular if and only if $`A` commutes with $`J`.
+* {forward}`SimpleGraph.IsRegularOfDegree.aeval_adjMatrix_mulVec_one`: on a $`d`-regular graph,
+  every row of $`p(A)` sums to $`p(d)`.
+* {forward}`Matrix.of_one_mul_of_one`: the product of two all-ones matrices is $`n J`, where $`n` is
+  the inner dimension.
+* {forward}`Matrix.isIdempotentElem_inv_card_smul_of_one`: $`J / n` is idempotent.
+* {forward}`SimpleGraph.adjMatrix_ne_smul_one_add_smul_of_one`: the adjacency matrix of a graph that
+  is neither complete nor edgeless is not a linear combination of the identity and $`J`.
+* {forward}`SimpleGraph.submatrix_adjMatrix_induce`: a principal submatrix of the adjacency matrix
+  is the adjacency matrix of the induced graph.
+* {forward}`SimpleGraph.det_submatrix_adjMatrix_fin_two`,
+  {forward}`SimpleGraph.det_submatrix_adjMatrix_fin_three`: the minors of the adjacency matrix along
+  a family of two or three vertices.
+* {forward}`SimpleGraph.det_submatrix_adjMatrix_of_card_eq_one`,
+  {forward}`SimpleGraph.det_submatrix_adjMatrix_of_card_eq_two`,
+  {forward}`SimpleGraph.det_submatrix_adjMatrix_of_card_eq_three`: the principal minors of the
+  adjacency matrix of orders $`1`, $`2` and $`3`.
+* {forward}`SimpleGraph.adjMatrix_sup_of_disjoint`,
+  {forward}`SimpleGraph.degMatrix_sup_of_disjoint`,
+  {forward}`SimpleGraph.lapMatrix_sup_of_disjoint`: the matrices of the union of two edge-disjoint
+  graphs are the sums of their matrices.
+* {forward}`SimpleGraph.lapMatrix_sdiff_of_le`: for $`G \le H`, $`L(H \setminus G) = L(H) - L(G)`.
+* {forward}`SimpleGraph.Copy.adjMatrix_mulVec_le_extend`,
+  {forward}`SimpleGraph.Copy.adjMatrix_mulVec_lt_extend`: along a copy $`f` of $`H` in $`G`, the row
+  of $`A_H` at $`a` evaluated at a nonnegative vector $`x` is at most the row of $`A_G` at $`f(a)`
+  evaluated at the extension of $`x` by zero; it is strictly smaller when $`f(a)` and $`f(b)` are
+  adjacent in $`G`, $`a` and $`b` are not adjacent in $`H`, and $`0 < x(b)`.
 -/
 
 public section
@@ -147,10 +158,11 @@ theorem adjMatrix_apply_eq_zero_of_connectedComponentMk_ne [DecidableRel G.Adj] 
   rw [adjMatrix_apply, ite_eq_right]
   exact fun hvw ↦ (h (ConnectedComponent.connectedComponentMk_eq_of_adj hvw)).elim
 
-/-- For `C = φ N`, with `N` the adjacency matrix of a simple graph `G` and `φ ≠ 0`, the symmetry
-condition `C i j κ j = C j i κ i` forces `κ i = κ j` whenever `i` and `j` are joined by a path in
-`G`: `κ` is constant on each connected component. The coefficients may lie in any semiring with
-left cancellation by nonzero elements. -/
+/-- For $`C = \varphi N`, with $`N` the adjacency matrix of a simple graph {lean}`G` and
+$`\varphi \ne 0`, the symmetry condition $`C i j \kappa j = C j i \kappa i` forces {lean}`κ i = κ j`
+whenever {lean}`i` and {lean}`j` are joined by a path in {lean}`G`: {lean}`κ` is constant on each
+connected component. The coefficients may lie in any semiring with left cancellation by nonzero
+elements. -/
 theorem eq_of_reachable_of_adjMatrix {R : Type*} [Semiring R] [IsLeftCancelMulZero R]
     [DecidableRel G.Adj] {φ : R} (hφ : φ ≠ 0) {κ : V → R}
     (hsymm : ∀ i j, (φ • G.adjMatrix R) i j * κ j = (φ • G.adjMatrix R) j i * κ i)
@@ -178,7 +190,7 @@ end ConnectedComponent
 
 variable {V R S F : Type*} {G : SimpleGraph V} [DecidableRel G.Adj] [FunLike F R S]
 
-/-- The entries of `A + 2I` are `2`, `1` and `0` at equal, adjacent and distinct nonadjacent
+/-- The entries of $`A + 2I` are $`2`, $`1` and $`0` at equal, adjacent and distinct nonadjacent
 pairs. -/
 theorem adjMatrix_add_two_apply [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]
     (α : Type*) [AddMonoidWithOne α] (x y : V) :
@@ -188,14 +200,14 @@ theorem adjMatrix_add_two_apply [DecidableEq V] (G : SimpleGraph V) [DecidableRe
     simp [ofNat_apply]
   · by_cases ha : G.Adj x y <;> simp [hxy, ha, ofNat_apply]
 
-/-- The adjacency matrix is preserved by any map sending `0` to `0` and `1` to `1`. -/
+/-- The adjacency matrix is preserved by any map sending $`0` to $`0` and $`1` to $`1`. -/
 @[simp]
 theorem adjMatrix_map [Zero R] [One R] [Zero S] [One S] [ZeroHomClass F R S] [OneHomClass F R S]
     (f : F) : (G.adjMatrix R).map f = G.adjMatrix S := by
   ext v w
   simp [apply_ite f]
 
-/-- The degree matrix is preserved by any additive map sending `1` to `1`. -/
+/-- The degree matrix is preserved by any additive map sending $`1` to $`1`. -/
 @[simp]
 theorem degMatrix_map [AddMonoidWithOne R] [AddMonoidWithOne S] [AddMonoidHomClass F R S]
     [OneHomClass F R S] [Fintype V] [DecidableEq V] (f : F) :
@@ -204,8 +216,9 @@ theorem degMatrix_map [AddMonoidWithOne R] [AddMonoidWithOne S] [AddMonoidHomCla
   simp [degMatrix, diagonal_apply, apply_ite f, map_natCast' f (map_one f)]
 
 variable (R) in
-/-- Two graphs whose adjacency matrices over `ℚ` have the same characteristic polynomial have
-adjacency matrices with the same characteristic polynomial over every commutative ring `R`. -/
+/-- Two graphs whose adjacency matrices over $`\mathbb{Q}` have the same characteristic polynomial
+have adjacency matrices with the same characteristic polynomial over every commutative ring
+{lean}`R`. -/
 theorem charpoly_adjMatrix_eq_of_rat [Fintype V] [DecidableEq V] {W : Type*} [Fintype W]
     [DecidableEq W] {H : SimpleGraph W} [DecidableRel H.Adj]
     (h : (G.adjMatrix ℚ).charpoly = (H.adjMatrix ℚ).charpoly) [CommRing R] :
@@ -217,8 +230,8 @@ theorem charpoly_adjMatrix_eq_of_rat [Fintype V] [DecidableEq V] {W : Type*} [Fi
   rw [← adjMatrix_map (G := G) (R := ℤ) (Int.castRingHom R),
     ← adjMatrix_map (G := H) (R := ℤ) (Int.castRingHom R), charpoly_map, charpoly_map, hℤ]
 
-/-- The adjacency matrix of the complement of `G` is `J - I - A`, where `J` is the all-ones matrix
-and `A` is the adjacency matrix of `G`. -/
+/-- The adjacency matrix of the complement of {lean}`G` is $`J - I - A`, where $`J` is the all-ones
+matrix and $`A` is the adjacency matrix of {lean}`G`. -/
 theorem adjMatrix_compl_eq_of_one_sub_one_sub_adjMatrix [DecidableEq V] [AddGroup R] [One R] :
     Gᶜ.adjMatrix R = of 1 - 1 - G.adjMatrix R := by
   ext v w
@@ -227,8 +240,8 @@ theorem adjMatrix_compl_eq_of_one_sub_one_sub_adjMatrix [DecidableEq V] [AddGrou
   · by_cases hG : G.Adj v w <;> simp [h, hG]
 
 open Finset in
-/-- The sum of row `v` of the adjacency matrix over the vertices satisfying `p` is the number of
-neighbours of `v` satisfying `p`. -/
+/-- The sum of row {lean}`v` of the adjacency matrix over the vertices satisfying {lean}`p` is the
+number of neighbours of {lean}`v` satisfying {lean}`p`. -/
 theorem sum_filter_adjMatrix_apply [Fintype V] [AddCommMonoidWithOne R] (p : V → Prop)
     [DecidablePred p] (v : V) :
     ∑ w with p w, G.adjMatrix R v w = (#{w ∈ G.neighborFinset v | p w} : R) := by
@@ -251,29 +264,29 @@ theorem one_dotProduct_mulVec_adjMatrix_eq_two_mul_card_edgeFinset
 
 open Finset in
 variable (G) in
-/-- The entries of `A x` sum to the sum of the entries of `x` weighted by the degrees:
-`𝟙 ⬝ᵥ A x = ∑ v, deg v * x v`. -/
+/-- The entries of $`A x` sum to the sum of the entries of {lean}`x` weighted by the degrees:
+$`\mathbb{1} \cdot A x = \sum_v \operatorname{deg}(v) \, x(v)`. -/
 theorem one_dotProduct_mulVec_adjMatrix [Fintype V] [NonAssocSemiring R] (x : V → R) :
     (1 : V → R) ⬝ᵥ (G.adjMatrix R *ᵥ x) = ∑ v, (G.degree v : R) * x v := by
   rw [dotProduct_mulVec_adjMatrix, sum_comm]
   simp [← sum_filter, adj_comm, ← neighborFinset_eq_filter, nsmul_eq_mul]
 
-/-- The entries of the adjacency matrix are nonnegative in any order in which `0 ≤ 1`. -/
+/-- The entries of the adjacency matrix are nonnegative in any order in which $`0 \le 1`. -/
 theorem adjMatrix_apply_nonneg [Zero R] [One R] [Preorder R] [ZeroLEOneClass R] (v w : V) :
     0 ≤ G.adjMatrix R v w := by
   rw [adjMatrix_apply]
   split_ifs
   exacts [zero_le_one, le_rfl]
 
-/-- In an order in which `0 < 1`, the `(v, w)` entry of the adjacency matrix is positive exactly
-when `v` and `w` are adjacent. -/
+/-- In an order in which $`0 < 1`, the $`(v, w)` entry of the adjacency matrix is positive exactly
+when {lean}`v` and {lean}`w` are adjacent. -/
 theorem adjMatrix_apply_pos_iff [Zero R] [One R] [PartialOrder R] [ZeroLEOneClass R]
     [NeZero (1 : R)] (v w : V) : 0 < G.adjMatrix R v w ↔ G.Adj v w := by
   rw [adjMatrix_apply]
   split_ifs with h <;> simp [h]
 
-/-- A positive entry of the `k`-th power of the adjacency matrix gives a walk of length `k`
-between the two vertices. -/
+/-- A positive entry of the {lean}`k`-th power of the adjacency matrix gives a walk of length
+{lean}`k` between the two vertices. -/
 theorem exists_walk_of_adjMatrix_pow_apply_pos [Fintype V] [DecidableEq V] [Semiring R]
     [PartialOrder R] {k : ℕ} {u v : V} (h : 0 < (G.adjMatrix R ^ k) u v) :
     ∃ p : G.Walk u v, p.length = k := by
@@ -283,8 +296,8 @@ theorem exists_walk_of_adjMatrix_pow_apply_pos [Fintype V] [DecidableEq V] [Semi
   exact ⟨p, hp⟩
 
 variable (G) in
-/-- An entry of the `k`-th power of the adjacency matrix is positive if and only if a walk of
-length `k` joins the two vertices. -/
+/-- An entry of the {lean}`k`-th power of the adjacency matrix is positive if and only if a walk of
+length {lean}`k` joins the two vertices. -/
 theorem adjMatrix_pow_apply_pos_iff [Fintype V] [DecidableEq V] [Semiring R] [PartialOrder R]
     [AddLeftMono R] [ZeroLEOneClass R] [NeZero (1 : R)] {k : ℕ} {u v : V} :
     0 < (G.adjMatrix R ^ k) u v ↔ ∃ p : G.Walk u v, p.length = k := by
@@ -293,8 +306,8 @@ theorem adjMatrix_pow_apply_pos_iff [Fintype V] [DecidableEq V] [Semiring R] [Pa
   exact ⟨⟨p, hp⟩⟩
 
 variable (G) in
-/-- If a function `ε` with values in a ring satisfies `ε v = -ε w` on every edge `v w`, then
-`diagonal ε` anticommutes with the adjacency matrix. -/
+/-- If a function {lean}`ε` with values in a ring satisfies $`\varepsilon v = -\varepsilon w` on
+every edge $`v w`, then {lean}`diagonal ε` anticommutes with the adjacency matrix. -/
 theorem diagonal_mul_adjMatrix_eq_neg_adjMatrix_mul_diagonal [Fintype V] [DecidableEq V]
     [NonAssocRing R] {ε : V → R}
     (hε : ∀ ⦃v w⦄, G.Adj v w → ε v = -ε w) :
@@ -305,8 +318,8 @@ theorem diagonal_mul_adjMatrix_eq_neg_adjMatrix_mul_diagonal [Fintype V] [Decida
   · simp [adjMatrix_apply, hadj, hε hadj]
   · simp [adjMatrix_apply, hadj]
 
-/-- The `(v, w)` entry of the square of the adjacency matrix is the number of common neighbours
-of `v` and `w`; on the diagonal this is the degree of `v`. -/
+/-- The $`(v, w)` entry of the square of the adjacency matrix is the number of common neighbours
+of {lean}`v` and {lean}`w`; on the diagonal this is the degree of {lean}`v`. -/
 theorem adjMatrix_sq_apply [Fintype V] [DecidableEq V] [Semiring R] (v w : V) :
     (G.adjMatrix R ^ 2) v w = Fintype.card (G.commonNeighbors v w) := by
   rw [sq, adjMatrix_mul_apply, Fintype.card_subtype]
@@ -317,8 +330,8 @@ theorem adjMatrix_sq_apply [Fintype V] [DecidableEq V] [Semiring R] (v w : V) :
 
 open Finset in
 variable (G) in
-/-- The trace of the cube of the adjacency matrix, the number of closed walks of length `3`, is
-six times the number of triangles: each triangle is traversed from `3` starting vertices in `2`
+/-- The trace of the cube of the adjacency matrix, the number of closed walks of length $`3`, is
+six times the number of triangles: each triangle is traversed from $`3` starting vertices in $`2`
 directions. -/
 theorem trace_adjMatrix_pow_three [Fintype V] [DecidableEq V] [Semiring R] :
     (G.adjMatrix R ^ 3).trace = 6 * #(G.cliqueFinset 3) := by
@@ -329,24 +342,24 @@ theorem trace_adjMatrix_pow_three [Fintype V] [DecidableEq V] [Semiring R] :
   by_cases hxy : G.Adj x y <;> by_cases hyz : G.Adj y z <;> by_cases hzx : G.Adj z x <;>
     simp [hxy, hyz, hzx]
 
-/-- For a regular graph of degree `d`, the entries of `A u` sum to `d` times the sum of the
-entries of `u`. -/
+/-- For a regular graph of degree {lean}`d`, the entries of $`A u` sum to {lean}`d` times the sum of
+the entries of {lean}`u`. -/
 theorem IsRegularOfDegree.sum_adjMatrix_mulVec [Fintype V] [NonAssocSemiring R] {d : ℕ}
     (hd : G.IsRegularOfDegree d) (u : V → R) :
     ∑ x, (G.adjMatrix R *ᵥ u) x = d * ∑ x, u x := by
   rw [← one_dotProduct, G.one_dotProduct_mulVec_adjMatrix, Finset.mul_sum]
   simp only [hd.degree_eq]
 
-/-- For a graph that is regular of degree `d`, the product of the adjacency matrix with the
-all-ones matrix `J` is `d • J`. -/
+/-- For a graph that is regular of degree {lean}`d`, the product of the adjacency matrix with the
+all-ones matrix $`J` is $`d \cdot J`. -/
 theorem IsRegularOfDegree.adjMatrix_mul_of_one [Fintype V] [NonAssocSemiring R] {d : ℕ}
     (hd : G.IsRegularOfDegree d) :
     G.adjMatrix R * Matrix.of (fun _ _ ↦ (1 : R)) = (d : R) • Matrix.of (fun _ _ ↦ (1 : R)) := by
   ext v w
   simp [adjMatrix_mul_apply, hd v]
 
-/-- For a graph that is regular of degree `d`, the product of the all-ones matrix `J` with the
-adjacency matrix is `d • J`. -/
+/-- For a graph that is regular of degree {lean}`d`, the product of the all-ones matrix $`J` with
+the adjacency matrix is $`d \cdot J`. -/
 theorem IsRegularOfDegree.of_one_mul_adjMatrix [Fintype V] [NonAssocSemiring R] {d : ℕ}
     (hd : G.IsRegularOfDegree d) :
     Matrix.of (fun _ _ ↦ (1 : R)) * G.adjMatrix R = (d : R) • Matrix.of (fun _ _ ↦ (1 : R)) := by
@@ -355,7 +368,7 @@ theorem IsRegularOfDegree.of_one_mul_adjMatrix [Fintype V] [NonAssocSemiring R] 
 
 variable (R G) in
 /-- Over a semiring of characteristic zero, a graph is regular if and only if its adjacency
-matrix commutes with the all-ones matrix, since `(A J)_{v w} = deg v` and `(J A)_{v w} = deg w`.
+matrix commutes with the all-ones matrix, since $`(A J)_{v w} = \deg v` and $`(J A)_{v w} = \deg w`.
 -/
 theorem exists_isRegularOfDegree_iff_commute_adjMatrix [Fintype V] [NonAssocSemiring R]
     [CharZero R] :
@@ -368,21 +381,22 @@ theorem exists_isRegularOfDegree_iff_commute_adjMatrix [Fintype V] [NonAssocSemi
   · exact ⟨0, fun v ↦ isEmptyElim v⟩
   · exact ⟨G.degree v, fun w ↦ hdeg w v⟩
 
-/-- For a graph that is regular of degree `d`, every row of the adjacency matrix sums to `d`. -/
+/-- For a graph that is regular of degree {lean}`d`, every row of the adjacency matrix sums to
+{lean}`d`. -/
 theorem IsRegularOfDegree.sum_adjMatrix_apply [Fintype V] [NonAssocSemiring R] {d : ℕ}
     (hd : G.IsRegularOfDegree d) (v : V) : ∑ w, G.adjMatrix R v w = d := by
   simpa [mulVec, dotProduct] using
     adjMatrix_mulVec_const_apply_of_regular (a := (1 : R)) hd (v := v)
 
-/-- For a graph that is regular of degree `d`, the all-ones vector is an eigenvector of the
-adjacency matrix for the eigenvalue `d`: `A 𝟙 = d 𝟙`. -/
+/-- For a graph that is regular of degree {lean}`d`, the all-ones vector is an eigenvector of the
+adjacency matrix for the eigenvalue {lean}`d`: $`A \mathbb{1} = d \mathbb{1}`. -/
 theorem IsRegularOfDegree.adjMatrix_mulVec_one [Fintype V] [NonAssocSemiring R] {d : ℕ}
     (hd : G.IsRegularOfDegree d) : G.adjMatrix R *ᵥ 1 = (d : R) • 1 := by
   ext v
   simpa using adjMatrix_mulVec_const_apply_of_regular (a := (1 : R)) hd (v := v)
 
 open Polynomial in
-/-- On a regular graph of degree `d`, every row of `p(A)` sums to `p(d)`. -/
+/-- On a regular graph of degree {lean}`d`, every row of $`p(A)` sums to $`p(d)`. -/
 theorem IsRegularOfDegree.aeval_adjMatrix_mulVec_one [Fintype V] [DecidableEq V]
     [CommSemiring R] {d : ℕ} (hd : G.IsRegularOfDegree d) (p : R[X]) :
     aeval (G.adjMatrix R) p *ᵥ 1 = p.eval (d : R) • 1 := by
@@ -395,7 +409,7 @@ theorem IsRegularOfDegree.aeval_adjMatrix_mulVec_one [Fintype V] [DecidableEq V]
     rw [pow_succ', mul_left_comm, map_mul, ← mulVec_mulVec, ih]
     simp [mulVec_smul, hd.adjMatrix_mulVec_one, smul_smul, mul_comm (d : R)]
 
-/-- For a graph that is regular of degree `d`, `(A - d I) J = 0`, where `J` is the all-ones
+/-- For a graph that is regular of degree {lean}`d`, $`(A - d I) J = 0`, where $`J` is the all-ones
 matrix. -/
 theorem IsRegularOfDegree.adjMatrix_sub_smul_one_mul_of_one [Fintype V] [DecidableEq V] [Ring R]
     {d : ℕ} (hd : G.IsRegularOfDegree d) :
@@ -403,15 +417,15 @@ theorem IsRegularOfDegree.adjMatrix_sub_smul_one_mul_of_one [Fintype V] [Decidab
   simp [sub_mul, hd.adjMatrix_mul_of_one]
 
 /-- The product of two all-ones matrices is the all-ones matrix scaled by the inner dimension:
-`J J = n J`. -/
+$`J J = n J`. -/
 theorem _root_.Matrix.of_one_mul_of_one {l m n : Type*} [Fintype m] [NonAssocSemiring R] :
     Matrix.of (fun (_ : l) (_ : m) ↦ (1 : R)) * Matrix.of (fun (_ : m) (_ : n) ↦ (1 : R)) =
       (Fintype.card m : R) • Matrix.of (fun _ _ ↦ (1 : R)) := by
   ext
   simp [Matrix.mul_apply]
 
-/-- The all-ones matrix `J` of order `n`, scaled by `n⁻¹`, is idempotent. If `n = 0` in `R`, then
-`n⁻¹ J = 0`. -/
+/-- The all-ones matrix $`J` of order {lean}`n`, scaled by $`n^{-1}`, is idempotent. If $`n = 0` in
+{lean}`R`, then $`n^{-1} J = 0`. -/
 theorem _root_.Matrix.isIdempotentElem_inv_card_smul_of_one {n : Type*} [Fintype n]
     [DivisionSemiring R] :
     IsIdempotentElem
@@ -422,8 +436,8 @@ theorem _root_.Matrix.isIdempotentElem_inv_card_smul_of_one {n : Type*} [Fintype
     simp [Matrix.mul_apply, mul_inv_cancel_left₀ h]
 
 /-- The adjacency matrix of a graph that is neither complete nor edgeless is not a linear
-combination `c I + d J` of the identity and the all-ones matrix: such a combination has the same
-entry `d` at an adjacent pair and at a pair of distinct nonadjacent vertices. -/
+combination $`c I + d J` of the identity and the all-ones matrix: such a combination has the same
+entry {lean}`d` at an adjacent pair and at a pair of distinct nonadjacent vertices. -/
 theorem adjMatrix_ne_smul_one_add_smul_of_one [DecidableEq V] [NonAssocSemiring R] [Nontrivial R]
     (htop : G ≠ ⊤) (hbot : G ≠ ⊥) (c d : R) :
     G.adjMatrix R ≠ c • 1 + d • Matrix.of (fun _ _ ↦ (1 : R)) := by
@@ -436,8 +450,8 @@ theorem adjMatrix_ne_smul_one_add_smul_of_one [DecidableEq V] [NonAssocSemiring 
 
 /-! ### Small minors -/
 
-/-- A principal submatrix of the adjacency matrix, on the rows and columns of a set `s` of
-vertices, is the adjacency matrix of the graph induced on `s`. -/
+/-- A principal submatrix of the adjacency matrix, on the rows and columns of a set {lean}`s` of
+vertices, is the adjacency matrix of the graph induced on {lean}`s`. -/
 @[simp]
 theorem submatrix_adjMatrix_induce [Zero R] [One R] (s : Set V) [DecidableRel (G.induce s).Adj] :
     (G.adjMatrix R).submatrix ((↑) : s → V) (↑) = (G.induce s).adjMatrix R :=
@@ -449,16 +463,16 @@ open Finset
 
 variable (G) [CommRing R]
 
-/-- The minor of the adjacency matrix along a family of two vertices is `-1` if they are adjacent
-and `0` otherwise. -/
+/-- The minor of the adjacency matrix along a family of two vertices is $`-1` if they are adjacent
+and $`0` otherwise. -/
 theorem det_submatrix_adjMatrix_fin_two (f : Fin 2 → V) :
     ((G.adjMatrix R).submatrix f f).det = if G.Adj (f 0) (f 1) then -1 else 0 := by
   rw [det_fin_two]
   simp only [submatrix_apply, adjMatrix_apply, G.irrefl, ite_false, G.adj_comm (f 1) (f 0)]
   split_ifs <;> simp
 
-/-- The minor of the adjacency matrix along a family of three vertices is `2` if they are
-pairwise adjacent and `0` otherwise. -/
+/-- The minor of the adjacency matrix along a family of three vertices is $`2` if they are
+pairwise adjacent and $`0` otherwise. -/
 theorem det_submatrix_adjMatrix_fin_three (f : Fin 3 → V) :
     ((G.adjMatrix R).submatrix f f).det =
       if G.Adj (f 0) (f 1) ∧ G.Adj (f 0) (f 2) ∧ G.Adj (f 1) (f 2) then 2 else 0 := by
@@ -472,9 +486,9 @@ section Principal
 
 variable [DecidableEq V]
 
-/-- Enumerating a set `s` of `k` vertices by `Fin k` turns the principal minor on `s` into a minor
-along a family of `k` vertices, and the statement that `s` is a clique into the pairwise adjacency
-of that family. -/
+/-- Enumerating a set {lean}`s` of {lean}`k` vertices by {lean}`Fin k` turns the principal minor on
+{lean}`s` into a minor along a family of {lean}`k` vertices, and the statement that {lean}`s` is a
+clique into the pairwise adjacency of that family. -/
 private theorem exists_det_submatrix_coe_eq {k : ℕ} {s : Finset V} (hs : #s = k) :
     ∃ f : Fin k → V,
       ((G.adjMatrix R).submatrix ((↑) : s → V) (↑)).det = ((G.adjMatrix R).submatrix f f).det ∧
@@ -484,13 +498,14 @@ private theorem exists_det_submatrix_coe_eq {k : ℕ} {s : Finset V} (hs : #s = 
   rw [← G.isClique_range_iff_pairwise (Subtype.val_injective.comp e.injective), Set.range_comp,
     e.range_eq_univ, Set.image_univ, Subtype.range_coe]
 
-/-- The principal minors of order `1` of the adjacency matrix vanish. -/
+/-- The principal minors of order $`1` of the adjacency matrix vanish. -/
 theorem det_submatrix_adjMatrix_of_card_eq_one {s : Finset V} (hs : #s = 1) :
     ((G.adjMatrix R).submatrix ((↑) : s → V) (↑)).det = 0 := by
   obtain ⟨f, hdet, -⟩ := G.exists_det_submatrix_coe_eq (R := R) hs
   simp [hdet]
 
-/-- A principal minor of order `2` of the adjacency matrix is `-1` on an edge and `0` otherwise. -/
+/-- A principal minor of order $`2` of the adjacency matrix is $`-1` on an edge and $`0` otherwise.
+-/
 theorem det_submatrix_adjMatrix_of_card_eq_two {s : Finset V} (hs : #s = 2) :
     ((G.adjMatrix R).submatrix ((↑) : s → V) (↑)).det =
       if G.IsClique (s : Set V) then -1 else 0 := by
@@ -500,7 +515,7 @@ theorem det_submatrix_adjMatrix_of_card_eq_two {s : Finset V} (hs : #s = 2) :
   rw [hcl]
   simp [pairwise_fin_succ_iff, Fin.forall_fin_succ, G.adj_comm (f 1) (f 0)]
 
-/-- A principal minor of order `3` of the adjacency matrix is `2` on a triangle and `0`
+/-- A principal minor of order $`3` of the adjacency matrix is $`2` on a triangle and $`0`
 otherwise. -/
 theorem det_submatrix_adjMatrix_of_card_eq_three {s : Finset V} (hs : #s = 3) :
     ((G.adjMatrix R).submatrix ((↑) : s → V) (↑)).det =
@@ -553,8 +568,8 @@ theorem lapMatrix_sup_of_disjoint [AddGroupWithOne R] [Fintype V] [DecidableEq V
   · simp [hG, hG.ne, degMatrix]
   · simp [hG]
 
-/-- If `G ≤ H`, the Laplacian of the graph `H \ G` of the edges of `H` not in `G` is the
-difference of the Laplacians of `H` and `G`. -/
+/-- If $`G \le H`, the Laplacian of the graph {lean}`H \ G` of the edges of {lean}`H` not in
+{lean}`G` is the difference of the Laplacians of {lean}`H` and {lean}`G`. -/
 theorem lapMatrix_sdiff_of_le [AddGroupWithOne R] [Fintype V] [DecidableEq V]
     [DecidableRel (H \ G).Adj] (h : G ≤ H) :
     (H \ G).lapMatrix R = H.lapMatrix R - G.lapMatrix R := by
@@ -570,8 +585,8 @@ section Copy
 
 variable {W : Type*} {H : SimpleGraph W} [Fintype V] [Fintype W] [DecidableRel H.Adj]
 
-/-- Along a copy, each row of `A_H` at a nonnegative vector is at most the corresponding row of
-`A_G` at its extension by zero. -/
+/-- Along a copy, each row of $`A_H` at a nonnegative vector is at most the corresponding row of
+$`A_G` at its extension by zero. -/
 theorem Copy.adjMatrix_mulVec_le_extend [NonAssocSemiring R] [Preorder R] [AddLeftMono R]
     (f : Copy H G) {x : W → R} (hx : 0 ≤ x) (a : W) :
     (H.adjMatrix R *ᵥ x) a ≤ (G.adjMatrix R *ᵥ Function.extend f x 0) (f a) := by
@@ -581,9 +596,10 @@ theorem Copy.adjMatrix_mulVec_le_extend [NonAssocSemiring R] [Preorder R] [AddLe
         Finset.sum_congr rfl fun b _ => (f.injective.extend_apply _ _ b).symm
     _ ≤ _ := f.sum_neighborFinset_comp_le fun w _ _ => Function.extend_nonneg hx le_rfl w
 
-/-- Along a copy `f`, if `f a` and `f b` are adjacent in `G` but `a` and `b` are not adjacent in
-`H`, and the vector is nonnegative and positive at `b`, the row of `A_H` at `a` is strictly smaller
-than the row of `A_G` at `f a` evaluated at the extension by zero. -/
+/-- Along a copy {lean}`f`, if {lean}`f a` and {lean}`f b` are adjacent in {lean}`G` but {lean}`a`
+and {lean}`b` are not adjacent in {lean}`H`, and the vector is nonnegative and positive at
+{lean}`b`, the row of $`A_H` at {lean}`a` is strictly smaller than the row of $`A_G` at {lean}`f a`
+evaluated at the extension by zero. -/
 theorem Copy.adjMatrix_mulVec_lt_extend [NonAssocSemiring R] [PartialOrder R]
     [IsOrderedCancelAddMonoid R]
     (f : Copy H G) {x : W → R} (hx : 0 ≤ x) {a b : W}

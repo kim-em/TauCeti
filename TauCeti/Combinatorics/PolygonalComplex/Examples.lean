@@ -9,54 +9,64 @@ public import TauCeti.Combinatorics.PolygonalComplex.Boundary
 public import TauCeti.Combinatorics.PolygonalComplex.SingleFace
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Basic polygonal surface models
 
 This file builds the standard surface models from the single-face complexes of
-`TauCeti.Combinatorics.PolygonalComplex.SingleFace`: the disc `a`, the torus `a b a⁻¹ b⁻¹` and the
-projective plane `a a`, each a one-vertex polygon `PolygonalComplex.polygon w`. The sphere is the
-digon `a a⁻¹` on the segment, with two vertices. For each model the file checks the surface links
-and the Euler characteristic. It also separates the disc from the closed models by their boundary
-darts, and the torus from the projective plane by orientability. Every boundary circuit of the
-disc traverses a single dart.
+{module}`TauCeti.Combinatorics.PolygonalComplex.SingleFace`: the disc $`a`, the torus
+$`a b a^{-1} b^{-1}` and the projective plane $`a a`, each a one-vertex polygon
+{forward_lean (ns := TauCeti.SurfaceModel)}`PolygonalComplex.polygon w`. The sphere is the digon
+$`a a^{-1}` on the segment, with two vertices. For each model the file checks the surface links and
+the Euler characteristic. It also separates the disc from the closed models by their boundary darts,
+and the torus from the projective plane by orientability. Every boundary circuit of the disc
+traverses a single dart.
 
-It also records how the surface-link condition fails at a pinched vertex. On the one-petal rose,
-any family of faces `a a⁻¹` (`PolygonalComplex.digons`) has a disconnected vertex link: every
-corner is a loop at `a` or at `a⁻¹`. For one face this is the sphere with two points identified.
-For infinitely many faces the link is moreover infinite, and every germ then has
-`Nat.card`-degree zero.
+It also records how the surface-link condition fails at a pinched vertex. On the one-petal rose, any
+family of faces $`a a^{-1}`
+({forward (full := TauCeti.PolygonalComplex.digons)}`PolygonalComplex.digons`) has a disconnected
+vertex link: every corner is a loop at $`a` or at $`a^{-1}`. For one face this is the sphere with
+two points identified. For infinitely many faces the link is moreover infinite, and every germ then
+has {name}`Nat.card`-degree zero.
 
 ## Main definitions
 
-* `TauCeti.PolygonalComplex.digons`: a family of faces `a a⁻¹` on the one-petal rose.
-* `TauCeti.SurfaceModel.disc`, `TauCeti.SurfaceModel.torus`,
-  `TauCeti.SurfaceModel.projectivePlane`, `TauCeti.SurfaceModel.sphere`: the standard models.
+* {forward}`TauCeti.PolygonalComplex.digons`: a family of faces $`a a^{-1}` on the one-petal rose.
+* {forward}`TauCeti.SurfaceModel.disc`, {forward}`TauCeti.SurfaceModel.torus`,
+  {forward}`TauCeti.SurfaceModel.projectivePlane`, {forward}`TauCeti.SurfaceModel.sphere`: the
+  standard models.
 
 ## Main results
 
-* `TauCeti.SurfaceModel.eulerChar_disc`, `TauCeti.SurfaceModel.eulerChar_torus`,
-  `TauCeti.SurfaceModel.eulerChar_projectivePlane`, `TauCeti.SurfaceModel.eulerChar_sphere`: the
-  Euler characteristics `1`, `0`, `1` and `2`.
-* `TauCeti.SurfaceModel.isOrientable_torus`,
-  `TauCeti.SurfaceModel.not_isOrientable_projectivePlane`: the torus is orientable and the
+* {forward}`TauCeti.SurfaceModel.eulerChar_disc`, {forward}`TauCeti.SurfaceModel.eulerChar_torus`,
+  {forward}`TauCeti.SurfaceModel.eulerChar_projectivePlane`,
+  {forward}`TauCeti.SurfaceModel.eulerChar_sphere`: the Euler characteristics $`1`, $`0`, $`1` and
+  $`2`.
+* {forward}`TauCeti.SurfaceModel.isOrientable_torus`,
+  {forward}`TauCeti.SurfaceModel.not_isOrientable_projectivePlane`: the torus is orientable and the
   projective plane is not.
-* `TauCeti.SurfaceModel.boundaryDarts_disc`, `TauCeti.SurfaceModel.boundaryDarts_torus`,
-  `TauCeti.SurfaceModel.boundaryDarts_projectivePlane`, `TauCeti.SurfaceModel.boundaryDarts_sphere`:
-  both darts of the disc are boundary darts, while the closed models have no boundary.
-* `TauCeti.SurfaceModel.card_boundaryComponent_disc`,
-  `TauCeti.SurfaceModel.isEmpty_boundaryComponent_torus`,
-  `TauCeti.SurfaceModel.isEmpty_boundaryComponent_projectivePlane`,
-  `TauCeti.SurfaceModel.isEmpty_boundaryComponent_sphere`: the disc has one boundary component
-  and the closed models have none.
-* `TauCeti.SurfaceModel.length_path_boundaryCircuit_disc`: every boundary circuit of the disc
-  traverses a single dart.
-* `TauCeti.PolygonalComplex.not_hasSurfaceLink_digons`: the vertex of any family of faces `a a⁻¹` on
-  the one-petal rose has no surface link (for example, the sphere with two points identified).
+* {forward}`TauCeti.SurfaceModel.boundaryDarts_disc`,
+  {forward}`TauCeti.SurfaceModel.boundaryDarts_torus`,
+  {forward}`TauCeti.SurfaceModel.boundaryDarts_projectivePlane`,
+  {forward}`TauCeti.SurfaceModel.boundaryDarts_sphere`: both darts of the disc are boundary darts,
+  while the closed models have no boundary.
+* {forward}`TauCeti.SurfaceModel.card_boundaryComponent_disc`,
+  {forward}`TauCeti.SurfaceModel.isEmpty_boundaryComponent_torus`,
+  {forward}`TauCeti.SurfaceModel.isEmpty_boundaryComponent_projectivePlane`,
+  {forward}`TauCeti.SurfaceModel.isEmpty_boundaryComponent_sphere`: the disc has one boundary
+  component and the closed models have none.
+* {forward}`TauCeti.SurfaceModel.length_path_boundaryCircuit_disc`: every boundary circuit of the
+  disc traverses a single dart.
+* {forward}`TauCeti.PolygonalComplex.not_hasSurfaceLink_digons`: the vertex of any family of faces
+  $`a a^{-1}` on the one-petal rose has no surface link (for example, the sphere with two points
+  identified).
 
 ## References
 
-* J. Gallier, D. Xu, *A Guide to the Classification Theorem for Compact Surfaces*, Springer, 2013,
+* J. Gallier, D. Xu, _A Guide to the Classification Theorem for Compact Surfaces_, Springer, 2013,
   Chapter 6.
 -/
 
@@ -70,7 +80,7 @@ namespace PolygonalComplex
 
 /-! ### Pinched vertices -/
 
-/-- A family of faces `a a⁻¹`, indexed by `ι`, on the one-petal rose `a`. -/
+/-- A family of faces $`a a^{-1}`, indexed by {lean}`ι`, on the one-petal rose $`a`. -/
 abbrev digons (ι : Type u) : PolygonalComplex.{0, 0, u} where
   graph := SerreGraph.rose Unit
   Face := ι
@@ -79,7 +89,8 @@ abbrev digons (ι : Type u) : PolygonalComplex.{0, 0, u} where
   side _ i := [((), true), ((), false)][i]
   tgt_side _ _ := rfl
 
-/-- The link of the vertex of `digons ι` consists of loops only: every corner has equal germs. -/
+/-- The link of the vertex of {lean}`digons ι` consists of loops only: every corner has equal germs.
+-/
 private theorem digons_src_eq_src_rev (ι : Type u) {v : (digons ι).graph.V}
     (d : ((digons ι).vertexLink v).E) :
     (((digons ι).vertexLink v).src d).val = (((digons ι).vertexLink v).src (d.1, !d.2)).val := by
@@ -87,9 +98,9 @@ private theorem digons_src_eq_src_rev (ι : Type u) {v : (digons ι).graph.V}
   fin_cases k <;> cases b <;> simp only [vertexLink_src_true, vertexLink_src_false,
     Bool.not_true, Bool.not_false, outgoing_def, incoming_def] <;> rfl
 
-/-- On the one-petal rose, faces `a a⁻¹` never give a surface link: the link of the vertex consists
-of loops at `a` and at `a⁻¹`, so it is not connected. This includes the sphere with two points
-identified, for a single face, and also an empty family. -/
+/-- On the one-petal rose, faces $`a a^{-1}` never give a surface link: the link of the vertex
+consists of loops at $`a` and at $`a^{-1}`, so it is not connected. This includes the sphere with
+two points identified, for a single face, and also an empty family. -/
 theorem not_hasSurfaceLink_digons (ι : Type u) (v : (digons ι).graph.V) :
     ¬(digons ι).HasSurfaceLink v := fun h => by
   obtain ⟨-, hconn, -⟩ := ((digons ι).hasSurfaceLink_iff v).1 h
@@ -100,15 +111,15 @@ theorem not_hasSurfaceLink_digons (ι : Type u) (v : (digons ι).graph.V) :
     (fun d => Subtype.ext (digons_src_eq_src_rev ι d)) p
   exact (SerreGraph.rose Unit).rev_ne ((), true) (congrArg Subtype.val this).symm
 
-/-- For infinitely many faces the vertex link of `digons ι` is infinite. -/
+/-- For infinitely many faces the vertex link of {lean}`digons ι` is infinite. -/
 theorem not_finite_vertexLink_digons (ι : Type u) [Infinite ι] (v : (digons ι).graph.V) :
     ¬Finite ((digons ι).vertexLink v).E := by
   rw [not_finite_iff_infinite]
   exact Infinite.of_injective (fun f : ι => (⟨⟨f, 0⟩, rfl⟩, true))
     fun f f' h => congrArg (fun d => d.1.val.1) h
 
-/-- For infinitely many faces, every germ of `digons ι` has infinitely many link darts, so its
-`Nat.card`-degree is zero. -/
+/-- For infinitely many faces, every germ of {lean}`digons ι` has infinitely many link darts, so its
+{name}`Nat.card`-degree is zero. -/
 theorem linkDegree_digons (ι : Type u) [Infinite ι] (e : (digons ι).graph.E) :
     (digons ι).linkDegree e = 0 := by
   rw [linkDegree_def]
@@ -129,15 +140,17 @@ open PolygonalComplex
 
 namespace SurfaceModel
 
-/-! The models below are plain definitions. The proofs about their darts apply the `polygon` and
-`singleFace` lemmas directly, unfolding each model to its underlying complex: the dart type
-`S.graph.E` depends on the complex, which blocks rewriting along `disc_toPolygonalComplex` and its
-analogues. For the same reason the instances deciding equality of their darts are
-`noncomputable`: code generation cannot see through a model to its dart type. -/
+/-! The models below are plain definitions. The proofs about their darts apply the {name}`polygon`
+and {name}`singleFace` lemmas directly, unfolding each model to its underlying complex: the dart
+type {name}`SerreGraph.E` of {name}`PolygonalComplex.graph` of $`S` depends on the complex, which
+blocks rewriting along {forward}`disc_toPolygonalComplex` and its analogues. For the same reason the
+instances deciding equality of their darts are
+{name (full := Lean.Parser.Command.noncomputable)}`noncomputable`: code generation cannot see
+through a model to its dart type. -/
 
 /-! ### The disc -/
 
-/-- The disc: one petal `a` and a single face attached along `a`. -/
+/-- The disc: one petal $`a` and a single face attached along $`a`. -/
 def disc : SurfaceModel.{0, 0, 0} where
   toPolygonalComplex := polygon [((), true)] (List.cons_ne_nil _ _)
   connected := SerreGraph.rose_connected Unit
@@ -155,7 +168,7 @@ noncomputable instance : DecidableEq disc.graph.E :=
 theorem disc_toPolygonalComplex :
     disc.toPolygonalComplex = polygon [((), true)] (List.cons_ne_nil _ _) := (rfl)
 
-/-- The disc has Euler characteristic `1`: one vertex, one edge and one face. -/
+/-- The disc has Euler characteristic $`1`: one vertex, one edge and one face. -/
 theorem eulerChar_disc : disc.eulerChar = 1 := by
   rw [disc_toPolygonalComplex, eulerChar_polygon, Nat.card_unique]
   norm_num
@@ -188,7 +201,7 @@ theorem length_path_boundaryCircuit_disc {b : disc.BoundaryComponent} (c : disc.
 
 /-! ### The torus -/
 
-/-- The torus: two petals `a`, `b` and a single face attached along `a b a⁻¹ b⁻¹`. -/
+/-- The torus: two petals $`a`, $`b` and a single face attached along $`a b a^{-1} b^{-1}`. -/
 def torus : SurfaceModel.{0, 0, 0} where
   toPolygonalComplex := polygon (α := Fin 2) [(0, true), (1, true), (0, false), (1, false)]
     (List.cons_ne_nil _ _)
@@ -215,7 +228,7 @@ theorem torus_toPolygonalComplex :
       polygon (α := Fin 2) [(0, true), (1, true), (0, false), (1, false)] (List.cons_ne_nil _ _) :=
   (rfl)
 
-/-- The torus has Euler characteristic `0`: one vertex, two edges and one face. -/
+/-- The torus has Euler characteristic $`0`: one vertex, two edges and one face. -/
 theorem eulerChar_torus : torus.eulerChar = 0 := by
   rw [torus_toPolygonalComplex, eulerChar_polygon, Nat.card_eq_fintype_card, Fintype.card_fin]
   norm_num
@@ -239,7 +252,7 @@ theorem isOrientable_torus : torus.IsOrientable :=
 
 /-! ### The projective plane -/
 
-/-- The projective plane: one petal `a` and a single face attached along `a a`. -/
+/-- The projective plane: one petal $`a` and a single face attached along $`a a`. -/
 def projectivePlane : SurfaceModel.{0, 0, 0} where
   toPolygonalComplex := polygon [((), true), ((), true)] (List.cons_ne_nil _ _)
   connected := SerreGraph.rose_connected Unit
@@ -258,7 +271,7 @@ theorem projectivePlane_toPolygonalComplex :
     projectivePlane.toPolygonalComplex = polygon [((), true), ((), true)] (List.cons_ne_nil _ _) :=
   (rfl)
 
-/-- The projective plane has Euler characteristic `1`: one vertex, one edge and one face. -/
+/-- The projective plane has Euler characteristic $`1`: one vertex, one edge and one face. -/
 theorem eulerChar_projectivePlane : projectivePlane.eulerChar = 1 := by
   rw [projectivePlane_toPolygonalComplex, eulerChar_polygon, Nat.card_unique]
   norm_num
@@ -292,7 +305,7 @@ theorem not_isOrientable_projectivePlane : ¬projectivePlane.IsOrientable := by
 /-! ### The sphere -/
 
 /-- The sphere: the segment with its two darts, and a single face attached along the digon
-`a a⁻¹`. -/
+$`a a^{-1}`. -/
 def sphere : SurfaceModel.{0, 0, 0} where
   toPolygonalComplex := singleFace SerreGraph.segment [false, true] (List.cons_ne_nil _ _)
     (by intro i; fin_cases i <;> rfl)
@@ -316,7 +329,7 @@ theorem sphere_toPolygonalComplex :
       singleFace SerreGraph.segment [false, true] (List.cons_ne_nil _ _)
         (by intro i; fin_cases i <;> rfl) := (rfl)
 
-/-- The sphere has Euler characteristic `2`: two vertices, one edge and one face. -/
+/-- The sphere has Euler characteristic $`2`: two vertices, one edge and one face. -/
 theorem eulerChar_sphere : sphere.eulerChar = 2 := by
   rw [sphere_toPolygonalComplex, eulerChar_singleFace,
     Nat.card_unique (α := SerreGraph.segment.GeomEdge), Nat.card_congr SerreGraph.segmentVEquiv,

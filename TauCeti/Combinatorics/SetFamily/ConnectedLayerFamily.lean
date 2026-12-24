@@ -10,47 +10,52 @@ public import Mathlib.Data.Fintype.Basic
 public import Mathlib.Data.Finset.Powerset
 import Mathlib.Data.Nat.Choose.Basic
 import TauCeti.Data.Fin.PrefixCount
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Connected layer families
 
-A connected layer family of rank `d` and length `N` on a finite ground set `V` is a sequence of
-layers `L 0, ..., L N` of `d`-element subsets of `V` such that each layer is nonempty, no set lies
-in two layers, and for every finite set `S` the layers with a member that contains `S` are
-consecutive. The values `L i` for `i > N` play no role. These families abstract the facet
-structure that the classical diameter bounds of Larman and of Kalai and Kleitman for polytope
-graphs use.
+A connected layer family of rank $`d` and length $`N` on a finite ground set $`V` is a sequence of
+layers $`L(0), \ldots, L(N)` of $`d`-element subsets of $`V` such that each layer is nonempty, no
+set lies in two layers, and for every finite set $`S` the layers with a member that contains $`S`
+are consecutive. The values $`L(i)` for $`i > N` play no role. These families abstract the facet
+structure that the classical diameter bounds of Larman and of Kalai and Kleitman for polytope graphs
+use.
 
-The link of a family at an element `e` has as layer `i` the sets `A \ {e}` for the members `A` of
-`L i` that contain `e`; this is Mathlib's `Finset.memberSubfamily e (L i)`.
+The link of a family at an element $`e` has as layer $`i` the sets $`A \setminus \{e\}` for the
+members $`A` of $`L(i)` that contain $`e`; this is Mathlib's {name}`Finset.memberSubfamily` applied
+to $`e` and $`L(i)`.
 
 ## Main definitions
 
-* `Finset.IsConnectedLayerFamily V d N L`: `L` is a connected layer family of rank `d` and
-  length `N` on `V`.
+* {forward_lean}`Finset.IsConnectedLayerFamily V d N L`: $`L` is a connected layer family of rank
+  $`d` and length $`N` on $`V`.
 
 ## Main statements
 
-* `Finset.isConnectedLayerFamily_zero_iff`: the families of length `0` are the nonempty
-  subfamilies of `V.powersetCard d`.
-* `Finset.IsConnectedLayerFamily.memberSubfamily`: if `e` lies in a member of every layer of a
-  connected layer family of rank `d + 1` on `V`, the link at `e` is a connected layer family of
-  rank `d` and the same length on `V.erase e`.
-* `TauCeti.exists_isConnectedLayerFamily_length_sub`: for `0 < d ≤ n` there is a connected
-  layer family of rank `d` and length `n - d` on `Fin n`.
-* `Finset.IsConnectedLayerFamily.of_subset`, `Finset.IsConnectedLayerFamily.of_le`,
-  `Finset.IsConnectedLayerFamily.shift`: restriction to a ground set containing the members, to
-  the first layers and to the last layers, reindexed from `0`.
-* `Finset.IsConnectedLayerFamily.of_le_blockUnion`: the first `t + 1` layers as a family on the
-  union `TauCeti.blockUnion L t` of their members.
-* `Finset.IsConnectedLayerFamily.length_add_one_le_choose`: choosing one member per layer,
-  `N + 1 ≤ C(n, d)`.
+* {forward}`Finset.isConnectedLayerFamily_zero_iff`: the families of length $`0` are the nonempty
+  subfamilies of $`\operatorname{powersetCard}(d, V)`.
+* {forward}`Finset.IsConnectedLayerFamily.memberSubfamily`: if $`e` lies in a member of every layer
+  of a connected layer family of rank $`d + 1` on $`V`, the link at $`e` is a connected layer family
+  of rank $`d` and the same length on $`V` with $`e` removed ({name}`Finset.erase`).
+* {forward}`TauCeti.exists_isConnectedLayerFamily_length_sub`: for $`0 < d \le n` there is a
+  connected layer family of rank $`d` and length $`n - d` on {forward_lean}`Fin n`.
+* {forward}`Finset.IsConnectedLayerFamily.of_subset`,
+  {forward}`Finset.IsConnectedLayerFamily.of_le`, {forward}`Finset.IsConnectedLayerFamily.shift`:
+  restriction to a ground set containing the members, to the first layers and to the last layers,
+  reindexed from $`0`.
+* {forward}`Finset.IsConnectedLayerFamily.of_le_blockUnion`: the first $`t + 1` layers as a family
+  on the union {forward_lean}`TauCeti.blockUnion L t` of their members.
+* {forward}`Finset.IsConnectedLayerFamily.length_add_one_le_choose`: choosing one member per layer,
+  $`N + 1 \le C(n, d)`.
 
-The proof of `TauCeti.exists_isConnectedLayerFamily_length_sub` takes as layer `i`, for
-`i ≤ n - d`, the single window `{x | i ≤ x < i + d}`.
+The proof of {forward}`TauCeti.exists_isConnectedLayerFamily_length_sub` takes as layer $`i`, for
+$`i \le n - d`, the single window $`\{x \mid i \le x < i + d\}`.
 
 The Larman–Barnette bound is in
-`TauCeti.Combinatorics.SetFamily.ConnectedLayerFamily.Larman`.
+{module -checked}`TauCeti.Combinatorics.SetFamily.ConnectedLayerFamily.Larman`.
 
 ## References
 
@@ -68,20 +73,22 @@ namespace Finset
 
 variable {α : Type*}
 
-/-- A connected layer family of rank `d` and length `N` on the ground set `V`: each of the
-layers `L 0, ..., L N` is a nonempty subfamily of `V.powersetCard d`, a set belongs to at most
-one of them, and for every finite set `S` and `i ≤ j ≤ k ≤ N`, if members of `L i` and of `L k`
-contain `S`, so does a member of `L j`. The layers `L i` for `i > N` play no role. -/
+/-- A connected layer family of rank {lean}`d` and length {lean}`N` on the ground set {lean}`V`:
+each of the layers $`L(0), \ldots, L(N)` is a nonempty subfamily of {lean}`V.powersetCard d`, a set
+belongs to at most one of them, and for every finite set $`S` and $`i \le j \le k \le N`, if members
+of $`L(i)` and of $`L(k)` contain $`S`, so does a member of $`L(j)`. The layers $`L(i)` for $`i > N`
+play no role. -/
 structure IsConnectedLayerFamily (V : Finset α) (d N : ℕ) (L : ℕ → Finset (Finset α)) :
     Prop where
-  /-- Each layer `L i` with `i ≤ N` is nonempty. -/
+  /-- Each layer {lean}`L i` with $`i \le N` is nonempty. -/
   layer_nonempty : ∀ i ≤ N, (L i).Nonempty
-  /-- The members of each layer `L i` with `i ≤ N` are `d`-element subsets of `V`. -/
+  /-- The members of each layer {lean}`L i` with $`i \le N` are {lean}`d`-element subsets of
+  {lean}`V`. -/
   layer_subset : ∀ i ≤ N, L i ⊆ V.powersetCard d
-  /-- A set belongs to at most one of the layers `L 0, ..., L N`. -/
+  /-- A set belongs to at most one of the layers $`L(0), \ldots, L(N)`. -/
   layer_unique : ∀ A : Finset α, ∀ i ≤ N, ∀ j ≤ N, A ∈ L i → A ∈ L j → i = j
-  /-- The interval condition: if members of `L i` and of `L k` contain `S`, then for
-  `i ≤ j ≤ k ≤ N` a member of `L j` contains `S`. -/
+  /-- The interval condition: if members of {lean}`L i` and of {lean}`L k` contain {lean}`S`, then
+  for $`i \le j \le k \le N` a member of {lean}`L j` contains {lean}`S`. -/
   star_interval : ∀ S : Finset α, ∀ i j k, i ≤ j → j ≤ k → k ≤ N →
     (∃ A ∈ L i, S ⊆ A) → (∃ C ∈ L k, S ⊆ C) → ∃ B ∈ L j, S ⊆ B
 
@@ -89,24 +96,24 @@ namespace IsConnectedLayerFamily
 
 variable {V A : Finset α} {d N i : ℕ} {L : ℕ → Finset (Finset α)}
 
-/-- A member of a layer `L i` with `i ≤ N` has `d` elements. -/
+/-- A member of a layer {lean}`L i` with $`i \le N` has {lean}`d` elements. -/
 theorem card_eq_of_mem (hL : V.IsConnectedLayerFamily d N L) (hi : i ≤ N) (hA : A ∈ L i) :
     #A = d :=
   (mem_powersetCard.1 (hL.layer_subset i hi hA)).2
 
-/-- A member of a layer `L i` with `i ≤ N` is a subset of the ground set. -/
+/-- A member of a layer {lean}`L i` with $`i \le N` is a subset of the ground set. -/
 theorem subset_of_mem (hL : V.IsConnectedLayerFamily d N L) (hi : i ≤ N) (hA : A ∈ L i) :
     A ⊆ V :=
   (mem_powersetCard.1 (hL.layer_subset i hi hA)).1
 
-/-- The layers `L 0, ..., L N` are pairwise disjoint. -/
+/-- The layers $`L(0), \ldots, L(N)` are pairwise disjoint. -/
 theorem pairwiseDisjoint (hL : V.IsConnectedLayerFamily d N L) :
     (Set.Iic N).PairwiseDisjoint L := fun i hi j hj hij =>
   disjoint_left.2 fun A hAi hAj => hij (hL.layer_unique A i hi j hj hAi hAj)
 
 end IsConnectedLayerFamily
 
-/-- A connected layer family of length `0` is a nonempty subfamily of `V.powersetCard d`. -/
+/-- A connected layer family of length $`0` is a nonempty subfamily of {lean}`V.powersetCard d`. -/
 @[simp]
 theorem isConnectedLayerFamily_zero_iff {V : Finset α} {d : ℕ} {L : ℕ → Finset (Finset α)} :
     V.IsConnectedLayerFamily d 0 L ↔ (L 0).Nonempty ∧ L 0 ⊆ V.powersetCard d := by
@@ -119,9 +126,10 @@ theorem isConnectedLayerFamily_zero_iff {V : Finset α} {d : ℕ} {L : ℕ → F
     obtain rfl : i = 0 := by omega
     exact hA
 
-/-- If `e` lies in a member of every layer of a connected layer family of rank `d + 1` and
-length `N` on `V`, then the link at `e`, whose layer `i` is `(L i).memberSubfamily e`, is a
-connected layer family of rank `d` and length `N` on `V.erase e`. -/
+/-- If {lean}`e` lies in a member of every layer of a connected layer family of rank $`d + 1` and
+length {lean}`N` on {lean}`V`, then the link at {lean}`e`, whose layer $`i` is
+{name}`Finset.memberSubfamily` applied to $`e` and $`L(i)`, is a connected layer family of rank
+{lean}`d` and length {lean}`N` on {lean}`V.erase e`. -/
 theorem IsConnectedLayerFamily.memberSubfamily [DecidableEq α] {V : Finset α} {d N : ℕ}
     {L : ℕ → Finset (Finset α)} (hL : V.IsConnectedLayerFamily (d + 1) N L) {e : α}
     (he : ∀ i ≤ N, ∃ A ∈ L i, e ∈ A) :
@@ -154,8 +162,8 @@ open Finset
 
 variable {α : Type*}
 
-/-- The union of the members of the layers `L 0, …, L t`, that is, the set of the elements used by
-the first `t + 1` layers. -/
+/-- The union of the members of the layers $`L 0, \ldots, L t`, that is, the set of the elements
+used by the first $`t + 1` layers. -/
 def blockUnion [DecidableEq α] (L : ℕ → Finset (Finset α)) (t : ℕ) : Finset α :=
   (range (t + 1)).biUnion fun i ↦ (L i).biUnion id
 
@@ -165,12 +173,14 @@ theorem mem_blockUnion [DecidableEq α] {L : ℕ → Finset (Finset α)} {t : �
     x ∈ blockUnion L t ↔ ∃ i ≤ t, ∃ A ∈ L i, x ∈ A := by
   simp [blockUnion, Nat.lt_succ_iff]
 
-/-- A member of `L i` with `i ≤ t` is contained in the union of the first `t + 1` layers. -/
+/-- A member of {lean}`L i` with $`i \le t` is contained in the union of the first $`t + 1` layers.
+-/
 theorem subset_blockUnion [DecidableEq α] {L : ℕ → Finset (Finset α)} {i t : ℕ} (hi : i ≤ t)
     {A : Finset α} (hA : A ∈ L i) : A ⊆ blockUnion L t :=
   fun _ hx ↦ mem_blockUnion.2 ⟨i, hi, A, hA, hx⟩
 
-/-- For `0 < d ≤ n` there is a connected layer family of rank `d` and length `n - d` on `Fin n`. -/
+/-- For $`0 < d \le n` there is a connected layer family of rank {lean}`d` and length $`n - d` on
+{lean}`Fin n`. -/
 theorem exists_isConnectedLayerFamily_length_sub {n d : ℕ} (hd₀ : 0 < d) (hdle : d ≤ n) :
     ∃ L : ℕ → Finset (Finset (Fin n)),
       (univ : Finset (Fin n)).IsConnectedLayerFamily d (n - d) L := by
@@ -204,8 +214,8 @@ open TauCeti
 
 variable {α : Type*} {V : Finset α} {d N : ℕ} {L : ℕ → Finset (Finset α)}
 
-/-- The interval condition for a single element: if `x` lies in a member of `L i` and in a member
-of `L k`, it lies in a member of `L j` for `i ≤ j ≤ k`. -/
+/-- The interval condition for a single element: if {lean}`x` lies in a member of {lean}`L i` and in
+a member of {lean}`L k`, it lies in a member of {lean}`L j` for $`i \le j \le k`. -/
 theorem exists_mem_of_le (hL : V.IsConnectedLayerFamily d N L) {x : α} {i j k : ℕ} (hij : i ≤ j)
     (hjk : j ≤ k) (hk : k ≤ N) (hi : ∃ A ∈ L i, x ∈ A) (hk' : ∃ C ∈ L k, x ∈ C) :
     ∃ B ∈ L j, x ∈ B := by
@@ -223,8 +233,8 @@ theorem of_subset (hL : V.IsConnectedLayerFamily d N L) {W : Finset α}
   layer_unique := hL.layer_unique
   star_interval := hL.star_interval
 
-/-- The first `M + 1` layers of a connected layer family of length `N ≥ M` form a connected layer
-family of length `M`. -/
+/-- The first $`M + 1` layers of a connected layer family of length $`N \ge M` form a connected
+layer family of length {lean}`M`. -/
 theorem of_le (hL : V.IsConnectedLayerFamily d N L) {M : ℕ} (hM : M ≤ N) :
     V.IsConnectedLayerFamily d M L where
   layer_nonempty i hi := hL.layer_nonempty i (hi.trans hM)
@@ -232,21 +242,21 @@ theorem of_le (hL : V.IsConnectedLayerFamily d N L) {M : ℕ} (hM : M ≤ N) :
   layer_unique A i hi j hj := hL.layer_unique A i (hi.trans hM) j (hj.trans hM)
   star_interval S i j k hij hjk hk := hL.star_interval S i j k hij hjk (hk.trans hM)
 
-/-- The union of the first `t + 1 ≤ N + 1` layers of a connected layer family of length `N` is
-contained in the ground set. -/
+/-- The union of the first $`t + 1 \le N + 1` layers of a connected layer family of length {lean}`N`
+is contained in the ground set. -/
 theorem blockUnion_subset [DecidableEq α] (hL : V.IsConnectedLayerFamily d N L) {t : ℕ}
     (ht : t ≤ N) : blockUnion L t ⊆ V := fun _ hx ↦ by
   obtain ⟨i, hi, A, hA, hxA⟩ := mem_blockUnion.1 hx
   exact hL.subset_of_mem (hi.trans ht) hA hxA
 
-/-- The first `t + 1` layers of a connected layer family of length `N ≥ t` form a connected layer
-family of length `t` on the union of their members. -/
+/-- The first $`t + 1` layers of a connected layer family of length $`N \ge t` form a connected
+layer family of length {lean}`t` on the union of their members. -/
 theorem of_le_blockUnion [DecidableEq α] (hL : V.IsConnectedLayerFamily d N L) {t : ℕ}
     (ht : t ≤ N) : (blockUnion L t).IsConnectedLayerFamily d t L :=
   (hL.of_le ht).of_subset fun _ hi _ hA ↦ subset_blockUnion hi hA
 
-/-- The layers `L s, …, L N` of a connected layer family, reindexed from `0`, form a connected
-layer family of length `N - s`. -/
+/-- The layers $`L s, \ldots, L N` of a connected layer family, reindexed from $`0`, form a
+connected layer family of length $`N - s`. -/
 theorem shift (hL : V.IsConnectedLayerFamily d N L) {s : ℕ} (hs : s ≤ N) :
     V.IsConnectedLayerFamily d (N - s) (fun i ↦ L (s + i)) where
   layer_nonempty i hi := hL.layer_nonempty (s + i) (by omega)
@@ -257,8 +267,8 @@ theorem shift (hL : V.IsConnectedLayerFamily d N L) {s : ℕ} (hs : s ≤ N) :
   star_interval S i j k hij hjk hk := hL.star_interval S (s + i) (s + j) (s + k) (by omega)
     (by omega) (by omega)
 
-/-- Choosing a member in each layer, the length `N` of a connected layer family of rank `d` on
-`n` points satisfies `N + 1 ≤ C(n, d)`. -/
+/-- Choosing a member in each layer, the length {lean}`N` of a connected layer family of rank
+{lean}`d` on $`n` points satisfies $`N + 1 \le C(n, d)`. -/
 theorem length_add_one_le_choose (hL : V.IsConnectedLayerFamily d N L) :
     N + 1 ≤ V.card.choose d := by
   choose! A hA using hL.layer_nonempty

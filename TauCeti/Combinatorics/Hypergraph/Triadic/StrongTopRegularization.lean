@@ -7,56 +7,64 @@ module
 
 public import TauCeti.Combinatorics.Hypergraph.Triadic.EnergyGap
 public import TauCeti.Combinatorics.Hypergraph.Triadic.TopRegularization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Strong top regularization
 
-Top regularization (`Colored3Graph.exists_topRegularOverMostPolyads`) refines the pair palette
-of a lower skeleton until a coloring `H` of the triples is top-regular over most polyads, at a
-tolerance, exceptional proportion and rank fixed in advance. The complexity it produces depends
-on these parameters, so they cannot be chosen as functions of that complexity.
+Top regularization
+({name (full := TauCeti.Colored3Graph.exists_topRegularOverMostPolyads)}`Colored3Graph.exists_topRegularOverMostPolyads`)
+refines the pair palette of a lower skeleton until a coloring $`H` of the triples is top-regular
+over most polyads, at a tolerance, exceptional proportion and rank fixed in advance. The complexity
+it produces depends on these parameters, so they cannot be chosen as functions of that complexity.
 
-This file proves the strong form, in which the parameters are schedules `η μ : ℕ → ℝ` and
-`r : ℕ → ℕ` evaluated at the complexity of a coarse complex. Iterating top regularization
-produces complexes `C₀, C₁, …` with the vertex cells of the initial skeleton, each refining the
-pair palette of the previous one, where `C_{i+1}` is the top regularization of `C_i` at the
-schedules evaluated at `C_i.complexity`. The polyad energy of `H` lies in `[0, 1]`, so for every
-`g > 0` some consecutive pair `(C, D) = (C_i, C_{i+1})` with `i ≤ ⌊1 / g⌋₊` has energy gap at
-most `g`
-(`Colored3Graph.exists_strong_topRegularOverMostPolyads`). The fine complex `D` is then
-`(η C.complexity, r C.complexity)`-top-regular off a `μ C.complexity`-proportion of the
-triples, and the number of pair colors of `C` is bounded independently of `V` by
-`strongTopRegularityBound`. The gap `g` itself is fixed in advance: a gap depending on the
-coarse complexity would not bound the number of rounds.
+This file proves the strong form, in which the parameters are schedules
+$`\eta \mu : \mathbb{N} \to \mathbb{R}` and $`r : \mathbb{N} \to \mathbb{N}` evaluated at the
+complexity of a coarse complex. Iterating top regularization produces complexes $`C_0, C_1, \ldots`
+with the vertex cells of the initial skeleton, each refining the pair palette of the previous one,
+where $`C_{i+1}` is the top regularization of $`C_i` at the schedules evaluated at
+{name (scope := "TauCeti.Combinatorics.Hypergraph.Triadic.Basic")}`TauCeti.TriadicComplex3.complexity`
+of $`C_i`. The polyad energy of $`H` lies in $`[0, 1]`, so for every $`g > 0` some consecutive pair
+$`(C, D) = (C_i, C_{i+1})` with $`i \le \lfloor1 / g\rfloor_+` has energy gap at most $`g`
+({forward (full := TauCeti.Colored3Graph.exists_strong_topRegularOverMostPolyads)}`Colored3Graph.exists_strong_topRegularOverMostPolyads`).
+The fine complex $`D` is then
+$`(\eta(\operatorname{complexity}(C)), r(\operatorname{complexity}(C)))`-top-regular off a
+$`\mu(\operatorname{complexity}(C))`-proportion of the triples, and the number of pair colors of
+$`C` is bounded independently of $`V` by
+{forward (full := TauCeti.strongTopRegularityBound)}`strongTopRegularityBound`. The gap $`g` itself
+is fixed in advance: a gap depending on the coarse complexity would not bound the number of rounds.
 
 Combined with the transfer of top regularity across a small energy gap
-(`Colored3Graph.TopRegularOverMostPolyads.of_polyadEnergy_sub_le`), the coarse complex is
-itself top-regular at a fixed tolerance and at the rank `r C.complexity` scheduled at its own
-complexity (`Colored3Graph.exists_topRegularOverMostPolyads_scheduledRank`). This is the shape
-of the Rödl–Schacht regularity lemma for three-uniform hypergraphs, in which the rank is a
-function of the complexity of the partition while the top tolerance is a constant.
+({name (full := TauCeti.Colored3Graph.TopRegularOverMostPolyads.of_polyadEnergy_sub_le)}`Colored3Graph.TopRegularOverMostPolyads.of_polyadEnergy_sub_le`),
+the coarse complex is itself top-regular at a fixed tolerance and at the rank
+$`r(\operatorname{complexity}(C))` scheduled at its own complexity
+({forward (full := TauCeti.Colored3Graph.exists_topRegularOverMostPolyads_scheduledRank)}`Colored3Graph.exists_topRegularOverMostPolyads_scheduledRank`).
+This is the shape of the Rödl–Schacht regularity lemma for three-uniform hypergraphs, in which the
+rank is a function of the complexity of the partition while the top tolerance is a constant.
 
 ## Main definitions
 
-* `TauCeti.strongTopRegularityStep`: the palette bound for one round at any reachable
+* {forward}`TauCeti.strongTopRegularityStep`: the palette bound for one round at any reachable
   complexity.
-* `TauCeti.strongTopRegularityBound`: the palette bound for the coarse complex.
+* {forward}`TauCeti.strongTopRegularityBound`: the palette bound for the coarse complex.
 
 ## Main results
 
-* `TauCeti.Colored3Graph.exists_strong_topRegularOverMostPolyads`: a coarse complex and a
-  palette refinement with energy gap at most `g`, top-regular at the schedules evaluated at the
+* {forward}`TauCeti.Colored3Graph.exists_strong_topRegularOverMostPolyads`: a coarse complex and a
+  palette refinement with energy gap at most $`g`, top-regular at the schedules evaluated at the
   coarse complexity.
-* `TauCeti.Colored3Graph.exists_topRegularOverMostPolyads_scheduledRank`: top regularity at a
-  fixed tolerance and at a rank scheduled at the complexity of the returned complex.
+* {forward}`TauCeti.Colored3Graph.exists_topRegularOverMostPolyads_scheduledRank`: top regularity at
+  a fixed tolerance and at a rank scheduled at the complexity of the returned complex.
 
 ## References
 
-* V. Rödl and M. Schacht, *Regular partitions of hypergraphs: regularity lemmas*,
+* V. Rödl and M. Schacht, _Regular partitions of hypergraphs: regularity lemmas_,
   Combin. Probab. Comput. 16 (2007), Theorem 2.3.
-* N. Alon, E. Fischer, M. Krivelevich and M. Szegedy, *Efficient testing of large graphs*,
+* N. Alon, E. Fischer, M. Krivelevich and M. Szegedy, _Efficient testing of large graphs_,
   Combinatorica 20 (2000), the strong regularity lemma.
-* T. Tao, *Szemerédi's regularity lemma revisited*, Contrib. Discrete Math. 1 (2006), the
+* T. Tao, _Szemerédi's regularity lemma revisited_, Contrib. Discrete Math. 1 (2006), the
   energy-gap stopping argument.
 -/
 
@@ -68,14 +76,14 @@ namespace TauCeti
 
 variable {κ κ₂ V : Type*} [Fintype V] [DecidableEq V]
 
-/-- The bound on the number of pair colors after one round of strong top regularization. A
-complex with `t` vertex cells and `m` pair colors has complexity at most `t + m + t³ m³`, and
-top regularization at the schedules evaluated at any such complexity leads to at most this many
-pair colors. -/
+/-- The bound on the number of pair colors after one round of strong top regularization. A complex
+with {lean}`t` vertex cells and {lean}`m` pair colors has complexity at most $`t + m + t^3 m^3`, and
+top regularization at the schedules evaluated at any such complexity leads to at most this many pair
+colors. -/
 noncomputable def strongTopRegularityStep (t : ℕ) (η μ : ℕ → ℝ) (r : ℕ → ℕ) (m : ℕ) : ℕ :=
   (range (t + m + t ^ 3 * m ^ 3 + 1)).sup fun n ↦ topRegularRefinementBound t (r n) (η n) (μ n) m
 
-/-- Unfolding lemma for `strongTopRegularityStep`. -/
+/-- Unfolding lemma for {name}`strongTopRegularityStep`. -/
 theorem strongTopRegularityStep_def (t : ℕ) (η μ : ℕ → ℝ) (r : ℕ → ℕ) (m : ℕ) :
     strongTopRegularityStep t η μ r m =
       (range (t + m + t ^ 3 * m ^ 3 + 1)).sup fun n ↦
@@ -83,7 +91,7 @@ theorem strongTopRegularityStep_def (t : ℕ) (η μ : ℕ → ℝ) (r : ℕ →
   (rfl)
 
 /-- One round of top regularization, at the schedules evaluated at a complexity reachable from
-at most `M` pair colors, is dominated by `strongTopRegularityStep`. -/
+at most {lean}`M` pair colors, is dominated by {name}`strongTopRegularityStep`. -/
 theorem topRegularRefinementBound_le_strongTopRegularityStep {t m M n : ℕ} (η μ : ℕ → ℝ)
     (r : ℕ → ℕ) (hm : m ≤ M) (hn : n ≤ t + M + t ^ 3 * M ^ 3) :
     topRegularRefinementBound t (r n) (η n) (μ n) m ≤ strongTopRegularityStep t η μ r M :=
@@ -91,7 +99,7 @@ theorem topRegularRefinementBound_le_strongTopRegularityStep {t m M n : ℕ} (η
     (le_sup (f := fun n ↦ topRegularRefinementBound t (r n) (η n) (μ n) M)
       (mem_range.2 (Nat.lt_succ_of_le hn)))
 
-/-- `strongTopRegularityStep` is monotone in both the number of vertex cells and the number of
+/-- {name}`strongTopRegularityStep` is monotone in both the number of vertex cells and the number of
 pair colors. -/
 theorem strongTopRegularityStep_mono {t₁ t₂ m₁ m₂ : ℕ} (η μ : ℕ → ℝ) (r : ℕ → ℕ)
     (ht : t₁ ≤ t₂) (hm : m₁ ≤ m₂) :
@@ -102,20 +110,20 @@ theorem strongTopRegularityStep_mono {t₁ t₂ m₁ m₂ : ℕ} (η μ : ℕ �
     (topRegularRefinementBound_mono _ _ _ _ hm)) _).trans
     ((partialSups _).monotone (by gcongr))
 
-/-- `strongTopRegularityStep` never lowers the number of pair colors. -/
+/-- {name}`strongTopRegularityStep` never lowers the number of pair colors. -/
 theorem le_strongTopRegularityStep (t : ℕ) (η μ : ℕ → ℝ) (r : ℕ → ℕ) (m : ℕ) :
     m ≤ strongTopRegularityStep t η μ r m :=
   (le_topRegularRefinementBound _ _ _ _ m).trans
     (topRegularRefinementBound_le_strongTopRegularityStep η μ r (n := 0) le_rfl (Nat.zero_le _))
 
 /-- The bound on the number of pair colors of the coarse complex in strong top regularization,
-starting from `m` pair colors over `t` vertex cells: at most `⌊1 / g⌋₊` rounds precede an energy
-gap of at most `g`. -/
+starting from {lean}`m` pair colors over {lean}`t` vertex cells: at most $`\lfloor1 / g\rfloor_+`
+rounds precede an energy gap of at most {lean}`g`. -/
 noncomputable def strongTopRegularityBound (t : ℕ) (g : ℝ) (η μ : ℕ → ℝ) (r : ℕ → ℕ) (m : ℕ) :
     ℕ :=
   (strongTopRegularityStep t η μ r)^[⌊1 / g⌋₊] m
 
-/-- Unfolding lemma for `strongTopRegularityBound`. -/
+/-- Unfolding lemma for {name}`strongTopRegularityBound`. -/
 theorem strongTopRegularityBound_def (t : ℕ) (g : ℝ) (η μ : ℕ → ℝ) (r : ℕ → ℕ) (m : ℕ) :
     strongTopRegularityBound t g η μ r m = (strongTopRegularityStep t η μ r)^[⌊1 / g⌋₊] m :=
   (rfl)
@@ -124,14 +132,17 @@ namespace Colored3Graph
 
 variable [DecidableEq κ] (H : Colored3Graph κ V)
 
-/-- **Strong top regularization.** Let `g > 0`, and let `η`, `μ` be positive schedules and `r` a
-rank schedule. Every lower skeleton `S` has a refinement of its pair palette, selected as a
-triadic complex `C` with all its polyads, together with a further palette refinement `D` along
-`f`, both with the vertex cells of `S`, such that the polyad energy gap of `H` from `C` to `D` is
-at most `g` and `H` is `(η C.complexity, r C.complexity)`-top-regular over all polyads of `D`
-outside a `μ C.complexity`-proportion of the injective triples. The number of pair colors of `C`
-is at most `strongTopRegularityBound #S.vertexPart.parts g η μ r (Fintype.card κ₂)`, and that of
-`D` is bounded by top regularization at the schedules evaluated at `C.complexity`. -/
+/-- *Strong top regularization.* Let $`g > 0`, and let {lean}`η`, {lean}`μ` be positive schedules
+and {lean}`r` a rank schedule. Every lower skeleton {lean}`S` has a refinement of its pair palette,
+selected as a triadic complex $`C` with all its polyads, together with a further palette refinement
+$`D` along $`f`, both with the vertex cells of {lean}`S`, such that the polyad energy gap of
+{lean}`H` from $`C` to $`D` is at most {lean}`g` and {lean}`H` is
+$`(\eta(\operatorname{complexity}(C)), r(\operatorname{complexity}(C)))`-top-regular over all
+polyads of $`D` outside a $`\mu(\operatorname{complexity}(C))`-proportion of the injective triples.
+The number of pair colors of $`C` is at most
+{lean}`strongTopRegularityBound #S.vertexPart.parts g η μ r (Fintype.card κ₂)`, and that of $`D` is
+bounded by top regularization at the schedules evaluated at the
+{name}`TauCeti.TriadicComplex3.complexity` of $`C`. -/
 theorem exists_strong_topRegularOverMostPolyads [Fintype κ] [Fintype κ₂] (S : PairSkeleton3 κ₂ V)
     {g : ℝ} (hg : 0 < g) {η μ : ℕ → ℝ} (hη : ∀ n, 0 < η n) (hμ : ∀ n, 0 < μ n) (r : ℕ → ℕ) :
     ∃ (C D : TriadicComplex3 V) (π : Fin C.pairColorCount → κ₂)
@@ -225,13 +236,13 @@ theorem exists_strong_topRegularOverMostPolyads [Fintype κ] [Fintype κ₂] (S 
   obtain ⟨D, f, ⟨hDcard, hDV, hf, hfrev, hDpol, hDreg⟩, hgap⟩ := hgood
   exact ⟨C, D, π, f, hCcard, hDcard, hCV, hDV, hπ, hrev, hf, hfrev, hCpol, hDpol, hDreg, hgap⟩
 
-/-- **Top regularity at a scheduled rank.** Let `δ > 0`, `ε > 0` and let `r` be a rank schedule.
-Every lower skeleton `S` has a refinement of its pair palette, selected as a triadic complex `C`
-with all its polyads and the vertex cells of `S`, such that `H` is
-`(δ, r C.complexity)`-top-regular over all polyads of `C` outside an `ε`-proportion of the
-injective triples. The number of pair colors of `C` is bounded independently of `V`, in terms
-of the number of vertex cells and pair colors of `S`, the number of top colors, `δ`, `ε` and
-`r`. -/
+/-- *Top regularity at a scheduled rank.* Let $`\delta > 0`, $`\varepsilon > 0` and let {lean}`r` be
+a rank schedule. Every lower skeleton {lean}`S` has a refinement of its pair palette, selected as a
+triadic complex $`C` with all its polyads and the vertex cells of {lean}`S`, such that {lean}`H` is
+$`(\delta, r(\operatorname{complexity}(C)))`-top-regular over all polyads of $`C` outside an
+{lean}`ε`-proportion of the injective triples. The number of pair colors of $`C` is bounded
+independently of {lean}`V`, in terms of the number of vertex cells and pair colors of {lean}`S`, the
+number of top colors, {lean}`δ`, {lean}`ε` and {lean}`r`. -/
 theorem exists_topRegularOverMostPolyads_scheduledRank [Finite κ] [Fintype κ₂]
     (S : PairSkeleton3 κ₂ V) {δ ε : ℝ} (hδ : 0 < δ) (hε : 0 < ε) (r : ℕ → ℕ) :
     ∃ (C : TriadicComplex3 V) (π : Fin C.pairColorCount → κ₂),

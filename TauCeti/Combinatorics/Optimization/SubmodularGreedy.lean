@@ -9,38 +9,41 @@ public import TauCeti.Order.Lattice.Submodular
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 public import Mathlib.Analysis.Complex.Exponential
 public import Mathlib.Data.Nat.Cast.Order.Field
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Greedy maximization of a monotone submodular set function
 
-Let `f` be a monotone submodular function on the finite subsets of a type, and let
-`s 0, s 1, ..., s l` be a sequence of finite sets in which each `s (i + 1)` is `s i` with one
-element added, chosen so that the value of `f` after the addition is as large as possible. Then
-for every finite set `T` with at most `k` elements outside `s 0`,
-`f T - f (s l) ≤ (1 - 1 / k) ^ l * (f T - f (s 0))`. For a greedy sequence that starts at the
-empty set, after `k` steps the gap `f T - f (s k)` is at most `1 / e` times the gap
-`f T - f ∅`, for every set `T` with at most `k` elements.
+Let $`f` be a monotone submodular function on the finite subsets of a type, and let
+$`s(0), s(1), \ldots, s(l)` be a sequence of finite sets in which each $`s(i + 1)` is $`s(i)` with
+one element added, chosen so that the value of $`f` after the addition is as large as possible. Then
+for every finite set $`T` with at most $`k` elements outside $`s(0)`,
+$`f(T) - f(s(l)) \le (1 - 1 / k)^l (f(T) - f(s(0)))`. For a greedy sequence that starts at the empty
+set, after $`k` steps the gap $`f(T) - f(s(k))` is at most $`1 / e` times the gap
+$`f T - f \emptyset`, for every set $`T` with at most $`k` elements.
 
 The proof bounds one step at a time: monotonicity and the marginal bound
-`TauCeti.IsSubmodular.sub_le_sum_insert_sub` show that the increase of `f` at a greedy step is at
-least the fraction `1 / k` of the remaining gap to `f T`.
+{name}`TauCeti.IsSubmodular.sub_le_sum_insert_sub` show that the increase of $`f` at a greedy step
+is at least the fraction $`1 / k` of the remaining gap to $`f(T)`.
 
 ## Main declarations
 
-* `TauCeti.IsSubmodular.sub_le_pow_mul_sub_of_greedy`: the bound of Nemhauser, Wolsey and Fisher,
-  with the factor `(1 - 1 / k) ^ l`.
-* `TauCeti.IsSubmodular.sub_le_exp_mul_sub_of_greedy`: the same bound with the factor
-  `Real.exp (-l / k)`.
-* `TauCeti.IsSubmodular.one_sub_exp_neg_one_mul_le_of_greedy`: for `0 ≤ f (s 0)` and `l = k`,
-  the greedy set has at least the fraction `1 - 1 / e` of the value of every set with at most `k`
-  elements outside `s 0`.
+* {forward}`TauCeti.IsSubmodular.sub_le_pow_mul_sub_of_greedy`: the bound of Nemhauser, Wolsey and
+  Fisher, with the factor $`(1 - 1 / k)^l`.
+* {forward}`TauCeti.IsSubmodular.sub_le_exp_mul_sub_of_greedy`: the same bound with the factor
+  {forward_lean}`Real.exp (-l / k)`.
+* {forward}`TauCeti.IsSubmodular.one_sub_exp_neg_one_mul_le_of_greedy`: for $`0 \le f (s 0)` and
+  $`l = k`, the greedy set has at least the fraction $`1 - 1 / e` of the value of every set with at
+  most $`k` elements outside $`s(0)`.
 
 ## References
 
 * G. L. Nemhauser, L. A. Wolsey and M. L. Fisher, *An analysis of approximations for maximizing
   submodular set functions I*, Mathematical Programming 14 (1978), 265-294.
-* A. Krause and D. Golovin, *Submodular function maximization*, Theorem 1.5.
-* F. Bach, *Learning with submodular functions: a convex optimization perspective*,
+* A. Krause and D. Golovin, _Submodular function maximization_, Theorem 1.5.
+* F. Bach, _Learning with submodular functions: a convex optimization perspective_,
   Proposition 11.1.
 -/
 
@@ -56,9 +59,10 @@ section Field
 
 variable [Field K] [PartialOrder K] [IsOrderedRing K] [PosMulReflectLT K]
 
-/-- One greedy step: if `insert x S` has the greatest value of `f` among the sets `insert y S`,
-then the gap `f T - f (insert x S)` is at most `1 - 1 / k` times the gap `f T - f S`, for every
-set `T` with at most `k` elements outside `S`. -/
+/-- One greedy step: if {lean}`insert x S` has the greatest value of {lean}`f` among the sets
+$`\operatorname{insert}(y, S)`, then the gap {lean}`f T - f (insert x S)` is at most $`1 - 1 / k`
+times the gap {lean}`f T - f S`, for every set {lean}`T` with at most {lean}`k` elements outside
+{lean}`S`. -/
 private theorem sub_le_one_sub_one_div_mul_sub {f : Finset α → K} (hf : IsSubmodular f)
     (hmono : Monotone f) {S T : Finset α} {k : ℕ} (hT : (T \ S).card ≤ k) {x : α}
     (hx : ∀ y, f (insert y S) ≤ f (insert x S)) :
@@ -80,11 +84,12 @@ private theorem sub_le_one_sub_one_div_mul_sub {f : Finset α → K} (hf : IsSub
     _ ≤ (f T - f S) - 1 / (k : K) * (f T - f S) := sub_le_sub_left hdiv _
     _ = (1 - 1 / (k : K)) * (f T - f S) := by rw [sub_mul, one_mul]
 
-/-- The bound of Nemhauser, Wolsey and Fisher for greedy maximization. Let `f` be a monotone
-submodular set function and let `s 0, ..., s l` be a sequence of finite sets in which each
-`s (i + 1)` is `insert x (s i)` for an `x` that gives the greatest value of `f` among the sets
-`insert y (s i)`. Then for every finite set `T` with at most `k` elements outside `s 0`,
-`f T - f (s l) ≤ (1 - 1 / k) ^ l * (f T - f (s 0))`. For `k = 0` the factor is `1`, because
+/-- The bound of Nemhauser, Wolsey and Fisher for greedy maximization. Let {lean}`f` be a monotone
+submodular set function and let {lean}`s 0`, ..., {lean}`s l` be a sequence of finite sets in which
+each $`s(i + 1)` is $`\operatorname{insert}(x, s(i))` for an $`x` that gives the greatest value of
+{lean}`f` among the sets $`\operatorname{insert}(y, s(i))`. Then for every finite set {lean}`T` with
+at most {lean}`k` elements outside {lean}`s 0`,
+{lean}`f T - f (s l) ≤ (1 - 1 / k) ^ l * (f T - f (s 0))`. For $`k = 0` the factor is $`1`, because
 division by zero gives zero. -/
 theorem sub_le_pow_mul_sub_of_greedy {f : Finset α → K} (hf : IsSubmodular f)
     (hmono : Monotone f) (s : ℕ → Finset α) (l : ℕ)
@@ -112,10 +117,12 @@ theorem sub_le_pow_mul_sub_of_greedy {f : Finset α → K} (hf : IsSubmodular f)
 
 end Field
 
-/-- The bound of Nemhauser, Wolsey and Fisher with an exponential factor. Let `f` be a monotone
-submodular real set function and let `s 0, ..., s l` be built by adding at each step an element that
-gives the greatest value of `f`. Then for every finite set `T` with at most `k` elements outside
-`s 0`, `f T - f (s l) ≤ Real.exp (-l / k) * (f T - f (s 0))`. -/
+/-- The bound of Nemhauser, Wolsey and Fisher with an exponential factor. Let {lean}`f` be a
+monotone submodular real set function and let {lean}`s 0`, ..., {lean}`s l` be built by adding at
+each step an element that gives the greatest value of {lean}`f`. Then for every finite set {lean}`T`
+with at most {lean}`k` elements outside {lean}`s 0`,
+{lean}`f T - f (s l) ≤ Real.exp (-l / k) * (f T - f (s 0))`.
+-/
 theorem sub_le_exp_mul_sub_of_greedy {f : Finset α → ℝ} (hf : IsSubmodular f)
     (hmono : Monotone f) (s : ℕ → Finset α) (l : ℕ)
     (hs : ∀ i < l, ∃ x, s (i + 1) = insert x (s i) ∧
@@ -136,10 +143,11 @@ theorem sub_le_exp_mul_sub_of_greedy {f : Finset α → ℝ} (hf : IsSubmodular 
       Real.exp_le_one_iff.mpr (div_nonpos_of_nonpos_of_nonneg (by simp) k.cast_nonneg)
     nlinarith [mul_nonpos_of_nonneg_of_nonpos (sub_nonneg.mpr hexp) h]
 
-/-- The approximation ratio `1 - 1 / e` of greedy maximization. Let `f` be a monotone submodular
-real set function, and let `s 0, ..., s k` be built by adding at each step an element that gives
-the greatest value of `f`, with `0 ≤ f (s 0)`. Then `(1 - Real.exp (-1)) * f T ≤ f (s k)` for
-every finite set `T` with at most `k` elements outside `s 0`. -/
+/-- The approximation ratio $`1 - 1 / e` of greedy maximization. Let {lean}`f` be a monotone
+submodular real set function, and let {lean}`s 0`, ..., {lean}`s k` be built by adding at each step
+an element that gives the greatest value of {lean}`f`, with {lean}`0 ≤ f (s 0)`. Then
+{lean}`(1 - Real.exp (-1)) * f T ≤ f (s k)` for every finite set {lean}`T` with at most {lean}`k`
+elements outside {lean}`s 0`. -/
 theorem one_sub_exp_neg_one_mul_le_of_greedy {f : Finset α → ℝ} (hf : IsSubmodular f)
     (hmono : Monotone f) (s : ℕ → Finset α) (k : ℕ) (h₀ : 0 ≤ f (s 0))
     (hs : ∀ i < k, ∃ x, s (i + 1) = insert x (s i) ∧

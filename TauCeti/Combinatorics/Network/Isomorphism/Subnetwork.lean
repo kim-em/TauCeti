@@ -8,6 +8,8 @@ module
 public import TauCeti.Combinatorics.Network.Isomorphism.Walk
 public import TauCeti.Combinatorics.Network.Subnetwork
 
+set_option doc.verso true
+
 /-!
 # Subnetworks under network isomorphisms
 

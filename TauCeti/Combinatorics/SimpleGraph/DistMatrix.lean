@@ -15,37 +15,42 @@ import Mathlib.LinearAlgebra.Dual.Lemmas
 import Mathlib.LinearAlgebra.Matrix.SchurComplement
 import TauCeti.Analysis.Matrix.Eigenvalues.Inertia
 import TauCeti.Combinatorics.SimpleGraph.Metric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The distance matrix of a tree
 
-The distance matrix `Δ = G.distMatrix` of a finite graph is the real matrix of the graph
-distances. For a finite tree on `n` vertices with Laplacian `L` and `τ = (2 - d(x))_x`, it
-satisfies `L Δ = τ 𝟙ᵀ - 2 I` and `Δ τ = (n - 1) 𝟙`. Consequently, for `n ≥ 2`, `Δ` is
-invertible with the Graham–Lovász inverse `Δ⁻¹ = -½ L + τ τᵀ / (2 (n - 1))`, it has exactly one
-positive and `n - 1` negative eigenvalues, and its determinant is the Graham–Pollak value
-`(-1)^(n-1) (n - 1) 2^(n-2)`, which depends only on `n`.
+The distance matrix `Δ = G.distMatrix` of a finite graph is the real matrix of the graph distances.
+For a finite tree on $`n` vertices with Laplacian $`L` and $`\tau = (2 - d(x))_x`, it satisfies
+$`L \Delta = \tau 𝟙^T - 2 I` and $`\Delta \tau = (n - 1) 𝟙`. Consequently, for $`n \ge 2`, $`\Delta`
+is invertible with the Graham–Lovász inverse `Δ⁻¹ = -½ L + τ τᵀ / (2 (n - 1))`, it has exactly one
+positive and $`n - 1` negative eigenvalues, and its determinant is the Graham–Pollak value
+$`(-1)^{n-1} (n - 1) 2^{n-2}`, which depends only on $`n`.
 
 ## Main definitions
 
-* `SimpleGraph.distMatrix`: the distance matrix `Δ`.
-* `SimpleGraph.treeDegreeVec`: the vector `τ = (2 - d(x))_x`.
+* {forward}`SimpleGraph.distMatrix`: the distance matrix $`\Delta`.
+* {forward}`SimpleGraph.treeDegreeVec`: the vector $`\tau = (2 - d(x))_x`.
 
 ## Main results
 
-* `SimpleGraph.isHermitian_distMatrix`: `Δ` is symmetric; `SimpleGraph.distMatrix_apply_self`,
-  `SimpleGraph.trace_distMatrix`: its diagonal and trace vanish.
-* `SimpleGraph.distMatrix_eq_zero_of_subsingleton`: `Δ = 0` on at most one vertex.
-* `SimpleGraph.IsTree.sum_treeDegreeVec`: `𝟙ᵀ τ = 2` for a tree.
-* `SimpleGraph.IsTree.lapMatrix_mul_distMatrix`: `L Δ = τ 𝟙ᵀ - 2 I`.
-* `SimpleGraph.IsTree.distMatrix_mul_lapMatrix`: `Δ L = 𝟙 τᵀ - 2 I`.
-* `SimpleGraph.IsTree.distMatrix_mulVec_treeDegreeVec`: `Δ τ = (n - 1) 𝟙`.
-* `SimpleGraph.IsTree.distMatrix_mul_eq_one`, `SimpleGraph.IsTree.isUnit_distMatrix`: for
-  `n ≥ 2`, `Δ` is invertible with right inverse `-½ L + τ τᵀ / (2 (n - 1))`.
-* `SimpleGraph.IsTree.inv_distMatrix`: the Graham–Lovász inverse.
-* `SimpleGraph.IsTree.det_distMatrix`: the Graham–Pollak determinant.
-* `SimpleGraph.IsTree.inertia_distMatrix`: one positive and `n - 1` negative eigenvalues, for
-  `n ≥ 2`.
+* {forward}`SimpleGraph.isHermitian_distMatrix`: $`\Delta` is symmetric;
+  {forward}`SimpleGraph.distMatrix_apply_self`, {forward}`SimpleGraph.trace_distMatrix`: its
+  diagonal and trace vanish.
+* {forward}`SimpleGraph.distMatrix_eq_zero_of_subsingleton`: $`\Delta = 0` on at most one vertex.
+* {forward}`SimpleGraph.IsTree.sum_treeDegreeVec`: $`𝟙^T \tau = 2` for a tree.
+* {forward}`SimpleGraph.IsTree.lapMatrix_mul_distMatrix`: $`L \Delta = \tau 𝟙^T - 2 I`.
+* {forward}`SimpleGraph.IsTree.distMatrix_mul_lapMatrix`: $`\Delta L = 𝟙 \tau^T - 2 I`.
+* {forward}`SimpleGraph.IsTree.distMatrix_mulVec_treeDegreeVec`: $`\Delta \tau = (n - 1) 𝟙`.
+* {forward}`SimpleGraph.IsTree.distMatrix_mul_eq_one`,
+  {forward}`SimpleGraph.IsTree.isUnit_distMatrix`: for $`n \ge 2`, $`\Delta` is invertible with
+  right inverse `-½ L + τ τᵀ / (2 (n - 1))`.
+* {forward}`SimpleGraph.IsTree.inv_distMatrix`: the Graham–Lovász inverse.
+* {forward}`SimpleGraph.IsTree.det_distMatrix`: the Graham–Pollak determinant.
+* {forward}`SimpleGraph.IsTree.inertia_distMatrix`: one positive and $`n - 1` negative eigenvalues,
+  for $`n \ge 2`.
 
 The definitions and proofs are adapted from the file
 `ASGT/SpanningTreesAndResistance/TreeDistance.lean` of the project lean-ASGT
@@ -53,11 +58,11 @@ The definitions and proofs are adapted from the file
 
 ## References
 
-* R. B. Bapat, *Graphs and Matrices*, 2nd ed., Universitext, Springer, 2014, Lemmas 9.6–9.8,
+* R. B. Bapat, _Graphs and Matrices_, 2nd ed., Universitext, Springer, 2014, Lemmas 9.6–9.8,
   Theorems 9.2 and 9.9 and Lemma 9.15, pp. 116–125.
-* R. L. Graham and L. Lovász, *Distance matrix polynomials of trees*, Adv. Math. 29 (1978),
+* R. L. Graham and L. Lovász, _Distance matrix polynomials of trees_, Adv. Math. 29 (1978),
   60–88.
-* R. L. Graham and H. O. Pollak, *On the addressing problem for loop switching*, Bell System
+* R. L. Graham and H. O. Pollak, _On the addressing problem for loop switching_, Bell System
   Tech. J. 50 (1971), 2495–2519.
 -/
 
@@ -72,12 +77,12 @@ universe u
 variable {V : Type u} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]
 
 omit [Fintype V] [DecidableEq V] [DecidableRel G.Adj] in
-/-- The distance matrix of a graph: the real matrix of the graph distances `dist x y`, with the
-junk value `0` between vertices in different components. -/
+/-- The distance matrix of a graph: the real matrix of the graph distances {forward_lean}`dist x y`,
+with the junk value $`0` between vertices in different components. -/
 noncomputable def distMatrix : Matrix V V ℝ := of fun x y ↦ (G.dist x y : ℝ)
 
 omit [DecidableEq V] in
-/-- The vector `τ = (2 - d(x))_x` of a finite graph, `d(x)` the degree of `x`. -/
+/-- The vector $`\tau = (2 - d(x))_x` of a finite graph, $`d(x)` the degree of $`x`. -/
 def treeDegreeVec : V → ℝ := fun x ↦ 2 - G.degree x
 
 omit [Fintype V] [DecidableEq V] [DecidableRel G.Adj] in
@@ -106,12 +111,12 @@ theorem distMatrix_eq_zero_of_subsingleton [Subsingleton V] : G.distMatrix = 0 :
   simp [Subsingleton.elim i j]
 
 omit [DecidableEq V] [DecidableRel G.Adj] in
-/-- The distance matrix has trace `0`. -/
+/-- The distance matrix has trace $`0`. -/
 theorem trace_distMatrix : G.distMatrix.trace = 0 := by
   simp [Matrix.trace]
 
 omit [DecidableEq V] in
-/-- For a finite tree, `𝟙ᵀ τ = 2`: the entries of `τ = (2 - d(x))_x` sum to `2`. -/
+/-- For a finite tree, $`𝟙^T \tau = 2`: the entries of $`\tau = (2 - d(x))_x` sum to $`2`. -/
 theorem IsTree.sum_treeDegreeVec (hG : G.IsTree) : ∑ x, G.treeDegreeVec x = 2 := by
   have : Nonempty V := hG.connected.nonempty
   have h := congrArg (Nat.cast : ℕ → ℝ) hG.sum_degrees_eq
@@ -119,8 +124,8 @@ theorem IsTree.sum_treeDegreeVec (hG : G.IsTree) : ∑ x, G.treeDegreeVec x = 2 
   simp only [treeDegreeVec_apply, sum_sub_distrib, sum_const, card_univ, nsmul_eq_mul, h]
   ring
 
-/-- **`L Δ = τ 𝟙ᵀ - 2 I`** for a finite tree: the Laplacian times the distance matrix is
-`τ 𝟙ᵀ - 2 I`, with `τ = (2 - d(x))_x`. -/
+/-- *$`L \Delta = \tau 𝟙^T - 2 I`* for a finite tree: the Laplacian times the distance matrix is
+$`\tau 𝟙^T - 2 I`, with $`\tau = (2 - d(x))_x`. -/
 theorem IsTree.lapMatrix_mul_distMatrix (hG : G.IsTree) :
     G.lapMatrix ℝ * G.distMatrix =
       vecMulVec G.treeDegreeVec 1 - (2 : ℝ) • (1 : Matrix V V ℝ) := by
@@ -143,8 +148,8 @@ theorem IsTree.lapMatrix_mul_distMatrix (hG : G.IsTree) :
     treeDegreeVec, Pi.one_apply, Matrix.smul_apply, smul_eq_mul, Matrix.one_apply]
   by_cases hxr : x = r <;> simp [hxr]
 
-/-- **`Δ L = 𝟙 τᵀ - 2 I`** for a finite tree: the distance matrix times the Laplacian is
-`𝟙 τᵀ - 2 I`, with `τ = (2 - d(x))_x`. -/
+/-- *$`\Delta L = 𝟙 \tau^T - 2 I`* for a finite tree: the distance matrix times the Laplacian is
+$`𝟙 \tau^T - 2 I`, with $`\tau = (2 - d(x))_x`. -/
 theorem IsTree.distMatrix_mul_lapMatrix (hG : G.IsTree) :
     G.distMatrix * G.lapMatrix ℝ =
       vecMulVec 1 G.treeDegreeVec - (2 : ℝ) • (1 : Matrix V V ℝ) := by
@@ -153,8 +158,9 @@ theorem IsTree.distMatrix_mul_lapMatrix (hG : G.IsTree) :
     congrArg transpose hG.lapMatrix_mul_distMatrix
 
 omit [DecidableEq V] in
-/-- Counting each edge of a finite tree at its end farther from a root `r`: the sum over `x` of
-`dist r x + 1` times the number of neighbours of `x` farther from `r` is `∑ y, dist r y`. -/
+/-- Counting each edge of a finite tree at its end farther from a root {lean}`r`: the sum over $`x`
+of {forward_lean}`dist r x + 1` times the number of neighbours of $`x` farther from {lean}`r` is
+`∑ y, dist r y`. -/
 private theorem sum_dist_add_one_mul_card_farther (hG : G.IsTree) (r : V) :
     ∑ x, ((G.dist r x : ℝ) + 1) * #{y ∈ G.neighborFinset x | G.dist r x < G.dist r y} =
       ∑ y, (G.dist r y : ℝ) := by
@@ -183,7 +189,7 @@ private theorem sum_dist_add_one_mul_card_farther (hG : G.IsTree) (r : V) :
   exact sum_congr rfl fun y _ ↦ hcol y
 
 omit [DecidableEq V] in
-/-- **`Δ τ = (n - 1) 𝟙`** for a finite tree on `n` vertices. -/
+/-- *$`\Delta \tau = (n - 1) 𝟙`* for a finite tree on $`n` vertices. -/
 theorem IsTree.distMatrix_mulVec_treeDegreeVec (hG : G.IsTree) :
     G.distMatrix *ᵥ G.treeDegreeVec = fun _ ↦ (Fintype.card V : ℝ) - 1 := by
   classical
@@ -208,7 +214,7 @@ theorem IsTree.distMatrix_mulVec_treeDegreeVec (hG : G.IsTree) :
     sum_sub_distrib, ← sum_mul]
   linarith
 
-/-- For a finite tree on `n ≥ 2` vertices, `Δ (-½ L + τ τᵀ / (2 (n - 1))) = 1`: the
+/-- For a finite tree on $`n \ge 2` vertices, `Δ (-½ L + τ τᵀ / (2 (n - 1))) = 1`: the
 Graham–Lovász matrix is a right inverse of the distance matrix. -/
 theorem IsTree.distMatrix_mul_eq_one (hG : G.IsTree) (h : 2 ≤ Fintype.card V) :
     G.distMatrix * (-(1 / 2 : ℝ) • G.lapMatrix ℝ +
@@ -222,9 +228,9 @@ theorem IsTree.distMatrix_mul_eq_one (hG : G.IsTree) (h : 2 ≤ Fintype.card V) 
   field_simp [hm.ne']
   ring
 
-/-- **The Graham–Lovász inverse.** For a finite tree on `n` vertices,
-`Δ⁻¹ = -½ L + τ τᵀ / (2 (n - 1))`. For `n ≥ 2` this is a genuine inverse; on one vertex both
-sides are `0` (with `1 / 0 = 0`). -/
+/-- *The Graham–Lovász inverse.* For a finite tree on $`n` vertices,
+`Δ⁻¹ = -½ L + τ τᵀ / (2 (n - 1))`. For $`n \ge 2` this is a genuine inverse; on one vertex both
+sides are $`0` (with $`1 / 0 = 0`). -/
 theorem IsTree.inv_distMatrix (hG : G.IsTree) :
     G.distMatrix⁻¹ = -(1 / 2 : ℝ) • G.lapMatrix ℝ +
       (1 / (2 * ((Fintype.card V : ℝ) - 1))) • vecMulVec G.treeDegreeVec G.treeDegreeVec := by
@@ -246,8 +252,8 @@ theorem IsTree.isUnit_distMatrix (hG : G.IsTree) (h : 2 ≤ Fintype.card V) :
     (isUnit_det_of_right_inverse (IsTree.distMatrix_mul_eq_one G hG h))
 
 omit [DecidableRel G.Adj] in
-/-- **The inertia of the distance matrix.** For a finite tree on `n ≥ 2` vertices, `Δ` has one
-positive and `n - 1` negative eigenvalues. -/
+/-- *The inertia of the distance matrix.* For a finite tree on $`n \ge 2` vertices, $`\Delta` has
+one positive and $`n - 1` negative eigenvalues. -/
 theorem IsTree.inertia_distMatrix (hG : G.IsTree) (h : 2 ≤ Fintype.card V) :
     #{i | 0 < (G.isHermitian_distMatrix).eigenvalues i} = 1 ∧
       #{i | (G.isHermitian_distMatrix).eigenvalues i < 0} = Fintype.card V - 1 := by
@@ -400,7 +406,7 @@ private theorem det_border_distMatrix_of_two_le_card {S : Type u} [Fintype S] [D
   simp [hQ]
 
 /-- The step of the Graham–Pollak recursion:
-`(-1)^(m-1) (m - 1) 2^(m-2) (-2 - 2 / (m - 1)) = (-1)^m m 2^(m-1)` for `m ≥ 2`. -/
+$`(-1)^{m-1} (m - 1) 2^{m-2} (-2 - 2 / (m - 1)) = (-1)^m m 2^{m-1}` for $`m \ge 2`. -/
 private theorem graham_pollak_step {m : ℕ} (hm : 2 ≤ m) :
     (-1 : ℝ) ^ (m - 1) * ((m : ℝ) - 1) * 2 ^ (m - 2) * (-2 - 2 / ((m : ℝ) - 1)) =
       (-1) ^ m * (m : ℝ) * 2 ^ (m - 1) := by
@@ -413,8 +419,8 @@ private theorem graham_pollak_step {m : ℕ} (hm : 2 ≤ m) :
   ring
 
 omit [DecidableRel G.Adj] in
-/-- **The Graham–Pollak determinant.** For a finite tree on `n` vertices,
-`det Δ = (-1)^(n-1) (n - 1) 2^(n-2)`; on one vertex both sides are `0`. -/
+/-- *The Graham–Pollak determinant.* For a finite tree on $`n` vertices,
+$`\det \Delta = (-1)^{n-1} (n - 1) 2^{n-2}`; on one vertex both sides are $`0`. -/
 theorem IsTree.det_distMatrix (hG : G.IsTree) :
     G.distMatrix.det =
       (-1) ^ (Fintype.card V - 1) * ((Fintype.card V : ℝ) - 1) * 2 ^ (Fintype.card V - 2) := by

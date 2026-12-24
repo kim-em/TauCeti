@@ -14,30 +14,34 @@ import TauCeti.Combinatorics.SimpleGraph.Acyclic
 import TauCeti.Combinatorics.SimpleGraph.AdjMatrix.Basic
 import TauCeti.Combinatorics.SimpleGraph.ComponentRoot
 import TauCeti.LinearAlgebra.Matrix.PerronFrobenius.Positive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Adjacency eigenvalues of forests of bounded degree
 
-If every vertex of a finite forest has degree at most `d` and `d ≥ 2`, every eigenvalue `μ` of its
-adjacency matrix, over any normed field, satisfies `‖μ‖ ≤ 2 √(d - 1)`
-(`SimpleGraph.IsAcyclic.norm_le_of_adjMatrix_mulVec_eq_smul`). The bound `2 √(d - 1)` is the
-spectral radius of the infinite `d`-regular tree, which every finite forest of maximum degree `d`
-embeds into. Through the path tree, this bound on trees is what bounds the roots of the matching
-polynomial of an arbitrary graph of maximum degree `d`.
+If every vertex of a finite forest has degree at most $`d` and $`d \ge 2`, every eigenvalue $`\mu`
+of its adjacency matrix, over any normed field, satisfies $`\|\mu\| \le 2 \sqrt{d - 1}`
+({forward}`SimpleGraph.IsAcyclic.norm_le_of_adjMatrix_mulVec_eq_smul`). The bound $`2 \sqrt{d - 1}`
+is the spectral radius of the infinite $`d`-regular tree, which every finite forest of maximum
+degree $`d` embeds into. Through the path tree, this bound on trees is what bounds the roots of the
+matching polynomial of an arbitrary graph of maximum degree $`d`.
 
-The hypothesis `d ≥ 2` cannot be dropped: a single edge has maximum degree `1` and eigenvalues
-`±1`, while `2 √(1 - 1) = 0`.
+The hypothesis $`d \ge 2` cannot be dropped: a single edge has maximum degree $`1` and eigenvalues
+$`\pm1`, while $`2 \sqrt{1 - 1} = 0`.
 
-The proof chooses a root in each component and weights a vertex at distance `h` from its root by
-`(√(d - 1))⁻¹ ^ h`. A vertex has at most one neighbour closer to its root, weighted `√(d - 1)` times
-its own weight, and its other neighbours are weighted `(√(d - 1))⁻¹` times it, so the adjacency
-matrix maps the weight vector to at most `2 √(d - 1)` times itself. The Collatz–Wielandt bound
-`Matrix.le_of_smul_le_mulVec` then bounds every eigenvalue. Written with the diagonal matrix of
-weights, this is Gershgorin's theorem for the conjugated matrix `D A D⁻¹`.
+The proof chooses a root in each component and weights a vertex at distance $`h` from its root by
+$`(\sqrt{d - 1}{)^{-1}}^h`. A vertex has at most one neighbour closer to its root, weighted
+$`\sqrt{d - 1}` times its own weight, and its other neighbours are weighted $`(\sqrt{d - 1})^{-1}`
+times it, so the adjacency matrix maps the weight vector to at most $`2 \sqrt{d - 1}` times itself.
+The Collatz–Wielandt bound {name}`Matrix.le_of_smul_le_mulVec` then bounds every eigenvalue. Written
+with the diagonal matrix of weights, this is Gershgorin's theorem for the conjugated matrix
+$`D A D^{-1}`.
 
 ## References
 
-* D. A. Spielman, *Spectral Graph Theory*, Lecture 26, *Matching polynomials of graphs* (2018),
+* D. A. Spielman, _Spectral Graph Theory_, Lecture 26, _Matching polynomials of graphs_ (2018),
   Lemma 26.2.1 and Theorem 26.2.2.
 * A. W. Marcus, D. A. Spielman, N. Srivastava, *Interlacing families I: bipartite Ramanujan graphs
   of all degrees*, Ann. of Math. 182 (2015), Theorem 3.2.
@@ -51,12 +55,12 @@ namespace SimpleGraph
 
 variable {V : Type*} [Fintype V] {G : SimpleGraph V} [DecidableRel G.Adj]
 
-/-- For `d ≥ 2`, the weight ratio `√(d - 1)` is positive. -/
+/-- For $`d \ge 2`, the weight ratio $`\sqrt{d - 1}` is positive. -/
 private theorem sqrt_sub_one_pos {d : ℕ} (hd : 2 ≤ d) : 0 < √((d : ℝ) - 1) :=
   Real.sqrt_pos.2 <| sub_pos.2 <| by exact_mod_cast hd
 
-/-- For `s = √(d - 1)` with `d ≥ 2`, if `p ≤ 1` and `p + q ≤ d` then `p s + q s⁻¹ ≤ 2 s`: this is
-`p (d - 1) + q ≤ 2 (d - 1)` after multiplying by `s`. -/
+/-- For $`s = \sqrt{d - 1}` with $`d \ge 2`, if $`p \le 1` and $`p + q \le d` then
+$`p s + q s^{-1} \le 2 s`: this is $`p (d - 1) + q \le 2 (d - 1)` after multiplying by $`s`. -/
 private theorem add_mul_sqrt_inv_le {d p q : ℕ} (hd : 2 ≤ d) (hp : p ≤ 1) (hpq : p + q ≤ d) :
     p * √((d : ℝ) - 1) + q * (√((d : ℝ) - 1))⁻¹ ≤ 2 * √((d : ℝ) - 1) := by
   have hd' : (2 : ℝ) ≤ d := by exact_mod_cast hd
@@ -75,9 +79,9 @@ private theorem add_mul_sqrt_inv_le {d p q : ℕ} (hd : 2 ≤ d) (hp : p ≤ 1) 
   rw [this]
   exact div_nonneg key hs.le
 
-/-- In a forest whose degrees are at most `d`, with `d ≥ 2`, weight each vertex by
-`(√(d - 1))⁻¹ ^ h`, where `h` is its distance to the root of its component. The adjacency matrix
-maps this weight vector to at most `2 √(d - 1)` times itself. -/
+/-- In a forest whose degrees are at most {lean}`d`, with $`d \ge 2`, weight each vertex by
+$`(\sqrt{d - 1}{)^{-1}}^h`, where $`h` is its distance to the root of its component. The adjacency
+matrix maps this weight vector to at most $`2 \sqrt{d - 1}` times itself. -/
 private theorem IsAcyclic.adjMatrix_mulVec_weight_le (hG : G.IsAcyclic) {d : ℕ} (hd : 2 ≤ d)
     (hdeg : ∀ v, G.degree v ≤ d) :
     G.adjMatrix ℝ *ᵥ (fun v ↦ (√((d : ℝ) - 1))⁻¹ ^ G.dist (G.componentRoot v) v) ≤
@@ -121,9 +125,9 @@ private theorem IsAcyclic.adjMatrix_mulVec_weight_le (hG : G.IsAcyclic) {d : ℕ
     _ ≤ 2 * s * s⁻¹ ^ G.dist r v := mul_le_mul_of_nonneg_right
         (add_mul_sqrt_inv_le hd hP1 (hcard.trans_le (hdeg v))) (by positivity)
 
-/-- **The eigenvalue bound for forests.** If every vertex of a finite forest has degree at most
-`d` and `d ≥ 2`, every eigenvalue `μ` of its adjacency matrix over a normed field satisfies
-`‖μ‖ ≤ 2 √(d - 1)`. -/
+/-- *The eigenvalue bound for forests.* If every vertex of a finite forest has degree at most
+{lean}`d` and $`d \ge 2`, every eigenvalue {lean}`μ` of its adjacency matrix over a normed field
+satisfies $`\|\mu\| \le 2 \sqrt{d - 1}`. -/
 theorem IsAcyclic.norm_le_of_adjMatrix_mulVec_eq_smul {𝕜 : Type*} [NormedField 𝕜]
     (hG : G.IsAcyclic) {d : ℕ} (hd : 2 ≤ d) (hdeg : ∀ v, G.degree v ≤ d) {μ : 𝕜} {z : V → 𝕜}
     (hz : z ≠ 0) (hAz : G.adjMatrix 𝕜 *ᵥ z = μ • z) : ‖μ‖ ≤ 2 * √((d : ℝ) - 1) := by

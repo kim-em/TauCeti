@@ -12,53 +12,60 @@ import Mathlib.Data.Finset.CastCard
 import TauCeti.Combinatorics.SimpleGraph.Clique.Basic
 import TauCeti.Combinatorics.SimpleGraph.Dart.Basic
 import TauCeti.Data.Set.BoolIndicator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Penalty formulations of maximum independent set and minimum vertex cover
 
-Let `G` be a simple graph on a finite vertex type `ι`, and read a configuration `x : ι → Bool` as
-the set `{i | x i = true}` of its true vertices. For real `A` and `B` the quadratic pseudo-Boolean
-function `qubo ((A / 2) • G.adjMatrix ℝ - B • 1)` takes the value
+Let $`G` be a simple graph on a finite vertex type $`\iota`, and read a configuration
+$`x : \iota \to \mathrm{Bool}` as the set $`\{i \mid x(i) = \mathrm{true}\}` of its true vertices.
+For real $`A` and $`B` the quadratic pseudo-Boolean function
+$`\operatorname{qubo}((A / 2) \cdot \operatorname{adjMatrix}_{\mathbb{R}}(G) - B \cdot 1)` takes the
+value
 
-  `A * #{edges of G with both ends in x} - B * #x`
+  $`A \cdot \#\{\text{edges of } G \text{ with both ends in } x\} - B \cdot \#x`
 
-at `x` (`SimpleGraph.qubo_smul_adjMatrix_sub_smul_one`): the adjacency quadratic form counts every
-edge inside `x` once in each orientation (`SimpleGraph.qubo_adjMatrix`). The first term penalizes
-edges inside `x`, the second rewards large sets.
+at $`x` ({forward}`SimpleGraph.qubo_smul_adjMatrix_sub_smul_one`): the adjacency quadratic form
+counts every edge inside $`x` once in each orientation ({forward}`SimpleGraph.qubo_adjMatrix`). The
+first term penalizes edges inside $`x`, the second rewards large sets.
 
-When `0 < B < A` the penalty is strong enough: deleting one end of an edge inside `x` lowers the
-first term by at least `A` and raises the second by exactly `B`, so every minimizer is an
-independent set, and among independent sets the value `-B * #x` is least for the largest ones.
+When $`0 < B < A` the penalty is strong enough: deleting one end of an edge inside $`x` lowers the
+first term by at least $`A` and raises the second by exactly $`B`, so every minimizer is an
+independent set, and among independent sets the value $`-B \cdot \#x` is least for the largest ones.
 Hence the minimizers are exactly the maximum independent sets
-(`SimpleGraph.isMinOn_qubo_independentSet_iff`), and for `0 ≤ B ≤ A` the minimal value is `-B`
-times the independence number (`SimpleGraph.iInf_qubo_independentSet_eq_neg_mul_indepNum`). The
-strict inequality `B < A` is needed: for a single edge and `A = B`, both ends together have the
-same value `A - 2B = -B` as one end alone.
+({forward}`SimpleGraph.isMinOn_qubo_independentSet_iff`), and for $`0 \le B \le A` the minimal value
+is $`-B` times the independence number
+({forward}`SimpleGraph.iInf_qubo_independentSet_eq_neg_mul_indepNum`). The strict inequality
+$`B < A` is needed: for a single edge and $`A = B`, both ends together have the same value
+$`A - 2B = -B` as one end alone.
 
 The complementary problem is minimum vertex cover. The value of
-`A * #{edges of G with no end in x} + B * #x` at `x` is the value of the independent-set penalty at
-the complementary configuration, plus `B` times the number of vertices, and the complement of a
-maximum independent set is a minimum vertex cover; so for `0 < B < A` its minimizers are exactly
-the minimum vertex covers (`SimpleGraph.isMinOn_vertexCover_iff`).
+$`A \cdot \#\{\text{edges of } G \text{ with no end in } x\} + B \cdot \#x` at $`x` is the value of
+the independent-set penalty at the complementary configuration, plus $`B` times the number of
+vertices, and the complement of a maximum independent set is a minimum vertex cover; so for
+$`0 < B < A` its minimizers are exactly the minimum vertex covers
+({forward}`SimpleGraph.isMinOn_vertexCover_iff`).
 
 ## Main results
 
-* `SimpleGraph.qubo_adjMatrix`: the adjacency quadratic form at `x` is twice the number of edges
-  with both ends in `x`.
-* `SimpleGraph.qubo_smul_adjMatrix_sub_smul_one`: the independent-set penalty as a count of
+* {forward}`SimpleGraph.qubo_adjMatrix`: the adjacency quadratic form at $`x` is twice the number of
+  edges with both ends in $`x`.
+* {forward}`SimpleGraph.qubo_smul_adjMatrix_sub_smul_one`: the independent-set penalty as a count of
   edges and vertices.
-* `SimpleGraph.isMinOn_qubo_independentSet_iff`: for `0 < B < A`, the minimizers of the penalty
-  are exactly the maximum independent sets.
-* `SimpleGraph.IsMaximumIndepSet.isMinOn_qubo`: for `0 ≤ B ≤ A`, every maximum independent set
-  minimizes the penalty.
-* `SimpleGraph.iInf_qubo_independentSet_eq_neg_mul_indepNum`: for `0 ≤ B ≤ A`, the minimal
-  value is `-B` times the independence number.
-* `SimpleGraph.isMinOn_vertexCover_iff`: for `0 < B < A`, the minimizers of the vertex-cover
-  penalty are exactly the minimum vertex covers.
+* {forward}`SimpleGraph.isMinOn_qubo_independentSet_iff`: for $`0 < B < A`, the minimizers of the
+  penalty are exactly the maximum independent sets.
+* {forward}`SimpleGraph.IsMaximumIndepSet.isMinOn_qubo`: for $`0 \le B \le A`, every maximum
+  independent set minimizes the penalty.
+* {forward}`SimpleGraph.iInf_qubo_independentSet_eq_neg_mul_indepNum`: for $`0 \le B \le A`, the
+  minimal value is $`-B` times the independence number.
+* {forward}`SimpleGraph.isMinOn_vertexCover_iff`: for $`0 < B < A`, the minimizers of the
+  vertex-cover penalty are exactly the minimum vertex covers.
 
 ## References
 
-* A. Lucas, *Ising formulations of many NP problems*, Front. Phys. **2** (2014), 5,
+* A. Lucas, _Ising formulations of many NP problems_, Front. Phys. *2* (2014), 5,
   arXiv:1302.5843, §4.2, equations (30)–(32), and §4.3, equations (33)–(34).
 -/
 
@@ -72,8 +79,8 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] (G : SimpleGraph ι) [Decida
 
 /-! ### The penalty as a count of edges and vertices -/
 
-/-- The adjacency quadratic form of `G` at a configuration `x` counts each edge of `G` with both
-ends in `x` twice, once in each orientation. -/
+/-- The adjacency quadratic form of {lean}`G` at a configuration {lean}`x` counts each edge of
+{lean}`G` with both ends in {lean}`x` twice, once in each orientation. -/
 theorem qubo_adjMatrix (x : ι → Bool) :
     qubo (G.adjMatrix ℝ) x = 2 * #(G.edgeFinset ∩ ({i | x i = true} : Finset ι).sym2) := by
   have hterm (e : Sym2 ι) :
@@ -87,8 +94,9 @@ theorem qubo_adjMatrix (x : ι → Bool) :
       rw [G.sum_sum_ite_adj_eq_sum_edgeFinset, sum_congr rfl fun e _ ↦ hterm e, sum_ite_mem,
         sum_const, nsmul_eq_mul, mul_comm]
 
-/-- The independent-set penalty `qubo ((A / 2) • G.adjMatrix ℝ - B • 1)` at `x` is `A` times the
-number of edges with both ends in `x`, minus `B` times the number of vertices in `x`. -/
+/-- The independent-set penalty {lean}`qubo ((A / 2) • G.adjMatrix ℝ - B • 1)` at {lean}`x` is
+{lean}`A` times the number of edges with both ends in {lean}`x`, minus {lean}`B` times the number of
+vertices in {lean}`x`. -/
 theorem qubo_smul_adjMatrix_sub_smul_one (A B : ℝ) (x : ι → Bool) :
     qubo ((A / 2) • G.adjMatrix ℝ - B • 1) x =
       A * #(G.edgeFinset ∩ ({i | x i = true} : Finset ι).sym2) - B * #{i | x i = true} := by
@@ -98,8 +106,8 @@ theorem qubo_smul_adjMatrix_sub_smul_one (A B : ℝ) (x : ι → Bool) :
 
 /-! ### The penalty on finsets -/
 
-/-- The independent-set penalty of a finset `S` of vertices: `A` times the number of edges inside
-`S`, minus `B` times the size of `S`. -/
+/-- The independent-set penalty of a finset {lean}`S` of vertices: {lean}`A` times the number of
+edges inside {lean}`S`, minus {lean}`B` times the size of {lean}`S`. -/
 private def penalty (A B : ℝ) (S : Finset ι) : ℝ :=
   A * #(G.edgeFinset ∩ S.sym2) - B * #S
 
@@ -107,15 +115,15 @@ private theorem qubo_eq_penalty (A B : ℝ) (x : ι → Bool) :
     qubo ((A / 2) • G.adjMatrix ℝ - B • 1) x = penalty G A B {i | x i = true} :=
   G.qubo_smul_adjMatrix_sub_smul_one A B x
 
-/-- An independent set spans no edge, so its penalty is `-B` times its size. -/
+/-- An independent set spans no edge, so its penalty is $`-B` times its size. -/
 private theorem penalty_of_isIndepSet {A B : ℝ} {S : Finset ι} (hS : G.IsIndepSet (S : Set ι)) :
     penalty G A B S = -(B * #S) := by
   rw [penalty, disjoint_iff_inter_eq_empty.1 (isIndepSet_iff_disjoint_edgeFinset_sym2.1 hS),
     card_empty]
   ring
 
-/-- Deleting one end `v` of an edge inside `S` lowers the penalty by at least `A - B`: at least
-the edge `s(v, w)` leaves the count of edges inside, and the size drops by one. -/
+/-- Deleting one end {lean}`v` of an edge inside {lean}`S` lowers the penalty by at least $`A - B`:
+at least the edge $`s(v, w)` leaves the count of edges inside, and the size drops by one. -/
 private theorem penalty_erase_add_le {A B : ℝ} (hA : 0 ≤ A) {S : Finset ι} {v w : ι}
     (hv : v ∈ S) (hw : w ∈ S) (hvw : G.Adj v w) :
     penalty G A B (S.erase v) + (A - B) ≤ penalty G A B S := by
@@ -128,7 +136,7 @@ private theorem penalty_erase_add_le {A B : ℝ} (hA : 0 ≤ A) {S : Finset ι} 
   rw [penalty, penalty, cast_card_erase_of_mem hv]
   nlinarith
 
-/-- For `0 ≤ B ≤ A`, every finset contains an independent set of no larger penalty. -/
+/-- For $`0 \le B \le A`, every finset contains an independent set of no larger penalty. -/
 private theorem exists_isIndepSet_subset_penalty_le {A B : ℝ} (hB : 0 ≤ B) (hBA : B ≤ A)
     (S : Finset ι) : ∃ T ⊆ S, G.IsIndepSet (T : Set ι) ∧ penalty G A B T ≤ penalty G A B S := by
   induction S using Finset.strongInduction with | H S ih =>
@@ -139,7 +147,7 @@ private theorem exists_isIndepSet_subset_penalty_le {A B : ℝ} (hB : 0 ≤ B) (
   refine ⟨T, hTS.trans (erase_subset v S), hT, hle.trans ?_⟩
   linarith [G.penalty_erase_add_le (B := B) (hB.trans hBA) hv hw hvw]
 
-/-- For `0 ≤ B ≤ A`, the penalty of every finset is at least `-B` times the independence
+/-- For $`0 \le B \le A`, the penalty of every finset is at least $`-B` times the independence
 number. -/
 private theorem neg_mul_indepNum_le_penalty {A B : ℝ} (hB : 0 ≤ B) (hBA : B ≤ A)
     (S : Finset ι) : -(B * G.indepNum) ≤ penalty G A B S := by
@@ -151,8 +159,8 @@ private theorem neg_mul_indepNum_le_penalty {A B : ℝ} (hB : 0 ≤ B) (hBA : B 
 /-! ### Maximum independent sets -/
 
 variable {G} in
-/-- For `0 ≤ B ≤ A`, the configuration of a maximum independent set minimizes the independent-set
-penalty `qubo ((A / 2) • G.adjMatrix ℝ - B • 1)`. -/
+/-- For $`0 \le B \le A`, the configuration of a maximum independent set minimizes the
+independent-set penalty {lean}`qubo ((A / 2) • G.adjMatrix ℝ - B • 1)`. -/
 theorem IsMaximumIndepSet.isMinOn_qubo {A B : ℝ} {x : ι → Bool}
     (hx : G.IsMaximumIndepSet {i | x i = true}) (hB : 0 ≤ B) (hBA : B ≤ A) :
     IsMinOn (qubo ((A / 2) • G.adjMatrix ℝ - B • 1)) Set.univ x := by
@@ -161,10 +169,10 @@ theorem IsMaximumIndepSet.isMinOn_qubo {A B : ℝ} {x : ι → Bool}
     maximumIndepSet_card_eq_indepNum _ hx]
   exact G.neg_mul_indepNum_le_penalty hB hBA _
 
-/-- **Maximum independent set as a quadratic binary optimization problem.** For `0 < B < A`, a
-configuration `x` minimizes `qubo ((A / 2) • G.adjMatrix ℝ - B • 1)`, which is
-`A * #{edges inside x} - B * #x`, exactly when its true vertices form a maximum independent set
-of `G`. -/
+/-- *Maximum independent set as a quadratic binary optimization problem.* For $`0 < B < A`, a
+configuration {lean}`x` minimizes {lean}`qubo ((A / 2) • G.adjMatrix ℝ - B • 1)`, which is
+$`A \cdot \#\{\text{edges inside } x\} - B \cdot \#x`, exactly when its true vertices form a maximum
+independent set of {lean}`G`. -/
 theorem isMinOn_qubo_independentSet_iff {A B : ℝ} (hB : 0 < B) (hBA : B < A) (x : ι → Bool) :
     IsMinOn (qubo ((A / 2) • G.adjMatrix ℝ - B • 1)) Set.univ x ↔
       G.IsMaximumIndepSet {i | x i = true} := by
@@ -185,8 +193,9 @@ theorem isMinOn_qubo_independentSet_iff {A B : ℝ} (hB : 0 < B) (hBA : B < A) (
   have : (#T : ℝ) ≤ #({i | x i = true} : Finset ι) := by nlinarith
   exact_mod_cast this
 
-/-- For `0 ≤ B ≤ A`, the minimal value of the independent-set penalty
-`qubo ((A / 2) • G.adjMatrix ℝ - B • 1)` is `-B` times the independence number of `G`. -/
+/-- For $`0 \le B \le A`, the minimal value of the independent-set penalty
+{lean}`qubo ((A / 2) • G.adjMatrix ℝ - B • 1)` is $`-B` times the independence number of {lean}`G`.
+-/
 theorem iInf_qubo_independentSet_eq_neg_mul_indepNum {A B : ℝ} (hB : 0 ≤ B) (hBA : B ≤ A) :
     ⨅ x, qubo ((A / 2) • G.adjMatrix ℝ - B • 1) x = -(B * G.indepNum) := by
   obtain ⟨S, hS⟩ := G.maximumIndepSet_exists
@@ -198,9 +207,9 @@ theorem iInf_qubo_independentSet_eq_neg_mul_indepNum {A B : ℝ} (hB : 0 ≤ B) 
 
 /-! ### Minimum vertex covers -/
 
-/-- The vertex-cover penalty `A * #{edges with no end in x} + B * #x` at `x` is the
-independent-set penalty at the complementary configuration plus `B` times the number of
-vertices. -/
+/-- The vertex-cover penalty $`A \cdot \#\{\text{edges with no end in } x\} + B \cdot \#x` at
+{lean}`x` is the independent-set penalty at the complementary configuration plus {lean}`B` times the
+number of vertices. -/
 private theorem vertexCoverPenalty_eq_qubo_not_add (A B : ℝ) (x : ι → Bool) :
     A * #(G.edgeFinset ∩ ({i | x i = false} : Finset ι).sym2) + B * #{i | x i = true} =
       qubo ((A / 2) • G.adjMatrix ℝ - B • 1) (fun i ↦ !x i) + B * Fintype.card ι := by
@@ -210,9 +219,9 @@ private theorem vertexCoverPenalty_eq_qubo_not_add (A B : ℝ) (x : ι → Bool)
   simp only [Bool.not_eq_true', Nat.cast_add]
   ring
 
-/-- **Minimum vertex cover as a quadratic binary optimization problem.** For `0 < B < A`, a
-configuration `x` minimizes `A * #{edges with no end in x} + B * #x` exactly when its true
-vertices form a minimum vertex cover of `G`. -/
+/-- *Minimum vertex cover as a quadratic binary optimization problem.* For $`0 < B < A`, a
+configuration {lean}`x` minimizes $`A \cdot \#\{\text{edges with no end in } x\} + B \cdot \#x`
+exactly when its true vertices form a minimum vertex cover of {lean}`G`. -/
 theorem isMinOn_vertexCover_iff {A B : ℝ} (hB : 0 < B) (hBA : B < A) (x : ι → Bool) :
     IsMinOn (fun y : ι → Bool ↦
         A * #(G.edgeFinset ∩ ({i | y i = false} : Finset ι).sym2) + B * #{i | y i = true})

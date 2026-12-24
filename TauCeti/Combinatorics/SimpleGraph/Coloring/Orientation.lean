@@ -8,56 +8,60 @@ module
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Orientation
 import TauCeti.Combinatorics.Quiver.GallaiRoy
 import TauCeti.RepresentationTheory.Quiver.Acyclic.FinitePaths
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Colourings and orientations: the theorem of Gallai, Roy and Vitaver
 
-A colouring `C` of a simple graph by a linearly ordered type of colours orients each edge from its
+A colouring $`C` of a simple graph by a linearly ordered type of colours orients each edge from its
 end of smaller colour to its end of larger colour. Adjacent vertices have distinct colours, so
 this chooses exactly one dart over each edge. Colours increase strictly along every directed path
-of positive length, so the orientation is acyclic, and with `n` colours every directed path has
-fewer than `n` arcs. Hence a `k`-colourable graph has an acyclic orientation with no directed path
-of length `k`.
+of positive length, so the orientation is acyclic, and with $`n` colours every directed path has
+fewer than $`n` arcs. Hence a $`k`-colourable graph has an acyclic orientation with no directed path
+of length $`k`.
 
 Conversely, by the theorem of Gallai, Roy and Vitaver, a graph with an orientation in which every
-directed path without repeated vertices has fewer than `k` arcs is `k`-colourable. This is the
-theorem for quivers, `TauCeti.Quiver.colorable_underlyingGraph_of_forall_length_lt`, applied to
-the oriented quiver, whose underlying graph is the graph itself. So every orientation of a
+directed path without repeated vertices has fewer than $`k` arcs is $`k`-colourable. This is the
+theorem for quivers, {name}`TauCeti.Quiver.colorable_underlyingGraph_of_forall_length_lt`, applied
+to the oriented quiver, whose underlying graph is the graph itself. So every orientation of a
 nonempty graph, finite or infinite, that is colourable with finitely many colours has a directed
-path without repeated vertices on at least `χ(G)` vertices, while the orientation of a colouring
-by `χ(G)` colours has none on more.
+path without repeated vertices on at least $`\chi(G)` vertices, while the orientation of a colouring
+by $`\chi(G)` colours has none on more.
 
-The orientation of a colouring is the pullback, along `C : G →g ⊤`, of the orientation of the
+The orientation of a colouring is the pullback, along $`C : G \to g \top`, of the orientation of the
 complete graph on the colours by their linear order, so its path bounds come from the bounds for
 that orientation.
 
 ## Main definitions
 
-* `SimpleGraph.Coloring.orientation`: the orientation of `G` from smaller to larger colour.
+* {forward}`SimpleGraph.Coloring.orientation`: the orientation of $`G` from smaller to larger
+  colour.
 
 ## Main statements
 
-* `SimpleGraph.Coloring.lt_of_path_of_length_pos_orientation`: colours increase strictly along
-  a directed path of positive length.
-* `SimpleGraph.Coloring.isAcyclic_orientation`: the orientation is acyclic.
-* `SimpleGraph.Coloring.length_lt_card_of_path_orientation`: with finitely many colours, every
-  directed path has fewer arcs than there are colours.
-* `SimpleGraph.Coloring.orientation_eq_sourceSink`: for a colouring by `Bool`, the orientation
-  is `SimpleGraph.Coloring.sourceSink`.
-* `SimpleGraph.exists_isAcyclic_orientation_of_colorable`: a `k`-colourable graph has an acyclic
-  orientation in which every directed path has fewer than `k` arcs.
-* `SimpleGraph.colorable_of_forall_length_lt`: the theorem of Gallai, Roy and Vitaver; a graph
-  with an orientation whose directed paths without repeated vertices have fewer than `k` arcs is
-  `k`-colourable.
-* `SimpleGraph.exists_path_chromaticNumber_le`: every orientation of a nonempty graph that is
-  colourable with finitely many colours has a directed path without repeated vertices on at least
-  `χ(G)` vertices.
+* {forward}`SimpleGraph.Coloring.lt_of_path_of_length_pos_orientation`: colours increase strictly
+  along a directed path of positive length.
+* {forward}`SimpleGraph.Coloring.isAcyclic_orientation`: the orientation is acyclic.
+* {forward}`SimpleGraph.Coloring.length_lt_card_of_path_orientation`: with finitely many colours,
+  every directed path has fewer arcs than there are colours.
+* {forward}`SimpleGraph.Coloring.orientation_eq_sourceSink`: for a colouring by {name}`Bool`, the
+  orientation is {name}`SimpleGraph.Coloring.sourceSink`.
+* {forward}`SimpleGraph.exists_isAcyclic_orientation_of_colorable`: a $`k`-colourable graph has an
+  acyclic orientation in which every directed path has fewer than $`k` arcs.
+* {forward}`SimpleGraph.colorable_of_forall_length_lt`: the theorem of Gallai, Roy and Vitaver; a
+  graph with an orientation whose directed paths without repeated vertices have fewer than $`k` arcs
+  is $`k`-colourable.
+* {forward}`SimpleGraph.exists_path_chromaticNumber_le`: every orientation of a nonempty graph that
+  is colourable with finitely many colours has a directed path without repeated vertices on at least
+  $`\chi(G)` vertices.
 
 ## References
 
-* J. A. Bondy and U. S. R. Murty, *Graph Theory with Applications*, Theorem 10.1 and the remark
+* J. A. Bondy and U. S. R. Murty, _Graph Theory with Applications_, Theorem 10.1 and the remark
   after it, p. 174.
-* R. Diestel, *Graph Theory*, Chapter 5, Exercise 18.
+* R. Diestel, _Graph Theory_, Chapter 5, Exercise 18.
 -/
 
 public section
@@ -70,8 +74,8 @@ variable {V α : Type*} {G : SimpleGraph V}
 
 namespace Coloring
 
-/-- The orientation of `G` defined by a colouring `C` by a linear order: each edge is directed
-from its end of smaller colour to its end of larger colour. -/
+/-- The orientation of {lean}`G` defined by a colouring {lean}`C` by a linear order: each edge is
+directed from its end of smaller colour to its end of larger colour. -/
 def orientation [LinearOrder α] (C : G.Coloring α) : Orientation G :=
   (Orientation.ofLinearOrder (⊤ : SimpleGraph α)).comap C
 
@@ -108,8 +112,8 @@ theorem length_lt_card_of_path_orientation [LinearOrder α] [Fintype α] (C : G.
     ((OrientedQuiver.map C fun d hd ↦ by simpa using hd).mapPath p)
   rwa [Prefunctor.length_mapPath, Fintype.card_congr (OrientedQuiver.vertexEquiv _ _).symm] at h
 
-/-- For a colouring by `Bool`, the orientation from smaller to larger colour directs each edge
-toward its end of colour `true`. -/
+/-- For a colouring by {name}`Bool`, the orientation from smaller to larger colour directs each edge
+toward its end of colour {name}`true`. -/
 theorem orientation_eq_sourceSink (C : G.Coloring Bool) : C.orientation = C.sourceSink := by
   ext d
   have h := C.valid d.adj
@@ -119,9 +123,9 @@ theorem orientation_eq_sourceSink (C : G.Coloring Bool) : C.orientation = C.sour
 
 end Coloring
 
-/-- A `k`-colourable graph has an acyclic orientation in which every directed path has fewer than
-`k` arcs. The bound holds for all directed paths, not only for those with distinct vertices; see
-`SimpleGraph.Coloring.length_lt_card_of_path_orientation`. -/
+/-- A {lean}`k`-colourable graph has an acyclic orientation in which every directed path has fewer
+than {lean}`k` arcs. The bound holds for all directed paths, not only for those with distinct
+vertices; see {name}`SimpleGraph.Coloring.length_lt_card_of_path_orientation`. -/
 theorem exists_isAcyclic_orientation_of_colorable {k : ℕ} (hk : G.Colorable k) :
     ∃ o : Orientation G, TauCeti.Quiver.IsAcyclic (OrientedQuiver G o) ∧
       ∀ (a b : OrientedQuiver G o) (p : Quiver.Path a b), p.vertices.Nodup → p.length < k := by
@@ -129,9 +133,9 @@ theorem exists_isAcyclic_orientation_of_colorable {k : ℕ} (hk : G.Colorable k)
   exact ⟨C.orientation, C.isAcyclic_orientation, fun _ _ p _ ↦ by
     simpa using C.length_lt_card_of_path_orientation p⟩
 
-/-- **The theorem of Gallai, Roy and Vitaver.** If every directed path without repeated vertices in
-an orientation of `G` has fewer than `k` arcs, then `G` is `k`-colourable. No finiteness of `V` is
-assumed. -/
+/-- *The theorem of Gallai, Roy and Vitaver.* If every directed path without repeated vertices in an
+orientation of {lean}`G` has fewer than {lean}`k` arcs, then {lean}`G` is {lean}`k`-colourable. No
+finiteness of {lean}`V` is assumed. -/
 theorem colorable_of_forall_length_lt {k : ℕ} (o : Orientation G)
     (h : ∀ (a b : OrientedQuiver G o) (p : Quiver.Path a b), p.vertices.Nodup → p.length < k) :
     G.Colorable k :=
@@ -140,8 +144,8 @@ theorem colorable_of_forall_length_lt {k : ℕ} (o : Orientation G)
 
 /-- Every orientation of a nonempty graph that is colourable with finitely many colours has a
 directed path without repeated vertices whose number of vertices is at least the chromatic number.
-No finiteness of `V` is assumed; a finite graph is colourable with finitely many colours by
-`SimpleGraph.colorable_chromaticNumber_of_fintype`. -/
+No finiteness of {lean}`V` is assumed; a finite graph is colourable with finitely many colours by
+{name}`SimpleGraph.colorable_chromaticNumber_of_fintype`. -/
 theorem exists_path_chromaticNumber_le [Nonempty V] {n : ℕ} (hG : G.Colorable n)
     (o : Orientation G) :
     ∃ (a b : OrientedQuiver G o) (p : Quiver.Path a b), p.vertices.Nodup ∧

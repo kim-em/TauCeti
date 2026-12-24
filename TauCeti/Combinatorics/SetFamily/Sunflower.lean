@@ -15,27 +15,30 @@ import Mathlib.Data.Finset.Lattice.Union
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import TauCeti.Data.Finset.PairwiseDisjoint
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sunflowers and the sunflower lemma
 
 A sunflower is a family of finite sets any two distinct members of which meet in the same set,
 the kernel of the sunflower. The sunflower lemma of Erdős and Rado says that a family of more
-than `k! (p - 1) ^ k` sets with at most `k` elements each contains a sunflower with `p` members.
+than $`k! (p - 1)^k` sets with at most $`k` elements each contains a sunflower with $`p` members.
 
-The proof is by induction on `k`. A subfamily of pairwise disjoint members is a sunflower with
-empty kernel, so one may assume that every such subfamily has fewer than `p` members. The union
+The proof is by induction on $`k`. A subfamily of pairwise disjoint members is a sunflower with
+empty kernel, so one may assume that every such subfamily has fewer than $`p` members. The union
 of a maximal one is then small and meets every nonempty member of the family, so one of its
 elements lies in many members; removing that element from them gives a family of smaller sets,
 and adding it back to a sunflower found there gives a sunflower in the original family.
 
 ## Main definitions
 
-* `Finset.IsSunflower`: any two distinct members of the family have the same intersection.
+* {forward}`Finset.IsSunflower`: any two distinct members of the family have the same intersection.
 
 ## Main statements
 
-* `Finset.exists_isSunflower_of_lt_card`: the sunflower lemma.
+* {forward}`Finset.exists_isSunflower_of_lt_card`: the sunflower lemma.
 
 ## References
 
@@ -52,9 +55,9 @@ namespace Finset
 
 variable {β : Type*} [DecidableEq β] {S T : Finset (Finset β)}
 
-/-- A family `S` of finite sets is a sunflower if there is a set `Y`, its kernel, such that any
-two distinct members of `S` have intersection `Y`. The kernel may be empty, and a family with at
-most one member is a sunflower. -/
+/-- A family {lean}`S` of finite sets is a sunflower if there is a set $`Y`, its kernel, such that
+any two distinct members of {lean}`S` have intersection $`Y`. The kernel may be empty, and a family
+with at most one member is a sunflower. -/
 def IsSunflower (S : Finset (Finset β)) : Prop :=
   ∃ Y : Finset β, (S : Set (Finset β)).Pairwise fun A B ↦ A ∩ B = Y
 
@@ -98,9 +101,9 @@ theorem IsSunflower.image_insert (hS : S.IsSunflower) (x : β) :
   obtain ⟨B, hB', rfl⟩ := mem_image.mp hB
   rw [← insert_inter_distrib, hY hA' hB' fun h ↦ hAB (congrArg _ h)]
 
-/-- The counting step of the sunflower lemma: in a family of more than `(k + 1)! (p - 1) ^ (k + 1)`
-sets with at most `k + 1` elements each, in which every subfamily of pairwise disjoint members has
-fewer than `p` members, some element lies in more than `k! (p - 1) ^ k` members. -/
+/-- The counting step of the sunflower lemma: in a family of more than $`(k + 1)! (p - 1)^{k + 1}`
+sets with at most $`k + 1` elements each, in which every subfamily of pairwise disjoint members has
+fewer than {lean}`p` members, some element lies in more than $`k! (p - 1)^k` members. -/
 private theorem exists_lt_card_filter_mem {k p : ℕ} (F : Finset (Finset β))
     (hsize : ∀ A ∈ F, #A ≤ k + 1) (hcard : (k + 1)! * (p - 1) ^ (k + 1) < #F)
     (hF : ∀ S ⊆ F, (S : Set (Finset β)).PairwiseDisjoint id → #S < p) :
@@ -145,8 +148,8 @@ private theorem exists_lt_card_filter_mem {k p : ℕ} (F : Finset (Finset β))
   obtain ⟨x, -, hx⟩ := exists_lt_of_sum_lt hlt
   exact ⟨x, hx⟩
 
-/-- **The sunflower lemma** of Erdős and Rado. A family of more than `k! (p - 1) ^ k` finite
-sets, each with at most `k` elements, contains a sunflower with exactly `p` members. -/
+/-- *The sunflower lemma* of Erdős and Rado. A family of more than $`k! (p - 1)^k` finite
+sets, each with at most {lean}`k` elements, contains a sunflower with exactly {lean}`p` members. -/
 theorem exists_isSunflower_of_lt_card {k p : ℕ} (F : Finset (Finset β))
     (hsize : ∀ A ∈ F, #A ≤ k) (hcard : k ! * (p - 1) ^ k < #F) :
     ∃ S ⊆ F, #S = p ∧ S.IsSunflower := by

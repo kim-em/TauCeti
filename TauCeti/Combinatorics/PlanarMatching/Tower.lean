@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Combinatorics.PlanarMatching.Generator
 import TauCeti.Combinatorics.PlanarMatching.CornerDrag
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Factoring Temperley–Lieb diagrams at an innermost arc, and the tower decomposition
@@ -14,38 +17,40 @@ import TauCeti.Combinatorics.PlanarMatching.CornerDrag
 An arc of a Temperley–Lieb diagram joining two adjacent boundary points can be split off the
 diagram as a cap or a cup:
 
-* if the bottom points `a` and `a + 1` of `f : a + 2 + b → m` are joined, then `f` is the cap on
-  these two points, with `a` straight strands on its left and `b` on its right, followed by a
-  diagram `a + b → m` (`TauCeti.TLDiagram.exists_eq_tensor_cap_comp`);
-* dually, if two adjacent top points are joined, `f` is a diagram followed by a cup on them
-  (`TauCeti.TLDiagram.exists_eq_comp_tensor_cup`);
-* if the bottom-right point is joined to the top-right point, `f` is a diagram with a straight
-  strand on its right (`TauCeti.TLDiagram.exists_eq_tensor_id_one`).
+* if the bottom points $`a` and $`a + 1` of $`f : a + 2 + b \to m` are joined, then $`f` is the cap
+  on these two points, with $`a` straight strands on its left and $`b` on its right, followed by a
+  diagram $`a + b \to m` ({forward}`TauCeti.TLDiagram.exists_eq_tensor_cap_comp`);
+* dually, if two adjacent top points are joined, $`f` is a diagram followed by a cup on them
+  ({forward}`TauCeti.TLDiagram.exists_eq_comp_tensor_cup`);
+* if the bottom-right point is joined to the top-right point, $`f` is a diagram with a straight
+  strand on its right ({forward}`TauCeti.TLDiagram.exists_eq_tensor_id_one`).
 
-Together with the innermost arc lemma `TauCeti.PlanarMatching.exists_le_val_apply_eq_val_add_one`
-these give the **tower decomposition** of the diagrams on `n + 2` strands
-(`TauCeti.TLDiagCat.exists_eq_whiskerRight_or_exists_eq_whiskerRight_comp_e_comp_whiskerRight`):
-either the last strand is straight, and the diagram is `g ▷ of 1` for a diagram `g` on `n + 1`
-strands, or the diagram is `g ▷ of 1 ≫ e (n + 2) (Fin.last n) ≫ h ▷ of 1` for diagrams `g` and `h`
-on `n + 1` strands. This is the diagram counterpart of the tower normal form of the presented
-Temperley–Lieb algebra,
-`TauCeti.TemperleyLieb.span_strandIncl_union_strandIncl_mul_e_last_mul_eq_top`, and it shows that
-the Temperley–Lieb generators generate the diagram algebras.
+Together with the innermost arc lemma
+{name}`TauCeti.PlanarMatching.exists_le_val_apply_eq_val_add_one` these give the *tower
+decomposition* of the diagrams on $`n + 2` strands
+({forward}`TauCeti.TLDiagCat.exists_eq_whiskerRight_or_exists_eq_whiskerRight_comp_e_comp_whiskerRight`):
+either the last strand is straight, and the diagram is $`g \triangleright \operatorname{of}(1)` for
+a diagram $`g` on $`n + 1` strands, or the diagram is
+$`g \triangleright \operatorname{of}(1) \gg e(n + 2, \operatorname{last}(n)) \gg h \triangleright \operatorname{of}(1)`
+for diagrams $`g` and $`h` on $`n + 1` strands. This is the diagram counterpart of the tower normal
+form of the presented Temperley–Lieb algebra,
+{name (scope := "TauCeti.Algebra.TemperleyLieb.Tower")}`TauCeti.TemperleyLieb.span_strandIncl_union_strandIncl_mul_e_last_mul_eq_top`,
+and it shows that the Temperley–Lieb generators generate the diagram algebras.
 
 ## Implementation notes
 
 An arc at the two rightmost bottom points is a cap juxtaposed on the right, by
-`TauCeti.PlanarMatching.insertAdjacentArcEquiv`. An arc at the bottom points `a`, `a + 1` is moved
-there by dragging the `b` bottom corners on its right up to the top boundary, which relabels no
-boundary point (`TauCeti.TLDiagram.dragRight`), and the cap is carried back down along the
-naturality of corner-dragging, `TauCeti.TLDiagram.dragRight_symm_comp`. Cups follow by vertical
-reflection. In the tower decomposition, a diagram whose last strand is not straight factors
-through `n` points at an innermost cap or cup, and dragging the corners of the two factors turns
+{name}`TauCeti.PlanarMatching.insertAdjacentArcEquiv`. An arc at the bottom points $`a`, $`a + 1` is
+moved there by dragging the $`b` bottom corners on its right up to the top boundary, which relabels
+no boundary point ({name}`TauCeti.TLDiagram.dragRight`), and the cap is carried back down along the
+naturality of corner-dragging, {name}`TauCeti.TLDiagram.dragRight_symm_comp`. Cups follow by
+vertical reflection. In the tower decomposition, a diagram whose last strand is not straight factors
+through $`n` points at an innermost cap or cup, and dragging the corners of the two factors turns
 the factorization into one through the last generator.
 
 ## References
 
-* F. M. Goodman, P. de la Harpe and V. F. R. Jones, *Coxeter graphs and towers of algebras*,
+* F. M. Goodman, P. de la Harpe and V. F. R. Jones, _Coxeter graphs and towers of algebras_,
   MSRI Publications 14, Springer, 1989, §2.8.
 * D. Ridout and Y. Saint-Aubin, *Standard modules, induction and the structure of the
   Temperley–Lieb algebra*, Adv. Theor. Math. Phys. 18 (2014), 957–1041, §2.
@@ -63,8 +68,8 @@ open PlanarMatching
 
 variable {n m a b : ℕ}
 
-/-- **Splitting off a straight strand.** A diagram `n + 1 → m + 1` that joins its bottom-right
-point to its top-right point is a diagram `n → m` with a straight strand on its right. -/
+/-- *Splitting off a straight strand.* A diagram $`n + 1 \to m + 1` that joins its bottom-right
+point to its top-right point is a diagram $`n \to m` with a straight strand on its right. -/
 theorem exists_eq_tensor_id_one (f : TLDiagram (n + 1) (m + 1))
     (h : (f.matching.val.val ⟨n, by omega⟩ : ℕ) = n + 1) :
     ∃ g : TLDiagram n m, f = g.tensor (id 1) := by
@@ -90,9 +95,9 @@ private theorem tensor_cap_tensor_id_succ :
   -- `cast` is along a reflexive equation and is the identity.
   exact DFunLike.congr_fun (cast_refl _ _) _
 
-/-- **Splitting off an innermost cap.** A diagram `a + 2 + b → m` that joins its bottom points `a`
-and `a + 1` is the cap on these two points, with `a` straight strands on its left and `b` on its
-right, followed by a diagram `a + b → m`. -/
+/-- *Splitting off an innermost cap.* A diagram $`a + 2 + b \to m` that joins its bottom points
+{lean}`a` and $`a + 1` is the cap on these two points, with {lean}`a` straight strands on its left
+and {lean}`b` on its right, followed by a diagram $`a + b \to m`. -/
 theorem exists_eq_tensor_cap_comp (f : TLDiagram (a + 2 + b) m)
     (h : (f.matching.val.val ⟨a, by omega⟩ : ℕ) = a + 1) :
     ∃ g : TLDiagram (a + b) m, f = (((id a).tensor cap).tensor (id b)).comp g := by
@@ -120,10 +125,10 @@ theorem exists_eq_tensor_cap_comp (f : TLDiagram (a + 2 + b) m)
     -- The two sides differ only in the size `a + 0 + b`, which is `a + b` by definition.
     rfl
 
-/-- **Splitting off an innermost cup.** A diagram `m → a + 2 + b` that joins its top points `a`
-and `a + 1`, counted from the left, is a diagram `m → a + b` followed by the cup on these two
-points, with `a` straight strands on its left and `b` on its right. In the counterclockwise
-numbering these top points are `m + b + 1` and `m + b`. -/
+/-- *Splitting off an innermost cup.* A diagram $`m \to a + 2 + b` that joins its top points
+{lean}`a` and $`a + 1`, counted from the left, is a diagram $`m \to a + b` followed by the cup on
+these two points, with {lean}`a` straight strands on its left and {lean}`b` on its right. In the
+counterclockwise numbering these top points are $`m + b + 1` and $`m + b`. -/
 theorem exists_eq_comp_tensor_cup (f : TLDiagram m (a + 2 + b))
     (h : (f.matching.val.val ⟨m + b, by omega⟩ : ℕ) = m + b + 1) :
     ∃ g : TLDiagram m (a + b), f = g.comp (((id a).tensor cup).tensor (id b)) := by
@@ -143,8 +148,8 @@ theorem exists_eq_comp_tensor_cup (f : TLDiagram m (a + 2 + b))
   rw [hg, verticalReflect_comp, verticalReflect_verticalReflect, verticalReflect_tensor, hcup,
     verticalReflect_id]
 
-/-- A diagram on `n + 2` strands that does not join its bottom-right point to its top-right point
-factors through `n` points. -/
+/-- A diagram on $`n + 2` strands that does not join its bottom-right point to its top-right point
+factors through {lean}`n` points. -/
 private theorem exists_comp_eq_of_ne (D : TLDiagram (n + 2) (n + 2))
     (hD : (D.matching.val.val ⟨n + 1, by omega⟩ : ℕ) ≠ n + 2) :
     ∃ (X : TLDiagram (n + 2) n) (Y : TLDiagram n (n + 2)), X.comp Y = D := by
@@ -192,9 +197,10 @@ namespace TLDiagCat
 
 variable {n : ℕ}
 
-/-- **The tower decomposition of diagrams.** Every diagram on `n + 2` strands either has a straight
-last strand, and is then a diagram on `n + 1` strands with a straight strand on its right, or is
-`g ▷ of 1 ≫ e (n + 2) (Fin.last n) ≫ h ▷ of 1` for diagrams `g` and `h` on `n + 1` strands. -/
+/-- *The tower decomposition of diagrams.* Every diagram on $`n + 2` strands either has a straight
+last strand, and is then a diagram on $`n + 1` strands with a straight strand on its right, or is
+$`g \triangleright \operatorname{of}(1) \gg e(n + 2, \operatorname{last}(n)) \gg h \triangleright \operatorname{of}(1)`
+for diagrams $`g` and $`h` on $`n + 1` strands. -/
 theorem exists_eq_whiskerRight_or_exists_eq_whiskerRight_comp_e_comp_whiskerRight
     (f : of (n + 2) ⟶ of (n + 2)) :
     (∃ g : of (n + 1) ⟶ of (n + 1), f = g ▷ of 1) ∨

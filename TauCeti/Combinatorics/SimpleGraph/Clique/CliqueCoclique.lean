@@ -9,17 +9,20 @@ public import Mathlib.Algebra.Group.Action.Pretransitive
 public import Mathlib.Algebra.Order.Group.Action.End
 public import TauCeti.Combinatorics.SimpleGraph.Clique.Basic
 import TauCeti.Combinatorics.SimpleGraph.Transitive.Hom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The clique–coclique bound
 
 For a finite vertex-transitive graph, the product of its independence number and clique
 number is at most the number of vertices
-(`SimpleGraph.indepNum_mul_cliqueNum_le_of_isPretransitive`).
-The per-set bound `SimpleGraph.card_mul_card_le_of_isPretransitive` gives the same
+({forward}`SimpleGraph.indepNum_mul_cliqueNum_le_of_isPretransitive`).
+The per-set bound {forward}`SimpleGraph.card_mul_card_le_of_isPretransitive` gives the same
 estimate for any independent set and clique, without requiring either to be maximum. It is the
 case of a complete source graph in the no-homomorphism lemma
-`SimpleGraph.card_mul_card_le_indepNum_mul_card_of_hom`.
+{name}`SimpleGraph.card_mul_card_le_indepNum_mul_card_of_hom`.
 -/
 
 public section
@@ -28,8 +31,8 @@ namespace SimpleGraph
 
 variable {V : Type*} {G : SimpleGraph V}
 
-/-- In a finite vertex-transitive graph, the product of the sizes of an independent set `s`
-and a clique `t` is at most the number of vertices. -/
+/-- In a finite vertex-transitive graph, the product of the sizes of an independent set {lean}`s`
+and a clique {lean}`t` is at most the number of vertices. -/
 theorem card_mul_card_le_of_isPretransitive [Finite V]
     (hG : MulAction.IsPretransitive (G ≃g G) V)
     {s t : Finset V} (hs : G.IsIndepSet (s : Set V)) (ht : G.IsClique (t : Set V)) :
@@ -51,7 +54,7 @@ theorem card_mul_card_le_of_isPretransitive [Finite V]
   exact h.trans (by simpa using Nat.mul_le_mul_right (Fintype.card V) hα)
 
 /-- In a finite vertex-transitive graph, the product of the independence number and clique
-number is at most `Fintype.card V` (the clique–coclique bound; see Godsil–Royle, §7.2). -/
+number is at most {lean}`Fintype.card V` (the clique–coclique bound; see Godsil–Royle, §7.2). -/
 theorem indepNum_mul_cliqueNum_le_of_isPretransitive [Fintype V]
     (hG : MulAction.IsPretransitive (G ≃g G) V) :
     G.indepNum * G.cliqueNum ≤ Fintype.card V := by

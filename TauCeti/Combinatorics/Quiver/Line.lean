@@ -7,14 +7,17 @@ module
 
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Orientation
 public import Mathlib.Combinatorics.SimpleGraph.Hasse
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The linearly oriented quiver of type A
 
-`LineQuiver n` is the linear-order orientation of Mathlib's path graph on `Fin n`.
-A directed path exists precisely when its source is at most its target, and such a path
-is unique. These facts allow interval constructions to use the order of the vertices
-while retaining the successor arrows of the path graph.
+{forward_lean (ns := TauCeti.LineQuiver)}`LineQuiver n` is the linear-order orientation of Mathlib's
+path graph on {forward_lean}`Fin n`. A directed path exists precisely when its source is at most its
+target, and such a path is unique. These facts allow interval constructions to use the order of the
+vertices while retaining the successor arrows of the path graph.
 -/
 
 public section
@@ -23,7 +26,7 @@ namespace TauCeti
 
 open DoubledQuiver
 
-/-- The linear-order orientation of the path graph `0 — 1 — ⋯ — n - 1`. -/
+/-- The linear-order orientation of the path graph $`0 - 1 - \cdots - (n - 1)`. -/
 abbrev LineQuiver (n : ℕ) :=
   OrientedQuiver (SimpleGraph.pathGraph n) (Orientation.ofLinearOrder _)
 
@@ -96,7 +99,8 @@ theorem nonempty_hom_iff (i j : LineQuiver n) :
     ((Orientation.mem_ofLinearOrder_iff _ _).mpr hlt)
   exact ⟨by simpa only [← OrientedQuiver.vertexEquiv_apply, Equiv.apply_symm_apply] using e⟩
 
-/-- There is one arrow from `i` to `j` when `j` is the successor of `i`, and none otherwise. -/
+/-- There is one arrow from {lean}`i` to {lean}`j` when {lean}`j` is the successor of {lean}`i`, and
+none otherwise. -/
 @[simp]
 theorem card_hom (i j : LineQuiver n) :
     Fintype.card (i ⟶ j) = if ((OrientedQuiver.vertexEquiv _ _).symm i : Fin n).val + 1 =

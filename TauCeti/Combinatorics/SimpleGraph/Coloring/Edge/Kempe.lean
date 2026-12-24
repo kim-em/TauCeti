@@ -7,35 +7,43 @@ module
 
 public import TauCeti.Combinatorics.SimpleGraph.Coloring.Edge.Basic
 import TauCeti.Combinatorics.SimpleGraph.Connectivity.Subgraph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kempe chains of edge-colourings
 
-For a proper edge-colouring `c` of a simple graph, this module defines the Kempe graph of two
-colours `a` and `b`: the spanning subgraph of the edges coloured `a` or `b`. Each vertex has at
-most one edge of each colour, so the Kempe graph has maximum degree at most `2`, and at most `1` at
-a vertex missing `a` or `b`. Hence no three distinct vertices that each miss `a` or `b` lie in one
-connected component of the Kempe graph.
+For a proper edge-colouring $`c` of a simple graph, this module defines the Kempe graph of two
+colours $`a` and $`b`: the spanning subgraph of the edges coloured $`a` or $`b`. Each vertex has at
+most one edge of each colour, so the Kempe graph has maximum degree at most $`2`, and at most $`1`
+at a vertex missing $`a` or $`b`. Hence no three distinct vertices that each miss $`a` or $`b` lie
+in one connected component of the Kempe graph.
 
-Exchanging `a` and `b` on the edges of one connected component of the Kempe graph, the Kempe swap,
+Exchanging $`a` and $`b` on the edges of one connected component of the Kempe graph, the Kempe swap,
 gives another proper edge-colouring. It fixes every other colour, and it keeps the missing colours
 at the vertices outside the component. These are the Kempe-chain steps of the proof of Vizing's
-theorem; the colours missing at a vertex are defined in `Edge/Basic.lean`, and the recolouring of
-a single edge is in `Edge/Recolor.lean`.
+theorem; the colours missing at a vertex are defined in
+{module}`TauCeti.Combinatorics.SimpleGraph.Coloring.Edge.Basic`, and the recolouring of a single
+edge is in {module -checked}`TauCeti.Combinatorics.SimpleGraph.Coloring.Edge.Recolor`.
 
 The definitions and proofs are adapted from the Vizing's-theorem stack of Mathlib pull requests
 [#43128](https://github.com/leanprover-community/mathlib4/pull/43128) and
 [#43130](https://github.com/leanprover-community/mathlib4/pull/43130), by Yiyang He and
-Daniel Raggi, to the `SimpleGraph.EdgeColoring` API of this library.
+Daniel Raggi, to the {name}`SimpleGraph.EdgeColoring` API of this library.
 
 ## Main declarations
 
-* `SimpleGraph.EdgeColoring.kempeGraph`: the Kempe graph of two colours, with
-  `encard_neighborSet_kempeGraph_le_two` and `encard_neighborSet_kempeGraph_le_one`.
-* `SimpleGraph.EdgeColoring.eq_or_eq_of_reachable_kempeGraph`: a component of the Kempe graph
-  contains at most two vertices missing `a` or `b`.
-* `SimpleGraph.EdgeColoring.kempeSwap`: the Kempe swap at a vertex, with
-  `missingColors_kempeSwap_of_not_reachable` and `mem_missingColors_kempeSwap_self`.
+* {forward}`SimpleGraph.EdgeColoring.kempeGraph`: the Kempe graph of two colours, with
+  {forward (full := SimpleGraph.EdgeColoring.encard_neighborSet_kempeGraph_le_two)}`encard_neighborSet_kempeGraph_le_two`
+  and
+  {forward (full := SimpleGraph.EdgeColoring.encard_neighborSet_kempeGraph_le_one)}`encard_neighborSet_kempeGraph_le_one`.
+* {forward}`SimpleGraph.EdgeColoring.eq_or_eq_of_reachable_kempeGraph`: a component of the Kempe
+  graph contains at most two vertices missing $`a` or $`b`.
+* {forward}`SimpleGraph.EdgeColoring.kempeSwap`: the Kempe swap at a vertex, with
+  {forward (full := SimpleGraph.EdgeColoring.missingColors_kempeSwap_of_not_reachable)}`missingColors_kempeSwap_of_not_reachable`
+  and
+  {forward (full := SimpleGraph.EdgeColoring.mem_missingColors_kempeSwap_self)}`mem_missingColors_kempeSwap_self`.
 -/
 
 public section
@@ -48,29 +56,31 @@ variable {V : Type*} {G : SimpleGraph V} {α : Type*}
 
 /-! ### The Kempe graph of two colours -/
 
-/-- The Kempe graph of the colours `a` and `b`: the spanning subgraph of the edges of `G`
-coloured `a` or `b`, the union of their colour classes. -/
+/-- The Kempe graph of the colours {lean}`a` and {lean}`b`: the spanning subgraph of the edges of
+{lean}`G` coloured {lean}`a` or {lean}`b`, the union of their colour classes. -/
 def kempeGraph (c : G.EdgeColoring α) (a b : α) : SimpleGraph V :=
   (c.colorClassSubgraph a ⊔ c.colorClassSubgraph b).spanningCoe
 
-/-- Adjacency in the Kempe graph of `a` and `b`: an edge of `G` coloured `a` or `b`. -/
+/-- Adjacency in the Kempe graph of {lean}`a` and {lean}`b`: an edge of {lean}`G` coloured {lean}`a`
+or {lean}`b`. -/
 @[simp]
 theorem kempeGraph_adj {c : G.EdgeColoring α} {a b : α} {v w : V} :
     (kempeGraph c a b).Adj v w ↔ ∃ h : G.Adj v w, c ⟨s(v, w), h⟩ = a ∨ c ⟨s(v, w), h⟩ = b := by
   simp [kempeGraph, exists_or]
 
-/-- An edge of the Kempe graph of `a` and `b` is an edge of `G` coloured `a` or `b`. -/
+/-- An edge of the Kempe graph of {lean}`a` and {lean}`b` is an edge of {lean}`G` coloured {lean}`a`
+or {lean}`b`. -/
 @[simp]
 theorem mem_edgeSet_kempeGraph {c : G.EdgeColoring α} {a b : α} {e : Sym2 V} :
     e ∈ (kempeGraph c a b).edgeSet ↔ ∃ h : e ∈ G.edgeSet, c ⟨e, h⟩ = a ∨ c ⟨e, h⟩ = b := by
   simp [kempeGraph, Subgraph.edgeSet_spanningCoe, exists_or]
 
-/-- The Kempe graph is a subgraph of `G`. -/
+/-- The Kempe graph is a subgraph of {lean}`G`. -/
 theorem kempeGraph_le (c : G.EdgeColoring α) (a b : α) : kempeGraph c a b ≤ G :=
   Subgraph.spanningCoe_le _
 
-/-- The neighbours of `v` in the Kempe graph of `a` and `b` are its neighbours in the colour
-classes of `a` and `b`. -/
+/-- The neighbours of {lean}`v` in the Kempe graph of {lean}`a` and {lean}`b` are its neighbours in
+the colour classes of {lean}`a` and {lean}`b`. -/
 theorem neighborSet_kempeGraph (c : G.EdgeColoring α) (a b : α) (v : V) :
     (kempeGraph c a b).neighborSet v =
       (c.colorClassSubgraph a).neighborSet v ∪ (c.colorClassSubgraph b).neighborSet v := by
@@ -101,9 +111,10 @@ theorem encard_neighborSet_kempeGraph_le_one (c : G.EdgeColoring α) {a b : α} 
   exact (Set.encard_le_encard hsub).trans
     (Set.encard_le_one_iff_subsingleton.2 (subsingleton_neighborSet_colorClassSubgraph c v d))
 
-/-- A component of the Kempe graph of `a` and `b` contains at most two vertices that miss `a` or
-`b`: if `u ≠ w` are two of them in one component, every vertex missing `a` or `b` that is reachable
-from `u` in the Kempe graph is `u` or `w`. -/
+/-- A component of the Kempe graph of {lean}`a` and {lean}`b` contains at most two vertices that
+miss {lean}`a` or {lean}`b`: if $`u \ne w` are two of them in one component, every vertex missing
+{lean}`a` or {lean}`b` that is reachable from {lean}`u` in the Kempe graph is {lean}`u` or
+{lean}`w`. -/
 theorem eq_or_eq_of_reachable_kempeGraph (c : G.EdgeColoring α) {a b : α} {u v w : V}
     (huw : u ≠ w) (hu : a ∈ missingColors c u ∨ b ∈ missingColors c u)
     (hw : a ∈ missingColors c w ∨ b ∈ missingColors c w)
@@ -116,8 +127,8 @@ theorem eq_or_eq_of_reachable_kempeGraph (c : G.EdgeColoring α) {a b : α} {u v
 
 /-! ### The Kempe swap -/
 
-/-- The edges exchanged by the Kempe swap of `a` and `b` at `v`: those coloured `a` or `b` with an
-end in the component of `v` in the Kempe graph. -/
+/-- The edges exchanged by the Kempe swap of {lean}`a` and {lean}`b` at {lean}`v`: those coloured
+{lean}`a` or {lean}`b` with an end in the component of {lean}`v` in the Kempe graph. -/
 def kempeEdges (c : G.EdgeColoring α) (a b : α) (v : V) : Set G.edgeSet :=
   {e | (c e = a ∨ c e = b) ∧ ∃ x ∈ (e : Sym2 V), (kempeGraph c a b).Reachable v x}
 
@@ -127,7 +138,7 @@ theorem mem_kempeEdges {c : G.EdgeColoring α} {a b : α} {v : V} {e : G.edgeSet
       (c e = a ∨ c e = b) ∧ ∃ x ∈ (e : Sym2 V), (kempeGraph c a b).Reachable v x :=
   Iff.rfl
 
-/-- Both ends of an edge exchanged by a Kempe swap lie in the component of `v`. -/
+/-- Both ends of an edge exchanged by a Kempe swap lie in the component of {lean}`v`. -/
 theorem reachable_of_mem_kempeEdges {c : G.EdgeColoring α} {a b : α} {v : V} {e : G.edgeSet}
     (h : e ∈ kempeEdges c a b v) {y : V} (hy : y ∈ (e : Sym2 V)) :
     (kempeGraph c a b).Reachable v y := by
@@ -138,7 +149,7 @@ theorem reachable_of_mem_kempeEdges {c : G.EdgeColoring α} {a b : α} {v : V} {
     obtain rfl := (Sym2.mem_and_mem_iff hxy).1 ⟨hx, hy⟩
     exact hreach.trans (Adj.reachable (kempeGraph_adj.2 ⟨he, hc⟩))
 
-/-- The colour of an edge after the Kempe swap of `a` and `b` at `v`. -/
+/-- The colour of an edge after the Kempe swap of {lean}`a` and {lean}`b` at {lean}`v`. -/
 private noncomputable def kempeSwapColor [DecidableEq α] (c : G.EdgeColoring α) (a b : α) (v : V)
     (e : G.edgeSet) : α :=
   open Classical in if e ∈ kempeEdges c a b v then Equiv.swap a b (c e) else c e
@@ -152,7 +163,7 @@ private theorem kempeSwapColor_of_notMem [DecidableEq α] {c : G.EdgeColoring α
     {e : G.edgeSet} (he : e ∉ kempeEdges c a b v) : kempeSwapColor c a b v e = c e := by
   simp [kempeSwapColor, he]
 
-/-- A swapped colour is `a` or `b`. -/
+/-- A swapped colour is {lean}`a` or {lean}`b`. -/
 private theorem swap_eq_or_eq_of_mem_kempeEdges [DecidableEq α] {c : G.EdgeColoring α} {a b : α}
     {v : V} {e : G.edgeSet} (he : e ∈ kempeEdges c a b v) :
     Equiv.swap a b (c e) = a ∨ Equiv.swap a b (c e) = b := by
@@ -168,8 +179,8 @@ private theorem kempeSwapColor_ne_of_mem_of_notMem [DecidableEq α] {c : G.EdgeC
   exact h₂ ⟨heq ▸ swap_eq_or_eq_of_mem_kempeEdges h₁, y, hy₂,
     reachable_of_mem_kempeEdges h₁ hy₁⟩
 
-/-- The Kempe swap of `a` and `b` at `v`: exchange `a` and `b` on the edges of the component of
-`v` in their Kempe graph. It is again a proper edge-colouring. -/
+/-- The Kempe swap of {lean}`a` and {lean}`b` at {lean}`v`: exchange {lean}`a` and {lean}`b` on the
+edges of the component of {lean}`v` in their Kempe graph. It is again a proper edge-colouring. -/
 noncomputable def kempeSwap [DecidableEq α] (c : G.EdgeColoring α) (a b : α) (v : V) :
     G.EdgeColoring α :=
   mk (kempeSwapColor c a b v) fun e₁ e₂ y hne hy₁ hy₂ ↦ by
@@ -185,7 +196,7 @@ private theorem kempeSwap_apply [DecidableEq α] (c : G.EdgeColoring α) (a b : 
     (e : G.edgeSet) : kempeSwap c a b v e = kempeSwapColor c a b v e := by
   simp [kempeSwap]
 
-/-- The Kempe swap exchanges `a` and `b` on the edges of the component of `v`. -/
+/-- The Kempe swap exchanges {lean}`a` and {lean}`b` on the edges of the component of {lean}`v`. -/
 @[simp]
 theorem kempeSwap_apply_of_mem [DecidableEq α] {c : G.EdgeColoring α} {a b : α} {v : V}
     {e : G.edgeSet} (he : e ∈ kempeEdges c a b v) :
@@ -198,14 +209,14 @@ theorem kempeSwap_apply_of_notMem [DecidableEq α] {c : G.EdgeColoring α} {a b 
     {e : G.edgeSet} (he : e ∉ kempeEdges c a b v) : kempeSwap c a b v e = c e := by
   rw [kempeSwap_apply, kempeSwapColor_of_notMem he]
 
-/-- The Kempe swap at `v` keeps the colour of an edge with an end outside the component of
-`v`. -/
+/-- The Kempe swap at {lean}`v` keeps the colour of an edge with an end outside the component of
+{lean}`v`. -/
 theorem kempeSwap_apply_of_not_reachable [DecidableEq α] (c : G.EdgeColoring α) {a b : α}
     {v x : V} {e : G.edgeSet} (hx : x ∈ (e : Sym2 V)) (h : ¬ (kempeGraph c a b).Reachable v x) :
     kempeSwap c a b v e = c e := by
   rw [kempeSwap_apply, kempeSwapColor_of_notMem fun he ↦ h (reachable_of_mem_kempeEdges he hx)]
 
-/-- The Kempe swap fixes every colour other than `a` and `b`. -/
+/-- The Kempe swap fixes every colour other than {lean}`a` and {lean}`b`. -/
 theorem kempeSwap_apply_eq_iff_of_ne [DecidableEq α] (c : G.EdgeColoring α) {a b d : α} (v : V)
     (e : G.edgeSet) (hda : d ≠ a) (hdb : d ≠ b) : kempeSwap c a b v e = d ↔ c e = d := by
   rw [kempeSwap_apply]
@@ -219,14 +230,15 @@ theorem kempeSwap_apply_eq_iff_of_ne [DecidableEq α] (c : G.EdgeColoring α) {a
       rw [h, Equiv.swap_apply_of_ne_of_ne hda hdb]
   · rw [kempeSwapColor_of_notMem he]
 
-/-- A colour other than `a` and `b` is missing at `w` after the swap exactly when it was before. -/
+/-- A colour other than {lean}`a` and {lean}`b` is missing at {lean}`w` after the swap exactly when
+it was before. -/
 theorem mem_missingColors_kempeSwap_iff_of_ne [DecidableEq α] (c : G.EdgeColoring α) {a b d : α}
     (v w : V) (hda : d ≠ a) (hdb : d ≠ b) :
     d ∈ missingColors (kempeSwap c a b v) w ↔ d ∈ missingColors c w := by
   simp only [mem_missingColors, ne_eq, kempeSwap_apply_eq_iff_of_ne c v _ hda hdb]
 
-/-- The Kempe swap at `v` keeps the set of missing colours at every vertex outside the component
-of `v`. -/
+/-- The Kempe swap at {lean}`v` keeps the set of missing colours at every vertex outside the
+component of {lean}`v`. -/
 theorem missingColors_kempeSwap_of_not_reachable [DecidableEq α] (c : G.EdgeColoring α)
     (a b : α) {v w : V} (h : ¬ (kempeGraph c a b).Reachable v w) :
     missingColors (kempeSwap c a b v) w = missingColors c w := by
@@ -235,8 +247,8 @@ theorem missingColors_kempeSwap_of_not_reachable [DecidableEq α] (c : G.EdgeCol
   refine forall_congr' fun e ↦ forall_congr' fun hw ↦ ?_
   rw [kempeSwap_apply_of_not_reachable c hw h]
 
-/-- If `a` is missing at `v`, then `b` is missing at `v` after the Kempe swap of `a` and `b` at
-`v`. -/
+/-- If {lean}`a` is missing at {lean}`v`, then {lean}`b` is missing at {lean}`v` after the Kempe
+swap of {lean}`a` and {lean}`b` at {lean}`v`. -/
 theorem mem_missingColors_kempeSwap_self [DecidableEq α] {c : G.EdgeColoring α} {a b : α}
     {v : V} (h : a ∈ missingColors c v) : b ∈ missingColors (kempeSwap c a b v) v := by
   refine mem_missingColors.2 fun e hv hb ↦ ?_

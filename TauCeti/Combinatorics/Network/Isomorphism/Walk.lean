@@ -8,6 +8,8 @@ module
 public import Mathlib.Combinatorics.Quiver.ConnectedComponent
 public import TauCeti.Combinatorics.Network.Isomorphism.Basic
 
+set_option doc.verso true
+
 /-!
 # Walks and reachability under network isomorphisms
 
@@ -116,14 +118,14 @@ theorem isCycle_mapPath (e : N ≃ₙ N') {x : V} (p : ArrowWalk N.Hom x x) :
     List.nodup_map_iff e.vertexEquiv.injective]
 
 /-- Two transported walks have disjoint arrow identities exactly when the original walks do.
-Use explicitly: simplification first normalizes the arrow lists by `arrows_mapPath`. -/
+Use explicitly: simplification first normalizes the arrow lists by {name}`arrows_mapPath`. -/
 theorem disjoint_arrows_mapPath (e : N ≃ₙ N') {x y z t : V}
     (p : ArrowWalk N.Hom x y) (q : ArrowWalk N.Hom z t) :
     (e.mapPath p).arrows.Disjoint (e.mapPath q).arrows ↔ p.arrows.Disjoint q.arrows := by
   simp only [arrows_mapPath, List.Disjoint.map_iff e.totalHomEquiv.injective]
 
 /-- Two transported walks have disjoint vertex sets exactly when the original walks do.
-Use explicitly: simplification first normalizes the vertex lists by `vertices_mapPath`. -/
+Use explicitly: simplification first normalizes the vertex lists by {name}`vertices_mapPath`. -/
 theorem disjoint_vertices_mapPath (e : N ≃ₙ N') {x y z t : V}
     (p : ArrowWalk N.Hom x y) (q : ArrowWalk N.Hom z t) :
     (e.mapPath p).vertices.Disjoint (e.mapPath q).vertices ↔ p.vertices.Disjoint q.vertices := by

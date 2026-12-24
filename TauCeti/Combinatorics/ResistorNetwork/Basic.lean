@@ -9,37 +9,40 @@ public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
 public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 public import Mathlib.LinearAlgebra.Pi
 public import Mathlib.Basic.Real.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite resistor networks and their Laplacians
 
-A resistor network on a vertex type `V` is a family of edges, indexed by a type `E`, each joining
-two vertices and carrying a positive resistance. Parallel edges and loops are allowed. Every edge
-is given an orientation `src e → tgt e`; it only fixes the sign convention for the current through
-the edge, and nothing in the electrical theory depends on it.
+A resistor network on a vertex type $`V` is a family of edges, indexed by a type $`E`, each joining
+two vertices and carrying a positive resistance. Parallel edges and loops are allowed. Every edge is
+given an orientation $`\operatorname{src}(e) \to \operatorname{tgt}(e)`; it only fixes the sign
+convention for the current through the edge, and nothing in the electrical theory depends on it.
 
-The weighted Laplacian of a finite network sends a potential `f : V → ℝ` to the net current
-`(L f) v = ∑ (f v - f w) / r` leaving each vertex `v`, the sum running over the edges at `v`, with
-`w` the other end of the edge and `r` its resistance. Its quadratic form is the Dirichlet energy
-`∑ₑ (f (src e) - f (tgt e))² / rₑ`. This file proves the basic linear algebra of the Laplacian that
-underlies the theory of effective resistance:
+The weighted Laplacian of a finite network sends a potential $`f : V \to \mathbb{R}` to the net
+current $`(Lf)(v) = \sum (f(v) - f(w)) / r` leaving each vertex $`v`, the sum running over the edges
+at $`v`, with $`w` the other end of the edge and $`r` its resistance. Its quadratic form is the
+Dirichlet energy $`\sum_e (f(\operatorname{src}(e)) - f(\operatorname{tgt}(e)))^2 / r_e`. This file
+proves the basic linear algebra of the Laplacian that underlies the theory of effective resistance:
 
-* `TauCeti.ResistorNetwork.sum_mul_laplacian_apply`: Green's identity, which expresses the
-  Laplacian pairing `∑ᵥ g v * (L f) v` as a sum over edges; in particular the Laplacian is
-  symmetric (`TauCeti.ResistorNetwork.sum_mul_laplacian_apply_comm`) and its quadratic form is the
-  energy.
-* `TauCeti.ResistorNetwork.laplacian_eq_zero_iff`: the harmonic potentials are those that are
-  constant along every edge, hence (`TauCeti.ResistorNetwork.ker_laplacian`) the constants when
-  the network is connected.
-* `TauCeti.ResistorNetwork.mem_range_laplacian_iff`: on a connected network every function of
-  total sum zero is the Laplacian of a potential, so that the Kirchhoff equations for any
+* {forward}`TauCeti.ResistorNetwork.sum_mul_laplacian_apply`: Green's identity, which expresses the
+  Laplacian pairing $`\sum_v g(v) \cdot (Lf)(v)` as a sum over edges; in particular the Laplacian is
+  symmetric ({forward}`TauCeti.ResistorNetwork.sum_mul_laplacian_apply_comm`) and its quadratic form
+  is the energy.
+* {forward}`TauCeti.ResistorNetwork.laplacian_eq_zero_iff`: the harmonic potentials are those that
+  are constant along every edge, hence ({forward}`TauCeti.ResistorNetwork.ker_laplacian`) the
+  constants when the network is connected.
+* {forward}`TauCeti.ResistorNetwork.mem_range_laplacian_iff`: on a connected network every function
+  of total sum zero is the Laplacian of a potential, so that the Kirchhoff equations for any
   external current of total zero are solvable.
 
 ## References
 
-* M. Baker and X. Faber, *Metrized graphs, Laplacian operators, and electrical networks*,
+* M. Baker and X. Faber, _Metrized graphs, Laplacian operators, and electrical networks_,
   Quantum graphs and their applications, Contemp. Math. 415 (2006), §§1–2.
-* B. Bollobás, *Modern Graph Theory*, Graduate Texts in Mathematics 184, Springer, 1998,
+* B. Bollobás, _Modern Graph Theory_, Graduate Texts in Mathematics 184, Springer, 1998,
   Chapter II.
 -/
 
@@ -49,9 +52,11 @@ open Finset Module
 
 namespace TauCeti
 
-/-- A resistor network: each edge `e : E` is a resistor of resistance `resistance e > 0` joining
-the vertices `src e` and `tgt e`. Parallel edges and loops are allowed. The orientation of an edge
-only fixes the sign of the current through it. -/
+/-- A resistor network: each edge $`e : E` is a resistor of resistance
+{forward_lean (ns := TauCeti.ResistorNetwork)}`resistance e > 0` joining the vertices
+{forward_lean (ns := TauCeti.ResistorNetwork)}`src e` and
+{forward_lean (ns := TauCeti.ResistorNetwork)}`tgt e`. Parallel edges and loops are allowed. The
+orientation of an edge only fixes the sign of the current through it. -/
 structure ResistorNetwork (V E : Type*) where
   /-- The vertex at which an edge starts. -/
   src : E → V
@@ -94,15 +99,15 @@ theorem apply_eq_apply_of_preconnected {α : Type*} (hN : N.toSimpleGraph.Precon
   | refl => rfl
   | tail _ hxy ih => exact ih.trans (hadj _ _ hxy)
 
-/-- The energy dissipated in an edge by a voltage drop `x` across it is nonnegative. -/
+/-- The energy dissipated in an edge by a voltage drop {lean}`x` across it is nonnegative. -/
 theorem sq_div_resistance_nonneg (x : ℝ) (e : E) : 0 ≤ x ^ 2 / N.resistance e :=
   div_nonneg (sq_nonneg x) (N.resistance_pos e).le
 
 variable [Fintype E] [DecidableEq V]
 
-/-- The weighted Laplacian of a finite network: `(L f) v` is the current leaving `v` for the
-potential `f`, the sum over the edges at `v` of `(f v - f w) / r`, where `w` is the other end of
-the edge and `r` its resistance. -/
+/-- The weighted Laplacian of a finite network: $`(Lf)(v)` is the current leaving $`v` for the
+potential $`f`, the sum over the edges at $`v` of $`(f(v) - f(w)) / r`, where $`w` is the other end
+of the edge and $`r` its resistance. -/
 noncomputable def laplacian : (V → ℝ) →ₗ[ℝ] V → ℝ :=
   ∑ e, (N.resistance e)⁻¹ •
     ((LinearMap.proj (N.src e) : (V → ℝ) →ₗ[ℝ] ℝ) - LinearMap.proj (N.tgt e)).smulRight
@@ -126,7 +131,7 @@ theorem laplacian_apply_apply (f : V → ℝ) (v : V) :
 
 variable [Fintype V]
 
-/-- **Green's identity**: the Laplacian pairing of two potentials is the sum over the edges of
+/-- *Green's identity*: the Laplacian pairing of two potentials is the sum over the edges of
 the product of their differences, divided by the resistance. -/
 theorem sum_mul_laplacian_apply (f g : V → ℝ) :
     ∑ v, g v * N.laplacian f v =

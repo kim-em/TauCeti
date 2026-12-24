@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Combinatorics.Quiver.Covering
 public import Mathlib.Data.Fintype.EquivFin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite quiver stars
@@ -17,7 +20,7 @@ or a chosen enumeration of the arrows.
 
 ## Main results
 
-* `Quiver.finiteHomOfFiniteStar`: finite source stars give finite arrow types.
+* {forward}`Quiver.finiteHomOfFiniteStar`: finite source stars give finite arrow types.
 -/
 
 public section
@@ -28,7 +31,8 @@ universe u v
 
 variable {V : Type u} [Quiver.{v} V]
 
-/-- The arrows from `i` to `j` form a finite type when the star at `i` is finite. -/
+/-- The arrows from {lean}`i` to {lean}`j` form a finite type when the star at {lean}`i` is finite.
+-/
 instance finiteHomOfFiniteStar (i j : V) [Finite (Star i)] : Finite (i ⟶ j) :=
   Finite.of_injective Star.mk sigma_mk_injective
 

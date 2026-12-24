@@ -8,27 +8,30 @@ module
 public import TauCeti.Combinatorics.Hypergraph.Polyad.Repartition
 public import TauCeti.Combinatorics.Hypergraph.Triadic.PairRecoloring
 
+set_option doc.verso true
+
 /-!
 # Top regularity after rebalancing vertex cells
 
 Match the cells of two triadic complexes injectively, and likewise their pair palettes.
-Suppose every vertex outside `B` remains in its matched cell and every ordered pair outside
-`E` retains its mapped color. Top regularity over most polyads survives this change: the
+Suppose every vertex outside $`B` remains in its matched cell and every ordered pair outside
+$`E` retains its mapped color. Top regularity over most polyads survives this change: the
 exceptional support proportion increases by at most
 
-`(1 + 2 / η) (3 |B| |V|² + 3 |E| |V|) / (|V|)₃`,
+$`\left(1 + \frac{2}{\eta}\right) \frac{3 |B| |V|^2 + 3 |E| |V|}{(|V|)_3}`,
 
-provided the old and new regularity tolerances satisfy `δ + 2η + η / ε ≤ ε`.
-The denominator is the number of ordered injective triples, not `|V|³`.
+provided the old and new regularity tolerances satisfy
+$`\delta + 2\eta + \eta / \varepsilon \le \varepsilon`. The denominator is the number of ordered
+injective triples, not $`|V|^3`.
 
-In particular, rebalancing the vertex partition without changing pair colors costs only the
-vertex term (`E = ∅`). Equitability is not needed for this stability estimate; a bound on the
-vertices leaving their matched cells is enough. Neither a bound on individual cell losses nor
-a factor depending on the number of polyads is required.
+In particular, rebalancing the vertex partition without changing pair colors costs only the vertex
+term ($`E = \emptyset`). Equitability is not needed for this stability estimate; a bound on the
+vertices leaving their matched cells is enough. Neither a bound on individual cell losses nor a
+factor depending on the number of polyads is required.
 
 ## References
 
-* V. Rödl and M. Schacht, *Regular partitions of hypergraphs: regularity lemmas*,
+* V. Rödl and M. Schacht, _Regular partitions of hypergraphs: regularity lemmas_,
   Combin. Probab. Comput. 16 (2007), the padding-and-rebalancing setting.
 -/
 
@@ -41,8 +44,8 @@ namespace TauCeti.Colored3Graph
 variable {κ V : Type*} [Fintype V] [DecidableEq V] [DecidableEq κ]
   {H : Colored3Graph κ V} {C D : TriadicComplex3 V} {δ ε η ε₀ : ℝ} {r : ℕ}
 
-/-- Top regularity over most polyads survives moving the vertices of `B` out of their matched
-cells and recoloring the ordered pairs of `E`. The matchings of cells and palettes need only
+/-- Top regularity over most polyads survives moving the vertices of {lean}`B` out of their matched
+cells and recoloring the ordered pairs of {lean}`E`. The matchings of cells and palettes need only
 be injective. Empty hosts and repeated vertex cells in polyads are allowed. -/
 theorem TopRegularOverMostPolyads.of_repartition
     (h : H.TopRegularOverMostPolyads C δ ε₀ r) (hC : C.IsPolyadDecomposition)

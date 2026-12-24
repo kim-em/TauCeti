@@ -6,31 +6,35 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Roots and paths to them in the connected components of a graph
 
 Every connected component of a simple graph has a representative vertex, and every vertex of the
 graph is joined to the representative of its component by a walk. Choosing these once for all, as
-the representatives themselves are not canonical, gives a **root** for every vertex together with a
-**root path** from that root to the vertex. Two vertices have the same root exactly when they lie
+the representatives themselves are not canonical, gives a *root* for every vertex together with a
+*root path* from that root to the vertex. Two vertices have the same root exactly when they lie
 in the same connected component.
 
 These choices are the scaffolding for the statements which integrate a quantity along a path from a
-root in every connected component: the product of the values of a `1`-cochain along the root path
+root in every connected component: the product of the values of a $`1`-cochain along the root path
 of a vertex, or the product of transition factors along it.
 
 ## Main definitions
 
-* `SimpleGraph.componentRoot`: the chosen representative of the connected component of a vertex.
-* `SimpleGraph.componentPath`: a chosen walk from that representative to the vertex.
+* {forward}`SimpleGraph.componentRoot`: the chosen representative of the connected component of a
+  vertex.
+* {forward}`SimpleGraph.componentPath`: a chosen walk from that representative to the vertex.
 
 ## Main results
 
-* `SimpleGraph.reachable_componentRoot`: the root of a vertex reaches it.
-* `SimpleGraph.isPath_componentPath`: the chosen walk is a path.
-* `SimpleGraph.componentRoot_eq_componentRoot_iff`: two vertices have the same root if and only if
-  they are reachable from each other.
+* {forward}`SimpleGraph.reachable_componentRoot`: the root of a vertex reaches it.
+* {forward}`SimpleGraph.isPath_componentPath`: the chosen walk is a path.
+* {forward}`SimpleGraph.componentRoot_eq_componentRoot_iff`: two vertices have the same root if and
+  only if they are reachable from each other.
 -/
 
 public section

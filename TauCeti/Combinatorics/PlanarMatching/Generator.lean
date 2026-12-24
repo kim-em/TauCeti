@@ -12,24 +12,31 @@ import all TauCeti.Combinatorics.PlanarMatching.TLDiagram
 import all TauCeti.Combinatorics.PlanarMatching.Compose
 import all TauCeti.Combinatorics.PlanarMatching.Tensor
 import all TauCeti.Combinatorics.PlanarMatching.Category
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Temperley–Lieb generators in the diagram category
 
-For `n` boundary points and `i < n - 1`, the diagram `TauCeti.TLDiagCat.e n i : of n ⟶ of n` joins
-the bottom points `i` and `i + 1` by a cap, joins the top points `i` and `i + 1` by a cup, and
-runs every other point straight up. It is the generator `e₁ = cap ≫ cup` on two strands with `i`
-straight strands on its left and `n - 2 - i` on its right (`TauCeti.TLDiagCat.diagram_e`), and it
-has no closed circle (`TauCeti.TLDiagCat.circles_e`). Indexing by `Fin (n - 1)` is the
-indexing of the generators of the presented Temperley–Lieb algebra `TauCeti.TemperleyLieb R δ n`,
-which on `n + 1` points is `Fin n`.
+For $`n` boundary points and $`i < n - 1`, the diagram
+{forward_lean (ns := TauCeti.TLDiagCat)}`TauCeti.TLDiagCat.e n i : of n ⟶ of n` joins the bottom
+points $`i` and $`i + 1` by a cap, joins the top points $`i` and $`i + 1` by a cup, and runs every
+other point straight up. It is the generator $`e_1 = \operatorname{cap} \gg \operatorname{cup}` on
+two strands with $`i` straight strands on its left and $`n - 2 - i` on its right
+({forward}`TauCeti.TLDiagCat.diagram_e`), and it has no closed circle
+({forward}`TauCeti.TLDiagCat.circles_e`). Indexing by {forward_lean}`Fin (n - 1)` is the indexing of
+the generators of the presented Temperley–Lieb algebra
+{name (scope := "TauCeti.Algebra.TemperleyLieb.Basic")}`TauCeti.TemperleyLieb` on $`n` strands
+over $`R` with loop value $`\delta`, which on $`n + 1` points is {forward_lean}`Fin n`.
 
 These diagrams satisfy the Temperley–Lieb relations, with the closed circle kept as data:
 
-* `TauCeti.TLDiagCat.e_comp_e_self`: `e n i ≫ e n i` is `e n i` with one closed circle;
-* `TauCeti.TLDiagCat.e_comp_e_comp_e`: two generators sharing a strand straighten a zigzag,
-  `e n i ≫ e n j ≫ e n i = e n i` when `i` and `j` are adjacent;
-* `TauCeti.TLDiagCat.e_comp_e_comm`: generators at distance at least two commute.
+* {forward}`TauCeti.TLDiagCat.e_comp_e_self`: $`e n i \gg e n i` is
+  {forward_lean (ns := TauCeti.TLDiagCat)}`e n i` with one closed circle;
+* {forward}`TauCeti.TLDiagCat.e_comp_e_comp_e`: two generators sharing a strand straighten a zigzag,
+  $`e n i \gg e n j \gg e n i = e n i` when $`i` and $`j` are adjacent;
+* {forward}`TauCeti.TLDiagCat.e_comp_e_comm`: generators at distance at least two commute.
 
 Evaluating the circle at a loop value, these become the defining relations of the Temperley–Lieb
 algebra in the endomorphism algebras of the linear Temperley–Lieb category.
@@ -38,15 +45,16 @@ algebra in the endomorphism algebras of the linear Temperley–Lieb category.
 
 Every relation is reduced, by moving straight strands in and out of the whiskerings, to a relation
 between diagrams on at most three points: the quadratic relation on two points, the adjacent
-relation on three, and the distant relation is the interchange law `whisker_exchange`. The
-relations on two and three points are checked by evaluating both diagrams with `decide +kernel`.
-This needs the definitions of matchings, of composition and juxtaposition of diagrams, and of the
-category structure, which this file imports with `import all`.
+relation on three, and the distant relation is the interchange law
+{name (full := CategoryTheory.MonoidalCategory.whisker_exchange)}`whisker_exchange`. The relations
+on two and three points are checked by evaluating both diagrams with {tactic}`decide +kernel`. This
+needs the definitions of matchings, of composition and juxtaposition of diagrams, and of the
+category structure, which this file imports with {lit}`import all`.
 
 ## References
 
-* J. Chen, *The Temperley–Lieb categories and skein modules*, arXiv:1502.06845, §2.
-* L. H. Kauffman, *State models and the Jones polynomial*, Topology 26 (1987), 395–407.
+* J. Chen, _The Temperley–Lieb categories and skein modules_, arXiv:1502.06845, §2.
+* L. H. Kauffman, _State models and the Jones polynomial_, Topology 26 (1987), 395–407.
 -/
 
 public section
@@ -59,8 +67,8 @@ namespace TLDiagCat
 
 /-! ### Padding with straight strands -/
 
-/-- An endomorphism `f` of `of m` with `a` straight strands on its left and `b` on its right, read
-as an endomorphism of `of N` along `a + m + b = N`. -/
+/-- An endomorphism {lean}`f` of {lean}`of m` with {lean}`a` straight strands on its left and
+{lean}`b` on its right, read as an endomorphism of {lean}`of N` along $`a + m + b = N`. -/
 private def pad {m N : ℕ} (a b : ℕ) (h : a + m + b = N) (f : of m ⟶ of m) : of N ⟶ of N :=
   eqToHom (TLDiagCat.ext h.symm) ≫ (of a ◁ f) ▷ of b ≫ eqToHom (TLDiagCat.ext h)
 
@@ -68,7 +76,7 @@ private theorem pad_comp {m N : ℕ} (a b : ℕ) (h : a + m + b = N) (f g : of m
     pad a b h f ≫ pad a b h g = pad a b h (f ≫ g) := by
   simp [pad]
 
-/-- The diagram of a padded endomorphism: the diagram of `f` with straight strands on both
+/-- The diagram of a padded endomorphism: the diagram of {lean}`f` with straight strands on both
 sides. -/
 private theorem diagram_pad {m N : ℕ} (a b : ℕ) (h : a + m + b = N) (f : of m ⟶ of m) :
     (pad a b h f).diagram = TLDiagram.cast h h
@@ -81,7 +89,7 @@ private theorem pad_congr {m N a a' b b' : ℕ} (ha : a = a') (hb : b = b') (h :
   subst ha hb
   rfl
 
-/-- Straight strands on the left of `f` can be moved into the padding. -/
+/-- Straight strands on the left of {lean}`f` can be moved into the padding. -/
 private theorem pad_whiskerLeft {m N : ℕ} (a b c : ℕ) (h : a + (c + m) + b = N)
     (f : of m ⟶ of m) : pad a b h (of c ◁ f) = pad (a + c) b (by omega) f := by
   -- The tensor product of objects adds the numbers of points, so this holds by definition.
@@ -89,7 +97,7 @@ private theorem pad_whiskerLeft {m N : ℕ} (a b c : ℕ) (h : a + (c + m) + b =
   rw [pad, pad, hl]
   simp [associator_hom, associator_inv]
 
-/-- Straight strands on the right of `f` can be moved into the padding. -/
+/-- Straight strands on the right of {lean}`f` can be moved into the padding. -/
 private theorem pad_whiskerRight {m N : ℕ} (a b d : ℕ) (h : a + (m + d) + b = N)
     (f : of m ⟶ of m) : pad a b h (f ▷ of d) = pad a (d + b) (by omega) f := by
   -- The tensor product of objects adds the numbers of points, so this holds by definition.
@@ -99,10 +107,10 @@ private theorem pad_whiskerRight {m N : ℕ} (a b d : ℕ) (h : a + (m + d) + b 
 
 /-! ### The generators -/
 
-/-- The **Temperley–Lieb generator** `e n i : of n ⟶ of n`, for `i < n - 1`: the bottom points `i`
-and `i + 1` are joined by a cap, the top points `i` and `i + 1` by a cup, and every other point
-runs straight up. It is `cap ≫ cup` with `i` straight strands on its left and `n - 2 - i` on its
-right. -/
+/-- The *Temperley–Lieb generator* {lean}`e n i : of n ⟶ of n`, for $`i < n - 1`: the bottom points
+{lean}`i` and $`i + 1` are joined by a cap, the top points {lean}`i` and $`i + 1` by a cup, and
+every other point runs straight up. It is {lean}`cap ≫ cup` with {lean}`i` straight strands on its
+left and $`n - 2 - i` on its right. -/
 def e (n : ℕ) (i : Fin (n - 1)) : of n ⟶ of n :=
   eqToHom (TLDiagCat.ext (by simp; omega)) ≫ (of i ◁ (cap ≫ cup)) ▷ of (n - 2 - i) ≫
     eqToHom (TLDiagCat.ext (by simp; omega))
@@ -110,8 +118,8 @@ def e (n : ℕ) (i : Fin (n - 1)) : of n ⟶ of n :=
 private theorem e_eq_pad (n : ℕ) (i : Fin (n - 1)) :
     e n i = pad i (n - 2 - i) (by omega) (cap ≫ cup) := (rfl)
 
-/-- The diagram of a generator: the diagram `cap ≫ cup` on two points with `i` straight strands on
-its left and `n - 2 - i` on its right, transported to `n` points. -/
+/-- The diagram of a generator: the diagram {lean}`cap ≫ cup` on two points with {lean}`i` straight
+strands on its left and $`n - 2 - i` on its right, transported to {lean}`n` points. -/
 theorem diagram_e (n : ℕ) (i : Fin (n - 1)) :
     (e n i).diagram = TLDiagram.cast (by simp; omega) (by simp; omega)
       (((TLDiagram.id i).tensor (TLDiagram.cap.comp TLDiagram.cup)).tensor
@@ -129,14 +137,14 @@ theorem diagram_e_tensor_id (n : ℕ) (i : Fin (n - 1)) :
   -- The remaining casts and identity diagrams differ only in their strand counts.
   congr! 4 <;> omega
 
-/-- On two points the only generator is `cap ≫ cup`. -/
+/-- On two points the only generator is {lean}`cap ≫ cup`. -/
 theorem e_two (i : Fin (2 - 1)) : e 2 i = cap ≫ cup := by
   obtain rfl : i = 0 := Fin.ext (by omega)
   ext1
   simp [e_eq_pad, diagram_pad]
 
-/-- The last generator on `n + 2` points is the composite `cap ≫ cup` to the right of `n`
-straight strands. -/
+/-- The last generator on $`n + 2` points is the composite {lean}`cap ≫ cup` to the right of
+{lean}`n` straight strands. -/
 theorem e_last {n : ℕ} : e (n + 2) (Fin.last n) = of n ◁ (cap ≫ cup) := by
   ext1
   -- The generator has `n + 2 - 2 - n` straight strands on its right: none, but not by definition.
@@ -154,7 +162,7 @@ theorem e_last {n : ℕ} : e (n + 2) (Fin.last n) = of n ◁ (cap ≫ cup) := by
 theorem circles_e (n : ℕ) (i : Fin (n - 1)) : (e n i).diagram.circles = 0 := by
   simp [e_eq_pad, diagram_pad]
 
-/-- **The quadratic relation**: stacking a generator on itself closes one circle and leaves the
+/-- *The quadratic relation*: stacking a generator on itself closes one circle and leaves the
 generator. -/
 theorem e_comp_e_self (n : ℕ) (i : Fin (n - 1)) :
     e n i ≫ e n i = Hom.mk ⟨(e n i).diagram.matching, 1⟩ := by
@@ -187,8 +195,8 @@ private theorem right_comp_left_comp_right : right ≫ left ≫ right = right :=
   · exact PlanarMatching.ext (by decide +kernel)
   · decide +kernel
 
-/-- Two adjacent generators, `e n i` and `e n (i + 1)`, are the two generators on three points
-padded by the same straight strands. -/
+/-- Two adjacent generators, {lean}`e n i` and $`e(n, i + 1)`, are the two generators on three
+points padded by the same straight strands. -/
 private theorem e_eq_pad_left_and_e_eq_pad_right (n : ℕ) {i j : Fin (n - 1)}
     (hij : (i : ℕ) + 1 = j) :
     e n i = pad i (n - 3 - i) (by omega) left ∧ e n j = pad i (n - 3 - i) (by omega) right := by
@@ -198,7 +206,7 @@ private theorem e_eq_pad_left_and_e_eq_pad_right (n : ℕ) {i j : Fin (n - 1)}
   · rw [e_eq_pad, pad_congr (show (j : ℕ) = i + 1 by omega) (show n - 2 - j = n - 3 - i by omega)]
     exact (pad_whiskerLeft _ _ _ _ _).symm
 
-/-- **The adjacent relation**: two generators sharing a strand straighten a zigzag. -/
+/-- *The adjacent relation*: two generators sharing a strand straighten a zigzag. -/
 theorem e_comp_e_comp_e (n : ℕ) {i j : Fin (n - 1)} (h : (i : ℕ) + 1 = j ∨ (j : ℕ) + 1 = i) :
     e n i ≫ e n j ≫ e n i = e n i := by
   rcases h with h | h
@@ -207,8 +215,8 @@ theorem e_comp_e_comp_e (n : ℕ) {i j : Fin (n - 1)} (h : (i : ℕ) + 1 = j ∨
   · obtain ⟨hj, hi⟩ := e_eq_pad_left_and_e_eq_pad_right n h
     rw [hi, hj, pad_comp, pad_comp, right_comp_left_comp_right]
 
-/-- Two generators `e n i` and `e n j` with `i + 2 ≤ j` are the generators on the first two and
-the last two points of `j - i + 2` points, padded by the same straight strands. -/
+/-- Two generators {lean}`e n i` and {lean}`e n j` with $`i + 2 \le j` are the generators on the
+first two and the last two points of $`j - i + 2` points, padded by the same straight strands. -/
 private theorem e_eq_pad_of_add_two_le (n : ℕ) {i j : Fin (n - 1)} (hij : (i : ℕ) + 2 ≤ j) :
     e n i = pad (m := 2 + (j - i - 2 + 2)) i (n - 2 - j) (by omega)
         ((cap ≫ cup) ▷ of (j - i - 2 + 2)) ∧
@@ -221,7 +229,7 @@ private theorem e_eq_pad_of_add_two_le (n : ℕ) {i j : Fin (n - 1)} (hij : (i :
       ← pad_whiskerLeft, ← pad_whiskerLeft]
     omega
 
-/-- **The distant relation**: generators at distance at least two commute. -/
+/-- *The distant relation*: generators at distance at least two commute. -/
 theorem e_comp_e_comm (n : ℕ) {i j : Fin (n - 1)} (h : (i : ℕ) + 2 ≤ j ∨ (j : ℕ) + 2 ≤ i) :
     e n i ≫ e n j = e n j ≫ e n i := by
   rcases h with h | h

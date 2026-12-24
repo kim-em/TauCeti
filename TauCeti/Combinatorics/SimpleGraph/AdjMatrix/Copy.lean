@@ -9,37 +9,42 @@ public import TauCeti.Combinatorics.SimpleGraph.AdjMatrix.PerronFrobenius
 public import TauCeti.Combinatorics.SimpleGraph.Copy
 import TauCeti.Combinatorics.SimpleGraph.AdjMatrix.Basic
 import TauCeti.Data.Matrix.DotProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Monotonicity of the index under copies
 
-If `H` is a subgraph of `G` up to an injective homomorphism (a `SimpleGraph.Copy H G`, possibly
-on a smaller vertex type), then `θ₁(H) ≤ θ₁(G)`. If moreover `G` is connected and the copy misses
-a vertex or an edge, the inequality is strict. On a single vertex type the weak inequality is
-`SimpleGraph.largestEigenvalue_mono`.
+If $`H` is a subgraph of $`G` up to an injective homomorphism (a
+{forward_lean}`SimpleGraph.Copy H G`, possibly on a smaller vertex type), then
+$`\theta_1(H) \le \theta_1(G)`. If moreover $`G` is connected and the copy misses a vertex or an
+edge, the inequality is strict. On a single vertex type the weak inequality is
+{name}`SimpleGraph.largestEigenvalue_mono`.
 
 ## Main statements
 
-* `SimpleGraph.Copy.largestEigenvalue_le`: `θ₁(H) ≤ θ₁(G)` for a copy of `H` in `G`, strictly
-  when `G` is connected and has more vertices or more edges than `H`.
+* {forward}`SimpleGraph.Copy.largestEigenvalue_le`: $`\theta_1(H) \le \theta_1(G)` for a copy of
+  $`H` in $`G`, strictly when $`G` is connected and has more vertices or more edges than $`H`.
 
 ## Implementation notes
 
-A nonnegative eigenvector `x` of `θ₁(H)`
-(`SimpleGraph.exists_nonneg_mulVec_eq_largestEigenvalue_smul`) extended by zero along the copy
-is a test vector `y` for the Rayleigh bound of `G`; since `x ≥ 0` and every edge of `H` maps to
-an edge of `G`, `θ₁(H) ‖x‖² ≤ ⟪y, A_G y⟫ ≤ θ₁(G) ‖x‖²`. If the two indices agree, `y` attains the
-Rayleigh bound, so it is an eigenvector of `θ₁(G)`; for connected `G` it is then strictly
-positive (`SimpleGraph.Connected.eigenvalue_eq_of_nonneg`). Positivity forces the copy to be
+A nonnegative eigenvector $`x` of $`\theta_1(H)`
+({name}`SimpleGraph.exists_nonneg_mulVec_eq_largestEigenvalue_smul`) extended by zero along the copy
+is a test vector $`y` for the Rayleigh bound of $`G`; since $`x \ge 0` and every edge of $`H` maps
+to an edge of $`G`, $`\theta_1(H) \|x\|^2 \le \langle y, A_G y \rangle \le \theta_1(G) \|x\|^2`. If
+the two indices agree, $`y` attains the Rayleigh bound, so it is an eigenvector of $`\theta_1(G)`;
+for connected $`G` it is then strictly positive
+({name}`SimpleGraph.Connected.eigenvalue_eq_of_nonneg`). Positivity forces the copy to be
 surjective, and comparing the two eigenvector equations row by row
-(`SimpleGraph.Copy.adjMatrix_mulVec_lt_extend`) forces it to reflect adjacency, hence it is an
+({name}`SimpleGraph.Copy.adjMatrix_mulVec_lt_extend`) forces it to reflect adjacency, hence it is an
 isomorphism, which has the same numbers of vertices and edges.
 
 ## References
 
-* D. Cvetković, P. Rowlinson and S. Simić, *An Introduction to the Theory of Graph Spectra*,
+* D. Cvetković, P. Rowlinson and S. Simić, _An Introduction to the Theory of Graph Spectra_,
   LMS Student Texts 75, Cambridge University Press (2010), Propositions 1.3.9–1.3.10, p. 17.
-* A. E. Brouwer and W. H. Haemers, *Spectra of Graphs*, Springer Universitext (2012),
+* A. E. Brouwer and W. H. Haemers, _Spectra of Graphs_, Springer Universitext (2012),
   Proposition 3.1.1, p. 33.
 -/
 
@@ -51,9 +56,10 @@ namespace SimpleGraph
 
 variable {V W : Type*} {G : SimpleGraph V} {H : SimpleGraph W}
 
-/-- **Monotonicity of the index.** A copy of `H` in `G` has index at most that of `G`; if `G` is
-connected and the copy misses a vertex or an edge, the inequality is strict (Cvetković–Rowlinson–
-Simić, Propositions 1.3.9–1.3.10; Brouwer–Haemers, Proposition 3.1.1). -/
+/-- *Monotonicity of the index.* A copy of {lean}`H` in {lean}`G` has index at most that of
+{lean}`G`; if {lean}`G` is connected and the copy misses a vertex or an edge, the inequality is
+strict (Cvetković–Rowlinson– Simić, Propositions 1.3.9–1.3.10; Brouwer–Haemers, Proposition 3.1.1).
+-/
 theorem Copy.largestEigenvalue_le [Fintype V] [DecidableEq V] [Fintype W] [DecidableEq W]
     [DecidableRel G.Adj] [DecidableRel H.Adj] [Nonempty V] [Nonempty W] (f : Copy H G) :
     H.largestEigenvalue ≤ G.largestEigenvalue ∧

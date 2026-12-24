@@ -9,62 +9,75 @@ public import TauCeti.Combinatorics.Graph.Serre.SpanningTree
 public import TauCeti.Combinatorics.PolygonalComplex.Boundary
 public import TauCeti.Combinatorics.PolygonalComplex.SingleFace
 import Mathlib.Tactic.FinCases
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The pair of pants as a polygonal surface model
 
-The pair of pants is the sphere with three holes. Its canonical cell complex in the sense of
-Gallier and Xu (normal form (I) with no handle and three holes) has a single face, attached along
-the word `c₀ h₀ c₀⁻¹ c₁ h₁ c₁⁻¹ c₂ h₂ c₂⁻¹` (`PolygonalComplex.pantsWord`). The arc `cᵢ` runs from
-an inner vertex, the centre, to the `i`-th hole vertex, and `hᵢ` is a loop at that hole vertex.
+The pair of pants is the sphere with three holes. Its canonical cell complex in the sense of Gallier
+and Xu (normal form (I) with no handle and three holes) has a single face, attached along the word
+$`c_0 h_0 c_0^{-1} c_1 h_1 c_1^{-1} c_2 h_2 c_2^{-1}`
+({forward (full := TauCeti.PolygonalComplex.pantsWord)}`PolygonalComplex.pantsWord`). The arc $`c_i`
+runs from an inner vertex, the centre, to the $`i`-th hole vertex, and $`h_i` is a loop at that hole
+vertex.
 
-The one-skeleton `PolygonalComplex.pantsGraph centre hole` places the centre and the three hole
-vertices at arbitrary points of a vertex type, so that `PolygonalComplex.pantsPolygon centre hole`
-covers both the pair of pants itself, whose vertices are exactly four distinct points
-(`SurfaceModel.pants`), and the complexes obtained from it by identifying vertices. Whatever the
-identification, every arc lies on two face sides and every loop on one
-(`PolygonalComplex.linkDegree_pantsPolygon_inl`, `PolygonalComplex.linkDegree_pantsPolygon_inr`).
-The pair of pants has the three loops `hᵢ` as its boundary, three boundary components and Euler
-characteristic `-1`. Its only spanning tree consists of the three arcs `cᵢ`
-(`SurfaceModel.spanningTree_darts_pants`).
+The one-skeleton {forward}`TauCeti.PolygonalComplex.pantsGraph` applied to $`\operatorname{centre}`
+and $`\operatorname{hole}` places the centre and the three hole vertices at arbitrary points of a
+vertex type, so that {forward}`TauCeti.PolygonalComplex.pantsPolygon` applied to
+$`\operatorname{centre}` and $`\operatorname{hole}` covers both the pair of pants itself, whose
+vertices are exactly four distinct points
+({forward (full := TauCeti.SurfaceModel.pants)}`SurfaceModel.pants`), and the complexes obtained
+from it by identifying vertices. Whatever the identification, every arc lies on two face sides and
+every loop on one
+({forward (full := TauCeti.PolygonalComplex.linkDegree_pantsPolygon_inl)}`PolygonalComplex.linkDegree_pantsPolygon_inl`,
+{forward (full := TauCeti.PolygonalComplex.linkDegree_pantsPolygon_inr)}`PolygonalComplex.linkDegree_pantsPolygon_inr`).
+The pair of pants has the three loops $`h_i` as its boundary, three boundary components and Euler
+characteristic $`-1`. Its only spanning tree consists of the three arcs $`c_i`
+({forward (full := TauCeti.SurfaceModel.spanningTree_darts_pants)}`SurfaceModel.spanningTree_darts_pants`).
 
-Identifying two of the hole vertices, which lie on different boundary components, is rejected by
-the surface-link condition: the corners at a hole vertex `hole i` only join germs along the arc
-`cᵢ` and the loop `hᵢ`, so the germs coming from two different holes lie in different components
-of its link (`PolygonalComplex.not_connected_vertexLink_pantsPolygon`). The identified vertex is a
-pinched point, with no disc or half-disc neighbourhood.
+Identifying two of the hole vertices, which lie on different boundary components, is rejected by the
+surface-link condition: the corners at a hole vertex $`\operatorname{hole}(i)` only join germs along
+the arc $`c_i` and the loop $`h_i`, so the germs coming from two different holes lie in different
+components of its link
+({forward (full := TauCeti.PolygonalComplex.not_connected_vertexLink_pantsPolygon)}`PolygonalComplex.not_connected_vertexLink_pantsPolygon`).
+The identified vertex is a pinched point, with no disc or half-disc neighbourhood.
 
 ## Main definitions
 
-* `TauCeti.PolygonalComplex.pantsGraph`: the one-skeleton of the pants polygon, with a centre,
-  three hole vertices, three arcs and three loops.
-* `TauCeti.PolygonalComplex.pantsWord`: the word `c₀ h₀ c₀⁻¹ c₁ h₁ c₁⁻¹ c₂ h₂ c₂⁻¹`.
-* `TauCeti.PolygonalComplex.pantsPolygon`: the complex with one face attached along this word.
-* `TauCeti.SurfaceModel.pants`: the pair of pants.
-* `TauCeti.SurfaceModel.pantsBoundaryComponentEquiv`: the boundary components of the pair of pants
-  are indexed by its three holes.
+* {forward}`TauCeti.PolygonalComplex.pantsGraph`: the one-skeleton of the pants polygon, with a
+  centre, three hole vertices, three arcs and three loops.
+* {forward}`TauCeti.PolygonalComplex.pantsWord`: the word
+  $`c_0 h_0 c_0^{-1} c_1 h_1 c_1^{-1} c_2 h_2 c_2^{-1}`.
+* {forward}`TauCeti.PolygonalComplex.pantsPolygon`: the complex with one face attached along this
+  word.
+* {forward}`TauCeti.SurfaceModel.pants`: the pair of pants.
+* {forward}`TauCeti.SurfaceModel.pantsBoundaryComponentEquiv`: the boundary components of the pair
+  of pants are indexed by its three holes.
 
 ## Main results
 
-* `TauCeti.PolygonalComplex.linkDegree_pantsPolygon_inl`,
-  `TauCeti.PolygonalComplex.linkDegree_pantsPolygon_inr`: every arc lies on two face sides and
-  every loop on one, whichever vertices are identified.
-* `TauCeti.PolygonalComplex.eulerChar_pantsPolygon`: the Euler characteristic is `|V| - 5`.
-* `TauCeti.PolygonalComplex.not_connected_vertexLink_pantsPolygon`,
-  `TauCeti.PolygonalComplex.not_hasSurfaceLink_pantsPolygon`: identifying two distinct hole
+* {forward}`TauCeti.PolygonalComplex.linkDegree_pantsPolygon_inl`,
+  {forward}`TauCeti.PolygonalComplex.linkDegree_pantsPolygon_inr`: every arc lies on two face sides
+  and every loop on one, whichever vertices are identified.
+* {forward}`TauCeti.PolygonalComplex.eulerChar_pantsPolygon`: the Euler characteristic is
+  $`|V| - 5`.
+* {forward}`TauCeti.PolygonalComplex.not_connected_vertexLink_pantsPolygon`,
+  {forward}`TauCeti.PolygonalComplex.not_hasSurfaceLink_pantsPolygon`: identifying two distinct hole
   vertices disconnects the link of the identified vertex, which therefore has no surface link.
-* `TauCeti.SurfaceModel.eulerChar_pants`: the pair of pants has Euler characteristic `-1`.
-* `TauCeti.SurfaceModel.boundaryGerms_pants_none`, `TauCeti.SurfaceModel.boundaryGerms_pants_some`:
-  the centre is an inner vertex and the boundary germs at a hole vertex are the two darts of its
-  loop.
-* `TauCeti.SurfaceModel.card_boundaryComponent_pants`: the pair of pants has three boundary
+* {forward}`TauCeti.SurfaceModel.eulerChar_pants`: the pair of pants has Euler characteristic $`-1`.
+* {forward}`TauCeti.SurfaceModel.boundaryGerms_pants_none`,
+  {forward}`TauCeti.SurfaceModel.boundaryGerms_pants_some`: the centre is an inner vertex and the
+  boundary germs at a hole vertex are the two darts of its loop.
+* {forward}`TauCeti.SurfaceModel.card_boundaryComponent_pants`: the pair of pants has three boundary
   components.
-* `TauCeti.SurfaceModel.spanningTree_darts_pants`: the arcs form the only spanning tree of the pair
-  of pants.
+* {forward}`TauCeti.SurfaceModel.spanningTree_darts_pants`: the arcs form the only spanning tree of
+  the pair of pants.
 
 ## References
 
-* J. Gallier, D. Xu, *A Guide to the Classification Theorem for Compact Surfaces*, Springer, 2013,
+* J. Gallier, D. Xu, _A Guide to the Classification Theorem for Compact Surfaces_, Springer, 2013,
   Chapter 6, Definitions 6.1 and 6.2 (cell complexes, inner and boundary vertices) and
   Definition 6.5 (normal forms).
 -/
@@ -79,10 +92,13 @@ namespace PolygonalComplex
 
 /-! ### The pants graph -/
 
-/-- The one-skeleton of the pants polygon, with vertices in `V`: the arc `cᵢ` runs from `centre` to
-`hole i`, with darts `(.inl i, true)` and its reverse `(.inl i, false)`, and the loop `hᵢ` at
-`hole i` has the darts `(.inr i, true)` and `(.inr i, false)`. The vertex and dart types are
-exposed, so that vertices are points of `V` and darts are pairs. -/
+/-- The one-skeleton of the pants polygon, with vertices in {lean}`V`: the arc $`c_i` runs from
+{lean}`centre` to $`\operatorname{hole}(i)`, with darts
+$`(\operatorname{inl}(i), \operatorname{true})` and its reverse
+$`(\operatorname{inl}(i), \operatorname{false})`, and the loop $`h_i` at $`\operatorname{hole}(i)`
+has the darts $`(\operatorname{inr}(i), \operatorname{true})` and
+$`(\operatorname{inr}(i), \operatorname{false})`. The vertex and dart types are exposed, so that
+vertices are points of {lean}`V` and darts are pairs. -/
 @[expose] def pantsGraph {V : Type u} (centre : V) (hole : Fin 3 → V) : SerreGraph.{u, 0} where
   V := V
   E := (Fin 3 ⊕ Fin 3) × Bool
@@ -101,32 +117,32 @@ instance : DecidableEq (pantsGraph centre hole).E :=
 instance : Fintype (pantsGraph centre hole).E :=
   inferInstanceAs (Fintype ((Fin 3 ⊕ Fin 3) × Bool))
 
-/-- The vertices of the pants graph are the points of `V`. -/
+/-- The vertices of the pants graph are the points of {lean}`V`. -/
 instance [DecidableEq V] : DecidableEq (pantsGraph centre hole).V := inferInstanceAs (DecidableEq V)
 
-/-- The vertices of the pants graph are the points of `V`. -/
+/-- The vertices of the pants graph are the points of {lean}`V`. -/
 instance [Fintype V] : Fintype (pantsGraph centre hole).V := inferInstanceAs (Fintype V)
 
-/-- The vertices of the pants graph are the points of `V`. -/
+/-- The vertices of the pants graph are the points of {lean}`V`. -/
 instance [Finite V] : Finite (pantsGraph centre hole).V := inferInstanceAs (Finite V)
 
-/-- The arc `cᵢ` starts at the centre and its reverse at the `i`-th hole vertex. -/
+/-- The arc $`c_i` starts at the centre and its reverse at the {lean}`i`-th hole vertex. -/
 @[simp] theorem pantsGraph_src_inl (i : Fin 3) (b : Bool) :
     (pantsGraph centre hole).src (.inl i, b) = cond b centre (hole i) := (rfl)
 
-/-- Both darts of the loop `hᵢ` start at the `i`-th hole vertex. -/
+/-- Both darts of the loop $`h_i` start at the {lean}`i`-th hole vertex. -/
 @[simp] theorem pantsGraph_src_inr (i : Fin 3) (b : Bool) :
     (pantsGraph centre hole).src (.inr i, b) = hole i := (rfl)
 
 @[simp] theorem pantsGraph_rev (x : Fin 3 ⊕ Fin 3) (b : Bool) :
     (pantsGraph centre hole).rev (x, b) = (x, !b) := (rfl)
 
-/-- The arc `cᵢ` ends at the `i`-th hole vertex and its reverse at the centre. -/
+/-- The arc $`c_i` ends at the {lean}`i`-th hole vertex and its reverse at the centre. -/
 @[simp] theorem pantsGraph_tgt_inl (i : Fin 3) (b : Bool) :
     (pantsGraph centre hole).tgt (.inl i, b) = cond b (hole i) centre := by
   cases b <;> rfl
 
-/-- Both darts of the loop `hᵢ` end at the `i`-th hole vertex. -/
+/-- Both darts of the loop $`h_i` end at the {lean}`i`-th hole vertex. -/
 @[simp] theorem pantsGraph_tgt_inr (i : Fin 3) (b : Bool) :
     (pantsGraph centre hole).tgt (.inr i, b) = hole i := (rfl)
 
@@ -140,17 +156,19 @@ their reversal are those of the rose with six petals. -/
 
 /-! ### The pants polygon -/
 
-/-- The word `c₀ h₀ c₀⁻¹ c₁ h₁ c₁⁻¹ c₂ h₂ c₂⁻¹` in the darts of the pants graph: each hole is
-reached from the centre along its arc, traversed once along its loop and left along the arc. -/
+/-- The word $`c_0 h_0 c_0^{-1} c_1 h_1 c_1^{-1} c_2 h_2 c_2^{-1}` in the darts of the pants graph:
+each hole is reached from the centre along its arc, traversed once along its loop and left along the
+arc. -/
 @[expose] def pantsWord : List ((Fin 3 ⊕ Fin 3) × Bool) :=
   [(.inl 0, true), (.inr 0, true), (.inl 0, false), (.inl 1, true), (.inr 1, true),
     (.inl 1, false), (.inl 2, true), (.inr 2, true), (.inl 2, false)]
 
-/-- The pants polygon: the complex with one-skeleton `pantsGraph centre hole` and a single face
-attached along `pantsWord`. When `V` consists of exactly the four distinct points `centre`,
-`hole 0`, `hole 1` and `hole 2` it is the pair of pants (`SurfaceModel.pants`); otherwise it is
-obtained from the pair of pants by identifying vertices or adding isolated ones. It is reducible,
-so that it is seen to be a single-face complex. -/
+/-- The pants polygon: the complex with one-skeleton {lean}`pantsGraph centre hole` and a single
+face attached along {name}`pantsWord`. When {lean}`V` consists of exactly the four distinct points
+{lean}`centre`, {lean}`hole 0`, {lean}`hole 1` and {lean}`hole 2` it is the pair of pants
+({forward}`SurfaceModel.pants`); otherwise it is obtained from the pair of pants by identifying
+vertices or adding isolated ones. It is reducible, so that it is seen to be a single-face complex.
+-/
 abbrev pantsPolygon : PolygonalComplex.{u, 0, 0} :=
   singleFace (pantsGraph centre hole) pantsWord (List.cons_ne_nil _ _)
     (by intro i; fin_cases i <;> rfl)
@@ -190,7 +208,7 @@ identified. -/
     (pantsPolygon centre hole).linkDegree (.inr i, b) = 1 :=
   (linkDegree_singleFace _).trans (count_rev_add_count_pantsWord (.inr i, b))
 
-/-- The pants polygon has Euler characteristic `|V| - 6 + 1`: six edges and one face. -/
+/-- The pants polygon has Euler characteristic $`|V| - 6 + 1`: six edges and one face. -/
 theorem eulerChar_pantsPolygon : (pantsPolygon centre hole).eulerChar = Nat.card V - 5 := by
   refine eulerChar_singleFace.trans ?_
   rw [card_geomEdge_pantsGraph]
@@ -199,8 +217,8 @@ theorem eulerChar_pantsPolygon : (pantsPolygon centre hole).eulerChar = Nat.card
   omega
 
 /-- Whichever vertices are identified, each corner of the pants polygon joins two germs that start
-at the same vertex of the pair of pants `pantsGraph none some`, whose vertices are the centre and
-the holes. -/
+at the same vertex of the pair of pants {lean}`pantsGraph none some`, whose vertices are the centre
+and the holes. -/
 private theorem src_outgoing_pantsPolygon (c : (pantsPolygon centre hole).Corner) :
     (pantsGraph (none : Option (Fin 3)) some).src ((pantsPolygon centre hole).outgoing c) =
       (pantsGraph (none : Option (Fin 3)) some).src
@@ -268,8 +286,8 @@ namespace SurfaceModel
 
 /-! ### The pair of pants -/
 
-/-- The link of the centre of the pair of pants is the circle `c₀, c₂, c₁` through the corners at
-the starts of the three blocks `cᵢ hᵢ cᵢ⁻¹`. -/
+/-- The link of the centre of the pair of pants is the circle $`c_0, c_2, c_1` through the corners
+at the starts of the three blocks $`c_i h_i c_i^{-1}`. -/
 private theorem hasSurfaceLink_pants_none :
     (pantsPolygon (none : Option (Fin 3)) some).HasSurfaceLink
       (none : (pantsGraph (none : Option (Fin 3)) some).V) := by
@@ -292,8 +310,8 @@ private theorem hasSurfaceLink_pants_none :
     · cases he
     · cases he
 
-/-- In the link of the hole vertex `some i` of the pair of pants, every germ is joined to `hᵢ`
-along the interval `hᵢ, cᵢ⁻¹, hᵢ⁻¹`. -/
+/-- In the link of the hole vertex {lean}`some i` of the pair of pants, every germ is joined to
+$`h_i` along the interval $`h_i, c_i^{-1}, h_i^{-1}`. -/
 private theorem nonempty_vertexLink_path_pants_some (i : Fin 3)
     (e : (pantsGraph (none : Option (Fin 3)) some).E)
     (he : (pantsGraph (none : Option (Fin 3)) some).src e = some i) :
@@ -317,8 +335,8 @@ private theorem nonempty_vertexLink_path_pants_some (i : Fin 3)
   · exact Quiver.Reachable.trans h₁ h₂
   · exact ⟨.nil⟩
 
-/-- The link of the hole vertex `some i` of the pair of pants is the interval
-`hᵢ, cᵢ⁻¹, hᵢ⁻¹`. -/
+/-- The link of the hole vertex {lean}`some i` of the pair of pants is the interval
+$`h_i, c_i^{-1}, h_i^{-1}`. -/
 private theorem hasSurfaceLink_pants_some (i : Fin 3) :
     (pantsPolygon (none : Option (Fin 3)) some).HasSurfaceLink
       (some i : (pantsGraph (none : Option (Fin 3)) some).V) := by
@@ -336,9 +354,9 @@ private theorem hasSurfaceLink_pants_some (i : Fin 3) :
   · cases he
     exact absurd rfl h₁
 
-/-- The pair of pants: the pants polygon on four distinct vertices, the centre `none` and the hole
-vertices `some i`. It is reducible, so that its vertices, darts and faces are seen to be those of
-the pants polygon. -/
+/-- The pair of pants: the pants polygon on four distinct vertices, the centre {name}`none` and the
+hole vertices {forward_lean}`some i`. It is reducible, so that its vertices, darts and faces are
+seen to be those of the pants polygon. -/
 abbrev pants : SurfaceModel.{0, 0, 0} where
   toPolygonalComplex := pantsPolygon (none : Option (Fin 3)) some
   connected := ((pantsGraph (none : Option (Fin 3)) some).connected_iff).2 ⟨⟨none⟩,
@@ -349,17 +367,17 @@ abbrev pants : SurfaceModel.{0, 0, 0} where
     | none => by exact hasSurfaceLink_pants_none
     | some i => by exact hasSurfaceLink_pants_some i
 
-/-- The loops `hᵢ` are boundary darts of the pair of pants. -/
+/-- The loops $`h_i` are boundary darts of the pair of pants. -/
 @[simp] theorem inr_mem_boundaryDarts_pants (i : Fin 3) (b : Bool) :
     ((.inr i, b) : pants.graph.E) ∈ pants.boundaryDarts :=
   linkDegree_eq_one_iff_mem_boundaryDarts.1 (linkDegree_pantsPolygon_inr _ _ i b)
 
-/-- The arcs `cᵢ` are interior: they are not boundary darts of the pair of pants. -/
+/-- The arcs $`c_i` are interior: they are not boundary darts of the pair of pants. -/
 @[simp] theorem inl_notMem_boundaryDarts_pants (i : Fin 3) (b : Bool) :
     ((.inl i, b) : pants.graph.E) ∉ pants.boundaryDarts :=
   linkDegree_eq_two_iff_notMem_boundaryDarts.1 (linkDegree_pantsPolygon_inl _ _ i b)
 
-/-- The pair of pants has Euler characteristic `-1`: four vertices, six edges and one face. -/
+/-- The pair of pants has Euler characteristic $`-1`: four vertices, six edges and one face. -/
 theorem eulerChar_pants : pants.eulerChar = -1 := by
   rw [eulerChar_pantsPolygon (none : Option (Fin 3)) some]
   simp
@@ -371,8 +389,8 @@ theorem eulerChar_pants : pants.eulerChar = -1 := by
   obtain ⟨i | i, _ | _⟩ := e <;> cases hs
   exact inl_notMem_boundaryDarts_pants i true hb
 
-/-- The hole vertex `some i` of the pair of pants is a boundary vertex: its boundary germs, the two
-ends of its interval link, are the two darts of the loop `hᵢ`. -/
+/-- The hole vertex {lean}`some i` of the pair of pants is a boundary vertex: its boundary germs,
+the two ends of its interval link, are the two darts of the loop $`h_i`. -/
 @[simp] theorem boundaryGerms_pants_some (i : Fin 3) :
     pants.boundaryGerms (some i) = {((.inr i, true) : pants.graph.E), (.inr i, false)} := by
   have hsub : {((.inr i, true) : pants.graph.E), (.inr i, false)} ⊆
@@ -390,7 +408,7 @@ private theorem boundary_src_eq_tgt_pants (e : pants.boundary.E) :
   · exact absurd he (inl_notMem_boundaryDarts_pants i b)
   · cases b <;> rfl
 
-/-- Both darts of the loop `hᵢ` lie in the same boundary component. -/
+/-- Both darts of the loop $`h_i` lie in the same boundary component. -/
 private theorem boundaryClass_pants_inr (i : Fin 3) (b : Bool)
     (h : ((.inr i, b) : pants.graph.E) ∈ pants.boundaryDarts) :
     pants.boundaryClass ⟨(.inr i, b), h⟩ =
@@ -400,7 +418,7 @@ private theorem boundaryClass_pants_inr (i : Fin 3) (b : Bool)
   · rfl
 
 /-- The boundary components of the pair of pants are indexed by its holes: the component of the
-hole `i` is the loop `hᵢ`. -/
+hole $`i` is the loop $`h_i`. -/
 noncomputable def pantsBoundaryComponentEquiv : pants.BoundaryComponent ≃ Fin 3 :=
   (Equiv.ofBijective
     (fun i => pants.boundaryClass ⟨(.inr i, true), inr_mem_boundaryDarts_pants i true⟩)
@@ -411,26 +429,28 @@ noncomputable def pantsBoundaryComponentEquiv : pants.BoundaryComponent ≃ Fin 
       · exact absurd he (inl_notMem_boundaryDarts_pants i b)
       · exact ⟨i, (boundaryClass_pants_inr i b he).symm⟩⟩).symm
 
-/-- The boundary component of the hole `i` of the pair of pants is the class of the loop `hᵢ`. -/
+/-- The boundary component of the hole {lean}`i` of the pair of pants is the class of the loop
+$`h_i`. -/
 @[simp] theorem pantsBoundaryComponentEquiv_symm_apply (i : Fin 3) :
     pantsBoundaryComponentEquiv.symm i =
       pants.boundaryClass ⟨(.inr i, true), inr_mem_boundaryDarts_pants i true⟩ :=
   (rfl)
 
-/-- Either dart of the loop `hᵢ` lies in the boundary component of the hole `i`. -/
+/-- Either dart of the loop $`h_i` lies in the boundary component of the hole {lean}`i`. -/
 @[simp] theorem pantsBoundaryComponentEquiv_boundaryClass_inr (i : Fin 3) (b : Bool)
     (h : ((.inr i, b) : pants.graph.E) ∈ pants.boundaryDarts) :
     pantsBoundaryComponentEquiv (pants.boundaryClass ⟨(.inr i, b), h⟩) = i :=
   (Equiv.eq_symm_apply _).1 (boundaryClass_pants_inr i b h)
 
-/-- The pair of pants has three boundary components, the loops `h₀`, `h₁` and `h₂`. -/
+/-- The pair of pants has three boundary components, the loops $`h_0`, $`h_1` and $`h_2`. -/
 theorem card_boundaryComponent_pants : Nat.card pants.BoundaryComponent = 3 :=
   (Nat.card_congr pantsBoundaryComponentEquiv).trans (Nat.card_fin 3)
 
 /-! ### The spanning tree of the pair of pants -/
 
-/-- The only spanning tree of the pair of pants consists of the darts of its three arcs `cᵢ`: a loop
-`hᵢ` is never a tree dart, and the hole vertex `i` is joined to the centre by the arc `cᵢ` only. -/
+/-- The only spanning tree of the pair of pants consists of the darts of its three arcs $`c_i`: a
+loop $`h_i` is never a tree dart, and the hole vertex $`i` is joined to the centre by the arc $`c_i`
+only. -/
 theorem spanningTree_darts_pants (T : pants.graph.SpanningTree) :
     T.darts = {e | e.1.isLeft} := by
   -- A loop `hᵢ` is never a tree dart.

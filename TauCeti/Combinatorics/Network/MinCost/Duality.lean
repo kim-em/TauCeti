@@ -7,40 +7,43 @@ module
 
 public import TauCeti.Combinatorics.Network.MinCost.Integrality
 public import TauCeti.Combinatorics.Network.MinCost.ReducedCost
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Duality for minimum-cost flows in potential form
 
-For bounds `lo` and `hi`, costs `c` and a prescribed excess `b`, the dual value
-`dualValue lo hi c b p` of a function `p` on the vertices is at most the cost of every feasible
-assignment of excess `b` (weak duality, `TauCeti.dualValue_le_flowCost`). This file proves that
-the bound is attained: when a feasible assignment exists, the least cost of a feasible assignment
-equals the greatest dual value, and when the costs take values in an additive subgroup `H`, a
-function `p` with values in `H` attains it.
+For bounds $`\mathit{lo}` and $`\mathit{hi}`, costs $`c` and a prescribed excess $`b`, the dual
+value $`\operatorname{dualValue}(\mathit{lo}, \mathit{hi}, c, b, p)` of a function $`p` on the
+vertices is at most the cost of every feasible assignment of excess $`b` (weak duality,
+{name}`TauCeti.dualValue_le_flowCost`). This file proves that the bound is attained: when a feasible
+assignment exists, the least cost of a feasible assignment equals the greatest dual value, and when
+the costs take values in an additive subgroup $`H`, a function $`p` with values in $`H` attains it.
 
-The proof follows the reduced-cost optimality criterion. A minimum-cost assignment `f` exists by
-`TauCeti.exists_isMinCost_mem`. Its residual costs are conservative on its residual network
-(`TauCeti.isMinCost_iff_isConservative`), and they take values in `H` together with the costs, so
-some potential `p` for them takes values in `H`
-(`TauCeti.IsConservative.exists_isPotential_mem`). Then every arrow of positive reduced cost
-`c e + p x - p y` sits at its lower bound and every arrow of negative reduced cost at its upper
-bound, which is complementary slackness: the cost of `f` is the dual value of `p`
-(`TauCeti.flowCost_eq_dualValue_excessAt`).
+The proof follows the reduced-cost optimality criterion. A minimum-cost assignment $`f` exists by
+{name}`TauCeti.exists_isMinCost_mem`. Its residual costs are conservative on its residual network
+({name}`TauCeti.isMinCost_iff_isConservative`), and they take values in $`H` together with the
+costs, so some potential $`p` for them takes values in $`H`
+({name}`TauCeti.IsConservative.exists_isPotential_mem`). Then every arrow of positive reduced cost
+$`c(e) + p(x) - p(y)` sits at its lower bound and every arrow of negative reduced cost at its upper
+bound, which is complementary slackness: the cost of $`f` is the dual value of $`p`
+({name}`TauCeti.flowCost_eq_dualValue_excessAt`).
 
 ## Main results
 
-* `TauCeti.IsMinCost.exists_dualValue_eq_flowCost_mem`: a minimum-cost assignment costs the dual
-  value of some function on the vertices with values in any additive subgroup containing the
+* {forward}`TauCeti.IsMinCost.exists_dualValue_eq_flowCost_mem`: a minimum-cost assignment costs the
+  dual value of some function on the vertices with values in any additive subgroup containing the
   costs.
-* `TauCeti.isMinCost_iff_exists_dualValue_eq`: a feasible assignment has minimum cost if and only
-  if its cost is some dual value.
-* `TauCeti.isLeast_flowCost_isGreatest_dualValue`: strong duality, the least cost of a feasible
-  assignment is the greatest dual value, attained by a function with values in any additive
+* {forward}`TauCeti.isMinCost_iff_exists_dualValue_eq`: a feasible assignment has minimum cost if
+  and only if its cost is some dual value.
+* {forward}`TauCeti.isLeast_flowCost_isGreatest_dualValue`: strong duality, the least cost of a
+  feasible assignment is the greatest dual value, attained by a function with values in any additive
   subgroup containing the costs.
 
 ## References
 
-* A. Schrijver, *A Course in Combinatorial Optimization*, lecture notes, CWI/UvA, version of
+* A. Schrijver, _A Course in Combinatorial Optimization_, lecture notes, CWI/UvA, version of
   March 23, 2017, §4.6, pp. 70–73 (minimum-cost flows).
 * R. K. Ahuja, T. L. Magnanti, J. B. Orlin, *Network Flows: Theory, Algorithms, and
   Applications*, Prentice Hall, 1993, §9.4 (minimum-cost flow duality).
@@ -54,9 +57,9 @@ variable {V : Type*} [Fintype V] {Q : V → V → Type*} [∀ x y, Fintype (Q x 
 variable {K : Type*} [Ring K] [LinearOrder K] [IsStrictOrderedRing K]
 variable {lo hi c : Assignment Q K} {b : V → K}
 
-/-- **Complementary slackness for a minimum-cost assignment.** If `f` has minimum cost and the
-costs take values in an additive subgroup `H`, then some function `p` on the vertices with values
-in `H` has dual value equal to the cost of `f`. -/
+/-- *Complementary slackness for a minimum-cost assignment.* If {lean}`f` has minimum cost and the
+costs take values in an additive subgroup {lean}`H`, then some function $`p` on the vertices with
+values in {lean}`H` has dual value equal to the cost of {lean}`f`. -/
 theorem IsMinCost.exists_dualValue_eq_flowCost_mem {f : ExcessFlow lo hi b} (hf : IsMinCost c f)
     (H : AddSubgroup K) (hc : ∀ ⦃x y⦄ (e : Q x y), c e ∈ H) :
     ∃ p : V → K, (∀ v, p v ∈ H) ∧ dualValue lo hi c b p = flowCost c f.val := by
@@ -80,10 +83,10 @@ theorem isMinCost_iff_exists_dualValue_eq {f : ExcessFlow lo hi b} :
   obtain ⟨p, -, hp⟩ := hf.exists_dualValue_eq_flowCost_mem ⊤ fun _ _ _ ↦ AddSubgroup.mem_top _
   exact ⟨p, hp⟩
 
-/-- **Strong duality for minimum-cost flows.** If some assignment between `lo` and `hi` has
-excess `b`, then some `m` is both the least cost of such an assignment and the greatest dual value
-of a function on the vertices; and if the costs take values in an additive subgroup `H`, a
-function with values in `H` has dual value `m`. -/
+/-- *Strong duality for minimum-cost flows.* If some assignment between {lean}`lo` and {lean}`hi`
+has excess {lean}`b`, then some $`m` is both the least cost of such an assignment and the greatest
+dual value of a function on the vertices; and if the costs take values in an additive subgroup
+{lean}`H`, a function with values in {lean}`H` has dual value $`m`. -/
 theorem isLeast_flowCost_isGreatest_dualValue (c : Assignment Q K) (H : AddSubgroup K)
     (hc : ∀ ⦃x y⦄ (e : Q x y), c e ∈ H) (hne : Nonempty (ExcessFlow lo hi b)) :
     ∃ m : K, IsLeast (Set.range fun g : ExcessFlow lo hi b ↦ flowCost c g.val) m ∧

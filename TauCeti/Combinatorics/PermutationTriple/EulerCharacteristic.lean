@@ -11,43 +11,47 @@ import TauCeti.GroupTheory.Perm.OrbitCount.FinRotate
 import TauCeti.GroupTheory.Perm.SwapFactors
 import TauCeti.GroupTheory.Perm.SigmaCongr
 import Mathlib.Logic.Equiv.Fin.Rotate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Euler characteristic of a permutation triple
 
-The surface carrying the cover encoded by a degree-`n` permutation triple `t` is glued from `n`
+The surface carrying the cover encoded by a degree-$`n` permutation triple $`t` is glued from $`n`
 faces, and its cells are counted by the cycles of the three components. Its Euler characteristic
 is therefore the integer
 
-`χ(t) = cycleCount σ0 + cycleCount σ1 + cycleCount σinf − n`,
+$`\chi(t) = \operatorname{cycleCount}(\sigma_0) + \operatorname{cycleCount}(\sigma_1) + \operatorname{cycleCount}(\sigma_\infty) - n`,
 
-which this file defines as `TauCeti.PermutationTriple.eulerChar` — combinatorially, without
-constructing the surface. The cycle counts are `TauCeti.orbitCount`, so a fixed point of a
+which this file defines as {forward}`TauCeti.PermutationTriple.eulerChar` — combinatorially, without
+constructing the surface. The cycle counts are {name}`TauCeti.orbitCount`, so a fixed point of a
 component contributes a cycle of its own.
 
 ## Main results
 
-* `TauCeti.PermutationTriple.even_eulerChar`: the Euler characteristic is even, equivalently
-  `2 ∣ 2 - χ(t)`. For connected triples, this is the divisibility needed to define the genus.
-* `TauCeti.PermutationTriple.eulerChar_disjointSum`: the Euler characteristic is additive over
-  `TauCeti.PermutationTriple.disjointSum`, as an Euler characteristic of a disjoint union should
-  be.
-* `TauCeti.PermutationTriple.eulerChar_le_two_mul_card_monodromyOrbits`: the Euler characteristic
-  is at most twice the number of monodromy orbits.
-* `TauCeti.PermutationTriple.IsConnected.eulerChar_le_two`: a connected triple has Euler
+* {forward}`TauCeti.PermutationTriple.even_eulerChar`: the Euler characteristic is even,
+  equivalently $`2 \mid 2 - \chi(t)`. For connected triples, this is the divisibility needed to
+  define the genus.
+* {forward}`TauCeti.PermutationTriple.eulerChar_disjointSum`: the Euler characteristic is additive
+  over {name}`TauCeti.PermutationTriple.disjointSum`, as an Euler characteristic of a disjoint union
+  should be.
+* {forward}`TauCeti.PermutationTriple.eulerChar_le_two_mul_card_monodromyOrbits`: the Euler
+  characteristic is at most twice the number of monodromy orbits.
+* {forward}`TauCeti.PermutationTriple.IsConnected.eulerChar_le_two`: a connected triple has Euler
   characteristic at most two, proved combinatorially from transposition factorizations.
-* `TauCeti.PermutationTriple.genus`: the genus derived from the Euler characteristic, with its
-  integer characterizations for connected triples.
-* `TauCeti.PermutationTriple.eulerChar_smul`,
-  `TauCeti.PermutationTriple.eulerChar_eq_of_equivalent`: it is an invariant of the isomorphism
-  class of a triple, and `TauCeti.PermutationTriple.eulerChar_transport` says it does not depend
-  on the numbering of the sheets either.
-* `TauCeti.PermutationTriple.eulerChar_one`: the trivial `n`-sheeted cover has Euler
-  characteristic `2n`, the `n` spheres it consists of contributing `2` each.
+* {forward}`TauCeti.PermutationTriple.genus`: the genus derived from the Euler characteristic, with
+  its integer characterizations for connected triples.
+* {forward}`TauCeti.PermutationTriple.eulerChar_smul`,
+  {forward}`TauCeti.PermutationTriple.eulerChar_eq_of_equivalent`: it is an invariant of the
+  isomorphism class of a triple, and {forward}`TauCeti.PermutationTriple.eulerChar_transport` says
+  it does not depend on the numbering of the sheets either.
+* {forward}`TauCeti.PermutationTriple.eulerChar_one`: the trivial $`n`-sheeted cover has Euler
+  characteristic $`2n`, the $`n` spheres it consists of contributing $`2` each.
 
 ## References
 
-* S. K. Lando, A. K. Zvonkin, *Graphs on Surfaces and Their Applications*, Encyclopaedia of
+* S. K. Lando, A. K. Zvonkin, _Graphs on Surfaces and Their Applications_, Encyclopaedia of
   Mathematical Sciences 141, Springer 2004, Proposition 1.5.3.
 -/
 
@@ -98,7 +102,7 @@ theorem eulerChar_transport (e : Fin n ≃ Fin m) (t : PermutationTriple n) :
   rw [eulerChar_def, eulerChar_def]
   simp [Equiv.permCongrHom_coe]
 
-/-- The trivial `n`-sheeted cover is a disjoint union of `n` spheres. -/
+/-- The trivial {lean}`n`-sheeted cover is a disjoint union of {lean}`n` spheres. -/
 @[simp]
 theorem eulerChar_one : (1 : PermutationTriple n).eulerChar = 2 * n := by
   rw [eulerChar_def]
@@ -122,7 +126,7 @@ theorem even_eulerChar (t : PermutationTriple n) : Even t.eulerChar := by
   rw [eulerChar_def]
   omega
 
-/-- Two divides `2 - χ` for every permutation triple. For connected triples, this is the
+/-- Two divides $`2 - \chi` for every permutation triple. For connected triples, this is the
 divisibility needed to define the genus. -/
 theorem two_dvd_two_sub_eulerChar (t : PermutationTriple n) : (2 : ℤ) ∣ 2 - t.eulerChar := by
   obtain ⟨k, hk⟩ := even_eulerChar t
@@ -130,10 +134,11 @@ theorem two_dvd_two_sub_eulerChar (t : PermutationTriple n) : (2 : ℤ) ∣ 2 - 
 
 /-! ### The Euler bound and genus -/
 
-/-- The Euler characteristic of a permutation triple is at most twice the number of orbits of
-its monodromy group. For a connected triple the orbit quotient has one element, recovering
-`TauCeti.PermutationTriple.IsConnected.eulerChar_le_two`. This is the Euler bound
-`Equiv.Perm.orbitCount_add_orbitCount_add_orbitCount_mul_le` for the pair `t.σ0`, `t.σ1`. -/
+/-- The Euler characteristic of a permutation triple is at most twice the number of orbits of its
+monodromy group. For a connected triple the orbit quotient has one element, recovering
+{forward}`TauCeti.PermutationTriple.IsConnected.eulerChar_le_two`. This is the Euler bound
+{name}`Equiv.Perm.orbitCount_add_orbitCount_add_orbitCount_mul_le` for the pair {lean}`t.σ0`,
+{lean}`t.σ1`. -/
 theorem eulerChar_le_two_mul_card_monodromyOrbits (t : PermutationTriple n) :
     t.eulerChar ≤
       2 * Nat.card (MulAction.orbitRel.Quotient t.monodromyGroup (Fin n)) := by
@@ -145,7 +150,7 @@ theorem eulerChar_le_two_mul_card_monodromyOrbits (t : PermutationTriple n) :
 
 /-- The Euler characteristic of a connected permutation triple is at most two. This is the
 combinatorial Euler bound; it is what makes the genus
-`TauCeti.PermutationTriple.genus` of a connected triple a genuine natural number. -/
+{forward}`TauCeti.PermutationTriple.genus` of a connected triple a genuine natural number. -/
 theorem IsConnected.eulerChar_le_two {t : PermutationTriple n} (ht : t.IsConnected) :
     t.eulerChar ≤ 2 := by
   let _ : Nonempty (Fin n) := Fin.pos_iff_nonempty.mp (Nat.pos_of_ne_zero ht.ne_zero)
@@ -156,16 +161,17 @@ theorem IsConnected.eulerChar_le_two {t : PermutationTriple n} (ht : t.IsConnect
   rw [horbit] at hbound
   omega
 
-/-- The genus of a permutation triple, defined by the Euler-characteristic formula. For a
-connected triple, `TauCeti.PermutationTriple.IsConnected.natCast_genus` identifies this natural
-number with the integer quotient `(2 - χ) / 2`, and
-`TauCeti.PermutationTriple.IsConnected.two_sub_two_mul_genus` makes the `Int.toNat` junk-free.
+/-- The genus of a permutation triple, defined by the Euler-characteristic formula. For a connected
+triple, {forward}`TauCeti.PermutationTriple.IsConnected.natCast_genus` identifies this natural
+number with the integer quotient $`(2 - \chi) / 2`, and
+{forward}`TauCeti.PermutationTriple.IsConnected.two_sub_two_mul_genus` makes the {name}`Int.toNat`
+junk-free.
 
-Connectedness is what gives the number its geometric meaning: the surface of a triple with `c`
-monodromy orbits has total genus `c - χ / 2`, which this formula computes only when `c = 1`, so
+Connectedness is what gives the number its geometric meaning: the surface of a triple with $`c`
+monodromy orbits has total genus $`c - \chi / 2`, which this formula computes only when $`c = 1`, so
 on a disconnected triple the truncation returns a junk value and not a genus. Accordingly every
 statement below that reads the genus geometrically assumes
-`TauCeti.PermutationTriple.IsConnected`. -/
+{name}`TauCeti.PermutationTriple.IsConnected`. -/
 noncomputable def genus (t : PermutationTriple n) : ℕ := ((2 - t.eulerChar) / 2).toNat
 
 /-- The defining formula for the genus. -/
@@ -196,7 +202,7 @@ theorem genus_of_degree_one (t : PermutationTriple 1) : t.genus = 0 := by
   norm_num
 
 /-- For a connected triple, coercing its genus back to the integers recovers the exact quotient
-`(2 - χ) / 2`; the connected Euler bound supplies its nonnegativity. -/
+$`(2 - \chi) / 2`; the connected Euler bound supplies its nonnegativity. -/
 theorem IsConnected.natCast_genus {t : PermutationTriple n} (ht : t.IsConnected) :
     (t.genus : ℤ) = (2 - t.eulerChar) / 2 := by
   rw [genus_def, Int.natCast_toNat_eq_self]
@@ -204,7 +210,7 @@ theorem IsConnected.natCast_genus {t : PermutationTriple n} (ht : t.IsConnected)
   have hnonneg : 0 ≤ 2 - t.eulerChar := by omega
   exact Int.ediv_nonneg hnonneg (by norm_num)
 
-/-- The Euler characteristic of a connected permutation triple is `2 - 2g`. -/
+/-- The Euler characteristic of a connected permutation triple is $`2 - 2g`. -/
 theorem IsConnected.two_sub_two_mul_genus {t : PermutationTriple n} (ht : t.IsConnected) :
     2 - 2 * (t.genus : ℤ) = t.eulerChar := by
   have hdiv := Int.ediv_mul_cancel (two_dvd_two_sub_eulerChar t)
@@ -262,7 +268,7 @@ end IndexedDisjointSum
 
 /-! ### Worked examples
 
-The monodromy of `z ↦ z ^ 3`, and a disjoint union of two trivial covers. -/
+The monodromy of $`z \mapsto z^3`, and a disjoint union of two trivial covers. -/
 
 example : (ofTwo (finRotate 3) 1).eulerChar = 2 := by
   have h0 : (finRotate 3).partition.parts = {3} := parts_partition_finRotate (by norm_num)

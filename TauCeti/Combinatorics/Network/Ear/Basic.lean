@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Combinatorics.Network.Subnetwork
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Directed ear decompositions
@@ -16,16 +19,19 @@ its internal vertices and all its arrows are new. A closed directed ear is a dir
 meets the current subnetwork only at its base vertex and likewise uses only new arrows. Loops are
 therefore closed ears of length one.
 
-The subnetwork of a walk consists of exactly its visited vertices and traversed arrows. Adjoining
-an ear takes its union with the current subnetwork and strictly enlarges it. A directed ear
+The subnetwork of a walk consists of exactly its visited vertices and traversed arrows. Adjoining an
+ear takes its union with the current subnetwork and strictly enlarges it. A directed ear
 decomposition records every prefix subnetwork, the ear adjoined at each successor stage, and its
-initial and final subnetworks. Prefixes are again decompositions, `Network.EarDecomposition.snoc`
-appends one more ear, `Network.EarDecomposition.ofIsCycle` packages a single directed cycle, and
-the ears of any decomposition partition the arrow set of the decomposed subnetwork.
+initial and final subnetworks. Prefixes are again decompositions,
+{forward (full := TauCeti.Network.EarDecomposition.snoc)}`Network.EarDecomposition.snoc` appends one
+more ear,
+{forward (full := TauCeti.Network.EarDecomposition.ofIsCycle)}`Network.EarDecomposition.ofIsCycle`
+packages a single directed cycle, and the ears of any decomposition partition the arrow set of the
+decomposed subnetwork.
 
 ## References
 
-* J. Bang-Jensen and G. Gutin, *Digraphs: Theory, Algorithms and Applications*, Section 5.3.
+* J. Bang-Jensen and G. Gutin, _Digraphs: Theory, Algorithms and Applications_, Section 5.3.
 -/
 
 public section
@@ -117,7 +123,7 @@ theorem arrows_ne_nil (P : OpenEar S) : P.walk.arrows ≠ [] :=
 theorem length_pos (P : OpenEar S) : 0 < P.walk.length :=
   Nat.pos_of_ne_zero fun h ↦ P.arrows_ne_nil (ArrowWalk.arrows_eq_nil_iff.2 h)
 
-/-- An unused arrow between two distinct vertices of `S` forms a single-arrow open ear. -/
+/-- An unused arrow between two distinct vertices of {lean}`S` forms a single-arrow open ear. -/
 def ofArrow {u v : V} (e : N.Hom u v) (hu : u ∈ S.vertexSet) (hv : v ∈ S.vertexSet)
     (huv : u ≠ v) (he : (⟨u, v, e⟩ : Σ x y, N.Hom x y) ∉ S.arrowSet) : OpenEar S where
   source := u
@@ -225,7 +231,7 @@ theorem arrows_ne_nil (P : ClosedEar S) : P.walk.arrows ≠ [] :=
 theorem length_pos (P : ClosedEar S) : 0 < P.walk.length :=
   Nat.pos_of_ne_zero fun h ↦ P.arrows_ne_nil (ArrowWalk.arrows_eq_nil_iff.2 h)
 
-/-- An unused loop at a vertex of `S` forms a closed ear of length one. -/
+/-- An unused loop at a vertex of {lean}`S` forms a closed ear of length one. -/
 def ofLoop {u : V} (e : N.Hom u u) (hu : u ∈ S.vertexSet)
     (he : (⟨u, u, e⟩ : Σ x y, N.Hom x y) ∉ S.arrowSet) : ClosedEar S where
   base := u
@@ -262,7 +268,8 @@ theorem ofLoop_walk_toSubnetwork {u : V} (e : N.Hom u u) (hu : u ∈ S.vertexSet
     (ofLoop e hu he).walk.toSubnetwork = ((ArrowWalk.nil u).cons e).toSubnetwork :=
   (rfl)
 
-/-- Any directed cycle `c` at `v₀` is a closed ear over `N.singletonSubnetwork v₀`. -/
+/-- Any directed cycle {lean}`c` at {lean}`v₀` is a closed ear over
+{lean}`N.singletonSubnetwork v₀`. -/
 def ofIsCycle {v₀ : V} {c : ArrowWalk N.Hom v₀ v₀} (hc : c.IsCycle) :
     ClosedEar (N.singletonSubnetwork v₀) where
   base := v₀
@@ -336,8 +343,8 @@ theorem source_mem (P : Ear S) : P.toWalk.1 ∈ S.vertexSet := by
     cases P
     simpa only [toWalk_closed, ClosedEar.toWalk_mk] using ‹_ ∈ S.vertexSet›
 
-/-- Ears over `S` are determined by their endpoint-indexed walk; distinctness vs. equality of the
-walk's endpoints distinguishes open ears from closed ears. -/
+/-- Ears over {lean}`S` are determined by their endpoint-indexed walk; distinctness vs. equality of
+the walk's endpoints distinguishes open ears from closed ears. -/
 @[ext]
 theorem ext {P Q : Ear S} (hwalk : P.toWalk = Q.toWalk) : P = Q := by
   rcases P with ⟨s₁, t₁, w₁, _, _, _, hne₁, _, _⟩ | ⟨b₁, w₁, _, _, _, _⟩ <;>
@@ -505,8 +512,9 @@ theorem ClosedEar.ofIsCycle_adjoin {v₀ : V} {c : ArrowWalk N.Hom v₀ v₀} (h
   rw [Ear.adjoin_def, Ear.toSubnetwork_closed, ClosedEar.ofIsCycle_walk_toSubnetwork]
   exact sup_eq_right.2 (Subnetwork.le_def.2 ⟨by simp, by simp⟩)
 
-/-- A finite directed ear decomposition of the subnetwork `T`. It starts at one vertex and records
-the subnetwork after every prefix, together with the ear adjoined at each successor stage. -/
+/-- A finite directed ear decomposition of the subnetwork {lean}`T`. It starts at one vertex and
+records the subnetwork after every prefix, together with the ear adjoined at each successor stage.
+-/
 structure EarDecomposition (T : N.Subnetwork) where
   /-- The number of ears. -/
   length : ℕ
@@ -540,7 +548,7 @@ theorem ext {D E : EarDecomposition T} (hlength : D.length = E.length)
   cases hear
   rfl
 
-/-- The kind (open or closed) of the `i`-th ear in a decomposition. -/
+/-- The kind (open or closed) of the {lean}`i`-th ear in a decomposition. -/
 def kindAt (D : EarDecomposition T) (i : Fin D.length) : EarKind :=
   (D.ear i).kind
 
@@ -548,7 +556,7 @@ theorem kindAt_def (D : EarDecomposition T) (i : Fin D.length) :
     D.kindAt i = (D.ear i).kind :=
   (rfl)
 
-/-- The endpoint-indexed walk of the `i`-th ear in a decomposition. -/
+/-- The endpoint-indexed walk of the {lean}`i`-th ear in a decomposition. -/
 def walkAt (D : EarDecomposition T) (i : Fin D.length) : Σ s t : V, ArrowWalk N.Hom s t :=
   (D.ear i).toWalk
 
@@ -640,7 +648,7 @@ theorem copy_walkAt {U : N.Subnetwork} (D : EarDecomposition T) (h : T = U) (i :
     (D.copy h).walkAt i = D.walkAt i :=
   (rfl)
 
-/-- The decomposition with no ears whose sole stage is the singleton subnetwork at `x`. -/
+/-- The decomposition with no ears whose sole stage is the singleton subnetwork at {lean}`x`. -/
 @[expose]
 def singleton (x : V) : EarDecomposition (N.singletonSubnetwork x) where
   length := 0
@@ -724,8 +732,11 @@ theorem stage_induction (D : EarDecomposition T) (P : N.Subnetwork → Prop)
 
 /-- Append one ear to the end of a directed ear decomposition.
 
-This follows the undirected constructors `TauCeti.SimpleGraph.EarDecomposition.snoc` and
-`TauCeti.Graph.EarDecomposition.snoc`. -/
+This follows the undirected constructors
+{name (scope := "TauCeti.Combinatorics.SimpleGraph.Connectivity.Ear.Basic")}`TauCeti.SimpleGraph.EarDecomposition.snoc`
+and
+{name (scope := "TauCeti.Combinatorics.Graph.Connectivity.Ear.Basic")}`TauCeti.Graph.EarDecomposition.snoc`.
+-/
 @[expose]
 def snoc (D : EarDecomposition T) (P : Ear T) : EarDecomposition P.adjoin where
   length := D.length + 1
@@ -803,12 +814,13 @@ theorem snoc_walkAt_last (D : EarDecomposition T) (P : Ear T) :
     (D.snoc P).walkAt (Fin.last D.length) = P.toWalk := by
   simp [snoc, walkAt]
 
-/-- Stage `(⟨0, h⟩ : Fin D.length).castSucc` is the singleton subnetwork at `initialVertex`. -/
+/-- Stage {lean}`(⟨0, h⟩ : Fin D.length).castSucc` is the singleton subnetwork at
+{name}`initialVertex`. -/
 theorem stage_zero_castSucc (D : EarDecomposition T) (h : 0 < D.length) :
     D.stage (⟨0, h⟩ : Fin D.length).castSucc = N.singletonSubnetwork D.initialVertex :=
   (congrArg D.stage (Fin.ext rfl)).trans D.stage_zero
 
-/-- Every vertex of stage `0` is the initial vertex. -/
+/-- Every vertex of stage $`0` is the initial vertex. -/
 theorem eq_initialVertex_of_mem_stage_zero (D : EarDecomposition T) {x : V}
     (hx : x ∈ (D.stage 0).vertexSet) : x = D.initialVertex := by
   simpa [D.stage_zero] using hx
@@ -828,7 +840,7 @@ theorem initialVertex_mem (D : EarDecomposition T) : D.initialVertex ∈ T.verte
 theorem vertexSet_nonempty (D : EarDecomposition T) : T.vertexSet.Nonempty :=
   ⟨D.initialVertex, D.initialVertex_mem⟩
 
-/-- The first `k` ears, as an ear decomposition of the `k`-th stage. -/
+/-- The first {lean}`k` ears, as an ear decomposition of the {lean}`k`-th stage. -/
 @[expose]
 def prefixDecomposition (D : EarDecomposition T) (k : Fin (D.length + 1)) :
     EarDecomposition (D.stage k) where
@@ -883,8 +895,8 @@ theorem prefixDecomposition_walkAt (D : EarDecomposition T) (k : Fin (D.length +
 
 /-! ### Vertex and arrow sets, disjointness, and cycle decompositions -/
 
-/-- The vertex set at stage `j` consists of the initial vertex together with the vertices visited
-by the first `j` ears. -/
+/-- The vertex set at stage {lean}`j` consists of the initial vertex together with the vertices
+visited by the first {lean}`j` ears. -/
 theorem stage_vertexSet_eq_insert_iUnion (D : EarDecomposition T) (j : Fin (D.length + 1)) :
     (D.stage j).vertexSet =
       insert D.initialVertex (⋃ (i : Fin D.length) (_ : i.val < j.val),
@@ -918,7 +930,7 @@ theorem vertexSet_eq_insert_iUnion (D : EarDecomposition T) :
   ext x
   simp
 
-/-- The arrow set at stage `j` is the union of the arrow sets of the first `j` ears. -/
+/-- The arrow set at stage {lean}`j` is the union of the arrow sets of the first {lean}`j` ears. -/
 theorem stage_arrowSet_eq_iUnion (D : EarDecomposition T) (j : Fin (D.length + 1)) :
     (D.stage j).arrowSet =
       ⋃ (i : Fin D.length) (_ : i.val < j.val), (D.ear i).toSubnetwork.arrowSet := by
@@ -960,7 +972,7 @@ theorem pairwise_disjoint_ear_arrowSet (D : EarDecomposition T) :
   fun _ _ hij ↦ (Ne.lt_or_gt hij).elim D.disjoint_ear_arrowSet_of_lt
     fun hji ↦ (D.disjoint_ear_arrowSet_of_lt hji).symm
 
-/-- Every arrow of `T` belongs to a unique ear of any ear decomposition of `T`. -/
+/-- Every arrow of {lean}`T` belongs to a unique ear of any ear decomposition of {lean}`T`. -/
 theorem existsUnique_ear_of_mem_arrowSet (D : EarDecomposition T) {a : Σ x y, N.Hom x y}
     (ha : a ∈ T.arrowSet) :
     ∃! i : Fin D.length, a ∈ (D.ear i).toSubnetwork.arrowSet := by
@@ -970,7 +982,8 @@ theorem existsUnique_ear_of_mem_arrowSet (D : EarDecomposition T) {a : Σ x y, N
   by_contra hji
   exact (D.pairwise_disjoint_ear_arrowSet hji).le_bot ⟨hj, hi⟩
 
-/-- Every arrow of the ambient network belongs to a unique ear of an ear decomposition of `⊤`. -/
+/-- Every arrow of the ambient network belongs to a unique ear of an ear decomposition of
+{lean}`(⊤ : N.Subnetwork)`. -/
 theorem existsUnique_ear (D : EarDecomposition (⊤ : N.Subnetwork)) (a : Σ x y, N.Hom x y) :
     ∃! i : Fin D.length, a ∈ (D.ear i).toSubnetwork.arrowSet :=
   D.existsUnique_ear_of_mem_arrowSet (by simp)
@@ -996,18 +1009,20 @@ theorem length_eq_zero_iff (D : EarDecomposition (⊤ : N.Subnetwork)) :
     obtain ⟨a, _⟩ := (D.ear ⟨0, Nat.pos_of_ne_zero hne⟩).nonempty_toSubnetwork_arrowSet
     exact hE.false a
 
-/-- If a network has at least one arrow, every ear decomposition of `⊤` has at least one ear. -/
+/-- If a network has at least one arrow, every ear decomposition of {lean}`(⊤ : N.Subnetwork)` has
+at least one ear. -/
 theorem length_pos_of_arrow (D : EarDecomposition (⊤ : N.Subnetwork)) {x y : V} (e : N.Hom x y) :
     0 < D.length :=
   Nat.pos_of_ne_zero fun h0 ↦ (D.length_eq_zero_iff.1 h0).2.false ⟨x, y, e⟩
 
-/-- On a nontrivial vertex type, every ear decomposition of `⊤` has at least one ear. -/
+/-- On a nontrivial vertex type, every ear decomposition of {lean}`(⊤ : N.Subnetwork)` has at least
+one ear. -/
 theorem length_pos_of_nontrivial [Nontrivial V] (D : EarDecomposition (⊤ : N.Subnetwork)) :
     0 < D.length :=
   Nat.pos_of_ne_zero fun h0 ↦ not_subsingleton V (D.length_eq_zero_iff.1 h0).1
 
-/-- In any positive-length ear decomposition, ear `0` is a closed ear based at `initialVertex` and
-stage `1` is the cycle subnetwork traced by its walk. -/
+/-- In any positive-length ear decomposition, ear $`0` is a closed ear based at
+{name}`initialVertex` and stage $`1` is the cycle subnetwork traced by its walk. -/
 theorem exists_closedEar_zero (D : EarDecomposition T) (h : 0 < D.length) :
     ∃ C : ClosedEar (D.stage (⟨0, h⟩ : Fin D.length).castSucc),
       D.ear ⟨0, h⟩ = .closed C ∧ C.base = D.initialVertex ∧
@@ -1038,7 +1053,7 @@ theorem kindAt_zero_eq_closed (D : EarDecomposition T) (h : 0 < D.length) :
   rw [D.kindAt_def, hC]
   exact Ear.kind_closed C
 
-/-- The one-ear decomposition of the subnetwork traced by a directed cycle `c`. -/
+/-- The one-ear decomposition of the subnetwork traced by a directed cycle {lean}`c`. -/
 def ofIsCycle {v₀ : V} {c : ArrowWalk N.Hom v₀ v₀} (hc : c.IsCycle) :
     EarDecomposition c.toSubnetwork :=
   ((singleton (N := N) v₀).snoc (.closed (.ofIsCycle hc))).copy

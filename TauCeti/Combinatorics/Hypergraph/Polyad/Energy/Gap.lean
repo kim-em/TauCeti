@@ -34,7 +34,8 @@ for every color and $`\eta + \theta \le \delta^2`, then $`H` is $`(\delta, r)`-t
 $`P`.
 
 More generally, for any assignment $`\pi : \operatorname{Polyad3}(T) \to \operatorname{Polyad3}(S)`
-of coarse parents, triples in the set `M = {x | Polyad3.ofTriple S x ≠ π (Polyad3.ofTriple T x)}`
+of coarse parents, triples in the set
+$`M = \{x \mid \operatorname{Polyad3.ofTriple}(S, x) \ne \pi(\operatorname{Polyad3.ofTriple}(T, x))\}`
 account for all discrepancies between $`\operatorname{support}(P)` and the fine supports
 $`\operatorname{support}(Q)` with $`\pi Q = P`, and the fine densities may be compared against any
 reference target $`a : \kappa \to \mathbb{R}` (such as the coarse densities of another coloring
@@ -165,10 +166,11 @@ private theorem le_one_of_nonneg_le_mul_card_support {P : Polyad3 S} (hPpos : P.
 
 open Classical in
 /-- *Top regularity over a coarse polyad along a polyad map.* Let {lean}`π : Polyad3 T → Polyad3 S`
-assign coarse parents, and let `M = {x | Polyad3.ofTriple S x ≠ π (Polyad3.ofTriple T x)}`. Suppose
-that for every top color {lean}`c`, the irregular fine children $`\pi Q = P`, the support-weighted
-density deviations from {lean}`H.relativeDensity c P`, and the moved triples in those children and
-in {lean}`P.support` together cost at most $`\theta |P|`. If $`0 \le \eta`, $`0 < \delta`, and
+assign coarse parents, and let $`M` be the set
+{lean}`{x | Polyad3.ofTriple S x ≠ π (Polyad3.ofTriple T x)}`. Suppose that for every top color
+{lean}`c`, the irregular fine children $`\pi Q = P`, the support-weighted density
+deviations from {lean}`H.relativeDensity c P`, and the moved triples in those children and in
+{lean}`P.support` together cost at most $`\theta |P|`. If $`0 \le \eta`, $`0 < \delta`, and
 $`\eta + \theta \le \delta^2`, then {lean}`H` is $`(\delta, r)`-top-regular over {lean}`P`. -/
 theorem isTopRegularOverPolyad_of_sum_polyadMap_le [Fintype κ₂']
     (π : Polyad3 T → Polyad3 S) {P : Polyad3 S}

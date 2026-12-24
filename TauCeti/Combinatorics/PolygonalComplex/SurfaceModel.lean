@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Combinatorics.PolygonalComplex.Basic
 public import Mathlib.Data.Set.Card
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polygonal surface models
@@ -17,34 +20,37 @@ a finite interval. Its realization is then a compact connected surface, possibly
 this file works only with the combinatorial incidence data and uses no topology.
 
 The local link condition has global consequences for the incidence of faces and edges. Since the
-degree of a germ `e` in its link counts the face sides along `e` or its reverse, every geometric
-edge lies on one or two face sides (`SurfaceModel.sideCount_rev_add_sideCount_eq_one_or_two`).
+degree of a germ $`e` in its link counts the face sides along $`e` or its reverse, every geometric
+edge lies on one or two face sides
+({forward (full := TauCeti.SurfaceModel.sideCount_rev_add_sideCount_eq_one_or_two)}`SurfaceModel.sideCount_rev_add_sideCount_eq_one_or_two`).
 The darts whose edge lies on a single face side are the boundary darts
-(`SurfaceModel.boundaryDarts`), and they are exactly the germs of degree one in the links.
-Consequently every vertex meeting the boundary has exactly two boundary germs, the two ends of
-its interval link (`SurfaceModel.ncard_boundaryGerms_eq_two`). Finiteness of the faces also gives
-finiteness of the darts and of the vertices, since each of them occurs on a face.
+({forward (full := TauCeti.SurfaceModel.boundaryDarts)}`SurfaceModel.boundaryDarts`), and they are
+exactly the germs of degree one in the links. Consequently every vertex meeting the boundary has
+exactly two boundary germs, the two ends of its interval link
+({forward (full := TauCeti.SurfaceModel.ncard_boundaryGerms_eq_two)}`SurfaceModel.ncard_boundaryGerms_eq_two`).
+Finiteness of the faces also gives finiteness of the darts and of the vertices, since each of them
+occurs on a face.
 
 ## Main definitions
 
-* `TauCeti.SurfaceModel`: a finite connected polygonal complex with surface links.
-* `TauCeti.SurfaceModel.boundaryDarts`: the darts whose edge lies on exactly one face side.
-* `TauCeti.SurfaceModel.boundaryGerms`: the boundary darts starting at a vertex.
+* {forward}`TauCeti.SurfaceModel`: a finite connected polygonal complex with surface links.
+* {forward}`TauCeti.SurfaceModel.boundaryDarts`: the darts whose edge lies on exactly one face side.
+* {forward}`TauCeti.SurfaceModel.boundaryGerms`: the boundary darts starting at a vertex.
 
 ## Main results
 
-* `TauCeti.SurfaceModel.sideCount_rev_add_sideCount_eq_one_or_two`: every geometric edge lies on
-  one or two face sides.
-* `TauCeti.SurfaceModel.notMem_boundaryDarts_iff`: an edge not on the boundary lies on exactly two
-  face sides.
-* `TauCeti.SurfaceModel.linkDegree_eq_one_iff_mem_boundaryDarts`: boundary darts are the germs of
-  degree one.
-* `TauCeti.SurfaceModel.ncard_boundaryGerms_eq_two`: every boundary vertex has exactly two
+* {forward}`TauCeti.SurfaceModel.sideCount_rev_add_sideCount_eq_one_or_two`: every geometric edge
+  lies on one or two face sides.
+* {forward}`TauCeti.SurfaceModel.notMem_boundaryDarts_iff`: an edge not on the boundary lies on
+  exactly two face sides.
+* {forward}`TauCeti.SurfaceModel.linkDegree_eq_one_iff_mem_boundaryDarts`: boundary darts are the
+  germs of degree one.
+* {forward}`TauCeti.SurfaceModel.ncard_boundaryGerms_eq_two`: every boundary vertex has exactly two
   boundary germs.
 
 ## References
 
-* J. Gallier, D. Xu, *A Guide to the Classification Theorem for Compact Surfaces*, Springer, 2013,
+* J. Gallier, D. Xu, _A Guide to the Classification Theorem for Compact Surfaces_, Springer, 2013,
   Chapter 6, Definitions 6.1, 6.2 and 6.4.
 -/
 
@@ -56,8 +62,8 @@ namespace TauCeti
 
 /-- A polygonal surface model: a polygonal complex with finitely many faces whose one-skeleton is
 nonempty and connected, and in which the link of every vertex is a finite circle or a finite
-interval. The vertices and darts are then finite as well (`SurfaceModel.instFiniteE`,
-`SurfaceModel.instFiniteV`). -/
+interval. The vertices and darts are then finite as well ({forward}`SurfaceModel.instFiniteE`,
+{forward}`SurfaceModel.instFiniteV`). -/
 structure SurfaceModel extends PolygonalComplex.{u, v, w} where
   /-- There are finitely many faces. -/
   [finite_face : Finite Face]
@@ -148,7 +154,7 @@ theorem linkDegree_eq_two_iff_notMem_boundaryDarts {e : S.graph.E} :
     S.linkDegree e = 2 ↔ e ∉ S.boundaryDarts := by
   rw [notMem_boundaryDarts_iff, S.linkDegree_eq_sideCount_rev_add_sideCount]
 
-/-- The boundary germs at a vertex `v`: the boundary darts starting at `v`. -/
+/-- The boundary germs at a vertex {lean}`v`: the boundary darts starting at {lean}`v`. -/
 def boundaryGerms (v : S.graph.V) : Set S.graph.E := {e ∈ S.boundaryDarts | S.graph.src e = v}
 
 variable {S} in

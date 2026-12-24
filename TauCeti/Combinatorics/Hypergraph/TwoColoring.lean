@@ -11,36 +11,41 @@ import Mathlib.Analysis.Complex.ExponentialBounds
 import TauCeti.Data.Finset.Card
 import TauCeti.Probability.ProductMeasure
 import TauCeti.Probability.LovaszLocalLemma.VariableModel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Two-colourings of hypergraphs with few overlapping edges
 
-A finite hypergraph `H : Finset (Finset V)` has *property B* when some two-colouring
-`c : V → Bool` of its vertices leaves no edge monochromatic, that is, takes both values on every
-edge. This file proves the classical sufficient condition of Erdős and Lovász: if every edge has
-at least `k` vertices and meets at most `d` other edges, and `e · (d + 1) · 2 ≤ 2 ^ k`, then `H`
-has property B. In particular every hypergraph whose edges have exactly `k ≥ 9` vertices and whose
-vertices each lie in at most `k` edges has property B.
+A finite hypergraph {forward_lean}`(H : Finset (Finset V))` has _property B_ when some two-colouring
+{forward_lean}`(c : V → Bool)` of its vertices leaves no edge monochromatic, that is, takes both
+values on every edge. This file proves the classical sufficient condition of Erdős and Lovász: if
+every edge has at least $`k` vertices and meets at most $`d` other edges, and
+$`e \cdot (d + 1) \cdot 2 \le 2^k`, then $`H` has property B. In particular every hypergraph whose
+edges have exactly $`k \ge 9` vertices and whose vertices each lie in at most $`k` edges has
+property B.
 
 The proof is probabilistic: colour the vertices by independent fair coins. The event that an edge
-with `m` vertices is monochromatic has probability at most `2 · 2⁻ᵐ` and is determined by the
-coins on that edge, so the variable-sharing digraph of the edges is a dependency digraph for these
-events, and the symmetric Lovász local lemma shows that with positive probability no edge is
-monochromatic. The coins are indexed by all of `V`, through the product measure
-`MeasureTheory.Measure.infinitePi`, so `V` need not be finite.
+with $`m` vertices is monochromatic has probability at most $`2 \cdot 2^{-m}` and is determined by
+the coins on that edge, so the variable-sharing digraph of the edges is a dependency digraph for
+these events, and the symmetric Lovász local lemma shows that with positive probability no edge is
+monochromatic. The coins are indexed by all of $`V`, through the product measure
+{name}`MeasureTheory.Measure.infinitePi`, so $`V` need not be finite.
 
 ## Main results
 
-* `TauCeti.exists_two_coloring_of_card_nbhd_le`: property B for hypergraphs whose edges have at
-  least `k` vertices and meet at most `d` other edges, when `e · (d + 1) · 2 ≤ 2 ^ k`.
-* `TauCeti.exists_two_coloring_of_card_edges_le`: property B for hypergraphs whose edges have
-  exactly `k ≥ 9` vertices and whose vertices lie in at most `k` edges.
+* {forward}`TauCeti.exists_two_coloring_of_card_nbhd_le`: property B for hypergraphs whose edges
+  have at least $`k` vertices and meet at most $`d` other edges, when
+  $`e \cdot (d + 1) \cdot 2 \le 2^k`.
+* {forward}`TauCeti.exists_two_coloring_of_card_edges_le`: property B for hypergraphs whose edges
+  have exactly $`k \ge 9` vertices and whose vertices lie in at most $`k` edges.
 
 ## References
 
 * P. Erdős and L. Lovász, *Problems and results on 3-chromatic hypergraphs and some related
   questions*, in Infinite and Finite Sets, Colloq. Math. Soc. János Bolyai 10 (1975).
-* Yufei Zhao, *Probabilistic Methods in Combinatorics*, MIT 18.226 lecture notes (2022),
+* Yufei Zhao, _Probabilistic Methods in Combinatorics_, MIT 18.226 lecture notes (2022),
   Theorem 6.2.1 and Corollary 6.2.2.
 -/
 
@@ -54,10 +59,10 @@ variable {V : Type*}
 
 variable [DecidableEq V] {H : Finset (Finset V)} {k d : ℕ}
 
-/-- **Property B under a local condition** (Erdős–Lovász). If every edge of a finite hypergraph
-`H` has at least `k` vertices, every edge meets at most `d` other edges of `H`, and
-`e · (d + 1) · 2 ≤ 2 ^ k`, then some two-colouring of the vertices takes both values on every
-edge. -/
+/-- *Property B under a local condition* (Erdős–Lovász). If every edge of a finite hypergraph
+{lean}`H` has at least {lean}`k` vertices, every edge meets at most {lean}`d` other edges of
+{lean}`H`, and $`e \cdot (d + 1) \cdot 2 \le 2^k`, then some two-colouring of the vertices takes
+both values on every edge. -/
 theorem exists_two_coloring_of_card_nbhd_le (hk : ∀ e ∈ H, k ≤ #e)
     (hd : ∀ e ∈ H, #{f ∈ H | f ≠ e ∧ ¬Disjoint e f} ≤ d)
     (h : Real.exp 1 * (d + 1) * 2 ≤ 2 ^ k) :
@@ -104,7 +109,7 @@ theorem exists_two_coloring_of_card_nbhd_le (hk : ∀ e ∈ H, k ≤ #e)
   · by_contra! hmono
     exact hce ⟨c u, fun v hv => (hmono u hu v hv).symm⟩
 
-/-- Numerical step for regular hypergraphs: `(k (k - 1) + 1) · 6 ≤ 2 ^ k` for `k ≥ 9`. -/
+/-- Numerical step for regular hypergraphs: $`(k (k - 1) + 1) \cdot 6 \le 2^k` for $`k \ge 9`. -/
 private lemma mul_sub_one_add_one_mul_six_le_two_pow (hk : 9 ≤ k) :
     (k * (k - 1) + 1) * 6 ≤ 2 ^ k := by
   induction k, hk using Nat.le_induction with
@@ -115,9 +120,9 @@ private lemma mul_sub_one_add_one_mul_six_le_two_pow (hk : 9 ≤ k) :
     rw [show 9 + m - 1 = 8 + m by omega] at ih
     nlinarith
 
-/-- **Property B for regular hypergraphs.** If every edge of a finite hypergraph `H` has exactly
-`k ≥ 9` vertices and every vertex lies in at most `k` edges of `H`, then some two-colouring of the
-vertices takes both values on every edge. -/
+/-- *Property B for regular hypergraphs.* If every edge of a finite hypergraph {lean}`H` has exactly
+$`k \ge 9` vertices and every vertex lies in at most {lean}`k` edges of {lean}`H`, then some
+two-colouring of the vertices takes both values on every edge. -/
 theorem exists_two_coloring_of_card_edges_le (hk9 : 9 ≤ k) (hk : ∀ e ∈ H, #e = k)
     (hdeg : ∀ v, #{e ∈ H | v ∈ e} ≤ k) :
     ∃ c : V → Bool, ∀ e ∈ H, ∃ u ∈ e, ∃ v ∈ e, c u ≠ c v := by

@@ -9,20 +9,23 @@ public import TauCeti.Combinatorics.PermutationTriple.Orders.Basic
 public import TauCeti.Combinatorics.PermutationTriple.ComputedInvariants
 public import TauCeti.Combinatorics.PermutationTriple.Enumeration
 import TauCeti.Combinatorics.PermutationTriple.Examples
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Enumerating connected triples with exact orders
 
-The necessary degree and partition bounds on a triangle-group representation do not decide
-whether all three generators can have prescribed exact orders. A finite search does:
-`connectedTriplesWithExactOrders n a b c` lists every connected degree-`n` permutation triple
-whose component orders are exactly `(a, b, c)`. It uses the executable cycle decomposition,
-and its membership and nonemptiness lemmas identify the result with the mathematical
-exact-order predicate.
+The necessary degree and partition bounds on a triangle-group representation do not decide whether
+all three generators can have prescribed exact orders. A finite search does:
+{forward_lean (ns := TauCeti)}`connectedTriplesWithExactOrders n a b c` lists every connected
+degree-$`n` permutation triple whose component orders are exactly $`(a, b, c)`. It uses the
+executable cycle decomposition, and its membership and nonemptiness lemmas identify the result with
+the mathematical exact-order predicate.
 
 The complete order tables in degrees one, two and three give small existence criteria.
-In degree three the signature `(2, 2, 2)` is absent although each order individually occurs
-in `S₃`. The signature `(6, 2, 2)` is absent too, even though the nonabelian degree-three
+In degree three the signature $`(2, 2, 2)` is absent although each order individually occurs
+in $`S_3`. The signature $`(6, 2, 2)` is absent too, even though the nonabelian degree-three
 triple has orders dividing it.
 -/
 
@@ -38,7 +41,7 @@ instance (t : PermutationTriple n) (a b c : ℕ) : Decidable (t.HasExactOrders a
   decidable_of_iff (t.computedOrderTriple = (a, b, c)) (by
     simp only [PermutationTriple.computedOrderTriple_eq, PermutationTriple.hasExactOrders_iff])
 
-/-- All connected degree-`n` permutation triples with component orders exactly `(a, b, c)`.
+/-- All connected degree-{lean}`n` permutation triples with component orders exactly $`(a, b, c)`.
 This enumerates literal triples, including all relabelings, rather than isomorphism classes. -/
 @[expose] def connectedTriplesWithExactOrders (n a b c : ℕ) : Finset (PermutationTriple n) :=
   (connectedTriples n).filter fun t => t.HasExactOrders a b c
@@ -90,7 +93,7 @@ theorem image_computedOrderTriple_connectedTriples_two :
       {(1, 2, 2), (2, 1, 2), (2, 2, 1)} := by
   decide +kernel
 
-/-- The complete exact order table in degree three, including the Euclidean signature `(3,3,3)`. -/
+/-- The complete exact order table in degree three, including the Euclidean signature $`(3,3,3)`. -/
 theorem image_computedOrderTriple_connectedTriples_three :
     (connectedTriples 3).image PermutationTriple.computedOrderTriple =
       {(1, 3, 3), (3, 1, 3), (3, 3, 1), (2, 2, 3), (2, 3, 2), (3, 2, 2), (3, 3, 3)} := by

@@ -7,22 +7,25 @@ module
 
 public import TauCeti.Combinatorics.Network.MinimumCut.CutTree
 
+set_option doc.verso true
+
 /-!
 # Threshold components of flow-equivalent trees
 
-Let `T` be a flow-equivalent tree for a set function `f`, with edge weights `w`.  At a threshold
-`k`, delete the edges of weight below `k`.  The remaining connected components are exactly the
+Let $`T` be a flow-equivalent tree for a set function $`f`, with edge weights $`w`.  At a threshold
+$`k`, delete the edges of weight below $`k`.  The remaining connected components are exactly the
 equivalence classes for
 
-`s = t ∨ k ≤ pairMinimumValue f s t`.
+$`s = t \lor k \le \operatorname{pairMinimumValue}(f, s, t)`.
 
 The reachability characterization is proved in
-`IsFlowEquivalentTree.reachable_deleteEdges_iff`.  This file packages its right-hand side as a
-setoid and gives the corresponding connected-component equality and class-membership formulas.
+{name (full := TauCeti.TerminalCut.IsFlowEquivalentTree.reachable_deleteEdges_iff)}`IsFlowEquivalentTree.reachable_deleteEdges_iff`.
+This file packages its right-hand side as a setoid and gives the corresponding connected-component
+equality and class-membership formulas.
 
 ## References
 
-* R. E. Gomory and T. C. Hu, *Multi-terminal network flows*, J. SIAM 9 (1961), 551–570.
+* R. E. Gomory and T. C. Hu, _Multi-terminal network flows_, J. SIAM 9 (1961), 551–570.
 -/
 
 public section
@@ -34,8 +37,9 @@ open Finset SimpleGraph
 variable {V K : Type*} [Finite V] [Zero K] [LinearOrder K]
 variable {f : Finset V → K} {T : SimpleGraph V} {w : Sym2 V → K}
 
-/-- Two vertices are related at threshold `k` when they are equal or their minimum cut value is at
-least `k`.  The equality alternative is necessary because `pairMinimumValue f s s = 0`. -/
+/-- Two vertices are related at threshold {lean}`k` when they are equal or their minimum cut value
+is at least {lean}`k`. The equality alternative is necessary because
+{lean}`pairMinimumValue f s s = 0`. -/
 def ThresholdRelated (f : Finset V → K) (k : K) (s t : V) : Prop :=
   s = t ∨ k ≤ pairMinimumValue f s t
 
@@ -94,7 +98,7 @@ theorem connectedComponentMk_deleteEdges_eq_iff
       s = t ∨ k ≤ pairMinimumValue f s t := by
   rw [ConnectedComponent.eq, hT.reachable_deleteEdges_iff]
 
-/-- Membership in the threshold component of `s` is governed by the threshold minimum-cut
+/-- Membership in the threshold component of {lean}`s` is governed by the threshold minimum-cut
 relation. -/
 theorem mem_supp_connectedComponentMk_deleteEdges_iff
     (hT : IsFlowEquivalentTree f T w) (k : K) (s t : V) :

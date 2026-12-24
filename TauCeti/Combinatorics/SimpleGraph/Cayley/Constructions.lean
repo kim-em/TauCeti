@@ -8,6 +8,9 @@ module
 public import Mathlib.Combinatorics.SimpleGraph.Cayley
 public import Mathlib.Combinatorics.SimpleGraph.Circulant
 public import Mathlib.Combinatorics.SimpleGraph.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normal Cayley graphs, circulants and products
@@ -15,26 +18,27 @@ public import Mathlib.Combinatorics.SimpleGraph.Prod
 These identities relate Cayley graphs to other graph constructions. For a connection set closed
 under conjugation, right multiplication preserves adjacency. On an additive commutative group,
 Mathlib's circulant graph is the additive Cayley graph. On a product group, the connection set
-`S₁ × {1} ∪ {1} × S₂` gives the box product of the two Cayley graphs.
+$`S_1 \times \{1\} \cup \{1\} \times S_2` gives the box product of the two Cayley graphs.
 
 ## Main results
 
-* `TauCeti.mulCayley_adj_mul_iff_left`: right multiplication preserves adjacency when the
+* {forward}`TauCeti.mulCayley_adj_mul_iff_left`: right multiplication preserves adjacency when the
   connection set is closed under conjugation.
-* `TauCeti.circulantGraph_eq_addCayley`: circulant graphs are additive Cayley graphs.
-* `TauCeti.mulCayley_prod_eq_boxProd`: the Cayley graph of a product group with respect to
-  `S₁ × {1} ∪ {1} × S₂` is the box product of the Cayley graphs.
+* {forward}`TauCeti.circulantGraph_eq_addCayley`: circulant graphs are additive Cayley graphs.
+* {forward}`TauCeti.mulCayley_prod_eq_boxProd`: the Cayley graph of a product group with respect to
+  $`S_1 \times \{1\} \cup \{1\} \times S_2` is the box product of the Cayley graphs.
 
 The normal Cayley graph and product identities have additive forms
-(`TauCeti.addCayley_adj_add_iff_left`, `TauCeti.addCayley_prod_eq_boxProd`).
+({forward}`TauCeti.addCayley_adj_add_iff_left`, {forward}`TauCeti.addCayley_prod_eq_boxProd`).
 
-The proofs of `mulCayley_adj_mul_iff_left` and `circulantGraph_eq_addCayley` are adapted from
-`ASGT/GraphSymmetryAndCayleyGraphs/Cayley.lean` of lean-ASGT
+The proofs of {forward (full := TauCeti.mulCayley_adj_mul_iff_left)}`mulCayley_adj_mul_iff_left` and
+{forward (full := TauCeti.circulantGraph_eq_addCayley)}`circulantGraph_eq_addCayley` are adapted
+from the file ASGT/GraphSymmetryAndCayleyGraphs/Cayley.lean of lean-ASGT
 (https://github.com/bjbraams/lean-ASGT).
 
 ## References
 
-* C. Godsil, G. Royle, *Algebraic Graph Theory*, Springer (2001), Section 3.7, p. 48.
+* C. Godsil, G. Royle, _Algebraic Graph Theory_, Springer (2001), Section 3.7, p. 48.
 -/
 
 public section
@@ -46,10 +50,10 @@ namespace TauCeti
 
 variable {Γ : Type*} [Group Γ]
 
-/-- **Normal Cayley graphs.** When the connection set `S` is closed under conjugation, right
-multiplication by every `g` is an automorphism of the Cayley graph `mulCayley S`. -/
-@[to_additive /-- When the connection set `S` is closed under conjugation, right addition of
-every `g` is an automorphism of the additive Cayley graph `addCayley S`. -/]
+/-- *Normal Cayley graphs.* When the connection set {lean}`S` is closed under conjugation, right
+multiplication by every {lean}`g` is an automorphism of the Cayley graph {lean}`mulCayley S`. -/
+@[to_additive /-- When the connection set {lean}`S` is closed under conjugation, right addition of
+every {lean}`g` is an automorphism of the additive Cayley graph {lean}`addCayley S`. -/]
 theorem mulCayley_adj_mul_iff_left {S : Set Γ} (hconj : ∀ g, ∀ s ∈ S, g * s * g⁻¹ ∈ S)
     (g x y : Γ) : (mulCayley S).Adj (x * g) (y * g) ↔ (mulCayley S).Adj x y := by
   have hmem (t : Γ) : g⁻¹ * t * g ∈ S ↔ t ∈ S :=
@@ -58,17 +62,19 @@ theorem mulCayley_adj_mul_iff_left {S : Set Γ} (hconj : ∀ g, ∀ s ∈ S, g *
   have e2 : (y * g)⁻¹ * (x * g) = g⁻¹ * (y⁻¹ * x) * g := by simp [mul_assoc]
   simp only [mulCayley_adj, e1, e2, hmem, ne_eq, mul_left_inj]
 
-/-- **Circulant graphs** are the additive Cayley graphs of commutative groups:
-`circulantGraph s = addCayley s`. -/
+/-- *Circulant graphs* are the additive Cayley graphs of commutative groups:
+{lean}`circulantGraph s = addCayley s`. -/
 theorem circulantGraph_eq_addCayley {A : Type*} [AddCommGroup A] (s : Set A) :
     circulantGraph s = addCayley s := by
   ext u v
   simp [circulantGraph_adj, addCayley_adj, neg_add_eq_sub, or_comm]
 
-/-- **Cayley graphs of products.** The Cayley graph of `Γ₁ × Γ₂` with respect to
-`S₁ × {1} ∪ {1} × S₂` is the box product of the Cayley graphs of `S₁` and `S₂`. -/
-@[to_additive addCayley_prod_eq_boxProd /-- The additive Cayley graph of `Γ₁ × Γ₂` with respect
-to `S₁ × {0} ∪ {0} × S₂` is the box product of the additive Cayley graphs of `S₁` and `S₂`. -/]
+/-- *Cayley graphs of products.* The Cayley graph of $`\Gamma_1 \times \Gamma_2` with respect to
+$`S_1 \times \{1\} \cup \{1\} \times S_2` is the box product of the Cayley graphs of {lean}`S₁` and
+{lean}`S₂`. -/
+@[to_additive addCayley_prod_eq_boxProd /-- The additive Cayley graph of $`\Gamma_1 \times \Gamma_2`
+with respect to $`S_1 \times \{0\} \cup \{0\} \times S_2` is the box product of the additive Cayley
+graphs of {lean}`S₁` and {lean}`S₂`. -/]
 theorem mulCayley_prod_eq_boxProd {Γ₁ Γ₂ : Type*} [Group Γ₁] [Group Γ₂] (S₁ : Set Γ₁)
     (S₂ : Set Γ₂) : mulCayley (S₁ ×ˢ {1} ∪ {1} ×ˢ S₂) = mulCayley S₁ □ mulCayley S₂ := by
   ext ⟨x₁, x₂⟩ ⟨y₁, y₂⟩

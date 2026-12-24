@@ -13,52 +13,56 @@ import TauCeti.Combinatorics.SimpleGraph.Clique.Basic
 import TauCeti.Analysis.Matrix.Eigenvalues.Basic
 import TauCeti.Analysis.Matrix.Eigenvalues.Inertia
 import TauCeti.Data.Matrix.DotProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weighted adjacency matrices and coclique bounds
 
-A *weighted adjacency matrix* of a simple graph `G` (`SimpleGraph.IsWeightedAdjMatrix`) is a real
-symmetric matrix `B` with zero diagonal such that `B x y = 0` whenever `x ≠ y` are not adjacent.
-The adjacency matrix is one, and so is every real combination of weighted adjacency matrices; a
-weighted adjacency matrix of `G` is one of every graph containing `G`. A coclique `s` of `G`
-indexes a zero principal submatrix of every weighted adjacency matrix `B`, so the quadratic form
-of `B` vanishes on the vectors supported on `s`.
+A _weighted adjacency matrix_ of a simple graph $`G` ({forward}`SimpleGraph.IsWeightedAdjMatrix`) is
+a real symmetric matrix $`B` with zero diagonal such that $`B(x, y) = 0` whenever $`x \ne y` are not
+adjacent. The adjacency matrix is one, and so is every real combination of weighted adjacency
+matrices; a weighted adjacency matrix of $`G` is one of every graph containing $`G`. A coclique $`s`
+of $`G` indexes a zero principal submatrix of every weighted adjacency matrix $`B`, so the quadratic
+form of $`B` vanishes on the vectors supported on $`s`.
 
-This gives eigenvalue bounds for the independence number `α` of `G` that only see the support
-of `B`, and so can be optimised over the weights:
+This gives eigenvalue bounds for the independence number $`\alpha` of $`G` that only see the support
+of $`B`, and so can be optimised over the weights:
 
-* the **weighted inertia bound**: `α` is at most the number of nonnegative eigenvalues of `B`,
+* the *weighted inertia bound*: $`\alpha` is at most the number of nonnegative eigenvalues of $`B`,
   and at most the number of nonpositive ones;
-* the **positive semidefinite bound**: if `I + B - c⁻¹ J` is positive semidefinite for some
-  `c > 0`, where `J` is the all-ones matrix, then `α ≤ c`;
-* the **weighted ratio bound**: if `B` has constant row sums `b` and least eigenvalue `s < b`,
-  then `α ≤ n (-s) / (b - s)`, where `n` is the number of vertices.
+* the *positive semidefinite bound*: if $`I + B - c^{-1} J` is positive semidefinite for some
+  $`c > 0`, where $`J` is the all-ones matrix, then $`\alpha \le c`;
+* the *weighted ratio bound*: if $`B` has constant row sums $`b` and least eigenvalue $`s < b`,
+  then $`\alpha \le n (-s) / (b - s)`, where $`n` is the number of vertices.
 
-The ratio bound holds for each coclique `S` in the multiplied-out form `|S| (b - θ) ≤ n (-θ)`,
-for every lower bound `θ` of the Rayleigh quotient of `B`. A coclique attaining it gives an
-eigenvector `n 𝟙_S - |S| 𝟙` of `B` for `θ`, so every vertex outside `S` has `B`-weight exactly
-`-θ` into `S`.
+The ratio bound holds for each coclique $`S` in the multiplied-out form
+$`|S| (b - \theta) \le n (-\theta)`, for every lower bound $`\theta` of the Rayleigh quotient of
+$`B`. A coclique attaining it gives an eigenvector $`n 𝟙_S - |S| 𝟙` of $`B` for $`\theta`, so every
+vertex outside $`S` has $`B`-weight exactly $`-\theta` into $`S`.
 
-For `B` the adjacency matrix, the first bound is Cvetković's inertia bound, and for a regular graph
+For $`B` the adjacency matrix, the first bound is Cvetković's inertia bound, and for a regular graph
 the third is Hoffman's ratio bound.
 
 ## Main definitions
 
-* `SimpleGraph.IsWeightedAdjMatrix`: weighted adjacency matrices of a graph;
-* `SimpleGraph.weightedAdjMatrixSubmodule`: the subspace of weighted adjacency matrices.
+* {forward}`SimpleGraph.IsWeightedAdjMatrix`: weighted adjacency matrices of a graph;
+* {forward}`SimpleGraph.weightedAdjMatrixSubmodule`: the subspace of weighted adjacency matrices.
 
 ## Main results
 
-* `SimpleGraph.IsWeightedAdjMatrix.indepNum_le`: the weighted inertia bound;
-* `SimpleGraph.IsWeightedAdjMatrix.indepNum_le_of_posSemidef`: the positive semidefinite bound;
-* `SimpleGraph.IsWeightedAdjMatrix.indepNum_le_of_rowSum`: the weighted ratio bound;
-* `SimpleGraph.IsWeightedAdjMatrix.card_mul_le_of_rowSum`,
-  `SimpleGraph.IsWeightedAdjMatrix.sum_apply_eq_of_card_mul_eq`: the ratio bound for a single
-  coclique, and its equality case.
+* {forward}`SimpleGraph.IsWeightedAdjMatrix.indepNum_le`: the weighted inertia bound;
+* {forward}`SimpleGraph.IsWeightedAdjMatrix.indepNum_le_of_posSemidef`: the positive semidefinite
+  bound;
+* {forward}`SimpleGraph.IsWeightedAdjMatrix.indepNum_le_of_rowSum`: the weighted ratio bound;
+* {forward}`SimpleGraph.IsWeightedAdjMatrix.card_mul_le_of_rowSum`,
+  {forward}`SimpleGraph.IsWeightedAdjMatrix.sum_apply_eq_of_card_mul_eq`: the ratio bound for a
+  single coclique, and its equality case.
 
 ## References
 
-* A. E. Brouwer and W. H. Haemers, *Spectra of Graphs*, Universitext, Springer, 2012, §3.5.1,
+* A. E. Brouwer and W. H. Haemers, _Spectra of Graphs_, Universitext, Springer, 2012, §3.5.1,
   Theorems 3.5.2, 3.5.4 and 3.5.5, pp. 39–40.
 -/
 
@@ -70,8 +74,8 @@ namespace SimpleGraph
 
 variable {V : Type*} (G : SimpleGraph V)
 
-/-- A *weighted adjacency matrix* of `G`: a real symmetric matrix with zero diagonal that vanishes
-at distinct nonadjacent pairs of vertices. -/
+/-- A _weighted adjacency matrix_ of {lean}`G`: a real symmetric matrix with zero diagonal that
+vanishes at distinct nonadjacent pairs of vertices. -/
 structure IsWeightedAdjMatrix (B : Matrix V V ℝ) : Prop where
   /-- A weighted adjacency matrix is symmetric. -/
   isHermitian : B.IsHermitian
@@ -93,15 +97,15 @@ theorem apply_eq_zero_of_not_adj (hB : G.IsWeightedAdjMatrix B) {x y : V} (h : �
 
 end IsWeightedAdjMatrix
 
-/-- A matrix is a weighted adjacency matrix of `G` exactly when it is symmetric and vanishes at
-the nonadjacent pairs; the diagonal is covered since no vertex is adjacent to itself. -/
+/-- A matrix is a weighted adjacency matrix of {lean}`G` exactly when it is symmetric and vanishes
+at the nonadjacent pairs; the diagonal is covered since no vertex is adjacent to itself. -/
 theorem isWeightedAdjMatrix_iff_forall_not_adj :
     G.IsWeightedAdjMatrix B ↔ B.IsHermitian ∧ ∀ x y, ¬G.Adj x y → B x y = 0 :=
   ⟨fun hB => ⟨hB.isHermitian, fun _ _ => hB.apply_eq_zero_of_not_adj⟩, fun h =>
     ⟨h.1, fun x => h.2 x x (G.loopless.irrefl x), fun x y _ hxy => h.2 x y hxy⟩⟩
 
 variable (G) in
-/-- The real adjacency matrix of `G` is a weighted adjacency matrix of `G`. -/
+/-- The real adjacency matrix of {lean}`G` is a weighted adjacency matrix of {lean}`G`. -/
 @[simp]
 theorem isWeightedAdjMatrix_adjMatrix [DecidableRel G.Adj] :
     G.IsWeightedAdjMatrix (G.adjMatrix ℝ) :=
@@ -143,8 +147,8 @@ theorem sub (hB : G.IsWeightedAdjMatrix B) (hC : G.IsWeightedAdjMatrix C) :
     G.IsWeightedAdjMatrix (B - C) := by
   simpa [sub_eq_add_neg] using hB.add hC.neg
 
-/-- A weighted adjacency matrix of `G` is a weighted adjacency matrix of every graph containing
-`G`. -/
+/-- A weighted adjacency matrix of {lean}`G` is a weighted adjacency matrix of every graph
+containing {lean}`G`. -/
 theorem mono (hB : G.IsWeightedAdjMatrix B) (hGH : G ≤ H) : H.IsWeightedAdjMatrix B :=
   isWeightedAdjMatrix_iff_forall_not_adj.2
     ⟨hB.isHermitian, fun _ _ h => hB.apply_eq_zero_of_not_adj fun h' => h (hGH h')⟩
@@ -157,7 +161,7 @@ theorem apply_eq_zero_of_isIndepSet (hB : G.IsWeightedAdjMatrix B) {s : Set V}
 end IsWeightedAdjMatrix
 
 variable (G) in
-/-- The weighted adjacency matrices of `G`, as a real subspace of the real matrices. -/
+/-- The weighted adjacency matrices of {lean}`G`, as a real subspace of the real matrices. -/
 def weightedAdjMatrixSubmodule : Submodule ℝ (Matrix V V ℝ) where
   carrier := {B | G.IsWeightedAdjMatrix B}
   add_mem' := IsWeightedAdjMatrix.add
@@ -193,9 +197,10 @@ theorem dotProduct_mulVec_indicator_eq_zero_of_isIndepSet (hB : G.IsWeightedAdjM
     {s : Set V} (hs : G.IsIndepSet s) : s.indicator (1 : V → ℝ) ⬝ᵥ B *ᵥ s.indicator 1 = 0 :=
   hB.dotProduct_mulVec_eq_zero_of_isIndepSet hs fun _ hx => Set.indicator_of_notMem hx 1
 
-/-- For a coclique `s` of `G`, a weighted adjacency matrix `B` with row sums `b`, and the vector
-`y = n 𝟙_s - |s| 𝟙`, where `n` is the number of vertices and `𝟙_s` the characteristic vector of
-`s`: `‖y‖² = n |s| (n - |s|)`, `yᵀ B y = -n |s|² b`, and `(B y) v = n ∑_{u ∈ s} B v u - |s| b`. -/
+/-- For a coclique {lean}`s` of {lean}`G`, a weighted adjacency matrix {lean}`B` with row sums
+{lean}`b`, and the vector $`y = n 𝟙_s - |s| 𝟙`, where $`n` is the number of vertices and $`𝟙_s` the
+characteristic vector of {lean}`s`: $`\|y\|^2 = n |s| (n - |s|)`, $`y^\top B y = -n |s|^2 b`, and
+$`(B y) v = n \sum_{u \in s} B v u - |s| b`. -/
 private theorem dotProduct_ratioVector (hB : G.IsWeightedAdjMatrix B) {b : ℝ}
     (hrow : ∀ x, ∑ y, B x y = b) {s : Finset V} (hs : G.IsIndepSet (s : Set V)) :
     let y : V → ℝ := (Fintype.card V : ℝ) • (s : Set V).indicator 1 - (#s : ℝ) • 1
@@ -224,10 +229,11 @@ private theorem dotProduct_ratioVector (hB : G.IsWeightedAdjMatrix B) {b : ℝ}
     simp only [y, mulVec_sub, mulVec_smul, hB1, Pi.sub_apply, Pi.smul_apply, hBχ, Pi.one_apply,
       smul_eq_mul, mul_one]
 
-/-- **Ratio bound for a coclique.** Let `B` be a weighted adjacency matrix of `G` with constant
-row sums `b`, and let `θ` be a lower bound for its Rayleigh quotient, `θ ‖x‖² ≤ xᵀ B x` for every
-`x` (for instance its least eigenvalue). Then every coclique `s` of `G` satisfies
-`|s| (b - θ) ≤ n (-θ)`, where `n` is the number of vertices (Brouwer–Haemers, Theorem 3.5.2). -/
+/-- *Ratio bound for a coclique.* Let {lean}`B` be a weighted adjacency matrix of {lean}`G` with
+constant row sums {lean}`b`, and let {lean}`θ` be a lower bound for its Rayleigh quotient,
+$`\theta \|x\|^2 \le x^\top B x` for every $`x` (for instance its least eigenvalue). Then every
+coclique {lean}`s` of {lean}`G` satisfies $`|s| (b - \theta) \le n (-\theta)`, where $`n` is the
+number of vertices (Brouwer–Haemers, Theorem 3.5.2). -/
 theorem card_mul_le_of_rowSum (hB : G.IsWeightedAdjMatrix B) {b θ : ℝ}
     (hrow : ∀ x, ∑ y, B x y = b) (hθ : ∀ x : V → ℝ, θ * (x ⬝ᵥ x) ≤ x ⬝ᵥ B *ᵥ x)
     {s : Finset V} (hs : G.IsIndepSet (s : Set V)) :
@@ -251,10 +257,10 @@ theorem card_mul_le_of_rowSum (hB : G.IsWeightedAdjMatrix B) {b θ : ℝ}
     have := nonpos_of_mul_nonpos_right key (mul_pos hn ha)
     linarith
 
-/-- **Equality in the ratio bound for a coclique.** Under the hypotheses of
-`SimpleGraph.IsWeightedAdjMatrix.card_mul_le_of_rowSum`, if the coclique `s` attains the bound,
-`|s| (b - θ) = n (-θ)`, then every vertex `v` outside `s` satisfies `∑_{u ∈ s} B v u = -θ`
-(Brouwer–Haemers, Theorem 3.5.2). -/
+/-- *Equality in the ratio bound for a coclique.* Under the hypotheses of
+{name}`SimpleGraph.IsWeightedAdjMatrix.card_mul_le_of_rowSum`, if the coclique {lean}`s` attains the
+bound, $`|s| (b - \theta) = n (-\theta)`, then every vertex {lean}`v` outside {lean}`s` satisfies
+$`\sum_{u \in s} B v u = -\theta` (Brouwer–Haemers, Theorem 3.5.2). -/
 theorem sum_apply_eq_of_card_mul_eq (hB : G.IsWeightedAdjMatrix B) {b θ : ℝ}
     (hrow : ∀ x, ∑ y, B x y = b) (hθ : ∀ x : V → ℝ, θ * (x ⬝ᵥ x) ≤ x ⬝ᵥ B *ᵥ x)
     {s : Finset V} (hs : G.IsIndepSet (s : Set V))
@@ -280,9 +286,9 @@ theorem sum_apply_eq_of_card_mul_eq (hB : G.IsWeightedAdjMatrix B) {b θ : ℝ}
 
 variable [DecidableEq V]
 
-/-- **Weighted inertia bound.** The independence number of `G` is at most the number of
+/-- *Weighted inertia bound.* The independence number of {lean}`G` is at most the number of
 nonnegative eigenvalues and at most the number of nonpositive eigenvalues of a weighted adjacency
-matrix of `G` (Brouwer–Haemers, Theorem 3.5.4). -/
+matrix of {lean}`G` (Brouwer–Haemers, Theorem 3.5.4). -/
 theorem indepNum_le (hB : G.IsWeightedAdjMatrix B) :
     G.indepNum ≤ #{i | 0 ≤ hB.isHermitian.eigenvalues₀ i} ∧
       G.indepNum ≤ #{i | hB.isHermitian.eigenvalues₀ i ≤ 0} := by
@@ -316,9 +322,10 @@ theorem indepNum_le (hB : G.IsWeightedAdjMatrix B) :
   omega
 
 omit [Fintype V] in
-/-- **Positive semidefinite coclique bound.** If `B` is a weighted adjacency matrix of `G` and
-`I + B - c⁻¹ J` is positive semidefinite for some `c > 0`, where `J` is the all-ones matrix, then
-the independence number of `G` is at most `c` (Brouwer–Haemers, Theorem 3.5.5). -/
+/-- *Positive semidefinite coclique bound.* If {lean}`B` is a weighted adjacency matrix of {lean}`G`
+and $`I + B - c^{-1} J` is positive semidefinite for some $`c > 0`, where
+{name (scope := "Mathlib.LinearAlgebra.SymplecticGroup")}`Matrix.J` is the all-ones matrix, then the
+independence number of {lean}`G` is at most {lean}`c` (Brouwer–Haemers, Theorem 3.5.5). -/
 theorem indepNum_le_of_posSemidef [Finite V] (hB : G.IsWeightedAdjMatrix B) {c : ℝ} (hc : 0 < c)
     (h : (1 + B - c⁻¹ • Matrix.of fun _ _ => (1 : ℝ)).PosSemidef) :
     (G.indepNum : ℝ) ≤ c := by
@@ -341,9 +348,10 @@ theorem indepNum_le_of_posSemidef [Finite V] (hB : G.IsWeightedAdjMatrix B) {c :
     rwa [← mul_assoc, mul_inv_cancel₀ hc.ne', one_mul] at this
   nlinarith [Nat.cast_nonneg (α := ℝ) G.indepNum]
 
-/-- **Weighted ratio bound.** If a weighted adjacency matrix `B` of `G` has constant row sums `b`
-and least eigenvalue `θ < b`, then the independence number of `G` is at most `n (-θ) / (b - θ)`,
-where `n` is the number of vertices (Brouwer–Haemers, Theorem 3.5.5). -/
+/-- *Weighted ratio bound.* If a weighted adjacency matrix {lean}`B` of {lean}`G` has constant row
+sums {lean}`b` and least eigenvalue $`\theta < b`, then the independence number of {lean}`G` is at
+most $`n (-\theta) / (b - \theta)`, where $`n` is the number of vertices (Brouwer–Haemers, Theorem
+3.5.5). -/
 theorem indepNum_le_of_rowSum [Nonempty V] (hB : G.IsWeightedAdjMatrix B) {b : ℝ}
     (hrow : ∀ x, ∑ y, B x y = b)
     (hθb : hB.isHermitian.eigenvalues₀

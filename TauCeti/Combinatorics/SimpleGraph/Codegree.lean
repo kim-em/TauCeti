@@ -12,31 +12,36 @@ import Mathlib.Combinatorics.Enumerative.DoubleCounting
 import Mathlib.Data.Fin.VecNotation
 import Mathlib.Tactic.FinCases
 import TauCeti.Combinatorics.SimpleGraph.Counting
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sums of codegrees
 
-The codegree of two vertices `u` and `v` of a finite graph is the number
-`#(G.neighborFinset u ∩ G.neighborFinset v)` of their common neighbours; for `u = v` it is the
-degree of `u`. This file proves the two exact double-counting identities for codegrees over all
-ordered pairs of vertices, the diagonal included:
+The codegree of two vertices $`u` and $`v` of a finite graph is the number
+$`\#(\operatorname{neighborFinset}(G, u) \cap \operatorname{neighborFinset}(G, v))` of their common
+neighbours; for $`u = v` it is the degree of $`u`. This file proves the two exact double-counting
+identities for codegrees over all ordered pairs of vertices, the diagonal included:
 
-* `SimpleGraph.sum_sum_card_inter_neighborFinset`: the codegrees sum to `∑ x, (deg x) ^ 2`, since
-  both count the triples `u ~ x ~ v`; more generally
-  `SimpleGraph.sum_sq_card_filter_adj_eq_sum_sum_card_inter_neighborFinset` sums the codegrees over
-  the pairs of a vertex set `s` as the sum of the squared numbers of neighbours in `s`, whose
-  first moment is the degree sum over `s` (`SimpleGraph.sum_card_filter_adj_eq_sum_degree`);
-* `SimpleGraph.card_hom_cycleGraph_four_eq_sum_sum_sq_card_inter_neighborFinset`: the squared
-  codegrees sum to the number of homomorphisms from the `4`-cycle, since a closed walk
-  `a ~ b ~ c ~ d ~ a` is a pair `(a, c)` together with two common neighbours `b` and `d`.
+* {forward}`SimpleGraph.sum_sum_card_inter_neighborFinset`: the codegrees sum to
+  $`\sum_x \operatorname{deg}(x)^2`, since both count the triples $`u \sim x \sim v`; more generally
+  {forward}`SimpleGraph.sum_sq_card_filter_adj_eq_sum_sum_card_inter_neighborFinset` sums the
+  codegrees over the pairs of a vertex set $`s` as the sum of the squared numbers of neighbours in
+  $`s`, whose first moment is the degree sum over $`s`
+  ({forward}`SimpleGraph.sum_card_filter_adj_eq_sum_degree`);
+* {forward}`SimpleGraph.card_hom_cycleGraph_four_eq_sum_sum_sq_card_inter_neighborFinset`: the
+  squared codegrees sum to the number of homomorphisms from the $`4`-cycle, since a closed walk
+  $`a \sim b \sim c \sim d \sim a` is a pair $`(a, c)` together with two common neighbours $`b` and
+  $`d`.
 
 Together with the degree sum these identities relate the codegrees to the edge density and the
-`4`-cycle density, which is how the codegree condition enters the equivalence of quasirandom
+$`4`-cycle density, which is how the codegree condition enters the equivalence of quasirandom
 properties of Chung, Graham and Wilson.
 
 ## References
 
-* Y. Zhao, *Graph Theory and Additive Combinatorics: Exploring Structure and Randomness*,
+* Y. Zhao, _Graph Theory and Additive Combinatorics: Exploring Structure and Randomness_,
   Cambridge University Press, 2023, proof of Theorem 3.1.1.
 -/
 
@@ -48,8 +53,8 @@ namespace SimpleGraph
 
 variable {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]
 
-/-- The codegree of `u` and `v` counts the vertices `x` adjacent to both, written as a sum of
-products of adjacency indicators. -/
+/-- The codegree of {lean}`u` and {lean}`v` counts the vertices $`x` adjacent to both, written as a
+sum of products of adjacency indicators. -/
 theorem card_inter_neighborFinset_eq_sum (u v : V) :
     #(G.neighborFinset u ∩ G.neighborFinset v) =
       ∑ x, (if G.Adj u x then 1 else 0) * (if G.Adj v x then 1 else 0) := by
@@ -57,17 +62,17 @@ theorem card_inter_neighborFinset_eq_sum (u v : V) :
   simp_rw [ite_zero_mul_ite_zero, mul_one]
 
 omit [DecidableEq V] in
-/-- The numbers of neighbours in a vertex set `s`, summed over all vertices, add up to the sum of
-the degrees over `s`: both count the pairs `(x, y)` with `y ∈ s` and `x ~ y`. -/
+/-- The numbers of neighbours in a vertex set {lean}`s`, summed over all vertices, add up to the sum
+of the degrees over {lean}`s`: both count the pairs $`(x, y)` with $`y \in s` and $`x \sim y`. -/
 theorem sum_card_filter_adj_eq_sum_degree (s : Finset V) :
     ∑ x, #{y ∈ s | G.Adj x y} = ∑ y ∈ s, G.degree y := by
   simpa only [bipartiteAbove, bipartiteBelow, G.adj_comm, ← neighborFinset_eq_filter,
     card_neighborFinset_eq_degree] using
     sum_card_bipartiteAbove_eq_sum_card_bipartiteBelow (s := univ) (t := s) G.Adj
 
-/-- The squared numbers of neighbours in a vertex set `s`, summed over all vertices, add up to the
-sum of the codegrees over the ordered pairs of vertices of `s`, the diagonal included: both count
-the triples `(u, x, v)` with `u, v ∈ s` and `u ~ x ~ v`. -/
+/-- The squared numbers of neighbours in a vertex set {lean}`s`, summed over all vertices, add up to
+the sum of the codegrees over the ordered pairs of vertices of {lean}`s`, the diagonal included:
+both count the triples $`(u, x, v)` with $`u, v \in s` and $`u \sim x \sim v`. -/
 theorem sum_sq_card_filter_adj_eq_sum_sum_card_inter_neighborFinset (s : Finset V) :
     ∑ x, #{y ∈ s | G.Adj x y} ^ 2 =
       ∑ u ∈ s, ∑ v ∈ s, #(G.neighborFinset u ∩ G.neighborFinset v) := by
@@ -79,15 +84,15 @@ theorem sum_sq_card_filter_adj_eq_sum_sum_card_inter_neighborFinset (s : Finset 
   simp only [G.adj_comm x u, G.adj_comm x v]
 
 /-- The codegrees of all ordered pairs of vertices sum to the sum of the squared degrees: both
-count the triples `(u, x, v)` with `u ~ x ~ v`. -/
+count the triples $`(u, x, v)` with $`u \sim x \sim v`. -/
 theorem sum_sum_card_inter_neighborFinset :
     ∑ u, ∑ v, #(G.neighborFinset u ∩ G.neighborFinset v) = ∑ x, G.degree x ^ 2 := by
   rw [← G.sum_sq_card_filter_adj_eq_sum_sum_card_inter_neighborFinset univ]
   simp_rw [← card_neighborFinset_eq_degree, neighborFinset_eq_filter]
 
-/-- **Homomorphisms of the `4`-cycle and codegrees.** The number of homomorphisms from the
-`4`-cycle to `G`, that is of closed walks `a ~ b ~ c ~ d ~ a`, is the sum of the squared
-codegrees over all ordered pairs `(a, c)`. -/
+/-- *Homomorphisms of the $`4`-cycle and codegrees.* The number of homomorphisms from the $`4`-cycle
+to {lean}`G`, that is of closed walks $`a \sim b \sim c \sim d \sim a`, is the sum of the squared
+codegrees over all ordered pairs $`(a, c)`. -/
 theorem card_hom_cycleGraph_four_eq_sum_sum_sq_card_inter_neighborFinset :
     Nat.card (cycleGraph 4 →g G) = ∑ u, ∑ v, #(G.neighborFinset u ∩ G.neighborFinset v) ^ 2 := by
   have hP (ψ : Fin 4 → V) : (∀ a b, (cycleGraph 4).Adj a b → G.Adj (ψ a) (ψ b)) ↔

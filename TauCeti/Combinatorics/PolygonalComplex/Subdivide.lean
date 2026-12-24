@@ -10,64 +10,71 @@ public import TauCeti.Combinatorics.Graph.Serre.Subdivide
 public import TauCeti.Combinatorics.PolygonalComplex.Examples
 import Mathlib.Tactic.Ring
 import TauCeti.Algebra.BigOperators.Fin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Subdividing an edge of a polygonal complex
 
-Subdividing the geometric edge of a dart `a` of a polygonal complex inserts a new vertex in the
-middle of that edge and replaces, along every face, each side attached along `a` by two
-consecutive sides attached along the two halves of `a`, and each side attached along the reverse
-of `a` by the two reversed halves in the opposite order. This is the first of the two elementary
-subdivisions of Gallier and Xu, the operation (P1) replacing `a` and `a⁻¹` by `b c` and
-`c⁻¹ b⁻¹` in all boundaries.
+Subdividing the geometric edge of a dart $`a` of a polygonal complex inserts a new vertex in the
+middle of that edge and replaces, along every face, each side attached along $`a` by two
+consecutive sides attached along the two halves of $`a`, and each side attached along the reverse
+of $`a` by the two reversed halves in the opposite order. This is the first of the two elementary
+subdivisions of Gallier and Xu, the operation (P1) replacing $`a` and $`a^{-1}` by $`b c` and
+$`c^{-1} b^{-1}` in all boundaries.
 
-The one-skeleton of `C.subdivide a` is `C.graph.subdivide a`, and its faces are those of `C`.
-Every corner `c` of `C` gives a first corner `C.subdivideFirstCorner a c` and a last corner
-`C.subdivideLastCorner a c` of the subdivision: the starts of the first and of the last of the
-sides replacing the side of `c`. They coincide unless the side of `c` is attached along `a` or
-its reverse, and every corner of the subdivision is the first or the last corner of the corner
-`C.subdivideOriginCorner a c` of `C` on whose side it lies.
+The one-skeleton of $`\operatorname{subdivide}(C, a)` is the subdivision of the graph of $`C` along
+$`a`, and its faces are those of $`C`. Every corner $`c` of $`C` gives a first corner
+$`\operatorname{subdivideFirstCorner}(C, a, c)` and a last corner
+$`\operatorname{subdivideLastCorner}(C, a, c)` of the subdivision: the starts of the first and of
+the last of the sides replacing the side of $`c`. They coincide unless the side of $`c` is attached
+along $`a` or its reverse, and every corner of the subdivision is the first or the last corner of
+the corner $`\operatorname{subdivideOriginCorner}(C, a, c)` of $`C` on whose side it lies.
 
-The move does not change the surface. The link of an old vertex is unchanged: the subdivision
-maps it isomorphically onto the new link, and its germs keep their degrees. The link of the new
-vertex has two germs, joined by one corner for every side attached along the subdivided edge. So
-a surface model stays a surface model (`SurfaceModel.subdivide`), with the same Euler
-characteristic, the same orientability and the corresponding boundary darts. Subdividing an edge
-of the torus gives again a closed orientable model with Euler characteristic `0`.
+The move does not change the surface. The link of an old vertex is unchanged: the subdivision maps
+it isomorphically onto the new link, and its germs keep their degrees. The link of the new vertex
+has two germs, joined by one corner for every side attached along the subdivided edge. So a surface
+model stays a surface model
+({forward (full := TauCeti.SurfaceModel.subdivide)}`SurfaceModel.subdivide`), with the same Euler
+characteristic, the same orientability and the corresponding boundary darts. Subdividing an edge of
+the torus gives again a closed orientable model with Euler characteristic $`0`.
 
 ## Main definitions
 
-* `TauCeti.PolygonalComplex.subdivide`: the complex obtained by subdividing an edge.
-* `TauCeti.PolygonalComplex.subdivideFirstCorner`, `TauCeti.PolygonalComplex.subdivideLastCorner`,
-  `TauCeti.PolygonalComplex.subdivideOriginCorner`: the correspondence of corners.
-* `TauCeti.PolygonalComplex.subdivideLinkHom`: the map from the link of a vertex to its link in
-  the subdivision.
-* `TauCeti.SurfaceModel.subdivide`: the surface model obtained by subdividing an edge.
+* {forward}`TauCeti.PolygonalComplex.subdivide`: the complex obtained by subdividing an edge.
+* {forward}`TauCeti.PolygonalComplex.subdivideFirstCorner`,
+  {forward}`TauCeti.PolygonalComplex.subdivideLastCorner`,
+  {forward}`TauCeti.PolygonalComplex.subdivideOriginCorner`: the correspondence of corners.
+* {forward}`TauCeti.PolygonalComplex.subdivideLinkHom`: the map from the link of a vertex to its
+  link in the subdivision.
+* {forward}`TauCeti.SurfaceModel.subdivide`: the surface model obtained by subdividing an edge.
 
 ## Main results
 
-* `TauCeti.PolygonalComplex.ofFn_subdivideSide`: the word along a subdivided face.
-* `TauCeti.PolygonalComplex.sideCount_subdivide`, `TauCeti.PolygonalComplex.linkDegree_subdivide`:
-  the side counts and link degrees of the subdivision.
-* `TauCeti.PolygonalComplex.subdivideLinkHom_mapV_bijective`,
-  `TauCeti.PolygonalComplex.subdivideLinkHom_mapE_bijective`: the link of an old vertex is
+* {forward}`TauCeti.PolygonalComplex.ofFn_subdivideSide`: the word along a subdivided face.
+* {forward}`TauCeti.PolygonalComplex.sideCount_subdivide`,
+  {forward}`TauCeti.PolygonalComplex.linkDegree_subdivide`: the side counts and link degrees of the
+  subdivision.
+* {forward}`TauCeti.PolygonalComplex.subdivideLinkHom_mapV_bijective`,
+  {forward}`TauCeti.PolygonalComplex.subdivideLinkHom_mapE_bijective`: the link of an old vertex is
   unchanged.
-* `TauCeti.PolygonalComplex.hasSurfaceLink_subdivide_some_iff`,
-  `TauCeti.PolygonalComplex.hasSurfaceLink_subdivide_none_iff`: the surface-link condition at the
-  old vertices and at the new vertex.
-* `TauCeti.PolygonalComplex.eulerChar_subdivide`: the Euler characteristic is unchanged.
-* `TauCeti.PolygonalComplex.isOrientable_subdivide_iff`: orientability is unchanged.
-* `TauCeti.SurfaceModel.boundaryDarts_subdivide`: the boundary darts of the subdivision.
-* `TauCeti.SurfaceModel.eulerChar_torus_subdivide`,
-  `TauCeti.SurfaceModel.linkDegree_torus_subdivide_inr`,
-  `TauCeti.SurfaceModel.isOrientable_torus_subdivide`: a subdivided torus has Euler characteristic
-  `0`, a circle link at its new vertex, and is orientable.
+* {forward}`TauCeti.PolygonalComplex.hasSurfaceLink_subdivide_some_iff`,
+  {forward}`TauCeti.PolygonalComplex.hasSurfaceLink_subdivide_none_iff`: the surface-link condition
+  at the old vertices and at the new vertex.
+* {forward}`TauCeti.PolygonalComplex.eulerChar_subdivide`: the Euler characteristic is unchanged.
+* {forward}`TauCeti.PolygonalComplex.isOrientable_subdivide_iff`: orientability is unchanged.
+* {forward}`TauCeti.SurfaceModel.boundaryDarts_subdivide`: the boundary darts of the subdivision.
+* {forward}`TauCeti.SurfaceModel.eulerChar_torus_subdivide`,
+  {forward}`TauCeti.SurfaceModel.linkDegree_torus_subdivide_inr`,
+  {forward}`TauCeti.SurfaceModel.isOrientable_torus_subdivide`: a subdivided torus has Euler
+  characteristic $`0`, a circle link at its new vertex, and is orientable.
 
 ## References
 
-* J. Gallier, D. Xu, *A Guide to the Classification Theorem for Compact Surfaces*, Springer, 2013,
+* J. Gallier, D. Xu, _A Guide to the Classification Theorem for Compact Surfaces_, Springer, 2013,
   Chapter 6, Definition 6.3, operation (P1).
-* H. Seifert, W. Threlfall, *A Textbook of Topology*, Academic Press, 1980, Chapter VI, §37.
+* H. Seifert, W. Threlfall, _A Textbook of Topology_, Academic Press, 1980, Chapter VI, §37.
 -/
 
 public section
@@ -82,8 +89,8 @@ variable (C : PolygonalComplex.{u, v, w}) [DecidableEq C.graph.E] (a : C.graph.E
 
 /-! ### The subdivided complex -/
 
-/-- The number of sides replacing a face side attached along `e`: two when `e` is `a` or its
-reverse, and one otherwise. -/
+/-- The number of sides replacing a face side attached along {lean}`e`: two when {lean}`e` is
+{lean}`a` or its reverse, and one otherwise. -/
 private def subdivideLen (e : C.graph.E) : ℕ := if e = a ∨ e = C.graph.rev a then 2 else 1
 
 private theorem subdivideLen_of_eq_or_eq {e : C.graph.E} (h : e = a ∨ e = C.graph.rev a) :
@@ -99,17 +106,18 @@ private theorem subdivideLen_pos (e : C.graph.E) : 0 < C.subdivideLen a e := by
   · simp [C.subdivideLen_of_eq_or_eq a h]
   · simp [C.subdivideLen_of_not a h]
 
-/-- The number of sides of the face `f` once the edge of `a` is subdivided: each side of `f`
-attached along `a` or its reverse counts twice. -/
+/-- The number of sides of the face {lean}`f` once the edge of {lean}`a` is subdivided: each side of
+{lean}`f` attached along {lean}`a` or its reverse counts twice. -/
 def subdivideSides (f : C.Face) : ℕ := ∑ i : Fin (C.sides f), C.subdivideLen a (C.side f i)
 
-/-- The dart of the `x.2`-th of the sides replacing the `x.1`-th side of `f`. -/
+/-- The dart of the {lean}`x.2`-th of the sides replacing the {lean}`x.1`-th side of {lean}`f`. -/
 private def subdivideBlock (f : C.Face)
     (x : (i : Fin (C.sides f)) × Fin (C.subdivideLen a (C.side f i))) : (C.graph.subdivide a).E :=
   if (x.2 : ℕ) = 0 then .inl (C.side f x.1) else C.graph.subdivideLast a (C.side f x.1)
 
-/-- The darts along which the sides of the face `f` are attached once the edge of `a` is
-subdivided: each side of `f` attached along a dart `e` is replaced by the path replacing `e`. -/
+/-- The darts along which the sides of the face {lean}`f` are attached once the edge of {lean}`a` is
+subdivided: each side of {lean}`f` attached along a dart $`e` is replaced by the path replacing
+$`e`. -/
 def subdivideSide (f : C.Face) (k : Fin (C.subdivideSides a f)) : (C.graph.subdivide a).E :=
   C.subdivideBlock a f (finSigmaFinEquiv.symm k)
 
@@ -146,8 +154,9 @@ private theorem subdivideBlock_of_add_one_eq (f : C.Face) (i : Fin (C.sides f))
     rw [not_or] at h
     simp [subdivideBlock, show (j : ℕ) = 0 by omega, SerreGraph.subdivideLast_of_ne h.1 h.2]
 
-/-- The word along a face of the subdivision: each letter `e` of the word along that face in `C`
-is replaced by the path replacing `e`, which has a second letter when `e` is `a` or its reverse. -/
+/-- The word along a face of the subdivision: each letter $`e` of the word along that face in
+{lean}`C` is replaced by the path replacing $`e`, which has a second letter when $`e` is {lean}`a`
+or its reverse. -/
 theorem ofFn_subdivideSide (f : C.Face) :
     List.ofFn (C.subdivideSide a f) = (List.ofFn (C.side f)).flatMap fun e =>
       if e = a ∨ e = C.graph.rev a then [.inl e, C.graph.subdivideLast a e] else [.inl e] := by
@@ -195,11 +204,12 @@ theorem tgt_subdivideSide (f : C.Face) (k : Fin (C.subdivideSides a f)) :
       subdivideBlock_of_add_one_eq _ _ _ _ _ hj', subdivideBlock_zero _ _ _ _ _ rfl,
       SerreGraph.subdivide_tgt_subdivideLast, SerreGraph.subdivide_src_inl, C.tgt_side]
 
-/-- The polygonal complex obtained from `C` by subdividing the geometric edge of the dart `a`.
-Its one-skeleton is `C.graph.subdivide a` and its faces are those of `C`; along every face, each
-side attached along `a` is replaced by two sides attached along the two halves of `a`, and each
-side attached along the reverse of `a` by two sides attached along the reversed halves. It is
-reducible, so that its one-skeleton and its faces are seen to be these. -/
+/-- The polygonal complex obtained from {lean}`C` by subdividing the geometric edge of the dart
+{lean}`a`. Its one-skeleton is {lean}`C.graph.subdivide a` and its faces are those of {lean}`C`;
+along every face, each side attached along {lean}`a` is replaced by two sides attached along the two
+halves of {lean}`a`, and each side attached along the reverse of {lean}`a` by two sides attached
+along the reversed halves. It is reducible, so that its one-skeleton and its faces are seen to be
+these. -/
 abbrev subdivide : PolygonalComplex.{u, v, w} where
   graph := C.graph.subdivide a
   Face := C.Face
@@ -210,25 +220,25 @@ abbrev subdivide : PolygonalComplex.{u, v, w} where
 
 /-! ### Corners of the subdivided complex -/
 
-/-- The corner of the subdivision at the start of the `x.2`-th of the sides replacing the
-`x.1`-th side of `f`. -/
+/-- The corner of the subdivision at the start of the {lean}`x.2`-th of the sides replacing the
+{lean}`x.1`-th side of {lean}`f`. -/
 private def subdivideCorner (f : C.Face)
     (x : (i : Fin (C.sides f)) × Fin (C.subdivideLen a (C.side f i))) : (C.subdivide a).Corner :=
   ⟨f, finSigmaFinEquiv x⟩
 
-/-- The first corner of the subdivision on the side of the corner `c`: it sits at the vertex of
-`c`, at the start of the first of the sides replacing the side of `c`. -/
+/-- The first corner of the subdivision on the side of the corner {lean}`c`: it sits at the vertex
+of {lean}`c`, at the start of the first of the sides replacing the side of {lean}`c`. -/
 def subdivideFirstCorner (c : C.Corner) : (C.subdivide a).Corner :=
   C.subdivideCorner a c.1 ⟨c.2, ⟨0, C.subdivideLen_pos a _⟩⟩
 
-/-- The last corner of the subdivision on the side of the corner `c`: it sits at the start of the
-last of the sides replacing the side of `c`. This is the new vertex when that side is attached
-along `a` or its reverse, and otherwise it is the first corner. -/
+/-- The last corner of the subdivision on the side of the corner {lean}`c`: it sits at the start of
+the last of the sides replacing the side of {lean}`c`. This is the new vertex when that side is
+attached along {lean}`a` or its reverse, and otherwise it is the first corner. -/
 def subdivideLastCorner (c : C.Corner) : (C.subdivide a).Corner :=
   C.subdivideCorner a c.1
     ⟨c.2, ⟨C.subdivideLen a (C.side c.1 c.2) - 1, Nat.sub_lt (C.subdivideLen_pos a _) one_pos⟩⟩
 
-/-- The corner of `C` on whose side a corner of the subdivision lies. -/
+/-- The corner of {lean}`C` on whose side a corner of the subdivision lies. -/
 def subdivideOriginCorner (c : (C.subdivide a).Corner) : C.Corner :=
   ⟨c.1, (finSigmaFinEquiv (n := fun i => C.subdivideLen a (C.side c.1 i)).symm c.2).1⟩
 
@@ -262,7 +272,7 @@ private theorem outgoing_subdivideCorner (f : C.Face)
 -- Not `@[simp]`: `simp` would rewrite `C.subdivideFirstCorner a ⟨f, ⟨0, h⟩⟩` to a corner on which
 -- the simp lemmas `outgoing_subdivideFirstCorner`, `prevCorner_subdivideFirstCorner`, ... no
 -- longer fire.
-/-- The corner `0` of a face of `C` gives the corner `0` of that face in the subdivision. -/
+/-- The corner $`0` of a face of {lean}`C` gives the corner $`0` of that face in the subdivision. -/
 theorem subdivideFirstCorner_zero (f : C.Face) (h : 0 < C.sides f) :
     C.subdivideFirstCorner a ⟨f, ⟨0, h⟩⟩ = ⟨f, ⟨0, (C.subdivide a).sides_pos f⟩⟩ :=
   Sigma.ext rfl (heq_of_eq (Fin.ext (by simp [subdivideFirstCorner, subdivideCorner])))
@@ -309,16 +319,16 @@ theorem eq_subdivideFirstCorner_or_eq_subdivideLastCorner (c : (C.subdivide a).C
     · have := C.subdivideLen_of_not a h
       omega
 
-/-- The side starting at the first corner on the side of `c` is attached along the initial half
-of the dart of `c`. -/
+/-- The side starting at the first corner on the side of {lean}`c` is attached along the initial
+half of the dart of {lean}`c`. -/
 @[simp] theorem outgoing_subdivideFirstCorner (c : C.Corner) :
     (C.subdivide a).outgoing (C.subdivideFirstCorner a c) = .inl (C.outgoing c) := by
   rw [C.outgoing_def]
   exact (C.outgoing_subdivideCorner a _ _).trans
     (C.subdivideBlock_zero a c.1 c.2 ⟨0, C.subdivideLen_pos a _⟩ rfl)
 
-/-- The side starting at the last corner on the side of `c` is attached along the last dart of
-the path replacing the dart of `c`. -/
+/-- The side starting at the last corner on the side of {lean}`c` is attached along the last dart of
+the path replacing the dart of {lean}`c`. -/
 @[simp] theorem outgoing_subdivideLastCorner (c : C.Corner) :
     (C.subdivide a).outgoing (C.subdivideLastCorner a c) =
       C.graph.subdivideLast a (C.outgoing c) := by
@@ -328,7 +338,8 @@ the path replacing the dart of `c`. -/
       ⟨C.subdivideLen a (C.side c.1 c.2) - 1, Nat.sub_lt (C.subdivideLen_pos a _) one_pos⟩
       (Nat.sub_add_cancel (C.subdivideLen_pos a _)))
 
-/-- A side of the subdivision lies on the side of the corner of `C` on whose side it starts. -/
+/-- A side of the subdivision lies on the side of the corner of {lean}`C` on whose side it starts.
+-/
 @[simp] theorem subdivideOrigin_outgoing (c : (C.subdivide a).Corner) :
     C.graph.subdivideOrigin a ((C.subdivide a).outgoing c) =
       C.outgoing (C.subdivideOriginCorner a c) := by
@@ -362,8 +373,8 @@ theorem eq_subdivideLastCorner_of_outgoing_eq_inr {c : (C.subdivide a).Corner} {
   · exact hc
 
 variable {C a} in
-/-- A corner of the subdivision is determined by the side of `C` on which it lies and by the dart
-of its side. -/
+/-- A corner of the subdivision is determined by the side of {lean}`C` on which it lies and by the
+dart of its side. -/
 theorem eq_of_subdivideOriginCorner_eq_of_outgoing_eq {c c' : (C.subdivide a).Corner}
     (h : C.subdivideOriginCorner a c = C.subdivideOriginCorner a c')
     (h' : (C.subdivide a).outgoing c = (C.subdivide a).outgoing c') : c = c' := by
@@ -401,8 +412,8 @@ theorem nextCorner_subdivideFirstCorner_of_eq_or_eq {c : C.Corner}
       (by simp only [hlen]; omega)))).trans ?_
   exact congrArg (fun j => C.subdivideCorner a c.1 ⟨c.2, j⟩) (Fin.ext (by simp only; omega))
 
-/-- The side ending at the first corner on the side of `c` is attached along the last dart of the
-path replacing the incoming dart of `c`. -/
+/-- The side ending at the first corner on the side of {lean}`c` is attached along the last dart of
+the path replacing the incoming dart of {lean}`c`. -/
 @[simp] theorem incoming_subdivideFirstCorner (c : C.Corner) :
     (C.subdivide a).incoming (C.subdivideFirstCorner a c) =
       C.graph.subdivideLast a (C.incoming c) := by
@@ -418,7 +429,7 @@ theorem incoming_subdivideLastCorner_of_eq_or_eq {c : C.Corner}
   rw [← nextCorner_subdivideFirstCorner_of_eq_or_eq h, incoming_nextCorner,
     outgoing_subdivideFirstCorner]
 
-/-- The first corner on the side of `c` sits at the vertex of `c`. -/
+/-- The first corner on the side of {lean}`c` sits at the vertex of {lean}`c`. -/
 @[simp] theorem cornerVertex_subdivideFirstCorner (c : C.Corner) :
     (C.subdivide a).cornerVertex (C.subdivideFirstCorner a c) = some (C.cornerVertex c) := by
   rw [← src_outgoing, outgoing_subdivideFirstCorner, SerreGraph.subdivide_src_inl, src_outgoing]
@@ -433,8 +444,8 @@ theorem cornerVertex_subdivideLastCorner_of_eq_or_eq {c : C.Corner}
 
 /-! ### Side counts and link degrees -/
 
-/-- The sides of the subdivision attached along the initial half of `e` are the first sides
-replacing the sides of `C` attached along `e`. -/
+/-- The sides of the subdivision attached along the initial half of {lean}`e` are the first sides
+replacing the sides of {lean}`C` attached along {lean}`e`. -/
 private def subdivideSideInlEquiv (e : C.graph.E) :
     {c : (C.subdivide a).Corner // (C.subdivide a).outgoing c = .inl e} ≃
       {c : C.Corner // C.outgoing c = e} where
@@ -445,7 +456,7 @@ private def subdivideSideInlEquiv (e : C.graph.E) :
   right_inv c := Subtype.ext (C.subdivideOriginCorner_subdivideFirstCorner a c.val)
 
 /-- The sides of the subdivision attached along a dart starting at the new vertex are the last
-sides replacing the sides of `C` attached along the dart on which it lies. -/
+sides replacing the sides of {lean}`C` attached along the dart on which it lies. -/
 private def subdivideSideInrEquiv (b : Bool) :
     {c : (C.subdivide a).Corner // (C.subdivide a).outgoing c = .inr b} ≃
       {c : C.Corner // C.outgoing c = cond b a (C.graph.rev a)} where
@@ -457,8 +468,8 @@ private def subdivideSideInrEquiv (b : Bool) :
   left_inv c := Subtype.ext (eq_subdivideLastCorner_of_outgoing_eq_inr c.property).symm
   right_inv c := Subtype.ext (C.subdivideOriginCorner_subdivideLastCorner a c.val)
 
-/-- The sides of the subdivision attached along a dart `x` correspond to the sides of `C` attached
-along the dart on which `x` lies. -/
+/-- The sides of the subdivision attached along a dart {lean}`x` correspond to the sides of
+{lean}`C` attached along the dart on which {lean}`x` lies. -/
 private def subdivideSideEquiv : (x : (C.subdivide a).graph.E) →
     {c : (C.subdivide a).Corner // (C.subdivide a).outgoing c = x} ≃
       {c : C.Corner // C.outgoing c = C.graph.subdivideOrigin a x}
@@ -467,26 +478,27 @@ private def subdivideSideEquiv : (x : (C.subdivide a).graph.E) →
   | .inr b => (C.subdivideSideInrEquiv a b).trans
       (Equiv.subtypeEquivRight fun _ => by rw [SerreGraph.subdivideOrigin_inr])
 
-/-- The number of sides of the subdivision attached along a dart `x` is the number of sides of
-`C` attached along the dart on which `x` lies. -/
+/-- The number of sides of the subdivision attached along a dart {lean}`x` is the number of sides of
+{lean}`C` attached along the dart on which {lean}`x` lies. -/
 theorem sideCount_subdivide (x : (C.subdivide a).graph.E) :
     (C.subdivide a).sideCount x = C.sideCount (C.graph.subdivideOrigin a x) := by
   rw [sideCount_def, sideCount_def]
   exact Nat.card_congr (C.subdivideSideEquiv a x)
 
-/-- The initial half of a dart `e` lies on as many sides of the subdivision as `e` lies on sides
-of `C`. -/
+/-- The initial half of a dart {lean}`e` lies on as many sides of the subdivision as {lean}`e` lies
+on sides of {lean}`C`. -/
 @[simp] theorem sideCount_subdivide_inl (e : C.graph.E) :
     (C.subdivide a).sideCount (.inl e) = C.sideCount e := by
   rw [sideCount_subdivide, SerreGraph.subdivideOrigin_inl]
 
-/-- The dart from the new vertex to the target of `a` lies on as many sides of the subdivision as
-`a` lies on sides of `C`, and the dart to the source of `a` on as many as the reverse of `a`. -/
+/-- The dart from the new vertex to the target of {lean}`a` lies on as many sides of the subdivision
+as {lean}`a` lies on sides of {lean}`C`, and the dart to the source of {lean}`a` on as many as the
+reverse of {lean}`a`. -/
 @[simp] theorem sideCount_subdivide_inr (b : Bool) :
     (C.subdivide a).sideCount (.inr b) = C.sideCount (cond b a (C.graph.rev a)) := by
   rw [sideCount_subdivide, SerreGraph.subdivideOrigin_inr]
 
-/-- A dart of the subdivision has the link degree of the dart of `C` on which it lies. -/
+/-- A dart of the subdivision has the link degree of the dart of {lean}`C` on which it lies. -/
 theorem linkDegree_subdivide (x : (C.subdivide a).graph.E) :
     (C.subdivide a).linkDegree x = C.linkDegree (C.graph.subdivideOrigin a x) := by
   rw [linkDegree_eq_natCard_sum, linkDegree_eq_natCard_sum,
@@ -506,9 +518,9 @@ theorem linkDegree_subdivide (x : (C.subdivide a).graph.E) :
 
 /-! ### Links -/
 
-/-- The map from the link of a vertex `v` of `C` to its link in the subdivision: a germ `e` is sent
-to its initial half, and the link edge of a corner at `v` to the link edge of the first corner on
-its side. -/
+/-- The map from the link of a vertex {lean}`v` of {lean}`C` to its link in the subdivision: a germ
+$`e` is sent to its initial half, and the link edge of a corner at {lean}`v` to the link edge of the
+first corner on its side. -/
 def subdivideLinkHom (v : C.graph.V) :
     (C.vertexLink v).Hom ((C.subdivide a).vertexLink (some v)) where
   mapV g := ⟨.inl g.val, congrArg some g.property⟩
@@ -560,7 +572,8 @@ private theorem src_subdivideOrigin_of_src_eq_some {x : (C.subdivide a).graph.E}
     exact Option.some_injective _ h
   · exact absurd h (by simp)
 
-/-- The germs of the subdivision at an old vertex are the initial halves of the germs of `C`. -/
+/-- The germs of the subdivision at an old vertex are the initial halves of the germs of {lean}`C`.
+-/
 theorem subdivideLinkHom_mapV_bijective (v : C.graph.V) :
     Function.Bijective (C.subdivideLinkHom a v).mapV := by
   refine ⟨fun g g' h => Subtype.ext (Sum.inl_injective (congrArg Subtype.val h)), ?_⟩
@@ -571,7 +584,7 @@ theorem subdivideLinkHom_mapV_bijective (v : C.graph.V) :
   exact ⟨⟨e, Option.some_injective _ hx⟩, rfl⟩
 
 /-- The corners of the subdivision at an old vertex are the first corners on the sides of the
-corners of `C` at that vertex. -/
+corners of {lean}`C` at that vertex. -/
 theorem subdivideLinkHom_mapE_bijective (v : C.graph.V) :
     Function.Bijective (C.subdivideLinkHom a v).mapE := by
   refine ⟨fun d d' h => Prod.ext (Subtype.ext (C.subdivideFirstCorner_injective a
@@ -580,9 +593,9 @@ theorem subdivideLinkHom_mapE_bijective (v : C.graph.V) :
   exact ⟨(⟨C.subdivideOriginCorner a c, cornerVertex_subdivideOriginCorner_of_eq_some hc⟩, b),
     Prod.ext (Subtype.ext (eq_subdivideFirstCorner_of_cornerVertex_eq_some hc).symm) rfl⟩
 
-/-- The inverse of `C.subdivideLinkHom a v`: a germ of the subdivision at `v` is sent to the dart
-of `C` on which it lies, and the link edge of a corner to that of the corner of `C` on whose side
-it lies. -/
+/-- The inverse of {lean}`C.subdivideLinkHom a v`: a germ of the subdivision at {lean}`v` is sent to
+the dart of {lean}`C` on which it lies, and the link edge of a corner to that of the corner of
+{lean}`C` on whose side it lies. -/
 private def subdivideLinkInv (v : C.graph.V) :
     ((C.subdivide a).vertexLink (some v)).Hom (C.vertexLink v) where
   mapV x := ⟨C.graph.subdivideOrigin a x.val, src_subdivideOrigin_of_src_eq_some x.property⟩
@@ -597,8 +610,8 @@ private def subdivideLinkInv (v : C.graph.V) :
   map_rev _ := rfl
 
 variable {a} in
-/-- An old vertex has a surface link in the subdivision exactly when it has one in `C`: its link
-is unchanged, and its germs keep their degrees. -/
+/-- An old vertex has a surface link in the subdivision exactly when it has one in {lean}`C`: its
+link is unchanged, and its germs keep their degrees. -/
 @[simp] theorem hasSurfaceLink_subdivide_some_iff {v : C.graph.V} :
     (C.subdivide a).HasSurfaceLink (some v) ↔ C.HasSurfaceLink v := by
   rw [hasSurfaceLink_iff, hasSurfaceLink_iff]
@@ -712,8 +725,8 @@ open PolygonalComplex
 
 variable (S : SurfaceModel.{u, v, w}) [DecidableEq S.graph.E] (a : S.graph.E)
 
-/-- The surface model obtained by subdividing the geometric edge of the dart `a`. It is reducible,
-so that its underlying complex is seen to be the subdivided complex. -/
+/-- The surface model obtained by subdividing the geometric edge of the dart {lean}`a`. It is
+reducible, so that its underlying complex is seen to be the subdivided complex. -/
 abbrev subdivide : SurfaceModel.{u, v, w} where
   toPolygonalComplex := S.toPolygonalComplex.subdivide a
   connected := S.connected.subdivide a
@@ -723,22 +736,23 @@ abbrev subdivide : SurfaceModel.{u, v, w} where
     · exact (S.hasSurfaceLink v).subdivide a
 
 /-- Subdividing an edge of a surface model does not change its Euler characteristic. This is not a
-`simp` lemma: `simp` already proves it by `PolygonalComplex.eulerChar_subdivide`, finding the
-finiteness instances of a surface model. -/
+{tactic}`simp` lemma: {tactic}`simp` already proves it by
+{name}`PolygonalComplex.eulerChar_subdivide`, finding the finiteness instances of a surface model.
+-/
 theorem eulerChar_subdivide :
     (S.toPolygonalComplex.subdivide a).eulerChar = S.eulerChar := by
   have : Finite S.graph.GeomEdge := Finite.of_surjective _ S.graph.toGeomEdge_surjective
   exact PolygonalComplex.eulerChar_subdivide _ a
 
 variable {S a} in
-/-- A dart of the subdivision is a boundary dart exactly when the dart of `S` on which it lies is
-a boundary dart. -/
+/-- A dart of the subdivision is a boundary dart exactly when the dart of {lean}`S` on which it lies
+is a boundary dart. -/
 theorem mem_boundaryDarts_subdivide_iff {x : (S.subdivide a).graph.E} :
     x ∈ (S.subdivide a).boundaryDarts ↔ S.graph.subdivideOrigin a x ∈ S.boundaryDarts := by
   rw [← linkDegree_eq_one_iff_mem_boundaryDarts, ← linkDegree_eq_one_iff_mem_boundaryDarts,
     linkDegree_subdivide]
 
-/-- The boundary darts of the subdivision are the darts lying on boundary darts of `S`. -/
+/-- The boundary darts of the subdivision are the darts lying on boundary darts of {lean}`S`. -/
 theorem boundaryDarts_subdivide :
     (S.subdivide a).boundaryDarts = S.graph.subdivideOrigin a ⁻¹' S.boundaryDarts :=
   Set.ext fun _ => mem_boundaryDarts_subdivide_iff
@@ -766,7 +780,7 @@ dart is a boundary dart. -/
 
 /-! ### The subdivided torus -/
 
-/-- Subdividing an edge of the torus keeps the Euler characteristic `0`. -/
+/-- Subdividing an edge of the torus keeps the Euler characteristic $`0`. -/
 theorem eulerChar_torus_subdivide (a : torus.graph.E) : (torus.subdivide a).eulerChar = 0 :=
   (torus.eulerChar_subdivide a).trans eulerChar_torus
 

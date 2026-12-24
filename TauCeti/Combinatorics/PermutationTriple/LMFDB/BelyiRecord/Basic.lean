@@ -8,82 +8,89 @@ module
 public import TauCeti.Combinatorics.PermutationTriple.Passport.Class
 public import TauCeti.Combinatorics.PermutationTriple.Passport.OfTriple
 public import TauCeti.GroupTheory.Perm.Cycle.Notation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Belyi-map records and the translation of stored triples
 
-The LMFDB table of Belyi maps stores, for each Galois orbit of Belyi maps, the monodromy triples
-of the maps in the orbit. The database composes permutations from left to right, so a stored
-triple `(σ0, σ1, σinf)` satisfies `σ0 * σ1 * σinf = 1` in Mathlib's multiplication, the opposite
-of the relation `σinf * σ1 * σ0 = 1` imposed on a `TauCeti.PermutationTriple`. Such a stored
-triple is a `TauCeti.PermutationTriple.LMFDB.StoredTriple`, and the triple it denotes is its
-image `TauCeti.PermutationTriple.LMFDB.StoredTriple.toTriple` under the inverse of
-`TauCeti.PermutationTriple.equivOppositeConvention`: the componentwise inverse.
+The LMFDB table of Belyi maps stores, for each Galois orbit of Belyi maps, the monodromy triples of
+the maps in the orbit. The database composes permutations from left to right, so a stored triple
+{forward_lean (ns := TauCeti.PermutationTriple.LMFDB.BelyiRecord.IsValidFor)}`(σ0, σ1, σinf)`
+satisfies
+{forward_lean (ns := TauCeti.PermutationTriple.LMFDB.BelyiRecord.IsValidFor)}`σ0 * σ1 * σinf = 1` in
+Mathlib's multiplication, the opposite of the relation
+{forward_lean (ns := TauCeti.PermutationTriple.LMFDB.BelyiRecord.IsValidFor)}`σinf * σ1 * σ0 = 1`
+imposed on a {name}`TauCeti.PermutationTriple`. Such a stored triple is a
+{forward}`TauCeti.PermutationTriple.LMFDB.StoredTriple`, and the triple it denotes is its image
+{forward}`TauCeti.PermutationTriple.LMFDB.StoredTriple.toTriple` under the inverse of
+{name}`TauCeti.PermutationTriple.equivOppositeConvention`: the componentwise inverse.
 
-The first part of this file proves that this translation preserves every invariant a record
-asserts, each computed directly on the stored permutations: the ordered full cycle partitions,
-the orders, the monodromy group, connectedness, the automorphism group, the Euler
-characteristic and genus, and membership in a passport. It also commutes with relabeling the
-sheets. Reading a stored triple without the translation is wrong as soon as its first two
-components do not commute, by
-`TauCeti.PermutationTriple.LMFDB.StoredTriple.mul_mul_eq_one_iff_commute`, so a stored triple
-whose first two components commute cannot detect the convention.
+The first part of this file proves that this translation preserves every invariant a record asserts,
+each computed directly on the stored permutations: the ordered full cycle partitions, the orders,
+the monodromy group, connectedness, the automorphism group, the Euler characteristic and genus, and
+membership in a passport. It also commutes with relabeling the sheets. Reading a stored triple
+without the translation is wrong as soon as its first two components do not commute, by
+{forward}`TauCeti.PermutationTriple.LMFDB.StoredTriple.mul_mul_eq_one_iff_commute`, so a stored
+triple whose first two components commute cannot detect the convention.
 
-The second part mirrors one row of the table as a `TauCeti.PermutationTriple.LMFDB.BelyiRecord`.
-Its stored triples are listed position by position against the stored complex embeddings of the
-base field, which is recorded by the field
-`TauCeti.PermutationTriple.LMFDB.BelyiRecord.storedEmbeddingCount_eq_triplesLength`. The number of
-embedding entries is the natural number
-`TauCeti.PermutationTriple.LMFDB.BelyiRecord.storedEmbeddingCount`, and the stored orbit size is
-asserted to equal it, not the size of a Galois orbit of isomorphism classes: several stored
+The second part mirrors one row of the table as a
+{forward}`TauCeti.PermutationTriple.LMFDB.BelyiRecord`. Its stored triples are listed position by
+position against the stored complex embeddings of the base field, which is recorded by the field
+{forward}`TauCeti.PermutationTriple.LMFDB.BelyiRecord.storedEmbeddingCount_eq_triplesLength`. The
+number of embedding entries is the natural number
+{forward}`TauCeti.PermutationTriple.LMFDB.BelyiRecord.storedEmbeddingCount`, and the stored orbit
+size is asserted to equal it, not the size of a Galois orbit of isomorphism classes: several stored
 triples may be simultaneously conjugate, so the isomorphism classes they represent,
-`TauCeti.PermutationTriple.LMFDB.BelyiRecord.storedClasses`, may be fewer than the stored
-entries. `TauCeti.PermutationTriple.LMFDB.BelyiRecord.IsValidFor` states what a row asserts about
-a passport, and the theorems following it read the stored partitions, genus, and monodromy group
-off the stored permutations, and bound the number of stored classes by the passport size.
+{forward}`TauCeti.PermutationTriple.LMFDB.BelyiRecord.storedClasses`, may be fewer than the stored
+entries. {forward}`TauCeti.PermutationTriple.LMFDB.BelyiRecord.IsValidFor` states what a row asserts
+about a passport, and the theorems following it read the stored partitions, genus, and monodromy
+group off the stored permutations, and bound the number of stored classes by the passport size.
 
 The table also stores each triple in disjoint cycle notation, which omits fixed points and writes
 the identity as the empty product. A row parses it into lists of cycles
-(`TauCeti.PermutationTriple.LMFDB.CycleNotationTriple`), and validity asks that it be a disjoint
-cycle notation (`Equiv.Perm.IsCycleNotation`) for the stored triple in the same position. The
-notation is not translated: the stored notation of a component is reversed cycle by cycle to give
-the notation of the corresponding component of the translated triple
-(`TauCeti.PermutationTriple.LMFDB.StoredTriple.IsCycleNotation.isCycleNotation_toTriple_σ0`). The
-listed lengths are the stored permutation's `Equiv.Perm.cycleType`, so the stored partitions are
-the listed lengths padded by parts equal to one
-(`TauCeti.PermutationTriple.LMFDB.BelyiRecord.IsValidFor.lambdas_eq_of_mem_triplesCyc`).
+({forward}`TauCeti.PermutationTriple.LMFDB.CycleNotationTriple`), and validity asks that it be a
+disjoint cycle notation ({name}`Equiv.Perm.IsCycleNotation`) for the stored triple in the same
+position. The notation is not translated: the stored notation of a component is reversed cycle by
+cycle to give the notation of the corresponding component of the translated triple
+({forward}`TauCeti.PermutationTriple.LMFDB.StoredTriple.IsCycleNotation.isCycleNotation_toTriple_σ0`).
+The listed lengths are the stored permutation's {name}`Equiv.Perm.cycleType`, so the stored
+partitions are the listed lengths padded by parts equal to one
+({forward}`TauCeti.PermutationTriple.LMFDB.BelyiRecord.IsValidFor.lambdas_eq_of_mem_triplesCyc`).
 
 The stored base field, the defining equations of the curve and the map, the floating-point
 values of the embeddings, and the labels are carried as data and are not interpreted here.
 
 ## Main definitions
 
-* `TauCeti.PermutationTriple.LMFDB.StoredTriple`: a triple in the database's convention.
-* `TauCeti.PermutationTriple.LMFDB.StoredTriple.toTriple`: the triple it denotes.
-* `TauCeti.PermutationTriple.LMFDB.StoredTriple.IsCycleNotation`: a stored triple written in
-  disjoint cycle notation.
-* `TauCeti.PermutationTriple.LMFDB.BelyiRecord`: a parsed row of the Belyi-map table.
-* `TauCeti.PermutationTriple.LMFDB.BelyiRecord.storedEmbeddingCount`: the number of stored
+* {forward}`TauCeti.PermutationTriple.LMFDB.StoredTriple`: a triple in the database's convention.
+* {forward}`TauCeti.PermutationTriple.LMFDB.StoredTriple.toTriple`: the triple it denotes.
+* {forward}`TauCeti.PermutationTriple.LMFDB.StoredTriple.IsCycleNotation`: a stored triple written
+  in disjoint cycle notation.
+* {forward}`TauCeti.PermutationTriple.LMFDB.BelyiRecord`: a parsed row of the Belyi-map table.
+* {forward}`TauCeti.PermutationTriple.LMFDB.BelyiRecord.storedEmbeddingCount`: the number of stored
   embedding entries.
-* `TauCeti.PermutationTriple.LMFDB.BelyiRecord.IsValidFor`: validity of a row for a passport.
+* {forward}`TauCeti.PermutationTriple.LMFDB.BelyiRecord.IsValidFor`: validity of a row for a
+  passport.
 
 ## Main results
 
-* `TauCeti.PermutationTriple.LMFDB.StoredTriple.toTriple_eq_iff`: the translation is the
+* {forward}`TauCeti.PermutationTriple.LMFDB.StoredTriple.toTriple_eq_iff`: the translation is the
   opposite-convention equivalence.
-* `TauCeti.PermutationTriple.LMFDB.StoredTriple.genus_toTriple` and
-  `TauCeti.PermutationTriple.LMFDB.StoredTriple.hasPassport_toTriple_iff`, with their companions:
-  the invariants of the translated triple, read off the stored permutations.
-* `TauCeti.PermutationTriple.LMFDB.BelyiRecord.IsValidFor.lambdas_eq_of_mem_triplesCyc`: the
-  stored partitions of a valid row are the cycle lengths of its stored cycle notation, padded by
+* {forward}`TauCeti.PermutationTriple.LMFDB.StoredTriple.genus_toTriple` and
+  {forward}`TauCeti.PermutationTriple.LMFDB.StoredTriple.hasPassport_toTriple_iff`, with their
+  companions: the invariants of the translated triple, read off the stored permutations.
+* {forward}`TauCeti.PermutationTriple.LMFDB.BelyiRecord.IsValidFor.lambdas_eq_of_mem_triplesCyc`:
+  the stored partitions of a valid row are the cycle lengths of its stored cycle notation, padded by
   fixed points.
-* `TauCeti.PermutationTriple.LMFDB.BelyiRecord.IsValidFor.card_storedClasses_le_passportSize`:
+* {forward}`TauCeti.PermutationTriple.LMFDB.BelyiRecord.IsValidFor.card_storedClasses_le_passportSize`:
   the stored triples of a valid row represent at most as many isomorphism classes as the passport
   has.
 
 ## References
 
-* M. Musty, S. Schiavone, J. Sijsling, J. Voight, *A database of Belyi maps*, Proceedings of the
+* M. Musty, S. Schiavone, J. Sijsling, J. Voight, _A database of Belyi maps_, Proceedings of the
   Thirteenth Algorithmic Number Theory Symposium, Open Book Series 2, 2019, §2.
 * LMFDB, [Belyi maps](https://www.lmfdb.org/Belyi/).
 -/
@@ -97,13 +104,13 @@ namespace PermutationTriple
 namespace LMFDB
 
 /-- A permutation triple as the LMFDB stores it. The database composes permutations from left to
-right, so its stored triples satisfy `σ0 * σ1 * σinf = 1` in Mathlib's multiplication. -/
+right, so its stored triples satisfy {lean}`σ0 * σ1 * σinf = 1` in Mathlib's multiplication. -/
 abbrev StoredTriple (n : ℕ) : Type :=
   {p : Perm (Fin n) × Perm (Fin n) × Perm (Fin n) // p.1 * p.2.1 * p.2.2 = 1}
 
-/-- A triple of permutations of `Fin n` in disjoint cycle notation, as the database's cycle
+/-- A triple of permutations of {lean}`Fin n` in disjoint cycle notation, as the database's cycle
 notation is parsed: each component is a list of cycles, each cycle the list of its points in
-order, where the stored point `i` is the element `i - 1` of `Fin n`. -/
+order, where the stored point $`i` is the element $`i - 1` of {lean}`Fin n`. -/
 abbrev CycleNotationTriple (n : ℕ) : Type :=
   List (List (Fin n)) × List (List (Fin n)) × List (List (Fin n))
 
@@ -125,7 +132,8 @@ def toTriple : PermutationTriple n :=
 @[simp] theorem toTriple_σinf : s.toTriple.σinf = s.val.2.2⁻¹ :=
   equivOppositeConvention_symm_apply_σinf s
 
-/-- A stored triple denotes `t` exactly when it is the opposite-convention form of `t`. -/
+/-- A stored triple denotes {lean}`t` exactly when it is the opposite-convention form of {lean}`t`.
+-/
 theorem toTriple_eq_iff {t : PermutationTriple n} :
     s.toTriple = t ↔ s = equivOppositeConvention n t :=
   Equiv.symm_apply_eq _
@@ -202,9 +210,9 @@ theorem genus_toTriple :
           := by
   rw [genus_def, eulerChar_toTriple]
 
-/-- A connected translated triple has passport `P` exactly when the group generated by the
-first two stored components is conjugate to the reference group of `P` and the stored components
-have the partitions of `P`. -/
+/-- A connected translated triple has passport {lean}`P` exactly when the group generated by the
+first two stored components is conjugate to the reference group of {lean}`P` and the stored
+components have the partitions of {lean}`P`. -/
 theorem hasPassport_toTriple_iff (hs : s.toTriple.IsConnected) (P : PassportSpec n) :
     PassportSpec.HasPassport ⟨s.toTriple, hs⟩ P ↔
       (∃ τ : Perm (Fin n),
@@ -215,14 +223,14 @@ theorem hasPassport_toTriple_iff (hs : s.toTriple.IsConnected) (P : PassportSpec
 
 /-! ### Stored cycle notation -/
 
-/-- `c` writes each component of `s` in disjoint cycle notation, as the database stores it: fixed
-points are omitted and the identity is the empty list of cycles. -/
+/-- {lean}`c` writes each component of {lean}`s` in disjoint cycle notation, as the database stores
+it: fixed points are omitted and the identity is the empty list of cycles. -/
 structure IsCycleNotation (c : CycleNotationTriple n) : Prop where
-  /-- `c.1` writes the first stored component. -/
+  /-- {lean}`c.1` writes the first stored component. -/
   σ0 : s.val.1.IsCycleNotation c.1
-  /-- `c.2.1` writes the second stored component. -/
+  /-- {lean}`c.2.1` writes the second stored component. -/
   σ1 : s.val.2.1.IsCycleNotation c.2.1
-  /-- `c.2.2` writes the third stored component. -/
+  /-- {lean}`c.2.2` writes the third stored component. -/
   σinf : s.val.2.2.IsCycleNotation c.2.2
 
 /-- Every stored triple can be written in disjoint cycle notation. -/
@@ -272,13 +280,14 @@ end StoredTriple
 
 /-! ### Belyi-map records -/
 
-/-- A row of the LMFDB table of Belyi maps in degree `n`, with its stored fields parsed into Lean
-data. The row describes one Galois orbit of Belyi maps. Its stored degree is the field `deg`,
-which validity identifies with `n`.
+/-- A row of the LMFDB table of Belyi maps in degree {lean}`n`, with its stored fields parsed into
+Lean data. The row describes one Galois orbit of Belyi maps. Its stored degree is the field
+{forward (full := TauCeti.PermutationTriple.LMFDB.BelyiRecord.deg)}`deg`, which validity identifies
+with {lean}`n`.
 
-The stored triples are kept in the database's convention, as `StoredTriple`s, and are listed
-position by position against the stored complex embeddings of the base field: the `i`-th triple
-is the monodromy of the map under the `i`-th embedding. The remaining fields are carried as data
+The stored triples are kept in the database's convention, as {name}`StoredTriple`s, and are listed
+position by position against the stored complex embeddings of the base field: the $`i`-th triple
+is the monodromy of the map under the $`i`-th embedding. The remaining fields are carried as data
 and are not interpreted here. -/
 structure BelyiRecord (n : ℕ) where
   /-- The stored label of the Galois orbit. -/
@@ -287,7 +296,7 @@ structure BelyiRecord (n : ℕ) where
   plabel : String
   /-- The stored degree. -/
   deg : ℕ
-  /-- The stored full cycle partitions at `0`, `1`, and `∞`, fixed points included. -/
+  /-- The stored full cycle partitions at $`0`, $`1`, and $`\infty`, fixed points included. -/
   lambdas : Multiset ℕ × Multiset ℕ × Multiset ℕ
   /-- The stored genus. -/
   g : ℕ
@@ -350,11 +359,11 @@ theorem card_storedClasses_le_storedEmbeddingCount :
     ← List.length_map (fun s ↦ IsoClass.mk s.toTriple)]
   exact List.toFinset_card_le _
 
-/-- A row is valid for the passport `P` when its stored degree is the degree, its stored orbit
-size is its number of stored embedding entries, it stores at least one triple, every stored
-triple denotes a connected triple with passport `P`, its stored cycle notation writes the stored
-triples position by position, the stored partitions are those of `P`, and the stored genus is the
-genus of every stored triple.
+/-- A row is valid for the passport {lean}`P` when its stored degree is the degree, its stored orbit
+size is its number of stored embedding entries, it stores at least one triple, every stored triple
+denotes a connected triple with passport {lean}`P`, its stored cycle notation writes the stored
+triples position by position, the stored partitions are those of {lean}`P`, and the stored genus is
+the genus of every stored triple.
 
 The labels, the base field, the equations, and the embedding values are not constrained. -/
 structure IsValidFor (P : PassportSpec n) : Prop where
@@ -364,13 +373,13 @@ structure IsValidFor (P : PassportSpec n) : Prop where
   orbitSize_eq : r.orbitSize = r.storedEmbeddingCount
   /-- At least one triple is stored. -/
   triples_ne_nil : r.triples ≠ []
-  /-- Every stored triple denotes a connected triple with passport `P`. -/
+  /-- Every stored triple denotes a connected triple with passport {lean}`P`. -/
   hasPassport :
     ∀ s ∈ r.triples, ∃ hs : s.toTriple.IsConnected, PassportSpec.HasPassport ⟨s.toTriple, hs⟩ P
   /-- The stored cycle notation writes the stored triples, position by position. -/
   forall₂_isCycleNotation :
     List.Forall₂ (fun c s ↦ StoredTriple.IsCycleNotation s c) r.triplesCyc r.triples
-  /-- The stored partitions are those of `P`. -/
+  /-- The stored partitions are those of {lean}`P`. -/
   lambdas_eq : r.lambdas = (P.lam0, P.lam1, P.laminf)
   /-- The stored genus is the genus of every stored triple. -/
   g_eq : ∀ s ∈ r.triples, r.g = s.toTriple.genus
@@ -441,7 +450,7 @@ theorem exists_mem_triples_isCycleNotation (h : r.IsValidFor P) {c : CycleNotati
     · obtain ⟨s, hs, hsc⟩ := ih hc
       exact ⟨s, List.mem_cons_of_mem _ hs, hsc⟩
 
-/-- **The stored partitions from the stored cycle notation.** The stored partitions of a valid row
+/-- *The stored partitions from the stored cycle notation.* The stored partitions of a valid row
 are the cycle lengths of each of its stored cycle notations, padded by one part equal to one for
 every omitted fixed point. -/
 theorem lambdas_eq_of_mem_triplesCyc (h : r.IsValidFor P) {c : CycleNotationTriple n}
@@ -526,9 +535,9 @@ theorem IsValidFor.of_hasPassport {P P' : PassportSpec n} {t : ConnectedTriple n
   exact h
 
 variable {r} in
-/-- A row storing a single triple `s`, written by its single cycle-notation entry, with orbit size
-one, is valid for every passport of `s` once its stored degree, partitions and genus are those
-of `s`. -/
+/-- A row storing a single triple {lean}`s`, written by its single cycle-notation entry, with orbit
+size one, is valid for every passport of {lean}`s` once its stored degree, partitions and genus are
+those of {lean}`s`. -/
 theorem isValidFor_of_triples_eq_singleton {P : PassportSpec n} {s : StoredTriple n}
     {c : CycleNotationTriple n} (hdeg : r.deg = n) (horbitSize : r.orbitSize = 1)
     (htriples : r.triples = [s]) (htriplesCyc : r.triplesCyc = [c]) (hc : s.IsCycleNotation c)
@@ -552,11 +561,11 @@ theorem isValidFor_of_triples_eq_singleton {P : PassportSpec n} {s : StoredTripl
     exact hg
 
 /-- Every connected triple is the stored triple of a formal row that is valid for its passport, so
-`TauCeti.PermutationTriple.LMFDB.BelyiRecord.IsValidFor` is not vacuous. The row carries
+{name}`TauCeti.PermutationTriple.LMFDB.BelyiRecord.IsValidFor` is not vacuous. The row carries
 placeholder data in the fields that validity leaves unconstrained: the base-field polynomial
-`X - 1` with a single embedding entry, and empty labels and equations. Its cycle notation is some
+$`X - 1` with a single embedding entry, and empty labels and equations. Its cycle notation is some
 disjoint cycle notation for the stored triple. It is not a certificate that
-the corresponding Belyi map is defined over `ℚ`, which this theorem does not establish. -/
+the corresponding Belyi map is defined over $`\mathbb{Q}`, which this theorem does not establish. -/
 theorem exists_isValidFor (t : ConnectedTriple n) :
     ∃ r : BelyiRecord n,
       r.IsValidFor t.passportOf ∧ r.triples = [equivOppositeConvention n t.val] := by

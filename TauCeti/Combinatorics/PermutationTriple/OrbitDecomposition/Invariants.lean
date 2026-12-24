@@ -8,6 +8,8 @@ module
 public import TauCeti.Combinatorics.PermutationTriple.OrbitDecomposition.Basic
 public import TauCeti.Combinatorics.PermutationTriple.EulerCharacteristic
 
+set_option doc.verso true
+
 /-!
 # Additivity over the connected components of a permutation triple
 
@@ -15,14 +17,14 @@ Applying indexed disjoint-sum additivity to the monodromy-orbit decomposition co
 the cycle partitions, cycle counts and Euler characteristic of any permutation triple
 from its connected restrictions.
 
-In particular, if there are `c` monodromy orbits, the Euler characteristic is
-`2c - 2∑ g`, where the sum ranges over the genera of the connected restrictions. The genus
+In particular, if there are $`c` monodromy orbits, the Euler characteristic is
+$`2c - 2\sum g`, where the sum ranges over the genera of the connected restrictions. The genus
 of a disconnected triple itself has no such geometric meaning; all genera in this formula
 are those of the connected components.
 
 ## References
 
-* S. K. Lando, A. K. Zvonkin, *Graphs on Surfaces and Their Applications*, Encyclopaedia of
+* S. K. Lando, A. K. Zvonkin, _Graphs on Surfaces and Their Applications_, Encyclopaedia of
   Mathematical Sciences 141, Springer 2004, §1.5.
 -/
 
@@ -77,7 +79,7 @@ theorem eulerChar_eq_two_mul_card_sub_two_mul_sum_genus :
 
 omit [Fintype t.MonodromyOrbit] in
 /-- A triple has Euler characteristic twice its number of connected components exactly when
-every connected restriction has Euler characteristic `2`, that is, is a sphere. -/
+every connected restriction has Euler characteristic $`2`, that is, is a sphere. -/
 theorem eulerChar_eq_two_mul_card_monodromyOrbit_iff :
     t.eulerChar = 2 * Nat.card t.MonodromyOrbit ↔
       ∀ O : t.MonodromyOrbit, (t.restrictToOrbit O).eulerChar = 2 := by

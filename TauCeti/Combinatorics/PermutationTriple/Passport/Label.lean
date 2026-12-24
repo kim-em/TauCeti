@@ -7,17 +7,20 @@ module
 
 public import TauCeti.Combinatorics.PermutationTriple.Passport.OfTriple
 public import TauCeti.GroupTheory.Perm.TransitiveGroupLabel.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stable label data for permutation-triple passports
 
-The stable mathematical part of a passport label consists of its degree, a transitive-group
-label, and the three ordered full cycle partitions at `0`, `1`, and `∞`. The degree is the
-index of `TauCeti.PassportLabel`; the group index is zero-based internally, so an index `j` is
-displayed externally as `nT(j + 1)`.
+The stable mathematical part of a passport label consists of its degree, a transitive-group label,
+and the three ordered full cycle partitions at $`0`, $`1`, and $`\infty`. The degree is the index of
+{forward}`TauCeti.PassportLabel`; the group index is zero-based internally, so an index $`j` is
+displayed externally as $`\operatorname{nT}(j + 1)`.
 
-`TauCeti.PassportSpec.HasLabel` interprets this data on a passport specification. It uses
-`TauCeti.TransitiveGroupLabel`, so it compares the reference monodromy subgroup only up to
+{forward}`TauCeti.PassportSpec.HasLabel` interprets this data on a passport specification. It uses
+{name}`TauCeti.TransitiveGroupLabel`, so it compares the reference monodromy subgroup only up to
 conjugacy in the ambient symmetric group. Consequently the interpretation is unchanged when the
 reference subgroup of a passport is replaced by a conjugate.
 
@@ -26,26 +29,28 @@ orbits inside a passport and is not an intrinsic invariant of the passport.
 
 ## Main definitions
 
-* `TauCeti.PassportLabel`: the stable degree, group, and ordered partition data of a label.
-* `TauCeti.PassportLabel.groupNumber`: the one-based group number displayed after `T`.
-* `TauCeti.PassportLabel.toPassportSpec`: the canonical passport using the reference subgroup.
-* `TauCeti.PassportSpec.HasLabel`: interpretation of label data on a passport specification.
+* {forward}`TauCeti.PassportLabel`: the stable degree, group, and ordered partition data of a label.
+* {forward}`TauCeti.PassportLabel.groupNumber`: the one-based group number displayed after $`T`.
+* {forward}`TauCeti.PassportLabel.toPassportSpec`: the canonical passport using the reference
+  subgroup.
+* {forward}`TauCeti.PassportSpec.HasLabel`: interpretation of label data on a passport
+  specification.
 
 ## Main results
 
-* `TauCeti.PassportSpec.hasLabel_iff_exists_conjugate_eq_toPassportSpec`: a passport has a
+* {forward}`TauCeti.PassportSpec.hasLabel_iff_exists_conjugate_eq_toPassportSpec`: a passport has a
   label exactly when a conjugate of it is the canonical reference passport for that label.
-* `TauCeti.PassportSpec.hasLabel_conjugate_iff`: label semantics is independent of the chosen
-  representative of the reference monodromy subgroup.
-* `TauCeti.PassportSpec.HasLabel.hasPassport_iff`: a label determines the passport it labels up
-  to conjugation.
-* `TauCeti.PassportSpec.hasLabel_iff_of_hasPassport`: a passport containing a connected triple
-  has the label read directly from that triple's monodromy and cycle data.
+* {forward}`TauCeti.PassportSpec.hasLabel_conjugate_iff`: label semantics is independent of the
+  chosen representative of the reference monodromy subgroup.
+* {forward}`TauCeti.PassportSpec.HasLabel.hasPassport_iff`: a label determines the passport it
+  labels up to conjugation.
+* {forward}`TauCeti.PassportSpec.hasLabel_iff_of_hasPassport`: a passport containing a connected
+  triple has the label read directly from that triple's monodromy and cycle data.
 
 ## References
 
-* LMFDB, *Belyi map search labels*.
-* G. Butler and J. McKay, *The transitive groups of degree up to eleven*.
+* LMFDB, _Belyi map search labels_.
+* G. Butler and J. McKay, _The transitive groups of degree up to eleven_.
 -/
 
 open Equiv
@@ -54,20 +59,21 @@ public section
 
 namespace TauCeti
 
-/-- The stable mathematical data in a passport label of degree `n`.
+/-- The stable mathematical data in a passport label of degree {lean}`n`.
 
-The transitive-group index is zero-based. Thus `group = j` represents the externally displayed
-group label `nT(j + 1)`. The three partitions remain ordered by the branch points `0`, `1`, and
-`∞`. -/
+The transitive-group index is zero-based. Thus
+{forward_lean (ns := TauCeti.PassportLabel)}`group = j` represents the externally displayed group
+label $`\operatorname{nT}(j + 1)`. The three partitions remain ordered by the branch points $`0`,
+$`1`, and $`\infty`. -/
 @[ext]
 structure PassportLabel (n : ℕ) where
   /-- The zero-based index of the reference transitive group. -/
   group : TransitiveGroupIndex n
-  /-- The full cycle partition at `0`. -/
+  /-- The full cycle partition at $`0`. -/
   lam0 : Multiset ℕ
-  /-- The full cycle partition at `1`. -/
+  /-- The full cycle partition at $`1`. -/
   lam1 : Multiset ℕ
-  /-- The full cycle partition at `∞`. -/
+  /-- The full cycle partition at $`\infty`. -/
   laminf : Multiset ℕ
   deriving DecidableEq
 
@@ -75,7 +81,7 @@ namespace PassportLabel
 
 variable {n : ℕ}
 
-/-- The one-based transitive-group number displayed after `T` in an `nTj` label. -/
+/-- The one-based transitive-group number displayed after $`T` in an $`nTj` label. -/
 def groupNumber (L : PassportLabel n) : ℕ :=
   L.group + 1
 
@@ -122,8 +128,8 @@ namespace PassportSpec
 
 variable {n : ℕ}
 
-/-- A passport specification has label `L` when its reference subgroup has `L`'s transitive-group
-label and its three ordered full cycle partitions are those recorded by `L`.
+/-- A passport specification has label {lean}`L` when its reference subgroup has {lean}`L`'s
+transitive-group label and its three ordered full cycle partitions are those recorded by {lean}`L`.
 
 This predicate interprets the stable mathematical fields of a passport label. It does not assert
 that the passport is admissible and does not interpret any external orbit letter. -/
@@ -183,7 +189,7 @@ theorem hasLabel_conjugate_iff (P : PassportSpec n) (L : PassportLabel n)
   simp [HasLabel]
 
 /-- A label determines its passport up to conjugating the reference subgroup: a connected triple
-lies in a passport with label `L` exactly when its own passport has label `L`. -/
+lies in a passport with label {lean}`L` exactly when its own passport has label {lean}`L`. -/
 theorem HasLabel.hasPassport_iff {P : PassportSpec n} {L : PassportLabel n} (hP : P.HasLabel L)
     (t : ConnectedTriple n) : HasPassport t P ↔ t.passportOf.HasLabel L := by
   constructor

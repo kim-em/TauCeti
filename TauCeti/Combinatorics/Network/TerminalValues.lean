@@ -9,6 +9,8 @@ public import TauCeti.Combinatorics.Network.Hoffman
 public import TauCeti.Combinatorics.Network.MinimumCut.Residual
 import Mathlib.Tactic.NormNum
 
+set_option doc.verso true
+
 /-!
 # The interval of feasible bounded terminal values
 
@@ -30,10 +32,10 @@ the residual flow's value to the starting value, while the reverse update subtra
 
 ## References
 
-* D. P. Bertsekas, *Linear Network Optimization*, Section 1.1.3 and Exercises 2.4–2.6.
-* J. Bang-Jensen, G. Gutin, *Digraphs: Theory, Algorithms and Applications*, second edition,
+* D. P. Bertsekas, _Linear Network Optimization_, Section 1.1.3 and Exercises 2.4–2.6.
+* J. Bang-Jensen, G. Gutin, _Digraphs: Theory, Algorithms and Applications_, second edition,
   Theorem 3.4.2 and the proof of Theorem 3.9.1.
-* A. Schrijver, *Combinatorial Optimization: Polyhedra and Efficiency*, Volume A, Chapter 10.
+* A. Schrijver, _Combinatorial Optimization: Polyhedra and Efficiency_, Volume A, Chapter 10.
 -/
 
 public section
@@ -52,7 +54,7 @@ namespace BoundedFlow
 variable [LinearOrder K] [IsOrderedAddMonoid K]
 variable {lo hi : Assignment Q K} {s t : V}
 
-/-- **Subgroup-valued intermediate values.** Between any two feasible terminal values, every
+/-- *Subgroup-valued intermediate values.* Between any two feasible terminal values, every
 value in an additive subgroup containing the bounds has a realizing assignment in that subgroup.
 The endpoint assignments themselves need not take values in the subgroup. -/
 theorem exists_val_eq_mem (f g : BoundedFlow lo hi s t)
@@ -111,7 +113,7 @@ theorem range_val_eq_Icc_pairMinimumValue [DecidableEq V]
   have hmval := ((isMaximum_swap m).2 hm).val_eq_pairMinimumValue
   rw [← neg_neg m.val, ← val_swap, hmval]
 
-/-- **Integral extrema without an integral starting assignment.** If the bounds take values
+/-- *Integral extrema without an integral starting assignment.* If the bounds take values
 in an additive subgroup, a feasible bounded terminal problem has both minimum and maximum
 assignments in that subgroup. -/
 theorem exists_isMinimum_isMaximum_mem (f : BoundedFlow lo hi s t) (H : AddSubgroup K)
@@ -141,8 +143,8 @@ end BoundedFlow
 /-!
 ## A negative feasible interval
 
-There is one arrow for each ordered pair of Boolean vertices. Only the arrow `false → true`
-can carry a nonzero value; its bounds are `[-5, -2]`. The entire feasible interval is negative.
+There is one arrow for each ordered pair of Boolean vertices. Only the arrow {lean}`false → true`
+can carry a nonzero value; its bounds are $`[-5, -2]`. The entire feasible interval is negative.
 The subgroup example realizes an integer value between two nonintegral feasible values.
 -/
 

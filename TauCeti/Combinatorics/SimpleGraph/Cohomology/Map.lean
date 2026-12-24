@@ -6,16 +6,20 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Combinatorics.SimpleGraph.Cohomology.Holonomy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Changing the coefficients of the first cohomology of a graph
 
-A homomorphism of coefficient groups `A →* B` sends the `1`-cochains of a simple graph to the
-`1`-cochains and, since the coboundary of a vertex function `φ : V → A` is carried to the
-coboundary of `f ∘ φ`, the first cohomology `H¹(G, A)` to `H¹(G, B)`. This is the map through
-which a change of coefficient group acts on the first cohomology, and it is the map induced on
-`H¹(G, kˣ)` by a monoid homomorphism `k → l`, the two coefficient groups being the units of the
-coefficient rings and the parameters being recorded by unit-valued ratios.
+A homomorphism of coefficient groups {name}`MonoidHom` from $`A` to $`B` sends the $`1`-cochains of
+a simple graph to the $`1`-cochains and, since the coboundary of a vertex function
+$`\varphi : V \to A` is carried to the coboundary of $`f \circ \varphi`, the first cohomology
+$`H^1(G, A)` to $`H^1(G, B)`. This is the map through which a change of coefficient group acts on
+the first cohomology, and it is the map induced on $`H^1(G, k^x)` by a monoid homomorphism
+$`k \to l`, the two coefficient groups being the units of the coefficient rings and the parameters
+being recorded by unit-valued ratios.
 
 The map on cohomology is injective as soon as the homomorphism of coefficient groups is. The
 injectivity is the statement that a cochain whose image is a coboundary is itself a coboundary, and
@@ -28,38 +32,38 @@ the injectivity below are the reason the map is introduced.
 
 ## Main definitions
 
-* `SimpleGraph.oneCochainsMap`: the homomorphism of `1`-cochains induced by a homomorphism of
-  coefficient groups.
-* `SimpleGraph.firstCohomologyMap`: the induced homomorphism `H¹(G, A) → H¹(G, B)`.
+* {forward}`SimpleGraph.oneCochainsMap`: the homomorphism of $`1`-cochains induced by a homomorphism
+  of coefficient groups.
+* {forward}`SimpleGraph.firstCohomologyMap`: the induced homomorphism $`H^1(G, A) \to H^1(G, B)`.
 
 ## Main results
 
-* `SimpleGraph.oneCochainsMap_apply`: the image cochain takes values in the image of the
+* {forward}`SimpleGraph.oneCochainsMap_apply`: the image cochain takes values in the image of the
   homomorphism.
-* `SimpleGraph.oneCochainsMap_coboundary`: a coboundary is sent to the coboundary of the composed
-  vertex function.
-* `SimpleGraph.Walk.holonomy_oneCochainsMap`: the holonomy of an image cochain is the image of the
-  holonomy.
-* `SimpleGraph.oneCochainsMap_injective`: an injective homomorphism of coefficient groups induces
-  an injective map on `1`-cochains.
-* `SimpleGraph.oneCochainsMap_id`, `SimpleGraph.oneCochainsMap_comp`: mapping cochains is
-  functorial in the homomorphism of coefficient groups.
-* `SimpleGraph.firstCohomologyMap_mk`: the induced map sends the class of a cochain to the class of
-  its image.
-* `SimpleGraph.firstCohomologyMap_id`, `SimpleGraph.firstCohomologyMap_comp`: mapping cohomology
-  classes is functorial in the homomorphism of coefficient groups.
-* `SimpleGraph.firstCohomologyMap_mk_eq_one_iff`: a cochain is a coboundary exactly when its image
-  is a coboundary, for an injective homomorphism of coefficient groups.
-* `SimpleGraph.firstCohomologyMap_injective`: **an injective homomorphism of coefficient groups
-  induces an injective map on the first cohomology**.
+* {forward}`SimpleGraph.oneCochainsMap_coboundary`: a coboundary is sent to the coboundary of the
+  composed vertex function.
+* {forward}`SimpleGraph.Walk.holonomy_oneCochainsMap`: the holonomy of an image cochain is the image
+  of the holonomy.
+* {forward}`SimpleGraph.oneCochainsMap_injective`: an injective homomorphism of coefficient groups
+  induces an injective map on $`1`-cochains.
+* {forward}`SimpleGraph.oneCochainsMap_id`, {forward}`SimpleGraph.oneCochainsMap_comp`: mapping
+  cochains is functorial in the homomorphism of coefficient groups.
+* {forward}`SimpleGraph.firstCohomologyMap_mk`: the induced map sends the class of a cochain to the
+  class of its image.
+* {forward}`SimpleGraph.firstCohomologyMap_id`, {forward}`SimpleGraph.firstCohomologyMap_comp`:
+  mapping cohomology classes is functorial in the homomorphism of coefficient groups.
+* {forward}`SimpleGraph.firstCohomologyMap_mk_eq_one_iff`: a cochain is a coboundary exactly when
+  its image is a coboundary, for an injective homomorphism of coefficient groups.
+* {forward}`SimpleGraph.firstCohomologyMap_injective`: *an injective homomorphism of coefficient
+  groups induces an injective map on the first cohomology*.
 
 ## References
 
 The first cohomology of a graph with coefficients in the units of a field is the group in which
-C. Couture, *Skew-Zigzag Algebras*, Section 4, https://arxiv.org/abs/1509.08405, classifies
+C. Couture, _Skew-Zigzag Algebras_, Section 4, https://arxiv.org/abs/1509.08405, classifies
 skew-zigzag parameters. The map above is the change of coefficients along a homomorphism of
 coefficient groups: the map induced on the first cohomology by that homomorphism, which carries
-the class of a parameter of coefficients `k` to the class of its image of coefficients `l`.
+the class of a parameter of coefficients $`k` to the class of its image of coefficients $`l`.
 -/
 
 public section
@@ -70,7 +74,7 @@ universe u v z t
 
 variable {V : Type u} (G : SimpleGraph V)
 
-/-- The homomorphism of `1`-cochains induced by a homomorphism of coefficient groups. -/
+/-- The homomorphism of $`1`-cochains induced by a homomorphism of coefficient groups. -/
 def oneCochainsMap {A : Type v} {B : Type z} [CommGroup A] [CommGroup B] (f : A →* B) :
     G.oneCochains A →* G.oneCochains B where
   toFun σ := ⟨fun d ↦ f ((σ : G.Dart → A) d), by
@@ -91,14 +95,14 @@ variable {A : Type v} {B : Type z} [CommGroup A] [CommGroup B]
 theorem oneCochainsMap_apply (f : A →* B) (σ : G.oneCochains A) (d : G.Dart) :
     (G.oneCochainsMap f σ : G.Dart → B) d = f ((σ : G.Dart → A) d) := (rfl)
 
-/-- **A coboundary is carried to the coboundary of the composed vertex function.** -/
+/-- *A coboundary is carried to the coboundary of the composed vertex function.* -/
 @[simp]
 theorem oneCochainsMap_coboundary (f : A →* B) (φ : V → A) :
     G.oneCochainsMap f (G.coboundary A φ) = G.coboundary B (f ∘ φ) := by
   ext d
   simp [oneCochainsMap_apply, coboundary_apply, Function.comp_def]
 
-/-- An injective homomorphism of coefficient groups induces an injective map on `1`-cochains. -/
+/-- An injective homomorphism of coefficient groups induces an injective map on $`1`-cochains. -/
 theorem oneCochainsMap_injective (f : A →* B) (hf : Function.Injective f) :
     Function.Injective (G.oneCochainsMap f) := by
   intro σ τ h
@@ -132,7 +136,7 @@ theorem Walk.holonomy_oneCochainsMap {u w : V} (p : G.Walk u w) (f : A →* B)
   | nil => simp
   | cons h p ih => simp [ih]
 
-/-- **A cochain whose image is a coboundary is a coboundary**, for an injective homomorphism of
+/-- *A cochain whose image is a coboundary is a coboundary*, for an injective homomorphism of
 coefficient groups: the holonomy of the image along a closed walk is trivial, hence so is the
 holonomy of the cochain. -/
 private theorem exists_coboundary_of_eq_coboundary_map (f : A →* B) (hf : Function.Injective f)
@@ -142,7 +146,7 @@ private theorem exists_coboundary_of_eq_coboundary_map (f : A →* B) (hf : Func
     fun u p ↦ hf ?_)
   rw [← Walk.holonomy_oneCochainsMap, hψ, Walk.holonomy_coboundary, div_self', map_one]
 
-/-- **The map on the first cohomology induced by a homomorphism of coefficient groups.** -/
+/-- *The map on the first cohomology induced by a homomorphism of coefficient groups.* -/
 def firstCohomologyMap (f : A →* B) : G.FirstCohomology A →* G.FirstCohomology B :=
   FirstCohomology.lift ((FirstCohomology.mk G B).comp (G.oneCochainsMap f)) (by
     rintro _ ⟨φ, rfl⟩
@@ -174,7 +178,7 @@ theorem firstCohomologyMap_comp {C : Type t} [CommGroup C] (f : A →* B) (g : B
   obtain ⟨σ, rfl⟩ := FirstCohomology.mk_surjective x
   simp only [firstCohomologyMap_mk, oneCochainsMap_comp, MonoidHom.comp_apply]
 
-/-- **A `1`-cochain is a coboundary exactly when its image is a coboundary**, for an injective
+/-- *A $`1`-cochain is a coboundary exactly when its image is a coboundary*, for an injective
 homomorphism of coefficient groups. -/
 theorem firstCohomologyMap_mk_eq_one_iff (f : A →* B) (hf : Function.Injective f)
     (σ : G.oneCochains A) :
@@ -187,8 +191,8 @@ theorem firstCohomologyMap_mk_eq_one_iff (f : A →* B) (hf : Function.Injective
   · rintro ⟨φ, hφ, rfl⟩
     exact ⟨f ∘ φ, by rw [oneCochainsMap_coboundary]⟩
 
-/-- **An injective homomorphism of coefficient groups induces an injective map on the first
-cohomology.** -/
+/-- *An injective homomorphism of coefficient groups induces an injective map on the first
+cohomology.* -/
 theorem firstCohomologyMap_injective (f : A →* B) (hf : Function.Injective f) :
     Function.Injective (G.firstCohomologyMap f) := by
   rw [injective_iff_map_eq_one]

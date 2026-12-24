@@ -9,34 +9,37 @@ public import TauCeti.Combinatorics.PermutationTriple.CycleData
 public import TauCeti.Combinatorics.PermutationTriple.Monodromy
 public import TauCeti.GroupTheory.Perm.SumCongr
 import TauCeti.GroupTheory.Perm.SigmaCongr
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Disjoint sums of permutation triples
 
-Two covers of the thrice-punctured sphere may be laid side by side, and the resulting cover has
-the disjoint union of their sheets. On the combinatorial side this is the juxtaposition of two
-permutation triples: `TauCeti.PermutationTriple.disjointSum` takes a triple of degree `m` and one
-of degree `n` to a triple of degree `m + n`, acting through `finSumFinEquiv` by the first triple
-on the first `m` labels and by the second on the last `n`.
+Two covers of the thrice-punctured sphere may be laid side by side, and the resulting cover has the
+disjoint union of their sheets. On the combinatorial side this is the juxtaposition of two
+permutation triples: {forward}`TauCeti.PermutationTriple.disjointSum` takes a triple of degree $`m`
+and one of degree $`n` to a triple of degree $`m + n`, acting through {name}`finSumFinEquiv` by the
+first triple on the first $`m` labels and by the second on the last $`n`.
 
 ## Main results
 
-* `TauCeti.PermutationTriple.disjointSum`: the construction, componentwise
-  `Equiv.Perm.finSumPerm`.
-* `TauCeti.PermutationTriple.cycleData_disjointSum`,
-  `TauCeti.PermutationTriple.cycleCounts_disjointSum`: the cycle data of a disjoint sum is the
-  concatenation of the cycle data of its summands, and the cycle counts add.
-* `TauCeti.PermutationTriple.monodromyGroup_disjointSum`: the monodromy on both blocks is the image
-  of the common free-group representation. Both projections are surjective onto the monodromy
-  groups of the summands. For two copies of the same triple the image is the diagonal.
-* `TauCeti.PermutationTriple.not_isConnected_disjointSum`: a disjoint sum of two triples of
+* {forward}`TauCeti.PermutationTriple.disjointSum`: the construction, componentwise
+  {name}`Equiv.Perm.finSumPerm`.
+* {forward}`TauCeti.PermutationTriple.cycleData_disjointSum`,
+  {forward}`TauCeti.PermutationTriple.cycleCounts_disjointSum`: the cycle data of a disjoint sum is
+  the concatenation of the cycle data of its summands, and the cycle counts add.
+* {forward}`TauCeti.PermutationTriple.monodromyGroup_disjointSum`: the monodromy on both blocks is
+  the image of the common free-group representation. Both projections are surjective onto the
+  monodromy groups of the summands. For two copies of the same triple the image is the diagonal.
+* {forward}`TauCeti.PermutationTriple.not_isConnected_disjointSum`: a disjoint sum of two triples of
   nonzero degree is disconnected.
-* `TauCeti.PermutationTriple.indexedDisjointSum`: the disjoint sum of an indexed family of triples
-  of varying degrees, after a numbering of the disjoint union of their labels.
+* {forward}`TauCeti.PermutationTriple.indexedDisjointSum`: the disjoint sum of an indexed family of
+  triples of varying degrees, after a numbering of the disjoint union of their labels.
 
 ## References
 
-* S. K. Lando, A. K. Zvonkin, *Graphs on Surfaces and Their Applications*, Encyclopaedia of
+* S. K. Lando, A. K. Zvonkin, _Graphs on Surfaces and Their Applications_, Encyclopaedia of
   Mathematical Sciences 141, Springer 2004, §1.5.
 -/
 
@@ -50,9 +53,9 @@ namespace PermutationTriple
 
 variable {m n : ℕ}
 
-/-- The disjoint sum of two permutation triples: the triple of degree `m + n` whose components
-act by those of `s` on the first `m` labels and by those of `t` on the last `n`. It is the
-combinatorial shadow of laying two covers of the thrice-punctured sphere side by side. -/
+/-- The disjoint sum of two permutation triples: the triple of degree $`m + n` whose components act
+by those of {lean}`s` on the first {lean}`m` labels and by those of {lean}`t` on the last {lean}`n`.
+It is the combinatorial shadow of laying two covers of the thrice-punctured sphere side by side. -/
 def disjointSum (s : PermutationTriple m) (t : PermutationTriple n) :
     PermutationTriple (m + n) where
   σ0 := finSumPerm s.σ0 t.σ0
@@ -190,7 +193,7 @@ section IndexedDisjointSum
 variable {N : ℕ} {I : Type*} {d : I → ℕ}
 
 /-- The disjoint sum of an indexed family of permutation triples, transported along a numbering
-of the sigma type of their labels.  Unlike binary `disjointSum`, this construction permits the
+of the sigma type of their labels.  Unlike binary {name}`disjointSum`, this construction permits the
 summand degrees to vary with the index. -/
 def indexedDisjointSum (t : ∀ i, PermutationTriple (d i)) (e : (Σ i, Fin (d i)) ≃ Fin N) :
     PermutationTriple N where

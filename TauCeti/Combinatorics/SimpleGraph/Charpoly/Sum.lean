@@ -8,6 +8,9 @@ module
 public import TauCeti.Combinatorics.SimpleGraph.LapMatrix.Signless.Basic
 import TauCeti.Combinatorics.SimpleGraph.AdjMatrix.Basic
 import TauCeti.LinearAlgebra.Matrix.Charpoly.Block
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Characteristic polynomials of disjoint unions and connected components
@@ -17,10 +20,12 @@ disjoint union and factor over the subgraphs induced on connected components. Is
 have the same adjacency characteristic polynomial. These identities hold over any commutative
 ring and supply the algebraic decompositions used for graph spectra.
 
-The disjoint-union and isomorphism proofs are adapted from B. Braams, `lean-ASGT`
-(https://github.com/bjbraams/lean-ASGT), `ASGT/GraphSpectra/SpectralTheory.lean`
-(`charpoly_adjMatrix_sum`, `Iso.charpoly_adjMatrix_eq`). See A. E. Brouwer and W. H. Haemers,
-*Spectra of Graphs*, Springer Universitext (2012), Proposition 1.3.6 and §1.3.7, p. 7.
+The disjoint-union and isomorphism proofs are adapted from B. Braams, lean-ASGT
+(https://github.com/bjbraams/lean-ASGT), [ASGT/GraphSpectra/SpectralTheory.lean](https://github.com/bjbraams/lean-ASGT/blob/HEAD/ASGT/GraphSpectra/SpectralTheory.lean)
+({forward (full := SimpleGraph.charpoly_adjMatrix_sum)}`charpoly_adjMatrix_sum`,
+{forward (full := SimpleGraph.Iso.charpoly_adjMatrix_eq)}`Iso.charpoly_adjMatrix_eq`). See A. E.
+Brouwer and W. H. Haemers, _Spectra of Graphs_, Springer Universitext (2012), Proposition 1.3.6 and
+§1.3.7, p. 7.
 -/
 
 public section

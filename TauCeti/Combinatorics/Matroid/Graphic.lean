@@ -13,45 +13,49 @@ import Mathlib.Combinatorics.Matroid.Loop
 import TauCeti.Combinatorics.SimpleGraph.Acyclic
 import TauCeti.Combinatorics.SimpleGraph.Finite
 import TauCeti.Combinatorics.SimpleGraph.SpanningForest
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cycle matroid of a simple graph
 
-The cycle matroid of a simple graph `G` on a type `V` is the matroid on `Sym2 V` whose ground set
-is the edge set of `G` and whose independent sets are the edge sets of the forests in `G`.
-Edges of `G` can be deleted and contracted in this matroid, so that contraction needs no
+The cycle matroid of a simple graph $`G` on a type $`V` is the matroid on {forward_lean}`Sym2 V`
+whose ground set is the edge set of $`G` and whose independent sets are the edge sets of the forests
+in $`G`. Edges of $`G` can be deleted and contracted in this matroid, so that contraction needs no
 multigraphs, and it is through this matroid that invariants of matroids, such as the Tutte
-polynomial, are evaluated on graphs. In the cycle matroid of a graph on `n` vertices, a set `A`
-of edges has rank `n - c(A)`, where `c(A) = SimpleGraph.numComponents A` is the number of
-connected components of the graph on all of `V` with edge set `A`.
+polynomial, are evaluated on graphs. In the cycle matroid of a graph on $`n` vertices, a set $`A` of
+edges has rank $`n - c(A)`, where $`c(A) = \operatorname{numComponents}(A)` is the number of
+connected components of the graph on all of $`V` with edge set $`A`.
 
-The independence axioms are facts about forests: a subgraph of a forest is a forest, a forest
-with more edges than another finite forest has an edge joining two of the latter's components
-(`SimpleGraph.IsAcyclic.exists_adj_not_reachable_of_ncard_lt`), and a cycle uses finitely many
-edges (`SimpleGraph.isAcyclic_fromEdgeSet_iff_forall_finite`). Finiteness of `V` is assumed only
-in the rank formula.
+The independence axioms are facts about forests: a subgraph of a forest is a forest, a forest with
+more edges than another finite forest has an edge joining two of the latter's components
+({name}`SimpleGraph.IsAcyclic.exists_adj_not_reachable_of_ncard_lt`), and a cycle uses finitely many
+edges ({name}`SimpleGraph.isAcyclic_fromEdgeSet_iff_forall_finite`). Finiteness of $`V` is assumed
+only in the rank formula.
 
 ## Main definitions
 
-* `Matroid.IsGraphicMatroid M G`: `M` is the cycle matroid of `G`, that is, its ground set is
-  `G.edgeSet` and its independent sets are the edge sets of the forests in `G`.
-* `SimpleGraph.cycleMatroid G`: the cycle matroid of `G`.
+* {forward_lean}`Matroid.IsGraphicMatroid M G`: $`M` is the cycle matroid of $`G`, that is, its
+  ground set is {name}`SimpleGraph.edgeSet` of $`G` and its independent sets are the edge sets of
+  the forests in $`G`.
+* {forward_lean}`SimpleGraph.cycleMatroid G`: the cycle matroid of $`G`.
 
 ## Main results
 
-* `SimpleGraph.exists_isGraphicMatroid`: every simple graph has a cycle matroid, and
-  `Matroid.IsGraphicMatroid.eq`: it is unique, so that
-  `SimpleGraph.isGraphicMatroid_iff_eq_cycleMatroid`: the cycle matroids of `G` are
-  `G.cycleMatroid`.
-* `Matroid.IsGraphicMatroid.loopless`: a cycle matroid has no loops.
-* `Matroid.IsGraphicMatroid.eRk_add_numComponents`: on `n` vertices, `r(A) + c(A) = n` for every
-  set `A` of edges, and `Matroid.IsGraphicMatroid.toNat_eRk_add_numComponents`, the same with the
-  natural-number rank.
+* {forward}`SimpleGraph.exists_isGraphicMatroid`: every simple graph has a cycle matroid, and
+  {forward}`Matroid.IsGraphicMatroid.eq`: it is unique, so that
+  {forward}`SimpleGraph.isGraphicMatroid_iff_eq_cycleMatroid`: the cycle matroids of $`G` are
+  {forward_lean}`SimpleGraph.cycleMatroid G`.
+* {forward}`Matroid.IsGraphicMatroid.loopless`: a cycle matroid has no loops.
+* {forward}`Matroid.IsGraphicMatroid.eRk_add_numComponents`: on $`n` vertices, $`r(A) + c(A) = n`
+  for every set $`A` of edges, and {forward}`Matroid.IsGraphicMatroid.toNat_eRk_add_numComponents`,
+  the same with the natural-number rank.
 
 ## References
 
-* James Oxley, *Matroid Theory*, second edition, Oxford University Press, 2011, Chapter 1.
-* Federico Ardila, *Algebraic and geometric methods in enumerative combinatorics*, in *Handbook
+* James Oxley, _Matroid Theory_, second edition, Oxford University Press, 2011, Chapter 1.
+* Federico Ardila, _Algebraic and geometric methods in enumerative combinatorics_, in *Handbook
   of Enumerative Combinatorics*, CRC Press, 2015, §7.3.
 -/
 
@@ -63,8 +67,8 @@ namespace SimpleGraph
 
 variable {V : Type*} (G : SimpleGraph V)
 
-/-- The augmentation axiom of the cycle matroid: a finite forest in `G` with fewer edges than a
-second forest in `G` extends to a forest by an edge of the second. -/
+/-- The augmentation axiom of the cycle matroid: a finite forest in {lean}`G` with fewer edges than
+a second forest in {lean}`G` extends to a forest by an edge of the second. -/
 private theorem exists_insert_isAcyclic_of_ncard_lt {I J : Set (Sym2 V)}
     (hI : I ⊆ G.edgeSet ∧ (fromEdgeSet I).IsAcyclic) (hIfin : I.Finite)
     (hJ : J ⊆ G.edgeSet ∧ (fromEdgeSet J).IsAcyclic) (hlt : I.ncard < J.ncard) :
@@ -79,8 +83,8 @@ private theorem exists_insert_isAcyclic_of_ncard_lt {I J : Set (Sym2 V)}
   rw [insert_eq, fromEdgeSet_union, sup_comm]
   exact hI.2.sup_edge_of_not_reachable hnr
 
-/-- The cycle matroid of `G`: the matroid on `Sym2 V` with ground set `G.edgeSet` whose
-independent sets are the edge sets of the forests in `G`. -/
+/-- The cycle matroid of {lean}`G`: the matroid on {lean}`Sym2 V` with ground set {lean}`G.edgeSet`
+whose independent sets are the edge sets of the forests in {lean}`G`. -/
 noncomputable def cycleMatroid : Matroid (Sym2 V) :=
   (IndepMatroid.ofFinitaryCardAugment G.edgeSet
     (fun I ↦ I ⊆ G.edgeSet ∧ (fromEdgeSet I).IsAcyclic)
@@ -112,8 +116,9 @@ namespace Matroid
 
 variable {V : Type*} {M M' : Matroid (Sym2 V)} {G : SimpleGraph V}
 
-/-- `M` is the cycle matroid of the simple graph `G`: its ground set is the edge set of `G`, and a
-set of edges is independent exactly when it is the edge set of a forest in `G`. -/
+/-- {lean}`M` is the cycle matroid of the simple graph {lean}`G`: its ground set is the edge set of
+{lean}`G`, and a set of edges is independent exactly when it is the edge set of a forest in
+{lean}`G`. -/
 structure IsGraphicMatroid (M : Matroid (Sym2 V)) (G : SimpleGraph V) : Prop where
   /-- The ground set of a cycle matroid is the edge set of the graph. -/
   ground_eq : M.E = G.edgeSet
@@ -140,9 +145,9 @@ theorem loopless (h : M.IsGraphicMatroid G) : M.Loopless := by
     rw [← bot_sup_eq (fromEdgeSet _)]
     exact isAcyclic_bot.sup_edge_of_not_reachable (reachable_bot.not.2 (G.mem_edgeSet.1 huv).ne)
 
-/-- **The rank of a set of edges.** In the cycle matroid of a graph on `n` vertices, a set `A` of
-edges has rank `n - c(A)`, where `c(A)` is the number of connected components of the graph on all
-the vertices with edge set `A`. -/
+/-- *The rank of a set of edges.* In the cycle matroid of a graph on $`n` vertices, a set {lean}`A`
+of edges has rank $`n - c(A)`, where $`c(A)` is the number of connected components of the graph on
+all the vertices with edge set {lean}`A`. -/
 theorem eRk_add_numComponents [Finite V] (h : M.IsGraphicMatroid G) {A : Set (Sym2 V)}
     (hA : A ⊆ G.edgeSet) : M.eRk A + numComponents A = Nat.card V := by
   -- The edge set of a spanning forest of the graph with edge set `A` is a basis of `A`.
@@ -161,8 +166,8 @@ theorem eRk_add_numComponents [Finite V] (h : M.IsGraphicMatroid G) {A : Set (Sy
   rw [hbasis.eRk_eq_encard, ← F.edgeSet.toFinite.cast_ncard_eq, numComponents_def,
     ← hF.ncard_edgeSet_add_card_connectedComponent, Nat.cast_add]
 
-/-- **The rank of a set of edges**, with the natural-number rank: in the cycle matroid of a graph
-on `n` vertices, `r(A) + c(A) = n` for every set `A` of edges. -/
+/-- *The rank of a set of edges*, with the natural-number rank: in the cycle matroid of a graph
+on $`n` vertices, $`r(A) + c(A) = n` for every set {lean}`A` of edges. -/
 theorem toNat_eRk_add_numComponents [Finite V] (h : M.IsGraphicMatroid G) {A : Set (Sym2 V)}
     (hA : A ⊆ G.edgeSet) : (M.eRk A).toNat + numComponents A = Nat.card V := by
   have hr := h.eRk_add_numComponents hA
@@ -178,7 +183,7 @@ namespace SimpleGraph
 
 variable {V : Type*} (G : SimpleGraph V)
 
-/-- `G.cycleMatroid` is the cycle matroid of `G`. -/
+/-- {lean}`G.cycleMatroid` is the cycle matroid of {lean}`G`. -/
 theorem isGraphicMatroid_cycleMatroid : G.cycleMatroid.IsGraphicMatroid G :=
   ⟨G.cycleMatroid_ground, G.cycleMatroid_indep_iff⟩
 
@@ -186,11 +191,11 @@ theorem isGraphicMatroid_cycleMatroid : G.cycleMatroid.IsGraphicMatroid G :=
 instance : G.cycleMatroid.Loopless :=
   G.isGraphicMatroid_cycleMatroid.loopless
 
-/-- Every simple graph has a cycle matroid; it is unique by `Matroid.IsGraphicMatroid.eq`. -/
+/-- Every simple graph has a cycle matroid; it is unique by {name}`Matroid.IsGraphicMatroid.eq`. -/
 theorem exists_isGraphicMatroid : ∃ M : Matroid (Sym2 V), M.IsGraphicMatroid G :=
   ⟨G.cycleMatroid, G.isGraphicMatroid_cycleMatroid⟩
 
-/-- A matroid is the cycle matroid of `G` exactly when it is `G.cycleMatroid`. -/
+/-- A matroid is the cycle matroid of {lean}`G` exactly when it is {lean}`G.cycleMatroid`. -/
 theorem isGraphicMatroid_iff_eq_cycleMatroid {M : Matroid (Sym2 V)} :
     M.IsGraphicMatroid G ↔ M = G.cycleMatroid :=
   ⟨fun h ↦ h.eq G.isGraphicMatroid_cycleMatroid, fun h ↦ h ▸ G.isGraphicMatroid_cycleMatroid⟩

@@ -8,54 +8,59 @@ module
 public import Mathlib.Algebra.Tropical.BigOperators
 public import Mathlib.Data.Matrix.Mul
 public import TauCeti.Combinatorics.Network.WeightedDistance.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Min-plus matrix powers and shortest walks
 
-For a weight `w : TauCeti.Assignment Q R` on a family `Q` of finitely many arrows between any two
-vertices, `TauCeti.arcMatrix w` is the matrix over Mathlib's min-plus semiring
-`MinTropical (WithTop R)` whose entry at `(u, v)` is the tropical sum, that is the minimum, of the
-weights of the arrows from `u` to `v`, and the tropical zero `⊤` when there is none. On finitely
-many vertices the matrix `1 + arcMatrix w` has in addition the tropical one, the weight `0`, on
-the diagonal.
+For a weight {forward_lean (ns := TauCeti)}`(w : Assignment Q R)` on a family $`Q` of finitely many
+arrows between any two vertices, {forward}`TauCeti.arcMatrix` $`w` is the matrix over Mathlib's
+min-plus semiring {forward_lean}`MinTropical (WithTop R)` whose entry at $`(u, v)` is the tropical
+sum, that is the minimum, of the weights of the arrows from $`u` to $`v`, and the tropical zero
+$`\top` when there is none. On finitely many vertices the matrix $`1 + \operatorname{arcMatrix}(w)`
+has in addition the tropical one, the weight $`0`, on the diagonal.
 
-Tropical matrix multiplication takes the least value of `x + y` over the intermediate vertices, so
-the `(s, t)` entry of `(1 + arcMatrix w) ^ k` is the least weight of a walk from `s` to `t` with at
-most `k` arrows. Written out entry by entry, the identity
-`(1 + arcMatrix w) ^ (k + 1) = (1 + arcMatrix w) ^ k * (1 + arcMatrix w)` is the relaxation
-recursion of the method of Bellman and Ford. When no closed walk reachable from `s` has negative
-weight, a walk can be shortened to a path, which has fewer arrows than there are vertices, so on
-`n` vertices the row of `s` in the power `n - 1` lists the distances from `s`. Comparing the powers
-`n - 1` and `n` detects closed walks of negative weight reachable from `s`.
+Tropical matrix multiplication takes the least value of $`x + y` over the intermediate vertices, so
+the $`(s, t)` entry of $`(1 + \operatorname{arcMatrix}(w))^k` is the least weight of a walk from
+$`s` to $`t` with at most $`k` arrows. Written out entry by entry, the identity
+$`(1 + \operatorname{arcMatrix}(w))^{k + 1} = (1 + \operatorname{arcMatrix}(w))^k (1 + \operatorname{arcMatrix}(w))`
+is the relaxation recursion of the method of Bellman and Ford. When no closed walk reachable from
+$`s` has negative weight, a walk can be shortened to a path, which has fewer arrows than there are
+vertices, so on $`n` vertices the row of $`s` in the power $`n - 1` lists the distances from $`s`.
+Comparing the powers $`n - 1` and $`n` detects closed walks of negative weight reachable from $`s`.
 
-The weights lie in a linearly ordered cancellative commutative monoid, given as
-`[AddCancelCommMonoid R] [LinearOrder R] [IsOrderedAddMonoid R]`, which is what makes
-`MinTropical (WithTop R)` a semiring through `WithTop.linearOrderedAddCommMonoidWithTop`.
+The weights lie in a linearly ordered cancellative commutative monoid, given as by instances
+{name}`AddCancelCommMonoid`, {name}`LinearOrder` and {name}`IsOrderedAddMonoid` on $`R`, which is
+what makes {forward_lean}`MinTropical (WithTop R)` a semiring through
+{name}`WithTop.linearOrderedAddCommMonoidWithTop`.
 
 ## Main definitions
 
-* `TauCeti.arcMatrix w`: the min-plus matrix of the arrow weights.
+* {forward}`TauCeti.arcMatrix` $`w`: the min-plus matrix of the arrow weights.
 
 ## Main statements
 
-* `TauCeti.isLeast_untrop_arcMatrix`: an entry of `arcMatrix w` is the least element of the set
-  made of `⊤` and the weights of the arrows between its indices.
-* `TauCeti.isLeast_untrop_one_add_arcMatrix_pow`: the `(s, t)` entry of
-  `(1 + arcMatrix w) ^ k` is the least element of the set made of `⊤` and the weights of the
-  walks from `s` to `t` with at most `k` arrows.
-* `TauCeti.isDist_untrop_one_add_arcMatrix_pow` and
-  `TauCeti.IsConservative.isDist_untrop_one_add_arcMatrix_pow`: if every closed walk at a vertex
-  reachable from `s` has nonnegative weight, for instance if `w` is conservative, the `(s, t)`
-  entry of every power from the number of vertices minus one on is the distance from `s` to `t`.
-* `TauCeti.one_add_arcMatrix_pow_card_eq_iff`: on `n` vertices, the rows of `s` in the powers
-  `n` and `n - 1` of `1 + arcMatrix w` are equal if and only if every closed walk at a vertex
-  reachable from `s` has nonnegative weight.
+* {forward}`TauCeti.isLeast_untrop_arcMatrix`: an entry of $`\operatorname{arcMatrix}(w)` is the
+  least element of the set made of $`\top` and the weights of the arrows between its indices.
+* {forward}`TauCeti.isLeast_untrop_one_add_arcMatrix_pow`: the $`(s, t)` entry of
+  $`(1 + \operatorname{arcMatrix}(w))^k` is the least element of the set made of $`\top` and the
+  weights of the walks from $`s` to $`t` with at most $`k` arrows.
+* {forward}`TauCeti.isDist_untrop_one_add_arcMatrix_pow` and
+  {forward}`TauCeti.IsConservative.isDist_untrop_one_add_arcMatrix_pow`: if every closed walk at a
+  vertex reachable from $`s` has nonnegative weight, for instance if $`w` is conservative, the
+  $`(s, t)` entry of every power from the number of vertices minus one on is the distance from $`s`
+  to $`t`.
+* {forward}`TauCeti.one_add_arcMatrix_pow_card_eq_iff`: on $`n` vertices, the rows of $`s` in the
+  powers $`n` and $`n - 1` of $`1 + \operatorname{arcMatrix}(w)` are equal if and only if every
+  closed walk at a vertex reachable from $`s` has nonnegative weight.
 
 ## References
 
-* [Schrijver2017] A. Schrijver, *A Course in Combinatorial Optimization*, lecture notes,
+* \[Schrijver2017\] A. Schrijver, _A Course in Combinatorial Optimization_, lecture notes,
   CWI/UvA, version of March 23, 2017, Theorem 1.10, p. 13.
-* [Erickson2019] J. Erickson, *Algorithms*, first edition, 2019, §9.7, pp. 316–317.
+* \[Erickson2019\] J. Erickson, _Algorithms_, first edition, 2019, §9.7, pp. 316–317.
 -/
 
 public section
@@ -70,9 +75,9 @@ section Defs
 
 variable [LinearOrder R] [∀ x y, Fintype (Q x y)]
 
-/-- The min-plus matrix of an arrow weight: its entry at `(u, v)` is the tropical sum, that is the
-minimum, of the weights of the arrows from `u` to `v`, and the tropical zero `⊤` when there is no
-such arrow. -/
+/-- The min-plus matrix of an arrow weight: its entry at $`(u, v)` is the tropical sum, that is the
+minimum, of the weights of the arrows from $`u` to $`v`, and the tropical zero $`\top` when there is
+no such arrow. -/
 def arcMatrix (w : Assignment Q R) : Matrix V V (MinTropical (WithTop R)) :=
   fun u v ↦ ∑ e : Q u v, trop ((w e : R) : WithTop R)
 
@@ -80,15 +85,15 @@ theorem arcMatrix_apply (w : Assignment Q R) (u v : V) :
     arcMatrix w u v = ∑ e : Q u v, trop ((w e : R) : WithTop R) :=
   (rfl)
 
-/-- An entry of the min-plus matrix is the least weight of an arrow between its indices, and `⊤`
+/-- An entry of the min-plus matrix is the least weight of an arrow between its indices, and $`\top`
 when there is none. -/
 theorem untrop_arcMatrix_apply (w : Assignment Q R) (u v : V) :
     untrop (arcMatrix w u v) = Finset.univ.inf fun e : Q u v ↦ ((w e : R) : WithTop R) := by
   rw [arcMatrix_apply, Finset.untrop_sum']
   simp only [Function.comp_def, untrop_trop]
 
-/-- An entry of the min-plus matrix is the least element of the set made of `⊤` and the weights of
-the arrows between its indices. -/
+/-- An entry of the min-plus matrix is the least element of the set made of $`\top` and the weights
+of the arrows between its indices. -/
 theorem isLeast_untrop_arcMatrix (w : Assignment Q R) (u v : V) :
     IsLeast (insert ⊤ (Set.range fun e : Q u v ↦ ((w e : R) : WithTop R)))
       (untrop (arcMatrix w u v)) := by
@@ -109,7 +114,8 @@ theorem untrop_arcMatrix_le (w : Assignment Q R) {u v : V} (e : Q u v) :
     untrop (arcMatrix w u v) ≤ ((w e : R) : WithTop R) :=
   (isLeast_untrop_arcMatrix w u v).2 (Set.mem_insert_of_mem _ ⟨e, rfl⟩)
 
-/-- An entry of the min-plus matrix is `⊤` exactly when there is no arrow between its indices. -/
+/-- An entry of the min-plus matrix is $`\top` exactly when there is no arrow between its indices.
+-/
 @[simp]
 theorem untrop_arcMatrix_eq_top_iff (w : Assignment Q R) {u v : V} :
     untrop (arcMatrix w u v) = ⊤ ↔ IsEmpty (Q u v) := by
@@ -123,16 +129,16 @@ section One
 
 variable [Zero R] [LinearOrder R] [DecidableEq V] [∀ x y, Fintype (Q x y)]
 
-/-- An entry of `1 + arcMatrix w` is the smaller of the weight `0` on the diagonal, `⊤` off it,
-and the least weight of an arrow between its indices. -/
+/-- An entry of {lean}`1 + arcMatrix w` is the smaller of the weight $`0` on the diagonal, $`\top`
+off it, and the least weight of an arrow between its indices. -/
 theorem untrop_one_add_arcMatrix_apply (w : Assignment Q R) (u v : V) :
     untrop ((1 + arcMatrix w) u v) = min (if u = v then 0 else ⊤) (untrop (arcMatrix w u v)) := by
   rw [Matrix.add_apply, untrop_add, Matrix.one_apply, apply_ite untrop, untrop_one, untrop_zero]
 
 end One
 
-/-- The `(s, t)` entry of the tropical identity matrix is the least element of the set made of `⊤`
-and the weights of the walks from `s` to `t` without arrows. -/
+/-- The $`(s, t)` entry of the tropical identity matrix is the least element of the set made of
+$`\top` and the weights of the walks from {lean}`s` to {lean}`t` without arrows. -/
 private theorem isLeast_untrop_one_apply [AddMonoid R] [LinearOrder R] [DecidableEq V]
     (w : Assignment Q R) (s t : V) :
     IsLeast (insert ⊤ ((fun p : ArrowWalk Q s t ↦ ((walkWeight w p : R) : WithTop R)) ''
@@ -155,10 +161,11 @@ private theorem isLeast_untrop_one_apply [AddMonoid R] [LinearOrder R] [Decidabl
 variable [AddCancelCommMonoid R] [LinearOrder R] [IsOrderedAddMonoid R]
 variable [Fintype V] [DecidableEq V] [∀ x y, Fintype (Q x y)]
 
-/-- **Min-plus matrix powers.** The `(s, t)` entry of `(1 + arcMatrix w) ^ k` is the least element
-of the set made of `⊤` and the weights of the walks from `s` to `t` with at most `k` arrows.
+/-- *Min-plus matrix powers.* The $`(s, t)` entry of {lean}`(1 + arcMatrix w) ^ k` is the least
+element of the set made of $`\top` and the weights of the walks from {lean}`s` to {lean}`t` with at
+most {lean}`k` arrows.
 
-[Schrijver2017, Theorem 1.10] states this for real weights; see also [Erickson2019, §9.7]. -/
+\[Schrijver2017, Theorem 1.10\] states this for real weights; see also \[Erickson2019, §9.7\]. -/
 theorem isLeast_untrop_one_add_arcMatrix_pow (w : Assignment Q R) (k : ℕ) (s t : V) :
     IsLeast (insert ⊤ ((fun p : ArrowWalk Q s t ↦ ((walkWeight w p : R) : WithTop R)) ''
       {p | p.length ≤ k})) (untrop (((1 + arcMatrix w) ^ k) s t)) := by
@@ -207,9 +214,9 @@ theorem isLeast_untrop_one_add_arcMatrix_pow (w : Assignment Q R) (k : ℕ) (s t
         exact add_le_add ((ih u).2 (Set.mem_insert_of_mem _ ⟨q, Nat.le_of_succ_le_succ hp, rfl⟩))
           ((min_le_right _ _).trans (untrop_arcMatrix_le w e))
 
-/-- If every closed walk at a vertex reachable from `s` has nonnegative weight, then from the
-number of vertices minus one on, the `(s, t)` entry of every power of `1 + arcMatrix w` is the
-distance from `s` to `t`. -/
+/-- If every closed walk at a vertex reachable from {lean}`s` has nonnegative weight, then from the
+number of vertices minus one on, the $`(s, t)` entry of every power of {lean}`1 + arcMatrix w` is
+the distance from {lean}`s` to {lean}`t`. -/
 theorem isDist_untrop_one_add_arcMatrix_pow (w : Assignment Q R) {s : V}
     (hw : ∀ v, Nonempty (ArrowWalk Q s v) → ∀ c : ArrowWalk Q v v, 0 ≤ walkWeight w c)
     {k : ℕ} (hk : Fintype.card V - 1 ≤ k) (t : V) :
@@ -223,16 +230,16 @@ theorem isDist_untrop_one_add_arcMatrix_pow (w : Assignment Q R) {s : V}
   have hlen : ArrowWalk.length p' ≤ k := (Nat.le_sub_one_of_lt hp'.length_lt_card).trans hk
   exact (h.2 (Set.mem_insert_of_mem _ ⟨p', hlen, rfl⟩)).trans (WithTop.coe_le_coe.2 hle)
 
-/-- For a conservative weight on `n` vertices, the `(s, t)` entry of `(1 + arcMatrix w) ^ (n - 1)`
-is the distance from `s` to `t`. -/
+/-- For a conservative weight on $`n` vertices, the $`(s, t)` entry of
+$`(1 + \operatorname{arcMatrix}(w))^{n - 1}` is the distance from {lean}`s` to {lean}`t`. -/
 theorem IsConservative.isDist_untrop_one_add_arcMatrix_pow {w : Assignment Q R}
     (hw : IsConservative w) (s t : V) :
     IsDist w s t (untrop (((1 + arcMatrix w) ^ (Fintype.card V - 1)) s t)) :=
   TauCeti.isDist_untrop_one_add_arcMatrix_pow w (fun _ _ c ↦ isConservative_def.1 hw c) le_rfl t
 
-/-- **Detection of negative closed walks.** On `n` vertices, the rows of `s` in
-`(1 + arcMatrix w) ^ n` and in `(1 + arcMatrix w) ^ (n - 1)` are equal if and only if every closed
-walk at a vertex reachable from `s` has nonnegative weight. -/
+/-- *Detection of negative closed walks.* On $`n` vertices, the rows of {lean}`s` in
+$`(1 + \operatorname{arcMatrix}(w))^n` and in $`(1 + \operatorname{arcMatrix}(w))^{n - 1}` are equal
+if and only if every closed walk at a vertex reachable from {lean}`s` has nonnegative weight. -/
 theorem one_add_arcMatrix_pow_card_eq_iff (w : Assignment Q R) (s : V) :
     ((1 + arcMatrix w) ^ Fintype.card V) s = ((1 + arcMatrix w) ^ (Fintype.card V - 1)) s ↔
       ∀ v, Nonempty (ArrowWalk Q s v) → ∀ c : ArrowWalk Q v v, 0 ≤ walkWeight w c := by

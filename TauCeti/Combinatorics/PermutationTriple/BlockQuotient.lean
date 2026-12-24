@@ -12,88 +12,93 @@ public import TauCeti.GroupTheory.Perm.Semiconj
 import Mathlib.Algebra.Group.Pointwise.Set.Card
 import Mathlib.Tactic.Linarith
 import TauCeti.GroupTheory.Perm.PermCongr
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quotient triples by blocks
 
-Let `t` be a permutation triple and `B` a set of sheets. The monodromy group of `t` permutes the
-translates `g • B` of `B`, so after numbering those translates by `Fin m` the three components of
-`t` induce a triple of degree `m`: this is `TauCeti.PermutationTriple.blockQuotient`. It is always
-connected, since a group acts transitively on each of its orbits, and changing the numbering only
-relabels it.
+Let $`t` be a permutation triple and $`B` a set of sheets. The monodromy group of $`t` permutes the
+translates $`g \cdot B` of $`B`, so after numbering those translates by {forward_lean}`Fin m` the
+three components of $`t` induce a triple of degree $`m`: this is
+{forward}`TauCeti.PermutationTriple.blockQuotient`. It is always connected, since a group acts
+transitively on each of its orbits, and changing the numbering only relabels it.
 
-When `t` is connected and `B` is a nonempty block of the monodromy action, the translates of `B`
-partition the sheets (`MulAction.IsBlock.isBlockSystem`), and sending a sheet to the number of the
-translate containing it is a surjection `TauCeti.PermutationTriple.blockIndex` from the sheets of
-`t` to those of the quotient which intertwines the three components. Geometrically, the cover
-described by `t` factors through the cover described by the quotient triple, and the fibres of
-the intermediate map are the blocks. The degree of the quotient times the size of `B` is the
-degree of `t`.
+When $`t` is connected and $`B` is a nonempty block of the monodromy action, the translates of $`B`
+partition the sheets ({name}`MulAction.IsBlock.isBlockSystem`), and sending a sheet to the number of
+the translate containing it is a surjection {forward}`TauCeti.PermutationTriple.blockIndex` from the
+sheets of $`t` to those of the quotient which intertwines the three components. Geometrically, the
+cover described by $`t` factors through the cover described by the quotient triple, and the fibres
+of the intermediate map are the blocks. The degree of the quotient times the size of $`B` is the
+degree of $`t`.
 
-The cycle data of `t` refines that of the quotient. A cycle of an element `g` of the monodromy
-group goes round the cycle of `g` on the blocks below it a whole number of times, namely the
-number of its sheets lying in one block. Counting cycles, `g` has at most `|B|` times as many
+The cycle data of $`t` refines that of the quotient. A cycle of an element $`g` of the monodromy
+group goes round the cycle of $`g` on the blocks below it a whole number of times, namely the
+number of its sheets lying in one block. Counting cycles, $`g` has at most $`|B|` times as many
 cycles on the sheets as on the blocks; summed over the three components this bounds the Euler
-characteristic of `t` by `|B|` times that of the quotient, which is the combinatorial form of the
+characteristic of $`t` by $`|B|` times that of the quotient, which is the combinatorial form of the
 Riemann–Hurwitz inequality for the intermediate cover, and shows that passing to a quotient does
 not increase the genus.
 
 Every block system of a transitive action that is stable under the group consists of the
-translates of any one of its blocks, so describing quotients through a single block `B` loses
+translates of any one of its blocks, so describing quotients through a single block $`B` loses
 nothing.
 
-Quotients are transitive. The blocks of the quotient by `B` containing the translate `B` itself
-correspond, by pulling back along the quotient map, to the blocks of `t` containing `B`, so the
-block systems of the quotient are exactly the block systems of `t` coarser than the translates of
-`B`. Taking the quotient of the quotient by a set `C` of its sheets is taking the quotient of `t`
-by the preimage of `C`, and the quotient maps compose accordingly: geometrically, a tower of
-intermediate covers is read off from a chain of block systems. In particular the quotient by `B` is
-primitive exactly when no block lies strictly between `B` and the set of all sheets.
+Quotients are transitive. The blocks of the quotient by $`B` containing the translate $`B` itself
+correspond, by pulling back along the quotient map, to the blocks of $`t` containing $`B`, so the
+block systems of the quotient are exactly the block systems of $`t` coarser than the translates of
+$`B`. Taking the quotient of the quotient by a set $`C` of its sheets is taking the quotient of $`t`
+by the preimage of $`C`, and the quotient maps compose accordingly: geometrically, a tower of
+intermediate covers is read off from a chain of block systems. In particular the quotient by $`B` is
+primitive exactly when no block lies strictly between $`B` and the set of all sheets.
 
 ## Main definitions
 
-* `TauCeti.PermutationTriple.blockActionHom`: the action of the monodromy group on the translates
-  of `B`, numbered by `Fin m`.
-* `TauCeti.PermutationTriple.blockQuotient`: the quotient triple.
-* `TauCeti.PermutationTriple.blockIndex`: the quotient map on sheets.
-* `TauCeti.PermutationTriple.preimageBlockIndexOrderIso`: the blocks of the quotient containing
-  `B` are the blocks of `t` containing `B`.
-* `TauCeti.PermutationTriple.blockIndexOrbitEquiv`: the translates of a set of sheets of the
-  quotient are the translates of its preimage.
+* {forward}`TauCeti.PermutationTriple.blockActionHom`: the action of the monodromy group on the
+  translates of $`B`, numbered by {forward_lean}`Fin m`.
+* {forward}`TauCeti.PermutationTriple.blockQuotient`: the quotient triple.
+* {forward}`TauCeti.PermutationTriple.blockIndex`: the quotient map on sheets.
+* {forward}`TauCeti.PermutationTriple.preimageBlockIndexOrderIso`: the blocks of the quotient
+  containing $`B` are the blocks of $`t` containing $`B`.
+* {forward}`TauCeti.PermutationTriple.blockIndexOrbitEquiv`: the translates of a set of sheets of
+  the quotient are the translates of its preimage.
 
 ## Main results
 
-* `TauCeti.PermutationTriple.blockQuotient_eq_smul`: two numberings of the translates give
+* {forward}`TauCeti.PermutationTriple.blockQuotient_eq_smul`: two numberings of the translates give
   quotient triples related by an explicit relabeling.
-* `TauCeti.PermutationTriple.isConnected_blockQuotient`: quotient triples are connected.
-* `TauCeti.PermutationTriple.blockIndex_σ0`, `blockIndex_σ1`, `blockIndex_σinf`: the quotient map
-  intertwines the components of `t` with those of the quotient.
-* `TauCeti.PermutationTriple.ncard_mul_eq_of_isBlock`: the size of the block times the degree of
-  the quotient is the degree of `t`.
-* `TauCeti.PermutationTriple.equivalent_blockQuotient_self`: a quotient with as many sheets as `t`
-  is isomorphic to `t`.
-* `TauCeti.PermutationTriple.isBlock_preimage_blockIndex_iff`: a set of sheets of the quotient is a
-  block exactly when its preimage is one.
-* `TauCeti.PermutationTriple.blockQuotient_blockQuotient`: the quotient of the quotient by `C` is
-  the quotient by the preimage of `C`.
-* `TauCeti.PermutationTriple.isPrimitive_blockQuotient_iff`: the quotient by `B` is primitive
-  exactly when no block lies strictly between `B` and the set of all sheets.
-* `TauCeti.PermutationTriple.equivalent_blockQuotient_image_blockIndex`: the quotient by a block
-  containing `B` is, up to isomorphism, a quotient of the quotient by `B`.
-* `TauCeti.PermutationTriple.blockIndex_blockIndex`: the quotient maps compose.
-* `TauCeti.PermutationTriple.ncard_sameCycle_and_mem_mul_minimalPeriod_blockActionHom`: the length
-  of the cycle of a sheet is the length of the cycle of its block times the number of sheets of
-  that cycle in the block.
-* `TauCeti.PermutationTriple.eulerChar_le_ncard_mul_eulerChar_blockQuotient`: the Euler
-  characteristic of `t` is at most `|B|` times that of the quotient.
-* `TauCeti.PermutationTriple.genus_blockQuotient_le`: the quotient of a connected triple has genus
-  at most that of the triple.
+* {forward}`TauCeti.PermutationTriple.isConnected_blockQuotient`: quotient triples are connected.
+* {forward}`TauCeti.PermutationTriple.blockIndex_σ0`,
+  {forward (full := TauCeti.PermutationTriple.blockIndex_σ1)}`blockIndex_σ1`,
+  {forward (full := TauCeti.PermutationTriple.blockIndex_σinf)}`blockIndex_σinf`: the quotient map
+  intertwines the components of $`t` with those of the quotient.
+* {forward}`TauCeti.PermutationTriple.ncard_mul_eq_of_isBlock`: the size of the block times the
+  degree of the quotient is the degree of $`t`.
+* {forward}`TauCeti.PermutationTriple.equivalent_blockQuotient_self`: a quotient with as many sheets
+  as $`t` is isomorphic to $`t`.
+* {forward}`TauCeti.PermutationTriple.isBlock_preimage_blockIndex_iff`: a set of sheets of the
+  quotient is a block exactly when its preimage is one.
+* {forward}`TauCeti.PermutationTriple.blockQuotient_blockQuotient`: the quotient of the quotient by
+  $`C` is the quotient by the preimage of $`C`.
+* {forward}`TauCeti.PermutationTriple.isPrimitive_blockQuotient_iff`: the quotient by $`B` is
+  primitive exactly when no block lies strictly between $`B` and the set of all sheets.
+* {forward}`TauCeti.PermutationTriple.equivalent_blockQuotient_image_blockIndex`: the quotient by a
+  block containing $`B` is, up to isomorphism, a quotient of the quotient by $`B`.
+* {forward}`TauCeti.PermutationTriple.blockIndex_blockIndex`: the quotient maps compose.
+* {forward}`TauCeti.PermutationTriple.ncard_sameCycle_and_mem_mul_minimalPeriod_blockActionHom`: the
+  length of the cycle of a sheet is the length of the cycle of its block times the number of sheets
+  of that cycle in the block.
+* {forward}`TauCeti.PermutationTriple.eulerChar_le_ncard_mul_eulerChar_blockQuotient`: the Euler
+  characteristic of $`t` is at most $`|B|` times that of the quotient.
+* {forward}`TauCeti.PermutationTriple.genus_blockQuotient_le`: the quotient of a connected triple
+  has genus at most that of the triple.
 
 ## References
 
-* S. K. Lando, A. K. Zvonkin, *Graphs on Surfaces and Their Applications*, Encyclopaedia of
+* S. K. Lando, A. K. Zvonkin, _Graphs on Surfaces and Their Applications_, Encyclopaedia of
   Mathematical Sciences 141, Springer 2004, §1.5.
-* J. D. Dixon and B. Mortimer, *Permutation Groups*, Graduate Texts in Mathematics 163,
+* J. D. Dixon and B. Mortimer, _Permutation Groups_, Graduate Texts in Mathematics 163,
   Springer 1996, §1.5.
 -/
 
@@ -110,21 +115,21 @@ variable {n m : ℕ} (t : PermutationTriple n) (B : Set (Fin n))
 
 /-! ### The quotient triple -/
 
-/-- The action of the monodromy group of `t` on the translates of `B`, with the translates
-numbered by `e`. -/
+/-- The action of the monodromy group of {lean}`t` on the translates of {lean}`B`, with the
+translates numbered by {lean}`e`. -/
 def blockActionHom (e : orbit t.monodromyGroup B ≃ Fin m) :
     t.monodromyGroup →* Perm (Fin m) :=
   e.permCongrHom.toMonoidHom.comp (toPermHom t.monodromyGroup (orbit t.monodromyGroup B))
 
-/-- Numbering the translates of `B` by `e`, the permutation of the numbers induced by `g` is
-the action of `g` on the translates. -/
+/-- Numbering the translates of {lean}`B` by {lean}`e`, the permutation of the numbers induced by
+{lean}`g` is the action of {lean}`g` on the translates. -/
 @[simp] theorem symm_blockActionHom_apply (e : orbit t.monodromyGroup B ≃ Fin m)
     (g : t.monodromyGroup) (i : Fin m) :
     e.symm (t.blockActionHom B e g i) = g • e.symm i := by
   simp [blockActionHom]
 
-/-- The quotient of a triple by the translates of `B`: the triple of permutations induced on
-the translates, numbered by `e`, by the three components. -/
+/-- The quotient of a triple by the translates of {lean}`B`: the triple of permutations induced on
+the translates, numbered by {lean}`e`, by the three components. -/
 def blockQuotient (e : orbit t.monodromyGroup B ≃ Fin m) : PermutationTriple m :=
   t.mapMonodromy (t.blockActionHom B e)
 
@@ -142,25 +147,25 @@ variable (e : orbit t.monodromyGroup B ≃ Fin m)
     (t.blockQuotient B e).σinf = t.blockActionHom B e ⟨t.σinf, t.σinf_mem_monodromyGroup⟩ :=
   t.mapMonodromy_σinf _
 
-/-- The first component of the quotient moves the translate numbered `i` by `t.σ0`. -/
+/-- The first component of the quotient moves the translate numbered {lean}`i` by {lean}`t.σ0`. -/
 theorem coe_symm_blockQuotient_σ0 (i : Fin m) :
     (e.symm ((t.blockQuotient B e).σ0 i) : Set (Fin n)) = t.σ0 '' (e.symm i : Set (Fin n)) := by
   simp [orbit.coe_smul, ← Set.image_smul, Subgroup.smul_def, Perm.smul_def]
 
-/-- The second component of the quotient moves the translate numbered `i` by `t.σ1`. -/
+/-- The second component of the quotient moves the translate numbered {lean}`i` by {lean}`t.σ1`. -/
 theorem coe_symm_blockQuotient_σ1 (i : Fin m) :
     (e.symm ((t.blockQuotient B e).σ1 i) : Set (Fin n)) = t.σ1 '' (e.symm i : Set (Fin n)) := by
   simp [orbit.coe_smul, ← Set.image_smul, Subgroup.smul_def, Perm.smul_def]
 
-/-- The third component of the quotient moves the translate numbered `i` by `t.σinf`. -/
+/-- The third component of the quotient moves the translate numbered {lean}`i` by {lean}`t.σinf`. -/
 theorem coe_symm_blockQuotient_σinf (i : Fin m) :
     (e.symm ((t.blockQuotient B e).σinf i) : Set (Fin n)) =
       t.σinf '' (e.symm i : Set (Fin n)) := by
   simp [orbit.coe_smul, ← Set.image_smul, Subgroup.smul_def, Perm.smul_def]
 
-/-- A quotient by two translates in which neither `t.σ0` nor `t.σ1` maps `B` to itself is, for
-any numbering of the translates, the triple with components `(0 1)`, `(0 1)`, `1`: the double
-cover of the sphere branched over `0` and `1` only. -/
+/-- A quotient by two translates in which neither {lean}`t.σ0` nor {lean}`t.σ1` maps {lean}`B` to
+itself is, for any numbering of the translates, the triple with components $`(0\ 1)`, $`(0\ 1)`,
+$`1`: the double cover of the sphere branched over $`0` and $`1` only. -/
 theorem blockQuotient_eq_ofTwo_swap (e : orbit t.monodromyGroup B ≃ Fin 2)
     (h0 : t.σ0 '' B ≠ B) (h1 : t.σ1 '' B ≠ B) :
     t.blockQuotient B e = ofTwo (swap 0 1) (swap 0 1) := by
@@ -178,14 +183,14 @@ theorem blockQuotient_eq_ofTwo_swap (e : orbit t.monodromyGroup B ≃ Fin 2)
     rw [h, Perm.one_apply, symm_apply_apply] at h'
     exact h'.symm
 
-/-- The monodromy group of the quotient is the image of the monodromy group of `t` acting on
-the translates of `B`. -/
+/-- The monodromy group of the quotient is the image of the monodromy group of {lean}`t` acting on
+the translates of {lean}`B`. -/
 theorem monodromyGroup_blockQuotient :
     (t.blockQuotient B e).monodromyGroup = (t.blockActionHom B e).range :=
   t.monodromyGroup_mapMonodromy _
 
-/-- Changing the numbering of the translates from `e` to `e'` relabels the quotient triple by
-the permutation `e.symm.trans e'` of `Fin m` comparing the two numberings. -/
+/-- Changing the numbering of the translates from {lean}`e` to {lean}`e'` relabels the quotient
+triple by the permutation {lean}`e.symm.trans e'` of {lean}`Fin m` comparing the two numberings. -/
 theorem blockQuotient_eq_smul (e' : orbit t.monodromyGroup B ≃ Fin m) :
     t.blockQuotient B e' = (e.symm.trans e') • t.blockQuotient B e := by
   rw [blockQuotient, blockQuotient, ← mapMonodromy_conj_comp]
@@ -199,8 +204,8 @@ theorem equivalent_blockQuotient (e' : orbit t.monodromyGroup B ≃ Fin m) :
     Equivalent (t.blockQuotient B e) (t.blockQuotient B e') :=
   equivalent_iff_exists_smul_eq.2 ⟨e.symm.trans e', (t.blockQuotient_eq_smul B e e').symm⟩
 
-/-- A quotient triple is connected: it has a sheet, the translate `B` itself, and the monodromy
-group of `t` acts transitively on the translates of `B`. -/
+/-- A quotient triple is connected: it has a sheet, the translate {lean}`B` itself, and the
+monodromy group of {lean}`t` acts transitively on the translates of {lean}`B`. -/
 theorem isConnected_blockQuotient : (t.blockQuotient B e).IsConnected := by
   rw [blockQuotient, isConnected_mapMonodromy_iff]
   refine ⟨fun hm ↦ (hm ▸ e ⟨B, mem_orbit_self B⟩).elim0, ?_⟩
@@ -212,8 +217,8 @@ theorem isConnected_blockQuotient : (t.blockQuotient B e).IsConnected := by
 
 variable {t B}
 
-/-- For a triple with transitive monodromy and a nonempty block `B`, the number of the unique
-translate of `B` containing the sheet `x`. -/
+/-- For a triple with transitive monodromy and a nonempty block {lean}`B`, the number of the unique
+translate of {lean}`B` containing the sheet {lean}`x`. -/
 noncomputable def blockIndex (_ : IsPretransitive t.monodromyGroup (Fin n))
     (hB : IsBlock t.monodromyGroup B) (hBne : B.Nonempty) (e : orbit t.monodromyGroup B ≃ Fin m)
     (x : Fin n) : Fin m :=
@@ -222,12 +227,13 @@ noncomputable def blockIndex (_ : IsPretransitive t.monodromyGroup (Fin n))
 variable (ht : IsPretransitive t.monodromyGroup (Fin n)) (hB : IsBlock t.monodromyGroup B)
   (hBne : B.Nonempty)
 
-/-- The sheet `x` is sent to `i` exactly when it lies in the translate numbered `i`. -/
+/-- The sheet {lean}`x` is sent to {lean}`i` exactly when it lies in the translate numbered
+{lean}`i`. -/
 @[simp] theorem blockIndex_eq_iff {x : Fin n} {i : Fin m} :
     blockIndex ht hB hBne e x = i ↔ x ∈ (e.symm i : Set (Fin n)) := by
   rw [blockIndex, ← Equiv.eq_symm_apply, IsBlock.imprimitivityEquiv_fst_eq_iff]
 
-/-- Every sheet lies in the translate of `B` whose number it is sent to. -/
+/-- Every sheet lies in the translate of {lean}`B` whose number it is sent to. -/
 theorem mem_symm_blockIndex (x : Fin n) :
     x ∈ (e.symm (blockIndex ht hB hBne e x) : Set (Fin n)) :=
   (blockIndex_eq_iff e ht hB hBne).1 rfl
@@ -240,7 +246,7 @@ theorem blockIndex_surjective : Function.Surjective (blockIndex ht hB hBne e) :=
   exact ⟨g • x, (blockIndex_eq_iff e ht hB hBne).2 (hg ▸ Set.smul_mem_smul_set hx)⟩
 
 /-- The quotient map is equivariant for the monodromy group, acting on the quotient through
-`TauCeti.PermutationTriple.blockActionHom`. -/
+{name}`TauCeti.PermutationTriple.blockActionHom`. -/
 @[simp] theorem blockIndex_smul (g : t.monodromyGroup) (x : Fin n) :
     blockIndex ht hB hBne e (g • x) = t.blockActionHom B e g (blockIndex ht hB hBne e x) := by
   rw [blockIndex, blockIndex, hB.imprimitivityEquiv_smul_fst hBne g x]
@@ -290,8 +296,8 @@ theorem equivalent_blockQuotient_self (e : orbit t.monodromyGroup B ≃ Fin n) :
     exact Equiv.ext fun x ↦ blockIndex_σ1 e ht hB hBne x
 
 include ht hB in
-/-- A block of half the sheets which neither `t.σ0` nor `t.σ1` maps to itself has two translates,
-and the quotient by them is the double cover `(0 1)`, `(0 1)`, `1`. -/
+/-- A block of half the sheets which neither {lean}`t.σ0` nor {lean}`t.σ1` maps to itself has two
+translates, and the quotient by them is the double cover $`(0\ 1)`, $`(0\ 1)`, $`1`. -/
 theorem exists_blockQuotient_eq_ofTwo_swap (hcard : B.ncard * 2 = n) (h0 : t.σ0 '' B ≠ B)
     (h1 : t.σ1 '' B ≠ B) :
     ∃ e : orbit t.monodromyGroup B ≃ Fin 2, t.blockQuotient B e = ofTwo (swap 0 1) (swap 0 1) := by
@@ -303,23 +309,24 @@ theorem exists_blockQuotient_eq_ofTwo_swap (hcard : B.ncard * 2 = n) (h0 : t.σ0
 
 /-! ### Composing quotients -/
 
-/-- The action of an element of the monodromy group of `t` on the translates of `B` lies in the
-monodromy group of the quotient. -/
+/-- The action of an element of the monodromy group of {lean}`t` on the translates of {lean}`B` lies
+in the monodromy group of the quotient. -/
 theorem blockActionHom_mem_monodromyGroup (g : t.monodromyGroup) :
     t.blockActionHom B e g ∈ (t.blockQuotient B e).monodromyGroup := by
   rw [monodromyGroup_blockQuotient]
   exact ⟨g, rfl⟩
 
-/-- Every element of the monodromy group of the quotient is the action on the translates of `B`
-of an element of the monodromy group of `t`. -/
+/-- Every element of the monodromy group of the quotient is the action on the translates of
+{lean}`B` of an element of the monodromy group of {lean}`t`. -/
 private theorem exists_blockActionHom_eq (h : (t.blockQuotient B e).monodromyGroup) :
     ∃ g, t.blockActionHom B e g = h := by
   have hh : (h : Perm (Fin m)) ∈ (t.blockActionHom B e).range :=
     monodromyGroup_blockQuotient t B e ▸ h.property
   exact MonoidHom.mem_range.1 hh
 
-/-- Pulling back along the quotient map turns the translate of a set of sheets of the quotient
-by `h` into the translate of its preimage by any `g` acting on the translates of `B` as `h`. -/
+/-- Pulling back along the quotient map turns the translate of a set of sheets of the quotient by
+{lean}`h` into the translate of its preimage by any {lean}`g` acting on the translates of {lean}`B`
+as {lean}`h`. -/
 theorem preimage_blockIndex_smul {g : t.monodromyGroup} {h : (t.blockQuotient B e).monodromyGroup}
     (hgh : t.blockActionHom B e g = h) (C : Set (Fin m)) :
     blockIndex ht hB hBne e ⁻¹' (h • C) = g • blockIndex ht hB hBne e ⁻¹' C := by
@@ -328,8 +335,8 @@ theorem preimage_blockIndex_smul {g : t.monodromyGroup} {h : (t.blockQuotient B 
     Set.mem_smul_set_iff_inv_smul_mem, blockIndex_smul, map_inv, Subgroup.smul_def,
     Subgroup.coe_inv, hgh, Perm.smul_def]
 
-/-- **Blocks of a quotient.** A set of sheets of the quotient is a block of its monodromy action
-exactly when its preimage under the quotient map is a block of the monodromy action of `t`. -/
+/-- *Blocks of a quotient.* A set of sheets of the quotient is a block of its monodromy action
+exactly when its preimage under the quotient map is a block of the monodromy action of {lean}`t`. -/
 theorem isBlock_preimage_blockIndex_iff {C : Set (Fin m)} :
     IsBlock t.monodromyGroup (blockIndex ht hB hBne e ⁻¹' C) ↔
       IsBlock (t.blockQuotient B e).monodromyGroup C := by
@@ -346,9 +353,9 @@ theorem isBlock_preimage_blockIndex_iff {C : Set (Fin m)} :
     exact H _
 
 include ht hB hBne in
-/-- **Blocks containing `B` come from the quotient.** A block of the monodromy action of `t`
-containing `B` is the preimage of its image under the quotient map: it is a union of translates
-of `B`. -/
+/-- *Blocks containing {lean}`B` come from the quotient.* A block of the monodromy action of
+{lean}`t` containing {lean}`B` is the preimage of its image under the quotient map: it is a union of
+translates of {lean}`B`. -/
 theorem preimage_image_blockIndex {D : Set (Fin n)} (hD : IsBlock t.monodromyGroup D)
     (hBD : B ⊆ D) : blockIndex ht hB hBne e ⁻¹' (blockIndex ht hB hBne e '' D) = D := by
   refine (Set.subset_preimage_image _ _).antisymm' ?_
@@ -362,9 +369,9 @@ theorem preimage_image_blockIndex {D : Set (Fin n)} (hD : IsBlock t.monodromyGro
   exact hgD ▸ Set.smul_set_mono hBD hx
 
 include ht hB hBne in
-/-- **Block systems refine.** Pulling back along the quotient map is an order isomorphism from
-the blocks of the monodromy action of the quotient containing the sheet that numbers the
-translate `B` itself to the blocks of the monodromy action of `t` containing `B`. -/
+/-- *Block systems refine.* Pulling back along the quotient map is an order isomorphism from the
+blocks of the monodromy action of the quotient containing the sheet that numbers the translate
+{lean}`B` itself to the blocks of the monodromy action of {lean}`t` containing {lean}`B`. -/
 noncomputable def preimageBlockIndexOrderIso :
     {C : Set (Fin m) //
         IsBlock (t.blockQuotient B e).monodromyGroup C ∧ e ⟨B, mem_orbit_self B⟩ ∈ C} ≃o
@@ -386,7 +393,7 @@ noncomputable def preimageBlockIndexOrderIso :
   right_inv D := Subtype.ext (preimage_image_blockIndex e ht hB hBne D.property.1 D.property.2)
   map_rel_iff' := (blockIndex_surjective e ht hB hBne).preimage_subset_preimage_iff
 
-/-- The block of `t` corresponding to a block of the quotient is its preimage. -/
+/-- The block of {lean}`t` corresponding to a block of the quotient is its preimage. -/
 @[simp] theorem coe_preimageBlockIndexOrderIso_apply
     (C : {C : Set (Fin m) //
       IsBlock (t.blockQuotient B e).monodromyGroup C ∧ e ⟨B, mem_orbit_self B⟩ ∈ C}) :
@@ -394,15 +401,16 @@ noncomputable def preimageBlockIndexOrderIso :
       blockIndex ht hB hBne e ⁻¹' C :=
   (rfl)
 
-/-- The block of the quotient corresponding to a block of `t` containing `B` is its image. -/
+/-- The block of the quotient corresponding to a block of {lean}`t` containing {lean}`B` is its
+image. -/
 @[simp] theorem coe_preimageBlockIndexOrderIso_symm_apply
     (D : {D : Set (Fin n) // IsBlock t.monodromyGroup D ∧ B ⊆ D}) :
     ((preimageBlockIndexOrderIso e ht hB hBne).symm D : Set (Fin m)) =
       blockIndex ht hB hBne e '' D :=
   (rfl)
 
-/-- Pulling back along the quotient map identifies the translates of a set `C` of sheets of the
-quotient with the translates of its preimage. -/
+/-- Pulling back along the quotient map identifies the translates of a set {lean}`C` of sheets of
+the quotient with the translates of its preimage. -/
 noncomputable def blockIndexOrbitEquiv (C : Set (Fin m)) :
     orbit (t.blockQuotient B e).monodromyGroup C ≃
       orbit t.monodromyGroup (blockIndex ht hB hBne e ⁻¹' C) where
@@ -424,21 +432,22 @@ noncomputable def blockIndexOrbitEquiv (C : Set (Fin m)) :
     rw [← hT, ← preimage_blockIndex_smul e ht hB hBne
       (h := ⟨_, blockActionHom_mem_monodromyGroup e g⟩) rfl, Set.preimage_image_preimage]
 
-/-- The translate of the preimage of `C` corresponding to a translate of `C` is its preimage. -/
+/-- The translate of the preimage of {lean}`C` corresponding to a translate of {lean}`C` is its
+preimage. -/
 @[simp] theorem coe_blockIndexOrbitEquiv_apply (C : Set (Fin m))
     (S : orbit (t.blockQuotient B e).monodromyGroup C) :
     (blockIndexOrbitEquiv e ht hB hBne C S : Set (Fin n)) = blockIndex ht hB hBne e ⁻¹' S :=
   (rfl)
 
-/-- The translate of `C` corresponding to a translate of its preimage is its image. -/
+/-- The translate of {lean}`C` corresponding to a translate of its preimage is its image. -/
 @[simp] theorem coe_blockIndexOrbitEquiv_symm_apply (C : Set (Fin m))
     (T : orbit t.monodromyGroup (blockIndex ht hB hBne e ⁻¹' C)) :
     ((blockIndexOrbitEquiv e ht hB hBne C).symm T : Set (Fin m)) =
       blockIndex ht hB hBne e '' T :=
   (rfl)
 
-/-- The identification of translates is equivariant for the monodromy group of `t`, acting on
-the translates of `C` through its action on the sheets of the quotient. -/
+/-- The identification of translates is equivariant for the monodromy group of {lean}`t`, acting on
+the translates of {lean}`C` through its action on the sheets of the quotient. -/
 theorem blockIndexOrbitEquiv_smul (C : Set (Fin m)) (g : t.monodromyGroup)
     (S : orbit (t.blockQuotient B e).monodromyGroup C) :
     blockIndexOrbitEquiv e ht hB hBne C
@@ -449,8 +458,8 @@ theorem blockIndexOrbitEquiv_smul (C : Set (Fin m)) (g : t.monodromyGroup)
   rw [coe_blockIndexOrbitEquiv_apply, orbit.coe_smul, orbit.coe_smul,
     coe_blockIndexOrbitEquiv_apply, preimage_blockIndex_smul e ht hB hBne rfl]
 
-/-- The action on the translates of `C` of the quotient, through the action on the sheets of the
-quotient, is the action on the translates of the preimage of `C`, numbered compatibly. -/
+/-- The action on the translates of {lean}`C` of the quotient, through the action on the sheets of
+the quotient, is the action on the translates of the preimage of {lean}`C`, numbered compatibly. -/
 theorem blockActionHom_blockQuotient {k : ℕ} (C : Set (Fin m))
     (e' : orbit (t.blockQuotient B e).monodromyGroup C ≃ Fin k) (g : t.monodromyGroup) :
     (t.blockQuotient B e).blockActionHom C e'
@@ -462,9 +471,9 @@ theorem blockActionHom_blockQuotient {k : ℕ} (C : Set (Fin m))
   rw [symm_blockActionHom_apply, Equiv.symm_trans_apply, Equiv.symm_symm, Equiv.symm_trans_apply,
     Equiv.symm_symm, symm_blockActionHom_apply, blockIndexOrbitEquiv_smul]
 
-/-- **Quotient triples compose.** Taking the quotient of the quotient of `t` by `B` by a set `C`
-of its sheets gives the quotient of `t` by the preimage of `C`, for the numbering of the
-translates of the preimage induced by that of the translates of `C`. -/
+/-- *Quotient triples compose.* Taking the quotient of the quotient of {lean}`t` by {lean}`B` by a
+set {lean}`C` of its sheets gives the quotient of {lean}`t` by the preimage of {lean}`C`, for the
+numbering of the translates of the preimage induced by that of the translates of {lean}`C`. -/
 theorem blockQuotient_blockQuotient {k : ℕ} (C : Set (Fin m))
     (e' : orbit (t.blockQuotient B e).monodromyGroup C ≃ Fin k) :
     (t.blockQuotient B e).blockQuotient C e' =
@@ -476,8 +485,9 @@ theorem blockQuotient_blockQuotient {k : ℕ} (C : Set (Fin m))
   · simp only [blockQuotient_σ1]
     exact blockActionHom_blockQuotient e ht hB hBne C e' _
 
-/-- Up to isomorphism, the quotient of the quotient of `t` by `B` by a set `C` of its sheets is
-the quotient of `t` by the preimage of `C`, whatever the numberings of the translates. -/
+/-- Up to isomorphism, the quotient of the quotient of {lean}`t` by {lean}`B` by a set {lean}`C` of
+its sheets is the quotient of {lean}`t` by the preimage of {lean}`C`, whatever the numberings of the
+translates. -/
 theorem equivalent_blockQuotient_blockQuotient {k : ℕ} (C : Set (Fin m))
     (e' : orbit (t.blockQuotient B e).monodromyGroup C ≃ Fin k)
     (e'' : orbit t.monodromyGroup (blockIndex ht hB hBne e ⁻¹' C) ≃ Fin k) :
@@ -486,9 +496,9 @@ theorem equivalent_blockQuotient_blockQuotient {k : ℕ} (C : Set (Fin m))
   rw [blockQuotient_blockQuotient e ht hB hBne]
   exact equivalent_blockQuotient _ _ _ _
 
-/-- **Quotients by coarser blocks factor through finer ones.** For a block `D` of the monodromy
-action of `t` containing `B`, the quotient of `t` by `D` is, up to isomorphism, the quotient of
-the quotient of `t` by `B` by the image of `D`. -/
+/-- *Quotients by coarser blocks factor through finer ones.* For a block {lean}`D` of the monodromy
+action of {lean}`t` containing {lean}`B`, the quotient of {lean}`t` by {lean}`D` is, up to
+isomorphism, the quotient of the quotient of {lean}`t` by {lean}`B` by the image of {lean}`D`. -/
 theorem equivalent_blockQuotient_image_blockIndex {k : ℕ} {D : Set (Fin n)}
     (hD : IsBlock t.monodromyGroup D) (hBD : B ⊆ D)
     (e' : orbit (t.blockQuotient B e).monodromyGroup (blockIndex ht hB hBne e '' D) ≃ Fin k)
@@ -500,9 +510,9 @@ theorem equivalent_blockQuotient_image_blockIndex {k : ℕ} {D : Set (Fin n)}
   subst h
   exact equivalent_blockQuotient_blockQuotient e ht hB hBne C e' e''
 
-/-- **Quotient maps compose.** For a nonempty block `C` of the monodromy action of the quotient
-of `t` by `B`, the quotient map of `t` by the preimage of `C` is the quotient map of `t` by `B`
-followed by the quotient map of the quotient by `C`. -/
+/-- *Quotient maps compose.* For a nonempty block {lean}`C` of the monodromy action of the quotient
+of {lean}`t` by {lean}`B`, the quotient map of {lean}`t` by the preimage of {lean}`C` is the
+quotient map of {lean}`t` by {lean}`B` followed by the quotient map of the quotient by {lean}`C`. -/
 theorem blockIndex_blockIndex {k : ℕ} {C : Set (Fin m)}
     (hC : IsBlock (t.blockQuotient B e).monodromyGroup C) (hCne : C.Nonempty)
     (e' : orbit (t.blockQuotient B e).monodromyGroup C ≃ Fin k) (x : Fin n) :
@@ -518,9 +528,9 @@ theorem blockIndex_blockIndex {k : ℕ} {C : Set (Fin m)}
 /-! ### Primitive quotients -/
 
 include ht hB hBne in
-/-- **Primitive quotients.** The quotient by the translates of a nonempty block `B` is primitive
-exactly when no block of the monodromy action lies strictly between `B` and the set of all sheets.
-Geometrically, the intermediate cover described by the quotient admits no further proper
+/-- *Primitive quotients.* The quotient by the translates of a nonempty block {lean}`B` is primitive
+exactly when no block of the monodromy action lies strictly between {lean}`B` and the set of all
+sheets. Geometrically, the intermediate cover described by the quotient admits no further proper
 factorization. -/
 theorem isPrimitive_blockQuotient_iff :
     (t.blockQuotient B e).IsPrimitive ↔
@@ -568,7 +578,8 @@ theorem semiconj_blockIndex (g : t.monodromyGroup) :
     Function.Semiconj (blockIndex ht hB hBne e) (g : Perm (Fin n)) (t.blockActionHom B e g) :=
   fun x ↦ by simpa [Subgroup.smul_def, Perm.smul_def] using blockIndex_smul e ht hB hBne g x
 
-/-- Each fibre of the quotient map is a translate of `B`, so it has as many sheets as `B`. -/
+/-- Each fibre of the quotient map is a translate of {lean}`B`, so it has as many sheets as
+{lean}`B`. -/
 @[simp] theorem ncard_preimage_blockIndex (i : Fin m) :
     (blockIndex ht hB hBne e ⁻¹' {i}).ncard = B.ncard := by
   obtain ⟨g, hg⟩ := mem_orbit_iff.1 (e.symm i).property
@@ -577,10 +588,10 @@ theorem semiconj_blockIndex (g : t.monodromyGroup) :
     rw [Set.mem_preimage, Set.mem_singleton_iff, blockIndex_eq_iff, hg]
   rw [hfib, Set.ncard_smul_set]
 
-/-- **Cycle lengths in a block quotient.** For `g` in the monodromy group and a sheet `x`, the
-length of the cycle of `x` under `g` is the length of the cycle of the block of `x` under the
-quotient action of `g`, times the number of sheets of the cycle of `x` that lie in the block
-of `x`. -/
+/-- *Cycle lengths in a block quotient.* For {lean}`g` in the monodromy group and a sheet {lean}`x`,
+the length of the cycle of {lean}`x` under {lean}`g` is the length of the cycle of the block of
+{lean}`x` under the quotient action of {lean}`g`, times the number of sheets of the cycle of
+{lean}`x` that lie in the block of {lean}`x`. -/
 theorem ncard_sameCycle_and_mem_mul_minimalPeriod_blockActionHom (g : t.monodromyGroup)
     (x : Fin n) :
     {y | (g : Perm (Fin n)).SameCycle x y ∧
@@ -591,16 +602,16 @@ theorem ncard_sameCycle_and_mem_mul_minimalPeriod_blockActionHom (g : t.monodrom
   exact (semiconj_blockIndex e ht hB hBne g).ncard_sameCycle_and_eq_mul_minimalPeriod x
 
 include ht hB hBne in
-/-- An element of the monodromy group has at most `|B|` times as many cycles on the sheets as on
-the translates of `B`. -/
+/-- An element of the monodromy group has at most $`|B|` times as many cycles on the sheets as on
+the translates of {lean}`B`. -/
 theorem orbitCount_le_ncard_mul_orbitCount_blockActionHom (g : t.monodromyGroup) :
     orbitCount (g : Perm (Fin n)) ≤ B.ncard * orbitCount (t.blockActionHom B e g) :=
   orbitCount_le_mul_orbitCount_of_semiconj (semiconj_blockIndex e ht hB hBne g)
     fun i ↦ (ncard_preimage_blockIndex e ht hB hBne i).le
 
 include ht hB hBne in
-/-- **The Riemann–Hurwitz inequality for a block quotient.** The Euler characteristic of a triple
-with transitive monodromy is at most `|B|` times that of its quotient by a nonempty block `B`. -/
+/-- *The Riemann–Hurwitz inequality for a block quotient.* The Euler characteristic of a triple with
+transitive monodromy is at most $`|B|` times that of its quotient by a nonempty block {lean}`B`. -/
 theorem eulerChar_le_ncard_mul_eulerChar_blockQuotient :
     t.eulerChar ≤ B.ncard * (t.blockQuotient B e).eulerChar := by
   have h0 := orbitCount_le_ncard_mul_orbitCount_blockActionHom e ht hB hBne
@@ -615,7 +626,7 @@ theorem eulerChar_le_ncard_mul_eulerChar_blockQuotient :
   linarith
 
 include hB in
-/-- **Passing to a block quotient does not increase the genus.** The quotient of a connected
+/-- *Passing to a block quotient does not increase the genus.* The quotient of a connected
 triple by a block has genus at most that of the triple. -/
 theorem genus_blockQuotient_le (htc : t.IsConnected) :
     (t.blockQuotient B e).genus ≤ t.genus := by

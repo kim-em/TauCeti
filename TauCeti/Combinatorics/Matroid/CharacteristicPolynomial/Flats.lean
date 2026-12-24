@@ -7,24 +7,27 @@ module
 
 public import TauCeti.Combinatorics.Matroid.CharacteristicPolynomial.Basic
 public import TauCeti.Combinatorics.Matroid.Flat.Mobius
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The characteristic polynomial as a sum over flats
 
-For a finite loopless matroid `M`, the signs of all ground subsets with closure `F` sum to the
-Möbius value `μ(⊥, F)` in the lattice of flats (`Matroid.Flat.mu_bot_eq_sum`). Since closure
-preserves rank, each flat contributes `μ(⊥, F) X^(r(M) - r(F))` to the polynomial
-(`Matroid.characteristicPolynomial_eq_sum_flats`).
+For a finite loopless matroid $`M`, the signs of all ground subsets with closure $`F` sum to the
+Möbius value $`\mu(\bot, F)` in the lattice of flats ({name}`Matroid.Flat.mu_bot_eq_sum`). Since
+closure preserves rank, each flat contributes $`\mu(\bot, F) X^{r(M) - r(F)}` to the polynomial
+({forward}`Matroid.characteristicPolynomial_eq_sum_flats`).
 
 For a matroid consisting of a single loop, the two subsets cancel in Whitney's sum, whereas
 the only flat contributes one to the sum over flats.
 
 ## References
 
-* H. Whitney, *A logical expansion in mathematics* (1932), for the graph expansion.
-* F. Ardila, *Algebraic and geometric methods in enumerative combinatorics*, §7.7.1,
+* H. Whitney, _A logical expansion in mathematics_ (1932), for the graph expansion.
+* F. Ardila, _Algebraic and geometric methods in enumerative combinatorics_, §7.7.1,
   for the matroid characteristic polynomial.
-* R. P. Stanley, *An introduction to hyperplane arrangements*, equation (22), p. 34,
+* R. P. Stanley, _An introduction to hyperplane arrangements_, equation (22), p. 34,
   for the definition by a sum over flats.
 -/
 

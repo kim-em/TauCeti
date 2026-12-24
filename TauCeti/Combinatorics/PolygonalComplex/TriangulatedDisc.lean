@@ -8,57 +8,62 @@ module
 public import TauCeti.Combinatorics.PolygonalComplex.Boundary
 import Mathlib.Tactic.FinCases
 import TauCeti.Data.Fin.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A triangulated disc
 
 This file builds a triangulated disc as a polygonal surface model: three triangles around an inner
 vertex, the centre, which is the cell complex of Figure 6.6 of Gallier and Xu (a tetrahedron with
-one face omitted). The centre `none` is joined to the three rim vertices `some i` by the spokes
-`sᵢ` (darts `(.inl i, true)`), and the rim edge `bᵢ` (darts `(.inr i, true)`) runs from `some i`
-to `some (i + 1)`. The face `f` is the triangle `s_f b_f s_{f+1}⁻¹`.
+one face omitted). The centre {name}`none` is joined to the three rim vertices
+{forward_lean}`some i` by the spokes $`s_i` (darts
+{forward_lean}`((.inl i, true) : (Fin 3 ⊕ Fin 3) × Bool)`), and the rim edge $`b_i` (darts
+{forward_lean}`((.inr i, true) : (Fin 3 ⊕ Fin 3) × Bool)`) runs from {forward_lean}`some i` to
+{forward_lean}`some (i + 1)`. The face $`f` is the triangle $`s_f b_f s_{f+1}^{-1}`.
 
 The checks are those of a triangulated disc. Each spoke lies on two triangles and each rim edge on
 one, so the boundary darts are the rim darts. The centre has no boundary germ, so its link is a
-circle, and each rim vertex has exactly the two boundary germs `bᵢ` and `b_{i-1}⁻¹`, the ends of
-its interval link. The boundary forms a single component, through the three rim vertices, and the
-Euler characteristic is `4 - 6 + 3 = 1`.
+circle, and each rim vertex has exactly the two boundary germs $`b_i` and $`b_{i-1}^{-1}`, the ends
+of its interval link. The boundary forms a single component, through the three rim vertices, and the
+Euler characteristic is $`4 - 6 + 3 = 1`.
 
 The boundary is traversed by a single contour in the sense of Gallier and Xu, a cyclic sequence of
 boundary edges taken up to its starting point and its direction: every boundary circuit, or its
-reverse, traverses the rim `b₀ b₁ b₂` from one of its three vertices. In particular every boundary
-circuit has length three.
+reverse, traverses the rim $`b_0 b_1 b_2` from one of its three vertices. In particular every
+boundary circuit has length three.
 
 ## Main definitions
 
-* `TauCeti.PolygonalComplex.triangulatedDiscGraph`: the one-skeleton, a centre joined to the
-  three vertices of a triangle.
-* `TauCeti.PolygonalComplex.triangulatedDisc`: the three triangles around the centre.
-* `TauCeti.SurfaceModel.triangulatedDisc`: the triangulated disc as a surface model.
+* {forward}`TauCeti.PolygonalComplex.triangulatedDiscGraph`: the one-skeleton, a centre joined to
+  the three vertices of a triangle.
+* {forward}`TauCeti.PolygonalComplex.triangulatedDisc`: the three triangles around the centre.
+* {forward}`TauCeti.SurfaceModel.triangulatedDisc`: the triangulated disc as a surface model.
 
 ## Main results
 
-* `TauCeti.PolygonalComplex.linkDegree_triangulatedDisc_inl`,
-  `TauCeti.PolygonalComplex.linkDegree_triangulatedDisc_inr`: each spoke lies on two triangles
-  and each rim edge on one.
-* `TauCeti.SurfaceModel.boundaryGerms_triangulatedDisc_none`,
-  `TauCeti.SurfaceModel.boundaryGerms_triangulatedDisc_some`: the centre has a circle link and the
-  rim vertices have interval links.
-* `TauCeti.SurfaceModel.card_boundaryComponent_triangulatedDisc`: the triangulated disc has one
-  boundary component; its boundary components form a `Unique` type.
-* `TauCeti.SurfaceModel.card_boundary_V_triangulatedDisc`: the triangulated disc has three
+* {forward}`TauCeti.PolygonalComplex.linkDegree_triangulatedDisc_inl`,
+  {forward}`TauCeti.PolygonalComplex.linkDegree_triangulatedDisc_inr`: each spoke lies on two
+  triangles and each rim edge on one.
+* {forward}`TauCeti.SurfaceModel.boundaryGerms_triangulatedDisc_none`,
+  {forward}`TauCeti.SurfaceModel.boundaryGerms_triangulatedDisc_some`: the centre has a circle link
+  and the rim vertices have interval links.
+* {forward}`TauCeti.SurfaceModel.card_boundaryComponent_triangulatedDisc`: the triangulated disc has
+  one boundary component; its boundary components form a {name}`Unique` type.
+* {forward}`TauCeti.SurfaceModel.card_boundary_V_triangulatedDisc`: the triangulated disc has three
   boundary vertices.
-* `TauCeti.SurfaceModel.isRotated_darts_boundaryCircuit_triangulatedDisc`: the triangulated disc
-  has a single boundary traversal: every boundary circuit, or its reverse, is the rim `b₀ b₁ b₂`
-  up to the choice of base point.
-* `TauCeti.SurfaceModel.length_path_boundaryCircuit_triangulatedDisc`: every boundary circuit of
-  the triangulated disc has length three.
-* `TauCeti.SurfaceModel.eulerChar_triangulatedDisc`: the triangulated disc has Euler
-  characteristic `1`.
+* {forward}`TauCeti.SurfaceModel.isRotated_darts_boundaryCircuit_triangulatedDisc`: the triangulated
+  disc has a single boundary traversal: every boundary circuit, or its reverse, is the rim
+  $`b_0 b_1 b_2` up to the choice of base point.
+* {forward}`TauCeti.SurfaceModel.length_path_boundaryCircuit_triangulatedDisc`: every boundary
+  circuit of the triangulated disc has length three.
+* {forward}`TauCeti.SurfaceModel.eulerChar_triangulatedDisc`: the triangulated disc has Euler
+  characteristic $`1`.
 
 ## References
 
-* J. Gallier, D. Xu, *A Guide to the Classification Theorem for Compact Surfaces*, Springer, 2013,
+* J. Gallier, D. Xu, _A Guide to the Classification Theorem for Compact Surfaces_, Springer, 2013,
   Chapter 6, Definitions 6.1 and 6.2 and Figure 6.6, and Definition 6.4 (contours).
 -/
 
@@ -70,11 +75,15 @@ namespace PolygonalComplex
 
 /-! ### The one-skeleton -/
 
-/-- The one-skeleton of the triangulated disc: the centre `none` and the rim vertices `some i`.
-The spoke `sᵢ`, with darts `(.inl i, true)` and its reverse `(.inl i, false)`, runs from the
-centre to `some i`, and the rim edge `bᵢ`, with darts `(.inr i, true)` and its reverse
-`(.inr i, false)`, runs from `some i` to `some (i + 1)`. The vertex and dart types are exposed, so
-that vertices are options and darts are pairs. -/
+/-- The one-skeleton of the triangulated disc: the centre {name}`none` and the rim vertices
+{forward_lean}`some i`. The spoke $`s_i`, with darts
+{forward_lean}`((.inl i, true) : (Fin 3 ⊕ Fin 3) × Bool)` and its reverse
+{forward_lean}`((.inl i, false) : (Fin 3 ⊕ Fin 3) × Bool)`, runs from the centre to
+{forward_lean}`some i`, and the rim edge $`b_i`, with darts
+{forward_lean}`((.inr i, true) : (Fin 3 ⊕ Fin 3) × Bool)` and its reverse
+{forward_lean}`((.inr i, false) : (Fin 3 ⊕ Fin 3) × Bool)`, runs from {forward_lean}`some i` to
+{forward_lean}`some (i + 1)`. The vertex and dart types are exposed, so that vertices are options
+and darts are pairs. -/
 @[expose] def triangulatedDiscGraph : SerreGraph.{0, 0} where
   V := Option (Fin 3)
   E := (Fin 3 ⊕ Fin 3) × Bool
@@ -99,23 +108,23 @@ instance : DecidableEq triangulatedDiscGraph.V := inferInstanceAs (DecidableEq (
 /-- The triangulated disc has four vertices: the centre and the three rim vertices. -/
 instance : Fintype triangulatedDiscGraph.V := inferInstanceAs (Fintype (Option (Fin 3)))
 
-/-- The spoke `sᵢ` starts at the centre and its reverse at the rim vertex `some i`. -/
+/-- The spoke $`s_i` starts at the centre and its reverse at the rim vertex {lean}`some i`. -/
 @[simp] theorem triangulatedDiscGraph_src_inl (i : Fin 3) (b : Bool) :
     triangulatedDiscGraph.src (.inl i, b) = cond b none (some i) := (rfl)
 
-/-- The rim edge `bᵢ` starts at `some i` and its reverse at `some (i + 1)`. -/
+/-- The rim edge $`b_i` starts at {lean}`some i` and its reverse at {lean}`some (i + 1)`. -/
 @[simp] theorem triangulatedDiscGraph_src_inr (i : Fin 3) (b : Bool) :
     triangulatedDiscGraph.src (.inr i, b) = cond b (some i) (some (i + 1)) := (rfl)
 
 @[simp] theorem triangulatedDiscGraph_rev (x : Fin 3 ⊕ Fin 3) (b : Bool) :
     triangulatedDiscGraph.rev (x, b) = (x, !b) := (rfl)
 
-/-- The spoke `sᵢ` ends at the rim vertex `some i` and its reverse at the centre. -/
+/-- The spoke $`s_i` ends at the rim vertex {lean}`some i` and its reverse at the centre. -/
 @[simp] theorem triangulatedDiscGraph_tgt_inl (i : Fin 3) (b : Bool) :
     triangulatedDiscGraph.tgt (.inl i, b) = cond b (some i) none := by
   cases b <;> rfl
 
-/-- The rim edge `bᵢ` ends at `some (i + 1)` and its reverse at `some i`. -/
+/-- The rim edge $`b_i` ends at {lean}`some (i + 1)` and its reverse at {lean}`some i`. -/
 @[simp] theorem triangulatedDiscGraph_tgt_inr (i : Fin 3) (b : Bool) :
     triangulatedDiscGraph.tgt (.inr i, b) = cond b (some (i + 1)) (some i) := by
   cases b <;> rfl
@@ -131,9 +140,9 @@ edges: its darts and their reversal are those of the rose with six petals. -/
 
 /-! ### The three triangles -/
 
-/-- The three triangles around the centre: the face `f` is attached along `s_f b_f s_{f+1}⁻¹`,
-from the centre to `some f`, to `some (f + 1)` and back. It is reducible, so that its faces are
-seen to be `Fin 3` and its darts pairs. -/
+/-- The three triangles around the centre: the face $`f` is attached along $`s_f b_f s_{f+1}^{-1}`,
+from the centre to {forward_lean}`some f`, to {forward_lean}`some (f + 1)` and back. It is
+reducible, so that its faces are seen to be {lean}`Fin 3` and its darts pairs. -/
 abbrev triangulatedDisc : PolygonalComplex.{0, 0, 0} where
   graph := triangulatedDiscGraph
   Face := Fin 3
@@ -179,8 +188,8 @@ private theorem sideCount_triangulatedDisc (e : triangulatedDiscGraph.E) :
   cases b <;> exact (linkDegree_eq_sideCount_rev_add_sideCount _ _).trans
     (congrArg₂ (· + ·) (sideCount_triangulatedDisc_inr i _) (sideCount_triangulatedDisc_inr i _))
 
-/-- In the link of `x`, the corner `c` joins its outgoing side to the reverse of its incoming
-side. -/
+/-- In the link of {lean}`x`, the corner {lean}`c` joins its outgoing side to the reverse of its
+incoming side. -/
 private theorem nonempty_path_of_corner {x : triangulatedDiscGraph.V}
     {a y : (triangulatedDisc.vertexLink x).V} (b : (triangulatedDisc.vertexLink x).V)
     (c : triangulatedDisc.Corner) (ha : a.val = triangulatedDisc.side c.1 c.2)
@@ -191,13 +200,13 @@ private theorem nonempty_path_of_corner {x : triangulatedDiscGraph.V}
     (ha.trans (outgoing_def _ _).symm) (hb.trans (congrArg _ (incoming_def _ _).symm))) h
 
 /-- The links of the triangulated disc are finite. The vertex is a variable of type
-`triangulatedDiscGraph.V`: instance search does not see that a literal `none` or `some i`, of type
-`Option (Fin 3)`, is such a vertex. -/
+{lean}`triangulatedDiscGraph.V`: instance search does not see that a literal {name}`none` or
+{forward_lean}`some i`, of type {lean}`Option (Fin 3)`, is such a vertex. -/
 private theorem finite_vertexLink_triangulatedDisc (v : triangulatedDiscGraph.V) :
     Finite (triangulatedDisc.vertexLink v).E :=
   inferInstance
 
-/-- The link of the centre is the circle `s₀, s₁, s₂` through the corners of the three triangles
+/-- The link of the centre is the circle $`s_0, s_1, s_2` through the corners of the three triangles
 at the centre. -/
 private theorem hasSurfaceLink_triangulatedDisc_none :
     triangulatedDisc.HasSurfaceLink (none : triangulatedDiscGraph.V) := by
@@ -219,8 +228,8 @@ private theorem hasSurfaceLink_triangulatedDisc_none :
     · cases he
     · cases he
 
-/-- In the link of the rim vertex `some i`, every germ is joined to `bᵢ` along the interval
-`bᵢ, sᵢ⁻¹, b_{i-1}⁻¹`. -/
+/-- In the link of the rim vertex {lean}`some i`, every germ is joined to $`b_i` along the interval
+$`b_i, s_i^{-1}, b_{i-1}^{-1}`. -/
 private theorem nonempty_vertexLink_path_triangulatedDisc_some (i : Fin 3)
     (e : triangulatedDiscGraph.E) (he : triangulatedDiscGraph.src e = some i) :
     Nonempty ((triangulatedDisc.vertexLink (some i)).Path ⟨(.inr i, true), rfl⟩ ⟨e, he⟩) := by
@@ -230,8 +239,8 @@ private theorem nonempty_vertexLink_path_triangulatedDisc_some (i : Fin 3)
       nonempty_path_of_corner ⟨(.inr k, false), rfl⟩ ⟨k, 2⟩ rfl rfl ⟨.nil⟩
   · exact ⟨.nil⟩
 
-/-- The link of the rim vertex `some i` is the interval `bᵢ, sᵢ⁻¹, b_{i-1}⁻¹` through the corners
-of the two triangles at `some i`. -/
+/-- The link of the rim vertex {lean}`some i` is the interval $`b_i, s_i^{-1}, b_{i-1}^{-1}` through
+the corners of the two triangles at {lean}`some i`. -/
 private theorem hasSurfaceLink_triangulatedDisc_some (i : Fin 3) :
     triangulatedDisc.HasSurfaceLink (some i : triangulatedDiscGraph.V) := by
   refine (triangulatedDisc.hasSurfaceLink_iff _).2 ⟨finite_vertexLink_triangulatedDisc _,
@@ -257,7 +266,7 @@ namespace SurfaceModel
 /-! ### The triangulated disc -/
 
 /-- The triangulated disc: three triangles around an inner vertex. It is reducible, so that its
-vertices, darts and faces are seen to be those of `PolygonalComplex.triangulatedDisc`. -/
+vertices, darts and faces are seen to be those of {name}`PolygonalComplex.triangulatedDisc`. -/
 abbrev triangulatedDisc : SurfaceModel.{0, 0, 0} where
   toPolygonalComplex := PolygonalComplex.triangulatedDisc
   connected := (PolygonalComplex.triangulatedDiscGraph.connected_iff).2 ⟨⟨none⟩,
@@ -289,8 +298,8 @@ a circle. -/
   obtain ⟨i | i, _ | _⟩ := e <;> cases hs
   exact inl_notMem_boundaryDarts_triangulatedDisc i true hb
 
-/-- The rim vertex `some i` of the triangulated disc is a boundary vertex: its boundary germs, the
-two ends of its interval link, are the rim dart `bᵢ` and the reverse of `b_{i-1}`. -/
+/-- The rim vertex {lean}`some i` of the triangulated disc is a boundary vertex: its boundary germs,
+the two ends of its interval link, are the rim dart $`b_i` and the reverse of $`b_{i-1}`. -/
 @[simp] theorem boundaryGerms_triangulatedDisc_some (i : Fin 3) :
     triangulatedDisc.boundaryGerms (some i) =
       {((.inr i, true) : triangulatedDisc.graph.E), (.inr (i - 1), false)} := by
@@ -304,8 +313,8 @@ two ends of its interval link, are the rim dart `bᵢ` and the reverse of `b_{i-
   exact ((ncard_boundaryGerms_eq_two _ ⟨_, hsub (.inl rfl)⟩).trans
     (Set.ncard_pair fun h => Bool.noConfusion (congrArg Prod.snd h)).symm).le
 
-/-- The rim edges `b₀, b₁, b₂` follow one another around the rim, so they lie in the boundary
-component of `b₀`. -/
+/-- The rim edges $`b_0, b_1, b_2` follow one another around the rim, so they lie in the boundary
+component of $`b_0`. -/
 private theorem boundaryClass_triangulatedDisc_inr (k : Fin 3) :
     triangulatedDisc.boundaryClass ⟨(.inr k, true), inr_mem_boundaryDarts_triangulatedDisc k true⟩ =
       triangulatedDisc.boundaryClass
@@ -317,7 +326,7 @@ private theorem boundaryClass_triangulatedDisc_inr (k : Fin 3) :
       (e' := ⟨(.inr (k + 1), true), inr_mem_boundaryDarts_triangulatedDisc (k + 1) true⟩)
       (Subtype.ext rfl)).symm) k
 
-/-- Every boundary dart of the triangulated disc lies in the boundary component of `b₀`. -/
+/-- Every boundary dart of the triangulated disc lies in the boundary component of $`b_0`. -/
 private theorem boundaryClass_triangulatedDisc (e : triangulatedDisc.boundary.E) :
     triangulatedDisc.boundaryClass e = triangulatedDisc.boundaryClass
       ⟨(.inr 0, true), inr_mem_boundaryDarts_triangulatedDisc 0 true⟩ := by
@@ -343,9 +352,10 @@ instance : Unique triangulatedDisc.BoundaryComponent :=
 
 /-! ### The boundary traversal -/
 
-/-- The triangulated disc has three boundary vertices. They are the rim vertices `some i`: the
-centre has no boundary germ (`boundaryGerms_triangulatedDisc_none`) and each rim vertex has two
-(`boundaryGerms_triangulatedDisc_some`). -/
+/-- The triangulated disc has three boundary vertices. They are the rim vertices
+{forward_lean}`some i`: the centre has no boundary germ
+({name}`boundaryGerms_triangulatedDisc_none`) and each rim vertex has two
+({name}`boundaryGerms_triangulatedDisc_some`). -/
 @[simp] theorem card_boundary_V_triangulatedDisc : Nat.card triangulatedDisc.boundary.V = 3 := by
   have h (x : Option (Fin 3)) : (triangulatedDisc.boundaryGerms x).Nonempty ↔ x.isSome := by
     cases x with
@@ -378,9 +388,9 @@ private theorem isRotated_rim_of_consecutive : ∀ (i j k : Fin 3) (a₁ a₂ a�
         [(.inr 0, true), (.inr 1, true), (.inr 2, true)] := by
   decide
 
-/-- The triangulated disc has a single boundary traversal, the rim `b₀ b₁ b₂`, up to the choice of
-base point and direction: every boundary circuit, or its reverse, traverses the rim edges in this
-cyclic order. A boundary circuit exists by `boundaryCircuit_exists`. -/
+/-- The triangulated disc has a single boundary traversal, the rim $`b_0 b_1 b_2`, up to the choice
+of base point and direction: every boundary circuit, or its reverse, traverses the rim edges in this
+cyclic order. A boundary circuit exists by {name}`boundaryCircuit_exists`. -/
 theorem isRotated_darts_boundaryCircuit_triangulatedDisc {b : triangulatedDisc.BoundaryComponent}
     (c : triangulatedDisc.BoundaryCircuit b) :
     (SerreGraph.Path.darts _ c.path).map triangulatedDisc.boundaryInclusion.mapE ~r
@@ -414,7 +424,7 @@ theorem isRotated_darts_boundaryCircuit_triangulatedDisc {b : triangulatedDisc.B
   simp only [PolygonalComplex.triangulatedDiscGraph_rev] at hyx hzy ⊢
   exact isRotated_rim_of_consecutive i j k a₁ a₂ a₃ hxy hyz hyx hzy
 
-/-- The triangulated disc has Euler characteristic `1`: four vertices, six edges and three
+/-- The triangulated disc has Euler characteristic $`1`: four vertices, six edges and three
 faces. -/
 theorem eulerChar_triangulatedDisc : triangulatedDisc.eulerChar = 1 := by
   rw [PolygonalComplex.eulerChar_def, PolygonalComplex.card_geomEdge_triangulatedDiscGraph]

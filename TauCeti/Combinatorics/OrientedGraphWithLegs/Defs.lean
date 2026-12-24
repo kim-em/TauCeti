@@ -9,19 +9,27 @@ public import Mathlib.Basic.Finite.Defs
 public import Mathlib.Data.Set.Operations
 public import TauCeti.Combinatorics.Graph.OfEndpoints
 import Mathlib.Data.Set.Finite.Lattice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Oriented graphs with legs
 
-`OrientedGraphWithLegs` records vertices and edges, with two ordered endpoints for each
-relatively compact edge and one marked endpoint for each leg. The optional endpoints
-`src?` and `tgt?` give a uniform interface for both kinds of edge.
-`LocallyFiniteNonLoop` bounds the non-loop edges incident to each vertex; with finitely many
-vertices it leaves only finitely many legs (`LocallyFiniteNonLoop.finite_compactEdges_compl`).
-`compactGraph` forgets the legs and the orientation, giving a multigraph (`Graph`) on all
-vertices whose edges are the relatively compact edges.
+{forward (full := TauCeti.OrientedGraphWithLegs)}`OrientedGraphWithLegs` records vertices and edges,
+with two ordered endpoints for each relatively compact edge and one marked endpoint for each leg.
+The optional endpoints {forward (full := TauCeti.OrientedGraphWithLegs.src?)}`src?` and
+{forward (full := TauCeti.OrientedGraphWithLegs.tgt?)}`tgt?` give a uniform interface for both kinds
+of edge.
+{forward (full := TauCeti.OrientedGraphWithLegs.LocallyFiniteNonLoop)}`LocallyFiniteNonLoop` bounds
+the non-loop edges incident to each vertex; with finitely many vertices it leaves only finitely many
+legs
+({forward (full := TauCeti.OrientedGraphWithLegs.LocallyFiniteNonLoop.finite_compactEdges_compl)}`LocallyFiniteNonLoop.finite_compactEdges_compl`).
+{forward (full := TauCeti.OrientedGraphWithLegs.compactGraph)}`compactGraph` forgets the legs and
+the orientation, giving a multigraph ({name}`Graph`) on all vertices whose edges are the relatively
+compact edges.
 
-See Colmez, Dospinescu and Nizioł, *Cohomologie des courbes analytiques p-adiques*, §1.1.
+See Colmez, Dospinescu and Nizioł, _Cohomologie des courbes analytiques p-adiques_, §1.1.
 -/
 
 public section
@@ -43,54 +51,54 @@ structure OrientedGraphWithLegs where
   src : compactEdges → Vertex
   /-- The end of each relatively compact edge. -/
   tgt : compactEdges → Vertex
-  /-- The endpoint of each leg: `Sum.inl` for an origin, `Sum.inr` for an end. -/
+  /-- The endpoint of each leg: {name}`Sum.inl` for an origin, {name}`Sum.inr` for an end. -/
   legEndpoint : (↑compactEdgesᶜ : Type v) → Vertex ⊕ Vertex
 
 namespace OrientedGraphWithLegs
 
 open Classical in
-/-- The origin of an edge, or `none` for a leg with only an end. -/
+/-- The origin of an edge, or {name}`none` for a leg with only an end. -/
 noncomputable def src? (G : OrientedGraphWithLegs) (e : G.Edge) : Option G.Vertex :=
   if h : e ∈ G.compactEdges then some (G.src ⟨e, h⟩)
   else (G.legEndpoint ⟨e, h⟩).elim some (fun _ ↦ none)
 
 open Classical in
-/-- The end of an edge, or `none` for a leg with only an origin. -/
+/-- The end of an edge, or {name}`none` for a leg with only an origin. -/
 noncomputable def tgt? (G : OrientedGraphWithLegs) (e : G.Edge) : Option G.Vertex :=
   if h : e ∈ G.compactEdges then some (G.tgt ⟨e, h⟩)
   else (G.legEndpoint ⟨e, h⟩).elim (fun _ ↦ none) some
 
 variable (G : OrientedGraphWithLegs)
 
-/-- On a relatively compact edge, `src?` gives the origin. -/
+/-- On a relatively compact edge, {name}`src?` gives the origin. -/
 @[simp]
 theorem src?_of_mem {e : G.Edge} (h : e ∈ G.compactEdges) : G.src? e = some (G.src ⟨e, h⟩) := by
   rw [src?, dite_eq_left h]
 
-/-- On a relatively compact edge, `tgt?` gives the end. -/
+/-- On a relatively compact edge, {name}`tgt?` gives the end. -/
 @[simp]
 theorem tgt?_of_mem {e : G.Edge} (h : e ∈ G.compactEdges) : G.tgt? e = some (G.tgt ⟨e, h⟩) := by
   rw [tgt?, dite_eq_left h]
 
-/-- On a leg, `src?` gives the marked vertex only if it is an origin. -/
+/-- On a leg, {name}`src?` gives the marked vertex only if it is an origin. -/
 @[simp]
 theorem src?_of_notMem {e : G.Edge} (h : e ∉ G.compactEdges) :
     G.src? e = (G.legEndpoint ⟨e, h⟩).elim some (fun _ ↦ none) := by
   rw [src?, dite_eq_right h]
 
-/-- On a leg, `tgt?` gives the marked vertex only if it is an end. -/
+/-- On a leg, {name}`tgt?` gives the marked vertex only if it is an end. -/
 @[simp]
 theorem tgt?_of_notMem {e : G.Edge} (h : e ∉ G.compactEdges) :
     G.tgt? e = (G.legEndpoint ⟨e, h⟩).elim (fun _ ↦ none) some := by
   rw [tgt?, dite_eq_right h]
 
-/-- For a leg subtype element, `src?` returns the marked origin, if present. -/
+/-- For a leg subtype element, {name}`src?` returns the marked origin, if present. -/
 @[simp]
 theorem src?_leg (e : (↑G.compactEdgesᶜ : Type _)) :
     G.src? e = (G.legEndpoint e).elim some (fun _ ↦ none) :=
   G.src?_of_notMem e.property
 
-/-- For a leg subtype element, `tgt?` returns the marked end, if present. -/
+/-- For a leg subtype element, {name}`tgt?` returns the marked end, if present. -/
 @[simp]
 theorem tgt?_leg (e : (↑G.compactEdgesᶜ : Type _)) :
     G.tgt? e = (G.legEndpoint e).elim (fun _ ↦ none) some :=
@@ -138,8 +146,8 @@ theorem vertexSet_compactGraph : G.compactGraph.vertexSet = Set.univ :=
 theorem edgeSet_compactGraph : G.compactGraph.edgeSet = G.compactEdges :=
   Graph.edgeSet_ofEndpoints ..
 
-/-- An edge of `compactGraph` joins `x` and `y` exactly when it is relatively compact and its
-origin and end are `x` and `y` in some order. -/
+/-- An edge of {name}`compactGraph` joins {lean}`x` and {lean}`y` exactly when it is relatively
+compact and its origin and end are {lean}`x` and {lean}`y` in some order. -/
 @[simp]
 theorem compactGraph_isLink (e : G.Edge) (x y : G.Vertex) :
     G.compactGraph.IsLink e x y ↔

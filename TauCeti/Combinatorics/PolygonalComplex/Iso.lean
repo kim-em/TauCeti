@@ -7,62 +7,78 @@ module
 
 public import TauCeti.Combinatorics.Graph.Serre.Iso
 public import TauCeti.Combinatorics.PolygonalComplex.SurfaceModel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isomorphisms of polygonal complexes
 
 In a cell complex in the sense of Gallier and Xu, a face is given by its boundary, a cyclically
-ordered sequence of oriented edges, and each face `A` comes with its inverse `A⁻¹`, whose boundary
-is the reversed sequence of inverse edges. A polygonal complex `PolygonalComplex` records, for each
-face, one of these two orientations and one starting point on the boundary. An isomorphism has to
-forget both choices: it is an isomorphism of the one-skeletons and a bijection of the faces which
-carries the boundary of each face to the boundary of the corresponding face, or to the boundary of
-its inverse, up to a cyclic change of starting point.
+ordered sequence of oriented edges, and each face $`A` comes with its inverse $`A^{-1}`, whose
+boundary is the reversed sequence of inverse edges. A polygonal complex
+{forward_lean (ns := TauCeti.PolygonalComplex.Iso)}`PolygonalComplex` records, for each face, one of
+these two orientations and one starting point on the boundary. An isomorphism has to forget both
+choices: it is an isomorphism of the one-skeletons and a bijection of the faces which carries the
+boundary of each face to the boundary of the corresponding face, or to the boundary of its inverse,
+up to a cyclic change of starting point.
 
-`PolygonalComplex.Iso` encodes this by a bijection of the side occurrences (`sideEquiv`) and a
-record of the faces whose orientation is reversed (`flip`). On a face whose orientation is kept,
-consecutive sides go to consecutive sides and each side is attached along the image of its dart;
-on a reversed face the cyclic order of the sides is reversed and each side is attached along the
-reverse of the image of its dart. Isomorphisms can be inverted and composed.
+{forward (full := TauCeti.PolygonalComplex.Iso)}`PolygonalComplex.Iso` encodes this by a bijection
+of the side occurrences ({forward (full := TauCeti.PolygonalComplex.Iso.sideEquiv)}`sideEquiv`) and
+a record of the faces whose orientation is reversed ({name}`flip`). On a face whose orientation is
+kept, consecutive sides go to consecutive sides and each side is attached along the image of its
+dart; on a reversed face the cyclic order of the sides is reversed and each side is attached along
+the reverse of the image of its dart. Isomorphisms can be inverted and composed.
 
 Everything defined from the incidence structure is invariant under isomorphism. Corners correspond
-to corners (`PolygonalComplex.Iso.cornerEquiv`; on a reversed face the two sides of a corner are
-exchanged), so the link of a vertex is isomorphic to the link of the corresponding vertex
-(`PolygonalComplex.Iso.vertexLinkIso`), corresponding germs have the same degree, and the
-surface-link condition, the Euler characteristic and orientability are preserved. A complex
-isomorphic to a surface model is a surface model (`SurfaceModel.ofIso`), and an isomorphism of
-surface models preserves the boundary darts.
+to corners
+({forward (full := TauCeti.PolygonalComplex.Iso.cornerEquiv)}`PolygonalComplex.Iso.cornerEquiv`; on
+a reversed face the two sides of a corner are exchanged), so the link of a vertex is isomorphic to
+the link of the corresponding vertex
+({forward (full := TauCeti.PolygonalComplex.Iso.vertexLinkIso)}`PolygonalComplex.Iso.vertexLinkIso`),
+corresponding germs have the same degree, and the surface-link condition, the Euler characteristic
+and orientability are preserved. A complex isomorphic to a surface model is a surface model
+({forward (full := TauCeti.SurfaceModel.ofIso)}`SurfaceModel.ofIso`), and an isomorphism of surface
+models preserves the boundary darts.
 
 ## Main definitions
 
-* `TauCeti.PolygonalComplex.Iso`: isomorphisms of polygonal complexes, with
-  `PolygonalComplex.Iso.refl`, `PolygonalComplex.Iso.symm` and `PolygonalComplex.Iso.trans`,
-  which satisfy the groupoid laws (`PolygonalComplex.Iso.trans_assoc`,
-  `PolygonalComplex.Iso.refl_trans`, `PolygonalComplex.Iso.trans_refl`,
-  `PolygonalComplex.Iso.symm_trans_self`, `PolygonalComplex.Iso.self_trans_symm`).
-* `TauCeti.PolygonalComplex.Iso.cornerEquiv`: the induced bijection of corners, compatible with
-  identities, inverses and composites.
-* `TauCeti.PolygonalComplex.Iso.vertexLinkIso`: the induced isomorphisms of vertex links.
-* `TauCeti.SurfaceModel.ofIso`: the surface model structure on a complex isomorphic to a surface
-  model.
+* {forward}`TauCeti.PolygonalComplex.Iso`: isomorphisms of polygonal complexes, with
+  {forward (full := TauCeti.PolygonalComplex.Iso.refl)}`PolygonalComplex.Iso.refl`,
+  {forward (full := TauCeti.PolygonalComplex.Iso.symm)}`PolygonalComplex.Iso.symm` and
+  {forward (full := TauCeti.PolygonalComplex.Iso.trans)}`PolygonalComplex.Iso.trans`, which satisfy
+  the groupoid laws
+  ({forward (full := TauCeti.PolygonalComplex.Iso.trans_assoc)}`PolygonalComplex.Iso.trans_assoc`,
+  {forward (full := TauCeti.PolygonalComplex.Iso.refl_trans)}`PolygonalComplex.Iso.refl_trans`,
+  {forward (full := TauCeti.PolygonalComplex.Iso.trans_refl)}`PolygonalComplex.Iso.trans_refl`,
+  {forward (full := TauCeti.PolygonalComplex.Iso.symm_trans_self)}`PolygonalComplex.Iso.symm_trans_self`,
+  {forward (full := TauCeti.PolygonalComplex.Iso.self_trans_symm)}`PolygonalComplex.Iso.self_trans_symm`).
+* {forward}`TauCeti.PolygonalComplex.Iso.cornerEquiv`: the induced bijection of corners, compatible
+  with identities, inverses and composites.
+* {forward}`TauCeti.PolygonalComplex.Iso.vertexLinkIso`: the induced isomorphisms of vertex links.
+* {forward}`TauCeti.SurfaceModel.ofIso`: the surface model structure on a complex isomorphic to a
+  surface model.
 
 ## Main results
 
-* `TauCeti.PolygonalComplex.Iso.sides_faceEquiv`: corresponding faces have the same number of
-  sides.
-* `TauCeti.PolygonalComplex.Iso.linkDegree_equivE`,
-  `TauCeti.PolygonalComplex.Iso.hasSurfaceLink_equivV_iff`: link degrees and the surface-link
-  condition are invariant.
-* `TauCeti.PolygonalComplex.Iso.eulerChar_eq`, `TauCeti.PolygonalComplex.Iso.isOrientable_iff`:
-  the Euler characteristic and orientability are invariant.
-* `TauCeti.PolygonalComplex.Iso.equivE_mem_boundaryDarts_iff`,
-  `TauCeti.PolygonalComplex.Iso.image_boundaryGerms`: an isomorphism of surface models preserves
-  boundary darts and boundary germs; in particular `TauCeti.SurfaceModel.boundaryDarts_ofIso` and
-  `TauCeti.SurfaceModel.boundaryGerms_ofIso` describe the boundary of a transported surface model.
+* {forward}`TauCeti.PolygonalComplex.Iso.sides_faceEquiv`: corresponding faces have the same number
+  of sides.
+* {forward}`TauCeti.PolygonalComplex.Iso.linkDegree_equivE`,
+  {forward}`TauCeti.PolygonalComplex.Iso.hasSurfaceLink_equivV_iff`: link degrees and the
+  surface-link condition are invariant.
+* {forward}`TauCeti.PolygonalComplex.Iso.eulerChar_eq`,
+  {forward}`TauCeti.PolygonalComplex.Iso.isOrientable_iff`: the Euler characteristic and
+  orientability are invariant.
+* {forward}`TauCeti.PolygonalComplex.Iso.equivE_mem_boundaryDarts_iff`,
+  {forward}`TauCeti.PolygonalComplex.Iso.image_boundaryGerms`: an isomorphism of surface models
+  preserves boundary darts and boundary germs; in particular
+  {forward}`TauCeti.SurfaceModel.boundaryDarts_ofIso` and
+  {forward}`TauCeti.SurfaceModel.boundaryGerms_ofIso` describe the boundary of a transported surface
+  model.
 
 ## References
 
-* J. Gallier, D. Xu, *A Guide to the Classification Theorem for Compact Surfaces*, Springer, 2013,
+* J. Gallier, D. Xu, _A Guide to the Classification Theorem for Compact Surfaces_, Springer, 2013,
   Chapter 6, Definitions 6.1, 6.2 and 6.4.
 -/
 
@@ -76,9 +92,9 @@ namespace PolygonalComplex
 
 /-- An isomorphism of polygonal complexes: an isomorphism of the one-skeletons, a bijection of the
 faces and a bijection of the side occurrences of corresponding faces, together with the record
-`flip` of the faces whose orientation is reversed. On a face whose orientation is kept, the sides
-keep their cyclic order and each is attached along the image of its dart. On a reversed face the
-cyclic order is reversed and each side is attached along the reverse of the image of its dart.
+{name}`flip` of the faces whose orientation is reversed. On a face whose orientation is kept, the
+sides keep their cyclic order and each is attached along the image of its dart. On a reversed face
+the cyclic order is reversed and each side is attached along the reverse of the image of its dart.
 No starting point of a face is preserved, so a face may also be rotated. -/
 structure Iso (C : PolygonalComplex.{u, v, w}) (D : PolygonalComplex.{u', v', w'}) where
   /-- The isomorphism of the one-skeletons. -/
@@ -231,8 +247,8 @@ corresponding to those whose orientation the isomorphism reverses. -/
       (φ.graph.equivE.symm (D.incoming d)) := by
   simpa using φ.symm.incoming_sideEquiv d
 
-/-- The composite of two isomorphisms of polygonal complexes, `φ` followed by `ψ`. It reverses the
-orientation of a face when exactly one of the two isomorphisms does. -/
+/-- The composite of two isomorphisms of polygonal complexes, {lean}`φ` followed by {lean}`ψ`. It
+reverses the orientation of a face when exactly one of the two isomorphisms does. -/
 @[trans] def trans (ψ : D.Iso K) : C.Iso K where
   graph := φ.graph.trans ψ.graph
   faceEquiv := φ.faceEquiv.trans ψ.faceEquiv

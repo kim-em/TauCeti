@@ -10,77 +10,88 @@ public import TauCeti.Combinatorics.Hypergraph.Triadic.Basic
 import TauCeti.Combinatorics.Hypergraph.Polyad.Energy.Stability
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Top regularity over a coarse skeleton from a small energy gap
 
-Let the lower skeleton of `D` refine that of `C`. This file shows that a coloring `H` which is
+Let the lower skeleton of $`D` refine that of $`C`. This file shows that a coloring $`H` which is
 top-regular over most fine polyads is also top-regular over most coarse polyads as soon as the
 polyad energy gap between the two skeletons is small. Slicing
-(`Colored3Graph.TopRegularOverMostPolyads.of_refinement`) passes top regularity in the other
-direction, from coarse polyads to their large fine children.
+({name (scope := "TauCeti.Combinatorics.Hypergraph.Triadic.Slicing")}`TauCeti.Colored3Graph.TopRegularOverMostPolyads.of_refinement`)
+passes top regularity in the other direction, from coarse polyads to their large fine children.
 
 Each irregular coarse polyad is charged, through the local criterion
-`Colored3Graph.isTopRegularOverPolyad_of_sum_coarsen_le`, to its irregular fine children and to
-the support-weighted deviations of the fine densities from the coarse ones. By
-`Colored3Graph.sum_card_support_mul_sum_abs_relativeDensity_coarsen_le_of_color_eq`, if
-`H.polyadEnergy D.skeleton - H.polyadEnergy C.skeleton ≤ g`, the palette-summed deviation across
-all `q = |κ|` top colors is at most `√(q g) |V| (|V| - 1) (|V| - 2)`. Summing the charges gives,
-for polyad decompositions,
+{name (full := TauCeti.Colored3Graph.isTopRegularOverPolyad_of_sum_coarsen_le)}`Colored3Graph.isTopRegularOverPolyad_of_sum_coarsen_le`,
+to its irregular fine children and to the support-weighted deviations of the fine densities from the
+coarse ones. By
+{name (full := TauCeti.Colored3Graph.sum_card_support_mul_sum_abs_relativeDensity_coarsen_le_of_color_eq)}`Colored3Graph.sum_card_support_mul_sum_abs_relativeDensity_coarsen_le_of_color_eq`,
+if
+$`\operatorname{polyadEnergy}(H, \operatorname{skeleton}(D)) - \operatorname{polyadEnergy}(H, \operatorname{skeleton}(C)) \le g`,
+the palette-summed deviation across all $`q = |\kappa|` top colors is at most
+$`\sqrt{q g} |V| (|V| - 1) (|V| - 2)`. Summing the charges gives, for polyad decompositions,
 
-`H.exceptionalPolyadMass C δ r ≤ (H.exceptionalPolyadMass D η r + √(q g)) / (δ² - η)`
+$`\operatorname{exceptionalPolyadMass}(H, C, \delta, r) \le (\operatorname{exceptionalPolyadMass}(H, D, \eta, r) + \sqrt{q g}) / (\delta^2 - \eta)`
 
-(`Colored3Graph.exceptionalPolyadMass_le_of_polyadEnergy_sub_le`).
+({forward (full := TauCeti.Colored3Graph.exceptionalPolyadMass_le_of_polyadEnergy_sub_le)}`Colored3Graph.exceptionalPolyadMass_le_of_polyadEnergy_sub_le`).
 
-More generally, when `π : Polyad3 D.skeleton → Polyad3 C.skeleton` is only an approximate
-coarsening—for instance when pair regularization edits a small set of ordered pairs—combining
-`Colored3Graph.isTopRegularOverPolyad_of_sum_polyadMap_le` with the palette-summed deviation bound
-`Colored3Graph.sum_card_support_mul_sum_abs_relativeDensity_polyadMap_le` bounds the coarse
-exceptional mass by `(μ + √(q (g + 3 #M / N)) + 6 #M / N) / (δ² - η)`, where
-`N = |V|.descFactorial 3` and `M` is the moved-triple set: `q` enters inside `√(q (g + 3 #M / N))`
-while the additive `6 #M / N` term has no `q`-factor
-(`Colored3Graph.exceptionalPolyadMass_le_of_polyadMap_polyadEnergy_sub_le`). Likewise, when a
-recolored hypergraph has fine densities close in `L¹` to a coarse target `a`,
-`Colored3Graph.exceptionalPolyadMass_le_of_sum_abs_relativeDensity_sub_le` transfers top regularity
-to the coarse skeleton.
+More generally, when
+$`\pi : \operatorname{Polyad3}(\operatorname{skeleton}(D)) \to \operatorname{Polyad3}(\operatorname{skeleton}(C))`
+is only an approximate coarsening—for instance when pair regularization edits a small set of ordered
+pairs—combining
+{name (full := TauCeti.Colored3Graph.isTopRegularOverPolyad_of_sum_polyadMap_le)}`Colored3Graph.isTopRegularOverPolyad_of_sum_polyadMap_le`
+with the palette-summed deviation bound
+{name (full := TauCeti.Colored3Graph.sum_card_support_mul_sum_abs_relativeDensity_polyadMap_le)}`Colored3Graph.sum_card_support_mul_sum_abs_relativeDensity_polyadMap_le`
+bounds the coarse exceptional mass by
+$`(\mu + \sqrt{q (g + 3 \#M / N)} + 6 \#M / N) / (\delta^2 - \eta)`, where
+$`N = \operatorname{descFactorial}(|V|, 3)` and $`M` is the moved-triple set: $`q` enters inside
+$`\sqrt{q (g + 3 \#M / N)}` while the additive $`6 \#M / N` term has no $`q`-factor
+({forward (full := TauCeti.Colored3Graph.exceptionalPolyadMass_le_of_polyadMap_polyadEnergy_sub_le)}`Colored3Graph.exceptionalPolyadMass_le_of_polyadMap_polyadEnergy_sub_le`).
+Likewise, when a recolored hypergraph has fine densities close in $`L^1` to a coarse target $`a`,
+{forward (full := TauCeti.Colored3Graph.exceptionalPolyadMass_le_of_sum_abs_relativeDensity_sub_le)}`Colored3Graph.exceptionalPolyadMass_le_of_sum_abs_relativeDensity_sub_le`
+transfers top regularity to the coarse skeleton.
 
-The coarse tolerance `δ` only has to satisfy `δ² > η` and to dominate the energy gap, so it can be
-prescribed in terms of the complexity of the coarse skeleton alone. This is the mechanism behind
-strong regularity: after iterating energy increments until the gap between two consecutive
-skeletons is small compared with a schedule evaluated at the complexity of the coarser one, the
-coarser skeleton is top-regular at that scheduled tolerance. A refinement
-of the pair palette alone, as produced by `Colored3Graph.exists_topRegularOverMostPolyads`, is
-one instance of the refinement hypothesis.
+The coarse tolerance $`\delta` only has to satisfy $`\delta^2 > \eta` and to dominate the energy
+gap, so it can be prescribed in terms of the complexity of the coarse skeleton alone. This is the
+mechanism behind strong regularity: after iterating energy increments until the gap between two
+consecutive skeletons is small compared with a schedule evaluated at the complexity of the coarser
+one, the coarser skeleton is top-regular at that scheduled tolerance. A refinement of the pair
+palette alone, as produced by
+{name (scope := "TauCeti.Combinatorics.Hypergraph.Triadic.TopRegularization")}`TauCeti.Colored3Graph.exists_topRegularOverMostPolyads`,
+is one instance of the refinement hypothesis.
 
 ## Main definitions
 
-* `TauCeti.topRegularFineTolerance`, `TauCeti.topRegularFineProportion`, and
-  `TauCeti.topRegularEnergyGap`: calibrated fine tolerance, exceptional proportion, and energy-gap
-  threshold for scheduled-rank regularity transfer.
+* {forward}`TauCeti.topRegularFineTolerance`, {forward}`TauCeti.topRegularFineProportion`, and
+  {forward}`TauCeti.topRegularEnergyGap`: calibrated fine tolerance, exceptional proportion, and
+  energy-gap threshold for scheduled-rank regularity transfer.
 
 ## Main results
 
-* `TauCeti.Colored3Graph.exceptionalPolyadMass_le_of_polyadMap_polyadEnergy_sub_le` and
-  `TauCeti.Colored3Graph.TopRegularOverMostPolyads.of_polyadMap_polyadEnergy_sub_le`: coarse
-  exceptional mass and top regularity over most polyads along an arbitrary polyad map.
-* `TauCeti.Colored3Graph.exceptionalPolyadMass_le_of_vertexPart_le_of_polyadEnergy_sub_le` and
-  `TauCeti.Colored3Graph.TopRegularOverMostPolyads.of_vertexPart_le_of_polyadEnergy_sub_le`:
+* {forward}`TauCeti.Colored3Graph.exceptionalPolyadMass_le_of_polyadMap_polyadEnergy_sub_le` and
+  {forward}`TauCeti.Colored3Graph.TopRegularOverMostPolyads.of_polyadMap_polyadEnergy_sub_le`:
+  coarse exceptional mass and top regularity over most polyads along an arbitrary polyad map.
+* {forward}`TauCeti.Colored3Graph.exceptionalPolyadMass_le_of_vertexPart_le_of_polyadEnergy_sub_le`
+  and
+  {forward}`TauCeti.Colored3Graph.TopRegularOverMostPolyads.of_vertexPart_le_of_polyadEnergy_sub_le`:
   transfer under vertex-partition refinement with pair-color edits.
-* `TauCeti.Colored3Graph.exceptionalPolyadMass_le_of_polyadEnergy_sub_le`,
-  `TauCeti.Colored3Graph.TopRegularOverMostPolyads.of_polyadEnergy_sub_le`, and
-  `TauCeti.Colored3Graph.TopRegularOverMostPolyads.of_polyadEnergy_sub_le_topRegularEnergyGap`:
+* {forward}`TauCeti.Colored3Graph.exceptionalPolyadMass_le_of_polyadEnergy_sub_le`,
+  {forward}`TauCeti.Colored3Graph.TopRegularOverMostPolyads.of_polyadEnergy_sub_le`, and
+  {forward}`TauCeti.Colored3Graph.TopRegularOverMostPolyads.of_polyadEnergy_sub_le_topRegularEnergyGap`:
   exact-refinement specializations, including the scheduled-rank calibration.
-* `TauCeti.Colored3Graph.exceptionalPolyadMass_le_of_sum_abs_relativeDensity_sub_le` and
-  `TauCeti.Colored3Graph.TopRegularOverMostPolyads.of_sum_abs_relativeDensity_sub_le`: transfer when
-  fine densities match an arbitrary coarse reference target in `L¹`.
+* {forward}`TauCeti.Colored3Graph.exceptionalPolyadMass_le_of_sum_abs_relativeDensity_sub_le` and
+  {forward}`TauCeti.Colored3Graph.TopRegularOverMostPolyads.of_sum_abs_relativeDensity_sub_le`:
+  transfer when fine densities match an arbitrary coarse reference target in $`L^1`.
 
 ## References
 
-* V. Rödl and M. Schacht, *Regular partitions of hypergraphs: regularity lemmas*,
+* V. Rödl and M. Schacht, _Regular partitions of hypergraphs: regularity lemmas_,
   Combin. Probab. Comput. 16 (2007).
-* N. Alon, E. Fischer, M. Krivelevich and M. Szegedy, *Efficient testing of large graphs*,
+* N. Alon, E. Fischer, M. Krivelevich and M. Szegedy, _Efficient testing of large graphs_,
   Combinatorica 20 (2000), the strong regularity lemma.
-* T. Tao, *Szemerédi's regularity lemma revisited*, Contrib. Discrete Math. 1 (2006), the
+* T. Tao, _Szemerédi's regularity lemma revisited_, Contrib. Discrete Math. 1 (2006), the
   energy-gap stopping argument.
 -/
 
@@ -96,10 +107,11 @@ variable {κ V : Type*} [Fintype V] [DecidableEq V] [DecidableEq κ]
   {H : Colored3Graph κ V} {C D : TriadicComplex3 V} {η δ : ℝ} {r : ℕ}
 
 open Classical in
-/-- Generic charging bound: if each irregular coarse polyad `P` has `(δ² - η) |P|` bounded by its
-irregular fine children under `π` plus a nonnegative charge `charge P`, and `∑ P, charge P ≤ β N`
-whenever `N = |V|.descFactorial 3 > 0`, then the coarse exceptional mass is at most
-`(H.exceptionalPolyadMass D η r + β) / (δ² - η)`. -/
+/-- Generic charging bound: if each irregular coarse polyad $`P` has $`(\delta^2 - \eta) |P|`
+bounded by its irregular fine children under {lean}`π` plus a nonnegative charge
+$`\operatorname{charge}(P)`, and $`\sum_P \operatorname{charge}(P) \le \beta N` whenever
+$`N = \operatorname{descFactorial}(|V|, 3) > 0`, then the coarse exceptional mass is at most
+$`(\operatorname{exceptionalPolyadMass}(H, D, \eta, r) + \beta) / (\delta^2 - \eta)`. -/
 private theorem exceptionalPolyadMass_le_of_sum_charge_le
     (hC : C.IsPolyadDecomposition) (hD : D.IsPolyadDecomposition)
     (π : Polyad3 D.skeleton → Polyad3 C.skeleton)
@@ -145,8 +157,8 @@ private theorem exceptionalPolyadMass_le_of_sum_charge_le
         rw [← add_mul, div_mul_eq_mul_div]
 
 open Classical in
-/-- Re-index the fiberwise support-weighted density deviations across `π` into a single sum over
-fine polyads. -/
+/-- Re-index the fiberwise support-weighted density deviations across {lean}`π` into a single sum
+over fine polyads. -/
 private theorem sum_sum_fiber_abs_relativeDensity_sub [Fintype κ]
     (π : Polyad3 D.skeleton → Polyad3 C.skeleton)
     (a : Polyad3 C.skeleton → κ → ℝ) :
@@ -161,8 +173,8 @@ private theorem sum_sum_fiber_abs_relativeDensity_sub [Fintype κ]
   exact sum_congr rfl fun Q hQ ↦ by rw [mul_sum, (mem_filter.1 hQ).2]
 
 open Classical in
-/-- Across all coarse polyads `P`, the moved triples in fine children `π Q = P` together with those
-in `P.support` sum to `2 #M`. -/
+/-- Across all coarse polyads $`P`, the moved triples in fine children $`\pi Q = P` together with
+those in {name}`Polyad3.support` of $`P` sum to $`2 \#M`. -/
 private theorem sum_moved_polyadMap (π : Polyad3 D.skeleton → Polyad3 C.skeleton) :
     ∑ P : Polyad3 C.skeleton,
         ((∑ Q : Polyad3 D.skeleton with π Q = P,
@@ -181,8 +193,8 @@ private theorem sum_moved_polyadMap (π : Polyad3 D.skeleton → Polyad3 C.skele
   linarith
 
 open Classical in
-/-- Parameterized charging lemma along `π : Polyad3 D.skeleton → Polyad3 C.skeleton` for a coarse
-target `a` and multiplier `k ≥ 0`. -/
+/-- Parameterized charging lemma along {lean}`π : Polyad3 D.skeleton → Polyad3 C.skeleton` for a
+coarse target {lean}`a` and multiplier $`k \ge 0`. -/
 private theorem exceptionalPolyadMass_le_of_polyadMap_target_le [Fintype κ]
     (hC : C.IsPolyadDecomposition) (hD : D.IsPolyadDecomposition)
     (π : Polyad3 D.skeleton → Polyad3 C.skeleton)
@@ -241,13 +253,15 @@ private theorem exceptionalPolyadMass_le_of_polyadMap_target_le [Fintype κ]
 /-! ### Approximate coarsenings and exact refinements -/
 
 open Classical in
-/-- **Exceptional mass from an energy gap along an approximate polyad map.** For polyad
-decompositions `C` and `D`, any parent map `π : Polyad3 D.skeleton → Polyad3 C.skeleton` with moved
-triples `M = {x | Polyad3.ofTriple C.skeleton x ≠ π (Polyad3.ofTriple D.skeleton x)}`, and an
-energy gap `H.polyadEnergy D.skeleton - H.polyadEnergy C.skeleton ≤ g`, if `0 ≤ η < δ²` and
-`0 < δ` then
-`H.exceptionalPolyadMass C δ r ≤ (μ + √(|κ| (g + 3 #M / N)) + 6 #M / N) / (δ² - η)`, where
-`N = |V|.descFactorial 3` and `μ = H.exceptionalPolyadMass D η r`. -/
+/-- *Exceptional mass from an energy gap along an approximate polyad map.* For polyad decompositions
+{lean}`C` and {lean}`D`, any parent map {lean}`π : Polyad3 D.skeleton → Polyad3 C.skeleton` with
+moved triples $`M` =
+{lean}`{x | Polyad3.ofTriple C.skeleton x ≠ π (Polyad3.ofTriple D.skeleton x)}`, and an energy gap
+{lean}`H.polyadEnergy D.skeleton - H.polyadEnergy C.skeleton ≤ g`, if $`0 \le \eta < \delta^2` and
+$`0 < \delta` then
+$`\operatorname{exceptionalPolyadMass}(H, C, \delta, r) \le (\mu + \sqrt{|\kappa| (g + 3 \#M / N)} + 6 \#M / N) / (\delta^2 - \eta)`,
+where $`N = \operatorname{descFactorial}(|V|, 3)` and $`\mu` =
+{lean}`H.exceptionalPolyadMass D η r`. -/
 theorem exceptionalPolyadMass_le_of_polyadMap_polyadEnergy_sub_le [Fintype κ]
     (hC : C.IsPolyadDecomposition) (hD : D.IsPolyadDecomposition)
     (π : Polyad3 D.skeleton → Polyad3 C.skeleton) {g : ℝ}
@@ -280,9 +294,9 @@ theorem exceptionalPolyadMass_le_of_polyadMap_polyadEnergy_sub_le [Fintype κ]
         simpa only [one_mul, ← add_assoc] using hP c).trans_eq (by ring)
 
 open Classical in
-/-- **Top regularity over most coarse polyads along an approximate polyad map.**
-`TopRegularOverMostPolyads` form of
-`Colored3Graph.exceptionalPolyadMass_le_of_polyadMap_polyadEnergy_sub_le`. -/
+/-- *Top regularity over most coarse polyads along an approximate polyad map.*
+{name}`TopRegularOverMostPolyads` form of
+{name}`Colored3Graph.exceptionalPolyadMass_le_of_polyadMap_polyadEnergy_sub_le`. -/
 theorem TopRegularOverMostPolyads.of_polyadMap_polyadEnergy_sub_le [Fintype κ] {μ : ℝ}
     (h : H.TopRegularOverMostPolyads D η μ r)
     (hC : C.IsPolyadDecomposition) (hD : D.IsPolyadDecomposition)
@@ -301,10 +315,11 @@ theorem TopRegularOverMostPolyads.of_polyadMap_polyadEnergy_sub_le [Fintype κ] 
   exact div_le_div_of_nonneg_right (by linarith [topRegularOverMostPolyads_iff.1 h])
     (sub_pos.2 hηδ).le
 
-/-- **Exceptional mass from an energy gap under an approximate coarsening.** Specializes
-`Colored3Graph.exceptionalPolyadMass_le_of_polyadMap_polyadEnergy_sub_le` to `Polyad3.coarsen hV f`,
-bounding the moved triples by `3 #E |V|` where
-`E = {p | C.skeleton.pairColors.color p ≠ f (D.skeleton.pairColors.color p)}`. -/
+/-- *Exceptional mass from an energy gap under an approximate coarsening.* Specializes
+{name}`Colored3Graph.exceptionalPolyadMass_le_of_polyadMap_polyadEnergy_sub_le` to
+{lean}`fun Q : Polyad3 D.skeleton ↦ Q.coarsen hV f`, bounding the moved triples by
+$`3 \#E |V|` where
+$`E` = {lean}`{p | C.skeleton.pairColors.color p ≠ f (D.skeleton.pairColors.color p)}`. -/
 theorem exceptionalPolyadMass_le_of_vertexPart_le_of_polyadEnergy_sub_le [Fintype κ]
     (hC : C.IsPolyadDecomposition) (hD : D.IsPolyadDecomposition)
     (hV : D.skeleton.vertexPart ≤ C.skeleton.vertexPart)
@@ -330,9 +345,9 @@ theorem exceptionalPolyadMass_le_of_vertexPart_le_of_polyadEnergy_sub_le [Fintyp
     exact div_le_div_of_nonneg_right (by linarith) (Nat.cast_nonneg _)
   · exact div_le_div_of_nonneg_right (by linarith) (Nat.cast_nonneg _)
 
-/-- **Top regularity over most coarse polyads under an approximate coarsening.**
-`TopRegularOverMostPolyads` form of
-`Colored3Graph.exceptionalPolyadMass_le_of_vertexPart_le_of_polyadEnergy_sub_le`. -/
+/-- *Top regularity over most coarse polyads under an approximate coarsening.*
+{name}`TopRegularOverMostPolyads` form of
+{name}`Colored3Graph.exceptionalPolyadMass_le_of_vertexPart_le_of_polyadEnergy_sub_le`. -/
 theorem TopRegularOverMostPolyads.of_vertexPart_le_of_polyadEnergy_sub_le [Fintype κ] {μ : ℝ}
     (h : H.TopRegularOverMostPolyads D η μ r)
     (hC : C.IsPolyadDecomposition) (hD : D.IsPolyadDecomposition)
@@ -353,12 +368,12 @@ theorem TopRegularOverMostPolyads.of_vertexPart_le_of_polyadEnergy_sub_le [Finty
   exact div_le_div_of_nonneg_right (by linarith [topRegularOverMostPolyads_iff.1 h])
     (sub_pos.2 hηδ).le
 
-/-- **Exceptional mass from an energy gap.** Let the skeleton of `D` refine that of `C` along the
-color map `f`, both selecting polyad decompositions, and let the polyad energy gap of `H` between
-them be at most `g`. If `0 ≤ η < δ²` and `0 < δ`, the proportion of the support carried by the
-coarse polyads over which `H` is not `(δ, r)`-top-regular is at most
-`(μ + √(q g)) / (δ² - η)`, where `μ` is the corresponding fine proportion at `(η, r)` and `q` is
-the number of top colors. -/
+/-- *Exceptional mass from an energy gap.* Let the skeleton of {lean}`D` refine that of {lean}`C`
+along the color map {lean}`f`, both selecting polyad decompositions, and let the polyad energy gap
+of {lean}`H` between them be at most {lean}`g`. If $`0 \le \eta < \delta^2` and $`0 < \delta`, the
+proportion of the support carried by the coarse polyads over which {lean}`H` is not
+$`(\delta, r)`-top-regular is at most $`(\mu + \sqrt{q g}) / (\delta^2 - \eta)`, where $`\mu` is the
+corresponding fine proportion at $`(\eta, r)` and $`q` is the number of top colors. -/
 theorem exceptionalPolyadMass_le_of_polyadEnergy_sub_le [Fintype κ]
     (hC : C.IsPolyadDecomposition) (hD : D.IsPolyadDecomposition)
     (hV : D.skeleton.vertexPart ≤ C.skeleton.vertexPart)
@@ -376,11 +391,12 @@ theorem exceptionalPolyadMass_le_of_polyadEnergy_sub_le [Fintype κ]
     hC hD hV f hgap hη hδ hηδ).trans_eq ?_
   simp [hE]
 
-/-- **Top regularity over most coarse polyads.** If `H` is `(η, r)`-top-regular over all fine
-polyads of `D` outside a `μ`-proportion of the support, and the polyad energy gap between the
-skeletons of `D` and of the coarser `C` is at most `g`, then for `0 ≤ η < δ²` and `0 < δ`, `H` is
-`(δ, r)`-top-regular over all coarse polyads outside a `(μ + √(q g)) / (δ² - η)`-proportion, where
-`q` is the number of top colors. -/
+/-- *Top regularity over most coarse polyads.* If {lean}`H` is $`(\eta, r)`-top-regular over all
+fine polyads of {lean}`D` outside a {lean}`μ`-proportion of the support, and the polyad energy gap
+between the skeletons of {lean}`D` and of the coarser {lean}`C` is at most {lean}`g`, then for
+$`0 \le \eta < \delta^2` and $`0 < \delta`, {lean}`H` is $`(\delta, r)`-top-regular over all coarse
+polyads outside a $`(\mu + \sqrt{q g}) / (\delta^2 - \eta)`-proportion, where $`q` is the number of
+top colors. -/
 theorem TopRegularOverMostPolyads.of_polyadEnergy_sub_le [Fintype κ] {μ : ℝ}
     (h : H.TopRegularOverMostPolyads D η μ r)
     (hC : C.IsPolyadDecomposition) (hD : D.IsPolyadDecomposition)
@@ -399,49 +415,50 @@ end Colored3Graph
 
 /-! ### Scheduled-rank calibration -/
 
-/-- Fine top-regularity tolerance for scheduled-rank energy-gap transfer at coarse tolerance `δ`. -/
+/-- Fine top-regularity tolerance for scheduled-rank energy-gap transfer at coarse tolerance
+{lean}`δ`. -/
 noncomputable def topRegularFineTolerance (δ : ℝ) : ℝ :=
   δ ^ 2 / 2
 
-/-- Unfolding lemma for `TauCeti.topRegularFineTolerance`. -/
+/-- Unfolding lemma for {name}`TauCeti.topRegularFineTolerance`. -/
 theorem topRegularFineTolerance_def (δ : ℝ) :
     topRegularFineTolerance δ = δ ^ 2 / 2 :=
   (rfl)
 
-/-- For positive `δ`, `topRegularFineTolerance δ` is positive. -/
+/-- For positive {lean}`δ`, {lean}`topRegularFineTolerance δ` is positive. -/
 theorem topRegularFineTolerance_pos {δ : ℝ} (hδ : 0 < δ) :
     0 < topRegularFineTolerance δ := by
   rw [topRegularFineTolerance_def]
   positivity
 
-/-- Fine exceptional-mass bound for scheduled-rank energy-gap transfer at coarse tolerance `δ` and
-exceptional proportion `ε`. -/
+/-- Fine exceptional-mass bound for scheduled-rank energy-gap transfer at coarse tolerance {lean}`δ`
+and exceptional proportion {lean}`ε`. -/
 noncomputable def topRegularFineProportion (δ ε : ℝ) : ℝ :=
   ε * topRegularFineTolerance δ / 2
 
-/-- Unfolding lemma for `TauCeti.topRegularFineProportion`. -/
+/-- Unfolding lemma for {name}`TauCeti.topRegularFineProportion`. -/
 theorem topRegularFineProportion_def (δ ε : ℝ) :
     topRegularFineProportion δ ε = ε * topRegularFineTolerance δ / 2 :=
   (rfl)
 
-/-- For positive `δ` and `ε`, `topRegularFineProportion δ ε` is positive. -/
+/-- For positive {lean}`δ` and {lean}`ε`, {lean}`topRegularFineProportion δ ε` is positive. -/
 theorem topRegularFineProportion_pos {δ ε : ℝ} (hδ : 0 < δ) (hε : 0 < ε) :
     0 < topRegularFineProportion δ ε := by
   rw [topRegularFineProportion_def]
   have := topRegularFineTolerance_pos hδ
   positivity
 
-/-- Calibrated polyad energy-gap threshold for scheduled-rank regularity transfer with `q` top
-colors, coarse tolerance `δ`, and exceptional proportion `ε`. -/
+/-- Calibrated polyad energy-gap threshold for scheduled-rank regularity transfer with {lean}`q` top
+colors, coarse tolerance {lean}`δ`, and exceptional proportion {lean}`ε`. -/
 noncomputable def topRegularEnergyGap (q : ℕ) (δ ε : ℝ) : ℝ :=
   (topRegularFineProportion δ ε / (q + 1)) ^ 2
 
-/-- Unfolding lemma for `TauCeti.topRegularEnergyGap`. -/
+/-- Unfolding lemma for {name}`TauCeti.topRegularEnergyGap`. -/
 theorem topRegularEnergyGap_def (q : ℕ) (δ ε : ℝ) :
     topRegularEnergyGap q δ ε = (topRegularFineProportion δ ε / (q + 1)) ^ 2 :=
   (rfl)
 
-/-- For positive `δ` and `ε`, `topRegularEnergyGap q δ ε` is positive. -/
+/-- For positive {lean}`δ` and {lean}`ε`, {lean}`topRegularEnergyGap q δ ε` is positive. -/
 theorem topRegularEnergyGap_pos (q : ℕ) {δ ε : ℝ} (hδ : 0 < δ) (hε : 0 < ε) :
     0 < topRegularEnergyGap q δ ε := by
   rw [topRegularEnergyGap_def]
@@ -453,11 +470,11 @@ namespace Colored3Graph
 variable {κ V : Type*} [Fintype V] [DecidableEq V] [DecidableEq κ]
   {H : Colored3Graph κ V} {C D : TriadicComplex3 V} {δ : ℝ} {r : ℕ}
 
-/-- **Scheduled-rank energy-gap regularity transfer.** Specializes
-`TopRegularOverMostPolyads.of_polyadEnergy_sub_le` to fine parameters
-`topRegularFineTolerance δ` and `topRegularFineProportion δ ε` across an energy gap at most
-`topRegularEnergyGap (Nat.card κ) δ ε`, yielding `(δ, r)`-top regularity outside an `ε`-proportion
-of the injective triples. -/
+/-- *Scheduled-rank energy-gap regularity transfer.* Specializes
+{name}`TopRegularOverMostPolyads.of_polyadEnergy_sub_le` to fine parameters
+{lean}`topRegularFineTolerance δ` and {lean}`topRegularFineProportion δ ε` across an energy gap at
+most {lean}`topRegularEnergyGap (Nat.card κ) δ ε`, yielding $`(\delta, r)`-top regularity outside an
+{lean}`ε`-proportion of the injective triples. -/
 theorem TopRegularOverMostPolyads.of_polyadEnergy_sub_le_topRegularEnergyGap [Fintype κ] {δ ε : ℝ}
     (h : H.TopRegularOverMostPolyads D (topRegularFineTolerance δ)
       (topRegularFineProportion δ ε) r)
@@ -500,12 +517,15 @@ theorem TopRegularOverMostPolyads.of_polyadEnergy_sub_le_topRegularEnergyGap [Fi
 variable {η : ℝ}
 
 open Classical in
-/-- **Exceptional mass from matching a coarse reference density target.** Let `C` and `D` be polyad
-decompositions, let `π : Polyad3 D.skeleton → Polyad3 C.skeleton` assign coarse parents, and let
-`a : Polyad3 C.skeleton → κ → ℝ` be a reference target. If the support-weighted `L¹` deviation of
-`H.relativeDensity · Q` from `a (π Q)` summed over all fine polyads and colors is at most `β N`
-(where `N = |V|.descFactorial 3` and `0 ≤ β`), then for `0 ≤ η < δ²` and `0 < δ`,
-`H.exceptionalPolyadMass C δ r ≤ (H.exceptionalPolyadMass D η r + 2 β + 4 #M / N) / (δ² - η)`. -/
+/-- *Exceptional mass from matching a coarse reference density target.* Let {lean}`C` and {lean}`D`
+be polyad decompositions, let {lean}`π : Polyad3 D.skeleton → Polyad3 C.skeleton` assign coarse
+parents, and let {lean}`a : Polyad3 C.skeleton → κ → ℝ` be a reference target. If the
+support-weighted $`L^1` deviation of $`\operatorname{relativeDensity}(H, \cdot, Q)` from
+$`a(\pi(Q))` summed over all fine polyads and colors is at most $`\beta N` (where
+$`N = \operatorname{descFactorial}(|V|, 3)` and $`0 \le \beta`), then for $`0 \le \eta < \delta^2`
+and $`0 < \delta`,
+$`\operatorname{exceptionalPolyadMass}(H, C, \delta, r) \le (\operatorname{exceptionalPolyadMass}(H, D, \eta, r) + 2 \beta + 4 \#M / N) / (\delta^2 - \eta)`.
+-/
 theorem exceptionalPolyadMass_le_of_sum_abs_relativeDensity_sub_le [Fintype κ]
     (hC : C.IsPolyadDecomposition) (hD : D.IsPolyadDecomposition)
     (π : Polyad3 D.skeleton → Polyad3 C.skeleton)
@@ -529,9 +549,9 @@ theorem exceptionalPolyadMass_le_of_sum_abs_relativeDensity_sub_le [Fintype κ]
         simpa only [mul_add, ← add_assoc] using hP c).trans_eq (by ring)
 
 open Classical in
-/-- **Top regularity over most coarse polyads from a reference density target.**
-`TopRegularOverMostPolyads` form of
-`Colored3Graph.exceptionalPolyadMass_le_of_sum_abs_relativeDensity_sub_le`. -/
+/-- *Top regularity over most coarse polyads from a reference density target.*
+{name}`TopRegularOverMostPolyads` form of
+{name}`Colored3Graph.exceptionalPolyadMass_le_of_sum_abs_relativeDensity_sub_le`. -/
 theorem TopRegularOverMostPolyads.of_sum_abs_relativeDensity_sub_le [Fintype κ] {μ : ℝ}
     (h : H.TopRegularOverMostPolyads D η μ r)
     (hC : C.IsPolyadDecomposition) (hD : D.IsPolyadDecomposition)

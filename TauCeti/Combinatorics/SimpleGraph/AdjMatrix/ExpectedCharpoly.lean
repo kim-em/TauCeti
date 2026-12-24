@@ -13,40 +13,45 @@ import Mathlib.Combinatorics.SimpleGraph.LapMatrix
 import TauCeti.Analysis.MvPolynomial.RealStable
 import TauCeti.Combinatorics.SimpleGraph.LapMatrix.Basic
 import TauCeti.Combinatorics.SimpleGraph.LapMatrix.Signless.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Expected characteristic polynomials of random signings
 
-Let `G` be a finite simple graph and choose the sign of each edge `e` independently, `1` with
-probability `p e` and `-1` with probability `1 - p e`. The expected characteristic polynomial of
-the signed adjacency matrix of this random signing is
-`Σ_s (Π_e (p e if s e = 1, 1 - p e otherwise)) · det(x I - A_s)`.
-This file proves that it is real-rooted, whatever the probabilities `p e ∈ [0, 1]`.
+Let $`G` be a finite simple graph and choose the sign of each edge $`e` independently, $`1` with
+probability $`p(e)` and $`-1` with probability $`1 - p(e)`. The expected characteristic polynomial
+of the signed adjacency matrix of this random signing is
+$`\sum_s \left(\prod_e \begin{cases} p(e) & \text{if } s(e) = 1 \\ 1 - p(e) & \text{otherwise} \end{cases}\right) \cdot \det(x I - A_s)`.
+This file proves that it is real-rooted, whatever the probabilities $`p e \in [0, 1]`.
 
-For uniform probabilities `p e = 1 / 2` the expected characteristic polynomial is the matching
-polynomial (`SimpleGraph.sum_charpoly_signedAdjMatrix`). Fixing the signs of some edges and
-letting the others be uniform also gives an expected characteristic polynomial of this form, with
-`p e ∈ {0, 1/2, 1}`; varying the probability of one further edge interpolates between the two
-choices of its sign. This is how Marcus, Spielman and Srivastava show that the characteristic
-polynomials of the signings form an interlacing family, and hence that some signing has all its
-eigenvalues at most the largest root of the matching polynomial.
+For uniform probabilities $`p(e) = 1 / 2` the expected characteristic polynomial is the matching
+polynomial
+({name (scope := "TauCeti.Combinatorics.SimpleGraph.Matching.Charpoly")}`SimpleGraph.sum_charpoly_signedAdjMatrix`).
+Fixing the signs of some edges and letting the others be uniform also gives an expected
+characteristic polynomial of this form, with $`p(e) \in \{0, 1/2, 1\}`; varying the probability of
+one further edge interpolates between the two choices of its sign. This is how Marcus, Spielman and
+Srivastava show that the characteristic polynomials of the signings form an interlacing family, and
+hence that some signing has all its eigenvalues at most the largest root of the matching polynomial.
 
 ## Main results
 
-* `SimpleGraph.splits_sum_prod_charpoly_signedAdjMatrix`: the expected characteristic polynomial
-  of a random signing with independent signs splits over `ℝ`.
+* {forward}`SimpleGraph.splits_sum_prod_charpoly_signedAdjMatrix`: the expected characteristic
+  polynomial of a random signing with independent signs splits over $`\mathbb{R}`.
 
 ## Implementation notes
 
-Choose an orientation `(x, y)` of each edge `e` and put `aₑ = eₓ - e_y` and `bₑ = eₓ + e_y`. If
-`rₑ` is `aₑ` when `s e = 1` and `bₑ` when `s e = -1`, then `rₑ rₑᵀ` is respectively the edge
-Laplacian `Sym2.edgeLapMatrix` or the signless edge Laplacian `Sym2.edgeSignlessLapMatrix` of
-`e`. It has `1` at `(x, x)` and `(y, y)` and `-s e` at `(x, y)` and `(y, x)`, so
-`Σₑ rₑ rₑᵀ = Deg - A_s` with `Deg` the degree matrix
-(`SimpleGraph.degMatrix_sub_signedAdjMatrix_eq_sum`), and `A_s = -(-Deg + Σₑ rₑ rₑᵀ)`.
-Identifying a signing with the set of edges signed `1`, the expected characteristic polynomial is
-therefore an expected characteristic polynomial of independent rank-one updates of the symmetric
-matrix `-Deg`, which is real-rooted by `Matrix.IsSymm.splits_sum_prod_charpoly`.
+Choose an orientation $`(x, y)` of each edge $`e` and put $`a_e = e_x - e_y` and $`b_e = e_x + e_y`.
+If $`r_e` is $`a_e` when $`s(e) = 1` and $`b_e` when $`s(e) = -1`, then $`r_e r_e^T` is respectively
+the edge Laplacian {name}`Sym2.edgeLapMatrix` or the signless edge Laplacian
+{name}`Sym2.edgeSignlessLapMatrix` of $`e`. It has $`1` at $`(x, x)` and $`(y, y)` and $`-s(e)` at
+$`(x, y)` and $`(y, x)`, so $`\sum_e r_e r_e^T = \mathrm{Deg} - A_s` with $`\mathrm{Deg}` the degree
+matrix ({name}`SimpleGraph.degMatrix_sub_signedAdjMatrix_eq_sum`), and
+$`A_s = -(-\mathrm{Deg} + \sum_e r_e r_e^T)`. Identifying a signing with the set of edges signed
+$`1`, the expected characteristic polynomial is therefore an expected characteristic polynomial of
+independent rank-one updates of the symmetric matrix $`-\mathrm{Deg}`, which is real-rooted by
+{name}`Matrix.IsSymm.splits_sum_prod_charpoly`.
 
 ## References
 
@@ -63,10 +68,11 @@ namespace SimpleGraph
 
 variable {V : Type*} [DecidableEq V] {G : SimpleGraph V} [Fintype V] [DecidableRel G.Adj]
 
-/-- **The expected characteristic polynomial of a random signing is real-rooted.** For
-probabilities `p e ∈ [0, 1]` on the edges of a finite simple graph `G`, the weighted sum
-`Σ_s (Π_e (p e if s e = 1, 1 - p e otherwise)) · det(x I - A_s)` of the characteristic
-polynomials of the signed adjacency matrices `A_s` over all signings `s` splits over `ℝ`. -/
+/-- *The expected characteristic polynomial of a random signing is real-rooted.* For probabilities
+$`p e \in [0, 1]` on the edges of a finite simple graph {lean}`G`, the weighted sum
+$`\sum_s \left(\prod_e \begin{cases} p(e) & \text{if } s(e) = 1 \\ 1 - p(e) & \text{otherwise} \end{cases}\right) \cdot \det(x I - A_s)`
+of the characteristic polynomials of the signed adjacency matrices $`A_s` over all signings $`s`
+splits over $`\mathbb{R}`. -/
 theorem splits_sum_prod_charpoly_signedAdjMatrix (p : G.edgeSet → ℝ)
     (hp : ∀ e, p e ∈ Set.Icc (0 : ℝ) 1) :
     (∑ s : G.edgeSet → ℤˣ, C (∏ e, if s e = 1 then p e else 1 - p e) *

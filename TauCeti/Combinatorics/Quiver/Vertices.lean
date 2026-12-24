@@ -9,30 +9,38 @@ public import Mathlib.Combinatorics.Quiver.Path.Vertices
 public import Mathlib.Combinatorics.Quiver.Symmetric
 import Mathlib.Data.List.Chain
 import Mathlib.Data.List.Nodup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Vertices of concatenated quiver paths
 
-Membership in the vertex list of a concatenated quiver path `p.comp q` is membership in the vertex
-list of `p` or of `q`, since the common meeting vertex ends `p` and starts `q`; in particular that
-vertex lies on `p.comp q` (`Quiver.Path.junction_mem_vertices_comp`). Concatenating
-the arrows between consecutive entries of a list of vertices builds a path with that vertex list
-(`Quiver.Path.exists_vertices_eq_of_isChain`), and conversely consecutive vertices of a path are
-joined by an arrow (`Quiver.Path.isChain_vertices`). Reversing a path reverses its vertex list.
+Membership in the vertex list of a concatenated quiver path {name}`Quiver.Path.comp` of $`p` and
+$`q` is membership in the vertex list of $`p` or of $`q`, since the common meeting vertex ends $`p`
+and starts $`q`; in particular that vertex lies on {name}`Quiver.Path.comp` of $`p` and $`q`
+({forward}`Quiver.Path.junction_mem_vertices_comp`). Concatenating the arrows between consecutive
+entries of a list of vertices builds a path with that vertex list
+({forward}`Quiver.Path.exists_vertices_eq_of_isChain`), and conversely consecutive vertices of a
+path are joined by an arrow ({forward}`Quiver.Path.isChain_vertices`). Reversing a path reverses its
+vertex list.
 
 A path without repeated vertices splits in at most one way through a given vertex
-(`Quiver.Path.comp_inj_of_nodup`), and its two pieces share only that vertex
-(`Quiver.Path.eq_of_mem_vertices_of_mem_vertices`). Every path through a vertex satisfying a
-predicate splits through such a vertex `v` so that no vertex of the second piece other than `v`
-satisfies the predicate (`Quiver.Path.exists_eq_comp_and_forall_not_of_mem_vertices`).
+({forward}`Quiver.Path.comp_inj_of_nodup`), and its two pieces share only that vertex
+({forward}`Quiver.Path.eq_of_mem_vertices_of_mem_vertices`). Every path through a vertex satisfying
+a predicate splits through such a vertex $`v` so that no vertex of the second piece other than $`v`
+satisfies the predicate ({forward}`Quiver.Path.exists_eq_comp_and_forall_not_of_mem_vertices`).
 
 Finally, two paths whose vertex lists have equal images under maps to a common type have endpoints
-with equal images (`Quiver.Path.map_end_eq_of_map_vertices_eq`), and such an equality for paths
-ending in arrows splits into one for the prefixes and one for the final vertices
-(`Quiver.Path.map_vertices_cons_eq_iff`). These two lemmas support the mapped-vertex weight
-argument of `Mei/Combinatorics/Quiver/Path.lean` in
-[yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei),
-commit `b8e87a259d4a511370e5f8365cc9bc604614d979` (Apache 2.0).
+with equal images ({forward}`Quiver.Path.map_end_eq_of_map_vertices_eq`), and such an equality for
+paths ending in arrows splits into one for the prefixes and one for the final vertices
+({forward}`Quiver.Path.map_vertices_cons_eq_iff`). These two lemmas support the mapped-vertex weight
+argument of [Mei/Combinatorics/Quiver/Path.lean][Path] in
+[yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
+[b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2] (Apache 2.0).
+
+[Path]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Combinatorics/Quiver/Path.lean
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
 -/
 
 public section
@@ -43,7 +51,8 @@ universe u v
 
 variable {V : Type u} [Quiver.{v} V]
 
-/-- A vertex lies on a concatenated path `p.comp q` if and only if it lies on `p` or on `q`. -/
+/-- A vertex lies on a concatenated path {lean}`p.comp q` if and only if it lies on {lean}`p` or on
+{lean}`q`. -/
 theorem mem_vertices_comp {a b c : V} (p : Path a b) (q : Path b c) {v : V} :
     v ∈ (p.comp q).vertices ↔ v ∈ p.vertices ∨ v ∈ q.vertices := by
   rw [vertices_comp, List.mem_append]
@@ -63,7 +72,7 @@ theorem vertices_reverse [HasReverse V] {a b : V} (p : Path a b) :
   | cons p e ih =>
     simp [Path.reverse, ih, List.concat_eq_append]
 
-/-- **Paths from chains of arrows.** A list of vertices in which each entry is joined to the next by
+/-- *Paths from chains of arrows.* A list of vertices in which each entry is joined to the next by
 an arrow is the vertex list of a path starting at its first entry. -/
 theorem exists_vertices_eq_of_isChain {a : V} {l : List V}
     (h : (a :: l).IsChain fun x y ↦ Nonempty (x ⟶ y)) :
@@ -75,8 +84,8 @@ theorem exists_vertices_eq_of_isChain {a : V} {l : List V}
     obtain ⟨b, p, hp⟩ := ih h
     exact ⟨b, e.toPath.comp p, by simp [hp]⟩
 
-/-- **Consecutive vertices of a path are joined by an arrow.** This is the converse of
-`Quiver.Path.exists_vertices_eq_of_isChain`. -/
+/-- *Consecutive vertices of a path are joined by an arrow.* This is the converse of
+{name}`Quiver.Path.exists_vertices_eq_of_isChain`. -/
 theorem isChain_vertices {a b : V} (p : Path a b) :
     p.vertices.IsChain fun x y ↦ Nonempty (x ⟶ y) := by
   induction p with
@@ -92,10 +101,14 @@ theorem isChain_vertices {a b : V} (p : Path a b) :
 /-- A relation holds on consecutive vertices of a concatenation exactly when
 it holds on consecutive vertices of each constituent path.
 
-Adapted from `Mei/Combinatorics/Quiver/Path.lean` in
+Adapted from [Mei/Combinatorics/Quiver/Path.lean][Path] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`b8e87a259d4a511370e5f8365cc9bc604614d979` (Apache-2.0).
-Original copyright (c) 2026 Mei contributors. Original author Codex. -/
+[b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2] (Apache-2.0).
+Original copyright (c) 2026 Mei contributors. Original author Codex.
+
+[Path]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Combinatorics/Quiver/Path.lean
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
+-/
 theorem isChain_vertices_comp {x y z : V} {r : V → V → Prop}
     (p : Path x y) (q : Path y z) :
     (p.comp q).vertices.IsChain r ↔ p.vertices.IsChain r ∧ q.vertices.IsChain r := by
@@ -104,13 +117,13 @@ theorem isChain_vertices_comp {x y z : V} {r : V → V → Prop}
   nth_rw 1 [← hq]
   rw [List.isChain_split, dropLast_append_end_eq, hq]
 
-/-- The vertex where `p` and `q` meet lies on `p.comp q`. -/
+/-- The vertex where {lean}`p` and {lean}`q` meet lies on {lean}`p.comp q`. -/
 theorem junction_mem_vertices_comp {a b c : V} (p : Path a b) (q : Path b c) :
     b ∈ (p.comp q).vertices :=
   (mem_vertices_comp p q).2 (.inr q.start_mem_vertices)
 
-/-- If `p.comp q` has no repeated vertices, the only vertex of both `p` and `q` is the vertex
-where they meet. -/
+/-- If {lean}`p.comp q` has no repeated vertices, the only vertex of both {lean}`p` and {lean}`q` is
+the vertex where they meet. -/
 theorem eq_of_mem_vertices_of_mem_vertices {a b c : V} {p : Path a b} {q : Path b c}
     (h : (p.comp q).vertices.Nodup) {v : V} (hp : v ∈ p.vertices) (hq : v ∈ q.vertices) :
     v = b := by
@@ -131,9 +144,9 @@ theorem comp_inj_of_nodup {a b c : V} {p₁ q₁ : Path a b} {p₂ q₂ : Path b
   exact (List.Nodup.getElem_inj_iff hp).1 ((key p₁ p₂ hP (by simp [← hP])).trans
     (key q₁ q₂ h.symm (by simp [h])).symm)
 
-/-- **Splitting at a vertex with a property.** If some vertex of `p` satisfies `P`, then `p`
-splits as `p₁.comp p₂` through a vertex `v` satisfying `P` such that no vertex of `p₂` other
-than `v` satisfies `P`. -/
+/-- *Splitting at a vertex with a property.* If some vertex of {lean}`p` satisfies {lean}`P`, then
+{lean}`p` splits as the concatenation {name}`Quiver.Path.comp` of $`p_1` and $`p_2` through a vertex
+$`v` satisfying {lean}`P` such that no vertex of $`p_2` other than $`v` satisfies {lean}`P`. -/
 theorem exists_eq_comp_and_forall_not_of_mem_vertices (P : V → Prop) {a b : V} (p : Path a b)
     (h : ∃ u ∈ p.vertices, P u) :
     ∃ (v : V) (p₁ : Path a v) (p₂ : Path v b),

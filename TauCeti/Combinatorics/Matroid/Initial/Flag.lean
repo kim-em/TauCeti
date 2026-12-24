@@ -8,47 +8,52 @@ module
 public import TauCeti.Combinatorics.Matroid.Initial
 import TauCeti.Algebra.Order.BigOperators.Sum.Indicator
 import TauCeti.Order.Chain
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Initial matroids of flags
 
-For a chain `𝓕` of subsets of the ground set of a matroid `M` of finite rank (for instance a flag
-of flats) and positive coefficients `c`, the bases of maximum weight `w = ∑_{F ∈ 𝓕} c_F 1_F` are
-exactly the bases `B` of `M` such that `B ∩ F` is a basis of `F` for every `F ∈ 𝓕`
-(`Matroid.isMaxWeightBase_sum_indicator_iff`, in `TauCeti.Combinatorics.Matroid.MaxWeightBase`).
-The coefficients may lie in any partially ordered cancellative additive monoid.
+For a chain $`\mathcal{F}` of subsets of the ground set of a matroid $`M` of finite rank (for
+instance a flag of flats) and positive coefficients $`c`, the bases of maximum weight
+$`w = \sum_{F \in \mathcal{F}} c_F 1_F` are exactly the bases $`B` of $`M` such that $`B \cap F` is
+a basis of $`F` for every $`F \in \mathcal{F}` ({name}`Matroid.isMaxWeightBase_sum_indicator_iff`,
+in {module}`TauCeti.Combinatorics.Matroid.MaxWeightBase`). The coefficients may lie in any partially
+ordered cancellative additive monoid.
 
-The initial matroid `M_w` is defined when the ground set of `M` is finite and the weights are
+The initial matroid $`M_w` is defined when the ground set of $`M` is finite and the weights are
 linearly ordered. By the above it depends only on the chain and not on the positive coefficients
-(`Matroid.initial_sum_indicator`), and we call it `Matroid.flagInitial`. As for every initial
-matroid, its ground set is that of `M`, loops included. For real-valued weights, the weights
-`∑_{F ∈ 𝓕} c_F 1_F` with positive coefficients form the relative interior of the cone spanned by
-the indicators of the members of `𝓕`.
+({forward}`Matroid.initial_sum_indicator`), and we call it {forward}`Matroid.flagInitial`. As for
+every initial matroid, its ground set is that of $`M`, loops included. For real-valued weights, the
+weights $`\sum_{F \in \mathcal{F}} c_F 1_F` with positive coefficients form the relative interior of
+the cone spanned by the indicators of the members of $`\mathcal{F}`.
 
-The members of `𝓕` need not lie in the ground set if "a basis of `F`" is replaced by "a maximal
-independent subset of `F`", Mathlib's `Matroid.IsBasis'`.
+The members of $`\mathcal{F}` need not lie in the ground set if "a basis of $`F`" is replaced by "a
+maximal independent subset of $`F`", Mathlib's {name}`Matroid.IsBasis'`.
 
 ## Main definitions
 
-* `Matroid.flagInitial M 𝓕`: for `M` with finite ground set, the initial matroid of the weight
-  `∑_{F ∈ 𝓕} 1_F`.
+* {forward_lean (ns := Matroid)}`M.flagInitial 𝓕`: for $`M` with finite ground set, the initial
+  matroid of the weight $`\sum_{F \in \mathcal{F}} 1_F`.
 
 ## Main results
 
-* `Matroid.flagInitial_isBase_iff`, `Matroid.flagInitial_isBase_iff_isBasis'`: the bases of the
-  flag initial matroid are the bases adapted to the chain `𝓕`.
-* `Matroid.initial_sum_indicator`: if the ground set is finite, `M_w = M.flagInitial 𝓕` for every
-  such weight with positive coefficients.
-* `Matroid.flagInitial_loops`, `Matroid.flagInitial_loopless_iff`: the loops are the original loops
-  and the elements spanned by a member that omits them. For a loopless matroid the
-  chains of ground-set subsets giving loopless initial matroids are precisely the flags of flats.
+* {forward}`Matroid.flagInitial_isBase_iff`, {forward}`Matroid.flagInitial_isBase_iff_isBasis'`: the
+  bases of the flag initial matroid are the bases adapted to the chain $`\mathcal{F}`.
+* {forward}`Matroid.initial_sum_indicator`: if the ground set is finite, $`M_w` equals
+  {forward_lean (ns := Matroid)}`M.flagInitial 𝓕` for every such weight with positive coefficients.
+* {forward}`Matroid.flagInitial_loops`, {forward}`Matroid.flagInitial_loopless_iff`: the loops are
+  the original loops and the elements spanned by a member that omits them. For a loopless matroid
+  the chains of ground-set subsets giving loopless initial matroids are precisely the flags of
+  flats.
 
 ## References
 
-* F. Ardila and C. Klivans, *The Bergman complex of a matroid and phylogenetic trees*,
+* F. Ardila and C. Klivans, _The Bergman complex of a matroid and phylogenetic trees_,
   Proposition 1: the bases of the initial matroid of a flag and its independence of the
   coefficients, stated here for bases of maximum weight.
-* D. Jensen, M. Kutler and J. Usatine, *The motivic zeta functions of a matroid*,
+* D. Jensen, M. Kutler and J. Usatine, _The motivic zeta functions of a matroid_,
   arXiv:1910.01291v1, Definitions 2.5–2.8 and Proposition 2.9.
 -/
 
@@ -62,10 +67,11 @@ variable {α R : Type*} {M : Matroid α} {B : Set α} {𝓕 : Finset (Set α)}
 
 section FlagInitial
 
-/-- The flag initial matroid `M_𝓕` of a matroid `M` with finite ground set: the initial matroid of
-the weight `∑_{F ∈ 𝓕} 1_F`. For a chain `𝓕` of sets, it is the initial matroid of every weight
-`∑_{F ∈ 𝓕} c_F 1_F` with positive coefficients (`Matroid.initial_sum_indicator`). It retains every
-element of the ground set, loops included. -/
+/-- The flag initial matroid $`M_{\mathcal{F}}` of a matroid {lean}`M` with finite ground set: the
+initial matroid of the weight $`\sum_{F \in \mathcal{F}} 1_F`. For a chain {lean}`𝓕` of sets, it is
+the initial matroid of every weight $`\sum_{F \in \mathcal{F}} c_F 1_F` with positive coefficients
+({forward}`Matroid.initial_sum_indicator`). It retains every element of the ground set, loops
+included. -/
 noncomputable def flagInitial (M : Matroid α) [M.Finite] (𝓕 : Finset (Set α)) : Matroid α :=
   M.initial (∑ F ∈ 𝓕, F.indicator 1 : α → ℕ)
 
@@ -74,29 +80,31 @@ theorem flagInitial_def (M : Matroid α) [M.Finite] (𝓕 : Finset (Set α)) :
 
 variable [M.Finite]
 
-/-- The flag initial matroid has the ground set of `M`. -/
+/-- The flag initial matroid has the ground set of {lean}`M`. -/
 @[simp] theorem flagInitial_ground (𝓕 : Finset (Set α)) : (M.flagInitial 𝓕).E = M.E :=
   initial_ground M _
 
 instance flagInitial_finite (𝓕 : Finset (Set α)) : (M.flagInitial 𝓕).Finite :=
   ⟨by simpa using M.ground_finite⟩
 
-/-- The bases of the flag initial matroid of a chain `𝓕` of sets are the bases `B` of `M` such that
-`B ∩ F` is a maximal independent subset of `F` for every `F ∈ 𝓕`. -/
+/-- The bases of the flag initial matroid of a chain {lean}`𝓕` of sets are the bases {lean}`B` of
+{lean}`M` such that $`B \cap F` is a maximal independent subset of $`F` for every
+$`F \in \mathcal{F}`. -/
 theorem flagInitial_isBase_iff_isBasis' (h𝓕 : IsChain (· ⊆ ·) (𝓕 : Set (Set α))) :
     (M.flagInitial 𝓕).IsBase B ↔ M.IsBase B ∧ ∀ F ∈ 𝓕, M.IsBasis' (B ∩ F) F := by
   rw [flagInitial_def, initial_isBase_iff]
   exact isMaxWeightBase_sum_indicator_iff_isBasis' h𝓕 fun _ _ ↦ Nat.one_pos
 
-/-- For a chain `𝓕` of subsets of the ground set, the bases of the flag initial matroid are the
-bases `B` of `M` such that `B ∩ F` is a basis of `F` for every `F ∈ 𝓕`. -/
+/-- For a chain {lean}`𝓕` of subsets of the ground set, the bases of the flag initial matroid are
+the bases {lean}`B` of {lean}`M` such that $`B \cap F` is a basis of $`F` for every
+$`F \in \mathcal{F}`. -/
 theorem flagInitial_isBase_iff (h𝓕 : IsChain (· ⊆ ·) (𝓕 : Set (Set α)))
     (hE : ∀ F ∈ 𝓕, F ⊆ M.E) :
     (M.flagInitial 𝓕).IsBase B ↔ M.IsBase B ∧ ∀ F ∈ 𝓕, M.IsBasis (B ∩ F) F := by
   rw [flagInitial_def, initial_isBase_iff]
   exact isMaxWeightBase_sum_indicator_iff h𝓕 hE fun _ _ ↦ Nat.one_pos
 
-/-- The flag initial matroid of the empty flag is `M`. -/
+/-- The flag initial matroid of the empty flag is {lean}`M`. -/
 @[simp] theorem flagInitial_empty : M.flagInitial ∅ = M := by
   rw [flagInitial_def, Finset.sum_empty]
   exact initial_const M 0
@@ -159,10 +167,11 @@ section LinearOrder
 variable [AddCommMonoid R] [LinearOrder R] [IsOrderedCancelAddMonoid R] {c : Set α → R}
   [M.Finite]
 
-/-- **The initial matroid of a flag weight depends only on the flag.** Let `M` have finite ground
-set. For a chain `𝓕` of sets, every weight `∑_{F ∈ 𝓕} c_F 1_F` with positive coefficients has the
-initial matroid `M.flagInitial 𝓕`. For real-valued weights, these are the weights in the relative
-interior of the cone spanned by the indicators of the members of `𝓕`. -/
+/-- *The initial matroid of a flag weight depends only on the flag.* Let {lean}`M` have finite
+ground set. For a chain {lean}`𝓕` of sets, every weight $`\sum_{F \in \mathcal{F}} c_F 1_F` with
+positive coefficients has the initial matroid {lean}`M.flagInitial 𝓕`. For real-valued weights,
+these are the weights in the relative interior of the cone spanned by the indicators of the members
+of {lean}`𝓕`. -/
 theorem initial_sum_indicator (h𝓕 : IsChain (· ⊆ ·) (𝓕 : Set (Set α)))
     (hc : ∀ F ∈ 𝓕, 0 < c F) :
     M.initial (∑ F ∈ 𝓕, F.indicator fun _ ↦ c F) = M.flagInitial 𝓕 := by

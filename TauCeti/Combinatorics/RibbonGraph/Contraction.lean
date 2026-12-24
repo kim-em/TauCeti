@@ -7,59 +7,67 @@ module
 
 public import TauCeti.Combinatorics.ChordDiagram
 import TauCeti.GroupTheory.GroupAction.Closure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Spanning-tree contraction of ribbon graphs
 
-A ribbon graph, or graph with a rotation system, on a finite set `X` of darts (half-edges) is
-given by two permutations: the rotation `ρ`, whose cycles are the vertices together with the
-cyclic order of the darts around each of them, and an involution `α` exchanging the two darts of
-each edge. Fixed points of `α` are darts on no edge. The boundary cycles of the graph, the faces
-of the closed oriented surface on which it is cellularly embedded, are the cycles of `α * ρ`.
-With `V = orbitCount ρ` vertices, `E = card X - orbitCount α` edges and
-`F = orbitCount (α * ρ)` faces, a connected ribbon graph has `V - E + F ≤ 2`, with equality
-exactly when the surface is a sphere.
+A ribbon graph, or graph with a rotation system, on a finite set $`X` of darts (half-edges) is given
+by two permutations: the rotation $`\rho`, whose cycles are the vertices together with the cyclic
+order of the darts around each of them, and an involution $`\alpha` exchanging the two darts of each
+edge. Fixed points of $`\alpha` are darts on no edge. The boundary cycles of the graph, the faces of
+the closed oriented surface on which it is cellularly embedded, are the cycles of
+$`\alpha \cdot \rho`. With {forward_lean (ns := TauCeti.SpanningTreeContraction)}`V = orbitCount ρ`
+vertices, $`E = \operatorname{card} X - \operatorname{orbitCount}(\alpha)` edges and
+{forward_lean (ns := TauCeti.SpanningTreeContraction)}`F = orbitCount (α * ρ)` faces, a connected
+ribbon graph has $`V - E + F \le 2`, with equality exactly when the surface is a sphere.
 
-Contracting an edge `{x, α x}` whose two ends lie at different vertices merges these vertices,
-splicing their cyclic orders at the edge: the new rotation is `swap x (α x) * ρ`, and the new
-involution `swap x (α x) * α` deletes the edge, whose two darts remain as fixed points. The
-product `α * ρ` does not change, so the boundary cycles are retained exactly. Contracting the
-`V - 1` edges of a spanning tree of a connected ribbon graph leaves a single vertex, that is, a
-one-vertex chord diagram in the sense of `TauCeti/Combinatorics/ChordDiagram.lean`: a disc whose
-bands are the `E - V + 1` edges outside the tree. Its boundary cycles are those of the original
-graph.
+Contracting an edge $`\{x, \alpha(x)\}` whose two ends lie at different vertices merges these
+vertices, splicing their cyclic orders at the edge: the new rotation is
+$`\operatorname{swap}(x, \alpha(x)) \cdot \rho`, and the new involution
+$`\operatorname{swap}(x, \alpha(x)) \cdot \alpha` deletes the edge, whose two darts remain as fixed
+points. The product $`\alpha \cdot \rho` does not change, so the boundary cycles are retained
+exactly. Contracting the $`V - 1` edges of a spanning tree of a connected ribbon graph leaves a
+single vertex, that is, a one-vertex chord diagram in the sense of
+{module}`TauCeti.Combinatorics.ChordDiagram`: a disc whose bands are the $`E - V + 1` edges outside
+the tree. Its boundary cycles are those of the original graph.
 
-A `TauCeti.SpanningTreeContraction ρ α` records the result: a rotation with one orbit, and an
-involution obtained from `α` by deleting `V - 1` edges, whose product is `α * ρ`. The deleted
-edges then form a spanning tree. The original rotation is recovered by the vertex expansion
-`ρ = α * matching * rotation` (`TauCeti.SpanningTreeContraction.mul_matching_mul_rotation`), as
-`α * matching` is the product of the transpositions of the contracted edges.
+A {forward_lean}`TauCeti.SpanningTreeContraction ρ α` records the result: a rotation with one orbit,
+and an involution obtained from $`\alpha` by deleting $`V - 1` edges, whose product is
+$`\alpha \cdot \rho`. The deleted edges then form a spanning tree. The original rotation is
+recovered by the vertex expansion
+{forward_lean (ns := TauCeti.SpanningTreeContraction)}`ρ = α * matching * rotation`
+({forward}`TauCeti.SpanningTreeContraction.mul_matching_mul_rotation`), as
+{forward_lean (ns := TauCeti.SpanningTreeContraction)}`α * matching` is the product of the
+transpositions of the contracted edges.
 
 ## Main definitions
 
-* `TauCeti.SpanningTreeContraction ρ α`: a one-vertex chord diagram obtained from the ribbon
-  graph `(ρ, α)` by contracting a spanning tree.
-* `TauCeti.SpanningTreeContraction.ofOrbitCountEqOne`: a one-vertex ribbon graph is its own
+* {forward_lean}`TauCeti.SpanningTreeContraction ρ α`: a one-vertex chord diagram obtained from the
+  ribbon graph $`(\rho, \alpha)` by contracting a spanning tree.
+* {forward}`TauCeti.SpanningTreeContraction.ofOrbitCountEqOne`: a one-vertex ribbon graph is its own
   contraction.
-* `TauCeti.SpanningTreeContraction.ofContractEdge`: a contraction of the ribbon graph obtained by
-  contracting one edge is a contraction of the original graph.
+* {forward}`TauCeti.SpanningTreeContraction.ofContractEdge`: a contraction of the ribbon graph
+  obtained by contracting one edge is a contraction of the original graph.
 
 ## Main results
 
-* `TauCeti.isPretransitive_closure_swap_mul_swap_mul`: contracting an edge between distinct
+* {forward}`TauCeti.isPretransitive_closure_swap_mul_swap_mul`: contracting an edge between distinct
   vertices preserves connectedness.
-* `TauCeti.nonempty_spanningTreeContraction`: every connected ribbon graph on a nonempty set of
-  darts has a spanning-tree contraction.
-* `TauCeti.SpanningTreeContraction.isNoncrossingMatching_permCongr_matching_iff`: the Euler
-  equality `V - E + F = 2` holds exactly when the bands of a spanning-tree contraction do not
+* {forward}`TauCeti.nonempty_spanningTreeContraction`: every connected ribbon graph on a nonempty
+  set of darts has a spanning-tree contraction.
+* {forward}`TauCeti.SpanningTreeContraction.isNoncrossingMatching_permCongr_matching_iff`: the Euler
+  equality $`V - E + F = 2` holds exactly when the bands of a spanning-tree contraction do not
   interleave, in the cyclic order of its single vertex. In particular, whether the bands
   interleave depends neither on the spanning tree nor on the numbering of the darts.
 
 ## References
 
-* S. K. Lando, A. K. Zvonkin, *Graphs on Surfaces and Their Applications*, Encyclopaedia of
+* S. K. Lando, A. K. Zvonkin, _Graphs on Surfaces and Their Applications_, Encyclopaedia of
   Mathematical Sciences 141, Springer 2004, §1.3 (rotation systems and their faces).
-* B. Mohar, C. Thomassen, *Graphs on Surfaces*, Johns Hopkins University Press 2001 (embedding
+* B. Mohar, C. Thomassen, _Graphs on Surfaces_, Johns Hopkins University Press 2001 (embedding
   schemes and the contraction of edges).
 -/
 
@@ -71,16 +79,19 @@ namespace TauCeti
 
 variable {X : Type*} {ρ α : Perm X}
 
-/-- A **spanning-tree contraction** of the ribbon graph with rotation `ρ` and edge involution `α`:
-the one-vertex chord diagram left after contracting the edges of a spanning tree. Its `rotation`
-is the cyclic order of all darts around the single vertex, and its `matching` is `α` with the
-`V - 1` edges of the tree deleted, where `V = orbitCount ρ` is the number of vertices; their darts
-become fixed points. Contraction keeps the boundary cycles: `matching * rotation = α * ρ`. -/
+/-- A *spanning-tree contraction* of the ribbon graph with rotation {lean}`ρ` and edge involution
+{lean}`α`: the one-vertex chord diagram left after contracting the edges of a spanning tree. Its
+{forward (full := TauCeti.SpanningTreeContraction.rotation)}`rotation` is the cyclic order of all
+darts around the single vertex, and its
+{forward (full := TauCeti.SpanningTreeContraction.matching)}`matching` is {lean}`α` with the
+$`V - 1` edges of the tree deleted, where {forward_lean}`V = orbitCount ρ` is the number of
+vertices; their darts become fixed points. Contraction keeps the boundary cycles:
+{forward_lean (ns := TauCeti.SpanningTreeContraction)}`matching * rotation = α * ρ`. -/
 @[ext]
 structure SpanningTreeContraction (ρ α : Perm X) where
   /-- The cyclic order of the darts around the single vertex left after contraction. -/
   rotation : Perm X
-  /-- The bands of the chord diagram: the edges of `α` outside the spanning tree. -/
+  /-- The bands of the chord diagram: the edges of {lean}`α` outside the spanning tree. -/
   matching : Perm X
   /-- The bands pair up the darts they use. -/
   involutive_matching : Function.Involutive matching
@@ -95,8 +106,8 @@ structure SpanningTreeContraction (ρ α : Perm X) where
 
 namespace SpanningTreeContraction
 
-/-- **Vertex expansion.** The original rotation is recovered from the contraction, since
-`α * matching` is the product of the transpositions of the contracted edges. -/
+/-- *Vertex expansion.* The original rotation is recovered from the contraction, since
+{forward_lean}`α * matching` is the product of the transpositions of the contracted edges. -/
 theorem mul_matching_mul_rotation (c : SpanningTreeContraction ρ α)
     (hα : Function.Involutive α) : α * c.matching * c.rotation = ρ := by
   have hαα : α * α = 1 := Equiv.ext hα
@@ -129,7 +140,7 @@ theorem ofOrbitCountEqOne_matching (hα : Function.Involutive α) (hρ : orbitCo
 variable [DecidableEq X] [Finite X]
 
 /-- Adding an edge to the tree. A spanning-tree contraction of the ribbon graph obtained by
-contracting the edge `{x, α x}`, whose ends lie at different vertices, is a spanning-tree
+contracting the edge $`\{x, \alpha(x)\}`, whose ends lie at different vertices, is a spanning-tree
 contraction of the original graph, with the same single vertex and the same bands. -/
 def ofContractEdge (hα : Function.Involutive α) {x : X} (hx : ¬ ρ.SameCycle x (α x))
     (c : SpanningTreeContraction (swap x (α x) * ρ) (swap x (α x) * α)) :
@@ -171,7 +182,7 @@ theorem ofContractEdge_matching (hα : Function.Involutive α) {x : X}
 
 end SpanningTreeContraction
 
-/-- **Contraction preserves connectedness.** Contracting an edge `{x, α x}` whose ends lie at
+/-- *Contraction preserves connectedness.* Contracting an edge $`\{x, \alpha(x)\}` whose ends lie at
 different vertices of a connected ribbon graph leaves a connected ribbon graph. -/
 theorem isPretransitive_closure_swap_mul_swap_mul [DecidableEq X] [Finite X] {x : X}
     (hx : ¬ ρ.SameCycle x (α x)) (hconn : IsPretransitive (Subgroup.closure {ρ, α}) X) :
@@ -210,7 +221,7 @@ theorem isPretransitive_closure_swap_mul_swap_mul [DecidableEq X] [Finite X] {x 
   obtain ⟨g, hg⟩ := Quotient.exact (apply_eq_apply_of_isPretransitive_closure hinv hconn z y)
   exact ⟨g, hg⟩
 
-/-- **Spanning trees exist.** Every connected ribbon graph on a nonempty finite set of darts has
+/-- *Spanning trees exist.* Every connected ribbon graph on a nonempty finite set of darts has
 a spanning-tree contraction: contract edges between distinct vertices, one at a time, until a
 single vertex is left. -/
 theorem nonempty_spanningTreeContraction [Finite X] [Nonempty X] (hα : Function.Involutive α)
@@ -229,10 +240,10 @@ theorem nonempty_spanningTreeContraction [Finite X] [Nonempty X] (hα : Function
 
 namespace SpanningTreeContraction
 
-/-- **The noninterleaving criterion for a spanning-tree contraction.** Number the darts so that
+/-- *The noninterleaving criterion for a spanning-tree contraction.* Number the darts so that
 the single vertex left by the contraction is cyclic rotation, as
-`TauCeti.exists_equiv_permCongr_eq_finRotate` allows. The bands of the contraction then
-do not interleave exactly when the ribbon graph satisfies Euler's equality `V - E + F = 2`, that
+{name}`TauCeti.exists_equiv_permCongr_eq_finRotate` allows. The bands of the contraction then
+do not interleave exactly when the ribbon graph satisfies Euler's equality $`V - E + F = 2`, that
 is, when it is a sphere. -/
 theorem isNoncrossingMatching_permCongr_matching_iff (c : SpanningTreeContraction ρ α) {n : ℕ}
     (e : X ≃ Fin n) (he : e.permCongr c.rotation = finRotate n) :

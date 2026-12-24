@@ -11,25 +11,28 @@ import Mathlib.Algebra.Order.Star.Real
 import TauCeti.Combinatorics.SimpleGraph.AdjMatrix.NeighborDegree
 import TauCeti.Combinatorics.SimpleGraph.AdjMatrix.PerronFrobenius
 import TauCeti.Combinatorics.SimpleGraph.Clique.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The largest eigenvalue of a triangle-free graph
 
-Let `G` be a finite simple graph with `m` edges and adjacency matrix `A`. If `G` has no triangle,
-then `‖A x‖² ≤ m ‖x‖²` for every vector `x`, because the neighbourhood of each vertex is an
-independent set. At an eigenvector for the largest eigenvalue `θ₁` this gives Nosal's bound
-`θ₁ ≤ √m`.
+Let $`G` be a finite simple graph with $`m` edges and adjacency matrix $`A`. If $`G` has no
+triangle, then $`\|A x\|^2 \le m \|x\|^2` for every vector $`x`, because the neighbourhood of each
+vertex is an independent set. At an eigenvector for the largest eigenvalue $`\theta_1` this gives
+Nosal's bound $`\theta_1 \le \sqrt{m}`.
 
 ## Main statements
 
-* `SimpleGraph.CliqueFree.adjMatrix_mulVec_dotProduct_adjMatrix_mulVec_le`: a triangle-free graph
-  has `‖A x‖² ≤ m ‖x‖²`.
-* `SimpleGraph.CliqueFree.largestEigenvalue_le_sqrt`: **Nosal's bound**, a triangle-free graph
-  on a nonempty vertex type has `θ₁ ≤ √m`.
+* {forward}`SimpleGraph.CliqueFree.adjMatrix_mulVec_dotProduct_adjMatrix_mulVec_le`: a triangle-free
+  graph has $`\|A x\|^2 \le m \|x\|^2`.
+* {forward}`SimpleGraph.CliqueFree.largestEigenvalue_le_sqrt`: *Nosal's bound*, a triangle-free
+  graph on a nonempty vertex type has $`\theta_1 \le \sqrt{m}`.
 
 ## References
 
-* Z. Stanić, *Inequalities for Graph Eigenvalues*, LMS Lecture Note Series 423, Cambridge
+* Z. Stanić, _Inequalities for Graph Eigenvalues_, LMS Lecture Note Series 423, Cambridge
   University Press, 2015, Theorem 2.38, p. 55.
 -/
 
@@ -42,8 +45,8 @@ namespace SimpleGraph
 variable {V : Type*} [Fintype V] [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]
 
 omit [DecidableEq V] in
-/-- In a triangle-free graph with `m` edges, the adjacency matrix satisfies
-`‖A x‖² ≤ m ‖x‖²` for every vector `x` over a linearly ordered semiring. -/
+/-- In a triangle-free graph with $`m` edges, the adjacency matrix satisfies
+$`\|A x\|^2 \le m \|x\|^2` for every vector {lean}`x` over a linearly ordered semiring. -/
 theorem CliqueFree.adjMatrix_mulVec_dotProduct_adjMatrix_mulVec_le {R : Type*} [Semiring R]
     [LinearOrder R] [IsStrictOrderedRing R] [ExistsAddOfLE R] (hG : G.CliqueFree 3) (x : V → R) :
     (G.adjMatrix R *ᵥ x) ⬝ᵥ (G.adjMatrix R *ᵥ x) ≤ #G.edgeFinset * (x ⬝ᵥ x) := by
@@ -61,7 +64,7 @@ theorem CliqueFree.adjMatrix_mulVec_dotProduct_adjMatrix_mulVec_le {R : Type*} [
         rw [← sum_mul, Nat.cast_comm]
         simp only [dotProduct, sq]
 
-/-- **Nosal's bound.** A triangle-free graph with `m` edges has `θ₁ ≤ √m`. -/
+/-- *Nosal's bound.* A triangle-free graph with $`m` edges has $`\theta_1 \le \sqrt{m}`. -/
 theorem CliqueFree.largestEigenvalue_le_sqrt [Nonempty V] (hG : G.CliqueFree 3) :
     largestEigenvalue G ≤ √(G.edgeFinset.card) := by
   obtain ⟨x, -, hx0, hx⟩ := G.exists_nonneg_mulVec_eq_largestEigenvalue_smul

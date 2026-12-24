@@ -14,36 +14,39 @@ import Mathlib.Algebra.Order.Monoid.Submonoid
 import TauCeti.Combinatorics.Network.MinCost.Integrality
 import TauCeti.Combinatorics.Network.MinCost.ReducedCost
 import TauCeti.Combinatorics.Quiver.Path.Weight
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transportation integrality and duality
 
-A transportation plan ships goods from finitely many suppliers to finitely many customers.
-The row and column sums in `Matrix.HasMarginals` prescribe the quantities shipped and received.
-A price pair consists of a supplier price and a customer price whose sum on each route is at
-most the unit cost. Prices may have either sign.
+A transportation plan ships goods from finitely many suppliers to finitely many customers. The row
+and column sums in {name}`Matrix.HasMarginals` prescribe the quantities shipped and received. A
+price pair consists of a supplier price and a customer price whose sum on each route is at most the
+unit cost. Prices may have either sign.
 
-* `TauCeti.Transportation.exists_isMinOn_transportCost_mem` gives a cheapest plan in any
+* {forward}`TauCeti.Transportation.exists_isMinOn_transportCost_mem` gives a cheapest plan in any
   additive subgroup containing the supplies and demands.
-* `TauCeti.Transportation.IsTransportPlan.dual_eq_transportCost_iff` characterizes equality in
-  weak duality by tightness of the price inequalities on the routes used.
-* `TauCeti.Transportation.isLeast_transportCost_isGreatest` gives strong duality with separate
-  subgroup constraints on the plan and on the prices.
+* {forward}`TauCeti.Transportation.IsTransportPlan.dual_eq_transportCost_iff` characterizes equality
+  in weak duality by tightness of the price inequalities on the routes used.
+* {forward}`TauCeti.Transportation.isLeast_transportCost_isGreatest` gives strong duality with
+  separate subgroup constraints on the plan and on the prices.
 
 We use the complete bipartite network directed from suppliers to customers. For integrality
-we bound each arrow by its supplier's entire supply and apply `TauCeti.exists_isMinCost_mem`.
+we bound each arrow by its supplier's entire supply and apply {name}`TauCeti.exists_isMinCost_mem`.
 For prices we increase each bound by one. This leaves the feasible plans unchanged and makes
 every forward arrow available in the residual network, even at suppliers with zero supply.
 The reverse arrows enforce tightness wherever goods are shipped. We use
-`TauCeti.isMinCost_iff_isConservative` and `TauCeti.IsConservative.exists_isPotential`
+{name}`TauCeti.isMinCost_iff_isConservative` and {name}`TauCeti.IsConservative.exists_isPotential`
 to find the prices directly in the subgroup containing the costs.
 
 ## References
 
-* A. Schrijver, *A Course in Combinatorial Optimization*, lecture notes, March 23, 2017,
+* A. Schrijver, _A Course in Combinatorial Optimization_, lecture notes, March 23, 2017,
   §4.6, Application 4.3, p. 73 (transportation as a minimum-cost flow problem).
 * [Tau Ceti, minimum-cost flow duality](https://github.com/TauCetiProject/TauCeti/pull/60329)
-  for the use of `Quiver.Path.map_addWeight` to compare subgroup and ambient walk weights.
+  for the use of {name}`Quiver.Path.map_addWeight` to compare subgroup and ambient walk weights.
 -/
 
 public section
@@ -55,8 +58,8 @@ open Finset Sum
 variable {ι κ K : Type*} [Fintype ι] [Fintype κ]
 variable {a : ι → K} {d : κ → K} {c X : ι → κ → K}
 
-/-- A nonnegative shipment matrix with supplies `a` and demands `d` as its marginals.
-For curried shipments this is membership in `Matrix.transportPolytope`. -/
+/-- A nonnegative shipment matrix with supplies {lean}`a` and demands {lean}`d` as its marginals.
+For curried shipments this is membership in {name}`Matrix.transportPolytope`. -/
 abbrev IsTransportPlan [AddCommMonoid K] [LE K] (a : ι → K) (d : κ → K)
     (X : ι → κ → K) : Prop :=
   Matrix.of X ∈ Matrix.transportPolytope a d
@@ -76,7 +79,7 @@ theorem isTransportPlan_iff [AddCommMonoid K] [LE K] :
       (∀ i j, 0 ≤ X i j) ∧ (∀ i, ∑ j, X i j = a i) ∧ ∀ j, ∑ i, X i j = d j := by
   simp [IsTransportPlan]
 
-/-- The cost of shipping the quantities `X` at unit costs `c`. -/
+/-- The cost of shipping the quantities {lean}`X` at unit costs {lean}`c`. -/
 def transportCost [AddCommMonoid K] [Mul K] (c X : ι → κ → K) : K :=
   ∑ i, ∑ j, c i j * X i j
 
@@ -123,7 +126,7 @@ theorem IsTransportPlan.transportCost_add_prices [NonUnitalNonAssocCommSemiring 
   simpa only [transportCost_def, Matrix.of_apply, mul_comm (X _ _)] using
     hX.marginals.sum_sum_mul_add u p
 
-/-- **Weak duality.** Prices satisfying all route inequalities give a lower bound on cost. -/
+/-- *Weak duality.* Prices satisfying all route inequalities give a lower bound on cost. -/
 theorem IsTransportPlan.dual_le_transportCost [NonUnitalNonAssocCommSemiring K]
     [Preorder K] [AddLeftMono K] [MulPosMono K]
     (hX : IsTransportPlan a d X) (h : ∀ i j, u i + p j ≤ c i j) :
@@ -132,7 +135,7 @@ theorem IsTransportPlan.dual_le_transportCost [NonUnitalNonAssocCommSemiring K]
   exact sum_le_sum fun i _ ↦ sum_le_sum fun j _ ↦
     mul_le_mul_of_nonneg_right (h i j) (hX.nonneg i j)
 
-/-- **Complementary slackness.** A feasible pair of prices attains the cost of a plan exactly
+/-- *Complementary slackness.* A feasible pair of prices attains the cost of a plan exactly
 when each route carrying a positive shipment is priced at its unit cost. -/
 theorem IsTransportPlan.dual_eq_transportCost_iff [NonUnitalNonAssocCommSemiring K]
     [PartialOrder K] [IsOrderedCancelAddMonoid K] [MulPosStrictMono K]
@@ -293,7 +296,7 @@ theorem IsTransportPlan.exists_tight_prices_mem (hX : IsTransportPlan a d X)
 
 end Optimality
 
-/-- **Transportation integrality and duality.** The least cost of a feasible plan equals the
+/-- *Transportation integrality and duality.* The least cost of a feasible plan equals the
 greatest value of a feasible price pair. The plan can be chosen in any additive subgroup
 containing the supplies and demands, and the prices in any subgroup containing the costs. -/
 theorem isLeast_transportCost_isGreatest [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]

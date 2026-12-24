@@ -9,33 +9,38 @@ public import Mathlib.Combinatorics.SimpleGraph.Clique
 public import TauCeti.Combinatorics.SimpleGraph.AdjMatrix.Eigenvalues
 import TauCeti.Combinatorics.SimpleGraph.AdjMatrix.Basic
 import TauCeti.Combinatorics.SimpleGraph.AdjMatrix.Weighted
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hoffman's ratio bound
 
-Let `G` be a `d`-regular graph on `n` vertices with smallest adjacency eigenvalue `λₙ`
-(`SimpleGraph.smallestEigenvalue`). **Hoffman's ratio bound** says that the independence number
-`α` of `G` satisfies `α (d - λₙ) ≤ n (-λₙ)`; for `d ≥ 1` this is `α ≤ n (-λₙ) / (d - λₙ)`, and for
-`d = 0` both sides vanish. If an independent set `S` attains the bound, every vertex outside `S`
-has exactly `-λₙ` neighbours in `S`.
+Let $`G` be a $`d`-regular graph on $`n` vertices with smallest adjacency eigenvalue $`\lambda_n`
+({name}`SimpleGraph.smallestEigenvalue`). *Hoffman's ratio bound* says that the independence number
+$`\alpha` of $`G` satisfies $`\alpha (d - \lambda_n) \le n (-\lambda_n)`; for $`d \ge 1` this is
+$`\alpha \le n (-\lambda_n) / (d - \lambda_n)`, and for $`d = 0` both sides vanish. If an
+independent set $`S` attains the bound, every vertex outside $`S` has exactly $`-\lambda_n`
+neighbours in $`S`.
 
 These are the adjacency-matrix cases of the ratio bound for weighted adjacency matrices with
-constant row sums (`SimpleGraph.IsWeightedAdjMatrix.card_mul_le_of_rowSum` and
-`SimpleGraph.IsWeightedAdjMatrix.sum_apply_eq_of_card_mul_eq`), with the row sums `d` and the
-lower Rayleigh bound `λₙ ‖x‖² ≤ xᵀ A x` (`SimpleGraph.le_dotProduct_mulVec_adjMatrix`). The bound
-is stated multiplied out, so that it needs no hypothesis on `d`. Combined with the spectrum of a
-strongly regular graph it gives, for instance, the `√q` bound on the independence number of the
-Paley graph of order `q`.
+constant row sums ({name}`SimpleGraph.IsWeightedAdjMatrix.card_mul_le_of_rowSum` and
+{name}`SimpleGraph.IsWeightedAdjMatrix.sum_apply_eq_of_card_mul_eq`), with the row sums $`d` and the
+lower Rayleigh bound $`\lambda_n \|x\|^2 \le x^T A x`
+({name}`SimpleGraph.le_dotProduct_mulVec_adjMatrix`). The bound is stated multiplied out, so that it
+needs no hypothesis on $`d`. Combined with the spectrum of a strongly regular graph it gives, for
+instance, the $`\sqrt{q}` bound on the independence number of the Paley graph of order $`q`.
 
 ## Main statements
 
-* `SimpleGraph.indepNum_mul_le`: Hoffman's ratio bound `α (d - λₙ) ≤ n (-λₙ)`.
-* `SimpleGraph.card_neighbor_inter_eq_of_eq`: an independent set attaining the bound meets the
-  neighbourhood of every vertex outside it in exactly `-λₙ` vertices.
+* {forward}`SimpleGraph.indepNum_mul_le`: Hoffman's ratio bound
+  $`\alpha (d - \lambda_n) \le n (-\lambda_n)`.
+* {forward}`SimpleGraph.card_neighbor_inter_eq_of_eq`: an independent set attaining the bound meets
+  the neighbourhood of every vertex outside it in exactly $`-\lambda_n` vertices.
 
 ## References
 
-* A. E. Brouwer and W. H. Haemers, *Spectra of Graphs*, Universitext, Springer, 2012,
+* A. E. Brouwer and W. H. Haemers, _Spectra of Graphs_, Universitext, Springer, 2012,
   Theorem 3.5.2, p. 39.
 -/
 
@@ -47,9 +52,9 @@ namespace SimpleGraph
 
 variable {V : Type*} [Fintype V] [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]
 
-/-- **Hoffman's ratio bound.** The independence number `α` of a `d`-regular graph on `n`
-vertices with smallest adjacency eigenvalue `λₙ` satisfies `α (d - λₙ) ≤ n (-λₙ)`
-(Brouwer–Haemers, Theorem 3.5.2). -/
+/-- *Hoffman's ratio bound.* The independence number $`\alpha` of a {lean}`d`-regular graph on $`n`
+vertices with smallest adjacency eigenvalue $`\lambda_n` satisfies
+$`\alpha (d - \lambda_n) \le n (-\lambda_n)` (Brouwer–Haemers, Theorem 3.5.2). -/
 theorem indepNum_mul_le [Nonempty V] {d : ℕ} (hd : G.IsRegularOfDegree d) :
     (G.indepNum : ℝ) * (d - G.smallestEigenvalue) ≤ Fintype.card V * -G.smallestEigenvalue := by
   obtain ⟨s, hs⟩ := G.exists_isNIndepSet_indepNum
@@ -57,9 +62,10 @@ theorem indepNum_mul_le [Nonempty V] {d : ℕ} (hd : G.IsRegularOfDegree d) :
   exact (isWeightedAdjMatrix_adjMatrix G).card_mul_le_of_rowSum hd.sum_adjMatrix_apply
     G.le_dotProduct_mulVec_adjMatrix hs.isIndepSet
 
-/-- **Equality in Hoffman's ratio bound.** If an independent set `S` of a `d`-regular graph on `n`
-vertices with smallest adjacency eigenvalue `λₙ` satisfies `|S| (d - λₙ) = n (-λₙ)`, then every
-vertex outside `S` has exactly `-λₙ` neighbours in `S` (Brouwer–Haemers, Theorem 3.5.2). -/
+/-- *Equality in Hoffman's ratio bound.* If an independent set {lean}`S` of a {lean}`d`-regular
+graph on $`n` vertices with smallest adjacency eigenvalue $`\lambda_n` satisfies
+$`|S| (d - \lambda_n) = n (-\lambda_n)`, then every vertex outside {lean}`S` has exactly
+$`-\lambda_n` neighbours in {lean}`S` (Brouwer–Haemers, Theorem 3.5.2). -/
 theorem card_neighbor_inter_eq_of_eq [Nonempty V] {d : ℕ} (hd : G.IsRegularOfDegree d)
     {S : Finset V} (hS : G.IsIndepSet (S : Set V))
     (heq : (#S : ℝ) * (d - G.smallestEigenvalue) = Fintype.card V * -G.smallestEigenvalue)

@@ -7,37 +7,41 @@ module
 
 public import TauCeti.Combinatorics.Network.DisjointUnion
 public import TauCeti.Combinatorics.Network.Flow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Componentwise restriction of assignments on disjoint sums of networks
 
-`TauCeti.DisjointUnionHom` forms the disjoint sum of two arrow families, which may live in
+{name}`TauCeti.DisjointUnionHom` forms the disjoint sum of two arrow families, which may live in
 different universes. It retains the arrows inside each summand and has no arrows between the
 summands. Exact- and interval-excess assignments on it split into their two components through
-`TauCeti.ExcessFlow.restrictEquiv` and `TauCeti.ExcessIntervalFlow.restrictEquiv`.
+{name}`TauCeti.ExcessFlow.restrictEquiv` and {name}`TauCeti.ExcessIntervalFlow.restrictEquiv`.
 
 This file adds the remaining componentwise facts used when assignments on disconnected
 components are combined or restricted: extensionality through both restrictions, bounds of an
 arbitrary assignment against combined bounds, arrow sums over arbitrary vertex sets of the
 disjoint sum, and restriction of circulations.
 
-Bounded terminal assignments (`TauCeti.BoundedFlow`) split over the summands too. With both
+Bounded terminal assignments ({name}`TauCeti.BoundedFlow`) split over the summands too. With both
 terminals in one summand, they are exactly pairs of a bounded terminal assignment on that summand,
 of the same value, and a bounded circulation on the other. With one terminal in each summand, they
 are exactly pairs of bounded circulations, and their value is zero. Terminal exchange
-(`TauCeti.BoundedFlow.swap`) gives the case of a source in the right summand and a sink in the
+({name}`TauCeti.BoundedFlow.swap`) gives the case of a source in the right summand and a sink in the
 left one.
 
 ## Main declarations
 
-* `TauCeti.BoundedFlow.restrictEquivInl`, `TauCeti.BoundedFlow.restrictEquivInr`: terminals in one
-  summand.
-* `TauCeti.BoundedFlow.restrictEquivInlInr`: one terminal in each summand.
-* `TauCeti.BoundedFlow.val_eq_zero_of_inl_inr`: one terminal in each summand forces value zero.
+* {forward}`TauCeti.BoundedFlow.restrictEquivInl`, {forward}`TauCeti.BoundedFlow.restrictEquivInr`:
+  terminals in one summand.
+* {forward}`TauCeti.BoundedFlow.restrictEquivInlInr`: one terminal in each summand.
+* {forward}`TauCeti.BoundedFlow.val_eq_zero_of_inl_inr`: one terminal in each summand forces value
+  zero.
 
 ## References
 
-* D. P. Bertsekas, *Linear Network Optimization*, Section 1.1.3.
+* D. P. Bertsekas, _Linear Network Optimization_, Section 1.1.3.
 -/
 
 public section

@@ -9,35 +9,39 @@ public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Combinatorics.SimpleGraph.Dart
 public import Mathlib.Combinatorics.SimpleGraph.Finite
 import Mathlib.Combinatorics.SimpleGraph.DegreeSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Darts of a simple graph
 
-The darts of a simple graph with tail `u` correspond to the neighbours of `u`: a dart is sent to
-its head, and a neighbour `w` to the dart `u → w` (`SimpleGraph.dartOfNeighborSet`).
+The darts of a simple graph with tail $`u` correspond to the neighbours of $`u`: a dart is sent to
+its head, and a neighbour $`w` to the dart $`u \to w` ({name}`SimpleGraph.dartOfNeighborSet`).
 
-Each edge `s(x, y)` of a finite graph carries exactly the two darts `x → y` and `y → x`, so a sum
-over the darts, or over the ordered adjacent pairs, is a sum over the edges of the symmetrized
+Each edge $`s(x, y)` of a finite graph carries exactly the two darts $`x \to y` and $`y \to x`, so a
+sum over the darts, or over the ordered adjacent pairs, is a sum over the edges of the symmetrized
 summand. This turns quadratic forms of graph matrices into sums over edges.
 
 ## Main definitions
 
-* `SimpleGraph.dartFstEquivNeighborSet`: the equivalence between the darts with tail `u` and the
-  neighbour set of `u`.
+* {forward}`SimpleGraph.dartFstEquivNeighborSet`: the equivalence between the darts with tail $`u`
+  and the neighbour set of $`u`.
 
 ## Main results
 
-* `SimpleGraph.sum_dart_snd_eq_sum_neighborSet`: a sum over the darts with head `v` is a sum over
-  the neighbours of `v`.
-* `SimpleGraph.sum_dart_eq_sum_edgeFinset`: a sum of `f d.fst d.snd` over the darts is the sum of
-  `f x y + f y x` over the edges `s(x, y)`.
-* `SimpleGraph.sum_sum_ite_adj_eq_sum_edgeFinset`: the same for the double sum of `f i j` over the
-  ordered adjacent pairs.
-* `SimpleGraph.Dart.ne_symm`: no dart is its own reversal.
-* `SimpleGraph.Dart.eq_symm_comm`: `a` is the reversal of `b` exactly when `b` is the reversal
-  of `a`.
-* `SimpleGraph.DartAdj.edge_ne_iff`: two consecutive darts have different edges exactly when the
-  second is not the reverse of the first.
+* {forward}`SimpleGraph.sum_dart_snd_eq_sum_neighborSet`: a sum over the darts with head $`v` is a
+  sum over the neighbours of $`v`.
+* {forward}`SimpleGraph.sum_dart_eq_sum_edgeFinset`: a sum of
+  $`f(\operatorname{fst}(d), \operatorname{snd}(d))` over the darts is the sum of
+  $`f(x, y) + f(y, x)` over the edges $`s(x, y)`.
+* {forward}`SimpleGraph.sum_sum_ite_adj_eq_sum_edgeFinset`: the same for the double sum of
+  $`f(i, j)` over the ordered adjacent pairs.
+* {forward}`SimpleGraph.Dart.ne_symm`: no dart is its own reversal.
+* {forward}`SimpleGraph.Dart.eq_symm_comm`: $`a` is the reversal of $`b` exactly when $`b` is the
+  reversal of $`a`.
+* {forward}`SimpleGraph.DartAdj.edge_ne_iff`: two consecutive darts have different edges exactly
+  when the second is not the reverse of the first.
 -/
 
 @[expose] public section
@@ -46,7 +50,7 @@ namespace SimpleGraph
 
 variable {V : Type*} {G : SimpleGraph V}
 
-/-- The darts with tail `u` are the neighbours of `u`: a dart is sent to its head. -/
+/-- The darts with tail {lean}`u` are the neighbours of {lean}`u`: a dart is sent to its head. -/
 def dartFstEquivNeighborSet (u : V) :
     {d : G.Dart // d.fst = u} ≃ G.neighborSet u where
   toFun d := ⟨d.val.snd, (G.mem_neighborSet _ _).2 (Eq.mp (congrArg (G.Adj · d.val.snd) d.property)
@@ -57,21 +61,21 @@ def dartFstEquivNeighborSet (u : V) :
     rfl
   right_inv _ := rfl
 
-/-- The neighbour attached to a dart with tail `u` is its head. -/
+/-- The neighbour attached to a dart with tail {lean}`u` is its head. -/
 @[simp]
 theorem coe_dartFstEquivNeighborSet_apply (u : V)
     (d : {d : G.Dart // d.fst = u}) :
     (G.dartFstEquivNeighborSet u d : V) = d.val.snd :=
   rfl
 
-/-- The dart attached to a neighbour `w` of `u` is the dart `u → w`. -/
+/-- The dart attached to a neighbour {lean}`w` of {lean}`u` is the dart $`u \to w`. -/
 @[simp]
 theorem coe_dartFstEquivNeighborSet_symm_apply (u : V) (w : G.neighborSet u) :
     ((G.dartFstEquivNeighborSet u).symm w : G.Dart) = G.dartOfNeighborSet u w :=
   rfl
 
-/-- A sum over the darts with head `v` is a sum over the neighbours `w` of `v`, through the
-reverse `w → v` of the dart `v → w`. -/
+/-- A sum over the darts with head {lean}`v` is a sum over the neighbours $`w` of {lean}`v`, through
+the reverse $`w \to v` of the dart $`v \to w`. -/
 theorem sum_dart_snd_eq_sum_neighborSet {M : Type*} [AddCommMonoid M] [Fintype G.Dart]
     [DecidableEq V] (v : V) [Fintype (G.neighborSet v)] (f : G.Dart → M) :
     ∑ d : G.Dart with d.snd = v, f d = ∑ w : G.neighborSet v, f (G.dartOfNeighborSet v w).symm :=
@@ -104,8 +108,9 @@ section Fintype
 variable [Fintype V] [DecidableRel G.Adj]
 
 variable (G) in
-/-- A sum of `f d.fst d.snd` over the darts of `G` is the sum of `f x y + f y x` over the edges
-`s(x, y)` of `G`: the darts over an edge are its two orientations. -/
+/-- A sum of $`f(\operatorname{fst}(d), \operatorname{snd}(d))` over the darts of {lean}`G` is the
+sum of $`f(x, y) + f(y, x)` over the edges $`s(x, y)` of {lean}`G`: the darts over an edge are its
+two orientations. -/
 theorem sum_dart_eq_sum_edgeFinset {M : Type*} [AddCommMonoid M] (f : V → V → M) :
     ∑ d : G.Dart, f d.fst d.snd =
       ∑ e ∈ G.edgeFinset, Sym2.lift ⟨fun x y ↦ f x y + f y x, fun _ _ ↦ add_comm _ _⟩ e := by
@@ -120,8 +125,8 @@ theorem sum_dart_eq_sum_edgeFinset {M : Type*} [AddCommMonoid M] (f : V → V �
   simp
 
 variable (G) in
-/-- The double sum of `f i j` over the ordered pairs of adjacent vertices is the sum of
-`f x y + f y x` over the edges `s(x, y)` of `G`. -/
+/-- The double sum of $`f(i, j)` over the ordered pairs of adjacent vertices is the sum of
+$`f(x, y) + f(y, x)` over the edges $`s(x, y)` of {lean}`G`. -/
 theorem sum_sum_ite_adj_eq_sum_edgeFinset {M : Type*} [AddCommMonoid M] (f : V → V → M) :
     ∑ i, ∑ j, (if G.Adj i j then f i j else 0) =
       ∑ e ∈ G.edgeFinset, Sym2.lift ⟨fun x y ↦ f x y + f y x, fun _ _ ↦ add_comm _ _⟩ e := by

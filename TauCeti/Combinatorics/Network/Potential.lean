@@ -14,59 +14,63 @@ import Mathlib.Data.Set.Finite.Lemmas
 import Mathlib.Order.Bounds.Basic
 import Mathlib.Tactic.Abel
 import TauCeti.Combinatorics.Quiver.Path.Weight
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Potentials of arrow weights
 
-For a weight `w : TauCeti.Assignment Q R` on the arrows of an arrow family `Q`, a *potential* is
-a function `y : V → R` on the vertices that rises along each arrow by at most the weight of the
-arrow: `y v ≤ y u + w e` for every arrow `e` from `u` to `v`. Potentials are the feasible
-solutions of the linear program dual to the shortest walk problem, and they certify lower bounds
-for the weights of walks.
+For a weight {forward_lean (ns := TauCeti)}`(w : TauCeti.Assignment Q R)` on the arrows of an arrow
+family $`Q`, a _potential_ is a function $`y : V \to R` on the vertices that rises along each arrow
+by at most the weight of the arrow: $`y v \le y u + w e` for every arrow $`e` from $`u` to $`v`.
+Potentials are the feasible solutions of the linear program dual to the shortest walk problem, and
+they certify lower bounds for the weights of walks.
 
-Summing the defining inequalities along a walk gives weak duality: a potential rises from `s` to
-`t` by at most the weight of any walk from `s` to `t`. In particular a weight with a potential has
-no closed walk of negative weight; and if the weights cancel on the right, a potential that rises
-from `s` to `t` by exactly the weight of a walk rises by exactly the weight of each of its arrows.
-Conversely, on finitely many arrows a conservative weight has a potential: the least weight of a
-path ending at `v`, over all starting vertices, is one. For weights in a linearly ordered
-commutative group strong duality holds as well: the largest rise of a potential from `s` to `t` is
-the weight of a shortest walk from `s` to `t`.
+Summing the defining inequalities along a walk gives weak duality: a potential rises from $`s` to
+$`t` by at most the weight of any walk from $`s` to $`t`. In particular a weight with a potential
+has no closed walk of negative weight; and if the weights cancel on the right, a potential that
+rises from $`s` to $`t` by exactly the weight of a walk rises by exactly the weight of each of its
+arrows. Conversely, on finitely many arrows a conservative weight has a potential: the least weight
+of a path ending at $`v`, over all starting vertices, is one. For weights in a linearly ordered
+commutative group strong duality holds as well: the largest rise of a potential from $`s` to $`t` is
+the weight of a shortest walk from $`s` to $`t`.
 
-Reweighting by a function `y : V → R` replaces the weight of an arrow `e` from `u` to `v` by
-`w e + y u - y v`. This changes the weight of every walk from `s` to `t` by the same amount
-`y s - y t`, so it keeps the shortest walks, and the reweighted arrows are nonnegative exactly when
-`y` is a potential. This is how a potential reduces shortest walks with weights of either sign to
-shortest walks with nonnegative weights.
+Reweighting by a function $`y : V \to R` replaces the weight of an arrow $`e` from $`u` to $`v` by
+$`w(e) + y(u) - y(v)`. This changes the weight of every walk from $`s` to $`t` by the same amount
+$`y(s) - y(t)`, so it keeps the shortest walks, and the reweighted arrows are nonnegative exactly
+when $`y` is a potential. This is how a potential reduces shortest walks with weights of either sign
+to shortest walks with nonnegative weights.
 
 ## Main definitions
 
-* `TauCeti.IsPotential w y`: `y` rises along each arrow by at most the weight of the arrow.
-* `TauCeti.reweight w y`: the weight `w` reweighted by `y`.
+* {forward}`TauCeti.IsPotential` $`w` $`y`: $`y` rises along each arrow by at most the weight of the
+  arrow.
+* {forward}`TauCeti.reweight` $`w` $`y`: the weight $`w` reweighted by $`y`.
 
 ## Main results
 
-* `TauCeti.IsPotential.le_add_walkWeight`: weak duality, `y t ≤ y s + walkWeight w p` for every
-  walk `p` from `s` to `t`.
-* `TauCeti.exists_isPotential_iff`: on finitely many arrows, a potential exists if and only if
-  the weight is conservative.
-* `TauCeti.IsConservative.exists_isPotential_mem`: on finitely many arrows, a conservative weight
-  with values in an additive submonoid has a potential with values in that submonoid.
-* `TauCeti.isGreatest_isPotential_sub`: for a conservative weight in a linearly ordered
-  commutative group on finitely many arrows, the weight of a shortest walk from `s` to `t` is the
-  greatest rise `y t - y s` of a potential.
-* `TauCeti.IsPotential.eq_add_of_mem_arrows`: for right-cancellative weights, a potential that
-  rises by exactly the weight of a walk rises by exactly the weight of each of its arrows.
-* `TauCeti.walkWeight_reweight`, `TauCeti.isShortest_reweight_iff` and
-  `TauCeti.isPotential_iff_forall_reweight_nonneg`: reweighting changes walk weights by the
+* {forward}`TauCeti.IsPotential.le_add_walkWeight`: weak duality,
+  $`y(t) \le y(s) + \operatorname{walkWeight}(w, p)` for every walk $`p` from $`s` to $`t`.
+* {forward}`TauCeti.exists_isPotential_iff`: on finitely many arrows, a potential exists if and only
+  if the weight is conservative.
+* {forward}`TauCeti.IsConservative.exists_isPotential_mem`: on finitely many arrows, a conservative
+  weight with values in an additive submonoid has a potential with values in that submonoid.
+* {forward}`TauCeti.isGreatest_isPotential_sub`: for a conservative weight in a linearly ordered
+  commutative group on finitely many arrows, the weight of a shortest walk from $`s` to $`t` is the
+  greatest rise $`y(t) - y(s)` of a potential.
+* {forward}`TauCeti.IsPotential.eq_add_of_mem_arrows`: for right-cancellative weights, a potential
+  that rises by exactly the weight of a walk rises by exactly the weight of each of its arrows.
+* {forward}`TauCeti.walkWeight_reweight`, {forward}`TauCeti.isShortest_reweight_iff` and
+  {forward}`TauCeti.isPotential_iff_forall_reweight_nonneg`: reweighting changes walk weights by the
   difference of the values at the ends, keeps the shortest walks, and gives nonnegative weights
   exactly for potentials.
 
 ## References
 
-* [Schrijver2017] A. Schrijver, *A Course in Combinatorial Optimization*, lecture notes,
+* \[Schrijver2017\] A. Schrijver, _A Course in Combinatorial Optimization_, lecture notes,
   CWI/UvA, version of March 23, 2017, Chapter 1, for potentials and shortest paths.
-* [Erickson2019] J. Erickson, *Algorithms*, first edition, 2019, §9.3, pp. 311–312, for
+* \[Erickson2019\] J. Erickson, _Algorithms_, first edition, 2019, §9.3, pp. 311–312, for
   reweighting by a potential.
 -/
 
@@ -78,8 +82,8 @@ variable {V : Type*} {Q : V → V → Type*} {R : Type*}
 
 section Potential
 
-/-- A potential for the arrow weight `w`: a function on the vertices that rises along each arrow
-by at most the weight of the arrow. -/
+/-- A potential for the arrow weight {lean}`w`: a function on the vertices that rises along each
+arrow by at most the weight of the arrow. -/
 def IsPotential [Add R] [LE R] (w : Assignment Q R) (y : V → R) : Prop :=
   ∀ ⦃u v : V⦄ (e : Q u v), y v ≤ y u + w e
 
@@ -89,8 +93,8 @@ theorem isPotential_def [Add R] [LE R] {w : Assignment Q R} {y : V → R} :
 
 variable [AddMonoid R] {w : Assignment Q R} {y : V → R}
 
-/-- **Weak duality**: a potential rises from `s` to `t` by at most the weight of any walk from
-`s` to `t`. -/
+/-- *Weak duality*: a potential rises from {lean}`s` to {lean}`t` by at most the weight of any walk
+from {lean}`s` to {lean}`t`. -/
 theorem IsPotential.le_add_walkWeight [Preorder R] [AddRightMono R] (hy : IsPotential w y)
     {s t : V} (p : ArrowWalk Q s t) : y t ≤ y s + walkWeight w p := by
   induction p with
@@ -99,8 +103,9 @@ theorem IsPotential.le_add_walkWeight [Preorder R] [AddRightMono R] (hy : IsPote
     rw [walkWeight_cons, ← add_assoc]
     exact (hy e).trans (add_le_add_left ih _)
 
-/-- If a potential rises from `s` to `t` by exactly the weight of a walk `p`, then it rises by
-exactly the weight of each arrow of `p`: the potential inequality is an equality along `p`. -/
+/-- If a potential rises from {lean}`s` to {lean}`t` by exactly the weight of a walk {lean}`p`, then
+it rises by exactly the weight of each arrow of {lean}`p`: the potential inequality is an equality
+along {lean}`p`. -/
 theorem IsPotential.eq_add_of_mem_arrows [PartialOrder R] [AddRightMono R] [AddRightReflectLE R]
     (hy : IsPotential w y) {s t : V} {p : ArrowWalk Q s t} (hp : y t = y s + walkWeight w p) :
     ∀ a ∈ p.arrows, y a.2.1 = y a.1 + w a.2.2 := by
@@ -149,8 +154,8 @@ theorem exists_isPotential_iff [Finite (Σ x y, Q x y)] [LinearOrder R] [AddLeft
     hw.exists_isPotential⟩
 
 /-- On finitely many arrows, a conservative weight in a linearly ordered monoid whose values lie in
-an additive submonoid `H` (for instance an additive subgroup) has a potential with values in
-`H`. -/
+an additive submonoid {lean}`H` (for instance an additive subgroup) has a potential with values in
+{lean}`H`. -/
 theorem IsConservative.exists_isPotential_mem {S : Type*} [SetLike S R] [AddSubmonoidClass S R]
     [Finite (Σ x y, Q x y)] [LinearOrder R] [AddLeftMono R] [AddRightMono R] (H : S)
     (hw : IsConservative w) (hH : ∀ ⦃u v : V⦄ (e : Q u v), w e ∈ H) :
@@ -177,15 +182,15 @@ section AddCommGroup
 
 variable [AddCommGroup R] {w : Assignment Q R} {y : V → R}
 
-/-- **Weak duality** in a commutative group: a potential rises from `s` to `t` by at most the
-weight of any walk from `s` to `t`. -/
+/-- *Weak duality* in a commutative group: a potential rises from {lean}`s` to {lean}`t` by at most
+the weight of any walk from {lean}`s` to {lean}`t`. -/
 theorem IsPotential.sub_le_walkWeight [PartialOrder R] [IsOrderedAddMonoid R]
     (hy : IsPotential w y) {s t : V} (p : ArrowWalk Q s t) : y t - y s ≤ walkWeight w p :=
   sub_le_iff_le_add'.2 (hy.le_add_walkWeight p)
 
-/-- **Strong duality** for shortest walks: for a conservative weight in a linearly ordered
-commutative group on finitely many arrows, the weight of a shortest walk from `s` to `t` is the
-greatest rise `y t - y s` of a potential `y`. -/
+/-- *Strong duality* for shortest walks: for a conservative weight in a linearly ordered commutative
+group on finitely many arrows, the weight of a shortest walk from {lean}`s` to {lean}`t` is the
+greatest rise $`y(t) - y(s)` of a potential $`y`. -/
 theorem isGreatest_isPotential_sub [Finite (Σ x y, Q x y)] [LinearOrder R] [IsOrderedAddMonoid R]
     (hw : IsConservative w) {s t : V} {p : ArrowWalk Q s t} (hp : IsShortest w p) :
     IsGreatest ((fun y : V → R ↦ y t - y s) '' {y | IsPotential w y}) (walkWeight w p) := by
@@ -230,7 +235,8 @@ theorem isGreatest_isPotential_sub [Finite (Σ x y, Q x y)] [LinearOrder R] [IsO
   · rintro _ ⟨y, hy, rfl⟩
     exact hy.sub_le_walkWeight p
 
-/-- The weight `w` reweighted by `y`: an arrow `e` from `u` to `v` weighs `w e + y u - y v`. -/
+/-- The weight {lean}`w` reweighted by {lean}`y`: an arrow $`e` from $`u` to $`v` weighs
+$`w(e) + y(u) - y(v)`. -/
 def reweight (w : Assignment Q R) (y : V → R) : Assignment Q R :=
   fun u v e ↦ w e + y u - y v
 
@@ -239,9 +245,10 @@ theorem reweight_apply (w : Assignment Q R) (y : V → R) {u v : V} (e : Q u v) 
     reweight w y e = w e + y u - y v :=
   (rfl)
 
-/-- Reweighting by `y` changes the weight of a walk from `s` to `t` by `y s - y t`. This is not a
-simp lemma, since simp first rewrites `reweight` inside the weight function by `reweight_apply`
-and `Quiver.Path.addWeight_cons`, after which its left-hand side no longer occurs. -/
+/-- Reweighting by {lean}`y` changes the weight of a walk from {lean}`s` to {lean}`t` by
+{lean}`y s - y t`. This is not a simp lemma, since simp first rewrites {name}`reweight` inside the
+weight function by {name}`reweight_apply` and {name}`Quiver.Path.addWeight_cons`, after which its
+left-hand side no longer occurs. -/
 theorem walkWeight_reweight (w : Assignment Q R) (y : V → R) {s t : V} (p : ArrowWalk Q s t) :
     walkWeight (reweight w y) p = walkWeight w p + y s - y t := by
   induction p with

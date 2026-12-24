@@ -13,43 +13,49 @@ import TauCeti.Combinatorics.SimpleGraph.AdjMatrix.SeparatedSets
 import TauCeti.Combinatorics.SimpleGraph.BallPacking
 import TauCeti.Combinatorics.SimpleGraph.Diam
 import TauCeti.Combinatorics.SimpleGraph.Metric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quenell's lower bound on adjacency eigenvalues from the diameter
 
-If every vertex of a finite graph has degree at least `k`, then the graph induced on a ball has a
+If every vertex of a finite graph has degree at least $`k`, then the graph induced on a ball has a
 large top eigenvalue, and a graph of large diameter contains many such balls far apart from each
 other. Together with the bound of adjacency eigenvalues by separated induced subgraphs
-(`SimpleGraph.exists_largestEigenvalue_induce_le_adjEigenvalues_of_separated_sets`) this bounds the
-higher adjacency eigenvalues of graphs of large diameter from below.
+({name}`SimpleGraph.exists_largestEigenvalue_induce_le_adjEigenvalues_of_separated_sets`) this
+bounds the higher adjacency eigenvalues of graphs of large diameter from below.
 
 ## Main results
 
-* `SimpleGraph.lt_largestEigenvalue_induce_ball`: if every vertex of the open ball of radius
-  `r ≥ 2` around `c` has degree at least `k ≥ 1`, the graph induced on this ball has largest
-  adjacency eigenvalue greater than `2 √(k - 1) cos (π / (r + 1))`.
-* `SimpleGraph.lt_adjEigenvalues_of_le_diam`: **Quenell's bound.** If every vertex has degree at
-  least `k`, `1 ≤ i` and `4 i ≤ D = G.diam`, the adjacency eigenvalue of index `i` (the
-  `(i + 1)`-st largest one) is greater than `2 √(k - 1) cos (π / (⌊D / (2 i)⌋ + 1))`.
+* {forward}`SimpleGraph.lt_largestEigenvalue_induce_ball`: if every vertex of the open ball of
+  radius $`r \ge 2` around $`c` has degree at least $`k \ge 1`, the graph induced on this ball has
+  largest adjacency eigenvalue greater than $`2 \sqrt{k - 1} \cos (\pi / (r + 1))`.
+* {forward}`SimpleGraph.lt_adjEigenvalues_of_le_diam`: *Quenell's bound.* If every vertex has degree
+  at least $`k`, $`1 \le i` and $`4 i \le D = \operatorname{diam}(G)`, the adjacency eigenvalue of
+  index $`i` (the $`(i + 1)`-st largest one) is greater than
+  $`2 \sqrt{k - 1} \cos (\pi / (\lfloor D / (2 i)\rfloor + 1))`.
 
 ## Implementation notes
 
-The test vector on the ball around `c` is radial, `x ↦ σ (dist c x)`. The sequence `σ` is the
-radial eigenfunction of the infinite `k`-regular tree for the eigenvalue `μ`: `σ 0 = 1`,
-`k σ 1 = μ` and `(k - 1) σ (j + 2) = μ σ (j + 1) - σ j`. For `μ ≤ k` it decreases as long as it
-stays nonnegative; cut off at its first nonpositive value, it is a nonnegative, antitone sequence
-with `A f ≥ μ f` entrywise, because every vertex at distance `j + 1` from `c` has a neighbour at
-distance `j` and its other neighbours are at distance at most `j + 2`. For
-`μ = 2 √(k - 1) cos θ`, `θ = π / (r + 1)`, the closed form
-`k sin θ (√(k - 1)) ^ j σ j = k sin θ cos (j θ) + (k - 2) cos θ sin (j θ)` shows `σ r < 0`; by
-continuity in `μ` the same holds for some slightly larger `μ`, which gives the strict inequality.
+The test vector on the ball around $`c` is radial, $`x \mapsto \sigma(\operatorname{dist}(c, x))`.
+The sequence $`\sigma` is the radial eigenfunction of the infinite $`k`-regular tree for the
+eigenvalue $`\mu`: $`\sigma 0 = 1`, $`k \sigma 1 = \mu` and
+$`(k - 1) \sigma (j + 2) = \mu \sigma (j + 1) - \sigma j`. For $`\mu \le k` it decreases as long as
+it stays nonnegative; cut off at its first nonpositive value, it is a nonnegative, antitone sequence
+with $`A f \ge \mu f` entrywise, because every vertex at distance $`j + 1` from $`c` has a neighbour
+at distance $`j` and its other neighbours are at distance at most $`j + 2`. For
+$`\mu = 2 \sqrt{k - 1} \cos \theta`, $`\theta = \pi / (r + 1)`, the closed form
+$`k \sin \theta (\sqrt{k - 1})^j \sigma j = k \sin \theta \cos (j \theta) + (k - 2) \cos \theta \sin (j \theta)`
+shows $`\sigma r < 0`; by continuity in $`\mu` the same holds for some slightly larger $`\mu`, which
+gives the strict inequality.
 
-Quenell picks instead the value of `μ` for which the first zero of `σ` is exactly `r`; the
+Quenell picks instead the value of $`\mu` for which the first zero of $`\sigma` is exactly $`r`; the
 continuity argument avoids locating this zero.
 
 ## References
 
-* G. T. Quenell, *Eigenvalue comparisons in graph theory*, Pacific J. Math. 176 (1996),
+* G. T. Quenell, _Eigenvalue comparisons in graph theory_, Pacific J. Math. 176 (1996),
   no. 2, 443–461, Lemmas 4.1–4.3, Theorem 5.2 and Theorem 6.2.
 -/
 
@@ -61,7 +67,7 @@ namespace SimpleGraph
 
 /-! ### The radial sequence -/
 
-/-- The radial eigenfunction of the `k`-regular tree for the eigenvalue `μ`. -/
+/-- The radial eigenfunction of the {lean}`k`-regular tree for the eigenvalue {lean}`μ`. -/
 private noncomputable def treeSeq (k μ : ℝ) : ℕ → ℝ
   | 0 => 1
   | 1 => μ / k
@@ -89,7 +95,7 @@ private theorem continuous_treeSeq (k : ℝ) (j : ℕ) : Continuous fun μ ↦ t
     simp only [treeSeq_add_two]
     exact ((continuous_id.mul ih1).sub ih0).div_const _
 
-/-- For `μ ≤ k` the radial sequence decreases as long as it stays nonnegative. -/
+/-- For $`\mu \le k` the radial sequence decreases as long as it stays nonnegative. -/
 private theorem treeSeq_succ_le {k μ : ℝ} (hk : 1 ≤ k) (hμ : μ ≤ k) {j : ℕ}
     (hpos : ∀ i ≤ j, 0 ≤ treeSeq k μ i) : treeSeq k μ (j + 1) ≤ treeSeq k μ j := by
   induction j with
@@ -105,7 +111,7 @@ private theorem treeSeq_succ_le {k μ : ℝ} (hk : 1 ≤ k) (hμ : μ ≤ k) {j 
     rw [treeSeq_add_two, div_le_iff₀ (by linarith)]
     nlinarith
 
-/-- The closed form of the radial sequence at `μ = 2 √(k - 1) cos θ`. -/
+/-- The closed form of the radial sequence at $`\mu = 2 \sqrt{k - 1} \cos \theta`. -/
 private theorem mul_treeSeq_eq {k : ℝ} (hk : 1 < k) (θ : ℝ) (j : ℕ) :
     k * sin θ * √(k - 1) ^ j * treeSeq k (2 * √(k - 1) * cos θ) j =
       k * sin θ * cos (j * θ) + (k - 2) * cos θ * sin (j * θ) := by
@@ -146,11 +152,11 @@ private theorem mul_treeSeq_eq {k : ℝ} (hk : 1 < k) (θ : ℝ) (j : ℕ) :
 
 variable {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]
 
-/-- A radial test vector bounds the largest eigenvalue of a ball from below. Let `τ` be an
-antitone sequence with `0 < τ 0`, vanishing from index `r` on, such that `μ τ 0 ≤ k τ 1` and
-`μ τ (j + 1) ≤ τ j + (k - 1) τ (j + 2)`. If every vertex of the open ball of radius `r` around `c`
-has degree at least `k`, then `μ` is at most the largest eigenvalue of the graph induced on this
-ball. -/
+/-- A radial test vector bounds the largest eigenvalue of a ball from below. Let {lean}`τ` be an
+antitone sequence with {lean}`0 < τ 0`, vanishing from index {lean}`r` on, such that
+$`\mu \tau 0 \le k \tau 1` and $`\mu \tau (j + 1) \le \tau j + (k - 1) \tau (j + 2)`. If every
+vertex of the open ball of radius {lean}`r` around {lean}`c` has degree at least {lean}`k`, then
+{lean}`μ` is at most the largest eigenvalue of the graph induced on this ball. -/
 private theorem le_largestEigenvalue_induce_ball_of_radial (c : V) {r k : ℕ}
     [DecidablePred (· ∈ G.ball c r)] [Nonempty (G.ball c r)]
     (hdeg : ∀ v ∈ G.ball c r, k ≤ G.degree v) {μ : ℝ} {τ : ℕ → ℝ}
@@ -206,10 +212,10 @@ private theorem le_largestEigenvalue_induce_ball_of_radial (c : V) {r k : ℕ}
   exact G.le_largestEigenvalue_induce_of_smul_le_mulVec _ (c := c) (fun v _ ↦ hf v) hfout
     (by simpa [f] using hτ0) hAf
 
-/-- If `μ ≤ k` and the radial sequence of the `k`-regular tree for `μ` is nonpositive at index
-`r`, then `μ` is at most the largest eigenvalue of the open ball of radius `r`, provided every
-vertex of this ball has degree at least `k ≥ 2`. The test sequence is the radial sequence cut off
-at its first nonpositive value. -/
+/-- If $`\mu \le k` and the radial sequence of the {lean}`k`-regular tree for {lean}`μ` is
+nonpositive at index {lean}`r`, then {lean}`μ` is at most the largest eigenvalue of the open ball of
+radius {lean}`r`, provided every vertex of this ball has degree at least $`k \ge 2`. The test
+sequence is the radial sequence cut off at its first nonpositive value. -/
 private theorem le_largestEigenvalue_induce_ball_of_treeSeq (c : V) {r k : ℕ}
     [DecidablePred (· ∈ G.ball c r)] [Nonempty (G.ball c r)]
     (hdeg : ∀ v ∈ G.ball c r, k ≤ G.degree v) (hk : 2 ≤ k) {μ : ℝ} (hμk : μ ≤ k)
@@ -263,9 +269,10 @@ private theorem le_largestEigenvalue_induce_ball_of_treeSeq (c : V) {r k : ℕ}
     · rw [hτzero (j + 1) hj, mul_zero]
       nlinarith [hτ j, hτ (j + 2)]
 
-/-- **Quenell's bound for balls.** If every vertex of the open ball of radius `r ≥ 2` around `c`
-(the closed ball of radius `r - 1`) has degree at least `k ≥ 1`, then the graph induced on this
-ball has largest adjacency eigenvalue greater than `2 √(k - 1) cos (π / (r + 1))`. -/
+/-- *Quenell's bound for balls.* If every vertex of the open ball of radius $`r \ge 2` around
+{lean}`c` (the closed ball of radius $`r - 1`) has degree at least $`k \ge 1`, then the graph
+induced on this ball has largest adjacency eigenvalue greater than
+$`2 \sqrt{k - 1} \cos (\pi / (r + 1))`. -/
 theorem lt_largestEigenvalue_induce_ball (c : V) {r k : ℕ} (hr : 2 ≤ r) (hk : 1 ≤ k)
     [DecidablePred (· ∈ G.ball c r)] [Nonempty (G.ball c r)]
     (hdeg : ∀ v ∈ G.ball c r, k ≤ G.degree v) :
@@ -317,9 +324,9 @@ theorem lt_largestEigenvalue_induce_ball (c : V) {r k : ℕ} (hr : 2 ≤ r) (hk 
   obtain ⟨μ, ⟨hμr, hμk⟩, hμ⟩ := (hev.and self_mem_nhdsWithin).exists
   exact hμ.trans_le (le_largestEigenvalue_induce_ball_of_treeSeq G c hdeg hk2 hμk.le hμr.le)
 
-/-- **Quenell's bound.** If every vertex has degree at least `k`, `G` has diameter `D` and
-`1 ≤ i` with `4 i ≤ D`, then the adjacency eigenvalue of index `i` (the `(i + 1)`-st largest one)
-exceeds `2 √(k - 1) cos (π / (⌊D / (2 i)⌋ + 1))`. -/
+/-- *Quenell's bound.* If every vertex has degree at least {lean}`k`, {lean}`G` has diameter $`D`
+and $`1 \le i` with $`4 i \le D`, then the adjacency eigenvalue of index {lean}`i` (the
+$`(i + 1)`-st largest one) exceeds $`2 \sqrt{k - 1} \cos (\pi / (\lfloor D / (2 i)\rfloor + 1))`. -/
 theorem lt_adjEigenvalues_of_le_diam {k : ℕ} (hdeg : ∀ v, k ≤ G.degree v)
     (i : Fin (Fintype.card V)) (hi : 1 ≤ (i : ℕ)) (hD : 4 * (i : ℕ) ≤ G.diam) :
     2 * √((k : ℝ) - 1) * cos (π / ((G.diam / (2 * (i : ℕ)) : ℕ) + 1)) <

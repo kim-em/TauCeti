@@ -8,42 +8,48 @@ module
 public import Mathlib.Algebra.Order.Hom.Monoid
 public import TauCeti.Combinatorics.Network.AugmentingPath
 public import TauCeti.Combinatorics.Network.Shift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Change of coefficients for networks and flows
 
-An order-preserving additive group homomorphism `φ : K →+o L` carries the finite-bound flow
-theory over `K` to the one over `L`: apply `φ` to every bound and to the value of an assignment
-on every arrow, written `Assignment.map`. Additivity makes `φ` commute with arrow sums, excess,
-cut bounds, residual capacities and residual updates, and monotonicity preserves feasibility.
-So a bounded `s`–`t` assignment or an ordinary flow over `K` becomes one over `L`, whose value
-is the image of the original value. An assignment with prescribed excess, or with excess in
-prescribed vertex intervals, becomes one for the mapped prescriptions. The standard examples are
-the embeddings `ℤ → ℚ → ℝ`, which turn integral flows into rational and real ones.
+An order-preserving additive group homomorphism $`\varphi` from $`K` to $`L` carries the
+finite-bound flow theory over $`K` to the one over $`L`: apply $`\varphi` to every bound and to the
+value of an assignment on every arrow, written
+{name (full := TauCeti.Assignment.map)}`Assignment.map`. Additivity makes $`\varphi` commute with
+arrow sums, excess, cut bounds, residual capacities and residual updates, and monotonicity preserves
+feasibility. So a bounded $`s`–$`t` assignment or an ordinary flow over $`K` becomes one over $`L`,
+whose value is the image of the original value. An assignment with prescribed excess, or with excess
+in prescribed vertex intervals, becomes one for the mapped prescriptions. The standard examples are
+the embeddings $`\mathbb{Z} \to \mathbb{Q} \to \mathbb{R}`, which turn integral flows into rational
+and real ones.
 
-Every such `φ` preserves maximality, whether or not it is injective: between distinct terminals,
-a maximum assignment attains the cut bound of some cut, `φ` carries this equality to `L`, and
-weak duality over `L` makes the image maximum. A strictly monotone `φ` also reflects maximality,
-since it preserves and reflects positivity of residual capacities, and hence the existence of
-augmenting walks.
+Every such $`\varphi` preserves maximality, whether or not it is injective: between distinct
+terminals, a maximum assignment attains the cut bound of some cut, $`\varphi` carries this equality
+to $`L`, and weak duality over $`L` makes the image maximum. A strictly monotone $`\varphi` also
+reflects maximality, since it preserves and reflects positivity of residual capacities, and hence
+the existence of augmenting walks.
 
 ## Main definitions
 
-* `TauCeti.Network.map N φ hφ`: the network with the same arrows as `N` and bounds mapped by a
-  monotone function `φ`.
-* `TauCeti.BoundedFlow.map φ f` and `TauCeti.Flow.map φ f`: a bounded `s`–`t` assignment or an
-  ordinary flow with its coefficients changed along `φ : K →+o L`.
-* `TauCeti.ExcessFlow.map φ f` and `TauCeti.ExcessIntervalFlow.map φ f`: a prescribed-excess or
-  interval-excess assignment with its coefficients changed along `φ : K →+o L`.
+* {forward}`TauCeti.Network.map`: the network with the same arrows as $`N` and bounds mapped by a
+  monotone function $`\varphi`.
+* {forward}`TauCeti.BoundedFlow.map` and {forward}`TauCeti.Flow.map`: a bounded $`s`–$`t`
+  assignment or an ordinary flow with its coefficients changed along $`\varphi` from $`K` to $`L`.
+* {forward}`TauCeti.ExcessFlow.map` and {forward}`TauCeti.ExcessIntervalFlow.map`: a
+  prescribed-excess or interval-excess assignment with its coefficients changed along $`\varphi`
+  from $`K` to $`L`.
 
 ## Main results
 
-* `TauCeti.BoundedFlow.val_map` and `TauCeti.Flow.val_map`: the value of the image is the image
-  of the value.
-* `TauCeti.BoundedFlow.IsMaximum.map` and `TauCeti.Flow.IsMaximum.map`: maximum assignments and
-  flows stay maximum after any change of coefficients.
-* `TauCeti.BoundedFlow.isMaximum_map_iff` and `TauCeti.Flow.isMaximum_map_iff`: strictly monotone
-  coefficient maps also reflect maximality.
+* {forward}`TauCeti.BoundedFlow.val_map` and {forward}`TauCeti.Flow.val_map`: the value of the image
+  is the image of the value.
+* {forward}`TauCeti.BoundedFlow.IsMaximum.map` and {forward}`TauCeti.Flow.IsMaximum.map`: maximum
+  assignments and flows stay maximum after any change of coefficients.
+* {forward}`TauCeti.BoundedFlow.isMaximum_map_iff` and {forward}`TauCeti.Flow.isMaximum_map_iff`:
+  strictly monotone coefficient maps also reflect maximality.
 -/
 
 public section
@@ -60,7 +66,8 @@ namespace Network
 
 variable [Preorder K] [Preorder L]
 
-/-- The network with the same arrows as `N` and both bounds mapped by a monotone function `φ`.
+/-- The network with the same arrows as {lean}`N` and both bounds mapped by a monotone function
+{lean}`φ`.
 
 This definition is exposed because its arrow family must reduce when assignments on the resulting
 network are elaborated. -/
@@ -117,8 +124,8 @@ section Preorder
 
 variable [Preorder K] [Preorder L] {lo hi : Assignment Q K}
 
-/-- The bounded `s`–`t` assignment for the mapped bounds obtained by applying `φ` to the value on
-every arrow. -/
+/-- The bounded {lean}`s`–{lean}`t` assignment for the mapped bounds obtained by applying {lean}`φ`
+to the value on every arrow. -/
 def map (φ : K →+o L) (f : BoundedFlow lo hi s t) : BoundedFlow (lo.map φ) (hi.map φ) s t where
   toFun := f.toFun.map φ
   mem_Icc := Assignment.map_mem_Icc (OrderHomClass.mono φ) f.mem_Icc
@@ -149,16 +156,16 @@ end Preorder
 
 variable [LinearOrder K] [IsOrderedAddMonoid K] {lo hi : Assignment Q K}
 
-/-- **Maximality under change of coefficients.** The image of a maximum bounded `s`–`t` assignment
-between distinct terminals under an order-preserving additive map is maximum. -/
+/-- *Maximality under change of coefficients.* The image of a maximum bounded {lean}`s`–{lean}`t`
+assignment between distinct terminals under an order-preserving additive map is maximum. -/
 theorem IsMaximum.map [PartialOrder L] [IsOrderedAddMonoid L] (hst : s ≠ t) (φ : K →+o L)
     {f : BoundedFlow lo hi s t} (hf : f.IsMaximum) : (f.map φ).IsMaximum := by
   classical
   obtain ⟨S, hs, ht, h⟩ := hf.exists_val_eq_cutBound hst
   exact (f.map φ).isMaximum_of_val_eq_cutBound hs ht (by rw [val_map, h, map_cutBound])
 
-/-- A strictly monotone additive map preserves and reflects maximality of bounded `s`–`t`
-assignments between distinct terminals. -/
+/-- A strictly monotone additive map preserves and reflects maximality of bounded
+{lean}`s`–{lean}`t` assignments between distinct terminals. -/
 theorem isMaximum_map_iff [LinearOrder L] [IsOrderedAddMonoid L] (hst : s ≠ t) {φ : K →+o L}
     (hφ : StrictMono φ) {f : BoundedFlow lo hi s t} : (f.map φ).IsMaximum ↔ f.IsMaximum := by
   rw [isMaximum_iff_not_positiveReachable hst, isMaximum_iff_not_positiveReachable hst,
@@ -173,8 +180,8 @@ section Preorder
 
 variable [Preorder K] [Preorder L] {cap : Assignment Q K}
 
-/-- The ordinary `s`–`t` flow for the mapped capacities obtained by applying `φ` to the value on
-every arrow. -/
+/-- The ordinary {lean}`s`–{lean}`t` flow for the mapped capacities obtained by applying {lean}`φ`
+to the value on every arrow. -/
 def map (φ : K →+o L) (f : Flow cap s t) : Flow (cap.map φ) s t where
   toFun := f.toFun.map φ
   mem_Icc := by
@@ -205,8 +212,8 @@ end Preorder
 
 variable [LinearOrder K] [IsOrderedAddMonoid K] {cap : Assignment Q K}
 
-/-- **Maximality under change of coefficients.** The image of a maximum ordinary `s`–`t` flow
-between distinct terminals under an order-preserving additive map is maximum. -/
+/-- *Maximality under change of coefficients.* The image of a maximum ordinary {lean}`s`–{lean}`t`
+flow between distinct terminals under an order-preserving additive map is maximum. -/
 theorem IsMaximum.map [PartialOrder L] [IsOrderedAddMonoid L] (hst : s ≠ t) (φ : K →+o L)
     {f : Flow cap s t} (hf : f.IsMaximum) : (f.map φ).IsMaximum := by
   classical
@@ -215,8 +222,8 @@ theorem IsMaximum.map [PartialOrder L] [IsOrderedAddMonoid L] (hst : s ≠ t) (�
   rw [val_map, h, map_arrowSum]
   exact g.val_le_arrowSum hs ht
 
-/-- A strictly monotone additive map preserves and reflects maximality of ordinary `s`–`t` flows
-between distinct terminals. -/
+/-- A strictly monotone additive map preserves and reflects maximality of ordinary
+{lean}`s`–{lean}`t` flows between distinct terminals. -/
 theorem isMaximum_map_iff [LinearOrder L] [IsOrderedAddMonoid L] (hst : s ≠ t) {φ : K →+o L}
     (hφ : StrictMono φ) {f : Flow cap s t} : (f.map φ).IsMaximum ↔ f.IsMaximum := by
   rw [isMaximum_iff_not_positiveReachable hst, isMaximum_iff_not_positiveReachable hst,
@@ -235,8 +242,8 @@ namespace ExcessFlow
 
 variable {b : V → K}
 
-/-- The assignment for the mapped bounds and the mapped prescribed excess obtained by applying `φ`
-to the value on every arrow. -/
+/-- The assignment for the mapped bounds and the mapped prescribed excess obtained by applying
+{lean}`φ` to the value on every arrow. -/
 def map (φ : K →+o L) (f : ExcessFlow lo hi b) : ExcessFlow (lo.map φ) (hi.map φ) (φ ∘ b) :=
   ⟨f.val.map φ, Assignment.map_mem_Icc (OrderHomClass.mono φ) f.mem_Icc,
     funext fun v ↦ by rw [← map_excessAt, f.excessAt_eq, Function.comp_apply]⟩
@@ -259,8 +266,8 @@ namespace ExcessIntervalFlow
 
 variable {a b : V → K}
 
-/-- The assignment for the mapped arrow and vertex bounds obtained by applying `φ` to the value on
-every arrow. -/
+/-- The assignment for the mapped arrow and vertex bounds obtained by applying {lean}`φ` to the
+value on every arrow. -/
 def map (φ : K →+o L) (f : ExcessIntervalFlow lo hi a b) :
     ExcessIntervalFlow (lo.map φ) (hi.map φ) (φ ∘ a) (φ ∘ b) :=
   ⟨f.val.map φ, Assignment.map_mem_Icc (OrderHomClass.mono φ) f.mem_Icc,

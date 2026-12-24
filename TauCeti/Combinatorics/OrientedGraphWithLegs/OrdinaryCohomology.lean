@@ -7,17 +7,24 @@ module
 
 public import Mathlib.LinearAlgebra.Quotient.Basic
 public import TauCeti.Combinatorics.OrientedGraphWithLegs.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ordinary cohomology of oriented graphs with legs
 
-The ordinary cochains of an `OrientedGraphWithLegs` are all functions on the vertices or on the
-relatively compact edges. The `OrientedGraphWithLegs.coboundary` uses `LinearMap.funLeft` to take
-the difference of the two endpoint evaluations. Its kernel is `OrientedGraphWithLegs.H0`, and the
-quotient by its range is `OrientedGraphWithLegs.H1`. Neither construction requires local finiteness.
-The coboundary commutes with additive maps of coefficients (`OrientedGraphWithLegs.coboundary_map`).
+The ordinary cochains of an
+{forward_lean (ns := TauCeti.OrientedGraphWithLegs)}`OrientedGraphWithLegs` are all functions on the
+vertices or on the relatively compact edges. The
+{forward (full := TauCeti.OrientedGraphWithLegs.coboundary)}`OrientedGraphWithLegs.coboundary` uses
+{name}`LinearMap.funLeft` to take the difference of the two endpoint evaluations. Its kernel is
+{forward (full := TauCeti.OrientedGraphWithLegs.H0)}`OrientedGraphWithLegs.H0`, and the quotient by
+its range is {forward (full := TauCeti.OrientedGraphWithLegs.H1)}`OrientedGraphWithLegs.H1`. Neither
+construction requires local finiteness. The coboundary commutes with additive maps of coefficients
+({forward (full := TauCeti.OrientedGraphWithLegs.coboundary_map)}`OrientedGraphWithLegs.coboundary_map`).
 
-See Colmez, Dospinescu and Nizioł, *Cohomologie des courbes analytiques p-adiques*, §§1.1–1.2.
+See Colmez, Dospinescu and Nizioł, _Cohomologie des courbes analytiques p-adiques_, §§1.1–1.2.
 -/
 
 public section
@@ -32,21 +39,22 @@ section
 
 variable (R M : Type*) [Semiring R] [AddCommGroup M] [Module R M]
 
-/-- The ordinary coboundary on `M`-valued vertex cochains takes the value at the end of each
+/-- The ordinary coboundary on {lean}`M`-valued vertex cochains takes the value at the end of each
 relatively compact edge minus the value at its origin. -/
 def coboundary : (G.Vertex → M) →ₗ[R] (G.compactEdges → M) :=
   LinearMap.funLeft R M G.tgt - LinearMap.funLeft R M G.src
 
-/-- On a relatively compact edge `e`, the coboundary of `c` is `c (G.tgt e) - c (G.src e)`. -/
+/-- On a relatively compact edge {lean}`e`, the coboundary of {lean}`c` is
+{lean}`c (G.tgt e) - c (G.src e)`. -/
 @[simp]
 theorem coboundary_apply (c : G.Vertex → M) (e : G.compactEdges) :
     G.coboundary R M c e = c (G.tgt e) - c (G.src e) := by
   rfl
 
-/-- Degree-zero cohomology with coefficients in `M` is the kernel of the coboundary. -/
+/-- Degree-zero cohomology with coefficients in {lean}`M` is the kernel of the coboundary. -/
 abbrev H0 := LinearMap.ker (G.coboundary R M)
 
-/-- A vertex cochain lies in `H0` exactly when it has equal values at the endpoints of
+/-- A vertex cochain lies in {name}`H0` exactly when it has equal values at the endpoints of
 every relatively compact edge. -/
 @[simp high]
 theorem mem_H0_iff {c : G.Vertex → M} :
@@ -81,12 +89,12 @@ section
 
 variable (R M : Type*) [Ring R] [AddCommGroup M] [Module R M]
 
-/-- Degree-one cohomology with coefficients in `M` is the module of cochains on the relatively
+/-- Degree-one cohomology with coefficients in {lean}`M` is the module of cochains on the relatively
 compact edges modulo the range of the coboundary. -/
 abbrev H1 : Type _ :=
   (G.compactEdges → M) ⧸ (G.coboundary R M).range
 
-/-- A cochain represents zero in `H1` exactly when it is the difference of the values of a
+/-- A cochain represents zero in {name}`H1` exactly when it is the difference of the values of a
 vertex potential at the endpoints of every relatively compact edge. -/
 theorem mk_eq_zero_iff {c : G.compactEdges → M} :
     Submodule.Quotient.mk c = (0 : G.H1 R M) ↔

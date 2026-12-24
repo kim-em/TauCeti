@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Combinatorics.Network.MinimumCut.Basic
 
+set_option doc.verso true
+
 /-!
 # Symmetric terminal cuts
 
@@ -67,8 +69,9 @@ theorem pairMinimumValue_comm [Fintype V] [DecidableEq V] [Zero K] [LinearOrder 
   rw [pairMinimumValue_of_ne f hst, pairMinimumValue_of_ne f hst.symm]
   exact minimumValue_comm hf _
 
-/-- If `S` is a minimum `y`–`r` cut avoiding `x`, and some minimum `r`–`x` cut avoids `y`, then
-`S` is also a minimum `y`–`x` cut for a symmetric set function. -/
+/-- If {lean}`S` is a minimum {lean}`y`–{lean}`r` cut avoiding {lean}`x`, and some minimum
+{lean}`r`–{lean}`x` cut avoids {lean}`y`, then {lean}`S` is also a minimum {lean}`y`–{lean}`x` cut
+for a symmetric set function. -/
 theorem IsMinimum.reattach [Fintype V] [DecidableEq V] [Zero K] [LinearOrder K]
     {f : Finset V → K} (hf : ∀ S, f Sᶜ = f S) {S X : Finset V} {r x y : V}
     (hS : IsMinimum f {y} {r} S) (hX : IsMinimum f {r} {x} X) (hyX : y ∉ X) (hxS : x ∉ S) :

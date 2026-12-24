@@ -7,23 +7,32 @@ module
 
 public import Mathlib.Order.Filter.TendstoCofinite
 public import TauCeti.Combinatorics.OrientedGraphWithLegs.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Morphisms of oriented graphs with legs
 
-A morphism `f : G.Hom G'` of oriented graphs with legs maps vertices to vertices and edges to
-edges so that the optional origin and end of every edge are carried to those of its image
-(`Hom.map_src?`, `Hom.map_tgt?`). Equivalently, it sends relatively compact edges to relatively
-compact edges compatibly with origins and ends (`Hom.src_compactEdge`, `Hom.tgt_compactEdge`), and
-legs to legs with the same kind of recorded endpoint (`Hom.legEndpoint_leg`). These are the
-morphisms along which the cohomology of graphs with legs is functorial.
+A morphism {forward_lean (ns := TauCeti)}`∀ {G G' : OrientedGraphWithLegs} (f : G.Hom G'), True` of
+oriented graphs with legs maps vertices to vertices and edges to edges so that the optional origin
+and end of every edge are carried to those of its image
+({forward (full := TauCeti.OrientedGraphWithLegs.Hom.map_src?)}`Hom.map_src?`,
+{forward (full := TauCeti.OrientedGraphWithLegs.Hom.map_tgt?)}`Hom.map_tgt?`). Equivalently, it
+sends relatively compact edges to relatively compact edges compatibly with origins and ends
+({forward (full := TauCeti.OrientedGraphWithLegs.Hom.src_compactEdge)}`Hom.src_compactEdge`,
+{forward (full := TauCeti.OrientedGraphWithLegs.Hom.tgt_compactEdge)}`Hom.tgt_compactEdge`), and
+legs to legs with the same kind of recorded endpoint
+({forward (full := TauCeti.OrientedGraphWithLegs.Hom.legEndpoint_leg)}`Hom.legEndpoint_leg`). These
+are the morphisms along which the cohomology of graphs with legs is functorial.
 
-A morphism is proper (`Hom.IsProper`) when every vertex and every edge has finitely many
-preimages. Compactly supported cochains pull back only along proper morphisms: the line with
-vertices `ℤ` maps onto the graph with one vertex and one loop, and the pullback of the cochain
-supported at the vertex is the constant function `1` on `ℤ`.
+A morphism is proper ({forward (full := TauCeti.OrientedGraphWithLegs.Hom.IsProper)}`Hom.IsProper`)
+when every vertex and every edge has finitely many preimages. Compactly supported cochains pull back
+only along proper morphisms: the line with vertices $`\mathbb{Z}` maps onto the graph with one
+vertex and one loop, and the pullback of the cochain supported at the vertex is the constant
+function $`1` on $`\mathbb{Z}`.
 
-See Colmez, Dospinescu and Nizioł, *Cohomologie des courbes analytiques p-adiques*, §1.2.
+See Colmez, Dospinescu and Nizioł, _Cohomologie des courbes analytiques p-adiques_, §1.2.
 -/
 
 public section
@@ -34,7 +43,7 @@ universe u₁ v₁ u₂ v₂ u₃ v₃
 
 /-- A morphism of oriented graphs with legs: maps on vertices and on edges carrying the optional
 origin and end of each edge to the optional origin and end of its image. Relatively compact edges
-go to relatively compact edges and legs to legs (`Hom.mem_compactEdges_iff`). -/
+go to relatively compact edges and legs to legs ({forward}`Hom.mem_compactEdges_iff`). -/
 @[ext]
 structure Hom (G : OrientedGraphWithLegs.{u₁, v₁}) (G' : OrientedGraphWithLegs.{u₂, v₂}) where
   /-- The map on vertices. -/

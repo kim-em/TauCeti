@@ -8,57 +8,63 @@ module
 public import TauCeti.Combinatorics.Hypergraph.Polyad.Density
 public import TauCeti.Combinatorics.Hypergraph.Polyad.Subpolyad
 import Mathlib.Tactic.Linarith
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Top regularity over polyads
 
-A coloring `H` of the unordered triples is `(δ, r)`-top-regular over a polyad `P` when, for every
-top color `c` and every union of at most `r` subpolyads of `P` carrying at least a `δ`-fraction of
-the support of `P`, the relative density of `c` on that union is within `δ` of its relative density
-over `P`. Subpolyads select arbitrary subgraphs of the three pair graphs of `P`, so this is the
-rank-`r` test surface of Rödl–Schacht and Nagle–Rödl–Schacht; rank one is the disc-regular case.
-Each top color is controlled separately.
+A coloring $`H` of the unordered triples is $`(\delta, r)`-top-regular over a polyad $`P` when, for
+every top color $`c` and every union of at most $`r` subpolyads of $`P` carrying at least a
+$`\delta`-fraction of the support of $`P`, the relative density of $`c` on that union is within
+$`\delta` of its relative density over $`P`. Subpolyads select arbitrary subgraphs of the three pair
+graphs of $`P`, so this is the rank-$`r` test surface of Rödl–Schacht and Nagle–Rödl–Schacht; rank
+one is the disc-regular case. Each top color is controlled separately.
 
-The weaker vertex-box condition `IsVertexBoxRegularOverPolyad` only tests restrictions of the
-three vertex cells, keeping the full pair graphs. It follows from top regularity at any positive
-rank.
+The weaker vertex-box condition
+{forward (full := TauCeti.Colored3Graph.IsVertexBoxRegularOverPolyad)}`IsVertexBoxRegularOverPolyad`
+only tests restrictions of the three vertex cells, keeping the full pair graphs. It follows from top
+regularity at any positive rank.
 
-Top regularity passes to smaller polyads. If the three pair graphs of a polyad `P'`, possibly over
-another skeleton such as a refinement of the skeleton of `P`, lie in those of `P`, then every
-subpolyad of `P'` is a subpolyad of `P` with the same support. Hence a large `P'` inherits the
-relative densities of `P` up to `δ`, and the slicing lemma makes `H` top-regular over `P'` with a
-parameter worsened by a factor depending only on the relative size of `P'`.
+Top regularity passes to smaller polyads. If the three pair graphs of a polyad $`P'`, possibly over
+another skeleton such as a refinement of the skeleton of $`P`, lie in those of $`P`, then every
+subpolyad of $`P'` is a subpolyad of $`P` with the same support. Hence a large $`P'` inherits the
+relative densities of $`P` up to $`\delta`, and the slicing lemma makes $`H` top-regular over $`P'`
+with a parameter worsened by a factor depending only on the relative size of $`P'`.
 
 ## Main definitions
 
-* `TauCeti.Colored3Graph.IsTopRegularOverPolyad`: `(δ, r)`-regularity over a polyad.
-* `TauCeti.Colored3Graph.IsVertexBoxRegularOverPolyad`: regularity on vertex-box restrictions.
+* {forward}`TauCeti.Colored3Graph.IsTopRegularOverPolyad`: $`(\delta, r)`-regularity over a polyad.
+* {forward}`TauCeti.Colored3Graph.IsVertexBoxRegularOverPolyad`: regularity on vertex-box
+  restrictions.
 
 ## Main results
 
-* `TauCeti.Colored3Graph.IsTopRegularOverPolyad.abs_relDensityOn_sub_le`: the test applies to
-  every family of at most `r` subpolyads, indexed by any finite type.
-* `Colored3Graph.IsTopRegularOverPolyad.abs_relDensityOn_unionSupport_sub_mul_card_le_of_card_le`:
+* {forward}`TauCeti.Colored3Graph.IsTopRegularOverPolyad.abs_relDensityOn_sub_le`: the test applies
+  to every family of at most $`r` subpolyads, indexed by any finite type.
+* {forward (full := TauCeti.Colored3Graph.IsTopRegularOverPolyad.abs_relDensityOn_unionSupport_sub_mul_card_le_of_card_le)}`Colored3Graph.IsTopRegularOverPolyad.abs_relDensityOn_unionSupport_sub_mul_card_le_of_card_le`:
   the count-scaled form of the test, valid also below the size threshold.
-* `TauCeti.Colored3Graph.IsTopRegularOverPolyad.of_rank_le`: regularity at a higher rank implies
-  regularity at every lower rank.
-* `TauCeti.Colored3Graph.isTopRegularOverPolyad_one_iff`: at rank one the condition tests single
-  subpolyads.
-* `TauCeti.Colored3Graph.IsTopRegularOverPolyad.nonneg`: the parameter of a top-regular coloring
-  is nonnegative.
-* `TauCeti.Colored3Graph.isTopRegularOverPolyad_of_abs_relDensityOn_sub_mul_card_le`: common
-  count-to-density reduction for `(δ, r)`-top regularity from a count-scaled discrepancy budget.
-* `TauCeti.Colored3Graph.IsTopRegularOverPolyad.abs_relativeDensity_sub_le`: a large polyad with
-  smaller pair graphs inherits the relative densities up to `δ`.
-* `TauCeti.Colored3Graph.IsTopRegularOverPolyad.of_pairSupport_subset`: the slicing lemma; top
-  regularity passes to every polyad with smaller pair graphs and at least an `α`-fraction of the
-  support, with parameter `max (2δ) (δ / α)`.
-* `TauCeti.Colored3Graph.IsTopRegularOverPolyad.isVertexBoxRegularOverPolyad`: top regularity at a
-  positive rank implies vertex-box regularity.
-* `TauCeti.Colored3Graph.isTopRegularOverPolyad_const`: a constant coloring is top-regular over
-  every polyad, at every rank and every positive parameter.
-* `TauCeti.Colored3Graph.isTopRegularOverPolyad_of_card_support_le_one`: every coloring is
-  top-regular over any polyad of support cardinality at most `1`, at every rank and positive
+* {forward}`TauCeti.Colored3Graph.IsTopRegularOverPolyad.of_rank_le`: regularity at a higher rank
+  implies regularity at every lower rank.
+* {forward}`TauCeti.Colored3Graph.isTopRegularOverPolyad_one_iff`: at rank one the condition tests
+  single subpolyads.
+* {forward}`TauCeti.Colored3Graph.IsTopRegularOverPolyad.nonneg`: the parameter of a top-regular
+  coloring is nonnegative.
+* {forward}`TauCeti.Colored3Graph.isTopRegularOverPolyad_of_abs_relDensityOn_sub_mul_card_le`:
+  common count-to-density reduction for $`(\delta, r)`-top regularity from a count-scaled
+  discrepancy budget.
+* {forward}`TauCeti.Colored3Graph.IsTopRegularOverPolyad.abs_relativeDensity_sub_le`: a large polyad
+  with smaller pair graphs inherits the relative densities up to $`\delta`.
+* {forward}`TauCeti.Colored3Graph.IsTopRegularOverPolyad.of_pairSupport_subset`: the slicing lemma;
+  top regularity passes to every polyad with smaller pair graphs and at least an $`\alpha`-fraction
+  of the support, with parameter $`\max (2\delta) (\delta / \alpha)`.
+* {forward}`TauCeti.Colored3Graph.IsTopRegularOverPolyad.isVertexBoxRegularOverPolyad`: top
+  regularity at a positive rank implies vertex-box regularity.
+* {forward}`TauCeti.Colored3Graph.isTopRegularOverPolyad_const`: a constant coloring is top-regular
+  over every polyad, at every rank and every positive parameter.
+* {forward}`TauCeti.Colored3Graph.isTopRegularOverPolyad_of_card_support_le_one`: every coloring is
+  top-regular over any polyad of support cardinality at most $`1`, at every rank and positive
   parameter.
 
 ## References
@@ -66,9 +72,9 @@ parameter worsened by a factor depending only on the relative size of `P'`.
 * J. Komlós and M. Simonovits, *Szemerédi's regularity lemma and its applications in graph
   theory*, in Combinatorics, Paul Erdős is Eighty, Vol. 2 (1996), Fact 1.5 (the graph slicing
   lemma, whose argument the hypergraph slicing lemma follows).
-* V. Rödl and M. Schacht, *Regular partitions of hypergraphs: regularity lemmas*,
+* V. Rödl and M. Schacht, _Regular partitions of hypergraphs: regularity lemmas_,
   Combin. Probab. Comput. 16 (2007).
-* B. Nagle, V. Rödl and M. Schacht, *The counting lemma for regular k-uniform hypergraphs*,
+* B. Nagle, V. Rödl and M. Schacht, _The counting lemma for regular k-uniform hypergraphs_,
   Random Structures Algorithms 28 (2006).
 -/
 
@@ -87,25 +93,25 @@ open Subpolyad3
 variable [DecidableEq κ] {H : Colored3Graph κ V} {δ δ' : ℝ} {r r' : ℕ}
 
 variable (H P) in
-/-- `H` is `(δ, r)`-top-regular over the polyad `P` when, for every top color `c` and every
-family of `r` subpolyads of `P` whose union support has at least `δ` times the size of the
-support of `P`, the relative density of `c` on that union is within `δ` of the relative density
-of `c` over `P`. Members of the family may repeat, so this tests unions of at most `r`
-subpolyads. -/
+/-- {lean}`H` is $`(\delta, r)`-top-regular over the polyad {lean}`P` when, for every top color $`c`
+and every family of {lean}`r` subpolyads of {lean}`P` whose union support has at least {lean}`δ`
+times the size of the support of {lean}`P`, the relative density of $`c` on that union is within
+{lean}`δ` of the relative density of $`c` over {lean}`P`. Members of the family may repeat, so this
+tests unions of at most {lean}`r` subpolyads. -/
 def IsTopRegularOverPolyad (δ : ℝ) (r : ℕ) : Prop :=
   ∀ (c : κ) (Q : Fin r → Subpolyad3 P), δ * #P.support ≤ #(unionSupport Q) →
     |(H.relDensityOn c (unionSupport Q) : ℝ) - H.relativeDensity c P| ≤ δ
 
-/-- Unfolded form of `Colored3Graph.IsTopRegularOverPolyad`. -/
+/-- Unfolded form of {name}`Colored3Graph.IsTopRegularOverPolyad`. -/
 theorem isTopRegularOverPolyad_iff : H.IsTopRegularOverPolyad P δ r ↔
     ∀ (c : κ) (Q : Fin r → Subpolyad3 P), δ * #P.support ≤ #(unionSupport Q) →
       |(H.relDensityOn c (unionSupport Q) : ℝ) - H.relativeDensity c P| ≤ δ :=
   Iff.rfl
 
 variable (H r) in
-/-- Every polyad over `S` that is not `(δ, r)`-top-regular has `r` subpolyads whose union carries
-at least a `δ`-proportion of its support and whose relative density in some top color deviates
-from that of the polyad by at least `δ`. -/
+/-- Every polyad over {lean}`S` that is not $`(\delta, r)`-top-regular has {lean}`r` subpolyads
+whose union carries at least a {lean}`δ`-proportion of its support and whose relative density in
+some top color deviates from that of the polyad by at least {lean}`δ`. -/
 theorem exists_subpolyads_witnessing_irregularity (S : PairSkeleton3 κ₂ V) :
     ∃ Q : (P : Polyad3 S) → Fin r → Subpolyad3 P, ∀ P : Polyad3 S,
       ¬H.IsTopRegularOverPolyad P δ r → ∃ c,
@@ -123,8 +129,8 @@ theorem exists_subpolyads_witnessing_irregularity (S : PairSkeleton3 κ₂ V) :
   choose Q hQ using hw
   exact ⟨Q, hQ⟩
 
-/-- **The rank-`r` test.** A `(δ, r)`-top-regular coloring passes the test on the union of any
-family of at most `r` subpolyads, indexed by an arbitrary finite type. -/
+/-- *The rank-{lean}`r` test.* A $`(\delta, r)`-top-regular coloring passes the test on the union of
+any family of at most {lean}`r` subpolyads, indexed by an arbitrary finite type. -/
 theorem IsTopRegularOverPolyad.abs_relDensityOn_sub_le (h : H.IsTopRegularOverPolyad P δ r)
     (c : κ) {ι : Type*} [Fintype ι] (hι : Fintype.card ι ≤ r) (Q : ι → Subpolyad3 P)
     (hQ : δ * #P.support ≤ #(unionSupport Q)) :
@@ -153,7 +159,8 @@ theorem isTopRegularOverPolyad_one_iff : H.IsTopRegularOverPolyad P δ 1 ↔
     exact h c _ hQ
 
 variable (H P r) in
-/-- Every coloring is top-regular once `1 ≤ δ`, since relative densities lie in `[0, 1]`. -/
+/-- Every coloring is top-regular once $`1 \le \delta`, since relative densities lie in $`[0, 1]`.
+-/
 theorem isTopRegularOverPolyad_of_one_le (hδ : 1 ≤ δ) : H.IsTopRegularOverPolyad P δ r := by
   intro c Q _
   exact (H.abs_relDensityOn_sub_le_one c _ (mod_cast H.relativeDensity_nonneg c P)
@@ -169,9 +176,9 @@ theorem IsTopRegularOverPolyad.nonneg [Nonempty κ] (h : H.IsTopRegularOverPolya
   exact (abs_nonneg _).not_gt ((h (Classical.arbitrary κ) _ hQ).trans_lt hδ)
 
 variable (H P r) in
-/-- Every coloring is `(δ, r)`-top-regular over any polyad whose support has cardinality at most
-`1`, for every positive parameter `δ` and every rank `r`: any nonempty subpolyad union equals the
-whole support. -/
+/-- Every coloring is $`(\delta, r)`-top-regular over any polyad whose support has cardinality at
+most $`1`, for every positive parameter {lean}`δ` and every rank {lean}`r`: any nonempty subpolyad
+union equals the whole support. -/
 theorem isTopRegularOverPolyad_of_card_support_le_one (hP : #P.support ≤ 1) (hδ : 0 < δ) :
     H.IsTopRegularOverPolyad P δ r := by
   intro c Q hQ
@@ -188,10 +195,11 @@ theorem isTopRegularOverPolyad_of_card_support_le_one (hP : #P.support ≤ 1) (h
     exact hδ.le
 
 variable (H) in
-/-- **Count-to-density reduction for top regularity.** If `0 < δ`, `ε ≤ δ²`, and whenever `δ < 1`
-and `P.support.Nonempty` the count-scaled discrepancy of each top color `c` on `unionSupport U` is
-at most `ε * #P.support` for every family of `r` subpolyads of `P` whose union support has
-cardinality at least `δ * #P.support`, then `H` is `(δ, r)`-top-regular over `P`. -/
+/-- *Count-to-density reduction for top regularity.* If $`0 < \delta`, $`\varepsilon \le \delta^2`,
+and whenever $`\delta < 1` and {lean}`P.support.Nonempty` the count-scaled discrepancy of each top
+color {lean}`c` on $`\operatorname{unionSupport}(U)` is at most {lean}`ε * #P.support` for every
+family of {lean}`r` subpolyads of {lean}`P` whose union support has cardinality at least
+{lean}`δ * #P.support`, then {lean}`H` is $`(\delta, r)`-top-regular over {lean}`P`. -/
 theorem isTopRegularOverPolyad_of_abs_relDensityOn_sub_mul_card_le {ε : ℝ}
     (hδ : 0 < δ) (hεδ : ε ≤ δ ^ 2)
     (hcount : δ < 1 → P.support.Nonempty → ∀ (c : κ) (U : Fin r → Subpolyad3 P),
@@ -216,9 +224,10 @@ theorem isTopRegularOverPolyad_of_abs_relDensityOn_sub_mul_card_le {ε : ℝ}
     _ = δ * (δ * #P.support) := by rw [sq, mul_assoc]
     _ ≤ δ * #W := mul_le_mul_of_nonneg_left hU hδ.le
 
-/-- **Count-scaled rank-`r` test.** A `(δ, r)`-top-regular coloring bounds the count-scaled
-discrepancy of each top color on the union of any family of at most `r` subpolyads by `δ |P|`.
-Unlike the test itself, this also covers unions below the size threshold. -/
+/-- *Count-scaled rank-{lean}`r` test.* A $`(\delta, r)`-top-regular coloring bounds the
+count-scaled discrepancy of each top color on the union of any family of at most {lean}`r`
+subpolyads by $`\delta |P|`. Unlike the test itself, this also covers unions below the size
+threshold. -/
 theorem IsTopRegularOverPolyad.abs_relDensityOn_unionSupport_sub_mul_card_le_of_card_le
     (h : H.IsTopRegularOverPolyad P δ r) (c : κ) {ι : Type*} [Fintype ι]
     (hι : Fintype.card ι ≤ r) (Q : ι → Subpolyad3 P) :
@@ -244,10 +253,11 @@ variable {κ₂' : Type*} {S' : PairSkeleton3 κ₂' V} {P' : Polyad3 S'}
   (h₁₂ : P'.pairSupport₁₂ ⊆ P.pairSupport₁₂)
 include h₀₁ h₀₂ h₁₂
 
-/-- **Density inheritance.** If `H` is top-regular over `P` at a positive rank, then over every
-polyad `P'` whose pair graphs lie in those of `P` and whose support passes the size threshold,
-each top color has relative density within `δ` of its relative density over `P`. The polyad
-`P'` may live over a different skeleton, for instance one refining the skeleton of `P`. -/
+/-- *Density inheritance.* If {lean}`H` is top-regular over {lean}`P` at a positive rank, then over
+every polyad {lean}`P'` whose pair graphs lie in those of {lean}`P` and whose support passes the
+size threshold, each top color has relative density within {lean}`δ` of its relative density over
+{lean}`P`. The polyad {lean}`P'` may live over a different skeleton, for instance one refining the
+skeleton of {lean}`P`. -/
 theorem IsTopRegularOverPolyad.abs_relativeDensity_sub_le (h : H.IsTopRegularOverPolyad P δ r)
     (hr : 1 ≤ r) (hP' : δ * #P.support ≤ #P'.support) (c : κ) :
     |(H.relativeDensity c P' : ℝ) - H.relativeDensity c P| ≤ δ := by
@@ -256,10 +266,11 @@ theorem IsTopRegularOverPolyad.abs_relativeDensity_sub_le (h : H.IsTopRegularOve
   have := isTopRegularOverPolyad_one_iff.1 (h.of_rank_le hr) c _ (hQ ▸ hP')
   rwa [hQ, ← relativeDensity_def] at this
 
-/-- **Slicing lemma.** If `H` is `(δ, r)`-top-regular over `P` at a positive rank, then it is
-`(max (2δ) (δ / α), r)`-top-regular over every polyad `P'` whose pair graphs lie in those of `P`
-and whose support is at least an `α`-fraction of the support of `P`. The polyad `P'` may live
-over a different skeleton, so this is how top regularity passes to a refined lower skeleton. -/
+/-- *Slicing lemma.* If {lean}`H` is $`(\delta, r)`-top-regular over {lean}`P` at a positive rank,
+then it is $`(\max (2\delta) (\delta / \alpha), r)`-top-regular over every polyad {lean}`P'` whose
+pair graphs lie in those of {lean}`P` and whose support is at least an {lean}`α`-fraction of the
+support of {lean}`P`. The polyad {lean}`P'` may live over a different skeleton, so this is how top
+regularity passes to a refined lower skeleton. -/
 theorem IsTopRegularOverPolyad.of_pairSupport_subset (h : H.IsTopRegularOverPolyad P δ r)
     (hr : 1 ≤ r) {α : ℝ} (hα : 0 < α) (hP' : α * #P.support ≤ #P'.support) :
     H.IsTopRegularOverPolyad P' (max (2 * δ) (δ / α)) r := by
@@ -286,7 +297,7 @@ theorem IsTopRegularOverPolyad.of_pairSupport_subset (h : H.IsTopRegularOverPoly
 end inclusion
 
 variable (P r) in
-/-- A constant coloring is `(δ, r)`-top-regular over every polyad, for every rank and every
+/-- A constant coloring is $`(\delta, r)`-top-regular over every polyad, for every rank and every
 positive parameter. -/
 theorem isTopRegularOverPolyad_const (c₀ : κ) (hδ : 0 < δ) :
     (const c₀ : Colored3Graph κ V).IsTopRegularOverPolyad P δ r := by
@@ -305,17 +316,18 @@ theorem isTopRegularOverPolyad_const (c₀ : κ) (hδ : 0 < δ) :
     · simpa [relDensityOn_const_of_ne hc] using hδ.le
 
 variable (H P) in
-/-- `H` is `ε`-vertex-box-regular over the polyad `P` when, for every top color `c` and all
-subsets of the three cells of `P` whose restriction of `P` keeps at least an `ε`-fraction of
-its support, the relative density of `c` on the restriction is within `ε` of the relative density
-of `c` over `P`. The restriction keeps the full pair graphs of `P` between the subsets. -/
+/-- {lean}`H` is {lean}`ε`-vertex-box-regular over the polyad {lean}`P` when, for every top color
+$`c` and all subsets of the three cells of {lean}`P` whose restriction of {lean}`P` keeps at least
+an {lean}`ε`-fraction of its support, the relative density of $`c` on the restriction is within
+{lean}`ε` of the relative density of $`c` over {lean}`P`. The restriction keeps the full pair graphs
+of {lean}`P` between the subsets. -/
 def IsVertexBoxRegularOverPolyad (ε : ℝ) : Prop :=
   ∀ (c : κ), ∀ a₀ ⊆ P.c₀, ∀ a₁ ⊆ P.c₁, ∀ a₂ ⊆ P.c₂,
     ε * #P.support ≤ #(ofSubcells P a₀ a₁ a₂).support →
       |(H.relDensityOn c (ofSubcells P a₀ a₁ a₂).support : ℝ) - H.relativeDensity c P| ≤ ε
 
-/-- Unfolded form of `Colored3Graph.IsVertexBoxRegularOverPolyad`, with the restricted support
-written as a filter of the support of `P`. -/
+/-- Unfolded form of {name}`Colored3Graph.IsVertexBoxRegularOverPolyad`, with the restricted support
+written as a filter of the support of {lean}`P`. -/
 theorem isVertexBoxRegularOverPolyad_iff {ε : ℝ} : H.IsVertexBoxRegularOverPolyad P ε ↔
     ∀ (c : κ), ∀ a₀ ⊆ P.c₀, ∀ a₁ ⊆ P.c₁, ∀ a₂ ⊆ P.c₂,
       ε * #P.support ≤ #{x ∈ P.support | x.val 0 ∈ a₀ ∧ x.val 1 ∈ a₁ ∧ x.val 2 ∈ a₂} →

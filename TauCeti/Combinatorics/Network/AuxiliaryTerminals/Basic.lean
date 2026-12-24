@@ -9,59 +9,68 @@ public import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
 public import Mathlib.Data.Finset.Sum
 public import TauCeti.Combinatorics.Network.Excess
 public import TauCeti.Combinatorics.Network.MinimumCut.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Auxiliary terminals
 
-The standard reduction of flow and cut problems between two vertex sets `A` and `B` to problems
-between two single vertices adds a fresh source `σ` with an arrow to every vertex of `A`, and a
-fresh sink `τ` with an arrow from every vertex of `B`. Here the new vertices live on the sum type
-`V ⊕ Bool`: `Sum.inl v` is the original vertex `v`, `Sum.inr false` is `σ` and `Sum.inr true` is
-`τ`. Every original arrow is retained with its identity, and the capacities of the new arrows are
-arbitrary parameters. The sets `A` and `B` are arbitrary, and may be empty or overlap.
+The standard reduction of flow and cut problems between two vertex sets $`A` and $`B` to problems
+between two single vertices adds a fresh source $`\sigma` with an arrow to every vertex of $`A`, and
+a fresh sink $`\tau` with an arrow from every vertex of $`B`. Here the new vertices live on the sum
+type {forward_lean}`V ⊕ Bool`: {forward_lean}`Sum.inl v` is the original vertex $`v`,
+{lean}`Sum.inr false` is $`\sigma` and {lean}`Sum.inr true` is $`\tau`. Every original arrow is
+retained with its identity, and the capacities of the new arrows are arbitrary parameters. The sets
+$`A` and $`B` are arbitrary, and may be empty or overlap.
 
-A `σ`–`τ` cut `S` is determined by its original vertices `S.toLeft`, and its capacity is the
-capacity of the new arrows it crosses plus the original capacity leaving `S.toLeft`. A minimum
-`σ`–`τ` cut need not contain all of `A`, so `S.toLeft` need not be a cut between `A` and `B`. The
-vertex set `(S.toLeft ∪ A) \ B` avoids `B`, and when `A` and `B` are disjoint it also contains `A`,
-so it is a cut between `A` and `B`. If the original capacities are nonnegative, each arrow `σ → a`
-has capacity at least the total capacity leaving `a`, and each arrow `b → τ` at least the total
-capacity entering `b`, then this *normalization* of `S` has original cut capacity at most the
-capacity of `S`, for arbitrary `A` and `B`.
+A $`\sigma`–$`\tau` cut $`S` is determined by its original vertices {name}`Finset.toLeft` of $`S`,
+and its capacity is the capacity of the new arrows it crosses plus the original capacity leaving
+{name}`Finset.toLeft` of $`S`. A minimum $`\sigma`–$`\tau` cut need not contain all of $`A`, so
+{name}`Finset.toLeft` of $`S` need not be a cut between $`A` and $`B`. The vertex set
+$`(\operatorname{toLeft}(S) \cup A) \setminus B` avoids $`B`, and when $`A` and $`B` are disjoint it
+also contains $`A`, so it is a cut between $`A` and $`B`. If the original capacities are
+nonnegative, each arrow $`\sigma \to a` has capacity at least the total capacity leaving $`a`, and
+each arrow $`b \to \tau` at least the total capacity entering $`b`, then this _normalization_ of
+$`S` has original cut capacity at most the capacity of $`S`, for arbitrary $`A` and $`B`.
 
 ## Main definitions
 
-* `TauCeti.AuxTerminalHom Q A B`: the arrow family of `Q` with the auxiliary terminals added.
-* `TauCeti.AuxTerminalHom.original`, `TauCeti.AuxTerminalHom.source` and
-  `TauCeti.AuxTerminalHom.sink`: its three kinds of arrows.
-* `TauCeti.AuxTerminalHom.originalEquiv`: the arrows between original vertices are exactly the
-  original arrows.
-* `TauCeti.AuxTerminalHom.originalArrow`: an original arrow with its endpoints, as an arrow of
-  the auxiliary-terminal family.
-* `TauCeti.auxTerminalCapacity cap cσ cτ`: the capacities `cap` on original arrows, `cσ a` on
-  `σ → a` and `cτ b` on `b → τ`.
-* `TauCeti.auxTerminalRestrict g`: the restriction of an assignment to the original arrows.
-* `TauCeti.setFlowCapacity cap A B`: the auxiliary capacities whose new arrows carry the total
-  capacity leaving each `a ∈ A` and entering each `b ∈ B`.
+* {forward_lean}`TauCeti.AuxTerminalHom Q A B`: the arrow family of $`Q` with the auxiliary
+  terminals added.
+* {forward}`TauCeti.AuxTerminalHom.original`, {forward}`TauCeti.AuxTerminalHom.source` and
+  {forward}`TauCeti.AuxTerminalHom.sink`: its three kinds of arrows.
+* {forward}`TauCeti.AuxTerminalHom.originalEquiv`: the arrows between original vertices are exactly
+  the original arrows.
+* {forward}`TauCeti.AuxTerminalHom.originalArrow`: an original arrow with its endpoints, as an arrow
+  of the auxiliary-terminal family.
+* {forward}`TauCeti.auxTerminalCapacity` of cap, cσ and cτ: the capacities $`\operatorname{cap}` on
+  original arrows, $`c_\sigma(a)` on $`\sigma \to a` and $`c_\tau(b)` on $`b \to \tau`.
+* {forward_lean}`TauCeti.auxTerminalRestrict g`: the restriction of an assignment to the original
+  arrows.
+* {forward}`TauCeti.setFlowCapacity` of cap, $`A` and $`B`: the auxiliary capacities whose new
+  arrows carry the total capacity leaving each $`a \in A` and entering each $`b \in B`.
 
 ## Main results
 
-* `TauCeti.AuxTerminalHom.forall_iff`: a property of all arrows with auxiliary terminals reduces to
-  the original arrows, the arrows from `σ` and the arrows to `τ`.
-* `TauCeti.arrowSum_auxTerminalCapacity`: the capacity of a `σ`–`τ` cut.
-* `TauCeti.TerminalCut.IsAdmissible.arrowSum_auxTerminalCapacity`: a vertex set containing `A`
-  and avoiding `B`, together with `σ`, has the same cut capacity as in the original network.
-* `TauCeti.arrowSum_union_sdiff_le_arrowSum_auxTerminalCapacity`: the normalization lemma.
-* `TauCeti.TerminalCut.IsMinimum.isMinimum_union_sdiff` and
-  `TauCeti.TerminalCut.IsMinimum.arrowSum_union_sdiff`: normalizing a minimum `σ`–`τ` cut gives a
-  minimum cut between `A` and `B` of the same capacity.
-* `TauCeti.AuxTerminalHom.excessAt_inl` and `TauCeti.AuxTerminalHom.excessAt_inr_true`: the excess
-  of an assignment at an original vertex and at the fresh sink.
+* {forward}`TauCeti.AuxTerminalHom.forall_iff`: a property of all arrows with auxiliary terminals
+  reduces to the original arrows, the arrows from $`\sigma` and the arrows to $`\tau`.
+* {forward}`TauCeti.arrowSum_auxTerminalCapacity`: the capacity of a $`\sigma`–$`\tau` cut.
+* {forward}`TauCeti.TerminalCut.IsAdmissible.arrowSum_auxTerminalCapacity`: a vertex set containing
+  $`A` and avoiding $`B`, together with $`\sigma`, has the same cut capacity as in the original
+  network.
+* {forward}`TauCeti.arrowSum_union_sdiff_le_arrowSum_auxTerminalCapacity`: the normalization lemma.
+* {forward}`TauCeti.TerminalCut.IsMinimum.isMinimum_union_sdiff` and
+  {forward}`TauCeti.TerminalCut.IsMinimum.arrowSum_union_sdiff`: normalizing a minimum
+  $`\sigma`–$`\tau` cut gives a minimum cut between $`A` and $`B` of the same capacity.
+* {forward}`TauCeti.AuxTerminalHom.excessAt_inl` and
+  {forward}`TauCeti.AuxTerminalHom.excessAt_inr_true`: the excess of an assignment at an original
+  vertex and at the fresh sink.
 
 ## References
 
-* L. R. Ford, D. R. Fulkerson, *Flows in Networks*, Princeton University Press, 1962.
-* A. Schrijver, *Combinatorial Optimization: Polyhedra and Efficiency*, Springer, 2003.
+* L. R. Ford, D. R. Fulkerson, _Flows in Networks_, Princeton University Press, 1962.
+* A. Schrijver, _Combinatorial Optimization: Polyhedra and Efficiency_, Springer, 2003.
 -/
 
 public section
@@ -74,11 +83,12 @@ universe u v w
 
 variable {V : Type u} (Q : V → V → Type v) (A B : Finset V)
 
-/-- The arrow family of `Q` with auxiliary terminals for the vertex sets `A` and `B`, on the
-vertex type `V ⊕ Bool`. The arrows between original vertices `Sum.inl v` and `Sum.inl w` are those
-of `Q v w`; the fresh source `σ = Sum.inr false` has one arrow to each `Sum.inl a` with `a ∈ A`; the
-fresh sink `τ = Sum.inr true` has one arrow from each `Sum.inl b` with `b ∈ B`; and there are no
-other arrows. -/
+/-- The arrow family of {lean}`Q` with auxiliary terminals for the vertex sets {lean}`A` and
+{lean}`B`, on the vertex type {lean}`V ⊕ Bool`. The arrows between original vertices
+{forward_lean}`Sum.inl v` and {forward_lean}`Sum.inl w` are those of $`Q(v, w)`; the fresh source
+{forward_lean}`σ = Sum.inr false` has one arrow to each {forward_lean}`Sum.inl a` with $`a \in A`;
+the fresh sink {forward_lean}`τ = Sum.inr true` has one arrow from each {forward_lean}`Sum.inl b`
+with $`b \in B`; and there are no other arrows. -/
 @[expose] def AuxTerminalHom : V ⊕ Bool → V ⊕ Bool → Type v
   | inl v, inl w => Q v w
   | inr false, inl a => {_u : PUnit.{v + 1} // a ∈ A}
@@ -98,19 +108,22 @@ namespace AuxTerminalHom
 
 variable {Q A B}
 
-/-- An original arrow `e : Q v w`, as an arrow from `Sum.inl v` to `Sum.inl w`. -/
+/-- An original arrow {lean}`e : Q v w`, as an arrow from {lean}`Sum.inl v` to {lean}`Sum.inl w`. -/
 def original {v w : V} (e : Q v w) : AuxTerminalHom Q A B (inl v) (inl w) :=
   e
 
-/-- The arrow from the fresh source `Sum.inr false` to a vertex `Sum.inl a` with `a ∈ A`. -/
+/-- The arrow from the fresh source {lean}`Sum.inr false` to a vertex {lean}`Sum.inl a` with
+$`a \in A`. -/
 def source {a : V} (ha : a ∈ A) : AuxTerminalHom Q A B (inr false) (inl a) :=
   ⟨PUnit.unit, ha⟩
 
-/-- The arrow from a vertex `Sum.inl b` with `b ∈ B` to the fresh sink `Sum.inr true`. -/
+/-- The arrow from a vertex {lean}`Sum.inl b` with $`b \in B` to the fresh sink
+{lean}`Sum.inr true`. -/
 def sink {b : V} (hb : b ∈ B) : AuxTerminalHom Q A B (inl b) (inr true) :=
   ⟨PUnit.unit, hb⟩
 
-/-- The arrows from `Sum.inl v` to `Sum.inl w` are exactly the original arrows `Q v w`. -/
+/-- The arrows from {lean}`Sum.inl v` to {lean}`Sum.inl w` are exactly the original arrows
+{lean}`Q v w`. -/
 def originalEquiv {v w : V} : Q v w ≃ AuxTerminalHom Q A B (inl v) (inl w) :=
   Equiv.refl _
 
@@ -183,20 +196,20 @@ theorem originalArrow_ne_mk_inr_right (e : Σ x y, Q x y) (x : V ⊕ Bool) (t : 
     originalArrow e ≠ ⟨x, inr t, f⟩ :=
   fun h ↦ Sum.inl_ne_inr (congrArg (fun z ↦ z.snd.fst) h)
 
-/-- The fresh source has an arrow to `Sum.inl a` only when `a ∈ A`. -/
+/-- The fresh source has an arrow to {lean}`Sum.inl a` only when $`a \in A`. -/
 theorem mem_of_source {a : V} (e : AuxTerminalHom Q A B (inr false) (inl a)) : a ∈ A :=
   e.property
 
-/-- The fresh sink has an arrow from `Sum.inl b` only when `b ∈ B`. -/
+/-- The fresh sink has an arrow from {lean}`Sum.inl b` only when $`b \in B`. -/
 theorem mem_of_sink {b : V} (e : AuxTerminalHom Q A B (inl b) (inr true)) : b ∈ B :=
   e.property
 
-/-- Every arrow from the fresh source to `Sum.inl a` is `source`. -/
+/-- Every arrow from the fresh source to {lean}`Sum.inl a` is {name}`source`. -/
 theorem eq_source {a : V} (e : AuxTerminalHom Q A B (inr false) (inl a)) :
     e = source (mem_of_source e) :=
   (rfl)
 
-/-- Every arrow from `Sum.inl b` to the fresh sink is `sink`. -/
+/-- Every arrow from {lean}`Sum.inl b` to the fresh sink is {name}`sink`. -/
 theorem eq_sink {b : V} (e : AuxTerminalHom Q A B (inl b) (inr true)) :
     e = sink (mem_of_sink e) :=
   (rfl)
@@ -237,9 +250,9 @@ end AuxTerminalHom
 
 variable {Q A B} {K : Type w}
 
-/-- The capacities on the arrow family with auxiliary terminals: `cap e` on an original arrow
-`e`, `cσ a` on the arrow from the fresh source to `a`, and `cτ b` on the arrow from `b` to the
-fresh sink. -/
+/-- The capacities on the arrow family with auxiliary terminals: $`\operatorname{cap}(e)` on an
+original arrow $`e`, $`c_\sigma(a)` on the arrow from the fresh source to $`a`, and $`c_\tau(b)` on
+the arrow from $`b` to the fresh sink. -/
 def auxTerminalCapacity (cap : Assignment Q K) (cσ cτ : V → K) :
     Assignment (AuxTerminalHom Q A B) K
   | inl _, inl _, e => cap e
@@ -302,34 +315,34 @@ theorem AuxTerminalHom.sum_inl_inl {x y : V} (g : AuxTerminalHom Q A B (inl x) (
   (Fintype.sum_equiv originalEquiv _ _ fun _ ↦ rfl).symm
 
 omit [Fintype V] in
-/-- A sum over the arrows from the fresh source to `Sum.inl a`, for `a ∈ A`, is the value on
-`source`. -/
+/-- A sum over the arrows from the fresh source to {lean}`Sum.inl a`, for $`a \in A`, is the value
+on {name (full := TauCeti.AuxTerminalHom.source)}`source`. -/
 theorem AuxTerminalHom.sum_source {a : V} (ha : a ∈ A)
     (g : AuxTerminalHom Q A B (inr false) (inl a) → K) : ∑ e, g e = g (source ha) :=
   Fintype.sum_subsingleton g _
 
 omit [Fintype V] in
-/-- There is no arrow from the fresh source to `Sum.inl a` for `a ∉ A`. -/
+/-- There is no arrow from the fresh source to {lean}`Sum.inl a` for $`a \notin A`. -/
 theorem AuxTerminalHom.sum_source_of_notMem {a : V} (ha : a ∉ A)
     (g : AuxTerminalHom Q A B (inr false) (inl a) → K) : ∑ e, g e = 0 :=
   Fintype.sum_eq_zero _ fun e ↦ (ha (mem_of_source e)).elim
 
 omit [Fintype V] in
-/-- A sum over the arrows from `Sum.inl b` to the fresh sink, for `b ∈ B`, is the value on
-`sink`. -/
+/-- A sum over the arrows from {lean}`Sum.inl b` to the fresh sink, for $`b \in B`, is the value on
+{name (full := TauCeti.AuxTerminalHom.sink)}`sink`. -/
 theorem AuxTerminalHom.sum_sink {b : V} (hb : b ∈ B)
     (g : AuxTerminalHom Q A B (inl b) (inr true) → K) : ∑ e, g e = g (sink hb) :=
   Fintype.sum_subsingleton g _
 
 omit [Fintype V] in
-/-- There is no arrow from `Sum.inl b` to the fresh sink for `b ∉ B`. -/
+/-- There is no arrow from {lean}`Sum.inl b` to the fresh sink for $`b \notin B`. -/
 theorem AuxTerminalHom.sum_sink_of_notMem {b : V} (hb : b ∉ B)
     (g : AuxTerminalHom Q A B (inl b) (inr true) → K) : ∑ e, g e = 0 :=
   Fintype.sum_eq_zero _ fun e ↦ (hb (mem_of_sink e)).elim
 
 omit [Fintype V] in
-/-- The total capacity of the arrows from the fresh source to `Sum.inl a` is `cσ a` for `a ∈ A`,
-and zero otherwise. -/
+/-- The total capacity of the arrows from the fresh source to {lean}`Sum.inl a` is {lean}`cσ a` for
+$`a \in A`, and zero otherwise. -/
 theorem sum_auxTerminalCapacity_source (cap : Assignment Q K) (cσ cτ : V → K) (a : V) :
     ∑ e : AuxTerminalHom Q A B (inr false) (inl a), auxTerminalCapacity cap cσ cτ e =
       if a ∈ A then cσ a else 0 := by
@@ -338,8 +351,8 @@ theorem sum_auxTerminalCapacity_source (cap : Assignment Q K) (cσ cτ : V → K
   · exact AuxTerminalHom.sum_source_of_notMem ha _
 
 omit [Fintype V] in
-/-- The total capacity of the arrows from `Sum.inl b` to the fresh sink is `cτ b` for `b ∈ B`,
-and zero otherwise. -/
+/-- The total capacity of the arrows from {lean}`Sum.inl b` to the fresh sink is {lean}`cτ b` for
+$`b \in B`, and zero otherwise. -/
 theorem sum_auxTerminalCapacity_sink (cap : Assignment Q K) (cσ cτ : V → K) (b : V) :
     ∑ e : AuxTerminalHom Q A B (inl b) (inr true), auxTerminalCapacity cap cσ cτ e =
       if b ∈ B then cτ b else 0 := by
@@ -355,9 +368,10 @@ theorem sum_auxTerminalCapacity_inl_inl (cap : Assignment Q K) (cσ cτ : V → 
       ∑ e : Q x y, cap e :=
   (Fintype.sum_equiv AuxTerminalHom.originalEquiv _ _ fun _ ↦ rfl).symm
 
-/-- The capacity of a cut `S` separating the fresh source from the fresh sink is the capacity
-`cσ a` of each `a ∈ A` outside `S`, plus the capacity `cτ b` of each `b ∈ B` inside `S`, plus the
-original capacity of the arrows leaving the original vertices of `S`. -/
+/-- The capacity of a cut {lean}`S` separating the fresh source from the fresh sink is the capacity
+$`c_\sigma(a)` of each $`a \in A` outside {lean}`S`, plus the capacity $`c_\tau(b)` of each
+$`b \in B` inside {lean}`S`, plus the original capacity of the arrows leaving the original vertices
+of {lean}`S`. -/
 theorem arrowSum_auxTerminalCapacity (cap : Assignment Q K) (cσ cτ : V → K)
     {S : Finset (V ⊕ Bool)} (hσ : inr false ∈ S) (hτ : inr true ∉ S) :
     arrowSum (auxTerminalCapacity (A := A) (B := B) cap cσ cτ) S Sᶜ =
@@ -382,8 +396,8 @@ theorem arrowSum_auxTerminalCapacity (cap : Assignment Q K) (cσ cτ : V → K)
     add_zero, inter_comm S.toLeft B]
   abel
 
-/-- A vertex set `R` containing `A` and avoiding `B`, together with the fresh source, is a cut
-with the same capacity as `R` in the original network. -/
+/-- A vertex set {lean}`R` containing {lean}`A` and avoiding {lean}`B`, together with the fresh
+source, is a cut with the same capacity as {lean}`R` in the original network. -/
 theorem TerminalCut.IsAdmissible.arrowSum_auxTerminalCapacity {R : Finset V}
     (hR : TerminalCut.IsAdmissible A B R) (cap : Assignment Q K) (cσ cτ : V → K) :
     arrowSum (auxTerminalCapacity (A := A) (B := B) cap cσ cτ) (R.disjSum {false})
@@ -392,13 +406,13 @@ theorem TerminalCut.IsAdmissible.arrowSum_auxTerminalCapacity {R : Finset V}
     (by simp), sdiff_eq_empty_iff_subset.mpr hR.subset,
     disjoint_iff_inter_eq_empty.mp hR.disjoint.symm]
 
-/-- **Normalization of auxiliary cuts.** Let the original capacities be nonnegative, and suppose
-that the arrow from the fresh source to each `a ∈ A` has capacity at least the total capacity
-leaving `a`, and the arrow from each `b ∈ B` to the fresh sink has capacity at least the total
-capacity entering `b`.
-Then for every cut `S` separating the fresh source from the fresh sink, the vertex set
-`(S.toLeft ∪ A) \ B`, which is admissible by `TerminalCut.isAdmissible_union_sdiff` when `A` and
-`B` are disjoint, has original cut capacity at most the capacity of `S`. -/
+/-- *Normalization of auxiliary cuts.* Let the original capacities be nonnegative, and suppose that
+the arrow from the fresh source to each $`a \in A` has capacity at least the total capacity leaving
+$`a`, and the arrow from each $`b \in B` to the fresh sink has capacity at least the total capacity
+entering $`b`. Then for every cut {lean}`S` separating the fresh source from the fresh sink, the
+vertex set {lean}`(S.toLeft ∪ A) \ B`, which is admissible by
+{name}`TerminalCut.isAdmissible_union_sdiff` when {lean}`A` and {lean}`B` are disjoint, has original
+cut capacity at most the capacity of {lean}`S`. -/
 theorem arrowSum_union_sdiff_le_arrowSum_auxTerminalCapacity [PartialOrder K]
     [IsOrderedAddMonoid K] {cap : Assignment Q K} (hcap : 0 ≤ cap)
     {cσ cτ : V → K} (hcσ : ∀ a ∈ A, ∑ w, ∑ e : Q a w, cap e ≤ cσ a)
@@ -438,9 +452,10 @@ theorem arrowSum_union_sdiff_le_arrowSum_auxTerminalCapacity [PartialOrder K]
         rw [arrowSum_auxTerminalCapacity cap cσ cτ hσ hτ]
         abel
 
-/-- **Normalization of minimum auxiliary cuts.** Under the hypotheses of the normalization lemma
-`TauCeti.arrowSum_union_sdiff_le_arrowSum_auxTerminalCapacity`, normalizing a minimum cut `S`
-between the fresh terminals to the vertex set `(S.toLeft ∪ A) \ B` preserves its capacity. -/
+/-- *Normalization of minimum auxiliary cuts.* Under the hypotheses of the normalization lemma
+{name}`TauCeti.arrowSum_union_sdiff_le_arrowSum_auxTerminalCapacity`, normalizing a minimum cut
+{lean}`S` between the fresh terminals to the vertex set {lean}`(S.toLeft ∪ A) \ B` preserves its
+capacity. -/
 theorem TerminalCut.IsMinimum.arrowSum_union_sdiff [PartialOrder K] [IsOrderedAddMonoid K]
     (hAB : Disjoint A B) {cap : Assignment Q K} (hcap : 0 ≤ cap) {cσ cτ : V → K}
     (hcσ : ∀ a ∈ A, ∑ w, ∑ e : Q a w, cap e ≤ cσ a)
@@ -456,9 +471,9 @@ theorem TerminalCut.IsMinimum.arrowSum_union_sdiff [PartialOrder K] [IsOrderedAd
   exact hS.le (isAdmissible_iff.2 ⟨by simp, by simp⟩)
 
 /-- Under the hypotheses of the normalization lemma
-`TauCeti.arrowSum_union_sdiff_le_arrowSum_auxTerminalCapacity`, normalizing a minimum cut `S`
-between the fresh terminals gives a minimum cut `(S.toLeft ∪ A) \ B` between `A` and `B` in the
-original network. -/
+{name}`TauCeti.arrowSum_union_sdiff_le_arrowSum_auxTerminalCapacity`, normalizing a minimum cut
+{lean}`S` between the fresh terminals gives a minimum cut {lean}`(S.toLeft ∪ A) \ B` between
+{lean}`A` and {lean}`B` in the original network. -/
 theorem TerminalCut.IsMinimum.isMinimum_union_sdiff [PartialOrder K] [IsOrderedAddMonoid K]
     (hAB : Disjoint A B) {cap : Assignment Q K} (hcap : 0 ≤ cap) {cσ cτ : V → K}
     (hcσ : ∀ a ∈ A, ∑ w, ∑ e : Q a w, cap e ≤ cσ a)
@@ -478,18 +493,19 @@ section SetFlowCapacity
 
 variable [AddCommMonoid K] [Fintype V] [∀ v w, Fintype (Q v w)]
 
-/-- The capacities of the auxiliary network for flows between the vertex sets `A` and `B`: `cap` on
-the original arrows, the total capacity leaving `a` on the arrow from the fresh source to `a ∈ A`,
-and the total capacity entering `b` on the arrow from `b ∈ B` to the fresh sink. These satisfy the
-hypotheses of the normalization lemmas with equality. -/
+/-- The capacities of the auxiliary network for flows between the vertex sets {lean}`A` and
+{lean}`B`: {lean}`cap` on the original arrows, the total capacity leaving $`a` on the arrow from the
+fresh source to $`a \in A`, and the total capacity entering $`b` on the arrow from $`b \in B` to the
+fresh sink. These satisfy the hypotheses of the normalization lemmas with equality. -/
 def setFlowCapacity (cap : Assignment Q K) (A B : Finset V) :
     Assignment (AuxTerminalHom Q A B) K :=
   auxTerminalCapacity cap (fun a ↦ ∑ w, ∑ e : Q a w, cap e) fun b ↦ ∑ v, ∑ e : Q v b, cap e
 
 variable (cap : Assignment Q K)
 
-/-- The capacities `setFlowCapacity cap A B` are the auxiliary capacities `auxTerminalCapacity`
-with the total capacity leaving `a` and entering `b` on the new arrows. -/
+/-- The capacities {lean}`setFlowCapacity cap A B` are the auxiliary capacities
+{name}`auxTerminalCapacity` with the total capacity leaving $`a` and entering $`b` on the new
+arrows. -/
 theorem setFlowCapacity_def :
     setFlowCapacity cap A B =
       auxTerminalCapacity cap (fun a ↦ ∑ w, ∑ e : Q a w, cap e) fun b ↦ ∑ v, ∑ e : Q v b, cap e :=
@@ -542,9 +558,9 @@ section Excess
 
 variable [AddCommGroup K] [Fintype V] [DecidableEq V] [∀ v w, Fintype (Q v w)]
 
-/-- The excess at an original vertex `Sum.inl v` of an assignment with auxiliary terminals is the
-excess at `v` of its restriction to the original arrows, plus the value arriving from the fresh
-source, minus the value sent to the fresh sink. -/
+/-- The excess at an original vertex {lean}`Sum.inl v` of an assignment with auxiliary terminals is
+the excess at {lean}`v` of its restriction to the original arrows, plus the value arriving from the
+fresh source, minus the value sent to the fresh sink. -/
 theorem AuxTerminalHom.excessAt_inl (g : Assignment (AuxTerminalHom Q A B) K) (v : V) :
     excessAt g (inl v) = excessAt (auxTerminalRestrict g) v +
       ∑ e : AuxTerminalHom Q A B (inr false) (inl v), g e -

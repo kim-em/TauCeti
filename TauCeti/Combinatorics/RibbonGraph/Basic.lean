@@ -14,6 +14,9 @@ public import TauCeti.GroupTheory.Perm.OrbitCount.Basic
 import Mathlib.GroupTheory.GroupAction.Transitive
 import TauCeti.Algebra.Group.Subgroup.Map
 import TauCeti.Algebra.GroupAction.OrbitRelQuotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite bipartite ribbon graphs
@@ -25,16 +28,16 @@ endpoint maps are surjective, which excludes isolated vertices, and requiring ea
 fibre to be a single cycle makes the encoding extensional: there is no unused cyclic-order data
 away from the incident edges.
 
-The product of the two vertex rotations determines the face permutation, whose orbits are the
-faces.  Gluing a disc into each face gives a closed oriented surface, one for each connected
-component, and `eulerChar` is its Euler characteristic `|B| + |W| - |E| + |F|`.  This file also
-provides morphisms, isomorphisms, automorphisms, connected components, vertex and face degrees,
-the vertex counts as cycle counts of the two rotations, the three degree-sum formulas, and the
-copy of a ribbon graph in a higher universe.
+The product of the two vertex rotations determines the face permutation, whose orbits are the faces.
+Gluing a disc into each face gives a closed oriented surface, one for each connected component, and
+{forward (full := TauCeti.BipartiteRibbonGraph.eulerChar)}`eulerChar` is its Euler characteristic
+$`|B| + |W| - |E| + |F|`. This file also provides morphisms, isomorphisms, automorphisms, connected
+components, vertex and face degrees, the vertex counts as cycle counts of the two rotations, the
+three degree-sum formulas, and the copy of a ribbon graph in a higher universe.
 
 ## References
 
-* S. K. Lando, A. K. Zvonkin, *Graphs on Surfaces and Their Applications*, Encyclopaedia of
+* S. K. Lando, A. K. Zvonkin, _Graphs on Surfaces and Their Applications_, Encyclopaedia of
   Mathematical Sciences 141, Springer, 2004, Chapter 1.
 -/
 
@@ -101,14 +104,14 @@ theorem whiteEnd_rotW (e : Γ.E) : Γ.whiteEnd (Γ.rotW e) = Γ.whiteEnd e := by
   simpa using (Γ.isCycleOn_rotW (Γ.whiteEnd e)).apply_mem_iff (x := e)
 
 /-- Two edges share their black end exactly when they lie in one cycle of the black rotation:
-the black vertices are the cycles of `rotB`. -/
+the black vertices are the cycles of {name}`rotB`. -/
 theorem blackEnd_eq_blackEnd_iff {e e' : Γ.E} :
     Γ.blackEnd e = Γ.blackEnd e' ↔ Γ.rotB.SameCycle e e' :=
   ⟨fun h ↦ (Γ.isCycleOn_rotB (Γ.blackEnd e')).2 (by simpa using h) (by simp),
     fun h ↦ h.apply_eq_of_apply_eq Γ.blackEnd_rotB⟩
 
 /-- Two edges share their white end exactly when they lie in one cycle of the white rotation:
-the white vertices are the cycles of `rotW`. -/
+the white vertices are the cycles of {name}`rotW`. -/
 theorem whiteEnd_eq_whiteEnd_iff {e e' : Γ.E} :
     Γ.whiteEnd e = Γ.whiteEnd e' ↔ Γ.rotW.SameCycle e e' :=
   ⟨fun h ↦ (Γ.isCycleOn_rotW (Γ.whiteEnd e')).2 (by simpa using h) (by simp),
@@ -129,14 +132,14 @@ theorem orbitCount_rotW : orbitCount Γ.rotW = Fintype.card Γ.W := by
 /-! ### Permutations, faces, and connected components -/
 
 /-- The face permutation of a bipartite ribbon graph.  The inverse matches the product-one
-convention `facePerm * rotW * rotB = 1`. -/
+convention {lean}`facePerm * rotW * rotB = 1`. -/
 @[expose] def facePerm : Equiv.Perm Γ.E :=
   (Γ.rotW * Γ.rotB)⁻¹
 
 /-- The face permutation is the inverse of the product of the two vertex rotations. -/
 theorem facePerm_def : Γ.facePerm = (Γ.rotW * Γ.rotB)⁻¹ := (rfl)
 
-/-- The face permutation follows the product-one convention `facePerm * rotW * rotB = 1`. -/
+/-- The face permutation follows the product-one convention {lean}`facePerm * rotW * rotB = 1`. -/
 @[simp]
 theorem facePerm_mul_rotW_mul_rotB : Γ.facePerm * Γ.rotW * Γ.rotB = 1 := by
   simp [facePerm, mul_assoc]
@@ -211,7 +214,7 @@ def whiteDegree (w : Γ.W) : ℕ :=
 theorem whiteDegree_def (w : Γ.W) :
     Γ.whiteDegree w = Fintype.card {e : Γ.E // Γ.whiteEnd e = w} := (rfl)
 
-/-- The degree of a face of `Γ`: the number of edges in that orbit of `facePerm`. -/
+/-- The degree of a face of {lean}`Γ`: the number of edges in that orbit of {name}`facePerm`. -/
 def faceDegree (f : Γ.Face) : ℕ := Fintype.card {e : Γ.E // (Quotient.mk'' e : Γ.Face) = f}
 
 /-- The degree of a face is the number of edges belonging to that face orbit. -/
@@ -245,7 +248,7 @@ theorem sum_whiteDegree : ∑ w, Γ.whiteDegree w = Fintype.card Γ.E := by
   rw [← Fintype.card_sigma]
   exact Fintype.card_congr (Equiv.sigmaFiberEquiv Γ.whiteEnd)
 
-/-- Every edge belongs to a unique face orbit, so the face degrees sum to `|E|`. -/
+/-- Every edge belongs to a unique face orbit, so the face degrees sum to $`|E|`. -/
 theorem sum_faceDegree : ∑ f, Γ.faceDegree f = Fintype.card Γ.E := by
   simpa [faceDegree, ← Fintype.card_sigma] using
     Fintype.card_congr (Equiv.sigmaFiberEquiv fun e : Γ.E ↦ (Quotient.mk'' e : Γ.Face))
@@ -257,7 +260,7 @@ theorem sum_faceDegree : ∑ f, Γ.faceDegree f = Fintype.card Γ.E := by
 /-- The number of faces is the number of orbits of the face permutation. -/
 theorem faceCount_def : Γ.faceCount = Fintype.card Γ.Face := (rfl)
 
-/-- The Euler characteristic `|B| + |W| + F - |E|` of the closed oriented surface obtained by
+/-- The Euler characteristic $`|B| + |W| + F - |E|` of the closed oriented surface obtained by
 gluing a disc into each face of the ribbon graph (a disjoint union of closed surfaces when the
 graph is disconnected). -/
 @[expose] def eulerChar : ℤ :=
@@ -714,7 +717,7 @@ instance (Γ : BipartiteRibbonGraph.{u}) : SMul Γ.Aut Γ.E := ⟨fun f e ↦ f.
 @[simp] theorem Aut.smul_def {Γ : BipartiteRibbonGraph.{u}} (f : Γ.Aut) (e : Γ.E) :
     f • e = f.edge e := (rfl)
 
-/-- The action of `Γ.Aut` on `Γ.E` is a multiplicative group action. -/
+/-- The action of {lean}`Γ.Aut` on {lean}`Γ.E` is a multiplicative group action. -/
 instance (Γ : BipartiteRibbonGraph.{u}) : MulAction Γ.Aut Γ.E :=
   { one_smul _ := by simp, mul_smul _ _ _ := by simp }
 
@@ -734,7 +737,7 @@ def Iso.autMulEquiv : Γ.Aut ≃* Δ.Aut :=
 @[simp] theorem Iso.autMulEquiv_apply_edge (f : Γ.Aut) :
     (φ.autMulEquiv f).edge = φ.edge.permCongr f.edge := Equiv.ext fun _ ↦ rfl
 
-/-- The inverse of `Iso.autMulEquiv` conjugates edge permutations by `φ.edge.symm`. -/
+/-- The inverse of {name}`Iso.autMulEquiv` conjugates edge permutations by {lean}`φ.edge.symm`. -/
 @[simp] theorem Iso.autMulEquiv_symm_apply_edge (g : Δ.Aut) :
     (φ.autMulEquiv.symm g).edge = φ.edge.symm.permCongr g.edge := Equiv.ext fun _ ↦ rfl
 
@@ -747,7 +750,7 @@ end
 /-! ### Universe lifting -/
 
 /-- The copy of a ribbon graph in a higher universe, with edges and vertices of both colours
-wrapped in `ULift`. -/
+wrapped in {name}`ULift`. -/
 @[expose]
 def ulift : BipartiteRibbonGraph.{max u v} where
   E := ULift.{v} Γ.E
@@ -805,7 +808,7 @@ theorem card_E_ulift :
     Fintype.card (Γ.ulift : BipartiteRibbonGraph.{max u v}).E = Fintype.card Γ.E :=
   Fintype.card_ulift _
 
-/-- A ribbon graph is isomorphic to its copy in a higher universe, by `ULift.down`. -/
+/-- A ribbon graph is isomorphic to its copy in a higher universe, by {name}`ULift.down`. -/
 def uliftIso : (Γ.ulift : BipartiteRibbonGraph.{max u v}).Iso Γ where
   edge := Equiv.ulift
   black := Equiv.ulift
@@ -829,10 +832,11 @@ def uliftIso : (Γ.ulift : BipartiteRibbonGraph.{max u v}).Iso Γ where
 
 /-! ### Ribbon graphs from two permutations -/
 
-/-- The finite bipartite ribbon graph with edges `E` and rotations `σ` and `τ`: its black and
-white vertices are the cycles of `σ` and of `τ`, the cyclic orders around them being `σ` and `τ`
-themselves. Every finite set with two permutations arises this way as the edge set of a ribbon
-graph; the graph of a permutation triple is the case `E = Fin n`. -/
+/-- The finite bipartite ribbon graph with edges {name}`E` and rotations {lean}`σ` and {lean}`τ`:
+its black and white vertices are the cycles of {lean}`σ` and of {lean}`τ`, the cyclic orders around
+them being {lean}`σ` and {lean}`τ` themselves. Every finite set with two permutations arises this
+way as the edge set of a ribbon graph; the graph of a permutation triple is the case
+{forward_lean (ns := TauCeti)}`E = Fin n`. -/
 @[expose] def ofPerms (E : Type u) [Fintype E] [DecidableEq E] (σ τ : Perm E) :
     BipartiteRibbonGraph.{u} where
   E := E
@@ -857,17 +861,17 @@ section OfPerms
 
 variable {E : Type u} [Fintype E] [DecidableEq E] (σ τ : Perm E)
 
-/-- The black rotation of `ofPerms E σ τ` is `σ`. -/
+/-- The black rotation of {lean}`ofPerms E σ τ` is {lean}`σ`. -/
 @[simp] theorem rotB_ofPerms : (ofPerms E σ τ).rotB = σ := (rfl)
 
-/-- The white rotation of `ofPerms E σ τ` is `τ`. -/
+/-- The white rotation of {lean}`ofPerms E σ τ` is {lean}`τ`. -/
 @[simp] theorem rotW_ofPerms : (ofPerms E σ τ).rotW = τ := (rfl)
 
-/-- The black end of an edge of `ofPerms E σ τ` is its cycle under `σ`. -/
+/-- The black end of an edge of {lean}`ofPerms E σ τ` is its cycle under {lean}`σ`. -/
 @[simp] theorem blackEnd_ofPerms (e : E) :
     (ofPerms E σ τ).blackEnd e = Quotient.mk (Perm.SameCycle.setoid σ) e := (rfl)
 
-/-- The white end of an edge of `ofPerms E σ τ` is its cycle under `τ`. -/
+/-- The white end of an edge of {lean}`ofPerms E σ τ` is its cycle under {lean}`τ`. -/
 @[simp] theorem whiteEnd_ofPerms (e : E) :
     (ofPerms E σ τ).whiteEnd e = Quotient.mk (Perm.SameCycle.setoid τ) e := (rfl)
 

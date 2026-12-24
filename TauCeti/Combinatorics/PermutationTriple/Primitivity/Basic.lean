@@ -8,6 +8,8 @@ module
 public import TauCeti.Combinatorics.PermutationTriple.Primitivity.Defs
 public import TauCeti.Combinatorics.PermutationTriple.Decidable
 
+set_option doc.verso true
+
 /-!
 # Deciding primitivity of a permutation triple
 
@@ -16,8 +18,8 @@ of sheets. The finite tests below enumerate every subset of sheets and every ele
 computed monodromy group. Testing just the two generators would be unsound: the condition
 that a translate of a block is equal or disjoint need not survive products of generators.
 
-The Boolean tests agree with Mathlib's `MulAction.IsBlock` and
-`MulAction.IsPreprimitive`.
+The Boolean tests agree with Mathlib's {name}`MulAction.IsBlock` and
+{name}`MulAction.IsPreprimitive`.
 -/
 
 public section
@@ -49,8 +51,8 @@ variable {n : ℕ} (t : PermutationTriple n)
     simpa only [Subgroup.smul_def, ← Finset.coe_smul_finset,
       ← Finset.disjoint_coe, Finset.coe_inj] using hg'
 
-/-- If every finite block containing `B` is `B` or all the sheets, then so is every block of the
-monodromy action containing `B`. -/
+/-- If every finite block containing {lean}`B` is {lean}`B` or all the sheets, then so is every
+block of the monodromy action containing {lean}`B`. -/
 theorem eq_or_eq_univ_of_forall_isBlockBool {B : Finset (Fin n)}
     (hmax : ∀ D : Finset (Fin n), t.isBlockBool D = true → B ⊆ D → D = B ∨ D = Finset.univ)
     (C : Set (Fin n)) (hC : IsBlock t.monodromyGroup C) (hsub : (B : Set (Fin n)) ⊆ C) :

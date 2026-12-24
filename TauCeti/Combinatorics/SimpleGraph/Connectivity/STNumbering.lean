@@ -13,71 +13,80 @@ public import TauCeti.RepresentationTheory.Quiver.Zigzag.Orientation
 import Mathlib.Data.List.NodupEquivFin
 import TauCeti.Combinatorics.SimpleGraph.Connectivity.Fan
 import TauCeti.Combinatorics.SimpleGraph.Paths
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `st`-numberings and bipolar acyclic orientations of simple graphs
+# $`st`-numberings and bipolar acyclic orientations of simple graphs
 
-An *`st`-numbering* of a finite simple graph `G` on `V` with chosen source `s` and sink `t` is a
-bijection `V ≃ Fin (Fintype.card V)` assigning `0` to `s` and `Fintype.card V - 1` to `t` such that
-every vertex other than `s` and `t` has both a lower-numbered neighbour and a higher-numbered
-neighbour. Directing each edge from its lower-numbered endpoint to its higher-numbered endpoint
-yields a bipolar acyclic orientation of `G`: it has no positive-length directed closed paths, and
-whenever `G` is preconnected (in particular whenever `s` and `t` are adjacent or `V` has at least
-three vertices), `s` is the unique source, `t` is the unique sink, and every vertex lies on a
-directed path from `s` to `t`.
+An _$`st`-numbering_ of a finite simple graph $`G` on $`V` with chosen source $`s` and sink $`t` is
+a bijection $`V \simeq \operatorname{Fin}(\operatorname{card}(V))` assigning $`0` to $`s` and
+$`\operatorname{card}(V) - 1` to $`t` such that every vertex other than $`s` and $`t` has both a
+lower-numbered neighbour and a higher-numbered neighbour. Directing each edge from its
+lower-numbered endpoint to its higher-numbered endpoint yields a bipolar acyclic orientation of
+$`G`: it has no positive-length directed closed paths, and whenever $`G` is preconnected (in
+particular whenever $`s` and $`t` are adjacent or $`V` has at least three vertices), $`s` is the
+unique source, $`t` is the unique sink, and every vertex lies on a directed path from $`s` to $`t`.
 
-On a finite vertex type with at least three vertices and `s ≠ t`, Lempel, Even, and Cederbaum
-characterized the existence of an `st`-numbering by `2`-vertex-connectivity of `G ⊔ edge s t`
-(and hence of `G` itself when `G.Adj s t`). The existence direction is proved here by iteratively
-attaching open ears to a partial vertex list starting at `[s, t]` via the fan lemma
-(`SimpleGraph.IsVertexConnected.exists_fan`), inserting the internal vertices of each new ear
+On a finite vertex type with at least three vertices and $`s \ne t`, Lempel, Even, and Cederbaum
+characterized the existence of an $`st`-numbering by $`2`-vertex-connectivity of
+{forward_lean (ns := SimpleGraph.IsPartialSTList)}`G ⊔ edge s t` (and hence of $`G` itself when $`s`
+and $`t` are adjacent in $`G` ({name}`SimpleGraph.Adj`)). The existence direction is proved here by
+iteratively attaching open ears to a partial vertex list starting at $`[s, t]` via the fan lemma
+({name}`SimpleGraph.IsVertexConnected.exists_fan`), inserting the internal vertices of each new ear
 between its two attachment vertices.
 
 ## Main definitions
 
-* `SimpleGraph.STNumbering G s t`: a bijective numbering `V ≃ Fin (Fintype.card V)` placing `s`
-  first, `t` last, and giving every other vertex both a lower-numbered and a higher-numbered
-  neighbour.
-* `SimpleGraph.STNumbering.symm`, `SimpleGraph.STNumbering.symmEquiv`: order reversal on
-  `Fin (Fintype.card V)`, exchanging `s` and `t`.
-* `SimpleGraph.STNumbering.map`, `SimpleGraph.Iso.stNumberingEquiv`: transport of `st`-numberings
-  along graph isomorphisms.
-* `SimpleGraph.STNumbering.mapLe`: transport of an `st`-numbering to a supergraph on the same
-  vertex type.
-* `SimpleGraph.STNumbering.toOrientation`: the `TauCeti.DoubledQuiver.Orientation` directing each
-  edge toward its higher-numbered endpoint.
-* `SimpleGraph.STNumbering.arrow`, `SimpleGraph.STNumbering.homEquiv`: arrow transport between
-  `OrientedQuiver G n.toOrientation` and adjacency with strict numbering inequality.
+* {forward}`SimpleGraph.STNumbering` for $`G`, $`s` and $`t`: a bijective numbering
+  $`V \simeq \operatorname{Fin}(\operatorname{card}(V))` placing $`s` first, $`t` last, and giving
+  every other vertex both a lower-numbered and a higher-numbered neighbour.
+* {forward}`SimpleGraph.STNumbering.symm`, {forward}`SimpleGraph.STNumbering.symmEquiv`: order
+  reversal on $`\operatorname{Fin}(\operatorname{card}(V))`, exchanging $`s` and $`t`.
+* {forward}`SimpleGraph.STNumbering.map`, {forward}`SimpleGraph.Iso.stNumberingEquiv`: transport of
+  $`st`-numberings along graph isomorphisms.
+* {forward}`SimpleGraph.STNumbering.mapLe`: transport of an $`st`-numbering to a supergraph on the
+  same vertex type.
+* {forward}`SimpleGraph.STNumbering.toOrientation`: the {name}`TauCeti.DoubledQuiver.Orientation`
+  directing each edge toward its higher-numbered endpoint.
+* {forward}`SimpleGraph.STNumbering.arrow`, {forward}`SimpleGraph.STNumbering.homEquiv`: arrow
+  transport between {name}`TauCeti.DoubledQuiver.OrientedQuiver` of $`G` with the orientation
+  {forward}`SimpleGraph.STNumbering.toOrientation` of $`n` and adjacency with strict numbering
+  inequality.
 
 ## Main results
 
-* `SimpleGraph.STNumbering.isAcyclic_toOrientation`: the induced orientation is acyclic.
-* `SimpleGraph.STNumbering.preconnected_of_reachable`,
-  `SimpleGraph.STNumbering.connected_of_reachable`: when `t` is reachable from `s` (in particular
-  when `G.Adj s t` or `3 ≤ Fintype.card V`), `G` is preconnected and connected.
-* `SimpleGraph.STNumbering.isSource_source`, `SimpleGraph.STNumbering.isSink_sink`,
-  `SimpleGraph.STNumbering.nonempty_path_from_source`,
-  `SimpleGraph.STNumbering.nonempty_path_to_sink`,
-  `SimpleGraph.STNumbering.isSource_iff`,
-  `SimpleGraph.STNumbering.isSink_iff`: `s` is a source and `t` is a sink of
-  `OrientedQuiver G n.toOrientation`; when `G` is preconnected, every vertex is reachable from `s`
-  and can reach `t`, `s` is the unique source, and `t` is the unique sink (together with the
-  graph-level neighbour characterizations `forall_not_adj_and_numbering_lt_iff` and
-  `forall_not_adj_and_lt_numbering_iff`).
-* `SimpleGraph.nonempty_stNumbering_iff_isVertexConnected_two_sup_edge`,
-  `SimpleGraph.nonempty_stNumbering_iff_isVertexConnected_two`,
-  `SimpleGraph.IsVertexConnected.nonempty_stNumbering`: **Lempel–Even–Cederbaum theorem**: on at
-  least three vertices with `s ≠ t`, `G` admits an `st`-numbering if and only if
-  `G ⊔ SimpleGraph.edge s t` is `2`-vertex-connected.
+* {forward}`SimpleGraph.STNumbering.isAcyclic_toOrientation`: the induced orientation is acyclic.
+* {forward}`SimpleGraph.STNumbering.preconnected_of_reachable`,
+  {forward}`SimpleGraph.STNumbering.connected_of_reachable`: when $`t` is reachable from $`s` (in
+  particular when $`s` and $`t` are adjacent in $`G` ({name}`SimpleGraph.Adj`) or
+  $`3 \le \operatorname{card}(V)`), $`G` is preconnected and connected.
+* {forward}`SimpleGraph.STNumbering.isSource_source`,
+  {forward}`SimpleGraph.STNumbering.isSink_sink`,
+  {forward}`SimpleGraph.STNumbering.nonempty_path_from_source`,
+  {forward}`SimpleGraph.STNumbering.nonempty_path_to_sink`,
+  {forward}`SimpleGraph.STNumbering.isSource_iff`, {forward}`SimpleGraph.STNumbering.isSink_iff`:
+  $`s` is a source and $`t` is a sink of `OrientedQuiver G n.toOrientation`; when $`G` is
+  preconnected, every vertex is reachable from $`s` and can reach $`t`, $`s` is the unique source,
+  and $`t` is the unique sink (together with the graph-level neighbour characterizations
+  {forward (full := SimpleGraph.STNumbering.forall_not_adj_and_numbering_lt_iff)}`forall_not_adj_and_numbering_lt_iff`
+  and
+  {forward (full := SimpleGraph.STNumbering.forall_not_adj_and_lt_numbering_iff)}`forall_not_adj_and_lt_numbering_iff`).
+* {forward}`SimpleGraph.nonempty_stNumbering_iff_isVertexConnected_two_sup_edge`,
+  {forward}`SimpleGraph.nonempty_stNumbering_iff_isVertexConnected_two`,
+  {forward}`SimpleGraph.IsVertexConnected.nonempty_stNumbering`: *Lempel–Even–Cederbaum theorem*: on
+  at least three vertices with $`s \ne t`, $`G` admits an $`st`-numbering if and only if
+  {forward_lean}`G ⊔ SimpleGraph.edge s t` is $`2`-vertex-connected.
 
 ## References
 
-* A. Lempel, S. Even, and I. Cederbaum, *An algorithm for planarity testing of graphs*, in
-  *Theory of Graphs: International Symposium (Rome, 1966)*, Gordon and Breach, New York, 1967,
+* A. Lempel, S. Even, and I. Cederbaum, _An algorithm for planarity testing of graphs_, in
+  _Theory of Graphs: International Symposium (Rome, 1966)_, Gordon and Breach, New York, 1967,
   215–232.
-* S. Even and R. E. Tarjan, *Computing an st-numbering*, Theor. Comput. Sci. 2 (1976), 339–344,
+* S. Even and R. E. Tarjan, _Computing an st-numbering_, Theor. Comput. Sci. 2 (1976), 339–344,
   Theorem 1.
-* R. Diestel, *Graph Theory*, 5th ed., Graduate Texts in Mathematics 173, Springer, 2017.
+* R. Diestel, _Graph Theory_, 5th ed., Graduate Texts in Mathematics 173, Springer, 2017.
 -/
 
 public section
@@ -95,20 +104,20 @@ section Defs
 
 variable (G : SimpleGraph V) [Fintype V]
 
-/-- An **`st`-numbering** of a finite simple graph `G` with source `s` and sink `t` is a bijection
-`V ≃ Fin (Fintype.card V)` sending `s` to `0` and `t` to `Fintype.card V - 1` such that every
-vertex other than `s` and `t` has both a lower-numbered neighbour and a higher-numbered
-neighbour. -/
+/-- An *$`st`-numbering* of a finite simple graph {lean}`G` with source {lean}`s` and sink {lean}`t`
+is a bijection {lean}`V ≃ Fin (Fintype.card V)` sending {lean}`s` to $`0` and {lean}`t` to
+{lean}`Fintype.card V - 1` such that every vertex other than {lean}`s` and {lean}`t` has both a
+lower-numbered neighbour and a higher-numbered neighbour. -/
 structure STNumbering (s t : V) where
-  /-- The bijective numbering of the vertices by `Fin (Fintype.card V)`. -/
+  /-- The bijective numbering of the vertices by {lean}`Fin (Fintype.card V)`. -/
   numbering : V ≃ Fin (Fintype.card V)
-  /-- The source `s` receives number `0`. -/
+  /-- The source {lean}`s` receives number $`0`. -/
   source_first : (numbering s).val = 0
-  /-- The sink `t` receives number `Fintype.card V - 1`. -/
+  /-- The sink {lean}`t` receives number {lean}`Fintype.card V - 1`. -/
   sink_last : (numbering t).val + 1 = Fintype.card V
-  /-- Every vertex other than `s` and `t` has a lower-numbered neighbour. -/
+  /-- Every vertex other than {lean}`s` and {lean}`t` has a lower-numbered neighbour. -/
   lower_neighbor : ∀ ⦃v⦄, v ≠ s → v ≠ t → ∃ u, G.Adj u v ∧ numbering u < numbering v
-  /-- Every vertex other than `s` and `t` has a higher-numbered neighbour. -/
+  /-- Every vertex other than {lean}`s` and {lean}`t` has a higher-numbered neighbour. -/
   higher_neighbor : ∀ ⦃v⦄, v ≠ s → v ≠ t → ∃ w, G.Adj v w ∧ numbering v < numbering w
 
 end Defs
@@ -119,7 +128,7 @@ variable [Fintype V] {G H : SimpleGraph V} {s t : V}
 
 /-! ### Basic numbering API -/
 
-/-- Two `st`-numberings are equal when they assign the same index to every vertex. -/
+/-- Two $`st`-numberings are equal when they assign the same index to every vertex. -/
 @[ext]
 theorem ext {n₁ n₂ : G.STNumbering s t} (h : ∀ v, n₁.numbering v = n₂.numbering v) : n₁ = n₂ := by
   cases n₁
@@ -127,20 +136,20 @@ theorem ext {n₁ n₂ : G.STNumbering s t} (h : ∀ v, n₁.numbering v = n₂.
   congr
   exact Equiv.ext h
 
-/-- Two `st`-numberings are equal when they assign the same natural number to every vertex. -/
+/-- Two $`st`-numberings are equal when they assign the same natural number to every vertex. -/
 theorem ext_val {n₁ n₂ : G.STNumbering s t}
     (h : ∀ v, (n₁.numbering v).val = (n₂.numbering v).val) : n₁ = n₂ :=
   ext fun v ↦ Fin.ext (h v)
 
-/-- The natural-number values of an `st`-numbering are injective. -/
+/-- The natural-number values of an $`st`-numbering are injective. -/
 theorem val_numbering_injective (n : G.STNumbering s t) :
     Function.Injective fun v ↦ (n.numbering v).val :=
   Fin.val_injective.comp n.numbering.injective
 
-/-- A graph admitting an `st`-numbering has a nonempty vertex type. -/
+/-- A graph admitting an $`st`-numbering has a nonempty vertex type. -/
 theorem nonempty (_ : G.STNumbering s t) : Nonempty V := ⟨s⟩
 
-/-- A graph admitting an `st`-numbering has positive vertex count. -/
+/-- A graph admitting an $`st`-numbering has positive vertex count. -/
 theorem card_pos (n : G.STNumbering s t) : 0 < Fintype.card V := (n.numbering s).pos
 
 @[simp]
@@ -152,41 +161,41 @@ theorem val_numbering_sink (n : G.STNumbering s t) :
   have := n.sink_last
   omega
 
-/-- Explicit `Fin` value of the source in an `st`-numbering. -/
+/-- Explicit {name}`Fin` value of the source in an $`st`-numbering. -/
 theorem numbering_source (n : G.STNumbering s t) : n.numbering s = ⟨0, n.card_pos⟩ :=
   Fin.ext n.source_first
 
-/-- Explicit `Fin` value of the sink in an `st`-numbering. -/
+/-- Explicit {name}`Fin` value of the sink in an $`st`-numbering. -/
 theorem numbering_sink (n : G.STNumbering s t) :
     n.numbering t = ⟨Fintype.card V - 1, Nat.sub_lt n.card_pos Nat.one_pos⟩ :=
   Fin.ext n.val_numbering_sink
 
-/-- A vertex receives number `0` if and only if it is the source `s`. -/
+/-- A vertex receives number $`0` if and only if it is the source {lean}`s`. -/
 @[simp]
 theorem val_numbering_eq_zero_iff (n : G.STNumbering s t) {v : V} :
     (n.numbering v).val = 0 ↔ v = s := by
   rw [← n.val_numbering_source]
   exact n.val_numbering_injective.eq_iff
 
-/-- A vertex receives number `Fintype.card V - 1` if and only if it is the sink `t`. -/
+/-- A vertex receives number {lean}`Fintype.card V - 1` if and only if it is the sink {lean}`t`. -/
 @[simp]
 theorem val_numbering_eq_card_sub_one_iff (n : G.STNumbering s t) {v : V} :
     (n.numbering v).val = Fintype.card V - 1 ↔ v = t := by
   rw [← n.val_numbering_sink]
   exact n.val_numbering_injective.eq_iff
 
-/-- In an `st`-numbering, `s = t` holds exactly when the graph has a single vertex. -/
+/-- In an $`st`-numbering, $`s = t` holds exactly when the graph has a single vertex. -/
 theorem source_eq_sink_iff (n : G.STNumbering s t) : s = t ↔ Fintype.card V = 1 := by
   rw [← n.val_numbering_eq_card_sub_one_iff, n.val_numbering_source]
   have := n.card_pos
   omega
 
-/-- On a nontrivial vertex type, the source and sink of an `st`-numbering are distinct. -/
+/-- On a nontrivial vertex type, the source and sink of an $`st`-numbering are distinct. -/
 theorem source_ne_sink [Nontrivial V] (n : G.STNumbering s t) : s ≠ t := by
   rw [ne_eq, n.source_eq_sink_iff]
   exact Fintype.one_lt_card.ne'
 
-/-- The source `s` has the minimum number among all vertices. -/
+/-- The source {lean}`s` has the minimum number among all vertices. -/
 theorem numbering_source_le (n : G.STNumbering s t) (v : V) : n.numbering s ≤ n.numbering v := by
   simp [Fin.le_iff_val_le_val]
 
@@ -195,14 +204,15 @@ theorem not_lt_numbering_source (n : G.STNumbering s t) (v : V) :
     ¬n.numbering v < n.numbering s :=
   not_lt_of_ge (n.numbering_source_le v)
 
-/-- A vertex has strictly larger number than `s` if and only if it is distinct from `s`. -/
+/-- A vertex has strictly larger number than {lean}`s` if and only if it is distinct from {lean}`s`.
+-/
 @[simp]
 theorem numbering_source_lt_iff (n : G.STNumbering s t) {v : V} :
     n.numbering s < n.numbering v ↔ v ≠ s := by
   rw [lt_iff_le_and_ne, ne_comm, n.numbering.injective.ne_iff]
   exact and_iff_right (n.numbering_source_le v)
 
-/-- The sink `t` has the maximum number among all vertices. -/
+/-- The sink {lean}`t` has the maximum number among all vertices. -/
 theorem le_numbering_sink (n : G.STNumbering s t) (v : V) :
     n.numbering v ≤ n.numbering t := by
   rw [Fin.le_iff_val_le_val, n.val_numbering_sink]
@@ -214,7 +224,8 @@ theorem not_numbering_sink_lt (n : G.STNumbering s t) (v : V) :
     ¬n.numbering t < n.numbering v :=
   not_lt_of_ge (n.le_numbering_sink v)
 
-/-- A vertex has strictly smaller number than `t` if and only if it is distinct from `t`. -/
+/-- A vertex has strictly smaller number than {lean}`t` if and only if it is distinct from
+{lean}`t`. -/
 @[simp]
 theorem lt_numbering_sink_iff (n : G.STNumbering s t) {v : V} :
     n.numbering v < n.numbering t ↔ v ≠ t := by
@@ -223,7 +234,7 @@ theorem lt_numbering_sink_iff (n : G.STNumbering s t) {v : V} :
 
 /-! ### Endpoint copy, reversal, supergraph transport, and isomorphism transport -/
 
-/-- Copy an `st`-numbering across equalities of its source and sink vertices. -/
+/-- Copy an $`st`-numbering across equalities of its source and sink vertices. -/
 def copy (n : G.STNumbering s t) {s' t' : V} (hs : s = s') (ht : t = t') :
     G.STNumbering s' t' where
   numbering := n.numbering
@@ -239,7 +250,8 @@ theorem copy_numbering (n : G.STNumbering s t) {s' t' : V} (hs : s = s') (ht : t
 @[simp]
 theorem copy_rfl (n : G.STNumbering s t) : n.copy rfl rfl = n := (rfl)
 
-/-- Reverse an `st`-numbering via `Fin.revPerm`, exchanging the source `s` and the sink `t`. -/
+/-- Reverse an $`st`-numbering via {name}`Fin.revPerm`, exchanging the source {lean}`s` and the sink
+{lean}`t`. -/
 def symm (n : G.STNumbering s t) : G.STNumbering t s where
   numbering := n.numbering.trans Fin.revPerm
   source_first := by
@@ -260,7 +272,7 @@ def symm (n : G.STNumbering s t) : G.STNumbering t s where
 theorem symm_numbering_apply (n : G.STNumbering s t) (v : V) :
     n.symm.numbering v = (n.numbering v).rev := (rfl)
 
-/-- Explicit natural-number formula for the reversed `st`-numbering. -/
+/-- Explicit natural-number formula for the reversed $`st`-numbering. -/
 theorem val_symm_numbering (n : G.STNumbering s t) (v : V) :
     (n.symm.numbering v).val = Fintype.card V - 1 - (n.numbering v).val := by
   simp only [symm_numbering_apply, Fin.val_rev]
@@ -274,8 +286,8 @@ theorem symm_symm (n : G.STNumbering s t) : n.symm.symm = n :=
 theorem symm_copy (n : G.STNumbering s t) {s' t' : V} (hs : s = s') (ht : t = t') :
     (n.copy hs ht).symm = n.symm.copy ht hs := (rfl)
 
-/-- Reversing the order on `Fin (Fintype.card V)` identifies `st`-numberings with
-`ts`-numberings. -/
+/-- Reversing the order on {lean}`Fin (Fintype.card V)` identifies $`st`-numberings with
+$`ts`-numberings. -/
 def symmEquiv (G : SimpleGraph V) (s t : V) : G.STNumbering s t ≃ G.STNumbering t s where
   toFun := symm
   invFun := symm
@@ -289,7 +301,7 @@ theorem symmEquiv_apply (n : G.STNumbering s t) : symmEquiv G s t n = n.symm := 
 theorem symmEquiv_symm (G : SimpleGraph V) (s t : V) :
     (symmEquiv G s t).symm = symmEquiv G t s := (rfl)
 
-/-- Transport an `st`-numbering to a supergraph on the same vertex type. -/
+/-- Transport an $`st`-numbering to a supergraph on the same vertex type. -/
 def mapLe (hGH : G ≤ H) (n : G.STNumbering s t) : H.STNumbering s t where
   numbering := n.numbering
   source_first := n.source_first
@@ -308,7 +320,7 @@ theorem mapLe_numbering (hGH : G ≤ H) (n : G.STNumbering s t) :
 @[simp]
 theorem mapLe_refl (n : G.STNumbering s t) : n.mapLe le_rfl = n := (rfl)
 
-/-- Supergraph transport of `st`-numberings composes transitively. -/
+/-- Supergraph transport of $`st`-numberings composes transitively. -/
 @[simp]
 theorem mapLe_mapLe {K : SimpleGraph V} (hGH : G ≤ H) (hHK : H ≤ K) (n : G.STNumbering s t) :
     (n.mapLe hGH).mapLe hHK = n.mapLe (hGH.trans hHK) := (rfl)
@@ -329,7 +341,7 @@ private theorem map_lower_neighbor {W : Type*} [Fintype W] {G' : SimpleGraph W}
   exact ⟨e u, by simpa using e.map_adj_iff.2 hadj,
     by simp [mapNumbering, Fin.lt_def, Fin.lt_def.1 hlt]⟩
 
-/-- Transport an `st`-numbering along a graph isomorphism. -/
+/-- Transport an $`st`-numbering along a graph isomorphism. -/
 def map {W : Type*} [Fintype W] {G' : SimpleGraph W} (n : G.STNumbering s t) (e : G ≃g G') :
     G'.STNumbering (e s) (e t) where
   numbering := n.mapNumbering e
@@ -352,7 +364,7 @@ theorem val_map_numbering {W : Type*} [Fintype W] {G' : SimpleGraph W} (n : G.ST
     ((n.map e).numbering w).val = (n.numbering (e.symm w)).val := by
   simp [map, mapNumbering]
 
-/-- Evaluating `n.map e` at `e v` recovers the natural-number index of `v`. -/
+/-- Evaluating {lean}`n.map e` at {lean}`e v` recovers the natural-number index of {lean}`v`. -/
 theorem val_map_numbering_apply {W : Type*} [Fintype W] {G' : SimpleGraph W}
     (n : G.STNumbering s t) (e : G ≃g G') (v : V) :
     ((n.map e).numbering (e v)).val = (n.numbering v).val := by
@@ -361,7 +373,7 @@ theorem val_map_numbering_apply {W : Type*} [Fintype W] {G' : SimpleGraph W}
 @[simp]
 theorem map_refl (n : G.STNumbering s t) : n.map Iso.refl = n := ext_val fun _ ↦ by simp
 
-/-- Transport of `st`-numberings along graph isomorphisms composes functorially. -/
+/-- Transport of $`st`-numberings along graph isomorphisms composes functorially. -/
 theorem map_trans {W X : Type*} [Fintype W] [Fintype X] {G' : SimpleGraph W} {G'' : SimpleGraph X}
     (n : G.STNumbering s t) (e₁ : G ≃g G') (e₂ : G' ≃g G'') :
     (n.map e₁).map e₂ = n.map (e₁.trans e₂) :=
@@ -377,7 +389,7 @@ end STNumbering
 
 namespace Iso
 
-/-- A graph isomorphism induces an equivalence of `st`-numberings. -/
+/-- A graph isomorphism induces an equivalence of $`st`-numberings. -/
 def stNumberingEquiv [Fintype V] {W : Type*} [Fintype W] {G : SimpleGraph V} {H : SimpleGraph W}
     (e : G ≃g H) (s t : V) : G.STNumbering s t ≃ H.STNumbering (e s) (e t) where
   toFun n := n.map e
@@ -405,7 +417,8 @@ variable [Fintype V] {G : SimpleGraph V} {s t : V}
 
 /-! ### Induced bipolar orientation and quiver transport -/
 
-/-- The linear order on `V` pulled back from `Fin (Fintype.card V)` along `n.numbering`. -/
+/-- The linear order on {lean}`V` pulled back from {lean}`Fin (Fintype.card V)` along
+{lean}`n.numbering`. -/
 private abbrev linearOrder (n : G.STNumbering s t) : LinearOrder V :=
   LinearOrder.lift' n.numbering n.numbering.injective
 
@@ -417,13 +430,13 @@ private theorem linearOrder_lt_iff (n : G.STNumbering s t) {u v : V} :
 private theorem linearOrder_le_iff (n : G.STNumbering s t) {u v : V} :
     @LE.le V n.linearOrder.toLE u v ↔ n.numbering u ≤ n.numbering v := Iff.rfl
 
-/-- The orientation induced by an `st`-numbering, directing every edge from its lower-numbered
+/-- The orientation induced by an $`st`-numbering, directing every edge from its lower-numbered
 endpoint to its higher-numbered endpoint. -/
 def toOrientation (n : G.STNumbering s t) : Orientation G :=
   letI := n.linearOrder
   Orientation.ofLinearOrder G
 
-/-- A dart belongs to `n.toOrientation` exactly when its first endpoint has a strictly smaller
+/-- A dart belongs to {lean}`n.toOrientation` exactly when its first endpoint has a strictly smaller
 number than its second endpoint. -/
 @[simp]
 theorem mem_toOrientation (n : G.STNumbering s t) (d : G.Dart) :
@@ -436,7 +449,7 @@ theorem mem_toOrientation (n : G.STNumbering s t) (d : G.Dart) :
 theorem toOrientation_copy (n : G.STNumbering s t) {s' t' : V} (hs : s = s') (ht : t = t') :
     (n.copy hs ht).toOrientation = n.toOrientation := (rfl)
 
-/-- Reversing an `st`-numbering reverses every dart of its induced orientation. -/
+/-- Reversing an $`st`-numbering reverses every dart of its induced orientation. -/
 theorem mem_symm_toOrientation (n : G.STNumbering s t) (d : G.Dart) :
     d ∈ n.symm.toOrientation ↔ d.symm ∈ n.toOrientation := by
   simp [mem_toOrientation, Fin.rev_lt_rev]
@@ -447,8 +460,8 @@ def arrow (n : G.STNumbering s t) {u v : V} (h : G.Adj u v) (hlt : n.numbering u
     OrientedQuiver.vertex G n.toOrientation u ⟶ OrientedQuiver.vertex G n.toOrientation v :=
   OrientedQuiver.arrow G n.toOrientation h ((n.mem_toOrientation ⟨(u, v), h⟩).2 hlt)
 
-/-- Transport arrows of `OrientedQuiver G n.toOrientation` across `OrientedQuiver.homEquiv` to
-pairs of an adjacency proof and a strict numbering inequality. -/
+/-- Transport arrows of {lean}`OrientedQuiver G n.toOrientation` across
+{name}`OrientedQuiver.homEquiv` to pairs of an adjacency proof and a strict numbering inequality. -/
 def homEquiv (n : G.STNumbering s t) (u v : V) :
     (OrientedQuiver.vertex G n.toOrientation u ⟶ OrientedQuiver.vertex G n.toOrientation v) ≃
       Subtype fun _ : G.Adj u v ↦ n.numbering u < n.numbering v :=
@@ -465,8 +478,8 @@ theorem homEquiv_symm_apply (n : G.STNumbering s t) {u v : V} (h : G.Adj u v)
     (hlt : n.numbering u < n.numbering v) :
     (n.homEquiv u v).symm ⟨h, hlt⟩ = n.arrow h hlt := Subsingleton.elim _ _
 
-/-- An arrow from `u` to `v` exists in `OrientedQuiver G n.toOrientation` if and only if `u` and
-`v` are adjacent with `n.numbering u < n.numbering v`. -/
+/-- An arrow from {lean}`u` to {lean}`v` exists in {lean}`OrientedQuiver G n.toOrientation` if and
+only if {lean}`u` and {lean}`v` are adjacent with {lean}`n.numbering u < n.numbering v`. -/
 theorem nonempty_hom_iff (n : G.STNumbering s t) {u v : V} :
     Nonempty (OrientedQuiver.vertex G n.toOrientation u ⟶
         OrientedQuiver.vertex G n.toOrientation v) ↔
@@ -474,21 +487,22 @@ theorem nonempty_hom_iff (n : G.STNumbering s t) {u v : V} :
   rw [(n.homEquiv u v).nonempty_congr]
   exact ⟨fun ⟨⟨h, hlt⟩⟩ ↦ ⟨h, hlt⟩, fun ⟨h, hlt⟩ ↦ ⟨⟨h, hlt⟩⟩⟩
 
-/-- There is no arrow from `u` to `v` in `OrientedQuiver G n.toOrientation` if and only if `u` and
-`v` are not adjacent with `n.numbering u < n.numbering v`. -/
+/-- There is no arrow from {lean}`u` to {lean}`v` in {lean}`OrientedQuiver G n.toOrientation` if and
+only if {lean}`u` and {lean}`v` are not adjacent with {lean}`n.numbering u < n.numbering v`. -/
 theorem isEmpty_hom_iff (n : G.STNumbering s t) {u v : V} :
     IsEmpty (OrientedQuiver.vertex G n.toOrientation u ⟶
         OrientedQuiver.vertex G n.toOrientation v) ↔
       ¬(G.Adj u v ∧ n.numbering u < n.numbering v) := by
   rw [← not_nonempty_iff, n.nonempty_hom_iff]
 
-/-- The orientation induced by an `st`-numbering is acyclic. -/
+/-- The orientation induced by an $`st`-numbering is acyclic. -/
 theorem isAcyclic_toOrientation (n : G.STNumbering s t) :
     TauCeti.Quiver.IsAcyclic (OrientedQuiver G n.toOrientation) := by
   let _ := n.linearOrder
   exact OrientedQuiver.isAcyclic_ofLinearOrder G
 
-/-- Along any directed path in `OrientedQuiver G n.toOrientation`, vertex numbers are monotone. -/
+/-- Along any directed path in {lean}`OrientedQuiver G n.toOrientation`, vertex numbers are
+monotone. -/
 theorem numbering_le_of_path (n : G.STNumbering s t) {x y : OrientedQuiver G n.toOrientation}
     (p : Quiver.Path x y) :
     n.numbering ((OrientedQuiver.vertexEquiv G n.toOrientation).symm x) ≤
@@ -497,8 +511,8 @@ theorem numbering_le_of_path (n : G.STNumbering s t) {x y : OrientedQuiver G n.t
   rw [← n.linearOrder_le_iff]
   exact OrientedQuiver.le_of_path_ofLinearOrder G p
 
-/-- Along any positive-length directed path in `OrientedQuiver G n.toOrientation`, the endpoint
-number is strictly greater than the start number. -/
+/-- Along any positive-length directed path in {lean}`OrientedQuiver G n.toOrientation`, the
+endpoint number is strictly greater than the start number. -/
 theorem numbering_lt_of_path_of_length_pos (n : G.STNumbering s t)
     {x y : OrientedQuiver G n.toOrientation} (p : Quiver.Path x y) (hp : 0 < p.length) :
     n.numbering ((OrientedQuiver.vertexEquiv G n.toOrientation).symm x) <
@@ -509,8 +523,8 @@ theorem numbering_lt_of_path_of_length_pos (n : G.STNumbering s t)
 
 /-! ### Monotone walks, source, sink, and directed reachability -/
 
-/-- Any vertex property holding at `s` and propagated along lower-numbered adjacencies holds at
-every vertex `v ≠ t`. -/
+/-- Any vertex property holding at {lean}`s` and propagated along lower-numbered adjacencies holds
+at every vertex $`v \ne t`. -/
 private theorem of_ne_sink (n : G.STNumbering s t) (P : V → Prop) (hs : P s)
     (hstep : ∀ ⦃u v⦄, u ≠ t → G.Adj u v → n.numbering u < n.numbering v → P u → P v)
     {v : V} (hvt : v ≠ t) : P v := by
@@ -522,8 +536,8 @@ private theorem of_ne_sink (n : G.STNumbering s t) (P : V → Prop) (hs : P s)
       have hut : u ≠ t := n.lt_numbering_sink_iff.1 (hlt.trans_le (n.le_numbering_sink v))
       exact hstep hut hadj hlt (ih (n.numbering u).val (hk ▸ Fin.lt_def.1 hlt) hut rfl)
 
-/-- Every vertex `v ≠ t` is joined from `s` by a walk in `G` whose vertices all have numbers at
-most `n.numbering v`. -/
+/-- Every vertex $`v \ne t` is joined from {lean}`s` by a walk in {lean}`G` whose vertices all have
+numbers at most {lean}`n.numbering v`. -/
 theorem exists_walk_from_source_of_ne_sink (n : G.STNumbering s t) {v : V} (hvt : v ≠ t) :
     ∃ p : G.Walk s v, ∀ x ∈ p.support, n.numbering x ≤ n.numbering v := by
   refine n.of_ne_sink (fun w ↦ ∃ p : G.Walk s w, ∀ x ∈ p.support, n.numbering x ≤ n.numbering w)
@@ -533,8 +547,8 @@ theorem exists_walk_from_source_of_ne_sink (n : G.STNumbering s t) {v : V} (hvt 
   rcases hx with hx | rfl | rfl
   exacts [(hp x hx).trans hlt.le, hlt.le, le_rfl]
 
-/-- Every vertex `v ≠ s` is joined to `t` by a walk in `G` whose vertices all have numbers at
-least `n.numbering v`. -/
+/-- Every vertex $`v \ne s` is joined to {lean}`t` by a walk in {lean}`G` whose vertices all have
+numbers at least {lean}`n.numbering v`. -/
 theorem exists_walk_to_sink_of_ne_source (n : G.STNumbering s t) {v : V} (hvs : v ≠ s) :
     ∃ p : G.Walk v t, ∀ x ∈ p.support, n.numbering v ≤ n.numbering x := by
   obtain ⟨p, hp⟩ := n.symm.exists_walk_from_source_of_ne_sink hvs
@@ -542,7 +556,9 @@ theorem exists_walk_to_sink_of_ne_source (n : G.STNumbering s t) {v : V} (hvs : 
   rw [Walk.support_reverse, List.mem_reverse] at hx
   exact Fin.rev_le_rev.1 (hp x hx)
 
-/-- If `t` is reachable from `s`, any graph admitting an `st`-numbering is preconnected. -/
+/-- If {lean}`t` is reachable from {lean}`s`, any graph admitting an $`st`-numbering is
+preconnected.
+-/
 theorem preconnected_of_reachable (n : G.STNumbering s t) (hst : G.Reachable s t) :
     G.Preconnected := by
   have hreach (v : V) : G.Reachable s v := by
@@ -552,20 +568,22 @@ theorem preconnected_of_reachable (n : G.STNumbering s t) (hst : G.Reachable s t
       exact ⟨p⟩
   exact fun u v ↦ (hreach u).symm.trans (hreach v)
 
-/-- If `t` is reachable from `s`, any graph admitting an `st`-numbering is connected. -/
+/-- If {lean}`t` is reachable from {lean}`s`, any graph admitting an $`st`-numbering is connected.
+-/
 theorem connected_of_reachable (n : G.STNumbering s t) (hst : G.Reachable s t) : G.Connected :=
   (connected_iff G).2 ⟨n.preconnected_of_reachable hst, n.nonempty⟩
 
-/-- If `s` and `t` are adjacent, any graph admitting an `st`-numbering is preconnected. -/
+/-- If {lean}`s` and {lean}`t` are adjacent, any graph admitting an $`st`-numbering is preconnected.
+-/
 theorem preconnected_of_adj (n : G.STNumbering s t) (hst : G.Adj s t) : G.Preconnected :=
   n.preconnected_of_reachable hst.reachable
 
-/-- If `s` and `t` are adjacent, any graph admitting an `st`-numbering is connected. -/
+/-- If {lean}`s` and {lean}`t` are adjacent, any graph admitting an $`st`-numbering is connected. -/
 theorem connected_of_adj (n : G.STNumbering s t) (hst : G.Adj s t) : G.Connected :=
   n.connected_of_reachable hst.reachable
 
-/-- On at least three vertices, any graph admitting an `st`-numbering is preconnected, even if `s`
-and `t` are not adjacent. -/
+/-- On at least three vertices, any graph admitting an $`st`-numbering is preconnected, even if
+{lean}`s` and {lean}`t` are not adjacent. -/
 theorem preconnected_of_three_le_card (n : G.STNumbering s t) (h3 : 3 ≤ Fintype.card V) :
     G.Preconnected := by
   let m : V := n.numbering.symm ⟨1, by omega⟩
@@ -580,12 +598,12 @@ theorem preconnected_of_three_le_card (n : G.STNumbering s t) (h3 : 3 ≤ Fintyp
   obtain ⟨pt, -⟩ := n.exists_walk_to_sink_of_ne_source hms
   exact n.preconnected_of_reachable ⟨ps.append pt⟩
 
-/-- On at least three vertices, any graph admitting an `st`-numbering is connected. -/
+/-- On at least three vertices, any graph admitting an $`st`-numbering is connected. -/
 theorem connected_of_three_le_card (n : G.STNumbering s t) (h3 : 3 ≤ Fintype.card V) :
     G.Connected :=
   n.connected_of_reachable (n.preconnected_of_three_le_card h3 s t)
 
-/-- The vertex `s` is a quiver source of `OrientedQuiver G n.toOrientation`. -/
+/-- The vertex {lean}`s` is a quiver source of {lean}`OrientedQuiver G n.toOrientation`. -/
 theorem isSource_source (n : G.STNumbering s t) :
     TauCeti.Quiver.IsSource (OrientedQuiver.vertex G n.toOrientation s) := by
   rw [TauCeti.Quiver.isSource_iff]
@@ -594,7 +612,7 @@ theorem isSource_source (n : G.STNumbering s t) :
   rw [OrientedQuiver.vertexEquiv_apply, n.isEmpty_hom_iff]
   exact fun ⟨_, hlt⟩ ↦ n.not_lt_numbering_source u hlt
 
-/-- The vertex `t` is a quiver sink of `OrientedQuiver G n.toOrientation`. -/
+/-- The vertex {lean}`t` is a quiver sink of {lean}`OrientedQuiver G n.toOrientation`. -/
 theorem isSink_sink (n : G.STNumbering s t) :
     TauCeti.Quiver.IsSink (OrientedQuiver.vertex G n.toOrientation t) := by
   rw [TauCeti.Quiver.isSink_iff]
@@ -603,8 +621,8 @@ theorem isSink_sink (n : G.STNumbering s t) :
   rw [OrientedQuiver.vertexEquiv_apply, n.isEmpty_hom_iff]
   exact fun ⟨_, hlt⟩ ↦ n.not_numbering_sink_lt w hlt
 
-/-- Every vertex `v ≠ t` is reachable from `s` in `OrientedQuiver G n.toOrientation` (with no
-connectedness hypothesis on `G`). -/
+/-- Every vertex $`v \ne t` is reachable from {lean}`s` in {lean}`OrientedQuiver G n.toOrientation`
+(with no connectedness hypothesis on {lean}`G`). -/
 theorem nonempty_path_from_source_of_ne_sink (n : G.STNumbering s t) {v : V} (hvt : v ≠ t) :
     Nonempty (Quiver.Path (OrientedQuiver.vertex G n.toOrientation s)
       (OrientedQuiver.vertex G n.toOrientation v)) :=
@@ -613,8 +631,8 @@ theorem nonempty_path_from_source_of_ne_sink (n : G.STNumbering s t) {v : V} (hv
       (OrientedQuiver.vertex G n.toOrientation w)))
     ⟨.nil⟩ (fun _ _ _ hadj hlt ⟨p⟩ ↦ ⟨p.cons (n.arrow hadj hlt)⟩) hvt
 
-/-- Every vertex `v ≠ s` can reach `t` in `OrientedQuiver G n.toOrientation` (with no
-connectedness hypothesis on `G`). -/
+/-- Every vertex $`v \ne s` can reach {lean}`t` in {lean}`OrientedQuiver G n.toOrientation` (with no
+connectedness hypothesis on {lean}`G`). -/
 theorem nonempty_path_to_sink_of_ne_source (n : G.STNumbering s t) {v : V} (hvs : v ≠ s) :
     Nonempty (Quiver.Path (OrientedQuiver.vertex G n.toOrientation v)
       (OrientedQuiver.vertex G n.toOrientation t)) :=
@@ -624,8 +642,8 @@ theorem nonempty_path_to_sink_of_ne_source (n : G.STNumbering s t) {v : V} (hvs 
     ⟨.nil⟩
     (fun _ _ _ hadj hlt ⟨p⟩ ↦ ⟨(n.arrow hadj.symm (Fin.rev_lt_rev.1 hlt)).toPath.comp p⟩) hvs
 
-/-- When `G` is preconnected, `OrientedQuiver G n.toOrientation` has a directed path from `s` to
-`t`. -/
+/-- When {lean}`G` is preconnected, {lean}`OrientedQuiver G n.toOrientation` has a directed path
+from {lean}`s` to {lean}`t`. -/
 theorem nonempty_path_source_sink_of_preconnected (n : G.STNumbering s t) (hG : G.Preconnected) :
     Nonempty (Quiver.Path (OrientedQuiver.vertex G n.toOrientation s)
       (OrientedQuiver.vertex G n.toOrientation t)) := by
@@ -635,8 +653,8 @@ theorem nonempty_path_source_sink_of_preconnected (n : G.STNumbering s t) (hG : 
     obtain ⟨p⟩ := n.nonempty_path_to_sink_of_ne_source hadj.ne'
     exact ⟨(n.arrow hadj (n.numbering_source_lt_iff.2 hadj.ne')).toPath.comp p⟩
 
-/-- When `G` is preconnected, every vertex of `OrientedQuiver G n.toOrientation` is reachable from
-`s`. -/
+/-- When {lean}`G` is preconnected, every vertex of {lean}`OrientedQuiver G n.toOrientation` is
+reachable from {lean}`s`. -/
 theorem nonempty_path_from_source (n : G.STNumbering s t) (hG : G.Preconnected)
     (x : OrientedQuiver G n.toOrientation) :
     Nonempty (Quiver.Path (OrientedQuiver.vertex G n.toOrientation s) x) := by
@@ -646,7 +664,8 @@ theorem nonempty_path_from_source (n : G.STNumbering s t) (hG : G.Preconnected)
   · exact n.nonempty_path_source_sink_of_preconnected hG
   · exact n.nonempty_path_from_source_of_ne_sink hvt
 
-/-- When `G` is preconnected, every vertex of `OrientedQuiver G n.toOrientation` can reach `t`. -/
+/-- When {lean}`G` is preconnected, every vertex of {lean}`OrientedQuiver G n.toOrientation` can
+reach {lean}`t`. -/
 theorem nonempty_path_to_sink (n : G.STNumbering s t) (hG : G.Preconnected)
     (x : OrientedQuiver G n.toOrientation) :
     Nonempty (Quiver.Path x (OrientedQuiver.vertex G n.toOrientation t)) := by
@@ -656,21 +675,24 @@ theorem nonempty_path_to_sink (n : G.STNumbering s t) (hG : G.Preconnected)
   · exact n.nonempty_path_source_sink_of_preconnected hG
   · exact n.nonempty_path_to_sink_of_ne_source hvs
 
-/-- When `G` is preconnected, `s` is the unique source of `OrientedQuiver G n.toOrientation`. -/
+/-- When {lean}`G` is preconnected, {lean}`s` is the unique source of
+{lean}`OrientedQuiver G n.toOrientation`. -/
 theorem isSource_iff (n : G.STNumbering s t) (hG : G.Preconnected)
     {x : OrientedQuiver G n.toOrientation} :
     TauCeti.Quiver.IsSource x ↔ x = OrientedQuiver.vertex G n.toOrientation s :=
   ⟨fun h ↦ (h.eq_of_path (n.nonempty_path_from_source hG x).some).symm,
     fun h ↦ h ▸ n.isSource_source⟩
 
-/-- When `G` is preconnected, `t` is the unique sink of `OrientedQuiver G n.toOrientation`. -/
+/-- When {lean}`G` is preconnected, {lean}`t` is the unique sink of
+{lean}`OrientedQuiver G n.toOrientation`. -/
 theorem isSink_iff (n : G.STNumbering s t) (hG : G.Preconnected)
     {x : OrientedQuiver G n.toOrientation} :
     TauCeti.Quiver.IsSink x ↔ x = OrientedQuiver.vertex G n.toOrientation t :=
   ⟨fun h ↦ h.eq_of_path (n.nonempty_path_to_sink hG x).some,
     fun h ↦ h ▸ n.isSink_sink⟩
 
-/-- When `G` is preconnected, `s` is the unique vertex with no lower-numbered neighbour. -/
+/-- When {lean}`G` is preconnected, {lean}`s` is the unique vertex with no lower-numbered neighbour.
+-/
 theorem forall_not_adj_and_numbering_lt_iff (n : G.STNumbering s t) (hG : G.Preconnected) {v : V} :
     (∀ u, ¬(G.Adj u v ∧ n.numbering u < n.numbering v)) ↔ v = s := by
   refine ⟨fun h ↦ by_contra fun hvs ↦ ?_, ?_⟩
@@ -682,16 +704,17 @@ theorem forall_not_adj_and_numbering_lt_iff (n : G.STNumbering s t) (hG : G.Prec
   · rintro rfl u ⟨-, hlt⟩
     exact n.not_lt_numbering_source u hlt
 
-/-- When `G` is preconnected, `t` is the unique vertex with no higher-numbered neighbour. -/
+/-- When {lean}`G` is preconnected, {lean}`t` is the unique vertex with no higher-numbered
+neighbour. -/
 theorem forall_not_adj_and_lt_numbering_iff (n : G.STNumbering s t) (hG : G.Preconnected) {v : V} :
     (∀ w, ¬(G.Adj v w ∧ n.numbering v < n.numbering w)) ↔ v = t := by
   rw [← n.symm.forall_not_adj_and_numbering_lt_iff hG]
   simp only [adj_comm, symm_numbering_apply, Fin.rev_lt_rev]
 
-/-! ### `2`-vertex-connectivity from an `st`-numbering -/
+/-! ### $`2`-vertex-connectivity from an $`st`-numbering -/
 
-/-- Avoiding any single vertex `z`, every remaining vertex `v ≠ z` has a walk in
-`G ⊔ SimpleGraph.edge s t` to `s` (when `z ≠ s`) or to `t` (when `z = s`). -/
+/-- Avoiding any single vertex {lean}`z`, every remaining vertex $`v \ne z` has a walk in
+{lean}`G ⊔ SimpleGraph.edge s t` to {lean}`s` (when $`z \ne s`) or to {lean}`t` (when $`z = s`). -/
 private theorem exists_walk_avoiding_singleton (n : G.STNumbering s t) (hst : s ≠ t) (z : V) :
     ∃ r, r ≠ z ∧ ∀ ⦃v⦄, v ≠ z → ∃ p : (G ⊔ SimpleGraph.edge s t).Walk v r, z ∉ p.support := by
   by_cases hzs : z = s
@@ -727,8 +750,8 @@ private theorem exists_walk_avoiding_singleton (n : G.STNumbering s t) (hst : s 
           rcases hz with rfl | rfl
           exacts [hzt rfl, hzs rfl]
 
-/-- On at least three vertices, admitting an `st`-numbering makes `G ⊔ SimpleGraph.edge s t`
-`2`-vertex-connected. -/
+/-- On at least three vertices, admitting an $`st`-numbering makes {lean}`G ⊔ SimpleGraph.edge s t`
+$`2`-vertex-connected. -/
 theorem isVertexConnected_two_sup_edge (n : G.STNumbering s t) (h3 : 3 ≤ Fintype.card V) :
     (G ⊔ SimpleGraph.edge s t).IsVertexConnected 2 := by
   have : Nontrivial V := Fintype.one_lt_card_iff_nontrivial.1 (by omega)
@@ -761,8 +784,8 @@ theorem isVertexConnected_two_sup_edge (n : G.STNumbering s t) (h3 : 3 ≤ Finty
   rw [Walk.mem_support_append_iff, Walk.support_reverse, List.mem_reverse] at hx
   exact hx.elim hpa hpb
 
-/-- On at least three vertices with `G.Adj s t`, admitting an `st`-numbering makes `G` itself
-`2`-vertex-connected. -/
+/-- On at least three vertices with {lean}`G.Adj s t`, admitting an $`st`-numbering makes {lean}`G`
+itself $`2`-vertex-connected. -/
 theorem isVertexConnected_two (n : G.STNumbering s t) (h3 : 3 ≤ Fintype.card V)
     (hst : G.Adj s t) : G.IsVertexConnected 2 := by
   have hsup : G ⊔ SimpleGraph.edge s t = G := sup_eq_left.2 ((edge_le_iff G).2 (.inr hst))
@@ -770,13 +793,13 @@ theorem isVertexConnected_two (n : G.STNumbering s t) (h3 : 3 ≤ Fintype.card V
 
 end STNumbering
 
-/-! ### Existence of `st`-numberings via open-ear insertion -/
+/-! ### Existence of $`st`-numberings via open-ear insertion -/
 
 section Existence
 
-/-- A partial `st`-numbering stored as a duplicate-free vertex list starting with `s` and ending
-with `t`, in which every intermediate vertex already has a predecessor neighbour and a successor
-neighbour in sublist order. -/
+/-- A partial $`st`-numbering stored as a duplicate-free vertex list starting with {lean}`s` and
+ending with {lean}`t`, in which every intermediate vertex already has a predecessor neighbour and a
+successor neighbour in sublist order. -/
 private structure IsPartialSTList (G : SimpleGraph V) (s t : V) (L : List V) : Prop where
   nodup : L.Nodup
   head?_eq : L.head? = some s
@@ -796,9 +819,9 @@ private theorem isPartialSTList_pair {G : SimpleGraph V} {s t : V} (hst : s ≠ 
     simp only [List.mem_cons, List.not_mem_nil, or_false] at hv
     exact hv.elim (fun h ↦ (hvs h).elim) (fun h ↦ (hvt h).elim)
 
-/-- Inserting the internal vertices of a `G`-path `R` from `a` to `b` immediately after `a` in
-`L = A ++ a :: B` (where `b ∈ B` and all internal vertices of `R` lie outside `L`) extends the
-partial `st`-list to one containing `R.support`. -/
+/-- Inserting the internal vertices of a {lean}`G`-path {lean}`R` from {lean}`a` to {lean}`b`
+immediately after {lean}`a` in $`L = A ++ a :: B` (where $`b \in B` and all internal vertices of
+{lean}`R` lie outside $`L`) extends the partial $`st`-list to one containing {lean}`R.support`. -/
 private theorem IsPartialSTList.insertPath {G : SimpleGraph V} {s t a b : V} {A B : List V}
     (hL : IsPartialSTList G s t (A ++ a :: B)) (hbB : b ∈ B) (R : G.Walk a b) (hR : R.IsPath)
     (hint : ∀ v ∈ R.support, v ≠ a → v ≠ b → v ∉ A ++ a :: B) :
@@ -855,8 +878,9 @@ private theorem IsPartialSTList.insertPath {G : SimpleGraph V} {s t a b : V} {A 
     have hL'_eq : L' = (A ++ a :: I) ++ B := by simp [L']
     rw [hL'_eq, hlast, ← hlast (A ++ [a]), ← hL_eq, hL.getLast?_eq]
 
-/-- Given a vertex `x ∉ L`, `2`-vertex-connectivity of `G ⊔ SimpleGraph.edge s t` extends a partial
-`st`-list `L` to one containing `L` as a sublist together with `x`. -/
+/-- Given a vertex $`x \notin L`, $`2`-vertex-connectivity of {lean}`G ⊔ SimpleGraph.edge s t`
+extends a partial $`st`-list {lean}`L` to one containing {lean}`L` as a sublist together with
+{lean}`x`. -/
 private theorem IsPartialSTList.exists_extend [Finite V] {G : SimpleGraph V} {s t x : V}
     {L : List V} (hL : IsPartialSTList G s t L) (hst : s ≠ t)
     (hG : (G ⊔ SimpleGraph.edge s t).IsVertexConnected 2) (hxL : x ∉ L) :
@@ -890,7 +914,8 @@ private theorem IsPartialSTList.exists_extend [Finite V] {G : SimpleGraph V} {s 
   obtain ⟨L', hL', hLL', hRL'⟩ := hL.insertPath hbB R hR_path hR_int
   exact ⟨L', hL', hLL', hRL' x hxR⟩
 
-/-- Convert a complete `IsPartialSTList` covering all of `V` into an `STNumbering`. -/
+/-- Convert a complete {name}`IsPartialSTList` covering all of {lean}`V` into an
+{name}`STNumbering`. -/
 private def IsPartialSTList.toSTNumbering [Fintype V] [DecidableEq V] {G : SimpleGraph V}
     {s t : V} {L : List V} (hL : IsPartialSTList G s t L) (hall : ∀ v : V, v ∈ L) :
     G.STNumbering s t := by
@@ -935,9 +960,9 @@ private def IsPartialSTList.toSTNumbering [Fintype V] [DecidableEq V] {G : Simpl
     simp only [num, Equiv.trans_apply, finCongr_apply, Fin.val_cast, ht']
     omega
 
-/-- **Lempel–Even–Cederbaum theorem (existence).** Let `s ≠ t` be distinct vertices of a finite
-simple graph `G` such that `G ⊔ SimpleGraph.edge s t` is `2`-vertex-connected. Then `G` admits an
-`st`-numbering. -/
+/-- *Lempel–Even–Cederbaum theorem (existence).* Let $`s \ne t` be distinct vertices of a finite
+simple graph {lean}`G` such that {lean}`G ⊔ SimpleGraph.edge s t` is $`2`-vertex-connected. Then
+{lean}`G` admits an $`st`-numbering. -/
 theorem nonempty_stNumbering_of_isVertexConnected_two_sup_edge [Fintype V] {G : SimpleGraph V}
     {s t : V} (hst : s ≠ t) (hG : (G ⊔ SimpleGraph.edge s t).IsVertexConnected 2) :
     Nonempty (G.STNumbering s t) := by
@@ -960,32 +985,32 @@ theorem nonempty_stNumbering_of_isVertexConnected_two_sup_edge [Fintype V] {G : 
       have hle_card : L'.length ≤ Fintype.card V := hL'.nodup.length_le_card
       exact ih (Fintype.card V - L'.length) (by omega) L' hL' rfl
 
-/-- Any `2`-vertex-connected finite simple graph admits an `st`-numbering between any two distinct
-vertices `s ≠ t`. -/
+/-- Any $`2`-vertex-connected finite simple graph admits an $`st`-numbering between any two distinct
+vertices $`s \ne t`. -/
 theorem IsVertexConnected.nonempty_stNumbering_of_ne [Fintype V] {G : SimpleGraph V}
     (hG : G.IsVertexConnected 2) {s t : V} (hst : s ≠ t) :
     Nonempty (G.STNumbering s t) :=
   nonempty_stNumbering_of_isVertexConnected_two_sup_edge hst (hG.mono le_sup_left)
 
-/-- Any `2`-vertex-connected finite simple graph admits an `st`-numbering across any chosen edge
-`G.Adj s t`. -/
+/-- Any $`2`-vertex-connected finite simple graph admits an $`st`-numbering across any chosen edge
+{lean}`G.Adj s t`. -/
 theorem IsVertexConnected.nonempty_stNumbering [Fintype V] {G : SimpleGraph V}
     (hG : G.IsVertexConnected 2) {s t : V} (hst : G.Adj s t) :
     Nonempty (G.STNumbering s t) :=
   hG.nonempty_stNumbering_of_ne hst.ne
 
-/-- **Lempel–Even–Cederbaum theorem.** On a finite vertex type with at least three vertices, a
-simple graph `G` admits an `st`-numbering for distinct vertices `s ≠ t` if and only if
-`G ⊔ SimpleGraph.edge s t` is `2`-vertex-connected. -/
+/-- *Lempel–Even–Cederbaum theorem.* On a finite vertex type with at least three vertices, a
+simple graph {lean}`G` admits an $`st`-numbering for distinct vertices $`s \ne t` if and only if
+{lean}`G ⊔ SimpleGraph.edge s t` is $`2`-vertex-connected. -/
 theorem nonempty_stNumbering_iff_isVertexConnected_two_sup_edge [Fintype V] {G : SimpleGraph V}
     (h3 : 3 ≤ Fintype.card V) {s t : V} (hst : s ≠ t) :
     Nonempty (G.STNumbering s t) ↔ (G ⊔ SimpleGraph.edge s t).IsVertexConnected 2 :=
   ⟨fun ⟨n⟩ ↦ n.isVertexConnected_two_sup_edge h3,
     nonempty_stNumbering_of_isVertexConnected_two_sup_edge hst⟩
 
-/-- **Lempel–Even–Cederbaum theorem for adjacent endpoints.** On a finite vertex type with at least
-three vertices, a simple graph `G` with `G.Adj s t` admits an `st`-numbering if and only if `G` is
-`2`-vertex-connected. -/
+/-- *Lempel–Even–Cederbaum theorem for adjacent endpoints.* On a finite vertex type with at least
+three vertices, a simple graph {lean}`G` with {lean}`G.Adj s t` admits an $`st`-numbering if and
+only if {lean}`G` is $`2`-vertex-connected. -/
 theorem nonempty_stNumbering_iff_isVertexConnected_two [Fintype V] {G : SimpleGraph V}
     (h3 : 3 ≤ Fintype.card V) {s t : V} (hst : G.Adj s t) :
     Nonempty (G.STNumbering s t) ↔ G.IsVertexConnected 2 :=

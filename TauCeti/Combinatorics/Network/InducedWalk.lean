@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Combinatorics.Network.Walk
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Walks in induced arrow families
@@ -16,10 +19,10 @@ reachability in the restricted family with ambient reachability avoiding the dis
 
 ## Main results
 
-* `Set.inducedHom`: the arrow family induced on a vertex set.
-* `TauCeti.ArrowWalk.coeInduced`: the ambient walk underlying a walk in an induced family.
-* `TauCeti.Set.reachableAvoiding_inducedHom_iff`: reachability in an induced family is ambient
-  reachability avoiding both discarded vertices and a further set of induced vertices.
+* {forward}`Set.inducedHom`: the arrow family induced on a vertex set.
+* {forward}`TauCeti.ArrowWalk.coeInduced`: the ambient walk underlying a walk in an induced family.
+* {forward}`TauCeti.Set.reachableAvoiding_inducedHom_iff`: reachability in an induced family is
+  ambient reachability avoiding both discarded vertices and a further set of induced vertices.
 -/
 
 public section
@@ -30,11 +33,11 @@ namespace Set
 
 variable {V : Type u}
 
-/-- The arrow family induced by `Q` on a set `S` of vertices. -/
+/-- The arrow family induced by {lean}`Q` on a set {lean}`S` of vertices. -/
 abbrev inducedHom (S : Set V) (Q : V → V → Type v) (x y : S) : Type v :=
   Q x y
 
-/-- The inclusion of the arrow family induced on `S` into its ambient arrow family. -/
+/-- The inclusion of the arrow family induced on {lean}`S` into its ambient arrow family. -/
 def inducedHomInclusion (S : Set V) (Q : V → V → Type v) :
     @Prefunctor S (Quiver.mk fun x y ↦ S.inducedHom Q x y) V (Quiver.mk Q) := by
   letI : Quiver S := Quiver.mk fun x y ↦ S.inducedHom Q x y
@@ -86,8 +89,8 @@ theorem vertices_coeInduced {S : Set V} {s t : S}
   exact @Prefunctor.vertices_mapPath S V
     (Quiver.mk fun x y ↦ S.inducedHom Q x y) (Quiver.mk Q) (S.inducedHomInclusion Q) s t p
 
-/-- A walk all of whose vertices lie in `S` lifts to the induced arrow family on `S`, without
-changing its ambient walk. -/
+/-- A walk all of whose vertices lie in {lean}`S` lifts to the induced arrow family on {lean}`S`,
+without changing its ambient walk. -/
 theorem exists_induced_coe_eq {S : Set V} {s t : V} (p : ArrowWalk Q s t)
     (hs : s ∈ S) (ht : t ∈ S) (hp : ∀ x ∈ p.vertices, x ∈ S) :
     ∃ p' : ArrowWalk (S.inducedHom Q) ⟨s, hs⟩ ⟨t, ht⟩, p'.coeInduced = p := by
@@ -113,8 +116,8 @@ namespace Set
 
 variable {S : Set V} {X : Set S} {s t : S}
 
-/-- Avoiding `X` in the arrow family induced on `S` is the same as avoiding the discarded
-vertices and the ambient image of `X` in the original arrow family. -/
+/-- Avoiding {lean}`X` in the arrow family induced on {lean}`S` is the same as avoiding the
+discarded vertices and the ambient image of {lean}`X` in the original arrow family. -/
 theorem reachableAvoiding_inducedHom_iff :
     ReachableAvoiding (S.inducedHom Q) X s t ↔
       ReachableAvoiding Q (Sᶜ ∪ Subtype.val '' X) s t := by

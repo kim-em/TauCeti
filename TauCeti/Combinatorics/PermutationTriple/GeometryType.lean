@@ -8,12 +8,15 @@ module
 public import Mathlib.Data.Rat.Lemmas
 public import Mathlib.Data.PNat.Defs
 public import TauCeti.Combinatorics.PermutationTriple.CycleData
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orders and geometry types of permutation triples
 
 The order triple of a permutation triple records the orders of its monodromies at the ordered
-branch points `0`, `1`, and `∞`.  It is the `abc` invariant used in the classification of
+branch points $`0`, $`1`, and $`\infty`.  It is the $`abc` invariant used in the classification of
 three-point covers.  Each entry is also the least common multiple of the corresponding full
 cycle partition.
 
@@ -24,11 +27,11 @@ inverting all three permutations to change composition convention.
 
 ## Main declarations
 
-* `TauCeti.PermutationTriple.orderTriple`: the ordered triple of permutation orders.
-* `TauCeti.GeometryType`: the spherical, Euclidean, and hyperbolic trichotomy.
-* `TauCeti.GeometryType.ofOrders`: the geometry type determined by three orders.
-* `TauCeti.PermutationTriple.geometryType`: the geometry type of a permutation triple.
-* `TauCeti.PermutationTriple.geometryType_eq_of_sum_eq`: equality of reciprocal order sums
+* {forward}`TauCeti.PermutationTriple.orderTriple`: the ordered triple of permutation orders.
+* {forward}`TauCeti.GeometryType`: the spherical, Euclidean, and hyperbolic trichotomy.
+* {forward}`TauCeti.GeometryType.ofOrders`: the geometry type determined by three orders.
+* {forward}`TauCeti.PermutationTriple.geometryType`: the geometry type of a permutation triple.
+* {forward}`TauCeti.PermutationTriple.geometryType_eq_of_sum_eq`: equality of reciprocal order sums
   determines equality of geometry types.
 
 ## References
@@ -47,7 +50,7 @@ namespace PermutationTriple
 
 variable {n m : ℕ}
 
-/-- The ordered triple of the orders of the monodromies at `0`, `1`, and `∞`. -/
+/-- The ordered triple of the orders of the monodromies at $`0`, $`1`, and $`\infty`. -/
 noncomputable def orderTriple (t : PermutationTriple n) : ℕ × ℕ × ℕ :=
   (orderOf t.σ0, orderOf t.σ1, orderOf t.σinf)
 
@@ -70,7 +73,7 @@ theorem orderTriple_eq_lcm_cycleData (t : PermutationTriple n) :
   simp only [orderTriple, cycleData_σ0, cycleData_σ1, cycleData_σinf,
     Equiv.Perm.lcm_parts_partition]
 
-/-- The trivial triple has order triple `(1, 1, 1)`. -/
+/-- The trivial triple has order triple $`(1, 1, 1)`. -/
 @[simp]
 theorem orderTriple_one : (1 : PermutationTriple n).orderTriple = (1, 1, 1) := by
   simp [orderTriple]

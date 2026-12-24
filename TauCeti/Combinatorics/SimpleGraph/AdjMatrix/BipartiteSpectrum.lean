@@ -23,6 +23,9 @@ import TauCeti.LinearAlgebra.Eigenspace.Matrix
 import TauCeti.Combinatorics.SimpleGraph.AdjMatrix.Irreducible
 import TauCeti.LinearAlgebra.Matrix.PerronFrobenius.Irreducible
 import TauCeti.Analysis.Matrix.MulVecNorm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bipartite graphs and symmetric spectra
@@ -32,16 +35,17 @@ any commutative ring. In characteristic zero the polynomial equality also detect
 bipartiteness, since traces of odd powers count closed walks of odd length. Over the reals
 this is equivalent to equality of the root multiplicities at opposite eigenvalues.
 
-For a connected graph, bipartiteness is also detected by the Perron root: if `r` is the Perron
+For a connected graph, bipartiteness is also detected by the Perron root: if $`r` is the Perron
 root of the adjacency matrix, with a strictly positive eigenvector, then the graph is bipartite
-if and only if `-r` is an eigenvalue (`SimpleGraph.isBipartite_iff_neg_mem_spectrum`).
+if and only if $`-r` is an eigenvalue ({forward}`SimpleGraph.isBipartite_iff_neg_mem_spectrum`).
 
 ## References
 
-* A. E. Brouwer and W. H. Haemers, *Spectra of Graphs*, Proposition 3.4.1.
-* Axiom Math, [`CFSG-applications`, `nonempty_coloring`](https://github.com/AxiomMath/CFSG-applications/blob/3e9c51c6670343c4a740818fa1027f5fe3252b7b/conditional/CFSGOutside/VanDamHaemers/Facts.lean#L85-L111).
-  The converse uses the odd closed-walk argument from this special case, with traces deduced
-  from equality of characteristic polynomials.
+* A. E. Brouwer and W. H. Haemers, _Spectra of Graphs_, Proposition 3.4.1.
+* Axiom Math, _CFSG-applications_, [its lemma on nonempty
+  colorings](https://github.com/AxiomMath/CFSG-applications/blob/3e9c51c6670343c4a740818fa1027f5fe3252b7b/conditional/CFSGOutside/VanDamHaemers/Facts.lean#L85-L111).
+  The converse uses the odd closed-walk argument from this special case, with traces deduced from
+  equality of characteristic polynomials.
 -/
 
 public section
@@ -107,8 +111,8 @@ theorem isBipartite_iff_rootMultiplicity_neg :
     (isHermitian_iff_isSymm.mpr (G.isSymm_adjMatrix (α := ℝ))).splits_charpoly
 
 /-- For a bipartite graph the adjacency spectrum over any commutative ring is symmetric: if
-`μ` is an eigenvalue then so is `-μ`. Conjugation by the sign diagonal of a bipartition sends
-the adjacency matrix to its negative, and conjugation preserves the spectrum. -/
+{lean}`μ` is an eigenvalue then so is $`-\mu`. Conjugation by the sign diagonal of a bipartition
+sends the adjacency matrix to its negative, and conjugation preserves the spectrum. -/
 theorem IsBipartite.neg_mem_spectrum_adjMatrix (h : G.IsBipartite) {K : Type*} [CommRing K] {μ : K}
     (hμ : μ ∈ spectrum K (G.adjMatrix K)) : -μ ∈ spectrum K (G.adjMatrix K) := by
   obtain ⟨D, hD, hconj⟩ := h.exists_mul_adjMatrix_mul_eq_neg K
@@ -124,8 +128,8 @@ theorem IsBipartite.neg_mem_spectrum_adjMatrix (h : G.IsBipartite) {K : Type*} [
   rwa [h1] at h2
 
 omit [DecidableEq V] in
-/-- Row form of an eigenvector equation: `A *ᵥ z = μ • z` says each row sum over the
-neighbours equals `μ * z v`. -/
+/-- Row form of an eigenvector equation: $`A z = \mu z` says each row sum over the
+neighbours equals {lean}`μ * z v`. -/
 private lemma sum_neighborFinset_eq_of_mulVec_eq_smul {μ : ℝ} {z : V → ℝ}
     (hz : G.adjMatrix ℝ *ᵥ z = μ • z) (v : V) :
     ∑ w ∈ G.neighborFinset v, z w = μ * z v := by
@@ -135,8 +139,8 @@ private lemma sum_neighborFinset_eq_of_mulVec_eq_smul {μ : ℝ} {z : V → ℝ}
   exact h
 
 omit [DecidableEq V] in
-/-- The row sum of `|z|` is nonnegative, so `r * |z v| ≥ 0` wherever
-`A *ᵥ |z| = r • |z|`. -/
+/-- The row sum of $`|z|` is nonnegative, so {lean}`r * |z v| ≥ 0` wherever
+$`A |z| = r |z|`. -/
 private lemma nonneg_mul_abs_of_adjMatrix_mulVec_abs_eq {r : ℝ} {z : V → ℝ}
     (hAy : G.adjMatrix ℝ *ᵥ (fun v ↦ |z v|) = r • (fun v ↦ |z v|)) (v : V) :
     0 ≤ r * |z v| :=
@@ -144,7 +148,7 @@ private lemma nonneg_mul_abs_of_adjMatrix_mulVec_abs_eq {r : ℝ} {z : V → ℝ
 
 omit [DecidableEq V] in
 /-- Equality in the triangle inequality on a row forces one sign: all values of
-`z` on the neighbours of `v` are nonnegative, or all are nonpositive. -/
+{lean}`z` on the neighbours of {lean}`v` are nonnegative, or all are nonpositive. -/
 private lemma sign_same_of_adjMatrix_mulVec_abs_eq {r : ℝ} {z : V → ℝ}
     (hz : G.adjMatrix ℝ *ᵥ z = (-r) • z)
     (hAy : G.adjMatrix ℝ *ᵥ (fun v ↦ |z v|) = r • (fun v ↦ |z v|)) (v : V) :
@@ -171,8 +175,8 @@ private lemma sign_same_of_adjMatrix_mulVec_abs_eq {r : ℝ} {z : V → ℝ}
     exact mul_nonpos_of_nonneg_of_nonpos (norm_nonneg _) hc0
 
 omit [DecidableEq V] in
-/-- Adjacent vertices carry opposite signs: the common sign on the row of `v`
-cannot agree with `z v` itself, since the row sum equals `-r * z v`. -/
+/-- Adjacent vertices carry opposite signs: the common sign on the row of {lean}`v`
+cannot agree with {lean}`z v` itself, since the row sum equals {lean}`-r * z v`. -/
 private lemma sign_opposite_of_adj {r : ℝ} {z : V → ℝ}
     (hz : G.adjMatrix ℝ *ᵥ z = (-r) • z)
     (hAy : G.adjMatrix ℝ *ᵥ (fun v ↦ |z v|) = r • (fun v ↦ |z v|))
@@ -215,9 +219,9 @@ private lemma sign_opposite_of_adj {r : ℝ} {z : V → ℝ}
       rw [abs_of_nonpos hv] at hnn
       linarith
 
-/-- **Bipartite iff `-r` is an eigenvalue**: a connected graph whose adjacency matrix has
-Perron root `r`, with a strictly positive eigenvector `x`, is bipartite if and only if `-r`
-is an adjacency eigenvalue. -/
+/-- *Bipartite iff $`-r` is an eigenvalue*: a connected graph whose adjacency matrix has Perron root
+{lean}`r`, with a strictly positive eigenvector {lean}`x`, is bipartite if and only if $`-r` is an
+adjacency eigenvalue. -/
 theorem isBipartite_iff_neg_mem_spectrum (hG : G.Connected) {r : ℝ} {x : V → ℝ}
     (hx : ∀ v, 0 < x v) (hAx : G.adjMatrix ℝ *ᵥ x = r • x) :
     G.IsBipartite ↔ -r ∈ spectrum ℝ (G.adjMatrix ℝ) := by

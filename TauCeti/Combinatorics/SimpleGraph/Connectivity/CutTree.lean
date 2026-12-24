@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Combinatorics.Network.MinimumCut.Graph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cut trees for finite simple graphs
@@ -15,30 +18,33 @@ The unit cut capacity of a vertex set counts graph edges crossing to its complem
 for this function records local edge reachability as the minimum weight on each tree path, and a
 minimum-weight path edge recovers an actual minimum cut of the original simple graph.
 
-The threshold form says that deleting tree edges of weight below `k` leaves precisely the local
-`k`-edge-reachability classes. When the vertex type has at least two elements, a minimum-weight
+The threshold form says that deleting tree edges of weight below $`k` leaves precisely the local
+$`k`-edge-reachability classes. When the vertex type has at least two elements, a minimum-weight
 tree edge also records the global edge connectivity.
 
 ## Main results
 
-* `SimpleGraph.exists_isUnitCutTree`: every nonempty finite simple graph has a unit cut tree.
-* `IsFlowEquivalentTree.reachable_deleteEdges_iff_simpleGraph_isEdgeReachable`: the threshold
-  partition of a unit cut tree is local edge reachability in the original graph.
-* `IsCutTree.simpleGraph_edgeReachability_eq_unitCutCapacity_edgeSide`: a minimum-weight tree-path
-  edge recovers a minimum cut in the original graph.
-* `IsFlowEquivalentTree.exists_edge_simpleGraph_edgeConnectivity_eq_weight`: global edge
-  connectivity is the minimum tree-edge weight.
+* {forward}`SimpleGraph.exists_isUnitCutTree`: every nonempty finite simple graph has a unit cut
+  tree.
+* {forward (full := TauCeti.TerminalCut.IsFlowEquivalentTree.reachable_deleteEdges_iff_simpleGraph_isEdgeReachable)}`IsFlowEquivalentTree.reachable_deleteEdges_iff_simpleGraph_isEdgeReachable`:
+  the threshold partition of a unit cut tree is local edge reachability in the original graph.
+* {forward (full := TauCeti.TerminalCut.IsCutTree.simpleGraph_edgeReachability_eq_unitCutCapacity_edgeSide)}`IsCutTree.simpleGraph_edgeReachability_eq_unitCutCapacity_edgeSide`:
+  a minimum-weight tree-path edge recovers a minimum cut in the original graph.
+* {forward (full := TauCeti.TerminalCut.IsFlowEquivalentTree.exists_edge_simpleGraph_edgeConnectivity_eq_weight)}`IsFlowEquivalentTree.exists_edge_simpleGraph_edgeConnectivity_eq_weight`:
+  global edge connectivity is the minimum tree-edge weight.
 
 ## References
 
-* R. E. Gomory and T. C. Hu, *Multi-terminal network flows*, J. SIAM 9 (1961), 551--570.
-* D. Gusfield, *Very Simple Methods for All Pairs Network Flow Analysis*, SIAM J. Comput. 19
+* R. E. Gomory and T. C. Hu, _Multi-terminal network flows_, J. SIAM 9 (1961), 551--570.
+* D. Gusfield, _Very Simple Methods for All Pairs Network Flow Analysis_, SIAM J. Comput. 19
   (1990), 143--155.
 
 The multigraph existence and query interface adapted here is developed in
-`TauCeti.Combinatorics.Network.MinimumCut.Graph`, especially
-`Graph.exists_isUnitCutTree`, `IsFlowEquivalentTree.reachable_deleteEdges_iff_isEdgeReachable`,
-and `IsCutTree.edgeReachability_eq_edgeCutCapacity_edgeSide`.
+{module}`TauCeti.Combinatorics.Network.MinimumCut.Graph`, especially
+{name}`Graph.exists_isUnitCutTree`,
+{name (full := TauCeti.TerminalCut.IsFlowEquivalentTree.reachable_deleteEdges_iff_isEdgeReachable)}`IsFlowEquivalentTree.reachable_deleteEdges_iff_isEdgeReachable`,
+and
+{name (full := TauCeti.TerminalCut.IsCutTree.edgeReachability_eq_edgeCutCapacity_edgeSide)}`IsCutTree.edgeReachability_eq_edgeCutCapacity_edgeSide`.
 -/
 
 public section
@@ -80,8 +86,8 @@ theorem exists_weight_eq_simpleGraph_edgeReachability
   refine ⟨e, he, ?_, fun e' he' ↦ hwe.trans_le (hT.le_weight hp he')⟩
   rw [G.edgeReachability_eq_pairMinimumValue_unitCutCapacity hst, ← hwe]
 
-/-- Deleting the cut-tree edges of weight below `k` leaves two vertices connected exactly when
-they are locally `k`-edge-reachable in the original simple graph. -/
+/-- Deleting the cut-tree edges of weight below {lean}`k` leaves two vertices connected exactly when
+they are locally {lean}`k`-edge-reachable in the original simple graph. -/
 theorem reachable_deleteEdges_iff_simpleGraph_isEdgeReachable
     (hT : IsFlowEquivalentTree G.unitCutCapacity T w) (k : ℕ) {s t : V} :
     (T.deleteEdges {e | w e < k}).Reachable s t ↔

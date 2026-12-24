@@ -12,32 +12,38 @@ public import TauCeti.Combinatorics.SimpleGraph.Spectrum
 import TauCeti.Analysis.Fourier.ZMod.Matrix
 import TauCeti.Combinatorics.SimpleGraph.AdjMatrix.Basic
 import TauCeti.Data.ZMod.FinEquiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The adjacency spectrum of the cycle
 
-The adjacency matrix of the cycle `Cₙ = cycleGraph n`, `n ≥ 3`, has the eigenvalues
-`2 cos (2π j / n)`, `j = 0, …, n - 1`, counted with multiplicity
-(Brouwer–Haemers, *Spectra of Graphs*, §1.4.3).
+The adjacency matrix of the cycle $`C_n = \operatorname{cycleGraph}(n)`, $`n \ge 3`, has the
+eigenvalues $`2 \cos(2\pi j / n)`, $`j = 0, \ldots, n - 1`, counted with multiplicity
+(Brouwer–Haemers, _Spectra of Graphs_, §1.4.3).
 
-Indexed by `ZMod n` through `ZMod.finEquiv`, the adjacency matrix of `Cₙ` is the circulant
-matrix whose first column is `e₁ + e₋₁`. The discrete Fourier transform diagonalises every
-circulant (`TauCeti.charpoly_circulant`), and the Fourier coefficient of `e₁ + e₋₁` at `k` is
-`ζ⁻ᵏ + ζᵏ = 2 cos (2π k / n)` for `ζ = e^{2πi/n}`. So the complex characteristic polynomial of
-`A(Cₙ)` is `∏ₖ (X - 2 cos (2π k / n))`; as it has real coefficients, so is the real one, and
-the adjacency spectrum is its multiset of roots. The values at `j` and `n - j` coincide, so most
+Indexed by {forward_lean}`ZMod n` through {name}`ZMod.finEquiv`, the adjacency matrix of $`C_n` is
+the circulant matrix whose first column is $`e_1 + e_{-1}`. The discrete Fourier transform
+diagonalises every circulant ({name}`TauCeti.charpoly_circulant`), and the Fourier coefficient of
+$`e_1 + e_{-1}` at $`k` is $`\zeta^{-k} + \zeta^{k} = 2 \cos(2\pi k / n)` for
+$`\zeta = e^{2\pi i/n}`. So the complex characteristic polynomial of $`A(C_n)` is
+$`\prod_k (X - 2 \cos(2\pi k / n))`; as it has real coefficients, so is the real one, and the
+adjacency spectrum is its multiset of roots. The values at $`j` and $`n - j` coincide, so most
 eigenvalues are double; the multiset records this.
 
 ## Main results
 
-* `SimpleGraph.reindex_adjMatrix_cycleGraph`: indexed by `ZMod n`, `A(Cₙ)` is the circulant
-  matrix with first column `e₁ + e₋₁`.
-* `SimpleGraph.charpoly_adjMatrix_cycleGraph`: `χ_{A(Cₙ)} = ∏_{j < n} (X - 2 cos (2π j / n))`.
-* `SimpleGraph.adjSpectrum_cycleGraph`: `A(Cₙ)` has spectrum `{2 cos (2π j / n) | j < n}`.
+* {forward}`SimpleGraph.reindex_adjMatrix_cycleGraph`: indexed by {forward_lean}`ZMod n`, $`A(C_n)`
+  is the circulant matrix with first column $`e_1 + e_{-1}`.
+* {forward}`SimpleGraph.charpoly_adjMatrix_cycleGraph`:
+  $`\chi_{A(C_n)} = \prod_{j < n} (X - 2 \cos(2\pi j / n))`.
+* {forward}`SimpleGraph.adjSpectrum_cycleGraph`: $`A(C_n)` has spectrum
+  $`\{2 \cos(2\pi j / n) \mid j < n\}`.
 
 ## References
 
-* A. E. Brouwer and W. H. Haemers, *Spectra of Graphs*, Springer Universitext (2012), §1.4.3,
+* A. E. Brouwer and W. H. Haemers, _Spectra of Graphs_, Springer Universitext (2012), §1.4.3,
   pp. 8–9.
 -/
 
@@ -49,9 +55,9 @@ namespace SimpleGraph
 
 variable {n : ℕ}
 
-/-- Indexed by `ZMod n` through `ZMod.finEquiv`, the adjacency matrix of the cycle `Cₙ`,
-`n ≥ 3`, is the circulant matrix whose first column is `e₁ + e₋₁`: the vertices `i` and `j` are
-adjacent exactly when `i - j = ±1`. -/
+/-- Indexed by {lean}`ZMod n` through {name}`ZMod.finEquiv`, the adjacency matrix of the cycle
+$`C_n`, $`n \ge 3`, is the circulant matrix whose first column is $`e_1 + e_{-1}`: the vertices $`i`
+and $`j` are adjacent exactly when $`i - j = \pm1`. -/
 theorem reindex_adjMatrix_cycleGraph (R : Type*) [AddMonoidWithOne R] [NeZero n] (hn : 3 ≤ n) :
     ((cycleGraph n).adjMatrix R).reindex (ZMod.finEquiv n).toEquiv (ZMod.finEquiv n).toEquiv =
       circulant (Pi.single 1 1 + Pi.single (-1) 1) := by
@@ -70,8 +76,8 @@ theorem reindex_adjMatrix_cycleGraph (R : Type*) [AddMonoidWithOne R] [NeZero n]
   · simp [ha, hne]
   · by_cases hb : i - j = -1 <;> simp [ha, hb, hne.symm]
 
-/-- **The characteristic polynomial of the cycle.** For `n ≥ 3`, the adjacency matrix of the
-cycle `Cₙ` has characteristic polynomial `∏_{j < n} (X - 2 cos (2π j / n))`. -/
+/-- *The characteristic polynomial of the cycle.* For $`n \ge 3`, the adjacency matrix of the
+cycle $`C_n` has characteristic polynomial $`\prod_{j < n} (X - 2 \cos(2\pi j / n))`. -/
 theorem charpoly_adjMatrix_cycleGraph (hn : 3 ≤ n) :
     ((cycleGraph n).adjMatrix ℝ).charpoly =
       ∏ j ∈ range n, (X - C (2 * cos (2 * π * j / n))) := by
@@ -98,8 +104,8 @@ theorem charpoly_adjMatrix_cycleGraph (hn : 3 ≤ n) :
   simp only [Polynomial.map_sub, map_X, map_C, Complex.coe_algebraMap]
   exact ZMod.prod_val_eq_prod_range fun j : ℕ ↦ X - C ((2 * cos (2 * π * j / n) : ℝ) : ℂ)
 
-/-- **The spectrum of the cycle.** For `n ≥ 3`, the adjacency spectrum of the cycle `Cₙ` is
-`{2 cos (2π j / n) | j < n}`, with multiplicity. -/
+/-- *The spectrum of the cycle.* For $`n \ge 3`, the adjacency spectrum of the cycle $`C_n` is
+$`\{2 \cos(2\pi j / n) \mid j < n\}`, with multiplicity. -/
 theorem adjSpectrum_cycleGraph (hn : 3 ≤ n) :
     (cycleGraph n).adjSpectrum =
       (Multiset.range n).map fun j : ℕ ↦ 2 * cos (2 * π * j / n) := by

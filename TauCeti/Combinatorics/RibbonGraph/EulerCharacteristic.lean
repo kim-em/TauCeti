@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Combinatorics.RibbonGraph.Classification
 
+set_option doc.verso true
+
 /-!
 # Euler characteristic of a bipartite ribbon graph
 

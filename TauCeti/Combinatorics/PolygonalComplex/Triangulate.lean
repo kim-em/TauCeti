@@ -9,73 +9,80 @@ public import TauCeti.Combinatorics.Graph.Serre.BarycentricSubdivision
 public import TauCeti.Combinatorics.PolygonalComplex.Examples
 public import Mathlib.Basic.Finite.Sum
 import Mathlib.Tactic.FinCases
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Triangulated polygonal complexes and barycentric subdivision
 
-A polygonal complex is *triangulated* (`PolygonalComplex.IsTriangulated`) when it is the
-incidence structure of a simplicial complex of dimension at most two. These are the conditions
-(C1)–(C3) of Gallier and Xu under which a cell complex is a triangulated complex: every face is a
-triangle, a dart is determined by its two endpoints, so that there are no loops and no parallel
-edges, and distinct faces have distinct sets of vertices.
+A polygonal complex is _triangulated_
+({forward (full := TauCeti.PolygonalComplex.IsTriangulated)}`PolygonalComplex.IsTriangulated`) when
+it is the incidence structure of a simplicial complex of dimension at most two. These are the
+conditions (C1)–(C3) of Gallier and Xu under which a cell complex is a triangulated complex: every
+face is a triangle, a dart is determined by its two endpoints, so that there are no loops and no
+parallel edges, and distinct faces have distinct sets of vertices.
 
-The *barycentric subdivision* `C.barycentricSubdivision` of a polygonal complex `C` has as its
-vertices the vertices of `C`, the midpoints of the geometric edges of `C` and the centres of the
-faces of `C`. Its edges are the two halves of every edge of `C`, as in the barycentric subdivision
-`SerreGraph.barycentricSubdivision` of the one-skeleton, and, for every corner `c` of a face `f`,
-an edge from the centre of `f` to the vertex of `c` and an edge from the centre of `f` to the
-midpoint of the side of `f` starting at `c`. The side starting at `c` carries two triangles: the
-centre, the vertex of `c` and the midpoint; and the centre, the midpoint and the vertex at the end
-of the side. These are the first two steps of the proof of Gallier and Xu that every cell complex
-can be refined to a triangulated complex: every edge is subdivided, and every face is coned off
-from a central vertex.
+The _barycentric subdivision_ $`\operatorname{barycentricSubdivision}(C)` of a polygonal complex
+$`C` has as its vertices the vertices of $`C`, the midpoints of the geometric edges of $`C` and the
+centres of the faces of $`C`. Its edges are the two halves of every edge of $`C`, as in the
+barycentric subdivision
+{name (full := TauCeti.SerreGraph.barycentricSubdivision)}`SerreGraph.barycentricSubdivision` of the
+one-skeleton, and, for every corner $`c` of a face $`f`, an edge from the centre of $`f` to the
+vertex of $`c` and an edge from the centre of $`f` to the midpoint of the side of $`f` starting at
+$`c`. The side starting at $`c` carries two triangles: the centre, the vertex of $`c` and the
+midpoint; and the centre, the midpoint and the vertex at the end of the side. These are the first
+two steps of the proof of Gallier and Xu that every cell complex can be refined to a triangulated
+complex: every edge is subdivided, and every face is coned off from a central vertex.
 
-A single subdivision is not triangulated in general: the centre of the torus face `a b a⁻¹ b⁻¹` is
-joined to its single vertex by four parallel edges, one for each corner. What one subdivision
-achieves is *regularity* (`PolygonalComplex.IsRegular`, as for regular CW complexes): no edge is a
-loop and every face is an embedded polygon, with its corners at distinct vertices and its sides on
-distinct geometric edges. Every barycentric subdivision is regular, and the barycentric subdivision
-of a complex is triangulated exactly when the complex is regular. Hence the second barycentric
-subdivision of every polygonal complex is triangulated, as for the Δ-complexes of Hatcher's
-exercise. Barycentric subdivision keeps the Euler characteristic.
+A single subdivision is not triangulated in general: the centre of the torus face
+$`a b a^{-1} b^{-1}` is joined to its single vertex by four parallel edges, one for each corner.
+What one subdivision achieves is _regularity_
+({forward (full := TauCeti.PolygonalComplex.IsRegular)}`PolygonalComplex.IsRegular`, as for regular
+CW complexes): no edge is a loop and every face is an embedded polygon, with its corners at distinct
+vertices and its sides on distinct geometric edges. Every barycentric subdivision is regular, and
+the barycentric subdivision of a complex is triangulated exactly when the complex is regular. Hence
+the second barycentric subdivision of every polygonal complex is triangulated, as for the
+Δ-complexes of Hatcher's exercise. Barycentric subdivision keeps the Euler characteristic.
 
 ## Implementation notes
 
 Gallier and Xu complete their proof by splitting every triangle of the first subdivision into four
-triangles. That need not give a triangulated complex: for the sphere digon `a a⁻¹`, two triangles
-of the first subdivision share two edges, and their corner triangles at the common vertex get two
-parallel inner edges. The second barycentric subdivision avoids this.
+triangles. That need not give a triangulated complex: for the sphere digon $`a a^{-1}`, two
+triangles of the first subdivision share two edges, and their corner triangles at the common vertex
+get two parallel inner edges. The second barycentric subdivision avoids this.
 
 ## Main definitions
 
-* `TauCeti.PolygonalComplex.IsTriangulated`: the complex is a simplicial complex of dimension at
-  most two.
-* `TauCeti.PolygonalComplex.IsRegular`: no edge is a loop and every face is an embedded polygon.
-* `TauCeti.PolygonalComplex.barycentricSubdivision`: the barycentric subdivision, with its
-  one-skeleton `TauCeti.PolygonalComplex.barycentricGraph` and its triangles
-  `TauCeti.PolygonalComplex.barycentricSide`.
+* {forward}`TauCeti.PolygonalComplex.IsTriangulated`: the complex is a simplicial complex of
+  dimension at most two.
+* {forward}`TauCeti.PolygonalComplex.IsRegular`: no edge is a loop and every face is an embedded
+  polygon.
+* {forward}`TauCeti.PolygonalComplex.barycentricSubdivision`: the barycentric subdivision, with its
+  one-skeleton {forward}`TauCeti.PolygonalComplex.barycentricGraph` and its triangles
+  {forward}`TauCeti.PolygonalComplex.barycentricSide`.
 
 ## Main results
 
-* `TauCeti.PolygonalComplex.IsTriangulated.isRegular`: a triangulated complex is regular.
-* `TauCeti.PolygonalComplex.isRegular_barycentricSubdivision`: every barycentric subdivision is
-  regular.
-* `TauCeti.PolygonalComplex.isTriangulated_barycentricSubdivision_iff`: the barycentric subdivision
-  is triangulated exactly when the complex is regular.
-* `TauCeti.PolygonalComplex.isTriangulated_barycentricSubdivision_barycentricSubdivision`: the
-  second barycentric subdivision is triangulated.
-* `TauCeti.PolygonalComplex.eulerChar_barycentricSubdivision`: the Euler characteristic is
+* {forward}`TauCeti.PolygonalComplex.IsTriangulated.isRegular`: a triangulated complex is regular.
+* {forward}`TauCeti.PolygonalComplex.isRegular_barycentricSubdivision`: every barycentric
+  subdivision is regular.
+* {forward}`TauCeti.PolygonalComplex.isTriangulated_barycentricSubdivision_iff`: the barycentric
+  subdivision is triangulated exactly when the complex is regular.
+* {forward}`TauCeti.PolygonalComplex.isTriangulated_barycentricSubdivision_barycentricSubdivision`:
+  the second barycentric subdivision is triangulated.
+* {forward}`TauCeti.PolygonalComplex.eulerChar_barycentricSubdivision`: the Euler characteristic is
   unchanged.
-* `TauCeti.SurfaceModel.isTriangulated_torus_barycentricSubdivision_barycentricSubdivision`,
-  `TauCeti.SurfaceModel.not_isTriangulated_torus_barycentricSubdivision`,
-  `TauCeti.SurfaceModel.not_isTriangulated_sphere_barycentricSubdivision`: the torus needs two
-  subdivisions, and the sphere digon `a a⁻¹` is not regular.
+* {forward}`TauCeti.SurfaceModel.isTriangulated_torus_barycentricSubdivision_barycentricSubdivision`,
+  {forward}`TauCeti.SurfaceModel.not_isTriangulated_torus_barycentricSubdivision`,
+  {forward}`TauCeti.SurfaceModel.not_isTriangulated_sphere_barycentricSubdivision`: the torus needs
+  two subdivisions, and the sphere digon $`a a^{-1}` is not regular.
 
 ## References
 
-* J. Gallier, D. Xu, *A Guide to the Classification Theorem for Compact Surfaces*, Springer, 2013,
+* J. Gallier, D. Xu, _A Guide to the Classification Theorem for Compact Surfaces_, Springer, 2013,
   Chapter 6, conditions (C1)–(C3), p. 84, and Proposition 6.1, pp. 86–87.
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, §2.1, Exercise 23.
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, §2.1, Exercise 23.
 -/
 
 public section
@@ -196,12 +203,13 @@ variable (C)
 /-! ### The barycentric subdivision -/
 
 /-- The one-skeleton of the barycentric subdivision. Its vertices are the vertices and the edge
-midpoints of `C` (the vertices of `C.graph.barycentricSubdivision`) and the face centres of `C`.
-Its darts are the halves `(.inl e, b)` of the darts `e` of `C`, the edges `(.inr (.inl c), b)` from
-the centre of the face of the corner `c` to the vertex of `c`, and the edges `(.inr (.inr c), b)`
-from that centre to the midpoint of the side starting at `c`; for the last two, `b = true` is the
-direction leaving the centre. It is reducible, so that its vertices and darts are seen to be these
-sums. -/
+midpoints of {lean}`C` (the vertices of {lean}`C.graph.barycentricSubdivision`) and the face centres
+of {lean}`C`. Its darts are the halves $`(\operatorname{inl}(e), b)` of the darts $`e` of {lean}`C`,
+the edges $`(\operatorname{inr}(\operatorname{inl}(c)), b)` from the centre of the face of the
+corner $`c` to the vertex of $`c`, and the edges $`(\operatorname{inr}(\operatorname{inr}(c)), b)`
+from that centre to the midpoint of the side starting at $`c`; for the last two,
+{forward_lean}`b = true` is the direction leaving the centre. It is reducible, so that its vertices
+and darts are seen to be these sums. -/
 abbrev barycentricGraph : SerreGraph.{max u v w, max v w} where
   V := C.graph.barycentricSubdivision.V ⊕ C.Face
   E := (C.graph.E ⊕ C.Corner ⊕ C.Corner) × Bool
@@ -220,22 +228,22 @@ abbrev barycentricGraph : SerreGraph.{max u v w, max v w} where
 @[simp] theorem barycentricGraph_tgt (x : C.graph.E ⊕ C.Corner ⊕ C.Corner) (b : Bool) :
     C.barycentricGraph.tgt (x, b) = C.barycentricGraph.src (x, !b) := (rfl)
 
-/-- The sides of the two triangles of the barycentric subdivision on the side starting at the
-corner `c`: the triangle `(c, false)` runs from the centre to the vertex of `c`, along the first
-half of the side to its midpoint, and back to the centre; the triangle `(c, true)` runs from the
-centre to the midpoint, along the second half of the side to the vertex of the next corner, and
-back to the centre. -/
+/-- The sides of the two triangles of the barycentric subdivision on the side starting at the corner
+$`c`: the triangle {forward_lean}`(c, false)` runs from the centre to the vertex of $`c`, along the
+first half of the side to its midpoint, and back to the centre; the triangle
+{forward_lean}`(c, true)` runs from the centre to the midpoint, along the second half of the side to
+the vertex of the next corner, and back to the centre. -/
 def barycentricSide : C.Corner × Bool → Fin 3 → C.barycentricGraph.E
   | (c, false) => ![(.inr (.inl c), true), (.inl (C.outgoing c), true), (.inr (.inr c), false)]
   | (c, true) => ![(.inr (.inr c), true), (.inl (C.graph.rev (C.outgoing c)), false),
       (.inr (.inl (C.nextCorner c)), false)]
 
-/-- The sides of the triangle `(c, false)` of the barycentric subdivision. -/
+/-- The sides of the triangle {lean}`(c, false)` of the barycentric subdivision. -/
 @[simp] theorem barycentricSide_false (c : C.Corner) :
     C.barycentricSide (c, false) =
       ![(.inr (.inl c), true), (.inl (C.outgoing c), true), (.inr (.inr c), false)] := (rfl)
 
-/-- The sides of the triangle `(c, true)` of the barycentric subdivision. -/
+/-- The sides of the triangle {lean}`(c, true)` of the barycentric subdivision. -/
 @[simp] theorem barycentricSide_true (c : C.Corner) :
     C.barycentricSide (c, true) = ![(.inr (.inr c), true),
       (.inl (C.graph.rev (C.outgoing c)), false), (.inr (.inl (C.nextCorner c)), false)] := (rfl)
@@ -246,10 +254,10 @@ theorem tgt_barycentricSide (f : C.Corner × Bool) (i : Fin 3) :
       C.barycentricGraph.src (C.barycentricSide f (finRotate 3 i)) := by
   obtain ⟨c, _ | _⟩ := f <;> fin_cases i <;> simp
 
-/-- The barycentric subdivision of a polygonal complex: its one-skeleton is `C.barycentricGraph`,
-and it has two triangles `(c, false)` and `(c, true)` on the side starting at each corner `c`. It
-is reducible, so that its one-skeleton and faces are seen to be `C.barycentricGraph` and
-`C.Corner × Bool`. -/
+/-- The barycentric subdivision of a polygonal complex: its one-skeleton is
+{lean}`C.barycentricGraph`, and it has two triangles {forward_lean}`(c, false)` and
+{forward_lean}`(c, true)` on the side starting at each corner $`c`. It is reducible, so that its
+one-skeleton and faces are seen to be {lean}`C.barycentricGraph` and {lean}`C.Corner × Bool`. -/
 abbrev barycentricSubdivision : PolygonalComplex.{max u v w, max v w, w} where
   graph := C.barycentricGraph
   Face := C.Corner × Bool
@@ -259,8 +267,8 @@ abbrev barycentricSubdivision : PolygonalComplex.{max u v w, max v w, w} where
   tgt_side := C.tgt_barycentricSide
 
 /-- The vertices of a triangle of the barycentric subdivision: the centre of its face, the
-midpoint of its side, and the vertex at the start of that side (for `b = false`) or at its end
-(for `b = true`). -/
+midpoint of its side, and the vertex at the start of that side (for {lean}`b = false`) or at its end
+(for {lean}`b = true`). -/
 @[simp] theorem faceVertices_barycentricSubdivision (c : C.Corner) (b : Bool) :
     C.barycentricSubdivision.faceVertices (c, b) =
       {.inr c.1, .inl (C.graph.barycentricMidpoint (C.graph.toGeomEdge (C.outgoing c))),
@@ -397,7 +405,7 @@ namespace SurfaceModel
 
 open PolygonalComplex
 
-/-- The torus polygon `a b a⁻¹ b⁻¹` is not regular: its edges are loops. -/
+/-- The torus polygon $`a b a^{-1} b^{-1}` is not regular: its edges are loops. -/
 theorem not_isRegular_torus : ¬torus.IsRegular := by
   rw [torus_toPolygonalComplex]
   exact not_isRegular_polygon _ _
@@ -413,14 +421,14 @@ theorem isTriangulated_torus_barycentricSubdivision_barycentricSubdivision :
     torus.barycentricSubdivision.barycentricSubdivision.IsTriangulated :=
   isTriangulated_barycentricSubdivision_barycentricSubdivision _
 
-/-- The second barycentric subdivision of the torus has Euler characteristic `0`. -/
+/-- The second barycentric subdivision of the torus has Euler characteristic $`0`. -/
 theorem eulerChar_torus_barycentricSubdivision_barycentricSubdivision :
     torus.barycentricSubdivision.barycentricSubdivision.eulerChar = 0 := by
   rw [eulerChar_barycentricSubdivision, eulerChar_barycentricSubdivision]
   exact eulerChar_torus
 
-/-- The sphere digon `a a⁻¹` is not regular: its two sides lie on the same edge, although its two
-corners sit at distinct vertices and its edge is not a loop. -/
+/-- The sphere digon $`a a^{-1}` is not regular: its two sides lie on the same edge, although its
+two corners sit at distinct vertices and its edge is not a loop. -/
 theorem not_isRegular_sphere : ¬sphere.IsRegular := by
   rw [sphere_toPolygonalComplex]
   intro h

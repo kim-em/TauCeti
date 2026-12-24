@@ -11,22 +11,25 @@ public import TauCeti.Combinatorics.Matroid.Minor.Contract
 import Mathlib.Order.Disjointed
 import Mathlib.Order.WellFoundedSet
 import TauCeti.Order.Chain
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Direct sums for flag initial matroids
 
 A base adapted to a finite chain of subsets of the ground set can be chosen one layer at a
-time. At each member `F`, restrict to `F` and contract the union of all strictly earlier members.
-This union is the predecessor of `F`, or the empty set at the first step.
+time. At each member $`F`, restrict to $`F` and contract the union of all strictly earlier members.
+This union is the predecessor of $`F`, or the empty set at the first step.
 
-`Matroid.flagInitial_eq_disjointSigma` identifies the initial matroid with the direct sum of
-these minors when the chain contains the ground set. Adjoining the ground set leaves the
-initial matroid unchanged. Neither flatness nor looplessness is needed: in particular the
-first layer retains the original loops it contains.
+{forward}`Matroid.flagInitial_eq_disjointSigma` identifies the initial matroid with the direct sum
+of these minors when the chain contains the ground set. Adjoining the ground set leaves the initial
+matroid unchanged. Neither flatness nor looplessness is needed: in particular the first layer
+retains the original loops it contains.
 
 ## References
 
-* D. Jensen, M. Kutler and J. Usatine, *The motivic zeta functions of a matroid*,
+* D. Jensen, M. Kutler and J. Usatine, _The motivic zeta functions of a matroid_,
   arXiv:1910.01291v1, §2, in particular Proposition 2.9.
 -/
 
@@ -39,9 +42,9 @@ namespace Matroid
 
 variable {α : Type*} {M : Matroid α} {𝓕 : Finset (Set α)} {B : Set α}
 
-/-- Restrict to `F` and contract the union of all strictly smaller members of `𝓕`. For a
-flag of ground-set subsets this is the minor on the layer of `F`. The first contraction
-is by the empty set, even when `M` has loops. -/
+/-- Restrict to {lean}`F` and contract the union of all strictly smaller members of {lean}`𝓕`. For a
+flag of ground-set subsets this is the minor on the layer of {lean}`F`. The first contraction
+is by the empty set, even when {lean}`M` has loops. -/
 noncomputable def flagMinor (M : Matroid α) (𝓕 : Finset (Set α)) (F : 𝓕) : Matroid α :=
   (M ↾ F.val) ／ ⋃₀ (↑𝓕 ∩ Iio F.val)
 
@@ -79,7 +82,7 @@ theorem iUnion_flagMinor_ground (M : Matroid α) (𝓕 : Finset (Set α)) :
   exact iUnion_disjointed
 
 /-- A base of a layer avoids the predecessor and extends a fixed maximal independent
-subset of the predecessor to one of `F`. The members need not lie in the ground set. -/
+subset of the predecessor to one of {lean}`F`. The members need not lie in the ground set. -/
 theorem flagMinor_isBase_iff_isBasis' (F : 𝓕) {I J : Set α}
     (hI : M.IsBasis' I (⋃₀ (↑𝓕 ∩ Iio F.val))) :
     (M.flagMinor 𝓕 F).IsBase J ↔
@@ -88,7 +91,7 @@ theorem flagMinor_isBase_iff_isBasis' (F : 𝓕) {I J : Set α}
     isBasis_restrict_iff'.2 ⟨hI.isBasis_inter_ground, sUnion_subset fun _ h ↦ h.2.le⟩
   rw [flagMinor_def, h.contract_isBase_iff, isBase_restrict_iff']
 
-/-- If `B` meets the predecessor in a maximal independent set, it does so in `F` exactly
+/-- If {lean}`B` meets the predecessor in a maximal independent set, it does so in {lean}`F` exactly
 when its intersection with the new layer is a base of the minor. -/
 theorem flagMinor_isBase_inter_ground_iff_isBasis' (F : 𝓕)
     (hB : M.IsBasis' (B ∩ ⋃₀ (↑𝓕 ∩ Iio F.val)) (⋃₀ (↑𝓕 ∩ Iio F.val))) :
@@ -129,10 +132,10 @@ theorem forall_isBasis_inter_iff_forall_flagMinor_isBase
 
 variable [M.Finite]
 
-/-- **Direct-sum decomposition of a flag initial matroid.** For a chain ending in the ground
+/-- *Direct-sum decomposition of a flag initial matroid.* For a chain ending in the ground
 set, the initial matroid is the direct sum of the restrictions to the flag members contracted
 by their predecessors. For flags omitting the ground set see
-`flagInitial_eq_disjointSigma_insert_ground`. -/
+{forward}`flagInitial_eq_disjointSigma_insert_ground`. -/
 theorem flagInitial_eq_disjointSigma (h𝓕 : IsChain (· ⊆ ·) (𝓕 : Set (Set α)))
     (hE : ∀ F ∈ 𝓕, F ⊆ M.E) (htop : M.E ∈ 𝓕) :
     M.flagInitial 𝓕 =

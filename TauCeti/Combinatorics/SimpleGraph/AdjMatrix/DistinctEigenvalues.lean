@@ -10,44 +10,52 @@ public import TauCeti.Combinatorics.SimpleGraph.Spectrum
 import Mathlib.Combinatorics.SimpleGraph.Walk.Counting
 import TauCeti.Analysis.Matrix.Spectrum
 import TauCeti.Combinatorics.SimpleGraph.LapMatrix.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Distinct eigenvalues and the diameter
 
-A connected graph of diameter `d` has at least `d + 1` distinct eigenvalues of its adjacency
-matrix `A`, of its Laplacian `L` and of its signless Laplacian `Q`. The three matrices are real
-symmetric with off-diagonal entries `a = 1`, `-1`, `1` on the edges and `0` elsewhere. For such a
-matrix `M` and vertices `x`, `y` at distance `h`, the entry of `Mʰ` at `(x, y)` is `aʰ` times the
-number of shortest walks, which is not `0`, while the entries of the lower powers vanish; hence
-`1, M, …, M^d` are linearly independent. A real symmetric matrix is annihilated by `∏ (X - t)`
-over its distinct eigenvalues `t`, so there are more than `d` of them.
+A connected graph of diameter $`d` has at least $`d + 1` distinct eigenvalues of its adjacency
+matrix $`A`, of its Laplacian $`L` and of its signless Laplacian $`Q`. The three matrices are real
+symmetric with off-diagonal entries $`a = 1`, $`-1`, $`1` on the edges and $`0` elsewhere. For such
+a matrix $`M` and vertices $`x`, $`y` at distance $`h`, the entry of $`M^h` at $`(x, y)` is $`a^h`
+times the number of shortest walks, which is not $`0`, while the entries of the lower powers vanish;
+hence $`1, M, \ldots, M^d` are linearly independent. A real symmetric matrix is annihilated by
+$`\prod_t (X - t)` over its distinct eigenvalues $`t`, so there are more than $`d` of them.
 
-A real symmetric matrix with one distinct eigenvalue is scalar, so `L` or `Q` has exactly one
+A real symmetric matrix with one distinct eigenvalue is scalar, so $`L` or $`Q` has exactly one
 distinct eigenvalue if and only if the graph has no edges, on a nonempty vertex type. A connected
-graph with two distinct eigenvalues of `A`, `L` or `Q` has diameter `1` and is complete.
+graph with two distinct eigenvalues of $`A`, $`L` or $`Q` has diameter $`1` and is complete.
 
 ## Main results
 
-* `SimpleGraph.diam_lt_natDegree_of_aeval_eq_zero`: a monic polynomial annihilating a matrix
-  with the off-diagonal pattern of `G` has degree greater than `diam G`.
-* `SimpleGraph.diam_add_one_le_card_roots_toFinset_charpoly`: such a real matrix has at
-  least `diam G + 1` distinct eigenvalues; `SimpleGraph.diam_add_one_le_card_adjSpectrum_toFinset`
-  and its analogues for `L` and `Q`, on a nonempty vertex type.
-* `SimpleGraph.diam_add_one_le_card_adjSpectrum`: the diameter bound for connected graphs, for
-  `A`, `L` and `Q`.
-* `SimpleGraph.card_lapSpectrum_toFinset_eq_one_iff`: one distinct eigenvalue of `L` or of `Q`.
-* `SimpleGraph.Connected.eq_top_of_card_adjSpectrum_toFinset_eq_two`: two distinct eigenvalues.
+* {forward}`SimpleGraph.diam_lt_natDegree_of_aeval_eq_zero`: a monic polynomial annihilating a
+  matrix with the off-diagonal pattern of $`G` has degree greater than $`\operatorname{diam} G`.
+* {forward}`SimpleGraph.diam_add_one_le_card_roots_toFinset_charpoly`: such a real matrix has at
+  least $`\operatorname{diam} G + 1` distinct eigenvalues;
+  {forward}`SimpleGraph.diam_add_one_le_card_adjSpectrum_toFinset` and its analogues for $`L` and
+  $`Q`, on a nonempty vertex type.
+* {forward}`SimpleGraph.diam_add_one_le_card_adjSpectrum`: the diameter bound for connected graphs,
+  for $`A`, $`L` and $`Q`.
+* {forward}`SimpleGraph.card_lapSpectrum_toFinset_eq_one_iff`: one distinct eigenvalue of $`L` or of
+  $`Q`.
+* {forward}`SimpleGraph.Connected.eq_top_of_card_adjSpectrum_toFinset_eq_two`: two distinct
+  eigenvalues.
 
 ## References
 
-* A. E. Brouwer and W. H. Haemers, *Spectra of Graphs*, Springer Universitext (2012),
+* A. E. Brouwer and W. H. Haemers, _Spectra of Graphs_, Springer Universitext (2012),
   Propositions 1.3.2 and 1.3.3, p. 5, and the introduction to Chapter 15, p. 221.
-* N. Biggs, *Algebraic Graph Theory*, 2nd ed., Cambridge Mathematical Library, Cambridge
+* N. Biggs, _Algebraic Graph Theory_, 2nd ed., Cambridge Mathematical Library, Cambridge
   University Press (1993), Corollary 2.7, p. 10.
 
-The proofs are adapted from B. Braams, `lean-ASGT` (<https://github.com/bjbraams/lean-ASGT>),
-file `ASGT/GraphSpectra/Index.lean` (`diam_add_one_le_card_adjSpectrum`,
-`card_adjSpectrum_toFinset_eq_one_iff`, `Connected.eq_top_of_card_adjSpectrum_toFinset_eq_two`
+The proofs are adapted from B. Braams, [lean-ASGT](https://github.com/bjbraams/lean-ASGT)
+({url}`https://github.com/bjbraams/lean-ASGT`), file ASGT/GraphSpectra/Index.lean
+({forward (full := SimpleGraph.diam_add_one_le_card_adjSpectrum)}`diam_add_one_le_card_adjSpectrum`,
+{forward (full := SimpleGraph.card_adjSpectrum_toFinset_eq_one_iff)}`card_adjSpectrum_toFinset_eq_one_iff`,
+{forward (full := SimpleGraph.Connected.eq_top_of_card_adjSpectrum_toFinset_eq_two)}`Connected.eq_top_of_card_adjSpectrum_toFinset_eq_two`
 and their helpers), with the connectivity hypotheses of the helpers removed.
 -/
 
@@ -59,8 +67,8 @@ namespace SimpleGraph
 
 variable {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]
 
-/-- There is no walk of length `k` from `x` to `y` when `k < dist x y`, so the entry of `Aᵏ` at
-`(x, y)` vanishes. -/
+/-- There is no walk of length {lean}`k` from {lean}`x` to {lean}`y` when
+{forward_lean}`k < dist x y`, so the entry of $`A^k` at $`(x, y)` vanishes. -/
 theorem adjMatrix_pow_apply_eq_zero_of_lt_dist {α : Type*} [Semiring α] {x y : V} {k : ℕ}
     (hk : k < G.dist x y) : (G.adjMatrix α ^ k) x y = 0 := by
   rw [G.adjMatrix_pow_apply_eq_card_walk, G.card_set_walk_length_eq]
@@ -71,10 +79,10 @@ theorem adjMatrix_pow_apply_eq_zero_of_lt_dist {α : Type*} [Semiring α] {x y :
     omega
   simp [he]
 
-/-- Let `M` be a matrix whose off-diagonal entries are `a` on the edges of `G` and `0` elsewhere.
-For `k ≤ dist x y`, the entry of `Mᵏ` at `(x, y)` is `aᵏ` times the number of walks of length `k`
-from `x` to `y`, the entry of `Aᵏ`. In particular, the diagonal of `M` does not affect these
-entries. -/
+/-- Let {lean}`M` be a matrix whose off-diagonal entries are {lean}`a` on the edges of {lean}`G` and
+$`0` elsewhere. For $`k \le \operatorname{dist} x y`, the entry of $`M^k` at $`(x, y)` is $`a^k`
+times the number of walks of length {lean}`k` from {lean}`x` to {lean}`y`, the entry of $`A^k`. In
+particular, the diagonal of {lean}`M` does not affect these entries. -/
 theorem pow_apply_eq_pow_mul_adjMatrix_pow_apply_of_le_dist {R : Type*} [CommSemiring R]
     {M : Matrix V V R} {a : R} (hoff : ∀ x y, x ≠ y → M x y = if G.Adj x y then a else 0)
     (k : ℕ) {x y : V} (hk : k ≤ G.dist x y) :
@@ -98,9 +106,10 @@ theorem pow_apply_eq_pow_mul_adjMatrix_pow_apply_of_le_dist {R : Type*} [CommSem
         simp [hoff x z hxz, he, adjMatrix_apply, pow_succ, mul_assoc, mul_comm]
       · simp [hoff x z hxz, he, adjMatrix_apply]
 
-/-- Let `M` be a matrix over a commutative semiring of characteristic zero without zero divisors,
-whose off-diagonal entries are `a ≠ 0` on the edges of `G` and `0` elsewhere, on a nonempty vertex
-type. Every monic polynomial that annihilates `M` has degree greater than the diameter of `G`. -/
+/-- Let {lean}`M` be a matrix over a commutative semiring of characteristic zero without zero
+divisors, whose off-diagonal entries are $`a \ne 0` on the edges of {lean}`G` and $`0` elsewhere, on
+a nonempty vertex type. Every monic polynomial that annihilates {lean}`M` has degree greater than
+the diameter of {lean}`G`. -/
 theorem diam_lt_natDegree_of_aeval_eq_zero [Nonempty V] {R : Type*} [CommSemiring R]
     [NoZeroDivisors R] [CharZero R] {M : Matrix V V R} {a : R} (ha : a ≠ 0)
     (hoff : ∀ x y, x ≠ y → M x y = if G.Adj x y then a else 0) {p : R[X]} (hp : p.Monic)
@@ -132,9 +141,9 @@ theorem diam_lt_natDegree_of_aeval_eq_zero [Nonempty V] {R : Type*} [CommSemirin
       (Finset.card_pos.mpr ⟨w, G.mem_finsetWalkLength_iff.mpr (hw.trans hxy)⟩).ne')
   exact hne (by rw [← hentry, hq0, Matrix.zero_apply])
 
-/-- A real matrix whose off-diagonal entries are `a ≠ 0` on the edges of `G` and `0` elsewhere,
-on a nonempty vertex type, has at least `diam G + 1` distinct eigenvalues; such a matrix is
-symmetric, whatever its diagonal. -/
+/-- A real matrix whose off-diagonal entries are $`a \ne 0` on the edges of {lean}`G` and $`0`
+elsewhere, on a nonempty vertex type, has at least {lean}`diam G + 1` distinct eigenvalues; such a
+matrix is symmetric, whatever its diagonal. -/
 theorem diam_add_one_le_card_roots_toFinset_charpoly [Nonempty V] {M : Matrix V V ℝ} {a : ℝ}
     (ha : a ≠ 0) (hoff : ∀ x y, x ≠ y → M x y = if G.Adj x y then a else 0) :
     G.diam + 1 ≤ M.charpoly.roots.toFinset.card := by
@@ -152,22 +161,23 @@ theorem diam_add_one_le_card_roots_toFinset_charpoly [Nonempty V] {M : Matrix V 
     using h
 
 
-/-- On a nonempty vertex type, the adjacency matrix has at least `diam G + 1` distinct
-eigenvalues. For a disconnected graph `diam G = 0`. -/
+/-- On a nonempty vertex type, the adjacency matrix has at least {lean}`diam G + 1` distinct
+eigenvalues. For a disconnected graph {lean}`diam G = 0`. -/
 theorem diam_add_one_le_card_adjSpectrum_toFinset [Nonempty V] :
     G.diam + 1 ≤ G.adjSpectrum.toFinset.card := by
   rw [adjSpectrum_eq_roots_charpoly]
   exact G.diam_add_one_le_card_roots_toFinset_charpoly one_ne_zero
     fun x y _ => adjMatrix_apply G x y
 
-/-- On a nonempty vertex type, the Laplacian has at least `diam G + 1` distinct eigenvalues. -/
+/-- On a nonempty vertex type, the Laplacian has at least {lean}`diam G + 1` distinct eigenvalues.
+-/
 theorem diam_add_one_le_card_lapSpectrum_toFinset [Nonempty V] :
     G.diam + 1 ≤ G.lapSpectrum.toFinset.card := by
   rw [lapSpectrum_eq_roots_charpoly]
   exact G.diam_add_one_le_card_roots_toFinset_charpoly (neg_ne_zero.mpr one_ne_zero)
     fun x y hxy => by by_cases h : G.Adj x y <;> simp [G.lapMatrix_apply_of_ne hxy, h]
 
-/-- On a nonempty vertex type, the signless Laplacian has at least `diam G + 1` distinct
+/-- On a nonempty vertex type, the signless Laplacian has at least {lean}`diam G + 1` distinct
 eigenvalues. -/
 theorem diam_add_one_le_card_signlessLapSpectrum_toFinset [Nonempty V] :
     G.diam + 1 ≤ G.signlessLapSpectrum.toFinset.card := by
@@ -175,8 +185,8 @@ theorem diam_add_one_le_card_signlessLapSpectrum_toFinset [Nonempty V] :
   exact G.diam_add_one_le_card_roots_toFinset_charpoly one_ne_zero
     fun x y hxy => by rw [G.signlessLapMatrix_apply_of_ne hxy, adjMatrix_apply]
 
-/-- **Diameter bound** (Brouwer–Haemers, Proposition 1.3.3): a connected graph of diameter `d`
-has at least `d + 1` distinct eigenvalues of `A`, of `L` and of `Q`. -/
+/-- *Diameter bound* (Brouwer–Haemers, Proposition 1.3.3): a connected graph of diameter $`d`
+has at least $`d + 1` distinct eigenvalues of $`A`, of $`L` and of $`Q`. -/
 theorem diam_add_one_le_card_adjSpectrum (hG : G.Connected) :
     G.diam + 1 ≤ G.adjSpectrum.toFinset.card ∧ G.diam + 1 ≤ G.lapSpectrum.toFinset.card ∧
       G.diam + 1 ≤ G.signlessLapSpectrum.toFinset.card :=
@@ -185,7 +195,7 @@ theorem diam_add_one_le_card_adjSpectrum (hG : G.Connected) :
     G.diam_add_one_le_card_signlessLapSpectrum_toFinset⟩
 
 omit [DecidableRel G.Adj] in
-/-- A real symmetric matrix with a single distinct eigenvalue is scalar, so a graph `G` whose
+/-- A real symmetric matrix with a single distinct eigenvalue is scalar, so a graph {lean}`G` whose
 edges all carry nonzero entries of such a matrix has no edges. -/
 theorem eq_bot_of_card_roots_toFinset_charpoly_eq_one {M : Matrix V V ℝ} (hM : M.IsHermitian)
     (hoff : ∀ x y, G.Adj x y → M x y ≠ 0) (hcard : M.charpoly.roots.toFinset.card = 1) :
@@ -198,9 +208,9 @@ theorem eq_bot_of_card_roots_toFinset_charpoly_eq_one {M : Matrix V V ℝ} (hM :
   refine eq_bot_iff_forall_not_adj.mpr fun x y hxy => hoff x y hxy ?_
   rw [hscal, Matrix.smul_apply, Matrix.one_apply_ne hxy.ne, smul_zero]
 
-/-- **One distinct eigenvalue** (Brouwer–Haemers, Proposition 1.3.2): on a nonempty vertex type,
+/-- *One distinct eigenvalue* (Brouwer–Haemers, Proposition 1.3.2): on a nonempty vertex type,
 the Laplacian, respectively the signless Laplacian, has exactly one distinct eigenvalue if and
-only if `G` has no edges. -/
+only if {lean}`G` has no edges. -/
 theorem card_lapSpectrum_toFinset_eq_one_iff [Nonempty V] :
     (G.lapSpectrum.toFinset.card = 1 ↔ G = ⊥) ∧
       (G.signlessLapSpectrum.toFinset.card = 1 ↔ G = ⊥) := by
@@ -218,9 +228,9 @@ theorem card_lapSpectrum_toFinset_eq_one_iff [Nonempty V] :
   · subst h
     convert signlessLapMatrix_bot (V := V) ℝ
 
-/-- **Two distinct eigenvalues** (Brouwer–Haemers, introduction to Chapter 15): a connected graph
-with exactly two distinct eigenvalues of `A`, of `L` or of `Q` is complete, since its diameter is
-at most `1`. -/
+/-- *Two distinct eigenvalues* (Brouwer–Haemers, introduction to Chapter 15): a connected graph
+with exactly two distinct eigenvalues of $`A`, of $`L` or of $`Q` is complete, since its diameter is
+at most $`1`. -/
 theorem Connected.eq_top_of_card_adjSpectrum_toFinset_eq_two (hG : G.Connected) :
     (G.adjSpectrum.toFinset.card = 2 → G = ⊤) ∧ (G.lapSpectrum.toFinset.card = 2 → G = ⊤) ∧
       (G.signlessLapSpectrum.toFinset.card = 2 → G = ⊤) := by

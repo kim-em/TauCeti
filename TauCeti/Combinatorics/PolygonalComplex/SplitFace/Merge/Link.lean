@@ -6,43 +6,54 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Combinatorics.PolygonalComplex.SplitFace.Merge.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Merging two faces of a polygonal surface model
 
-Merging two faces `g₁ = X d` and `g₂ = d⁻¹ Y` of a polygonal complex along their common side `d`
-(`PolygonalComplex.mergeFaces`) does not change the surface. The link of a vertex in the merged
-complex is its link in the original complex with the germs `d` and `d⁻¹` smoothed out. At the
-source of `d`, the link edges `x⁻¹, d` of the last corner of `g₁` and `d, y` of the second corner
-of `g₂`, where `x` is the last side of `X` and `y` the first side of `Y`, become the single link
-edge `x⁻¹, y` of the corner of `X Y` where `Y` starts. At the target of `d`, the link edges of the
-first corners of `g₂` and `g₁` become the link edge of the first corner of `X Y`. When `X` or `Y`
-is empty, `d` is a loop and the three link edges through `d` and `d⁻¹` become one. Every other
-corner keeps its two germs. The link therefore stays connected and the remaining germs keep their
-degrees, so a circle stays a circle and an interval stays an interval
-(`PolygonalComplex.HasSurfaceLink.mergeFaces`). The one-skeleton stays connected as well: the
-sides of `X` join the two ends of `d` in the merged complex
-(`PolygonalComplex.IsMergeable.nonempty_path_tgt_src`).
+Merging two faces $`g_1 = X d` and $`g_2 = d^{-1} Y` of a polygonal complex along their common side
+$`d` ({name (full := TauCeti.PolygonalComplex.mergeFaces)}`PolygonalComplex.mergeFaces`) does not
+change the surface. The link of a vertex in the merged complex is its link in the original complex
+with the germs $`d` and $`d^{-1}` smoothed out. At the source of $`d`, the link edges $`x^{-1}, d`
+of the last corner of $`g_1` and $`d, y` of the second corner of $`g_2`, where $`x` is the last side
+of $`X` and $`y` the first side of $`Y`, become the single link edge $`x^{-1}, y` of the corner of
+$`X Y` where $`Y` starts. At the target of $`d`, the link edges of the first corners of $`g_2` and
+$`g_1` become the link edge of the first corner of $`X Y`. When $`X` or $`Y` is empty, $`d` is a
+loop and the three link edges through $`d` and $`d^{-1}` become one. Every other corner keeps its
+two germs. The link therefore stays connected and the remaining germs keep their degrees, so a
+circle stays a circle and an interval stays an interval
+({forward (full := TauCeti.PolygonalComplex.HasSurfaceLink.mergeFaces)}`PolygonalComplex.HasSurfaceLink.mergeFaces`).
+The one-skeleton stays connected as well: the sides of $`X` join the two ends of $`d` in the merged
+complex
+({name (full := TauCeti.PolygonalComplex.IsMergeable.nonempty_path_tgt_src)}`PolygonalComplex.IsMergeable.nonempty_path_tgt_src`).
 
-A surface model therefore stays a surface model (`SurfaceModel.mergeFaces`), with the same boundary
-darts, since the deleted edge is interior. Its Euler characteristic and orientability are unchanged
-by `PolygonalComplex.eulerChar_mergeFaces` and `PolygonalComplex.isOrientable_mergeFaces_iff`, which
-apply to it directly.
+A surface model therefore stays a surface model
+({forward (full := TauCeti.SurfaceModel.mergeFaces)}`SurfaceModel.mergeFaces`), with the same
+boundary darts, since the deleted edge is interior. Its Euler characteristic and orientability are
+unchanged by
+{name (full := TauCeti.PolygonalComplex.eulerChar_mergeFaces)}`PolygonalComplex.eulerChar_mergeFaces`
+and
+{name (full := TauCeti.PolygonalComplex.isOrientable_mergeFaces_iff)}`PolygonalComplex.isOrientable_mergeFaces_iff`,
+which apply to it directly.
 
 ## Main definitions
 
-* `TauCeti.SurfaceModel.mergeFaces`: the surface model obtained by merging two faces.
+* {forward}`TauCeti.SurfaceModel.mergeFaces`: the surface model obtained by merging two faces.
 
 ## Main results
 
-* `TauCeti.PolygonalComplex.HasSurfaceLink.mergeFaces`: a surface link stays a surface link.
-* `TauCeti.PolygonalComplex.IsMergeable.incoming_notMem_boundaryDarts`: the deleted edge is
+* {forward}`TauCeti.PolygonalComplex.HasSurfaceLink.mergeFaces`: a surface link stays a surface
+  link.
+* {forward}`TauCeti.PolygonalComplex.IsMergeable.incoming_notMem_boundaryDarts`: the deleted edge is
   interior.
-* `TauCeti.SurfaceModel.image_val_boundaryDarts_mergeFaces`: the boundary darts are unchanged.
+* {forward}`TauCeti.SurfaceModel.image_val_boundaryDarts_mergeFaces`: the boundary darts are
+  unchanged.
 
 ## References
 
-* J. Gallier, D. Xu, *A Guide to the Classification Theorem for Compact Surfaces*, Springer, 2013,
+* J. Gallier, D. Xu, _A Guide to the Classification Theorem for Compact Surfaces_, Springer, 2013,
   Chapter 6, Definition 6.3, operation (P2), and its inverse (P2)⁻¹ before Lemma 6.1.
 -/
 
@@ -56,22 +67,22 @@ namespace PolygonalComplex
 
 variable {C : PolygonalComplex.{u, v, w}} {g₁ g₂ : C.Face} (h : C.IsMergeable g₁ g₂)
 
-/-! ### The corners of the merged face at the two ends of `d` -/
+/-! ### The corners of the merged face at the two ends of $`d` -/
 
 omit h in
-/-- A side other than the two occurrences of `d` lies off the edge of `d`. -/
+/-- A side other than the two occurrences of $`d` lies off the edge of $`d`. -/
 private theorem toGeomEdge_outgoing_ne_of_ne {c : C.Corner} (h : C.IsMergeable g₁ g₂)
     (h₁ : c ≠ C.prevCorner ⟨g₁, ⟨0, C.sides_pos g₁⟩⟩) (h₂ : c ≠ ⟨g₂, ⟨0, C.sides_pos g₂⟩⟩) :
     C.graph.toGeomEdge (C.outgoing c) ≠
       C.graph.toGeomEdge (C.incoming ⟨g₁, ⟨0, C.sides_pos g₁⟩⟩) :=
   fun he => (h.eq_or_eq_of_toGeomEdge_eq c he).elim h₁ h₂
 
-/-- The first corner of the merged face `X Y`, at the target of `d`. -/
+/-- The first corner of the merged face $`X Y`, at the target of $`d`. -/
 private def firstCorner : (C.mergeFaces h).Corner :=
   ⟨none, ⟨0, (C.mergeFaces h).sides_pos none⟩⟩
 
-/-- The corner of the merged face `X Y` where `Y` starts, at the source of `d`. It is the first
-corner when `X` or `Y` is empty. -/
+/-- The corner of the merged face $`X Y` where $`Y` starts, at the source of $`d`. It is the first
+corner when $`X` or $`Y` is empty. -/
 private def joinCorner : (C.mergeFaces h).Corner :=
   ⟨none, ⟨(C.sides g₁ - 1) % C.mergeFacesSides g₁ g₂ none,
     Nat.mod_lt _ ((C.mergeFaces h).sides_pos none)⟩⟩
@@ -154,9 +165,9 @@ private theorem cornerVertex_joinCorner : (C.mergeFaces h).cornerVertex (joinCor
 
 /-! ### Germs -/
 
-/-- The germ of the merged complex standing for a germ of `C`: a germ off the edge of `d` stands
-for itself, `d` is represented by the outgoing side of the corner of the merged face at its source,
-and `d⁻¹` by the outgoing side of the corner of the merged face at its target. -/
+/-- The germ of the merged complex standing for a germ of {lean}`C`: a germ off the edge of $`d`
+stands for itself, $`d` is represented by the outgoing side of the corner of the merged face at its
+source, and $`d^{-1}` by the outgoing side of the corner of the merged face at its target. -/
 private noncomputable def mergeGerm (e : C.graph.E) : (C.mergeFaces h).graph.E := by
   classical
   exact if he : C.graph.toGeomEdge e = C.graph.toGeomEdge (C.incoming ⟨g₁, ⟨0, C.sides_pos g₁⟩⟩)
@@ -197,8 +208,8 @@ private theorem nonempty_vertexLink_path_of_val_eq {D : PolygonalComplex.{u, v, 
   obtain rfl := Subtype.ext hab
   exact ⟨.nil⟩
 
-/-- The link edge `x⁻¹, d` of the last corner of `g₁` becomes the link edge `x⁻¹, y` of the corner
-of the merged face where `Y` starts; it collapses when `X` is empty. -/
+/-- The link edge $`x^{-1}, d` of the last corner of {lean}`g₁` becomes the link edge $`x^{-1}, y`
+of the corner of the merged face where $`Y` starts; it collapses when $`X` is empty. -/
 private theorem nonempty_vertexLink_path_mergeGerm_prevCorner {v : C.graph.V}
     {a b : ((C.mergeFaces h).vertexLink v).V}
     (ha : a.val = mergeGerm h (C.outgoing (C.prevCorner ⟨g₁, ⟨0, C.sides_pos g₁⟩⟩)))
@@ -223,8 +234,8 @@ private theorem nonempty_vertexLink_path_mergeGerm_prevCorner {v : C.graph.V}
     rw [joinCorner_eq_firstCorner h (.inl h₁)] at ha
     exact nonempty_vertexLink_path_of_val_eq (ha.trans hb.symm)
 
-/-- The link edge `y'⁻¹, d⁻¹` of the first corner of `g₂` becomes the link edge `y'⁻¹, x₁` of the
-first corner of the merged face; it collapses when `Y` is empty. -/
+/-- The link edge $`y'^{-1}, d^{-1}` of the first corner of {lean}`g₂` becomes the link edge
+$`y'^{-1}, x_1` of the first corner of the merged face; it collapses when $`Y` is empty. -/
 private theorem nonempty_vertexLink_path_mergeGerm_mk_zero {v : C.graph.V}
     {a b : ((C.mergeFaces h).vertexLink v).V}
     (ha : a.val = mergeGerm h (C.outgoing ⟨g₂, ⟨0, C.sides_pos g₂⟩⟩))
@@ -246,7 +257,8 @@ private theorem nonempty_vertexLink_path_mergeGerm_mk_zero {v : C.graph.V}
       SerreGraph.rev_rev, mergeGerm_incoming, joinCorner_eq_firstCorner h (.inr h₂)] at hb
     exact nonempty_vertexLink_path_of_val_eq (ha.trans hb.symm)
 
-/-- The link edges `d⁻¹, x₁` and `d, y` of the corners following `d` and `d⁻¹` collapse. -/
+/-- The link edges $`d^{-1}, x_1` and $`d, y` of the corners following $`d` and $`d^{-1}` collapse.
+-/
 private theorem nonempty_vertexLink_path_mergeGerm_of_prevCorner {c : C.Corner} {v : C.graph.V}
     {a b : ((C.mergeFaces h).vertexLink v).V} (h₁ : c ≠ C.prevCorner ⟨g₁, ⟨0, C.sides_pos g₁⟩⟩)
     (h₂ : c ≠ ⟨g₂, ⟨0, C.sides_pos g₂⟩⟩)
@@ -275,8 +287,8 @@ private theorem nonempty_vertexLink_path_mergeGerm_of_prevCorner {c : C.Corner} 
     rw [incoming_nextCorner, h.outgoing_eq, SerreGraph.rev_rev, mergeGerm_incoming]
     exact Subtype.ext (coe_outgoing_joinCorner_of_one_lt h h₂').symm
 
-/-- A corner of `C` touching neither `d` nor `d⁻¹` is a corner of the merged complex with the same
-two germs. -/
+/-- A corner of {lean}`C` touching neither $`d` nor $`d^{-1}` is a corner of the merged complex with
+the same two germs. -/
 private theorem nonempty_vertexLink_path_mergeGerm_of_ne {c : C.Corner} {v : C.graph.V}
     {a b : ((C.mergeFaces h).vertexLink v).V} (h₁ : c ≠ C.prevCorner ⟨g₁, ⟨0, C.sides_pos g₁⟩⟩)
     (h₂ : c ≠ ⟨g₂, ⟨0, C.sides_pos g₂⟩⟩)
@@ -297,9 +309,9 @@ private theorem nonempty_vertexLink_path_mergeGerm_of_ne {c : C.Corner} {v : C.g
   exact congrArg C.graph.rev (coe_incoming_mergeFaces h x (fun he => h₁' (by rw [he]))
     fun he => h₂' (by rw [he, prevCorner_nextCorner])).symm
 
-/-- In the link of the merged complex, the germs standing for the two germs of a corner of `C` are
-joined by a path: the corner itself if it does not touch `d`, a corner of the merged face where
-`X` and `Y` meet, or no edge at all. -/
+/-- In the link of the merged complex, the germs standing for the two germs of a corner of {lean}`C`
+are joined by a path: the corner itself if it does not touch $`d`, a corner of the merged face where
+$`X` and $`Y` meet, or no edge at all. -/
 private theorem nonempty_vertexLink_path_mergeGerm (c : C.Corner) {v : C.graph.V}
     {a b : ((C.mergeFaces h).vertexLink v).V} (ha : a.val = mergeGerm h (C.outgoing c))
     (hb : b.val = mergeGerm h (C.graph.rev (C.incoming c))) :
@@ -316,8 +328,8 @@ private theorem nonempty_vertexLink_path_mergeGerm (c : C.Corner) {v : C.graph.V
   · exact nonempty_vertexLink_path_mergeGerm_of_prevCorner h h₁ h₂ (.inr h₂') ha hb
   exact nonempty_vertexLink_path_mergeGerm_of_ne h h₁ h₂ h₁' h₂' ha hb
 
-/-- A vertex with finitely many corners in `C` has finitely many corners in the merged complex:
-they come from corners of `C` at the same vertex. -/
+/-- A vertex with finitely many corners in {lean}`C` has finitely many corners in the merged
+complex: they come from corners of {lean}`C` at the same vertex. -/
 instance {v : C.graph.V} [Finite (C.vertexLink v).E] :
     Finite ((C.mergeFaces h).vertexLink v).E :=
   .of_injective (β := (C.vertexLink v).E)
@@ -360,7 +372,7 @@ namespace PolygonalComplex.IsMergeable
 variable {S : SurfaceModel.{u, v, w}} {g₁ g₂ : S.Face}
 
 /-- The common side of two mergeable faces of a surface model is interior: it lies on the two face
-sides `d` and `d⁻¹`. -/
+sides $`d` and $`d^{-1}`. -/
 theorem incoming_notMem_boundaryDarts (h : S.IsMergeable g₁ g₂) :
     S.incoming ⟨g₁, ⟨0, S.sides_pos g₁⟩⟩ ∉ S.boundaryDarts := by
   rw [← SurfaceModel.linkDegree_eq_one_iff_mem_boundaryDarts, h.linkDegree_incoming]
@@ -372,9 +384,9 @@ namespace SurfaceModel
 
 variable (S : SurfaceModel.{u, v, w}) {g₁ g₂ : S.Face} (h : S.IsMergeable g₁ g₂)
 
-/-- The surface model obtained by merging the faces `g₁ = X d` and `g₂ = d⁻¹ Y` of a surface model
-along the last side `d` of `g₁`. It is reducible, so that its underlying complex is seen to be
-`S.toPolygonalComplex.mergeFaces h`. -/
+/-- The surface model obtained by merging the faces $`g_1 = X d` and $`g_2 = d^{-1} Y` of a surface
+model along the last side $`d` of {lean}`g₁`. It is reducible, so that its underlying complex is
+seen to be {lean}`S.toPolygonalComplex.mergeFaces h`. -/
 abbrev mergeFaces : SurfaceModel.{u, v, w} where
   toPolygonalComplex := S.toPolygonalComplex.mergeFaces h
   connected := S.connected.deleteEdge h.nonempty_path_tgt_src

@@ -11,38 +11,42 @@ public import TauCeti.Combinatorics.NonintersectingPaths.Basic
 import TauCeti.Combinatorics.NonintersectingPaths.LindstromGesselViennot
 import TauCeti.Combinatorics.Quiver.Path.Weight
 import TauCeti.Data.Finset.Inversions
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nonintersecting paths in the north-east lattice quiver
 
-Take sources `a i` and sinks `b i` of the north-east lattice quiver `TauCeti.LatticeQuiver`,
-indexed by a finite linear order, both moving weakly east and weakly south as `i` grows. If
-`i < k` and `σ k < σ i`, the path from `a (σ i)` to `b i` starts weakly south-east of the path from
-`a (σ k)` to `b k` and finishes weakly north-west of it, so the two meet
-(`TauCeti.LatticeQuiver.exists_mem_vertices_of_crossing`).
+Take sources $`a(i)` and sinks $`b(i)` of the north-east lattice quiver
+{name}`TauCeti.LatticeQuiver`, indexed by a finite linear order, both moving weakly east and weakly
+south as $`i` grows. If $`i < k` and $`\sigma k < \sigma i`, the path from $`a(\sigma(i))` to
+$`b(i)` starts weakly south-east of the path from $`a(\sigma(k))` to $`b(k)` and finishes weakly
+north-west of it, so the two meet ({name}`TauCeti.LatticeQuiver.exists_mem_vertices_of_crossing`).
 Hence only the identity permutation admits vertex-disjoint families, and the
-Lindström–Gessel–Viennot lemma `TauCeti.Quiver.det_pathMatrix_eq_disjointWeight` identifies the
-determinant of the path matrix with the total weight of the vertex-disjoint families from `a i`
-to `b i` (`TauCeti.LatticeQuiver.det_pathMatrix_eq_disjointWeight_of_monotone`), for any arrow
-weights.
+Lindström–Gessel–Viennot lemma {name}`TauCeti.Quiver.det_pathMatrix_eq_disjointWeight` identifies
+the determinant of the path matrix with the total weight of the vertex-disjoint families from
+$`a(i)` to $`b(i)` ({forward}`TauCeti.LatticeQuiver.det_pathMatrix_eq_disjointWeight_of_monotone`),
+for any arrow weights.
 
 With unit weights the entries of the path matrix are the lattice path counts
-`TauCeti.latticePathCount` of the coordinate differences
-(`TauCeti.LatticeQuiver.pathMatrix_one_apply`). Taking the sources `(μ i - i, b i)` and the sinks
-`(λ i - i, a i)` for weakly decreasing `λ`, `μ` and weakly increasing `a`, `b`, both of which move
-weakly west and weakly north as `i` grows, and listing them in the reverse order, the determinant
-of the matrix `latticePathCount (λ i - μ j - i + j) (a i - b j)` is the number of vertex-disjoint
-families of lattice paths from `(μ i - i, b i)` to `(λ i - i, a i)`
-(`TauCeti.det_latticePathCount_eq_disjointWeight`). This is the determinant of Krattenthaler's count
-of flagged skew tableaux (Theorem 10.13.3), which reads row `i` of a semistandard skew tableau of
-shape `λ / μ` with entries in `[b i, a i]` as the heights of the east steps of a path from
-`(μ i - i, b i)` to `(λ i - i, a i)`.
+{name}`TauCeti.latticePathCount` of the coordinate differences
+({forward}`TauCeti.LatticeQuiver.pathMatrix_one_apply`). Taking the sources $`(\mu i - i, b i)` and
+the sinks $`(\lambda i - i, a i)` for weakly decreasing $`\lambda`, $`\mu` and weakly increasing
+$`a`, $`b`, both of which move weakly west and weakly north as $`i` grows, and listing them in the
+reverse order, the determinant of the matrix
+$`\operatorname{latticePathCount}(\lambda i - \mu j - i + j, a i - b j)` is the number of
+vertex-disjoint families of lattice paths from $`(\mu i - i, b i)` to $`(\lambda i - i, a i)`
+({forward}`TauCeti.det_latticePathCount_eq_disjointWeight`). This is the determinant of
+Krattenthaler's count of flagged skew tableaux (Theorem 10.13.3), which reads row $`i` of a
+semistandard skew tableau of shape $`\lambda / \mu` with entries in $`[b i, a i]` as the heights of
+the east steps of a path from $`(\mu i - i, b i)` to $`(\lambda i - i, a i)`.
 
 ## References
 
-* I. M. Gessel and X. Viennot, *Binomial determinants, paths, and hook length formulae*, Adv.
+* I. M. Gessel and X. Viennot, _Binomial determinants, paths, and hook length formulae_, Adv.
   Math. 58 (1985), 300–321.
-* C. Krattenthaler, *Lattice path enumeration*, in *Handbook of Enumerative Combinatorics*,
+* C. Krattenthaler, _Lattice path enumeration_, in _Handbook of Enumerative Combinatorics_,
   CRC Press (2015), Section 10.13: Corollary 10.13.2 and Theorem 10.13.3.
 -/
 
@@ -54,8 +58,8 @@ open _root_.Quiver TauCeti.Quiver
 
 namespace LatticeQuiver
 
-/-- With unit arrow weights, the entry `(i, j)` of the path matrix is the number of lattice paths
-from `u i` to `v j`, the lattice path count of the coordinate differences. -/
+/-- With unit arrow weights, the entry $`(i, j)` of the path matrix is the number of lattice paths
+from {lean}`u i` to {lean}`v j`, the lattice path count of the coordinate differences. -/
 theorem pathMatrix_one_apply {R ι κ : Type*} [Semiring R] (u : ι → LatticeQuiver)
     (v : κ → LatticeQuiver) (i : ι) (j : κ) :
     pathMatrix (fun _ ↦ (1 : R)) u v i j =
@@ -66,10 +70,10 @@ theorem pathMatrix_one_apply {R ι κ : Type*} [Semiring R] (u : ι → LatticeQ
   rw [finsum_eq_sum_of_fintype, Finset.sum_const, Finset.card_univ, nsmul_one,
     Nat.card_eq_fintype_card]
 
-/-- **Lindström–Gessel–Viennot for lattice paths.** If the sources `a i` and the sinks `b i` of
-the north-east lattice quiver both move weakly east and weakly south as `i` grows, the determinant
-of the path matrix is the total weight of the vertex-disjoint families of paths from `a i` to
-`b i`. -/
+/-- *Lindström–Gessel–Viennot for lattice paths.* If the sources $`a(i)` and the sinks $`b(i)` of
+the north-east lattice quiver both move weakly east and weakly south as $`i` grows, the determinant
+of the path matrix is the total weight of the vertex-disjoint families of paths from $`a(i)` to
+$`b(i)`. -/
 theorem det_pathMatrix_eq_disjointWeight_of_monotone {R ι : Type*} [CommRing R]
     [Fintype ι] [LinearOrder ι] (w : ∀ {x y : LatticeQuiver}, (x ⟶ y) → R)
     {a b : ι → LatticeQuiver}
@@ -88,12 +92,13 @@ theorem det_pathMatrix_eq_disjointWeight_of_monotone {R ι : Type*} [CommRing R]
 
 end LatticeQuiver
 
-/-- **Determinants of lattice path counts** (Gessel–Viennot). Let `lam` and `mu` be weakly
-decreasing and `a` and `b` weakly increasing. The determinant of the matrix
-`latticePathCount (lam i - mu j - i + j) (a i - b j)`, whose entry `(i, j)` counts the lattice paths
-from `(mu j - j, b j)` to `(lam i - i, a i)`, is the number of vertex-disjoint families of lattice
-paths from `(mu i - i, b i)` to `(lam i - i, a i)`, counted as their total weight for unit arrow
-weights. -/
+/-- *Determinants of lattice path counts* (Gessel–Viennot). Let {lean}`lam` and {lean}`mu` be weakly
+decreasing and {lean}`a` and {lean}`b` weakly increasing. The determinant of the matrix
+$`\operatorname{latticePathCount}(\operatorname{lam}(i) - \operatorname{mu}(j) - i + j, a(i) - b(j))`,
+whose entry $`(i, j)` counts the lattice paths from $`(\operatorname{mu}(j) - j, b(j))` to
+$`(\operatorname{lam}(i) - i, a(i))`, is the number of vertex-disjoint families of lattice paths
+from $`(\operatorname{mu}(i) - i, b(i))` to $`(\operatorname{lam}(i) - i, a(i))`, counted as their
+total weight for unit arrow weights. -/
 theorem det_latticePathCount_eq_disjointWeight {R : Type*} [CommRing R] {n : ℕ}
     {lam mu a b : Fin n → ℤ} (hlam : Antitone lam) (hmu : Antitone mu) (ha : Monotone a)
     (hb : Monotone b) :

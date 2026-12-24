@@ -7,44 +7,50 @@ module
 
 public import Mathlib.Combinatorics.SimpleGraph.Connectivity.EdgeConnectivity
 public import TauCeti.Combinatorics.SimpleGraph.Connectivity.VertexConnectivity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Preservation of vertex and edge connectivity
 
 This file records how vertex and edge connectivity of simple graphs behave under the elementary
-operations used to build and dismantle connected graphs: deleting vertices, adjoining a vertex,
-and adding edges. Deleting a set `s` of vertices is the subgraph `G.induce sᶜ` induced on the
-remaining vertices, as in the definition of `SimpleGraph.IsVertexReachable`.
+operations used to build and dismantle connected graphs: deleting vertices, adjoining a vertex, and
+adding edges. Deleting a set $`s` of vertices is the subgraph
+{forward_lean}`(G : SimpleGraph V).induce (sᶜ : Set V)` induced on the remaining vertices, as in the
+definition of {name}`SimpleGraph.IsVertexReachable`.
 
-* Deleting a finite set of `m` vertices from an `(m + l)`-vertex-connected graph leaves an
-  `l`-vertex-connected graph. Equivalently, deleting `m ≤ k` vertices from a `k`-vertex-connected
-  graph leaves a `(k - m)`-vertex-connected graph.
-* **Expansion lemma.** If deleting a vertex `x` leaves a `k`-vertex-connected graph and `x` has at
-  least `k` neighbours, then the whole graph is `k`-vertex-connected. Adjoining a new vertex with
-  at least `k` neighbours to a `k`-vertex-connected graph is the case where the graph with `x`
+* Deleting a finite set of $`m` vertices from an $`(m + l)`-vertex-connected graph leaves an
+  $`l`-vertex-connected graph. Equivalently, deleting $`m \le k` vertices from a
+  $`k`-vertex-connected graph leaves a $`(k - m)`-vertex-connected graph.
+* *Expansion lemma.* If deleting a vertex $`x` leaves a $`k`-vertex-connected graph and $`x` has at
+  least $`k` neighbours, then the whole graph is $`k`-vertex-connected. Adjoining a new vertex with
+  at least $`k` neighbours to a $`k`-vertex-connected graph is the case where the graph with $`x`
   deleted is the original one.
-* Adding edges preserves `k`-vertex-connectivity (`SimpleGraph.IsVertexConnected.mono`) and
-  `k`-edge-connectivity (`SimpleGraph.IsEdgeConnected.mono`).
+* Adding edges preserves $`k`-vertex-connectivity ({name}`SimpleGraph.IsVertexConnected.mono`) and
+  $`k`-edge-connectivity ({forward}`SimpleGraph.IsEdgeConnected.mono`).
 
 None of these statements needs finiteness of the vertex type.
 
 ## Main results
 
-* `SimpleGraph.IsVertexReachable.induce_compl`: two vertices outside a finite set `s` that are
-  `(s.encard + l)`-vertex-reachable stay `l`-vertex-reachable after deleting `s`.
-* `SimpleGraph.IsVertexConnected.induce_compl`: deleting a finite set `s` from an
-  `(s.encard + l)`-vertex-connected graph leaves an `l`-vertex-connected graph.
-* `SimpleGraph.IsVertexConnected.induce_compl_of_encard_le`: deleting a finite set `s` with
-  `s.encard ≤ k` from a `k`-vertex-connected graph leaves a `(k - s.encard)`-vertex-connected
-  graph.
-* `SimpleGraph.isVertexConnected_of_induce_compl_singleton`: the expansion lemma.
-* `SimpleGraph.IsEdgeConnected.mono`: edge connectivity is monotone in the graph.
+* {forward}`SimpleGraph.IsVertexReachable.induce_compl`: two vertices outside a finite set $`s` that
+  are {forward_lean}`((s : Set V).encard + (l : ℕ∞))`-vertex-reachable stay $`l`-vertex-reachable
+  after deleting $`s`.
+* {forward}`SimpleGraph.IsVertexConnected.induce_compl`: deleting a finite set $`s` from an
+  {forward_lean}`((s : Set V).encard + (l : ℕ∞))`-vertex-connected graph leaves an
+  $`l`-vertex-connected graph.
+* {forward}`SimpleGraph.IsVertexConnected.induce_compl_of_encard_le`: deleting a finite set $`s`
+  with {forward_lean}`(s : Set V).encard ≤ (k : ℕ∞)` from a $`k`-vertex-connected graph leaves a
+  {forward_lean}`((k : ℕ∞) - (s : Set V).encard)`-vertex-connected graph.
+* {forward}`SimpleGraph.isVertexConnected_of_induce_compl_singleton`: the expansion lemma.
+* {forward}`SimpleGraph.IsEdgeConnected.mono`: edge connectivity is monotone in the graph.
 
 ## References
 
-* D. B. West, *Introduction to Graph Theory*, 2nd ed., Prentice Hall, 2001, Section 4.2 (the
+* D. B. West, _Introduction to Graph Theory_, 2nd ed., Prentice Hall, 2001, Section 4.2 (the
   expansion lemma).
-* R. Diestel, *Graph Theory*, 5th ed., Graduate Texts in Mathematics 173, Springer, 2017,
+* R. Diestel, _Graph Theory_, 5th ed., Graduate Texts in Mathematics 173, Springer, 2017,
   Section 1.4.
 -/
 
@@ -60,8 +66,9 @@ variable {V : Type u} {G H : SimpleGraph V} {k l : ℕ∞} {s : Set V} {x : V}
 
 /-! ### Deleting vertices -/
 
-/-- Two vertices that are `k`-vertex-reachable in `G.induce t` remain reachable after deleting
-`s` from `G`, provided `s` contains fewer than `k` vertices of `t`. -/
+/-- Two vertices that are {lean}`k`-vertex-reachable in {lean}`G.induce t` remain reachable after
+deleting {lean}`s` from {lean}`G`, provided {lean}`s` contains fewer than {lean}`k` vertices of
+{lean}`t`. -/
 theorem IsVertexReachable.reachable_induce_compl {t : Set V} {a b : t}
     (h : (G.induce t).IsVertexReachable k a b) (hs : (t ↓∩ s).encard < k)
     (ha : a.val ∉ s) (hb : b.val ∉ s) :
@@ -69,8 +76,9 @@ theorem IsVertexReachable.reachable_induce_compl {t : Set V} {a b : t}
   have hr := isVertexReachable_def.1 h hs ha hb
   exact hr.map (induceHom (Embedding.induce t).toHom fun _ hy ↦ by simpa using hy)
 
-/-- Two vertices outside a finite vertex set `s` that are `(s.encard + l)`-vertex-reachable remain
-`l`-vertex-reachable after deleting `s`. -/
+/-- Two vertices outside a finite vertex set {lean}`s` that are
+{lean}`(s.encard + l)`-vertex-reachable remain {lean}`l`-vertex-reachable after deleting {lean}`s`.
+-/
 theorem IsVertexReachable.induce_compl (hs : s.Finite) {u v : V} (hu : u ∉ s) (hv : v ∉ s)
     (h : G.IsVertexReachable (s.encard + l) u v) :
     (G.induce sᶜ).IsVertexReachable l ⟨u, hu⟩ ⟨v, hv⟩ := by
@@ -87,8 +95,8 @@ theorem IsVertexReachable.induce_compl (hs : s.Finite) {u v : V} (hu : u ∉ s) 
       map_rel' h := by simpa using h }
   exact hreach.map φ
 
-/-- Deleting a finite set `s` of vertices from an `(s.encard + l)`-vertex-connected graph leaves
-an `l`-vertex-connected graph. -/
+/-- Deleting a finite set {lean}`s` of vertices from an {lean}`(s.encard + l)`-vertex-connected
+graph leaves an {lean}`l`-vertex-connected graph. -/
 theorem IsVertexConnected.induce_compl (hs : s.Finite)
     (h : G.IsVertexConnected (s.encard + l)) : (G.induce sᶜ).IsVertexConnected l := by
   refine isVertexConnected_def.2
@@ -98,8 +106,8 @@ theorem IsVertexConnected.induce_compl (hs : s.Finite)
   rw [ENat.card_coe_set_eq]
   exact (ENat.add_le_add_iff_left hs.encard_lt_top.ne).1 hcard
 
-/-- Deleting a finite set `s` of at most `k` vertices from a `k`-vertex-connected graph leaves a
-`(k - s.encard)`-vertex-connected graph. -/
+/-- Deleting a finite set {lean}`s` of at most {lean}`k` vertices from a {lean}`k`-vertex-connected
+graph leaves a {lean}`(k - s.encard)`-vertex-connected graph. -/
 theorem IsVertexConnected.induce_compl_of_encard_le (h : G.IsVertexConnected k) (hs : s.Finite)
     (hsk : s.encard ≤ k) : (G.induce sᶜ).IsVertexConnected (k - s.encard) :=
   IsVertexConnected.induce_compl hs <| by
@@ -107,10 +115,11 @@ theorem IsVertexConnected.induce_compl_of_encard_le (h : G.IsVertexConnected k) 
 
 /-! ### Adjoining a vertex -/
 
-/-- **Expansion lemma.** If deleting a vertex `x` leaves a `k`-vertex-connected graph and `x` has
-at least `k` neighbours, then the graph is `k`-vertex-connected. This is the statement that
-adjoining a new vertex `x` adjacent to at least `k` vertices of a `k`-vertex-connected graph gives
-a `k`-vertex-connected graph, where the original graph is `G.induce {x}ᶜ`. -/
+/-- *Expansion lemma.* If deleting a vertex {lean}`x` leaves a {lean}`k`-vertex-connected graph and
+{lean}`x` has at least {lean}`k` neighbours, then the graph is {lean}`k`-vertex-connected. This is
+the statement that adjoining a new vertex {lean}`x` adjacent to at least {lean}`k` vertices of a
+{lean}`k`-vertex-connected graph gives a {lean}`k`-vertex-connected graph, where the original graph
+is {lean}`G.induce {x}ᶜ`. -/
 theorem isVertexConnected_of_induce_compl_singleton (h : (G.induce {x}ᶜ).IsVertexConnected k)
     (hx : k ≤ (G.neighborSet x).encard) : G.IsVertexConnected k := by
   refine isVertexConnected_iff.2 ⟨?_, fun s hs ↦ ?_⟩
@@ -137,7 +146,8 @@ theorem isVertexConnected_of_induce_compl_singleton (h : (G.induce {x}ᶜ).IsVer
 
 /-! ### Adding edges -/
 
-/-- Edge connectivity is monotone in the graph: adding edges preserves `k`-edge-connectivity. -/
+/-- Edge connectivity is monotone in the graph: adding edges preserves {lean}`k`-edge-connectivity.
+-/
 @[gcongr]
 theorem IsEdgeConnected.mono (hGH : G ≤ H) (h : G.IsEdgeConnected k) :
     H.IsEdgeConnected k :=

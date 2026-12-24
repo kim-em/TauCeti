@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Combinatorics.Network.MinimumCut.CutTree
 
+set_option doc.verso true
+
 /-!
 # Relabelling cut trees
 
@@ -19,8 +21,8 @@ The transport results use a graph isomorphism and separate compatibility hypothe
 set functions and edge weights. Weight compatibility is required only on actual tree edges;
 weights on non-edges are irrelevant. Neither symmetry nor submodularity is needed.
 
-The underlying relabelling results are `SimpleGraph.Iso.map_edgeSide` and
-`TauCeti.TerminalCut.pairMinimumValue_map`.
+The underlying relabelling results are {name}`SimpleGraph.Iso.map_edgeSide` and
+{name}`TauCeti.TerminalCut.pairMinimumValue_map`.
 -/
 
 public section

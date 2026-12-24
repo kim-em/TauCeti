@@ -15,54 +15,61 @@ import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nontransversal placements of colored patterns
 
-Fix a triadic complex `C` on `V` and a colored three-uniform pattern `F` on `k = F.k` vertices. A
-placement of `F` into the vertex cells of `C` is *nontransversal* when it assigns two pattern
-vertices to a common cell. An induced counting lemma for `F` treats these placements separately:
-the local counting argument applies only to transversal placements, and the nontransversal ones
-are discarded at a cost controlled by the sizes of the vertex cells. This file bounds that cost,
-both for the actual embeddings and for the prediction.
+Fix a triadic complex $`C` on $`V` and a colored three-uniform pattern $`F` on $`k` vertices (the
+field {name}`TauCeti.FiniteColored3Pattern.k` of $`F`). A placement of $`F` into the vertex cells of
+$`C` is _nontransversal_ when it assigns two pattern vertices to a common cell. An induced counting
+lemma for $`F` treats these placements separately: the local counting argument applies only to
+transversal placements, and the nontransversal ones are discarded at a cost controlled by the sizes
+of the vertex cells. This file bounds that cost, both for the actual embeddings and for the
+prediction.
 
-On the predicted side, summing the local predictions `H.expectedInducedCountAt φ ψ` over all routes
-`ψ` of a placement `φ` gives at most the injection count of `φ`: the pair-color densities of the
-routes multiply out to a product of palette sums, each at most one. The injection counts of the
-nontransversal placements add up to at most `k.choose 2 * m * |V| ^ (k - 1)` when every cell has
-at most `m` vertices. The same bound holds for the embeddings `Fin k ↪ V` putting two pattern
-vertices in a common cell.
+On the predicted side, summing the local predictions
+{name (full := TauCeti.Colored3Graph.expectedInducedCountAt)}`expectedInducedCountAt` of $`H` at
+$`\varphi` and $`\psi` over all routes $`\psi` of a placement $`\varphi` gives at most the injection
+count of $`\varphi`: the pair-color densities of the routes multiply out to a product of palette
+sums, each at most one. The injection counts of the nontransversal placements add up to at most
+$`\binom{k}{2} \cdot m \cdot |V|^{k-1}` when every cell has at most $`m` vertices. The same bound
+holds for the embeddings {forward_lean}`Fin k ↪ V` putting two pattern vertices in a common cell.
 
-When the vertex cells form an equipartition into at least `t₀` cells, each cell has at most about
-`|V| / t₀` vertices, so `t₀` times the actual and predicted nontransversal mass is at most
-`4 * k.choose 2 * |V| ^ k`. The floor `diagonalControl3 k ε = ⌈24 * k.choose 2 / ε⌉₊` therefore
-makes this mass at most `ε / 6 * |V| ^ k`.
+When the vertex cells form an equipartition into at least $`t_0` cells, each cell has at most about
+$`|V| / t_0` vertices, so $`t_0` times the actual and predicted nontransversal mass is at most
+$`4 \cdot \binom{k}{2} \cdot |V|^k`. The floor
+{forward_lean (ns := TauCeti.Colored3Graph)}`diagonalControl3 k ε = ⌈24 * k.choose 2 / ε⌉₊`
+therefore makes this mass at most $`\varepsilon / 6 \cdot |V|^k`.
 
 ## Main definitions
 
-* `TauCeti.diagonalControl3`: the number of vertex cells making the nontransversal mass small.
-* `TauCeti.Colored3Graph.nontransversalPredictedMass3`: the total prediction of the nontransversal
-  placements.
+* {forward}`TauCeti.diagonalControl3`: the number of vertex cells making the nontransversal mass
+  small.
+* {forward}`TauCeti.Colored3Graph.nontransversalPredictedMass3`: the total prediction of the
+  nontransversal placements.
 
 ## Main results
 
-* `TauCeti.sum_placementInjectionCount_of_not_transversal_le_of_card_le`: the injection counts of
-  the nontransversal placements are small when the cells are small.
-* `TauCeti.Colored3Graph.sum_placedInducedCopyCount_of_not_transversal_le`: the placed counts at
-  the nontransversal placements add up to at most the number of embeddings putting two pattern
-  vertices in a common cell.
-* `TauCeti.Colored3Graph.nontransversal_actual_and_predicted_mass_mul_le`: with an equipartition
-  into at least `t₀` cells, `t₀` times the actual and predicted nontransversal mass is at most
-  `4 * k.choose 2 * |V| ^ k`.
-* `TauCeti.Colored3Graph.nontransversal_actual_and_predicted_mass_le`: with at least
-  `diagonalControl3 k ε` cells, the actual and predicted nontransversal mass is at most
-  `ε / 6 * |V| ^ k`.
+* {forward}`TauCeti.sum_placementInjectionCount_of_not_transversal_le_of_card_le`: the injection
+  counts of the nontransversal placements are small when the cells are small.
+* {forward}`TauCeti.Colored3Graph.sum_placedInducedCopyCount_of_not_transversal_le`: the placed
+  counts at the nontransversal placements add up to at most the number of embeddings putting two
+  pattern vertices in a common cell.
+* {forward}`TauCeti.Colored3Graph.nontransversal_actual_and_predicted_mass_mul_le`: with an
+  equipartition into at least $`t_0` cells, $`t_0` times the actual and predicted nontransversal
+  mass is at most $`4 \cdot \binom{k}{2} \cdot |V|^k`.
+* {forward}`TauCeti.Colored3Graph.nontransversal_actual_and_predicted_mass_le`: with at least
+  {forward_lean (ns := TauCeti.Colored3Graph)}`diagonalControl3 k ε` cells, the actual and predicted
+  nontransversal mass is at most $`\varepsilon / 6 \cdot |V|^k`.
 
 ## References
 
-* B. Nagle, V. Rödl and M. Schacht, *The counting lemma for regular k-uniform hypergraphs*,
+* B. Nagle, V. Rödl and M. Schacht, _The counting lemma for regular k-uniform hypergraphs_,
   Random Structures Algorithms 28 (2006).
-* V. Rödl and M. Schacht, *Regular partitions of hypergraphs: counting lemmas*,
+* V. Rödl and M. Schacht, _Regular partitions of hypergraphs: counting lemmas_,
   Combin. Probab. Comput. 16 (2007).
 -/
 
@@ -75,8 +82,8 @@ namespace TauCeti
 variable {κ V : Type*} [Fintype V] [DecidableEq V] {C : TriadicComplex3 V}
   {F : FiniteColored3Pattern κ}
 
-/-- The floor on the number of vertex cells that makes the nontransversal mass of a pattern on `k`
-vertices at most `ε / 6 * |V| ^ k`. -/
+/-- The floor on the number of vertex cells that makes the nontransversal mass of a pattern on
+{lean}`k` vertices at most $`\varepsilon / 6 \cdot |V|^k`. -/
 noncomputable def diagonalControl3 (k : ℕ) (ε : ℝ) : ℕ :=
   ⌈24 * k.choose 2 / ε⌉₊
 
@@ -86,8 +93,9 @@ theorem diagonalControl3_def (k : ℕ) (ε : ℝ) : diagonalControl3 k ε = ⌈2
 theorem le_diagonalControl3 (k : ℕ) (ε : ℝ) : 24 * k.choose 2 / ε ≤ diagonalControl3 k ε :=
   Nat.le_ceil _
 
-/-- If every vertex cell has at most `m` vertices, the injection counts of the nontransversal
-placements of a pattern on `k` vertices add up to at most `k.choose 2 * m * |V| ^ (k - 1)`. -/
+/-- If every vertex cell has at most {lean}`m` vertices, the injection counts of the nontransversal
+placements of a pattern on $`k` vertices add up to at most $`\binom{k}{2} \cdot m \cdot |V|^{k-1}`.
+-/
 theorem sum_placementInjectionCount_of_not_transversal_le_of_card_le
     [DecidablePred fun φ : PatternPlacement3 C F ↦ φ.Transversal] {m : ℕ}
     (hm : ∀ A ∈ C.skeleton.vertexPart.parts, #A ≤ m) :
@@ -135,8 +143,8 @@ variable [DecidableEq κ]
 
 variable (C F) in
 open Classical in
-/-- The predicted mass of the nontransversal placements of `F` over `C`: the sum of the local
-predictions over the placements assigning two pattern vertices to a common cell and all their
+/-- The predicted mass of the nontransversal placements of {lean}`F` over {lean}`C`: the sum of the
+local predictions over the placements assigning two pattern vertices to a common cell and all their
 routes. -/
 noncomputable def nontransversalPredictedMass3 : ℝ :=
   ∑ φ : PatternPlacement3 C F with ¬φ.Transversal,
@@ -155,8 +163,8 @@ variable (C F) in
 theorem nontransversalPredictedMass3_nonneg : 0 ≤ H.nontransversalPredictedMass3 C F :=
   sum_nonneg fun φ _ ↦ sum_nonneg fun ψ _ ↦ H.expectedInducedCountAt_nonneg φ ψ
 
-/-- If every vertex cell has at most `m` vertices, the predicted nontransversal mass of a pattern
-on `k` vertices is at most `k.choose 2 * m * |V| ^ (k - 1)`. -/
+/-- If every vertex cell has at most {lean}`m` vertices, the predicted nontransversal mass of a
+pattern on $`k` vertices is at most $`\binom{k}{2} \cdot m \cdot |V|^{k-1}`. -/
 theorem nontransversalPredictedMass3_le_of_card_le {m : ℕ}
     (hm : ∀ A ∈ C.skeleton.vertexPart.parts, #A ≤ m) :
     H.nontransversalPredictedMass3 C F ≤ F.k.choose 2 * m * Fintype.card V ^ (F.k - 1) := by
@@ -165,10 +173,10 @@ theorem nontransversalPredictedMass3_le_of_card_le {m : ℕ}
   refine (sum_le_sum fun φ _ ↦ H.sum_expectedInducedCountAt_le_placementInjectionCount φ).trans ?_
   exact_mod_cast sum_placementInjectionCount_of_not_transversal_le_of_card_le hm
 
-/-- **Nontransversal mass.** If the vertex cells of `C` form an equipartition into at least `t₀`
-cells, then `t₀` times the number of embeddings of the pattern vertices putting two of them in a
-common cell, plus `t₀` times the predicted nontransversal mass, is at most
-`4 * k.choose 2 * |V| ^ k`. -/
+/-- *Nontransversal mass.* If the vertex cells of {lean}`C` form an equipartition into at least
+{lean}`t₀` cells, then {lean}`t₀` times the number of embeddings of the pattern vertices putting two
+of them in a common cell, plus {lean}`t₀` times the predicted nontransversal mass, is at most
+$`4 \cdot \binom{k}{2} \cdot |V|^k`. -/
 theorem nontransversal_actual_and_predicted_mass_mul_le {t₀ : ℕ}
     (hC : C.VertexCellsControlled t₀) :
     (t₀ : ℝ) * (#{f : Fin F.k ↪ V | ∃ i j, i ≠ j ∧
@@ -211,10 +219,10 @@ theorem nontransversal_actual_and_predicted_mass_mul_le {t₀ : ℕ}
         linarith
     _ ≤ 4 * F.k.choose 2 * (Fintype.card V : ℝ) ^ F.k := by exact_mod_cast hX
 
-/-- **Nontransversal mass at the diagonal floor.** If the vertex cells of `C` form an equipartition
-into at least `diagonalControl3 k ε` cells, then the number of embeddings of the pattern vertices
-putting two of them in a common cell, plus the predicted nontransversal mass, is at most
-`ε / 6 * |V| ^ k`. -/
+/-- *Nontransversal mass at the diagonal floor.* If the vertex cells of {lean}`C` form an
+equipartition into at least {forward_lean}`diagonalControl3 k ε` cells, then the number of
+embeddings of the pattern vertices putting two of them in a common cell, plus the predicted
+nontransversal mass, is at most $`\varepsilon / 6 \cdot |V|^k`. -/
 theorem nontransversal_actual_and_predicted_mass_le {ε : ℝ} (hε : 0 < ε)
     (hC : C.VertexCellsControlled (diagonalControl3 F.k ε)) :
     #{f : Fin F.k ↪ V | ∃ i j, i ≠ j ∧ ∃ A ∈ C.skeleton.vertexPart.parts, f i ∈ A ∧ f j ∈ A} +

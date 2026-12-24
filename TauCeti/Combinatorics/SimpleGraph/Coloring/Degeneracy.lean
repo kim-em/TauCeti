@@ -9,23 +9,26 @@ public import Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex
 
 import Mathlib.Combinatorics.SimpleGraph.Finsubgraph
 import TauCeti.Combinatorics.SimpleGraph.Degree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Colouring graphs of bounded degeneracy
 
-The Szekeres–Wilf deletion argument colours a graph with `k + 1` colours whenever every
-nonempty finite set of vertices contains a vertex with at most `k` neighbours in that set.
-In particular, a finite graph admits a colouring with one more colour than its maximum degree.
-The argument is the greedy extension `SimpleGraph.exists_extend_of_forall_exists_card_add_card_lt`
-of a colouring that is already proper on a finite set `t` to a further finite set `s`:
-it succeeds when every nonempty `r ⊆ s` has a vertex whose neighbours in `r`, together with the
-colours on its neighbours in `t`, number fewer than the colours. For a preconnected graph whose
-degrees are at most `k`, it colours with `k` colours every finite set of vertices that misses a
-vertex (`SimpleGraph.Preconnected.exists_coloring_on_of_notMem`).
+The Szekeres–Wilf deletion argument colours a graph with $`k + 1` colours whenever every nonempty
+finite set of vertices contains a vertex with at most $`k` neighbours in that set. In particular, a
+finite graph admits a colouring with one more colour than its maximum degree. The argument is the
+greedy extension {forward}`SimpleGraph.exists_extend_of_forall_exists_card_add_card_lt` of a
+colouring that is already proper on a finite set $`t` to a further finite set $`s`: it succeeds when
+every nonempty $`r \subseteq s` has a vertex whose neighbours in $`r`, together with the colours on
+its neighbours in $`t`, number fewer than the colours. For a preconnected graph whose degrees are at
+most $`k`, it colours with $`k` colours every finite set of vertices that misses a vertex
+({forward}`SimpleGraph.Preconnected.exists_coloring_on_of_notMem`).
 
-See Bondy–Murty, *Graph Theory with Applications*, Exercise 8.1.5 and Corollary 8.1.2,
-and Diestel, *Graph Theory*, Proposition 5.2.2.
-Mathlib's compactness theorem `SimpleGraph.nonempty_hom_of_forall_finite_subgraph_hom`
+See Bondy–Murty, _Graph Theory with Applications_, Exercise 8.1.5 and Corollary 8.1.2,
+and Diestel, _Graph Theory_, Proposition 5.2.2.
+Mathlib's compactness theorem {name}`SimpleGraph.nonempty_hom_of_forall_finite_subgraph_hom`
 extends the finite colouring argument to arbitrary vertex types.
 -/
 
@@ -38,10 +41,11 @@ namespace SimpleGraph
 variable {V : Type*} (G : SimpleGraph V) [DecidableRel G.Adj] {k : ℕ}
 
 variable {G} in
-/-- Greedy extension of a partial colouring. Let `f₀` be proper on a finite set `t`, and let `s`
-be a finite set. Suppose every nonempty `r ⊆ s` contains a vertex whose neighbours in `r`,
-together with the colours `f₀` gives its neighbours in `t`, number fewer than the colours. Then
-`f₀` can be changed on `s` so that it becomes proper on `s ∪ t`. -/
+/-- Greedy extension of a partial colouring. Let {lean}`f₀` be proper on a finite set {lean}`t`, and
+let {lean}`s` be a finite set. Suppose every nonempty $`r \subseteq s` contains a vertex whose
+neighbours in $`r`, together with the colours {lean}`f₀` gives its neighbours in {lean}`t`, number
+fewer than the colours. Then {lean}`f₀` can be changed on {lean}`s` so that it becomes proper on
+$`s \cup t`. -/
 theorem exists_extend_of_forall_exists_card_add_card_lt [DecidableEq V] {α : Type*} [Fintype α]
     [DecidableEq α] {t : Finset V} {f₀ : V → α}
     (hf₀ : ∀ ⦃v w⦄, v ∈ t → w ∈ t → G.Adj v w → f₀ v ≠ f₀ w) {s : Finset V}
@@ -95,7 +99,7 @@ theorem exists_extend_of_forall_exists_card_add_card_lt [DecidableEq V] {α : Ty
 
 variable {G} in
 /-- The Szekeres–Wilf bound: if every nonempty finite vertex set contains a vertex with at most
-`k` neighbours in that set, then the graph is colourable with `k + 1` colours. -/
+{lean}`k` neighbours in that set, then the graph is colourable with $`k + 1` colours. -/
 theorem colorable_succ_of_forall_exists_card_le
     (h : ∀ s : Finset V, s.Nonempty → ∃ v ∈ s, #{w ∈ s | G.Adj v w} ≤ k) :
     G.Colorable (k + 1) := by
@@ -118,8 +122,8 @@ theorem colorable_maxDegree_add_one [Fintype V] : G.Colorable (G.maxDegree + 1) 
 
 variable {G} in
 omit [DecidableRel G.Adj] in
-/-- In a preconnected graph whose degrees are at most `k`, with `k` positive, every finite set of
-vertices that misses some vertex can be coloured properly with `k` colours. -/
+/-- In a preconnected graph whose degrees are at most {lean}`k`, with {lean}`k` positive, every
+finite set of vertices that misses some vertex can be coloured properly with {lean}`k` colours. -/
 theorem Preconnected.exists_coloring_on_of_notMem [G.LocallyFinite]
     (hG : G.Preconnected) (hk : ∀ v, G.degree v ≤ k) (hk0 : 0 < k) {s : Finset V} {c : V}
     (hc : c ∉ s) : ∃ f : V → Fin k, ∀ ⦃v w⦄, v ∈ s → w ∈ s → G.Adj v w → f v ≠ f w := by

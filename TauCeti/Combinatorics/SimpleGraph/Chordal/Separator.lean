@@ -10,40 +10,44 @@ public import TauCeti.Combinatorics.SimpleGraph.Connectivity.Separator
 public import Mathlib.Combinatorics.SimpleGraph.Clique
 
 import TauCeti.Combinatorics.SimpleGraph.CycleGraph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dirac's separator theorem
 
-A graph is chordal if and only if every minimal separator of two vertices is a clique (Dirac).
-Here a minimal `a`–`b` separator is a set of vertices whose deletion separates `a` from `b` and no
-proper subset of which does (`SimpleGraph.IsMinimalSeparator`). No finiteness is assumed.
+A graph is chordal if and only if every minimal separator of two vertices is a clique (Dirac). Here
+a minimal $`a`–$`b` separator is a set of vertices whose deletion separates $`a` from $`b` and no
+proper subset of which does ({name}`SimpleGraph.IsMinimalSeparator`). No finiteness is assumed.
 
 The two directions are proved as follows (Vandenberghe–Andersen, proof of Theorem 3.1, with the
 minimal separator constructed rather than chosen by finiteness).
 
-* If `G` is chordal and `x`, `y` are two vertices of a minimal `a`–`b` separator `S`, then each of
-  `x` and `y` has a neighbour in the part `Cₐ` of `G − S` reachable from `a`, and one in the part
-  `C_b` reachable from `b`. Chordless paths from `x` to `y` through `Cₐ` and through `C_b` together
-  form a chordless cycle, as there are no edges between `Cₐ` and `C_b`; in a chordal graph it has
-  length three, so `x` and `y` are adjacent.
-* If every minimal separator is a clique and `cycleGraph n` with `n ≥ 4` is an induced subgraph,
-  take the vertices `a` and `b` at positions `0` and `2` of the cycle. A minimal `a`–`b` separator
-  consisting of neighbours of `a` exists
-  (`SimpleGraph.exists_isMinimalSeparator_subset_neighborSet`) and contains the two neighbours of
-  `a` on the cycle, at positions `1` and `n - 1`; these are not adjacent, so the separator is not a
-  clique.
+* If $`G` is chordal and $`x`, $`y` are two vertices of a minimal $`a`–$`b` separator $`S`, then
+  each of $`x` and $`y` has a neighbour in the part $`C_a` of $`G - S` reachable from $`a`, and one
+  in the part $`C_b` reachable from $`b`. Chordless paths from $`x` to $`y` through $`C_a` and
+  through $`C_b` together form a chordless cycle, as there are no edges between $`C_a` and $`C_b`;
+  in a chordal graph it has length three, so $`x` and $`y` are adjacent.
+* If every minimal separator is a clique and
+  {forward_lean (ns := SimpleGraph.IsChordal)}`cycleGraph n` with $`n \ge 4` is an induced subgraph,
+  take the vertices $`a` and $`b` at positions $`0` and $`2` of the cycle. A minimal $`a`–$`b`
+  separator consisting of neighbours of $`a` exists
+  ({name}`SimpleGraph.exists_isMinimalSeparator_subset_neighborSet`) and contains the two neighbours
+  of $`a` on the cycle, at positions $`1` and $`n - 1`; these are not adjacent, so the separator is
+  not a clique.
 
 ## Main results
 
-* `SimpleGraph.IsChordal.isClique_of_isMinimalSeparator`: in a chordal graph every minimal
+* {forward}`SimpleGraph.IsChordal.isClique_of_isMinimalSeparator`: in a chordal graph every minimal
   separator is a clique.
-* `SimpleGraph.isChordal_iff_forall_isMinimalSeparator_isClique`: **Dirac's theorem**, a graph is
-  chordal if and only if all its minimal separators are cliques.
+* {forward}`SimpleGraph.isChordal_iff_forall_isMinimalSeparator_isClique`: *Dirac's theorem*, a
+  graph is chordal if and only if all its minimal separators are cliques.
 
 ## References
 
-* G. A. Dirac, *On rigid circuit graphs*, Abh. Math. Sem. Univ. Hamburg 25 (1961).
-* L. Vandenberghe and M. S. Andersen, *Chordal Graphs and Semidefinite Optimization*, Foundations
+* G. A. Dirac, _On rigid circuit graphs_, Abh. Math. Sem. Univ. Hamburg 25 (1961).
+* L. Vandenberghe and M. S. Andersen, _Chordal Graphs and Semidefinite Optimization_, Foundations
   and Trends in Optimization 1 (4), 2014, Theorem 3.1.
 -/
 
@@ -53,8 +57,9 @@ namespace SimpleGraph
 
 variable {V : Type*} {G : SimpleGraph V} {a b : V} {S : Set V}
 
-/-- In a chordal graph, two distinct vertices `x` and `y` joined by a walk through a set `A` and by
-a walk through a set `B` are adjacent, provided `A` and `B` are disjoint and no edge joins them. -/
+/-- In a chordal graph, two distinct vertices {lean}`x` and {lean}`y` joined by a walk through a set
+{lean}`A` and by a walk through a set {lean}`B` are adjacent, provided {lean}`A` and {lean}`B` are
+disjoint and no edge joins them. -/
 private theorem IsChordal.adj_of_forall_mem_support (hG : G.IsChordal) {A B : Set V} {x y : V}
     (hxy : x ≠ y) (hdisj : Disjoint A B) (hAB : ∀ u ∈ A, ∀ w ∈ B, ¬G.Adj u w)
     (P : G.Walk x y) (hP : ∀ w ∈ P.support, w ∈ insert x (insert y A))
@@ -92,7 +97,7 @@ private theorem IsChordal.adj_of_forall_mem_support (hG : G.IsChordal) {A B : Se
   rw [Walk.length_append] at this
   lia
 
-/-- **Minimal separators of a chordal graph are cliques.** -/
+/-- *Minimal separators of a chordal graph are cliques.* -/
 theorem IsChordal.isClique_of_isMinimalSeparator (hG : G.IsChordal)
     (hS : G.IsMinimalSeparator a b S) : G.IsClique S := by
   have hsep := hS.isSeparator
@@ -110,9 +115,9 @@ theorem IsChordal.isClique_of_isMinimalSeparator (hG : G.IsChordal)
   · rintro u ⟨hu, ha⟩ w ⟨hw, hb⟩
     exact hsep.not_adj_of_reachable hu hw ha hb
 
-/-- On an induced cycle on `m + 4` vertices, a separator of the vertices at positions `0` and `2`
-consisting of neighbours of the first contains the vertex at position `m + 3`: otherwise the long
-arc of the cycle, through the positions `m + 3, m + 2, …, 2`, would avoid it. -/
+/-- On an induced cycle on $`m + 4` vertices, a separator of the vertices at positions $`0` and $`2`
+consisting of neighbours of the first contains the vertex at position $`m + 3`: otherwise the long
+arc of the cycle, through the positions $`m + 3, m + 2, \ldots, 2`, would avoid it. -/
 private theorem mem_of_isSeparator_of_subset_neighborSet {m : ℕ} (f : cycleGraph (m + 4) ↪g G)
     (hsep : G.IsSeparator (f ⟨0, by lia⟩) (f ⟨2, by lia⟩) S)
     (hSN : S ⊆ G.neighborSet (f ⟨0, by lia⟩)) : f ⟨m + 3, by lia⟩ ∈ S := by
@@ -161,7 +166,7 @@ theorem isChordal_of_forall_isMinimalSeparator_isClique
   have := (hadj _ _).1 (h _ _ _ hS h1 h3 (hne _ _ (by lia)))
   lia
 
-/-- **Dirac's theorem.** A graph is chordal if and only if every minimal separator of two of its
+/-- *Dirac's theorem.* A graph is chordal if and only if every minimal separator of two of its
 vertices is a clique. -/
 theorem isChordal_iff_forall_isMinimalSeparator_isClique :
     G.IsChordal ↔ ∀ a b S, G.IsMinimalSeparator a b S → G.IsClique S :=

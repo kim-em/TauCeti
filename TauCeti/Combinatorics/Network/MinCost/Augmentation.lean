@@ -6,45 +6,49 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Combinatorics.Network.MinCost.ReducedCost
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Shortest-path augmentation of minimum-cost flows
 
-Let `f` be a minimum-cost assignment of excess `b` between the bounds `lo` and `hi`, and let `P`
-be a path of residual arrows from `s` to `t` whose residual cost is least among the residual paths
-from `s` to `t` along arrows of positive residual capacity. Augmenting `f` along `P` by an amount
-`ε` with `0 ≤ ε` and `ε` at most the residual capacity of each arrow of `P` gives a feasible
-assignment of excess `b` raised by `ε` at `t` and lowered by `ε` at `s`, and this assignment again
+Let $`f` be a minimum-cost assignment of excess $`b` between the bounds $`\mathit{lo}` and
+$`\mathit{hi}`, and let $`P` be a path of residual arrows from $`s` to $`t` whose residual cost is
+least among the residual paths from $`s` to $`t` along arrows of positive residual capacity.
+Augmenting $`f` along $`P` by an amount $`\varepsilon` with $`0 \le \varepsilon` and $`\varepsilon`
+at most the residual capacity of each arrow of $`P` gives a feasible assignment of excess $`b`
+raised by $`\varepsilon` at $`t` and lowered by $`\varepsilon` at $`s`, and this assignment again
 has minimum cost for its excess. This is the step of the successive shortest path algorithm.
 
 ## Main results
 
-* `TauCeti.isMinCost_residualUpdate_walkAssignment_of_nodup` allows the augmenting walk to
+* {forward}`TauCeti.isMinCost_residualUpdate_walkAssignment_of_nodup` allows the augmenting walk to
   revisit vertices as long as it repeats no residual arrow.
-* `TauCeti.isMinCost_residualUpdate_walkAssignment`: shortest-path augmentation preserves minimum
-  cost.
+* {forward}`TauCeti.isMinCost_residualUpdate_walkAssignment`: shortest-path augmentation preserves
+  minimum cost.
 
 ## Implementation notes
 
-For `ε > 0` every arrow of `P` has positive residual capacity, so `P` is a walk along those arrows.
-The residual costs are conservative there (`TauCeti.isMinCost_iff_isConservative`), so every walk
-along them weighs at least as much as a path, and `P` is a shortest walk. By strong duality
-(`TauCeti.isGreatest_isPotential_sub`) some potential `p` rises from `s` to `t` by the residual
-cost of `P`, and then the reduced cost of every arrow of `P` is zero
-(`TauCeti.IsPotential.eq_add_of_mem_arrows`). For `ε = 0` any potential of
-`TauCeti.isMinCost_iff_exists_isPotential` serves.
+For $`\varepsilon > 0` every arrow of $`P` has positive residual capacity, so $`P` is a walk along
+those arrows. The residual costs are conservative there
+({name}`TauCeti.isMinCost_iff_isConservative`), so every walk along them weighs at least as much as
+a path, and $`P` is a shortest walk. By strong duality ({name}`TauCeti.isGreatest_isPotential_sub`)
+some potential $`p` rises from $`s` to $`t` by the residual cost of $`P`, and then the reduced cost
+of every arrow of $`P` is zero ({name}`TauCeti.IsPotential.eq_add_of_mem_arrows`). For
+$`\varepsilon = 0` any potential of {name}`TauCeti.isMinCost_iff_exists_isPotential` serves.
 
-Instead of describing the residual network after the update, the proof uses complementary
-slackness: the potential `p` forces `f` to its lower bound on arrows of positive reduced cost and
-to its upper bound on arrows of negative reduced cost (`TauCeti.IsPotential.eq_lo_of_reweight_pos`,
-`TauCeti.IsPotential.eq_hi_of_reweight_neg`). The augmentation changes only arrows with
-a residual copy on `P`, whose reduced cost is zero, so the new assignment satisfies the same
-conditions, and its cost is the dual value of `p` for the new excess
-(`TauCeti.flowCost_eq_dualValue_excessAt`), which certifies minimum cost.
+Instead of describing the residual network after the update, the proof uses complementary slackness:
+the potential $`p` forces $`f` to its lower bound on arrows of positive reduced cost and to its
+upper bound on arrows of negative reduced cost ({name}`TauCeti.IsPotential.eq_lo_of_reweight_pos`,
+{name}`TauCeti.IsPotential.eq_hi_of_reweight_neg`). The augmentation changes only arrows with a
+residual copy on $`P`, whose reduced cost is zero, so the new assignment satisfies the same
+conditions, and its cost is the dual value of $`p` for the new excess
+({name}`TauCeti.flowCost_eq_dualValue_excessAt`), which certifies minimum cost.
 
 ## References
 
-* A. Schrijver, *A Course in Combinatorial Optimization*, lecture notes, CWI/UvA, version of
+* A. Schrijver, _A Course in Combinatorial Optimization_, lecture notes, CWI/UvA, version of
   March 23, 2017, §4.6, Proposition 5, pp. 72–73.
 * R. K. Ahuja, T. L. Magnanti, J. B. Orlin, *Network Flows: Theory, Algorithms, and
   Applications*, Prentice Hall, 1993, §9.7 (the successive shortest path algorithm).
@@ -58,8 +62,8 @@ variable {V : Type*} [Fintype V] {Q : V → V → Type*} [∀ x y, Fintype (Q x 
 variable {K : Type*} [Ring K] [LinearOrder K] [IsStrictOrderedRing K]
 variable {lo hi : Assignment Q K} {b : V → K} {c : Assignment Q K}
 
-/-- A minimum-cost assignment `f` admits a potential for the residual costs on the arrows of
-positive residual capacity that is tight along a residual walk `P` of positive-capacity arrows
+/-- A minimum-cost assignment {lean}`f` admits a potential for the residual costs on the arrows of
+positive residual capacity that is tight along a residual walk {lean}`P` of positive-capacity arrows
 whose cost is at most that of every residual path of positive-capacity arrows with the same ends. -/
 private theorem exists_isPotential_eq_add_of_mem_arrows {f : ExcessFlow lo hi b}
     (hf : IsMinCost c f) {s t : V} (P : ArrowWalk (ResidualHom Q) s t)
@@ -137,11 +141,12 @@ theorem isMinCost_residualUpdate_walkAssignment_of_nodup [DecidableEq V]
   · rw [hsame x y e h.ne', hp.eq_lo_of_reweight_pos f.mem_Icc.1 e h]
   · rw [hsame x y e h.ne, hp.eq_hi_of_reweight_neg f.mem_Icc.2 e h]
 
-/-- **Shortest-path augmentation.** Let `f` be a minimum-cost assignment of excess `b` and let `P`
-be a residual path from `s` to `t` whose residual cost is at most that of every residual path from
-`s` to `t` along arrows of positive residual capacity. Augmenting `f` along `P` by any `ε ≥ 0` at
-most the residual capacity of each arrow of `P` gives a feasible assignment whose excess is `b`
-raised by `ε` at `t` and lowered by `ε` at `s`, and it has minimum cost for that excess. -/
+/-- *Shortest-path augmentation.* Let {lean}`f` be a minimum-cost assignment of excess {lean}`b` and
+let {lean}`P` be a residual path from {lean}`s` to {lean}`t` whose residual cost is at most that of
+every residual path from {lean}`s` to {lean}`t` along arrows of positive residual capacity.
+Augmenting {lean}`f` along {lean}`P` by any $`\varepsilon \ge 0` at most the residual capacity of
+each arrow of {lean}`P` gives a feasible assignment whose excess is {lean}`b` raised by {lean}`ε` at
+{lean}`t` and lowered by {lean}`ε` at {lean}`s`, and it has minimum cost for that excess. -/
 theorem isMinCost_residualUpdate_walkAssignment [DecidableEq V] {f : ExcessFlow lo hi b}
     (hf : IsMinCost c f) {s t : V} (P : ArrowWalk (ResidualHom Q) s t) (hP : P.IsPath)
     (hshort : ∀ P' : ArrowWalk (ResidualHom Q) s t, P'.IsPath →

@@ -8,39 +8,43 @@ module
 public import TauCeti.Combinatorics.NoncrossingPartition.Kreweras
 public import TauCeti.Order.Partition.FormPerm
 import TauCeti.Order.Partition.Finpartition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The permutation model of noncrossing partitions and the Kreweras complement
 
-A finite partition `P` of a finite set `s` in a linear order has the permutation
-`Finpartition.formPerm P`, which cycles every part in increasing order. The partition of `s` into
-one part gives the cycle `γ` through all of `s` in increasing order, which on `Fin n` is
-`finRotate n`, that is `i ↦ i + 1` modulo `n`.
+A finite partition $`P` of a finite set $`s` in a linear order has the permutation
+{forward}`Finpartition.formPerm` of $`P`, which cycles every part in increasing order. The partition
+of $`s` into one part gives the cycle $`\gamma` through all of $`s` in increasing order, which on
+{forward_lean}`Fin n` is {forward_lean}`finRotate n`, that is $`i \mapsto i + 1` modulo $`n`.
 
-This file proves that for a noncrossing partition `P` the permutation of the Kreweras complement
-`K(P)` is `P.formPerm⁻¹ * γ`, where, as for all permutations, the right factor acts first. In
-other words, the bar after `x` is followed in its part of `K(P)` by the bar after the point of `P`
-that precedes the successor `γ x` of `x` in increasing cyclic order. Combined with
-`#P.parts + #K(P).parts = n + 1`, this shows that a noncrossing partition of `Fin n`, `n ≥ 1`,
-satisfies the geodesic condition: the permutation `p` of `P` and `p⁻¹ * γ` have `n + 1` cycles in
-total, fixed points included. The converse, that every permutation satisfying the geodesic
-condition comes from a noncrossing partition, is in
-`TauCeti/Combinatorics/NoncrossingPartition/Geodesic.lean`.
+This file proves that for a noncrossing partition $`P` the permutation of the Kreweras complement
+$`K(P)` is $`\operatorname{formPerm}(P)^{-1} \cdot \gamma`, where, as for all permutations, the
+right factor acts first. In other words, the bar after $`x` is followed in its part of $`K(P)` by
+the bar after the point of $`P` that precedes the successor $`\gamma x` of $`x` in increasing cyclic
+order. Combined with $`\#\operatorname{parts}(P) + \#\operatorname{parts}(K(P)) = n + 1`, this shows
+that a noncrossing partition of {forward_lean}`Fin n`, $`n \ge 1`, satisfies the geodesic condition:
+the permutation $`p` of $`P` and $`p^{-1} \cdot \gamma` have $`n + 1` cycles in total, fixed points
+included. The converse, that every permutation satisfying the geodesic condition comes from a
+noncrossing partition, is in {module -checked}`TauCeti.Combinatorics.NoncrossingPartition.Geodesic`.
 
 ## Main results
 
-* `Finpartition.IsNoncrossing.formPerm_kreweras`: for noncrossing `P`, the permutation of the
-  Kreweras complement is `P.formPerm⁻¹ * (⊤ : Finpartition s).formPerm`.
-* `TauCeti.NoncrossingPartition.formPerm_kreweras`: on `NC(n)`,
-  `p_{K(π)} = p_π⁻¹ * finRotate n`.
-* `TauCeti.NoncrossingPartition.orbitCount_formPerm_add_orbitCount_inv_mul_finRotate`: for
-  `π ∈ NC(n)` with `n ≠ 0`, the permutations `p_π` and `p_π⁻¹ * finRotate n` have `n + 1` cycles
-  in total.
+* {forward}`Finpartition.IsNoncrossing.formPerm_kreweras`: for noncrossing $`P`, the permutation of
+  the Kreweras complement is $`\operatorname{formPerm}(P)^{-1} \cdot \operatorname{formPerm}(\top)`,
+  with $`\top` the partition of $`s` into one part.
+* {forward}`TauCeti.NoncrossingPartition.formPerm_kreweras`: on $`NC(n)`,
+  $`p_{K(\pi)} = p_{\pi}^{-1} \cdot \operatorname{finRotate}(n)`.
+* {forward}`TauCeti.NoncrossingPartition.orbitCount_formPerm_add_orbitCount_inv_mul_finRotate`: for
+  $`\pi \in NC(n)` with $`n \ne 0`, the permutations $`p_{\pi}` and
+  $`p_{\pi}^{-1} \cdot \operatorname{finRotate}(n)` have $`n + 1` cycles in total.
 
 ## References
 
-* P. Biane, *Some properties of crossings and partitions*, Discrete Math. 175 (1997), 41–53.
-* A. Nica, R. Speicher, *Lectures on the Combinatorics of Free Probability*, Lecture 23.
+* P. Biane, _Some properties of crossings and partitions_, Discrete Math. 175 (1997), 41–53.
+* A. Nica, R. Speicher, _Lectures on the Combinatorics of Free Probability_, Lecture 23.
 -/
 
 public section
@@ -51,9 +55,10 @@ namespace Finpartition
 
 variable {α : Type*} [LinearOrder α] {s : Finset α} {P : Finpartition s}
 
-/-- For a noncrossing partition `P` of `s`, let `y` be the point of `s` after `x` in increasing
-cyclic order and `k` the point of the part of `y` before `y`. Then `Set.uIoc x k ∩ s` is a union
-of parts of `P`, so the bars after `x` and `k` lie in a common part of `K(P)`. -/
+/-- For a noncrossing partition {lean}`P` of {lean}`s`, let {lean}`y` be the point of {lean}`s`
+after {lean}`x` in increasing cyclic order and {lean}`k` the point of the part of {lean}`y` before
+{lean}`y`. Then {lean}`Set.uIoc x k ∩ s` is a union of parts of {lean}`P`, so the bars after
+{lean}`x` and {lean}`k` lie in a common part of $`K(P)`. -/
 private theorem IsNoncrossing.mem_uIoc_of_mem_part (hP : P.IsNoncrossing) {x y k : α}
     (hys : y ∈ s) (hks : k ∈ s) (hyk : P.part y = P.part k)
     (hylt : x < y → ∀ w ∈ s, x < w → y ≤ w) (hyle : y ≤ x → ∀ w ∈ s, y ≤ w ∧ w ≤ x)
@@ -113,9 +118,10 @@ private theorem IsNoncrossing.mem_uIoc_of_mem_part (hP : P.IsNoncrossing) {x y k
       · exact hne (hba.symm.trans hyk)
     · exact hne hba.symm
 
-/-- **The permutation of the Kreweras complement.** For a noncrossing partition `P` of a finite
-set `s` in a linear order, the permutation of its Kreweras complement is `p⁻¹ * γ`, where `p` is
-the permutation of `P` and `γ` is the cycle through the points of `s` in increasing order. -/
+/-- *The permutation of the Kreweras complement.* For a noncrossing partition {lean}`P` of a finite
+set {lean}`s` in a linear order, the permutation of its Kreweras complement is
+$`p^{-1} \cdot \gamma`, where $`p` is the permutation of {lean}`P` and $`\gamma` is the cycle
+through the points of {lean}`s` in increasing order. -/
 theorem IsNoncrossing.formPerm_kreweras (hP : P.IsNoncrossing) :
     P.kreweras.formPerm = P.formPerm⁻¹ * (⊤ : Finpartition s).formPerm := by
   ext x
@@ -176,17 +182,19 @@ namespace TauCeti.NoncrossingPartition
 
 variable {n : ℕ}
 
-/-- **The permutation of the Kreweras complement on `NC(n)`.** For a noncrossing partition `π` of
-`Fin n`, `p_{K(π)} = p_π⁻¹ * γ`, where `p_σ` cycles each part of `σ` in increasing order and
-`γ = finRotate n` is the rotation `i ↦ i + 1` modulo `n`. -/
+/-- *The permutation of the Kreweras complement on $`NC(n)`.* For a noncrossing partition {lean}`π`
+of {lean}`Fin n`, $`p_{K(\pi)} = p_{\pi}^{-1} \cdot \gamma`, where $`p_{\sigma}` cycles each part of
+$`\sigma` in increasing order and $`\gamma = \operatorname{finRotate}(n)` is the rotation
+$`i \mapsto i + 1` modulo {lean}`n`. -/
 theorem formPerm_kreweras (π : NoncrossingPartition (univ : Finset (Fin n))) :
     (kreweras π : Finpartition (univ : Finset (Fin n))).formPerm =
       (π : Finpartition (univ : Finset (Fin n))).formPerm⁻¹ * finRotate n := by
   rw [coe_kreweras, π.property.formPerm_kreweras, Finpartition.formPerm_top_eq_finRotate]
 
-/-- **The geodesic condition for noncrossing partitions.** For a noncrossing partition `π` of
-`Fin n` with `n ≠ 0`, the permutations `p_π` and `p_π⁻¹ * finRotate n` have `n + 1` cycles in
-total, fixed points included. -/
+/-- *The geodesic condition for noncrossing partitions.* For a noncrossing partition {lean}`π` of
+{lean}`Fin n` with $`n \ne 0`, the permutations $`p_{\pi}` and
+$`p_{\pi}^{-1} \cdot \operatorname{finRotate}(n)` have $`n + 1` cycles in total, fixed points
+included. -/
 theorem orbitCount_formPerm_add_orbitCount_inv_mul_finRotate (hn : n ≠ 0)
     (π : NoncrossingPartition (univ : Finset (Fin n))) :
     orbitCount (π : Finpartition (univ : Finset (Fin n))).formPerm +

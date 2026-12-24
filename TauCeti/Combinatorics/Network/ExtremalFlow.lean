@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Combinatorics.Network.ShortestAugmentation
 
+set_option doc.verso true
+
 /-!
 # Extremal bounded flows as residual maximum flows
 
@@ -20,8 +22,8 @@ and upper bounds without first normalizing the bounds.
 
 ## References
 
-* J. Bang-Jensen and G. Gutin, *Digraphs: Theory, Algorithms and Applications*, Theorem 3.4.2.
-* D. P. Bertsekas, *Linear Network Optimization*, Section 1.1.3.
+* J. Bang-Jensen and G. Gutin, _Digraphs: Theory, Algorithms and Applications_, Theorem 3.4.2.
+* D. P. Bertsekas, _Linear Network Optimization_, Section 1.1.3.
 -/
 
 public section

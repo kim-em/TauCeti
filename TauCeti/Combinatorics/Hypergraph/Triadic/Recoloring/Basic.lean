@@ -20,65 +20,81 @@ import TauCeti.Combinatorics.Hypergraph.Polyad.Perm
 import TauCeti.Combinatorics.Hypergraph.Triadic.Coarsening
 import TauCeti.Data.Fintype.EmbeddingFiber
 import TauCeti.LinearAlgebra.Matrix.Stochastic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coupled triple recoloring and strong top-regular approximation
 
-Strong top regularization (`Colored3Graph.exists_strong_topRegularOverMostPolyads`) produces a
-coarse complex `C` and a fine palette refinement `D` with small polyad energy gap `g` such that `H`
-is top-regular over most polyads of `D` at schedules evaluated at `C.complexity`. Passing top
-regularity directly down to `C` without editing `H` forces `g` below the coarse tolerance, so
-only the rank can be scheduled at `C.complexity`.
+Strong top regularization
+({name (full := TauCeti.Colored3Graph.exists_strong_topRegularOverMostPolyads)}`Colored3Graph.exists_strong_topRegularOverMostPolyads`)
+produces a coarse complex $`C` and a fine palette refinement $`D` with small polyad energy gap $`g`
+such that $`H` is top-regular over most polyads of $`D` at schedules evaluated at
+$`\operatorname{complexity}(C)`. Passing top regularity directly down to $`C` without editing $`H`
+forces $`g` below the coarse tolerance, so only the rank can be scheduled at
+$`\operatorname{complexity}(C)`.
 
-Allowing a small global edit discrepancy `H.Approximates3 H' ε` removes that obstruction. On each
-large fine polyad `Q` over `D.skeleton`, we couple `H` to a recoloring `H'` targeting the coarse
-parent density `c ↦ H.relativeDensity c (Q.coarsen hV f)`:
+Allowing a small global edit discrepancy $`\operatorname{Approximates3}(H, H', \varepsilon)` removes
+that obstruction. On each large fine polyad $`Q` over $`\operatorname{skeleton}(D)`, we couple $`H`
+to a recoloring $`H'` targeting the coarse parent density
+$`c \mapsto \operatorname{relativeDensity}(H, c, \operatorname{coarsen}(Q, hV, f))`:
 
-1. **Simplex transition coupling:** `Matrix.exists_mem_rowStochastic_vecMul_eq` supplies a
-   row-stochastic transition matrix `M` pushing the fine density `p` to the coarse parent density
-   `q` with exact off-diagonal mass `max (p c₀ - q c₀) 0 ≤ |p c₀ - q c₀|`.
-2. **Orbit-glued low-discrepancy recoloring:** unordered `3`-subsets are grouped by
-   `(Equiv.Perm (Fin 3))ᵐᵒᵖ`-orbits of their fine polyads (`Polyad3.perm`), on which `#Q.support`
+1. *Simplex transition coupling:* {name}`Matrix.exists_mem_rowStochastic_vecMul_eq` supplies a
+   row-stochastic transition matrix $`M` pushing the fine density $`p` to the coarse parent density
+   $`q` with exact off-diagonal mass $`\max (p c_0 - q c_0) 0 \le |p c_0 - q c_0|`.
+2. *Orbit-glued low-discrepancy recoloring:* unordered $`3`-subsets are grouped by
+   {lean}`(Equiv.Perm (Fin 3))ᵐᵒᵖ`-orbits of their fine polyads
+   ({name (full := TauCeti.Polyad3.perm)}`Polyad3.perm`), on which $`\#\operatorname{support}(Q)`
    and fine/coarse relative densities are invariant. Applying
-   `TauCeti.exists_forall_abs_card_filter_sub_mul_card_lt` across all six ordered-fiber
-   multiplicities (`Finset.card_filter_ofFinEmb_eq_sum_factorial`) and role permutations yields a
-   single coloring `H'` tracking `H.relativeDensity c P` on every good fine child while keeping
-   global edit discrepancy controlled by `g`.
-3. **Coarse regularity and rank amplification:** summing over fine children yields coarse rank-one
-   top regularity (`TopRegularOverMostPolyads.exists_approximates3_of_polyadEnergy_sub_le`), which
-   `TopRegularOverMostPolyads.of_rank_one_div_pow` amplifies to any scheduled rank `r C.complexity`.
+   {name}`TauCeti.exists_forall_abs_card_filter_sub_mul_card_lt` across all six ordered-fiber
+   multiplicities ({name}`Finset.card_filter_ofFinEmb_eq_sum_factorial`) and role permutations
+   yields a single coloring $`H'` tracking $`\operatorname{relativeDensity}(H, c, P)` on every good
+   fine child while keeping global edit discrepancy controlled by $`g`.
+3. *Coarse regularity and rank amplification:* summing over fine children yields coarse rank-one top
+   regularity
+   ({forward (full := TauCeti.Colored3Graph.TopRegularOverMostPolyads.exists_approximates3_of_polyadEnergy_sub_le)}`TopRegularOverMostPolyads.exists_approximates3_of_polyadEnergy_sub_le`),
+   which
+   {name (full := TauCeti.Colored3Graph.TopRegularOverMostPolyads.of_rank_one_div_pow)}`TopRegularOverMostPolyads.of_rank_one_div_pow`
+   amplifies to any scheduled rank $`r(\operatorname{complexity}(C))`.
 
-Combining this with `Colored3Graph.exists_strong_topRegularOverMostPolyads` (and handling small
-hosts discretely by giving each ordered distinct pair its own color) yields
-`Colored3Graph.exists_approximates3_topRegularOverMostPolyads`: for any `ε > 0`, positive schedules
-`δ μ : ℕ → ℝ`, and rank schedule `r : ℕ → ℕ`, every lower skeleton `S` on any finite `V` admits a
-palette refinement `C` with `C.pairColorCount ≤ topRegularApproximationPaletteBound ...` and an
-`ε`-close coloring `H'` that is `(δ C.complexity, r C.complexity)`-top-regular off a
-`μ C.complexity`-proportion of the injective triples.
+Combining this with
+{name (full := TauCeti.Colored3Graph.exists_strong_topRegularOverMostPolyads)}`Colored3Graph.exists_strong_topRegularOverMostPolyads`
+(and handling small hosts discretely by giving each ordered distinct pair its own color) yields
+{forward (full := TauCeti.Colored3Graph.exists_approximates3_topRegularOverMostPolyads)}`Colored3Graph.exists_approximates3_topRegularOverMostPolyads`:
+for any $`\varepsilon > 0`, positive schedules $`\delta \mu : \mathbb{N} \to \mathbb{R}`, and rank
+schedule $`r : \mathbb{N} \to \mathbb{N}`, every lower skeleton $`S` on any finite $`V` admits a
+palette refinement $`C` with
+$`\operatorname{pairColorCount}(C) \le \operatorname{topRegularApproximationPaletteBound}(\ldots)`
+and an $`\varepsilon`-close coloring $`H'` that is
+$`(\delta(\operatorname{complexity}(C)), r(\operatorname{complexity}(C)))`-top-regular off a
+$`\mu(\operatorname{complexity}(C))`-proportion of the injective triples.
 
 ## Main definitions
 
-* `TauCeti.recoloringTolerance`, `TauCeti.recoloringMass`: the fine tolerance and exceptional
-  proportion from which scheduled coupled recoloring reaches given coarse schedules.
-* `TauCeti.recoloringHostBound`: the host size required by scheduled coupled recoloring.
-* `TauCeti.topRegularApproximationPaletteBound`: host-independent bound on `C.pairColorCount`.
+* {forward}`TauCeti.recoloringTolerance`, {forward}`TauCeti.recoloringMass`: the fine tolerance and
+  exceptional proportion from which scheduled coupled recoloring reaches given coarse schedules.
+* {forward}`TauCeti.recoloringHostBound`: the host size required by scheduled coupled recoloring.
+* {forward}`TauCeti.topRegularApproximationPaletteBound`: host-independent bound on
+  $`\operatorname{pairColorCount}(C)`.
 
 ## Main results
 
-* `TauCeti.Colored3Graph.TopRegularOverMostPolyads.exists_approximates3_of_polyadEnergy_sub_le`:
+* {forward}`TauCeti.Colored3Graph.TopRegularOverMostPolyads.exists_approximates3_of_polyadEnergy_sub_le`:
   coupled recoloring from fine rank-one top regularity across a small polyad energy gap.
-* `TauCeti.Colored3Graph.TopRegularOverMostPolyads.exists_approximates3_of_recoloringHostBound_le`:
-  scheduled coupled recoloring on a host of size at least `recoloringHostBound`.
-* `TauCeti.Colored3Graph.exists_approximates3_topRegularOverMostPolyads`: scheduled strong
+* {forward}`TauCeti.Colored3Graph.TopRegularOverMostPolyads.exists_approximates3_of_recoloringHostBound_le`:
+  scheduled coupled recoloring on a host of size at least
+  {forward (full := TauCeti.recoloringHostBound)}`recoloringHostBound`.
+* {forward}`TauCeti.Colored3Graph.exists_approximates3_topRegularOverMostPolyads`: scheduled strong
   top-regular approximation over any lower skeleton on any finite vertex set.
 
 ## References
 
-* V. Rödl and M. Schacht, *Regular partitions of hypergraphs: regularity lemmas*,
+* V. Rödl and M. Schacht, _Regular partitions of hypergraphs: regularity lemmas_,
   Combin. Probab. Comput. 16 (2007), the regular approximation lemma.
-* N. Alon, E. Fischer, M. Krivelevich and M. Szegedy, *Efficient testing of large graphs*,
+* N. Alon, E. Fischer, M. Krivelevich and M. Szegedy, _Efficient testing of large graphs_,
   Combinatorica 20 (2000), the strong regularity lemma.
-* N. Alon and J. H. Spencer, *The Probabilistic Method*, 4th ed., Wiley (2016), Appendix A
+* N. Alon and J. H. Spencer, _The Probabilistic Method_, 4th ed., Wiley (2016), Appendix A
   (Hoeffding concentration).
 -/
 
@@ -91,9 +107,9 @@ namespace TauCeti
 
 section Helpers
 
-/-- Index type for the discrepancy tests attached to a canonical orbit representative `Q₀`: a
-role permutation `σ`, a subpolyad of `Q₀.perm σ`, and an ordered-fiber multiplicity `k + 1` in
-`{1, …, 6}`. -/
+/-- Index type for the discrepancy tests attached to a canonical orbit representative {lean}`Q₀`: a
+role permutation $`\sigma`, a subpolyad of $`\operatorname{perm}(Q_0, \sigma)`, and an ordered-fiber
+multiplicity $`k + 1` in $`\{1, \ldots, 6\}`. -/
 private abbrev TestIdx {κ₂ V : Type*} [Fintype V] [DecidableEq V] {T : PairSkeleton3 κ₂ V}
     (Q₀ : Polyad3 T) : Type _ :=
   Σ σ : Equiv.Perm (Fin 3), Subpolyad3 (Q₀.perm σ) × Fin (Nat.factorial 3)
@@ -122,8 +138,9 @@ private theorem pos_of_support_lower_bound {n q : ℕ} {β N₀ : ℝ}
   linarith
 
 open Real in
-/-- The polynomial support lower bound `221 * (3 |V|² + |κ| + 7) ≤ β² N₀` ensures both positivity
-of `N₀` and the Hoeffding union-bound inequality for `TestIdx Q₀` at deviation `(β / 21) #Q₀`. -/
+/-- The polynomial support lower bound $`221 \cdot (3 |V|^2 + |\kappa| + 7) \le \beta^2 N_0` ensures
+both positivity of {lean}`N₀` and the Hoeffding union-bound inequality for {lean}`TestIdx Q₀` at
+deviation $`(\beta / 21) \cdot \# Q_0`. -/
 private theorem testIdx_union_bound {κ κ₂ V : Type*} [Fintype κ] [Fintype V] [DecidableEq V]
     {T : PairSkeleton3 κ₂ V} {β N₀ : ℝ} (hβ : 0 < β)
     (hN₀ : 221 * (3 * (Fintype.card V : ℝ) ^ 2 + Fintype.card κ + 7) ≤ β ^ 2 * N₀)
@@ -151,7 +168,8 @@ private theorem testIdx_union_bound {κ κ₂ V : Type*} [Fintype κ] [Fintype V
     linarith
   exact two_mul_mul_exp_lt_of_le_two_pow hI hN
 
-/-- Canonical representative of the `(Equiv.Perm (Fin 3))ᵐᵒᵖ`-orbit of a fine polyad `Q`. -/
+/-- Canonical representative of the {lean}`(Equiv.Perm (Fin 3))ᵐᵒᵖ`-orbit of a fine polyad
+{lean}`Q`. -/
 private noncomputable def canonPolyad {κ₂ V : Type*} [Fintype V] [DecidableEq V]
     {T : PairSkeleton3 κ₂ V} (Q : Polyad3 T) : Polyad3 T :=
   (Quotient.mk (MulAction.orbitRel (Equiv.Perm (Fin 3))ᵐᵒᵖ (Polyad3 T)) Q).out
@@ -177,7 +195,7 @@ private theorem card_support_canonPolyad {κ₂ V : Type*} [Fintype V] [Decidabl
   conv_rhs => rw [← hσ]
   exact ((canonPolyad Q).card_support_perm σ).symm
 
-/-- Canonical fine-polyad orbit representative assigned to an unordered `3`-subset `s`. -/
+/-- Canonical fine-polyad orbit representative assigned to an unordered $`3`-subset {lean}`s`. -/
 private noncomputable def canonTriple {κ₂ V : Type*} [Fintype V] [DecidableEq V]
     (T : PairSkeleton3 κ₂ V) (s : Set.powersetCard V 3) : Polyad3 T :=
   let e := (Set.powersetCard.ofFinEmb_surjective 3 V s).choose
@@ -256,13 +274,13 @@ end Helpers
 
 /-! ### Explicit bounds for scheduled top-regular approximation -/
 
-/-- The fine tolerance in scheduled coupled recoloring: to reach `(δ n, r n)`-top regularity over
-a coarse complex of complexity `n` for a palette of `q` top colors, a fine palette refinement is
-required to be rank-one top-regular at this tolerance. -/
+/-- The fine tolerance in scheduled coupled recoloring: to reach {lean}`(δ n, r n)`-top regularity
+over a coarse complex of complexity {lean}`n` for a palette of {lean}`q` top colors, a fine palette
+refinement is required to be rank-one top-regular at this tolerance. -/
 noncomputable def recoloringTolerance (q : ℕ) (δ : ℕ → ℝ) (r : ℕ → ℕ) (n : ℕ) : ℝ :=
   ((δ n) ^ 2 / (2 : ℝ) ^ r n) ^ 2 / (8 * ((q : ℝ) + 1))
 
-/-- Unfolding lemma for `recoloringTolerance`. -/
+/-- Unfolding lemma for {name}`recoloringTolerance`. -/
 theorem recoloringTolerance_def (q : ℕ) (δ : ℕ → ℝ) (r : ℕ → ℕ) (n : ℕ) :
     recoloringTolerance q δ r n = ((δ n) ^ 2 / (2 : ℝ) ^ r n) ^ 2 / (8 * ((q : ℝ) + 1)) :=
   (rfl)
@@ -274,12 +292,12 @@ theorem recoloringTolerance_pos (q : ℕ) {δ : ℕ → ℝ} (r : ℕ → ℕ) {
   positivity
 
 /-- The fine exceptional proportion in scheduled coupled recoloring: to reach an exceptional
-proportion `μ n` over a coarse complex of complexity `n`, a fine palette refinement is required
-to be top-regular off this proportion. -/
+proportion {lean}`μ n` over a coarse complex of complexity {lean}`n`, a fine palette refinement is
+required to be top-regular off this proportion. -/
 noncomputable def recoloringMass (δ μ : ℕ → ℝ) (r : ℕ → ℕ) (n : ℕ) : ℝ :=
   μ n * (((δ n) ^ 2 / (2 : ℝ) ^ r n) ^ 2 / 4) / 2
 
-/-- Unfolding lemma for `recoloringMass`. -/
+/-- Unfolding lemma for {name}`recoloringMass`. -/
 theorem recoloringMass_def (δ μ : ℕ → ℝ) (r : ℕ → ℕ) (n : ℕ) :
     recoloringMass δ μ r n = μ n * (((δ n) ^ 2 / (2 : ℝ) ^ r n) ^ 2 / 4) / 2 :=
   (rfl)
@@ -291,10 +309,10 @@ theorem recoloringMass_pos {δ μ : ℕ → ℝ} (r : ℕ → ℕ) {n : ℕ} (h�
   rw [recoloringMass_def]
   positivity
 
-/-- The host size required by scheduled coupled recoloring with edit budget `ε`, over a coarse
-complex of complexity at most `K` whose fine palette refinement has at most `P` polyads: each fine
-polyad with fewer triples than the Hoeffding support bound is left unrecolored, and on such a
-host these polyads carry a negligible proportion of the triples. -/
+/-- The host size required by scheduled coupled recoloring with edit budget {lean}`ε`, over a coarse
+complex of complexity at most {lean}`K` whose fine palette refinement has at most {lean}`P` polyads:
+each fine polyad with fewer triples than the Hoeffding support bound is left unrecolored, and on
+such a host these polyads carry a negligible proportion of the triples. -/
 noncomputable def recoloringHostBound (q : ℕ) (ε : ℝ) (δ μ : ℕ → ℝ) (r : ℕ → ℕ) (K P : ℕ) :
     ℕ :=
   max 4 ((range (K + 1)).sup fun n ↦
@@ -302,7 +320,7 @@ noncomputable def recoloringHostBound (q : ℕ) (ε : ℝ) (δ μ : ℕ → ℝ)
       ((min (ε / (2 * ((q : ℝ) + 1))) (recoloringTolerance q δ r n)) ^ 2 *
         recoloringMass δ μ r n)⌋₊ + 1)
 
-/-- Unfolding lemma for `recoloringHostBound`. -/
+/-- Unfolding lemma for {name}`recoloringHostBound`. -/
 theorem recoloringHostBound_def (q : ℕ) (ε : ℝ) (δ μ : ℕ → ℝ) (r : ℕ → ℕ) (K P : ℕ) :
     recoloringHostBound q ε δ μ r K P =
       max 4 ((range (K + 1)).sup fun n ↦
@@ -311,11 +329,11 @@ theorem recoloringHostBound_def (q : ℕ) (ε : ℝ) (δ μ : ℕ → ℝ) (r : 
             recoloringMass δ μ r n)⌋₊ + 1) :=
   (rfl)
 
-/-- Host-independent upper bound on `C.pairColorCount` in
-`Colored3Graph.exists_approximates3_topRegularOverMostPolyads`, for top palette size `q`, `t`
-vertex cells, `m` initial pair colors, edit budget `ε`, positive schedules `δ` and `μ`, and rank
-schedule `r`. The square of the host bound absorbs the discrete palette refinement on small
-hosts. -/
+/-- Host-independent upper bound on $`\operatorname{pairColorCount}(C)` in
+{forward}`Colored3Graph.exists_approximates3_topRegularOverMostPolyads`, for top palette size
+{lean}`q`, {lean}`t` vertex cells, {lean}`m` initial pair colors, edit budget {lean}`ε`, positive
+schedules {lean}`δ` and {lean}`μ`, and rank schedule {lean}`r`. The square of the host bound absorbs
+the discrete palette refinement on small hosts. -/
 noncomputable def topRegularApproximationPaletteBound (q t : ℕ) (ε : ℝ) (δ μ : ℕ → ℝ)
     (r : ℕ → ℕ) (m : ℕ) : ℕ :=
   let M := strongTopRegularityBound t ((ε / (2 * ((q : ℝ) + 1))) ^ 2) (recoloringTolerance q δ r)
@@ -324,7 +342,7 @@ noncomputable def topRegularApproximationPaletteBound (q t : ℕ) (ε : ℝ) (δ
     (fun _ ↦ 1) M
   max M (recoloringHostBound q ε δ μ r (t + M + t ^ 3 * M ^ 3) (t ^ 3 * M' ^ 3) ^ 2)
 
-/-- Unfolding lemma for `topRegularApproximationPaletteBound`. -/
+/-- Unfolding lemma for {name}`topRegularApproximationPaletteBound`. -/
 theorem topRegularApproximationPaletteBound_def (q t : ℕ) (ε : ℝ) (δ μ : ℕ → ℝ) (r : ℕ → ℕ)
     (m : ℕ) :
     topRegularApproximationPaletteBound q t ε δ μ r m =
@@ -360,10 +378,11 @@ private theorem relativeDensity_coarsen_canonPolyad {κ₁ κ₂ : Type*} {S : P
   conv_rhs => rw [← hσ₀]
   rw [Polyad3.coarsen_perm_of_support_nonempty _ hcan_ne σ₀ hV f hf, H.relativeDensity_perm]
 
-/-- Orbit-glued coupled recoloring: produces a coloring `H'` and row-stochastic transition
-matrices `M Q₀` pushing fine densities to coarse parent densities on every fine polyad `Q` with
-`N₀ ≤ #Q.support`, tracking `M` within `β * #Q.support` on every subpolyad while leaving smaller
-fine polyads untouched. -/
+/-- Orbit-glued coupled recoloring: produces a coloring $`H'` and row-stochastic transition matrices
+$`M Q_0` pushing fine densities to coarse parent densities on every fine polyad $`Q` with
+$`N_0 \le \#\operatorname{support}(Q)`, tracking $`M` within
+$`\beta \cdot \#\operatorname{support}(Q)` on every subpolyad while leaving smaller fine polyads
+untouched. -/
 private theorem exists_coupled_recoloring [Fintype κ]
     {H : Colored3Graph κ V} {C D : TriadicComplex3 V} {β N₀ : ℝ}
     (hV : D.skeleton.vertexPart ≤ C.skeleton.vertexPart)
@@ -501,7 +520,7 @@ private theorem exists_coupled_recoloring [Fintype κ]
       rwa [canonTriple_ofFinEmb_eq hxQ, card_support_canonPolyad Q]
     exact hne (by simp [H', hnot])
 
-/-- Deterministic global edit-discrepancy bound for any coupled recoloring witnessing `M`. -/
+/-- Deterministic global edit-discrepancy bound for any coupled recoloring witnessing {lean}`M`. -/
 private theorem approximates3_of_coupled_recoloring [Fintype κ]
     {H H' : Colored3Graph κ V} {C D : TriadicComplex3 V}
     {M : Polyad3 D.skeleton → Matrix κ κ ℝ} {β N₀ g : ℝ}
@@ -610,8 +629,10 @@ private theorem approximates3_of_coupled_recoloring [Fintype κ]
     _ ≤ Fintype.card κ * (√g + β) * (Fintype.card V : ℝ) ^ 3 := by
         gcongr; exact_mod_cast Nat.descFactorial_le_pow (Fintype.card V) 3
 
-/-- On a large `(η, 1)`-top-regular fine child `Q` of `P`, a coupled recoloring pushes fine
-subpolyad counts onto `H.relativeDensity c P` within `|κ| * (η + β) * #Q.support`. -/
+/-- On a large $`(\eta, 1)`-top-regular fine child {lean}`Q` of {lean}`P`, a coupled recoloring
+pushes fine subpolyad counts onto {lean}`H.relativeDensity c P` within
+$`|\kappa| \cdot (\eta + \beta) \cdot \#\operatorname{support}(Q)`.
+-/
 private theorem recolored_child_dev_le [Fintype κ]
     {H H' : Colored3Graph κ V} {C D : TriadicComplex3 V}
     {M : Polyad3 D.skeleton → Matrix κ κ ℝ} {η β : ℝ}
@@ -685,15 +706,18 @@ private theorem recolored_child_dev_le [Fintype κ]
         rw [sum_const, card_univ, nsmul_eq_mul]; ring
 
 open Classical in
-/-- **Coupled triple recoloring across a small polyad energy gap.** Let `D` refine `C` along a
-pair-color projection `f` recovering `C.skeleton.pairColors.color`, with both complexes selecting
-polyad decompositions, and suppose `H` is `(η, 1)`-top-regular over all polyads of `D` outside a
-`μ`-proportion of the injective triples, with polyad energy gap from `C` to `D` at most `g`. For
-`0 ≤ η` and `0 < δ, β, θ`, when `N₀` satisfies the Hoeffding support bound
-`221 (3 |V|² + |κ| + 7) ≤ β² N₀` and `2 (|κ| (η + β) + θ) ≤ δ²`, there is a coloring `H'` within
-edit discrepancy `|κ| (√g + β)` of `H` that is `(δ, 1)`-top-regular over all polyads of `C` outside
-a proportion of the injective triples bounded by
-`(μ + card (Polyad3 D.skeleton) * N₀ / |V|.descFactorial 3) / θ`. -/
+/-- *Coupled triple recoloring across a small polyad energy gap.* Let {lean}`D` refine {lean}`C`
+along a pair-color projection {lean}`f` recovering {lean}`C.skeleton.pairColors.color`, with both
+complexes selecting polyad decompositions, and suppose {lean}`H` is $`(\eta, 1)`-top-regular over
+all polyads of {lean}`D` outside a {lean}`μ`-proportion of the injective triples, with polyad energy
+gap from {lean}`C` to {lean}`D` at most {lean}`g`. For $`0 \le \eta` and
+$`0 < \delta, \beta, \theta`, when {lean}`N₀` satisfies the Hoeffding support bound
+$`221 (3 |V|^2 + |\kappa| + 7) \le \beta^2 N_0` and
+$`2 (|\kappa| (\eta + \beta) + \theta) \le \delta^2`, there is a coloring $`H'` within edit
+discrepancy $`|\kappa| (\sqrt{g} + \beta)` of {lean}`H` that is $`(\delta, 1)`-top-regular over all
+polyads of {lean}`C` outside a proportion of the injective triples bounded by
+$`(\mu + \operatorname{card}(\operatorname{Polyad3}(\operatorname{skeleton}(D))) \cdot N_0 / \operatorname{descFactorial}(|V|, 3)) / \theta`.
+-/
 theorem TopRegularOverMostPolyads.exists_approximates3_of_polyadEnergy_sub_le [Fintype κ]
     {H : Colored3Graph κ V} {C D : TriadicComplex3 V} {η μ δ β θ N₀ g : ℝ}
     (h : H.TopRegularOverMostPolyads D η μ 1)
@@ -738,15 +762,18 @@ theorem TopRegularOverMostPolyads.exists_approximates3_of_polyadEnergy_sub_le [F
     rw [zero_add, div_le_iff₀ hθ]
     exact le_of_eq (by field_simp [hθ.ne', hdescR.ne'])
 
-/-- **Scheduled coupled recoloring across a small polyad energy gap.** Let `D` refine `C` along a
-pair-color projection `f` recovering `C.skeleton.pairColors.color`, with both complexes selecting
-polyad decompositions, let `n = C.complexity`, and let `ε`, `δ n` and `μ n` be positive. Suppose
-that `H` is rank-one top-regular over all polyads of `D` at tolerance `recoloringTolerance q δ r n`
-outside a `recoloringMass δ μ r n`-proportion of the injective triples, where `q` is the number of
-top colors, and that the polyad energy gap from `C` to `D` is at most `(ε / (2 (q + 1)))²`. On a
-host of size at least `recoloringHostBound q ε δ μ r K P`, where `n ≤ K` and `D` has at most `P`
-polyads, there is a coloring `H'` within edit discrepancy `ε` of `H` that is
-`(δ n, r n)`-top-regular over `C` outside a `μ n`-proportion of the injective triples. -/
+/-- *Scheduled coupled recoloring across a small polyad energy gap.* Let {lean}`D` refine {lean}`C`
+along a pair-color projection {lean}`f` recovering {lean}`C.skeleton.pairColors.color`, with both
+complexes selecting polyad decompositions, let $`n = \operatorname{complexity}(C)`, and let
+{lean}`ε`, $`\delta n` and $`\mu n` be positive. Suppose that {lean}`H` is rank-one top-regular over
+all polyads of {lean}`D` at tolerance {forward_lean}`recoloringTolerance q δ r n` outside a
+{forward_lean}`recoloringMass δ μ r n`-proportion of the injective triples, where $`q` is the number
+of top colors, and that the polyad energy gap from {lean}`C` to {lean}`D` is at most
+$`(\varepsilon / (2 (q + 1)))^2`. On a host of size at least
+{forward_lean}`recoloringHostBound q ε δ μ r K P`, where $`n \le K` and {lean}`D` has at most
+{lean}`P` polyads, there is a coloring $`H'` within edit discrepancy {lean}`ε` of {lean}`H` that is
+$`(\delta n, r n)`-top-regular over {lean}`C` outside a $`\mu n`-proportion of the injective
+triples. -/
 theorem TopRegularOverMostPolyads.exists_approximates3_of_recoloringHostBound_le [Fintype κ]
     {H : Colored3Graph κ V} {C D : TriadicComplex3 V} {ε : ℝ} {δ μ : ℕ → ℝ} {r : ℕ → ℕ}
     (h : H.TopRegularOverMostPolyads D (recoloringTolerance (Fintype.card κ) δ r C.complexity)
@@ -808,8 +835,8 @@ theorem TopRegularOverMostPolyads.exists_approximates3_of_recoloringHostBound_le
     linarith
 
 /-- Discrete palette refinement: giving every ordered distinct pair its own pair color yields a
-triadic complex over `S.vertexPart` with at most `|V|²` pair colors whose polyads each have
-support cardinality at most `1`, so every coloring is top-regular over every polyad. -/
+triadic complex over {lean}`S.vertexPart` with at most $`|V|^2` pair colors whose polyads each have
+support cardinality at most $`1`, so every coloring is top-regular over every polyad. -/
 private theorem exists_discrete_topRegularOverMostPolyads {κ₂ : Type*}
     (H : Colored3Graph κ V) (S : PairSkeleton3 κ₂ V) {δ μ : ℕ → ℝ}
     (hδ : ∀ n, 0 < δ n) (hμ : ∀ n, 0 < μ n) (r : ℕ → ℕ) :
@@ -849,13 +876,15 @@ private theorem exists_discrete_topRegularOverMostPolyads {κ₂ : Type*}
   | ⟨1, _⟩ => exact h₀₁'.2
   | ⟨2, _⟩ => exact h₀₂'.2
 
-/-- **Scheduled strong top-regular approximation.** Let `ε > 0`, let `δ μ : ℕ → ℝ` be positive
-schedules, and let `r : ℕ → ℕ` be a rank schedule. On every finite vertex set `V`, every lower
-skeleton `S` admits a palette refinement `C` with the vertex cells of `S`, all its polyads, and
-`C.pairColorCount` bounded independently of `V` by
-`topRegularApproximationPaletteBound (Nat.card κ) #S.vertexPart.parts ε δ μ r (Fintype.card κ₂)`,
-together with an `ε`-close coloring `H'` that is `(δ C.complexity, r C.complexity)`-top-regular
-off a `μ C.complexity`-proportion of the injective triples. -/
+/-- *Scheduled strong top-regular approximation.* Let $`\varepsilon > 0`, let
+$`\delta \mu : \mathbb{N} \to \mathbb{R}` be positive schedules, and let
+$`r : \mathbb{N} \to \mathbb{N}` be a rank schedule. On every finite vertex set {lean}`V`, every
+lower skeleton {lean}`S` admits a palette refinement $`C` with the vertex cells of {lean}`S`, all
+its polyads, and $`\operatorname{pairColorCount}(C)` bounded independently of {lean}`V` by
+{lean}`topRegularApproximationPaletteBound (Nat.card κ) #S.vertexPart.parts ε δ μ r (Fintype.card κ₂)`,
+together with an {lean}`ε`-close coloring $`H'` that is
+$`(\delta(\operatorname{complexity}(C)), r(\operatorname{complexity}(C)))`-top-regular off a
+$`\mu(\operatorname{complexity}(C))`-proportion of the injective triples. -/
 theorem exists_approximates3_topRegularOverMostPolyads [Finite κ] [Fintype κ₂]
     (H : Colored3Graph κ V) (S : PairSkeleton3 κ₂ V) {ε : ℝ} (hε : 0 < ε)
     {δ μ : ℕ → ℝ} (hδ : ∀ n, 0 < δ n) (hμ : ∀ n, 0 < μ n) (r : ℕ → ℕ) :

@@ -7,17 +7,19 @@ module
 
 public import TauCeti.Combinatorics.PermutationTriple.Decidable
 public import TauCeti.Algebra.GroupAction.DiagonalOrbits
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Connected permutation triples and their isomorphism classes
 
 A connected permutation triple is a permutation triple whose monodromy group acts transitively on
 the sheets, and two connected triples are isomorphic when they are related by a simultaneous
-relabeling of the sheets. This file introduces the connected triples as a carrier, their
-isomorphism classes as the quotient by the relabeling action, and the finset of connected triples
-that make up a class. Since connectedness is decidable, the carrier is a computable `Fintype`, and
-since equality of classes reduces to a search through the finitely many relabelings, so is the
-quotient.
+relabeling of the sheets. This file introduces the connected triples as a carrier, their isomorphism
+classes as the quotient by the relabeling action, and the finset of connected triples that make up a
+class. Since connectedness is decidable, the carrier is a computable {name}`Fintype`, and since
+equality of classes reduces to a search through the finitely many relabelings, so is the quotient.
 
 Finally, it introduces connected triples with a marked label modulo the diagonal relabeling action,
 which moves the label along with the triple. They are the combinatorial invariant of a pointed cover
@@ -25,35 +27,43 @@ of the thrice-punctured sphere, as isomorphism classes of connected triples are 
 
 ## Main definitions
 
-* `TauCeti.ConnectedTriple`: a permutation triple together with connectedness.
-* `TauCeti.ConnectedIsoClass`: connected triples modulo simultaneous relabeling.
-* `TauCeti.PermutationTriple.IsoClass.IsConnected`: connectedness of an ordinary triple class.
-* `TauCeti.ConnectedIsoClass.forget`: inclusion into the isomorphism classes of all triples.
-* `TauCeti.ConnectedIsoClass.orbitFinset`: the connected triples in a class, as a finset.
-* `TauCeti.MarkedIsoClass`: connected triples with a marked label, modulo the diagonal relabeling
-  action `τ • (t, i) = (τ • t, τ i)`, and `TauCeti.MarkedIsoClass.forget`, which forgets the label.
+* {forward}`TauCeti.ConnectedTriple`: a permutation triple together with connectedness.
+* {forward}`TauCeti.ConnectedIsoClass`: connected triples modulo simultaneous relabeling.
+* {forward}`TauCeti.PermutationTriple.IsoClass.IsConnected`: connectedness of an ordinary triple
+  class.
+* {forward}`TauCeti.ConnectedIsoClass.forget`: inclusion into the isomorphism classes of all
+  triples.
+* {forward}`TauCeti.ConnectedIsoClass.orbitFinset`: the connected triples in a class, as a finset.
+* {forward}`TauCeti.MarkedIsoClass`: connected triples with a marked label, modulo the diagonal
+  relabeling action $`\tau \cdot (t, i) = (\tau \cdot t, \tau i)`, and
+  {forward}`TauCeti.MarkedIsoClass.forget`, which forgets the label.
 
 ## Main results
 
-* `TauCeti.ConnectedIsoClass.equivSubtype`: connected classes are exactly the connected elements
-  of the quotient of all triples, using Mathlib's `Equiv.subtypeQuotientEquivQuotientSubtype`.
-* `TauCeti.ConnectedIsoClass.forget_injective`: forgetting connectedness preserves distinct classes.
-* `TauCeti.ConnectedIsoClass.mk_eq_mk_iff_exists_smul`,
-  `TauCeti.ConnectedIsoClass.mk_eq_mk_iff_equivalent`: two connected triples have the same class
-  exactly when a relabeling carries one onto the other, that is, when the underlying permutation
-  triples are isomorphic.
-* `TauCeti.ConnectedIsoClass.mem_orbitFinset`, `TauCeti.ConnectedIsoClass.coe_orbitFinset`: the
-  finset of a class consists of the connected triples of that class, and is the class's orbit
-  `MulAction.orbitRel.Quotient.orbit`.
-* `TauCeti.ConnectedIsoClass.orbitFinset_injective`: distinct classes have distinct finsets.
-* `TauCeti.MarkedIsoClass.mk_eq_mk_iff_exists_smul`: two marked connected triples have the same
-  class exactly when a relabeling carries one triple onto the other and its label onto the other
-  label.
-* `TauCeti.MarkedIsoClass.stabilizerEquiv`: fixing a label identifies marked classes with
+* {forward}`TauCeti.ConnectedIsoClass.equivSubtype`: connected classes are exactly the connected
+  elements of the quotient of all triples, using Mathlib's
+  {name}`Equiv.subtypeQuotientEquivQuotientSubtype`.
+* {forward}`TauCeti.ConnectedIsoClass.forget_injective`: forgetting connectedness preserves distinct
+  classes.
+* {forward}`TauCeti.ConnectedIsoClass.mk_eq_mk_iff_exists_smul`,
+  {forward}`TauCeti.ConnectedIsoClass.mk_eq_mk_iff_equivalent`: two connected triples have the same
+  class exactly when a relabeling carries one onto the other, that is, when the underlying
+  permutation triples are isomorphic.
+* {forward}`TauCeti.ConnectedIsoClass.mem_orbitFinset`,
+  {forward}`TauCeti.ConnectedIsoClass.coe_orbitFinset`: the finset of a class consists of the
+  connected triples of that class, and is the class's orbit
+  {name}`MulAction.orbitRel.Quotient.orbit`.
+* {forward}`TauCeti.ConnectedIsoClass.orbitFinset_injective`: distinct classes have distinct
+  finsets.
+* {forward}`TauCeti.MarkedIsoClass.mk_eq_mk_iff_exists_smul`: two marked connected triples have the
+  same class exactly when a relabeling carries one triple onto the other and its label onto the
+  other label.
+* {forward}`TauCeti.MarkedIsoClass.stabilizerEquiv`: fixing a label identifies marked classes with
   connected triples modulo permutations stabilizing that label.
-* `TauCeti.MarkedIsoClass.stabilizer_eq_bot`, `TauCeti.MarkedIsoClass.natCard_mul_factorial`:
-  relabeling acts freely on marked connected triples, so each marked class of degree `n` has
-  `n!` elements and `Nat.card (MarkedIsoClass n) * n! = n * Nat.card (ConnectedTriple n)`.
+* {forward}`TauCeti.MarkedIsoClass.stabilizer_eq_bot`,
+  {forward}`TauCeti.MarkedIsoClass.natCard_mul_factorial`: relabeling acts freely on marked
+  connected triples, so each marked class of degree $`n` has $`n!` elements and
+  {forward_lean (ns := TauCeti)}`Nat.card (MarkedIsoClass n) * n.factorial = n * Nat.card (ConnectedTriple n)`.
 -/
 
 open Equiv MulAction
@@ -80,7 +90,7 @@ theorem isConnected_mk (t : PermutationTriple n) :
 
 end PermutationTriple.IsoClass
 
-/-- A connected permutation triple of degree `n`. -/
+/-- A connected permutation triple of degree {lean}`n`. -/
 abbrev ConnectedTriple (n : ℕ) : Type :=
   {t : PermutationTriple n // t.IsConnected}
 
@@ -111,7 +121,7 @@ instance : Unique (ConnectedTriple 1) where
 
 end ConnectedTriple
 
-/-- Isomorphism classes of connected permutation triples of degree `n`. -/
+/-- Isomorphism classes of connected permutation triples of degree {lean}`n`. -/
 @[expose] def ConnectedIsoClass (n : ℕ) : Type :=
   MulAction.orbitRel.Quotient (Perm (Fin n)) (ConnectedTriple n)
 
@@ -246,7 +256,7 @@ theorem mem_orbitFinset {t : ConnectedTriple n} {c : ConnectedIsoClass n} :
   rw [orbitFinset_mk, mk_eq_mk_iff_exists_smul]
   simp
 
-/-- The finset of a class is the class's orbit, `MulAction.orbitRel.Quotient.orbit`. -/
+/-- The finset of a class is the class's orbit, {name}`MulAction.orbitRel.Quotient.orbit`. -/
 @[simp]
 theorem coe_orbitFinset (c : ConnectedIsoClass n) :
     (c.orbitFinset : Set (ConnectedTriple n)) = MulAction.orbitRel.Quotient.orbit c := by
@@ -263,10 +273,10 @@ theorem orbitFinset_injective :
 
 end ConnectedIsoClass
 
-/-- Connected permutation triples of degree `n` with a marked label, modulo the diagonal relabeling
-action `τ • (t, i) = (τ • t, τ i)`: the relabeling moves the label along with the triple.
-Quotienting by the stabilizer of the label instead would never identify pairs with different
-labels. -/
+/-- Connected permutation triples of degree {lean}`n` with a marked label, modulo the diagonal
+relabeling action $`\tau \cdot (t, i) = (\tau \cdot t, \tau i)`: the relabeling moves the label
+along with the triple. Quotienting by the stabilizer of the label instead would never identify pairs
+with different labels. -/
 @[expose] def MarkedIsoClass (n : ℕ) : Type :=
   MulAction.orbitRel.Quotient (Perm (Fin n)) (ConnectedTriple n × Fin n)
 
@@ -274,7 +284,7 @@ namespace MarkedIsoClass
 
 variable {n : ℕ}
 
-/-- The class of a connected triple with the marked label `i`. -/
+/-- The class of a connected triple with the marked label {lean}`i`. -/
 @[expose] def mk (t : ConnectedTriple n) (i : Fin n) : MarkedIsoClass n :=
   Quotient.mk'' (t, i)
 
@@ -310,8 +320,8 @@ instance : DecidableEq (MarkedIsoClass n) := fun c c' =>
     decidable_of_iff (∃ τ : Perm (Fin n), τ • x'.1 = x.1 ∧ τ x'.2 = x.2)
       (mk_eq_mk_iff_exists_smul (t := x.1) (i := x.2)).symm
 
-/-- Marked classes are finite. Only `Finite` is registered, so that `Nat.card` stays the simp
-normal form of their number. -/
+/-- Marked classes are finite. Only {name}`Finite` is registered, so that {name}`Nat.card` stays the
+simp normal form of their number. -/
 instance : Finite (MarkedIsoClass n) :=
   Finite.of_surjective (fun x : ConnectedTriple n × Fin n => mk x.1 x.2) fun c => by
     obtain ⟨t, i, rfl⟩ := mk_surjective c
@@ -357,9 +367,10 @@ theorem stabilizer_eq_bot (x : ConnectedTriple n × Fin n) :
 instance : IsCancelSMul (Perm (Fin n)) (ConnectedTriple n × Fin n) :=
   isCancelSMul_iff_stabilizer_eq_bot.2 stabilizer_eq_bot
 
-/-- `Nat.card (MarkedIsoClass n) * n! = n * Nat.card (ConnectedTriple n)`: since relabeling acts
-freely, the `n` markings of the connected triples of degree `n` fall into marked classes of
-exactly `n!` elements each. -/
+/-- {forward_lean (ns := TauCeti)}`Nat.card (MarkedIsoClass n) * n.factorial` equals
+{forward_lean (ns := TauCeti)}`n * Nat.card (ConnectedTriple n)`: since relabeling acts freely,
+the {lean}`n` markings of the connected triples of degree {lean}`n` fall into marked classes of
+exactly $`n!` elements each. -/
 theorem natCard_mul_factorial :
     Nat.card (MarkedIsoClass n) * n.factorial = n * Nat.card (ConnectedTriple n) := by
   have h := Nat.card_congr (selfEquivOrbitsQuotientProd stabilizer_eq_bot :
@@ -369,7 +380,7 @@ theorem natCard_mul_factorial :
   exact h.symm.trans (mul_comm _ _)
 
 /-- Fixing any label identifies its stabilizer-orbit quotient with marked triple classes.
-For positive degree, `i = 0` gives the fixed-zero-label description. -/
+For positive degree, $`i = 0` gives the fixed-zero-label description. -/
 noncomputable def stabilizerEquiv (i : Fin n) :
     MulAction.orbitRel.Quotient (MulAction.stabilizer (Perm (Fin n)) i) (ConnectedTriple n) ≃
       MarkedIsoClass n :=

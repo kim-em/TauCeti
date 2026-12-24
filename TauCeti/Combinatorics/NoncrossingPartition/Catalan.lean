@@ -12,55 +12,64 @@ public import TauCeti.Order.Partition.Pairing
 import Mathlib.Algebra.BigOperators.Fin
 import TauCeti.Algebra.BigOperators.Finset.Range
 import TauCeti.Data.Finset.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Noncrossing partitions and noncrossing pairings are counted by the Catalan numbers
 
-Let `s` be a nonempty finite set of positions in a linear order, with first position `m`. For a
-noncrossing partition `P` of `s`, let `x` be the last position of the part of `P` containing `m`.
-No part of `P` then joins a position before `x` to a position after `x`, so `P` is the same as a
-noncrossing partition of the positions of `s` before `x` (with `x` adjoined to the part of `m`)
-together with an arbitrary noncrossing partition of the positions of `s` after `x`. This is the
-recurrence of noncrossing partitions by the part containing the first position, and it is the
-recurrence of the Catalan numbers; hence there are `catalan n` noncrossing partitions of `n`
-ordered positions. In this decomposition the parts of `P` other than the part of `m` are those of
-the two pieces, so the recurrence also holds for sums of products of weights of the parts, with the
-part of `m` weighted separately; this is the form used to compute weighted sums over noncrossing
-partitions by generating functions.
+Let $`s` be a nonempty finite set of positions in a linear order, with first position $`m`. For a
+noncrossing partition $`P` of $`s`, let $`x` be the last position of the part of $`P` containing
+$`m`. No part of $`P` then joins a position before $`x` to a position after $`x`, so $`P` is the
+same as a noncrossing partition of the positions of $`s` before $`x` (with $`x` adjoined to the part
+of $`m`) together with an arbitrary noncrossing partition of the positions of $`s` after $`x`. This
+is the recurrence of noncrossing partitions by the part containing the first position, and it is the
+recurrence of the Catalan numbers; hence there are {forward_lean}`catalan n` noncrossing partitions
+of $`n` ordered positions. In this decomposition the parts of $`P` other than the part of $`m` are
+those of the two pieces, so the recurrence also holds for sums of products of weights of the parts,
+with the part of $`m` weighted separately; this is the form used to compute weighted sums over
+noncrossing partitions by generating functions.
 
 The same decomposition counts the noncrossing pairings, the noncrossing partitions all of whose
-parts have two elements, which index the moments of semicircular variables. In a noncrossing
-pairing of `s` the first position `m` is paired with some `x > m`, and the pairing is the same as
-a noncrossing pairing of the positions strictly between `m` and `x` together with one of the
-positions after `x`. Hence there are `catalan n` noncrossing pairings of `2 * n` ordered positions,
-and none of an odd number of positions.
+parts have two elements, which index the moments of semicircular variables. In a noncrossing pairing
+of $`s` the first position $`m` is paired with some $`x > m`, and the pairing is the same as a
+noncrossing pairing of the positions strictly between $`m` and $`x` together with one of the
+positions after $`x`. Hence there are {forward_lean}`catalan n` noncrossing pairings of $`2 \cdot n`
+ordered positions, and none of an odd number of positions.
 
 ## Main results
 
-* `TauCeti.NoncrossingPartition.sum_mul_prod_eq_sum_mul_sum` — the weighted recurrence by the part
-  containing the first position `m`: with the part of `m` weighted by `G` and the other parts by
-  `F`, the sum over `NC(s)` is the sum over `x ∈ s` of the sum over `NC(s_{<x})`, with `x` adjoined
-  to the part of `m`, times `∑_{R ∈ NC(s_{>x})} ∏_{B ∈ R} F B`.
-* `TauCeti.NoncrossingPartition.card_eq_sum_card_mul_card` — the recurrence by the part containing
-  the first position: `|NC(s)| = ∑_{x ∈ s} |NC(s_{<x})| |NC(s_{>x})|`.
-* `TauCeti.NoncrossingPartition.card_eq_catalan` — `|NC(s)| = catalan |s|`.
-* `TauCeti.NoncrossingPartition.card_fin_eq_catalan` — `|NC(n)| = catalan n` for the positions
-  of `Fin n`.
-* `TauCeti.NoncrossingPartition.card_isPairing_eq_sum` — the recurrence of noncrossing pairings by
-  the partner `x` of the first position `m`:
-  `|NC₂(s)| = ∑_{x ∈ s, m < x} |NC₂(s ∩ (m, x))| |NC₂(s_{>x})|`.
-* `TauCeti.NoncrossingPartition.card_isPairing_eq_catalan` — `|NC₂(s)| = catalan n` when
-  `|s| = 2 n`, and `card_isPairing_eq_zero` — `|NC₂(s)| = 0` when `|s|` is odd.
-* `TauCeti.NoncrossingPartition.card_isPairing_fin_eq_catalan` — `|NC₂(2n)| = catalan n` for the
-  positions of `Fin (2 * n)`.
-* `TauCeti.NoncrossingPartition.sum_prod_ite_card_eq_two` — weighting the parts of size two by `v`
-  and all others by `0`, the noncrossing partitions of `2 n` positions have total weight
-  `v ^ n * catalan n`, and those of an odd number of positions total weight `0`.
+* {forward}`TauCeti.NoncrossingPartition.sum_mul_prod_eq_sum_mul_sum` — the weighted recurrence by
+  the part containing the first position $`m`: with the part of $`m` weighted by $`G` and the other
+  parts by $`F`, the sum over $`\operatorname{NC}(s)` is the sum over $`x \in s` of the sum over
+  $`\operatorname{NC}(s_{<x})`, with $`x` adjoined to the part of $`m`, times
+  $`\sum_{R \in \operatorname{NC}(s_{>x})} \prod_{B \in R} F(B)`.
+* {forward}`TauCeti.NoncrossingPartition.card_eq_sum_card_mul_card` — the recurrence by the part
+  containing the first position:
+  $`|\operatorname{NC}(s)| = \sum_{x \in s} |\operatorname{NC}(s_{<x})| \, |\operatorname{NC}(s_{>x})|`.
+* {forward}`TauCeti.NoncrossingPartition.card_eq_catalan` —
+  $`|\operatorname{NC}(s)| = \operatorname{catalan}(|s|)`.
+* {forward}`TauCeti.NoncrossingPartition.card_fin_eq_catalan` —
+  $`|\operatorname{NC}(n)| = \operatorname{catalan}(n)` for the positions of {forward_lean}`Fin n`.
+* {forward}`TauCeti.NoncrossingPartition.card_isPairing_eq_sum` — the recurrence of noncrossing
+  pairings by the partner $`x` of the first position $`m`:
+  $`|\operatorname{NC}_2(s)| = \sum_{x \in s, m < x} |\operatorname{NC}_2(s \cap (m, x))| \, |\operatorname{NC}_2(s_{>x})|`.
+* {forward}`TauCeti.NoncrossingPartition.card_isPairing_eq_catalan` —
+  $`|\operatorname{NC}_2(s)| = \operatorname{catalan}(n)` when $`|s| = 2 n`, and
+  {forward (full := TauCeti.NoncrossingPartition.card_isPairing_eq_zero)}`card_isPairing_eq_zero` —
+  $`|\operatorname{NC}_2(s)| = 0` when $`|s|` is odd.
+* {forward}`TauCeti.NoncrossingPartition.card_isPairing_fin_eq_catalan` —
+  $`|\operatorname{NC}_2(2n)| = \operatorname{catalan}(n)` for the positions of
+  {forward_lean}`Fin (2 * n)`.
+* {forward}`TauCeti.NoncrossingPartition.sum_prod_ite_card_eq_two` — weighting the parts of size two
+  by $`v` and all others by $`0`, the noncrossing partitions of $`2 n` positions have total weight
+  {forward_lean}`v ^ n * catalan n`, and those of an odd number of positions total weight $`0`.
 
 ## References
 
-* A. Nica, R. Speicher, *Lectures on the Combinatorics of Free Probability*, Lecture 9.
-* G. Kreweras, *Sur les partitions non croisées d'un cycle*, Discrete Math. 1 (1972), 333–350.
+* A. Nica, R. Speicher, _Lectures on the Combinatorics of Free Probability_, Lecture 9.
+* G. Kreweras, _Sur les partitions non croisées d'un cycle_, Discrete Math. 1 (1972), 333–350.
 -/
 
 public section
@@ -75,14 +84,14 @@ section Glue
 
 variable {L : Finpartition {y ∈ s | y < x}} {R : Finpartition {y ∈ s | x < y}}
 
-/-- The label of a position in the glued partition `glue s m x L R`: the parts of `L` and `R`
-through it, where `x` is sent to the part of `L` through `m`. -/
+/-- The label of a position in the glued partition {lean}`glue s m x L R`: the parts of {lean}`L`
+and {lean}`R` through it, where {lean}`x` is sent to the part of {lean}`L` through {lean}`m`. -/
 private def glueKey (m x : α) (L : Finpartition {y ∈ s | y < x})
     (R : Finpartition {y ∈ s | x < y}) (y : α) : Finset α × Finset α :=
   (L.part (if y = x then m else y), R.part y)
 
-/-- The partition of `s` that agrees with `L` before `x` and with `R` after `x`, and that adjoins
-`x` to the part of `L` through `m`. -/
+/-- The partition of {lean}`s` that agrees with {lean}`L` before {lean}`x` and with {lean}`R` after
+{lean}`x`, and that adjoins {lean}`x` to the part of {lean}`L` through {lean}`m`. -/
 private noncomputable def glue (s : Finset α) (m x : α) (L : Finpartition {y ∈ s | y < x})
     (R : Finpartition {y ∈ s | x < y}) : Finpartition s :=
   open Classical in Finpartition.ofSetSetoid (Setoid.ker (glueKey m x L R)) s
@@ -105,8 +114,9 @@ private theorem glueKey_of_gt {y : α} (hy : x < y) :
 private theorem glueKey_snd (y : α) : (glueKey m x L R y).2 = R.part y :=
   rfl
 
-/-- If the last of four increasing positions is `x` and the glued keys of the first and third and
-of the second and last agree, then the keys of the first two agree: `b` lies in the part of `m`. -/
+/-- If the last of four increasing positions is {lean}`x` and the glued keys of the first and third
+and of the second and last agree, then the keys of the first two agree: {lean}`b` lies in the part
+of {lean}`m`. -/
 private theorem glueKey_eq_of_lt_self (hm : ∀ y ∈ s, m ≤ y) (hL : L.IsNoncrossing) {a b c : α}
     (ha : a ∈ s) (hb : b ∈ s) (hab : a < b) (hbc : b < c) (hcx : c < x)
     (hac : glueKey m x L R a = glueKey m x L R c)
@@ -122,10 +132,11 @@ private theorem glueKey_eq_of_lt_self (hm : ∀ y ∈ s, m ≤ y) (hL : L.IsNonc
   · have hmL := L.part_nonempty.1 (hbx ▸ L.part_nonempty.2 (mem_filter.2 ⟨hb, hbx'⟩))
     exact (hL.part_eq_part hmL (mem_filter.2 ⟨ha, hax⟩) hbx.symm hac hma hab hbc).symm
 
-/-- The glued partition is noncrossing when its two pieces are, for `m` the first position of `s`
-(`hm`). Without `hm` the statement fails: for `s = {1, 2, 3, 4}`, `m = 2` and `x = 4`, the pieces
-`{{1, 3}, {2}}` and `⊥` are noncrossing, but the glue adjoins `4` to the part of `2` and gives the
-crossing partition `{{1, 3}, {2, 4}}`. -/
+/-- The glued partition is noncrossing when its two pieces are, for {lean}`m` the first position of
+{lean}`s` ({lean}`hm`). Without {lean}`hm` the statement fails: for $`s = \{1, 2, 3, 4\}`, $`m = 2`
+and $`x = 4`, the pieces $`\{\{1, 3\}, \{2\}\}` and {lean}`(⊥ : Finpartition {y ∈ s | x < y})` are
+noncrossing, but the glue adjoins $`4` to the part of $`2` and gives the crossing partition
+$`\{\{1, 3\}, \{2, 4\}\}`. -/
 private theorem isNoncrossing_glue (hm : ∀ y ∈ s, m ≤ y) (hL : L.IsNoncrossing)
     (hR : R.IsNoncrossing) : (glue s m x L R).IsNoncrossing := by
   rw [Finpartition.isNoncrossing_iff_part]
@@ -157,7 +168,7 @@ private theorem isNoncrossing_glue (hm : ∀ y ∈ s, m ≤ y) (hL : L.IsNoncros
       Prod.mk.injEq, true_and] at hac hbd ⊢
     exact hR.part_eq_part (mem_filter.2 ⟨ha, hax⟩) (mem_filter.2 ⟨hb, hbx⟩) hac hbd hab hbc hcd
 
-/-- In the glued partition, `x` lies in the part of `m`. -/
+/-- In the glued partition, {lean}`x` lies in the part of {lean}`m`. -/
 private theorem mem_part_glue_self (hms : m ∈ s) (hxs : x ∈ s) (hmx : m ≤ x) :
     x ∈ (glue s m x L R).part m := by
   refine mem_part_glue.2 ⟨hms, hxs, ?_⟩
@@ -165,7 +176,7 @@ private theorem mem_part_glue_self (hms : m ∈ s) (hxs : x ∈ s) (hmx : m ≤ 
   · rfl
   · rw [glueKey_self, glueKey_of_lt hmx]
 
-/-- In the glued partition, no position after `x` lies in the part of `m`. -/
+/-- In the glued partition, no position after {lean}`x` lies in the part of {lean}`m`. -/
 private theorem le_of_mem_part_glue (hmx : m ≤ x) {y : α} (hy : y ∈ (glue s m x L R).part m) :
     y ≤ x := by
   obtain ⟨-, hys, h⟩ := mem_part_glue.1 hy
@@ -174,8 +185,8 @@ private theorem le_of_mem_part_glue (hmx : m ≤ x) {y : α} (hy : y ∈ (glue s
   rw [glueKey_snd, glueKey_snd, R.part_eq_empty.2 fun h => (mem_filter.1 h).2.not_ge hmx] at h2
   exact (R.part_nonempty.2 (mem_filter.2 ⟨hys, hxy⟩)).ne_empty h2.symm
 
-/-- Restricting the glued partition to a set `t` on which the label of each position is an
-injective function `f` of its part in `Q` recovers `Q`. -/
+/-- Restricting the glued partition to a set {lean}`t` on which the label of each position is an
+injective function {lean}`f` of its part in {lean}`Q` recovers {lean}`Q`. -/
 private theorem restrict_glue_eq {t : Finset α} (hts : t ≤ s) {Q : Finpartition t}
     {f : Finset α → Finset α × Finset α} (hf : Function.Injective f)
     (hkey : ∀ y ∈ t, glueKey m x L R y = f (Q.part y)) : (glue s m x L R).restrict hts = Q := by
@@ -191,12 +202,12 @@ private theorem restrict_glue_eq {t : Finset α} (hts : t ≤ s) {Q : Finpartiti
     have hb' := Q.part_subset a hb
     exact ⟨⟨hts ha, hts hb', by rw [hkey b hb', (Q.mem_part_iff_part_eq_part hb' ha).1 hb]⟩, hb'⟩
 
-/-- Restricting the glued partition to the positions before `x` recovers `L`. -/
+/-- Restricting the glued partition to the positions before {lean}`x` recovers {lean}`L`. -/
 private theorem restrict_glue_lt : (glue s m x L R).restrict (filter_subset _ s) = L :=
   restrict_glue_eq _ (f := (·, ∅)) (fun _ _ h => congrArg Prod.fst h) fun _ hy =>
     glueKey_of_lt (mem_filter.1 hy).2
 
-/-- Restricting the glued partition to the positions after `x` recovers `R`. -/
+/-- Restricting the glued partition to the positions after {lean}`x` recovers {lean}`R`. -/
 private theorem restrict_glue_gt : (glue s m x L R).restrict (filter_subset _ s) = R :=
   restrict_glue_eq _ (f := (∅, ·)) (fun _ _ h => congrArg Prod.snd h) fun _ hy =>
     glueKey_of_gt (mem_filter.1 hy).2
@@ -207,8 +218,8 @@ section Split
 
 variable {P : Finpartition s}
 
-/-- Let `x` be the last position of the part of the first position `m` of a noncrossing partition.
-Then no part joins a position at most `x` to a position after `x`. -/
+/-- Let {lean}`x` be the last position of the part of the first position {lean}`m` of a noncrossing
+partition. Then no part joins a position at most {lean}`x` to a position after {lean}`x`. -/
 private theorem notMem_part_of_le_of_lt (hP : P.IsNoncrossing) (hm : ∀ y ∈ s, m ≤ y)
     (hxm : x ∈ P.part m) (hmax : ∀ y ∈ P.part m, y ≤ x) {y z : α} (hy : y ∈ s) (hyx : y ≤ x)
     (hxz : x < z) : z ∉ P.part y := by
@@ -223,7 +234,7 @@ private theorem notMem_part_of_le_of_lt (hP : P.IsNoncrossing) (hm : ∀ y ∈ s
       (Finpartition.isNoncrossing_iff_part.1 hP m hms y hy x hxm z hz hmy hyx hxz).symm
 
 /-- Gluing the restrictions of a noncrossing partition to the positions before and after the last
-position `x` of the part of the first position: each label is the pair of traces of a part. -/
+position {lean}`x` of the part of the first position: each label is the pair of traces of a part. -/
 private theorem glueKey_restrict (hP : P.IsNoncrossing) (hm : ∀ y ∈ s, m ≤ y)
     (hxm : x ∈ P.part m) (hmax : ∀ y ∈ P.part m, y ≤ x) {y : α} (hy : y ∈ s) :
     glueKey m x (P.restrict (filter_subset (· < x) s)) (P.restrict (filter_subset (x < ·) s)) y =
@@ -251,7 +262,7 @@ private theorem glueKey_restrict (hP : P.IsNoncrossing) (hm : ∀ y ∈ s, m ≤
     exact notMem_part_of_le_of_lt hP hm hxm hmax hzs hzx.le hxy (P.mem_part_comm.1 hzy)
 
 /-- Gluing the restrictions of a noncrossing partition to the positions before and after the last
-position `x` of the part of the first position recovers the partition. -/
+position {lean}`x` of the part of the first position recovers the partition. -/
 private theorem glue_restrict (hP : P.IsNoncrossing) (hm : ∀ y ∈ s, m ≤ y) (hxm : x ∈ P.part m)
     (hmax : ∀ y ∈ P.part m, y ≤ x) :
     glue s m x (P.restrict (filter_subset _ s)) (P.restrict (filter_subset _ s)) = P := by
@@ -280,7 +291,7 @@ private theorem glue_restrict (hP : P.IsNoncrossing) (hm : ∀ y ∈ s, m ≤ y)
     refine ⟨ha, hbs, ?_⟩
     rw [key ha, key hbs, (P.mem_part_iff_part_eq_part hbs ha).1 hb]
 
-/-- The last position of the part containing the first position `s.min' hs`. -/
+/-- The last position of the part containing the first position {lean}`s.min' hs`. -/
 private def lastOfFirstPart (hs : s.Nonempty) (P : NoncrossingPartition s) : α :=
   (P.val.part (s.min' hs)).max' (P.val.part_nonempty.2 (s.min'_mem hs))
 
@@ -292,9 +303,9 @@ private theorem le_lastOfFirstPart (hs : s.Nonempty) (P : NoncrossingPartition s
     (hy : y ∈ P.val.part (s.min' hs)) : y ≤ lastOfFirstPart hs P :=
   le_max' _ _ hy
 
-/-- The noncrossing partitions of `s` in which the part of the first position ends at `x` are the
-pairs of a noncrossing partition of the positions before `x` and one of the positions after
-`x`. -/
+/-- The noncrossing partitions of {lean}`s` in which the part of the first position ends at
+{lean}`x` are the pairs of a noncrossing partition of the positions before {lean}`x` and one of the
+positions after {lean}`x`. -/
 private noncomputable def fiberEquiv (hs : s.Nonempty) (hx : x ∈ s) :
     {P : NoncrossingPartition s // lastOfFirstPart hs P = x} ≃
       NoncrossingPartition {y ∈ s | y < x} × NoncrossingPartition {y ∈ s | x < y} where
@@ -311,31 +322,33 @@ private noncomputable def fiberEquiv (hs : s.Nonempty) (hx : x ∈ s) :
   right_inv LR := Prod.ext (Subtype.ext <| (coe_restrict _ _).trans restrict_glue_lt)
     (Subtype.ext <| (coe_restrict _ _).trans restrict_glue_gt)
 
-/-- The first component of `fiberEquiv` is the restriction to the positions before `x`. -/
+/-- The first component of {name}`fiberEquiv` is the restriction to the positions before {lean}`x`.
+-/
 private theorem coe_fiberEquiv_fst (hs : s.Nonempty) (hx : x ∈ s)
     (P : {P : NoncrossingPartition s // lastOfFirstPart hs P = x}) :
     ((fiberEquiv hs hx P).1 : Finpartition {y ∈ s | y < x}) = P.val.val.restrict (filter_subset _ s)
         :=
   coe_restrict _ _
 
-/-- The second component of `fiberEquiv` is the restriction to the positions after `x`. -/
+/-- The second component of {name}`fiberEquiv` is the restriction to the positions after {lean}`x`.
+-/
 private theorem coe_fiberEquiv_snd (hs : s.Nonempty) (hx : x ∈ s)
     (P : {P : NoncrossingPartition s // lastOfFirstPart hs P = x}) :
     ((fiberEquiv hs hx P).2 : Finpartition {y ∈ s | x < y}) = P.val.val.restrict (filter_subset _ s)
         :=
   coe_restrict _ _
 
-/-- Let `x` be the last position of the part of the first position `m` of a noncrossing partition.
-Then the part of a position after `x` lies after `x`. -/
+/-- Let {lean}`x` be the last position of the part of the first position {lean}`m` of a noncrossing
+partition. Then the part of a position after {lean}`x` lies after {lean}`x`. -/
 private theorem part_subset_filter_gt (hP : P.IsNoncrossing) (hm : ∀ y ∈ s, m ≤ y)
     (hxm : x ∈ P.part m) (hmax : ∀ y ∈ P.part m, y ≤ x) {a : α} (hxa : x < a) :
     P.part a ⊆ {y ∈ s | x < y} := fun _ hz =>
   mem_filter.2 ⟨P.part_subset a hz, lt_of_not_ge fun hzx =>
     notMem_part_of_le_of_lt hP hm hxm hmax (P.part_subset a hz) hzx hxa (P.mem_part_comm.1 hz)⟩
 
-/-- Let `x` be the last position of the part of the first position `m` of a noncrossing partition.
-Then the part of a position before `x` outside the part of `m` lies strictly between `m` and
-`x`. -/
+/-- Let {lean}`x` be the last position of the part of the first position {lean}`m` of a noncrossing
+partition. Then the part of a position before {lean}`x` outside the part of {lean}`m` lies strictly
+between {lean}`m` and {lean}`x`. -/
 private theorem part_subset_filter_between (hP : P.IsNoncrossing) (hm : ∀ y ∈ s, m ≤ y)
     (hxm : x ∈ P.part m) (hmax : ∀ y ∈ P.part m, y ≤ x) {a : α} (ha : a ∈ s) (hax : a ≤ x)
     (ham : a ∉ P.part m) : P.part a ⊆ {y ∈ {y ∈ s | y < x} | m < y} := by
@@ -350,15 +363,15 @@ private theorem part_subset_filter_between (hP : P.IsNoncrossing) (hm : ∀ y �
   refine mem_filter.2 ⟨mem_filter.2 ⟨hzs, hzx.lt_of_ne fun h => hzm (h ▸ hxm)⟩, ?_⟩
   exact (hm z hzs).lt_of_ne fun h => hzm (h ▸ P.mem_part_self.2 hms)
 
-/-- A part through a position after `x` is a part of the restriction there. -/
+/-- A part through a position after {lean}`x` is a part of the restriction there. -/
 private theorem part_restrict_after (hP : P.IsNoncrossing) (hm : ∀ y ∈ s, m ≤ y)
     (hxm : x ∈ P.part m) (hmax : ∀ y ∈ P.part m, y ≤ x) {a : α} (ha : a ∈ {y ∈ s | x < y}) :
     (P.restrict (filter_subset (x < ·) s)).part a = P.part a := by
   rw [Finpartition.part_restrict _ _ ha,
     inter_eq_left.2 (part_subset_filter_gt hP hm hxm hmax (mem_filter.1 ha).2)]
 
-/-- A part through a position before `x` outside the part of `m` is a part of the restriction
-there. -/
+/-- A part through a position before {lean}`x` outside the part of {lean}`m` is a part of the
+restriction there. -/
 private theorem part_restrict_before (hP : P.IsNoncrossing) (hm : ∀ y ∈ s, m ≤ y)
     (hxm : x ∈ P.part m) (hmax : ∀ y ∈ P.part m, y ≤ x) {a : α} (ha : a ∈ {y ∈ s | y < x})
     (ham : a ∉ P.part m) : (P.restrict (filter_subset (· < x) s)).part a = P.part a := by
@@ -366,9 +379,10 @@ private theorem part_restrict_before (hP : P.IsNoncrossing) (hm : ∀ y ∈ s, m
     ((part_subset_filter_between hP hm hxm hmax (mem_filter.1 ha).1 (mem_filter.1 ha).2.le
       ham).trans (filter_subset _ _))]
 
-/-- Let `x` be the last position of the part of the first position `m` of a noncrossing partition.
-Then its parts other than the part of `m` are parts of its restriction to the positions before
-`x` other than the part of `m`, or parts of its restriction to the positions after `x`. -/
+/-- Let {lean}`x` be the last position of the part of the first position {lean}`m` of a noncrossing
+partition. Then its parts other than the part of {lean}`m` are parts of its restriction to the
+positions before {lean}`x` other than the part of {lean}`m`, or parts of its restriction to the
+positions after {lean}`x`. -/
 private theorem filter_parts_subset_union (hP : P.IsNoncrossing) (hm : ∀ y ∈ s, m ≤ y)
     (hxm : x ∈ P.part m) (hmax : ∀ y ∈ P.part m, y ≤ x) :
     {B ∈ P.parts | m ∉ B} ⊆ {B ∈ (P.restrict (filter_subset (· < x) s)).parts | m ∉ B} ∪
@@ -392,10 +406,10 @@ private theorem filter_parts_subset_union (hP : P.IsNoncrossing) (hm : ∀ y ∈
     rw [← part_restrict_before hP hm hxm hmax hat ham] at hmB ⊢
     exact ⟨(P.restrict _).part_mem.2 hat, hmB⟩
 
-/-- Let `x` be the last position of the part of the first position `m` of a noncrossing partition.
-Then the parts of its restriction to the positions before `x` other than the part of `m`, and the
-parts of its restriction to the positions after `x`, are parts of the partition other than the part
-of `m`. -/
+/-- Let {lean}`x` be the last position of the part of the first position {lean}`m` of a noncrossing
+partition. Then the parts of its restriction to the positions before {lean}`x` other than the part
+of {lean}`m`, and the parts of its restriction to the positions after {lean}`x`, are parts of the
+partition other than the part of {lean}`m`. -/
 private theorem union_subset_filter_parts (hP : P.IsNoncrossing) (hm : ∀ y ∈ s, m ≤ y)
     (hxm : x ∈ P.part m) (hmax : ∀ y ∈ P.part m, y ≤ x) :
     {B ∈ (P.restrict (filter_subset (· < x) s)).parts | m ∉ B} ∪
@@ -423,9 +437,9 @@ private theorem union_subset_filter_parts (hP : P.IsNoncrossing) (hm : ∀ y ∈
       (mem_filter.1 (part_subset_filter_gt hP hm hxm hmax hxa h)).2.not_ge
         (hmax m (P.mem_part_self.2 hms))⟩
 
-/-- Let `x` be the last position of the part of the first position `m` of a noncrossing partition.
-Then its parts other than the part of `m` are those of its restriction to the positions before `x`
-and those of its restriction to the positions after `x`. -/
+/-- Let {lean}`x` be the last position of the part of the first position {lean}`m` of a noncrossing
+partition. Then its parts other than the part of {lean}`m` are those of its restriction to the
+positions before {lean}`x` and those of its restriction to the positions after {lean}`x`. -/
 private theorem filter_parts_eq_union (hP : P.IsNoncrossing) (hm : ∀ y ∈ s, m ≤ y)
     (hxm : x ∈ P.part m) (hmax : ∀ y ∈ P.part m, y ≤ x) :
     {B ∈ P.parts | m ∉ B} = {B ∈ (P.restrict (filter_subset (· < x) s)).parts | m ∉ B} ∪
@@ -433,10 +447,10 @@ private theorem filter_parts_eq_union (hP : P.IsNoncrossing) (hm : ∀ y ∈ s, 
   (filter_parts_subset_union hP hm hxm hmax).antisymm (union_subset_filter_parts hP hm hxm hmax)
 
 /-- The weighted recurrence of noncrossing partitions by the part containing the first position
-`m`, with the part of `m` weighted by `G` and every other part weighted by `F`: the noncrossing
-partitions of `s` in which the part of `m` ends at `x` are the pairs of a noncrossing partition `L`
-of the positions before `x`, in which the part of `m` is extended by `x`, and a noncrossing
-partition of the positions after `x`. -/
+$`m`, with the part of $`m` weighted by {lean}`G` and every other part weighted by {lean}`F`: the
+noncrossing partitions of {lean}`s` in which the part of $`m` ends at $`x` are the pairs of a
+noncrossing partition $`L` of the positions before $`x`, in which the part of $`m` is extended by
+$`x`, and a noncrossing partition of the positions after $`x`. -/
 theorem sum_mul_prod_eq_sum_mul_sum {M : Type*} [CommSemiring M] (hs : s.Nonempty)
     (G F : Finset α → M) :
     ∑ P : NoncrossingPartition s,
@@ -466,16 +480,16 @@ theorem sum_mul_prod_eq_sum_mul_sum {M : Type*} [CommSemiring M] (hs : s.Nonempt
     (mem_filter.1 ((P.val.restrict _).le hB' ha)).2
 
 /-- The recurrence of noncrossing partitions by the part containing the first position: the
-noncrossing partitions of `s` in which that part ends at `x` correspond to the pairs of a
-noncrossing partition of the positions before `x` and one of the positions after `x`. -/
+noncrossing partitions of {lean}`s` in which that part ends at $`x` correspond to the pairs of a
+noncrossing partition of the positions before $`x` and one of the positions after $`x`. -/
 theorem card_eq_sum_card_mul_card (hs : s.Nonempty) :
     Fintype.card (NoncrossingPartition s) = ∑ x ∈ s,
       Fintype.card (NoncrossingPartition {y ∈ s | y < x}) *
         Fintype.card (NoncrossingPartition {y ∈ s | x < y}) := by
   simpa using sum_mul_prod_eq_sum_mul_sum (M := ℕ) hs 1 1
 
-/-- The noncrossing partitions of a finite set `s` of positions in a linear order are counted by
-the Catalan number `catalan #s`. -/
+/-- The noncrossing partitions of a finite set {lean}`s` of positions in a linear order are counted
+by the Catalan number {lean}`catalan #s`. -/
 theorem card_eq_catalan (s : Finset α) : Fintype.card (NoncrossingPartition s) = catalan #s := by
   induction hn : #s using Nat.strong_induction_on generalizing s with
   | _ n ih =>
@@ -493,7 +507,8 @@ theorem card_eq_catalan (s : Finset α) : Fintype.card (NoncrossingPartition s) 
   rw [ih #{y ∈ s | y < x} (hlt hx (lt_irrefl x)) _ rfl,
     ih #{y ∈ s | x < y} (hlt hx (lt_irrefl x)) _ rfl]
 
-/-- There are `catalan n` noncrossing partitions of the `n` ordered positions of `Fin n`. -/
+/-- There are {lean}`catalan n` noncrossing partitions of the {lean}`n` ordered positions of
+{lean}`Fin n`. -/
 theorem card_fin_eq_catalan (n : ℕ) :
     Fintype.card (NoncrossingPartition (univ : Finset (Fin n))) = catalan n := by
   rw [card_eq_catalan, card_univ, Fintype.card_fin]
@@ -504,7 +519,8 @@ section Pairing
 
 variable {P : Finpartition s}
 
-/-- A part inside the positions strictly between `m` and `x` is a part of the restriction there. -/
+/-- A part inside the positions strictly between {lean}`m` and {lean}`x` is a part of the
+restriction there. -/
 private theorem part_restrict_between (hP : P.IsNoncrossing) (hm : ∀ y ∈ s, m ≤ y)
     (hxm : x ∈ P.part m) (hmax : ∀ y ∈ P.part m, y ≤ x) {a : α}
     (ha : a ∈ {y ∈ {y ∈ s | y < x} | m < y}) (ham : a ∉ P.part m) :
@@ -515,10 +531,10 @@ private theorem part_restrict_between (hP : P.IsNoncrossing) (hm : ∀ y ∈ s, 
   rw [Finpartition.part_restrict _ _ ha,
     part_restrict_before hP hm hxm hmax (mem_filter.1 ha).1 ham, inter_eq_left.2 hsub]
 
-/-- Let `x > m` be the last position of the part of the first position `m` of a noncrossing
-partition `P`. Then `P` is a pairing iff `m` is the only position before `x` in its part, and the
-restrictions of `P` to the positions strictly between `m` and `x` and to the positions after `x`
-are pairings. -/
+/-- Let $`x > m` be the last position of the part of the first position {lean}`m` of a noncrossing
+partition {lean}`P`. Then {lean}`P` is a pairing iff {lean}`m` is the only position before {lean}`x`
+in its part, and the restrictions of {lean}`P` to the positions strictly between {lean}`m` and
+{lean}`x` and to the positions after {lean}`x` are pairings. -/
 private theorem isPairing_iff_restrict (hP : P.IsNoncrossing) (hm : ∀ y ∈ s, m ≤ y)
     (hxm : x ∈ P.part m) (hmax : ∀ y ∈ P.part m, y ≤ x) (hmx : m < x) :
     P.IsPairing ↔ (P.part m ∩ {y ∈ s | y < x} = {m} ∧
@@ -555,8 +571,8 @@ private theorem isPairing_iff_restrict (hP : P.IsNoncrossing) (hm : ∀ y ∈ s,
     · rw [← part_restrict_after hP hm hxm hmax (mem_filter.2 ⟨ha, hxa⟩)]
       exact hR a (mem_filter.2 ⟨ha, hxa⟩)
 
-/-- The last position of the part of the first position `m` is `m` itself exactly when that part
-is a singleton. -/
+/-- The last position of the part of the first position {lean}`m` is {lean}`m` itself exactly when
+that part is a singleton. -/
 private theorem lastOfFirstPart_eq_iff (hs : s.Nonempty) (hm : s.min' hs = m)
     {P : NoncrossingPartition s} : lastOfFirstPart hs P = m ↔ P.val.part m = {m} := by
   subst hm
@@ -566,9 +582,9 @@ private theorem lastOfFirstPart_eq_iff (hs : s.Nonempty) (hm : s.min' hs = m)
   exact le_antisymm (max'_le _ _ _ fun y hy => (mem_singleton.1 (h ▸ hy)).le)
     (s.min'_le _ (P.val.part_subset _ (lastOfFirstPart_mem hs P)))
 
-/-- For a position `x` after the first position `m` of `s`, the noncrossing pairings of `s` in
-which `m` is paired with `x` correspond to the pairs of a noncrossing pairing of the positions
-strictly between `m` and `x` and one of the positions after `x`. -/
+/-- For a position {lean}`x` after the first position $`m` of {lean}`s`, the noncrossing pairings of
+{lean}`s` in which $`m` is paired with {lean}`x` correspond to the pairs of a noncrossing pairing of
+the positions strictly between $`m` and {lean}`x` and one of the positions after {lean}`x`. -/
 private theorem card_pairing_fiber (hs : s.Nonempty) (hx : x ∈ s) (hmx : s.min' hs < x) :
     Fintype.card {P : NoncrossingPartition s // lastOfFirstPart hs P = x ∧ P.val.IsPairing} =
       Fintype.card {M : NoncrossingPartition {y ∈ {y ∈ s | y < x} | s.min' hs < y} //
@@ -605,10 +621,10 @@ private theorem card_pairing_fiber (hs : s.Nonempty) (hx : x ∈ s) (hmx : s.min
     ← Finpartition.part_restrict _ (filter_subset (· < x) s) hmt, lastOfFirstPart_eq_iff ht hmin,
     coe_fiberEquiv_fst, coe_fiberEquiv_snd]
 
-/-- The recurrence of noncrossing pairings by the partner of the first position `m`: the
-noncrossing pairings of `s` in which `m` is paired with `x` correspond to the pairs of a
-noncrossing pairing of the positions strictly between `m` and `x` and one of the positions after
-`x`. -/
+/-- The recurrence of noncrossing pairings by the partner of the first position $`m`: the
+noncrossing pairings of {lean}`s` in which $`m` is paired with $`x` correspond to the pairs of a
+noncrossing pairing of the positions strictly between $`m` and $`x` and one of the positions after
+$`x`. -/
 theorem card_isPairing_eq_sum (hs : s.Nonempty) :
     Fintype.card {P : NoncrossingPartition s // P.val.IsPairing} =
       ∑ x ∈ s with s.min' hs < x,
@@ -648,8 +664,8 @@ private theorem card_isPairing_eq_one (hs : s = ∅) :
   rw [Finpartition.parts_eq_empty_iff.2 hs] at hB
   exact absurd hB (notMem_empty B)
 
-/-- The number of noncrossing pairings of a set smaller than `2 * k + 1`, given the Catalan count
-for all smaller sizes, depends only on its size. -/
+/-- The number of noncrossing pairings of a set smaller than $`2 \cdot k + 1`, given the Catalan
+count for all smaller sizes, depends only on its size. -/
 private theorem card_isPairing_eq_ite {k : ℕ}
     (ih : ∀ n < k + 1, ∀ {s : Finset α}, #s = 2 * n →
       Fintype.card {P : NoncrossingPartition s // P.val.IsPairing} = catalan n)
@@ -665,8 +681,8 @@ private theorem card_isPairing_eq_ite {k : ℕ}
   · rw [card_isPairing_eq_zero (Nat.not_even_iff_odd.1 he)]
     simp only [he, ↓reduceIte]
 
-/-- The noncrossing pairings of a finite set of `2 * n` positions in a linear order are counted by
-the Catalan number `catalan n`. -/
+/-- The noncrossing pairings of a finite set of $`2 \cdot n` positions in a linear order are counted
+by the Catalan number {lean}`catalan n`. -/
 theorem card_isPairing_eq_catalan {n : ℕ} (hn : #s = 2 * n) :
     Fintype.card {P : NoncrossingPartition s // P.val.IsPairing} = catalan n := by
   induction n using Nat.strong_induction_on generalizing s with
@@ -708,18 +724,19 @@ theorem card_isPairing_eq_catalan {n : ℕ} (hn : #s = 2 * n) :
   rw [show 2 * k - 2 * j = 2 * (k - j) by omega]
   simp [g]
 
-/-- There are `catalan n` noncrossing pairings of the `2 * n` ordered positions of `Fin (2 * n)`.
+/-- There are {lean}`catalan n` noncrossing pairings of the $`2 \cdot n` ordered positions of
+{lean}`Fin (2 * n)`.
 -/
 theorem card_isPairing_fin_eq_catalan (n : ℕ) :
     Fintype.card {P : NoncrossingPartition (univ : Finset (Fin (2 * n))) // P.val.IsPairing} =
       catalan n :=
   card_isPairing_eq_catalan (by rw [card_univ, Fintype.card_fin])
 
-/-- Weighting each part of size two by `v` and every other part by `0`, the total weight of the
-noncrossing partitions of `s` is `v ^ (#s / 2) * catalan (#s / 2)` for `#s` even and `0` for `#s`
-odd: only the noncrossing pairings contribute, each with weight `v ^ (#s / 2)`. These are the
-moments of a semicircular element of variance `v`, whose only nonzero free cumulant is the second
-one. -/
+/-- Weighting each part of size two by {lean}`v` and every other part by $`0`, the total weight of
+the noncrossing partitions of {lean}`s` is {lean}`v ^ (#s / 2) * catalan (#s / 2)` for {lean}`#s`
+even and $`0` for {lean}`#s` odd: only the noncrossing pairings contribute, each with weight
+{lean}`v ^ (#s / 2)`. These are the moments of a semicircular element of variance {lean}`v`, whose
+only nonzero free cumulant is the second one. -/
 theorem sum_prod_ite_card_eq_two {M : Type*} [CommSemiring M] (s : Finset α) (v : M) :
     ∑ P : NoncrossingPartition s, ∏ B ∈ P.val.parts, (if #B = 2 then v else 0) =
       if Even #s then v ^ (#s / 2) * catalan (#s / 2) else 0 := by

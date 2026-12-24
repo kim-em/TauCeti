@@ -8,14 +8,17 @@ module
 public import TauCeti.Combinatorics.PermutationTriple.Basic
 public import TauCeti.Combinatorics.RibbonGraph.Basic
 import TauCeti.GroupTheory.Perm.PermCongr
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The permutation triple of a bipartite ribbon graph
 
-Numbering the edges of a finite bipartite ribbon graph by `Fin n` turns its black and white
-rotations into two permutations of `Fin n`.  Their product determines the third component of a
-permutation triple.  The third component is the transported face permutation, so the construction
-retains all three kinds of cells of the graph.
+Numbering the edges of a finite bipartite ribbon graph by {forward_lean}`Fin n` turns its black and
+white rotations into two permutations of {forward_lean}`Fin n`. Their product determines the third
+component of a permutation triple. The third component is the transported face permutation, so the
+construction retains all three kinds of cells of the graph.
 
 Changing the edge numbering simultaneously conjugates the three components.  Consequently the
 isomorphism class of the resulting triple is independent of the numbering.  Graph isomorphisms
@@ -24,9 +27,9 @@ are the reverse half of the correspondence between permutation triples and dessi
 
 ## References
 
-* S. K. Lando, A. K. Zvonkin, *Graphs on Surfaces and Their Applications*, Encyclopaedia of
+* S. K. Lando, A. K. Zvonkin, _Graphs on Surfaces and Their Applications_, Encyclopaedia of
   Mathematical Sciences 141, Springer 2004, §1.3 and §1.5.
-* E. Girondo, G. González-Diez, *Introduction to Compact Riemann Surfaces and Dessins d'Enfants*,
+* E. Girondo, G. González-Diez, _Introduction to Compact Riemann Surfaces and Dessins d'Enfants_,
   London Mathematical Society Student Texts 79, Cambridge University Press 2012, §4.2.
 -/
 

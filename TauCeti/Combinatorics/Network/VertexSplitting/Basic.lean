@@ -7,80 +7,87 @@ module
 
 public import TauCeti.Combinatorics.Network.Excess
 public import TauCeti.Combinatorics.Network.Walk
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Vertex splitting
 
 Splitting the vertices of a directed network turns constraints on vertices into constraints on
-arrows. Every vertex `v` is replaced by an entrance `v⁻ = (v, false)` and an exit
-`v⁺ = (v, true)` on the vertex type `V × Bool`. Every original arrow `e` from `v` to `w` is
-retained, with its identity, as an arrow from `v⁺` to `w⁻`, and every vertex `v`, including an
-isolated vertex or one carrying loops, receives one *split arrow* from `v⁻` to `v⁺`. There are no
-other arrows; in particular an original loop at `v` becomes an arrow from `v⁺` to `v⁻`.
+arrows. Every vertex $`v` is replaced by an entrance $`v^-` = {forward_lean}`(v, false)` and an exit
+$`v^+` = {forward_lean}`(v, true)` on the vertex type {forward_lean}`V × Bool`. Every original arrow
+$`e` from $`v` to $`w` is retained, with its identity, as an arrow from $`v^+` to $`w^-`, and every
+vertex $`v`, including an isolated vertex or one carrying loops, receives one _split arrow_ from
+$`v^-` to $`v^+`. There are no other arrows; in particular an original loop at $`v` becomes an arrow
+from $`v^+` to $`v^-`.
 
 Since the only arrow leaving an entrance is its split arrow and every arrow entering an exit is
 a split arrow, a walk in the split network starting at an entrance alternates between split
 arrows and original arrows. Such walks are therefore exactly the lifts of walks in the original
-network: a walk from `s` to `t` lifts to a walk from `s⁻` to `t⁻`, or to `t⁺` when the split
-arrow of `t` is appended, and projection, which forgets the split arrows, inverts lifting. The
-lift of a path is a path, and conversely. A walk starting at an exit `s⁺` is a lift with the split
-arrow of `s` removed from the front.
+network: a walk from $`s` to $`t` lifts to a walk from $`s^-` to $`t^-`, or to $`t^+` when the split
+arrow of $`t` is appended, and projection, which forgets the split arrows, inverts lifting. The
+lift of a path is a path, and conversely. A walk starting at an exit $`s^+` is a lift with the split
+arrow of $`s` removed from the front.
 
 An assignment on the split network consists of an assignment on the original arrows together
-with a value on each split arrow. Its excess at `v⁻` is the value entering `v` along original
-arrows minus the value on the split arrow of `v`, and its excess at `v⁺` is the value on the
-split arrow minus the value leaving `v` along original arrows. Conservation at both copies of
-`v` therefore says that the value entering `v`, the value on its split arrow and the value
-leaving `v` all agree, and it implies conservation of the original assignment at `v`. Since
+with a value on each split arrow. Its excess at $`v^-` is the value entering $`v` along original
+arrows minus the value on the split arrow of $`v`, and its excess at $`v^+` is the value on the
+split arrow minus the value leaving $`v` along original arrows. Conservation at both copies of
+$`v` therefore says that the value entering $`v`, the value on its split arrow and the value
+leaving $`v` all agree, and it implies conservation of the original assignment at $`v`. Since
 original conservation alone does not determine the value on the split arrow, both copies are
-needed. Under a capacity `c v` on the split arrow of `v`, conservation at `v⁻` bounds the total
-traffic through `v` by `c v`; this is how vertex capacities and vertex separators are reduced to
+needed. Under a capacity $`c(v)` on the split arrow of $`v`, conservation at $`v^-` bounds the total
+traffic through $`v` by $`c(v)`; this is how vertex capacities and vertex separators are reduced to
 arrow capacities and arrow cuts.
 
 ## Main definitions
 
-* `TauCeti.SplitHom Q`: the arrow family of the network obtained from `Q` by splitting every
-  vertex, with its original arrows `TauCeti.SplitHom.original` and its split arrows
-  `TauCeti.SplitHom.split`.
-* `TauCeti.ArrowWalk.splitLift`: the lift of a walk to the split network.
-* `TauCeti.ArrowWalk.splitLiftExit`: the lift of a nonempty walk to the split network, starting at
-  the exit of its first vertex.
-* `TauCeti.ArrowWalk.splitProj`: the projection of a walk in the split network, which forgets its
-  split arrows.
-* `TauCeti.ArrowWalk.splitEquiv`: lifting identifies the walks from `s` to `t` with the walks in
-  the split network from `s⁻` to either copy of `t`.
-* `TauCeti.SplitHom.assignment f φ`: the split assignment with the values of `f` on original
-  arrows and `φ v` on the split arrow of `v`; with capacities for `f` and `φ` these are the split
-  capacities.
-* `TauCeti.SplitHom.network`: the split network, with zero lower bounds and the split capacities
-  as upper bounds.
-* `TauCeti.SplitHom.originalAssignment g`: the values of a split assignment on original arrows.
-* `TauCeti.SplitHom.cutVertices S` and `TauCeti.SplitHom.cutArrows Q S`: the vertices whose split
-  arrows leave a vertex set `S` of the split network, and the original arrows leaving `S`.
+* {forward_lean}`TauCeti.SplitHom Q`: the arrow family of the network obtained from $`Q` by
+  splitting every vertex, with its original arrows {forward}`TauCeti.SplitHom.original` and its
+  split arrows {forward}`TauCeti.SplitHom.split`.
+* {forward}`TauCeti.ArrowWalk.splitLift`: the lift of a walk to the split network.
+* {forward}`TauCeti.ArrowWalk.splitLiftExit`: the lift of a nonempty walk to the split network,
+  starting at the exit of its first vertex.
+* {forward}`TauCeti.ArrowWalk.splitProj`: the projection of a walk in the split network, which
+  forgets its split arrows.
+* {forward}`TauCeti.ArrowWalk.splitEquiv`: lifting identifies the walks from $`s` to $`t` with the
+  walks in the split network from $`s^-` to either copy of $`t`.
+* {forward_lean}`TauCeti.SplitHom.assignment f φ`: the split assignment with the values of $`f` on
+  original arrows and $`\varphi v` on the split arrow of $`v`; with capacities for $`f` and
+  $`\varphi` these are the split capacities.
+* {forward}`TauCeti.SplitHom.network`: the split network, with zero lower bounds and the split
+  capacities as upper bounds.
+* {forward_lean}`TauCeti.SplitHom.originalAssignment g`: the values of a split assignment on
+  original arrows.
+* {forward}`TauCeti.SplitHom.cutVertices` of $`S` and {forward}`TauCeti.SplitHom.cutArrows` of
+  $`S`: the vertices whose split arrows leave a vertex set $`S` of the split network, and the
+  original arrows leaving $`S`.
 
 ## Main results
 
-* `TauCeti.ArrowWalk.isPath_splitLift`: lifting preserves and reflects paths.
-* `TauCeti.ArrowWalk.isPath_splitProj_of_exit`: a walk from an exit `s⁺` projects to a path exactly
-  when it is a path avoiding `s⁻`.
-* `TauCeti.ArrowWalk.length_splitLift`: a walk with `k` arrows lifts to a walk with `2 * k` or
-  `2 * k + 1` arrows.
-* `TauCeti.SplitHom.excessAt_entrance` and `TauCeti.SplitHom.excessAt_exit`: the excesses of a
-  split assignment at the two copies of a vertex.
-* `TauCeti.SplitHom.excessAt_originalAssignment`: the excess of the original part of a split
-  assignment at `v` is the sum of its excesses at `v⁻` and `v⁺`.
-* `TauCeti.SplitHom.excessAt_entrance_eq_zero_and_excessAt_exit_eq_zero_iff`: conservation at
-  both copies of `v` means that the incoming value, the split value and the outgoing value agree.
-* `TauCeti.SplitHom.arrowSum_originalAssignment_univ_singleton_le` and
-  `TauCeti.SplitHom.arrowSum_originalAssignment_singleton_univ_le`: a split-arrow capacity bounds
-  the traffic entering and leaving its vertex.
-* `TauCeti.SplitHom.arrowSum_assignment_compl`: the capacity of a cut of the split network is the
-  capacity of its crossing split arrows plus the capacity of its crossing original arrows.
+* {forward}`TauCeti.ArrowWalk.isPath_splitLift`: lifting preserves and reflects paths.
+* {forward}`TauCeti.ArrowWalk.isPath_splitProj_of_exit`: a walk from an exit $`s^+` projects to a
+  path exactly when it is a path avoiding $`s^-`.
+* {forward}`TauCeti.ArrowWalk.length_splitLift`: a walk with $`k` arrows lifts to a walk with
+  $`2 \cdot k` or $`2 \cdot k + 1` arrows.
+* {forward}`TauCeti.SplitHom.excessAt_entrance` and {forward}`TauCeti.SplitHom.excessAt_exit`: the
+  excesses of a split assignment at the two copies of a vertex.
+* {forward}`TauCeti.SplitHom.excessAt_originalAssignment`: the excess of the original part of a
+  split assignment at $`v` is the sum of its excesses at $`v^-` and $`v^+`.
+* {forward}`TauCeti.SplitHom.excessAt_entrance_eq_zero_and_excessAt_exit_eq_zero_iff`: conservation
+  at both copies of $`v` means that the incoming value, the split value and the outgoing value
+  agree.
+* {forward}`TauCeti.SplitHom.arrowSum_originalAssignment_univ_singleton_le` and
+  {forward}`TauCeti.SplitHom.arrowSum_originalAssignment_singleton_univ_le`: a split-arrow capacity
+  bounds the traffic entering and leaving its vertex.
+* {forward}`TauCeti.SplitHom.arrowSum_assignment_compl`: the capacity of a cut of the split network
+  is the capacity of its crossing split arrows plus the capacity of its crossing original arrows.
 
 ## References
 
-* L. R. Ford, D. R. Fulkerson, *Flows in Networks*, Princeton University Press, 1962.
-* A. Schrijver, *Combinatorial Optimization: Polyhedra and Efficiency*, Springer, 2003,
+* L. R. Ford, D. R. Fulkerson, _Flows in Networks_, Princeton University Press, 1962.
+* A. Schrijver, _Combinatorial Optimization: Polyhedra and Efficiency_, Springer, 2003,
   Section 9.1.
 -/
 
@@ -94,10 +101,11 @@ universe u v w
 
 variable {V : Type u} (Q : V → V → Type v)
 
-/-- The arrow family of the network obtained from `Q` by splitting every vertex `v` into an
-entrance `(v, false)` and an exit `(v, true)`. The arrows from `(v, true)` to `(w, false)` are the
-original arrows of `Q v w`; there is exactly one arrow from `(v, false)` to `(v, true)`, the split
-arrow of `v`; and there are no other arrows. -/
+/-- The arrow family of the network obtained from {lean}`Q` by splitting every vertex $`v` into an
+entrance {forward_lean}`(v, false)` and an exit {forward_lean}`(v, true)`. The arrows from
+{forward_lean}`(v, true)` to {forward_lean}`(w, false)` are the original arrows of $`Q(v, w)`; there
+is exactly one arrow from {forward_lean}`(v, false)` to {forward_lean}`(v, true)`, the split arrow
+of $`v`; and there are no other arrows. -/
 abbrev SplitHom : V × Bool → V × Bool → Type v
   | (v, true), (w, false) => Q v w
   | (v, false), (w, true) => {_u : PUnit.{v + 1} // v = w}
@@ -115,7 +123,8 @@ namespace SplitHom
 
 variable {Q}
 
-/-- An original arrow `e : Q v w`, as an arrow from the exit of `v` to the entrance of `w`. -/
+/-- An original arrow {lean}`e : Q v w`, as an arrow from the exit of {lean}`v` to the entrance of
+{lean}`w`. -/
 def original {v w : V} (e : Q v w) : SplitHom Q (v, true) (w, false) :=
   e
 
@@ -129,22 +138,22 @@ theorem original_inj {v w : V} {e e' : Q v w} :
   original_injective.eq_iff
 
 /-- Including the endpoints, two original arrows agree in the split network exactly when
-they agree in the original network. Use this explicitly before `Sigma.mk.injEq` decomposes
+they agree in the original network. Use this explicitly before {name}`Sigma.mk.injEq` decomposes
 the equality. -/
 theorem mk_original_inj {v w x y : V} {e : Q v w} {f : Q x y} :
     (⟨(v, true), (w, false), original e⟩ : Σ a b, SplitHom Q a b) =
       ⟨(x, true), (y, false), original f⟩ ↔ (⟨v, w, e⟩ : Σ a b, Q a b) = ⟨x, y, f⟩ := by
   constructor <;> intro h <;> cases h <;> rfl
 
-/-- The split arrow of `v`, from its entrance to its exit. -/
+/-- The split arrow of {lean}`v`, from its entrance to its exit. -/
 def split (v : V) : SplitHom Q (v, false) (v, true) :=
   ⟨PUnit.unit, rfl⟩
 
-/-- The only arrow from the entrance of `v` to its exit is the split arrow of `v`. -/
+/-- The only arrow from the entrance of {lean}`v` to its exit is the split arrow of {lean}`v`. -/
 theorem eq_split {v : V} (e : SplitHom Q (v, false) (v, true)) : e = split v :=
   Subtype.ext rfl
 
-/-- Every arrow from the exit of `v` to the entrance of `w` is an original arrow. -/
+/-- Every arrow from the exit of {lean}`v` to the entrance of {lean}`w` is an original arrow. -/
 theorem exists_original {v w : V} (e : SplitHom Q (v, true) (w, false)) :
     ∃ e' : Q v w, original e' = e :=
   ⟨e, rfl⟩
@@ -164,8 +173,8 @@ theorem induction_on {x y : V × Bool} {motive : ∀ {a b}, SplitHom Q a b → P
     exact horiginal f
   · exact e.elim
 
-/-- The walk in `Q` traced by an arrow of the split network: an original arrow traces itself and a
-split arrow traces the walk of length zero. -/
+/-- The walk in {lean}`Q` traced by an arrow of the split network: an original arrow traces itself
+and a split arrow traces the walk of length zero. -/
 def toWalk : ∀ {x y : V × Bool}, SplitHom Q x y → ArrowWalk Q x.1 y.1
   | (_, true), (_, false), e => (ArrowWalk.nil _).cons e
   | (_, false), (_, true), ⟨_, rfl⟩ => ArrowWalk.nil _
@@ -185,9 +194,10 @@ namespace ArrowWalk
 
 variable {Q}
 
-/-- The lift of a walk from `s` to `t` to the split network: it starts at the entrance of `s`,
-crosses the split arrow of every vertex it leaves, and ends at the entrance of `t` for
-`b = false` and, after crossing the split arrow of `t`, at the exit of `t` for `b = true`. -/
+/-- The lift of a walk from {lean}`s` to {lean}`t` to the split network: it starts at the entrance
+of {lean}`s`, crosses the split arrow of every vertex it leaves, and ends at the entrance of
+{lean}`t` for {lean}`b = false` and, after crossing the split arrow of {lean}`t`, at the exit of
+{lean}`t` for {lean}`b = true`. -/
 def splitLift {s : V} : ∀ {t : V} (b : Bool), ArrowWalk Q s t →
     ArrowWalk (SplitHom Q) (s, false) (t, b)
   | _, false, @Quiver.Path.nil _ .(_) _ => nil _
@@ -217,14 +227,14 @@ theorem splitLift_true_cons {s t x : V} (p : ArrowWalk Q s t) (e : Q t x) :
       ((p.splitLift true).cons (SplitHom.original e)).cons (SplitHom.split x) :=
   (rfl)
 
-/-- The lift ending at the exit of `t` is the lift ending at its entrance followed by the split
-arrow of `t`. -/
+/-- The lift ending at the exit of {lean}`t` is the lift ending at its entrance followed by the
+split arrow of {lean}`t`. -/
 theorem splitLift_true {s t : V} (p : ArrowWalk Q s t) :
     p.splitLift true = (p.splitLift false).cons (SplitHom.split t) := by
   cases p <;> rfl
 
-/-- The projection of a walk in the split network to `Q`, which forgets its split arrows and keeps
-its original arrows. -/
+/-- The projection of a walk in the split network to {lean}`Q`, which forgets its split arrows and
+keeps its original arrows. -/
 def splitProj {x : V × Bool} : ∀ {y : V × Bool}, ArrowWalk (SplitHom Q) x y → ArrowWalk Q x.1 y.1
   | _, @Quiver.Path.nil _ .(_) .(x) => nil _
   | _, @Quiver.Path.cons _ .(_) .(x) _ _ p e => (splitProj p).comp e.toWalk
@@ -283,8 +293,8 @@ theorem splitLift_comp {s t x : V} (b : Bool) (p : ArrowWalk Q s t) (q : ArrowWa
   | nil => cases b <;> simp [splitLift_true, comp]
   | cons q e ih => cases b <;> simp only [comp] at ih ⊢ <;> simp [ih]
 
-/-- A walk in the split network starting at the exit of `s` is the lift of its projection with the
-split arrow of `s` removed from the front. -/
+/-- A walk in the split network starting at the exit of {lean}`s` is the lift of its projection with
+the split arrow of {lean}`s` removed from the front. -/
 theorem splitLift_splitProj_of_exit {s : V} {y : V × Bool}
     (q : ArrowWalk (SplitHom Q) (s, true) y) :
     q.splitProj.splitLift y.2 = ((nil (s, false)).cons (SplitHom.split s)).comp q := by
@@ -292,9 +302,9 @@ theorem splitLift_splitProj_of_exit {s : V} {y : V × Bool}
   simp [comp]
 
 variable (Q) in
-/-- Lifting identifies the walks from `s` to `t` with the walks in the split network from the
-entrance of `s` to the entrance (`b = false`) or exit (`b = true`) of `t`; the inverse is
-projection. -/
+/-- Lifting identifies the walks from {lean}`s` to {lean}`t` with the walks in the split network
+from the entrance of {lean}`s` to the entrance ({lean}`b = false`) or exit ({lean}`b = true`) of
+{lean}`t`; the inverse is projection. -/
 def splitEquiv (s t : V) (b : Bool) :
     ArrowWalk Q s t ≃ ArrowWalk (SplitHom Q) (s, false) (t, b) where
   toFun := splitLift b
@@ -312,8 +322,8 @@ theorem splitEquiv_symm_apply {s t : V} (b : Bool)
     (q : ArrowWalk (SplitHom Q) (s, false) (t, b)) : (splitEquiv Q s t b).symm q = q.splitProj :=
   (rfl)
 
-/-- A walk with `k` arrows lifts to a walk with `2 * k` arrows ending at an entrance, or `2 * k + 1`
-arrows ending at an exit. -/
+/-- A walk with $`k` arrows lifts to a walk with $`2 \cdot k` arrows ending at an entrance, or
+$`2 \cdot k + 1` arrows ending at an exit. -/
 @[simp]
 theorem length_splitLift {s t : V} (b : Bool) (p : ArrowWalk Q s t) :
     (p.splitLift b).length = 2 * p.length + b.toNat := by
@@ -323,7 +333,7 @@ theorem length_splitLift {s t : V} (b : Bool) (p : ArrowWalk Q s t) :
     simp only [length] at ih ⊢
     cases b <;> simp [splitLift_true, ih] <;> omega
 
-/-- The vertices of the lift ending at an exit: each vertex `v` of the walk is replaced by its
+/-- The vertices of the lift ending at an exit: each vertex $`v` of the walk is replaced by its
 entrance and its exit. -/
 theorem vertices_splitLift_true {s t : V} (p : ArrowWalk Q s t) :
     (p.splitLift true).vertices = p.vertices.flatMap fun v ↦ [(v, false), (v, true)] := by
@@ -364,7 +374,7 @@ theorem isPath_splitLift {s t : V} (b : Bool) (p : ArrowWalk Q s t) :
       simp [Quiver.Path.vertices_cons, List.nodup_append]
   · exact htrue p
 
-/-- A walk in the split network from the entrance of `s` is a path exactly when its projection
+/-- A walk in the split network from the entrance of {lean}`s` is a path exactly when its projection
 is. -/
 @[simp]
 theorem isPath_splitProj {s : V} {y : V × Bool} {q : ArrowWalk (SplitHom Q) (s, false) y} :
@@ -372,15 +382,15 @@ theorem isPath_splitProj {s : V} {y : V × Bool} {q : ArrowWalk (SplitHom Q) (s,
   conv_rhs => rw [← splitLift_splitProj q]
   exact (isPath_splitLift _ _).symm
 
-/-- The length of a walk in the split network from the entrance of `s` is twice the length of its
-projection, plus one when it ends at an exit. -/
+/-- The length of a walk in the split network from the entrance of {lean}`s` is twice the length of
+its projection, plus one when it ends at an exit. -/
 theorem length_splitProj {s : V} {y : V × Bool} (q : ArrowWalk (SplitHom Q) (s, false) y) :
     2 * q.splitProj.length + y.2.toNat = q.length := by
   conv_rhs => rw [← splitLift_splitProj q]
   exact (length_splitLift _ _).symm
 
-/-- The arrows traversed by the lift ending at an exit: the split arrow of `s`, followed, for each
-arrow of the walk, by that arrow and the split arrow of its target. -/
+/-- The arrows traversed by the lift ending at an exit: the split arrow of {lean}`s`, followed, for
+each arrow of the walk, by that arrow and the split arrow of its target. -/
 theorem arrows_splitLift_true {s t : V} (p : ArrowWalk Q s t) :
     (p.splitLift true).arrows = ⟨_, _, SplitHom.split s⟩ :: p.arrows.flatMap fun a ↦
       [⟨(a.1, true), (a.2.1, false), SplitHom.original a.2.2⟩, ⟨_, _, SplitHom.split a.2.1⟩] := by
@@ -422,8 +432,8 @@ theorem original_mem_arrows_splitLift {s t v w : V} {b : Bool} {p : ArrowWalk Q 
   · rw [splitLift_true, arrows_cons, List.mem_append, hfalse]
     simp
 
-/-- The lift of a walk ending at an exit traverses the split arrow of `v` exactly when the walk
-visits `v`. -/
+/-- The lift of a walk ending at an exit traverses the split arrow of {lean}`v` exactly when the
+walk visits {lean}`v`. -/
 @[simp]
 theorem split_mem_arrows_splitLift_true {s t v : V} {p : ArrowWalk Q s t} :
     ⟨(v, false), (v, true), SplitHom.split v⟩ ∈ (p.splitLift true).arrows ↔ v ∈ p.vertices := by
@@ -441,8 +451,8 @@ theorem split_mem_arrows_splitLift_true {s t v : V} {p : ArrowWalk Q s t} :
     · exact .inl rfl
     · exact .inr ⟨a, ha, .inr (.inl rfl)⟩
 
-/-- The lift of a walk ending at an entrance traverses the split arrow of `v` exactly when the walk
-visits `v` before its last vertex. -/
+/-- The lift of a walk ending at an entrance traverses the split arrow of {lean}`v` exactly when the
+walk visits {lean}`v` before its last vertex. -/
 @[simp]
 theorem split_mem_arrows_splitLift_false {s t v : V} {p : ArrowWalk Q s t} :
     ⟨(v, false), (v, true), SplitHom.split v⟩ ∈ (p.splitLift false).arrows ↔
@@ -455,9 +465,10 @@ theorem split_mem_arrows_splitLift_false {s t v : V} {p : ArrowWalk Q s t} :
 
 /-! ### Walks starting at an exit -/
 
-/-- The lift of the nonempty walk `p.cons e` from `s` to `x` to a walk in the split network
-starting at the exit of `s`: the lift of `p.cons e` with the split arrow of `s` removed from the
-front. It ends at the entrance of `x` for `b = false` and at the exit of `x` for `b = true`. -/
+/-- The lift of the nonempty walk {name}`Quiver.Path.cons` of $`p` and $`e` from {lean}`s` to
+{lean}`x` to a walk in the split network starting at the exit of {lean}`s`: the lift of this walk
+with the split arrow of {lean}`s` removed from the front. It ends at the entrance of {lean}`x` for
+{lean}`b = false` and at the exit of {lean}`x` for {lean}`b = true`. -/
 def splitLiftExit {s : V} : ∀ {t x : V} (b : Bool), ArrowWalk Q s t → Q t x →
     ArrowWalk (SplitHom Q) (s, true) (x, b)
   | _, _, false, @Quiver.Path.nil _ .(_) .(s), e => (nil _).cons (SplitHom.original e)
@@ -490,8 +501,8 @@ theorem splitLiftExit_true_cons {s t x y : V} (p : ArrowWalk Q s t) (e' : Q t x)
       ((p.splitLiftExit true e').cons (SplitHom.original e)).cons (SplitHom.split y) :=
   (rfl)
 
-/-- The lift of a nonempty walk from the entrance of `s` is the split arrow of `s` followed by its
-lift from the exit of `s`. -/
+/-- The lift of a nonempty walk from the entrance of {lean}`s` is the split arrow of {lean}`s`
+followed by its lift from the exit of {lean}`s`. -/
 theorem splitLift_cons_eq_comp_splitLiftExit {s t x : V} (b : Bool) (p : ArrowWalk Q s t)
     (e : Q t x) :
     (p.cons e).splitLift b =
@@ -510,8 +521,8 @@ theorem splitProj_splitLiftExit {s t x : V} (b : Bool) (p : ArrowWalk Q s t) (e 
   rw [splitLift_cons_eq_comp_splitLiftExit, splitProj_comp] at h
   simpa [comp] using h
 
-/-- A walk in the split network from the exit of `s` whose projection is the nonempty walk
-`p.cons e` is the lift of `p.cons e` from the exit. -/
+/-- A walk in the split network from the exit of {lean}`s` whose projection is the nonempty walk
+{lean}`p.cons e` is the lift of {lean}`p.cons e` from the exit. -/
 theorem eq_splitLiftExit_of_splitProj_eq {s t x : V} {b : Bool}
     {q : ArrowWalk (SplitHom Q) (s, true) (x, b)} {p : ArrowWalk Q s t} {e : Q t x}
     (h : q.splitProj = p.cons e) : q = p.splitLiftExit b e := by
@@ -519,8 +530,8 @@ theorem eq_splitLiftExit_of_splitProj_eq {s t x : V} {b : Bool}
   rw [h, splitLift_cons_eq_comp_splitLiftExit] at hq
   exact ((@Quiver.Path.comp_inj_right _ ⟨SplitHom Q⟩ _ _ _ _ _ _).1 hq).symm
 
-/-- A walk in the split network from the exit of `s` projects to a path exactly when it is a path
-that avoids the entrance of `s`. -/
+/-- A walk in the split network from the exit of {lean}`s` projects to a path exactly when it is a
+path that avoids the entrance of {lean}`s`. -/
 theorem isPath_splitProj_of_exit {s : V} {y : V × Bool} {q : ArrowWalk (SplitHom Q) (s, true) y} :
     q.splitProj.IsPath ↔ q.IsPath ∧ (s, false) ∉ q.vertices := by
   rw [← isPath_splitLift y.2, splitLift_splitProj_of_exit, isPath_def, isPath_def]
@@ -541,8 +552,8 @@ theorem existsUnique_splitProj_eq_of_ne {s t : V} (p : ArrowWalk Q s t) (hst : s
     exact ⟨splitLiftExit false p e, splitProj_splitLiftExit _ _ _,
       fun _ h ↦ eq_splitLiftExit_of_splitProj_eq h⟩
 
-/-- A path from the exit of `s` to the entrance of a different vertex projects to a path.
-Visiting the entrance of `s` would force a second visit to its exit. -/
+/-- A path from the exit of {lean}`s` to the entrance of a different vertex projects to a path.
+Visiting the entrance of {lean}`s` would force a second visit to its exit. -/
 theorem IsPath.splitProj_of_ne {s t : V} {q : ArrowWalk (SplitHom Q) (s, true) (t, false)}
     (hq : q.IsPath) (hst : s ≠ t) : q.splitProj.IsPath := by
   refine isPath_splitProj_of_exit.2 ⟨hq, fun h ↦ ?_⟩
@@ -563,8 +574,8 @@ theorem IsPath.splitProj_of_ne {s t : V} {q : ArrowWalk (SplitHom Q) (s, true) (
     exact List.mem_append_left _ (mem_vertices_splitLift_true.2
       (@Quiver.Path.start_mem_vertices V ⟨Q⟩ _ _ w))
 
-/-- The lift from the exit of a walk `p.cons e` has `2 * p.length + 1` arrows when it ends at an
-entrance and `2 * p.length + 2` arrows when it ends at an exit. -/
+/-- The lift from the exit of a walk {lean}`p.cons e` has {lean}`2 * p.length + 1` arrows when it
+ends at an entrance and {lean}`2 * p.length + 2` arrows when it ends at an exit. -/
 @[simp]
 theorem length_splitLiftExit {s t x : V} (b : Bool) (p : ArrowWalk Q s t) (e : Q t x) :
     (p.splitLiftExit b e).length = 2 * p.length + 1 + b.toNat := by
@@ -574,15 +585,15 @@ theorem length_splitLiftExit {s t x : V} (b : Bool) (p : ArrowWalk Q s t) (e : Q
   simp only [length] at h ⊢
   omega
 
-/-- One more than the length of a walk in the split network from the exit of `s` is twice the
+/-- One more than the length of a walk in the split network from the exit of {lean}`s` is twice the
 length of its projection, plus one when the walk ends at an exit. -/
 theorem length_splitProj_of_exit {s : V} {y : V × Bool} (q : ArrowWalk (SplitHom Q) (s, true) y) :
     2 * q.splitProj.length + y.2.toNat = q.length + 1 := by
   rw [← length_splitLift, splitLift_splitProj_of_exit]
   simp [comp, add_comm]
 
-/-- The arrows traversed by a walk in the split network from the exit of `s` to an exit: for each
-arrow of its projection, that arrow and the split arrow of its target. -/
+/-- The arrows traversed by a walk in the split network from the exit of {lean}`s` to an exit: for
+each arrow of its projection, that arrow and the split arrow of its target. -/
 theorem arrows_eq_flatMap_arrows_splitProj {s t : V}
     (q : ArrowWalk (SplitHom Q) (s, true) (t, true)) :
     q.arrows = q.splitProj.arrows.flatMap fun a ↦
@@ -591,9 +602,9 @@ theorem arrows_eq_flatMap_arrows_splitProj {s t : V}
   rw [arrows_splitLift_true, arrows_comp] at h
   simpa using h.symm
 
-/-- The arrows traversed by a walk in the split network from the exit of `s` to an entrance,
-preceded by the split arrow of `s`: for each arrow of its projection, the split arrow of its source
-followed by that arrow. -/
+/-- The arrows traversed by a walk in the split network from the exit of {lean}`s` to an entrance,
+preceded by the split arrow of {lean}`s`: for each arrow of its projection, the split arrow of its
+source followed by that arrow. -/
 theorem split_cons_arrows_eq_flatMap_arrows_splitProj {s t : V}
     (q : ArrowWalk (SplitHom Q) (s, true) (t, false)) :
     ⟨_, _, SplitHom.split s⟩ :: q.arrows = q.splitProj.arrows.flatMap fun a ↦
@@ -602,8 +613,8 @@ theorem split_cons_arrows_eq_flatMap_arrows_splitProj {s t : V}
   rw [arrows_splitLift_false, arrows_comp] at h
   simpa using h.symm
 
-/-- A walk in the split network from the exit of `s` traverses an original arrow exactly when its
-projection traverses it. -/
+/-- A walk in the split network from the exit of {lean}`s` traverses an original arrow exactly when
+its projection traverses it. -/
 @[simp]
 theorem original_mem_arrows_of_exit {s v w : V} {y : V × Bool}
     {q : ArrowWalk (SplitHom Q) (s, true) y} {e : Q v w} :
@@ -612,8 +623,8 @@ theorem original_mem_arrows_of_exit {s v w : V} {y : V × Bool}
     arrows_comp]
   simp
 
-/-- A walk in the split network from the exit of `s` to an exit traverses the split arrow of `v`
-exactly when its projection visits `v` after its first vertex. -/
+/-- A walk in the split network from the exit of {lean}`s` to an exit traverses the split arrow of
+{lean}`v` exactly when its projection visits {lean}`v` after its first vertex. -/
 @[simp]
 theorem split_mem_arrows_of_exit_true {s t v : V} {q : ArrowWalk (SplitHom Q) (s, true) (t, true)} :
     ⟨(v, false), (v, true), SplitHom.split v⟩ ∈ q.arrows ↔ v ∈ q.splitProj.vertices.tail := by
@@ -627,8 +638,9 @@ theorem split_mem_arrows_of_exit_true {s t v : V} {q : ArrowWalk (SplitHom Q) (s
   · rintro ⟨a, ha, rfl⟩
     exact ⟨a, ha, .inr rfl⟩
 
-/-- A walk in the split network from the exit of `s` to an entrance traverses the split arrow of
-`v` exactly when its projection visits `v` strictly between its first and last vertices. -/
+/-- A walk in the split network from the exit of {lean}`s` to an entrance traverses the split arrow
+of {lean}`v` exactly when its projection visits {lean}`v` strictly between its first and last
+vertices. -/
 @[simp]
 theorem split_mem_arrows_of_exit_false {s t v : V}
     {q : ArrowWalk (SplitHom Q) (s, true) (t, false)} :
@@ -663,9 +675,10 @@ namespace SplitHom
 
 variable {Q} {K : Type w}
 
-/-- The assignment on the split network with the value `f e` on each original arrow `e` and the
-value `φ v` on the split arrow of each vertex `v`. With capacities `cap` on the original arrows and
-`c v` on the split arrow of `v`, the split capacities are `assignment cap c`. -/
+/-- The assignment on the split network with the value $`f(e)` on each original arrow $`e` and the
+value $`\varphi v` on the split arrow of each vertex $`v`. With capacities $`\operatorname{cap}` on
+the original arrows and $`c(v)` on the split arrow of $`v`, the split capacities are
+{name}`TauCeti.SplitHom.assignment` of $`\operatorname{cap}` and $`c`. -/
 def assignment (f : Assignment Q K) (φ : V → K) : Assignment (SplitHom Q) K
   | (_, true), (_, false), e => f e
   | (v, false), (_, true), _ => φ v
@@ -781,9 +794,9 @@ theorem le_iff_original_split [LE K] {g g' : Assignment (SplitHom Q) K} :
       assignment_le_assignment_iff]
   simp only [Pi.le_def, originalAssignment_apply]
 
-/-- The split network: zero lower bounds, the capacity `cap e` on each original arrow `e` and the
-capacity `c v` on the split arrow of each vertex `v`. The body is exposed because the dependent
-arrow family occurs in the types of the projection lemmas below. -/
+/-- The split network: zero lower bounds, the capacity $`\operatorname{cap}(e)` on each original
+arrow $`e` and the capacity $`c(v)` on the split arrow of each vertex $`v`. The body is exposed
+because the dependent arrow family occurs in the types of the projection lemmas below. -/
 @[expose]
 def network [Zero K] [LE K] (cap : Assignment Q K) (hcap : ∀ {v w} (e : Q v w), 0 ≤ cap e)
     (c : V → K) (hc : ∀ v, 0 ≤ c v) : Network K (V × Bool) :=
@@ -819,9 +832,9 @@ section Excess
 
 variable [AddCommGroup K] [Fintype V] [DecidableEq V] (g : Assignment (SplitHom Q) K) (v : V)
 
-/-- The only arrow from the entrance of `v` to an exit, and the only arrow from an entrance to the
-exit of `v`, is the split arrow of `v`. So the value of a split assignment on the arrows leaving an
-entrance, or entering an exit, is its value on the split arrow. -/
+/-- The only arrow from the entrance of {lean}`v` to an exit, and the only arrow from an entrance to
+the exit of {lean}`v`, is the split arrow of {lean}`v`. So the value of a split assignment on the
+arrows leaving an entrance, or entering an exit, is its value on the split arrow. -/
 private theorem sum_sum_split (v : V) :
     (∑ w, ∑ e : SplitHom Q (v, false) (w, true), g e = g (split v)) ∧
       ∑ w, ∑ e : SplitHom Q (w, false) (v, true), g e = g (split v) := by
@@ -834,15 +847,16 @@ private theorem sum_sum_split (v : V) :
 variable [∀ v w, Fintype (Q v w)]
 
 omit [Fintype V] in
-/-- The arrows from an exit to an entrance are the original arrows, and the `Fintype` instance of
-the split arrow family is that of `Q` on them, so their sums are the sums of the original part. -/
+/-- The arrows from an exit to an entrance are the original arrows, and the {name}`Fintype` instance
+of the split arrow family is that of {lean}`Q` on them, so their sums are the sums of the original
+part. -/
 private theorem sum_original (x y : V) :
     ∑ e ∈ @univ _ (instFintype Q (x, true) (y, false)), g e =
       ∑ e : Q x y, originalAssignment g e :=
   (rfl)
 
-/-- The excess of a split assignment at the entrance `(v, false)` is the value entering `v` along
-original arrows minus the value on the split arrow of `v`. -/
+/-- The excess of a split assignment at the entrance {lean}`(v, false)` is the value entering
+{lean}`v` along original arrows minus the value on the split arrow of {lean}`v`. -/
 theorem excessAt_entrance :
     excessAt g (v, false) = arrowSum (originalAssignment g) univ {v} - g (split v) := by
   rw [excessAt_def, Fintype.sum_prod_type, Fintype.sum_prod_type]
@@ -850,8 +864,8 @@ theorem excessAt_entrance :
     arrowSum_def, sum_singleton]
   rw [sum_congr rfl fun x _ ↦ sum_original g x v]
 
-/-- The excess of a split assignment at the exit `(v, true)` is the value on the split arrow of
-`v` minus the value leaving `v` along original arrows. -/
+/-- The excess of a split assignment at the exit {lean}`(v, true)` is the value on the split arrow
+of {lean}`v` minus the value leaving {lean}`v` along original arrows. -/
 theorem excessAt_exit :
     excessAt g (v, true) = g (split v) - arrowSum (originalAssignment g) {v} univ := by
   rw [excessAt_def, Fintype.sum_prod_type, Fintype.sum_prod_type]
@@ -859,24 +873,24 @@ theorem excessAt_exit :
     arrowSum_def, sum_singleton]
   rw [sum_congr rfl fun x _ ↦ sum_original g v x]
 
-/-- The excess of the original part of a split assignment at `v` is the sum of its excesses at
-the entrance and at the exit of `v`. -/
+/-- The excess of the original part of a split assignment at {lean}`v` is the sum of its excesses at
+the entrance and at the exit of {lean}`v`. -/
 theorem excessAt_originalAssignment :
     excessAt (originalAssignment g) v = excessAt g (v, false) + excessAt g (v, true) := by
   rw [excessAt_entrance, excessAt_exit, excessAt_eq_arrowSum_sub]
   abel
 
-/-- A split assignment is conserved at both copies of `v` exactly when the value entering `v` along
-original arrows, the value on the split arrow of `v` and the value leaving `v` along original
-arrows agree. -/
+/-- A split assignment is conserved at both copies of {lean}`v` exactly when the value entering
+{lean}`v` along original arrows, the value on the split arrow of {lean}`v` and the value leaving
+{lean}`v` along original arrows agree. -/
 theorem excessAt_entrance_eq_zero_and_excessAt_exit_eq_zero_iff :
     excessAt g (v, false) = 0 ∧ excessAt g (v, true) = 0 ↔
       arrowSum (originalAssignment g) univ {v} = g (split v) ∧
         g (split v) = arrowSum (originalAssignment g) {v} univ := by
   rw [excessAt_entrance, excessAt_exit, sub_eq_zero, sub_eq_zero]
 
-/-- Conservation of a split assignment at both copies of `v` implies conservation of its original
-part at `v`. -/
+/-- Conservation of a split assignment at both copies of {lean}`v` implies conservation of its
+original part at {lean}`v`. -/
 theorem excessAt_originalAssignment_eq_zero {g : Assignment (SplitHom Q) K} {v : V}
     (h₀ : excessAt g (v, false) = 0) (h₁ : excessAt g (v, true) = 0) :
     excessAt (originalAssignment g) v = 0 := by
@@ -884,16 +898,17 @@ theorem excessAt_originalAssignment_eq_zero {g : Assignment (SplitHom Q) K} {v :
 
 variable [LE K] {c : K} {g}
 
-/-- **Vertex capacities.** If a split assignment has value at most `c` on the split arrow of `v`
-and is conserved at the entrance of `v`, then the total value entering `v` along original arrows is
-at most `c`. -/
+/-- *Vertex capacities.* If a split assignment has value at most {lean}`c` on the split arrow of
+{lean}`v` and is conserved at the entrance of {lean}`v`, then the total value entering {lean}`v`
+along original arrows is at most {lean}`c`. -/
 theorem arrowSum_originalAssignment_univ_singleton_le (hg : g (split v) ≤ c)
     (h : excessAt g (v, false) = 0) : arrowSum (originalAssignment g) univ {v} ≤ c := by
   rw [excessAt_entrance, sub_eq_zero] at h
   exact h ▸ hg
 
-/-- If a split assignment has value at most `c` on the split arrow of `v` and is conserved at the
-exit of `v`, then the total value leaving `v` along original arrows is at most `c`. -/
+/-- If a split assignment has value at most {lean}`c` on the split arrow of {lean}`v` and is
+conserved at the exit of {lean}`v`, then the total value leaving {lean}`v` along original arrows is
+at most {lean}`c`. -/
 theorem arrowSum_originalAssignment_singleton_univ_le (hg : g (split v) ≤ c)
     (h : excessAt g (v, true) = 0) : arrowSum (originalAssignment g) {v} univ ≤ c := by
   rw [excessAt_exit, sub_eq_zero, eq_comm] at h
@@ -905,8 +920,8 @@ section Cut
 
 variable [Fintype V] [DecidableEq V] (S : Finset (V × Bool))
 
-/-- The vertices whose split arrows leave the vertex set `S` of the split network: those whose
-entrance lies in `S` and whose exit does not. -/
+/-- The vertices whose split arrows leave the vertex set {lean}`S` of the split network: those whose
+entrance lies in {lean}`S` and whose exit does not. -/
 def cutVertices : Finset V :=
   {v | (v, false) ∈ S ∧ (v, true) ∉ S}
 
@@ -916,8 +931,9 @@ theorem mem_cutVertices {v : V} : v ∈ cutVertices S ↔ (v, false) ∈ S ∧ (
 
 variable (Q) [∀ v w, Fintype (Q v w)]
 
-/-- The original arrows leaving the vertex set `S` of the split network, each recorded with its
-endpoints: the arrows from a vertex whose exit lies in `S` to a vertex whose entrance does not. -/
+/-- The original arrows leaving the vertex set {lean}`S` of the split network, each recorded with
+its endpoints: the arrows from a vertex whose exit lies in {lean}`S` to a vertex whose entrance does
+not. -/
 def cutArrows : Finset (Σ v w, Q v w) :=
   {a | (a.1, true) ∈ S ∧ (a.2.1, false) ∉ S}
 
@@ -928,9 +944,9 @@ theorem mem_cutArrows {a : Σ v w, Q v w} :
 
 variable {Q}
 
-/-- **Cuts of the split network.** The total value of a split assignment on the arrows leaving a
-vertex set `S` is its value on the split arrows leaving `S` plus its value on the original arrows
-leaving `S`. -/
+/-- *Cuts of the split network.* The total value of a split assignment on the arrows leaving a
+vertex set {lean}`S` is its value on the split arrows leaving {lean}`S` plus its value on the
+original arrows leaving {lean}`S`. -/
 theorem arrowSum_assignment_compl [AddCommMonoid K] (f : Assignment Q K) (φ : V → K) :
     arrowSum (assignment f φ) S Sᶜ =
       ∑ v ∈ cutVertices S, φ v + ∑ a ∈ cutArrows Q S, f a.2.2 := by

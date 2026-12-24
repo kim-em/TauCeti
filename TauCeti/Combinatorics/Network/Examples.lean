@@ -16,33 +16,36 @@ import TauCeti.Combinatorics.Network.Coefficients
 import TauCeti.Combinatorics.Network.Cycle.Adjustment
 public import TauCeti.Combinatorics.Network.ShortestAugmentation
 
+set_option doc.verso true
+
 /-!
 # Examples of bounded assignments and flows
 
-Take two vertices `false` and `true`, with one arrow for each ordered pair, including the two
-loops, lower bound `-2` and upper bound `1` on every arrow. The integral assignment with value
-`-1` on the arrow from `false` to `true` and zero elsewhere is a bounded `false`–`true` assignment
-of negative value `-1`; conservation is vacuous because both vertices are terminals. Casting its
-coefficients from `ℤ` to `ℝ` gives a real bounded assignment for the cast bounds, of value `-1`.
+Take two vertices {name}`false` and {name}`true`, with one arrow for each ordered pair, including
+the two loops, lower bound $`-2` and upper bound $`1` on every arrow. The integral assignment with
+value $`-1` on the arrow from {name}`false` to {name}`true` and zero elsewhere is a bounded
+{name}`false`–{name}`true` assignment of negative value $`-1`; conservation is vacuous because both
+vertices are terminals. Casting its coefficients from $`\mathbb{Z}` to $`\mathbb{R}` gives a real
+bounded assignment for the cast bounds, of value $`-1`.
 
-Take four vertices `s = 0`, `a = 1`, `b = 2` and `t = 3`, with one arrow for each ordered pair. The
-unit flows along `s → a → b → t` and `s → b → a → t` add up to an `s`–`t` flow of value `2` that
-these two paths decompose without any cycle, although its arrows of positive value contain the
-cycle `a → b → a`. The unit flows along `s → a → t` and `s → b → t` add up to an acyclic flow of
-the same value below it.
+Take four vertices $`s = 0`, $`a = 1`, $`b = 2` and $`t = 3`, with one arrow for each ordered pair.
+The unit flows along $`s \to a \to b \to t` and $`s \to b \to a \to t` add up to an $`s`–$`t` flow
+of value $`2` that these two paths decompose without any cycle, although its arrows of positive
+value contain the cycle $`a \to b \to a`. The unit flows along $`s \to a \to t` and $`s \to b \to t`
+add up to an acyclic flow of the same value below it.
 
-Take two vertices `false` and `true` again, now with two parallel arrows `false` and `true` for
-each ordered pair, bounds `0` and `1`, and the unit assignments `f` and `g` on the two parallel
-arrows from `false` to `true`. They have the same excess, and the residual cycle adjustments of
-their residual difference lead from `f` to `g` through feasible assignments of that excess. The
-residual difference from `f` to zero is a residual assignment of nonzero excess, computed directly
-at both vertices, which cancels the excess of `f`.
+Take two vertices {name}`false` and {name}`true` again, now with two parallel arrows {name}`false`
+and {name}`true` for each ordered pair, bounds $`0` and $`1`, and the unit assignments $`f` and $`g`
+on the two parallel arrows from {name}`false` to {name}`true`. They have the same excess, and the
+residual cycle adjustments of their residual difference lead from $`f` to $`g` through feasible
+assignments of that excess. The residual difference from $`f` to zero is a residual assignment of
+nonzero excess, computed directly at both vertices, which cancels the excess of $`f`.
 
-Finally, on the four-vertex network with outer capacities `(1, 0)` and cross capacity `(0, 1)` in
-the lexicographically ordered group `ℤ ×ₗ ℤ`, alternating between the two three-arrow residual
+Finally, on the four-vertex network with outer capacities $`(1, 0)` and cross capacity $`(0, 1)` in
+the lexicographically ordered group {lean}`ℤ ×ₗ ℤ`, alternating between the two three-arrow residual
 paths gives an infinite sequence of full-bottleneck augmentations. After every two steps the four
-outer arrows carry `(0, m)` and the cross arrow carries zero, so the value is `(0, 2m)`. The two
-shortest paths instead augment by `(1, 0)` and reach the maximum value `(2, 0)` in two steps. This
+outer arrows carry $`(0, m)` and the cross arrow carries zero, so the value is $`(0, 2m)`. The two
+shortest paths instead augment by $`(1, 0)` and reach the maximum value $`(2, 0)` in two steps. This
 shows why arbitrary augmenting paths need not terminate over general ordered coefficient groups.
 -/
 
@@ -61,7 +64,7 @@ def lexPair (a b : ℤ) : LexIntPair :=
   toLex (a, b)
 
 /-- The capacities of the nonterminating augmentation example. The four outer arrows have
-capacity `(1, 0)`, the arrow `1 → 2` has capacity `(0, 1)`, and all other arrows have capacity
+capacity $`(1, 0)`, the arrow $`1 \to 2` has capacity $`(0, 1)`, and all other arrows have capacity
 zero. -/
 def capacity : Assignment (fun _ _ : Fin 4 ↦ Unit) LexIntPair :=
   fun x y _ ↦
@@ -78,7 +81,7 @@ theorem capacity_apply (x y : Fin 4) (e : Unit) :
       else if x = 1 ∧ y = 2 then lexPair 0 1 else 0 := by
   rw [capacity]
 
-/-- After `2m` alternating augmentations, every outer arrow carries `(0, m)` and the cross arrow
+/-- After $`2m` alternating augmentations, every outer arrow carries $`(0, m)` and the cross arrow
 carries zero. -/
 def evenAssignment (m : ℕ) :
     Assignment (fun _ _ : Fin 4 ↦ Unit) LexIntPair :=
@@ -96,8 +99,8 @@ theorem evenAssignment_apply (m : ℕ) (x y : Fin 4) (e : Unit) :
       else 0 := by
   rw [evenAssignment]
 
-/-- After `2m + 1` alternating augmentations, the first path's outer arrows carry `(0, m + 1)`,
-the other two outer arrows carry `(0, m)`, and the cross arrow carries `(0, 1)`. -/
+/-- After $`2m + 1` alternating augmentations, the first path's outer arrows carry $`(0, m + 1)`,
+the other two outer arrows carry $`(0, m)`, and the cross arrow carries $`(0, 1)`. -/
 def oddAssignment (m : ℕ) :
     Assignment (fun _ _ : Fin 4 ↦ Unit) LexIntPair :=
   fun x y _ ↦
@@ -131,7 +134,7 @@ theorem lexPair_sub (a b c d : ℤ) :
     lexPair a b - lexPair c d = lexPair (a - c) (b - d) := by
   unfold lexPair; rfl
 
-/-- The pair `(0, 0)` is zero in the lexicographic coefficient group. -/
+/-- The pair $`(0, 0)` is zero in the lexicographic coefficient group. -/
 @[simp]
 theorem lexPair_zero : lexPair 0 0 = 0 := by
   unfold lexPair; rfl
@@ -191,7 +194,7 @@ theorem capacity_nonneg : 0 ≤ capacity := by
   fin_cases x <;> fin_cases y <;>
     simp [capacity, lexPair_nonneg_of_nonneg]
 
-/-- The feasible flow after an even number `2m` of alternating augmentations. -/
+/-- The feasible flow after an even number $`2m` of alternating augmentations. -/
 def evenFlow (m : ℕ) : Flow capacity (0 : Fin 4) 3 where
   toFun := evenAssignment m
   mem_Icc := ⟨evenAssignment_nonneg m, evenAssignment_le_capacity m⟩
@@ -208,7 +211,7 @@ def evenFlow (m : ℕ) : Flow capacity (0 : Fin 4) 3 where
 theorem evenFlow_toFun (m : ℕ) : (evenFlow m).toFun = evenAssignment m := by
   rw [evenFlow]
 
-/-- The feasible flow after an odd number `2m + 1` of alternating augmentations. -/
+/-- The feasible flow after an odd number $`2m + 1` of alternating augmentations. -/
 def oddFlow (m : ℕ) : Flow capacity (0 : Fin 4) 3 where
   toFun := oddAssignment m
   mem_Icc := ⟨oddAssignment_nonneg m, oddAssignment_le_capacity m⟩
@@ -225,61 +228,61 @@ def oddFlow (m : ℕ) : Flow capacity (0 : Fin 4) 3 where
 theorem oddFlow_toFun (m : ℕ) : (oddFlow m).toFun = oddAssignment m := by
   rw [oddFlow]
 
-/-- The residual path `0 → 1 → 2 → 3`, using the forward copy of the cross arrow. -/
+/-- The residual path $`0 \to 1 \to 2 \to 3`, using the forward copy of the cross arrow. -/
 def forwardPath :
     ArrowWalk (ResidualHom (fun _ _ : Fin 4 ↦ Unit)) 0 3 :=
   (((ArrowWalk.nil (Q := ResidualHom (fun _ _ : Fin 4 ↦ Unit)) 0).cons
     (x := 1) (Sum.inl ())).cons (x := 2) (Sum.inl ())).cons
     (x := 3) (Sum.inl ())
 
-/-- The residual path `0 → 2 → 1 → 3`, using the reverse copy of the cross arrow. -/
+/-- The residual path $`0 \to 2 \to 1 \to 3`, using the reverse copy of the cross arrow. -/
 def reversePath :
     ArrowWalk (ResidualHom (fun _ _ : Fin 4 ↦ Unit)) 0 3 :=
   (((ArrowWalk.nil (Q := ResidualHom (fun _ _ : Fin 4 ↦ Unit)) 0).cons
     (x := 2) (Sum.inl ())).cons (x := 1) (Sum.inr ())).cons
     (x := 3) (Sum.inl ())
 
-/-- The residual arrows traversed by `forwardPath`. -/
+/-- The residual arrows traversed by {name}`forwardPath`. -/
 @[simp]
 theorem forwardPath_arrows :
     forwardPath.arrows =
       [⟨0, 1, Sum.inl ()⟩, ⟨1, 2, Sum.inl ()⟩, ⟨2, 3, Sum.inl ()⟩] := by
   simp [forwardPath, ArrowWalk.arrows_cons]
 
-/-- The path `forwardPath` has three arrows. -/
+/-- The path {name}`forwardPath` has three arrows. -/
 @[simp]
 theorem forwardPath_length : forwardPath.length = 3 := by
   simp [forwardPath, ArrowWalk.length]
 
-/-- The residual arrows traversed by `reversePath`. -/
+/-- The residual arrows traversed by {name}`reversePath`. -/
 @[simp]
 theorem reversePath_arrows :
     reversePath.arrows =
       [⟨0, 2, Sum.inl ()⟩, ⟨2, 1, Sum.inr ()⟩, ⟨1, 3, Sum.inl ()⟩] := by
   simp [reversePath, ArrowWalk.arrows_cons]
 
-/-- The path `reversePath` has three arrows. -/
+/-- The path {name}`reversePath` has three arrows. -/
 @[simp]
 theorem reversePath_length : reversePath.length = 3 := by
   simp [reversePath, ArrowWalk.length]
 
-/-- The residual path `0 → 1 → 2 → 3` uses no residual arrow twice. -/
+/-- The residual path $`0 \to 1 \to 2 \to 3` uses no residual arrow twice. -/
 theorem forwardPath_nodup : forwardPath.arrows.Nodup := by
   simp [forwardPath, ArrowWalk.arrows_cons]
 
-/-- The residual path `0 → 1 → 2 → 3` is nonempty. -/
+/-- The residual path $`0 \to 1 \to 2 \to 3` is nonempty. -/
 theorem forwardPath_nonempty : forwardPath.arrows ≠ [] := by
   simp [forwardPath, ArrowWalk.arrows_cons]
 
-/-- The residual path `0 → 2 → 1 → 3` uses no residual arrow twice. -/
+/-- The residual path $`0 \to 2 \to 1 \to 3` uses no residual arrow twice. -/
 theorem reversePath_nodup : reversePath.arrows.Nodup := by
   simp [reversePath, ArrowWalk.arrows_cons]
 
-/-- The residual path `0 → 2 → 1 → 3` is nonempty. -/
+/-- The residual path $`0 \to 2 \to 1 \to 3` is nonempty. -/
 theorem reversePath_nonempty : reversePath.arrows ≠ [] := by
   simp [reversePath, ArrowWalk.arrows_cons]
 
-/-- Every arrow of `0 → 1 → 2 → 3` has positive residual capacity in the even state. -/
+/-- Every arrow of $`0 \to 1 \to 2 \to 3` has positive residual capacity in the even state. -/
 theorem forwardPath_positive (m : ℕ) :
     ∀ a ∈ forwardPath.arrows,
       0 < residualCapacity 0 capacity (evenFlow m).toFun a.2.2 := by
@@ -291,7 +294,7 @@ theorem forwardPath_positive (m : ℕ) :
   · simp [capacity, evenFlow, evenAssignment]
   · simp [capacity, evenFlow, evenAssignment, lexPair, Prod.Lex.toLex_lt_toLex]
 
-/-- Every arrow of `0 → 2 → 1 → 3` has positive residual capacity in the odd state. -/
+/-- Every arrow of $`0 \to 2 \to 1 \to 3` has positive residual capacity in the odd state. -/
 theorem reversePath_positive (m : ℕ) :
     ∀ a ∈ reversePath.arrows,
       0 < residualCapacity 0 capacity (oddFlow m).toFun a.2.2 := by
@@ -303,7 +306,7 @@ theorem reversePath_positive (m : ℕ) :
   · simp [oddFlow, oddAssignment]
   · simp [capacity, oddFlow, oddAssignment, lexPair, Prod.Lex.toLex_lt_toLex]
 
-/-- In the even state, the path `0 → 1 → 2 → 3` has bottleneck `(0, 1)`. -/
+/-- In the even state, the path $`0 \to 1 \to 2 \to 3` has bottleneck $`(0, 1)`. -/
 theorem forwardPath_bottleneck (m : ℕ) :
     forwardPath.bottleneck (residualCapacity 0 capacity (evenFlow m).toFun)
       forwardPath_nonempty = lexPair 0 1 := by
@@ -322,7 +325,7 @@ theorem forwardPath_bottleneck (m : ℕ) :
     rcases ha with (rfl | rfl) | rfl
     all_goals simp [capacity, evenFlow, evenAssignment]
 
-/-- In the odd state, the path `0 → 2 → 1 → 3` has bottleneck `(0, 1)`. -/
+/-- In the odd state, the path $`0 \to 2 \to 1 \to 3` has bottleneck $`(0, 1)`. -/
 theorem reversePath_bottleneck (m : ℕ) :
     reversePath.bottleneck (residualCapacity 0 capacity (oddFlow m).toFun)
       reversePath_nonempty = lexPair 0 1 := by
@@ -341,7 +344,7 @@ theorem reversePath_bottleneck (m : ℕ) :
     rcases ha with (rfl | rfl) | rfl
     all_goals simp [capacity, oddFlow, oddAssignment]
 
-/-- Augmenting the even state along `0 → 1 → 2 → 3` gives the following odd state. -/
+/-- Augmenting the even state along $`0 \to 1 \to 2 \to 3` gives the following odd state. -/
 theorem evenFlow_augmentsTo_oddFlow (m : ℕ) :
     (evenFlow m).AugmentsTo (oddFlow m) := by
   rw [Flow.augmentsTo_iff]
@@ -352,7 +355,7 @@ theorem evenFlow_augmentsTo_oddFlow (m : ℕ) :
   fin_cases x <;> fin_cases y <;>
     simp [forwardPath, oddFlow, oddAssignment, evenFlow, evenAssignment, Assignment.single_apply]
 
-/-- Augmenting the odd state along `0 → 2 → 1 → 3` gives the next even state. -/
+/-- Augmenting the odd state along $`0 \to 2 \to 1 \to 3` gives the next even state. -/
 theorem oddFlow_augmentsTo_evenFlow (m : ℕ) :
     (oddFlow m).AugmentsTo (evenFlow (m + 1)) := by
   rw [Flow.augmentsTo_iff]
@@ -363,7 +366,7 @@ theorem oddFlow_augmentsTo_evenFlow (m : ℕ) :
   fin_cases x <;> fin_cases y <;>
     simp [reversePath, oddFlow, oddAssignment, evenFlow, evenAssignment, Assignment.single_apply]
 
-/-- The even state has value `(0, 2m)`. -/
+/-- The even state has value $`(0, 2m)`. -/
 @[simp]
 theorem evenFlow_val (m : ℕ) : (evenFlow m).val = lexPair 0 (2 * m) := by
   simp [BoundedFlow.val_def, excessAt_def, evenFlow, evenAssignment, Fin.sum_univ_four,
@@ -371,7 +374,7 @@ theorem evenFlow_val (m : ℕ) : (evenFlow m).val = lexPair 0 (2 * m) := by
   congr 1
   omega
 
-/-- The odd state has value `(0, 2m + 1)`. -/
+/-- The odd state has value $`(0, 2m + 1)`. -/
 @[simp]
 theorem oddFlow_val (m : ℕ) : (oddFlow m).val = lexPair 0 (2 * m + 1) := by
   simp [BoundedFlow.val_def, excessAt_def, oddFlow, oddAssignment, Fin.sum_univ_four,
@@ -379,23 +382,24 @@ theorem oddFlow_val (m : ℕ) : (oddFlow m).val = lexPair 0 (2 * m + 1) := by
   congr 1
   omega
 
-/-- The flow after `n` steps of the alternating augmentation sequence. -/
+/-- The flow after {lean}`n` steps of the alternating augmentation sequence. -/
 def alternatingFlow (n : ℕ) : Flow capacity 0 3 :=
   if Even n then evenFlow (n / 2) else oddFlow (n / 2)
 
-/-- The even-indexed terms of `alternatingFlow`. -/
+/-- The even-indexed terms of {name}`alternatingFlow`. -/
 @[simp]
 theorem alternatingFlow_even (m : ℕ) : alternatingFlow (2 * m) = evenFlow m := by
   simp [alternatingFlow]
 
-/-- The odd-indexed terms of `alternatingFlow`. -/
+/-- The odd-indexed terms of {name}`alternatingFlow`. -/
 @[simp]
 theorem alternatingFlow_odd (m : ℕ) : alternatingFlow (2 * m + 1) = oddFlow m := by
   simp [alternatingFlow]
   congr 1
   omega
 
-/-- Every consecutive pair in `alternatingFlow` is related by a full-bottleneck augmentation. -/
+/-- Every consecutive pair in {name}`alternatingFlow` is related by a full-bottleneck augmentation.
+-/
 theorem alternatingFlow_augmentsTo_succ (n : ℕ) :
     (alternatingFlow n).AugmentsTo (alternatingFlow (n + 1)) := by
   obtain ⟨m, rfl | rfl⟩ := Nat.even_or_odd' n
@@ -405,8 +409,8 @@ theorem alternatingFlow_augmentsTo_succ (n : ℕ) :
       alternatingFlow_even]
     exact oddFlow_augmentsTo_evenFlow m
 
-/-- The alternating sequence starts at zero, augments at every step, and has value `(0, 2m)`
-after `2m` steps. In particular, full-bottleneck augmentation need not terminate. -/
+/-- The alternating sequence starts at zero, augments at every step, and has value $`(0, 2m)`
+after $`2m` steps. In particular, full-bottleneck augmentation need not terminate. -/
 theorem exists_infinite_augmentation_sequence :
     ∃ f : ℕ → Flow capacity 0 3,
       f 0 = Flow.zero capacity_nonneg ∧
@@ -420,7 +424,7 @@ theorem exists_infinite_augmentation_sequence :
   · rw [alternatingFlow_even]
     exact ⟨rfl, evenFlow_val m⟩
 
-/-- The assignment after augmenting along the shortest path `0 → 1 → 3`. -/
+/-- The assignment after augmenting along the shortest path $`0 \to 1 \to 3`. -/
 def firstShortestAssignment : Assignment (fun _ _ : Fin 4 ↦ Unit) LexIntPair :=
   fun x y _ ↦ if (x = 0 ∧ y = 1) ∨ (x = 1 ∧ y = 3) then lexPair 1 0 else 0
 
@@ -496,49 +500,49 @@ def maximumFlow : Flow capacity 0 3 where
 theorem maximumFlow_toFun : maximumFlow.toFun = maximumAssignment := by
   rw [maximumFlow]
 
-/-- The residual path `0 → 1 → 3`, the first shortest augmenting path from zero. -/
+/-- The residual path $`0 \to 1 \to 3`, the first shortest augmenting path from zero. -/
 def firstShortestPath :
     ArrowWalk (ResidualHom (fun _ _ : Fin 4 ↦ Unit)) 0 3 :=
   ((ArrowWalk.nil (Q := ResidualHom (fun _ _ : Fin 4 ↦ Unit)) 0).cons
     (x := 1) (Sum.inl ())).cons (x := 3) (Sum.inl ())
 
-/-- The residual path `0 → 2 → 3`, the second shortest augmenting path. -/
+/-- The residual path $`0 \to 2 \to 3`, the second shortest augmenting path. -/
 def secondShortestPath :
     ArrowWalk (ResidualHom (fun _ _ : Fin 4 ↦ Unit)) 0 3 :=
   ((ArrowWalk.nil (Q := ResidualHom (fun _ _ : Fin 4 ↦ Unit)) 0).cons
     (x := 2) (Sum.inl ())).cons (x := 3) (Sum.inl ())
 
-/-- The residual arrows traversed by `firstShortestPath`. -/
+/-- The residual arrows traversed by {name}`firstShortestPath`. -/
 @[simp]
 theorem firstShortestPath_arrows :
     firstShortestPath.arrows = [⟨0, 1, Sum.inl ()⟩, ⟨1, 3, Sum.inl ()⟩] := by
   simp [firstShortestPath, ArrowWalk.arrows_cons]
 
-/-- The path `firstShortestPath` has two arrows. -/
+/-- The path {name}`firstShortestPath` has two arrows. -/
 @[simp]
 theorem firstShortestPath_length : firstShortestPath.length = 2 := by
   simp [firstShortestPath, ArrowWalk.length]
 
-/-- The residual arrows traversed by `secondShortestPath`. -/
+/-- The residual arrows traversed by {name}`secondShortestPath`. -/
 @[simp]
 theorem secondShortestPath_arrows :
     secondShortestPath.arrows = [⟨0, 2, Sum.inl ()⟩, ⟨2, 3, Sum.inl ()⟩] := by
   simp [secondShortestPath, ArrowWalk.arrows_cons]
 
-/-- The path `secondShortestPath` has two arrows. -/
+/-- The path {name}`secondShortestPath` has two arrows. -/
 @[simp]
 theorem secondShortestPath_length : secondShortestPath.length = 2 := by
   simp [secondShortestPath, ArrowWalk.length]
 
-/-- The residual path `0 → 1 → 3` is nonempty. -/
+/-- The residual path $`0 \to 1 \to 3` is nonempty. -/
 theorem firstShortestPath_nonempty : firstShortestPath.arrows ≠ [] := by
   simp [firstShortestPath, ArrowWalk.arrows_cons]
 
-/-- The residual path `0 → 2 → 3` is nonempty. -/
+/-- The residual path $`0 \to 2 \to 3` is nonempty. -/
 theorem secondShortestPath_nonempty : secondShortestPath.arrows ≠ [] := by
   simp [secondShortestPath, ArrowWalk.arrows_cons]
 
-/-- Every arrow of `0 → 1 → 3` has positive residual capacity for the zero flow. -/
+/-- Every arrow of $`0 \to 1 \to 3` has positive residual capacity for the zero flow. -/
 theorem firstShortestPath_positive :
     ∀ a ∈ firstShortestPath.arrows,
       0 < residualCapacity 0 capacity
@@ -549,7 +553,7 @@ theorem firstShortestPath_positive :
   rcases ha with rfl | rfl
   all_goals simp [capacity]
 
-/-- Every arrow of `0 → 2 → 3` has positive residual capacity after the first augmentation. -/
+/-- Every arrow of $`0 \to 2 \to 3` has positive residual capacity after the first augmentation. -/
 theorem secondShortestPath_positive :
     ∀ a ∈ secondShortestPath.arrows,
       0 < residualCapacity 0 capacity firstShortestFlow.toFun a.2.2 := by
@@ -559,7 +563,7 @@ theorem secondShortestPath_positive :
   rcases ha with rfl | rfl
   all_goals simp [capacity, firstShortestFlow, firstShortestAssignment]
 
-/-- The path `0 → 1 → 3` is a shortest positive residual path for the zero flow. -/
+/-- The path $`0 \to 1 \to 3` is a shortest positive residual path for the zero flow. -/
 theorem firstShortestPath_distance :
     (firstShortestPath.length : ℕ∞) =
       positiveEDist (residualCapacity 0 capacity
@@ -577,7 +581,7 @@ theorem firstShortestPath_distance :
   · simpa [firstShortestPath, ArrowWalk.length] using
       positiveEDist_le_length firstShortestPath firstShortestPath_positive
 
-/-- The path `0 → 2 → 3` is a shortest positive residual path after the first augmentation. -/
+/-- The path $`0 \to 2 \to 3` is a shortest positive residual path after the first augmentation. -/
 theorem secondShortestPath_distance :
     (secondShortestPath.length : ℕ∞) =
       positiveEDist (residualCapacity 0 capacity firstShortestFlow.toFun) 0 3 := by
@@ -593,7 +597,7 @@ theorem secondShortestPath_distance :
   · simpa [secondShortestPath, ArrowWalk.length] using
       positiveEDist_le_length secondShortestPath secondShortestPath_positive
 
-/-- For the zero flow, the path `0 → 1 → 3` has bottleneck `(1, 0)`. -/
+/-- For the zero flow, the path $`0 \to 1 \to 3` has bottleneck $`(1, 0)`. -/
 theorem firstShortestPath_bottleneck :
     firstShortestPath.bottleneck (residualCapacity 0 capacity
       (Flow.zero capacity_nonneg : Flow capacity (0 : Fin 4) 3).toFun)
@@ -614,7 +618,7 @@ theorem firstShortestPath_bottleneck :
     rcases ha with rfl | rfl
     all_goals simp [capacity]
 
-/-- After the first augmentation, the path `0 → 2 → 3` has bottleneck `(1, 0)`. -/
+/-- After the first augmentation, the path $`0 \to 2 \to 3` has bottleneck $`(1, 0)`. -/
 theorem secondShortestPath_bottleneck :
     secondShortestPath.bottleneck (residualCapacity 0 capacity firstShortestFlow.toFun)
       secondShortestPath_nonempty = lexPair 1 0 := by
@@ -659,7 +663,7 @@ theorem firstShortestFlow_shortestAugmentationStep_maximumFlow :
     simp [secondShortestPath, firstShortestFlow, firstShortestAssignment, maximumFlow,
       maximumAssignment, Assignment.single_apply]
 
-/-- The flow obtained by the two shortest paths has value `(2, 0)`. -/
+/-- The flow obtained by the two shortest paths has value $`(2, 0)`. -/
 @[simp]
 theorem maximumFlow_val : maximumFlow.val = lexPair 2 0 := by
   simp [BoundedFlow.val_def, excessAt_def, maximumFlow, maximumAssignment,

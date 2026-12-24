@@ -10,55 +10,62 @@ public import TauCeti.Combinatorics.PolygonalComplex.FaceReindex
 public import Mathlib.GroupTheory.QuotientGroup.Basic
 import TauCeti.Data.List.ProdOfFn
 import TauCeti.Data.List.Rotate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Independence of the face presentation from the auxiliary choices
 
-The face presentation `PolygonalComplex.FacePresentation C T` of a polygonal complex depends on
-three auxiliary choices: the spanning tree `T` whose darts are killed, the paths along which the
-boundary loops of the faces are joined to a base vertex, and the starting corner and orientation
-in which each face is read. None of them changes the group.
+The face presentation
+{forward_lean (ns := TauCeti.PolygonalComplex)}`PolygonalComplex.FacePresentation C T` of a
+polygonal complex depends on three auxiliary choices: the spanning tree $`T` whose darts are killed,
+the paths along which the boundary loops of the faces are joined to a base vertex, and the starting
+corner and orientation in which each face is read. None of them changes the group.
 
-* **Connecting paths.** Joining the boundary loop of a face `f` to the base vertex `v` along a path
-  `γ` gives the loop `γ ∂f γ⁻¹`. Replacing `γ` by another path `η` with the same ends conjugates
-  this loop by `η γ⁻¹` (`SerreGraph.PathGroup.ofPath_comp_comp_reverse`), so the normal closure
-  of the based face loops does not depend on the connecting paths
-  (`SerreGraph.PathGroup.normalClosure_range_ofPath_comp_comp_reverse`). The face
-  presentation is the reduced path group at `v` modulo the face loops based along any choice of
-  connecting paths (`PolygonalComplex.facePresentationEquivQuotientOfPath`).
-* **Spanning trees.** Both face presentations relative to two spanning trees `T` and `U` are the
+* *Connecting paths.* Joining the boundary loop of a face $`f` to the base vertex $`v` along a path
+  $`\gamma` gives the loop $`\gamma \partial f \gamma^{-1}`. Replacing $`\gamma` by another path
+  $`\eta` with the same ends conjugates this loop by $`\eta \gamma^{-1}`
+  ({name (full := TauCeti.SerreGraph.PathGroup.ofPath_comp_comp_reverse)}`SerreGraph.PathGroup.ofPath_comp_comp_reverse`),
+  so the normal closure of the based face loops does not depend on the connecting paths
+  ({name (full := TauCeti.SerreGraph.PathGroup.normalClosure_range_ofPath_comp_comp_reverse)}`SerreGraph.PathGroup.normalClosure_range_ofPath_comp_comp_reverse`).
+  The face presentation is the reduced path group at $`v` modulo the face loops based along any
+  choice of connecting paths
+  ({forward (full := TauCeti.PolygonalComplex.facePresentationEquivQuotientOfPath)}`PolygonalComplex.facePresentationEquivQuotientOfPath`).
+* *Spanning trees.* Both face presentations relative to two spanning trees $`T` and $`U` are the
   same quotient of the path group, which gives an isomorphism
-  `PolygonalComplex.facePresentationTreeEquiv T U v` sending the generator of a dart `e` to the
-  word along the `T`-loop of `e` at `v`. These isomorphisms are compatible with inverses and
-  composition.
-* **Starting corners and orientations.** Moving the starting corner of a face replaces its relator
-  by a cyclic permutation, a conjugate in the free group on the darts
-  (`PolygonalComplex.isConj_faceRelator_rotateFaces`). Reversing the orientation of a face
-  replaces its relator by one that is its inverse as soon as the reverse of a dart is its inverse,
-  as in the graph presentation (`PolygonalComplex.lift_faceRelator_reverseFaces_of_eq_true`). In
-  both cases the relators of the face presentation have the same normal closure, so the face
+  {forward_lean (ns := TauCeti.PolygonalComplex)}`PolygonalComplex.facePresentationTreeEquiv T U v`
+  sending the generator of a dart $`e` to the word along the $`T`-loop of $`e` at $`v`. These
+  isomorphisms are compatible with inverses and composition.
+* *Starting corners and orientations.* Moving the starting corner of a face replaces its relator by
+  a cyclic permutation, a conjugate in the free group on the darts
+  ({forward (full := TauCeti.PolygonalComplex.isConj_faceRelator_rotateFaces)}`PolygonalComplex.isConj_faceRelator_rotateFaces`).
+  Reversing the orientation of a face replaces its relator by one that is its inverse as soon as the
+  reverse of a dart is its inverse, as in the graph presentation
+  ({forward (full := TauCeti.PolygonalComplex.lift_faceRelator_reverseFaces_of_eq_true)}`PolygonalComplex.lift_faceRelator_reverseFaces_of_eq_true`).
+  In both cases the relators of the face presentation have the same normal closure, so the face
   presentation is unchanged, with the same generators.
 
 ## Main definitions
 
-* `TauCeti.PolygonalComplex.facePresentationEquivQuotientOfPath`: the face presentation as the
-  path group modulo the face loops based along arbitrary connecting paths.
-* `TauCeti.PolygonalComplex.facePresentationTreeEquiv`: the isomorphism between the face
+* {forward}`TauCeti.PolygonalComplex.facePresentationEquivQuotientOfPath`: the face presentation as
+  the path group modulo the face loops based along arbitrary connecting paths.
+* {forward}`TauCeti.PolygonalComplex.facePresentationTreeEquiv`: the isomorphism between the face
   presentations relative to two spanning trees.
 
 ## Main results
 
-* `TauCeti.PolygonalComplex.facePresentation_tree_independent`: the face presentations relative to
-  any two spanning trees are isomorphic.
-* `TauCeti.PolygonalComplex.normalClosure_faceRelators_rotateFaces`,
-  `TauCeti.PolygonalComplex.normalClosure_faceRelators_reverseFaces`: changing the starting corners
-  or the orientations of the faces does not change the normal closure of the relators.
+* {forward}`TauCeti.PolygonalComplex.facePresentation_tree_independent`: the face presentations
+  relative to any two spanning trees are isomorphic.
+* {forward}`TauCeti.PolygonalComplex.normalClosure_faceRelators_rotateFaces`,
+  {forward}`TauCeti.PolygonalComplex.normalClosure_faceRelators_reverseFaces`: changing the starting
+  corners or the orientations of the faces does not change the normal closure of the relators.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, §1.2, Proposition 1.26 and
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, §1.2, Proposition 1.26 and
   the remark after it (independence of the normal subgroup from the connecting paths).
-* J. Gallier, D. Xu, *A Guide to the Classification Theorem for Compact Surfaces*, Springer, 2013,
+* J. Gallier, D. Xu, _A Guide to the Classification Theorem for Compact Surfaces_, Springer, 2013,
   Chapter 6, Definition 6.1 (cyclically ordered boundaries and inverse faces) and §6.6,
   Definition 6.7.
 -/
@@ -75,9 +82,10 @@ variable (C : PolygonalComplex.{u, v, w})
 
 /-! ### Connecting paths -/
 
-/-- The face presentation relative to a spanning tree `T` is the reduced path group at `v` modulo
-the normal closure of the boundary loops of the faces, each based along an arbitrary path `γ f`
-from `v` to its first corner. A dart corresponds to its based tree loop. -/
+/-- The face presentation relative to a spanning tree {lean}`T` is the reduced path group at
+{lean}`v` modulo the normal closure of the boundary loops of the faces, each based along an
+arbitrary path $`\gamma f` from {lean}`v` to its first corner. A dart corresponds to its based tree
+loop. -/
 noncomputable def facePresentationEquivQuotientOfPath (T : C.graph.SpanningTree) (v : C.graph.V)
     (γ : ∀ f, C.graph.Path v (C.cornerVertex ⟨f, ⟨0, C.sides_pos f⟩⟩)) :
     C.FacePresentation T.darts ≃* SerreGraph.PathGroup C.graph v ⧸ Subgroup.normalClosure
@@ -96,10 +104,11 @@ noncomputable def facePresentationEquivQuotientOfPath (T : C.graph.SpanningTree)
 
 /-! ### Change of spanning tree -/
 
-/-- **Change of spanning tree.** The face presentations of `C` relative to two spanning trees `T`
-and `U` are isomorphic: both are the reduced path group at `v` modulo the normal closure of the
-based face loops. The generator of a dart `e` is sent to the word, in the generators relative to
-`U`, along the loop through `e` based at `v` through `T`. -/
+/-- *Change of spanning tree.* The face presentations of {lean}`C` relative to two spanning trees
+{lean}`T` and {lean}`U` are isomorphic: both are the reduced path group at {lean}`v` modulo the
+normal closure of the based face loops. The generator of a dart $`e` is sent to the word, in the
+generators relative to {lean}`U`, along the loop through $`e` based at {lean}`v` through {lean}`T`.
+-/
 noncomputable def facePresentationTreeEquiv (T U : C.graph.SpanningTree) (v : C.graph.V) :
     C.FacePresentation T.darts ≃* C.FacePresentation U.darts :=
   (C.facePresentationEquivQuotient T v).trans <|
@@ -115,9 +124,10 @@ the same quotient of the path group. -/
         (C.facePresentationEquivQuotient T v x) := by
   simp [facePresentationTreeEquiv]
 
-/-- The change of spanning tree sends the generator of a dart `e` to the product of the generators
-along the path through `T` from `v` to the source of `e`, the generator of `e`, and the
-generators along the path through `T` from the target of `e` back to `v`. -/
+/-- The change of spanning tree sends the generator of a dart {lean}`e` to the product of the
+generators along the path through {lean}`T` from {lean}`v` to the source of {lean}`e`, the generator
+of {lean}`e`, and the generators along the path through {lean}`T` from the target of {lean}`e` back
+to {lean}`v`. -/
 @[simp] theorem facePresentationTreeEquiv_of (T U : C.graph.SpanningTree) (v : C.graph.V)
     (e : C.graph.E) :
     C.facePresentationTreeEquiv T U v (PresentedGroup.of e) =
@@ -126,7 +136,7 @@ generators along the path through `T` from the target of `e` back to `v`. -/
           PresentedGroup.of).prod := by
   simp [facePresentationTreeEquiv, SerreGraph.SpanningTree.loop_def, mul_assoc]
 
-/-- The change of spanning tree from `T` to `T` is the identity. -/
+/-- The change of spanning tree from {lean}`T` to {lean}`T` is the identity. -/
 @[simp] theorem facePresentationTreeEquiv_self (T : C.graph.SpanningTree) (v : C.graph.V) :
     C.facePresentationTreeEquiv T T v = MulEquiv.refl _ := by
   refine MulEquiv.ext fun x => ?_
@@ -135,8 +145,8 @@ generators along the path through `T` from the target of `e` back to `v`. -/
   induction C.facePresentationEquivQuotient T v x using QuotientGroup.induction_on with
   | H g => exact QuotientGroup.quotientMulEquivOfEq_mk _ g
 
-/-- Changing the spanning tree from `T` to `U` and then from `U` to `W` is changing it from `T` to
-`W`. -/
+/-- Changing the spanning tree from {lean}`T` to {lean}`U` and then from {lean}`U` to {lean}`W` is
+changing it from {lean}`T` to {lean}`W`. -/
 @[simp] theorem facePresentationTreeEquiv_trans (T U W : C.graph.SpanningTree) (v : C.graph.V) :
     (C.facePresentationTreeEquiv T U v).trans (C.facePresentationTreeEquiv U W v) =
       C.facePresentationTreeEquiv T W v := by
@@ -146,14 +156,15 @@ generators along the path through `T` from the target of `e` back to `v`. -/
   induction C.facePresentationEquivQuotient T v x using QuotientGroup.induction_on with
   | H g => simp
 
-/-- The inverse of the change of spanning tree from `T` to `U` is the change from `U` to `T`. -/
+/-- The inverse of the change of spanning tree from {lean}`T` to {lean}`U` is the change from
+{lean}`U` to {lean}`T`. -/
 @[simp] theorem facePresentationTreeEquiv_symm (T U : C.graph.SpanningTree) (v : C.graph.V) :
     (C.facePresentationTreeEquiv T U v).symm = C.facePresentationTreeEquiv U T v :=
   MulEquiv.ext fun x => (MulEquiv.symm_apply_eq _).2 <| by
     rw [← MulEquiv.trans_apply, facePresentationTreeEquiv_trans, facePresentationTreeEquiv_self,
       MulEquiv.refl_apply]
 
-/-- **The face group does not depend on the spanning tree.** The face presentations of `C`
+/-- *The face group does not depend on the spanning tree.* The face presentations of {lean}`C`
 relative to any two spanning trees of its one-skeleton are isomorphic. -/
 theorem facePresentation_tree_independent (T U : C.graph.SpanningTree) :
     Nonempty (C.FacePresentation T.darts ≃* C.FacePresentation U.darts) := by
@@ -162,7 +173,7 @@ theorem facePresentation_tree_independent (T U : C.graph.SpanningTree) :
 
 /-! ### Starting corners -/
 
-/-- **Moving the starting corners conjugates the face relators.** The relator of a face read from
+/-- *Moving the starting corners conjugates the face relators.* The relator of a face read from
 another corner is a cyclic permutation of its relator, hence conjugate to it in the free group on
 the darts. -/
 theorem isConj_faceRelator_rotateFaces (k : C.Face → ℕ) (f : C.Face) :
@@ -201,7 +212,7 @@ theorem normalClosure_faceRelators_rotateFaces (k : C.Face → ℕ) (T : Set C.g
     (hf : s f = false) : (C.reverseFaces s).faceRelator f = C.faceRelator f := by
   simp [faceRelator_def, hf]
 
-/-- **Reversing the orientation of a face inverts its relator** under every evaluation of the
+/-- *Reversing the orientation of a face inverts its relator* under every evaluation of the
 darts in a group sending the reverse of a dart to the inverse of its value, such as the graph
 presentation or the face presentation. -/
 theorem lift_faceRelator_reverseFaces_of_eq_true {H : Type*} [Group H] {h : C.graph.E → H}

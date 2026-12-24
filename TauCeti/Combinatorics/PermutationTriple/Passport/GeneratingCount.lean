@@ -8,6 +8,8 @@ module
 public import TauCeti.Combinatorics.PermutationTriple.Passport.SizeFormula
 public import TauCeti.Combinatorics.PermutationTriple.GeneratingCount
 
+set_option doc.verso true
+
 /-!
 # Passport sizes from generating counts
 
@@ -17,8 +19,8 @@ the normalizer order.
 
 ## References
 
-* S. K. Lando and A. K. Zvonkin, *Graphs on Surfaces and Their Applications*, §1.5.
-* M. Musty, S. Schiavone, J. Sijsling and J. Voight, *A database of Belyi maps*, §2.
+* S. K. Lando and A. K. Zvonkin, _Graphs on Surfaces and Their Applications_, §1.5.
+* M. Musty, S. Schiavone, J. Sijsling and J. Voight, _A database of Belyi maps_, §2.
 -/
 
 open Equiv
@@ -41,8 +43,8 @@ private theorem generatedSubgroup_subtype_eq_top_iff (P : PassportSpec n)
   rw [← MonoidHom.range_eq_map]
   simp
 
-/-- The class sum `genCountType` is the number of generating triples of a passport, before
-quotienting by its normalizer. -/
+/-- The class sum {name}`Subgroup.genCountType` is the number of generating triples of a passport,
+before quotienting by its normalizer. -/
 theorem card_generatingTriples_eq_genCountType (P : PassportSpec n) :
     P.generatingTriples.card = P.G.genCountType P.lam0 P.lam1 P.laminf := by
   classical

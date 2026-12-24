@@ -10,69 +10,82 @@ public import TauCeti.Combinatorics.PolygonalComplex.SplitFace.Basic
 import Mathlib.Logic.Equiv.Option
 import Mathlib.SetTheory.Cardinal.NatCard
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Merging two faces of a polygonal complex
 
-Merging two faces `g₁ = X d` and `g₂ = d⁻¹ Y` of a polygonal complex along their common side `d`
-deletes the edge of `d` and replaces the two faces by the single face `X Y`. This is the operation
-(P2)⁻¹ of Gallier and Xu, the inverse of splitting a face along a fresh side. It applies when the
-two faces are distinct, the last side of `g₁` is traversed backwards by the first side of `g₂`,
-these are the only two side occurrences along the edge of `d`, and the merged face `X Y` is
-nonempty (`PolygonalComplex.IsMergeable`); either of `X` and `Y` may be empty. Faces sharing a side
-in other positions are brought into this one by changing their starting points and orientations.
+Merging two faces $`g_1 = X d` and $`g_2 = d^{-1} Y` of a polygonal complex along their common side
+$`d` deletes the edge of $`d` and replaces the two faces by the single face $`X Y`. This is the
+operation (P2)⁻¹ of Gallier and Xu, the inverse of splitting a face along a fresh side. It applies
+when the two faces are distinct, the last side of $`g_1` is traversed backwards by the first side of
+$`g_2`, these are the only two side occurrences along the edge of $`d`, and the merged face $`X Y`
+is nonempty
+({forward (full := TauCeti.PolygonalComplex.IsMergeable)}`PolygonalComplex.IsMergeable`); either of
+$`X` and $`Y` may be empty. Faces sharing a side in other positions are brought into this one by
+changing their starting points and orientations.
 
-The one-skeleton of `C.mergeFaces h` is `C.graph.deleteEdge d`, in which the sides of `X` still
-join the two ends of `d`. Its faces are the faces of `C` other than `g₁` and `g₂`, together with
-`none` for the merged face `X Y`. The side occurrences of `C` are those of the merged complex and
-the two occurrences of `d` (`PolygonalComplex.mergeFacesCornerEquiv`), so the remaining darts keep
-their side counts and link degrees, while `d` itself has link degree two. Away from the two corners
-where `X` and `Y` meet, the corners of the merged face keep both of their sides
-(`PolygonalComplex.coe_incoming_mergeFaces`).
+The one-skeleton of $`\operatorname{mergeFaces}(C, h)` is
+$`\operatorname{deleteEdge}(\operatorname{graph}(C), d)`, in which the sides of $`X` still join the
+two ends of $`d`. Its faces are the faces of $`C` other than $`g_1` and $`g_2`, together with
+{name}`none` for the merged face $`X Y`. The side occurrences of $`C` are those of the merged
+complex and the two occurrences of $`d`
+({forward (full := TauCeti.PolygonalComplex.mergeFacesCornerEquiv)}`PolygonalComplex.mergeFacesCornerEquiv`),
+so the remaining darts keep their side counts and link degrees, while $`d` itself has link degree
+two. Away from the two corners where $`X` and $`Y` meet, the corners of the merged face keep both of
+their sides
+({forward (full := TauCeti.PolygonalComplex.coe_incoming_mergeFaces)}`PolygonalComplex.coe_incoming_mergeFaces`).
 The move removes one edge and one face, so the Euler characteristic is unchanged, and it does not
-change orientability: in an orientation of `C` the faces `g₁` and `g₂` are oriented alike, since
-they traverse `d` in opposite directions, and the merged face takes their common orientation.
+change orientability: in an orientation of $`C` the faces $`g_1` and $`g_2` are oriented alike,
+since they traverse $`d` in opposite directions, and the merged face takes their common orientation.
 
-Merging undoes splitting. The two new faces `a₀ ⋯ aₚ₋₁ d` and `d⁻¹ aₚ ⋯ aₙ₋₁` of `C.splitFace f p`
-can be merged (`PolygonalComplex.isMergeable_splitFace`), and merging them gives back `C` up to an
-isomorphism of polygonal complexes which is the identity on vertices and keeps the orientation and
-the starting point of every face (`PolygonalComplex.mergeFacesSplitFaceIso`). Conversely, when `Y`
-is nonempty, splitting the merged face of `C.mergeFaces h` at the corner where `Y` starts gives
-back `C` in the same sense (`PolygonalComplex.splitFaceMergeFacesIso`). When `Y` is empty the pair
-`X d`, `d⁻¹` is not of the form produced by a split, whose second face always has at least two
-sides.
+Merging undoes splitting. The two new faces $`a_0 \cdots a_{p-1} d` and $`d^{-1} a_p \cdots a_{n-1}`
+of $`\operatorname{splitFace}(C, f, p)` can be merged
+({forward (full := TauCeti.PolygonalComplex.isMergeable_splitFace)}`PolygonalComplex.isMergeable_splitFace`),
+and merging them gives back $`C` up to an isomorphism of polygonal complexes which is the identity
+on vertices and keeps the orientation and the starting point of every face
+({forward (full := TauCeti.PolygonalComplex.mergeFacesSplitFaceIso)}`PolygonalComplex.mergeFacesSplitFaceIso`).
+Conversely, when $`Y` is nonempty, splitting the merged face of $`\operatorname{mergeFaces}(C, h)`
+at the corner where $`Y` starts gives back $`C` in the same sense
+({forward (full := TauCeti.PolygonalComplex.splitFaceMergeFacesIso)}`PolygonalComplex.splitFaceMergeFacesIso`).
+When $`Y` is empty the pair $`X d`, $`d^{-1}` is not of the form produced by a split, whose second
+face always has at least two sides.
 
 ## Main definitions
 
-* `TauCeti.PolygonalComplex.IsMergeable`: two faces can be merged along the last side of the
-  first.
-* `TauCeti.PolygonalComplex.mergeFaces`: the complex obtained by merging two faces.
-* `TauCeti.PolygonalComplex.mergeFacesCornerEquiv`: the side occurrences of `C` are those of the
-  merged complex and the two occurrences of the deleted edge.
-* `TauCeti.PolygonalComplex.mergeFacesSplitFaceIso`,
-  `TauCeti.PolygonalComplex.splitFaceMergeFacesIso`: merging the two faces of a split face, and
-  splitting a merged face, give back the original complex up to isomorphism. Their side
-  bijections are `TauCeti.PolygonalComplex.mergeFacesSplitFaceCornerEquiv` and
-  `TauCeti.PolygonalComplex.splitFaceMergeFacesCornerEquiv`.
+* {forward}`TauCeti.PolygonalComplex.IsMergeable`: two faces can be merged along the last side of
+  the first.
+* {forward}`TauCeti.PolygonalComplex.mergeFaces`: the complex obtained by merging two faces.
+* {forward}`TauCeti.PolygonalComplex.mergeFacesCornerEquiv`: the side occurrences of $`C` are those
+  of the merged complex and the two occurrences of the deleted edge.
+* {forward}`TauCeti.PolygonalComplex.mergeFacesSplitFaceIso`,
+  {forward}`TauCeti.PolygonalComplex.splitFaceMergeFacesIso`: merging the two faces of a split face,
+  and splitting a merged face, give back the original complex up to isomorphism. Their side
+  bijections are {forward}`TauCeti.PolygonalComplex.mergeFacesSplitFaceCornerEquiv` and
+  {forward}`TauCeti.PolygonalComplex.splitFaceMergeFacesCornerEquiv`.
 
 ## Main results
 
-* `TauCeti.PolygonalComplex.sideCount_mergeFaces`, `TauCeti.PolygonalComplex.linkDegree_mergeFaces`:
-  the remaining darts keep their side counts and link degrees.
-* `TauCeti.PolygonalComplex.IsMergeable.linkDegree_incoming`: the deleted edge lies on exactly two
-  face sides.
-* `TauCeti.PolygonalComplex.IsMergeable.nonempty_path_tgt_src`: the sides of `X` join the target of
-  the deleted edge to its source in the merged complex.
-* `TauCeti.PolygonalComplex.mergeFacesCornerOrigin_prevCorner`,
-  `TauCeti.PolygonalComplex.coe_incoming_mergeFaces`: away from the two corners where `X` and `Y`
-  meet, the corners of the merged face are those of `g₁` and `g₂`.
-* `TauCeti.PolygonalComplex.eulerChar_mergeFaces`: the Euler characteristic is unchanged.
-* `TauCeti.PolygonalComplex.isOrientable_mergeFaces_iff`: orientability is unchanged.
-* `TauCeti.PolygonalComplex.isMergeable_splitFace`: the two new faces of a split face can be merged.
+* {forward}`TauCeti.PolygonalComplex.sideCount_mergeFaces`,
+  {forward}`TauCeti.PolygonalComplex.linkDegree_mergeFaces`: the remaining darts keep their side
+  counts and link degrees.
+* {forward}`TauCeti.PolygonalComplex.IsMergeable.linkDegree_incoming`: the deleted edge lies on
+  exactly two face sides.
+* {forward}`TauCeti.PolygonalComplex.IsMergeable.nonempty_path_tgt_src`: the sides of $`X` join the
+  target of the deleted edge to its source in the merged complex.
+* {forward}`TauCeti.PolygonalComplex.mergeFacesCornerOrigin_prevCorner`,
+  {forward}`TauCeti.PolygonalComplex.coe_incoming_mergeFaces`: away from the two corners where $`X`
+  and $`Y` meet, the corners of the merged face are those of $`g_1` and $`g_2`.
+* {forward}`TauCeti.PolygonalComplex.eulerChar_mergeFaces`: the Euler characteristic is unchanged.
+* {forward}`TauCeti.PolygonalComplex.isOrientable_mergeFaces_iff`: orientability is unchanged.
+* {forward}`TauCeti.PolygonalComplex.isMergeable_splitFace`: the two new faces of a split face can
+  be merged.
 
 ## References
 
-* J. Gallier, D. Xu, *A Guide to the Classification Theorem for Compact Surfaces*, Springer, 2013,
+* J. Gallier, D. Xu, _A Guide to the Classification Theorem for Compact Surfaces_, Springer, 2013,
   Chapter 6, Definition 6.3, operation (P2), its inverse (P2)⁻¹ before Lemma 6.1, and the
   invariance of orientability and of the Euler characteristic after Definition 6.4.
 -/
@@ -89,41 +102,45 @@ variable (C : PolygonalComplex.{u, v, w})
 
 /-! ### Mergeable faces -/
 
-/-- The faces `g₁ = X d` and `g₂ = d⁻¹ Y` of `C` can be merged along the last side `d` of `g₁`:
-they are distinct, the first side of `g₂` traverses `d` backwards, these two side occurrences are
-the only ones along the edge of `d`, and the merged face `X Y` is nonempty. The two new faces of a
-split face are an example (`PolygonalComplex.isMergeable_splitFace`). -/
+/-- The faces $`g_1 = X d` and $`g_2 = d^{-1} Y` of {lean}`C` can be merged along the last side $`d`
+of {lean}`g₁`: they are distinct, the first side of {lean}`g₂` traverses $`d` backwards, these two
+side occurrences are the only ones along the edge of $`d`, and the merged face $`X Y` is nonempty.
+The two new faces of a split face are an example
+({forward}`PolygonalComplex.isMergeable_splitFace`). -/
 structure IsMergeable (g₁ g₂ : C.Face) : Prop where
   /-- The two faces are distinct. -/
   ne : g₁ ≠ g₂
-  /-- The merged face `X Y` has at least one side. -/
+  /-- The merged face $`X Y` has at least one side. -/
   two_lt_sides_add_sides : 2 < C.sides g₁ + C.sides g₂
-  /-- The first side of `g₂` traverses the last side of `g₁` backwards. -/
+  /-- The first side of {lean}`g₂` traverses the last side of {lean}`g₁` backwards. -/
   outgoing_eq : C.outgoing ⟨g₂, ⟨0, C.sides_pos g₂⟩⟩ =
     C.graph.rev (C.incoming ⟨g₁, ⟨0, C.sides_pos g₁⟩⟩)
-  /-- The last side of `g₁` and the first side of `g₂` are the only side occurrences along the
-  edge of the last side of `g₁`. -/
+  /-- The last side of {lean}`g₁` and the first side of {lean}`g₂` are the only side occurrences
+  along the edge of the last side of {lean}`g₁`. -/
   eq_or_eq_of_toGeomEdge_eq : ∀ c : C.Corner, C.graph.toGeomEdge (C.outgoing c) =
       C.graph.toGeomEdge (C.incoming ⟨g₁, ⟨0, C.sides_pos g₁⟩⟩) →
     c = C.prevCorner ⟨g₁, ⟨0, C.sides_pos g₁⟩⟩ ∨ c = ⟨g₂, ⟨0, C.sides_pos g₂⟩⟩
 
 variable (g₁ g₂ : C.Face)
 
-/-- The numbers of sides of the faces of the merged complex: the faces other than `g₁` and `g₂`
-keep their sides, and the merged face `X Y` has `sides g₁ + sides g₂ - 2`. It is reducible, so that
-the positions along the faces of the merged complex are indices in these explicit ranges. -/
+/-- The numbers of sides of the faces of the merged complex: the faces other than {lean}`g₁` and
+{lean}`g₂` keep their sides, and the merged face $`X Y` has
+$`\operatorname{sides}(g_1) + \operatorname{sides}(g_2) - 2`. It is reducible, so that the positions
+along the faces of the merged complex are indices in these explicit ranges. -/
 abbrev mergeFacesSides : Option {g : C.Face // g ≠ g₁ ∧ g ≠ g₂} → ℕ
   | none => C.sides g₁ + C.sides g₂ - 2
   | some g => C.sides g.val
 
-/-- The merged face `X Y` has `sides g₁ + sides g₂ - 2` sides. -/
+/-- The merged face $`X Y` has $`\operatorname{sides}(g_1) + \operatorname{sides}(g_2) - 2` sides.
+-/
 theorem mergeFacesSides_none :
     C.mergeFacesSides g₁ g₂ none = C.sides g₁ + C.sides g₂ - 2 :=
   (rfl)
 
-/-- The side occurrence of `C` at a position along a face of the merged complex. On the merged
-face `X Y`, the positions before `sides g₁ - 1` are the sides of `X`, those of `g₁`, and the
-position `k ≥ sides g₁ - 1` is the side `k + 2 - sides g₁` of `g₂`. -/
+/-- The side occurrence of {lean}`C` at a position along a face of the merged complex. On the merged
+face $`X Y`, the positions before {forward_lean}`sides g₁ - 1` are the sides of $`X`, those of
+{lean}`g₁`, and the position $`k \ge \operatorname{sides}(g_1) - 1` is the side
+$`k + 2 - \operatorname{sides}(g_1)` of {lean}`g₂`. -/
 def mergeFacesCornerOrigin :
     (Σ g : Option {g : C.Face // g ≠ g₁ ∧ g ≠ g₂}, Fin (C.mergeFacesSides g₁ g₂ g)) → C.Corner
   | ⟨some g, k⟩ => ⟨g.val, k⟩
@@ -152,15 +169,15 @@ theorem mergeFacesCornerOrigin_none_of_not_lt {k : Fin (C.mergeFacesSides g₁ g
       omega⟩⟩ := by
   simp [mergeFacesCornerOrigin, hk]
 
-/-- When `Y` is nonempty, the merged face `X Y` has a corner at the position `sides g₁ - 1`, where
-`Y` starts. -/
+/-- When $`Y` is nonempty, the merged face $`X Y` has a corner at the position
+{forward_lean}`sides g₁ - 1`, where $`Y` starts. -/
 theorem sides_sub_one_lt_mergeFacesSides (h₂ : 1 < C.sides g₂) :
     C.sides g₁ - 1 < C.mergeFacesSides g₁ g₂ none := by
   have := C.sides_pos g₁
   simp only [mergeFacesSides]
   omega
 
-/-- The merged face consists of corners of `g₁` and `g₂`. -/
+/-- The merged face consists of corners of {lean}`g₁` and {lean}`g₂`. -/
 private theorem mergeFacesCornerOrigin_none_fst (k : Fin (C.mergeFacesSides g₁ g₂ none)) :
     (C.mergeFacesCornerOrigin g₁ g₂ ⟨none, k⟩).1 = g₁ ∨
       (C.mergeFacesCornerOrigin g₁ g₂ ⟨none, k⟩).1 = g₂ := by
@@ -168,7 +185,8 @@ private theorem mergeFacesCornerOrigin_none_fst (k : Fin (C.mergeFacesSides g₁
   · exact .inl (by rw [mergeFacesCornerOrigin_none_of_lt hk])
   · exact .inr (by rw [mergeFacesCornerOrigin_none_of_not_lt hk])
 
-/-- Distinct side occurrences of the merged complex come from distinct side occurrences of `C`. -/
+/-- Distinct side occurrences of the merged complex come from distinct side occurrences of
+{lean}`C`. -/
 theorem mergeFacesCornerOrigin_injective (hne : g₁ ≠ g₂) :
     Function.Injective (C.mergeFacesCornerOrigin g₁ g₂) := by
   rintro ⟨_ | g, k⟩ ⟨_ | g', k'⟩ hkk
@@ -197,7 +215,7 @@ theorem mergeFacesCornerOrigin_injective (hne : g₁ ≠ g₂) :
     obtain rfl := eq_of_heq hk
     rfl
 
-/-- The last side of `g₁` is not a side of the merged complex. -/
+/-- The last side of {lean}`g₁` is not a side of the merged complex. -/
 theorem mergeFacesCornerOrigin_ne_prevCorner (hne : g₁ ≠ g₂) (c) :
     C.mergeFacesCornerOrigin g₁ g₂ c ≠ C.prevCorner ⟨g₁, ⟨0, C.sides_pos g₁⟩⟩ := by
   rw [prevCorner_mk_zero]
@@ -210,7 +228,7 @@ theorem mergeFacesCornerOrigin_ne_prevCorner (hne : g₁ ≠ g₂) (c) :
       exact fun he => hne (congrArg Sigma.fst he).symm
   · exact fun he => g.property.1 (congrArg Sigma.fst he)
 
-/-- The first side of `g₂` is not a side of the merged complex. -/
+/-- The first side of {lean}`g₂` is not a side of the merged complex. -/
 theorem mergeFacesCornerOrigin_ne_mk_zero (hne : g₁ ≠ g₂) (c) :
     C.mergeFacesCornerOrigin g₁ g₂ c ≠ ⟨g₂, ⟨0, C.sides_pos g₂⟩⟩ := by
   obtain ⟨_ | g, k⟩ := c
@@ -222,8 +240,8 @@ theorem mergeFacesCornerOrigin_ne_mk_zero (hne : g₁ ≠ g₂) (c) :
       omega
   · exact fun he => g.property.2 (congrArg Sigma.fst he)
 
-/-- Every side occurrence of `C` other than the two occurrences of `d` is a side occurrence of the
-merged complex. -/
+/-- Every side occurrence of {lean}`C` other than the two occurrences of $`d` is a side occurrence
+of the merged complex. -/
 theorem exists_mergeFacesCornerOrigin_eq {c : C.Corner}
     (h₁ : c ≠ C.prevCorner ⟨g₁, ⟨0, C.sides_pos g₁⟩⟩) (h₂ : c ≠ ⟨g₂, ⟨0, C.sides_pos g₂⟩⟩) :
     ∃ c', C.mergeFacesCornerOrigin g₁ g₂ c' = c := by
@@ -252,7 +270,7 @@ namespace IsMergeable
 variable (h : C.IsMergeable g₁ g₂)
 include h
 
-/-- The sides of the merged complex do not run along the edge of `d`. -/
+/-- The sides of the merged complex do not run along the edge of $`d`. -/
 theorem toGeomEdge_outgoing_mergeFacesCornerOrigin_ne (c) :
     C.graph.toGeomEdge (C.outgoing (C.mergeFacesCornerOrigin g₁ g₂ c)) ≠
       C.graph.toGeomEdge (C.incoming ⟨g₁, ⟨0, C.sides_pos g₁⟩⟩) := fun he =>
@@ -264,16 +282,16 @@ end IsMergeable
 /-! ### The merged complex -/
 
 variable (C) in
-/-- The dart of `C.graph.deleteEdge d` along which a side of a face of the merged complex is
-attached. -/
+/-- The dart of $`\operatorname{deleteEdge}(\operatorname{graph}(C), d)` along which a side of a
+face of the merged complex is attached. -/
 def mergeFacesSide (h : C.IsMergeable g₁ g₂) (g : Option {g : C.Face // g ≠ g₁ ∧ g ≠ g₂})
     (k : Fin (C.mergeFacesSides g₁ g₂ g)) :
     (C.graph.deleteEdge (C.incoming ⟨g₁, ⟨0, C.sides_pos g₁⟩⟩)).E :=
   ⟨C.outgoing (C.mergeFacesCornerOrigin g₁ g₂ ⟨g, k⟩),
     h.toGeomEdge_outgoing_mergeFacesCornerOrigin_ne _⟩
 
-/-- The positions of `X` in the merged face are followed by the next side of `g₁`; the last
-position of `X` is followed by the start of `Y`, at the source of `d`. -/
+/-- The positions of $`X` in the merged face are followed by the next side of {lean}`g₁`; the last
+position of $`X` is followed by the start of $`Y`, at the source of $`d`. -/
 private theorem tgt_outgoing_mergeFacesCornerOrigin_of_lt (h : C.IsMergeable g₁ g₂)
     {k : Fin (C.mergeFacesSides g₁ g₂ none)} (hk : (k : ℕ) < C.sides g₁ - 1) :
     C.graph.tgt (C.outgoing (C.mergeFacesCornerOrigin g₁ g₂ ⟨none, k⟩)) =
@@ -302,8 +320,8 @@ private theorem tgt_outgoing_mergeFacesCornerOrigin_of_lt (h : C.IsMergeable g�
       outgoing_def, ← C.graph.tgt_rev, ← hd]
     exact C.tgt_side_eq_src_side (by dsimp only; split_ifs at hr ⊢ <;> omega)
 
-/-- The positions of `Y` in the merged face are followed by the next side of `g₂`; the last one is
-followed by the start of `X`, at the target of `d`. -/
+/-- The positions of $`Y` in the merged face are followed by the next side of {lean}`g₂`; the last
+one is followed by the start of $`X`, at the target of $`d`. -/
 private theorem tgt_outgoing_mergeFacesCornerOrigin_of_not_lt (h : C.IsMergeable g₁ g₂)
     {k : Fin (C.mergeFacesSides g₁ g₂ none)} (hk : ¬(k : ℕ) < C.sides g₁ - 1) :
     C.graph.tgt (C.outgoing (C.mergeFacesCornerOrigin g₁ g₂ ⟨none, k⟩)) =
@@ -346,10 +364,11 @@ private theorem tgt_outgoing_mergeFacesCornerOrigin (h : C.IsMergeable g₁ g₂
     exact C.tgt_side g.val k
 
 variable (C) in
-/-- The polygonal complex obtained from `C` by merging the faces `g₁ = X d` and `g₂ = d⁻¹ Y` along
-the last side `d` of `g₁`: the edge of `d` is deleted, and the two faces are replaced by the face
-`none` attached along `X Y`. It is reducible, so that its one-skeleton and its faces are seen to be
-`C.graph.deleteEdge d` and `Option {g : C.Face // g ≠ g₁ ∧ g ≠ g₂}`. -/
+/-- The polygonal complex obtained from {lean}`C` by merging the faces $`g_1 = X d` and
+$`g_2 = d^{-1} Y` along the last side $`d` of {lean}`g₁`: the edge of $`d` is deleted, and the two
+faces are replaced by the face {name}`none` attached along $`X Y`. It is reducible, so that its
+one-skeleton and its faces are seen to be $`\operatorname{deleteEdge}(\operatorname{graph}(C), d)`
+and {lean}`Option {g : C.Face // g ≠ g₁ ∧ g ≠ g₂}`. -/
 abbrev mergeFaces (h : C.IsMergeable g₁ g₂) : PolygonalComplex.{u, v, w} where
   graph := C.graph.deleteEdge (C.incoming ⟨g₁, ⟨0, C.sides_pos g₁⟩⟩)
   Face := Option {g : C.Face // g ≠ g₁ ∧ g ≠ g₂}
@@ -368,16 +387,16 @@ instance [Finite C.Face] : Finite (C.mergeFaces h).Face :=
 
 /-! ### Side occurrences -/
 
-/-- The dart of a side occurrence of the merged complex is the dart of the side occurrence of `C`
-it comes from. -/
+/-- The dart of a side occurrence of the merged complex is the dart of the side occurrence of
+{lean}`C` it comes from. -/
 @[simp] theorem coe_outgoing_mergeFaces (c : (C.mergeFaces h).Corner) :
     ((C.mergeFaces h).outgoing c).val = C.outgoing (C.mergeFacesCornerOrigin g₁ g₂ c) := by
   rw [outgoing_def]
   rfl
 
-/-- The side occurrences of `C` are those of `C.mergeFaces h` together with the two occurrences of
-the deleted edge: `Sum.inr true` is the last side `d` of `g₁` and `Sum.inr false` is the first side
-`d⁻¹` of `g₂`. -/
+/-- The side occurrences of {lean}`C` are those of {lean}`C.mergeFaces h` together with the two
+occurrences of the deleted edge: {lean}`Sum.inr true` is the last side $`d` of {lean}`g₁` and
+{lean}`Sum.inr false` is the first side $`d^{-1}` of {lean}`g₂`. -/
 noncomputable def mergeFacesCornerEquiv : (C.mergeFaces h).Corner ⊕ Bool ≃ C.Corner := by
   refine Equiv.ofBijective (Sum.elim (C.mergeFacesCornerOrigin g₁ g₂)
     fun b => cond b (C.prevCorner ⟨g₁, ⟨0, C.sides_pos g₁⟩⟩) ⟨g₂, ⟨0, C.sides_pos g₂⟩⟩)
@@ -404,15 +423,15 @@ noncomputable def mergeFacesCornerEquiv : (C.mergeFaces h).Corner ⊕ Bool ≃ C
       cond b (C.prevCorner ⟨g₁, ⟨0, C.sides_pos g₁⟩⟩) ⟨g₂, ⟨0, C.sides_pos g₂⟩⟩ :=
   (rfl)
 
-/-- A corner of the merged complex sits at the vertex of the corner of `C` it comes from. -/
+/-- A corner of the merged complex sits at the vertex of the corner of {lean}`C` it comes from. -/
 @[simp] theorem cornerVertex_mergeFaces (c : (C.mergeFaces h).Corner) :
     (C.mergeFaces h).cornerVertex c = C.cornerVertex (C.mergeFacesCornerOrigin g₁ g₂ c) := by
   rw [← src_outgoing, ← src_outgoing, ← coe_outgoing_mergeFaces h c]
 
-/-- Away from the two corners where `X` and `Y` meet, the corner preceding a corner of the merged
-complex comes from the corner preceding the corner of `C` it comes from. These two corners are the
-first corner `⟨g₁, 0⟩` of `X` and the corner `nextCorner ⟨g₂, 0⟩` of `g₂ = d⁻¹ Y` following
-`d⁻¹`. -/
+/-- Away from the two corners where $`X` and $`Y` meet, the corner preceding a corner of the merged
+complex comes from the corner preceding the corner of {lean}`C` it comes from. These two corners are
+the first corner $`\langle g_1, 0\rangle` of $`X` and the corner
+$`\operatorname{nextCorner}(\langle g_2, 0\rangle)` of $`g_2 = d^{-1} Y` following $`d^{-1}`. -/
 theorem mergeFacesCornerOrigin_prevCorner (c : (C.mergeFaces h).Corner)
     (h₁ : C.mergeFacesCornerOrigin g₁ g₂ c ≠ ⟨g₁, ⟨0, C.sides_pos g₁⟩⟩)
     (h₂ : C.mergeFacesCornerOrigin g₁ g₂ c ≠ C.nextCorner ⟨g₂, ⟨0, C.sides_pos g₂⟩⟩) :
@@ -439,8 +458,8 @@ theorem mergeFacesCornerOrigin_prevCorner (c : (C.mergeFaces h).Corner)
       exact Sigma.ext rfl (heq_of_eq (Fin.ext (by dsimp only; omega)))
   · rw [prevCorner_def, prevCorner_def, mergeFacesCornerOrigin_some, mergeFacesCornerOrigin_some]
 
-/-- Away from the two corners where `X` and `Y` meet, a corner of the merged complex has the
-incoming side of the corner of `C` it comes from. -/
+/-- Away from the two corners where $`X` and $`Y` meet, a corner of the merged complex has the
+incoming side of the corner of {lean}`C` it comes from. -/
 theorem coe_incoming_mergeFaces (c : (C.mergeFaces h).Corner)
     (h₁ : C.mergeFacesCornerOrigin g₁ g₂ c ≠ ⟨g₁, ⟨0, C.sides_pos g₁⟩⟩)
     (h₂ : C.mergeFacesCornerOrigin g₁ g₂ c ≠ C.nextCorner ⟨g₂, ⟨0, C.sides_pos g₂⟩⟩) :
@@ -449,8 +468,8 @@ theorem coe_incoming_mergeFaces (c : (C.mergeFaces h).Corner)
     mergeFacesCornerOrigin_prevCorner h c h₁ h₂,
     ← C.incoming_eq_outgoing_prevCorner (C.mergeFacesCornerOrigin g₁ g₂ c)]
 
-/-- Two sides of the merged complex are attached along the same dart exactly when the sides of `C`
-they come from are. -/
+/-- Two sides of the merged complex are attached along the same dart exactly when the sides of
+{lean}`C` they come from are. -/
 theorem outgoing_mergeFaces_eq_outgoing_iff {c c' : (C.mergeFaces h).Corner} :
     (C.mergeFaces h).outgoing c' = (C.mergeFaces h).outgoing c ↔
       C.outgoing (C.mergeFacesCornerOrigin g₁ g₂ c') =
@@ -458,7 +477,7 @@ theorem outgoing_mergeFaces_eq_outgoing_iff {c c' : (C.mergeFaces h).Corner} :
   rw [Subtype.ext_iff, coe_outgoing_mergeFaces, coe_outgoing_mergeFaces]
 
 /-- Two sides of the merged complex are attached along mutually reverse darts exactly when the
-sides of `C` they come from are. -/
+sides of {lean}`C` they come from are. -/
 theorem outgoing_mergeFaces_eq_rev_iff {c c' : (C.mergeFaces h).Corner} :
     (C.mergeFaces h).outgoing c' = (C.mergeFaces h).graph.rev ((C.mergeFaces h).outgoing c) ↔
       C.outgoing (C.mergeFacesCornerOrigin g₁ g₂ c') =
@@ -467,8 +486,8 @@ theorem outgoing_mergeFaces_eq_rev_iff {c c' : (C.mergeFaces h).Corner} :
 
 /-! ### Side counts, link degrees and the Euler characteristic -/
 
-/-- The side occurrences of `C.mergeFaces h` attached along a remaining dart `e` are those of `C`
-attached along `e`. -/
+/-- The side occurrences of {lean}`C.mergeFaces h` attached along a remaining dart {lean}`e` are
+those of {lean}`C` attached along {lean}`e`. -/
 private noncomputable def outgoingFiberMergeFacesEquiv (e : (C.mergeFaces h).graph.E) :
     {c : (C.mergeFaces h).Corner // (C.mergeFaces h).outgoing c = e} ≃
       {c : C.Corner // C.outgoing c = e.val} := by
@@ -497,8 +516,8 @@ private noncomputable def outgoingFiberMergeFacesEquiv (e : (C.mergeFaces h).gra
   exact Nat.card_congr ((C.outgoingFiberMergeFacesEquiv h _).sumCongr
     (C.outgoingFiberMergeFacesEquiv h e))
 
-/-- The edge of `d` lies on exactly the two face sides `d` of `g₁` and `d⁻¹` of `g₂`, so `d` has
-degree two in its link. -/
+/-- The edge of $`d` lies on exactly the two face sides $`d` of {lean}`g₁` and $`d^{-1}` of
+{lean}`g₂`, so $`d` has degree two in its link. -/
 theorem IsMergeable.linkDegree_incoming (h : C.IsMergeable g₁ g₂) :
     C.linkDegree (C.incoming ⟨g₁, ⟨0, C.sides_pos g₁⟩⟩) = 2 := by
   have hd₁ := (C.incoming_eq_outgoing_prevCorner ⟨g₁, ⟨0, C.sides_pos g₁⟩⟩).symm
@@ -545,13 +564,13 @@ theorem card_face_mergeFaces_add_one [Finite C.Face] :
 
 /-! ### The one-skeleton -/
 
-/-- The second side of `g₂ = d⁻¹ Y` starts at the source of `d`. -/
+/-- The second side of $`g_2 = d^{-1} Y` starts at the source of $`d`. -/
 private theorem src_side_one_eq (h : C.IsMergeable g₁ g₂) (h₂ : 1 < C.sides g₂) :
     C.graph.src (C.side g₂ ⟨1, h₂⟩) = C.graph.src (C.incoming ⟨g₁, ⟨0, C.sides_pos g₁⟩⟩) := by
   rw [← C.tgt_side_eq_src_side (i := ⟨0, C.sides_pos g₂⟩) (by dsimp only; split_ifs <;> omega),
     ← outgoing_def _ ⟨_, _⟩, h.outgoing_eq, SerreGraph.tgt_rev]
 
-/-- The side of the merged face at the position where `Y` starts begins at the source of `d`. -/
+/-- The side of the merged face at the position where $`Y` starts begins at the source of $`d`. -/
 theorem src_side_mergeFaces_none_sides_sub_one (h₂ : 1 < C.sides g₂) :
     C.graph.src ((C.mergeFaces h).side none
       ⟨C.sides g₁ - 1, sides_sub_one_lt_mergeFacesSides h₂⟩).val =
@@ -562,7 +581,7 @@ theorem src_side_mergeFaces_none_sides_sub_one (h₂ : 1 < C.sides g₂) :
     ← src_side_one_eq h h₂]
   exact congrArg (fun j => C.graph.src (C.side g₂ j)) (Fin.ext (by dsimp only; omega))
 
-/-- The side of the merged face at the position `0` starts at the target of `d`. -/
+/-- The side of the merged face at the position $`0` starts at the target of $`d`. -/
 theorem src_side_mergeFaces_none_zero :
     C.graph.src ((C.mergeFaces h).side none ⟨0, (C.mergeFaces h).sides_pos none⟩).val =
       C.graph.tgt (C.incoming ⟨g₁, ⟨0, C.sides_pos g₁⟩⟩) := by
@@ -583,7 +602,7 @@ theorem src_side_mergeFaces_none_zero :
       ← src_side_one_eq h h₂]
     exact congrArg (fun j => C.graph.src (C.side g₂ j)) (Fin.ext (by dsimp only; omega))
 
-/-- When `Y` is empty, `g₂ = d⁻¹` is a monogon, so `d` is a loop. -/
+/-- When $`Y` is empty, $`g_2 = d^{-1}` is a monogon, so $`d` is a loop. -/
 theorem IsMergeable.tgt_incoming_eq_src_incoming_of_sides_eq_one (h : C.IsMergeable g₁ g₂)
     (h₂ : C.sides g₂ = 1) : C.graph.tgt (C.incoming ⟨g₁, ⟨0, C.sides_pos g₁⟩⟩) =
       C.graph.src (C.incoming ⟨g₁, ⟨0, C.sides_pos g₁⟩⟩) := by
@@ -591,7 +610,7 @@ theorem IsMergeable.tgt_incoming_eq_src_incoming_of_sides_eq_one (h : C.IsMergea
   rw [← outgoing_def _ ⟨_, _⟩, h.outgoing_eq, SerreGraph.tgt_rev, SerreGraph.src_rev] at hl
   exact hl.symm
 
-/-- In the merged complex the target of `d` is joined to its source, along the sides of `X`. -/
+/-- In the merged complex the target of $`d` is joined to its source, along the sides of $`X`. -/
 theorem IsMergeable.nonempty_path_tgt_src :
     Nonempty ((C.mergeFaces h).graph.Path (C.graph.tgt (C.incoming ⟨g₁, ⟨0, C.sides_pos g₁⟩⟩))
       (C.graph.src (C.incoming ⟨g₁, ⟨0, C.sides_pos g₁⟩⟩))) := by
@@ -606,7 +625,7 @@ theorem IsMergeable.nonempty_path_tgt_src :
 /-! ### Orientability -/
 
 /-- Merging two faces of an orientable complex gives an orientable complex: the merged face takes
-the common orientation of the two faces, which are oriented alike since they traverse `d` in
+the common orientation of the two faces, which are oriented alike since they traverse $`d` in
 opposite directions. -/
 theorem IsOrientable.mergeFaces (hC : C.IsOrientable) : (C.mergeFaces h).IsOrientable := by
   obtain ⟨σ, hσ⟩ := C.isOrientable_iff_forall_outgoing.1 hC
@@ -627,8 +646,8 @@ theorem IsOrientable.mergeFaces (hC : C.IsOrientable) : (C.mergeFaces h).IsOrien
   exact hσ _ _ fun he => hne (mergeFacesCornerOrigin_injective h.ne he)
 
 omit h in
-/-- Two distinct side occurrences of `C`, one of them along the edge of `d`, are not attached
-along the same dart: they would be the occurrences `d` and `d⁻¹`. -/
+/-- Two distinct side occurrences of {lean}`C`, one of them along the edge of $`d`, are not attached
+along the same dart: they would be the occurrences $`d` and $`d^{-1}`. -/
 private theorem IsMergeable.outgoing_ne_of_toGeomEdge_eq (h : C.IsMergeable g₁ g₂) {c c' : C.Corner}
     (hne : c ≠ c') (hc : C.graph.toGeomEdge (C.outgoing c) =
       C.graph.toGeomEdge (C.incoming ⟨g₁, ⟨0, C.sides_pos g₁⟩⟩)) :
@@ -643,7 +662,8 @@ private theorem IsMergeable.outgoing_ne_of_toGeomEdge_eq (h : C.IsMergeable g₁
   exacts [hne rfl, hd he.symm, hd he, hne rfl]
 
 omit h in
-/-- A side occurrence of `C` off the edge of `d` is a side occurrence of the merged complex. -/
+/-- A side occurrence of {lean}`C` off the edge of $`d` is a side occurrence of the merged complex.
+-/
 private theorem IsMergeable.exists_mergeFacesCornerOrigin_eq (h : C.IsMergeable g₁ g₂)
     {c : C.Corner} (hc : C.graph.toGeomEdge (C.outgoing c) ≠
       C.graph.toGeomEdge (C.incoming ⟨g₁, ⟨0, C.sides_pos g₁⟩⟩)) :
@@ -688,7 +708,8 @@ theorem IsOrientable.of_mergeFaces (hM : (C.mergeFaces h).IsOrientable) : C.IsOr
 /-! ### Merging the two faces of a split face -/
 
 variable (C) in
-/-- The two new faces `a₀ ⋯ aₚ₋₁ d` and `d⁻¹ aₚ ⋯ aₙ₋₁` of a split face can be merged along `d`. -/
+/-- The two new faces $`a_0 \cdots a_{p-1} d` and $`d^{-1} a_p \cdots a_{n-1}` of a split face can
+be merged along $`d`. -/
 theorem isMergeable_splitFace (f : C.Face) (p : Fin (C.sides f)) :
     (C.splitFace f p).IsMergeable (.inr true) (.inr false) where
   ne := by simp
@@ -713,7 +734,7 @@ theorem isMergeable_splitFace (f : C.Face) (p : Fin (C.sides f)) :
 variable (C) (f : C.Face) (p : Fin (C.sides f))
 
 /-- Merging the two faces of a split face gives back the faces of the original complex: the merged
-face is the split face, and the other faces are the faces of `C` other than the split face. -/
+face is the split face, and the other faces are the faces of {lean}`C` other than the split face. -/
 noncomputable def mergeFacesSplitFaceFaceEquiv :
     ((C.splitFace f p).mergeFaces (C.isMergeable_splitFace f p)).Face ≃ C.Face := by
   refine Equiv.ofBijective (fun g => g.elim f fun g => Sum.elim Subtype.val (fun _ => f) g.val)
@@ -753,7 +774,7 @@ theorem sides_mergeFacesSplitFaceFaceEquiv
   · rfl
   · cases b <;> simp at hb
 
-/-- Merging the two faces of a split face gives back the side occurrences of `C`, at the same
+/-- Merging the two faces of a split face gives back the side occurrences of {lean}`C`, at the same
 positions of corresponding faces. -/
 noncomputable def mergeFacesSplitFaceCornerEquiv :
     ((C.splitFace f p).mergeFaces (C.isMergeable_splitFace f p)).Corner ≃ C.Corner :=
@@ -770,9 +791,9 @@ noncomputable def mergeFacesSplitFaceCornerEquiv :
     ((C.mergeFacesSplitFaceCornerEquiv f p c).2 : ℕ) = c.2 :=
   (rfl)
 
-/-- Merging the two faces of a split face gives back `C`: corresponding side occurrences are
-attached along corresponding darts, where the darts of the merged complex are those of `C` by
-`SerreGraph.deleteEdgeAddEdgeEquiv`. -/
+/-- Merging the two faces of a split face gives back {lean}`C`: corresponding side occurrences are
+attached along corresponding darts, where the darts of the merged complex are those of {lean}`C` by
+{name}`SerreGraph.deleteEdgeAddEdgeEquiv`. -/
 theorem outgoing_mergeFacesSplitFaceCornerEquiv
     (c : ((C.splitFace f p).mergeFaces (C.isMergeable_splitFace f p)).Corner) :
     C.outgoing (C.mergeFacesSplitFaceCornerEquiv f p c) =
@@ -796,8 +817,8 @@ theorem outgoing_mergeFacesSplitFaceCornerEquiv
     rfl
   · cases g <;> simp at hg
 
-/-- Merging the two faces of a split face gives back `C`: the isomorphism keeps the orientation and
-the starting point of every face, and is the identity on vertices. -/
+/-- Merging the two faces of a split face gives back {lean}`C`: the isomorphism keeps the
+orientation and the starting point of every face, and is the identity on vertices. -/
 noncomputable def mergeFacesSplitFaceIso :
     ((C.splitFace f p).mergeFaces (C.isMergeable_splitFace f p)).Iso C where
   graph := C.graph.deleteEdgeAddEdgeIso (C.incoming_splitFace_inr_true_zero f p)
@@ -834,8 +855,8 @@ noncomputable def mergeFacesSplitFaceIso :
 
 variable {C} (h₂ : 1 < C.sides g₂)
 
-/-- Splitting the merged face `X Y` of `C.mergeFaces h` at the corner where `Y` starts gives back
-the faces of `C`: the two new faces are `g₁` and `g₂`. -/
+/-- Splitting the merged face $`X Y` of {lean}`C.mergeFaces h` at the corner where $`Y` starts gives
+back the faces of {lean}`C`: the two new faces are {lean}`g₁` and {lean}`g₂`. -/
 noncomputable def splitFaceMergeFacesFaceEquiv :
     ((C.mergeFaces h).splitFace none
       ⟨C.sides g₁ - 1, sides_sub_one_lt_mergeFacesSides h₂⟩).Face ≃ C.Face := by
@@ -889,7 +910,7 @@ theorem sides_splitFaceMergeFacesFaceEquiv
     rw [splitFaceMergeFacesFaceEquiv_inr, e, Bool.cond_true]
     omega
 
-/-- Splitting a merged face gives back the side occurrences of `C`, at the same positions of
+/-- Splitting a merged face gives back the side occurrences of {lean}`C`, at the same positions of
 corresponding faces. -/
 noncomputable def splitFaceMergeFacesCornerEquiv :
     ((C.mergeFaces h).splitFace none
@@ -909,8 +930,9 @@ noncomputable def splitFaceMergeFacesCornerEquiv :
     ((C.splitFaceMergeFacesCornerEquiv h h₂ c).2 : ℕ) = c.2 :=
   (rfl)
 
-/-- Splitting a merged face gives back the sources of `C`: the darts of the split complex are
-those of `C` by `SerreGraph.deleteEdgeSumEquiv`, and the new edge runs along the deleted one. -/
+/-- Splitting a merged face gives back the sources of {lean}`C`: the darts of the split complex are
+those of {lean}`C` by {name}`SerreGraph.deleteEdgeSumEquiv`, and the new edge runs along the deleted
+one. -/
 theorem src_deleteEdgeSumEquiv_splitFaceMergeFaces
     (e : ((C.mergeFaces h).splitFace none
       ⟨C.sides g₁ - 1, sides_sub_one_lt_mergeFacesSides h₂⟩).graph.E) :
@@ -920,7 +942,7 @@ theorem src_deleteEdgeSumEquiv_splitFaceMergeFaces
   SerreGraph.src_deleteEdgeSumEquiv (src_side_mergeFaces_none_sides_sub_one h h₂)
     (src_side_mergeFaces_none_zero h) e
 
-/-- The sides of the face `d'⁻¹ Y` of a split merged face are those of `g₂ = d⁻¹ Y`. -/
+/-- The sides of the face $`d'^{-1} Y` of a split merged face are those of $`g_2 = d^{-1} Y`. -/
 private theorem outgoing_splitFaceMergeFacesCornerEquiv_inr_false
     (k : Fin (C.sides g₁ + C.sides g₂ - 2 - (C.sides g₁ - 1) + 1)) :
     C.outgoing (C.splitFaceMergeFacesCornerEquiv h h₂ ⟨.inr false, k⟩) =
@@ -943,7 +965,7 @@ private theorem outgoing_splitFaceMergeFacesCornerEquiv_inr_false
     dsimp only
     omega
 
-/-- The sides of the face `X d'` of a split merged face are those of `g₁ = X d`. -/
+/-- The sides of the face $`X d'` of a split merged face are those of $`g_1 = X d`. -/
 private theorem outgoing_splitFaceMergeFacesCornerEquiv_inr_true (k : Fin (C.sides g₁ - 1 + 1)) :
     C.outgoing (C.splitFaceMergeFacesCornerEquiv h h₂ ⟨.inr true, k⟩) =
       C.graph.deleteEdgeSumEquiv _ (((C.mergeFaces h).splitFace none
@@ -963,7 +985,7 @@ private theorem outgoing_splitFaceMergeFacesCornerEquiv_inr_true (k : Fin (C.sid
     dsimp only
     omega
 
-/-- Splitting a merged face gives back `C`: corresponding side occurrences are attached along
+/-- Splitting a merged face gives back {lean}`C`: corresponding side occurrences are attached along
 corresponding darts. -/
 theorem outgoing_splitFaceMergeFacesCornerEquiv
     (c : ((C.mergeFaces h).splitFace none
@@ -979,9 +1001,9 @@ theorem outgoing_splitFaceMergeFacesCornerEquiv
   · exact outgoing_splitFaceMergeFacesCornerEquiv_inr_false h h₂ k
   · exact outgoing_splitFaceMergeFacesCornerEquiv_inr_true h h₂ k
 
-/-- Splitting the merged face `X Y` of `C.mergeFaces h` at the corner where `Y` starts gives back
-`C`: the isomorphism keeps the orientation and the starting point of every face, and is the identity
-on vertices. -/
+/-- Splitting the merged face $`X Y` of {lean}`C.mergeFaces h` at the corner where $`Y` starts gives
+back {lean}`C`: the isomorphism keeps the orientation and the starting point of every face, and is
+the identity on vertices. -/
 noncomputable def splitFaceMergeFacesIso :
     ((C.mergeFaces h).splitFace none
       ⟨C.sides g₁ - 1, sides_sub_one_lt_mergeFacesSides h₂⟩).Iso C where

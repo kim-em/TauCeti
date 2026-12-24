@@ -9,27 +9,33 @@ public import TauCeti.Combinatorics.SimpleGraph.Coloring.ChromaticPolynomial.Bas
 public import TauCeti.Combinatorics.SimpleGraph.Contract
 
 import Mathlib.Algebra.Polynomial.Roots
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Contraction and the deletion–contraction recurrence
 
-For an edge `uv` of a graph on a finite vertex type, the chromatic polynomial satisfies the
-deletion–contraction recurrence `P_G = P_{G - uv} - P_{G / uv}`: a proper colouring of `G - uv`
-either gives `u` and `v` different colours, and is then a proper colouring of `G`, or gives them
-the same colour, and is then a proper colouring of `G / uv`.
+For an edge $`uv` of a graph on a finite vertex type, the chromatic polynomial satisfies the
+deletion–contraction recurrence $`P_G = P_{G - uv} - P_{G / uv}`: a proper colouring of $`G - uv`
+either gives $`u` and $`v` different colours, and is then a proper colouring of $`G`, or gives them
+the same colour, and is then a proper colouring of $`G / uv`.
 
 ## Main statements
 
-* `SimpleGraph.chromaticPolynomial_eq_sub`: deletion–contraction for the chromatic polynomial.
+* {forward}`SimpleGraph.chromaticPolynomial_eq_sub`: deletion–contraction for the chromatic
+  polynomial.
 
 ## References
 
-* N. Biggs, *Algebraic Graph Theory*, 2nd ed., Cambridge Mathematical Library, Cambridge
+* N. Biggs, _Algebraic Graph Theory_, 2nd ed., Cambridge Mathematical Library, Cambridge
   University Press, 1993, Proposition 9.3, p. 65.
 
-The proof of the recurrence is adapted from `contract_adj_iff` and `chromaticPolynomial_eq_sub`
-of B. Braams, `lean-ASGT`, file
-`ASGT/GraphPolynomials/Chromatic.lean` (<https://github.com/bjbraams/lean-ASGT>).
+The proof of the recurrence is adapted from the source's lemma characterising adjacency in a
+contraction and
+{forward (full := SimpleGraph.chromaticPolynomial_eq_sub)}`chromaticPolynomial_eq_sub` of B. Braams,
+[lean-ASGT](https://github.com/bjbraams/lean-ASGT), file ASGT/GraphPolynomials/Chromatic.lean
+({url}`https://github.com/bjbraams/lean-ASGT`).
 -/
 
 public section
@@ -40,8 +46,8 @@ namespace SimpleGraph
 
 variable {V : Type*} {G : SimpleGraph V} {u v : V}
 
-/-- A proper colouring of `G - uv` that gives `u` and `v` the same colour is proper for the
-contraction `G / uv`. -/
+/-- A proper colouring of $`G - uv` that gives {lean}`u` and {lean}`v` the same colour is proper for
+the contraction $`G / uv`. -/
 private theorem ne_of_contract_adj {α : Type*} (c : (G.deleteEdges {s(u, v)}).Coloring α)
     (hc : c u = c v) {x y : {x // x ≠ v}} (h : (G.contract u v).Adj x y) :
     c (x : V) ≠ c (y : V) := by
@@ -58,8 +64,8 @@ private theorem ne_of_contract_adj {α : Type*} (c : (G.deleteEdges {s(u, v)}).C
   · rw [hc]
     exact (hD hG (Or.inr fun e ↦ hne (Subtype.ext e)) (Or.inl x.property)).symm
 
-/-- For an edge `uv`, the proper colourings of `G - uv` that give `u` and `v` different colours
-are the proper colourings of `G`. -/
+/-- For an edge $`uv`, the proper colourings of $`G - uv` that give {lean}`u` and {lean}`v`
+different colours are the proper colourings of {lean}`G`. -/
 theorem natCard_coloring_deleteEdges_ne (huv : G.Adj u v) (α : Type*) :
     Nat.card {c : (G.deleteEdges {s(u, v)}).Coloring α // c u ≠ c v} =
       Nat.card (G.Coloring α) := by
@@ -73,8 +79,8 @@ theorem natCard_coloring_deleteEdges_ne (huv : G.Adj u v) (α : Type*) :
     exacts [c.property, c.property.symm]
   · exact c.val.valid (deleteEdges_adj.2 ⟨hxy, h⟩)
 
-/-- For `u ≠ v`, the proper colourings of `G - uv` that give `u` and `v` the same colour
-correspond to the proper colourings of the contraction `G / uv`, by restriction. -/
+/-- For $`u \ne v`, the proper colourings of $`G - uv` that give {lean}`u` and {lean}`v` the same
+colour correspond to the proper colourings of the contraction $`G / uv`, by restriction. -/
 theorem natCard_coloring_deleteEdges_eq (huv : u ≠ v) (α : Type*) :
     Nat.card {c : (G.deleteEdges {s(u, v)}).Coloring α // c u = c v} =
       Nat.card ((G.contract u v).Coloring α) := by
@@ -92,8 +98,8 @@ theorem natCard_coloring_deleteEdges_eq (huv : u ≠ v) (α : Type*) :
   · exact congrArg (fun w : {w // w ≠ v} ↦ c.val w.val) (collapse_of_ne huv hx)
 
 variable (G) in
-/-- **Deletion–contraction** (Biggs, Proposition 9.3). For an edge `uv` of a graph on a finite
-vertex type, `P_G = P_{G - uv} - P_{G / uv}`. -/
+/-- *Deletion–contraction* (Biggs, Proposition 9.3). For an edge $`uv` of a graph on a finite
+vertex type, $`P_G = P_{G - uv} - P_{G / uv}`. -/
 theorem chromaticPolynomial_eq_sub [Finite V] (huv : G.Adj u v) [Fintype G.edgeSet]
     [Fintype (G.deleteEdges {s(u, v)}).edgeSet] [Fintype (G.contract u v).edgeSet] :
     G.chromaticPolynomial =

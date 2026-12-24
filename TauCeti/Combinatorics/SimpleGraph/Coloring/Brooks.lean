@@ -11,45 +11,49 @@ public import TauCeti.Combinatorics.SimpleGraph.Connectivity.CutVertex
 
 import TauCeti.Combinatorics.SimpleGraph.Coloring.Degeneracy
 import TauCeti.Combinatorics.SimpleGraph.Degree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Colouring connected graphs of bounded degree with `k` colours
+# Colouring connected graphs of bounded degree with $`k` colours
 
-Every graph whose degrees are at most `k` can be coloured with `k + 1` colours
-(`SimpleGraph.colorable_maxDegree_add_one`). Brooks' theorem says that one colour fewer suffices
-for a connected graph that is neither complete nor an odd cycle. This file proves the three
+Every graph whose degrees are at most $`k` can be coloured with $`k + 1` colours
+({name}`SimpleGraph.colorable_maxDegree_add_one`). Brooks' theorem says that one colour fewer
+suffices for a connected graph that is neither complete nor an odd cycle. This file proves the three
 colouring statements on which L. Lovász's proof of Brooks' theorem rests. Each of them colours a
-graph whose degrees are at most `k` with `k` colours by the greedy argument of
-`SimpleGraph.exists_extend_of_forall_exists_card_add_card_lt`, ordering the vertices so that each,
-when it is coloured, has a neighbour that is not yet coloured or two neighbours of equal colour.
+graph whose degrees are at most $`k` with $`k` colours by the greedy argument of
+{name}`SimpleGraph.exists_extend_of_forall_exists_card_add_card_lt`, ordering the vertices so that
+each, when it is coloured, has a neighbour that is not yet coloured or two neighbours of equal
+colour.
 
-* A preconnected graph one of whose degrees is less than `k` can be coloured with `k` colours:
+* A preconnected graph one of whose degrees is less than $`k` can be coloured with $`k` colours:
   colour the vertices in decreasing distance from that vertex.
-* If a vertex `v` has two nonadjacent neighbours `u` and `w` such that deleting `u` and `w` leaves a
-  preconnected graph, then the graph can be coloured with `k` colours: give `u` and `w` the same
-  colour and colour the remaining vertices in decreasing distance from `v`.
-* A preconnected finite graph with a cut vertex `x` can be coloured with `k` colours: each side
-  of `x`, taken together with `x`, misses a vertex of the graph, so it can be coloured with `k`
-  colours, and the two colourings can be made to agree at `x`.
+* If a vertex $`v` has two nonadjacent neighbours $`u` and $`w` such that deleting $`u` and $`w`
+  leaves a preconnected graph, then the graph can be coloured with $`k` colours: give $`u` and $`w`
+  the same colour and colour the remaining vertices in decreasing distance from $`v`.
+* A preconnected finite graph with a cut vertex $`x` can be coloured with $`k` colours: each side
+  of $`x`, taken together with $`x`, misses a vertex of the graph, so it can be coloured with $`k`
+  colours, and the two colourings can be made to agree at $`x`.
 
-Lovász shows that a connected `k`-regular graph that is not complete, with `k ≥ 3`, either has a
+Lovász shows that a connected $`k`-regular graph that is not complete, with $`k \ge 3`, either has a
 cut vertex or has a vertex with two neighbours as in the second statement; together with the first
 statement for the graphs that are not regular, this gives Brooks' theorem for maximum degree at
-least `3`.
+least $`3`.
 
 ## Main statements
 
-* `SimpleGraph.colorable_of_preconnected_of_degree_lt`: a preconnected graph with all degrees at
-  most `k`, one of them less than `k`, is `k`-colourable.
-* `SimpleGraph.colorable_of_adj_of_adj_of_not_adj`: a finite graph with all degrees at most `k`
-  and a vertex with two nonadjacent neighbours whose deletion leaves a preconnected graph is
-  `k`-colourable.
-* `SimpleGraph.colorable_of_isCutVertex`: a preconnected finite graph with all degrees at most `k`
-  and a cut vertex is `k`-colourable.
+* {forward}`SimpleGraph.colorable_of_preconnected_of_degree_lt`: a preconnected graph with all
+  degrees at most $`k`, one of them less than $`k`, is $`k`-colourable.
+* {forward}`SimpleGraph.colorable_of_adj_of_adj_of_not_adj`: a finite graph with all degrees at most
+  $`k` and a vertex with two nonadjacent neighbours whose deletion leaves a preconnected graph is
+  $`k`-colourable.
+* {forward}`SimpleGraph.colorable_of_isCutVertex`: a preconnected finite graph with all degrees at
+  most $`k` and a cut vertex is $`k`-colourable.
 
 ## References
 
-* L. Lovász, *Three short proofs in graph theory*, J. Combin. Theory Ser. B 19 (1975), 269–271.
+* L. Lovász, _Three short proofs in graph theory_, J. Combin. Theory Ser. B 19 (1975), 269–271.
 -/
 
 public section
@@ -60,8 +64,8 @@ namespace SimpleGraph
 
 variable {V : Type*} {G : SimpleGraph V} {k : ℕ}
 
-/-- A preconnected graph whose degrees are at most `k`, with some vertex of degree less than `k`,
-is `k`-colourable. The vertex set may be infinite. -/
+/-- A preconnected graph whose degrees are at most {lean}`k`, with some vertex of degree less than
+{lean}`k`, is {lean}`k`-colourable. The vertex set may be infinite. -/
 theorem colorable_of_preconnected_of_degree_lt [G.LocallyFinite] (hG : G.Preconnected)
     (hk : ∀ v, G.degree v ≤ k) {v₀ : V} (hv₀ : G.degree v₀ < k) : G.Colorable k := by
   classical
@@ -74,9 +78,9 @@ theorem colorable_of_preconnected_of_degree_lt [G.LocallyFinite] (hG : G.Preconn
   · push Not at hb
     exact ⟨v₀, hb v₀, Nat.le_of_lt_succ <| (card_filter_adj_le_degree v₀ s).trans_lt hv₀⟩
 
-/-- Lovász's lemma. Let the degrees of a finite graph be at most `k`, and let `v` have two
-nonadjacent neighbours `u` and `w` such that deleting `u` and `w` leaves a preconnected graph.
-Then the graph is `k`-colourable. -/
+/-- Lovász's lemma. Let the degrees of a finite graph be at most {lean}`k`, and let {lean}`v` have
+two nonadjacent neighbours {lean}`u` and {lean}`w` such that deleting {lean}`u` and {lean}`w` leaves
+a preconnected graph. Then the graph is {lean}`k`-colourable. -/
 theorem colorable_of_adj_of_adj_of_not_adj [Fintype V] [DecidableRel G.Adj]
     (hk : ∀ v, G.degree v ≤ k) {u v w : V} (hvu : G.Adj v u) (hvw : G.Adj v w)
     (huw : ¬G.Adj u w) (hne : u ≠ w) (hG : (G.induce ({u, w}ᶜ : Set V)).Preconnected) :
@@ -124,8 +128,8 @@ theorem colorable_of_adj_of_adj_of_not_adj [Fintype V] [DecidableRel G.Adj]
     hgreedy
   exact ⟨Coloring.mk f fun {a b} hab ↦ hf (by simp) (by simp) hab⟩
 
-/-- A preconnected finite graph whose degrees are at most `k` and which has a cut vertex is
-`k`-colourable. -/
+/-- A preconnected finite graph whose degrees are at most {lean}`k` and which has a cut vertex is
+{lean}`k`-colourable. -/
 theorem colorable_of_isCutVertex [Fintype V] [DecidableRel G.Adj] (hG : G.Preconnected)
     (hk : ∀ v, G.degree v ≤ k) {x : V} (hx : G.IsCutVertex x) : G.Colorable k := by
   classical

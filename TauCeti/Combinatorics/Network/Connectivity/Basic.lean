@@ -10,60 +10,67 @@ public import Mathlib.SetTheory.Cardinal.Finite
 public import TauCeti.Combinatorics.Network.Menger.Adjacent
 public import TauCeti.Data.ENat.Lattice
 import TauCeti.Combinatorics.Network.Menger.Edge
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Arc connectivity and vertex strong connectivity of arrow families
 
-Let `Q` be an arrow family on a vertex type `V`. A vertex `t` is `k`-arc-reachable from `s`,
-`IsArcReachable Q k s t`, when `t` stays reachable from `s` after deleting any set of fewer than
-`k` arrows; arrows are deleted as identities, so parallel arrows count separately. The family is
-`k`-arc-strong, `IsArcStrong Q k`, when every vertex is `k`-arc-reachable from every vertex, and
-`k`-vertex-strong, `IsVertexStrong Q k`, when it has more than `k` vertices and any two vertices
-outside a set of fewer than `k` deleted vertices remain reachable from each other. The invariants
-`arcConnectivity Q` and `vertexStrongConnectivity Q` are the suprema in `ℕ∞` of the thresholds at
-which these predicates hold. As for undirected graphs, on at most one vertex the arc connectivity
-is `⊤` and the vertex strong connectivity is `0`.
+Let $`Q` be an arrow family on a vertex type $`V`. A vertex $`t` is $`k`-arc-reachable from $`s`,
+{forward_lean (ns := TauCeti.IsArcStrong)}`IsArcReachable Q k s t`, when $`t` stays reachable from
+$`s` after deleting any set of fewer than $`k` arrows; arrows are deleted as identities, so parallel
+arrows count separately. The family is $`k`-arc-strong,
+{forward_lean (ns := TauCeti.IsArcStrong)}`IsArcStrong Q k`, when every vertex is $`k`-arc-reachable
+from every vertex, and $`k`-vertex-strong,
+{forward_lean (ns := TauCeti.IsArcStrong)}`IsVertexStrong Q k`, when it has more than $`k` vertices
+and any two vertices outside a set of fewer than $`k` deleted vertices remain reachable from each
+other. The invariants {forward_lean (ns := TauCeti.IsArcStrong)}`arcConnectivity Q` and
+{forward_lean (ns := TauCeti.IsArcStrong)}`vertexStrongConnectivity Q` are the suprema in {lean}`ℕ∞`
+of the thresholds at which these predicates hold. As for undirected graphs, on at most one vertex
+the arc connectivity is {lean}`(⊤ : ℕ∞)` and the vertex strong connectivity is $`0`.
 
-The threshold `1` for arc strength is strong connectivity in the sense of Mathlib's
-`Quiver.IsStronglyConnected`; for vertex strength it additionally requires at least two vertices.
-The predicates are the directed counterparts of the undirected edge and vertex connectivity
-predicates. When the vertex type and every arrow type are finite,
-`TauCeti.forall_reachableWithout_iff_exists_paths` gives path-family characterizations of both
-local arc reachability and global arc strength. These use `Fin k`-indexed families, and when the
-endpoints coincide the empty path may fill every index.
+The threshold $`1` for arc strength is strong connectivity in the sense of Mathlib's
+{name}`Quiver.IsStronglyConnected`; for vertex strength it additionally requires at least two
+vertices. The predicates are the directed counterparts of the undirected edge and vertex
+connectivity predicates. When the vertex type and every arrow type are finite,
+{name}`TauCeti.forall_reachableWithout_iff_exists_paths` gives path-family characterizations of both
+local arc reachability and global arc strength. These use {forward_lean}`Fin k`-indexed families,
+and when the endpoints coincide the empty path may fill every index.
 
 ## Main results
 
-* `TauCeti.isArcReachable_iff_exists_paths` and `TauCeti.isArcStrong_iff_exists_paths`:
-  arc reachability and arc strength are equivalent to the existence of arrow-disjoint directed
-  path families of the prescribed cardinality.
-* `TauCeti.isVertexStrong_iff_exists_paths`: an arrow family on a finite vertex type is
-  `k`-vertex-strong exactly when it has more than `k` vertices and any two distinct vertices are
-  joined by `k` distinct, pairwise internally vertex-disjoint directed paths. Arrows `s → t` are
+* {forward}`TauCeti.isArcReachable_iff_exists_paths` and
+  {forward}`TauCeti.isArcStrong_iff_exists_paths`: arc reachability and arc strength are equivalent
+  to the existence of arrow-disjoint directed path families of the prescribed cardinality.
+* {forward}`TauCeti.isVertexStrong_iff_exists_paths`: an arrow family on a finite vertex type is
+  $`k`-vertex-strong exactly when it has more than $`k` vertices and any two distinct vertices are
+  joined by $`k` distinct, pairwise internally vertex-disjoint directed paths. Arrows $`s \to t` are
   allowed, and then contribute one-arrow paths.
-* `TauCeti.IsVertexStrong.isArcStrong` and `TauCeti.vertexStrongConnectivity_le_arcConnectivity`:
-  the directed Whitney inequality.
-* `TauCeti.isArcStrong_iff_le_arcConnectivity` and
-  `TauCeti.isVertexStrong_iff_le_vertexStrongConnectivity`: the invariants record exactly the
-  thresholds at which the predicates hold, the latter on a nonempty vertex type. On the empty type
-  the vertex strong connectivity is `0` although no family on it is `0`-vertex-strong.
+* {forward}`TauCeti.IsVertexStrong.isArcStrong` and
+  {forward}`TauCeti.vertexStrongConnectivity_le_arcConnectivity`: the directed Whitney inequality.
+* {forward}`TauCeti.isArcStrong_iff_le_arcConnectivity` and
+  {forward}`TauCeti.isVertexStrong_iff_le_vertexStrongConnectivity`: the invariants record exactly
+  the thresholds at which the predicates hold, the latter on a nonempty vertex type. On the empty
+  type the vertex strong connectivity is $`0` although no family on it is $`0`-vertex-strong.
 
 ## Implementation notes
 
-The Whitney inequality follows the standard argument: if fewer than `k` arrows leave a set `C`
-containing `s` but not `t`, and some `u ∈ C` has no arrow to some `w ∉ C`, deleting one endpoint of
-each of these arrows, other than `u` and `w`, separates `w` from `u`. Otherwise every pair in
-`C × Cᶜ` is joined by a leaving arrow, which forces at least `|V| - 1` of them.
+The Whitney inequality follows the standard argument: if fewer than $`k` arrows leave a set $`C`
+containing $`s` but not $`t`, and some $`u \in C` has no arrow to some $`w \notin C`, deleting one
+endpoint of each of these arrows, other than $`u` and $`w`, separates $`w` from $`u`. Otherwise
+every pair in $`C \times C^c` is joined by a leaving arrow, which forces at least $`|V| - 1` of
+them.
 
-For global vertex Menger between adjacent vertices `s` and `t`, delete the arrows from `s` to `t`.
-After further deleting fewer than `k - 1` vertices, some third vertex `w` survives, and the
-`k`-vertex-strong family supplies walks from `s` to `w` avoiding `t` and from `w` to `t` avoiding
-`s`, neither of which uses an arrow from `s` to `t`. Local vertex Menger then gives `k - 1` paths,
-to which one arrow from `s` to `t` is added.
+For global vertex Menger between adjacent vertices $`s` and $`t`, delete the arrows from $`s` to
+$`t`. After further deleting fewer than $`k - 1` vertices, some third vertex $`w` survives, and the
+$`k`-vertex-strong family supplies walks from $`s` to $`w` avoiding $`t` and from $`w` to $`t`
+avoiding $`s`, neither of which uses an arrow from $`s` to $`t`. Local vertex Menger then gives
+$`k - 1` paths, to which one arrow from $`s` to $`t` is added.
 
 ## References
 
-* J. Bang-Jensen, G. Gutin, *Digraphs: Theory, Algorithms and Applications*, 2nd ed., Springer,
+* J. Bang-Jensen, G. Gutin, _Digraphs: Theory, Algorithms and Applications_, 2nd ed., Springer,
   2009, Sections 5.1 and 5.4.
 -/
 
@@ -80,8 +87,8 @@ variable {V : Type u} {Q : V → V → Type v} {k l : ℕ} {s t x : V}
 /-! ### Arc reachability -/
 
 variable (Q) in
-/-- The vertex `t` is `k`-arc-reachable from `s` when it stays reachable from `s` after deleting any
-set of fewer than `k` arrows. -/
+/-- The vertex {lean}`t` is {lean}`k`-arc-reachable from {lean}`s` when it stays reachable from
+{lean}`s` after deleting any set of fewer than {lean}`k` arrows. -/
 def IsArcReachable (k : ℕ) (s t : V) : Prop :=
   ∀ F : Finset (Σ x y, Q x y), #F < k → ReachableWithout (F : Set (Σ x y, Q x y)) s t
 
@@ -89,10 +96,10 @@ theorem isArcReachable_def : IsArcReachable Q k s t ↔
     ∀ F : Finset (Σ x y, Q x y), #F < k → ReachableWithout (F : Set (Σ x y, Q x y)) s t :=
   Iff.rfl
 
-/-- **Menger's theorem for local arc connectivity.** When the vertex type and every arrow type are
-finite, a vertex `t` is `k`-arc-reachable from `s` exactly when there is a `Fin k`-indexed family
-of directed `s`-to-`t` paths, no two of which traverse a common arrow. When `s = t`, the empty path
-may fill every index. -/
+/-- *Menger's theorem for local arc connectivity.* When the vertex type and every arrow type are
+finite, a vertex {lean}`t` is {lean}`k`-arc-reachable from {lean}`s` exactly when there is a
+{lean}`Fin k`-indexed family of directed {lean}`s`-to-{lean}`t` paths, no two of which traverse a
+common arrow. When $`s = t`, the empty path may fill every index. -/
 theorem isArcReachable_iff_exists_paths [Finite V] [∀ x y, Finite (Q x y)] :
     IsArcReachable Q k s t ↔
       ∃ P : Fin k → ArrowWalk Q s t, (∀ i, (P i).IsPath) ∧
@@ -103,7 +110,7 @@ theorem isArcReachable_iff_exists_paths [Finite V] [∀ x y, Finite (Q x y)] :
 protected theorem IsArcReachable.zero : IsArcReachable Q 0 s t :=
   fun _ hF ↦ absurd hF (Nat.not_lt_zero _)
 
-/-- Reachability is `1`-arc-reachability. -/
+/-- Reachability is $`1`-arc-reachability. -/
 @[simp]
 theorem isArcReachable_one : IsArcReachable Q 1 s t ↔ Nonempty (ArrowWalk Q s t) := by
   refine ⟨fun h ↦ by simpa using h ∅ (by simp), fun h F hF ↦ ?_⟩
@@ -126,8 +133,9 @@ theorem IsArcReachable.nonempty_arrowWalk (hk : k ≠ 0) (h : IsArcReachable Q k
     Nonempty (ArrowWalk Q s t) :=
   isArcReachable_one.1 (h.anti (Nat.one_le_iff_ne_zero.2 hk))
 
-/-- If `t` is `k`-arc-reachable from `s`, then every finite set of arrows containing all arrows
-that leave a vertex set `C` with `s ∈ C` and `t ∉ C` has at least `k` members. -/
+/-- If {lean}`t` is {lean}`k`-arc-reachable from {lean}`s`, then every finite set of arrows
+containing all arrows that leave a vertex set {lean}`C` with $`s \in C` and $`t \notin C` has at
+least {lean}`k` members. -/
 theorem IsArcReachable.le_card {C : Set V} (h : IsArcReachable Q k s t) (hs : s ∈ C) (ht : t ∉ C)
     {F : Finset (Σ x y, Q x y)}
     (hF : ∀ ⦃v w : V⦄ (e : Q v w), v ∈ C → w ∉ C → ⟨v, w, e⟩ ∈ F) : k ≤ #F := by
@@ -138,17 +146,18 @@ theorem IsArcReachable.le_card {C : Set V} (h : IsArcReachable Q k s t) (hs : s 
 /-! ### Arc-strong arrow families -/
 
 variable (Q) in
-/-- An arrow family is `k`-arc-strong when every vertex is `k`-arc-reachable from every vertex. -/
+/-- An arrow family is {lean}`k`-arc-strong when every vertex is {lean}`k`-arc-reachable from every
+vertex. -/
 def IsArcStrong (k : ℕ) : Prop :=
   ∀ s t, IsArcReachable Q k s t
 
 theorem isArcStrong_def : IsArcStrong Q k ↔ ∀ s t, IsArcReachable Q k s t :=
   Iff.rfl
 
-/-- **Menger's theorem for arc-strong arrow families.** When the vertex type and every arrow type
-are finite, an arrow family is `k`-arc-strong exactly when every ordered pair of vertices is joined
-by a `Fin k`-indexed family of directed paths, no two of which traverse a common arrow. For a pair
-of coinciding vertices, the empty path may fill every index. -/
+/-- *Menger's theorem for arc-strong arrow families.* When the vertex type and every arrow type are
+finite, an arrow family is {lean}`k`-arc-strong exactly when every ordered pair of vertices is
+joined by a {lean}`Fin k`-indexed family of directed paths, no two of which traverse a common arrow.
+For a pair of coinciding vertices, the empty path may fill every index. -/
 theorem isArcStrong_iff_exists_paths [Finite V] [∀ x y, Finite (Q x y)] :
     IsArcStrong Q k ↔ ∀ s t,
       ∃ P : Fin k → ArrowWalk Q s t, (∀ i, (P i).IsPath) ∧
@@ -163,7 +172,7 @@ theorem IsArcStrong.isArcReachable (h : IsArcStrong Q k) (s t : V) : IsArcReacha
 protected theorem IsArcStrong.zero : IsArcStrong Q 0 :=
   fun _ _ ↦ .zero
 
-/-- An arrow family is `1`-arc-strong exactly when it is strongly connected. -/
+/-- An arrow family is $`1`-arc-strong exactly when it is strongly connected. -/
 @[simp]
 theorem isArcStrong_one : IsArcStrong Q 1 ↔ @Quiver.IsStronglyConnected V ⟨Q⟩ :=
   forall₂_congr fun _ _ ↦ isArcReachable_one
@@ -171,15 +180,16 @@ theorem isArcStrong_one : IsArcStrong Q 1 ↔ @Quiver.IsStronglyConnected V ⟨Q
 theorem IsArcStrong.anti (hkl : k ≤ l) (h : IsArcStrong Q l) : IsArcStrong Q k :=
   fun s t ↦ (h s t).anti hkl
 
-/-- An arrow family on at most one vertex is `k`-arc-strong for every `k`. -/
+/-- An arrow family on at most one vertex is {lean}`k`-arc-strong for every {lean}`k`. -/
 theorem IsArcStrong.of_subsingleton [Subsingleton V] : IsArcStrong Q k :=
   fun s t ↦ Subsingleton.elim s t ▸ .refl k s
 
 /-! ### Vertex-strong arrow families -/
 
 variable (Q) in
-/-- An arrow family is `k`-vertex-strong when it has more than `k` vertices, and after deleting any
-set of fewer than `k` vertices, every remaining vertex is reachable from every other. -/
+/-- An arrow family is {lean}`k`-vertex-strong when it has more than {lean}`k` vertices, and after
+deleting any set of fewer than {lean}`k` vertices, every remaining vertex is reachable from every
+other. -/
 def IsVertexStrong (k : ℕ) : Prop :=
   (k : ℕ∞) < ENat.card V ∧
     ∀ X : Finset V, #X < k → ∀ ⦃s⦄, s ∉ X → ∀ ⦃t⦄, t ∉ X → ReachableAvoiding Q (X : Set V) s t
@@ -201,12 +211,12 @@ theorem IsVertexStrong.reachableAvoiding (h : IsVertexStrong Q k) {X : Finset V}
     (hs : s ∉ X) (ht : t ∉ X) : ReachableAvoiding Q (X : Set V) s t :=
   h.2 X hX hs ht
 
-/-- An arrow family is `0`-vertex-strong exactly when it has a vertex. -/
+/-- An arrow family is $`0`-vertex-strong exactly when it has a vertex. -/
 @[simp]
 theorem isVertexStrong_zero : IsVertexStrong Q 0 ↔ Nonempty V := by
   simp [isVertexStrong_def, ENat.card_pos_iff_nonempty]
 
-/-- An arrow family is `1`-vertex-strong exactly when it has two distinct vertices and is
+/-- An arrow family is $`1`-vertex-strong exactly when it has two distinct vertices and is
 strongly connected. -/
 @[simp]
 theorem isVertexStrong_one :
@@ -217,9 +227,9 @@ theorem IsVertexStrong.anti (hkl : k ≤ l) (h : IsVertexStrong Q l) : IsVertexS
   ⟨(Nat.cast_le.2 hkl).trans_lt h.lt_card, fun _ hX _ hs _ ht ↦
     h.reachableAvoiding (hX.trans_le hkl) hs ht⟩
 
-/-- A vertex `u ∈ C` with no arrow to some `w ∉ C` forces at least `k` arrows out of `C` in a
-`k`-vertex-strong family: deleting one endpoint of each, other than `u` and `w`, would separate `w`
-from `u`. -/
+/-- A vertex $`u \in C` with no arrow to some $`w \notin C` forces at least {lean}`k` arrows out of
+{lean}`C` in a {lean}`k`-vertex-strong family: deleting one endpoint of each, other than {lean}`u`
+and {lean}`w`, would separate {lean}`w` from {lean}`u`. -/
 private theorem IsVertexStrong.le_card_of_isEmpty {C : Set V} (h : IsVertexStrong Q k) {u w : V}
     (hu : u ∈ C) (hw : w ∉ C) (huw : IsEmpty (Q u w)) {F : Finset (Σ x y, Q x y)}
     (hF : ∀ ⦃v w : V⦄ (e : Q v w), v ∈ C → w ∉ C → ⟨v, w, e⟩ ∈ F) : k ≤ #F := by
@@ -249,8 +259,9 @@ private theorem IsVertexStrong.le_card_of_isEmpty {C : Set V} (h : IsVertexStron
   split_ifs at hmem
   exacts [hxX (mem_coe.2 hmem), hvX (mem_coe.2 hmem)]
 
-/-- In a `k`-vertex-strong arrow family, at least `k` arrows leave every vertex set `C` containing
-`s` but not `t`: every finite set of arrows containing them all has at least `k` members. -/
+/-- In a {lean}`k`-vertex-strong arrow family, at least {lean}`k` arrows leave every vertex set
+{lean}`C` containing {lean}`s` but not {lean}`t`: every finite set of arrows containing them all has
+at least {lean}`k` members. -/
 theorem IsVertexStrong.le_card {C : Set V} (h : IsVertexStrong Q k) (hs : s ∈ C)
     (ht : t ∉ C) {F : Finset (Σ x y, Q x y)}
     (hF : ∀ ⦃v w : V⦄ (e : Q v w), v ∈ C → w ∉ C → ⟨v, w, e⟩ ∈ F) : k ≤ #F := by
@@ -271,14 +282,16 @@ theorem IsVertexStrong.le_card {C : Set V} (h : IsVertexStrong Q k) (hs : s ∈ 
     exact (Nat.le_sub_one_of_lt h.lt_natCard).trans
       (natCard_sub_one_le_card_of_completeCut hs ht hpair hF)
 
-/-- **The directed Whitney inequality.** A `k`-vertex-strong arrow family is `k`-arc-strong. -/
+/-- *The directed Whitney inequality.* A {lean}`k`-vertex-strong arrow family is
+{lean}`k`-arc-strong. -/
 theorem IsVertexStrong.isArcStrong (h : IsVertexStrong Q k) : IsArcStrong Q k :=
   fun s t F hF ↦ by_contra fun hst ↦
     (h.le_card (C := {v | ReachableWithout (F : Set (Σ x y, Q x y)) s v}) (.refl _ s) hst
       fun _ _ e hv hw ↦ by_contra fun he ↦ hw (hv.tail e (by simpa using he))).not_gt hF
 
-/-- In a `(m + 1)`-vertex-strong arrow family, after deleting the arrows from `s` to `t` and fewer
-than `m` further vertices, `t` stays reachable from `s` through a remaining third vertex. -/
+/-- In a $`(m + 1)`-vertex-strong arrow family, after deleting the arrows from {lean}`s` to
+{lean}`t` and fewer than {lean}`m` further vertices, {lean}`t` stays reachable from {lean}`s`
+through a remaining third vertex. -/
 private theorem IsVertexStrong.reachableAvoiding_withoutHom [Finite V] {m : ℕ}
     (h : IsVertexStrong Q (m + 1)) (hst : s ≠ t) {X : Finset V} (hs : s ∉ X) (ht : t ∉ X)
     (hX : #X < m) :
@@ -305,10 +318,11 @@ private theorem IsVertexStrong.reachableAvoiding_withoutHom [Finite V] {m : ℕ}
   exact ((hsw.withoutHom fun a ha ↦ .inr (by simp [ha.2])).mono (by simp)).trans
     ((hwt'.withoutHom fun a ha ↦ .inl (by simp [ha.1])).mono (by simp))
 
-/-- **Menger's theorem for vertex-strong arrow families.** An arrow family on a finite vertex type
-is `k`-vertex-strong exactly when it has more than `k` vertices and any two distinct vertices `s`
-and `t` are joined by `k` distinct directed paths pairwise sharing no vertex other than `s` and
-`t`. When there are arrows from `s` to `t`, one of these paths may be a single arrow. -/
+/-- *Menger's theorem for vertex-strong arrow families.* An arrow family on a finite vertex type is
+{lean}`k`-vertex-strong exactly when it has more than {lean}`k` vertices and any two distinct
+vertices $`s` and $`t` are joined by {lean}`k` distinct directed paths pairwise sharing no vertex
+other than $`s` and $`t`. When there are arrows from $`s` to $`t`, one of these paths may be a
+single arrow. -/
 theorem isVertexStrong_iff_exists_paths [Finite V] :
     IsVertexStrong Q k ↔ (k : ℕ∞) < ENat.card V ∧ ∀ ⦃s t : V⦄, s ≠ t →
       ∃ P : Fin k → ArrowWalk Q s t, Function.Injective P ∧ (∀ i, (P i).IsPath) ∧
@@ -340,14 +354,14 @@ theorem isVertexStrong_iff_exists_paths [Finite V] :
 /-! ### Numerical invariants -/
 
 variable (Q) in
-/-- The arc connectivity of an arrow family: the supremum in `ℕ∞` of the natural thresholds `k` at
-which it is `k`-arc-strong. It is `⊤` when there is at most one vertex. -/
+/-- The arc connectivity of an arrow family: the supremum in {lean}`ℕ∞` of the natural thresholds
+$`k` at which it is $`k`-arc-strong. It is {lean}`(⊤ : ℕ∞)` when there is at most one vertex. -/
 noncomputable def arcConnectivity : ℕ∞ :=
   ⨆ (k : ℕ) (_ : IsArcStrong Q k), (k : ℕ∞)
 
 variable (Q) in
-/-- The vertex strong connectivity of an arrow family: the supremum in `ℕ∞` of the natural
-thresholds `k` at which it is `k`-vertex-strong. It is `0` when there is at most one vertex. -/
+/-- The vertex strong connectivity of an arrow family: the supremum in {lean}`ℕ∞` of the natural
+thresholds $`k` at which it is $`k`-vertex-strong. It is $`0` when there is at most one vertex. -/
 noncomputable def vertexStrongConnectivity : ℕ∞ :=
   ⨆ (k : ℕ) (_ : IsVertexStrong Q k), (k : ℕ∞)
 
@@ -363,13 +377,13 @@ theorem isVertexStrong_iff_le_vertexStrongConnectivity [Nonempty V] (k : ℕ) :
   (Antitone.natCast_le_iSup_iff (fun _ _ hkl (h : IsVertexStrong Q _) ↦ h.anti hkl)
     (isVertexStrong_zero.2 ‹_›)).symm
 
-/-- An arrow family on at most one vertex has arc connectivity `⊤`. -/
+/-- An arrow family on at most one vertex has arc connectivity {lean}`(⊤ : ℕ∞)`. -/
 @[simp]
 theorem arcConnectivity_eq_top_of_subsingleton [Subsingleton V] : arcConnectivity Q = ⊤ :=
   ENat.eq_top_iff_forall_ge.2 fun _ ↦
     (isArcStrong_iff_le_arcConnectivity _).1 .of_subsingleton
 
-/-- An arrow family on at most one vertex has vertex strong connectivity `0`. -/
+/-- An arrow family on at most one vertex has vertex strong connectivity $`0`. -/
 @[simp]
 theorem vertexStrongConnectivity_eq_zero_of_subsingleton [Subsingleton V] :
     vertexStrongConnectivity Q = 0 := by
@@ -390,7 +404,7 @@ theorem vertexStrongConnectivity_lt_card [Finite V] [Nonempty V] :
   rw [Nat.card_eq_fintype_card] at this
   exact Nat.cast_le.2 (Nat.le_sub_one_of_lt this)
 
-/-- **The directed Whitney inequality**, numerical form: the vertex strong connectivity is at most
+/-- *The directed Whitney inequality*, numerical form: the vertex strong connectivity is at most
 the arc connectivity. -/
 theorem vertexStrongConnectivity_le_arcConnectivity :
     vertexStrongConnectivity Q ≤ arcConnectivity Q :=

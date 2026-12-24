@@ -8,23 +8,26 @@ module
 public import Mathlib.Combinatorics.Matroid.IndepAxioms
 public import Mathlib.Combinatorics.Matroid.Rank.ENat
 public import TauCeti.Order.Lattice.Submodular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rank functions of matroids
 
-`TauCeti.exists_matroid_eRk_eq_iff` characterizes the functions on finite sets arising from
-`Matroid.eRk`. The construction combines `IndepMatroid.ofFinset` with
-`TauCeti.IsSubmodular.union_le_of_insert_le` to prove augmentation and compute rank.
+{forward}`TauCeti.exists_matroid_eRk_eq_iff` characterizes the functions on finite sets arising from
+{name}`Matroid.eRk`. The construction combines {name}`IndepMatroid.ofFinset` with
+{name}`TauCeti.IsSubmodular.union_le_of_insert_le` to prove augmentation and compute rank.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- Whitney's characterization of finite-set matroid rank functions: `r` is the restriction of
-`Matroid.eRk` to finite sets if and only if `r` is bounded by cardinality, monotone, and
+/-- Whitney's characterization of finite-set matroid rank functions: {lean}`r` is the restriction of
+{name}`Matroid.eRk` to finite sets if and only if {lean}`r` is bounded by cardinality, monotone, and
 submodular. The ambient type need not be finite. For the rank inequalities, see Goemans,
-*Matroid Optimization*, (R1)–(R3) and Lemma 4.3. -/
+_Matroid Optimization_, (R1)–(R3) and Lemma 4.3. -/
 theorem exists_matroid_eRk_eq_iff {α : Type*} [DecidableEq α] {r : Finset α → ℕ} :
     (∃ M : Matroid α, ∀ S : Finset α, M.eRk (S : Set α) = r S) ↔
       (∀ S, r S ≤ S.card) ∧ Monotone r ∧ IsSubmodular r := by

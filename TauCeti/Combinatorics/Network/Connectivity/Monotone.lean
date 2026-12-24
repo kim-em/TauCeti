@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Combinatorics.Network.Connectivity.Basic
 public import Mathlib.Data.Finset.Preimage
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Directed connectivity under arrow maps and deletion
@@ -15,15 +18,15 @@ Adding arrows preserves directed connectivity. For vertex strong connectivity an
 endpoint-preserving arrow map suffices, whereas arc connectivity requires an injection on each
 arrow type: identifying parallel arrows can reduce the number of disjoint routes.
 
-This file proves these monotonicity statements for both the threshold predicates and their
-numerical invariants. It also proves that deleting a finite set of arrows reduces local and global
+This file proves these monotonicity statements for both the threshold predicates and their numerical
+invariants. It also proves that deleting a finite set of arrows reduces local and global
 arc-connectivity thresholds by at most the number deleted. The theorem
-`arcConnectivity_withoutHom_le` gives the opposite bound: deleting any set of arrows cannot
-increase arc connectivity. No finiteness of vertices or arrow types is required, and loops and
-parallel arrows retain their identities.
+{forward (full := TauCeti.arcConnectivity_withoutHom_le)}`arcConnectivity_withoutHom_le` gives the
+opposite bound: deleting any set of arrows cannot increase arc connectivity. No finiteness of
+vertices or arrow types is required, and loops and parallel arrows retain their identities.
 
 The deletion bound is the directed analogue of the usual edge-connectivity bound; see
-J. Bang-Jensen and G. Gutin, *Digraphs: Theory, Algorithms and Applications*, 2nd ed.,
+J. Bang-Jensen and G. Gutin, _Digraphs: Theory, Algorithms and Applications_, 2nd ed.,
 Springer, 2009, Section 5.1.
 -/
 
@@ -120,8 +123,8 @@ theorem vertexStrongConnectivity_congr (e : ∀ x y, Q x y ≃ R x y) :
   le_antisymm (vertexStrongConnectivity_mono fun x y ↦ e x y)
     (vertexStrongConnectivity_mono fun x y ↦ (e x y).symm)
 
-/-- Deleting `F` reduces a local arc-reachability threshold by at most `F.card`. The deleted
-arrows are counted as identities, including parallel arrows and loops. -/
+/-- Deleting {lean}`F` reduces a local arc-reachability threshold by at most {lean}`F.card`. The
+deleted arrows are counted as identities, including parallel arrows and loops. -/
 theorem IsArcReachable.withoutHom (h : IsArcReachable Q k s t)
     (F : Finset (Σ x y, Q x y)) :
     IsArcReachable (WithoutHom (F : Set (Σ x y, Q x y))) (k - #F) s t := by
@@ -142,13 +145,13 @@ theorem IsArcReachable.withoutHom (h : IsArcReachable Q k s t)
       refine hx.tail ⟨e, heF⟩ fun heB ↦ ?_
       exact he (mem_union_right _ (mem_image_of_mem ι heB))
 
-/-- Deleting `F` reduces a global arc-connectivity threshold by at most `F.card`. -/
+/-- Deleting {lean}`F` reduces a global arc-connectivity threshold by at most {lean}`F.card`. -/
 theorem IsArcStrong.withoutHom (h : IsArcStrong Q k) (F : Finset (Σ x y, Q x y)) :
     IsArcStrong (WithoutHom (F : Set (Σ x y, Q x y))) (k - #F) :=
   isArcStrong_def.2 fun s t ↦ (h.isArcReachable s t).withoutHom F
 
-/-- The arc connectivity before deleting `F` is at most the arc connectivity afterwards plus
-`F.card`. This also applies when either invariant is infinite. -/
+/-- The arc connectivity before deleting {lean}`F` is at most the arc connectivity afterwards plus
+{lean}`F.card`. This also applies when either invariant is infinite. -/
 theorem arcConnectivity_le_withoutHom_add_card (F : Finset (Σ x y, Q x y)) :
     arcConnectivity Q ≤ arcConnectivity (WithoutHom (F : Set (Σ x y, Q x y))) + #F := by
   refine ENat.forall_natCast_le_iff_le.1 fun k hk ↦ ?_

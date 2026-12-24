@@ -19,52 +19,59 @@ import TauCeti.Data.Nat.Choose.Monotone
 import TauCeti.LinearAlgebra.LinearIndependent.Lemmas
 import TauCeti.LinearAlgebra.Matrix.Determinant.RankOne
 import TauCeti.RingTheory.MvPolynomial.Finrank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bollobás's set-pairs inequality
 
-Let `A i` and `B i`, for `i` in a finite index set, be finite sets such that `A i` and `B i` are
-disjoint for every `i`, while `A i` meets `B j` whenever `i ≠ j`. Bollobás's inequality says that
-`∑ i, 1 / C(#(A i) + #(B i), #(A i)) ≤ 1`. In particular, if every `A i` has at most `a` elements
-and every `B i` has at most `b` elements, there are at most `C(a + b, a)` indices.
+Let $`A(i)` and $`B(i)`, for $`i` in a finite index set, be finite sets such that $`A(i)` and
+$`B(i)` are disjoint for every $`i`, while $`A(i)` meets $`B(j)` whenever $`i \ne j`. Bollobás's
+inequality says that $`\sum_i 1 / C(\#(A(i)) + \#(B(i)), \#(A(i))) \le 1`. In particular, if every
+$`A(i)` has at most $`a` elements and every $`B(i)` has at most $`b` elements, there are at most
+$`C(a + b, a)` indices.
 
-The bound `C(a + b, a)` survives when the indices are linearly ordered and `A i` is only required
-to meet `B j` for `i < j`: this is Frankl's skew set-pairs theorem. Its proof is linear-algebraic,
-while Bollobás's inequality is proved by counting.
+The bound $`C(a + b, a)` survives when the indices are linearly ordered and $`A(i)` is only required
+to meet $`B(j)` for $`i < j`: this is Frankl's skew set-pairs theorem. Its proof is
+linear-algebraic, while Bollobás's inequality is proved by counting.
 
 ## Main results
 
-* `Finset.sum_inv_choose_le_one`: Bollobás's inequality for pairs indexed by a finset.
-* `Fintype.sum_inv_choose_le_one`: the same for pairs indexed by a finite type, such as `Fin m`.
-* `Finset.card_le_choose_of_card_le`: at most `C(a + b, a)` pairs when every `A i` has at most `a`
-  and every `B i` at most `b` elements.
-* `Finset.card_le_choose_of_skew`: the skew set-pairs theorem, for pairs indexed by a finset of a
-  linearly ordered type.
-* `Fintype.card_le_choose_of_skew`: the same for pairs indexed by a finite linearly ordered type,
-  such as `Fin m`.
-* `Fintype.card_le_card_of_card_inter_eq_one`: if moreover `A i` and `B j` meet in exactly one
-  element for `i ≠ j`, there are at most as many pairs as elements, unless there is exactly one.
+* {forward}`Finset.sum_inv_choose_le_one`: Bollobás's inequality for pairs indexed by a finset.
+* {forward}`Fintype.sum_inv_choose_le_one`: the same for pairs indexed by a finite type, such as
+  {forward_lean}`Fin m`.
+* {forward}`Finset.card_le_choose_of_card_le`: at most $`C(a + b, a)` pairs when every $`A(i)` has
+  at most $`a` and every $`B(i)` at most $`b` elements.
+* {forward}`Finset.card_le_choose_of_skew`: the skew set-pairs theorem, for pairs indexed by a
+  finset of a linearly ordered type.
+* {forward}`Fintype.card_le_choose_of_skew`: the same for pairs indexed by a finite linearly ordered
+  type, such as {forward_lean}`Fin m`.
+* {forward}`Fintype.card_le_card_of_card_inter_eq_one`: if moreover $`A(i)` and $`B(j)` meet in
+  exactly one element for $`i \ne j`, there are at most as many pairs as elements, unless there is
+  exactly one.
 
 ## Implementation notes
 
 For the skew theorem we use the polynomial form of Lovász's general-position argument rather than
-exterior products. The elements of the sets are labelled by distinct nonzero rationals `t x`. To
-`A i` we attach the homogeneous polynomial `∏ x ∈ A i, ∑ r, t x ^ r • X r` of degree `#(A i)` in
-the `l + 1` variables `X 0, …, X l`, padded to degree `k`; to `B j` we attach the coefficient
-vector of `∏ b ∈ B j, (X - t b)`. The value of the first at the second vanishes exactly when
-`A i` meets `B j`, so the polynomials are linearly independent by a triangular argument, in the
-space of homogeneous polynomials of degree `k` in `l + 1` variables, of dimension `C(k + l, k)`.
+exterior products. The elements of the sets are labelled by distinct nonzero rationals $`t(x)`. To
+$`A(i)` we attach the homogeneous polynomial $`\prod_{x \in A(i)} \sum_r t(x)^r \cdot X(r)` of
+degree $`\#(A(i))` in the $`l + 1` variables $`X 0, \ldots, X l`, padded to degree $`k`; to $`B(j)`
+we attach the coefficient vector of $`\prod_{b \in B(j)} (X - t(b))`. The value of the first at the
+second vanishes exactly when $`A(i)` meets $`B(j)`, so the polynomials are linearly independent by a
+triangular argument, in the space of homogeneous polynomials of degree $`k` in $`l + 1` variables,
+of dimension $`C(k + l, k)`.
 
 ## References
 
-* B. Bollobás, *On generalized graphs*, Acta Math. Acad. Sci. Hungar. 16 (1965), 447–452.
-* P. Frankl, *An extremal problem for two families of sets*, European J. Combin. 3 (1982),
+* B. Bollobás, _On generalized graphs_, Acta Math. Acad. Sci. Hungar. 16 (1965), 447–452.
+* P. Frankl, _An extremal problem for two families of sets_, European J. Combin. 3 (1982),
   125–127.
-* L. Lovász, *Flats in matroids and geometric graphs*, in *Combinatorial Surveys*, Academic Press
+* L. Lovász, _Flats in matroids and geometric graphs_, in _Combinatorial Surveys_, Academic Press
   (1977), 45–86.
-* J. Matoušek, *Thirty-three Miniatures*, Student Mathematical Library 53, AMS (2010),
+* J. Matoušek, _Thirty-three Miniatures_, Student Mathematical Library 53, AMS (2010),
   Miniature 33.
-* J. O'Neill and J. Verstraëte, *Bollobás-type inequalities on set k-tuples*, arXiv:1812.00537,
+* J. O'Neill and J. Verstraëte, _Bollobás-type inequalities on set k-tuples_, arXiv:1812.00537,
   Theorem 1.
 -/
 
@@ -75,9 +82,9 @@ namespace Finset
 variable {𝕜 ι β : Type*} [Semifield 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜] [DecidableEq β]
 
 omit [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜] in
-/-- The averaging identity behind Bollobás's inequality: for disjoint `A` and nonempty `B`
-contained in `U`, the weights of the pairs `(A, B \ {x})` over `x ∈ U \ A` add up to `#U` times
-the weight of `(A, B)`. -/
+/-- The averaging identity behind Bollobás's inequality: for disjoint {lean}`A` and nonempty
+{lean}`B` contained in {lean}`U`, the weights of the pairs $`(A, B \setminus \{x\})` over
+$`x \in U \setminus A` add up to {lean}`#U` times the weight of $`(A, B)`. -/
 private lemma sum_sdiff_inv_choose_add_card_erase [CharZero 𝕜] {U A B : Finset β} (hA : A ⊆ U)
     (hB : B ⊆ U) (hAB : Disjoint A B) (hBne : B.Nonempty) :
     ∑ x ∈ U \ A, ((#A + #(B.erase x)).choose #A : 𝕜)⁻¹ =
@@ -107,9 +114,9 @@ private lemma sum_sdiff_inv_choose_add_card_erase [CharZero 𝕜] {U A B : Finse
   simp [← card_sdiff_add_card_eq_card hA, ← card_sdiff_add_card_eq_card hBUA, hb, key]
   ring
 
-/-- **Bollobás's set-pairs inequality.** Let `A i` and `B i`, for `i ∈ s`, be finite sets such
-that `A i` and `B i` are disjoint for every `i`, while `A i` meets `B j` whenever `i ≠ j`. Then
-the numbers `1 / C(#(A i) + #(B i), #(A i))` add up to at most `1`. -/
+/-- *Bollobás's set-pairs inequality.* Let $`A(i)` and $`B(i)`, for $`i \in s`, be finite sets such
+that $`A(i)` and $`B(i)` are disjoint for every $`i`, while $`A(i)` meets $`B(j)` whenever
+$`i \ne j`. Then the numbers $`1 / C(\#(A(i)) + \#(B(i)), \#(A(i)))` add up to at most $`1`. -/
 theorem sum_inv_choose_le_one (s : Finset ι) (A B : ι → Finset β)
     (hdisj : ∀ i ∈ s, Disjoint (A i) (B i))
     (hmeet : ∀ i ∈ s, ∀ j ∈ s, i ≠ j → (A i ∩ B j).Nonempty) :
@@ -159,9 +166,9 @@ theorem sum_inv_choose_le_one (s : Finset ι) (A B : ι → Finset β)
           exact ⟨y, mem_inter.mpr ⟨hyA, mem_erase.mpr ⟨fun h ↦ hi.2 (h ▸ hyA), hyB⟩⟩⟩
     _ = #U * 1 := by simp
 
-/-- If every `A i` has at most `a` and every `B i` at most `b` elements, with `A i` and `B i`
-disjoint for every `i` and `A i` meeting `B j` whenever `i ≠ j`, there are at most `C(a + b, a)`
-indices. -/
+/-- If every $`A(i)` has at most {lean}`a` and every $`B(i)` at most {lean}`b` elements, with
+$`A(i)` and $`B(i)` disjoint for every $`i` and $`A(i)` meeting $`B(j)` whenever $`i \ne j`, there
+are at most $`C(a + b, a)` indices. -/
 theorem card_le_choose_of_card_le (s : Finset ι) (A B : ι → Finset β) {a b : ℕ}
     (hA : ∀ i ∈ s, #(A i) ≤ a) (hB : ∀ i ∈ s, #(B i) ≤ b)
     (hdisj : ∀ i ∈ s, Disjoint (A i) (B i))
@@ -185,10 +192,10 @@ open Finset
 variable {𝕜 ι β : Type*} [Semifield 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜] [DecidableEq β]
   [Fintype ι]
 
-/-- **Bollobás's set-pairs inequality**, for pairs indexed by a finite type such as `Fin m`. Let
-`A i` and `B i` be finite sets such that `A i` and `B i` are disjoint for every `i`, while `A i`
-meets `B j` whenever `i ≠ j`. Then the numbers `1 / C(#(A i) + #(B i), #(A i))` add up to at
-most `1`. -/
+/-- *Bollobás's set-pairs inequality*, for pairs indexed by a finite type such as
+{forward_lean}`Fin m`. Let $`A(i)` and $`B(i)` be finite sets such that $`A(i)` and $`B(i)` are
+disjoint for every $`i`, while $`A(i)` meets $`B(j)` whenever $`i \ne j`. Then the numbers
+$`1 / C(\#(A(i)) + \#(B(i)), \#(A(i)))` add up to at most $`1`. -/
 theorem sum_inv_choose_le_one (A B : ι → Finset β) (hdisj : ∀ i, Disjoint (A i) (B i))
     (hmeet : ∀ i j, i ≠ j → (A i ∩ B j).Nonempty) :
     ∑ i, ((#(A i) + #(B i)).choose #(A i) : 𝕜)⁻¹ ≤ 1 :=
@@ -204,9 +211,9 @@ open MvPolynomial
 
 variable {ι β : Type*}
 
-/-- The linear form `∑ r, c ^ r • X r` in the `l + 1` variables `X 0, …, X l`. Evaluated at the
-coefficient vector of a polynomial of degree at most `l`, it gives the value of that polynomial
-at `c`. -/
+/-- The linear form $`\sum_r c^r \cdot X(r)` in the $`l + 1` variables $`X 0, \ldots, X l`.
+Evaluated at the coefficient vector of a polynomial of degree at most {lean}`l`, it gives the value
+of that polynomial at {lean}`c`. -/
 private noncomputable def momentForm (l : ℕ) (c : ℚ) : MvPolynomial (Fin (l + 1)) ℚ :=
   ∑ r : Fin (l + 1), C (c ^ (r : ℕ)) * X r
 
@@ -218,9 +225,9 @@ private lemma aeval_momentForm {l : ℕ} {q : Polynomial ℚ} (hq : q.natDegree 
   rw [Polynomial.eval_eq_sum_range' (Nat.lt_succ_of_le hq), ← Fin.sum_univ_eq_sum_range]
   simp [momentForm, mul_comm]
 
-/-- The homogeneous polynomial of degree `k` attached to a set `A` with at most `k` elements:
-the product of the moment forms of the labels `t x` of its elements, padded with the moment form
-of `0`. -/
+/-- The homogeneous polynomial of degree {lean}`k` attached to a set {lean}`A` with at most
+{lean}`k` elements: the product of the moment forms of the labels $`t(x)` of its elements, padded
+with the moment form of $`0`. -/
 private noncomputable def skewPoly (l k : ℕ) (t : β → ℚ) (A : Finset β) :
     MvPolynomial (Fin (l + 1)) ℚ :=
   momentForm l 0 ^ (k - #A) * ∏ x ∈ A, momentForm l (t x)
@@ -231,8 +238,9 @@ private lemma isHomogeneous_skewPoly {l k : ℕ} (t : β → ℚ) {A : Finset β
     (IsHomogeneous.prod A _ (fun _ ↦ 1) fun x _ ↦ isHomogeneous_momentForm l (t x))
   simpa [skewPoly, Nat.sub_add_cancel hA] using this
 
-/-- Evaluated at the coefficients of `∏ b ∈ B, (X - t b)`, the polynomial of `A` vanishes exactly
-when `A` meets `B`, provided the labels are nonzero on `B` and separate `A` from `B`. -/
+/-- Evaluated at the coefficients of {lean}`∏ b ∈ B, (Polynomial.X - Polynomial.C (t b))`, the
+polynomial of {lean}`A` vanishes exactly when {lean}`A` meets {lean}`B`, provided the labels are
+nonzero on {lean}`B` and separate {lean}`A` from {lean}`B`. -/
 private lemma aeval_skewPoly_eq_zero_iff [DecidableEq β] {l k : ℕ} {t : β → ℚ} {A B : Finset β}
     (hB : #B ≤ l) (ht0 : ∀ b ∈ B, t b ≠ 0) (ht : ∀ x ∈ A, ∀ b ∈ B, t x = t b → x = b) :
     aeval (fun r : Fin (l + 1) ↦ (∏ b ∈ B, (Polynomial.X - Polynomial.C (t b))).coeff r)
@@ -253,12 +261,13 @@ private lemma exists_injOn_ne_zero (U : Finset β) :
     fun x hx ↦ by simp only [hx, dite_true]; positivity, fun x hx y hy hxy ↦ ?_⟩
   simpa [hx, hy, Fin.val_inj] using hxy
 
-/-- **The skew set-pairs theorem** (Frankl). Let `A i` and `B i`, for `i` in a finite set `s` of a
-linearly ordered type, be finite sets with at most `k` and at most `l` elements, such that `A i`
-and `B i` are disjoint for every `i ∈ s` and `A i` meets `B j` whenever `i < j`. Then `s` has at
-most `C(k + l, k)` elements.
+/-- *The skew set-pairs theorem* (Frankl). Let $`A(i)` and $`B(i)`, for $`i` in a finite set
+{lean}`s` of a linearly ordered type, be finite sets with at most {lean}`k` and at most {lean}`l`
+elements, such that $`A(i)` and $`B(i)` are disjoint for every $`i \in s` and $`A(i)` meets $`B(j)`
+whenever $`i < j`. Then {lean}`s` has at most $`C(k + l, k)` elements.
 
-Unlike `Finset.card_le_choose_of_card_le`, the sets `A j` and `B i` may be disjoint for `i < j`.
+Unlike {name}`Finset.card_le_choose_of_card_le`, the sets $`A(j)` and $`B(i)` may be disjoint for
+$`i < j`.
 -/
 theorem card_le_choose_of_skew [DecidableEq β] [LinearOrder ι] (s : Finset ι)
     (A B : ι → Finset β) {k l : ℕ} (hA : ∀ i ∈ s, #(A i) ≤ k) (hB : ∀ i ∈ s, #(B i) ≤ l)
@@ -304,10 +313,10 @@ open Finset
 
 variable {ι β : Type*} [DecidableEq β] [Fintype ι] [LinearOrder ι]
 
-/-- **The skew set-pairs theorem** (Frankl), for pairs indexed by a finite linearly ordered type
-such as `Fin m`. Let `A i` and `B i` be finite sets with at most `k` and at most `l` elements,
-such that `A i` and `B i` are disjoint for every `i` and `A i` meets `B j` whenever `i < j`. Then
-there are at most `C(k + l, k)` indices. -/
+/-- *The skew set-pairs theorem* (Frankl), for pairs indexed by a finite linearly ordered type such
+as {forward_lean}`Fin m`. Let $`A(i)` and $`B(i)` be finite sets with at most {lean}`k` and at most
+{lean}`l` elements, such that $`A(i)` and $`B(i)` are disjoint for every $`i` and $`A(i)` meets
+$`B(j)` whenever $`i < j`. Then there are at most $`C(k + l, k)` indices. -/
 theorem card_le_choose_of_skew (A B : ι → Finset β) {k l : ℕ} (hA : ∀ i, #(A i) ≤ k)
     (hB : ∀ i, #(B i) ≤ l) (hdisj : ∀ i, Disjoint (A i) (B i))
     (hmeet : ∀ i j, i < j → (A i ∩ B j).Nonempty) :
@@ -317,10 +326,10 @@ theorem card_le_choose_of_skew (A B : ι → Finset β) {k l : ℕ} (hA : ∀ i,
 
 open Matrix in
 omit [LinearOrder ι] in
-/-- Let `A i` and `B i`, for `i` in a finite type `ι`, be finite sets of a finite type `β` such
-that `A i` and `B i` are disjoint for every `i`, while `A i` and `B j` meet in exactly one element
-whenever `i ≠ j`. Unless `ι` has exactly one element, there are at most as many indices as elements
-of `β`. -/
+/-- Let $`A(i)` and $`B(i)`, for $`i` in a finite type {lean}`ι`, be finite sets of a finite type
+{lean}`β` such that $`A(i)` and $`B(i)` are disjoint for every $`i`, while $`A(i)` and $`B(j)` meet
+in exactly one element whenever $`i \ne j`. Unless {lean}`ι` has exactly one element, there are at
+most as many indices as elements of {lean}`β`. -/
 theorem card_le_card_of_card_inter_eq_one [Fintype β] (A B : ι → Finset β)
     (hdisj : ∀ i, Disjoint (A i) (B i)) (hone : ∀ i j, i ≠ j → #(A i ∩ B j) = 1)
     (hι : Fintype.card ι ≠ 1) : Fintype.card ι ≤ Fintype.card β := by

@@ -16,45 +16,52 @@ import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
 import Mathlib.Data.Fin.Tuple.Reflection
 import Mathlib.Data.Rat.Cast.Order
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local induced counting at transversal placements
 
-Let `φ` be a transversal placement of a colored pattern `F` on `k` vertices into a triadic
-complex `C`, and `ψ` a route over it. The placed count `H.placedInducedCopyCount φ ψ` counts the
-labelled induced copies of `F` in `H` sending every pattern vertex into its assigned cell and every
-canonical pattern pair onto its assigned pair color. Its prediction `H.expectedInducedCountAt φ ψ`
-is the cell-size product times the pair-color densities of the route times the relative density,
-over the induced polyad, of the pattern color of every increasing pattern triple.
+Let $`\varphi` be a transversal placement of a colored pattern $`F` on $`k` vertices into a triadic
+complex $`C`, and $`\psi` a route over it. The placed count
+{name (full := TauCeti.Colored3Graph.placedInducedCopyCount)}`placedInducedCopyCount` of $`H` at
+$`\varphi` and $`\psi` counts the labelled induced copies of $`F` in $`H` sending every pattern
+vertex into its assigned cell and every canonical pattern pair onto its assigned pair color. Its
+prediction {name (full := TauCeti.Colored3Graph.expectedInducedCountAt)}`expectedInducedCountAt` is
+the cell-size product times the pair-color densities of the route times the relative density, over
+the induced polyad, of the pattern color of every increasing pattern triple.
 
-This file proves the local counting lemma for these placed counts: if the lower skeleton of `C`
-is `ε`-regular and `H` is `η`-top-regular at rank one over the induced polyad of every increasing
-pattern triple, then the placed count and its prediction differ by at most
-`(k.choose 2 * ε + k.choose 3 * η)` times the cell-size product. No lower bound on the pair or
-triple densities is needed, and rank one suffices.
+This file proves the local counting lemma for these placed counts: if the lower skeleton of $`C` is
+$`\varepsilon`-regular and $`H` is $`\eta`-top-regular at rank one over the induced polyad of every
+increasing pattern triple, then the placed count and its prediction differ by at most
+$`\left(\binom{k}{2} \varepsilon + \binom{k}{3} \eta\right)` times the cell-size product. No lower
+bound on the pair or triple densities is needed, and rank one suffices.
 
 ## Main results
 
-* `TauCeti.Colored3Graph.abs_placedInducedCopyCount_sub_expectedInducedCountAt_le`: the local
-  counting lemma at a transversal placement.
+* {forward}`TauCeti.Colored3Graph.abs_placedInducedCopyCount_sub_expectedInducedCountAt_le`: the
+  local counting lemma at a transversal placement.
 
 ## Implementation notes
 
-The maps realizing the route without top-color constraints are counted by the pair-color
-counting lemma `abs_lowerRouteCountAt_sub_expectedLowerRouteCountAt_le`. The top-color indicators
-are then replaced by their relative densities one increasing pattern triple `i < j < l` at a time,
-as in the telescoping proof of the graph counting lemma. Once the coordinates outside `i, j, l`
-are fixed, every remaining condition (a pair color, or the top color of another pattern triple,
-which misses one of `i, j, l`) constrains at most two of the three free coordinates. The
-admissible values at `(i, j, l)` therefore form the support of a subpolyad of the induced polyad,
-on which `IsTopRegularOverPolyad.abs_relDensityOn_sub_mul_card_le` bounds the color discrepancy
-by `η` times the polyad support.
+The maps realizing the route without top-color constraints are counted by the pair-color counting
+lemma
+{name (full := TauCeti.abs_lowerRouteCountAt_sub_expectedLowerRouteCountAt_le)}`abs_lowerRouteCountAt_sub_expectedLowerRouteCountAt_le`.
+The top-color indicators are then replaced by their relative densities one increasing pattern triple
+$`i < j < l` at a time, as in the telescoping proof of the graph counting lemma. Once the
+coordinates outside $`i, j, l` are fixed, every remaining condition (a pair color, or the top color
+of another pattern triple, which misses one of $`i, j, l`) constrains at most two of the three free
+coordinates. The admissible values at $`(i, j, l)` therefore form the support of a subpolyad of the
+induced polyad, on which
+{name (full := TauCeti.Colored3Graph.IsTopRegularOverPolyad.abs_relDensityOn_sub_mul_card_le)}`IsTopRegularOverPolyad.abs_relDensityOn_sub_mul_card_le`
+bounds the color discrepancy by $`\eta` times the polyad support.
 
 ## References
 
-* V. Rödl and M. Schacht, *Regular partitions of hypergraphs: counting lemmas*,
+* V. Rödl and M. Schacht, _Regular partitions of hypergraphs: counting lemmas_,
   Combin. Probab. Comput. 16 (2007).
-* B. Nagle, V. Rödl and M. Schacht, *The counting lemma for regular k-uniform hypergraphs*,
+* B. Nagle, V. Rödl and M. Schacht, _The counting lemma for regular k-uniform hypergraphs_,
   Random Structures Algorithms 28 (2006).
 -/
 
@@ -70,21 +77,21 @@ variable {κ V : Type*} [DecidableEq κ] [Fintype V] [DecidableEq V] {C : Triadi
   {F : FiniteColored3Pattern κ} (H : Colored3Graph κ V) {φ : PatternPlacement3 C F}
   (ψ : PairColorPlacement3 φ)
 
-/-- The values of `g` at an increasing triple of coordinates. -/
+/-- The values of {lean}`g` at an increasing triple of coordinates. -/
 private def tripleAt {k : ℕ} (g : Fin k → V)
     (t : {t : Fin k × Fin k × Fin k // t.1 < t.2.1 ∧ t.2.1 < t.2.2}) : Fin 3 → V :=
   ![g t.val.1, g t.val.2.1, g t.val.2.2]
 
 variable (F) in
-/-- The map `g` gives the increasing pattern triple `t` its pattern color. -/
+/-- The map {lean}`g` gives the increasing pattern triple {lean}`t` its pattern color. -/
 private def TopHolds (g : Fin F.k → V)
     (t : {t : Fin F.k × Fin F.k × Fin F.k // t.1 < t.2.1 ∧ t.2.1 < t.2.2}) : Prop :=
   ∃ hg : Injective (tripleAt g t),
     H.color (Set.powersetCard.ofFinEmb 3 V ⟨tripleAt g t, hg⟩) =
       F.tripleColor t.val.1 t.val.2.1 t.val.2.2 t.property.1 t.property.2
 
-/-- The map `g` realizes the pair colors of the route `ψ` and the pattern colors of the
-increasing pattern triples in `s`. -/
+/-- The map {lean}`g` realizes the pair colors of the route {lean}`ψ` and the pattern colors of the
+increasing pattern triples in {lean}`s`. -/
 private def RouteHolds
     (s : Finset {t : Fin F.k × Fin F.k × Fin F.k // t.1 < t.2.1 ∧ t.2.1 < t.2.2})
     (g : Fin F.k → V) : Prop :=
@@ -92,7 +99,7 @@ private def RouteHolds
     C.skeleton.pairColors.colorOfPair (g p.val.1) (g p.val.2) = some (ψ.pairColor p)) ∧
   ∀ t ∈ s, H.TopHolds F g t
 
-/-- The conditions of `RouteHolds` not involving the coordinate `m`. -/
+/-- The conditions of {name}`RouteHolds` not involving the coordinate {lean}`m`. -/
 private def RouteHoldsAway
     (s : Finset {t : Fin F.k × Fin F.k × Fin F.k // t.1 < t.2.1 ∧ t.2.1 < t.2.2}) (m : Fin F.k)
     (g : Fin F.k → V) : Prop :=
@@ -101,9 +108,10 @@ private def RouteHoldsAway
   ∀ t ∈ s, t.val.1 ≠ m → t.val.2.1 ≠ m → t.val.2.2 ≠ m → H.TopHolds F g t
 
 open Classical in
-/-- With the coordinates outside the increasing pattern triple `t` given by `h`, the values at
-`t` realizing `RouteHolds ψ s` form a subpolyad of the polyad that `ψ` induces on `t`: each of
-its three pair graphs collects the conditions avoiding one coordinate of `t`. -/
+/-- With the coordinates outside the increasing pattern triple {lean}`t` given by {lean}`h`, the
+values at {lean}`t` realizing {lean}`H.RouteHolds ψ s` form a subpolyad of the polyad that {lean}`ψ`
+induces on {lean}`t`: each of its three pair graphs collects the conditions avoiding one coordinate
+of {lean}`t`. -/
 private noncomputable def slice
     (s : Finset {t : Fin F.k × Fin F.k × Fin F.k // t.1 < t.2.1 ∧ t.2.1 < t.2.2})
     (t : {t : Fin F.k × Fin F.k × Fin F.k // t.1 < t.2.1 ∧ t.2.1 < t.2.2}) (h : Fin F.k → V) :
@@ -191,8 +199,8 @@ private theorem triple_avoids
   omega
 
 omit [DecidableEq κ] in
-/-- Away from the triples of `s`, the conditions of `RouteHolds` split into those avoiding each
-vertex of `t`. -/
+/-- Away from the triples of {lean}`s`, the conditions of {name}`RouteHolds` split into those
+avoiding each vertex of {lean}`t`. -/
 private theorem routeHolds_iff_routeHoldsAway
     {s : Finset {t : Fin F.k × Fin F.k × Fin F.k // t.1 < t.2.1 ∧ t.2.1 < t.2.2}}
     {t : {t : Fin F.k × Fin F.k × Fin F.k // t.1 < t.2.1 ∧ t.2.1 < t.2.2}} (ht : t ∉ s)
@@ -217,8 +225,9 @@ private theorem routeHolds_insert
   tauto
 
 omit [DecidableEq κ] in
-/-- The values at the increasing pattern triple `t` lying in the slice over `h` are exactly the
-values in the assigned cells whose substitution into `h` realizes `RouteHolds ψ s`. -/
+/-- The values at the increasing pattern triple {lean}`t` lying in the slice over {lean}`h` are
+exactly the values in the assigned cells whose substitution into {lean}`h` realizes
+{lean}`H.RouteHolds ψ s`. -/
 private theorem mem_slice_support
     {s : Finset {t : Fin F.k × Fin F.k × Fin F.k // t.1 < t.2.1 ∧ t.2.1 < t.2.2}}
     {t : {t : Fin F.k × Fin F.k × Fin F.k // t.1 < t.2.1 ∧ t.2.1 < t.2.2}} (ht : t ∉ s)
@@ -267,9 +276,9 @@ private theorem mem_slice_support
 
 omit [DecidableEq κ] in
 open Classical in
-/-- Over the box of assigned cells at `t`, the values whose substitution into `h` realizes
-`RouteHolds ψ s` and satisfies a test `Y` on the substituted triple correspond to the triples of
-the slice satisfying `Y`. -/
+/-- Over the box of assigned cells at {lean}`t`, the values whose substitution into {lean}`h`
+realizes {lean}`H.RouteHolds ψ s` and satisfies a test {lean}`Y` on the substituted triple
+correspond to the triples of the slice satisfying {lean}`Y`. -/
 private theorem card_filter_product_eq_card_filter_slice
     {s : Finset {t : Fin F.k × Fin F.k × Fin F.k // t.1 < t.2.1 ∧ t.2.1 < t.2.2}}
     {t : {t : Fin F.k × Fin F.k × Fin F.k // t.1 < t.2.1 ∧ t.2.1 < t.2.2}} (ht : t ∉ s)
@@ -292,9 +301,9 @@ private theorem card_filter_product_eq_card_filter_slice
     exact ⟨⟨_, hinj⟩, mem_filter.2 ⟨(mem_slice_support ht h _).2 ⟨⟨h₀, h₁, h₂⟩, hR⟩, hY⟩, rfl⟩
 
 open Classical in
-/-- Over the fibre of maps agreeing with `h` outside the increasing pattern triple `t`, the
-top-color indicator of `t` minus `d` times the route indicator sums to the color discrepancy
-`relDensityOn - d` on the slice, times the size of the slice. -/
+/-- Over the fibre of maps agreeing with {lean}`h` outside the increasing pattern triple {lean}`t`,
+the top-color indicator of {lean}`t` minus {lean}`d` times the route indicator sums to the color
+discrepancy {name}`relDensityOn` minus {lean}`d` on the slice, times the size of the slice. -/
 private theorem sum_sum_sum_update_eq
     {s : Finset {t : Fin F.k × Fin F.k × Fin F.k // t.1 < t.2.1 ∧ t.2.1 < t.2.2}}
     {t : {t : Fin F.k × Fin F.k × Fin F.k // t.1 < t.2.1 ∧ t.2.1 < t.2.2}} (ht : t ∉ s)
@@ -347,9 +356,10 @@ private theorem sum_sum_sum_update_eq
   ring
 
 open Classical in
-/-- **One telescoping step.** Testing the deviation of the top-color indicator of a triple `t`
-outside `s` from its relative density against the maps realizing `RouteHolds ψ s` costs at most
-`η` times the cell-size product, when `H` is `η`-top-regular at rank one over the polyad of `t`. -/
+/-- *One telescoping step.* Testing the deviation of the top-color indicator of a triple {lean}`t`
+outside {lean}`s` from its relative density against the maps realizing {lean}`H.RouteHolds ψ s`
+costs at most {lean}`η` times the cell-size product, when {lean}`H` is {lean}`η`-top-regular at rank
+one over the polyad of {lean}`t`. -/
 private theorem abs_card_filter_topHolds_sub_le
     {s : Finset {t : Fin F.k × Fin F.k × Fin F.k // t.1 < t.2.1 ∧ t.2.1 < t.2.2}}
     {t : {t : Fin F.k × Fin F.k × Fin F.k // t.1 < t.2.1 ∧ t.2.1 < t.2.2}} (ht : t ∉ s) {η : ℝ}
@@ -395,8 +405,8 @@ private theorem abs_card_filter_topHolds_sub_le
   exact_mod_cast ψ.card_support_polyad_le t.val.1 t.val.2.1 t.val.2.2 t.property.1 t.property.2
 
 omit [DecidableEq κ] [Fintype V] in
-/-- For an injective `g`, giving the increasing pattern triple `t` its pattern color is a
-condition on the image triple `{g i, g j, g l}`. -/
+/-- For an injective {lean}`g`, giving the increasing pattern triple {lean}`t` its pattern color is
+a condition on the image triple $`\{g(i), g(j), g(l)\}`. -/
 private theorem topHolds_iff_of_injective {g : Fin F.k → V} (hg : Injective g)
     (t : {t : Fin F.k × Fin F.k × Fin F.k // t.1 < t.2.1 ∧ t.2.1 < t.2.2}) :
     H.TopHolds F g t ↔ H.color (Set.powersetCard.ofCard (s := {g t.val.1, g t.val.2.1, g t.val.2.2})
@@ -431,7 +441,7 @@ private theorem placedInducedCopyCount_eq_card_filter :
 omit [DecidableEq κ] in
 open Classical in
 /-- Without top-color constraints, the maps realizing the route are those counted by
-`lowerRouteCountAt`. -/
+{name}`lowerRouteCountAt`. -/
 private theorem lowerRouteCountAt_eq_card_filter :
     lowerRouteCountAt φ ψ = #{g ∈ Fintype.piFinset φ.vertexCell | H.RouteHolds ψ ∅ g} := by
   rw [lowerRouteCountAt_def, lowerRouteMaps_eq_filter_piFinset]
@@ -439,9 +449,9 @@ private theorem lowerRouteCountAt_eq_card_filter :
   exact filter_congr fun g _ ↦ by simp [RouteHolds]
 
 open Classical in
-/-- **Telescoping.** Replacing the top-color indicators of the triples of `s` by their relative
-densities changes the number of maps realizing the route by at most `#s * η` times the cell-size
-product. -/
+/-- *Telescoping.* Replacing the top-color indicators of the triples of {lean}`s` by their relative
+densities changes the number of maps realizing the route by at most {lean}`#s * η` times the
+cell-size product. -/
 private theorem abs_card_filter_routeHolds_sub_le
     (s : Finset {t : Fin F.k × Fin F.k × Fin F.k // t.1 < t.2.1 ∧ t.2.1 < t.2.2}) {η : ℝ}
     (hs : ∀ t ∈ s, H.IsTopRegularOverPolyad (ψ.polyad t.val.1 t.val.2.1 t.val.2.2 t.property.1
@@ -482,12 +492,14 @@ private theorem abs_card_filter_routeHolds_sub_le
         add_le_add hstep hih
       _ = _ := by push_cast; ring
 
-/-- **Local induced counting.** Let `φ` be a transversal placement of a pattern `F` on `k`
-vertices into a triadic complex `C` whose lower skeleton is `ε`-regular, and let `ψ` be a route
-over `φ` such that `H` is `η`-top-regular at rank one over the polyad of every increasing pattern
-triple. Then the number of labelled induced copies of `F` in `H` realizing `φ` and `ψ` differs from
-its prediction `H.expectedInducedCountAt φ ψ` by at most `(k.choose 2 * ε + k.choose 3 * η)`
-times the cell-size product. No lower bound on the pair or triple densities is assumed. -/
+/-- *Local induced counting.* Let {lean}`φ` be a transversal placement of a pattern {lean}`F` on
+$`k` vertices into a triadic complex {lean}`C` whose lower skeleton is {lean}`ε`-regular, and let
+{lean}`ψ` be a route over {lean}`φ` such that {lean}`H` is {lean}`η`-top-regular at rank one over
+the polyad of every increasing pattern triple. Then the number of labelled induced copies of
+{lean}`F` in {lean}`H` realizing {lean}`φ` and {lean}`ψ` differs from its prediction
+{lean}`H.expectedInducedCountAt φ ψ` by at most
+$`\left(\binom{k}{2} \varepsilon + \binom{k}{3} \eta\right)` times the cell-size product. No lower
+bound on the pair or triple densities is assumed. -/
 theorem abs_placedInducedCopyCount_sub_expectedInducedCountAt_le (hφ : φ.Transversal)
     {ε η : ℝ} (hlower : C.skeleton.IsPairColorRegular ε) (hroute : ψ.IsTopRegularRoute H η 1) :
     |(H.placedInducedCopyCount φ ψ : ℝ) - H.expectedInducedCountAt φ ψ| ≤

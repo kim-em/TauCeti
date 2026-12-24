@@ -7,21 +7,27 @@ module
 
 public import Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex
 import Mathlib.Logic.Equiv.Fin.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Colourings at a pendant vertex
 
-If `x` has exactly one neighbour `y`, a proper colouring of `G` consists of a proper colouring
-of `G.induce {x}ᶜ` and a colour for `x` different from the colour of `y`.
+If $`x` has exactly one neighbour $`y`, a proper colouring of $`G` consists of a proper colouring of
+{lean}`fun (V : Type) (G : SimpleGraph V) (x : V) => G.induce {x}ᶜ` and a colour for $`x` different
+from the colour of $`y`.
 
-* `SimpleGraph.Coloring.pendantEquiv` gives this equivalence for any colour type.
-* `SimpleGraph.natCard_coloring_fin_of_forall_adj_eq` counts colourings with `k` colours:
-  the count is `k - 1` times the count for the graph with `x` removed. This is the leaf-removal
+* {forward}`SimpleGraph.Coloring.pendantEquiv` gives this equivalence for any colour type.
+* {forward}`SimpleGraph.natCard_coloring_fin_of_forall_adj_eq` counts colourings with $`k` colours:
+  the count is $`k - 1` times the count for the graph with $`x` removed. This is the leaf-removal
   step for counting tree colourings.
 
-The counting argument follows the proof of `IsTree.chromaticPolynomial_eq` in B. Braams,
-`lean-ASGT`, file `ASGT/GraphPolynomials/Chromatic.lean`
-(<https://github.com/bjbraams/lean-ASGT>), and N. Biggs, *Algebraic Graph Theory*, 2nd ed.,
+The counting argument follows the proof of
+{name (scope := "TauCeti.Combinatorics.SimpleGraph.Coloring.ChromaticPolynomial.Tree")}`SimpleGraph.IsTree.chromaticPolynomial_eq`
+in B. Braams, [lean-ASGT](https://github.com/bjbraams/lean-ASGT), file
+[ASGT/GraphPolynomials/Chromatic.lean](https://github.com/bjbraams/lean-ASGT/blob/main/ASGT/GraphPolynomials/Chromatic.lean)
+({url}`https://github.com/bjbraams/lean-ASGT`), and N. Biggs, _Algebraic Graph Theory_, 2nd ed.,
 Cambridge University Press, 1993, p. 65.
 -/
 
@@ -31,9 +37,9 @@ namespace SimpleGraph
 
 variable {V α : Type*} {G : SimpleGraph V} {x y : V}
 
-/-- If `y` is the only neighbour of the vertex `x`, then a proper colouring of `G` is a proper
-colouring `C` of the graph `G.induce {x}ᶜ` with `x` removed, together with a colour for `x`
-other than `C y`. -/
+/-- If {lean}`y` is the only neighbour of the vertex {lean}`x`, then a proper colouring of {lean}`G`
+is a proper colouring $`C` of the graph {lean}`G.induce {x}ᶜ` with {lean}`x` removed, together with
+a colour for {lean}`x` other than $`C(y)`. -/
 def Coloring.pendantEquiv [DecidableEq V] (hxy : G.Adj x y) (hy : ∀ z, G.Adj x z → z = y) :
     G.Coloring α ≃ Σ C : (G.induce {x}ᶜ).Coloring α, {a : α // a ≠ C ⟨y, hxy.ne'⟩} where
   toFun C := ⟨C.comp (Embedding.induce {x}ᶜ).toHom, C x, C.valid hxy⟩
@@ -56,28 +62,29 @@ def Coloring.pendantEquiv [DecidableEq V] (hxy : G.Adj x y) (hy : ∀ z, G.Adj x
       simp [Coloring.mk, Set.mem_compl_singleton_iff.1 w.property]
     · simp [Coloring.mk]
 
-/-- The first component of `Coloring.pendantEquiv` is the restriction of the colouring. -/
+/-- The first component of {name}`Coloring.pendantEquiv` is the restriction of the colouring. -/
 @[simp]
 theorem Coloring.pendantEquiv_apply_fst [DecidableEq V] (hxy : G.Adj x y)
     (hy : ∀ z, G.Adj x z → z = y) (C : G.Coloring α) (w : ({x}ᶜ : Set V)) :
     (Coloring.pendantEquiv hxy hy C).1 w = C w := (rfl)
 
-/-- The second component of `Coloring.pendantEquiv` is the colour of the removed vertex. -/
+/-- The second component of {name}`Coloring.pendantEquiv` is the colour of the removed vertex. -/
 @[simp]
 theorem Coloring.pendantEquiv_apply_snd [DecidableEq V] (hxy : G.Adj x y)
     (hy : ∀ z, G.Adj x z → z = y) (C : G.Coloring α) :
     ((Coloring.pendantEquiv hxy hy C).2 : α) = C x := (rfl)
 
-/-- The colouring built by `Coloring.pendantEquiv` from a colouring of `G.induce {x}ᶜ` and a
-colour for `x`. -/
+/-- The colouring built by {name}`Coloring.pendantEquiv` from a colouring of {lean}`G.induce {x}ᶜ`
+and a colour for {lean}`x`. -/
 @[simp]
 theorem Coloring.pendantEquiv_symm_apply [DecidableEq V] (hxy : G.Adj x y)
     (hy : ∀ z, G.Adj x z → z = y)
     (s : Σ C : (G.induce {x}ᶜ).Coloring α, {a : α // a ≠ C ⟨y, hxy.ne'⟩}) (w : V) :
     (Coloring.pendantEquiv hxy hy).symm s w = if h : w = x then (s.2 : α) else s.1 ⟨w, h⟩ := (rfl)
 
-/-- If `y` is the only neighbour of the vertex `x`, then `G` has `k - 1` times as many proper
-colourings with `k` colours as the graph `G.induce {x}ᶜ` with `x` removed. -/
+/-- If {lean}`y` is the only neighbour of the vertex {lean}`x`, then {lean}`G` has $`k - 1` times as
+many proper colourings with {lean}`k` colours as the graph {lean}`G.induce {x}ᶜ` with {lean}`x`
+removed. -/
 theorem natCard_coloring_fin_of_forall_adj_eq (hxy : G.Adj x y) (hy : ∀ z, G.Adj x z → z = y)
     (k : ℕ) :
     Nat.card (G.Coloring (Fin k)) = Nat.card ((G.induce {x}ᶜ).Coloring (Fin k)) * (k - 1) := by

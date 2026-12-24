@@ -15,32 +15,38 @@ import TauCeti.Combinatorics.SimpleGraph.Finite
 import TauCeti.Combinatorics.SimpleGraph.Sum
 import TauCeti.LinearAlgebra.Matrix.Rank
 import TauCeti.LinearAlgebra.Matrix.Rank.Hadamard
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The star complement bound
 
-Let `G` be a finite simple graph on `n` vertices with adjacency matrix `A`, let `θ` be a real
-number with `θ ≠ 0` and `θ ≠ -1`, and let `t` be the rank of `θ I - A`. Then `2 n ≤ t (t + 1)`,
-unless `θ = 1` and `G` is `K₂` or `K₂ ⊕ K₂`. Since `t` is the size of the complement of a star
-set for `θ`, this is the bound of Bell and Rowlinson on star complements.
+Let $`G` be a finite simple graph on $`n` vertices with adjacency matrix $`A`, let $`\theta` be a
+real number with $`\theta \ne 0` and $`\theta \ne -1`, and let $`t` be the rank of $`\theta I - A`.
+Then $`2 n \le t (t + 1)`, unless $`\theta = 1` and $`G` is $`K_2` or $`K_2 \oplus K_2`. Since $`t`
+is the size of the complement of a star set for $`\theta`, this is the bound of Bell and Rowlinson
+on star complements.
 
-The proof is a strong induction on `n`. If the linear map `α ↦ (θ I - A) diag(α) (θ I - A)` is
-injective, `Matrix.two_mul_card_le_rank_mul_of_mul_diagonal_mul_transpose` gives
-`2 n ≤ t (t + 1)`. Otherwise a nonzero `α` with `(θ I - A) diag(α) (θ I - A) = 0` satisfies
-`∑_{v ∼ u} α v = -θ² α u` and `∑_{v ∼ u} α v² = θ α u²` at every vertex `u`. These identities
-force `θ = 1` and an edge `ab` such that `a` and `b` have no other neighbours; removing it lowers
-`n` by `2` and `t` by `1`.
+The proof is a strong induction on $`n`. If the linear map
+$`\alpha \mapsto (\theta I - A) \operatorname{diag}(\alpha) (\theta I - A)` is injective,
+{name}`Matrix.two_mul_card_le_rank_mul_of_mul_diagonal_mul_transpose` gives $`2 n \le t (t + 1)`.
+Otherwise a nonzero $`\alpha` with $`(\theta I - A) \operatorname{diag}(\alpha) (\theta I - A) = 0`
+satisfies $`\sum_{v \sim u} \alpha v = -\theta^2 \alpha u` and
+$`\sum_{v \sim u} \alpha v^2 = \theta \alpha u^2` at every vertex $`u`. These identities force
+$`\theta = 1` and an edge $`ab` such that $`a` and $`b` have no other neighbours; removing it lowers
+$`n` by $`2` and $`t` by $`1`.
 
 ## Main statements
 
-* `SimpleGraph.two_mul_card_le_rank_mul_or_nonempty_iso`: the bound `2 n ≤ t (t + 1)` with its
-  two exceptions.
+* {forward}`SimpleGraph.two_mul_card_le_rank_mul_or_nonempty_iso`: the bound $`2 n \le t (t + 1)`
+  with its two exceptions.
 
 ## References
 
-* F. K. Bell, P. Rowlinson, *On the multiplicities of graph eigenvalues*, Bull. London Math.
+* F. K. Bell, P. Rowlinson, _On the multiplicities of graph eigenvalues_, Bull. London Math.
   Soc. 35 (2003) 401–408, doi:10.1112/S0024609303002030.
-* D. Cvetković, P. Rowlinson, S. Simić, *Spectral Generalizations of Line Graphs*, London Math.
+* D. Cvetković, P. Rowlinson, S. Simić, _Spectral Generalizations of Line Graphs_, London Math.
   Soc. Lecture Note Ser. 314, Cambridge University Press, 2004, Theorem 5.3.1.
 -/
 
@@ -50,7 +56,8 @@ open Finset Matrix
 
 namespace SimpleGraph
 
-/-- If `∑_{v ∼ u} α v² = θ α u²` with `α u ≠ 0` and `θ ≠ 0`, then `θ > 0`. -/
+/-- If $`\sum_{v \sim u} \alpha v^2 = \theta \alpha u^2` with {lean}`α u ≠ 0` and $`\theta \ne 0`,
+then $`\theta > 0`. -/
 private theorem pos_of_sum_neighborFinset_sq_eq {V : Type*} [Fintype V] (G : SimpleGraph V)
     [DecidableRel G.Adj] {θ : ℝ} {α : V → ℝ} {u : V} (hu : α u ≠ 0) (hθ : θ ≠ 0)
     (h2 : ∑ v ∈ G.neighborFinset u, α v ^ 2 = θ * α u ^ 2) : 0 < θ := by
@@ -60,8 +67,9 @@ private theorem pos_of_sum_neighborFinset_sq_eq {V : Type*} [Fintype V] (G : Sim
   · nlinarith
   · exact h
 
-/-- If `∑_{v ∼ u} α v = -θ² α u` and `∑_{v ∼ u} α v² = θ α u²`, then
-`∑_{v ∼ u} (θ α v + α u)² = (deg u - θ³) α u²`. -/
+/-- If $`\sum_{v \sim u} \alpha v = -\theta^2 \alpha u` and
+$`\sum_{v \sim u} \alpha v^2 = \theta \alpha u^2`, then
+$`\sum_{v \sim u} (\theta \alpha v + \alpha u)^2 = (\deg u - \theta^3) \alpha u^2`. -/
 private theorem sum_neighborFinset_mul_add_sq {V : Type*} [Fintype V] (G : SimpleGraph V)
     [DecidableRel G.Adj] {θ : ℝ} {α : V → ℝ} {u : V}
     (h1 : ∑ v ∈ G.neighborFinset u, α v = -θ ^ 2 * α u)
@@ -73,8 +81,9 @@ private theorem sum_neighborFinset_mul_add_sq {V : Type*} [Fintype V] (G : Simpl
     nsmul_eq_mul, h1, h2]
   ring
 
-/-- If a nonzero `α` satisfies `∑_{v ∼ u} α v = -θ² α u` and `∑_{v ∼ u} α v² = θ α u²` at
-every vertex `u`, and `θ ≠ 0`, then `θ = 1` and every vertex `u` with `α u ≠ 0` has degree `1`. -/
+/-- If a nonzero {lean}`α` satisfies $`\sum_{v \sim u} \alpha v = -\theta^2 \alpha u` and
+$`\sum_{v \sim u} \alpha v^2 = \theta \alpha u^2` at every vertex $`u`, and $`\theta \ne 0`, then
+$`\theta = 1` and every vertex $`u` with $`\alpha u \ne 0` has degree $`1`. -/
 private theorem eq_one_and_degree_eq_one_of_sum_neighborFinset {V : Type*} [Fintype V]
     (G : SimpleGraph V) [DecidableRel G.Adj] {θ : ℝ} {α : V → ℝ} (hα : α ≠ 0) (hθ : θ ≠ 0)
     (h1 : ∀ u, ∑ v ∈ G.neighborFinset u, α v = -θ ^ 2 * α u)
@@ -117,9 +126,9 @@ private theorem eq_one_and_degree_eq_one_of_sum_neighborFinset {V : Type*} [Fint
   have hθ1 : θ = 1 := by linarith [hd j hj, hdeg j hj]
   exact ⟨hθ1, fun u hu => by exact_mod_cast (hd u hu).trans hθ1⟩
 
-/-- If a nonzero `α` satisfies `∑_{v ∼ u} α v = -θ² α u` and `∑_{v ∼ u} α v² = θ α u²` at
-every vertex `u`, and `θ ≠ 0`, then `θ = 1` and `G` has an edge `ab` such that `a` and `b` have
-no other neighbours. -/
+/-- If a nonzero {lean}`α` satisfies $`\sum_{v \sim u} \alpha v = -\theta^2 \alpha u` and
+$`\sum_{v \sim u} \alpha v^2 = \theta \alpha u^2` at every vertex $`u`, and $`\theta \ne 0`, then
+$`\theta = 1` and {lean}`G` has an edge $`ab` such that $`a` and $`b` have no other neighbours. -/
 private theorem eq_one_and_exists_isolated_edge {V : Type*} [Fintype V] (G : SimpleGraph V)
     [DecidableRel G.Adj] {θ : ℝ} {α : V → ℝ} (hα : α ≠ 0) (hθ : θ ≠ 0)
     (h1 : ∀ u, ∑ v ∈ G.neighborFinset u, α v = -θ ^ 2 * α u)
@@ -150,7 +159,8 @@ private theorem eq_one_and_exists_isolated_edge {V : Type*} [Fintype V] (G : Sim
     rw [hc] at this
     exact (mem_singleton.1 this).trans hcj.symm
 
-/-- If `(θ I - A) diag(α) (θ I - A) = 0`, then `∑_{v ∼ u} α v = -θ² α u` at every vertex `u`. -/
+/-- If $`(\theta I - A) \operatorname{diag}(\alpha) (\theta I - A) = 0`, then
+$`\sum_{v \sim u} \alpha v = -\theta^2 \alpha u` at every vertex {lean}`u`. -/
 private theorem sum_neighborFinset_eq_of_mul_diagonal_mul_eq_zero {V : Type*} [Fintype V]
     [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj] {θ : ℝ} {α : V → ℝ}
     (hN : (θ • (1 : Matrix V V ℝ) - G.adjMatrix ℝ) * diagonal α *
@@ -176,8 +186,9 @@ private theorem sum_neighborFinset_eq_of_mul_diagonal_mul_eq_zero {V : Type*} [F
   simp only [Matrix.zero_apply, mem_univ, ↓reduceIte] at h
   linarith
 
-/-- If `(θ I - A) diag(α) (θ I - A) = 0` with `θ ∉ {0, -1}`, then `∑_{v ∼ u} α v² = θ α u²` at
-every vertex `u`. -/
+/-- If $`(\theta I - A) \operatorname{diag}(\alpha) (\theta I - A) = 0` with
+$`\theta \notin \{0, -1\}`, then $`\sum_{v \sim u} \alpha v^2 = \theta \alpha u^2` at every vertex
+{lean}`u`. -/
 private theorem sum_neighborFinset_sq_eq_of_mul_diagonal_mul_eq_zero {V : Type*} [Fintype V]
     [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj] {θ : ℝ} {α : V → ℝ}
     (hθ0 : θ ≠ 0) (hθ : θ ≠ -1)
@@ -205,9 +216,9 @@ private theorem sum_neighborFinset_sq_eq_of_mul_diagonal_mul_eq_zero {V : Type*}
   · exact absurd h hθθ
   · linarith
 
-/-- Either `α ↦ (θ I - A) diag(α) (θ I - A)` is injective, so that `2 n ≤ t (t + 1)` for
-`t = rk (θ I - A)`, or `θ = 1` and `G` has an edge `ab` such that `a` and `b` have no other
-neighbours. -/
+/-- Either $`\alpha \mapsto (\theta I - A) \operatorname{diag}(\alpha) (\theta I - A)` is injective,
+so that $`2 n \le t (t + 1)` for $`t = \operatorname{rk}(\theta I - A)`, or $`\theta = 1` and
+{lean}`G` has an edge $`ab` such that $`a` and $`b` have no other neighbours. -/
 private theorem two_mul_card_le_rank_mul_or_exists_isolated_edge {V : Type*} [Fintype V]
     [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj] {θ : ℝ} (hθ0 : θ ≠ 0)
     (hθ : θ ≠ -1) :
@@ -225,8 +236,9 @@ private theorem two_mul_card_le_rank_mul_or_exists_isolated_edge {V : Type*} [Fi
       (G.sum_neighborFinset_eq_of_mul_diagonal_mul_eq_zero hN)
       (G.sum_neighborFinset_sq_eq_of_mul_diagonal_mul_eq_zero hθ0 hθ hN)
 
-/-- **The star complement bound** (rank form). For `θ ∉ {0, -1}` and `t = rk (θ I - A)`,
-`2 n ≤ t (t + 1)`, unless `θ = 1` and `G` is `K₂` or `K₂ ⊕ K₂`. -/
+/-- *The star complement bound* (rank form). For $`\theta \notin \{0, -1\}` and
+$`t = \operatorname{rk}(\theta I - A)`, $`2 n \le t (t + 1)`, unless $`\theta = 1` and {lean}`G` is
+$`K_2` or $`K_2 \oplus K_2`. -/
 theorem two_mul_card_le_rank_mul_or_nonempty_iso {V : Type*} [Fintype V] [DecidableEq V]
     (G : SimpleGraph V) [DecidableRel G.Adj] {θ : ℝ} (hθ0 : θ ≠ 0) (hθ : θ ≠ -1) :
     2 * Fintype.card V ≤ (θ • (1 : Matrix V V ℝ) - G.adjMatrix ℝ).rank *

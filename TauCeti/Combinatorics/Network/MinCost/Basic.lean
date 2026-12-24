@@ -8,53 +8,63 @@ module
 public import TauCeti.Combinatorics.Network.Augmentation
 public import TauCeti.Combinatorics.Network.Potential
 public import TauCeti.Combinatorics.Network.Shift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Costs of flows, residual costs and the dual value
 
-A network flow problem becomes an optimization problem once every arrow `e` carries a cost `c e`
-per unit of flow. The *cost* of an arrow assignment `f` is `flowCost c f = ∑ c e * f e`, and a
-*minimum-cost* assignment of prescribed excess `b` between the bounds `lo` and `hi` is one whose
-cost is at most that of every other such assignment.
+A network flow problem becomes an optimization problem once every arrow $`e` carries a cost $`c(e)`
+per unit of flow. The _cost_ of an arrow assignment $`f` is
+$`\operatorname{flowCost}(c, f) = \sum_e c(e) f(e)`, and a _minimum-cost_ assignment of prescribed
+excess $`b` between the bounds $`\operatorname{lo}` and $`\operatorname{hi}` is one whose cost is at
+most that of every other such assignment.
 
-Raising `f e` costs `c e` per unit and lowering it saves `c e` per unit, so the *residual cost* of
-the forward residual copy of `e` is `c e` and that of its reverse copy is `-c e`. With this
-convention the cost of a residual update is additive: updating `f` by a residual assignment `r`
-changes the cost by `flowCost (residualCost c) r`. Augmenting along a residual walk `q` by an
-amount `ε` changes the cost by the residual cost `walkWeight (residualCost c) q` of the walk times
-`ε`.
+Raising $`f(e)` costs $`c(e)` per unit and lowering it saves $`c(e)` per unit, so the _residual
+cost_ of the forward residual copy of $`e` is $`c(e)` and that of its reverse copy is $`-c(e)`. With
+this convention the cost of a residual update is additive: updating $`f` by a residual assignment
+$`r` changes the cost by $`\operatorname{flowCost}(\operatorname{residualCost}(c), r)`. Augmenting
+along a residual walk $`q` by an amount $`\varepsilon` changes the cost by the residual cost
+{forward_lean (ns := TauCeti)}`walkWeight (residualCost c) q` of the walk times $`\varepsilon`.
 
-For a function `p` on the vertices, the reduced cost of an arrow `e` from `x` to `y` is
-`reweight c p e = c e + p x - p y`. The cost of an assignment `g` of excess `b` is
-`∑ v, p v * b v` plus its cost for the reduced costs. Bounding the reduced cost of each arrow
-below by the smaller of its values at `lo e` and at `hi e` gives the *dual value* of `p`, a lower
-bound for the cost of every feasible assignment of excess `b`.
+For a function $`p` on the vertices, the reduced cost of an arrow $`e` from $`x` to $`y` is
+$`\operatorname{reweight}(c, p, e) = c(e) + p(x) - p(y)`. The cost of an assignment $`g` of excess
+$`b` is $`\sum_v p(v) b(v)` plus its cost for the reduced costs. Bounding the reduced cost of each
+arrow below by the smaller of its values at $`\operatorname{lo}(e)` and at $`\operatorname{hi}(e)`
+gives the _dual value_ of $`p`, a lower bound for the cost of every feasible assignment of excess
+$`b`.
 
 ## Main definitions
 
-* `TauCeti.flowCost c f`: the cost `∑ c e * f e` of the assignment `f` for the costs `c`.
-* `TauCeti.residualCost c`: the residual costs, `c e` on forward and `-c e` on reverse copies.
-* `TauCeti.IsMinCost c f`: `f` has least cost among the assignments with its bounds and excess.
-* `TauCeti.dualValue lo hi c b p`: the dual value of the function `p` on the vertices.
+* {forward}`TauCeti.flowCost` of $`c` and $`f`: the cost $`\sum_e c(e) f(e)` of the assignment $`f`
+  for the costs $`c`.
+* {forward_lean}`TauCeti.residualCost c`: the residual costs, $`c(e)` on forward and $`-c(e)` on
+  reverse copies.
+* {forward}`TauCeti.IsMinCost` of $`c` and $`f`: $`f` has least cost among the assignments with its
+  bounds and excess.
+* {forward}`TauCeti.dualValue` of $`\operatorname{lo}`, $`\operatorname{hi}`, $`c`, $`b` and $`p`:
+  the dual value of the function $`p` on the vertices.
 
 ## Main results
 
-* `TauCeti.flowCost_walkAssignment`: a walk weighted by `ε` costs its walk weight times `ε`.
-* `TauCeti.flowCost_residualUpdate`: the cost of a residual update is the cost of `f` plus the
-  residual cost of the residual assignment.
-* `TauCeti.flowCost_eq_sum_add_flowCost_reweight`: the cost of `g` is `∑ v, p v * excessAt g v`
-  plus its cost for the reduced costs.
-* `TauCeti.dualValue_le_flowCost`: weak duality, the dual value of every `p` is at most the cost of
-  every feasible assignment of excess `b`.
-* `TauCeti.isMinCost_of_flowCost_le_dualValue`: a feasible assignment whose cost is at most some
-  dual value has minimum cost.
-* `TauCeti.flowCost_eq_dualValue_excessAt`: For bounds `lo ≤ hi`, an assignment at its lower
-  bound where the reduced cost is positive and at its upper bound where it is negative costs the
-  dual value for its own excess (complementary slackness).
+* {forward}`TauCeti.flowCost_walkAssignment`: a walk weighted by $`\varepsilon` costs its walk
+  weight times $`\varepsilon`.
+* {forward}`TauCeti.flowCost_residualUpdate`: the cost of a residual update is the cost of $`f` plus
+  the residual cost of the residual assignment.
+* {forward}`TauCeti.flowCost_eq_sum_add_flowCost_reweight`: the cost of $`g` is
+  $`\sum_v p(v) \operatorname{excessAt}(g, v)` plus its cost for the reduced costs.
+* {forward}`TauCeti.dualValue_le_flowCost`: weak duality, the dual value of every $`p` is at most
+  the cost of every feasible assignment of excess $`b`.
+* {forward}`TauCeti.isMinCost_of_flowCost_le_dualValue`: a feasible assignment whose cost is at most
+  some dual value has minimum cost.
+* {forward}`TauCeti.flowCost_eq_dualValue_excessAt`: For bounds $`lo \le hi`, an assignment at its
+  lower bound where the reduced cost is positive and at its upper bound where it is negative costs
+  the dual value for its own excess (complementary slackness).
 
 ## References
 
-* A. Schrijver, *A Course in Combinatorial Optimization*, lecture notes, CWI/UvA, version of
+* A. Schrijver, _A Course in Combinatorial Optimization_, lecture notes, CWI/UvA, version of
   March 23, 2017, §4.6, pp. 70–73 (minimum-cost flows and residual costs).
 * R. K. Ahuja, T. L. Magnanti, J. B. Orlin, *Network Flows: Theory, Algorithms, and
   Applications*, Prentice Hall, 1993, Chapter 9 (reduced costs and minimum-cost flow duality).
@@ -74,8 +84,8 @@ section ResidualCost
 
 variable [Neg K]
 
-/-- The *residual costs* for the arrow costs `c`: the forward residual copy of an arrow `e` costs
-`c e` and its reverse copy costs `-c e`. -/
+/-- The _residual costs_ for the arrow costs {lean}`c`: the forward residual copy of an arrow $`e`
+costs $`c(e)` and its reverse copy costs $`-c(e)`. -/
 def residualCost (c : Assignment Q K) : Assignment (ResidualHom Q) K :=
   fun _ _ a ↦ Sum.elim (fun e ↦ c e) (fun e ↦ -c e) a
 
@@ -107,8 +117,8 @@ section Semiring
 
 variable [NonUnitalNonAssocSemiring K]
 
-/-- The *cost* of the arrow assignment `f` for the arrow costs `c`: the sum of `c e * f e` over
-all arrows `e`. -/
+/-- The _cost_ of the arrow assignment {lean}`f` for the arrow costs {lean}`c`: the sum of
+$`c(e) \cdot f(e)` over all arrows $`e`. -/
 def flowCost (c f : Assignment Q K) : K :=
   ∑ x, ∑ y, ∑ e : Q x y, c e * f e
 
@@ -141,7 +151,7 @@ theorem flowCost_list_sum (c : Assignment Q K) (l : List (Assignment Q K)) :
   | nil => simp
   | cons f l ih => rw [List.sum_cons, flowCost_add_right, ih, List.map_cons, List.sum_cons]
 
-/-- The assignment carrying `q` on the arrow `e` alone costs `c e * q`. -/
+/-- The assignment carrying {lean}`q` on the arrow {lean}`e` alone costs {lean}`c e * q`. -/
 @[simp]
 theorem flowCost_single (c : Assignment Q K) {x y : V} (e : Q x y) (q : K) :
     flowCost c (Assignment.single e q) = c e * q := by
@@ -160,8 +170,8 @@ theorem flowCost_single (c : Assignment Q K) {x y : V} (e : Q x y) (q : K) :
     rw [Assignment.single_apply_of_ne e q (by simp [hx']), mul_zero]
   · simp
 
-/-- **Cost of a walk.** The walk `p` weighted by `q` costs the weight of `p` times `q`; an arrow
-traversed `n` times contributes `n` times its cost. -/
+/-- *Cost of a walk.* The walk {lean}`p` weighted by {lean}`q` costs the weight of {lean}`p` times
+{lean}`q`; an arrow traversed $`n` times contributes $`n` times its cost. -/
 @[simp]
 theorem flowCost_walkAssignment (c : Assignment Q K) {s t : V} (p : ArrowWalk Q s t) (q : K) :
     flowCost c (walkAssignment p q) = walkWeight c p * q := by
@@ -194,7 +204,8 @@ theorem flowCost_sub_left (c d f : Assignment Q K) :
     flowCost (c - d) f = flowCost c f - flowCost d f := by
   simp only [flowCost_def, Pi.sub_apply, sub_mul, sum_sub_distrib]
 
-/-- The cost of the net change of a residual assignment `r` is the residual cost of `r`. -/
+/-- The cost of the net change of a residual assignment {lean}`r` is the residual cost of {lean}`r`.
+-/
 @[simp]
 theorem flowCost_residualNet (c : Assignment Q K) (r : Assignment (ResidualHom Q) K) :
     flowCost c (residualNet r) = flowCost (residualCost c) r := by
@@ -203,15 +214,17 @@ theorem flowCost_residualNet (c : Assignment Q K) (r : Assignment (ResidualHom Q
   congr 1
   exact sum_comm
 
-/-- **Cost of a residual update.** Updating `f` by the residual assignment `r` changes its cost by
-the residual cost of `r`. -/
+/-- *Cost of a residual update.* Updating {lean}`f` by the residual assignment {lean}`r` changes its
+cost by the residual cost of {lean}`r`. -/
 @[simp]
 theorem flowCost_residualUpdate (c f : Assignment Q K) (r : Assignment (ResidualHom Q) K) :
     flowCost c (residualUpdate f r) = flowCost c f + flowCost (residualCost c) r := by
   rw [residualUpdate_def, flowCost_add_right, flowCost_residualNet]
 
-/-- **Cost and reduced costs.** For every function `p` on the vertices, the cost of `g` is
-`∑ v, p v * excessAt g v` plus the cost of `g` for the reduced costs `c e + p x - p y`. -/
+/-- *Cost and reduced costs.* For every function {lean}`p` on the vertices, the cost of {lean}`g` is
+{lean}`∑ v, p v * excessAt g v` plus the cost of {lean}`g` for the reduced costs
+$`c(e) + p(x) - p(y)`.
+-/
 theorem flowCost_eq_sum_add_flowCost_reweight (c g : Assignment Q K) (p : V → K) :
     flowCost c g = ∑ v, p v * excessAt g v + flowCost (reweight c p) g := by
   simp only [flowCost_def, excessAt_def, reweight_apply, mul_sub, mul_sum, add_mul, sub_mul,
@@ -234,8 +247,8 @@ section Preorder
 
 variable [NonUnitalNonAssocRing K] [Preorder K]
 
-/-- A *minimum-cost* assignment of prescribed excess: `f` costs at most every assignment between
-the same bounds `lo` and `hi` with the same excess `b`. -/
+/-- A _minimum-cost_ assignment of prescribed excess: {lean}`f` costs at most every assignment
+between the same bounds {lean}`lo` and {lean}`hi` with the same excess {lean}`b`. -/
 def IsMinCost {lo hi : Assignment Q K} {b : V → K} (c : Assignment Q K)
     (f : ExcessFlow lo hi b) : Prop :=
   ∀ g : ExcessFlow lo hi b, flowCost c f.val ≤ flowCost c g.val
@@ -251,9 +264,11 @@ section LinearOrder
 
 variable [NonUnitalNonAssocRing K] [LinearOrder K]
 
-/-- The *dual value* of a function `p` on the vertices for the bounds `lo` and `hi`, the costs
-`c` and the excess `b`: the sum of `p v * b v` over the vertices plus, for every arrow `e` with
-reduced cost `r = reweight c p e = c e + p x - p y`, the smaller of `r * lo e` and `r * hi e`. -/
+/-- The _dual value_ of a function {lean}`p` on the vertices for the bounds {lean}`lo` and
+{lean}`hi`, the costs {lean}`c` and the excess {lean}`b`: the sum of $`p(v) \cdot b(v)` over the
+vertices plus, for every arrow $`e` with reduced cost
+$`r = \operatorname{reweight}(c, p, e) = c(e) + p(x) - p(y)`, the smaller of
+$`r \cdot \operatorname{lo}(e)` and $`r \cdot \operatorname{hi}(e)`. -/
 def dualValue (lo hi c : Assignment Q K) (b p : V → K) : K :=
   ∑ v, p v * b v + ∑ x, ∑ y, ∑ e : Q x y, min (reweight c p e * lo e) (reweight c p e * hi e)
 
@@ -268,8 +283,8 @@ section OrderedRing
 
 variable [Ring K] [LinearOrder K] [IsOrderedRing K] {lo hi c : Assignment Q K} {b : V → K}
 
-/-- **Weak duality.** The dual value of every function `p` on the vertices is at most the cost of
-every assignment between `lo` and `hi` with excess `b`. -/
+/-- *Weak duality.* The dual value of every function {lean}`p` on the vertices is at most the cost
+of every assignment between {lean}`lo` and {lean}`hi` with excess {lean}`b`. -/
 theorem dualValue_le_flowCost (f : ExcessFlow lo hi b) (p : V → K) :
     dualValue lo hi c b p ≤ flowCost c f.val := by
   rw [flowCost_eq_sum_add_flowCost_reweight c f.val p, dualValue_def, flowCost_def]
@@ -279,9 +294,9 @@ theorem dualValue_le_flowCost (f : ExcessFlow lo hi b) (p : V → K) :
   · exact (min_le_left _ _).trans (mul_le_mul_of_nonneg_left (f.mem_Icc.1 x y e) hr)
   · exact (min_le_right _ _).trans (mul_le_mul_of_nonpos_left (f.mem_Icc.2 x y e) hr)
 
-/-- **Complementary slackness.** For bounds `lo ≤ hi`, if an assignment `f` sits at its lower
+/-- *Complementary slackness.* For bounds $`lo \le hi`, if an assignment {lean}`f` sits at its lower
 bound on every arrow of positive reduced cost and at its upper bound on every arrow of negative
-reduced cost for `p`, then its cost is the dual value of `p` for its own excess. -/
+reduced cost for {lean}`p`, then its cost is the dual value of {lean}`p` for its own excess. -/
 theorem flowCost_eq_dualValue_excessAt (hlohi : lo ≤ hi) {f : Assignment Q K} {p : V → K}
     (hlo : ∀ ⦃x y : V⦄ (e : Q x y), 0 < reweight c p e → f e = lo e)
     (hhi : ∀ ⦃x y : V⦄ (e : Q x y), reweight c p e < 0 → f e = hi e) :

@@ -8,42 +8,45 @@ module
 public import Mathlib.Algebra.BigOperators.Pi
 public import TauCeti.Combinatorics.Network.Decomposition
 public import TauCeti.Combinatorics.Network.SetFlow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Acyclic assignments and acyclic flows
 
-An arrow assignment is *acyclic* when no directed cycle traverses only arrows of positive value.
+An arrow assignment is _acyclic_ when no directed cycle traverses only arrows of positive value.
 Cancelling such cycles one at a time, each by its least arrow value, turns every nonnegative
 assignment on a finite arrow family into an acyclic one that is arrowwise no larger and has the
-same excess at every vertex. For an ordinary `s`–`t` flow this gives an acyclic flow of the same
+same excess at every vertex. For an ordinary $`s`–$`t` flow this gives an acyclic flow of the same
 value. A nonnegative acyclic assignment vanishes on every loop and on at least one arrow of every
 pair of opposite arrows. The path–cycle decomposition of an acyclic assignment has no cycles, so
 an acyclic ordinary flow carries at most its value on every arrow.
 
 Acyclicity is stronger than having a decomposition without cycles: unit flows along
-`s → a → b → t` and `s → b → a → t` add up to a flow that these two paths decompose, but whose
-arrows of positive value contain the cycle `a → b → a`.
+$`s \to a \to b \to t` and $`s \to b \to a \to t` add up to a flow that these two paths decompose,
+but whose arrows of positive value contain the cycle $`a \to b \to a`.
 
 ## Main results
 
-* `TauCeti.Assignment.IsAcyclic.apply_eq_zero_or_apply_eq_zero` and
-  `TauCeti.Assignment.IsAcyclic.apply_eq_zero_of_loop`: a nonnegative acyclic assignment vanishes
-  on one of any two opposite arrows, and on every loop.
-* `TauCeti.exists_isAcyclic_le`: **cycle cancelling**. Below every nonnegative assignment lies an
-  acyclic nonnegative assignment with the same excess at every vertex, whose values lie in any
-  additive subgroup containing the values of the original assignment.
-* `TauCeti.Flow.exists_isAcyclic_mem` and `TauCeti.Flow.exists_isAcyclic`: below every ordinary
-  flow lies an acyclic flow of the same value.
-* `TauCeti.SetFlow.exists_isAcyclic`: below every set-to-set flow lies an acyclic flow of the same
-  value.
-* `TauCeti.PathCycleDecomposition.cycles_eq_nil_of_isAcyclic`: a path–cycle decomposition of an
-  acyclic assignment has no cycles.
-* `TauCeti.Flow.toFun_le_val_of_isAcyclic`: an acyclic ordinary flow carries at most its value
-  on every arrow.
+* {forward}`TauCeti.Assignment.IsAcyclic.apply_eq_zero_or_apply_eq_zero` and
+  {forward}`TauCeti.Assignment.IsAcyclic.apply_eq_zero_of_loop`: a nonnegative acyclic assignment
+  vanishes on one of any two opposite arrows, and on every loop.
+* {forward}`TauCeti.exists_isAcyclic_le`: *cycle cancelling*. Below every nonnegative assignment
+  lies an acyclic nonnegative assignment with the same excess at every vertex, whose values lie in
+  any additive subgroup containing the values of the original assignment.
+* {forward}`TauCeti.Flow.exists_isAcyclic_mem` and {forward}`TauCeti.Flow.exists_isAcyclic`: below
+  every ordinary flow lies an acyclic flow of the same value.
+* {forward}`TauCeti.SetFlow.exists_isAcyclic`: below every set-to-set flow lies an acyclic flow of
+  the same value.
+* {forward}`TauCeti.PathCycleDecomposition.cycles_eq_nil_of_isAcyclic`: a path–cycle decomposition
+  of an acyclic assignment has no cycles.
+* {forward}`TauCeti.Flow.toFun_le_val_of_isAcyclic`: an acyclic ordinary flow carries at most its
+  value on every arrow.
 
 ## References
 
-* L. R. Ford, D. R. Fulkerson, *Flows in Networks*, Princeton University Press, 1962.
+* L. R. Ford, D. R. Fulkerson, _Flows in Networks_, Princeton University Press, 1962.
 * R. K. Ahuja, T. L. Magnanti, J. B. Orlin, *Network Flows: Theory, Algorithms, and
   Applications*, Prentice Hall, 1993, Section 3.5.
 -/
@@ -116,9 +119,10 @@ section CycleCancelling
 
 variable [LinearOrder K] [IsOrderedAddMonoid K]
 
-/-- **Cycle cancelling.** Below every nonnegative arrow assignment `f` on a finite arrow family
-lies an acyclic nonnegative assignment with the same excess as `f` at every vertex. If the values
-of `f` lie in an additive subgroup `H`, then so do those of the acyclic assignment. -/
+/-- *Cycle cancelling.* Below every nonnegative arrow assignment {lean}`f` on a finite arrow family
+lies an acyclic nonnegative assignment with the same excess as {lean}`f` at every vertex. If the
+values of {lean}`f` lie in an additive subgroup {lean}`H`, then so do those of the acyclic
+assignment. -/
 theorem exists_isAcyclic_le (H : AddSubgroup K) {f : Assignment Q K} (hf : 0 ≤ f)
     (hH : ∀ ⦃x y : V⦄ (e : Q x y), f e ∈ H) :
     ∃ g : Assignment Q K, g.IsAcyclic ∧ 0 ≤ g ∧ g ≤ f ∧ (∀ v, excessAt g v = excessAt f v) ∧
@@ -156,9 +160,9 @@ theorem exists_isAcyclic_le (H : AddSubgroup K) {f : Assignment Q K} (hf : 0 ≤
 
 variable {cap : Assignment Q K} {s t : V}
 
-/-- **Acyclic flows.** Every ordinary `s`–`t` flow `f` has an acyclic ordinary `s`–`t` flow of the
-same value that is arrowwise at most `f`. If the values of `f` lie in an additive subgroup `H`,
-then so do those of the acyclic flow. -/
+/-- *Acyclic flows.* Every ordinary {lean}`s`–{lean}`t` flow {lean}`f` has an acyclic ordinary
+{lean}`s`–{lean}`t` flow of the same value that is arrowwise at most {lean}`f`. If the values of
+{lean}`f` lie in an additive subgroup {lean}`H`, then so do those of the acyclic flow. -/
 theorem Flow.exists_isAcyclic_mem (f : Flow cap s t) (H : AddSubgroup K)
     (hH : ∀ ⦃x y : V⦄ (e : Q x y), f.toFun e ∈ H) :
     ∃ g : Flow cap s t, g.toFun.IsAcyclic ∧ g.val = f.val ∧ g.toFun ≤ f.toFun ∧
@@ -171,8 +175,8 @@ theorem Flow.exists_isAcyclic_mem (f : Flow cap s t) (H : AddSubgroup K)
       excessAt_sink_nonneg := (hexc t).symm ▸ f.excessAt_sink_nonneg }
   exact ⟨g', hg, g'.val_def.trans ((hexc t).trans f.val_def.symm), hgf, hgH⟩
 
-/-- **Acyclic flows.** Every ordinary `s`–`t` flow `f` has an acyclic ordinary `s`–`t` flow of the
-same value that is arrowwise at most `f`. -/
+/-- *Acyclic flows.* Every ordinary {lean}`s`–{lean}`t` flow {lean}`f` has an acyclic ordinary
+{lean}`s`–{lean}`t` flow of the same value that is arrowwise at most {lean}`f`. -/
 theorem Flow.exists_isAcyclic (f : Flow cap s t) :
     ∃ g : Flow cap s t, g.toFun.IsAcyclic ∧ g.val = f.val ∧ g.toFun ≤ f.toFun :=
   let ⟨g, hg, hval, hle, _⟩ := f.exists_isAcyclic_mem ⊤ fun _ _ _ ↦ AddSubgroup.mem_top _
@@ -180,8 +184,8 @@ theorem Flow.exists_isAcyclic (f : Flow cap s t) :
 
 variable {A B : Finset V}
 
-/-- **Acyclic set-to-set flows.** Every `A`–`B` flow `f` has an acyclic `A`–`B` flow of the
-same value that is arrowwise at most `f`. -/
+/-- *Acyclic set-to-set flows.* Every {lean}`A`–{lean}`B` flow {lean}`f` has an acyclic
+{lean}`A`–{lean}`B` flow of the same value that is arrowwise at most {lean}`f`. -/
 theorem SetFlow.exists_isAcyclic (f : SetFlow cap A B) :
     ∃ g : SetFlow cap A B, g.toFun.IsAcyclic ∧ g.val = f.val ∧ g.toFun ≤ f.toFun := by
   obtain ⟨g, hg, hg₀, hgf, hexc, -⟩ :=
@@ -226,7 +230,7 @@ section LinearOrder
 
 variable [LinearOrder K] [IsOrderedAddMonoid K] {cap : Assignment Q K} {s t : V}
 
-/-- An acyclic ordinary `s`–`t` flow carries at most its value on every arrow. -/
+/-- An acyclic ordinary {lean}`s`–{lean}`t` flow carries at most its value on every arrow. -/
 theorem Flow.toFun_le_val_of_isAcyclic (f : Flow cap s t) (hf : f.toFun.IsAcyclic) {x y : V}
     (e : Q x y) : f.toFun e ≤ f.val := by
   obtain ⟨D⟩ := nonempty_pathCycleDecomposition (f := f.toFun) fun _ _ e ↦ f.nonneg e

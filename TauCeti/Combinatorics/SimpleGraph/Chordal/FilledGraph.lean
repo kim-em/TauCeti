@@ -8,71 +8,76 @@ module
 public import Mathlib.Combinatorics.SimpleGraph.Walk.Maps
 public import TauCeti.Combinatorics.SimpleGraph.Chordal.Elimination.Order
 public import TauCeti.Combinatorics.SimpleGraph.Connectivity.SetSeparator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Elimination graphs and the filled graph
 
 Symmetric Gaussian elimination on a sparse matrix is modelled by elimination on its graph.
-Eliminating a vertex `v` of a simple graph `G` (`SimpleGraph.eliminateVertex G v`) makes the
-neighbours of `v` pairwise adjacent and isolates `v`; the vertex type is kept. On the vertices
-`Fin n`, the elimination graphs `SimpleGraph.eliminationGraph G k` eliminate the vertices
-`0, …, k - 1` in turn, and the filled graph `SimpleGraph.filledGraph G` is the union of all
-elimination graphs: its edges are those of `G` together with the fill created by the
-elimination.
+Eliminating a vertex $`v` of a simple graph $`G` ({forward_lean}`SimpleGraph.eliminateVertex G v`)
+makes the neighbours of $`v` pairwise adjacent and isolates $`v`; the vertex type is kept. On the
+vertices {forward_lean}`Fin n`, the elimination graphs
+{forward_lean}`SimpleGraph.eliminationGraph G k` eliminate the vertices $`0, \ldots, k - 1` in turn,
+and the filled graph {forward_lean}`SimpleGraph.filledGraph G` is the union of all elimination
+graphs: its edges are those of $`G` together with the fill created by the elimination.
 
 The fill-path theorem of Rose, Tarjan and Lueker describes the filled graph without reference
 to the elimination: two distinct vertices are adjacent in it exactly when they are joined by a
-walk in `G` whose other vertices are smaller than both. The proof rests on two facts about a
+walk in $`G` whose other vertices are smaller than both. The proof rests on two facts about a
 single elimination: a walk in the eliminated graph expands to a walk in the original graph
 using only vertices of the given walk and possibly the eliminated vertex, and a walk in the
 original graph between surviving vertices shortcuts to a walk in the eliminated graph avoiding
 the eliminated vertex.
 
-Parter's rule follows: the natural order of `Fin n` is a perfect elimination ordering of the
-filled graph, so the filled graph is chordal by the theorem of Fulkerson and Gross. The filled
-graph is the least supergraph of `G` for which the natural order is a perfect elimination ordering.
+Parter's rule follows: the natural order of {forward_lean}`Fin n` is a perfect elimination ordering
+of the filled graph, so the filled graph is chordal by the theorem of Fulkerson and Gross. The
+filled graph is the least supergraph of $`G` for which the natural order is a perfect elimination
+ordering.
 
 ## Main definitions
 
-* `SimpleGraph.eliminateVertex G v`: the elimination of the vertex `v` from `G`.
-* `SimpleGraph.eliminationGraph G k`: the graph obtained from `G` on `Fin n` by eliminating the
-  vertices `0, …, k - 1` in turn.
-* `SimpleGraph.filledGraph G`: the union of the elimination graphs.
+* {forward_lean}`SimpleGraph.eliminateVertex G v`: the elimination of the vertex $`v` from $`G`.
+* {forward_lean}`SimpleGraph.eliminationGraph G k`: the graph obtained from $`G` on
+  {forward_lean}`Fin n` by eliminating the vertices $`0, \ldots, k - 1` in turn.
+* {forward_lean}`SimpleGraph.filledGraph G`: the union of the elimination graphs.
 
 ## Main results
 
-* `SimpleGraph.Walk.exists_walk_of_eliminateVertex`,
-  `SimpleGraph.Walk.exists_eliminateVertex_walk`: walks before and after one elimination.
-* `SimpleGraph.eliminationGraph_adj_iff`: two vertices that are not yet eliminated after `k`
-  steps are adjacent exactly when they are distinct and joined by a walk in `G` whose other
+* {forward}`SimpleGraph.Walk.exists_walk_of_eliminateVertex`,
+  {forward}`SimpleGraph.Walk.exists_eliminateVertex_walk`: walks before and after one elimination.
+* {forward}`SimpleGraph.eliminationGraph_adj_iff`: two vertices that are not yet eliminated after
+  $`k` steps are adjacent exactly when they are distinct and joined by a walk in $`G` whose other
   vertices are among the eliminated ones.
-* `SimpleGraph.eliminationGraph_le_filledGraph`: every elimination graph is contained in the
-  filled graph.
-* `SimpleGraph.filledGraph_adj_iff`: **the fill-path theorem**.
-* `SimpleGraph.filledGraph_mono`: the filled graph is monotone in the graph.
-* `SimpleGraph.not_filledGraph_adj_of_isVertexSetSeparator`: two vertices separated by a set of
-  vertices larger than one of them are not adjacent in the filled graph.
-* `SimpleGraph.val_le_add_of_filledGraph_adj`: the filled graph of a graph whose edges join
-  vertices at most `p` apart has the same property.
-* `SimpleGraph.isPerfectEliminationOrder_filledGraph`: **Parter's rule**, the natural order is
-  a perfect elimination ordering of the filled graph;
-  `SimpleGraph.filledGraph_adj_of_adj_of_adj` states it in terms of adjacency.
-* `SimpleGraph.filledGraph_le_of_isPerfectEliminationOrder`: the filled graph is the least
-  supergraph of `G` for which the natural order is a perfect elimination ordering.
-* `SimpleGraph.isChordal_filledGraph`: the filled graph is chordal.
+* {forward}`SimpleGraph.eliminationGraph_le_filledGraph`: every elimination graph is contained in
+  the filled graph.
+* {forward}`SimpleGraph.filledGraph_adj_iff`: *the fill-path theorem*.
+* {forward}`SimpleGraph.filledGraph_mono`: the filled graph is monotone in the graph.
+* {forward}`SimpleGraph.not_filledGraph_adj_of_isVertexSetSeparator`: two vertices separated by a
+  set of vertices larger than one of them are not adjacent in the filled graph.
+* {forward}`SimpleGraph.val_le_add_of_filledGraph_adj`: the filled graph of a graph whose edges join
+  vertices at most $`p` apart has the same property.
+* {forward}`SimpleGraph.isPerfectEliminationOrder_filledGraph`: *Parter's rule*, the natural order
+  is a perfect elimination ordering of the filled graph;
+  {forward}`SimpleGraph.filledGraph_adj_of_adj_of_adj` states it in terms of adjacency.
+* {forward}`SimpleGraph.filledGraph_le_of_isPerfectEliminationOrder`: the filled graph is the least
+  supergraph of $`G` for which the natural order is a perfect elimination ordering.
+* {forward}`SimpleGraph.isChordal_filledGraph`: the filled graph is chordal.
 
 ## References
 
-* J. Stoer and R. Bulirsch, *Introduction to Numerical Analysis*, 3rd ed., Springer, 2002,
+* J. Stoer and R. Bulirsch, _Introduction to Numerical Analysis_, 3rd ed., Springer, 2002,
   Section 4.12, pp. 274–277.
 * T. A. Davis, S. Rajamanickam and W. M. Sid-Lakhdar, *A survey of direct methods for sparse
   linear systems*, Acta Numerica 25 (2016), 383–566, Section 4, pp. 395–397.
 * D. J. Rose, R. E. Tarjan and G. S. Lueker, *Algorithmic aspects of vertex elimination on
   graphs*, SIAM J. Comput. 5 (1976).
 
-The elimination of a vertex and the walk lemmas for one elimination are adapted from
-B. Braams, `lean-NASC` (<https://github.com/bjbraams/lean-NASC>),
-`NASC/DirectMethods/SparseElimination.lean`.
+The elimination of a vertex and the walk lemmas for one elimination are adapted from B. Braams,
+[bjbraams/lean-NASC](https://github.com/bjbraams/lean-NASC)
+({url}`https://github.com/bjbraams/lean-NASC`),
+[NASC/DirectMethods/SparseElimination.lean](https://github.com/bjbraams/lean-NASC/blob/HEAD/NASC/DirectMethods/SparseElimination.lean).
 -/
 
 public section
@@ -83,8 +88,8 @@ section Eliminate
 
 variable {V : Type*} {G : SimpleGraph V} {v i j : V}
 
-/-- The **elimination** of a vertex `v` from `G`: the neighbours of `v` become pairwise adjacent
-and `v` becomes isolated, so the vertex type is kept. -/
+/-- The *elimination* of a vertex {lean}`v` from {lean}`G`: the neighbours of {lean}`v` become
+pairwise adjacent and {lean}`v` becomes isolated, so the vertex type is kept. -/
 def eliminateVertex (G : SimpleGraph V) (v : V) : SimpleGraph V where
   Adj i j := i ≠ j ∧ i ≠ v ∧ j ≠ v ∧ (G.Adj i j ∨ G.Adj i v ∧ G.Adj v j)
   symm := by
@@ -95,16 +100,16 @@ def eliminateVertex (G : SimpleGraph V) (v : V) : SimpleGraph V where
       (fun h ↦ Or.inr ⟨h.2.symm, h.1.symm⟩)⟩
   loopless := ⟨fun _ h ↦ h.1 rfl⟩
 
-/-- After eliminating `v`, two distinct vertices other than `v` are adjacent when they were
-adjacent or both were adjacent to `v`. -/
+/-- After eliminating {lean}`v`, two distinct vertices other than {lean}`v` are adjacent when they
+were adjacent or both were adjacent to {lean}`v`. -/
 @[simp]
 theorem eliminateVertex_adj :
     (G.eliminateVertex v).Adj i j ↔
       i ≠ j ∧ i ≠ v ∧ j ≠ v ∧ (G.Adj i j ∨ G.Adj i v ∧ G.Adj v j) :=
   Iff.rfl
 
-/-- A walk after the elimination of `v` expands to a walk before it, using only vertices of the
-given walk and possibly `v`. -/
+/-- A walk after the elimination of {lean}`v` expands to a walk before it, using only vertices of
+the given walk and possibly {lean}`v`. -/
 theorem Walk.exists_walk_of_eliminateVertex (w : (G.eliminateVertex v).Walk i j) :
     ∃ u : G.Walk i j, ∀ a ∈ u.support, a = v ∨ a ∈ w.support := by
   induction w with
@@ -119,7 +124,7 @@ theorem Walk.exists_walk_of_eliminateVertex (w : (G.eliminateVertex v).Walk i j)
       simp only [Walk.support_cons, List.mem_cons] at ha ⊢
       grind
 
-/-- A walk in the eliminated graph from a vertex other than `v` does not visit `v`. -/
+/-- A walk in the eliminated graph from a vertex other than {lean}`v` does not visit {lean}`v`. -/
 theorem Walk.notMem_support_of_eliminateVertex (w : (G.eliminateVertex v).Walk i j)
     (hi : i ≠ v) : v ∉ w.support := by
   induction w with
@@ -127,8 +132,8 @@ theorem Walk.notMem_support_of_eliminateVertex (w : (G.eliminateVertex v).Walk i
   | cons h w ih =>
     simpa [Walk.support_cons, hi.symm] using ih h.2.2.1
 
-/-- The shortcut of a walk ending at a vertex other than `v`, started at `c`, which is either the
-start of the walk or a neighbour of its start `v`. -/
+/-- The shortcut of a walk ending at a vertex other than {lean}`v`, started at {lean}`c`, which is
+either the start of the walk or a neighbour of its start {lean}`v`. -/
 private theorem Walk.exists_eliminateVertex_walk_aux {a b : V} (w : G.Walk a b) (hb : b ≠ v)
     {c : V} (hc : c ≠ v) (hca : c = a ∨ a = v ∧ G.Adj c a) :
     ∃ u : (G.eliminateVertex v).Walk c b, u.support ⊆ c :: w.support := by
@@ -153,8 +158,8 @@ private theorem Walk.exists_eliminateVertex_walk_aux {a b : V} (w : G.Walk a b) 
       · exact ⟨u.cons ⟨hck, hc, h.ne.symm, Or.inr ⟨hcv, h⟩⟩,
           fun x hx ↦ by grind [Walk.support_cons]⟩
 
-/-- A walk between vertices other than `v` shortcuts to a walk in the graph with `v` eliminated,
-whose vertices are among those of the given walk. -/
+/-- A walk between vertices other than {lean}`v` shortcuts to a walk in the graph with {lean}`v`
+eliminated, whose vertices are among those of the given walk. -/
 theorem Walk.exists_eliminateVertex_walk (w : G.Walk i j) (hi : i ≠ v) (hj : j ≠ v) :
     ∃ u : (G.eliminateVertex v).Walk i j, u.support ⊆ w.support := by
   obtain ⟨u, hu⟩ := w.exists_eliminateVertex_walk_aux hj hi (Or.inl rfl)
@@ -166,8 +171,8 @@ section Filled
 
 variable {n : ℕ} {G : SimpleGraph (Fin n)} {k : ℕ} {i j : Fin n}
 
-/-- The **elimination graphs** of a graph on `Fin n`: `G₀ = G`, and `G_{k+1}` is `G_k` with the
-vertex `k` eliminated (and `G_{k+1} = G_k` once `n ≤ k`). -/
+/-- The *elimination graphs* of a graph on {lean}`Fin n`: $`G_0 = G`, and $`G_{k+1}` is $`G_k` with
+the vertex $`k` eliminated (and $`G_{k+1} = G_k` once $`n \le k`). -/
 def eliminationGraph (G : SimpleGraph (Fin n)) : ℕ → SimpleGraph (Fin n)
   | 0 => G
   | k + 1 => if hk : k < n then eliminateVertex (eliminationGraph G k) ⟨k, hk⟩
@@ -178,7 +183,7 @@ def eliminationGraph (G : SimpleGraph (Fin n)) : ℕ → SimpleGraph (Fin n)
 theorem eliminationGraph_zero (G : SimpleGraph (Fin n)) : G.eliminationGraph 0 = G :=
   (rfl)
 
-/-- The `k + 1`-st elimination graph eliminates the vertex `k` from the `k`-th. -/
+/-- The $`k + 1`-st elimination graph eliminates the vertex {lean}`k` from the {lean}`k`-th. -/
 theorem eliminationGraph_succ_of_lt (G : SimpleGraph (Fin n)) (hk : k < n) :
     G.eliminationGraph (k + 1) = (G.eliminationGraph k).eliminateVertex ⟨k, hk⟩ := by
   simp [eliminationGraph, hk]
@@ -188,7 +193,7 @@ theorem eliminationGraph_succ_of_le (G : SimpleGraph (Fin n)) (hk : n ≤ k) :
     G.eliminationGraph (k + 1) = G.eliminationGraph k := by
   simp [eliminationGraph, hk.not_gt]
 
-/-- The vertices `0, …, k - 1` are isolated in the `k`-th elimination graph. -/
+/-- The vertices $`0, \ldots, k - 1` are isolated in the {lean}`k`-th elimination graph. -/
 theorem le_of_eliminationGraph_adj (h : (G.eliminationGraph k).Adj i j) : k ≤ i := by
   induction k generalizing i j with
   | zero => exact Nat.zero_le _
@@ -203,8 +208,8 @@ theorem le_of_eliminationGraph_adj (h : (G.eliminationGraph k).Adj i j) : k ≤ 
       have := ih h
       lia
 
-/-- A walk in the `k`-th elimination graph expands to a walk in `G` using only vertices of the
-given walk and possibly eliminated vertices. -/
+/-- A walk in the {lean}`k`-th elimination graph expands to a walk in {lean}`G` using only vertices
+of the given walk and possibly eliminated vertices. -/
 theorem Walk.exists_walk_of_eliminationGraph (w : (G.eliminationGraph k).Walk i j) :
     ∃ u : G.Walk i j, ∀ a ∈ u.support, (a : ℕ) < k ∨ a ∈ w.support := by
   induction k generalizing i j with
@@ -226,8 +231,9 @@ theorem Walk.exists_walk_of_eliminationGraph (w : (G.eliminationGraph k).Walk i 
       · exact Or.inl (by lia)
       · exact Or.inr (by simpa using h)
 
-/-- A walk in `G` between vertices that are not eliminated after `k` steps shortcuts to a walk in
-the `k`-th elimination graph through vertices of the given walk that are not eliminated. -/
+/-- A walk in {lean}`G` between vertices that are not eliminated after {lean}`k` steps shortcuts to
+a walk in the {lean}`k`-th elimination graph through vertices of the given walk that are not
+eliminated. -/
 theorem Walk.exists_eliminationGraph_walk (w : G.Walk i j) (hi : k ≤ i) (hj : k ≤ j) :
     ∃ u : (G.eliminationGraph k).Walk i j, ∀ a ∈ u.support, a ∈ w.support ∧ k ≤ a := by
   induction k generalizing i j with
@@ -247,9 +253,9 @@ theorem Walk.exists_eliminationGraph_walk (w : G.Walk i j) (hi : k ≤ i) (hj : 
     · have := i.isLt
       lia
 
-/-- **Fill paths in an elimination graph.** Two vertices that are not eliminated after `k` steps
-are adjacent in the `k`-th elimination graph exactly when they are distinct and joined by a walk
-in `G` whose other vertices are eliminated. -/
+/-- *Fill paths in an elimination graph.* Two vertices that are not eliminated after {lean}`k` steps
+are adjacent in the {lean}`k`-th elimination graph exactly when they are distinct and joined by a
+walk in {lean}`G` whose other vertices are eliminated. -/
 theorem eliminationGraph_adj_iff (hi : k ≤ i) (hj : k ≤ j) :
     (G.eliminationGraph k).Adj i j ↔
       i ≠ j ∧ ∃ w : G.Walk i j, ∀ a ∈ w.support, a = i ∨ a = j ∨ (a : ℕ) < k := by
@@ -271,8 +277,8 @@ theorem eliminationGraph_adj_iff (hi : k ≤ i) (hj : k ≤ j) :
       · exact h
       · lia
 
-/-- The **filled graph** of a graph on `Fin n`: the union of its elimination graphs, that is, `G`
-together with the fill created by eliminating the vertices in their natural order. -/
+/-- The *filled graph* of a graph on {lean}`Fin n`: the union of its elimination graphs, that is,
+{lean}`G` together with the fill created by eliminating the vertices in their natural order. -/
 def filledGraph (G : SimpleGraph (Fin n)) : SimpleGraph (Fin n) :=
   ⨆ k : Fin (n + 1), G.eliminationGraph k
 
@@ -292,9 +298,9 @@ theorem eliminationGraph_le_filledGraph (G : SimpleGraph (Fin n)) (k : ℕ) :
   -- an edge of the `k`-th elimination graph forces `k ≤ i < n`
   exact ⟨⟨k, by have := le_of_eliminationGraph_adj h; omega⟩, h⟩
 
-/-- **The fill-path theorem** of Rose, Tarjan and Lueker: `i` and `j` are adjacent in the filled
-graph exactly when they are distinct and joined by a walk in `G` whose other vertices are all
-smaller than both. -/
+/-- *The fill-path theorem* of Rose, Tarjan and Lueker: {lean}`i` and {lean}`j` are adjacent in the
+filled graph exactly when they are distinct and joined by a walk in {lean}`G` whose other vertices
+are all smaller than both. -/
 theorem filledGraph_adj_iff (G : SimpleGraph (Fin n)) (i j : Fin n) :
     G.filledGraph.Adj i j ↔
       i ≠ j ∧ ∃ w : G.Walk i j, ∀ v ∈ w.support, v = i ∨ v = j ∨ (v < i ∧ v < j) := by
@@ -324,9 +330,9 @@ theorem filledGraph_mono {H : SimpleGraph (Fin n)} (h : G ≤ H) : G.filledGraph
     obtain ⟨hne, w, hw⟩ := (filledGraph_adj_iff G i j).1 hij
     exact (filledGraph_adj_iff H i j).2 ⟨hne, w.mapLe h, by simpa using hw⟩
 
-/-- **Separation prevents fill.** If `S` separates `i` from `j` in `G`, avoids `i` and `j`, and
-contains only vertices larger than `i` or `j`, then `i` and `j` are not adjacent in the filled
-graph. -/
+/-- *Separation prevents fill.* If {lean}`S` separates {lean}`i` from {lean}`j` in {lean}`G`, avoids
+{lean}`i` and {lean}`j`, and contains only vertices larger than {lean}`i` or {lean}`j`, then
+{lean}`i` and {lean}`j` are not adjacent in the filled graph. -/
 theorem not_filledGraph_adj_of_isVertexSetSeparator {S : Set (Fin n)}
     (hS : G.IsVertexSetSeparator S {i} {j}) (hi : i ∉ S) (hj : j ∉ S)
     (hlt : ∀ v ∈ S, i < v ∨ j < v) : ¬G.filledGraph.Adj i j := fun h ↦ by
@@ -339,8 +345,8 @@ theorem not_filledGraph_adj_of_isVertexSetSeparator {S : Set (Fin n)}
     · exact lt_asymm hvi h
     · exact lt_asymm hvj h
 
-/-- **The filled graph keeps the bandwidth.** If every edge of `G` joins vertices at most `p`
-apart, so does every edge of its filled graph. -/
+/-- *The filled graph keeps the bandwidth.* If every edge of {lean}`G` joins vertices at most
+{lean}`p` apart, so does every edge of its filled graph. -/
 theorem val_le_add_of_filledGraph_adj {p : ℕ} (hG : ∀ k l, G.Adj k l → (k : ℕ) ≤ l + p)
     (h : G.filledGraph.Adj i j) : (i : ℕ) ≤ j + p := by
   obtain ⟨hij, w, hw⟩ := (filledGraph_adj_iff G i j).1 h
@@ -354,7 +360,7 @@ theorem val_le_add_of_filledGraph_adj {p : ℕ} (hG : ∀ k l, G.Adj k l → (k 
     · exact this
     · exact this.trans (by have := Fin.lt_def.1 hvj; lia)
 
-/-- **Parter's rule**: the natural order is a perfect elimination ordering of the filled graph;
+/-- *Parter's rule*: the natural order is a perfect elimination ordering of the filled graph;
 two larger neighbours of a vertex in the filled graph are adjacent. -/
 theorem isPerfectEliminationOrder_filledGraph (G : SimpleGraph (Fin n)) :
     G.filledGraph.IsPerfectEliminationOrder (Equiv.refl (Fin n)) := by
@@ -379,8 +385,8 @@ theorem filledGraph_adj_of_adj_of_adj {v x y : Fin n} (hx : G.filledGraph.Adj v 
   (isPerfectEliminationOrder_filledGraph G).adj hx hy
     (by rwa [Equiv.refl_apply, Equiv.refl_apply]) (by rwa [Equiv.refl_apply, Equiv.refl_apply]) hxy
 
-/-- **Minimality of the filled graph**: the filled graph is the least supergraph of `G` for which
-the natural order is a perfect elimination ordering. -/
+/-- *Minimality of the filled graph*: the filled graph is the least supergraph of {lean}`G` for
+which the natural order is a perfect elimination ordering. -/
 theorem filledGraph_le_of_isPerfectEliminationOrder {G H : SimpleGraph (Fin n)} (hGH : G ≤ H)
     (hH : H.IsPerfectEliminationOrder (Equiv.refl (Fin n))) : G.filledGraph ≤ H := by
   have key (k : ℕ) : G.eliminationGraph k ≤ H := by
@@ -401,7 +407,7 @@ theorem filledGraph_le_of_isPerfectEliminationOrder {G H : SimpleGraph (Fin n)} 
         exact ih
   exact iSup_le fun k ↦ key k
 
-/-- **The filled graph is chordal**, by Parter's rule and the theorem of Fulkerson and Gross. -/
+/-- *The filled graph is chordal*, by Parter's rule and the theorem of Fulkerson and Gross. -/
 theorem isChordal_filledGraph (G : SimpleGraph (Fin n)) : G.filledGraph.IsChordal :=
   (isPerfectEliminationOrder_filledGraph G).isChordal
 

@@ -11,13 +11,16 @@ public import Mathlib.Algebra.Order.Ring.Defs
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 import TauCeti.Algebra.Order.BigOperators.Sum.ByParts
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A strict majorization criterion for staircase sequences
 
 This file identifies a sequence in an ordered commutative ring from three numerical properties: it
-is antitone, it is majorized by the finite staircase `N - 1, ..., 0`, and it has the same value as
-that staircase under a particular quadratic weighted sum.
+is antitone, it is majorized by the finite staircase $`N - 1, \ldots, 0`, and it has the same value
+as that staircase under a particular quadratic weighted sum.
 
 The criterion is intended for uniqueness arguments in which prefix inequalities alone leave many
 possible sequences, but equality of a strictly convex statistic forces the extremal staircase.
@@ -26,13 +29,13 @@ indices and natural-number ranges.
 
 ## Main result
 
-* `TauCeti.eq_staircase_of_antitone_of_prefix_sum_le_of_sum_eq_of_casimir_eq`: an antitone
+* {forward}`TauCeti.eq_staircase_of_antitone_of_prefix_sum_le_of_sum_eq_of_casimir_eq`: an antitone
   sequence satisfying the staircase prefix, total, and quadratic-sum conditions agrees
   with the staircase throughout the prescribed range.
 
 ## References
 
-* G. H. Hardy, J. E. Littlewood, G. Pólya, *Inequalities*, Cambridge University Press (1952),
+* G. H. Hardy, J. E. Littlewood, G. Pólya, _Inequalities_, Cambridge University Press (1952),
   Chapter 2, for majorization and summation by parts.
 -/
 
@@ -42,16 +45,16 @@ namespace TauCeti
 
 open scoped BigOperators
 
-/-- **A sequence majorized by the finite staircase and having its quadratic sum is that
-staircase.**
+/-- *A sequence majorized by the finite staircase and having its quadratic sum is that
+staircase.*
 
-Let `a : ℕ → R` be a sequence in an ordered commutative ring, weakly decreasing through the first
-`N` entries. Suppose every proper initial sum of `a` is at most that of `i ↦ N - (i + 1)`, and
-suppose their total sums agree. If they also have the same value under
+Let $`a : \mathbb{N} \to R` be a sequence in an ordered commutative ring, weakly decreasing through
+the first {lean}`N` entries. Suppose every proper initial sum of {lean}`a` is at most that of
+$`i \mapsto N - (i + 1)`, and suppose their total sums agree. If they also have the same value under
 
-`a ↦ ∑ i < N, a i * (a i + N - 2i)`,
+$`a \mapsto \sum_{i < N} a(i) \cdot (a(i) + N - 2i)`,
 
-then their first `N` entries agree. No sign condition on `a` is needed. -/
+then their first {lean}`N` entries agree. No sign condition on {lean}`a` is needed. -/
 theorem eq_staircase_of_antitone_of_prefix_sum_le_of_sum_eq_of_casimir_eq
     {R : Type*} [CommRing R] [PartialOrder R] [IsStrictOrderedRing R]
     {N : ℕ} (a : ℕ → R) (ha : ∀ i, i + 1 < N → a (i + 1) ≤ a i)

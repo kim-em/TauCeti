@@ -7,68 +7,74 @@ module
 
 public import TauCeti.Combinatorics.Network.ShortestAugmentation
 public import TauCeti.Combinatorics.Network.VertexSplitting.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Flows with vertex and arrow capacities
 
-Let `Q` be a finite arrow family with nonnegative capacities `cap` on its arrows, let `s ≠ t` be
-terminals, and let `c v` be a nonnegative capacity on every vertex `v` other than `s` and `t`. An
-ordinary `s`–`t` flow *respects the vertex capacities* when the total value entering every
-nonterminal vertex `v` is at most `c v`; by conservation this is also the total value leaving `v`.
-A *mixed separator* is a pair `(X, F)` of a vertex set `X` avoiding the terminals and a set `F` of
-arrows such that every walk from `s` to `t` passes through a vertex of `X` or traverses an arrow of
-`F`; equivalently, deleting `X` and `F` leaves no walk from `s` to `t`. Its weight is
-`∑ v ∈ X, c v + ∑ a ∈ F, cap a`, counting an arrow of `F` even when it is incident to a vertex of
-`X`.
+Let $`Q` be a finite arrow family with nonnegative capacities $`\operatorname{cap}` on its arrows,
+let $`s \ne t` be terminals, and let $`c(v)` be a nonnegative capacity on every vertex $`v` other
+than $`s` and $`t`. An ordinary $`s`–$`t` flow _respects the vertex capacities_ when the total value
+entering every nonterminal vertex $`v` is at most $`c(v)`; by conservation this is also the total
+value leaving $`v`. A _mixed separator_ is a pair $`(X, F)` of a vertex set $`X` avoiding the
+terminals and a set $`F` of arrows such that every walk from $`s` to $`t` passes through a vertex of
+$`X` or traverses an arrow of $`F`; equivalently, deleting $`X` and $`F` leaves no walk from $`s` to
+$`t`. Its weight is $`\sum_{v \in X} c(v) + \sum_{a \in F} \operatorname{cap}(a)`, counting an arrow
+of $`F` even when it is incident to a vertex of $`X`.
 
 This file proves the max-flow/min-cut theorem for these mixed capacities: the value of every flow
 respecting the vertex capacities is at most the weight of every mixed separator, and some such flow
 and some mixed separator attain equality, with every arrow value of the flow in any additive
 subgroup containing all the capacities.
 
-The proof reduces to ordinary flows by vertex splitting (`TauCeti.SplitHom`). The split network
-keeps the capacity `cap e` on each original arrow, puts `c v` on the split arrow of each
-nonterminal vertex, and the total capacity of all arrows on the split arrows of the terminals
-(`TauCeti.mixedSplitCapacity`); its terminals are the exit `s⁺` of `s` and the entrance `t⁻` of
-`t`. The flows respecting the vertex capacities correspond exactly to the ordinary `s⁺`–`t⁻` flows
-of the split network, with the same values on the original arrows and the same value
-(`TauCeti.Flow.mixedSplitEquiv`). A cut of the split network is mapped to the mixed separator
-formed by its crossing split arrows and its crossing original arrows, of weight equal to the cut
-capacity, and a mixed separator is mapped to a cut whose crossing arrows it contains. The two maps
-between cuts and separators do not depend on the capacities of the terminal split arrows; only the
-correspondence with all flows uses that those capacities bound the traffic through the terminals.
+The proof reduces to ordinary flows by vertex splitting ({name}`TauCeti.SplitHom`). The split
+network keeps the capacity $`\operatorname{cap}(e)` on each original arrow, puts $`c(v)` on the
+split arrow of each nonterminal vertex, and the total capacity of all arrows on the split arrows of
+the terminals ({forward}`TauCeti.mixedSplitCapacity`); its terminals are the exit $`s^+` of $`s` and
+the entrance $`t^-` of $`t`. The flows respecting the vertex capacities correspond exactly to the
+ordinary $`s^+`–$`t^-` flows of the split network, with the same values on the original arrows and
+the same value ({forward}`TauCeti.Flow.mixedSplitEquiv`). A cut of the split network is mapped to
+the mixed separator formed by its crossing split arrows and its crossing original arrows, of weight
+equal to the cut capacity, and a mixed separator is mapped to a cut whose crossing arrows it
+contains. The two maps between cuts and separators do not depend on the capacities of the terminal
+split arrows; only the correspondence with all flows uses that those capacities bound the traffic
+through the terminals.
 
 Taking every vertex capacity to be the total capacity of all arrows imposes no constraint
-(`TauCeti.Flow.respectsVertexCapacity_arrowSum`), so ordinary max-flow/min-cut is the special case
-in which mixed separators may as well contain no vertices.
+({forward}`TauCeti.Flow.respectsVertexCapacity_arrowSum`), so ordinary max-flow/min-cut is the
+special case in which mixed separators may as well contain no vertices.
 
 ## Main definitions
 
-* `TauCeti.IsMixedSeparator X F s t`: every walk from `s` to `t` meets the vertex set `X`, which
-  avoids `s` and `t`, or the arrow set `F`.
-* `TauCeti.Flow.RespectsVertexCapacity f c`: the flow `f` carries at most `c v` into every vertex
-  `v` other than its terminals.
-* `TauCeti.mixedSplitCapacity cap c s t`: the capacities of the split arrows in the reduction.
-* `TauCeti.Flow.mixedSplitEquiv`: the correspondence between flows respecting the vertex capacities
-  and ordinary flows of the split network.
+* {forward_lean}`TauCeti.IsMixedSeparator X F s t`: every walk from $`s` to $`t` meets the vertex
+  set $`X`, which avoids $`s` and $`t`, or the arrow set $`F`.
+* {forward}`TauCeti.Flow.RespectsVertexCapacity` of $`f` and $`c`: the flow $`f` carries at most
+  $`c(v)` into every vertex $`v` other than its terminals.
+* {forward}`TauCeti.mixedSplitCapacity` applied to cap, c, s and t: the capacities of the split
+  arrows in the reduction.
+* {forward}`TauCeti.Flow.mixedSplitEquiv`: the correspondence between flows respecting the vertex
+  capacities and ordinary flows of the split network.
 
 ## Main results
 
-* `TauCeti.SplitHom.isMixedSeparator_cutVertices_cutArrows`: the arrows leaving a cut of the split
-  network form a mixed separator.
-* `TauCeti.SplitHom.arrowSum_assignment_compl_eq_weight`: the capacity of a cut of the split
-  network equals the weight of that mixed separator.
-* `TauCeti.IsMixedSeparator.exists_cutVertices_subset`: every mixed separator contains the arrows
-  leaving some cut of the split network.
-* `TauCeti.Flow.RespectsVertexCapacity.val_le`: weak duality between flows and mixed separators.
-* `TauCeti.Flow.exists_respectsVertexCapacity_val_eq_mem` and
-  `TauCeti.Flow.exists_respectsVertexCapacity_val_eq`: the max-flow/min-cut theorem for mixed
-  vertex and arrow capacities, with integrality in an additive subgroup.
+* {forward}`TauCeti.SplitHom.isMixedSeparator_cutVertices_cutArrows`: the arrows leaving a cut of
+  the split network form a mixed separator.
+* {forward}`TauCeti.SplitHom.arrowSum_assignment_compl_eq_weight`: the capacity of a cut of the
+  split network equals the weight of that mixed separator.
+* {forward}`TauCeti.IsMixedSeparator.exists_cutVertices_subset`: every mixed separator contains the
+  arrows leaving some cut of the split network.
+* {forward}`TauCeti.Flow.RespectsVertexCapacity.val_le`: weak duality between flows and mixed
+  separators.
+* {forward}`TauCeti.Flow.exists_respectsVertexCapacity_val_eq_mem` and
+  {forward}`TauCeti.Flow.exists_respectsVertexCapacity_val_eq`: the max-flow/min-cut theorem for
+  mixed vertex and arrow capacities, with integrality in an additive subgroup.
 
 ## References
 
-* L. R. Ford, D. R. Fulkerson, *Flows in Networks*, Princeton University Press, 1962.
-* A. Schrijver, *Combinatorial Optimization: Polyhedra and Efficiency*, Springer, 2003.
+* L. R. Ford, D. R. Fulkerson, _Flows in Networks_, Princeton University Press, 1962.
+* A. Schrijver, _Combinatorial Optimization: Polyhedra and Efficiency_, Springer, 2003.
 -/
 
 public section
@@ -83,10 +89,11 @@ variable {V : Type u} {Q : V → V → Type v} {K : Type w}
 
 /-! ### Mixed separators -/
 
-/-- A *mixed separator* between `s` and `t` is a pair of a vertex set `X`, containing neither `s`
-nor `t`, and a set `F` of arrows, each recorded with its endpoints, such that every walk from `s`
-to `t` passes through a vertex of `X` or traverses an arrow of `F`. Equivalently, no walk from `s`
-to `t` survives the deletion of the vertices of `X` and the arrows of `F`. -/
+/-- A _mixed separator_ between {lean}`s` and {lean}`t` is a pair of a vertex set {lean}`X`,
+containing neither {lean}`s` nor {lean}`t`, and a set {lean}`F` of arrows, each recorded with its
+endpoints, such that every walk from {lean}`s` to {lean}`t` passes through a vertex of {lean}`X` or
+traverses an arrow of {lean}`F`. Equivalently, no walk from {lean}`s` to {lean}`t` survives the
+deletion of the vertices of {lean}`X` and the arrows of {lean}`F`. -/
 def IsMixedSeparator (X : Finset V) (F : Finset (Σ v w, Q v w)) (s t : V) : Prop :=
   s ∉ X ∧ t ∉ X ∧ ∀ p : ArrowWalk Q s t, (∃ v ∈ p.vertices, v ∈ X) ∨ ∃ a ∈ p.arrows, a ∈ F
 
@@ -105,7 +112,7 @@ theorem source_notMem (h : IsMixedSeparator X F s t) : s ∉ X :=
 theorem target_notMem (h : IsMixedSeparator X F s t) : t ∉ X :=
   (isMixedSeparator_iff.1 h).2.1
 
-/-- Every walk from `s` to `t` meets a mixed separator. -/
+/-- Every walk from {lean}`s` to {lean}`t` meets a mixed separator. -/
 theorem exists_mem (h : IsMixedSeparator X F s t) (p : ArrowWalk Q s t) :
     (∃ v ∈ p.vertices, v ∈ X) ∨ ∃ a ∈ p.arrows, a ∈ F :=
   (isMixedSeparator_iff.1 h).2.2 p
@@ -129,7 +136,7 @@ theorem mono (h : IsMixedSeparator X F s t) (hX : X ⊆ X') (hF : F ⊆ F') (hs 
 end IsMixedSeparator
 
 /-- A mixed separator without arrows is a vertex set avoiding the terminals whose deletion leaves
-`t` unreachable from `s`. -/
+{lean}`t` unreachable from {lean}`s`. -/
 theorem isMixedSeparator_empty_iff {X : Finset V} {s t : V} :
     IsMixedSeparator X (∅ : Finset (Σ v w, Q v w)) s t ↔
       s ∉ X ∧ t ∉ X ∧ ¬ReachableAvoiding Q (X : Set V) s t := by
@@ -141,9 +148,10 @@ section Cut
 
 variable [Fintype V] [DecidableEq V] [∀ v w, Fintype (Q v w)] {s t : V}
 
-/-- **Cuts give mixed separators.** For distinct terminals and a vertex set `S` of the split
-network containing the exit of `s` but not the entrance of `t`, the vertices whose split arrows
-leave `S` and the original arrows leaving `S` form a mixed separator between `s` and `t`. -/
+/-- *Cuts give mixed separators.* For distinct terminals and a vertex set {lean}`S` of the split
+network containing the exit of {lean}`s` but not the entrance of {lean}`t`, the vertices whose split
+arrows leave {lean}`S` and the original arrows leaving {lean}`S` form a mixed separator between
+{lean}`s` and {lean}`t`. -/
 theorem SplitHom.isMixedSeparator_cutVertices_cutArrows (hst : s ≠ t) {S : Finset (V × Bool)}
     (hs : (s, true) ∈ S) (ht : (t, false) ∉ S) :
     IsMixedSeparator (cutVertices S) (cutArrows Q S) s t := by
@@ -166,11 +174,12 @@ theorem SplitHom.isMixedSeparator_cutVertices_cutArrows (hst : s ≠ t) {S : Fin
         .inr hentrance⟩
   exact ht ((key p hp.1 hp.2).2.resolve_left hst.symm)
 
-/-- **Cuts give mixed separators of equal weight.** For a vertex set `S` of the split network
-containing the exit of `s` but not the entrance of `t`, and split capacities `φ` agreeing with the
-vertex capacities `c` away from the terminals, the cut capacity of `S` equals the weight of the
-mixed separator formed by the vertices whose split arrows leave `S` and the original arrows leaving
-`S` (`TauCeti.SplitHom.isMixedSeparator_cutVertices_cutArrows`). -/
+/-- *Cuts give mixed separators of equal weight.* For a vertex set {lean}`S` of the split network
+containing the exit of {lean}`s` but not the entrance of {lean}`t`, and split capacities {lean}`φ`
+agreeing with the vertex capacities {lean}`c` away from the terminals, the cut capacity of {lean}`S`
+equals the weight of the mixed separator formed by the vertices whose split arrows leave {lean}`S`
+and the original arrows leaving {lean}`S`
+({name}`TauCeti.SplitHom.isMixedSeparator_cutVertices_cutArrows`). -/
 theorem SplitHom.arrowSum_assignment_compl_eq_weight [AddCommMonoid K] {S : Finset (V × Bool)}
     (hs : (s, true) ∈ S) (ht : (t, false) ∉ S) {cap : Assignment Q K} {φ c : V → K}
     (hφ : ∀ v, v ≠ s → v ≠ t → φ v = c v) :
@@ -184,10 +193,10 @@ theorem SplitHom.arrowSum_assignment_compl_eq_weight [AddCommMonoid K] {S : Fins
   · rintro rfl
     exact ht ((mem_cutVertices S).1 hv).1
 
-/-- **Mixed separators give cuts.** Every mixed separator `(X, F)` between `s` and `t` contains the
-crossing arrows of some vertex set of the split network containing the exit of `s` but not the
-entrance of `t`: the vertices of `X` include those whose split arrows leave it, and `F` includes the
-original arrows leaving it. -/
+/-- *Mixed separators give cuts.* Every mixed separator $`(X, F)` between {lean}`s` and {lean}`t`
+contains the crossing arrows of some vertex set of the split network containing the exit of
+{lean}`s` but not the entrance of {lean}`t`: the vertices of {lean}`X` include those whose split
+arrows leave it, and {lean}`F` includes the original arrows leaving it. -/
 theorem IsMixedSeparator.exists_cutVertices_subset {X : Finset V} {F : Finset (Σ v w, Q v w)}
     (h : IsMixedSeparator X F s t) :
     ∃ S : Finset (V × Bool), (s, true) ∈ S ∧ (t, false) ∉ S ∧ cutVertices S ⊆ X ∧
@@ -224,9 +233,10 @@ theorem IsMixedSeparator.exists_cutVertices_subset {X : Finset V} {F : Finset (�
     rw [mem_cutArrows, hS_true, hS_false] at ha
     exact not_not.1 fun he ↦ ha.2 ⟨v, ha.1, e, he⟩
 
-/-- Every mixed separator `(X, F)` gives a vertex set of the split network containing the exit of
-`s` but not the entrance of `t`, whose cut capacity is at most the weight of `(X, F)`, whenever the
-capacities of the vertices of `X` and of the arrows of `F` are nonnegative. -/
+/-- Every mixed separator $`(X, F)` gives a vertex set of the split network containing the exit of
+{lean}`s` but not the entrance of {lean}`t`, whose cut capacity is at most the weight of $`(X, F)`,
+whenever the capacities of the vertices of {lean}`X` and of the arrows of {lean}`F` are nonnegative.
+-/
 theorem IsMixedSeparator.exists_arrowSum_le [AddCommMonoid K] [PartialOrder K]
     [IsOrderedAddMonoid K] {X : Finset V} {F : Finset (Σ v w, Q v w)}
     (h : IsMixedSeparator X F s t) {cap : Assignment Q K} {c : V → K}
@@ -253,10 +263,10 @@ section SplitCapacity
 variable [DecidableEq V]
 
 variable (cap c s t) in
-/-- The capacities of the split arrows in the reduction of mixed capacities to arrow capacities:
-the vertex capacity `c v` on the split arrow of every vertex `v` other than `s` and `t`, and the
-total capacity of all arrows on the split arrows of `s` and `t`, which bounds the traffic through
-the terminals. -/
+/-- The capacities of the split arrows in the reduction of mixed capacities to arrow capacities: the
+vertex capacity $`c(v)` on the split arrow of every vertex $`v` other than {lean}`s` and {lean}`t`,
+and the total capacity of all arrows on the split arrows of {lean}`s` and {lean}`t`, which bounds
+the traffic through the terminals. -/
 def mixedSplitCapacity : V → K :=
   fun v ↦ if v = s ∨ v = t then arrowSum cap univ univ else c v
 
@@ -269,7 +279,7 @@ theorem mixedSplitCapacity_of_eq_or_eq {v : V} (hv : v = s ∨ v = t) :
   simp [mixedSplitCapacity, hv]
 
 /-- The values of a flow on the split arrows of the split network: the value entering each vertex,
-except for the sink `t`, whose split arrow carries the value leaving it. -/
+except for the sink {lean}`t`, whose split arrow carries the value leaving it. -/
 private def splitValue (f : Assignment Q K) (t : V) : V → K :=
   fun v ↦ if v = t then arrowSum f {v} univ else arrowSum f univ {v}
 
@@ -284,9 +294,9 @@ end SplitCapacity
 
 variable [PartialOrder K] [IsOrderedAddMonoid K]
 
-/-- An ordinary `s`–`t` flow *respects the vertex capacities* `c` when the total value entering
-each vertex `v` other than `s` and `t` is at most `c v`. By conservation, this is also the total
-value leaving `v`. -/
+/-- An ordinary {lean}`s`–{lean}`t` flow _respects the vertex capacities_ {lean}`c` when the total
+value entering each vertex $`v` other than {lean}`s` and {lean}`t` is at most $`c(v)`. By
+conservation, this is also the total value leaving $`v`. -/
 def Flow.RespectsVertexCapacity (f : Flow cap s t) (c : V → K) : Prop :=
   ∀ v, v ≠ s → v ≠ t → arrowSum f.toFun univ {v} ≤ c v
 
@@ -296,8 +306,8 @@ theorem Flow.respectsVertexCapacity_iff {f : Flow cap s t} :
   Iff.rfl
 
 omit [IsOrderedAddMonoid K] in
-/-- A flow respecting the vertex capacities carries at most `c v` into each nonterminal vertex
-`v`. -/
+/-- A flow respecting the vertex capacities carries at most {lean}`c v` into each nonterminal vertex
+{lean}`v`. -/
 theorem Flow.RespectsVertexCapacity.le {f : Flow cap s t} (hf : f.RespectsVertexCapacity c)
     {v : V} (hs : v ≠ s) (ht : v ≠ t) : arrowSum f.toFun univ {v} ≤ c v :=
   Flow.respectsVertexCapacity_iff.1 hf v hs ht
@@ -364,11 +374,12 @@ private def ofSplitFlow (hst : s ≠ t)
       (g.conserve _ (by simp) (by simpa using ht))
     simpa [mixedSplitCapacity_of_ne hs ht] using g.le_upper (split v)
 
-/-- **Vertex splitting for mixed capacities.** For distinct terminals, the ordinary `s`–`t` flows
-respecting the vertex capacities `c` correspond to the ordinary `s⁺`–`t⁻` flows of the split
-network with the capacities `cap` on original arrows and `mixedSplitCapacity cap c s t` on split
-arrows. A flow keeps its values on the original arrows, and its split arrow at each vertex other
-than `t` carries the value entering that vertex. -/
+/-- *Vertex splitting for mixed capacities.* For distinct terminals, the ordinary
+{lean}`s`–{lean}`t` flows respecting the vertex capacities {lean}`c` correspond to the ordinary
+$`s^+`–$`t^-` flows of the split network with the capacities {lean}`cap` on original arrows and
+{lean}`mixedSplitCapacity cap c s t` on split arrows. A flow keeps its values on the original
+arrows, and its split arrow at each vertex other than {lean}`t` carries the value entering that
+vertex. -/
 def Flow.mixedSplitEquiv (hst : s ≠ t) :
     {f : Flow cap s t // f.RespectsVertexCapacity c} ≃
       Flow (assignment cap (mixedSplitCapacity cap c s t)) (s, true) (t, false) where
@@ -424,8 +435,8 @@ theorem Flow.val_mixedSplitEquiv (f : {f : Flow cap s t // f.RespectsVertexCapac
     excessAt_eq_arrowSum_sub]
 
 omit [DecidableEq V] hst in
-/-- **Weak duality for mixed capacities.** The value of an ordinary flow respecting the vertex
-capacities `c` is at most the weight of every mixed separator. -/
+/-- *Weak duality for mixed capacities.* The value of an ordinary flow respecting the vertex
+capacities {lean}`c` is at most the weight of every mixed separator. -/
 theorem Flow.RespectsVertexCapacity.val_le {f : Flow cap s t} (hf : f.RespectsVertexCapacity c)
     {X : Finset V} {F : Finset (Σ v w, Q v w)} (h : IsMixedSeparator X F s t) :
     f.val ≤ ∑ v ∈ X, c v + ∑ a ∈ F, cap a.2.2 := by
@@ -452,12 +463,12 @@ section MaxFlowMinCut
 variable [Fintype V] [∀ v w, Fintype (Q v w)] [AddCommGroup K] [LinearOrder K]
   [IsOrderedAddMonoid K] {cap : Assignment Q K} {c : V → K} {s t : V}
 
-/-- **Max-flow/min-cut for mixed capacities, with integrality.** For distinct terminals,
-nonnegative arrow capacities and nonnegative capacities on the nonterminal vertices, all lying in an
-additive subgroup `H`, some ordinary flow respecting the vertex capacities, with every arrow value
-in `H`, has value equal to the weight of some mixed separator. By weak duality
-(`TauCeti.Flow.RespectsVertexCapacity.val_le`), this flow is maximum among the flows respecting the
-vertex capacities and this separator has minimum weight. -/
+/-- *Max-flow/min-cut for mixed capacities, with integrality.* For distinct terminals, nonnegative
+arrow capacities and nonnegative capacities on the nonterminal vertices, all lying in an additive
+subgroup {lean}`H`, some ordinary flow respecting the vertex capacities, with every arrow value in
+{lean}`H`, has value equal to the weight of some mixed separator. By weak duality
+({name}`TauCeti.Flow.RespectsVertexCapacity.val_le`), this flow is maximum among the flows
+respecting the vertex capacities and this separator has minimum weight. -/
 theorem Flow.exists_respectsVertexCapacity_val_eq_mem (hst : s ≠ t) (hcap : 0 ≤ cap)
     (hc : ∀ v, v ≠ s → v ≠ t → 0 ≤ c v) (H : AddSubgroup K)
     (hcapH : ∀ ⦃v w⦄ (e : Q v w), cap e ∈ H) (hcH : ∀ v, v ≠ s → v ≠ t → c v ∈ H) :
@@ -498,7 +509,7 @@ theorem Flow.exists_respectsVertexCapacity_val_eq_mem (hst : s ≠ t) (hcap : 0 
   rw [← Flow.val_mixedSplitEquiv hst, Equiv.apply_symm_apply, hval,
     arrowSum_assignment_compl_eq_weight hs ht fun _ ↦ mixedSplitCapacity_of_ne]
 
-/-- **Max-flow/min-cut for mixed capacities.** For distinct terminals, nonnegative arrow
+/-- *Max-flow/min-cut for mixed capacities.* For distinct terminals, nonnegative arrow
 capacities and nonnegative capacities on the nonterminal vertices, some ordinary flow respecting
 the vertex capacities has value equal to the weight of some mixed separator. -/
 theorem Flow.exists_respectsVertexCapacity_val_eq (hst : s ≠ t) (hcap : 0 ≤ cap)

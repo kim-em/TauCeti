@@ -8,28 +8,32 @@ module
 public import TauCeti.Combinatorics.PermutationTriple.BranchPoints
 public import TauCeti.Combinatorics.PermutationTriple.Passport.OfTriple
 import Mathlib.SetTheory.Cardinal.NatCard
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Branch-point action on ordered passports
 
-Permuting the branch points reorders the three cycle partitions and leaves the reference
-monodromy subgroup unchanged. Reindexing is contravariant, so this is a right action of
-`Perm (Fin 3)`, written as a left action of its opposite group. The action preserves
+Permuting the branch points reorders the three cycle partitions and leaves the reference monodromy
+subgroup unchanged. Reindexing is contravariant, so this is a right action of
+{lean}`Equiv.Perm (Fin 3)`, written as a left action of its opposite group. The action preserves
 admissibility and agrees with the branch-point operations on connected triples. Reordering the
 branch points of isomorphism classes maps the classes of a passport bijectively onto those of the
-reordered passport (`TauCeti.PassportSpec.classSetEquivReindexBranchPoints`), so all ordered
-passports of an orbit have the same size; distinct ordered passports of one orbit share no class
-(`TauCeti.OrderedPassport.disjoint_classSet_of_mem_orbit`).
+reordered passport ({forward}`TauCeti.PassportSpec.classSetEquivReindexBranchPoints`), so all
+ordered passports of an orbit have the same size; distinct ordered passports of one orbit share no
+class ({forward}`TauCeti.OrderedPassport.disjoint_classSet_of_mem_orbit`).
 
-`OrderedPassport` carries an admissible specification, including its reference subgroup.
-Its branch-point orbit has at most six elements. Passing from an ordered passport to its
-branch-point orbit gives a coarser invariant than equality of ordered passports. The witnesses
-in `Passport.Examples` show that the torus passport changes under an exchange of branch points,
-while the passport of the degree-one cyclic triple has a singleton orbit.
+{forward_lean (ns := TauCeti.ConnectedTriple)}`OrderedPassport` carries an admissible specification,
+including its reference subgroup. Its branch-point orbit has at most six elements. Passing from an
+ordered passport to its branch-point orbit gives a coarser invariant than equality of ordered
+passports. The witnesses in the companion Passport.Examples module show that the torus passport
+changes under an exchange of branch points, while the passport of the degree-one cyclic triple has a
+singleton orbit.
 
 ## References
 
-* S. K. Lando, A. K. Zvonkin, *Graphs on Surfaces and Their Applications*, Encyclopaedia of
+* S. K. Lando, A. K. Zvonkin, _Graphs on Surfaces and Their Applications_, Encyclopaedia of
   Mathematical Sciences 141, Springer 2004, §1.5.
 -/
 

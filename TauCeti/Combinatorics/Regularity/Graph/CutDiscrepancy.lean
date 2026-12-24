@@ -11,49 +11,62 @@ import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stepped counts and the cut discrepancy of a partition
 
-A finite partition `P` of the vertices of a graph `G` determines the *`P`-stepped graph*: the
-weighted graph whose weight on a pair of vertices is the edge density of `G` between their parts.
-Its number of edges between two vertex sets `A` and `B`, `G.steppedCount P A B`, is the count of
-edges from `A` to `B` that the partition predicts: each pair of parts `(C, D)` contributes its
-edge density times the trace masses `#(A ∩ C) * #(B ∩ D)`.
+A finite partition $`P` of the vertices of a graph $`G` determines the _$`P`-stepped graph_: the
+weighted graph whose weight on a pair of vertices is the edge density of $`G` between their parts.
+Its number of edges between two vertex sets $`A` and $`B`,
+$`\operatorname{steppedCount}(G, P, A, B)`, is the count of edges from $`A` to $`B` that the
+partition predicts: each pair of parts $`(C, D)` contributes its edge density times the trace masses
+$`\#(A \cap C) \cdot \#(B \cap D)`.
 
-The *cut discrepancy* `G.cutDiscrepancy P` is the largest deviation, over all rectangles `(A, B)`,
-between the true number of edges `#(G.interedges A B)` and the stepped prediction. It is
-count-scaled: it is at most `(card V) ^ 2`, rather than normalized to lie in `[0, 1]`. A partition
-whose cut discrepancy is at most `ε * (card V) ^ 2` is a weak regular partition in the sense of
-Frieze and Kannan.
+The _cut discrepancy_ $`\operatorname{cutDiscrepancy}(G, P)` is the largest deviation, over all
+rectangles $`(A, B)`, between the true number of edges $`\#\operatorname{interedges}(G, A, B)` and
+the stepped prediction. It is count-scaled: it is at most $`(\operatorname{card} V)^2`, rather than
+normalized to lie in $`[0, 1]`. A partition whose cut discrepancy is at most
+$`\varepsilon \cdot (\operatorname{card} V)^2` is a weak regular partition in the sense of Frieze
+and Kannan.
 
-Densities include the diagonal blocks: a part `C` is paired with itself, with the density
-`G.edgeDensity C C` over `#C * #C` ordered pairs.
+Densities include the diagonal blocks: a part $`C` is paired with itself, with the density
+$`\operatorname{edgeDensity}(G, C, C)` over $`\#C \cdot \#C` ordered pairs.
 
 ## Main declarations
 
-* `SimpleGraph.steppedCount G P A B`: the number of edges from `A` to `B` predicted by `P`.
-* `SimpleGraph.steppedCount_eq_card_interedges`: the prediction is exact on rectangles whose
-  sides are unions of parts.
-* `SimpleGraph.steppedCount_eq_sum_edgeDensity_part`: the prediction as a sum, over pairs of
-  vertices, of the edge densities between their parts.
-* `SimpleGraph.steppedCount_eq_sum_refinementParent`: the prediction of a coarse partition,
+* $`\operatorname{steppedCount}(G, P, A, B)`: the number of edges from $`A` to $`B` predicted by
+  $`P`.
+* {forward}`SimpleGraph.steppedCount_eq_card_interedges`: the prediction is exact on rectangles
+  whose sides are unions of parts.
+* {forward}`SimpleGraph.steppedCount_eq_sum_edgeDensity_part`: the prediction as a sum, over pairs
+  of vertices, of the edge densities between their parts.
+* {forward}`SimpleGraph.steppedCount_eq_sum_refinementParent`: the prediction of a coarse partition,
   written over the parts of a refinement.
-* `SimpleGraph.cutDiscrepancy G P`: the maximum deviation of the prediction from the true count.
-* `SimpleGraph.cutDiscrepancy_le_iff` and `SimpleGraph.lt_cutDiscrepancy_iff`: bounds on the cut
-  discrepancy are rectangle bounds, and exceeding a bound is witnessed by a rectangle.
-* `SimpleGraph.cutDiscrepancy_bot` and `SimpleGraph.cutDiscrepancy_of_subsingleton`: the partition
-  into singletons, or any partition of a subsingleton vertex type, has cut discrepancy `0`.
-* `SimpleGraph.steppedCount_comap_symm` and `SimpleGraph.cutDiscrepancy_comap_symm`: invariance of
-  stepped predictions and cut discrepancy under relabelling along an equivalence.
+* $`\operatorname{cutDiscrepancy}(G, P)`: the maximum deviation of the prediction from the true
+  count.
+* {forward}`SimpleGraph.cutDiscrepancy_le_iff` and {forward}`SimpleGraph.lt_cutDiscrepancy_iff`:
+  bounds on the cut discrepancy are rectangle bounds, and exceeding a bound is witnessed by a
+  rectangle.
+* {forward}`SimpleGraph.cutDiscrepancy_bot` and
+  {forward}`SimpleGraph.cutDiscrepancy_of_subsingleton`: the partition into singletons, or any
+  partition of a subsingleton vertex type, has cut discrepancy $`0`.
+* {forward}`SimpleGraph.steppedCount_comap_symm` and
+  {forward}`SimpleGraph.cutDiscrepancy_comap_symm`: invariance of stepped predictions and cut
+  discrepancy under relabelling along an equivalence.
 
 ## References
 
-* A. Frieze, R. Kannan, *Quick approximation to matrices and applications*, Combinatorica 19
+* A. Frieze, R. Kannan, _Quick approximation to matrices and applications_, Combinatorica 19
   (1999).
-* The names `steppedCount` and `cutDiscrepancy` follow `RegularityLemmata/Graph/CutNorm.lean` in
-  `cameronfreer/regularity-lemmata` at commit `315ef979f55f31cc43cd791302519d9a34cc2dc0`, where
-  they are stated for directed relations.
+* The names {forward (full := SimpleGraph.steppedCount)}`steppedCount` and
+  {forward (full := SimpleGraph.cutDiscrepancy)}`cutDiscrepancy` follow
+  [RegularityLemmata/Graph/CutNorm.lean](https://github.com/cameronfreer/regularity-lemmata/blob/315ef979f55f31cc43cd791302519d9a34cc2dc0/RegularityLemmata/Graph/CutNorm.lean)
+  in [cameronfreer/regularity-lemmata](https://github.com/cameronfreer/regularity-lemmata) at commit
+  [315ef979f55f31cc43cd791302519d9a34cc2dc0](https://github.com/cameronfreer/regularity-lemmata/commit/315ef979f55f31cc43cd791302519d9a34cc2dc0),
+  where they are stated for directed relations.
 -/
 
 public section
@@ -67,23 +80,23 @@ variable {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableR
 
 /-! ### The stepped count -/
 
-/-- The number of edges from `A` to `B` predicted by the partition `P`: the number of edges of the
-`P`-stepped graph between `A` and `B`. Each pair of parts `(C, D)` contributes its edge density
-times the trace masses `#(A ∩ C) * #(B ∩ D)`. -/
+/-- The number of edges from {lean}`A` to {lean}`B` predicted by the partition {lean}`P`: the number
+of edges of the {lean}`P`-stepped graph between {lean}`A` and {lean}`B`. Each pair of parts
+$`(C, D)` contributes its edge density times the trace masses $`\#(A \cap C) \cdot \#(B \cap D)`. -/
 noncomputable def steppedCount (A B : Finset V) : ℝ :=
   ∑ C ∈ P.parts, ∑ D ∈ P.parts, (G.edgeDensity C D : ℝ) * #(A ∩ C) * #(B ∩ D)
 
-/-- Unfolding lemma for `SimpleGraph.steppedCount`. -/
+/-- Unfolding lemma for {name}`SimpleGraph.steppedCount`. -/
 theorem steppedCount_def (A B : Finset V) :
     G.steppedCount P A B =
       ∑ C ∈ P.parts, ∑ D ∈ P.parts, (G.edgeDensity C D : ℝ) * #(A ∩ C) * #(B ∩ D) := (rfl)
 
-/-- The prediction on a rectangle with an empty side is `0`. -/
+/-- The prediction on a rectangle with an empty side is $`0`. -/
 @[simp]
 theorem steppedCount_empty_left (B : Finset V) : G.steppedCount P ∅ B = 0 := by
   simp [steppedCount_def]
 
-/-- The prediction on a rectangle with an empty side is `0`. -/
+/-- The prediction on a rectangle with an empty side is $`0`. -/
 @[simp]
 theorem steppedCount_empty_right (A : Finset V) : G.steppedCount P A ∅ = 0 := by
   simp [steppedCount_def]
@@ -102,7 +115,7 @@ theorem steppedCount_nonneg (A B : Finset V) : 0 ≤ G.steppedCount P A B := by
     mul_nonneg (mul_nonneg (mod_cast G.edgeDensity_nonneg C D) (Nat.cast_nonneg _))
       (Nat.cast_nonneg _)
 
-/-- The stepped prediction never exceeds the number `#A * #B` of ordered pairs. -/
+/-- The stepped prediction never exceeds the number {lean}`#A * #B` of ordered pairs. -/
 theorem steppedCount_le_card_mul_card (A B : Finset V) : G.steppedCount P A B ≤ #A * #B := by
   calc G.steppedCount P A B ≤ ∑ C ∈ P.parts, ∑ D ∈ P.parts, (#(A ∩ C) : ℝ) * #(B ∩ D) := by
         rw [steppedCount_def]
@@ -112,8 +125,8 @@ theorem steppedCount_le_card_mul_card (A B : Finset V) : G.steppedCount P A B �
         rw [← sum_mul_sum, ← Nat.cast_sum, ← Nat.cast_sum, P.sum_card_inter_parts (subset_univ A),
           P.sum_card_inter_parts (subset_univ B)]
 
-/-- If `A` and `B` are unions of parts of `P`, the stepped prediction on `(A, B)` is the true
-number of edges from `A` to `B`. -/
+/-- If {lean}`A` and {lean}`B` are unions of parts of {lean}`P`, the stepped prediction on $`(A, B)`
+is the true number of edges from {lean}`A` to {lean}`B`. -/
 theorem steppedCount_eq_card_interedges {A B : Finset V}
     (hA : ∀ C ∈ P.parts, C ⊆ A ∨ Disjoint C A) (hB : ∀ D ∈ P.parts, D ⊆ B ∨ Disjoint D B) :
     G.steppedCount P A B = #(G.interedges A B) := by
@@ -148,15 +161,15 @@ theorem steppedCount_top (A B : Finset V) :
     exact (Finpartition.parts_nonempty_iff.2 (univ_nonempty.ne_empty)).ne_empty
   simp [steppedCount_def, htop]
 
-/-- The stepped prediction of `P`, written over the subtype of parts. -/
+/-- The stepped prediction of {lean}`P`, written over the subtype of parts. -/
 theorem steppedCount_eq_sum_subtype (A B : Finset V) :
     G.steppedCount P A B = ∑ C : P.parts, ∑ D : P.parts,
       (G.edgeDensity C.val D.val : ℝ) * #(A ∩ C.val) * #(B ∩ D.val) := by
   rw [steppedCount_def, ← sum_coe_sort P.parts]
   exact sum_congr rfl fun C _ ↦ (sum_coe_sort _ _).symm
 
-/-- The stepped prediction of `P` as a sum over pairs of vertices: each pair `(x, y) ∈ A × B`
-contributes the edge density between the parts of `x` and `y`. -/
+/-- The stepped prediction of {lean}`P` as a sum over pairs of vertices: each pair
+$`(x, y) \in A \times B` contributes the edge density between the parts of $`x` and $`y`. -/
 theorem steppedCount_eq_sum_edgeDensity_part (A B : Finset V) :
     G.steppedCount P A B = ∑ x ∈ A, ∑ y ∈ B, (G.edgeDensity (P.part x) (P.part y) : ℝ) := by
   -- Group first the points of `B`, then those of `A`, by the parts containing them.
@@ -173,8 +186,8 @@ theorem steppedCount_eq_sum_edgeDensity_part (A B : Finset V) :
         rw [P.sum_apply_part_of_subset (subset_univ B) fun D ↦ (G.edgeDensity (P.part x) D : ℝ)]
         simp_rw [nsmul_eq_mul]
 
-/-- Under a refinement `Q ≤ P`, the prediction of `P` sums, over the pairs of parts of `Q`, the
-edge density between their coarse parents times their trace masses. -/
+/-- Under a refinement $`Q \le P`, the prediction of {lean}`P` sums, over the pairs of parts of
+{lean}`Q`, the edge density between their coarse parents times their trace masses. -/
 theorem steppedCount_eq_sum_refinementParent {Q : Finpartition (univ : Finset V)} (h : Q ≤ P)
     (A B : Finset V) :
     G.steppedCount P A B = ∑ C : Q.parts, ∑ D : Q.parts,
@@ -195,9 +208,9 @@ theorem steppedCount_eq_sum_refinementParent {Q : Finpartition (univ : Finset V)
 
 /-! ### The cut discrepancy -/
 
-/-- The cut discrepancy of `G` with respect to `P`: the largest deviation, over all rectangles
-`(A, B)`, between the number of edges from `A` to `B` and its stepped prediction. It is
-count-scaled, so it lies between `0` and `(card V) ^ 2`. -/
+/-- The cut discrepancy of {lean}`G` with respect to {lean}`P`: the largest deviation, over all
+rectangles $`(A, B)`, between the number of edges from $`A` to $`B` and its stepped prediction. It
+is count-scaled, so it lies between $`0` and $`(\operatorname{card} V)^2`. -/
 noncomputable def cutDiscrepancy : ℝ :=
   univ.sup' univ_nonempty fun p : Finset V × Finset V ↦
     |(#(G.interedges p.1 p.2) : ℝ) - G.steppedCount P p.1 p.2|
@@ -216,7 +229,7 @@ theorem cutDiscrepancy_le_iff {c : ℝ} :
   simp [cutDiscrepancy, Prod.forall]
 
 variable {G P} in
-/-- The cut discrepancy exceeds `c` exactly when some rectangle deviation does. -/
+/-- The cut discrepancy exceeds {lean}`c` exactly when some rectangle deviation does. -/
 theorem lt_cutDiscrepancy_iff {c : ℝ} :
     c < G.cutDiscrepancy P ↔
       ∃ A B : Finset V, c < |(#(G.interedges A B) : ℝ) - G.steppedCount P A B| := by
@@ -226,7 +239,8 @@ theorem lt_cutDiscrepancy_iff {c : ℝ} :
 theorem cutDiscrepancy_nonneg : 0 ≤ G.cutDiscrepancy P :=
   (abs_nonneg _).trans (G.abs_card_interedges_sub_steppedCount_le_cutDiscrepancy P ∅ ∅)
 
-/-- The cut discrepancy is at most the number `(card V) ^ 2` of ordered pairs of vertices. -/
+/-- The cut discrepancy is at most the number $`(\operatorname{card} V)^2` of ordered pairs of
+vertices. -/
 theorem cutDiscrepancy_le_card_sq : G.cutDiscrepancy P ≤ (Fintype.card V : ℝ) ^ 2 := by
   refine cutDiscrepancy_le_iff.2 fun A B ↦ ?_
   have hcount : (#(G.interedges A B) : ℝ) ≤ #A * #B := mod_cast G.card_interedges_le_mul A B
@@ -240,12 +254,12 @@ theorem cutDiscrepancy_le_card_sq : G.cutDiscrepancy P ≤ (Fintype.card V : ℝ
   rw [abs_sub_le_iff]
   constructor <;> linarith [(Nat.cast_nonneg _ : (0 : ℝ) ≤ #(G.interedges A B))]
 
-/-- The partition into singletons has cut discrepancy `0`. -/
+/-- The partition into singletons has cut discrepancy $`0`. -/
 @[simp]
 theorem cutDiscrepancy_bot : G.cutDiscrepancy ⊥ = 0 :=
   le_antisymm (cutDiscrepancy_le_iff.2 fun A B ↦ by simp) (G.cutDiscrepancy_nonneg ⊥)
 
-/-- On a subsingleton vertex type, the cut discrepancy of every partition is `0`. -/
+/-- On a subsingleton vertex type, the cut discrepancy of every partition is $`0`. -/
 @[simp]
 theorem cutDiscrepancy_of_subsingleton [Subsingleton V] : G.cutDiscrepancy P = 0 := by
   have hP : P = ⊥ := P.eq_bot_iff_forall_card_eq_one.2 fun B hB =>
@@ -253,9 +267,9 @@ theorem cutDiscrepancy_of_subsingleton [Subsingleton V] : G.cutDiscrepancy P = 0
       (P.nonempty_of_mem_parts hB).card_pos
   rw [hP, cutDiscrepancy_bot]
 
-/-- **Stepped predictions are invariant under relabelling.** Relabel the vertices along `e`: the
-graph becomes `G.comap e.symm`, the partition becomes the pullback of `P` along `e.symm`, and both
-sides of the rectangle are mapped along `e`. -/
+/-- *Stepped predictions are invariant under relabelling.* Relabel the vertices along {lean}`e`: the
+graph becomes {lean}`G.comap e.symm`, the partition becomes the pullback of {lean}`P` along
+{lean}`e.symm`, and both sides of the rectangle are mapped along {lean}`e`. -/
 @[simp]
 theorem steppedCount_comap_symm {W : Type*} [Fintype W] [DecidableEq W] (e : V ≃ W)
     (A B : Finset V) :
@@ -269,8 +283,9 @@ theorem steppedCount_comap_symm {W : Type*} [Fintype W] [DecidableEq W] (e : V �
   simp only [Equiv.coe_toEmbedding, P.part_comap_copy_equiv, Equiv.symm_apply_apply,
     Equiv.symm_symm, edgeDensity_comap_symm]
 
-/-- **The cut discrepancy is invariant under relabelling.** Relabel the vertices along `e`: the
-graph becomes `G.comap e.symm` and the partition becomes the pullback of `P` along `e.symm`. -/
+/-- *The cut discrepancy is invariant under relabelling.* Relabel the vertices along {lean}`e`: the
+graph becomes {lean}`G.comap e.symm` and the partition becomes the pullback of {lean}`P` along
+{lean}`e.symm`. -/
 @[simp]
 theorem cutDiscrepancy_comap_symm {W : Type*} [Fintype W] [DecidableEq W] (e : V ≃ W) :
     (G.comap e.symm).cutDiscrepancy ((P.copy (image_univ_equiv e.symm).symm).comap e.symm) =

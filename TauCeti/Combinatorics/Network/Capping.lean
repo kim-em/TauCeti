@@ -11,35 +11,38 @@ import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Algebra.Order.Group.Int
 import Mathlib.Data.Fin.VecNotation
 import Mathlib.Tactic.FinCases
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Capping large capacities
 
-Let `cap` be nonnegative capacities on a finite arrow family, and let `b` exceed the capacity of
-some cut separating the terminal sets `A` and `B`. Capping every capacity at `b`, that is replacing
-the capacities by `cap ⊓ fun _ _ _ ↦ b`, changes neither the minimum cut value nor the set of
-minimum cuts. Arrows that must never cross a minimum cut can therefore be given a finite capacity
-exceeding a known cut, rather than an infinite one.
+Let $`\operatorname{cap}` be nonnegative capacities on a finite arrow family, and let $`b` exceed
+the capacity of some cut separating the terminal sets $`A` and $`B`. Capping every capacity at $`b`,
+that is replacing the capacities by $`\operatorname{cap} \sqcap (x \mapsto b)`, changes neither the
+minimum cut value nor the set of minimum cuts. Arrows that must never cross a minimum cut can
+therefore be given a finite capacity exceeding a known cut, rather than an infinite one.
 
-Ordinary `s`–`t` flows behave compatibly. A flow of the capped network is a flow of the original
-network with the same assignment, by `TauCeti.Flow.mono`. Conversely, removing the cycle
+Ordinary $`s`–$`t` flows behave compatibly. A flow of the capped network is a flow of the original
+network with the same assignment, by {forward}`TauCeti.Flow.mono`. Conversely, removing the cycle
 components of a decomposition of a flow of the original network gives a flow of the capped network
 with the same value and an arrowwise no larger assignment. The cycle components cannot be kept in
-general, since a cycle can carry more than `b`.
+general, since a cycle can carry more than $`b`.
 
-Nonnegativity of the capacities is needed: with arrows `s → a`, `a → t` and `s → t` of capacities
-`2`, `1` and `-1`, capping at `1` makes `{s}` a minimum cut alongside `{s, a}`.
+Nonnegativity of the capacities is needed: with arrows $`s \to a`, $`a \to t` and $`s \to t` of
+capacities $`2`, $`1` and $`-1`, capping at $`1` makes $`\{s\}` a minimum cut alongside $`\{s, a\}`.
 
 ## Main results
 
-* `TauCeti.min_arrowSum_le_arrowSum_inf`: capping a nonnegative assignment at `b` leaves every
-  arrow sum at least the smaller of its original value and `b`.
-* `TauCeti.isMinimum_arrowSum_inf_iff` and `TauCeti.minimumValue_arrowSum_inf`: capping
-  preserves the minimum cuts and the minimum cut value.
-* `TauCeti.PathCycleDecomposition.cappedFlow`: the path components of a decomposition of an
-  ordinary flow of value at most `b`, as a flow of the capped network.
-* `TauCeti.Flow.exists_flow_inf`: every flow of the original network gives a flow of the capped
-  network of the same value with an arrowwise no larger assignment.
+* {forward}`TauCeti.min_arrowSum_le_arrowSum_inf`: capping a nonnegative assignment at $`b` leaves
+  every arrow sum at least the smaller of its original value and $`b`.
+* {forward}`TauCeti.isMinimum_arrowSum_inf_iff` and {forward}`TauCeti.minimumValue_arrowSum_inf`:
+  capping preserves the minimum cuts and the minimum cut value.
+* {forward}`TauCeti.PathCycleDecomposition.cappedFlow`: the path components of a decomposition of an
+  ordinary flow of value at most $`b`, as a flow of the capped network.
+* {forward}`TauCeti.Flow.exists_flow_inf`: every flow of the original network gives a flow of the
+  capped network of the same value with an arrowwise no larger assignment.
 -/
 
 public section
@@ -56,8 +59,8 @@ section ArrowSum
 
 variable [AddCommMonoid K] [LinearOrder K] [IsOrderedAddMonoid K] {f : Assignment Q K} {b : K}
 
-/-- Capping a nonnegative assignment at a nonnegative bound `b` leaves every arrow sum at least
-the smaller of its original value and `b`. -/
+/-- Capping a nonnegative assignment at a nonnegative bound {lean}`b` leaves every arrow sum at
+least the smaller of its original value and {lean}`b`. -/
 theorem min_arrowSum_le_arrowSum_inf (hf : 0 ≤ f) (hb : 0 ≤ b) (S T : Finset V) :
     min (arrowSum f S T) b ≤ arrowSum (f ⊓ fun _ _ _ ↦ b) S T := by
   by_cases h : ∃ v ∈ S, ∃ w ∈ T, ∃ e : Q v w, b < f e
@@ -73,7 +76,8 @@ theorem min_arrowSum_le_arrowSum_inf (hf : 0 ≤ f) (hb : 0 ≤ b) (S T : Finset
     exact sum_congr rfl fun v hv ↦ sum_congr rfl fun w hw ↦ sum_congr rfl fun e _ ↦ by
       simp [h v hv w hw e]
 
-/-- Capping a nonnegative assignment at a bound `b` does not change an arrow sum below `b`. -/
+/-- Capping a nonnegative assignment at a bound {lean}`b` does not change an arrow sum below
+{lean}`b`. -/
 theorem arrowSum_inf_eq_of_lt (hf : 0 ≤ f) {S T : Finset V} (hb : arrowSum f S T < b) :
     arrowSum (f ⊓ fun _ _ _ ↦ b) S T = arrowSum f S T :=
   le_antisymm (arrowSum_mono inf_le_left S T) ((min_eq_left hb.le).symm.trans_le
@@ -88,9 +92,9 @@ section MinimumCut
 variable [Fintype V] [DecidableEq V] [AddCommMonoid K] [LinearOrder K] [IsOrderedAddMonoid K]
   {cap : Assignment Q K} {b : K} {A B S₀ : Finset V}
 
-/-- **Capping preserves minimum cuts.** For nonnegative capacities and a bound `b` exceeding the
-capacity of some cut separating `A` from `B`, the capacities capped at `b` have the same minimum
-cuts separating `A` from `B` as the original capacities. -/
+/-- *Capping preserves minimum cuts.* For nonnegative capacities and a bound {lean}`b` exceeding the
+capacity of some cut separating {lean}`A` from {lean}`B`, the capacities capped at {lean}`b` have
+the same minimum cuts separating {lean}`A` from {lean}`B` as the original capacities. -/
 theorem isMinimum_arrowSum_inf_iff (hcap : 0 ≤ cap) (hS₀ : IsAdmissible A B S₀)
     (hb : arrowSum cap S₀ S₀ᶜ < b) {S : Finset V} :
     IsMinimum (fun S ↦ arrowSum (cap ⊓ fun _ _ _ ↦ b) S Sᶜ) A B S ↔
@@ -99,9 +103,9 @@ theorem isMinimum_arrowSum_inf_iff (hcap : 0 ≤ cap) (hS₀ : IsAdmissible A B 
   exact isMinimum_iff_of_le_of_min_le (fun S ↦ arrowSum_mono inf_le_left S Sᶜ)
     (fun S ↦ min_arrowSum_le_arrowSum_inf hcap hb₀ S Sᶜ) hS₀ hb
 
-/-- **Capping preserves the minimum cut value.** For nonnegative capacities and a bound `b`
-exceeding the capacity of some cut separating `A` from `B`, the capacities capped at `b` have the
-same minimum cut value as the original capacities. -/
+/-- *Capping preserves the minimum cut value.* For nonnegative capacities and a bound {lean}`b`
+exceeding the capacity of some cut separating {lean}`A` from {lean}`B`, the capacities capped at
+{lean}`b` have the same minimum cut value as the original capacities. -/
 theorem minimumValue_arrowSum_inf (hcap : 0 ≤ cap) (hAB : Disjoint A B)
     (hS₀ : IsAdmissible A B S₀) (hb : arrowSum cap S₀ S₀ᶜ < b) :
     minimumValue (fun S ↦ arrowSum (cap ⊓ fun _ _ _ ↦ b) S Sᶜ) hAB =
@@ -182,9 +186,9 @@ section Lattice
 
 variable [Lattice K] [IsOrderedAddMonoid K]
 
-/-- The path components of a decomposition of an ordinary `s`–`t` flow form an ordinary `s`–`t`
-flow for the capacities capped at `b`, whenever the value of the flow is at most `b`: every arrow
-carries at most the value of the flow. -/
+/-- The path components of a decomposition of an ordinary {lean}`s`–{lean}`t` flow form an ordinary
+{lean}`s`–{lean}`t` flow for the capacities capped at {lean}`b`, whenever the value of the flow is
+at most {lean}`b`: every arrow carries at most the value of the flow. -/
 noncomputable def PathCycleDecomposition.cappedFlow {f : Flow cap s t}
     (D : PathCycleDecomposition f.toFun) (hb : f.val ≤ b) : Flow (cap ⊓ fun _ _ _ ↦ b) s t where
   toFun := D.pathAssignment
@@ -208,10 +212,10 @@ theorem PathCycleDecomposition.val_cappedFlow {f : Flow cap s t}
 
 end Lattice
 
-/-- Every ordinary `s`–`t` flow of value at most `b` gives an ordinary `s`–`t` flow of the same
-value with an arrowwise no larger assignment for the capacities capped at `b`. By
-`TauCeti.Flow.val_le_arrowSum`, this applies whenever `b` is at least the capacity of a cut
-separating `s` from `t`. -/
+/-- Every ordinary {lean}`s`–{lean}`t` flow of value at most {lean}`b` gives an ordinary
+{lean}`s`–{lean}`t` flow of the same value with an arrowwise no larger assignment for the capacities
+capped at {lean}`b`. By {name}`TauCeti.Flow.val_le_arrowSum`, this applies whenever {lean}`b` is at
+least the capacity of a cut separating {lean}`s` from {lean}`t`. -/
 theorem Flow.exists_flow_inf [LinearOrder K] [IsOrderedAddMonoid K] (f : Flow cap s t)
     (hb : f.val ≤ b) :
     ∃ g : Flow (cap ⊓ fun _ _ _ ↦ b) s t, g.toFun ≤ f.toFun ∧ g.val = f.val := by

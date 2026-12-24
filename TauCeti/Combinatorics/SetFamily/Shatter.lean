@@ -7,21 +7,25 @@ module
 
 public import Mathlib.Combinatorics.SetFamily.Shatter
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The VC dimension of a family inside a finite set
 
-Mathlib's Sauer-Shelah bound `Finset.card_shatterer_le_sum_vcDim` counts the sets shattered by a
-family of subsets of a finite type. This file gives the bound for a family whose members all lie
-in a finite set `A` of an arbitrary type, with `#A` in place of the cardinality of the type, and
+Mathlib's Sauer-Shelah bound {name}`Finset.card_shatterer_le_sum_vcDim` counts the sets shattered by
+a family of subsets of a finite type. This file gives the bound for a family whose members all lie
+in a finite set $`A` of an arbitrary type, with $`\#A` in place of the cardinality of the type, and
 the characterization of an upper bound on the VC dimension through the shattered sets.
 
 ## Main statements
 
-* `Finset.vcDim_le_iff`: `𝒜.vcDim ≤ d` exactly when every set shattered by `𝒜` has at most `d`
-  elements.
-* `Finset.card_shatterer_le_sum_vcDim_of_forall_subset`: if every member of `𝒜` lies in `A`, then
-  `𝒜` shatters at most `∑ i ≤ 𝒜.vcDim, (#A).choose i` sets.
+* {forward}`Finset.vcDim_le_iff`: $`\operatorname{vcDim}(\mathcal{A}) \le d` exactly when every set
+  shattered by $`\mathcal{A}` has at most $`d` elements.
+* {forward}`Finset.card_shatterer_le_sum_vcDim_of_forall_subset`: if every member of $`\mathcal{A}`
+  lies in $`A`, then $`\mathcal{A}` shatters at most
+  $`\sum_{i \le \operatorname{vcDim}(\mathcal{A})} \binom{\#A}{i}` sets.
 -/
 
 public section
@@ -32,14 +36,15 @@ namespace Finset
 
 variable {α : Type*} [DecidableEq α] {𝒜 : Finset (Finset α)} {A : Finset α} {d : ℕ}
 
-/-- The VC dimension of `𝒜` is at most `d` exactly when every set shattered by `𝒜` has at most
-`d` elements. -/
+/-- The VC dimension of {lean}`𝒜` is at most {lean}`d` exactly when every set shattered by {lean}`𝒜`
+has at most {lean}`d` elements. -/
 theorem vcDim_le_iff : 𝒜.vcDim ≤ d ↔ ∀ ⦃s⦄, 𝒜.Shatters s → #s ≤ d := by
   simp only [vcDim, Finset.sup_le_iff, mem_shatterer]
 
-/-- The **Sauer-Shelah lemma** relative to a finite set `A` of any type: if every member of `𝒜` is
-a subset of `A`, then `𝒜` shatters at most `∑ i ≤ 𝒜.vcDim, (#A).choose i` sets. Mathlib's
-`Finset.card_shatterer_le_sum_vcDim` is the case `A = univ` of a finite type. -/
+/-- The *Sauer-Shelah lemma* relative to a finite set {lean}`A` of any type: if every member of
+{lean}`𝒜` is a subset of {lean}`A`, then {lean}`𝒜` shatters at most
+{lean}`∑ i ≤ 𝒜.vcDim, (#A).choose i` sets. Mathlib's {name}`Finset.card_shatterer_le_sum_vcDim` is
+the case $`A` equal to {name}`Finset.univ` of a finite type. -/
 theorem card_shatterer_le_sum_vcDim_of_forall_subset (h : ∀ t ∈ 𝒜, t ⊆ A) :
     #𝒜.shatterer ≤ ∑ k ∈ Iic 𝒜.vcDim, (#A).choose k := by
   -- Apply `Finset.card_shatterer_le_sum_vcDim` to the family `ℬ` of the members of `𝒜` seen as

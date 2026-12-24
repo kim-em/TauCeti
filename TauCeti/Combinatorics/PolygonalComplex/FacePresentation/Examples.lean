@@ -8,6 +8,9 @@ module
 public import TauCeti.Combinatorics.PolygonalComplex.FacePresentation.Boundary
 public import TauCeti.Combinatorics.PolygonalComplex.Pants
 public import TauCeti.Combinatorics.PolygonalComplex.TriangulatedDisc
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Face groups and boundary words of the disc and the pair of pants
@@ -15,43 +18,51 @@ public import TauCeti.Combinatorics.PolygonalComplex.TriangulatedDisc
 This file computes the face presentations of two surface models with boundary, together with
 their boundary words.
 
-* **Discs.** In the one-vertex disc `a`, the face relation kills the boundary loop, so the boundary
-  word of every boundary circuit is trivial (`SurfaceModel.boundaryWord_disc`). The triangulated
-  disc, three triangles around an inner vertex, also has trivial face group relative to every
-  spanning tree (`SurfaceModel.instSubsingletonFacePresentationTriangulatedDisc`): its three faces
-  express each rim edge through the spokes, and a spanning tree kills the spokes up to a common
-  factor. Its boundary word is trivial whatever darts are killed, since every closed path
-  telescopes (`SurfaceModel.boundaryWord_triangulatedDisc`).
-* **The pair of pants.** The only spanning tree of the pants graph consists of the three arcs `cᵢ`
-  (`SurfaceModel.spanningTree_darts_pants`), so the face relator `c₀ h₀ c₀⁻¹ c₁ h₁ c₁⁻¹ c₂ h₂ c₂⁻¹`
-  becomes `h₀ h₁ h₂`. The face group is the surface group `S⁺(0, 3) = ⟨p₁, p₂, p₃ | p₁ p₂ p₃⟩`
-  (`SurfaceModel.pantsFacePresentationEquiv`), which is free on `p₁, p₂` with `p₃ = (p₁ p₂)⁻¹`
-  (`SurfaceGroup.Orientable.equivFreeGroup`). A boundary circuit around the `i`-th hole
-  traverses the loop `hᵢ` once, so its boundary word is the peripheral element `pᵢ` or its
-  inverse (`SurfaceModel.pantsFacePresentationEquiv_boundaryWord`), and the three boundary
-  components are marked by the three peripheral elements (`SurfaceModel.marksBoundary_pants`).
+* *Discs.* In the one-vertex disc $`a`, the face relation kills the boundary loop, so the boundary
+  word of every boundary circuit is trivial
+  ({forward (full := TauCeti.SurfaceModel.boundaryWord_disc)}`SurfaceModel.boundaryWord_disc`). The
+  triangulated disc, three triangles around an inner vertex, also has trivial face group relative to
+  every spanning tree
+  ({forward (full := TauCeti.SurfaceModel.instSubsingletonFacePresentationTriangulatedDisc)}`SurfaceModel.instSubsingletonFacePresentationTriangulatedDisc`):
+  its three faces express each rim edge through the spokes, and a spanning tree kills the spokes up
+  to a common factor. Its boundary word is trivial whatever darts are killed, since every closed
+  path telescopes
+  ({forward (full := TauCeti.SurfaceModel.boundaryWord_triangulatedDisc)}`SurfaceModel.boundaryWord_triangulatedDisc`).
+* *The pair of pants.* The only spanning tree of the pants graph consists of the three arcs $`c_i`
+  ({name (full := TauCeti.SurfaceModel.spanningTree_darts_pants)}`SurfaceModel.spanningTree_darts_pants`),
+  so the face relator $`c_0 h_0 c_0^{-1} c_1 h_1 c_1^{-1} c_2 h_2 c_2^{-1}` becomes $`h_0 h_1 h_2`.
+  The face group is the surface group $`S^+(0, 3) = \langle p_1, p_2, p_3 | p_1 p_2 p_3\rangle`
+  ({forward (full := TauCeti.SurfaceModel.pantsFacePresentationEquiv)}`SurfaceModel.pantsFacePresentationEquiv`),
+  which is free on $`p_1, p_2` with $`p_3 = (p_1 p_2)^{-1}`
+  ({name (scope := "TauCeti.GroupTheory.SurfaceGroup.Free")}`TauCeti.SurfaceGroup.Orientable.equivFreeGroup`).
+  A boundary circuit around the $`i`-th hole traverses the loop $`h_i` once, so its boundary word is
+  the peripheral element $`p_i` or its inverse
+  ({forward (full := TauCeti.SurfaceModel.pantsFacePresentationEquiv_boundaryWord)}`SurfaceModel.pantsFacePresentationEquiv_boundaryWord`),
+  and the three boundary components are marked by the three peripheral elements
+  ({forward (full := TauCeti.SurfaceModel.marksBoundary_pants)}`SurfaceModel.marksBoundary_pants`).
 
 ## Main definitions
 
-* `TauCeti.SurfaceModel.pantsFacePresentationEquiv`: the face group of the pair of pants is
-  `S⁺(0, 3)`.
+* {forward}`TauCeti.SurfaceModel.pantsFacePresentationEquiv`: the face group of the pair of pants is
+  $`S^+(0, 3)`.
 
 ## Main results
 
-* `TauCeti.SurfaceModel.boundaryWord_disc`,
-  `TauCeti.SurfaceModel.boundaryWord_triangulatedDisc`: the boundary words of the discs are
+* {forward}`TauCeti.SurfaceModel.boundaryWord_disc`,
+  {forward}`TauCeti.SurfaceModel.boundaryWord_triangulatedDisc`: the boundary words of the discs are
   trivial.
-* `TauCeti.SurfaceModel.instSubsingletonFacePresentationTriangulatedDisc`: the face group of the
-  triangulated disc is trivial.
-* `TauCeti.SurfaceModel.pantsFacePresentationEquiv_boundaryWord`,
-  `TauCeti.SurfaceModel.marksBoundary_pants`: the boundary words of the pair of pants are the
-  peripheral elements of `S⁺(0, 3)` up to inversion, one for each hole.
+* {forward}`TauCeti.SurfaceModel.instSubsingletonFacePresentationTriangulatedDisc`: the face group
+  of the triangulated disc is trivial.
+* {forward}`TauCeti.SurfaceModel.pantsFacePresentationEquiv_boundaryWord`,
+  {forward}`TauCeti.SurfaceModel.marksBoundary_pants`: the boundary words of the pair of pants are
+  the peripheral elements of $`S^+(0, 3)` up to inversion, one for each hole.
 
 ## References
 
-* J. Gallier, D. Xu, *A Guide to the Classification Theorem for Compact Surfaces*, Springer, 2013,
-  §6.6 (the fundamental groups of the sphere with holes: the boundary elements `dᵢ = cᵢ hᵢ cᵢ⁻¹`
-  satisfy `d₁ ⋯ d_q = 1`, and the disc has trivial group) and Figure 6.6 (the triangulated disc).
+* J. Gallier, D. Xu, _A Guide to the Classification Theorem for Compact Surfaces_, Springer, 2013,
+  §6.6 (the fundamental groups of the sphere with holes: the boundary elements
+  $`d_i = c_i h_i c_i^{-1}` satisfy $`d_1 \cdots d_q = 1`, and the disc has trivial group) and
+  Figure 6.6 (the triangulated disc).
 -/
 
 public section
@@ -146,7 +157,7 @@ instance instSubsingletonFacePresentationTriangulatedDisc
   exact subsingleton_of_forall_eq 1 fun x => DFunLike.congr_fun hid x
 
 /-- The boundary word of every boundary circuit of the triangulated disc is trivial, whatever darts
-are killed: the three faces express each rim edge `bᵢ` as `sᵢ⁻¹ sᵢ₊₁`, and the rim word
+are killed: the three faces express each rim edge $`b_i` as $`s_i^{-1} s_{i+1}`, and the rim word
 telescopes. -/
 theorem boundaryWord_triangulatedDisc (T : Set triangulatedDisc.graph.E)
     {b : triangulatedDisc.BoundaryComponent} (c : triangulatedDisc.BoundaryCircuit b) :
@@ -237,9 +248,10 @@ private theorem surfaceGroupToPants_peripheral (T : pants.graph.SpanningTree) (i
       PresentedGroup.of (rels := pants.faceRelators T.darts) ((.inr i, true) : pants.graph.E) :=
   SurfaceGroup.Orientable.lift_peripheral _ _ _ _ i
 
-/-- **The face group of the pair of pants is `S⁺(0, 3)`.** Relative to any spanning tree, the face
-presentation of the pair of pants is the surface group `⟨p₁, p₂, p₃ | p₁ p₂ p₃⟩`: the arcs `cᵢ`
-are trivial and the loop `hᵢ` around the `i`-th hole is the peripheral element `pᵢ`. -/
+/-- *The face group of the pair of pants is $`S^+(0, 3)`.* Relative to any spanning tree, the face
+presentation of the pair of pants is the surface group
+$`\langle p_1, p_2, p_3 | p_1 p_2 p_3\rangle`: the arcs $`c_i` are trivial and the loop $`h_i`
+around the $`i`-th hole is the peripheral element $`p_i`. -/
 noncomputable def pantsFacePresentationEquiv (T : pants.graph.SpanningTree) :
     pants.FacePresentation T.darts ≃* SurfaceGroup.Orientable 0 3 :=
   MonoidHom.toMulEquiv (pantsToSurfaceGroup T) (surfaceGroupToPants T)
@@ -266,19 +278,19 @@ private theorem pantsFacePresentationEquiv_apply (T : pants.graph.SpanningTree)
     pantsFacePresentationEquiv T (PresentedGroup.of ((.inl i, b) : pants.graph.E)) = 1 :=
   (pantsFacePresentationEquiv_apply T _).trans (pantsToSurfaceGroup_of T _)
 
-/-- The loop `hᵢ` around the `i`-th hole is the peripheral element `pᵢ`. -/
+/-- The loop $`h_i` around the {lean}`i`-th hole is the peripheral element $`p_i`. -/
 @[simp] theorem pantsFacePresentationEquiv_of_inr_true (T : pants.graph.SpanningTree) (i : Fin 3) :
     pantsFacePresentationEquiv T (PresentedGroup.of ((.inr i, true) : pants.graph.E)) =
       SurfaceGroup.Orientable.peripheral 0 3 i :=
   (pantsFacePresentationEquiv_apply T _).trans (pantsToSurfaceGroup_of T _)
 
-/-- The loop `hᵢ` traversed backwards is the inverse of the peripheral element `pᵢ`. -/
+/-- The loop $`h_i` traversed backwards is the inverse of the peripheral element $`p_i`. -/
 @[simp] theorem pantsFacePresentationEquiv_of_inr_false (T : pants.graph.SpanningTree) (i : Fin 3) :
     pantsFacePresentationEquiv T (PresentedGroup.of ((.inr i, false) : pants.graph.E)) =
       (SurfaceGroup.Orientable.peripheral 0 3 i)⁻¹ :=
   (pantsFacePresentationEquiv_apply T _).trans (pantsToSurfaceGroup_of T _)
 
-/-- The peripheral element `pᵢ` is the loop `hᵢ` around the `i`-th hole. -/
+/-- The peripheral element $`p_i` is the loop $`h_i` around the {lean}`i`-th hole. -/
 @[simp] theorem pantsFacePresentationEquiv_symm_peripheral (T : pants.graph.SpanningTree)
     (i : Fin 3) :
     (pantsFacePresentationEquiv T).symm (SurfaceGroup.Orientable.peripheral 0 3 i) =
@@ -317,8 +329,9 @@ private theorem exists_darts_eq_pants {b : pants.BoundaryComponent} (c : pants.B
       · exact Or.inl (Subtype.ext (hx'.trans hx.symm))
     simp [h] at hnd
 
-/-- The boundary word of a boundary circuit around the `i`-th hole of the pair of pants is the
-peripheral element `pᵢ` of `S⁺(0, 3)` or its inverse, according to the direction of the circuit. -/
+/-- The boundary word of a boundary circuit around the $`i`-th hole of the pair of pants is the
+peripheral element $`p_i` of $`S^+(0, 3)` or its inverse, according to the direction of the circuit.
+-/
 theorem pantsFacePresentationEquiv_boundaryWord (T : pants.graph.SpanningTree)
     {b : pants.BoundaryComponent} (c : pants.BoundaryCircuit b) :
     pantsFacePresentationEquiv T (pants.boundaryWord T.darts c) =
@@ -331,9 +344,9 @@ theorem pantsFacePresentationEquiv_boundaryWord (T : pants.graph.SpanningTree)
   · exact Or.inr (pantsFacePresentationEquiv_of_inr_false T _)
   · exact Or.inl (pantsFacePresentationEquiv_of_inr_true T _)
 
-/-- **The boundary of the pair of pants is marked by the peripheral elements.** The bijection from
+/-- *The boundary of the pair of pants is marked by the peripheral elements.* The bijection from
 the boundary components of the pair of pants to its holes takes every boundary circuit to the
-peripheral element `pᵢ` of `S⁺(0, 3)` of its hole, up to inversion. -/
+peripheral element $`p_i` of $`S^+(0, 3)` of its hole, up to inversion. -/
 theorem marksBoundary_pants (T : pants.graph.SpanningTree) :
     pants.MarksBoundary T.darts (pantsFacePresentationEquiv T).toMonoidHom
       (SurfaceGroup.Orientable.peripheral 0 3) :=

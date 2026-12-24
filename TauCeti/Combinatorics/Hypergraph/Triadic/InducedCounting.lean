@@ -10,50 +10,59 @@ public import TauCeti.Combinatorics.Hypergraph.Triadic.ErrorDecomposition
 public import TauCeti.Combinatorics.Hypergraph.Triadic.PlacedCounting
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 import Mathlib.Tactic.Linarith
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Induced counting over a regular triadic complex
 
-Let `C` be a triadic complex on `V` whose selected polyads decompose the injective triples, and
-let `F` be a colored three-uniform pattern on `k = F.k` vertices. This file proves the induced
-counting lemma for colorings of the triples of `V` that are approximated by a coloring `H'`
-which is regular over `C`: the induced count of `F` in `H` is within `ε |V| ^ k` of the
-prediction `H'.expectedInducedCount C F` computed from the cells, pair-color densities and
-relative top densities of `H'` over `C`.
+Let $`C` be a triadic complex on $`V` whose selected polyads decompose the injective triples, and
+let $`F` be a colored three-uniform pattern on $`k` vertices (its field
+{name}`TauCeti.FiniteColored3Pattern.k`). This file proves the induced counting lemma for
+colorings of the triples of $`V` that are approximated by a coloring $`H'` which is regular
+over $`C`: the induced count of $`F` in $`H` is within $`\varepsilon |V|^k` of the prediction
+{name}`TauCeti.Colored3Graph.expectedInducedCount` of $`H'`, $`C` and $`F` computed from the cells,
+pair-color densities and relative top densities of $`H'` over $`C`.
 
 The regularity required is quantified by the host-independent parameters of
-`TauCeti.Combinatorics.Hypergraph.Triadic.CountingParameters`:
+{module}`TauCeti.Combinatorics.Hypergraph.Triadic.CountingParameters`:
 
-* `H` approximates `H'` within `inducedCountingParameter3 k ε`: their edit discrepancy, six
-  times the number of unordered triples on which they disagree divided by `|V| ^ 3`, is at most
-  `inducedCountingParameter3 k ε`;
-* the lower skeleton of `C` is regular for the schedule `inducedCountingSchedule3 k ε`, evaluated
-  at the number of vertex cells plus the number of pair colors;
-* `H'` is top-regular, at the tolerance `inducedCountingSchedule3 k ε C.complexity` and at a
-  positive rank, over all polyads of `C` except an `inducedCountingParameter3 k ε` proportion
-  of their support;
-* the vertex cells of `C` form an equipartition into at least `diagonalControl3 k ε` cells.
+* $`H` approximates $`H'` within
+  {forward_lean (ns := TauCeti.Colored3Graph)}`inducedCountingParameter3 k ε`: their edit
+  discrepancy, six times the number of unordered triples on which they disagree divided by $`|V|^3`,
+  is at most {forward_lean (ns := TauCeti.Colored3Graph)}`inducedCountingParameter3 k ε`;
+* the lower skeleton of $`C` is regular for the schedule
+  {forward_lean (ns := TauCeti.Colored3Graph)}`inducedCountingSchedule3 k ε`, evaluated at the
+  number of vertex cells plus the number of pair colors;
+* $`H'` is top-regular, at the tolerance
+  $`\operatorname{inducedCountingSchedule3}(k, \varepsilon, \operatorname{complexity}(C))` and at a
+  positive rank, over all polyads of $`C` except an
+  {forward_lean (ns := TauCeti.Colored3Graph)}`inducedCountingParameter3 k ε` proportion of their
+  support;
+* the vertex cells of $`C` form an equipartition into at least
+  {forward_lean (ns := TauCeti.Colored3Graph)}`diagonalControl3 k ε` cells.
 
 Rank one suffices, so any positive rank is allowed. The error is split into six charges, each
-at most `ε / 6` times `|V| ^ k`: the local counting errors along top-regular routes of
+at most $`\varepsilon / 6` times $`|V|^k`: the local counting errors along top-regular routes of
 transversal placements, the actual and the predicted copies through exceptional polyads, the
 pair-counting error inside the exceptional prediction, the nontransversal placements, and the
-edit from `H` to `H'`.
+edit from $`H` to $`H'`.
 
 ## Main results
 
-* `TauCeti.Colored3Graph.abs_placedInducedCopyCount_sub_expectedInducedCountAt_le_routeBudget3`:
-  at the counting schedule, the placed count along a top-regular route of a transversal
-  placement is within the per-route budget `routeBudget3 C k (ε / 6)` times the cell-size product
-  of its prediction.
-* `TauCeti.Colored3Graph.abs_inducedCopyCount_sub_expectedInducedCount_le_of_topRegular`: the
-  induced counting lemma over a regular triadic complex, with error `ε |V| ^ k`.
+* {forward}`TauCeti.Colored3Graph.abs_placedInducedCopyCount_sub_expectedInducedCountAt_le_routeBudget3`:
+  at the counting schedule, the placed count along a top-regular route of a transversal placement is
+  within the per-route budget $`\operatorname{routeBudget3}(C, k, \varepsilon / 6)` times the
+  cell-size product of its prediction.
+* {forward}`TauCeti.Colored3Graph.abs_inducedCopyCount_sub_expectedInducedCount_le_of_topRegular`:
+  the induced counting lemma over a regular triadic complex, with error $`\varepsilon |V|^k`.
 
 ## References
 
-* B. Nagle, V. Rödl and M. Schacht, *The counting lemma for regular k-uniform hypergraphs*,
+* B. Nagle, V. Rödl and M. Schacht, _The counting lemma for regular k-uniform hypergraphs_,
   Random Structures Algorithms 28 (2006).
-* V. Rödl and M. Schacht, *Regular partitions of hypergraphs: counting lemmas*,
+* V. Rödl and M. Schacht, _Regular partitions of hypergraphs: counting lemmas_,
   Combin. Probab. Comput. 16 (2007).
 -/
 
@@ -68,12 +77,14 @@ namespace Colored3Graph
 variable {κ V : Type*} [DecidableEq κ] [Fintype V] [DecidableEq V] {C : TriadicComplex3 V}
   {F : FiniteColored3Pattern κ} {H H' : Colored3Graph κ V}
 
-/-- **Local induced counting at the counting schedule.** Let `φ` be a transversal placement of a
-pattern `F` on `k` vertices into a triadic complex `C` whose lower skeleton is regular for the
-schedule `inducedCountingSchedule3 k ε`, and let `ψ` be a route over `φ` along which `H` is
-top-regular at tolerance `inducedCountingSchedule3 k ε C.complexity` and a positive rank. Then the
-placed count of `F` in `H` differs from its prediction by at most the per-route budget
-`routeBudget3 C k (ε / 6)` times the cell-size product. -/
+/-- *Local induced counting at the counting schedule.* Let {lean}`φ` be a transversal placement of a
+pattern {lean}`F` on $`k` vertices into a triadic complex {lean}`C` whose lower skeleton is regular
+for the schedule {forward_lean}`inducedCountingSchedule3 k ε`, and let {lean}`ψ` be a route over
+{lean}`φ` along which {lean}`H` is top-regular at tolerance
+$`\operatorname{inducedCountingSchedule3}(k, \varepsilon, \operatorname{complexity}(C))` and a
+positive rank. Then the placed count of {lean}`F` in {lean}`H` differs from its prediction by at
+most the per-route budget $`\operatorname{routeBudget3}(C, k, \varepsilon / 6)` times the cell-size
+product. -/
 theorem abs_placedInducedCopyCount_sub_expectedInducedCountAt_le_routeBudget3
     {φ : PatternPlacement3 C F} (hφ : φ.Transversal) {ψ : PairColorPlacement3 φ} {ε : ℝ}
     (hε : 0 ≤ ε) (hlower : C.skeleton.LowerSkeletonRegular (inducedCountingSchedule3 F.k ε))
@@ -96,17 +107,21 @@ theorem abs_placedInducedCopyCount_sub_expectedInducedCountAt_le_routeBudget3
     ring
   linarith
 
-/-- **Induced counting over a regular triadic complex.** Let `C` be a polyad decomposition on
-`V`, let `F` be a pattern on `k` vertices, and let `0 < ε`. Suppose that
+/-- *Induced counting over a regular triadic complex.* Let {lean}`C` be a polyad decomposition on
+{lean}`V`, let {lean}`F` be a pattern on $`k` vertices, and let $`0 < \varepsilon`. Suppose that
 
-* `H` approximates `H'` within `inducedCountingParameter3 k ε`,
-* the lower skeleton of `C` is regular for the schedule `inducedCountingSchedule3 k ε`,
-* `H'` is top-regular, at tolerance `inducedCountingSchedule3 k ε C.complexity` and a positive
-  rank `r`, over all polyads of `C` except an `inducedCountingParameter3 k ε` proportion, and
-* the vertex cells of `C` form an equipartition into at least `diagonalControl3 k ε` cells.
+* {lean}`H` approximates {lean}`H'` within {forward_lean}`inducedCountingParameter3 k ε`,
+* the lower skeleton of {lean}`C` is regular for the schedule
+  {forward_lean}`inducedCountingSchedule3 k ε`,
+* {lean}`H'` is top-regular, at tolerance
+  $`\operatorname{inducedCountingSchedule3}(k, \varepsilon, \operatorname{complexity}(C))` and a
+  positive rank {lean}`r`, over all polyads of {lean}`C` except an
+  {forward_lean}`inducedCountingParameter3 k ε` proportion, and
+* the vertex cells of {lean}`C` form an equipartition into at least
+  {forward_lean}`diagonalControl3 k ε` cells.
 
-Then the induced count of `F` in `H` differs from the prediction `H'.expectedInducedCount C F` by
-at most `ε |V| ^ k`. -/
+Then the induced count of {lean}`F` in {lean}`H` differs from the prediction
+{lean}`H'.expectedInducedCount C F` by at most $`\varepsilon |V|^k`. -/
 theorem abs_inducedCopyCount_sub_expectedInducedCount_le_of_topRegular
     (hC : C.IsPolyadDecomposition) {ε : ℝ} (hε : 0 < ε)
     (hedit : H.Approximates3 H' (inducedCountingParameter3 F.k ε))

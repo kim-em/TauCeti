@@ -16,47 +16,56 @@ import TauCeti.Combinatorics.SimpleGraph.Coloring.Fractional.Attainment
 import TauCeti.Combinatorics.SimpleGraph.Coloring.Fractional.Bounds
 import TauCeti.Combinatorics.SimpleGraph.Kneser.ErdosKoRado
 import TauCeti.Data.Rat.NumDenDvd
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The fractional chromatic number through homomorphisms to Kneser graphs
 
-The stars of the Kneser graph `K(α, r)`, the `r`-subsets containing a point, are cocliques, and
-every vertex lies in exactly `r` of them; with weight `1/r` each they form a fractional colouring
-of total weight `|α|/r`, so `χ_f(K(α, r)) ≤ |α|/r` for `r ≥ 1`
-(`SimpleGraph.fractionalChromaticNumber_kneserGraph_le`), and by monotonicity a homomorphism
-`G → K(v, r)` gives `χ_f(G) ≤ v/r`. For `1 ≤ r` and `2r ≤ |α|` the Erdős–Ko–Rado theorem gives
-equality, `χ_f(K(α, r)) = |α|/r` (`SimpleGraph.fractionalChromaticNumber_kneserGraph`).
+The stars of the Kneser graph $`K(\alpha, r)`, the $`r`-subsets containing a point, are cocliques,
+and every vertex lies in exactly $`r` of them; with weight $`1/r` each they form a fractional
+colouring of total weight $`|\alpha|/r`, so $`\chi_f(K(\alpha, r)) \le |\alpha|/r` for $`r \ge 1`
+({forward}`SimpleGraph.fractionalChromaticNumber_kneserGraph_le`), and by monotonicity a
+homomorphism $`G \to K(v, r)` gives $`\chi_f(G) \le v/r`. For $`1 \le r` and $`2r \le |\alpha|` the
+Erdős–Ko–Rado theorem gives equality, $`\chi_f(K(\alpha, r)) = |\alpha|/r`
+({forward}`SimpleGraph.fractionalChromaticNumber_kneserGraph`).
 
-Conversely, if a list of `v` cocliques of `G`, with repetitions, contains every vertex at least
-`r ≥ 1` times, then sending a vertex to `r` of the members containing it is a homomorphism
-`G → K(v, r)`, because no coclique contains two adjacent vertices
-(`SimpleGraph.nonempty_hom_kneserGraph_of_le_sum`). A rational optimal fractional colouring,
-multiplied by a common denominator `r` of its weights, is such a list with `v = r χ_f(G)`. Hence
-`χ_f(G)` is the least ratio `v/r` over `r ≥ 1` and `v` with a homomorphism `G → K(v, r)`
-(`SimpleGraph.isLeast_fractionalChromaticNumber_kneser`).
+Conversely, if a list of $`v` cocliques of $`G`, with repetitions, contains every vertex at least
+$`r \ge 1` times, then sending a vertex to $`r` of the members containing it is a homomorphism
+$`G \to K(v, r)`, because no coclique contains two adjacent vertices
+({forward}`SimpleGraph.nonempty_hom_kneserGraph_of_le_sum`). A rational optimal fractional
+colouring, multiplied by a common denominator $`r` of its weights, is such a list with
+$`v = r \chi_f(G)`. Hence $`\chi_f(G)` is the least ratio $`v/r` over $`r \ge 1` and $`v` with a
+homomorphism $`G \to K(v, r)` ({forward}`SimpleGraph.isLeast_fractionalChromaticNumber_kneser`).
 
 ## Main results
 
-* `SimpleGraph.exists_isFractionalColoring_kneserGraph_sum_eq`,
-  `SimpleGraph.fractionalChromaticNumber_kneserGraph_le`: for `r ≥ 1`, the stars give a fractional
-  colouring of `K(α, r)` of total weight `|α|/r`, so `χ_f(K(α, r)) ≤ |α|/r`.
-* `SimpleGraph.fractionalChromaticNumber_kneserGraph`: `χ_f(K(α, r)) = |α|/r` for `1 ≤ r` and
-  `2r ≤ |α|`.
-* `SimpleGraph.nonempty_hom_kneserGraph_of_le_sum`: cocliques with multiplicities `m` that contain
-  every vertex at least `r ≥ 1` times give a homomorphism `G → K(∑ₛ m(s), r)`.
-* `SimpleGraph.exists_hom_kneserGraph_of_isFractionalColoring`: a fractional colouring `w` of `G`
-  and `r ≥ 1` give a homomorphism `G → K(v, r)` with `v/r ≤ ∑ₛ w(s) + 2^|V|/r`.
-* `SimpleGraph.isLeast_fractionalChromaticNumber_kneser`: `χ_f(G)` is the least of the `v/r`
-  over `r ≥ 1` and `v` with a homomorphism `G → K(v, r)`.
+* {forward}`SimpleGraph.exists_isFractionalColoring_kneserGraph_sum_eq`,
+  {forward}`SimpleGraph.fractionalChromaticNumber_kneserGraph_le`: for $`r \ge 1`, the stars give a
+  fractional colouring of $`K(\alpha, r)` of total weight $`|\alpha|/r`, so
+  $`\chi_f(K(\alpha, r)) \le |\alpha|/r`.
+* {forward}`SimpleGraph.fractionalChromaticNumber_kneserGraph`: $`\chi_f(K(\alpha, r)) = |\alpha|/r`
+  for $`1 \le r` and $`2r \le |\alpha|`.
+* {forward}`SimpleGraph.nonempty_hom_kneserGraph_of_le_sum`: cocliques with multiplicities $`m` that
+  contain every vertex at least $`r \ge 1` times give a homomorphism $`G \to K(\sum_s m(s), r)`.
+* {forward}`SimpleGraph.exists_hom_kneserGraph_of_isFractionalColoring`: a fractional colouring $`w`
+  of $`G` and $`r \ge 1` give a homomorphism $`G \to K(v, r)` with
+  $`v/r \le \sum_s w(s) + 2^{|V|}/r`.
+* {forward}`SimpleGraph.isLeast_fractionalChromaticNumber_kneser`: $`\chi_f(G)` is the least of the
+  $`v/r` over $`r \ge 1` and $`v` with a homomorphism $`G \to K(v, r)`.
 
-The constructions are adapted from B. Braams, `lean-ASGT` (<https://github.com/bjbraams/lean-ASGT>),
-`ASGT/CocliquesColouringsAndTheta/Colouring.lean` (`exists_fractionalColouring_of_kneserHom`,
-`exists_kneserHom_of_fractionalColouring`, and `fractionalChromaticNumber_eq_sInf_kneser`, which
-`SimpleGraph.isLeast_fractionalChromaticNumber_kneser` states with `IsLeast`).
+The constructions are adapted from B. Braams, [lean-ASGT](https://github.com/bjbraams/lean-ASGT)
+({url}`https://github.com/bjbraams/lean-ASGT`),
+[ASGT/CocliquesColouringsAndTheta/Colouring.lean](https://github.com/bjbraams/lean-ASGT/blob/main/ASGT/CocliquesColouringsAndTheta/Colouring.lean)
+(the source's lemma building a fractional colouring from a Kneser homomorphism, the source's lemma
+building a Kneser homomorphism from a fractional colouring, and the source's theorem expressing the
+fractional chromatic number as an infimum over Kneser homomorphisms, which
+{forward}`SimpleGraph.isLeast_fractionalChromaticNumber_kneser` states with {name}`IsLeast`).
 
 ## References
 
-* C. Godsil and G. Royle, *Algebraic Graph Theory*, Springer GTM 207 (2001), §7.1, p. 136,
+* C. Godsil and G. Royle, _Algebraic Graph Theory_, Springer GTM 207 (2001), §7.1, p. 136,
   Theorem 7.4.5, p. 140, and Corollary 7.7.3, p. 146.
 -/
 
@@ -72,9 +81,9 @@ section KneserGraph
 
 variable {α : Type*} [Fintype α] [DecidableEq α] {r : ℕ}
 
-/-- **A fractional colouring of a Kneser graph** (Godsil–Royle, p. 136). For `r ≥ 1`, the
-Kneser graph `K(α, r)` has a fractional colouring of total weight `|α|/r` (it comes from the stars
-`TauCeti.kneserStar r a`, each of weight `1/r`). -/
+/-- *A fractional colouring of a Kneser graph* (Godsil–Royle, p. 136). For $`r \ge 1`, the Kneser
+graph $`K(\alpha, r)` has a fractional colouring of total weight $`|\alpha|/r` (it comes from the
+stars {lean}`fun (a : α) => TauCeti.kneserStar r a`, each of weight $`1/r`). -/
 theorem exists_isFractionalColoring_kneserGraph_sum_eq (hr : 0 < r) :
     ∃ w, (kneserGraph α r).IsFractionalColoring w ∧ ∑ s, w s = Fintype.card α / r := by
   have hr' : (r : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr hr.ne'
@@ -87,16 +96,16 @@ theorem exists_isFractionalColoring_kneserGraph_sum_eq (hr : 0 < r) :
   refine ⟨w, hw, ?_⟩
   simp [hsum, div_eq_mul_inv]
 
-/-- For `r ≥ 1`, the fractional chromatic number of the Kneser graph `K(α, r)` is at most
-`|α|/r` (Godsil–Royle, p. 136). -/
+/-- For $`r \ge 1`, the fractional chromatic number of the Kneser graph $`K(\alpha, r)` is at most
+$`|\alpha|/r` (Godsil–Royle, p. 136). -/
 theorem fractionalChromaticNumber_kneserGraph_le (hr : 0 < r) :
     (kneserGraph α r).fractionalChromaticNumber ≤ Fintype.card α / r := by
   obtain ⟨w, hw, hsum⟩ := exists_isFractionalColoring_kneserGraph_sum_eq (α := α) hr
   exact hsum ▸ fractionalChromaticNumber_le_sum hw
 
-/-- **The fractional chromatic number of Kneser graphs** (Godsil–Royle, Corollary 7.7.3). For
-`1 ≤ r` and `2r ≤ |α|`, the fractional chromatic number of the Kneser graph `K(α, r)` is
-`|α|/r`. -/
+/-- *The fractional chromatic number of Kneser graphs* (Godsil–Royle, Corollary 7.7.3). For
+$`1 \le r` and $`2r \le |\alpha|`, the fractional chromatic number of the Kneser graph
+$`K(\alpha, r)` is $`|\alpha|/r`. -/
 theorem fractionalChromaticNumber_kneserGraph (hr : 1 ≤ r) (hα : 2 * r ≤ Fintype.card α) :
     (kneserGraph α r).fractionalChromaticNumber = Fintype.card α / r := by
   rw [(isVertexTransitive_kneserGraph α r).fractionalChromaticNumber_eq, indepNum_kneserGraph hα]
@@ -117,10 +126,10 @@ theorem fractionalChromaticNumber_kneserGraph (hr : 1 ≤ r) (hα : 2 * r ≤ Fi
 
 end KneserGraph
 
-/-- **Homomorphisms to Kneser graphs from lists of cocliques** (Godsil–Royle, p. 140). Let `m`
-assign multiplicities to the vertex sets of `G`, vanishing off the cocliques, such that the sets
-containing each vertex have total multiplicity at least `r`. For `r ≥ 1` there is a homomorphism
-from `G` to the Kneser graph `K(v, r)`, where `v = ∑ₛ m(s)`. -/
+/-- *Homomorphisms to Kneser graphs from lists of cocliques* (Godsil–Royle, p. 140). Let {lean}`m`
+assign multiplicities to the vertex sets of {lean}`G`, vanishing off the cocliques, such that the
+sets containing each vertex have total multiplicity at least {lean}`r`. For $`r \ge 1` there is a
+homomorphism from {lean}`G` to the Kneser graph $`K(v, r)`, where $`v = \sum_s m(s)`. -/
 theorem nonempty_hom_kneserGraph_of_le_sum {m : Finset V → ℕ}
     (hm : ∀ s, m s ≠ 0 → G.IsIndepSet (s : Set V)) {r : ℕ} (hr : 0 < r)
     (hcover : ∀ x, r ≤ ∑ s with x ∈ s, m s) :
@@ -140,9 +149,11 @@ theorem nonempty_hom_kneserGraph_of_le_sum {m : Finset V → ℕ}
     hm i.1 i.2.pos.ne' (mem_filter.mp (hsub x hix)).2 (mem_filter.mp (hsub y hiy)).2 hxy.ne hxy
   exact (kneserGraph_adj_iff_disjoint hr).mpr ((disjoint_map e.toEmbedding).mpr hdis)
 
-/-- **Homomorphisms to Kneser graphs from fractional colourings** (Godsil–Royle, p. 140). For a
-fractional colouring `w` of `G` and `r ≥ 1` there is a homomorphism from `G` to a Kneser graph
-`K(v, r)` with `v/r ≤ ∑ₛ w(s) + 2^|V|/r`, where `2^|V| = Fintype.card (Finset V)`. -/
+/-- *Homomorphisms to Kneser graphs from fractional colourings* (Godsil–Royle, p. 140). For a
+fractional colouring {lean}`w` of {lean}`G` and $`r \ge 1` there is a homomorphism from {lean}`G` to
+a Kneser graph $`K(v, r)` with $`v/r \le \sum_s w(s) + 2^{|V|}/r`, where $`2^{|V|}` is
+{lean}`Fintype.card (Finset V)`.
+-/
 theorem exists_hom_kneserGraph_of_isFractionalColoring {w : Finset V → ℝ}
     (hw : G.IsFractionalColoring w) {r : ℕ} (hr : 0 < r) :
     ∃ v : ℕ, Nonempty (G →g kneserGraph (Fin v) r) ∧
@@ -166,9 +177,9 @@ theorem exists_hom_kneserGraph_of_isFractionalColoring {w : Finset V → ℝ}
     linarith
 
 variable (G) in
-/-- **The fractional chromatic number through Kneser graphs** (Godsil–Royle, Theorem 7.4.5):
-`χ_f(G)` is the least of the ratios `v/r` over `r ≥ 1` and `v` such that `G` has a homomorphism
-to the Kneser graph `K(v, r)` of the `r`-subsets of `Fin v`. -/
+/-- *The fractional chromatic number through Kneser graphs* (Godsil–Royle, Theorem 7.4.5):
+$`\chi_f(G)` is the least of the ratios $`v/r` over $`r \ge 1` and $`v` such that {lean}`G` has a
+homomorphism to the Kneser graph $`K(v, r)` of the $`r`-subsets of {forward_lean}`Fin v`. -/
 theorem isLeast_fractionalChromaticNumber_kneser :
     IsLeast {q : ℝ | ∃ v r : ℕ, 0 < r ∧ Nonempty (G →g kneserGraph (Fin v) r) ∧
       q = (v : ℝ) / r} G.fractionalChromaticNumber := by

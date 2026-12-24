@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Combinatorics.Network.Flow
 public import TauCeti.Combinatorics.Network.Shift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Replacing network bounds
@@ -21,19 +24,23 @@ are capped or otherwise changed.
 The constructions retain arrow identities, including parallel arrows and loops.  They therefore
 change only feasibility, never conservation, excess, or flow value.
 
-`Network.shift` bundles the translated bounds without changing the arrow family. A zero shift is
-the identity, and successive shifts compose by adding their reference assignments.
+{forward (full := TauCeti.Network.shift)}`Network.shift` bundles the translated bounds without
+changing the arrow family. A zero shift is the identity, and successive shifts compose by adding
+their reference assignments.
 
 ## Main definitions
 
-* `TauCeti.Network.replaceBounds` replaces both bound functions of a network.
-* `TauCeti.Network.replaceLower` and `TauCeti.Network.replaceUpper` replace one bound function.
-* `TauCeti.Network.shift` translates both bounds by a reference assignment.
-* `TauCeti.BoundedFlow.mono` regards a bounded terminal assignment as one with weaker bounds.
-* `TauCeti.Flow.mono` regards an ordinary flow as one with larger capacities.
-* `TauCeti.ExcessFlow.mono` regards a prescribed-excess assignment as one with weaker bounds.
-* `TauCeti.ExcessIntervalFlow.mono` regards an interval-excess assignment as one with weaker arrow
-  bounds and wider vertex bounds.
+* {forward}`TauCeti.Network.replaceBounds` replaces both bound functions of a network.
+* {forward}`TauCeti.Network.replaceLower` and {forward}`TauCeti.Network.replaceUpper` replace one
+  bound function.
+* {forward}`TauCeti.Network.shift` translates both bounds by a reference assignment.
+* {forward}`TauCeti.BoundedFlow.mono` regards a bounded terminal assignment as one with weaker
+  bounds.
+* {forward}`TauCeti.Flow.mono` regards an ordinary flow as one with larger capacities.
+* {forward}`TauCeti.ExcessFlow.mono` regards a prescribed-excess assignment as one with weaker
+  bounds.
+* {forward}`TauCeti.ExcessIntervalFlow.mono` regards an interval-excess assignment as one with
+  weaker arrow bounds and wider vertex bounds.
 -/
 
 public section

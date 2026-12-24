@@ -8,6 +8,8 @@ module
 public import TauCeti.Combinatorics.Network.Isomorphism.Basic
 public import TauCeti.Combinatorics.Network.Connectivity.Basic
 
+set_option doc.verso true
+
 /-!
 # Directed connectivity under network isomorphisms
 

@@ -7,54 +7,66 @@ module
 
 public import TauCeti.Combinatorics.PlanarMatching.Rigid
 public import TauCeti.CategoryTheory.Monoidal.Free.CircleCentral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Temperley–Lieb diagram category as a quotient of the presented self-duality
 
-The Temperley–Lieb diagram category `TauCeti.TLDiagCat` records closed circles only by their
+The Temperley–Lieb diagram category {name}`TauCeti.TLDiagCat` records closed circles only by their
 number, not by their position among the strands. Consequently a closed circle can be moved across
-every strand: for every endomorphism `d` of the empty boundary and every object `X`, the left and
-right actions of `d` on `X` agree (`TauCeti.TLDiagCat.circlesCommuteAt`). Two such actions are
-diagrams with straight strands and the same number of circles.
+every strand: for every endomorphism $`d` of the empty boundary and every object $`X`, the left and
+right actions of $`d` on $`X` agree ({forward}`TauCeti.TLDiagCat.circlesCommuteAt`). Two such
+actions are diagrams with straight strands and the same number of circles.
 
-In particular the generating self-duality of `TLDiagCat.of 1`, by the cup and the cap, has a
-central closed circle. By the universal property of the monoidal category
-`TauCeti.CircleCentralSelfDualityCat`, presented by a self-dual object, the two zigzag equations
-and centrality of the circle at the generator, there is therefore a strong monoidal comparison
-functor `TauCeti.CircleCentralSelfDualityCat.toTLDiagCat` sending the generator to `of 1`, the
-generating cup and cap to `TLDiagCat.cup` and `TLDiagCat.cap`, and the generating closed circle to
-`TLDiagCat.circle`. The presentation of the Temperley–Lieb diagram category is the statement that
-this functor is an equivalence. This file constructs it and proves that it is surjective on
-objects and that every endomorphism of the empty boundary, a power of the circle, is in its image.
+In particular the generating self-duality of
+{forward_lean (ns := TauCeti.CircleCentralSelfDualityCat)}`TLDiagCat.of 1`, by the cup and the cap,
+has a central closed circle. By the universal property of the monoidal category
+{name}`TauCeti.CircleCentralSelfDualityCat`, presented by a self-dual object, the two zigzag
+equations and centrality of the circle at the generator, there is therefore a strong monoidal
+comparison functor {forward}`TauCeti.CircleCentralSelfDualityCat.toTLDiagCat` sending the generator
+to {forward_lean (ns := TauCeti.TLDiagCat)}`of 1`, the generating cup and cap to
+{name (full := TauCeti.TLDiagCat.cup)}`TLDiagCat.cup` and
+{name (full := TauCeti.TLDiagCat.cap)}`TLDiagCat.cap`, and the generating closed circle to
+{name (full := TauCeti.TLDiagCat.circle)}`TLDiagCat.circle`. The presentation of the Temperley–Lieb
+diagram category is the statement that this functor is an equivalence. This file constructs it and
+proves that it is surjective on objects and that every endomorphism of the empty boundary, a power
+of the circle, is in its image.
 
-Conversely, centrality of the circle is forced on every interpretation of `TLDiagCat`: a strong
-monoidal functor `TLDiagCat ⥤ C` sending the generating self-duality to a self-duality of `V` makes
-the closed circle of `V` central at `V` (`TauCeti.TLDiagCat.circlesCommuteAt_of_sendsSelfDuality`).
-So the zigzag equations alone, which present `TauCeti.FreeSelfDualityCat`, do not describe the
-functors out of `TLDiagCat`.
+Conversely, centrality of the circle is forced on every interpretation of
+{forward_lean (ns := TauCeti.CircleCentralSelfDualityCat)}`TLDiagCat`: a strong monoidal functor
+$`\operatorname{TLDiagCat} \to C` sending the generating self-duality to a self-duality of $`V`
+makes the closed circle of $`V` central at $`V`
+({forward}`TauCeti.TLDiagCat.circlesCommuteAt_of_sendsSelfDuality`). So the zigzag equations alone,
+which present {name}`TauCeti.FreeSelfDualityCat`, do not describe the functors out of
+{forward_lean (ns := TauCeti.CircleCentralSelfDualityCat)}`TLDiagCat`.
 
 ## Main definitions
 
-* `TauCeti.CircleCentralSelfDualityCat.toTLDiagCat`: the strong monoidal comparison functor from
-  the presented self-duality with central circle to the Temperley–Lieb diagram category.
+* {forward}`TauCeti.CircleCentralSelfDualityCat.toTLDiagCat`: the strong monoidal comparison functor
+  from the presented self-duality with central circle to the Temperley–Lieb diagram category.
 
 ## Main results
 
-* `TauCeti.TLDiagCat.circlesCommuteAt`: in `TLDiagCat`, every endomorphism of the empty boundary
-  acts in the same way on the left and on the right of every object.
-* `TauCeti.TLDiagCat.circlesCommuteAt_of_sendsSelfDuality`: a strong monoidal functor out of
-  `TLDiagCat` sends its generating self-duality only to self-dualities with central circle.
-* `TauCeti.CircleCentralSelfDualityCat.toTLDiagCat_map_circle`: the comparison functor sends the
-  generating closed circle to the closed circle.
-* `TauCeti.CircleCentralSelfDualityCat.exists_toTLDiagCat_obj_eq`: every object of `TLDiagCat` is
-  the image of an object, so the comparison functor is essentially surjective.
-* `TauCeti.CircleCentralSelfDualityCat.toTLDiagCat_map_surjective_tensorUnit`: every endomorphism
-  of the empty boundary is the image of an endomorphism of the unit.
+* {forward}`TauCeti.TLDiagCat.circlesCommuteAt`: in
+  {forward_lean (ns := TauCeti.CircleCentralSelfDualityCat)}`TLDiagCat`, every endomorphism of the
+  empty boundary acts in the same way on the left and on the right of every object.
+* {forward}`TauCeti.TLDiagCat.circlesCommuteAt_of_sendsSelfDuality`: a strong monoidal functor out
+  of {forward_lean (ns := TauCeti.CircleCentralSelfDualityCat)}`TLDiagCat` sends its generating
+  self-duality only to self-dualities with central circle.
+* {forward}`TauCeti.CircleCentralSelfDualityCat.toTLDiagCat_map_circle`: the comparison functor
+  sends the generating closed circle to the closed circle.
+* {forward}`TauCeti.CircleCentralSelfDualityCat.exists_toTLDiagCat_obj_eq`: every object of
+  {forward_lean (ns := TauCeti.CircleCentralSelfDualityCat)}`TLDiagCat` is the image of an object,
+  so the comparison functor is essentially surjective.
+* {forward}`TauCeti.CircleCentralSelfDualityCat.toTLDiagCat_map_surjective_tensorUnit`: every
+  endomorphism of the empty boundary is the image of an endomorphism of the unit.
 
 ## References
 
-* A. Joyal and R. Street, *The geometry of tensor calculus I*, Adv. Math. 88 (1991), 55–112.
-* J. Chen, *The Temperley–Lieb categories and skein modules*, arXiv:1502.06845, §2.
+* A. Joyal and R. Street, _The geometry of tensor calculus I_, Adv. Math. 88 (1991), 55–112.
+* J. Chen, _The Temperley–Lieb categories and skein modules_, arXiv:1502.06845, §2.
 -/
 
 public section
@@ -77,7 +89,7 @@ private theorem circlesCommuteAt_circle (X : TLDiagCat) : CirclesCommuteAt circl
   · simp [TLDiagram.matching_tensor]
   · simp
 
-/-- **Closed circles are central in the Temperley–Lieb diagram category**: every endomorphism of
+/-- *Closed circles are central in the Temperley–Lieb diagram category*: every endomorphism of
 the empty boundary acts in the same way on the left and on the right of every object. -/
 @[simp]
 theorem circlesCommuteAt (d : 𝟙_ TLDiagCat ⟶ 𝟙_ TLDiagCat) (X : TLDiagCat) :
@@ -91,10 +103,10 @@ theorem circlesCommuteAt (d : 𝟙_ TLDiagCat ⟶ 𝟙_ TLDiagCat) (X : TLDiagCa
     rw [pow_succ, End.mul_asHom]
     exact (circlesCommuteAt_circle X).comp ih
 
-/-- **Necessity of circle centrality for interpretations of `TLDiagCat`**: if a strong monoidal
-functor out of the Temperley–Lieb diagram category sends the generating self-duality of `of 1`,
-by the cup and the cap, to the self-duality of `V`, then the closed circle of `V` is central at
-`V`. -/
+/-- *Necessity of circle centrality for interpretations of {name}`TLDiagCat`*: if a strong monoidal
+functor out of the Temperley–Lieb diagram category sends the generating self-duality of
+{lean}`of 1`, by the cup and the cap, to the self-duality of {lean}`V`, then the closed circle of
+{lean}`V` is central at {lean}`V`. -/
 theorem circlesCommuteAt_of_sendsSelfDuality {C : Type*} [Category* C] [MonoidalCategory C]
     (G : TLDiagCat ⥤ C) [G.Monoidal] {V : C} [ExactPairing V V] {e : G.obj (of 1) ≅ V}
     (he : SendsSelfDuality G V e) : CirclesCommuteAt (η_ V V ≫ ε_ V V) V :=
@@ -104,10 +116,11 @@ end TLDiagCat
 
 namespace CircleCentralSelfDualityCat
 
-/-- The **comparison functor** from the monoidal category presented by a self-dual object with
-central closed circle to the Temperley–Lieb diagram category: the interpretation of the generator
-as a single boundary point `TLDiagCat.of 1`, of the generating cup as `TLDiagCat.cup` and of the
-generating cap as `TLDiagCat.cap`. It is strong monoidal, with identity comparison morphisms. -/
+/-- The *comparison functor* from the monoidal category presented by a self-dual object with central
+closed circle to the Temperley–Lieb diagram category: the interpretation of the generator as a
+single boundary point {lean}`TLDiagCat.of 1`, of the generating cup as {name}`TLDiagCat.cup` and of
+the generating cap as {name}`TLDiagCat.cap`. It is strong monoidal, with identity comparison
+morphisms. -/
 abbrev toTLDiagCat : CircleCentralSelfDualityCat ⥤ TLDiagCat :=
   lift (TLDiagCat.of 1) (TLDiagCat.circlesCommuteAt _ _)
 
@@ -133,8 +146,8 @@ theorem toTLDiagCat_map_circle :
   -- The objects of `cup` and `cap` are the images of the unit and of `generator ⊗ generator`.
   exact TLDiagCat.cup_comp_cap
 
-/-- **Every object of `TLDiagCat` is in the image of the comparison functor**: the object with
-`n` boundary points is the image of the `n`-fold tensor power of the generator. -/
+/-- *Every object of {name}`TLDiagCat` is in the image of the comparison functor*: the object with
+$`n` boundary points is the image of the $`n`-fold tensor power of the generator. -/
 theorem exists_toTLDiagCat_obj_eq (Y : TLDiagCat) : ∃ X, toTLDiagCat.obj X = Y := by
   obtain ⟨n⟩ := Y
   induction n with
@@ -147,7 +160,7 @@ theorem exists_toTLDiagCat_obj_eq (Y : TLDiagCat) : ∃ X, toTLDiagCat.obj X = Y
 
 instance : toTLDiagCat.EssSurj := toTLDiagCat.essSurj_of_surj exists_toTLDiagCat_obj_eq
 
-/-- **The comparison functor is full at the unit**: every endomorphism of the empty boundary,
+/-- *The comparison functor is full at the unit*: every endomorphism of the empty boundary,
 a number of closed circles, is the image of a power of the generating closed circle. -/
 theorem toTLDiagCat_map_surjective_tensorUnit :
     Function.Surjective

@@ -20,47 +20,61 @@ import Mathlib.Tactic.Ring
 import TauCeti.Data.Finset.Basic
 import TauCeti.Data.Set.BoolIndicator
 import TauCeti.Order.Filter.Extr
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quadratic pseudo-Boolean functions and Ising energies
 
-Optimization problems over binary configurations `x : ι → Bool` are commonly formulated in two
-equivalent quadratic representations:
+Optimization problems over binary configurations {forward_lean (ns := TauCeti)}`x : ι → Bool` are
+commonly formulated in two equivalent quadratic representations:
 
-* `TauCeti.qubo`: the quadratic pseudo-Boolean function `∑ i, ∑ j, Q i j * bit x i * bit x j`
-  in `{0, 1}` variables `bit x i`;
-* `TauCeti.ising`: the Ising energy `∑ i, ∑ j, J i j * spin x i * spin x j + ∑ i, h i * spin x i`
-  in `{±1}` spin variables `spin x i = 1 - 2 * bit x i`.
+* {forward}`TauCeti.qubo`: the quadratic pseudo-Boolean function
+  $`\sum_i \sum_j Q_{ij} \operatorname{bit}(x, i) \operatorname{bit}(x, j)` in $`\{0, 1\}` variables
+  {forward_lean (ns := TauCeti)}`bit x i`;
+* {forward}`TauCeti.ising`: the Ising energy
+  $`\sum_i \sum_j J_{ij} \operatorname{spin}(x, i) \operatorname{spin}(x, j) + \sum_i h_i \operatorname{spin}(x, i)`
+  in $`\{\pm 1\}` spin variables {forward_lean (ns := TauCeti)}`spin x i = 1 - 2 * bit x i`.
 
-Because `bit x i ^ 2 = bit x i`, the diagonal of `Q` carries linear terms in `qubo Q`, whereas
-because `spin x i ^ 2 = 1`, the diagonal of `J` contributes only a constant `J.trace` to
-`ising J h`. We establish exact algebraic conversions between `qubo` and `ising`, minimizer and
-infimum equivalences, and exact parameter-invariance criteria (`TauCeti.qubo_eq_qubo_iff` and
-`TauCeti.ising_sub_trace_eq_iff`).
+Because {forward_lean (ns := TauCeti)}`bit x i ^ 2 = bit x i`, the diagonal of $`Q` carries linear
+terms in $`\operatorname{qubo}(Q)`, whereas because
+{forward_lean (ns := TauCeti)}`spin x i ^ 2 = 1`, the diagonal of $`J` contributes only a constant
+{name}`Matrix.trace` of $`J` to $`\operatorname{ising}(J, h)`. We establish exact algebraic
+conversions between {forward (full := TauCeti.qubo)}`qubo` and
+{forward (full := TauCeti.ising)}`ising`, minimizer and infimum equivalences, and exact
+parameter-invariance criteria ({forward}`TauCeti.qubo_eq_qubo_iff` and
+{forward}`TauCeti.ising_sub_trace_eq_iff`).
 
 We also establish the existence and uniqueness of the multilinear expansion of any pseudo-Boolean
-function `f : (ι → Bool) → ℝ` over subsets `S : Finset ι` (`TauCeti.existsUnique_sum_prod_bit`) and
-characterize functions of the form `qubo Q + const` as those whose multilinear coefficients
-vanish on subsets of cardinality greater than `2` (`TauCeti.exists_qubo_add_const_iff`).
+function {forward_lean (ns := TauCeti)}`f : (ι → Bool) → ℝ` over subsets
+{forward_lean (ns := TauCeti)}`S : Finset ι` ({forward}`TauCeti.existsUnique_sum_prod_bit`) and
+characterize functions of the form $`\operatorname{qubo}(Q) + \mathrm{const}` as those whose
+multilinear coefficients vanish on subsets of cardinality greater than $`2`
+({forward}`TauCeti.exists_qubo_add_const_iff`).
 
 ## Main definitions
 
-* `TauCeti.bit`, `TauCeti.spin`: `{0, 1}` and `{±1}` encodings of `x : ι → Bool`.
-* `TauCeti.qubo`, `TauCeti.ising`: the QUBO and Ising objectives.
-* `TauCeti.pseudoBoolCoeff`: the Möbius coefficient of `f` on a subset `S : Finset ι`.
+* {forward}`TauCeti.bit`, {forward}`TauCeti.spin`: $`\{0, 1\}` and $`\{\pm 1\}` encodings of
+  {forward_lean (ns := TauCeti)}`x : ι → Bool`.
+* {forward}`TauCeti.qubo`, {forward}`TauCeti.ising`: the QUBO and Ising objectives.
+* {forward}`TauCeti.pseudoBoolCoeff`: the Möbius coefficient of $`f` on a subset
+  {forward_lean (ns := TauCeti)}`S : Finset ι`.
 
 ## Main results
 
-* `TauCeti.qubo_eq_ising_add_const`, `TauCeti.ising_eq_qubo_add_const`: exact conversions between
-  QUBO and Ising forms, with minimizer (`TauCeti.isMinOn_qubo_iff_isMinOn_ising`) and infimum
-  (`TauCeti.iInf_qubo_eq_iInf_ising_add`) equivalences.
-* `TauCeti.qubo_eq_qubo_iff`, `TauCeti.ising_sub_trace_eq_iff`: exact parameter invariance.
-* `TauCeti.existsUnique_sum_prod_bit`, `TauCeti.exists_qubo_add_const_iff`: unique multilinear
-  expansion and degree-`≤ 2` characterization of quadratic pseudo-Boolean functions.
+* {forward}`TauCeti.qubo_eq_ising_add_const`, {forward}`TauCeti.ising_eq_qubo_add_const`: exact
+  conversions between QUBO and Ising forms, with minimizer
+  ({forward}`TauCeti.isMinOn_qubo_iff_isMinOn_ising`) and infimum
+  ({forward}`TauCeti.iInf_qubo_eq_iInf_ising_add`) equivalences.
+* {forward}`TauCeti.qubo_eq_qubo_iff`, {forward}`TauCeti.ising_sub_trace_eq_iff`: exact parameter
+  invariance.
+* {forward}`TauCeti.existsUnique_sum_prod_bit`, {forward}`TauCeti.exists_qubo_add_const_iff`: unique
+  multilinear expansion and degree-$`\le 2` characterization of quadratic pseudo-Boolean functions.
 
 ## References
 
-* A. Lucas, *Ising formulations of many NP problems*, Front. Phys. **2** (2014), 5,
+* A. Lucas, _Ising formulations of many NP problems_, Front. Phys. *2* (2014), 5,
   arXiv:1302.5843, §1.1–1.2.
 -/
 
@@ -78,13 +92,14 @@ section BitSpin
 
 variable {ι : Type*}
 
-/-- The `{0, 1}` real value of variable `i` in configuration `x`: `1` when `x i` is `true` and `0`
-when `x i` is `false`. -/
+/-- The $`\{0, 1\}` real value of variable {lean}`i` in configuration {lean}`x`: $`1` when
+{lean}`x i` is {name}`true` and $`0` when {lean}`x i` is {name}`false`. -/
 def bit (x : ι → Bool) (i : ι) : ℝ :=
   if x i then 1 else 0
 
-/-- The `{±1}` spin value of variable `i` in configuration `x`: `-1` when `x i` is `true` and `1`
-when `x i` is `false`, that is, the sign `boolSign (x i)` of the bit `x i`. -/
+/-- The $`\{\pm 1\}` spin value of variable {lean}`i` in configuration {lean}`x`: $`-1` when
+{lean}`x i` is {name}`true` and $`1` when {lean}`x i` is {name}`false`, that is, the sign
+{lean}`boolSign (x i)` of the bit {lean}`x i`. -/
 def spin (x : ι → Bool) (i : ι) : ℝ :=
   boolSign (x i)
 
@@ -97,7 +112,8 @@ theorem spin_eq_boolSign (x : ι → Bool) (i : ι) : spin x i = boolSign (x i) 
 theorem spin_def (x : ι → Bool) (i : ι) : spin x i = if x i then -1 else 1 :=
   boolSign_def (x i)
 
-/-- The spin at a site is a decreasing function of the configuration, for the order of `Bool`. -/
+/-- The spin at a site is a decreasing function of the configuration, for the order of {name}`Bool`.
+-/
 theorem antitone_spin (i : ι) : Antitone fun x : ι → Bool ↦ spin x i := by
   have key (a b : Bool) (hab : a ≤ b) : (if b then -1 else 1 : ℝ) ≤ if a then -1 else 1 := by
     revert hab
@@ -186,21 +202,22 @@ theorem spin_eq_one_sub_two_mul_bit (x : ι → Bool) (i : ι) : spin x i = 1 - 
 theorem bit_eq_one_sub_spin_div_two (x : ι → Bool) (i : ι) : bit x i = (1 - spin x i) / 2 := by
   cases h : x i <;> norm_num [h]
 
-/-- Summing the bits of `x` over `s` counts the elements of `s` where `x` is `true`. -/
+/-- Summing the bits of {lean}`x` over {lean}`s` counts the elements of {lean}`s` where {lean}`x` is
+{name}`true`. -/
 @[simp]
 theorem sum_bit_eq_card_filter (s : Finset ι) (x : ι → Bool) :
     ∑ i ∈ s, bit x i = #{i ∈ s | x i} := by
   simp [bit_def, sum_boole]
 
 /-- The total spin of a configuration is the number of sites minus twice the number of spins
-`-1`, that is, of the sites where the configuration is `true`. -/
+$`-1`, that is, of the sites where the configuration is {name}`true`. -/
 theorem sum_spin_eq_card_sub_two_mul_card [Fintype ι] (x : ι → Bool) :
     ∑ i, spin x i = Fintype.card ι - 2 * #{i | x i = true} := by
   simp only [spin_eq_one_sub_two_mul_bit, sum_sub_distrib, ← mul_sum, bit_def, sum_boole]
   simp
 
-/-- The total spin of the configuration `x` with the spin at `i` set to `b` is the spin
-`spin (fun _ ↦ b) i` of `b` plus the total spin of `x` off `i`. -/
+/-- The total spin of the configuration {lean}`x` with the spin at {lean}`i` set to {lean}`b` is the
+spin {lean}`spin (fun _ ↦ b) i` of {lean}`b` plus the total spin of {lean}`x` off {lean}`i`. -/
 theorem sum_spin_update [Fintype ι] [DecidableEq ι] (x : ι → Bool) (i : ι) (b : Bool) :
     ∑ j, spin (Function.update x i b) j = spin (fun _ ↦ b) i + ∑ j ∈ univ.erase i, spin x j := by
   rw [← add_sum_erase _ _ (mem_univ i)]
@@ -209,7 +226,7 @@ theorem sum_spin_update [Fintype ι] [DecidableEq ι] (x : ι → Bool) (i : ι)
   · exact sum_congr rfl fun j hj ↦ by
       simp [spin_def, Function.update_of_ne (ne_of_mem_erase hj)]
 
-/-- Flipping every variable of a configuration is an involution of `ι → Bool`. -/
+/-- Flipping every variable of a configuration is an involution of {lean}`ι → Bool`. -/
 theorem involutive_not : Function.Involutive fun (x : ι → Bool) (i : ι) ↦ !x i :=
   fun x ↦ funext fun i ↦ Bool.not_not (x i)
 
@@ -236,8 +253,8 @@ theorem spin_bitFlip_of_ne [DecidableEq ι] {i j : ι} (h : j ≠ i) (x : ι →
     spin (bitFlip i x) j = spin x j := by
   simp [spin_def, h]
 
-/-- Flipping bit `i` multiplies the product of the spins over `S` by `-1` if `i ∈ S`, and leaves
-it unchanged otherwise. -/
+/-- Flipping bit {lean}`i` multiplies the product of the spins over {lean}`S` by $`-1` if
+$`i \in S`, and leaves it unchanged otherwise. -/
 theorem prod_spin_bitFlip [DecidableEq ι] (S : Finset ι) (i : ι) (x : ι → Bool) :
     ∏ j ∈ S, spin (bitFlip i x) j = (if i ∈ S then -1 else 1) * ∏ j ∈ S, spin x j := by
   by_cases hi : i ∈ S
@@ -247,8 +264,8 @@ theorem prod_spin_bitFlip [DecidableEq ι] (S : Finset ι) (i : ι) (x : ι → 
   · simp only [hi, ↓reduceIte, one_mul]
     exact prod_congr rfl fun j hj ↦ by rw [spin_bitFlip_of_ne (ne_of_mem_of_not_mem hj hi)]
 
-/-- Flipping bit `i` changes the sum of the spins over `S` by `2 * spin x i` if `i ∈ S`, and
-leaves it unchanged otherwise. -/
+/-- Flipping bit {lean}`i` changes the sum of the spins over {lean}`S` by {lean}`2 * spin x i` if
+$`i \in S`, and leaves it unchanged otherwise. -/
 theorem sum_spin_sub_spin_bitFlip [DecidableEq ι] (S : Finset ι) (i : ι) (x : ι → Bool) :
     ∑ j ∈ S, (spin x j - spin (bitFlip i x) j) = if i ∈ S then 2 * spin x i else 0 := by
   have hj (j : ι) : spin x j - spin (bitFlip i x) j = if i = j then 2 * spin x i else 0 := by
@@ -267,13 +284,13 @@ section QuboIsing
 
 variable {ι : Type*} [Fintype ι]
 
-/-- The quadratic pseudo-Boolean function with coefficient matrix `Q`, summed over all ordered
+/-- The quadratic pseudo-Boolean function with coefficient matrix {lean}`Q`, summed over all ordered
 pairs of variables. -/
 def qubo (Q : Matrix ι ι ℝ) (x : ι → Bool) : ℝ :=
   ∑ i, ∑ j, Q i j * bit x i * bit x j
 
-/-- The Ising energy with coupling matrix `J` (summed over all ordered pairs) and external field
-`h`. -/
+/-- The Ising energy with coupling matrix {lean}`J` (summed over all ordered pairs) and external
+field {lean}`h`. -/
 def ising (J : Matrix ι ι ℝ) (h : ι → ℝ) (x : ι → Bool) : ℝ :=
   ∑ i, ∑ j, J i j * spin x i * spin x j + ∑ i, h i * spin x i
 
@@ -374,15 +391,16 @@ theorem ising_not (J : Matrix ι ι ℝ) (h : ι → ℝ) (x : ι → Bool) :
   · refine Finset.sum_congr rfl fun i _ ↦ ?_
     ring
 
-/-- Flipping all spins reverses the external field, so `ising J h x - ising J h (fun i ↦ !x i)`
-equals `2 * ∑ i, h i * spin x i`. -/
+/-- Flipping all spins reverses the external field, so
+{lean}`ising J h x - ising J h (fun i ↦ !x i)` equals {lean}`2 * ∑ i, h i * spin x i`. -/
 theorem ising_sub_ising_not (J : Matrix ι ι ℝ) (h : ι → ℝ) (x : ι → Bool) :
     ising J h x - ising J h (fun i ↦ !x i) = 2 * ∑ i, h i * spin x i := by
   rw [ising_not]
   simp only [ising_def, Pi.neg_apply, neg_mul, Finset.sum_neg_distrib]
   ring
 
-/-- With no external field, the Ising energy is the quadratic form `spin x ⬝ᵥ (J *ᵥ spin x)`. -/
+/-- With no external field, the Ising energy is the quadratic form {lean}`spin x ⬝ᵥ (J *ᵥ spin x)`.
+-/
 theorem ising_zero_eq_dotProduct_mulVec (J : Matrix ι ι ℝ) (x : ι → Bool) :
     ising J 0 x = spin x ⬝ᵥ (J *ᵥ spin x) := by
   rw [ising_def, dot_mulVec_eq_sum_sum, sum_comm]
@@ -445,8 +463,9 @@ theorem qubo_eq_ising_add_const (Q : Matrix ι ι ℝ) (x : ι → Bool) :
   rw [h1, h2]
   ring
 
-/-- The QUBO matrix corresponding to the Ising model `(J, h)`, satisfying
-`ising J h x = qubo (isingQuboMatrix J h) x + (∑ i, ∑ j, J i j + ∑ i, h i)`. -/
+/-- The QUBO matrix corresponding to the Ising model $`(J, h)`, satisfying
+$`\operatorname{ising}(J, h, x) = \operatorname{qubo}(\operatorname{isingQuboMatrix}(J, h), x) + \left(\sum_i \sum_j J_{ij} + \sum_i h_i\right)`.
+-/
 def isingQuboMatrix [DecidableEq ι] (J : Matrix ι ι ℝ) (h : ι → ℝ) : Matrix ι ι ℝ :=
   (4 : ℝ) • J - Matrix.diagonal fun i ↦ 2 * (∑ j, (J i j + J j i) + h i)
 
@@ -507,23 +526,24 @@ theorem ising_eq_qubo_add_const [DecidableEq ι] (J : Matrix ι ι ℝ) (h : ι 
   rw [hquad, hlin, hdiag]
   ring
 
-/-- Global minimizers of `qubo Q` are the same as global minimizers of its equivalent Ising
-model with coupling `(1 / 4 : ℝ) • Q` and external field `fun i ↦ -(∑ j, (Q i j + Q j i)) / 4`.
+/-- Global minimizers of {lean}`qubo Q` are the same as global minimizers of its equivalent Ising
+model with coupling $`(1 / 4 : \mathbb{R}) \cdot Q` and external field
+{lean}`fun i ↦ -(∑ j, (Q i j + Q j i)) / 4`.
 -/
 theorem isMinOn_qubo_iff_isMinOn_ising (Q : Matrix ι ι ℝ) (x : ι → Bool) :
     IsMinOn (qubo Q) Set.univ x ↔
       IsMinOn (ising ((1 / 4 : ℝ) • Q) fun i ↦ -(∑ j, (Q i j + Q j i)) / 4) Set.univ x := by
   rw [funext (qubo_eq_ising_add_const Q), isMinOn_add_const]
 
-/-- Global minimizers of `ising J h` are the same as global minimizers of its equivalent QUBO
-objective `isingQuboMatrix J h`. -/
+/-- Global minimizers of {lean}`ising J h` are the same as global minimizers of its equivalent QUBO
+objective {lean}`isingQuboMatrix J h`. -/
 theorem isMinOn_ising_iff_isMinOn_qubo [DecidableEq ι] (J : Matrix ι ι ℝ) (h : ι → ℝ)
     (x : ι → Bool) :
     IsMinOn (ising J h) Set.univ x ↔ IsMinOn (qubo (isingQuboMatrix J h)) Set.univ x := by
   rw [funext (ising_eq_qubo_add_const J h), isMinOn_add_const]
 
-/-- The global infimum of `qubo Q` equals the global infimum of its equivalent Ising model plus
-the additive constant `(∑ i, ∑ j, Q i j) / 4`. -/
+/-- The global infimum of {lean}`qubo Q` equals the global infimum of its equivalent Ising model
+plus the additive constant {lean}`(∑ i, ∑ j, Q i j) / 4`. -/
 theorem iInf_qubo_eq_iInf_ising_add (Q : Matrix ι ι ℝ) :
     ⨅ x, qubo Q x =
       (⨅ x, ising ((1 / 4 : ℝ) • Q) (fun i ↦ -(∑ j, (Q i j + Q j i)) / 4) x) +
@@ -531,8 +551,8 @@ theorem iInf_qubo_eq_iInf_ising_add (Q : Matrix ι ι ℝ) :
   rw [iInf_congr (qubo_eq_ising_add_const Q),
     ← ciInf_add (Set.Finite.bddBelow (Set.finite_range _))]
 
-/-- The global infimum of `ising J h` equals the global infimum of its equivalent QUBO objective
-plus the additive constant `∑ i, ∑ j, J i j + ∑ i, h i`. -/
+/-- The global infimum of {lean}`ising J h` equals the global infimum of its equivalent QUBO
+objective plus the additive constant {lean}`∑ i, ∑ j, J i j + ∑ i, h i`. -/
 theorem iInf_ising_eq_iInf_qubo_add [DecidableEq ι] (J : Matrix ι ι ℝ) (h : ι → ℝ) :
     ⨅ x, ising J h x =
       (⨅ x, qubo (isingQuboMatrix J h) x) + (∑ i, ∑ j, J i j + ∑ i, h i) := by
@@ -541,8 +561,8 @@ theorem iInf_ising_eq_iInf_qubo_add [DecidableEq ι] (J : Matrix ι ι ℝ) (h :
 
 /-! ### Parameter invariance -/
 
-/-- Evaluating `qubo Q` on the indicator configuration `fun k ↦ decide (k ∈ S)` of a finset `S`
-restricts both sums to `S`. -/
+/-- Evaluating {lean}`qubo Q` on the indicator configuration {lean}`fun k ↦ decide (k ∈ S)` of a
+finset {lean}`S` restricts both sums to {lean}`S`. -/
 theorem qubo_decide_mem [DecidableEq ι] (Q : Matrix ι ι ℝ) (S : Finset ι) :
     qubo Q (fun k ↦ decide (k ∈ S)) = ∑ i ∈ S, ∑ j ∈ S, Q i j := by
   have hbit (k : ι) : bit (fun m ↦ decide (m ∈ S)) k = if k ∈ S then 1 else 0 := by
@@ -565,7 +585,7 @@ private theorem qubo_indicator_pair [DecidableEq ι] (Q : Matrix ι ι ℝ) {i j
   rw [h]
   ring
 
-/-- `qubo Q₁ = qubo Q₂` holds if and only if `Q₁ + Q₁ᵀ = Q₂ + Q₂ᵀ`. -/
+/-- {lean}`qubo Q₁ = qubo Q₂` holds if and only if $`Q_1 + Q_1^T = Q_2 + Q_2^T`. -/
 theorem qubo_eq_qubo_iff (Q₁ Q₂ : Matrix ι ι ℝ) :
     qubo Q₁ = qubo Q₂ ↔ Q₁ + Q₁ᵀ = Q₂ + Q₂ᵀ := by
   classical
@@ -656,8 +676,8 @@ section Multilinear
 
 variable {ι : Type*}
 
-/-- The unique coefficient of `∏ i ∈ S, bit x i` in the multilinear expansion of
-`f : (ι → Bool) → ℝ`, given by Möbius inversion on the Boolean cube. -/
+/-- The unique coefficient of {forward_lean}`∏ i ∈ S, bit x i` in the multilinear expansion of
+{lean}`f : (ι → Bool) → ℝ`, given by Möbius inversion on the Boolean cube. -/
 def pseudoBoolCoeff [DecidableEq ι] (f : (ι → Bool) → ℝ) (S : Finset ι) : ℝ :=
   ∑ T ∈ S.powerset, (-1 : ℝ) ^ (S.card - T.card) * f fun i ↦ decide (i ∈ T)
 
@@ -709,14 +729,14 @@ theorem pseudoBoolCoeff_smul [DecidableEq ι] (c : ℝ) (f : (ι → Bool) → �
   refine Finset.sum_congr rfl fun T _ ↦ ?_
   ring
 
-/-- A product of `{0, 1}` bits over a finset `S` equals `1` if every variable in `S` is `true`,
-and `0` otherwise. -/
+/-- A product of $`\{0, 1\}` bits over a finset {lean}`S` equals $`1` if every variable in {lean}`S`
+is {name}`true`, and $`0` otherwise. -/
 theorem prod_bit_eq_ite (x : ι → Bool) (S : Finset ι) :
     ∏ i ∈ S, bit x i = if ∀ i ∈ S, x i = true then 1 else 0 := by
   simp only [bit_def, Finset.prod_boole]
 
-/-- Summing `d S * ∏ i ∈ S, bit x i` over all subsets `S` restricts to subsets of the true
-variables of `x`. -/
+/-- Summing $`d(S) \prod_{i \in S} \operatorname{bit}(x, i)` over all subsets $`S` restricts to
+subsets of the true variables of {lean}`x`. -/
 theorem sum_mul_prod_bit [Fintype ι] (d : Finset ι → ℝ) (x : ι → Bool) :
     ∑ S : Finset ι, d S * ∏ i ∈ S, bit x i =
       ∑ S ∈ (Finset.univ.filter fun i ↦ x i = true).powerset, d S := by
@@ -725,8 +745,8 @@ theorem sum_mul_prod_bit [Fintype ι] (d : Finset ι → ℝ) (x : ι → Bool) 
   ext S
   simp [Finset.subset_iff]
 
-/-- Every pseudo-Boolean function `f : (ι → Bool) → ℝ` is represented by its multilinear expansion
-`∑ S, pseudoBoolCoeff f S * ∏ i ∈ S, bit x i`. -/
+/-- Every pseudo-Boolean function {lean}`f : (ι → Bool) → ℝ` is represented by its multilinear
+expansion {lean}`∑ S, pseudoBoolCoeff f S * ∏ i ∈ S, bit x i`. -/
 theorem sum_pseudoBoolCoeff_mul_prod_bit [Fintype ι] [DecidableEq ι] (f : (ι → Bool) → ℝ)
     (x : ι → Bool) :
     ∑ S : Finset ι, pseudoBoolCoeff f S * ∏ i ∈ S, bit x i = f x := by
@@ -740,7 +760,8 @@ theorem sum_pseudoBoolCoeff_mul_prod_bit [Fintype ι] [DecidableEq ι] (f : (ι 
   simp_rw [← Finset.sum_mul, Finset.sum_Icc_neg_one_pow_card_sub_card_left]
   simp [hxU]
 
-/-- Applying `pseudoBoolCoeff` to a multilinear expansion recovers its coefficient function. -/
+/-- Applying {name}`pseudoBoolCoeff` to a multilinear expansion recovers its coefficient function.
+-/
 theorem pseudoBoolCoeff_sum_mul_prod_bit [Fintype ι] [DecidableEq ι] (c : Finset ι → ℝ)
     (T : Finset ι) :
     pseudoBoolCoeff (fun x ↦ ∑ S : Finset ι, c S * ∏ i ∈ S, bit x i) T = c T := by
@@ -750,8 +771,9 @@ theorem pseudoBoolCoeff_sum_mul_prod_bit [Fintype ι] [DecidableEq ι] (c : Fins
   simp_rw [← Finset.sum_mul, Finset.sum_Icc_neg_one_pow_card_sub_card_right]
   simp
 
-/-- Every pseudo-Boolean function `f : (ι → Bool) → ℝ` has a unique multilinear expansion
-`f x = ∑ S, c S * ∏ i ∈ S, bit x i` over subsets `S : Finset ι`. -/
+/-- Every pseudo-Boolean function {lean}`f : (ι → Bool) → ℝ` has a unique multilinear expansion
+$`f(x) = \sum_S c(S) \prod_{i \in S} \operatorname{bit}(x, i)` over subsets
+{forward_lean (ns := TauCeti)}`S : Finset ι`. -/
 theorem existsUnique_sum_prod_bit [Fintype ι] (f : (ι → Bool) → ℝ) :
     ∃! c : Finset ι → ℝ, ∀ x, f x = ∑ S : Finset ι, c S * ∏ i ∈ S, bit x i := by
   classical
@@ -842,8 +864,10 @@ private theorem sum_prod_bit_eq_qubo_add_const [Fintype ι] [DecidableEq ι] {d 
   rw [hd0, h1, sum_powersetCard_two_mul_prod_bit hd2 x, qubo_eq_diag_add_offDiag]
   ring
 
-/-- A pseudo-Boolean function with multilinear expansion `f x = ∑ S, c S * ∏ i ∈ S, bit x i` is of
-the form `qubo Q + const` if and only if `c S = 0` for all subsets `S` with `2 < S.card`. -/
+/-- A pseudo-Boolean function with multilinear expansion
+$`f(x) = \sum_S c(S) \prod_{i \in S} \operatorname{bit}(x, i)` is of the form
+$`\operatorname{qubo}(Q) + \mathrm{const}` if and only if $`c(S) = 0` for all subsets $`S` with
+{forward_lean}`2 < (S : Finset ι).card`. -/
 theorem exists_qubo_add_const_iff [Fintype ι] {f : (ι → Bool) → ℝ} {c : Finset ι → ℝ}
     (hf : ∀ x, f x = ∑ S : Finset ι, c S * ∏ i ∈ S, bit x i) :
     (∃ (Q : Matrix ι ι ℝ) (c₀ : ℝ), ∀ x, f x = qubo Q x + c₀) ↔

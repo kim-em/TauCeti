@@ -11,34 +11,38 @@ import TauCeti.Algebra.Ring.Parity
 import TauCeti.Combinatorics.NonintersectingPaths.LatticeQuiver
 import TauCeti.Combinatorics.Quiver.Path.Weight
 import TauCeti.GroupTheory.Perm.Inversion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A binomial Hankel determinant
 
-For natural numbers `q ≤ a` and `q ≤ b`, put `N = a + b - 2q`. The `(q + 1) × (q + 1)` Hankel
-matrix `A = (C(N, a - i - j))_{0 ≤ i, j ≤ q}` (with `C(N, m) = 0` for `m < 0`) appears in the
-proof of the hard Lefschetz property and the Hodge–Riemann relations for the truncated
-polynomial ring `ℝ[x, y] / (x^(a+1), y^(b+1))`. We prove that `(-1)^(q(q+1)/2) det A > 0`.
+For natural numbers $`q \le a` and $`q \le b`, put $`N = a + b - 2q`. The $`(q + 1) \times (q + 1)`
+Hankel matrix $`A = (C(N, a - i - j))_{0 \le i, j \le q}` (with $`C(N, m) = 0` for $`m < 0`) appears
+in the proof of the hard Lefschetz property and the Hodge–Riemann relations for the truncated
+polynomial ring $`\mathbb{R}[x, y] / (x^{a+1}, y^{b+1})`. We prove that
+$`(-1)^{q(q+1)/2} \det A > 0`.
 
-Reversing the rows gives a Toeplitz matrix `(C(N, m + i - j))_{i, j}` with `m = a - q`. For any
-`n` and `m ≤ N`, the `(i, j)` entry of the `n × n` matrix `(C(N, m + i - j))_{i, j}` counts the
-north-east lattice paths from `(i, -i)` to `(N - m + j, m - j)`. Sources and sinks both move
-weakly east and weakly south as the index grows, so the Lindström–Gessel–Viennot lemma for
-lattice paths `TauCeti.LatticeQuiver.det_pathMatrix_eq_disjointWeight_of_monotone` makes the
-determinant the number of vertex-disjoint families from `(i, -i)` to `(N - m + i, m - i)`. The
-east-then-north hooks (`TauCeti.LatticeQuiver.exists_path_hook`) form such a family, so the
+Reversing the rows gives a Toeplitz matrix $`(C(N, m + i - j))_{i, j}` with $`m = a - q`. For any
+$`n` and $`m \le N`, the $`(i, j)` entry of the $`n \times n` matrix $`(C(N, m + i - j))_{i, j}`
+counts the north-east lattice paths from $`(i, -i)` to $`(N - m + j, m - j)`. Sources and sinks both
+move weakly east and weakly south as the index grows, so the Lindström–Gessel–Viennot lemma for
+lattice paths {name}`TauCeti.LatticeQuiver.det_pathMatrix_eq_disjointWeight_of_monotone` makes the
+determinant the number of vertex-disjoint families from $`(i, -i)` to $`(N - m + i, m - i)`. The
+east-then-north hooks ({name}`TauCeti.LatticeQuiver.exists_path_hook`) form such a family, so the
 determinant is positive.
 
 ## Main results
 
-* `TauCeti.det_choose_toeplitz_pos`: `det (C(N, m + i - j)) > 0` for `m ≤ N`.
-* `TauCeti.det_choose_hankel_sign`: `(-1)^(q(q+1)/2) det (C(N, a - i - j)) > 0`.
+* {forward}`TauCeti.det_choose_toeplitz_pos`: $`\det (C(N, m + i - j)) > 0` for $`m \le N`.
+* {forward}`TauCeti.det_choose_hankel_sign`: $`(-1)^{q(q+1)/2} \det (C(N, a - i - j)) > 0`.
 
 ## References
 
-* K. Adiprasito, J. Huh and E. Katz, *Hodge theory for combinatorial geometries*, Ann. of Math.
+* K. Adiprasito, J. Huh and E. Katz, _Hodge theory for combinatorial geometries_, Ann. of Math.
   188 (2018), 381–452, Lemma 7.8.
-* I. M. Gessel and X. Viennot, *Binomial determinants, paths, and hook length formulae*, Adv.
+* I. M. Gessel and X. Viennot, _Binomial determinants, paths, and hook length formulae_, Adv.
   Math. 58 (1985), 300–321.
 -/
 
@@ -48,8 +52,8 @@ namespace TauCeti
 
 open _root_.Quiver TauCeti.Quiver
 
-/-- The number of lattice paths from `(i, -i)` to `(N - m + j, m - j)` is `C(N, m + i - j)`, and
-zero when `m + i < j`. -/
+/-- The number of lattice paths from $`(i, -i)` to $`(N - m + j, m - j)` is $`C(N, m + i - j)`, and
+zero when $`m + i < j`. -/
 private theorem finsum_weight_one_path_toeplitz (N m i j : ℕ) :
     ∑ᶠ p : Path (⟨i, -i⟩ : LatticeQuiver) ⟨(N : ℤ) - m + j, (m : ℤ) - j⟩,
         p.weight (fun _ ↦ (1 : ℤ)) =
@@ -68,9 +72,9 @@ private theorem finsum_weight_one_path_toeplitz (N m i j : ℕ) :
       (v := ⟨(N : ℤ) - m + j, (m : ℤ) - j⟩) (.inr (by dsimp only; omega))
     simp
 
-/-- **A binomial Toeplitz determinant is positive.** For `m ≤ N`, the `n × n` matrix
-`(C(N, m + i - j))_{i, j}`, with entries zero when `m + i < j`, has positive determinant: it
-counts the vertex-disjoint families of lattice paths from `(i, -i)` to `(N - m + i, m - i)`, among
+/-- *A binomial Toeplitz determinant is positive.* For $`m \le N`, the $`n \times n` matrix
+$`(C(N, m + i - j))_{i, j}`, with entries zero when $`m + i < j`, has positive determinant: it
+counts the vertex-disjoint families of lattice paths from $`(i, -i)` to $`(N - m + i, m - i)`, among
 them the east-then-north hooks. -/
 theorem det_choose_toeplitz_pos {n m N : ℕ} (h : m ≤ N) :
     0 < (Matrix.of fun i j : Fin n ↦
@@ -102,11 +106,11 @@ theorem det_choose_toeplitz_pos {n m N : ℕ} (h : m ≤ N) :
   simp only [Path.weight_const, one_pow, Finset.prod_const_one, finsum_const, nsmul_one]
   exact_mod_cast Nat.card_pos
 
-/-- **The sign of a binomial Hankel determinant** (Adiprasito–Huh–Katz, Lemma 7.8). For
-`q ≤ a` and `q ≤ b`, the `(q + 1) × (q + 1)` Hankel matrix `(C(a + b - 2q, a - i - j))_{i, j}`,
-with entries zero when `a < i + j`, has a nonzero determinant of sign `(-1)^(q(q+1)/2)`. The
-determinant is stated as the Hankel determinant `TauCeti.hankelDet` of the sequence
-`k ↦ C(a + b - 2q, a - k)`, zero for `k > a`. -/
+/-- *The sign of a binomial Hankel determinant* (Adiprasito–Huh–Katz, Lemma 7.8). For $`q \le a` and
+$`q \le b`, the $`(q + 1) \times (q + 1)` Hankel matrix $`(C(a + b - 2q, a - i - j))_{i, j}`, with
+entries zero when $`a < i + j`, has a nonzero determinant of sign $`(-1)^{q(q+1)/2}`. The
+determinant is stated as the Hankel determinant {name}`TauCeti.hankelDet` of the sequence
+$`k \mapsto C(a + b - 2q, a - k)`, zero for $`k > a`. -/
 theorem det_choose_hankel_sign {a b q : ℕ} (hqa : q ≤ a) (hqb : q ≤ b) :
     0 < (-1) ^ (q * (q + 1) / 2) *
       hankelDet (fun k ↦ if k ≤ a then ((a + b - 2 * q).choose (a - k) : ℤ) else 0) (q + 1) := by

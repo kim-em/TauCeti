@@ -9,60 +9,67 @@ public import TauCeti.Combinatorics.Hypergraph.Triadic.SingleColor
 import Mathlib.Data.Finset.Card
 import Mathlib.Data.Finset.Preimage
 import Mathlib.Combinatorics.SimpleGraph.Regularity.Equitabilise
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Induced counting needs top regularity
 
 The induced counting lemma
-(`Colored3Graph.abs_inducedCopyCount_sub_expectedInducedCount_le_of_topRegular`) predicts the
-labelled induced copies of a colored pattern from a coloring `H'` and a triadic complex `C`
-under four conditions: `H'` is close to the counted coloring, the polyads of `C` decompose the
-injective triples, the lower skeleton of `C` is regular, and `H'` is top-regular over most
-polyads of `C`. This file shows that the last condition cannot be dropped.
+({name (full := TauCeti.Colored3Graph.abs_inducedCopyCount_sub_expectedInducedCount_le_of_topRegular)}`Colored3Graph.abs_inducedCopyCount_sub_expectedInducedCount_le_of_topRegular`)
+predicts the labelled induced copies of a colored pattern from a coloring $`H'` and a triadic
+complex $`C` under four conditions: $`H'` is close to the counted coloring, the polyads of $`C`
+decompose the injective triples, the lower skeleton of $`C` is regular, and $`H'` is top-regular
+over most polyads of $`C`. This file shows that the last condition cannot be dropped.
 
-Let `X` meet every cell of a vertex partition `P` in exactly half of its vertices, and color a
-triple `true` when it lies in `X` (`Colored3Graph.clique X`). Over the complex with cells `P`, one
-pair color and all polyads (`TriadicComplex3.ofFinpartition P`), every relative density of `true`
-is at most `1 / 8` (`Colored3Graph.relativeDensity_clique_le`): a cell-preserving injection of
-`X` into its complement, applied to any subset of the three coordinates, turns the triples of a
-polyad inside `X` into eight disjoint families of triples of the same polyad.
-So the prediction for the pattern on `k` vertices with all triples `true` is at most
-`(|V|)_k / 8 ^ k.choose 3`, while the pattern has `(|X|)_k = (|V| / 2)_k` labelled induced
-copies. For four vertices the gap exceeds `|V| ^ 4 / 17` once `|V| ≥ 220`
-(`Colored3Graph.lt_inducedCopyCount_clique_sub_expectedInducedCount`).
+Let $`X` meet every cell of a vertex partition $`P` in exactly half of its vertices, and color a
+triple {name}`true` when it lies in $`X`
+({name (full := TauCeti.Colored3Graph.clique)}`Colored3Graph.clique` of $`X`). Over the complex with
+cells $`P`, one pair color and all polyads
+({name (full := TauCeti.TriadicComplex3.ofFinpartition)}`TriadicComplex3.ofFinpartition` of $`P`),
+every relative density of {name}`true` is at most $`1 / 8`
+({forward (full := TauCeti.Colored3Graph.relativeDensity_clique_le)}`Colored3Graph.relativeDensity_clique_le`):
+a cell-preserving injection of $`X` into its complement, applied to any subset of the three
+coordinates, turns the triples of a polyad inside $`X` into eight disjoint families of triples of
+the same polyad. So the prediction for the pattern on $`k` vertices with all triples {name}`true` is
+at most $`(|V|)_k / 8^{\binom{k}{3}}`, while the pattern has $`(|X|)_k = (|V| / 2)_k` labelled
+induced copies. For four vertices the gap exceeds $`|V|^4 / 17` once $`|V| \ge 220`
+({forward (full := TauCeti.Colored3Graph.lt_inducedCopyCount_clique_sub_expectedInducedCount)}`Colored3Graph.lt_inducedCopyCount_clique_sub_expectedInducedCount`).
 
 The coloring approximates itself, the polyads decompose the injective triples, and the lower
-skeleton is regular as soon as the cells are large. So at every `0 < ε ≤ 1 / 17`, over an
-equipartition into at least `diagonalControl3 4 ε` cells with a regular lower skeleton, the
-coloring fails to be top-regular over most polyads at the counting parameters, at every positive
-rank (`Colored3Graph.not_topRegularOverMostPolyads_clique`). Such configurations exist: cells of
-`2 m` vertices with `m` large make the lower skeleton regular
-(`Colored3Graph.exists_lt_abs_inducedCopyCount_sub_expectedInducedCount_clique`).
+skeleton is regular as soon as the cells are large. So at every $`0 < \varepsilon \le 1 / 17`, over
+an equipartition into at least {forward_lean (ns := TauCeti.Colored3Graph)}`diagonalControl3 4 ε`
+cells with a regular lower skeleton, the coloring fails to be top-regular over most polyads at the
+counting parameters, at every positive rank
+({forward (full := TauCeti.Colored3Graph.not_topRegularOverMostPolyads_clique)}`Colored3Graph.not_topRegularOverMostPolyads_clique`).
+Such configurations exist: cells of $`2 m` vertices with $`m` large make the lower skeleton regular
+({forward (full := TauCeti.Colored3Graph.exists_lt_abs_inducedCopyCount_sub_expectedInducedCount_clique)}`Colored3Graph.exists_lt_abs_inducedCopyCount_sub_expectedInducedCount_clique`).
 
 ## Main definitions
 
-* `TauCeti.Colored3Graph.clique`: the coloring marking the triples contained in a set.
+* {forward}`TauCeti.Colored3Graph.clique`: the coloring marking the triples contained in a set.
 
 ## Main results
 
-* `TauCeti.Colored3Graph.inducedCopyCount_clique_const`: the pattern with all triples `true` on
-  `k ≥ 3` vertices has `(|X|)_k` labelled induced copies.
-* `TauCeti.Colored3Graph.relativeDensity_clique_le`: relative densities below one eighth over a
-  single pair color.
-* `TauCeti.Colored3Graph.expectedInducedCount_clique_le`: the prediction is at most
-  `(|V|)_k / 8 ^ k.choose 3`.
-* `TauCeti.Colored3Graph.lt_inducedCopyCount_clique_sub_expectedInducedCount`: the counting
+* {forward}`TauCeti.Colored3Graph.inducedCopyCount_clique_const`: the pattern with all triples
+  {name}`true` on $`k \ge 3` vertices has $`(|X|)_k` labelled induced copies.
+* {forward}`TauCeti.Colored3Graph.relativeDensity_clique_le`: relative densities below one eighth
+  over a single pair color.
+* {forward}`TauCeti.Colored3Graph.expectedInducedCount_clique_le`: the prediction is at most
+  $`(|V|)_k / 8^{\binom{k}{3}}`.
+* {forward}`TauCeti.Colored3Graph.lt_inducedCopyCount_clique_sub_expectedInducedCount`: the counting
   estimate fails for the pattern on four vertices.
-* `TauCeti.Colored3Graph.not_topRegularOverMostPolyads_clique`: the coloring is not top-regular
-  over most polyads at the counting parameters, although the other conditions of the counting
-  lemma hold.
-* `TauCeti.Colored3Graph.exists_lt_abs_inducedCopyCount_sub_expectedInducedCount_clique`: for
-  every `0 < ε ≤ 1 / 17` there is a host with controlled cells and a regular lower skeleton on which
-  the counting estimate fails.
+* {forward}`TauCeti.Colored3Graph.not_topRegularOverMostPolyads_clique`: the coloring is not
+  top-regular over most polyads at the counting parameters, although the other conditions of the
+  counting lemma hold.
+* {forward}`TauCeti.Colored3Graph.exists_lt_abs_inducedCopyCount_sub_expectedInducedCount_clique`:
+  for every $`0 < \varepsilon \le 1 / 17` there is a host with controlled cells and a regular lower
+  skeleton on which the counting estimate fails.
 
 ## References
 
-* V. Rödl and M. Schacht, *Regular partitions of hypergraphs: counting lemmas*,
+* V. Rödl and M. Schacht, _Regular partitions of hypergraphs: counting lemmas_,
   Combin. Probab. Comput. 16 (2007).
 -/
 
@@ -78,8 +85,8 @@ variable {V : Type*} [DecidableEq V]
 
 namespace Colored3Graph
 
-/-- The coloring of the triples of `V` marking those contained in `X`: a triple has color `true`
-exactly when its three vertices lie in `X`. -/
+/-- The coloring of the triples of {lean}`V` marking those contained in {lean}`X`: a triple has
+color {name}`true` exactly when its three vertices lie in {lean}`X`. -/
 def clique (X : Finset V) : Colored3Graph Bool V :=
   ⟨fun s ↦ decide (s.val ⊆ X)⟩
 
@@ -88,8 +95,9 @@ theorem color_clique (X : Finset V) (s : Set.powersetCard V 3) :
     (clique X).color s = decide (s.val ⊆ X) :=
   (rfl)
 
-/-- For `k ≥ 3`, an injection is an induced copy of the pattern on `k` vertices with all triples
-`true` exactly when it maps into `X`, since every pattern vertex lies in a pattern triple. -/
+/-- For $`k \ge 3`, an injection is an induced copy of the pattern on {lean}`k` vertices with all
+triples {name}`true` exactly when it maps into {lean}`X`, since every pattern vertex lies in a
+pattern triple. -/
 private theorem isInducedCopy_clique_const_iff {X : Finset V} {k : ℕ} (hk : 3 ≤ k)
     (f : Fin (FiniteColored3Pattern.const k true).k ↪ V) :
     (clique X).IsInducedCopy (.const k true) f ↔ ∀ i, f i ∈ X := by
@@ -106,8 +114,8 @@ private theorem isInducedCopy_clique_const_iff {X : Finset V} {k : ℕ} (hk : 3 
 
 variable [Fintype V] {X : Finset V}
 
-/-- For `k ≥ 3`, the pattern on `k` vertices with all triples `true` has `(|X|)_k` labelled
-induced copies in `clique X`. -/
+/-- For $`k \ge 3`, the pattern on {lean}`k` vertices with all triples {name}`true` has $`(|X|)_k`
+labelled induced copies in {lean}`clique X`. -/
 theorem inducedCopyCount_clique_const {k : ℕ} (hk : 3 ≤ k) :
     (clique X).inducedCopyCount (.const k true) = (#X).descFactorial k := by
   classical
@@ -122,10 +130,11 @@ theorem inducedCopyCount_clique_const {k : ℕ} (hk : 3 ≤ k) :
 
 variable {P : Finpartition (univ : Finset V)}
 
-/-- If every cell of `P` meets `X` in at most half of its vertices, then over every polyad of the
-complex with cells `P` and one pair color, the triples of the support inside `X` make up at most
-an eighth of the support. Swapping any set of coordinates of such a triple into the complement of
-`X`, within its cell, gives eight disjoint copies of them inside the support. -/
+/-- If every cell of {lean}`P` meets {lean}`X` in at most half of its vertices, then over every
+polyad of the complex with cells {lean}`P` and one pair color, the triples of the support inside
+{lean}`X` make up at most an eighth of the support. Swapping any set of coordinates of such a triple
+into the complement of {lean}`X`, within its cell, gives eight disjoint copies of them inside the
+support. -/
 private theorem eight_mul_card_filter_mem_le (hX : ∀ A ∈ P.parts, 2 * #(A ∩ X) ≤ #A)
     (Q : Polyad3 (ofFinpartition P).skeleton) :
     8 * #{x ∈ Q.support | ∀ i, x.val i ∈ X} ≤ #Q.support := by
@@ -166,9 +175,9 @@ private theorem eight_mul_card_filter_mem_le (hX : ∀ A ∈ P.parts, 2 * #(A �
         exact Prod.ext (funext fun i ↦ (h i).1) (Subtype.ext (funext fun i ↦ (h i).2))
     _ = #Q.support := card_map _
 
-/-- **Relative densities below one eighth.** If every cell of `P` meets `X` in at most half of its
-vertices, then over every polyad of the complex with cells `P` and one pair color, the relative
-density of the triples inside `X` is at most `1 / 8`. -/
+/-- *Relative densities below one eighth.* If every cell of {lean}`P` meets {lean}`X` in at most
+half of its vertices, then over every polyad of the complex with cells {lean}`P` and one pair color,
+the relative density of the triples inside {lean}`X` is at most $`1 / 8`. -/
 theorem relativeDensity_clique_le (hX : ∀ A ∈ P.parts, 2 * #(A ∩ X) ≤ #A)
     (Q : Polyad3 (ofFinpartition P).skeleton) : (clique X).relativeDensity true Q ≤ 1 / 8 := by
   have hcolor (x : {x : Fin 3 → V // Injective x}) :
@@ -183,9 +192,9 @@ theorem relativeDensity_clique_le (hX : ∀ A ∈ P.parts, 2 * #(A ∩ X) ≤ #A
     have : (8 : ℚ) * #{x ∈ Q.support | ∀ i, x.val i ∈ X} ≤ #Q.support := by exact_mod_cast this
     linarith
 
-/-- If every cell of `P` meets `X` in at most half of its vertices, the prediction over the
-complex with cells `P` and one pair color for the pattern on `k` vertices with all triples `true`
-is at most `(|V|)_k / 8 ^ k.choose 3`. -/
+/-- If every cell of {lean}`P` meets {lean}`X` in at most half of its vertices, the prediction over
+the complex with cells {lean}`P` and one pair color for the pattern on {lean}`k` vertices with all
+triples {name}`true` is at most $`(|V|)_k / 8^{\binom{k}{3}}`. -/
 theorem expectedInducedCount_clique_le (hX : ∀ A ∈ P.parts, 2 * #(A ∩ X) ≤ #A) (k : ℕ) :
     (clique X).expectedInducedCount (ofFinpartition P) (.const k true) ≤
       (Fintype.card V).descFactorial k / 8 ^ k.choose 3 := by
@@ -195,10 +204,11 @@ theorem expectedInducedCount_clique_le (hX : ∀ A ∈ P.parts, 2 * #(A ∩ X) �
         (Rat.cast_le (K := ℝ)).2 (relativeDensity_clique_le hX Q)
   rwa [FiniteColored3Pattern.k_const, one_div_pow, one_div_mul_eq_div] at this
 
-/-- **The counting estimate fails without top regularity.** If `X` meets every cell of `P` in
-exactly half of its vertices and `|V| ≥ 220`, then for every `ε ≤ 1 / 17` the labelled induced
-copies in `clique X` of the pattern on four vertices with all triples `true` exceed the prediction
-over the complex with cells `P` and one pair color by more than `ε |V| ^ 4`. -/
+/-- *The counting estimate fails without top regularity.* If {lean}`X` meets every cell of {lean}`P`
+in exactly half of its vertices and $`|V| \ge 220`, then for every $`\varepsilon \le 1 / 17` the
+labelled induced copies in {lean}`clique X` of the pattern on four vertices with all triples
+{name}`true` exceed the prediction over the complex with cells {lean}`P` and one pair color by more
+than $`\varepsilon |V|^4`. -/
 theorem lt_inducedCopyCount_clique_sub_expectedInducedCount
     (hX : ∀ A ∈ P.parts, 2 * #(A ∩ X) = #A) (hV : 220 ≤ Fintype.card V) {ε : ℝ}
     (hε : ε ≤ 1 / 17) :
@@ -232,7 +242,8 @@ theorem lt_inducedCopyCount_clique_sub_expectedInducedCount
     mul_pos (mul_pos (by positivity : (0 : ℝ) < y) (by positivity : (0 : ℝ) < y))
       (by linarith : (0 : ℝ) < y - 106)]
 
-/-- For `0 < ε ≤ 1 / 17`, `diagonalControl3 4 ε ≥ 144 / ε ≥ 220`. -/
+/-- For $`0 < \varepsilon \le 1 / 17`,
+$`\operatorname{diagonalControl3}(4, \varepsilon) \ge 144 / \varepsilon \ge 220`. -/
 private theorem le_diagonalControl3_four {ε : ℝ} (hε : 0 < ε) (hε' : ε ≤ 1 / 17) :
     220 ≤ diagonalControl3 4 ε := by
   have h : (220 : ℝ) ≤ 24 * (Nat.choose 4 2 : ℕ) / ε := by
@@ -241,12 +252,13 @@ private theorem le_diagonalControl3_four {ε : ℝ} (hε : 0 < ε) (hε' : ε �
     linarith
   exact_mod_cast h.trans (le_diagonalControl3 4 ε)
 
-/-- **Induced counting needs top regularity.** Let `0 < ε ≤ 1 / 17`, let `P` be an equipartition
-into at least `diagonalControl3 4 ε` cells, and let `X` meet every cell in exactly half of its
-vertices. If the lower skeleton of the complex with cells `P` and one pair color is regular for
-the counting schedule, then `clique X` is not top-regular over most polyads of that complex at the
-counting parameters, at any positive rank. The other conditions of the induced counting lemma
-hold here: the coloring approximates itself and the polyads decompose the injective triples. -/
+/-- *Induced counting needs top regularity.* Let $`0 < \varepsilon \le 1 / 17`, let {lean}`P` be an
+equipartition into at least {lean}`diagonalControl3 4 ε` cells, and let {lean}`X` meet every cell in
+exactly half of its vertices. If the lower skeleton of the complex with cells {lean}`P` and one pair
+color is regular for the counting schedule, then {lean}`clique X` is not top-regular over most
+polyads of that complex at the counting parameters, at any positive rank. The other conditions of
+the induced counting lemma hold here: the coloring approximates itself and the polyads decompose the
+injective triples. -/
 theorem not_topRegularOverMostPolyads_clique (hP : P.IsEquipartition)
     (hX : ∀ A ∈ P.parts, 2 * #(A ∩ X) = #A) {ε : ℝ} (hε : 0 < ε) (hε' : ε ≤ 1 / 17)
     (ht : diagonalControl3 4 ε ≤ #P.parts)
@@ -270,13 +282,14 @@ theorem not_topRegularOverMostPolyads_clique (hP : P.IsEquipartition)
   linarith [le_abs_self ((clique X).inducedCopyCount (.const 4 true) -
     (clique X).expectedInducedCount (ofFinpartition P) (.const 4 true) : ℝ)]
 
-/-- **Top regularity cannot be dropped.** For `0 < ε ≤ 1 / 17` there are a host, an equipartition
-`P` into at least `diagonalControl3 4 ε` cells and a set `X` such that the lower skeleton of the
-complex with cells `P` and one pair color is regular for the counting schedule, while the labelled
-induced copies in `clique X` of the pattern on four vertices with all triples `true` differ from
-the prediction by more than `ε |V| ^ 4`. The coloring approximates itself and the polyads of that
-complex decompose the injective triples (`TriadicComplex3.isPolyadDecomposition_ofFinpartition`),
-so among the conditions of the induced counting lemma only top regularity fails. -/
+/-- *Top regularity cannot be dropped.* For $`0 < \varepsilon \le 1 / 17` there are a host, an
+equipartition $`P` into at least {lean}`diagonalControl3 4 ε` cells and a set $`X` such that the
+lower skeleton of the complex with cells $`P` and one pair color is regular for the counting
+schedule, while the labelled induced copies in $`\operatorname{clique}(X)` of the pattern on four
+vertices with all triples {name}`true` differ from the prediction by more than $`\varepsilon |V|^4`.
+The coloring approximates itself and the polyads of that complex decompose the injective triples
+({name}`TriadicComplex3.isPolyadDecomposition_ofFinpartition`), so among the conditions of the
+induced counting lemma only top regularity fails. -/
 theorem exists_lt_abs_inducedCopyCount_sub_expectedInducedCount_clique {ε : ℝ} (hε : 0 < ε)
     (hε' : ε ≤ 1 / 17) :
     ∃ (n : ℕ) (P : Finpartition (univ : Finset (Fin n))) (X : Finset (Fin n)),

@@ -11,12 +11,14 @@ public import TauCeti.Combinatorics.Network.MinimumCut.CutTree
 public import TauCeti.Combinatorics.SimpleGraph.Connectivity.PairCutCapacity
 import Mathlib.Tactic.Linarith
 
+set_option doc.verso true
+
 /-!
 # A symmetric submodular cut function not induced by pair capacities
 
-On four vertices, the function `S ↦ min |S| (4 - |S|)` is symmetric and submodular. Every two
-distinct vertices have minimum cut value one, so any tree with unit weights is flow-equivalent for
-this function. The unit-weight star is a cut tree, but the unit-weight path is not: deleting its
+On four vertices, the function $`S \mapsto \min |S| (4 - |S|)` is symmetric and submodular. Every
+two distinct vertices have minimum cut value one, so any tree with unit weights is flow-equivalent
+for this function. The unit-weight star is a cut tree, but the unit-weight path is not: deleting its
 middle edge leaves a side of value two.
 
 This function is not the cut-capacity function of weights on pairs of vertices, even if signed real
@@ -132,7 +134,7 @@ theorem isFlowEquivalentTree_pathGraph_balancedCut :
   isFlowEquivalentTree_balanced (isTree_pathGraph_add_one 3)
 
 /-- The unit-weight path is not a cut tree for the balanced cut function: deleting its middle edge
-leaves the side `{0, 1}`, of value two. -/
+leaves the side {lean}`({0, 1} : Finset (Fin 4))`, of value two. -/
 theorem not_isCutTree_pathGraph_balancedCut :
     ¬IsCutTree balancedCut (pathGraph 4) fun _ ↦ 1 := by
   intro hT

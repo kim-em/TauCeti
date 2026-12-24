@@ -6,26 +6,29 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Combinatorics.Graph.Connectivity.Flow.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Undirected flows on simple graphs
 
 This file specializes the weighted-multigraph max-flow/min-cut theorem to simple graphs with
 capacities indexed by unordered pairs of vertices.  The directed network is the bidirected arrow
-family of `Graph.ofSimpleGraph G`; no separate undirected flow type is introduced.
+family of {forward_lean}`Graph.ofSimpleGraph G`; no separate undirected flow type is introduced.
 
-The lower-layer bridge `SimpleGraph.edgeCutCapacity_eq_pairCutCapacity` identifies the multigraph
-cut capacity with `TauCeti.pairCutCapacity` when capacities vanish away from the graph. It lets weak
-duality, max-flow/min-cut, acyclic normalization, and additive-subgroup integrality be used directly
-with pair capacities.
+The lower-layer bridge {name}`SimpleGraph.edgeCutCapacity_eq_pairCutCapacity` identifies the
+multigraph cut capacity with {name}`TauCeti.pairCutCapacity` when capacities vanish away from the
+graph. It lets weak duality, max-flow/min-cut, acyclic normalization, and additive-subgroup
+integrality be used directly with pair capacities.
 
 ## Main results
 
-* `SimpleGraph.edgeCutCapacity_eq_pairCutCapacity`: the two cut-capacity interfaces agree.
-* `TauCeti.Flow.val_le_pairCutCapacity`: weak duality for simple-graph pair capacities.
-* `SimpleGraph.exists_flow_val_eq_pairCutCapacity_mem`: max-flow/min-cut with
+* {name}`SimpleGraph.edgeCutCapacity_eq_pairCutCapacity`: the two cut-capacity interfaces agree.
+* {forward}`TauCeti.Flow.val_le_pairCutCapacity`: weak duality for simple-graph pair capacities.
+* {forward}`SimpleGraph.exists_flow_val_eq_pairCutCapacity_mem`: max-flow/min-cut with
   additive-subgroup integrality.
-* `SimpleGraph.exists_flow_val_eq_pairCutCapacity`: max-flow/min-cut without an integrality
+* {forward}`SimpleGraph.exists_flow_val_eq_pairCutCapacity`: max-flow/min-cut without an integrality
   restriction.
 
 The formulation follows the pair-capacity statement shape proposed in Mathlib PR #34028, while
@@ -59,7 +62,7 @@ variable [Fintype V]
 variable [AddCommGroup K] [Preorder K] [AddLeftMono K]
 variable {c : Sym2 V → K} {s t : V}
 
-/-- **Weak duality for simple-graph pair capacities.** The value of a flow on the bidirected
+/-- *Weak duality for simple-graph pair capacities.* The value of a flow on the bidirected
 multigraph realization is at most the pair capacity of every cut separating its terminals.
 Capacities away from graph edges may be nonzero on the diagonal, which never crosses a cut. -/
 theorem val_le_pairCutCapacity
@@ -80,11 +83,11 @@ namespace SimpleGraph
 
 variable {V : Type u} {K : Type w} (G : SimpleGraph V)
 
-/-- **Undirected max-flow/min-cut for simple graphs, with integrality.** Let pair capacities be
-nonnegative on the edges and vanish away from the edges of `G`, except possibly on the diagonal.
-For distinct vertices, there is an acyclic flow on the bidirected multigraph realization whose
-value equals the pair capacity of a separating cut. If all edge capacities lie in an
-additive subgroup `A`, all arrow values of the flow can be chosen in `A` as well. -/
+/-- *Undirected max-flow/min-cut for simple graphs, with integrality.* Let pair capacities be
+nonnegative on the edges and vanish away from the edges of {lean}`G`, except possibly on the
+diagonal. For distinct vertices, there is an acyclic flow on the bidirected multigraph realization
+whose value equals the pair capacity of a separating cut. If all edge capacities lie in an additive
+subgroup {lean}`A`, all arrow values of the flow can be chosen in {lean}`A` as well. -/
 theorem exists_flow_val_eq_pairCutCapacity_mem [Fintype V]
     [AddCommGroup K] [LinearOrder K] [IsOrderedAddMonoid K]
     (c : Sym2 V → K) {s t : V} (hst : s ≠ t)
@@ -118,7 +121,7 @@ theorem exists_flow_val_eq_pairCutCapacity_mem [Fintype V]
     rw [toOfSimpleGraphFinset_map_val] at hcut
     exact hval.trans hcut
 
-/-- **Undirected max-flow/min-cut for simple graphs.** For pair capacities nonnegative on the
+/-- *Undirected max-flow/min-cut for simple graphs.* For pair capacities nonnegative on the
 edges and supported off the diagonal on those edges, distinct vertices admit an acyclic flow and a
 separating cut of equal value and pair capacity. -/
 theorem exists_flow_val_eq_pairCutCapacity [Fintype V]

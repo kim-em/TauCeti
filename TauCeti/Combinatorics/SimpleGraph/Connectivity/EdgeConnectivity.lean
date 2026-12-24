@@ -9,50 +9,63 @@ public import Mathlib.Combinatorics.SimpleGraph.Connectivity.EdgeConnectivity
 public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Subgraph
 public import Mathlib.Combinatorics.SimpleGraph.Finite
 public import TauCeti.Data.ENat.Lattice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The edge connectivity of a simple graph
 
-Mathlib's `SimpleGraph.IsEdgeReachable G k u v` says that `u` and `v` stay reachable after deleting
-any set of fewer than `k` edges, and `SimpleGraph.IsEdgeConnected G k` requires this for every pair.
-This file introduces the numerical invariants `G.edgeReachability u v` and `G.edgeConnectivity`,
-the suprema in `ℕ∞` of the natural thresholds at which the corresponding predicates hold, and
-bounds them by vertex degrees. As for multigraphs, a graph on at most one vertex has edge
-connectivity `⊤`. It also lifts walks and trails in `G` with `toSubgraph ≤ K` to reachability in
-edge-deleted subgraphs of `K.coe`, showing without finiteness assumptions that every closed trail
-(and in particular every cycle) traces a `2`-edge-connected subgraph.
+Mathlib's {forward_lean}`SimpleGraph.IsEdgeReachable G k u v` says that $`u` and $`v` stay reachable
+after deleting any set of fewer than $`k` edges, and {forward_lean}`SimpleGraph.IsEdgeConnected G k`
+requires this for every pair. This file introduces the numerical invariants
+{forward_lean}`SimpleGraph.edgeReachability G u v` and
+{forward_lean}`SimpleGraph.edgeConnectivity G`, the suprema in {lean}`ℕ∞` of the natural thresholds
+at which the corresponding predicates hold, and bounds them by vertex degrees. As for multigraphs, a
+graph on at most one vertex has edge connectivity {lean}`(⊤ : ℕ∞)`. It also lifts walks and trails
+in $`G` with {name}`SimpleGraph.Walk.toSubgraph` at most $`K` to reachability in edge-deleted
+subgraphs of $`K` viewed as a graph ({name}`SimpleGraph.Subgraph.coe`), showing without finiteness
+assumptions that every closed trail (and in particular every cycle) traces a $`2`-edge-connected
+subgraph.
 
 The supremum definitions and the degree bounds follow the proposal
 [mathlib4#42494](https://github.com/leanprover-community/mathlib4/pull/42494), and the invariants
-match `Graph.edgeReachability` and `Graph.edgeConnectivity` on `Graph.ofSimpleGraph`.
+match
+{name (scope := "TauCeti.Combinatorics.Graph.Connectivity.EdgeConnectivity")}`Graph.edgeReachability`
+and
+{name (scope := "TauCeti.Combinatorics.Graph.Connectivity.EdgeConnectivity")}`Graph.edgeConnectivity`
+on {name (scope := "Mathlib.Combinatorics.Graph.Simple")}`Graph.ofSimpleGraph`.
 
 ## Main definitions
 
-* `SimpleGraph.edgeReachability G u v`: the supremum in `ℕ∞` of the natural thresholds `k` at
-  which `u` and `v` are `k`-edge-reachable.
-* `SimpleGraph.edgeConnectivity G`: the supremum in `ℕ∞` of the natural thresholds `k` at which
-  `G` is `k`-edge-connected.
+* {forward_lean}`SimpleGraph.edgeReachability G u v`: the supremum in {lean}`ℕ∞` of the natural
+  thresholds $`k` at which $`u` and $`v` are $`k`-edge-reachable.
+* {forward_lean}`SimpleGraph.edgeConnectivity G`: the supremum in {lean}`ℕ∞` of the natural
+  thresholds $`k` at which $`G` is $`k`-edge-connected.
 
 ## Main results
 
-* `SimpleGraph.isEdgeReachable_iff_le_edgeReachability`: local edge reachability records exactly
-  the thresholds in `ℕ∞` at which two vertices are edge-reachable.
-* `SimpleGraph.isEdgeConnected_iff_le_edgeConnectivity`: the invariant records exactly the
-  thresholds in `ℕ∞` at which `G` is edge-connected.
-* `SimpleGraph.edgeConnectivity_eq_iInf_edgeReachability`: edge connectivity is the least local
-  edge reachability between any pair of vertices.
-* `SimpleGraph.edgeReachability_le_degree`: local edge reachability between distinct vertices is
-  at most the degree of either endpoint when that degree is finite.
-* `SimpleGraph.edgeConnectivity_le_degree`, `SimpleGraph.edgeConnectivity_le_minDegree`: on at
-  least two vertices, edge connectivity is at most every degree, hence at most the minimum degree.
-* `SimpleGraph.edgeConnectivity_eq_top_iff`: on a finite vertex type, edge connectivity is `⊤`
-  exactly when there is at most one vertex.
-* `SimpleGraph.Walk.reachable_deleteEdges_coe`,
-  `SimpleGraph.Walk.IsTrail.reachable_deleteEdges_coe_or_reachable_deleteEdges_coe`: lifting walks
-  and trails in `G` with `toSubgraph ≤ K` to reachability in edge-deleted subgraphs of `K.coe`.
-* `SimpleGraph.Walk.IsTrail.isEdgeConnected_two_toSubgraph`,
-  `SimpleGraph.Walk.IsCycle.isEdgeConnected_two_toSubgraph`: the subgraph traced by a closed trail
-  (in particular, a cycle) is `2`-edge-connected.
+* {forward}`SimpleGraph.isEdgeReachable_iff_le_edgeReachability`: local edge reachability records
+  exactly the thresholds in {lean}`ℕ∞` at which two vertices are edge-reachable.
+* {forward}`SimpleGraph.isEdgeConnected_iff_le_edgeConnectivity`: the invariant records exactly the
+  thresholds in {lean}`ℕ∞` at which $`G` is edge-connected.
+* {forward}`SimpleGraph.edgeConnectivity_eq_iInf_edgeReachability`: edge connectivity is the least
+  local edge reachability between any pair of vertices.
+* {forward}`SimpleGraph.edgeReachability_le_degree`: local edge reachability between distinct
+  vertices is at most the degree of either endpoint when that degree is finite.
+* {forward}`SimpleGraph.edgeConnectivity_le_degree`,
+  {forward}`SimpleGraph.edgeConnectivity_le_minDegree`: on at least two vertices, edge connectivity
+  is at most every degree, hence at most the minimum degree.
+* {forward}`SimpleGraph.edgeConnectivity_eq_top_iff`: on a finite vertex type, edge connectivity is
+  {lean}`(⊤ : ℕ∞)` exactly when there is at most one vertex.
+* {forward}`SimpleGraph.Walk.reachable_deleteEdges_coe`,
+  {forward}`SimpleGraph.Walk.IsTrail.reachable_deleteEdges_coe_or_reachable_deleteEdges_coe`:
+  lifting walks and trails in $`G` with {name}`SimpleGraph.Walk.toSubgraph` at most $`K` to
+  reachability in edge-deleted subgraphs of $`K` viewed as a graph
+  ({name}`SimpleGraph.Subgraph.coe`).
+* {forward}`SimpleGraph.Walk.IsTrail.isEdgeConnected_two_toSubgraph`,
+  {forward}`SimpleGraph.Walk.IsCycle.isEdgeConnected_two_toSubgraph`: the subgraph traced by a
+  closed trail (in particular, a cycle) is $`2`-edge-connected.
 -/
 
 public section
@@ -62,14 +75,14 @@ namespace SimpleGraph
 variable {V : Type*} {G H : SimpleGraph V} {k : ℕ∞}
 
 variable (G) in
-/-- The local edge reachability of two vertices: the supremum in `ℕ∞` of the natural thresholds
-`k` at which they are `k`-edge-reachable. -/
+/-- The local edge reachability of two vertices: the supremum in {lean}`ℕ∞` of the natural
+thresholds $`k` at which they are $`k`-edge-reachable. -/
 noncomputable def edgeReachability (u v : V) : ℕ∞ :=
   ⨆ (k : ℕ) (_ : G.IsEdgeReachable k u v), (k : ℕ∞)
 
 variable (G) in
-/-- The edge connectivity of a simple graph: the supremum in `ℕ∞` of the natural thresholds `k` at
-which it is `k`-edge-connected. It is `⊤` when there is at most one vertex. -/
+/-- The edge connectivity of a simple graph: the supremum in {lean}`ℕ∞` of the natural thresholds
+$`k` at which it is $`k`-edge-connected. It is {lean}`(⊤ : ℕ∞)` when there is at most one vertex. -/
 noncomputable def edgeConnectivity : ℕ∞ :=
   ⨆ (k : ℕ) (_ : G.IsEdgeConnected k), (k : ℕ∞)
 
@@ -108,8 +121,8 @@ theorem isEdgeReachable_iff_le_edgeReachability {u v : V} :
   | top => simp [isEdgeReachable_top_iff_forall_nat, hnat, ENat.eq_top_iff_forall_ge]
   | coe n => exact hnat n
 
-/-- Local edge reachability is at most `k` exactly when every reachable natural threshold is at
-most `k`. -/
+/-- Local edge reachability is at most {lean}`k` exactly when every reachable natural threshold is
+at most {lean}`k`. -/
 theorem edgeReachability_le_iff {u v : V} :
     G.edgeReachability u v ≤ k ↔ ∀ n : ℕ, G.IsEdgeReachable n u v → (n : ℕ∞) ≤ k := by
   refine ⟨fun h n hn ↦ (isEdgeReachable_iff_le_edgeReachability.mp hn).trans h, fun h ↦ ?_⟩
@@ -179,7 +192,7 @@ theorem edgeConnectivity_le_edgeReachability (u v : V) :
   rw [edgeConnectivity_eq_iInf_edgeReachability]
   exact iInf_le_of_le u (iInf_le_of_le v le_rfl)
 
-/-- A graph on at most one vertex has edge connectivity `⊤`. -/
+/-- A graph on at most one vertex has edge connectivity {lean}`(⊤ : ℕ∞)`. -/
 @[simp]
 theorem edgeConnectivity_eq_top_of_subsingleton [Subsingleton V] : G.edgeConnectivity = ⊤ :=
   top_le_iff.1 (isEdgeConnected_iff_le_edgeConnectivity.1 .of_subsingleton)
@@ -193,8 +206,9 @@ theorem edgeReachability_le_degree {u v : V} (huv : u ≠ v) [Fintype (G.neighbo
   ENat.forall_natCast_le_iff_le.mp fun _ hk ↦
     ((isEdgeReachable_iff_le_edgeReachability.mpr hk).le_degree huv)
 
-/-- When `u` has finite degree, the local edge reachability from `u` is `⊤` exactly at `u`
-itself. In particular, on a finite or locally finite graph it is `⊤` exactly on the diagonal. -/
+/-- When {lean}`u` has finite degree, the local edge reachability from {lean}`u` is {lean}`(⊤ : ℕ∞)`
+exactly at {lean}`u` itself. In particular, on a finite or locally finite graph it is
+{lean}`(⊤ : ℕ∞)` exactly on the diagonal. -/
 @[simp]
 theorem edgeReachability_eq_top_iff {u v : V} [Finite (G.neighborSet u)] :
     G.edgeReachability u v = ⊤ ↔ u = v := by
@@ -210,8 +224,8 @@ theorem edgeConnectivity_le_degree [Nontrivial V] (u : V) [Fintype (G.neighborSe
     G.edgeConnectivity ≤ G.degree u :=
   (isEdgeConnected_iff_le_edgeConnectivity.2 le_rfl).le_degree
 
-/-- On a finite vertex type with at least two vertices, a `k`-edge-connected graph has minimum
-degree at least `k`. -/
+/-- On a finite vertex type with at least two vertices, a {lean}`k`-edge-connected graph has minimum
+degree at least {lean}`k`. -/
 theorem IsEdgeConnected.le_minDegree [Fintype V] [DecidableRel G.Adj] [Nontrivial V]
     (h : G.IsEdgeConnected k) : k ≤ G.minDegree := by
   obtain ⟨u, hu⟩ := G.exists_minimal_degree_vertex
@@ -224,7 +238,8 @@ theorem edgeConnectivity_le_minDegree [Fintype V] [DecidableRel G.Adj] [Nontrivi
     G.edgeConnectivity ≤ G.minDegree :=
   (isEdgeConnected_iff_le_edgeConnectivity.2 le_rfl).le_minDegree
 
-/-- On a finite vertex type, edge connectivity is `⊤` exactly when there is at most one vertex. -/
+/-- On a finite vertex type, edge connectivity is {lean}`(⊤ : ℕ∞)` exactly when there is at most one
+vertex. -/
 theorem edgeConnectivity_eq_top_iff [Finite V] : G.edgeConnectivity = ⊤ ↔ Subsingleton V := by
   refine ⟨fun h ↦ ?_, fun _ ↦ edgeConnectivity_eq_top_of_subsingleton⟩
   by_contra hV
@@ -258,8 +273,9 @@ theorem IsBridge.induce {u v : V} (hb : G.IsBridge s(u, v)) {C : Set V} (hu : u 
 
 /-! ### Subgraph walks and cycle connectivity -/
 
-/-- If a walk `p` in `G` has `p.toSubgraph ≤ K` and uses none of the underlying edges of
-`s : Set (Sym2 K.verts)`, then its endpoints are reachable in `K.coe.deleteEdges s`. -/
+/-- If a walk {lean}`p` in {lean}`G` has {lean}`p.toSubgraph ≤ K` and uses none of the underlying
+edges of {lean}`s : Set (Sym2 K.verts)`, then its endpoints are reachable in
+{lean}`K.coe.deleteEdges s`. -/
 theorem Walk.reachable_deleteEdges_coe {K : G.Subgraph} {s : Set (Sym2 K.verts)} {u v : V}
     (p : G.Walk u v) (hpK : p.toSubgraph ≤ K) (hps : ∀ e ∈ s, e.map Subtype.val ∉ p.edges) :
     (K.coe.deleteEdges s).Reachable ⟨u, hpK.1 p.start_mem_verts_toSubgraph⟩
@@ -280,8 +296,9 @@ theorem Walk.reachable_deleteEdges_coe {K : G.Subgraph} {s : Set (Sym2 K.verts)}
     _ = p.edges := congrArg Walk.edges p.map_mapToSubgraph_hom
   exact hedges ▸ List.mem_map_of_mem he
 
-/-- Along a trail `p : G.Walk u v` with `p.toSubgraph ≤ K`, deleting any single edge `f` of `K.coe`
-leaves every vertex on `p` reachable from `u` or from `v` in `K.coe.deleteEdges {f}`. -/
+/-- Along a trail {lean}`p : G.Walk u v` with {lean}`p.toSubgraph ≤ K`, deleting any single edge
+{lean}`f` of {lean}`K.coe` leaves every vertex on {lean}`p` reachable from {lean}`u` or from
+{lean}`v` in {lean}`K.coe.deleteEdges {f}`. -/
 theorem Walk.IsTrail.reachable_deleteEdges_coe_or_reachable_deleteEdges_coe {K : G.Subgraph}
     {u v : V} {p : G.Walk u v} (hp : p.IsTrail) (hpK : p.toSubgraph ≤ K) (f : Sym2 K.verts)
     {w : V} (hw : w ∈ p.support) :
@@ -303,7 +320,7 @@ theorem Walk.IsTrail.reachable_deleteEdges_coe_or_reachable_deleteEdges_coe {K :
     exact Or.inr (p₂.reachable_deleteEdges_coe hp₂K (Set.forall_mem_singleton.mpr hf₂))
   · exact Or.inl (p₁.reachable_deleteEdges_coe hp₁K (Set.forall_mem_singleton.mpr hf₁)).symm
 
-/-- The subgraph traced by any closed trail in a simple graph is `2`-edge-connected, with no
+/-- The subgraph traced by any closed trail in a simple graph is $`2`-edge-connected, with no
 finiteness assumption. -/
 theorem Walk.IsTrail.isEdgeConnected_two_toSubgraph {u : V} {c : G.Walk u u} (hc : c.IsTrail) :
     c.toSubgraph.coe.IsEdgeConnected 2 := by
@@ -320,7 +337,7 @@ theorem Walk.IsTrail.isEdgeConnected_two_toSubgraph {u : V} {c : G.Walk u u} (hc
       exact h
   exact hra.trans hrb.symm
 
-/-- The subgraph traced by any cycle in a simple graph is `2`-edge-connected, with no finiteness
+/-- The subgraph traced by any cycle in a simple graph is $`2`-edge-connected, with no finiteness
 assumption. -/
 theorem Walk.IsCycle.isEdgeConnected_two_toSubgraph {u : V} {c : G.Walk u u} (hc : c.IsCycle) :
     c.toSubgraph.coe.IsEdgeConnected 2 :=

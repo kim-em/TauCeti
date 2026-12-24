@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Algebra.BigOperators.Finset.Option
 public import TauCeti.Combinatorics.Network.Hoffman
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Interval excess as bounded circulation
@@ -16,20 +19,23 @@ fresh vertex. Giving that arrow the original vertex's excess turns an interval-e
 into a circulation; its bounds are precisely the bounds on vertex excess. Restriction to the
 original arrows is the inverse. Negative bounds, parallel arrows and loops are allowed.
 
-`ExcessIntervalFlow.circulationEquiv` preserves every original arrow value. Conservation at the
-fresh vertex follows from `sum_excessAt`, including when the original vertex type is empty.
+{forward (full := TauCeti.ExcessIntervalFlow.circulationEquiv)}`ExcessIntervalFlow.circulationEquiv`
+preserves every original arrow value. Conservation at the fresh vertex follows from
+{name (full := TauCeti.sum_excessAt)}`sum_excessAt`, including when the original vertex type is
+empty.
 
-Hoffman's theorem on the enlarged network gives the feasibility criterion: for ordered bounds,
-an assignment with excess between `a` and `b` exists exactly when every vertex set `S` satisfies
-`a(S) ≤ cutBound lo hi Sᶜ` and `-cutBound lo hi S ≤ b(S)`. A vertex set violating one of these
-inequalities certifies infeasibility, and bounds in an additive subgroup give a solution in that
-subgroup. The totals `a(V) ≤ 0 ≤ b(V)`, and the same inequalities on every weakly connected
-component, are necessary but not sufficient. Equal endpoints recover prescribed excess.
+Hoffman's theorem on the enlarged network gives the feasibility criterion: for ordered bounds, an
+assignment with excess between $`a` and $`b` exists exactly when every vertex set $`S` satisfies
+$`a(S) \le \operatorname{cutBound}(lo, hi, S^c)` and
+$`-\operatorname{cutBound}(lo, hi, S) \le b(S)`. A vertex set violating one of these inequalities
+certifies infeasibility, and bounds in an additive subgroup give a solution in that subgroup. The
+totals $`a(V) \le 0 \le b(V)`, and the same inequalities on every weakly connected component, are
+necessary but not sufficient. Equal endpoints recover prescribed excess.
 
 ## References
 
-* D. P. Bertsekas, *Linear Network Optimization*, Section 1.1.3 and Exercises 2.4–2.6.
-* D. Gale, *A theorem on flows in networks*, Pacific J. Math. 7 (1957), 1073–1082.
+* D. P. Bertsekas, _Linear Network Optimization_, Section 1.1.3 and Exercises 2.4–2.6.
+* D. Gale, _A theorem on flows in networks_, Pacific J. Math. 7 (1957), 1073–1082.
 -/
 
 public section
@@ -42,9 +48,9 @@ open Finset
 
 variable {V : Type u} {Q : V → V → Type v} {K : Type w}
 
-/-- The original arrows between vertices `some v`, with one arrow from each `some v` to the
-fresh vertex `none` and no arrows leaving `none`. The family is exposed to identify its indexed
-arrow carriers with the original carriers. -/
+/-- The original arrows between vertices {forward_lean}`some v`, with one arrow from each
+{forward_lean}`some v` to the fresh vertex {name}`none` and no arrows leaving {name}`none`. The
+family is exposed to identify its indexed arrow carriers with the original carriers. -/
 @[expose] def IntervalExcessHom (Q : V → V → Type v) : Option V → Option V → Type v
   | some x, some y => Q x y
   | some _, none => PUnit
@@ -61,7 +67,7 @@ namespace IntervalExcessHom
 /-- An original arrow in the enlarged network. -/
 def original {x y : V} (e : Q x y) : IntervalExcessHom Q (some x) (some y) := e
 
-/-- The auxiliary arrow from `some v` to `none`. -/
+/-- The auxiliary arrow from {lean}`some v` to {name}`none`. -/
 def auxiliary (v : V) : IntervalExcessHom Q (some v) none := PUnit.unit
 
 instance instSubsingletonAuxiliary (v : V) :
@@ -86,7 +92,7 @@ theorem forall_iff {P : ∀ ⦃x y⦄, IntervalExcessHom Q x y → Prop} :
 
 end IntervalExcessHom
 
-/-- Extend an original assignment by giving the auxiliary arrow at `v` the value `c v`.
+/-- Extend an original assignment by giving the auxiliary arrow at $`v` the value $`c(v)`.
 This also extends lower and upper bounds. -/
 def intervalExcessExtend (f : Assignment Q K) (c : V → K) :
     Assignment (IntervalExcessHom Q) K
@@ -136,7 +142,7 @@ theorem intervalExcessExtend_mem_Icc [Preorder K] (f lo hi : Assignment Q K) (c 
 
 namespace Network
 
-/-- Enlarge a bounded network by one fresh vertex and auxiliary arrows with bounds `[a v, b v]`.
+/-- Enlarge a bounded network by one fresh vertex and auxiliary arrows with bounds $`[a(v), b(v)]`.
 The dependent arrow family is reducible so callers can use the same original and auxiliary
 arrows in the bundled and unbundled presentations. -/
 @[expose, reducible] def intervalExcess [LE K] (N : Network K V) (a b : V → K)
@@ -177,8 +183,8 @@ private theorem IntervalExcessHom.sum_auxiliary [AddCommMonoid K]
     (g : IntervalExcessHom Q (some v) none → K) : ∑ e, g e = g (auxiliary v) :=
   Fintype.sum_subsingleton g _
 
-/-- Arrow sums in the enlarged network: the original arrows contribute their original arrow sum,
-and when `T` contains the fresh vertex, the auxiliary arrow at each original vertex of `S`
+/-- Arrow sums in the enlarged network: the original arrows contribute their original arrow sum, and
+when {lean}`T` contains the fresh vertex, the auxiliary arrow at each original vertex of {lean}`S`
 contributes its value. -/
 theorem arrowSum_intervalExcessExtend [∀ x y, Fintype (Q x y)] [AddCommMonoid K]
     [DecidableEq V] (f : Assignment Q K) (c : V → K) (S T : Finset (Option V)) :
@@ -305,7 +311,7 @@ end Necessary
 variable [LinearOrder K] [IsOrderedAddMonoid K] [DecidableEq V]
 variable {lo hi : Assignment Q K} {a b : V → K}
 
-/-- **Integrality of interval-excess feasibility.** If the arrow and vertex bounds lie in an
+/-- *Integrality of interval-excess feasibility.* If the arrow and vertex bounds lie in an
 additive subgroup and every vertex set satisfies both cut inequalities, then some assignment with
 values in that subgroup has excess within the vertex bounds. -/
 theorem exists_mem_of_forall_cutBound (hlo : lo ≤ hi) (hab : a ≤ b)
@@ -336,10 +342,10 @@ theorem exists_mem_of_forall_cutBound (hlo : lo ≤ hi) (hab : a ≤ b)
   exact ⟨(circulationEquiv lo hi a b).symm ⟨g, hg, funext ((isCirculation_iff g).1 hgc)⟩,
     fun _ _ e ↦ hgH _⟩
 
-/-- **Interval-excess feasibility.** For ordered arrow and vertex bounds, an assignment with
-excess between `a` and `b` exists exactly when, for every vertex set `S`, the lower vertex bounds
-on `S` are at most the cut bound of `Sᶜ` and the upper vertex bounds on `S` are at least minus
-the cut bound of `S`. -/
+/-- *Interval-excess feasibility.* For ordered arrow and vertex bounds, an assignment with excess
+between {lean}`a` and {lean}`b` exists exactly when, for every vertex set $`S`, the lower vertex
+bounds on $`S` are at most the cut bound of $`S^c` and the upper vertex bounds on $`S` are at least
+minus the cut bound of $`S`. -/
 theorem nonempty_iff (hlo : lo ≤ hi) (hab : a ≤ b) :
     Nonempty (ExcessIntervalFlow lo hi a b) ↔
       (∀ S : Finset V, ∑ v ∈ S, a v ≤ cutBound lo hi Sᶜ) ∧
@@ -383,8 +389,9 @@ end ExcessIntervalFlow
 variable [LinearOrder K] [IsOrderedAddMonoid K] [DecidableEq V]
 variable {lo hi : Assignment Q K} {b : V → K}
 
-/-- The interval criterion at equal endpoints characterizes prescribed excess. Taking `S = univ`
-in both families recovers the balance condition of `ExcessFlow.nonempty_iff`. -/
+/-- The interval criterion at equal endpoints characterizes prescribed excess. Taking $`S` equal to
+{name}`Finset.univ` in both families recovers the balance condition of
+{name}`ExcessFlow.nonempty_iff`. -/
 theorem ExcessFlow.nonempty_iff_forall_cutBound (hlo : lo ≤ hi) :
     Nonempty (ExcessFlow lo hi b) ↔
       (∀ S : Finset V, ∑ v ∈ S, b v ≤ cutBound lo hi Sᶜ) ∧

@@ -11,6 +11,8 @@ public import Mathlib.Algebra.Order.Floor.Ring
 public import Mathlib.Data.Rat.Floor
 public import TauCeti.Combinatorics.Network.Hoffman
 
+set_option doc.verso true
+
 /-!
 # Rounding assignments with integral excess
 
@@ -26,7 +28,7 @@ one.
 
 ## References
 
-* D. P. Bertsekas, *Linear Network Optimization*, Section 1.1.3 and Exercises 2.4--2.6.
+* D. P. Bertsekas, _Linear Network Optimization_, Section 1.1.3 and Exercises 2.4--2.6.
 -/
 
 public section

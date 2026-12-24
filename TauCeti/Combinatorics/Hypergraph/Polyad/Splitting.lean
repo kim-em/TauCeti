@@ -22,36 +22,39 @@ set_option doc.verso true
 /-!
 # Quasirandom splitting of triple colors
 
-A labelling `f : Set.powersetCard V 3 → ι` of the triples splits every color $`c` of a coloring $`H`
-into the colors $`(c, i)`, for $`i : \iota`; this is
+A labelling $`f : \binom{V}{3} \to \iota` of the triples (a function on {name}`Set.powersetCard`)
+splits every color $`c` of a coloring $`H` into the colors $`(c, i)`, for $`i : \iota`; this is
 {name (full := TauCeti.Colored3Graph.split)}`Colored3Graph.split`, defined in
 {module}`TauCeti.Combinatorics.Hypergraph.Colored.Basic`. This file shows that some splitting is
 quasirandom on every subpolyad of every polyad over a lower skeleton with large vertex cells: on a
 subpolyad $`Q` of a polyad $`P`, each color $`(c, i)` occupies a $`1 / |\iota|` share of the triples
-of color $`c`, up to an error `δ |P.c₀| |P.c₁| |P.c₂|`
+of color $`c`, up to an error $`\delta` times the product $`|c_0| |c_1| |c_2|` of the sizes of the
+cells $`c_0`, $`c_1`, $`c_2` of $`P`
 ({forward (full := TauCeti.Colored3Graph.exists_split_abs_card_sub_le)}`Colored3Graph.exists_split_abs_card_sub_le`).
 The cells of a polyad may coincide.
 
 The proof is an averaging argument over all labellings of the triples. The deviation of the
 indicator of $`(c, i)` from a $`1 / |\iota|` share of the indicator of $`c` has mean zero at every
 triple, independently over the triples. Its octahedral sum on three cells, a weighted count of the
-octahedra `{x, x'} × {y, y'} × {z, z'}`, therefore averages to the contribution of the degenerate
-octahedra, those in which one of $`x'`, $`y'` and $`z'` lies in `{x, y, z}`; there are at most
-$`9 (|A| |B| |C|)^2 / N` of them on cells of size at least $`N`. Some labelling achieves at most the
-average of the normalized octahedral sums over all cell triples and colors, and three applications
-of the Cauchy–Schwarz inequality turn a small octahedral sum into a small discrepancy on every set
-of triples cut out by three pair relations ({name}`Finset.sum_sum_sum_mul_pow_eight_le`), in
-particular on every subpolyad. No probability theory is used.
+octahedra $`\{x, x'\} \times \{y, y'\} \times \{z, z'\}`, therefore averages to the contribution of
+the degenerate octahedra, those in which one of $`x'`, $`y'` and $`z'` lies in $`\{x, y, z\}`; there
+are at most $`9 (|A| |B| |C|)^2 / N` of them on cells of size at least $`N`. Some labelling achieves
+at most the average of the normalized octahedral sums over all cell triples and colors, and three
+applications of the Cauchy–Schwarz inequality turn a small octahedral sum into a small discrepancy
+on every set of triples cut out by three pair relations
+({name}`Finset.sum_sum_sum_mul_pow_eight_le`), in particular on every subpolyad. No probability
+theory is used.
 
 Splitting preserves top regularity: if $`H` is $`(\delta, 1)`-top-regular over $`P` and the
 splitting is quasirandom on the subpolyads of $`P` at scale $`\delta^2 / 2` relative to the support
-of $`P`, then `H.split f` is $`(2 \delta, 1)`-top-regular over $`P`
+of $`P`, then the coloring {name (full := TauCeti.Colored3Graph.split)}`Colored3Graph.split` of $`H`
+by $`f` is $`(2 \delta, 1)`-top-regular over $`P`
 ({forward (full := TauCeti.Colored3Graph.IsTopRegularOverPolyad.split)}`Colored3Graph.IsTopRegularOverPolyad.split`).
 Since the discrepancy is measured against the cell volume, this applies to polyads whose support
 fills a fixed proportion $`\gamma` of their cell volume
 ({forward (full := TauCeti.Colored3Graph.exists_split_isTopRegularOverPolyad)}`Colored3Graph.exists_split_isTopRegularOverPolyad`);
 rank-one regularity then amplifies to every rank
-(`Colored3Graph.IsTopRegularOverPolyad.of_rank_one`).
+({name (scope := "TauCeti.Combinatorics.Hypergraph.Polyad.Rank")}`TauCeti.Colored3Graph.IsTopRegularOverPolyad.of_rank_one`).
 
 A regular approximation of a coloring of the triples has to move relative densities of top colors
 over fine polyads to prescribed values without destroying regularity. Quasirandom splittings supply
@@ -120,13 +123,13 @@ variable [DecidableEq κ] [Fintype ι] [DecidableEq ι] [DecidableEq V] (H : Col
   (c : κ) (i : ι)
 
 /-- The deviation of the split color $`(c, i)` under the labelling {lean}`f` at the vertex set
-`{x, y, z}`, and zero unless the three vertices are distinct. -/
+$`\{x, y, z\}`, and zero unless the three vertices are distinct. -/
 private noncomputable def tripleDev (f : Set.powersetCard V 3 → ι) (x y z : V) : ℝ :=
   if h : #({x, y, z} : Finset V) = 3 then
     Fintype.labelDev (H.color (Set.powersetCard.ofCard h) = c) i (f (Set.powersetCard.ofCard h))
   else 0
 
-/-- The deviation at `{x, y, z}` does not see the label of any other triple. -/
+/-- The deviation at $`\{x, y, z\}` does not see the label of any other triple. -/
 private theorem tripleDev_update_of_ne (f : Set.powersetCard V 3 → ι) (e : Set.powersetCard V 3)
     (v : ι) {x y z : V} (h : ({x, y, z} : Finset V) ≠ e.val) :
     tripleDev H c i (Function.update f e v) x y z = tripleDev H c i f x y z := by
@@ -136,14 +139,14 @@ private theorem tripleDev_update_of_ne (f : Set.powersetCard V 3 → ι) (e : Se
     exact fun he ↦ h (by rw [← he, Set.powersetCard.val_ofCard])
   · simp only [tripleDev, h₃, ↓reduceDIte]
 
-/-- The product of the deviations at the four triples of `{x} × {y, y'} × {z, z'}`, one face of
-an octahedron. -/
+/-- The product of the deviations at the four triples of $`\{x\} \times \{y, y'\} \times \{z, z'\}`,
+one face of an octahedron. -/
 private noncomputable def octFace (f : Set.powersetCard V 3 → ι) (x y z y' z' : V) : ℝ :=
   tripleDev H c i f x y z * tripleDev H c i f x y z' * tripleDev H c i f x y' z *
     tripleDev H c i f x y' z'
 
 /-- The product of the deviations at the eight triples of the octahedron
-`{x, x'} × {y, y'} × {z, z'}`. -/
+$`\{x, x'\} \times \{y, y'\} \times \{z, z'\}`. -/
 private noncomputable def octTerm (f : Set.powersetCard V 3 → ι) (x y z x' y' z' : V) : ℝ :=
   octFace H c i f x y z y' z' * octFace H c i f x' y z y' z'
 
@@ -166,7 +169,7 @@ private theorem abs_tripleDev_le_one (f : Set.powersetCard V 3 → ι) (x y z : 
 variable [Nonempty ι] [Fintype V]
 
 /-- One octahedron $`(x, x') \times (y, y') \times (z, z')` contributes nothing on average unless
-one of {lean}`x'`, {lean}`y'` and {lean}`z'` lies in `{x, y, z}`. -/
+one of {lean}`x'`, {lean}`y'` and {lean}`z'` lies in $`\{x, y, z\}`. -/
 private theorem sum_octahedron_eq_zero {x y z x' y' z' : V}
     (hx : x' ∉ ({x, y, z} : Finset V)) (hy : y' ∉ ({x, y, z} : Finset V))
     (hz : z' ∉ ({x, y, z} : Finset V)) :
@@ -445,8 +448,8 @@ variable [Fintype V]
 cells, each of size at least {lean}`N`. If $`9 t^3 |\kappa| |\iota| \le \delta^8 N`, then some
 labelling $`f` of the triples by {lean}`ι` splits every color $`c` of {lean}`H` evenly on every
 subpolyad $`Q` of every polyad $`P` over {lean}`S`: the number of triples of $`Q` of split color
-$`(c, i)` is within `δ |P.c₀| |P.c₁| |P.c₂|` of $`1 / |\iota|` times the number of triples of color
-$`c`. -/
+$`(c, i)` is within $`\delta |P.c_0| |P.c_1| |P.c_2|` of $`1 / |\iota|` times the number of
+triples of color $`c`. -/
 theorem exists_split_abs_card_sub_le [Fintype κ] (H : Colored3Graph κ V) {κ₂ : Type*}
     (S : PairSkeleton3 κ₂ V) {N : ℕ} {δ : ℝ} (hδ : 0 ≤ δ)
     (hN : ∀ A ∈ S.vertexPart.parts, N ≤ #A)
@@ -523,10 +526,10 @@ variable (H S) in
 cells, each of size at least {lean}`N`, where
 $`9 t^3 |\kappa| |\iota| \le (\gamma \delta^2 / 2)^8 N`. Then some labelling of the triples by
 {lean}`ι` has the following property on every polyad $`P` over {lean}`S` whose support fills at
-least a {lean}`γ`-proportion of its cell volume `|P.c₀| |P.c₁| |P.c₂|`: each split color $`(c, i)`
-has relative density over $`P` within $`\delta^2 / 2` of $`1 / |\iota|` times that of $`c`, and if
-{lean}`H` is $`(\delta, 1)`-top-regular over $`P`, then the split coloring is
-$`(2 \delta, 1)`-top-regular over $`P`. -/
+least a {lean}`γ`-proportion of its cell volume $`|c_0| |c_1| |c_2|`, the product of the sizes of
+its cells $`c_0`, $`c_1`, $`c_2`: each split color $`(c, i)` has relative density over $`P` within
+$`\delta^2 / 2` of $`1 / |\iota|` times that of $`c`, and if {lean}`H` is $`(\delta, 1)`-top-regular
+over $`P`, then the split coloring is $`(2 \delta, 1)`-top-regular over $`P`. -/
 theorem exists_split_isTopRegularOverPolyad [Fintype κ] {N : ℕ} {γ : ℝ} (hγ : 0 ≤ γ)
     (hN : ∀ A ∈ S.vertexPart.parts, N ≤ #A)
     (h : 9 * #S.vertexPart.parts ^ 3 * Fintype.card κ * Fintype.card ι ≤

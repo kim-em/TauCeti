@@ -10,44 +10,53 @@ public import Mathlib.Combinatorics.Matroid.Rank.ENat
 import Mathlib.Data.ENat.BigOperators
 import Mathlib.Data.Set.Card.Arithmetic
 import TauCeti.Combinatorics.Matroid.Union
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Packing and covering with bases of matroids
 
-Let `M : ι → Matroid α` be a family of matroids on one type, indexed by a finite type. This file
-derives two theorems of Edmonds from the matroid union theorem
-(`Matroid.exists_iUnion_indep_encard_eq`).
+Let $`M : \iota \to \operatorname{Matroid}(\alpha)` be a family of matroids on one type, indexed by
+a finite type. This file derives two theorems of Edmonds from the matroid union theorem
+({name}`Matroid.exists_iUnion_indep_encard_eq`).
 
-* *Covering.* A set `X` of finite rank in every `M i` is a union of sets `I i` independent in
-  `M i` if and only if `T.encard ≤ ∑ i, (M i).eRk T` for every `T ⊆ X`.
-* *Packing.* If every `M i` has finite rank, there are pairwise disjoint sets `B i`, with `B i` a
-  base of `M i`, if and only if
-  `∑ i, (M i).eRank ≤ ∑ i, (M i).eRk T + ((⋃ i, (M i).E) \ T).encard` for every set `T`.
+* _Covering._ A set $`X` of finite rank in every $`M(i)` is a union of sets $`I(i)` independent in
+  $`M(i)` if and only if $`\operatorname{encard}(T) \le \sum_i \operatorname{eRk}(M(i), T)` for
+  every $`T \subseteq X`.
+* _Packing._ If every $`M(i)` has finite rank, there are pairwise disjoint sets $`B(i)`, with
+  $`B(i)` a base of $`M(i)`, if and only if
+  $`\sum_i \operatorname{eRank}(M(i)) \le \sum_i \operatorname{eRk}(M(i), T) + \operatorname{encard}\left(\left(\bigcup_i E(M(i))\right) \setminus T\right)`
+  for every set $`T`.
 
-For the constant family these say when the ground set `M.E` of one matroid is covered by `k`
-independent sets, namely when `T.encard ≤ k * M.eRk T` for every `T ⊆ M.E`, and when `M` has `k`
-pairwise disjoint bases, namely when `k * M.eRank ≤ k * M.eRk T + (M.E \ T).encard` for every `T`.
+For the constant family these say when the ground set $`E(M)` of one matroid is covered by $`k`
+independent sets, namely when $`\operatorname{encard}(T) \le k \cdot \operatorname{eRk}(M, T)` for
+every $`T \subseteq E(M)`, and when $`M` has $`k` pairwise disjoint bases, namely when
+$`k \cdot \operatorname{eRank}(M) \le k \cdot \operatorname{eRk}(M, T) + \operatorname{encard}(E(M) \setminus T)`
+for every $`T`.
 
-Finite rank is needed in both. Let `M` be the matroid on `ℕ` whose bases are the complements of
-the one-element sets. Finite sets are independent in `M` and infinite sets have infinite rank, so
-both inequalities hold for every `T` and every `k ≥ 1`. But `ℕ` is not independent, so the covering
-statement fails for `k = 1`, and no two bases are disjoint, so the packing statement fails for
-`k = 2`.
+Finite rank is needed in both. Let $`M` be the matroid on $`\mathbb{N}` whose bases are the
+complements of the one-element sets. Finite sets are independent in $`M` and infinite sets have
+infinite rank, so both inequalities hold for every $`T` and every $`k \ge 1`. But $`\mathbb{N}` is
+not independent, so the covering statement fails for $`k = 1`, and no two bases are disjoint, so the
+packing statement fails for $`k = 2`.
 
 ## Main declarations
 
-* `Matroid.exists_indep_iUnion_eq_iff`: covering a set by independent sets of a family.
-* `Matroid.exists_iUnion_indep_eq_ground_iff`: covering the ground set by `k` independent sets.
-* `Matroid.exists_isBase_pairwise_disjoint_iff`: pairwise disjoint bases of a family.
-* `Matroid.exists_pairwise_disjoint_isBase_iff`: `k` pairwise disjoint bases of one matroid.
+* {forward}`Matroid.exists_indep_iUnion_eq_iff`: covering a set by independent sets of a family.
+* {forward}`Matroid.exists_iUnion_indep_eq_ground_iff`: covering the ground set by $`k` independent
+  sets.
+* {forward}`Matroid.exists_isBase_pairwise_disjoint_iff`: pairwise disjoint bases of a family.
+* {forward}`Matroid.exists_pairwise_disjoint_isBase_iff`: $`k` pairwise disjoint bases of one
+  matroid.
 
 ## References
 
-* J. Edmonds, *Minimum partition of a matroid into independent subsets*, J. Res. Nat. Bur.
+* J. Edmonds, _Minimum partition of a matroid into independent subsets_, J. Res. Nat. Bur.
   Standards Sect. B 69B (1965), 67–72.
-* J. Edmonds, *Lehman's switching game and a theorem of Tutte and Nash-Williams*, J. Res. Nat.
+* J. Edmonds, _Lehman's switching game and a theorem of Tutte and Nash-Williams_, J. Res. Nat.
   Bur. Standards Sect. B 69B (1965), 73–77.
-* A. Schrijver, *A Course in Combinatorial Optimization*, Exercises 10.28 and 10.31.
+* A. Schrijver, _A Course in Combinatorial Optimization_, Exercises 10.28 and 10.31.
 -/
 
 public section
@@ -59,9 +68,9 @@ namespace Matroid
 
 variable {α ι : Type*}
 
-/-- **Edmonds' covering theorem** for a family of matroids. A set `X` that has finite rank in each
-matroid `M i`, for instance a finite set, is the union of sets `I i` independent in `M i` if and
-only if every `T ⊆ X` has at most `∑ i, (M i).eRk T` elements. -/
+/-- *Edmonds' covering theorem* for a family of matroids. A set {lean}`X` that has finite rank in
+each matroid $`M(i)`, for instance a finite set, is the union of sets $`I(i)` independent in $`M(i)`
+if and only if every $`T \subseteq X` has at most $`\sum_i \operatorname{eRk}(M(i), T)` elements. -/
 theorem exists_indep_iUnion_eq_iff [Fintype ι] {M : ι → Matroid α} {X : Set α}
     (hX : ∀ i, (M i).IsRkFinite X) :
     (∃ I : ι → Set α, (∀ i, (M i).Indep (I i)) ∧ ⋃ i, I i = X) ↔
@@ -81,16 +90,18 @@ theorem exists_indep_iUnion_eq_iff [Fintype ι] {M : ι → Matroid α} {X : Set
     gcongr
     exact h T hT
 
-/-- **Edmonds' covering theorem.** The ground set of a matroid `M` of finite rank is the union of
-`k` independent sets if and only if every subset `T` of it has at most `k * M.eRk T` elements. -/
+/-- *Edmonds' covering theorem.* The ground set of a matroid {lean}`M` of finite rank is the union
+of {lean}`k` independent sets if and only if every subset $`T` of it has at most
+$`k \cdot \operatorname{eRk}(M, T)` elements. -/
 theorem exists_iUnion_indep_eq_ground_iff (M : Matroid α) [M.RankFinite] (k : ℕ) :
     (∃ I : Fin k → Set α, (∀ i, M.Indep (I i)) ∧ ⋃ i, I i = M.E) ↔
       ∀ T ⊆ M.E, T.encard ≤ k * M.eRk T := by
   simpa using exists_indep_iUnion_eq_iff (M := fun _ : Fin k ↦ M) fun _ ↦ M.isRkFinite_ground
 
-/-- **Edmonds' packing theorem** for a family of matroids. Matroids `M i` of finite rank have
+/-- *Edmonds' packing theorem* for a family of matroids. Matroids $`M(i)` of finite rank have
 pairwise disjoint bases if and only if the sum of their ranks is at most
-`∑ i, (M i).eRk T + ((⋃ i, (M i).E) \ T).encard` for every set `T`. -/
+$`\sum_i \operatorname{eRk}(M(i), T) + \operatorname{encard}\left(\left(\bigcup_i E(M(i))\right) \setminus T\right)`
+for every set $`T`. -/
 theorem exists_isBase_pairwise_disjoint_iff [Fintype ι] (M : ι → Matroid α)
     [∀ i, (M i).RankFinite] :
     (∃ B : ι → Set α, (∀ i, (M i).IsBase (B i)) ∧ Pairwise (Disjoint on B)) ↔
@@ -118,8 +129,10 @@ theorem exists_isBase_pairwise_disjoint_iff [Fintype ι] (M : ι → Matroid α)
     rw [(hI i).1.eRk_eq_encard, ← ENat.add_le_add_iff_right hrest]
     exact hsum.trans (by gcongr with j; exact (hI j).1.encard_le_eRank)
 
-/-- **Edmonds' packing theorem.** A matroid `M` of finite rank has `k` pairwise disjoint bases if
-and only if `k * M.eRank ≤ k * M.eRk T + (M.E \ T).encard` for every set `T`. -/
+/-- *Edmonds' packing theorem.* A matroid {lean}`M` of finite rank has {lean}`k` pairwise disjoint
+bases if and only if
+$`k \cdot \operatorname{eRank}(M) \le k \cdot \operatorname{eRk}(M, T) + \operatorname{encard}(E(M) \setminus T)`
+for every set $`T`. -/
 theorem exists_pairwise_disjoint_isBase_iff (M : Matroid α) [M.RankFinite] (k : ℕ) :
     (∃ B : Fin k → Set α, (∀ i, M.IsBase (B i)) ∧ Pairwise (Disjoint on B)) ↔
       ∀ T : Set α, k * M.eRank ≤ k * M.eRk T + (M.E \ T).encard := by

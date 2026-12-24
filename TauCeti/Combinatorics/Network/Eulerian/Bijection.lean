@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Combinatorics.Network.Eulerian.Ordered
 import Mathlib.Data.Fintype.List
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The last-exit bijection
@@ -16,18 +19,18 @@ the vertices other than its initial vertex form an arborescence toward that vert
 Conversely, in a finite balanced arrow family, local orders with this property reconstruct
 the circuit uniquely.
 
-`TauCeti.LastExitOrders` bundles the local orders and their parent arborescence. Its
+{forward}`TauCeti.LastExitOrders` bundles the local orders and their parent arborescence. Its
 extensionality theorem uses only the orders: the parents are determined by the targets of
 the final departures. Parallel arrows retain their identities, and loops are allowed in
 the orders but cannot be nonroot last exits.
 
-`TauCeti.ArrowWalk.eulerianCircuitEquivLastExitOrders` is the resulting bijection when every
-nonroot vertex has an outgoing arrow. Its restriction
-`TauCeti.ArrowWalk.eulerianCircuitHeadEquivLastExitOrders` prescribes the first arrow by
-prescribing the first departure at the root. These are the combinatorial correspondences
-underlying the BEST enumeration of Eulerian circuits.
+{forward}`TauCeti.ArrowWalk.eulerianCircuitEquivLastExitOrders` is the resulting bijection when
+every nonroot vertex has an outgoing arrow. Its restriction
+{forward}`TauCeti.ArrowWalk.eulerianCircuitHeadEquivLastExitOrders` prescribes the first arrow by
+prescribing the first departure at the root. These are the combinatorial correspondences underlying
+the BEST enumeration of Eulerian circuits.
 
-The construction follows R. P. Stanley, *Topics in Algebraic Combinatorics*, author's draft
+The construction follows R. P. Stanley, _Topics in Algebraic Combinatorics_, author's draft
 of 1 February 2013, proof of Theorem 10.2, pp. 191–192, using the last-exit and reconstruction
 theorems in the imported modules.
 -/
@@ -132,8 +135,8 @@ theorem IsEulerianCircuit.lastExitOrders_orders {c : ArrowWalk Q s s}
 
 variable [Fintype V] [∀ u v, Fintype (Q u v)]
 
-/-- The last-exit bijection for a finite balanced arrow family: Eulerian circuits at `s`
-correspond to departure orders whose nonroot last departures form an arborescence toward `s`.
+/-- The last-exit bijection for a finite balanced arrow family: Eulerian circuits at {lean}`s`
+correspond to departure orders whose nonroot last departures form an arborescence toward {lean}`s`.
 Every nonroot vertex must have an outgoing arrow, so no isolated vertex is lost. -/
 noncomputable def eulerianCircuitEquivLastExitOrders
     (hbal : ∀ x, inDegree Q x = outDegree Q x)

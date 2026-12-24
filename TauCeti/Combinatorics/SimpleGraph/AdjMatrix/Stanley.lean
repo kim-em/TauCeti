@@ -9,39 +9,45 @@ public import TauCeti.Combinatorics.SimpleGraph.AdjMatrix.Eigenvalues
 import Mathlib.Algebra.Order.Chebyshev
 import Mathlib.Combinatorics.SimpleGraph.DegreeSum
 import TauCeti.Combinatorics.SimpleGraph.AdjMatrix.PerronFrobenius
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stanley's bound on the largest adjacency eigenvalue
 
-Let `G` be a finite simple graph on a nonempty vertex type, with `m` edges and largest adjacency
-eigenvalue `θ₁ = SimpleGraph.largestEigenvalue G`. Stanley's bound is
-`θ₁ ≤ (√(8m + 1) - 1) / 2`, with equality exactly when the edges of `G` form a complete graph on
-some set `s` of vertices (the other vertices are isolated; `s` can be empty).
+Let $`G` be a finite simple graph on a nonempty vertex type, with $`m` edges and largest adjacency
+eigenvalue $`\theta_1` = {forward_lean (ns := SimpleGraph)}`SimpleGraph.largestEigenvalue G`.
+Stanley's bound is $`\theta_1 \le (\sqrt{8m + 1} - 1) / 2`, with equality exactly when the edges of
+$`G` form a complete graph on some set $`s` of vertices (the other vertices are isolated; $`s` can
+be empty).
 
 ## Main statements
 
-* `SimpleGraph.largestEigenvalue_sq_add_largestEigenvalue_le_two_mul_card_edgeFinset`:
-  `θ₁² + θ₁ ≤ 2m`.
-* `SimpleGraph.largestEigenvalue_sq_add_largestEigenvalue_eq_two_mul_card_edgeFinset_iff`:
-  `θ₁² + θ₁ = 2m` if and only if `G` is a complete graph on some `s : Finset V` together with
-  isolated vertices.
-* `SimpleGraph.largestEigenvalue_le_stanley`: `θ₁ ≤ (√(8m + 1) - 1) / 2`, with equality if and
-  only if `G` is a complete graph on some `s : Finset V` together with isolated vertices.
+* {forward}`SimpleGraph.largestEigenvalue_sq_add_largestEigenvalue_le_two_mul_card_edgeFinset`:
+  $`\theta_1^2 + \theta_1 \le 2m`.
+* {forward}`SimpleGraph.largestEigenvalue_sq_add_largestEigenvalue_eq_two_mul_card_edgeFinset_iff`:
+  $`\theta_1^2 + \theta_1 = 2m` if and only if $`G` is a complete graph on some $`s` (a finite set
+  of vertices) together with isolated vertices.
+* {forward}`SimpleGraph.largestEigenvalue_le_stanley`: $`\theta_1 \le (\sqrt{8m + 1} - 1) / 2`, with
+  equality if and only if $`G` is a complete graph on some $`s` (a finite set of vertices) together
+  with isolated vertices.
 
 ## Implementation notes
 
-Take an eigenvector `x` for `θ₁`. Cauchy-Schwarz over the neighbourhood of each vertex `i` gives
-`θ₁² x_i² ≤ d(i) ∑_{j ∼ i} x_j² ≤ d(i) (∑_j x_j² - x_i²)`. The sum over `i` is
-`θ₁² ∑ x_j² ≤ 2m ∑ x_j² - ∑ d(i) x_i²`, and `∑ d(i) x_i² = θ₁ ∑ x_j² + xᵀ L x` with the
-Laplacian `L`. As `xᵀ L x ≥ 0`, this gives `θ₁² + θ₁ ≤ 2m`, which is the bound. In the case of
-equality, the two error terms vanish: `x` is constant on each edge, and each vertex of positive
-degree is adjacent to each other vertex where `x` is not zero.
+Take an eigenvector $`x` for $`\theta_1`. Cauchy-Schwarz over the neighbourhood of each vertex $`i`
+gives $`\theta_1^2 x_i^2 \le d(i) \sum_{j \sim i} x_j^2 \le d(i) (\sum_j x_j^2 - x_i^2)`. The sum
+over $`i` is $`\theta_1^2 \sum_j x_j^2 \le 2m \sum_j x_j^2 - \sum_i d(i) x_i^2`, and
+$`\sum_i d(i) x_i^2 = \theta_1 \sum_j x_j^2 + x^T L x` with the Laplacian $`L`. As $`x^T L x \ge 0`,
+this gives $`\theta_1^2 + \theta_1 \le 2m`, which is the bound. In the case of equality, the two
+error terms vanish: $`x` is constant on each edge, and each vertex of positive degree is adjacent to
+each other vertex where $`x` is not zero.
 
 ## References
 
-* [CRS] D. Cvetković, P. Rowlinson, S. Simić, *An Introduction to the Theory of Graph Spectra*,
+* \[CRS\] D. Cvetković, P. Rowlinson, S. Simić, _An Introduction to the Theory of Graph Spectra_,
   Remark 8.1.27, p. 241.
-* [St] Z. Stanić, *Inequalities for Graph Eigenvalues*, Corollary 2.21, p. 45.
+* \[St\] Z. Stanić, _Inequalities for Graph Eigenvalues_, Corollary 2.21, p. 45.
 -/
 
 public section
@@ -52,9 +58,9 @@ namespace SimpleGraph
 
 variable {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]
 
-/-- Cauchy-Schwarz over the neighbourhood of `i`: if `A x = μ x`, then
-`μ² x_i² + d(i) ∑_{j ∉ N[i]} x_j² ≤ d(i) (∑_j x_j² - x_i²)`, where `N[i]` is the closed
-neighbourhood of `i`. -/
+/-- Cauchy-Schwarz over the neighbourhood of {lean}`i`: if $`A x = \mu x`, then
+$`\mu^2 x_i^2 + d(i) \sum_{j \notin N[i]} x_j^2 \le d(i) (\sum_j x_j^2 - x_i^2)`, where $`N[i]` is
+the closed neighbourhood of {lean}`i`. -/
 private theorem sq_mul_sq_add_degree_mul_le {μ : ℝ} {x : V → ℝ}
     (hx : G.adjMatrix ℝ *ᵥ x = μ • x) (i : V) :
     μ ^ 2 * x i ^ 2 + G.degree i * ∑ j ∈ (insert i (G.neighborFinset i))ᶜ, x j ^ 2 ≤
@@ -69,13 +75,13 @@ private theorem sq_mul_sq_add_degree_mul_le {μ : ℝ} {x : V → ℝ}
   linarith
 
 omit [DecidableEq V] in
-/-- The degree sum `∑ d(i) = 2m`, cast to `ℝ`. -/
+/-- The degree sum $`\sum_i d(i) = 2m`, cast to $`\mathbb{R}`. -/
 private theorem sum_degree_cast_eq : ∑ i, (G.degree i : ℝ) = 2 * #G.edgeFinset := by
   exact_mod_cast G.sum_degrees_eq_twice_card_edges
 
-/-- Stanley's inequality with its two error terms: if `A x = μ x`, then
-`(μ² + μ) ∑ x_j² + xᵀ L x + ∑_i d(i) ∑_{j ∉ N[i]} x_j² ≤ 2m ∑ x_j²`, where `L` is the Laplacian
-and `N[i]` is the closed neighbourhood of `i`. -/
+/-- Stanley's inequality with its two error terms: if $`A x = \mu x`, then
+$`(\mu^2 + \mu) \sum_j x_j^2 + x^T L x + \sum_i d(i) \sum_{j \notin N[i]} x_j^2 \le 2m \sum_j x_j^2`,
+where $`L` is the Laplacian and $`N[i]` is the closed neighbourhood of $`i`. -/
 private theorem sq_add_mul_sum_sq_add_le {μ : ℝ} {x : V → ℝ}
     (hx : G.adjMatrix ℝ *ᵥ x = μ • x) :
     (μ ^ 2 + μ) * ∑ j, x j ^ 2 + (toLinearMap₂' ℝ (G.lapMatrix ℝ) x x +
@@ -92,9 +98,11 @@ private theorem sq_add_mul_sum_sq_add_le {μ : ℝ} {x : V → ℝ}
   rw [hq]
   linarith
 
-/-- On a nonempty vertex type, some nonzero vector `v` satisfies Stanley's inequality for `θ₁`
-with two nonnegative error terms: `0 ≤ vᵀ L v`, `0 ≤ ∑_i d(i) ∑_{j ∉ N[i]} v_j²` and
-`(θ₁² + θ₁) ∑ v_j² + vᵀ L v + ∑_i d(i) ∑_{j ∉ N[i]} v_j² ≤ 2m ∑ v_j²`. -/
+/-- On a nonempty vertex type, some nonzero vector $`v` satisfies Stanley's inequality for
+$`\theta_1` with two nonnegative error terms: $`0 \le v^T L v`,
+$`0 \le \sum_i d(i) \sum_{j \notin N[i]} v_j^2` and
+$`(\theta_1^2 + \theta_1) \sum_j v_j^2 + v^T L v + \sum_i d(i) \sum_{j \notin N[i]} v_j^2 \le 2m \sum_j v_j^2`.
+-/
 private theorem exists_ne_zero_sq_add_mul_sum_sq_add_le [Nonempty V] :
     ∃ v : V → ℝ, v ≠ 0 ∧ 0 ≤ toLinearMap₂' ℝ (G.lapMatrix ℝ) v v ∧
       0 ≤ ∑ i, (G.degree i : ℝ) * ∑ j ∈ (insert i (G.neighborFinset i))ᶜ, v j ^ 2 ∧
@@ -107,8 +115,8 @@ private theorem exists_ne_zero_sq_add_mul_sum_sq_add_le [Nonempty V] :
   rw [lapMatrix_toLinearMap₂']
   positivity
 
-/-- On a nonempty vertex type with `m` edges, the largest adjacency eigenvalue satisfies
-`θ₁² + θ₁ ≤ 2m`. -/
+/-- On a nonempty vertex type with $`m` edges, the largest adjacency eigenvalue satisfies
+$`\theta_1^2 + \theta_1 \le 2m`. -/
 theorem largestEigenvalue_sq_add_largestEigenvalue_le_two_mul_card_edgeFinset [Nonempty V] :
     G.largestEigenvalue ^ 2 + G.largestEigenvalue ≤ 2 * #G.edgeFinset := by
   obtain ⟨v, hv0, hq, hR, hkey⟩ := G.exists_ne_zero_sq_add_mul_sum_sq_add_le
@@ -117,8 +125,8 @@ theorem largestEigenvalue_sq_add_largestEigenvalue_le_two_mul_card_edgeFinset [N
     ⟨j, mem_univ j, (sq_nonneg _).lt_of_ne (pow_ne_zero 2 hj).symm⟩
   exact le_of_mul_le_mul_right (by linarith) hS
 
-/-- If `θ₁² + θ₁ = 2m`, the edges of `G` form a complete graph on some set `s` of vertices,
-and each vertex outside `s` is isolated. -/
+/-- If $`\theta_1^2 + \theta_1 = 2m`, the edges of {lean}`G` form a complete graph on some set $`s`
+of vertices, and each vertex outside $`s` is isolated. -/
 private theorem exists_adj_iff_of_sq_add_largestEigenvalue_eq [Nonempty V]
     (h : G.largestEigenvalue ^ 2 + G.largestEigenvalue = 2 * #G.edgeFinset) :
     ∃ s : Finset V, ∀ x y, G.Adj x y ↔ x ≠ y ∧ x ∈ s ∧ y ∈ s := by
@@ -150,7 +158,8 @@ private theorem exists_adj_iff_of_sq_add_largestEigenvalue_eq [Nonempty V]
     by_contra hab
     exact hpos b hb (hzero a ha b hne.symm hab)
 
-/-- If the edges of `G` form a complete graph on `s`, then `2m ≤ θ₁² + θ₁`. -/
+/-- If the edges of {lean}`G` form a complete graph on {lean}`s`, then
+$`2m \le \theta_1^2 + \theta_1`. -/
 private theorem two_mul_card_edgeFinset_le_of_adj_iff [Nonempty V] {s : Finset V}
     (hs : ∀ x y, G.Adj x y ↔ x ≠ y ∧ x ∈ s ∧ y ∈ s) :
     2 * (#G.edgeFinset : ℝ) ≤ G.largestEigenvalue ^ 2 + G.largestEigenvalue := by
@@ -191,8 +200,9 @@ private theorem two_mul_card_edgeFinset_le_of_adj_iff [Nonempty V] {s : Finset V
     -- `θ₁² + θ₁ - (k - 1) k = (θ₁ - (k - 1)) (θ₁ + k)`
     nlinarith [mul_nonneg (sub_nonneg.2 hk) (add_nonneg h0 (by positivity : (0 : ℝ) ≤ #s))]
 
-/-- On a nonempty vertex type with `m` edges, `θ₁² + θ₁ = 2m` if and only if, for some set `s`
-of vertices, `G` is the complete graph on `s` and each vertex outside `s` is isolated. -/
+/-- On a nonempty vertex type with $`m` edges, $`\theta_1^2 + \theta_1 = 2m` if and only if, for
+some set $`s` of vertices, {lean}`G` is the complete graph on $`s` and each vertex outside $`s` is
+isolated. -/
 theorem largestEigenvalue_sq_add_largestEigenvalue_eq_two_mul_card_edgeFinset_iff [Nonempty V] :
     G.largestEigenvalue ^ 2 + G.largestEigenvalue = 2 * #G.edgeFinset ↔
       ∃ s : Finset V, ∀ x y, G.Adj x y ↔ x ≠ y ∧ x ∈ s ∧ y ∈ s :=
@@ -200,9 +210,10 @@ theorem largestEigenvalue_sq_add_largestEigenvalue_eq_two_mul_card_edgeFinset_if
     (G.largestEigenvalue_sq_add_largestEigenvalue_le_two_mul_card_edgeFinset).antisymm
       (G.two_mul_card_edgeFinset_le_of_adj_iff hs)⟩
 
-/-- **Stanley's bound.** Let `G` have `m` edges and largest adjacency eigenvalue `θ₁`. Then
-`θ₁ ≤ (√(8m+1) - 1)/2`. Equality holds if and only if, for some set `s` of vertices, `G` is the
-complete graph on `s` and each vertex outside `s` is isolated (`s = ∅` gives the edgeless graph). -/
+/-- *Stanley's bound.* Let {lean}`G` have $`m` edges and largest adjacency eigenvalue $`\theta_1`.
+Then $`\theta_1 \le (\sqrt{8m+1} - 1)/2`. Equality holds if and only if, for some set $`s` of
+vertices, {lean}`G` is the complete graph on $`s` and each vertex outside $`s` is isolated
+($`s = \emptyset` gives the edgeless graph). -/
 theorem largestEigenvalue_le_stanley [Nonempty V] :
     largestEigenvalue G ≤ (√(8 * G.edgeFinset.card + 1) - 1) / 2 ∧
       (largestEigenvalue G = (√(8 * G.edgeFinset.card + 1) - 1) / 2 ↔

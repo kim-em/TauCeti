@@ -10,38 +10,44 @@ public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 public import Mathlib.Analysis.SpecialFunctions.Sqrt
 public import Mathlib.Combinatorics.SetFamily.LYM
 import TauCeti.Data.Nat.Choose.Central
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Erdős–Littlewood–Offord inequality
 
-Let `v : ι → R` take values in a linearly ordered additive commutative group and have `n`
-coordinates, each of absolute value at least `r`. For every `x`, at most `n.choose (n / 2)` of
-the `2 ^ n` sign vectors `ε : ι → ℤˣ` put the signed sum `∑ i, εᵢ vᵢ` within distance less than
-`r` of `x`. Erdős's proof records, for each sign vector, the coordinates where `εᵢ vᵢ` is
-positive. Strictly enlarging this set increases the signed sum by at least `r + r`, so the
-recorded sets of the sign vectors near `x` form an antichain, and Sperner's theorem bounds their
-number.
+Let $`v : \iota \to R` take values in a linearly ordered additive commutative group and have $`n`
+coordinates, each of absolute value at least $`r`. For every $`x`, at most
+{forward_lean (ns := TauCeti)}`(n : ℕ).choose (n / 2)` of the $`2^n` sign vectors
+$`\varepsilon : \iota \to \mathbb{Z}^x` put the signed sum $`\sum_i \varepsilon_i v_i` within
+distance less than $`r` of $`x`. Erdős's proof records, for each sign vector, the coordinates where
+$`\varepsilon_i v_i` is positive. Strictly enlarging this set increases the signed sum by at least
+$`r + r`, so the recorded sets of the sign vectors near $`x` form an antichain, and Sperner's
+theorem bounds their number.
 
-If only the coordinates in `J` are known to be large, fixing the other signs reduces to the
-first case. At most `2 ^ (n - #J) * (#J).choose (#J / 2)` sign vectors then put the sum near `x`,
-a proportion of at most `1 / √(#J + 1)`. This is the anti-concentration input of the
-singularity and least-singular-value estimates for random sign matrices.
+If only the coordinates in $`J` are known to be large, fixing the other signs reduces to the first
+case. At most
+{forward_lean (ns := TauCeti)}`2 ^ (n - Finset.card (J : Finset ι)) * (Finset.card J).choose (Finset.card J / 2)`
+sign vectors then put the sum near $`x`, a proportion of at most $`1 / \sqrt{\#J + 1}`. This is the
+anti-concentration input of the singularity and least-singular-value estimates for random sign
+matrices.
 
-Signs are elements of `ℤˣ`, as in the Rademacher sums of
-`TauCeti.Analysis.Normed.Module.RademacherSum.Basic`.
+Signs are elements of $`\mathbb{Z}^x`, as in the Rademacher sums of
+{module -checked}`TauCeti.Analysis.Normed.Module.RademacherSum.Basic`.
 
 ## Main declarations
 
-* `TauCeti.card_filter_abs_sum_units_smul_sub_lt_le_choose`: Erdős's bound.
-* `TauCeti.card_filter_abs_sum_units_smul_sub_lt_le_two_pow_mul_choose`: the bound when only
-  the coordinates in `J` are large.
-* `TauCeti.card_filter_abs_sum_units_smul_sub_lt_div_two_pow_le_one_div_sqrt`: the proportion
-  of sign vectors putting the sum near `x` is at most `1 / √(#J + 1)`.
+* {forward}`TauCeti.card_filter_abs_sum_units_smul_sub_lt_le_choose`: Erdős's bound.
+* {forward}`TauCeti.card_filter_abs_sum_units_smul_sub_lt_le_two_pow_mul_choose`: the bound when
+  only the coordinates in $`J` are large.
+* {forward}`TauCeti.card_filter_abs_sum_units_smul_sub_lt_div_two_pow_le_one_div_sqrt`: the
+  proportion of sign vectors putting the sum near $`x` is at most $`1 / \sqrt{\#J + 1}`.
 
 ## References
 
-* P. Erdős, *On a lemma of Littlewood and Offord*, Bull. Amer. Math. Soc. 51 (1945), 898–902.
-* T. Tao, *Topics in Random Matrix Theory*, Graduate Studies in Mathematics 132, Amer. Math.
+* P. Erdős, _On a lemma of Littlewood and Offord_, Bull. Amer. Math. Soc. 51 (1945), 898–902.
+* T. Tao, _Topics in Random Matrix Theory_, Graduate Studies in Mathematics 132, Amer. Math.
   Soc. (2012), §2.7.
 -/
 
@@ -54,9 +60,11 @@ namespace TauCeti
 variable {ι R : Type*} [Fintype ι] [DecidableEq ι] [AddCommGroup R] [LinearOrder R]
   [IsOrderedAddMonoid R]
 
-/-- **Erdős–Littlewood–Offord inequality.** If every coordinate of `v` has absolute value at
-least `r`, then for every `x` at most `n.choose (n / 2)` sign vectors `ε : ι → ℤˣ` put
-`∑ i, ε i • v i` within distance less than `r` of `x`, where `n` is the cardinality of `ι`. -/
+/-- *Erdős–Littlewood–Offord inequality.* If every coordinate of {lean}`v` has absolute value at
+least {lean}`r`, then for every {lean}`x` at most
+{forward_lean (ns := TauCeti)}`(n : ℕ).choose (n / 2)` sign vectors
+$`\varepsilon : \iota \to \mathbb{Z}^x` put $`\sum_i \varepsilon_i \cdot v_i` within distance less
+than {lean}`r` of {lean}`x`, where $`n` is the cardinality of {lean}`ι`. -/
 theorem card_filter_abs_sum_units_smul_sub_lt_le_choose {v : ι → R} {r : R}
     (hv : ∀ i, r ≤ |v i|) (x : R) :
     #{ε : ι → ℤˣ | |∑ i, ε i • v i - x| < r} ≤ (Fintype.card ι).choose (Fintype.card ι / 2) := by
@@ -94,10 +102,11 @@ theorem card_filter_abs_sum_units_smul_sub_lt_le_choose {v : ι → R} {r : R}
   rw [sub_sub_sub_cancel_right, sub_neg_eq_add] at hlt
   exact hgap.not_gt hlt
 
-/-- **Erdős–Littlewood–Offord inequality for the coordinates in `J`.** If every coordinate of
-`v` in `J` has absolute value at least `r`, then for every `x` at most
-`2 ^ (n - #J) * (#J).choose (#J / 2)` sign vectors `ε : ι → ℤˣ` put `∑ i, ε i • v i` within
-distance less than `r` of `x`, where `n` is the cardinality of `ι`. -/
+/-- *Erdős–Littlewood–Offord inequality for the coordinates in {lean}`J`.* If every coordinate of
+{lean}`v` in {lean}`J` has absolute value at least {lean}`r`, then for every {lean}`x` at most
+{forward_lean}`2 ^ (n - #J) * (#J).choose (#J / 2)` sign vectors
+$`\varepsilon : \iota \to \mathbb{Z}^x` put $`\sum_i \varepsilon_i \cdot v_i` within distance less
+than {lean}`r` of {lean}`x`, where $`n` is the cardinality of {lean}`ι`. -/
 theorem card_filter_abs_sum_units_smul_sub_lt_le_two_pow_mul_choose {v : ι → R} {r : R}
     {J : Finset ι} (hv : ∀ i ∈ J, r ≤ |v i|) (x : R) :
     #{ε : ι → ℤˣ | |∑ i, ε i • v i - x| < r} ≤
@@ -130,10 +139,10 @@ theorem card_filter_abs_sum_units_smul_sub_lt_le_two_pow_mul_choose {v : ι → 
           (fun (i : {i // i ∈ J}) ↦ hv i i.property) _
     _ = (#J).choose (#J / 2) := by rw [Fintype.card_coe]
 
-/-- **Erdős–Littlewood–Offord inequality, proportion form.** If every coordinate of `v` in `J`
-has absolute value at least `r`, then for every `x` the proportion of sign vectors
-`ε : ι → ℤˣ` putting `∑ i, ε i • v i` within distance less than `r` of `x` is at most
-`1 / √(#J + 1)`. -/
+/-- *Erdős–Littlewood–Offord inequality, proportion form.* If every coordinate of {lean}`v` in
+{lean}`J` has absolute value at least {lean}`r`, then for every {lean}`x` the proportion of sign
+vectors $`\varepsilon : \iota \to \mathbb{Z}^x` putting $`\sum_i \varepsilon_i \cdot v_i` within
+distance less than {lean}`r` of {lean}`x` is at most {lean}`1 / √(#J + 1)`. -/
 theorem card_filter_abs_sum_units_smul_sub_lt_div_two_pow_le_one_div_sqrt {v : ι → R} {r : R}
     {J : Finset ι} (hv : ∀ i ∈ J, r ≤ |v i|) (x : R) :
     (#{ε : ι → ℤˣ | |∑ i, ε i • v i - x| < r} : ℝ) / 2 ^ Fintype.card ι ≤

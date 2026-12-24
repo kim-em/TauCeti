@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Combinatorics.Quiver.TotalPath
 
+set_option doc.verso true
+
 /-!
 # Paths in the opposite quiver
 

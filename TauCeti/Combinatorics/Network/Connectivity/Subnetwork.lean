@@ -8,6 +8,8 @@ module
 public import Mathlib.Combinatorics.Quiver.ConnectedComponent
 public import TauCeti.Combinatorics.Network.Subnetwork
 
+set_option doc.verso true
+
 /-!
 # Strong connectivity of subnetworks
 

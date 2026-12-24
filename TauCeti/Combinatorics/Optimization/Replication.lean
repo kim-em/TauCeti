@@ -13,26 +13,30 @@ public import Mathlib.Order.ConditionallyCompleteLattice.Indexed
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Tactic.Ring
 import TauCeti.Algebra.BigOperators.Finset.Filter
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Replication of pairwise optimization problems
 
-Replace each vertex of a loopless directed graph with a finite edge set by `q` copies and
+Replace each vertex of a loopless directed graph with a finite edge set by $`q` copies and
 each edge by the complete bipartite graph between its endpoint clusters. A pair cost,
-depending on the labels at its endpoints, has infimum multiplied by `q²`. Labels may vary
+depending on the labels at its endpoints, has infimum multiplied by $`q^2`. Labels may vary
 arbitrarily within each cluster, and the label type need not be finite.
 
 The lower bound averages over sections choosing one copy of every vertex: any nonnegative
-within-cluster penalty preserves the lower bound `q² · d`, even when the penalty is positive on
-cluster-constant assignments. When the penalty vanishes on cluster-constant assignments, copying a
-base assignment constantly across each cluster gives the matching upper bound, so the replicated
-infimum equals `q²` times the base infimum without assuming that an optimal assignment exists.
+within-cluster penalty preserves the lower bound $`q^2 \cdot d`, even when the penalty is positive
+on cluster-constant assignments. When the penalty vanishes on cluster-constant assignments, copying
+a base assignment constantly across each cluster gives the matching upper bound, so the replicated
+infimum equals $`q^2` times the base infimum without assuming that an optimal assignment exists.
 
 Combining these bounds with the cluster decomposition of strictly increasing pairs in a
-lexicographic product `V ×ₗ ι` transfers both the lower bound and the exact quadratic scaling law to
-assignments `(V ×ₗ ι) → A` summed over strictly increasing pairs. In particular, the exact scaling
-applies to replicated gauge distances of group-valued cochains, while the lower bound without
-diagonal vanishing applies to cross-degree gauge costs whose within-cluster error is positive.
+lexicographic product {forward_lean}`V ×ₗ ι` transfers both the lower bound and the exact quadratic
+scaling law to assignments {forward_lean}`(V ×ₗ ι) → A` summed over strictly increasing pairs. In
+particular, the exact scaling applies to replicated gauge distances of group-valued cochains, while
+the lower bound without diagonal vanishing applies to cross-degree gauge costs whose within-cluster
+error is positive.
 
 ## References
 
@@ -49,9 +53,9 @@ namespace Finset
 
 variable {V A ι M : Type*}
 
-/-- If every section has pair cost at least `d`, the total inter-cluster pair cost is at least
-`Fintype.card ι ^ 2` copies of `d`. Only the edge set is required to be finite, and no sign
-assumption on the pair costs is needed. -/
+/-- If every section has pair cost at least {lean}`d`, the total inter-cluster pair cost is at least
+{lean}`Fintype.card ι ^ 2` copies of {lean}`d`. Only the edge set is required to be finite, and no
+sign assumption on the pair costs is needed. -/
 theorem card_sq_nsmul_le_sum_of_forall_le_sum [Fintype ι] [AddCommMonoid M]
     [LinearOrder M] [IsOrderedCancelAddMonoid M] (E : Finset (V × V))
     (hE : ∀ e ∈ E, e.1 ≠ e.2) (w : V × V → ι → ι → M) {d : M}
@@ -98,9 +102,10 @@ theorem card_sq_nsmul_le_sum_of_forall_le_sum [Fintype ι] [AddCommMonoid M]
     (pow_ne_zero (Fintype.card S - 2) (Fintype.card_ne_zero (α := ι)))).mp
   simpa only [sum_const, card_univ, Fintype.card_fun, hpow, mul_smul] using hsum
 
-/-- If every assignment `V → A` has pair cost at least `d` and the penalty `c` is nonnegative, any
-replicated assignment `β : V → ι → A` has total cost at least `(Fintype.card ι : R) ^ 2 * d`. No
-cluster-constancy condition on `c` and no nonemptiness assumption on `A` are required. -/
+/-- If every assignment $`V \to A` has pair cost at least {lean}`d` and the penalty {lean}`c` is
+nonnegative, any replicated assignment $`\beta : V \to \iota \to A` has total cost at least
+{lean}`(Fintype.card ι : R) ^ 2 * d`. No cluster-constancy condition on {lean}`c` and no
+nonemptiness assumption on {lean}`A` are required. -/
 theorem card_sq_mul_le_add_sum_of_forall_le_sum {R : Type*} [Fintype ι] [Semiring R]
     [LinearOrder R] [IsOrderedCancelAddMonoid R] (E : Finset (V × V))
     (hE : ∀ e ∈ E, e.1 ≠ e.2) (w : V × V → A → A → R) {c d : R} (hc : 0 ≤ c)
@@ -112,9 +117,10 @@ theorem card_sq_mul_le_add_sum_of_forall_le_sum {R : Type*} [Fintype ι] [Semiri
     simpa [nsmul_eq_mul, Nat.cast_pow] using hsections
   exact hbound.trans (le_add_of_nonneg_left hc)
 
-/-- If every assignment `V → A` has pair cost at least `d` and `c` is a nonnegative penalty, the
-infimum of the replicated cost over `V → ι → A` is at least `(Fintype.card ι : ℝ) ^ 2 * d`, even
-when `c` is positive on cluster-constant assignments. -/
+/-- If every assignment $`V \to A` has pair cost at least {lean}`d` and {lean}`c` is a nonnegative
+penalty, the infimum of the replicated cost over $`V \to \iota \to A` is at least
+{lean}`(Fintype.card ι : ℝ) ^ 2 * d`, even when {lean}`c` is positive on cluster-constant
+assignments. -/
 theorem card_sq_mul_le_ciInf_add_sum [Fintype ι] [Nonempty A] (E : Finset (V × V))
     (hE : ∀ e ∈ E, e.1 ≠ e.2) (w : V × V → A → A → ℝ)
     (c : (V → ι → A) → ℝ) (hc : ∀ β, 0 ≤ c β) {d : ℝ}
@@ -123,8 +129,9 @@ theorem card_sq_mul_le_ciInf_add_sum [Fintype ι] [Nonempty A] (E : Finset (V ×
       ⨅ β : V → ι → A, (c β + ∑ e ∈ E, ∑ a, ∑ b, w e (β e.1 a) (β e.2 b)) :=
   le_ciInf fun β ↦ E.card_sq_mul_le_add_sum_of_forall_le_sum hE w (hc β) hd β
 
-/-- Section-averaging lower bound for replicated pair costs with a nonnegative penalty `c`, without
-assuming `c` vanishes on cluster-constant assignments or that `A` is nonempty. -/
+/-- Section-averaging lower bound for replicated pair costs with a nonnegative penalty {lean}`c`,
+without assuming {lean}`c` vanishes on cluster-constant assignments or that {lean}`A` is nonempty.
+-/
 theorem card_sq_mul_ciInf_sum_le_ciInf_add_sum [Fintype ι] (E : Finset (V × V))
     (hE : ∀ e ∈ E, e.1 ≠ e.2) (w : V × V → A → A → ℝ)
     (c : (V → ι → A) → ℝ) (hc : ∀ β, 0 ≤ c β)
@@ -271,10 +278,10 @@ private theorem ciInf_sum_product_filter_lt_map_toLex_eq [DecidableLT ι]
       (sum_product_filter_lt_map_toLex_eq_add s t (fun x y ↦ W x y (φ x) (φ y)) w φ
         fun u hu v hv huv i hi j hj ↦ hw u hu v hv huv i hi j hj _ _).symm
 
-/-- If within-cluster increasing pairs in `(s ×ˢ t).map toLex.toEmbedding` have nonnegative value
-under `f`, inter-cluster pairs agree with `w` evaluated on `φ`, and every assignment `V → A` has
-increasing-pair cost at least `d` on `s`, then the increasing-pair sum of `f` is at least
-`(#t : R) ^ 2 * d`. -/
+/-- If within-cluster increasing pairs in {lean}`(s ×ˢ t).map toLex.toEmbedding` have nonnegative
+value under {lean}`f`, inter-cluster pairs agree with {lean}`w` evaluated on {lean}`φ`, and every
+assignment $`V \to A` has increasing-pair cost at least {lean}`d` on {lean}`s`, then the
+increasing-pair sum of {lean}`f` is at least {lean}`(#t : R) ^ 2 * d`. -/
 theorem card_sq_mul_le_sum_product_filter_lt_map_toLex_of_forall_le_sum
     {R : Type*} [Semiring R] [LinearOrder R] [IsOrderedCancelAddMonoid R]
     (s : Finset V) (t : Finset ι)
@@ -294,9 +301,9 @@ theorem card_sq_mul_le_sum_product_filter_lt_map_toLex_of_forall_le_sum
   exact sum_nonneg fun v hv ↦ sum_nonneg fun i _ ↦ sum_nonneg fun j hj ↦
     hz_nonneg v hv i.val i.property j.val j.property (mem_filter.mp hj).2
 
-/-- Infimum form of `Finset.card_sq_mul_le_sum_product_filter_lt_map_toLex_of_forall_le_sum`:
-nonnegative within-cluster costs preserve a uniform lower bound multiplied by `(#t : ℝ) ^ 2`, even
-when within-cluster costs are positive on constant assignments. -/
+/-- Infimum form of {name}`Finset.card_sq_mul_le_sum_product_filter_lt_map_toLex_of_forall_le_sum`:
+nonnegative within-cluster costs preserve a uniform lower bound multiplied by {lean}`(#t : ℝ) ^ 2`,
+even when within-cluster costs are positive on constant assignments. -/
 theorem card_sq_mul_le_ciInf_sum_product_filter_lt_map_toLex [Nonempty A]
     (s : Finset V) (t : Finset ι)
     (W : (V ×ₗ ι) → (V ×ₗ ι) → A → A → ℝ) (w : V → V → A → A → ℝ)
@@ -316,8 +323,8 @@ theorem card_sq_mul_le_ciInf_sum_product_filter_lt_map_toLex [Nonempty A]
       (fun u hu v hv huv i hi j hj ↦ hw u hu v hv huv i hi j hj _ _) hd
 
 /-- Section-averaging lower bound for the infimum of increasing-pair costs on
-`(s ×ˢ t).map toLex.toEmbedding`, without assuming within-cluster costs vanish on constant
-assignments or that `A` is nonempty. -/
+{lean}`(s ×ˢ t).map toLex.toEmbedding`, without assuming within-cluster costs vanish on constant
+assignments or that {lean}`A` is nonempty. -/
 theorem card_sq_mul_ciInf_sum_le_ciInf_sum_product_filter_lt_map_toLex
     (s : Finset V) (t : Finset ι)
     (W : (V ×ₗ ι) → (V ×ₗ ι) → A → A → ℝ) (w : V → V → A → A → ℝ)
@@ -338,8 +345,8 @@ theorem card_sq_mul_ciInf_sum_le_ciInf_sum_product_filter_lt_map_toLex
     (withinCluster_sum_nonneg s t W hz_nonneg) hf
 
 /-- Nonnegative-weight specialization of
-`Finset.card_sq_mul_ciInf_sum_le_ciInf_sum_product_filter_lt_map_toLex`, discharging `BddBelow`
-automatically by `0`. -/
+{name}`Finset.card_sq_mul_ciInf_sum_le_ciInf_sum_product_filter_lt_map_toLex`, discharging
+{name}`BddBelow` automatically by $`0`. -/
 theorem card_sq_mul_ciInf_sum_le_ciInf_sum_product_filter_lt_map_toLex_of_nonneg
     (s : Finset V) (t : Finset ι)
     (W : (V ×ₗ ι) → (V ×ₗ ι) → A → A → ℝ) (w : V → V → A → A → ℝ)
@@ -359,11 +366,11 @@ theorem card_sq_mul_ciInf_sum_le_ciInf_sum_product_filter_lt_map_toLex_of_nonneg
   simp only [mem_filter, mem_product] at he
   exact hw_nonneg e.1 he.1.1 e.2 he.1.2 he.2 _ _
 
-/-- When within-cluster increasing pairs in `(s ×ˢ t).map toLex.toEmbedding` have nonnegative cost
-that vanishes on equal labels and inter-cluster pairs depend only on their `V` coordinates, the
-infimum of the increasing-pair cost over `(V ×ₗ ι) → A` equals `(#t : ℝ) ^ 2` times the base infimum
-over `V → A`. Neither `V`, `ι`, nor `A` need be finite or nonempty, and no infimum need be
-attained. -/
+/-- When within-cluster increasing pairs in {lean}`(s ×ˢ t).map toLex.toEmbedding` have nonnegative
+cost that vanishes on equal labels and inter-cluster pairs depend only on their {lean}`V`
+coordinates, the infimum of the increasing-pair cost over {lean}`(V ×ₗ ι) → A` equals
+{lean}`(#t : ℝ) ^ 2` times the base infimum over $`V \to A`. Neither {lean}`V`, {lean}`ι`, nor
+{lean}`A` need be finite or nonempty, and no infimum need be attained. -/
 theorem ciInf_sum_product_filter_lt_map_toLex_eq_card_sq_mul_ciInf_sum (s : Finset V) (t : Finset ι)
     (W : (V ×ₗ ι) → (V ×ₗ ι) → A → A → ℝ) (w : V → V → A → A → ℝ)
     (hz_nonneg : ∀ v ∈ s, ∀ i ∈ t, ∀ j ∈ t, i < j → ∀ a b,
@@ -402,9 +409,10 @@ open Finset
 variable {V A ι : Type*} [Fintype V] [Fintype ι] [Preorder V] [Preorder ι]
   [DecidableLT V] [DecidableLT (V ×ₗ ι)]
 
-/-- If within-cluster increasing pairs of `V ×ₗ ι` have nonnegative value under `f`, inter-cluster
-pairs agree with `w` evaluated on `φ`, and every assignment `V → A` has increasing-pair cost at
-least `d`, then the increasing-pair sum of `f` is at least `(Fintype.card ι : R) ^ 2 * d`. -/
+/-- If within-cluster increasing pairs of {lean}`V ×ₗ ι` have nonnegative value under {lean}`f`,
+inter-cluster pairs agree with {lean}`w` evaluated on {lean}`φ`, and every assignment $`V \to A` has
+increasing-pair cost at least {lean}`d`, then the increasing-pair sum of {lean}`f` is at least
+{lean}`(Fintype.card ι : R) ^ 2 * d`. -/
 theorem card_sq_mul_le_sum_product_filter_lt_prodLex_of_forall_le_sum
     {R : Type*} [Semiring R] [LinearOrder R] [IsOrderedCancelAddMonoid R]
     (f : (V ×ₗ ι) → (V ×ₗ ι) → R) (w : V → V → A → A → R) (φ : (V ×ₗ ι) → A)
@@ -419,9 +427,10 @@ theorem card_sq_mul_le_sum_product_filter_lt_prodLex_of_forall_le_sum
       (univ : Finset ι) f w φ (fun v _ i _ j _ ↦ hz_nonneg v i j)
       (fun u _ v _ huv i _ j _ ↦ hw u v huv i j) (by simpa [univ_product_univ] using hd)
 
-/-- Infimum form of `Fintype.card_sq_mul_le_sum_product_filter_lt_prodLex_of_forall_le_sum`:
+/-- Infimum form of {name}`Fintype.card_sq_mul_le_sum_product_filter_lt_prodLex_of_forall_le_sum`:
 nonnegative within-cluster costs preserve a uniform lower bound multiplied by
-`(Fintype.card ι : ℝ) ^ 2`, even when within-cluster costs are positive on constant assignments. -/
+{lean}`(Fintype.card ι : ℝ) ^ 2`, even when within-cluster costs are positive on constant
+assignments. -/
 theorem card_sq_mul_le_ciInf_sum_product_filter_lt_prodLex [Nonempty A]
     (W : (V ×ₗ ι) → (V ×ₗ ι) → A → A → ℝ) (w : V → V → A → A → ℝ)
     (hz_nonneg : ∀ v i j, i < j → ∀ a b, 0 ≤ W (toLex (v, i)) (toLex (v, j)) a b)
@@ -436,8 +445,9 @@ theorem card_sq_mul_le_ciInf_sum_product_filter_lt_prodLex [Nonempty A]
       (fun v i j hij ↦ hz_nonneg v i j hij _ _)
       (fun u v huv i j ↦ hw u v huv i j _ _) hd
 
-/-- Section-averaging lower bound for the infimum of increasing-pair costs on `V ×ₗ ι`, without
-assuming within-cluster costs vanish on constant assignments or that `A` is nonempty. -/
+/-- Section-averaging lower bound for the infimum of increasing-pair costs on {lean}`V ×ₗ ι`,
+without assuming within-cluster costs vanish on constant assignments or that {lean}`A` is nonempty.
+-/
 theorem card_sq_mul_ciInf_sum_le_ciInf_sum_product_filter_lt_prodLex
     (W : (V ×ₗ ι) → (V ×ₗ ι) → A → A → ℝ) (w : V → V → A → A → ℝ)
     (hz_nonneg : ∀ v i j, i < j → ∀ a b, 0 ≤ W (toLex (v, i)) (toLex (v, j)) a b)
@@ -454,8 +464,8 @@ theorem card_sq_mul_ciInf_sum_le_ciInf_sum_product_filter_lt_prodLex
       (fun u _ v _ huv i _ j _ ↦ hw u v huv i j) (by simpa [univ_product_univ] using hf)
 
 /-- Nonnegative-weight specialization of
-`Fintype.card_sq_mul_ciInf_sum_le_ciInf_sum_product_filter_lt_prodLex`, discharging `BddBelow`
-automatically by `0`. -/
+{name}`Fintype.card_sq_mul_ciInf_sum_le_ciInf_sum_product_filter_lt_prodLex`, discharging
+{name}`BddBelow` automatically by $`0`. -/
 theorem card_sq_mul_ciInf_sum_le_ciInf_sum_product_filter_lt_prodLex_of_nonneg
     (W : (V ×ₗ ι) → (V ×ₗ ι) → A → A → ℝ) (w : V → V → A → A → ℝ)
     (hz_nonneg : ∀ v i j, i < j → ∀ a b, 0 ≤ W (toLex (v, i)) (toLex (v, j)) a b)
@@ -470,10 +480,11 @@ theorem card_sq_mul_ciInf_sum_le_ciInf_sum_product_filter_lt_prodLex_of_nonneg
       (univ : Finset V) (univ : Finset ι) W w (fun v _ i _ j _ ↦ hz_nonneg v i j)
       (fun u _ v _ huv ↦ hw_nonneg u v huv) (fun u _ v _ huv i _ j _ ↦ hw u v huv i j)
 
-/-- When within-cluster increasing pairs of `V ×ₗ ι` have nonnegative cost vanishing on equal labels
-and inter-cluster pairs depend only on their `V` coordinates, the infimum of the increasing-pair
-cost over `(V ×ₗ ι) → A` equals `(Fintype.card ι : ℝ) ^ 2` times the base infimum over `V → A`.
-`V`, `ι`, and `A` need not be nonempty, `A` need not be finite, and no infimum need be attained. -/
+/-- When within-cluster increasing pairs of {lean}`V ×ₗ ι` have nonnegative cost vanishing on equal
+labels and inter-cluster pairs depend only on their {lean}`V` coordinates, the infimum of the
+increasing-pair cost over {lean}`(V ×ₗ ι) → A` equals {lean}`(Fintype.card ι : ℝ) ^ 2` times the
+base infimum over $`V \to A`. {lean}`V`, {lean}`ι`, and {lean}`A` need not be nonempty, {lean}`A`
+need not be finite, and no infimum need be attained. -/
 theorem ciInf_sum_product_filter_lt_prodLex_eq_card_sq_mul_ciInf_sum
     (W : (V ×ₗ ι) → (V ×ₗ ι) → A → A → ℝ) (w : V → V → A → A → ℝ)
     (hz_nonneg : ∀ v i j, i < j → ∀ a b, 0 ≤ W (toLex (v, i)) (toLex (v, j)) a b)

@@ -7,47 +7,59 @@ module
 
 public import TauCeti.Combinatorics.PermutationTriple.LMFDB.BelyiRecord.Basic
 public import TauCeti.Combinatorics.PermutationTriple.LMFDB.PassportRecord.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Certification levels of the stored fields of LMFDB Belyi records
 
 A row of the LMFDB tables of Belyi passports or Belyi maps stores many fields, and they are not all
 certified in the same way. This file classifies every stored field of a passport row
-(`TauCeti.PermutationTriple.LMFDB.PassportRecord`) and of a map row
-(`TauCeti.PermutationTriple.LMFDB.BelyiRecord`) into exactly one
-`TauCeti.PermutationTriple.LMFDB.CertificationLevel`, so that no consumer reads more into a record
-than it asserts:
+({name}`TauCeti.PermutationTriple.LMFDB.PassportRecord`) and of a map row
+({name}`TauCeti.PermutationTriple.LMFDB.BelyiRecord`) into exactly one
+{forward}`TauCeti.PermutationTriple.LMFDB.CertificationLevel`, so that no consumer reads more into a
+record than it asserts:
 
-* an *intrinsic theorem* is a value determined by the passport alone;
-* a *finite certificate* is checked against finite data supplied with the row;
-* an *orbit certificate* needs supplied Galois or descent data;
-* a *frozen-table aggregation* is a statement about a set of stored rows, asserting nothing
+* an _intrinsic theorem_ is a value determined by the passport alone;
+* a _finite certificate_ is checked against finite data supplied with the row;
+* an _orbit certificate_ needs supplied Galois or descent data;
+* a _frozen-table aggregation_ is a statement about a set of stored rows, asserting nothing
   intrinsic about any one row;
-* a *carrier-only* field has a described meaning but no certified value;
-* *outside scope* is a computational or completeness claim that is not proved.
+* a _carrier-only_ field has a described meaning but no certified value;
+* _outside scope_ is a computational or completeness claim that is not proved.
 
-The stored fields are enumerated by `TauCeti.PermutationTriple.LMFDB.PassportRecord.StoredField`
-and `TauCeti.PermutationTriple.LMFDB.BelyiRecord.StoredField`, each with the type it is parsed into
-and its value in a row. The classification is backed by theorems: every valid row of one passport
-stores the same value in each intrinsic field, and validity of a row reads only its intrinsic and
-finite-certificate fields, together with the certificate data that no stored field carries.
+The stored fields are enumerated by
+{forward}`TauCeti.PermutationTriple.LMFDB.PassportRecord.StoredField` and
+{forward}`TauCeti.PermutationTriple.LMFDB.BelyiRecord.StoredField`, each with the type it is parsed
+into and its value in a row. The classification is backed by theorems: every valid row of one
+passport stores the same value in each intrinsic field, and validity of a row reads only its
+intrinsic and finite-certificate fields, together with the certificate data that no stored field
+carries.
 
 The two aggregations of a passport row are certified against a list of map rows
-(`TauCeti.PermutationTriple.LMFDB.PassportRecord.IsAggregatedFrom`): `num_orbits` is the number of
-map rows carrying the passport label, and `maxdegbf` is the largest stored orbit size among them.
-The stored orbit sizes count stored embedding entries rather than isomorphism classes, so their sum
-is not asserted to be the passport size: the stored triples of these rows represent at most as many
-classes as there are stored entries, and at most as many as the passport has, and either bound can
-be strict. When the stored triples are pairwise non-isomorphic, the sum is the passport size
-exactly when the stored entries represent every class of the passport.
+({forward}`TauCeti.PermutationTriple.LMFDB.PassportRecord.IsAggregatedFrom`):
+{lit}`num_orbits` is the number of map rows carrying the passport label, and
+{forward (full := TauCeti.PermutationTriple.LMFDB.PassportRecord.StoredField.maxdegbf)}`maxdegbf` is
+the largest stored orbit size among them. The stored orbit sizes count stored embedding entries
+rather than isomorphism classes, so their sum is not asserted to be the passport size: the stored
+triples of these rows represent at most as many classes as there are stored entries, and at most as
+many as the passport has, and either bound can be strict. When the stored triples are pairwise
+non-isomorphic, the sum is the passport size exactly when the stored entries represent every class
+of the passport.
 
 ## The classification tables
 
 The classification is a table with one row per stored field and five columns, kept in Lean: each
-constructor of `StoredField` is a row, `StoredField.Carrier` is the parsed carrier,
-`StoredField.certificationLevel` the level, and the docstring of the constructor gives the
-mathematical meaning, the exact certificate data, and the theorem relating the field to the
-mathematics. A carrier-only field names no theorem, and that absence is the point.
+constructor of
+{forward_lean (ns := TauCeti.PermutationTriple.LMFDB.PassportRecord.instReprStoredField)}`StoredField`
+is a row,
+{forward_lean (ns := TauCeti.PermutationTriple.LMFDB.PassportRecord.instReprStoredField)}`StoredField.Carrier`
+is the parsed carrier,
+{forward_lean (ns := TauCeti.PermutationTriple.LMFDB.PassportRecord.instReprStoredField)}`StoredField.certificationLevel`
+the level, and the docstring of the constructor gives the mathematical meaning, the exact
+certificate data, and the theorem relating the field to the mathematics. A carrier-only field names
+no theorem, and that absence is the point.
 
 The equality of the stored orbit size of a map row with the size of the Galois orbit of its
 isomorphism classes is a separate orbit certificate, which a map row does not carry. The trailing
@@ -56,32 +68,33 @@ and is carrier only.
 
 ## Main definitions
 
-* `TauCeti.PermutationTriple.LMFDB.CertificationLevel`: the six certification levels.
-* `TauCeti.PermutationTriple.LMFDB.PassportRecord.StoredField.certificationLevel` and
-  `TauCeti.PermutationTriple.LMFDB.BelyiRecord.StoredField.certificationLevel`: the
+* {forward}`TauCeti.PermutationTriple.LMFDB.CertificationLevel`: the six certification levels.
+* {forward}`TauCeti.PermutationTriple.LMFDB.PassportRecord.StoredField.certificationLevel` and
+  {forward}`TauCeti.PermutationTriple.LMFDB.BelyiRecord.StoredField.certificationLevel`: the
   classification of the stored fields.
-* `TauCeti.PermutationTriple.LMFDB.PassportRecord.IsAggregatedFrom`: the aggregations of a passport
-  row, computed from a list of map rows.
+* {forward}`TauCeti.PermutationTriple.LMFDB.PassportRecord.IsAggregatedFrom`: the aggregations of a
+  passport row, computed from a list of map rows.
 
 ## Main results
 
-* `TauCeti.PermutationTriple.LMFDB.PassportRecord.StoredField.get_eq_of_isValidAt` and
-  `TauCeti.PermutationTriple.LMFDB.BelyiRecord.StoredField.get_eq_of_isValidFor`: valid rows of
-  one passport agree on every intrinsic field.
-* `TauCeti.PermutationTriple.LMFDB.PassportRecord.isValidAt_congr` and
-  `TauCeti.PermutationTriple.LMFDB.BelyiRecord.isValidFor_congr`: validity reads only the intrinsic
-  and finite-certificate fields, and the certificate data.
-* `TauCeti.PermutationTriple.LMFDB.PassportRecord.card_mapRowClasses_le_sum_storedEmbeddingCount`
-  and `TauCeti.PermutationTriple.LMFDB.PassportRecord.IsValidAt.card_mapRowClasses_le_passSize`:
-  the classes stored in the map rows of a passport are at most the stored embedding entries, and
-  at most the passport size.
-* `TauCeti.PermutationTriple.LMFDB.PassportRecord.IsValidAt.sum_orbitSize_eq_passSize_iff`: for
-  map rows storing pairwise non-isomorphic triples, the stored orbit sizes sum to the passport size
-  exactly when the rows represent every class of the passport.
+* {forward}`TauCeti.PermutationTriple.LMFDB.PassportRecord.StoredField.get_eq_of_isValidAt` and
+  {forward}`TauCeti.PermutationTriple.LMFDB.BelyiRecord.StoredField.get_eq_of_isValidFor`: valid
+  rows of one passport agree on every intrinsic field.
+* {forward}`TauCeti.PermutationTriple.LMFDB.PassportRecord.isValidAt_congr` and
+  {forward}`TauCeti.PermutationTriple.LMFDB.BelyiRecord.isValidFor_congr`: validity reads only the
+  intrinsic and finite-certificate fields, and the certificate data.
+* {forward}`TauCeti.PermutationTriple.LMFDB.PassportRecord.card_mapRowClasses_le_sum_storedEmbeddingCount`
+  and
+  {forward}`TauCeti.PermutationTriple.LMFDB.PassportRecord.IsValidAt.card_mapRowClasses_le_passSize`:
+  the classes stored in the map rows of a passport are at most the stored embedding entries, and at
+  most the passport size.
+* {forward}`TauCeti.PermutationTriple.LMFDB.PassportRecord.IsValidAt.sum_orbitSize_eq_passSize_iff`:
+  for map rows storing pairwise non-isomorphic triples, the stored orbit sizes sum to the passport
+  size exactly when the rows represent every class of the passport.
 
 ## References
 
-* M. Musty, S. Schiavone, J. Sijsling, J. Voight, *A database of Belyi maps*, Proceedings of the
+* M. Musty, S. Schiavone, J. Sijsling, J. Voight, _A database of Belyi maps_, Proceedings of the
   Thirteenth Algorithmic Number Theory Symposium, Open Book Series 2, 2019, §2.
 * LMFDB, [Belyi maps](https://www.lmfdb.org/Belyi/).
 -/
@@ -115,52 +128,54 @@ inductive CertificationLevel : Type
 namespace PassportRecord
 
 /-- The stored fields of a row of the LMFDB table of Belyi passports. The stored search orders
-`a_s`, `b_s`, `c_s` form the single field `sortedAbc`. -/
+$`a_s`, $`b_s`, $`c_s` form the single field {name}`sortedAbc`. -/
 inductive StoredField : Type
-  /-- `plabel`, the passport label. No value is certified; label semantics are separate. -/
+  /-- {name}`plabel`, the passport label. No value is certified; label semantics are separate. -/
   | plabel
-  /-- `deg`, the degree. Theorem: `IsValidAt.deg_eq`. -/
+  /-- {name}`deg`, the degree. Theorem: {name}`IsValidAt.deg_eq`. -/
   | deg
-  /-- `group`, the number `j` of the transitive-group label `nTj` of the monodromy group.
-  Certificate data: a permutation conjugating the monodromy group onto the reference group with
-  index `j - 1`. Theorem: `IsValidAt.exists_transitiveGroupLabel_of_hasPassport`. -/
+  /-- {name}`group`, the number $`j` of the transitive-group label $`n\mathrm{T}j` of the monodromy
+  group. Certificate data: a permutation conjugating the monodromy group onto the reference group
+  with index $`j - 1`. Theorem: {name}`IsValidAt.exists_transitiveGroupLabel_of_hasPassport`. -/
   | group
-  /-- `abc`, the orders at `0`, `1`, and `∞`, in that order. Theorems:
-  `IsValidAt.abc_eq_orderTriple` and `IsValidAt.abc_eq_lcm_lambdas`. -/
+  /-- {name}`abc`, the orders at $`0`, $`1`, and $`\infty`, in that order. Theorems:
+  {name}`IsValidAt.abc_eq_orderTriple` and {name}`IsValidAt.abc_eq_lcm_lambdas`. -/
   | abc
-  /-- `a_s`, `b_s`, `c_s`, the orders sorted ascending. Theorems: `IsValidAt.sortedAbc_perm` and
-  `IsValidAt.sortedAbc_le`. -/
+  /-- $`a_s`, $`b_s`, $`c_s`, the orders sorted ascending. Theorems:
+  {name}`IsValidAt.sortedAbc_perm` and {name}`IsValidAt.sortedAbc_le`. -/
   | sortedAbc
-  /-- `lambdas`, the full cycle partitions, fixed points included. Theorem:
-  `IsValidAt.lambdas_eq_cycleData`. -/
+  /-- {name}`lambdas`, the full cycle partitions, fixed points included. Theorem:
+  {name}`IsValidAt.lambdas_eq_cycleData`. -/
   | lambdas
-  /-- `g`, the genus. Theorem: `IsValidAt.g_eq_genus`. -/
+  /-- {name}`g`, the genus. Theorem: {name}`IsValidAt.g_eq_genus`. -/
   | g
-  /-- `geomtype`, the geometry type, computed from `abc`. Theorem:
-  `IsValidAt.geomtype_eq_geometryType`. -/
+  /-- {name}`geomtype`, the geometry type, computed from {name}`abc`. Theorem:
+  {name}`IsValidAt.geomtype_eq_geometryType`. -/
   | geomtype
-  /-- `pass_size`, the number of isomorphism classes of connected triples in the passport.
-  Theorems: `IsValidAt.passSize_eq_passportSize` and `IsValidAt.passSize_eq_natCard`. -/
+  /-- {lit}`pass_size`, the number of isomorphism classes of connected triples in the passport.
+  Theorems: {name}`IsValidAt.passSize_eq_passportSize` and {name}`IsValidAt.passSize_eq_natCard`. -/
   | passSize
-  /-- `num_orbits`, the number of map rows carrying the passport label. Certificate data: the map
-  rows. Theorem: `IsAggregatedFrom.numOrbits_eq`. -/
+  /-- {lit}`num_orbits`, the number of map rows carrying the passport label. Certificate data:
+  the map rows. Theorem: {forward}`IsAggregatedFrom.numOrbits_eq`. -/
   | numOrbits
-  /-- `maxdegbf`, the largest stored orbit size among the map rows carrying the passport label. It
-  is not a degree of a field. Certificate data: the map rows. Theorem:
-  `IsAggregatedFrom.maxdegbf_le_iff`. -/
+  /-- {name}`maxdegbf`, the largest stored orbit size among the map rows carrying the passport
+  label. It is not a degree of a field. Certificate data: the map rows. Theorem:
+  {forward}`IsAggregatedFrom.maxdegbf_le_iff`. -/
   | maxdegbf
-  /-- `is_primitive`, primitivity of the monodromy action. Theorem:
-  `IsValidAt.isPrimitive_eq_true_iff_of_hasPassport`. -/
+  /-- {lit}`is_primitive`, primitivity of the monodromy action. Theorem:
+  {name}`IsValidAt.isPrimitive_eq_true_iff_of_hasPassport`. -/
   | isPrimitive
-  /-- `primitivization`, the label of a map row for the quotient by a maximal block system.
-  Certificate data: the primitivization block, and a map row valid for the passport of the
-  quotient. Theorem: `BelyiRecord.IsPrimitivizationOf`. -/
+  /-- {name}`primitivization`, the label of a map row for the quotient by a maximal block system.
+  Certificate data: the primitivization block, and a map row valid for the passport of the quotient.
+  Theorem:
+  {name (scope := "TauCeti.Combinatorics.PermutationTriple.LMFDB.PassportRecord.Primitivization")}`TauCeti.PermutationTriple.LMFDB.BelyiRecord.IsPrimitivizationOf`.
+-/
   | primitivization
-  /-- `aut_group`, the name of the automorphism group. No value is certified: the name is not
-  parsed into a group, so it is not related to the automorphism-group generators of the row. -/
+  /-- {lit}`aut_group`, the name of the automorphism group. No value is certified: the name is
+  not parsed into a group, so it is not related to the automorphism-group generators of the row. -/
   | autGroup
-  /-- `triples`, triples in the passport. Certificate data: the stored triples themselves. Theorem:
-  `IsValidAt.hasPassport_of_mem_triples`. -/
+  /-- {name}`triples`, triples in the passport. Certificate data: the stored triples themselves.
+  Theorem: {name}`IsValidAt.hasPassport_of_mem_triples`. -/
   | triples
   deriving DecidableEq, Repr
 
@@ -168,7 +183,7 @@ namespace StoredField
 
 variable {n : ℕ}
 
-/-- The type into which a stored field of a passport row of degree `n` is parsed. -/
+/-- The type into which a stored field of a passport row of degree {lean}`n` is parsed. -/
 @[expose] def Carrier (n : ℕ) : StoredField → Type
   | plabel | primitivization | autGroup => String
   | deg | group | g | passSize | numOrbits | maxdegbf => ℕ
@@ -206,7 +221,7 @@ aggregations; and the passport label and the name of the automorphism group are 
   | numOrbits | maxdegbf => .frozenTableAggregation
   | plabel | autGroup => .carrierOnly
 
-/-- **Intrinsic fields are passport invariants.** Two rows valid at triples sharing a passport store
+/-- *Intrinsic fields are passport invariants.* Two rows valid at triples sharing a passport store
 the same value in every field whose certification level is an intrinsic theorem. -/
 theorem get_eq_of_isValidAt {f : StoredField} (hf : f.certificationLevel = .intrinsicTheorem)
     {r r' : PassportRecord n} {t t' : ConnectedTriple n} {P : PassportSpec n}
@@ -232,11 +247,13 @@ end StoredField
 
 variable {n : ℕ}
 
-/-- **Validity reads only certified fields.** Two passport rows that agree on every intrinsic and
+/-- *Validity reads only certified fields.* Two passport rows that agree on every intrinsic and
 finite-certificate field other than the primitivization label, and on the primitivization block and
 the automorphism-group generators, are valid at the same triples: validity does not read the
 aggregations, the carrier-only passport label, the name of the automorphism group, or the
-primitivization label, which is certified separately by `BelyiRecord.IsPrimitivizationOf`. -/
+primitivization label, which is certified separately by
+{name (scope := "TauCeti.Combinatorics.PermutationTriple.LMFDB.PassportRecord.Primitivization")}`TauCeti.PermutationTriple.LMFDB.BelyiRecord.IsPrimitivizationOf`.
+-/
 theorem isValidAt_congr {r r' : PassportRecord n}
     (h : ∀ f : StoredField, f ≠ .primitivization → f.certificationLevel = .intrinsicTheorem ∨
       f.certificationLevel = .finiteCertificate → f.get r = f.get r')
@@ -262,7 +279,7 @@ theorem isValidAt_congr {r r' : PassportRecord n}
 
 /-! ### Aggregations over the map rows of a passport -/
 
-/-- The map rows among `rows` that carry the passport label of the passport row `r`. -/
+/-- The map rows among {lean}`rows` that carry the passport label of the passport row {lean}`r`. -/
 def mapRows (r : PassportRecord n) (rows : List (BelyiRecord n)) : List (BelyiRecord n) :=
   rows.filter fun q ↦ q.plabel = r.plabel
 
@@ -273,20 +290,21 @@ theorem mapRows_def (r : PassportRecord n) (rows : List (BelyiRecord n)) :
     {q : BelyiRecord n} : q ∈ r.mapRows rows ↔ q ∈ rows ∧ q.plabel = r.plabel := by
   simp [mapRows]
 
-/-- The aggregations of the passport row `r` are computed from the map rows `rows` of the table:
-the stored number of orbits is the number of map rows carrying the passport label, and `maxdegbf`
-is the largest stored orbit size among them, or `0` if there are none. -/
+/-- The aggregations of the passport row {lean}`r` are computed from the map rows {lean}`rows` of
+the table: the stored number of orbits is the number of map rows carrying the passport label, and
+{name}`maxdegbf` is the largest stored orbit size among them, or $`0` if there are none. -/
 structure IsAggregatedFrom (r : PassportRecord n) (rows : List (BelyiRecord n)) : Prop where
   /-- The stored number of orbits is the number of map rows carrying the passport label. -/
   numOrbits_eq : r.numOrbits = (r.mapRows rows).length
-  /-- `maxdegbf` is the largest stored orbit size among the map rows carrying the passport label. -/
+  /-- {name}`maxdegbf` is the largest stored orbit size among the map rows carrying the passport
+  label. -/
   maxdegbf_eq : r.maxdegbf = ((r.mapRows rows).map BelyiRecord.orbitSize).foldr max 0
 
 namespace IsAggregatedFrom
 
 variable {r : PassportRecord n} {rows : List (BelyiRecord n)}
 
-/-- `maxdegbf` is the least upper bound of the stored orbit sizes of the map rows carrying the
+/-- {name}`maxdegbf` is the least upper bound of the stored orbit sizes of the map rows carrying the
 passport label. -/
 theorem maxdegbf_le_iff (h : r.IsAggregatedFrom rows) {a : ℕ} :
     r.maxdegbf ≤ a ↔ ∀ q ∈ r.mapRows rows, q.orbitSize ≤ a := by
@@ -296,15 +314,16 @@ theorem maxdegbf_le_iff (h : r.IsAggregatedFrom rows) {a : ℕ} :
   obtain ⟨q, hq, rfl⟩ := List.mem_map.mp hx
   exact ha q hq
 
-/-- The stored orbit size of every map row carrying the passport label is at most `maxdegbf`. -/
+/-- The stored orbit size of every map row carrying the passport label is at most {name}`maxdegbf`.
+-/
 theorem orbitSize_le_maxdegbf (h : r.IsAggregatedFrom rows) {q : BelyiRecord n}
     (hq : q ∈ r.mapRows rows) : q.orbitSize ≤ r.maxdegbf :=
   (h.maxdegbf_le_iff.mp le_rfl) q hq
 
 end IsAggregatedFrom
 
-/-- The isomorphism classes denoted by the stored triples of the map rows among `rows` that carry
-the passport label of `r`. -/
+/-- The isomorphism classes denoted by the stored triples of the map rows among {lean}`rows` that
+carry the passport label of {lean}`r`. -/
 noncomputable def mapRowClasses (r : PassportRecord n) (rows : List (BelyiRecord n)) :
     Finset (IsoClass n) := by
   classical
@@ -361,8 +380,8 @@ theorem card_mapRowClasses_eq_sum_storedEmbeddingCount (r : PassportRecord n)
     length_flatMap_triples_mapRows]
 
 open scoped Classical in
-/-- If every map row carrying the label of `r` is valid for the passport `P`, then the stored
-triples of these map rows represent classes of `P`. -/
+/-- If every map row carrying the label of {lean}`r` is valid for the passport {lean}`P`, then the
+stored triples of these map rows represent classes of {lean}`P`. -/
 theorem mapRowClasses_subset_image_forget {r : PassportRecord n} {rows : List (BelyiRecord n)}
     {P : PassportSpec n} (hrows : ∀ q ∈ r.mapRows rows, q.IsValidFor P) :
     r.mapRowClasses rows ⊆ P.classSet.image ConnectedIsoClass.forget := by
@@ -371,10 +390,10 @@ theorem mapRowClasses_subset_image_forget {r : PassportRecord n} {rows : List (B
   obtain ⟨d, hd, rfl⟩ := (hrows q hq).exists_mem_classSet_of_mem_storedClasses hc
   exact Finset.mem_image_of_mem ConnectedIsoClass.forget hd
 
-/-- If the passport row `r` is valid at `t` and every map row carrying its label is valid for a
-passport containing `t`, then the stored triples of these map rows represent at most `pass_size`
-isomorphism classes. Equality would say that the table holds every class of the passport, which no
-row asserts. -/
+/-- If the passport row {lean}`r` is valid at {lean}`t` and every map row carrying its label is
+valid for a passport containing {lean}`t`, then the stored triples of these map rows represent at
+most {lean}`r.passSize` isomorphism classes. Equality would say that the table holds every class
+of the passport, which no row asserts. -/
 theorem IsValidAt.card_mapRowClasses_le_passSize {r : PassportRecord n}
     {rows : List (BelyiRecord n)} {t : ConnectedTriple n} {P : PassportSpec n}
     (hr : r.IsValidAt t) (hP : PassportSpec.HasPassport t P)
@@ -385,11 +404,11 @@ theorem IsValidAt.card_mapRowClasses_le_passSize {r : PassportRecord n}
   exact (Finset.card_le_card (mapRowClasses_subset_image_forget hrows)).trans Finset.card_image_le
 
 open scoped Classical in
-/-- **The sum formula, under a distinctness certificate.** Let the passport row `r` be valid at
-`t`, let every map row carrying its label be valid for a passport `P` containing `t`, and let the
-stored triples of these map rows be pairwise non-isomorphic. Then the stored
-orbit sizes of the map rows sum to `pass_size` exactly when the stored triples represent every
-class of `P`.
+/-- *The sum formula, under a distinctness certificate.* Let the passport row {lean}`r` be valid at
+{lean}`t`, let every map row carrying its label be valid for a passport {lean}`P` containing
+{lean}`t`, and let the stored triples of these map rows be pairwise non-isomorphic. Then the stored
+orbit sizes of the map rows sum to {lean}`r.passSize` exactly when the stored triples represent
+every class of {lean}`P`.
 
 Neither hypothesis is asserted by the rows: distinctness fails when two stored entries are
 simultaneously conjugate, and coverage fails when the table omits a class of the passport. -/
@@ -415,51 +434,51 @@ namespace BelyiRecord
 
 /-- The stored fields of a row of the LMFDB table of Belyi maps. -/
 inductive StoredField : Type
-  /-- `label`, the label of the Galois orbit. No value is certified: its trailing letter is an
+  /-- {name}`label`, the label of the Galois orbit. No value is certified: its trailing letter is an
   enumeration chosen by the database. -/
   | label
-  /-- `plabel`, the passport label. No value is certified; label semantics are separate. -/
+  /-- {name}`plabel`, the passport label. No value is certified; label semantics are separate. -/
   | plabel
-  /-- `deg`, the degree. Theorem: `IsValidFor.deg_eq`. -/
+  /-- {name}`deg`, the degree. Theorem: {name}`IsValidFor.deg_eq`. -/
   | deg
-  /-- `lambdas`, the full cycle partitions, fixed points included. Theorems:
-  `IsValidFor.lambdas_eq_cycleData` and `IsValidFor.lambdas_eq_partition`. -/
+  /-- {name}`lambdas`, the full cycle partitions, fixed points included. Theorems:
+  {name}`IsValidFor.lambdas_eq_cycleData` and {name}`IsValidFor.lambdas_eq_partition`. -/
   | lambdas
-  /-- `g`, the genus. Theorem: `IsValidFor.g_eq_genus`. -/
+  /-- {name}`g`, the genus. Theorem: {name}`IsValidFor.g_eq_genus`. -/
   | g
-  /-- `orbit_size`, the number of stored embedding entries, which may exceed the number of
+  /-- {lit}`orbit_size`, the number of stored embedding entries, which may exceed the number of
   isomorphism classes in the Galois orbit. Certificate data: the stored embedding entries.
-  Theorems: `IsValidFor.orbitSize_eq` and `IsValidFor.orbitSize_eq_length_triples`. -/
+  Theorems: {name}`IsValidFor.orbitSize_eq` and {name}`IsValidFor.orbitSize_eq_length_triples`. -/
   | orbitSize
-  /-- `base_field`, a field of definition of each map in the orbit, not asserted to be its field of
-  moduli. Certificate data: a model over the field with its base-change isomorphisms, which the row
-  does not carry. -/
+  /-- {lit}`base_field`, a field of definition of each map in the orbit, not asserted to be its
+  field of moduli. Certificate data: a model over the field with its base-change isomorphisms,
+  which the row does not carry. -/
   | baseField
-  /-- `embeddings`, floating-point values of the complex embeddings of the base field. No value is
-  certified; their number is read by the orbit size. -/
+  /-- {name}`embeddings`, floating-point values of the complex embeddings of the base field. No
+  value is certified; their number is read by the orbit size. -/
   | embeddings
-  /-- `triples`, the monodromy triples under the stored embeddings, in the database's convention.
-  Certificate data: the stored triples themselves. Theorems: `IsValidFor.hasPassport` and
-  `IsValidFor.card_storedClasses_le_passportSize`. -/
+  /-- {name}`triples`, the monodromy triples under the stored embeddings, in the database's
+  convention. Certificate data: the stored triples themselves. Theorems:
+  {name}`IsValidFor.hasPassport` and {name}`IsValidFor.card_storedClasses_le_passportSize`. -/
   | triples
-  /-- `triples_cyc`, the stored triples in disjoint cycle notation. Certificate data: the stored
-  notation. Theorems: `IsValidFor.forall₂_isCycleNotation` and
-  `IsValidFor.lambdas_eq_of_mem_triplesCyc`. -/
+  /-- {lit}`triples_cyc`, the stored triples in disjoint cycle notation. Certificate data: the
+  stored notation. Theorems: {name}`IsValidFor.forall₂_isCycleNotation` and
+  {name}`IsValidFor.lambdas_eq_of_mem_triplesCyc`. -/
   | triplesCyc
-  /-- `curve`, the equations of the curve. Without a parse into an algebraic Belyi pair, no value
-  is certified. -/
+  /-- {name}`curve`, the equations of the curve. Without a parse into an algebraic Belyi pair, no
+  value is certified. -/
   | curve
-  /-- `map`, the formula for the map. Without a parse into an algebraic Belyi pair, no value is
-  certified. -/
+  /-- {name}`map`, the formula for the map. Without a parse into an algebraic Belyi pair, no value
+  is certified. -/
   | map
-  /-- `plane_model`, a plane model of the curve. No value is certified. -/
+  /-- {lit}`plane_model`, a plane model of the curve. No value is certified. -/
   | planeModel
-  /-- `plane_constant`, the constant attached to the plane model. No value is certified. -/
+  /-- {lit}`plane_constant`, the constant attached to the plane model. No value is certified. -/
   | planeConstant
-  /-- `curve_label`, the label of an associated curve, absent on rows that have none. No value is
-  certified. -/
+  /-- {lit}`curve_label`, the label of an associated curve, absent on rows that have none. No
+  value is certified. -/
   | curveLabel
-  /-- `friends`, the labels of related objects. No value is certified. -/
+  /-- {name}`friends`, the labels of related objects. No value is certified. -/
   | friends
   deriving DecidableEq, Repr
 
@@ -467,7 +486,7 @@ namespace StoredField
 
 variable {n : ℕ}
 
-/-- The type into which a stored field of a map row of degree `n` is parsed. -/
+/-- The type into which a stored field of a map row of degree {lean}`n` is parsed. -/
 @[expose] def Carrier (n : ℕ) : StoredField → Type
   | label | plabel | curve | map | planeModel | planeConstant => String
   | deg | g | orbitSize => ℕ
@@ -510,7 +529,7 @@ only. -/
   | label | plabel | embeddings | curve | map | planeModel | planeConstant | curveLabel | friends =>
     .carrierOnly
 
-/-- **Intrinsic fields are passport invariants.** Two map rows valid for the same passport store the
+/-- *Intrinsic fields are passport invariants.* Two map rows valid for the same passport store the
 same value in every field whose certification level is an intrinsic theorem. -/
 theorem get_eq_of_isValidFor {f : StoredField} (hf : f.certificationLevel = .intrinsicTheorem)
     {r r' : BelyiRecord n} {P : PassportSpec n} (hr : r.IsValidFor P) (hr' : r'.IsValidFor P) :
@@ -526,7 +545,7 @@ end StoredField
 
 variable {n : ℕ}
 
-/-- **Validity reads only certified fields.** Two map rows that agree on every intrinsic and
+/-- *Validity reads only certified fields.* Two map rows that agree on every intrinsic and
 finite-certificate field are valid for the same passports: validity does not read the base field,
 the embedding values, or any carrier-only field. -/
 theorem isValidFor_congr {r r' : BelyiRecord n}

@@ -7,14 +7,18 @@ module
 
 public import TauCeti.Combinatorics.Quiver.Symmetric
 public import Mathlib.Data.Fintype.EquivFin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Indexed quiver paths, concatenation, and reversal
 
-`TauCeti.Quiver.TotalPath Q` records a path of a quiver together with its source and target. Two
-such paths can be concatenated when the target of the second is the source of the first. The
-partial operation `TauCeti.Quiver.TotalPath.mul?` records this condition with an `Option` result,
-using the later-factor-first order: `x.mul? y` traces `y` and then `x`.
+{forward}`TauCeti.Quiver.TotalPath` of a quiver $`Q` records a path of a quiver together with its
+source and target. Two such paths can be concatenated when the target of the second is the source of
+the first. The partial operation {forward}`TauCeti.Quiver.TotalPath.mul?` records this condition
+with an {name}`Option` result, using the later-factor-first order:
+{forward}`TauCeti.Quiver.TotalPath.mul?` applied to $`x` and then $`y` traces $`y` and then $`x`.
 
 Concatenation adds path lengths and keeps the source of the factor written second — the one traced
 first — so it is the trivial path at a vertex exactly when both its factors are. It is associative
@@ -28,38 +32,42 @@ reversal involutive.
 
 ## Main definitions
 
-* `TauCeti.Quiver.TotalPath`: the total space `Σ a b, Quiver.Path a b` of paths.
-* `TauCeti.Quiver.TotalPath.mul?`: concatenation when the paths meet, and `none` otherwise.
-* `TauCeti.Quiver.TotalPath.pathsContaining`: paths containing a member of a given set as a
+* {forward}`TauCeti.Quiver.TotalPath`: the total space $`\Sigma_{a, b} \operatorname{Path}(a, b)`$
+  of paths.
+* {forward}`TauCeti.Quiver.TotalPath.mul?`: concatenation when the paths meet, and {name}`none`
+  otherwise.
+* {forward}`TauCeti.Quiver.TotalPath.pathsContaining`: paths containing a member of a given set as a
   contiguous subpath.
-* `TauCeti.Quiver.TotalPath.reverse`: reversal of an indexed path, including its endpoints.
+* {forward}`TauCeti.Quiver.TotalPath.reverse`: reversal of an indexed path, including its endpoints.
 
 ## Main results
 
-* `TauCeti.Quiver.finite_of_finite_totalPath` and `TauCeti.Quiver.finite_path_of_finite_totalPath`:
-  a quiver with finitely many indexed paths has finitely many vertices, and finitely many paths
-  between any two of them.
-* `TauCeti.Quiver.TotalPath.eq_nil_iff`: a path is trivial at a vertex exactly when it starts
-  there and has length zero.
-* `TauCeti.Quiver.TotalPath.mul?_eq_none_iff`: concatenation is undefined exactly when the
+* {forward}`TauCeti.Quiver.finite_of_finite_totalPath` and
+  {forward}`TauCeti.Quiver.finite_path_of_finite_totalPath`: a quiver with finitely many indexed
+  paths has finitely many vertices, and finitely many paths between any two of them.
+* {forward}`TauCeti.Quiver.TotalPath.eq_nil_iff`: a path is trivial at a vertex exactly when it
+  starts there and has length zero.
+* {forward}`TauCeti.Quiver.TotalPath.mul?_eq_none_iff`: concatenation is undefined exactly when the
   endpoints do not meet.
-* `TauCeti.Quiver.TotalPath.length_eq_add_of_mul?_eq_some` and
-  `TauCeti.Quiver.TotalPath.fst_of_mul?_eq_some`: concatenation adds lengths and keeps the source
-  of the factor written second, which is traced first.
-* `TauCeti.Quiver.TotalPath.eq_nil_iff_of_mul?_eq_some`: a concatenation is the trivial path at a
-  vertex exactly when both its factors are.
-* `TauCeti.Quiver.TotalPath.mul?_nil_left`, `TauCeti.Quiver.TotalPath.mul?_nil_right`, and
-  `TauCeti.Quiver.TotalPath.mul?_assoc`: trivial-path units and associativity.
-* `TauCeti.Quiver.TotalPath.map_reverse_mul?`: reversal reverses the order of partial concatenation.
-* `TauCeti.Quiver.TotalPath.mk_cons_eq_mk_cons_iff`: a path into a vertex is determined by its
-  last arrow and the path before it.
-* `TauCeti.Quiver.TotalPath.mk_toPath_cons_eq_mk_toPath_cons_iff` characterizes equality of
+* {forward}`TauCeti.Quiver.TotalPath.length_eq_add_of_mul?_eq_some` and
+  {forward}`TauCeti.Quiver.TotalPath.fst_of_mul?_eq_some`: concatenation adds lengths and keeps the
+  source of the factor written second, which is traced first.
+* {forward}`TauCeti.Quiver.TotalPath.eq_nil_iff_of_mul?_eq_some`: a concatenation is the trivial
+  path at a vertex exactly when both its factors are.
+* {forward}`TauCeti.Quiver.TotalPath.mul?_nil_left`,
+  {forward}`TauCeti.Quiver.TotalPath.mul?_nil_right`, and
+  {forward}`TauCeti.Quiver.TotalPath.mul?_assoc`: trivial-path units and associativity.
+* {forward}`TauCeti.Quiver.TotalPath.map_reverse_mul?`: reversal reverses the order of partial
+  concatenation.
+* {forward}`TauCeti.Quiver.TotalPath.mk_cons_eq_mk_cons_iff`: a path into a vertex is determined by
+  its last arrow and the path before it.
+* {forward}`TauCeti.Quiver.TotalPath.mk_toPath_cons_eq_mk_toPath_cons_iff` characterizes equality of
   length-two paths by equality of both indexed arrows.
 
 ## References
 
 Assem--Simson--Skowroński,
-*Elements of the Representation Theory of Associative Algebras I*, Ch. II.
+_Elements of the Representation Theory of Associative Algebras I_, Ch. II.
 -/
 
 public section
@@ -114,9 +122,9 @@ theorem reverse_reverse [HasInvolutiveReverse Q] (x : TotalPath Q) :
   obtain ⟨a, b, p⟩ := x
   simp
 
-/-- An indexed path is the trivial path at `v` exactly when it starts at `v` and has length zero.
-Stated this way the equality is checked against two non-dependent conditions, so recognizing a
-trivial path inside a concatenation needs no transport along the endpoints. -/
+/-- An indexed path is the trivial path at {lean}`v` exactly when it starts at {lean}`v` and has
+length zero. Stated this way the equality is checked against two non-dependent conditions, so
+recognizing a trivial path inside a concatenation needs no transport along the endpoints. -/
 @[simp]
 theorem eq_nil_iff {v : Q} {x : TotalPath Q} :
     x = ⟨v, v, _root_.Quiver.Path.nil⟩ ↔ x.1 = v ∧ x.2.2.length = 0 := by
@@ -130,8 +138,9 @@ theorem eq_nil_iff {v : Q} {x : TotalPath Q} :
     rfl
 
 open scoped Classical in
-/-- Concatenation of indexed paths in the *later factor first* order used by the path algebra:
-`x.mul? y` traces `y` and then `x`, and is `none` unless `y` ends where `x` starts. -/
+/-- Concatenation of indexed paths in the _later factor first_ order used by the path algebra:
+{lean}`x.mul? y` traces {lean}`y` and then {lean}`x`, and is {name}`none` unless {lean}`y` ends
+where {lean}`x` starts. -/
 noncomputable def mul? (x y : TotalPath Q) : Option (TotalPath Q) :=
   if h : y.2.1 = x.1 then some ⟨y.1, x.2.1, (h ▸ y.2.2).comp x.2.2⟩ else none
 
@@ -163,7 +172,7 @@ theorem map_reverse_mul? [HasReverse Q] (x y : TotalPath Q) :
   · rw [mul?_eq_none h, Option.map_none, reverse_mk, reverse_mk,
       mul?_eq_none (fun he ↦ h he.symm)]
 
-/-- **Concatenation adds lengths**: a path produced by `mul?` is as long as its two factors
+/-- *Concatenation adds lengths*: a path produced by {name}`mul?` is as long as its two factors
 together. -/
 theorem length_eq_add_of_mul?_eq_some {x y z : TotalPath Q} (h : mul? x y = some z) :
     z.2.2.length = x.2.2.length + y.2.2.length := by
@@ -177,8 +186,8 @@ theorem length_eq_add_of_mul?_eq_some {x y z : TotalPath Q} (h : mul? x y = some
   · rw [mul?_eq_none hda] at h
     exact absurd h.symm (Option.some_ne_none z)
 
-/-- **Concatenation keeps the source**: a path produced by `mul?` starts where the factor written
-second, which is traced first, starts. -/
+/-- *Concatenation keeps the source*: a path produced by {name}`mul?` starts where the factor
+written second, which is traced first, starts. -/
 theorem fst_of_mul?_eq_some {x y z : TotalPath Q} (h : mul? x y = some z) : z.1 = y.1 := by
   obtain ⟨a, b, p⟩ := x
   obtain ⟨c, d, q⟩ := y
@@ -190,9 +199,9 @@ theorem fst_of_mul?_eq_some {x y z : TotalPath Q} (h : mul? x y = some z) : z.1 
   · rw [mul?_eq_none hda] at h
     exact absurd h.symm (Option.some_ne_none z)
 
-/-- **A concatenation is the trivial path at `v` exactly when both its factors are.** Lengths add
-under `mul?`, so both factors have length zero, and the concatenation starts where the factor
-written second does, so that common endpoint is `v`. -/
+/-- *A concatenation is the trivial path at {lean}`v` exactly when both its factors are.* Lengths
+add under {name}`mul?`, so both factors have length zero, and the concatenation starts where the
+factor written second does, so that common endpoint is {lean}`v`. -/
 theorem eq_nil_iff_of_mul?_eq_some {v : Q} {x y z : TotalPath Q} (h : mul? x y = some z) :
     z = ⟨v, v, _root_.Quiver.Path.nil⟩ ↔
       x = ⟨v, v, _root_.Quiver.Path.nil⟩ ∧ y = ⟨v, v, _root_.Quiver.Path.nil⟩ := by
@@ -210,14 +219,14 @@ theorem eq_nil_iff_of_mul?_eq_some {v : Q} {x y z : TotalPath Q} (h : mul? x y =
   · rintro ⟨⟨-, hx⟩, hy, hy'⟩
     exact ⟨hy, by omega⟩
 
-/-- The trivial path at the target of `x` is a left unit for `x`. -/
+/-- The trivial path at the target of {lean}`x` is a left unit for {lean}`x`. -/
 @[simp]
 theorem mul?_nil_left (x : TotalPath Q) :
     mul? (⟨x.2.1, x.2.1, _root_.Quiver.Path.nil⟩ : TotalPath Q) x = some x := by
   obtain ⟨a, b, p⟩ := x
   simp
 
-/-- The trivial path at the source of `x` is a right unit for `x`. -/
+/-- The trivial path at the source of {lean}`x` is a right unit for {lean}`x`. -/
 @[simp]
 theorem mul?_nil_right (x : TotalPath Q) :
     mul? x (⟨x.1, x.1, _root_.Quiver.Path.nil⟩ : TotalPath Q) = some x := by
@@ -243,13 +252,13 @@ theorem mul?_assoc (x y z : TotalPath Q) :
       rw [mul?_mk, Option.bind_some, mul?_eq_none (by simpa using h₁)]
     · rw [mul?_eq_none (by simpa using h₂), Option.bind_none]
 
-/-- Paths containing an element of `S` as a contiguous subpath. The paths before and after
+/-- Paths containing an element of {lean}`S` as a contiguous subpath. The paths before and after
 the chosen occurrence can both be trivial. -/
 def pathsContaining (S : Set (TotalPath Q)) : Set (TotalPath Q) :=
   {p | ∃ q ∈ S, ∃ (l : _root_.Quiver.Path p.1 q.1) (r : _root_.Quiver.Path q.2.1 p.2.1),
     p.2.2 = (l.comp q.2.2).comp r}
 
-/-- Membership in `pathsContaining S` is a factorization with a middle path in `S`. -/
+/-- Membership in {lean}`pathsContaining S` is a factorization with a middle path in {lean}`S`. -/
 @[simp]
 theorem mem_pathsContaining_iff {S : Set (TotalPath Q)} {p : TotalPath Q} :
     p ∈ pathsContaining S ↔
@@ -257,8 +266,8 @@ theorem mem_pathsContaining_iff {S : Set (TotalPath Q)} {p : TotalPath Q} :
         p.2.2 = (l.comp q.2.2).comp r :=
   Iff.rfl
 
-/-- **A path into `j` is determined by its last arrow and the path before it**: two indexed paths
-ending in arrows into `j` agree exactly when their prefixes and their last arrows do. -/
+/-- *A path into {lean}`j` is determined by its last arrow and the path before it*: two indexed
+paths ending in arrows into {lean}`j` agree exactly when their prefixes and their last arrows do. -/
 theorem mk_cons_eq_mk_cons_iff {s s' i i' j : Q} {p : _root_.Quiver.Path s i}
     {p' : _root_.Quiver.Path s' i'} {b : i ⟶ j} {b' : i' ⟶ j} :
     (⟨s', j, p'.cons b'⟩ : TotalPath Q) = ⟨s, j, p.cons b⟩ ↔

@@ -14,26 +14,32 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import TauCeti.Combinatorics.Regularity.Partition.Equitabilise
 import TauCeti.Order.Partition.Finpartition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Almost-refinement of finite partitions
 
-A finite partition `P` of `s` *almost refines* a partition `P₀` of `s` up to `δ` when every part
-`A` of `P₀` is covered, except for at most `δ * #A` of its elements, by parts of `P` contained in
-`A`. Divisibility usually prevents an equipartition with a prescribed number of parts from refining
-a given partition exactly, but `Finpartition.equitabilise` always produces one that almost refines
-it. Almost-refinement is preserved by passing to an exact refinement, so iterated refinement
-procedures, such as the energy increment in Szemerédi's regularity lemma, keep it.
+A finite partition $`P` of $`s` _almost refines_ a partition $`P_0` of $`s` up to $`\delta` when
+every part $`A` of $`P_0` is covered, except for at most $`\delta \cdot \#A` of its elements, by
+parts of $`P` contained in $`A`. Divisibility usually prevents an equipartition with a prescribed
+number of parts from refining a given partition exactly, but {name}`Finpartition.equitabilise`
+always produces one that almost refines it. Almost-refinement is preserved by passing to an exact
+refinement, so iterated refinement procedures, such as the energy increment in Szemerédi's
+regularity lemma, keep it.
 
 ## Main declarations
 
-* `Finpartition.AlmostRefines P P₀ δ`: `P` almost refines `P₀` up to `δ`.
-* `Finpartition.almostRefines_iff`: the canonical cover is by all parts of `P` contained in `A`.
-* `Finpartition.almostRefines_of_le`: an exact refinement almost refines up to any `δ ≥ 0`.
-* `Finpartition.AlmostRefines.mono_left`: almost-refinement passes to exact refinements.
-* `Finpartition.IsEquipartition.exists_equipartition_card_eq_almostRefines`: an equipartition
-  with `k` parts is almost refined, up to `δ`, by an equipartition with any number `n ≥ 2k / δ`
-  of parts, provided `n` is at most the size of the ground set.
+* {forward_lean}`Finpartition.AlmostRefines P P₀ δ`: $`P` almost refines $`P_0` up to $`\delta`.
+* {forward}`Finpartition.almostRefines_iff`: the canonical cover is by all parts of $`P` contained
+  in $`A`.
+* {forward}`Finpartition.almostRefines_of_le`: an exact refinement almost refines up to any
+  $`\delta \ge 0`.
+* {forward}`Finpartition.AlmostRefines.mono_left`: almost-refinement passes to exact refinements.
+* {forward}`Finpartition.IsEquipartition.exists_equipartition_card_eq_almostRefines`: an
+  equipartition with $`k` parts is almost refined, up to $`\delta`, by an equipartition with any
+  number $`n \ge 2k / \delta` of parts, provided $`n` is at most the size of the ground set.
 -/
 
 public section
@@ -44,13 +50,13 @@ namespace Finpartition
 
 variable {α : Type*} [DecidableEq α] {s : Finset α} {P P₀ Q : Finpartition s} {δ δ' : ℝ}
 
-/-- `P` almost refines `P₀` up to `δ`: each part `A` of `P₀` contains a family of parts of `P`
-whose union misses at most `δ * #A` elements of `A`. -/
+/-- {lean}`P` almost refines {lean}`P₀` up to {lean}`δ`: each part $`A` of {lean}`P₀` contains a
+family of parts of {lean}`P` whose union misses at most {forward_lean}`δ * #A` elements of $`A`. -/
 def AlmostRefines (P P₀ : Finpartition s) (δ : ℝ) : Prop :=
   ∀ A ∈ P₀.parts, ∃ T ⊆ P.parts, (∀ B ∈ T, B ⊆ A) ∧ (#(A \ T.biUnion id) : ℝ) ≤ δ * #A
 
-/-- Almost-refinement only has to be checked on the largest admissible cover: the parts of `P`
-contained in a given part of `P₀`. -/
+/-- Almost-refinement only has to be checked on the largest admissible cover: the parts of {lean}`P`
+contained in a given part of {lean}`P₀`. -/
 theorem almostRefines_iff : P.AlmostRefines P₀ δ ↔
     ∀ A ∈ P₀.parts, (#(A \ {B ∈ P.parts | B ⊆ A}.biUnion id) : ℝ) ≤ δ * #A := by
   refine ⟨fun h A hA ↦ ?_, fun h A hA ↦
@@ -72,8 +78,8 @@ theorem almostRefines_of_le (h : P ≤ P₀) (hδ : 0 ≤ δ) : P.AlmostRefines 
   rw [biUnion_filter_subset_eq_of_le h hA, Finset.sdiff_self, card_empty, Nat.cast_zero]
   positivity
 
-/-- An exact refinement of a partition almost refining `P₀` almost refines `P₀` with the same
-tolerance. -/
+/-- An exact refinement of a partition almost refining {lean}`P₀` almost refines {lean}`P₀` with the
+same tolerance. -/
 theorem AlmostRefines.mono_left (hQP : Q ≤ P) (h : P.AlmostRefines P₀ δ) :
     Q.AlmostRefines P₀ δ := by
   rw [almostRefines_iff] at h ⊢
@@ -87,10 +93,10 @@ theorem AlmostRefines.mono_left (hQP : Q ≤ P) (h : P.AlmostRefines P₀ δ) :
     exact ⟨hC.1, hC.2.trans hB.2⟩
   gcongr
 
-/-- If `P` is an equipartition of `s` into `k` parts and `0 < n ≤ #s` with `2k ≤ δn`, then some
-equipartition of `s` into exactly `n` parts almost refines `P` up to `δ`. It is obtained from
-`Finpartition.equitabilise`, which leaves at most `#s / n` elements of each part of `P`
-uncovered. -/
+/-- If {lean}`P` is an equipartition of {lean}`s` into $`k` parts and {lean}`0 < n ∧ n ≤ #s` with
+$`2k \le \delta n`, then some equipartition of {lean}`s` into exactly {lean}`n` parts almost refines
+{lean}`P` up to {lean}`δ`. It is obtained from {name}`Finpartition.equitabilise`, which leaves at
+most {lean}`#s / n` elements of each part of {lean}`P` uncovered. -/
 theorem IsEquipartition.exists_equipartition_card_eq_almostRefines (hP : P.IsEquipartition)
     {n : ℕ} (hn : n ≠ 0) (hns : n ≤ #s) (hδ : 2 * #P.parts ≤ δ * n) :
     ∃ Q : Finpartition s, Q.IsEquipartition ∧ #Q.parts = n ∧ Q.AlmostRefines P δ := by

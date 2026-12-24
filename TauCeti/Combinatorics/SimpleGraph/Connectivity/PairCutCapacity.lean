@@ -12,6 +12,9 @@ public import Mathlib.Data.Set.Card
 public import TauCeti.Data.Sym.Crosses
 public import TauCeti.Order.Lattice.Submodular
 import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Capacities of undirected cuts on unordered pairs
@@ -21,15 +24,16 @@ support graph. Diagonal pairs never contribute to a cut and are ignored by the s
 
 ## Main definitions
 
-* `TauCeti.pairCutCapacity`: the capacity of a cut for weights on unordered vertex pairs.
-* `TauCeti.capacitySupport`: the simple support graph of a pair-capacity function.
-* `SimpleGraph.unitCutCapacity`: the number of graph edges crossing a vertex cut.
+* {forward}`TauCeti.pairCutCapacity`: the capacity of a cut for weights on unordered vertex pairs.
+* {forward}`TauCeti.capacitySupport`: the simple support graph of a pair-capacity function.
+* {forward}`SimpleGraph.unitCutCapacity`: the number of graph edges crossing a vertex cut.
 
 ## Main result
 
-* `TauCeti.isSubmodular_pairCutCapacity`: a pair-capacity function nonnegative off the diagonal
-  has a submodular cut function.
-* `TauCeti.isSymmSubmodular_pairCutCapacity`: the same cut function is symmetric submodular.
+* {forward}`TauCeti.isSubmodular_pairCutCapacity`: a pair-capacity function nonnegative off the
+  diagonal has a submodular cut function.
+* {forward}`TauCeti.isSymmSubmodular_pairCutCapacity`: the same cut function is symmetric
+  submodular.
 -/
 
 public section
@@ -41,7 +45,7 @@ namespace TauCeti
 variable {V K : Type*}
 
 open Classical in
-/-- The capacity of the undirected cut with source side `S` for weights on unordered vertex
+/-- The capacity of the undirected cut with source side {lean}`S` for weights on unordered vertex
 pairs. Each crossing pair is counted once; diagonal pairs never cross. -/
 noncomputable def pairCutCapacity [Fintype V] [AddCommMonoid K]
     (c : Sym2 V → K) (S : Finset V) : K :=
@@ -54,7 +58,7 @@ theorem pairCutCapacity_zero [Fintype V] [AddCommMonoid K] :
   funext S
   simp [pairCutCapacity]
 
-/-- The defining finite-sum formula for `pairCutCapacity`. -/
+/-- The defining finite-sum formula for {name}`pairCutCapacity`. -/
 theorem pairCutCapacity_def [Fintype V] [AddCommMonoid K]
     (c : Sym2 V → K) (S : Finset V)
     [DecidablePred fun p : Sym2 V ↦ p.Crosses (S : Set V)] :
@@ -91,8 +95,8 @@ theorem pairCutCapacity_univ [Fintype V] [AddCommMonoid K] (c : Sym2 V → K) :
   classical
   rw [← compl_empty, pairCutCapacity_compl, pairCutCapacity_empty]
 
-/-- The cut function of weights nonnegative on pairs of distinct vertices is submodular.
-Diagonal weights are unrestricted. Together with `pairCutCapacity_compl`, this makes it a symmetric
+/-- The cut function of weights nonnegative on pairs of distinct vertices is submodular. Diagonal
+weights are unrestricted. Together with {name}`pairCutCapacity_compl`, this makes it a symmetric
 submodular set function. -/
 theorem isSubmodular_pairCutCapacity [Fintype V] [DecidableEq V] [AddCommMonoid K]
     [Preorder K] [IsOrderedAddMonoid K] (c : Sym2 V → K)

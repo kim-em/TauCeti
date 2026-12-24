@@ -14,67 +14,77 @@ public import TauCeti.Combinatorics.Quiver.Path.LoopErasure
 import Mathlib.Data.Set.Finite.Lemmas
 import Mathlib.Data.Set.Finite.List
 import TauCeti.Combinatorics.Quiver.Path.Weight
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weights of walks and weighted distances
 
-For a weight `w : TauCeti.Assignment Q R` on the arrows of an arrow family `Q`, the weight
-`TauCeti.walkWeight w p` of a walk `p` is the sum of the weights of the arrows it traverses, with
-repetitions. It abbreviates Mathlib's `Quiver.Path.addWeight` for the quiver whose arrows are `Q`,
-in the way `TauCeti.ArrowWalk.length` abbreviates `Quiver.Path.length`.
+For a weight {forward_lean (ns := TauCeti)}`(w : TauCeti.Assignment Q R)` on the arrows of an arrow
+family $`Q`, the weight {forward}`TauCeti.walkWeight` applied to $`w` and $`p` of a walk $`p` is the
+sum of the weights of the arrows it traverses, with repetitions. It abbreviates Mathlib's
+{name}`Quiver.Path.addWeight` for the quiver whose arrows are $`Q`, in the way
+{name}`TauCeti.ArrowWalk.length` abbreviates {name}`Quiver.Path.length`.
 
-A walk is *shortest* when it weighs at most as much as every walk with the same ends, and a weight
-is *conservative* when every closed walk has nonnegative weight. The distance from `s` to `t` takes
-values in `WithTop R` and is a relation, not a function: `TauCeti.IsDist w s t x` says that `x` is
-the least element of the set made of `⊤` and the weights of the walks from `s` to `t`. Thus the
-distance is `⊤` exactly when there is no walk, it is the weight of a shortest walk when there is
-one, and no `x` satisfies the relation when some walk from `s` to `t` exists and the weights of
-the walks from `s` to `t` have no least element. For integer weights, this is the case when some
-walk from `s` to `t` passes through a closed walk of negative weight, since that closed walk can be
+A walk is _shortest_ when it weighs at most as much as every walk with the same ends, and a weight
+is _conservative_ when every closed walk has nonnegative weight. The distance from $`s` to $`t`
+takes values in {forward_lean}`WithTop R` and is a relation, not a function:
+{forward}`TauCeti.IsDist` applied to $`w`, $`s`, $`t` and $`x` says that $`x` is the least element
+of the set made of $`\top` and the weights of the walks from $`s` to $`t`. Thus the distance is
+$`\top` exactly when there is no walk, it is the weight of a shortest walk when there is one, and no
+$`x` satisfies the relation when some walk from $`s` to $`t` exists and the weights of the walks
+from $`s` to $`t` have no least element. For integer weights, this is the case when some walk from
+$`s` to $`t` passes through a closed walk of negative weight, since that closed walk can be
 repeated. No infimum is taken, so no junk value appears in that case.
 
 ## Main definitions
 
-* `TauCeti.walkWeight w p`: the weight of the walk `p` for the arrow weight `w`.
-* `TauCeti.IsShortest w p`: `p` weighs at most as much as every walk with the ends of `p`.
-* `TauCeti.IsConservative w`: every closed walk has nonnegative weight.
-* `TauCeti.IsDist w s t x`: `x` is the distance from `s` to `t`.
+* {forward}`TauCeti.walkWeight` applied to $`w` and $`p`: the weight of the walk $`p` for the arrow
+  weight $`w`.
+* {forward}`TauCeti.IsShortest` applied to $`w` and $`p`: $`p` weighs at most as much as every walk
+  with the ends of $`p`.
+* {forward}`TauCeti.IsConservative` applied to $`w`: every closed walk has nonnegative weight.
+* {forward}`TauCeti.IsDist` applied to $`w`, $`s`, $`t` and $`x`: $`x` is the distance from $`s` to
+  $`t`.
 
 ## Main results
 
-* `TauCeti.walkWeight_toPath`: the walk along a single arrow has the weight of that arrow.
-* `TauCeti.walkWeight_nonneg`: if every arrow has nonnegative weight, so does every walk.
-* `TauCeti.walkWeight_eq_sum_arrows`: the weight of a walk is the sum of `w` over the list of
-  arrows that it traverses.
-* `TauCeti.eq_add_walkWeight_of_forall_mem_arrows`: along a walk whose arrows `e` from `a` to
-  `b` all satisfy `y b = y a + w e`, the function `y` rises by the weight of the walk.
-* `TauCeti.isDist_top_iff` and `TauCeti.isDist_coe_iff`: the distance is `⊤` exactly when there
-  is no walk, and a value `x : R` exactly when some shortest walk has weight `x`.
-* `TauCeti.IsDist.le_walkWeight`: the distance is at most the weight of every walk with the same
-  ends.
-* `TauCeti.IsDist.unique`: at most one value is the distance.
-* `TauCeti.isDist_self_iff`: the distance from a vertex to itself exists exactly when the closed
-  walks there have nonnegative weight, and it is then `0`.
-* `TauCeti.IsDist.le_add`: the triangle inequality.
-* `TauCeti.IsShortest.of_comp_left` and `TauCeti.IsShortest.of_comp_right`: the two parts of a
-  shortest walk are shortest walks.
-* `TauCeti.IsShortest.walkWeight_nonneg`: a closed walk at a vertex of a shortest walk has
+* {forward}`TauCeti.walkWeight_toPath`: the walk along a single arrow has the weight of that arrow.
+* {forward}`TauCeti.walkWeight_nonneg`: if every arrow has nonnegative weight, so does every walk.
+* {forward}`TauCeti.walkWeight_eq_sum_arrows`: the weight of a walk is the sum of $`w` over the list
+  of arrows that it traverses.
+* {forward}`TauCeti.eq_add_walkWeight_of_forall_mem_arrows`: along a walk whose arrows $`e` from
+  $`a` to $`b` all satisfy $`y(b) = y(a) + w(e)`, the function $`y` rises by the weight of the walk.
+* {forward}`TauCeti.isDist_top_iff` and {forward}`TauCeti.isDist_coe_iff`: the distance is $`\top`
+  exactly when there is no walk, and a value $`x : R` exactly when some shortest walk has weight
+  $`x`.
+* {forward}`TauCeti.IsDist.le_walkWeight`: the distance is at most the weight of every walk with the
+  same ends.
+* {forward}`TauCeti.IsDist.unique`: at most one value is the distance.
+* {forward}`TauCeti.isDist_self_iff`: the distance from a vertex to itself exists exactly when the
+  closed walks there have nonnegative weight, and it is then $`0`.
+* {forward}`TauCeti.IsDist.le_add`: the triangle inequality.
+* {forward}`TauCeti.IsShortest.of_comp_left` and {forward}`TauCeti.IsShortest.of_comp_right`: the
+  two parts of a shortest walk are shortest walks.
+* {forward}`TauCeti.IsShortest.walkWeight_nonneg`: a closed walk at a vertex of a shortest walk has
   nonnegative weight.
-* `Quiver.Path.exists_nodup_addWeight_le` and `TauCeti.IsConservative.exists_isPath_walkWeight_le`:
-  when the closed walks at the vertices of a walk have nonnegative weight, some path with the
-  same ends weighs at most as much as the walk.
-* `TauCeti.ArrowWalk.finite_walkWeight_isPath` and
-  `TauCeti.ArrowWalk.finite_walkWeight_isPath_target`: finitely many arrows give finitely many
-  path weights between any two vertices, and into any vertex from all starts together.
-* `TauCeti.exists_isPath_isShortest`: with finitely many arrows and linearly ordered weights
-  with monotone addition on both sides, if a walk exists and all closed walks on routes between
-  its ends have nonnegative weight, there is a shortest path.
-* `TauCeti.forall_exists_isDist_iff`: for finitely many arrows, distances exist for all pairs
-  exactly when the weight is conservative.
+* {name}`Quiver.Path.exists_nodup_addWeight_le` and
+  {forward}`TauCeti.IsConservative.exists_isPath_walkWeight_le`: when the closed walks at the
+  vertices of a walk have nonnegative weight, some path with the same ends weighs at most as much as
+  the walk.
+* {forward}`TauCeti.ArrowWalk.finite_walkWeight_isPath` and
+  {forward}`TauCeti.ArrowWalk.finite_walkWeight_isPath_target`: finitely many arrows give finitely
+  many path weights between any two vertices, and into any vertex from all starts together.
+* {forward}`TauCeti.exists_isPath_isShortest`: with finitely many arrows and linearly ordered
+  weights with monotone addition on both sides, if a walk exists and all closed walks on routes
+  between its ends have nonnegative weight, there is a shortest path.
+* {forward}`TauCeti.forall_exists_isDist_iff`: for finitely many arrows, distances exist for all
+  pairs exactly when the weight is conservative.
 
 ## References
 
-* [Schrijver2017] A. Schrijver, *A Course in Combinatorial Optimization*, lecture notes,
+* \[Schrijver2017\] A. Schrijver, _A Course in Combinatorial Optimization_, lecture notes,
   CWI/UvA, version of March 23, 2017, Theorem 1.9, pp. 12–13.
 -/
 
@@ -88,31 +98,33 @@ section AddMonoid
 
 variable [AddMonoid R]
 
-/-- The weight of a walk for the arrow weight `w`: the sum of the weights of the arrows that the
-walk traverses, with repetitions. It is Mathlib's `Quiver.Path.addWeight` for the quiver whose
-arrows are `Q`. -/
+/-- The weight of a walk for the arrow weight {lean}`w`: the sum of the weights of the arrows that
+the walk traverses, with repetitions. It is Mathlib's {name}`Quiver.Path.addWeight` for the quiver
+whose arrows are {lean}`Q`. -/
 abbrev walkWeight (w : Assignment Q R) {s t : V} (p : ArrowWalk Q s t) : R :=
   @Quiver.Path.addWeight V ⟨Q⟩ R _ (fun {_ _} e ↦ w e) s t p
 
 /-- The walk of length zero has weight zero. This is not a simp lemma, since simp already rewrites
-its left-hand side by `Quiver.Path.addWeight_nil`. -/
+its left-hand side by {name}`Quiver.Path.addWeight_nil`. -/
 theorem walkWeight_nil (w : Assignment Q R) (s : V) :
     walkWeight w (ArrowWalk.nil s : ArrowWalk Q s s) = 0 :=
   @Quiver.Path.addWeight_nil V ⟨Q⟩ R _ (fun {_ _} e ↦ w e) s
 
-/-- The weight of `p.cons e` is the weight of `p` plus the weight of `e`. This is not a simp lemma,
-since simp already rewrites its left-hand side by `Quiver.Path.addWeight_cons`. -/
+/-- The weight of {lean}`p.cons e` is the weight of {lean}`p` plus the weight of {lean}`e`. This is
+not a simp lemma, since simp already rewrites its left-hand side by
+{name}`Quiver.Path.addWeight_cons`. -/
 theorem walkWeight_cons (w : Assignment Q R) {s t x : V} (p : ArrowWalk Q s t) (e : Q t x) :
     walkWeight w (p.cons e) = walkWeight w p + w e :=
   @Quiver.Path.addWeight_cons V ⟨Q⟩ R _ (fun {_ _} e ↦ w e) s t x p e
 
-/-- The weight of `p.comp q` is the weight of `p` plus the weight of `q`. This is not a simp
-lemma, since simp already rewrites its left-hand side by `Quiver.Path.addWeight_comp`. -/
+/-- The weight of {lean}`p.comp q` is the weight of {lean}`p` plus the weight of {lean}`q`. This is
+not a simp lemma, since simp already rewrites its left-hand side by
+{name}`Quiver.Path.addWeight_comp`. -/
 theorem walkWeight_comp (w : Assignment Q R) {s t x : V} (p : ArrowWalk Q s t)
     (q : ArrowWalk Q t x) : walkWeight w (p.comp q) = walkWeight w p + walkWeight w q :=
   @Quiver.Path.addWeight_comp V ⟨Q⟩ R _ (fun {_ _} e ↦ w e) s t x p q
 
-/-- The walk along a single arrow `e` has the weight of `e`. -/
+/-- The walk along a single arrow {lean}`e` has the weight of {lean}`e`. -/
 theorem walkWeight_toPath (w : Assignment Q R) {s t : V} (e : Q s t) :
     walkWeight w (@Quiver.Hom.toPath V ⟨Q⟩ s t e) = w e :=
   @Quiver.Path.addWeight_toPath V ⟨Q⟩ R _ (fun {_ _} e ↦ w e) s t e
@@ -131,8 +143,10 @@ theorem walkWeight_eq_sum_arrows (w : Assignment Q R) {s t : V} (p : ArrowWalk Q
   | cons p e ih => simp only [walkWeight_cons, ArrowWalk.arrows_cons, List.map_append,
       List.sum_append, ih, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, add_zero]
 
-/-- Along a walk all of whose arrows are tight for `y`, that is `y b = y a + w e` for each of its
-arrows `e` from `a` to `b`, the value of `y` rises by the weight of the walk. -/
+/-- Along a walk all of whose arrows are tight for {lean}`y`, that is $`y(b) = y(a) + w(e)` for each
+of its arrows $`e` from {lean}`a` to {lean}`b`, the value of {lean}`y` rises by the weight of the
+walk.
+-/
 theorem eq_add_walkWeight_of_forall_mem_arrows {w : Assignment Q R} {y : V → WithTop R} {a b : V}
     (p : ArrowWalk Q a b)
     (hp : ∀ x ∈ p.arrows, y x.2.1 = y x.1 + (w x.2.2 : WithTop R)) :
@@ -164,8 +178,8 @@ theorem ArrowWalk.finite_walkWeight_isPath [Finite (Σ x y, Q x y)] (w : Assignm
     (s t : V) : ((fun q : ArrowWalk Q s t ↦ walkWeight w q) '' {q | q.IsPath}).Finite :=
   (finite_walkWeight_isPath_target w t).subset fun _ ⟨q, hq, hr⟩ ↦ ⟨s, q, hq, hr⟩
 
-/-- A walk along the arrows of positive capacity for `c` has, in `Q`, the weight that it has for
-the restriction of the weight to those arrows. -/
+/-- A walk along the arrows of positive capacity for {lean}`c` has, in {lean}`Q`, the weight that it
+has for the restriction of the weight to those arrows. -/
 theorem PositiveHom.walkWeight_mapPath_incl {K : Type*} [Zero K] [LT K] {c : Assignment Q K}
     (w : Assignment Q R) {s t : V} (p : ArrowWalk (PositiveHom c) s t) :
     walkWeight w (@Prefunctor.mapPath V ⟨PositiveHom c⟩ V ⟨Q⟩ (incl c) s t p) =
@@ -192,10 +206,10 @@ theorem isConservative_def {w : Assignment Q R} :
     IsConservative w ↔ ∀ ⦃v : V⦄ (c : ArrowWalk Q v v), 0 ≤ walkWeight w c :=
   Iff.rfl
 
-/-- The distance from `s` to `t`, as a relation: `x` is the least element of the set made of `⊤`
-and the weights of the walks from `s` to `t`. It is `⊤` when there is no walk, and no `x`
-satisfies it when some walk from `s` to `t` exists and the weights of the walks from `s` to `t`
-have no least element. -/
+/-- The distance from {lean}`s` to {lean}`t`, as a relation: {lean}`x` is the least element of the
+set made of $`\top` and the weights of the walks from {lean}`s` to {lean}`t`. It is $`\top` when
+there is no walk, and no {lean}`x` satisfies it when some walk from {lean}`s` to {lean}`t` exists
+and the weights of the walks from {lean}`s` to {lean}`t` have no least element. -/
 def IsDist (w : Assignment Q R) (s t : V) (x : WithTop R) : Prop :=
   IsLeast (insert ⊤ (Set.range fun p : ArrowWalk Q s t ↦ ((walkWeight w p : R) : WithTop R))) x
 
@@ -207,12 +221,13 @@ theorem isDist_def {w : Assignment Q R} {s t : V} {x : WithTop R} :
 
 variable {w : Assignment Q R} {s t u : V}
 
-/-- The distance from `s` to `t` is at most the weight of every walk from `s` to `t`. -/
+/-- The distance from {lean}`s` to {lean}`t` is at most the weight of every walk from {lean}`s` to
+{lean}`t`. -/
 theorem IsDist.le_walkWeight {x : WithTop R} (h : IsDist w s t x) (p : ArrowWalk Q s t) :
     x ≤ ((walkWeight w p : R) : WithTop R) :=
   h.2 (Set.mem_insert_of_mem _ ⟨p, rfl⟩)
 
-/-- The distance is `⊤` exactly when there is no walk. -/
+/-- The distance is $`\top` exactly when there is no walk. -/
 @[simp]
 theorem isDist_top_iff : IsDist w s t ⊤ ↔ IsEmpty (ArrowWalk Q s t) := by
   refine ⟨fun h ↦ ⟨fun p ↦ WithTop.not_top_le_coe _ (h.le_walkWeight p)⟩,
@@ -221,7 +236,7 @@ theorem isDist_top_iff : IsDist w s t ⊤ ↔ IsEmpty (ArrowWalk Q s t) := by
   · exact le_top
   · exact isEmptyElim p
 
-/-- The distance is a value `x : R` exactly when some shortest walk has weight `x`. -/
+/-- The distance is a value $`x : R` exactly when some shortest walk has weight {lean}`x`. -/
 theorem isDist_coe_iff {x : R} :
     IsDist w s t x ↔ ∃ p : ArrowWalk Q s t, IsShortest w p ∧ walkWeight w p = x := by
   constructor
@@ -242,7 +257,7 @@ theorem IsShortest.isDist {p : ArrowWalk Q s t} (hp : IsShortest w p) :
     IsDist w s t ((walkWeight w p : R) : WithTop R) :=
   isDist_coe_iff.2 ⟨p, hp, rfl⟩
 
-/-- **Triangle inequality** for distances. -/
+/-- *Triangle inequality* for distances. -/
 theorem IsDist.le_add {x y z : WithTop R} (hst : IsDist w s t x) (htu : IsDist w t u y)
     (hsu : IsDist w s u z) : z ≤ x + y := by
   induction x using WithTop.recTopCoe with
@@ -256,12 +271,12 @@ theorem IsDist.le_add {x y z : WithTop R} (hst : IsDist w s t x) (htu : IsDist w
       rw [← WithTop.coe_add, ← walkWeight_comp]
       exact hsu.le_walkWeight (p.comp q)
 
-/-- **Optimal substructure**: an initial segment of a shortest walk is a shortest walk. -/
+/-- *Optimal substructure*: an initial segment of a shortest walk is a shortest walk. -/
 theorem IsShortest.of_comp_left [AddRightReflectLE R] {p : ArrowWalk Q s t}
     {q : ArrowWalk Q t u} (h : IsShortest w (p.comp q)) : IsShortest w p := fun p' ↦
   le_of_add_le_add_right (by simpa only [walkWeight_comp] using h (p'.comp q))
 
-/-- **Optimal substructure**: a final segment of a shortest walk is a shortest walk. -/
+/-- *Optimal substructure*: a final segment of a shortest walk is a shortest walk. -/
 theorem IsShortest.of_comp_right [AddLeftReflectLE R] {p : ArrowWalk Q s t}
     {q : ArrowWalk Q t u} (h : IsShortest w (p.comp q)) : IsShortest w q := fun q' ↦
   le_of_add_le_add_left (by simpa only [walkWeight_comp] using h (p.comp q'))
@@ -277,13 +292,13 @@ theorem IsShortest.walkWeight_nonneg [AddLeftReflectLE R] [AddRightReflectLE R]
 
 end LE
 
-/-- At most one value is the distance from `s` to `t`. -/
+/-- At most one value is the distance from {lean}`s` to {lean}`t`. -/
 theorem IsDist.unique [PartialOrder R] {w : Assignment Q R} {s t : V} {x y : WithTop R}
     (hx : IsDist w s t x) (hy : IsDist w s t y) : x = y :=
   IsLeast.unique hx hy
 
 /-- The distance from a vertex to itself exists exactly when every closed walk there has
-nonnegative weight, and it is then `0`. -/
+nonnegative weight, and it is then $`0`. -/
 theorem isDist_self_iff [PartialOrder R] [AddLeftReflectLE R] {w : Assignment Q R} {s : V}
     {x : WithTop R} :
     IsDist w s s x ↔ x = 0 ∧ ∀ c : ArrowWalk Q s s, 0 ≤ walkWeight w c := by
@@ -309,8 +324,8 @@ section Preorder
 
 variable [Preorder R] [AddLeftMono R] [AddRightMono R] {s t : V}
 
-/-- If every closed walk at a vertex on an `s`–`t` route has nonnegative weight, then every walk
-from `s` to `t` weighs at least as much as some path with the same ends. -/
+/-- If every closed walk at a vertex on an {lean}`s`–{lean}`t` route has nonnegative weight, then
+every walk from {lean}`s` to {lean}`t` weighs at least as much as some path with the same ends. -/
 theorem exists_isPath_walkWeight_le (w : Assignment Q R)
     (hw : ∀ ⦃v⦄ (c : ArrowWalk Q v v), Nonempty (ArrowWalk Q s v) →
       Nonempty (ArrowWalk Q v t) → 0 ≤ walkWeight w c)
@@ -333,10 +348,11 @@ theorem IsConservative.exists_isPath_walkWeight_le {w : Assignment Q R} (hw : Is
 end Preorder
 
 /-- For an arrow family with finitely many arrows and linearly ordered weights with monotone
-addition on both sides, if `t` is reachable from `s` and every closed walk at a vertex on an
-`s`–`t` route has nonnegative weight, then there is a shortest path from `s` to `t`.
+addition on both sides, if {lean}`t` is reachable from {lean}`s` and every closed walk at a vertex
+on an {lean}`s`–{lean}`t` route has nonnegative weight, then there is a shortest path from {lean}`s`
+to {lean}`t`.
 
-The classical version in [Schrijver2017, Theorem 1.9] assumes real lengths and no negative
+The classical version in \[Schrijver2017, Theorem 1.9\] assumes real lengths and no negative
 directed circuit. -/
 theorem exists_isPath_isShortest [Finite (Σ x y, Q x y)] [LinearOrder R]
     [AddLeftMono R] [AddRightMono R] (w : Assignment Q R) {s t : V}
@@ -357,8 +373,8 @@ theorem exists_isPath_isShortest [Finite (Σ x y, Q x y)] [LinearOrder R]
   exact ⟨q, hq, hs⟩
 
 /-- For an arrow family with finitely many arrows, every pair of vertices has a distance
-`IsDist` if and only if the weight is `IsConservative`. The weights form a linearly ordered additive
-monoid with left order reflection and right monotonicity. -/
+{name}`IsDist` if and only if the weight is {name}`IsConservative`. The weights form a linearly
+ordered additive monoid with left order reflection and right monotonicity. -/
 @[simp]
 theorem forall_exists_isDist_iff [Finite (Σ x y, Q x y)] [LinearOrder R]
     [AddLeftReflectLE R] [AddRightMono R] (w : Assignment Q R) :

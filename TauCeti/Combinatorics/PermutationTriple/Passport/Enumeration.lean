@@ -6,27 +6,30 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Combinatorics.PermutationTriple.Passport.Class
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Executable passport fibers
 
 A passport compares monodromy subgroups up to conjugacy in the symmetric group. A subgroup
 itself has no decidable equality, so executable enumeration takes its elements as a finset.
-`TauCeti.passportTriples` filters connected triples by that finset, up to conjugacy, and by
-three ordered cycle partitions. `TauCeti.passportClasses` lists the resulting relabeling
+{forward}`TauCeti.passportTriples` filters connected triples by that finset, up to conjugacy, and by
+three ordered cycle partitions. {forward}`TauCeti.passportClasses` lists the resulting relabeling
 orbits as finsets of connected triples, without choosing representatives.
 
 Whenever the input finset presents a conjugate of the reference subgroup of a
-`TauCeti.PassportSpec`, these computations give exactly its triples and classes. In particular,
-`TauCeti.card_passportClasses` identifies the computed cardinality with
-`TauCeti.PassportSpec.passportSize`.
+{name}`TauCeti.PassportSpec`, these computations give exactly its triples and classes. In
+particular, {forward}`TauCeti.card_passportClasses` identifies the computed cardinality with
+{name}`TauCeti.PassportSpec.passportSize`.
 
 The input need not be certified as a subgroup to run the computation. If it is not the element
 set of a subgroup, the fiber is empty: no conjugate of a monodromy group can equal it.
 
 ## References
 
-* S. K. Lando, A. K. Zvonkin, *Graphs on Surfaces and Their Applications*, Encyclopaedia of
+* S. K. Lando, A. K. Zvonkin, _Graphs on Surfaces and Their Applications_, Encyclopaedia of
   Mathematical Sciences 141, Springer 2004, §1.5.
 -/
 

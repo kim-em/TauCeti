@@ -10,12 +10,14 @@ public import Mathlib.Data.Fin.VecNotation
 public import Mathlib.GroupTheory.FreeGroup.Basic
 import Mathlib.Logic.Equiv.Fin.Basic
 
+set_option doc.verso true
+
 /-!
 # Free-group representations of permutation triples
 
 The first two permutations of a triple specify an action of the free group on two generators
-on its sheets. The correspondence combines `TauCeti.PermutationTriple.equivPair` with
-`FreeGroup.lift`. The image of each representation is the monodromy group of its triple.
+on its sheets. The correspondence combines {name}`TauCeti.PermutationTriple.equivPair` with
+{name}`FreeGroup.lift`. The image of each representation is the monodromy group of its triple.
 Evaluating the same word on two sets of sheets describes the monodromy on their disjoint union.
 -/
 
@@ -25,8 +27,8 @@ namespace TauCeti.PermutationTriple
 
 open Equiv
 
-/-- Permutation triples of degree `n` correspond to permutation representations of the free
-group on two generators, with the generators acting by `σ0` and `σ1` in that order. -/
+/-- Permutation triples of degree {lean}`n` correspond to permutation representations of the free
+group on two generators, with the generators acting by {name}`σ0` and {name}`σ1` in that order. -/
 def equivFreeGroupHom (n : ℕ) :
     PermutationTriple n ≃ (FreeGroup (Fin 2) →* Perm (Fin n)) :=
   (equivPair n).trans ((finTwoArrowEquiv _).symm.trans FreeGroup.lift)

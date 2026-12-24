@@ -15,46 +15,59 @@ import Mathlib.Data.Fintype.Option
 import Mathlib.Tactic.Ring
 import TauCeti.Combinatorics.SimpleGraph.Bipartite.Basic
 import TauCeti.Order.Filter.Extr
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ancilla field elimination and reductions between QUBO, Ising, and Max-Cut
 
-This module extends `TauCeti.Combinatorics.Optimization.QuadraticBinary.Basic` with two exact
-combinatorial reductions:
+This module extends {module}`TauCeti.Combinatorics.Optimization.QuadraticBinary.Basic` with two
+exact combinatorial reductions:
 
-* **Ancilla field elimination** (`TauCeti.ising_isingAncillaMatrix`): introducing one auxiliary
-  spin `none` on `Option ι` yields an explicit coupling matrix `TauCeti.isingAncillaMatrix J h`
-  whose field-free Ising energy equals `ising J h fun i ↦ xor (y (some i)) (y none)`. The
-  projection `y ↦ (fun i ↦ xor (y (some i)) (y none))` is two-to-one and surjective, so the infimum
-  and minimizers are preserved (`TauCeti.iInf_ising_isingAncillaMatrix`,
-  `TauCeti.isMinOn_ising_isingAncillaMatrix_iff`).
-* **Cut weights and QUBO-to-Max-Cut** (`TauCeti.cutWeight`): defines the cut weight
-  `∑ i, ∑ j, w i j * bit x i * (1 - bit x j)` of a real weight matrix `w`, shows that for a simple
-  graph `G`, `cutWeight (G.adjMatrix ℝ) x` counts the edges between `{i | x i = true}` and its
-  complement (`SimpleGraph.cutWeight_adjMatrix_eq_card_between`), relates symmetric cuts to
-  field-free Ising energies (`Matrix.IsSymm.cutWeight_eq_const_sub_ising`), relates arbitrary cuts
-  to QUBOs (`TauCeti.cutWeight_eq_neg_qubo`), and reduces every QUBO on `ι` to the negative of a
-  symmetric cut weight on `Option ι` with no additive constant (`TauCeti.qubo_eq_neg_cutWeight`).
+* *Ancilla field elimination* ({forward}`TauCeti.ising_isingAncillaMatrix`): introducing one
+  auxiliary spin {name}`none` on {forward_lean}`Option ι` yields an explicit coupling matrix
+  {forward_lean}`TauCeti.isingAncillaMatrix J h` whose field-free Ising energy equals
+  $`\operatorname{ising}(J, h, i \mapsto \operatorname{xor}(y(\operatorname{some}(i)), y(\operatorname{none})))`.
+  The projection
+  {forward_lean (ns := TauCeti)}`fun (y : Option ι → Bool) ↦ (fun i ↦ xor (y (some i)) (y none))` is
+  two-to-one and surjective, so the infimum and minimizers are preserved
+  ({forward}`TauCeti.iInf_ising_isingAncillaMatrix`,
+  {forward}`TauCeti.isMinOn_ising_isingAncillaMatrix_iff`).
+* *Cut weights and QUBO-to-Max-Cut* ({forward}`TauCeti.cutWeight`): defines the cut weight
+  {forward_lean (ns := TauCeti)}`fun (w : Matrix ι ι ℝ) (x : ι → Bool) [Fintype ι] ↦ ∑ i, ∑ j, w i j * bit x i * (1 - bit x j)`
+  of a real weight matrix $`w`, shows that for a simple graph $`G`,
+  $`\operatorname{cutWeight}(\operatorname{adjMatrix}(G, \mathbb{R}), x)` counts the edges between
+  $`\{i \mid x(i) = \operatorname{true}\}` and its complement
+  ({forward}`SimpleGraph.cutWeight_adjMatrix_eq_card_between`), relates symmetric cuts to field-free
+  Ising energies ({forward}`Matrix.IsSymm.cutWeight_eq_const_sub_ising`), relates arbitrary cuts to
+  QUBOs ({forward}`TauCeti.cutWeight_eq_neg_qubo`), and reduces every QUBO on $`\iota` to the
+  negative of a symmetric cut weight on {forward_lean}`Option ι` with no additive constant
+  ({forward}`TauCeti.qubo_eq_neg_cutWeight`).
 
 ## Main definitions
 
-* `TauCeti.isingAncillaMatrix`: the coupling matrix on `Option ι` absorbing linear fields `h`.
-* `TauCeti.cutWeight`: the cut weight objective for a matrix `w`.
-* `TauCeti.quboCutMatrix`: the symmetric weight matrix on `Option ι` reducing `qubo Q` to a cut.
+* {forward}`TauCeti.isingAncillaMatrix`: the coupling matrix on {forward_lean}`Option ι` absorbing
+  linear fields $`h`.
+* {forward}`TauCeti.cutWeight`: the cut weight objective for a matrix $`w`.
+* {forward}`TauCeti.quboCutMatrix`: the symmetric weight matrix on {forward_lean}`Option ι` reducing
+  $`\operatorname{qubo}(Q)` to a cut.
 
 ## Main results
 
-* `TauCeti.ising_isingAncillaMatrix`, `TauCeti.xor_option_surjective`,
-  `TauCeti.card_filter_xor_option_eq`, `TauCeti.isMinOn_ising_isingAncillaMatrix_iff`: ancilla
-  elimination of external fields.
-* `SimpleGraph.cutWeight_adjMatrix_eq_card_between`, `Matrix.IsSymm.cutWeight_eq_const_sub_ising`,
-  `TauCeti.cutWeight_eq_neg_qubo`: graph cut counting and cut–Ising–QUBO identities.
-* `TauCeti.qubo_eq_neg_cutWeight`, `TauCeti.iInf_qubo_eq_neg_iSup_cutWeight`,
-  `TauCeti.isMinOn_qubo_iff_isMaxOn_cutWeight`: reduction from QUBO minimization to Max-Cut.
+* {forward}`TauCeti.ising_isingAncillaMatrix`, {forward}`TauCeti.xor_option_surjective`,
+  {forward}`TauCeti.card_filter_xor_option_eq`,
+  {forward}`TauCeti.isMinOn_ising_isingAncillaMatrix_iff`: ancilla elimination of external fields.
+* {forward}`SimpleGraph.cutWeight_adjMatrix_eq_card_between`,
+  {forward}`Matrix.IsSymm.cutWeight_eq_const_sub_ising`, {forward}`TauCeti.cutWeight_eq_neg_qubo`:
+  graph cut counting and cut–Ising–QUBO identities.
+* {forward}`TauCeti.qubo_eq_neg_cutWeight`, {forward}`TauCeti.iInf_qubo_eq_neg_iSup_cutWeight`,
+  {forward}`TauCeti.isMinOn_qubo_iff_isMaxOn_cutWeight`: reduction from QUBO minimization to
+  Max-Cut.
 
 ## References
 
-* D. P. Williamson and D. B. Shmoys, *The design of approximation algorithms*, Cambridge
+* D. P. Williamson and D. B. Shmoys, _The design of approximation algorithms_, Cambridge
   University Press, 2011, Lemma 6.3.
 -/
 
@@ -72,8 +85,8 @@ section Ancilla
 
 variable {ι : Type*}
 
-/-- The coupling matrix on `Option ι` that absorbs the external field `h` of `ising J h` into
-couplings with the ancilla spin `none`. -/
+/-- The coupling matrix on {lean}`Option ι` that absorbs the external field {lean}`h` of
+$`\operatorname{ising}(J, h)` into couplings with the ancilla spin {name}`none`. -/
 def isingAncillaMatrix (J : Matrix ι ι ℝ) (h : ι → ℝ) : Matrix (Option ι) (Option ι) ℝ :=
   Matrix.of fun a b ↦ match a, b with
     | some i, some j => J i j
@@ -115,7 +128,7 @@ end TauCeti
 
 namespace Matrix.IsSymm
 
-/-- The ancilla coupling matrix of a symmetric matrix `J` is symmetric. -/
+/-- The ancilla coupling matrix of a symmetric matrix {lean}`J` is symmetric. -/
 theorem isingAncillaMatrix {ι : Type*} {J : Matrix ι ι ℝ} (hJ : J.IsSymm) (h : ι → ℝ) :
     (TauCeti.isingAncillaMatrix J h).IsSymm := by
   ext a b
@@ -129,14 +142,15 @@ section Ancilla
 
 variable {ι : Type*}
 
-/-- Factoring the spin at `some i` through the ancilla-relative spin `xor (y (some i)) (y none)`
-and the ancilla spin `y none`. -/
+/-- Factoring the spin at {lean}`some i` through the ancilla-relative spin
+{lean}`xor (y (some i)) (y none)` and the ancilla spin {lean}`y none`. -/
 theorem spin_some_eq_spin_xor_mul (y : Option ι → Bool) (i : ι) :
     spin y (some i) = spin (fun j ↦ xor (y (some j)) (y none)) i * spin y none := by
   cases h1 : y (some i) <;> cases h2 : y none <;> simp [h1, h2]
 
-/-- Eliminating external fields by coupling to one ancilla spin `none`: the field-free Ising
-energy on `Option ι` equals the original Ising energy evaluated at `i ↦ xor (y (some i)) (y none)`.
+/-- Eliminating external fields by coupling to one ancilla spin {name}`none`: the field-free Ising
+energy on {lean}`Option ι` equals the original Ising energy evaluated at
+{lean}`fun i ↦ xor (y (some i)) (y none)`.
 -/
 theorem ising_isingAncillaMatrix [Fintype ι] (J : Matrix ι ι ℝ) (h : ι → ℝ)
     (y : Option ι → Bool) :
@@ -165,15 +179,17 @@ theorem ising_isingAncillaMatrix [Fintype ι] (J : Matrix ι ι ℝ) (h : ι →
   rw [hquad, ← hlin]
   ring
 
-/-- The ancilla-relative projection `y ↦ (i ↦ xor (y (some i)) (y none))` from `Option ι → Bool`
-to `ι → Bool` is surjective. -/
+/-- The ancilla-relative projection
+{lean}`fun (y : Option ι → Bool) (i : ι) ↦ xor (y (some i)) (y none)` from {lean}`Option ι → Bool`
+to {lean}`ι → Bool` is surjective. -/
 theorem xor_option_surjective (ι : Type*) :
     Function.Surjective fun (y : Option ι → Bool) (i : ι) ↦ xor (y (some i)) (y none) :=
   fun x ↦ ⟨fun a ↦ Option.elim a false x, by ext i; simp⟩
 
-/-- A configuration `y : Option ι → Bool` projects to `x : ι → Bool` under `xor` with the ancilla
-spin `y none` if and only if `y` extends `x` with `none ↦ false` or its global flip `!x` with
-`none ↦ true`. -/
+/-- A configuration {lean}`y : Option ι → Bool` projects to {lean}`x : ι → Bool` under {name}`xor`
+with the ancilla spin {lean}`y none` if and only if {lean}`y` extends {lean}`x` with
+$`\operatorname{none} \mapsto \operatorname{false}` or its global flip {forward_lean}`!x` with
+$`\operatorname{none} \mapsto \operatorname{true}`. -/
 theorem xor_option_eq_iff (y : Option ι → Bool) (x : ι → Bool) :
     (fun i ↦ xor (y (some i)) (y none)) = x ↔
       y = (fun a ↦ Option.elim a false x) ∨ y = (fun a ↦ Option.elim a true fun i ↦ !x i) := by
@@ -195,8 +211,8 @@ theorem xor_option_eq_iff (y : Option ι → Bool) (x : ι → Bool) :
         simp [← hi]
   · rintro (rfl | rfl) <;> ext i <;> simp
 
-/-- Every fiber of the ancilla-relative projection `y ↦ (i ↦ xor (y (some i)) (y none))` has
-cardinality `2`. -/
+/-- Every fiber of the ancilla-relative projection
+{lean}`fun (y : Option ι → Bool) (i : ι) ↦ xor (y (some i)) (y none)` has cardinality $`2`. -/
 theorem card_filter_xor_option_eq [Fintype ι] [DecidableEq ι] (x : ι → Bool) :
     #{y : Option ι → Bool | (fun i ↦ xor (y (some i)) (y none)) = x} = 2 := by
   have hset :
@@ -216,9 +232,9 @@ theorem iInf_ising_isingAncillaMatrix [Fintype ι] (J : Matrix ι ι ℝ) (h : �
     ⨅ y : Option ι → Bool, ising (isingAncillaMatrix J h) 0 y = ⨅ x : ι → Bool, ising J h x :=
   (xor_option_surjective ι).iInf_congr _ fun y ↦ (ising_isingAncillaMatrix J h y).symm
 
-/-- Ancilla elimination preserves global minimizers along the xor projection: `y` minimizes
-`ising (isingAncillaMatrix J h) 0` if and only if `i ↦ xor (y (some i)) (y none)` minimizes
-`ising J h`. -/
+/-- Ancilla elimination preserves global minimizers along the xor projection: {lean}`y` minimizes
+{lean}`ising (isingAncillaMatrix J h) 0` if and only if {lean}`fun i ↦ xor (y (some i)) (y none)`
+minimizes {lean}`ising J h`. -/
 theorem isMinOn_ising_isingAncillaMatrix_iff [Fintype ι] (J : Matrix ι ι ℝ) (h : ι → ℝ)
     (y : Option ι → Bool) :
     IsMinOn (ising (isingAncillaMatrix J h) 0) Set.univ y ↔
@@ -234,8 +250,9 @@ section Cuts
 
 variable {ι : Type*} [Fintype ι]
 
-/-- The cut weight of a configuration `x : ι → Bool` with respect to a real weight matrix `w`:
-the total weight of ordered pairs `(i, j)` with `x i = true` and `x j = false`. -/
+/-- The cut weight of a configuration {lean}`x : ι → Bool` with respect to a real weight matrix
+{lean}`w`: the total weight of ordered pairs $`(i, j)` with $`x(i) = \operatorname{true}` and
+$`x(j) = \operatorname{false}`. -/
 def cutWeight (w : Matrix ι ι ℝ) (x : ι → Bool) : ℝ :=
   ∑ i, ∑ j, w i j * bit x i * (1 - bit x j)
 
@@ -288,7 +305,8 @@ theorem cutWeight_not (w : Matrix ι ι ℝ) (x : ι → Bool) :
   refine Finset.sum_congr rfl fun i _ ↦ Finset.sum_congr rfl fun j _ ↦ ?_
   ring
 
-/-- `cutWeight w x` is the sum of `w i j` over pairs `(i, j)` with `x i = true` and `x j = false`.
+/-- {lean}`cutWeight w x` is the sum of $`w(i, j)` over pairs $`(i, j)` with
+$`x(i) = \operatorname{true}` and $`x(j) = \operatorname{false}`.
 -/
 theorem cutWeight_eq_sum_filter (w : Matrix ι ι ℝ) (x : ι → Bool) :
     cutWeight w x =
@@ -314,8 +332,9 @@ section
 
 variable {ι : Type*} [Fintype ι]
 
-/-- For a simple graph `G`, `TauCeti.cutWeight (G.adjMatrix ℝ) x` counts the edges of `G` with one
-endpoint where `x` is `true` and one endpoint where `x` is `false`. -/
+/-- For a simple graph {lean}`G`, {lean}`TauCeti.cutWeight (G.adjMatrix ℝ) x` counts the edges of
+{lean}`G` with one endpoint where {lean}`x` is {name}`true` and one endpoint where {lean}`x` is
+{name}`false`. -/
 theorem cutWeight_adjMatrix_eq_card_between (G : SimpleGraph ι) [DecidableRel G.Adj]
     (x : ι → Bool) :
     TauCeti.cutWeight (G.adjMatrix ℝ) x =
@@ -349,13 +368,14 @@ section
 
 variable {ι : Type*} [Fintype ι]
 
-/-- For symmetric weights `w`, complementing a configuration preserves `TauCeti.cutWeight w`. -/
+/-- For symmetric weights {lean}`w`, complementing a configuration preserves
+{lean}`TauCeti.cutWeight w`. -/
 theorem cutWeight_not {w : Matrix ι ι ℝ} (hw : w.IsSymm) (x : ι → Bool) :
     TauCeti.cutWeight w (fun i ↦ !x i) = TauCeti.cutWeight w x := by
   rw [TauCeti.cutWeight_not, hw.eq]
 
-/-- For symmetric weights `w`, the cut weight is an explicit affine shift of the field-free Ising
-energy with coupling matrix `(1 / 4) • w`. -/
+/-- For symmetric weights {lean}`w`, the cut weight is an explicit affine shift of the field-free
+Ising energy with coupling matrix $`(1 / 4) \cdot w`. -/
 theorem cutWeight_eq_const_sub_ising {w : Matrix ι ι ℝ} (hw : w.IsSymm) (x : ι → Bool) :
     TauCeti.cutWeight w x = (∑ i, ∑ j, w i j) / 4 - TauCeti.ising ((1 / 4 : ℝ) • w) 0 x := by
   simp only [TauCeti.cutWeight_def, TauCeti.ising_def, Matrix.smul_apply, smul_eq_mul,
@@ -375,8 +395,8 @@ theorem cutWeight_eq_const_sub_ising {w : Matrix ι ι ℝ} (hw : w.IsSymm) (x :
   rw [h1, hcancel]
   ring
 
-/-- For symmetric weights `w`, global maximizers of `TauCeti.cutWeight w` are the same as global
-minimizers of the field-free Ising energy `TauCeti.ising ((1 / 4 : ℝ) • w) 0`. -/
+/-- For symmetric weights {lean}`w`, global maximizers of {lean}`TauCeti.cutWeight w` are the same
+as global minimizers of the field-free Ising energy {lean}`TauCeti.ising ((1 / 4 : ℝ) • w) 0`. -/
 theorem isMaxOn_cutWeight_iff_isMinOn_ising {w : Matrix ι ι ℝ} (hw : w.IsSymm) (x : ι → Bool) :
     IsMaxOn (TauCeti.cutWeight w) Set.univ x ↔
       IsMinOn (TauCeti.ising ((1 / 4 : ℝ) • w) 0) Set.univ x := by
@@ -393,7 +413,7 @@ section Cuts
 
 variable {ι : Type*} [Fintype ι]
 
-/-- Every cut weight (for arbitrary, possibly asymmetric `w`) is the negative of an explicit
+/-- Every cut weight (for arbitrary, possibly asymmetric {lean}`w`) is the negative of an explicit
 QUBO objective. -/
 theorem cutWeight_eq_neg_qubo [DecidableEq ι] (w : Matrix ι ι ℝ) (x : ι → Bool) :
     cutWeight w x = -qubo (w - Matrix.diagonal fun i ↦ ∑ j, w i j) x := by
@@ -404,9 +424,9 @@ theorem cutWeight_eq_neg_qubo [DecidableEq ι] (w : Matrix ι ι ℝ) (x : ι �
   rw [hlin]
   ring
 
-/-- The symmetric weight matrix on `Option ι` satisfying
-`cutWeight (quboCutMatrix Q) y = -qubo Q fun i ↦ xor (y (some i)) (y none)`, where the ancilla
-`none` sets the reference side. -/
+/-- The symmetric weight matrix on {lean}`Option ι` satisfying
+{lean}`∀ y : Option ι → Bool, cutWeight (quboCutMatrix Q) y = -qubo Q fun i ↦ xor (y (some i)) (y none)`,
+where the ancilla {name}`none` sets the reference side. -/
 def quboCutMatrix (Q : Matrix ι ι ℝ) : Matrix (Option ι) (Option ι) ℝ :=
   Matrix.of fun a b ↦ match a, b with
     | some i, some j => (Q i j + Q j i) / 2
@@ -447,7 +467,7 @@ theorem isSymm_quboCutMatrix (Q : Matrix ι ι ℝ) : (quboCutMatrix Q).IsSymm :
   ext a b
   cases a <;> cases b <;> simp [add_comm]
 
-/-- The entries of `quboCutMatrix Q` sum to `-(∑ i, ∑ j, Q i j)`. -/
+/-- The entries of {lean}`quboCutMatrix Q` sum to {lean}`-(∑ i, ∑ j, Q i j)`. -/
 theorem sum_quboCutMatrix (Q : Matrix ι ι ℝ) :
     ∑ a : Option ι, ∑ b : Option ι, quboCutMatrix Q a b = -(∑ i, ∑ j, Q i j) := by
   simp only [Fintype.sum_option, quboCutMatrix_none_none, quboCutMatrix_none_some,
@@ -456,8 +476,8 @@ theorem sum_quboCutMatrix (Q : Matrix ι ι ℝ) :
   rw [Finset.sum_comm (f := fun i j ↦ Q j i)]
   ring
 
-/-- `quboCutMatrix Q` is the symmetrization of `isingAncillaMatrix Q` with external field
-`fun i ↦ -(∑ j, (Q i j + Q j i))`. -/
+/-- {lean}`quboCutMatrix Q` is the symmetrization of {lean}`isingAncillaMatrix Q` with external
+field {lean}`fun i ↦ -(∑ j, (Q i j + Q j i))`. -/
 theorem quboCutMatrix_eq_symmetrize_isingAncillaMatrix (Q : Matrix ι ι ℝ) :
     quboCutMatrix Q =
       (1 / 2 : ℝ) • (isingAncillaMatrix Q (fun i ↦ -(∑ j, (Q i j + Q j i))) +
@@ -465,9 +485,10 @@ theorem quboCutMatrix_eq_symmetrize_isingAncillaMatrix (Q : Matrix ι ι ℝ) :
   ext a b
   cases a <;> cases b <;> simp <;> ring
 
-/-- Every quadratic pseudo-Boolean function `qubo Q` on `ι`, evaluated at the xor projection
-`y ↦ (i ↦ xor (y (some i)) (y none))` where the ancilla `none` sets the reference side, equals
-`-cutWeight (quboCutMatrix Q) y` with no additive constant. -/
+/-- Every quadratic pseudo-Boolean function {lean}`qubo Q` on {lean}`ι`, evaluated at the xor
+projection {lean}`fun (y : Option ι → Bool) (i : ι) ↦ xor (y (some i)) (y none)` where the ancilla
+{name}`none` sets the reference side, equals {lean}`-cutWeight (quboCutMatrix Q) y` with no additive
+constant. -/
 theorem qubo_eq_neg_cutWeight (Q : Matrix ι ι ℝ) (y : Option ι → Bool) :
     qubo Q (fun i ↦ xor (y (some i)) (y none)) = -cutWeight (quboCutMatrix Q) y := by
   let h : ι → ℝ := fun i ↦ -(∑ j, (Q i j + Q j i))
@@ -500,7 +521,8 @@ theorem qubo_eq_neg_cutWeight (Q : Matrix ι ι ℝ) (y : Option ι → Bool) :
         rw [(isSymm_quboCutMatrix Q).cutWeight_eq_const_sub_ising y, sum_quboCutMatrix]
         ring
 
-/-- The global infimum of `qubo Q` equals minus the max-cut supremum of `quboCutMatrix Q`. -/
+/-- The global infimum of {lean}`qubo Q` equals minus the max-cut supremum of
+{lean}`quboCutMatrix Q`. -/
 theorem iInf_qubo_eq_neg_iSup_cutWeight (Q : Matrix ι ι ℝ) :
     ⨅ x : ι → Bool, qubo Q x = -⨆ y : Option ι → Bool, cutWeight (quboCutMatrix Q) y := by
   have hb : BddAbove (Set.range fun y : Option ι → Bool ↦ cutWeight (quboCutMatrix Q) y) :=
@@ -512,8 +534,9 @@ theorem iInf_qubo_eq_neg_iSup_cutWeight (Q : Matrix ι ι ℝ) :
   rw [hneg]
   exact ((xor_option_surjective ι).iInf_congr _ fun y ↦ qubo_eq_neg_cutWeight Q y).symm
 
-/-- Global maximizers `y` of `cutWeight (quboCutMatrix Q)` correspond to global minimizers of
-`qubo Q` through the xor projection `i ↦ xor (y (some i)) (y none)`. -/
+/-- Global maximizers {lean}`y` of {lean}`cutWeight (quboCutMatrix Q)` correspond to global
+minimizers of {lean}`qubo Q` through the xor projection {lean}`fun i ↦ xor (y (some i)) (y none)`.
+-/
 theorem isMinOn_qubo_iff_isMaxOn_cutWeight (Q : Matrix ι ι ℝ) (y : Option ι → Bool) :
     IsMinOn (qubo Q) Set.univ (fun i ↦ xor (y (some i)) (y none)) ↔
       IsMaxOn (cutWeight (quboCutMatrix Q)) Set.univ y := by

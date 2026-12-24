@@ -9,14 +9,16 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Tactic.Linarith
 import TauCeti.Combinatorics.Pigeonhole.Scales
 
+set_option doc.verso true
+
 /-!
 # A power window avoiding a finite set
 
-The additive pigeonhole on scales, applied to logarithms, selects a single interval
-`[Y, Y²]` throughout which every exceptional value lies outside `(x ^ (1 / B), x]`.
-Equivalently, for positive exceptional values `e`, no `log e` lies in `(log x / B, log x]`.
-For instance, applying the lemma to the values `e ^ (1 / κ)` of finitely many positive `e`,
-with `κ > 0`, gives that each such `e` satisfies `x ^ κ < e` or `e ≤ x ^ (κ / B)`.
+The additive pigeonhole on scales, applied to logarithms, selects a single interval $`[Y, Y^2]`
+throughout which every exceptional value lies outside $`(x^{1 / B}, x]`. Equivalently, for positive
+exceptional values $`e`, no $`\log e` lies in $`(\log x / B, \log x]`. For instance, applying the
+lemma to the values $`e^{1 / \kappa}` of finitely many positive $`e`, with $`\kappa > 0`, gives that
+each such $`e` satisfies $`x^{\kappa} < e` or $`e \le x^{\kappa / B}`.
 -/
 
 public section
@@ -25,8 +27,9 @@ open Real Set
 
 namespace Finset
 
-/-- Some window `[Y, Y²]` avoids a finite exceptional set `T` of at most `R` elements in the
-sense that every `x` in the window separates each `e ∈ T` into `x < e` or `e ≤ x ^ (1 / B)`. -/
+/-- Some window $`[Y, Y^2]` avoids a finite exceptional set {lean}`T` of at most {lean}`R` elements
+in the sense that every $`x` in the window separates each $`e \in T` into $`x < e` or
+$`e \le x^{1 / B}`. -/
 theorem exists_forall_mem_Icc_lt_or_le_rpow (T : Finset ℝ) {R : ℕ} (hT : T.card ≤ R)
     {X B : ℝ} (hX : 1 ≤ X) (hB : 1 ≤ 2 * B) :
     ∃ Y ∈ Set.Icc (X ^ (1 / (2 * (2 * B) ^ R) : ℝ)) (X ^ (1 / 2 : ℝ)),
@@ -53,8 +56,8 @@ theorem exists_forall_mem_Icc_lt_or_le_rpow (T : Finset ℝ) {R : ℕ} (hT : T.c
         exact h.trans (by simpa only [log_exp] using log_le_log (exp_pos y) hx.1)
     · exact Or.inr ((le_of_not_gt he₀).trans (rpow_pos_of_pos hx₀ _).le)
 
-/-- With at most `R` exceptional values, a single window makes each exceptional value at most
-`x ^ κ` satisfy the cutoff `x ^ (κ / B)` at every scale `x` in the window. For `B > 1`,
+/-- With at most {lean}`R` exceptional values, a single window makes each exceptional value at most
+$`x^{\kappa}` satisfy the cutoff $`x^{\kappa / B}` at every scale $`x` in the window. For $`B > 1`,
 this gives a smaller cutoff. -/
 theorem exists_forall_mem_Icc_lt_rpow_or_le_rpow (T : Finset ℝ) {R : ℕ} (hT : T.card ≤ R)
     {X B κ : ℝ} (hX : 1 ≤ X) (hB : 1 ≤ 2 * B) (hκ : 0 ≤ κ) :

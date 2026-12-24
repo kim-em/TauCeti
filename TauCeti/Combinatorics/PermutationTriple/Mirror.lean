@@ -7,40 +7,60 @@ module
 
 public import TauCeti.Combinatorics.PermutationTriple.Orders.Basic
 public import TauCeti.Combinatorics.PermutationTriple.Regular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The mirror involution of permutation triples
 
-Reflecting the Riemann sphere in its real axis fixes the branch points `0`, `1` and `∞` and
-reverses the orientation of peripheral loops around them. On `t = (σ0, σ1, σinf)` satisfying
-`σinf * σ1 * σ0 = 1`, this orientation-reversing involution sends `t` to
-`t.mirror = (σ1 * σ0⁻¹ * σ1⁻¹, σ1⁻¹, σinf⁻¹)`, conjugating `σ0⁻¹` by `σ1` so that
-`σinf⁻¹ * σ1⁻¹ * (σ1 * σ0⁻¹ * σ1⁻¹) = (σ1 * σ0 * σinf)⁻¹ = 1`.
+Reflecting the Riemann sphere in its real axis fixes the branch points $`0`, $`1` and $`\infty` and
+reverses the orientation of peripheral loops around them. On
+{forward_lean (ns := TauCeti.PermutationTriple.Equivalent)}`t = (σ0, σ1, σinf)` satisfying
+{forward_lean (ns := TauCeti.PermutationTriple.Equivalent)}`σinf * σ1 * σ0 = 1`, this
+orientation-reversing involution sends $`t` to
+$`\operatorname{mirror}(t) = (\sigma_1 \sigma_0^{-1} \sigma_1^{-1}, \sigma_1^{-1}, \sigma_{\infty}^{-1})`,
+conjugating {forward_lean (ns := TauCeti.PermutationTriple.Equivalent)}`σ0⁻¹` by {forward_lean}`σ1`
+so that
+$`\sigma_{\infty}^{-1} \sigma_1^{-1} (\sigma_1 \sigma_0^{-1} \sigma_1^{-1}) = (\sigma_1 \sigma_0 \sigma_{\infty})^{-1} = 1`.
 
-This is the combinatorial counterpart of `TauCeti.TriangleGroup.mirror` and of conjugation by
-`J = diag(-1, 1)` on subgroups of `PSL(2, ℤ)`. Unlike the holomorphic branch-point reorderings in
-`TauCeti.Combinatorics.PermutationTriple.BranchPoints`, `mirror` is an involution on the nose
-(`TauCeti.PermutationTriple.mirror_mirror`).
+This is the combinatorial counterpart of {name}`TauCeti.TriangleGroup.mirror` and of conjugation by
+$`J = \operatorname{diag}(-1, 1)` on subgroups of $`\operatorname{PSL}(2, \mathbb{Z})`. Unlike the
+holomorphic branch-point reorderings in
+{module -checked}`TauCeti.Combinatorics.PermutationTriple.BranchPoints`,
+{forward_lean (ns := TauCeti.PermutationTriple.Equivalent)}`mirror` is an involution on the nose
+({forward}`TauCeti.PermutationTriple.mirror_mirror`).
 
 ## Main definitions and results
 
-* `TauCeti.PermutationTriple.mirror`, `TauCeti.PermutationTriple.mirrorEquiv`: the mirror triple
-  `(σ1 * σ0⁻¹ * σ1⁻¹, σ1⁻¹, σinf⁻¹)` and the self-equivalence it defines, involutive by
-  `TauCeti.PermutationTriple.mirror_mirror` and fixing `σ1` when `σ1 ^ 2 = 1`
-  (`TauCeti.PermutationTriple.mirror_σ1_of_sq_eq_one`).
-* `TauCeti.PermutationTriple.mirror_smul`, `TauCeti.PermutationTriple.mirror_equivalent_mirror_iff`:
-  `mirror` commutes with sheet relabeling and preserves isomorphism of triples.
-* `TauCeti.PermutationTriple.monodromyGroup_mirror`, `isConnected_mirror_iff`,
-  `automorphismGroup_mirror`, `isRegular_mirror_iff`, `cycleData_mirror`, `cycleCounts_mirror`,
-  `eulerChar_mirror`, `genus_mirror`, `orderTriple_mirror`, `hasDividingOrders_mirror_iff`:
-  `mirror` preserves monodromy, connectedness, automorphisms, regularity, cycle data, Euler
-  characteristic, genus, and component orders.
+* {forward}`TauCeti.PermutationTriple.mirror`, {forward}`TauCeti.PermutationTriple.mirrorEquiv`: the
+  mirror triple {forward_lean (ns := TauCeti.PermutationTriple)}`(σ1 * σ0⁻¹ * σ1⁻¹, σ1⁻¹, σinf⁻¹)`
+  and the self-equivalence it defines, involutive by
+  {forward}`TauCeti.PermutationTriple.mirror_mirror` and fixing {forward_lean}`σ1` when
+  {forward_lean}`σ1 ^ 2 = 1` ({forward}`TauCeti.PermutationTriple.mirror_σ1_of_sq_eq_one`).
+* {forward}`TauCeti.PermutationTriple.mirror_smul`,
+  {forward}`TauCeti.PermutationTriple.mirror_equivalent_mirror_iff`:
+  {forward_lean (ns := TauCeti.PermutationTriple.Equivalent)}`mirror` commutes with sheet relabeling
+  and preserves isomorphism of triples.
+* {forward}`TauCeti.PermutationTriple.monodromyGroup_mirror`,
+  {forward (full := TauCeti.PermutationTriple.isConnected_mirror_iff)}`isConnected_mirror_iff`,
+  {forward (full := TauCeti.PermutationTriple.automorphismGroup_mirror)}`automorphismGroup_mirror`,
+  {forward (full := TauCeti.PermutationTriple.isRegular_mirror_iff)}`isRegular_mirror_iff`,
+  {forward (full := TauCeti.PermutationTriple.cycleData_mirror)}`cycleData_mirror`,
+  {forward (full := TauCeti.PermutationTriple.cycleCounts_mirror)}`cycleCounts_mirror`,
+  {forward (full := TauCeti.PermutationTriple.eulerChar_mirror)}`eulerChar_mirror`,
+  {forward (full := TauCeti.PermutationTriple.genus_mirror)}`genus_mirror`,
+  {forward (full := TauCeti.PermutationTriple.orderTriple_mirror)}`orderTriple_mirror`,
+  {forward (full := TauCeti.PermutationTriple.hasDividingOrders_mirror_iff)}`hasDividingOrders_mirror_iff`:
+  {forward_lean (ns := TauCeti.PermutationTriple.Equivalent)}`mirror` preserves monodromy,
+  connectedness, automorphisms, regularity, cycle data, Euler characteristic, genus, and component
+  orders.
 
 ## References
 
-* S. K. Lando, A. K. Zvonkin, *Graphs on Surfaces and Their Applications*, Encyclopaedia of
+* S. K. Lando, A. K. Zvonkin, _Graphs on Surfaces and Their Applications_, Encyclopaedia of
   Mathematical Sciences 141, Springer, 2004, §1.5.
-* G. A. Jones, D. Singerman, *Belyi functions, hypermaps and Galois groups*, Bull. London Math.
+* G. A. Jones, D. Singerman, _Belyi functions, hypermaps and Galois groups_, Bull. London Math.
   Soc. 28 (1996), 561–590.
 -/
 
@@ -52,24 +72,25 @@ namespace TauCeti.PermutationTriple
 
 variable {n a b c : ℕ}
 
-/-- The mirror of a permutation triple `t = (σ0, σ1, σinf)`: the orientation-reversing involution
-sending `t` to `(σ1 * σ0⁻¹ * σ1⁻¹, σ1⁻¹, σinf⁻¹)`. -/
+/-- The mirror of a permutation triple {forward_lean}`t = (σ0, σ1, σinf)`: the orientation-reversing
+involution sending {lean}`t` to {lean}`(σ1 * σ0⁻¹ * σ1⁻¹, σ1⁻¹, σinf⁻¹)`. -/
 def mirror (t : PermutationTriple n) : PermutationTriple n where
   σ0 := t.σ1 * t.σ0⁻¹ * t.σ1⁻¹
   σ1 := t.σ1⁻¹
   σinf := t.σinf⁻¹
   product_eq_one := by rw [t.σinf_eq_inv]; group
 
-/-- The `0`-component of `t.mirror` is `t.σ1 * t.σ0⁻¹ * t.σ1⁻¹`. -/
+/-- The $`0`-component of {lean}`t.mirror` is {lean}`t.σ1 * t.σ0⁻¹ * t.σ1⁻¹`. -/
 @[simp] theorem mirror_σ0 (t : PermutationTriple n) : t.mirror.σ0 = t.σ1 * t.σ0⁻¹ * t.σ1⁻¹ := (rfl)
 
-/-- The `1`-component of `t.mirror` is `t.σ1⁻¹`. -/
+/-- The $`1`-component of {lean}`t.mirror` is {lean}`t.σ1⁻¹`. -/
 @[simp] theorem mirror_σ1 (t : PermutationTriple n) : t.mirror.σ1 = t.σ1⁻¹ := (rfl)
 
-/-- The `∞`-component of `t.mirror` is `t.σinf⁻¹`. -/
+/-- The $`\infty`-component of {lean}`t.mirror` is {lean}`t.σinf⁻¹`. -/
 @[simp] theorem mirror_σinf (t : PermutationTriple n) : t.mirror.σinf = t.σinf⁻¹ := (rfl)
 
-/-- When `t.σ1` is an involution, the second component of `t.mirror` agrees with `t.σ1`. -/
+/-- When {lean}`t.σ1` is an involution, the second component of {lean}`t.mirror` agrees with
+{lean}`t.σ1`. -/
 theorem mirror_σ1_of_sq_eq_one {t : PermutationTriple n} (h : t.σ1 ^ 2 = 1) :
     t.mirror.σ1 = t.σ1 :=
   inv_eq_of_mul_eq_one_right (by rwa [← sq])
@@ -78,17 +99,17 @@ theorem mirror_σ1_of_sq_eq_one {t : PermutationTriple n} (h : t.σ1 ^ 2 = 1) :
 @[simp] theorem mirror_mirror (t : PermutationTriple n) : t.mirror.mirror = t := by
   ext1 <;> simp [mul_assoc]
 
-/-- The mirror involution as an equivalence of `PermutationTriple n` with itself. -/
+/-- The mirror involution as an equivalence of {lean}`PermutationTriple n` with itself. -/
 def mirrorEquiv (n : ℕ) : PermutationTriple n ≃ PermutationTriple n where
   toFun := mirror
   invFun := mirror
   left_inv := mirror_mirror
   right_inv := mirror_mirror
 
-/-- `mirrorEquiv` acts as `PermutationTriple.mirror`. -/
+/-- {name}`mirrorEquiv` acts as {name}`PermutationTriple.mirror`. -/
 @[simp] theorem mirrorEquiv_apply (t : PermutationTriple n) : mirrorEquiv n t = t.mirror := (rfl)
 
-/-- `mirrorEquiv` is its own inverse. -/
+/-- {name}`mirrorEquiv` is its own inverse. -/
 @[simp] theorem mirrorEquiv_symm : (mirrorEquiv n).symm = mirrorEquiv n := (rfl)
 
 /-- The mirror of the trivial triple is the trivial triple. -/

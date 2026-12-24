@@ -8,6 +8,8 @@ module
 public import TauCeti.RepresentationTheory.CharacterTable.GeneratingCount.Basic
 public import TauCeti.GroupTheory.Perm.ConjClass
 
+set_option doc.verso true
+
 /-!
 # Generating counts by cycle type
 
@@ -18,8 +20,8 @@ generating counts, and identifies it with generating triples of the prescribed c
 
 ## References
 
-* S. K. Lando and A. K. Zvonkin, *Graphs on Surfaces and Their Applications*, §1.5.
-* M. Musty, S. Schiavone, J. Sijsling and J. Voight, *A database of Belyi maps*, §2.
+* S. K. Lando and A. K. Zvonkin, _Graphs on Surfaces and Their Applications_, §1.5.
+* M. Musty, S. Schiavone, J. Sijsling and J. Voight, _A database of Belyi maps_, §2.
 -/
 
 open TauCeti Equiv
@@ -31,8 +33,8 @@ namespace Subgroup
 variable {α : Type*} [Fintype α] [DecidableEq α]
 
 open scoped Classical in
-/-- The number of product-one triples generating `G` with three specified full cycle types.
-Each type is refined into the conjugacy classes of `G` that it meets. -/
+/-- The number of product-one triples generating {lean}`G` with three specified full cycle types.
+Each type is refined into the conjugacy classes of {lean}`G` that it meets. -/
 noncomputable def genCountType (G : Subgroup (Perm α))
     (lam0 lam1 laminf : Multiset ℕ) : ℕ :=
   ∑ C0 ∈ G.classesOfFullCycleType lam0,
@@ -51,7 +53,8 @@ theorem genCountType_def (G : Subgroup (Perm α))
             (generatingProductOneTriples C0 C1 Cinf ⊤).card := (rfl)
 
 open scoped Classical in
-/-- The product-one triples of `G` that generate `G` and have the prescribed cycle types. -/
+/-- The product-one triples of {lean}`G` that generate {lean}`G` and have the prescribed cycle
+types. -/
 noncomputable def generatingTriplesOfFullCycleType
     (G : Subgroup (Perm α)) (lam0 lam1 laminf : Multiset ℕ) :
     Finset (G × G × G) :=

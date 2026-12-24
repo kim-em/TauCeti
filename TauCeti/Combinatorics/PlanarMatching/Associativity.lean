@@ -7,37 +7,42 @@ module
 
 public import TauCeti.Combinatorics.PlanarMatching.Compose
 import all TauCeti.Combinatorics.PlanarMatching.Glue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Associativity of the composition of Temperley–Lieb diagrams
 
-For diagrams `f : n → m`, `g : m → p` and `h : p → q`, both bracketings of the composite glue the
-three diagrams along their two middle boundaries, and they close the same circles:
-`TauCeti.TLDiagram.comp_assoc` says `(f.comp g).comp h = f.comp (g.comp h)`, for the matchings and
-for the circle counts.
+For diagrams $`f : n \to m`, $`g : m \to p` and $`h : p \to q`, both bracketings of the composite
+glue the three diagrams along their two middle boundaries, and they close the same circles:
+{forward}`TauCeti.TLDiagram.comp_assoc` says
+$`\operatorname{comp}(\operatorname{comp}(f, g), h) = \operatorname{comp}(f, \operatorname{comp}(g, h))`,
+for the matchings and for the circle counts.
 
-Stacking the three diagrams juxtaposes their matchings on `n + m + (m + p) + (p + q)` points, with
-two blocks of nested pairs to be contracted: the `m` pairs around the junction of `f` and `g`, and
-the `p` pairs around the junction of `g` and `h`. The bracketing `(f.comp g).comp h` contracts the
-first block and then the second, and `f.comp (g.comp h)` the second and then the first. So the
+Stacking the three diagrams juxtaposes their matchings on $`n + m + (m + p) + (p + q)` points, with
+two blocks of nested pairs to be contracted: the $`m` pairs around the junction of $`f` and $`g`,
+and the $`p` pairs around the junction of $`g` and $`h`. The bracketing
+$`\operatorname{comp}(\operatorname{comp}(f, g), h)` contracts the first block and then the second,
+and $`\operatorname{comp}(f, \operatorname{comp}(g, h))` the second and then the first. So the
 theorem reduces to the fact that contractions of two disjoint pairs of consecutive points commute,
 and close the same number of circles in either order.
 
 ## Implementation notes
 
-All index arithmetic is done on partner functions `ℕ → ℕ`, as in
-`TauCeti.Combinatorics.PlanarMatching.Glue`: a planar matching of `K` points is read as the map
-sending each boundary point to its partner and fixing every number `≥ K`. On partner functions,
-contracting the pair `a`, `a + 1` is the composite of two simpler operations: **splicing**, which
-joins `a` to `a + 1` and joins their former partners to each other, and **erasing** the pair
-`a`, `a + 1` from the boundary. Splicings of disjoint pairs commute, erasures of disjoint pairs
-commute, and a splicing commutes with the erasure of a disjoint pair; each of these is a short case
-analysis. Gluing a whole block, and juxtaposition, are then handled by induction on the number of
-pairs. Everything except the theorem itself is private.
+All index arithmetic is done on partner functions $`\mathbb{N} \to \mathbb{N}`, as in
+{module}`TauCeti.Combinatorics.PlanarMatching.Glue`: a planar matching of $`K` points is read as the
+map sending each boundary point to its partner and fixing every number $`\ge K`. On partner
+functions, contracting the pair $`a`, $`a + 1` is the composite of two simpler operations:
+*splicing*, which joins $`a` to $`a + 1` and joins their former partners to each other, and
+*erasing* the pair $`a`, $`a + 1` from the boundary. Splicings of disjoint pairs commute, erasures
+of disjoint pairs commute, and a splicing commutes with the erasure of a disjoint pair; each of
+these is a short case analysis. Gluing a whole block, and juxtaposition, are then handled by
+induction on the number of pairs. Everything except the theorem itself is private.
 
 ## References
 
-* J. Chen, *The Temperley–Lieb categories and skein modules*, arXiv:1502.06845.
+* J. Chen, _The Temperley–Lieb categories and skein modules_, arXiv:1502.06845.
 -/
 
 public section
@@ -48,42 +53,44 @@ namespace PlanarMatching
 
 /-! ### Partner functions -/
 
-/-- The new partner of a point whose partner was `v`, once the points `a` and `a + 1` are joined:
-the partners of `a` and `a + 1` become partners of each other. -/
+/-- The new partner of a point whose partner was {lean}`v`, once the points {lean}`a` and $`a + 1`
+are joined: the partners of {lean}`a` and $`a + 1` become partners of each other. -/
 private def rejoin (φ : ℕ → ℕ) (a v : ℕ) : ℕ :=
   if v = a then φ (a + 1) else if v = a + 1 then φ a else v
 
-/-- **Splicing** the pair `a`, `a + 1` in the partner function `φ`: `a` and `a + 1` become
-partners, and so do their former partners. -/
+/-- *Splicing* the pair {lean}`a`, $`a + 1` in the partner function {lean}`φ`: {lean}`a` and
+$`a + 1` become partners, and so do their former partners. -/
 private def splice (a : ℕ) (φ : ℕ → ℕ) (z : ℕ) : ℕ :=
   if z = a then a + 1 else if z = a + 1 then a else rejoin φ a (φ z)
 
-/-- **Erasing** the points `a` and `a + 1` from the boundary, renumbering the others in order. -/
+/-- *Erasing* the points {lean}`a` and $`a + 1` from the boundary, renumbering the others in order.
+-/
 private def erasePair (a : ℕ) (ψ : ℕ → ℕ) (q : ℕ) : ℕ :=
   unskipN a (ψ (skipN a q))
 
-/-- Contracting the consecutive points `a` and `a + 1`, on partner functions: splice, then erase. -/
+/-- Contracting the consecutive points {lean}`a` and $`a + 1`, on partner functions: splice, then
+erase. -/
 private def contractFn (a : ℕ) (φ : ℕ → ℕ) : ℕ → ℕ :=
   erasePair a (splice a φ)
 
-/-- `1` if contracting `a` and `a + 1` closes a circle, that is, if they are partners. -/
+/-- $`1` if contracting {lean}`a` and $`a + 1` closes a circle, that is, if they are partners. -/
 private def circleInd (a : ℕ) (φ : ℕ → ℕ) : ℕ :=
   if φ a = a + 1 then 1 else 0
 
-/-- Contracting the `j` nested pairs of consecutive points of the block `n, …, n + 2 * j - 1`,
-innermost first, on partner functions: the partner function of
-`TauCeti.PlanarMatching.glueMiddle`. -/
+/-- Contracting the $`j` nested pairs of consecutive points of the block
+$`n, \ldots, n + 2 \cdot j - 1`, innermost first, on partner functions: the partner function of
+{name}`TauCeti.PlanarMatching.glueMiddle`. -/
 private def glueFn (n : ℕ) : ℕ → (ℕ → ℕ) → ℕ → ℕ
   | 0, φ => φ
   | j + 1, φ => glueFn n j (contractFn (n + j) φ)
 
-/-- The number of circles closed by `glueFn n j`: the partner function version of
-`TauCeti.PlanarMatching.glueMiddleCircles`. -/
+/-- The number of circles closed by {name}`glueFn` applied to {lean}`n` and $`j`: the partner
+function version of {name}`TauCeti.PlanarMatching.glueMiddleCircles`. -/
 private def glueCircles (n : ℕ) : ℕ → (ℕ → ℕ) → ℕ
   | 0, _ => 0
   | j + 1, φ => glueCircles n j (contractFn (n + j) φ) + circleInd (n + j) φ
 
-/-- Juxtaposition of partner functions on `k` and on `l` points. -/
+/-- Juxtaposition of partner functions on {lean}`k` and on {lean}`l` points. -/
 private def appendFn (k l : ℕ) (φ ψ : ℕ → ℕ) (q : ℕ) : ℕ :=
   if q < k then φ q else if q < k + l then k + ψ (q - k) else q
 
@@ -608,7 +615,7 @@ namespace TLDiagram
 variable {n m p q : ℕ}
 
 open PlanarMatching in
-/-- **Associativity of composition** of Temperley–Lieb diagrams: gluing three diagrams along their
+/-- *Associativity of composition* of Temperley–Lieb diagrams: gluing three diagrams along their
 two middle boundaries gives the same matching and the same number of circles in either order. -/
 theorem comp_assoc (f : TLDiagram n m) (g : TLDiagram m p) (h : TLDiagram p q) :
     (f.comp g).comp h = f.comp (g.comp h) := by

@@ -9,6 +9,8 @@ public import TauCeti.Combinatorics.Network.MinimumCut.Symmetric
 public import TauCeti.Data.Finset.Laminar
 import Mathlib.Data.Set.Card
 
+set_option doc.verso true
+
 /-!
 # Non-crossing minimum cuts
 
@@ -17,20 +19,20 @@ changing their values. For a symmetric submodular set function, complementing on
 also lets them be uncrossed by the two set differences.
 
 The main result is the non-crossing lemma. If two vertices lie on the same side of a minimum
-`s`–`t` cut, they have a minimum cut with one side contained in that `s`–`t` side. This is a basic
-ingredient in constructions of Gomory–Hu cut trees.
+$`s`–$`t` cut, they have a minimum cut with one side contained in that $`s`–$`t` side. This is a
+basic ingredient in constructions of Gomory–Hu cut trees.
 
 Those constructions maintain a whole family of pairwise non-crossing minimum cuts. Two cuts
 cross when each side of one meets each side of the other; representing every cut by its side
 avoiding a fixed root vertex turns a non-crossing family into a laminar one, whose members are
 pairwise nested or disjoint. Uncrossing by union preserves non-crossing, which gives the
-multi-cut non-crossing lemma: if no member of such a family separates `s` from `t`, some minimum
-`s`–`t` cut crosses none of its members.
+multi-cut non-crossing lemma: if no member of such a family separates $`s` from $`t`, some minimum
+$`s`–$`t` cut crosses none of its members.
 
 ## References
 
-* B. Korte and J. Vygen, *Combinatorial Optimization: Theory and Algorithms*, Section 8.6.
-* D. Gusfield, *Very Simple Methods for All Pairs Network Flow Analysis*, SIAM J. Comput. 19
+* B. Korte and J. Vygen, _Combinatorial Optimization: Theory and Algorithms_, Section 8.6.
+* D. Gusfield, _Very Simple Methods for All Pairs Network Flow Analysis_, SIAM J. Comput. 19
   (1990), 143–155.
 -/
 
@@ -83,9 +85,9 @@ variable [Fintype V] [DecidableEq V] [AddCommMonoid K] [LinearOrder K]
   [IsOrderedCancelAddMonoid K]
 variable {f : Finset V → K}
 
-/-- **Non-crossing lemma.** If `u` and `v` lie on the same side `S` of a minimum `s`–`t` cut,
-then some minimum cut between `u` and `v` has a side contained in `S`. The contained side may be
-oriented from either of its two terminals. -/
+/-- *Non-crossing lemma.* If {lean}`u` and {lean}`v` lie on the same side {lean}`S` of a minimum
+{lean}`s`–{lean}`t` cut, then some minimum cut between {lean}`u` and {lean}`v` has a side contained
+in {lean}`S`. The contained side may be oriented from either of its two terminals. -/
 theorem IsMinimum.exists_isMinimum_subset (hf : IsSymmSubmodular f)
     {s t u v : V} {S : Finset V} (hS : IsMinimum f {s} {t} S)
     (hu : u ∈ S) (hv : v ∈ S) (huv : u ≠ v) :
@@ -129,9 +131,10 @@ variable [Fintype V] [DecidableEq V] [AddCommMonoid K] [LinearOrder K]
   [IsOrderedCancelAddMonoid K]
 variable {f : Finset V → K}
 
-/-- One uncrossing step: a minimum `s`–`t` cut crossing a minimum `a`–`b` cut `Z` that avoids
-both `s` and `t` can be replaced by a minimum `s`–`t` cut that does not cross `Z` and crosses
-no cut that neither original cut crosses. -/
+/-- One uncrossing step: a minimum {lean}`s`–{lean}`t` cut crossing a minimum {lean}`a`–{lean}`b`
+cut {lean}`Z` that avoids both {lean}`s` and {lean}`t` can be replaced by a minimum
+{lean}`s`–{lean}`t` cut that does not cross {lean}`Z` and crosses no cut that neither original cut
+crosses. -/
 private theorem IsMinimum.exists_uncross (hf : IsSymmSubmodular f) {s t a b : V}
     {X Z : Finset V} (hX : IsMinimum f {s} {t} X) (hZ : IsMinimum f {a} {b} Z)
     (hsZ : s ∉ Z) (htZ : t ∉ Z) (hXZ : Crosses X Z) :
@@ -161,10 +164,10 @@ private theorem IsMinimum.exists_uncross (hf : IsSymmSubmodular f) {s t a b : V}
         simp [Finset.sdiff_eq_inter_compl]
       rwa [hcompl, crosses_compl_left] at h
 
-/-- **Multi-cut non-crossing lemma.** Let `𝒞` be a pairwise non-crossing family of cuts, each a
-minimum cut of a symmetric submodular `f` between some pair of vertices. If none of them
-separates the distinct vertices `s` and `t`, then some minimum `s`–`t` cut crosses none of
-them. -/
+/-- *Multi-cut non-crossing lemma.* Let {lean}`𝒞` be a pairwise non-crossing family of cuts, each a
+minimum cut of a symmetric submodular {lean}`f` between some pair of vertices. If none of them
+separates the distinct vertices {lean}`s` and {lean}`t`, then some minimum {lean}`s`–{lean}`t` cut
+crosses none of them. -/
 theorem exists_isMinimum_forall_not_crosses (hf : IsSymmSubmodular f)
     {𝒞 : Set (Finset V)} (h𝒞 : 𝒞.Pairwise fun Y Z ↦ ¬Crosses Y Z)
     (hmin : ∀ Y ∈ 𝒞, ∃ a b, IsMinimum f {a} {b} Y) {s t : V} (hst : s ≠ t)

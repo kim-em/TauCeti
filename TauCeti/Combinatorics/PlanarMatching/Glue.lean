@@ -7,52 +7,60 @@ module
 
 public import TauCeti.Combinatorics.PlanarMatching.Basic
 import TauCeti.Order.Interval.Set.Fin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Juxtaposing, contracting and gluing planar matchings
 
-Three operations on planar matchings, out of which `TauCeti.TLDiagram.comp` composes
+Three operations on planar matchings, out of which
+{name (scope := "TauCeti.Combinatorics.PlanarMatching.Compose")}`TauCeti.TLDiagram.comp` composes
 Temperley–Lieb diagrams.
 
-* **Juxtaposition** `TauCeti.PlanarMatching.append x y` places the arcs of `y` after those of `x`.
-* **Contraction** `TauCeti.PlanarMatching.contract x a` joins the two consecutive points `a` and
-  `a + 1` by a small arc outside the disc and deletes them from the boundary: the partners of `a`
-  and of `a + 1` become partners of each other. If `a` and `a + 1` were partners already, the
-  small arc and the arc of `x` close up into a circle. The result is again a planar matching,
-  because the new arc runs along the two old ones, across the gap between `a` and `a + 1`.
-* **Gluing across the middle** `TauCeti.PlanarMatching.glueMiddle m` contracts the `m` nested
-  pairs of consecutive points around the middle of a planar matching of `n + m + (m + p)` points,
-  innermost first, and `TauCeti.PlanarMatching.glueMiddleCircles m` counts the circles closed on
-  the way. Next to a fully nested block, each contraction pulls a strand straight.
+* *Juxtaposition* {forward_lean}`TauCeti.PlanarMatching.append x y` places the arcs of $`y` after
+  those of $`x`.
+* *Contraction* {forward_lean}`TauCeti.PlanarMatching.contract x a` joins the two consecutive points
+  $`a` and $`a + 1` by a small arc outside the disc and deletes them from the boundary: the partners
+  of $`a` and of $`a + 1` become partners of each other. If $`a` and $`a + 1` were partners already,
+  the small arc and the arc of $`x` close up into a circle. The result is again a planar matching,
+  because the new arc runs along the two old ones, across the gap between $`a` and $`a + 1`.
+* *Gluing across the middle* {forward_lean}`TauCeti.PlanarMatching.glueMiddle m` contracts the $`m`
+  nested pairs of consecutive points around the middle of a planar matching of $`n + m + (m + p)`
+  points, innermost first, and {forward_lean}`TauCeti.PlanarMatching.glueMiddleCircles m` counts the
+  circles closed on the way. Next to a fully nested block, each contraction pulls a strand straight.
 
 ## Main definitions
 
-* `TauCeti.PlanarMatching.append`: juxtaposition of planar matchings.
-* `TauCeti.PlanarMatching.contract`: joining two consecutive boundary points.
-* `TauCeti.PlanarMatching.glueMiddle`, `TauCeti.PlanarMatching.glueMiddleCircles`: contracting `m`
-  nested pairs of consecutive points around the middle, and the number of circles this closes.
+* {forward}`TauCeti.PlanarMatching.append`: juxtaposition of planar matchings.
+* {forward}`TauCeti.PlanarMatching.contract`: joining two consecutive boundary points.
+* {forward}`TauCeti.PlanarMatching.glueMiddle`, {forward}`TauCeti.PlanarMatching.glueMiddleCircles`:
+  contracting $`m` nested pairs of consecutive points around the middle, and the number of circles
+  this closes.
 
 ## Main results
 
-* `TauCeti.PlanarMatching.succAbove_succAbove_contract_val`: the partner of a point after
+* {forward}`TauCeti.PlanarMatching.succAbove_succAbove_contract_val`: the partner of a point after
   contraction.
-* `TauCeti.PlanarMatching.glueMiddle_append_nested`,
-  `TauCeti.PlanarMatching.glueMiddle_nested_append`: gluing next to a fully nested matching
+* {forward}`TauCeti.PlanarMatching.glueMiddle_append_nested`,
+  {forward}`TauCeti.PlanarMatching.glueMiddle_nested_append`: gluing next to a fully nested matching
   changes nothing.
-* `TauCeti.PlanarMatching.reflect_append`, `TauCeti.PlanarMatching.reflect_contract`,
-  `TauCeti.PlanarMatching.glueMiddle_reflect`, `TauCeti.PlanarMatching.glueMiddleCircles_reflect`:
-  compatibility of juxtaposition, contraction, and middle gluing with reflection.
+* {forward}`TauCeti.PlanarMatching.reflect_append`,
+  {forward}`TauCeti.PlanarMatching.reflect_contract`,
+  {forward}`TauCeti.PlanarMatching.glueMiddle_reflect`,
+  {forward}`TauCeti.PlanarMatching.glueMiddleCircles_reflect`: compatibility of juxtaposition,
+  contraction, and middle gluing with reflection.
 
 ## Implementation notes
 
 The partners of a contraction are computed through the partner numbers of the boundary points,
-so that index arithmetic is discharged by `omega`. Planarity of a contraction uses the
+so that index arithmetic is discharged by {tactic}`omega`. Planarity of a contraction uses the
 characterisation of noncrossing matchings in which no chord separates another chord's ends
-(`Equiv.Perm.IsNoncrossingMatching.apply_mem_uIoo_iff`).
+({name}`Equiv.Perm.IsNoncrossingMatching.apply_mem_uIoo_iff`).
 
 ## References
 
-* J. Chen, *The Temperley–Lieb categories and skein modules*, arXiv:1502.06845.
+* J. Chen, _The Temperley–Lieb categories and skein modules_, arXiv:1502.06845.
 -/
 
 public section
@@ -115,8 +123,8 @@ private theorem isNoncrossingMatching_appendPerm (x : PlanarMatching k) (y : Pla
       simp only [appendPerm_natAdd, Fin.natAdd_lt_natAdd_iff] at hab hb hlt
       exact Equiv.Perm.isNoncrossingMatching_iff.mp y.property hab hb hlt
 
-/-- **Juxtaposition** of planar matchings: the arcs of `x` on the first `k` boundary points,
-followed by the arcs of `y`, shifted by `k`, on the last `l`. -/
+/-- *Juxtaposition* of planar matchings: the arcs of {lean}`x` on the first {lean}`k` boundary
+points, followed by the arcs of {lean}`y`, shifted by {lean}`k`, on the last {lean}`l`. -/
 def append (x : PlanarMatching k) (y : PlanarMatching l) : PlanarMatching (k + l) :=
   ⟨⟨appendPerm x y, isPerfectMatching_appendPerm x y⟩, isNoncrossingMatching_appendPerm x y⟩
 
@@ -136,7 +144,7 @@ theorem append_val_natAdd (x : PlanarMatching k) (y : PlanarMatching l) (j : Fin
 
 section Contract
 
-/-- No boundary point lies strictly between `p` and `q`. -/
+/-- No boundary point lies strictly between {lean}`p` and {lean}`q`. -/
 private def Adjacent (p q : Fin k) : Prop := ∀ w, w ∉ Set.uIoo p q
 
 private theorem Adjacent.symm {p q : Fin k} (h : Adjacent p q) : Adjacent q p := by
@@ -152,9 +160,10 @@ private theorem Adjacent.mem_uIoo_iff {p q c d : Fin k} (h : Adjacent p q) (hcp 
   rw [ne_eq, Fin.ext_iff] at hcp hcq hdp hdq
   constructor <;> intro <;> omega
 
-/-- A point lies between `x` and `y` exactly when it lies between `x` and `p` or between `q` and
-`y`, but not both, when `p` and `q` are adjacent: the interval from `x` to `y` is cut into these
-two pieces by the gap between `p` and `q`. -/
+/-- A point lies between {lean}`x` and {lean}`y` exactly when it lies between {lean}`x` and
+{lean}`p` or between {lean}`q` and {lean}`y`, but not both, when {lean}`p` and {lean}`q` are
+adjacent: the interval from {lean}`x` to {lean}`y` is cut into these two pieces by the gap between
+{lean}`p` and {lean}`q`. -/
 private theorem Adjacent.mem_uIoo_iff_xor {p q x y w : Fin k} (h : Adjacent p q) (hwx : w ≠ x)
     (hwy : w ≠ y) (hwp : w ≠ p) (hwq : w ≠ q) :
     w ∈ Set.uIoo x y ↔ ¬(w ∈ Set.uIoo p x ↔ w ∈ Set.uIoo q y) := by
@@ -171,8 +180,8 @@ private theorem Adjacent.mem_uIoo_iff_xor {p q x y w : Fin k} (h : Adjacent p q)
 
 variable {σ τ : Perm (Fin k)} {A A' : Fin k}
 
-/-- The hypotheses under which `τ` is obtained from the noncrossing matching `σ` by joining the
-two adjacent points `A` and `A'` and reconnecting their partners. -/
+/-- The hypotheses under which {lean}`τ` is obtained from the noncrossing matching {lean}`σ` by
+joining the two adjacent points {lean}`A` and {lean}`A'` and reconnecting their partners. -/
 private structure IsAdjacentReconnect (σ τ : Perm (Fin k)) (A A' : Fin k) : Prop where
   noncrossing : σ.IsNoncrossingMatching
   involutive : Function.Involutive σ
@@ -199,7 +208,8 @@ private theorem IsAdjacentReconnect.symm (h : IsAdjacentReconnect σ τ A A') :
     · rw [ite_eq_left h₁, ite_eq_right (h₁ ▸ h.ne), ite_eq_left h₁]
     · simp only [ite_eq_right h₁]
 
-/-- The new arc `{u, τ u}` joining the partners of `A` and `A'` separates no arc of `τ`. -/
+/-- The new arc {lean}`({u, τ u} : Set (Fin k))` joining the partners of {lean}`A` and {lean}`A'`
+separates no arc of {lean}`τ`. -/
 private theorem IsAdjacentReconnect.apply_mem_uIoo_of_apply_eq
     (h : IsAdjacentReconnect σ τ A A') {u z : Fin k} (hu : u ≠ A) (hu' : u ≠ A')
     (hσu : σ u = A) (hz : z ∈ Set.uIoo u (τ u)) : τ z ∈ Set.uIoo u (τ u) := by
@@ -271,7 +281,7 @@ private theorem IsAdjacentReconnect.isNoncrossingMatching (h : IsAdjacentReconne
     exact (F A).mpr (hadj.mpr hz)
   · exact (F z).mpr hz
 
-/-- The boundary points of `Fin (k + 2)` other than `a` and `a + 1`, in order. -/
+/-- The boundary points of {lean}`Fin (k + 2)` other than {lean}`a` and $`a + 1`, in order. -/
 private def skip (a : Fin (k + 1)) (i : Fin k) : Fin (k + 2) :=
   a.castSucc.succAbove (a.succAbove i)
 
@@ -298,8 +308,8 @@ private theorem skip_ne_succ (a : Fin (k + 1)) (i : Fin k) : skip a i ≠ a.succ
   rw [skip, ← Fin.succAbove_of_le_castSucc a.castSucc a le_rfl]
   exact Fin.succAbove_right_injective.ne (Fin.succAbove_ne a i)
 
-/-- The point of `Fin k` labelling a boundary point of `Fin (k + 2)` other than `a` and
-`a + 1`. -/
+/-- The point of {lean}`Fin k` labelling a boundary point of {lean}`Fin (k + 2)` other than
+{lean}`a` and $`a + 1`. -/
 private def unskip (a : Fin (k + 1)) (y : Fin (k + 2)) (hy : y ≠ a.castSucc ∧ y ≠ a.succ) :
     Fin k :=
   ⟨if (y : ℕ) < a then y else y - 2, by
@@ -322,8 +332,8 @@ private theorem skip_unskip (a : Fin (k + 1)) (y : Fin (k + 2))
   simp only [unskip]
   split_ifs <;> omega
 
-/-- The arcs of `x` after joining `a` to `a + 1`: the partners of `a` and of `a + 1` become
-partners of each other. -/
+/-- The arcs of {lean}`x` after joining {lean}`a` to $`a + 1`: the partners of {lean}`a` and of
+$`a + 1` become partners of each other. -/
 private abbrev reconnectPair (x : PlanarMatching (k + 2)) (a : Fin (k + 1)) :
     PerfectMatching (Fin (k + 2)) :=
   x.val.reconnect a.castSucc a.succ
@@ -362,7 +372,7 @@ private theorem reconnectPair_val_skip_ne (x : PlanarMatching (k + 2)) (a : Fin 
   · rw [← (reconnectPair x a).apply_eq_of_apply_eq h', h.apply_left]
   · rw [← (reconnectPair x a).apply_eq_of_apply_eq h', h.apply_right]
 
-/-- The partner of the point `i` after contracting `a` and `a + 1`. -/
+/-- The partner of the point {lean}`i` after contracting {lean}`a` and $`a + 1`. -/
 private def contractFun (x : PlanarMatching (k + 2)) (a : Fin (k + 1)) (i : Fin k) : Fin k :=
   unskip a ((reconnectPair x a).val (skip a i)) (reconnectPair_val_skip_ne x a i)
 
@@ -379,20 +389,20 @@ private theorem contractFun_ne (x : PlanarMatching (k + 2)) (a : Fin (k + 1)) (i
     contractFun x a i ≠ i := fun h =>
   (reconnectPair x a).apply_ne (skip a i) (by rw [← skip_contractFun, h])
 
-/-- **Contracting two consecutive boundary points** `a` and `a + 1` of a planar matching: join
-them by a small arc outside the disc and delete them from the boundary. The partner of `a` and the
-partner of `a + 1` become partners; every other arc is kept, and the remaining points are
-renumbered in order. When `a` and `a + 1` are partners already, the small arc closes up a circle
-and the remaining arcs are kept unchanged. -/
+/-- *Contracting two consecutive boundary points* {lean}`a` and $`a + 1` of a planar matching: join
+them by a small arc outside the disc and delete them from the boundary. The partner of {lean}`a` and
+the partner of $`a + 1` become partners; every other arc is kept, and the remaining points are
+renumbered in order. When {lean}`a` and $`a + 1` are partners already, the small arc closes up a
+circle and the remaining arcs are kept unchanged. -/
 def contract (x : PlanarMatching (k + 2)) (a : Fin (k + 1)) : PlanarMatching k :=
   ⟨PerfectMatching.ofInvolutive (contractFun_involutive x a) (contractFun_ne x a),
     (isAdjacentReconnect x a).isNoncrossingMatching.of_semiconj (skip_strictMono a) fun i => by
       rw [PerfectMatching.ofInvolutive_apply, skip_contractFun]⟩
 
-/-- The partner of a point after contraction: list the boundary points other than `a` and
-`a + 1` in order by `a.castSucc.succAbove ∘ a.succAbove`; a point whose partner in `x` was `a` is
-now joined to the partner of `a + 1`, a point whose partner was `a + 1` to the partner of `a`, and
-every other point keeps its partner. -/
+/-- The partner of a point after contraction: list the boundary points other than {lean}`a` and
+$`a + 1` in order by {lean}`a.castSucc.succAbove ∘ a.succAbove`; a point whose partner in {lean}`x`
+was {lean}`a` is now joined to the partner of $`a + 1`, a point whose partner was $`a + 1` to the
+partner of {lean}`a`, and every other point keeps its partner. -/
 theorem succAbove_succAbove_contract_val (x : PlanarMatching (k + 2)) (a : Fin (k + 1))
     (i : Fin k) :
     a.castSucc.succAbove (a.succAbove ((x.contract a).val.val i)) =
@@ -413,16 +423,16 @@ section Glue
 
 variable {n p : ℕ}
 
-/-- **Gluing across the middle**: in a planar matching of `n + m + (m + p)` points, contract the
-`m` nested pairs of consecutive points around the middle, innermost first: the points `n + m - 1`
-and `n + m`, then `n + m - 2` and `n + m + 1`, and so on. The remaining points are the first `n`
-and the last `p`. -/
+/-- *Gluing across the middle*: in a planar matching of $`n + m + (m + p)` points, contract the
+{lean}`m` nested pairs of consecutive points around the middle, innermost first: the points
+$`n + m - 1` and $`n + m`, then $`n + m - 2` and $`n + m + 1`, and so on. The remaining points are
+the first {lean}`n` and the last {lean}`p`. -/
 def glueMiddle : (m : ℕ) → PlanarMatching (n + m + (m + p)) → PlanarMatching (n + p)
   | 0, x => cast (by omega) x
   | m + 1, x => glueMiddle m ((cast (by omega) x).contract ⟨n + m, by omega⟩)
 
-/-- The number of circles closed by `TauCeti.PlanarMatching.glueMiddle`: the number of times the
-pair being contracted is an arc. -/
+/-- The number of circles closed by {name}`TauCeti.PlanarMatching.glueMiddle`: the number of times
+the pair being contracted is an arc. -/
 def glueMiddleCircles : (m : ℕ) → PlanarMatching (n + m + (m + p)) → ℕ
   | 0, _ => 0
   | m + 1, x =>
@@ -461,8 +471,8 @@ section Partner
 
 variable {K K' : ℕ}
 
-/-- The partner of the boundary point numbered `q`, as a number; numbers outside the boundary are
-fixed. -/
+/-- The partner of the boundary point numbered {lean}`q`, as a number; numbers outside the boundary
+are fixed. -/
 private def pv (x : PlanarMatching K) (q : ℕ) : ℕ :=
   if h : q < K then x.val.val ⟨q, h⟩ else q
 
@@ -510,14 +520,15 @@ private theorem pv_nested (n : ℕ) {q : ℕ} (h : q < n + n) : pv (nested n) q 
   rw [pv_of_lt _ h, nested_val, Fin.revPerm_apply, Fin.val_rev, Fin.val_mk]
   omega
 
-/-- The number of the `q`-th boundary point other than `a` and `a + 1`. -/
+/-- The number of the {lean}`q`-th boundary point other than {lean}`a` and $`a + 1`. -/
 private def skipN (a q : ℕ) : ℕ := if q < a then q else q + 2
 
-/-- The new partner of a point whose partner was `v`, once `a` and `a + 1` are joined. -/
+/-- The new partner of a point whose partner was {lean}`v`, once {lean}`a` and $`a + 1` are joined.
+-/
 private def joinN (x : PlanarMatching K) (a v : ℕ) : ℕ :=
   if v = a then pv x (a + 1) else if v = a + 1 then pv x a else v
 
-/-- The renumbering of the boundary points other than `a` and `a + 1`. -/
+/-- The renumbering of the boundary points other than {lean}`a` and $`a + 1`. -/
 private def unskipN (a v : ℕ) : ℕ := if v < a then v else v - 2
 
 /-- The partner of a point after contraction, as a number. -/
@@ -543,12 +554,13 @@ private theorem pv_contract (x : PlanarMatching (k + 2)) (a : Fin (k + 1)) {q : 
 
 /-! ### Contracting next to a nested block -/
 
-/-- The number of the boundary point `q` after `l` points are inserted before position `c`. -/
+/-- The number of the boundary point {lean}`q` after {lean}`l` points are inserted before position
+{lean}`c`. -/
 private def ins (c l q : ℕ) : ℕ := if q < c then q else q + l
 
-/-- `x` is the planar matching `f` with the fully nested matching of `2 * j` points inserted before
-position `c`: the inserted points `c, …, c + 2 * j - 1` are joined in nested pairs, and every
-other point keeps its partner in `f`. -/
+/-- {lean}`x` is the planar matching {lean}`f` with the fully nested matching of $`2 \cdot j` points
+inserted before position {lean}`c`: the inserted points $`c, \ldots, c + 2 \cdot j - 1` are joined
+in nested pairs, and every other point keeps its partner in {lean}`f`. -/
 private structure IsNestedInsert (x : PlanarMatching K) (f : PlanarMatching N) (c j : ℕ) :
     Prop where
   card_eq : K = N + 2 * j
@@ -563,7 +575,7 @@ private theorem IsNestedInsert.cast {x : PlanarMatching K} {f : PlanarMatching N
   block s hs := by rw [pv_cast, h.block s hs]
   outside q hq := by rw [pv_cast, h.outside q hq]
 
-/-- With no point inserted, `x` is `f`. -/
+/-- With no point inserted, {lean}`x` is {lean}`f`. -/
 private theorem IsNestedInsert.eq_cast {x : PlanarMatching K} {f : PlanarMatching N} {c : ℕ}
     (h : IsNestedInsert x f c 0) : x = PlanarMatching.cast (by simpa using h.card_eq.symm) f :=
   ext_pv fun q hq => by
@@ -572,7 +584,7 @@ private theorem IsNestedInsert.eq_cast {x : PlanarMatching K} {f : PlanarMatchin
     simp only [ins, mul_zero, add_zero, ite_self] at this
     rw [pv_cast, this]
 
-/-- **Pulling a strand straight from the left.** Joining the last point `c` before an inserted
+/-- *Pulling a strand straight from the left.* Joining the last point {lean}`c` before an inserted
 nested block to the first point of the block shrinks the block by one arc on each side and moves
 it one step to the left; no circle is closed. -/
 private theorem IsNestedInsert.contract_left {x : PlanarMatching (k + 2)} {f : PlanarMatching N}
@@ -609,7 +621,7 @@ private theorem IsNestedInsert.contract_left {x : PlanarMatching (k + 2)} {f : P
     simp only [ins]
     split_ifs <;> omega
 
-/-- **Pulling a strand straight from the right.** Joining the last point of an inserted nested
+/-- *Pulling a strand straight from the right.* Joining the last point of an inserted nested
 block to the first point after it shrinks the block by one arc on each side and moves it one step
 to the right; no circle is closed. -/
 private theorem IsNestedInsert.contract_right {x : PlanarMatching (k + 2)} {f : PlanarMatching N}
@@ -644,7 +656,7 @@ private theorem IsNestedInsert.contract_right {x : PlanarMatching (k + 2)} {f : 
   · rw [b₀']
     omega
 
-/-- No circle is closed by contracting a pair `a`, `a + 1` that is not an arc. -/
+/-- No circle is closed by contracting a pair {lean}`a`, $`a + 1` that is not an arc. -/
 private theorem val_ne_of_pv_ne {x : PlanarMatching (k + 2)} {a : Fin (k + 1)} {b : Fin (k + 2)}
     (h : pv x a ≠ a + 1) (ha : (a : ℕ) < k + 2) (hb : (b : ℕ) = a + 1) :
     x.val.val ⟨a, ha⟩ ≠ b := fun h' => h (by rw [pv_of_lt x ha, h', hb])
@@ -791,7 +803,8 @@ theorem reflect_append {k l : ℕ} (x : PlanarMatching k) (y : PlanarMatching l)
       rw [pv_append_left _ _ (by omega), pv_append_right _ _ (by omega) (by omega),
         pv_reflect _ (by omega), hidx]; omega
 
-/-- Reflecting a contraction at `a` is contracting the reflected matching at `Fin.rev a`. -/
+/-- Reflecting a contraction at {lean}`a` is contracting the reflected matching at
+{lean}`Fin.rev a`. -/
 theorem reflect_contract {k : ℕ} (x : PlanarMatching (k + 2)) (a : Fin (k + 1)) :
     reflect k (x.contract a) = (reflect (k + 2) x).contract (Fin.rev a) :=
   ext_pv fun q hq => by

@@ -9,28 +9,31 @@ public import TauCeti.Combinatorics.PermutationTriple.Basic
 public import TauCeti.Data.Sym.Basic
 public import TauCeti.GroupTheory.Perm.OrbitCount.Basic
 public import TauCeti.GroupTheory.Perm.ComputedCycleType
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cycle data of permutation triples
 
 The cycle data of a permutation triple records, in the ordered branch-point convention
-`0, 1, ∞`, the full cycle partition of each component. These are the parts of Mathlib's
-`Equiv.Perm.partition`, rather than `Equiv.Perm.cycleType`: fixed points therefore appear as
-parts equal to one.
+$`0, 1, \infty`, the full cycle partition of each component. These are the parts of Mathlib's
+{name}`Equiv.Perm.partition`, rather than {name}`Equiv.Perm.cycleType`: fixed points therefore
+appear as parts equal to one.
 
-`TauCeti.PermutationTriple.unorderedCycleData` forgets their branch-point ordering while
-retaining multiplicities. `TauCeti.PermutationTriple.cycleData` packages the three partitions,
-computed using
-`Equiv.Perm.computedCycleType`, and
-`TauCeti.PermutationTriple.cycleCounts` packages their numbers of parts. The latter is expressed
-using `TauCeti.orbitCount`, and `cycleCounts_eq_card_cycleData` identifies the two descriptions.
-The remaining results record that every partition sums to the degree and that both invariants are
-unchanged by simultaneous relabeling, transport of the sheet type, inversion of the convention,
-and isomorphism of triples.
+{forward}`TauCeti.PermutationTriple.unorderedCycleData` forgets their branch-point ordering while
+retaining multiplicities. {forward}`TauCeti.PermutationTriple.cycleData` packages the three
+partitions, computed using {name}`Equiv.Perm.computedCycleType`, and
+{forward}`TauCeti.PermutationTriple.cycleCounts` packages their numbers of parts. The latter is
+expressed using {name}`TauCeti.orbitCount`, and
+{forward (full := TauCeti.PermutationTriple.cycleCounts_eq_card_cycleData)}`cycleCounts_eq_card_cycleData`
+identifies the two descriptions. The remaining results record that every partition sums to the
+degree and that both invariants are unchanged by simultaneous relabeling, transport of the sheet
+type, inversion of the convention, and isomorphism of triples.
 
 ## References
 
-* S. K. Lando, A. K. Zvonkin, *Graphs on Surfaces and Their Applications*, Encyclopaedia of
+* S. K. Lando, A. K. Zvonkin, _Graphs on Surfaces and Their Applications_, Encyclopaedia of
   Mathematical Sciences 141, Springer 2004, §1.1 and §1.5.
 -/
 
@@ -108,7 +111,7 @@ theorem cycleCounts_eq_card_cycleData (t : PermutationTriple n) :
   simp only [cycleCounts, cycleData_σ0, cycleData_σ1, cycleData_σinf,
     orbitCount_eq_card_parts_partition]
 
-/-- Each full cycle partition of a degree-`n` triple sums to `n`. -/
+/-- Each full cycle partition of a degree-{lean}`n` triple sums to {lean}`n`. -/
 theorem sum_cycleData (t : PermutationTriple n) :
     (t.cycleData.1.sum, t.cycleData.2.1.sum, t.cycleData.2.2.sum) = (n, n, n) := by
   simp [cycleData_σ0, cycleData_σ1, cycleData_σinf, t.σ0.partition.parts_sum,
@@ -162,19 +165,19 @@ theorem cycleData_eq_of_equivalent {t t' : PermutationTriple n} (h : Equivalent 
   obtain ⟨τ, rfl⟩ := equivalent_iff_exists_smul_eq.mp h
   exact (cycleData_smul τ t).symm
 
-/-- Isomorphic permutation triples have the same full cycle type of `σ0`. -/
+/-- Isomorphic permutation triples have the same full cycle type of {name}`σ0`. -/
 theorem fullCycleType_σ0_eq_of_equivalent {t t' : PermutationTriple n} (h : Equivalent t t') :
     t.σ0.fullCycleType = t'.σ0.fullCycleType := by
   rw [Equiv.Perm.fullCycleType_def, Equiv.Perm.fullCycleType_def, ← cycleData_σ0,
     ← cycleData_σ0, cycleData_eq_of_equivalent h]
 
-/-- Isomorphic permutation triples have the same full cycle type of `σ1`. -/
+/-- Isomorphic permutation triples have the same full cycle type of {name}`σ1`. -/
 theorem fullCycleType_σ1_eq_of_equivalent {t t' : PermutationTriple n} (h : Equivalent t t') :
     t.σ1.fullCycleType = t'.σ1.fullCycleType := by
   rw [Equiv.Perm.fullCycleType_def, Equiv.Perm.fullCycleType_def, ← cycleData_σ1,
     ← cycleData_σ1, cycleData_eq_of_equivalent h]
 
-/-- Isomorphic permutation triples have the same full cycle type of `σinf`. -/
+/-- Isomorphic permutation triples have the same full cycle type of {name}`σinf`. -/
 theorem fullCycleType_σinf_eq_of_equivalent {t t' : PermutationTriple n} (h : Equivalent t t') :
     t.σinf.fullCycleType = t'.σinf.fullCycleType := by
   rw [Equiv.Perm.fullCycleType_def, Equiv.Perm.fullCycleType_def, ← cycleData_σinf,

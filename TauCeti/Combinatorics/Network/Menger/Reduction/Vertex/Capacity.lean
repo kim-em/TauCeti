@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 public import Mathlib.Algebra.Order.Group.Int
 
+set_option doc.verso true
+
 /-!
 # The large capacity for vertex Menger
 
@@ -17,7 +19,7 @@ the split-network reduction use this criterion.
 
 ## References
 
-* J. Bang-Jensen and G. Gutin, *Digraphs: Theory, Algorithms and Applications*, Springer, 2000,
+* J. Bang-Jensen and G. Gutin, _Digraphs: Theory, Algorithms and Applications_, Springer, 2000,
   Section 3.2.4 and the proof of Theorem 7.3.1.
 -/
 

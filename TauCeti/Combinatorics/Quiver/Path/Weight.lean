@@ -13,40 +13,50 @@ public import Mathlib.Combinatorics.Quiver.Path.Vertices
 public import Mathlib.Combinatorics.Quiver.Path.Weight
 import Mathlib.Algebra.Group.Hom.Basic
 import TauCeti.Combinatorics.Quiver.Vertices
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Path weights
 
-Supplementary lemmas for Mathlib's multiplicative (`Quiver.Path.weight`) and additive
-(`Quiver.Path.addWeight`) path weights on a quiver:
+Supplementary lemmas for Mathlib's multiplicative ({name}`Quiver.Path.weight`) and additive
+({name}`Quiver.Path.addWeight`) path weights on a quiver:
 
-* single-arrow paths (`Quiver.Path.weight_toPath`, `Quiver.Path.addWeight_toPath`),
-* constant weights (`Quiver.Path.weight_const`, `Quiver.Path.addWeight_const`),
-* lower bounds from arrow weights (`Quiver.Path.one_le_weight`, `Quiver.Path.addWeight_nonneg`),
-* extensionality in the arrow weight (`Quiver.Path.weight_congr`, `Quiver.Path.addWeight_congr`),
+* single-arrow paths ({forward}`Quiver.Path.weight_toPath`,
+  {forward}`Quiver.Path.addWeight_toPath`),
+* constant weights ({forward}`Quiver.Path.weight_const`, {forward}`Quiver.Path.addWeight_const`),
+* lower bounds from arrow weights ({forward}`Quiver.Path.one_le_weight`,
+  {forward}`Quiver.Path.addWeight_nonneg`),
+* extensionality in the arrow weight ({forward}`Quiver.Path.weight_congr`,
+  {forward}`Quiver.Path.addWeight_congr`),
 * pointwise products and sums of arrow weights in a commutative monoid
-  (`Quiver.Path.weight_mul`, `Quiver.Path.addWeight_add`), and pointwise quotients and
-  differences in a division commutative monoid (`Quiver.Path.weight_div`,
-  `Quiver.Path.weightOfEPs_div`, `Quiver.Path.addWeight_sub`, `Quiver.Path.addWeightOfEPs_sub`),
+  ({forward}`Quiver.Path.weight_mul`, {forward}`Quiver.Path.addWeight_add`), and pointwise quotients
+  and differences in a division commutative monoid ({forward}`Quiver.Path.weight_div`,
+  {forward}`Quiver.Path.weightOfEPs_div`, {forward}`Quiver.Path.addWeight_sub`,
+  {forward}`Quiver.Path.addWeightOfEPs_sub`),
 * endpoint weights read off from vertex images, which depend only on the image of the vertex list
-  (`Quiver.Path.weightOfEPs_eq_of_map_vertices_eq`,
-  `Quiver.Path.weightOfEPs_eq_mul_mul_of_map_vertices_eq` and their additive versions),
-* monoid homomorphisms commuting with path weights (`Quiver.Path.map_weight`,
-  `Quiver.Path.map_addWeight`),
-* telescoping two-sided vertex corrections (`Quiver.Path.weight_inv_mul_mul`,
-  `Quiver.Path.addWeight_neg_add_add`),
-* converting between `Multiplicative`-valued multiplicative weights and additive weights
-  (`Quiver.Path.weight_ofAdd`),
-* intermediate values for `{0, 1}`-valued natural-number weights
-  (`Quiver.Path.exists_eq_comp_of_le_addWeight`), and
-* pulling back arrow weights along a prefunctor (`Prefunctor.weight_mapPath`,
-  `Prefunctor.addWeight_mapPath`).
+  ({forward}`Quiver.Path.weightOfEPs_eq_of_map_vertices_eq`,
+  {forward}`Quiver.Path.weightOfEPs_eq_mul_mul_of_map_vertices_eq` and their additive versions),
+* monoid homomorphisms commuting with path weights ({forward}`Quiver.Path.map_weight`,
+  {forward}`Quiver.Path.map_addWeight`),
+* telescoping two-sided vertex corrections ({forward}`Quiver.Path.weight_inv_mul_mul`,
+  {forward}`Quiver.Path.addWeight_neg_add_add`),
+* converting between {name}`Multiplicative`-valued multiplicative weights and additive weights
+  ({forward}`Quiver.Path.weight_ofAdd`),
+* intermediate values for $`\{0, 1\}`-valued natural-number weights
+  ({forward}`Quiver.Path.exists_eq_comp_of_le_addWeight`), and
+* pulling back arrow weights along a prefunctor ({forward}`Prefunctor.weight_mapPath`,
+  {forward}`Prefunctor.addWeight_mapPath`).
 
 The endpoint-weight results read off from vertex images and the additive endpoint difference
-`Quiver.Path.addWeightOfEPs_sub` follow `Mei/Combinatorics/Quiver/Path.lean` in
+{forward}`Quiver.Path.addWeightOfEPs_sub` follow [Mei/Combinatorics/Quiver/Path.lean][Path] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei),
-commit `b8e87a259d4a511370e5f8365cc9bc604614d979` (Apache 2.0).
+commit [b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2] (Apache 2.0).
 Original copyright (c) 2026 Mei contributors.
+
+[Path]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Combinatorics/Quiver/Path.lean
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
 -/
 
 public section
@@ -66,9 +76,9 @@ theorem weight_toPath (w : ∀ {a b : V}, (a ⟶ b) → M) {a b : V} (e : a ⟶ 
     e.toPath.weight w = w e := by
   simp [Quiver.Hom.toPath]
 
-/-- With every arrow of weight `c`, a path has weight `c ^ p.length`. -/
+/-- With every arrow of weight {lean}`c`, a path has weight {lean}`c ^ p.length`. -/
 @[to_additive (attr := simp) addWeight_const
-/-- **A constant weight counts arrows**: with every arrow of weight `c`, a path has weight
+/-- *A constant weight counts arrows*: with every arrow of weight `c`, a path has weight
 `p.length • c`. -/]
 theorem weight_const (c : M) {a b : V} (p : Quiver.Path a b) :
     p.weight (fun _ => c) = c ^ p.length := by
@@ -76,7 +86,7 @@ theorem weight_const (c : M) {a b : V} (p : Quiver.Path a b) :
   | nil => simp
   | cons p e ih => simp [ih, pow_succ]
 
-/-- In an ordered monoid, if every arrow has weight at least `1`, so does every path. -/
+/-- In an ordered monoid, if every arrow has weight at least $`1`, so does every path. -/
 @[to_additive addWeight_nonneg
 /-- In an ordered additive monoid, if every arrow has nonnegative weight, so does every path. -/]
 theorem one_le_weight [Preorder M] [MulLeftMono M] {w : ∀ {a b : V}, (a ⟶ b) → M}
@@ -132,10 +142,11 @@ section Vertices
 
 variable {M : Type*} [Monoid M] {X : Type*}
 
-/-- **Endpoint weights see only the vertex list.** Two paths, possibly in different quivers, whose
-vertex lists have equal images in `X` have equal weights for an endpoint weight read off in `X`. -/
+/-- *Endpoint weights see only the vertex list.* Two paths, possibly in different quivers, whose
+vertex lists have equal images in {lean}`X` have equal weights for an endpoint weight read off in
+{lean}`X`. -/
 @[to_additive addWeightOfEPs_eq_of_map_vertices_eq
-/-- **Additive endpoint weights see only the vertex list.** Two paths, possibly in different
+/-- *Additive endpoint weights see only the vertex list.* Two paths, possibly in different
 quivers, whose vertex lists have equal images in `X` have equal additive weights for an endpoint
 weight read off in `X`. -/]
 theorem weightOfEPs_eq_of_map_vertices_eq {W : Type*} [Quiver W] {φ : V → X} {ψ : W → X}
@@ -154,8 +165,8 @@ theorem weightOfEPs_eq_of_map_vertices_eq {W : Type*} [Quiver W] {φ : V → X} 
       obtain ⟨h', hc⟩ := (map_vertices_cons_eq_iff φ ψ p e q e').mp h
       rw [weightOfEPs_cons, weightOfEPs_cons, ih q h', map_end_eq_of_map_vertices_eq h', hc]
 
-/-- A path whose vertex list has image `[x₀, x₁, x₂, x₃]` has endpoint weight
-`f x₀ x₁ * f x₁ x₂ * f x₂ x₃` for an endpoint weight read off in `X`. -/
+/-- A path whose vertex list has image $`[x_0, x_1, x_2, x_3]` has endpoint weight
+{lean}`f x₀ x₁ * f x₁ x₂ * f x₂ x₃` for an endpoint weight read off in {lean}`X`. -/
 @[to_additive addWeightOfEPs_eq_add_add_of_map_vertices_eq
 /-- A path whose vertex list has image `[x₀, x₁, x₂, x₃]` has additive endpoint weight
 `f x₀ x₁ + f x₁ x₂ + f x₂ x₃` for an endpoint weight read off in `X`. -/]
@@ -233,8 +244,8 @@ theorem weight_inv_mul_mul {G : Type*} [Group G]
 
 end Group
 
-/-- A multiplicative weight valued in `Multiplicative M` is the additive weight of the underlying
-additive arrow weights. -/
+/-- A multiplicative weight valued in {lean}`Multiplicative M` is the additive weight of the
+underlying additive arrow weights. -/
 @[simp]
 theorem weight_ofAdd {M : Type*} [AddMonoid M]
     (w : ∀ {a b : V}, (a ⟶ b) → M) {a b : V} (p : Quiver.Path a b) :
@@ -243,8 +254,8 @@ theorem weight_ofAdd {M : Type*} [AddMonoid M]
   | nil => simp
   | cons p e ih => simp [ih]
 
-/-- For natural-number arrow weights bounded by one, a path whose weight is at least `n` has
-a prefix of weight exactly `n`. -/
+/-- For natural-number arrow weights bounded by one, a path whose weight is at least {lean}`n` has
+a prefix of weight exactly {lean}`n`. -/
 theorem exists_eq_comp_of_le_addWeight {i j : V} (p : Path i j)
     (wt : ∀ {a b : V}, (a ⟶ b) → ℕ) (hwt : ∀ {a b : V} (e : a ⟶ b), wt e ≤ 1)
     {n : ℕ} (hn : n ≤ p.addWeight wt) :
@@ -267,10 +278,10 @@ namespace Prefunctor
 
 variable {W : Type*} [Quiver W]
 
-/-- **Pushing a path pulls back its arrow weight**: the multiplicative weight of the image path is
+/-- *Pushing a path pulls back its arrow weight*: the multiplicative weight of the image path is
 the product of the image-arrow weights along the original path. -/
 @[to_additive (attr := simp) addWeight_mapPath
-/-- **Pushing a path pulls back its arrow weight**: the weight of the image path is the sum of the
+/-- *Pushing a path pulls back its arrow weight*: the weight of the image path is the sum of the
 image-arrow weights along the original path. -/]
 theorem weight_mapPath {M : Type*} [Monoid M] (φ : V ⥤q W)
     (wt : ∀ {a b : W}, (a ⟶ b) → M) {a b : V} (p : Quiver.Path a b) :

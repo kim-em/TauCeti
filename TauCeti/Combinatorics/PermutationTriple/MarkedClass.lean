@@ -6,21 +6,25 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Combinatorics.PermutationTriple.IsoClass
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Marked triple classes with a fixed label
 
-The diagonal quotient defining `MarkedIsoClass n` lets a relabeling move both the triple and
-its marked sheet. Equivalently, fix any label `i : Fin n` and quotient connected triples by
-only the permutations fixing `i`. The equivalence sends the stabilizer orbit of `t` to the
-marked class of `(t, i)` and commutes with forgetting the mark.
+The diagonal quotient defining {forward_lean (ns := TauCeti.ConnectedIsoClass)}`MarkedIsoClass n`
+lets a relabeling move both the triple and its marked sheet. Equivalently, fix any label
+$`i \in \operatorname{Fin}(n)` and quotient connected triples by only the permutations fixing $`i`.
+The equivalence sends the stabilizer orbit of $`t` to the marked class of $`(t, i)` and commutes
+with forgetting the mark.
 
 This gives a fixed-label description of the combinatorial invariant of pointed covers, without
 identifying pointed classes with literal triples or with unpointed classes.
 
 ## References
 
-* E. Girondo, G. González-Diez, *Introduction to Compact Riemann Surfaces and Dessins d'Enfants*,
+* E. Girondo, G. González-Diez, _Introduction to Compact Riemann Surfaces and Dessins d'Enfants_,
   London Mathematical Society Student Texts 79, Cambridge University Press 2012, §2.7.
 -/
 

@@ -8,6 +8,9 @@ module
 public import TauCeti.Combinatorics.PermutationTriple.DisjointSum
 public import Mathlib.GroupTheory.GroupAction.Quotient
 import TauCeti.Algebra.GroupAction.OrbitRelQuotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Decomposing permutation triples into connected components
@@ -17,25 +20,25 @@ points in every orbit, the original triple is the indexed disjoint sum of these 
 Thus the monodromy orbits are precisely the connected summands of a possibly disconnected
 triple.
 
-The construction uses `MulAction.selfEquivSigmaOrbits'` for the canonical decomposition of the
+The construction uses {name}`MulAction.selfEquivSigmaOrbits'` for the canonical decomposition of the
 set of labels into its orbits.  The only choices are the finite numberings within the individual
 orbits; the final reconstruction theorem is an equality because the global numbering is assembled
 from those same choices.
 
 ## Main results
 
-* `TauCeti.PermutationTriple.restrictToOrbit` restricts a triple to one monodromy orbit and
+* {forward}`TauCeti.PermutationTriple.restrictToOrbit` restricts a triple to one monodromy orbit and
   numbers that orbit by a finite ordinal.
-* `TauCeti.PermutationTriple.isConnected_restrictToOrbit` proves that every such restriction is
-  connected.
-* `TauCeti.PermutationTriple.card_monodromyOrbit_smul`: relabeling the sheets does not change the
-  number of monodromy orbits.
-* `TauCeti.PermutationTriple.indexedDisjointSum_restrictToOrbit` reconstructs the original triple
-  from all its orbit restrictions.
+* {forward}`TauCeti.PermutationTriple.isConnected_restrictToOrbit` proves that every such
+  restriction is connected.
+* {forward}`TauCeti.PermutationTriple.card_monodromyOrbit_smul`: relabeling the sheets does not
+  change the number of monodromy orbits.
+* {forward}`TauCeti.PermutationTriple.indexedDisjointSum_restrictToOrbit` reconstructs the original
+  triple from all its orbit restrictions.
 
 ## References
 
-* S. K. Lando, A. K. Zvonkin, *Graphs on Surfaces and Their Applications*, Encyclopaedia of
+* S. K. Lando, A. K. Zvonkin, _Graphs on Surfaces and Their Applications_, Encyclopaedia of
   Mathematical Sciences 141, Springer 2004, §1.5.
 -/
 
@@ -56,7 +59,7 @@ abbrev MonodromyOrbit (t : PermutationTriple n) :=
   MulAction.orbitRel.Quotient t.monodromyGroup (Fin n)
 
 /-- The action of the monodromy group on one of its orbits, transported to the finite ordinal
-numbering that is used by `restrictToOrbit`. -/
+numbering that is used by {forward}`restrictToOrbit`. -/
 noncomputable def orbitActionHom (t : PermutationTriple n) (O : MonodromyOrbit t) :
     t.monodromyGroup →* Perm (Fin O.orbit.ncard) :=
   (Finite.equivFinOfCardEq (Nat.card_coe_set_eq O.orbit)).permCongrHom.toMonoidHom.comp
@@ -72,7 +75,7 @@ original action on the orbit. -/
   simp [orbitActionHom]
 
 /-- The restriction of a permutation triple to a monodromy orbit, numbered by
-`Fin O.orbit.ncard`. -/
+{lean}`Fin O.orbit.ncard`. -/
 noncomputable def restrictToOrbit (t : PermutationTriple n) (O : MonodromyOrbit t) :
     PermutationTriple O.orbit.ncard :=
   t.mapMonodromy (t.orbitActionHom O)
@@ -163,7 +166,7 @@ noncomputable def orbitDecompositionEquiv (t : PermutationTriple n) :
 
 /-- A permutation triple is the indexed disjoint sum of its restrictions to the orbits of its
 monodromy group.  In particular, every summand is connected by
-`isConnected_restrictToOrbit`. -/
+{name}`isConnected_restrictToOrbit`. -/
 @[simp] theorem indexedDisjointSum_restrictToOrbit (t : PermutationTriple n) :
     indexedDisjointSum (fun O : MonodromyOrbit t ↦ t.restrictToOrbit O)
       t.orbitDecompositionEquiv = t := by

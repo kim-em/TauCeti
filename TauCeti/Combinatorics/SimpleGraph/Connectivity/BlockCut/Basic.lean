@@ -8,6 +8,8 @@ module
 public import TauCeti.Combinatorics.SimpleGraph.Connectivity.Block
 public import Mathlib.Combinatorics.SimpleGraph.Bipartite
 
+set_option doc.verso true
+
 /-!
 # The block--cut incidence graph
 
@@ -20,7 +22,7 @@ This incidence graph is the carrier on which the block--cut forest records how b
 at cut vertices.  In particular, retaining cut vertices as their own kind of vertex distinguishes
 several blocks meeting at one original vertex from ordinary adjacency between blocks.
 
-The construction follows R. Diestel, *Graph Theory*, 5th ed., Graduate Texts in Mathematics 173,
+The construction follows R. Diestel, _Graph Theory_, 5th ed., Graduate Texts in Mathematics 173,
 Springer, 2017, Section 3.1.
 -/
 
@@ -34,19 +36,20 @@ namespace SimpleGraph
 
 variable {V : Type u} (G : SimpleGraph V)
 
-/-- The type of blocks of `G`; these form the block kind of vertex in `G.blockCutGraph`. -/
+/-- The type of blocks of {lean}`G`; these form the block kind of vertex in {lean}`G.blockCutGraph`.
+-/
 abbrev BlockVertex := {B : Set V // G.IsBlock B}
 
-/-- The type of cut vertices of `G`; these form the cut-vertex kind of vertex in
-`G.blockCutGraph`. -/
+/-- The type of cut vertices of {lean}`G`; these form the cut-vertex kind of vertex in
+{lean}`G.blockCutGraph`. -/
 abbrev CutVertex := {v : V // G.IsCutVertex v}
 
 /-- The vertices of the block--cut incidence graph, with blocks and cut vertices as its two
 parts. -/
 abbrev BlockCutVertex := G.BlockVertex ⊕ G.CutVertex
 
-/-- The block--cut incidence graph of `G`.  A block vertex and a cut vertex are adjacent exactly
-when the original vertex belongs to the block. -/
+/-- The block--cut incidence graph of {lean}`G`. A block vertex and a cut vertex are adjacent
+exactly when the original vertex belongs to the block. -/
 def blockCutGraph : SimpleGraph G.BlockCutVertex where
   Adj x y :=
     match x, y with
@@ -126,7 +129,7 @@ def neighborSetBlockEquiv (B : G.BlockVertex) :
     · rfl
   right_inv _ := rfl
 
-/-- Applying `neighborSetBlockEquiv` preserves the underlying block--cut vertex. -/
+/-- Applying {name}`neighborSetBlockEquiv` preserves the underlying block--cut vertex. -/
 @[simp]
 theorem neighborSetBlockEquiv_apply_coe (B : G.BlockVertex)
     (x : G.blockCutGraph.neighborSet (.inl B)) :
@@ -135,7 +138,7 @@ theorem neighborSetBlockEquiv_apply_coe (B : G.BlockVertex)
   · simp at hx
   · rfl
 
-/-- The inverse of `neighborSetBlockEquiv` includes a cut vertex into the block--cut graph. -/
+/-- The inverse of {name}`neighborSetBlockEquiv` includes a cut vertex into the block--cut graph. -/
 @[simp]
 theorem neighborSetBlockEquiv_symm_apply_coe (B : G.BlockVertex)
     (v : {v : G.CutVertex // (v : V) ∈ (B : Set V)}) :
@@ -157,7 +160,7 @@ def neighborSetCutVertexEquiv (v : G.CutVertex) :
     · simp at hx
   right_inv _ := rfl
 
-/-- Applying `neighborSetCutVertexEquiv` preserves the underlying block--cut vertex. -/
+/-- Applying {name}`neighborSetCutVertexEquiv` preserves the underlying block--cut vertex. -/
 @[simp]
 theorem neighborSetCutVertexEquiv_apply_coe (v : G.CutVertex)
     (x : G.blockCutGraph.neighborSet (.inr v)) :
@@ -166,7 +169,7 @@ theorem neighborSetCutVertexEquiv_apply_coe (v : G.CutVertex)
   · rfl
   · simp at hx
 
-/-- The inverse of `neighborSetCutVertexEquiv` includes a block into the block--cut graph. -/
+/-- The inverse of {name}`neighborSetCutVertexEquiv` includes a block into the block--cut graph. -/
 @[simp]
 theorem neighborSetCutVertexEquiv_symm_apply_coe (v : G.CutVertex)
     (B : {B : G.BlockVertex // (v : V) ∈ (B : Set V)}) :

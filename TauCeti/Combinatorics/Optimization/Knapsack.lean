@@ -12,33 +12,38 @@ public import Mathlib.Order.Interval.Finset.Defs
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Algebra.Order.BigOperators.Group.LocallyFinite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The prefix bound for knapsacks
 
-Items carry nonnegative values `v i` and weights `w i`. When the items are listed in order of
-nonincreasing value per unit of weight, written without division as `v j * w i ≤ v i * w j` for
-all `i < j`, a set of items that weighs strictly less than the first `k` items is worth at most
-as much as they are. For a knapsack of capacity `W`, this bounds the value of every set of
-weight at most `W` by the value of the first `k` items plus the value of item `k`, for each `k`
-such that the items up to and including item `k` weigh more than `W`.
+Items carry nonnegative values $`v(i)` and weights $`w(i)`. When the items are listed in order of
+nonincreasing value per unit of weight, written without division as
+$`v(j) \cdot w(i) \le v(i) \cdot w(j)` for all $`i < j`, a set of items that weighs strictly less
+than the first $`k` items is worth at most as much as they are. For a knapsack of capacity $`W`,
+this bounds the value of every set of weight at most $`W` by the value of the first $`k` items plus
+the value of item $`k`, for each $`k` such that the items up to and including item $`k` weigh more
+than $`W`.
 
 ## Main statements
 
-* `TauCeti.sum_value_le_of_sum_weight_lt`: an exchange bound for two finite sets `A` and `P`.
-  If each item of `A \ P` has at most the value per unit of weight of each item of `P \ A`, and
-  `A` weighs strictly less than `P`, then `A` is worth at most as much as `P`.
-* `TauCeti.sum_value_le_sum_prefix`: prefix dominance for items sorted by value per unit of
+* {forward}`TauCeti.sum_value_le_of_sum_weight_lt`: an exchange bound for two finite sets $`A` and
+  $`P`. If each item of $`A \setminus P` has at most the value per unit of weight of each item of
+  $`P \setminus A`, and $`A` weighs strictly less than $`P`, then $`A` is worth at most as much as
+  $`P`.
+* {forward}`TauCeti.sum_value_le_sum_prefix`: prefix dominance for items sorted by value per unit of
   weight.
-* `TauCeti.sum_value_le_sum_prefix_add`: the knapsack bound by the items before `k` and item `k`,
-  for items indexed by a linear order whose intervals `Finset.Iic k` are finite.
-* `TauCeti.sum_value_le_two_mul_max`: the same bound by twice the larger of the two parts, so the
-  better of the items before `k` and item `k` alone is worth at least half of every set of weight
-  at most `W` when both weigh at most `W`.
+* {forward}`TauCeti.sum_value_le_sum_prefix_add`: the knapsack bound by the items before $`k` and
+  item $`k`, for items indexed by a linear order whose intervals {name}`Finset.Iic` $`k` are finite.
+* {forward}`TauCeti.sum_value_le_two_mul_max`: the same bound by twice the larger of the two parts,
+  so the better of the items before $`k` and item $`k` alone is worth at least half of every set of
+  weight at most $`W` when both weigh at most $`W`.
 
 ## References
 
-* D. P. Williamson and D. B. Shmoys, *The Design of Approximation Algorithms*, Cambridge
+* D. P. Williamson and D. B. Shmoys, _The Design of Approximation Algorithms_, Cambridge
   University Press, 2011, Exercise 3.1.
 -/
 
@@ -54,10 +59,10 @@ section PartialOrder
 
 variable [Semiring R] [PartialOrder R] [IsStrictOrderedRing R] [MulPosReflectLE R]
 
-/-- An exchange bound: if each item of `A \ P` has at most the value per unit of weight of each
-item of `P \ A` (written without division), the items of `P \ A` have nonnegative values, the
-items of `A \ P` have nonnegative weights, and `A` weighs strictly less than `P`, then `A` is
-worth at most as much as `P`. -/
+/-- An exchange bound: if each item of {lean}`A \ P` has at most the value per unit of weight of
+each item of {lean}`P \ A` (written without division), the items of {lean}`P \ A` have nonnegative
+values, the items of {lean}`A \ P` have nonnegative weights, and {lean}`A` weighs strictly less than
+{lean}`P`, then {lean}`A` is worth at most as much as {lean}`P`. -/
 theorem sum_value_le_of_sum_weight_lt [DecidableEq ι] {v w : ι → R} {A P : Finset ι}
     (hv : ∀ i ∈ P \ A, 0 ≤ v i) (hw : ∀ j ∈ A \ P, 0 ≤ w j)
     (hvw : ∀ i ∈ P \ A, ∀ j ∈ A \ P, v j * w i ≤ v i * w j)
@@ -75,7 +80,7 @@ theorem sum_value_le_of_sum_weight_lt [DecidableEq ι] {v w : ι → R} {A P : F
 
 /-- Prefix dominance: for nonnegative values and weights listed in order of nonincreasing value
 per unit of weight, written without division, a set of items that weighs strictly less than the
-first `k` items is worth at most as much as they are. -/
+first {lean}`k` items is worth at most as much as they are. -/
 theorem sum_value_le_sum_prefix {n : ℕ} {v w : Fin n → R} (hv : ∀ i, 0 ≤ v i)
     (hw : ∀ i, 0 ≤ w i) (hsort : ∀ i j, i < j → v j * w i ≤ v i * w j) (k : ℕ)
     {A : Finset (Fin n)} (hA : ∑ i ∈ A, w i < ∑ i with i.val < k, w i) :
@@ -85,10 +90,11 @@ theorem sum_value_le_sum_prefix {n : ℕ} {v w : Fin n → R} (hv : ∀ i, 0 ≤
   simp only [mem_sdiff, mem_filter, mem_univ, true_and, not_lt] at hi hj
   exact Fin.lt_def.2 (hi.1.trans_le hj.2)
 
-/-- The knapsack bound: for nonnegative values and weights listed in order of nonincreasing
-value per unit of weight, every set of items that weighs strictly less than the items up to and
-including item `k` is worth at most the items before `k` together with item `k`. For a knapsack
-of capacity `W < ∑ i ∈ Iic k, w i`, this bounds the value of every set of weight at most `W`. -/
+/-- The knapsack bound: for nonnegative values and weights listed in order of nonincreasing value
+per unit of weight, every set of items that weighs strictly less than the items up to and including
+item {lean}`k` is worth at most the items before {lean}`k` together with item {lean}`k`. For a
+knapsack of capacity $`W < \sum_{i \in \operatorname{Iic}(k)} w(i)`, this bounds the value of every
+set of weight at most $`W`. -/
 theorem sum_value_le_sum_prefix_add [LinearOrder ι] [LocallyFiniteOrderBot ι] {v w : ι → R}
     (hv : ∀ i, 0 ≤ v i) (hw : ∀ i, 0 ≤ w i) (hsort : ∀ i j, i < j → v j * w i ≤ v i * w j)
     (k : ι) {A : Finset ι} (hA : ∑ i ∈ A, w i < ∑ i ∈ Iic k, w i) :
@@ -101,12 +107,13 @@ theorem sum_value_le_sum_prefix_add [LinearOrder ι] [LocallyFiniteOrderBot ι] 
 
 end PartialOrder
 
-/-- The half bound for knapsacks: for linearly ordered `R`, under the hypotheses `hv`, `hw`,
-`hsort` and `hA` of `sum_value_le_sum_prefix_add`, every set of items that weighs strictly less
-than the items up to and including item `k` is worth at most twice the larger of the value of the
-items before `k` and the value of item `k`. For a knapsack of capacity `W < ∑ i ∈ Iic k, w i` in
-which the items before `k` and item `k` each weigh at most `W`, the more valuable of these two
-sets is thus a set of weight at most `W` worth at least half of every such set. -/
+/-- The half bound for knapsacks: for linearly ordered {lean}`R`, under the hypotheses {lean}`hv`,
+{lean}`hw`, {lean}`hsort` and {lean}`hA` of {name}`sum_value_le_sum_prefix_add`, every set of items
+that weighs strictly less than the items up to and including item {lean}`k` is worth at most twice
+the larger of the value of the items before {lean}`k` and the value of item {lean}`k`. For a
+knapsack of capacity $`W < \sum_{i \in \operatorname{Iic}(k)} w(i)` in which the items before
+{lean}`k` and item {lean}`k` each weigh at most $`W`, the more valuable of these two sets is thus a
+set of weight at most $`W` worth at least half of every such set. -/
 theorem sum_value_le_two_mul_max [Semiring R] [LinearOrder R] [IsStrictOrderedRing R]
     [LinearOrder ι] [LocallyFiniteOrderBot ι] {v w : ι → R}
     (hv : ∀ i, 0 ≤ v i) (hw : ∀ i, 0 ≤ w i) (hsort : ∀ i j, i < j → v j * w i ≤ v i * w j)

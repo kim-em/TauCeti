@@ -12,20 +12,23 @@ import Mathlib.Algebra.CharP.Frobenius
 import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 import TauCeti.RingTheory.MvPolynomial.LineRestriction
 import TauCeti.RingTheory.MvPolynomial.VanishingOnFinset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Joints of lines over arbitrary fields
 
-A joint of a family of lines is a point where the incident directions span the ambient space.
-In dimension `d ≥ 2`, a finite set `J` of joints of `n` lines satisfies `#J ^ (d - 1) ≤ d! * n ^ d`
-(`Finset.card_pow_le_of_isJoint`).
+A joint of a family of lines is a point where the incident directions span the ambient space. In
+dimension $`d \ge 2`, a finite set $`J` of joints of $`n` lines satisfies
+$`\#J^{d - 1} \le d! \cdot n^d` ({forward}`Finset.card_pow_le_of_isJoint`).
 
-The key estimate is that if a nonzero polynomial of degree `b` vanishes on a finite set of
-joints, there are at most `b * n` of them. Remove a line carrying at most `b` joints and its
-points, then repeat. If each line carries more than `b` points of the set, restriction to
-the lines forces the first partials to vanish at these points. In characteristic `p > 0`,
-a polynomial with zero partials has the form `Q(X ^ p)`. Applying Frobenius to the coordinates
-lets us continue with `Q` over the same field, even when it is imperfect.
+The key estimate is that if a nonzero polynomial of degree $`b` vanishes on a finite set of
+joints, there are at most $`b \cdot n` of them. Remove a line carrying at most $`b` joints and its
+points, then repeat. If each line carries more than $`b` points of the set, restriction to
+the lines forces the first partials to vanish at these points. In characteristic $`p > 0`,
+a polynomial with zero partials has the form $`Q(X^p)`. Applying Frobenius to the coordinates
+lets us continue with $`Q` over the same field, even when it is imperfect.
 
 ## References
 
@@ -33,8 +36,8 @@ The joints theorem is due to Guth and Katz in dimension three, and to Kaplan, Sh
 Shustin and independently Quilodrán in general dimension. Carbery and Iliopoulou extended
 the argument to arbitrary fields.
 
-* H. Kaplan, M. Sharir, E. Shustin, *On lines and joints*, arXiv:0906.0558v1, Theorem 1.
-* A. Carbery, M. Iliopoulou, *Counting joints in vector spaces over arbitrary fields*,
+* H. Kaplan, M. Sharir, E. Shustin, _On lines and joints_, arXiv:0906.0558v1, Theorem 1.
+* A. Carbery, M. Iliopoulou, _Counting joints in vector spaces over arbitrary fields_,
   arXiv:1403.6438v2, Theorem 1.1 and Proposition 3.1.
 -/
 
@@ -73,9 +76,10 @@ open MvPolynomial
 
 variable {σ K : Type*} [Field K] {L : Finset (AffineSubspace K (σ → K))}
 
-/-- Suppose the members through a joint `x` have dimension at most one. If each line
-through `x` in the family contains more than `P.totalDegree` points where `P` vanishes after
-applying the field endomorphism `φ` coordinatewise, the first partials vanish at `φ ∘ x`. -/
+/-- Suppose the members through a joint {lean}`x` have dimension at most one. If each line through
+{lean}`x` in the family contains more than {lean}`P.totalDegree` points where {lean}`P` vanishes
+after applying the field endomorphism {lean}`φ` coordinatewise, the first partials vanish at
+$`\varphi \circ x`. -/
 theorem IsJoint.eval_pderiv_eq_zero [Finite σ] {x : σ → K} (hx : L.IsJoint x)
     (φ : K →+* K) {P : MvPolynomial σ K}
     (hL : ∀ ℓ ∈ L, x ∈ ℓ → Module.finrank K ℓ.direction ≤ 1)
@@ -122,9 +126,10 @@ theorem IsJoint.eval_pderiv_eq_zero [Finite σ] {x : σ → K} (hx : L.IsJoint x
   rw [eval_aeval_C_add_C_mul_X] at h
   simpa [D, LinearMap.sum_apply, smul_eval, mul_comm] using h
 
-/-- Let `J` be a nonempty set of joints of a family of affine subspaces of dimension at
-most one. If each line in the family contains more than `P.totalDegree` points of `J`, and
-`P` vanishes on `J` after a coordinatewise field endomorphism, then `P` is zero. -/
+/-- Let {lean}`J` be a nonempty set of joints of a family of affine subspaces of dimension at most
+one. If each line in the family contains more than {lean}`P.totalDegree` points of {lean}`J`, and
+{lean}`P` vanishes on {lean}`J` after a coordinatewise field endomorphism, then {lean}`P` is zero.
+-/
 theorem eq_zero_of_eval_eq_zero_on_rich_joints [Finite σ] (J : Finset (σ → K))
     {L : Finset (AffineSubspace K (σ → K))}
     (hL : ∀ ℓ ∈ L, Module.finrank K ℓ.direction ≤ 1)
@@ -193,8 +198,8 @@ theorem card_le_totalDegree_mul_card_of_isJoint [Finite σ] (J : Finset (σ → 
       mul_add, mul_one, add_comm]
     exact Nat.add_le_add hrest hsmall
 
-/-- **The joints theorem** over an arbitrary field. In dimension `d ≠ 1`, any finite set `J`
-of joints of a family `L` of lines satisfies `#J ^ (d - 1) ≤ d! * #L ^ d`.
+/-- *The joints theorem* over an arbitrary field. In dimension $`d \ne 1`, any finite set {lean}`J`
+of joints of a family {lean}`L` of lines satisfies $`\#J^{d - 1} \le d! \cdot \#L^d`.
 The same bound holds if the family also contains points or empty subspaces. -/
 theorem card_pow_le_of_isJoint [Fintype σ] (J : Finset (σ → K))
     {L : Finset (AffineSubspace K (σ → K))}

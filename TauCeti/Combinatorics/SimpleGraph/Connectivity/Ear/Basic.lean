@@ -8,73 +8,95 @@ module
 public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Subgraph
 public import Mathlib.Combinatorics.SimpleGraph.Paths
 public import TauCeti.Combinatorics.SimpleGraph.Connectivity.EdgeConnectivity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ear decompositions of simple graphs
 
-An *open ear* over a subgraph `H : G.Subgraph` of a simple graph `G` is a path in `G` whose two
-distinct endpoints lie in `H`, whose internal vertices lie outside `H`, and whose edges lie outside
-`H` (in particular, a single unused edge between two vertices already in `H` is an open ear). A
-*closed ear* over `H` is a cycle in `G` meeting `H` solely at its base vertex; in a simple graph,
-the unused-edge property follows automatically because every edge of the cycle has at least one
-endpoint different from the base vertex (`SimpleGraph.Ear.closed_edges_notMem_edgeSet`).
+An _open ear_ over a subgraph {forward_lean}`(H : SimpleGraph.Subgraph G)` of a simple graph $`G` is
+a path in $`G` whose two distinct endpoints lie in $`H`, whose internal vertices lie outside $`H`,
+and whose edges lie outside $`H` (in particular, a single unused edge between two vertices already
+in $`H` is an open ear). A _closed ear_ over $`H` is a cycle in $`G` meeting $`H` solely at its base
+vertex; in a
+simple graph, the unused-edge property follows automatically because every edge of the cycle has at
+least one endpoint different from the base vertex
+({forward}`SimpleGraph.Ear.closed_edges_notMem_edgeSet`).
 
-An *ear decomposition* `d : G.EarDecomposition H` is data recording an initial subgraph (either a
-single vertex or a cycle), a finite sequence of open or closed ears, and the prefix subgraph after
-each step, ending at `H`. An ear decomposition is *open* (`SimpleGraph.EarDecomposition.IsOpen`)
-when it starts from a cycle and every ear is open.
+An _ear decomposition_ $`d`, a {forward}`SimpleGraph.EarDecomposition` of $`H` in $`G`, is data
+recording an initial subgraph (either a single vertex or a cycle), a finite sequence of open or
+closed ears, and the prefix subgraph after each step, ending at $`H`. An ear decomposition is _open_
+({forward}`SimpleGraph.EarDecomposition.IsOpen`) when it starts from a cycle and every ear is open.
 
 This file defines ears, initial subgraphs, and ear decompositions of subgraphs of a simple graph,
 establishes their extensionality, prefix, and induction API, shows that the initial subgraph and the
-ears partition the edges of `H`, and proves without finiteness hypotheses that every ear
-decomposition builds connected, `2`-edge-connected subgraphs (so a decomposition of `⊤` certifies
-that `G` is connected and `2`-edge-connected). Preservation of `2`-vertex-connectivity by open ears
-and Whitney's open ear characterization are proved in
-`TauCeti.Combinatorics.SimpleGraph.Connectivity.Ear.Open`.
+ears partition the edges of $`H`, and proves without finiteness hypotheses that every ear
+decomposition builds connected, $`2`-edge-connected subgraphs (so a decomposition of $`\top`
+certifies that $`G` is connected and $`2`-edge-connected). Preservation of $`2`-vertex-connectivity
+by open ears and Whitney's open ear characterization are proved in
+{module -checked}`TauCeti.Combinatorics.SimpleGraph.Connectivity.Ear.Open`.
 
 ## Main definitions
 
-* `SimpleGraph.EarKind`: whether an ear is `open` or `closed`.
-* `SimpleGraph.Ear G H`: an open or closed ear in `G` over `H : G.Subgraph`.
-* `SimpleGraph.EarStart G H`: witness that `H` is a singleton subgraph or traced by a cycle.
-* `SimpleGraph.EarDecomposition G H`: a finite ear decomposition in `G` with final subgraph `H`.
-* `SimpleGraph.EarDecomposition.IsOpen`: predicate that a decomposition starts from a cycle and
-  adds only open ears.
-* `SimpleGraph.EarDecomposition.IsVertexStart`: predicate that a decomposition starts from a single
-  vertex.
+* {forward}`SimpleGraph.EarKind`: whether an ear is {tactic}`open` or
+  {forward_lean (ns := SimpleGraph.EarKind)}`closed`.
+* {forward_lean}`SimpleGraph.Ear G H`: an open or closed ear in $`G` over $`H`, a subgraph of $`G`,.
+* {forward_lean}`SimpleGraph.EarStart G H`: witness that $`H` is a singleton subgraph or traced by a
+  cycle.
+* {forward_lean}`SimpleGraph.EarDecomposition G H`: a finite ear decomposition in $`G` with final
+  subgraph $`H`.
+* {forward}`SimpleGraph.EarDecomposition.IsOpen`: predicate that a decomposition starts from a cycle
+  and adds only open ears.
+* {forward}`SimpleGraph.EarDecomposition.IsVertexStart`: predicate that a decomposition starts from
+  a single vertex.
 
 ## Main results
 
-* `SimpleGraph.Ear.edges_notMem_edgeSet`: no edge of an open or closed ear belongs to `H.edgeSet`.
-* `SimpleGraph.Ear.lt_adjoin`: adjoining an ear strictly enlarges the subgraph.
-* `SimpleGraph.Ear.isEdgeConnected_two_adjoin`: adjoining an ear to a `2`-edge-connected subgraph
-  preserves `2`-edge-connectivity.
-* `SimpleGraph.Subgraph.IsSpanning.exists_open_ear`: a proper spanning subgraph admits an open
-  ear, namely a single missing edge.
-* `SimpleGraph.EarDecomposition.ext`: an ear decomposition is determined by its length, initial
-  subgraph and witness, and displayed ear walks.
-* `SimpleGraph.EarDecomposition.subgraphAfter_strictMono`: prefix subgraphs grow strictly.
-* `SimpleGraph.EarDecomposition.mem_edgeSet_initial_or_existsUnique_walkAt`: in an ear
-  decomposition of `⊤`, every edge outside the initial subgraph belongs to a unique ear.
-* `SimpleGraph.EarDecomposition.connected`, `SimpleGraph.EarDecomposition.isEdgeConnected_two`: a
-  simple graph admitting an ear decomposition of `⊤` is connected and `2`-edge-connected, with no
-  finiteness assumption.
+* {forward}`SimpleGraph.Ear.edges_notMem_edgeSet`: no edge of an open or closed ear belongs to
+  {name}`SimpleGraph.Subgraph.edgeSet` of $`H`.
+* {forward}`SimpleGraph.Ear.lt_adjoin`: adjoining an ear strictly enlarges the subgraph.
+* {forward}`SimpleGraph.Ear.isEdgeConnected_two_adjoin`: adjoining an ear to a $`2`-edge-connected
+  subgraph preserves $`2`-edge-connectivity.
+* {forward}`SimpleGraph.Subgraph.IsSpanning.exists_open_ear`: a proper spanning subgraph admits an
+  open ear, namely a single missing edge.
+* {forward}`SimpleGraph.EarDecomposition.ext`: an ear decomposition is determined by its length,
+  initial subgraph and witness, and displayed ear walks.
+* {forward}`SimpleGraph.EarDecomposition.subgraphAfter_strictMono`: prefix subgraphs grow strictly.
+* {forward}`SimpleGraph.EarDecomposition.mem_edgeSet_initial_or_existsUnique_walkAt`: in an ear
+  decomposition of {forward_lean}`(⊤ : SimpleGraph.Subgraph G)`, every edge outside the initial
+  subgraph belongs to a unique ear.
+* {forward}`SimpleGraph.EarDecomposition.connected`,
+  {forward}`SimpleGraph.EarDecomposition.isEdgeConnected_two`: a simple graph admitting an ear
+  decomposition of {forward_lean}`(⊤ : SimpleGraph.Subgraph G)` is connected and
+  $`2`-edge-connected, with no finiteness assumption.
 
 ## Implementation notes
 
-All projection and predicate bodies (`Ear.kind`, `Ear.toWalk`, `Ear.toSubgraph`, `Ear.adjoin`,
-`EarStart.IsCycle`, `EarDecomposition.initial`, `EarDecomposition.kindAt`,
-`EarDecomposition.walkAt`, `EarDecomposition.IsOpen`, `EarDecomposition.IsVertexStart`) remain
-unexposed, with characteristic `@[simp]` lemmas proved via `:= (rfl)` so downstream consumers do
-not rely on definitional unfolding. Only the three length-transforming combinators
-`EarDecomposition.copy`, `EarDecomposition.snoc`, and `EarDecomposition.prefix` carry `@[expose]`
-so dependent `Fin` indices over `.length` compute in types.
+All projection and predicate bodies ({forward (full := SimpleGraph.Ear.kind)}`Ear.kind`,
+{forward (full := SimpleGraph.Ear.toWalk)}`Ear.toWalk`,
+{forward (full := SimpleGraph.Ear.toSubgraph)}`Ear.toSubgraph`,
+{forward (full := SimpleGraph.Ear.adjoin)}`Ear.adjoin`,
+{forward (full := SimpleGraph.EarStart.IsCycle)}`EarStart.IsCycle`,
+{forward (full := SimpleGraph.EarDecomposition.initial)}`EarDecomposition.initial`,
+{forward (full := SimpleGraph.EarDecomposition.kindAt)}`EarDecomposition.kindAt`,
+{forward (full := SimpleGraph.EarDecomposition.walkAt)}`EarDecomposition.walkAt`,
+{forward (full := SimpleGraph.EarDecomposition.IsOpen)}`EarDecomposition.IsOpen`,
+{forward (full := SimpleGraph.EarDecomposition.IsVertexStart)}`EarDecomposition.IsVertexStart`)
+remain unexposed, with characteristic {attr}`@[simp]` lemmas proved via {lit}`:= (rfl)` so
+downstream consumers do not rely on definitional unfolding. Only the three length-transforming
+combinators
+{forward (full := SimpleGraph.EarDecomposition.copy)}`EarDecomposition.copy`,
+{forward (full := SimpleGraph.EarDecomposition.snoc)}`EarDecomposition.snoc`, and
+{forward (full := SimpleGraph.EarDecomposition.prefix)}`EarDecomposition.prefix` carry
+{attr}`@[expose]` so dependent {name}`Fin` indices over
+{forward (full := SimpleGraph.EarDecomposition.length)}`length` compute in types.
 
 ## References
 
-* H. Whitney, *Congruent graphs and the connectivity of graphs*, Amer. J. Math. 54 (1932),
+* H. Whitney, _Congruent graphs and the connectivity of graphs_, Amer. J. Math. 54 (1932),
   150–168.
-* R. Diestel, *Graph Theory*, 5th ed., Graduate Texts in Mathematics 173, Springer, 2017,
+* R. Diestel, _Graph Theory_, 5th ed., Graduate Texts in Mathematics 173, Springer, 2017,
   Section 3.1.
 -/
 
@@ -93,9 +115,10 @@ inductive EarKind
   | closed
   deriving DecidableEq
 
-/-- An ear in `G` over a subgraph `H`: either an open ear (a path with distinct endpoints in `H`,
-internal vertices outside `H`, and edges outside `H`) or a closed ear (a cycle meeting `H` only at
-its base vertex). Single-edge open ears are permitted. -/
+/-- An ear in {lean}`G` over a subgraph {lean}`H`: either an open ear (a path with distinct
+endpoints in {lean}`H`, internal vertices outside {lean}`H`, and edges outside {lean}`H`) or a
+closed ear (a cycle meeting {lean}`H` only at its base vertex). Single-edge open ears are permitted.
+-/
 inductive Ear (G : SimpleGraph V) (H : G.Subgraph) : Type u
   | «open» {u v : V} (p : G.Walk u v) (hp : p.IsPath) (hu : u ∈ H.verts) (hv : v ∈ H.verts)
       (huv : u ≠ v) (hint : ∀ w ∈ p.support, w ≠ u → w ≠ v → w ∉ H.verts)
@@ -152,8 +175,8 @@ theorem kind_eq_of_toWalk_eq {H₁ H₂ : G.Subgraph} {e₁ : G.Ear H₁} {e₂ 
     rw [kind_eq_closed_iff, kind_eq_closed_iff, h]
   cases he₁ : e₁.kind <;> cases he₂ : e₂.kind <;> simp_all
 
-/-- Ears over `H` are determined by their underlying walk; distinctness vs. equality of the walk's
-endpoints distinguishes open ears from closed ears. -/
+/-- Ears over {lean}`H` are determined by their underlying walk; distinctness vs. equality of the
+walk's endpoints distinguishes open ears from closed ears. -/
 @[ext]
 theorem ext {e₁ e₂ : G.Ear H} (h : e₁.toWalk = e₂.toWalk) : e₁ = e₂ := by
   cases e₁ <;> cases e₂
@@ -198,7 +221,7 @@ theorem toSubgraph_closed {u : V} (c : G.Walk u u) (hc : c.IsCycle) (hu : u ∈ 
 theorem toSubgraph_eq_toWalk (e : G.Ear H) : e.toSubgraph = e.toWalk.2.2.toSubgraph := by
   cases e <;> rfl
 
-/-- The subgraph obtained by adjoining an ear `e` to `H`. -/
+/-- The subgraph obtained by adjoining an ear {lean}`e` to {lean}`H`. -/
 def adjoin (e : G.Ear H) : G.Subgraph := H ⊔ e.toSubgraph
 
 theorem adjoin_def (e : G.Ear H) : e.adjoin = H ⊔ e.toSubgraph := (rfl)
@@ -251,13 +274,13 @@ theorem toSubgraph_copy {H' : G.Subgraph} (e : G.Ear H) (h : H = H') :
 theorem adjoin_copy {H' : G.Subgraph} (e : G.Ear H) (h : H = H') :
     (e.copy h).adjoin = H' ⊔ e.toSubgraph := by rw [adjoin_def, toSubgraph_copy]
 
-/-- The starting vertex of an ear lies in `H`. -/
+/-- The starting vertex of an ear lies in {lean}`H`. -/
 theorem fst_mem_verts (e : G.Ear H) : e.toWalk.1 ∈ H.verts := by
   cases e with
   | «open» _ _ hu => exact hu
   | closed _ _ hu => exact hu
 
-/-- The ending vertex of an ear lies in `H`. -/
+/-- The ending vertex of an ear lies in {lean}`H`. -/
 theorem snd_mem_verts (e : G.Ear H) : e.toWalk.2.1 ∈ H.verts := by
   cases e with
   | «open» _ _ _ hv => exact hv
@@ -269,7 +292,7 @@ theorem isTrail (e : G.Ear H) : e.toWalk.2.2.IsTrail := by
   | «open» _ hp => exact hp.isTrail
   | closed _ hc => exact hc.isTrail
 
-/-- Every ear has positive length (is not a trivial `nil` walk). -/
+/-- Every ear has positive length (is not a trivial {name}`SimpleGraph.Walk.nil` walk). -/
 theorem not_nil (e : G.Ear H) : ¬e.toWalk.2.2.Nil := by
   cases e with
   | «open» _ _ _ _ huv => exact Walk.not_nil_of_ne huv
@@ -284,8 +307,8 @@ theorem fst_ne_snd_of_kind_eq_open (e : G.Ear H) (he : e.kind = .«open») :
   | «open» _ _ _ _ huv => exact huv
   | closed => exact EarKind.noConfusion he
 
-/-- **Closed-ear unused-edge property.** In a simple graph, a cycle meeting `H` only at its base
-vertex uses no edge of `H`. -/
+/-- *Closed-ear unused-edge property.* In a simple graph, a cycle meeting {lean}`H` only at its base
+vertex uses no edge of {lean}`H`. -/
 theorem closed_edges_notMem_edgeSet {u : V} {c : G.Walk u u}
     (hint : ∀ w ∈ c.support, w ≠ u → w ∉ H.verts) {x : Sym2 V} (hx : x ∈ c.edges) :
     x ∉ H.edgeSet := by
@@ -300,7 +323,7 @@ theorem closed_edges_notMem_edgeSet {u : V} {c : G.Walk u u}
       exact hint b hb hab.ne.symm (H.edge_vert hab.symm)
     · exact hint a ha hau (H.edge_vert hab)
 
-/-- No edge of an open or closed ear belongs to `H.edgeSet`. -/
+/-- No edge of an open or closed ear belongs to {lean}`H.edgeSet`. -/
 theorem edges_notMem_edgeSet (e : G.Ear H) {x : Sym2 V} (hx : x ∈ e.toWalk.2.2.edges) :
     x ∉ H.edgeSet := by
   cases e with
@@ -313,7 +336,7 @@ theorem disjoint_edgeSet (e : G.Ear H) : Disjoint H.edgeSet e.toSubgraph.edgeSet
   rw [Walk.edgeSet_toSubgraph, Walk.mem_edgeSet] at hx
   exact e.edges_notMem_edgeSet hx
 
-/-- Adjoining an ear strictly enlarges `H`. -/
+/-- Adjoining an ear strictly enlarges {lean}`H`. -/
 theorem lt_adjoin (e : G.Ear H) : H < e.adjoin := by
   refine lt_of_le_of_ne e.le_adjoin fun h ↦ ?_
   have hne : e.toWalk.2.2.edges ≠ [] := by
@@ -333,8 +356,8 @@ theorem connected_adjoin (hH : H.Preconnected) (e : G.Ear H) : e.adjoin.Connecte
   exact Subgraph.connected_sup hH e.toWalk.2.2.toSubgraph_connected.preconnected
     ⟨e.toWalk.1, e.fst_mem_verts, e.toWalk.2.2.start_mem_verts_toSubgraph⟩
 
-/-- Adjoining any open or closed ear to a `2`-edge-connected subgraph preserves
-`2`-edge-connectivity, with no finiteness assumption. -/
+/-- Adjoining any open or closed ear to a $`2`-edge-connected subgraph preserves
+$`2`-edge-connectivity, with no finiteness assumption. -/
 theorem isEdgeConnected_two_adjoin (hH : H.coe.IsEdgeConnected 2) (e : G.Ear H) :
     e.adjoin.coe.IsEdgeConnected 2 := by
   rw [isEdgeConnected_two_iff_forall_preconnected]
@@ -411,10 +434,10 @@ theorem Subgraph.IsSpanning.exists_open_ear (hspan : H.IsSpanning) (hH : H ≠ �
     subst he
     rwa [Subgraph.mem_edgeSet]
 
-/-! ### Initial subgraphs -/
+/-! # Initial subgraphs -/
 
-/-- Witness that an initial subgraph `H : G.Subgraph` of an ear decomposition is either a single
-vertex or traced by a cycle. -/
+/-- Witness that an initial subgraph {forward_lean}`(H : Subgraph G)` of an ear decomposition is
+either a single vertex or traced by a cycle. -/
 inductive EarStart (G : SimpleGraph V) : G.Subgraph → Type u
   | vertex (v : V) : G.EarStart (G.singletonSubgraph v)
   | cycle {u : V} (c : G.Walk u u) (hc : c.IsCycle) : G.EarStart c.toSubgraph
@@ -433,7 +456,7 @@ theorem isCycle_vertex (v : V) : (EarStart.vertex (G := G) v).IsCycle ↔ False 
 theorem isCycle_cycle {u : V} (c : G.Walk u u) (hc : c.IsCycle) :
     (EarStart.cycle c hc).IsCycle ↔ True := (Iff.rfl)
 
-/-- Whether an initial witness `s : G.EarStart H` is a cycle is decidable by case analysis. -/
+/-- Whether an initial witness {lean}`s : G.EarStart H` is a cycle is decidable by case analysis. -/
 instance instDecidableIsCycle : (s : G.EarStart H) → Decidable s.IsCycle
   | .vertex v => isFalse (isCycle_vertex v).mp
   | .cycle c hc => isTrue ((isCycle_cycle c hc).mpr trivial)
@@ -477,48 +500,51 @@ theorem connected : ∀ _ : G.EarStart H, H.Connected
   | .vertex _ => Subgraph.singletonSubgraph_connected
   | .cycle c _ => c.toSubgraph_connected
 
-/-- Every valid initial subgraph of an ear decomposition is `2`-edge-connected. -/
+/-- Every valid initial subgraph of an ear decomposition is $`2`-edge-connected. -/
 theorem isEdgeConnected_two : ∀ _ : G.EarStart H, H.coe.IsEdgeConnected 2
   | .vertex _ => .of_subsingleton
   | .cycle _ hc => hc.isEdgeConnected_two_toSubgraph
 
 end EarStart
 
-/-! ### Ear decompositions -/
+/-! # Ear decompositions -/
 
-/-- A finite ear decomposition in `G` with final subgraph `H`, storing the prefix subgraphs, the
-initial vertex or cycle witness, and the ear added at each step. -/
+/-- A finite ear decomposition in {lean}`G` with final subgraph {lean}`H`, storing the prefix
+subgraphs, the initial vertex or cycle witness, and the ear added at each step. -/
 structure EarDecomposition (G : SimpleGraph V) (H : G.Subgraph) : Type u where
   /-- The number of ears added after the initial subgraph. -/
   length : ℕ
-  /-- The subgraph built after each prefix; `0` is initial and `Fin.last length` is `H`. -/
+  /-- The subgraph built after each prefix; $`0` is initial and {name}`Fin.last` of
+  $`\operatorname{length}` is {lean}`H`. -/
   subgraphAfter : Fin (length + 1) → G.Subgraph
-  /-- Witness that `subgraphAfter 0` is a singleton subgraph or traced by a cycle. -/
+  /-- Witness that $`\operatorname{subgraphAfter}(0)` is a singleton subgraph or traced by a cycle.
+-/
   start : G.EarStart (subgraphAfter 0)
-  /-- The ear added at step `i` over `subgraphAfter i.castSucc`. -/
+  /-- The ear added at step {lean}`i` over $`\operatorname{subgraphAfter}` at {lean}`i.castSucc`. -/
   earAt : (i : Fin length) → G.Ear (subgraphAfter i.castSucc)
   /-- Each successor prefix adjoins its displayed ear. -/
   subgraphAfter_succ : ∀ i : Fin length, subgraphAfter i.succ = (earAt i).adjoin
-  /-- The last prefix equals the indexed target subgraph `H`. -/
+  /-- The last prefix equals the indexed target subgraph {lean}`H`. -/
   subgraphAfter_last : subgraphAfter (Fin.last length) = H
 
 attribute [simp] EarDecomposition.subgraphAfter_last
 
 namespace EarDecomposition
 
-/-- The initial subgraph (`subgraphAfter 0`) of an ear decomposition. -/
+/-- The initial subgraph ($`\operatorname{subgraphAfter}(0)`) of an ear decomposition. -/
 def initial (d : G.EarDecomposition H) : G.Subgraph := d.subgraphAfter 0
 
 @[simp]
 theorem subgraphAfter_zero (d : G.EarDecomposition H) : d.subgraphAfter 0 = d.initial := (rfl)
 
-/-- The kind (`open` or `closed`) of the `i`-th ear. -/
+/-- The kind ({tactic}`open` or {forward_lean (ns := SimpleGraph.EarKind)}`closed`) of the
+{lean}`i`-th ear. -/
 def kindAt (d : G.EarDecomposition H) (i : Fin d.length) : EarKind := (d.earAt i).kind
 
 theorem kindAt_def (d : G.EarDecomposition H) (i : Fin d.length) :
     d.kindAt i = (d.earAt i).kind := (rfl)
 
-/-- The underlying walk (with endpoints) of the `i`-th ear. -/
+/-- The underlying walk (with endpoints) of the {lean}`i`-th ear. -/
 def walkAt (d : G.EarDecomposition H) (i : Fin d.length) : Σ u v : V, G.Walk u v :=
   (d.earAt i).toWalk
 
@@ -570,7 +596,7 @@ theorem ext_iff {d₁ d₂ : G.EarDecomposition H} :
   ⟨fun h ↦ h ▸ ⟨rfl, rfl, .rfl, fun _ ↦ rfl⟩,
     fun ⟨hlen, hinit, hstart, hwalk⟩ ↦ ext hlen hinit hstart hwalk⟩
 
-/-- An ear decomposition is *open* if it starts from a cycle and every added ear is open. -/
+/-- An ear decomposition is _open_ if it starts from a cycle and every added ear is open. -/
 def IsOpen (d : G.EarDecomposition H) : Prop :=
   d.start.IsCycle ∧ ∀ i : Fin d.length, d.kindAt i = .«open»
 
@@ -586,7 +612,7 @@ theorem IsOpen.earAt_kind_eq_open {d : G.EarDecomposition H} (hd : d.IsOpen) (i 
     (d.earAt i).kind = .«open» := hd.2 i
 
 /-- An ear decomposition starts from a single vertex when its initial subgraph is a singleton
-subgraph `G.singletonSubgraph v`. -/
+subgraph {lean}`G.singletonSubgraph` of a vertex $`v`. -/
 def IsVertexStart (d : G.EarDecomposition H) : Prop :=
   ∃ v : V, d.initial = G.singletonSubgraph v
 
@@ -606,7 +632,7 @@ theorem isVertexStart_iff_not_start_isCycle (d : G.EarDecomposition H) :
     obtain ⟨v, hv⟩ := d.start.exists_singletonSubgraph_of_not_isCycle hnc
     exact ⟨v, d.subgraphAfter_zero.symm.trans hv⟩
 
-/-- Reindex the target subgraph of an ear decomposition along `H = H'` without changing any data
+/-- Reindex the target subgraph of an ear decomposition along $`H = H'` without changing any data
 fields. -/
 @[expose]
 def copy {H' : G.Subgraph} (d : G.EarDecomposition H) (h : H = H') : G.EarDecomposition H' where
@@ -665,9 +691,9 @@ theorem isOpen_copy {H' : G.Subgraph} (d : G.EarDecomposition H) (h : H = H') :
 theorem isVertexStart_copy {H' : G.Subgraph} (d : G.EarDecomposition H) (h : H = H') :
     (d.copy h).IsVertexStart ↔ d.IsVertexStart := by simp [isVertexStart_iff]
 
-/-! ### Constructors: `vertex`, `cycle`, `snoc`, and `prefix` -/
+/-! # Constructors: {forward}`vertex`, {forward}`cycle`, {forward}`snoc`, and {forward}`prefix` -/
 
-/-- The zero-ear decomposition starting at a single vertex `v`. -/
+/-- The zero-ear decomposition starting at a single vertex {lean}`v`. -/
 def vertex (G : SimpleGraph V) (v : V) : G.EarDecomposition (G.singletonSubgraph v) where
   length := 0
   subgraphAfter _ := G.singletonSubgraph v
@@ -694,7 +720,7 @@ theorem start_vertex (v : V) :
 
 @[simp] theorem isVertexStart_vertex (v : V) : (vertex G v).IsVertexStart := ⟨v, initial_vertex v⟩
 
-/-- The zero-ear decomposition starting at a cycle `c`. -/
+/-- The zero-ear decomposition starting at a cycle {lean}`c`. -/
 def cycle {u : V} (c : G.Walk u u) (hc : c.IsCycle) : G.EarDecomposition c.toSubgraph where
   length := 0
   subgraphAfter _ := c.toSubgraph
@@ -731,7 +757,8 @@ theorem not_isVertexStart_cycle {u : V} (c : G.Walk u u) (hc : c.IsCycle) :
   rw [isVertexStart_iff_not_start_isCycle]
   exact not_not_intro (isOpen_cycle c hc).start_isCycle
 
-/-- Append one ear `e : G.Ear H` to the end of an ear decomposition `d : G.EarDecomposition H`. -/
+/-- Append one ear {lean}`e : G.Ear H` to the end of an ear decomposition
+{lean}`d : G.EarDecomposition H`. -/
 @[expose]
 def snoc (d : G.EarDecomposition H) (e : G.Ear H) : G.EarDecomposition e.adjoin where
   length := d.length + 1
@@ -831,8 +858,8 @@ theorem isOpen_snoc (d : G.EarDecomposition H) (e : G.Ear H) :
 theorem isVertexStart_snoc (d : G.EarDecomposition H) (e : G.Ear H) :
     (d.snoc e).IsVertexStart ↔ d.IsVertexStart := by simp [isVertexStart_iff]
 
-/-- The initial segment of `d` consisting of its first `k` ears, forming an ear decomposition of
-`d.subgraphAfter k`. -/
+/-- The initial segment of {lean}`d` consisting of its first {lean}`k` ears, forming an ear
+decomposition of {lean}`d.subgraphAfter k`. -/
 @[expose]
 def «prefix» (d : G.EarDecomposition H) (k : Fin (d.length + 1)) :
     G.EarDecomposition (d.subgraphAfter k) where
@@ -880,7 +907,7 @@ theorem IsOpen.prefix {d : G.EarDecomposition H} (hd : d.IsOpen) (k : Fin (d.len
 theorem isVertexStart_prefix (d : G.EarDecomposition H) (k : Fin (d.length + 1)) :
     (d.prefix k).IsVertexStart ↔ d.IsVertexStart := by simp [isVertexStart_iff]
 
-/-! ### Prefix monotonicity and induction -/
+/-! # Prefix monotonicity and induction -/
 
 theorem subgraphAfter_castSucc_lt_succ (d : G.EarDecomposition H) (i : Fin d.length) :
     d.subgraphAfter i.castSucc < d.subgraphAfter i.succ := by
@@ -916,13 +943,13 @@ theorem subgraphAfter_induction (d : G.EarDecomposition H) {P : G.Subgraph → P
   rw [d.subgraphAfter_succ i]
   exact hstep i hi
 
-/-- Induction in construction order proving a property of the final subgraph `H`. -/
+/-- Induction in construction order proving a property of the final subgraph {lean}`H`. -/
 theorem final_induction (d : G.EarDecomposition H) {P : G.Subgraph → Prop} (h0 : P d.initial)
     (hstep : ∀ i : Fin d.length, P (d.subgraphAfter i.castSucc) → P (d.earAt i).adjoin) : P H := by
   have h := d.subgraphAfter_induction h0 hstep (Fin.last d.length)
   rwa [d.subgraphAfter_last] at h
 
-/-- Induction along the prefix ear decompositions `d.prefix k`. -/
+/-- Induction along the prefix ear decompositions {lean}`d.prefix k`. -/
 theorem prefix_induction (d : G.EarDecomposition H)
     {P : ∀ ⦃K : G.Subgraph⦄, G.EarDecomposition K → Prop}
     (h0 : P (d.prefix 0))
@@ -930,7 +957,7 @@ theorem prefix_induction (d : G.EarDecomposition H)
     (k : Fin (d.length + 1)) : P (d.prefix k) :=
   Fin.induction h0 hstep k
 
-/-! ### Edge partition and coverage -/
+/-! # Edge partition and coverage -/
 
 theorem mem_edgeSet_subgraphAfter_iff (d : G.EarDecomposition H) (k : Fin (d.length + 1))
     {x : Sym2 V} :
@@ -950,7 +977,7 @@ theorem mem_edgeSet_subgraphAfter_iff (d : G.EarDecomposition H) (k : Fin (d.len
       · exact Or.inl ⟨j, Fin.castSucc_lt_castSucc_iff.mpr hlt, hx⟩
       · exact Or.inr hx
 
-/-- Every edge of `H` belongs either to `d.initial` or to one of the added ears. -/
+/-- Every edge of {lean}`H` belongs either to {lean}`d.initial` or to one of the added ears. -/
 theorem mem_edgeSet_iff (d : G.EarDecomposition H) {x : Sym2 V} :
     x ∈ H.edgeSet ↔ x ∈ d.initial.edgeSet ∨ ∃ i : Fin d.length, x ∈ (d.walkAt i).2.2.edges := by
   rw [← congrArg Subgraph.edgeSet d.subgraphAfter_last,
@@ -979,7 +1006,7 @@ theorem eq_of_mem_walkAt (d : G.EarDecomposition H) {i j : Fin d.length} {x : Sy
       exact Or.inr ⟨j, Fin.castSucc_lt_castSucc_iff.mpr hji, hj⟩
     exact (d.earAt i).edges_notMem_edgeSet hi hx_sub
 
-/-- An ear decomposition of `⊤` covers every vertex of `G`. -/
+/-- An ear decomposition of {lean}`(⊤ : G.Subgraph)` covers every vertex of {lean}`G`. -/
 theorem mem_verts_initial_or_walkAt (d : G.EarDecomposition (⊤ : G.Subgraph)) (v : V) :
     v ∈ d.initial.verts ∨ ∃ i : Fin d.length, v ∈ (d.walkAt i).2.2.support := by
   have hv : v ∈ (d.subgraphAfter (Fin.last d.length)).verts := by simp
@@ -991,8 +1018,8 @@ theorem mem_verts_initial_or_walkAt (d : G.EarDecomposition (⊤ : G.Subgraph)) 
   · exact ih hprev
   · exact Or.inr ⟨i, hwalk⟩
 
-/-- An ear decomposition of `⊤` partitions every edge of `G` outside `d.initial` into a unique
-added ear. -/
+/-- An ear decomposition of {lean}`(⊤ : G.Subgraph)` partitions every edge of {lean}`G` outside
+{lean}`d.initial` into a unique added ear. -/
 theorem mem_edgeSet_initial_or_existsUnique_walkAt (d : G.EarDecomposition (⊤ : G.Subgraph))
     {x : Sym2 V} (hx : x ∈ G.edgeSet) :
     x ∈ d.initial.edgeSet ∨ ∃! i : Fin d.length, x ∈ (d.walkAt i).2.2.edges := by
@@ -1001,7 +1028,7 @@ theorem mem_edgeSet_initial_or_existsUnique_walkAt (d : G.EarDecomposition (⊤ 
   · exact Or.inl hinit
   · exact Or.inr ⟨i, hi, fun j hj ↦ d.eq_of_mem_walkAt hj hi⟩
 
-/-! ### Preservation of connectedness and `2`-edge-connectivity -/
+/-! # Preservation of connectedness and $`2`-edge-connectivity -/
 
 /-- Every prefix subgraph of an ear decomposition is connected. -/
 theorem connected_subgraphAfter (d : G.EarDecomposition H) (k : Fin (d.length + 1)) :
@@ -1014,23 +1041,24 @@ theorem connected_final (d : G.EarDecomposition H) : H.Connected :=
   d.final_induction (P := Subgraph.Connected) d.start.connected
     fun i ih ↦ (d.earAt i).connected_adjoin ih.preconnected
 
-/-- A simple graph with an ear decomposition of `⊤` is connected, with no finiteness assumption. -/
+/-- A simple graph with an ear decomposition of {lean}`(⊤ : G.Subgraph)` is connected, with no
+finiteness assumption. -/
 theorem connected (d : G.EarDecomposition (⊤ : G.Subgraph)) : G.Connected :=
   Subgraph.topIso.connected_iff.mp (Subgraph.connected_iff'.mp d.connected_final)
 
-/-- Every prefix subgraph of an ear decomposition is `2`-edge-connected. -/
+/-- Every prefix subgraph of an ear decomposition is $`2`-edge-connected. -/
 theorem isEdgeConnected_two_subgraphAfter (d : G.EarDecomposition H) (k : Fin (d.length + 1)) :
     (d.subgraphAfter k).coe.IsEdgeConnected 2 :=
   d.subgraphAfter_induction (P := fun K ↦ K.coe.IsEdgeConnected 2) d.start.isEdgeConnected_two
     (fun i ih ↦ (d.earAt i).isEdgeConnected_two_adjoin ih) k
 
-/-- The final subgraph of an ear decomposition is `2`-edge-connected. -/
+/-- The final subgraph of an ear decomposition is $`2`-edge-connected. -/
 theorem isEdgeConnected_two_final (d : G.EarDecomposition H) : H.coe.IsEdgeConnected 2 :=
   d.final_induction (P := fun K ↦ K.coe.IsEdgeConnected 2) d.start.isEdgeConnected_two
     fun i ih ↦ (d.earAt i).isEdgeConnected_two_adjoin ih
 
-/-- A simple graph with an ear decomposition of `⊤` is `2`-edge-connected, with no finiteness
-assumption. -/
+/-- A simple graph with an ear decomposition of {lean}`(⊤ : G.Subgraph)` is $`2`-edge-connected,
+with no finiteness assumption. -/
 theorem isEdgeConnected_two (d : G.EarDecomposition (⊤ : G.Subgraph)) : G.IsEdgeConnected 2 := by
   rw [isEdgeConnected_two_iff_forall_preconnected]
   intro f u v

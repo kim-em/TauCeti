@@ -6,16 +6,20 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Combinatorics.SimpleGraph.Walk.Chord
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Chordal graphs
 
-A simple graph is *chordal* when every cycle of length at least four has a chord. Here this is
-expressed through induced containment (`SimpleGraph.IsIndContained`, written `⊴`): `G` is chordal
-when `cycleGraph n ⊴ G` for no `n ≥ 4`. A cycle without a chord spans an induced cycle graph, and an
-induced cycle graph is a cycle without a chord, so this is the usual definition;
-`SimpleGraph.IsChordal.length_eq_three_of_isChordless` states the first half of this in terms of
-walks.
+A simple graph is _chordal_ when every cycle of length at least four has a chord. Here this is
+expressed through induced containment ({name}`SimpleGraph.IsIndContained`, written
+$`\trianglelefteq`): $`G` is chordal when {forward_lean (ns := SimpleGraph)}`cycleGraph n ⊴ G` for
+no $`n \ge 4`. A cycle without a chord spans an induced cycle graph, and an induced cycle graph is a
+cycle without a chord, so this is the usual definition;
+{forward}`SimpleGraph.IsChordal.length_eq_three_of_isChordless` states the first half of this in
+terms of walks.
 
 Chordality passes to graphs induced-contained in a chordal graph, in particular to induced
 subgraphs and to isomorphic graphs. Complete graphs are chordal, and the cycle graphs on at least
@@ -23,21 +27,22 @@ four vertices are not.
 
 ## Main definitions
 
-* `SimpleGraph.IsChordal G`: no cycle graph on at least four vertices is an induced subgraph of `G`.
+* {forward_lean}`SimpleGraph.IsChordal G`: no cycle graph on at least four vertices is an induced
+  subgraph of $`G`.
 
 ## Main results
 
-* `SimpleGraph.IsChordal.of_isIndContained`, `SimpleGraph.IsChordal.induce`: chordality passes to
-  induced subgraphs.
-* `SimpleGraph.IsChordal.length_eq_three_of_isChordless`: in a chordal graph, every chordless cycle
-  has length three.
-* `SimpleGraph.isChordal_top`, `SimpleGraph.not_isChordal_cycleGraph`: complete graphs are chordal,
-  and cycle graphs on at least four vertices are not.
+* {forward}`SimpleGraph.IsChordal.of_isIndContained`, {forward}`SimpleGraph.IsChordal.induce`:
+  chordality passes to induced subgraphs.
+* {forward}`SimpleGraph.IsChordal.length_eq_three_of_isChordless`: in a chordal graph, every
+  chordless cycle has length three.
+* {forward}`SimpleGraph.isChordal_top`, {forward}`SimpleGraph.not_isChordal_cycleGraph`: complete
+  graphs are chordal, and cycle graphs on at least four vertices are not.
 
 ## References
 
-* R. Diestel, *Graph Theory*, Graduate Texts in Mathematics 173, Springer, Section 5.5.
-* L. Vandenberghe and M. S. Andersen, *Chordal Graphs and Semidefinite Optimization*, Foundations
+* R. Diestel, _Graph Theory_, Graduate Texts in Mathematics 173, Springer, Section 5.5.
+* L. Vandenberghe and M. S. Andersen, _Chordal Graphs and Semidefinite Optimization_, Foundations
   and Trends in Optimization 1 (4), 2014, Section 3.1.
 -/
 
@@ -47,7 +52,7 @@ namespace SimpleGraph
 
 variable {V W : Type*} {G : SimpleGraph V} {H : SimpleGraph W}
 
-/-- A simple graph is *chordal* when no cycle graph on at least four vertices is an induced
+/-- A simple graph is _chordal_ when no cycle graph on at least four vertices is an induced
 subgraph of it: every cycle of length at least four has a chord. -/
 def IsChordal (G : SimpleGraph V) : Prop :=
   ∀ n, 4 ≤ n → ¬cycleGraph n ⊴ G

@@ -20,41 +20,48 @@ import Mathlib.Algebra.Order.Group.Abs
 import Mathlib.Algebra.Order.Ring.Int
 import Mathlib.Data.Matrix.Mul
 import Mathlib.Tactic.Linarith
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `(m, p, c)`-sets
+# $`(m, p, c)`-sets
 
-For `p, c : ℕ` and generators `x : Fin m → ℤ`, the `j`-th row of the `(m, p, c)`-set is
+For $`p, c : \mathbb{N}` and generators $`x : \operatorname{Fin}(m) \to \mathbb{Z}`, the $`j`-th row
+of the $`(m, p, c)`-set is
 
-```text
+```
 mpcRow p c x j = {∑ i, μ i * x i | μ i = 0 for i < j, μ j = c, |μ i| ≤ p for i > j},
 ```
 
-and the `(m, p, c)`-set `mpcSet p c x` is the union of its rows. Deuber's theorem says that for
-all `m, p` and `c ≥ 1` and finitely many colours some `(m, p, c)`-set of positive integers is
-monochromatic (for `c = 0` and `m ≥ 1` every row contains `0`); this file sets up the sets and
-their basic API.
+and the $`(m, p, c)`-set {forward_lean (ns := TauCeti)}`mpcSet p c x` is the union of its rows.
+Deuber's theorem says that for all $`m, p` and $`c \ge 1` and finitely many colours some
+$`(m, p, c)`-set of positive integers is monochromatic (for $`c = 0` and $`m \ge 1` every row
+contains $`0`); this file sets up the sets and their basic API.
 
 ## Main results
 
-* `TauCeti.mpcRow_mono`, `TauCeti.mpcSet_mono`: rows and sets grow with `p`.
-* `TauCeti.mpcRow_zero_left`: for `p = 0`, the `j`-th row is `{c * x j}`.
-* `TauCeti.one_le_and_le_of_forall_mem_mpcSet`: if an `(m, p, c)`-set lies in `[1, n]`, then
-  `1 ≤ c ≤ n` and each generator lies in `[1, n]`.
-* `TauCeti.mpcRow_smul`: `mpcRow p c (d • x) j = d • mpcRow p c x j`.
-* `TauCeti.mpcRow_cons_zero`, `TauCeti.mpcRow_cons_succ`: the rows of the set with generators
-  `Fin.cons x₀ y`.
-* `TauCeti.lt_of_mpcSet_pos`: if every element of the `(m, p, c)`-set is positive, then every
-  generator is positive and `p * ∑ i ∈ Ioi j, x i < c * x j` for every `j`.
-* `TauCeti.mpcRow_comp_orderEmbedding`, `TauCeti.mpcSet_comp_orderEmbedding`: for an order
-  embedding `e : Fin m' ↪o Fin m`, the row `j` of the generators `x ∘ e` lies in the row `e j` of
-  the generators `x`, so `mpcSet p c (x ∘ e) ⊆ mpcSet p c x`.
-* `TauCeti.finsetSum_mem_mpcRow`: for `p ≥ 1`, every sum of the generators over a nonempty set
-  `I` of indices lies in the row `I.min'` of the `(m, p, 1)`-set.
+* {forward}`TauCeti.mpcRow_mono`, {forward}`TauCeti.mpcSet_mono`: rows and sets grow with $`p`.
+* {forward}`TauCeti.mpcRow_zero_left`: for $`p = 0`, the $`j`-th row is $`\{c \cdot x(j)\}`.
+* {forward}`TauCeti.one_le_and_le_of_forall_mem_mpcSet`: if an $`(m, p, c)`-set lies in $`[1, n]`,
+  then $`1 \le c \le n` and each generator lies in $`[1, n]`.
+* {forward}`TauCeti.mpcRow_smul`:
+  $`\operatorname{mpcRow}(p, c, d \cdot x, j) = d \cdot \operatorname{mpcRow}(p, c, x, j)`.
+* {forward}`TauCeti.mpcRow_cons_zero`, {forward}`TauCeti.mpcRow_cons_succ`: the rows of the set with
+  generators {forward_lean}`Fin.cons x₀ y`.
+* {forward}`TauCeti.lt_of_mpcSet_pos`: if every element of the $`(m, p, c)`-set is positive, then
+  every generator is positive and $`p \cdot \sum_{i \in \operatorname{Ioi}(j)} x(i) < c \cdot x(j)`
+  for every $`j`.
+* {forward}`TauCeti.mpcRow_comp_orderEmbedding`, {forward}`TauCeti.mpcSet_comp_orderEmbedding`: for
+  an order embedding $`e : \operatorname{Fin}(m') \hookrightarrow_o \operatorname{Fin}(m)`, the row
+  $`j` of the generators $`x \circ e` lies in the row $`e(j)` of the generators $`x`, so
+  {forward_lean (ns := TauCeti)}`mpcSet p c (x ∘ e) ⊆ mpcSet p c x`.
+* {forward}`TauCeti.finsetSum_mem_mpcRow`: for $`p \ge 1`, every sum of the generators over a
+  nonempty set $`I` of indices lies in the row $`\min I` of the $`(m, p, 1)`-set.
 
 ## References
 
-* D. Chua, *Part III — Ramsey Theory*, notes of lectures by B. P. Narayanan, University of
+* D. Chua, _Part III — Ramsey Theory_, notes of lectures by B. P. Narayanan, University of
   Cambridge, Lent 2017, §3, p. 34.
 -/
 
@@ -67,47 +74,48 @@ namespace TauCeti
 
 variable {p p' c m : ℕ}
 
-/-- The `j`-th row of the `(m, p, c)`-set with generators `x`: the sums `∑ i, μ i * x i` with
-`μ i = 0` for `i < j`, `μ j = c` and `|μ i| ≤ p` for `i > j`. -/
+/-- The {lean}`j`-th row of the $`(m, p, c)`-set with generators {lean}`x`: the sums
+$`\sum_i \mu(i) \cdot x(i)` with $`\mu i = 0` for $`i < j`, $`\mu j = c` and $`|\mu i| \le p` for
+$`i > j`. -/
 def mpcRow (p c : ℕ) {m : ℕ} (x : Fin m → ℤ) (j : Fin m) : Set ℤ :=
   {z | ∃ μ : Fin m → ℤ, (∀ i < j, μ i = 0) ∧ μ j = c ∧ (∀ i, j < i → |μ i| ≤ p) ∧
     z = ∑ i, μ i * x i}
 
-/-- The defining condition for membership in a row of an `(m, p, c)`-set. -/
+/-- The defining condition for membership in a row of an $`(m, p, c)`-set. -/
 @[simp]
 theorem mem_mpcRow {x : Fin m → ℤ} {j : Fin m} {z : ℤ} :
     z ∈ mpcRow p c x j ↔ ∃ μ : Fin m → ℤ, (∀ i < j, μ i = 0) ∧ μ j = c ∧
       (∀ i, j < i → |μ i| ≤ p) ∧ z = ∑ i, μ i * x i :=
   Iff.rfl
 
-/-- The `(m, p, c)`-set with generators `x`: the union of its rows. -/
+/-- The $`(m, p, c)`-set with generators {lean}`x`: the union of its rows. -/
 def mpcSet (p c : ℕ) {m : ℕ} (x : Fin m → ℤ) : Set ℤ := ⋃ j, mpcRow p c x j
 
-/-- The `(m, p, c)`-set is the union of its rows. -/
+/-- The $`(m, p, c)`-set is the union of its rows. -/
 theorem mpcSet_eq_iUnion (p c : ℕ) (x : Fin m → ℤ) : mpcSet p c x = ⋃ j, mpcRow p c x j := by
   rfl
 
-/-- An integer lies in an `(m, p, c)`-set exactly when it lies in one of its rows. -/
+/-- An integer lies in an $`(m, p, c)`-set exactly when it lies in one of its rows. -/
 @[simp]
 theorem mem_mpcSet {x : Fin m → ℤ} {z : ℤ} : z ∈ mpcSet p c x ↔ ∃ j, z ∈ mpcRow p c x j := by
   rw [mpcSet_eq_iUnion, Set.mem_iUnion]
 
-/-- Each row of an `(m, p, c)`-set is contained in the set. -/
+/-- Each row of an $`(m, p, c)`-set is contained in the set. -/
 theorem mpcRow_subset_mpcSet (x : Fin m → ℤ) (j : Fin m) : mpcRow p c x j ⊆ mpcSet p c x :=
   fun _ hz ↦ mem_mpcSet.2 ⟨j, hz⟩
 
-/-- Rows grow with the bound `p` on the later coefficients. -/
+/-- Rows grow with the bound {lean}`p` on the later coefficients. -/
 theorem mpcRow_mono (hp : p ≤ p') (x : Fin m → ℤ) (j : Fin m) :
     mpcRow p c x j ⊆ mpcRow p' c x j := fun _ hz ↦ by
   obtain ⟨μ, h0, hc, hle, rfl⟩ := mem_mpcRow.1 hz
   exact mem_mpcRow.2 ⟨μ, h0, hc, fun i hi ↦ (hle i hi).trans (by exact_mod_cast hp), rfl⟩
 
-/-- `(m, p, c)`-sets grow with `p`. -/
+/-- $`(m, p, c)`-sets grow with {lean}`p`. -/
 theorem mpcSet_mono (hp : p ≤ p') (x : Fin m → ℤ) : mpcSet p c x ⊆ mpcSet p' c x := fun _ hz ↦ by
   obtain ⟨j, hj⟩ := mem_mpcSet.1 hz
   exact mpcRow_subset_mpcSet x j (mpcRow_mono hp x j hj)
 
-/-- For `p = 0`, the `j`-th row is the single number `c * x j`. -/
+/-- For $`p = 0`, the {lean}`j`-th row is the single number {lean}`c * x j`. -/
 @[simp]
 theorem mpcRow_zero_left (c : ℕ) (x : Fin m → ℤ) (j : Fin m) :
     mpcRow 0 c x j = {(c : ℤ) * x j} := by
@@ -126,12 +134,12 @@ theorem mpcRow_zero_left (c : ℕ) (x : Fin m → ℤ) (j : Fin m) :
       fun i hi ↦ Pi.single_eq_of_ne hi.ne' _, ?_⟩
     simp [Pi.single_apply, ite_mul]
 
-/-- The `j`-th row contains `c * x j`. -/
+/-- The {lean}`j`-th row contains {lean}`c * x j`. -/
 theorem natCast_mul_mem_mpcRow (x : Fin m → ℤ) (j : Fin m) : (c : ℤ) * x j ∈ mpcRow p c x j :=
   mpcRow_mono (Nat.zero_le p) x j (by rw [mpcRow_zero_left]; exact Set.mem_singleton _)
 
-/-- If an `(m, p, c)`-set lies in `[1, n]`, then `c ≥ 1`, each generator lies in `[1, n]`, and
-`c ≤ n`, because `c * x j` lies in the row `j`. -/
+/-- If an $`(m, p, c)`-set lies in $`[1, n]`, then $`c \ge 1`, each generator lies in $`[1, n]`, and
+$`c \le n`, because {lean}`c * x j` lies in the row {lean}`j`. -/
 theorem one_le_and_le_of_forall_mem_mpcSet {x : Fin m → ℤ} {n : ℤ}
     (hx : ∀ z ∈ mpcSet p c x, 1 ≤ z ∧ z ≤ n) (j : Fin m) :
     1 ≤ c ∧ 1 ≤ x j ∧ x j ≤ n ∧ c ≤ n := by
@@ -145,7 +153,7 @@ theorem one_le_and_le_of_forall_mem_mpcSet {x : Fin m → ℤ} {n : ℤ}
     nlinarith [hc0]
   exact ⟨by exact_mod_cast hc, hxj, by nlinarith, by nlinarith⟩
 
-/-- Scaling the generators by `d` scales each row by `d`. -/
+/-- Scaling the generators by {lean}`d` scales each row by {lean}`d`. -/
 theorem mpcRow_smul (d : ℤ) (x : Fin m → ℤ) (j : Fin m) :
     mpcRow p c (d • x) j = d • mpcRow p c x j := by
   have hsum (μ : Fin m → ℤ) : ∑ i, μ i * (d • x) i = d * ∑ i, μ i * x i := by
@@ -158,8 +166,8 @@ theorem mpcRow_smul (d : ℤ) (x : Fin m → ℤ) (j : Fin m) :
   · rintro ⟨_, ⟨μ, h0, hc, hle, rfl⟩, rfl⟩
     exact ⟨μ, h0, hc, hle, rfl⟩
 
-/-- The first row of the set with generators `Fin.cons x₀ y`: the numbers
-`c * x₀ + ∑ i, ν i * y i` with `|ν i| ≤ p` for all `i`. -/
+/-- The first row of the set with generators {forward_lean}`Fin.cons x₀ y`: the numbers
+$`c \cdot x_0 + \sum_i \nu(i) \cdot y(i)` with $`|\nu i| \le p` for all $`i`. -/
 theorem mpcRow_cons_zero (x₀ : ℤ) (y : Fin m → ℤ) :
     mpcRow p c (Fin.cons x₀ y : Fin (m + 1) → ℤ) 0 =
       {z | ∃ ν : Fin m → ℤ, (∀ i, |ν i| ≤ p) ∧ z = c * x₀ + ∑ i, ν i * y i} := by
@@ -175,8 +183,8 @@ theorem mpcRow_cons_zero (x₀ : ℤ) (y : Fin m → ℤ) :
     rw [Fin.cons_succ]
     exact hν i
 
-/-- The row `j.succ` of the set with generators `Fin.cons x₀ y` is the row `j` of the set with
-generators `y`. -/
+/-- The row {lean}`j.succ` of the set with generators {forward_lean}`Fin.cons x₀ y` is the row
+{lean}`j` of the set with generators {lean}`y`. -/
 @[simp]
 theorem mpcRow_cons_succ (x₀ : ℤ) (y : Fin m → ℤ) (j : Fin m) :
     mpcRow p c (Fin.cons x₀ y : Fin (m + 1) → ℤ) j.succ = mpcRow p c y j := by
@@ -196,8 +204,8 @@ theorem mpcRow_cons_succ (x₀ : ℤ) (y : Fin m → ℤ) (j : Fin m) :
       rw [Fin.cons_succ]
       exact hle i (Fin.succ_lt_succ_iff.1 hi)
 
-/-- If every element of the `(m, p, c)`-set is positive, then every generator `x j` is positive and
-`p * ∑ i ∈ Ioi j, x i < c * x j`. -/
+/-- If every element of the $`(m, p, c)`-set is positive, then every generator {lean}`x j` is
+positive and {lean}`p * ∑ i ∈ Ioi j, x i < c * x j`. -/
 theorem lt_of_mpcSet_pos {x : Fin m → ℤ} (hx : ∀ z ∈ mpcSet p c x, 0 < z) (j : Fin m) :
     0 < x j ∧ (p : ℤ) * ∑ i ∈ Ioi j, x i < c * x j := by
   have hcx := hx _ (mpcRow_subset_mpcSet x j (natCast_mul_mem_mpcRow x j))
@@ -210,8 +218,8 @@ theorem lt_of_mpcSet_pos {x : Fin m → ℤ} (hx : ∀ z ∈ mpcSet p c x, 0 < z
       ← sum_filter, filter_lt_eq_Ioi, mul_sum]
   linarith [hx _ (mpcRow_subset_mpcSet x j hmem)]
 
-/-- Passing to the generators `x ∘ e` along an order embedding `e : Fin m' ↪o Fin m`: the row `j`
-of `x ∘ e` lies in the row `e j` of `x`. -/
+/-- Passing to the generators $`x \circ e` along an order embedding {lean}`e : Fin m' ↪o Fin m`: the
+row {lean}`j` of $`x \circ e` lies in the row {lean}`e j` of {lean}`x`. -/
 theorem mpcRow_comp_orderEmbedding {m' : ℕ} (e : Fin m' ↪o Fin m) (x : Fin m → ℤ) (j : Fin m') :
     mpcRow p c (x ∘ e) j ⊆ mpcRow p c x (e j) := by
   rintro _ ⟨μ, h0, hc, hle, rfl⟩
@@ -233,15 +241,15 @@ theorem mpcRow_comp_orderEmbedding {m' : ℕ} (e : Fin m' ↪o Fin m) (x : Fin m
       exact Int.natCast_nonneg p
   · exact (extend_zero_dotProduct e.injective μ x).symm
 
-/-- Passing to the generators `x ∘ e` along an order embedding `e : Fin m' ↪o Fin m` shrinks the
-`(m, p, c)`-set. -/
+/-- Passing to the generators $`x \circ e` along an order embedding {lean}`e : Fin m' ↪o Fin m`
+shrinks the $`(m, p, c)`-set. -/
 theorem mpcSet_comp_orderEmbedding {m' : ℕ} (e : Fin m' ↪o Fin m) (x : Fin m → ℤ) :
     mpcSet p c (x ∘ e) ⊆ mpcSet p c x := fun _ hz ↦ by
   obtain ⟨j, hj⟩ := mem_mpcSet.1 hz
   exact mpcRow_subset_mpcSet x (e j) (mpcRow_comp_orderEmbedding e x j hj)
 
-/-- For `p ≥ 1`, the sum of the generators over a nonempty set `I` of indices lies in the row
-`I.min'` of the `(m, p, 1)`-set. -/
+/-- For $`p \ge 1`, the sum of the generators over a nonempty set {lean}`I` of indices lies in the
+row {lean}`I.min'` of the $`(m, p, 1)`-set. -/
 theorem finsetSum_mem_mpcRow (hp : 1 ≤ p) (x : Fin m → ℤ) (I : Finset (Fin m))
     (hI : I.Nonempty) : ∑ i ∈ I, x i ∈ mpcRow p 1 x (I.min' hI) := by
   -- Take the coefficient `1` on `I` and `0` elsewhere.

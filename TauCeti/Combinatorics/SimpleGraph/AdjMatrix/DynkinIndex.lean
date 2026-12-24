@@ -11,45 +11,51 @@ public import TauCeti.LinearAlgebra.RootSystem.Coxeter.Number
 public import TauCeti.LinearAlgebra.RootSystem.FiniteType.Irreducible
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.Basic
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.Bounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The index of a Dynkin diagram
 
-The index (largest adjacency eigenvalue) of the diagram of a simply-laced Dynkin type `t` is
-`2 cos (π / h)`, where `h` is the Coxeter number of `t`. By Smith's theorem
-(`SimpleGraph.Connected.largestEigenvalue_lt_two_iff`) these diagrams are exactly the connected
-graphs of index below `2`, so this computes the index of every such graph. Since the Coxeter
-numbers of the simply-laced types of a given rank are distinct, the index tells these diagrams
-apart.
+The index (largest adjacency eigenvalue) of the diagram of a simply-laced Dynkin type $`t` is
+$`2 \cos (\pi / h)`, where $`h` is the Coxeter number of $`t`. By Smith's theorem
+({name (scope := "TauCeti.Combinatorics.SimpleGraph.AdjMatrix.Smith")}`SimpleGraph.Connected.largestEigenvalue_lt_two_iff`)
+these diagrams are exactly the connected graphs of index below $`2`, so this computes the index of
+every such graph. Since the Coxeter numbers of the simply-laced types of a given rank are distinct,
+the index tells these diagrams apart.
 
-Type `Aₙ` is the path graph, whose spectrum is known
-(`SimpleGraph.largestEigenvalue_pathGraph`). For the other types we exhibit an eigenvector with
-positive entries for the eigenvalue `λ = 2 cos (π / h)`. On a connected graph a positive
-eigenvector belongs to the index (Perron–Frobenius,
-`SimpleGraph.Connected.largestEigenvalue_eq_of_pos`), so `λ` is the index.
+Type $`A_n` is the path graph, whose spectrum is known
+({name}`SimpleGraph.largestEigenvalue_pathGraph`). For the other types we exhibit an eigenvector
+with positive entries for the eigenvalue $`\lambda = 2 \cos (\pi / h)`. On a connected graph a
+positive eigenvector belongs to the index (Perron–Frobenius,
+{name}`SimpleGraph.Connected.largestEigenvalue_eq_of_pos`), so $`\lambda` is the index.
 
-* For `Dₙ` (`h = 2n - 2`), the eigenvector is `sin ((n - j) π / h)` at the node `j` of the long
-  arm and `1 / 2` at the two short leaves.
-* For `E₆`, `E₇`, `E₈` (`h = 12, 18, 30`), the entries are polynomials in `λ`, positive because
-  `λ² > 3` (as `cos (π / h) > cos (π / 6) = √3 / 2`,
-  `TauCeti.sqrt_three_div_two_lt_cos_pi_div`), and the eigenvector equation at the branch node is
-  a polynomial equation in `λ`. It follows from `2 cos (π / 6) = √3` and the multiple angle
-  formulas: `2 cos (k x)` is a polynomial in `2 cos x`, and `π / 6 = k π / h` for `k = 2, 3, 5`.
+* For $`D_n` ($`h = 2n - 2`), the eigenvector is $`\sin ((n - j) \pi / h)` at the node $`j` of the
+  long arm and $`1 / 2` at the two short leaves.
+* For $`E_6`, $`E_7`, $`E_8` ($`h = 12, 18, 30`), the entries are polynomials in $`\lambda`,
+  positive because $`\lambda^2 > 3` (as $`\cos (\pi / h) > \cos (\pi / 6) = \sqrt{3} / 2`,
+  {name}`TauCeti.sqrt_three_div_two_lt_cos_pi_div`), and the eigenvector equation at the branch node
+  is a polynomial equation in $`\lambda`. It follows from $`2 \cos (\pi / 6) = \sqrt{3}` and the
+  multiple angle formulas: $`2 \cos (k x)` is a polynomial in $`2 \cos x`, and
+  $`\pi / 6 = k \pi / h` for $`k = 2, 3, 5`.
 
 ## Main results
 
-* `TauCeti.DynkinType.largestEigenvalue_diagramGraph_cartanMatrix`: the index of the diagram of a
-  valid simply-laced Dynkin type `t` is `2 cos (π / t.coxeterNumber)`.
-* `TauCeti.DynkinType.largestEigenvalue_diagramGraph_cartanMatrix_D`,
-  `TauCeti.DynkinType.largestEigenvalue_diagramGraph_cartanMatrix_E6`,
-  `TauCeti.DynkinType.largestEigenvalue_diagramGraph_cartanMatrix_E7`,
-  `TauCeti.DynkinType.largestEigenvalue_diagramGraph_cartanMatrix_E8`: the individual types.
-* `TauCeti.DynkinType.injOn_adjSpectrum_diagramGraph_cartanMatrix`: distinct valid simply-laced
-  Dynkin types have diagrams with distinct adjacency spectra.
+* {forward}`TauCeti.DynkinType.largestEigenvalue_diagramGraph_cartanMatrix`: the index of the
+  diagram of a valid simply-laced Dynkin type $`t` is $`2 \cos (\pi / h)` with $`h` the
+  {name}`TauCeti.DynkinType.coxeterNumber` of $`t`.
+* {forward}`TauCeti.DynkinType.largestEigenvalue_diagramGraph_cartanMatrix_D`,
+  {forward}`TauCeti.DynkinType.largestEigenvalue_diagramGraph_cartanMatrix_E6`,
+  {forward}`TauCeti.DynkinType.largestEigenvalue_diagramGraph_cartanMatrix_E7`,
+  {forward}`TauCeti.DynkinType.largestEigenvalue_diagramGraph_cartanMatrix_E8`: the individual
+  types.
+* {forward}`TauCeti.DynkinType.injOn_adjSpectrum_diagramGraph_cartanMatrix`: distinct valid
+  simply-laced Dynkin types have diagrams with distinct adjacency spectra.
 
 ## References
 
-* A. E. Brouwer and W. H. Haemers, *Spectra of Graphs*, Springer Universitext (2012), §3.1.1,
+* A. E. Brouwer and W. H. Haemers, _Spectra of Graphs_, Springer Universitext (2012), §3.1.1,
   p. 35, and the proof of Proposition 14.4.6, pp. 208–209.
 -/
 
@@ -61,7 +67,7 @@ namespace TauCeti.DynkinType
 
 /-! ### The exceptional types -/
 
-/-- **The index of `E₆` is `2 cos (π / 12)`.** -/
+/-- *The index of $`E_6` is $`2 \cos (\pi / 12)`.* -/
 theorem largestEigenvalue_diagramGraph_cartanMatrix_E6 :
     (diagramGraph (CartanMatrix.E 6)).largestEigenvalue = 2 * cos (π / 12) := by
   have hc := sqrt_three_div_two_lt_cos_pi_div (x := 12) (by norm_num)
@@ -83,7 +89,7 @@ theorem largestEigenvalue_diagramGraph_cartanMatrix_E6 :
   fin_cases i <;> simp [mulVec, dotProduct, Fin.sum_univ_succ, adjMatrix_apply, CartanMatrix.E] <;>
     linarith [hm]
 
-/-- **The index of `E₇` is `2 cos (π / 18)`.** -/
+/-- *The index of $`E_7` is $`2 \cos (\pi / 18)`.* -/
 theorem largestEigenvalue_diagramGraph_cartanMatrix_E7 :
     (diagramGraph (CartanMatrix.E 7)).largestEigenvalue = 2 * cos (π / 18) := by
   have hc := sqrt_three_div_two_lt_cos_pi_div (x := 18) (by norm_num)
@@ -107,7 +113,7 @@ theorem largestEigenvalue_diagramGraph_cartanMatrix_E7 :
   fin_cases i <;> simp [mulVec, dotProduct, Fin.sum_univ_succ, adjMatrix_apply, CartanMatrix.E] <;>
     linarith [hm]
 
-/-- **The index of `E₈` is `2 cos (π / 30)`.** -/
+/-- *The index of $`E_8` is $`2 \cos (\pi / 30)`.* -/
 theorem largestEigenvalue_diagramGraph_cartanMatrix_E8 :
     (diagramGraph (CartanMatrix.E 8)).largestEigenvalue = 2 * cos (π / 30) := by
   have hc := sqrt_three_div_two_lt_cos_pi_div (x := 30) (by norm_num)
@@ -147,9 +153,9 @@ theorem largestEigenvalue_diagramGraph_cartanMatrix_E8 :
   fin_cases i <;> simp [mulVec, dotProduct, Fin.sum_univ_succ, adjMatrix_apply, CartanMatrix.E] <;>
     linarith [hm]
 
-/-! ### Type `D` -/
+/-! ### Type {name}`D` -/
 
-/-- In the diagram of `Dₙ`, each short leaf is adjacent only to the branch node `2`. -/
+/-- In the diagram of $`D_n`, each short leaf is adjacent only to the branch node $`2`. -/
 private lemma neighborFinset_diagramGraph_D_of_lt_two {n j : ℕ} (hn : 3 ≤ n) (hj : j < 2) :
     (diagramGraph (CartanMatrix.D n)).neighborFinset ⟨j, by omega⟩ = {⟨2, by omega⟩} := by
   ext k
@@ -157,7 +163,8 @@ private lemma neighborFinset_diagramGraph_D_of_lt_two {n j : ℕ} (hn : 3 ≤ n)
   simp only [mem_neighborFinset, diagramGraph_D_adj hn, Finset.mem_singleton, Fin.ext_iff]
   omega
 
-/-- In the diagram of `Dₙ`, the branch node `2` is adjacent to the two short leaves and to `3`. -/
+/-- In the diagram of $`D_n`, the branch node $`2` is adjacent to the two short leaves and to $`3`.
+-/
 private lemma neighborFinset_diagramGraph_D_two {n : ℕ} (hn : 4 ≤ n) :
     (diagramGraph (CartanMatrix.D n)).neighborFinset ⟨2, by omega⟩ =
       {⟨0, by omega⟩, ⟨1, by omega⟩, ⟨3, by omega⟩} := by
@@ -167,7 +174,8 @@ private lemma neighborFinset_diagramGraph_D_two {n : ℕ} (hn : 4 ≤ n) :
     Finset.mem_singleton, Fin.ext_iff, true_and]
   omega
 
-/-- In the diagram of `Dₙ`, an inner node `j` of the long arm is adjacent to `j - 1` and `j + 1`. -/
+/-- In the diagram of $`D_n`, an inner node {lean}`j` of the long arm is adjacent to $`j - 1` and
+$`j + 1`. -/
 private lemma neighborFinset_diagramGraph_D_of_inner {n j : ℕ} (hj : 3 ≤ j) (hjn : j + 1 < n) :
     (diagramGraph (CartanMatrix.D n)).neighborFinset ⟨j, by omega⟩ =
       {⟨j - 1, by omega⟩, ⟨j + 1, hjn⟩} := by
@@ -177,7 +185,7 @@ private lemma neighborFinset_diagramGraph_D_of_inner {n j : ℕ} (hj : 3 ≤ j) 
     Finset.mem_singleton, Fin.ext_iff]
   omega
 
-/-- In the diagram of `D_{j+1}`, the end `j` of the long arm is adjacent only to `j - 1`. -/
+/-- In the diagram of $`D_{j+1}`, the end {lean}`j` of the long arm is adjacent only to $`j - 1`. -/
 private lemma neighborFinset_diagramGraph_D_last {j : ℕ} (hj : 3 ≤ j) :
     (diagramGraph (CartanMatrix.D (j + 1))).neighborFinset ⟨j, by omega⟩ = {⟨j - 1, by omega⟩} := by
   ext k
@@ -186,8 +194,9 @@ private lemma neighborFinset_diagramGraph_D_last {j : ℕ} (hj : 3 ≤ j) :
     Finset.mem_singleton, Fin.ext_iff]
   omega
 
-/-- The positive eigenvector of `Dₙ` for `λ = 2 cos θ`, `θ = π / (2n - 2)`: it is `1 / 2` on the
-two short leaves and `sin ((n - j) θ)` at the node `j` of the long arm. -/
+/-- The positive eigenvector of $`D_n` for $`\lambda = 2 \cos \theta`, $`\theta = \pi / (2n - 2)`:
+it is $`1 / 2` on the two short leaves and $`\sin ((n - j) \theta)` at the node $`j` of the long
+arm. -/
 private lemma adjMatrix_D_mulVec_eigenvector {n : ℕ} (hn : 4 ≤ n) {θ : ℝ}
     (hθn : ((n : ℝ) - 1) * θ = π / 2) :
     (diagramGraph (CartanMatrix.D n)).adjMatrix ℝ *ᵥ
@@ -232,7 +241,7 @@ private lemma adjMatrix_D_mulVec_eigenvector {n : ℕ} (hn : 4 ≤ n) {θ : ℝ}
       sin_two_mul]
     ring
 
-/-- **The index of `Dₙ` is `2 cos (π / (2n - 2))`** for `n ≥ 4`. -/
+/-- *The index of $`D_n` is $`2 \cos (\pi / (2n - 2))`* for $`n \ge 4`. -/
 theorem largestEigenvalue_diagramGraph_cartanMatrix_D {n : ℕ} (hn : 4 ≤ n) [Nonempty (Fin n)] :
     (diagramGraph (CartanMatrix.D n)).largestEigenvalue = 2 * cos (π / (2 * ((n : ℝ) - 1))) := by
   set θ := π / (2 * ((n : ℝ) - 1)) with hθ
@@ -254,8 +263,9 @@ theorem largestEigenvalue_diagramGraph_cartanMatrix_D {n : ℕ} (hn : 4 ≤ n) [
 
 /-! ### All simply-laced types -/
 
-/-- **The index of a Dynkin diagram.** The largest adjacency eigenvalue of the diagram of a valid
-simply-laced Dynkin type `t` is `2 cos (π / h)`, where `h` is the Coxeter number of `t`. -/
+/-- *The index of a Dynkin diagram.* The largest adjacency eigenvalue of the diagram of a valid
+simply-laced Dynkin type {lean}`t` is $`2 \cos (\pi / h)`, where $`h` is the Coxeter number of
+{lean}`t`. -/
 theorem largestEigenvalue_diagramGraph_cartanMatrix {t : DynkinType} (ht : t.Valid)
     (hs : t.IsSimplyLaced) [Nonempty (Fin t.rank)] :
     (diagramGraph t.cartanMatrix).largestEigenvalue = 2 * cos (π / t.coxeterNumber) := by
@@ -279,9 +289,9 @@ theorem largestEigenvalue_diagramGraph_cartanMatrix {t : DynkinType} (ht : t.Val
   | E8 => simpa using largestEigenvalue_diagramGraph_cartanMatrix_E8
   | B n | C n | F4 | G2 => simp at hs
 
-/-- **Simply-laced Dynkin diagrams have distinct adjacency spectra**: the diagrams of distinct
+/-- *Simply-laced Dynkin diagrams have distinct adjacency spectra*: the diagrams of distinct
 valid simply-laced Dynkin types are not cospectral. The index alone does not tell them apart,
-since `A₁₁` and `E₆` both have Coxeter number `12`; the spectrum also records the rank. -/
+since $`A_{11}` and $`E_6` both have Coxeter number $`12`; the spectrum also records the rank. -/
 theorem injOn_adjSpectrum_diagramGraph_cartanMatrix :
     {t : DynkinType | t.Valid ∧ t.IsSimplyLaced}.InjOn
       fun t ↦ (diagramGraph t.cartanMatrix).adjSpectrum := by

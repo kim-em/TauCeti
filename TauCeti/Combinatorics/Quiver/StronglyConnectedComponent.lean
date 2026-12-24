@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Combinatorics.Quiver.ConnectedComponent
 public import Mathlib.Data.Fintype.EquivFin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The reachability order on strongly connected components
@@ -23,15 +26,15 @@ gives a path back, so two vertices lie in the same component exactly when a path
 
 ## Main results
 
-* `Quiver.StronglyConnectedComponent.instPartialOrder`: strongly connected components are
+* {forward}`Quiver.StronglyConnectedComponent.instPartialOrder`: strongly connected components are
   partially ordered by reachability.
-* `Quiver.StronglyConnectedComponent.mk_le_mk`: the component of `a` is below that of `b` exactly
-  when there is a path from `a` to `b`.
-* `Quiver.StronglyConnectedComponent.mk_surjective`: every component contains a vertex.
-* `Quiver.isEmpty_stronglyConnectedComponent_iff`: there are no components exactly when there are
-  no vertices.
-* `Quiver.StronglyConnectedComponent.mk_eq_mk_iff_nonempty_path`: in a quiver with reversal, two
-  vertices lie in the same component exactly when a path joins them.
+* {forward}`Quiver.StronglyConnectedComponent.mk_le_mk`: the component of $`a` is below that of $`b`
+  exactly when there is a path from $`a` to $`b`.
+* {forward}`Quiver.StronglyConnectedComponent.mk_surjective`: every component contains a vertex.
+* {forward}`Quiver.isEmpty_stronglyConnectedComponent_iff`: there are no components exactly when
+  there are no vertices.
+* {forward}`Quiver.StronglyConnectedComponent.mk_eq_mk_iff_nonempty_path`: in a quiver with
+  reversal, two vertices lie in the same component exactly when a path joins them.
 -/
 
 public section
@@ -71,8 +74,8 @@ theorem mk_eq_mk_iff_nonempty_path [HasReverse V] {a b : V} :
     StronglyConnectedComponent.mk a = StronglyConnectedComponent.mk b ↔ Nonempty (Path a b) :=
   mk_eq_mk.trans ⟨And.left, fun ⟨p⟩ ↦ ⟨⟨p⟩, ⟨p.reverse⟩⟩⟩
 
-/-- Strongly connected components are partially ordered by reachability: `C ≤ D` when a vertex of
-`C` has a path to a vertex of `D`. -/
+/-- Strongly connected components are partially ordered by reachability: $`C \le D` when a vertex of
+$`C` has a path to a vertex of $`D`. -/
 instance instPartialOrder : PartialOrder (StronglyConnectedComponent V) where
   le := Quotient.lift₂ (s₁ := stronglyConnectedSetoid V) (s₂ := stronglyConnectedSetoid V)
     (fun a b ↦ Nonempty (Path a b)) fun _ _ _ _ ⟨⟨p⟩, ⟨p'⟩⟩ ⟨⟨q⟩, ⟨q'⟩⟩ ↦
@@ -81,8 +84,8 @@ instance instPartialOrder : PartialOrder (StronglyConnectedComponent V) where
   le_trans C D E := Quotient.inductionOn₃ C D E fun _ _ _ ⟨p⟩ ⟨q⟩ ↦ ⟨p.comp q⟩
   le_antisymm C D := Quotient.inductionOn₂ C D fun _ _ hab hba ↦ Quotient.sound ⟨hab, hba⟩
 
-/-- The component of `a` is below the component of `b` exactly when there is a path from `a` to
-`b`. -/
+/-- The component of {lean}`a` is below the component of {lean}`b` exactly when there is a path from
+{lean}`a` to {lean}`b`. -/
 @[simp]
 theorem mk_le_mk {a b : V} :
     StronglyConnectedComponent.mk a ≤ StronglyConnectedComponent.mk b ↔ Nonempty (Path a b) :=

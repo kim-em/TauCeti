@@ -7,17 +7,21 @@ module
 
 public import Mathlib.Combinatorics.SimpleGraph.Clique
 public import Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Constructions of colourings
 
-Extension rules for colourings. An independent set can take one new colour: if a set `s` of
-vertices is independent and the subgraph induced on its complement is `k`-colourable, then the
-graph is `(k + 1)`-colourable (`SimpleGraph.IsIndepSet.colorable_succ`). A vertex with fewer than
-`k` neighbours can take a colour none of them has: if the rest of the graph is `k`-colourable, so
-is the graph (`SimpleGraph.Colorable.of_induce_compl_singleton_of_degree_lt`).
-A `k`-clique missing two colours of a `k`-colouring of `G - w` contains `w`, and the two colours
-agree (`SimpleGraph.IsNClique.eq_and_mem_of_coloring_induce_compl`).
+Extension rules for colourings. An independent set can take one new colour: if a set $`s` of
+vertices is independent and the subgraph induced on its complement is $`k`-colourable, then the
+graph is $`(k + 1)`-colourable ({forward}`SimpleGraph.IsIndepSet.colorable_succ`). A vertex with
+fewer than $`k` neighbours can take a colour none of them has: if the rest of the graph is
+$`k`-colourable, so is the graph
+({forward}`SimpleGraph.Colorable.of_induce_compl_singleton_of_degree_lt`). A $`k`-clique missing two
+colours of a $`k`-colouring of $`G - w` contains $`w`, and the two colours agree
+({forward}`SimpleGraph.IsNClique.eq_and_mem_of_coloring_induce_compl`).
 -/
 
 public section
@@ -26,9 +30,9 @@ namespace SimpleGraph
 
 variable {V : Type*} {G : SimpleGraph V} {k : ℕ}
 
-/-- If a set `s` of vertices is independent and the subgraph induced on its complement can be
-coloured with `k` colours, then the graph can be coloured with `k + 1` colours: the vertices of
-`s` take the new colour. -/
+/-- If a set {lean}`s` of vertices is independent and the subgraph induced on its complement can be
+coloured with {lean}`k` colours, then the graph can be coloured with $`k + 1` colours: the vertices
+of {lean}`s` take the new colour. -/
 theorem IsIndepSet.colorable_succ {s : Set V} (hs : G.IsIndepSet s)
     (h : (G.induce sᶜ).Colorable k) : G.Colorable (k + 1) := by
   classical
@@ -42,9 +46,9 @@ theorem IsIndepSet.colorable_succ {s : Set V} (hs : G.IsIndepSet s)
   · exact Option.some_ne_none _
   · exact fun h ↦ c.valid (induce_adj.2 huv) (Option.some.inj h)
 
-/-- If the graph obtained by deleting a vertex `v` can be coloured with `k` colours and `v` has
-fewer than `k` neighbours, then the graph can be coloured with `k` colours: some colour is not
-used on the neighbours of `v`, and `v` takes it. -/
+/-- If the graph obtained by deleting a vertex {lean}`v` can be coloured with {lean}`k` colours and
+{lean}`v` has fewer than {lean}`k` neighbours, then the graph can be coloured with {lean}`k`
+colours: some colour is not used on the neighbours of {lean}`v`, and {lean}`v` takes it. -/
 theorem Colorable.of_induce_compl_singleton_of_degree_lt {v : V} [Fintype (G.neighborSet v)]
     (h : (G.induce {v}ᶜ).Colorable k) (hv : G.degree v < k) : G.Colorable k := by
   classical
@@ -66,8 +70,9 @@ theorem Colorable.of_induce_compl_singleton_of_degree_lt {v : V} [Fintype (G.nei
     exact hn a ha hab.symm
   · exact c.valid (induce_adj.2 hab)
 
-/-- Let `c` colour `G - w` with `k` colours and let `S` be a `k`-clique of `G`. If no vertex of `S`
-other than `w` has colour `a`, and none has colour `b`, then `a = b` and `w ∈ S`. -/
+/-- Let {lean}`c` colour $`G - w` with {lean}`k` colours and let {lean}`S` be a {lean}`k`-clique of
+{lean}`G`. If no vertex of {lean}`S` other than {lean}`w` has colour {lean}`a`, and none has colour
+{lean}`b`, then $`a = b` and $`w \in S`. -/
 theorem IsNClique.eq_and_mem_of_coloring_induce_compl {w : V} {S : Finset V}
     (hS : G.IsNClique k S) (c : (G.induce {w}ᶜ).Coloring (Fin k)) {a b : Fin k}
     (ha : ∀ x (hx : x ≠ w), x ∈ S → c ⟨x, hx⟩ ≠ a) (hb : ∀ x (hx : x ≠ w), x ∈ S → c ⟨x, hx⟩ ≠ b) :

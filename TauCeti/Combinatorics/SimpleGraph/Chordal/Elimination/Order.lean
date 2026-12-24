@@ -13,64 +13,68 @@ import Mathlib.Logic.Equiv.Fin.Basic
 import Mathlib.SetTheory.Cardinal.NatCard
 import TauCeti.Combinatorics.SimpleGraph.Coloring.Degeneracy
 import TauCeti.Combinatorics.SimpleGraph.CycleGraph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Perfect elimination orderings
 
-An ordering of the vertices of a simple graph is a bijection `σ : V ≃ Fin n`, and `w` comes after
-`v` when `σ v < σ w`. It is a *perfect elimination ordering*
-(`SimpleGraph.IsPerfectEliminationOrder`) when the neighbours of every vertex that come after it
-are pairwise adjacent: deleting the vertices one at a time in the order `σ`, each vertex is
-simplicial in the graph that remains when it is deleted. In particular the first vertex is
-simplicial.
+An ordering of the vertices of a simple graph is a bijection
+$`\sigma : V \simeq \operatorname{Fin}(n)`, and $`w` comes after $`v` when $`\sigma v < \sigma w`.
+It is a _perfect elimination ordering_ ({forward}`SimpleGraph.IsPerfectEliminationOrder`) when the
+neighbours of every vertex that come after it are pairwise adjacent: deleting the vertices one at a
+time in the order $`\sigma`, each vertex is simplicial in the graph that remains when it is deleted.
+In particular the first vertex is simplicial.
 
 The main result is the theorem of Fulkerson and Gross that a finite graph is chordal if and only if
 it has a perfect elimination ordering
-(`SimpleGraph.isChordal_iff_exists_isPerfectEliminationOrder`).
+({forward}`SimpleGraph.isChordal_iff_exists_isPerfectEliminationOrder`).
 
 * A graph with a perfect elimination ordering is chordal: in an induced cycle on at least four
   vertices, the two cycle neighbours of the vertex of the cycle that comes first both come after
   it, so they are adjacent, and that is a chord.
 * A finite chordal graph has a perfect elimination ordering, by induction on the number of
-  vertices: by Dirac's theorem it has a simplicial vertex `v`, which is put first, followed by a
+  vertices: by Dirac's theorem it has a simplicial vertex $`v`, which is put first, followed by a
   perfect elimination ordering of the chordal graph induced on the other vertices.
 
 Perfect elimination orderings are what colours a chordal graph with as many colours as its clique
 number: colouring from the last vertex to the first, the neighbours of a vertex coloured before it
 are its later neighbours, which together with the vertex form a clique
-(`SimpleGraph.IsPerfectEliminationOrder.isClique_insert`). So a graph with a perfect elimination
-ordering can be coloured with as many colours as its clique number
-(`SimpleGraph.IsPerfectEliminationOrder.colorable_cliqueNum`). The colouring along the reverse
-elimination order is due to Gavril (1972). This text follows the account of Vandenberghe and
+({forward}`SimpleGraph.IsPerfectEliminationOrder.isClique_insert`). So a graph with a perfect
+elimination ordering can be coloured with as many colours as its clique number
+({forward}`SimpleGraph.IsPerfectEliminationOrder.colorable_cliqueNum`). The colouring along the
+reverse elimination order is due to Gavril (1972). This text follows the account of Vandenberghe and
 Andersen, Section 5.2, pp. 297-298. The formal colouring step is
-`SimpleGraph.colorable_succ_of_forall_exists_card_le`: in each nonempty finite set of vertices,
-the vertex that comes first in `σ` has fewer neighbours in the set than the clique number.
+{name}`SimpleGraph.colorable_succ_of_forall_exists_card_le`: in each nonempty finite set of
+vertices, the vertex that comes first in $`\sigma` has fewer neighbours in the set than the clique
+number.
 
 ## Main definitions
 
-* `SimpleGraph.IsPerfectEliminationOrder G σ`: the neighbours of every vertex that come after it in
-  the ordering `σ` are pairwise adjacent.
+* {forward_lean}`SimpleGraph.IsPerfectEliminationOrder G σ`: the neighbours of every vertex that
+  come after it in the ordering $`\sigma` are pairwise adjacent.
 
 ## Main results
 
-* `SimpleGraph.IsPerfectEliminationOrder.isSimplicial_of_forall_le`: the first vertex of a perfect
-  elimination ordering is simplicial.
-* `SimpleGraph.IsPerfectEliminationOrder.isChordal`: a graph with a perfect elimination ordering is
-  chordal.
-* `SimpleGraph.IsChordal.exists_isPerfectEliminationOrder`: a finite chordal graph has a perfect
-  elimination ordering.
-* `SimpleGraph.isChordal_iff_exists_isPerfectEliminationOrder`: **the theorem of Fulkerson and
-  Gross**, a finite graph is chordal if and only if it has a perfect elimination ordering.
-* `SimpleGraph.IsPerfectEliminationOrder.colorable_cliqueNum`: a graph with a perfect elimination
-  ordering can be coloured with as many colours as its clique number.
+* {forward}`SimpleGraph.IsPerfectEliminationOrder.isSimplicial_of_forall_le`: the first vertex of a
+  perfect elimination ordering is simplicial.
+* {forward}`SimpleGraph.IsPerfectEliminationOrder.isChordal`: a graph with a perfect elimination
+  ordering is chordal.
+* {forward}`SimpleGraph.IsChordal.exists_isPerfectEliminationOrder`: a finite chordal graph has a
+  perfect elimination ordering.
+* {forward}`SimpleGraph.isChordal_iff_exists_isPerfectEliminationOrder`: *the theorem of Fulkerson
+  and Gross*, a finite graph is chordal if and only if it has a perfect elimination ordering.
+* {forward}`SimpleGraph.IsPerfectEliminationOrder.colorable_cliqueNum`: a graph with a perfect
+  elimination ordering can be coloured with as many colours as its clique number.
 
 ## References
 
 * F. Gavril, *Algorithms for minimum coloring, maximum clique, minimum covering by cliques, and
   maximum independent set of a chordal graph*, SIAM J. Comput. 1 (1972), no. 2, 180-187.
-* D. R. Fulkerson and O. A. Gross, *Incidence matrices and interval graphs*, Pacific J. Math. 15
+* D. R. Fulkerson and O. A. Gross, _Incidence matrices and interval graphs_, Pacific J. Math. 15
   (1965).
-* L. Vandenberghe and M. S. Andersen, *Chordal Graphs and Semidefinite Optimization*, Foundations
+* L. Vandenberghe and M. S. Andersen, _Chordal Graphs and Semidefinite Optimization_, Foundations
   and Trends in Optimization 1 (4), 2014, Sections 4.1–4.2, Theorem 4.1, and Section 5.2,
   pp. 297-298.
 -/
@@ -81,8 +85,8 @@ namespace SimpleGraph
 
 variable {V : Type*} {G : SimpleGraph V} {n : ℕ} {σ : V ≃ Fin n}
 
-/-- An ordering `σ` of the vertices of `G` is a *perfect elimination ordering* when, for every
-vertex `v`, the neighbours of `v` that come after it in `σ` form a clique. -/
+/-- An ordering {lean}`σ` of the vertices of {lean}`G` is a _perfect elimination ordering_ when, for
+every vertex $`v`, the neighbours of $`v` that come after it in {lean}`σ` form a clique. -/
 def IsPerfectEliminationOrder (G : SimpleGraph V) (σ : V ≃ Fin n) : Prop :=
   ∀ v, G.IsClique {w | G.Adj v w ∧ σ v < σ w}
 
@@ -124,7 +128,7 @@ theorem isPerfectEliminationOrder_top (σ : V ≃ Fin n) :
     (⊤ : SimpleGraph V).IsPerfectEliminationOrder σ :=
   fun _ ↦ IsClique.top _
 
-/-- **A graph with a perfect elimination ordering is chordal.** -/
+/-- *A graph with a perfect elimination ordering is chordal.* -/
 theorem IsPerfectEliminationOrder.isChordal (hσ : G.IsPerfectEliminationOrder σ) : G.IsChordal := by
   rw [isChordal_def]
   rintro m hm ⟨f⟩
@@ -146,8 +150,8 @@ theorem IsPerfectEliminationOrder.isChordal (hσ : G.IsPerfectEliminationOrder �
       (g.injective.ne (Fin.ne_of_val_ne (by lia))))
   lia
 
-/-- A simplicial vertex `v` of `G` put before a perfect elimination ordering of the graph induced on
-the other vertices gives a perfect elimination ordering of `G`. -/
+/-- A simplicial vertex {lean}`v` of {lean}`G` put before a perfect elimination ordering of the
+graph induced on the other vertices gives a perfect elimination ordering of {lean}`G`. -/
 private theorem IsSimplicial.exists_isPerfectEliminationOrder {v : V} (hv : G.IsSimplicial v)
     {m : ℕ} {τ : ({v}ᶜ : Set V) ≃ Fin m}
     (hτ : (G.induce ({v}ᶜ : Set V)).IsPerfectEliminationOrder τ) :
@@ -176,7 +180,7 @@ private theorem IsSimplicial.exists_isPerfectEliminationOrder {v : V} (hv : G.Is
   exact induce_adj.1 (hτ.adj (v := ⟨u, hu'⟩) (x := ⟨x, hx'⟩) (y := ⟨y, hy'⟩) (induce_adj.2 hux)
     (induce_adj.2 huy) hx hy (Subtype.coe_ne_coe.1 hxy))
 
-/-- **A finite chordal graph has a perfect elimination ordering.** -/
+/-- *A finite chordal graph has a perfect elimination ordering.* -/
 theorem IsChordal.exists_isPerfectEliminationOrder [Finite V] (hG : G.IsChordal) :
     ∃ (n : ℕ) (σ : V ≃ Fin n), G.IsPerfectEliminationOrder σ := by
   induction hn : Nat.card V using Nat.strong_induction_on generalizing V with
@@ -189,7 +193,7 @@ theorem IsChordal.exists_isPerfectEliminationOrder [Finite V] (hG : G.IsChordal)
   obtain ⟨σ, hσ⟩ := hv.exists_isPerfectEliminationOrder hτ
   exact ⟨m + 1, σ, hσ⟩
 
-/-- **The theorem of Fulkerson and Gross.** A finite graph is chordal if and only if it has a
+/-- *The theorem of Fulkerson and Gross.* A finite graph is chordal if and only if it has a
 perfect elimination ordering. -/
 theorem isChordal_iff_exists_isPerfectEliminationOrder [Finite V] :
     G.IsChordal ↔ ∃ (n : ℕ) (σ : V ≃ Fin n), G.IsPerfectEliminationOrder σ :=

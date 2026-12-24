@@ -9,46 +9,54 @@ public import Mathlib.Combinatorics.Matroid.Rank.ENat
 
 import Mathlib.Data.Fintype.Powerset
 import TauCeti.Combinatorics.Matroid.Intersection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rado's theorem on independent transversals
 
-Let `M` be a matroid on `α` and `t : ι → Set α` a family of sets indexed by a finite type. A
-*transversal* of `t` (a system of distinct representatives) is an injective `f : ι → α` with
-`f i ∈ t i` for every `i`. Rado's theorem says that `t` has a transversal whose range is
-independent in `M` if and only if `s.card ≤ M.eRk (⋃ i ∈ s, t i)` for every finite set `s` of
-indices. For the free matroid this is Hall's marriage theorem
-(`Finset.all_card_le_biUnion_card_iff_existsInjective'`). Neither `M` nor the sets `t i` need be
-finite, but the family must be: on `ℕ`, in the dual of the matroid whose bases are the
-one-element sets, the family `t n = {n}` satisfies the rank condition and has the dependent set
-`ℕ` as its only transversal.
+Let $`M` be a matroid on $`\alpha` and $`t : \iota \to \operatorname{Set}(\alpha)` a family of sets
+indexed by a finite type. A _transversal_ of $`t` (a system of distinct representatives) is an
+injective $`f : \iota \to \alpha` with $`f i \in t i` for every $`i`. Rado's theorem says that $`t`
+has a transversal whose range is independent in $`M` if and only if
+$`\operatorname{card}(s) \le \operatorname{eRk}_M\left(\bigcup_{i \in s} t(i)\right)` for every
+finite set $`s` of indices. For the free matroid this is Hall's marriage theorem
+({name (scope := "Mathlib.Combinatorics.Hall.Finite")}`Finset.all_card_le_biUnion_card_iff_existsInjective'`).
+Neither $`M` nor the sets $`t(i)` need be finite, but the family must be: on $`\mathbb{N}`, in the
+dual of the matroid whose bases are the one-element sets, the family $`t(n) = \{n\}` satisfies the
+rank condition and has the dependent set $`\mathbb{N}` as its only transversal.
 
-The condition is necessary since the image of `s` under such an `f` is an independent subset of
-`⋃ i ∈ s, t i` with `s.card` elements. For sufficiency, first let every `t i` be finite. Apply the
-matroid intersection theorem (`Matroid.exists_indep_encard_eq_eRk_add_eRk_sdiff`) on `ι × α` to
-two matroids: the matroid on the finite set `G` of pairs `(i, x)` with `x ∈ t i` in which a set is
-independent when the projection to `α` is injective on it with image independent in `M`, and the
-matroid in which a set is independent when the projection to `ι` is injective on it. A common
-independent set with `Fintype.card ι` elements is the graph of an independent transversal. For
-`A ⊆ G`, let `s` be the set of indices `i` all of whose pairs `(i, x) ∈ G` lie in `A`. The first
-rank of `A` is at least `M.eRk (⋃ i ∈ s, t i)`, hence at least `s.card`, and the second rank of
-`G \ A` is at least the number of indices outside `s`, so the minimum in the intersection theorem
-is `Fintype.card ι`. For arbitrary sets `t i`, choose for each finite `s` an independent subset of
-`⋃ i ∈ s, t i` with `s.card` elements; the elements of `t i` in one of these finitely many finite
-sets form finite sets `t' i ⊆ t i` that still satisfy the condition.
+The condition is necessary since the image of $`s` under such an $`f` is an independent subset of
+$`\bigcup i \in s, t i` with $`\operatorname{card}(s)` elements. For sufficiency, first let every
+$`t(i)` be finite. Apply the matroid intersection theorem
+({name}`Matroid.exists_indep_encard_eq_eRk_add_eRk_sdiff`) on $`\iota \times \alpha` to two
+matroids: the matroid on the finite set $`G` of pairs $`(i, x)` with $`x \in t i` in which a set is
+independent when the projection to $`\alpha` is injective on it with image independent in $`M`, and
+the matroid in which a set is independent when the projection to $`\iota` is injective on it. A
+common independent set with $`\operatorname{card}(\iota)` elements is the graph of an independent
+transversal. For $`A \subseteq G`, let $`s` be the set of indices $`i` all of whose pairs
+$`(i, x) \in G` lie in $`A`. The first rank of $`A` is at least
+$`\operatorname{eRk}_M\left(\bigcup_{i \in s} t(i)\right)`, hence at least
+$`\operatorname{card}(s)`, and the second rank of $`G \setminus A` is at least the number of indices
+outside $`s`, so the minimum in the intersection theorem is $`\operatorname{card}(\iota)`. For
+arbitrary sets $`t(i)`, choose for each finite $`s` an independent subset of $`\bigcup i \in s, t i`
+with $`\operatorname{card}(s)` elements; the elements of $`t(i)` in one of these finitely many
+finite sets form finite sets $`t' i \subseteq t i` that still satisfy the condition.
 
 ## Main declarations
 
-* `Matroid.exists_injective_indep_range_iff'`: Rado's theorem on independent transversals, for a
-  finite family of arbitrary sets.
-* `Matroid.exists_injective_indep_range_iff`: the same theorem for a finite family of finite sets.
+* {forward}`Matroid.exists_injective_indep_range_iff'`: Rado's theorem on independent transversals,
+  for a finite family of arbitrary sets.
+* {forward}`Matroid.exists_injective_indep_range_iff`: the same theorem for a finite family of
+  finite sets.
 
 ## References
 
-* R. Rado, *A theorem on independence relations*, Quart. J. Math. Oxford 13 (1942), 83–89.
-* D. J. A. Welsh, *Matroid Theory*, Academic Press (1976).
-* J. G. Oxley, *Matroid Theory*, 2nd ed., Theorem 11.2.2.
-* A. Schrijver, *A Course in Combinatorial Optimization*, Exercise 10.26.
+* R. Rado, _A theorem on independence relations_, Quart. J. Math. Oxford 13 (1942), 83–89.
+* D. J. A. Welsh, _Matroid Theory_, Academic Press (1976).
+* J. G. Oxley, _Matroid Theory_, 2nd ed., Theorem 11.2.2.
+* A. Schrijver, _A Course in Combinatorial Optimization_, Exercise 10.26.
 -/
 
 public section
@@ -60,7 +68,7 @@ namespace Matroid
 variable {α ι : Type*}
 
 /-- The sufficiency half of Rado's theorem for a finite family of finite sets, by the matroid
-intersection theorem on the pairs `(i, x)` with `x ∈ t i`. -/
+intersection theorem on the pairs $`(i, x)` with $`x \in t i`. -/
 private theorem exists_injective_indep_range_of_forall_card_le [Finite ι] (M : Matroid α)
     (t : ι → Finset α) (h : ∀ s : Finset ι, (s.card : ℕ∞) ≤ M.eRk (⋃ i ∈ s, (t i : Set α))) :
     ∃ f : ι → α, Function.Injective f ∧ (∀ i, f i ∈ t i) ∧ M.Indep (range f) := by
@@ -106,10 +114,10 @@ private theorem exists_injective_indep_range_of_forall_card_le [Finite ι] (M : 
   · rintro _ ⟨i, rfl⟩
     exact ⟨g i, hgI i, rfl⟩
 
-/-- **Rado's theorem on independent transversals**, for a finite family `t` of arbitrary sets.
-The family has a system of distinct representatives `f` whose range is independent in a matroid
-`M` if and only if the union of the sets `t i` for `i` in any finite set `s` of indices has rank
-at least the number of elements of `s`. -/
+/-- *Rado's theorem on independent transversals*, for a finite family {lean}`t` of arbitrary sets.
+The family has a system of distinct representatives $`f` whose range is independent in a matroid
+{lean}`M` if and only if the union of the sets $`t(i)` for $`i` in any finite set $`s` of indices
+has rank at least the number of elements of $`s`. -/
 theorem exists_injective_indep_range_iff' [Finite ι] (M : Matroid α) (t : ι → Set α) :
     (∃ f : ι → α, Function.Injective f ∧ (∀ i, f i ∈ t i) ∧ M.Indep (range f)) ↔
       ∀ s : Finset ι, (s.card : ℕ∞) ≤ M.eRk (⋃ i ∈ s, t i) := by
@@ -136,11 +144,11 @@ theorem exists_injective_indep_range_iff' [Finite ι] (M : Matroid α) (t : ι �
   obtain ⟨s, -, hfi⟩ := mem_iUnion.1 ((ht' i).mem_toFinset.1 (hft i))
   exact hfi
 
-/-- **Rado's theorem on independent transversals.** A finite family `t` of finite sets has a
-system of distinct representatives `f` whose range is independent in a matroid `M` if and only if
-the union of the sets `t i` for `i` in any finite set `s` of indices has rank at least the number
-of elements of `s`. For the free matroid on `α` this is Hall's marriage theorem. For a family of
-arbitrary sets, see `Matroid.exists_injective_indep_range_iff'`. -/
+/-- *Rado's theorem on independent transversals.* A finite family {lean}`t` of finite sets has a
+system of distinct representatives $`f` whose range is independent in a matroid {lean}`M` if and
+only if the union of the sets $`t(i)` for $`i` in any finite set $`s` of indices has rank at least
+the number of elements of $`s`. For the free matroid on {lean}`α` this is Hall's marriage theorem.
+For a family of arbitrary sets, see {name}`Matroid.exists_injective_indep_range_iff'`. -/
 theorem exists_injective_indep_range_iff [Finite ι] (M : Matroid α) (t : ι → Finset α) :
     (∃ f : ι → α, Function.Injective f ∧ (∀ i, f i ∈ t i) ∧ M.Indep (range f)) ↔
       ∀ s : Finset ι, (s.card : ℕ∞) ≤ M.eRk (⋃ i ∈ s, (t i : Set α)) :=

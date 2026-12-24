@@ -8,11 +8,14 @@ module
 public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Finite
 
 import TauCeti.Combinatorics.SimpleGraph.Connectivity.Connected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Odd components, graph isomorphisms and isolated vertices
 
-Mathlib's `SimpleGraph.oddComponents` is the set of connected components of odd size. An
+Mathlib's {name}`SimpleGraph.oddComponents` is the set of connected components of odd size. An
 isomorphism of graphs matches up their connected components together with their supports, so it
 preserves the number of odd components. This is how a count of odd components, such as the one in
 Tutte's condition, is transported between a graph built by deleting vertices and an isomorphic
@@ -25,10 +28,10 @@ those left when one of the deleted vertices is put back without its edges.
 
 ## Main results
 
-* `SimpleGraph.Iso.ncard_oddComponents_eq`: isomorphic graphs have the same number of odd
+* {forward}`SimpleGraph.Iso.ncard_oddComponents_eq`: isomorphic graphs have the same number of odd
   components.
-* `SimpleGraph.Embedding.encard_oddComponents_add_one_eq`: adding an isolated vertex adds one odd
-  component.
+* {forward}`SimpleGraph.Embedding.encard_oddComponents_add_one_eq`: adding an isolated vertex adds
+  one odd component.
 -/
 
 public section
@@ -47,8 +50,9 @@ theorem Iso.ncard_oddComponents_eq (φ : G ≃g G') :
   simp only [oddComponents, mem_ofPred_eq, ← Nat.card_coe_set_eq,
     Nat.card_congr (ConnectedComponent.isoEquivSupp φ C)]
 
-/-- If a graph embedding `f : G ↪g G'` misses only the vertex `w`, and `w` is isolated in `G'`,
-then every vertex of `G'` reachable from `f v` is the image of a vertex reachable from `v`. -/
+/-- If a graph embedding $`f : G \hookrightarrow g G'` misses only the vertex {lean}`w`, and
+{lean}`w` is isolated in {lean}`G'`, then every vertex of {lean}`G'` reachable from {lean}`f v` is
+the image of a vertex reachable from {lean}`v`. -/
 private lemma Embedding.exists_reachable_of_reachable (f : G ↪g G') {w : W}
     (hw : ∀ x, ¬G'.Adj w x) (hf : ∀ x, x ∈ range f ↔ x ≠ w) {v : V} {x : W}
     (h : G'.Reachable (f v) x) : ∃ y, G.Reachable v y ∧ f y = x := by
@@ -68,9 +72,10 @@ private lemma Embedding.exists_reachable_of_reachable (f : G ↪g G') {w : W}
   rw [hg, hg, Option.some_inj] at hgx
   exact ⟨y, ConnectedComponent.exact hgx, rfl⟩
 
-/-- If a graph embedding `f : G ↪g G'` misses only the vertex `w`, and `w` is isolated in `G'`,
-then `G'` has exactly one odd component more than `G`, namely the one with vertex set `{w}`. The
-count is in `ℕ∞`, so no finiteness is needed. -/
+/-- If a graph embedding $`f : G \hookrightarrow g G'` misses only the vertex {lean}`w`, and
+{lean}`w` is isolated in {lean}`G'`, then {lean}`G'` has exactly one odd component more than
+{lean}`G`, namely the one with vertex set {lean}`({w} : Set W)`. The count is in {lean}`ℕ∞`, so no
+finiteness is needed. -/
 theorem Embedding.encard_oddComponents_add_one_eq (f : G ↪g G') {w : W}
     (hw : ∀ x, ¬G'.Adj w x) (hf : ∀ x, x ∈ range f ↔ x ≠ w) :
     G.oddComponents.encard + 1 = G'.oddComponents.encard := by

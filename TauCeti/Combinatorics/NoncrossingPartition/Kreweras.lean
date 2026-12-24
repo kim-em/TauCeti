@@ -10,95 +10,112 @@ public import TauCeti.Combinatorics.NoncrossingPartition.Comap
 public import TauCeti.Combinatorics.NoncrossingPartition.Rotate
 import Mathlib.Data.Finset.Max
 import Mathlib.Data.Finset.Sort
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Kreweras complement of a noncrossing partition
 
-Let `s` be a finite set of positions `a₁ < a₂ < ⋯ < aₙ` in a linear order. Place a *bar* `āᵢ`
-just after each position, giving the interlaced sequence `a₁ < ā₁ < a₂ < ā₂ < ⋯ < aₙ < āₙ`. We
-label the bar after `x` by `x` itself, so that a partition of the bars is again a partition of
-`s`. The bar after `x` lies strictly between two positions `a < b` exactly when `a ≤ x < b`.
+Let $`s` be a finite set of positions $`a_1 < a_2 < \cdots < a_n` in a linear order. Place a _bar_
+{forward_lean}`āᵢ` just after each position, giving the interlaced sequence
+$`a_1 < \bar{a}_1 < a_2 < \bar{a}_2 < \cdots < a_n < \bar{a}_n`. We label the bar after $`x` by $`x`
+itself, so that a partition of the bars is again a partition of $`s`. The bar after $`x` lies
+strictly between two positions $`a < b` exactly when $`a \le x < b`.
 
-A partition `P` of the positions and a partition `Q` of the bars are *complementary* when
-together they form a noncrossing partition of the interlaced sequence. The positions strictly
-between the bars after `x` and `y` are those of `Set.uIoc x y`, so a chord of `Q` joining these
-two bars crosses no chord of `P` exactly when `Set.uIoc x y` contains both or neither of any two
-positions in a common part of `P`. The *Kreweras complement* `K(P)` puts two bars in a common
-part exactly under this condition. It is the largest partition of the bars no part of which
-crosses a part of `P` (`Finpartition.le_kreweras_iff`), and it is noncrossing
-(`Finpartition.isNoncrossing_kreweras`). So for noncrossing `P` it is the largest noncrossing
-partition of the bars complementary to `P`
-(`TauCeti.NoncrossingPartition.isGreatest_kreweras`). The complement reverses refinement and
-exchanges the partition into singletons with the partition into one part, and a noncrossing
-partition `P` of a nonempty set `s` and its complement have `#s + 1` parts in total.
+A partition $`P` of the positions and a partition $`Q` of the bars are _complementary_ when together
+they form a noncrossing partition of the interlaced sequence. The positions strictly between the
+bars after $`x` and $`y` are those of $`\operatorname{uIoc}(x, y)`, so a chord of $`Q` joining these
+two bars crosses no chord of $`P` exactly when {name}`Set.uIoc` of $`x` and $`y` contains both or
+neither of any two positions in a common part of $`P`. The _Kreweras complement_ $`K(P)` puts two
+bars in a common part exactly under this condition. It is the largest partition of the bars no part
+of which crosses a part of $`P` ({forward}`Finpartition.le_kreweras_iff`), and it is noncrossing
+({forward}`Finpartition.isNoncrossing_kreweras`). So for noncrossing $`P` it is the largest
+noncrossing partition of the bars complementary to $`P`
+({forward}`TauCeti.NoncrossingPartition.isGreatest_kreweras`). The complement reverses refinement
+and exchanges the partition into singletons with the partition into one part, and a noncrossing
+partition $`P` of a nonempty set $`s` and its complement have $`\#s + 1` parts in total.
 
-On `NC(n)`, the noncrossing partitions of `Fin n`, the bars after the positions are themselves
-positions of a rotated interlaced sequence `ā₁ < a₂ < ā₂ < ⋯ < āₙ < a₁`, and noncrossing is
-invariant under rotation. Applying the complement twice therefore moves every part one step back
-around the circle: `K(K(π))` is the inverse rotation of `π`. Hence `K` is a bijection of `NC(n)`,
-indeed an order anti-automorphism, with inverse `σ ↦ rotate n (K(σ))`. It turns joins into
-meets, so `π ⊔ σ = 1` for `σ ≤ K(π)` amounts to `K(π) ⊓ K(σ) = 0`. Writing `σ = K(ρ)` with
-`π ≤ ρ`, the meet `K(π) ⊓ K(K(ρ))` is `0` exactly when `ρ = π`: no part of `K(π)` and of the inverse
-rotation of `π` share two positions, while for `π < ρ` the bars before the first position of a
-part `B` of `π` inside a part `C` of `ρ` and before the next position of `C` after `B` lie in a
-common part of both. Hence `K(π)` is the only partition below `K(π)` that joins with `π` to `1`.
+On $`\operatorname{NC}(n)`, the noncrossing partitions of {forward_lean}`Fin n`, the bars after the
+positions are themselves positions of a rotated interlaced sequence
+$`\bar{a}_1 < a_2 < \bar{a}_2 < \cdots < \bar{a}_n < a_1`, and noncrossing is invariant under
+rotation. Applying the complement twice therefore moves every part one step back around the circle:
+$`K(K(\pi))` is the inverse rotation of $`\pi`. Hence $`K` is a bijection of
+$`\operatorname{NC}(n)`, indeed an order anti-automorphism, with inverse
+$`\sigma \mapsto \operatorname{rotate}(n, K(\sigma))`. It turns joins into meets, so
+$`\pi \sqcup \sigma = 1` for $`\sigma \le K(\pi)` amounts to $`K(\pi) \sqcap K(\sigma) = 0`. Writing
+$`\sigma = K(\rho)` with $`\pi \le \rho`, the meet $`K(\pi) \sqcap K(K(\rho))` is $`0` exactly when
+$`\rho = \pi`: no part of $`K(\pi)` and of the inverse rotation of $`\pi` share two positions, while
+for $`\pi < \rho` the bars before the first position of a part $`B` of $`\pi` inside a part $`C` of
+$`\rho` and before the next position of $`C` after $`B` lie in a common part of both. Hence
+$`K(\pi)` is the only partition below $`K(\pi)` that joins with $`\pi` to $`1`.
 
-The complement only depends on the relative order of the positions: it commutes with relabelling
-the positions along a strictly monotone map. Identifying `NC(s)` with `NC(#s)` in this way, `K` is
-an order anti-automorphism of `NC(s)` for every finite set `s` of positions. It therefore maps each
-upper interval `[σ, 1̂]` of `NC(s)` onto the lower interval `[0̂, K(σ)]`, reversing the order.
+The complement only depends on the relative order of the positions: it commutes with relabelling the
+positions along a strictly monotone map. Identifying $`\operatorname{NC}(s)` with
+$`\operatorname{NC}(\#s)` in this way, $`K` is an order anti-automorphism of $`\operatorname{NC}(s)`
+for every finite set $`s` of positions. It therefore maps each upper interval $`[\sigma, \hat{1}]`
+of $`\operatorname{NC}(s)` onto the lower interval $`[\hat{0}, K(\sigma)]`, reversing the order.
 
 The Kreweras complement indexes the formulas for the free cumulants and the moments of products
 of two free families in terms of the cumulants and moments of the two families.
 
 ## Main definitions
 
-* `Finpartition.kreweras P` — the Kreweras complement of a finite partition `P` of `s`, as a
-  partition of the bars after the positions of `s`.
-* `TauCeti.NoncrossingPartition.kreweras π` — the Kreweras complement as a map `NC(s) → NC(s)`.
-* `TauCeti.NoncrossingPartition.krewerasOrderIso s` — the Kreweras complement as an order
-  isomorphism from `NC(s)` onto its order dual.
-* `TauCeti.NoncrossingPartition.iciOrderIsoIicKreweras σ` — the Kreweras complement as an order
-  isomorphism from the upper interval `[σ, 1̂]` onto the order dual of `[0̂, K(σ)]`.
+* {forward}`Finpartition.kreweras` $`P` — the Kreweras complement of a finite partition $`P` of
+  $`s`, as a partition of the bars after the positions of $`s`.
+* {forward}`TauCeti.NoncrossingPartition.kreweras` $`\pi` — the Kreweras complement as a map
+  $`\operatorname{NC}(s) \to \operatorname{NC}(s)`.
+* {forward}`TauCeti.NoncrossingPartition.krewerasOrderIso` $`s` — the Kreweras complement as an
+  order isomorphism from $`\operatorname{NC}(s)` onto its order dual.
+* {forward}`TauCeti.NoncrossingPartition.iciOrderIsoIicKreweras` $`\sigma` — the Kreweras
+  complement as an order isomorphism from the upper interval $`[\sigma, \hat{1}]` onto the order
+  dual of $`[\hat{0}, K(\sigma)]`.
 
 ## Main results
 
-* `Finpartition.mem_part_kreweras_iff` — the bars after `x` and `y` lie in a common part of
-  `K(P)` exactly when `Set.uIoc x y ∩ s` is a union of parts of `P`.
-* `Finpartition.le_kreweras_iff` — a partition `Q` of the bars is finer than `K(P)` exactly when
-  no part of `Q` crosses a part of `P` in the interlaced order.
-* `Finpartition.isNoncrossing_kreweras` — the Kreweras complement of any finite partition is
-  noncrossing.
-* `Finpartition.kreweras_antitone`, `Finpartition.kreweras_bot`, `Finpartition.kreweras_top` —
-  the complement reverses refinement and exchanges the finest and the coarsest partitions.
-* `Finpartition.IsNoncrossing.card_parts_add_card_parts_kreweras` — for a noncrossing partition
-  `P` of a nonempty set `s`, `#P.parts + #(K(P)).parts = #s + 1`.
-* `Finpartition.exists_mem_part_kreweras_notMem` — no nonempty interval of `s` other than `s` itself
-  is a union of parts of both `P` and `K(P)`.
-* `Finpartition.exists_lt_forall_mem_Ioc_of_lt_kreweras` — if a noncrossing `Q` lies strictly
-  below `K(P)`, some interval `(c, c']` of `s` is a union of parts of both `P` and `Q`.
-* `Finpartition.kreweras_comap` — the complement commutes with pulling back along a strictly
-  monotone map.
-* `TauCeti.NoncrossingPartition.isGreatest_kreweras` — `K(π)` is the largest noncrossing partition
-  of the bars complementary to `π`.
-* `TauCeti.NoncrossingPartition.kreweras_kreweras` — on `NC(n)`, `K(K(π))` is the inverse rotation
-  `(rotate n).symm π`.
-* `TauCeti.NoncrossingPartition.prod_parts_kreweras_kreweras` — products over the parts of
-  `K(K(π))` of a function of the part sizes equal those over the parts of `π`.
-* `TauCeti.NoncrossingPartition.kreweras_rotate` — the complement commutes with the rotation.
-* `TauCeti.NoncrossingPartition.kreweras_bijective`,
-  `TauCeti.NoncrossingPartition.kreweras_le_kreweras_iff` — on every `NC(s)` the complement is a
-  bijection and reverses refinement in both directions.
-* `TauCeti.NoncrossingPartition.kreweras_sup`, `TauCeti.NoncrossingPartition.kreweras_inf` — on
-  `NC(s)` the complement exchanges joins and meets.
-* `TauCeti.NoncrossingPartition.sup_eq_top_iff_eq_kreweras`,
-  `TauCeti.NoncrossingPartition.sup_kreweras_eq_top` — a noncrossing partition `σ ≤ K(π)` of
-  `Fin n` joins with `π` to `1` exactly when `σ = K(π)`.
+* {forward}`Finpartition.mem_part_kreweras_iff` — the bars after $`x` and $`y` lie in a common part
+  of $`K(P)` exactly when $`\operatorname{uIoc}(x, y) \cap s` is a union of parts of $`P`.
+* {forward}`Finpartition.le_kreweras_iff` — a partition $`Q` of the bars is finer than $`K(P)`
+  exactly when no part of $`Q` crosses a part of $`P` in the interlaced order.
+* {forward}`Finpartition.isNoncrossing_kreweras` — the Kreweras complement of any finite partition
+  is noncrossing.
+* {forward}`Finpartition.kreweras_antitone`, {forward}`Finpartition.kreweras_bot`,
+  {forward}`Finpartition.kreweras_top` — the complement reverses refinement and exchanges the finest
+  and the coarsest partitions.
+* {forward}`Finpartition.IsNoncrossing.card_parts_add_card_parts_kreweras` — for a noncrossing
+  partition $`P` of a nonempty set $`s`,
+  $`\#\operatorname{parts}(P) + \#\operatorname{parts}(K(P)) = \#s + 1`.
+* {forward}`Finpartition.exists_mem_part_kreweras_notMem` — no nonempty interval of $`s` other than
+  $`s` itself is a union of parts of both $`P` and $`K(P)`.
+* {forward}`Finpartition.exists_lt_forall_mem_Ioc_of_lt_kreweras` — if a noncrossing $`Q` lies
+  strictly below $`K(P)`, some interval $`(c, c']` of $`s` is a union of parts of both $`P` and
+  $`Q`.
+* {forward}`Finpartition.kreweras_comap` — the complement commutes with pulling back along a
+  strictly monotone map.
+* {forward}`TauCeti.NoncrossingPartition.isGreatest_kreweras` — $`K(\pi)` is the largest noncrossing
+  partition of the bars complementary to $`\pi`.
+* {forward}`TauCeti.NoncrossingPartition.kreweras_kreweras` — on $`\operatorname{NC}(n)`,
+  $`K(K(\pi))` is the inverse rotation
+  {forward_lean (ns := TauCeti.NoncrossingPartition)}`(rotate n).symm π`.
+* {forward}`TauCeti.NoncrossingPartition.prod_parts_kreweras_kreweras` — products over the parts of
+  $`K(K(\pi))` of a function of the part sizes equal those over the parts of $`\pi`.
+* {forward}`TauCeti.NoncrossingPartition.kreweras_rotate` — the complement commutes with the
+  rotation.
+* {forward}`TauCeti.NoncrossingPartition.kreweras_bijective`,
+  {forward}`TauCeti.NoncrossingPartition.kreweras_le_kreweras_iff` — on every
+  $`\operatorname{NC}(s)` the complement is a bijection and reverses refinement in both directions.
+* {forward}`TauCeti.NoncrossingPartition.kreweras_sup`,
+  {forward}`TauCeti.NoncrossingPartition.kreweras_inf` — on $`\operatorname{NC}(s)` the complement
+  exchanges joins and meets.
+* {forward}`TauCeti.NoncrossingPartition.sup_eq_top_iff_eq_kreweras`,
+  {forward}`TauCeti.NoncrossingPartition.sup_kreweras_eq_top` — a noncrossing partition
+  $`\sigma \le K(\pi)` of {forward_lean}`Fin n` joins with $`\pi` to $`1` exactly when
+  $`\sigma = K(\pi)`.
 
 ## References
 
-* G. Kreweras, *Sur les partitions non croisées d'un cycle*, Discrete Math. 1 (1972), 333–350.
-* A. Nica, R. Speicher, *Lectures on the Combinatorics of Free Probability*, Lecture 9.
+* G. Kreweras, _Sur les partitions non croisées d'un cycle_, Discrete Math. 1 (1972), 333–350.
+* A. Nica, R. Speicher, _Lectures on the Combinatorics of Free Probability_, Lecture 9.
 -/
 
 public section
@@ -109,9 +126,9 @@ namespace Finpartition
 
 variable {α : Type*} [LinearOrder α] {s : Finset α} {P Q : Finpartition s}
 
-/-- The relation on bars underlying the Kreweras complement: the bars after `x` and `y` are
-related when `Set.uIoc x y` contains both or neither of any two positions in a common part of
-`P`. -/
+/-- The relation on bars underlying the Kreweras complement: the bars after $`x` and $`y` are
+related when {name}`Set.uIoc` of $`x` and $`y` contains both or neither of any two positions in a
+common part of {lean}`P`. -/
 private def krewerasSetoid (P : Finpartition s) : Setoid α where
   r x y := ∀ a, ∀ b ∈ P.part a, a ∈ Set.uIoc x y → b ∈ Set.uIoc x y
   iseqv := by
@@ -130,28 +147,31 @@ private def krewerasSetoid (P : Finpartition s) : Setoid α where
       rw [key] at ha ⊢
       rwa [← hI, ← hJ]
 
-/-- The *Kreweras complement* `K(P)` of a finite partition `P` of a finite set `s` of positions in
-a linear order. It is a partition of the bars just after the positions of `s`, each bar labelled
-by the position before it: the bars after `x` and `y` lie in a common part when `Set.uIoc x y`
-contains both or neither of any two positions in a common part of `P`. -/
+/-- The _Kreweras complement_ $`K(P)` of a finite partition {lean}`P` of a finite set {lean}`s` of
+positions in a linear order. It is a partition of the bars just after the positions of {lean}`s`,
+each bar labelled by the position before it: the bars after $`x` and $`y` lie in a common part when
+{name}`Set.uIoc` of $`x` and $`y` contains both or neither of any two positions in a common part of
+{lean}`P`. -/
 noncomputable def kreweras (P : Finpartition s) : Finpartition s :=
   open Classical in ofSetSetoid (krewerasSetoid P) s
 
-/-- The bars after positions `x` and `y` of `s` lie in a common part of the Kreweras complement of
-`P` exactly when `Set.uIoc x y ∩ s` is a union of parts of `P`, that is, when `Set.uIoc x y`
-contains both or neither of any two positions in a common part of `P`. -/
+/-- The bars after positions {lean}`x` and {lean}`y` of {lean}`s` lie in a common part of the
+Kreweras complement of {lean}`P` exactly when {lean}`Set.uIoc x y ∩ s` is a union of parts of
+{lean}`P`, that is, when {lean}`Set.uIoc x y` contains both or neither of any two positions in a
+common part of {lean}`P`. -/
 theorem mem_part_kreweras_iff {x y : α} :
     y ∈ P.kreweras.part x ↔
       x ∈ s ∧ y ∈ s ∧ ∀ a, ∀ b ∈ P.part a, a ∈ Set.uIoc x y → b ∈ Set.uIoc x y := by
   classical
   exact mem_part_ofSetSetoid_iff_rel s
 
-/-- A partition `Q` of the bars is finer than the Kreweras complement of `P` exactly when no part
-of `Q` crosses a part of `P` in the interlaced order of positions and bars: there are no positions
-`a, b` in a common part of `P` and bars `x', y'` after `x, y` in a common part of `Q` with
-`a < x' < b < y'` or `x' < a < y' < b`, that is, with `a ≤ x < b ≤ y` or `x < a ≤ y < b`. Together
-with `isNoncrossing_kreweras`, this makes `K(P)` the largest noncrossing partition of the bars
-complementary to `P` when `P` is noncrossing (`TauCeti.NoncrossingPartition.isGreatest_kreweras`).
+/-- A partition {lean}`Q` of the bars is finer than the Kreweras complement of {lean}`P` exactly
+when no part of {lean}`Q` crosses a part of {lean}`P` in the interlaced order of positions and bars:
+there are no positions $`a, b` in a common part of {lean}`P` and bars $`x', y'` after $`x, y` in a
+common part of {lean}`Q` with $`a < x' < b < y'` or $`x' < a < y' < b`, that is, with
+$`a \le x < b \le y` or $`x < a \le y < b`. Together with {forward}`isNoncrossing_kreweras`, this
+makes $`K(P)` the largest noncrossing partition of the bars complementary to {lean}`P` when
+{lean}`P` is noncrossing ({forward}`TauCeti.NoncrossingPartition.isGreatest_kreweras`).
 -/
 theorem le_kreweras_iff :
     Q ≤ P.kreweras ↔ ∀ x, ∀ y ∈ Q.part x, ∀ a, ∀ b ∈ P.part a,
@@ -221,8 +241,9 @@ theorem kreweras_top : (⊤ : Finpartition s).kreweras = ⊥ := by
   · exact hxy.not_gt (Set.left_mem_uIoc.1
       (h y x (by rwa [part_top hy]) (Set.right_mem_uIoc.2 hxy)))
 
-/-- The Kreweras complement commutes with pulling back along a map `f` that is strictly monotone
-on `t`: relabelling the positions in an order-preserving way relabels the bars alike. -/
+/-- The Kreweras complement commutes with pulling back along a map {lean}`f` that is strictly
+monotone on {lean}`t`: relabelling the positions in an order-preserving way relabels the bars alike.
+-/
 theorem kreweras_comap {β : Type*} [LinearOrder β] {t : Finset β} {f : β → α}
     (hf : StrictMonoOn f t) (P : Finpartition (t.image f)) :
     (P.comap f).kreweras = P.kreweras.comap f := by
@@ -246,16 +267,17 @@ theorem kreweras_comap {β : Type*} [LinearOrder β] {t : Finset β} {f : β →
     obtain ⟨hbt, hb'⟩ := (mem_part_comap has).1 hb
     exact (key hbt hy).2 (H _ _ hb' ((key has hy).1 ha))
 
-/-- If the bars after positions `y < x` lie in a common part of the Kreweras complement of `P`,
-then the part of `P` through `x` lies in `(y, x]`. -/
+/-- If the bars after positions $`y < x` lie in a common part of the Kreweras complement of
+{lean}`P`, then the part of {lean}`P` through {lean}`x` lies in $`(y, x]`. -/
 private theorem lt_and_le_of_mem_part_kreweras {x y : α} (hyx : y < x)
     (h : x ∈ P.kreweras.part y) {b : α} (hb : b ∈ P.part x) : y < b ∧ b ≤ x := by
   have h := (mem_part_kreweras_iff.1 h).2.2 x b hb
   simpa [Set.uIoc_of_le hyx.le, hyx] using h
 
-/-- Let `P` be noncrossing, let `x` be the last position of its part, and let that part miss the
-first position `m` of `s`. Then the bar after `x` lies in a common part of the Kreweras complement
-with the bar just before the first position of the part of `P` through `x`. -/
+/-- Let {lean}`P` be noncrossing, let {lean}`x` be the last position of its part, and let that part
+miss the first position {lean}`m` of {lean}`s`. Then the bar after {lean}`x` lies in a common part
+of the Kreweras complement with the bar just before the first position of the part of {lean}`P`
+through {lean}`x`. -/
 private theorem IsNoncrossing.exists_lt_mem_part_kreweras (hP : P.IsNoncrossing) {x m : α}
     (hx : x ∈ s) (hxmax : ∀ b ∈ P.part x, b ≤ x) (hm : m ∈ s) (hmmin : ∀ z ∈ s, m ≤ z)
     (hmx : m ∉ P.part x) : ∃ y ∈ s, y < x ∧ x ∈ P.kreweras.part y := by
@@ -285,8 +307,8 @@ private theorem IsNoncrossing.exists_lt_mem_part_kreweras (hP : P.IsNoncrossing)
   · exact hdc.symm.trans ((hP.part_eq_part hds has hdc hpa (hdy.trans_lt hya) hac hcx').trans hpa)
   · exact ((hP.part_eq_part has hcs hpa hdc.symm hac hcx' hxd).symm.trans hpa)
 
-/-- For a noncrossing partition `P` of a nonempty finite set `s` in a linear order, `P` and its
-Kreweras complement have `#s + 1` parts in total. -/
+/-- For a noncrossing partition {lean}`P` of a nonempty finite set {lean}`s` in a linear order,
+{lean}`P` and its Kreweras complement have {lean}`#s + 1` parts in total. -/
 theorem IsNoncrossing.card_parts_add_card_parts_kreweras (hP : P.IsNoncrossing)
     (hs : s.Nonempty) : #P.parts + #P.kreweras.parts = #s + 1 := by
   classical
@@ -324,10 +346,11 @@ theorem IsNoncrossing.card_parts_add_card_parts_kreweras (hP : P.IsNoncrossing)
   rw [card_filter_forall_mem_part_le, filter_filter, filter_filter, hone] at hP'
   omega
 
-/-- Let `T` be a nonempty union of parts of `P` that is an interval of `s` but not all of `s`. Then
-`T` is not a union of parts of the Kreweras complement `K(P)`: the bar after the last position `v`
-of `T` lies in a common part of `K(P)` with the bar just before `T`, or, if `T` contains the first
-position of `s`, with the bar after the last position of `s`. -/
+/-- Let {lean}`T` be a nonempty union of parts of {lean}`P` that is an interval of {lean}`s` but not
+all of {lean}`s`. Then {lean}`T` is not a union of parts of the Kreweras complement $`K(P)`: the bar
+after the last position $`v` of {lean}`T` lies in a common part of $`K(P)` with the bar just before
+{lean}`T`, or, if {lean}`T` contains the first position of {lean}`s`, with the bar after the last
+position of {lean}`s`. -/
 theorem exists_mem_part_kreweras_notMem {T : Finset α} (hTs : T ⊆ s)
     (hconv : ∀ x ∈ T, ∀ z ∈ T, ∀ y ∈ s, x ≤ y → y ≤ z → y ∈ T) (hT : T.Nonempty)
     (hsT : ∃ c ∈ s, c ∉ T) (hP : ∀ x ∈ T, P.part x ⊆ T) :
@@ -369,9 +392,10 @@ theorem exists_mem_part_kreweras_notMem {T : Finset α} (hTs : T ⊆ s)
     exact ⟨fun ⟨hvz, _⟩ hzT => hvz.not_ge (T.le_max' z hzT),
       fun hzT => ⟨hgt z hz hzT, s.le_max' z hz⟩⟩
 
-/-- Let `Q ≤ K(P)`, and let `c < c'` lie in a part `C` of `K(P)` such that `C ∩ (c, c']` is a union
-of parts of `Q`. Then `(c, c']` is a union of parts of `P` and a union of parts of `Q`: a part of
-`K(P)` other than `C` meeting `(c, c')` lies inside it, as `K(P)` is noncrossing. -/
+/-- Let $`Q \le K(P)`, and let $`c < c'` lie in a part $`C` of $`K(P)` such that $`C \cap (c, c']`
+is a union of parts of {lean}`Q`. Then $`(c, c']` is a union of parts of {lean}`P` and a union of
+parts of {lean}`Q`: a part of $`K(P)` other than $`C` meeting $`(c, c')` lies inside it, as $`K(P)`
+is noncrossing. -/
 private theorem forall_mem_Ioc_of_mem_part_kreweras (hle : Q ≤ P.kreweras) {x c c' : α}
     (hx : x ∈ s) (hc : c ∈ P.kreweras.part x) (hc' : c' ∈ P.kreweras.part x) (hcc' : c < c')
     (hC : ∀ y ∈ P.kreweras.part x, c < y → y ≤ c' → ∀ z ∈ Q.part y, c < z ∧ z ≤ c') :
@@ -404,10 +428,10 @@ private theorem forall_mem_Ioc_of_mem_part_kreweras (hle : Q ≤ P.kreweras) {x 
   · exact haC' ((hK.part_eq_part hcs has (hxc.trans hxc'.symm) hab hca hac'
       (not_le.1 hbc)).symm.trans hxc)
 
-/-- Let `Q ≤ K(P)`, and let `E` be a part of `Q` inside a part `C` of `K(P)`, other than `C`,
-containing every position of `C` between two of its positions. Then there are `c < c'` in `C` such
-that `C ∩ (c, c']` is a union of parts of `Q`: it is `E` if `E` misses the first position of `C`,
-and `C \ E` otherwise. -/
+/-- Let $`Q \le K(P)`, and let $`E` be a part of {lean}`Q` inside a part $`C` of $`K(P)`, other than
+$`C`, containing every position of $`C` between two of its positions. Then there are $`c < c'` in
+$`C` such that $`C \cap (c, c']` is a union of parts of {lean}`Q`: it is $`E` if $`E` misses the
+first position of $`C`, and $`C \setminus E` otherwise. -/
 private theorem exists_lt_forall_mem_part_kreweras (hle : Q ≤ P.kreweras) {x e : α} (hx : x ∈ s)
     (heC : e ∈ P.kreweras.part x) (hEne : Q.part e ≠ P.kreweras.part x)
     (hEint : ∀ y ∈ Q.part e, ∀ z ∈ Q.part e, ∀ w ∈ P.kreweras.part x, y < w → w < z →
@@ -460,9 +484,10 @@ private theorem exists_lt_forall_mem_part_kreweras (hle : Q ≤ P.kreweras) {x e
     have hzE : z ∈ Q.part e := (Q.part_eq_of_mem (Q.part_mem.2 hes) hy'E) ▸ hz
     exact ⟨hcE.trans_le ((Q.part e).min'_le z hzE), (Q.part e).le_max' z hzE⟩
 
-/-- Let `Q ≤ K(P)` be noncrossing and different from `K(P)`. Then there are positions `c < c'` of
-`s` such that `(c, c']` is a union of parts of `P` and a union of parts of `Q`. They are found in a
-part `C` of `K(P)` that `Q` splits, using an interval part of the restriction of `Q` to `C`. -/
+/-- Let $`Q \le K(P)` be noncrossing and different from $`K(P)`. Then there are positions $`c < c'`
+of {lean}`s` such that $`(c, c']` is a union of parts of {lean}`P` and a union of parts of
+{lean}`Q`. They are found in a part $`C` of $`K(P)` that {lean}`Q` splits, using an interval part of
+the restriction of {lean}`Q` to $`C`. -/
 theorem exists_lt_forall_mem_Ioc_of_lt_kreweras (hQ : Q.IsNoncrossing)
     (hle : Q ≤ P.kreweras) (hne : Q ≠ P.kreweras) :
     ∃ c ∈ s, ∃ c' ∈ s, c < c' ∧
@@ -493,9 +518,9 @@ namespace TauCeti.NoncrossingPartition
 
 variable {α : Type*} [LinearOrder α] {s : Finset α}
 
-/-- The Kreweras complement as a map `NC(s) → NC(s)`: the Kreweras complement
-`Finpartition.kreweras` of a noncrossing partition of `s`, with the bars after the positions of
-`s` labelled by those positions. -/
+/-- The Kreweras complement as a map $`\operatorname{NC}(s) \to \operatorname{NC}(s)`: the Kreweras
+complement {name}`Finpartition.kreweras` of a noncrossing partition of {lean}`s`, with the bars
+after the positions of {lean}`s` labelled by those positions. -/
 noncomputable def kreweras (π : NoncrossingPartition s) : NoncrossingPartition s :=
   ⟨π.val.kreweras, π.val.isNoncrossing_kreweras⟩
 
@@ -504,43 +529,43 @@ theorem coe_kreweras (π : NoncrossingPartition s) :
     ((kreweras π : NoncrossingPartition s) : Finpartition s) = (π : Finpartition s).kreweras :=
   (rfl)
 
-/-- The Kreweras complement `K(π)` is the largest noncrossing partition of the bars
-complementary to `π`: no part of it crosses a part of `π` in the interlaced order
-`a₁ < ā₁ < a₂ < ā₂ < ⋯` of positions and bars. -/
+/-- The Kreweras complement $`K(\pi)` is the largest noncrossing partition of the bars
+complementary to {lean}`π`: no part of it crosses a part of {lean}`π` in the interlaced order
+$`a_1 < \bar{a}_1 < a_2 < \bar{a}_2 < \cdots` of positions and bars. -/
 theorem isGreatest_kreweras (π : NoncrossingPartition s) :
     IsGreatest {σ : NoncrossingPartition s | ∀ x, ∀ y ∈ σ.val.part x, ∀ a, ∀ b ∈ π.val.part a,
       ¬(a ≤ x ∧ x < b ∧ b ≤ y) ∧ ¬(x < a ∧ a ≤ y ∧ y < b)} (kreweras π) :=
   ⟨Finpartition.le_kreweras_iff.1 le_rfl, fun _ hσ => Finpartition.le_kreweras_iff.2 hσ⟩
 
-/-- The Kreweras complement reverses refinement on `NC(s)`. -/
+/-- The Kreweras complement reverses refinement on $`\operatorname{NC}(s)`. -/
 theorem kreweras_antitone : Antitone (kreweras (s := s)) :=
   fun _ _ h => Finpartition.kreweras_antitone h
 
-/-- The Kreweras complement of the bottom of `NC(s)` is its top. -/
+/-- The Kreweras complement of the bottom of $`\operatorname{NC}(s)` is its top. -/
 @[simp]
 theorem kreweras_bot : kreweras (⊥ : NoncrossingPartition s) = ⊤ :=
   Subtype.ext Finpartition.kreweras_bot
 
-/-- The Kreweras complement of the top of `NC(s)` is its bottom. -/
+/-- The Kreweras complement of the top of $`\operatorname{NC}(s)` is its bottom. -/
 @[simp]
 theorem kreweras_top : kreweras (⊤ : NoncrossingPartition s) = ⊥ :=
   Subtype.ext Finpartition.kreweras_top
 
-/-- A noncrossing partition `π` of a nonempty finite set `s` and its Kreweras complement have
-`#s + 1` parts in total. -/
+/-- A noncrossing partition {lean}`π` of a nonempty finite set {lean}`s` and its Kreweras complement
+have {lean}`#s + 1` parts in total. -/
 theorem card_parts_add_card_parts_kreweras (π : NoncrossingPartition s) (hs : s.Nonempty) :
     #(π : Finpartition s).parts + #(kreweras π : Finpartition s).parts = #s + 1 :=
   π.property.card_parts_add_card_parts_kreweras hs
 
-/-! ### The square of the Kreweras complement on `NC(n)` -/
+/-! ### The square of the Kreweras complement on $`\operatorname{NC}(n)` -/
 
 section Fin
 
 variable {n : ℕ}
 
-/-- The inverse rotation of `π` refines `K(K(π))`: two positions whose successors lie in a common
-part of `π` lie in a common part of `K(K(π))`. A chord of `K(π)` between the bars after `a < b`
-that separated them would separate the successors as well. -/
+/-- The inverse rotation of {lean}`π` refines $`K(K(\pi))`: two positions whose successors lie in a
+common part of {lean}`π` lie in a common part of $`K(K(\pi))`. A chord of $`K(\pi)` between the bars
+after $`a < b` that separated them would separate the successors as well. -/
 private theorem rotate_symm_le_kreweras_kreweras
     (π : NoncrossingPartition (univ : Finset (Fin n))) :
     (rotate n).symm π ≤ kreweras (kreweras π) := by
@@ -573,8 +598,9 @@ private theorem rotate_symm_le_kreweras_kreweras
     have := b.is_lt
     split_ifs at h <;> omega
 
-/-- The square of the Kreweras complement on `NC(n)` is the inverse rotation: the parts of
-`K(K(π))` are the parts of `π` moved along `i ↦ i - 1`, with `0` going to the last position. -/
+/-- The square of the Kreweras complement on $`\operatorname{NC}(n)` is the inverse rotation: the
+parts of $`K(K(\pi))` are the parts of {lean}`π` moved along $`i \mapsto i - 1`, with $`0` going to
+the last position. -/
 @[simp]
 theorem kreweras_kreweras (π : NoncrossingPartition (univ : Finset (Fin n))) :
     kreweras (kreweras π) = (rotate n).symm π := by
@@ -589,8 +615,8 @@ theorem kreweras_kreweras (π : NoncrossingPartition (univ : Finset (Fin n))) :
   rw [parts_rotate_symm, card_image_of_injective _ (map_injective _)]
   omega
 
-/-- Products over the parts of `K(K(π))` of a function of the part sizes are the products over the
-parts of `π`: `K(K(π))` is a rotation of `π`. -/
+/-- Products over the parts of $`K(K(\pi))` of a function of the part sizes are the products over
+the parts of {lean}`π`: $`K(K(\pi))` is a rotation of {lean}`π`. -/
 theorem prod_parts_kreweras_kreweras {M : Type*} [CommMonoid M]
     (π : NoncrossingPartition (univ : Finset (Fin n))) (h : ℕ → M) :
     ∏ B ∈ (kreweras (kreweras π)).val.parts, h #B = ∏ B ∈ π.val.parts, h #B := by
@@ -598,21 +624,21 @@ theorem prod_parts_kreweras_kreweras {M : Type*} [CommMonoid M]
     prod_image fun B _ C _ hBC => Finset.map_injective _ hBC]
   simp_rw [card_map]
 
-/-- The Kreweras complement commutes with the rotation of `NC(n)`. -/
+/-- The Kreweras complement commutes with the rotation of $`\operatorname{NC}(n)`. -/
 theorem kreweras_rotate (π : NoncrossingPartition (univ : Finset (Fin n))) :
     kreweras (rotate n π) = rotate n (kreweras π) := by
   have h := kreweras_kreweras (kreweras (rotate n π))
   rw [kreweras_kreweras (rotate n π), OrderIso.symm_apply_apply] at h
   rw [h, OrderIso.apply_symm_apply]
 
-/-- On `NC(n)` the Kreweras complement reverses refinement in both directions; this is
-transported to `NC(s)` in `kreweras_le_kreweras_iff`. -/
+/-- On $`\operatorname{NC}(n)` the Kreweras complement reverses refinement in both directions; this
+is transported to $`\operatorname{NC}(s)` in {forward}`kreweras_le_kreweras_iff`. -/
 private theorem kreweras_le_kreweras_iff_fin {π σ : NoncrossingPartition (univ : Finset (Fin n))} :
     kreweras π ≤ kreweras σ ↔ σ ≤ π :=
   ⟨fun h => by simpa using kreweras_antitone h, fun h => kreweras_antitone h⟩
 
-/-- On `NC(n)` every noncrossing partition `σ` is the Kreweras complement of
-`rotate n (K(σ))`. -/
+/-- On $`\operatorname{NC}(n)` every noncrossing partition $`\sigma` is the Kreweras complement of
+$`\operatorname{rotate}(n, K(\sigma))`. -/
 private theorem kreweras_surjective_fin :
     Function.Surjective (kreweras : NoncrossingPartition (univ : Finset (Fin n)) → _) :=
   fun σ => ⟨rotate n (kreweras σ), by
@@ -620,14 +646,16 @@ private theorem kreweras_surjective_fin :
 
 end Fin
 
-/-! ### The Kreweras complement as an anti-automorphism of `NC(s)`
+/-! ### The Kreweras complement as an anti-automorphism of $`\operatorname{NC}(s)`
 
-The positions of a finite set `s` are the image of `Fin #s` under a strictly monotone map, along
-which `NC(s)` is identified with `NC(#s)` (`TauCeti.NoncrossingPartition.comapOrderIso`) compatibly
-with the Kreweras complement. So the results proved on `NC(n)` through the rotation hold on every
-`NC(s)`. -/
+The positions of a finite set $`s` are the image of {forward_lean}`Fin #s` under a strictly monotone
+map, along which $`\operatorname{NC}(s)` is identified with $`\operatorname{NC}(\#s)`
+({name}`TauCeti.NoncrossingPartition.comapOrderIso`) compatibly with the Kreweras complement. So the
+results proved on $`\operatorname{NC}(n)` through the rotation hold on every
+$`\operatorname{NC}(s)`. -/
 
-/-- The finite set `s` of positions is the image of `Fin #s` under a strictly monotone map. -/
+/-- The finite set {lean}`s` of positions is the image of {lean}`Fin #s` under a strictly monotone
+map. -/
 private theorem exists_strictMono_image_univ_eq (s : Finset α) :
     ∃ (k : ℕ) (f : Fin k → α), StrictMono f ∧ univ.image f = s :=
   ⟨#s, s.orderEmbOfFin rfl, (s.orderEmbOfFin rfl).strictMono, s.image_orderEmbOfFin_univ rfl⟩
@@ -639,7 +667,7 @@ theorem comap_kreweras {β : Type*} [LinearOrder β] {t : Finset β} {f : β →
     comap hf.monotoneOn (kreweras π) = kreweras (comap hf.monotoneOn π) :=
   Subtype.ext <| by simp only [coe_comap, coe_kreweras, Finpartition.kreweras_comap hf]
 
-/-- The Kreweras complement on `NC(s)` reverses refinement in both directions. -/
+/-- The Kreweras complement on $`\operatorname{NC}(s)` reverses refinement in both directions. -/
 @[simp]
 theorem kreweras_le_kreweras_iff {π σ : NoncrossingPartition s} :
     kreweras π ≤ kreweras σ ↔ σ ≤ π := by
@@ -649,7 +677,7 @@ theorem kreweras_le_kreweras_iff {π σ : NoncrossingPartition s} :
     comap_kreweras hf', comap_kreweras hf']
   exact kreweras_le_kreweras_iff_fin
 
-/-- The Kreweras complement is a bijection of `NC(s)`. -/
+/-- The Kreweras complement is a bijection of $`\operatorname{NC}(s)`. -/
 theorem kreweras_bijective : Function.Bijective (kreweras : NoncrossingPartition s → _) := by
   refine ⟨fun _ _ h => le_antisymm (kreweras_le_kreweras_iff.1 h.ge)
     (kreweras_le_kreweras_iff.1 h.le), ?_⟩
@@ -660,54 +688,55 @@ theorem kreweras_bijective : Function.Bijective (kreweras : NoncrossingPartition
   refine ⟨(comapOrderIso hf').symm ρ, (comapOrderIso hf').injective ?_⟩
   rw [comapOrderIso_apply, comap_kreweras hf', comap_comapOrderIso_symm_apply, hρ]
 
-/-- The Kreweras complement on `NC(s)` is injective. -/
+/-- The Kreweras complement on $`\operatorname{NC}(s)` is injective. -/
 @[simp]
 theorem kreweras_inj {π σ : NoncrossingPartition s} : kreweras π = kreweras σ ↔ π = σ :=
   kreweras_bijective.1.eq_iff
 
 variable (s) in
-/-- The Kreweras complement as an order isomorphism from `NC(s)` onto its order dual, so an order
-anti-automorphism of `NC(s)`. -/
+/-- The Kreweras complement as an order isomorphism from $`\operatorname{NC}(s)` onto its order
+dual, so an order anti-automorphism of $`\operatorname{NC}(s)`. -/
 noncomputable def krewerasOrderIso : NoncrossingPartition s ≃o (NoncrossingPartition s)ᵒᵈ :=
   OrderIso.ofSurjective
     (OrderEmbedding.ofMapLEIff (fun π => OrderDual.toDual (kreweras π)) fun _ _ =>
       kreweras_le_kreweras_iff)
     fun σ => (kreweras_bijective.2 (OrderDual.ofDual σ)).imp fun _ h => congrArg OrderDual.toDual h
 
-/-- The order isomorphism `krewerasOrderIso s` sends `π` to its Kreweras complement. -/
+/-- The order isomorphism {lean}`krewerasOrderIso s` sends {lean}`π` to its Kreweras complement. -/
 @[simp]
 theorem krewerasOrderIso_apply (π : NoncrossingPartition s) :
     krewerasOrderIso s π = OrderDual.toDual (kreweras π) :=
   (rfl)
 
-/-- The Kreweras complement of the preimage of `σ` under `krewerasOrderIso s` is `σ`. -/
+/-- The Kreweras complement of the preimage of {lean}`σ` under {lean}`krewerasOrderIso s` is
+{lean}`σ`. -/
 @[simp]
 theorem kreweras_krewerasOrderIso_symm_apply (σ : (NoncrossingPartition s)ᵒᵈ) :
     kreweras ((krewerasOrderIso s).symm σ) = OrderDual.ofDual σ :=
   congrArg OrderDual.ofDual ((krewerasOrderIso s).apply_symm_apply σ)
 
-/-- On `NC(n)` the inverse of `krewerasOrderIso` sends `σ` to the rotation of its Kreweras
-complement. -/
+/-- On $`\operatorname{NC}(n)` the inverse of {name}`krewerasOrderIso` sends {lean}`σ` to the
+rotation of its Kreweras complement. -/
 theorem krewerasOrderIso_symm_apply {n : ℕ}
     (σ : (NoncrossingPartition (univ : Finset (Fin n)))ᵒᵈ) :
     (krewerasOrderIso _).symm σ = rotate n (kreweras (OrderDual.ofDual σ)) := by
   rw [OrderIso.symm_apply_eq, krewerasOrderIso_apply, kreweras_rotate, kreweras_kreweras,
     OrderIso.apply_symm_apply, OrderDual.toDual_ofDual]
 
-/-- The Kreweras complement on `NC(s)` turns joins into meets. -/
+/-- The Kreweras complement on $`\operatorname{NC}(s)` turns joins into meets. -/
 @[simp]
 theorem kreweras_sup (π σ : NoncrossingPartition s) :
     kreweras (π ⊔ σ) = kreweras π ⊓ kreweras σ :=
   congrArg OrderDual.ofDual ((krewerasOrderIso s).map_sup π σ)
 
-/-- The Kreweras complement on `NC(s)` turns meets into joins. -/
+/-- The Kreweras complement on $`\operatorname{NC}(s)` turns meets into joins. -/
 @[simp]
 theorem kreweras_inf (π σ : NoncrossingPartition s) :
     kreweras (π ⊓ σ) = kreweras π ⊔ kreweras σ :=
   congrArg OrderDual.ofDual ((krewerasOrderIso s).map_inf π σ)
 
-/-- The Kreweras complement maps the upper interval `[σ, 1̂]` of `NC(s)` onto the lower interval
-`[0̂, K(σ)]`, reversing the order. -/
+/-- The Kreweras complement maps the upper interval $`[\sigma, \hat{1}]` of $`\operatorname{NC}(s)`
+onto the lower interval $`[\hat{0}, K(\sigma)]`, reversing the order. -/
 noncomputable def iciOrderIsoIicKreweras (σ : NoncrossingPartition s) :
     Set.Ici σ ≃o (Set.Iic (kreweras σ))ᵒᵈ :=
   -- The upper interval of `K(σ)` in the order dual is the order dual of its lower interval.
@@ -728,9 +757,10 @@ section Fin
 
 variable {n : ℕ}
 
-/-- No two distinct positions lie in a common part both of `K(π)` and of the inverse rotation of
-`π`: if the bars after `x < y` lie in a common part of `K(π)`, then the part of `π` through the
-position after `x` stays in `(x, y]`, so it does not contain the position after `y`. -/
+/-- No two distinct positions lie in a common part both of $`K(\pi)` and of the inverse rotation of
+{lean}`π`: if the bars after $`x < y` lie in a common part of $`K(\pi)`, then the part of {lean}`π`
+through the position after {lean}`x` stays in $`(x, y]`, so it does not contain the position after
+{lean}`y`. -/
 private theorem eq_of_mem_part_kreweras_of_mem_part_rotate_symm
     (π : NoncrossingPartition (univ : Finset (Fin n))) {x y : Fin n}
     (hK : y ∈ π.val.kreweras.part x) (hR : y ∈ ((rotate n).symm π).val.part x) : y = x := by
@@ -757,8 +787,8 @@ private theorem eq_of_mem_part_kreweras_of_mem_part_rotate_symm
   · rfl
   · exact (key hxy (Finpartition.mem_part_comm.1 hK) (Finpartition.mem_part_comm.1 hR)).elim
 
-/-- The Kreweras complement of `π` and the inverse rotation of `π` have no common part with two
-positions. -/
+/-- The Kreweras complement of {lean}`π` and the inverse rotation of {lean}`π` have no common part
+with two positions. -/
 private theorem kreweras_inf_rotate_symm_eq_bot
     (π : NoncrossingPartition (univ : Finset (Fin n))) :
     kreweras π ⊓ (rotate n).symm π = ⊥ := by
@@ -769,10 +799,10 @@ private theorem kreweras_inf_rotate_symm_eq_bot
   exact eq_of_mem_part_kreweras_of_mem_part_rotate_symm π
     (Finpartition.part_mono inf_le_left x hy) (Finpartition.part_mono inf_le_right x hy)
 
-/-- Let `m < t` be positions in a common part of `ρ` such that `[m, t)` is a union of parts of `π`.
-Then the positions `x ≠ y` before `m` and before `t` lie in a common part both of `K(π)` and of the
-inverse rotation of `ρ`: the positions strictly between the bars after `x` and after `y` are those
-of `[m, t)`, or of its complement if `m = 0`. -/
+/-- Let $`m < t` be positions in a common part of {lean}`ρ` such that $`[m, t)` is a union of parts
+of {lean}`π`. Then the positions $`x \ne y` before {lean}`m` and before {lean}`t` lie in a common
+part both of $`K(\pi)` and of the inverse rotation of {lean}`ρ`: the positions strictly between the
+bars after $`x` and after $`y` are those of $`[m, t)`, or of its complement if $`m = 0`. -/
 private theorem exists_ne_mem_part_kreweras_mem_part_rotate_symm_of_forall
     {π ρ : NoncrossingPartition (univ : Finset (Fin n))} {m t : Fin n} (hmt : m < t)
     (hρ : t ∈ ρ.val.part m) (hint : ∀ a b, b ∈ π.val.part a → m ≤ a → a < t → m ≤ b ∧ b < t) :
@@ -808,11 +838,11 @@ private theorem exists_ne_mem_part_kreweras_mem_part_rotate_symm_of_forall
     · exact hint a b hb ha.1 ha.2
   · rwa [mem_part_rotate_symm, hxm, hyt]
 
-/-- If `π < ρ` in `NC(n)`, then two distinct positions lie in a common part both of `K(π)` and of
-the inverse rotation of `ρ`. Let `B` be a part of `π` inside a part `C` of `ρ` that misses the
-last position of `C`, let `m` and `M` be the first and the last position of `B`, and let `t` be
-the first position of `C` after `M`. Then `[m, t)` is a union of parts of `π`, and `m`, `t` lie in
-`C`. -/
+/-- If $`\pi < \rho` in $`\operatorname{NC}(n)`, then two distinct positions lie in a common part
+both of $`K(\pi)` and of the inverse rotation of {lean}`ρ`. Let $`B` be a part of {lean}`π` inside a
+part $`C` of {lean}`ρ` that misses the last position of $`C`, let $`m` and $`M` be the first and the
+last position of $`B`, and let $`t` be the first position of $`C` after $`M`. Then $`[m, t)` is a
+union of parts of {lean}`π`, and $`m`, $`t` lie in $`C`. -/
 private theorem exists_ne_mem_part_kreweras_mem_part_rotate_symm
     {π ρ : NoncrossingPartition (univ : Finset (Fin n))} (hπρ : π ≤ ρ) (hne : π ≠ ρ) :
     ∃ x y, x ≠ y ∧ y ∈ π.val.kreweras.part x ∧ y ∈ ((rotate n).symm ρ).val.part x := by
@@ -854,8 +884,8 @@ private theorem exists_ne_mem_part_kreweras_mem_part_rotate_symm
         (fun z hz => min'_le _ _ (hme ▸ hz)) (fun z hz => le_max' _ _ (hme ▸ hz))
         (by rw [hmc]; exact htC) hMt (fun z hz h => min'_le _ _ (mem_filter.2 ⟨hmc ▸ hz, h⟩)) hb
 
-/-- A noncrossing partition `σ` finer than the Kreweras complement `K(π)` joins with `π` to the
-partition into one part exactly when it is `K(π)` itself. -/
+/-- A noncrossing partition {lean}`σ` finer than the Kreweras complement $`K(\pi)` joins with
+{lean}`π` to the partition into one part exactly when it is $`K(\pi)` itself. -/
 theorem sup_eq_top_iff_eq_kreweras {π σ : NoncrossingPartition (univ : Finset (Fin n))}
     (hσ : σ ≤ kreweras π) : π ⊔ σ = ⊤ ↔ σ = kreweras π := by
   obtain ⟨ρ, rfl⟩ := kreweras_bijective.2 σ

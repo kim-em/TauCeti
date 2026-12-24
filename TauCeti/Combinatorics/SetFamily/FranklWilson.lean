@@ -25,6 +25,9 @@ import Mathlib.LinearAlgebra.Dimension.Finite
 import Mathlib.LinearAlgebra.FreeModule.StrongRankCondition
 import Mathlib.RingTheory.Finiteness.Basic
 import TauCeti.LinearAlgebra.LinearIndependent.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Frankl–Wilson and Alon–Babai–Suzuki inequalities
@@ -32,34 +35,36 @@ import TauCeti.LinearAlgebra.LinearIndependent.Lemmas
 This file develops the multilinear-polynomial method for finite set systems and proves the main
 intersection bounds of Frankl and Wilson, Alon, Babai, and Suzuki, and Ray-Chaudhuri and Wilson.
 
-Over a commutative ring `R`, a function `Finset α → R` is multilinear of degree at most `d` if it
-lies in the span of the subset-inclusion indicators `B ↦ if I ⊆ B then 1 else 0` for `#I ≤ d`.
-There are `∑ i ≤ d, C(n, i)` such monomials on an `n`-element ground set, and for any `A`, the
-map `B ↦ #(A ∩ B)` is multilinear of degree at most `1`, so polynomial combinations in `#(A ∩ B)` of
-degree at most `s` live in a submodule of rank at most `∑ i ≤ s, C(n, i)`.
+Over a commutative ring $`R`, a function {forward_lean}`Finset α → R` is multilinear of degree at
+most $`d` if it lies in the span of the subset-inclusion indicators
+$`B \mapsto \text{if } I \subseteq B \text{ then } 1 \text{ else } 0` for $`\#I \le d`. There are
+$`\sum_{i \le d} C(n, i)` such monomials on an $`n`-element ground set, and for any $`A`, the map
+$`B \mapsto \#(A \cap B)` is multilinear of degree at most $`1`, so polynomial combinations in
+$`\#(A \cap B)` of degree at most $`s` live in a submodule of rank at most
+$`\sum_{i \le s} C(n, i)`.
 
 ## Main results
 
-* `Finset.card_le_sum_choose_of_isIntersectingOf`: the nonuniform Frankl–Wilson inequality, bounding
-  an `L`-intersecting family with `#L = s` by `∑ i ≤ s, C(n, i)`.
-* `Finset.card_le_sum_choose_of_card_mem`: the Alon–Babai–Suzuki inequality for families whose
-  member sizes lie in `K` (with `#L < k + #K` for all `k ∈ K`) and whose pairwise intersections lie
-  in `L`.
-* `Finset.card_le_choose_of_card_eq`: the Ray-Chaudhuri–Wilson inequality for uniform families of
-  `k`-element sets with `#L ≤ k`.
-* `Finset.card_le_sum_choose_of_natCast_card_notMem`: the Frankl–Wilson inequality over an
-  arbitrary integral domain `R` (in particular `ZMod p` for a prime `p`), when member sizes avoid
-  `L ⊆ R` and distinct pairwise intersections lie in `L`.
-* `Finset.card_le_sum_choose_of_inter_ne`: the forbidden-intersection bound for `(2p - 1)`-element
-  subsets avoiding intersection size `p - 1`, for a prime `p`.
+* {forward}`Finset.card_le_sum_choose_of_isIntersectingOf`: the nonuniform Frankl–Wilson inequality,
+  bounding an $`L`-intersecting family with $`\#L = s` by $`\sum_{i \le s} C(n, i)`.
+* {forward}`Finset.card_le_sum_choose_of_card_mem`: the Alon–Babai–Suzuki inequality for families
+  whose member sizes lie in $`K` (with $`\#L < k + \#K` for all $`k \in K`) and whose pairwise
+  intersections lie in $`L`.
+* {forward}`Finset.card_le_choose_of_card_eq`: the Ray-Chaudhuri–Wilson inequality for uniform
+  families of $`k`-element sets with $`\#L \le k`.
+* {forward}`Finset.card_le_sum_choose_of_natCast_card_notMem`: the Frankl–Wilson inequality over an
+  arbitrary integral domain $`R` (in particular {forward_lean}`ZMod p` for a prime $`p`), when
+  member sizes avoid $`L \subseteq R` and distinct pairwise intersections lie in $`L`.
+* {forward}`Finset.card_le_sum_choose_of_inter_ne`: the forbidden-intersection bound for
+  $`(2p - 1)`-element subsets avoiding intersection size $`p - 1`, for a prime $`p`.
 
 ## References
 
 * N. Alon, L. Babai, and H. Suzuki, *Multilinear polynomials and Frankl–Ray-Chaudhuri–Wilson type
   intersection theorems*, J. Combin. Theory Ser. A 58 (1991), 165–180 (Theorems 1.1, 1.3, 1.4, 3.1).
-* P. Frankl and R. M. Wilson, *Intersection theorems with geometric consequences*, Combinatorica 1
+* P. Frankl and R. M. Wilson, _Intersection theorems with geometric consequences_, Combinatorica 1
   (1981), 357–368.
-* D. K. Ray-Chaudhuri and R. M. Wilson, *On t-designs*, Osaka J. Math. 12 (1975), 737–744.
+* D. K. Ray-Chaudhuri and R. M. Wilson, _On t-designs_, Osaka J. Math. 12 (1975), 737–744.
 * J. Matoušek, *Thirty-three Miniatures: Mathematical and Algorithmic Applications of Linear
   Algebra*, AMS, 2010 (Miniature 17).
 -/
@@ -232,9 +237,9 @@ private lemma fwPoly_mem_multilinearSubmodule (L : Finset ℕ) (A : Finset α) :
   exact multilinearSubmodule_mono (card_filter_le L _)
     (prod_mem_multilinearSubmodule _ _ fun l _ ↦ card_inter_sub_mem_multilinearSubmodule A _)
 
-/-- **The nonuniform Frankl–Wilson inequality.** If any two distinct members of a family `F` of
-subsets of an `n`-element set meet in a number of elements belonging to `L`, then
-`#F ≤ ∑ i ≤ #L, C(n, i)`. -/
+/-- *The nonuniform Frankl–Wilson inequality.* If any two distinct members of a family {lean}`F` of
+subsets of an $`n`-element set meet in a number of elements belonging to {lean}`L`, then
+$`\#F \le \sum_{i \le \#L} C(n, i)`. -/
 theorem card_le_sum_choose_of_isIntersectingOf (F : Finset (Finset α)) (L : Finset ℕ)
     (h : Set.IsIntersectingOf (L : Set ℕ) (F : Set (Finset α))) :
     #F ≤ ∑ i ∈ range (#L + 1), (Fintype.card α).choose i := by
@@ -287,10 +292,11 @@ private lemma linearIndependent_fwPoly_elim_abs {F : Finset (Finset α)} {K L : 
   · exact hF A
   · exact hJ I
 
-/-- **The Alon–Babai–Suzuki theorem.** Let `K` and `L` be finite sets of natural numbers such that
-`#L < k + #K` for all `k ∈ K`. If every member of a family `F` of subsets of an `n`-element set has
-size in `K` and any two distinct members meet in a number of elements in `L`, then
-`#F ≤ ∑ j ∈ Ico (#L + 1 - #K) (#L + 1), C(n, j)`. -/
+/-- *The Alon–Babai–Suzuki theorem.* Let {lean}`K` and {lean}`L` be finite sets of natural numbers
+such that {forward_lean}`#L < k + #K` for all $`k \in K`. If every member of a family {lean}`F` of
+subsets of an $`n`-element set has size in {lean}`K` and any two distinct members meet in a number
+of elements in {lean}`L`, then
+$`\#F \le \sum_{j \in \operatorname{Ico}(\#L + 1 - \#K, \#L + 1)} C(n, j)`. -/
 theorem card_le_sum_choose_of_card_mem (F : Finset (Finset α)) (K L : Finset ℕ)
     (hK : ∀ A ∈ F, #A ∈ K) (hKL : ∀ k ∈ K, #L < k + #K)
     (h : Set.IsIntersectingOf (L : Set ℕ) (F : Set (Finset α))) :
@@ -335,8 +341,9 @@ theorem card_le_sum_choose_of_card_mem (F : Finset (Finset α)) (K L : Finset �
   rw [hsub]
   omega
 
-/-- **The Ray-Chaudhuri–Wilson theorem.** A uniform family `F` of `k`-element subsets of an
-`n`-element set that is `L`-intersecting with `#L ≤ k` has at most `C(n, #L)` members. -/
+/-- *The Ray-Chaudhuri–Wilson theorem.* A uniform family {lean}`F` of {lean}`k`-element subsets of
+an $`n`-element set that is {lean}`L`-intersecting with {lean}`#L ≤ k` has at most $`C(n, \#L)`
+members. -/
 theorem card_le_choose_of_card_eq (F : Finset (Finset α)) (L : Finset ℕ) {k : ℕ}
     (hk : ∀ A ∈ F, #A = k) (hLk : #L ≤ k)
     (h : Set.IsIntersectingOf (L : Set ℕ) (F : Set (Finset α))) :
@@ -345,9 +352,10 @@ theorem card_le_choose_of_card_eq (F : Finset (Finset α)) (L : Finset ℕ) {k :
     (fun k' hk' ↦ by simp only [mem_singleton.mp hk', card_singleton]; omega) h
   simpa [Nat.Ico_succ_singleton] using hmem
 
-/-- **The modular Frankl–Wilson inequality** over an integral domain `R` (in particular `ZMod p` for
-a prime `p`). If no member of `F` has size lying in `L ⊆ R` and every two distinct members meet in
-a number of elements whose cast to `R` lies in `L`, then `#F ≤ ∑ i ≤ #L, C(n, i)`. -/
+/-- *The modular Frankl–Wilson inequality* over an integral domain {lean}`R` (in particular
+{forward_lean}`ZMod p` for a prime $`p`). If no member of {lean}`F` has size lying in
+$`L \subseteq R` and every two distinct members meet in a number of elements whose cast to {lean}`R`
+lies in {lean}`L`, then $`\#F \le \sum_{i \le \#L} C(n, i)`. -/
 theorem card_le_sum_choose_of_natCast_card_notMem (F : Finset (Finset α))
     {R : Type*} [CommRing R] [IsDomain R] (L : Finset R)
     (hsize : ∀ A ∈ F, ((#A : ℕ) : R) ∉ L)
@@ -369,9 +377,9 @@ theorem card_le_sum_choose_of_natCast_card_notMem (F : Finset (Finset α))
   exact card_le_sum_choose_of_linearIndependent (v := f)
     (fun A ↦ prod_card_inter_sub_mem_multilinearSubmodule A.val L) hli
 
-/-- **A forbidden-intersection bound.** For a prime `p`, if every member of a family `F` of subsets
-of an `n`-element set has `2p - 1` elements and no two distinct members meet in `p - 1` elements,
-then `#F ≤ ∑ i < p, C(n, i)`. -/
+/-- *A forbidden-intersection bound.* For a prime {lean}`p`, if every member of a family {lean}`F`
+of subsets of an $`n`-element set has $`2p - 1` elements and no two distinct members meet in
+$`p - 1` elements, then $`\#F \le \sum_{i < p} C(n, i)`. -/
 theorem card_le_sum_choose_of_inter_ne (F : Finset (Finset α)) {p : ℕ} (hp : p.Prime)
     (hsize : ∀ A ∈ F, #A = 2 * p - 1)
     (hinter : ∀ A ∈ F, ∀ B ∈ F, A ≠ B → #(A ∩ B) ≠ p - 1) :

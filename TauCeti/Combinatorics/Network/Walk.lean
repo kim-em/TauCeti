@@ -14,98 +14,108 @@ public import Mathlib.Data.List.Nodup
 public import TauCeti.Combinatorics.Network.Basic
 public import TauCeti.Combinatorics.Quiver.Prefunctor
 public import TauCeti.Combinatorics.Quiver.Vertices
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Directed walks along an explicit arrow family
 
-A directed walk along an arrow family `Q : V → V → Type*` is a Mathlib `Quiver.Path` for the
-quiver whose arrows from `v` to `w` are the terms of `Q v w`. The quiver is supplied explicitly,
-as `@Quiver.Path V ⟨Q⟩ s t`, so that several arrow families on one vertex type, such as a network
-and its residual network, have their own walks without competing `Quiver` instances.
-`TauCeti.ArrowWalk Q s t` abbreviates this type, and the abbreviations in its namespace expose the
-Mathlib path operations through dot notation.
+A directed walk along an arrow family {forward_lean}`(Q : V → V → Type _)` is a Mathlib
+{name}`Quiver.Path` for the quiver whose arrows from $`v` to $`w` are the terms of $`Q(v, w)`. The
+quiver is supplied explicitly, as {forward_lean}`@Quiver.Path V ⟨Q⟩ s t`, so that several arrow
+families on one vertex type, such as a network and its residual network, have their own walks
+without competing {name}`Quiver` instances. {forward_lean}`TauCeti.ArrowWalk Q s t` abbreviates this
+type, and the abbreviations in its namespace expose the Mathlib path operations through dot
+notation.
 
-A walk records the identities of the arrows it traverses, which `TauCeti.ArrowWalk.arrows` lists
-in order with repetitions. A directed *path* repeats no vertex, and a directed *cycle* is a closed
-walk of positive length that repeats no vertex other than its common endpoints. Since the target
-of each traversed arrow is a later vertex of the walk, neither repeats an arrow; this is what
-bounds the value a path or cycle places on a single arrow in flow augmentation. Every walk
-contains a path between the same endpoints that uses only arrows of the walk, and every closed
-walk of positive length contains a cycle at the same vertex that uses only arrows of the walk.
-The *bottleneck* of a walk for capacities `c` is the least capacity of an arrow it traverses, and
-a vertex is *positively reachable* from another when some walk joins them along arrows of positive
+A walk records the identities of the arrows it traverses, which {forward}`TauCeti.ArrowWalk.arrows`
+lists in order with repetitions. A directed _path_ repeats no vertex, and a directed _cycle_ is a
+closed walk of positive length that repeats no vertex other than its common endpoints. Since the
+target of each traversed arrow is a later vertex of the walk, neither repeats an arrow; this is what
+bounds the value a path or cycle places on a single arrow in flow augmentation. Every walk contains
+a path between the same endpoints that uses only arrows of the walk, and every closed walk of
+positive length contains a cycle at the same vertex that uses only arrows of the walk. The
+_bottleneck_ of a walk for capacities $`c` is the least capacity of an arrow it traverses, and a
+vertex is _positively reachable_ from another when some walk joins them along arrows of positive
 capacity; for residual capacities these are augmenting walks.
 
 ## Main definitions
 
-* `TauCeti.ArrowWalk Q s t`: directed walks from `s` to `t` along the arrow family `Q`.
-* `TauCeti.ArrowWalk.arrows`: the arrows traversed by a walk, in order.
-* `TauCeti.ArrowWalk.IsPath` and `TauCeti.ArrowWalk.IsCycle`: directed paths and cycles.
-* `TauCeti.ArrowWalk.extractPath`: a simple path extracted from a walk without introducing arrows
-  or vertices.
-* `TauCeti.Assignment.IsAcyclic`: arrow assignments whose positive support contains no directed
-  cycle.
-* `TauCeti.ArrowWalk.bottleneck`: the least capacity along a walk that traverses an arrow.
-* `TauCeti.PositiveReachable c s t`: some walk from `s` to `t` traverses only arrows of positive
-  capacity for `c`.
-* `TauCeti.PositiveHom c`: the arrow family of the arrows of positive capacity, with its
-  inclusion `TauCeti.PositiveHom.incl c` into `Q`.
-* `TauCeti.ReachableWithout F s t`: some walk from `s` to `t` traverses no arrow of the set `F`
-  of arrows, so `t` stays reachable from `s` after deleting the arrows of `F`.
-* `TauCeti.WithoutHom F`: the arrow family of the arrows outside `F`, with its inclusion
-  `TauCeti.WithoutHom.incl F` into `Q`.
-* `TauCeti.ReachableAvoiding Q X s t`: some walk from `s` to `t` visits no vertex of `X`, so `t`
-  stays reachable from `s` after deleting the vertices of `X`.
-* `TauCeti.ArrowWalk.InternallyDisjoint`: two walks from `s` to `t` sharing no vertex other than
-  `s` and `t`.
+* {forward_lean}`TauCeti.ArrowWalk Q s t`: directed walks from $`s` to $`t` along the arrow family
+  $`Q`.
+* {forward}`TauCeti.ArrowWalk.arrows`: the arrows traversed by a walk, in order.
+* {forward}`TauCeti.ArrowWalk.IsPath` and {forward}`TauCeti.ArrowWalk.IsCycle`: directed paths and
+  cycles.
+* {forward}`TauCeti.ArrowWalk.extractPath`: a simple path extracted from a walk without introducing
+  arrows or vertices.
+* {forward}`TauCeti.Assignment.IsAcyclic`: arrow assignments whose positive support contains no
+  directed cycle.
+* {forward}`TauCeti.ArrowWalk.bottleneck`: the least capacity along a walk that traverses an arrow.
+* {forward}`TauCeti.PositiveReachable` applied to $`c`, $`s` and $`t`: some walk from $`s` to $`t`
+  traverses only arrows of positive capacity for $`c`.
+* {forward}`TauCeti.PositiveHom` of $`c`: the arrow family of the arrows of positive capacity, with
+  its inclusion {forward}`TauCeti.PositiveHom.incl` of $`c` into $`Q`.
+* {forward_lean}`TauCeti.ReachableWithout F s t`: some walk from $`s` to $`t` traverses no arrow of
+  the set $`F` of arrows, so $`t` stays reachable from $`s` after deleting the arrows of $`F`.
+* {forward_lean}`TauCeti.WithoutHom F`: the arrow family of the arrows outside $`F`, with its
+  inclusion {forward_lean}`TauCeti.WithoutHom.incl F` into $`Q`.
+* {forward_lean}`TauCeti.ReachableAvoiding Q X s t`: some walk from $`s` to $`t` visits no vertex of
+  $`X`, so $`t` stays reachable from $`s` after deleting the vertices of $`X`.
+* {forward}`TauCeti.ArrowWalk.InternallyDisjoint`: two walks from $`s` to $`t` sharing no vertex
+  other than $`s` and $`t`.
 
 ## Main results
 
-* `TauCeti.ArrowWalk.map_target_arrows`: the targets of the traversed arrows are the vertices of
-  the walk after its first.
-* `TauCeti.ArrowWalk.exists_vertices_eq_of_isChain`: together with the converse
-  `Quiver.Path.isChain_vertices`, the vertex sequences of walks are the lists of vertices in which
-  consecutive vertices are joined by an arrow; `TauCeti.ArrowWalk.vertices_injective` shows that
-  they determine the walk when at most one arrow runs from any vertex to any other.
-* `TauCeti.ArrowWalk.eq_of_forall_mem_arrows_mem`: if no arrow of a set `T` ends at `s` and at
-  most one arrow of `T` ends at each vertex, then a walk from `s` along `T` is determined by its
-  end.
-* `TauCeti.ArrowWalk.IsPath.nodup_arrows` and `TauCeti.ArrowWalk.IsCycle.nodup_arrows`: paths and
-  cycles traverse every arrow at most once.
-* `TauCeti.ArrowWalk.IsPath.length_lt_card`: a path on finitely many vertices has fewer arrows
-  than there are vertices.
-* `TauCeti.ArrowWalk.exists_isPath_arrows_subset`: every walk contains a path with the same
+* {forward}`TauCeti.ArrowWalk.map_target_arrows`: the targets of the traversed arrows are the
+  vertices of the walk after its first.
+* {forward}`TauCeti.ArrowWalk.exists_vertices_eq_of_isChain`: together with the converse
+  {name}`Quiver.Path.isChain_vertices`, the vertex sequences of walks are the lists of vertices in
+  which consecutive vertices are joined by an arrow; {forward}`TauCeti.ArrowWalk.vertices_injective`
+  shows that they determine the walk when at most one arrow runs from any vertex to any other.
+* {forward}`TauCeti.ArrowWalk.eq_of_forall_mem_arrows_mem`: if no arrow of a set $`T` ends at $`s`
+  and at most one arrow of $`T` ends at each vertex, then a walk from $`s` along $`T` is determined
+  by its end.
+* {forward}`TauCeti.ArrowWalk.IsPath.nodup_arrows` and
+  {forward}`TauCeti.ArrowWalk.IsCycle.nodup_arrows`: paths and cycles traverse every arrow at most
+  once.
+* {forward}`TauCeti.ArrowWalk.IsPath.length_lt_card`: a path on finitely many vertices has fewer
+  arrows than there are vertices.
+* {forward}`TauCeti.ArrowWalk.exists_isPath_arrows_subset`: every walk contains a path with the same
   endpoints.
-* `TauCeti.ArrowWalk.exists_eq_comp_comp_of_not_isPath`: a walk that is not a path runs around a
-  closed walk of positive length.
-* `TauCeti.ArrowWalk.exists_isPath_interior_notMem`: every walk from a vertex of `A` to a vertex
-  of `B` contains a path from a vertex of `A` to a vertex of `B` with no other vertex in `A` or
-  `B`, traversing only arrows of the walk.
-* `TauCeti.ArrowWalk.exists_eq_comp_comp_forall_notMem`: every walk from a vertex of `A` to a
-  vertex of `B` has a contiguous segment from its last vertex in `A` to the first vertex in `B` at
-  or after it.
-* `TauCeti.ArrowWalk.comp_comp_inj_of_forall_notMem`: that segment is unique.
-* `TauCeti.ArrowWalk.exists_isCycle_arrows_subset`: every closed walk of positive length contains
-  a cycle.
-* `TauCeti.ArrowWalk.exists_eq_comp_cons_comp_of_mem_arrows`: a walk that traverses a specified
-  arrow splits at that arrow.
-* `TauCeti.ArrowWalk.le_bottleneck_iff` and `TauCeti.ArrowWalk.exists_mem_bottleneck_eq`: the
-  bottleneck is the minimum of the capacities along the walk.
-* `TauCeti.positiveReachable_iff_exists_isPath` and `TauCeti.positiveReachable_iff_reflTransGen`:
-  positive reachability is witnessed by a path, and is the reflexive transitive closure of being
-  joined by an arrow of positive capacity; `TauCeti.exists_isCycle_iff_transGen` is the
-  counterpart for cycles.
-* `TauCeti.Assignment.isAcyclic_iff_forall_not_transGen`: an assignment is acyclic exactly when
-  no vertex reaches itself in one or more steps along arrows of positive value.
-* `TauCeti.positiveReachable_iff_nonempty_arrowWalk`: positive reachability is reachability along
-  the arrow family `TauCeti.PositiveHom c` of arrows of positive capacity, and
-  `TauCeti.reachableWithout_iff_nonempty_arrowWalk` is the counterpart for deleted arrows.
-* `TauCeti.PositiveReachable.mem_of_mem`: a vertex set that no arrow of positive capacity leaves
-  contains every vertex positively reachable from one of its members, and
-  `TauCeti.ReachableWithout.mem_of_mem` is the counterpart for deleted arrows.
-* `TauCeti.positiveReachable_map_iff` and `TauCeti.positiveReachable_map_iff_of_strictMono`: a
-  coefficient map preserving and reflecting positivity, such as a strictly monotone map fixing
-  zero, does not change positive reachability.
+* {forward}`TauCeti.ArrowWalk.exists_eq_comp_comp_of_not_isPath`: a walk that is not a path runs
+  around a closed walk of positive length.
+* {forward}`TauCeti.ArrowWalk.exists_isPath_interior_notMem`: every walk from a vertex of $`A` to a
+  vertex of $`B` contains a path from a vertex of $`A` to a vertex of $`B` with no other vertex in
+  $`A` or $`B`, traversing only arrows of the walk.
+* {forward}`TauCeti.ArrowWalk.exists_eq_comp_comp_forall_notMem`: every walk from a vertex of $`A`
+  to a vertex of $`B` has a contiguous segment from its last vertex in $`A` to the first vertex in
+  $`B` at or after it.
+* {forward}`TauCeti.ArrowWalk.comp_comp_inj_of_forall_notMem`: that segment is unique.
+* {forward}`TauCeti.ArrowWalk.exists_isCycle_arrows_subset`: every closed walk of positive length
+  contains a cycle.
+* {forward}`TauCeti.ArrowWalk.exists_eq_comp_cons_comp_of_mem_arrows`: a walk that traverses a
+  specified arrow splits at that arrow.
+* {forward}`TauCeti.ArrowWalk.le_bottleneck_iff` and
+  {forward}`TauCeti.ArrowWalk.exists_mem_bottleneck_eq`: the bottleneck is the minimum of the
+  capacities along the walk.
+* {forward}`TauCeti.positiveReachable_iff_exists_isPath` and
+  {forward}`TauCeti.positiveReachable_iff_reflTransGen`: positive reachability is witnessed by a
+  path, and is the reflexive transitive closure of being joined by an arrow of positive capacity;
+  {forward}`TauCeti.exists_isCycle_iff_transGen` is the counterpart for cycles.
+* {forward}`TauCeti.Assignment.isAcyclic_iff_forall_not_transGen`: an assignment is acyclic exactly
+  when no vertex reaches itself in one or more steps along arrows of positive value.
+* {forward}`TauCeti.positiveReachable_iff_nonempty_arrowWalk`: positive reachability is reachability
+  along the arrow family {forward}`TauCeti.PositiveHom` of $`c`, the arrows of positive capacity,
+  and {forward}`TauCeti.reachableWithout_iff_nonempty_arrowWalk` is the counterpart
+  for deleted arrows.
+* {forward}`TauCeti.PositiveReachable.mem_of_mem`: a vertex set that no arrow of positive capacity
+  leaves contains every vertex positively reachable from one of its members, and
+  {forward}`TauCeti.ReachableWithout.mem_of_mem` is the counterpart for deleted arrows.
+* {forward}`TauCeti.positiveReachable_map_iff` and
+  {forward}`TauCeti.positiveReachable_map_iff_of_strictMono`: a coefficient map preserving and
+  reflecting positivity, such as a strictly monotone map fixing zero, does not change positive
+  reachability.
 -/
 
 public section
@@ -117,21 +127,21 @@ universe u v w
 variable {V : Type u} {Q : V → V → Type v}
 
 variable (Q) in
-/-- Directed walks from `s` to `t` along the arrow family `Q`: Mathlib's quiver paths for the
-quiver with arrow types `Q`, supplied explicitly rather than as an instance. -/
+/-- Directed walks from {lean}`s` to {lean}`t` along the arrow family {lean}`Q`: Mathlib's quiver
+paths for the quiver with arrow types {lean}`Q`, supplied explicitly rather than as an instance. -/
 abbrev ArrowWalk (s t : V) := @Quiver.Path V ⟨Q⟩ s t
 
 namespace ArrowWalk
 
-/-- The walk of length zero at `s`. -/
+/-- The walk of length zero at {lean}`s`. -/
 abbrev nil (s : V) : ArrowWalk Q s s :=
   @Quiver.Path.nil V ⟨Q⟩ s
 
-/-- The walk `p` followed by the arrow `e`. -/
+/-- The walk {lean}`p` followed by the arrow {lean}`e`. -/
 abbrev cons {s t x : V} (p : ArrowWalk Q s t) (e : Q t x) : ArrowWalk Q s x :=
   @Quiver.Path.cons V ⟨Q⟩ s t x p e
 
-/-- The walk `p` followed by the walk `p'`. -/
+/-- The walk {lean}`p` followed by the walk {lean}`p'`. -/
 abbrev comp {s t x : V} (p : ArrowWalk Q s t) (p' : ArrowWalk Q t x) : ArrowWalk Q s x :=
   @Quiver.Path.comp V ⟨Q⟩ s t x p p'
 
@@ -183,8 +193,8 @@ theorem arrows_inj {s t : V} {p q : ArrowWalk Q s t} : p.arrows = q.arrows ↔ p
 theorem vertices_nil (s : V) : (nil s : ArrowWalk Q s s).vertices = [s] :=
   (rfl)
 
-/-- The vertices of `p.cons e` are those of `p` followed by `x`. This is not a simp lemma, since
-simp already rewrites its left-hand side by `Quiver.Path.vertices_cons`. -/
+/-- The vertices of {lean}`p.cons e` are those of {lean}`p` followed by {lean}`x`. This is not a
+simp lemma, since simp already rewrites its left-hand side by {name}`Quiver.Path.vertices_cons`. -/
 theorem vertices_cons {s t x : V} (p : ArrowWalk Q s t) (e : Q t x) :
     (p.cons e).vertices = p.vertices.concat x :=
   @Quiver.Path.vertices_cons V ⟨Q⟩ s t x p e
@@ -195,15 +205,15 @@ theorem vertices_mapPath_of_obj_eq_id {R : V → V → Type*} (φ : @Prefunctor 
     ArrowWalk.vertices (Q := R) (@Prefunctor.mapPath V ⟨Q⟩ V ⟨R⟩ φ s t p) = p.vertices := by
   rw [vertices, @Prefunctor.vertices_mapPath V V ⟨Q⟩ ⟨R⟩ φ s t p, hφ, List.map_id]
 
-/-- The vertices of `p.comp p'` are those of `p` without its last vertex, followed by those of
-`p'`. This is not a simp lemma, since simp already rewrites its left-hand side by
-`Quiver.Path.vertices_comp`. -/
+/-- The vertices of {lean}`p.comp p'` are those of {lean}`p` without its last vertex, followed by
+those of {lean}`p'`. This is not a simp lemma, since simp already rewrites its left-hand side by
+{name}`Quiver.Path.vertices_comp`. -/
 theorem vertices_comp {s t x : V} (p : ArrowWalk Q s t) (p' : ArrowWalk Q t x) :
     (p.comp p').vertices = p.vertices.dropLast ++ p'.vertices :=
   @Quiver.Path.vertices_comp V ⟨Q⟩ _ _ _ p p'
 
-/-- The vertices of the walk that traverses `e` from `x` and then follows `p` are `x` followed by
-the vertices of `p`. -/
+/-- The vertices of the walk that traverses {lean}`e` from {lean}`x` and then follows {lean}`p` are
+{lean}`x` followed by the vertices of {lean}`p`. -/
 theorem vertices_nil_cons_comp {x y t : V} (e : Q x y) (p : ArrowWalk Q y t) :
     (((nil x).cons e).comp p).vertices = x :: p.vertices := by
   rw [vertices_comp, vertices_cons, vertices_nil, List.concat_eq_append, List.dropLast_concat,
@@ -279,16 +289,16 @@ theorem vertices_getLast? {s t : V} (p : ArrowWalk Q s t) : p.vertices.getLast? 
   rw [List.getLast?_eq_some_getLast (@Quiver.Path.vertices_ne_nil V ⟨Q⟩ _ _ p),
     @Quiver.Path.vertices_getLast V ⟨Q⟩]
 
-/-- Read backwards, the vertices of a walk are its target followed by `Quiver.Path.toList`, which
-lists the sources of the traversed arrows from last to first. -/
+/-- Read backwards, the vertices of a walk are its target followed by {name}`Quiver.Path.toList`,
+which lists the sources of the traversed arrows from last to first. -/
 theorem reverse_vertices {s t : V} (p : ArrowWalk Q s t) :
     p.vertices.reverse = t :: @Quiver.Path.toList V ⟨Q⟩ s t p := by
   induction p with
   | nil => rfl
   | cons p e ih => simp [ih]
 
-/-- Every list of vertices from `s` to `t` in which consecutive vertices are joined by an arrow is
-the vertex sequence of a walk from `s` to `t`. -/
+/-- Every list of vertices from {lean}`s` to {lean}`t` in which consecutive vertices are joined by
+an arrow is the vertex sequence of a walk from {lean}`s` to {lean}`t`. -/
 theorem exists_vertices_eq_of_isChain {l : List V} (hl : l.IsChain fun v w ↦ Nonempty (Q v w))
     {s t : V} (hs : l.head? = some s) (ht : l.getLast? = some t) :
     ∃ p : ArrowWalk Q s t, p.vertices = l := by
@@ -308,8 +318,9 @@ theorem vertices_injective [∀ v w, Subsingleton (Q v w)] {s t : V} :
   rw [reverse_vertices, reverse_vertices] at h'
   exact @Quiver.Path.toList_injective V ⟨Q⟩ _ s t p q (List.cons_injective h')
 
-/-- Let `T` be a set of arrows such that no arrow of `T` ends at `s` and at most one arrow of `T`
-ends at each vertex. Then two walks from `s` to `v` whose arrows all lie in `T` are equal. -/
+/-- Let {lean}`T` be a set of arrows such that no arrow of {lean}`T` ends at {lean}`s` and at most
+one arrow of {lean}`T` ends at each vertex. Then two walks from {lean}`s` to {lean}`v` whose arrows
+all lie in {lean}`T` are equal. -/
 theorem eq_of_forall_mem_arrows_mem {T : Set (Σ x y, Q x y)} {s : V}
     (hs : ∀ a ∈ T, a.2.1 ≠ s) (hT : ∀ a ∈ T, ∀ b ∈ T, a.2.1 = b.2.1 → a = b) {v : V}
     {p q : ArrowWalk Q s v} (hp : ∀ a ∈ p.arrows, a ∈ T) (hq : ∀ a ∈ q.arrows, a ∈ T) :
@@ -330,7 +341,7 @@ theorem eq_of_forall_mem_arrows_mem {T : Set (Σ x y, Q x y)} {s : V}
 
 /-! ### Paths and cycles -/
 
-/-- A directed *path*: a walk that visits no vertex twice. -/
+/-- A directed _path_: a walk that visits no vertex twice. -/
 def IsPath {s t : V} (p : ArrowWalk Q s t) : Prop :=
   p.vertices.Nodup
 
@@ -352,7 +363,7 @@ theorem IsPath.length_lt_card [Fintype V] {s t : V} {p : ArrowWalk Q s t} (hp : 
   have hlen : p.vertices.length = p.length + 1 := @Quiver.Path.vertices_length V ⟨Q⟩ _ _ p
   omega
 
-/-- A directed *cycle*: a closed walk of positive length that visits no vertex twice, apart from
+/-- A directed _cycle_: a closed walk of positive length that visits no vertex twice, apart from
 its common first and last vertex. A loop is a cycle of length one. -/
 def IsCycle {s : V} (c : ArrowWalk Q s s) : Prop :=
   0 < c.length ∧ c.vertices.tail.Nodup
@@ -456,7 +467,8 @@ theorem IsPath.source_ne_target_of_mem_arrows {s t x y : V} {p : ArrowWalk Q s t
     · obtain ⟨rfl, -⟩ := Sigma.mk.inj_iff.1 he
       exact hxt ▸ @Quiver.Path.end_mem_vertices V ⟨Q⟩ _ _ p
 
-/-- A path from `s` to `t` that traverses an arrow `e` from `s` to `t` consists of `e` alone. -/
+/-- A path from {lean}`s` to {lean}`t` that traverses an arrow {lean}`e` from {lean}`s` to {lean}`t`
+consists of {lean}`e` alone. -/
 theorem IsPath.eq_cons_of_mem_arrows {s t : V} {p : ArrowWalk Q s t} (hp : p.IsPath) {e : Q s t}
     (he : ⟨s, t, e⟩ ∈ p.arrows) : p = (nil s).cons e := by
   cases p with
@@ -477,7 +489,8 @@ theorem IsPath.eq_cons_of_mem_arrows {s t : V} {p : ArrowWalk Q s t} (hp : p.IsP
         exact absurd (@Quiver.Path.start_mem_vertices V ⟨Q⟩ _ _ q')
           hp.of_cons.target_notMem_vertices_of_cons
 
-/-- A walk from a vertex in `C` to a vertex outside `C` traverses an arrow leaving `C`. -/
+/-- A walk from a vertex in {lean}`C` to a vertex outside {lean}`C` traverses an arrow leaving
+{lean}`C`. -/
 theorem exists_mem_arrows_source_mem_target_notMem {C : Set V} {s t : V}
     (p : ArrowWalk Q s t) (hs : s ∈ C) (ht : t ∉ C) :
     ∃ x y, ∃ e : Q x y, ⟨x, y, e⟩ ∈ p.arrows ∧ x ∈ C ∧ y ∉ C := by
@@ -516,7 +529,7 @@ theorem IsPath.fst_ne_of_mem_arrows {s t : V} {p : ArrowWalk Q s t} (hp : p.IsPa
   rw [isPath_def, vertices_nil_cons_comp] at h
   exact (List.nodup_cons.1 h).1 (@Quiver.Path.end_mem_vertices V ⟨Q⟩ _ _ p₂)
 
-/-- **Path extraction.** Every walk contains a path with the same endpoints that traverses only
+/-- *Path extraction.* Every walk contains a path with the same endpoints that traverses only
 arrows of the walk. -/
 theorem exists_isPath_arrows_subset {s t : V} (p : ArrowWalk Q s t) :
     ∃ p' : ArrowWalk Q s t, p'.IsPath ∧ p'.arrows ⊆ p.arrows := by
@@ -542,7 +555,8 @@ theorem exists_isPath_arrows_subset {s t : V} (p : ArrowWalk Q s t) :
         ⟨List.subset_append_of_subset_left _ hsub, List.subset_append_right _ _⟩
 
 /-- A walk that is not a path runs around a closed walk of positive length: it is
-`p₁.comp (c.comp p₂)` for some closed walk `c` with `0 < c.length`. -/
+$`\operatorname{comp}(p_1, \operatorname{comp}(c, p_2))` for some closed walk $`c` with
+$`0 < \operatorname{length}(c)`. -/
 theorem exists_eq_comp_comp_of_not_isPath {s t : V} {p : ArrowWalk Q s t} (hp : ¬p.IsPath) :
     ∃ (v : V) (p₁ : ArrowWalk Q s v) (c : ArrowWalk Q v v) (p₂ : ArrowWalk Q v t),
       0 < c.length ∧ p = p₁.comp (c.comp p₂) := by
@@ -605,8 +619,8 @@ private noncomputable def extractionData {s t : V} (p : ArrowWalk Q s t) :
   · let h := p.exists_isPath_arrows_subset
     exact ⟨Classical.choose h, (Classical.choose_spec h).1, (Classical.choose_spec h).2⟩
 
-/-- Choose a simple path with the same endpoints as `p`, using only arrows traversed by `p`.
-An already simple path is left unchanged. -/
+/-- Choose a simple path with the same endpoints as {lean}`p`, using only arrows traversed by
+{lean}`p`. An already simple path is left unchanged. -/
 noncomputable def extractPath {s t : V} (p : ArrowWalk Q s t) : ArrowWalk Q s t :=
   (extractionData p).val
 
@@ -727,7 +741,7 @@ theorem heq_nil_of_length_eq_zero {s t : V} {p : ArrowWalk Q s t} (hp : p.length
   | nil => rfl
   | cons => simp at hp
 
-/-- The vertex sequence of a walk is `[s]` exactly when the walk has length zero. -/
+/-- The vertex sequence of a walk is $`[s]` exactly when the walk has length zero. -/
 theorem vertices_eq_singleton_iff {s t : V} {p : ArrowWalk Q s t} :
     p.vertices = [s] ↔ p.length = 0 := by
   refine ⟨fun h ↦ ?_, fun h ↦ ?_⟩
@@ -744,8 +758,8 @@ theorem exists_isPath_vertices_subset {s t : V} (p : ArrowWalk Q s t) :
   let ⟨p', hp', hsub⟩ := exists_isPath_arrows_subset p
   ⟨p', hp', vertices_subset_of_arrows_subset hsub⟩
 
-/-- A walk that visits a vertex of `A` splits at its last vertex in `A`: the rest of the walk
-visits no vertex of `A` after its first. -/
+/-- A walk that visits a vertex of {lean}`A` splits at its last vertex in {lean}`A`: the rest of the
+walk visits no vertex of {lean}`A` after its first. -/
 theorem exists_eq_comp_forall_tail_vertices_notMem {A : Set V} {s t : V} (p : ArrowWalk Q s t)
     (h : ∃ v ∈ p.vertices, v ∈ A) :
     ∃ a ∈ A, ∃ (before : ArrowWalk Q s a) (rest : ArrowWalk Q a t),
@@ -770,8 +784,8 @@ theorem exists_eq_comp_forall_tail_vertices_notMem {A : Set V} {s t : V} (p : Ar
     · exact hrest v hv
     · exact hy
 
-/-- A walk that visits a vertex of `B` splits at its first vertex in `B`: the initial walk visits
-no vertex of `B` before its last. -/
+/-- A walk that visits a vertex of {lean}`B` splits at its first vertex in {lean}`B`: the initial
+walk visits no vertex of {lean}`B` before its last. -/
 theorem exists_eq_comp_forall_dropLast_vertices_notMem {B : Set V} {s t : V}
     (p : ArrowWalk Q s t) (h : ∃ v ∈ p.vertices, v ∈ B) :
     ∃ b ∈ B, ∃ (q : ArrowWalk Q s b) (after : ArrowWalk Q b t),
@@ -791,7 +805,7 @@ theorem exists_eq_comp_forall_dropLast_vertices_notMem {B : Set V} {s t : V}
     obtain rfl := hv.resolve_left fun hv ↦ hp v hv hvB
     exact ⟨v, hvB, cons p e, nil v, by simp, by simpa using hp⟩
 
-/-- The split of a walk at its last vertex in `A` is unique. -/
+/-- The split of a walk at its last vertex in {lean}`A` is unique. -/
 theorem comp_inj_of_forall_tail_vertices_notMem {A : Set V} {s a a' t : V}
     {before : ArrowWalk Q s a} {rest : ArrowWalk Q a t} {before' : ArrowWalk Q s a'}
     {rest' : ArrowWalk Q a' t} (ha : a ∈ A) (ha' : a' ∈ A)
@@ -827,7 +841,7 @@ theorem comp_inj_of_forall_tail_vertices_notMem {A : Set V} {s a a' t : V}
     obtain rfl := eq_of_heq hrest'
     rfl
 
-/-- The split of a walk at its first vertex in `B` is unique. -/
+/-- The split of a walk at its first vertex in {lean}`B` is unique. -/
 theorem comp_inj_of_forall_dropLast_vertices_notMem {B : Set V} {s b b' t : V}
     {q : ArrowWalk Q s b} {after : ArrowWalk Q b t} {q' : ArrowWalk Q s b'}
     {after' : ArrowWalk Q b' t} (hb : b ∈ B) (hb' : b' ∈ B)
@@ -870,8 +884,8 @@ theorem comp_inj_of_forall_dropLast_vertices_notMem {B : Set V} {s b b' t : V}
     obtain rfl := eq_of_heq hafter
     rfl
 
-/-- A walk from a vertex of `A` to a vertex of `B` has a contiguous segment from its last vertex
-in `A` to the first vertex in `B` at or after it. -/
+/-- A walk from a vertex of {lean}`A` to a vertex of {lean}`B` has a contiguous segment from its
+last vertex in {lean}`A` to the first vertex in {lean}`B` at or after it. -/
 theorem exists_eq_comp_comp_forall_notMem {A B : Set V} {s t : V} (p : ArrowWalk Q s t)
     (hs : s ∈ A) (ht : t ∈ B) :
     ∃ a ∈ A, ∃ b ∈ B, ∃ (q : ArrowWalk Q a b) (before : ArrowWalk Q s a)
@@ -885,8 +899,8 @@ theorem exists_eq_comp_comp_forall_notMem {A B : Set V} {s t : V} (p : ArrowWalk
       ⟨t, @Quiver.Path.end_mem_vertices V ⟨Q⟩ _ _ rest, ht⟩
   exact ⟨a, ha, b, hb, q, before, after, rfl, hrest, hq⟩
 
-/-- The segment of a walk from its last vertex in `A` to the first vertex in `B` at or after it is
-unique. -/
+/-- The segment of a walk from its last vertex in {lean}`A` to the first vertex in {lean}`B` at or
+after it is unique. -/
 theorem comp_comp_inj_of_forall_notMem {A B : Set V} {s a a' b b' t : V}
     {before : ArrowWalk Q s a} {q : ArrowWalk Q a b}
     {after : ArrowWalk Q b t} {before' : ArrowWalk Q s a'} {q' : ArrowWalk Q a' b'}
@@ -909,10 +923,10 @@ theorem comp_comp_inj_of_forall_notMem {A B : Set V} {s a a' b b' t : V}
     obtain rfl := eq_of_heq hafter
     rfl
 
-/-- **Trimming a walk between two vertex sets.** A walk from a vertex of `A` to a vertex of `B`
-contains a path from a vertex `a ∈ A` to a vertex `b ∈ B` whose vertices other than `a` and `b`
-lie in neither `A` nor `B`, and which visits only vertices and traverses only arrows of the
-walk. -/
+/-- *Trimming a walk between two vertex sets.* A walk from a vertex of {lean}`A` to a vertex of
+{lean}`B` contains a path from a vertex $`a \in A` to a vertex $`b \in B` whose vertices other than
+$`a` and $`b` lie in neither {lean}`A` nor {lean}`B`, and which visits only vertices and traverses
+only arrows of the walk. -/
 theorem exists_isPath_interior_notMem {A B : Set V} {s t : V} (p : ArrowWalk Q s t) (hs : s ∈ A)
     (ht : t ∈ B) :
     ∃ a ∈ A, ∃ b ∈ B, ∃ q : ArrowWalk Q a b, q.IsPath ∧ q.vertices ⊆ p.vertices ∧
@@ -926,7 +940,7 @@ theorem exists_isPath_interior_notMem {A B : Set V} {s t : V} (p : ArrowWalk Q s
       ⟨hA v (tail_vertices_subset_tail_vertices_comp q after (mem_tail_vertices_of_ne hv hva)),
         hB v (mem_dropLast_vertices_of_ne hv hvb)⟩⟩
 
-/-- **Cycle extraction.** Every closed walk of positive length contains a cycle at the same vertex
+/-- *Cycle extraction.* Every closed walk of positive length contains a cycle at the same vertex
 that traverses only arrows of the walk. -/
 theorem exists_isCycle_arrows_subset {s : V} (c : ArrowWalk Q s s) (hc : 0 < c.length) :
     ∃ c' : ArrowWalk Q s s, c'.IsCycle ∧ c'.arrows ⊆ c.arrows := by
@@ -945,8 +959,8 @@ section Bottleneck
 
 variable {K : Type w} [LinearOrder K]
 
-/-- The *bottleneck* of a walk `p` that traverses at least one arrow, for the capacities `c`: the
-least capacity of an arrow traversed by `p`. -/
+/-- The _bottleneck_ of a walk {lean}`p` that traverses at least one arrow, for the capacities
+{lean}`c`: the least capacity of an arrow traversed by {lean}`p`. -/
 def bottleneck (c : Assignment Q K) {s t : V} (p : ArrowWalk Q s t) (hne : p.arrows ≠ []) : K :=
   (p.arrows.map fun a ↦ c a.2.2).min (by simpa using hne)
 
@@ -995,9 +1009,9 @@ section PositiveReachable
 
 variable {K : Type w} [Zero K] [LT K]
 
-/-- The vertex `t` is *positively reachable* from `s` for the capacities `c` when some walk from `s`
-to `t` traverses only arrows of positive capacity. For the residual capacities of a flow, such a
-walk is an augmenting walk. -/
+/-- The vertex {lean}`t` is _positively reachable_ from {lean}`s` for the capacities {lean}`c` when
+some walk from {lean}`s` to {lean}`t` traverses only arrows of positive capacity. For the residual
+capacities of a flow, such a walk is an augmenting walk. -/
 def PositiveReachable (c : Assignment Q K) (s t : V) : Prop :=
   ∃ p : ArrowWalk Q s t, ∀ a ∈ p.arrows, 0 < c a.2.2
 
@@ -1039,8 +1053,8 @@ theorem PositiveReachable.trans (h : PositiveReachable c s t) (h' : PositiveReac
   rw [ArrowWalk.arrows_comp, List.mem_append] at ha
   exact ha.elim (hp a) (hp' a)
 
-/-- The target of every arrow on a walk from `s` along arrows of positive capacity is positively
-reachable from `s`. -/
+/-- The target of every arrow on a walk from {lean}`s` along arrows of positive capacity is
+positively reachable from {lean}`s`. -/
 theorem positiveReachable_of_mem_arrows {p : ArrowWalk Q s t} (hp : ∀ a ∈ p.arrows, 0 < c a.2.2)
     {a : Σ x y, Q x y} (ha : a ∈ p.arrows) : PositiveReachable c s a.2.1 := by
   induction p with
@@ -1074,8 +1088,8 @@ theorem positiveReachable_iff_reflTransGen :
     | refl => exact .refl c s
     | tail _ he ih => exact ih.tail he.choose he.choose_spec
 
-/-- **Cycles of positive arrows.** Some cycle at `v` traverses only arrows of positive capacity
-exactly when `v` reaches itself in one or more steps along arrows of positive capacity. -/
+/-- *Cycles of positive arrows.* Some cycle at {lean}`v` traverses only arrows of positive capacity
+exactly when {lean}`v` reaches itself in one or more steps along arrows of positive capacity. -/
 theorem exists_isCycle_iff_transGen {v : V} :
     (∃ p : ArrowWalk Q v v, p.IsCycle ∧ ∀ a ∈ p.arrows, 0 < c a.2.2) ↔
       Relation.TransGen (fun v w ↦ ∃ e : Q v w, 0 < c e) v v := by
@@ -1099,7 +1113,7 @@ theorem exists_isCycle_iff_transGen {v : V} :
 
 namespace Assignment
 
-/-- An arrow assignment is *acyclic* when no directed cycle traverses only arrows of positive
+/-- An arrow assignment is _acyclic_ when no directed cycle traverses only arrows of positive
 value. -/
 def IsAcyclic (f : Assignment Q K) : Prop :=
   ∀ ⦃v : V⦄ (c : ArrowWalk Q v v), c.IsCycle → ¬∀ a ∈ c.arrows, 0 < f a.2.2
@@ -1118,23 +1132,23 @@ theorem isAcyclic_iff_forall_not_transGen (f : Assignment Q K) :
 end Assignment
 
 variable (c) in
-/-- The arrows of positive capacity for `c`, retaining their identities: the arrow family of the
-part of `Q` along which positive reachability travels. -/
+/-- The arrows of positive capacity for {lean}`c`, retaining their identities: the arrow family of
+the part of {lean}`Q` along which positive reachability travels. -/
 abbrev PositiveHom (v w : V) : Type v :=
   {e : Q v w // 0 < c e}
 
 variable (c) in
-/-- The inclusion of the arrows of positive capacity into the arrow family `Q`. -/
+/-- The inclusion of the arrows of positive capacity into the arrow family {lean}`Q`. -/
 abbrev PositiveHom.incl : @Prefunctor V ⟨PositiveHom c⟩ V ⟨Q⟩ :=
   @Prefunctor.mk V ⟨PositiveHom c⟩ V ⟨Q⟩ (fun v ↦ v) fun e ↦ e.val
 
-/-- A walk along the arrows of positive capacity traverses, in `Q`, the underlying arrows. -/
+/-- A walk along the arrows of positive capacity traverses, in {lean}`Q`, the underlying arrows. -/
 theorem PositiveHom.arrows_mapPath_incl (p : ArrowWalk (PositiveHom c) s t) :
     ArrowWalk.arrows (Q := Q) (@Prefunctor.mapPath V ⟨PositiveHom c⟩ V ⟨Q⟩ (incl c) s t p) =
       p.arrows.map fun a ↦ ⟨a.1, a.2.1, a.2.2.val⟩ :=
   Prefunctor.arrows_mapPath (incl c) p
 
-/-- Every arrow traversed in `Q` by a walk along the arrows of positive capacity has positive
+/-- Every arrow traversed in {lean}`Q` by a walk along the arrows of positive capacity has positive
 capacity. -/
 theorem PositiveHom.pos_of_mem_arrows_mapPath_incl (p : ArrowWalk (PositiveHom c) s t)
     {a : Σ x y, Q x y} (ha : a ∈ ArrowWalk.arrows (Q := Q)
@@ -1144,13 +1158,15 @@ theorem PositiveHom.pos_of_mem_arrows_mapPath_incl (p : ArrowWalk (PositiveHom c
   obtain ⟨a, -, rfl⟩ := List.mem_map.1 ha
   exact a.2.2.property
 
-/-- A walk along the arrows of positive capacity is a path exactly when it is a path in `Q`. -/
+/-- A walk along the arrows of positive capacity is a path exactly when it is a path in {lean}`Q`.
+-/
 @[simp] theorem PositiveHom.isPath_mapPath_incl_iff {p : ArrowWalk (PositiveHom c) s t} :
     ArrowWalk.IsPath (Q := Q) (@Prefunctor.mapPath V ⟨PositiveHom c⟩ V ⟨Q⟩ (incl c) s t p) ↔
       p.IsPath := by
   rw [ArrowWalk.isPath_def, ArrowWalk.isPath_def, ArrowWalk.vertices_mapPath_of_obj_eq_id _ rfl]
 
-/-- A walk along the arrows of positive capacity is a cycle exactly when it is a cycle in `Q`. -/
+/-- A walk along the arrows of positive capacity is a cycle exactly when it is a cycle in {lean}`Q`.
+-/
 theorem PositiveHom.isCycle_mapPath_incl_iff {p : ArrowWalk (PositiveHom c) s s} :
     ArrowWalk.IsCycle (Q := Q) (@Prefunctor.mapPath V ⟨PositiveHom c⟩ V ⟨Q⟩ (incl c) s s p) ↔
       p.IsCycle := by
@@ -1235,9 +1251,10 @@ section ReachableWithout
 
 variable {F G : Set (Σ x y, Q x y)} {s t x : V}
 
-/-- The vertex `t` is *reachable from `s` without the arrows of `F`* when some walk from `s` to `t`
-traverses no arrow of `F`: reachability after deleting the arrows of `F`, which are identified in
-the total arrow type, so that parallel arrows are deleted separately. -/
+/-- The vertex {lean}`t` is _reachable from {lean}`s` without the arrows of {lean}`F`_ when some
+walk from {lean}`s` to {lean}`t` traverses no arrow of {lean}`F`: reachability after deleting the
+arrows of {lean}`F`, which are identified in the total arrow type, so that parallel arrows are
+deleted separately. -/
 def ReachableWithout (F : Set (Σ x y, Q x y)) (s t : V) : Prop :=
   ∃ p : ArrowWalk Q s t, ∀ a ∈ p.arrows, a ∉ F
 
@@ -1255,7 +1272,7 @@ theorem reachableWithout_empty_iff :
 theorem ReachableWithout.refl (F : Set (Σ x y, Q x y)) (s : V) : ReachableWithout F s s :=
   ⟨ArrowWalk.nil s, by simp⟩
 
-/-- A reachable vertex stays reachable along a further arrow outside `F`. -/
+/-- A reachable vertex stays reachable along a further arrow outside {lean}`F`. -/
 theorem ReachableWithout.tail (h : ReachableWithout F s t) (e : Q t x) (he : ⟨t, x, e⟩ ∉ F) :
     ReachableWithout F s x := by
   obtain ⟨p, hp⟩ := h
@@ -1286,8 +1303,8 @@ theorem reachableWithout_iff_exists_isPath :
   obtain ⟨p', hp', hsub⟩ := p.exists_isPath_arrows_subset
   exact ⟨p', hp', fun a ha ↦ hp a (hsub ha)⟩
 
-/-- A vertex set that no arrow outside `F` leaves contains every vertex reachable without the
-arrows of `F` from one of its members. -/
+/-- A vertex set that no arrow outside {lean}`F` leaves contains every vertex reachable without the
+arrows of {lean}`F` from one of its members. -/
 theorem ReachableWithout.mem_of_mem {C : Set V} (h : ReachableWithout F s t) (hs : s ∈ C)
     (hC : ∀ ⦃v w : V⦄ (e : Q v w), v ∈ C → ⟨v, w, e⟩ ∉ F → w ∈ C) : t ∈ C := by
   obtain ⟨p, hp⟩ := h
@@ -1298,17 +1315,18 @@ theorem ReachableWithout.mem_of_mem {C : Set V} (h : ReachableWithout F s t) (hs
     exact hC e (ih fun a ha ↦ hp a (.inl ha)) (hp _ (.inr rfl))
 
 variable (F) in
-/-- The arrows outside `F`, retaining their identities: the arrow family of `Q` with the arrows of
-`F` deleted, along which reachability without the arrows of `F` travels. -/
+/-- The arrows outside {lean}`F`, retaining their identities: the arrow family of {lean}`Q` with the
+arrows of {lean}`F` deleted, along which reachability without the arrows of {lean}`F` travels. -/
 abbrev WithoutHom (v w : V) : Type v :=
   {e : Q v w // ⟨v, w, e⟩ ∉ F}
 
 variable (F) in
-/-- The inclusion of the arrows outside `F` into the arrow family `Q`. -/
+/-- The inclusion of the arrows outside {lean}`F` into the arrow family {lean}`Q`. -/
 abbrev WithoutHom.incl : @Prefunctor V ⟨WithoutHom F⟩ V ⟨Q⟩ :=
   @Prefunctor.mk V ⟨WithoutHom F⟩ V ⟨Q⟩ (fun v ↦ v) fun e ↦ e.val
 
-/-- A walk traversing no arrow of `F` is the image of a walk along the arrows outside `F`. -/
+/-- A walk traversing no arrow of {lean}`F` is the image of a walk along the arrows outside
+{lean}`F`. -/
 theorem WithoutHom.exists_mapPath_incl_eq (p : ArrowWalk Q s t) (hp : ∀ a ∈ p.arrows, a ∉ F) :
     ∃ p' : ArrowWalk (WithoutHom F) s t,
       @Prefunctor.mapPath V ⟨WithoutHom F⟩ V ⟨Q⟩ (incl F) s t p' = p := by
@@ -1319,7 +1337,8 @@ theorem WithoutHom.exists_mapPath_incl_eq (p : ArrowWalk Q s t) (hp : ∀ a ∈ 
     obtain ⟨q', rfl⟩ := ih fun a ha ↦ hp a (.inl ha)
     exact ⟨q'.cons ⟨e, hp _ (.inr rfl)⟩, rfl⟩
 
-/-- Reachability without the arrows of `F` is reachability along the arrows outside `F`. -/
+/-- Reachability without the arrows of {lean}`F` is reachability along the arrows outside {lean}`F`.
+-/
 theorem reachableWithout_iff_nonempty_arrowWalk :
     ReachableWithout F s t ↔ Nonempty (ArrowWalk (WithoutHom F) s t) := by
   constructor
@@ -1338,8 +1357,8 @@ section ReachableAvoiding
 
 variable {X Y : Set V} {s t x : V}
 
-/-- A walk between distinct vertices `s` and `t`, with no arrow from `s` to `t`, visits a vertex
-other than `s` and `t`. -/
+/-- A walk between distinct vertices {lean}`s` and {lean}`t`, with no arrow from {lean}`s` to
+{lean}`t`, visits a vertex other than {lean}`s` and {lean}`t`. -/
 theorem ArrowWalk.exists_mem_vertices_ne_ne (hst : s ≠ t) (hadj : IsEmpty (Q s t))
     (p : ArrowWalk Q s t) : ∃ v ∈ p.vertices, v ≠ s ∧ v ≠ t := by
   suffices h : ∀ {x : V} (p : ArrowWalk Q s x), x = t → ∃ v ∈ p.vertices, v ≠ s ∧ v ≠ t from
@@ -1362,9 +1381,9 @@ theorem ArrowWalk.exists_mem_vertices_ne_ne (hst : s ≠ t) (hadj : IsEmpty (Q s
     · exact ⟨y, hmem (@Quiver.Path.end_mem_vertices V ⟨Q⟩ _ _ q), hys, hyt⟩
 
 variable (Q) in
-/-- The vertex `t` is *reachable from `s` avoiding `X`* when some walk from `s` to `t` visits no
-vertex of `X`: reachability after deleting the vertices of `X`. In particular neither endpoint lies
-in `X`. -/
+/-- The vertex {lean}`t` is _reachable from {lean}`s` avoiding {lean}`X`_ when some walk from
+{lean}`s` to {lean}`t` visits no vertex of {lean}`X`: reachability after deleting the vertices of
+{lean}`X`. In particular neither endpoint lies in {lean}`X`. -/
 def ReachableAvoiding (X : Set V) (s t : V) : Prop :=
   ∃ p : ArrowWalk Q s t, ∀ v ∈ p.vertices, v ∉ X
 
@@ -1404,7 +1423,7 @@ theorem ReachableAvoiding.trans (h : ReachableAvoiding Q X s t) (h' : ReachableA
   rw [ArrowWalk.vertices_comp, List.mem_append] at hv
   exact hv.elim (fun hv ↦ hp v (List.mem_of_mem_dropLast hv)) (hp' v)
 
-/-- A reachable vertex stays reachable along a further arrow to a vertex outside `X`. -/
+/-- A reachable vertex stays reachable along a further arrow to a vertex outside {lean}`X`. -/
 theorem ReachableAvoiding.tail (h : ReachableAvoiding Q X s t) (e : Q t x) (hx : x ∉ X) :
     ReachableAvoiding Q X s x := by
   obtain ⟨p, hp⟩ := h
@@ -1413,8 +1432,8 @@ theorem ReachableAvoiding.tail (h : ReachableAvoiding Q X s t) (e : Q t x) (hx :
   rcases hv with hv | rfl
   exacts [hp v hv, hx]
 
-/-- A vertex set that no arrow between vertices outside `X` leaves contains every vertex reachable
-avoiding `X` from one of its members. -/
+/-- A vertex set that no arrow between vertices outside {lean}`X` leaves contains every vertex
+reachable avoiding {lean}`X` from one of its members. -/
 theorem ReachableAvoiding.mem_of_mem {C : Set V} (h : ReachableAvoiding Q X s t) (hs : s ∈ C)
     (hC : ∀ ⦃v w : V⦄, Q v w → v ∈ C → v ∉ X → w ∉ X → w ∈ C) : t ∈ C := by
   obtain ⟨p, hp⟩ := h
@@ -1426,7 +1445,8 @@ theorem ReachableAvoiding.mem_of_mem {C : Set V} (h : ReachableAvoiding Q X s t)
     exact hC e (ih hp') (hp' y (@Quiver.Path.end_mem_vertices V ⟨Q⟩ _ _ p))
       (hp z (by simp [ArrowWalk.vertices, Quiver.Path.vertices_cons]))
 
-/-- Deleting arrows with an endpoint in `X` does not change reachability avoiding `X`. -/
+/-- Deleting arrows with an endpoint in {lean}`X` does not change reachability avoiding {lean}`X`.
+-/
 theorem ReachableAvoiding.withoutHom {F : Set (Σ x y, Q x y)} (h : ReachableAvoiding Q X s t)
     (hF : ∀ a ∈ F, a.1 ∈ X ∨ a.2.1 ∈ X) : ReachableAvoiding (WithoutHom F) X s t :=
   h.mem_of_mem (C := {v | ReachableAvoiding (WithoutHom F) X s v}) (.refl h.source_notMem)
@@ -1452,8 +1472,8 @@ section InternallyDisjoint
 
 variable {s t : V} {p q : ArrowWalk Q s t}
 
-/-- Two walks from `s` to `t` are *internally disjoint* when they share no vertex other than `s`
-and `t`. -/
+/-- Two walks from {lean}`s` to {lean}`t` are _internally disjoint_ when they share no vertex other
+than {lean}`s` and {lean}`t`. -/
 def ArrowWalk.InternallyDisjoint (p q : ArrowWalk Q s t) : Prop :=
   ∀ v ∈ p.vertices, v ∈ q.vertices → v = s ∨ v = t
 
@@ -1467,8 +1487,9 @@ theorem ArrowWalk.InternallyDisjoint.symm (h : p.InternallyDisjoint q) : q.Inter
 theorem ArrowWalk.internallyDisjoint_comm : p.InternallyDisjoint q ↔ q.InternallyDisjoint p :=
   ⟨.symm, .symm⟩
 
-/-- A family of pairwise internally disjoint walks from `s` to `t`, each visiting a vertex other
-than `s` and `t`, has distinct members: such a vertex would be shared by two copies of a walk. -/
+/-- A family of pairwise internally disjoint walks from {lean}`s` to {lean}`t`, each visiting a
+vertex other than {lean}`s` and {lean}`t`, has distinct members: such a vertex would be shared by
+two copies of a walk. -/
 theorem injective_of_pairwise_internallyDisjoint {ι : Type*} {P : ι → ArrowWalk Q s t}
     (hP : Pairwise fun i j ↦ (P i).InternallyDisjoint (P j))
     (h : ∀ i, ∃ v ∈ (P i).vertices, v ≠ s ∧ v ≠ t) : Function.Injective P := by

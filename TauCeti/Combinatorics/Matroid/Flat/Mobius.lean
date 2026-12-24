@@ -8,21 +8,24 @@ module
 public import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
 public import TauCeti.Combinatorics.Matroid.Flat.Lattice
 import TauCeti.Data.Finset.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Möbius function of the lattice of flats
 
-For a finite loopless matroid, `Matroid.Flat.mu_bot_eq_sum` expresses `μ(⊥, F)` over any ring
-as the sum of `(-1)^|A|` over ground subsets `A` with closure `F`. Summing over all flats below
-or equal to `G` gives the alternating sum over the subsets of `G`, which vanishes unless
-`G` is the empty flat. This identity gives the weights in the expansion of the characteristic
-polynomial over flats.
+For a finite loopless matroid, {forward}`Matroid.Flat.mu_bot_eq_sum` expresses $`\mu(\bot, F)` over
+any ring as the sum of $`(-1)^{|A|}` over ground subsets $`A` with closure $`F`. Summing over all
+flats below or equal to $`G` gives the alternating sum over the subsets of $`G`, which vanishes
+unless $`G` is the empty flat. This identity gives the weights in the expansion of the
+characteristic polynomial over flats.
 
 ## References
 
-* F. Ardila, *Algebraic and geometric methods in enumerative combinatorics*, §7.7.1,
+* F. Ardila, _Algebraic and geometric methods in enumerative combinatorics_, §7.7.1,
   for the subset and flat formulas for the matroid characteristic polynomial.
-* R. P. Stanley, *An introduction to hyperplane arrangements*, equation (22), p. 34,
+* R. P. Stanley, _An introduction to hyperplane arrangements_, equation (22), p. 34,
   for the Möbius weights in the flat formula.
 -/
 
@@ -34,8 +37,8 @@ namespace Matroid.Flat
 
 variable {α : Type*} {M : Matroid α} [M.Finite]
 
-/-- In a finite loopless matroid, the Möbius value from the bottom flat to `F` is the
-alternating sum over the ground subsets whose closure is `F`. -/
+/-- In a finite loopless matroid, the Möbius value from the bottom flat to {lean}`F` is the
+alternating sum over the ground subsets whose closure is {lean}`F`. -/
 theorem mu_bot_eq_sum {R : Type*} [Ring R] [M.Loopless] [DecidableEq M.Flat] (F : M.Flat) :
     IncidenceAlgebra.mu R ⊥ F =
       ∑ A ∈ M.ground_finite.toFinset.powerset with Flat.closure M (A : Finset α) = F,

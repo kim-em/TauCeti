@@ -7,29 +7,35 @@ module
 
 public import TauCeti.Combinatorics.PermutationTriple.IsoClass
 public import TauCeti.Combinatorics.RibbonGraph.Classification
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Connected ribbon graphs and connected permutation triples
 
-Isomorphism classes of connected finite bipartite ribbon graphs with `n` edges are equivalent to
-`TauCeti.ConnectedIsoClass n`. These graphs are the combinatorial dessins d'enfants, so counting
-their isomorphism classes reduces to counting connected triples. The equivalence restricts
-`TauCeti.BipartiteRibbonGraph.isoClassEquiv`, with the same comparison of automorphism groups
-given by `TauCeti.BipartiteRibbonGraph.autEquivAutomorphismGroup`.
+Isomorphism classes of connected finite bipartite ribbon graphs with $`n` edges are equivalent to
+{forward_lean}`TauCeti.ConnectedIsoClass n`. These graphs are the combinatorial dessins d'enfants,
+so counting their isomorphism classes reduces to counting connected triples. The equivalence
+restricts {name}`TauCeti.BipartiteRibbonGraph.isoClassEquiv`, with the same comparison of
+automorphism groups given by {name}`TauCeti.BipartiteRibbonGraph.autEquivAutomorphismGroup`.
 
-The equations `connectedIsoClassEquiv_mk` and `connectedIsoClassEquiv_symm_mk` describe the
-classification on representatives. Edge numberings are arbitrary, and the inverse uses universe
-lifting so that graphs in any universe are classified. In degree zero both carriers are empty,
-since connectedness requires a nonempty edge set, and in degree one both have a unique class.
+The equations
+{forward (full := TauCeti.BipartiteRibbonGraph.connectedIsoClassEquiv_mk)}`connectedIsoClassEquiv_mk`
+and
+{forward (full := TauCeti.BipartiteRibbonGraph.connectedIsoClassEquiv_symm_mk)}`connectedIsoClassEquiv_symm_mk`
+describe the classification on representatives. Edge numberings are arbitrary, and the inverse uses
+universe lifting so that graphs in any universe are classified. In degree zero both carriers are
+empty, since connectedness requires a nonempty edge set, and in degree one both have a unique class.
 
-The restriction uses Mathlib's `Equiv.subtypeQuotientEquivQuotientSubtype` to commute invariant
-subtypes with quotients.
+The restriction uses Mathlib's {name}`Equiv.subtypeQuotientEquivQuotientSubtype` to commute
+invariant subtypes with quotients.
 
 ## References
 
-* S. K. Lando, A. K. Zvonkin, *Graphs on Surfaces and Their Applications*, Encyclopaedia of
+* S. K. Lando, A. K. Zvonkin, _Graphs on Surfaces and Their Applications_, Encyclopaedia of
   Mathematical Sciences 141, Springer 2004, §1.3 and §1.5.
-* E. Girondo, G. González-Diez, *Introduction to Compact Riemann Surfaces and Dessins d'Enfants*,
+* E. Girondo, G. González-Diez, _Introduction to Compact Riemann Surfaces and Dessins d'Enfants_,
   London Mathematical Society Student Texts 79, Cambridge University Press 2012, §4.2.
 -/
 
@@ -45,7 +51,7 @@ variable {n : ℕ}
 
 /-! ### Classification of connected ribbon graphs -/
 
-/-- Isomorphism of connected bipartite ribbon graphs with `n` edges. The inner subtype records
+/-- Isomorphism of connected bipartite ribbon graphs with {lean}`n` edges. The inner subtype records
 the edge count; the outer subtype records connectedness. -/
 def connectedIsoSetoid (n : ℕ) :
     Setoid {Γ : {Γ : BipartiteRibbonGraph.{u} // Fintype.card Γ.E = n} // Γ.val.IsConnected} :=

@@ -6,17 +6,20 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Combinatorics.Quiver.Prefunctor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Embeddings of quivers
 
-A `TauCeti.QuiverEmbedding` models a subquiver, which need not be full, by a prefunctor injective
-on vertices and on each set of arrows. Its vertex fibers have at most one point; this lets
+A {forward}`TauCeti.QuiverEmbedding` models a subquiver, which need not be full, by a prefunctor
+injective on vertices and on each set of arrows. Its vertex fibers have at most one point; this lets
 constructions such as extension by zero index their values over a vertex without choosing a
 preimage.
 
-`TauCeti.QuiverEmbedding.ofHomEquiv` fixes the vertices and relabels the arrows by a family of
-equivalences, even when the two arrow types live in different universes.
+{forward}`TauCeti.QuiverEmbedding.ofHomEquiv` fixes the vertices and relabels the arrows by a family
+of equivalences, even when the two arrow types live in different universes.
 -/
 
 public section
@@ -48,8 +51,8 @@ theorem ext {ψ : QuiverEmbedding Q' Q} (h_obj : ∀ u, φ.obj u = ψ.obj u)
   congr
   exact Prefunctor.ext h_obj h_map
 
-/-- The vertices of `Q'` over a vertex `v` of `Q`. There is at most one, since `φ` is injective
-on vertices. -/
+/-- The vertices of {lean}`Q'` over a vertex {lean}`v` of {lean}`Q`. There is at most one, since
+{lean}`φ` is injective on vertices. -/
 abbrev Fiber (v : Q) : Type v' := {u : Q' // φ.obj u = v}
 
 /-- Each vertex fiber of an embedding contains at most one point. -/

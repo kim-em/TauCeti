@@ -7,47 +7,51 @@ module
 
 public import Mathlib.Logic.Relation
 public import TauCeti.Combinatorics.SimpleGraph.Chordal.FilledGraph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The elimination tree
 
-The elimination tree of a graph `G` on `Fin n` records the dependencies between the columns of
-the Cholesky factor of a sparse matrix with graph `G`. The parent of a vertex `j` is the least
-neighbour of `j` in the filled graph of `G` that is larger than `j`
-(`SimpleGraph.IsEtreeParent G j i` says that `i` is the parent of `j`); a vertex without larger
-neighbours in the filled graph is a root, so the tree is a forest in general. Ancestors are
-expressed by the transitive closure `Relation.TransGen (G.IsEtreeParent)` and its reflexive
-version.
+The elimination tree of a graph $`G` on {forward_lean}`Fin n` records the dependencies between the
+columns of the Cholesky factor of a sparse matrix with graph $`G`. The parent of a vertex $`j` is
+the least neighbour of $`j` in the filled graph of $`G` that is larger than $`j`
+({forward_lean}`SimpleGraph.IsEtreeParent G j i` says that $`i` is the parent of $`j`); a vertex
+without larger neighbours in the filled graph is a root, so the tree is a forest in general.
+Ancestors are expressed by the transitive closure
+{forward_lean}`Relation.TransGen (SimpleGraph.IsEtreeParent G)` and its reflexive version.
 
-Liu's theorem says that every edge `{i, k}` of the filled graph with `i < k` joins `i` to one
-of its proper ancestors `k`. The row subtree theorem describes the filled graph through the
-tree: the smaller neighbours of `k` in the filled graph are exactly the vertices below `k` on the
-tree paths that start at the smaller neighbours of `k` in `G`. In matrix terms, the structure of
-row `k` of the factor is the union of the tree paths from the nonzeros of row `k` of the matrix
-up to `k`.
+Liu's theorem says that every edge $`\{i, k\}` of the filled graph with $`i < k` joins $`i` to one
+of its proper ancestors $`k`. The row subtree theorem describes the filled graph through the
+tree: the smaller neighbours of $`k` in the filled graph are exactly the vertices below $`k` on the
+tree paths that start at the smaller neighbours of $`k` in $`G`. In matrix terms, the structure of
+row $`k` of the factor is the union of the tree paths from the nonzeros of row $`k` of the matrix
+up to $`k`.
 
 ## Main definitions
 
-* `SimpleGraph.IsEtreeParent G j i`: `i` is the parent of `j` in the elimination tree of `G`.
+* {forward_lean}`SimpleGraph.IsEtreeParent G j i`: $`i` is the parent of $`j` in the elimination
+  tree of $`G`.
 
 ## Main results
 
-* `SimpleGraph.IsEtreeParent.eq`: a vertex has at most one parent.
-* `SimpleGraph.exists_isEtreeParent_iff`: a vertex has a parent exactly when it has a larger
-  neighbour in the filled graph.
-* `SimpleGraph.transGen_isEtreeParent_of_adj`: **Liu's theorem**.
-* `SimpleGraph.filledGraph_adj_of_reflTransGen_isEtreeParent`: the vertices below `k` on the tree
-  path from a smaller neighbour of `k` in the filled graph are neighbours of `k` in the filled
-  graph.
-* `SimpleGraph.exists_adj_reflTransGen_isEtreeParent_of_filledGraph_adj`: a neighbour of `k` in
-  the filled graph is an ancestor of, or equal to, a neighbour of `k` in `G`.
-* `SimpleGraph.rowStructure_iff`: **the row subtree theorem**.
+* {forward}`SimpleGraph.IsEtreeParent.eq`: a vertex has at most one parent.
+* {forward}`SimpleGraph.exists_isEtreeParent_iff`: a vertex has a parent exactly when it has a
+  larger neighbour in the filled graph.
+* {forward}`SimpleGraph.transGen_isEtreeParent_of_adj`: *Liu's theorem*.
+* {forward}`SimpleGraph.filledGraph_adj_of_reflTransGen_isEtreeParent`: the vertices below $`k` on
+  the tree path from a smaller neighbour of $`k` in the filled graph are neighbours of $`k` in the
+  filled graph.
+* {forward}`SimpleGraph.exists_adj_reflTransGen_isEtreeParent_of_filledGraph_adj`: a neighbour of
+  $`k` in the filled graph is an ancestor of, or equal to, a neighbour of $`k` in $`G`.
+* {forward}`SimpleGraph.rowStructure_iff`: *the row subtree theorem*.
 
 ## References
 
 * T. A. Davis, S. Rajamanickam and W. M. Sid-Lakhdar, *A survey of direct methods for sparse
   linear systems*, Acta Numerica 25 (2016), 383–566, Sections 4.1 and 4.2.1, pp. 397–399.
-* J. W. H. Liu, *The role of elimination trees in sparse factorization*, SIAM J. Matrix Anal.
+* J. W. H. Liu, _The role of elimination trees in sparse factorization_, SIAM J. Matrix Anal.
   Appl. 11 (1990), 134–172.
 -/
 
@@ -57,14 +61,15 @@ namespace SimpleGraph
 
 variable {n : ℕ} {G : SimpleGraph (Fin n)} {i i' j k : Fin n}
 
-/-- `G.IsEtreeParent j i` says that `i` is the **parent** of `j` in the elimination tree of `G`:
-the least neighbour of `j` in the filled graph of `G` that is larger than `j`. A vertex with no
-larger neighbour in the filled graph has no parent: it is a root. -/
+/-- {lean}`G.IsEtreeParent j i` says that {lean}`i` is the *parent* of {lean}`j` in the elimination
+tree of {lean}`G`: the least neighbour of {lean}`j` in the filled graph of {lean}`G` that is larger
+than {lean}`j`. A vertex with no larger neighbour in the filled graph has no parent: it is a root.
+-/
 def IsEtreeParent (G : SimpleGraph (Fin n)) (j i : Fin n) : Prop :=
   j < i ∧ G.filledGraph.Adj j i ∧ ∀ i', j < i' → G.filledGraph.Adj j i' → i ≤ i'
 
-/-- The parent of `j` is the least neighbour of `j` in the filled graph that is larger than
-`j`. -/
+/-- The parent of {lean}`j` is the least neighbour of {lean}`j` in the filled graph that is larger
+than {lean}`j`. -/
 theorem isEtreeParent_iff :
     G.IsEtreeParent j i ↔
       j < i ∧ G.filledGraph.Adj j i ∧ ∀ i', j < i' → G.filledGraph.Adj j i' → i ≤ i' :=
@@ -80,7 +85,7 @@ theorem lt (h : G.IsEtreeParent j i) : j < i :=
 theorem adj (h : G.IsEtreeParent j i) : G.filledGraph.Adj j i :=
   (isEtreeParent_iff.1 h).2.1
 
-/-- The parent of `j` is at most every larger neighbour of `j` in the filled graph. -/
+/-- The parent of {lean}`j` is at most every larger neighbour of {lean}`j` in the filled graph. -/
 theorem le_of_adj (h : G.IsEtreeParent j i) (hj : j < i') (hadj : G.filledGraph.Adj j i') :
     i ≤ i' :=
   (isEtreeParent_iff.1 h).2.2 i' hj hadj
@@ -91,8 +96,8 @@ protected theorem eq (h : G.IsEtreeParent j i) (h' : G.IsEtreeParent j i') : i =
 
 end IsEtreeParent
 
-/-- A vertex with a larger neighbour `k` in the filled graph has a parent, which is at most
-`k`. -/
+/-- A vertex with a larger neighbour {lean}`k` in the filled graph has a parent, which is at most
+{lean}`k`. -/
 theorem exists_isEtreeParent_le_of_adj (hjk : j < k) (h : G.filledGraph.Adj j k) :
     ∃ i, G.IsEtreeParent j i ∧ i ≤ k := by
   obtain ⟨i, ⟨hji, hadj⟩, hmin⟩ :=
@@ -119,9 +124,9 @@ theorem lt_of_transGen_isEtreeParent (h : Relation.TransGen G.IsEtreeParent j k)
   obtain ⟨m, hjm, hmk⟩ := Relation.TransGen.tail'_iff.1 h
   exact (le_of_reflTransGen_isEtreeParent hjm).trans_lt hmk.lt
 
-/-- **Liu's theorem**: an edge `{i, k}` of the filled graph with `i < k` makes `k` a proper
-ancestor of `i` in the elimination tree. In particular every edge of `G` does, since the filled
-graph contains `G`. -/
+/-- *Liu's theorem*: an edge $`\{i, k\}` of the filled graph with $`i < k` makes {lean}`k` a proper
+ancestor of {lean}`i` in the elimination tree. In particular every edge of {lean}`G` does, since the
+filled graph contains {lean}`G`. -/
 theorem transGen_isEtreeParent_of_adj (G : SimpleGraph (Fin n)) {i k : Fin n} (hik : i < k)
     (h : G.filledGraph.Adj i k) : Relation.TransGen G.IsEtreeParent i k := by
   induction i using WellFoundedGT.induction with
@@ -132,8 +137,8 @@ theorem transGen_isEtreeParent_of_adj (G : SimpleGraph (Fin n)) {i k : Fin n} (h
     -- The parent `p` of `i` and `k` are larger neighbours of `i`, so they are adjacent.
     · exact .head hp (ih p hp.lt hpk (filledGraph_adj_of_adj_of_adj hp.adj h hp.lt hik hpk.ne))
 
-/-- If `i` is adjacent to a larger vertex `k` in the filled graph, then so is every vertex below
-`k` on the tree path that starts at `i`. -/
+/-- If {lean}`i` is adjacent to a larger vertex {lean}`k` in the filled graph, then so is every
+vertex below {lean}`k` on the tree path that starts at {lean}`i`. -/
 theorem filledGraph_adj_of_reflTransGen_isEtreeParent (h : G.filledGraph.Adj i k)
     (hij : Relation.ReflTransGen G.IsEtreeParent i j) (hjk : j < k) : G.filledGraph.Adj j k := by
   induction hij with
@@ -143,8 +148,8 @@ theorem filledGraph_adj_of_reflTransGen_isEtreeParent (h : G.filledGraph.Adj i k
     have hmk : m < k := hp.lt.trans hjk
     exact filledGraph_adj_of_adj_of_adj hp.adj (ih hmk) hp.lt hmk hjk.ne
 
-/-- A smaller neighbour `j` of `k` in the filled graph lies on the tree path that starts at some
-neighbour `i` of `k` in `G`. -/
+/-- A smaller neighbour {lean}`j` of {lean}`k` in the filled graph lies on the tree path that starts
+at some neighbour $`i` of {lean}`k` in {lean}`G`. -/
 private theorem exists_adj_reflTransGen_isEtreeParent_of_lt (hjk : j < k)
     (h : G.filledGraph.Adj j k) :
     ∃ i, G.Adj i k ∧ Relation.ReflTransGen G.IsEtreeParent i j := by
@@ -176,10 +181,10 @@ private theorem exists_adj_reflTransGen_isEtreeParent_of_lt (hjk : j < k)
   rw [fromRel_adj] at hjk'
   exact (hjk'.2.resolve_right fun h' ↦ hjk.not_gt h'.1).2
 
-/-- A neighbour `j` of `k` in the filled graph lies on the tree path that starts at some
-neighbour `i` of `k` in `G`. The vertex `i` is at most `j`, by
-`SimpleGraph.le_of_reflTransGen_isEtreeParent`; for `j < k` it is therefore a smaller neighbour
-of `k` in `G`. -/
+/-- A neighbour {lean}`j` of {lean}`k` in the filled graph lies on the tree path that starts at some
+neighbour $`i` of {lean}`k` in {lean}`G`. The vertex $`i` is at most {lean}`j`, by
+{name}`SimpleGraph.le_of_reflTransGen_isEtreeParent`; for $`j < k` it is therefore a smaller
+neighbour of {lean}`k` in {lean}`G`. -/
 theorem exists_adj_reflTransGen_isEtreeParent_of_filledGraph_adj (h : G.filledGraph.Adj j k) :
     ∃ i, G.Adj i k ∧ Relation.ReflTransGen G.IsEtreeParent i j := by
   rcases h.ne.lt_or_gt with hjk | hkj
@@ -196,10 +201,11 @@ theorem exists_adj_reflTransGen_isEtreeParent_of_filledGraph_adj (h : G.filledGr
     · exact ⟨m, hkm.symm, ((transGen_isEtreeParent_of_adj G hmk (G.le_filledGraph hkm.symm)).trans
         (transGen_isEtreeParent_of_adj G hkj h.symm)).to_reflTransGen⟩
 
-/-- **The row subtree theorem.** The structure of row `k` of the factor, that is `k` together
-with the smaller neighbours of `k` in the filled graph, is the union of the tree paths from the
-smaller neighbours of `k` in `G` up to `k`: a vertex `j ≠ k` belongs to it exactly when it lies
-on the tree path from some smaller neighbour `i` of `k` in `G` to `k`. -/
+/-- *The row subtree theorem.* The structure of row {lean}`k` of the factor, that is {lean}`k`
+together with the smaller neighbours of {lean}`k` in the filled graph, is the union of the tree
+paths from the smaller neighbours of {lean}`k` in {lean}`G` up to {lean}`k`: a vertex $`j \ne k`
+belongs to it exactly when it lies on the tree path from some smaller neighbour $`i` of {lean}`k` in
+{lean}`G` to {lean}`k`. -/
 theorem rowStructure_iff (G : SimpleGraph (Fin n)) (j k : Fin n) :
     (j = k ∨ (j < k ∧ G.filledGraph.Adj j k)) ↔
       (j = k ∨ ∃ i, i < k ∧ G.Adj i k ∧ Relation.ReflTransGen G.IsEtreeParent i j ∧

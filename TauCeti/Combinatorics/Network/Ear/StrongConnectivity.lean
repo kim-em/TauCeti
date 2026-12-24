@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Combinatorics.Network.DirectedCycle
 public import TauCeti.Combinatorics.Network.Ear.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Directed ear decompositions and strong connectivity
@@ -29,31 +32,31 @@ network, starting from any vertex or any directed cycle.
 
 ## Main results
 
-* `TauCeti.Network.Ear.isStronglyConnected_adjoin`: adjoining an ear preserves strong
+* {forward}`TauCeti.Network.Ear.isStronglyConnected_adjoin`: adjoining an ear preserves strong
   connectivity.
-* `TauCeti.Network.EarDecomposition.isStronglyConnected_stage`: every prefix stage is strongly
-  connected.
-* `TauCeti.Network.EarDecomposition.isStronglyConnected`: the final subnetwork of a directed ear
-  decomposition is strongly connected.
-* `TauCeti.Network.EarDecomposition.isStronglyConnected_full`: a decomposition of the full
+* {forward}`TauCeti.Network.EarDecomposition.isStronglyConnected_stage`: every prefix stage is
+  strongly connected.
+* {forward}`TauCeti.Network.EarDecomposition.isStronglyConnected`: the final subnetwork of a
+  directed ear decomposition is strongly connected.
+* {forward}`TauCeti.Network.EarDecomposition.isStronglyConnected_full`: a decomposition of the full
   subnetwork makes the ambient arrow family strongly connected.
-* `TauCeti.Network.Ear.exists_mem_toSubnetwork_arrowSet`: an arrow leaving a subnetwork, whose
-  target can return to it, lies on an ear.
-* `TauCeti.Network.EarDecomposition.exists_earDecomposition_top_extend`: in a finite strongly
-  connected network, every directed ear decomposition of a subnetwork extends to the whole
+* {forward}`TauCeti.Network.Ear.exists_mem_toSubnetwork_arrowSet`: an arrow leaving a subnetwork,
+  whose target can return to it, lies on an ear.
+* {forward}`TauCeti.Network.EarDecomposition.exists_earDecomposition_top_extend`: in a finite
+  strongly connected network, every directed ear decomposition of a subnetwork extends to the whole
   network, preserving its initial vertex, prefix stages, and displayed ears.
-* `TauCeti.Network.isStronglyConnected_iff_exists_earDecomposition_initialVertex`,
-  `TauCeti.Network.isStronglyConnected_iff_nonempty_earDecomposition`, and
-  `TauCeti.Network.nonempty_earDecomposition_top_iff`: directed ear characterizations of strong
-  connectivity.
-* `TauCeti.Network.exists_earDecomposition_of_isCycle` and
-  `TauCeti.Network.isStronglyConnected_iff_exists_cycle_earDecomposition`: extending a directed
-  cycle to a full ear decomposition and the cycle-starting characterization on nontrivial vertex
-  types.
+* {forward}`TauCeti.Network.isStronglyConnected_iff_exists_earDecomposition_initialVertex`,
+  {forward}`TauCeti.Network.isStronglyConnected_iff_nonempty_earDecomposition`, and
+  {forward}`TauCeti.Network.nonempty_earDecomposition_top_iff`: directed ear characterizations of
+  strong connectivity.
+* {forward}`TauCeti.Network.exists_earDecomposition_of_isCycle` and
+  {forward}`TauCeti.Network.isStronglyConnected_iff_exists_cycle_earDecomposition`: extending a
+  directed cycle to a full ear decomposition and the cycle-starting characterization on nontrivial
+  vertex types.
 
 ## References
 
-* J. Bang-Jensen, G. Gutin, *Digraphs: Theory, Algorithms and Applications*, 2nd ed., Springer,
+* J. Bang-Jensen, G. Gutin, _Digraphs: Theory, Algorithms and Applications_, 2nd ed., Springer,
   2009, Section 5.3.
 -/
 
@@ -163,8 +166,8 @@ namespace Ear
 
 variable {S : N.Subnetwork}
 
-/-- An arrow from a vertex `x` of `S`, not in `S`, followed by a path that meets `S` only at its
-last vertex `b`, is an ear: closed if `b = x` and open otherwise. -/
+/-- An arrow from a vertex {lean}`x` of {lean}`S`, not in {lean}`S`, followed by a path that meets
+{lean}`S` only at its last vertex {lean}`b`, is an ear: closed if $`b = x` and open otherwise. -/
 private theorem exists_mem_toSubnetwork_arrowSet_of_isPath {x y b : V} (e : N.Hom x y)
     (hx : x ∈ S.vertexSet) (he : ⟨x, y, e⟩ ∉ S.arrowSet) (hb : b ∈ S.vertexSet)
     (q : ArrowWalk N.Hom y b) (hq : q.IsPath)
@@ -207,8 +210,9 @@ private theorem exists_mem_toSubnetwork_arrowSet_of_isPath {x y b : V} (e : N.Ho
       rcases List.mem_cons.1 hv with rfl | hv
       exacts [hvx rfl, hvb (hqS v hv hvS)]
 
-/-- **Ears through a leaving arrow.** An arrow leaving a vertex of `S`, not itself in `S`, whose
-target can return to `S` along a directed walk, is traversed by some ear relative to `S`. -/
+/-- *Ears through a leaving arrow.* An arrow leaving a vertex of {lean}`S`, not itself in {lean}`S`,
+whose target can return to {lean}`S` along a directed walk, is traversed by some ear relative to
+{lean}`S`. -/
 theorem exists_mem_toSubnetwork_arrowSet {x y z : V} (e : N.Hom x y) (hx : x ∈ S.vertexSet)
     (he : ⟨x, y, e⟩ ∉ S.arrowSet) (hz : z ∈ S.vertexSet) (p : ArrowWalk N.Hom y z) :
     ∃ P : Ear S, ⟨x, y, e⟩ ∈ P.toSubnetwork.arrowSet := by
@@ -275,8 +279,8 @@ theorem exists_earDecomposition_top_extend [Finite V] [∀ v w, Finite (N.Hom v 
 
 end EarDecomposition
 
-/-- A finite network is strongly connected if and only if `⊤` admits a directed ear decomposition
-starting at a prescribed vertex `v₀`. -/
+/-- A finite network is strongly connected if and only if {lean}`(⊤ : N.Subnetwork)` admits a
+directed ear decomposition starting at a prescribed vertex {lean}`v₀`. -/
 theorem isStronglyConnected_iff_exists_earDecomposition_initialVertex
     [Finite V] [∀ v w, Finite (N.Hom v w)] (v₀ : V) :
     @Quiver.IsStronglyConnected V ⟨N.Hom⟩ ↔
@@ -286,7 +290,7 @@ theorem isStronglyConnected_iff_exists_earDecomposition_initialVertex
     (EarDecomposition.singleton (N := N) v₀)
   exact ⟨D, hinit⟩
 
-/-- **Directed ear decomposition.** A finite network on a nonempty vertex type is strongly
+/-- *Directed ear decomposition.* A finite network on a nonempty vertex type is strongly
 connected exactly when it can be built from a single vertex by adjoining directed open and closed
 ears, covering every vertex and arrow. -/
 theorem isStronglyConnected_iff_nonempty_earDecomposition [Finite V] [∀ v w, Finite (N.Hom v w)]
@@ -297,8 +301,8 @@ theorem isStronglyConnected_iff_nonempty_earDecomposition [Finite V] [∀ v w, F
     (EarDecomposition.singleton (N := N) (Classical.arbitrary V))
   exact ⟨D⟩
 
-/-- On any finite network, `⊤` admits a directed ear decomposition if and only if the vertex type
-is nonempty and the network is strongly connected. -/
+/-- On any finite network, {lean}`(⊤ : N.Subnetwork)` admits a directed ear decomposition if and
+only if the vertex type is nonempty and the network is strongly connected. -/
 theorem nonempty_earDecomposition_top_iff [Finite V] [∀ v w, Finite (N.Hom v w)] :
     Nonempty (EarDecomposition (⊤ : N.Subnetwork)) ↔
       Nonempty V ∧ @Quiver.IsStronglyConnected V ⟨N.Hom⟩ :=
@@ -306,7 +310,8 @@ theorem nonempty_earDecomposition_top_iff [Finite V] [∀ v w, Finite (N.Hom v w
     fun ⟨_, hN⟩ ↦ isStronglyConnected_iff_nonempty_earDecomposition.1 hN⟩
 
 /-- In a finite strongly connected network, every directed cycle appears as the initial closed ear
-and first positive stage (`stage 1`) of a directed ear decomposition of `⊤`. -/
+and first positive stage ($`\operatorname{stage}(1)`) of a directed ear decomposition of
+{lean}`(⊤ : N.Subnetwork)`. -/
 theorem exists_earDecomposition_of_isCycle [Finite V] [∀ v w, Finite (N.Hom v w)]
     (hN : @Quiver.IsStronglyConnected V ⟨N.Hom⟩) {v₀ : V} {c : ArrowWalk N.Hom v₀ v₀}
     (hc : c.IsCycle) :
@@ -334,10 +339,10 @@ theorem exists_earDecomposition_of_isCycle [Finite V] [∀ v w, Finite (N.Hom v 
   rw [hj, hstage j₁]
   exact EarDecomposition.ofIsCycle_stage_one hc j₁.isLt
 
-/-- **Cycle-starting directed ear characterization on nontrivial vertex types.** On a finite
-network with at least two vertices, strong connectivity is equivalent to the existence of a
-directed cycle of length at least `2` that forms `stage 1` of a directed ear decomposition of
-`⊤`. -/
+/-- *Cycle-starting directed ear characterization on nontrivial vertex types.* On a finite network
+with at least two vertices, strong connectivity is equivalent to the existence of a directed cycle
+of length at least $`2` that forms $`\operatorname{stage}(1)` of a directed ear decomposition of
+{lean}`(⊤ : N.Subnetwork)`. -/
 theorem isStronglyConnected_iff_exists_cycle_earDecomposition
     [Nontrivial V] [Finite V] [∀ v w, Finite (N.Hom v w)] :
     @Quiver.IsStronglyConnected V ⟨N.Hom⟩ ↔

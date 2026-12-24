@@ -8,23 +8,27 @@ module
 public import Mathlib.Combinatorics.Matroid.Rank.ENat
 public import Mathlib.Combinatorics.Matroid.Sum
 public import Mathlib.Data.Set.Card.Arithmetic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ranks in sums of matroids
 
-For a family `M : (i : ι) → Matroid (α i)` of matroids, Mathlib's `Matroid.sigma M` is the
-matroid on `(i : ι) × α i` in which a set is independent when its fibre over each `i` is
-independent in `M i`. When `ι` is finite, the rank of a set in this sum is the sum of the ranks of
-its fibres. The same holds for `Matroid.sum' M`, the sum of a family `M : ι → Matroid α` of
-matroids on one type, viewed as a matroid on `ι × α`.
-Matroid union arguments use this to compute ranks in the sum of a family of matroids.
+For a family $`M : (i : \iota) \to \operatorname{Matroid}(\alpha(i))` of matroids, Mathlib's
+{forward_lean}`Matroid.sigma M` is the matroid on $`(i : \iota) \times \alpha i` in which a set is
+independent when its fibre over each $`i` is independent in $`M(i)`. When $`\iota` is finite, the
+rank of a set in this sum is the sum of the ranks of its fibres. The same holds for
+{forward_lean}`Matroid.sum' M`, the sum of a family $`M : \iota \to \operatorname{Matroid}(\alpha)`
+of matroids on one type, viewed as a matroid on $`\iota \times \alpha`. Matroid union arguments use
+this to compute ranks in the sum of a family of matroids.
 
 ## Main declarations
 
-* `Matroid.eRk_sigma`: the rank function of the sum of finitely many matroids.
-* `Matroid.eRank_sigma`: the rank of that sum.
-* `Matroid.eRk_sum'`, `Matroid.eRank_sum'`: the same for the sum of finitely many matroids on one
-  type.
+* {forward}`Matroid.eRk_sigma`: the rank function of the sum of finitely many matroids.
+* {forward}`Matroid.eRank_sigma`: the rank of that sum.
+* {forward}`Matroid.eRk_sum'`, {forward}`Matroid.eRank_sum'`: the same for the sum of finitely many
+  matroids on one type.
 -/
 
 public section
@@ -36,8 +40,8 @@ namespace Matroid
 
 variable {ι : Type*}
 
-/-- The rank of a set `X` in the sum of finitely many matroids `M i` is the sum over `i` of the
-rank in `M i` of the fibre of `X` over `i`. -/
+/-- The rank of a set {lean}`X` in the sum of finitely many matroids $`M(i)` is the sum over $`i` of
+the rank in $`M(i)` of the fibre of {lean}`X` over $`i`. -/
 @[simp]
 lemma eRk_sigma [Fintype ι] {α : ι → Type*} (M : (i : ι) → Matroid (α i))
     (X : Set ((i : ι) × α i)) :
@@ -59,7 +63,7 @@ lemma eRk_sigma [Fintype ι] {α : ι → Type*} (M : (i : ι) → Matroid (α i
     simp
   rw [sigma_mk_injective.encard_image, ← hi.eRk_eq_encard, hfib, eRk_inter_ground]
 
-/-- The rank of the sum of finitely many matroids `M i` is the sum of their ranks. -/
+/-- The rank of the sum of finitely many matroids $`M(i)` is the sum of their ranks. -/
 @[simp]
 lemma eRank_sigma [Fintype ι] {α : ι → Type*} (M : (i : ι) → Matroid (α i)) :
     (Matroid.sigma M).eRank = ∑ i, (M i).eRank := by
@@ -68,8 +72,8 @@ lemma eRank_sigma [Fintype ι] {α : ι → Type*} (M : (i : ι) → Matroid (α
 
 variable {α : Type*}
 
-/-- The rank of a set `X` in the sum of finitely many matroids `M i` on one type is the sum over
-`i` of the rank in `M i` of the fibre of `X` over `i`. -/
+/-- The rank of a set {lean}`X` in the sum of finitely many matroids $`M(i)` on one type is the sum
+over $`i` of the rank in $`M(i)` of the fibre of {lean}`X` over $`i`. -/
 @[simp]
 lemma eRk_sum' [Fintype ι] (M : ι → Matroid α) (X : Set (ι × α)) :
     (Matroid.sum' M).eRk X = ∑ i, (M i).eRk (Prod.mk i ⁻¹' X) := by
@@ -83,7 +87,7 @@ lemma eRk_sum' [Fintype ι] (M : ι → Matroid α) (X : Set (ι × α)) :
   ext x
   simp [e]
 
-/-- The rank of the sum of finitely many matroids `M i` on one type is the sum of their ranks. -/
+/-- The rank of the sum of finitely many matroids $`M(i)` on one type is the sum of their ranks. -/
 @[simp]
 lemma eRank_sum' [Fintype ι] (M : ι → Matroid α) :
     (Matroid.sum' M).eRank = ∑ i, (M i).eRank := by

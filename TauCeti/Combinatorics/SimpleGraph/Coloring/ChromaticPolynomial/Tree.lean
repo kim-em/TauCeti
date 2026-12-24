@@ -7,26 +7,30 @@ module
 
 public import Mathlib.Combinatorics.SimpleGraph.Acyclic
 public import TauCeti.Combinatorics.SimpleGraph.Coloring.ChromaticPolynomial.Pendant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The chromatic polynomial of trees
 
-By induction on the number of vertices, using the pendant-removal formula, a tree on `n`
-vertices has chromatic polynomial `P = X (X - 1) ^ (n - 1)`.
+By induction on the number of vertices, using the pendant-removal formula, a tree on $`n`
+vertices has chromatic polynomial $`P = X (X - 1)^{n - 1}`.
 
 ## Main results
 
-* `SimpleGraph.IsTree.chromaticPolynomial_eq`: a tree has `P = X * (X - 1) ^ (Nat.card V - 1)`.
+* {forward}`SimpleGraph.IsTree.chromaticPolynomial_eq`: a tree has
+  {forward_lean}`P = X * (X - 1) ^ (Nat.card V - 1)`.
 
 ## References
 
-* N. Biggs, *Algebraic Graph Theory*, 2nd ed., Cambridge University Press, 1993, Chapter 9,
+* N. Biggs, _Algebraic Graph Theory_, 2nd ed., Cambridge University Press, 1993, Chapter 9,
   pp. 64–65, and Corollary 9.4, p. 65.
 
-The colouring count for a tree by removal of a leaf (`IsTree.chromaticPolynomial_eq`) follows
-the corresponding result in B. Braams,
-`lean-ASGT`, file `ASGT/GraphPolynomials/Chromatic.lean`
-(<https://github.com/bjbraams/lean-ASGT>).
+The colouring count for a tree by removal of a leaf
+({forward (full := SimpleGraph.IsTree.chromaticPolynomial_eq)}`IsTree.chromaticPolynomial_eq`)
+follows the corresponding result in B. Braams, [lean-ASGT](https://github.com/bjbraams/lean-ASGT),
+file ASGT/GraphPolynomials/Chromatic.lean ({url}`https://github.com/bjbraams/lean-ASGT`).
 -/
 
 public section
@@ -37,7 +41,7 @@ namespace SimpleGraph
 
 variable {V : Type*} {G : SimpleGraph V}
 
-/-- **Trees.** A tree on `n` vertices has chromatic polynomial `X * (X - 1) ^ (n - 1)`. -/
+/-- *Trees.* A tree on $`n` vertices has chromatic polynomial $`X \cdot (X - 1)^{n - 1}`. -/
 theorem IsTree.chromaticPolynomial_eq [Fintype G.edgeSet] (hG : G.IsTree) :
     G.chromaticPolynomial = X * (X - 1) ^ (Nat.card V - 1) := by
   have : Finite V := hG.connected.preconnected.finite_support_iff_finite.1

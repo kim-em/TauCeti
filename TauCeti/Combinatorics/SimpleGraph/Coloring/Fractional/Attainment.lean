@@ -7,26 +7,29 @@ module
 
 public import TauCeti.Combinatorics.SimpleGraph.Coloring.Fractional.Basic
 import Mathlib.Data.Rat.BigOperators
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Optimal fractional colourings
 
-The fractional chromatic number `χ_f(G)` of a finite graph, defined as the infimum of the total
+The fractional chromatic number $`\chi_f(G)` of a finite graph, defined as the infimum of the total
 weights of the fractional colourings, is a minimum, and it is attained at a fractional colouring
-with rational weights. The fractional colourings of `G` restrict to the fractional covers of the
+with rational weights. The fractional colourings of $`G` restrict to the fractional covers of the
 family of its cocliques, with the same total weight, and for that family the linear program has a
-rational optimum (`TauCeti.exists_isFractionalCover_ratCast_sum_mul_le`).
+rational optimum ({name}`TauCeti.exists_isFractionalCover_ratCast_sum_mul_le`).
 
 ## Main results
 
-* `SimpleGraph.exists_isFractionalColoring_sum_eq`: some fractional colouring with rational
-  weights has total weight `χ_f(G)`.
-* `SimpleGraph.isLeast_fractionalChromaticNumber`: `χ_f(G)` is the least total weight of a
-  fractional colouring.
+* {forward}`SimpleGraph.exists_isFractionalColoring_sum_eq`: some fractional colouring with rational
+  weights has total weight $`\chi_f(G)`.
+* {forward}`SimpleGraph.isLeast_fractionalChromaticNumber`: $`\chi_f(G)` is the least total weight
+  of a fractional colouring.
 
 ## References
 
-* C. Godsil and G. Royle, *Algebraic Graph Theory*, Springer GTM 207 (2001), Theorem 7.3.2,
+* C. Godsil and G. Royle, _Algebraic Graph Theory_, Springer GTM 207 (2001), Theorem 7.3.2,
   p. 138.
 -/
 
@@ -39,7 +42,7 @@ namespace SimpleGraph
 variable {V : Type*} [Fintype V] [DecidableEq V] {G : SimpleGraph V}
 
 variable (G) in
-/-- **Rational optimal fractional colourings** (Godsil–Royle, Theorem 7.3.2). The fractional
+/-- *Rational optimal fractional colourings* (Godsil–Royle, Theorem 7.3.2). The fractional
 chromatic number of a finite graph is attained, at a fractional colouring with rational
 weights. -/
 theorem exists_isFractionalColoring_sum_eq :

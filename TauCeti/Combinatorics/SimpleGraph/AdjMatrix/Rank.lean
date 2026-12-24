@@ -11,22 +11,25 @@ public import Mathlib.LinearAlgebra.Matrix.Rank
 import TauCeti.Combinatorics.SimpleGraph.AdjMatrix.Basic
 import TauCeti.LinearAlgebra.Matrix.Rank
 import TauCeti.LinearAlgebra.Matrix.Rank.Block
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The rank of `θ I - A` for an adjacency matrix `A`
+# The rank of $`\theta I - A` for an adjacency matrix $`A`
 
-For a simple graph `G` on a finite vertex type with adjacency matrix `A` over a field, the rank
-of `θ I - A` is the codimension of the eigenspace of `A` for `θ`. This file collects how this
-rank behaves under graph isomorphisms and disjoint unions.
+For a simple graph $`G` on a finite vertex type with adjacency matrix $`A` over a field, the rank of
+$`\theta I - A` is the codimension of the eigenspace of $`A` for $`\theta`. This file collects how
+this rank behaves under graph isomorphisms and disjoint unions.
 
 ## Main statements
 
-* `SimpleGraph.one_le_rank_smul_one_sub_adjMatrix`: for `θ ≠ 0` and a nonempty vertex type,
-  `θ I - A` has positive rank.
-* `SimpleGraph.Iso.rank_smul_one_sub_adjMatrix`: isomorphic graphs have the same rank of
-  `θ I - A`.
-* `SimpleGraph.rank_smul_one_sub_adjMatrix_sum`: the rank of `θ I - A` is additive over disjoint
-  unions.
+* {forward}`SimpleGraph.one_le_rank_smul_one_sub_adjMatrix`: for $`\theta \ne 0` and a nonempty
+  vertex type, $`\theta I - A` has positive rank.
+* {forward}`SimpleGraph.Iso.rank_smul_one_sub_adjMatrix`: isomorphic graphs have the same rank of
+  $`\theta I - A`.
+* {forward}`SimpleGraph.rank_smul_one_sub_adjMatrix_sum`: the rank of $`\theta I - A` is additive
+  over disjoint unions.
 -/
 
 public section
@@ -35,7 +38,7 @@ open Matrix
 
 namespace SimpleGraph
 
-/-- For `θ ≠ 0` on a nonempty vertex type, `θ I - A` has positive rank. -/
+/-- For $`\theta \ne 0` on a nonempty vertex type, $`\theta I - A` has positive rank. -/
 theorem one_le_rank_smul_one_sub_adjMatrix {V K : Type*} [Finite V] [DecidableEq V] [Field K]
     [Nonempty V] (G : SimpleGraph V) [DecidableRel G.Adj] {θ : K} (hθ : θ ≠ 0) :
     1 ≤ (θ • (1 : Matrix V V K) - G.adjMatrix K).rank := by
@@ -45,7 +48,7 @@ theorem one_le_rank_smul_one_sub_adjMatrix {V K : Type*} [Finite V] [DecidableEq
   have h0 := congrFun (congrFun h0 v) v
   exact hθ (by simpa using h0)
 
-/-- Isomorphic graphs have the same rank of `θ I - A`. -/
+/-- Isomorphic graphs have the same rank of $`\theta I - A`. -/
 theorem Iso.rank_smul_one_sub_adjMatrix {V W K : Type*} [DecidableEq V] [DecidableEq W]
     [Field K] {G : SimpleGraph V} {G' : SimpleGraph W} [DecidableRel G.Adj]
     [DecidableRel G'.Adj] (e : G ≃g G') (θ : K) :
@@ -55,7 +58,7 @@ theorem Iso.rank_smul_one_sub_adjMatrix {V W K : Type*} [DecidableEq V] [Decidab
   rw [← coe_reindexLinearEquiv K K, map_sub, map_smul, coe_reindexLinearEquiv, reindex_apply,
     submatrix_one_equiv]
 
-/-- The rank of `θ I - A` is additive over disjoint unions. -/
+/-- The rank of $`\theta I - A` is additive over disjoint unions. -/
 theorem rank_smul_one_sub_adjMatrix_sum {V W K : Type*} [Finite V] [DecidableEq V]
     [Finite W] [DecidableEq W] [Field K] (G : SimpleGraph V) (H : SimpleGraph W)
     [DecidableRel G.Adj] [DecidableRel H.Adj] [DecidableRel (G ⊕g H).Adj] (θ : K) :

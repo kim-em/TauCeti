@@ -11,53 +11,62 @@ public import TauCeti.Algebra.Order.Ring.Cast
 public import TauCeti.Combinatorics.Network.Coefficients
 public import TauCeti.Combinatorics.Network.ShortestAugmentation
 import TauCeti.Data.Rat.Cast.Order
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nonnegative coefficients for finite flows
 
-Capacities and arrow values can live in `Nonneg K`, while excess and flow value remain in the
-ordered additive group `K`. `NonnegFlow` is just an ordinary flow for the coerced capacities,
-not a second flow structure. `Flow.nonnegAssignment` recovers its nonnegative arrow values.
-Coercing finite cut sums agrees with computing them in `K`, so max-flow/min-cut and
-additive-subgroup integrality apply directly, including for `Nonneg ℚ` and `Nonneg ℝ`.
+Capacities and arrow values can live in $`\operatorname{Nonneg}(K)`, while excess and flow value
+remain in the ordered additive group $`K`. {forward (full := TauCeti.NonnegFlow)}`NonnegFlow` is
+just an ordinary flow for the coerced capacities, not a second flow structure.
+{forward (full := TauCeti.Flow.nonnegAssignment)}`Flow.nonnegAssignment` recovers its nonnegative
+arrow values. Coercing finite cut sums agrees with computing them in $`K`, so max-flow/min-cut and
+additive-subgroup integrality apply directly, including for {lean}`Nonneg ℚ` and {lean}`Nonneg ℝ`.
 
-For natural capacities, `NatFlow` uses integer excess. Its arrow values are recovered by
-`Flow.natAssignment`, with exact round trips, capacity bounds, and natural cut sums.
-The named rational and real interfaces specialize this API, and reverse recovery lemmas
-characterize assignments by their nonnegative or natural arrow values.
+For natural capacities, {forward (full := TauCeti.NatFlow)}`NatFlow` uses integer excess. Its arrow
+values are recovered by {forward (full := TauCeti.Flow.natAssignment)}`Flow.natAssignment`, with
+exact round trips, capacity bounds, and natural cut sums. The named rational and real interfaces
+specialize this API, and reverse recovery lemmas characterize assignments by their nonnegative or
+natural arrow values.
 
-Natural capacities can also be read through `Nat.cast` in any ordered additive group `K` with
-`0 ≤ 1`, such as `ℤ`, `ℚ` or `ℝ`. The flow `NatFlow.castFlow K f` over `K` is the integer flow
-`f` with its coefficients changed along the integer cast by `Flow.map`; it has the same natural
-arrow values, and its value is the cast of the value of `f`. Its range consists of the flows over
-`K` with natural arrow values. It always preserves maximality, and when `1 ≠ 0` in `K` it is
-injective and also reflects maximality. Changing its coefficients further along an
-order-preserving additive map `φ : K →+o L` with `φ 1 = 1`, such as
-`Rat.castOrderAddMonoidHom ℝ : ℚ →+o ℝ`, gives the flow over `L` with the same natural arrow
-values. A flow over `ℚ` with natural arrow values therefore
-has the same arrow values, value and maximality as the corresponding flows over `ℤ` and `ℝ`.
-Casting a maximum integer flow and its attaining natural cut gives a maximum flow over `K` with
-natural arrow values whose value is the cast of a natural cut capacity. Over linearly ordered `K`
-this is the case `H = AddSubgroup.zmultiples 1` of the integrality theorem
-`Flow.exists_isMaximum_mem`; casting the integer case needs no linear order on `K`.
+Natural capacities can also be read through {name}`Nat.cast` in any ordered additive group $`K` with
+$`0 \le 1`, such as $`\mathbb{Z}`, $`\mathbb{Q}` or $`\mathbb{R}`. The flow
+{forward (full := TauCeti.NatFlow.castFlow)}`NatFlow.castFlow` applied to $`K` and $`f` over $`K` is
+the integer flow $`f` with its coefficients changed along the integer cast by
+{name (full := TauCeti.Flow.map)}`Flow.map`; it has the same natural arrow values, and its value is
+the cast of the value of $`f`. Its range consists of the flows over $`K` with natural arrow values.
+It always preserves maximality, and when $`1 \ne 0` in $`K` it is injective and also reflects
+maximality. Changing its coefficients further along an order-preserving additive map $`\varphi` from
+$`K` to $`L` with $`\varphi 1 = 1`, such as {lean}`Rat.castOrderAddMonoidHom ℝ : ℚ →+o ℝ`, gives the
+flow over $`L` with the same natural arrow values. A flow over $`\mathbb{Q}` with natural arrow
+values therefore has the same arrow values, value and maximality as the corresponding flows over
+$`\mathbb{Z}` and $`\mathbb{R}`. Casting a maximum integer flow and its attaining natural cut gives
+a maximum flow over $`K` with natural arrow values whose value is the cast of a natural cut
+capacity. Over linearly ordered $`K` this is the case
+{forward_lean (ns := TauCeti)}`H = AddSubgroup.zmultiples (1 : ℤ)` of the integrality theorem
+{name (full := TauCeti.Flow.exists_isMaximum_mem)}`Flow.exists_isMaximum_mem`; casting the integer
+case needs no linear order on $`K`.
 
 ## Main definitions
 
-* `TauCeti.NatFlow.castFlow K f`: the flow over `K` with the natural arrow values of the integer
-  flow `f`.
+* {forward}`TauCeti.NatFlow.castFlow` applied to $`K` and $`f`: the flow over $`K` with the natural
+  arrow values of the integer flow $`f`.
 
 ## Main results
 
-* `TauCeti.NatFlow.exists_castFlow_eq_iff`: a flow over `K` comes from an integer flow exactly
-  when its arrow values are natural numbers.
-* `TauCeti.NatFlow.isMaximum_castFlow_iff`: when `1 ≠ 0` in `K`, `TauCeti.NatFlow.castFlow K`
-  preserves and reflects maximality.
-* `TauCeti.NatFlow.congr_map_castFlow`: changing coefficients along `K →+o L` takes
-  `castFlow K f` to `castFlow L f`.
-* `TauCeti.Flow.exists_isMaximum_eq_natCast`: for natural capacities, some maximum flow over `K`
-  has natural arrow values.
-* `TauCeti.Flow.exists_eq_natCast_val_eq_arrowSum`: max-flow/min-cut for natural capacities over
-  `K`, with natural arrow values and a natural cut capacity.
+* {forward}`TauCeti.NatFlow.exists_castFlow_eq_iff`: a flow over $`K` comes from an integer flow
+  exactly when its arrow values are natural numbers.
+* {forward}`TauCeti.NatFlow.isMaximum_castFlow_iff`: when $`1 \ne 0` in $`K`,
+  {forward}`TauCeti.NatFlow.castFlow` over $`K` preserves and reflects maximality.
+* {forward}`TauCeti.NatFlow.congr_map_castFlow`: changing coefficients along an order-preserving
+  additive map from $`K` to $`L` takes {forward_lean (ns := TauCeti.NatFlow)}`castFlow K f` to
+  {forward_lean (ns := TauCeti.NatFlow)}`castFlow L f`.
+* {forward}`TauCeti.Flow.exists_isMaximum_eq_natCast`: for natural capacities, some maximum flow
+  over $`K` has natural arrow values.
+* {forward}`TauCeti.Flow.exists_eq_natCast_val_eq_arrowSum`: max-flow/min-cut for natural capacities
+  over $`K`, with natural arrow values and a natural cut capacity.
 -/
 
 public section
@@ -83,7 +92,7 @@ section Nonnegative
 variable [AddCommGroup K] [Preorder K]
 variable [Fintype V] [∀ v w, Fintype (Q v w)]
 
-/-- Flows for nonnegative capacities, with excess and value computed in `K`. -/
+/-- Flows for nonnegative capacities, with excess and value computed in {lean}`K`. -/
 abbrev NonnegFlow (cap : Assignment Q (Nonneg K)) (s t : V) :=
   Flow (cap.map Nonneg.val) s t
 
@@ -141,7 +150,7 @@ variable [Fintype V] [∀ v w, Fintype (Q v w)]
 variable (cap : Assignment Q (Nonneg K)) {s t : V}
 
 /-- Max-flow/min-cut for nonnegative capacities, with an attaining assignment in any additive
-subgroup containing the coerced capacities. The cut sum is computed in `Nonneg K`. -/
+subgroup containing the coerced capacities. The cut sum is computed in {lean}`Nonneg K`. -/
 theorem exists_val_eq_coe_arrowSum_mem [DecidableEq V] (hst : s ≠ t)
     (H : AddSubgroup K) (hcap : ∀ ⦃x y⦄ (e : Q x y), (cap e : K) ∈ H) :
     ∃ f : NonnegFlow cap s t, (∀ ⦃x y⦄ (e : Q x y), (f.nonnegAssignment e : K) ∈ H) ∧
@@ -151,7 +160,8 @@ theorem exists_val_eq_coe_arrowSum_mem [DecidableEq V] (hst : s ≠ t)
   obtain ⟨S, hs, ht, hS⟩ := hf.exists_val_eq_arrowSum hst
   exact ⟨f, hfH, S, hs, ht, by simpa using hS⟩
 
-/-- Max-flow/min-cut for capacities in `Nonneg K`, with no additional coefficient assumptions. -/
+/-- Max-flow/min-cut for capacities in {lean}`Nonneg K`, with no additional coefficient assumptions.
+-/
 theorem exists_val_eq_coe_arrowSum [DecidableEq V] (hst : s ≠ t) :
     ∃ f : NonnegFlow cap s t, ∃ S : Finset V,
       s ∈ S ∧ t ∉ S ∧ f.val = (↑(arrowSum cap S Sᶜ) : K) := by
@@ -269,20 +279,22 @@ variable {cap : Assignment Q ℕ} {s t : V}
 namespace NatFlow
 
 variable (K) in
-/-- The ordinary flow for the natural capacities `cap` read in `K` whose arrow values are the
-natural arrow values of the integer flow `f`. It is `TauCeti.Flow.map` along the integer cast,
-with the mapped capacities written as `cap.map Nat.cast`. -/
+/-- The ordinary flow for the natural capacities {lean}`cap` read in {lean}`K` whose arrow values
+are the natural arrow values of the integer flow {lean}`f`. It is {name}`TauCeti.Flow.map` along the
+integer cast, with the mapped capacities written as {lean}`cap.map (Nat.cast : ℕ → K)`. -/
 def castFlow (f : NatFlow cap s t) : Flow (cap.map (Nat.cast : ℕ → K)) s t :=
   Flow.congr (cap.map_map_natCast (Int.castOrderAddMonoidHom K) (by simp)) rfl rfl
     (f.map (Int.castOrderAddMonoidHom K))
 
-/-- `f.castFlow K` is the image of `f` under the integer cast, with its capacities rewritten. -/
+/-- {lean}`f.castFlow K` is the image of {lean}`f` under the integer cast, with its capacities
+rewritten. -/
 theorem castFlow_eq_congr_map (f : NatFlow cap s t) :
     f.castFlow K = Flow.congr (cap.map_map_natCast (Int.castOrderAddMonoidHom K) (by simp))
       rfl rfl (f.map (Int.castOrderAddMonoidHom K)) :=
   (rfl)
 
-/-- The arrow values of `f.castFlow K` are the casts of the integer arrow values of `f`. -/
+/-- The arrow values of {lean}`f.castFlow K` are the casts of the integer arrow values of {lean}`f`.
+-/
 theorem castFlow_toFun_apply (f : NatFlow cap s t) {x y : V} (e : Q x y) :
     (f.castFlow K).toFun e = (f.toFun e : K) := by
   simp only [castFlow_eq_congr_map, Flow.toBoundedFlow_congr, BoundedFlow.congr_apply_toFun,
@@ -294,20 +306,20 @@ theorem castFlow_toFun (f : NatFlow cap s t) :
   funext x y e
   rw [castFlow_toFun_apply, Assignment.map_apply, ← f.coe_natAssignment e, Int.cast_natCast]
 
-/-- The value of `f.castFlow K` is the cast of the integer value of `f`. -/
+/-- The value of {lean}`f.castFlow K` is the cast of the integer value of {lean}`f`. -/
 @[simp]
 theorem val_castFlow (f : NatFlow cap s t) : (f.castFlow K).val = (f.val : K) := by
   rw [castFlow_eq_congr_map (K := K), Flow.toBoundedFlow_congr, BoundedFlow.val_congr]
   exact (Flow.val_map _ f).trans (congrFun (Int.coe_castOrderAddMonoidHom K) f.val)
 
-/-- Over `ℤ`, `TauCeti.NatFlow.castFlow` returns the integer flow itself. -/
+/-- Over $`\mathbb{Z}`, {name}`TauCeti.NatFlow.castFlow` returns the integer flow itself. -/
 @[simp]
 theorem castFlow_int (f : NatFlow cap s t) : f.castFlow ℤ = f :=
   Flow.ext <| funext fun _ ↦ funext fun _ ↦ funext fun e ↦ by
     rw [castFlow_toFun_apply, Int.cast_id]
 
-/-- A flow over `K` for natural capacities comes from an integer flow exactly when its arrow values
-are natural numbers. -/
+/-- A flow over {lean}`K` for natural capacities comes from an integer flow exactly when its arrow
+values are natural numbers. -/
 theorem exists_castFlow_eq_iff {g : Flow (cap.map (Nat.cast : ℕ → K)) s t} :
     (∃ f : NatFlow cap s t, f.castFlow K = g) ↔ ∃ a : Assignment Q ℕ, g.toFun = a.map Nat.cast := by
   refine ⟨fun ⟨f, hf⟩ ↦ ⟨f.natAssignment, hf ▸ castFlow_toFun f⟩, fun ⟨a, ha⟩ ↦ ?_⟩
@@ -335,7 +347,7 @@ theorem exists_castFlow_eq_iff {g : Flow (cap.map (Nat.cast : ℕ → K)) s t} :
         simpa [hexc] using g.excessAt_sink_nonneg }
   exact ⟨f, Flow.ext <| by rw [castFlow_toFun, Flow.natAssignment_eq f rfl, ha]⟩
 
-/-- When `1 ≠ 0` in `K`, distinct integer flows give distinct flows over `K`. -/
+/-- When $`1 \ne 0` in {lean}`K`, distinct integer flows give distinct flows over {lean}`K`. -/
 theorem castFlow_injective [NeZero (1 : K)] :
     Function.Injective (fun f : NatFlow cap s t ↦ f.castFlow K) := by
   intro f g h
@@ -344,7 +356,7 @@ theorem castFlow_injective [NeZero (1 : K)] :
   refine (Int.cast_strictMono (R := K)).injective ?_
   simpa only [castFlow_toFun_apply] using congrArg (fun f ↦ f.toFun e) h
 
-/-- The flow over `K` with the natural arrow values of a maximum integer flow is maximum. -/
+/-- The flow over {lean}`K` with the natural arrow values of a maximum integer flow is maximum. -/
 theorem isMaximum_castFlow {f : NatFlow cap s t} (hf : f.IsMaximum) :
     (f.castFlow K).IsMaximum := by
   rcases eq_or_ne s t with rfl | hst
@@ -353,16 +365,17 @@ theorem isMaximum_castFlow {f : NatFlow cap s t} (hf : f.IsMaximum) :
   rw [castFlow_eq_congr_map, Flow.isMaximum_congr_iff]
   exact hf.map hst _
 
-/-- When `1 ≠ 0` in `K`, an integer flow for natural capacities is maximum exactly when the flow
-over `K` with the same natural arrow values is maximum. -/
+/-- When $`1 \ne 0` in {lean}`K`, an integer flow for natural capacities is maximum exactly when the
+flow over {lean}`K` with the same natural arrow values is maximum. -/
 theorem isMaximum_castFlow_iff [NeZero (1 : K)] {f : NatFlow cap s t} :
     (f.castFlow K).IsMaximum ↔ f.IsMaximum := by
   refine ⟨fun hf ↦ Flow.isMaximum_iff.2 fun g ↦ ?_, isMaximum_castFlow⟩
   have hg := Flow.isMaximum_iff.1 hf (castFlow K g)
   rwa [val_castFlow, val_castFlow, Int.cast_le] at hg
 
-/-- Changing the coefficients of `f.castFlow K` along an order-preserving additive map
-`φ : K →+o L` with `φ 1 = 1`, such as the rational cast from `ℚ` to `ℝ`, gives `f.castFlow L`. -/
+/-- Changing the coefficients of {lean}`f.castFlow K` along an order-preserving additive map
+{lean}`φ : K →+o L` with {lean}`φ 1 = 1`, such as the rational cast from $`\mathbb{Q}` to
+$`\mathbb{R}`, gives {lean}`f.castFlow L`. -/
 theorem congr_map_castFlow {L : Type*} [AddCommGroupWithOne L] [PartialOrder L]
     [IsOrderedAddMonoid L] [ZeroLEOneClass L] (φ : K →+o L) (hφ : φ 1 = 1) (f : NatFlow cap s t) :
     Flow.congr (cap.map_map_natCast φ hφ) rfl rfl ((f.castFlow K).map φ) = f.castFlow L :=
@@ -376,9 +389,10 @@ namespace Flow
 
 variable (cap)
 
-/-- **Integrality for natural capacities.** For natural capacities read in an ordered additive
-group `K` with `0 ≤ 1`, such as `ℤ`, `ℚ` or `ℝ`, some maximum ordinary flow has natural arrow
-values: the flow over `K` with the arrow values of a maximum integer flow. -/
+/-- *Integrality for natural capacities.* For natural capacities read in an ordered additive group
+{lean}`K` with $`0 \le 1`, such as $`\mathbb{Z}`, $`\mathbb{Q}` or $`\mathbb{R}`, some maximum
+ordinary flow has natural arrow values: the flow over {lean}`K` with the arrow values of a maximum
+integer flow. -/
 theorem exists_isMaximum_eq_natCast :
     ∃ (f : Flow (cap.map (Nat.cast : ℕ → K)) s t) (a : Assignment Q ℕ),
       f.IsMaximum ∧ f.toFun = a.map Nat.cast := by
@@ -387,10 +401,10 @@ theorem exists_isMaximum_eq_natCast :
   exact ⟨NatFlow.castFlow K f, f.natAssignment, NatFlow.isMaximum_castFlow hf,
     NatFlow.castFlow_toFun f⟩
 
-/-- **Max-flow/min-cut for natural capacities.** For natural capacities read in an ordered
-additive group `K` with `0 ≤ 1` and distinct terminals, some ordinary flow over `K` with natural
-arrow values has value equal to the cast of the natural capacity of the arrows leaving some vertex
-set containing `s` but not `t`. -/
+/-- *Max-flow/min-cut for natural capacities.* For natural capacities read in an ordered additive
+group {lean}`K` with $`0 \le 1` and distinct terminals, some ordinary flow over {lean}`K` with
+natural arrow values has value equal to the cast of the natural capacity of the arrows leaving some
+vertex set containing {lean}`s` but not {lean}`t`. -/
 theorem exists_eq_natCast_val_eq_arrowSum [DecidableEq V] (hst : s ≠ t) :
     ∃ (f : Flow (cap.map (Nat.cast : ℕ → K)) s t) (a : Assignment Q ℕ) (S : Finset V),
       f.toFun = a.map Nat.cast ∧ s ∈ S ∧ t ∉ S ∧ f.val = ((arrowSum cap S Sᶜ : ℕ) : K) := by
@@ -403,7 +417,7 @@ end Flow
 end NaturalCoefficients
 
 /-! The following examples include parallel arrows, opposite arrows, and loops. Only the two
-arrows from `false` to `true` contribute to the displayed cuts. -/
+arrows from {name}`false` to {name}`true` contribute to the displayed cuts. -/
 
 example : ∃ f : NatFlow (Q := fun _ _ : Bool ↦ Fin 2) (fun _ _ _ ↦ 3) false true,
     f.val = 6 ∧ ∀ ⦃x y⦄ (e : Fin 2), f.natAssignment (x := x) (y := y) e ≤ 3 := by
@@ -415,10 +429,11 @@ example : ∃ f : NatFlow (Q := fun _ _ : Bool ↦ Fin 2) (fun _ _ _ ↦ 3) fals
   refine ⟨f, ?_, fun _ _ e ↦ f.natAssignment_le e⟩
   simpa [hS, arrowSum_def, Finset.card_compl] using h
 
-/-! The following examples read the same capacities `3` in `ℚ` and in `ℝ`. A maximum flow over `ℝ`
-with natural arrow values has value `6`. A maximum flow over `ℚ` with natural arrow values comes
-from an integer flow; casting it to `ℝ` gives the flow over `ℝ` with the same natural arrow
-values, which is again maximum, with the same value. -/
+/-! The following examples read the same capacities $`3` in $`\mathbb{Q}` and in $`\mathbb{R}`. A
+maximum flow over $`\mathbb{R}` with natural arrow values has value $`6`. A maximum flow over
+$`\mathbb{Q}` with natural arrow values comes from an integer flow; casting it to $`\mathbb{R}`
+gives the flow over $`\mathbb{R}` with the same natural arrow values, which is again maximum, with
+the same value. -/
 
 example : ∃ (f : Flow (Assignment.map (fun _ _ _ ↦ 3 : Assignment (fun _ _ : Bool ↦ Fin 2) ℕ)
       (Nat.cast : ℕ → ℝ)) false true) (a : Assignment (fun _ _ : Bool ↦ Fin 2) ℕ),
@@ -478,11 +493,12 @@ section RationalReal
 
 variable [Fintype V] [∀ x y, Fintype (Q x y)]
 
-/-- Ordinary rational flows with capacities in `ℚ≥0`, using its canonical rational coercion. -/
+/-- Ordinary rational flows with capacities in $`\mathbb{Q}\ge0`, using its canonical rational
+coercion. -/
 abbrev NNRatFlow (cap : Assignment Q ℚ≥0) (s t : V) :=
   Flow (cap.map NNRat.coeHom) s t
 
-/-- Ordinary real flows with capacities in `ℝ≥0`, using its canonical real coercion. -/
+/-- Ordinary real flows with capacities in $`\mathbb{R}\ge0`, using its canonical real coercion. -/
 abbrev NNRealFlow (cap : Assignment Q ℝ≥0) (s t : V) :=
   Flow (cap.map NNReal.toRealHom) s t
 
@@ -538,7 +554,7 @@ theorem NNRealFlow.toNNReal_le {cap : Assignment Q ℝ≥0} {s t : V} (f : NNRea
     f.toNNReal ≤ cap :=
   fun _ _ e ↦ f.nonnegAssignment_le e
 
-/-- Max-flow/min-cut and subgroup integrality for capacities in `ℚ≥0`. -/
+/-- Max-flow/min-cut and subgroup integrality for capacities in $`\mathbb{Q}\ge0`. -/
 theorem NNRatFlow.exists_val_eq_arrowSum_mem [DecidableEq V]
     {cap : Assignment Q ℚ≥0} {s t : V} (hst : s ≠ t) (H : AddSubgroup ℚ)
     (hcapH : ∀ ⦃x y⦄ (e : Q x y), (cap e : ℚ) ∈ H) :
@@ -549,7 +565,7 @@ theorem NNRatFlow.exists_val_eq_arrowSum_mem [DecidableEq V]
     NonnegFlow.exists_val_eq_coe_arrowSum_mem cap hst H hcapH
   exact ⟨f, S, hs, ht, hval, hfH⟩
 
-/-- Max-flow/min-cut and subgroup integrality for capacities in `ℝ≥0`. -/
+/-- Max-flow/min-cut and subgroup integrality for capacities in $`\mathbb{R}\ge0`. -/
 theorem NNRealFlow.exists_val_eq_arrowSum_mem [DecidableEq V]
     {cap : Assignment Q ℝ≥0} {s t : V} (hst : s ≠ t) (H : AddSubgroup ℝ)
     (hcapH : ∀ ⦃x y⦄ (e : Q x y), (cap e : ℝ) ∈ H) :

@@ -11,48 +11,54 @@ import TauCeti.Combinatorics.SimpleGraph.Coloring.Edge.Kempe
 import TauCeti.Combinatorics.SimpleGraph.Coloring.Edge.Recolor
 import TauCeti.Combinatorics.SimpleGraph.Coloring.Edge.Rotation
 import Mathlib.GroupTheory.Perm.List
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Vizing's theorem
 
-A finite simple graph of maximum degree `Δ` is edge-colourable by `Δ + 1` colours (Vizing, 1964;
-Bondy–Murty, *Graph Theory with Applications*, Theorem 6.2, p. 93; Diestel, *Graph Theory*,
-Theorem 5.3.2, p. 132). Together with `SimpleGraph.maxDegree_le_chromaticIndex` this gives
-`Δ ≤ χ' ≤ Δ + 1`.
+A finite simple graph of maximum degree $`\Delta` is edge-colourable by $`\Delta + 1` colours
+(Vizing, 1964; Bondy–Murty, _Graph Theory with Applications_, Theorem 6.2, p. 93; Diestel, _Graph
+Theory_, Theorem 5.3.2, p. 132). Together with {name}`SimpleGraph.maxDegree_le_chromaticIndex` this
+gives $`\Delta \le \chi' \le \Delta + 1`.
 
 More generally, a graph on a finite vertex type in which every vertex has fewer neighbours than
 there are colours is edge-colourable by those colours
-(`SimpleGraph.edgeColorableWith_of_forall_degree_lt`).
+({forward}`SimpleGraph.edgeColorableWith_of_forall_degree_lt`).
 
 The proof is the fan argument of Diestel's proof of Theorem 5.3.2, pp. 132–133, by induction on the
-number of edges. An edge-colouring of the graph minus one edge `x y₀` is recorded as an
-edge-colouring by `Option α` in which `none` marks the uncoloured edge, so that every colouring in
-the argument lives on the same graph. Every vertex misses some colour of `α`. If the graph had no
-edge-colouring by `α`, then for every such colouring with uncoloured edge `x y`, a colour `a`
-missing at `x` and a colour `b` missing at `y`, the Kempe chain of `b` and `a` from `y` would end at
-`x`: otherwise the Kempe swap there frees `a` at `y`, and `a` colours `x y`. A fan at `x` is a
-sequence `y₀, …, y_l` of distinct neighbours of `x` in which the edge `x yᵢ₊₁` has a colour missing
-at `yᵢ`; shifting these colours along the fan moves the uncoloured edge to `x y_l`. A fan that
-cannot be extended leads to a contradiction: the colour missing at `y_l` is either missing at `x`,
-so that it colours `x y_l`, or it is the colour of an earlier edge `x yⱼ`, and then the two Kempe
-chains of the colourings with uncoloured edges `x y_l` and `x yⱼ₋₁` put three vertices with at most
-one Kempe neighbour each into one Kempe component
-(`SimpleGraph.EdgeColoring.eq_or_eq_of_reachable_kempeGraph`).
+number of edges. An edge-colouring of the graph minus one edge $`x y_0` is recorded as an
+edge-colouring by {forward_lean}`Option α` in which {name}`none` marks the uncoloured edge, so that
+every colouring in the argument lives on the same graph. Every vertex misses some colour of
+$`\alpha`. If the graph had no edge-colouring by $`\alpha`, then for every such colouring with
+uncoloured edge $`x y`, a colour $`a` missing at $`x` and a colour $`b` missing at $`y`, the Kempe
+chain of $`b` and $`a` from $`y` would end at $`x`: otherwise the Kempe swap there frees $`a` at
+$`y`, and $`a` colours $`x y`. A fan at $`x` is a sequence $`y_0, \ldots, y_l` of distinct
+neighbours of $`x` in which the edge $`x y_{i+1}` has a colour missing at $`y_i`; shifting these
+colours along the fan moves the uncoloured edge to $`x y_l`. A fan that cannot be extended leads to
+a contradiction: the colour missing at $`y_l` is either missing at $`x`, so that it colours
+$`x y_l`, or it is the colour of an earlier edge $`x y_j`, and then the two Kempe chains of the
+colourings with uncoloured edges $`x y_l` and $`x y_{j-1}` put three vertices with at most one Kempe
+neighbour each into one Kempe component
+({name}`SimpleGraph.EdgeColoring.eq_or_eq_of_reachable_kempeGraph`).
 
-The Kempe swaps and single-edge recolourings used here are those of `Edge/Kempe.lean` and
-`Edge/Recolor.lean`, adapted there from the Vizing's-theorem stack of Mathlib pull requests
+The Kempe swaps and single-edge recolourings used here are those of
+{module}`TauCeti.Combinatorics.SimpleGraph.Coloring.Edge.Kempe` and
+{module}`TauCeti.Combinatorics.SimpleGraph.Coloring.Edge.Recolor`, adapted there from the
+Vizing's-theorem stack of Mathlib pull requests
 [#43128](https://github.com/leanprover-community/mathlib4/pull/43128) and
-[#43130](https://github.com/leanprover-community/mathlib4/pull/43130) by Yiyang He and
-Daniel Raggi. Shifting the colours along a fan is a rotation of the colours at `x`, from
-`Edge/Rotation.lean`.
+[#43130](https://github.com/leanprover-community/mathlib4/pull/43130) by Yiyang He and Daniel Raggi.
+Shifting the colours along a fan is a rotation of the colours at $`x`, from
+{module}`TauCeti.Combinatorics.SimpleGraph.Coloring.Edge.Rotation`.
 
 ## Main declarations
 
-* `SimpleGraph.edgeColorableWith_of_forall_degree_lt`: with more colours than the degree of every
-  vertex, a graph on a finite vertex type is edge-colourable.
-* `SimpleGraph.edgeColorable_maxDegree_add_one`: a finite graph is edge-colourable by
-  `G.maxDegree + 1` colours.
-* `SimpleGraph.chromaticIndex_le_maxDegree_add_one`: the upper bound in Vizing's theorem.
+* {forward}`SimpleGraph.edgeColorableWith_of_forall_degree_lt`: with more colours than the degree of
+  every vertex, a graph on a finite vertex type is edge-colourable.
+* {forward}`SimpleGraph.edgeColorable_maxDegree_add_one`: a finite graph is edge-colourable by
+  $`\operatorname{maxDegree}(G) + 1` colours.
+* {forward}`SimpleGraph.chromaticIndex_le_maxDegree_add_one`: the upper bound in Vizing's theorem.
 -/
 
 public section
@@ -65,8 +71,8 @@ namespace EdgeColoring
 
 /-! ### Edge-colourings with one uncoloured edge -/
 
-/-- If the only uncoloured edge is `s(x, y)` and a colour of `α` is missing at both `x` and `y`,
-then that colour completes the colouring. -/
+/-- If the only uncoloured edge is $`s(x, y)` and a colour of {lean}`α` is missing at both {lean}`x`
+and {lean}`y`, then that colour completes the colouring. -/
 private theorem edgeColorableWith_of_mem_missingColors_both {c : G.EdgeColoring (Option α)}
     {x y : V} (hnone : ∀ e : G.edgeSet, c e = none → (e : Sym2 V) = s(x, y)) {a : α}
     (hx : some a ∈ missingColors c x) (hy : some a ∈ missingColors c y) :
@@ -77,9 +83,10 @@ private theorem edgeColorableWith_of_mem_missingColors_both {c : G.EdgeColoring 
   · exact Option.some_ne_none a ((hc'xy e hex).symm.trans he)
   · exact hex (hnone e ((hc' e hex).symm.trans he))
 
-/-- If `G` has no edge-colouring by `α`, the only uncoloured edge of `c` is `s(x, y)`, the colour
-`a` is missing at `x` and `b` at `y`, then `x` lies in the component of `y` in the Kempe graph of
-`b` and `a`: otherwise the Kempe swap at `y` frees `a` at `y`, and `a` colours `s(x, y)`. -/
+/-- If {lean}`G` has no edge-colouring by {lean}`α`, the only uncoloured edge of {lean}`c` is
+$`s(x, y)`, the colour {lean}`a` is missing at {lean}`x` and {lean}`b` at {lean}`y`, then {lean}`x`
+lies in the component of {lean}`y` in the Kempe graph of {lean}`b` and {lean}`a`: otherwise the
+Kempe swap at {lean}`y` frees {lean}`a` at {lean}`y`, and {lean}`a` colours $`s(x, y)`. -/
 private theorem reachable_kempeGraph_of_not_edgeColorableWith (hcol : ¬ G.EdgeColorableWith α)
     {c : G.EdgeColoring (Option α)} {x y : V}
     (hnone : ∀ e : G.edgeSet, c e = none → (e : Sym2 V) = s(x, y)) {a b : α}
@@ -99,20 +106,20 @@ section Fan
 
 variable (c : G.EdgeColoring (Option α)) (x y₀ : V) (m : V → α)
 
-/-- A fan at `x` starting at `y₀` (with respect to a choice `m v` of a colour missing at each
-vertex `v`) is a list `y₀ :: t` of distinct neighbours of `x` in which each edge `x yᵢ₊₁` has the
-colour `m yᵢ`. -/
+/-- A fan at {lean}`x` starting at {lean}`y₀` (with respect to a choice $`m(v)` of a colour missing
+at each vertex $`v`) is a list $`y_0 :: t` of distinct neighbours of {lean}`x` in which each edge
+$`x y_{i+1}` has the colour $`m y_i`. -/
 private def IsFan (t : List V) : Prop :=
   (y₀ :: t).Nodup ∧ (∀ z ∈ y₀ :: t, G.Adj x z) ∧
     (y₀ :: t).IsChain fun y z ↦ ∀ h : G.Adj x z, c ⟨s(x, z), h⟩ = some (m y)
 
 variable {c x y₀ m}
 
-/-- The fan consisting of `y₀` alone. -/
+/-- The fan consisting of {lean}`y₀` alone. -/
 private theorem isFan_nil (hxy₀ : G.Adj x y₀) : IsFan c x y₀ m [] :=
   ⟨List.nodup_singleton y₀, by simpa using hxy₀, List.isChain_singleton y₀⟩
 
-/-- The prefix `y₀, …, yⱼ` of a fan is a fan. -/
+/-- The prefix $`y_0, \ldots, y_j` of a fan is a fan. -/
 private theorem IsFan.take {t : List V} (ht : IsFan c x y₀ m t) (j : ℕ) :
     IsFan c x y₀ m (t.take j) := by
   have hsub : (y₀ :: t.take j).Sublist (y₀ :: t) := by
@@ -122,16 +129,16 @@ private theorem IsFan.take {t : List V} (ht : IsFan c x y₀ m t) (j : ℕ) :
   rw [← List.take_succ_cons]
   exact ht.2.2.take _
 
-/-- The cyclic shift of a fan sends neighbours of `x` to neighbours of `x`. -/
+/-- The cyclic shift of a fan sends neighbours of {lean}`x` to neighbours of {lean}`x`. -/
 private theorem IsFan.adj_formPerm [DecidableEq V] {t : List V} (ht : IsFan c x y₀ m t) (z : V)
     (hz : G.Adj x z) : G.Adj x ((y₀ :: t).formPerm z) := by
   by_cases hzl : z ∈ y₀ :: t
   · exact ht.2.1 _ (List.formPerm_apply_mem_of_mem hzl)
   · rwa [List.formPerm_apply_of_notMem hzl]
 
-/-- Along the cyclic shift of a fan, the new colour of each edge `x z` is the old one or is missing
-at `z`, provided `s(x, y₀)` is the only uncoloured edge: the edge `x yᵢ` receives `m yᵢ`, and the
-last edge `x y_l` receives `none`. -/
+/-- Along the cyclic shift of a fan, the new colour of each edge $`x z` is the old one or is missing
+at {lean}`z`, provided $`s(x, y_0)` is the only uncoloured edge: the edge $`x y_i` receives
+$`m y_i`, and the last edge $`x y_l` receives {name}`none`. -/
 private theorem IsFan.formPerm_valid [DecidableEq V] {t : List V} (ht : IsFan c x y₀ m t)
     (hm : ∀ v, some (m v) ∈ missingColors c v) (hxy₀ : G.Adj x y₀)
     (hc₀ : c ⟨s(x, y₀), hxy₀⟩ = none)
@@ -161,10 +168,10 @@ private theorem IsFan.formPerm_valid [DecidableEq V] {t : List V} (ht : IsFan c 
       exact hm _
   · exact Or.inl (apply_mk_congr c (List.formPerm_apply_of_notMem hzl) _ _)
 
-/-- Shifting the colours along a fan. If the only uncoloured edge is `s(x, y₀)`, the rotation at
-`x` by the cyclic shift of the fan gives each edge `x yᵢ` the colour of `x yᵢ₊₁` and leaves only
-`x y_l` uncoloured. Every colour missing at `x` stays missing there, and `m y_l` is missing at
-`y_l`. -/
+/-- Shifting the colours along a fan. If the only uncoloured edge is $`s(x, y_0)`, the rotation at
+{lean}`x` by the cyclic shift of the fan gives each edge $`x y_i` the colour of $`x y_{i+1}` and
+leaves only $`x y_l` uncoloured. Every colour missing at {lean}`x` stays missing there, and $`m y_l`
+is missing at $`y_l`. -/
 private theorem IsFan.exists_shift [DecidableEq V] {t : List V} (ht : IsFan c x y₀ m t)
     (hm : ∀ v, some (m v) ∈ missingColors c v) (hxy₀ : G.Adj x y₀)
     (hc₀ : c ⟨s(x, y₀), hxy₀⟩ = none)
@@ -184,9 +191,10 @@ private theorem IsFan.exists_shift [DecidableEq V] {t : List V} (ht : IsFan c x 
   rw [apply_mk_congr c hσyl _ hxy₀, hc₀] at he
   exact Option.some_ne_none _ he.symm
 
-/-- If the colour `m y_l` missing at the last vertex `y_l` of a fan is the colour of an edge `x z`
-with `z` on the fan, then `z = yⱼ₊₁` with `j + 1 < l` and `m yⱼ = m y_l`: `z ≠ y₀` because `x y₀` is
-uncoloured, and `z ≠ y_l` because `m y_l` is missing at `y_l`. -/
+/-- If the colour $`m y_l` missing at the last vertex $`y_l` of a fan is the colour of an edge
+$`x z` with {lean}`z` on the fan, then $`z = y_{j+1}` with $`j + 1 < l` and $`m y_j = m y_l`:
+$`z \ne y_0` because $`x y_0` is uncoloured, and $`z \ne y_l` because $`m y_l` is missing at $`y_l`.
+-/
 private theorem IsFan.exists_getElem_of_mem {t : List V} (ht : IsFan c x y₀ m t)
     (hm : ∀ v, some (m v) ∈ missingColors c v) (hxy₀ : G.Adj x y₀)
     (hc₀ : c ⟨s(x, y₀), hxy₀⟩ = none) {z : V} (hzl : z ∈ y₀ :: t) (hz : G.Adj x z)
@@ -211,11 +219,12 @@ private theorem IsFan.exists_getElem_of_mem {t : List V} (ht : IsFan c x y₀ m 
   exact mem_missingColors.1 (hm yl) ⟨s(x, l[j + 1]), hz⟩
     (by rw [← hjl]; exact Sym2.mem_mk_right _ _) hcz
 
-/-- The fan `y₀ :: t` cannot end in a vertex `y_l` whose chosen missing colour `m y_l` is the colour
-of an edge `x z` with `z` on the fan, if `G` has no edge-colouring by `α`. Here `z = yⱼ₊₁` with
-`j + 1 < l`, and the Kempe graph of `m y_l` and a colour `a` missing at `x` would contain `x`, `yⱼ`
-and `y_l` in one component: the shift along the whole fan joins `y_l` to `x` through `yⱼ`, and the
-shift along `y₀, …, yⱼ` joins `yⱼ` to `x` through `z`. All three miss one of the two colours. -/
+/-- The fan $`y_0 :: t` cannot end in a vertex $`y_l` whose chosen missing colour $`m y_l` is the
+colour of an edge $`x z` with {lean}`z` on the fan, if {lean}`G` has no edge-colouring by {lean}`α`.
+Here $`z = y_{j+1}` with $`j + 1 < l`, and the Kempe graph of $`m y_l` and a colour {lean}`a`
+missing at {lean}`x` would contain {lean}`x`, $`y_j` and $`y_l` in one component: the shift along
+the whole fan joins $`y_l` to {lean}`x` through $`y_j`, and the shift along $`y_0, \ldots, y_j`
+joins $`y_j` to {lean}`x` through {lean}`z`. All three miss one of the two colours. -/
 private theorem IsFan.false_of_mem {t : List V} (ht : IsFan c x y₀ m t)
     (hcol : ¬ G.EdgeColorableWith α) (hm : ∀ v, some (m v) ∈ missingColors c v)
     (hxy₀ : G.Adj x y₀) (hc₀ : c ⟨s(x, y₀), hxy₀⟩ = none)
@@ -262,10 +271,10 @@ private theorem IsFan.false_of_mem {t : List V} (ht : IsFan c x y₀ m t)
       (Or.inl (hm yl)) hK₃.symm (hK₃.symm.trans hK₁.symm) with h | h
   exacts [hylx h, hwyl h.symm]
 
-/-- A fan can be extended by one vertex, if `G` has no edge-colouring by `α`. Otherwise the colour
-`m y_l` missing at the last vertex `y_l` is missing at `x` too, and colours `x y_l` after the shift
-along the fan, or it is the colour of an edge `x z` with `z` on the fan, which
-`SimpleGraph.EdgeColoring.IsFan.false_of_mem` rules out. -/
+/-- A fan can be extended by one vertex, if {lean}`G` has no edge-colouring by {lean}`α`. Otherwise
+the colour $`m y_l` missing at the last vertex $`y_l` is missing at {lean}`x` too, and colours
+$`x y_l` after the shift along the fan, or it is the colour of an edge $`x z` with $`z` on the fan,
+which {name}`SimpleGraph.EdgeColoring.IsFan.false_of_mem` rules out. -/
 private theorem IsFan.exists_isFan_append {t : List V} (ht : IsFan c x y₀ m t)
     (hcol : ¬ G.EdgeColorableWith α) (hm : ∀ v, some (m v) ∈ missingColors c v)
     (hxy₀ : G.Adj x y₀) (hc₀ : c ⟨s(x, y₀), hxy₀⟩ = none)
@@ -301,9 +310,10 @@ private theorem IsFan.exists_isFan_append {t : List V} (ht : IsFan c x y₀ m t)
 
 end Fan
 
-/-- If the only uncoloured edge of an edge-colouring `c` by `Option α` is `s(x, y₀)`, and every
-vertex has fewer neighbours than there are colours in `α`, then `G` is edge-colourable by `α`:
-otherwise fans at `x` could be extended forever, but their vertices are distinct. -/
+/-- If the only uncoloured edge of an edge-colouring {lean}`c` by {lean}`Option α` is $`s(x, y_0)`,
+and every vertex has fewer neighbours than there are colours in {lean}`α`, then {lean}`G` is
+edge-colourable by {lean}`α`: otherwise fans at {lean}`x` could be extended forever, but their
+vertices are distinct. -/
 private theorem edgeColorableWith_of_eq_none [Finite V] [Finite α]
     (hdeg : ∀ v, (G.neighborSet v).ncard < Nat.card α) (c : G.EdgeColoring (Option α))
     {x y₀ : V} (hxy₀ : G.Adj x y₀) (hc₀ : c ⟨s(x, y₀), hxy₀⟩ = none)
@@ -357,7 +367,7 @@ private theorem edgeColorableWith_of_forall_ncard_lt [Finite V] [Finite α] (G :
   rw [extendOfMissing_apply_of_ne _ _ _ _ hne] at he'
   simp [c₁] at he'
 
-/-- **Vizing's theorem**, general form: a graph on a finite vertex type in which every vertex has
+/-- *Vizing's theorem*, general form: a graph on a finite vertex type in which every vertex has
 fewer neighbours than there are colours is edge-colourable by those colours. -/
 theorem edgeColorableWith_of_forall_degree_lt [Finite V] [G.LocallyFinite] [Fintype α]
     (h : ∀ v, G.degree v < Fintype.card α) : G.EdgeColorableWith α :=
@@ -365,7 +375,7 @@ theorem edgeColorableWith_of_forall_degree_lt [Finite V] [G.LocallyFinite] [Fint
     rw [ncard_neighborSet, Nat.card_eq_fintype_card]
     exact h v
 
-/-- **Vizing's theorem**: a finite graph is edge-colourable by one colour more than its maximum
+/-- *Vizing's theorem*: a finite graph is edge-colourable by one colour more than its maximum
 degree. -/
 theorem edgeColorable_maxDegree_add_one [Fintype V] [DecidableRel G.Adj] :
     G.EdgeColorable (G.maxDegree + 1) :=
@@ -373,8 +383,8 @@ theorem edgeColorable_maxDegree_add_one [Fintype V] [DecidableRel G.Adj] :
     rw [Fintype.card_fin]
     exact Nat.lt_succ_of_le (G.degree_le_maxDegree v)
 
-/-- **Vizing's theorem**: the chromatic index of a finite graph is at most one more than its
-maximum degree. With `SimpleGraph.maxDegree_le_chromaticIndex`, `Δ ≤ χ' ≤ Δ + 1`. -/
+/-- *Vizing's theorem*: the chromatic index of a finite graph is at most one more than its maximum
+degree. With {name}`SimpleGraph.maxDegree_le_chromaticIndex`, $`\Delta \le \chi' \le \Delta + 1`. -/
 theorem chromaticIndex_le_maxDegree_add_one [Fintype V] [DecidableRel G.Adj] :
     G.chromaticIndex ≤ G.maxDegree + 1 := by
   have := (chromaticIndex_le_iff_edgeColorable G).2 (edgeColorable_maxDegree_add_one (G := G))

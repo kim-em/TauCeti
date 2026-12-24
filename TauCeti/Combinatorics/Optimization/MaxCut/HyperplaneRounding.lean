@@ -11,56 +11,66 @@ public import TauCeti.Combinatorics.Optimization.MaxCut.GoemansWilliamsonConstan
 public import TauCeti.Combinatorics.Optimization.QuadraticBinary.Cuts
 import Mathlib.MeasureTheory.Integral.Average
 import TauCeti.Probability.Distributions.Gaussian.Sheppard
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The semidefinite relaxation of Max-Cut and hyperplane rounding
 
-The semidefinite relaxation of Max-Cut for a real weight matrix `w` maximizes
-`cutRelaxation w X = ∑ i, ∑ j, w i j * (1 - X i j) / 4` over the **elliptope** `TauCeti.elliptope`
-(see `TauCeti.Analysis.Matrix.Elliptope`), the set of real positive semidefinite matrices `X` with
-unit diagonal. These are exactly the Gram matrices `X i j = ⟪u i, u j⟫` of families of unit
-vectors. For symmetric `w`, the cut weight of a configuration `x` is the value of the relaxation
-at the rank-one matrix of its spins, so the relaxation bounds every cut from above.
+The semidefinite relaxation of Max-Cut for a real weight matrix $`w` maximizes
+$`\operatorname{cutRelaxation}(w, X) = \sum_i \sum_j w(i, j) \cdot (1 - X(i, j)) / 4` over the
+*elliptope* {name}`TauCeti.elliptope` (see {module}`TauCeti.Analysis.Matrix.Elliptope`), the set of
+real positive semidefinite matrices $`X` with unit diagonal. These are exactly the Gram matrices
+$`X(i, j) = \langle u(i), u(j)\rangle` of families of unit vectors. For symmetric $`w`, the cut
+weight of a configuration $`x` is the value of the relaxation at the rank-one matrix of its spins,
+so the relaxation bounds every cut from above.
 
-Goemans and Williamson round a family of unit vectors `u` to a cut by a random hyperplane: for a
-standard Gaussian vector `g`, `hyperplaneCut u g` puts `i` on the `true` side when `⟪g, u i⟫ < 0`.
-By the one-sided form of Sheppard's formula, an ordered pair `(i, j)` is cut from the `true` to the
-`false` side with probability `arccos ⟪u i, u j⟫ / (2π)`, which for nonnegative weights is at
-least `gwConstant` times its contribution `(1 - ⟪u i, u j⟫) / 4` to the relaxation. Hence the
-expected weight of the rounded cut is at least `gwConstant` times the value of the relaxation at
-the Gram matrix of `u`, and some cut does at least as well. Since the elliptope is compact, the
+Goemans and Williamson round a family of unit vectors $`u` to a cut by a random hyperplane: for a
+standard Gaussian vector $`g`, {name (full := TauCeti.hyperplaneCut)}`hyperplaneCut` of $`u` and
+$`g` puts $`i` on the {name}`true` side when $`\langle g, u(i)\rangle < 0`. By the one-sided form of
+Sheppard's formula, an ordered pair $`(i, j)` is cut from the {name}`true` to the {name}`false` side
+with probability $`\arccos \langle u(i), u(j)\rangle / (2\pi)`, which for nonnegative weights is at
+least {forward_lean (ns := TauCeti)}`gwConstant` times its contribution
+$`(1 - \langle u(i), u(j)\rangle) / 4` to the relaxation. Hence the expected weight of the rounded
+cut is at least {forward_lean (ns := TauCeti)}`gwConstant` times the value of the relaxation at the
+Gram matrix of $`u`, and some cut does at least as well. Since the elliptope is compact, the
 relaxation attains its maximum, and for nonnegative symmetric weights the maximum cut weight lies
-between `gwConstant` times that maximum and the maximum itself.
+between {forward_lean (ns := TauCeti)}`gwConstant` times that maximum and the maximum itself.
 
 All statements are for sums over ordered pairs, so the rounding guarantee needs no symmetry of
-`w`; only the comparison of cuts with the relaxation uses it.
+$`w`; only the comparison of cuts with the relaxation uses it.
 
 ## Main definitions
 
-* `TauCeti.cutRelaxation`: the objective `∑ i, ∑ j, w i j * (1 - X i j) / 4`.
-* `TauCeti.hyperplaneCut`: the configuration cut out of a family of vectors by a hyperplane.
+* {forward}`TauCeti.cutRelaxation`: the objective $`\sum_i \sum_j w(i, j) \cdot (1 - X(i, j)) / 4`.
+* {forward}`TauCeti.hyperplaneCut`: the configuration cut out of a family of vectors by a
+  hyperplane.
 
 ## Main results
 
-* `TauCeti.exists_isMaxOn_cutRelaxation`: the relaxation attains its maximum on the elliptope.
-* `Matrix.IsSymm.cutWeight_eq_cutRelaxation`: for symmetric `w`, the cut weight of `x` is the
-  relaxation at the rank-one matrix of the spins of `x`, which lies in the elliptope.
-* `TauCeti.integral_cutWeight_hyperplaneCut`: the expected weight of the hyperplane cut is
-  `∑ i, ∑ j, w i j * (arccos ⟪u i, u j⟫ / (2π))`.
-* `TauCeti.gwConstant_mul_cutRelaxation_le_integral`: for nonnegative weights, the expected weight
-  of the hyperplane cut is at least `gwConstant` times the relaxation at the Gram matrix.
-* `TauCeti.exists_gwConstant_mul_cutRelaxation_le_cutWeight`: for nonnegative weights, every point
-  of the elliptope is beaten, up to the factor `gwConstant`, by some cut.
-* `TauCeti.gwConstant_mul_cutRelaxation_le_iSup_cutWeight`,
-  `TauCeti.iSup_cutWeight_le_cutRelaxation`: for nonnegative weights, the maximum cut weight is at
-  least `gwConstant` times the maximum of the relaxation, and for symmetric weights at most that
-  maximum.
+* {forward}`TauCeti.exists_isMaxOn_cutRelaxation`: the relaxation attains its maximum on the
+  elliptope.
+* {forward}`Matrix.IsSymm.cutWeight_eq_cutRelaxation`: for symmetric $`w`, the cut weight of $`x` is
+  the relaxation at the rank-one matrix of the spins of $`x`, which lies in the elliptope.
+* {forward}`TauCeti.integral_cutWeight_hyperplaneCut`: the expected weight of the hyperplane cut is
+  $`\sum_i \sum_j w(i, j) \cdot (\arccos \langle u(i), u(j)\rangle / (2\pi))`.
+* {forward}`TauCeti.gwConstant_mul_cutRelaxation_le_integral`: for nonnegative weights, the expected
+  weight of the hyperplane cut is at least {forward_lean (ns := TauCeti)}`gwConstant` times the
+  relaxation at the Gram matrix.
+* {forward}`TauCeti.exists_gwConstant_mul_cutRelaxation_le_cutWeight`: for nonnegative weights,
+  every point of the elliptope is beaten, up to the factor
+  {forward_lean (ns := TauCeti)}`gwConstant`, by some cut.
+* {forward}`TauCeti.gwConstant_mul_cutRelaxation_le_iSup_cutWeight`,
+  {forward}`TauCeti.iSup_cutWeight_le_cutRelaxation`: for nonnegative weights, the maximum cut
+  weight is at least {forward_lean (ns := TauCeti)}`gwConstant` times the maximum of the relaxation,
+  and for symmetric weights at most that maximum.
 
 ## References
 
 * M. X. Goemans and D. P. Williamson, *Improved approximation algorithms for maximum cut and
-  satisfiability problems using semidefinite programming*, J. ACM **42** (1995), 1115–1145.
-* D. P. Williamson and D. B. Shmoys, *The design of approximation algorithms*, Cambridge
+  satisfiability problems using semidefinite programming*, J. ACM *42* (1995), 1115–1145.
+* D. P. Williamson and D. B. Shmoys, _The design of approximation algorithms_, Cambridge
   University Press, 2011, Section 6.2, Theorem 6.9.
 -/
 
@@ -87,8 +97,8 @@ theorem vecMulVec_spin_mem_elliptope (x : ι → Bool) :
 
 variable [Fintype ι]
 
-/-- The objective of the semidefinite relaxation of Max-Cut with weights `w` at a matrix `X`:
-`∑ i, ∑ j, w i j * (1 - X i j) / 4`. -/
+/-- The objective of the semidefinite relaxation of Max-Cut with weights {lean}`w` at a matrix
+{lean}`X`: {lean}`∑ i, ∑ j, w i j * (1 - X i j) / 4`. -/
 def cutRelaxation (w X : Matrix ι ι ℝ) : ℝ :=
   ∑ i, ∑ j, w i j * (1 - X i j) / 4
 
@@ -109,9 +119,9 @@ theorem exists_isMaxOn_cutRelaxation (w : Matrix ι ι ℝ) :
 
 end Relaxation
 
-/-- For symmetric weights `w`, the cut weight of a configuration `x` is the value of the
-semidefinite relaxation at the rank-one matrix of the spins of `x`, a point of the elliptope
-(`TauCeti.vecMulVec_spin_mem_elliptope`). -/
+/-- For symmetric weights {lean}`w`, the cut weight of a configuration {lean}`x` is the value of the
+semidefinite relaxation at the rank-one matrix of the spins of {lean}`x`, a point of the elliptope
+({name}`TauCeti.vecMulVec_spin_mem_elliptope`). -/
 theorem _root_.Matrix.IsSymm.cutWeight_eq_cutRelaxation {ι : Type*} [Fintype ι]
     {w : Matrix ι ι ℝ} (hw : w.IsSymm) (x : ι → Bool) :
     cutWeight w x = cutRelaxation w (vecMulVec (spin x) (spin x)) := by
@@ -127,8 +137,8 @@ section Rounding
 
 variable {ι E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- The cut of a family of vectors `u` by the hyperplane orthogonal to `g`: the configuration that
-is `true` at `i` when `⟪g, u i⟫ < 0`. -/
+/-- The cut of a family of vectors {lean}`u` by the hyperplane orthogonal to {lean}`g`: the
+configuration that is {name}`true` at $`i` when $`\langle g, u(i)\rangle < 0`. -/
 def hyperplaneCut (u : ι → E) (g : E) : ι → Bool :=
   fun i ↦ decide (⟪g, u i⟫ < 0)
 
@@ -142,8 +152,8 @@ theorem hyperplaneCut_eq_false_iff {u : ι → E} {g : E} {i : ι} :
     hyperplaneCut u g i = false ↔ 0 ≤ ⟪g, u i⟫ := by
   simp [hyperplaneCut]
 
-/-- The ordered pair `(i, j)` is cut by `hyperplaneCut u g` exactly when
-`⟪g, u i⟫ < 0 ≤ ⟪g, u j⟫`. -/
+/-- The ordered pair $`(i, j)` is cut by {lean}`hyperplaneCut u g` exactly when
+$`\langle g, u(i)\rangle < 0 \le \langle g, u(j)\rangle`. -/
 private theorem bit_hyperplaneCut_mul_one_sub_bit (u : ι → E) (g : E) (i j : ι) :
     bit (hyperplaneCut u g) i * (1 - bit (hyperplaneCut u g) j) =
       {g : E | ⟪g, u i⟫ < 0 ∧ 0 ≤ ⟪g, u j⟫}.indicator 1 g := by
@@ -170,9 +180,9 @@ theorem integrable_cutWeight_hyperplaneCut (μ : Measure E) [IsFiniteMeasure μ]
 
 variable [FiniteDimensional ℝ E]
 
-/-- **The expected weight of a hyperplane cut.** For unit vectors `u i` and a standard Gaussian
-vector `g`, the expected weight of `hyperplaneCut u g` is
-`∑ i, ∑ j, w i j * (arccos ⟪u i, u j⟫ / (2π))`. -/
+/-- *The expected weight of a hyperplane cut.* For unit vectors $`u(i)` and a standard Gaussian
+vector $`g`, the expected weight of the cut {lean}`hyperplaneCut u` at $`g` is
+$`\sum_i \sum_j w(i, j) \cdot (\arccos \langle u(i), u(j)\rangle / (2\pi))`. -/
 theorem integral_cutWeight_hyperplaneCut (w : Matrix ι ι ℝ) {u : ι → E} (hu : ∀ i, ‖u i‖ = 1) :
     ∫ g, cutWeight w (hyperplaneCut u g) ∂stdGaussian E =
       ∑ i, ∑ j, w i j * (arccos ⟪u i, u j⟫ / (2 * π)) := by
@@ -186,9 +196,9 @@ theorem integral_cutWeight_hyperplaneCut (w : Matrix ι ι ℝ) {u : ι → E} (
   rw [integral_const_mul, integral_indicator_one (measurableSet_inner_neg_and_inner_nonneg _ _),
     Probability.measureReal_stdGaussian_inner_neg_and_inner_nonneg (hu i) (hu j)]
 
-/-- **The Goemans–Williamson rounding bound.** For nonnegative weights `w` and unit vectors `u i`,
-the expected weight of the hyperplane cut is at least `gwConstant` times the value of the
-semidefinite relaxation at the Gram matrix of `u`. -/
+/-- *The Goemans–Williamson rounding bound.* For nonnegative weights {lean}`w` and unit vectors
+$`u(i)`, the expected weight of the hyperplane cut is at least {name}`gwConstant` times the value of
+the semidefinite relaxation at the Gram matrix of {lean}`u`. -/
 theorem gwConstant_mul_cutRelaxation_le_integral {w : Matrix ι ι ℝ} (hw : ∀ i j, 0 ≤ w i j)
     {u : ι → E} (hu : ∀ i, ‖u i‖ = 1) :
     gwConstant * cutRelaxation w (gram ℝ u) ≤
@@ -212,9 +222,10 @@ section Guarantee
 
 variable {ι : Type*} [Fintype ι] {w X : Matrix ι ι ℝ}
 
-/-- **The Goemans–Williamson guarantee.** For nonnegative weights `w`, every point `X` of the
-elliptope admits a configuration whose cut weight is at least `gwConstant * cutRelaxation w X`:
-a hyperplane cut of a family of unit vectors with Gram matrix `X`. -/
+/-- *The Goemans–Williamson guarantee.* For nonnegative weights {lean}`w`, every point {lean}`X` of
+the elliptope admits a configuration whose cut weight is at least
+{lean}`gwConstant * cutRelaxation w X`: a hyperplane cut of a family of unit vectors with Gram
+matrix {lean}`X`. -/
 theorem exists_gwConstant_mul_cutRelaxation_le_cutWeight (hw : ∀ i j, 0 ≤ w i j)
     (hX : X ∈ elliptope ι) : ∃ x, gwConstant * cutRelaxation w X ≤ cutWeight w x := by
   obtain ⟨u, hu, rfl⟩ := mem_elliptope_iff_exists_eq_gram.1 hX
@@ -222,15 +233,15 @@ theorem exists_gwConstant_mul_cutRelaxation_le_cutWeight (hw : ∀ i j, 0 ≤ w 
     (integrable_cutWeight_hyperplaneCut (stdGaussian (EuclideanSpace ℝ ι)) w u)
   exact ⟨hyperplaneCut u g, (gwConstant_mul_cutRelaxation_le_integral hw hu).trans hg⟩
 
-/-- For nonnegative weights `w`, the maximum cut weight is at least `gwConstant` times the value of
-the relaxation at any point of the elliptope. -/
+/-- For nonnegative weights {lean}`w`, the maximum cut weight is at least {name}`gwConstant` times
+the value of the relaxation at any point of the elliptope. -/
 theorem gwConstant_mul_cutRelaxation_le_iSup_cutWeight (hw : ∀ i j, 0 ≤ w i j)
     (hX : X ∈ elliptope ι) : gwConstant * cutRelaxation w X ≤ ⨆ x, cutWeight w x :=
   let ⟨x, hx⟩ := exists_gwConstant_mul_cutRelaxation_le_cutWeight hw hX
   hx.trans (le_ciSup (Finite.bddAbove_range _) x)
 
-/-- For symmetric weights `w`, the maximum cut weight is at most the maximum of the relaxation on
-the elliptope. -/
+/-- For symmetric weights {lean}`w`, the maximum cut weight is at most the maximum of the relaxation
+on the elliptope. -/
 theorem iSup_cutWeight_le_cutRelaxation (hw : w.IsSymm)
     (hX : IsMaxOn (cutRelaxation w) (elliptope ι) X) : ⨆ x, cutWeight w x ≤ cutRelaxation w X :=
   ciSup_le fun x ↦ (hw.cutWeight_eq_cutRelaxation x).trans_le

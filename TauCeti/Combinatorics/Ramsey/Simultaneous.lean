@@ -8,40 +8,45 @@ module
 public import TauCeti.Combinatorics.Ramsey.Hypergraph
 
 import Mathlib.Order.Hom.PowersetCard
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The simultaneous Ramsey theorem
 
-Given, for each uniformity `j`, a colouring `χ j` of the finite subsets of a type `α` with
-finitely many colours `κ j`, every large enough finite set `S` has a `t`-element subset `H` on
-which, for every `j ≤ k`, all `j`-element subsets have the same colour under `χ j`. In other
-words, on `H` the colour of a set of at most `k` elements depends only on its size. This is
-Sanders' iterated Ramsey theorem; it is how colourings of sets are reduced to colourings of their
-sizes, for instance when passing from Folkman's theorem on subset sums to the finite unions
-theorem.
+Given, for each uniformity $`j`, a colouring $`\chi j` of the finite subsets of a type $`\alpha`
+with finitely many colours $`\kappa j`, every large enough finite set $`S` has a $`t`-element subset
+$`H` on which, for every $`j \le k`, all $`j`-element subsets have the same colour under $`\chi j`.
+In other words, on $`H` the colour of a set of at most $`k` elements depends only on its size. This
+is Sanders' iterated Ramsey theorem; it is how colourings of sets are reduced to colourings of their
+sizes, for instance when passing from Folkman's theorem on subset sums to the finite unions theorem.
 
-The size of `S` needed is bounded by `TauCeti.simultaneousRamseyBound κ k t`, defined by the
-recursion `B(0, t) = t` and `B(k + 1, t) = B(k, max t R)`, where `R` is the hypergraph Ramsey
-number of uniformity `k + 1` for the constant demand `t` in the colours `κ (k + 1)`. The proof is
-an induction on `k`: a set homogeneous for the uniformities up to `k` and of size `max t R`
-contains, by Ramsey's theorem, a `t`-element subset homogeneous for uniformity `k + 1` as well.
+The size of $`S` needed is bounded by {forward_lean}`TauCeti.simultaneousRamseyBound κ k t`, defined
+by the recursion $`B(0, t) = t` and $`B(k + 1, t) = B(k, \max(t, R))`, where $`R` is the hypergraph
+Ramsey number of uniformity $`k + 1` for the constant demand $`t` in the colours $`\kappa (k + 1)`.
+The proof is an induction on $`k`: a set homogeneous for the uniformities up to $`k` and of size
+$`\max(t, R)` contains, by Ramsey's theorem, a $`t`-element subset homogeneous for uniformity
+$`k + 1` as well.
 
-The ordered form colours increasing tuples, that is order embeddings `Fin j ↪o Fin B`, instead of
-sets; an order embedding is determined by its image, so it follows by colouring each `j`-element
-subset of `Fin B` through its increasing enumeration.
+The ordered form colours increasing tuples, that is order embeddings {forward_lean}`Fin j ↪o Fin B`,
+instead of sets; an order embedding is determined by its image, so it follows by colouring each
+$`j`-element subset of {forward_lean}`Fin B` through its increasing enumeration.
 
 ## Main results
 
-* `TauCeti.simultaneousRamseyBound`: the recursive bound, with `TauCeti.le_simultaneousRamseyBound`.
-* `Finset.exists_simultaneous_ramsey_of_simultaneousRamseyBound_le`: the simultaneous Ramsey
-  theorem on any finite set of at least `simultaneousRamseyBound κ k t` elements.
-* `Finset.exists_simultaneous_ramsey`: the same with an unspecified bound.
-* `Fin.exists_orderEmbedding_simultaneous_ramsey`: the ordered form, for colourings of increasing
-  tuples in `Fin B`.
+* {forward}`TauCeti.simultaneousRamseyBound`: the recursive bound, with
+  {forward}`TauCeti.le_simultaneousRamseyBound`.
+* {forward}`Finset.exists_simultaneous_ramsey_of_simultaneousRamseyBound_le`: the simultaneous
+  Ramsey theorem on any finite set of at least
+  {forward_lean (ns := TauCeti)}`simultaneousRamseyBound κ k t` elements.
+* {forward}`Finset.exists_simultaneous_ramsey`: the same with an unspecified bound.
+* {forward}`Fin.exists_orderEmbedding_simultaneous_ramsey`: the ordered form, for colourings of
+  increasing tuples in {forward_lean}`Fin B`.
 
 ## References
 
-* J. H. Sanders, *A generalization of Schur's theorem*, excerpt from a 1968 Yale University Ph.D.
+* J. H. Sanders, _A generalization of Schur's theorem_, excerpt from a 1968 Yale University Ph.D.
   dissertation, arXiv:1712.03620, Lemma 1.
 -/
 
@@ -51,10 +56,10 @@ open Finset
 
 namespace TauCeti
 
-/-- The bound in the simultaneous Ramsey theorem for `t`-element sets homogeneous for every
-uniformity up to `k`, with colours `κ j` at uniformity `j`. It is defined by `B(0, t) = t` and
-`B(k + 1, t) = B(k, max t R)`, where `R` is the hypergraph Ramsey number of uniformity `k + 1` for
-the constant demand `t` in the colours `κ (k + 1)`. -/
+/-- The bound in the simultaneous Ramsey theorem for $`t`-element sets homogeneous for every
+uniformity up to $`k`, with colours $`\kappa j` at uniformity $`j`. It is defined by $`B(0, t) = t`
+and $`B(k + 1, t) = B(k, \max(t, R))`, where $`R` is the hypergraph Ramsey number of uniformity
+$`k + 1` for the constant demand $`t` in the colours $`\kappa (k + 1)`. -/
 noncomputable def simultaneousRamseyBound (κ : ℕ → Type*) : ℕ → ℕ → ℕ
   | 0, t => t
   | k + 1, t => simultaneousRamseyBound κ k
@@ -62,7 +67,7 @@ noncomputable def simultaneousRamseyBound (κ : ℕ → Type*) : ℕ → ℕ →
 
 variable {κ : ℕ → Type*}
 
-/-- For `k = 0` only the empty set has to be homogeneous, and `t` elements suffice. -/
+/-- For $`k = 0` only the empty set has to be homogeneous, and {lean}`t` elements suffice. -/
 @[simp]
 theorem simultaneousRamseyBound_zero (κ : ℕ → Type*) (t : ℕ) :
     simultaneousRamseyBound κ 0 t = t := by
@@ -74,17 +79,18 @@ theorem simultaneousRamseyBound_succ (κ : ℕ → Type*) (k t : ℕ) :
       (max t (hypergraphRamseyNumber (k + 1) fun _ : κ (k + 1) ↦ t)) := by
   simp [simultaneousRamseyBound]
 
-/-- The simultaneous Ramsey bound for `t`-element sets is at least `t`. -/
+/-- The simultaneous Ramsey bound for {lean}`t`-element sets is at least {lean}`t`. -/
 theorem le_simultaneousRamseyBound (κ : ℕ → Type*) (k t : ℕ) :
     t ≤ simultaneousRamseyBound κ k t := by
   induction k generalizing t with
   | zero => simp
   | succ k ih => exact (le_max_left _ _).trans ((simultaneousRamseyBound_succ κ k t) ▸ ih _)
 
-/-- **The simultaneous Ramsey theorem.** If `S` has at least `simultaneousRamseyBound κ k t`
-elements, then for every family of colourings `χ j` of the finite subsets of `α` with finitely
-many colours `κ j`, some `t`-element subset `H ⊆ S` has, for every `j ≤ k`, all its `j`-element
-subsets of the same colour under `χ j`. -/
+/-- *The simultaneous Ramsey theorem.* If {lean}`S` has at least
+{lean}`simultaneousRamseyBound κ k t` elements, then for every family of colourings $`\chi j` of the
+finite subsets of {lean}`α` with finitely many colours $`\kappa j`, some {lean}`t`-element subset
+$`H \subseteq S` has, for every $`j \le k`, all its $`j`-element subsets of the same colour under
+$`\chi j`. -/
 theorem _root_.Finset.exists_simultaneous_ramsey_of_simultaneousRamseyBound_le {α : Type*}
     [∀ j, Finite (κ j)] {k t : ℕ} (S : Finset α) (hS : simultaneousRamseyBound κ k t ≤ #S)
     (χ : (j : ℕ) → Finset α → κ j) :
@@ -109,13 +115,13 @@ theorem _root_.Finset.exists_simultaneous_ramsey_of_simultaneousRamseyBound_le {
     · exact h₀ j (Nat.lt_succ_iff.1 hj) A (hA.trans hHH₀) D (hD.trans hHH₀) hAj hDj
     · exact (hc A hA hAj).trans (hc D hD hDj).symm
 
-/-- **The simultaneous Ramsey theorem** (Sanders' iterated Ramsey theorem): for all `k` and `t`
-and finitely many colours `κ j` at each uniformity `j`, there is `B` such that for every finite
-set `S` with at least `B` elements and every family of colourings `χ j` of the finite sets, some
-`t`-element subset `H ⊆ S` has, for every `j ≤ k`, all its `j`-element subsets of the same colour
-under `χ j`. The bound
-`simultaneousRamseyBound κ k t` works, by
-`Finset.exists_simultaneous_ramsey_of_simultaneousRamseyBound_le`. -/
+/-- *The simultaneous Ramsey theorem* (Sanders' iterated Ramsey theorem): for all {lean}`k` and
+{lean}`t` and finitely many colours $`\kappa j` at each uniformity $`j`, there is $`B` such that for
+every finite set $`S` with at least $`B` elements and every family of colourings $`\chi j` of the
+finite sets, some {lean}`t`-element subset $`H \subseteq S` has, for every $`j \le k`, all its
+$`j`-element subsets of the same colour under $`\chi j`. The bound
+{lean}`simultaneousRamseyBound κ k t` works, by
+{name}`Finset.exists_simultaneous_ramsey_of_simultaneousRamseyBound_le`. -/
 theorem _root_.Finset.exists_simultaneous_ramsey (k t : ℕ) (κ : ℕ → Type*)
     [∀ j, Finite (κ j)] :
     ∃ B : ℕ, ∀ {α : Type*} (S : Finset α), B ≤ #S → ∀ χ : (j : ℕ) → Finset α → κ j,
@@ -124,10 +130,11 @@ theorem _root_.Finset.exists_simultaneous_ramsey (k t : ℕ) (κ : ℕ → Type*
     S.exists_simultaneous_ramsey_of_simultaneousRamseyBound_le hS χ⟩
 
 open Set.powersetCard (ofCard ofCard_coe ofFinEmbEquiv mem_ofFinEmbEquiv_iff_mem_range) in
-/-- **The ordered simultaneous Ramsey theorem.** For all `k` and `t` and finitely many colours
-`κ j` at each length `j`, there is `B ≥ t` such that for every family of colourings `χ j` of the
-increasing `j`-tuples in `Fin B` (the order embeddings `Fin j ↪o Fin B`) some increasing `t`-tuple
-`e` has, for every `j ≤ k`, all increasing `j`-tuples of its entries of the same colour. -/
+/-- *The ordered simultaneous Ramsey theorem.* For all {lean}`k` and {lean}`t` and finitely many
+colours $`\kappa j` at each length $`j`, there is $`B \ge t` such that for every family of
+colourings $`\chi j` of the increasing $`j`-tuples in {forward_lean}`Fin B` (the order embeddings
+{forward_lean}`Fin j ↪o Fin B`) some increasing {lean}`t`-tuple $`e` has, for every $`j \le k`, all
+increasing $`j`-tuples of its entries of the same colour. -/
 theorem _root_.Fin.exists_orderEmbedding_simultaneous_ramsey (k t : ℕ) (κ : ℕ → Type*)
     [∀ j, Finite (κ j)] :
     ∃ B : ℕ, t ≤ B ∧ ∀ χ : (j : ℕ) → (Fin j ↪o Fin B) → κ j, ∃ e : Fin t ↪o Fin B,

@@ -8,18 +8,20 @@ module
 public import Mathlib.Combinatorics.SimpleGraph.LapMatrix
 public import TauCeti.Combinatorics.SimpleGraph.Cohomology.Map
 public import TauCeti.Combinatorics.SimpleGraph.Cohomology.Relabel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unit divergence on a simple graph
 
-`SimpleGraph.unitDivergence` is the homomorphism that sums an additive `1`-cochain over
-the darts leaving a vertex.
-It uses `SimpleGraph.oneCochains` with coefficients tagged by `Multiplicative`, and commutes
-with coefficient maps and relabelling. The divergence of `SimpleGraph.coboundary` is the
-negative Laplacian; the inverse coboundary gives the positive Laplacian by
-`SimpleGraph.lapMatrix_mulVec_apply'`.
+{forward}`SimpleGraph.unitDivergence` is the homomorphism that sums an additive $`1`-cochain over
+the darts leaving a vertex. It uses {name}`SimpleGraph.oneCochains` with coefficients tagged by
+{name}`Multiplicative`, and commutes with coefficient maps and relabelling. The divergence of
+{name}`SimpleGraph.coboundary` is the negative Laplacian; the inverse coboundary gives the positive
+Laplacian by {name}`SimpleGraph.lapMatrix_mulVec_apply'`.
 
-See A. Besser, *p-adic heights and Vologodsky integration*, Definitions 4.1–4.3,
+See A. Besser, _p-adic heights and Vologodsky integration_, Definitions 4.1–4.3,
 https://arxiv.org/abs/1711.06957v1.
 -/
 
@@ -44,9 +46,9 @@ def unitDivergence [AddCommGroup A] [G.LocallyFinite] :
     simp only [toAdd_ofAdd, toAdd_mul, Pi.add_apply, Subgroup.coe_mul, Pi.mul_apply,
       Finset.sum_add_distrib]
 
-/-- At `v`, unit divergence sums `c` on the darts from `v` to each of its neighbors.
-This is an explicit rewrite so that simplification keeps the divergence of an opaque cochain
-in bundled form. -/
+/-- At {lean}`v`, unit divergence sums {lean}`c` on the darts from {lean}`v` to each of its
+neighbors. This is an explicit rewrite so that simplification keeps the divergence of an opaque
+cochain in bundled form. -/
 theorem unitDivergence_eq_sum [AddCommGroup A] [G.LocallyFinite]
     (c : G.oneCochains (Multiplicative A)) (v : V) :
     (G.unitDivergence c).toAdd v =
@@ -81,9 +83,9 @@ inverse vertex relabelling. -/
   rw [← e.mapDart_dartOfNeighborSet v w, ← Hom.mapDart_comp, e.symm_toHom_comp_toHom,
     Hom.mapDart_id]
 
-/-- On a finite simple graph, the unit divergence of the tail-minus-head coboundary of `f`
-is the Laplacian applied to `f`. The tail-minus-head cochain is the inverse of
-`SimpleGraph.coboundary`, which uses the head-minus-tail convention. -/
+/-- On a finite simple graph, the unit divergence of the tail-minus-head coboundary of {lean}`f`
+is the Laplacian applied to {lean}`f`. The tail-minus-head cochain is the inverse of
+{name}`SimpleGraph.coboundary`, which uses the head-minus-tail convention. -/
 theorem unitDivergence_inv_coboundary_eq_lapMatrix_mulVec
     [Fintype V] [DecidableEq V] [DecidableRel G.Adj] [NonAssocRing R] (f : V → R) :
     (G.unitDivergence (G.coboundary (Multiplicative R) (Multiplicative.ofAdd ∘ f))⁻¹).toAdd =
@@ -98,8 +100,8 @@ theorem unitDivergence_inv_coboundary_eq_lapMatrix_mulVec
   simp only [Subgroup.coe_inv, Pi.inv_apply, coboundary_apply, inv_div, toAdd_div, toAdd_ofAdd,
     Function.comp_apply, dartOfNeighborSet_toProd]
 
-/-- On a finite simple graph, the unit divergence of the head-minus-tail coboundary of `f`
-is the negative of the Laplacian applied to `f`. -/
+/-- On a finite simple graph, the unit divergence of the head-minus-tail coboundary of {lean}`f`
+is the negative of the Laplacian applied to {lean}`f`. -/
 theorem unitDivergence_coboundary_eq_neg_lapMatrix_mulVec
     [Fintype V] [DecidableEq V] [DecidableRel G.Adj] [NonAssocRing R] (f : V → R) :
     (G.unitDivergence (G.coboundary (Multiplicative R) (Multiplicative.ofAdd ∘ f))).toAdd =

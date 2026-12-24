@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Combinatorics.Network.WeightedDistance.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extracting a cycle of nonnegative weight
@@ -17,7 +20,7 @@ an extraction principle for cycles of at least that mean.
 
 Conversely, a closed walk is a cycle or splits into two shorter closed walks whose weights add up
 to its weight, so a weight is conservative exactly when every cycle has nonnegative weight
-(`TauCeti.isConservative_iff_forall_isCycle`).
+({forward}`TauCeti.isConservative_iff_forall_isCycle`).
 -/
 
 public section

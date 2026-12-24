@@ -7,32 +7,37 @@ module
 
 public import TauCeti.Combinatorics.Network.Isomorphism.Basic
 public import TauCeti.Combinatorics.Network.SetFlow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maximum flows under network isomorphisms
 
 A bounded-network isomorphism identifies the feasible assignments of two networks and preserves
-their values. This file deduces that it preserves and reflects minimum bounded `s`–`t`
-assignments and maximum flows between terminal sets, the last through a transport equivalence of
-terminal-set flows. Maximum bounded `s`–`t` assignments and maximum ordinary flows are handled in
-`TauCeti.Combinatorics.Network.Isomorphism.Basic` by
-`TauCeti.Network.Iso.isMaximum_mapBoundedFlow_iff` and `TauCeti.Network.Iso.isMaximum_mapFlow_iff`.
+their values. This file deduces that it preserves and reflects minimum bounded $`s`–$`t` assignments
+and maximum flows between terminal sets, the last through a transport equivalence of terminal-set
+flows. Maximum bounded $`s`–$`t` assignments and maximum ordinary flows are handled in
+{module}`TauCeti.Combinatorics.Network.Isomorphism.Basic` by
+{name}`TauCeti.Network.Iso.isMaximum_mapBoundedFlow_iff` and
+{name}`TauCeti.Network.Iso.isMaximum_mapFlow_iff`.
 
 Minimum cuts are covered by the general relabelling results for terminal cuts:
-`TauCeti.TerminalCut.isMinimum_map_iff`, `TauCeti.TerminalCut.minimumValue_map` and
-`TauCeti.TerminalCut.minimizersOrderIso` apply to cut bounds and cut capacities through
-`TauCeti.Network.Iso.cutBound_assignmentEquiv` and `TauCeti.Network.Iso.arrowSum_assignmentEquiv`.
+{name}`TauCeti.TerminalCut.isMinimum_map_iff`, {name}`TauCeti.TerminalCut.minimumValue_map` and
+{name}`TauCeti.TerminalCut.minimizersOrderIso` apply to cut bounds and cut capacities through
+{name}`TauCeti.Network.Iso.cutBound_assignmentEquiv` and
+{name}`TauCeti.Network.Iso.arrowSum_assignmentEquiv`.
 
 ## Main definitions
 
-* `TauCeti.Network.Iso.setFlowEquiv`: transport of `A`–`B` flows, with transported capacities
-  and terminal sets.
+* {forward}`TauCeti.Network.Iso.setFlowEquiv`: transport of $`A`–$`B` flows, with transported
+  capacities and terminal sets.
 
 ## Main results
 
-* `TauCeti.Network.Iso.isMinimum_mapBoundedFlow_iff`: minimum bounded `s`–`t` assignments
+* {forward}`TauCeti.Network.Iso.isMinimum_mapBoundedFlow_iff`: minimum bounded $`s`–$`t` assignments
   correspond.
-* `TauCeti.Network.Iso.isMaximum_setFlowEquiv_iff`: maximum `A`–`B` flows correspond.
+* {forward}`TauCeti.Network.Iso.isMaximum_setFlowEquiv_iff`: maximum $`A`–$`B` flows correspond.
 -/
 
 public section
@@ -51,7 +56,7 @@ variable {N : Network K V} {N' : Network K W}
 variable [Fintype V] [Fintype W]
 variable [∀ x y, Fintype (N.Hom x y)] [∀ x y, Fintype (N'.Hom x y)]
 
-/-- Transport preserves and reflects minimality of a bounded `s`–`t` assignment. -/
+/-- Transport preserves and reflects minimality of a bounded {lean}`s`–{lean}`t` assignment. -/
 @[simp]
 theorem isMinimum_mapBoundedFlow_iff (e : N ≃ₙ N') {lo hi : N.Assignment K} {s t : V}
     (f : TauCeti.BoundedFlow lo hi s t) :
@@ -60,8 +65,8 @@ theorem isMinimum_mapBoundedFlow_iff (e : N ≃ₙ N') {lo hi : N.Assignment K} 
     ← (e.boundedFlowEquiv lo hi s t).forall_congr_right]
   simp
 
-/-- Transport identifies the `A`–`B` flows for `cap` with the flows for the transported
-capacities between the transported terminal sets. -/
+/-- Transport identifies the {lean}`A`–{lean}`B` flows for {lean}`cap` with the flows for the
+transported capacities between the transported terminal sets. -/
 def setFlowEquiv (e : N ≃ₙ N') (cap : N.Assignment K) (A B : Finset V) :
     SetFlow cap A B ≃
       SetFlow (e.assignmentEquiv K cap) (A.map e.vertexEquiv.toEmbedding)
@@ -118,13 +123,13 @@ theorem setFlowEquiv_symm_apply_toFun (e : N ≃ₙ N') {cap : N.Assignment K} {
     ((e.setFlowEquiv cap A B).symm g).toFun = (e.assignmentEquiv K).symm g.toFun :=
   (rfl)
 
-/-- Transport preserves the value of an `A`–`B` flow. -/
+/-- Transport preserves the value of an {lean}`A`–{lean}`B` flow. -/
 @[simp]
 theorem val_setFlowEquiv (e : N ≃ₙ N') {cap : N.Assignment K} {A B : Finset V}
     (f : SetFlow cap A B) : (e.setFlowEquiv cap A B f).val = f.val := by
   simp [SetFlow.val_def]
 
-/-- Transport preserves and reflects maximality of an `A`–`B` flow. -/
+/-- Transport preserves and reflects maximality of an {lean}`A`–{lean}`B` flow. -/
 @[simp]
 theorem isMaximum_setFlowEquiv_iff (e : N ≃ₙ N') {cap : N.Assignment K} {A B : Finset V}
     (f : SetFlow cap A B) : (e.setFlowEquiv cap A B f).IsMaximum ↔ f.IsMaximum := by

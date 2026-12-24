@@ -9,35 +9,42 @@ public import Mathlib.Analysis.SpecialFunctions.Sigmoid
 public import TauCeti.Combinatorics.Optimization.QuadraticBinary.Basic
 
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exponentials of linear forms over binary configurations
 
-For a linear form `z ↦ ∑ i, bit z i * x i` in the `{0, 1}` encoding of configurations
-`z : σ → Bool`, the exponential weight `exp (∑ i, bit z i * x i)` factors over the units. Summed
-over all configurations it gives `∏ i, (1 + exp (x i))`, and normalised by that sum it is a
-product of logistic probabilities `sigmoid (±x i)`. These are the partition function and the
-law of independent binary units in an external field, as in the layers of a restricted
-Boltzmann machine.
+For a linear form $`z \mapsto \sum_i \operatorname{bit}(z, i) \cdot x(i)` in the $`\{0, 1\}`
+encoding of configurations $`z : \sigma \to \operatorname{Bool}`, the exponential weight
+$`\exp(\sum_i \operatorname{bit}(z, i) \cdot x(i))` factors over the units. Summed over all
+configurations it gives $`\prod_i (1 + \exp(x(i)))`, and normalised by that sum it is a product of
+logistic probabilities $`\operatorname{sigmoid}(\pm x(i))`. These are the partition function and the
+law of independent binary units in an external field, as in the layers of a restricted Boltzmann
+machine.
 
-With `x i = a * (2 * bit z₀ i - 1)` and `a` large, the exponential weight concentrates on the
-single configuration `z₀`: every other configuration loses at least `a` in the exponent. So such
-weights separate any nonnegative vector `q` from a probability vector `p` with `p z₀ < q z₀`.
-Dropping the term of one unit `l` from the form, the weight instead concentrates on the edge
-`{z | ∀ i ≠ l, z i = z₀ i}` of the cube, and an affine term in `bit z l` then prescribes its
-limits at the two points of the edge.
+With $`x(i) = a \cdot (2 \cdot \operatorname{bit}(z_0, i) - 1)` and $`a` large, the exponential
+weight concentrates on the single configuration $`z_0`: every other configuration loses at least
+$`a` in the exponent. So such weights separate any nonnegative vector $`q` from a probability vector
+$`p` with $`p z_0 < q z_0`. Dropping the term of one unit $`l` from the form, the weight instead
+concentrates on the edge $`\{z \mid \forall i \ne l,\ z(i) = z_0(i)\}` of the cube, and an affine
+term in {forward_lean (ns := TauCeti)}`bit z l` then prescribes its limits at the two points of the
+edge.
 
 ## Main results
 
-* `TauCeti.sum_exp_sum_bit_mul`: `∑ z, exp (∑ i, bit z i * x i) = ∏ i, (1 + exp (x i))`.
-* `TauCeti.prod_sigmoid_ite_eq_exp_div`: `∏ i, sigmoid (±x i)` is the normalised weight
-  `exp (∑ i, bit z i * x i) / ∏ i, (1 + exp (x i))`.
-* `TauCeti.exists_sum_sub_mul_exp_sum_mul_bit_neg`: if `p v₀ < q v₀` for a probability vector
-  `p` and a nonnegative vector `q`, some weights `exp (∑ j, w j * bit v j)` have a smaller mean
-  under `p` than under `q`.
-* `TauCeti.exists_tendsto_exp_add_sum_mul_bit`: exponentials of affine forms
-  `c n + ∑ j, w n j * bit v j` converge to any nonnegative function of `v l` on the edge
-  `{v | ∀ j ≠ l, v j = y j}` and to `0` off it.
+* {forward}`TauCeti.sum_exp_sum_bit_mul`:
+  $`\sum_z \exp(\sum_i \operatorname{bit}(z, i) \cdot x(i)) = \prod_i (1 + \exp(x(i)))`.
+* {forward}`TauCeti.prod_sigmoid_ite_eq_exp_div`: $`\prod_i \operatorname{sigmoid}(\pm x(i))` is the
+  normalised weight $`\exp(\sum_i \operatorname{bit}(z, i) \cdot x(i)) / \prod_i (1 + \exp(x(i)))`.
+* {forward}`TauCeti.exists_sum_sub_mul_exp_sum_mul_bit_neg`: if $`p v_0 < q v_0` for a probability
+  vector $`p` and a nonnegative vector $`q`, some weights
+  $`\exp(\sum_j w(j) \cdot \operatorname{bit}(v, j))` have a smaller mean under $`p` than under
+  $`q`.
+* {forward}`TauCeti.exists_tendsto_exp_add_sum_mul_bit`: exponentials of affine forms
+  $`c(n) + \sum_j w(n, j) \cdot \operatorname{bit}(v, j)` converge to any nonnegative function of
+  $`v(l)` on the edge $`\{v \mid \forall j \ne l,\ v(j) = y(j)\}` and to $`0` off it.
 -/
 
 public section
@@ -48,8 +55,8 @@ namespace TauCeti
 
 variable {σ : Type*} [Fintype σ]
 
-/-- Summing the exponential of a linear form over all `{0, 1}` configurations factors over the
-units, each contributing `1 + exp (x i)`. -/
+/-- Summing the exponential of a linear form over all $`\{0, 1\}` configurations factors over the
+units, each contributing $`1 + \exp(x(i))`. -/
 theorem sum_exp_sum_bit_mul [DecidableEq σ] (x : σ → ℝ) :
     ∑ z : σ → Bool, exp (∑ i, bit z i * x i) = ∏ i, (1 + exp (x i)) := by
   have h := Fintype.prod_sum fun i (b : Bool) ↦ exp ((if b then 1 else 0) * x i)
@@ -58,8 +65,8 @@ theorem sum_exp_sum_bit_mul [DecidableEq σ] (x : σ → ℝ) :
   exact Finset.prod_congr rfl fun i _ ↦ add_comm _ _
 
 /-- A product of logistic probabilities is a normalised Boltzmann weight:
-`∏ i, sigmoid (±x i) = exp (∑ i, bit z i * x i) / ∏ i, (1 + exp (x i))`, with sign `+` where
-`z i` is true. -/
+$`\prod_i \operatorname{sigmoid}(\pm x(i)) = \exp(\sum_i \operatorname{bit}(z, i) \cdot x(i)) / \prod_i (1 + \exp(x(i)))`,
+with sign $`+` where $`z(i)` is true. -/
 theorem prod_sigmoid_ite_eq_exp_div (x : σ → ℝ) (z : σ → Bool) :
     ∏ i, sigmoid (if z i then x i else -x i) =
       exp (∑ i, bit z i * x i) / ∏ i, (1 + exp (x i)) := by
@@ -74,9 +81,10 @@ theorem prod_sigmoid_ite_eq_exp_div (x : σ → ℝ) (z : σ → Bool) :
     field_simp
     ring
 
-/-- Exponentials of linear forms separate a nonnegative vector from a probability vector on
-binary configurations: if `p` is a probability vector, `q` is nonnegative and `p v₀ < q v₀`, then
-some `w` gives `∑ v, (p v - q v) * exp (∑ j, w j * bit v j) < 0`. -/
+/-- Exponentials of linear forms separate a nonnegative vector from a probability vector on binary
+configurations: if {lean}`p` is a probability vector, {lean}`q` is nonnegative and
+{lean}`p v₀ < q v₀`, then some $`w` gives
+$`\sum_v (p(v) - q(v)) \cdot \exp(\sum_j w(j) \cdot \operatorname{bit}(v, j)) < 0`. -/
 theorem exists_sum_sub_mul_exp_sum_mul_bit_neg [DecidableEq σ] {p q : (σ → Bool) → ℝ}
     (hp : ∀ v, 0 ≤ p v) (hp1 : ∑ v, p v = 1) (hq : ∀ v, 0 ≤ q v) {v₀ : σ → Bool}
     (hv₀ : p v₀ < q v₀) :
@@ -125,10 +133,11 @@ theorem exists_sum_sub_mul_exp_sum_mul_bit_neg [DecidableEq σ] {p q : (σ → B
   simp only [hexp, mul_left_comm _ (exp (s v₀)), ← Finset.mul_sum]
   exact mul_neg_of_pos_of_neg (exp_pos _) hneg
 
-/-- **Exponentials of affine forms approximate a function on an edge of the cube.** For a
-configuration `y`, a unit `l` and nonnegative values `g b`, some affine forms
-`c n + ∑ j, w n j * bit v j` have exponentials converging to `g (v l)` at every `v` of the edge
-`{v | ∀ j ≠ l, v j = y j}` and to `0` at every other configuration. -/
+/-- *Exponentials of affine forms approximate a function on an edge of the cube.* For a
+configuration {lean}`y`, a unit {lean}`l` and nonnegative values $`g(b)`, some affine forms
+$`c(n) + \sum_j w(n, j) \cdot \operatorname{bit}(v, j)` have exponentials converging to $`g(v(l))`
+at every $`v` of the edge $`\{v \mid \forall j \ne l,\ v(j) = y(j)\}` and to $`0` at every other
+configuration. -/
 theorem exists_tendsto_exp_add_sum_mul_bit [DecidableEq σ] (y : σ → Bool) (l : σ)
     {g : Bool → ℝ} (hg : ∀ b, 0 ≤ g b) :
     ∃ (w : ℕ → σ → ℝ) (c : ℕ → ℝ), ∀ v, Tendsto (fun n ↦ exp (c n + ∑ j, w n j * bit v j))

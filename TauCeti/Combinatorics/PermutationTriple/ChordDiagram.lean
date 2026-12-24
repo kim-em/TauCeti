@@ -8,6 +8,8 @@ module
 public import TauCeti.Combinatorics.PermutationTriple.EulerCharacteristic
 public import TauCeti.Combinatorics.RibbonGraph.Contraction
 
+set_option doc.verso true
+
 /-!
 # Chord certificates for permutation triples
 
@@ -21,8 +23,8 @@ spanning tree or numbering as part of a graph. The criterion for a specified con
 shows that its truth is independent of those choices. Orbit restriction retains the edge
 involution, so the certificates also apply componentwise to disconnected graphs.
 
-The construction uses `TauCeti.SpanningTreeContraction` and its noninterleaving criterion,
-following Lando and Zvonkin, *Graphs on Surfaces and Their Applications*, §1.3.
+The construction uses {name}`TauCeti.SpanningTreeContraction` and its noninterleaving criterion,
+following Lando and Zvonkin, _Graphs on Surfaces and Their Applications_, §1.3.
 -/
 
 public section

@@ -15,51 +15,60 @@ import Mathlib.Data.Set.Card.Arithmetic
 import Mathlib.Order.Disjointed
 import TauCeti.Combinatorics.Matroid.Intersection
 import TauCeti.Combinatorics.Matroid.Sum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The matroid union theorem
 
-Let `M : ι → Matroid α` be a family of matroids on one type, indexed by a finite type. A *union*
-is a set `⋃ i, I i` with `I i` independent in `M i` for every `i`. For a set `X` and sets
-`I i ⊆ X`, every element of the union lies outside `T` or in some `I i ∩ T`, so
-`(⋃ i, I i).encard ≤ (X \ T).encard + ∑ i, (M i).eRk T` for every set `T`. The matroid union
-theorem of Nash-Williams and Edmonds says that this bound is attained: some union of subsets of
-`X`, which may be taken pairwise disjoint, and some `T ⊆ X` give equality. So the maximum of
-`(⋃ i, I i).encard` over the unions inside `X` is the least value of
-`(X \ T).encard + ∑ i, (M i).eRk T`. Here `encard` takes the value `⊤` on every infinite set, so the
-theorem does not compare the cardinalities of infinite unions.
+Let $`M \colon \iota \to \operatorname{Matroid}(\alpha)` be a family of matroids on one type,
+indexed by a finite type. A _union_ is a set $`\bigcup i, I i` with $`I(i)` independent in $`M(i)`
+for every $`i`. For a set $`X` and sets $`I i \subseteq X`, every element of the union lies outside
+$`T` or in some $`I i \cap T`, so
+$`\operatorname{encard}(\bigcup_i I(i)) \le \operatorname{encard}(X \setminus T) + \sum_i \operatorname{eRk}_{M(i)}(T)`
+for every set $`T`. The matroid union theorem of Nash-Williams and Edmonds says that this bound is
+attained: some union of subsets of $`X`, which may be taken pairwise disjoint, and some
+$`T \subseteq X` give equality. So the maximum of $`\operatorname{encard}(\bigcup_i I(i))` over the
+unions inside $`X` is the least value of
+$`\operatorname{encard}(X \setminus T) + \sum_i \operatorname{eRk}_{M(i)}(T)`. Here
+{name}`Set.encard` takes the value {lean}`(⊤ : ℕ∞)` on every infinite set, so the theorem does not
+compare the cardinalities of infinite unions.
 
-For finite `X` the formula follows from the matroid intersection theorem
-(`Matroid.exists_indep_encard_eq_eRk_sdiff_add_eRk`) on `ι × α`, applied to the sum
-`Matroid.sum' M` and to the matroid on `ι × X` whose independent sets are those on which the
-projection to `α` is injective. A common independent set of these two matroids is a family of
-pairwise disjoint independent sets, indexed by its fibres. To compute ranks in the sum, its rank
-function is the sum of the ranks of the fibres (`Matroid.eRk_sum'`). A set `X` of finite rank is
-replaced by a finite subset `Y` that contains a largest union `J` and has the property that `Y \ D`
-and `X \ D` have the same ranks for each of the finitely many sets `D ⊆ J`. If `X` has infinite
-rank in some `M i`, then a basis of `X` in `M i` and `T = X` give `⊤ = ⊤`.
+For finite $`X` the formula follows from the matroid intersection theorem
+({name}`Matroid.exists_indep_encard_eq_eRk_sdiff_add_eRk`) on $`\iota \times \alpha`, applied to the
+sum {forward_lean}`Matroid.sum' M` and to the matroid on $`\iota \times X` whose independent sets
+are those on which the projection to $`\alpha` is injective. A common independent set of these two
+matroids is a family of pairwise disjoint independent sets, indexed by its fibres. To compute ranks
+in the sum, its rank function is the sum of the ranks of the fibres ({name}`Matroid.eRk_sum'`). A
+set $`X` of finite rank is replaced by a finite subset $`Y` that contains a largest union $`J` and
+has the property that $`Y \setminus D` and $`X \setminus D` have the same ranks for each of the
+finitely many sets $`D \subseteq J`. If $`X` has infinite rank in some $`M(i)`, then a basis of $`X`
+in $`M(i)` and $`T = X` give $`\top = \top`.
 
-The unions are moreover the independent sets of a matroid on `⋃ i, (M i).E` when each `M i` has
-finite rank. Given two unions `J` and `J'` with `J` smaller, write them as pairwise disjoint
-unions of sets `I i` and `I' i`, with the total number of elements of the sets `I i ∩ I' i` as
-large as possible. Some `I i` is smaller than `I' i`, so an element `e ∈ I' i \ I i` can be added
-to `I i`. Moving `e` from the part of `J` containing it into `I i` would increase the total, so
-`e ∉ J`, and `insert e J` is a union.
+The unions are moreover the independent sets of a matroid on the union of the ground sets of the
+matroids $`M(i)` when each $`M(i)` has finite rank. Given two unions $`J` and $`J'` with $`J`
+smaller, write them as pairwise disjoint unions of sets $`I(i)` and $`I'(i)`, with the total number
+of elements of the sets $`I i \cap I' i` as large as possible. Some $`I(i)` is smaller than
+$`I'(i)`, so an element $`e \in I'(i) \setminus I(i)` can be added to $`I(i)`. Moving $`e` from the
+part of $`J` containing it into $`I(i)` would increase the total, so $`e \notin J`, and
+$`\operatorname{insert}(e, J)` is a union.
 
 ## Main declarations
 
-* `Matroid.encard_iUnion_le_encard_sdiff_add_sum_eRk`: weak duality for matroid union.
-* `Matroid.exists_iUnion_indep_encard_eq`: the matroid union theorem.
-* `Matroid.exists_matroid_indep_iff_iUnion`: the unions are the independent sets of a matroid.
+* {forward}`Matroid.encard_iUnion_le_encard_sdiff_add_sum_eRk`: weak duality for matroid union.
+* {forward}`Matroid.exists_iUnion_indep_encard_eq`: the matroid union theorem.
+* {forward}`Matroid.exists_matroid_indep_iff_iUnion`: the unions are the independent sets of a
+  matroid.
 
 ## References
 
-* C. St. J. A. Nash-Williams, *An application of matroids to graph theory*, in Theory of Graphs
+* C. St. J. A. Nash-Williams, _An application of matroids to graph theory_, in Theory of Graphs
   (Rome, 1966), 263–265.
-* J. Edmonds, *Matroid partition*, in Mathematics of the Decision Sciences, Part 1 (1968),
+* J. Edmonds, _Matroid partition_, in Mathematics of the Decision Sciences, Part 1 (1968),
   335–345.
-* A. Schrijver, *A Course in Combinatorial Optimization*, Exercise 10.27.
-* M. X. Goemans, *Lecture notes on matroid intersection*, Theorem 5.10 and Exercise 5-2.
+* A. Schrijver, _A Course in Combinatorial Optimization_, Exercise 10.27.
+* M. X. Goemans, _Lecture notes on matroid intersection_, Theorem 5.10 and Exercise 5-2.
 -/
 
 public section
@@ -71,9 +80,9 @@ namespace Matroid
 
 variable {α ι : Type*} {M : ι → Matroid α}
 
-/-- **Weak duality for matroid union.** If `I i ⊆ X` is independent in `M i` for every `i`, then
-the union of the sets `I i` has at most `(X \ T).encard + ∑ i, (M i).eRk T` elements, for every
-set `T`. -/
+/-- *Weak duality for matroid union.* If $`I i \subseteq X` is independent in $`M(i)` for every
+$`i`, then the union of the sets $`I(i)` has at most {lean}`(X \ T).encard + ∑ i, (M i).eRk T`
+elements, for every set {lean}`T`. -/
 theorem encard_iUnion_le_encard_sdiff_add_sum_eRk [Fintype ι] {I : ι → Set α} {X : Set α}
     (hI : ∀ i, (M i).Indep (I i)) (hIX : ∀ i, I i ⊆ X) (T : Set α) :
     (⋃ i, I i).encard ≤ (X \ T).encard + ∑ i, (M i).eRk T := by
@@ -89,8 +98,8 @@ theorem encard_iUnion_le_encard_sdiff_add_sum_eRk [Fintype ι] {I : ι → Set �
         gcongr with i
         exact ((hI i).subset inter_subset_left).encard_le_eRk_of_subset inter_subset_right
 
-/-- The matroid union theorem for a finite set `X`. The general form is
-`Matroid.exists_iUnion_indep_encard_eq`. -/
+/-- The matroid union theorem for a finite set {lean}`X`. The general form is
+{forward}`Matroid.exists_iUnion_indep_encard_eq`. -/
 private theorem exists_iUnion_indep_encard_eq_of_finite [Fintype ι] (M : ι → Matroid α)
     {X : Set α} (hX : X.Finite) :
     ∃ (I : ι → Set α) (T : Set α), T ⊆ X ∧ (∀ i, (M i).Indep (I i) ∧ I i ⊆ X) ∧
@@ -128,9 +137,9 @@ private theorem exists_iUnion_indep_encard_eq_of_finite [Fintype ι] (M : ι →
     gcongr with i
     exact (M i).eRk_mono fun x hx ↦ ⟨hx.1, hx.2 i⟩
 
-/-- If `X` has finite rank in each `M i`, there is a finite set `Y ⊆ X` containing a largest union
-`J` of independent subsets of `X`, such that removing from `Y` any subset `D` of `J` leaves a set
-of the same rank as `X \ D` in every `M i`. -/
+/-- If {lean}`X` has finite rank in each $`M(i)`, there is a finite set $`Y \subseteq X` containing
+a largest union $`J` of independent subsets of {lean}`X`, such that removing from $`Y` any subset
+$`D` of $`J` leaves a set of the same rank as $`X \setminus D` in every $`M(i)`. -/
 private lemma exists_finite_subset_eRk_sdiff_eq [Finite ι] (M : ι → Matroid α) {X : Set α}
     (hX : ∀ i, (M i).IsRkFinite X) :
     ∃ (I : ι → Set α) (Y : Set α), Y.Finite ∧ Y ⊆ X ∧ (∀ i, (M i).Indep (I i) ∧ I i ⊆ Y) ∧
@@ -165,14 +174,15 @@ private lemma exists_finite_subset_eRk_sdiff_eq [Finite ι] (M : ι → Matroid 
     refine (M i).eRk_mono fun x hx ↦ ⟨Or.inr ?_, ((hB D i).subset hx).2⟩
     exact mem_biUnion (mem_powerset hD) (mem_iUnion.2 ⟨i, hx⟩)
 
-/-- **The matroid union theorem** of Nash-Williams and Edmonds. For a family `M` of matroids on
-one type, indexed by a finite type, and a set `X`, there are pairwise disjoint sets `I i ⊆ X`, with
-`I i` independent in `M i`, and a set `T ⊆ X` such that
-`(⋃ i, I i).encard = (X \ T).encard + ∑ i, (M i).eRk T`. By
-`Matroid.encard_iUnion_le_encard_sdiff_add_sum_eRk`, the sets `I i` then maximize
-`(⋃ i, I i).encard` among families of independent subsets of `X`, and `T` minimizes
-`(X \ T).encard + ∑ i, (M i).eRk T`. Since `encard` is `⊤` on every infinite set, a maximum of `⊤`
-says only that the union is infinite, not that its cardinality is greatest. -/
+/-- *The matroid union theorem* of Nash-Williams and Edmonds. For a family {lean}`M` of matroids on
+one type, indexed by a finite type, and a set {lean}`X`, there are pairwise disjoint sets
+$`I i \subseteq X`, with $`I(i)` independent in $`M(i)`, and a set $`T \subseteq X` such that
+$`\operatorname{encard}(\bigcup_i I(i)) = \operatorname{encard}(X \setminus T) + \sum_i \operatorname{eRk}_{M(i)}(T)`.
+By {name}`Matroid.encard_iUnion_le_encard_sdiff_add_sum_eRk`, the sets $`I(i)` then maximize
+$`\operatorname{encard}(\bigcup_i I(i))` among families of independent subsets of {lean}`X`, and
+$`T` minimizes $`\operatorname{encard}(X \setminus T) + \sum_i \operatorname{eRk}_{M(i)}(T)`. Since
+{name}`encard` is {lean}`(⊤ : ℕ∞)` on every infinite set, a maximum of {lean}`(⊤ : ℕ∞)` says only
+that the union is infinite, not that its cardinality is greatest. -/
 theorem exists_iUnion_indep_encard_eq [Fintype ι] (M : ι → Matroid α) (X : Set α) :
     ∃ (I : ι → Set α) (T : Set α), T ⊆ X ∧ (∀ i, (M i).Indep (I i) ∧ I i ⊆ X) ∧
       Pairwise (Disjoint on I) ∧ (⋃ i, I i).encard = (X \ T).encard + ∑ i, (M i).eRk T := by
@@ -215,10 +225,11 @@ theorem exists_iUnion_indep_encard_eq [Fintype ι] (M : ι → Matroid α) (X : 
   rw [hIT, sdiff_sdiff_cancel_left (sdiff_subset.trans hYX)]
   simp_rw [← hrk _ hD, sdiff_sdiff_cancel_left hTY]
 
-/-- The exchange step behind the matroid union: if `K` and `K'` are families of pairwise disjoint
-sets, independent in `M i`, with `K i` smaller than `K' i`, then for some `e ∈ K' i \ K i` the
-family obtained by moving `e` into `K i` is a family of pairwise disjoint independent sets with
-union `insert e (⋃ j, K j)`, and it has one more element in common with `K'` than `K`. -/
+/-- The exchange step behind the matroid union: if {lean}`K` and {lean}`K'` are families of pairwise
+disjoint sets, independent in {lean}`M i`, with {lean}`K i` smaller than {lean}`K' i`, then for some
+$`e \in K'(i) \setminus K(i)` the family obtained by moving $`e` into {lean}`K i` is a family of
+pairwise disjoint independent sets with union $`\operatorname{insert}(e, \bigcup_j K(j))`, and it
+has one more element in common with {lean}`K'` than {lean}`K`. -/
 private lemma exists_exchange [Fintype ι] [∀ i, (M i).RankFinite] {K K' : ι → Set α} {i : ι}
     (hK : ∀ j, (M j).Indep (K j)) (hK' : ∀ j, (M j).Indep (K' j))
     (hdisj : Pairwise (Disjoint on K)) (hdisj' : Pairwise (Disjoint on K'))
@@ -275,9 +286,9 @@ private lemma exists_exchange [Fintype ι] [∀ i, (M i).RankFinite] {K K' : ι 
           sdiff_singleton_eq_self (notMem_subset inter_subset_right heK'j), add_zero]
     simp only [hterm, Finset.sum_add_distrib, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
 
-/-- Two unions of independent sets of matroids of finite rank satisfy the augmentation property:
-if `⋃ i, I i` has fewer elements than `⋃ i, I' i`, some element of the second can be added to the
-first so that the result is again such a union. -/
+/-- Two unions of independent sets of matroids of finite rank satisfy the augmentation property: if
+{lean}`⋃ i, I i` has fewer elements than {lean}`⋃ i, I' i`, some element of the second can be added
+to the first so that the result is again such a union. -/
 private lemma exists_insert_iUnion_indep [Finite ι] [∀ i, (M i).RankFinite]
     {I I' : ι → Set α} (hI : ∀ i, (M i).Indep (I i)) (hI' : ∀ i, (M i).Indep (I' i))
     (hlt : (⋃ i, I i).encard < (⋃ i, I' i).encard) :
@@ -314,9 +325,9 @@ private lemma exists_insert_iUnion_indep [Finite ι] [∀ i, (M i).RankFinite]
     omega
   exact ⟨e, hK'eq ▸ mem_iUnion.2 ⟨i, heK'⟩, heJ, L, hL, hLeq⟩
 
-/-- **The union matroid.** For a family `M` of matroids of finite rank on one type, indexed by a
-finite type, there is a matroid with ground set `⋃ i, (M i).E` whose independent sets are exactly
-the unions `⋃ i, I i` of sets `I i` independent in `M i`. -/
+/-- *The union matroid.* For a family {lean}`M` of matroids of finite rank on one type, indexed by a
+finite type, there is a matroid with ground set {lean}`⋃ i, (M i).E` whose independent sets are
+exactly the unions $`\bigcup i, I i` of sets $`I(i)` independent in $`M(i)`. -/
 theorem exists_matroid_indep_iff_iUnion [Finite ι] (M : ι → Matroid α)
     [∀ i, (M i).RankFinite] :
     ∃ N : Matroid α, N.E = ⋃ i, (M i).E ∧

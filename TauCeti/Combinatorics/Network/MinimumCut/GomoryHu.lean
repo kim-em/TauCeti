@@ -9,38 +9,41 @@ public import TauCeti.Combinatorics.Network.MinimumCut.CutTree
 public import TauCeti.Combinatorics.Network.MinimumCut.Noncrossing
 import Mathlib.Combinatorics.SimpleGraph.Star
 import TauCeti.Data.Sym.Sym2
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Existence of Gomory–Hu cut trees
 
-Every symmetric submodular set function `f` on a nonempty finite vertex type has a cut tree: a
+Every symmetric submodular set function $`f` on a nonempty finite vertex type has a cut tree: a
 weighted tree on the vertices in which the minimum cut value between any two distinct vertices is
 the minimum weight on the tree path between them, and deleting any tree edge leaves a minimum cut
 between its ends. Cut capacities of weighted graphs are the motivating instances, but only
 symmetry, submodularity and finiteness are used.
 
-The construction is the contraction-free form of the Gomory–Hu construction. It grows a set `R`
-of representatives, keeping a tree on all vertices in which every vertex outside `R` is a leaf
+The construction is the contraction-free form of the Gomory–Hu construction. It grows a set $`R` of
+representatives, keeping a tree on all vertices in which every vertex outside $`R` is a leaf
 attached to a representative, and every edge between representatives leaves a minimum cut between
-its ends. To absorb a leaf `x` attached to `r`, the multi-cut non-crossing lemma supplies a
-minimum `r`–`x` cut crossing none of the cuts of tree edges between representatives. Every branch
-of the tree at `r` then lies on one side of this cut. The edge `s(r, x)` stays, and the branches on
-the side of `x` are moved from `r` to `x`; by the ultrametric inequality, the moved edges still
-leave minimum cuts. The sides of the new tree's edges are identified from which of its edges
-cross a given set, so no walks need to be transported between the two trees. Once every vertex is
-a representative, `TauCeti.TerminalCut.IsCutTree.of_isMinimum_edgeSide` gives the cut tree.
+its ends. To absorb a leaf $`x` attached to $`r`, the multi-cut non-crossing lemma supplies a
+minimum $`r`–$`x` cut crossing none of the cuts of tree edges between representatives. Every branch
+of the tree at $`r` then lies on one side of this cut. The edge $`s(r, x)` stays, and the branches
+on the side of $`x` are moved from $`r` to $`x`; by the ultrametric inequality, the moved edges
+still leave minimum cuts. The sides of the new tree's edges are identified from which of its edges
+cross a given set, so no walks need to be transported between the two trees. Once every vertex is a
+representative, {name}`TauCeti.TerminalCut.IsCutTree.of_isMinimum_edgeSide` gives the cut tree.
 
 ## Main results
 
-* `TauCeti.TerminalCut.exists_isCutTree`: the Gomory–Hu theorem for symmetric submodular set
-  functions.
+* {forward}`TauCeti.TerminalCut.exists_isCutTree`: the Gomory–Hu theorem for symmetric submodular
+  set functions.
 
 ## References
 
-* R. E. Gomory and T. C. Hu, *Multi-terminal network flows*, J. SIAM 9 (1961), 551–570.
-* D. Gusfield, *Very Simple Methods for All Pairs Network Flow Analysis*, SIAM J. Comput. 19
+* R. E. Gomory and T. C. Hu, _Multi-terminal network flows_, J. SIAM 9 (1961), 551–570.
+* D. Gusfield, _Very Simple Methods for All Pairs Network Flow Analysis_, SIAM J. Comput. 19
   (1990), 143–155.
-* B. Korte and J. Vygen, *Combinatorial Optimization: Theory and Algorithms*, Section 8.6.
+* B. Korte and J. Vygen, _Combinatorial Optimization: Theory and Algorithms_, Section 8.6.
 -/
 
 public section
@@ -56,18 +59,18 @@ section Construction
 /-!
 ## One step of the construction
 
-For a tree `T`, a leaf `x` attached to `r`, and the side `X` of a cut containing `x` but not `r`,
-the graph `rewire T X r x` keeps the edges of `T` away from `r` and the edge `s(r, x)`, and
-attaches every other neighbour `y` of `r` to `hub X r x y`, which is `x` when `y ∈ X` and `r`
-otherwise.
+For a tree $`T`, a leaf $`x` attached to $`r`, and the side $`X` of a cut containing $`x` but not
+$`r`, the graph {forward}`TauCeti.TerminalCut.rewire` applied to $`T`, $`X`, $`r` and $`x` keeps the
+edges of $`T` away from $`r` and the edge $`s(r, x)`, and attaches every other neighbour $`y` of
+$`r` to $`\operatorname{hub}(X, r, x, y)`, which is $`x` when $`y \in X` and $`r` otherwise.
 -/
 
 variable {T : SimpleGraph V} {X : Finset V} {r x y : V}
 
 variable [DecidableEq V]
 
-/-- The vertex to which the neighbour `y` of `r` is attached after the step: `x` when `y` lies on
-the side `X` of `x`, and `r` otherwise. -/
+/-- The vertex to which the neighbour {lean}`y` of {lean}`r` is attached after the step: {lean}`x`
+when {lean}`y` lies on the side {lean}`X` of {lean}`x`, and {lean}`r` otherwise. -/
 private def hub (X : Finset V) (r x y : V) : V := if y ∈ X then x else r
 
 private theorem hub_of_mem (h : y ∈ X) : hub X r x y = x := by simp [hub, h]
@@ -78,7 +81,8 @@ private theorem hub_eq_or (X : Finset V) (r x y : V) : hub X r x y = r ∨ hub X
   by_cases h : y ∈ X
   exacts [.inr (hub_of_mem h), .inl (hub_of_notMem h)]
 
-/-- The tree obtained from `T` by moving to `x` the edges `s(r, y)` with `y ∈ X`, `y ≠ x`. -/
+/-- The tree obtained from {lean}`T` by moving to {lean}`x` the edges $`s(r, y)` with $`y \in X`,
+$`y \ne x`. -/
 private def rewire (T : SimpleGraph V) (X : Finset V) (r x : V) : SimpleGraph V :=
   .fromRel fun a b ↦ (T.Adj a b ∧ a ≠ r ∧ b ≠ r) ∨ (a = r ∧ b = x) ∨
     (T.Adj r b ∧ b ≠ x ∧ a = hub X r x b)
@@ -134,8 +138,8 @@ private theorem connected_rewire (hT : T.Connected) (hrx : r ≠ x) : (rewire T 
   | refl => rfl
   | tail _ hab ih => exact ih.trans (hadj hab)
 
-/-- A leaf of `T` other than `r` and `x` stays a leaf: it keeps its neighbour `c` unless `c = r`,
-in which case it is attached to its hub. -/
+/-- A leaf of {lean}`T` other than {lean}`r` and {lean}`x` stays a leaf: it keeps its neighbour
+{lean}`c` unless $`c = r`, in which case it is attached to its hub. -/
 private theorem exists_rewire_adj_iff_of_leaf {v c : V} (hvr : v ≠ r) (hvx : v ≠ x)
     (hc : ∀ y, T.Adj v y ↔ y = c) :
     ∃ c', (c' = c ∨ c' = r ∨ c' = x) ∧ ∀ y, (rewire T X r x).Adj v y ↔ y = c' := by
@@ -170,14 +174,15 @@ private theorem exists_rewire_adj_iff_of_leaf {v c : V} (hvr : v ≠ r) (hvx : v
 variable [Fintype V] (hT : T.IsTree) (hx : ∀ y, T.Adj x y ↔ y = r)
 include hT hx
 
-/-- Both `r` and `x`, and hence every hub, lie off the side of another neighbour `y` of `r`. -/
+/-- Both {lean}`r` and {lean}`x`, and hence every hub, lie off the side of another neighbour
+{lean}`y` of {lean}`r`. -/
 private theorem hub_notMem_edgeSide (hy : T.Adj r y) (hyx : y ≠ x) (z : V) :
     hub X r x z ∉ T.edgeSide y r := by
   have hbr := isAcyclic_iff_forall_adj_isBridge.mp hT.isAcyclic hy.symm
   rcases hub_eq_or X r x z with h | h <;> rw [h]
   exacts [hbr.notMem_edgeSide, hbr.notMem_edgeSide_of_adj ((hx r).mpr rfl).symm hyx.symm]
 
-/-- An edge of `T` away from `r` keeps its sides. -/
+/-- An edge of {lean}`T` away from {lean}`r` keeps its sides. -/
 private theorem edgeSide_rewire_of_ne {a b : V} (hab : T.Adj a b) (ha : a ≠ r) (hb : b ≠ r) :
     (rewire T X r x).edgeSide a b = T.edgeSide a b := by
   have hxr : T.Adj x r := (hx r).mpr rfl
@@ -197,8 +202,8 @@ private theorem edgeSide_rewire_of_ne {a b : V} (hab : T.Adj a b) (ha : a ≠ r)
     rcases hub_eq_or X r x y with h' | h' <;> rw [h']
     exacts [hyr, hyr.trans hrx]
 
-/-- After the step, the side of `y` for its edge to `hub X r x y` is its side in `T` for the edge
-`s(y, r)`. -/
+/-- After the step, the side of {lean}`y` for its edge to {lean}`hub X r x y` is its side in
+{lean}`T` for the edge $`s(y, r)`. -/
 private theorem edgeSide_rewire_hub (hy : T.Adj r y) (hyx : y ≠ x) :
     (rewire T X r x).edgeSide y (hub X r x y) = T.edgeSide y r := by
   have hxr : T.Adj x r := (hx r).mpr rfl
@@ -215,8 +220,8 @@ private theorem edgeSide_rewire_hub (hy : T.Adj r y) (hyx : y ≠ x) :
       ⟨fun h' ↦ absurd h' ?_, fun h' ↦ absurd h' (hhub y')⟩
     exact hbr.notMem_edgeSide_of_adj hy' fun h' ↦ hcd' (h' ▸ h)
 
-/-- If every branch of `T` at `r` lies on one side of `X`, then after the step the side of `x`
-for the edge `s(x, r)` is `X`. -/
+/-- If every branch of {lean}`T` at {lean}`r` lies on one side of {lean}`X`, then after the step the
+side of {lean}`x` for the edge $`s(x, r)` is {lean}`X`. -/
 private theorem edgeSide_rewire_self (hxX : x ∈ X) (hrX : r ∉ X)
     (hbranch : ∀ ⦃y⦄, T.Adj r y → ∀ z ∈ T.edgeSide y r, (z ∈ X ↔ y ∈ X)) :
     (rewire T X r x).edgeSide x r = X := by
@@ -236,7 +241,8 @@ private theorem edgeSide_rewire_self (hxX : x ∈ X) (hrX : r ∉ X)
     · rw [hub_of_notMem hyX]
       exact iff_of_false hyX hrX
 
-/-- If every branch of `T` at `r` lies on one side of `X`, the step produces a tree. -/
+/-- If every branch of {lean}`T` at {lean}`r` lies on one side of {lean}`X`, the step produces a
+tree. -/
 private theorem isTree_rewire (hxX : x ∈ X) (hrX : r ∉ X)
     (hbranch : ∀ ⦃y⦄, T.Adj r y → ∀ z ∈ T.edgeSide y r, (z ∈ X ↔ y ∈ X)) :
     (rewire T X r x).IsTree := by
@@ -261,18 +267,18 @@ end Construction
 
 variable [Fintype V]
 
-/-- The invariant of the construction for a set `R` of representatives: `T` is a tree on all
-vertices, every vertex outside `R` is a leaf attached to a representative, and every edge between
-representatives leaves a minimum cut between its ends. -/
+/-- The invariant of the construction for a set {lean}`R` of representatives: {lean}`T` is a tree on
+all vertices, every vertex outside {lean}`R` is a leaf attached to a representative, and every edge
+between representatives leaves a minimum cut between its ends. -/
 private structure IsPartialCutTree [Preorder K] (f : Finset V → K) (R : Finset V)
     (T : SimpleGraph V) : Prop where
   isTree : T.IsTree
   exists_adj_iff : ∀ v ∉ R, ∃ c ∈ R, ∀ y, T.Adj v y ↔ y = c
   isMinimum : ∀ ⦃u v : V⦄, u ∈ R → v ∈ R → T.Adj u v → IsMinimum f {u} {v} (T.edgeSide u v)
 
-/-- If a cut side `Y` containing the leaf `x` attached to `r`, but not `r` itself, crosses no cut
-of an edge between representatives, then every branch of the tree at `r` lies on one side of
-`Y`. -/
+/-- If a cut side {lean}`Y` containing the leaf {lean}`x` attached to {lean}`r`, but not {lean}`r`
+itself, crosses no cut of an edge between representatives, then every branch of the tree at
+{lean}`r` lies on one side of {lean}`Y`. -/
 private theorem IsPartialCutTree.mem_iff_of_mem_edgeSide [Preorder K] {f : Finset V → K}
     {R Y : Finset V} {T : SimpleGraph V} (hP : IsPartialCutTree f R T) {r x y z : V}
     (hrR : r ∈ R) (hxR : x ∉ R) (hx : ∀ y, T.Adj x y ↔ y = r) (hxY : x ∈ Y) (hrY : r ∉ Y)
@@ -297,8 +303,8 @@ private theorem IsPartialCutTree.mem_iff_of_mem_edgeSide [Preorder K] {f : Finse
 variable [DecidableEq V] [AddCommMonoid K] [LinearOrder K] [IsOrderedCancelAddMonoid K]
   {f : Finset V → K}
 
-/-- A partial cut tree has a minimum cut between a representative `r` and a new leaf `x` attached
-to `r` that crosses no cut of an edge between representatives. -/
+/-- A partial cut tree has a minimum cut between a representative {lean}`r` and a new leaf {lean}`x`
+attached to {lean}`r` that crosses no cut of an edge between representatives. -/
 private theorem IsPartialCutTree.exists_isMinimum_not_crosses (hf : IsSymmSubmodular f)
     {R : Finset V} {T : SimpleGraph V} (hP : IsPartialCutTree f R T) {r x : V} (hxR : x ∉ R)
     (hxr : T.Adj x r) :
@@ -319,8 +325,8 @@ private theorem IsPartialCutTree.exists_isMinimum_not_crosses (hf : IsSymmSubmod
   exact ⟨X, hX, fun u v hu hv huv ↦ hXcross _ ⟨u, v, hu, hv, huv, rfl⟩⟩
 
 omit [IsOrderedCancelAddMonoid K] in
-/-- A branch at `r` that leaves a minimum cut keeps leaving one after the cut `X` between `r` and
-the new leaf `x` moves it to the hub `hub Xᶜ r x y`. -/
+/-- A branch at {lean}`r` that leaves a minimum cut keeps leaving one after the cut {lean}`X`
+between {lean}`r` and the new leaf {lean}`x` moves it to the hub {lean}`hub Xᶜ r x y`. -/
 private theorem IsPartialCutTree.isMinimum_edgeSide_hub (hf : IsSymmSubmodular f)
     {R : Finset V} {T : SimpleGraph V} (hP : IsPartialCutTree f R T) {r x y : V} {X : Finset V}
     (hrR : r ∈ R) (hxR : x ∉ R) (hxr : T.Adj x r) (hX : IsMinimum f {r} {x} X)
@@ -336,7 +342,8 @@ private theorem IsPartialCutTree.isMinimum_edgeSide_hub (hf : IsSymmSubmodular f
     exact hSy
 
 omit [AddCommMonoid K] [LinearOrder K] [IsOrderedCancelAddMonoid K] in
-/-- After rewiring, a leaf `v` outside `insert x R` is still attached to a single representative. -/
+/-- After rewiring, a leaf {lean}`v` outside {lean}`insert x R` is still attached to a single
+representative. -/
 private theorem IsPartialCutTree.exists_mem_insert_rewire_adj_iff [Preorder K] {f : Finset V → K}
     {R : Finset V} {T : SimpleGraph V} (hP : IsPartialCutTree f R T) {r x v : V} {X : Finset V}
     (hrR : r ∈ R) (hv : v ∉ insert x R) :
@@ -406,7 +413,7 @@ private theorem IsPartialCutTree.exists_insert (hf : IsSymmSubmodular f)
       · exact hm hu
       · exact hcompl_min (rewire_adj_hub hy hyx) (hm hv)
 
-/-- **Gomory–Hu theorem.** Every symmetric submodular set function on a nonempty finite vertex
+/-- *Gomory–Hu theorem.* Every symmetric submodular set function on a nonempty finite vertex
 type has a cut tree: a weighted tree on the vertices in which the minimum cut value between any
 two distinct vertices is the minimum weight on the tree path between them, and deleting any tree
 edge leaves a minimum cut between its ends. -/

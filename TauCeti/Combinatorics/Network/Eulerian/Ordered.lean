@@ -9,6 +9,8 @@ public import TauCeti.Combinatorics.Network.Eulerian.LastExit
 public import TauCeti.Combinatorics.Network.Eulerian.Criterion
 import Mathlib.Data.Nat.Find
 
+set_option doc.verso true
+
 /-!
 # Reconstruction from ordered outgoing arrows
 
@@ -22,7 +24,7 @@ orders from the root traverses every arrow exactly once and returns to the root.
 local orders reconstruct a unique Eulerian circuit. This is the inverse construction used in
 the last-exit bijection for the BEST theorem.
 
-The reconstruction follows R. P. Stanley, *Topics in Algebraic Combinatorics*, author's draft
+The reconstruction follows R. P. Stanley, _Topics in Algebraic Combinatorics_, author's draft
 of 1 February 2013, proof of Theorem 10.2, pp. 191–192.
 -/
 
@@ -93,10 +95,10 @@ private theorem outgoingArrows_eq_of_parent_exhausted
   rw [helast]
   exact (mem_outgoingArrows c ⟨x, y, e⟩ x).mpr ⟨hei, rfl⟩
 
-/-- In a finite balanced arrow family, order every outgoing arrow exactly once at each vertex.
-If the final arrows at the nonroot vertices form an arborescence toward `s`, there is a unique
-Eulerian circuit from `s` realizing all the prescribed orders. The order at `s` is unrestricted,
-so its first arrow may be prescribed independently of the last exits. -/
+/-- In a finite balanced arrow family, order every outgoing arrow exactly once at each vertex. If
+the final arrows at the nonroot vertices form an arborescence toward {lean}`s`, there is a unique
+Eulerian circuit from {lean}`s` realizing all the prescribed orders. The order at {lean}`s` is
+unrestricted, so its first arrow may be prescribed independently of the last exits. -/
 theorem existsUnique_isEulerianCircuit_outgoingArrows_eq
     (orders : V → List (Σ u v, Q u v))
     (hn : ∀ x, (orders x).Nodup)

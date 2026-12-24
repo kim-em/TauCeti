@@ -6,27 +6,32 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Subgraph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Neighbours along a path and paths that cannot be extended
 
-This file supplements `Mathlib/Combinatorics/SimpleGraph/Connectivity/Subgraph.lean` with facts
-about the neighbours of a vertex in the subgraph `p.toSubgraph` spanned by a path `p`, and with the
-existence of paths that cannot be extended inside a subgraph of a finite graph.
+This file supplements {module}`Mathlib.Combinatorics.SimpleGraph.Connectivity.Subgraph` with facts
+about the neighbours of a vertex in the subgraph {name}`SimpleGraph.Walk.toSubgraph` of $`p` spanned
+by a path $`p`, and with the existence of paths that cannot be extended inside a subgraph of a
+finite graph.
 
 ## Main results
 
-* `SimpleGraph.Walk.IsPath.exists_ne_toSubgraph_adj`: a vertex of a path other than its ends has
-  two distinct neighbours along the path, and
-  `SimpleGraph.Walk.IsPath.exists_toSubgraph_adj_ne`: it has one other than any given vertex.
-* `SimpleGraph.Walk.IsPath.penultimate_of_toSubgraph_adj`: the only neighbour of the final vertex
-  along a path is its penultimate vertex.
-* `SimpleGraph.Subgraph.exists_isPath_forall_adj_mem_support`: in a finite graph, every vertex is
-  the end of a path in a given subgraph whose start has all of its neighbours in the subgraph on
-  the path.
-* `SimpleGraph.eq_or_eq_of_reachable_of_encard_neighborSet_le_one`: in a graph in which every
-  vertex has at most two neighbours, a connected component contains at most two vertices with at
-  most one neighbour.
+* {forward}`SimpleGraph.Walk.IsPath.exists_ne_toSubgraph_adj`: a vertex of a path other than its
+  ends has two distinct neighbours along the path, and
+  {forward}`SimpleGraph.Walk.IsPath.exists_toSubgraph_adj_ne`: it has one other than any given
+  vertex.
+* {forward}`SimpleGraph.Walk.IsPath.penultimate_of_toSubgraph_adj`: the only neighbour of the final
+  vertex along a path is its penultimate vertex.
+* {forward}`SimpleGraph.Subgraph.exists_isPath_forall_adj_mem_support`: in a finite graph, every
+  vertex is the end of a path in a given subgraph whose start has all of its neighbours in the
+  subgraph on the path.
+* {forward}`SimpleGraph.eq_or_eq_of_reachable_of_encard_neighborSet_le_one`: in a graph in which
+  every vertex has at most two neighbours, a connected component contains at most two vertices with
+  at most one neighbour.
 -/
 
 public section
@@ -54,7 +59,7 @@ theorem IsPath.exists_ne_toSubgraph_adj (hp : p.IsPath) (hx : x ∈ p.support) (
   · simpa using hn.symm.subset (mem_insert_of_mem a rfl)
 
 /-- A vertex of a path other than its two ends has a neighbour along the path other than any given
-vertex `w`. -/
+vertex {lean}`w`. -/
 theorem IsPath.exists_toSubgraph_adj_ne (hp : p.IsPath) (hx : x ∈ p.support) (hxu : x ≠ u)
     (hxv : x ≠ v) (w : V) : ∃ w', p.toSubgraph.Adj x w' ∧ w' ≠ w := by
   obtain ⟨a, b, hab, ha, hb⟩ := hp.exists_ne_toSubgraph_adj hx hxu hxv
@@ -63,7 +68,8 @@ theorem IsPath.exists_toSubgraph_adj_ne (hp : p.IsPath) (hx : x ∈ p.support) (
   · exact ⟨a, ha, haw⟩
 
 /-- The only neighbour of the final vertex of a path along the path is its penultimate vertex; this
-is the counterpart of Mathlib's `SimpleGraph.Walk.IsPath.snd_of_toSubgraph_adj` at the other end. -/
+is the counterpart of Mathlib's {name}`SimpleGraph.Walk.IsPath.snd_of_toSubgraph_adj` at the other
+end. -/
 theorem IsPath.penultimate_of_toSubgraph_adj {w : V} (hp : p.IsPath)
     (hadj : p.toSubgraph.Adj v w) : p.penultimate = w := by
   have := hp.reverse.snd_of_toSubgraph_adj (by simpa using hadj)
@@ -73,8 +79,9 @@ end Walk
 
 namespace Subgraph
 
-/-- In a finite graph, every vertex `x` is the end of a path with edges in a subgraph `K` that
-cannot be extended at its start: every `K`-neighbour of its start lies on the path. -/
+/-- In a finite graph, every vertex {lean}`x` is the end of a path with edges in a subgraph
+{lean}`K` that cannot be extended at its start: every {lean}`K`-neighbour of its start lies on the
+path. -/
 theorem exists_isPath_forall_adj_mem_support [Finite V] (K : G.Subgraph) (x : V) :
     ∃ (z : V) (q : G.Walk z x), q.IsPath ∧ (∀ e ∈ q.edges, e ∈ K.edgeSet) ∧
       ∀ w, K.Adj z w → w ∈ q.support := by
@@ -100,8 +107,8 @@ theorem exists_isPath_forall_adj_mem_support [Finite V] (K : G.Subgraph) (x : V)
 end Subgraph
 
 /-- In a graph in which every vertex has at most two neighbours, a connected component contains at
-most two vertices with at most one neighbour: if `u ≠ w` are two of them in one component, every
-vertex with at most one neighbour reachable from `u` is `u` or `w`.
+most two vertices with at most one neighbour: if $`u \ne w` are two of them in one component, every
+vertex with at most one neighbour reachable from {lean}`u` is {lean}`u` or {lean}`w`.
 
 Each component of such a graph is a finite path, a cycle, or a one-way or two-way infinite path,
 and only the ends of a path have fewer than two neighbours. -/

@@ -8,36 +8,42 @@ module
 public import Mathlib.Algebra.Module.Pi
 public import Mathlib.Algebra.Module.Submodule.Range
 public import TauCeti.Combinatorics.SimpleGraph.Cohomology.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cochains and first cohomology with coefficients in a module
 
-`SimpleGraph.oneCochains` and `SimpleGraph.FirstCohomology` take a commutative group written
-multiplicatively. For an additive group `A` the coefficient group is `Multiplicative A`, and the
-additive group `Additive (G.oneCochains (Multiplicative A))` is the group of functions on darts
-which change sign under reversal. When `A` is an `R`-module, this file gives these cochains their
-pointwise `R`-module structure and the first cohomology `Additive (G.FirstCohomology
-(Multiplicative A))` the induced quotient structure, so that the coboundary and the class map
-become `R`-linear. Over a field these are the vector spaces of graph cochains and graph
-cohomology used in the harmonic theory of metric graphs.
+{name}`SimpleGraph.oneCochains` and {name}`SimpleGraph.FirstCohomology` take a commutative group
+written multiplicatively. For an additive group $`A` the coefficient group is
+{forward_lean}`Multiplicative A`, and the additive group {name}`Additive` of
+{name}`SimpleGraph.oneCochains` of $`G` with coefficients in {name}`Multiplicative` $`A` is the
+group of functions on darts which change sign under reversal. When $`A` is an $`R`-module, this file
+gives these cochains their pointwise $`R`-module structure and the first cohomology {name}`Additive`
+of {name}`SimpleGraph.FirstCohomology` of $`G` with coefficients in {name}`Multiplicative` $`A` the
+induced quotient structure, so that the coboundary and the class map become $`R`-linear. Over a
+field these are the vector spaces of graph cochains and graph cohomology used in the harmonic theory
+of metric graphs.
 
 ## Main definitions
 
-* `SimpleGraph.oneCochainsValues`: the injective linear map sending an additive cochain to its
-  values on darts.
-* `SimpleGraph.coboundaryLinear`: the coboundary of a function on the vertices, as a linear map.
-* `SimpleGraph.FirstCohomology.mkLinear`: the class map, as a linear map.
+* {forward}`SimpleGraph.oneCochainsValues`: the injective linear map sending an additive cochain to
+  its values on darts.
+* {forward}`SimpleGraph.coboundaryLinear`: the coboundary of a function on the vertices, as a linear
+  map.
+* {forward}`SimpleGraph.FirstCohomology.mkLinear`: the class map, as a linear map.
 
 ## Main results
 
-* `SimpleGraph.mem_range_oneCochainsValues_iff`: a function on darts is the value function of
-  a cochain exactly when reversing a dart negates its value.
-* `SimpleGraph.FirstCohomology.ker_mkLinear`: the kernel of the class map is the range of the
-  coboundary.
+* {forward}`SimpleGraph.mem_range_oneCochainsValues_iff`: a function on darts is the value function
+  of a cochain exactly when reversing a dart negates its value.
+* {forward}`SimpleGraph.FirstCohomology.ker_mkLinear`: the kernel of the class map is the range of
+  the coboundary.
 
 ## References
 
-A. Besser, *p-adic heights and Vologodsky integration*, Definitions 4.1–4.3,
+A. Besser, _p-adic heights and Vologodsky integration_, Definitions 4.1–4.3,
 https://arxiv.org/abs/1711.06957v1, for graph cochains and cohomology over a field.
 -/
 
@@ -48,8 +54,8 @@ namespace SimpleGraph
 variable {V : Type*} (G : SimpleGraph V) (R A : Type*) [Semiring R] [AddCommGroup A]
   [Module R A]
 
-/-- Additive cochains form an `R`-module under pointwise scalar multiplication of the values on
-darts. -/
+/-- Additive cochains form an {lean}`R`-module under pointwise scalar multiplication of the values
+on darts. -/
 instance : SMul R (Additive (G.oneCochains (Multiplicative A))) where
   smul r σ := .ofMul ⟨fun d ↦ .ofAdd (r • ((σ.toMul : G.Dart → Multiplicative A) d).toAdd),
     mem_oneCochains_iff.2 fun d ↦ by simp [smul_neg]⟩
@@ -70,7 +76,7 @@ instance : Module R (Additive (G.oneCochains (Multiplicative A))) :=
     (fun _ _ h ↦ oneCochains_additive_ext (congrFun h))
     fun _ _ ↦ rfl
 
-/-- The **values on darts** of an additive cochain, as a linear map. -/
+/-- The *values on darts* of an additive cochain, as a linear map. -/
 def oneCochainsValues : Additive (G.oneCochains (Multiplicative A)) →ₗ[R] (G.Dart → A) where
   toFun σ d := ((σ.toMul : G.Dart → Multiplicative A) d).toAdd
   map_add' _ _ := rfl
@@ -101,7 +107,7 @@ theorem oneCochainsValues_symm (σ : Additive (G.oneCochains (Multiplicative A))
     G.oneCochainsValues R A σ d.symm = -G.oneCochainsValues R A σ d := by
   simp
 
-/-- **The values of cochains are the antisymmetric functions on darts.** A function on darts is
+/-- *The values of cochains are the antisymmetric functions on darts.* A function on darts is
 the value function of an additive cochain exactly when reversing a dart negates its value. -/
 theorem mem_range_oneCochainsValues_iff {c : G.Dart → A} :
     c ∈ LinearMap.range (G.oneCochainsValues R A) ↔ ∀ d : G.Dart, c d.symm = -c d := by
@@ -112,8 +118,8 @@ theorem mem_range_oneCochainsValues_iff {c : G.Dart → A} :
 
 variable (G R A)
 
-/-- The **coboundary** of a function `f` on the vertices, as a linear map to additive cochains:
-its value on a dart is the value of `f` at the target minus the value at the source. -/
+/-- The *coboundary* of a function $`f` on the vertices, as a linear map to additive cochains:
+its value on a dart is the value of $`f` at the target minus the value at the source. -/
 def coboundaryLinear : (V → A) →ₗ[R] Additive (G.oneCochains (Multiplicative A)) where
   toFun f := .ofMul (G.coboundary (Multiplicative A) (Multiplicative.ofAdd ∘ f))
   map_add' f g := by ext; simp [sub_add_sub_comm]
@@ -128,8 +134,8 @@ theorem coboundaryLinear_apply (f : V → A) :
       .ofMul (G.coboundary (Multiplicative A) (Multiplicative.ofAdd ∘ f)) :=
   (rfl)
 
-/-- The value of the linear coboundary of `f` on a dart is `f` at its target minus `f` at its
-source. -/
+/-- The value of the linear coboundary of {lean}`f` on a dart is {lean}`f` at its target minus
+{lean}`f` at its source. -/
 @[simp]
 theorem toAdd_coboundaryLinear_apply (f : V → A) (d : G.Dart) :
     (((G.coboundaryLinear R A f).toMul : G.Dart → Multiplicative A) d).toAdd =
@@ -179,7 +185,7 @@ instance : Module R (Additive (G.FirstCohomology (Multiplicative A))) :=
   Function.Surjective.module R (MonoidHom.toAdditive (mk G (Multiplicative A)))
     (toAdditive_mk_surjective G A) fun r σ ↦ (smul_ofMul_mk r σ).symm
 
-/-- The **cohomology class** of an additive cochain, as a linear map. -/
+/-- The *cohomology class* of an additive cochain, as a linear map. -/
 def mkLinear :
     Additive (G.oneCochains (Multiplicative A)) →ₗ[R]
       Additive (G.FirstCohomology (Multiplicative A)) where

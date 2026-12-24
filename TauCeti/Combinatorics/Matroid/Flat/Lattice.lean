@@ -12,61 +12,68 @@ public import Mathlib.Order.Copy
 public import Mathlib.Order.Grade
 public import Mathlib.Order.Interval.Finset.Defs
 public import Mathlib.Order.ModularLattice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 
 /-!
 # The lattice of flats of a matroid
 
-The flats of a matroid `M`, ordered by inclusion, form a complete lattice `Matroid.Flat M`. Its
-meet is intersection, its join is the closure of the union, its bottom is the closure of `∅`
-(the set of loops `M.loops`, which is empty when `M` is loopless) and its top is the ground set
-`M.E`. These flats are exactly the closed elements of the closure operator `M.subtypeClosure` on
-the subsets of `M.E` (`Matroid.Flat.orderIsoCloseds`).
+The flats of a matroid $`M`, ordered by inclusion, form a complete lattice
+{forward_lean}`Matroid.Flat M`. Its meet is intersection, its join is the closure of the union, its
+bottom is the closure of $`\emptyset` (the set of loops {name}`Matroid.loops` of $`M`, which is
+empty when $`M` is loopless) and its top is the ground set {name}`Matroid.E` of $`M`. These flats
+are exactly the closed elements of the closure operator {name}`Matroid.subtypeClosure` of $`M` on
+the subsets of $`E(M)` ({forward}`Matroid.Flat.orderIsoCloseds`).
 
-A flat `G` covers a flat `F` exactly when `G` is the closure of `F` with one further element of
-the ground set added (`Matroid.Flat.covBy_iff`). This is the exchange property of the closure
-in lattice form, and it makes the lattice of flats upper semimodular: if `F ⊓ G ⋖ F`, then
-`G ⋖ F ⊔ G`. Adding one element to a flat raises its rank by one, so covers raise the rank by
-one, while a flat of finite rank has strictly smaller rank than any flat strictly containing it.
-Hence, for a matroid of finite rank, the rank `(M.eRk F).toNat` is a grading of the lattice of
-flats, with the bottom flat of rank `0`. For a finite matroid there are finitely many flats, and
-the lattice is locally finite.
+A flat $`G` covers a flat $`F` exactly when $`G` is the closure of $`F` with one further element of
+the ground set added ({forward}`Matroid.Flat.covBy_iff`). This is the exchange property of the
+closure in lattice form, and it makes the lattice of flats upper semimodular: if
+$`F \sqcap G \lessdot F`, then $`G \lessdot F \sqcup G`. Adding one element to a flat raises its
+rank by one, so covers raise the rank by one, while a flat of finite rank has strictly smaller rank
+than any flat strictly containing it. Hence, for a matroid of finite rank, the rank
+{name}`ENat.toNat` of {name}`Matroid.eRk` of $`M` at $`F` is a grading of the lattice of flats, with
+the bottom flat of rank $`0`. For a finite matroid there are finitely many flats, and the lattice is
+locally finite.
 
-These are the hypotheses on a lattice under which the Möbius function of the lattice alternates
-in sign with the rank (Rota's sign theorem `IncidenceAlgebra.neg_one_pow_mul_mu_nonneg`), and
-on which the characteristic polynomial of a matroid is expanded through the Möbius function of
+These are the hypotheses on a lattice under which the Möbius function of the lattice alternates in
+sign with the rank (Rota's sign theorem
+{name (scope := "TauCeti.Combinatorics.Enumerative.IncidenceAlgebra.Semimodular")}`IncidenceAlgebra.neg_one_pow_mul_mu_nonneg`),
+and on which the characteristic polynomial of a matroid is expanded through the Möbius function of
 its lattice of flats.
 
 ## Main definitions
 
-* `Matroid.Flat M`: the flats of `M`, as a `SetLike` type ordered by inclusion.
-* `Matroid.Flat.closure M X`: the closure of the set `X`, as a flat.
-* `Matroid.Flat.gi M`: the Galois insertion of the flats into the subsets of the ground set, whose
-  left adjoint is the closure.
-* `Matroid.Flat.orderIsoCloseds M`: the flats of `M` are the closed elements of
-  `M.subtypeClosure`.
+* {forward_lean}`Matroid.Flat M`: the flats of $`M`, as a {name}`SetLike` type ordered by inclusion.
+* {forward_lean}`Matroid.Flat.closure M X`: the closure of the set $`X`, as a flat.
+* {forward_lean}`Matroid.Flat.gi M`: the Galois insertion of the flats into the subsets of the
+  ground set, whose left adjoint is the closure.
+* {forward_lean}`Matroid.Flat.orderIsoCloseds M`: the flats of $`M` are the closed elements of
+  {name}`Matroid.subtypeClosure` of $`M`.
 
 ## Main results
 
-* `Matroid.Flat.instCompleteLattice`: the complete lattice of flats, with `Matroid.Flat.coe_inf`,
-  `Matroid.Flat.coe_sup`, `Matroid.Flat.coe_bot`, `Matroid.Flat.coe_top`,
-  `Matroid.Flat.coe_sInf`, `Matroid.Flat.coe_sSup`, `Matroid.Flat.coe_iInf` and
-  `Matroid.Flat.coe_iSup` describing its operations.
-* `Matroid.Flat.covBy_iff`: `F ⋖ G` if and only if `G` is the closure of `insert e F` for some
-  `e ∈ M.E \ F`.
-* `Matroid.Flat.instIsUpperModularLattice`: the lattice of flats is upper semimodular.
-* `Matroid.Flat.eRk_eq_add_one_of_covBy`, `Matroid.Flat.eRk_lt_eRk_of_lt`: covers raise the rank
-  by one, and strict inclusion of flats of finite rank strictly raises the rank.
-* `Matroid.Flat.instGradeMinOrder`: for a matroid of finite rank, the rank grades the lattice of
-  flats.
-* `Matroid.Flat.instFinite`, `Matroid.Flat.instLocallyFiniteOrder`: a finite matroid has finitely
-  many flats.
+* {forward}`Matroid.Flat.instCompleteLattice`: the complete lattice of flats, with
+  {forward}`Matroid.Flat.coe_inf`, {forward}`Matroid.Flat.coe_sup`, {forward}`Matroid.Flat.coe_bot`,
+  {forward}`Matroid.Flat.coe_top`, {forward}`Matroid.Flat.coe_sInf`,
+  {forward}`Matroid.Flat.coe_sSup`, {forward}`Matroid.Flat.coe_iInf` and
+  {forward}`Matroid.Flat.coe_iSup` describing its operations.
+* {forward}`Matroid.Flat.covBy_iff`: $`F \lessdot G` if and only if $`G` is the closure of
+  $`\operatorname{insert}(e, F)` for some $`e \in E(M) \setminus F`.
+* {forward}`Matroid.Flat.instIsUpperModularLattice`: the lattice of flats is upper semimodular.
+* {forward}`Matroid.Flat.eRk_eq_add_one_of_covBy`, {forward}`Matroid.Flat.eRk_lt_eRk_of_lt`: covers
+  raise the rank by one, and strict inclusion of flats of finite rank strictly raises the rank.
+* {forward}`Matroid.Flat.instGradeMinOrder`: for a matroid of finite rank, the rank grades the
+  lattice of flats.
+* {forward}`Matroid.Flat.instFinite`, {forward}`Matroid.Flat.instLocallyFiniteOrder`: a finite
+  matroid has finitely many flats.
 
 ## References
 
-* J. G. Oxley, *Matroid Theory*, 2nd ed., Oxford University Press, 2011, §1.7 (the lattice of
+* J. G. Oxley, _Matroid Theory_, 2nd ed., Oxford University Press, 2011, §1.7 (the lattice of
   flats, Theorem 1.7.5) and Proposition 1.4.11 (the closure exchange property).
-* R. P. Stanley, *Enumerative Combinatorics, Volume 1*, 2nd ed., Cambridge University Press,
+* R. P. Stanley, _Enumerative Combinatorics, Volume 1_, 2nd ed., Cambridge University Press,
   2012, §3.3 (geometric lattices).
 -/
 
@@ -83,7 +90,8 @@ lemma IsFlat.inter (hF : M.IsFlat F) (hG : M.IsFlat G) : M.IsFlat (F ∩ G) := b
   rw [inter_eq_iInter]
   exact IsFlat.iInter fun b ↦ by cases b <;> assumption
 
-/-- The flats of a matroid `M`. Ordered by inclusion, they form the lattice of flats of `M`. -/
+/-- The flats of a matroid {lean}`M`. Ordered by inclusion, they form the lattice of flats of
+{lean}`M`. -/
 structure Flat (M : Matroid α) where
   /-- The underlying set of a flat. -/
   carrier : Set α
@@ -110,8 +118,8 @@ protected lemma isFlat (F : M.Flat) : M.IsFlat F := F.isFlat'
 
 lemma coe_subset_ground (F : M.Flat) : (F : Set α) ⊆ M.E := F.isFlat.subset_ground
 
-/-- The flats of `M` are the closed elements of the closure operator `M.subtypeClosure` on the
-subsets of the ground set. -/
+/-- The flats of {lean}`M` are the closed elements of the closure operator {lean}`M.subtypeClosure`
+on the subsets of the ground set. -/
 def orderIsoCloseds (M : Matroid α) : M.Flat ≃o M.subtypeClosure.Closeds where
   toFun F := ⟨⟨F, F.coe_subset_ground⟩, isClosed_iff_isFlat.2 F.isFlat⟩
   invFun F := ⟨F.val, isClosed_iff_isFlat.1 F.property⟩
@@ -127,7 +135,7 @@ def orderIsoCloseds (M : Matroid α) : M.Flat ≃o M.subtypeClosure.Closeds wher
 
 /-! ### The closure of a set as a flat -/
 
-/-- The closure `M.closure X` of a set `X`, as a flat of `M`. -/
+/-- The closure {lean}`M.closure X` of a set {lean}`X`, as a flat of {lean}`M`. -/
 @[expose] protected def closure (M : Matroid α) (X : Set α) : M.Flat :=
   ⟨M.closure X, M.isFlat_closure X⟩
 
@@ -214,7 +222,8 @@ lemma bot_eq_closure_empty : (⊥ : M.Flat) = Flat.closure M ∅ := (rfl)
 @[simp] lemma mem_bot : e ∈ (⊥ : M.Flat) ↔ e ∈ M.loops := (Iff.rfl)
 
 /-- The flats of a matroid form a complete lattice under inclusion. It is lifted along the Galois
-insertion `Matroid.Flat.gi`, and copied so that its operations are the ones described above. -/
+insertion {name}`Matroid.Flat.gi`, and copied so that its operations are the ones described above.
+-/
 instance instCompleteLattice : CompleteLattice M.Flat :=
   (gi M).liftCompleteLattice.copy (· ≤ ·) rfl ⊤
     (SetLike.coe_injective M.closure_ground.symm) ⊥ rfl (· ⊔ ·) rfl
@@ -245,7 +254,8 @@ instance instCompleteLattice : CompleteLattice M.Flat :=
 
 /-! ### Covers -/
 
-/-- For `e ∈ M.E \ F`, the closure of `insert e F` covers the flat `F`. -/
+/-- For {lean}`e ∈ M.E \ F`, the closure of $`\operatorname{insert}(e, F)` covers the flat
+{lean}`F`. -/
 lemma covBy_closure_insert (F : M.Flat) (he : e ∈ M.E \ F) :
     F ⋖ Flat.closure M (insert e F) := by
   have heF : e ∈ Flat.closure M (insert e F) := M.mem_closure_of_mem' (mem_insert e _) he.1
@@ -260,8 +270,8 @@ lemma covBy_closure_insert (F : M.Flat) (he : e ∈ M.E \ F) :
   have heG : e ∈ G := closure_le_of_subset (insert_subset hfG hFG.le) (closure_exchange hf).1
   exact hG.not_ge (closure_le_of_subset (insert_subset heG hFG.le))
 
-/-- A flat `G` covers a flat `F` exactly when `G` is the closure of `F` together with one element
-of the ground set outside `F`. -/
+/-- A flat {lean}`G` covers a flat {lean}`F` exactly when {lean}`G` is the closure of {lean}`F`
+together with one element of the ground set outside {lean}`F`. -/
 lemma covBy_iff {F G : M.Flat} : F ⋖ G ↔ ∃ e ∈ M.E \ F, Flat.closure M (insert e F) = G := by
   refine ⟨fun h ↦ ?_, ?_⟩
   · obtain ⟨e, heG, heF⟩ := exists_mem_notMem_of_lt h.lt
@@ -273,7 +283,8 @@ lemma covBy_iff {F G : M.Flat} : F ⋖ G ↔ ∃ e ∈ M.E \ F, Flat.closure M (
   · rintro ⟨e, he, rfl⟩
     exact covBy_closure_insert F he
 
-/-- The lattice of flats of a matroid is upper semimodular: if `F ⊓ G ⋖ F`, then `G ⋖ F ⊔ G`. -/
+/-- The lattice of flats of a matroid is upper semimodular: if $`F \sqcap G \lessdot F`, then
+$`G \lessdot F \sqcup G`. -/
 instance instIsUpperModularLattice : IsUpperModularLattice M.Flat where
   covBy_sup_of_inf_covBy {F G} h := by
     obtain ⟨e, he, hFG⟩ := covBy_iff.1 h
@@ -289,8 +300,8 @@ instance instIsUpperModularLattice : IsUpperModularLattice M.Flat where
 
 /-! ### Rank -/
 
-/-- If `G` covers `F` in the lattice of flats, then the rank of `G` is one more than that
-of `F`. -/
+/-- If {lean}`G` covers {lean}`F` in the lattice of flats, then the rank of {lean}`G` is one more
+than that of {lean}`F`. -/
 lemma eRk_eq_add_one_of_covBy {F G : M.Flat} (h : F ⋖ G) : M.eRk G = M.eRk F + 1 := by
   obtain ⟨e, he, rfl⟩ := covBy_iff.1 h
   rw [coe_closure, eRk_closure_eq, eRk_insert_eq_add_one]
@@ -303,8 +314,8 @@ lemma eRk_lt_eRk_of_lt {F G : M.Flat} (h : F < G) (hF : M.IsRkFinite F) :
   have := hF.closure_eq_closure_of_subset_of_eRk_ge_eRk (SetLike.coe_subset_coe.2 h.le) hle
   rwa [F.isFlat.closure, G.isFlat.closure, SetLike.coe_set_eq] at this
 
-/-- For a matroid of finite rank, the rank `(M.eRk F).toNat` grades the lattice of flats, and the
-bottom flat has rank `0`. -/
+/-- For a matroid of finite rank, the rank {name}`ENat.toNat` of {name}`Matroid.eRk` of $`M` at $`F`
+grades the lattice of flats, and the bottom flat has rank $`0`. -/
 noncomputable instance instGradeMinOrder [M.RankFinite] : GradeMinOrder ℕ M.Flat where
   grade F := (M.eRk F).toNat
   grade_strictMono F G h := by

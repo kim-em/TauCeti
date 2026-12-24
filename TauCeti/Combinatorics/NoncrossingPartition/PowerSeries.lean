@@ -9,39 +9,43 @@ public import Mathlib.RingTheory.PowerSeries.Substitution
 public import TauCeti.Combinatorics.NoncrossingPartition.Catalan
 import TauCeti.Algebra.BigOperators.Finset.Range
 import TauCeti.RingTheory.PowerSeries.Substitution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Noncrossing partitions weighted by their part sizes
 
-Give each part of size `k` of a noncrossing partition the weight `c_k`, the `k`-th coefficient of
-a formal power series `C(z) = 1 + ∑_{k ≥ 1} c_k z^k`, and let
-`m_n = ∑_{π ∈ NC(n)} ∏_{B ∈ π} c_{|B|}` be the total weight of the noncrossing partitions of `n`
-ordered positions. Then a series `M` satisfies the functional equation `M(z) = C(z M(z))` exactly
-when its `n`-th coefficient is `m_n`, that is, `M(z) = ∑_{n ≥ 0} m_n z^n`. In free probability
-`c_k` is the `k`-th free cumulant of a variable and `m_n` its `n`-th moment, so this is the
-moment–cumulant relation between the moment series and the cumulant series `C(z) = 1 + z R(z)`.
+Give each part of size $`k` of a noncrossing partition the weight $`c_k`, the $`k`-th coefficient of
+a formal power series $`C(z) = 1 + \sum_{k \ge 1} c_k z^k`, and let
+$`m_n = \sum_{\pi \in \operatorname{NC}(n)} \prod_{B \in \pi} c_{|B|}` be the total weight of the
+noncrossing partitions of $`n` ordered positions. Then a series $`M` satisfies the functional
+equation $`M(z) = C(z M(z))` exactly when its $`n`-th coefficient is $`m_n`, that is,
+$`M(z) = \sum_{n \ge 0} m_n z^n`. In free probability $`c_k` is the $`k`-th free cumulant of a
+variable and $`m_n` its $`n`-th moment, so this is the moment–cumulant relation between the moment
+series and the cumulant series $`C(z) = 1 + z R(z)`.
 
-The proof is coefficientwise, by the recurrence of noncrossing partitions by the part containing
-the first position (`TauCeti.NoncrossingPartition.sum_mul_prod_eq_sum_mul_sum`). If that part ends
-at the position `x`, a noncrossing partition is a noncrossing partition of the positions before `x`
-whose first part is extended by `x`, together with one of the positions after `x`. Weighting the
-first part by the coefficients of an arbitrary series `f`, the total weight of the noncrossing
-partitions of `n ≥ 1` positions is the `n`-th coefficient of `f(z M(z))`: extending the first part
-shifts `f` to `(f(z) - f(0)) / z`, and the positions after `x` contribute the factor `M(z)`. For
-`n = 0` the identity holds with the convention that the empty partition, which has no first part,
-has weight `f(0)`, the constant coefficient of `f(z M(z))`.
+The proof is coefficientwise, by the recurrence of noncrossing partitions by the part containing the
+first position ({name}`TauCeti.NoncrossingPartition.sum_mul_prod_eq_sum_mul_sum`). If that part ends
+at the position $`x`, a noncrossing partition is a noncrossing partition of the positions before
+$`x` whose first part is extended by $`x`, together with one of the positions after $`x`. Weighting
+the first part by the coefficients of an arbitrary series $`f`, the total weight of the noncrossing
+partitions of $`n \ge 1` positions is the $`n`-th coefficient of $`f(z M(z))`: extending the first
+part shifts $`f` to $`(f(z) - f(0)) / z`, and the positions after $`x` contribute the factor
+$`M(z)`. For $`n = 0` the identity holds with the convention that the empty partition, which has no
+first part, has weight $`f(0)`, the constant coefficient of $`f(z M(z))`.
 
 ## Main results
 
-* `TauCeti.NoncrossingPartition.sum_prod_coeff_eq_coeff_of_subst_eq` — if `C(0) = 1` and
-  `M(z) = C(z M(z))`, then `∑_{π ∈ NC(s)} ∏_{B ∈ π} c_{|B|}` is the `|s|`-th coefficient of `M`,
-  for every finite set `s` of positions in a linear order.
-* `TauCeti.NoncrossingPartition.subst_eq_of_forall_sum_prod_coeff_eq` — conversely, if `C(0) = 1`
-  and the coefficients of `M` are these total weights, then `M(z) = C(z M(z))`.
+* {forward}`TauCeti.NoncrossingPartition.sum_prod_coeff_eq_coeff_of_subst_eq` — if $`C(0) = 1` and
+  $`M(z) = C(z M(z))`, then $`\sum_{\pi \in \operatorname{NC}(s)} \prod_{B \in \pi} c_{|B|}` is the
+  $`|s|`-th coefficient of $`M`, for every finite set $`s` of positions in a linear order.
+* {forward}`TauCeti.NoncrossingPartition.subst_eq_of_forall_sum_prod_coeff_eq` — conversely, if
+  $`C(0) = 1` and the coefficients of $`M` are these total weights, then $`M(z) = C(z M(z))`.
 
 ## References
 
-* A. Nica, R. Speicher, *Lectures on the Combinatorics of Free Probability*, Lecture 16 (the
+* A. Nica, R. Speicher, _Lectures on the Combinatorics of Free Probability_, Lecture 16 (the
   functional relation between the moment series and the cumulant series of one variable).
 -/
 
@@ -53,10 +57,11 @@ namespace TauCeti.NoncrossingPartition
 
 variable {R α : Type*} [CommRing R] [LinearOrder α]
 
-/-- The total weight of the noncrossing partitions of `t` when the part through `m` has weight
-the coefficient of `f` at its size and every other part has weight the coefficient of `C` at its
-size. If `m ∉ t`, the part through `m` is empty and contributes `f(0)`; in particular the empty
-partition of `t = ∅` has weight `f(0)` rather than `1`. -/
+/-- The total weight of the noncrossing partitions of {lean}`t` when the part through {lean}`m` has
+weight the coefficient of {lean}`f` at its size and every other part has weight the coefficient of
+{name}`C` at its size. If $`m \notin t`, the part through {lean}`m` is empty and contributes
+$`f(0)`; in particular the empty partition of $`t = \emptyset` has weight $`f(0)` rather than $`1`.
+-/
 private noncomputable def firstPartSum (C f : R⟦X⟧) (m : α) (t : Finset α) : R :=
   ∑ P : NoncrossingPartition t,
     coeff #(P.val.part m) f * ∏ B ∈ P.val.parts with m ∉ B, coeff #B C
@@ -65,11 +70,12 @@ private noncomputable def firstPartSum (C f : R⟦X⟧) (m : α) (t : Finset α)
 private theorem parts_eq_empty (P : NoncrossingPartition (∅ : Finset α)) : P.val.parts = ∅ :=
   Finpartition.parts_eq_empty_iff.2 rfl
 
-/-- Assume that the total weight of the noncrossing partitions of every set of fewer than `n`
-positions is the coefficient of `M` at its size. Then for every set `t` of at most `n` positions,
-whose least position is `m` if `t` is nonempty, the total weight with the first part weighted by
-`f` is the coefficient of `f(z M(z))` at `|t|`. For `t = ∅` both sides are `f(0)`, since
-`firstPartSum` gives the empty partition the weight `f(0)`. -/
+/-- Assume that the total weight of the noncrossing partitions of every set of fewer than {lean}`n`
+positions is the coefficient of {lean}`M` at its size. Then for every set {lean}`t` of at most
+{lean}`n` positions, whose least position is {lean}`m` if {lean}`t` is nonempty, the total weight
+with the first part weighted by {lean}`f` is the coefficient of $`f(z M(z))` at $`|t|`. For
+$`t = \emptyset` both sides are $`f(0)`, since {name}`firstPartSum` gives the empty partition the
+weight $`f(0)`. -/
 private theorem firstPartSum_eq_coeff_subst {C M : R⟦X⟧} {n : ℕ}
     (hZ : ∀ u : Finset α, #u < n →
       ∑ P : NoncrossingPartition u, ∏ B ∈ P.val.parts, coeff #B C = coeff #u M)
@@ -112,11 +118,11 @@ private theorem firstPartSum_eq_coeff_subst {C M : R⟦X⟧} {n : ℕ}
     (hlt'.le.trans (hk ▸ ht)) _ rfl
   exact mem_filter.2 ⟨hmt hne, (hm y (mem_filter.1 hy).1).trans_lt (mem_filter.1 hy).2⟩
 
-/-- *The moment–cumulant functional equation, coefficientwise.* Let `C` be a formal power series
-with constant coefficient `1` and let `M` satisfy `M(z) = C(z M(z))`. Then for every finite set `s`
-of positions in a linear order, the sum over the noncrossing partitions `π` of `s` of the products
-`∏_{B ∈ π} c_{|B|}` of the coefficients of `C` at the part sizes is the coefficient of `M` at
-`|s|`. -/
+/-- _The moment–cumulant functional equation, coefficientwise._ Let {name}`C` be a formal power
+series with constant coefficient $`1` and let {lean}`M` satisfy $`M(z) = C(z M(z))`. Then for every
+finite set {lean}`s` of positions in a linear order, the sum over the noncrossing partitions $`\pi`
+of {lean}`s` of the products $`\prod_{B \in \pi} c_{|B|}` of the coefficients of {name}`C` at the
+part sizes is the coefficient of {lean}`M` at $`|s|`. -/
 theorem sum_prod_coeff_eq_coeff_of_subst_eq {C M : R⟦X⟧} (hC : constantCoeff C = 1)
     (hM : C.subst (X * M) = M) (s : Finset α) :
     ∑ π : NoncrossingPartition s, ∏ B ∈ π.val.parts, coeff #B C = coeff #s M := by
@@ -135,11 +141,11 @@ theorem sum_prod_coeff_eq_coeff_of_subst_eq {C M : R⟦X⟧} (hC : constantCoeff
   exact sum_congr rfl fun π _ =>
     π.val.prod_parts_eq_mul_prod_filter_notMem (s.min'_mem hs) fun B => coeff #B C
 
-/-- *The moment–cumulant functional equation, from the coefficients.* Let `C` be a formal power
-series with constant coefficient `1`, and let `M` be a formal power series whose coefficient at
-`|s|` is the sum over the noncrossing partitions `π` of `s` of the products
-`∏_{B ∈ π} c_{|B|}`, for every finite set `s` of positions in an infinite linear order. Then
-`M(z) = C(z M(z))`. This is the converse of `sum_prod_coeff_eq_coeff_of_subst_eq`. -/
+/-- _The moment–cumulant functional equation, from the coefficients._ Let {name}`C` be a formal
+power series with constant coefficient $`1`, and let {lean}`M` be a formal power series whose
+coefficient at $`|s|` is the sum over the noncrossing partitions $`\pi` of $`s` of the products
+$`\prod_{B \in \pi} c_{|B|}`, for every finite set $`s` of positions in an infinite linear order.
+Then $`M(z) = C(z M(z))`. This is the converse of {name}`sum_prod_coeff_eq_coeff_of_subst_eq`. -/
 theorem subst_eq_of_forall_sum_prod_coeff_eq [Infinite α] {C M : R⟦X⟧}
     (hC : constantCoeff C = 1)
     (hM : ∀ s : Finset α, ∑ π : NoncrossingPartition s, ∏ B ∈ π.val.parts,

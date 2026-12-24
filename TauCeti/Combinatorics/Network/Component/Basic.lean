@@ -8,6 +8,8 @@ module
 public import TauCeti.Combinatorics.Network.Shift
 public import TauCeti.Combinatorics.Quiver.Reachable
 
+set_option doc.verso true
+
 /-!
 # Restricting bounded assignments to weak components
 

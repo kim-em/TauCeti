@@ -11,58 +11,65 @@ public import TauCeti.Combinatorics.Regularity.Partition.Energy
 public import Mathlib.Order.PartialSups
 import Mathlib.Tactic.Linarith
 import TauCeti.Combinatorics.Regularity.Graph.SteppedInducedCount
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Strong graph regularity
 
-A *strong regularity witness* for a finite graph `G` is a pair of equipartitions `Q ≤ P` (so `Q`
-refines `P`) such that the coarse partition `P` is `ε`-uniform, the fine partition `Q` is uniform
-at the scale `F #P.parts` prescribed by a positive schedule `F : ℕ → ℝ`, and passing from `P` to
-`Q` raises the size-weighted energy `SimpleGraph.weightedEnergy` by at most `ε`. Choosing `F`
+A _strong regularity witness_ for a finite graph $`G` is a pair of equipartitions $`Q \le P` (so
+$`Q` refines $`P`) such that the coarse partition $`P` is $`\varepsilon`-uniform, the fine partition
+$`Q` is uniform at the scale $`F(\#P)`, with $`\#P` the number of parts of $`P`, prescribed by a
+positive schedule $`F : \mathbb{N} \to \mathbb{R}`, and passing from $`P` to $`Q` raises the
+size-weighted energy {name}`SimpleGraph.weightedEnergy` by at most $`\varepsilon`. Choosing $`F`
 sufficiently small makes the fine partition as regular as a counting argument requires. The energy
 gap controls how far the fine densities deviate from the coarse ones
-(`SimpleGraph.weightedDensityDeviation_abs_le`), so counts computed on the fine partition transfer
-to the coarse partition, where the number of parts is small. This is the input of the induced
-counting lemma for strong regularity.
+({name}`SimpleGraph.weightedDensityDeviation_abs_le`), so counts computed on the fine partition
+transfer to the coarse partition, where the number of parts is small. This is the input of the
+induced counting lemma for strong regularity.
 
-The existence theorem iterates `SimpleGraph.exists_regular_exact_refining_equipartition`. Starting
-from an `ε`-uniform equipartition `P` given by `SimpleGraph.exists_regular_almostRefines_le_card`,
-refine it exactly to an equipartition `Q` that is uniform at `min ε (F #P.parts)`. If the energy
-rises by at most `ε`, then `(P, Q)` is a witness. Otherwise replace `P` by `Q` and repeat. The
-weighted energy lies in `[0, 1]` and every unsuccessful round raises it by more than `ε`, so the
-iteration stops within `⌊1 / ε⌋₊ + 1` rounds. Since every round refines exactly, the coarse
-partition keeps almost refining the starting partition, and its number of parts never drops below
-the requested minimum.
+The existence theorem iterates {name}`SimpleGraph.exists_regular_exact_refining_equipartition`.
+Starting from an $`\varepsilon`-uniform equipartition $`P` given by
+{name}`SimpleGraph.exists_regular_almostRefines_le_card`, refine it exactly to an equipartition $`Q`
+that is uniform at $`\min(\varepsilon, F(\#P))`, with $`\#P` the number of parts of $`P`. If the
+energy rises by at most $`\varepsilon`, then $`(P, Q)` is a witness. Otherwise replace $`P` by $`Q`
+and repeat. The weighted energy lies in $`[0, 1]` and every unsuccessful round raises it by more
+than $`\varepsilon`, so the iteration stops within $`\lfloor1 / \varepsilon\rfloor_+ + 1` rounds.
+Since every round refines exactly, the coarse partition keeps almost refining the starting
+partition, and its number of parts never drops below the requested minimum.
 
 A strong regularity witness predicts every labelled induced three-vertex pattern from the densities
-of its coarse partition (`SimpleGraph.StrongRegular.inducedGraphCount3_estimate`). With
-`τ = F #P.parts`, the error is at most `(15 τ + 3 √ε) (card α) ^ 3 + 6 m (card α) ^ 2` when every
-coarse part has at most `m` vertices. The fine partition counts the copies with vertices in three
-distinct fine parts up to `15 τ (card α) ^ 3`, by the counting lemma for a uniform equipartition.
-Passing through the stepped predictions of the fine and coarse partitions, which include the
-assignments with a repeated part, the energy gap costs `3 √ε (card α) ^ 3`
-(`SimpleGraph.abs_steppedInducedGraphCount3_sub_le`). The copies and assignments meeting some part
-twice cost `3 m (card α) ^ 2` once for each partition.
+of its coarse partition ({forward}`SimpleGraph.StrongRegular.inducedGraphCount3_estimate`). With
+$`\tau = F(\#P)`, the error is at most
+$`(15 \tau + 3 \sqrt{\varepsilon}) (\operatorname{card} \alpha)^3 + 6 m (\operatorname{card} \alpha)^2`
+when every coarse part has at most $`m` vertices. The fine partition counts the copies with vertices
+in three distinct fine parts up to $`15 \tau (\operatorname{card} \alpha)^3`, by the counting lemma
+for a uniform equipartition. Passing through the stepped predictions of the fine and coarse
+partitions, which include the assignments with a repeated part, the energy gap costs
+$`3 \sqrt{\varepsilon} (\operatorname{card} \alpha)^3`
+({name}`SimpleGraph.abs_steppedInducedGraphCount3_sub_le`). The copies and assignments meeting some
+part twice cost $`3 m (\operatorname{card} \alpha)^2` once for each partition.
 
-The number of parts is bounded independently of the graph. As the schedule `F` is arbitrary, the
+The number of parts is bounded independently of the graph. As the schedule $`F` is arbitrary, the
 bound for one round is a maximum over all smaller partition sizes
-(`TauCeti.strongRegularityStepBound`), which makes it monotone, and the final bound
-`TauCeti.strongGraphRegularityBound` iterates it.
+({forward}`TauCeti.strongRegularityStepBound`), which makes it monotone, and the final bound
+{forward}`TauCeti.strongGraphRegularityBound` iterates it.
 
 ## Main declarations
 
-* `TauCeti.strongRegularityStepBound`: the complexity bound for one refinement round.
-* `TauCeti.strongGraphRegularityBound`: the complexity bound for the fine partition.
-* `SimpleGraph.StrongRegular`: strong regularity witnesses.
-* `SimpleGraph.exists_strong_regular`: every equipartition `P₀` is almost refined by the coarse
-  partition of a strong regularity witness with at least a requested number of parts.
-* `SimpleGraph.StrongRegular.inducedGraphCount3_estimate`: the induced counting lemma for strong
-  regularity witnesses.
+* {forward}`TauCeti.strongRegularityStepBound`: the complexity bound for one refinement round.
+* {forward}`TauCeti.strongGraphRegularityBound`: the complexity bound for the fine partition.
+* {forward}`SimpleGraph.StrongRegular`: strong regularity witnesses.
+* {forward}`SimpleGraph.exists_strong_regular`: every equipartition $`P_0` is almost refined by the
+  coarse partition of a strong regularity witness with at least a requested number of parts.
+* {forward}`SimpleGraph.StrongRegular.inducedGraphCount3_estimate`: the induced counting lemma for
+  strong regularity witnesses.
 
 ## References
 
-* T. Tao, *Szemerédi's regularity lemma revisited*, Contrib. Discrete Math. 1 (2006).
-* Y. Zhao, *Graph Theory and Additive Combinatorics*, Cambridge University Press (2023),
+* T. Tao, _Szemerédi's regularity lemma revisited_, Contrib. Discrete Math. 1 (2006).
+* Y. Zhao, _Graph Theory and Additive Combinatorics_, Cambridge University Press (2023),
   Chapter 2 (the strong regularity lemma).
 -/
 
@@ -72,10 +79,10 @@ open Finset Fintype Finpartition Function
 
 namespace TauCeti
 
-/-- The complexity bound for one round of strong regularity, from a partition with at most `m`
-parts: the largest of the bounds `nestedRefinementBound (min ε (F j)) j` for exactly refining
-regularity, over all `j ≤ m`. Taking the maximum makes the bound monotone in `m` for every
-schedule `F`. -/
+/-- The complexity bound for one round of strong regularity, from a partition with at most {lean}`m`
+parts: the largest of the bounds $`\operatorname{nestedRefinementBound}(\min(\varepsilon, F(j)), j)`
+for exactly refining regularity, over all $`j \le m`. Taking the maximum makes the bound monotone in
+{lean}`m` for every schedule {lean}`F`. -/
 noncomputable def strongRegularityStepBound (ε : ℝ) (F : ℕ → ℝ) (m : ℕ) : ℕ :=
   partialSups (fun j ↦ nestedRefinementBound (min ε (F j)) j) m
 
@@ -93,7 +100,7 @@ theorem strongRegularityStepBound_eq_sup_range (ε : ℝ) (F : ℕ → ℝ) (m :
 variable {ε : ℝ} {F : ℕ → ℝ}
 
 /-- The bound for one round dominates the bound for exactly refining regularity from any
-partition with at most `m` parts. -/
+partition with at most {lean}`m` parts. -/
 theorem nestedRefinementBound_le_strongRegularityStepBound {j m : ℕ} (h : j ≤ m) :
     nestedRefinementBound (min ε (F j)) j ≤ strongRegularityStepBound ε F m :=
   le_partialSups_of_le (fun j ↦ nestedRefinementBound (min ε (F j)) j) h
@@ -106,10 +113,11 @@ theorem le_strongRegularityStepBound (m : ℕ) : m ≤ strongRegularityStepBound
 theorem strongRegularityStepBound_mono : Monotone (strongRegularityStepBound ε F) :=
   (partialSups fun j ↦ nestedRefinementBound (min ε (F j)) j).monotone
 
-/-- The complexity bound for strong graph regularity, in terms of the starting complexity `l₀`:
-`⌊1 / ε⌋₊ + 1` rounds of `strongRegularityStepBound ε F`, started from the bound
-`nestedRefinementBound ε (max l₀ ⌈2 * l₀ / ε⌉₊)` for a uniform equipartition with at least `l₀`
-parts almost refining a partition with at most `l₀` parts. It does not depend on the graph. -/
+/-- The complexity bound for strong graph regularity, in terms of the starting complexity
+{lean}`l₀`: $`\lfloor1 / \varepsilon\rfloor_+ + 1` rounds of {lean}`strongRegularityStepBound ε F`,
+started from the bound {lean}`nestedRefinementBound ε (max l₀ ⌈2 * l₀ / ε⌉₊)` for a uniform
+equipartition with at least {lean}`l₀` parts almost refining a partition with at most {lean}`l₀`
+parts. It does not depend on the graph. -/
 noncomputable def strongGraphRegularityBound (ε : ℝ) (F : ℕ → ℝ) (l₀ : ℕ) : ℕ :=
   (strongRegularityStepBound ε F)^[⌊1 / ε⌋₊ + 1]
     (nestedRefinementBound ε (max l₀ ⌈2 * l₀ / ε⌉₊))
@@ -132,10 +140,10 @@ open TauCeti
 
 variable {α : Type*} [Fintype α] [DecidableEq α] (G : SimpleGraph α) [DecidableRel G.Adj]
 
-/-- A **strong regularity witness** for `G`: equipartitions `Q ≤ P` (`Q` refines `P`) with `P`
-`ε`-uniform, `Q` uniform at the scale `F #P.parts`, a weighted-energy gap of at most `ε` between
-them, and at most `strongGraphRegularityBound ε F l₀` fine parts, a bound independent of the
-graph. -/
+/-- A *strong regularity witness* for {lean}`G`: equipartitions $`Q \le P` ({lean}`Q` refines
+{lean}`P`) with {lean}`P` {lean}`ε`-uniform, {lean}`Q` uniform at the scale {lean}`F #P.parts`, a
+weighted-energy gap of at most {lean}`ε` between them, and at most
+{lean}`strongGraphRegularityBound ε F l₀` fine parts, a bound independent of the graph. -/
 structure StrongRegular (P Q : Finpartition (univ : Finset α)) (ε : ℝ) (F : ℕ → ℝ) (l₀ : ℕ) :
     Prop where
   /-- The fine partition refines the coarse one. -/
@@ -144,19 +152,21 @@ structure StrongRegular (P Q : Finpartition (univ : Finset α)) (ε : ℝ) (F : 
   equitP : P.IsEquipartition
   /-- The fine partition is an equipartition. -/
   equitQ : Q.IsEquipartition
-  /-- The coarse partition is `ε`-uniform. -/
+  /-- The coarse partition is {lean}`ε`-uniform. -/
   regP : P.IsUniform G ε
   /-- The fine partition is uniform at the scale the schedule assigns to the coarse size. -/
   regQ : Q.IsUniform G (F #P.parts)
-  /-- Refining the coarse partition to the fine one raises the weighted energy by at most `ε`. -/
+  /-- Refining the coarse partition to the fine one raises the weighted energy by at most {lean}`ε`.
+-/
   energyClose : G.weightedEnergy Q - G.weightedEnergy P ≤ ε
   /-- The number of fine parts is bounded independently of the graph. -/
   boundedFine : #Q.parts ≤ strongGraphRegularityBound ε F l₀
 
-/-- **Strong graph regularity.** Let `ε > 0` and let `F : ℕ → ℝ` be a positive schedule. Every
-equipartition `P₀` of a finite graph `G` is almost refined, up to `ε`, by the coarse partition `P`
-of a strong regularity witness `(P, Q)`, where `P` has at least `l` parts for any requested
-`l ≤ card α`, and `Q` has at most `strongGraphRegularityBound ε F (max l #P₀.parts)` parts. -/
+/-- *Strong graph regularity.* Let $`\varepsilon > 0` and let $`F : \mathbb{N} \to \mathbb{R}` be a
+positive schedule. Every equipartition {lean}`P₀` of a finite graph {lean}`G` is almost refined, up
+to {lean}`ε`, by the coarse partition $`P` of a strong regularity witness $`(P, Q)`, where $`P` has
+at least {lean}`l` parts for any requested {lean}`l ≤ card α`, and $`Q` has at most
+{lean}`strongGraphRegularityBound ε F (max l #P₀.parts)` parts. -/
 theorem exists_strong_regular (P₀ : Finpartition (univ : Finset α)) (hP₀ : P₀.IsEquipartition)
     {l : ℕ} (hl : l ≤ card α) {ε : ℝ} (hε : 0 < ε) {F : ℕ → ℝ} (hF : ∀ n, 0 < F n) :
     ∃ P Q : Finpartition (univ : Finset α), G.StrongRegular P Q ε F (max l #P₀.parts) ∧
@@ -213,12 +223,13 @@ theorem exists_strong_regular (P₀ : Finpartition (univ : Finset α)) (hP₀ : 
   exact ⟨P, Q, ⟨hQP, hP, hQ, hPG, hQG.mono (min_le_right _ _), hclose, hQcard⟩, hPP₀, hlP⟩
 
 variable {G} in
-/-- **Induced counting lemma for strong regularity.** Let `(P, Q)` be a strong regularity witness
-for `G` with `τ = F #P.parts > 0`, and suppose every part of `P` has at most `m` vertices. Then for
-every graph `J` on `Fin 3`, the number of labelled induced copies of `J` in `G` differs from the
-coarse prediction `J.coarseInducedGraphEstimate G P` by at most
-`(15 τ + 3 √ε) (card α) ^ 3 + 6 m (card α) ^ 2`. Only the refinement, the equitability and
-uniformity of `Q`, and the energy gap are used. -/
+/-- *Induced counting lemma for strong regularity.* Let $`(P, Q)` be a strong regularity witness for
+{lean}`G` with $`\tau =` {lean}`F #P.parts` $`> 0`, and suppose every part of {lean}`P` has at most
+{lean}`m` vertices. Then for every graph {lean}`J` on {lean}`Fin 3`, the number of labelled induced
+copies of {lean}`J` in {lean}`G` differs from the coarse prediction
+{lean}`J.coarseInducedGraphEstimate G P` by at most
+$`(15 \tau + 3 \sqrt{\varepsilon}) (\operatorname{card} \alpha)^3 + 6 m (\operatorname{card} \alpha)^2`.
+Only the refinement, the equitability and uniformity of {lean}`Q`, and the energy gap are used. -/
 theorem StrongRegular.inducedGraphCount3_estimate (J : SimpleGraph (Fin 3)) [DecidableRel J.Adj]
     {P Q : Finpartition (univ : Finset α)} {ε : ℝ} {F : ℕ → ℝ} {l₀ : ℕ}
     (h : G.StrongRegular P Q ε F l₀) (hF : 0 < F #P.parts) {m : ℕ}

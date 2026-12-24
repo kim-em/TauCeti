@@ -10,6 +10,9 @@ import TauCeti.Combinatorics.Hypergraph.PairColor.Counting
 import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
 import Mathlib.Data.Rat.Cast.Order
 import Mathlib.Tactic.Linarith
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sparse routes in induced counting
@@ -19,28 +22,30 @@ Its actual count counts injective maps realizing these data. Its prediction is t
 the cell sizes times all the required pair-color densities; unlike the induced prediction,
 this is an upper envelope using independent choices of vertices, not falling factorials.
 
-If any required pair color has density below `ρ`, both the actual lower-route count and its
-prediction are at most `ρ` times the cell-size product. Top-color constraints can only decrease
+If any required pair color has density below $`\rho`, both the actual lower-route count and its
+prediction are at most $`\rho` times the cell-size product. Top-color constraints can only decrease
 the actual count, and the intrinsic induced prediction is bounded by the lower prediction.
 Consequently the placed induced count and its prediction differ by at most that same bound,
 without any regularity assumption. This handles the sparse branch of local induced counting;
 only routes with all pair densities bounded below need a regularity-based counting argument.
 Repeated cells, empty hosts, and patterns with fewer than two vertices are allowed.
 
-The actual bound uses `PairColorSystem.card_le_pairColorDensity_mul_prod`; no pair-counting
-argument is repeated here.
+The actual bound uses
+{name (full := TauCeti.PairColorSystem.card_le_pairColorDensity_mul_prod)}`PairColorSystem.card_le_pairColorDensity_mul_prod`;
+no pair-counting argument is repeated here.
 
-For a regular lower skeleton, `abs_lowerRouteCountAt_sub_expectedLowerRouteCountAt_le` compares
-the actual lower-route count at a transversal placement with its prediction, for every route: it
-is the counting lemma for prescribed pair colors
-(`PairSkeleton3.IsPairColorRegular.abs_card_filter_colorOfPair_sub_prod_le`) applied to the box of
-assigned cells.
+For a regular lower skeleton,
+{forward (full := TauCeti.abs_lowerRouteCountAt_sub_expectedLowerRouteCountAt_le)}`abs_lowerRouteCountAt_sub_expectedLowerRouteCountAt_le`
+compares the actual lower-route count at a transversal placement with its prediction, for every
+route: it is the counting lemma for prescribed pair colors
+({name (full := TauCeti.PairSkeleton3.IsPairColorRegular.abs_card_filter_colorOfPair_sub_prod_le)}`PairSkeleton3.IsPairColorRegular.abs_card_filter_colorOfPair_sub_prod_le`)
+applied to the box of assigned cells.
 
 ## References
 
-* B. Nagle, V. Rödl and M. Schacht, *The counting lemma for regular k-uniform hypergraphs*,
+* B. Nagle, V. Rödl and M. Schacht, _The counting lemma for regular k-uniform hypergraphs_,
   Random Structures Algorithms 28 (2006).
-* V. Rödl and M. Schacht, *Regular partitions of hypergraphs: counting lemmas*,
+* V. Rödl and M. Schacht, _Regular partitions of hypergraphs: counting lemmas_,
   Combin. Probab. Comput. 16 (2007).
 -/
 
@@ -128,10 +133,11 @@ theorem lowerRouteMaps_eq_filter_piFinset (φ : PatternPlacement3 C F)
   exact ⟨fun ⟨_, hcell, hcolor⟩ ↦ ⟨hcell, hcolor⟩, fun ⟨hcell, hcolor⟩ ↦
     ⟨injective_of_forall_colorOfPair_eq_some hcolor, hcell, hcolor⟩⟩
 
-/-- **Lower-route counting.** At a transversal placement of a pattern on `k` vertices into an
-`ε`-regular lower skeleton, the number of injective maps realizing a route differs from its
+/-- *Lower-route counting.* At a transversal placement of a pattern on $`k` vertices into an
+{lean}`ε`-regular lower skeleton, the number of injective maps realizing a route differs from its
 prediction, the cell-size product times the pair-color densities of the route, by at most
-`(k choose 2) * ε` times the cell-size product. No lower bound on the densities is needed. -/
+$`\binom{k}{2} \cdot \varepsilon` times the cell-size product. No lower bound on the densities is
+needed. -/
 theorem abs_lowerRouteCountAt_sub_expectedLowerRouteCountAt_le {φ : PatternPlacement3 C F}
     (hφ : φ.Transversal) (ψ : PairColorPlacement3 φ) {ε : ℝ}
     (h : C.skeleton.IsPairColorRegular ε) :
@@ -146,7 +152,8 @@ namespace PairColorPlacement3
 
 variable {φ : PatternPlacement3 C F} (ψ : PairColorPlacement3 φ) {ρ ρ' : ℝ}
 
-/-- A route is sparse at floor `ρ` if one of its required pair-color densities is below `ρ`. -/
+/-- A route is sparse at floor {lean}`ρ` if one of its required pair-color densities is below
+{lean}`ρ`. -/
 def IsSparseRoute (ρ : ℝ) : Prop :=
   ∃ p : {p : Fin F.k × Fin F.k // p.1 < p.2},
     (pairColorDensity C.skeleton.pairColors (ψ.pairColor p)
@@ -194,7 +201,7 @@ theorem lowerRouteCountAt_le_of_sparseRoute (φ : PatternPlacement3 C F)
     (mul_le_mul_of_nonneg_right hp.le (prod_nonneg fun _ _ ↦ Nat.cast_nonneg _))
 
 /-- A sparse route self-bounds on the predicted side, because all the other density factors
-lie in `[0, 1]`. -/
+lie in $`[0, 1]`. -/
 theorem expectedLowerRouteCountAt_le_of_sparseRoute (φ : PatternPlacement3 C F)
     (ψ : PairColorPlacement3 φ) {ρ : ℝ} (h : ψ.IsSparseRoute ρ) :
     expectedLowerRouteCountAt φ ψ ≤ ρ * ∏ i, (#(φ.vertexCell i) : ℝ) := by
@@ -241,8 +248,8 @@ theorem expectedInducedCountAt_le_expectedLowerRouteCountAt (φ : PatternPlaceme
   · exact_mod_cast H.relativeDensity_le_one _ _
   · exact mul_le_mul_of_nonneg_right (by exact_mod_cast placementInjectionCount_le_prod φ) hpair
 
-/-- **Sparse-route induced counting.** The placed actual and predicted induced counts differ by
-at most `ρ` times the cell-size product whenever one pair-color density is below `ρ`.
+/-- *Sparse-route induced counting.* The placed actual and predicted induced counts differ by
+at most {lean}`ρ` times the cell-size product whenever one pair-color density is below {lean}`ρ`.
 Neither regularity nor transversality is required. -/
 theorem placed_induced_counting3_of_sparseRoute (φ : PatternPlacement3 C F)
     (ψ : PairColorPlacement3 φ) {ρ : ℝ} (h : ψ.IsSparseRoute ρ) :

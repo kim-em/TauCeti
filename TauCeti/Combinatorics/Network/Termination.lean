@@ -9,51 +9,59 @@ public import Mathlib.Algebra.Order.Group.Basic
 public import Mathlib.Algebra.Order.Ring.Rat
 public import TauCeti.Combinatorics.Network.AugmentingPath
 public import TauCeti.Data.Rat.ZMultiples
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Termination of augmentation for capacities in a cyclic subgroup
 
-Let the capacities of an arrow family lie in the cyclic subgroup `zmultiples d` of a linearly
-ordered additive commutative group, and let `s ≠ t`. Since `zmultiples (-d) = zmultiples d`, and
-every flow with arrow values in `zmultiples 0` has value zero, the substantial case is `0 < d`. A
-flow whose arrow values lie in `zmultiples d` then has value `n • d` for a natural number `n`, and
-by weak duality this value is at most the total capacity leaving `s`, itself a multiple of `d`.
-Residual capacities, and hence bottlenecks, also lie in `zmultiples d`, so an augmentation step
-keeps the arrow values in `zmultiples d` and raises the value by a positive multiple of `d`, so by
-at least `d`. The values therefore range over finitely many multiples of `d`, and every sequence of
-augmentation steps terminates, whatever augmenting walks are chosen. Since a flow admits an
-augmentation step exactly when it is not maximum, augmentation from the zero flow ends at a maximum
-flow with arrow values in `zmultiples d`, whose value equals the capacity of some cut.
-When `s = t`, every flow is already maximum, so maximum-flow existence also holds for coincident
-terminals.
+Let the capacities of an arrow family lie in the cyclic subgroup $`\operatorname{zmultiples}(d)` of
+a linearly ordered additive commutative group, and let $`s \ne t`. Since
+$`\operatorname{zmultiples}(-d) = \operatorname{zmultiples}(d)`, and every flow with arrow values in
+$`\operatorname{zmultiples}(0)` has value zero, the substantial case is $`0 < d`. A flow whose arrow
+values lie in $`\operatorname{zmultiples}(d)` then has value $`n \cdot d` for a natural number $`n`,
+and by weak duality this value is at most the total capacity leaving $`s`, itself a multiple of
+$`d`. Residual capacities, and hence bottlenecks, also lie in $`\operatorname{zmultiples}(d)`, so an
+augmentation step keeps the arrow values in $`\operatorname{zmultiples}(d)` and raises the value by
+a positive multiple of $`d`, so by at least $`d`. The values therefore range over finitely many
+multiples of $`d`, and every sequence of augmentation steps terminates, whatever augmenting walks
+are chosen. Since a flow admits an augmentation step exactly when it is not maximum, augmentation
+from the zero flow ends at a maximum flow with arrow values in $`\operatorname{zmultiples}(d)`,
+whose value equals the capacity of some cut. When $`s = t`, every flow is already maximum, so
+maximum-flow existence also holds for coincident terminals.
 
 No Archimedean, completeness, or discreteness assumption on the coefficients is needed. Integer
-capacities are the case `d = 1`, where every flow has arrow values in `zmultiples 1`; finitely
-many rational capacities lie in `zmultiples (1 / D)` for a common denominator `D`. Outside a cyclic
-subgroup, augmentation sequences need not terminate.
+capacities are the case $`d = 1`, where every flow has arrow values in
+$`\operatorname{zmultiples}(1)`; finitely many rational capacities lie in
+$`\operatorname{zmultiples}(1 / D)` for a common denominator $`D`. Outside a cyclic subgroup,
+augmentation sequences need not terminate.
 
 ## Main results
 
-* `TauCeti.Flow.AugmentsTo.val_add_le`: an augmentation step raises the value by at least `d`.
-* `TauCeti.Flow.exists_nsmul_eq_val_and_nsmul_eq_arrowSum_and_le`: a compatible flow value and
-  source--sink cut capacity have natural multipliers `n ≤ m`.
-* `TauCeti.Flow.wellFounded_val_lt`: the relation of having larger value is well-founded on flows
-  with values in `zmultiples d`.
-* `TauCeti.Flow.acc_augmentsTo`: every sequence of augmentation steps from a flow with values in
-  `zmultiples d` is finite.
-* `TauCeti.Flow.exists_reflTransGen_augmentsTo_isMaximum`: finitely many augmentation steps reach
-  a maximum flow.
-* `TauCeti.Flow.wellFounded_val_lt_int`, `TauCeti.Flow.acc_augmentsTo_int` and
-  `TauCeti.Flow.acc_augmentsTo_rat`: the integer and rational cases.
+* {forward}`TauCeti.Flow.AugmentsTo.val_add_le`: an augmentation step raises the value by at least
+  $`d`.
+* {name}`TauCeti.Flow.exists_nsmul_eq_val_and_nsmul_eq_arrowSum_and_le`: a compatible flow value and
+  source--sink cut capacity have natural multipliers $`n \le m`.
+* {forward}`TauCeti.Flow.wellFounded_val_lt`: the relation of having larger value is well-founded on
+  flows with values in $`\operatorname{zmultiples}(d)`.
+* {forward}`TauCeti.Flow.acc_augmentsTo`: every sequence of augmentation steps from a flow with
+  values in $`\operatorname{zmultiples}(d)` is finite.
+* {forward}`TauCeti.Flow.exists_reflTransGen_augmentsTo_isMaximum`: finitely many augmentation steps
+  reach a maximum flow.
+* {forward}`TauCeti.Flow.wellFounded_val_lt_int`, {forward}`TauCeti.Flow.acc_augmentsTo_int` and
+  {forward}`TauCeti.Flow.acc_augmentsTo_rat`: the integer and rational cases.
 
 Existence of maximum flows, with arrow values in a given subgroup, and max-flow/min-cut are in
-`TauCeti.Flow.exists_isMaximum_mem` and `TauCeti.Flow.exists_val_eq_arrowSum`
-(`TauCeti/Combinatorics/Network/ShortestAugmentation.lean`).
+{name (scope := "TauCeti.Combinatorics.Network.ShortestAugmentation")}`TauCeti.Flow.exists_isMaximum_mem`
+and
+{name (scope := "TauCeti.Combinatorics.Network.ShortestAugmentation")}`TauCeti.Flow.exists_val_eq_arrowSum`
+({module -checked}`TauCeti.Combinatorics.Network.ShortestAugmentation`).
 
 ## References
 
-* L. R. Ford, D. R. Fulkerson, *Maximal flow through a network*, Canadian J. Math. 8 (1956).
-* A. Schrijver, *Combinatorial Optimization: Polyhedra and Efficiency*, Springer, 2003,
+* L. R. Ford, D. R. Fulkerson, _Maximal flow through a network_, Canadian J. Math. 8 (1956).
+* A. Schrijver, _Combinatorial Optimization: Polyhedra and Efficiency_, Springer, 2003,
   Section 10.4 (termination of the Ford–Fulkerson method for integer and rational capacities).
 -/
 
@@ -76,8 +84,8 @@ section LinearOrder
 variable [AddCommGroup K] [LinearOrder K] [IsOrderedAddMonoid K] {cap : Assignment Q K} {s t : V}
   {d : K}
 
-/-- For capacities in `zmultiples d`, an augmentation step between distinct terminals from a flow
-with arrow values in `zmultiples d` raises the value by at least `d`. -/
+/-- For capacities in {lean}`zmultiples d`, an augmentation step between distinct terminals from a
+flow with arrow values in {lean}`zmultiples d` raises the value by at least {lean}`d`. -/
 theorem AugmentsTo.val_add_le (hst : s ≠ t) (hcap : ∀ ⦃v w⦄ (e : Q v w), cap e ∈ zmultiples d)
     {f g : Flow cap s t} (h : f.AugmentsTo g)
     (hf : ∀ ⦃v w⦄ (e : Q v w), f.toFun e ∈ zmultiples d) : f.val + d ≤ g.val := by
@@ -93,11 +101,11 @@ theorem AugmentsTo.val_add_le (hst : s ≠ t) (hcap : ∀ ⦃v w⦄ (e : Q v w),
   · have hk₀ : 0 < k := (zsmul_lt_zsmul_iff_left hd).1 (by simpa using hb)
     simpa using (zsmul_le_zsmul_iff_left hd).2 (by omega : (1 : ℤ) ≤ k)
 
-/-- For capacities in `zmultiples d`, the relation of having larger value, `f.val < g.val`, is
-well-founded on the flows with arrow values in `zmultiples d`: their values are among the finitely
-many multiples of `d` between zero and the total capacity leaving the source, and they all vanish
-when `d = 0` or `s = t`. So there is no infinite sequence of such flows of strictly increasing
-value. -/
+/-- For capacities in {lean}`zmultiples d`, the relation of having larger value,
+{lean}`fun (f g : Flow cap s t) ↦ f.val < g.val`, is well-founded on the flows with arrow values in
+{lean}`zmultiples d`: their values are among the finitely many multiples of {lean}`d` between zero
+and the total capacity leaving the source, and they all vanish when $`d = 0` or $`s = t`. So there
+is no infinite sequence of such flows of strictly increasing value. -/
 theorem wellFounded_val_lt (hcap : ∀ ⦃v w⦄ (e : Q v w), cap e ∈ zmultiples d) :
     WellFounded fun g f : {f : Flow cap s t // ∀ ⦃v w⦄ (e : Q v w), f.toFun e ∈ zmultiples d} ↦
       f.val.val < g.val.val := by
@@ -126,9 +134,9 @@ theorem wellFounded_val_lt (hcap : ∀ ⦃v w⦄ (e : Q v w), cap e ∈ zmultipl
   rw [← hm_eq f g]
   exact tsub_lt_tsub_left_of_le (by simpa only [← hm_eq f g] using hnm g) hlt
 
-/-- **Termination of augmentation for capacities in a cyclic subgroup.** For capacities in
-`zmultiples d` and distinct terminals, every sequence of augmentation steps starting from a flow
-with arrow values in `zmultiples d` is finite, whatever augmenting walks are chosen. -/
+/-- *Termination of augmentation for capacities in a cyclic subgroup.* For capacities in
+{lean}`zmultiples d` and distinct terminals, every sequence of augmentation steps starting from a
+flow with arrow values in {lean}`zmultiples d` is finite, whatever augmenting walks are chosen. -/
 theorem acc_augmentsTo (hst : s ≠ t) (hcap : ∀ ⦃v w⦄ (e : Q v w), cap e ∈ zmultiples d)
     {f : Flow cap s t} (hf : ∀ ⦃v w⦄ (e : Q v w), f.toFun e ∈ zmultiples d) :
     Acc (fun g f : Flow cap s t ↦ f.AugmentsTo g) f := by
@@ -138,9 +146,9 @@ theorem acc_augmentsTo (hst : s ≠ t) (hcap : ∀ ⦃v w⦄ (e : Q v w), cap e 
   induction f using (wellFounded_val_lt hcap).induction with
   | _ f ih => exact ⟨_, fun g hg ↦ ih ⟨g, fun _ _ ↦ hg.mem hcap f.property⟩ (hg.val_lt hst)⟩
 
-/-- For capacities in `zmultiples d`, finitely many augmentation steps
-lead from a flow with arrow values in `zmultiples d` to a maximum flow, again with arrow values in
-`zmultiples d`. -/
+/-- For capacities in {lean}`zmultiples d`, finitely many augmentation steps lead from a flow with
+arrow values in {lean}`zmultiples d` to a maximum flow, again with arrow values in
+{lean}`zmultiples d`. -/
 theorem exists_reflTransGen_augmentsTo_isMaximum
     (hcap : ∀ ⦃v w⦄ (e : Q v w), cap e ∈ zmultiples d) {f : Flow cap s t}
     (hf : ∀ ⦃v w⦄ (e : Q v w), f.toFun e ∈ zmultiples d) :
@@ -165,8 +173,8 @@ section Int
 
 variable {cap : Assignment Q ℤ} {s t : V}
 
-/-- For integer capacities, the relation of having larger value, `f.val < g.val`, is well-founded
-on ordinary flows. -/
+/-- For integer capacities, the relation of having larger value,
+{lean}`fun (f g : Flow cap s t) ↦ f.val < g.val`, is well-founded on ordinary flows. -/
 theorem wellFounded_val_lt_int :
     WellFounded fun g f : Flow cap s t ↦ f.val < g.val :=
   InvImage.wf (fun f ↦ (⟨f, fun _ _ _ ↦ by simp⟩ :
@@ -185,9 +193,9 @@ section Rat
 
 variable {cap : Assignment Q ℚ} {s t : V}
 
-/-- For rational capacities and distinct terminals, every sequence of augmentation steps is
-finite: the capacities and the arrow values of the initial flow lie in `zmultiples (1 / D)` for a
-common denominator `D`. -/
+/-- For rational capacities and distinct terminals, every sequence of augmentation steps is finite:
+the capacities and the arrow values of the initial flow lie in $`\operatorname{zmultiples}(1 / D)`
+for a common denominator $`D`. -/
 theorem acc_augmentsTo_rat (hst : s ≠ t) (f : Flow cap s t) :
     Acc (fun g f : Flow cap s t ↦ f.AugmentsTo g) f := by
   obtain ⟨D, -, h⟩ := Rat.exists_forall_mem_zmultiples_inv_natCast

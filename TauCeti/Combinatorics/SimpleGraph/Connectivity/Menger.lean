@@ -8,70 +8,77 @@ module
 public import TauCeti.Combinatorics.Network.Menger.SetToSet
 public import TauCeti.Combinatorics.SimpleGraph.Connectivity.ArrowWalk
 public import TauCeti.Combinatorics.SimpleGraph.Paths
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Menger's theorem for vertex-disjoint paths in simple graphs
 
-Let `G` be a simple graph on a finite vertex type `V`. This file proves the vertex forms of
-Menger's theorem for `G`, with path witnesses in `SimpleGraph.Walk` and separators given by
+Let $`G` be a simple graph on a finite vertex type $`V`. This file proves the vertex forms of
+Menger's theorem for $`G`, with path witnesses in {name}`SimpleGraph.Walk` and separators given by
 deleting vertices.
 
-* **Local form.** For distinct nonadjacent vertices `s` and `t`, the largest number of `s`–`t`
-  paths pairwise sharing no vertex other than `s` and `t` equals the least number of vertices,
-  other than `s` and `t`, whose deletion separates `s` from `t`. Deletion of a set `X` of vertices
-  is expressed through the subgraph `G.induce (↑X)ᶜ` induced on the remaining vertices.
-* **Adjacent vertices.** No set of vertices other than `s` and `t` separates adjacent vertices `s`
-  and `t`, so the edge `s(s, t)` is deleted as well and counted separately: for some `k`, there are
-  `k + 1` such paths, one of them the edge itself, and `k` vertices whose deletion together with
-  that of the edge separates `s` from `t`.
-* **Vertex-capacitated form.** With a capacity `c v : ℕ` on every vertex, a *packing* is a family of
-  `s`–`t` paths, repetitions allowed, in which every vertex `v` other than `s` and `t` lies on at
-  most `c v` members. The largest packing has as many members as the least weight
-  `∑ v ∈ X, c v` of a separator `X`.
-* **Set-to-set form.** For vertex sets `A` and `B`, possibly overlapping, an *`A`–`B` path* runs
-  from a vertex of `A` to a vertex of `B` and has no other vertex in `A` or `B`. The largest number
-  of pairwise vertex-disjoint `A`–`B` paths equals the least number of vertices meeting every walk
-  from a vertex of `A` to a vertex of `B`; such a separator may meet `A` and `B`, and a vertex of
-  `A ∩ B` is a path of length zero. The vertex-capacitated version counts every vertex, endpoints
-  included, against its capacity.
+* *Local form.* For distinct nonadjacent vertices $`s` and $`t`, the largest number of $`s`–$`t`
+  paths pairwise sharing no vertex other than $`s` and $`t` equals the least number of vertices,
+  other than $`s` and $`t`, whose deletion separates $`s` from $`t`. Deletion of a set $`X` of
+  vertices is expressed through the subgraph {name}`SimpleGraph.induce` of $`G` induced on the
+  complement $`X^{c}`, the remaining vertices.
+* *Adjacent vertices.* No set of vertices other than $`s` and $`t` separates adjacent vertices $`s`
+  and $`t`, so the edge $`s(s, t)` is deleted as well and counted separately: for some $`k`, there
+  are $`k + 1` such paths, one of them the edge itself, and $`k` vertices whose deletion together
+  with that of the edge separates $`s` from $`t`.
+* *Vertex-capacitated form.* With a capacity $`c v : \mathbb{N}` on every vertex, a _packing_ is a
+  family of $`s`–$`t` paths, repetitions allowed, in which every vertex $`v` other than $`s` and
+  $`t` lies on at most $`c(v)` members. The largest packing has as many members as the least weight
+  $`\sum_{v \in X} c(v)` of a separator $`X`.
+* *Set-to-set form.* For vertex sets $`A` and $`B`, possibly overlapping, an _$`A`–$`B` path_ runs
+  from a vertex of $`A` to a vertex of $`B` and has no other vertex in $`A` or $`B`. The largest
+  number of pairwise vertex-disjoint $`A`–$`B` paths equals the least number of vertices meeting
+  every walk from a vertex of $`A` to a vertex of $`B`; such a separator may meet $`A` and $`B`, and
+  a vertex of $`A \cap B` is a path of length zero. The vertex-capacitated version counts every
+  vertex, endpoints included, against its capacity.
 
 Each form comes with weak duality, which needs no finiteness, and a witness form giving a path
 family and a separator of equal size. The local form and the set-to-set form also have predicate
-forms; the predicate form of the local form holds for arbitrary vertices `s` and `t`.
+forms; the predicate form of the local form holds for arbitrary vertices $`s` and $`t`.
 
 ## Main results
 
-* `SimpleGraph.card_le_card_of_not_reachable_induce`: weak duality for internally disjoint walks.
-* `SimpleGraph.exists_paths_vertexSeparator_card_eq`: **Menger's theorem** for internally
+* {forward}`SimpleGraph.card_le_card_of_not_reachable_induce`: weak duality for internally disjoint
+  walks.
+* {forward}`SimpleGraph.exists_paths_vertexSeparator_card_eq`: *Menger's theorem* for internally
   vertex-disjoint paths, in witness form.
-* `SimpleGraph.forall_reachable_induce_iff_exists_paths`: its predicate form: `t` stays reachable
-  from `s` after deleting any fewer than `k` vertices other than `s` and `t` exactly when there are
-  `k` internally vertex-disjoint `s`–`t` paths.
-* `SimpleGraph.card_le_card_add_one_of_not_reachable_induce_deleteEdges` and
-  `SimpleGraph.exists_paths_vertexSeparator_card_add_one_eq`: the form for adjacent vertices.
-* `SimpleGraph.card_le_sum_of_not_reachable_induce` and
-  `SimpleGraph.exists_paths_vertexSeparator_sum_eq`: the vertex-capacitated form.
-* `SimpleGraph.card_le_card_of_forall_exists_mem_support`,
-  `SimpleGraph.exists_paths_setSeparator_card_eq` and
-  `SimpleGraph.forall_exists_walk_iff_exists_paths`: the set-to-set form.
-* `SimpleGraph.card_le_sum_of_forall_exists_mem_support` and
-  `SimpleGraph.exists_paths_setSeparator_sum_eq`: the vertex-capacitated set-to-set form.
+* {forward}`SimpleGraph.forall_reachable_induce_iff_exists_paths`: its predicate form: $`t` stays
+  reachable from $`s` after deleting any fewer than $`k` vertices other than $`s` and $`t` exactly
+  when there are $`k` internally vertex-disjoint $`s`–$`t` paths.
+* {forward}`SimpleGraph.card_le_card_add_one_of_not_reachable_induce_deleteEdges` and
+  {forward}`SimpleGraph.exists_paths_vertexSeparator_card_add_one_eq`: the form for adjacent
+  vertices.
+* {forward}`SimpleGraph.card_le_sum_of_not_reachable_induce` and
+  {forward}`SimpleGraph.exists_paths_vertexSeparator_sum_eq`: the vertex-capacitated form.
+* {forward}`SimpleGraph.card_le_card_of_forall_exists_mem_support`,
+  {forward}`SimpleGraph.exists_paths_setSeparator_card_eq` and
+  {forward}`SimpleGraph.forall_exists_walk_iff_exists_paths`: the set-to-set form.
+* {forward}`SimpleGraph.card_le_sum_of_forall_exists_mem_support` and
+  {forward}`SimpleGraph.exists_paths_setSeparator_sum_eq`: the vertex-capacitated set-to-set form.
 
 ## Implementation notes
 
 Apart from the form for adjacent vertices, every statement is transported from the corresponding
-theorem for directed walks of an arrow family (`TauCeti.exists_paths_vertexSeparator_card_eq` and
-its companions) applied to the adjacency arrow family `SimpleGraph.AdjHom G`. Its directed walks
-are the walks of `G` with the same vertex sequences (`SimpleGraph.Walk.arrowWalkEquiv`), and
-reachability after deleting `X` is reachability avoiding `X`
-(`SimpleGraph.reachable_induce_compl_iff`). The form for adjacent vertices applies the nonadjacent
-form to the graph `G.deleteEdges {s(s, t)}`; a path from `s` to `t` traversing the edge `s(s, t)`
-is that edge (`SimpleGraph.Walk.IsPath.eq_adj_toWalk_of_mem_edges`).
+theorem for directed walks of an arrow family ({name}`TauCeti.exists_paths_vertexSeparator_card_eq`
+and its companions) applied to the adjacency arrow family {forward_lean}`SimpleGraph.AdjHom G`. Its
+directed walks are the walks of $`G` with the same vertex sequences
+({name}`SimpleGraph.Walk.arrowWalkEquiv`), and reachability after deleting $`X` is reachability
+avoiding $`X` ({name}`SimpleGraph.reachable_induce_compl_iff`). The form for adjacent vertices
+applies the nonadjacent form to the graph {name}`SimpleGraph.deleteEdges` of $`G` at the edge
+$`s(s, t)`; a path from $`s` to $`t` traversing the edge $`s(s, t)` is that edge
+({name}`SimpleGraph.Walk.IsPath.eq_adj_toWalk_of_mem_edges`).
 
 ## References
 
-* K. Menger, *Zur allgemeinen Kurventheorie*, Fund. Math. 10 (1927).
-* R. Diestel, *Graph Theory*, 5th ed., Graduate Texts in Mathematics 173, Springer, 2017,
+* K. Menger, _Zur allgemeinen Kurventheorie_, Fund. Math. 10 (1927).
+* R. Diestel, _Graph Theory_, 5th ed., Graduate Texts in Mathematics 173, Springer, 2017,
   Section 3.3.
 -/
 
@@ -123,10 +130,10 @@ section Local
 
 variable {s t : V}
 
-/-- **Weak duality for vertex-capacitated packings.** A family of `s`–`t` walks in which every
-vertex `v` other than `s` and `t` lies on at most `c v` members has at most `∑ v ∈ X, c v`
-members, for every set `X` of vertices other than `s` and `t` whose deletion separates `s` from
-`t`. -/
+/-- *Weak duality for vertex-capacitated packings.* A family of {lean}`s`–{lean}`t` walks in which
+every vertex $`v` other than {lean}`s` and {lean}`t` lies on at most $`c(v)` members has at most
+{lean}`∑ v ∈ X, c v` members, for every set {lean}`X` of vertices other than {lean}`s` and {lean}`t`
+whose deletion separates {lean}`s` from {lean}`t`. -/
 theorem card_le_sum_of_not_reachable_induce [DecidableEq V] {ι : Type*} [Fintype ι]
     {P : ι → G.Walk s t} {c : V → ℕ} (hP : ∀ v, v ≠ s → v ≠ t → #{i | v ∈ (P i).support} ≤ c v)
     {X : Finset V} (hs : s ∉ X) (ht : t ∉ X)
@@ -135,12 +142,13 @@ theorem card_le_sum_of_not_reachable_induce [DecidableEq V] {ι : Type*} [Fintyp
   card_le_sum_of_not_reachableAvoiding (P := fun i ↦ (P i).toArrowWalk) (by simpa using hP) hs ht
     fun h ↦ hX (reachable_induce_compl_iff.2 h)
 
-/-- **Vertex-capacitated Menger's theorem.** Let `s` and `t` be distinct nonadjacent vertices of a
-simple graph on a finite vertex type, and let `c v` be a capacity on every vertex. Some family of
-`k` paths from `s` to `t`, in which every vertex `v` other than `s` and `t` lies on at most `c v`
-members, and some set `X` of vertices other than `s` and `t`, whose deletion separates `s` from
-`t`, satisfy `∑ v ∈ X, c v = k`. By `SimpleGraph.card_le_sum_of_not_reachable_induce`, the family is
-then largest and the separator of least weight. -/
+/-- *Vertex-capacitated Menger's theorem.* Let {lean}`s` and {lean}`t` be distinct nonadjacent
+vertices of a simple graph on a finite vertex type, and let $`c(v)` be a capacity on every vertex.
+Some family of $`k` paths from {lean}`s` to {lean}`t`, in which every vertex $`v` other than
+{lean}`s` and {lean}`t` lies on at most $`c(v)` members, and some set $`X` of vertices other than
+{lean}`s` and {lean}`t`, whose deletion separates {lean}`s` from {lean}`t`, satisfy
+$`\sum_{v \in X} c(v) = k`. By {name}`SimpleGraph.card_le_sum_of_not_reachable_induce`, the family
+is then largest and the separator of least weight. -/
 theorem exists_paths_vertexSeparator_sum_eq [Finite V] [DecidableEq V] (c : V → ℕ) (hst : s ≠ t)
     (hadj : ¬G.Adj s t) :
     ∃ (k : ℕ) (P : Fin k → G.Walk s t) (X : Finset V), (∀ i, (P i).IsPath) ∧
@@ -153,9 +161,10 @@ theorem exists_paths_vertexSeparator_sum_eq [Finite V] [DecidableEq V] (c : V �
   exact ⟨k, fun i ↦ (P i).toWalk, X, fun i ↦ by simpa using hP i, by simpa using hPv, hs, ht,
     fun h ↦ hX (reachable_induce_compl_iff.1 h), hk⟩
 
-/-- **Weak duality for internally vertex-disjoint walks.** A family of `s`–`t` walks pairwise
-sharing no vertex other than `s` and `t` has at most `#X` members, for every set `X` of vertices
-other than `s` and `t` whose deletion separates `s` from `t`. -/
+/-- *Weak duality for internally vertex-disjoint walks.* A family of {lean}`s`–{lean}`t` walks
+pairwise sharing no vertex other than {lean}`s` and {lean}`t` has at most {lean}`#X` members, for
+every set {lean}`X` of vertices other than {lean}`s` and {lean}`t` whose deletion separates
+{lean}`s` from {lean}`t`. -/
 theorem card_le_card_of_not_reachable_induce {ι : Type*} [Fintype ι] {P : ι → G.Walk s t}
     (hP : Pairwise fun i j ↦ (P i).InternallyDisjoint (P j)) {X : Finset V} (hs : s ∉ X)
     (ht : t ∉ X) (hX : ¬(G.induce (X : Set V)ᶜ).Reachable ⟨s, hs⟩ ⟨t, ht⟩) :
@@ -163,12 +172,12 @@ theorem card_le_card_of_not_reachable_induce {ι : Type*} [Fintype ι] {P : ι �
   card_le_card_of_not_reachableAvoiding (P := fun i ↦ (P i).toArrowWalk)
     (fun _ _ hij ↦ by simpa using hP hij) hs ht fun h ↦ hX (reachable_induce_compl_iff.2 h)
 
-/-- **Menger's theorem for internally vertex-disjoint paths.** Let `s` and `t` be distinct
-nonadjacent vertices of a simple graph on a finite vertex type. Some family of `k` distinct paths
-from `s` to `t`, pairwise sharing no vertex other than `s` and `t`, and some set of `k` vertices
-other than `s` and `t`, whose deletion separates `s` from `t`, exist. By
-`SimpleGraph.card_le_card_of_not_reachable_induce`, the family is then largest and the separator
-smallest. -/
+/-- *Menger's theorem for internally vertex-disjoint paths.* Let {lean}`s` and {lean}`t` be distinct
+nonadjacent vertices of a simple graph on a finite vertex type. Some family of $`k` distinct paths
+from {lean}`s` to {lean}`t`, pairwise sharing no vertex other than {lean}`s` and {lean}`t`, and some
+set of $`k` vertices other than {lean}`s` and {lean}`t`, whose deletion separates {lean}`s` from
+{lean}`t`, exist. By {name}`SimpleGraph.card_le_card_of_not_reachable_induce`, the family is then
+largest and the separator smallest. -/
 theorem exists_paths_vertexSeparator_card_eq [Finite V] (hst : s ≠ t) (hadj : ¬G.Adj s t) :
     ∃ (k : ℕ) (P : Fin k → G.Walk s t) (X : Finset V), Function.Injective P ∧
       (∀ i, (P i).IsPath) ∧ (Pairwise fun i j ↦ (P i).InternallyDisjoint (P j)) ∧
@@ -181,10 +190,11 @@ theorem exists_paths_vertexSeparator_card_eq [Finite V] (hst : s ≠ t) (hadj : 
     fun i ↦ by simpa using hP i, fun _ _ hij ↦ by simpa using hdisj hij, hs, ht,
     fun h ↦ hX (reachable_induce_compl_iff.1 h), hk⟩
 
-/-- **Menger's theorem for internally vertex-disjoint paths, predicate form.** Let `s` and `t` be
-vertices of a simple graph on a finite vertex type. Then `t` stays reachable
-from `s` after deleting any fewer than `k` vertices other than `s` and `t` exactly when there are
-`k` paths from `s` to `t` pairwise sharing no vertex other than `s` and `t`. -/
+/-- *Menger's theorem for internally vertex-disjoint paths, predicate form.* Let {lean}`s` and
+{lean}`t` be vertices of a simple graph on a finite vertex type. Then {lean}`t` stays reachable from
+{lean}`s` after deleting any fewer than {lean}`k` vertices other than {lean}`s` and {lean}`t`
+exactly when there are {lean}`k` paths from {lean}`s` to {lean}`t` pairwise sharing no vertex other
+than {lean}`s` and {lean}`t`. -/
 theorem forall_reachable_induce_iff_exists_paths [Finite V] (k : ℕ) :
     (∀ (X : Finset V) (hs : s ∉ X) (ht : t ∉ X), #X < k →
         (G.induce (X : Set V)ᶜ).Reachable ⟨s, hs⟩ ⟨t, ht⟩) ↔
@@ -200,10 +210,11 @@ theorem forall_reachable_induce_iff_exists_paths [Finite V] (k : ℕ) :
 
 /-! ### Paths between adjacent vertices -/
 
-/-- **Weak duality for internally vertex-disjoint paths between possibly adjacent vertices.** Let
-`X` be a set of vertices other than `s` and `t` whose deletion, together with that of the edge
-`s(s, t)`, separates `s` from `t`. A family of distinct paths from `s` to `t`, pairwise sharing no
-vertex other than `s` and `t`, has at most `#X + 1` members. -/
+/-- *Weak duality for internally vertex-disjoint paths between possibly adjacent vertices.* Let
+{lean}`X` be a set of vertices other than {lean}`s` and {lean}`t` whose deletion, together with that
+of the edge $`s(s, t)`, separates {lean}`s` from {lean}`t`. A family of distinct paths from
+{lean}`s` to {lean}`t`, pairwise sharing no vertex other than {lean}`s` and {lean}`t`, has at most
+{lean}`#X + 1` members. -/
 theorem card_le_card_add_one_of_not_reachable_induce_deleteEdges {ι : Type*} [Fintype ι]
     {P : ι → G.Walk s t} (hinj : Function.Injective P) (hP : ∀ i, (P i).IsPath)
     (hdisj : Pairwise fun i j ↦ (P i).InternallyDisjoint (P j)) {X : Finset V} (hs : s ∉ X)
@@ -226,12 +237,13 @@ theorem card_le_card_add_one_of_not_reachable_induce_deleteEdges {ι : Type*} [F
   rw [Fintype.card_congr (Equiv.sumCompl q).symm, Fintype.card_sum]
   omega
 
-/-- **Menger's theorem for internally vertex-disjoint paths between adjacent vertices.** Let `s` and
-`t` be adjacent vertices of a simple graph on a finite vertex type. For some `k`, there are a
-family of `k + 1` distinct paths from `s` to `t`, pairwise sharing no vertex other than `s` and
-`t`, whose last member is the path consisting of the edge `s(s, t)`, and a set of `k` vertices
-other than `s` and `t` whose deletion, together with that of the edge `s(s, t)`, separates `s` from
-`t`. By `SimpleGraph.card_le_card_add_one_of_not_reachable_induce_deleteEdges`, the family is then
+/-- *Menger's theorem for internally vertex-disjoint paths between adjacent vertices.* Let {lean}`s`
+and {lean}`t` be adjacent vertices of a simple graph on a finite vertex type. For some $`k`, there
+are a family of $`k + 1` distinct paths from {lean}`s` to {lean}`t`, pairwise sharing no vertex
+other than {lean}`s` and {lean}`t`, whose last member is the path consisting of the edge $`s(s, t)`,
+and a set of $`k` vertices other than {lean}`s` and {lean}`t` whose deletion, together with that of
+the edge $`s(s, t)`, separates {lean}`s` from {lean}`t`. By
+{name}`SimpleGraph.card_le_card_add_one_of_not_reachable_induce_deleteEdges`, the family is then
 largest and the separator smallest. -/
 theorem exists_paths_vertexSeparator_card_add_one_eq [Finite V] (h : G.Adj s t) :
     ∃ (k : ℕ) (P : Fin (k + 1) → G.Walk s t) (X : Finset V), Function.Injective P ∧
@@ -281,16 +293,17 @@ end Local
 
 section SetToSet
 
-/-- A set `X` of vertices meets every walk of `G` from `a` to `b` exactly when `b` is not reachable
-from `a` along the adjacency arrow family avoiding `X`. -/
+/-- A set {lean}`X` of vertices meets every walk of {lean}`G` from {lean}`a` to {lean}`b` exactly
+when {lean}`b` is not reachable from {lean}`a` along the adjacency arrow family avoiding {lean}`X`.
+-/
 private theorem forall_exists_mem_support_iff {X : Set V} {a b : V} :
     (∀ p : G.Walk a b, ∃ v ∈ p.support, v ∈ X) ↔ ¬ReachableAvoiding G.AdjHom X a b := by
   simp [reachableAvoiding_adjHom_iff]
 
-/-- **Weak duality for vertex-capacitated set-to-set packings.** A family of walks, each from a
-vertex of `A` to a vertex of `B`, in which every vertex `v` lies on at most `c v` members, has at
-most `∑ v ∈ X, c v` members, for every set `X` of vertices meeting every walk from a vertex of `A`
-to a vertex of `B`. -/
+/-- *Weak duality for vertex-capacitated set-to-set packings.* A family of walks, each from a vertex
+of {lean}`A` to a vertex of {lean}`B`, in which every vertex $`v` lies on at most $`c(v)` members,
+has at most {lean}`∑ v ∈ X, c v` members, for every set {lean}`X` of vertices meeting every walk
+from a vertex of {lean}`A` to a vertex of {lean}`B`. -/
 theorem card_le_sum_of_forall_exists_mem_support [DecidableEq V] {A B : Finset V} {ι : Type*}
     [Fintype ι] {a b : ι → V} {P : ∀ i, G.Walk (a i) (b i)} (ha : ∀ i, a i ∈ A)
     (hb : ∀ i, b i ∈ B) {c : V → ℕ} (hP : ∀ v, #{i | v ∈ (P i).support} ≤ c v) {X : Finset V}
@@ -299,12 +312,13 @@ theorem card_le_sum_of_forall_exists_mem_support [DecidableEq V] {A B : Finset V
   card_le_sum_of_forall_not_reachableAvoiding (P := fun i ↦ (P i).toArrowWalk) ha hb
     (by simpa using hP) fun a ha b hb ↦ forall_exists_mem_support_iff.1 (hX a ha b hb)
 
-/-- **Vertex-capacitated Menger's theorem between vertex sets.** Let `A` and `B` be sets of vertices
-of a simple graph on a finite vertex type, and let `c v` be a capacity on every vertex. Some family
-of `k` paths, the `i`-th from `a i ∈ A` to `b i ∈ B` with its other vertices in neither `A` nor
-`B`, in which every vertex `v` lies on at most `c v` members, and some set `X` of vertices meeting
-every walk from a vertex of `A` to a vertex of `B` satisfy `∑ v ∈ X, c v = k`. By
-`SimpleGraph.card_le_sum_of_forall_exists_mem_support`, the family is then largest and the
+/-- *Vertex-capacitated Menger's theorem between vertex sets.* Let {lean}`A` and {lean}`B` be sets
+of vertices of a simple graph on a finite vertex type, and let $`c(v)` be a capacity on every
+vertex. Some family of $`k` paths, the $`i`-th from $`a i \in A` to $`b i \in B` with its other
+vertices in neither {lean}`A` nor {lean}`B`, in which every vertex $`v` lies on at most $`c(v)`
+members, and some set $`X` of vertices meeting every walk from a vertex of {lean}`A` to a vertex of
+{lean}`B` satisfy $`\sum_{v \in X} c(v) = k`. By
+{name}`SimpleGraph.card_le_sum_of_forall_exists_mem_support`, the family is then largest and the
 separator of least weight. -/
 theorem exists_paths_setSeparator_sum_eq [Finite V] [DecidableEq V] (c : V → ℕ)
     (A B : Finset V) :
@@ -319,9 +333,9 @@ theorem exists_paths_setSeparator_sum_eq [Finite V] [DecidableEq V] (c : V → �
     by simpa using hint, by simpa using hPv,
     fun a ha b hb ↦ forall_exists_mem_support_iff.2 (hX a ha b hb), hk⟩
 
-/-- **Weak duality for vertex-disjoint set-to-set walks.** A family of pairwise vertex-disjoint
-walks, each from a vertex of `A` to a vertex of `B`, has at most `#X` members, for every set `X` of
-vertices meeting every walk from a vertex of `A` to a vertex of `B`. -/
+/-- *Weak duality for vertex-disjoint set-to-set walks.* A family of pairwise vertex-disjoint walks,
+each from a vertex of {lean}`A` to a vertex of {lean}`B`, has at most {lean}`#X` members, for every
+set {lean}`X` of vertices meeting every walk from a vertex of {lean}`A` to a vertex of {lean}`B`. -/
 theorem card_le_card_of_forall_exists_mem_support {A B : Finset V} {ι : Type*} [Fintype ι]
     {a b : ι → V} {P : ∀ i, G.Walk (a i) (b i)} (ha : ∀ i, a i ∈ A) (hb : ∀ i, b i ∈ B)
     (hP : Pairwise fun i j ↦ (P i).support.Disjoint (P j).support) {X : Finset V}
@@ -331,11 +345,12 @@ theorem card_le_card_of_forall_exists_mem_support {A B : Finset V} {ι : Type*} 
     (fun _ _ hij ↦ by simpa using hP hij) fun a ha b hb ↦
       forall_exists_mem_support_iff.1 (hX a ha b hb)
 
-/-- **Menger's theorem for vertex-disjoint paths between vertex sets.** Let `A` and `B` be sets of
-vertices of a simple graph on a finite vertex type. Some family of `k` pairwise vertex-disjoint
-paths, the `i`-th from `a i ∈ A` to `b i ∈ B` with its other vertices in neither `A` nor `B`, and
-some set of `k` vertices meeting every walk from a vertex of `A` to a vertex of `B` exist. By
-`SimpleGraph.card_le_card_of_forall_exists_mem_support`, the family is then largest and the
+/-- *Menger's theorem for vertex-disjoint paths between vertex sets.* Let {lean}`A` and {lean}`B` be
+sets of vertices of a simple graph on a finite vertex type. Some family of $`k` pairwise
+vertex-disjoint paths, the $`i`-th from $`a i \in A` to $`b i \in B` with its other vertices in
+neither {lean}`A` nor {lean}`B`, and some set of $`k` vertices meeting every walk from a vertex of
+{lean}`A` to a vertex of {lean}`B` exist. By
+{name}`SimpleGraph.card_le_card_of_forall_exists_mem_support`, the family is then largest and the
 separator smallest. -/
 theorem exists_paths_setSeparator_card_eq [Finite V] (A B : Finset V) :
     ∃ (k : ℕ) (a b : Fin k → V) (P : ∀ i, G.Walk (a i) (b i)) (X : Finset V),
@@ -349,11 +364,11 @@ theorem exists_paths_setSeparator_card_eq [Finite V] (A B : Finset V) :
     by simpa using hint, fun _ _ hij ↦ by simpa using hdisj hij,
     fun a ha b hb ↦ forall_exists_mem_support_iff.2 (hX a ha b hb), hk⟩
 
-/-- **Menger's theorem for vertex-disjoint paths between vertex sets, predicate form.** Let `A` and
-`B` be sets of vertices of a simple graph on a finite vertex type. For every set `X` of fewer than
-`k` vertices, some walk from a vertex of `A` to a vertex of `B` avoids `X`, exactly when there are
-`k` pairwise vertex-disjoint paths, each from a vertex of `A` to a vertex of `B` with its other
-vertices in neither `A` nor `B`. -/
+/-- *Menger's theorem for vertex-disjoint paths between vertex sets, predicate form.* Let {lean}`A`
+and {lean}`B` be sets of vertices of a simple graph on a finite vertex type. For every set $`X` of
+fewer than {lean}`k` vertices, some walk from a vertex of {lean}`A` to a vertex of {lean}`B` avoids
+$`X`, exactly when there are {lean}`k` pairwise vertex-disjoint paths, each from a vertex of
+{lean}`A` to a vertex of {lean}`B` with its other vertices in neither {lean}`A` nor {lean}`B`. -/
 theorem forall_exists_walk_iff_exists_paths [Finite V] (A B : Finset V) (k : ℕ) :
     (∀ X : Finset V, #X < k → ∃ a ∈ A, ∃ b ∈ B, ∃ p : G.Walk a b, ∀ v ∈ p.support, v ∉ X) ↔
       ∃ (a b : Fin k → V) (P : ∀ i, G.Walk (a i) (b i)), (∀ i, a i ∈ A) ∧

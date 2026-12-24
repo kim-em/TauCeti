@@ -11,15 +11,18 @@ public import TauCeti.Combinatorics.SimpleGraph.RootedForest
 public import Mathlib.Combinatorics.SimpleGraph.Metric
 import TauCeti.Combinatorics.SimpleGraph.Finite
 import TauCeti.Dynamics.ForwardOrbit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Forgetting the directions of an arborescence
 
-The graph `TauCeti.parentGraph r p` has the unordered edges `{v, p v}` for `v ≠ r`.
-If `p` is an arborescence converging to `r`, this graph is a tree. Conversely, every tree
-has exactly one parent-function arborescence converging to a specified root whose arcs
-are edges of the tree. Thus forgetting directions gives a bijection between these
-arborescences and trees on the same vertex type.
+The graph {forward_lean}`TauCeti.parentGraph r p` has the unordered edges $`\{v, p(v)\}` for
+$`v \ne r`. If $`p` is an arborescence converging to $`r`, this graph is a tree. Conversely, every
+tree has exactly one parent-function arborescence converging to a specified root whose arcs are
+edges of the tree. Thus forgetting directions gives a bijection between these arborescences and
+trees on the same vertex type.
 
 A function that vanishes at the root and increases by one along every parent arc measures the
 graph distance from the root, and the degree of a vertex counts its children together with its
@@ -32,7 +35,7 @@ weighted spanning-tree enumerations.
 
 ## References
 
-* R. P. Stanley, *Topics in Algebraic Combinatorics*, draft of 1 February 2013,
+* R. P. Stanley, _Topics in Algebraic Combinatorics_, draft of 1 February 2013,
   Example 10.6, p. 194.
 -/
 
@@ -95,10 +98,11 @@ noncomputable def IsArborescence.parentEdgeEquiv (hp : IsArborescence r p) :
 theorem IsArborescence.parentEdgeEquiv_apply (hp : IsArborescence r p) (v : {v : V // v ≠ r}) :
     (hp.parentEdgeEquiv v).val = s(v.val, p v.val) := (rfl)
 
-/-- **Distances to the root.** If `d` vanishes at `r` and increases by one along every parent
-arc `v → p v` with `v ≠ r`, then `d v` is the graph distance from `r` to `v` in the parent graph.
-Such a height function exists exactly when iterating `p` from every vertex reaches `r`, in
-particular for arborescences, and then `d v` counts the parent steps from `v` to `r`. -/
+/-- *Distances to the root.* If {lean}`d` vanishes at {lean}`r` and increases by one along every
+parent arc $`v \to p v` with $`v \ne r`, then {lean}`d v` is the graph distance from {lean}`r` to
+{lean}`v` in the parent graph. Such a height function exists exactly when iterating {lean}`p` from
+every vertex reaches {lean}`r`, in particular for arborescences, and then {lean}`d v` counts the
+parent steps from {lean}`v` to {lean}`r`. -/
 theorem dist_parentGraph_root {d : V → ℕ} (hr : d r = 0)
     (hd : ∀ v, v ≠ r → d v = d (p v) + 1) (v : V) :
     (parentGraph r p).dist r v = d v := by
@@ -179,7 +183,8 @@ theorem _root_.SimpleGraph.IsTree.existsUnique_isArborescence {G : SimpleGraph V
   refine ⟨p, ⟨hp, heq⟩, fun q ⟨hq, hqG⟩ ↦ ?_⟩
   exact hq.eq_of_parentGraph_le hp.apply_root (by rw [heq, hqG])
 
-/-- Forgetting directions bijects arborescences rooted at `r` with undirected trees on `V`. -/
+/-- Forgetting directions bijects arborescences rooted at {lean}`r` with undirected trees on
+{lean}`V`. -/
 noncomputable def arborescenceEquivTree (r : V) :
     {p : V → V // IsArborescence r p} ≃ {G : SimpleGraph V // G.IsTree} :=
   Equiv.ofBijective (fun p ↦ ⟨parentGraph r p.val, p.property.isTree_parentGraph⟩) <| by
@@ -244,8 +249,8 @@ theorem edgeFinset_parentGraph_arborescenceEquivSpanningTree_symm (r : V)
   congrArg Subtype.val ((arborescenceEquivSpanningTree r).apply_symm_apply F)
 
 open Finset in
-/-- **Degrees in the parent graph.** A vertex of an arborescence is adjacent to its children,
-the vertices `u ≠ r` with `p u = v`, and, unless it is the root, to its parent. -/
+/-- *Degrees in the parent graph.* A vertex of an arborescence is adjacent to its children,
+the vertices $`u \ne r` with $`p(u) = v`, and, unless it is the root, to its parent. -/
 theorem IsArborescence.degree_parentGraph (hp : IsArborescence r p) (v : V)
     [Fintype ((parentGraph r p).neighborSet v)] :
     (parentGraph r p).degree v = #{u | u ≠ r ∧ p u = v} + if v = r then 0 else 1 := by

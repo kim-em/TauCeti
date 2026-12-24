@@ -9,74 +9,78 @@ public import TauCeti.Combinatorics.Network.Augmentation
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Algebra.BigOperators.Pi
 import Mathlib.Algebra.Order.Group.Int
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Path–cycle decomposition of nonnegative arrow assignments
 
-Every nonnegative arrow assignment `f` on a finite arrow family, with values in a linearly
-ordered additive commutative group, is a finite sum of positively
-weighted directed paths and directed cycles, with equality on every arrow. No conservation or
-capacity condition is needed: each path runs from a vertex of negative excess of `f` (a supply
-vertex) to a vertex of positive excess (a demand vertex), and its interior vertices are
-unrestricted. The total weight of the paths leaving a supply vertex is minus its excess, the total
-weight of the paths entering a demand vertex is its excess, and every component is bounded
-arrowwise by `f`. A walk of weight `q` contributes `n • q` to an arrow it traverses `n` times, as
-in `TauCeti.walkAssignment`, so the theory needs no multiplicative unit; paths and cycles traverse
-each arrow at most once.
+Every nonnegative arrow assignment $`f` on a finite arrow family, with values in a linearly ordered
+additive commutative group, is a finite sum of positively weighted directed paths and directed
+cycles, with equality on every arrow. No conservation or capacity condition is needed: each path
+runs from a vertex of negative excess of $`f` (a supply vertex) to a vertex of positive excess (a
+demand vertex), and its interior vertices are unrestricted. The total weight of the paths leaving a
+supply vertex is minus its excess, the total weight of the paths entering a demand vertex is its
+excess, and every component is bounded arrowwise by $`f`. A walk of weight $`q` contributes
+$`n \cdot q` to an arrow it traverses $`n` times, as in {name}`TauCeti.walkAssignment`, so the
+theory needs no multiplicative unit; paths and cycles traverse each arrow at most once.
 
 There is such a decomposition with at most as many components as arrows of positive value, and
-with all weights in any additive subgroup containing the values of `f`. For an ordinary `s`–`t`
-flow every path of a decomposition runs from `s` to `t`, and the path weights add up to the value
-of the flow. A nonnegative assignment conserved away from `s` and `t`, with negative excess at
-`t`, instead decomposes into a nonempty family of paths from `t` to `s` and cycles. For a
+with all weights in any additive subgroup containing the values of $`f`. For an ordinary $`s`–$`t`
+flow every path of a decomposition runs from $`s` to $`t`, and the path weights add up to the value
+of the flow. A nonnegative assignment conserved away from $`s` and $`t`, with negative excess at
+$`t`, instead decomposes into a nonempty family of paths from $`t` to $`s` and cycles. For a
 circulation there are no paths at all.
 
 ## Main definitions
 
-* `TauCeti.WeightedWalk` and `TauCeti.WeightedClosedWalk`: directed walks and closed walks with a
-  weight, and their assignments.
-* `TauCeti.PathCycleDecomposition f`: a decomposition of `f` into positively weighted directed
-  paths from supply to demand vertices and positively weighted directed cycles.
-* `TauCeti.PathCycleDecomposition.pathAssignment` and
-  `TauCeti.PathCycleDecomposition.cycleAssignment`: the sums of the path and cycle components.
+* {forward}`TauCeti.WeightedWalk` and {forward}`TauCeti.WeightedClosedWalk`: directed walks and
+  closed walks with a weight, and their assignments.
+* {forward}`TauCeti.PathCycleDecomposition` of $`f`: a decomposition of $`f` into positively
+  weighted directed paths from supply to demand vertices and positively weighted directed cycles.
+* {forward}`TauCeti.PathCycleDecomposition.pathAssignment` and
+  {forward}`TauCeti.PathCycleDecomposition.cycleAssignment`: the sums of the path and cycle
+  components.
 
 ## Main results
 
-* `TauCeti.exists_pathCycleDecomposition`: every nonnegative assignment has a path–cycle
+* {forward}`TauCeti.exists_pathCycleDecomposition`: every nonnegative assignment has a path–cycle
   decomposition with at most as many components as arrows of positive value, all of whose weights
   lie in any given additive subgroup containing the values of the assignment.
-* `TauCeti.PathCycleDecomposition.sum_weight_filter_source_eq_negPart` and
-  `TauCeti.PathCycleDecomposition.sum_weight_filter_target_eq_posPart`: the supply and demand
-  identities.
-* `TauCeti.PathCycleDecomposition.assignment_le_of_mem_paths` and
-  `TauCeti.PathCycleDecomposition.assignment_le_of_mem_cycles`: every component is bounded
+* {forward}`TauCeti.PathCycleDecomposition.sum_weight_filter_source_eq_negPart` and
+  {forward}`TauCeti.PathCycleDecomposition.sum_weight_filter_target_eq_posPart`: the supply and
+  demand identities.
+* {forward}`TauCeti.PathCycleDecomposition.assignment_le_of_mem_paths` and
+  {forward}`TauCeti.PathCycleDecomposition.assignment_le_of_mem_cycles`: every component is bounded
   arrowwise by the decomposed assignment.
-* `TauCeti.PathCycleDecomposition.paths_eq_nil_iff`: a decomposition consists of cycles only
-  exactly when the decomposed assignment is a circulation.
-* `TauCeti.PathCycleDecomposition.source_eq_of_mem_paths`,
-  `TauCeti.PathCycleDecomposition.target_eq_of_mem_paths` and
-  `TauCeti.PathCycleDecomposition.sum_weight_paths_eq_val`: the decomposition of an ordinary
-  `s`–`t` flow, whose paths run from `s` to `t` with total weight the value of the flow.
-* `TauCeti.PathCycleDecomposition.paths_ne_nil_of_excessAt_ne_zero`: a decomposition has a path
-  component whenever the decomposed assignment has nonzero excess at some vertex.
-* `TauCeti.PathCycleDecomposition.pathAssignment_apply_le_val`: the path components of a
+* {forward}`TauCeti.PathCycleDecomposition.paths_eq_nil_iff`: a decomposition consists of cycles
+  only exactly when the decomposed assignment is a circulation.
+* {forward}`TauCeti.PathCycleDecomposition.source_eq_of_mem_paths`,
+  {forward}`TauCeti.PathCycleDecomposition.target_eq_of_mem_paths` and
+  {forward}`TauCeti.PathCycleDecomposition.sum_weight_paths_eq_val`: the decomposition of an
+  ordinary $`s`–$`t` flow, whose paths run from $`s` to $`t` with total weight the value of the
+  flow.
+* {forward}`TauCeti.PathCycleDecomposition.paths_ne_nil_of_excessAt_ne_zero`: a decomposition has a
+  path component whenever the decomposed assignment has nonzero excess at some vertex.
+* {forward}`TauCeti.PathCycleDecomposition.pathAssignment_apply_le_val`: the path components of a
   decomposition of an ordinary flow carry at most its value on every arrow.
-* `TauCeti.PathCycleDecomposition.source_eq_and_target_eq_of_mem_paths` and
-  `TauCeti.PathCycleDecomposition.sum_weight_paths_eq_neg_excessAt`: every decomposition of an
-  assignment conserved away from two terminals, with nonpositive excess at the second, has paths
+* {forward}`TauCeti.PathCycleDecomposition.source_eq_and_target_eq_of_mem_paths` and
+  {forward}`TauCeti.PathCycleDecomposition.sum_weight_paths_eq_neg_excessAt`: every decomposition of
+  an assignment conserved away from two terminals, with nonpositive excess at the second, has paths
   from the second terminal back to the first, of total weight the opposite of that excess. The
   strict existence variants are
-  `TauCeti.Assignment.exists_pathCycleDecomposition_of_excessAt_neg` and
-  `TauCeti.BoundedFlow.exists_pathCycleDecomposition_of_val_neg`.
-* `TauCeti.PathCycleDecomposition.weight_eq_one_of_mem_paths` and
-  `TauCeti.PathCycleDecomposition.pairwise_disjoint_arrows`: for an integer assignment carrying at
-  most one unit on every arrow, every path component has weight one and different path components
-  traverse no common arrow.
-* `TauCeti.Flow.exists_paths_card_eq_val`: an integer `s`–`t` flow carrying at most one unit on
-  every arrow carries as many arrow-disjoint `s`–`t` paths as its value.
-* `TauCeti.Flow.exists_paths_card_eq_val_card_filter_le`: an integer `s`–`t` flow carries a family
-  of `s`–`t` paths, repetitions allowed, with as many members as its value, such that every vertex
-  other than `s` lies on at most as many members as the value entering it.
+  {forward}`TauCeti.Assignment.exists_pathCycleDecomposition_of_excessAt_neg` and
+  {forward}`TauCeti.BoundedFlow.exists_pathCycleDecomposition_of_val_neg`.
+* {forward}`TauCeti.PathCycleDecomposition.weight_eq_one_of_mem_paths` and
+  {forward}`TauCeti.PathCycleDecomposition.pairwise_disjoint_arrows`: for an integer assignment
+  carrying at most one unit on every arrow, every path component has weight one and different path
+  components traverse no common arrow.
+* {forward}`TauCeti.Flow.exists_paths_card_eq_val`: an integer $`s`–$`t` flow carrying at most one
+  unit on every arrow carries as many arrow-disjoint $`s`–$`t` paths as its value.
+* {forward}`TauCeti.Flow.exists_paths_card_eq_val_card_filter_le`: an integer $`s`–$`t` flow carries
+  a family of $`s`–$`t` paths, repetitions allowed, with as many members as its value, such that
+  every vertex other than $`s` lies on at most as many members as the value entering it.
 
 ## Implementation notes
 
@@ -89,7 +93,7 @@ current assignment, which keeps the weights in the subgroup.
 
 ## References
 
-* L. R. Ford, D. R. Fulkerson, *Flows in Networks*, Princeton University Press, 1962.
+* L. R. Ford, D. R. Fulkerson, _Flows in Networks_, Princeton University Press, 1962.
 * R. K. Ahuja, T. L. Magnanti, J. B. Orlin, *Network Flows: Theory, Algorithms, and
   Applications*, Prentice Hall, 1993, Section 3.5.
 -/
@@ -104,7 +108,7 @@ universe u v w
 
 variable {V : Type u} {Q : V → V → Type v} {K : Type w}
 
-/-- A directed walk along the arrow family `Q`, together with its endpoints and a weight. -/
+/-- A directed walk along the arrow family {lean}`Q`, together with its endpoints and a weight. -/
 structure WeightedWalk (Q : V → V → Type v) (K : Type w) where
   /-- The first vertex of the walk. -/
   source : V
@@ -115,7 +119,7 @@ structure WeightedWalk (Q : V → V → Type v) (K : Type w) where
   /-- The weight of the walk. -/
   weight : K
 
-/-- A closed directed walk along the arrow family `Q`, together with its base vertex and a
+/-- A closed directed walk along the arrow family {lean}`Q`, together with its base vertex and a
 weight. -/
 structure WeightedClosedWalk (Q : V → V → Type v) (K : Type w) where
   /-- The first and last vertex of the closed walk. -/
@@ -180,8 +184,8 @@ end AddMonoid
 
 variable [Fintype V] [∀ x y, Fintype (Q x y)] [AddCommGroup K]
 
-/-- The total excess on a vertex set `S` of a sum of weighted walks is the total weight of the walks
-ending in `S` minus the total weight of the walks starting in `S`. -/
+/-- The total excess on a vertex set {lean}`S` of a sum of weighted walks is the total weight of the
+walks ending in {lean}`S` minus the total weight of the walks starting in {lean}`S`. -/
 theorem WeightedWalk.sum_excessAt_sum_map_assignment [DecidableEq V]
     (l : List (WeightedWalk Q K)) (S : Finset V) :
     ∑ v ∈ S, excessAt (l.map WeightedWalk.assignment).sum v =
@@ -194,8 +198,8 @@ theorem WeightedWalk.sum_excessAt_sum_map_assignment [DecidableEq V]
       assignment_def, excessAt_walkAssignment, sum_sub_distrib, sum_ite_eq']
     by_cases hs : p.source ∈ S <;> by_cases ht : p.target ∈ S <;> simp [hs, ht] <;> abel
 
-/-- The excess at `v` of a sum of weighted walks is the total weight of the walks ending at `v`
-minus the total weight of the walks starting at `v`. -/
+/-- The excess at {lean}`v` of a sum of weighted walks is the total weight of the walks ending at
+{lean}`v` minus the total weight of the walks starting at {lean}`v`. -/
 theorem WeightedWalk.excessAt_sum_map_assignment [DecidableEq V] (l : List (WeightedWalk Q K))
     (v : V) :
     excessAt (l.map WeightedWalk.assignment).sum v =
@@ -210,10 +214,10 @@ theorem WeightedClosedWalk.isCirculation_sum_map_assignment (l : List (WeightedC
     obtain ⟨c, -, rfl⟩ := List.mem_map.1 hx
     exact (isCirculation_iff_mem_ker _).1 (isCirculation_walkAssignment c.walk c.weight)
 
-/-- A *path–cycle decomposition* of the arrow assignment `f`: finite lists of positively weighted
-directed paths and positively weighted directed cycles whose assignments add up to `f`, such that
-every path starts at a vertex of negative excess of `f` and ends at a vertex of positive excess
-of `f`. -/
+/-- A _path–cycle decomposition_ of the arrow assignment {lean}`f`: finite lists of positively
+weighted directed paths and positively weighted directed cycles whose assignments add up to
+{lean}`f`, such that every path starts at a vertex of negative excess of {lean}`f` and ends at a
+vertex of positive excess of {lean}`f`. -/
 @[ext]
 structure PathCycleDecomposition [Preorder K] (f : Assignment Q K) where
   /-- The weighted paths. -/
@@ -281,8 +285,8 @@ theorem excessAt_pathAssignment (v : V) : excessAt D.pathAssignment v = excessAt
   conv_rhs => rw [← D.pathAssignment_add_cycleAssignment]
   rw [excessAt_add_apply, (isCirculation_iff _).1 D.isCirculation_cycleAssignment, add_zero]
 
-/-- The excess of the decomposed assignment at `v` is the total weight of the paths ending at `v`
-minus the total weight of the paths starting at `v`. -/
+/-- The excess of the decomposed assignment at {lean}`v` is the total weight of the paths ending at
+{lean}`v` minus the total weight of the paths starting at {lean}`v`. -/
 theorem excessAt_eq_sum_sub_sum [DecidableEq V] (v : V) :
     excessAt f v = ((D.paths.filter fun p ↦ p.target = v).map WeightedWalk.weight).sum -
       ((D.paths.filter fun p ↦ p.source = v).map WeightedWalk.weight).sum := by
@@ -348,8 +352,8 @@ theorem assignment_nonneg_of_mem_cycles {c : WeightedClosedWalk Q K} (hc : c ∈
   rw [WeightedClosedWalk.assignment_def]
   exact walkAssignment_nonneg_of_nodup (D.isCycle_walk c hc).nodup_arrows hq
 
-/-- Every path in a decomposition of an assignment conserved away from `s` and `t`, with
-nonpositive excess at `t`, runs from `t` to `s`. -/
+/-- Every path in a decomposition of an assignment conserved away from {lean}`s` and {lean}`t`, with
+nonpositive excess at {lean}`t`, runs from {lean}`t` to {lean}`s`. -/
 theorem source_eq_and_target_eq_of_mem_paths {s t : V}
     (hconserve : ∀ v, v ≠ s → v ≠ t → excessAt f v = 0) (ht : excessAt f t ≤ 0) :
     ∀ p ∈ D.paths, p.source = t ∧ p.target = s := by
@@ -370,8 +374,8 @@ theorem source_eq_and_target_eq_of_mem_paths {s t : V}
   rw [hconserve p.source hps hpt] at hsource
   exact (lt_irrefl 0) hsource
 
-/-- In a decomposition of an assignment conserved away from `s` and `t`, with nonpositive excess
-at `t`, the path weights sum to the opposite of the excess at `t`. -/
+/-- In a decomposition of an assignment conserved away from {lean}`s` and {lean}`t`, with
+nonpositive excess at {lean}`t`, the path weights sum to the opposite of the excess at {lean}`t`. -/
 theorem sum_weight_paths_eq_neg_excessAt {s t : V}
     (hconserve : ∀ v, v ≠ s → v ≠ t → excessAt f v = 0) (ht : excessAt f t ≤ 0) :
     (D.paths.map WeightedWalk.weight).sum = -excessAt f t := by
@@ -464,7 +468,7 @@ section Flow
 
 variable {cap : Assignment Q K} {s t : V}
 
-/-- Every path of a decomposition of an ordinary `s`–`t` flow starts at `s`. -/
+/-- Every path of a decomposition of an ordinary {lean}`s`–{lean}`t` flow starts at {lean}`s`. -/
 theorem source_eq_of_mem_paths [Preorder K] {f : Flow cap s t} (D : PathCycleDecomposition f.toFun)
     {p : WeightedWalk Q K} (hp : p ∈ D.paths) : p.source = s := by
   by_contra h
@@ -474,7 +478,7 @@ theorem source_eq_of_mem_paths [Preorder K] {f : Flow cap s t} (D : PathCycleDec
     exact f.excessAt_sink_nonneg
   · exact (f.conserve _ h ht).ge
 
-/-- Every path of a decomposition of an ordinary `s`–`t` flow ends at `t`. -/
+/-- Every path of a decomposition of an ordinary {lean}`s`–{lean}`t` flow ends at {lean}`t`. -/
 theorem target_eq_of_mem_paths [Preorder K] {f : Flow cap s t}
     (D : PathCycleDecomposition f.toFun) {p : WeightedWalk Q K} (hp : p ∈ D.paths) :
     p.target = t := by
@@ -485,8 +489,8 @@ theorem target_eq_of_mem_paths [Preorder K] {f : Flow cap s t}
     exact lt_asymm (D.excessAt_source_neg p hp) (h ▸ D.excessAt_target_pos p hp)
   exact (D.excessAt_target_pos p hp).ne' (f.conserve _ hs ht)
 
-/-- Every path of a decomposition of an ordinary `s`–`t` flow is the weighted version of an
-`s`–`t` path. -/
+/-- Every path of a decomposition of an ordinary {lean}`s`–{lean}`t` flow is the weighted version of
+an {lean}`s`–{lean}`t` path. -/
 theorem exists_isPath_walkAssignment_eq_assignment [Preorder K] {f : Flow cap s t}
     (D : PathCycleDecomposition f.toFun) {p : WeightedWalk Q K} (hp : p ∈ D.paths) :
     ∃ q : ArrowWalk Q s t, q.IsPath ∧ walkAssignment q p.weight = p.assignment ∧
@@ -496,7 +500,8 @@ theorem exists_isPath_walkAssignment_eq_assignment [Preorder K] {f : Flow cap s 
   obtain rfl : y = t := D.target_eq_of_mem_paths hp
   exact ⟨w, D.isPath_walk _ hp, (WeightedWalk.assignment_def ⟨_, _, w, q⟩).symm, rfl⟩
 
-/-- The path weights of a decomposition of an ordinary `s`–`t` flow add up to its value. -/
+/-- The path weights of a decomposition of an ordinary {lean}`s`–{lean}`t` flow add up to its value.
+-/
 theorem sum_weight_paths_eq_val [Preorder K] {f : Flow cap s t}
     (D : PathCycleDecomposition f.toFun) : (D.paths.map WeightedWalk.weight).sum = f.val := by
   classical
@@ -508,8 +513,8 @@ theorem sum_weight_paths_eq_val [Preorder K] {f : Flow cap s t}
   rw [f.val_def]
   simpa [hs, ht] using (D.excessAt_eq_sum_sub_sum t).symm
 
-/-- The path components of a decomposition of an ordinary `s`–`t` flow carry at most the value of
-the flow on every arrow. -/
+/-- The path components of a decomposition of an ordinary {lean}`s`–{lean}`t` flow carry at most the
+value of the flow on every arrow. -/
 theorem pathAssignment_apply_le_val [PartialOrder K] [IsOrderedAddMonoid K] {f : Flow cap s t}
     (D : PathCycleDecomposition f.toFun) {x y : V} (e : Q x y) : D.pathAssignment e ≤ f.val := by
   rw [← D.sum_weight_paths_eq_val, pathAssignment_def]
@@ -524,8 +529,8 @@ section LinearOrder
 variable [LinearOrder K] [IsOrderedAddMonoid K] {f : Assignment Q K}
   (D : PathCycleDecomposition f)
 
-/-- **Supply identity.** The total weight of the paths starting at `v` is the negative part of the
-excess at `v`: minus the excess at a supply vertex, and zero elsewhere. -/
+/-- *Supply identity.* The total weight of the paths starting at {lean}`v` is the negative part of
+the excess at {lean}`v`: minus the excess at a supply vertex, and zero elsewhere. -/
 theorem sum_weight_filter_source_eq_negPart [DecidableEq V] (v : V) :
     ((D.paths.filter fun p ↦ p.source = v).map WeightedWalk.weight).sum = (excessAt f v)⁻ := by
   rcases le_total 0 (excessAt f v) with hv | hv
@@ -538,8 +543,8 @@ theorem sum_weight_filter_source_eq_negPart [DecidableEq V] (v : V) :
     simp
 
 omit [IsOrderedAddMonoid K] in
-/-- **Demand identity.** The total weight of the paths ending at `v` is the positive part of the
-excess at `v`: the excess at a demand vertex, and zero elsewhere. -/
+/-- *Demand identity.* The total weight of the paths ending at {lean}`v` is the positive part of the
+excess at {lean}`v`: the excess at a demand vertex, and zero elsewhere. -/
 theorem sum_weight_filter_target_eq_posPart [DecidableEq V] (v : V) :
     ((D.paths.filter fun p ↦ p.target = v).map WeightedWalk.weight).sum = (excessAt f v)⁺ := by
   rcases le_total (excessAt f v) 0 with hv | hv
@@ -608,17 +613,17 @@ private def PathCycleDecomposition.consPath {g : Assignment Q K} (D : PathCycleD
     conv_rhs => rw [← D.sum_paths_add_sum_cycles]
     abel
 
-/-- The induction motive of `exists_pathCycleDecomposition`: `f` has a path–cycle decomposition
-whose weights all lie in `H` and which has at most as many components as `f` has positive
-arrows. -/
+/-- The induction motive of {forward}`exists_pathCycleDecomposition`: {lean}`f` has a path–cycle
+decomposition whose weights all lie in {lean}`H` and which has at most as many components as
+{lean}`f` has positive arrows. -/
 private def HasBoundedDecomposition (H : AddSubgroup K) (f : Assignment Q K) : Prop :=
   ∃ D : PathCycleDecomposition f, (∀ p ∈ D.paths, p.weight ∈ H) ∧
     (∀ c ∈ D.cycles, c.weight ∈ H) ∧
     D.paths.length + D.cycles.length ≤ #{a : Σ x y, Q x y | 0 < f a.2.2}
 
 /-- Peeling off a walk of positive arrows weighted by its bottleneck leaves a nonnegative
-assignment with values in `H` and fewer positive arrows, which is decomposed by the induction
-hypothesis `ih`. -/
+assignment with values in {lean}`H` and fewer positive arrows, which is decomposed by the induction
+hypothesis {lean}`ih`. -/
 private theorem hasBoundedDecomposition_sub_walkAssignment (H : AddSubgroup K) (hf : 0 ≤ f)
     (hH : ∀ ⦃x y : V⦄ (e : Q x y), f e ∈ H)
     (ih : ∀ g : Assignment Q K, 0 ≤ g → (∀ ⦃x y : V⦄ (e : Q x y), g e ∈ H) →
@@ -643,9 +648,9 @@ private theorem hasBoundedDecomposition_of_forall_nonpos (H : AddSubgroup K) (hf
   exact ⟨⟨[], [], by simp, by simp, by simp, by simp, by simp, by simp, by simp⟩,
     by simp, by simp, by simp⟩
 
-/-- **Bounded decomposition through a positive cycle.** A nonnegative `H`-valued assignment `f` that
-has a cycle of positive arrows has a bounded decomposition, provided every nonnegative `H`-valued
-assignment with fewer positive arrows has one (`ih`). -/
+/-- *Bounded decomposition through a positive cycle.* A nonnegative {lean}`H`-valued assignment
+{lean}`f` that has a cycle of positive arrows has a bounded decomposition, provided every
+nonnegative {lean}`H`-valued assignment with fewer positive arrows has one ({lean}`ih`). -/
 private theorem hasBoundedDecomposition_of_transGen (H : AddSubgroup K) (hf : 0 ≤ f)
     (hH : ∀ ⦃x y : V⦄ (e : Q x y), f e ∈ H)
     (ih : ∀ g : Assignment Q K, 0 ≤ g → (∀ ⦃x y : V⦄ (e : Q x y), g e ∈ H) →
@@ -694,11 +699,11 @@ private theorem hasBoundedDecomposition (H : AddSubgroup K) (hf : 0 ≤ f)
     simp only [PathCycleDecomposition.consPath, List.length_cons]
     omega
 
-/-- **Path–cycle decomposition.** Every nonnegative arrow assignment `f` on a finite arrow family
-is a sum of positively weighted directed paths, each from a vertex of negative excess to a vertex
-of positive excess, and positively weighted directed cycles. The number of components is at most
-the number of arrows on which `f` is positive, and if the values of `f` lie in an additive subgroup
-`H`, then so do all weights. -/
+/-- *Path–cycle decomposition.* Every nonnegative arrow assignment {lean}`f` on a finite arrow
+family is a sum of positively weighted directed paths, each from a vertex of negative excess to a
+vertex of positive excess, and positively weighted directed cycles. The number of components is at
+most the number of arrows on which {lean}`f` is positive, and if the values of {lean}`f` lie in an
+additive subgroup {lean}`H`, then so do all weights. -/
 theorem exists_pathCycleDecomposition (H : AddSubgroup K) (hf : 0 ≤ f)
     (hH : ∀ ⦃x y : V⦄ (e : Q x y), f e ∈ H) :
     ∃ D : PathCycleDecomposition f, (∀ p ∈ D.paths, p.weight ∈ H) ∧
@@ -714,9 +719,9 @@ theorem nonempty_pathCycleDecomposition (hf : 0 ≤ f) : Nonempty (PathCycleDeco
 
 end Existence
 
-/-- A nonnegative assignment conserved away from `s` and `t`, with negative excess at `t`,
-decomposes into paths from `t` to `s` and cycles. The path family is nonempty, and its total
-weight is the opposite of the excess at `t`. -/
+/-- A nonnegative assignment conserved away from {lean}`s` and {lean}`t`, with negative excess at
+{lean}`t`, decomposes into paths from {lean}`t` to {lean}`s` and cycles. The path family is
+nonempty, and its total weight is the opposite of the excess at {lean}`t`. -/
 theorem Assignment.exists_pathCycleDecomposition_of_excessAt_neg [LinearOrder K]
     [IsOrderedAddMonoid K] (f : Assignment Q K) (hf : 0 ≤ f) {s t : V}
     (hconserve : ∀ v, v ≠ s → v ≠ t → excessAt f v = 0) (ht : excessAt f t < 0) :
@@ -728,9 +733,9 @@ theorem Assignment.exists_pathCycleDecomposition_of_excessAt_neg [LinearOrder K]
     D.source_eq_and_target_eq_of_mem_paths hconserve ht.le,
     D.sum_weight_paths_eq_neg_excessAt hconserve ht.le⟩
 
-/-- A nonnegative bounded `s`–`t` assignment of negative value decomposes into paths from `t` to
-`s` and cycles. The path family is nonempty, and its total weight is the opposite of the original
-value. -/
+/-- A nonnegative bounded {lean}`s`–{lean}`t` assignment of negative value decomposes into paths
+from {lean}`t` to {lean}`s` and cycles. The path family is nonempty, and its total weight is the
+opposite of the original value. -/
 theorem BoundedFlow.exists_pathCycleDecomposition_of_val_neg [LinearOrder K]
     [IsOrderedAddMonoid K] {cap : Assignment Q K} {s t : V} (f : BoundedFlow 0 cap s t)
     (hf : f.val < 0) :
@@ -795,9 +800,9 @@ theorem pairwise_disjoint_arrows (hf : ∀ ⦃x y : V⦄ (e : Q x y), f e ≤ 1)
 
 end PathCycleDecomposition
 
-/-- An integer `s`–`t` flow carrying at most one unit on every arrow carries as many directed
-`s`–`t` paths as its value, no two of which traverse a common arrow: every arrow of these paths
-carries one unit of the flow. -/
+/-- An integer {lean}`s`–{lean}`t` flow carrying at most one unit on every arrow carries as many
+directed {lean}`s`–{lean}`t` paths as its value, no two of which traverse a common arrow: every
+arrow of these paths carries one unit of the flow. -/
 theorem Flow.exists_paths_card_eq_val {cap : Assignment Q ℤ} {s t : V}
     (f : Flow cap s t) (hf : ∀ ⦃x y : V⦄ (e : Q x y), f.toFun e ≤ 1) :
     ∃ (k : ℕ) (P : Fin k → ArrowWalk Q s t), (k : ℤ) = f.val ∧ (∀ i, (P i).IsPath) ∧
@@ -840,10 +845,10 @@ theorem PathCycleDecomposition.exists_paths_sum_walkAssignment_eq {cap : Assignm
           simp [← hWa, walkAssignment_apply, Int.toNat_of_nonneg (hpos i).le, mul_comm]
       _ = D.pathAssignment := by rw [D.pathAssignment_def, ← Fin.sum_univ_fun_getElem]
 
-/-- An integer `s`–`t` flow carries a family of directed `s`–`t` paths, repetitions allowed, with
-as many members as its value: the members, each weighted by one, add up to at most the flow on every
-arrow. In particular every vertex `v ≠ s` lies on at most as many members as the total value
-entering `v`. -/
+/-- An integer {lean}`s`–{lean}`t` flow carries a family of directed {lean}`s`–{lean}`t` paths,
+repetitions allowed, with as many members as its value: the members, each weighted by one, add up to
+at most the flow on every arrow. In particular every vertex $`v \ne s` lies on at most as many
+members as the total value entering $`v`. -/
 theorem Flow.exists_paths_card_eq_val_card_filter_le [DecidableEq V] {cap : Assignment Q ℤ}
     {s t : V} (f : Flow cap s t) :
     ∃ (k : ℕ) (P : Fin k → ArrowWalk Q s t), (k : ℤ) = f.val ∧ (∀ i, (P i).IsPath) ∧

@@ -8,54 +8,63 @@ module
 public import Mathlib.Combinatorics.Quiver.Cast
 public import Mathlib.Combinatorics.Quiver.Path.Vertices
 public import Mathlib.Combinatorics.Quiver.Subquiver
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Prefunctors on paths, on vertices and on total arrows
 
 When two prefunctors agree on vertices, the endpoints of their images of an arrow need only
-be propositionally equal. `Prefunctor.hext` lets us compare those images by heterogeneous
+be propositionally equal. {forward}`Prefunctor.hext` lets us compare those images by heterogeneous
 equality without writing endpoint casts. Applied to a composite and the identity, it shows
 that a prefunctor that undoes another on vertices and arrows also undoes it on paths.
 
-We also describe how `Prefunctor.mapPath` acts on lengths and vertex lists, and define
-`Prefunctor.mapTotal` on the total space of arrows `Quiver.Total` for use in stating continuity
-of functors.
+We also describe how {name}`Prefunctor.mapPath` acts on lengths and vertex lists, and define
+{forward}`Prefunctor.mapTotal` on the total space of arrows {name}`Quiver.Total` for use in stating
+continuity of functors.
 
 ## Main results
 
-* `Quiver.Path.vertices_cast`, `Quiver.Path.length_cast`: casting the endpoints of a path does not
-  change its vertex list or its length.
-* `Quiver.Hom.toPath_heq_iff`: singleton paths preserve and reflect heterogeneous equality of arrows
-  with equal endpoints.
-* `Prefunctor.hext`: two prefunctors agreeing on vertices and heterogeneously on arrows are
+* {forward}`Quiver.Path.vertices_cast`, {forward}`Quiver.Path.length_cast`: casting the endpoints of
+  a path does not change its vertex list or its length.
+* {forward}`Quiver.Hom.toPath_heq_iff`: singleton paths preserve and reflect heterogeneous equality
+  of arrows with equal endpoints.
+* {forward}`Prefunctor.hext`: two prefunctors agreeing on vertices and heterogeneously on arrows are
   equal.
-* `Prefunctor.mapPath_heq_self`: a prefunctor fixing vertices and arrows fixes every path up to
-  heterogeneous equality.
-* `Prefunctor.length_mapPath`: pushing a path along a prefunctor preserves its length.
-* `Prefunctor.vertices_mapPath`: the vertices of the pushed path are the images of the vertices of
-  the original path.
-* `Prefunctor.obj_bijective_of_comp_eq_id`: mutually inverse prefunctors are bijective on vertices.
-* `Prefunctor.comp_comp_comp_eq_id`: composing two one-sided inverse pairs of prefunctors gives a
-  one-sided inverse pair.
-* `Prefunctor.cast_mapPath_eq_of_eq`: equal prefunctors have equal path maps after casting the
-  endpoints.
-* `Prefunctor.cast_mapPath_mapPath`: a prefunctor that undoes another on vertices and arrows
-  undoes it on paths.
-* `Prefunctor.map_congr_heq`: a prefunctor preserves heterogeneous equality of arrows with
+* {forward}`Prefunctor.mapPath_heq_self`: a prefunctor fixing vertices and arrows fixes every path
+  up to heterogeneous equality.
+* {forward}`Prefunctor.length_mapPath`: pushing a path along a prefunctor preserves its length.
+* {forward}`Prefunctor.vertices_mapPath`: the vertices of the pushed path are the images of the
+  vertices of the original path.
+* {forward}`Prefunctor.obj_bijective_of_comp_eq_id`: mutually inverse prefunctors are bijective on
+  vertices.
+* {forward}`Prefunctor.comp_comp_comp_eq_id`: composing two one-sided inverse pairs of prefunctors
+  gives a one-sided inverse pair.
+* {forward}`Prefunctor.cast_mapPath_eq_of_eq`: equal prefunctors have equal path maps after casting
+  the endpoints.
+* {forward}`Prefunctor.cast_mapPath_mapPath`: a prefunctor that undoes another on vertices and
+  arrows undoes it on paths.
+* {forward}`Prefunctor.map_congr_heq`: a prefunctor preserves heterogeneous equality of arrows with
   equal endpoints.
-* `Prefunctor.mapTotal`: the map induced by a prefunctor on total spaces of arrows, with its
-  identity and composition laws `Prefunctor.mapTotal_id` and `Prefunctor.mapTotal_comp`.
+* {forward}`Prefunctor.mapTotal`: the map induced by a prefunctor on total spaces of arrows, with
+  its identity and composition laws {forward}`Prefunctor.mapTotal_id` and
+  {forward}`Prefunctor.mapTotal_comp`.
 
 ## References
 
-`TauCeti.PathAlgebra.mapAlgEquiv` uses `Prefunctor.obj_bijective_of_comp_eq_id` to supply the
-vertex bijections required by `TauCeti.PathAlgebra.mapAlgHom`. The composition law for
-`TauCeti.PathAlgebra.mapAlgEquiv` uses
-`Prefunctor.comp_comp_comp_eq_id`. Transport of zigzag relations in
-`TauCeti/RepresentationTheory/Quiver/Zigzag/Isomorphism.lean` uses `Prefunctor.length_mapPath`.
+{name (scope := "TauCeti.RepresentationTheory.Quiver.PathAlgebra.Map")}`TauCeti.PathAlgebra.mapAlgEquiv`
+uses {forward}`Prefunctor.obj_bijective_of_comp_eq_id` to supply the vertex bijections required by
+{name (scope := "TauCeti.RepresentationTheory.Quiver.PathAlgebra.Map")}`TauCeti.PathAlgebra.mapAlgHom`.
+The composition law for
+{name (scope := "TauCeti.RepresentationTheory.Quiver.PathAlgebra.Map")}`TauCeti.PathAlgebra.mapAlgEquiv`
+uses {forward}`Prefunctor.comp_comp_comp_eq_id`. Transport of zigzag relations in
+{module -checked}`TauCeti.RepresentationTheory.Quiver.Zigzag.Isomorphism` uses
+{forward}`Prefunctor.length_mapPath`.
 
-`Prefunctor.cast_mapPath_mapPath` gives the inverse laws for path transport along isomorphisms of
-bounded networks in `TauCeti/Combinatorics/Network/Isomorphism/Basic.lean`.
+{forward}`Prefunctor.cast_mapPath_mapPath` gives the inverse laws for path transport along
+isomorphisms of bounded networks in
+{module -checked}`TauCeti.Combinatorics.Network.Isomorphism.Basic`.
 -/
 
 public section
@@ -116,7 +125,7 @@ theorem mapPath_heq_self (φ : Q ⥤q Q)
   obtain rfl : φ = 𝟭q Q := hext hobj hmap
   exact heq_of_eq (mapPath_id p)
 
-/-- **Pushing a path along a prefunctor preserves its length**: the image path traverses the image
+/-- *Pushing a path along a prefunctor preserves its length*: the image path traverses the image
 of each arrow of the original, in order. -/
 @[simp]
 theorem length_mapPath (φ : Q ⥤q R) {a b : Q} (p : Quiver.Path a b) :
@@ -133,14 +142,14 @@ theorem vertices_mapPath (φ : Q ⥤q R) {a b : Q} (p : Quiver.Path a b) :
   | nil => rfl
   | cons p e ih => simp [ih]
 
-/-- **Mutually inverse prefunctors are bijective on vertices.** -/
+/-- *Mutually inverse prefunctors are bijective on vertices.* -/
 theorem obj_bijective_of_comp_eq_id (φ : Q ⥤q R) (ψ : R ⥤q Q)
     (hφψ : φ.comp ψ = 𝟭q Q) (hψφ : ψ.comp φ = 𝟭q R) :
     Function.Bijective φ.obj :=
   Function.bijective_iff_has_inverse.mpr ⟨ψ.obj, congr_obj hφψ, congr_obj hψφ⟩
 
-/-- If `φ` followed by `ψ` and `φ'` followed by `ψ'` are identities, then so is
-`φ ⋙q φ'` followed by `ψ' ⋙q ψ`. -/
+/-- If {lean}`φ` followed by {lean}`ψ` and {lean}`φ'` followed by {lean}`ψ'` are identities, then so
+is {lean}`φ ⋙q φ'` followed by {lean}`ψ' ⋙q ψ`. -/
 theorem comp_comp_comp_eq_id (φ : Q ⥤q R) (ψ : R ⥤q Q) (φ' : R ⥤q S)
     (ψ' : S ⥤q R) (hφψ : φ.comp ψ = 𝟭q Q) (hφψ' : φ'.comp ψ' = 𝟭q R) :
     (φ.comp φ').comp (ψ'.comp ψ) = 𝟭q Q := by
@@ -153,8 +162,9 @@ theorem cast_mapPath_eq_of_eq {φ ψ : Q ⥤q R} (h : φ = ψ)
   subst ψ
   rfl
 
-/-- **A prefunctor that undoes another on vertices and arrows undoes it on paths**: pushing a path
-along `φ` and then `ψ` returns the original path once its endpoints are transported back. -/
+/-- *A prefunctor that undoes another on vertices and arrows undoes it on paths*: pushing a path
+along {lean}`φ` and then {lean}`ψ` returns the original path once its endpoints are transported
+back. -/
 theorem cast_mapPath_mapPath (φ : Q ⥤q R) (ψ : R ⥤q Q)
     (hobj : ∀ a, ψ.obj (φ.obj a) = a)
     (hmap : ∀ {a b} (e : a ⟶ b), (ψ.map (φ.map e)).cast (hobj a) (hobj b) = e)
@@ -173,8 +183,8 @@ theorem map_congr_heq (φ : Q ⥤q R) {a b a' b' : Q} (ha : a = a') (hb : b = b'
 
 /-! ### Total spaces of arrows -/
 
-/-- The map on total spaces of arrows induced by a prefunctor, sending `f : a ⟶ b` to
-`φ.map f : φ.obj a ⟶ φ.obj b`. -/
+/-- The map on total spaces of arrows induced by a prefunctor, sending $`f : a \longrightarrow b` to
+$`\varphi(f) : \varphi(a) \longrightarrow \varphi(b)`. -/
 @[expose] def mapTotal (φ : Q ⥤q R) (f : Quiver.Total Q) : Quiver.Total R :=
   ⟨φ.obj f.left, φ.obj f.right, φ.map f.hom⟩
 

@@ -9,6 +9,8 @@ public import TauCeti.Combinatorics.Network.Walk
 import Mathlib.Data.Fintype.EquivFin
 import Mathlib.Data.Nat.Find
 
+set_option doc.verso true
+
 /-!
 # Longest directed trails
 

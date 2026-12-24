@@ -8,25 +8,31 @@ module
 public import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
 import Mathlib.Algebra.Order.Chebyshev
 import TauCeti.Combinatorics.SimpleGraph.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The adjacency matrix and the degrees of neighbours
 
-Let `G` be a finite simple graph with adjacency matrix `A`, and write `d(u)` for the degree of a
-vertex `u`. For every vector `x` over a linearly ordered semiring,
-`‖A x‖² ≤ ∑_v x_v² ∑_{u ∼ v} d(u)`: the norm of `A x` is controlled by the degree sums over the
-neighbourhoods. This is the common first step of the upper bounds on the largest adjacency
-eigenvalue of Nosal (`SimpleGraph.CliqueFree.largestEigenvalue_le_sqrt`) and of Hong
-(`SimpleGraph.Connected.largestEigenvalue_le_hong`), which bound the sums `∑_{u ∼ v} d(u)`.
+Let $`G` be a finite simple graph with adjacency matrix $`A`, and write $`d(u)` for the degree of a
+vertex $`u`. For every vector $`x` over a linearly ordered semiring,
+$`\|A x\|^2 \le \sum_v x_v^2 \sum_{u \sim v} d(u)`: the norm of $`A x` is controlled by the degree
+sums over the neighbourhoods. This is the common first step of the upper bounds on the largest
+adjacency eigenvalue of Nosal
+({name (scope := "TauCeti.Combinatorics.SimpleGraph.AdjMatrix.TriangleFree")}`SimpleGraph.CliqueFree.largestEigenvalue_le_sqrt`)
+and of Hong
+({name (scope := "TauCeti.Combinatorics.SimpleGraph.AdjMatrix.Hong")}`SimpleGraph.Connected.largestEigenvalue_le_hong`),
+which bound the sums $`\sum_{u \sim v} d(u)`.
 
 ## Main statements
 
-* `SimpleGraph.adjMatrix_mulVec_dotProduct_adjMatrix_mulVec_le_sum_sq_mul_sum_degree`:
-  `‖A x‖² ≤ ∑_v x_v² ∑_{u ∼ v} d(u)`.
+* {forward}`SimpleGraph.adjMatrix_mulVec_dotProduct_adjMatrix_mulVec_le_sum_sq_mul_sum_degree`:
+  $`\|A x\|^2 \le \sum_v x_v^2 \sum_{u \sim v} d(u)`.
 
 ## References
 
-* Z. Stanić, *Inequalities for Graph Eigenvalues*, LMS Lecture Note Series 423, Cambridge
+* Z. Stanić, _Inequalities for Graph Eigenvalues_, LMS Lecture Note Series 423, Cambridge
   University Press (2015), proofs of Corollary 2.22, p. 45, and Theorem 2.38, p. 55.
 -/
 
@@ -39,8 +45,9 @@ namespace SimpleGraph
 
 variable {V : Type*} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj]
 
-/-- For every vector `x` over a linearly ordered semiring, the adjacency matrix `A` of a finite
-simple graph satisfies `‖A x‖² ≤ ∑_v x_v² ∑_{u ∼ v} d(u)`, where `d(u)` is the degree of `u`. -/
+/-- For every vector {lean}`x` over a linearly ordered semiring, the adjacency matrix $`A` of a
+finite simple graph satisfies $`\|A x\|^2 \le \sum_v x_v^2 \sum_{u \sim v} d(u)`, where $`d(u)` is
+the degree of $`u`. -/
 theorem adjMatrix_mulVec_dotProduct_adjMatrix_mulVec_le_sum_sq_mul_sum_degree {R : Type*}
     [Semiring R] [LinearOrder R] [IsStrictOrderedRing R] [ExistsAddOfLE R] (x : V → R) :
     (G.adjMatrix R *ᵥ x) ⬝ᵥ (G.adjMatrix R *ᵥ x) ≤

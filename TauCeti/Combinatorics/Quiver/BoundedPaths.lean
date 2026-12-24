@@ -9,13 +9,16 @@ public import Mathlib.Basic.Finite.Sigma
 public import Mathlib.Basic.Finite.Sum
 public import Mathlib.Combinatorics.Quiver.Path
 public import Mathlib.Data.Set.Finite.Range
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finitely many paths of bounded length
 
 A quiver with finitely many arrows into each vertex has only finitely many paths of length at most
-`n` between any two vertices: read backwards from its target, such a path is a sequence of at most
-`n` arrows, each chosen among the finitely many arrows into the vertex reached so far. When the
+$`n` between any two vertices: read backwards from its target, such a path is a sequence of at most
+$`n` arrows, each chosen among the finitely many arrows into the vertex reached so far. When the
 vertex set is finite as well, the paths of bounded length form a finite subset of the total path
 space. No acyclicity is involved: the bound on the length is what makes the count finite. In an
 acyclic finite quiver such a bound holds automatically, while for a bound quiver algebra the
@@ -23,10 +26,12 @@ bounded count is what its finite dimensionality rests on.
 
 ## Main results
 
-* `TauCeti.Quiver.finite_boundedPaths`: `Quiver.Path.BoundedPaths a b n`, the paths from `a` to `b`
-  of length at most `n`, is a finite type when every vertex has finitely many incoming arrows.
-* `TauCeti.Quiver.finite_setOf_length_le` and `TauCeti.Quiver.finite_setOf_length_lt`: the paths of
-  bounded length form a finite set of the total path space `Σ a b, Quiver.Path a b`.
+* {forward}`TauCeti.Quiver.finite_boundedPaths`: {name}`Quiver.Path.BoundedPaths` $`a` $`b` $`n`,
+  the paths from $`a` to $`b` of length at most $`n`, is a finite type when every vertex has
+  finitely many incoming arrows.
+* {forward}`TauCeti.Quiver.finite_setOf_length_le` and
+  {forward}`TauCeti.Quiver.finite_setOf_length_lt`: the paths of bounded length form a finite set of
+  the total path space the sigma type over $`a` and $`b` of {name}`Quiver.Path` from $`a` to $`b`.
 -/
 
 public section
@@ -39,9 +44,9 @@ namespace Quiver
 
 variable {V : Type u} [_root_.Quiver.{v} V]
 
-/-- **Paths of bounded length are finite** when every vertex has finitely many incoming arrows:
-for each `n`, there are only finitely many paths from `a` to `b` of length at most `n`. The vertex
-set itself may be infinite. -/
+/-- *Paths of bounded length are finite* when every vertex has finitely many incoming arrows: for
+each {lean}`n`, there are only finitely many paths from {lean}`a` to {lean}`b` of length at most
+{lean}`n`. The vertex set itself may be infinite. -/
 theorem finite_boundedPaths [∀ b : V, Finite (Σ c : V, c ⟶ b)] (n : ℕ) (a b : V) :
     Finite (_root_.Quiver.Path.BoundedPaths a b n) := by
   induction n generalizing b with
@@ -55,7 +60,7 @@ theorem finite_boundedPaths [∀ b : V, Finite (Σ c : V, c ⟶ b)] (n : ℕ) (a
     · exact ⟨.inl ⟨.nil, le_rfl⟩, rfl⟩
     · exact ⟨.inr ⟨⟨_, e⟩, p, Nat.le_of_succ_le_succ hp⟩, rfl⟩
 
-/-- **The paths of length at most `n` are a finite subset of the total path space.** -/
+/-- *The paths of length at most {lean}`n` are a finite subset of the total path space.* -/
 theorem finite_setOf_length_le [Finite V] [∀ a b : V, Finite (a ⟶ b)] (n : ℕ) :
     {x : Σ a b : V, _root_.Quiver.Path a b | x.2.2.length ≤ n}.Finite := by
   have (a b : V) := finite_boundedPaths n a b
@@ -64,7 +69,7 @@ theorem finite_setOf_length_le [Finite V] [∀ a b : V, Finite (a ⟶ b)] (n : �
   rintro ⟨a, b, p⟩ hp
   exact ⟨⟨a, b, p, hp⟩, rfl⟩
 
-/-- **The paths of length less than `n` are a finite subset of the total path space.** -/
+/-- *The paths of length less than {lean}`n` are a finite subset of the total path space.* -/
 theorem finite_setOf_length_lt [Finite V] [∀ a b : V, Finite (a ⟶ b)] (n : ℕ) :
     {x : Σ a b : V, _root_.Quiver.Path a b | x.2.2.length < n}.Finite :=
   (finite_setOf_length_le n).subset fun _ hx => Nat.le_of_lt hx

@@ -11,6 +11,8 @@ import Mathlib.Data.Fin.VecNotation
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.NormNum
 
+set_option doc.verso true
+
 /-!
 # A directed counterexample to minimum-cut uncrossing
 
@@ -18,14 +20,15 @@ The non-crossing lemma for minimum cuts requires a symmetric cut function. This 
 four-vertex directed counterexample showing why that hypothesis is necessary. The nonzero
 capacities are
 
-* `0 → 1 : 1` and `0 → 3 : 3`;
-* `2 → 0 : 2` and `2 → 3 : 2`;
-* `3 → 0 : 2` and `3 → 1 : 2`.
+* $`0 \to 1 : 1` and $`0 \to 3 : 3`;
+* $`2 \to 0 : 2` and $`2 \to 3 : 2`;
+* $`3 \to 0 : 2` and $`3 \to 1 : 2`.
 
-The side `{0, 3}` is a minimum `0`–`1` cut. However, the unique minimum `0`–`3` side is
-`{0, 1}`, while the unique minimum `3`–`0` side is `{1, 3}`. Neither lies in `{0, 3}`, so the
-contained-side conclusion of `TauCeti.TerminalCut.IsMinimum.exists_isMinimum_subset` fails without
-symmetry.
+The side {lean}`({0, 3} : Finset (Fin 4))` is a minimum $`0`–$`1` cut. However, the unique minimum
+$`0`–$`3` side is {lean}`({0, 1} : Finset (Fin 4))`, while the unique minimum $`3`–$`0` side is
+{lean}`({1, 3} : Finset (Fin 4))`. Neither lies in {lean}`({0, 3} : Finset (Fin 4))`, so the
+contained-side conclusion of {name}`TauCeti.TerminalCut.IsMinimum.exists_isMinimum_subset` fails
+without symmetry.
 -/
 
 public section
@@ -98,7 +101,7 @@ private theorem cut_zero : cut {0} = 4 := by
   rw [cut, show ({0} : Finset (Fin 4))ᶜ = {1, 2, 3} by decide]
   norm_num [capacity, arrowSum_def]
 
-/-- The side `{0, 1}` has directed cut capacity three. -/
+/-- The side {lean}`({0, 1} : Finset (Fin 4))` has directed cut capacity three. -/
 @[simp]
 theorem cut_zero_one : cut {0, 1} = 3 := by
   rw [cut, show ({0, 1} : Finset (Fin 4))ᶜ = {2, 3} by decide]
@@ -108,7 +111,7 @@ private theorem cut_zero_two : cut {0, 2} = 6 := by
   rw [cut, show ({0, 2} : Finset (Fin 4))ᶜ = {1, 3} by decide]
   norm_num [capacity, arrowSum_def]
 
-/-- The side `{0, 3}` has directed cut capacity three. -/
+/-- The side {lean}`({0, 3} : Finset (Fin 4))` has directed cut capacity three. -/
 @[simp]
 theorem cut_zero_three : cut {0, 3} = 3 := by
   rw [cut, show ({0, 3} : Finset (Fin 4))ᶜ = {1, 2} by decide]
@@ -126,7 +129,7 @@ private theorem cut_three : cut {3} = 4 := by
   rw [cut, show ({3} : Finset (Fin 4))ᶜ = {0, 1, 2} by decide]
   norm_num [capacity, arrowSum_def]
 
-/-- The side `{1, 3}` has directed cut capacity two. -/
+/-- The side {lean}`({1, 3} : Finset (Fin 4))` has directed cut capacity two. -/
 @[simp]
 theorem cut_one_three : cut {1, 3} = 2 := by
   rw [cut, show ({1, 3} : Finset (Fin 4))ᶜ = {0, 2} by decide]
@@ -140,7 +143,8 @@ private theorem cut_one_two_three : cut {1, 2, 3} = 4 := by
   rw [cut, show ({1, 2, 3} : Finset (Fin 4))ᶜ = {0} by decide]
   norm_num [capacity, arrowSum_def]
 
-/-- The side `{0, 3}` is a minimum directed cut from `0` to `1`, of value three. -/
+/-- The side {lean}`({0, 3} : Finset (Fin 4))` is a minimum directed cut from $`0` to $`1`, of value
+three. -/
 theorem isMinimum_zero_one : IsMinimum cut {0} {1} {0, 3} := by
   rw [isMinimum_iff]
   refine ⟨by simp, fun S hS ↦ ?_⟩
@@ -150,7 +154,8 @@ theorem isMinimum_zero_one : IsMinimum cut {0} {1} {0, 3} := by
   · exact le_rfl
   · rw [cut_zero_three, cut_zero_two_three]
 
-/-- The unique minimum directed cut from `0` to `3` has side `{0, 1}` and value three. -/
+/-- The unique minimum directed cut from $`0` to $`3` has side {lean}`({0, 1} : Finset (Fin 4))` and
+value three. -/
 @[simp]
 theorem isMinimum_zero_three_iff {S : Finset (Fin 4)} :
     IsMinimum cut {0} {3} S ↔ S = {0, 1} := by
@@ -179,7 +184,8 @@ theorem isMinimum_zero_three_iff {S : Finset (Fin 4)} :
     · rw [cut_zero_one, cut_zero_two]; omega
     · rw [cut_zero_one, cut_zero_one_two]; omega
 
-/-- The unique minimum directed cut from `3` to `0` has side `{1, 3}` and value two. -/
+/-- The unique minimum directed cut from $`3` to $`0` has side {lean}`({1, 3} : Finset (Fin 4))` and
+value two. -/
 @[simp]
 theorem isMinimum_three_zero_iff {S : Finset (Fin 4)} :
     IsMinimum cut {3} {0} S ↔ S = {1, 3} := by
@@ -208,8 +214,9 @@ theorem isMinimum_three_zero_iff {S : Finset (Fin 4)} :
     · rw [cut_one_three, cut_two_three]; omega
     · rw [cut_one_three, cut_one_two_three]; omega
 
-/-- The contained-side conclusion of the minimum-cut non-crossing lemma fails for this directed
-cut function: neither orientation of a minimum `0`–`3` cut has a side contained in `{0, 3}`. -/
+/-- The contained-side conclusion of the minimum-cut non-crossing lemma fails for this directed cut
+function: neither orientation of a minimum $`0`–$`3` cut has a side contained in
+{lean}`({0, 3} : Finset (Fin 4))`. -/
 theorem not_exists_isMinimum_subset :
     ¬∃ S ⊆ ({0, 3} : Finset (Fin 4)),
       IsMinimum cut {0} {3} S ∨ IsMinimum cut {3} {0} S := by

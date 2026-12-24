@@ -8,6 +8,8 @@ module
 public import TauCeti.Combinatorics.Network.Excess
 public import Mathlib.Data.Fintype.BigOperators
 
+set_option doc.verso true
+
 /-!
 # Degrees of an arrow family
 
@@ -19,7 +21,7 @@ degrees at its vertex by one.
 The excess of a constant arrow assignment is the in-degree multiple of its value minus the
 out-degree multiple. This connects degree balance to conservation of the unused arrows of a walk.
 
-The conventions follow R. P. Stanley, *Topics in Algebraic Combinatorics*, draft of
+The conventions follow R. P. Stanley, _Topics in Algebraic Combinatorics_, draft of
 1 February 2013, Chapter 10, pp. 190–192.
 -/
 
@@ -37,10 +39,10 @@ section Degrees
 
 variable [Fintype V] [∀ x y, Fintype (Q x y)]
 
-/-- The number of arrows leaving `v`, counting parallel arrows separately and loops once. -/
+/-- The number of arrows leaving {lean}`v`, counting parallel arrows separately and loops once. -/
 def outDegree (v : V) : ℕ := Fintype.card (Σ w, Q v w)
 
-/-- The number of arrows entering `v`, counting parallel arrows separately and loops once. -/
+/-- The number of arrows entering {lean}`v`, counting parallel arrows separately and loops once. -/
 def inDegree (v : V) : ℕ := Fintype.card (Σ w, Q w v)
 
 /-- The out-degree counts the arrows with the given source. -/
@@ -49,14 +51,14 @@ theorem outDegree_def (v : V) : outDegree Q v = Fintype.card (Σ w, Q v w) := (r
 /-- The in-degree counts the arrows with the given target. -/
 theorem inDegree_def (v : V) : inDegree Q v = Fintype.card (Σ w, Q w v) := (rfl)
 
-/-- Counting all arrows with source `v` gives the out-degree. -/
+/-- Counting all arrows with source {lean}`v` gives the out-degree. -/
 @[simp]
 theorem card_filter_fst_eq_outDegree [DecidableEq V] (v : V) :
     (univ.filter (fun a : Σ x y, Q x y ↦ a.1 = v)).card = outDegree Q v := by
   rw [← Fintype.card_subtype, outDegree_def]
   exact Fintype.card_congr (Equiv.sigmaSubtype (β := fun x ↦ Σ y, Q x y) v)
 
-/-- Counting all arrows with target `v` gives the in-degree. -/
+/-- Counting all arrows with target {lean}`v` gives the in-degree. -/
 @[simp]
 theorem card_filter_snd_fst_eq_inDegree [DecidableEq V] (v : V) :
     (univ.filter (fun a : Σ x y, Q x y ↦ a.2.1 = v)).card = inDegree Q v := by
@@ -99,8 +101,8 @@ theorem outDegree_pos_iff (v : V) : 0 < outDegree Q v ↔ ∃ w, Nonempty (Q v w
 theorem inDegree_pos_iff (v : V) : 0 < inDegree Q v ↔ ∃ w, Nonempty (Q w v) := by
   simp only [inDegree_def, Fintype.card_pos_iff, nonempty_sigma]
 
-/-- Adjoining one loop at `a` increases the out-degree at `a` by one and leaves the other
-out-degrees unchanged. The right summand supplies precisely the new loop. -/
+/-- Adjoining one loop at {lean}`a` increases the out-degree at {lean}`a` by one and leaves the
+other out-degrees unchanged. The right summand supplies precisely the new loop. -/
 theorem outDegree_add_loop [DecidableEq V] (a v : V) :
     outDegree (fun x y ↦ Q x y ⊕ PLift (x = a ∧ y = a)) v =
       outDegree Q v + if v = a then 1 else 0 := by
@@ -113,7 +115,7 @@ theorem outDegree_add_loop [DecidableEq V] (a v : V) :
     simp
   · simp [hv]
 
-/-- Adjoining one loop at `a` increases the in-degree at `a` by one and leaves the other
+/-- Adjoining one loop at {lean}`a` increases the in-degree at {lean}`a` by one and leaves the other
 in-degrees unchanged. The right summand supplies precisely the new loop. -/
 theorem inDegree_add_loop [DecidableEq V] (a v : V) :
     inDegree (fun x y ↦ Q x y ⊕ PLift (x = a ∧ y = a)) v =

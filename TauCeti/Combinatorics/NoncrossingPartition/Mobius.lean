@@ -11,59 +11,70 @@ public import TauCeti.Combinatorics.NoncrossingPartition.Interval
 public import TauCeti.Combinatorics.NoncrossingPartition.Kreweras
 import Mathlib.Algebra.BigOperators.Fin
 import TauCeti.Algebra.BigOperators.Finset.Range
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Möbius function of the lattice of noncrossing partitions
 
-The free cumulants of a word are obtained from its block moments by Möbius inversion on the
-lattice `NC(s)` of noncrossing partitions, so the values of its Möbius function `μ` are the
-coefficients expressing cumulants through moments. This file computes the values `μ(0̂, π)`,
-identifies `μ(π, 1̂)` with `μ(0̂, Kπ)` using the Kreweras complement, and, factoring every interval
-`[σ, π]` over the parts of `π`, computes `μ(σ, π)` on all intervals of `NC(s)` for every finite
-set `s` of positions.
+The free cumulants of a word are obtained from its block moments by Möbius inversion on the lattice
+$`\operatorname{NC}(s)` of noncrossing partitions, so the values of its Möbius function $`\mu` are
+the coefficients expressing cumulants through moments. This file computes the values
+$`\mu(\hat{0}, \pi)`, identifies $`\mu(\pi, \hat{1})` with $`\mu(\hat{0}, K\pi)` using the Kreweras
+complement, and, factoring every interval $`[\sigma, \pi]` over the parts of $`\pi`, computes
+$`\mu(\sigma, \pi)` on all intervals of $`\operatorname{NC}(s)` for every finite set $`s` of
+positions.
 
-First, `μ(0̂, π)` is multiplicative: the lower interval `[0̂, π]` is the product of the lattices
-`NC(B)` over the parts `B` of `π`, and accordingly `μ(0̂, π) = ∏_{B ∈ π} μ_{NC(B)}(0̂, 1̂)`.
+First, $`\mu(\hat{0}, \pi)` is multiplicative: the lower interval $`[\hat{0}, \pi]` is the product
+of the lattices $`\operatorname{NC}(B)` over the parts $`B` of $`\pi`, and accordingly
+$`\mu(\hat{0}, \pi) = \prod_{B \in \pi} \mu_{\operatorname{NC}(B)}(\hat{0}, \hat{1})`.
 
-Second, on the noncrossing partitions of `n` positions, `μ(0̂, 1̂) = (-1)^(n-1) C_(n-1)`, with
-`C_k` the Catalan numbers. The proof applies Weisner's theorem to the atom joining the two first
-positions `m₁ < m₂`: the noncrossing partitions other than `1̂` whose join with this atom is `1̂`
-are exactly the partitions into the positions after `m₁` up to some position `y` and the remaining
-positions. Together with multiplicativity this gives the recurrence
-`μ_n = -∑_{0 < i < n} μ_i μ_(n-i)`, which is the recurrence of the signed Catalan numbers.
+Second, on the noncrossing partitions of $`n` positions,
+$`\mu(\hat{0}, \hat{1}) = (-1)^{n-1} C_{n-1}`, with $`C_k` the Catalan numbers. The proof applies
+Weisner's theorem to the atom joining the two first positions $`m_1 < m_2`: the noncrossing
+partitions other than $`\hat{1}` whose join with this atom is $`\hat{1}` are exactly the partitions
+into the positions after $`m_1` up to some position $`y` and the remaining positions. Together with
+multiplicativity this gives the recurrence $`\mu_n = -\sum_{0 < i < n} \mu_i \mu_{n-i}`, which is
+the recurrence of the signed Catalan numbers.
 
-Third, the Kreweras complement `K` reverses the order and maps the upper interval `[π, 1̂]` onto
-the lower interval `[0̂, K(π)]`, so `μ(π, 1̂) = μ(0̂, K(π))`. These are the coefficients of the
-formula expressing free cumulants through moments.
+Third, the Kreweras complement $`K` reverses the order and maps the upper interval $`[\pi, \hat{1}]`
+onto the lower interval $`[\hat{0}, K(\pi)]`, so $`\mu(\pi, \hat{1}) = \mu(\hat{0}, K(\pi))`. These
+are the coefficients of the formula expressing free cumulants through moments.
 
-Finally, every interval `[σ, π]` is the product over the parts `B` of `π` of the upper intervals
-`[σ|_B, 1_B]` of `NC(B)`, so `μ(σ, π) = ∏_{B ∈ π} μ_{NC(B)}(σ|_B, 1̂)`, and with the Kreweras
-complement on each `NC(B)` this gives a blockwise formula for all values of `μ`. The two directions
-of Möbius inversion on `NC(s)` are the general `IncidenceAlgebra.moebius_inversion_bot` and
-`IncidenceAlgebra.sum_Iic_sum_Iic_mu_mul`.
+Finally, every interval $`[\sigma, \pi]` is the product over the parts $`B` of $`\pi` of the upper
+intervals $`[\sigma|_B, 1_B]` of $`\operatorname{NC}(B)`, so
+$`\mu(\sigma, \pi) = \prod_{B \in \pi} \mu_{\operatorname{NC}(B)}(\sigma|_B, \hat{1})`, and with the
+Kreweras complement on each $`\operatorname{NC}(B)` this gives a blockwise formula for all values of
+$`\mu`. The two directions of Möbius inversion on $`\operatorname{NC}(s)` are the general
+{name}`IncidenceAlgebra.moebius_inversion_bot` and {name}`IncidenceAlgebra.sum_Iic_sum_Iic_mu_mul`.
 
 ## Main results
 
-* `TauCeti.NoncrossingPartition.mu_bot_eq_prod_mu` — `μ(0̂, π) = ∏_{B ∈ π} μ_{NC(B)}(0̂, 1̂)`.
-* `TauCeti.NoncrossingPartition.mu_bot_top` — `μ(0̂, 1̂) = (-1)^(|s|-1) C_(|s|-1)` on `NC(s)`, and
-  `TauCeti.NoncrossingPartition.mu_bot_top_fin` — `μ(0_n, 1_n) = (-1)^(n-1) C_(n-1)` on `NC(n)`.
-* `TauCeti.NoncrossingPartition.mu_top_eq_mu_bot_kreweras` — Kreweras duality of upper and
+* {forward}`TauCeti.NoncrossingPartition.mu_bot_eq_prod_mu` —
+  $`\mu(\hat{0}, \pi) = \prod_{B \in \pi} \mu_{\operatorname{NC}(B)}(\hat{0}, \hat{1})`.
+* {forward}`TauCeti.NoncrossingPartition.mu_bot_top` —
+  $`\mu(\hat{0}, \hat{1}) = (-1)^{|s|-1} C_{|s|-1}` on $`\operatorname{NC}(s)`, and
+  {forward}`TauCeti.NoncrossingPartition.mu_bot_top_fin` — $`\mu(0_n, 1_n) = (-1)^{n-1} C_{n-1}` on
+  $`\operatorname{NC}(n)`.
+* {forward}`TauCeti.NoncrossingPartition.mu_top_eq_mu_bot_kreweras` — Kreweras duality of upper and
   lower Möbius intervals.
-* `TauCeti.NoncrossingPartition.mu_bot_eq_prod` — the blockwise formula
-  `μ(0̂, π) = ∏_{B ∈ π} (-1)^(|B|-1) C_(|B|-1)`.
-* `TauCeti.NoncrossingPartition.mu_top_eq_prod_kreweras` —
-  `μ(π, 1̂) = ∏_{B ∈ K(π)} (-1)^(|B|-1) C_(|B|-1)`, with `K` the Kreweras complement.
-* `TauCeti.NoncrossingPartition.mu_eq_prod_mu_restrict` — for `σ ≤ π`,
-  `μ(σ, π) = ∏_{B ∈ π} μ_{NC(B)}(σ|_B, 1̂)`.
-* `TauCeti.NoncrossingPartition.mu_eq_prod_prod_kreweras` — for `σ ≤ π`,
-  `μ(σ, π) = ∏_{B ∈ π} ∏_{C ∈ K_B(σ|_B)} (-1)^(|C|-1) C_(|C|-1)`.
+* {forward}`TauCeti.NoncrossingPartition.mu_bot_eq_prod` — the blockwise formula
+  $`\mu(\hat{0}, \pi) = \prod_{B \in \pi} (-1)^{|B|-1} C_{|B|-1}`.
+* {forward}`TauCeti.NoncrossingPartition.mu_top_eq_prod_kreweras` —
+  $`\mu(\pi, \hat{1}) = \prod_{B \in K(\pi)} (-1)^{|B|-1} C_{|B|-1}`, with $`K` the Kreweras
+  complement.
+* {forward}`TauCeti.NoncrossingPartition.mu_eq_prod_mu_restrict` — for $`\sigma \le \pi`,
+  $`\mu(\sigma, \pi) = \prod_{B \in \pi} \mu_{\operatorname{NC}(B)}(\sigma|_B, \hat{1})`.
+* {forward}`TauCeti.NoncrossingPartition.mu_eq_prod_prod_kreweras` — for $`\sigma \le \pi`,
+  $`\mu(\sigma, \pi) = \prod_{B \in \pi} \prod_{C \in K_B(\sigma|_B)} (-1)^{|C|-1} C_{|C|-1}`.
 
 ## References
 
-* A. Nica, R. Speicher, *Lectures on the Combinatorics of Free Probability*, Lectures 9 and 10
+* A. Nica, R. Speicher, _Lectures on the Combinatorics of Free Probability_, Lectures 9 and 10
   (Proposition 10.15).
-* G. Kreweras, *Sur les partitions non croisées d'un cycle*, Discrete Math. 1 (1972), 333–350.
-* L. Weisner, *Abstract theory of inversion of finite series*, Trans. Amer. Math. Soc. 38 (1935),
+* G. Kreweras, _Sur les partitions non croisées d'un cycle_, Discrete Math. 1 (1972), 333–350.
+* L. Weisner, _Abstract theory of inversion of finite series_, Trans. Amer. Math. Soc. 38 (1935),
   474–484.
 -/
 
@@ -79,9 +90,11 @@ section CommRing
 
 variable [CommRing 𝕜]
 
-/-- *Multiplicativity of the Möbius function* of `NC(s)`: for `σ ≤ π`, `μ(σ, π)` is the product
-over the parts `B` of `π` of the values `μ(σ|_B, 1̂)` on the lattices `NC(B)`. This reflects the
-factorisation `[σ, π] ≅ ∏_{B ∈ π} [σ|_B, 1_B]` (`TauCeti.NoncrossingPartition.iccOrderIso`). -/
+/-- _Multiplicativity of the Möbius function_ of $`\operatorname{NC}(s)`: for $`\sigma \le \pi`,
+$`\mu(\sigma, \pi)` is the product over the parts $`B` of {lean}`π` of the values
+$`\mu(\sigma|_B, \hat{1})` on the lattices $`\operatorname{NC}(B)`. This reflects the factorisation
+$`[\sigma, \pi] \cong \prod_{B \in \pi} [\sigma|_B, 1_B]`
+({name}`TauCeti.NoncrossingPartition.iccOrderIso`). -/
 theorem mu_eq_prod_mu_restrict {σ π : NoncrossingPartition s} (h : σ ≤ π) :
     mu 𝕜 σ π = ∏ B : π.val.parts, mu 𝕜 (σ.restrict (π.val.le B.property)) ⊤ := by
   induction σ using WellFoundedGT.induction with
@@ -103,8 +116,9 @@ theorem mu_eq_prod_mu_restrict {σ π : NoncrossingPartition s} (h : σ ≤ π) 
   rw [hsum, mu_eq_neg_sum_Ioc_of_ne hlt.ne]
   exact congrArg _ (sum_congr rfl fun τ hτ => ih τ (mem_Ioc.1 hτ).1 (mem_Ioc.1 hτ).2)
 
-/-- *Multiplicativity of the Möbius function* of `NC(s)` on lower intervals: `μ(0̂, π)` is the
-product over the parts `B` of `π` of the values `μ(0̂, 1̂)` on the lattices `NC(B)`. -/
+/-- _Multiplicativity of the Möbius function_ of $`\operatorname{NC}(s)` on lower intervals:
+$`\mu(\hat{0}, \pi)` is the product over the parts $`B` of {lean}`π` of the values
+$`\mu(\hat{0}, \hat{1})` on the lattices $`\operatorname{NC}(B)`. -/
 theorem mu_bot_eq_prod_mu (π : NoncrossingPartition s) :
     mu 𝕜 ⊥ π = ∏ B ∈ π.val.parts, mu 𝕜 (⊥ : NoncrossingPartition B) ⊤ := by
   rw [mu_eq_prod_mu_restrict bot_le]
@@ -113,9 +127,9 @@ theorem mu_bot_eq_prod_mu (π : NoncrossingPartition s) :
 
 end CommRing
 
-/-- For a noncrossing split of `s` along `T ⊆ s`, the Möbius value from bottom to the split
-is the product of the bottom-to-top values on `T` and `s \ T`. In the recurrence below, `T` is
-convex relative to `s`, which ensures that the split is noncrossing. -/
+/-- For a noncrossing split of {lean}`s` along $`T \subseteq s`, the Möbius value from bottom to the
+split is the product of the bottom-to-top values on {lean}`T` and {lean}`s \ T`. In the recurrence
+below, {lean}`T` is convex relative to {lean}`s`, which ensures that the split is noncrossing. -/
 private theorem mu_bot_splitPartition {T : Finset α} (hTs : T ⊆ s)
     (hnc : (splitPartition s T).IsNoncrossing) :
     mu ℤ ⊥ (⟨splitPartition s T, hnc⟩ : NoncrossingPartition s) =
@@ -134,7 +148,7 @@ private theorem mu_bot_splitPartition {T : Finset α} (hTs : T ⊆ s)
     simp [hμ₀]
   · exact prod_pair h
 
-/-- `mu_bot_top` with integer coefficients, from which it is transported to any ring. -/
+/-- {forward}`mu_bot_top` with integer coefficients, from which it is transported to any ring. -/
 private theorem mu_bot_top_int (s : Finset α) :
     mu ℤ (⊥ : NoncrossingPartition s) ⊤ = (-1) ^ (#s - 1) * catalan (#s - 1) := by
   induction hn : #s using Nat.strong_induction_on generalizing s with
@@ -187,24 +201,24 @@ private theorem mu_bot_top_int (s : Finset α) :
   rw [eq_neg_of_add_eq_zero_left hW, hk, show k + 2 - 1 = k + 1 by omega, pow_succ]
   ring
 
-/-- **The Möbius function of the lattice of noncrossing partitions**: on the noncrossing
-partitions of a set `s` of `n` positions, `μ(0̂, 1̂) = (-1)^(n-1) C_(n-1)`, where `C_k` is the
-`k`-th Catalan number. For `n = 0` both sides are `1`. -/
+/-- *The Möbius function of the lattice of noncrossing partitions*: on the noncrossing partitions of
+a set {lean}`s` of $`n` positions, $`\mu(\hat{0}, \hat{1}) = (-1)^{n-1} C_{n-1}`, where $`C_k` is
+the $`k`-th Catalan number. For $`n = 0` both sides are $`1`. -/
 @[simp]
 theorem mu_bot_top [Ring 𝕜] (s : Finset α) :
     mu 𝕜 (⊥ : NoncrossingPartition s) ⊤ = (-1) ^ (#s - 1) * catalan (#s - 1) := by
   rw [← map_mu (Int.castRingHom 𝕜) (map_one _), mu_bot_top_int]
   simp
 
-/-- The Möbius function of `NC(n)`: `μ(0_n, 1_n) = (-1)^(n-1) C_(n-1)` on the noncrossing
-partitions of the `n` ordered positions of `Fin n`. -/
+/-- The Möbius function of $`\operatorname{NC}(n)`: $`\mu(0_n, 1_n) = (-1)^{n-1} C_{n-1}` on the
+noncrossing partitions of the {lean}`n` ordered positions of {lean}`Fin n`. -/
 theorem mu_bot_top_fin [Ring 𝕜] (n : ℕ) :
     mu 𝕜 (⊥ : NoncrossingPartition (univ : Finset (Fin n))) ⊤ =
       (-1) ^ (n - 1) * catalan (n - 1) := by
   rw [mu_bot_top, card_univ, Fintype.card_fin]
 
-/-- The blockwise formula for the Möbius function of `NC(s)`: `μ(0̂, π)` is the product over the
-parts `B` of `π` of `(-1)^(|B|-1) C_(|B|-1)`. -/
+/-- The blockwise formula for the Möbius function of $`\operatorname{NC}(s)`: $`\mu(\hat{0}, \pi)`
+is the product over the parts $`B` of {lean}`π` of $`(-1)^{|B|-1} C_{|B|-1}`. -/
 theorem mu_bot_eq_prod [CommRing 𝕜] (π : NoncrossingPartition s) :
     mu 𝕜 ⊥ π = ∏ B ∈ π.val.parts, (-1) ^ (#B - 1) * (catalan (#B - 1) : 𝕜) := by
   rw [mu_bot_eq_prod_mu]
@@ -213,7 +227,7 @@ theorem mu_bot_eq_prod [CommRing 𝕜] (π : NoncrossingPartition s) :
 /-! ### Upper intervals -/
 
 /-- The Kreweras complement identifies an upper Möbius interval with a lower one:
-`μ(π, 1̂) = μ(0̂, K(π))` on `NC(s)`. -/
+$`\mu(\pi, \hat{1}) = \mu(\hat{0}, K(\pi))` on $`\operatorname{NC}(s)`. -/
 theorem mu_top_eq_mu_bot_kreweras [AddCommGroup 𝕜] [One 𝕜] (π : NoncrossingPartition s) :
     mu 𝕜 π ⊤ = mu 𝕜 ⊥ (kreweras π) := by
   -- `mu_toDual` needs a ring, so compare over `ℤ` and transport along `k ↦ k • 1`.
@@ -221,19 +235,22 @@ theorem mu_top_eq_mu_bot_kreweras [AddCommGroup 𝕜] [One 𝕜] (π : Noncrossi
   simp only [krewerasOrderIso_apply, kreweras_top, mu_toDual] at h
   simpa using congrArg (zmultiplesHom 𝕜 1) h.symm
 
-/-- The blockwise formula for the Möbius function of `NC(s)` on upper intervals: `μ(π, 1̂)` is the
-product over the parts `B` of the Kreweras complement `K(π)` of `(-1)^(|B|-1) C_(|B|-1)`. -/
+/-- The blockwise formula for the Möbius function of $`\operatorname{NC}(s)` on upper intervals:
+$`\mu(\pi, \hat{1})` is the product over the parts $`B` of the Kreweras complement $`K(\pi)` of
+$`(-1)^{|B|-1} C_{|B|-1}`. -/
 theorem mu_top_eq_prod_kreweras [CommRing 𝕜] (π : NoncrossingPartition s) :
     mu 𝕜 π ⊤ = ∏ B ∈ (kreweras π).val.parts, (-1) ^ (#B - 1) * (catalan (#B - 1) : 𝕜) := by
   rw [mu_top_eq_mu_bot_kreweras, mu_bot_eq_prod]
 
 /-! ### General intervals -/
 
-/-- The blockwise formula for the Möbius function of `NC(s)` on all intervals: for `σ ≤ π`,
-`μ(σ, π) = ∏_{B ∈ π} ∏_{C ∈ K_B(σ|_B)} (-1)^(|C|-1) C_(|C|-1)`, where `K_B` is the Kreweras
-complement on `NC(B)`. In the lattice of all partitions, `μ(σ, π)` only depends on the number of
-parts of `σ` inside each part of `π`; in `NC(s)` it also depends on how they are arranged, for
-instance `μ({1,2}{3}{4}, 1_4) = 2` while `μ({1,3}{2}{4}, 1_4) = 1`. -/
+/-- The blockwise formula for the Möbius function of $`\operatorname{NC}(s)` on all intervals: for
+$`\sigma \le \pi`,
+$`\mu(\sigma, \pi) = \prod_{B \in \pi} \prod_{C \in K_B(\sigma|_B)} (-1)^{|C|-1} C_{|C|-1}`, where
+$`K_B` is the Kreweras complement on $`\operatorname{NC}(B)`. In the lattice of all partitions,
+$`\mu(\sigma, \pi)` only depends on the number of parts of {lean}`σ` inside each part of {lean}`π`;
+in $`\operatorname{NC}(s)` it also depends on how they are arranged, for instance
+$`\mu(\{1,2\}\{3\}\{4\}, 1_4) = 2` while $`\mu(\{1,3\}\{2\}\{4\}, 1_4) = 1`. -/
 theorem mu_eq_prod_prod_kreweras [CommRing 𝕜] {σ π : NoncrossingPartition s} (h : σ ≤ π) :
     mu 𝕜 σ π = ∏ B : π.val.parts, ∏ C ∈ (kreweras (σ.restrict (π.val.le B.property))).val.parts,
       (-1) ^ (#C - 1) * (catalan (#C - 1) : 𝕜) := by

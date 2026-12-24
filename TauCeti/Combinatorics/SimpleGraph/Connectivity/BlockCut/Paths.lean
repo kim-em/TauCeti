@@ -8,20 +8,22 @@ module
 public import TauCeti.Combinatorics.SimpleGraph.Connectivity.BlockCut.Forest
 public import TauCeti.Combinatorics.SimpleGraph.Paths
 
+set_option doc.verso true
+
 /-!
 # Paths through the block--cut forest
 
-The block--cut forest records exactly how a simple graph's cut vertices separate
-its blocks. Given vertices `a` and `b` in blocks `B` and `C`, respectively, and a cut vertex `c`
-different from both endpoints, there is a walk from `a` to `b` avoiding `c` precisely when there
-is a walk in the block--cut forest from `B` to `C` avoiding the block--cut vertex represented by
-`c`. Equivalently, every original walk passes through `c` precisely when every block--cut walk
-passes through that vertex.
+The block--cut forest records exactly how a simple graph's cut vertices separate its blocks. Given
+vertices $`a` and $`b` in blocks $`B` and $`C`, respectively, and a cut vertex $`c` different from
+both endpoints, there is a walk from $`a` to $`b` avoiding $`c` precisely when there is a walk in
+the block--cut forest from $`B` to $`C` avoiding the block--cut vertex represented by $`c`.
+Equivalently, every original walk passes through $`c` precisely when every block--cut walk passes
+through that vertex.
 
 This correspondence lets separation questions in the original graph be read from the unique
 paths in each tree component of the block--cut forest.
 
-The results follow R. Diestel, *Graph Theory*, 5th ed., Graduate Texts in Mathematics 173,
+The results follow R. Diestel, _Graph Theory_, 5th ed., Graduate Texts in Mathematics 173,
 Springer, 2017, Lemma 3.1.4.
 -/
 
@@ -36,9 +38,10 @@ namespace SimpleGraph
 
 variable {V : Type u} {G : SimpleGraph V}
 
-/-- **Block--cut path correspondence.** For vertices `a` and `b` in blocks `B` and `C`, neither
-equal to a cut vertex `c`, the original graph has an `a`--`b` walk avoiding `c` exactly when the
-block--cut forest has a `B`--`C` walk avoiding its vertex corresponding to `c`. -/
+/-- *Block--cut path correspondence.* For vertices {lean}`a` and {lean}`b` in blocks {lean}`B` and
+{lean}`C`, neither equal to a cut vertex {lean}`c`, the original graph has an {lean}`a`--{lean}`b`
+walk avoiding {lean}`c` exactly when the block--cut forest has a {lean}`B`--{lean}`C` walk avoiding
+its vertex corresponding to {lean}`c`. -/
 theorem reachableAvoiding_blockCutGraph_iff (B C : G.BlockVertex)
     (c : G.CutVertex) {a b : V} (haB : a ∈ (B : Set V)) (hbC : b ∈ (C : Set V))
     (hac : a ≠ c) (hbc : b ≠ c) :
@@ -56,7 +59,7 @@ theorem reachableAvoiding_blockCutGraph_iff (B C : G.BlockVertex)
 
 /-- Deleting a cut vertex disconnects two chosen original vertices exactly when deleting its
 block--cut vertex disconnects blocks containing them. This is the induced-subgraph form of
-`reachableAvoiding_blockCutGraph_iff`. -/
+{name}`reachableAvoiding_blockCutGraph_iff`. -/
 theorem reachable_induce_compl_blockCutGraph_iff (B C : G.BlockVertex)
     (c : G.CutVertex) {a b : V} (haB : a ∈ (B : Set V)) (hbC : b ∈ (C : Set V))
     (hac : a ≠ c) (hbc : b ≠ c) :

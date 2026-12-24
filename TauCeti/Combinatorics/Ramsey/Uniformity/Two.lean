@@ -8,24 +8,30 @@ module
 public import TauCeti.Combinatorics.Ramsey.Basic
 public import TauCeti.Combinatorics.Ramsey.Hypergraph
 public import TauCeti.Combinatorics.SimpleGraph.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Graph Ramsey numbers as hypergraph Ramsey numbers
 
 At uniformity two, colouring subsets is equivalent to colouring edges of the complete graph.
-Consequently `HypergraphRamseyProp 2 f n` agrees with `RamseyProp f n`, and their least-number
-invariants agree. These comparisons do not require finitely many colours: the sets of admissible
-vertex counts agree even when they are empty.
+Consequently {forward_lean (ns := TauCeti)}`HypergraphRamseyProp 2 f n` agrees with
+{forward_lean (ns := TauCeti)}`RamseyProp f n`, and their least-number invariants agree. These
+comparisons do not require finitely many colours: the sets of admissible vertex counts agree even
+when they are empty.
 
-The comparison carries statements from hypergraphs to graphs. With infinitely many colours the
-sets of admissible vertex counts can indeed be empty: if every demand is at least `2` and
-infinitely many demands exceed `2`, the graph Ramsey property fails on every number of vertices
-(`not_ramseyProp_of_infinite`) and the graph Ramsey number is `0`
-(`ramseyNumber_eq_zero_of_infinite`), as for hypergraphs at every positive uniformity.
+The comparison carries statements from hypergraphs to graphs. With infinitely many colours the sets
+of admissible vertex counts can indeed be empty: if every demand is at least $`2` and infinitely
+many demands exceed $`2`, the graph Ramsey property fails on every number of vertices
+({forward (full := TauCeti.not_ramseyProp_of_infinite)}`not_ramseyProp_of_infinite`) and the graph
+Ramsey number is $`0`
+({forward (full := TauCeti.ramseyNumber_eq_zero_of_infinite)}`ramseyNumber_eq_zero_of_infinite`), as
+for hypergraphs at every positive uniformity.
 
 ## References
 
-* S. P. Radziszowski, *Small Ramsey numbers*, Electronic Journal of Combinatorics, DS1, §1,
+* S. P. Radziszowski, _Small Ramsey numbers_, Electronic Journal of Combinatorics, DS1, §1,
   for the graph and uniform hypergraph Ramsey numbers.
 -/
 
@@ -72,18 +78,18 @@ theorem hypergraphRamseyNumber_two_uniformity (f : K → ℕ) :
     hypergraphRamseyNumber 2 f = ramseyNumber f := by
   simp only [hypergraphRamseyNumber_def, ramseyNumber_def, hypergraphRamseyProp_two_uniformity_iff]
 
-/-- If every demand is at least `2` and infinitely many demands exceed `2`, then the Ramsey
+/-- If every demand is at least $`2` and infinitely many demands exceed $`2`, then the Ramsey
 property fails on every number of vertices: some colouring of the edges of the complete graph on
-`Fin n` has, for every colour `k`, no set of `f k` vertices all of whose edges have colour `k`. So
-`exists_ramseyProp` needs finitely many colours. -/
+{lean}`Fin n` has, for every colour $`k`, no set of $`f(k)` vertices all of whose edges have colour
+$`k`. So {name}`exists_ramseyProp` needs finitely many colours. -/
 theorem not_ramseyProp_of_infinite (hf : ∀ k, 2 ≤ f k) (hinf : {k | 2 < f k}.Infinite) :
     ¬RamseyProp f n := fun h ↦
   not_hypergraphRamseyProp_of_infinite two_ne_zero hf hinf
     (hypergraphRamseyProp_two_uniformity_iff.2 h)
 
-/-- If every demand is at least `2` and infinitely many demands exceed `2`, then the Ramsey number
-is `0`: it is an infimum in `ℕ`, and no number of vertices has the Ramsey property. So
-`ramseyProp_iff_ramseyNumber_le` needs finitely many colours. -/
+/-- If every demand is at least $`2` and infinitely many demands exceed $`2`, then the Ramsey number
+is $`0`: it is an infimum in $`\mathbb{N}`, and no number of vertices has the Ramsey property. So
+{name}`ramseyProp_iff_ramseyNumber_le` needs finitely many colours. -/
 theorem ramseyNumber_eq_zero_of_infinite (hf : ∀ k, 2 ≤ f k) (hinf : {k | 2 < f k}.Infinite) :
     ramseyNumber f = 0 := by
   rw [← hypergraphRamseyNumber_two_uniformity,

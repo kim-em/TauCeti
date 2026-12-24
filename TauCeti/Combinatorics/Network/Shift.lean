@@ -9,6 +9,9 @@ public import TauCeti.Combinatorics.Network.Excess
 public import Mathlib.Algebra.Order.Interval.Set.Group
 public import Mathlib.Algebra.Order.Pi
 import Mathlib.Algebra.Order.Group.Int
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Shifting bounded assignments and prescribed excess
@@ -18,16 +21,19 @@ need not be feasible. This gives equivalences for exact and interval excess prob
 subtracting the lower bound, reduces signed bounds to nonnegative capacities. Subtracting a
 feasible reference instead reduces its prescribed-excess problem to a circulation problem.
 
-`ExcessFlow` and `ExcessIntervalFlow` use the same arrow assignments and interval bounds as
-`BoundedFlow`; their extra constraint prescribes excess at every vertex. Excess is incoming minus
-outgoing, so the shifted demand is the original demand minus the reference excess.
+{forward}`TauCeti.ExcessFlow` and {forward}`TauCeti.ExcessIntervalFlow` use the same arrow
+assignments and interval bounds as
+{name (scope := "TauCeti.Combinatorics.Network.Flow")}`TauCeti.BoundedFlow`; their extra constraint
+prescribes excess at every vertex. Excess is incoming minus outgoing, so the shifted demand is the
+original demand minus the reference excess.
 
-The abbreviations `Network.ExcessFlow` and `Network.ExcessIntervalFlow` specialize these types to
-the lower and upper bounds carried by a bundled network.
+The abbreviations {forward (full := TauCeti.Network.ExcessFlow)}`Network.ExcessFlow` and
+{forward (full := TauCeti.Network.ExcessIntervalFlow)}`Network.ExcessIntervalFlow` specialize these
+types to the lower and upper bounds carried by a bundled network.
 
 ## References
 
-* D. P. Bertsekas, *Linear Network Optimization*, Section 1.1.3 and Exercises 2.4–2.6.
+* D. P. Bertsekas, _Linear Network Optimization_, Section 1.1.3 and Exercises 2.4–2.6.
 -/
 
 public section
@@ -42,13 +48,13 @@ variable {V : Type u} {Q : V → V → Type v} {K : Type w}
 
 variable [Fintype V] [∀ x y, Fintype (Q x y)] [AddCommGroup K]
 
-/-- Arrow assignments between `lo` and `hi` whose excess is the prescribed function `b`.
-Positive excess denotes demand; negative excess denotes supply. -/
+/-- Arrow assignments between {lean}`lo` and {lean}`hi` whose excess is the prescribed function
+{lean}`b`. Positive excess denotes demand; negative excess denotes supply. -/
 abbrev ExcessFlow [Preorder K] (lo hi : Assignment Q K) (b : V → K) :=
   {f : Assignment Q K // f ∈ Set.Icc lo hi ∧ excessAt f = b}
 
-/-- Arrow assignments between `lo` and `hi` whose excess lies between `a` and `b`.
-The vertex bounds constrain net excess, rather than total traffic through a vertex. -/
+/-- Arrow assignments between {lean}`lo` and {lean}`hi` whose excess lies between {lean}`a` and
+{lean}`b`. The vertex bounds constrain net excess, rather than total traffic through a vertex. -/
 abbrev ExcessIntervalFlow [Preorder K] (lo hi : Assignment Q K) (a b : V → K) :=
   {f : Assignment Q K // f ∈ Set.Icc lo hi ∧ excessAt f ∈ Set.Icc a b}
 
@@ -56,11 +62,11 @@ namespace Network
 
 variable [Preorder K]
 
-/-- Assignments respecting a network's bounds whose excess is the prescribed function `b`. -/
+/-- Assignments respecting a network's bounds whose excess is the prescribed function {lean}`b`. -/
 abbrev ExcessFlow (N : Network K V) [∀ x y, Fintype (N.Hom x y)] (b : V → K) :=
   TauCeti.ExcessFlow N.lower N.upper b
 
-/-- Assignments respecting a network's bounds whose excess lies between `a` and `b`. -/
+/-- Assignments respecting a network's bounds whose excess lies between {lean}`a` and {lean}`b`. -/
 abbrev ExcessIntervalFlow (N : Network K V) [∀ x y, Fintype (N.Hom x y)]
     (a b : V → K) :=
   TauCeti.ExcessIntervalFlow N.lower N.upper a b

@@ -15,48 +15,56 @@ import Mathlib.Order.UpperLower.Basic
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 import TauCeti.Data.Fintype.Sort
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Lovász extension of a set function
 
-For a function `f : Finset α → ℝ` on the subsets of a finite type `α`, the Lovász extension
-`TauCeti.lovaszExtension f` is the function on `α → ℝ` given by
-`lovaszExtension f w = ∑ t, t * (f {i | t ≤ w i} - f {i | t < w i})`, the sum running over the
-finite set of values of `w`. No ordering of `α` enters the definition.
+For a function $`f : \operatorname{Finset}(\alpha) \to \mathbb{R}` on the subsets of a finite type
+$`\alpha`, the Lovász extension {forward}`TauCeti.lovaszExtension` $`f` is the function on
+$`\alpha \to \mathbb{R}` given by
+$`\operatorname{lovaszExtension}(f, w) = \sum_t t \cdot (f(\{i \mid t \le w(i)\}) - f(\{i \mid t < w(i)\}))`,
+the sum running over the finite set of values of $`w`. No ordering of $`\alpha` enters the
+definition.
 
-If `i₁, …, iₙ` lists `α` with `w i₁ ≥ … ≥ w iₙ` and `Sₖ = {i₁, …, iₖ}`, the extension is
-`∑ k, w iₖ * (f Sₖ - f Sₖ₋₁)` (`TauCeti.lovaszExtension_eq_sum_of_antitone`); in particular this
-sum does not depend on how ties among the values of `w` are broken. At the indicator of a set
-`S` the extension takes the value `f S - f ∅` (`TauCeti.lovaszExtension_indicator`), so when
-`f ∅ = 0` it extends `f` from the vertices of the cube `[0, 1]^α` to all of `α → ℝ`.
+If $`i_1, \ldots, i_n` lists $`\alpha` with $`w i_1 \ge \ldots \ge w i_n` and
+$`S_k = \{i_1, \ldots, i_k\}`, the extension is $`\sum_k w(i_k) \cdot (f(S_k) - f(S_{k-1}))`
+({forward}`TauCeti.lovaszExtension_eq_sum_of_antitone`); in particular this sum does not depend on
+how ties among the values of $`w` are broken. At the indicator of a set $`S` the extension takes the
+value $`f S - f \emptyset` ({forward}`TauCeti.lovaszExtension_indicator`), so when
+$`f \emptyset = 0` it extends $`f` from the vertices of the cube $`[0, 1]^{\alpha}` to all of
+$`\alpha \to \mathbb{R}`.
 
-The extension is linear in `f`, positively homogeneous in `w`, and changes by
-`c * (f univ - f ∅)` when the constant `c` is added to `w`. It does not change when a constant is
-added to `f`, so statements about it need no normalization of `f ∅`. The extension relates
-submodular set functions to convex functions: by a theorem of Lovász it is convex exactly when `f`
-is submodular, and by a theorem of Edmonds, for submodular `f` with `f ∅ = 0`, it is the greatest
-value of a linear function on the base polytope of `f`. This file develops the extension itself;
-those theorems are in `TauCeti.Combinatorics.Optimization.BasePolytope`.
+The extension is linear in $`f`, positively homogeneous in $`w`, and changes by
+$`c \cdot (f(\operatorname{univ}) - f(\emptyset))` when the constant $`c` is added to $`w`. It does
+not change when a constant is added to $`f`, so statements about it need no normalization of
+$`f \emptyset`. The extension relates submodular set functions to convex functions: by a theorem of
+Lovász it is convex exactly when $`f` is submodular, and by a theorem of Edmonds, for submodular
+$`f` with $`f \emptyset = 0`, it is the greatest value of a linear function on the base polytope of
+$`f`. This file develops the extension itself; those theorems are in
+{module -checked}`TauCeti.Combinatorics.Optimization.BasePolytope`.
 
 ## Main declarations
 
-* `TauCeti.lovaszExtension`: the Lovász extension of a set function.
-* `TauCeti.lovaszExtension_eq_sum_of_antitone`: the formula along a listing of `α` by
-  nonincreasing values of `w`.
-* `TauCeti.lovaszExtension_indicator`: the value at the indicator of a set.
-* `TauCeti.lovaszExtension_indicator_add_indicator`: the value at the sum of the indicators of two
-  sets.
-* `TauCeti.lovaszExtension_smul_right`, `TauCeti.lovaszExtension_add_const_right`: positive
-  homogeneity and the effect of adding a constant to `w`.
-* `TauCeti.lovaszExtension_add_left`, `TauCeti.lovaszExtension_smul_left`,
-  `TauCeti.lovaszExtension_add_const_left`: linearity in `f`, and invariance under adding a
-  constant to `f`.
+* {forward}`TauCeti.lovaszExtension`: the Lovász extension of a set function.
+* {forward}`TauCeti.lovaszExtension_eq_sum_of_antitone`: the formula along a listing of $`\alpha` by
+  nonincreasing values of $`w`.
+* {forward}`TauCeti.lovaszExtension_indicator`: the value at the indicator of a set.
+* {forward}`TauCeti.lovaszExtension_indicator_add_indicator`: the value at the sum of the indicators
+  of two sets.
+* {forward}`TauCeti.lovaszExtension_smul_right`, {forward}`TauCeti.lovaszExtension_add_const_right`:
+  positive homogeneity and the effect of adding a constant to $`w`.
+* {forward}`TauCeti.lovaszExtension_add_left`, {forward}`TauCeti.lovaszExtension_smul_left`,
+  {forward}`TauCeti.lovaszExtension_add_const_left`: linearity in $`f`, and invariance under adding
+  a constant to $`f`.
 
 ## References
 
-* L. Lovász, *Submodular functions and convexity*, in Mathematical Programming: The State of the
+* L. Lovász, _Submodular functions and convexity_, in Mathematical Programming: The State of the
   Art (1983), 235–257.
-* F. Bach, *Learning with submodular functions: a convex optimization perspective*,
+* F. Bach, _Learning with submodular functions: a convex optimization perspective_,
   Definition 3.1 and Proposition 3.1.
 -/
 
@@ -68,19 +76,20 @@ namespace TauCeti
 
 variable {α : Type*} [Fintype α]
 
-/-- The **Lovász extension** of a set function `f : Finset α → ℝ`, evaluated at `w : α → ℝ`: the
-sum over the values `t` of `w` of `t * (f {i | t ≤ w i} - f {i | t < w i})`. When `f ∅ = 0`, it
-agrees with `f` at the indicators of sets (`TauCeti.lovaszExtension_indicator`). -/
+/-- The *Lovász extension* of a set function {lean}`f : Finset α → ℝ`, evaluated at
+$`w : \alpha \to \mathbb{R}`: the sum over the values $`t` of {lean}`w` of
+{lean}`fun t : ℝ => t * (f {i | t ≤ w i} - f {i | t < w i})`. When $`f \emptyset = 0`, it agrees
+with {lean}`f` at the indicators of sets ({forward}`TauCeti.lovaszExtension_indicator`). -/
 noncomputable def lovaszExtension (f : Finset α → ℝ) (w : α → ℝ) : ℝ :=
   ∑ t ∈ univ.image w, t * (f {i | t ≤ w i} - f {i | t < w i})
 
-/-- The defining formula of the Lovász extension, as a sum over the values of `w`. -/
+/-- The defining formula of the Lovász extension, as a sum over the values of {lean}`w`. -/
 theorem lovaszExtension_def (f : Finset α → ℝ) (w : α → ℝ) :
     lovaszExtension f w = ∑ t ∈ univ.image w, t * (f {i | t ≤ w i} - f {i | t < w i}) :=
   (rfl)
 
 /-- The sum defining the Lovász extension may run over any finite set of reals containing the
-values of `w`: a real `t` that is not a value of `w` contributes `0`. -/
+values of {lean}`w`: a real $`t` that is not a value of {lean}`w` contributes $`0`. -/
 theorem lovaszExtension_eq_sum_of_image_subset (f : Finset α → ℝ) (w : α → ℝ) {T : Finset ℝ}
     (hT : univ.image w ⊆ T) :
     lovaszExtension f w = ∑ t ∈ T, t * (f {i | t ≤ w i} - f {i | t < w i}) := by
@@ -91,10 +100,11 @@ theorem lovaszExtension_eq_sum_of_image_subset (f : Finset α → ℝ) (w : α �
     exact mem_image.2 ⟨i, mem_univ i, hti.symm⟩
   rw [hlevel, sub_self, mul_zero]
 
-/-- **The Lovász extension along a sorted listing.** If `e` lists `α` so that the values of `w`
-are nonincreasing, then the Lovász extension at `w` is `∑ k, w (e k) * (f Sₖ - f Sₖ₋₁)`, where
-`Sₖ` is the set of the first `k + 1` elements of the listing. The right side therefore does not
-depend on the order chosen among elements with equal values. -/
+/-- *The Lovász extension along a sorted listing.* If {lean}`e` lists {lean}`α` so that the values
+of {lean}`w` are nonincreasing, then the Lovász extension at {lean}`w` is
+$`\sum_k w(e(k)) \cdot (f(S_k) - f(S_{k-1}))`, where $`S_k` is the set of the first $`k + 1`
+elements of the listing. The right side therefore does not depend on the order chosen among elements
+with equal values. -/
 theorem lovaszExtension_eq_sum_of_antitone (f : Finset α → ℝ) (w : α → ℝ) {n : ℕ} (e : Fin n ≃ α)
     (hw : Antitone (w ∘ e)) :
     lovaszExtension f w = ∑ k, w (e k) * (f {i | e.symm i ≤ k} - f {i | e.symm i < k}) := by
@@ -139,7 +149,7 @@ theorem lovaszExtension_eq_sum_of_antitone (f : Finset α → ℝ) (w : α → �
     fun k _ ↦ mem_image_of_mem w (mem_univ (e k))]
   exact sum_congr rfl fun t _ ↦ sum_congr rfl fun k hk ↦ by rw [(mem_filter.1 hk).2]
 
-/-- The Lovász extension at the indicator of a set `S` is `f S - f ∅`. -/
+/-- The Lovász extension at the indicator of a set {lean}`S` is {lean}`f S - f ∅`. -/
 @[simp]
 theorem lovaszExtension_indicator (f : Finset α → ℝ) (S : Finset α) :
     lovaszExtension f ((S : Set α).indicator 1) = f S - f ∅ := by
@@ -155,8 +165,8 @@ theorem lovaszExtension_indicator (f : Finset α → ℝ) (S : Finset α) :
     obtain ⟨i, -, rfl⟩ := mem_image.1 ht
     by_cases hi : i ∈ S <;> simp [hi]
 
-/-- The Lovász extension at the sum of the indicators of `S` and `T` is
-`f (S ∪ T) + f (S ∩ T) - 2 * f ∅`. -/
+/-- The Lovász extension at the sum of the indicators of {lean}`S` and {lean}`T` is
+{lean}`f (S ∪ T) + f (S ∩ T) - 2 * f ∅`. -/
 @[simp]
 theorem lovaszExtension_indicator_add_indicator [DecidableEq α] (f : Finset α → ℝ)
     (S T : Finset α) :
@@ -186,14 +196,14 @@ theorem lovaszExtension_indicator_add_indicator [DecidableEq α] (f : Finset α 
     obtain ⟨i, -, rfl⟩ := mem_image.1 ht
     exact (key i).2.2.2.2
 
-/-- The Lovász extension at the constant vector `1`, the indicator of `univ`, is
-`f univ - f ∅`. -/
+/-- The Lovász extension at the constant vector $`1`, the indicator of {name}`univ`, is
+{lean}`f univ - f ∅`. -/
 @[simp]
 theorem lovaszExtension_one_right (f : Finset α → ℝ) : lovaszExtension f 1 = f univ - f ∅ := by
   simpa using lovaszExtension_indicator f univ
 
-/-- The Lovász extension is positively homogeneous: `lovaszExtension f (c • w)` is
-`c * lovaszExtension f w` for `0 ≤ c`. -/
+/-- The Lovász extension is positively homogeneous: {lean}`lovaszExtension f (c • w)` is
+{lean}`c * lovaszExtension f w` for $`0 \le c`. -/
 theorem lovaszExtension_smul_right (f : Finset α → ℝ) (w : α → ℝ) {c : ℝ} (hc : 0 ≤ c) :
     lovaszExtension f (c • w) = c * lovaszExtension f w := by
   rcases hc.eq_or_lt with rfl | hc
@@ -217,7 +227,8 @@ theorem lovaszExtension_smul_right (f : Finset α → ℝ) (w : α → ℝ) {c :
 theorem lovaszExtension_zero_right (f : Finset α → ℝ) : lovaszExtension f 0 = 0 := by
   simpa using lovaszExtension_smul_right f 0 le_rfl
 
-/-- Adding the constant `c` to `w` adds `c * (f univ - f ∅)` to the Lovász extension. -/
+/-- Adding the constant {lean}`c` to {lean}`w` adds {lean}`c * (f univ - f ∅)` to the Lovász
+extension. -/
 @[simp]
 theorem lovaszExtension_add_const_right (f : Finset α → ℝ) (w : α → ℝ) (c : ℝ) :
     lovaszExtension f (fun i ↦ w i + c) = lovaszExtension f w + c * (f univ - f ∅) := by
@@ -232,7 +243,7 @@ theorem lovaszExtension_add_const_right (f : Finset α → ℝ) (w : α → ℝ)
   simp only [Pi.one_apply, one_mul] at hsum
   simp only [add_mul, sum_add_distrib, ← mul_sum, ← hsum]
 
-/-- The Lovász extension at the constant vector `c` is `c * (f univ - f ∅)`. -/
+/-- The Lovász extension at the constant vector {lean}`c` is {lean}`c * (f univ - f ∅)`. -/
 @[simp]
 theorem lovaszExtension_const (f : Finset α → ℝ) (c : ℝ) :
     lovaszExtension f (fun _ ↦ c) = c * (f univ - f ∅) := by

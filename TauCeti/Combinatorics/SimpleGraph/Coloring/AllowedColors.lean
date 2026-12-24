@@ -6,30 +6,33 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Combinatorics.SimpleGraph.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Allowed colors at a vertex
 
-Let `G` be a simple graph on a finite vertex type `V`, and let `α` be a finite type of colors.
-For a map `x : V → α`, proper or not, the colors allowed at a vertex `w` are those carried by no
-neighbor of `w` (`SimpleGraph.allowedColors`). There are at least as many of them as the number of
-colors minus the degree of `w`, and they depend only on the colors of the neighbors of `w`; if two
-maps agree off one vertex, then at every vertex all but at most one of the colors allowed for the
-first are allowed for the second. When `x` is a proper coloring, the colors allowed at `w` are
-exactly those that keep it proper when given to `w`. These are the moves of single-site recoloring
-dynamics such as Glauber dynamics.
+Let $`G` be a simple graph on a finite vertex type $`V`, and let $`\alpha` be a finite type of
+colors. For a map $`x : V \to \alpha`, proper or not, the colors allowed at a vertex $`w` are those
+carried by no neighbor of $`w` ({forward}`SimpleGraph.allowedColors`). There are at least as many of
+them as the number of colors minus the degree of $`w`, and they depend only on the colors of the
+neighbors of $`w`; if two maps agree off one vertex, then at every vertex all but at most one of the
+colors allowed for the first are allowed for the second. When $`x` is a proper coloring, the colors
+allowed at $`w` are exactly those that keep it proper when given to $`w`. These are the moves of
+single-site recoloring dynamics such as Glauber dynamics.
 
 ## Main definitions
 
-* `SimpleGraph.allowedColors`: the colors carried by no neighbor of a vertex.
+* {forward}`SimpleGraph.allowedColors`: the colors carried by no neighbor of a vertex.
 
 ## Main statements
 
-* `SimpleGraph.sub_degree_le_card_allowedColors`: at least the number of colors minus the degree
-  of `w` colors are allowed at `w`.
-* `SimpleGraph.card_allowedColors_le_card_inter_add_one`: for two maps that agree off one vertex,
-  at most one color allowed for the first is not allowed for the second.
-* `SimpleGraph.mem_allowedColors_iff_forall_adj_update_ne`: recoloring a vertex of a proper
+* {forward}`SimpleGraph.sub_degree_le_card_allowedColors`: at least the number of colors minus the
+  degree of $`w` colors are allowed at $`w`.
+* {forward}`SimpleGraph.card_allowedColors_le_card_inter_add_one`: for two maps that agree off one
+  vertex, at most one color allowed for the first is not allowed for the second.
+* {forward}`SimpleGraph.mem_allowedColors_iff_forall_adj_update_ne`: recoloring a vertex of a proper
   coloring keeps it proper exactly when the new color is allowed.
 -/
 
@@ -42,26 +45,26 @@ namespace SimpleGraph
 variable {V : Type*} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj]
   {α : Type*} [Fintype α] [DecidableEq α]
 
-/-- The colors allowed at the vertex `w` of a coloring `x`: those carried by no neighbor
-of `w`. -/
+/-- The colors allowed at the vertex {lean}`w` of a coloring {lean}`x`: those carried by no neighbor
+of {lean}`w`. -/
 def allowedColors (x : V → α) (w : V) : Finset α :=
   ((G.neighborFinset w).image x)ᶜ
 
 variable {G}
 
-/-- A color is allowed at `w` exactly when no neighbor of `w` carries it. -/
+/-- A color is allowed at {lean}`w` exactly when no neighbor of {lean}`w` carries it. -/
 @[simp]
 theorem mem_allowedColors {x : V → α} {w : V} {c : α} :
     c ∈ G.allowedColors x w ↔ ∀ u, G.Adj w u → x u ≠ c := by
   simp [allowedColors]
 
-/-- At least the number of colors minus the degree of `w` colors are allowed at `w`. -/
+/-- At least the number of colors minus the degree of {lean}`w` colors are allowed at {lean}`w`. -/
 theorem sub_degree_le_card_allowedColors (x : V → α) (w : V) :
     Fintype.card α - G.degree w ≤ #(G.allowedColors x w) := by
   rw [allowedColors, card_compl, ← card_neighborFinset_eq_degree]
   exact Nat.sub_le_sub_left card_image_le _
 
-/-- With more colors than the degree of `w`, some color is allowed at `w`. -/
+/-- With more colors than the degree of {lean}`w`, some color is allowed at {lean}`w`. -/
 theorem allowedColors_nonempty (x : V → α) {w : V} (hw : G.degree w < Fintype.card α) :
     (G.allowedColors x w).Nonempty :=
   card_pos.1 ((Nat.sub_pos_of_lt hw).trans_le (sub_degree_le_card_allowedColors x w))
@@ -71,15 +74,15 @@ theorem allowedColors_nonempty_of_maxDegree_lt (hq : G.maxDegree < Fintype.card 
     (w : V) : (G.allowedColors x w).Nonempty :=
   allowedColors_nonempty x ((G.degree_le_maxDegree w).trans_lt hq)
 
-/-- The allowed colors at `w` depend only on the colors of the neighbors of `w`. -/
+/-- The allowed colors at {lean}`w` depend only on the colors of the neighbors of {lean}`w`. -/
 theorem allowedColors_congr {x y : V → α} {w : V} (h : ∀ u, G.Adj w u → x u = y u) :
     G.allowedColors x w = G.allowedColors y w := by
   ext c
   simp only [mem_allowedColors]
   exact forall₂_congr fun u hu ↦ by rw [h u hu]
 
-/-- If two colorings agree on the neighbors of `w` outside `S`, at most `#S` colors
-allowed at `w` are lost. The colorings need not be proper. -/
+/-- If two colorings agree on the neighbors of {lean}`w` outside {lean}`S`, at most {lean}`#S`
+colors allowed at {lean}`w` are lost. The colorings need not be proper. -/
 theorem card_allowedColors_le_card_inter_add_card {x y : V → α} (w : V) (S : Finset V)
     (h : ∀ u, G.Adj w u → u ∉ S → x u = y u) :
     #(G.allowedColors x w) ≤ #(G.allowedColors x w ∩ G.allowedColors y w) + #S := by
@@ -102,8 +105,8 @@ theorem card_allowedColors_le_card_inter_add_one {x y : V → α} {v : V}
     card_allowedColors_le_card_inter_add_card (G := G) (x := x) (y := y) w {v}
       (fun u _ hu ↦ h u (by simpa using hu))
 
-/-- Recoloring the vertex `w` of a proper coloring with the color `c` gives a proper coloring
-exactly when `c` is allowed at `w`. -/
+/-- Recoloring the vertex {lean}`w` of a proper coloring with the color {lean}`c` gives a proper
+coloring exactly when {lean}`c` is allowed at {lean}`w`. -/
 theorem mem_allowedColors_iff_forall_adj_update_ne [DecidableEq V] {x : V → α}
     (hx : ∀ ⦃u w⦄, G.Adj u w → x u ≠ x w) {w : V} {c : α} :
     c ∈ G.allowedColors x w ↔

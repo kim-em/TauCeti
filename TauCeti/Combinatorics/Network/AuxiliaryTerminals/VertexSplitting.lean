@@ -8,32 +8,35 @@ module
 public import TauCeti.Combinatorics.Network.Augmentation
 public import TauCeti.Combinatorics.Network.AuxiliaryTerminals.Paths
 public import TauCeti.Combinatorics.Network.VertexSplitting.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Auxiliary terminals after vertex splitting
 
 Vertex splitting turns vertex constraints into arrow constraints, while auxiliary terminals turn
 walks between two vertex sets into walks between a single source and sink. This file composes the
-two constructions. For terminal sets `A` and `B`, the fresh source is joined to the entrance
-`(a, false)` of every `a ∈ A`, and the exit `(b, true)` of every `b ∈ B` is joined to the fresh
-sink.
+two constructions. For terminal sets $`A` and $`B`, the fresh source is joined to the entrance
+{forward_lean}`(a, false)` of every $`a \in A`, and the exit {forward_lean}`(b, true)` of every
+$`b \in B` is joined to the fresh sink.
 
-The equivalence `TauCeti.SplitAuxTerminalHom.walkEquiv` identifies source-to-sink walks in the
-combined family with original walks whose first endpoint lies in `A` and last endpoint lies in
-`B`. It preserves and reflects paths. More importantly for vertex-disjoint path problems, two
+The equivalence {forward}`TauCeti.SplitAuxTerminalHom.walkEquiv` identifies source-to-sink walks in
+the combined family with original walks whose first endpoint lies in $`A` and last endpoint lies in
+$`B`. It preserves and reflects paths. More importantly for vertex-disjoint path problems, two
 combined lifts are internally disjoint exactly when the vertex lists of their original walks are
 disjoint, including their endpoints. The same characterization is provided for indexed families.
-Zero-length original paths at a vertex of `A ∩ B` are included; their combined lift crosses that
+Zero-length original paths at a vertex of $`A \cap B` are included; their combined lift crosses that
 vertex's split arrow. For a family of combined lifts of paths, the traffic on the split arrow of a
 vertex counts the original paths through it
-(`TauCeti.SplitAuxTerminalHom.sum_walkAssignment_lift_split`).
+({forward}`TauCeti.SplitAuxTerminalHom.sum_walkAssignment_lift_split`).
 
 ## References
 
-* L. R. Ford, D. R. Fulkerson, *Flows in Networks*, Princeton University Press, 1962.
-* J. Bang-Jensen, G. Gutin, *Digraphs: Theory, Algorithms and Applications*, Springer, 2009,
+* L. R. Ford, D. R. Fulkerson, _Flows in Networks_, Princeton University Press, 1962.
+* J. Bang-Jensen, G. Gutin, _Digraphs: Theory, Algorithms and Applications_, Springer, 2009,
   Lemma 3.2.2 and Section 3.2.4.
-* A. Schrijver, *Combinatorial Optimization: Polyhedra and Efficiency*, Springer, 2003,
+* A. Schrijver, _Combinatorial Optimization: Polyhedra and Efficiency_, Springer, 2003,
   Section 9.1.
 -/
 
@@ -49,11 +52,11 @@ variable {V : Type u} {Q : V → V → Type v} {A B : Finset V}
 
 namespace SplitAuxTerminalHom
 
-/-- The entrances of the vertices in `A`. -/
+/-- The entrances of the vertices in {lean}`A`. -/
 def entrances (A : Finset V) : Finset (V × Bool) :=
   A.map (Function.Embedding.sectL V false)
 
-/-- The exits of the vertices in `B`. -/
+/-- The exits of the vertices in {lean}`B`. -/
 def exits (B : Finset V) : Finset (V × Bool) :=
   B.map (Function.Embedding.sectL V true)
 
@@ -65,14 +68,14 @@ theorem mem_entrances {x : V × Bool} : x ∈ entrances A ↔ x.1 ∈ A ∧ x.2 
 theorem mem_exits {x : V × Bool} : x ∈ exits B ↔ x.1 ∈ B ∧ x.2 = true := by
   simp [exits, Prod.ext_iff, and_comm]
 
-/-- The vertices in `A` are equivalent to their entrances in the split network. -/
+/-- The vertices in {lean}`A` are equivalent to their entrances in the split network. -/
 abbrev entranceEquiv (A : Finset V) : A ≃ entrances A where
   toFun a := ⟨((a : V), false), by simp⟩
   invFun x := ⟨x.val.1, (mem_entrances.mp x.property).1⟩
   left_inv _ := Subtype.ext rfl
   right_inv x := Subtype.ext (Prod.ext rfl (mem_entrances.mp x.property).2.symm)
 
-/-- The vertices in `B` are equivalent to their exits in the split network. -/
+/-- The vertices in {lean}`B` are equivalent to their exits in the split network. -/
 abbrev exitEquiv (B : Finset V) : B ≃ exits B where
   toFun b := ⟨((b : V), true), by simp⟩
   invFun x := ⟨x.val.1, (mem_exits.mp x.property).1⟩
@@ -102,7 +105,7 @@ theorem coe_exitEquiv_symm_apply (x : exits B) :
 end SplitAuxTerminalHom
 
 /-- The arrow family obtained by splitting every vertex and then adding a fresh source joined to
-the entrances of `A` and a fresh sink joined from the exits of `B`. -/
+the entrances of {lean}`A` and a fresh sink joined from the exits of {lean}`B`. -/
 abbrev SplitAuxTerminalHom (Q : V → V → Type v) (A B : Finset V) :
     (V × Bool) ⊕ Bool → (V × Bool) ⊕ Bool → Type v :=
   AuxTerminalHom (SplitHom Q) (SplitAuxTerminalHom.entrances A)
@@ -112,8 +115,8 @@ namespace SplitAuxTerminalHom
 
 /-! ### Capacities and cuts -/
 
-/-- Capacities on the combined arrow family: `cap` on original arrows, `c` on split arrows,
-`cσ` on arrows from the fresh source and `cτ` on arrows to the fresh sink. -/
+/-- Capacities on the combined arrow family: {lean}`cap` on original arrows, {lean}`c` on split
+arrows, {lean}`cσ` on arrows from the fresh source and {lean}`cτ` on arrows to the fresh sink. -/
 def capacity {K : Type w} (cap : Assignment Q K) (c cσ cτ : V → K) :
     Assignment (SplitAuxTerminalHom Q A B) K :=
   auxTerminalCapacity (SplitHom.assignment cap c) (fun x ↦ cσ x.1) fun x ↦ cτ x.1
@@ -157,7 +160,7 @@ theorem capacity_nonneg [Zero K] [Preorder K] {cap : Assignment Q K} {c cσ cτ 
   · intro x hx
     exact hτ x.1 (mem_exits.mp hx).1
 
-/-- **Cuts after splitting and adjoining auxiliary terminals.** A source-to-sink cut pays for the
+/-- *Cuts after splitting and adjoining auxiliary terminals.* A source-to-sink cut pays for the
 source arrows to omitted entrances, the sink arrows from included exits, the split arrows crossing
 the cut, and the original arrows crossing the cut. -/
 theorem arrowSum_capacity [AddCommMonoid K] [Fintype V] [DecidableEq V]
@@ -173,8 +176,8 @@ theorem arrowSum_capacity [AddCommMonoid K] [Fintype V] [DecidableEq V]
 
 /-! ### Paths -/
 
-/-- Endpoint-indexed walks in `Q` correspond to walks between the selected entrances and exits in
-the split arrow family. -/
+/-- Endpoint-indexed walks in {lean}`Q` correspond to walks between the selected entrances and exits
+in the split arrow family. -/
 private noncomputable abbrev splitWalkEquiv (Q : V → V → Type v) (A B : Finset V) :
     (Σ a : A, Σ b : B, ArrowWalk Q a b) ≃
       (Σ a : entrances A, Σ b : exits B, ArrowWalk (SplitHom Q) a b) :=
@@ -208,15 +211,15 @@ private theorem splitWalkEquiv_symm_apply
     congr 1
     exact (ArrowWalk.splitLift_splitProj p).symm
 
-/-- Walks from `A` to `B` in the original arrow family correspond to walks from the fresh source
-to the fresh sink after vertex splitting and adjoining auxiliary terminals. -/
+/-- Walks from {lean}`A` to {lean}`B` in the original arrow family correspond to walks from the
+fresh source to the fresh sink after vertex splitting and adjoining auxiliary terminals. -/
 noncomputable def walkEquiv (Q : V → V → Type v) (A B : Finset V) :
     (Σ a : A, Σ b : B, ArrowWalk Q a b) ≃
       ArrowWalk (SplitAuxTerminalHom Q A B) (inr false) (inr true) :=
   (splitWalkEquiv Q A B).trans
     (AuxTerminalHom.walkEquiv (SplitHom Q) (entrances A) (exits B))
 
-/-- Lift an original walk from `a ∈ A` to `b ∈ B` through vertex splitting and the auxiliary
+/-- Lift an original walk from $`a \in A` to $`b \in B` through vertex splitting and the auxiliary
 terminals. -/
 noncomputable def lift {a b : V} (ha : a ∈ A) (hb : b ∈ B) (p : ArrowWalk Q a b) :
     ArrowWalk (SplitAuxTerminalHom Q A B) (inr false) (inr true) :=
@@ -272,7 +275,8 @@ theorem vertices_lift {a b : V} (ha : a ∈ A) (hb : b ∈ B) (p : ArrowWalk Q a
       inr false :: (p.vertices.flatMap fun x ↦ [(x, false), (x, true)]).map inl ++ [inr true] := by
   rw [lift_eq, AuxTerminalHom.vertices_lift, ArrowWalk.vertices_splitLift_true]
 
-/-- A split copy of `x` lies on the combined lift exactly when `x` lies on the original walk. -/
+/-- A split copy of {lean}`x` lies on the combined lift exactly when {lean}`x` lies on the original
+walk. -/
 @[simp]
 theorem inl_mk_mem_vertices_lift {a b x : V} (c : Bool) (ha : a ∈ A) (hb : b ∈ B)
     (p : ArrowWalk Q a b) :
@@ -280,8 +284,8 @@ theorem inl_mk_mem_vertices_lift {a b x : V} (c : Bool) (ha : a ∈ A) (hb : b �
   rw [lift_eq, AuxTerminalHom.vertices_lift]
   simp
 
-/-- The combined lift traverses the split arrow of `x` exactly when the original walk visits
-`x`. -/
+/-- The combined lift traverses the split arrow of {lean}`x` exactly when the original walk visits
+{lean}`x`. -/
 @[simp]
 theorem split_mem_arrows_lift {a b x : V} (ha : a ∈ A) (hb : b ∈ B) (p : ArrowWalk Q a b) :
     ⟨inl (x, false), inl (x, true), AuxTerminalHom.original (SplitHom.split x)⟩ ∈
@@ -335,7 +339,8 @@ theorem pairwise_internallyDisjoint_lift_iff {I : Type*} {a b : I → V}
   simp only [internallyDisjoint_lift_iff]
 
 /-- Traffic through a split arrow. For a family of combined lifts of directed paths, each with
-weight `w`, the traffic on the split arrow of `x` is `w` times the number of paths through `x`. -/
+weight {lean}`w`, the traffic on the split arrow of {lean}`x` is {lean}`w` times the number of paths
+through {lean}`x`. -/
 theorem sum_walkAssignment_lift_split {ι K : Type*} [Fintype ι] [AddCommMonoid K]
     [DecidableEq V] {a b : ι → V} (ha : ∀ i, a i ∈ A) (hb : ∀ i, b i ∈ B)
     {P : ∀ i, ArrowWalk Q (a i) (b i)} (hP : ∀ i, (P i).IsPath) (w : K) (x : V) :

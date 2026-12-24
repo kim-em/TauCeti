@@ -8,20 +8,25 @@ module
 public import Mathlib.Combinatorics.SimpleGraph.Acyclic
 public import TauCeti.Combinatorics.SimpleGraph.Cohomology.Basic
 public import TauCeti.Combinatorics.SimpleGraph.ComponentRoot
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Holonomy of graph cochains along walks
 
-The **holonomy** of a `1`-cochain `σ` of a simple graph along a walk is the product of the values of
-`σ` on the darts of the walk. It is multiplicative under concatenation, inverted by reversal, and
-along a walk from `u` to `v` the holonomy of the coboundary of `φ` is `φ v / φ u`.
+The *holonomy* of a $`1`-cochain $`\sigma` of a simple graph along a walk is the product of the
+values of $`\sigma` on the darts of the walk. It is multiplicative under concatenation, inverted by
+reversal, and along a walk from $`u` to $`v` the holonomy of the coboundary of $`\varphi` is
+$`\varphi v / \varphi u`.
 
 Holonomy detects first cohomology: a cochain is a coboundary exactly when its holonomy along every
-closed walk is trivial, so two cochains have the same class in `H¹(G, A)` exactly when they have the
-same holonomy along every closed walk. On a forest a path is determined by its endpoints, so every
-cochain is a coboundary and the first cohomology is trivial. In particular, one can assign two
-colours to the vertices of a forest with prescribed agreement or disagreement on each edge.
-This gives the vertex signs used in `TauCeti.Algebra.Cluster.ExchangeMatrix.QuasiCartan.Acyclic`.
+closed walk is trivial, so two cochains have the same class in $`H^1(G, A)` exactly when they have
+the same holonomy along every closed walk. On a forest a path is determined by its endpoints, so
+every cochain is a coboundary and the first cohomology is trivial. In particular, one can assign two
+colours to the vertices of a forest with prescribed agreement or disagreement on each edge. This
+gives the vertex signs used in
+{module -checked}`TauCeti.Algebra.Cluster.ExchangeMatrix.QuasiCartan.Acyclic`.
 
 These are the invariants classifying parameter families attached to the edges of a graph up to a
 change of vertex scalars, such as the leading units of the parameters of a simply laced quiver Hecke
@@ -29,29 +34,29 @@ algebra.
 
 ## Main definitions
 
-* `SimpleGraph.Walk.holonomy`: the holonomy of a cochain along a walk, as a homomorphism in the
-  cochain.
+* {forward}`SimpleGraph.Walk.holonomy`: the holonomy of a cochain along a walk, as a homomorphism in
+  the cochain.
 
 ## Main results
 
-* `SimpleGraph.Walk.holonomy_append`, `SimpleGraph.Walk.holonomy_reverse`: behaviour under
-  concatenation and reversal.
-* `SimpleGraph.Walk.holonomy_coboundary`: the holonomy of a coboundary telescopes.
-* `SimpleGraph.FirstCohomology.mk_eq_one_of_forall_isPath`: a cochain whose holonomy along paths
-  depends only on their endpoints is a coboundary.
-* `SimpleGraph.FirstCohomology.mk_eq_one_iff_forall_holonomy`: a cochain is a coboundary exactly
-  when its holonomy along every closed walk is trivial.
-* `SimpleGraph.FirstCohomology.mk_eq_mk_iff_forall_holonomy`: two cochains have the same class
-  exactly when they have the same holonomy along every closed walk.
-* `SimpleGraph.IsAcyclic.firstCohomology_mk_eq_one`,
-  `SimpleGraph.IsAcyclic.subsingleton_firstCohomology`: the first cohomology of a forest is
+* {forward}`SimpleGraph.Walk.holonomy_append`, {forward}`SimpleGraph.Walk.holonomy_reverse`:
+  behaviour under concatenation and reversal.
+* {forward}`SimpleGraph.Walk.holonomy_coboundary`: the holonomy of a coboundary telescopes.
+* {forward}`SimpleGraph.FirstCohomology.mk_eq_one_of_forall_isPath`: a cochain whose holonomy along
+  paths depends only on their endpoints is a coboundary.
+* {forward}`SimpleGraph.FirstCohomology.mk_eq_one_iff_forall_holonomy`: a cochain is a coboundary
+  exactly when its holonomy along every closed walk is trivial.
+* {forward}`SimpleGraph.FirstCohomology.mk_eq_mk_iff_forall_holonomy`: two cochains have the same
+  class exactly when they have the same holonomy along every closed walk.
+* {forward}`SimpleGraph.IsAcyclic.firstCohomology_mk_eq_one`,
+  {forward}`SimpleGraph.IsAcyclic.subsingleton_firstCohomology`: the first cohomology of a forest is
   trivial.
-* `SimpleGraph.IsAcyclic.exists_bool_eq_iff_of_adj`: a symmetric predicate on edges of a forest
-  can be realized by equality of vertex colours.
+* {forward}`SimpleGraph.IsAcyclic.exists_bool_eq_iff_of_adj`: a symmetric predicate on edges of a
+  forest can be realized by equality of vertex colours.
 
 ## References
 
-C. Couture, *Skew-Zigzag Algebras*, Section 4, https://arxiv.org/abs/1509.08405, for the first
+C. Couture, _Skew-Zigzag Algebras_, Section 4, https://arxiv.org/abs/1509.08405, for the first
 cohomology of a graph with coefficients in the units of a field, and the integration of a cochain
 along paths from a root of every connected component.
 -/
@@ -64,7 +69,7 @@ variable {V : Type*} {G : SimpleGraph V} {A : Type*} [CommGroup A]
 
 namespace Walk
 
-/-- The **holonomy** of a `1`-cochain along a walk: the product of its values on the darts of the
+/-- The *holonomy* of a $`1`-cochain along a walk: the product of its values on the darts of the
 walk. It is a homomorphism in the cochain. -/
 def holonomy {u v : V} (p : G.Walk u v) : G.oneCochains A →* A where
   toFun σ := (p.darts.map (σ : G.Dart → A)).prod
@@ -106,8 +111,8 @@ theorem holonomy_reverse {u v : V} (p : G.Walk u v) (σ : G.oneCochains A) :
   | cons h p ih =>
     simp [ih, mul_comm, ← oneCochains_apply_symm σ ⟨(_, _), h⟩]
 
-/-- **The holonomy of a coboundary telescopes**: along a walk from `u` to `v` it is the quotient of
-the values at `v` and at `u`. -/
+/-- *The holonomy of a coboundary telescopes*: along a walk from {lean}`u` to {lean}`v` it is the
+quotient of the values at {lean}`v` and at {lean}`u`. -/
 @[simp]
 theorem holonomy_coboundary {u v : V} (p : G.Walk u v) (φ : V → A) :
     p.holonomy (G.coboundary A φ) = φ v / φ u := by
@@ -119,7 +124,7 @@ end Walk
 
 namespace FirstCohomology
 
-/-- **A cochain whose holonomy along paths depends only on their endpoints is a coboundary**: the
+/-- *A cochain whose holonomy along paths depends only on their endpoints is a coboundary*: the
 holonomy along a path from the root of the connected component of a vertex is a vertex function
 whose coboundary is the cochain. -/
 theorem mk_eq_one_of_forall_isPath {σ : G.oneCochains A}
@@ -144,7 +149,7 @@ theorem mk_eq_one_of_forall_isPath {σ : G.oneCochains A}
   -- Otherwise the path to `v` extended by the edge is a path to `w`.
   · simp [hpot hroot _ ((isPath_componentPath G v).concat hw h)]
 
-/-- **A cochain is a coboundary exactly when its holonomy along every closed walk is trivial.** -/
+/-- *A cochain is a coboundary exactly when its holonomy along every closed walk is trivial.* -/
 theorem mk_eq_one_iff_forall_holonomy {σ : G.oneCochains A} :
     mk G A σ = 1 ↔ ∀ ⦃u : V⦄ (p : G.Walk u u), p.holonomy σ = 1 := by
   constructor
@@ -155,8 +160,8 @@ theorem mk_eq_one_iff_forall_holonomy {σ : G.oneCochains A} :
     have := h (p.append q.reverse)
     rwa [Walk.holonomy_append, Walk.holonomy_reverse, mul_inv_eq_one] at this
 
-/-- **Two cochains have the same cohomology class exactly when they have the same holonomy along
-every closed walk.** -/
+/-- *Two cochains have the same cohomology class exactly when they have the same holonomy along
+every closed walk.* -/
 theorem mk_eq_mk_iff_forall_holonomy {σ τ : G.oneCochains A} :
     mk G A σ = mk G A τ ↔ ∀ ⦃u : V⦄ (p : G.Walk u u), p.holonomy σ = p.holonomy τ := by
   rw [← div_eq_one, ← map_div, mk_eq_one_iff_forall_holonomy]
@@ -164,7 +169,7 @@ theorem mk_eq_mk_iff_forall_holonomy {σ τ : G.oneCochains A} :
 
 end FirstCohomology
 
-/-- **Every cochain on a forest is a coboundary**, since a path in a forest is determined by its
+/-- *Every cochain on a forest is a coboundary*, since a path in a forest is determined by its
 endpoints. -/
 theorem IsAcyclic.firstCohomology_mk_eq_one (hG : G.IsAcyclic) (σ : G.oneCochains A) :
     FirstCohomology.mk G A σ = 1 :=
@@ -194,7 +199,7 @@ theorem IsAcyclic.exists_bool_eq_iff_of_adj (hG : G.IsAcyclic) (P : V → V → 
   have hj := Int.units_eq_one_or (ε j)
   grind
 
-/-- **The first cohomology of a forest is trivial.** -/
+/-- *The first cohomology of a forest is trivial.* -/
 theorem IsAcyclic.subsingleton_firstCohomology (hG : G.IsAcyclic) :
     Subsingleton (G.FirstCohomology A) := by
   refine ⟨fun x y ↦ ?_⟩

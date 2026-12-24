@@ -6,16 +6,20 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Combinatorics.RibbonGraph.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cycle data of a bipartite ribbon graph
 
-Packages vertex and face degrees into `cycleData`, relates it to `fullCycleType`, and proves
-isomorphism invariance.
+Packages vertex and face degrees into
+{forward (full := TauCeti.BipartiteRibbonGraph.cycleData)}`cycleData`, relates it to
+{name (full := Equiv.Perm.fullCycleType)}`fullCycleType`, and proves isomorphism invariance.
 
 ## References
 
-* S. K. Lando, A. K. Zvonkin, *Graphs on Surfaces and Their Applications*, Encyclopaedia of
+* S. K. Lando, A. K. Zvonkin, _Graphs on Surfaces and Their Applications_, Encyclopaedia of
   Mathematical Sciences 141, Springer 2004, §1.3 and §1.5.
 -/
 
@@ -54,7 +58,7 @@ theorem fullCycleType_facePerm :
 
 /-! ### Cycle data of a bipartite ribbon graph -/
 
-/-- The ordered triple of black-vertex, white-vertex, and face degree partitions of `Γ`. -/
+/-- The ordered triple of black-vertex, white-vertex, and face degree partitions of {lean}`Γ`. -/
 def cycleData : Multiset ℕ × Multiset ℕ × Multiset ℕ :=
   (Finset.univ.val.map Γ.blackDegree, Finset.univ.val.map Γ.whiteDegree,
     Finset.univ.val.map Γ.faceDegree)
@@ -63,17 +67,19 @@ def cycleData : Multiset ℕ × Multiset ℕ × Multiset ℕ :=
 theorem cycleData_def : Γ.cycleData = (Finset.univ.val.map Γ.blackDegree,
     Finset.univ.val.map Γ.whiteDegree, Finset.univ.val.map Γ.faceDegree) := (rfl)
 
-/-- The degree partitions of `Γ` are the full cycle types of `rotB`, `rotW`, and `facePerm`. -/
+/-- The degree partitions of {lean}`Γ` are the full cycle types of {name}`rotB`, {name}`rotW`, and
+{name}`facePerm`. -/
 theorem cycleData_eq_fullCycleType :
     Γ.cycleData = (fullCycleType Γ.rotB, fullCycleType Γ.rotW, fullCycleType Γ.facePerm) := by
   rw [cycleData_def, fullCycleType_rotB, fullCycleType_rotW, fullCycleType_facePerm]
 
-/-- Each of the three degree partitions of `Γ` sums to the number of edges. -/
+/-- Each of the three degree partitions of {lean}`Γ` sums to the number of edges. -/
 theorem sum_cycleData : (Γ.cycleData.1.sum, Γ.cycleData.2.1.sum, Γ.cycleData.2.2.sum) =
     (Fintype.card Γ.E, Fintype.card Γ.E, Fintype.card Γ.E) := by
   simp [cycleData_def, Γ.sum_blackDegree, Γ.sum_whiteDegree, Γ.sum_faceDegree]
 
-/-- The numbers of parts of the three degree partitions are `|B|`, `|W|`, and `faceCount`. -/
+/-- The numbers of parts of the three degree partitions are $`|B|`, $`|W|`, and {name}`faceCount`.
+-/
 theorem card_cycleData : (Γ.cycleData.1.card, Γ.cycleData.2.1.card, Γ.cycleData.2.2.card) =
     (Fintype.card Γ.B, Fintype.card Γ.W, Γ.faceCount) := by simp [cycleData_def, faceCount_def]
 

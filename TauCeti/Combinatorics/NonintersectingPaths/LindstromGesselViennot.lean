@@ -12,46 +12,49 @@ import Mathlib.Data.Fintype.Sigma
 import Mathlib.Data.Set.Finite.Lemmas
 import TauCeti.Combinatorics.Quiver.FinitePaths
 import TauCeti.Combinatorics.Quiver.Vertices
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Lindström–Gessel–Viennot lemma
 
-If there are only finitely many paths from each source `a i` to each sink `b j` of a quiver whose
-arrows carry weights in a commutative ring, then the determinant of the path matrix is the signed
-sum, over permutations `σ`, of the total weight of the vertex-disjoint families whose `k`-th path
-runs from `a (σ k)` to `b k` (`TauCeti.Quiver.det_pathMatrix`). When only the identity
-permutation admits vertex-disjoint families, the determinant is `disjointWeight w a b`
-(`TauCeti.Quiver.det_pathMatrix_eq_disjointWeight`).
+If there are only finitely many paths from each source $`a(i)` to each sink $`b(j)` of a quiver
+whose arrows carry weights in a commutative ring, then the determinant of the path matrix is the
+signed sum, over permutations $`\sigma`, of the total weight of the vertex-disjoint families whose
+$`k`-th path runs from $`a(\sigma(k))` to $`b(k)` ({forward}`TauCeti.Quiver.det_pathMatrix`). When
+only the identity permutation admits vertex-disjoint families, the determinant is
+$`\operatorname{disjointWeight}(w, a, b)`
+({forward}`TauCeti.Quiver.det_pathMatrix_eq_disjointWeight`).
 
 The finiteness hypothesis makes every path from a source to a sink simple
-(`Quiver.Path.vertices_nodup_of_finite`); directed cycles elsewhere in the quiver are allowed.
+({name}`Quiver.Path.vertices_nodup_of_finite`); directed cycles elsewhere in the quiver are allowed.
 
 ## Proof
 
 Expanding the determinant writes it as the signed sum over all families of paths, and the
 vertex-disjoint families give the right-hand side. The remaining families cancel in pairs under a
-sign-reversing, weight-preserving involution. A family is recorded by the source and the path
-ending at each sink. For an intersecting family let `i` be the least sink index whose path meets
-another path, let `v` be the last vertex of that path lying on another path, and let `j` be the
-least index other than `i` whose path passes through `v`. Exchanging the parts of the `i`-th and
-`j`-th paths before `v` swaps their sources and keeps the multiset of arrows. Because the paths
-are simple, the exchanged family selects the same `i`, `v` and `j`, so the exchange undoes itself.
-This is a variant of the classical exchange of path segments at a common vertex from the
-references below, with its own rule for choosing `i`, `v` and `j`. The rules printed there
-differ: Krattenthaler takes the lexicographically largest pair of intersecting paths and swaps
-their parts before the last common point, but as stated that choice need not be an involution,
-because the pair it selects can change after the swap, and Stanley only asks for an involution
-of the same kind.
+sign-reversing, weight-preserving involution. A family is recorded by the source and the path ending
+at each sink. For an intersecting family let $`i` be the least sink index whose path meets another
+path, let $`v` be the last vertex of that path lying on another path, and let $`j` be the least
+index other than $`i` whose path passes through $`v`. Exchanging the parts of the $`i`-th and
+$`j`-th paths before $`v` swaps their sources and keeps the multiset of arrows. Because the paths
+are simple, the exchanged family selects the same $`i`, $`v` and $`j`, so the exchange undoes
+itself. This is a variant of the classical exchange of path segments at a common vertex from the
+references below, with its own rule for choosing $`i`, $`v` and $`j`. The rules printed there
+differ: Krattenthaler takes the lexicographically largest pair of intersecting paths and swaps their
+parts before the last common point, but as stated that choice need not be an involution, because the
+pair it selects can change after the swap, and Stanley only asks for an involution of the same kind.
 
 ## References
 
-* B. Lindström, *On the vector representations of induced matroids*, Bull. London Math. Soc. 5
+* B. Lindström, _On the vector representations of induced matroids_, Bull. London Math. Soc. 5
   (1973), 85–90.
-* I. M. Gessel and X. Viennot, *Binomial determinants, paths, and hook length formulae*, Adv.
+* I. M. Gessel and X. Viennot, _Binomial determinants, paths, and hook length formulae_, Adv.
   Math. 58 (1985), 300–321.
-* C. Krattenthaler, *Lattice path enumeration*, in *Handbook of Enumerative Combinatorics*,
+* C. Krattenthaler, _Lattice path enumeration_, in _Handbook of Enumerative Combinatorics_,
   CRC Press (2015), Theorem 10.13.1.
-* R. P. Stanley, *Enumerative Combinatorics*, Vol. 1, 2nd ed., Cambridge University Press (2012),
+* R. P. Stanley, _Enumerative Combinatorics_, Vol. 1, 2nd ed., Cambridge University Press (2012),
   Theorem 2.7.1.
 -/
 
@@ -71,14 +74,14 @@ section Exchange
 
 variable [LinearOrder ι]
 
-/-- Some path of `F` other than the `k`-th one passes through `u`. -/
+/-- Some path of {lean}`F` other than the {lean}`k`-th one passes through {lean}`u`. -/
 private def Meets (F : ∀ k, Σ s, Path (a s) (b k)) (k : ι) (u : V) : Prop :=
   ∃ l, l ≠ k ∧ u ∈ (F l).2.vertices
 
-/-- `G` arises from the intersecting family `F` by the exchange of the proof sketch: `i` is the
-least index whose path meets another path, `v` the last vertex of the `i`-th path on another
-path, and `j` the least index other than `i` whose path passes through `v`. The parts before
-`v` of the `i`-th and `j`-th paths are exchanged. -/
+/-- {lean}`G` arises from the intersecting family {lean}`F` by the exchange of the proof sketch:
+$`i` is the least index whose path meets another path, $`v` the last vertex of the $`i`-th path on
+another path, and $`j` the least index other than $`i` whose path passes through $`v`. The parts
+before $`v` of the $`i`-th and $`j`-th paths are exchanged. -/
 private def IsExchange (F G : ∀ k, Σ s, Path (a s) (b k)) : Prop :=
   ∃ (i j : ι) (v : V) (s t : ι) (p₁ : Path (a s) v) (p₂ : Path v (b i)) (q₁ : Path (a t) v)
     (q₂ : Path v (b j)),
@@ -88,7 +91,7 @@ private def IsExchange (F G : ∀ k, Σ s, Path (a s) (b k)) : Prop :=
     IsLeast {l | l ≠ i ∧ v ∈ (F l).2.vertices} j ∧
     G = Function.update (Function.update F i ⟨t, q₁.comp p₂⟩) j ⟨s, p₁.comp q₂⟩
 
-/-- The entries of a family after its `i`-th and `j`-th entries are replaced. -/
+/-- The entries of a family after its {lean}`i`-th and {lean}`j`-th entries are replaced. -/
 private theorem update_update_apply (F : ∀ k, Σ s, Path (a s) (b k)) {i j : ι} (hij : i ≠ j)
     (x : Σ s, Path (a s) (b i)) (y : Σ s, Path (a s) (b j)) :
     Function.update (Function.update F i x) j y i = x ∧
@@ -98,9 +101,10 @@ private theorem update_update_apply (F : ∀ k, Σ s, Path (a s) (b k)) {i j : �
   · rw [Function.update_of_ne hij, Function.update_self]
   · rw [Function.update_of_ne hlj, Function.update_of_ne hli]
 
-/-- If `G` agrees with `F` away from `i` and `j`, and the `i`-th and `j`-th paths of `G` together
-pass through every vertex that those of `F` pass through, then a path of index `k ≠ i, j` meets
-the other paths of `G` wherever it meets the other paths of `F`. -/
+/-- If {lean}`G` agrees with {lean}`F` away from {lean}`i` and {lean}`j`, and the {lean}`i`-th and
+{lean}`j`-th paths of {lean}`G` together pass through every vertex that those of {lean}`F` pass
+through, then a path of index $`k \ne i, j` meets the other paths of {lean}`G` wherever it meets the
+other paths of {lean}`F`. -/
 private theorem Meets.of_union {F G : ∀ k, Σ s, Path (a s) (b k)} {i j k : ι} {u : V}
     (h : Meets F k u) (hki : k ≠ i) (hkj : k ≠ j)
     (hunion : u ∈ (F i).2.vertices ∨ u ∈ (F j).2.vertices →
@@ -283,14 +287,14 @@ private theorem IsExchange.prod_weight [Fintype ι] [CommMonoid R] (w : ∀ {x y
     simp only [mem_compl, mem_insert, mem_singleton, not_or] at hk
     rw [hG k hk.1 hk.2]
 
-/-- The exchange of an intersecting family, chosen by `exists_isExchange`. -/
+/-- The exchange of an intersecting family, chosen by {name}`exists_isExchange`. -/
 private noncomputable def exchange [Finite ι] (F : ∀ k, Σ s, Path (a s) (b k))
     (hF : ¬Pairwise fun k l ↦ (F k).2.vertices.Disjoint (F l).2.vertices) :
     ∀ k, Σ s, Path (a s) (b k) :=
   Classical.choose (exists_isExchange F hF)
 
 omit hs in
-/-- `exchange F hF` is an exchange of `F`. -/
+/-- {lean}`exchange F hF` is an exchange of {lean}`F`. -/
 private theorem isExchange_exchange [Finite ι] (F : ∀ k, Σ s, Path (a s) (b k))
     (hF : ¬Pairwise fun k l ↦ (F k).2.vertices.Disjoint (F l).2.vertices) :
     IsExchange F (exchange F hF) :=
@@ -300,7 +304,7 @@ end Exchange
 
 /-! ### Families of paths of a given type -/
 
-/-- Record a family of type `σ` by the source and the path ending at each sink. -/
+/-- Record a family of type $`\sigma` by the source and the path ending at each sink. -/
 private def toSigmaFamily (x : Σ σ : Perm ι, ∀ k, Path (a (σ k)) (b k)) :
     ∀ k, Σ s, Path (a s) (b k) :=
   fun k ↦ ⟨x.1 k, x.2 k⟩
@@ -320,11 +324,12 @@ private theorem ofSigmaFamily_fst_apply (F : ∀ k, Σ s, Path (a s) (b k))
     (hF : Function.Bijective fun k ↦ (F k).1) (k : ι) : (ofSigmaFamily F hF).1 k = (F k).1 :=
   rfl
 
-/-- The paths of `ofSigmaFamily F hF` are those of `F`, so the weights agree. This is the
-second-component apply lemma in the form used below. A bare `(ofSigmaFamily F hF).2 k = (F k).2`
-is no use to `rw` or `simp`: the types of its sides agree only definitionally (through the sources
-`(ofSigmaFamily F hF).1 k` and `(F k).1`), so rewriting under `Path.weight` leaves a term that is
-not type-correct. -/
+/-- The paths of {lean}`ofSigmaFamily F hF` are those of {lean}`F`, so the weights agree. This is
+the second-component apply lemma in the form used below. A bare
+{lean}`∀ k, (ofSigmaFamily F hF).2 k = (F k).2` is no use to {tactic}`rw` or {tactic}`simp`: the
+types of its sides agree only definitionally (through the sources {lean}`(ofSigmaFamily F hF).1` at
+$`k` and {lean}`fun k => (F k).1` at $`k`), so rewriting under {name}`Path.weight` leaves a term
+that is not type-correct. -/
 private theorem prod_weight_ofSigmaFamily [Fintype ι] [CommMonoid R]
     (w : ∀ {x y : V}, (x ⟶ y) → R) (F : ∀ k, Σ s, Path (a s) (b k))
     (hF : Function.Bijective fun k ↦ (F k).1) :
@@ -410,10 +415,10 @@ private theorem det_pathMatrix_of_linearOrder [CommRing R] [Fintype ι] [LinearO
   rw [hdet, ← sub_eq_zero, ← sum_sub_distrib, sum_congr rfl fun σ _ ↦ hrhs σ, sum_sigma']
   exact sum_sign_smul_prod_weight_eq_zero w
 
-/-- **The Lindström–Gessel–Viennot lemma.** If there are only finitely many paths from each
-source `a i` to each sink `b j`, the determinant of the path matrix is the signed sum, over
-permutations `σ`, of the total weight of the vertex-disjoint families whose `k`-th path runs
-from `a (σ k)` to `b k`. -/
+/-- *The Lindström–Gessel–Viennot lemma.* If there are only finitely many paths from each
+source $`a(i)` to each sink $`b(j)`, the determinant of the path matrix is the signed sum, over
+permutations $`\sigma`, of the total weight of the vertex-disjoint families whose $`k`-th path runs
+from $`a(\sigma(k))` to $`b(k)`. -/
 theorem det_pathMatrix [CommRing R] [Fintype ι] [DecidableEq ι]
     (w : ∀ {x y : V}, (x ⟶ y) → R) (a b : ι → V) [∀ i j, Finite (Path (a i) (b j))] :
     (pathMatrix w a b).det = ∑ σ : Perm ι, Perm.sign σ • disjointWeight w (a ∘ σ) b := by
@@ -421,7 +426,7 @@ theorem det_pathMatrix [CommRing R] [Fintype ι] [DecidableEq ι]
   convert det_pathMatrix_of_linearOrder w a b
 
 /-- If only the identity permutation admits vertex-disjoint families, the determinant of the path
-matrix is the total weight of the vertex-disjoint families from `a k` to `b k`. -/
+matrix is the total weight of the vertex-disjoint families from $`a(k)` to $`b(k)`. -/
 theorem det_pathMatrix_eq_disjointWeight [CommRing R] [Fintype ι] [DecidableEq ι]
     (w : ∀ {x y : V}, (x ⟶ y) → R) (a b : ι → V) [∀ i j, Finite (Path (a i) (b j))]
     (h : ∀ σ : Perm ι, σ ≠ 1 → ∀ P : ∀ k, Path (a (σ k)) (b k), ¬IsVertexDisjoint P) :

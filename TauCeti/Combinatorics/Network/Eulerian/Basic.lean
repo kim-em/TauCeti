@@ -8,19 +8,21 @@ module
 public import TauCeti.Combinatorics.Network.Augmentation
 public import TauCeti.Combinatorics.Network.Degree
 
+set_option doc.verso true
+
 /-!
 # Eulerian circuits of an arrow family
 
 An Eulerian circuit is a closed directed walk traversing every arrow exactly once. Arrows
 retain their identities, so parallel arrows are distinct and loops are allowed. The imported
-`TauCeti.Combinatorics.Network.Degree` module supplies the in-degree and out-degree API.
+{module}`TauCeti.Combinatorics.Network.Degree` module supplies the in-degree and out-degree API.
 
 An Eulerian circuit has length equal to the number of arrows, balances the degrees at every
 vertex, and gives directed walks between any two vertices with positive out-degree. These are
 the necessary conditions in Euler's criterion for a finite directed multigraph. The balance
 proof uses the circulation associated to a closed walk, rather than counting visits again.
 
-The conventions follow R. P. Stanley, *Topics in Algebraic Combinatorics*, draft of
+The conventions follow R. P. Stanley, _Topics in Algebraic Combinatorics_, draft of
 1 February 2013, Chapter 10, Theorems 10.1 and 10.2, pp. 190–192.
 -/
 
@@ -89,7 +91,7 @@ theorem isEulerianCircuit_comp_comm {t : V} (p : ArrowWalk Q s t) (q : ArrowWalk
     fun ⟨hn, hm⟩ ↦ ⟨List.nodup_append_comm.1 hn,
       fun a ↦ List.mem_append.2 (List.mem_append.1 (hm a)).symm⟩⟩
 
-/-- Weighting an Eulerian circuit by `q` assigns `q` to every arrow. -/
+/-- Weighting an Eulerian circuit by {lean}`q` assigns {lean}`q` to every arrow. -/
 @[simp]
 theorem IsEulerianCircuit.walkAssignment_eq {K : Type*} [AddMonoid K]
     (h : c.IsEulerianCircuit) (q : K) : walkAssignment c q = fun _ _ _ ↦ q := by

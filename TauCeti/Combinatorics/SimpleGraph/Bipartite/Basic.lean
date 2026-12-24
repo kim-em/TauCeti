@@ -14,41 +14,47 @@ import TauCeti.Combinatorics.SimpleGraph.Basic
 import TauCeti.Combinatorics.SimpleGraph.CycleGraph
 import TauCeti.Combinatorics.SimpleGraph.Metric
 import TauCeti.Data.Fin.Parity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bipartite restrictions and two-colourings
 
-Restricting a graph to pairs between two sets is intersection with the corresponding
-restriction of the complete graph (`SimpleGraph.between_eq_inf_top_between`), and on a finite
-vertex type the same decomposition holds for `edgeFinset` (`SimpleGraph.edgeFinset_between`),
-with `(⊤ : SimpleGraph V).between S T` having `S.toFinset.card * T.toFinset.card` edges when `S`
-and `T` are disjoint (`SimpleGraph.card_edgeFinset_top_between`). Complete-graph cuts characterize
-adjacency unconditionally via `Xor` (`SimpleGraph.top_between_compl_adj` and
-`SimpleGraph.symmDiff_top_between_compl_adj`) and respect symmetric difference
-(`SimpleGraph.top_between_symmDiff`). A bipartition `G.IsBipartiteWith s t`
-extends to a covering bipartition on the whole vertex type by adjoining the remaining isolated
-vertices to either side (`SimpleGraph.IsBipartiteWith.compl_right` and
-`SimpleGraph.IsBipartiteWith.compl_left`), and yields vertex covers given by either side or by
-replacing any subset `S` of the left side with its neighbours
-(`SimpleGraph.IsBipartiteWith.isVertexCover_left`,
-`SimpleGraph.IsBipartiteWith.isVertexCover_right`, and
-`SimpleGraph.IsBipartiteWith.isVertexCover_sdiff_union_biUnion_neighborSet`).
+Restricting a graph to pairs between two sets is intersection with the corresponding restriction of
+the complete graph ({forward}`SimpleGraph.between_eq_inf_top_between`), and on a finite vertex type
+the same decomposition holds for {forward_lean (ns := SimpleGraph.Coloring)}`edgeFinset`
+({forward}`SimpleGraph.edgeFinset_between`), with {forward_lean}`(⊤ : SimpleGraph V).between S T`
+having $`\#S \cdot \#T` edges when $`S` and $`T` are disjoint
+({forward}`SimpleGraph.card_edgeFinset_top_between`). Complete-graph cuts characterize adjacency
+unconditionally via {name}`Xor` ({forward}`SimpleGraph.top_between_compl_adj` and
+{forward}`SimpleGraph.symmDiff_top_between_compl_adj`) and respect symmetric difference
+({forward}`SimpleGraph.top_between_symmDiff`). A bipartition
+{forward_lean}`(G : SimpleGraph V).IsBipartiteWith (s : Set V) (t : Set V)` extends to a covering
+bipartition on the whole vertex type by adjoining the remaining isolated vertices to either side
+({forward}`SimpleGraph.IsBipartiteWith.compl_right` and
+{forward}`SimpleGraph.IsBipartiteWith.compl_left`), and yields vertex covers given by either side or
+by replacing any subset $`S` of the left side with its neighbours
+({forward}`SimpleGraph.IsBipartiteWith.isVertexCover_left`,
+{forward}`SimpleGraph.IsBipartiteWith.isVertexCover_right`, and
+{forward}`SimpleGraph.IsBipartiteWith.isVertexCover_sdiff_union_biUnion_neighborSet`).
 
-A walk in a graph coloured by `Bool` has even length exactly when its endpoints have the same
-colour (`SimpleGraph.Coloring.even_length_iff_congr`). On a preconnected graph every two vertices
-are joined by a walk, so whether two vertices share a colour does not depend on the colouring.
-Hence a preconnected graph carries at most two colourings by `Bool`, and any two of them either
-agree or are exchanged by `not`. In particular the two colour classes of a connected bipartite
-graph are determined up to their order, which is what makes constructions from a bipartition of a
-tree, such as the bipartite Coxeter element of a Coxeter system with a tree as Coxeter graph,
-independent of the colouring up to exchanging the two classes.
+A walk in a graph coloured by {name}`Bool` has even length exactly when its endpoints have the same
+colour ({name}`SimpleGraph.Coloring.even_length_iff_congr`). On a preconnected graph every two
+vertices are joined by a walk, so whether two vertices share a colour does not depend on the
+colouring. Hence a preconnected graph carries at most two colourings by {name}`Bool`, and any two of
+them either agree or are exchanged by {name}`not`. In particular the two colour classes of a
+connected bipartite graph are determined up to their order, which is what makes constructions from a
+bipartition of a tree, such as the bipartite Coxeter element of a Coxeter system with a tree as
+Coxeter graph, independent of the colouring up to exchanging the two classes.
 
 Likewise an endomorphism of a preconnected graph either keeps the colour of every vertex or changes
 the colour of every vertex; a permutation doing the latter matches the two colour classes, so the
-graph has an even number of vertices (`TauCeti.two_mul_card_filter_eq_true`). A cycle graph has a
-two-colouring exactly when it has an even number of vertices or a single vertex; on a cycle, which
-of the two happens is read off the parity of the number of steps the endomorphism moves a single
-vertex.
+graph has an even number of vertices
+({name (scope := "TauCeti.Data.Finset.Card")}`TauCeti.two_mul_card_filter_eq_true`). A cycle graph
+has a two-colouring exactly when it has an even number of vertices or a single vertex; on a cycle,
+which of the two happens is read off the parity of the number of steps the endomorphism moves a
+single vertex.
 
 Deleting one part of a bipartite graph isolates every vertex of the other part, so it leaves at
 least as many connected components as the other part has vertices; this is how an unbalanced
@@ -56,8 +62,8 @@ bipartition violates the toughness bounds for Hamiltonian cycles and paths. In t
 bipartite graph the independent sets are exactly the sets lying in one side, so on finite sides its
 independence number is the size of the larger side.
 
-A `k`-regular bipartite graph on `2k` vertices is the complete bipartite graph `K_{k,k}`: counting
-edges from either side shows that both colour classes have `k` vertices, so each vertex is
+A $`k`-regular bipartite graph on $`2k` vertices is the complete bipartite graph $`K_{k,k}`:
+counting edges from either side shows that both colour classes have $`k` vertices, so each vertex is
 adjacent to the whole of the other class.
 
 A graph is bipartite exactly when it has no cycle of odd length. A non-bipartite graph has a
@@ -66,56 +72,62 @@ two shorter closed walks, one of them of odd length.
 
 ## Main results
 
-* `SimpleGraph.top_between_compl_adj`, `SimpleGraph.symmDiff_top_between_compl_adj`: adjacency in
-  `(⊤ : SimpleGraph V).between S Sᶜ` and in `G ∆ (⊤ : SimpleGraph V).between S Sᶜ` is given by
-  `Xor`.
-* `SimpleGraph.edgeFinset_between`, `SimpleGraph.card_edgeFinset_top_between`: edge finset of
-  `G.between S T` and edge count of `(⊤ : SimpleGraph V).between S T` for disjoint `S` and `T`.
-* `SimpleGraph.card_edgeFinset_between`: the edges between disjoint finite sets `s` and `t` are
-  counted by the degrees from `s` into `t`; `SimpleGraph.card_edgeFinset_between_compl` is the
-  case of the cut of `s`.
-* `SimpleGraph.IsBipartiteWith.compl_right`, `SimpleGraph.IsBipartiteWith.compl_left`: extending a
-  bipartition to cover the whole vertex type.
-* `SimpleGraph.IsBipartiteWith.isVertexCover_left`,
-  `SimpleGraph.IsBipartiteWith.isVertexCover_right`,
-  `SimpleGraph.IsBipartiteWith.isVertexCover_sdiff_union_biUnion_neighborSet`: vertex covers
-  associated with a bipartition.
-* `SimpleGraph.IsBipartiteWith.ncard_le_card_connectedComponent_induce_compl`: deleting one part of
-  a bipartite graph leaves at least as many components as the other part has vertices.
-* `SimpleGraph.isIndepSet_completeBipartiteGraph_iff`,
-  `SimpleGraph.indepNum_completeBipartiteGraph`: the independent sets of a complete bipartite graph
-  lie in one side, and its independence number is the size of the larger side.
-* `SimpleGraph.exists_odd_cycleGraph_isContained_of_not_isBipartite`: a graph that is not
+* {forward}`SimpleGraph.top_between_compl_adj`,
+  {forward}`SimpleGraph.symmDiff_top_between_compl_adj`: adjacency in
+  {forward_lean}`(⊤ : SimpleGraph V).between S Sᶜ` and in
+  {forward_lean}`symmDiff (G : SimpleGraph V) ((⊤ : SimpleGraph V).between S Sᶜ)` is given by
+  {name}`Xor`.
+* {forward}`SimpleGraph.edgeFinset_between`, {forward}`SimpleGraph.card_edgeFinset_top_between`:
+  edge finset of {forward_lean}`(G : SimpleGraph V).between S T` and edge count of
+  {forward_lean}`(⊤ : SimpleGraph V).between S T` for disjoint $`S` and $`T`.
+* {forward}`SimpleGraph.card_edgeFinset_between`: the edges between disjoint finite sets $`s` and
+  $`t` are counted by the degrees from $`s` into $`t`;
+  {forward}`SimpleGraph.card_edgeFinset_between_compl` is the case of the cut of $`s`.
+* {forward}`SimpleGraph.IsBipartiteWith.compl_right`,
+  {forward}`SimpleGraph.IsBipartiteWith.compl_left`: extending a bipartition to cover the whole
+  vertex type.
+* {forward}`SimpleGraph.IsBipartiteWith.isVertexCover_left`,
+  {forward}`SimpleGraph.IsBipartiteWith.isVertexCover_right`,
+  {forward}`SimpleGraph.IsBipartiteWith.isVertexCover_sdiff_union_biUnion_neighborSet`: vertex
+  covers associated with a bipartition.
+* {forward}`SimpleGraph.IsBipartiteWith.ncard_le_card_connectedComponent_induce_compl`: deleting one
+  part of a bipartite graph leaves at least as many components as the other part has vertices.
+* {forward}`SimpleGraph.isIndepSet_completeBipartiteGraph_iff`,
+  {forward}`SimpleGraph.indepNum_completeBipartiteGraph`: the independent sets of a complete
+  bipartite graph lie in one side, and its independence number is the size of the larger side.
+* {forward}`SimpleGraph.exists_odd_cycleGraph_isContained_of_not_isBipartite`: a graph that is not
   bipartite contains a cycle graph of odd length at least three.
-* `SimpleGraph.isBipartite_iff_forall_isCycle_even_length`: a graph is bipartite exactly when
-  all its cycles have even length.
-* `SimpleGraph.IsBipartite.exists_sign`: a bipartite graph carries a sign `±1` changing along
-  every edge.
-* `SimpleGraph.Reachable.eq_zero_of_forall_adj_add_eq_zero`,
-  `SimpleGraph.ConnectedComponent.isBipartite_induce_supp_of_forall_adj_add_eq_zero` and
-  `SimpleGraph.exists_ne_zero_forall_adj_add_eq_zero_iff`: over a nontrivial linearly ordered
-  additive group, a nonzero function whose values add to zero along every edge exists exactly
-  when some connected component is bipartite; its sign is a proper `2`-colouring of each
+* {forward}`SimpleGraph.isBipartite_iff_forall_isCycle_even_length`: a graph is bipartite exactly
+  when all its cycles have even length.
+* {forward}`SimpleGraph.IsBipartite.exists_sign`: a bipartite graph carries a sign $`\pm1` changing
+  along every edge.
+* {forward}`SimpleGraph.Reachable.eq_zero_of_forall_adj_add_eq_zero`,
+  {forward}`SimpleGraph.ConnectedComponent.isBipartite_induce_supp_of_forall_adj_add_eq_zero` and
+  {forward}`SimpleGraph.exists_ne_zero_forall_adj_add_eq_zero_iff`: over a nontrivial linearly
+  ordered additive group, a nonzero function whose values add to zero along every edge exists
+  exactly when some connected component is bipartite; its sign is a proper $`2`-colouring of each
   component where it does not vanish.
-* `SimpleGraph.Coloring.eq_or_eq_recolorOfEquiv_boolNot`: on a preconnected graph, two
-  `Bool`-colourings agree or differ by exchanging the colours.
-* `SimpleGraph.Coloring.forall_apply_eq_or_forall_apply_eq_not`: on a preconnected graph, an
-  endomorphism either keeps the colour of every vertex or changes the colour of every vertex.
-* `SimpleGraph.IsRegularOfDegree.nonempty_iso_completeBipartiteGraph`: a `k`-regular bipartite
-  graph on `2k` vertices is isomorphic to the complete bipartite graph `K_{k,k}`, which is
-  `k`-regular (`SimpleGraph.isRegularOfDegree_completeBipartiteGraph`).
-* `SimpleGraph.isBipartite_cycleGraph_iff`: a cycle graph is bipartite exactly when it has an even
-  number of vertices or a single vertex.
-* `SimpleGraph.Coloring.cycleGraph_apply_add_eq_iff_even_val`,
-  `SimpleGraph.Coloring.cycleGraph_forall_apply_eq_iff_even_val_apply_zero` and
-  `SimpleGraph.Coloring.cycleGraph_forall_apply_eq_not_iff_odd_val_apply_zero`: colours alternate
-  around a cycle, so an endomorphism of a cycle preserves the colours exactly when it moves `0` an
-  even number of steps, and exchanges them exactly when it moves `0` an odd number of steps.
+* {forward}`SimpleGraph.Coloring.eq_or_eq_recolorOfEquiv_boolNot`: on a preconnected graph, two
+  {name}`Bool`-colourings agree or differ by exchanging the colours.
+* {forward}`SimpleGraph.Coloring.forall_apply_eq_or_forall_apply_eq_not`: on a preconnected graph,
+  an endomorphism either keeps the colour of every vertex or changes the colour of every vertex.
+* {forward}`SimpleGraph.IsRegularOfDegree.nonempty_iso_completeBipartiteGraph`: a $`k`-regular
+  bipartite graph on $`2k` vertices is isomorphic to the complete bipartite graph $`K_{k,k}`, which
+  is $`k`-regular ({forward}`SimpleGraph.isRegularOfDegree_completeBipartiteGraph`).
+* {forward}`SimpleGraph.isBipartite_cycleGraph_iff`: a cycle graph is bipartite exactly when it has
+  an even number of vertices or a single vertex.
+* {forward}`SimpleGraph.Coloring.cycleGraph_apply_add_eq_iff_even_val`,
+  {forward}`SimpleGraph.Coloring.cycleGraph_forall_apply_eq_iff_even_val_apply_zero` and
+  {forward}`SimpleGraph.Coloring.cycleGraph_forall_apply_eq_not_iff_odd_val_apply_zero`: colours
+  alternate around a cycle, so an endomorphism of a cycle preserves the colours exactly when it
+  moves $`0` an even number of steps, and exchanges them exactly when it moves $`0` an odd number of
+  steps.
 
 The results on functions adding to zero along every edge are adapted from
-`ASGT/GraphSpectra/SpectralTheory.lean` (`eq_zero_of_reachable_of_forall_adj_add_eq_zero` and
-`ConnectedComponent.isBipartite_of_exists_ne_zero_of_forall_adj_add_eq_zero`) of the project
-`lean-ASGT` (https://github.com/bjbraams/lean-ASGT).
+[ASGT/GraphSpectra/SpectralTheory.lean](https://github.com/bjbraams/lean-ASGT/blob/main/ASGT/GraphSpectra/SpectralTheory.lean)
+(the source's lemma that such a function vanishes on everything reachable from one of its zeros, and
+its lemma that a connected component carrying a nonzero such function is bipartite) of the project
+[lean-ASGT](https://github.com/bjbraams/lean-ASGT).
 -/
 
 public section
@@ -134,22 +146,24 @@ theorem between_eq_inf_top_between (G : SimpleGraph V) (s t : Set V) :
   simp only [between_adj, inf_adj, top_adj]
   exact and_congr_right fun h ↦ (and_iff_right h.ne).symm
 
-/-- Two vertices are adjacent in the complete-graph cut `(⊤ : SimpleGraph V).between S Sᶜ` if and
-only if exactly one of them belongs to `S`. -/
+/-- Two vertices are adjacent in the complete-graph cut {lean}`(⊤ : SimpleGraph V).between S Sᶜ` if
+and only if exactly one of them belongs to {lean}`S`. -/
 @[simp]
 theorem top_between_compl_adj (S : Set V) {u v : V} :
     ((⊤ : SimpleGraph V).between S Sᶜ).Adj u v ↔ Xor (u ∈ S) (v ∈ S) := by
   rw [between_adj, top_adj, Set.mem_compl_iff, Set.mem_compl_iff, Xor]
   refine ⟨?_, fun h => ⟨by rintro rfl; tauto, ?_⟩⟩ <;> tauto
 
-/-- Adjacency in `G` after toggling the cut `(⊤ : SimpleGraph V).between S Sᶜ` is given by `Xor`.
+/-- Adjacency in {lean}`G` after toggling the cut {lean}`(⊤ : SimpleGraph V).between S Sᶜ` is given
+by {name}`Xor`.
 -/
 theorem symmDiff_top_between_compl_adj (G : SimpleGraph V) (S : Set V) {u v : V} :
     (G ∆ (⊤ : SimpleGraph V).between S Sᶜ).Adj u v ↔
       Xor (G.Adj u v) (Xor (u ∈ S) (v ∈ S)) := by
   rw [symmDiff_adj, top_between_compl_adj]
 
-/-- The complete-graph cut of `S ∆ T` is the symmetric difference of the cuts of `S` and `T`. -/
+/-- The complete-graph cut of {lean}`S ∆ T` is the symmetric difference of the cuts of {lean}`S` and
+{lean}`T`. -/
 theorem top_between_symmDiff (S T : Set V) :
     (⊤ : SimpleGraph V).between (S ∆ T) (S ∆ T)ᶜ =
       (⊤ : SimpleGraph V).between S Sᶜ ∆ (⊤ : SimpleGraph V).between T Tᶜ := by
@@ -162,15 +176,15 @@ section Finite
 
 variable [Fintype V] [DecidableEq V]
 
-/-- The edge finset of `G.between S T` is the intersection of `G.edgeFinset` with the edges of the
-complete graph between `S` and `T`. -/
+/-- The edge finset of {lean}`G.between S T` is the intersection of {lean}`G.edgeFinset` with the
+edges of the complete graph between {lean}`S` and {lean}`T`. -/
 theorem edgeFinset_between (G : SimpleGraph V) [DecidableRel G.Adj] (S T : Set V)
     [DecidablePred (· ∈ S)] [DecidablePred (· ∈ T)] :
     (G.between S T).edgeFinset = G.edgeFinset ∩ ((⊤ : SimpleGraph V).between S T).edgeFinset := by
   rw [edgeFinset_inj.mpr (between_eq_inf_top_between G S T), edgeFinset_inf]
 
-/-- For disjoint vertex sets `S` and `T`, the complete-graph restriction between `S` and `T` has
-`S.toFinset.card * T.toFinset.card` edges. -/
+/-- For disjoint vertex sets {lean}`S` and {lean}`T`, the complete-graph restriction between
+{lean}`S` and {lean}`T` has {lean}`S.toFinset.card * T.toFinset.card` edges. -/
 theorem card_edgeFinset_top_between {S T : Set V} [DecidablePred (· ∈ S)] [DecidablePred (· ∈ T)]
     (hST : Disjoint S T) :
     ((⊤ : SimpleGraph V).between S T).edgeFinset.card = S.toFinset.card * T.toFinset.card := by
@@ -198,8 +212,8 @@ theorem card_edgeFinset_top_between {S T : Set V} [DecidablePred (· ∈ S)] [De
 
 end Finite
 
-/-- The edges of `G` between disjoint finite sets `s` and `t` are counted by the degrees from `s`
-into `t`. -/
+/-- The edges of {lean}`G` between disjoint finite sets {lean}`s` and {lean}`t` are counted by the
+degrees from {lean}`s` into {lean}`t`. -/
 theorem card_edgeFinset_between (G : SimpleGraph V) [DecidableRel G.Adj] {s t : Finset V}
     [Fintype (G.between ↑s ↑t).edgeSet] (h : Disjoint s t) :
     #(G.between ↑s ↑t).edgeFinset = ∑ v ∈ s, #{w ∈ t | G.Adj v w} := by
@@ -225,8 +239,8 @@ theorem card_edgeFinset_between (G : SimpleGraph V) [DecidableRel G.Adj] {s t : 
       · exact ⟨(a, b), by simp [ha, hb, hab], rfl⟩
       · exact ⟨(b, a), by simp [ha, hb, hab.symm], Sym2.eq_swap⟩
 
-/-- The edges of `G` across the cut of a finite set `s` are counted by the degrees from `s` into
-its complement. -/
+/-- The edges of {lean}`G` across the cut of a finite set {lean}`s` are counted by the degrees from
+{lean}`s` into its complement. -/
 theorem card_edgeFinset_between_compl [Fintype V] [DecidableEq V] (G : SimpleGraph V)
     [DecidableRel G.Adj] (s : Finset V) [Fintype (G.between ↑s (↑s)ᶜ).edgeSet] :
     #(G.between ↑s (↑s)ᶜ).edgeFinset = ∑ v ∈ s, #{w ∈ sᶜ | G.Adj v w} := by
@@ -235,8 +249,8 @@ theorem card_edgeFinset_between_compl [Fintype V] [DecidableEq V] (G : SimpleGra
   congr! 2
   rw [Finset.coe_compl]
 
-/-- Adjoining all vertices outside `s ∪ t` to the right side yields a bipartition with sides `s`
-and `sᶜ` covering the whole vertex type. -/
+/-- Adjoining all vertices outside $`s \cup t` to the right side yields a bipartition with sides
+{lean}`s` and $`s^c` covering the whole vertex type. -/
 theorem IsBipartiteWith.compl_right {G : SimpleGraph V} {s t : Set V}
     (h : G.IsBipartiteWith s t) : G.IsBipartiteWith s sᶜ where
   disjoint := disjoint_compl_right
@@ -244,8 +258,8 @@ theorem IsBipartiteWith.compl_right {G : SimpleGraph V} {s t : Set V}
     (And.imp_right fun hx ↦ h.disjoint.subset_compl_left hx)
     (And.imp_left fun hx ↦ h.disjoint.subset_compl_left hx)
 
-/-- Adjoining all vertices outside `s ∪ t` to the left side yields a bipartition with sides `tᶜ`
-and `t` covering the whole vertex type. -/
+/-- Adjoining all vertices outside $`s \cup t` to the left side yields a bipartition with sides
+$`t^c` and {lean}`t` covering the whole vertex type. -/
 theorem IsBipartiteWith.compl_left {G : SimpleGraph V} {s t : Set V}
     (h : G.IsBipartiteWith s t) : G.IsBipartiteWith tᶜ t :=
   h.symm.compl_right.symm
@@ -260,8 +274,8 @@ theorem IsBipartiteWith.isVertexCover_right {G : SimpleGraph V} {L R : Set V}
     (h : G.IsBipartiteWith L R) : G.IsVertexCover R :=
   h.symm.isVertexCover_left
 
-/-- Removing any set `S` from the left side `L` of a bipartition and adjoining the neighbours of
-`S` yields a vertex cover of `G`. -/
+/-- Removing any set {lean}`S` from the left side {lean}`L` of a bipartition and adjoining the
+neighbours of {lean}`S` yields a vertex cover of {lean}`G`. -/
 theorem IsBipartiteWith.isVertexCover_sdiff_union_biUnion_neighborSet {G : SimpleGraph V}
     {L R : Set V} (h : G.IsBipartiteWith L R) (S : Set V) :
     G.IsVertexCover ((L \ S) ∪ ⋃ x ∈ S, G.neighborSet x) := by
@@ -292,7 +306,7 @@ theorem IsBipartiteWith.ncard_le_card_connectedComponent_induce_compl [Finite V]
   rw [← Nat.card_coe_set_eq]
   exact Nat.card_le_card_of_injective f hf
 
-/-- **A cycle graph is bipartite exactly when it has an even number of vertices**, or a single
+/-- *A cycle graph is bipartite exactly when it has an even number of vertices*, or a single
 vertex, in which case it has no edges. -/
 @[simp]
 theorem isBipartite_cycleGraph_iff {n : ℕ} : (cycleGraph n).IsBipartite ↔ Even n ∨ n = 1 := by
@@ -306,9 +320,9 @@ theorem isBipartite_cycleGraph_iff {n : ℕ} : (cycleGraph n).IsBipartite ↔ Ev
     · exact IsBipartite.cycleGraph_of_even h
     · exact (colorable_of_fintype _).mono (by simp)
 
-/-- A closed sequence `f 0, f 1, …, f k = f 0` of odd length `k` whose consecutive terms are
-adjacent contains a cycle graph of odd length at least three. If a vertex repeats at positions
-`a < b < k`, the sequence splits into closed sequences of lengths `b - a` and `k - (b - a)`, one
+/-- A closed sequence $`f 0, f 1, \ldots, f k = f 0` of odd length {lean}`k` whose consecutive terms
+are adjacent contains a cycle graph of odd length at least three. If a vertex repeats at positions
+$`a < b < k`, the sequence splits into closed sequences of lengths $`b - a` and $`k - (b - a)`, one
 of which is odd and shorter; otherwise the sequence is itself a cycle. -/
 private theorem exists_odd_cycleGraph_isContained {G : SimpleGraph V} (k : ℕ) (hk : Odd k)
     (f : ℕ → V) (hf : ∀ i < k, G.Adj (f i) (f (i + 1))) (hfk : f k = f 0) :
@@ -361,7 +375,7 @@ private theorem exists_odd_cycleGraph_isContained {G : SimpleGraph V} (k : ℕ) 
       · exact hrep i j h j.isLt hij
       · exact hrep j i h i.isLt hij.symm
 
-/-- **A graph that is not bipartite contains a cycle graph of odd length at least three**: a
+/-- *A graph that is not bipartite contains a cycle graph of odd length at least three*: a
 shortest closed walk of odd length is a cycle. -/
 theorem exists_odd_cycleGraph_isContained_of_not_isBipartite {G : SimpleGraph V}
     (hG : ¬G.IsBipartite) : ∃ n, Odd n ∧ 2 < n ∧ cycleGraph n ⊑ G := by
@@ -371,7 +385,7 @@ theorem exists_odd_cycleGraph_isContained_of_not_isBipartite {G : SimpleGraph V}
   exact exists_odd_cycleGraph_isContained p.length hp p.getVert
     (fun i hi ↦ p.adj_getVert_succ hi) (by simp)
 
-/-- **A graph is bipartite exactly when all its cycles have even length** (Kőnig). -/
+/-- *A graph is bipartite exactly when all its cycles have even length* (Kőnig). -/
 theorem isBipartite_iff_forall_isCycle_even_length {G : SimpleGraph V} :
     G.IsBipartite ↔ ∀ ⦃v : V⦄ (p : G.Walk v v), p.IsCycle → Even p.length := by
   refine ⟨fun h v p _ ↦ isBipartite_iff_forall_walk_even_length.1 h v p, fun h ↦ ?_⟩
@@ -380,8 +394,8 @@ theorem isBipartite_iff_forall_isCycle_even_length {G : SimpleGraph V} :
   obtain ⟨u, q, hq, rfl⟩ := (cycleGraph_isContained_iff hn₂).1 hc
   exact Nat.not_even_iff_odd.2 hn (h q hq)
 
-/-- **The sign of a two-colouring.** A bipartite graph carries a sign `ε v = ±1`, with values in
-any type with one and an involutive negation, which changes along every edge. -/
+/-- *The sign of a two-colouring.* A bipartite graph carries a sign $`\varepsilon v = \pm1`, with
+values in any type with one and an involutive negation, which changes along every edge. -/
 theorem IsBipartite.exists_sign {R : Type*} [One R] [InvolutiveNeg R] {G : SimpleGraph V}
     (hG : G.IsBipartite) :
     ∃ ε : V → R, (∀ ⦃v w⦄, G.Adj v w → ε v = -ε w) ∧ ∀ v, ε v = 1 ∨ ε v = -1 := by
@@ -407,7 +421,7 @@ theorem Reachable.eq_zero_of_forall_adj_add_eq_zero {R : Type*} [AddZeroClass R]
 
 /-- If a function with values in a linearly ordered additive monoid adds to zero
 along every edge and does not vanish at some vertex of a connected component, then that
-component is bipartite: the sign of the function is a proper `2`-colouring of it. -/
+component is bipartite: the sign of the function is a proper $`2`-colouring of it. -/
 theorem ConnectedComponent.isBipartite_induce_supp_of_forall_adj_add_eq_zero {R : Type*}
     [AddCommMonoid R] [LinearOrder R] [IsOrderedAddMonoid R] {G : SimpleGraph V}
     (c : G.ConnectedComponent) {u : V → R} (hu : ∀ ⦃a b⦄, G.Adj a b → u a + u b = 0) {x : V}
@@ -425,7 +439,7 @@ theorem ConnectedComponent.isBipartite_induce_supp_of_forall_adj_add_eq_zero {R 
       (hb.trans_le (le_add_of_nonneg_left ha.le)).ne' hab'
     simp [ha, hb]
 
-/-- **Bipartite components and sign-alternating functions.** Over a nontrivial linearly ordered
+/-- *Bipartite components and sign-alternating functions.* Over a nontrivial linearly ordered
 additive group, a graph carries a nonzero function whose values add to zero along every edge
 exactly when some connected component of the graph is bipartite. -/
 theorem exists_ne_zero_forall_adj_add_eq_zero_iff (G : SimpleGraph V) {R : Type*} [AddCommGroup R]
@@ -494,7 +508,7 @@ theorem indepNum_completeBipartiteGraph :
   · exact hr ▸ IsIndepSet.card_le_indepNum
       (isIndepSet_completeBipartiteGraph_iff.2 (.inr (by simp)))
 
-/-- In `completeBipartiteGraph α β` a vertex of `α` has degree `|β|`. -/
+/-- In {lean}`completeBipartiteGraph α β` a vertex of {lean}`α` has degree $`|\beta|`. -/
 @[simp]
 theorem degree_completeBipartiteGraph_inl (a : α) :
     (completeBipartiteGraph α β).degree (.inl a) = Fintype.card β := by
@@ -502,7 +516,7 @@ theorem degree_completeBipartiteGraph_inl (a : α) :
     by ext (_ | _) <;> simp, Set.ncard_range_of_injective Sum.inr_injective,
     Nat.card_eq_fintype_card]
 
-/-- In `completeBipartiteGraph α β` a vertex of `β` has degree `|α|`. -/
+/-- In {lean}`completeBipartiteGraph α β` a vertex of {lean}`β` has degree $`|\alpha|`. -/
 @[simp]
 theorem degree_completeBipartiteGraph_inr (b : β) :
     (completeBipartiteGraph α β).degree (.inr b) = Fintype.card α := by
@@ -510,15 +524,15 @@ theorem degree_completeBipartiteGraph_inr (b : β) :
     by ext (_ | _) <;> simp, Set.ncard_range_of_injective Sum.inl_injective,
     Nat.card_eq_fintype_card]
 
-/-- `K_{m,m}` is `m`-regular. -/
+/-- $`K_{m,m}` is $`m`-regular. -/
 theorem isRegularOfDegree_completeBipartiteGraph (h : Fintype.card α = Fintype.card β) :
     (completeBipartiteGraph α β).IsRegularOfDegree (Fintype.card α) := by
   rintro (a | b) <;> simp [h]
 
 end CompleteBipartite
 
-/-- **A `k`-regular bipartite graph on `2k` vertices is `K_{k,k}`**: each colour class has `k`
-vertices, and each vertex is adjacent to all `k` vertices of the other class. -/
+/-- *A {lean}`k`-regular bipartite graph on $`2k` vertices is $`K_{k,k}`*: each colour class has
+{lean}`k` vertices, and each vertex is adjacent to all {lean}`k` vertices of the other class. -/
 theorem IsRegularOfDegree.nonempty_iso_completeBipartiteGraph [Fintype V] {G : SimpleGraph V}
     [DecidableRel G.Adj] {k : ℕ} (hG : G.IsRegularOfDegree k) (hb : G.IsBipartite)
     (hV : Fintype.card V = 2 * k) {α β : Type*} [Fintype α] [Fintype β]
@@ -568,7 +582,7 @@ theorem IsRegularOfDegree.nonempty_iso_completeBipartiteGraph [Fintype V] {G : S
   exact ⟨f.trans (completeBipartiteGraphCongr (Fintype.equivOfCardEq h1)
     (Fintype.equivOfCardEq h2))⟩
 
-/-- In a graph coloured by `Bool`, the distance between two reachable vertices is even exactly
+/-- In a graph coloured by {name}`Bool`, the distance between two reachable vertices is even exactly
 when they have the same colour. -/
 theorem Coloring.even_dist_iff {G : SimpleGraph V} (c : G.Coloring Bool) {u v : V}
     (h : G.Reachable u v) :
@@ -576,12 +590,13 @@ theorem Coloring.even_dist_iff {G : SimpleGraph V} (c : G.Coloring Bool) {u v : 
   obtain ⟨p, hp⟩ := h.exists_walk_length_eq_dist
   rw [← hp, c.even_length_iff_congr]
 
-/-- Two reachable vertices at even distance in a graph coloured by `Bool` have the same colour. -/
+/-- Two reachable vertices at even distance in a graph coloured by {name}`Bool` have the same
+colour. -/
 theorem Coloring.eq_of_even_dist {G : SimpleGraph V} (c : G.Coloring Bool) {u v : V}
     (huv : G.Reachable u v) (h : Even (G.dist u v)) : c u = c v := by
   simpa using (c.even_dist_iff huv).1 h
 
-/-- Two distinct neighbours of a vertex in a graph coloured by `Bool` are at distance `2`. -/
+/-- Two distinct neighbours of a vertex in a graph coloured by {name}`Bool` are at distance $`2`. -/
 theorem Coloring.dist_eq_two_of_adj {G : SimpleGraph V} (c : G.Coloring Bool) {p q L : V}
     (hpq : p ≠ q) (hpL : G.Adj p L) (hqL : G.Adj q L) : G.dist p q = 2 := by
   refine dist_eq_two_of_adj_of_not_adj hpq (fun h ↦ ?_) hpL hqL
@@ -591,7 +606,7 @@ theorem Coloring.dist_eq_two_of_adj {G : SimpleGraph V} (c : G.Coloring Bool) {p
   revert h1 h2 h3
   cases c p <;> cases c q <;> cases c L <;> simp
 
-/-- In a graph coloured by `Bool`, two vertices at distance `2` have the same colour. -/
+/-- In a graph coloured by {name}`Bool`, two vertices at distance $`2` have the same colour. -/
 theorem Coloring.eq_of_dist_eq_two {G : SimpleGraph V} (c : G.Coloring Bool) {p q : V}
     (h : G.dist p q = 2) :
     c p = c q := by
@@ -605,8 +620,8 @@ namespace SimpleGraph.Coloring
 
 variable {V : Type*} {G : SimpleGraph V}
 
-/-- **A preconnected graph has at most two colourings by `Bool`**: any two of them agree, or are
-exchanged by `not`. -/
+/-- *A preconnected graph has at most two colourings by {name}`Bool`*: any two of them agree, or are
+exchanged by {name}`not`. -/
 theorem eq_or_eq_recolorOfEquiv_boolNot (hG : G.Preconnected) (c c' : G.Coloring Bool) :
     c' = c ∨ c' = G.recolorOfEquiv Equiv.boolNot c := by
   rcases isEmpty_or_nonempty V with hV | ⟨⟨u⟩⟩
@@ -632,7 +647,7 @@ theorem eq_or_eq_recolorOfEquiv_boolNot (hG : G.Preconnected) (c c' : G.Coloring
     generalize c u = a, c v = b, c' u = a', c' v = b'
     decide +revert
 
-/-- **An endomorphism of a preconnected graph preserves or exchanges a two-colouring**: either every
+/-- *An endomorphism of a preconnected graph preserves or exchanges a two-colouring*: either every
 vertex keeps its colour, or every vertex changes colour. -/
 theorem forall_apply_eq_or_forall_apply_eq_not (hG : G.Preconnected) (c : G.Coloring Bool)
     (f : G →g G) : (∀ v, c (f v) = c v) ∨ ∀ v, c (f v) = !c v := by
@@ -655,9 +670,9 @@ theorem forall_apply_eq_not_of_apply_ne (hG : G.Preconnected) (c : G.Coloring Bo
 variable {n : ℕ}
 
 open Fin.NatCast in
-/-- Moving `m` steps around a two-coloured cycle keeps the colour exactly when `m` is even; this
-is `SimpleGraph.Coloring.cycleGraph_apply_add_eq_iff_even_val` before reducing `m` modulo the
-length. -/
+/-- Moving {lean}`m` steps around a two-coloured cycle keeps the colour exactly when {lean}`m` is
+even; this is {forward}`SimpleGraph.Coloring.cycleGraph_apply_add_eq_iff_even_val` before reducing
+{lean}`m` modulo the length. -/
 private theorem apply_add_natCast_eq_iff_even (c : (cycleGraph (n + 2)).Coloring Bool)
     (v : Fin (n + 2)) (m : ℕ) : c (v + (m : Fin (n + 2))) = c v ↔ Even m := by
   -- The colours of the first `m + 1` nodes from `v` alternate, as consecutive nodes are adjacent.
@@ -668,8 +683,8 @@ private theorem apply_add_natCast_eq_iff_even (c : (cycleGraph (n + 2)).Coloring
       simpa [add_assoc] using c.valid hadj) (Fin.last m)
   simpa using h
 
-/-- **Colours along a cycle alternate**: in a two-colouring of a cycle graph, moving `k` steps
-around the cycle keeps the colour exactly when `k` is even. -/
+/-- *Colours along a cycle alternate*: in a two-colouring of a cycle graph, moving {lean}`k` steps
+around the cycle keeps the colour exactly when {lean}`k` is even. -/
 theorem cycleGraph_apply_add_eq_iff_even_val {n : ℕ} (c : (cycleGraph n).Coloring Bool)
     (v k : Fin n) : c (v + k) = c v ↔ Even k.val := by
   match n, c, v, k with
@@ -679,8 +694,8 @@ theorem cycleGraph_apply_add_eq_iff_even_val {n : ℕ} (c : (cycleGraph n).Color
     have h := c.apply_add_natCast_eq_iff_even v k.val
     rwa [Fin.cast_val_eq_self] at h
 
-/-- In a two-colouring of a cycle graph, moving `k` steps around the cycle changes the colour
-exactly when `k` is odd. -/
+/-- In a two-colouring of a cycle graph, moving {lean}`k` steps around the cycle changes the colour
+exactly when {lean}`k` is odd. -/
 theorem cycleGraph_apply_add_eq_not_iff_odd_val {n : ℕ} (c : (cycleGraph n).Coloring Bool)
     (v k : Fin n) : c (v + k) = !c v ↔ Odd k.val := by
   rw [Bool.eq_not_iff, ← Nat.not_even_iff_odd, ← c.cycleGraph_apply_add_eq_iff_even_val v k]
@@ -693,10 +708,11 @@ theorem cycleGraph_apply_eq_apply_iff_even_val_sub {n : ℕ} (c : (cycleGraph n)
   · exact u.elim0
   · rw [← c.cycleGraph_apply_add_eq_iff_even_val v (u - v), add_sub_cancel]
 
-/-- **Which endomorphisms of a cycle graph preserve a two-colouring**: an endomorphism preserves the
-colours exactly when it moves the vertex `0` an even number of steps. The rotation
-`TauCeti.cycleGraphAddRightIso k` and the reflection `TauCeti.cycleGraphSubLeftIso k` therefore
-preserve the colours exactly when `k` is even. -/
+/-- *Which endomorphisms of a cycle graph preserve a two-colouring*: an endomorphism preserves the
+colours exactly when it moves the vertex $`0` an even number of steps. The rotation
+{name}`TauCeti.cycleGraphAddRightIso` by $`k` and the reflection
+{name}`TauCeti.cycleGraphSubLeftIso` at $`k` therefore preserve the colours exactly when $`k` is
+even. -/
 theorem cycleGraph_forall_apply_eq_iff_even_val_apply_zero {n : ℕ} [NeZero n]
     (c : (cycleGraph n).Coloring Bool) (f : cycleGraph n →g cycleGraph n) :
     (∀ v, c (f v) = c v) ↔ Even (f 0).val := by
@@ -705,8 +721,8 @@ theorem cycleGraph_forall_apply_eq_iff_even_val_apply_zero {n : ℕ} [NeZero n]
   exact ⟨fun hf ↦ h.mp (hf 0), fun h0 ↦ c.forall_apply_eq_of_apply_eq preconnected_cycleGraph f
     (h.mpr h0)⟩
 
-/-- **Which endomorphisms of a cycle graph exchange the colours of a two-colouring**: an
-endomorphism exchanges the colours exactly when it moves the vertex `0` an odd number of steps. -/
+/-- *Which endomorphisms of a cycle graph exchange the colours of a two-colouring*: an
+endomorphism exchanges the colours exactly when it moves the vertex $`0` an odd number of steps. -/
 theorem cycleGraph_forall_apply_eq_not_iff_odd_val_apply_zero {n : ℕ} [NeZero n]
     (c : (cycleGraph n).Coloring Bool) (f : cycleGraph n →g cycleGraph n) :
     (∀ v, c (f v) = !c v) ↔ Odd (f 0).val := by

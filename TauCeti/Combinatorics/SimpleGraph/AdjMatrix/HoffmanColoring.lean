@@ -14,40 +14,44 @@ import TauCeti.Combinatorics.SimpleGraph.AdjMatrix.Weighted
 import TauCeti.Analysis.Matrix.Eigenvalues.Basic
 import TauCeti.Analysis.Matrix.Eigenvalues.Interlacing
 import TauCeti.LinearAlgebra.Matrix.DotProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hoffman's bound on the chromatic number
 
-Let `G` be a finite simple graph on `n` vertices with adjacency eigenvalues
-`λ₁ ≥ λ₂ ≥ ⋯ ≥ λₙ` (`SimpleGraph.adjEigenvalues`, indexed from `0` in Lean). If `G` is
-`k`-colourable and `k ≤ n`, then `λ₁` plus the `k - 1` smallest eigenvalues is at most `0`:
-`λ₁ + λ_(n-k+2) + ⋯ + λₙ ≤ 0`. In Lean the sum runs over the indices `j : Fin n` with
-`n < j + k`. Consequently every `k`-colourable graph on a nonempty vertex type satisfies
-`λ₁ + (k - 1) λₙ ≤ 0`; for a graph with an edge `λₙ < 0`, and this is Hoffman's bound
-`χ(G) ≥ 1 - λ₁ / λₙ`.
+Let $`G` be a finite simple graph on $`n` vertices with adjacency eigenvalues
+$`\lambda_1 \ge \lambda_2 \ge \cdots \ge \lambda_n` ({name}`SimpleGraph.adjEigenvalues`, indexed
+from $`0` in Lean). If $`G` is $`k`-colourable and $`k \le n`, then $`\lambda_1` plus the $`k - 1`
+smallest eigenvalues is at most $`0`: $`\lambda_1 + \lambda_{n-k+2} + \cdots + \lambda_n \le 0`. In
+Lean the sum runs over the indices $`j \in \operatorname{Fin}(n)` with $`n < j + k`. Consequently
+every $`k`-colourable graph on a nonempty vertex type satisfies
+$`\lambda_1 + (k - 1) \lambda_n \le 0`; for a graph with an edge $`\lambda_n < 0`, and this is
+Hoffman's bound $`\chi(G) \ge 1 - \lambda_1 / \lambda_n`.
 
-The proof compresses the adjacency matrix `A` along the colour classes. Let `u ≠ 0` be an
-eigenvector for `λ₁`, and let `S` be the matrix whose columns are the normalized restrictions of
-`u` to the `m ≤ k` colour classes on which `u` does not vanish. Then `Sᵀ S = 1`, the
-compression `B = Sᵀ A S` has zero diagonal because each colour class is independent, and the
-vector `y` of the norms of the restrictions satisfies `S y = u`, so `yᵀ B y = λ₁ ‖y‖²`.
-Hence the largest eigenvalue of `B` is at least `λ₁`. Cauchy interlacing for the
-compression bounds its other eigenvalues below by the `m - 1` smallest eigenvalues of `A`, and
-the eigenvalues of `B` sum to its trace `0`. This proves the bound for `m`. Since the
-eigenvalues of `A` sum to `0`, the bound for `t` says `λ₂ + ⋯ + λ_(n-t+1) ≥ 0`, and this sum
-stays nonnegative when it is shortened from its small end; this gives the bound for every `k`
-with `m ≤ k ≤ n`.
+The proof compresses the adjacency matrix $`A` along the colour classes. Let $`u \ne 0` be an
+eigenvector for $`\lambda_1`, and let $`S` be the matrix whose columns are the normalized
+restrictions of $`u` to the $`m \le k` colour classes on which $`u` does not vanish. Then
+$`S^T S = 1`, the compression $`B = S^T A S` has zero diagonal because each colour class is
+independent, and the vector $`y` of the norms of the restrictions satisfies $`S y = u`, so
+$`y^T B y = \lambda_1 \|y\|^2`. Hence the largest eigenvalue of $`B` is at least $`\lambda_1`.
+Cauchy interlacing for the compression bounds its other eigenvalues below by the $`m - 1` smallest
+eigenvalues of $`A`, and the eigenvalues of $`B` sum to its trace $`0`. This proves the bound for
+$`m`. Since the eigenvalues of $`A` sum to $`0`, the bound for $`t` says
+$`\lambda_2 + \cdots + \lambda_{n-t+1} \ge 0`, and this sum stays nonnegative when it is shortened
+from its small end; this gives the bound for every $`k` with $`m \le k \le n`.
 
 ## Main statements
 
-* `SimpleGraph.largestEigenvalue_add_sum_nonpos`: if `G` is `k`-colourable and
-  `k ≤ Fintype.card V`, then `λ₁ + ∑_{n < j + k} λ_(j+1) ≤ 0`.
-* `SimpleGraph.largestEigenvalue_add_mul_smallestEigenvalue_nonpos`: if `G` is `k`-colourable
-  and `V` is nonempty, then `λ₁ + (k - 1) λₙ ≤ 0`.
+* {forward}`SimpleGraph.largestEigenvalue_add_sum_nonpos`: if $`G` is $`k`-colourable and
+  $`k \le n`, then $`\lambda_1 + \sum_{n < j + k} \lambda_{j+1} \le 0`.
+* {forward}`SimpleGraph.largestEigenvalue_add_mul_smallestEigenvalue_nonpos`: if $`G` is
+  $`k`-colourable and $`V` is nonempty, then $`\lambda_1 + (k - 1) \lambda_n \le 0`.
 
 ## References
 
-* A. E. Brouwer, W. H. Haemers, *Spectra of Graphs*, Universitext, Springer, 2012,
+* A. E. Brouwer, W. H. Haemers, _Spectra of Graphs_, Universitext, Springer, 2012,
   Theorem 3.6.2 and Proposition 3.6.3 (i), p. 40, and Theorem 2.5.1, p. 26.
 -/
 
@@ -63,25 +67,25 @@ section ClassCompression
 
 variable {α : Type*} [DecidableEq α]
 
-/-- The Euclidean norm of the restriction of `u` to the class `{v | c v = j}`. -/
+/-- The Euclidean norm of the restriction of {lean}`u` to the class {lean}`{v | c v = j}`. -/
 private noncomputable def classNorm (c : V → α) (u : V → ℝ) (j : α) : ℝ :=
   √(∑ v with c v = j, u v ^ 2)
 
-/-- The matrix whose columns are the normalized restrictions of `u` to the classes
-`{v | c v = j}` on which `u` does not vanish. -/
+/-- The matrix whose columns are the normalized restrictions of {lean}`u` to the classes
+$`\{v \mid c(v) = j\}` on which {lean}`u` does not vanish. -/
 private noncomputable def classMatrix (c : V → α) (u : V → ℝ) :
     Matrix V {j // classNorm c u j ≠ 0} ℝ :=
   Matrix.of fun v j ↦ if c v = j then u v / classNorm c u j else 0
 
 omit [DecidableEq V] in
-/-- The entries of `classMatrix c u`. -/
+/-- The entries of {lean}`classMatrix c u`. -/
 private theorem classMatrix_apply (c : V → α) (u : V → ℝ) (v : V)
     (j : {j // classNorm c u j ≠ 0}) :
     classMatrix c u v j = if c v = j then u v / classNorm c u j else 0 :=
   rfl
 
 omit [DecidableEq V] in
-/-- The columns of `classMatrix c u` are orthonormal. -/
+/-- The columns of {lean}`classMatrix c u` are orthonormal. -/
 private theorem transpose_classMatrix_mul_classMatrix (c : V → α) (u : V → ℝ) :
     (classMatrix c u)ᵀ * classMatrix c u = 1 := by
   ext i j
@@ -102,7 +106,7 @@ private theorem transpose_classMatrix_mul_classMatrix (c : V → α) (u : V → 
     all_goals simp
 
 omit [DecidableEq V] in
-/-- `classMatrix c u` sends the vector of the class norms of `u` back to `u`. -/
+/-- {lean}`classMatrix c u` sends the vector of the class norms of {lean}`u` back to {lean}`u`. -/
 private theorem classMatrix_mulVec [Fintype α] (c : V → α) (u : V → ℝ) :
     classMatrix c u *ᵥ (fun j ↦ classNorm c u j) = u := by
   ext v
@@ -122,8 +126,8 @@ private theorem classMatrix_mulVec [Fintype α] (c : V → α) (u : V → ℝ) :
       simp [hcv]
 
 omit [DecidableEq V] in
-/-- For a proper colouring `c`, the compression of the adjacency matrix along `classMatrix c u`
-has zero diagonal, because each colour class is independent. -/
+/-- For a proper colouring {lean}`c`, the compression of the adjacency matrix along
+{lean}`classMatrix c u` has zero diagonal, because each colour class is independent. -/
 private theorem transpose_classMatrix_mul_adjMatrix_mul_classMatrix_apply_self
     (G : SimpleGraph V) [DecidableRel G.Adj] (c : G.Coloring α) (u : V → ℝ)
     (j : {j // classNorm c u j ≠ 0}) :
@@ -138,7 +142,7 @@ private theorem transpose_classMatrix_mul_adjMatrix_mul_classMatrix_apply_self
     simp [classMatrix_apply, hcv]
 
 omit [DecidableEq V] in
-/-- If `u ≠ 0`, then `u` does not vanish on some colour class. -/
+/-- If $`u \ne 0`, then {lean}`u` does not vanish on some colour class. -/
 private theorem nonempty_classNorm_ne_zero [Finite α] (c : V → α) {u : V → ℝ} (hu : u ≠ 0) :
     Nonempty {j // classNorm c u j ≠ 0} := by
   have := Fintype.ofFinite α
@@ -150,8 +154,9 @@ end ClassCompression
 
 variable [Nonempty V] (G : SimpleGraph V) [DecidableRel G.Adj]
 
-/-- Let `u` satisfy `A u = λ₁ u` and not vanish on some class `{v | c v = j}`. Then the largest
-eigenvalue of the compression of the adjacency matrix along `classMatrix c u` is at least `λ₁`. -/
+/-- Let {lean}`u` satisfy $`A u = \lambda_1 u` and not vanish on some class $`\{v \mid c(v) = j\}`.
+Then the largest eigenvalue of the compression of the adjacency matrix along {lean}`classMatrix c u`
+is at least $`\lambda_1`. -/
 private theorem largestEigenvalue_le_eigenvalues₀_classMatrix {α : Type*} [Fintype α]
     [DecidableEq α] (c : V → α) {u : V → ℝ}
     (hu : G.adjMatrix ℝ *ᵥ u = G.largestEigenvalue • u) [Nonempty {j // classNorm c u j ≠ 0}] :
@@ -180,8 +185,8 @@ private theorem largestEigenvalue_le_eigenvalues₀_classMatrix {α : Type*} [Fi
   exact le_of_mul_le_mul_right hray hpos
 
 omit [DecidableEq V] [Nonempty V] in
-/-- For a proper colouring `c`, the eigenvalues of the compression of the adjacency matrix along
-`classMatrix c u` sum to `0`. -/
+/-- For a proper colouring {lean}`c`, the eigenvalues of the compression of the adjacency matrix
+along {lean}`classMatrix c u` sum to $`0`. -/
 private theorem sum_eigenvalues₀_classMatrix {α : Type*} [Fintype α] [DecidableEq α]
     (c : G.Coloring α) (u : V → ℝ) :
     ∑ i, (isHermitian_conjTranspose_mul_mul (classMatrix c u)
@@ -190,9 +195,9 @@ private theorem sum_eigenvalues₀_classMatrix {α : Type*} [Fintype α] [Decida
     Matrix.trace, sum_eq_zero fun j _ ↦ ?_, map_zero]
   exact transpose_classMatrix_mul_adjMatrix_mul_classMatrix_apply_self G c u j
 
-/-- Hoffman's bound for the number `m` of colour classes on which a top eigenvector does not
-vanish: a `k`-colourable graph satisfies `λ₁ + ∑_{n < j + m} λ_(j+1) ≤ 0` for some
-`m ≤ min k n`. -/
+/-- Hoffman's bound for the number $`m` of colour classes on which a top eigenvector does not
+vanish: a {lean}`k`-colourable graph satisfies $`\lambda_1 + \sum_{n < j + m} \lambda_{j+1} \le 0`
+for some $`m \le \min k n`. -/
 private theorem exists_largestEigenvalue_add_sum_nonpos {k : ℕ} (hk : G.Colorable k) :
     ∃ m, m ≤ k ∧ m ≤ Fintype.card V ∧
       G.largestEigenvalue + ∑ j ∈ univ.filter (fun j : Fin (Fintype.card V) ↦
@@ -223,8 +228,9 @@ private theorem exists_largestEigenvalue_add_sum_nonpos {k : ℕ} (hk : G.Colora
   · simp only [Nat.lt_iff_add_one_le, adjEigenvalues_def]
     linarith
 
-/-- For `t ≤ n`, the indices split into `0`, the indices `j` with `n < j + t`, and the indices `j`
-with `0 < j` and `j + t ≤ n`. Since the eigenvalues sum to `0`, so do the three partial sums. -/
+/-- For $`t \le n`, the indices split into $`0`, the indices $`j` with $`n < j + t`, and the indices
+$`j` with $`0 < j` and $`j + t \le n`. Since the eigenvalues sum to $`0`, so do the three partial
+sums. -/
 private theorem largestEigenvalue_add_sum_add_sum_eq_zero {t : ℕ}
     (htn : t ≤ Fintype.card V) :
     G.largestEigenvalue + ∑ j ∈ univ.filter (fun j : Fin (Fintype.card V) ↦
@@ -241,8 +247,9 @@ private theorem largestEigenvalue_add_sum_add_sum_eq_zero {t : ℕ}
   simp only [mem_insert, mem_union, mem_filter, mem_univ, true_and, Fin.ext_iff, iff_true]
   omega
 
-/-- **Hoffman's inequality.** If `G` is `k`-colourable with `k ≤ n`, then `λ₁` plus the sum of
-the `k - 1` smallest adjacency eigenvalues, those of index `j` with `n < j + k`, is at most `0`. -/
+/-- *Hoffman's inequality.* If {lean}`G` is {lean}`k`-colourable with $`k \le n`, then $`\lambda_1`
+plus the sum of the $`k - 1` smallest adjacency eigenvalues, those of index $`j` with $`n < j + k`,
+is at most $`0`. -/
 theorem largestEigenvalue_add_sum_nonpos {k : ℕ} (hk : G.Colorable k)
     (hkn : k ≤ Fintype.card V) :
     G.largestEigenvalue + ∑ j ∈ univ.filter (fun j : Fin (Fintype.card V) ↦
@@ -263,8 +270,9 @@ theorem largestEigenvalue_add_sum_nonpos {k : ℕ} (hk : G.Colorable k)
     (by linarith)
   linarith
 
-/-- **Hoffman's bound**, multiplied out: if `G` is `k`-colourable, then `λ₁ + (k - 1) λₙ ≤ 0`.
-For a graph with an edge `λₙ < 0`, and this is `χ(G) ≥ 1 - λ₁ / λₙ`. -/
+/-- *Hoffman's bound*, multiplied out: if {lean}`G` is {lean}`k`-colourable, then
+$`\lambda_1 + (k - 1) \lambda_n \le 0`. For a graph with an edge $`\lambda_n < 0`, and this is
+$`\chi(G) \ge 1 - \lambda_1 / \lambda_n`. -/
 theorem largestEigenvalue_add_mul_smallestEigenvalue_nonpos {k : ℕ} (hk : G.Colorable k) :
     G.largestEigenvalue + ((k : ℝ) - 1) * G.smallestEigenvalue ≤ 0 := by
   have hk0 : 0 < k := by

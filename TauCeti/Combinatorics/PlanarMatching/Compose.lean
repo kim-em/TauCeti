@@ -8,50 +8,56 @@ module
 public import TauCeti.Combinatorics.PlanarMatching.Glue
 public import TauCeti.Combinatorics.PlanarMatching.TLDiagram
 import all TauCeti.Combinatorics.PlanarMatching.Glue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Composing Temperley–Lieb diagrams
 
-Two Temperley–Lieb diagrams `f : n → m` and `g : m → p` are composed by stacking `g` on top of
-`f`, gluing the top boundary of `f` to the bottom boundary of `g`. This file builds the composite
-`TauCeti.TLDiagram.comp f g : TLDiagram n p` out of the operations on planar matchings of
-`TauCeti.Combinatorics.PlanarMatching.Glue`.
+Two Temperley–Lieb diagrams $`f : n \to m` and $`g : m \to p` are composed by stacking $`g` on top
+of $`f`, gluing the top boundary of $`f` to the bottom boundary of $`g`. This file builds the
+composite {forward_lean (ns := TauCeti)}`(TauCeti.TLDiagram.comp f g : TLDiagram n p)` out of the
+operations on planar matchings of {module}`TauCeti.Combinatorics.PlanarMatching.Glue`.
 
-In the counterclockwise numbering, the boundary of `f` reads its bottom points from left to right,
-then its top points from right to left, and likewise for `g`. So in the juxtaposition
-`TauCeti.PlanarMatching.append f.matching g.matching` the top points of `f` and the bottom points
-of `g` meet in the middle, nested around the junction: the leftmost top point of `f` and the
-leftmost bottom point of `g` are consecutive, the next two enclose them, and so on. Gluing the
-middle boundary is contracting the junction pair `m` times (`TauCeti.PlanarMatching.glueMiddle`),
-counting the circles closed on the way (`TauCeti.PlanarMatching.glueMiddleCircles`). The composite
-keeps the circles of both diagrams and adds these new ones. With this convention `cup ≫ cap` is a
-single circle and `cap ≫ cup` is the generator `e₁ : 2 → 2`, and the identity diagrams are units.
+In the counterclockwise numbering, the boundary of $`f` reads its bottom points from left to right,
+then its top points from right to left, and likewise for $`g`. So in the juxtaposition
+{forward_lean (ns := TauCeti)}`(f : TLDiagram n m).matching.append (g : TLDiagram m p).matching`
+the top points of $`f` and the bottom points of $`g` meet in the middle, nested around the
+junction: the leftmost top point of $`f` and the leftmost bottom point of $`g` are consecutive,
+the next two enclose them, and so on. Gluing the middle boundary is contracting the junction pair
+$`m` times ({name}`TauCeti.PlanarMatching.glueMiddle`), counting the circles closed on the way
+({name}`TauCeti.PlanarMatching.glueMiddleCircles`). The composite keeps the circles of both diagrams
+and adds these new ones. With this convention $`\operatorname{cup} \gg \operatorname{cap}` is a
+single circle and $`\operatorname{cap} \gg \operatorname{cup}` is the generator $`e_1 : 2 \to 2`,
+and the identity diagrams are units.
 
 ## Main definitions
 
-* `TauCeti.TLDiagram.comp f g`: the composite of `f : n → m` and `g : m → p`, with `g` stacked on
-  top of `f`.
+* {forward_lean}`TauCeti.TLDiagram.comp f g`: the composite of $`f : n \to m` and $`g : m \to p`,
+  with $`g` stacked on top of $`f`.
 
 ## Main results
 
-* `TauCeti.TLDiagram.comp_id`, `TauCeti.TLDiagram.id_comp`: the identity diagrams are units for
-  composition, and `TauCeti.TLDiagram.comp_cast_id`, `TauCeti.TLDiagram.cast_id_comp`: composing
-  with a transported identity diagram transports.
-* `TauCeti.TLDiagram.comp_cast`, `TauCeti.TLDiagram.cast_comp`,
-  `TauCeti.TLDiagram.cast_comp_cast`: composition commutes with transporting the diagrams along
-  equalities of boundary sizes.
-* `TauCeti.TLDiagram.cup_comp_cap`, `TauCeti.TLDiagram.cap_comp_cup_matching_val`: a cup followed
-  by a cap is one circle, and a cap followed by a cup has the matching of `e₁`.
+* {forward}`TauCeti.TLDiagram.comp_id`, {forward}`TauCeti.TLDiagram.id_comp`: the identity diagrams
+  are units for composition, and {forward}`TauCeti.TLDiagram.comp_cast_id`,
+  {forward}`TauCeti.TLDiagram.cast_id_comp`: composing with a transported identity diagram
+  transports.
+* {forward}`TauCeti.TLDiagram.comp_cast`, {forward}`TauCeti.TLDiagram.cast_comp`,
+  {forward}`TauCeti.TLDiagram.cast_comp_cast`: composition commutes with transporting the diagrams
+  along equalities of boundary sizes.
+* {forward}`TauCeti.TLDiagram.cup_comp_cap`, {forward}`TauCeti.TLDiagram.cap_comp_cup_matching_val`:
+  a cup followed by a cap is one circle, and a cap followed by a cup has the matching of $`e_1`.
 
 ## Implementation notes
 
 The explicit composites are computed through the partner numbers of the boundary points, using
-the private index arithmetic of `TauCeti.Combinatorics.PlanarMatching.Glue`, which this file
-imports with `import all`.
+the private index arithmetic of {module}`TauCeti.Combinatorics.PlanarMatching.Glue`, which this file
+imports with {lit}`import all`.
 
 ## References
 
-* J. Chen, *The Temperley–Lieb categories and skein modules*, arXiv:1502.06845.
+* J. Chen, _The Temperley–Lieb categories and skein modules_, arXiv:1502.06845.
 -/
 
 public section
@@ -64,11 +70,12 @@ namespace TLDiagram
 
 variable {n m p : ℕ}
 
-/-- **Composition of Temperley–Lieb diagrams**: `f.comp g`, the composite `f ≫ g` in the
-convention where `g` is drawn above `f`, stacks `g : m → p` on top of `f : n → m` and glues the top
-boundary of `f` to the bottom boundary of `g`. Its matching is obtained from the juxtaposition of
-the two matchings by contracting the `m` pairs of glued points, and its circles are those of `f`,
-those of `g`, and those closed up in the middle. -/
+/-- *Composition of Temperley–Lieb diagrams*: {lean}`f.comp g`, the composite $`f \gg g` in the
+convention where {lean}`g` is drawn above {lean}`f`, stacks $`g : m \to p` on top of $`f : n \to m`
+and glues the top boundary of {lean}`f` to the bottom boundary of {lean}`g`. Its matching is
+obtained from the juxtaposition of the two matchings by contracting the {lean}`m` pairs of glued
+points, and its circles are those of {lean}`f`, those of {lean}`g`, and those closed up in the
+middle. -/
 def comp (f : TLDiagram n m) (g : TLDiagram m p) : TLDiagram n p where
   matching := PlanarMatching.glueMiddle m (f.matching.append g.matching)
   circles := f.circles + g.circles +
@@ -143,8 +150,8 @@ theorem cast_id_comp {n' : ℕ} (h : n = n') (f : TLDiagram n' m) :
   subst h
   simp
 
-/-- **Vertical reflection is contravariant on composition**: turning a stacked composite `f ≫ g`
-upside down places `f` turned upside down on top of `g` turned upside down. -/
+/-- *Vertical reflection is contravariant on composition*: turning a stacked composite $`f \gg g`
+upside down places {lean}`f` turned upside down on top of {lean}`g` turned upside down. -/
 @[simp]
 theorem verticalReflect_comp (f : TLDiagram n m) (g : TLDiagram m p) :
     verticalReflect n p (f.comp g) = (verticalReflect m p g).comp (verticalReflect n m f) := by
@@ -175,8 +182,8 @@ private theorem pv_cap_matching {q : ℕ} (hq : q < 2) :
   · rfl
   · omega
 
-/-- **A cup followed by a cap is a closed circle**: the composite `cup ≫ cap : 0 → 0` is the empty
-diagram with one circle. -/
+/-- *A cup followed by a cap is a closed circle*: the composite
+$`\operatorname{cup} \gg \operatorname{cap} : 0 \to 0` is the empty diagram with one circle. -/
 theorem cup_comp_cap : cup.comp cap = ⟨(id 0).matching, 1⟩ := by
   ext : 1
   · exact PlanarMatching.ext fun a => a.elim0
@@ -187,7 +194,7 @@ theorem cup_comp_cap : cup.comp cap = ⟨(id 0).matching, 1⟩ := by
     PlanarMatching.unskipN, PlanarMatching.pv_append_left, PlanarMatching.pv_append_right,
     pv_cup_matching, pv_cap_matching]
 
-/-- **A cap followed by a cup** has the matching of the diagram `e₁ : 2 → 2`, joining the two
+/-- *A cap followed by a cup* has the matching of the diagram $`e_1 : 2 \to 2`, joining the two
 bottom points and the two top points. -/
 theorem cap_comp_cup_matching_val : (cap.comp cup).matching.val.val = swap 0 1 * swap 2 3 := by
   refine Equiv.ext fun i => Fin.ext ?_

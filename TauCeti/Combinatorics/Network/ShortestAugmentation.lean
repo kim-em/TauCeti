@@ -8,12 +8,15 @@ module
 public import Mathlib.Order.Prod.Lex.Basic
 public import TauCeti.Combinatorics.Network.AugmentingPath
 public import TauCeti.Combinatorics.Network.Distance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Shortest augmenting paths and the existence of maximum flows
 
-A step of *shortest-path augmentation* takes a bounded `s`–`t` assignment `f` to the residual
-update of `f` along an augmenting walk of least length, by the bottleneck of that walk. This file
+A step of _shortest-path augmentation_ takes a bounded $`s`–$`t` assignment $`f` to the residual
+update of $`f` along an augmenting walk of least length, by the bottleneck of that walk. This file
 proves that the relation is well-founded in the direction of successive steps, from any feasible
 assignment, over every linearly ordered additive commutative group of coefficients. Combined with
 the augmenting-path optimality criterion, this gives the existence of maximum assignments whenever
@@ -22,43 +25,46 @@ the max-flow/min-cut theorem. Since each step preserves values in an additive su
 the bounds, it also gives integrality: for nonnegative capacities in an additive subgroup, some
 maximum flow takes its values in that subgroup.
 
-The argument is that of Edmonds and Karp, and of Dinitz. Write `d` for the positive distance from
-`s` in the residual network of `f`, and `d'` for that of the augmented assignment. A residual arrow
-that becomes positive is the reverse of an arrow of the augmenting walk, so along it `d` decreases
-by one. Hence `d` rises by at most one along every positive residual arrow of the new assignment,
-and `d ≤ d'` (`TauCeti.BoundedFlow.ShortestAugmentationStep.positiveEDist_le`). When `d' = d`, the
-positive residual arrows `u → v` with `d v = d u + 1` after the step are among those before it,
-and the arrow of the walk attaining the bottleneck is no longer positive. Since distances are
+The argument is that of Edmonds and Karp, and of Dinitz. Write $`d` for the positive distance from
+$`s` in the residual network of $`f`, and $`d'` for that of the augmented assignment. A residual
+arrow that becomes positive is the reverse of an arrow of the augmenting walk, so along it $`d`
+decreases by one. Hence $`d` rises by at most one along every positive residual arrow of the new
+assignment, and $`d \le d'`
+({forward}`TauCeti.BoundedFlow.ShortestAugmentationStep.positiveEDist_le`). When $`d' = d`, the
+positive residual arrows $`u \to v` with $`d(v) = d(u) + 1` after the step are among those before
+it, and the arrow of the walk attaining the bottleneck is no longer positive. Since distances are
 bounded by the number of vertices, the distances and then the number of these arrows give a
 lexicographic measure that decreases at every step. The coefficients need not be discrete or
-Archimedean; augmentation along arbitrary augmenting paths need not terminate in that
-generality.
+Archimedean; augmentation along arbitrary augmenting paths need not terminate in that generality.
 
 ## Main definitions
 
-* `TauCeti.BoundedFlow.ShortestAugmentationStep f g`: `g` arises from `f` by one step of
-  shortest-path augmentation.
+* {forward}`TauCeti.BoundedFlow.ShortestAugmentationStep` of $`f` and $`g`: $`g` arises from $`f` by
+  one step of shortest-path augmentation.
 
 ## Main results
 
-* `TauCeti.BoundedFlow.exists_shortestAugmentationStep_iff`: for distinct terminals, a step exists
-  exactly when there is an augmenting walk, and
-  `TauCeti.BoundedFlow.isMaximum_iff_forall_not_shortestAugmentationStep`: an assignment is maximum
-  exactly when no step starts from it.
-* `TauCeti.BoundedFlow.ShortestAugmentationStep.val_lt`: each step strictly increases the value.
-* `TauCeti.BoundedFlow.ShortestAugmentationStep.positiveEDist_le`: residual distances from the
-  source do not decrease.
-* `TauCeti.BoundedFlow.wellFounded_shortestAugmentationStep`: shortest-path augmentation
+* {forward}`TauCeti.BoundedFlow.exists_shortestAugmentationStep_iff`: for distinct terminals, a step
+  exists exactly when there is an augmenting walk, and
+  {forward}`TauCeti.BoundedFlow.isMaximum_iff_forall_not_shortestAugmentationStep`: an assignment is
+  maximum exactly when no step starts from it.
+* {forward}`TauCeti.BoundedFlow.ShortestAugmentationStep.val_lt`: each step strictly increases the
+  value.
+* {forward}`TauCeti.BoundedFlow.ShortestAugmentationStep.positiveEDist_le`: residual distances from
+  the source do not decrease.
+* {forward}`TauCeti.BoundedFlow.wellFounded_shortestAugmentationStep`: shortest-path augmentation
   terminates.
-* `TauCeti.BoundedFlow.exists_reflTransGen_shortestAugmentationStep_isMaximum`: finitely many steps
-  lead from any bounded `s`–`t` assignment to a maximum one.
-* `TauCeti.BoundedFlow.exists_isMaximum`: a maximum assignment exists whenever a feasible one
-  does, and `TauCeti.BoundedFlow.exists_isMaximum_mem`: integrality of some maximum assignment.
-* `TauCeti.BoundedFlow.exists_val_eq_cutBound`: the max-flow/min-cut theorem for bounded
+* {forward}`TauCeti.BoundedFlow.exists_reflTransGen_shortestAugmentationStep_isMaximum`: finitely
+  many steps lead from any bounded $`s`–$`t` assignment to a maximum one.
+* {forward}`TauCeti.BoundedFlow.exists_isMaximum`: a maximum assignment exists whenever a feasible
+  one does, and {forward}`TauCeti.BoundedFlow.exists_isMaximum_mem`: integrality of some maximum
+  assignment.
+* {forward}`TauCeti.BoundedFlow.exists_val_eq_cutBound`: the max-flow/min-cut theorem for bounded
   assignments.
-* `TauCeti.Flow.exists_isMaximum`: a maximum ordinary flow exists for nonnegative capacities.
-* `TauCeti.Flow.exists_isMaximum_mem` and `TauCeti.Flow.exists_val_eq_arrowSum`: integrality and
-  the max-flow/min-cut theorem for ordinary flows with nonnegative capacities.
+* {forward}`TauCeti.Flow.exists_isMaximum`: a maximum ordinary flow exists for nonnegative
+  capacities.
+* {forward}`TauCeti.Flow.exists_isMaximum_mem` and {forward}`TauCeti.Flow.exists_val_eq_arrowSum`:
+  integrality and the max-flow/min-cut theorem for ordinary flows with nonnegative capacities.
 
 ## References
 
@@ -66,7 +72,7 @@ generality.
   problems*, J. ACM 19 (1972).
 * E. A. Dinic, *Algorithm for solution of a problem of maximum flow in a network with power
   estimation*, Soviet Math. Dokl. 11 (1970).
-* A. Schrijver, *Combinatorial Optimization: Polyhedra and Efficiency*, Springer, 2003,
+* A. Schrijver, _Combinatorial Optimization: Polyhedra and Efficiency_, Springer, 2003,
   Chapter 10.
 -/
 
@@ -87,10 +93,10 @@ namespace BoundedFlow
 
 variable {lo hi : Assignment Q K} {s t : V}
 
-/-- One step of *shortest-path augmentation*: `g` is the residual update of `f` along an
-augmenting walk `p` from `s` to `t` of least length, by the bottleneck of `p`. The walk traverses
-only residual arrows of positive capacity, its length is the positive distance from `s` to `t` in
-the residual network of `f`, and it traverses at least one arrow. -/
+/-- One step of _shortest-path augmentation_: {lean}`g` is the residual update of {lean}`f` along an
+augmenting walk $`p` from {lean}`s` to {lean}`t` of least length, by the bottleneck of $`p`. The
+walk traverses only residual arrows of positive capacity, its length is the positive distance from
+{lean}`s` to {lean}`t` in the residual network of {lean}`f`, and it traverses at least one arrow. -/
 def ShortestAugmentationStep (f g : BoundedFlow lo hi s t) : Prop :=
   ∃ (p : ArrowWalk (ResidualHom Q) s t) (hne : p.arrows ≠ []),
     (∀ a ∈ p.arrows, 0 < residualCapacity lo hi f.toFun a.2.2) ∧
@@ -118,8 +124,8 @@ private theorem ShortestAugmentationStep.source_ne_sink {f g : BoundedFlow lo hi
   rw [positiveEDist_self] at hlen
   exact hne (ArrowWalk.arrows_eq_nil_iff.2 (by exact_mod_cast hlen))
 
-/-- For distinct terminals, a step of shortest-path augmentation starts from `f` exactly when `f`
-has an augmenting walk. -/
+/-- For distinct terminals, a step of shortest-path augmentation starts from {lean}`f` exactly when
+{lean}`f` has an augmenting walk. -/
 theorem exists_shortestAugmentationStep_iff (hst : s ≠ t) (f : BoundedFlow lo hi s t) :
     (∃ g, f.ShortestAugmentationStep g) ↔
       PositiveReachable (residualCapacity lo hi f.toFun) s t := by
@@ -132,8 +138,8 @@ theorem exists_shortestAugmentationStep_iff (hst : s ≠ t) (f : BoundedFlow lo 
   exact ⟨f.update (walkFlow p hp.nodup_arrows hq.le (residualCapacity_nonneg f.mem_Icc)
     fun _ ha ↦ ArrowWalk.bottleneck_le ha).toBoundedFlow, p, hne, hpos, hlen, by simp⟩
 
-/-- A bounded `s`–`t` assignment is maximum exactly when no step of shortest-path augmentation
-starts from it. -/
+/-- A bounded {lean}`s`–{lean}`t` assignment is maximum exactly when no step of shortest-path
+augmentation starts from it. -/
 theorem isMaximum_iff_forall_not_shortestAugmentationStep (f : BoundedFlow lo hi s t) :
     f.IsMaximum ↔ ∀ g, ¬f.ShortestAugmentationStep g := by
   obtain rfl | hst := eq_or_ne s t
@@ -153,8 +159,8 @@ theorem val_lt (h : f.ShortestAugmentationStep g) : f.val < g.val := by
   simpa [val_def, hg, hst.symm] using ArrowWalk.lt_bottleneck_iff.2 hpos
 
 omit [IsOrderedAddMonoid K] in
-/-- **Integrality of shortest-path augmentation.** If the bounds and `f` take values in an additive
-subgroup `H`, then so does the result of a step of shortest-path augmentation. -/
+/-- *Integrality of shortest-path augmentation.* If the bounds and {lean}`f` take values in an
+additive subgroup {lean}`H`, then so does the result of a step of shortest-path augmentation. -/
 theorem toFun_mem (H : AddSubgroup K) (hlo : ∀ ⦃v w⦄ (e : Q v w), lo e ∈ H)
     (hhi : ∀ ⦃v w⦄ (e : Q v w), hi e ∈ H) (h : f.ShortestAugmentationStep g)
     (hf : ∀ ⦃v w⦄ (e : Q v w), f.toFun e ∈ H) {v w : V} (e : Q v w) : g.toFun e ∈ H := by
@@ -177,7 +183,7 @@ private theorem residualCapacity_le_of_swap_notMem {p : ArrowWalk (ResidualHom Q
     sub_le_self_iff]
   exact walkAssignment_nonneg p (ArrowWalk.lt_bottleneck_iff.2 hpos).le u v a
 
-/-- **Monotonicity of residual distances.** A step of shortest-path augmentation does not decrease
+/-- *Monotonicity of residual distances.* A step of shortest-path augmentation does not decrease
 the positive distance from the source in the residual network. -/
 theorem positiveEDist_le (h : f.ShortestAugmentationStep g) (v : V) :
     positiveEDist (residualCapacity lo hi f.toFun) s v ≤
@@ -199,15 +205,15 @@ end ShortestAugmentationStep
 /-! ### Termination -/
 
 open Classical in
-/-- The *admissible arrows*: the residual arrows `u → v` of positive capacity with `d v = d u + 1`,
-for the positive distance `d` from `s`. -/
+/-- The _admissible arrows_: the residual arrows $`u \to v` of positive capacity with
+$`d(v) = d(u) + 1`, for the positive distance $`d` from {lean}`s`. -/
 private noncomputable def admissibleArrows (c : Assignment (ResidualHom Q) K) (s : V) :
     Finset (Σ x y, ResidualHom Q x y) :=
   univ.filter fun a ↦ 0 < c a.2.2 ∧ positiveEDist c s a.2.1 = positiveEDist c s a.1 + 1
 
 open Classical in
-/-- The pairs `(v, k)` with `k` less than the number of vertices and the positive distance from `s`
-to `v` at most `k`. It shrinks strictly when finite distances increase. -/
+/-- The pairs $`(v, k)` with $`k` less than the number of vertices and the positive distance from
+{lean}`s` to $`v` at most $`k`. It shrinks strictly when finite distances increase. -/
 private noncomputable def distancePairs (c : Assignment (ResidualHom Q) K) (s : V) :
     Finset (V × Fin (Fintype.card V)) :=
   univ.filter fun x ↦ positiveEDist c s x.1 ≤ x.2
@@ -290,15 +296,15 @@ private theorem terminationMeasure_lt {f g : BoundedFlow lo hi s t}
   · exact .inr ⟨by simp only [distancePairs, heq], card_admissibleArrows_lt h heq⟩
   · exact .inl (card_lt_card (distancePairs_ssubset h heq))
 
-/-- **Termination of shortest-path augmentation.** There is no infinite sequence of steps of
+/-- *Termination of shortest-path augmentation.* There is no infinite sequence of steps of
 shortest-path augmentation: the relation is well-founded in the direction of successive steps, from
-any bounded `s`–`t` assignment, whatever the coefficients. -/
+any bounded {lean}`s`–{lean}`t` assignment, whatever the coefficients. -/
 theorem wellFounded_shortestAugmentationStep :
     WellFounded fun g f : BoundedFlow lo hi s t ↦ f.ShortestAugmentationStep g :=
   Subrelation.wf terminationMeasure_lt (InvImage.wf terminationMeasure wellFounded_lt)
 
-/-- From any bounded `s`–`t` assignment, finitely many steps of shortest-path augmentation lead to
-a maximum one. -/
+/-- From any bounded {lean}`s`–{lean}`t` assignment, finitely many steps of shortest-path
+augmentation lead to a maximum one. -/
 theorem exists_reflTransGen_shortestAugmentationStep_isMaximum (f : BoundedFlow lo hi s t) :
     ∃ g, Relation.ReflTransGen ShortestAugmentationStep f g ∧ g.IsMaximum := by
   refine wellFounded_shortestAugmentationStep.induction
@@ -311,8 +317,8 @@ theorem exists_reflTransGen_shortestAugmentationStep_isMaximum (f : BoundedFlow 
     obtain ⟨g', hgg', hg'⟩ := ih g hfg
     exact ⟨g', .head hfg hgg', hg'⟩
 
-/-- **Existence of maximum assignments.** If some bounded `s`–`t` assignment exists, then a maximum
-one exists. -/
+/-- *Existence of maximum assignments.* If some bounded {lean}`s`–{lean}`t` assignment exists, then
+a maximum one exists. -/
 theorem exists_isMaximum (f : BoundedFlow lo hi s t) : ∃ g : BoundedFlow lo hi s t, g.IsMaximum :=
   let ⟨g, _, hg⟩ := exists_reflTransGen_shortestAugmentationStep_isMaximum f
   ⟨g, hg⟩
@@ -324,19 +330,19 @@ theorem exists_isMinimum (f : BoundedFlow lo hi s t) :
   obtain ⟨g, hg⟩ := f.swap.exists_isMaximum
   exact ⟨g.swap, (isMaximum_swap _).1 (by simpa using hg)⟩
 
-/-- **Max-flow/min-cut theorem for bounded assignments.** If some bounded `s`–`t` assignment
-between distinct terminals exists, then some bounded `s`–`t` assignment has value equal to the cut
-bound of some vertex set containing `s` but not `t`. By weak duality
-(`TauCeti.BoundedFlow.val_le_cutBound`) this assignment is maximum and this cut bound is
-minimum. -/
+/-- *Max-flow/min-cut theorem for bounded assignments.* If some bounded {lean}`s`–{lean}`t`
+assignment between distinct terminals exists, then some bounded {lean}`s`–{lean}`t` assignment has
+value equal to the cut bound of some vertex set containing {lean}`s` but not {lean}`t`. By weak
+duality ({name}`TauCeti.BoundedFlow.val_le_cutBound`) this assignment is maximum and this cut bound
+is minimum. -/
 theorem exists_val_eq_cutBound [DecidableEq V] (hst : s ≠ t) (f : BoundedFlow lo hi s t) :
     ∃ g : BoundedFlow lo hi s t, ∃ S : Finset V, s ∈ S ∧ t ∉ S ∧ g.val = cutBound lo hi S :=
   let ⟨g, hg⟩ := exists_isMaximum f
   ⟨g, hg.exists_val_eq_cutBound hst⟩
 
-/-- **Integrality.** If the bounds lie in an additive subgroup `H` and some bounded `s`–`t`
-assignment takes values in `H`, then some maximum bounded `s`–`t` assignment takes values in
-`H`. -/
+/-- *Integrality.* If the bounds lie in an additive subgroup {lean}`H` and some bounded
+{lean}`s`–{lean}`t` assignment takes values in {lean}`H`, then some maximum bounded
+{lean}`s`–{lean}`t` assignment takes values in {lean}`H`. -/
 theorem exists_isMaximum_mem (H : AddSubgroup K)
     (hlo : ∀ ⦃v w⦄ (e : Q v w), lo e ∈ H) (hhi : ∀ ⦃v w⦄ (e : Q v w), hi e ∈ H)
     (f : BoundedFlow lo hi s t) (hf : ∀ ⦃v w⦄ (e : Q v w), f.toFun e ∈ H) :
@@ -356,9 +362,9 @@ namespace Flow
 
 variable {cap : Assignment Q K} {s t : V}
 
-/-- **Integrality of maximum flows.** For nonnegative capacities in an additive subgroup `H`, some
-maximum ordinary flow takes values in `H`. For distinct terminals, its value is the capacity of
-some cut by `TauCeti.Flow.IsMaximum.exists_val_eq_arrowSum`. -/
+/-- *Integrality of maximum flows.* For nonnegative capacities in an additive subgroup {lean}`H`,
+some maximum ordinary flow takes values in {lean}`H`. For distinct terminals, its value is the
+capacity of some cut by {name}`TauCeti.Flow.IsMaximum.exists_val_eq_arrowSum`. -/
 theorem exists_isMaximum_mem (hcap : 0 ≤ cap) (H : AddSubgroup K)
     (hcapH : ∀ ⦃v w⦄ (e : Q v w), cap e ∈ H) :
     ∃ f : Flow cap s t, f.IsMaximum ∧ ∀ ⦃v w⦄ (e : Q v w), f.toFun e ∈ H := by
@@ -374,10 +380,10 @@ theorem exists_isMaximum (hcap : 0 ≤ cap) : ∃ f : Flow cap s t, f.IsMaximum 
   let ⟨f, hf, _⟩ := exists_isMaximum_mem hcap ⊤ fun _ _ _ ↦ AddSubgroup.mem_top _
   ⟨f, hf⟩
 
-/-- **Max-flow/min-cut theorem.** For nonnegative capacities and distinct terminals, some ordinary
-flow has value equal to the capacity of the arrows leaving some vertex set containing `s` but not
-`t`. By weak duality (`TauCeti.Flow.val_le_arrowSum`) this flow is maximum and this cut is
-minimum. -/
+/-- *Max-flow/min-cut theorem.* For nonnegative capacities and distinct terminals, some ordinary
+flow has value equal to the capacity of the arrows leaving some vertex set containing {lean}`s` but
+not {lean}`t`. By weak duality ({name}`TauCeti.Flow.val_le_arrowSum`) this flow is maximum and this
+cut is minimum. -/
 theorem exists_val_eq_arrowSum [DecidableEq V] (hst : s ≠ t) (hcap : 0 ≤ cap) :
     ∃ f : Flow cap s t, ∃ S : Finset V, s ∈ S ∧ t ∉ S ∧ f.val = arrowSum cap S Sᶜ :=
   let ⟨f, hf⟩ := exists_isMaximum hcap

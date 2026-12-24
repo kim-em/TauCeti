@@ -8,6 +8,8 @@ module
 public import TauCeti.Combinatorics.PermutationTriple.Basic
 public import Mathlib.GroupTheory.GroupAction.Primitive
 
+set_option doc.verso true
+
 /-!
 # Primitivity of a permutation triple
 
@@ -26,8 +28,9 @@ open MulAction
 
 variable {n : ℕ} (t : PermutationTriple n)
 
-/-- The monodromy action is pretransitive and has only trivial blocks of sheets.
-This uses Mathlib's `IsPreprimitive`, which also holds for an empty set of sheets. -/
+/-- The monodromy action is pretransitive and has only trivial blocks of sheets. This uses Mathlib's
+{name (full := MulAction.IsPreprimitive)}`IsPreprimitive`, which also holds for an empty set of
+sheets. -/
 def IsPrimitive : Prop := IsPreprimitive t.monodromyGroup (Fin n)
 
 /-- Primitivity of a triple is preprimitivity of its monodromy action. -/

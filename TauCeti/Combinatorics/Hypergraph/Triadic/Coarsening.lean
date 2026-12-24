@@ -8,32 +8,42 @@ module
 public import TauCeti.Combinatorics.Hypergraph.Polyad.Coarsening
 public import TauCeti.Combinatorics.Hypergraph.Triadic.Basic
 import TauCeti.Combinatorics.Hypergraph.Polyad.Coarsening.TopRegular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coarse top-regularity from good fine children
 
-Given a fine lower skeleton `T` whose vertex partition refines that of a coarse triadic complex `C`
-(`T.vertexPart ≤ C.skeleton.vertexPart`), a pair-color projection `f` such that projecting the fine
-color of every ordered distinct pair recovers its coarse color
-(`∀ p, C.skeleton.pairColors.color p = f (T.pairColors.color p)`), with coarse parent projection
-`Q.coarsen hV f`, and a coarse target `a : Polyad3 C.skeleton → κ → ℝ`, suppose `0 < δ`, `0 ≤ τ`,
-`2 * (τ + θ) ≤ δ ^ 2`, for every subpolyad `S'` of every good fine child `Q` of a coarse polyad `P`
-in `Keep`, the count-scaled discrepancy
-`|(H.relDensityOn c S'.support : ℝ) - a P c| * #S'.support` (the absolute density difference from
-`a P c` multiplied by `#S'.support`) is at most `τ * #Q.support`, and the remaining fine children of
-`P` carry at most a `θ`-fraction of `#P.support`. Then
-`TauCeti.Colored3Graph.isTopRegularOverPolyad_of_good_children` yields `(δ, 1)`-top-regularity
-over `P`. When `C` is a polyad decomposition, `0 < θ`, `0 ≤ ε'`, and global mass bounds `repMass`
-on `¬Keep` coarse polyads and `badMass` on `¬Good` fine children under `Keep` satisfy
-`repMass + badMass / θ ≤ ε' * (|V|)₃` whenever `0 < (|V|)₃`, averaging via Markov charging yields
-`H.TopRegularOverMostPolyads C δ ε' 1`
-(`TauCeti.Colored3Graph.topRegularOverMostPolyads_of_good_children`).
+Given a fine lower skeleton $`T` whose vertex partition refines that of a coarse triadic complex
+$`C` ($`\operatorname{vertexPart}(T) \le \operatorname{vertexPart}(\operatorname{skeleton}(C))`), a
+pair-color projection $`f` such that projecting the fine color of every ordered distinct pair
+recovers its coarse color
+($`\forall p,\ \operatorname{color}_{\operatorname{skeleton}(C)}(p) = f(\operatorname{color}_T(p))`),
+with coarse parent projection $`\operatorname{coarsen}(Q, hV, f)`, and a coarse target
+$`a \colon \operatorname{Polyad3}(\operatorname{skeleton}(C)) \to \kappa \to \mathbb{R}`, suppose
+$`0 < \delta`, $`0 \le \tau`, $`2 \cdot (\tau + \theta) \le \delta^2`, for every subpolyad $`S'` of
+every good fine child $`Q` of a coarse polyad $`P` in $`\operatorname{Keep}`, the count-scaled
+discrepancy
+$`\lvert \operatorname{relDensityOn}_H(c, \operatorname{support}(S')) - a(P, c) \rvert \cdot \#\operatorname{support}(S')`
+(the absolute density difference from $`a(P, c)` multiplied by $`\#\operatorname{support}(S')`) is
+at most $`\tau \cdot \#\operatorname{support}(Q)`, and the remaining fine children of $`P` carry at
+most a $`\theta`-fraction of $`\#\operatorname{support}(P)`. Then
+{name}`TauCeti.Colored3Graph.isTopRegularOverPolyad_of_good_children` yields
+$`(\delta, 1)`-top-regularity over $`P`. When $`C` is a polyad decomposition, $`0 < \theta`,
+$`0 \le \varepsilon'`, and global mass bounds $`\operatorname{repMass}` on
+$`\neg\operatorname{Keep}` coarse polyads and $`\operatorname{badMass}` on
+$`\neg\operatorname{Good}` fine children under $`\operatorname{Keep}` satisfy
+$`\operatorname{repMass} + \operatorname{badMass} / \theta \le \varepsilon' \cdot (|V|)_3` whenever
+$`0 < (|V|)_3`, averaging via Markov charging yields $`H` satisfies
+{name}`TauCeti.Colored3Graph.TopRegularOverMostPolyads` for $`C`, $`\delta`, $`\varepsilon'` and
+$`1` ({forward}`TauCeti.Colored3Graph.topRegularOverMostPolyads_of_good_children`).
 
 ## Main results
 
-* `TauCeti.Colored3Graph.topRegularOverMostPolyads_of_good_children`: `(δ, 1)`-top-regularity
-  over most polyads of a polyad decomposition `C` from good fine children against coarse real
-  targets and coarse/bad-child mass budgets.
+* {forward}`TauCeti.Colored3Graph.topRegularOverMostPolyads_of_good_children`:
+  $`(\delta, 1)`-top-regularity over most polyads of a polyad decomposition $`C` from good fine
+  children against coarse real targets and coarse/bad-child mass budgets.
 -/
 
 public section
@@ -47,16 +57,20 @@ namespace Colored3Graph
 variable {κ V : Type*} [Fintype V] [DecidableEq V] [DecidableEq κ]
 
 open Classical in
-/-- Over a polyad decomposition `C`, when the fine vertex partition `T.vertexPart` refines
-`C.skeleton.vertexPart` and projecting the fine color of every ordered distinct pair via `f`
-recovers its coarse color (`∀ p, C.skeleton.pairColors.color p = f (T.pairColors.color p)`), let
-`a : Polyad3 C.skeleton → κ → ℝ` be any coarse density target. If `0 < δ`, `0 ≤ τ`, `0 < θ`,
-`0 ≤ ε'`, `2 * (τ + θ) ≤ δ ^ 2`, the count-scaled discrepancy
-`|(H.relDensityOn c S'.support : ℝ) - a P c| * #S'.support` (the absolute density difference from
-`a P c` scaled by `#S'.support`) is at most `τ * #Q.support` on subpolyads `S'` of `Good` fine
-children `Q` of `Keep` coarse polyads `P`, non-kept coarse mass is at most `repMass`, `Keep`-parent
-`¬Good` child mass is at most `badMass`, and `repMass + badMass / θ ≤ ε' * (|V|)₃` whenever
-`0 < (|V|)₃`, then `H.TopRegularOverMostPolyads C δ ε' 1`. -/
+/-- Over a polyad decomposition {lean}`C`, when the fine vertex partition {lean}`T.vertexPart`
+refines {lean}`C.skeleton.vertexPart` and projecting the fine color of every ordered distinct pair
+via {lean}`f` recovers its coarse color
+({lean}`∀ p, C.skeleton.pairColors.color p = f (T.pairColors.color p)`), let
+{lean}`a : Polyad3 C.skeleton → κ → ℝ` be any coarse density target. If $`0 < \delta`,
+$`0 \le \tau`, $`0 < \theta`, $`0 \le \varepsilon'`, $`2 \cdot (\tau + \theta) \le \delta^2`, the
+count-scaled discrepancy
+$`\lvert \operatorname{relDensityOn}_H(c, \operatorname{support}(S')) - a(P, c) \rvert \cdot \#\operatorname{support}(S')`
+(the absolute density difference from $`a(P, c)` scaled by $`\#\operatorname{support}(S')`) is at
+most $`\tau \cdot \#\operatorname{support}(Q)` on subpolyads $`S'` of {lean}`Good` fine children
+$`Q` of {lean}`Keep` coarse polyads $`P`, non-kept coarse mass is at most {lean}`repMass`,
+{lean}`Keep`-parent $`\neg\operatorname{Good}` child mass is at most {lean}`badMass`, and
+$`\operatorname{repMass} + \operatorname{badMass} / \theta \le \varepsilon' \cdot (|V|)_3` whenever
+$`0 < (|V|)_3`, then {lean}`H.TopRegularOverMostPolyads C δ ε' 1`. -/
 theorem topRegularOverMostPolyads_of_good_children
     {H : Colored3Graph κ V} {C : TriadicComplex3 V} {κ₂' : Type*} [Fintype κ₂']
     {T : PairSkeleton3 κ₂' V}

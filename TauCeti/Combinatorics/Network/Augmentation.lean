@@ -8,65 +8,70 @@ module
 public import Mathlib.Algebra.Order.Pi
 public import TauCeti.Combinatorics.Network.Flow
 public import TauCeti.Combinatorics.Network.Walk
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Walk assignments and augmentation along residual walks
 
-Weighting a directed walk `p` by `q : K` gives the arrow assignment `walkAssignment p q`, which
-places `n • q` on an arrow that `p` traverses `n` times; natural-number scalar multiplication needs
-no multiplicative structure on `K`. A walk from `s` to `t` raises the excess at `t` by `q` and
-lowers the excess at `s` by `q`, so a closed walk gives a circulation. A walk that repeats no
-arrow, such as a directed path or cycle, places `q` on each arrow it traverses and zero elsewhere.
-For `0 ≤ q` it is then an ordinary `s`–`t` flow for any nonnegative capacities that are at least
-`q` along the walk.
+Weighting a directed walk $`p` by $`q : K` gives the arrow assignment
+{forward}`TauCeti.walkAssignment` applied to $`p` and $`q`, which places $`n \cdot q` on an arrow
+that $`p` traverses $`n` times; natural-number scalar multiplication needs no multiplicative
+structure on $`K`. A walk from $`s` to $`t` raises the excess at $`t` by $`q` and lowers the excess
+at $`s` by $`q`, so a closed walk gives a circulation. A walk that repeats no arrow, such as a
+directed path or cycle, places $`q` on each arrow it traverses and zero elsewhere. For $`0 \le q` it
+is then an ordinary $`s`–$`t` flow for any nonnegative capacities that are at least $`q` along the
+walk.
 
 Applied to the residual arrows of a feasible assignment, this is augmentation. Augmenting an
-ordinary `s`–`t` flow between distinct terminals `s ≠ t` along a residual walk that repeats no
+ordinary $`s`–$`t` flow between distinct terminals $`s \ne t` along a residual walk that repeats no
 arrow, by an amount between zero and the residual capacities along the walk, gives a flow of value
-larger by that amount. The largest such amount is the *bottleneck* of the walk, its least residual
+larger by that amount. The largest such amount is the _bottleneck_ of the walk, its least residual
 capacity, which is positive on an augmenting path, where every residual capacity is positive.
-Directed paths and cycles repeat no arrow (`TauCeti.ArrowWalk.IsPath.nodup_arrows`,
-`TauCeti.ArrowWalk.IsCycle.nodup_arrows`), so all of this applies to them. Along a closed
+Directed paths and cycles repeat no arrow ({name}`TauCeti.ArrowWalk.IsPath.nodup_arrows`,
+{name}`TauCeti.ArrowWalk.IsCycle.nodup_arrows`), so all of this applies to them. Along a closed
 residual walk that repeats no arrow, the residual update preserves feasibility for arbitrary lower
 and upper bounds and preserves every excess: this is cycle augmentation of bounded circulations.
 
 ## Main definitions
 
-* `TauCeti.walkAssignment p q`: the assignment of the walk `p` weighted by `q`.
-* `TauCeti.walkFlow`: a walk repeating no arrow, weighted by a feasible amount, as an ordinary
-  flow.
-* `TauCeti.Flow.augmentWalk`: augmentation of an ordinary flow along a residual walk.
-* `TauCeti.Flow.augmentBottleneck`: augmentation by the bottleneck of the residual walk.
+* {forward}`TauCeti.walkAssignment` applied to $`p` and $`q`: the assignment of the walk $`p`
+  weighted by $`q`.
+* {forward}`TauCeti.walkFlow`: a walk repeating no arrow, weighted by a feasible amount, as an
+  ordinary flow.
+* {forward}`TauCeti.Flow.augmentWalk`: augmentation of an ordinary flow along a residual walk.
+* {forward}`TauCeti.Flow.augmentBottleneck`: augmentation by the bottleneck of the residual walk.
 
 ## Main results
 
-* `TauCeti.Assignment.map_walkAssignment`: additive changes of coefficients commute with
+* {forward}`TauCeti.Assignment.map_walkAssignment`: additive changes of coefficients commute with
   weighting a walk.
-* `TauCeti.excessAt_walkAssignment`: a walk from `s` to `t` weighted by `q` has excess `q` at `t`
-  and `-q` at `s`.
-* `TauCeti.walkAssignment_nonneg_of_nodup`: a walk repeating no arrow, weighted by `q ≥ 0`, gives a
-  nonnegative assignment.
-* `TauCeti.walkAssignment_mem_Icc`: a walk repeating no arrow, weighted by `q`, lies between zero
-  and any nonnegative capacities that are at least `q` along the walk.
-* `TauCeti.walkAssignment_bottleneck_le`: a walk repeating no arrow, weighted by its bottleneck
-  for a nonnegative assignment, is bounded by the assignment.
-* `TauCeti.card_filter_pos_sub_walkAssignment_bottleneck_lt`: subtracting a nonempty walk of
-  positive arrows, weighted by its bottleneck, strictly decreases the number of positive arrows.
-* `TauCeti.Flow.val_augmentWalk` and `TauCeti.Flow.val_augmentBottleneck`: augmentation along a
-  residual `s`–`t` walk between distinct terminals `s ≠ t` increases the value by the augmenting
-  amount.
-* `TauCeti.Flow.val_lt_val_augmentBottleneck`: augmentation along an augmenting `s`–`t` path by its
-  bottleneck strictly increases the value.
-* `TauCeti.Flow.augmentWalk_mem` and `TauCeti.Flow.augmentBottleneck_mem`: augmentation
-  preserves values in an additive subgroup that contains the capacities, as does the bottleneck
-  (`TauCeti.Flow.bottleneck_residualCapacity_mem`).
-* `TauCeti.residualUpdate_walkAssignment_mem_Icc` and
-  `TauCeti.excessAt_residualUpdate_walkAssignment_self`: augmentation along a residual walk
+* {forward}`TauCeti.excessAt_walkAssignment`: a walk from $`s` to $`t` weighted by $`q` has excess
+  $`q` at $`t` and $`-q` at $`s`.
+* {forward}`TauCeti.walkAssignment_nonneg_of_nodup`: a walk repeating no arrow, weighted by
+  $`q \ge 0`, gives a nonnegative assignment.
+* {forward}`TauCeti.walkAssignment_mem_Icc`: a walk repeating no arrow, weighted by $`q`, lies
+  between zero and any nonnegative capacities that are at least $`q` along the walk.
+* {forward}`TauCeti.walkAssignment_bottleneck_le`: a walk repeating no arrow, weighted by its
+  bottleneck for a nonnegative assignment, is bounded by the assignment.
+* {forward}`TauCeti.card_filter_pos_sub_walkAssignment_bottleneck_lt`: subtracting a nonempty walk
+  of positive arrows, weighted by its bottleneck, strictly decreases the number of positive arrows.
+* {forward}`TauCeti.Flow.val_augmentWalk` and {forward}`TauCeti.Flow.val_augmentBottleneck`:
+  augmentation along a residual $`s`–$`t` walk between distinct terminals $`s \ne t` increases the
+  value by the augmenting amount.
+* {forward}`TauCeti.Flow.val_lt_val_augmentBottleneck`: augmentation along an augmenting $`s`–$`t`
+  path by its bottleneck strictly increases the value.
+* {forward}`TauCeti.Flow.augmentWalk_mem` and {forward}`TauCeti.Flow.augmentBottleneck_mem`:
+  augmentation preserves values in an additive subgroup that contains the capacities, as does the
+  bottleneck ({forward}`TauCeti.Flow.bottleneck_residualCapacity_mem`).
+* {forward}`TauCeti.residualUpdate_walkAssignment_mem_Icc` and
+  {forward}`TauCeti.excessAt_residualUpdate_walkAssignment_self`: augmentation along a residual walk
   preserves feasibility, and along a closed walk it also preserves every excess.
 
 ## References
 
-* L. R. Ford, D. R. Fulkerson, *Maximal flow through a network*, Canadian J. Math. 8 (1956).
+* L. R. Ford, D. R. Fulkerson, _Maximal flow through a network_, Canadian J. Math. 8 (1956).
 * R. K. Ahuja, T. L. Magnanti, J. B. Orlin, *Network Flows: Theory, Algorithms, and
   Applications*, Prentice Hall, 1993 (augmenting paths and cycles).
 -/
@@ -88,8 +93,8 @@ section AddMonoid
 variable [AddMonoid K]
 
 open Classical in
-/-- The assignment of the walk `p` weighted by `q`: an arrow traversed `n` times by `p` carries
-`n • q`. -/
+/-- The assignment of the walk {lean}`p` weighted by {lean}`q`: an arrow traversed $`n` times by
+{lean}`p` carries $`n \cdot q`. -/
 noncomputable def walkAssignment {s t : V} (p : ArrowWalk Q s t) (q : K) : Assignment Q K :=
   fun _ _ e ↦ p.arrows.count ⟨_, _, e⟩ • q
 
@@ -179,8 +184,8 @@ theorem walkAssignment_le {s t : V} {p : ArrowWalk Q s t} (hp : p.arrows.Nodup) 
   · rw [walkAssignment_eq_zero_of_notMem p q he]
     exact hq
 
-/-- A walk that traverses no arrow twice, weighted by `q ≥ 0`, gives a nonnegative assignment: on
-each arrow it carries either `q` or `0`. -/
+/-- A walk that traverses no arrow twice, weighted by $`q \ge 0`, gives a nonnegative assignment: on
+each arrow it carries either {lean}`q` or $`0`. -/
 theorem walkAssignment_nonneg_of_nodup {s t : V} {p : ArrowWalk Q s t} (hp : p.arrows.Nodup)
     {q : K} (hq : 0 ≤ q) : 0 ≤ walkAssignment p q := by
   intro x y e
@@ -188,8 +193,9 @@ theorem walkAssignment_nonneg_of_nodup {s t : V} {p : ArrowWalk Q s t} (hp : p.a
   · simpa only [walkAssignment_eq_of_mem hp q he, Pi.zero_apply] using hq
   · simp only [walkAssignment_eq_zero_of_notMem p q he, Pi.zero_apply, le_refl]
 
-/-- **Feasibility of a walk.** A walk that traverses no arrow twice, weighted by `q ≥ 0`, lies
-between zero and any nonnegative capacities that are at least `q` on every arrow it traverses. -/
+/-- *Feasibility of a walk.* A walk that traverses no arrow twice, weighted by $`q \ge 0`, lies
+between zero and any nonnegative capacities that are at least {lean}`q` on every arrow it traverses.
+-/
 theorem walkAssignment_mem_Icc {s t : V} {p : ArrowWalk Q s t} (hp : p.arrows.Nodup) {q : K}
     (hq : 0 ≤ q) {cap : Assignment Q K} (hcap : 0 ≤ cap) (hle : ∀ a ∈ p.arrows, q ≤ cap a.2.2) :
     walkAssignment p q ∈ Set.Icc 0 cap := by
@@ -205,7 +211,7 @@ section LinearOrder
 variable [LinearOrder K]
 
 /-- A walk that traverses no arrow twice, weighted by its bottleneck for a nonnegative
-assignment `f`, is bounded by `f`. -/
+assignment {lean}`f`, is bounded by {lean}`f`. -/
 theorem walkAssignment_bottleneck_le {f : Assignment Q K} (hf : 0 ≤ f) {s t : V}
     {p : ArrowWalk Q s t} (hp : p.arrows.Nodup) (hne : p.arrows ≠ []) :
     walkAssignment p (p.bottleneck f hne) ≤ f :=
@@ -220,8 +226,8 @@ section AddCommMonoid
 
 variable [AddCommMonoid K]
 
-/-- The total value that a walk weighted by `q` brings into `v` is `q` times the number of visits
-of the walk to `v` after its start. -/
+/-- The total value that a walk weighted by {lean}`q` brings into {lean}`v` is {lean}`q` times the
+number of visits of the walk to {lean}`v` after its start. -/
 theorem arrowSum_walkAssignment_univ_singleton [Fintype V] [DecidableEq V]
     [∀ x y, Fintype (Q x y)] {s t : V} (p : ArrowWalk Q s t) (q : K) (v : V) :
     arrowSum (walkAssignment p q) univ {v} = p.vertices.tail.count v • q := by
@@ -266,7 +272,8 @@ theorem sum_walkAssignment_le_of_pairwise_disjoint
 
 end Preorder
 
-/-- A path weighted by `w` brings the weight `w` into every vertex `v ≠ s` it visits. -/
+/-- A path weighted by {lean}`w` brings the weight {lean}`w` into every vertex $`v \ne s` it visits.
+-/
 theorem arrowSum_walkAssignment_univ_singleton_eq_of_mem_vertices [Fintype V]
     [∀ x y, Fintype (Q x y)] {s t : V} {p : ArrowWalk Q s t} (hp : p.IsPath) {w : K} {v : V}
     (hv : v ≠ s) (hvp : v ∈ p.vertices) : arrowSum (walkAssignment p w) univ {v} = w := by
@@ -284,8 +291,9 @@ section AddCommGroup
 
 variable [AddCommGroup K] [Fintype V] [∀ x y, Fintype (Q x y)]
 
-/-- **Excess of a walk.** A walk from `s` to `t` weighted by `q` has excess `q` at `t`, excess `-q`
-at `s`, and zero excess elsewhere; for a closed walk the two cancel. -/
+/-- *Excess of a walk.* A walk from {lean}`s` to {lean}`t` weighted by {lean}`q` has excess
+{lean}`q` at {lean}`t`, excess $`-q` at {lean}`s`, and zero excess elsewhere; for a closed walk the
+two cancel. -/
 @[simp]
 theorem excessAt_walkAssignment [DecidableEq V] {s t : V} (p : ArrowWalk Q s t) (q : K) (v : V) :
     excessAt (walkAssignment p q) v = (if v = t then q else 0) - (if v = s then q else 0) := by
@@ -317,8 +325,9 @@ section Preorder
 
 variable [Preorder K]
 
-/-- A walk from `s` to `t` that traverses no arrow twice, weighted by `q ≥ 0`, as an ordinary
-`s`–`t` flow for nonnegative capacities that are at least `q` on every arrow it traverses. -/
+/-- A walk from {lean}`s` to {lean}`t` that traverses no arrow twice, weighted by $`q \ge 0`, as an
+ordinary {lean}`s`–{lean}`t` flow for nonnegative capacities that are at least {lean}`q` on every
+arrow it traverses. -/
 noncomputable def walkFlow {cap : Assignment Q K} {s t : V} (p : ArrowWalk Q s t)
     (hp : p.arrows.Nodup) {q : K} (hq : 0 ≤ q) (hcap : 0 ≤ cap)
     (hle : ∀ a ∈ p.arrows, q ≤ cap a.2.2) : Flow cap s t where
@@ -339,7 +348,7 @@ variable {cap : Assignment Q K} {s t : V} {p : ArrowWalk Q s t} {hp : p.arrows.N
 theorem walkFlow_toFun : (walkFlow p hp hq hcap hle).toFun = walkAssignment p q :=
   (rfl)
 
-/-- A walk between distinct vertices, weighted by `q`, is a flow of value `q`. -/
+/-- A walk between distinct vertices, weighted by {lean}`q`, is a flow of value {lean}`q`. -/
 theorem val_walkFlow (hst : s ≠ t) : (walkFlow p hp hq hcap hle).val = q := by
   classical
   simp [BoundedFlow.val_def, hst.symm]
@@ -397,11 +406,11 @@ section PartialOrder
 
 variable [PartialOrder K] [IsOrderedAddMonoid K]
 
-/-- Subtract a walk from `s` to `t ≠ s`, weighted by `q > 0`, from a nonnegative assignment `f`
-that vanishes on the arrows entering `s` and on the arrows leaving `t`, such that the difference
-`g` is still nonnegative. Then `f` has negative excess at `s` and positive excess at `t`, and every
-vertex of negative, respectively positive, excess for `g` has negative, respectively positive,
-excess for `f`. -/
+/-- Subtract a walk from {lean}`s` to $`t \ne s`, weighted by $`q > 0`, from a nonnegative
+assignment {lean}`f` that vanishes on the arrows entering {lean}`s` and on the arrows leaving
+{lean}`t`, such that the difference $`g` is still nonnegative. Then {lean}`f` has negative excess at
+{lean}`s` and positive excess at {lean}`t`, and every vertex of negative, respectively positive,
+excess for $`g` has negative, respectively positive, excess for {lean}`f`. -/
 lemma excessAt_sign_of_sub_walkAssignment {f : Assignment Q K} {s t : V}
     (hst : s ≠ t) {p : ArrowWalk Q s t}
     {q : K} (hq : 0 < q) (hg : 0 ≤ f - walkAssignment p q) (hin : ∀ w (e : Q w s), f e = 0)
@@ -463,9 +472,9 @@ theorem residualUpdate_walkAssignment_apply_of_notMem (f : Assignment Q K) {s t 
   rw [residualUpdate_apply, walkAssignment_eq_zero_of_notMem p q hinl,
     walkAssignment_eq_zero_of_notMem p q hinr, add_zero, sub_zero]
 
-/-- **Cycle augmentation.** Updating along a closed residual walk preserves the excess at every
-vertex. Together with `residualUpdate_walkAssignment_mem_Icc`, augmenting a bounded circulation
-along a residual cycle gives a bounded circulation. -/
+/-- *Cycle augmentation.* Updating along a closed residual walk preserves the excess at every
+vertex. Together with {forward}`residualUpdate_walkAssignment_mem_Icc`, augmenting a bounded
+circulation along a residual cycle gives a bounded circulation. -/
 theorem excessAt_residualUpdate_walkAssignment_self [Fintype V] [∀ x y, Fintype (Q x y)]
     (f : Assignment Q K) {s : V}
     (c : ArrowWalk (ResidualHom Q) s s) (q : K) (v : V) :
@@ -476,10 +485,11 @@ section Preorder
 
 variable [Preorder K] [AddLeftMono K]
 
-/-- **Feasibility of augmentation.** Updating a feasible assignment `f` along a residual walk that
-traverses no arrow twice, by an amount between zero and the residual capacities along the walk,
+/-- *Feasibility of augmentation.* Updating a feasible assignment {lean}`f` along a residual walk
+that traverses no arrow twice, by an amount between zero and the residual capacities along the walk,
 gives a feasible assignment. Lower bounds may be negative. For a closed walk, such as a residual
-cycle, the update also preserves every excess (`excessAt_residualUpdate_walkAssignment_self`). -/
+cycle, the update also preserves every excess ({name}`excessAt_residualUpdate_walkAssignment_self`).
+-/
 theorem residualUpdate_walkAssignment_mem_Icc {lo hi f : Assignment Q K} (hf : f ∈ Set.Icc lo hi)
     {s t : V} {p : ArrowWalk (ResidualHom Q) s t} (hp : p.arrows.Nodup) {q : K} (hq : 0 ≤ q)
     (hle : ∀ a ∈ p.arrows, q ≤ residualCapacity lo hi f a.2.2) :
@@ -492,10 +502,10 @@ namespace Flow
 
 variable {cap : Assignment Q K} {s t : V}
 
-/-- The *augmentation* of an ordinary `s`–`t` flow `f` along a residual walk from `s` to `t` that
-traverses no arrow twice, by an amount `q` between zero and the residual capacities along the walk:
-each forward residual arrow of the walk raises its arrow's value by `q`, and each reverse residual
-arrow lowers it by `q`. -/
+/-- The _augmentation_ of an ordinary {lean}`s`–{lean}`t` flow {lean}`f` along a residual walk from
+{lean}`s` to {lean}`t` that traverses no arrow twice, by an amount {lean}`q` between zero and the
+residual capacities along the walk: each forward residual arrow of the walk raises its arrow's value
+by {lean}`q`, and each reverse residual arrow lowers it by {lean}`q`. -/
 noncomputable def augmentWalk (f : Flow cap s t) (p : ArrowWalk (ResidualHom Q) s t)
     (hp : p.arrows.Nodup) {q : K} (hq : 0 ≤ q)
     (hle : ∀ a ∈ p.arrows, q ≤ residualCapacity 0 cap f.toFun a.2.2) : Flow cap s t :=
@@ -535,9 +545,10 @@ namespace Flow
 
 variable {cap : Assignment Q K} {s t : V}
 
-/-- The augmentation of an ordinary `s`–`t` flow `f` along a residual walk from `s` to `t` that
-traverses an arrow but no arrow twice, by its bottleneck: the least residual capacity of an arrow
-of the walk, which is the largest amount that the residual capacities along the walk allow. -/
+/-- The augmentation of an ordinary {lean}`s`–{lean}`t` flow {lean}`f` along a residual walk from
+{lean}`s` to {lean}`t` that traverses an arrow but no arrow twice, by its bottleneck: the least
+residual capacity of an arrow of the walk, which is the largest amount that the residual capacities
+along the walk allow. -/
 noncomputable def augmentBottleneck (f : Flow cap s t) (p : ArrowWalk (ResidualHom Q) s t)
     (hp : p.arrows.Nodup) (hne : p.arrows ≠ []) : Flow cap s t :=
   f.augmentWalk p hp (q := p.bottleneck (residualCapacity 0 cap f.toFun) hne)
@@ -580,7 +591,7 @@ theorem augmentBottleneck_mem {S : Type*} [SetLike S K] [AddSubgroupClass S K] {
   exact residualUpdate_mem H hf
     (fun _ _ ↦ walkAssignment_mem p (bottleneck_residualCapacity_mem hcap hf)) e
 
-/-- **Augmentation along an augmenting path.** If every arrow of a residual walk between distinct
+/-- *Augmentation along an augmenting path.* If every arrow of a residual walk between distinct
 terminals has positive residual capacity, as on an augmenting path, then augmenting by the
 bottleneck strictly increases the value of the flow. -/
 theorem val_lt_val_augmentBottleneck (hst : s ≠ t)

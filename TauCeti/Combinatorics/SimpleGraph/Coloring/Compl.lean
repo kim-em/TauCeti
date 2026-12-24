@@ -8,23 +8,28 @@ module
 public import TauCeti.Combinatorics.SimpleGraph.Coloring.IndepNum
 
 import TauCeti.Combinatorics.SimpleGraph.Degree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The chromatic numbers of a graph and its complement
 
-The Nordhaus–Gaddum inequalities bound the chromatic numbers of a finite graph `G` on `n`
-vertices and of its complement `Gᶜ` against each other:
+The Nordhaus–Gaddum inequalities bound the chromatic numbers of a finite graph $`G` on $`n`
+vertices and of its complement $`G^c` against each other:
 
-* `chromaticNumber_add_chromaticNumber_compl_le`: `χ(G) + χ(Gᶜ) ≤ n + 1`;
-* `card_le_chromaticNumber_mul_chromaticNumber_compl`: `n ≤ χ(G) · χ(Gᶜ)`.
+* {forward (full := SimpleGraph.chromaticNumber_add_chromaticNumber_compl_le)}`chromaticNumber_add_chromaticNumber_compl_le`:
+  $`\chi(G) + \chi(G^c) \le n + 1`;
+* {forward (full := SimpleGraph.card_le_chromaticNumber_mul_chromaticNumber_compl)}`card_le_chromaticNumber_mul_chromaticNumber_compl`:
+  $`n \le \chi(G) \cdot \chi(G^c)`.
 
 Both are attained by the complete graph. The sum is bounded by adding the vertices one at a time,
-each needing a new colour in `G` or in `Gᶜ` only when it has at least as many neighbours there as
-colours are in use. The product follows from the bound `n ≤ χ(G) · α(G)` of
-`SimpleGraph.card_le_chromaticNumber_mul_indepNum`, since an independent set of `G` is a clique of
-`Gᶜ`.
+each needing a new colour in $`G` or in $`G^c` only when it has at least as many neighbours there as
+colours are in use. The product follows from the bound $`n \le \chi(G) \cdot \alpha(G)` of
+{name}`SimpleGraph.card_le_chromaticNumber_mul_indepNum`, since an independent set of $`G` is a
+clique of $`G^c`.
 
-See Nordhaus and Gaddum, *On complementary graphs* (1956), and Bondy–Murty, *Graph Theory with
+See Nordhaus and Gaddum, _On complementary graphs_ (1956), and Bondy–Murty, *Graph Theory with
 Applications*, Exercise 8.1.4.
 -/
 
@@ -36,12 +41,13 @@ namespace SimpleGraph
 
 variable {V : Type*} {G : SimpleGraph V}
 
-/-- `f` colours the vertices of `s` properly for `H`, by natural numbers below `a`. -/
+/-- {lean}`f` colours the vertices of {lean}`s` properly for {lean}`H`, by natural numbers below
+{lean}`a`. -/
 private def IsBddColoringOn (H : SimpleGraph V) (s : Finset V) (a : ℕ) (f : V → ℕ) : Prop :=
   (∀ v ∈ s, f v < a) ∧ ∀ v ∈ s, ∀ w ∈ s, H.Adj v w → f v ≠ f w
 
-/-- Giving a new vertex `v` a colour `c` that none of its neighbours in `s` has extends a proper
-colouring of `s` to `insert v s`. -/
+/-- Giving a new vertex {lean}`v` a colour {lean}`c` that none of its neighbours in {lean}`s` has
+extends a proper colouring of {lean}`s` to {lean}`insert v s`. -/
 private lemma IsBddColoringOn.update [DecidableEq V] {H : SimpleGraph V} {s : Finset V}
     {a b c : ℕ} {f : V → ℕ} {v : V} (hf : IsBddColoringOn H s a f) (hv : v ∉ s) (hab : a ≤ b)
     (hc : c < b) (hcf : ∀ w ∈ s, H.Adj v w → f w ≠ c) :
@@ -57,8 +63,8 @@ private lemma IsBddColoringOn.update [DecidableEq V] {H : SimpleGraph V} {s : Fi
   · simpa [hyv, hne x hxs] using hcf x hxs (hyv ▸ hxy.symm)
   · simpa [hne x hxs, hne y hys] using hf.2 x hxs y hys hxy
 
-/-- A proper colouring of `s` extends to `insert v s` with the same colours, or with one more
-colour when the neighbours of `v` in `s` are at least as many as the colours. -/
+/-- A proper colouring of {lean}`s` extends to {lean}`insert v s` with the same colours, or with one
+more colour when the neighbours of {lean}`v` in {lean}`s` are at least as many as the colours. -/
 private lemma IsBddColoringOn.exists_insert [DecidableEq V] {H : SimpleGraph V}
     [DecidableRel H.Adj] {s : Finset V} {a : ℕ} {f : V → ℕ} {v : V}
     (hf : IsBddColoringOn H s a f) (hv : v ∉ s) :
@@ -77,8 +83,8 @@ private lemma IsBddColoringOn.exists_insert [DecidableEq V] {H : SimpleGraph V}
         exact mem_image_of_mem f (mem_filter.mpr ⟨hw, hvw⟩)
       _ ≤ #{w ∈ s | H.Adj v w} := card_image_le
 
-/-- The vertices of each finite set `s` can be coloured properly for `G` and for `Gᶜ` with at
-most `#s + 1` colours in total. -/
+/-- The vertices of each finite set {lean}`s` can be coloured properly for {lean}`G` and for $`G^c`
+with at most {lean}`#s + 1` colours in total. -/
 private lemma exists_isBddColoringOn_compl (s : Finset V) :
     ∃ a b f g, IsBddColoringOn G s a f ∧ IsBddColoringOn Gᶜ s b g ∧ a + b ≤ #s + 1 := by
   classical
@@ -95,16 +101,16 @@ private lemma exists_isBddColoringOn_compl (s : Finset V) :
     · exact ⟨a + 1, b, f', g', hf', hg', by omega⟩
     · exact ⟨a + 1, b + 1, f', g', hf', hg', by omega⟩
 
-/-- A proper colouring by natural numbers below `a` of all the vertices makes `H` colourable with
-`a` colours. -/
+/-- A proper colouring by natural numbers below {lean}`a` of all the vertices makes {lean}`H`
+colourable with {lean}`a` colours. -/
 private lemma IsBddColoringOn.colorable [Fintype V] {H : SimpleGraph V} {a : ℕ} {f : V → ℕ}
     (hf : IsBddColoringOn H univ a f) : H.Colorable a :=
   (colorable_iff_exists_bdd_nat_coloring a).mpr
     ⟨Coloring.mk f fun {v w} h ↦ hf.2 v (mem_univ v) w (mem_univ w) h,
       fun v ↦ hf.1 v (mem_univ v)⟩
 
-/-- **Nordhaus–Gaddum inequality** for the sum: a finite graph on `n` vertices and its complement
-have chromatic numbers summing to at most `n + 1`. -/
+/-- *Nordhaus–Gaddum inequality* for the sum: a finite graph on $`n` vertices and its complement
+have chromatic numbers summing to at most $`n + 1`. -/
 theorem chromaticNumber_add_chromaticNumber_compl_le [Fintype V] :
     G.chromaticNumber + Gᶜ.chromaticNumber ≤ Fintype.card V + 1 := by
   classical
@@ -115,7 +121,7 @@ theorem chromaticNumber_add_chromaticNumber_compl_le [Fintype V] :
       add_le_add hf.colorable.chromaticNumber_le hg.colorable.chromaticNumber_le
     _ ≤ Fintype.card V + 1 := by exact_mod_cast hab
 
-/-- **Nordhaus–Gaddum inequality** for the product: the number of vertices of a finite graph is at
+/-- *Nordhaus–Gaddum inequality* for the product: the number of vertices of a finite graph is at
 most the product of its chromatic number and the chromatic number of its complement. -/
 theorem card_le_chromaticNumber_mul_chromaticNumber_compl [Fintype V] :
     (Fintype.card V : ℕ∞) ≤ G.chromaticNumber * Gᶜ.chromaticNumber := by

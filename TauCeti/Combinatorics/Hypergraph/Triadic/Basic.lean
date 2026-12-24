@@ -11,87 +11,100 @@ public import TauCeti.Data.Fintype.Card.Embedding
 public import Mathlib.Order.Partition.Equipartition
 import TauCeti.Algebra.Order.BigOperators.Sum.Union
 import TauCeti.Combinatorics.Hypergraph.Polyad.Rank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Triadic complexes
 
-A `TriadicComplex3 V` is the bounded-complexity object over which an arity-three regular
-approximation of a coloring of the triples of `V` is measured. It chooses its own finite palette
-`Fin C.pairColorCount` of pair colors, carries a lower skeleton over that palette (vertex cells and
-a coherent pair coloring), and selects a finite family of polyads over that skeleton.
+A {forward}`TauCeti.TriadicComplex3` over $`V` is the bounded-complexity object over which an
+arity-three regular approximation of a coloring of the triples of $`V` is measured. It chooses its
+own finite palette $`\operatorname{Fin}(\operatorname{pairColorCount}(C))` of pair colors, carries a
+lower skeleton over that palette (vertex cells and a coherent pair coloring), and selects a finite
+family of polyads over that skeleton.
 
-Its complexity `C.complexity` is the number of vertex cells plus the number of pair colors plus
-the number of selected polyads, so it bounds each of these quantities. Since the selected polyads
-are polyads over the skeleton, the complexity is in turn bounded in terms of the lower data alone.
+Its complexity {forward}`TauCeti.TriadicComplex3.complexity` of $`C` is the number of vertex cells
+plus the number of pair colors plus the number of selected polyads, so it bounds each of these
+quantities. Since the selected polyads are polyads over the skeleton, the complexity is in turn
+bounded in terms of the lower data alone.
 
-Forgetting colors and roles, `C.toHypergraphComplex` is a hypergraph complex of rank three: its
-levels zero, one and two are complete, since the pair coloring is total, and its level three
-consists of the underlying unordered triples of the selected polyad supports.
+Forgetting colors and roles, {forward}`TauCeti.TriadicComplex3.toHypergraphComplex` of $`C` is a
+hypergraph complex of rank three: its levels zero, one and two are complete, since the pair coloring
+is total, and its level three consists of the underlying unordered triples of the selected polyad
+supports.
 
-`C.IsPolyadDecomposition` says that every injective triple lies in the support of a selected
-polyad. As distinct polyads have disjoint supports, the selected supports then partition the
-`|V| (|V| - 1) (|V| - 2)` injective triples. `C.VertexCellsControlled t₀` says that the vertex cells
-form an equipartition with at least `t₀` cells; each cell then has at most `|V| / t₀ + 1`
-vertices.
+{forward}`TauCeti.TriadicComplex3.IsPolyadDecomposition` of $`C` says that every injective triple
+lies in the support of a selected polyad. As distinct polyads have disjoint supports, the selected
+supports then partition the $`|V| (|V| - 1) (|V| - 2)` injective triples.
+$`\operatorname{VertexCellsControlled}(C, t_0)` says that the vertex cells form an equipartition
+with at least $`t_0` cells; each cell then has at most $`|V| / t_0 + 1` vertices.
 
-Finally, for a coloring `H` of the triples, `H.exceptionalPolyadMass C η r` is the proportion of
-the selected support carried by polyads over which `H` is not `(η, r)`-top-regular, and
-`H.TopRegularOverMostPolyads C η ε r` bounds this proportion by `ε`. Since the selected supports
-are disjoint sets of injective triples, the irregular polyads then carry at most
-`ε |V| (|V| - 1) (|V| - 2)` triples. Consequently, at most
-`k.choose 3 * H.exceptionalPolyadMass C η r * |V| ^ k` embeddings `Fin k ↪ V` send some
-increasing triple into the support of an irregular selected polyad. This is the part of an induced
-count of a `k`-vertex pattern that top regularity does not control, and is charged to the
-exceptional mass instead.
+Finally, for a coloring $`H` of the triples, $`\operatorname{exceptionalPolyadMass}(H, C, \eta, r)`
+is the proportion of the selected support carried by polyads over which $`H` is not
+$`(\eta, r)`-top-regular, and
+$`\operatorname{TopRegularOverMostPolyads}(H, C, \eta, \varepsilon, r)` bounds this proportion by
+$`\varepsilon`. Since the selected supports are disjoint sets of injective triples, the irregular
+polyads then carry at most $`\varepsilon |V| (|V| - 1) (|V| - 2)` triples. Consequently, at most
+$`\binom{k}{3} \cdot \operatorname{exceptionalPolyadMass}(H, C, \eta, r) \cdot |V|^k` embeddings
+{forward_lean}`Fin k ↪ V` send some increasing triple into the support of an irregular selected
+polyad. This is the part of an induced count of a $`k`-vertex pattern that top regularity does not
+control, and is charged to the exceptional mass instead.
 
 ## Main definitions
 
-* `TauCeti.TriadicComplex3`: a lower skeleton over a chosen pair palette with selected polyads.
-* `TauCeti.TriadicComplex3.complexity`: vertex cells plus pair colors plus polyads.
-* `TauCeti.TriadicComplex3.toHypergraphComplex`: the underlying hypergraph complex of rank three.
-* `TauCeti.TriadicComplex3.IsPolyadDecomposition`: the selected polyads cover all injective
+* {forward}`TauCeti.TriadicComplex3`: a lower skeleton over a chosen pair palette with selected
+  polyads.
+* {forward}`TauCeti.TriadicComplex3.complexity`: vertex cells plus pair colors plus polyads.
+* {forward}`TauCeti.TriadicComplex3.toHypergraphComplex`: the underlying hypergraph complex of rank
+  three.
+* {forward}`TauCeti.TriadicComplex3.IsPolyadDecomposition`: the selected polyads cover all injective
   triples.
-* `TauCeti.TriadicComplex3.VertexCellsControlled`: equitable vertex cells, at least `t₀` of them.
-* `TauCeti.Colored3Graph.exceptionalPolyadMass`: the support proportion of irregular polyads.
-* `TauCeti.Colored3Graph.TopRegularOverMostPolyads`: top regularity off an `ε`-proportion.
+* {forward}`TauCeti.TriadicComplex3.VertexCellsControlled`: equitable vertex cells, at least $`t_0`
+  of them.
+* {forward}`TauCeti.Colored3Graph.exceptionalPolyadMass`: the support proportion of irregular
+  polyads.
+* {forward}`TauCeti.Colored3Graph.TopRegularOverMostPolyads`: top regularity off an
+  $`\varepsilon`-proportion.
 
 ## Main results
 
-* `TauCeti.TriadicComplex3.complexity_le`: the complexity is bounded by the lower data.
-* `TauCeti.TriadicComplex3.faces_three`: the triple faces are the selected support triples.
-* `TauCeti.TriadicComplex3.isPolyadDecomposition_of_polyads_eq_univ`: selecting all polyads gives
-  a polyad decomposition.
-* `TauCeti.TriadicComplex3.isPolyadDecomposition_iff_forall_mem_of_nonempty`: a polyad
+* {forward}`TauCeti.TriadicComplex3.complexity_le`: the complexity is bounded by the lower data.
+* {forward}`TauCeti.TriadicComplex3.faces_three`: the triple faces are the selected support triples.
+* {forward}`TauCeti.TriadicComplex3.isPolyadDecomposition_of_polyads_eq_univ`: selecting all polyads
+  gives a polyad decomposition.
+* {forward}`TauCeti.TriadicComplex3.isPolyadDecomposition_iff_forall_mem_of_nonempty`: a polyad
   family is a decomposition exactly when it contains every polyad with nonempty support.
-* `TauCeti.TriadicComplex3.IsPolyadDecomposition.sum_card_support`: the selected supports have
-  `|V|.descFactorial 3` triples in total.
-* `TauCeti.TriadicComplex3.IsPolyadDecomposition.sum_filter_card_support`: filtered sums of
+* {forward}`TauCeti.TriadicComplex3.IsPolyadDecomposition.sum_card_support`: the selected supports
+  have $`\operatorname{descFactorial}(|V|, 3)` triples in total.
+* {forward}`TauCeti.TriadicComplex3.IsPolyadDecomposition.sum_filter_card_support`: filtered sums of
   support sizes over selected polyads match sums over all polyads.
-* `TauCeti.TriadicComplex3.sum_card_support_le`: in general they have at most that many.
-* `TauCeti.Colored3Graph.card_filter_color_eq_sum_card_support_mul_relativeDensity`: over a
+* {forward}`TauCeti.TriadicComplex3.sum_card_support_le`: in general they have at most that many.
+* {forward}`TauCeti.Colored3Graph.card_filter_color_eq_sum_card_support_mul_relativeDensity`: over a
   polyad decomposition, the number of injective triples of a color is the support-weighted sum
   of its relative densities.
-* `TauCeti.TriadicComplex3.VertexCellsControlled.card_le`: controlled cells are small.
-* `TauCeti.TriadicComplex3.VertexCellsControlled.le_card`: control at `t₀` needs at least `t₀`
-  vertices.
-* `TauCeti.Colored3Graph.topRegularOverMostPolyads_iff_sum_card_support_le`: the support of
-  the irregular polyads is at most an `ε`-proportion of the selected support.
-* `TauCeti.Colored3Graph.TopRegularOverMostPolyads.sum_card_support_small_or_irregular_le`: over
-  a polyad decomposition, for `0 ≤ N₀`, polyads that either have support cardinality smaller than
-  `N₀` or are irregular carry total support at most
-  `ε * |V| (|V| - 1) (|V| - 2) + card (Polyad3 C.skeleton) * N₀`.
-* `TauCeti.Colored3Graph.topRegularOverMostPolyads_of_sum_charge_le` and
-  `TauCeti.Colored3Graph.topRegularOverMostPolyads_of_sum_charge_univ_le`: charging bounds for
-  top regularity over most selected polyads (and over a polyad decomposition).
-* `TauCeti.Colored3Graph.TopRegularOverMostPolyads.of_rank_one`: rank-one top regularity over
-  most polyads upgrades to any rank `r` with explicit parameter loss.
-* `TauCeti.Colored3Graph.exceptional_route_mass_le`: the embeddings of `Fin k` meeting an
-  irregular polyad in an increasing triple are at most a `k.choose 3` multiple of the exceptional
-  mass, at scale `|V| ^ k`.
+* {forward}`TauCeti.TriadicComplex3.VertexCellsControlled.card_le`: controlled cells are small.
+* {forward}`TauCeti.TriadicComplex3.VertexCellsControlled.le_card`: control at $`t_0` needs at least
+  $`t_0` vertices.
+* {forward}`TauCeti.Colored3Graph.topRegularOverMostPolyads_iff_sum_card_support_le`: the support of
+  the irregular polyads is at most an $`\varepsilon`-proportion of the selected support.
+* {forward}`TauCeti.Colored3Graph.TopRegularOverMostPolyads.sum_card_support_small_or_irregular_le`:
+  over a polyad decomposition, for $`0 \le N_0`, polyads that either have support cardinality
+  smaller than $`N_0` or are irregular carry total support at most
+  $`\varepsilon |V| (|V| - 1) (|V| - 2) + \operatorname{card}(\operatorname{Polyad3}(\operatorname{skeleton}(C))) \cdot N_0`.
+* {forward}`TauCeti.Colored3Graph.topRegularOverMostPolyads_of_sum_charge_le` and
+  {forward}`TauCeti.Colored3Graph.topRegularOverMostPolyads_of_sum_charge_univ_le`: charging bounds
+  for top regularity over most selected polyads (and over a polyad decomposition).
+* {forward}`TauCeti.Colored3Graph.TopRegularOverMostPolyads.of_rank_one`: rank-one top regularity
+  over most polyads upgrades to any rank $`r` with explicit parameter loss.
+* {forward}`TauCeti.Colored3Graph.exceptional_route_mass_le`: the embeddings of
+  {forward_lean}`Fin k` meeting an irregular polyad in an increasing triple are at most a
+  {forward_lean (ns := TauCeti)}`Nat.choose k 3` multiple of the exceptional mass, at scale
+  $`|V|^k`.
 
 ## References
 
-* V. Rödl and M. Schacht, *Regular partitions of hypergraphs: regularity lemmas*,
+* V. Rödl and M. Schacht, _Regular partitions of hypergraphs: regularity lemmas_,
   Combin. Probab. Comput. 16 (2007).
 -/
 
@@ -103,7 +116,8 @@ namespace TauCeti
 
 variable {V : Type*} [Fintype V] [DecidableEq V]
 
-/-- A triadic complex on `V`: a finite palette of `pairColorCount` pair colors chosen by the
+/-- A triadic complex on {lean}`V`: a finite palette of
+{forward (full := TauCeti.TriadicComplex3.pairColorCount)}`pairColorCount` pair colors chosen by the
 complex, a lower skeleton over that palette, and a finite family of polyads over that skeleton. -/
 structure TriadicComplex3 (V : Type*) [Fintype V] [DecidableEq V] where
   /-- The number of pair colors in the lower palette. -/
@@ -144,8 +158,8 @@ theorem card_polyads_le_complexity : #C.polyads ≤ C.complexity := by
   rw [complexity_def]
   omega
 
-/-- The complexity is bounded in terms of the lower data alone: with `t` vertex cells and `q`
-pair colors there are at most `t³ q³` polyads. -/
+/-- The complexity is bounded in terms of the lower data alone: with $`t` vertex cells and $`q`
+pair colors there are at most $`t^3 q^3` polyads. -/
 theorem complexity_le :
     C.complexity ≤ #C.skeleton.vertexPart.parts + C.pairColorCount +
       #C.skeleton.vertexPart.parts ^ 3 * C.pairColorCount ^ 3 := by
@@ -172,10 +186,11 @@ theorem card_eq_three_of_mem_topFaces {s : Finset V} (hs : s ∈ C.topFaces) : #
   obtain ⟨-, -, x, -, rfl⟩ := C.mem_topFaces.1 hs
   simp
 
-/-- The hypergraph complex of rank three underlying a triadic complex. Its levels zero, one and
-two contain all sets of the corresponding size, since the pair coloring is total; its level three
-consists of the unordered triples underlying the selected polyad supports. Level zero is `{∅}`,
-as in every hypergraph complex (`HypergraphComplex.faces_zero`). -/
+/-- The hypergraph complex of rank three underlying a triadic complex. Its levels zero, one and two
+contain all sets of the corresponding size, since the pair coloring is total; its level three
+consists of the unordered triples underlying the selected polyad supports. Level zero is
+{lean}`({∅} : Finset (Finset V))`, as in every hypergraph complex
+({name}`HypergraphComplex.faces_zero`). -/
 noncomputable def toHypergraphComplex : HypergraphComplex 3 V where
   faces k _ := {s ∈ univ.powersetCard k | k ≤ 2 ∨ s ∈ C.topFaces}
   face_card _ _ _ hs := (mem_powersetCard.1 (mem_filter.1 hs).1).2
@@ -217,11 +232,11 @@ theorem faces_three : C.toHypergraphComplex.faces 3 (by decide) = C.topFaces := 
 
 /-- The selected polyads decompose the injective triples: every injective triple lies in the
 support of a selected polyad. Distinct polyads have disjoint supports
-(`Polyad3.pairwise_disjoint_support`), so this polyad is unique. -/
+({name}`Polyad3.pairwise_disjoint_support`), so this polyad is unique. -/
 def IsPolyadDecomposition : Prop :=
   ∀ x : {x : Fin 3 → V // Function.Injective x}, ∃ P ∈ C.polyads, x ∈ P.support
 
-/-- Unfolded form of `TriadicComplex3.IsPolyadDecomposition`. -/
+/-- Unfolded form of {name}`TriadicComplex3.IsPolyadDecomposition`. -/
 theorem isPolyadDecomposition_iff :
     C.IsPolyadDecomposition ↔
       ∀ x : {x : Fin 3 → V // Function.Injective x}, ∃ P ∈ C.polyads, x ∈ P.support :=
@@ -272,7 +287,7 @@ theorem IsPolyadDecomposition.sum_filter_card_support (h : C.IsPolyadDecompositi
     hP (C.isPolyadDecomposition_iff_forall_mem_of_nonempty.1 h P hne)
   simp [hzero]
 
-/-- The supports of the selected polyads of a decomposition contain `|V| (|V| - 1) (|V| - 2)`
+/-- The supports of the selected polyads of a decomposition contain $`|V| (|V| - 1) (|V| - 2)`
 triples in total, the number of injective triples. -/
 theorem IsPolyadDecomposition.sum_card_support (h : C.IsPolyadDecomposition) :
     ∑ P ∈ C.polyads, #P.support = (Fintype.card V).descFactorial 3 := by
@@ -283,8 +298,8 @@ theorem IsPolyadDecomposition.sum_card_support (h : C.IsPolyadDecomposition) :
 
 variable (C)
 
-/-- The supports of the selected polyads contain at most `|V| (|V| - 1) (|V| - 2)` triples in
-total, with equality for a polyad decomposition (`IsPolyadDecomposition.sum_card_support`). -/
+/-- The supports of the selected polyads contain at most $`|V| (|V| - 1) (|V| - 2)` triples in
+total, with equality for a polyad decomposition ({name}`IsPolyadDecomposition.sum_card_support`). -/
 theorem sum_card_support_le :
     ∑ P ∈ C.polyads, #P.support ≤ (Fintype.card V).descFactorial 3 :=
   (sum_le_univ_sum_of_nonneg fun _ ↦ Nat.zero_le _).trans_eq
@@ -292,34 +307,34 @@ theorem sum_card_support_le :
 
 /-! ### Controlled vertex cells -/
 
-/-- The vertex cells are controlled at `t₀`: they form an equipartition with at least `t₀`
-cells. -/
+/-- The vertex cells are controlled at {lean}`t₀`: they form an equipartition with at least
+{lean}`t₀` cells. -/
 def VertexCellsControlled (t₀ : ℕ) : Prop :=
   C.skeleton.vertexPart.IsEquipartition ∧ t₀ ≤ #C.skeleton.vertexPart.parts
 
 variable {C} {t₀ t : ℕ}
 
-/-- Unfolded form of `TriadicComplex3.VertexCellsControlled`. -/
+/-- Unfolded form of {name}`TriadicComplex3.VertexCellsControlled`. -/
 theorem vertexCellsControlled_iff :
     C.VertexCellsControlled t₀ ↔
       C.skeleton.vertexPart.IsEquipartition ∧ t₀ ≤ #C.skeleton.vertexPart.parts :=
   Iff.rfl
 
-/-- Control at `t₀` implies control at every smaller floor. -/
+/-- Control at {lean}`t₀` implies control at every smaller floor. -/
 theorem VertexCellsControlled.mono (h : C.VertexCellsControlled t₀) (ht : t ≤ t₀) :
     C.VertexCellsControlled t :=
   ⟨h.1, ht.trans h.2⟩
 
-/-- Every vertex cell of a complex controlled at a positive floor `t₀` has at most
-`|V| / t₀ + 1` vertices. -/
+/-- Every vertex cell of a complex controlled at a positive floor {lean}`t₀` has at most
+$`|V| / t_0 + 1` vertices. -/
 theorem VertexCellsControlled.card_le (h : C.VertexCellsControlled t₀) (ht₀ : 0 < t₀)
     {A : Finset V} (hA : A ∈ C.skeleton.vertexPart.parts) : #A ≤ Fintype.card V / t₀ + 1 := by
   have hle := h.1.card_part_le_average_add_one hA
   rw [card_univ] at hle
   exact hle.trans (Nat.add_le_add_right (Nat.div_le_div_left h.2 ht₀) 1)
 
-/-- A host carrying a complex with vertex cells controlled at `t₀` has at least `t₀` vertices,
-since the cells are nonempty. -/
+/-- A host carrying a complex with vertex cells controlled at {lean}`t₀` has at least {lean}`t₀`
+vertices, since the cells are nonempty. -/
 theorem VertexCellsControlled.le_card (h : C.VertexCellsControlled t₀) : t₀ ≤ Fintype.card V :=
   h.2.trans (C.skeleton.vertexPart.card_parts_le_card.trans_eq card_univ)
 
@@ -331,10 +346,10 @@ namespace Colored3Graph
 
 variable {κ : Type*} [DecidableEq κ] {C : TriadicComplex3 V}
 
-/-- **Counting triples of a color over a polyad decomposition.** When the selected polyads of `C`
-decompose the injective triples, the number of injective triples whose underlying triple has
-color `c` is the sum over the selected polyads of the support size times the relative density
-of `c`. -/
+/-- *Counting triples of a color over a polyad decomposition.* When the selected polyads of
+{lean}`C` decompose the injective triples, the number of injective triples whose underlying triple
+has color {lean}`c` is the sum over the selected polyads of the support size times the relative
+density of {lean}`c`. -/
 theorem card_filter_color_eq_sum_card_support_mul_relativeDensity
     (hC : C.IsPolyadDecomposition) (H : Colored3Graph κ V) (c : κ) :
     (#{x : {x : Fin 3 → V // Function.Injective x} |
@@ -363,9 +378,9 @@ namespace Colored3Graph
 variable {κ : Type*} [DecidableEq κ] (H : Colored3Graph κ V) (C : TriadicComplex3 V)
 
 open Classical in
-/-- The exceptional polyad mass of a coloring `H` over a triadic complex `C`: the proportion of
-the total support of the selected polyads carried by those over which `H` is not
-`(η, r)`-top-regular. It is `0` when the selected polyads have empty supports. -/
+/-- The exceptional polyad mass of a coloring {lean}`H` over a triadic complex {lean}`C`: the
+proportion of the total support of the selected polyads carried by those over which {lean}`H` is not
+$`(\eta, r)`-top-regular. It is $`0` when the selected polyads have empty supports. -/
 noncomputable def exceptionalPolyadMass (η : ℝ) (r : ℕ) : ℝ :=
   (∑ P ∈ C.polyads with ¬H.IsTopRegularOverPolyad P η r, (#P.support : ℝ)) /
     ∑ P ∈ C.polyads, (#P.support : ℝ)
@@ -404,7 +419,8 @@ theorem exceptionalPolyadMass_le_one : H.exceptionalPolyadMass C η r ≤ 1 := b
   exact div_le_one_of_le₀ (sum_le_sum_of_subset_of_nonneg (filter_subset _ _)
     fun _ _ _ ↦ Nat.cast_nonneg _) (sum_nonneg fun _ _ ↦ Nat.cast_nonneg _)
 
-/-- The exceptional polyad mass vanishes when `H` is top-regular over every selected polyad. -/
+/-- The exceptional polyad mass vanishes when {lean}`H` is top-regular over every selected polyad.
+-/
 theorem exceptionalPolyadMass_eq_zero (h : ∀ P ∈ C.polyads, H.IsTopRegularOverPolyad P η r) :
     H.exceptionalPolyadMass C η r = 0 := by
   classical
@@ -424,19 +440,20 @@ theorem exceptionalPolyadMass_le_exceptionalPolyadMass (hη : η ≤ η') (hr : 
   exact fun ⟨hP, h⟩ ↦ ⟨hP, fun h' ↦ h ((h'.of_rank_le hr).mono hη)⟩
 
 variable (H C) in
-/-- `H` is `(η, r)`-top-regular over most polyads of `C`: the polyads over which `H` is not
-`(η, r)`-top-regular carry at most an `ε`-proportion of the selected support. -/
+/-- {lean}`H` is $`(\eta, r)`-top-regular over most polyads of {lean}`C`: the polyads over which
+{lean}`H` is not $`(\eta, r)`-top-regular carry at most an {lean}`ε`-proportion of the selected
+support. -/
 def TopRegularOverMostPolyads (η ε : ℝ) (r : ℕ) : Prop :=
   H.exceptionalPolyadMass C η r ≤ ε
 
-/-- Unfolded form of `Colored3Graph.TopRegularOverMostPolyads`. -/
+/-- Unfolded form of {name}`Colored3Graph.TopRegularOverMostPolyads`. -/
 theorem topRegularOverMostPolyads_iff :
     H.TopRegularOverMostPolyads C η ε r ↔ H.exceptionalPolyadMass C η r ≤ ε :=
   Iff.rfl
 
 open Classical in
-/-- **Elimination form.** For `0 ≤ ε`, top regularity over most polyads says that the support of
-the irregular selected polyads is at most `ε` times the total selected support. -/
+/-- *Elimination form.* For $`0 \le \varepsilon`, top regularity over most polyads says that the
+support of the irregular selected polyads is at most {lean}`ε` times the total selected support. -/
 theorem topRegularOverMostPolyads_iff_sum_card_support_le (hε : 0 ≤ ε) :
     H.TopRegularOverMostPolyads C η ε r ↔
       ∑ P ∈ C.polyads with ¬H.IsTopRegularOverPolyad P η r, (#P.support : ℝ) ≤
@@ -458,7 +475,7 @@ theorem TopRegularOverMostPolyads.nonneg (h : H.TopRegularOverMostPolyads C η �
 
 open Classical in
 /-- The irregular polyads of a coloring top-regular over most polyads carry at most
-`ε |V| (|V| - 1) (|V| - 2)` injective triples. -/
+$`\varepsilon |V| (|V| - 1) (|V| - 2)` injective triples. -/
 theorem TopRegularOverMostPolyads.sum_card_support_le (h : H.TopRegularOverMostPolyads C η ε r) :
     ∑ P ∈ C.polyads with ¬H.IsTopRegularOverPolyad P η r, (#P.support : ℝ) ≤
       ε * (Fintype.card V).descFactorial 3 := by
@@ -467,10 +484,12 @@ theorem TopRegularOverMostPolyads.sum_card_support_le (h : H.TopRegularOverMostP
   exact mul_le_mul_of_nonneg_left (by exact_mod_cast C.sum_card_support_le) h.nonneg
 
 open Classical in
-/-- Over a polyad decomposition `C`, if `H` is `(η, r)`-top-regular over most polyads of `C` with
-exceptional proportion `ε` and `0 ≤ N₀`, then the polyads of `C.skeleton` that either have support
-cardinality smaller than `N₀` or are not `(η, r)`-top-regular carry total support at most
-`ε * |V| (|V| - 1) (|V| - 2) + card (Polyad3 C.skeleton) * N₀`. -/
+/-- Over a polyad decomposition {lean}`C`, if {lean}`H` is $`(\eta, r)`-top-regular over most
+polyads of {lean}`C` with exceptional proportion {lean}`ε` and $`0 \le N_0`, then the polyads of
+{lean}`C.skeleton` that either have support cardinality smaller than {lean}`N₀` or are not
+$`(\eta, r)`-top-regular carry total support at most
+$`\varepsilon |V| (|V| - 1) (|V| - 2) + \operatorname{card}(\operatorname{Polyad3}(\operatorname{skeleton}(C))) \cdot N_0`.
+-/
 theorem TopRegularOverMostPolyads.sum_card_support_small_or_irregular_le
     (h : H.TopRegularOverMostPolyads C η ε r) (hC : C.IsPolyadDecomposition)
     {N₀ : ℝ} (hN₀ : 0 ≤ N₀) :
@@ -495,11 +514,12 @@ theorem TopRegularOverMostPolyads.sum_card_support_small_or_irregular_le
     ((add_le_add hsmall hirr).trans_eq (add_comm _ _))
 
 open Classical in
-/-- For any triadic complex `C`, if `0 ≤ ε`, every `(η, r)`-irregular selected polyad
-`P ∈ C.polyads` has `#P.support ≤ charge P` for a charge `charge : Polyad3 C.skeleton → ℝ` that is
-nonnegative on `C.polyads`, and the total charge over `C.polyads` is at most `ε` times the total
-selected support whenever that total support is positive, then
-`H.TopRegularOverMostPolyads C η ε r`. -/
+/-- For any triadic complex {lean}`C`, if $`0 \le \varepsilon`, every $`(\eta, r)`-irregular
+selected polyad $`P` in {lean}`C.polyads` has
+$`\#\operatorname{support}(P) \le \operatorname{charge}(P)` for a charge
+{lean}`charge : Polyad3 C.skeleton → ℝ` that is nonnegative on {lean}`C.polyads`, and the total
+charge over {lean}`C.polyads` is at most {lean}`ε` times the total selected support whenever that
+total support is positive, then {lean}`H.TopRegularOverMostPolyads C η ε r`. -/
 theorem topRegularOverMostPolyads_of_sum_charge_le
     (charge : Polyad3 C.skeleton → ℝ)
     (hcharge₀ : ∀ P ∈ C.polyads, 0 ≤ charge P) (hε : 0 ≤ ε)
@@ -523,10 +543,11 @@ theorem topRegularOverMostPolyads_of_sum_charge_le
       _ ≤ ε * ∑ P ∈ C.polyads, (#P.support : ℝ) := hB hN
 
 open Classical in
-/-- Over a polyad decomposition `C`, if `0 ≤ ε`, every `(η, r)`-irregular polyad `P` has
-`#P.support ≤ charge P` for a nonnegative charge `charge : Polyad3 C.skeleton → ℝ`, and the total
-charge is at most `ε * |V| (|V| - 1) (|V| - 2)` whenever `0 < |V| (|V| - 1) (|V| - 2)`, then
-`H.TopRegularOverMostPolyads C η ε r`. -/
+/-- Over a polyad decomposition {lean}`C`, if $`0 \le \varepsilon`, every $`(\eta, r)`-irregular
+polyad $`P` has $`\#\operatorname{support}(P) \le \operatorname{charge}(P)` for a nonnegative charge
+{lean}`charge : Polyad3 C.skeleton → ℝ`, and the total charge is at most
+{lean}`ε * (Fintype.card V).descFactorial 3` whenever {lean}`0 < (Fintype.card V).descFactorial 3`,
+then {lean}`H.TopRegularOverMostPolyads C η ε r`. -/
 theorem topRegularOverMostPolyads_of_sum_charge_univ_le
     (hC : C.IsPolyadDecomposition) (charge : Polyad3 C.skeleton → ℝ)
     (hcharge₀ : ∀ P, 0 ≤ charge P) (hε : 0 ≤ ε)
@@ -550,8 +571,8 @@ theorem TopRegularOverMostPolyads.mono (h : H.TopRegularOverMostPolyads C η ε 
     (hη : η ≤ η') (hε : ε ≤ ε') (hr : r' ≤ r) : H.TopRegularOverMostPolyads C η' ε' r' :=
   ((exceptionalPolyadMass_le_exceptionalPolyadMass hη hr).trans h).trans hε
 
-/-- Rank-one exceptional mass bounds rank-`r` exceptional mass whenever `2 ^ r * δ ≤ η ^ 2` and
-`η` is positive. -/
+/-- Rank-one exceptional mass bounds rank-{lean}`r` exceptional mass whenever
+$`2^r \cdot \delta \le \eta^2` and {lean}`η` is positive. -/
 theorem exceptionalPolyadMass_le_of_rank_one {δ : ℝ} (hη : 0 < η)
     (hδη : (2 : ℝ) ^ r * δ ≤ η ^ 2) :
     H.exceptionalPolyadMass C η r ≤ H.exceptionalPolyadMass C δ 1 := by
@@ -563,15 +584,15 @@ theorem exceptionalPolyadMass_le_of_rank_one {δ : ℝ} (hη : 0 < η)
   simp only [mem_filter]
   exact fun ⟨hP, h⟩ ↦ ⟨hP, fun h' ↦ h (h'.of_rank_one hη hδη)⟩
 
-/-- Rank-one top regularity over most polyads implies rank-`r` top regularity over most polyads
-whenever `2 ^ r * δ ≤ η ^ 2` and `η` is positive. -/
+/-- Rank-one top regularity over most polyads implies rank-{lean}`r` top regularity over most
+polyads whenever $`2^r \cdot \delta \le \eta^2` and {lean}`η` is positive. -/
 theorem TopRegularOverMostPolyads.of_rank_one {δ : ℝ} (h : H.TopRegularOverMostPolyads C δ ε 1)
     (hη : 0 < η) (hδη : (2 : ℝ) ^ r * δ ≤ η ^ 2) :
     H.TopRegularOverMostPolyads C η ε r :=
   (exceptionalPolyadMass_le_of_rank_one hη hδη).trans h
 
-/-- The explicit calibration `η ^ 2 / 2 ^ r` of rank-one top regularity over most polyads
-suffices for rank-`r` top regularity over most polyads at every positive parameter `η`. -/
+/-- The explicit calibration $`\eta^2 / 2^r` of rank-one top regularity over most polyads suffices
+for rank-{lean}`r` top regularity over most polyads at every positive parameter {lean}`η`. -/
 theorem TopRegularOverMostPolyads.of_rank_one_div_pow
     (h : H.TopRegularOverMostPolyads C (η ^ 2 / (2 : ℝ) ^ r) ε 1) (hη : 0 < η) :
     H.TopRegularOverMostPolyads C η ε r := by
@@ -596,12 +617,14 @@ theorem topRegularOverMostPolyads_const (c₀ : κ) (hη : 0 < η) (hε : 0 ≤ 
 
 variable (H C) in
 open Classical in
-/-- **Exceptional routes.** At most `k.choose 3 * H.exceptionalPolyadMass C η r * |V| ^ k`
-embeddings `f : Fin k ↪ V` send some increasing triple `i < j < l` into the support of a selected
-polyad over which `H` is not `(η, r)`-top-regular. Every labelled copy of a `k`-vertex pattern
-routed through an exceptional polyad is such an embedding, so this bounds the part of an induced
-count that top regularity does not control. Since `k.choose 3 ≤ k ^ 3`, the bound is at most
-`k ^ 3 * H.exceptionalPolyadMass C η r * |V| ^ k`. -/
+/-- *Exceptional routes.* At most
+$`\binom{k}{3} \cdot \operatorname{exceptionalPolyadMass}(H, C, \eta, r) \cdot |V|^k` embeddings
+$`f` of type {lean}`Fin k ↪ V` send some increasing triple $`i < j < l` into the support of a
+selected polyad over which {lean}`H` is not $`(\eta, r)`-top-regular. Every labelled copy of a
+{lean}`k`-vertex pattern routed through an exceptional polyad is such an embedding, so this bounds
+the part of an induced count that top regularity does not control. Since {lean}`k.choose 3 ≤ k ^ 3`,
+the bound is at most {lean}`(k ^ 3 : ℝ) * H.exceptionalPolyadMass C η r * (Fintype.card V : ℝ) ^ k`.
+-/
 theorem exceptional_route_mass_le (k : ℕ) (η : ℝ) (r : ℕ) :
     (#{f : Fin k ↪ V | ∃ P ∈ C.polyads, ¬H.IsTopRegularOverPolyad P η r ∧
         ∃ i j l : Fin k, i < j ∧ j < l ∧ ∃ x ∈ P.support, x.val = ![f i, f j, f l]} : ℝ) ≤

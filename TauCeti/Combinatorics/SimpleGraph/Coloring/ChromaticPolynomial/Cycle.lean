@@ -11,26 +11,29 @@ public import TauCeti.Combinatorics.SimpleGraph.Contract
 import TauCeti.Combinatorics.SimpleGraph.Coloring.DeletionContraction
 import TauCeti.Combinatorics.SimpleGraph.Coloring.ChromaticPolynomial.Tree
 import TauCeti.Combinatorics.SimpleGraph.CycleGraph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The chromatic polynomial of a cycle
 
-Deleting the edge between `0` and `m` from the cycle `C_{m+1}` on `Fin (m + 1)` leaves the path
-`P_{m+1}`, a tree, and contracting that edge gives a graph isomorphic to `C_m`. By
-deletion–contraction, `P_{C_{m+1}} = X (X - 1) ^ m - P_{C_m}`, and induction from
-`C_2 = K_2` gives `P_{C_n} = (X - 1) ^ n + (-1) ^ n (X - 1)` for `n ≥ 2`.
+Deleting the edge between $`0` and $`m` from the cycle $`C_{m+1}` on {forward_lean}`Fin (m + 1)`
+leaves the path $`P_{m+1}`, a tree, and contracting that edge gives a graph isomorphic to $`C_m`. By
+deletion–contraction, $`P_{C_{m+1}} = X (X - 1)^m - P_{C_m}`, and induction from $`C_2 = K_2` gives
+$`P_{C_n} = (X - 1)^n + (-1)^n (X - 1)` for $`n \ge 2`.
 
 ## Main results
 
-* `TauCeti.cycleGraphIsoContract`: `C_m` is isomorphic to the contraction of the edge `{0, m}`
-  of `C_{m+1}`, by `i ↦ i`.
-* `SimpleGraph.chromaticPolynomial_cycleGraph`: for `n ≥ 2`, the cycle graph `C_n` has chromatic
-  polynomial `(X - 1) ^ n + (-1) ^ n (X - 1)`. For `n = 0, 1` the formula fails: there `C_n` has
-  chromatic polynomial `1` and `X`.
+* {forward}`TauCeti.cycleGraphIsoContract`: $`C_m` is isomorphic to the contraction of the edge
+  $`\{0, m\}` of $`C_{m+1}`, by $`i \mapsto i`.
+* {forward}`SimpleGraph.chromaticPolynomial_cycleGraph`: for $`n \ge 2`, the cycle graph $`C_n` has
+  chromatic polynomial $`(X - 1)^n + (-1)^n (X - 1)`. For $`n = 0, 1` the formula fails: there
+  $`C_n` has chromatic polynomial $`1` and $`X`.
 
 ## References
 
-* N. Biggs, *Algebraic Graph Theory*, 2nd ed., Cambridge Mathematical Library, Cambridge
+* N. Biggs, _Algebraic Graph Theory_, 2nd ed., Cambridge Mathematical Library, Cambridge
   University Press, 1993, Chapter 9, pp. 65–66.
 -/
 
@@ -42,9 +45,9 @@ namespace TauCeti
 
 open SimpleGraph
 
-/-- The isomorphism from the cycle graph `C_m` on `Fin m` to the contraction of the edge between
-`0` and `m` of the cycle graph `C_{m+1}` on `Fin (m + 1)`, sending `i` to `i`. Its underlying
-bijection is `finSuccAboveEquiv (Fin.last m)`. -/
+/-- The isomorphism from the cycle graph $`C_m` on {lean}`Fin m` to the contraction of the edge
+between $`0` and {lean}`m` of the cycle graph $`C_{m+1}` on {lean}`Fin (m + 1)`, sending $`i` to
+$`i`. Its underlying bijection is {lean}`finSuccAboveEquiv (Fin.last m)`. -/
 def cycleGraphIsoContract (m : ℕ) :
     cycleGraph m ≃g (cycleGraph (m + 1)).contract 0 (Fin.last m) where
   toEquiv := finSuccAboveEquiv (Fin.last m)
@@ -62,14 +65,15 @@ def cycleGraphIsoContract (m : ℕ) :
       Fin.val_zero, Fin.val_last]
     omega
 
-/-- The isomorphism `cycleGraphIsoContract m` sends `i : Fin m` to `i` in `Fin (m + 1)`. -/
+/-- The isomorphism {lean}`cycleGraphIsoContract m` sends {lean}`i : Fin m` to {lean}`i` in
+{lean}`Fin (m + 1)`. -/
 @[simp]
 theorem cycleGraphIsoContract_apply (m : ℕ) (i : Fin m) :
     (cycleGraphIsoContract m i : Fin (m + 1)) = i.castSucc := by
   simp [cycleGraphIsoContract, finSuccAboveEquiv_apply]
 
-/-- The inverse of `cycleGraphIsoContract m` sends a vertex `x ≠ m` of the contraction to `x`
-in `Fin m`. -/
+/-- The inverse of {lean}`cycleGraphIsoContract m` sends a vertex $`x \ne m` of the contraction to
+{lean}`x` in {lean}`Fin m`. -/
 @[simp]
 theorem cycleGraphIsoContract_symm_apply (m : ℕ) (x : {x : Fin (m + 1) // x ≠ Fin.last m}) :
     (cycleGraphIsoContract m).symm x = x.val.castPred x.property :=
@@ -79,8 +83,8 @@ end TauCeti
 
 namespace SimpleGraph
 
-/-- **The chromatic polynomial of a cycle** (Biggs, pp. 65–66). For `n ≥ 2`, the cycle graph `C_n`
-has chromatic polynomial `(X - 1) ^ n + (-1) ^ n (X - 1)`; for `n = 2` it is `K₂`. -/
+/-- *The chromatic polynomial of a cycle* (Biggs, pp. 65–66). For $`n \ge 2`, the cycle graph $`C_n`
+has chromatic polynomial $`(X - 1)^n + (-1)^n (X - 1)`; for $`n = 2` it is $`K_2`. -/
 theorem chromaticPolynomial_cycleGraph {n : ℕ} (hn : 2 ≤ n) :
     (cycleGraph n).chromaticPolynomial = (X - 1) ^ n + (-1) ^ n * (X - 1) := by
   induction n, hn using Nat.le_induction with

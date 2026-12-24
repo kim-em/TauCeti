@@ -7,45 +7,53 @@ module
 
 public import TauCeti.Combinatorics.PolygonalComplex.Boundary
 public import TauCeti.Combinatorics.PolygonalComplex.FacePresentation.Independence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Boundary words in the face presentation of a surface model
 
-A boundary circuit of a polygonal surface model `S` is a closed path of boundary darts traversing
-its boundary component once. Its *boundary word* `SurfaceModel.boundaryWord` is the product, in the
-face presentation of `S`, of the generators of its darts. Relative to a spanning tree `T`, it is
-the class of the circuit based at a vertex `v` through `T`
-(`SurfaceModel.facePresentationEquivQuotient_boundaryWord`): the tree darts of the connecting paths
-disappear. Reversing the circuit inverts its boundary word, and changing the spanning tree changes
-it by conjugation (`SurfaceModel.isConj_facePresentationTreeEquiv_boundaryWord`).
+A boundary circuit of a polygonal surface model $`S` is a closed path of boundary darts traversing
+its boundary component once. Its _boundary word_
+{forward (full := TauCeti.SurfaceModel.boundaryWord)}`SurfaceModel.boundaryWord` is the product, in
+the face presentation of $`S`, of the generators of its darts. Relative to a spanning tree $`T`, it
+is the class of the circuit based at a vertex $`v` through $`T`
+({forward (full := TauCeti.SurfaceModel.facePresentationEquivQuotient_boundaryWord)}`SurfaceModel.facePresentationEquivQuotient_boundaryWord`):
+the tree darts of the connecting paths disappear. Reversing the circuit inverts its boundary word,
+and changing the spanning tree changes it by conjugation
+({forward (full := TauCeti.SurfaceModel.isConj_facePresentationTreeEquiv_boundaryWord)}`SurfaceModel.isConj_facePresentationTreeEquiv_boundaryWord`).
 
-A homomorphism `φ` out of the face presentation *marks the boundary* by a family `p` of peripheral
-elements (`SurfaceModel.MarksBoundary`) when a bijection from the boundary components to the
-indices of `p` takes the boundary word of every circuit of a component to a conjugate of the
-corresponding peripheral element or of its inverse. The orientation and the base vertex of a
-circuit are thereby forgotten. Whether a homomorphism marks the boundary does not depend on the
-spanning tree (`SurfaceModel.marksBoundary_comp_facePresentationTreeEquiv_iff`).
+A homomorphism $`\varphi` out of the face presentation _marks the boundary_ by a family $`p` of
+peripheral elements
+({forward (full := TauCeti.SurfaceModel.MarksBoundary)}`SurfaceModel.MarksBoundary`) when a
+bijection from the boundary components to the indices of $`p` takes the boundary word of every
+circuit of a component to a conjugate of the corresponding peripheral element or of its inverse. The
+orientation and the base vertex of a circuit are thereby forgotten. Whether a homomorphism marks the
+boundary does not depend on the spanning tree
+({forward (full := TauCeti.SurfaceModel.marksBoundary_comp_facePresentationTreeEquiv_iff)}`SurfaceModel.marksBoundary_comp_facePresentationTreeEquiv_iff`).
 
 ## Main definitions
 
-* `TauCeti.SurfaceModel.boundaryWord`: the boundary word of a boundary circuit.
-* `TauCeti.SurfaceModel.MarksBoundary`: a homomorphism out of the face presentation carries the
-  boundary words to given peripheral elements, up to conjugacy and inversion.
+* {forward}`TauCeti.SurfaceModel.boundaryWord`: the boundary word of a boundary circuit.
+* {forward}`TauCeti.SurfaceModel.MarksBoundary`: a homomorphism out of the face presentation carries
+  the boundary words to given peripheral elements, up to conjugacy and inversion.
 
 ## Main results
 
-* `TauCeti.SurfaceModel.facePresentationEquivQuotient_boundaryWord`: the boundary word is the class
-  of the boundary circuit based through the tree.
-* `TauCeti.SurfaceModel.boundaryWord_reverse`: reversing a circuit inverts its boundary word.
-* `TauCeti.SurfaceModel.isConj_facePresentationTreeEquiv_boundaryWord`: changing the spanning tree
-  conjugates the boundary words.
+* {forward}`TauCeti.SurfaceModel.facePresentationEquivQuotient_boundaryWord`: the boundary word is
+  the class of the boundary circuit based through the tree.
+* {forward}`TauCeti.SurfaceModel.boundaryWord_reverse`: reversing a circuit inverts its boundary
+  word.
+* {forward}`TauCeti.SurfaceModel.isConj_facePresentationTreeEquiv_boundaryWord`: changing the
+  spanning tree conjugates the boundary words.
 
 ## References
 
-* J. Gallier, D. Xu, *A Guide to the Classification Theorem for Compact Surfaces*, Springer, 2013,
-  §6.6 (the boundary elements `dᵢ = cᵢ hᵢ cᵢ⁻¹` of the fundamental group of a surface with
+* J. Gallier, D. Xu, _A Guide to the Classification Theorem for Compact Surfaces_, Springer, 2013,
+  §6.6 (the boundary elements $`d_i = c_i h_i c_i^{-1}` of the fundamental group of a surface with
   boundary).
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, §1.2, Proposition 1.26 and
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, §1.2, Proposition 1.26 and
   the remark after it.
 -/
 
@@ -63,8 +71,8 @@ variable (S : SurfaceModel.{u, v, w})
 
 /-! ### Boundary words -/
 
-/-- The boundary word of a boundary circuit `c` in the face presentation of `S` killing the darts
-of `T`: the product of the generators of the darts of `c`, in order. -/
+/-- The boundary word of a boundary circuit {lean}`c` in the face presentation of {lean}`S` killing
+the darts of {lean}`T`: the product of the generators of the darts of {lean}`c`, in order. -/
 def boundaryWord (T : Set S.graph.E) {b : S.BoundaryComponent} (c : S.BoundaryCircuit b) :
     S.FacePresentation T :=
   ((SerreGraph.Path.darts _ c.path).map fun e => PresentedGroup.of e.val).prod
@@ -80,8 +88,8 @@ theorem boundaryWord_def (T : Set S.graph.E) {b : S.BoundaryComponent} (c : S.Bo
     List.prod_inv_reverse]
   simp [List.map_reverse, Function.comp_def]
 
-/-- Relative to a spanning tree `T`, the boundary word of a circuit corresponds to the class of the
-circuit based at `v` through `T`. -/
+/-- Relative to a spanning tree {lean}`T`, the boundary word of a circuit corresponds to the class
+of the circuit based at {lean}`v` through {lean}`T`. -/
 @[simp] theorem facePresentationEquivQuotient_boundaryWord (T : S.graph.SpanningTree)
     (v : S.graph.V) {b : S.BoundaryComponent} (c : S.BoundaryCircuit b) :
     S.facePresentationEquivQuotient T v (S.boundaryWord T.darts c) =
@@ -90,7 +98,7 @@ circuit based at `v` through `T`. -/
     SerreGraph.Hom.darts_mapPath, List.map_map, boundaryWord_def]
   rfl
 
-/-- **Changing the spanning tree conjugates the boundary words.** -/
+/-- *Changing the spanning tree conjugates the boundary words.* -/
 theorem isConj_facePresentationTreeEquiv_boundaryWord (T U : S.graph.SpanningTree) (v : S.graph.V)
     {b : S.BoundaryComponent} (c : S.BoundaryCircuit b) :
     IsConj (S.facePresentationTreeEquiv T U v (S.boundaryWord T.darts c))
@@ -113,10 +121,10 @@ theorem isConj_facePresentationTreeEquiv_boundaryWord (T U : S.graph.SpanningTre
 
 /-! ### Marking the boundary -/
 
-/-- A homomorphism `φ` out of the face presentation of `S` *marks the boundary* by the peripheral
-elements `p` when some bijection `β` from the boundary components of `S` to the indices of `p`
-takes the boundary word of every boundary circuit of each component `b` to a conjugate of
-`p (β b)` or of its inverse. -/
+/-- A homomorphism {lean}`φ` out of the face presentation of {lean}`S` _marks the boundary_ by the
+peripheral elements {lean}`p` when some bijection $`\beta` from the boundary components of {lean}`S`
+to the indices of {lean}`p` takes the boundary word of every boundary circuit of each component $`b`
+to a conjugate of $`p(\beta(b))` or of its inverse. -/
 def MarksBoundary (T : Set S.graph.E) {K : Type*} [Group K] (φ : S.FacePresentation T →* K)
     {ι : Type*} (p : ι → K) : Prop :=
   ∃ β : S.BoundaryComponent ≃ ι, ∀ b (c : S.BoundaryCircuit b),
@@ -130,8 +138,8 @@ theorem marksBoundary_iff (T : Set S.graph.E) {K : Type*} [Group K] (φ : S.Face
   Iff.rfl
 
 /-- Whether a homomorphism out of the face presentation marks the boundary does not depend on the
-spanning tree: a homomorphism relative to `U` marks the boundary exactly when its composite with
-the change of spanning tree from `T` does. -/
+spanning tree: a homomorphism relative to {lean}`U` marks the boundary exactly when its composite
+with the change of spanning tree from {lean}`T` does. -/
 theorem marksBoundary_comp_facePresentationTreeEquiv_iff (T U : S.graph.SpanningTree)
     (v : S.graph.V) {K : Type*} [Group K] (φ : S.FacePresentation U.darts →* K) {ι : Type*}
     (p : ι → K) :

@@ -7,54 +7,59 @@ module
 
 public import TauCeti.Combinatorics.ResistorNetwork.Basic
 public import Mathlib.LinearAlgebra.Trace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Effective resistance and Foster's theorem
 
-When a unit current enters a connected resistor network at `a` and leaves it at `b`, Kirchhoff's
-laws determine the potential `f` up to an additive constant: it solves `L f = 𝟙_a - 𝟙_b` for the
-weighted Laplacian `L`. The **effective resistance** `R(a, b)` between `a` and `b` is the
-resulting voltage drop `f a - f b`. It is the energy dissipated by the unit current, hence
-nonnegative, and it is symmetric in `a` and `b`. Across an edge it is at most the resistance of
+When a unit current enters a connected resistor network at $`a` and leaves it at $`b`, Kirchhoff's
+laws determine the potential $`f` up to an additive constant: it solves $`L f = 𝟙_a - 𝟙_b` for the
+weighted Laplacian $`L`. The *effective resistance* $`R(a, b)` between $`a` and $`b` is the
+resulting voltage drop $`f(a) - f(b)`. It is the energy dissipated by the unit current, hence
+nonnegative, and it is symmetric in $`a` and $`b`. Across an edge it is at most the resistance of
 that edge, which carries part of the current while the rest of the network carries the remainder.
 
-Foster's theorem says that on a connected network with `n` vertices the edges carry, in total,
-`n - 1` units of the normalized resistance: `∑ₑ R(src e, tgt e) / rₑ = n - 1`. Consequently the
-numbers `1 - R(src e, tgt e) / rₑ`, which lie in `[0, 1]`, add up to the cyclomatic number
-`#E - #V + 1` of the network. On a metrized graph of genus `g` with vertex genera, Zhang's
-admissible measure gives an edge `e` the mass `(1 - R(src e, tgt e) / rₑ) / g`, so by this identity
-the edges carry in total the mass `b₁ / g`, with `b₁` the cyclomatic number.
+Foster's theorem says that on a connected network with $`n` vertices the edges carry, in total,
+$`n - 1` units of the normalized resistance:
+$`\sum_e R(\operatorname{src}(e), \operatorname{tgt}(e)) / r_e = n - 1`. Consequently the numbers
+$`1 - R(\operatorname{src}(e), \operatorname{tgt}(e)) / r_e`, which lie in $`[0, 1]`, add up to the
+cyclomatic number $`\#E - \#V + 1` of the network. On a metrized graph of genus $`g` with vertex
+genera, Zhang's admissible measure gives an edge $`e` the mass
+$`(1 - R(\operatorname{src}(e), \operatorname{tgt}(e)) / r_e) / g`, so by this identity the edges
+carry in total the mass $`b_1 / g`, with $`b_1` the cyclomatic number.
 
 ## Main definitions
 
-* `TauCeti.ResistorNetwork.effectiveResistance`: the effective resistance between two vertices.
-  When no current can flow from `a` to `b`, that is when `a` and `b` lie in different components,
-  it takes the junk value `0`.
+* {forward}`TauCeti.ResistorNetwork.effectiveResistance`: the effective resistance between two
+  vertices. When no current can flow from $`a` to $`b`, that is when $`a` and $`b` lie in different
+  components, it takes the junk value $`0`.
 
 ## Main results
 
-* `TauCeti.ResistorNetwork.effectiveResistance_eq`: the effective resistance is the voltage drop
-  of any potential solving the Kirchhoff equations for a unit current, which exist on a
-  preconnected network (`TauCeti.ResistorNetwork.exists_laplacian_eq_single_sub_single`).
-* `TauCeti.ResistorNetwork.effectiveResistance_eq_sum`: it is the energy of that potential.
-* `TauCeti.ResistorNetwork.effectiveResistance_le_resistance`: across an edge it is at most the
-  resistance of the edge.
-* `TauCeti.ResistorNetwork.effectiveResistance_eq_inv_sum_inv_resistance`: on a network all of
-  whose edges join `a` and `b ≠ a`, the effective resistance is the inverse of the total
+* {forward}`TauCeti.ResistorNetwork.effectiveResistance_eq`: the effective resistance is the voltage
+  drop of any potential solving the Kirchhoff equations for a unit current, which exist on a
+  preconnected network ({forward}`TauCeti.ResistorNetwork.exists_laplacian_eq_single_sub_single`).
+* {forward}`TauCeti.ResistorNetwork.effectiveResistance_eq_sum`: it is the energy of that potential.
+* {forward}`TauCeti.ResistorNetwork.effectiveResistance_le_resistance`: across an edge it is at most
+  the resistance of the edge.
+* {forward}`TauCeti.ResistorNetwork.effectiveResistance_eq_inv_sum_inv_resistance`: on a network all
+  of whose edges join $`a` and $`b \ne a`, the effective resistance is the inverse of the total
   conductance (parallel law).
-* `TauCeti.ResistorNetwork.sum_effectiveResistance_div_resistance`: **Foster's theorem**.
-* `TauCeti.ResistorNetwork.sum_one_sub_effectiveResistance_div_resistance`: the complementary
-  edge masses add up to the cyclomatic number.
+* {forward}`TauCeti.ResistorNetwork.sum_effectiveResistance_div_resistance`: *Foster's theorem*.
+* {forward}`TauCeti.ResistorNetwork.sum_one_sub_effectiveResistance_div_resistance`: the
+  complementary edge masses add up to the cyclomatic number.
 
 ## References
 
-* R. M. Foster, *The average impedance of an electrical network*, Contributions to Applied
+* R. M. Foster, _The average impedance of an electrical network_, Contributions to Applied
   Mechanics (Reissner Anniversary Volume), 1949, 333–340.
-* P. Tetali, *Random walks and the effective resistance of networks*, J. Theoret. Probab. 4
+* P. Tetali, _Random walks and the effective resistance of networks_, J. Theoret. Probab. 4
   (1991), 101–109.
-* M. Baker and X. Faber, *Metrized graphs, Laplacian operators, and electrical networks*,
+* M. Baker and X. Faber, _Metrized graphs, Laplacian operators, and electrical networks_,
   Quantum graphs and their applications, Contemp. Math. 415 (2006), §§1–2.
-* X. Yuan, *Arithmetic bigness and a uniform Bogomolov-type result*, Appendix A.5.
+* X. Yuan, _Arithmetic bigness and a uniform Bogomolov-type result_, Appendix A.5.
 -/
 
 public section
@@ -68,16 +73,18 @@ namespace ResistorNetwork
 variable {V E : Type*} (N : ResistorNetwork V E) [Fintype E] [DecidableEq V]
 
 open scoped Classical in
-/-- The effective resistance between `a` and `b`: the voltage drop `f a - f b` of a potential `f`
-driving a unit current from `a` to `b`, that is with `L f = 𝟙_a - 𝟙_b`. It does not depend on the
-choice of `f` (`TauCeti.ResistorNetwork.effectiveResistance_eq`). When there is no such potential,
-because `a` and `b` lie in different components, it takes the junk value `0`. -/
+/-- The effective resistance between {lean}`a` and {lean}`b`: the voltage drop $`f(a) - f(b)` of a
+potential $`f` driving a unit current from {lean}`a` to {lean}`b`, that is with $`L f = 𝟙_a - 𝟙_b`.
+It does not depend on the choice of $`f`
+({forward}`TauCeti.ResistorNetwork.effectiveResistance_eq`). When there is no such potential,
+because {lean}`a` and {lean}`b` lie in different components, it takes the junk value $`0`. -/
 noncomputable def effectiveResistance (a b : V) : ℝ :=
   if h : ∃ f : V → ℝ, N.laplacian f = Pi.single a 1 - Pi.single b 1 then
     h.choose a - h.choose b
   else 0
 
-/-- The effective resistance takes the junk value `0` when no current can flow from `a` to `b`. -/
+/-- The effective resistance takes the junk value $`0` when no current can flow from {lean}`a` to
+{lean}`b`. -/
 theorem effectiveResistance_eq_zero_of_forall_ne {a b : V}
     (h : ∀ f : V → ℝ, N.laplacian f ≠ Pi.single a 1 - Pi.single b 1) :
     N.effectiveResistance a b = 0 := by
@@ -88,7 +95,7 @@ theorem effectiveResistance_eq_zero_of_forall_ne {a b : V}
   rw [effectiveResistance]
   split_ifs <;> simp
 
-/-- Pairing a potential with the unit current from `a` to `b` gives its voltage drop. -/
+/-- Pairing a potential with the unit current from {lean}`a` to {lean}`b` gives its voltage drop. -/
 private theorem sum_mul_single_sub_single [Fintype V] (g : V → ℝ) (a b : V) :
     ∑ v, g v * (Pi.single a 1 - Pi.single b 1 : V → ℝ) v = g a - g b := by
   simp [mul_sub, Finset.sum_sub_distrib, Pi.single_apply]
@@ -97,8 +104,8 @@ section Finite
 
 variable [Finite V]
 
-/-- The effective resistance is the voltage drop of any potential driving a unit current from `a`
-to `b`. -/
+/-- The effective resistance is the voltage drop of any potential driving a unit current from
+{lean}`a` to {lean}`b`. -/
 theorem effectiveResistance_eq {a b : V} {f : V → ℝ}
     (hf : N.laplacian f = Pi.single a 1 - Pi.single b 1) :
     N.effectiveResistance a b = f a - f b := by
@@ -111,7 +118,8 @@ theorem effectiveResistance_eq {a b : V} {f : V → ℝ}
     _ = ∑ v, f v * N.laplacian h.choose v := N.sum_mul_laplacian_apply_comm _ _
     _ = f a - f b := by rw [h.choose_spec, sum_mul_single_sub_single]
 
-/-- On a preconnected network the unit current from `a` to `b` is the Laplacian of a potential. -/
+/-- On a preconnected network the unit current from {lean}`a` to {lean}`b` is the Laplacian of a
+potential. -/
 theorem single_sub_single_mem_range_laplacian (hN : N.toSimpleGraph.Preconnected) (a b : V) :
     (Pi.single a 1 - Pi.single b 1 : V → ℝ) ∈ LinearMap.range N.laplacian := by
   have := Fintype.ofFinite V
@@ -123,7 +131,8 @@ theorem exists_laplacian_eq_single_sub_single (hN : N.toSimpleGraph.Preconnected
     ∃ f : V → ℝ, N.laplacian f = Pi.single a 1 - Pi.single b 1 :=
   LinearMap.mem_range.1 (N.single_sub_single_mem_range_laplacian hN a b)
 
-/-- The effective resistance is the energy dissipated by a unit current from `a` to `b`. -/
+/-- The effective resistance is the energy dissipated by a unit current from {lean}`a` to {lean}`b`.
+-/
 theorem effectiveResistance_eq_sum {a b : V} {f : V → ℝ}
     (hf : N.laplacian f = Pi.single a 1 - Pi.single b 1) :
     N.effectiveResistance a b = ∑ e, (f (N.src e) - f (N.tgt e)) ^ 2 / N.resistance e := by
@@ -175,8 +184,9 @@ theorem effectiveResistance_le_resistance (e : E) :
   · rw [N.effectiveResistance_eq_zero_of_forall_ne (not_exists.1 h)]
     exact (N.resistance_pos e).le
 
-/-- **Parallel resistors.** If every edge joins `a` and `b ≠ a`, in either direction, the
-effective resistance between `a` and `b` is the inverse of the total conductance `∑ₑ 1 / rₑ`. -/
+/-- *Parallel resistors.* If every edge joins {lean}`a` and $`b \ne a`, in either direction, the
+effective resistance between {lean}`a` and {lean}`b` is the inverse of the total conductance
+$`\sum_e 1 / r_e`. -/
 theorem effectiveResistance_eq_inv_sum_inv_resistance {a b : V} (hab : a ≠ b)
     (hends : ∀ e, (N.src e = a ∧ N.tgt e = b) ∨ (N.src e = b ∧ N.tgt e = a)) :
     N.effectiveResistance a b = (∑ e, (N.resistance e)⁻¹)⁻¹ := by
@@ -208,7 +218,7 @@ end Finite
 
 variable [Fintype V]
 
-/-- **Foster's theorem**: on a connected network the effective resistances across the edges,
+/-- *Foster's theorem*: on a connected network the effective resistances across the edges,
 each divided by the resistance of its edge, add up to one less than the number of vertices. -/
 theorem sum_effectiveResistance_div_resistance (hN : N.toSimpleGraph.Connected) :
     ∑ e, N.effectiveResistance (N.src e) (N.tgt e) / N.resistance e = Fintype.card V - 1 := by
@@ -249,8 +259,9 @@ theorem sum_effectiveResistance_div_resistance (hN : N.toSimpleGraph.Connected) 
   rw [Nat.cast_sub hV, Nat.cast_one] at htrace
   simpa [div_eq_inv_mul] using htrace
 
-/-- On a connected network the complementary normalized resistances `1 - R(src e, tgt e) / rₑ`
-of the edges add up to the cyclomatic number `#E - #V + 1`. -/
+/-- On a connected network the complementary normalized resistances
+$`1 - R(\operatorname{src}(e), \operatorname{tgt}(e)) / r_e` of the edges add up to the cyclomatic
+number {forward_lean}`#E - #V + 1`. -/
 theorem sum_one_sub_effectiveResistance_div_resistance (hN : N.toSimpleGraph.Connected) :
     ∑ e, (1 - N.effectiveResistance (N.src e) (N.tgt e) / N.resistance e) =
       Fintype.card E - Fintype.card V + 1 := by

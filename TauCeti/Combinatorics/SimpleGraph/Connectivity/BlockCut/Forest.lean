@@ -8,29 +8,33 @@ module
 public import TauCeti.Combinatorics.SimpleGraph.Connectivity.BlockCut.Basic
 public import TauCeti.Combinatorics.SimpleGraph.Connectivity.ArrowWalk
 public import Mathlib.Combinatorics.SimpleGraph.Acyclic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The block--cut forest
 
-This file proves that the block--cut incidence graph `G.blockCutGraph` of a simple graph is a
-forest, and that its connected components correspond to those of `G`.
+This file proves that the block--cut incidence graph {name}`SimpleGraph.blockCutGraph` of a
+simple graph $`G` is a forest, and that its connected components correspond to those of $`G`.
 
-* `SimpleGraph.blockCutGraph_isAcyclic`: the block--cut graph is acyclic.
-* `SimpleGraph.blockCutVertexComponent`: each vertex of the block--cut graph determines a
-  connected component of `G`, namely the component containing the block or the cut vertex.
-* `SimpleGraph.blockCutGraph_reachable_iff`: two vertices of the
+* {forward}`SimpleGraph.blockCutGraph_isAcyclic`: the block--cut graph is acyclic.
+* {forward}`SimpleGraph.blockCutVertexComponent`: each vertex of the block--cut graph determines a
+  connected component of $`G`, namely the component containing the block or the cut vertex.
+* {forward}`SimpleGraph.blockCutGraph_reachable_iff`: two vertices of the
   block--cut graph are reachable from each other exactly when they determine the same component
-  of `G`.
-* `SimpleGraph.Walk.reachableAvoiding_blockCutGraph`: a walk in `G` avoiding a set of cut vertices
-  lifts to reachability in the block--cut graph avoiding the corresponding cut-vertex nodes.
-* `SimpleGraph.Walk.exists_walk_notMem_support_of_blockCutGraph`: a block--cut walk avoiding a
-  cut-vertex node projects to a walk in `G` avoiding that cut vertex.
-* `SimpleGraph.blockCutComponentEquiv`: hence the components of the block--cut graph and of `G`
-  are in canonical bijection.
-* `SimpleGraph.blockCutGraph_isTree_iff`: the block--cut graph is a tree
+  of $`G`.
+* {forward}`SimpleGraph.Walk.reachableAvoiding_blockCutGraph`: a walk in $`G` avoiding a set of cut
+  vertices lifts to reachability in the block--cut graph avoiding the corresponding cut-vertex
+  nodes.
+* {forward}`SimpleGraph.Walk.exists_walk_notMem_support_of_blockCutGraph`: a block--cut walk
+  avoiding a cut-vertex node projects to a walk in $`G` avoiding that cut vertex.
+* {forward}`SimpleGraph.blockCutComponentEquiv`: hence the components of the block--cut graph and of
+  $`G` are in canonical bijection.
+* {forward}`SimpleGraph.blockCutGraph_isTree_iff`: the block--cut graph is a tree
   exactly when the graph is connected.
 
-The results follow R. Diestel, *Graph Theory*, 5th ed., Graduate Texts in Mathematics 173,
+The results follow R. Diestel, _Graph Theory_, 5th ed., Graduate Texts in Mathematics 173,
 Springer, 2017, Lemma 3.1.4.
 -/
 
@@ -45,7 +49,7 @@ namespace SimpleGraph
 
 variable {V : Type u} {G : SimpleGraph V}
 
-/-! ### Acyclicity -/
+/-! ## Acyclicity -/
 
 /-- The original vertices carried by a vertex of the block--cut graph: the vertices of a block,
 or the cut vertex itself. -/
@@ -65,8 +69,9 @@ private theorem blockCutCarrier_inr (v : G.CutVertex) :
     blockCutCarrier (.inr v) = {(v : V)} :=
   rfl
 
-/-- A walk of the block--cut graph whose cut vertices all differ from `c` projects to a walk of
-`G` avoiding `c`, between any carried vertices of its endpoints other than `c`. -/
+/-- A walk of the block--cut graph whose cut vertices all differ from {lean}`c` projects to a walk
+of {lean}`G` avoiding {lean}`c`, between any carried vertices of its endpoints other than {lean}`c`.
+-/
 private theorem exists_walk_notMem_support_of_blockCutGraph_walk {x y : G.BlockCutVertex}
     (q : G.blockCutGraph.Walk x y) {c : V}
     (hq : ∀ w : G.CutVertex, (.inr w : G.BlockCutVertex) ∈ q.support → (w : V) ≠ c)
@@ -122,7 +127,7 @@ theorem Walk.exists_walk_notMem_support_of_blockCutGraph {B C : G.BlockVertex}
   · exact hac
   · exact hbc
 
-/-- **The block--cut graph is a forest.** -/
+/-- *The block--cut graph is a forest.* -/
 theorem blockCutGraph_isAcyclic : G.blockCutGraph.IsAcyclic := by
   classical
   -- Every edge joins a block `B` to a cut vertex `c ∈ B`; it suffices that it is a bridge.
@@ -162,8 +167,8 @@ theorem blockCutGraph_isAcyclic : G.blockCutGraph.IsAcyclic := by
 /-! ### Components -/
 
 variable (G) in
-/-- The connected component of `G` determined by a vertex of the block--cut graph: the component
-containing the vertices of a block, or the component of a cut vertex. -/
+/-- The connected component of {lean}`G` determined by a vertex of the block--cut graph: the
+component containing the vertices of a block, or the component of a cut vertex. -/
 noncomputable def blockCutVertexComponent : G.BlockCutVertex → G.ConnectedComponent
   | .inl B => G.connectedComponentMk B.property.nonempty.some
   | .inr v => G.connectedComponentMk v
@@ -182,7 +187,7 @@ theorem blockCutVertexComponent_cutVertex (v : G.CutVertex) :
     G.blockCutVertexComponent (.inr v) = G.connectedComponentMk v :=
   (rfl)
 
-/-- Adjacent vertices of the block--cut graph determine the same component of `G`. -/
+/-- Adjacent vertices of the block--cut graph determine the same component of {lean}`G`. -/
 theorem blockCutVertexComponent_eq_of_adj {x y : G.BlockCutVertex}
     (h : G.blockCutGraph.Adj x y) :
     G.blockCutVertexComponent x = G.blockCutVertexComponent y := by
@@ -193,7 +198,7 @@ theorem blockCutVertexComponent_eq_of_adj {x y : G.BlockCutVertex}
       ((G.blockCutGraph_adj_cutVertex_block v C).1 h)).symm
   · simp at h
 
-/-- Reachable vertices of the block--cut graph determine the same component of `G`. -/
+/-- Reachable vertices of the block--cut graph determine the same component of {lean}`G`. -/
 theorem Reachable.blockCutVertexComponent_eq {x y : G.BlockCutVertex}
     (h : G.blockCutGraph.Reachable x y) :
     G.blockCutVertexComponent x = G.blockCutVertexComponent y := by
@@ -227,7 +232,7 @@ theorem blockCutGraph_reachable_block_block_of_mem (B C : G.BlockVertex) {x : V}
     G.blockCutGraph.Reachable (.inl B) (.inl C) :=
   (reachableAvoiding_blockCutGraph_block_block_of_mem B C hxB hxC ∅ (by simp)).reachable
 
-/-- A walk of `G` avoiding a set of cut vertices lifts to reachability between
+/-- A walk of {lean}`G` avoiding a set of cut vertices lifts to reachability between
 any blocks containing its endpoints, while avoiding the corresponding cut-vertex nodes. -/
 theorem Walk.reachableAvoiding_blockCutGraph {x y : V} (p : G.Walk x y)
     (B C : G.BlockVertex) (hxB : x ∈ (B : Set V)) (hyC : y ∈ (C : Set V))
@@ -244,8 +249,8 @@ theorem Walk.reachableAvoiding_blockCutGraph {x y : V} (p : G.Walk x y)
       (hxzD (by simp)) S fun c hc hcx ↦ hp c hc (by simp [hcx])).trans
       (ih ⟨D, hD⟩ (hxzD (by simp)) hyC fun c hc hcp ↦ hp c hc (by simp [hcp]))
 
-/-- If `x` and `y` are reachable in `G`, then any block containing `x` and any
-block containing `y` are reachable in the block--cut graph. -/
+/-- If {lean}`x` and {lean}`y` are reachable in {lean}`G`, then any block containing {lean}`x` and
+any block containing {lean}`y` are reachable in the block--cut graph. -/
 theorem Reachable.blockCutGraph_reachable_block_block {x y : V} (h : G.Reachable x y)
     (B C : G.BlockVertex) (hxB : x ∈ (B : Set V)) (hyC : y ∈ (C : Set V)) :
     G.blockCutGraph.Reachable (.inl B) (.inl C) := by
@@ -266,7 +271,7 @@ private theorem exists_blockCutGraph_reachable_block (x : G.BlockCutVertex) :
     exact ⟨⟨D, hD⟩, v, hvD, h.reachable, blockCutVertexComponent_cutVertex v⟩
 
 /-- Two vertices of the block--cut graph are reachable from each other exactly
-when they determine the same connected component of `G`. -/
+when they determine the same connected component of {lean}`G`. -/
 theorem blockCutGraph_reachable_iff {x y : G.BlockCutVertex} :
     G.blockCutGraph.Reachable x y ↔
       G.blockCutVertexComponent x = G.blockCutVertexComponent y := by
@@ -276,7 +281,7 @@ theorem blockCutGraph_reachable_iff {x y : G.BlockCutVertex} :
   have hab : G.Reachable a b := ConnectedComponent.exact (hx.symm.trans (h.trans hy))
   exact hxB.trans ((hab.blockCutGraph_reachable_block_block B C haB hbC).trans hyC.symm)
 
-/-- **Components of the block--cut forest.** The connected components of the
+/-- *Components of the block--cut forest.* The connected components of the
 block--cut graph correspond to those of the graph. -/
 noncomputable def blockCutComponentEquiv :
     G.blockCutGraph.ConnectedComponent ≃ G.ConnectedComponent :=
@@ -289,16 +294,16 @@ noncomputable def blockCutComponentEquiv :
       exact ⟨G.blockCutGraph.connectedComponentMk (.inl ⟨D, hD⟩),
         blockCutVertexComponent_block_of_mem ⟨D, hD⟩ hvD⟩
 
-/-- `blockCutComponentEquiv` sends the component of a vertex of the block--cut graph to the
-component of `G` that the vertex determines. -/
+/-- {name}`blockCutComponentEquiv` sends the component of a vertex of the block--cut graph to the
+component of {lean}`G` that the vertex determines. -/
 @[simp]
 theorem blockCutComponentEquiv_connectedComponentMk (x : G.BlockCutVertex) :
     G.blockCutComponentEquiv (G.blockCutGraph.connectedComponentMk x) =
       G.blockCutVertexComponent x :=
   (rfl)
 
-/-- The inverse of `blockCutComponentEquiv` sends the component of a vertex to the component of
-any block containing it. -/
+/-- The inverse of {name}`blockCutComponentEquiv` sends the component of a vertex to the component
+of any block containing it. -/
 theorem blockCutComponentEquiv_symm_connectedComponentMk_of_mem (B : G.BlockVertex)
     {v : V} (hv : v ∈ (B : Set V)) :
     G.blockCutComponentEquiv.symm (G.connectedComponentMk v) =
@@ -311,7 +316,7 @@ theorem blockCutGraph_connected_iff : G.blockCutGraph.Connected ↔ G.Connected 
   rw [← card_connectedComponent_eq_one_iff, ← card_connectedComponent_eq_one_iff,
     Nat.card_congr G.blockCutComponentEquiv]
 
-/-- **The block--cut tree.** The block--cut graph is a tree exactly when the
+/-- *The block--cut tree.* The block--cut graph is a tree exactly when the
 graph is connected. -/
 theorem blockCutGraph_isTree_iff : G.blockCutGraph.IsTree ↔ G.Connected := by
   rw [isTree_iff, blockCutGraph_connected_iff, and_iff_left blockCutGraph_isAcyclic]

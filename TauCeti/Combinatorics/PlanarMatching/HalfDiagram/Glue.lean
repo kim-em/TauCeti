@@ -8,6 +8,8 @@ module
 public import TauCeti.Combinatorics.PlanarMatching.Cut
 import TauCeti.Logic.Equiv.Fin.Basic
 
+set_option doc.verso true
+
 /-!
 # Gluing half-diagrams
 
@@ -19,7 +21,7 @@ the through-strand decomposition of planar matchings.
 
 ## References
 
-* J. Chen, *The Temperley–Lieb categories and skein modules*, arXiv:1502.06845.
+* J. Chen, _The Temperley–Lieb categories and skein modules_, arXiv:1502.06845.
 * D. Ridout and Y. Saint-Aubin, *Standard modules, induction and the structure of the
   Temperley–Lieb algebra*, arXiv:1204.4505.
 -/
@@ -295,7 +297,7 @@ theorem id_glue_id (k : ℕ) : (HalfDiagram.id k).glue (HalfDiagram.id k) = Plan
   (TLDiagram.matching_eq_of_halves (D := ⟨(HalfDiagram.id k).glue (HalfDiagram.id k), 0⟩)
     (E := TLDiagram.id k) (by simp) (by simp)).trans (TLDiagram.matching_id k)
 
-/-- Gluing the bottom and top half-diagrams of `D` recovers `D.matching`. -/
+/-- Gluing the bottom and top half-diagrams of {lean}`D` recovers {lean}`D.matching`. -/
 @[simp]
 theorem _root_.TauCeti.TLDiagram.glue_bottomHalf_topHalf (D : TLDiagram n m) :
     D.bottomHalf.glue D.topHalf = D.matching :=
@@ -324,7 +326,7 @@ namespace TauCeti.TLDiagram
 
 variable {n m k : ℕ}
 
-/-- A diagram `k → m` all of whose `k` bottom points lie on through strands is the
+/-- A diagram $`k \to m` all of whose {lean}`k` bottom points lie on through strands is the
 string-injective diagram glued from the identity and its top half-diagram. -/
 theorem exists_eq_mk_id_glue_of_through_eq {g : TLDiagram k m} (h : g.through = k) :
     ∃ T : HalfDiagram m k, g = ⟨(HalfDiagram.id k).glue T, g.circles⟩ := by
@@ -346,8 +348,8 @@ end TauCeti.TLDiagram
 
 namespace TauCeti.PlanarMatching
 
-/-- Cutting a matching with `k` through strands is a bijection with pairs of half-diagrams
-having `k` defects. Its inverse joins the corresponding defects in left-to-right order. -/
+/-- Cutting a matching with {lean}`k` through strands is a bijection with pairs of half-diagrams
+having {lean}`k` defects. Its inverse joins the corresponding defects in left-to-right order. -/
 def throughEquivHalfDiagrams (n m k : ℕ) :
     {x : PlanarMatching (n + m) // (TLDiagram.mk x 0).through = k} ≃
       HalfDiagram n k × HalfDiagram m k where
@@ -385,7 +387,7 @@ theorem throughEquivHalfDiagrams_symm_apply_val {n m k : ℕ}
     (p : HalfDiagram n k × HalfDiagram m k) :
     ((throughEquivHalfDiagrams n m k).symm p).val = p.1.glue p.2 := (rfl)
 
-/-- The number of boundary matchings with `k` through strands is the product of the two
+/-- The number of boundary matchings with {lean}`k` through strands is the product of the two
 half-diagram counts. Stored circles are not part of this finite count. -/
 theorem card_through_eq (n m k : ℕ) :
     Fintype.card {x : PlanarMatching (n + m) // (TLDiagram.mk x 0).through = k} =
@@ -393,10 +395,10 @@ theorem card_through_eq (n m k : ℕ) :
   rw [Fintype.card_congr (throughEquivHalfDiagrams n m k), Fintype.card_prod,
     card_halfDiagram, card_halfDiagram]
 
-/-- **The through-strand decomposition of planar matchings**: a matching of `n + m` points is the
-same as a number `k ≤ n` of through strands together with a pair of half-diagrams with `k`
-defects, the bottom one on `n` points and the top one on `m` points. The matching of a triple
-`⟨k, B, T⟩` is `B.glue T`. -/
+/-- *The through-strand decomposition of planar matchings*: a matching of $`n + m` points is the
+same as a number $`k \le n` of through strands together with a pair of half-diagrams with $`k`
+defects, the bottom one on {lean}`n` points and the top one on {lean}`m` points. The matching of a
+triple $`\langle k, B, T\rangle` is {name}`HalfDiagram.glue` applied to $`B` and $`T`. -/
 def sigmaHalfDiagramsEquiv (n m : ℕ) :
     (Σ k : Fin (n + 1), HalfDiagram n k × HalfDiagram m k) ≃ PlanarMatching (n + m) :=
   (Equiv.sigmaCongrRight fun k : Fin (n + 1) => (throughEquivHalfDiagrams n m k).symm.trans
@@ -405,7 +407,8 @@ def sigmaHalfDiagramsEquiv (n m : ℕ) :
       (⟨(TLDiagram.mk x 0).through, Nat.lt_succ_of_le (TLDiagram.through_le_bottom _)⟩ :
         Fin (n + 1)))
 
-/-- The through-strand decomposition sends a triple `⟨k, B, T⟩` to the glued matching. -/
+/-- The through-strand decomposition sends a triple $`\langle k, B, T\rangle` to the glued matching.
+-/
 @[simp]
 theorem sigmaHalfDiagramsEquiv_apply {n m : ℕ} (k : Fin (n + 1)) (B : HalfDiagram n k)
     (T : HalfDiagram m k) : sigmaHalfDiagramsEquiv n m ⟨k, B, T⟩ = B.glue T := by

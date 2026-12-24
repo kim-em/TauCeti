@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Combinatorics.PermutationTriple.Passport.Class
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The passport of a connected permutation triple
@@ -14,22 +17,23 @@ Every connected permutation triple determines a passport: its monodromy subgroup
 subgroup and its three full cycle partitions are the ordered partition data.  The resulting
 passport is admissible and contains the original triple.
 
-The reference subgroup depends on the numbering of the sheets.  Relabeling a triple therefore
-conjugates its passport rather than fixing it literally.  The passport membership relation removes
-this choice: a connected triple belongs to `passportOf t` exactly when its monodromy subgroup is
-conjugate to that of `t` and its ordered cycle data agrees with that of `t`.
+The reference subgroup depends on the numbering of the sheets. Relabeling a triple therefore
+conjugates its passport rather than fixing it literally. The passport membership relation removes
+this choice: a connected triple belongs to
+{forward_lean (ns := TauCeti.ConnectedTriple)}`passportOf t` exactly when its monodromy subgroup is
+conjugate to that of $`t` and its ordered cycle data agrees with that of $`t`.
 
 ## Main declarations
 
-* `TauCeti.ConnectedTriple.passportOf`: the passport determined by a connected triple.
-* `TauCeti.ConnectedTriple.isAdmissible_passportOf`: this passport is admissible.
-* `TauCeti.ConnectedTriple.hasPassport_passportOf`: the triple belongs to its passport.
-* `TauCeti.ConnectedTriple.hasPassport_passportOf_iff`: the characteristic property of the
+* {forward}`TauCeti.ConnectedTriple.passportOf`: the passport determined by a connected triple.
+* {forward}`TauCeti.ConnectedTriple.isAdmissible_passportOf`: this passport is admissible.
+* {forward}`TauCeti.ConnectedTriple.hasPassport_passportOf`: the triple belongs to its passport.
+* {forward}`TauCeti.ConnectedTriple.hasPassport_passportOf_iff`: the characteristic property of the
   passport of a triple.
 
 ## References
 
-* S. K. Lando, A. K. Zvonkin, *Graphs on Surfaces and Their Applications*, Encyclopaedia of
+* S. K. Lando, A. K. Zvonkin, _Graphs on Surfaces and Their Applications_, Encyclopaedia of
   Mathematical Sciences 141, Springer 2004, §1.5.
 -/
 
@@ -111,8 +115,8 @@ noncomputable def orderedPassportOf (t : ConnectedTriple n) : OrderedPassport n 
     t.passportOf.partition i = (t.val.component i).partition.parts := by
   fin_cases i <;> simp
 
-/-- A connected triple belongs to `passportOf t` exactly when its monodromy subgroup is conjugate
-to that of `t` and its ordered full cycle data agrees with that of `t`. -/
+/-- A connected triple belongs to {lean}`passportOf t` exactly when its monodromy subgroup is
+conjugate to that of {lean}`t` and its ordered full cycle data agrees with that of {lean}`t`. -/
 theorem hasPassport_passportOf_iff (t t' : ConnectedTriple n) :
     PassportSpec.HasPassport t' t.passportOf ↔
       (∃ tau : Perm (Fin n),
@@ -158,7 +162,7 @@ theorem mk_mem_classSet_passportOf (t : ConnectedTriple n) :
 theorem passportSize_passportOf_pos (t : ConnectedTriple n) : 0 < t.passportOf.passportSize :=
   (PassportSpec.passportSize_pos_iff t.passportOf).2 ⟨t, t.hasPassport_passportOf⟩
 
-/-- Membership in the class set of `passportOf t` has the same characteristic description as
+/-- Membership in the class set of {lean}`passportOf t` has the same characteristic description as
 membership of a representative triple. -/
 theorem mk_mem_classSet_passportOf_iff (t t' : ConnectedTriple n) :
     ConnectedIsoClass.mk t' ∈ t.passportOf.classSet ↔

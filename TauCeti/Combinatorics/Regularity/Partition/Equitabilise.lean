@@ -10,36 +10,43 @@ import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Tactic.Ring
 import TauCeti.Order.Partition.Equipartition
 import TauCeti.Order.Partition.Finpartition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Equitable exact refinements of equipartitions
 
-An equipartition `P` of `s` can be refined *exactly* by an equipartition with `a` times as many
-parts, as soon as `a * #P.parts ≤ #s`: equitabilise every part of `P` into `a` pieces. Since the
-parts of `P` have size `#s / #P.parts` or one more, all the pieces have size `q` or `q + 1`, where
-`q = #s / #P.parts / a`. More generally, given a refinement `R ≤ P`, equitabilising its
-restrictions inside the parts of `P` preserves exact refinement of `P` and moves at most
-`#R.parts * q` points relative to `R`.
+An equipartition $`P` of $`s` can be refined _exactly_ by an equipartition with $`a` times as many
+parts, as soon as $`a \cdot \#\operatorname{parts}(P) \le \#s`: equitabilise every part of $`P` into
+$`a` pieces. Since the parts of $`P` have size $`\#s / \#\operatorname{parts}(P)` or one more, all
+the pieces have size $`q` or $`q + 1`, where $`q = \#s / \#\operatorname{parts}(P) / a`. More
+generally, given a refinement $`R \le P`, equitabilising its restrictions inside the parts of $`P`
+preserves exact refinement of $`P` and moves at most $`\#\operatorname{parts}(R) \cdot q` points
+relative to $`R`.
 
-Exact refinement by equipartitions is what iterated regularity arguments need when they nest
-regular partitions: Mathlib's `Finpartition.exists_equipartition_card_eq` produces an equipartition
+Exact refinement by equipartitions is what iterated regularity arguments need when they nest regular
+partitions: Mathlib's {name}`Finpartition.exists_equipartition_card_eq` produces an equipartition
 with a prescribed number of parts but relates it to no given partition.
 
-Equitabilising an arbitrary partition `P` does not refine it, but it moves few points: at most
-`m` points of each part of `P` lie in a part of `P.equitabilise h` that is not contained in it.
-This controls how much a quantity defined part by part, such as an energy, can change.
+Equitabilising an arbitrary partition $`P` does not refine it, but it moves few points: at most $`m`
+points of each part of $`P` lie in a part of {name}`Finpartition.equitabilise` applied to $`P` and
+$`h` that is not contained in it. This controls how much a quantity defined part by part, such as an
+energy, can change.
 
 ## Main declarations
 
-* `Finpartition.IsEquipartition.exists_refining_equipartition_card_eq_mul`: an equipartition
-  with `k` parts is refined by an equipartition with exactly `a * k` parts, provided `a ≠ 0` and
-  `a * k ≤ #s`, with a moved-point bound relative to any refinement of `P`.
-* `Finpartition.card_filter_not_part_equitabilise_subset_part_le`: at most `#P.parts * m` points
-  of `s` have a part in `P.equitabilise h` not contained in their part in `P`.
-* `Finpartition.exists_card_parts_equitabilise_eq`: `P.equitabilise` can produce any number
-  `n ≤ #s` of parts.
-* `Finpartition.exists_equipartition_card_eq_card_filter_not_part_subset_le`: every partition is
-  close, in this sense, to an equipartition with any number `n ≤ #s` of parts.
+* {forward}`Finpartition.IsEquipartition.exists_refining_equipartition_card_eq_mul`: an
+  equipartition with $`k` parts is refined by an equipartition with exactly $`a \cdot k` parts,
+  provided $`a \ne 0` and $`a \cdot k \le \#s`, with a moved-point bound relative to any refinement
+  of $`P`.
+* {forward}`Finpartition.card_filter_not_part_equitabilise_subset_part_le`: at most
+  $`\#\operatorname{parts}(P) \cdot m` points of $`s` have a part in
+  {name}`Finpartition.equitabilise` applied to $`P` and $`h` not contained in their part in $`P`.
+* {forward}`Finpartition.exists_card_parts_equitabilise_eq`: {name}`Finpartition.equitabilise` of
+  $`P` can produce any number $`n \le \#s` of parts.
+* {forward}`Finpartition.exists_equipartition_card_eq_card_filter_not_part_subset_le`: every
+  partition is close, in this sense, to an equipartition with any number $`n \le \#s` of parts.
 -/
 
 public section
@@ -51,9 +58,9 @@ namespace Finpartition
 variable {α : Type*} [DecidableEq α] {s : Finset α} {P : Finpartition s}
 
 variable (P) in
-/-- **Equitabilising moves few points.** At most `#P.parts * m` points of `s` lie in a part of
-`P.equitabilise h` that is not contained in their part of `P`, where the parts of
-`P.equitabilise h` have size `m` or `m + 1`. -/
+/-- *Equitabilising moves few points.* At most {lean}`#P.parts * m` points of {lean}`s` lie in a
+part of {lean}`P.equitabilise h` that is not contained in their part of {lean}`P`, where the parts
+of {lean}`P.equitabilise h` have size {lean}`m` or $`m + 1`. -/
 theorem card_filter_not_part_equitabilise_subset_part_le {a b m : ℕ}
     (h : a * m + b * (m + 1) = #s) :
     #{x ∈ s | ¬(P.equitabilise h).part x ⊆ P.part x} ≤ #P.parts * m := by
@@ -72,10 +79,10 @@ theorem card_filter_not_part_equitabilise_subset_part_le {a b m : ℕ}
     _ ≤ ∑ _t ∈ P.parts, m := sum_le_sum fun t ht ↦ card_parts_equitabilise_subset_le P h ht
     _ = #P.parts * m := sum_const_nat fun _ _ ↦ rfl
 
-/-- Rebalance a refinement `R` of an equipartition `P` by equitabilising inside each part of
-`P`. The result still refines `P` exactly, has `a * #P.parts` parts, and disagrees with `R`
-through at most `#R.parts * (#s / #P.parts / a)` points, in the sense that its part through any
-other point is contained in the corresponding part of `R`. -/
+/-- Rebalance a refinement {lean}`R` of an equipartition {lean}`P` by equitabilising inside each
+part of {lean}`P`. The result still refines {lean}`P` exactly, has {lean}`a * #P.parts` parts, and
+disagrees with {lean}`R` through at most {lean}`#R.parts * (#s / #P.parts / a)` points, in the sense
+that its part through any other point is contained in the corresponding part of {lean}`R`. -/
 theorem IsEquipartition.exists_refining_equipartition_card_eq_mul (hP : P.IsEquipartition)
     (R : Finpartition s) (hRP : R ≤ P) {a : ℕ} (ha : a ≠ 0) (hs : a * #P.parts ≤ #s) :
     ∃ Q : Finpartition s, Q.IsEquipartition ∧ #Q.parts = a * #P.parts ∧ Q ≤ P ∧
@@ -128,8 +135,8 @@ theorem IsEquipartition.exists_refining_equipartition_card_eq_mul (hP : P.IsEqui
         rw [← sum_mul, ← card_bind (fun A hA ↦ R.restrict (P.le hA)), bind_restrict hRP]
 
 variable (P) in
-/-- For `0 < n ≤ #s`, some instance of `P.equitabilise` has exactly `n` parts, of sizes `#s / n`
-and `#s / n + 1`. -/
+/-- For {lean}`0 < n ∧ n ≤ #s`, some instance of {lean}`P.equitabilise` has exactly {lean}`n` parts,
+of sizes {lean}`#s / n` and {lean}`#s / n + 1`. -/
 theorem exists_card_parts_equitabilise_eq {n : ℕ} (hn : n ≠ 0) (hns : n ≤ #s) :
     ∃ (a b : ℕ) (h : a * (#s / n) + b * (#s / n + 1) = #s), #(P.equitabilise h).parts = n := by
   have hsum : (n - #s % n) * (#s / n) + #s % n * (#s / n + 1) = #s := by
@@ -141,9 +148,9 @@ theorem exists_card_parts_equitabilise_eq {n : ℕ} (hn : n ≠ 0) (hns : n ≤ 
     tsub_add_cancel_of_le (Nat.mod_lt _ hn.bot_lt).le]
 
 variable (P) in
-/-- Every partition `P` of `s` is close to an equipartition of `s` into any number `n` of parts
-with `0 < n ≤ #s`: at most `#P.parts * (#s / n)` points of `s` lie in a part of the equipartition
-not contained in their part of `P`. -/
+/-- Every partition {lean}`P` of {lean}`s` is close to an equipartition of {lean}`s` into any number
+{lean}`n` of parts with {lean}`0 < n ∧ n ≤ #s`: at most {lean}`#P.parts * (#s / n)` points of
+{lean}`s` lie in a part of the equipartition not contained in their part of {lean}`P`. -/
 theorem exists_equipartition_card_eq_card_filter_not_part_subset_le {n : ℕ} (hn : n ≠ 0)
     (hns : n ≤ #s) :
     ∃ Q : Finpartition s, Q.IsEquipartition ∧ #Q.parts = n ∧

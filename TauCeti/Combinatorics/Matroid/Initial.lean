@@ -8,33 +8,36 @@ module
 public import Mathlib.Combinatorics.Matroid.IndepAxioms
 public import Mathlib.Combinatorics.Matroid.Loop
 public import TauCeti.Combinatorics.Matroid.MaxWeightBase
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maximum-weight initial matroids
 
-The initial matroid `M.initial w` has exactly the maximum-weight bases of `M`, and retains
-the whole ground set, including loops. Weights maximize rather than minimize basis weight.
-The construction requires a finite ground set, but the ambient type may be infinite.
+The initial matroid {forward}`Matroid.initial` $`M` $`w` has exactly the maximum-weight bases of
+$`M`, and retains the whole ground set, including loops. Weights maximize rather than minimize basis
+weight. The construction requires a finite ground set, but the ambient type may be infinite.
 
-Symmetric exchange in `M` exchanges elements of equal weight between two maximizing bases.
+Symmetric exchange in $`M` exchanges elements of equal weight between two maximizing bases.
 It therefore gives exchange for the maximizing family, which defines the initial matroid.
 Adding a constant to all weights preserves this matroid; more generally it depends only on the
 order that the weight induces on the ground set. Its rank equals the original rank;
-its independent sets are precisely the subsets of maximizing bases. An element `e` of the ground
+its independent sets are precisely the subsets of maximizing bases. An element $`e` of the ground
 set is a nonloop of the initial matroid exactly when it is not spanned by the elements of weight
-greater than `w e`, so the initial matroid is loopless exactly when the elements of the ground set
+greater than $`w(e)`, so the initial matroid is loopless exactly when the elements of the ground set
 with weight in any upper set form a flat. The weights at which the initial matroid is loopless
-form the Bergman fan of `M`.
+form the Bergman fan of $`M`.
 
-The Bergman fan `M.bergmanFan R` is the set of weights `w : α → R` whose initial matroid is
-loopless: every element of the ground set lies in some maximizing base
-(`Matroid.mem_bergmanFan_iff`).
+The Bergman fan {forward}`Matroid.bergmanFan` $`M` $`R` is the set of weights $`w : \alpha \to R`
+whose initial matroid is loopless: every element of the ground set lies in some maximizing base
+({forward}`Matroid.mem_bergmanFan_iff`).
 
 This is the initial matroid used in D. Jensen, M. Kutler and J. Usatine,
-*The motivic zeta functions of a matroid*, arXiv:1910.01291v1, Definition 2.5; the Bergman fan is
+_The motivic zeta functions of a matroid_, arXiv:1910.01291v1, Definition 2.5; the Bergman fan is
 among Definitions 2.5–2.8 there.
 The maximum-weight-base predicate and optimality criteria are supplied by
-`Matroid.IsMaxWeightBase`.
+{name}`Matroid.IsMaxWeightBase`.
 -/
 
 public section
@@ -49,7 +52,7 @@ section Initial
 
 variable [AddCommMonoid R] [LinearOrder R] [IsOrderedCancelAddMonoid R]
 
-/-- The maximum-weight initial matroid on the same ground set as `M`. In particular,
+/-- The maximum-weight initial matroid on the same ground set as {lean}`M`. In particular,
 elements that belong to no maximizing base remain in the ground set as loops. -/
 noncomputable def initial (M : Matroid α) [M.Finite] (w : α → R) : Matroid α :=
   Matroid.ofIsBaseOfFinite M.ground_finite (M.IsMaxWeightBase w)
@@ -123,8 +126,9 @@ theorem IsLoop.initial (he : M.IsLoop e) (w : α → R) : (M.initial w).IsLoop e
 @[simp] theorem initial_zero (M : Matroid α) [M.Finite] : M.initial (0 : α → R) = M :=
   initial_const M 0
 
-/-- The initial matroid at `w` depends only on the order that `w` induces on the ground set; the
-weight `v` may take values in another linearly ordered cancellative commutative monoid. -/
+/-- The initial matroid at {lean}`w` depends only on the order that {lean}`w` induces on the ground
+set; the weight {lean}`v` may take values in another linearly ordered cancellative commutative
+monoid. -/
 theorem initial_congr {S : Type*} [AddCommMonoid S] [LinearOrder S] [IsOrderedCancelAddMonoid S]
     {v : α → S} (h : ∀ ⦃e⦄, e ∈ M.E → ∀ ⦃f⦄, f ∈ M.E → (w e ≤ w f ↔ v e ≤ v f)) :
     M.initial w = M.initial v :=
@@ -132,14 +136,15 @@ theorem initial_congr {S : Type*} [AddCommMonoid S] [LinearOrder S] [IsOrderedCa
     rw [initial_isBase_iff, initial_isBase_iff, isMaxWeightBase_congr h]
 
 /-- Taking the initial matroid at the same weight twice does nothing: all bases of
-`M.initial w` have the same weight. -/
+{lean}`M.initial w` have the same weight. -/
 @[simp] theorem initial_initial : (M.initial w).initial w = M.initial w :=
   ext_isBase (by simp) fun B _ ↦ by
     refine ⟨fun hB ↦ (initial_isBase_iff.1 hB).isBase, fun hB ↦ ⟨hB, fun B' hB' ↦ ?_⟩⟩
     exact ((initial_isBase_iff.1 hB').finsum_eq (initial_isBase_iff.1 hB)).le
 
-/-- An element `e` is a nonloop of the initial matroid `M.initial w` if and only if it lies in the
-ground set and is not spanned in `M` by the elements of weight greater than `w e`. -/
+/-- An element {lean}`e` is a nonloop of the initial matroid {lean}`M.initial w` if and only if it
+lies in the ground set and is not spanned in {lean}`M` by the elements of weight greater than
+{lean}`w e`. -/
 theorem initial_isNonloop_iff :
     (M.initial w).IsNonloop e ↔ e ∈ M.E ∧ e ∉ M.closure {x | w e < w x} := by
   refine ⟨fun he ↦ ⟨by simpa using he.mem_ground, fun hcl ↦ ?_⟩, fun ⟨heE, hcl⟩ ↦ ?_⟩
@@ -168,16 +173,16 @@ theorem initial_isNonloop_iff :
     (le_antisymm (hB.le_of_isBase_exchange heB hfB hB') hfw)
   exact (initial_isBase_iff.2 hmax).indep.isNonloop_of_mem (mem_insert _ _)
 
-/-- The initial matroid `M.initial w` is loopless if and only if no element of `M.E` is spanned
-by the elements of greater weight. -/
+/-- The initial matroid {lean}`M.initial w` is loopless if and only if no element of {lean}`M.E` is
+spanned by the elements of greater weight. -/
 theorem initial_loopless_iff :
     (M.initial w).Loopless ↔ ∀ e ∈ M.E, e ∉ M.closure {x | w e < w x} := by
   rw [loopless_iff_forall_isNonloop, initial_ground]
   exact forall₂_congr fun e he ↦ by rw [initial_isNonloop_iff, and_iff_right he]
 
-/-- The initial matroid `M.initial w` is loopless if and only if, for every upper set `U` of
-weights, the elements of `M.E` with weight in `U` form a flat of `M`. Taking `U = ∅` shows
-that `M` is then loopless. -/
+/-- The initial matroid {lean}`M.initial w` is loopless if and only if, for every upper set $`U` of
+weights, the elements of {lean}`M.E` with weight in $`U` form a flat of {lean}`M`. Taking
+$`U = \emptyset` shows that {lean}`M` is then loopless. -/
 theorem initial_loopless_iff_forall_isFlat :
     (M.initial w).Loopless ↔ ∀ U : Set R, IsUpperSet U → M.IsFlat (M.E ∩ w ⁻¹' U) := by
   rw [initial_loopless_iff]
@@ -199,8 +204,8 @@ section BergmanFan
 
 variable (R) [AddCommMonoid R] [LinearOrder R] [IsOrderedCancelAddMonoid R]
 
-/-- The Bergman fan of a matroid `M`: the weights `w : α → R` whose initial matroid `M_w` is
-loopless. -/
+/-- The Bergman fan of a matroid {lean}`M`: the weights $`w : \alpha \to R` whose initial matroid
+$`M_w` is loopless. -/
 def bergmanFan (M : Matroid α) [M.Finite] : Set (α → R) :=
   {w | (M.initial w).Loopless}
 

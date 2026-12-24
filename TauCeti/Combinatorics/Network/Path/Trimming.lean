@@ -6,16 +6,19 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Combinatorics.Network.Walk
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Trimming directed walks between terminal sets
 
-A directed walk whose source lies in `A` and whose target lies in `B` contains a contiguous
-segment from its last vertex in `A` to the first vertex in `B` at or after it, whose internal
+A directed walk whose source lies in $`A` and whose target lies in $`B` contains a contiguous
+segment from its last vertex in $`A` to the first vertex in $`B` at or after it, whose internal
 vertices avoid both terminal sets. This file packages that extraction as the operation
-`TauCeti.ArrowWalk.trimToSets`. The trimmed walk visits only vertices and traverses only arrows of
-the original walk, so trimming preserves vertex-disjoint and arrow-disjoint families, and it
-trims a path to a path.
+{forward}`TauCeti.ArrowWalk.trimToSets`. The trimmed walk visits only vertices and traverses only
+arrows of the original walk, so trimming preserves vertex-disjoint and arrow-disjoint families, and
+it trims a path to a path.
 
 The operation permits a walk of length zero when the terminal sets overlap. This is the convention
 needed when auxiliary source and sink constructions reduce set-to-set path problems to problems
@@ -23,37 +26,38 @@ with two distinguished terminals.
 
 ## Main definitions
 
-* `TauCeti.ArrowWalk.trimToSets`: trim a directed walk to a walk between two terminal sets.
-* `TauCeti.ArrowWalk.trimToSetsSource` and `TauCeti.ArrowWalk.trimToSetsTarget`: the endpoints of
-  the trimmed walk.
+* {forward}`TauCeti.ArrowWalk.trimToSets`: trim a directed walk to a walk between two terminal sets.
+* {forward}`TauCeti.ArrowWalk.trimToSetsSource` and {forward}`TauCeti.ArrowWalk.trimToSetsTarget`:
+  the endpoints of the trimmed walk.
 
 ## Main results
 
-* `TauCeti.ArrowWalk.exists_eq_comp_trimToSets_comp`: the trimmed walk is a contiguous segment of
-  the original walk, beginning at its last vertex in `A`.
-* `TauCeti.ArrowWalk.notMem_of_mem_dropLast_vertices_trimToSets`: the trimmed walk ends at the
-  first vertex in `B` at or after its source.
-* `TauCeti.ArrowWalk.notMem_of_mem_tail_vertices_trimToSets`: the trimmed walk contains no vertex
-  of `A` after its source.
-* `TauCeti.ArrowWalk.IsPath.trimToSets`: trimming a path produces a path.
-* `TauCeti.ArrowWalk.vertices_trimToSets_subset` and
-  `TauCeti.ArrowWalk.arrows_trimToSets_subset`: trimming introduces no vertices or arrows.
-* `TauCeti.ArrowWalk.notMem_and_notMem_of_mem_vertices_trimToSets`: internal vertices of the
-  trimmed walk lie in neither terminal set.
-* `TauCeti.ArrowWalk.length_trimToSets_eq_zero_iff` and
-  `TauCeti.ArrowWalk.trimToSetsSource_eq_trimToSetsTarget_iff_trimToSetsSource_mem`: the trimmed
-  walk has length zero exactly when its source already belongs to both terminal sets.
-* `TauCeti.ArrowWalk.trimToSets_heq_of_eq_comp_comp`: the trimmed walk is the unique such
+* {forward}`TauCeti.ArrowWalk.exists_eq_comp_trimToSets_comp`: the trimmed walk is a contiguous
+  segment of the original walk, beginning at its last vertex in $`A`.
+* {forward}`TauCeti.ArrowWalk.notMem_of_mem_dropLast_vertices_trimToSets`: the trimmed walk ends at
+  the first vertex in $`B` at or after its source.
+* {forward}`TauCeti.ArrowWalk.notMem_of_mem_tail_vertices_trimToSets`: the trimmed walk contains no
+  vertex of $`A` after its source.
+* {forward}`TauCeti.ArrowWalk.IsPath.trimToSets`: trimming a path produces a path.
+* {forward}`TauCeti.ArrowWalk.vertices_trimToSets_subset` and
+  {forward}`TauCeti.ArrowWalk.arrows_trimToSets_subset`: trimming introduces no vertices or arrows.
+* {forward}`TauCeti.ArrowWalk.notMem_and_notMem_of_mem_vertices_trimToSets`: internal vertices of
+  the trimmed walk lie in neither terminal set.
+* {forward}`TauCeti.ArrowWalk.length_trimToSets_eq_zero_iff` and
+  {forward}`TauCeti.ArrowWalk.trimToSetsSource_eq_trimToSetsTarget_iff_trimToSetsSource_mem`: the
+  trimmed walk has length zero exactly when its source already belongs to both terminal sets.
+* {forward}`TauCeti.ArrowWalk.trimToSets_heq_of_eq_comp_comp`: the trimmed walk is the unique such
   segment, so any segment with these properties identifies it.
-* `TauCeti.ArrowWalk.trimToSets_heq_of_forall_notMem`: trimming leaves a walk unchanged when no
-  vertex after its first lies in `A` and no vertex before its last lies in `B`; in particular,
-  trimming is idempotent.
-* `TauCeti.ArrowWalk.pairwise_disjoint_vertices_trimToSets` and
-  `TauCeti.ArrowWalk.pairwise_disjoint_arrows_trimToSets`: trimming preserves disjoint families.
+* {forward}`TauCeti.ArrowWalk.trimToSets_heq_of_forall_notMem`: trimming leaves a walk unchanged
+  when no vertex after its first lies in $`A` and no vertex before its last lies in $`B`; in
+  particular, trimming is idempotent.
+* {forward}`TauCeti.ArrowWalk.pairwise_disjoint_vertices_trimToSets` and
+  {forward}`TauCeti.ArrowWalk.pairwise_disjoint_arrows_trimToSets`: trimming preserves disjoint
+  families.
 
 ## References
 
-* A. Schrijver, *Combinatorial Optimization: Polyhedra and Efficiency*, Springer, 2003,
+* A. Schrijver, _Combinatorial Optimization: Polyhedra and Efficiency_, Springer, 2003,
   Chapter 9.
 -/
 
@@ -78,35 +82,37 @@ private noncomputable def trimToSetsData (p : ArrowWalk Q s t) (hs : s ∈ A) (h
       p.exists_eq_comp_comp_forall_notMem hs ht
     exact ⟨⟨⟨a, b, q⟩, ha, hb, ⟨before, after, hfactor, hA⟩, hB⟩⟩
 
-/-- The source of the walk obtained by trimming `p` between the terminal sets `A` and `B`. -/
+/-- The source of the walk obtained by trimming {lean}`p` between the terminal sets {lean}`A` and
+{lean}`B`. -/
 noncomputable def trimToSetsSource (p : ArrowWalk Q s t) (hs : s ∈ A) (ht : t ∈ B) : V :=
   (trimToSetsData p hs ht).val.1
 
-/-- The target of the walk obtained by trimming `p` between the terminal sets `A` and `B`. -/
+/-- The target of the walk obtained by trimming {lean}`p` between the terminal sets {lean}`A` and
+{lean}`B`. -/
 noncomputable def trimToSetsTarget (p : ArrowWalk Q s t) (hs : s ∈ A) (ht : t ∈ B) : V :=
   (trimToSetsData p hs ht).val.2.1
 
-/-- Trim a directed walk from a vertex of `A` to a vertex of `B` to its segment from its last
-vertex in `A` to the first vertex in `B` at or after it. The internal vertices of the result lie
-in neither terminal set. -/
+/-- Trim a directed walk from a vertex of {lean}`A` to a vertex of {lean}`B` to its segment from its
+last vertex in {lean}`A` to the first vertex in {lean}`B` at or after it. The internal vertices of
+the result lie in neither terminal set. -/
 noncomputable def trimToSets (p : ArrowWalk Q s t) (hs : s ∈ A) (ht : t ∈ B) :
     ArrowWalk Q (p.trimToSetsSource hs ht) (p.trimToSetsTarget hs ht) :=
   (trimToSetsData p hs ht).val.2.2
 
-/-- The source of a walk trimmed between `A` and `B` belongs to `A`. -/
+/-- The source of a walk trimmed between {lean}`A` and {lean}`B` belongs to {lean}`A`. -/
 @[simp]
 theorem trimToSetsSource_mem (p : ArrowWalk Q s t) (hs : s ∈ A) (ht : t ∈ B) :
     p.trimToSetsSource hs ht ∈ A :=
   (trimToSetsData p hs ht).property.1
 
-/-- The target of a walk trimmed between `A` and `B` belongs to `B`. -/
+/-- The target of a walk trimmed between {lean}`A` and {lean}`B` belongs to {lean}`B`. -/
 @[simp]
 theorem trimToSetsTarget_mem (p : ArrowWalk Q s t) (hs : s ∈ A) (ht : t ∈ B) :
     p.trimToSetsTarget hs ht ∈ B :=
   (trimToSetsData p hs ht).property.2.1
 
 /-- A trimmed walk is a contiguous segment of the original walk, beginning at its last vertex in
-`A`. -/
+{lean}`A`. -/
 theorem exists_eq_comp_trimToSets_comp (p : ArrowWalk Q s t) (hs : s ∈ A) (ht : t ∈ B) :
     ∃ (before : ArrowWalk Q s (p.trimToSetsSource hs ht))
       (after : ArrowWalk Q (p.trimToSetsTarget hs ht) t),
@@ -114,12 +120,13 @@ theorem exists_eq_comp_trimToSets_comp (p : ArrowWalk Q s t) (hs : s ∈ A) (ht 
         ∀ z ∈ ((p.trimToSets hs ht).comp after).vertices.tail, z ∉ A :=
   (trimToSetsData p hs ht).property.2.2.1
 
-/-- A walk trimmed between `A` and `B` ends at its first vertex in `B`. -/
+/-- A walk trimmed between {lean}`A` and {lean}`B` ends at its first vertex in {lean}`B`. -/
 theorem notMem_of_mem_dropLast_vertices_trimToSets (p : ArrowWalk Q s t) (hs : s ∈ A)
     (ht : t ∈ B) {z : V} (hz : z ∈ (p.trimToSets hs ht).vertices.dropLast) : z ∉ B :=
   (trimToSetsData p hs ht).property.2.2.2 z hz
 
-/-- A walk trimmed between `A` and `B` contains no vertex of `A` after its source. -/
+/-- A walk trimmed between {lean}`A` and {lean}`B` contains no vertex of {lean}`A` after its source.
+-/
 theorem notMem_of_mem_tail_vertices_trimToSets (p : ArrowWalk Q s t) (hs : s ∈ A)
     (ht : t ∈ B) {z : V} (hz : z ∈ (p.trimToSets hs ht).vertices.tail) : z ∉ A :=
   let ⟨_, after, _, hA⟩ := p.exists_eq_comp_trimToSets_comp hs ht
@@ -161,21 +168,23 @@ theorem trimToSetsTarget_mem_vertices (p : ArrowWalk Q s t) (hs : s ∈ A) (ht :
     p.trimToSetsTarget hs ht ∈ p.vertices :=
   p.vertices_trimToSets_subset hs ht (@Quiver.Path.end_mem_vertices V ⟨Q⟩ _ _ _)
 
-/-- Apart from its source, a walk trimmed between `A` and `B` contains no vertex of `A`. -/
+/-- Apart from its source, a walk trimmed between {lean}`A` and {lean}`B` contains no vertex of
+{lean}`A`. -/
 theorem notMem_of_mem_vertices_trimToSets_of_ne_trimToSetsSource (p : ArrowWalk Q s t)
     (hs : s ∈ A) (ht : t ∈ B) {z : V} (hz : z ∈ (p.trimToSets hs ht).vertices)
     (hza : z ≠ p.trimToSetsSource hs ht) : z ∉ A :=
   let ⟨_, after, _, hA⟩ := p.exists_eq_comp_trimToSets_comp hs ht
   hA z (tail_vertices_subset_tail_vertices_comp _ after (mem_tail_vertices_of_ne hz hza))
 
-/-- Apart from its target, a walk trimmed between `A` and `B` contains no vertex of `B`. -/
+/-- Apart from its target, a walk trimmed between {lean}`A` and {lean}`B` contains no vertex of
+{lean}`B`. -/
 theorem notMem_of_mem_vertices_trimToSets_of_ne_trimToSetsTarget (p : ArrowWalk Q s t)
     (hs : s ∈ A) (ht : t ∈ B) {z : V} (hz : z ∈ (p.trimToSets hs ht).vertices)
     (hzb : z ≠ p.trimToSetsTarget hs ht) : z ∉ B :=
   p.notMem_of_mem_dropLast_vertices_trimToSets hs ht (mem_dropLast_vertices_of_ne hz hzb)
 
-/-- Every non-endpoint vertex of a walk trimmed between `A` and `B` lies in neither terminal
-set. -/
+/-- Every non-endpoint vertex of a walk trimmed between {lean}`A` and {lean}`B` lies in neither
+terminal set. -/
 theorem notMem_and_notMem_of_mem_vertices_trimToSets (p : ArrowWalk Q s t) (hs : s ∈ A)
     (ht : t ∈ B) {z : V} (hz : z ∈ (p.trimToSets hs ht).vertices)
     (hza : z ≠ p.trimToSetsSource hs ht) (hzb : z ≠ p.trimToSetsTarget hs ht) :
@@ -224,7 +233,7 @@ private theorem trimToSets_spec_of_eq_comp_comp {a b : V} {p : ArrowWalk Q s t}
   ⟨ha', hb', hq⟩
 
 /-- The source of a trimmed walk is the vertex at which the walk splits at its last vertex in
-`A`. -/
+{lean}`A`. -/
 theorem trimToSetsSource_eq_of_eq_comp {a : V} {p : ArrowWalk Q s t} (hs : s ∈ A) (ht : t ∈ B)
     {before : ArrowWalk Q s a} {rest : ArrowWalk Q a t} (h : p = before.comp rest) (ha : a ∈ A)
     (hA : ∀ z ∈ rest.vertices.tail, z ∉ A) : p.trimToSetsSource hs ht = a :=
@@ -233,7 +242,7 @@ theorem trimToSetsSource_eq_of_eq_comp {a : V} {p : ArrowWalk Q s t} (hs : s ∈
     (h'.symm.trans h)).1
 
 /-- The target of a trimmed walk is the end of any segment of the walk that begins at its last
-vertex in `A` and ends at the first vertex in `B` at or after it. -/
+vertex in {lean}`A` and ends at the first vertex in {lean}`B` at or after it. -/
 theorem trimToSetsTarget_eq_of_eq_comp_comp {a b : V} {p : ArrowWalk Q s t} (hs : s ∈ A)
     (ht : t ∈ B) {before : ArrowWalk Q s a} {q : ArrowWalk Q a b} {after : ArrowWalk Q b t}
     (h : p = before.comp (q.comp after)) (ha : a ∈ A) (hb : b ∈ B)
@@ -241,8 +250,8 @@ theorem trimToSetsTarget_eq_of_eq_comp_comp {a b : V} {p : ArrowWalk Q s t} (hs 
     p.trimToSetsTarget hs ht = b :=
   (trimToSets_spec_of_eq_comp_comp hs ht h ha hb hA hB).2.1
 
-/-- A trimmed walk is any segment of the walk that begins at its last vertex in `A` and ends at
-the first vertex in `B` at or after it. -/
+/-- A trimmed walk is any segment of the walk that begins at its last vertex in {lean}`A` and ends
+at the first vertex in {lean}`B` at or after it. -/
 theorem trimToSets_heq_of_eq_comp_comp {a b : V} {p : ArrowWalk Q s t} (hs : s ∈ A)
     (ht : t ∈ B) {before : ArrowWalk Q s a} {q : ArrowWalk Q a b} {after : ArrowWalk Q b t}
     (h : p = before.comp (q.comp after)) (ha : a ∈ A) (hb : b ∈ B)
@@ -250,12 +259,12 @@ theorem trimToSets_heq_of_eq_comp_comp {a b : V} {p : ArrowWalk Q s t} (hs : s �
     HEq (p.trimToSets hs ht) q :=
   (trimToSets_spec_of_eq_comp_comp hs ht h ha hb hA hB).2.2
 
-/-- Trimming keeps the source of a walk none of whose vertices after the first lies in `A`. -/
+/-- Trimming keeps the source of a walk none of whose vertices after the first lies in {lean}`A`. -/
 theorem trimToSetsSource_eq_of_forall_tail_vertices_notMem {p : ArrowWalk Q s t} (hs : s ∈ A)
     (ht : t ∈ B) (hA : ∀ z ∈ p.vertices.tail, z ∉ A) : p.trimToSetsSource hs ht = s :=
   trimToSetsSource_eq_of_eq_comp hs ht (@Quiver.Path.nil_comp V ⟨Q⟩ _ _ p).symm hs hA
 
-/-- Trimming keeps the target of a walk none of whose vertices before the last lies in `B`. -/
+/-- Trimming keeps the target of a walk none of whose vertices before the last lies in {lean}`B`. -/
 theorem trimToSetsTarget_eq_of_forall_dropLast_vertices_notMem {p : ArrowWalk Q s t}
     (hs : s ∈ A) (ht : t ∈ B) (hB : ∀ z ∈ p.vertices.dropLast, z ∉ B) :
     p.trimToSetsTarget hs ht = t := by
@@ -266,8 +275,8 @@ theorem trimToSetsTarget_eq_of_forall_dropLast_vertices_notMem {p : ArrowWalk Q 
   exact hB _ (List.mem_append_right _ (List.mem_append_right _ (start_mem_dropLast_vertices hlen)))
     (p.trimToSetsTarget_mem hs ht)
 
-/-- Trimming leaves unchanged a walk none of whose vertices after the first lies in `A` and none
-of whose vertices before the last lies in `B`. -/
+/-- Trimming leaves unchanged a walk none of whose vertices after the first lies in {lean}`A` and
+none of whose vertices before the last lies in {lean}`B`. -/
 theorem trimToSets_heq_of_forall_notMem {p : ArrowWalk Q s t} (hs : s ∈ A) (ht : t ∈ B)
     (hA : ∀ z ∈ p.vertices.tail, z ∉ A) (hB : ∀ z ∈ p.vertices.dropLast, z ∉ B) :
     HEq (p.trimToSets hs ht) p :=

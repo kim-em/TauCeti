@@ -17,64 +17,78 @@ import Mathlib.Tactic.Linarith
 import TauCeti.Combinatorics.Regularity.Graph.Counting
 import TauCeti.Data.Fintype.BigOperators
 import TauCeti.Order.Partition.Finpartition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coarse induced-count predictions and labelled three-vertex counts
 
-For a graph `J` on `Fin 3` and a finite graph `G`, `J.inducedGraphCount3 G` counts the labelled
-induced copies of `J` in `G`: the injective maps `g : Fin 3 → V` with
-`J.Adj i j ↔ G.Adj (g i) (g j)` for all `i, j`. Nonedges of `J` must go to nonedges of `G`, and
-there is no division by automorphisms of `J`. This is the number of graph embeddings `J ↪g G`.
+For a graph $`J` on {lean}`Fin 3` and a finite graph $`G`,
+{forward_lean (ns := SimpleGraph)}`inducedGraphCount3 J G` (written J.inducedGraphCount3 G) counts
+the labelled induced copies of $`J` in $`G`: the injective maps
+$`g \colon \operatorname{Fin} 3 \to V` with
+$`\operatorname{Adj}_J(i, j) \iff \operatorname{Adj}_G(g(i), g(j))` for all $`i, j`. Nonedges of
+$`J` must go to nonedges of $`G`, and there is no division by automorphisms of $`J`. This is the
+number of graph embeddings $`J \hookrightarrow g G`.
 
-The coarse prediction is defined for every finite linearly ordered vertex type of `J`.
+The coarse prediction is defined for every finite linearly ordered vertex type of $`J`.
 The counting estimates below specialize to three vertices.
 
-Given a partition `P` of the vertices, `J.coarseInducedGraphEstimate G P` predicts this count from
-the edge densities between parts. Each assignment `φ` of the three vertices of `J` to three
-distinct parts contributes the volume `∏ i, #(φ i)` times, for each pair `i < j`, the edge density
-`d(φ i, φ j)` if `J.Adj i j` and the nonedge density `1 - d(φ i, φ j)` otherwise. Assignments with
-a repeated part are not predicted.
+Given a partition $`P` of the vertices,
+{forward_lean (ns := SimpleGraph)}`coarseInducedGraphEstimate J G P` (written
+J.coarseInducedGraphEstimate G P) predicts this count from the edge densities between parts. Each
+assignment $`\varphi` of the three vertices of $`J` to three distinct parts contributes the volume
+$`\prod_i \#(\varphi(i))` times, for each pair $`i < j`, the edge density $`d(\varphi i, \varphi j)`
+if $`\operatorname{Adj}_J(i, j)` and the nonedge density $`1 - d(\varphi i, \varphi j)` otherwise.
+Assignments with a repeated part are not predicted.
 
 The counting lemma for a regular partition compares the two part by part. The actual count splits
 the same way: the induced copies with vertices in three distinct parts are counted separately for
-each assignment, and at most `3 * m * (card V) ^ 2` induced copies meet some part twice when all
-parts have size at most `m`.
+each assignment, and at most $`3 \cdot m \cdot (\operatorname{card} V)^2` induced copies meet some
+part twice when all parts have size at most $`m`.
 
-For a `τ`-uniform equipartition, the coarse prediction counts the induced copies with vertices in
-three distinct parts up to an error of `15 τ (card V) ^ 3`. An assignment whose three pairs of
-parts are `τ`-uniform contributes an error of at most `3 τ` times its volume, by the counting
-lemma for three cells. Each other assignment contributes an error of at most its volume, and
-Mathlib's `Finpartition.IsEquipartition.sum_nonUniforms_lt` bounds the total volume of these by
-`3 * 4 τ (card V) ^ 3`, one term for each of the three pairs that may fail to be uniform.
+For a $`\tau`-uniform equipartition, the coarse prediction counts the induced copies with vertices
+in three distinct parts up to an error of $`15 \tau (\operatorname{card} V)^3`. An assignment whose
+three pairs of parts are $`\tau`-uniform contributes an error of at most $`3 \tau` times its volume,
+by the counting lemma for three cells. Each other assignment contributes an error of at most its
+volume, and Mathlib's {name}`Finpartition.IsEquipartition.sum_nonUniforms_lt` bounds the total
+volume of these by $`3 \cdot 4 \tau (\operatorname{card} V)^3`, one term for each of the three pairs
+that may fail to be uniform.
 
 ## Main definitions
 
-* `SimpleGraph.inducedGraphCount3 J G`: the number of labelled induced copies of `J` in `G`.
-* `SimpleGraph.coarseInducedGraphEstimate J G P`: its prediction from the densities of `P`.
+* {forward}`SimpleGraph.inducedGraphCount3` of $`J` and $`G`: the number of labelled induced copies
+  of $`J` in $`G`.
+* {forward}`SimpleGraph.coarseInducedGraphEstimate` of $`J`, $`G` and $`P`: its prediction from the
+  densities of $`P`.
 
 ## Main results
 
-* `SimpleGraph.inducedGraphCount3_eq_card_embedding`: the count is the number of embeddings
-  `J ↪g G`.
-* `SimpleGraph.inducedGraphCount3_eq_sum`: the count splits along the parts containing the three
-  vertices.
-* `SimpleGraph.sum_card_induced_le_inducedGraphCount3` and
-  `SimpleGraph.inducedGraphCount3_le_sum_card_induced_add`: the induced copies with vertices in
-  three distinct parts account for all but at most `3 * m * (card V) ^ 2` induced copies.
-* `SimpleGraph.abs_sum_card_induced_sub_coarseInducedGraphEstimate_le`: for a `τ`-uniform
-  equipartition, the coarse prediction counts the induced copies with vertices in three distinct
-  parts up to an error of `15 τ (card V) ^ 3`.
-* `SimpleGraph.inducedGraphCount3_le_coarseInducedGraphEstimate_add` and
-  `SimpleGraph.coarseInducedGraphEstimate_sub_le_inducedGraphCount3`: the induced counting lemma
-  for a `τ`-uniform equipartition whose parts have at most `m` vertices.
+* {forward}`SimpleGraph.inducedGraphCount3_eq_card_embedding`: the count is the number of embeddings
+  $`J \hookrightarrow g G`.
+* {forward}`SimpleGraph.inducedGraphCount3_eq_sum`: the count splits along the parts containing the
+  three vertices.
+* {forward}`SimpleGraph.sum_card_induced_le_inducedGraphCount3` and
+  {forward}`SimpleGraph.inducedGraphCount3_le_sum_card_induced_add`: the induced copies with
+  vertices in three distinct parts account for all but at most
+  $`3 \cdot m \cdot (\operatorname{card} V)^2` induced copies.
+* {forward}`SimpleGraph.abs_sum_card_induced_sub_coarseInducedGraphEstimate_le`: for a
+  $`\tau`-uniform equipartition, the coarse prediction counts the induced copies with vertices in
+  three distinct parts up to an error of $`15 \tau (\operatorname{card} V)^3`.
+* {forward}`SimpleGraph.inducedGraphCount3_le_coarseInducedGraphEstimate_add` and
+  {forward}`SimpleGraph.coarseInducedGraphEstimate_sub_le_inducedGraphCount3`: the induced counting
+  lemma for a $`\tau`-uniform equipartition whose parts have at most $`m` vertices.
 
 ## References
 
-* Y. Zhao, *Graph Theory and Additive Combinatorics*, Cambridge University Press (2023),
+* Y. Zhao, _Graph Theory and Additive Combinatorics_, Cambridge University Press (2023),
   Chapter 2 (the graph regularity method: the graph counting lemma and strong regularity).
-* A comparable repeated-cell bound, for real weights dominated by the volume of cell triples, is
-  `sum_nontransversal_weight_le` in `RegularityLemmata/Relational/DiagonalGate.lean` of
-  `cameronfreer/regularity-lemmata` at commit `315ef979f55f31cc43cd791302519d9a34cc2dc0`.
+* A comparable repeated-cell bound, for real weights dominated by the volume of cell triples, is the
+  source's bound on nontransversal weights in
+  [RegularityLemmata/Relational/DiagonalGate.lean](https://github.com/cameronfreer/regularity-lemmata/blob/315ef979f55f31cc43cd791302519d9a34cc2dc0/RegularityLemmata/Relational/DiagonalGate.lean)
+  of [cameronfreer/regularity-lemmata](https://github.com/cameronfreer/regularity-lemmata) at commit
+  [315ef979f55f31cc43cd791302519d9a34cc2dc0](https://github.com/cameronfreer/regularity-lemmata/commit/315ef979f55f31cc43cd791302519d9a34cc2dc0).
 -/
 
 public section
@@ -89,11 +103,11 @@ section CoarseEstimate
 variable {ι V : Type*} [Fintype ι] [LinearOrder ι] [Fintype V] [DecidableEq V]
   (J : SimpleGraph ι) [DecidableRel J.Adj] (G : SimpleGraph V) [DecidableRel G.Adj]
 
-/-- The coarse prediction of the labelled induced count of `J` in `G` from a partition `P`
-of the vertices. Each
-assignment `φ` of the vertices of `J` to distinct parts of `P` contributes the volume
-`∏ i, #(φ i)` times, for each pair `i < j`, the edge density `d(φ i, φ j)` if `J.Adj i j` and the
-nonedge density `1 - d(φ i, φ j)` otherwise (`SimpleGraph.patternDensity`). -/
+/-- The coarse prediction of the labelled induced count of {lean}`J` in {lean}`G` from a partition
+{lean}`P` of the vertices. Each assignment $`\varphi` of the vertices of {lean}`J` to distinct parts
+of {lean}`P` contributes the volume $`\prod_i \#(\varphi(i))` times, for each pair $`i < j`, the
+edge density $`d(\varphi i, \varphi j)` if $`\operatorname{Adj}_J(i, j)` and the nonedge density
+$`1 - d(\varphi i, \varphi j)` otherwise ({name}`SimpleGraph.patternDensity`). -/
 noncomputable def coarseInducedGraphEstimate (P : Finpartition (univ : Finset V)) : ℝ :=
   ∑ φ : ι → P.parts with Injective φ, (∏ i, (#(φ i : Finset V) : ℝ)) *
     ∏ p : {p : ι × ι // p.1 < p.2}, G.patternDensity (J.Adj p.val.1 p.val.2) (φ p.val.1) (φ p.val.2)
@@ -104,7 +118,7 @@ theorem coarseInducedGraphEstimate_def (P : Finpartition (univ : Finset V)) :
         ∏ p : {p : ι × ι // p.1 < p.2},
           G.patternDensity (J.Adj p.val.1 p.val.2) (φ p.val.1) (φ p.val.2) := (rfl)
 
-/-- The coarse prediction is nonnegative: edge and nonedge densities lie in `[0, 1]`. -/
+/-- The coarse prediction is nonnegative: edge and nonedge densities lie in $`[0, 1]`. -/
 theorem coarseInducedGraphEstimate_nonneg (P : Finpartition (univ : Finset V)) :
     0 ≤ J.coarseInducedGraphEstimate G P := by
   rw [coarseInducedGraphEstimate_def]
@@ -116,17 +130,18 @@ end CoarseEstimate
 variable {V : Type*} [Fintype V] [DecidableEq V] (J : SimpleGraph (Fin 3)) [DecidableRel J.Adj]
   (G : SimpleGraph V) [DecidableRel G.Adj]
 
-/-- The number of labelled induced copies of a graph `J` on `Fin 3` in `G`: the injective maps
-`g : Fin 3 → V` such that `g i` and `g j` are adjacent in `G` exactly when `i` and `j` are adjacent
-in `J`. Nonedges of `J` must go to nonedges of `G`, and there is no division by automorphisms
-of `J`. -/
+/-- The number of labelled induced copies of a graph {lean}`J` on {lean}`Fin 3` in {lean}`G`: the
+injective maps $`g \colon \operatorname{Fin} 3 \to V` such that $`g(i)` and $`g(j)` are adjacent in
+{lean}`G` exactly when $`i` and $`j` are adjacent in {lean}`J`. Nonedges of {lean}`J` must go to
+nonedges of {lean}`G`, and there is no division by automorphisms of {lean}`J`. -/
 def inducedGraphCount3 : ℕ :=
   #{g : Fin 3 → V | Injective g ∧ ∀ i j, J.Adj i j ↔ G.Adj (g i) (g j)}
 
 theorem inducedGraphCount3_def : J.inducedGraphCount3 G =
     #{g : Fin 3 → V | Injective g ∧ ∀ i j, J.Adj i j ↔ G.Adj (g i) (g j)} := (rfl)
 
-/-- The labelled induced copies of `J` in `G` are the graph embeddings `J ↪g G`. -/
+/-- The labelled induced copies of {lean}`J` in {lean}`G` are the graph embeddings
+$`J \hookrightarrow g G`. -/
 theorem inducedGraphCount3_eq_card_embedding :
     J.inducedGraphCount3 G = Fintype.card (J ↪g G) := by
   rw [inducedGraphCount3_def, ← Fintype.card_subtype]
@@ -136,16 +151,16 @@ theorem inducedGraphCount3_eq_card_embedding :
       left_inv _ := rfl
       right_inv _ := rfl }
 
-/-- Splitting the labelled induced copies of `J` along the parts of `P` containing the images of
-the three vertices. -/
+/-- Splitting the labelled induced copies of {lean}`J` along the parts of {lean}`P` containing the
+images of the three vertices. -/
 theorem inducedGraphCount3_eq_sum (P : Finpartition (univ : Finset V)) :
     J.inducedGraphCount3 G = ∑ φ : Fin 3 → P.parts,
       #{g ∈ Fintype.piFinset (fun i ↦ (φ i : Finset V)) |
         Injective g ∧ ∀ i j, J.Adj i j ↔ G.Adj (g i) (g j)} := by
   rw [P.sum_card_filter_piFinset_parts, Fintype.piFinset_univ, inducedGraphCount3_def]
 
-/-- For an assignment `φ` of the vertices of `J` to distinct parts, the maps `g` with `g i ∈ φ i`
-are automatically injective. -/
+/-- For an assignment {lean}`φ` of the vertices of {lean}`J` to distinct parts, the maps $`g` with
+$`g i \in \varphi i` are automatically injective. -/
 private theorem card_filter_injective_and_eq {P : Finpartition (univ : Finset V)}
     {φ : Fin 3 → P.parts} (hφ : Injective φ) :
     #{g ∈ Fintype.piFinset (fun i ↦ (φ i : Finset V)) |
@@ -154,8 +169,9 @@ private theorem card_filter_injective_and_eq {P : Finpartition (univ : Finset V)
   congrArg card <| filter_congr fun _ hg ↦
     and_iff_right (P.injective_of_mem_piFinset_parts hφ hg)
 
-/-- Summing, over the assignments `φ` of the vertices of `J` to three distinct parts of `P`, the
-induced copies of `J` in the box of `φ` gives at most `J.inducedGraphCount3 G`. -/
+/-- Summing, over the assignments $`\varphi` of the vertices of {lean}`J` to three distinct parts of
+{lean}`P`, the induced copies of {lean}`J` in the box of $`\varphi` gives at most
+{lean}`J.inducedGraphCount3 G`. -/
 theorem sum_card_induced_le_inducedGraphCount3 (P : Finpartition (univ : Finset V)) :
     ∑ φ : Fin 3 → P.parts with Injective φ,
         #{g ∈ Fintype.piFinset (fun i ↦ (φ i : Finset V)) | ∀ i j, J.Adj i j ↔ G.Adj (g i) (g j)} ≤
@@ -164,9 +180,9 @@ theorem sum_card_induced_le_inducedGraphCount3 (P : Finpartition (univ : Finset 
   refine le_of_eq_of_le (sum_congr rfl fun φ hφ ↦ ?_) le_self_add
   exact (card_filter_injective_and_eq J G (mem_filter.1 hφ).2).symm
 
-/-- **Repeated-cell bound.** If every part of `P` has at most `m` vertices, then all but at most
-`3 * m * (card V) ^ 2` labelled induced copies of `J` have their three vertices in three distinct
-parts of `P`. -/
+/-- *Repeated-cell bound.* If every part of {lean}`P` has at most {lean}`m` vertices, then all but
+at most $`3 \cdot m \cdot (\operatorname{card} V)^2` labelled induced copies of {lean}`J` have their
+three vertices in three distinct parts of {lean}`P`. -/
 theorem inducedGraphCount3_le_sum_card_induced_add (P : Finpartition (univ : Finset V)) {m : ℕ}
     (hm : ∀ A ∈ P.parts, #A ≤ m) :
     J.inducedGraphCount3 G ≤ ∑ φ : Fin 3 → P.parts with Injective φ,
@@ -185,16 +201,17 @@ theorem inducedGraphCount3_le_sum_card_induced_add (P : Finpartition (univ : Fin
     _ ≤ 3 * m * Fintype.card V ^ 2 := by
         simpa using P.sum_prod_card_of_not_injective_le_of_card_le (ι := Fin 3) hm
 
-/-- For an assignment `φ` of the vertices of `J` to parts of `P`, the induced copies of `J` in the
-box of `φ` number at most the volume `∏ i, #(φ i)` of the box. -/
+/-- For an assignment {lean}`φ` of the vertices of {lean}`J` to parts of {lean}`P`, the induced
+copies of {lean}`J` in the box of {lean}`φ` number at most the volume $`\prod_i \#(\varphi(i))` of
+the box. -/
 private lemma card_induced_le_prod_card (P : Finpartition (univ : Finset V)) (φ : Fin 3 → P.parts) :
     (#{g ∈ Fintype.piFinset (fun i ↦ (φ i : Finset V)) | ∀ i j, J.Adj i j ↔ G.Adj (g i) (g j)} :
       ℝ) ≤ ∏ i, (#(φ i : Finset V) : ℝ) := by
   rw [← Nat.cast_prod, Nat.cast_le, ← Fintype.card_piFinset]
   exact card_filter_le _ _
 
-/-- In a `τ`-uniform equipartition, at most `4 τ (card V) ^ 2` ordered pairs of vertices lie in a
-pair of parts that is not `τ`-uniform. -/
+/-- In a {lean}`τ`-uniform equipartition, at most $`4 \tau (\operatorname{card} V)^2` ordered pairs
+of vertices lie in a pair of parts that is not {lean}`τ`-uniform. -/
 private lemma sum_sum_nonUniforms_le {Q : Finpartition (univ : Finset V)}
     (hQ : Q.IsEquipartition) {τ : ℝ} (hτ : 0 < τ) (hQG : Q.IsUniform G τ) :
     ∑ x, ∑ y, (if (Q.part x, Q.part y) ∈ Q.nonUniforms G τ then 1 else 0 : ℝ) ≤
@@ -217,11 +234,11 @@ private lemma sum_sum_nonUniforms_le {Q : Finpartition (univ : Finset V)}
     _ ≤ 4 * τ * Fintype.card V ^ 2 := by
         simpa using (hQ.sum_nonUniforms_lt univ_nonempty hτ hQG).le
 
-/-- For an assignment `φ` of the vertices of `J` to three distinct parts of a partition `Q`, the
-number of induced copies of `J` in the box of `φ` differs from its predicted count by at most
-`3 τ` times the volume of the box if the three pairs of parts are `τ`-uniform, and by at most the
-volume otherwise. Either way, the error is at most `3 τ` times the volume plus the volume once for
-each pair of parts that is not `τ`-uniform. -/
+/-- For an assignment {lean}`φ` of the vertices of {lean}`J` to three distinct parts of a partition
+{lean}`Q`, the number of induced copies of {lean}`J` in the box of {lean}`φ` differs from its
+predicted count by at most $`3 \tau` times the volume of the box if the three pairs of parts are
+{lean}`τ`-uniform, and by at most the volume otherwise. Either way, the error is at most $`3 \tau`
+times the volume plus the volume once for each pair of parts that is not {lean}`τ`-uniform. -/
 private lemma abs_card_induced_sub_le {Q : Finpartition (univ : Finset V)} {τ : ℝ} (hτ : 0 ≤ τ)
     {φ : Fin 3 → Q.parts} (hφ : Injective φ) :
     |(#{g ∈ Fintype.piFinset (fun i ↦ (φ i : Finset V)) |
@@ -264,8 +281,9 @@ private lemma abs_card_induced_sub_le {Q : Finpartition (univ : Finset V)} {τ :
   rw [abs_le]
   constructor <;> linarith [mul_nonneg hvol₀ hpred₀]
 
-/-- For a pair `p` of coordinates and a `τ`-uniform equipartition `Q`, the assignments sending `p`
-to a pair of parts that is not `τ`-uniform have total volume at most `4 τ (card V) ^ 3`. -/
+/-- For a pair {lean}`p` of coordinates and a {lean}`τ`-uniform equipartition {lean}`Q`, the
+assignments sending {lean}`p` to a pair of parts that is not {lean}`τ`-uniform have total volume at
+most $`4 \tau (\operatorname{card} V)^3`. -/
 private lemma sum_prod_card_nonUniforms_le {Q : Finpartition (univ : Finset V)}
     (hQ : Q.IsEquipartition) {τ : ℝ} (hτ : 0 < τ) (hQG : Q.IsUniform G τ)
     (p : {p : Fin 3 × Fin 3 // p.1 < p.2}) :
@@ -294,10 +312,11 @@ private lemma sum_prod_card_nonUniforms_le {Q : Finpartition (univ : Finset V)}
         exact sum_sum_nonUniforms_le G hQ hτ hQG
     _ = 4 * τ * Fintype.card V ^ 3 := by ring
 
-/-- **Induced counting lemma for a uniform equipartition, transversal part.** If `Q` is a
-`τ`-uniform equipartition with `τ > 0`, then summing, over the assignments `φ` of the vertices of
-`J` to three distinct parts of `Q`, the induced copies of `J` in the box of `φ` gives the coarse
-prediction `J.coarseInducedGraphEstimate G Q` up to an error of at most `15 τ (card V) ^ 3`. -/
+/-- *Induced counting lemma for a uniform equipartition, transversal part.* If {lean}`Q` is a
+{lean}`τ`-uniform equipartition with $`\tau > 0`, then summing, over the assignments $`\varphi` of
+the vertices of {lean}`J` to three distinct parts of {lean}`Q`, the induced copies of {lean}`J` in
+the box of $`\varphi` gives the coarse prediction {lean}`J.coarseInducedGraphEstimate G Q` up to an
+error of at most $`15 \tau (\operatorname{card} V)^3`. -/
 theorem abs_sum_card_induced_sub_coarseInducedGraphEstimate_le
     {Q : Finpartition (univ : Finset V)} (hQ : Q.IsEquipartition) {τ : ℝ} (hτ : 0 < τ)
     (hQG : Q.IsUniform G τ) :
@@ -329,9 +348,10 @@ theorem abs_sum_card_induced_sub_coarseInducedGraphEstimate_le
   rw [sum_add_distrib, ← mul_sum, hvol]
   linarith
 
-/-- **Induced counting lemma for a uniform equipartition, upper bound.** If `Q` is a `τ`-uniform
-equipartition with `τ > 0` whose parts have at most `m` vertices, then `J.inducedGraphCount3 G`
-exceeds the coarse prediction from `Q` by at most `15 τ (card V) ^ 3 + 3 m (card V) ^ 2`. -/
+/-- *Induced counting lemma for a uniform equipartition, upper bound.* If {lean}`Q` is a
+{lean}`τ`-uniform equipartition with $`\tau > 0` whose parts have at most {lean}`m` vertices, then
+{lean}`J.inducedGraphCount3 G` exceeds the coarse prediction from {lean}`Q` by at most
+$`15 \tau (\operatorname{card} V)^3 + 3 m (\operatorname{card} V)^2`. -/
 theorem inducedGraphCount3_le_coarseInducedGraphEstimate_add
     {Q : Finpartition (univ : Finset V)} (hQ : Q.IsEquipartition) {τ : ℝ} (hτ : 0 < τ)
     (hQG : Q.IsUniform G τ) {m : ℕ} (hm : ∀ A ∈ Q.parts, #A ≤ m) :
@@ -343,9 +363,9 @@ theorem inducedGraphCount3_le_coarseInducedGraphEstimate_add
   push_cast at h₁
   linarith
 
-/-- **Induced counting lemma for a uniform equipartition, lower bound.** If `Q` is a `τ`-uniform
-equipartition with `τ > 0`, then `J.inducedGraphCount3 G` falls short of the coarse prediction
-from `Q` by at most `15 τ (card V) ^ 3`. -/
+/-- *Induced counting lemma for a uniform equipartition, lower bound.* If {lean}`Q` is a
+{lean}`τ`-uniform equipartition with $`\tau > 0`, then {lean}`J.inducedGraphCount3 G` falls short of
+the coarse prediction from {lean}`Q` by at most $`15 \tau (\operatorname{card} V)^3`. -/
 theorem coarseInducedGraphEstimate_sub_le_inducedGraphCount3
     {Q : Finpartition (univ : Finset V)} (hQ : Q.IsEquipartition) {τ : ℝ} (hτ : 0 < τ)
     (hQG : Q.IsUniform G τ) :

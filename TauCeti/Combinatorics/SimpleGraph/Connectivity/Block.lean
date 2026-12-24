@@ -11,6 +11,9 @@ public import TauCeti.Combinatorics.SimpleGraph.Connectivity.CutVertex
 public import TauCeti.Combinatorics.SimpleGraph.Connectivity.VertexConnectivity
 
 import TauCeti.Combinatorics.Graph.Connectivity.Walk.Maps
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Blocks of simple graphs
@@ -25,19 +28,19 @@ vertex, and both ends of every edge, lie in some block. Distinct blocks meet in 
 so the block containing the endpoints of an edge is unique.
 
 Combining maximality of blocks with the ear lemma
-`SimpleGraph.Walk.IsPath.not_isCutVertex_induce_union_support` shows that a common vertex of two
-distinct blocks lies on every walk from one block to the other
-(`SimpleGraph.IsBlock.mem_support_of_ne`), so it is a cut vertex.
-Conversely, a cut vertex lies in two distinct blocks, giving
-`SimpleGraph.isCutVertex_iff_exists_isBlock_ne`; a vertex that is not a cut vertex lies in exactly
-one block. These are the incidences of the block--cut forest.
+{name}`SimpleGraph.Walk.IsPath.not_isCutVertex_induce_union_support` shows that a common vertex of
+two distinct blocks lies on every walk from one block to the other
+({forward}`SimpleGraph.IsBlock.mem_support_of_ne`), so it is a cut vertex. Conversely, a cut vertex
+lies in two distinct blocks, giving {forward}`SimpleGraph.isCutVertex_iff_exists_isBlock_ne`; a
+vertex that is not a cut vertex lies in exactly one block. These are the incidences of the
+block--cut forest.
 
 For blocks with at least three vertices, the defining condition is equivalent to maximal
 2-vertex-connectivity. This identifies the large blocks with the maximal induced subgraphs that
 are 2-vertex-connected, while retaining bridge blocks and isolated vertices in the general block
 definition.
 
-The definition and the cut-vertex characterization follow R. Diestel, *Graph Theory*, 5th ed.,
+The definition and the cut-vertex characterization follow R. Diestel, _Graph Theory_, 5th ed.,
 Graduate Texts in Mathematics 173, Springer, 2017, Section 3.1, with isolated vertices included as
 singleton blocks.
 -/
@@ -52,7 +55,7 @@ namespace SimpleGraph
 
 variable {V : Type u} {G : SimpleGraph V} {B C : Set V} {u v : V}
 
-/-! ### Blocks -/
+/-! ## Blocks -/
 
 /-- A block of a simple graph is a maximal vertex set inducing a connected graph with no cut
 vertex. In particular, isolated vertices are singleton blocks and bridge edges give two-vertex
@@ -357,8 +360,9 @@ theorem IsBlock.exists_adj_of_ne (hB : G.IsBlock B) (hC : G.IsBlock C) (hBC : B 
     obtain ⟨u, -, hvu⟩ := hC.exists_adj_of_mem_of_ne hvC hcC (Ne.symm hcv)
     exact hiso u hvu
 
-/-- **Blocks are separated by their common vertex.** If `v` lies in two distinct blocks `B` and
-`C`, then every walk from a vertex of `B` to a vertex of `C` passes through `v`. -/
+/-- *Blocks are separated by their common vertex.* If {lean}`v` lies in two distinct blocks
+{lean}`B` and {lean}`C`, then every walk from a vertex of {lean}`B` to a vertex of {lean}`C` passes
+through {lean}`v`. -/
 theorem IsBlock.mem_support_of_ne (hB : G.IsBlock B) (hC : G.IsBlock C) (hBC : B ≠ C)
     (hvB : v ∈ B) (hvC : v ∈ C) {x y : V} (hxB : x ∈ B) (hyC : y ∈ C) (p : G.Walk x y) :
     v ∈ p.support := by
@@ -445,7 +449,7 @@ theorem IsBlock.exists_adj_of_not_isIsolated_mem (hB : G.IsBlock B)
   have hp : ¬p.Nil := Walk.not_nil_of_ne fun h ↦ hdv (congrArg Subtype.val h).symm
   exact ⟨p.snd, p.snd.property, induce_adj.1 (Walk.adj_snd hp)⟩
 
-/-- **Cut vertices and blocks.** A vertex is a cut vertex exactly when it lies
+/-- *Cut vertices and blocks.* A vertex is a cut vertex exactly when it lies
 in two distinct blocks. -/
 theorem isCutVertex_iff_exists_isBlock_ne :
     G.IsCutVertex v ↔ ∃ B C, G.IsBlock B ∧ G.IsBlock C ∧ B ≠ C ∧ v ∈ B ∧ v ∈ C :=

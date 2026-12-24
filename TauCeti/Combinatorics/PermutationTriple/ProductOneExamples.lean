@@ -7,23 +7,26 @@ module
 
 public import TauCeti.RepresentationTheory.CharacterTable.ProductOne
 public import Mathlib.GroupTheory.Perm.Fin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Product-one counts in the symmetric group on three letters
 
-In `S₃` the three-cycles form a conjugacy class of size `2` and the transpositions one of size `3`.
-The two counts below are decided by kernel computation and factor as
-`TauCeti.card_productOneTriples` predicts: `6 = 3 · 2` at a three-cycle and two transpositions, and
-`0 = 3 · 0` at three transpositions, the second factor being the structure constant. On the
-character side the class sizes contribute `2 · 3 · 3 / 6 = 3` and `3 · 3 · 3 / 6`, so the character
-sums are `2` and `0`.
+In $`S_3` the three-cycles form a conjugacy class of size $`2` and the transpositions one of size
+$`3`. The two counts below are decided by kernel computation and factor as
+{name}`TauCeti.card_productOneTriples` predicts: $`6 = 3 \cdot 2` at a three-cycle and two
+transpositions, and $`0 = 3 \cdot 0` at three transpositions, the second factor being the structure
+constant. On the character side the class sizes contribute $`2 \cdot 3 \cdot 3 / 6 = 3` and
+$`3 \cdot 3 \cdot 3 / 6`, so the character sums are $`2` and $`0`.
 
 ## Main results
 
-* `TauCeti.card_productOneTriples_threeCycle_transposition` and
-  `TauCeti.card_productOneTriples_transposition`: the product-one counts.
-* `TauCeti.sum_characterTable_threeCycle_transposition` and
-  `TauCeti.sum_characterTable_transposition`: the corresponding character sums.
+* {forward}`TauCeti.card_productOneTriples_threeCycle_transposition` and
+  {forward}`TauCeti.card_productOneTriples_transposition`: the product-one counts.
+* {forward}`TauCeti.sum_characterTable_threeCycle_transposition` and
+  {forward}`TauCeti.sum_characterTable_transposition`: the corresponding character sums.
 -/
 
 public section
@@ -32,17 +35,18 @@ namespace TauCeti
 
 universe u
 
-/-- **A transposition of `Fin 3` factors as a transposition times a three-cycle in two ways.** -/
+/-- *A transposition of {lean}`Fin 3` factors as a transposition times a three-cycle in two ways.*
+-/
 theorem structureConstant_transposition_threeCycle :
     structureConstant (ConjClasses.mk (Equiv.swap (0 : Fin 3) 1)) (ConjClasses.mk (finRotate 3))
       (ConjClasses.mk (Equiv.swap (0 : Fin 3) 1))⁻¹ = 2 := by
   rw [ConjClasses.inv_mk, Equiv.swap_inv, structureConstant_mk_eq_card_filter]
   decide
 
-/-- **Six product-one triples in `S₃` at a three-cycle and two transpositions.** A triple
-`(x, y, z)` with `x` a three-cycle and `y`, `z` transpositions satisfies `z * y * x = 1` exactly
-when `x = y * z`, which is a three-cycle precisely when `y ≠ z`; there are six such ordered
-pairs. -/
+/-- *Six product-one triples in $`S_3` at a three-cycle and two transpositions.* A triple
+$`(x, y, z)` with $`x` a three-cycle and $`y`, $`z` transpositions satisfies
+$`z \cdot y \cdot x = 1` exactly when $`x = y \cdot z`, which is a three-cycle precisely when
+$`y \ne z`; there are six such ordered pairs. -/
 theorem card_productOneTriples_threeCycle_transposition :
     (productOneTriples (ConjClasses.mk (finRotate 3)) (ConjClasses.mk (Equiv.swap (0 : Fin 3) 1))
       (ConjClasses.mk (Equiv.swap (0 : Fin 3) 1))).card = 6 := by
@@ -50,8 +54,8 @@ theorem card_productOneTriples_threeCycle_transposition :
     ConjClasses.card_carrier_mk_eq_card_filter]
   decide
 
-/-- **No product-one triple in `S₃` has all three entries transpositions.** A product of two
-transpositions of `Fin 3` is the identity or a three-cycle, never a transposition. -/
+/-- *No product-one triple in $`S_3` has all three entries transpositions.* A product of two
+transpositions of {lean}`Fin 3` is the identity or a three-cycle, never a transposition. -/
 theorem card_productOneTriples_transposition :
     (productOneTriples (ConjClasses.mk (Equiv.swap (0 : Fin 3) 1))
       (ConjClasses.mk (Equiv.swap (0 : Fin 3) 1))
@@ -60,9 +64,9 @@ theorem card_productOneTriples_transposition :
     structureConstant_mk_eq_card_filter]
   decide
 
-/-- **The character side of the Frobenius formula in `S₃`**, at a three-cycle and two
-transpositions: the sum over the irreducible characters is `2`, the count of six product-one
-triples divided by the class-size factor `2 · 3 · 3 / 6 = 3`. -/
+/-- *The character side of the Frobenius formula in $`S_3`*, at a three-cycle and two
+transpositions: the sum over the irreducible characters is $`2`, the count of six product-one
+triples divided by the class-size factor $`2 \cdot 3 \cdot 3 / 6 = 3`. -/
 theorem sum_characterTable_threeCycle_transposition (k : Type u) [Field k] [IsAlgClosed k]
     [CharZero k] [Invertible (Nat.card (Equiv.Perm (Fin 3)) : k)] :
     ∑ l, characterTable k (Equiv.Perm (Fin 3)) l (ConjClasses.mk (finRotate 3)) *
@@ -88,9 +92,9 @@ theorem sum_characterTable_threeCycle_transposition (k : Type u) [Field k] [IsAl
   rw [← h]
   norm_num
 
-/-- **The character side of the Frobenius formula in `S₃`**, at three transpositions: the sum over
-the irreducible characters is `0`, since there is no product-one triple of transpositions and the
-class-size factor `3 · 3 · 3 / 6` is nonzero. -/
+/-- *The character side of the Frobenius formula in $`S_3`*, at three transpositions: the sum over
+the irreducible characters is $`0`, since there is no product-one triple of transpositions and the
+class-size factor $`3 \cdot 3 \cdot 3 / 6` is nonzero. -/
 theorem sum_characterTable_transposition (k : Type u) [Field k] [IsAlgClosed k] [CharZero k]
     [Invertible (Nat.card (Equiv.Perm (Fin 3)) : k)] :
     ∑ l, characterTable k (Equiv.Perm (Fin 3)) l (ConjClasses.mk (Equiv.swap (0 : Fin 3) 1)) *

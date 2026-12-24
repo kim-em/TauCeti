@@ -7,44 +7,48 @@ module
 
 public import TauCeti.Combinatorics.NoncrossingPartition.Catalan
 import Mathlib.Algebra.BigOperators.Ring.Finset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weighted sums over noncrossing pairings
 
-In a noncrossing pairing of a nonempty finite set `s` of positions in a linear order, the first
-position `m = s.min' hs` is paired with some position `x ∈ s` strictly after `m`, and no arc joins
-an interior position `m < y < x` to a position after `x`. Weighting each two-element part or each
-directed arc `(i, j)` (`i < j`) multiplicatively therefore gives a quadratic recurrence by the
-partner `x` of `m`:
+In a noncrossing pairing of a nonempty finite set $`s` of positions in a linear order, the first
+position $`m = \min s` is paired with some position $`x \in s` strictly after $`m`, and no arc
+joins an interior position $`m < y < x` to a position after $`x`. Weighting each two-element part or
+each directed arc $`(i, j)` ($`i < j`) multiplicatively therefore gives a quadratic recurrence by
+the partner $`x` of $`m`:
 
-`∑_{P ∈ NC₂(s)} ∏_{(i, j) ∈ P} w i j =`
-`  ∑_{x ∈ s, m < x} w m x * (∑_{M ∈ NC₂(s ∩ (m, x))} ∏ M) * (∑_{R ∈ NC₂(s_{>x})} ∏ R)`.
+$`\sum_{P \in \mathrm{NC}_2(s)} \prod_{(i, j) \in P} w(i, j) =`
+$`\quad \sum_{x \in s,\, m < x} w(m, x) \cdot \left(\sum_{M \in \mathrm{NC}_2(s \cap (m, x))} \prod M\right) \cdot \left(\sum_{R \in \mathrm{NC}_2(s_{>x})} \prod R\right)`.
 
 This is the combinatorial recurrence underlying both the Fock-space vacuum Wick formula for sums
 of creation and annihilation operators and the moment formula for semicircular systems, where a
-directed arc `(i, j)` with `i < j` carries a possibly nonsymmetric covariance `w i j`.
+directed arc $`(i, j)` with $`i < j` carries a possibly nonsymmetric covariance $`w(i, j)`.
 
 The recurrence is deduced by applying the general first-block weighted recurrence
-`TauCeti.NoncrossingPartition.sum_mul_prod_eq_sum_mul_sum` twice—first on `s`, then on
-`{y ∈ s | y < x}`—with weights supported on blocks of size two.
+{name}`TauCeti.NoncrossingPartition.sum_mul_prod_eq_sum_mul_sum` twice—first on $`s`, then on
+$`\{y \in s \mid y < x\}`—with weights supported on blocks of size two.
 
 ## Main results
 
-* `TauCeti.NoncrossingPartition.sum_prod_ite_card_eq_two_eq_sum_isPairing` — a multiplicative sum
-  over `NC(s)` whose block weights vanish off blocks of size two reduces to `NC₂(s)`.
-* `TauCeti.NoncrossingPartition.sum_prod_eq_sum_isPairing_prod_orderedPairs` — a multiplicative
-  sum over `NC(s)` whose block weights vanish off size-two blocks and equal `w i j` on `{i, j}`
-  (`i < j`) reduces to the directed-arc sum over `NC₂(s)`.
-* `TauCeti.NoncrossingPartition.sum_isPairing_prod_eq_sum` and
-  `TauCeti.NoncrossingPartition.sum_isPairing_prod_orderedPairs_eq_sum` — the weighted recurrence
-  of noncrossing pairings by the partner of the first position, for block weights and directed-arc
-  weights.
-* `TauCeti.NoncrossingPartition.sum_isPairing_eq_zero` — any sum over `NC₂(s)` vanishes when `#s`
-  is odd.
+* {forward}`TauCeti.NoncrossingPartition.sum_prod_ite_card_eq_two_eq_sum_isPairing` — a
+  multiplicative sum over $`\mathrm{NC}(s)` whose block weights vanish off blocks of size two
+  reduces to $`\mathrm{NC}_2(s)`.
+* {forward}`TauCeti.NoncrossingPartition.sum_prod_eq_sum_isPairing_prod_orderedPairs` — a
+  multiplicative sum over $`\mathrm{NC}(s)` whose block weights vanish off size-two blocks and equal
+  $`w(i, j)` on $`\{i, j\}` ($`i < j`) reduces to the directed-arc sum over $`\mathrm{NC}_2(s)`.
+* {forward}`TauCeti.NoncrossingPartition.sum_isPairing_prod_eq_sum` and
+  {forward}`TauCeti.NoncrossingPartition.sum_isPairing_prod_orderedPairs_eq_sum` — the weighted
+  recurrence of noncrossing pairings by the partner of the first position, for block weights and
+  directed-arc weights.
+* {forward}`TauCeti.NoncrossingPartition.sum_isPairing_eq_zero` — any sum over $`\mathrm{NC}_2(s)`
+  vanishes when $`\# s` is odd.
 
 ## References
 
-* A. Nica, R. Speicher, *Lectures on the Combinatorics of Free Probability*, Lectures 7–9.
+* A. Nica, R. Speicher, _Lectures on the Combinatorics of Free Probability_, Lectures 7–9.
 -/
 
 public section
@@ -55,7 +59,7 @@ namespace TauCeti.NoncrossingPartition
 
 variable {α M : Type*} [LinearOrder α] {s : Finset α}
 
-/-- The empty partition is the unique noncrossing pairing of `∅`. -/
+/-- The empty partition is the unique noncrossing pairing of {lean}`(∅ : Finset α)`. -/
 instance instUniqueIsPairingEmpty :
     Unique {P : NoncrossingPartition (∅ : Finset α) // P.val.IsPairing} where
   default := ⟨⊥, Finpartition.isPairing_iff.2 fun B hB => by simp at hB⟩
@@ -74,7 +78,7 @@ theorem sum_isPairing_eq_zero [AddCommMonoid M] (hs : Odd #s)
   simp
 
 /-- On the empty set, the sum over noncrossing pairings of any empty product of block weights is
-`1`. -/
+$`1`. -/
 theorem sum_isPairing_prod_empty [AddCommMonoid M] [CommMonoid M] (F : Finset α → M) :
     (∑ P : {P : NoncrossingPartition (∅ : Finset α) // P.val.IsPairing},
         ∏ B ∈ P.val.val.parts, F B) = 1 := by
@@ -84,7 +88,7 @@ theorem sum_isPairing_prod_empty [AddCommMonoid M] [CommMonoid M] (F : Finset α
   simp [hbot]
 
 /-- On the empty set, the sum over noncrossing pairings of any empty product of directed-arc
-weights is `1`. -/
+weights is $`1`. -/
 theorem sum_isPairing_prod_orderedPairs_empty [AddCommMonoid M] [CommMonoid M] (w : α → α → M) :
     (∑ P : {P : NoncrossingPartition (∅ : Finset α) // P.val.IsPairing},
         ∏ p ∈ P.val.val.orderedPairs, w p.1 p.2) = 1 := by
@@ -95,8 +99,8 @@ theorem sum_isPairing_prod_orderedPairs_empty [AddCommMonoid M] [CommMonoid M] (
 
 variable [CommSemiring M]
 
-/-- Weighting blocks of size two by `F` and all other blocks by `0`, only the noncrossing pairings
-contribute to the sum over `NC(s)`. -/
+/-- Weighting blocks of size two by {lean}`F` and all other blocks by $`0`, only the noncrossing
+pairings contribute to the sum over $`\mathrm{NC}(s)`. -/
 theorem sum_prod_ite_card_eq_two_eq_sum_isPairing (s : Finset α) (F : Finset α → M) :
     (∑ P : NoncrossingPartition s, ∏ B ∈ P.val.parts, if #B = 2 then F B else 0) =
       ∑ P : {P : NoncrossingPartition s // P.val.IsPairing}, ∏ B ∈ P.val.val.parts, F B := by
@@ -114,9 +118,10 @@ theorem sum_prod_ite_card_eq_two_eq_sum_isPairing (s : Finset α) (F : Finset α
   exact sum_subtype _ (p := fun P : NoncrossingPartition s => P.val.IsPairing)
     (fun _ => by simp) fun P => ∏ B ∈ P.val.parts, F B
 
-/-- If a block weight `κ` on subsets of `s` vanishes on every nonempty block of size other than two
-and agrees with `w i j` on `{i, j}` whenever `i < j`, then the multiplicative sum of `κ` over
-`NC(s)` equals the directed-arc sum of `w` over `NC₂(s)`. -/
+/-- If a block weight {lean}`κ` on subsets of {lean}`s` vanishes on every nonempty block of size
+other than two and agrees with $`w(i, j)` on $`\{i, j\}` whenever $`i < j`, then the multiplicative
+sum of {lean}`κ` over $`\mathrm{NC}(s)` equals the directed-arc sum of {lean}`w` over
+$`\mathrm{NC}_2(s)`. -/
 theorem sum_prod_eq_sum_isPairing_prod_orderedPairs {κ : Finset α → M} (w : α → α → M)
     (hpair : ∀ {i j}, i ∈ s → j ∈ s → i < j → κ {i, j} = w i j)
     (hne : ∀ B ⊆ s, B.Nonempty → #B ≠ 2 → κ B = 0) :
@@ -138,9 +143,9 @@ theorem sum_prod_eq_sum_isPairing_prod_orderedPairs {κ : Finset α → M} (w : 
     hpair (Finpartition.fst_mem_of_mem_orderedPairs hp)
       (Finpartition.snd_mem_of_mem_orderedPairs hp) (Finpartition.lt_of_mem_orderedPairs hp)
 
-/-- Evaluating the first-block recurrence on `{y ∈ s | y < x}` for weights supported on blocks of
-size two leaves only the partner `z = s.min' hs`, since any `m < z < x` puts at least the three
-positions `m`, `z`, `x` in the first block. -/
+/-- Evaluating the first-block recurrence on {lean}`{y ∈ s | y < x}` for weights supported on blocks
+of size two leaves only the partner $`z =` {lean}`s.min' hs`, since any $`m < z < x` puts at least
+the three positions $`m`, $`z`, {lean}`x` in the first block. -/
 private theorem sum_lt_partner_eq (hs : s.Nonempty) {x : α} (hmx : s.min' hs < x)
     (F : Finset α → M) :
     (∑ L : NoncrossingPartition {y ∈ s | y < x},
@@ -196,10 +201,10 @@ private theorem sum_lt_partner_eq (hs : s.Nonempty) {x : α} (hmx : s.min' hs < 
     rw [hzero, zero_mul]
   · exact fun hm => absurd hmt hm
 
-/-- *Weighted recurrence of noncrossing pairings* (block-weight form): summing a multiplicative
-block weight `F` over the noncrossing pairings of a nonempty set `s` decomposes by the partner
-`x > m` of `m = s.min' hs` into `F {m, x}` times the pairing sums strictly between `m` and `x` and
-strictly after `x`. -/
+/-- _Weighted recurrence of noncrossing pairings_ (block-weight form): summing a multiplicative
+block weight {lean}`F` over the noncrossing pairings of a nonempty set {lean}`s` decomposes by the
+partner $`x > m` of $`m = \min s` into $`F(\{m, x\})` times the pairing sums strictly between $`m`
+and $`x` and strictly after $`x`. -/
 theorem sum_isPairing_prod_eq_sum (hs : s.Nonempty) (F : Finset α → M) :
     (∑ P : {P : NoncrossingPartition s // P.val.IsPairing}, ∏ B ∈ P.val.val.parts, F B) =
       ∑ x ∈ s with s.min' hs < x,
@@ -225,9 +230,9 @@ theorem sum_isPairing_prod_eq_sum (hs : s.Nonempty) (F : Finset α → M) :
       simp [F', hpart]
     rw [hzero, zero_mul]
 
-/-- *Weighted recurrence of noncrossing pairings* (directed-arc form): for any two-argument weight
-`w : α → α → M`, the sum over `NC₂(s)` of `∏_{(i, j) ∈ P} w i j` decomposes by the partner `x > m`
-of `m = s.min' hs`. -/
+/-- _Weighted recurrence of noncrossing pairings_ (directed-arc form): for any two-argument weight
+$`w : \alpha \to \alpha \to M`, the sum over $`\mathrm{NC}_2(s)` of $`\prod_{(i, j) \in P} w i j`
+decomposes by the partner $`x > m` of $`m = \min s`. -/
 theorem sum_isPairing_prod_orderedPairs_eq_sum (hs : s.Nonempty) (w : α → α → M) :
     (∑ P : {P : NoncrossingPartition s // P.val.IsPairing},
         ∏ p ∈ P.val.val.orderedPairs, w p.1 p.2) =

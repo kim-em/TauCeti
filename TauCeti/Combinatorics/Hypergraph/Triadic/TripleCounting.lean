@@ -6,39 +6,45 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Combinatorics.Hypergraph.Triadic.InducedCounting
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Counting a single colored triple over a triadic complex
 
-The smallest pattern with a triple constraint is a single triple of a color `c`, the pattern
-`FiniteColored3Pattern.const 3 c` on three vertices. This file works out the induced counting
-lemma `Colored3Graph.abs_inducedCopyCount_sub_expectedInducedCount_le_of_topRegular` for it.
+The smallest pattern with a triple constraint is a single triple of a color $`c`, the pattern
+{forward_lean (ns := TauCeti.Colored3Graph)}`FiniteColored3Pattern.const 3 c` on three vertices.
+This file works out the induced counting lemma
+{name (full := TauCeti.Colored3Graph.abs_inducedCopyCount_sub_expectedInducedCount_le_of_topRegular)}`Colored3Graph.abs_inducedCopyCount_sub_expectedInducedCount_le_of_topRegular`
+for it.
 
-Its labeled induced copies in a coloring `H` are the injective triples of vertices whose
-underlying triple has color `c` (`Colored3Graph.inducedCopyCount_const_three`). A placement of
-the pattern into a triadic complex `C` together with a route over it is the same datum as a
-selected polyad `P` of `C`: three vertex cells and the colors of the three canonical pairs.
-Hence the prediction is a sum over the selected polyads. Each polyad `P` contributes the number
-of injective triples with coordinates in its cells, times the densities of its three pair colors
-over the corresponding pairs of cells, times the relative density of `c` over `P`.
+Its labeled induced copies in a coloring $`H` are the injective triples of vertices whose underlying
+triple has color $`c`
+({name (full := TauCeti.Colored3Graph.inducedCopyCount_const_three)}`Colored3Graph.inducedCopyCount_const_three`).
+A placement of the pattern into a triadic complex $`C` together with a route over it is the same
+datum as a selected polyad $`P` of $`C`: three vertex cells and the colors of the three canonical
+pairs. Hence the prediction is a sum over the selected polyads. Each polyad $`P` contributes the
+number of injective triples with coordinates in its cells, times the densities of its three pair
+colors over the corresponding pairs of cells, times the relative density of $`c` over $`P`.
 
-Over a polyad decomposition, the exact number of injective triples of color `c` is the sum over
-the selected polyads of the support size times the relative density of `c`
-(`Colored3Graph.card_filter_color_eq_sum_card_support_mul_relativeDensity`). For this pattern the
-prediction therefore replaces the support of each polyad by its lower-skeleton estimate (the
-injective triples of its cells times its three pair densities) and keeps the relative densities.
-The counting lemma bounds the total error by `ε |V| ^ 3`.
+Over a polyad decomposition, the exact number of injective triples of color $`c` is the sum over the
+selected polyads of the support size times the relative density of $`c`
+({name (full := TauCeti.Colored3Graph.card_filter_color_eq_sum_card_support_mul_relativeDensity)}`Colored3Graph.card_filter_color_eq_sum_card_support_mul_relativeDensity`).
+For this pattern the prediction therefore replaces the support of each polyad by its lower-skeleton
+estimate (the injective triples of its cells times its three pair densities) and keeps the relative
+densities. The counting lemma bounds the total error by $`\varepsilon |V|^3`.
 
 ## Main results
 
-* `TauCeti.Colored3Graph.expectedInducedCount_const_three`: the prediction for a single colored
-  triple as a sum over the selected polyads.
-* `TauCeti.Colored3Graph.abs_card_filter_color_sub_sum_le_of_topRegular`: the counting lemma
-  for a single colored triple.
+* {forward}`TauCeti.Colored3Graph.expectedInducedCount_const_three`: the prediction for a single
+  colored triple as a sum over the selected polyads.
+* {forward}`TauCeti.Colored3Graph.abs_card_filter_color_sub_sum_le_of_topRegular`: the counting
+  lemma for a single colored triple.
 
 ## References
 
-* V. Rödl and M. Schacht, *Regular partitions of hypergraphs: counting lemmas*,
+* V. Rödl and M. Schacht, _Regular partitions of hypergraphs: counting lemmas_,
   Combin. Probab. Comput. 16 (2007).
 -/
 
@@ -71,7 +77,7 @@ private theorem prod_triple_fin_three {M : Type*} [CommMonoid M]
   rw [show (univ : Finset {t : Fin 3 × Fin 3 × Fin 3 // t.1 < t.2.1 ∧ t.2.1 < t.2.2}) =
       {⟨(0, 1, 2), by decide⟩} by decide, prod_singleton]
 
-/-- The only increasing triple of three pattern vertices is `0 < 1 < 2`. -/
+/-- The only increasing triple of three pattern vertices is $`0 < 1 < 2`. -/
 private theorem eq_zero_one_two {i j l : Fin 3} (hij : i < j) (hjl : j < l) :
     i = 0 ∧ j = 1 ∧ l = 2 := by
   omega
@@ -79,7 +85,7 @@ private theorem eq_zero_one_two {i j l : Fin 3} (hij : i < j) (hjl : j < l) :
 private theorem fin_three_cases (i : Fin 3) : i = 0 ∨ i = 1 ∨ i = 2 := by
   omega
 
-/-- The canonical pairs of three pattern vertices are `(0, 1)`, `(0, 2)` and `(1, 2)`. -/
+/-- The canonical pairs of three pattern vertices are $`(0, 1)`, $`(0, 2)` and $`(1, 2)`. -/
 private theorem pair_fin_three_cases (p : {p : Fin 3 × Fin 3 // p.1 < p.2}) :
     p = ⟨(0, 1), by decide⟩ ∨ p = ⟨(0, 2), by decide⟩ ∨ p = ⟨(1, 2), by decide⟩ := by
   revert p
@@ -140,10 +146,11 @@ namespace Colored3Graph
 
 variable [DecidableEq κ] {H H' : Colored3Graph κ V}
 
-/-- **The prediction for a single colored triple.** The predicted number of induced copies of the
-single triple of color `c` is the sum, over the selected polyads `P` of `C`, of the number of
-injective triples with coordinates in the cells of `P`, times the densities of the three pair
-colors of `P` over the corresponding pairs of cells, times the relative density of `c` over `P`. -/
+/-- *The prediction for a single colored triple.* The predicted number of induced copies of the
+single triple of color {lean}`c` is the sum, over the selected polyads $`P` of {lean}`C`, of the
+number of injective triples with coordinates in the cells of $`P`, times the densities of the three
+pair colors of $`P` over the corresponding pairs of cells, times the relative density of {lean}`c`
+over $`P`. -/
 theorem expectedInducedCount_const_three (H : Colored3Graph κ V) (C : TriadicComplex3 V) (c : κ) :
     H.expectedInducedCount C (FiniteColored3Pattern.const 3 c) =
       ∑ P ∈ C.polyads,
@@ -166,14 +173,15 @@ theorem expectedInducedCount_const_three (H : Colored3Graph κ V) (C : TriadicCo
   -- of its triple is `c`.
   simp [polyadOfRoute, FiniteColored3Pattern.tripleColor_def, mul_assoc]
 
-/-- **Counting a single colored triple.** Let `C` be a polyad decomposition and `0 < ε`, and
-suppose that `H` approximates `H'`, that the lower skeleton of `C` is regular, and that `H'` is
-top-regular over most polyads of `C` at a positive rank, all at the parameters of the induced
-counting lemma for patterns on three vertices, and that the vertex cells of `C` form an
-equipartition into at least `diagonalControl3 3 ε` cells. Then the number of injective triples
-of `H` of color `c` differs by at most `ε |V| ^ 3` from the sum over the selected polyads `P` of
-the injective triples in the cells of `P`, times the three pair densities of `P`, times the
-relative density of `c` in `H'` over `P`. -/
+/-- *Counting a single colored triple.* Let {lean}`C` be a polyad decomposition and
+$`0 < \varepsilon`, and suppose that {lean}`H` approximates {lean}`H'`, that the lower skeleton of
+{lean}`C` is regular, and that {lean}`H'` is top-regular over most polyads of {lean}`C` at a
+positive rank, all at the parameters of the induced counting lemma for patterns on three vertices,
+and that the vertex cells of {lean}`C` form an equipartition into at least
+{lean}`diagonalControl3 3 ε` cells. Then the number of injective triples of {lean}`H` of color
+{lean}`c` differs by at most $`\varepsilon |V|^3` from the sum over the selected polyads $`P` of the
+injective triples in the cells of $`P`, times the three pair densities of $`P`, times the relative
+density of {lean}`c` in {lean}`H'` over $`P`. -/
 theorem abs_card_filter_color_sub_sum_le_of_topRegular (hC : C.IsPolyadDecomposition) {ε : ℝ}
     (hε : 0 < ε) (c : κ) (hedit : H.Approximates3 H' (inducedCountingParameter3 3 ε))
     (hlower : C.skeleton.LowerSkeletonRegular (inducedCountingSchedule3 3 ε))

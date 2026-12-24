@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Combinatorics.Network.Walk
 public import TauCeti.Combinatorics.Quiver.Reachable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Directed cycles and strong connectivity
@@ -16,21 +19,21 @@ relate weak and strong connectivity of an explicit arrow family. An arrow lies o
 exactly when there is a directed walk back from its target to its source. Consequently, a weakly
 connected arrow family is strongly connected exactly when every arrow lies on a directed cycle.
 
-Weak connectivity is expressed through Mathlib's `Quiver.Symmetrify`, so parallel arrows and loops
-retain their identities. The results require no finiteness assumptions.
+Weak connectivity is expressed through Mathlib's {name}`Quiver.Symmetrify`, so parallel arrows and
+loops retain their identities. The results require no finiteness assumptions.
 
 ## Main results
 
-* `TauCeti.ArrowWalk.liesOnCycle_iff_nonempty`: an arrow lies on a directed cycle exactly when its
-  target can reach its source.
-* `TauCeti.isStronglyConnected_iff_isWeaklyConnected_and_forall_liesOnCycle`: the directed bridge
-  criterion.
-* `TauCeti.ArrowWalk.exists_isCycle_two_le_length`: every strongly connected arrow family on at
-  least two vertices contains a directed cycle of length at least `2`.
+* {forward}`TauCeti.ArrowWalk.liesOnCycle_iff_nonempty`: an arrow lies on a directed cycle exactly
+  when its target can reach its source.
+* {forward}`TauCeti.isStronglyConnected_iff_isWeaklyConnected_and_forall_liesOnCycle`: the directed
+  bridge criterion.
+* {forward}`TauCeti.ArrowWalk.exists_isCycle_two_le_length`: every strongly connected arrow family
+  on at least two vertices contains a directed cycle of length at least $`2`.
 
 ## References
 
-* J. Bang-Jensen, G. Gutin, *Digraphs: Theory, Algorithms and Applications*, 2nd ed., Springer,
+* J. Bang-Jensen, G. Gutin, _Digraphs: Theory, Algorithms and Applications_, 2nd ed., Springer,
   2009, Section 5.3.
 -/
 
@@ -97,7 +100,7 @@ theorem nonempty_arrowWalk_of_symmetrify
     · obtain ⟨r⟩ := (ArrowWalk.liesOnCycle_iff_nonempty e).1 (hcycle e)
       exact ⟨q.comp r⟩
 
-/-- **Directed bridge criterion.** An arrow family is strongly connected exactly when it is
+/-- *Directed bridge criterion.* An arrow family is strongly connected exactly when it is
 weakly connected and every arrow lies on a directed cycle. -/
 theorem isStronglyConnected_iff_isWeaklyConnected_and_forall_liesOnCycle :
     @Quiver.IsStronglyConnected V ⟨Q⟩ ↔
@@ -111,7 +114,7 @@ theorem isStronglyConnected_iff_isWeaklyConnected_and_forall_liesOnCycle :
     exact nonempty_arrowWalk_of_symmetrify hcycle (hweak s t)
 
 /-- Every strongly connected arrow family on at least two vertices contains a directed cycle of
-length at least `2`. -/
+length at least $`2`. -/
 theorem ArrowWalk.exists_isCycle_two_le_length [Nontrivial V]
     (hQ : @Quiver.IsStronglyConnected V ⟨Q⟩) :
     ∃ (v : V) (c : ArrowWalk Q v v), c.IsCycle ∧ 2 ≤ c.length := by

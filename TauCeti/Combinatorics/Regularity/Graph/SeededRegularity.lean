@@ -9,45 +9,51 @@ public import Mathlib.Combinatorics.SimpleGraph.Regularity.Lemma
 public import TauCeti.Combinatorics.Regularity.Partition.AlmostRefines
 import TauCeti.Combinatorics.Regularity.Partition.Equitabilise
 import TauCeti.Order.Partition.Finpartition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Szemerédi regularity relative to a seed partition
 
-Mathlib's `szemeredi_regularity` produces a uniform equipartition, but relates it to no prescribed
-partition. Refining its output afterwards does not help, since uniformity is not inherited by
-refinements, and a common refinement with a seed partition is not an equipartition in general.
-This file instead runs the energy-increment induction behind `szemeredi_regularity` from a given
-starting equipartition. Mathlib's `SzemerediRegularity.increment` is a `Finpartition.bind`, so it
-refines its input exactly, and each partition built by the induction refines the start.
+Mathlib's {name}`szemeredi_regularity` produces a uniform equipartition, but relates it to no
+prescribed partition. Refining its output afterwards does not help, since uniformity is not
+inherited by refinements, and a common refinement with a seed partition is not an equipartition in
+general. This file instead runs the energy-increment induction behind {name}`szemeredi_regularity`
+from a given starting equipartition. Mathlib's {name}`SzemerediRegularity.increment` is a
+{name}`Finpartition.bind`, so it refines its input exactly, and each partition built by the
+induction refines the start.
 
-Starting from an equipartition that almost refines a seed `P₀` (provided by
-`Finpartition.IsEquipartition.exists_equipartition_card_eq_almostRefines`), this yields a uniform
-equipartition that still almost refines `P₀`, with a number of parts bounded in terms of `ε` and
-the number of parts of `P₀` only. Starting instead from an exact refinement of an equipartition
-`P` into equally many pieces per part, it yields a uniform equipartition refining `P` exactly.
-Regularity statements that iterate the regularity lemma, such as strong regularity, need this
-control on the relation between successive partitions.
+Starting from an equipartition that almost refines a seed $`P_0` (provided by
+{name}`Finpartition.IsEquipartition.exists_equipartition_card_eq_almostRefines`), this yields a
+uniform equipartition that still almost refines $`P_0`, with a number of parts bounded in terms of
+$`\varepsilon` and the number of parts of $`P_0` only. Starting instead from an exact refinement of
+an equipartition $`P` into equally many pieces per part, it yields a uniform equipartition refining
+$`P` exactly. Regularity statements that iterate the regularity lemma, such as strong regularity,
+need this control on the relation between successive partitions.
 
 ## Main declarations
 
-* `SimpleGraph.szemeredi_regularity_le`: a uniform equipartition refining a given equipartition with
-  enough parts, of size bounded in terms of `ε` and the starting size.
-* `TauCeti.refiningRegularityBound`: the complexity bound for almost-refining regularity.
-* `SimpleGraph.exists_regular_equipartition_almost_refining`: a uniform equipartition almost
-  refining a given equipartition `P₀` up to `ε`, with at most
-  `refiningRegularityBound ε #P₀.parts` parts.
-* `TauCeti.nestedRefinementBound`: the complexity bound for exactly refining regularity.
-* `SimpleGraph.exists_regular_exact_refining_equipartition`: a uniform equipartition refining a
-  given equipartition `P` exactly, with at most `nestedRefinementBound δ #P.parts` parts.
-* `SimpleGraph.exists_regular_almostRefines_le_card`: a uniform equipartition almost refining a
-  given equipartition `P₀` up to `ε`, with at least a requested number of parts.
+* {forward}`SimpleGraph.szemeredi_regularity_le`: a uniform equipartition refining a given
+  equipartition with enough parts, of size bounded in terms of $`\varepsilon` and the starting size.
+* {forward}`TauCeti.refiningRegularityBound`: the complexity bound for almost-refining regularity.
+* {forward}`SimpleGraph.exists_regular_equipartition_almost_refining`: a uniform equipartition
+  almost refining a given equipartition $`P_0` up to $`\varepsilon`, with at most
+  $`\operatorname{refiningRegularityBound}(\varepsilon, \#P_0)` parts.
+* {forward}`TauCeti.nestedRefinementBound`: the complexity bound for exactly refining regularity.
+* {forward}`SimpleGraph.exists_regular_exact_refining_equipartition`: a uniform equipartition
+  refining a given equipartition $`P` exactly, with at most
+  $`\operatorname{nestedRefinementBound}(\delta, \#P)` parts.
+* {forward}`SimpleGraph.exists_regular_almostRefines_le_card`: a uniform equipartition almost
+  refining a given equipartition $`P_0` up to $`\varepsilon`, with at least a requested number of
+  parts.
 
 ## References
 
-The induction follows the proof of `szemeredi_regularity` in Mathlib, by Yaël Dillies and Bhavik
-Mehta.
+The induction follows the proof of {name}`szemeredi_regularity` in Mathlib, by Yaël Dillies and
+Bhavik Mehta.
 
-* [Yaël Dillies, Bhavik Mehta, *Formalising Szemerédi’s Regularity Lemma in Lean*][srl_itp]
+* {cite "srl_itp"}[Yaël Dillies, Bhavik Mehta, _Formalising Szemerédi’s Regularity Lemma in Lean_]
 -/
 
 public section
@@ -59,10 +65,10 @@ namespace SimpleGraph
 variable {α : Type*} [Fintype α] [DecidableEq α] (G : SimpleGraph α) [DecidableRel G.Adj]
   {ε : ℝ}
 
-/-- **Szemerédi's regularity lemma below a starting equipartition.** If `P₁` is an equipartition
-with at least `7` parts and `100 ≤ 4 ^ #P₁.parts * ε ^ 5`, and the graph is large enough, then
-some `ε`-uniform equipartition refines `P₁` and has at most
-`stepBound^[⌊4 / ε ^ 5⌋₊ + 1] #P₁.parts` parts. -/
+/-- *Szemerédi's regularity lemma below a starting equipartition.* If {lean}`P₁` is an equipartition
+with at least $`7` parts and {lean}`100 ≤ 4 ^ #P₁.parts * ε ^ 5`, and the graph is large enough,
+then some {lean}`ε`-uniform equipartition refines {lean}`P₁` and has at most
+{lean}`stepBound^[⌊4 / ε ^ 5⌋₊ + 1] #P₁.parts` parts. -/
 theorem szemeredi_regularity_le {P₁ : Finpartition (univ : Finset α)} (hP₁ : P₁.IsEquipartition)
     (hP₇ : 7 ≤ #P₁.parts) (hPε : 100 ≤ 4 ^ #P₁.parts * ε ^ 5)
     (hα : stepBound^[⌊4 / ε ^ 5⌋₊] #P₁.parts * 16 ^ stepBound^[⌊4 / ε ^ 5⌋₊] #P₁.parts ≤
@@ -130,13 +136,14 @@ end SimpleGraph
 
 namespace TauCeti
 
-/-- The complexity bound for `exists_regular_exact_refining_equipartition`: the bound of
-Szemerédi's regularity lemma started from `initialBound δ 0 * l` parts. It depends only on `δ` and
-the number `l` of parts of the partition being refined. -/
+/-- The complexity bound for
+{forward (full := SimpleGraph.exists_regular_exact_refining_equipartition)}`exists_regular_exact_refining_equipartition`:
+the bound of Szemerédi's regularity lemma started from {lean}`initialBound δ 0 * l` parts. It
+depends only on {lean}`δ` and the number {lean}`l` of parts of the partition being refined. -/
 noncomputable def nestedRefinementBound (δ : ℝ) (l : ℕ) : ℕ :=
   bound δ (initialBound δ 0 * l)
 
-/-- The complexity bound is Szemerédi's bound started from `initialBound δ 0 * l` parts. -/
+/-- The complexity bound is Szemerédi's bound started from {lean}`initialBound δ 0 * l` parts. -/
 theorem nestedRefinementBound_def (δ : ℝ) (l : ℕ) :
     nestedRefinementBound δ l = bound δ (initialBound δ 0 * l) := (rfl)
 
@@ -145,13 +152,16 @@ refined. -/
 theorem le_nestedRefinementBound (δ : ℝ) (l : ℕ) : l ≤ nestedRefinementBound δ l :=
   (Nat.le_mul_of_pos_left l (initialBound_pos δ 0)).trans (le_bound δ _)
 
-/-- The complexity bound for `exists_regular_equipartition_almost_refining`: the bound of
-Szemerédi's regularity lemma with at least `⌈2 * l / ε⌉₊` initial parts. It depends only on `ε`
-and the number `l` of parts of the seed partition. -/
+/-- The complexity bound for
+{forward (full := SimpleGraph.exists_regular_equipartition_almost_refining)}`exists_regular_equipartition_almost_refining`:
+the bound of Szemerédi's regularity lemma with at least $`\lceil2 \cdot l / \varepsilon\rceil_+`
+initial parts. It depends only on {lean}`ε` and the number {lean}`l` of parts of the seed partition.
+-/
 noncomputable def refiningRegularityBound (ε : ℝ) (l : ℕ) : ℕ :=
   bound ε ⌈2 * l / ε⌉₊
 
-/-- The complexity bound is Szemerédi's bound with at least `⌈2 * l / ε⌉₊` initial parts. -/
+/-- The complexity bound is Szemerédi's bound with at least $`\lceil2 \cdot l / \varepsilon\rceil_+`
+initial parts. -/
 theorem refiningRegularityBound_def (ε : ℝ) (l : ℕ) :
     refiningRegularityBound ε l = bound ε ⌈2 * l / ε⌉₊ := (rfl)
 
@@ -164,9 +174,9 @@ open TauCeti
 variable {α : Type*} [Fintype α] [DecidableEq α] (G : SimpleGraph α) [DecidableRel G.Adj]
   {ε : ℝ}
 
-/-- **Szemerédi's regularity lemma relative to a seed.** Every equipartition `P₀` of a finite
-graph is almost refined, up to `ε`, by an `ε`-uniform equipartition with at most
-`refiningRegularityBound ε #P₀.parts` parts. -/
+/-- *Szemerédi's regularity lemma relative to a seed.* Every equipartition {lean}`P₀` of a finite
+graph is almost refined, up to {lean}`ε`, by an {lean}`ε`-uniform equipartition with at most
+{lean}`refiningRegularityBound ε #P₀.parts` parts. -/
 theorem exists_regular_equipartition_almost_refining (P₀ : Finpartition (univ : Finset α))
     (hP₀ : P₀.IsEquipartition) (hε : 0 < ε) :
     ∃ P : Finpartition (univ : Finset α), P.IsEquipartition ∧ P.IsUniform G ε ∧
@@ -196,9 +206,9 @@ theorem exists_regular_equipartition_almost_refining (P₀ : Finpartition (univ 
   gcongr
   simp
 
-/-- **Szemerédi's regularity lemma refining an equipartition exactly.** Every equipartition `P` of a
-finite graph is refined exactly by a `δ`-uniform equipartition with at most
-`nestedRefinementBound δ #P.parts` parts. -/
+/-- *Szemerédi's regularity lemma refining an equipartition exactly.* Every equipartition {lean}`P`
+of a finite graph is refined exactly by a {lean}`δ`-uniform equipartition with at most
+{lean}`nestedRefinementBound δ #P.parts` parts. -/
 theorem exists_regular_exact_refining_equipartition (P : Finpartition (univ : Finset α))
     (hP : P.IsEquipartition) {δ : ℝ} (hδ : 0 < δ) :
     ∃ Q : Finpartition (univ : Finset α), Q ≤ P ∧ Q.IsEquipartition ∧ Q.IsUniform G δ ∧
@@ -233,12 +243,12 @@ theorem exists_regular_exact_refining_equipartition (P : Finpartition (univ : Fi
   rw [hP₁card, iterate_succ_apply', stepBound]
   exact hbound.trans' (by gcongr; norm_num)
 
-/-- **Szemerédi's regularity lemma relative to a seed, with a minimum number of parts.** Every
-equipartition `P₀` of a finite graph is almost refined, up to `ε`, by an `ε`-uniform equipartition
-with at least `l` parts, for any requested `l ≤ card α`. It is obtained by refining exactly an
-equipartition into `max l₀ ⌈2 * l₀ / ε⌉₊` parts almost refining `P₀`, where
-`l₀ = max l #P₀.parts`, so it has at most `nestedRefinementBound ε (max l₀ ⌈2 * l₀ / ε⌉₊)`
-parts. -/
+/-- *Szemerédi's regularity lemma relative to a seed, with a minimum number of parts.* Every
+equipartition {lean}`P₀` of a finite graph is almost refined, up to {lean}`ε`, by an
+{lean}`ε`-uniform equipartition with at least {lean}`l` parts, for any requested {lean}`l ≤ card α`.
+It is obtained by refining exactly an equipartition into {forward_lean}`max l₀ ⌈2 * l₀ / ε⌉₊` parts
+almost refining {lean}`P₀`, where $`l_0` = {lean}`max l #P₀.parts`, so it has at most
+{forward_lean}`nestedRefinementBound ε (max l₀ ⌈2 * l₀ / ε⌉₊)` parts. -/
 theorem exists_regular_almostRefines_le_card (P₀ : Finpartition (univ : Finset α))
     (hP₀ : P₀.IsEquipartition) {l : ℕ} (hl : l ≤ card α) (hε : 0 < ε) :
     ∃ P : Finpartition (univ : Finset α), P.IsEquipartition ∧ P.IsUniform G ε ∧

@@ -11,6 +11,8 @@ public import TauCeti.Combinatorics.Network.Walk
 import Mathlib.Algebra.BigOperators.Ring.List
 import Mathlib.Algebra.Ring.Nat
 
+set_option doc.verso true
+
 /-!
 # Lengths of closed directed walks
 

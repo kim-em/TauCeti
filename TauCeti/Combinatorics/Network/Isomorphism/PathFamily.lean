@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Combinatorics.Network.Isomorphism.Walk
 public import TauCeti.Combinatorics.Network.MixedCapacity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Path families and separators under network isomorphisms
@@ -25,17 +28,17 @@ carried only by the index type or by the separator finsets themselves.
 
 ## Main definitions
 
-* `TauCeti.Network.Iso.pathFamilyEquiv`: the equivalence between indexed walk families under a
-  network isomorphism.
+* {forward}`TauCeti.Network.Iso.pathFamilyEquiv`: the equivalence between indexed walk families
+  under a network isomorphism.
 
 ## Main results
 
-* `TauCeti.Network.Iso.pairwise_disjoint_arrows_pathFamilyEquiv_iff` and
-  `TauCeti.Network.Iso.pairwise_disjoint_vertices_pathFamilyEquiv_iff`: transport of the two
-  disjointness conditions for path packings.
-* `TauCeti.Network.Iso.pairwise_internallyDisjoint_pathFamilyEquiv_iff`: transport of internal
-  vertex disjointness for families with common terminals.
-* `TauCeti.Network.Iso.isMixedSeparator_map_iff`: mixed vertex-and-arrow separators are
+* {forward}`TauCeti.Network.Iso.pairwise_disjoint_arrows_pathFamilyEquiv_iff` and
+  {forward}`TauCeti.Network.Iso.pairwise_disjoint_vertices_pathFamilyEquiv_iff`: transport of the
+  two disjointness conditions for path packings.
+* {forward}`TauCeti.Network.Iso.pairwise_internallyDisjoint_pathFamilyEquiv_iff`: transport of
+  internal vertex disjointness for families with common terminals.
+* {forward}`TauCeti.Network.Iso.isMixedSeparator_map_iff`: mixed vertex-and-arrow separators are
   invariant under network isomorphisms.
 -/
 

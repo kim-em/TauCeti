@@ -9,25 +9,29 @@ public import TauCeti.Combinatorics.Graph.Connectivity.CutVertex
 
 import TauCeti.Combinatorics.Graph.Connectivity.Walk.Maps
 import Mathlib.Data.Set.Finite.Lattice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cut vertices of simple graphs
 
 A vertex of a simple graph is a cut vertex when deleting it separates two vertices that were
 previously connected. The predicate is defined through the native multigraph cut-vertex API for
-`Graph.ofSimpleGraph`, and `SimpleGraph.isCutVertex_iff_exists_forall_walk_mem_support` restates it
-with walks of the simple graph itself: a cut vertex lies on every walk between two other mutually
-reachable vertices. Conversely, `Graph.isCutVertex_iff_toSimpleGraph_isCutVertex` identifies the
-cut vertices of a multigraph with those of its underlying simple graph on the actual vertices, so
-loops and parallel edges do not affect cut vertices.
+{name}`Graph.ofSimpleGraph`, and
+{forward}`SimpleGraph.isCutVertex_iff_exists_forall_walk_mem_support` restates it with walks of the
+simple graph itself: a cut vertex lies on every walk between two other mutually reachable vertices.
+Conversely, {forward}`Graph.isCutVertex_iff_toSimpleGraph_isCutVertex` identifies the cut vertices
+of a multigraph with those of its underlying simple graph on the actual vertices, so loops and
+parallel edges do not affect cut vertices.
 
-For a vertex set inducing a connected graph without cut vertices, any two of its vertices other
-than a given vertex are joined by a walk inside the set avoiding it
-(`SimpleGraph.exists_walk_forall_mem_support_mem_and_ne`); conversely, such walks rule out cut
-vertices (`SimpleGraph.not_isCutVertex_induce_of_exists_walk`). Together these give the ear lemma
-`SimpleGraph.Walk.IsPath.not_isCutVertex_induce_union_support`: adding the vertices of a path
-between two vertices of such a set preserves the absence of cut vertices (R. Diestel,
-*Graph Theory*, 5th ed., Graduate Texts in Mathematics 173, Springer, 2017, Section 3.1).
+For a vertex set inducing a connected graph without cut vertices, any two of its vertices other than
+a given vertex are joined by a walk inside the set avoiding it
+({forward}`SimpleGraph.exists_walk_forall_mem_support_mem_and_ne`); conversely, such walks rule out
+cut vertices ({forward}`SimpleGraph.not_isCutVertex_induce_of_exists_walk`). Together these give the
+ear lemma {forward}`SimpleGraph.Walk.IsPath.not_isCutVertex_induce_union_support`: adding the
+vertices of a path between two vertices of such a set preserves the absence of cut vertices (R.
+Diestel, _Graph Theory_, 5th ed., Graduate Texts in Mathematics 173, Springer, 2017, Section 3.1).
 -/
 
 public section
@@ -46,7 +50,7 @@ def IsCutVertex (G : SimpleGraph V) (v : V) : Prop :=
   (Graph.ofSimpleGraph G).IsCutVertex v
 
 /-- The cut-vertex predicate for a simple graph is the native multigraph predicate after applying
-`Graph.ofSimpleGraph`. -/
+{name}`Graph.ofSimpleGraph`. -/
 theorem isCutVertex_def (G : SimpleGraph V) (v : V) :
     G.IsCutVertex v ↔ (Graph.ofSimpleGraph G).IsCutVertex v :=
   Iff.rfl
@@ -95,8 +99,8 @@ theorem IsCutVertex.not_isIsolated {G : SimpleGraph V} {v : V} (h : G.IsCutVerte
   exact not_reachable_of_neighborSet_right_eq_empty huv hiso.neighborSet_eq_empty
     (p.takeUntil v (hp p)).reachable
 
-/-- If `x` is not a cut vertex, then two vertices other than `x` that are reachable from each other
-are joined by a walk avoiding `x`. -/
+/-- If {lean}`x` is not a cut vertex, then two vertices other than {lean}`x` that are reachable from
+each other are joined by a walk avoiding {lean}`x`. -/
 theorem Reachable.exists_walk_notMem_support_of_not_isCutVertex {G : SimpleGraph V} {a z x : V}
     (h : G.Reachable a z) (hx : ¬G.IsCutVertex x) (hax : a ≠ x) (hzx : z ≠ x) :
     ∃ p : G.Walk a z, x ∉ p.support := by
@@ -135,14 +139,14 @@ theorem not_isCutVertex_induce_pair (G : SimpleGraph V) (u v : V)
     · exact (hxw (Set.mem_singleton_iff.mpr (Subtype.ext hw.symm))).elim
   · rfl
 
-/-! ### Induced graphs without cut vertices -/
+/-! ## Induced graphs without cut vertices -/
 
 section Induce
 
 variable {G : SimpleGraph V} {B : Set V}
 
 /-- If a vertex set induces a connected graph without cut vertices, then any two of its vertices
-other than `x` are joined by a walk of `G` inside the set avoiding `x`. -/
+other than {lean}`x` are joined by a walk of {lean}`G` inside the set avoiding {lean}`x`. -/
 theorem exists_walk_forall_mem_support_mem_and_ne (hconn : (G.induce B).Connected)
     (hcut : ∀ v, ¬(G.induce B).IsCutVertex v) {a z x : V} (ha : a ∈ B) (hz : z ∈ B)
     (hax : a ≠ x) (hzx : z ≠ x) :
@@ -161,8 +165,8 @@ theorem exists_walk_forall_mem_support_mem_and_ne (hconn : (G.induce B).Connecte
     exact ⟨y.property, hp y hy⟩
   exact ⟨_, hq⟩
 
-/-- A vertex set induces a graph without cut vertices when, for each vertex `x`, any two other
-vertices of the set are joined by a walk of `G` inside the set avoiding `x`. -/
+/-- A vertex set induces a graph without cut vertices when, for each vertex {lean}`x`, any two other
+vertices of the set are joined by a walk of {lean}`G` inside the set avoiding {lean}`x`. -/
 theorem not_isCutVertex_induce_of_exists_walk
     (h : ∀ x ∈ B, ∀ a ∈ B, ∀ b ∈ B, a ≠ x → b ≠ x →
       ∃ p : G.Walk a b, ∀ y ∈ p.support, y ∈ B ∧ y ≠ x) (x : B) :
@@ -215,7 +219,7 @@ theorem not_isCutVertex_induce_sUnion_of_directedOn {S : Set (Set V)}
   have hyD : y = xD := Subtype.ext ((hval y).symm.trans (congrArg Subtype.val hyx))
   exact hr (hyD ▸ hy)
 
-/-- **Adding an ear.** If a vertex set induces a connected graph without cut vertices, then adding
+/-- *Adding an ear.* If a vertex set induces a connected graph without cut vertices, then adding
 the vertices of a path between two of its vertices gives a vertex set whose induced graph still
 has no cut vertex. -/
 theorem Walk.IsPath.not_isCutVertex_induce_union_support (hconn : (G.induce B).Connected)

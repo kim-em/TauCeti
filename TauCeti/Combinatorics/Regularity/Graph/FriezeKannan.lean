@@ -9,56 +9,68 @@ public import TauCeti.Combinatorics.Regularity.Graph.CutDiscrepancy
 public import TauCeti.Combinatorics.Regularity.Partition.Energy
 import Mathlib.Algebra.Order.Floor.Semiring
 import Mathlib.Tactic.Linarith
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite Frieze–Kannan weak regularity
 
-Every finite graph `G` on `V` has a partition `P` of its vertices into at most `4 ^ ⌈1 / ε²⌉`
-parts whose stepped prediction is within `ε * (card V) ^ 2` of the true number of edges on every
-rectangle, that is, whose cut discrepancy `G.cutDiscrepancy P` is at most `ε * (card V) ^ 2`
-(`SimpleGraph.frieze_kannan`). The bound on the number of parts does not depend on `G` or on
-`card V`.
+Every finite graph $`G` on $`V` has a partition $`P` of its vertices into at most
+$`4^{\lceil 1 / \varepsilon^2 \rceil}` parts whose stepped prediction is within
+$`\varepsilon \cdot (\operatorname{card} V)^2` of the true number of edges on every rectangle, that
+is, whose cut discrepancy {name}`SimpleGraph.cutDiscrepancy` of $`G` and $`P` is at most
+$`\varepsilon \cdot (\operatorname{card} V)^2` ({forward}`SimpleGraph.frieze_kannan`). The bound on
+the number of parts does not depend on $`G` or on $`\operatorname{card} V`.
 
 The proof is an energy increment argument for the size-weighted energy
-`SimpleGraph.weightedEnergy`.
+{name}`SimpleGraph.weightedEnergy`.
 
-* A refinement whose energy gap is at most `ε` changes every stepped prediction by at most
-  `√ε * (card V) ^ 2` (`SimpleGraph.abs_steppedCount_sub_steppedCount_le`). This is the
-  absolute-deviation bound `SimpleGraph.weightedDensityDeviation_abs_le`, summed against the
-  trace masses of the rectangle.
-* If `P` has a rectangle `(A, B)` with deviation more than `ε * (card V) ^ 2`, cutting every part
-  of `P` along `A` and `B` gives a refinement with at most four times as many parts on which the
-  rectangle is predicted exactly. By the first point its energy exceeds that of `P` by more
-  than `ε²` (`SimpleGraph.exists_refinement_weightedEnergy_add_sq_lt`).
-* The energy lies in `[0, 1]`, so after `⌈1 / ε²⌉` refinement steps the cut discrepancy is
-  small. Starting from an arbitrary partition gives the refining form
-  `SimpleGraph.frieze_kannan_refining`.
+* A refinement whose energy gap is at most $`\varepsilon` changes every stepped prediction by at
+  most $`\sqrt{\varepsilon} \cdot (\operatorname{card} V)^2`
+  ({forward}`SimpleGraph.abs_steppedCount_sub_steppedCount_le`). This is the absolute-deviation
+  bound {name}`SimpleGraph.weightedDensityDeviation_abs_le`, summed against the trace masses of the
+  rectangle.
+* If $`P` has a rectangle $`(A, B)` with deviation more than
+  $`\varepsilon \cdot (\operatorname{card} V)^2`, cutting every part of $`P` along $`A` and $`B`
+  gives a refinement with at most four times as many parts on which the rectangle is predicted
+  exactly. By the first point its energy exceeds that of $`P` by more than $`\varepsilon^2`
+  ({forward}`SimpleGraph.exists_refinement_weightedEnergy_add_sq_lt`).
+* The energy lies in $`[0, 1]`, so after $`\lceil1 / \varepsilon^2\rceil` refinement steps the cut
+  discrepancy is small. Starting from an arbitrary partition gives the refining form
+  {forward}`SimpleGraph.frieze_kannan_refining`.
 
 The argument is finite and self-contained: it does not pass through graphons or the analytic cut
 norm.
 
 ## Main results
 
-* `SimpleGraph.abs_steppedCount_sub_steppedCount_le`: an energy gap bounds the change of the
-  stepped predictions.
-* `SimpleGraph.exists_refinement_weightedEnergy_add_sq_lt`: the energy increment step.
-* `SimpleGraph.frieze_kannan_refining`: weak regularity refining a given partition.
-* `SimpleGraph.frieze_kannan` and `SimpleGraph.frieze_kannan_cutDiscrepancy`: the finite
-  Frieze–Kannan theorem, in rectangle form and in cut discrepancy form.
+* {forward}`SimpleGraph.abs_steppedCount_sub_steppedCount_le`: an energy gap bounds the change of
+  the stepped predictions.
+* {forward}`SimpleGraph.exists_refinement_weightedEnergy_add_sq_lt`: the energy increment step.
+* {forward}`SimpleGraph.frieze_kannan_refining`: weak regularity refining a given partition.
+* {forward}`SimpleGraph.frieze_kannan` and {forward}`SimpleGraph.frieze_kannan_cutDiscrepancy`: the
+  finite Frieze–Kannan theorem, in rectangle form and in cut discrepancy form.
 
 ## References
 
-* A. Frieze, R. Kannan, *Quick approximation to matrices and applications*, Combinatorica 19
+* A. Frieze, R. Kannan, _Quick approximation to matrices and applications_, Combinatorica 19
   (1999).
-* L. Lovász, *Large Networks and Graph Limits*, AMS Colloquium Publications 60 (2012), §9.2.
+* L. Lovász, _Large Networks and Graph Limits_, AMS Colloquium Publications 60 (2012), §9.2.
 * The increment step and its iteration follow the graphon form of the theorem,
-  `TauCeti.DenseGraphLimits.exists_refinement_energy_add_sq_lt` and
-  `TauCeti.DenseGraphLimits.weak_regularity_frieze_kannan`, with Tau Ceti's finite size-weighted
-  energy in place of the graphon partition energy.
-* The theorem names follow `RegularityLemmata/Graph/FriezeKannan.lean` in
-  `cameronfreer/regularity-lemmata` at commit `315ef979f55f31cc43cd791302519d9a34cc2dc0`, where
-  `frieze_kannan`, `frieze_kannan_refining` and `frieze_kannan_cutDiscrepancy` are stated for
-  directed relations.
+  {name (scope := "TauCeti.Combinatorics.DenseGraphLimits.StepGraphon.Regularity")}`TauCeti.DenseGraphLimits.exists_refinement_energy_add_sq_lt`
+  and
+  {name (scope := "TauCeti.Combinatorics.DenseGraphLimits.StepGraphon.Regularity")}`TauCeti.DenseGraphLimits.weak_regularity_frieze_kannan`,
+  with Tau Ceti's finite size-weighted energy in place of the graphon partition energy.
+* The theorem names follow
+  [RegularityLemmata/Graph/FriezeKannan.lean](https://github.com/cameronfreer/regularity-lemmata/blob/315ef979f55f31cc43cd791302519d9a34cc2dc0/RegularityLemmata/Graph/FriezeKannan.lean)
+  in [cameronfreer/regularity-lemmata](https://github.com/cameronfreer/regularity-lemmata) at commit
+  [315ef979f55f31cc43cd791302519d9a34cc2dc0](https://github.com/cameronfreer/regularity-lemmata/commit/315ef979f55f31cc43cd791302519d9a34cc2dc0),
+  where
+  {forward (full := SimpleGraph.frieze_kannan)}`frieze_kannan`,
+  {forward (full := SimpleGraph.frieze_kannan_refining)}`frieze_kannan_refining` and
+  {forward (full := SimpleGraph.frieze_kannan_cutDiscrepancy)}`frieze_kannan_cutDiscrepancy` are
+  stated for directed relations.
 -/
 
 public section
@@ -69,9 +81,10 @@ namespace SimpleGraph
 
 variable {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]
 
-/-- **Energy gap controls stepped predictions.** If `Q` refines `P` and the energy gap
-`G.weightedEnergy Q - G.weightedEnergy P` is at most `ε`, then on every rectangle the stepped
-predictions of `Q` and `P` differ by at most `√ε * (card V) ^ 2`. -/
+/-- *Energy gap controls stepped predictions.* If {lean}`Q` refines {lean}`P` and the energy gap
+{lean}`G.weightedEnergy Q - G.weightedEnergy P` is at most {lean}`ε`, then on every rectangle the
+stepped predictions of {lean}`Q` and {lean}`P` differ by at most
+$`\sqrt{\varepsilon} \cdot (\operatorname{card} V)^2`. -/
 theorem abs_steppedCount_sub_steppedCount_le {P Q : Finpartition (univ : Finset V)} (h : Q ≤ P)
     {ε : ℝ} (hgap : G.weightedEnergy Q - G.weightedEnergy P ≤ ε) (A B : Finset V) :
     |G.steppedCount Q A B - G.steppedCount P A B| ≤ √ε * (Fintype.card V : ℝ) ^ 2 := by
@@ -101,9 +114,10 @@ theorem abs_steppedCount_sub_steppedCount_le {P Q : Finpartition (univ : Finset 
     _ ≤ n ^ 2 * √ε := by grw [G.weightedDensityDeviation_abs_le h hgap]
     _ = √ε * n ^ 2 := mul_comm _ _
 
-/-- **Energy increment.** If the cut discrepancy of `P` exceeds `ε * (card V) ^ 2`, then cutting
-the parts of `P` along a witnessing rectangle gives a refinement with at most four times as many
-parts whose energy exceeds that of `P` by more than `ε²`. -/
+/-- *Energy increment.* If the cut discrepancy of {lean}`P` exceeds
+$`\varepsilon \cdot (\operatorname{card} V)^2`, then cutting the parts of {lean}`P` along a
+witnessing rectangle gives a refinement with at most four times as many parts whose energy exceeds
+that of {lean}`P` by more than $`\varepsilon^2`. -/
 theorem exists_refinement_weightedEnergy_add_sq_lt (P : Finpartition (univ : Finset V)) {ε : ℝ}
     (hε : 0 ≤ ε) (hbad : ε * (Fintype.card V : ℝ) ^ 2 < G.cutDiscrepancy P) :
     ∃ Q : Finpartition (univ : Finset V), Q ≤ P ∧ #Q.parts ≤ 4 * #P.parts ∧
@@ -128,8 +142,8 @@ theorem exists_refinement_weightedEnergy_add_sq_lt (P : Finpartition (univ : Fin
       Real.sqrt_sq hε] at hclose
     linarith
 
-/-- The refinement invariant: after `k` rounds starting from `P₀`, either the cut discrepancy is
-small or the energy has grown by at least `k * ε²`. -/
+/-- The refinement invariant: after {lean}`k` rounds starting from {lean}`P₀`, either the cut
+discrepancy is small or the energy has grown by at least $`k \cdot \varepsilon^2`. -/
 private theorem exists_le_cutDiscrepancy_le_or_weightedEnergy_add_mul_sq_le
     (P₀ : Finpartition (univ : Finset V)) {ε : ℝ} (hε : 0 ≤ ε) (k : ℕ) :
     ∃ P : Finpartition (univ : Finset V), P ≤ P₀ ∧ #P.parts ≤ 4 ^ k * #P₀.parts ∧
@@ -151,9 +165,10 @@ private theorem exists_le_cutDiscrepancy_le_or_weightedEnergy_add_mul_sq_le
     · push_cast
       linarith [hP'.resolve_left hgood]
 
-/-- **Frieze–Kannan weak regularity, refining form.** For `ε > 0`, every partition `P₀` of the
-vertices of `G` is refined by a partition with at most `4 ^ ⌈1 / ε²⌉` times as many parts whose
-cut discrepancy is at most `ε * (card V) ^ 2`. -/
+/-- *Frieze–Kannan weak regularity, refining form.* For $`\varepsilon > 0`, every partition
+{lean}`P₀` of the vertices of {lean}`G` is refined by a partition with at most
+$`4^{\lceil 1 / \varepsilon^2 \rceil}` times as many parts whose cut discrepancy is at most
+$`\varepsilon \cdot (\operatorname{card} V)^2`. -/
 theorem frieze_kannan_refining (P₀ : Finpartition (univ : Finset V)) {ε : ℝ} (hε : 0 < ε) :
     ∃ P : Finpartition (univ : Finset V), P ≤ P₀ ∧ #P.parts ≤ 4 ^ ⌈1 / ε ^ 2⌉₊ * #P₀.parts ∧
       G.cutDiscrepancy P ≤ ε * (Fintype.card V : ℝ) ^ 2 := by
@@ -168,9 +183,9 @@ theorem frieze_kannan_refining (P₀ : Finpartition (univ : Finset V)) {ε : ℝ
     (div_le_iff₀ (by positivity)).1 (Nat.le_ceil (1 / ε ^ 2))
   linarith [G.weightedEnergy_nonneg P₀, G.weightedEnergy_le_one Q, sq_nonneg ε]
 
-/-- **Finite Frieze–Kannan weak regularity**, cut discrepancy form. For `ε > 0`, the vertices of
-`G` have a partition into at most `4 ^ ⌈1 / ε²⌉` parts whose cut discrepancy is at most
-`ε * (card V) ^ 2`. -/
+/-- *Finite Frieze–Kannan weak regularity*, cut discrepancy form. For $`\varepsilon > 0`, the
+vertices of {lean}`G` have a partition into at most $`4^{\lceil 1 / \varepsilon^2 \rceil}` parts
+whose cut discrepancy is at most $`\varepsilon \cdot (\operatorname{card} V)^2`. -/
 theorem frieze_kannan_cutDiscrepancy {ε : ℝ} (hε : 0 < ε) :
     ∃ P : Finpartition (univ : Finset V), #P.parts ≤ 4 ^ ⌈1 / ε ^ 2⌉₊ ∧
       G.cutDiscrepancy P ≤ ε * (Fintype.card V : ℝ) ^ 2 := by
@@ -178,10 +193,11 @@ theorem frieze_kannan_cutDiscrepancy {ε : ℝ} (hε : 0 < ε) :
   refine ⟨P, hcard.trans ?_, hP⟩
   grw [card_le_one.2 (parts_top_subsingleton _), mul_one]
 
-/-- **Finite Frieze–Kannan weak regularity.** For `ε > 0`, the vertices of `G` have a partition
-`P` into at most `4 ^ ⌈1 / ε²⌉` parts such that, for all vertex sets `A` and `B`, the number of
-edges from `A` to `B` is within `ε * (card V) ^ 2` of its stepped prediction
-`G.steppedCount P A B`. -/
+/-- *Finite Frieze–Kannan weak regularity.* For $`\varepsilon > 0`, the vertices of {lean}`G` have a
+partition $`P` into at most $`4^{\lceil 1 / \varepsilon^2 \rceil}` parts such that, for all vertex
+sets $`A` and $`B`, the number of edges from $`A` to $`B` is within
+$`\varepsilon \cdot (\operatorname{card} V)^2` of its stepped prediction
+{name}`SimpleGraph.steppedCount` of {lean}`G` at $`P`, $`A` and $`B`. -/
 theorem frieze_kannan {ε : ℝ} (hε : 0 < ε) :
     ∃ P : Finpartition (univ : Finset V), #P.parts ≤ 4 ^ ⌈1 / ε ^ 2⌉₊ ∧ ∀ A B : Finset V,
       |(#(G.interedges A B) : ℝ) - G.steppedCount P A B| ≤ ε * (Fintype.card V : ℝ) ^ 2 := by

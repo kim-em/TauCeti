@@ -6,11 +6,14 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Combinatorics.SimpleGraph.Bipartite.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sign-alternating functions and the bipartite components of a graph
 
-A function `u` on the vertices of a graph is sign-alternating when `u x + u y = 0` along every
+A function $`u` on the vertices of a graph is sign-alternating when $`u(x) + u(y) = 0` along every
 edge. With values in a linearly ordered additive group, such a function vanishes on every
 connected component that is not bipartite, and on a bipartite component it is determined by its
 value at one vertex, which may be prescribed. So evaluation at one vertex of every bipartite
@@ -19,23 +22,25 @@ components.
 
 ## Main results
 
-* `SimpleGraph.exists_sign_forall_isBipartite_induce_supp`: a function which changes sign along
-  every edge and is `±1` on every bipartite component.
-* `SimpleGraph.eq_zero_of_forall_adj_add_eq_zero_of_forall_isBipartite`: a sign-alternating
+* {forward}`SimpleGraph.exists_sign_forall_isBipartite_induce_supp`: a function which changes sign
+  along every edge and is $`\pm1` on every bipartite component.
+* {forward}`SimpleGraph.eq_zero_of_forall_adj_add_eq_zero_of_forall_isBipartite`: a sign-alternating
   function which vanishes at one vertex of every bipartite component is zero.
-* `SimpleGraph.exists_forall_adj_add_eq_zero_and_forall_apply_eq`: a sign-alternating function
-  with prescribed values at one vertex of every bipartite component.
+* {forward}`SimpleGraph.exists_forall_adj_add_eq_zero_and_forall_apply_eq`: a sign-alternating
+  function with prescribed values at one vertex of every bipartite component.
 
 ## References
 
-* A. E. Brouwer and W. H. Haemers, *Spectra of Graphs*, Universitext, Springer, 2012,
+* A. E. Brouwer and W. H. Haemers, _Spectra of Graphs_, Universitext, Springer, 2012,
   Proposition 1.3.9, p. 7.
-* D. Cvetković, P. Rowlinson and S. Simić, *An Introduction to the Theory of Graph Spectra*,
+* D. Cvetković, P. Rowlinson and S. Simić, _An Introduction to the Theory of Graph Spectra_,
   London Mathematical Society Student Texts 75, Cambridge University Press, 2010, Theorem 7.8.1,
   p. 217.
 
-The argument is adapted from `ASGT/GraphSpectra/SpectralTheory.lean` in B. Braams, `lean-ASGT`
-(<https://github.com/bjbraams/lean-ASGT>).
+The argument is adapted from
+[ASGT/GraphSpectra/SpectralTheory.lean](https://github.com/bjbraams/lean-ASGT/blob/main/ASGT/GraphSpectra/SpectralTheory.lean)
+in B. Braams, [lean-ASGT](https://github.com/bjbraams/lean-ASGT)
+({url}`https://github.com/bjbraams/lean-ASGT`).
 -/
 
 public section
@@ -45,9 +50,9 @@ namespace SimpleGraph
 variable {V : Type*}
 
 
-/-- **A sign function for the bipartite components.** Every graph carries a function `σ` with
-values in a type with involutive negation, zero and one, where `-0 = 0`, which changes sign
-along every edge and takes a value `±1` at every vertex whose connected component is bipartite. -/
+/-- *A sign function for the bipartite components.* Every graph carries a function $`\sigma` with
+values in a type with involutive negation, zero and one, where $`-0 = 0`, which changes sign along
+every edge and takes a value $`\pm1` at every vertex whose connected component is bipartite. -/
 theorem exists_sign_forall_isBipartite_induce_supp (G : SimpleGraph V) (R : Type*)
     [InvolutiveNeg R] [Zero R] [One R] (hneg0 : -(0 : R) = 0) :
     ∃ σ : V → R, (∀ ⦃v w⦄, G.Adj v w → σ v = -σ w) ∧
@@ -73,8 +78,8 @@ theorem exists_sign_forall_isBipartite_induce_supp (G : SimpleGraph V) (R : Type
   · rw [key _ hv v ((ConnectedComponent.mem_supp_iff _ _).mpr rfl)]
     exact hε1 ⟨_, hv⟩ _
 
-/-- A function whose values add to zero along every edge and which vanishes at one vertex `r c`
-of every bipartite connected component `c` is zero. -/
+/-- A function whose values add to zero along every edge and which vanishes at one vertex $`r(c)`
+of every bipartite connected component $`c` is zero. -/
 theorem eq_zero_of_forall_adj_add_eq_zero_of_forall_isBipartite {R : Type*} [AddCommMonoid R]
     [LinearOrder R] [IsOrderedAddMonoid R] {G : SimpleGraph V} {u : V → R}
     (hu : ∀ ⦃a b⦄, G.Adj a b → u a + u b = 0) {r : G.ConnectedComponent → V}
@@ -87,9 +92,9 @@ theorem eq_zero_of_forall_adj_add_eq_zero_of_forall_isBipartite {R : Type*} [Add
   have hrv := ConnectedComponent.eq.mp ((ConnectedComponent.mem_supp_iff _ _).mp (hr _ hb))
   exact hv (hrv.eq_zero_of_forall_adj_add_eq_zero hu (h0 _ hb))
 
-/-- For one vertex `r c` chosen in every bipartite connected component `c`, and prescribed values
-`a c` in an additive group, some function whose values add to zero along every edge
-takes the value `a c` at `r c` for every bipartite component `c`. -/
+/-- For one vertex $`r(c)` chosen in every bipartite connected component $`c`, and prescribed values
+$`a(c)` in an additive group, some function whose values add to zero along every edge
+takes the value $`a(c)` at $`r(c)` for every bipartite component $`c`. -/
 theorem exists_forall_adj_add_eq_zero_and_forall_apply_eq {R : Type*} [AddGroup R]
     (G : SimpleGraph V) {r : G.ConnectedComponent → V}
     (hr : ∀ c, (G.induce c.supp).IsBipartite → r c ∈ c.supp) (a : G.ConnectedComponent → R) :

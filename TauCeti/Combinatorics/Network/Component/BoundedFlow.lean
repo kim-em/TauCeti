@@ -7,30 +7,34 @@ module
 
 public import TauCeti.Combinatorics.Network.Component.Assembly
 public import TauCeti.Combinatorics.Network.Flow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounded terminal assignments on weak components
 
-A bounded `s`–`t` assignment (`TauCeti.BoundedFlow`) is conserved away from its two terminals.
-Since total excess vanishes on every weakly connected component, a terminal whose component does
-not contain the other terminal is itself conserved, so the value of the assignment is zero. On the
-component containing both terminals the assignment restricts to a bounded `s`–`t` assignment of
-the same value, and on every other component it restricts to a bounded circulation.
+A bounded $`s`–$`t` assignment ({name}`TauCeti.BoundedFlow`) is conserved away from its two
+terminals. Since total excess vanishes on every weakly connected component, a terminal whose
+component does not contain the other terminal is itself conserved, so the value of the assignment is
+zero. On the component containing both terminals the assignment restricts to a bounded $`s`–$`t`
+assignment of the same value, and on every other component it restricts to a bounded circulation.
 
 The analogous splitting over the two summands of a disjoint union of arrow families is in
-`TauCeti.Combinatorics.Network.DisjointSum`.
+{module -checked}`TauCeti.Combinatorics.Network.DisjointSum`.
 
 ## Main declarations
 
-* `TauCeti.BoundedFlow.val_eq_zero_of_weaklyConnectedComponent_ne`: terminals in different weak
-  components force value zero.
-* `TauCeti.BoundedFlow.restrictComponent`: restriction to the weak component of both terminals.
-* `TauCeti.BoundedFlow.restrictComponentCirculation`: restriction to any other weak component, as a
-  bounded circulation.
+* {forward}`TauCeti.BoundedFlow.val_eq_zero_of_weaklyConnectedComponent_ne`: terminals in different
+  weak components force value zero.
+* {forward}`TauCeti.BoundedFlow.restrictComponent`: restriction to the weak component of both
+  terminals.
+* {forward}`TauCeti.BoundedFlow.restrictComponentCirculation`: restriction to any other weak
+  component, as a bounded circulation.
 
 ## References
 
-* D. P. Bertsekas, *Linear Network Optimization*, Section 1.1.3.
+* D. P. Bertsekas, _Linear Network Optimization_, Section 1.1.3.
 -/
 
 public section

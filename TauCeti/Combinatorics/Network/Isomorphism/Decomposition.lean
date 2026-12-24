@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Combinatorics.Network.Decomposition
 public import TauCeti.Combinatorics.Network.Isomorphism.Walk
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Path–cycle decompositions under network isomorphisms
@@ -24,14 +27,16 @@ cycles are transported unchanged.
 
 ## Main definitions
 
-* `TauCeti.Network.Iso.weightedWalkEquiv` and `TauCeti.Network.Iso.weightedClosedWalkEquiv`:
-  transport of weighted walks and weighted closed walks.
-* `TauCeti.Network.Iso.pathCycleDecompositionEquiv`: the correspondence between path–cycle
+* {forward}`TauCeti.Network.Iso.weightedWalkEquiv` and
+  {forward}`TauCeti.Network.Iso.weightedClosedWalkEquiv`: transport of weighted walks and weighted
+  closed walks.
+* {forward}`TauCeti.Network.Iso.pathCycleDecompositionEquiv`: the correspondence between path–cycle
   decompositions of an assignment and of its transport.
 
 ## Main results
 
-* `TauCeti.Network.Iso.walkAssignment_mapPath`: transporting a walk transports its assignment.
+* {forward}`TauCeti.Network.Iso.walkAssignment_mapPath`: transporting a walk transports its
+  assignment.
 -/
 
 public section
@@ -416,8 +421,8 @@ theorem assignment_weightedClosedWalkEquiv_symm [AddMonoid R] (e : N ≃ₙ N')
 variable [Fintype V] [Fintype W] [∀ x y, Fintype (N.Hom x y)] [∀ x y, Fintype (N'.Hom x y)]
   [AddCommGroup R] [Preorder R]
 
-/-- Transport a path–cycle decomposition of `f` to one of any assignment equal to the transport
-of `f`; the equation lets the inverse transport land on `f` itself. -/
+/-- Transport a path–cycle decomposition of {lean}`f` to one of any assignment equal to the
+transport of {lean}`f`; the equation lets the inverse transport land on {lean}`f` itself. -/
 private def mapPathCycleDecomposition (e : N ≃ₙ N') {f : N.Assignment R} {g : N'.Assignment R}
     (hfg : e.assignmentEquiv R f = g) (D : PathCycleDecomposition f) :
     PathCycleDecomposition g where

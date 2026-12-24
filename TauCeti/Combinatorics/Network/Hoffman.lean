@@ -10,6 +10,8 @@ public import TauCeti.Combinatorics.Network.AuxiliaryTerminals.Basic
 public import TauCeti.Combinatorics.Network.ShortestAugmentation
 import TauCeti.Algebra.Order.BigOperators.Sum.PosPart
 
+set_option doc.verso true
+
 /-!
 # Hoffman's feasibility theorem
 
@@ -18,14 +20,14 @@ the prescribed excess is balanced and every vertex set satisfies the correspondi
 The result includes additive-subgroup integrality and strict cut certificates of infeasibility.
 
 The auxiliary-terminal reduction first subtracts the lower bound. For nonnegative capacities and
-prescribed excess `b`, the fresh source supplies `max (-b v) 0` to each vertex and each vertex sends
-`max (b v) 0` to the fresh sink. A flow of the required value saturates both families of new arrows.
-The construction retains every original arrow, including parallel arrows and loops.
+prescribed excess $`b`, the fresh source supplies $`\max(-b(v), 0)` to each vertex and each vertex
+sends $`\max(b(v), 0)` to the fresh sink. A flow of the required value saturates both families of
+new arrows. The construction retains every original arrow, including parallel arrows and loops.
 
 ## References
 
-* D. P. Bertsekas, *Linear Network Optimization*, Section 1.1.3 and Exercises 2.4–2.6.
-* A. Schrijver, *Combinatorial Optimization: Polyhedra and Efficiency*, Volume A.
+* D. P. Bertsekas, _Linear Network Optimization_, Section 1.1.3 and Exercises 2.4–2.6.
+* A. Schrijver, _Combinatorial Optimization: Polyhedra and Efficiency_, Volume A.
 -/
 
 public section
@@ -43,7 +45,7 @@ variable [AddCommGroup K]
 variable [LinearOrder K] [IsOrderedAddMonoid K] [DecidableEq V]
 
 /-- Capacities for the auxiliary-terminal reduction of prescribed excess with zero lower bounds.
-The source supplies the negative part of `b`, and the sink receives its positive part. -/
+The source supplies the negative part of {lean}`b`, and the sink receives its positive part. -/
 def excessCapacity (cap : Assignment Q K) (b : V → K) :
     Assignment (AuxTerminalHom Q univ univ) K :=
   auxTerminalCapacity cap (fun v ↦ max (-b v) 0) (fun v ↦ max (b v) 0)
@@ -359,7 +361,7 @@ theorem exists_mem_of_forall_cut_zero (hcap : 0 ≤ cap) (hb : ∑ v, b v = 0)
     (hS ▸ sum_max_le_arrowSum_excessCapacity hb hcut hσ hτ)
   exact ⟨g.toExcessFlow hb hval, fun _ _ e ↦ by simpa using hgH (AuxTerminalHom.original e)⟩
 
-/-- **Integrality of prescribed-excess feasibility.** Signed bounds and prescribed excess in
+/-- *Integrality of prescribed-excess feasibility.* Signed bounds and prescribed excess in
 an additive subgroup have a realization in that subgroup if the balance and cut conditions hold. -/
 theorem exists_mem_of_forall_cut (hlo : lo ≤ hi) (hb : ∑ v, b v = 0)
     (hcut : ∀ S : Finset V, (∑ v ∈ S, b v) + arrowSum lo S Sᶜ ≤ arrowSum hi Sᶜ S)
@@ -380,7 +382,7 @@ theorem exists_mem_of_forall_cut (hlo : lo ≤ hi) (hb : ∑ v, b v = 0)
   rw [shiftLowerEquiv_symm_apply_val]
   exact H.add_mem (hf e) (hloH e)
 
-/-- **Generalized Hoffman's theorem.** Ordered signed bounds admit an assignment of prescribed
+/-- *Generalized Hoffman's theorem.* Ordered signed bounds admit an assignment of prescribed
 excess exactly when that excess is balanced and every cut can supply its demand. -/
 theorem nonempty_iff (hlo : lo ≤ hi) :
     Nonempty (ExcessFlow lo hi b) ↔ (∑ v, b v = 0) ∧
@@ -420,7 +422,7 @@ theorem nonempty_or_certificate (hlo : lo ≤ hi) :
 
 end ExcessFlow
 
-/-- **Hoffman's circulation theorem.** A bounded circulation exists exactly when every vertex
+/-- *Hoffman's circulation theorem.* A bounded circulation exists exactly when every vertex
 set has total lower bound entering it at most the total upper bound leaving it. -/
 theorem exists_isCirculation_iff {lo hi : Assignment Q K} (hlo : lo ≤ hi) :
     (∃ f : Assignment Q K, f ∈ Set.Icc lo hi ∧ IsCirculation f) ↔

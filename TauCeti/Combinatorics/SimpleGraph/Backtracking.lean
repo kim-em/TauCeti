@@ -8,6 +8,9 @@ module
 public import Mathlib.Combinatorics.SimpleGraph.Acyclic
 public import TauCeti.Combinatorics.SimpleGraph.Dart.Basic
 import TauCeti.Data.List.Chain
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Walks without backtracking in a simple graph
@@ -23,31 +26,32 @@ of a graph and by the traces of the powers of its Hashimoto matrix.
 
 ## Main definitions
 
-* `SimpleGraph.NonBacktrackingDartAdj`: two darts can be consecutive in a walk that does not
-  backtrack.
-* `SimpleGraph.Walk.IsNonBacktrackingCycle`: a closed walk none of whose darts is followed by its
-  reverse, the last dart being followed by the first.
+* {forward}`SimpleGraph.NonBacktrackingDartAdj`: two darts can be consecutive in a walk that does
+  not backtrack.
+* {forward}`SimpleGraph.Walk.IsNonBacktrackingCycle`: a closed walk none of whose darts is followed
+  by its reverse, the last dart being followed by the first.
 
 ## Main results
 
-* `SimpleGraph.exists_nonBacktrackingDartAdj_iff`: a dart has a non-backtracking successor exactly
-  when its end has degree at least `2`.
-* `SimpleGraph.Walk.isChain_ne_edges_iff`: no two consecutive edges of a walk coincide exactly
-  when no dart of the walk is followed by its reverse.
-* `SimpleGraph.Walk.isChain_ne_edges_iff_getVert_ne`: no two consecutive edges of a walk coincide
-  exactly when no vertex of the walk equals the vertex two steps further along.
-* `SimpleGraph.Walk.IsTrail.isChain_ne_symm_darts`: a trail does not backtrack.
-* `SimpleGraph.IsAcyclic.isPath_iff_isChain_darts`: in an acyclic graph a walk is a path exactly
-  when it does not backtrack.
-* `SimpleGraph.Walk.isNonBacktrackingCycle_iff`: a closed walk is a non-backtracking cycle exactly
-  when it does not backtrack and its first dart is not the reverse of its last one.
-* `SimpleGraph.Walk.isNonBacktrackingCycle_iff_chain`: equivalently, its darts form a chain as a
-  cycle (`Cycle.Chain`).
-* `SimpleGraph.Walk.IsCycle.isNonBacktrackingCycle`: every simple cycle is non-backtracking.
+* {forward}`SimpleGraph.exists_nonBacktrackingDartAdj_iff`: a dart has a non-backtracking successor
+  exactly when its end has degree at least $`2`.
+* {forward}`SimpleGraph.Walk.isChain_ne_edges_iff`: no two consecutive edges of a walk coincide
+  exactly when no dart of the walk is followed by its reverse.
+* {forward}`SimpleGraph.Walk.isChain_ne_edges_iff_getVert_ne`: no two consecutive edges of a walk
+  coincide exactly when no vertex of the walk equals the vertex two steps further along.
+* {forward}`SimpleGraph.Walk.IsTrail.isChain_ne_symm_darts`: a trail does not backtrack.
+* {forward}`SimpleGraph.IsAcyclic.isPath_iff_isChain_darts`: in an acyclic graph a walk is a path
+  exactly when it does not backtrack.
+* {forward}`SimpleGraph.Walk.isNonBacktrackingCycle_iff`: a closed walk is a non-backtracking cycle
+  exactly when it does not backtrack and its first dart is not the reverse of its last one.
+* {forward}`SimpleGraph.Walk.isNonBacktrackingCycle_iff_chain`: equivalently, its darts form a chain
+  as a cycle ({name}`Cycle.Chain`).
+* {forward}`SimpleGraph.Walk.IsCycle.isNonBacktrackingCycle`: every simple cycle is
+  non-backtracking.
 
 ## References
 
-* A. Terras, *Zeta Functions of Graphs: A Stroll through the Garden*, Cambridge Studies in Advanced
+* A. Terras, _Zeta Functions of Graphs: A Stroll through the Garden_, Cambridge Studies in Advanced
   Mathematics 128, Cambridge University Press, 2011.
 -/
 
@@ -58,7 +62,7 @@ namespace SimpleGraph
 variable {V : Type*} {G : SimpleGraph V}
 
 variable (G) in
-/-- Two darts are *non-backtracking adjacent* when they can be consecutive darts of a walk that
+/-- Two darts are _non-backtracking adjacent_ when they can be consecutive darts of a walk that
 does not backtrack: the first ends where the second starts, and the second is not the reverse of
 the first. -/
 abbrev NonBacktrackingDartAdj (d d' : G.Dart) : Prop :=
@@ -72,8 +76,8 @@ theorem nonBacktrackingDartAdj_symm_symm {d d' : G.Dart} :
     Dart.symm_symm]
   exact and_congr eq_comm ne_comm
 
-/-- The reversal of a dart `d'` can be followed to the reversal of a dart `d` by non-backtracking
-steps exactly when `d` can be followed to `d'`. -/
+/-- The reversal of a dart {lean}`d'` can be followed to the reversal of a dart {lean}`d` by
+non-backtracking steps exactly when {lean}`d` can be followed to {lean}`d'`. -/
 @[simp]
 theorem reflTransGen_nonBacktrackingDartAdj_symm_symm {d d' : G.Dart} :
     Relation.ReflTransGen G.NonBacktrackingDartAdj d'.symm d.symm ↔
@@ -84,20 +88,20 @@ theorem reflTransGen_nonBacktrackingDartAdj_symm_symm {d d' : G.Dart} :
       nonBacktrackingDartAdj_symm_symm.mpr hd
   exact ⟨fun h => by simpa only [Dart.symm_symm] using key h, key⟩
 
-/-- A dart `c` follows a dart `d` without backtracking exactly when it starts where `d` ends and
-does not end where `d` starts. -/
+/-- A dart {lean}`c` follows a dart {lean}`d` without backtracking exactly when it starts where
+{lean}`d` ends and does not end where {lean}`d` starts. -/
 theorem nonBacktrackingDartAdj_iff {d c : G.Dart} :
     G.NonBacktrackingDartAdj d c ↔ d.snd = c.fst ∧ c.snd ≠ d.fst := by
   refine and_congr_right fun h => not_congr ⟨fun hc => by simp [hc], fun hc => Dart.ext _ _ ?_⟩
   simp [Prod.ext_iff, ← h, hc]
 
-/-- The dart from the end of a dart `d` to a neighbour `z` other than the start of `d` follows `d`
-without backtracking. -/
+/-- The dart from the end of a dart {lean}`d` to a neighbour {lean}`z` other than the start of
+{lean}`d` follows {lean}`d` without backtracking. -/
 theorem nonBacktrackingDartAdj_mk {d : G.Dart} {z : V} (h : G.Adj d.snd z) (hz : z ≠ d.fst) :
     G.NonBacktrackingDartAdj d ⟨(d.snd, z), h⟩ :=
   nonBacktrackingDartAdj_iff.mpr ⟨rfl, hz⟩
 
-/-- A dart has a non-backtracking successor exactly when its end has degree at least `2`. -/
+/-- A dart has a non-backtracking successor exactly when its end has degree at least $`2`. -/
 theorem exists_nonBacktrackingDartAdj_iff {d : G.Dart} [Fintype (G.neighborSet d.snd)] :
     (∃ c, G.NonBacktrackingDartAdj d c) ↔ 2 ≤ G.degree d.snd := by
   rw [← card_neighborFinset_eq_degree]
@@ -163,8 +167,8 @@ theorem isChain_ne_edges_iff_getVert_ne {u v : V} (p : G.Walk u v) :
       · simp only [length_cons] at hi ⊢
         omega
 
-/-- A closed walk is a *non-backtracking cycle* when none of its darts is followed by its reverse,
-including across the closing step: no dart of `p.darts ++ p.darts.take 1` is followed by its
+/-- A closed walk is a _non-backtracking cycle_ when none of its darts is followed by its reverse,
+including across the closing step: no dart of {lean}`p.darts ++ p.darts.take 1` is followed by its
 reverse. In Terras's terms it is a closed path without backtracking and without tail. The walk of
 length zero is one vacuously. -/
 def IsNonBacktrackingCycle {u : V} (p : G.Walk u u) : Prop :=

@@ -13,62 +13,71 @@ import TauCeti.Analysis.Matrix.Eigenvalues.EigenspaceProjection
 import TauCeti.Analysis.Normed.Lp.PiLp.Basic
 import TauCeti.Combinatorics.SimpleGraph.AdjMatrix.Automorphism
 import TauCeti.Order.RelIso.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Main eigenvalues, main angles and walk counts
 
-Let `G` be a finite simple graph on `n` vertices with real adjacency matrix `A`, acting on
-Euclidean space `EuclideanSpace ℝ V`, and let `𝟙` be the all-ones vector. For a real `θ` let
-`P_θ` be the orthogonal projection onto the `θ`-eigenspace of `A`. An eigenvalue `θ` is *main*
-when its eigenspace is not orthogonal to `𝟙`, that is when `P_θ 𝟙 ≠ 0`, and its *main angle* is
-`β_θ = ‖P_θ 𝟙‖ / √n`. The main eigenvalues and angles determine the numbers `N_h = 𝟙ᵀ Aʰ 𝟙` of
-walks of length `h`: `N_h = n ∑_θ β_θ² θʰ`, the sum over the distinct eigenvalues. On a
-nonempty vertex type, a graph is regular exactly when `𝟙` is an eigenvector, which happens exactly
-when there is a single main eigenvalue. Since every automorphism commutes with each `P_θ` and
-fixes `𝟙`, the vectors `P_θ 𝟙` are constant on the orbits of the automorphism group, and being
-pairwise orthogonal they bound the number of main eigenvalues by the number of orbits.
+Let $`G` be a finite simple graph on $`n` vertices with real adjacency matrix $`A`, acting on
+Euclidean space {forward_lean}`EuclideanSpace ℝ V`, and let $`𝟙` be the all-ones vector. For a real
+$`\theta` let $`P_{\theta}` be the orthogonal projection onto the $`\theta`-eigenspace of $`A`. An
+eigenvalue $`\theta` is _main_ when its eigenspace is not orthogonal to $`𝟙`, that is when
+$`P_{\theta} 𝟙 \ne 0`, and its _main angle_ is $`\beta_{\theta} = \|P_{\theta} 𝟙\| / \sqrt{n}`. The
+main eigenvalues and angles determine the numbers $`N_h = 𝟙^T A^h 𝟙` of walks of length $`h`:
+$`N_h = n \sum_{\theta} \beta_{\theta}^2 \theta^h`, the sum over the distinct eigenvalues. On a
+nonempty vertex type, a graph is regular exactly when $`𝟙` is an eigenvector, which happens exactly
+when there is a single main eigenvalue. Since every automorphism commutes with each $`P_{\theta}`
+and fixes $`𝟙`, the vectors $`P_{\theta} 𝟙` are constant on the orbits of the automorphism group,
+and being pairwise orthogonal they bound the number of main eigenvalues by the number of orbits.
 
 The general facts about the eigenspace projections of a Hermitian matrix used here are in
-`TauCeti.Analysis.Matrix.Eigenvalues.EigenspaceProjection`; the action of automorphisms on
-eigenvectors is `SimpleGraph.adjMatrix_mulVec_comp_symm`.
+{module}`TauCeti.Analysis.Matrix.Eigenvalues.EigenspaceProjection`; the action of automorphisms on
+eigenvectors is {name}`SimpleGraph.adjMatrix_mulVec_comp_symm`.
 
 ## Main definitions
 
-* `SimpleGraph.onesVec`: the all-ones vector `𝟙` of Euclidean space.
-* `SimpleGraph.adjEigenspace`: the `θ`-eigenspace of the real adjacency matrix.
-* `SimpleGraph.adjEigenspaceProjection`: the matrix `∑ vᵢ vᵢᵀ` over the vectors of Mathlib's
-  orthonormal eigenvector basis with eigenvalue `θ`.
-* `SimpleGraph.IsMainEigenvalue`: the eigenspace of `θ` is not orthogonal to `𝟙`.
-* `SimpleGraph.mainAngle`: the main angle `β_θ = ‖P_θ 𝟙‖ / √n`.
-* `SimpleGraph.walkCount`: the number `N_h` of walks of length `h`.
+* {forward}`SimpleGraph.onesVec`: the all-ones vector $`𝟙` of Euclidean space.
+* {forward}`SimpleGraph.adjEigenspace`: the $`\theta`-eigenspace of the real adjacency matrix.
+* {forward}`SimpleGraph.adjEigenspaceProjection`: the matrix $`\sum v_i v_i^T` over the vectors of
+  Mathlib's orthonormal eigenvector basis with eigenvalue $`\theta`.
+* {forward}`SimpleGraph.IsMainEigenvalue`: the eigenspace of $`\theta` is not orthogonal to $`𝟙`.
+* {forward}`SimpleGraph.mainAngle`: the main angle $`\beta_{\theta} = \|P_{\theta} 𝟙\| / \sqrt{n}`.
+* {forward}`SimpleGraph.walkCount`: the number $`N_h` of walks of length $`h`.
 
 ## Main results
 
-* `SimpleGraph.toEuclideanLin_adjEigenspaceProjection`: `adjEigenspaceProjection θ` is the
-  matrix of `P_θ`.
-* `SimpleGraph.adjMatrix_pow_eq_sum_adjEigenspaceProjection`: `Aʰ = ∑_θ θʰ P_θ`.
-* `SimpleGraph.walkCount_eq_sum_mainAngle`: `N_h = n ∑_θ β_θ² θʰ`.
-* `SimpleGraph.sum_mainAngle_sq`: on a nonempty vertex type, `∑_θ β_θ² = 1`.
-* `SimpleGraph.card_filter_isMainEigenvalue_eq_one_iff`: on a nonempty vertex type, `G` is
+* {forward}`SimpleGraph.toEuclideanLin_adjEigenspaceProjection`:
+  $`\operatorname{adjEigenspaceProjection}(\theta)` is the matrix of $`P_{\theta}`.
+* {forward}`SimpleGraph.adjMatrix_pow_eq_sum_adjEigenspaceProjection`:
+  $`A^h = \sum_{\theta} \theta^h P_{\theta}`.
+* {forward}`SimpleGraph.walkCount_eq_sum_mainAngle`:
+  $`N_h = n \sum_{\theta} \beta_{\theta}^2 \theta^h`.
+* {forward}`SimpleGraph.sum_mainAngle_sq`: on a nonempty vertex type,
+  $`\sum_{\theta} \beta_{\theta}^2 = 1`.
+* {forward}`SimpleGraph.card_filter_isMainEigenvalue_eq_one_iff`: on a nonempty vertex type, $`G` is
   regular exactly when it has exactly one main eigenvalue.
-* `SimpleGraph.card_filter_isMainEigenvalue_le_natCard_quot`: the number of main eigenvalues is
-  at most the number of orbits of the automorphism group.
-* `SimpleGraph.card_mainEigenvalue`: the last two results together.
+* {forward}`SimpleGraph.card_filter_isMainEigenvalue_le_natCard_quot`: the number of main
+  eigenvalues is at most the number of orbits of the automorphism group.
+* {forward}`SimpleGraph.card_mainEigenvalue`: the last two results together.
 
 ## Provenance
 
-Google DeepMind's `formal-papers` has earlier Lean formalizations of several of these results, in
-a different setup: `PaperLib/Combinatorics/SpectralGraph/SpectralProjection.lean` defines
-`SimpleGraph.spectralProj` as the matrix of the orthogonal projection onto an eigenspace and proves
-`sum_spectralProj_eq_one` and `sum_pow_smul_spectralProj_eq_adjMatrix_pow`;
-`MainEigenvalue.lean` defines `SimpleGraph.IsMainEigenvalue` through an eigenvector with nonzero
-coordinate sum and proves `ncard_mainEigenvalues_eq_one_iff` (regular exactly when there is one
-main eigenvalue); `GeneralizedCospectral.lean` has `adjWalkCount`, `mainAngleWeight` (the number
-`n β_θ²`) and the walk-count formula `adjWalkCount_cast_eq_sum_mainAngleWeight`.
+Google DeepMind's formal-papers repository has earlier Lean formalizations of several of these
+results, in a different setup: the file PaperLib/Combinatorics/SpectralGraph/SpectralProjection.lean
+defines SimpleGraph.spectralProj as the matrix of the orthogonal projection onto an eigenspace and
+proves a lemma that these matrices sum to the identity and a lemma writing the powers of the
+adjacency matrix as a weighted sum of these matrices;
+{module}`TauCeti.Combinatorics.SimpleGraph.AdjMatrix.MainEigenvalue` defines
+{forward}`SimpleGraph.IsMainEigenvalue` through an eigenvector with nonzero coordinate sum and
+proves a lemma that a graph is regular exactly when it has one main eigenvalue; its
+generalized cospectrality file has adjWalkCount, mainAngleWeight (the number $`n \beta_{\theta}^2`)
+and the walk-count formula expressing adjWalkCount through mainAngleWeight.
 
 ## References
 
-* D. Cvetković, P. Rowlinson and S. Simić, *An Introduction to the Theory of Graph Spectra*,
+* D. Cvetković, P. Rowlinson and S. Simić, _An Introduction to the Theory of Graph Spectra_,
   London Mathematical Society Student Texts 75, Cambridge University Press (2010),
   Theorem 1.3.5 (p. 15) and Corollaries 3.9.10 and 3.9.12 (pp. 86–87).
 -/
@@ -81,17 +90,17 @@ namespace SimpleGraph
 
 /-! ### The all-ones vector -/
 
-/-- The all-ones vector `𝟙` of Euclidean space. -/
+/-- The all-ones vector $`𝟙` of Euclidean space. -/
 noncomputable def onesVec {V : Type*} : EuclideanSpace ℝ V := WithLp.toLp 2 fun _ ↦ 1
 
-/-- The defining formula of `SimpleGraph.onesVec`. -/
+/-- The defining formula of {name}`SimpleGraph.onesVec`. -/
 theorem onesVec_def {V : Type*} : (onesVec : EuclideanSpace ℝ V) = WithLp.toLp 2 fun _ ↦ 1 := (rfl)
 
-/-- Every coordinate of the all-ones vector is `1`. -/
+/-- Every coordinate of the all-ones vector is $`1`. -/
 @[simp]
 theorem onesVec_apply {V : Type*} (x : V) : (onesVec : EuclideanSpace ℝ V) x = 1 := (rfl)
 
-/-- The underlying function of the all-ones vector is the constant function `1`. -/
+/-- The underlying function of the all-ones vector is the constant function $`1`. -/
 @[simp]
 theorem ofLp_onesVec {V : Type*} : (onesVec : EuclideanSpace ℝ V).ofLp = 1 := (rfl)
 
@@ -124,17 +133,17 @@ variable [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]
 
 /-! ### Eigenspaces and their orthogonal projections -/
 
-/-- The eigenspace of the real adjacency matrix for `θ`, in Euclidean space. -/
+/-- The eigenspace of the real adjacency matrix for {lean}`θ`, in Euclidean space. -/
 noncomputable def adjEigenspace (θ : ℝ) : Submodule ℝ (EuclideanSpace ℝ V) :=
   Module.End.eigenspace (toEuclideanLin (G.adjMatrix ℝ)) θ
 
-/-- The defining formula of `SimpleGraph.adjEigenspace`. -/
+/-- The defining formula of {name}`SimpleGraph.adjEigenspace`. -/
 theorem adjEigenspace_def (θ : ℝ) :
     G.adjEigenspace θ = Module.End.eigenspace (toEuclideanLin (G.adjMatrix ℝ)) θ := (rfl)
 
 variable {G} in
-/-- A vector lies in `G.adjEigenspace θ` exactly when the adjacency matrix multiplies it by
-`θ`. -/
+/-- A vector lies in {lean}`G.adjEigenspace θ` exactly when the adjacency matrix multiplies it by
+{lean}`θ`. -/
 @[simp]
 theorem mem_adjEigenspace_iff {θ : ℝ} {v : EuclideanSpace ℝ V} :
     v ∈ G.adjEigenspace θ ↔ G.adjMatrix ℝ *ᵥ v.ofLp = θ • v.ofLp := by
@@ -149,7 +158,7 @@ theorem isOrtho_adjEigenspace {θ θ' : ℝ} (h : θ ≠ θ') :
     (isSymmetric_toEuclideanLin_iff.mpr (G.isHermitian_adjMatrix ℝ)).orthogonalFamily_eigenspaces
       h ⟨_, hv⟩ ⟨_, hw⟩
 
-/-- `θ` belongs to the adjacency spectrum exactly when its eigenspace is nonzero. -/
+/-- {lean}`θ` belongs to the adjacency spectrum exactly when its eigenspace is nonzero. -/
 theorem adjEigenspace_ne_bot_iff {θ : ℝ} : G.adjEigenspace θ ≠ ⊥ ↔ θ ∈ G.adjSpectrum := by
   rw [mem_adjSpectrum_iff, ← spectrum_toLpLin 2, ← Module.End.hasEigenvalue_iff_mem_spectrum,
     Module.End.hasEigenvalue_iff, adjEigenspace_def]
@@ -160,32 +169,32 @@ theorem eigenvalues_mem_adjSpectrum (x : V) :
     (G.isHermitian_adjMatrix ℝ).eigenvalues x ∈ G.adjSpectrum :=
   G.mem_adjSpectrum_iff.mpr ((G.isHermitian_adjMatrix ℝ).eigenvalues_mem_spectrum_real x)
 
-/-- **Resolution of the identity.** A vector is the sum of its orthogonal projections onto the
+/-- *Resolution of the identity.* A vector is the sum of its orthogonal projections onto the
 eigenspaces of the adjacency matrix, over the distinct eigenvalues. -/
 theorem sum_starProjection_adjEigenspace_apply (v : EuclideanSpace ℝ V) :
     ∑ θ ∈ G.adjSpectrum.toFinset, (G.adjEigenspace θ).starProjection v = v :=
   (G.isHermitian_adjMatrix ℝ).sum_starProjection_eigenspace_toEuclideanLin_apply
     (fun x ↦ Multiset.mem_toFinset.mpr (G.eigenvalues_mem_adjSpectrum x)) v
 
-/-- **Spectral decomposition of the powers of the adjacency matrix.** `Aʰ v = ∑ θʰ • P_θ v`, the
-sum over the distinct eigenvalues `θ`, where `P_θ` is the orthogonal projection onto the
-`θ`-eigenspace. -/
+/-- *Spectral decomposition of the powers of the adjacency matrix.*
+$`A^h v = \sum \theta^h P_{\theta} v`, the sum over the distinct eigenvalues $`\theta`, where
+$`P_{\theta}` is the orthogonal projection onto the $`\theta`-eigenspace. -/
 theorem toEuclideanLin_adjMatrix_pow_apply_eq_sum (h : ℕ) (v : EuclideanSpace ℝ V) :
     toEuclideanLin (G.adjMatrix ℝ ^ h) v =
       ∑ θ ∈ G.adjSpectrum.toFinset, θ ^ h • (G.adjEigenspace θ).starProjection v :=
   (G.isHermitian_adjMatrix ℝ).toEuclideanLin_pow_apply_eq_sum
     (fun x ↦ Multiset.mem_toFinset.mpr (G.eigenvalues_mem_adjSpectrum x)) h v
 
-/-- The matrix `∑ vᵢ vᵢᵀ`, over the vectors `vᵢ` of Mathlib's orthonormal eigenvector basis of
-the real adjacency matrix whose eigenvalue is `θ` (the zero matrix when `θ` is not an
-eigenvalue). By `SimpleGraph.toEuclideanLin_adjEigenspaceProjection` it is the matrix of the
-orthogonal projection `P_θ` onto the `θ`-eigenspace. -/
+/-- The matrix $`\sum v_i v_i^T`, over the vectors $`v_i` of Mathlib's orthonormal eigenvector basis
+of the real adjacency matrix whose eigenvalue is {lean}`θ` (the zero matrix when {lean}`θ` is not an
+eigenvalue). By {forward}`SimpleGraph.toEuclideanLin_adjEigenspaceProjection` it is the matrix of
+the orthogonal projection $`P_{\theta}` onto the {lean}`θ`-eigenspace. -/
 noncomputable def adjEigenspaceProjection (θ : ℝ) : Matrix V V ℝ :=
   ∑ i with (G.isHermitian_adjMatrix ℝ).eigenvalues i = θ,
     vecMulVec ⇑((G.isHermitian_adjMatrix ℝ).eigenvectorBasis i)
       ⇑((G.isHermitian_adjMatrix ℝ).eigenvectorBasis i)
 
-/-- The entries of `SimpleGraph.adjEigenspaceProjection`. -/
+/-- The entries of {name}`SimpleGraph.adjEigenspaceProjection`. -/
 theorem adjEigenspaceProjection_apply (θ : ℝ) (x y : V) :
     G.adjEigenspaceProjection θ x y =
       ∑ i with (G.isHermitian_adjMatrix ℝ).eigenvalues i = θ,
@@ -193,8 +202,8 @@ theorem adjEigenspaceProjection_apply (θ : ℝ) (x y : V) :
           (G.isHermitian_adjMatrix ℝ).eigenvectorBasis i y := by
   simp [adjEigenspaceProjection, Matrix.sum_apply, vecMulVec_apply]
 
-/-- **The eigenspace projection.** `adjEigenspaceProjection θ` is the matrix of the orthogonal
-projection onto `adjEigenspace θ`, a map that involves no choice of eigenvector basis. -/
+/-- *The eigenspace projection.* {lean}`G.adjEigenspaceProjection θ` is the matrix of the orthogonal
+projection onto {lean}`G.adjEigenspace θ`, a map that involves no choice of eigenvector basis. -/
 theorem toEuclideanLin_adjEigenspaceProjection (θ : ℝ) :
     toEuclideanLin (G.adjEigenspaceProjection θ) =
       ((G.adjEigenspace θ).starProjection : EuclideanSpace ℝ V →ₗ[ℝ] EuclideanSpace ℝ V) := by
@@ -202,7 +211,8 @@ theorem toEuclideanLin_adjEigenspaceProjection (θ : ℝ) :
   simpa only [star_trivial, RCLike.ofReal_real_eq_id, id_eq] using
     (G.isHermitian_adjMatrix ℝ).toEuclideanLin_sum_vecMulVec_eigenvectorBasis θ
 
-/-- The matrix `adjEigenspaceProjection θ` is zero when `θ` is not an adjacency eigenvalue. -/
+/-- The matrix {lean}`G.adjEigenspaceProjection θ` is zero when {lean}`θ` is not an adjacency
+eigenvalue. -/
 theorem adjEigenspaceProjection_eq_zero_of_notMem_adjSpectrum {θ : ℝ} (hθ : θ ∉ G.adjSpectrum) :
     G.adjEigenspaceProjection θ = 0 := by
   refine toEuclideanLin.injective (LinearMap.ext fun v ↦ ?_)
@@ -211,8 +221,8 @@ theorem adjEigenspaceProjection_eq_zero_of_notMem_adjSpectrum {θ : ℝ} (hθ : 
   exact (Submodule.eq_bot_iff _).mp (not_not.mp (mt G.adjEigenspace_ne_bot_iff.mp hθ)) _
     ((G.adjEigenspace θ).starProjection_apply_mem v)
 
-/-- The matrices `adjEigenspaceProjection θ`, over the distinct eigenvalues `θ`, sum to the
-identity matrix. -/
+/-- The matrices $`\operatorname{adjEigenspaceProjection}(\theta)`, over the distinct eigenvalues
+$`\theta`, sum to the identity matrix. -/
 theorem sum_adjEigenspaceProjection :
     ∑ θ ∈ G.adjSpectrum.toFinset, G.adjEigenspaceProjection θ = 1 := by
   refine toEuclideanLin.injective (LinearMap.ext fun v ↦ ?_)
@@ -220,8 +230,9 @@ theorem sum_adjEigenspaceProjection :
     ContinuousLinearMap.coe_coe, sum_starProjection_adjEigenspace_apply, toLpLin_one,
     LinearMap.id_apply]
 
-/-- **Spectral decomposition of the powers of the adjacency matrix.** `Aʰ = ∑ θʰ • P_θ`, the sum
-over the distinct eigenvalues `θ`, where `P_θ = adjEigenspaceProjection θ`. -/
+/-- *Spectral decomposition of the powers of the adjacency matrix.*
+$`A^h = \sum \theta^h P_{\theta}`, the sum over the distinct eigenvalues $`\theta`, where
+$`P_{\theta} = \operatorname{adjEigenspaceProjection}(\theta)`. -/
 theorem adjMatrix_pow_eq_sum_adjEigenspaceProjection (h : ℕ) :
     G.adjMatrix ℝ ^ h = ∑ θ ∈ G.adjSpectrum.toFinset, θ ^ h • G.adjEigenspaceProjection θ := by
   refine toEuclideanLin.injective (LinearMap.ext fun v ↦ ?_)
@@ -230,26 +241,26 @@ theorem adjMatrix_pow_eq_sum_adjEigenspaceProjection (h : ℕ) :
 
 /-! ### Main eigenvalues and main angles -/
 
-/-- `θ` is a **main eigenvalue** of `G` when its eigenspace is not orthogonal to the all-ones
-vector `𝟙`. -/
+/-- {lean}`θ` is a *main eigenvalue* of {lean}`G` when its eigenspace is not orthogonal to the
+all-ones vector $`𝟙`. -/
 def IsMainEigenvalue (θ : ℝ) : Prop :=
   ∃ v ∈ G.adjEigenspace θ, inner ℝ v onesVec ≠ (0 : ℝ)
 
-/-- The **main angle** `β_θ = ‖P_θ 𝟙‖ / √n` of `θ`, where `P_θ` is the orthogonal projection onto
-the `θ`-eigenspace and `n` is the number of vertices. Since `‖𝟙‖ = √n`, for `n > 0` this is the
-cosine of the angle between the all-ones vector `𝟙` and the `θ`-eigenspace; for `n = 0` it is
-`0`. -/
+/-- The *main angle* $`\beta_{\theta} = \|P_{\theta} 𝟙\| / \sqrt{n}` of {lean}`θ`, where
+$`P_{\theta}` is the orthogonal projection onto the {lean}`θ`-eigenspace and $`n` is the number of
+vertices. Since $`\|𝟙\| = \sqrt{n}`, for $`n > 0` this is the cosine of the angle between the
+all-ones vector $`𝟙` and the {lean}`θ`-eigenspace; for $`n = 0` it is $`0`. -/
 noncomputable def mainAngle (θ : ℝ) : ℝ :=
   ‖(G.adjEigenspace θ).starProjection onesVec‖ / √(Fintype.card V)
 
 variable {G} {θ : ℝ}
 
-/-- The defining property of `SimpleGraph.IsMainEigenvalue`. -/
+/-- The defining property of {name}`SimpleGraph.IsMainEigenvalue`. -/
 theorem isMainEigenvalue_iff :
     G.IsMainEigenvalue θ ↔ ∃ v ∈ G.adjEigenspace θ, inner ℝ v onesVec ≠ (0 : ℝ) := (Iff.rfl)
 
-/-- `θ` is a main eigenvalue exactly when the adjacency matrix has an eigenvector for `θ` whose
-coordinates do not sum to zero. -/
+/-- {lean}`θ` is a main eigenvalue exactly when the adjacency matrix has an eigenvector for
+{lean}`θ` whose coordinates do not sum to zero. -/
 theorem isMainEigenvalue_iff_exists_sum_ne_zero :
     G.IsMainEigenvalue θ ↔ ∃ f : V → ℝ, G.adjMatrix ℝ *ᵥ f = θ • f ∧ ∑ x, f x ≠ 0 := by
   rw [isMainEigenvalue_iff]
@@ -259,8 +270,8 @@ theorem isMainEigenvalue_iff_exists_sum_ne_zero :
   · rintro ⟨f, hf, h⟩
     exact ⟨WithLp.toLp 2 f, mem_adjEigenspace_iff.mpr hf, by simpa using h⟩
 
-/-- `θ` is a main eigenvalue exactly when the orthogonal projection of the all-ones vector onto
-the `θ`-eigenspace is nonzero. -/
+/-- {lean}`θ` is a main eigenvalue exactly when the orthogonal projection of the all-ones vector
+onto the {lean}`θ`-eigenspace is nonzero. -/
 theorem isMainEigenvalue_iff_starProjection_ne_zero :
     G.IsMainEigenvalue θ ↔ (G.adjEigenspace θ).starProjection onesVec ≠ 0 := by
   rw [Ne, Submodule.starProjection_apply_eq_zero_iff, isMainEigenvalue_iff,
@@ -276,7 +287,7 @@ theorem IsMainEigenvalue.mem_adjSpectrum (h : G.IsMainEigenvalue θ) : θ ∈ G.
   rw [hv, inner_zero_left]
 
 variable (G) in
-/-- The defining formula of `SimpleGraph.mainAngle`. -/
+/-- The defining formula of {name}`SimpleGraph.mainAngle`. -/
 theorem mainAngle_def (θ : ℝ) :
     G.mainAngle θ = ‖(G.adjEigenspace θ).starProjection onesVec‖ / √(Fintype.card V) := (rfl)
 
@@ -292,8 +303,8 @@ theorem starProjection_adjEigenspace_onesVec_of_isEmpty [IsEmpty V] :
   Subsingleton.elim _ _
 
 variable (G) in
-/-- The squared norm of the projection of the all-ones vector onto the `θ`-eigenspace is
-`n β_θ²`. -/
+/-- The squared norm of the projection of the all-ones vector onto the {lean}`θ`-eigenspace is
+$`n \beta_{\theta}^2`. -/
 theorem card_mul_mainAngle_sq (θ : ℝ) :
     Fintype.card V * G.mainAngle θ ^ 2 = ‖(G.adjEigenspace θ).starProjection onesVec‖ ^ 2 := by
   rw [mainAngle_def, div_pow, Real.sq_sqrt (Nat.cast_nonneg _)]
@@ -301,7 +312,7 @@ theorem card_mul_mainAngle_sq (θ : ℝ) :
   · simp [starProjection_adjEigenspace_onesVec_of_isEmpty]
   · field_simp
 
-/-- The main angle of `θ` vanishes exactly when `θ` is not a main eigenvalue. -/
+/-- The main angle of {lean}`θ` vanishes exactly when {lean}`θ` is not a main eigenvalue. -/
 theorem mainAngle_eq_zero_iff : G.mainAngle θ = 0 ↔ ¬ G.IsMainEigenvalue θ := by
   rcases isEmpty_or_nonempty V with hV | hV
   · simp [mainAngle_def, isMainEigenvalue_iff_starProjection_ne_zero,
@@ -310,7 +321,7 @@ theorem mainAngle_eq_zero_iff : G.mainAngle θ = 0 ↔ ¬ G.IsMainEigenvalue θ 
       or_iff_left (Real.sqrt_pos.2 (Nat.cast_pos.2 Fintype.card_pos)).ne', norm_eq_zero,
       isMainEigenvalue_iff_starProjection_ne_zero, not_not]
 
-/-- The main angle of `θ` is positive exactly when `θ` is a main eigenvalue. -/
+/-- The main angle of {lean}`θ` is positive exactly when {lean}`θ` is a main eigenvalue. -/
 theorem mainAngle_pos_iff : 0 < G.mainAngle θ ↔ G.IsMainEigenvalue θ := by
   rw [(G.mainAngle_nonneg θ).lt_iff_ne', Ne, mainAngle_eq_zero_iff, not_not]
 
@@ -318,26 +329,26 @@ theorem mainAngle_pos_iff : 0 < G.mainAngle θ ↔ G.IsMainEigenvalue θ := by
 
 variable (G)
 
-/-- The number `N_h` of walks of length `h` in `G`, with arbitrary endpoints. -/
+/-- The number $`N_h` of walks of length {lean}`h` in {lean}`G`, with arbitrary endpoints. -/
 def walkCount (h : ℕ) : ℕ := ∑ x, ∑ y, (G.finsetWalkLength h x y).card
 
-/-- The defining formula of `SimpleGraph.walkCount`. -/
+/-- The defining formula of {name}`SimpleGraph.walkCount`. -/
 theorem walkCount_def (h : ℕ) : G.walkCount h = ∑ x, ∑ y, #(G.finsetWalkLength h x y) := (rfl)
 
-/-- The number of walks of length `h` is `𝟙ᵀ Aʰ 𝟙`, the sum of the entries of the `h`-th power of
-the adjacency matrix. -/
+/-- The number of walks of length {lean}`h` is $`𝟙^T A^h 𝟙`, the sum of the entries of the
+{lean}`h`-th power of the adjacency matrix. -/
 theorem natCast_walkCount_eq_dotProduct (R : Type*) [Semiring R] (h : ℕ) :
     (G.walkCount h : R) = (1 : V → R) ⬝ᵥ (G.adjMatrix R ^ h *ᵥ 1) := by
   simp [walkCount_def, dotProduct, mulVec, adjMatrix_pow_apply_eq_card_walk]
 
-/-- The walks of length `0` are the vertices. -/
+/-- The walks of length $`0` are the vertices. -/
 @[simp]
 theorem walkCount_zero : G.walkCount 0 = Fintype.card V := by
   simpa using G.natCast_walkCount_eq_dotProduct ℕ 0
 
-/-- **Walk counts from main angles.** `N_h = n ∑_θ β_θ² θʰ`, the sum over the distinct
-eigenvalues `θ`. The terms of the eigenvalues that are not main vanish, since their main angles
-are `0` (`SimpleGraph.mainAngle_eq_zero_iff`). -/
+/-- *Walk counts from main angles.* $`N_h = n \sum_{\theta} \beta_{\theta}^2 \theta^h`, the sum over
+the distinct eigenvalues $`\theta`. The terms of the eigenvalues that are not main vanish, since
+their main angles are $`0` ({name}`SimpleGraph.mainAngle_eq_zero_iff`). -/
 theorem walkCount_eq_sum_mainAngle (h : ℕ) :
     (G.walkCount h : ℝ) =
       Fintype.card V * ∑ θ ∈ G.adjSpectrum.toFinset, G.mainAngle θ ^ 2 * θ ^ h := by
@@ -351,7 +362,7 @@ theorem walkCount_eq_sum_mainAngle (h : ℕ) :
     ← real_inner_self_eq_norm_sq, Submodule.inner_starProjection_left_eq_right,
     Submodule.starProjection_eq_self_iff.mpr (Submodule.starProjection_apply_mem _ _)]
 
-/-- The squares of the main angles, over the distinct eigenvalues, sum to `1`. -/
+/-- The squares of the main angles, over the distinct eigenvalues, sum to $`1`. -/
 theorem sum_mainAngle_sq [Nonempty V] : ∑ θ ∈ G.adjSpectrum.toFinset, G.mainAngle θ ^ 2 = 1 := by
   have h := G.walkCount_eq_sum_mainAngle 0
   simp only [walkCount_zero, pow_zero, mul_one] at h
@@ -361,13 +372,14 @@ theorem sum_mainAngle_sq [Nonempty V] : ∑ θ ∈ G.adjSpectrum.toFinset, G.mai
 
 variable {G}
 
-/-- The all-ones vector lies in the `θ`-eigenspace exactly when every vertex has degree `θ`. -/
+/-- The all-ones vector lies in the {lean}`θ`-eigenspace exactly when every vertex has degree
+{lean}`θ`. -/
 theorem onesVec_mem_adjEigenspace_iff :
     onesVec ∈ G.adjEigenspace θ ↔ ∀ x, (G.degree x : ℝ) = θ := by
   simp [mem_adjEigenspace_iff, funext_iff]
 
-/-- On a nonempty vertex type, the only main eigenvalue of a graph that is regular of degree `k`
-is `k`. -/
+/-- On a nonempty vertex type, the only main eigenvalue of a graph that is regular of degree
+{lean}`k` is {lean}`k`. -/
 theorem IsRegularOfDegree.isMainEigenvalue_iff [Nonempty V] {k : ℕ}
     (hG : G.IsRegularOfDegree k) : G.IsMainEigenvalue θ ↔ θ = k := by
   have h1 : onesVec ∈ G.adjEigenspace k :=
@@ -381,7 +393,7 @@ theorem IsRegularOfDegree.isMainEigenvalue_iff [Nonempty V] {k : ℕ}
     exact SimpleGraph.isMainEigenvalue_iff.mpr ⟨onesVec, h1, by simp⟩
 
 variable (G) in
-/-- **Regularity and main eigenvalues.** A graph on a nonempty vertex type is regular exactly
+/-- *Regularity and main eigenvalues.* A graph on a nonempty vertex type is regular exactly
 when it has exactly one main eigenvalue. -/
 theorem card_filter_isMainEigenvalue_eq_one_iff [Nonempty V] [DecidablePred G.IsMainEigenvalue] :
     #{θ ∈ G.adjSpectrum.toFinset | G.IsMainEigenvalue θ} = 1 ↔ ∃ k, G.IsRegularOfDegree k := by
@@ -404,14 +416,14 @@ theorem card_filter_isMainEigenvalue_eq_one_iff [Nonempty V] [DecidablePred G.Is
 
 /-! ### Automorphisms -/
 
-/-- An automorphism of `G` maps each eigenspace of the adjacency matrix to itself. -/
+/-- An automorphism of {lean}`G` maps each eigenspace of the adjacency matrix to itself. -/
 theorem Iso.piLpCongrLeft_mem_adjEigenspace (φ : G ≃g G) {v : EuclideanSpace ℝ V}
     (hv : v ∈ G.adjEigenspace θ) :
     LinearIsometryEquiv.piLpCongrLeft 2 ℝ ℝ φ.toEquiv v ∈ G.adjEigenspace θ := by
   rw [mem_adjEigenspace_iff, LinearIsometryEquiv.ofLp_piLpCongrLeft, RelIso.coe_symm_toEquiv]
   exact G.adjMatrix_mulVec_comp_symm φ (mem_adjEigenspace_iff.mp hv)
 
-/-- An automorphism of `G` maps each eigenspace of the adjacency matrix onto itself. -/
+/-- An automorphism of {lean}`G` maps each eigenspace of the adjacency matrix onto itself. -/
 theorem Iso.map_piLpCongrLeft_adjEigenspace (φ : G ≃g G) (θ : ℝ) :
     (G.adjEigenspace θ).map
         (LinearIsometryEquiv.piLpCongrLeft 2 ℝ ℝ φ.toEquiv).toLinearEquiv.toLinearMap =
@@ -424,7 +436,7 @@ theorem Iso.map_piLpCongrLeft_adjEigenspace (φ : G ≃g G) (θ : ℝ) :
   exact φ.symm.piLpCongrLeft_mem_adjEigenspace hw
 
 /-- The orthogonal projection onto an eigenspace of the adjacency matrix commutes with the
-automorphisms of `G`. -/
+automorphisms of {lean}`G`. -/
 theorem Iso.starProjection_adjEigenspace_piLpCongrLeft (φ : G ≃g G) (θ : ℝ)
     (v : EuclideanSpace ℝ V) :
     (G.adjEigenspace θ).starProjection (LinearIsometryEquiv.piLpCongrLeft 2 ℝ ℝ φ.toEquiv v) =
@@ -445,7 +457,7 @@ theorem Iso.starProjection_adjEigenspace_onesVec_apply_apply (φ : G ≃g G) (θ
   simpa only [RelIso.coe_fn_toEquiv] using h
 
 variable (G) in
-/-- **Main eigenvalues and orbits.** The number of main eigenvalues is at most the number of
+/-- *Main eigenvalues and orbits.* The number of main eigenvalues is at most the number of
 orbits of the automorphism group on the vertices. -/
 theorem card_filter_isMainEigenvalue_le_natCard_quot [DecidablePred G.IsMainEigenvalue] :
     #{θ ∈ G.adjSpectrum.toFinset | G.IsMainEigenvalue θ} ≤
@@ -476,7 +488,7 @@ theorem card_filter_isMainEigenvalue_le_natCard_quot [DecidablePred G.IsMainEige
 
 variable (G) in
 open Classical in
-/-- **Regularity and main eigenvalues.** A graph on a nonempty vertex type is regular exactly
+/-- *Regularity and main eigenvalues.* A graph on a nonempty vertex type is regular exactly
 when it has exactly one main eigenvalue, and the number of main eigenvalues is at most the number
 of orbits of the automorphism group. -/
 theorem card_mainEigenvalue [Nonempty V] :

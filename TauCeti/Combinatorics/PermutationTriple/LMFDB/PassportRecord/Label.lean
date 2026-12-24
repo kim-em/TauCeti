@@ -7,22 +7,28 @@ module
 
 public import TauCeti.Combinatorics.PermutationTriple.LMFDB.Label
 public import TauCeti.Combinatorics.PermutationTriple.LMFDB.PassportRecord.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Certifying the full label of a passport record
 
 The validity predicate for a passport record intentionally leaves its stored label string
-unconstrained. `PassportRecord.HasValidLabel` is the additional finite certificate: the full
-string parses, and its group number and ordered partitions agree with the stored fields.
-Together with validity of the record, this certifies that the parsed group is conjugate to
-the monodromy group and that the parsed partitions are the full cycle partitions. Through
-`PassportSpec.hasLabel_iff_exists_conjugate_eq_toPassportSpec` it also identifies the canonical
-reference passport up to conjugation, and `PassportRecord.IsValidAt.hasLabel_iff_hasPassport`
+unconstrained.
+{forward (full := TauCeti.PermutationTriple.LMFDB.PassportRecord.HasValidLabel)}`PassportRecord.HasValidLabel`
+is the additional finite certificate: the full string parses, and its group number and ordered
+partitions agree with the stored fields. Together with validity of the record, this certifies that
+the parsed group is conjugate to the monodromy group and that the parsed partitions are the full
+cycle partitions. Through
+{name (full := TauCeti.PassportSpec.hasLabel_iff_exists_conjugate_eq_toPassportSpec)}`PassportSpec.hasLabel_iff_exists_conjugate_eq_toPassportSpec`
+it also identifies the canonical reference passport up to conjugation, and
+{forward (full := TauCeti.PermutationTriple.LMFDB.PassportRecord.IsValidAt.hasLabel_iff_hasPassport)}`PassportRecord.IsValidAt.hasLabel_iff_hasPassport`
 shows that the certified label labels exactly the passports containing the reference triple.
 
 ## References
 
-* LMFDB, *Belyi map labels*, https://www.lmfdb.org/knowledge/show/belyi.label.
+* LMFDB, _Belyi map labels_, https://www.lmfdb.org/knowledge/show/belyi.label.
 -/
 
 public section
@@ -32,7 +38,7 @@ namespace TauCeti.PermutationTriple.LMFDB.PassportRecord
 variable {n : ℕ} {r : PassportRecord n}
 
 /-- The full stored passport label parses and agrees with the record's group and partition
-fields. This is separate from `IsValidAt`, which does not constrain the label string. -/
+fields. This is separate from {name}`IsValidAt`, which does not constrain the label string. -/
 def HasValidLabel (r : PassportRecord n) : Prop :=
   ∃ L : PassportLabel n, parsePassportLabel n r.plabel = some L ∧
     L.groupNumber = r.group ∧ (L.lam0, L.lam1, L.laminf) = r.lambdas

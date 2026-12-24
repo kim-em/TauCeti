@@ -8,6 +8,9 @@ module
 public import TauCeti.Combinatorics.SimpleGraph.AdditiveFunction
 public import TauCeti.Combinatorics.SimpleGraph.Finite
 import TauCeti.LinearAlgebra.Matrix.ZMatrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coefficient reflections and stuck vectors
@@ -18,15 +21,15 @@ can acquire a negative coefficient. A vector is stuck when no reflection increas
 coordinate; a vertex is precarious when its reflection strictly decreases that coordinate.
 
 These conditions are expressed by the nonnegativity and positivity of coordinates of the graph
-Cartan matrix `2I - A`. In particular, stuck vectors without precarious vertices are precisely
-null vectors. The companion module `TauCeti.Combinatorics.SimpleGraph.AdditiveFunction` proves
-zero propagation and positivity for nonzero nonnegative vectors with nonnegative Cartan image
-on a preconnected graph; see `SimpleGraph.Preconnected.pos_of_graphCartanMatrix_mulVec_nonneg`.
-In particular, nonzero nonnegative null vectors are strictly positive, allowing the
-positive-additive-function theory to be applied. When `2I - A` is positive definite, as on a
-Dynkin diagram, every nonzero nonnegative vector has a precarious vertex; hence the graph contains
-no copy of a graph carrying a nonzero nonnegative weight `m` with `2 * m u ≤ ∑_{w ∼ u} m w`
-(`SimpleGraph.not_isContained_of_posDef_of_two_mul_le_sum`).
+Cartan matrix $`2I - A`. In particular, stuck vectors without precarious vertices are precisely null
+vectors. The companion module {module}`TauCeti.Combinatorics.SimpleGraph.AdditiveFunction` proves
+zero propagation and positivity for nonzero nonnegative vectors with nonnegative Cartan image on a
+preconnected graph; see {name}`SimpleGraph.Preconnected.pos_of_graphCartanMatrix_mulVec_nonneg`. In
+particular, nonzero nonnegative null vectors are strictly positive, allowing the
+positive-additive-function theory to be applied. When $`2I - A` is positive definite, as on a Dynkin
+diagram, every nonzero nonnegative vector has a precarious vertex; hence the graph contains no copy
+of a graph carrying a nonzero nonnegative weight $`m` with $`2 m(u) \le \sum_{w \sim u} m(w)`
+({forward}`SimpleGraph.not_isContained_of_posDef_of_two_mul_le_sum`).
 
 All constructions commute with actual graph isomorphisms. Integer vectors give the coefficient
 game. The Cartan criteria require only a partial order compatible with addition; the
@@ -46,7 +49,7 @@ section Reflection
 
 variable {R : Type*} [AddCommGroup R]
 
-/-- Reflect the coefficient at `i`, leaving all other coefficients unchanged. This uses signed
+/-- Reflect the coefficient at {lean}`i`, leaving all other coefficients unchanged. This uses signed
 subtraction, not truncated subtraction on natural numbers. -/
 def coefficientReflection (i : V) (a : V → R) : V → R :=
   Function.update a i ((∑ j ∈ G.neighborFinset i, a j) - a i)
@@ -133,7 +136,7 @@ end PartialOrder
 
 variable [LinearOrder R] [IsOrderedAddMonoid R]
 
-/-- Stuck vectors without precarious vertices are exactly the null vectors of `2I - A`. -/
+/-- Stuck vectors without precarious vertices are exactly the null vectors of $`2I - A`. -/
 theorem isStuck_and_forall_not_isPrecarious_iff_graphCartanMatrix_mulVec_eq_zero (a : V → R) :
     (G.IsStuck a ∧ ∀ i, ¬ G.IsPrecarious a i) ↔ G.graphCartanMatrix R *ᵥ a = 0 := by
   rw [isStuck_iff_graphCartanMatrix_mulVec_nonneg]
@@ -143,8 +146,8 @@ theorem isStuck_and_forall_not_isPrecarious_iff_graphCartanMatrix_mulVec_eq_zero
 
 end Cartan
 
-/-- A natural-valued position, read in `ℤ^V`, is stuck without precarious vertices exactly when
-it is an additive function: `∑_{j ∼ i} a j = 2 * a i` at every vertex. -/
+/-- A natural-valued position, read in $`\mathbb{Z}^V`, is stuck without precarious vertices exactly
+when it is an additive function: $`\sum_{j \sim i} a(j) = 2 a(i)` at every vertex. -/
 theorem isStuck_and_forall_not_isPrecarious_natCast_iff_sum_eq_two_mul (a : V → ℕ) :
     (G.IsStuck (fun i ↦ (a i : ℤ)) ∧ ∀ i, ¬ G.IsPrecarious (fun i ↦ (a i : ℤ)) i) ↔
       ∀ i, ∑ j ∈ G.neighborFinset i, a j = 2 * a i := by
@@ -153,8 +156,8 @@ theorem isStuck_and_forall_not_isPrecarious_natCast_iff_sum_eq_two_mul (a : V �
   rw [graphCartanMatrix_mulVec_apply, Pi.zero_apply, sub_eq_zero, eq_comm]
   exact_mod_cast Iff.rfl
 
-/-- **On a graph with positive definite `2I - A`, every nonzero nonnegative vector has a
-precarious vertex**, that is a vertex at which the coordinate of `(2I - A) a` is positive. -/
+/-- *On a graph with positive definite $`2I - A`, every nonzero nonnegative vector has a
+precarious vertex*, that is a vertex at which the coordinate of $`(2I - A) a` is positive. -/
 theorem exists_isPrecarious_of_posDef {R : Type*} [Ring R] [LinearOrder R] [IsOrderedAddMonoid R]
     [PosMulMono R] [StarRing R] [TrivialStar R]
     (hC : (G.graphCartanMatrix R).PosDef) {a : V → R} (ha0 : 0 ≤ a) (ha : a ≠ 0) :
@@ -162,10 +165,10 @@ theorem exists_isPrecarious_of_posDef {R : Type*} [Ring R] [LinearOrder R] [IsOr
   simpa only [isPrecarious_iff_graphCartanMatrix_mulVec_pos] using hC.exists_mulVec_pos ha0 ha
 
 omit [Fintype V] in
-/-- **A graph with positive definite `2I - A` contains no graph carrying a nonzero nonnegative
-superadditive weight.** If `2I - A` is positive definite, then `G` contains no copy, induced or
-not, of a locally finite graph `H` carrying a nonzero weight `m ≥ 0` with
-`2 * m u ≤ ∑_{w ∼ u} m w` at every vertex. -/
+/-- *A graph with positive definite $`2I - A` contains no graph carrying a nonzero nonnegative
+superadditive weight.* If $`2I - A` is positive definite, then {lean}`G` contains no copy, induced
+or not, of a locally finite graph {lean}`H` carrying a nonzero weight $`m \ge 0` with
+$`2 m(u) \le \sum_{w \sim u} m(w)` at every vertex. -/
 theorem not_isContained_of_posDef_of_two_mul_le_sum [Finite V] {R : Type*} [Ring R]
     [LinearOrder R] [IsOrderedAddMonoid R] [PosMulMono R] [StarRing R] [TrivialStar R]
     (hC : (G.graphCartanMatrix R).PosDef) {W : Type*} {H : SimpleGraph W} [H.LocallyFinite]

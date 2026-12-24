@@ -12,29 +12,32 @@ import Mathlib.Data.Fintype.EquivFin
 import Mathlib.Data.Fintype.Powerset
 import Mathlib.FieldTheory.Finiteness
 import TauCeti.InformationTheory.Coding.EuclideanDual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The eventown theorem
 
-A family of subsets of an `n`-element set whose members have even size and whose distinct
-members meet in an even number of elements has at most `2 ^ ⌊n / 2⌋` members, and this bound is
-attained. This is the eventown theorem of Berlekamp and of Graver.
+A family of subsets of an $`n`-element set whose members have even size and whose distinct members
+meet in an even number of elements has at most $`2^{\lfloor n / 2\rfloor}` members, and this bound
+is attained. This is the eventown theorem of Berlekamp and of Graver.
 
-The upper bound is a dimension count over `ZMod 2`: the incidence vectors of the members are
+The upper bound is a dimension count over {lean}`ZMod 2`: the incidence vectors of the members are
 pairwise orthogonal, and each is orthogonal to itself, for the dot product, so they span a totally
-isotropic subspace of `α → ZMod 2`. The dot product is nondegenerate, so this subspace has
-dimension at most `⌊n / 2⌋` and at most `2 ^ ⌊n / 2⌋` elements, while distinct members have
-distinct incidence vectors. The extremal family consists of the unions of some of `⌊n / 2⌋`
-pairwise disjoint pairs.
+isotropic subspace of {forward_lean}`α → ZMod 2`. The dot product is nondegenerate, so this subspace
+has dimension at most $`\lfloor n / 2\rfloor` and at most $`2^{\lfloor n / 2\rfloor}` elements,
+while distinct members have distinct incidence vectors. The extremal family consists of the unions
+of some of $`\lfloor n / 2\rfloor` pairwise disjoint pairs.
 
 ## Main results
 
-* `Finset.card_le_two_pow_of_even`: the eventown bound `#F ≤ 2 ^ ⌊n / 2⌋`.
-* `TauCeti.exists_even_card_even_card_inter_card_eq_two_pow`: a family attaining it.
+* {forward}`Finset.card_le_two_pow_of_even`: the eventown bound $`\#F \le 2^{\lfloor n / 2\rfloor}`.
+* {forward}`TauCeti.exists_even_card_even_card_inter_card_eq_two_pow`: a family attaining it.
 
 ## References
 
-* B. Sudakov and P. Vieira, *Two remarks on even and oddtown problems*, arXiv:1610.07907, §1.
+* B. Sudakov and P. Vieira, _Two remarks on even and oddtown problems_, arXiv:1610.07907, §1.
 -/
 
 public section
@@ -43,9 +46,9 @@ namespace Finset
 
 variable {α : Type*} [Fintype α] [DecidableEq α]
 
-/-- **The eventown theorem.** A family of subsets of an `n`-element set whose members have even
-size and whose distinct members meet in an even number of elements has at most `2 ^ ⌊n / 2⌋`
-members. -/
+/-- *The eventown theorem.* A family of subsets of an $`n`-element set whose members have even size
+and whose distinct members meet in an even number of elements has at most
+$`2^{\lfloor n / 2\rfloor}` members. -/
 theorem card_le_two_pow_of_even (F : Finset (Finset α)) (hsize : ∀ A ∈ F, Even #A)
     (hinter : ∀ A ∈ F, ∀ B ∈ F, A ≠ B → Even #(A ∩ B)) :
     #F ≤ 2 ^ (Fintype.card α / 2) := by
@@ -91,9 +94,10 @@ open Finset
 
 variable {α : Type*} [Fintype α] [DecidableEq α]
 
-/-- The eventown bound is attained: some family of `2 ^ ⌊n / 2⌋` subsets of an `n`-element set
-has members of even size and distinct members meeting in an even number of elements. The family
-consists of the unions of some of `⌊n / 2⌋` pairwise disjoint pairs. -/
+/-- The eventown bound is attained: some family of $`2^{\lfloor n / 2\rfloor}` subsets of an
+$`n`-element set has members of even size and distinct members meeting in an even number of
+elements. The family consists of the unions of some of $`\lfloor n / 2\rfloor` pairwise disjoint
+pairs. -/
 theorem exists_even_card_even_card_inter_card_eq_two_pow :
     ∃ F : Finset (Finset α), (∀ A ∈ F, Even #A) ∧
       (∀ A ∈ F, ∀ B ∈ F, A ≠ B → Even #(A ∩ B)) ∧ #F = 2 ^ (Fintype.card α / 2) := by

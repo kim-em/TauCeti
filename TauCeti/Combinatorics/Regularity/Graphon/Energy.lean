@@ -8,42 +8,55 @@ module
 public import TauCeti.Combinatorics.Regularity.Partition.Energy
 public import TauCeti.Combinatorics.DenseGraphLimits.StepGraphon.Finpartition
 public import TauCeti.Combinatorics.DenseGraphLimits.StepGraphon.FiniteGraph.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite partition energy as graphon partition energy
 
-For a graph `G` on `Fin m` with `0 < m`, the graphon `finiteGraphGraphon G` takes the adjacency
-value of `G` on the products of the `m` equal cells of the unit interval. A partition `P` of the
-vertices lifts to the partition `P.cellPartition` of the unit interval whose parts are the unions
-of the cells over each part of `P`. Over the cells of two vertex sets `A` and `B`, the graphon
-averages to the edge density `d_G(A, B)`, so the block-average step graphon of `G` over
-`P.cellPartition` is `stepGraphonOfFinpartition P` at `G.edgeDensityIcc`, taking the value
-`d_G(P.part i, P.part j)` on the cells of `i` and `j`. Its `L²` norm squared is therefore the
-size-weighted finite energy, diagonal blocks included.
+For a graph $`G` on {forward_lean}`Fin m` with $`0 < m`, the graphon
+$`\operatorname{finiteGraphGraphon}(G)` takes the adjacency value of $`G` on the products of the
+$`m` equal cells of the unit interval. A partition $`P` of the vertices lifts to the partition
+$`\operatorname{cellPartition}(P)` of the unit interval whose parts are the unions of the cells over
+each part of $`P`. Over the cells of two vertex sets $`A` and $`B`, the graphon averages to the edge
+density $`d_G(A, B)`, so the block-average step graphon of $`G` over
+{name (scope := "TauCeti.MeasureTheory.Constructions.UnitInterval.CellPartition")}`Finpartition.cellPartition`
+of $`P` is $`\operatorname{stepGraphonOfFinpartition}(P)` at {name}`SimpleGraph.edgeDensityIcc` of
+$`G`, taking the value $`d_G(P_i, P_j)`, where $`P_i` is the part of $`P` containing $`i`, on the
+cells of $`i` and $`j`. Its $`L^2` norm squared is therefore the size-weighted finite energy,
+diagonal blocks included.
 
 This module depends on both the finite regularity energy and the graphon energy; neither theory
 imports the other.
 
-The lifted partition `Finpartition.cellPartition` is defined with the other unit-interval cell
-infrastructure, in `TauCeti.MeasureTheory.Constructions.UnitInterval.CellPartition`.
+The lifted partition {name}`Finpartition.cellPartition` is defined with the other unit-interval cell
+infrastructure, in {module}`TauCeti.MeasureTheory.Constructions.UnitInterval.CellPartition`.
 
 ## Main results
 
-* `SimpleGraph.setAverage_finiteGraphGraphon_preimage` and
-  `SimpleGraph.blockAverage_cellPartition_finiteGraphGraphon`: block averages of the graphon of a
-  finite graph are edge densities.
-* `SimpleGraph.stepGraphonAvg_finiteGraphGraphon_eq_stepGraphonOfFinpartition`: the block-average
-  step graphon over `P.cellPartition` is `stepGraphonOfFinpartition P` with block matrix
-  `G.edgeDensityIcc`.
-* `SimpleGraph.stepGraphonOfFinpartition_bot_edgeDensityIcc`: over the singleton partition `⊥`,
-  `stepGraphonOfFinpartition` at `G.edgeDensityIcc` recovers `finiteGraphGraphon G`.
-* `SimpleGraph.stepGraphonAvg_finiteGraphGraphon_cellPartition_apply`: the block-average step
-  graphon over `P.cellPartition` takes the value `d_G(P.part i, P.part j)` on the cells of `i`
-  and `j`.
-* `SimpleGraph.graphonPartitionEnergy_finiteGraphGraphon`: the size-weighted energy of `P` is the
-  graphon partition energy over `P.cellPartition`.
-* `SimpleGraph.graphonPartitionEnergy_finiteGraphGraphon_comap_symm`: the same comparison for
-  graphs on any finite vertex type, relabelled along an equivalence with `Fin m`.
+* {forward}`SimpleGraph.setAverage_finiteGraphGraphon_preimage` and
+  {forward}`SimpleGraph.blockAverage_cellPartition_finiteGraphGraphon`: block averages of the
+  graphon of a finite graph are edge densities.
+* {forward}`SimpleGraph.stepGraphonAvg_finiteGraphGraphon_eq_stepGraphonOfFinpartition`: the
+  block-average step graphon over
+  {name (scope := "TauCeti.MeasureTheory.Constructions.UnitInterval.CellPartition")}`Finpartition.cellPartition`
+  of $`P` is $`\operatorname{stepGraphonOfFinpartition}(P)` with block matrix
+  {name}`SimpleGraph.edgeDensityIcc` of $`G`.
+* {forward}`SimpleGraph.stepGraphonOfFinpartition_bot_edgeDensityIcc`: over the singleton partition
+  $`\bot`, {name}`TauCeti.DenseGraphLimits.stepGraphonOfFinpartition` at
+  {name}`SimpleGraph.edgeDensityIcc` of $`G` recovers $`\operatorname{finiteGraphGraphon}(G)`.
+* {forward}`SimpleGraph.stepGraphonAvg_finiteGraphGraphon_cellPartition_apply`: the block-average
+  step graphon over
+  {name (scope := "TauCeti.MeasureTheory.Constructions.UnitInterval.CellPartition")}`Finpartition.cellPartition`
+  of $`P` takes the value $`d_G(P_i, P_j)`, where $`P_i` is the part of $`P` containing $`i`, on the
+  cells of $`i` and $`j`.
+* {forward}`SimpleGraph.graphonPartitionEnergy_finiteGraphGraphon`: the size-weighted energy of $`P`
+  is the graphon partition energy over
+  {name (scope := "TauCeti.MeasureTheory.Constructions.UnitInterval.CellPartition")}`Finpartition.cellPartition`
+  of $`P`.
+* {forward}`SimpleGraph.graphonPartitionEnergy_finiteGraphGraphon_comap_symm`: the same comparison
+  for graphs on any finite vertex type, relabelled along an equivalence with {forward_lean}`Fin m`.
 -/
 
 public section
@@ -56,9 +69,9 @@ namespace SimpleGraph
 
 variable {m : ℕ} [NeZero m]
 
-/-- **Block averages of the graphon of a finite graph.** Over the cells of two vertex sets `A`
-and `B`, the graphon of `G` averages to the edge density `d_G(A, B)`. When either set is empty,
-both sides are `0`. -/
+/-- *Block averages of the graphon of a finite graph.* Over the cells of two vertex sets {lean}`A`
+and {lean}`B`, the graphon of {lean}`G` averages to the edge density $`d_G(A, B)`. When either set
+is empty, both sides are $`0`. -/
 theorem setAverage_finiteGraphGraphon_preimage (G : SimpleGraph (Fin m)) [DecidableRel G.Adj]
     (A B : Finset (Fin m)) :
     ⨍ z in (cellFin m ⁻¹' (A : Set (Fin m))) ×ˢ (cellFin m ⁻¹' (B : Set (Fin m))),
@@ -92,8 +105,9 @@ theorem setAverage_finiteGraphGraphon_preimage (G : SimpleGraph (Fin m)) [Decida
   push_cast
   field_simp
 
-/-- The bundled rectangle average of `finiteGraphGraphon G` over the lifted parts corresponding to
-`A` and `B` is the bundled edge density `G.edgeDensityIcc A.1 B.1`. -/
+/-- The bundled rectangle average of {lean}`finiteGraphGraphon G` over the lifted parts
+corresponding to {lean}`A` and {lean}`B` is the bundled edge density
+{lean}`G.edgeDensityIcc A.1 B.1`. -/
 @[simp]
 theorem blockAverage_cellPartition_finiteGraphGraphon (G : SimpleGraph (Fin m))
     [DecidableRel G.Adj] (P : Finpartition (univ : Finset (Fin m))) (A B : P.parts) :
@@ -105,9 +119,10 @@ theorem blockAverage_cellPartition_finiteGraphGraphon (G : SimpleGraph (Fin m))
     P.partsCellPartitionEquiv_apply_coe]
   exact G.setAverage_finiteGraphGraphon_preimage A.val B.val
 
-/-- **Compatibility of `stepGraphonAvg` and `stepGraphonOfFinpartition` on finite graphs.** Over
-`P.cellPartition`, the block-average step graphon of `finiteGraphGraphon G` is
-`stepGraphonOfFinpartition P` with block matrix `G.edgeDensityIcc`. -/
+/-- *Compatibility of {name}`stepGraphonAvg` and {name}`stepGraphonOfFinpartition` on finite
+graphs.* Over {lean}`P.cellPartition`, the block-average step graphon of
+{lean}`finiteGraphGraphon G` is {lean}`stepGraphonOfFinpartition P` with block matrix
+{lean}`G.edgeDensityIcc`. -/
 theorem stepGraphonAvg_finiteGraphGraphon_eq_stepGraphonOfFinpartition (G : SimpleGraph (Fin m))
     [DecidableRel G.Adj] (P : Finpartition (univ : Finset (Fin m)))
     {hP : ∀ p ∈ P.cellPartition.parts, MeasurableSet p} :
@@ -118,8 +133,8 @@ theorem stepGraphonAvg_finiteGraphGraphon_eq_stepGraphonOfFinpartition (G : Simp
   exact (stepGraphonOfFinpartition_inj P _ _ _ _).2
     (funext fun A => funext fun B => G.blockAverage_cellPartition_finiteGraphGraphon P A B)
 
-/-- Over the singleton partition `⊥` of `Fin m`, `stepGraphonOfFinpartition` at `G.edgeDensityIcc`
-recovers `finiteGraphGraphon G`. -/
+/-- Over the singleton partition $`\bot` of {lean}`Fin m`, {name}`stepGraphonOfFinpartition` at
+{lean}`G.edgeDensityIcc` recovers {lean}`finiteGraphGraphon G`. -/
 theorem stepGraphonOfFinpartition_bot_edgeDensityIcc (G : SimpleGraph (Fin m))
     [DecidableRel G.Adj] :
     stepGraphonOfFinpartition (⊥ : Finpartition (univ : Finset (Fin m)))
@@ -133,9 +148,9 @@ theorem stepGraphonOfFinpartition_bot_edgeDensityIcc (G : SimpleGraph (Fin m))
     G.edgeDensity_singleton, finiteGraphGraphon_apply_fin G (NeZero.pos m), hcell, hcell]
   split_ifs <;> simp
 
-/-- **The block averages of the graphon of a finite graph.** Over the lifted partition
-`P.cellPartition`, the block-average step graphon of `G` takes at `(x, y)` the edge density between
-the parts of `P` containing the cells of `x` and `y`. -/
+/-- *The block averages of the graphon of a finite graph.* Over the lifted partition
+{lean}`P.cellPartition`, the block-average step graphon of {lean}`G` takes at $`(x, y)` the edge
+density between the parts of {lean}`P` containing the cells of {lean}`x` and {lean}`y`. -/
 theorem stepGraphonAvg_finiteGraphGraphon_cellPartition_apply (G : SimpleGraph (Fin m))
     [DecidableRel G.Adj] (P : Finpartition (univ : Finset (Fin m))) (x y : I) :
     stepGraphonAvg (μ := volume) P.cellPartition P.measurableSet_of_mem_cellPartition
@@ -144,10 +159,10 @@ theorem stepGraphonAvg_finiteGraphGraphon_cellPartition_apply (G : SimpleGraph (
   rw [G.stepGraphonAvg_finiteGraphGraphon_eq_stepGraphonOfFinpartition P]
   simp
 
-/-- **Finite partition energy is graphon partition energy.** For a graph `G` on `Fin m` with
-`0 < m` and a partition `P` of its vertices, the size-weighted energy of `P` is the partition
-energy of the graphon of `G` over the partition of the unit interval grouping the vertex cells by
-the parts of `P`. -/
+/-- *Finite partition energy is graphon partition energy.* For a graph {lean}`G` on {lean}`Fin m`
+with $`0 < m` and a partition {lean}`P` of its vertices, the size-weighted energy of {lean}`P` is
+the partition energy of the graphon of {lean}`G` over the partition of the unit interval grouping
+the vertex cells by the parts of {lean}`P`. -/
 theorem graphonPartitionEnergy_finiteGraphGraphon (G : SimpleGraph (Fin m)) [DecidableRel G.Adj]
     (P : Finpartition (univ : Finset (Fin m))) :
     graphonPartitionEnergy volume P.cellPartition P.measurableSet_of_mem_cellPartition
@@ -159,10 +174,11 @@ theorem graphonPartitionEnergy_finiteGraphGraphon (G : SimpleGraph (Fin m)) [Dec
     rw [← sum_coe_sort P.parts]
     simp
 
-/-- **Finite partition energy as graphon partition energy, on any finite vertex type.** Relabel
-the vertices of `G` along an equivalence `e : V ≃ Fin m` with `0 < m`. The size-weighted energy
-of `P` is then the graphon partition energy of the relabelled graph over the cell partition of the
-relabelled `P`. For a nonempty finite `V`, take `e := Fintype.equivFin V`. -/
+/-- *Finite partition energy as graphon partition energy, on any finite vertex type.* Relabel the
+vertices of {lean}`G` along an equivalence {lean}`e : V ≃ Fin m` with $`0 < m`. The size-weighted
+energy of {lean}`P` is then the graphon partition energy of the relabelled graph over the cell
+partition of the relabelled {lean}`P`. For a nonempty finite {lean}`V`, take
+{lean}`e` to be {lean}`Fintype.equivFin V`. -/
 theorem graphonPartitionEnergy_finiteGraphGraphon_comap_symm {V : Type*} [Fintype V]
     [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj] (e : V ≃ Fin m)
     (P : Finpartition (univ : Finset V)) :

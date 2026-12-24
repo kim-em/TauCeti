@@ -8,76 +8,78 @@ module
 public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
 public import Mathlib.Combinatorics.SimpleGraph.Subgraph
 import Mathlib.Data.Set.Finite.Lattice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Connectedness and connected components
 
-A graph on a well-founded order in which every vertex other than a fixed root has a neighbour
-below it is connected: well-founded induction walks every vertex down to the root. Numbering the
-vertices of a diagram by `Fin n` so that every nonzero vertex has a neighbour with a smaller
+A graph on a well-founded order in which every vertex other than a fixed root has a neighbour below
+it is connected: well-founded induction walks every vertex down to the root. Numbering the vertices
+of a diagram by {forward_lean}`Fin n` so that every nonzero vertex has a neighbour with a smaller
 number is what makes connectedness of the Dynkin diagrams, finite and affine alike, a short check.
 
-Graphs with the same reachability relation have canonically equivalent connected components.
-The equivalence does not change the vertex set of a component.
-Every vertex of a connected component with at least two vertices has a neighbour inside it.
-A graph homomorphism maps the support of a component into the support of its image, so an
-injective one takes components with infinite support to components with infinite support.
-For a graph on a subset `s` of the vertices, the supports of distinct components have disjoint
-images in `V`, and for the subgraph induced on `s` a neighbour in `s` of a vertex of a component
-lies in the same component. On a finite vertex type these images are also given as finsets.
-In a preconnected graph, every set of vertices other than the empty set and the whole vertex set
-has an edge leaving it.
-Deleting any vertex leaves each connected component not containing it as a single component.
-Removing finitely many edges from a graph with an infinite connected component leaves an infinite
-component: a vertex of the old component is still joined to one of the finitely many endpoints of
-the removed edges, or to the old base point.
-The functions on the connected components are the functions on the vertices that are constant
-along the edges; with finitely many components they number `Nat.card β` raised to the number of
-components.
+Graphs with the same reachability relation have canonically equivalent connected components. The
+equivalence does not change the vertex set of a component. Every vertex of a connected component
+with at least two vertices has a neighbour inside it. A graph homomorphism maps the support of a
+component into the support of its image, so an injective one takes components with infinite support
+to components with infinite support. For a graph on a subset $`s` of the vertices, the supports of
+distinct components have disjoint images in $`V`, and for the subgraph induced on $`s` a neighbour
+in $`s` of a vertex of a component lies in the same component. On a finite vertex type these images
+are also given as finsets. In a preconnected graph, every set of vertices other than the empty set
+and the whole vertex set has an edge leaving it. Deleting any vertex leaves each connected component
+not containing it as a single component. Removing finitely many edges from a graph with an infinite
+connected component leaves an infinite component: a vertex of the old component is still joined to
+one of the finitely many endpoints of the removed edges, or to the old base point. The functions on
+the connected components are the functions on the vertices that are constant along the edges; with
+finitely many components they number {forward_lean}`Nat.card β` raised to the number of components.
 
 ## Main results
 
-* `SimpleGraph.Reachable.apply_eq_apply`: a function constant along the edges is constant along
-  reachability.
-* `SimpleGraph.Reachable.imp_of_adj`: a predicate preserved along the edges is preserved along
-  reachability.
-* `SimpleGraph.Reachable.of_forall_adj_reachable`: reachability transfers from `G₁` to `G₂` when
-  the ends of every edge of `G₁` are joined in `G₂`.
-* `SimpleGraph.reachable_of_reachable_of_adj`: if every edge of `H` away from `x` is an edge of
-  `K` and `u` is the only neighbour of `x` in `H`, a vertex joined to `x` in `H` is joined to `u`
-  in `K`.
-* `SimpleGraph.Preconnected.exists_adj_of_mem_of_notMem`: in a preconnected graph, a set
+* {forward}`SimpleGraph.Reachable.apply_eq_apply`: a function constant along the edges is constant
+  along reachability.
+* {forward}`SimpleGraph.Reachable.imp_of_adj`: a predicate preserved along the edges is preserved
+  along reachability.
+* {forward}`SimpleGraph.Reachable.of_forall_adj_reachable`: reachability transfers from $`G_1` to
+  $`G_2` when the ends of every edge of $`G_1` are joined in $`G_2`.
+* {forward}`SimpleGraph.reachable_of_reachable_of_adj`: if every edge of $`H` away from $`x` is an
+  edge of $`K` and $`u` is the only neighbour of $`x` in $`H`, a vertex joined to $`x` in $`H` is
+  joined to $`u` in $`K`.
+* {forward}`SimpleGraph.Preconnected.exists_adj_of_mem_of_notMem`: in a preconnected graph, a set
   containing one vertex and missing another has an edge leaving it.
-* `SimpleGraph.exists_supp_infinite_of_finite_edgeSet_sdiff`: removing finitely many edges from a
-  graph with an infinite connected component, and adding any, leaves an infinite component.
-* `SimpleGraph.ConnectedComponent.funEquiv`: the functions on the connected components are the
-  functions on the vertices that are constant along the edges.
-* `SimpleGraph.natCard_subtype_forall_adj_eq`: with finitely many components, those functions
-  number `Nat.card β` raised to the number of components.
-* `SimpleGraph.natCard_connectedComponent_bot`: the graph without edges has one component for
-  each vertex.
-* `SimpleGraph.numComponents`: the number of components of the graph on all of `V` with a given
-  edge set, and `SimpleGraph.numComponents_empty`: with no edges it is the number of vertices.
-* `SimpleGraph.connected_of_exists_adj_lt`: a graph on a type with a well-founded `<`, in which
-  every vertex other than `v₀` has an adjacent vertex below it, is connected.
-* `SimpleGraph.ConnectedComponent.mem_supp_connectedComponentMk_iff`: the component of `v` consists
-  of the vertices reachable from `v`.
-* `SimpleGraph.ConnectedComponent.exists_adj_toSimpleGraph`: in a nontrivial connected component,
-  every vertex is adjacent to another vertex of the component.
-* `SimpleGraph.ConnectedComponent.infinite_supp_map`: an injective homomorphism maps a component
-  with infinite support to a component with infinite support.
-* `SimpleGraph.ConnectedComponent.mem_image_val_supp_of_adj`: a neighbour in `s` of a vertex of
-  a component of the subgraph induced on `s` lies in that component.
-* `SimpleGraph.ConnectedComponent.mem_of_mem_image_val_supp_of_adj`: every edge of `G` leaving
-  a connected component of `G − U` ends in `U`.
-* `SimpleGraph.ConnectedComponent.vertsFinset`: the vertices of a component of a graph on a
-  subset `s` of a finite vertex type, as a finset of vertices of the ambient type, and
-  `SimpleGraph.ConnectedComponent.not_adj_of_mem_vertsFinset`: for the subgraph induced on `s`,
-  no vertex of `s` outside the component is adjacent to one inside it.
-* `SimpleGraph.ConnectedComponent.natCard_fiber_map_induce_compl_singleton_eq_one`: deleting a
-  vertex leaves each other connected component intact.
-* `SimpleGraph.connected_iff_forall_transGen_adj`: on at least two vertices, a graph is connected
-  exactly when every vertex reaches every vertex, itself included, by a nonempty chain of edges.
+* {forward}`SimpleGraph.exists_supp_infinite_of_finite_edgeSet_sdiff`: removing finitely many edges
+  from a graph with an infinite connected component, and adding any, leaves an infinite component.
+* {forward}`SimpleGraph.ConnectedComponent.funEquiv`: the functions on the connected components are
+  the functions on the vertices that are constant along the edges.
+* {forward}`SimpleGraph.natCard_subtype_forall_adj_eq`: with finitely many components, those
+  functions number {forward_lean}`Nat.card β` raised to the number of components.
+* {forward}`SimpleGraph.natCard_connectedComponent_bot`: the graph without edges has one component
+  for each vertex.
+* {forward}`SimpleGraph.numComponents`: the number of components of the graph on all of $`V` with a
+  given edge set, and {forward}`SimpleGraph.numComponents_empty`: with no edges it is the number of
+  vertices.
+* {forward}`SimpleGraph.connected_of_exists_adj_lt`: a graph on a type with a well-founded $`<`, in
+  which every vertex other than $`v_0` has an adjacent vertex below it, is connected.
+* {forward}`SimpleGraph.ConnectedComponent.mem_supp_connectedComponentMk_iff`: the component of $`v`
+  consists of the vertices reachable from $`v`.
+* {forward}`SimpleGraph.ConnectedComponent.exists_adj_toSimpleGraph`: in a nontrivial connected
+  component, every vertex is adjacent to another vertex of the component.
+* {forward}`SimpleGraph.ConnectedComponent.infinite_supp_map`: an injective homomorphism maps a
+  component with infinite support to a component with infinite support.
+* {forward}`SimpleGraph.ConnectedComponent.mem_image_val_supp_of_adj`: a neighbour in $`s` of a
+  vertex of a component of the subgraph induced on $`s` lies in that component.
+* {forward}`SimpleGraph.ConnectedComponent.mem_of_mem_image_val_supp_of_adj`: every edge of $`G`
+  leaving a connected component of $`G - U` ends in $`U`.
+* {forward}`SimpleGraph.ConnectedComponent.vertsFinset`: the vertices of a component of a graph on a
+  subset $`s` of a finite vertex type, as a finset of vertices of the ambient type, and
+  {forward}`SimpleGraph.ConnectedComponent.not_adj_of_mem_vertsFinset`: for the subgraph induced on
+  $`s`, no vertex of $`s` outside the component is adjacent to one inside it.
+* {forward}`SimpleGraph.ConnectedComponent.natCard_fiber_map_induce_compl_singleton_eq_one`:
+  deleting a vertex leaves each other connected component intact.
+* {forward}`SimpleGraph.connected_iff_forall_transGen_adj`: on at least two vertices, a graph is
+  connected exactly when every vertex reaches every vertex, itself included, by a nonempty chain of
+  edges.
 -/
 
 public section
@@ -122,13 +124,14 @@ change the vertex set of a component. -/
     ((G.connectedComponentEquivOfReachableEq h).symm D).supp = D.supp := by
   rw [← supp_connectedComponentEquivOfReachableEq G h, Equiv.apply_symm_apply]
 
-/-- **No vertex of a nontrivial connected component is isolated in it.** In a connected component
+/-- *No vertex of a nontrivial connected component is isolated in it.* In a connected component
 with at least two vertices, every vertex is adjacent to another vertex of the component. -/
 theorem ConnectedComponent.exists_adj_toSimpleGraph {V : Type*} {G : SimpleGraph V}
     (C : G.ConnectedComponent) [Nontrivial C] (i : C) : ∃ j, C.toSimpleGraph.Adj i j :=
   C.connected_toSimpleGraph.preconnected.exists_adj_of_nontrivial i
 
-/-- A vertex lies in the connected component of `v` exactly when it is reachable from `v`. -/
+/-- A vertex lies in the connected component of {lean}`v` exactly when it is reachable from
+{lean}`v`. -/
 theorem ConnectedComponent.mem_supp_connectedComponentMk_iff {V : Type*} {G : SimpleGraph V}
     {v w : V} : w ∈ (G.connectedComponentMk v).supp ↔ G.Reachable v w := by
   rw [mem_supp_iff, ConnectedComponent.eq, reachable_comm]
@@ -151,14 +154,15 @@ theorem ConnectedComponent.infinite_supp_map {V W : Type*} {G : SimpleGraph V}
 
 /-! ### Components of a graph on a subset -/
 
-/-- A vertex lies in the image in `V` of the support of a component `c` of a graph on `s` exactly
-when it lies in `s` and its component is `c`. -/
+/-- A vertex lies in the image in {lean}`V` of the support of a component {lean}`c` of a graph on
+{lean}`s` exactly when it lies in {lean}`s` and its component is {lean}`c`. -/
 theorem ConnectedComponent.mem_image_val_supp_iff {V : Type*} {s : Set V} {H : SimpleGraph s}
     {c : H.ConnectedComponent} {v : V} :
     v ∈ Subtype.val '' c.supp ↔ ∃ h : v ∈ s, H.connectedComponentMk ⟨v, h⟩ = c := by
   simp [ConnectedComponent.mem_supp_iff]
 
-/-- Two components of a graph on `s` whose supports have a common image in `V` are equal. -/
+/-- Two components of a graph on {lean}`s` whose supports have a common image in {lean}`V` are
+equal. -/
 theorem ConnectedComponent.eq_of_mem_image_val_supp {V : Type*} {s : Set V} {H : SimpleGraph s}
     {c d : H.ConnectedComponent} {v : V} (hc : v ∈ Subtype.val '' c.supp)
     (hd : v ∈ Subtype.val '' d.supp) : c = d := by
@@ -166,8 +170,8 @@ theorem ConnectedComponent.eq_of_mem_image_val_supp {V : Type*} {s : Set V} {H :
   obtain ⟨_, rfl⟩ := mem_image_val_supp_iff.mp hd
   rfl
 
-/-- A `G`-neighbour in `s` of a vertex of a component `c` of the subgraph induced on `s` lies
-in `c`. -/
+/-- A {lean}`G`-neighbour in {lean}`s` of a vertex of a component {lean}`c` of the subgraph induced
+on {lean}`s` lies in {lean}`c`. -/
 theorem ConnectedComponent.mem_image_val_supp_of_adj {V : Type*} {G : SimpleGraph V} {s : Set V}
     {c : (G.induce s).ConnectedComponent} {u v : V} (hu : u ∈ Subtype.val '' c.supp)
     (huv : G.Adj u v) (hv : v ∈ s) : v ∈ Subtype.val '' c.supp := by
@@ -175,7 +179,7 @@ theorem ConnectedComponent.mem_image_val_supp_of_adj {V : Type*} {G : SimpleGrap
   exact mem_image_val_supp_iff.mpr ⟨hv, ConnectedComponent.eq.mpr
     (Adj.reachable (G := G.induce s) (u := ⟨v, hv⟩) (v := ⟨u, hus⟩) huv.symm)⟩
 
-/-- Every edge of `G` leaving a connected component of `G − U` ends in `U`. -/
+/-- Every edge of {lean}`G` leaving a connected component of $`G - U` ends in {lean}`U`. -/
 theorem ConnectedComponent.mem_of_mem_image_val_supp_of_adj {V : Type*} {G : SimpleGraph V}
     {U : Set V} {c : ((⊤ : G.Subgraph).deleteVerts U).coe.ConnectedComponent} {x y : V}
     (hx : x ∈ Subtype.val '' c.supp) (hy : y ∉ Subtype.val '' c.supp) (hxy : G.Adj x y) :
@@ -187,44 +191,45 @@ theorem ConnectedComponent.mem_of_mem_image_val_supp_of_adj {V : Type*} {G : Sim
   exact hy (ConnectedComponent.mem_coe_supp_of_adj hx (by simpa using hyU)
     (by simpa [hxU, hyU] using hxy))
 
-/-- The vertices of a component `c` of a graph on a subset `s` of a finite vertex type, as a finset
-of vertices of `V`: the image in `V` of the support of `c`. -/
+/-- The vertices of a component {lean}`c` of a graph on a subset {lean}`s` of a finite vertex type,
+as a finset of vertices of {lean}`V`: the image in {lean}`V` of the support of {lean}`c`. -/
 noncomputable def ConnectedComponent.vertsFinset {V : Type*} [Finite V] {s : Set V}
     {H : SimpleGraph s} (c : H.ConnectedComponent) : Finset V :=
   (Subtype.val '' c.supp).toFinite.toFinset
 
-/-- A vertex lies in `c.vertsFinset` exactly when it lies in the image of the support of `c`. -/
+/-- A vertex lies in {lean}`c.vertsFinset` exactly when it lies in the image of the support of
+{lean}`c`. -/
 @[simp]
 theorem ConnectedComponent.mem_vertsFinset {V : Type*} [Finite V] {s : Set V} {H : SimpleGraph s}
     {c : H.ConnectedComponent} {v : V} : v ∈ c.vertsFinset ↔ v ∈ Subtype.val '' c.supp :=
   Set.Finite.mem_toFinset _
 
-/-- As a set, `c.vertsFinset` is the image in `V` of the support of `c`. -/
+/-- As a set, {lean}`c.vertsFinset` is the image in {lean}`V` of the support of {lean}`c`. -/
 @[simp]
 theorem ConnectedComponent.coe_vertsFinset {V : Type*} [Finite V] {s : Set V} {H : SimpleGraph s}
     (c : H.ConnectedComponent) : (c.vertsFinset : Set V) = Subtype.val '' c.supp :=
   Set.Finite.coe_toFinset _
 
-/-- The vertices of a component of a graph on `s` lie in `s`. -/
+/-- The vertices of a component of a graph on {lean}`s` lie in {lean}`s`. -/
 theorem ConnectedComponent.coe_vertsFinset_subset {V : Type*} [Finite V] {s : Set V}
     {H : SimpleGraph s} (c : H.ConnectedComponent) : (c.vertsFinset : Set V) ⊆ s := by
   rw [coe_vertsFinset]
   exact Subtype.coe_image_subset _ _
 
-/-- The vertices of a component of a graph on a finset `s` lie in `s`, as an inclusion of
-finsets. -/
+/-- The vertices of a component of a graph on a finset {lean}`s` lie in {lean}`s`, as an inclusion
+of finsets. -/
 theorem ConnectedComponent.vertsFinset_subset {V : Type*} [Finite V] {s : Finset V}
     {H : SimpleGraph (s : Set V)} (c : H.ConnectedComponent) : c.vertsFinset ⊆ s :=
   Finset.coe_subset.mp c.coe_vertsFinset_subset
 
-/-- The number of vertices in `c.vertsFinset` is the size of the support of `c`. -/
+/-- The number of vertices in {lean}`c.vertsFinset` is the size of the support of {lean}`c`. -/
 theorem ConnectedComponent.card_vertsFinset {V : Type*} [Finite V] {s : Set V}
     {H : SimpleGraph s} (c : H.ConnectedComponent) : c.vertsFinset.card = c.supp.ncard := by
   rw [← Set.ncard_coe_finset, coe_vertsFinset,
     Set.ncard_image_of_injective _ Subtype.val_injective]
 
-/-- A vertex of `s` outside a component `c` of the subgraph induced on `s` has no `G`-neighbour
-in `c`. -/
+/-- A vertex of {lean}`s` outside a component {lean}`c` of the subgraph induced on {lean}`s` has no
+{lean}`G`-neighbour in {lean}`c`. -/
 theorem ConnectedComponent.not_adj_of_mem_vertsFinset {V : Type*} [Finite V] {G : SimpleGraph V}
     {s : Set V} {c : (G.induce s).ConnectedComponent} {v w : V} (hv : v ∈ s)
     (hvc : v ∉ c.vertsFinset) (hw : w ∈ c.vertsFinset) : ¬G.Adj v w := fun hvw ↦
@@ -233,7 +238,7 @@ theorem ConnectedComponent.not_adj_of_mem_vertsFinset {V : Type*} [Finite V] {G 
 /-! ### Components after deleting a vertex -/
 
 /-- Deleting a vertex leaves every other connected component intact: exactly one component of the
-graph with `v` deleted maps onto each component not containing `v`. -/
+graph with {lean}`v` deleted maps onto each component not containing {lean}`v`. -/
 theorem ConnectedComponent.natCard_fiber_map_induce_compl_singleton_eq_one
     {V : Type*} {G : SimpleGraph V} {v : V} {C : G.ConnectedComponent}
     (hC : C ≠ G.connectedComponentMk v) :
@@ -288,8 +293,8 @@ theorem Reachable.imp_of_adj {V : Type*} {G : SimpleGraph V} {p : V → Prop}
     (hp : ∀ ⦃a b : V⦄, G.Adj a b → p a → p b) {u v : V} (h : G.Reachable u v) : p u → p v :=
   Eq.mp (h.apply_eq_apply (f := p) (fun _ _ hab ↦ propext ⟨hp hab, hp hab.symm⟩))
 
-/-- If the ends of every edge of `G₁` are joined in `G₂`, then so are any two vertices joined in
-`G₁`. -/
+/-- If the ends of every edge of {lean}`G₁` are joined in {lean}`G₂`, then so are any two vertices
+joined in {lean}`G₁`. -/
 theorem Reachable.of_forall_adj_reachable {V : Type*} {G₁ G₂ : SimpleGraph V}
     (h : ∀ ⦃a b⦄, G₁.Adj a b → G₂.Reachable a b) {u v : V} (huv : G₁.Reachable u v) :
     G₂.Reachable u v := by
@@ -306,9 +311,10 @@ theorem Preconnected.exists_adj_of_mem_of_notMem {V : Type*} {G : SimpleGraph V}
   obtain ⟨d, -, hd, hd'⟩ := p.exists_boundary_dart s ha hb
   exact ⟨d.fst, hd, d.snd, hd', d.adj⟩
 
-/-- If every edge of `G` at a vertex outside `W` is an edge of `H`, then a vertex joined in `G` to
-a vertex of `W` is joined in `H` to a vertex of `W`, possibly a different one: the walk in `G` runs
-in `H` until it first enters `W`. -/
+/-- If every edge of {lean}`G` at a vertex outside {lean}`W` is an edge of {lean}`H`, then a vertex
+joined in {lean}`G` to a vertex of {lean}`W` is joined in {lean}`H` to a vertex of {lean}`W`,
+possibly a different one: the walk in {lean}`G` runs in {lean}`H` until it first enters {lean}`W`.
+-/
 theorem Reachable.exists_mem_reachable_of_adj {V : Type*} {G H : SimpleGraph V} {W : Set V}
     (hW : ∀ ⦃x y⦄, G.Adj x y → x ∉ W → H.Adj x y) {v w : V} (h : G.Reachable v w)
     (hw : w ∈ W) : ∃ w' ∈ W, H.Reachable v w' := by
@@ -321,9 +327,10 @@ theorem Reachable.exists_mem_reachable_of_adj {V : Type*} {G H : SimpleGraph V} 
     · obtain ⟨w', hw', hw'H⟩ := ih hw
       exact ⟨w', hw', (hW hxy hx).reachable.trans hw'H⟩
 
-/-- If every edge of `H` away from `x` is an edge of `K`, and `u` is the only neighbour of `x` in
-`H`, then a vertex `y ≠ x` joined to `x` in `H` is joined to `u` in `K`: the walk in `H` runs in
-`K` until it reaches `x`, and its last step into `x` leaves from `u`. -/
+/-- If every edge of {lean}`H` away from {lean}`x` is an edge of {lean}`K`, and {lean}`u` is the
+only neighbour of {lean}`x` in {lean}`H`, then a vertex $`y \ne x` joined to {lean}`x` in {lean}`H`
+is joined to {lean}`u` in {lean}`K`: the walk in {lean}`H` runs in {lean}`K` until it reaches
+{lean}`x`, and its last step into {lean}`x` leaves from {lean}`u`. -/
 theorem reachable_of_reachable_of_adj {V : Type*} {H K : SimpleGraph V} {x u y : V}
     (hHK : ∀ v w, H.Adj v w → v ≠ x → w ≠ x → K.Adj v w) (hx : ∀ v, H.Adj v x → v = u)
     (hy : y ≠ x) (h : H.Reachable y x) : K.Reachable y u := by
@@ -340,9 +347,9 @@ theorem reachable_of_reachable_of_adj {V : Type*} {H K : SimpleGraph V} {x u y :
       exact Reachable.refl _
     · exact (hHK a b hab ha hb).reachable.trans (ih hc hb)
 
-/-- **Finitely many edges do not matter for an infinite component.** If `G` has an infinite
-connected component and all but finitely many edges of `G` are edges of `H`, then `H` has an
-infinite connected component. -/
+/-- *Finitely many edges do not matter for an infinite component.* If {lean}`G` has an infinite
+connected component and all but finitely many edges of {lean}`G` are edges of {lean}`H`, then
+{lean}`H` has an infinite connected component. -/
 theorem exists_supp_infinite_of_finite_edgeSet_sdiff {V : Type*} {G H : SimpleGraph V}
     (hGH : (G.edgeSet \ H.edgeSet).Finite)
     (hG : ∃ u, (G.connectedComponentMk u).supp.Infinite) :
@@ -375,22 +382,22 @@ def ConnectedComponent.funEquiv {V : Type*} (G : SimpleGraph V) (β : Type*) :
   left_inv _ := funext fun c ↦ c.ind fun _ ↦ rfl
   right_inv _ := rfl
 
-/-- `ConnectedComponent.funEquiv` evaluates a function on components at the component of a
+/-- {name}`ConnectedComponent.funEquiv` evaluates a function on components at the component of a
 vertex. -/
 @[simp]
 theorem ConnectedComponent.funEquiv_apply_coe {V : Type*} (G : SimpleGraph V) {β : Type*}
     (g : G.ConnectedComponent → β) (v : V) :
     (ConnectedComponent.funEquiv G β g).val v = g (G.connectedComponentMk v) := (rfl)
 
-/-- The inverse of `ConnectedComponent.funEquiv` takes at the component of a vertex the value at
-that vertex. -/
+/-- The inverse of {name}`ConnectedComponent.funEquiv` takes at the component of a vertex the value
+at that vertex. -/
 @[simp]
 theorem ConnectedComponent.funEquiv_symm_apply_mk {V : Type*} (G : SimpleGraph V) {β : Type*}
     (f : {f : V → β // ∀ ⦃v w : V⦄, G.Adj v w → f v = f w}) (v : V) :
     (ConnectedComponent.funEquiv G β).symm f (G.connectedComponentMk v) = f.val v := (rfl)
 
 /-- If a graph has finitely many connected components, the functions on its vertices that are
-constant along its edges number `Nat.card β` raised to the number of components. -/
+constant along its edges number {lean}`Nat.card β` raised to the number of components. -/
 theorem natCard_subtype_forall_adj_eq {V : Type*} (G : SimpleGraph V) (β : Type*)
     [Finite G.ConnectedComponent] :
     Nat.card {f : V → β // ∀ ⦃v w : V⦄, G.Adj v w → f v = f w} =
@@ -408,14 +415,14 @@ section NumComponents
 
 variable {V : Type*}
 
-/-- The number of connected components of the graph on all of `V` with edge set `A`. Isolated
-vertices count, so `numComponents ∅` is the number of vertices. The argument is a set of
-`Sym2 V`, not a graph, because the subsets of `Sym2 V` are the edge sets of the cycle matroid;
-`fromEdgeSet` ignores the diagonal elements of `A`. -/
+/-- The number of connected components of the graph on all of {lean}`V` with edge set {lean}`A`.
+Isolated vertices count, so {lean}`numComponents ∅` is the number of vertices. The argument is a set
+of {lean}`Sym2 V`, not a graph, because the subsets of {lean}`Sym2 V` are the edge sets of the cycle
+matroid; {name}`fromEdgeSet` ignores the diagonal elements of {lean}`A`. -/
 noncomputable def numComponents (A : Set (Sym2 V)) : ℕ :=
   Nat.card (fromEdgeSet A).ConnectedComponent
 
-/-- `numComponents A` is the number of components of `fromEdgeSet A`. -/
+/-- {lean}`numComponents A` is the number of components of {lean}`fromEdgeSet A`. -/
 theorem numComponents_def (A : Set (Sym2 V)) :
     numComponents A = Nat.card (fromEdgeSet A).ConnectedComponent := (rfl)
 
@@ -442,8 +449,8 @@ section
 
 variable {V : Type*} [LT V] [WellFoundedLT V] {G : SimpleGraph V}
 
-/-- **A graph on a well-founded order in which every vertex other than `v₀` has a neighbour below
-it is connected.** Every vertex reaches `v₀` by descending along such neighbours. -/
+/-- *A graph on a well-founded order in which every vertex other than {lean}`v₀` has a neighbour
+below it is connected.* Every vertex reaches {lean}`v₀` by descending along such neighbours. -/
 theorem connected_of_exists_adj_lt (v₀ : V) (h : ∀ v ≠ v₀, ∃ w < v, G.Adj w v) :
     G.Connected := by
   refine (connected_iff_exists_forall_reachable G).2 ⟨v₀, fun v ↦ ?_⟩
@@ -456,7 +463,7 @@ theorem connected_of_exists_adj_lt (v₀ : V) (h : ∀ v ≠ v₀, ∃ w < v, G.
 
 end
 
-/-- **Connectedness through nonempty chains of edges.** On a vertex type with at least two
+/-- *Connectedness through nonempty chains of edges.* On a vertex type with at least two
 elements, a graph is connected exactly when every vertex reaches every vertex, itself included,
 by a nonempty chain of edges. In a connected graph a vertex reaches itself through any neighbour,
 which exists because there is a second vertex. -/

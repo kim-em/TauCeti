@@ -9,25 +9,28 @@ public import TauCeti.Combinatorics.Matroid.Graphic
 public import TauCeti.Combinatorics.Matroid.TuttePolynomial
 public import TauCeti.Combinatorics.SimpleGraph.Coloring.ChromaticPolynomial.Basic
 import TauCeti.Combinatorics.Matroid.Rank.ENat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The chromatic polynomial as a Tutte evaluation
 
-For a finite simple graph `G` with `n` vertices, `c` connected components and cycle matroid `M`,
-`Matroid.IsGraphicMatroid.chromaticPolynomial_eq_tuttePolynomial` gives
-`P_G(q) = (-1)^(n - c) q^c T_M(1 - q, 0)`. Each isolated vertex contributes a factor of `q`
+For a finite simple graph $`G` with $`n` vertices, $`c` connected components and cycle matroid $`M`,
+{forward}`Matroid.IsGraphicMatroid.chromaticPolynomial_eq_tuttePolynomial` gives
+$`P_G(q) = (-1)^{n - c} q^c T_M(1 - q, 0)`. Each isolated vertex contributes a factor of $`q`
 even though it contributes no element to the matroid.
 
-Together with `SimpleGraph.eval_chromaticPolynomial`, this gives the number of proper
+Together with {name}`SimpleGraph.eval_chromaticPolynomial`, this gives the number of proper
 colourings with any natural number of colours from a single Tutte evaluation.
 
 ## References
 
-* W. T. Tutte, *A contribution to the theory of chromatic polynomials*, Canad. J. Math. 6
+* W. T. Tutte, _A contribution to the theory of chromatic polynomials_, Canad. J. Math. 6
   (1954), 80–91.
 * J. A. Ellis-Monaghan and C. Merino, *Graph polynomials and their applications I: the Tutte
   polynomial*, arXiv:0803.3079v2, Theorem 12.
-* F. Ardila, *Algebraic and geometric methods in enumerative combinatorics*, arXiv:1409.2562v2,
+* F. Ardila, _Algebraic and geometric methods in enumerative combinatorics_, arXiv:1409.2562v2,
   §7.7.2.
 -/
 
@@ -37,8 +40,8 @@ open Finset Polynomial SimpleGraph
 
 namespace Matroid.IsGraphicMatroid
 
-/-- If `M` is the cycle matroid of a finite simple graph `G` with `n` vertices and `c` connected
-components, then `P_G(X) = (-1)^(n - c) X^c T_M(1 - X, 0)`. -/
+/-- If {lean}`M` is the cycle matroid of a finite simple graph {lean}`G` with $`n` vertices and $`c`
+connected components, then $`P_G(X) = (-1)^{n - c} X^c T_M(1 - X, 0)`. -/
 theorem chromaticPolynomial_eq_tuttePolynomial
     {V : Type*} [Finite V] {G : SimpleGraph V} [Fintype G.edgeSet]
     {M : Matroid (Sym2 V)} (hM : M.IsGraphicMatroid G) :

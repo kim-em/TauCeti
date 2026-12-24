@@ -10,13 +10,16 @@ public import TauCeti.Combinatorics.PermutationTriple.GeometryType
 public import TauCeti.GroupTheory.Perm.ComputedCycleType
 import TauCeti.Combinatorics.PermutationTriple.Examples
 import TauCeti.Combinatorics.PermutationTriple.Decidable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Executable invariants of permutation triples
 
 The canonical cycle data of a permutation triple is executable using
-`Equiv.Perm.computedCycleType`, whose finite search lists one length at the least element of each
-cycle. This file gives executable cycle counts, Euler characteristic, genus, order triple, and
+{name}`Equiv.Perm.computedCycleType`, whose finite search lists one length at the least element of
+each cycle. This file gives executable cycle counts, Euler characteristic, genus, order triple, and
 geometry type, each identified with its canonical mathematical counterpart. Fixed points are
 included, and the empty multiset has least common multiple one, so the order computation also
 applies in degree zero.
@@ -24,27 +27,31 @@ applies in degree zero.
 The genus computation preserves the canonical truncation on disconnected triples. Its geometric
 interpretation still requires connectedness; in particular the empty triple has computed genus
 one. The definitions are exposed so ordinary importing modules can reduce them with kernel
-`decide`, as well as evaluating them with `#eval`.
+{name}`decide`, as well as evaluating them with {kw (of := Lean.Parser.Command.eval)}`#eval`.
 
 Computations can use the definitions in this file, while mathematical statements continue to use
-`PermutationTriple.cycleCounts`, `PermutationTriple.eulerChar`, `PermutationTriple.genus`,
-`PermutationTriple.orderTriple`, and `PermutationTriple.geometryType`.
+{name (full := TauCeti.PermutationTriple.cycleCounts)}`PermutationTriple.cycleCounts`,
+{name (full := TauCeti.PermutationTriple.eulerChar)}`PermutationTriple.eulerChar`,
+{name (full := TauCeti.PermutationTriple.genus)}`PermutationTriple.genus`,
+{name (full := TauCeti.PermutationTriple.orderTriple)}`PermutationTriple.orderTriple`, and
+{name (full := TauCeti.PermutationTriple.geometryType)}`PermutationTriple.geometryType`.
 
 ## Main declarations
 
-* `TauCeti.PermutationTriple.computedCycleCounts`: the cardinalities of the three full cycle
-  decompositions.
-* `TauCeti.PermutationTriple.computedEulerChar`: the Euler characteristic computed from the
+* {forward}`TauCeti.PermutationTriple.computedCycleCounts`: the cardinalities of the three full
+  cycle decompositions.
+* {forward}`TauCeti.PermutationTriple.computedEulerChar`: the Euler characteristic computed from the
   cardinalities of the three executable cycle decompositions.
-* `TauCeti.PermutationTriple.computedGenus`: the genus computed from `computedEulerChar`.
-* `TauCeti.PermutationTriple.computedOrderTriple`: the least common multiples of the three
+* {forward}`TauCeti.PermutationTriple.computedGenus`: the genus computed from
+  {forward (full := TauCeti.PermutationTriple.computedEulerChar)}`computedEulerChar`.
+* {forward}`TauCeti.PermutationTriple.computedOrderTriple`: the least common multiples of the three
   executable cycle decompositions.
-* `TauCeti.PermutationTriple.computedGeometryType`: the exact rational trichotomy computed from
-  `computedOrderTriple`.
+* {forward}`TauCeti.PermutationTriple.computedGeometryType`: the exact rational trichotomy computed
+  from {forward (full := TauCeti.PermutationTriple.computedOrderTriple)}`computedOrderTriple`.
 
 ## References
 
-* S. K. Lando and A. K. Zvonkin, *Graphs on Surfaces and Their Applications*, §1.5.
+* S. K. Lando and A. K. Zvonkin, _Graphs on Surfaces and Their Applications_, §1.5.
 -/
 
 public section
@@ -82,7 +89,7 @@ theorem computedEulerChar_eq (t : PermutationTriple n) :
   rfl
 
 /-- The genus of a permutation triple, computed from its executable Euler characteristic. As for
-`PermutationTriple.genus`, this has its geometric meaning when the triple is connected. -/
+{name}`PermutationTriple.genus`, this has its geometric meaning when the triple is connected. -/
 @[expose] def computedGenus (t : PermutationTriple n) : ℕ :=
   ((2 - t.computedEulerChar) / 2).toNat
 
@@ -106,7 +113,7 @@ theorem computedOrderTriple_eq (t : PermutationTriple n) :
     cycleData_σ0, cycleData_σ1, cycleData_σinf]
 
 /-- The spherical, Euclidean, or hyperbolic geometry type computed from the executable order
-triple by exact comparison in `ℚ`. -/
+triple by exact comparison in $`\mathbb{Q}`. -/
 @[expose] def computedGeometryType (t : PermutationTriple n) : GeometryType :=
   let o := t.computedOrderTriple
   let s : ℚ := (o.1 : ℚ)⁻¹ + (o.2.1 : ℚ)⁻¹ + (o.2.2 : ℚ)⁻¹

@@ -7,64 +7,91 @@ module
 
 public import TauCeti.Combinatorics.PermutationTriple.Passport.Label
 public import TauCeti.Data.Multiset.Sort
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Passport records
 
 A passport record mirrors one row of the LMFDB table of Belyi passports: the stored fields
-`plabel`, `deg`, `group`, `abc`, `a_s`/`b_s`/`c_s`, `lambdas`, `g`, `geomtype`, `pass_size`,
-`num_orbits`, `maxdegbf`, `is_primitive`, `primitivization`, `aut_group` and `triples`, parsed
-into Lean data. Two fields carry certificate data besides their stored strings: the
-primitivization carries a block of sheets, and the automorphism group carries a list of
-generators.
+{forward (full := TauCeti.PermutationTriple.LMFDB.PassportRecord.plabel)}`plabel`,
+{forward (full := TauCeti.PermutationTriple.LMFDB.PassportRecord.deg)}`deg`,
+{forward (full := TauCeti.PermutationTriple.LMFDB.PassportRecord.group)}`group`,
+{forward (full := TauCeti.PermutationTriple.LMFDB.PassportRecord.abc)}`abc`, $`a_s`/$`b_s`/$`c_s`,
+{forward (full := TauCeti.PermutationTriple.LMFDB.PassportRecord.lambdas)}`lambdas`,
+{forward (full := TauCeti.PermutationTriple.LMFDB.PassportRecord.g)}`g`,
+{forward (full := TauCeti.PermutationTriple.LMFDB.PassportRecord.geomtype)}`geomtype`,
+{forward (full := TauCeti.PermutationTriple.LMFDB.PassportRecord.passSize)}`passSize`,
+{forward (full := TauCeti.PermutationTriple.LMFDB.PassportRecord.numOrbits)}`numOrbits`,
+{forward (full := TauCeti.PermutationTriple.LMFDB.PassportRecord.maxdegbf)}`maxdegbf`,
+{forward (full := TauCeti.PermutationTriple.LMFDB.PassportRecord.isPrimitive)}`isPrimitive`,
+{forward (full := TauCeti.PermutationTriple.LMFDB.PassportRecord.primitivization)}`primitivization`,
+{forward (full := TauCeti.PermutationTriple.LMFDB.PassportRecord.autGroup)}`autGroup` and
+{forward (full := TauCeti.PermutationTriple.LMFDB.PassportRecord.triples)}`triples`,
+parsed into Lean data. Two fields carry certificate data besides their stored strings: the
+primitivization carries a block of sheets, and the automorphism group carries a list of generators.
 
-`TauCeti.PermutationTriple.LMFDB.PassportRecord.IsValidAt` states what such a row asserts about
-the passport of a connected triple `t`, which must be one of the stored triples and on whose
+{forward}`TauCeti.PermutationTriple.LMFDB.PassportRecord.IsValidAt` states what such a row asserts
+about the passport of a connected triple $`t`, which must be one of the stored triples and on whose
 sheets the certificate data are read. Each field is tied to the invariant it records:
 
-* `deg` is the degree, which is also the index of the record type;
-* `lambdas` is the ordered full cycle data of `t`, fixed points included;
-* `abc` is the order triple of `t`, in the order `0`, `1`, `∞`, and is not sorted, while the
-  search triple `(a_s, b_s, c_s)` is `abc` sorted ascending;
-* `g` is the genus, and `geomtype` the geometry type, which is computed from `abc` and is not a
-  function of the genus;
-* `group` is the number `j` of a transitive-group label `nTj` of the monodromy group, so a valid
-  record exists only in a degree with reference groups (`TauCeti.numTransitiveGroups`);
-* `pass_size` is the passport size, the number of isomorphism classes of connected triples in the
-  passport, rather than a count of stored rows;
-* `is_primitive` records primitivity of the monodromy action;
-* the primitivization block is a maximal proper block of the monodromy action of `t`;
-* the automorphism-group generators generate the automorphism group of `t`;
-* every stored triple lies in the passport of `t`.
+* {forward (full := TauCeti.PermutationTriple.LMFDB.PassportRecord.deg)}`deg` is the degree, which
+  is also the index of the record type;
+* {forward (full := TauCeti.PermutationTriple.LMFDB.PassportRecord.lambdas)}`lambdas` is the ordered
+  full cycle data of $`t`, fixed points included;
+* {forward (full := TauCeti.PermutationTriple.LMFDB.PassportRecord.abc)}`abc` is the order triple of
+  $`t`, in the order $`0`, $`1`, $`\infty`, and is not sorted, while the search triple
+  $`(a_s, b_s, c_s)` is {forward (full := TauCeti.PermutationTriple.LMFDB.PassportRecord.abc)}`abc`
+  sorted ascending;
+* {forward (full := TauCeti.PermutationTriple.LMFDB.PassportRecord.g)}`g` is the genus, and
+  {forward (full := TauCeti.PermutationTriple.LMFDB.PassportRecord.geomtype)}`geomtype` the geometry
+  type, which is computed from
+  {forward (full := TauCeti.PermutationTriple.LMFDB.PassportRecord.abc)}`abc` and is not a function
+  of the genus;
+* {forward (full := TauCeti.PermutationTriple.LMFDB.PassportRecord.group)}`group` is the number $`j`
+  of a transitive-group label $`n\mathrm{T}j` of the monodromy group, so a valid record exists only
+  in a degree with reference groups ({name}`TauCeti.numTransitiveGroups`);
+* {forward (full := TauCeti.PermutationTriple.LMFDB.PassportRecord.passSize)}`passSize` is the
+  passport size, the number of isomorphism classes of connected triples in the passport, rather
+  than a count of stored rows;
+* {forward (full := TauCeti.PermutationTriple.LMFDB.PassportRecord.isPrimitive)}`isPrimitive`
+  records primitivity of the monodromy action;
+* the primitivization block is a maximal proper block of the monodromy action of $`t`;
+* the automorphism-group generators generate the automorphism group of $`t`;
+* every stored triple lies in the passport of $`t`.
 
-The aggregations `num_orbits` and `maxdegbf` describe which map rows the table contains, and the
-label and name strings are not interpreted here, so validity imposes no condition on them. The
-stored primitivization label is tied to the map row it names, through the quotient by the
-primitivization block, by `TauCeti.PermutationTriple.LMFDB.BelyiRecord.IsPrimitivizationOf`.
+The aggregations
+{forward (full := TauCeti.PermutationTriple.LMFDB.PassportRecord.numOrbits)}`numOrbits` and
+{forward (full := TauCeti.PermutationTriple.LMFDB.PassportRecord.maxdegbf)}`maxdegbf` describe which
+map rows the table contains, and the label and name strings are not interpreted here, so validity
+imposes no condition on them. The stored primitivization label is tied to the map row it names,
+through the quotient by the primitivization block, by
+{name (scope := "TauCeti.Combinatorics.PermutationTriple.LMFDB.PassportRecord.Primitivization")}`TauCeti.PermutationTriple.LMFDB.BelyiRecord.IsPrimitivizationOf`.
 
 The certified fields other than the certificate data are passport invariants: the theorems below
-read them from any connected triple sharing a passport with `t`.
+read them from any connected triple sharing a passport with $`t`.
 
 ## Main definitions
 
-* `TauCeti.PermutationTriple.LMFDB.PassportRecord`: a parsed passport row.
-* `TauCeti.PermutationTriple.LMFDB.PassportRecord.IsValidAt`: validity of a row for the passport
-  of a stored reference triple.
+* {forward}`TauCeti.PermutationTriple.LMFDB.PassportRecord`: a parsed passport row.
+* {forward}`TauCeti.PermutationTriple.LMFDB.PassportRecord.IsValidAt`: validity of a row for the
+  passport of a stored reference triple.
 
 ## Main results
 
-* `TauCeti.PermutationTriple.LMFDB.PassportRecord.IsValidAt.abc_eq_lcm_lambdas`: each stored order
-  is the least common multiple of the corresponding stored partition.
-* `TauCeti.PermutationTriple.LMFDB.PassportRecord.IsValidAt.passSize_eq_natCard`: the stored
-  passport size counts isomorphism classes.
-* `TauCeti.PermutationTriple.LMFDB.PassportRecord.IsValidAt.exists_hasLabel`: the stored group and
-  partitions form a label of every passport containing the reference triple.
-* `TauCeti.PermutationTriple.LMFDB.PassportRecord.IsValidAt.g_eq_genus` and its companions: the
-  certified fields are invariants of the passport.
+* {forward}`TauCeti.PermutationTriple.LMFDB.PassportRecord.IsValidAt.abc_eq_lcm_lambdas`: each
+  stored order is the least common multiple of the corresponding stored partition.
+* {forward}`TauCeti.PermutationTriple.LMFDB.PassportRecord.IsValidAt.passSize_eq_natCard`: the
+  stored passport size counts isomorphism classes.
+* {forward}`TauCeti.PermutationTriple.LMFDB.PassportRecord.IsValidAt.exists_hasLabel`: the stored
+  group and partitions form a label of every passport containing the reference triple.
+* {forward}`TauCeti.PermutationTriple.LMFDB.PassportRecord.IsValidAt.g_eq_genus` and its companions:
+  the certified fields are invariants of the passport.
 
 ## References
 
-* M. Musty, S. Schiavone, J. Sijsling, J. Voight, *A database of Belyi maps*.
+* M. Musty, S. Schiavone, J. Sijsling, J. Voight, _A database of Belyi maps_.
 * LMFDB, [Belyi maps](https://www.lmfdb.org/Belyi/).
 -/
 
@@ -76,25 +103,28 @@ namespace TauCeti
 namespace PermutationTriple
 namespace LMFDB
 
-/-- A row of the LMFDB table of Belyi passports in degree `n`, with its stored fields parsed into
-Lean data. The stored degree is the field `deg`, which validity identifies with `n`.
+/-- A row of the LMFDB table of Belyi passports in degree {lean}`n`, with its stored fields parsed
+into Lean data. The stored degree is the field
+{forward (full := TauCeti.PermutationTriple.LMFDB.PassportRecord.deg)}`deg`, which validity
+identifies with {lean}`n`.
 
 Besides the stored fields, the primitivization and the automorphism group carry certificate data:
 a block of sheets and a list of generators, read on the sheets of a stored triple. The stored
 triples are recorded in this library's multiplication convention, in which a triple satisfies
-`σinf * σ1 * σ0 = 1`. -/
+{lean}`σinf * σ1 * σ0 = 1`. -/
 structure PassportRecord (n : ℕ) where
   /-- The stored passport label. It is carried as a string and is not interpreted here. -/
   plabel : String
   /-- The stored degree. -/
   deg : ℕ
-  /-- The number `j` of the stored transitive-group label `nTj` of the monodromy group. -/
+  /-- The number $`j` of the stored transitive-group label $`n\mathrm{T}j` of the monodromy group.
+-/
   group : ℕ
-  /-- The stored orders of the monodromy at `0`, `1`, and `∞`, in that order. -/
+  /-- The stored orders of the monodromy at $`0`, $`1`, and $`\infty`, in that order. -/
   abc : ℕ × ℕ × ℕ
-  /-- The stored search triple `(a_s, b_s, c_s)` of orders, sorted ascending. -/
+  /-- The stored search triple $`(a_s, b_s, c_s)` of orders, sorted ascending. -/
   sortedAbc : ℕ × ℕ × ℕ
-  /-- The stored full cycle partitions at `0`, `1`, and `∞`, fixed points included. -/
+  /-- The stored full cycle partitions at $`0`, $`1`, and $`\infty`, fixed points included. -/
   lambdas : Multiset ℕ × Multiset ℕ × Multiset ℕ
   /-- The stored genus. -/
   g : ℕ
@@ -115,7 +145,8 @@ structure PassportRecord (n : ℕ) where
   primitivizationBlock : Finset (Fin n)
   /-- The stored name of the automorphism group. It is carried as a string. -/
   autGroup : String
-  /-- Generators of the automorphism group of the reference triple, certifying `autGroup`. -/
+  /-- Generators of the automorphism group of the reference triple, certifying
+  {name (full := TauCeti.PermutationTriple.LMFDB.PassportRecord.autGroup)}`autGroup`. -/
   autGroupGenerators : List (Perm (Fin n))
   /-- The stored permutation triples, in this library's multiplication convention. -/
   triples : List (PermutationTriple n)
@@ -124,12 +155,12 @@ namespace PassportRecord
 
 variable {n : ℕ}
 
-/-- The record `r` is a valid row for the passport of the connected triple `t`: the triple `t` is
-one of the stored triples, the certificate data of `r` are correct on the sheets of `t`, and every
-other certified field is the corresponding invariant of `t`.
+/-- The record {lean}`r` is a valid row for the passport of the connected triple {lean}`t`: the
+triple {lean}`t` is one of the stored triples, the certificate data of {lean}`r` are correct on the
+sheets of {lean}`t`, and every other certified field is the corresponding invariant of {lean}`t`.
 
-The aggregations `numOrbits` and `maxdegbf`, and the strings `plabel`, `primitivization` and
-`autGroup`, are not constrained. -/
+The aggregations {name}`numOrbits` and {name}`maxdegbf`, and the strings {name}`plabel`,
+{name}`primitivization` and {name}`autGroup`, are not constrained. -/
 structure IsValidAt (r : PassportRecord n) (t : ConnectedTriple n) : Prop where
   /-- The stored degree is the degree. -/
   deg_eq : r.deg = n

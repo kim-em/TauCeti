@@ -8,38 +8,45 @@ module
 public import Mathlib.Data.ENat.Lattice
 public import Mathlib.Data.Fintype.Card
 public import TauCeti.Combinatorics.Network.Walk
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Distances along arrows of positive capacity
 
-For capacities `c` on an arrow family `Q`, the *positive distance* `positiveEDist c s t` is the
-least length of a walk from `s` to `t` that traverses only arrows of positive capacity, and `⊤`
-when there is no such walk. For the residual capacities of a flow it is the length of a shortest
-augmenting walk, the quantity that controls shortest-path augmentation.
-The definition follows Mathlib's `SimpleGraph.edist`, the infimum in `ℕ∞` of the lengths of
-walks.
+For capacities $`c` on an arrow family $`Q`, the _positive distance_
+{forward}`TauCeti.positiveEDist` applied to $`c`, $`s` and $`t` is the least length of a walk from
+$`s` to $`t` that traverses only arrows of positive capacity, and {lean}`(⊤ : ℕ∞)` when there is no
+such walk. For the residual capacities of a flow it is the length of a shortest augmenting walk, the
+quantity that controls shortest-path augmentation. The definition follows Mathlib's
+{name (scope := "Mathlib.Combinatorics.SimpleGraph.Metric")}`SimpleGraph.edist`, the infimum in
+{lean}`ℕ∞` of the lengths of walks.
 
-Along every arrow of positive capacity the distance from `s` rises by at most one, and conversely
-every function vanishing at `s` with this property is a lower bound for the distance from `s`.
+Along every arrow of positive capacity the distance from $`s` rises by at most one, and conversely
+every function vanishing at $`s` with this property is a lower bound for the distance from $`s`.
 Along a shortest walk the distance rises by exactly one at every arrow, so a shortest walk is a
 path, and a finite positive distance is less than the number of vertices.
 
 ## Main definitions
 
-* `TauCeti.positiveEDist c s t`: the positive distance from `s` to `t` for the capacities `c`.
+* {forward}`TauCeti.positiveEDist` applied to $`c`, $`s` and $`t`: the positive distance from $`s`
+  to $`t` for the capacities $`c`.
 
 ## Main results
 
-* `TauCeti.positiveEDist_ne_top_iff`: the positive distance is finite exactly for positively
-  reachable vertices, and `TauCeti.PositiveReachable.exists_length_eq_positiveEDist` gives a walk
-  attaining it.
-* `TauCeti.positiveEDist_le_add_one` and `TauCeti.le_positiveEDist`: the positive distance from
-  `s` is the largest function vanishing at `s` that rises by at most one along every arrow of
-  positive capacity.
-* `TauCeti.positiveEDist_eq_add_one_of_mem_arrows` and `TauCeti.positiveEDist_lt_of_mem_arrows`:
-  every arrow of a shortest walk raises the distance by one.
-* `TauCeti.ArrowWalk.isPath_of_length_eq_positiveEDist`: a shortest walk is a path.
-* `TauCeti.positiveEDist_lt_card`: finite positive distances are less than the number of vertices.
+* {forward}`TauCeti.positiveEDist_ne_top_iff`: the positive distance is finite exactly for
+  positively reachable vertices, and
+  {forward}`TauCeti.PositiveReachable.exists_length_eq_positiveEDist` gives a walk attaining it.
+* {forward}`TauCeti.positiveEDist_le_add_one` and {forward}`TauCeti.le_positiveEDist`: the positive
+  distance from $`s` is the largest function vanishing at $`s` that rises by at most one along every
+  arrow of positive capacity.
+* {forward}`TauCeti.positiveEDist_eq_add_one_of_mem_arrows` and
+  {forward}`TauCeti.positiveEDist_lt_of_mem_arrows`: every arrow of a shortest walk raises the
+  distance by one.
+* {forward}`TauCeti.ArrowWalk.isPath_of_length_eq_positiveEDist`: a shortest walk is a path.
+* {forward}`TauCeti.positiveEDist_lt_card`: finite positive distances are less than the number of
+  vertices.
 -/
 
 public section
@@ -50,9 +57,10 @@ universe u v w
 
 variable {V : Type u} {Q : V → V → Type v} {K : Type w} [Zero K] [LT K]
 
-/-- The *positive distance* from `s` to `t` for the capacities `c`: the least length of a walk from
-`s` to `t` that traverses only arrows of positive capacity, or `⊤` if `t` is not positively
-reachable from `s`. For residual capacities it is the length of a shortest augmenting walk. -/
+/-- The _positive distance_ from {lean}`s` to {lean}`t` for the capacities {lean}`c`: the least
+length of a walk from {lean}`s` to {lean}`t` that traverses only arrows of positive capacity, or
+{lean}`(⊤ : ℕ∞)` if {lean}`t` is not positively reachable from {lean}`s`. For residual capacities it
+is the length of a shortest augmenting walk. -/
 noncomputable def positiveEDist (c : Assignment Q K) (s t : V) : ℕ∞ :=
   ⨅ p : {p : ArrowWalk Q s t // ∀ a ∈ p.arrows, 0 < c a.2.2}, (p.val.length : ℕ∞)
 
@@ -110,8 +118,8 @@ theorem positiveEDist_le_add_one (e : Q t x) (he : 0 < c e) :
     exacts [hp a ha, he]
   · simp [positiveEDist_eq_top_iff.2 h]
 
-/-- A lower bound for positive distances: a function vanishing at `s` that rises by at most one
-along every arrow of positive capacity is at most the positive distance from `s`. -/
+/-- A lower bound for positive distances: a function vanishing at {lean}`s` that rises by at most
+one along every arrow of positive capacity is at most the positive distance from {lean}`s`. -/
 theorem le_positiveEDist {φ : V → ℕ∞} (hs : φ s = 0)
     (h : ∀ ⦃u v : V⦄ (e : Q u v), 0 < c e → φ v ≤ φ u + 1) (t : V) :
     φ t ≤ positiveEDist c s t := by
@@ -141,8 +149,8 @@ private theorem length_eq_positiveEDist_of_cons {p : ArrowWalk Q s t} {e : Q t x
     le_antisymm ((ENat.add_le_add_iff_right ENat.one_ne_top).1 (hlen ▸ h₂)) h₁
   exact ⟨h, le_antisymm h₂ (h ▸ hlen.le)⟩
 
-/-- **Shortest walks.** Every arrow of a shortest walk along arrows of positive capacity from `s`
-raises the positive distance from `s` by one. -/
+/-- *Shortest walks.* Every arrow of a shortest walk along arrows of positive capacity from
+{lean}`s` raises the positive distance from {lean}`s` by one. -/
 theorem positiveEDist_eq_add_one_of_mem_arrows {p : ArrowWalk Q s t}
     (hp : ∀ a ∈ p.arrows, 0 < c a.2.2) (hlen : (p.length : ℕ∞) = positiveEDist c s t)
     {a : Σ x y, Q x y} (ha : a ∈ p.arrows) :
@@ -155,8 +163,8 @@ theorem positiveEDist_eq_add_one_of_mem_arrows {p : ArrowWalk Q s t}
     rcases ha with ha | rfl
     exacts [ih (fun a ha ↦ hp a (.inl ha)) hlen' ha, he]
 
-/-- The positive distance from `s` strictly increases along every arrow of a shortest walk along
-arrows of positive capacity from `s`. -/
+/-- The positive distance from {lean}`s` strictly increases along every arrow of a shortest walk
+along arrows of positive capacity from {lean}`s`. -/
 theorem positiveEDist_lt_of_mem_arrows {p : ArrowWalk Q s t}
     (hp : ∀ a ∈ p.arrows, 0 < c a.2.2) (hlen : (p.length : ℕ∞) = positiveEDist c s t)
     {a : Σ x y, Q x y} (ha : a ∈ p.arrows) :
@@ -167,8 +175,8 @@ theorem positiveEDist_lt_of_mem_arrows {p : ArrowWalk Q s t}
   rw [h] at htop ⊢
   exact (ENat.lt_add_one_iff fun h ↦ htop (by simp [h])).2 le_rfl
 
-/-- The `i`-th vertex of a shortest walk along arrows of positive capacity from `s` is at positive
-distance `i` from `s`. -/
+/-- The $`i`-th vertex of a shortest walk along arrows of positive capacity from {lean}`s` is at
+positive distance $`i` from {lean}`s`. -/
 private theorem map_positiveEDist_vertices {p : ArrowWalk Q s t}
     (hp : ∀ a ∈ p.arrows, 0 < c a.2.2) (hlen : (p.length : ℕ∞) = positiveEDist c s t) :
     p.vertices.map (positiveEDist c s) = (List.range (p.length + 1)).map ((↑) : ℕ → ℕ∞) := by

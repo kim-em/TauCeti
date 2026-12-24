@@ -7,52 +7,57 @@ module
 
 public import TauCeti.Combinatorics.SimpleGraph.Connectivity.VertexConnectivity
 import TauCeti.Combinatorics.SimpleGraph.Paths
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The fan lemma
 
-Let `G` be a simple graph, `x` a vertex and `U` a finite set of vertices not containing `x`. A
-*fan* from `x` to `U` is a family of paths, the `i`-th from `x` to a vertex `u i ∈ U`, whose other
-vertices lie outside `U`, and any two of which share only the vertex `x`; in particular their ends
-`u i` are distinct. This file proves the fan form of Menger's theorem on a finite vertex type: the
-largest fan from `x` to `U` has as many paths as the least number of vertices other than `x` that
-meet every walk from `x` to a vertex of `U`.
+Let $`G` be a simple graph, $`x` a vertex and $`U` a finite set of vertices not containing $`x`. A
+_fan_ from $`x` to $`U` is a family of paths, the $`i`-th from $`x` to a vertex $`u i \in U`, whose
+other vertices lie outside $`U`, and any two of which share only the vertex $`x`; in particular
+their ends $`u i` are distinct. This file proves the fan form of Menger's theorem on a finite vertex
+type: the largest fan from $`x` to $`U` has as many paths as the least number of vertices other than
+$`x` that meet every walk from $`x` to a vertex of $`U`.
 
-The **fan lemma** follows: in a `k`-vertex-connected graph on a finite vertex type, a vertex `x`
-outside a set `U` of at least `k` vertices is joined to `U` by a fan of `k` paths. More generally,
-it suffices that `x` be `k`-vertex-reachable from every vertex of `U`. Fans are the tool by which
-cycles through prescribed vertices and open ears are built in highly connected graphs.
+The *fan lemma* follows: in a $`k`-vertex-connected graph on a finite vertex type, a vertex $`x`
+outside a set $`U` of at least $`k` vertices is joined to $`U` by a fan of $`k` paths. More
+generally, it suffices that $`x` be $`k`-vertex-reachable from every vertex of $`U`. Fans are the
+tool by which cycles through prescribed vertices and open ears are built in highly connected graphs.
 
 ## Main results
 
-* `SimpleGraph.card_le_card_of_fan`: weak duality: a fan from `x` to `U` has at most as many paths
-  as any set of vertices other than `x` meeting every walk from `x` to `U`. No finiteness is needed.
-* `SimpleGraph.exists_fan_separator_card_eq`: the fan form of **Menger's theorem**, in witness
-  form: some fan and some such separator have the same size.
-* `SimpleGraph.forall_exists_walk_iff_exists_fan`: its predicate form: deleting fewer than `k`
-  vertices other than `x` always leaves a walk from `x` to `U` exactly when there is a fan of `k`
-  paths from `x` to `U`.
-* `SimpleGraph.exists_fan_of_forall_isVertexReachable` and
-  `SimpleGraph.IsVertexConnected.exists_fan`: the **fan lemma**.
-* `SimpleGraph.IsVertexConnected.exists_open_ear_of_sup_edge` and
-  `SimpleGraph.IsVertexConnected.exists_open_ear_through`: existence of an open ear in `G` through
-  `x ∉ U` between two distinct vertices of `U` when `G ⊔ SimpleGraph.edge s t` (for distinct
-  `s, t ∈ U`) or `G` itself is `2`-vertex-connected.
+* {forward}`SimpleGraph.card_le_card_of_fan`: weak duality: a fan from $`x` to $`U` has at most as
+  many paths as any set of vertices other than $`x` meeting every walk from $`x` to $`U`. No
+  finiteness is needed.
+* {forward}`SimpleGraph.exists_fan_separator_card_eq`: the fan form of *Menger's theorem*, in
+  witness form: some fan and some such separator have the same size.
+* {forward}`SimpleGraph.forall_exists_walk_iff_exists_fan`: its predicate form: deleting fewer than
+  $`k` vertices other than $`x` always leaves a walk from $`x` to $`U` exactly when there is a fan
+  of $`k` paths from $`x` to $`U`.
+* {forward}`SimpleGraph.exists_fan_of_forall_isVertexReachable` and
+  {forward}`SimpleGraph.IsVertexConnected.exists_fan`: the *fan lemma*.
+* {forward}`SimpleGraph.IsVertexConnected.exists_open_ear_of_sup_edge` and
+  {forward}`SimpleGraph.IsVertexConnected.exists_open_ear_through`: existence of an open ear in $`G`
+  through $`x \notin U` between two distinct vertices of $`U` when
+  {forward_lean}`G ⊔ SimpleGraph.edge s t` (for distinct $`s, t \in U`) or $`G` itself is
+  $`2`-vertex-connected.
 
 ## Implementation notes
 
 The witness form is derived from the vertex-capacitated set-to-set form of Menger's theorem,
-`SimpleGraph.exists_paths_setSeparator_sum_eq`, between the neighbours of `x` and `U`, with
-capacity `0` at `x` and `1` at every other vertex. The capacities make the paths pairwise
-vertex-disjoint and keep them away from `x`, so prefixing each with its first edge from `x`
-gives a fan; a path that already starts in `U` is replaced by that single edge. A separator of
-this capacitated problem, with `x` removed, meets every walk from `x` to `U`: such a walk contains
-a path from `x` to `U`, whose part after its first edge is a walk from a neighbour of `x` to `U`
-avoiding `x`.
+{name}`SimpleGraph.exists_paths_setSeparator_sum_eq`, between the neighbours of $`x` and $`U`, with
+capacity $`0` at $`x` and $`1` at every other vertex. The capacities make the paths pairwise
+vertex-disjoint and keep them away from $`x`, so prefixing each with its first edge from $`x` gives
+a fan; a path that already starts in $`U` is replaced by that single edge. A separator of this
+capacitated problem, with $`x` removed, meets every walk from $`x` to $`U`: such a walk contains a
+path from $`x` to $`U`, whose part after its first edge is a walk from a neighbour of $`x` to $`U`
+avoiding $`x`.
 
 ## References
 
-* R. Diestel, *Graph Theory*, 5th ed., Graduate Texts in Mathematics 173, Springer, 2017,
+* R. Diestel, _Graph Theory_, 5th ed., Graduate Texts in Mathematics 173, Springer, 2017,
   Corollary 3.3.4.
 -/
 
@@ -66,10 +71,10 @@ namespace SimpleGraph
 
 variable {V : Type u} {G : SimpleGraph V} {x : V} {U : Finset V}
 
-/-- **Weak duality for fans.** A family of walks, the `i`-th from `x` to `u i ∈ U`, any two of which
-share only the vertex `x`, has at most `#X` members, for every set `X` of vertices not containing
-`x` that meets every walk from `x` to a vertex of `U`. No finiteness assumption on `V` is
-needed. -/
+/-- *Weak duality for fans.* A family of walks, the $`i`-th from {lean}`x` to $`u i \in U`, any two
+of which share only the vertex {lean}`x`, has at most {lean}`#X` members, for every set {lean}`X` of
+vertices not containing {lean}`x` that meets every walk from {lean}`x` to a vertex of {lean}`U`. No
+finiteness assumption on {lean}`V` is needed. -/
 theorem card_le_card_of_fan {ι : Type*} [Fintype ι] {u : ι → V} {P : ∀ i, G.Walk x (u i)}
     (hu : ∀ i, u i ∈ U) (hP : Pairwise fun i j ↦ ∀ v ∈ (P i).support, v ∈ (P j).support → v = x)
     {X : Finset V} (hxX : x ∉ X) (hX : ∀ y ∈ U, ∀ p : G.Walk x y, ∃ v ∈ p.support, v ∈ X) :
@@ -81,10 +86,11 @@ theorem card_le_card_of_fan {ι : Type*} [Fintype ι] {u : ι → V} {P : ∀ i,
     exact hxX (hP hne (v i) (hv i) (hij ▸ hv j) ▸ hvX i)
   simpa using Fintype.card_le_of_injective _ hinj
 
-/-- A path `p` from a neighbour `a` of `x` to a vertex `b ∈ U`, avoiding `x`, with no vertex other
-than `a` and `b` in `U`, yields a path from `x` to a vertex `y ∈ U` of `p` with no other vertex in
-`U` and no vertex outside `p` other than `x`: the edge from `x` to `a` if `a ∈ U`, and that edge
-followed by `p` otherwise. -/
+/-- A path {lean}`p` from a neighbour {lean}`a` of {lean}`x` to a vertex $`b \in U`, avoiding
+{lean}`x`, with no vertex other than {lean}`a` and {lean}`b` in {lean}`U`, yields a path from
+{lean}`x` to a vertex $`y \in U` of {lean}`p` with no other vertex in {lean}`U` and no vertex
+outside {lean}`p` other than {lean}`x`: the edge from {lean}`x` to {lean}`a` if $`a \in U`, and that
+edge followed by {lean}`p` otherwise. -/
 private theorem exists_walk_of_isPath {a b : V} (hx : x ∉ U) (ha : G.Adj x a) (hb : b ∈ U)
     {p : G.Walk a b} (hp : p.IsPath) (hxp : x ∉ p.support)
     (hint : ∀ v ∈ p.support, v ≠ a → v ≠ b → v ∉ U) :
@@ -108,11 +114,12 @@ private theorem exists_walk_of_isPath {a b : V} (hx : x ∉ U) (ha : G.Adj x a) 
         exacts [haU, hint v hv hva hvb]
     · exact hv
 
-/-- **Menger's theorem for fans.** Let `x` be a vertex outside a set `U` of vertices of a simple
-graph on a finite vertex type. Some family of `k` paths, the `i`-th from `x` to `u i ∈ U` with its
-other vertices outside `U`, any two of which share only the vertex `x`, and some set of `k`
-vertices other than `x` meeting every walk from `x` to a vertex of `U` exist. By
-`SimpleGraph.card_le_card_of_fan`, the fan is then largest and the separator smallest. -/
+/-- *Menger's theorem for fans.* Let {lean}`x` be a vertex outside a set {lean}`U` of vertices of a
+simple graph on a finite vertex type. Some family of $`k` paths, the $`i`-th from {lean}`x` to
+$`u i \in U` with its other vertices outside {lean}`U`, any two of which share only the vertex
+{lean}`x`, and some set of $`k` vertices other than {lean}`x` meeting every walk from {lean}`x` to a
+vertex of {lean}`U` exist. By {name}`SimpleGraph.card_le_card_of_fan`, the fan is then largest and
+the separator smallest. -/
 theorem exists_fan_separator_card_eq [Finite V] (hx : x ∉ U) :
     ∃ (k : ℕ) (u : Fin k → V) (P : ∀ i, G.Walk x (u i)) (X : Finset V),
       Function.Injective u ∧ (∀ i, u i ∈ U) ∧ (∀ i, (P i).IsPath) ∧
@@ -158,11 +165,11 @@ theorem exists_fan_separator_card_eq [Finite V] (hx : x ∉ U) :
     exact ⟨v, hvp, mem_erase.2 ⟨ne_of_mem_of_not_mem hv hxq, hvX⟩⟩
   · simp [← hk, sum_ite, filter_ne']
 
-/-- **Menger's theorem for fans, predicate form.** Let `x` be a vertex outside a set `U` of vertices
-of a simple graph on a finite vertex type. For every set `X` of fewer than `k` vertices other than
-`x`, some walk from `x` to a vertex of `U` avoids `X`, exactly when there are `k` paths, the `i`-th
-from `x` to `u i ∈ U` with its other vertices outside `U`, any two of which share only the vertex
-`x`. -/
+/-- *Menger's theorem for fans, predicate form.* Let {lean}`x` be a vertex outside a set {lean}`U`
+of vertices of a simple graph on a finite vertex type. For every set $`X` of fewer than {lean}`k`
+vertices other than {lean}`x`, some walk from {lean}`x` to a vertex of {lean}`U` avoids $`X`,
+exactly when there are {lean}`k` paths, the $`i`-th from {lean}`x` to $`u i \in U` with its other
+vertices outside {lean}`U`, any two of which share only the vertex {lean}`x`. -/
 theorem forall_exists_walk_iff_exists_fan [Finite V] (hx : x ∉ U) (k : ℕ) :
     (∀ X : Finset V, #X < k → x ∉ X → ∃ y ∈ U, ∃ p : G.Walk x y, ∀ v ∈ p.support, v ∉ X) ↔
       ∃ (u : Fin k → V) (P : ∀ i, G.Walk x (u i)), Function.Injective u ∧ (∀ i, u i ∈ U) ∧
@@ -184,10 +191,11 @@ theorem forall_exists_walk_iff_exists_fan [Finite V] (hx : x ∉ U) (k : ℕ) :
     push Not at h
     exact hX.not_ge (by simpa using card_le_card_of_fan hu hP hxX h)
 
-/-- **The fan lemma.** Let `x` be a vertex outside a set `U` of at least `k` vertices of a simple
-graph on a finite vertex type, and suppose that `x` is `k`-vertex-reachable from every vertex of
-`U`. Then there are `k` paths, the `i`-th from `x` to `u i ∈ U` with its other vertices outside
-`U`, any two of which share only the vertex `x`. -/
+/-- *The fan lemma.* Let {lean}`x` be a vertex outside a set {lean}`U` of at least {lean}`k`
+vertices of a simple graph on a finite vertex type, and suppose that {lean}`x` is
+{lean}`k`-vertex-reachable from every vertex of {lean}`U`. Then there are {lean}`k` paths, the
+$`i`-th from {lean}`x` to $`u i \in U` with its other vertices outside {lean}`U`, any two of which
+share only the vertex {lean}`x`. -/
 theorem exists_fan_of_forall_isVertexReachable [Finite V] {k : ℕ} (hx : x ∉ U) (hU : k ≤ #U)
     (h : ∀ y ∈ U, G.IsVertexReachable k x y) :
     ∃ (u : Fin k → V) (P : ∀ i, G.Walk x (u i)), Function.Injective u ∧ (∀ i, u i ∈ U) ∧
@@ -199,9 +207,10 @@ theorem exists_fan_of_forall_isVertexReachable [Finite V] {k : ℕ} (hx : x ∉ 
     (by rwa [Set.encard_coe_eq_coe_finsetCard, Nat.cast_lt]) hxX hyX
   exact ⟨y, hy, p, hp⟩
 
-/-- **The fan lemma.** In a `k`-vertex-connected simple graph on a finite vertex type, a vertex `x`
-outside a set `U` of at least `k` vertices is joined to `U` by `k` paths, the `i`-th from `x` to
-`u i ∈ U` with its other vertices outside `U`, any two of which share only the vertex `x`. -/
+/-- *The fan lemma.* In a {lean}`k`-vertex-connected simple graph on a finite vertex type, a vertex
+{lean}`x` outside a set {lean}`U` of at least {lean}`k` vertices is joined to {lean}`U` by {lean}`k`
+paths, the $`i`-th from {lean}`x` to $`u i \in U` with its other vertices outside {lean}`U`, any two
+of which share only the vertex {lean}`x`. -/
 theorem IsVertexConnected.exists_fan [Finite V] {k : ℕ} (h : G.IsVertexConnected k) (hx : x ∉ U)
     (hU : k ≤ #U) :
     ∃ (u : Fin k → V) (P : ∀ i, G.Walk x (u i)), Function.Injective u ∧ (∀ i, u i ∈ U) ∧
@@ -209,9 +218,10 @@ theorem IsVertexConnected.exists_fan [Finite V] {k : ℕ} (h : G.IsVertexConnect
       Pairwise fun i j ↦ ∀ v ∈ (P i).support, v ∈ (P j).support → v = x :=
   exists_fan_of_forall_isVertexReachable hx hU fun y _ ↦ h.isVertexReachable x y
 
-/-- Given distinct vertices `s ≠ t` in `U` and a vertex `x ∉ U` on a finite vertex type,
-`2`-vertex-connectivity of `G ⊔ SimpleGraph.edge s t` produces an open ear in `G` itself passing
-through `x` between two distinct endpoints in `U`, with all internal vertices outside `U`. -/
+/-- Given distinct vertices $`s \ne t` in {lean}`U` and a vertex $`x \notin U` on a finite vertex
+type, $`2`-vertex-connectivity of {lean}`G ⊔ SimpleGraph.edge s t` produces an open ear in {lean}`G`
+itself passing through {lean}`x` between two distinct endpoints in {lean}`U`, with all internal
+vertices outside {lean}`U`. -/
 theorem IsVertexConnected.exists_open_ear_of_sup_edge [Finite V] {s t : V}
     (h : (G ⊔ SimpleGraph.edge s t).IsVertexConnected 2) (hst : s ≠ t) (hsU : s ∈ U) (htU : t ∈ U)
     (hx : x ∉ U) :
@@ -248,9 +258,9 @@ theorem IsVertexConnected.exists_open_ear_of_sup_edge [Finite V] {s t : V}
       hQ_supp] at hv
     exact hv.elim (fun hv₀ ↦ hint 0 v hv₀ h0 hvU) (fun hv₁ ↦ hint 1 v hv₁ h1 hvU)
 
-/-- In a `2`-vertex-connected simple graph on a finite vertex type, any vertex `x` outside a set `U`
-of at least two vertices lies on an open ear in `G` between two distinct endpoints in `U`, with all
-internal vertices outside `U`. -/
+/-- In a $`2`-vertex-connected simple graph on a finite vertex type, any vertex {lean}`x` outside a
+set {lean}`U` of at least two vertices lies on an open ear in {lean}`G` between two distinct
+endpoints in {lean}`U`, with all internal vertices outside {lean}`U`. -/
 theorem IsVertexConnected.exists_open_ear_through [Finite V] (h : G.IsVertexConnected 2)
     (hx : x ∉ U) (hU : 2 ≤ #U) :
     ∃ (u₀ u₁ : V) (R : G.Walk u₀ u₁), u₀ ∈ U ∧ u₁ ∈ U ∧ u₀ ≠ u₁ ∧ R.IsPath ∧ x ∈ R.support ∧

@@ -8,6 +8,8 @@ module
 public import TauCeti.Combinatorics.RibbonGraph.Basic
 import TauCeti.Data.Fintype.Fiber
 
+set_option doc.verso true
+
 /-!
 # Face lengths of bipartite ribbon graphs
 

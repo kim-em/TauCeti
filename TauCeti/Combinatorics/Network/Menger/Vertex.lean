@@ -9,24 +9,27 @@ public import TauCeti.Combinatorics.Network.Decomposition
 public import TauCeti.Combinatorics.Network.Menger.Reduction.Vertex.Capacity
 public import TauCeti.Combinatorics.Network.MixedCapacity
 public import TauCeti.Combinatorics.Network.Path.Family
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Menger's theorem for vertex-disjoint directed paths
 
-Let `Q` be an arrow family on a finite vertex type `V`, let `s ≠ t` be vertices with no arrow from
-`s` to `t`, and let `c v : ℕ` be a capacity on every vertex. A *packing* of `s`–`t` paths is a
-finite indexed family of directed `s`–`t` paths, repetitions allowed, in which every vertex `v`
-other than `s` and `t` lies on at most `c v` members. A *vertex separator* is a set `X` of
-vertices, avoiding `s` and `t`, whose deletion leaves `t` unreachable from `s`; its weight is
-`∑ v ∈ X, c v`.
+Let $`Q` be an arrow family on a finite vertex type $`V`, let $`s \ne t` be vertices with no arrow
+from $`s` to $`t`, and let $`c v : \mathbb{N}` be a capacity on every vertex. A _packing_ of
+$`s`–$`t` paths is a finite indexed family of directed $`s`–$`t` paths, repetitions allowed, in
+which every vertex $`v` other than $`s` and $`t` lies on at most $`c(v)` members. A _vertex
+separator_ is a set $`X` of vertices, avoiding $`s` and $`t`, whose deletion leaves $`t` unreachable
+from $`s`; its weight is $`\sum_{v \in X} c(v)`.
 
-Vertex-capacitated Menger gives a packing and a vertex separator of equal size and weight.
-For `c = 1` the members of a packing are distinct and internally vertex-disjoint. This gives the
-local vertex form of Menger's theorem. We also prove its predicate form, which says that `t`
-stays reachable from `s` after deleting any fewer than `k` vertices other than `s` and `t` exactly
-when there are `k` internally vertex-disjoint `s`–`t` paths; the predicate form needs neither
-`s ≠ t` nor the absence of an arrow from `s` to `t`. Without the hypothesis that no arrow
-runs from `s` to `t`, no vertex separator exists, and with `c = 1` a direct arrow could be repeated
+Vertex-capacitated Menger gives a packing and a vertex separator of equal size and weight. For
+$`c = 1` the members of a packing are distinct and internally vertex-disjoint. This gives the local
+vertex form of Menger's theorem. We also prove its predicate form, which says that $`t` stays
+reachable from $`s` after deleting any fewer than $`k` vertices other than $`s` and $`t` exactly
+when there are $`k` internally vertex-disjoint $`s`–$`t` paths; the predicate form needs neither
+$`s \ne t` nor the absence of an arrow from $`s` to $`t`. Without the hypothesis that no arrow runs
+from $`s` to $`t`, no vertex separator exists, and with $`c = 1` a direct arrow could be repeated
 arbitrarily often in a packing.
 
 The arrow types need not be finite, since the statements concern only the vertices visited by
@@ -34,28 +37,28 @@ walks.
 
 ## Main results
 
-* `TauCeti.exists_paths_vertexSeparator_sum_eq`: **vertex-capacitated Menger**, a packing and a
-  vertex separator of equal size and weight.
-* `TauCeti.exists_paths_vertexSeparator_card_eq`: **Menger's theorem** for internally
+* {forward}`TauCeti.exists_paths_vertexSeparator_sum_eq`: *vertex-capacitated Menger*, a packing and
+  a vertex separator of equal size and weight.
+* {forward}`TauCeti.exists_paths_vertexSeparator_card_eq`: *Menger's theorem* for internally
   vertex-disjoint directed paths, in witness form.
-* `TauCeti.forall_reachableAvoiding_iff_exists_paths`: its predicate form.
+* {forward}`TauCeti.forall_reachableAvoiding_iff_exists_paths`: its predicate form.
 
 ## Implementation notes
 
-The counting bound `TauCeti.card_le_sum_of_not_reachableAvoiding` from
-`TauCeti.Combinatorics.Network.Path.Family` gives weak duality. For finite arrow types, apply
-`TauCeti.Flow.exists_respectsVertexCapacity_val_eq` with capacity `TauCeti.vertexMengerBound c`
-on each arrow. Deleting all nonterminals costs less than this bound, so a minimum mixed separator
-contains no arrows. A maximum flow yields a packing of its value by
-`TauCeti.Flow.exists_paths_card_eq_val_card_filter_le`. For possibly infinite arrow types, first
-replace the family by one with a single arrow from `v` to `w` whenever `Q v w` is inhabited.
-This preserves the vertex sequences of walks.
+The counting bound {name}`TauCeti.card_le_sum_of_not_reachableAvoiding` from
+{module}`TauCeti.Combinatorics.Network.Path.Family` gives weak duality. For finite arrow types,
+apply {name}`TauCeti.Flow.exists_respectsVertexCapacity_val_eq` with capacity
+{name}`TauCeti.vertexMengerBound` of $`c` on each arrow. Deleting all nonterminals costs less than
+this bound, so a minimum mixed separator contains no arrows. A maximum flow yields a packing of its
+value by {name}`TauCeti.Flow.exists_paths_card_eq_val_card_filter_le`. For possibly infinite arrow
+types, first replace the family by one with a single arrow from $`v` to $`w` whenever $`Q(v, w)` is
+inhabited. This preserves the vertex sequences of walks.
 
 ## References
 
-* K. Menger, *Zur allgemeinen Kurventheorie*, Fund. Math. 10 (1927).
-* L. R. Ford, D. R. Fulkerson, *Flows in Networks*, Princeton University Press, 1962.
-* A. Schrijver, *Combinatorial Optimization: Polyhedra and Efficiency*, Springer, 2003,
+* K. Menger, _Zur allgemeinen Kurventheorie_, Fund. Math. 10 (1927).
+* L. R. Ford, D. R. Fulkerson, _Flows in Networks_, Princeton University Press, 1962.
+* A. Schrijver, _Combinatorial Optimization: Polyhedra and Efficiency_, Springer, 2003,
   Section 9.1.
 -/
 
@@ -96,13 +99,14 @@ private theorem exists_paths_vertexSeparator_sum_eq_of_finite [Finite V] [Decida
   · rw [hval, sum_empty, add_zero] at hk
     exact_mod_cast hk.symm
 
-/-- **Vertex-capacitated Menger's theorem for directed paths.** Let `s ≠ t` be vertices of an arrow
-family on a finite vertex type, with no arrow from `s` to `t`, and let `c v` be a capacity on every
-vertex. Some family of `k` directed `s`–`t` paths, in which every vertex `v` other than `s` and `t`
-lies on at most `c v` members, and some set `X` of vertices avoiding `s` and `t`, whose deletion
-leaves `t` unreachable from `s`, satisfy `∑ v ∈ X, c v = k`. By
-`TauCeti.card_le_sum_of_not_reachableAvoiding`, the family is then largest and the separator of
-least weight. -/
+/-- *Vertex-capacitated Menger's theorem for directed paths.* Let $`s \ne t` be vertices of an arrow
+family on a finite vertex type, with no arrow from {lean}`s` to {lean}`t`, and let $`c(v)` be a
+capacity on every vertex. Some family of $`k` directed {lean}`s`–{lean}`t` paths, in which every
+vertex $`v` other than {lean}`s` and {lean}`t` lies on at most $`c(v)` members, and some set $`X` of
+vertices avoiding {lean}`s` and {lean}`t`, whose deletion leaves {lean}`t` unreachable from
+{lean}`s`, satisfy $`\sum_{v \in X} c(v) = k`. By
+{name}`TauCeti.card_le_sum_of_not_reachableAvoiding`, the family is then largest and the separator
+of least weight. -/
 theorem exists_paths_vertexSeparator_sum_eq [Finite V] [DecidableEq V] (c : V → ℕ) (hst : s ≠ t)
     (hadj : IsEmpty (Q s t)) :
     ∃ (k : ℕ) (P : Fin k → ArrowWalk Q s t) (X : Finset V), (∀ i, (P i).IsPath) ∧
@@ -126,11 +130,12 @@ theorem exists_paths_vertexSeparator_sum_eq [Finite V] [DecidableEq V] (c : V �
 
 /-! ### Internally vertex-disjoint paths -/
 
-/-- **Menger's theorem for internally vertex-disjoint directed paths.** Let `s ≠ t` be vertices of
-an arrow family on a finite vertex type, with no arrow from `s` to `t`. Some family of `k` distinct
-directed `s`–`t` paths, pairwise sharing no vertex other than `s` and `t`, and some set of `k`
-vertices avoiding `s` and `t`, whose deletion leaves `t` unreachable from `s`, exist. By
-`TauCeti.card_le_card_of_not_reachableAvoiding`, the family is then largest and the separator
+/-- *Menger's theorem for internally vertex-disjoint directed paths.* Let $`s \ne t` be vertices of
+an arrow family on a finite vertex type, with no arrow from {lean}`s` to {lean}`t`. Some family of
+$`k` distinct directed {lean}`s`–{lean}`t` paths, pairwise sharing no vertex other than {lean}`s`
+and {lean}`t`, and some set of $`k` vertices avoiding {lean}`s` and {lean}`t`, whose deletion leaves
+{lean}`t` unreachable from {lean}`s`, exist. By
+{name}`TauCeti.card_le_card_of_not_reachableAvoiding`, the family is then largest and the separator
 smallest. -/
 theorem exists_paths_vertexSeparator_card_eq [Finite V] (hst : s ≠ t) (hadj : IsEmpty (Q s t)) :
     ∃ (k : ℕ) (P : Fin k → ArrowWalk Q s t) (X : Finset V), Function.Injective P ∧
@@ -144,12 +149,12 @@ theorem exists_paths_vertexSeparator_card_eq [Finite V] (hst : s ≠ t) (hadj : 
   exact ⟨k, P, X, injective_of_pairwise_internallyDisjoint hdisj
     fun i ↦ (P i).exists_mem_vertices_ne_ne hst hadj, hP, hdisj, hs, ht, hX, by simpa using hk⟩
 
-/-- **Menger's theorem for internally vertex-disjoint directed paths, predicate form.** Let `s` and
-`t` be vertices of an arrow family on a finite vertex type. Then `t` stays reachable from `s` after
-deleting any fewer than `k` vertices other than `s` and `t` exactly when there are `k` directed
-`s`–`t` paths pairwise sharing no vertex other than `s` and `t`. For `s = t`, and when there is an
-arrow from `s` to `t`, both sides hold, the paths being the trivial walk or `k` copies of the
-one-arrow path. -/
+/-- *Menger's theorem for internally vertex-disjoint directed paths, predicate form.* Let {lean}`s`
+and {lean}`t` be vertices of an arrow family on a finite vertex type. Then {lean}`t` stays reachable
+from {lean}`s` after deleting any fewer than {lean}`k` vertices other than {lean}`s` and {lean}`t`
+exactly when there are {lean}`k` directed {lean}`s`–{lean}`t` paths pairwise sharing no vertex other
+than {lean}`s` and {lean}`t`. For $`s = t`, and when there is an arrow from {lean}`s` to {lean}`t`,
+both sides hold, the paths being the trivial walk or {lean}`k` copies of the one-arrow path. -/
 theorem forall_reachableAvoiding_iff_exists_paths [Finite V] (k : ℕ) :
     (∀ X : Finset V, s ∉ X → t ∉ X → #X < k → ReachableAvoiding Q (X : Set V) s t) ↔
       ∃ P : Fin k → ArrowWalk Q s t, (∀ i, (P i).IsPath) ∧

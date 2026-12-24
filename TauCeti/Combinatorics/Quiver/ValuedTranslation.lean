@@ -9,60 +9,70 @@ public import Mathlib.Combinatorics.Quiver.Prefunctor
 public import Mathlib.Data.Fin.VecNotation
 public import Mathlib.Data.PNat.Basic
 public import TauCeti.Basic.PEquiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Valued translation quivers
 
-A **valuation** of a quiver assigns a pair `(a, b)` of positive integers to every arrow
-(`TauCeti.QuiverValuation`). A **valued translation quiver** is a quiver with a valuation and a
-partial injection `τ` of its vertices, the translation, such that for every vertex `z` on which
-`τ` is defined and every vertex `w` there is an arrow `τ z ⟶ w` exactly when there is an arrow
-`w ⟶ z`, and every arrow `τ z ⟶ w` carries the valuation of every arrow `w ⟶ z` with its two
-entries exchanged (`TauCeti.IsValuedTranslationQuiver`). The translation is a Mathlib partial
-equivalence `V ≃. V`.
+A *valuation* of a quiver assigns a pair $`(a, b)` of positive integers to every arrow
+({forward}`TauCeti.QuiverValuation`). A *valued translation quiver* is a quiver with a valuation and
+a partial injection $`\tau` of its vertices, the translation, such that for every vertex $`z` on
+which $`\tau` is defined and every vertex $`w` there is an arrow $`\tau z \longrightarrow w` exactly
+when there is an arrow $`w \longrightarrow z`, and every arrow $`\tau z \longrightarrow w` carries
+the valuation of every arrow $`w \longrightarrow z` with its two entries exchanged
+({forward}`TauCeti.IsValuedTranslationQuiver`). The translation is a Mathlib partial equivalence
+{forward_lean}`V ≃. V`.
 
 This is the combinatorial shape of the valued Auslander-Reiten quiver of an Artin algebra: its
-vertices are the isomorphism classes of indecomposable modules, an arrow `M ⟶ N` records a
-nonzero space of irreducible morphisms with its two dimensions over the residue division rings of
-`M` and `N` as valuation, and the translation is the Auslander-Reiten translate. The end terms
-`τ C` and `C` of an almost-split sequence `0 ⟶ τ C ⟶ B ⟶ C ⟶ 0` have isomorphic residue division
-rings, so an arrow `τ C ⟶ B` carries the valuation of `B ⟶ C` with its two entries exchanged; the
-swap is visible when the residue division ring of the middle term `B` differs from theirs.
+vertices are the isomorphism classes of indecomposable modules, an arrow $`M \longrightarrow N`
+records a nonzero space of irreducible morphisms with its two dimensions over the residue division
+rings of $`M` and $`N` as valuation, and the translation is the Auslander-Reiten translate. The end
+terms $`\tau C` and $`C` of an almost-split sequence
+$`0 \longrightarrow \tau C \longrightarrow B \longrightarrow C \longrightarrow 0` have isomorphic
+residue division rings, so an arrow $`\tau C \longrightarrow B` carries the valuation of
+$`B \longrightarrow C` with its two entries exchanged; the swap is visible when the residue division
+ring of the middle term $`B` differs from theirs.
 
 The file proves that the notion is transported along prefunctors which are surjective on vertices
 and on arrows and respect the valuations and the translations
-(`Prefunctor.isValuedTranslationQuiver_iff`), and that the opposite quiver, with the two entries
-of every valuation exchanged and the inverse translation, is again a valued translation quiver
-(`TauCeti.isValuedTranslationQuiver_op_iff`).
+({forward}`Prefunctor.isValuedTranslationQuiver_iff`), and that the opposite quiver, with the two
+entries of every valuation exchanged and the inverse translation, is again a valued translation
+quiver ({forward}`TauCeti.isValuedTranslationQuiver_op_iff`).
 
-A valued quiver in the sense of the references has at most one arrow between two vertices, so it
-is given by its valuation matrix `val : V → V → Option (ℕ+ × ℕ+)`; `TauCeti.ValuedQuiver val` is
-that quiver, and `TauCeti.ValuedQuiver.isValuedTranslationQuiver_iff` turns the condition into an
-identity of valuation matrices. The final section checks the definition on small examples,
-including a violation of the swap condition.
+A valued quiver in the sense of the references has at most one arrow between two vertices, so it is
+given by its valuation matrix
+$`\operatorname{val} : V \to V \to \operatorname{Option}(\mathbb{N}^+ \times \mathbb{N}^+)`;
+{forward}`TauCeti.ValuedQuiver` $`val` is that quiver, and
+{forward}`TauCeti.ValuedQuiver.isValuedTranslationQuiver_iff` turns the condition into an identity
+of valuation matrices. The final section checks the definition on small examples, including a
+violation of the swap condition.
 
 The references also ask a translation quiver to be locally finite and to have no loops. These are
 conditions on the quiver alone, not on its valuation or translation, and are not part of
-`TauCeti.IsValuedTranslationQuiver`.
+{forward}`TauCeti.IsValuedTranslationQuiver`.
 
 ## Main definitions
 
-* `TauCeti.QuiverValuation V`: the valuations of the quiver `V`, with the opposite valuation
-  `TauCeti.QuiverValuation.op`.
-* `TauCeti.IsValuedTranslationQuiver v τ`: `τ` is a translation of the quiver with valuation `v`.
-* `TauCeti.ValuedQuiver val`: the quiver with at most one arrow between two vertices whose
-  valuation matrix is `val`.
+* {forward}`TauCeti.QuiverValuation` $`V`: the valuations of the quiver $`V`, with the opposite
+  valuation {forward}`TauCeti.QuiverValuation.op`.
+* {forward}`TauCeti.IsValuedTranslationQuiver` v τ: $`\tau` is a translation of the quiver with
+  valuation $`v`.
+* {forward}`TauCeti.ValuedQuiver` $`val`: the quiver with at most one arrow between two vertices
+  whose valuation matrix is $`\operatorname{val}`.
 
 ## Main results
 
-* `Prefunctor.isValuedTranslationQuiver_iff`: invariance under surjective prefunctors respecting
-  valuations and translations, in particular under isomorphisms of valued quivers.
-* `TauCeti.isValuedTranslationQuiver_op_iff`: the opposite of a valued translation quiver.
-* `TauCeti.ValuedQuiver.isValuedTranslationQuiver_iff`: the condition for a valuation matrix.
+* {forward}`Prefunctor.isValuedTranslationQuiver_iff`: invariance under surjective prefunctors
+  respecting valuations and translations, in particular under isomorphisms of valued quivers.
+* {forward}`TauCeti.isValuedTranslationQuiver_op_iff`: the opposite of a valued translation quiver.
+* {forward}`TauCeti.ValuedQuiver.isValuedTranslationQuiver_iff`: the condition for a valuation
+  matrix.
 
 ## References
 
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*, Cambridge
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_, Cambridge
   University Press (1995), Section VII.1, and Proposition VII.1.5 for the valuations under the
   translation.
 -/
@@ -75,7 +85,7 @@ universe v₁ v₂ u₁ u₂
 
 namespace TauCeti
 
-/-- A valuation of the quiver `V`: a pair of positive integers on every arrow. -/
+/-- A valuation of the quiver {lean}`V`: a pair of positive integers on every arrow. -/
 abbrev QuiverValuation (V : Type u₁) [Quiver.{v₁} V] : Type (max u₁ v₁) :=
   ∀ ⦃x y : V⦄, (x ⟶ y) → ℕ+ × ℕ+
 
@@ -83,7 +93,7 @@ namespace QuiverValuation
 
 variable {V : Type u₁} [Quiver.{v₁} V]
 
-/-- The valuation of the opposite quiver: the reversed arrow of `f` carries the valuation of `f`
+/-- The valuation of the opposite quiver: the reversed arrow of $`f` carries the valuation of $`f`
 with its two entries exchanged. -/
 def op (v : QuiverValuation V) : QuiverValuation Vᵒᵖ :=
   fun _ _ f ↦ (v f.unop).swap
@@ -97,17 +107,19 @@ theorem op_apply_op (v : QuiverValuation V) {x y : V} (f : x ⟶ y) : v.op f.op 
 
 end QuiverValuation
 
-/-- `τ` is a translation of the quiver `V` with valuation `v`: for every vertex `z` with
-translate `x = τ z` and every vertex `w`, there is an arrow `x ⟶ w` exactly when there is an arrow
-`w ⟶ z`, and the valuation of every arrow `x ⟶ w` is that of every arrow `w ⟶ z` with its two
-entries exchanged. -/
+/-- {lean}`τ` is a translation of the quiver {lean}`V` with valuation {lean}`v`: for every vertex
+$`z` with translate $`x = \tau z` and every vertex $`w`, there is an arrow $`x \longrightarrow w`
+exactly when there is an arrow $`w \longrightarrow z`, and the valuation of every arrow
+$`x \longrightarrow w` is that of every arrow $`w \longrightarrow z` with its two entries exchanged.
+-/
 structure IsValuedTranslationQuiver {V : Type u₁} [Quiver.{v₁} V] (v : QuiverValuation V)
     (τ : V ≃. V) : Prop where
-  /-- The arrows out of the translate of `z` go to the vertices with an arrow into `z`. -/
+  /-- The arrows out of the translate of {lean}`z` go to the vertices with an arrow into {lean}`z`.
+-/
   nonempty_hom_iff {z x : V} (hx : τ z = some x) (w : V) :
     Nonempty (x ⟶ w) ↔ Nonempty (w ⟶ z)
-  /-- The valuation of an arrow out of the translate of `z` is that of an arrow into `z`, with
-  the two entries exchanged. -/
+  /-- The valuation of an arrow out of the translate of {lean}`z` is that of an arrow into
+  {lean}`z`, with the two entries exchanged. -/
   valuation_eq {z x : V} (hx : τ z = some x) {w : V} (f : w ⟶ z) (g : x ⟶ w) :
     v g = (v f).swap
 
@@ -159,8 +171,9 @@ open TauCeti
 variable {V : Type u₁} [Quiver.{v₁} V] {W : Type u₂} [Quiver.{v₂} W]
 
 /-- Valued translation quivers are transported along a prefunctor which is surjective on vertices
-and on the arrows between any two vertices, carries the valuation `v` to `v'` and the translation
-`τ` to `τ'`. This covers isomorphisms of valued quivers compatible with the translations. -/
+and on the arrows between any two vertices, carries the valuation {lean}`v` to {lean}`v'` and the
+translation {lean}`τ` to {lean}`τ'`. This covers isomorphisms of valued quivers compatible with the
+translations. -/
 theorem isValuedTranslationQuiver_iff (F : V ⥤q W) (hobj : Function.Surjective F.obj)
     (hmap : ∀ x y : V, Function.Surjective (F.map : (x ⟶ y) → (F.obj x ⟶ F.obj y)))
     {v : QuiverValuation V} {v' : QuiverValuation W}
@@ -197,13 +210,14 @@ namespace TauCeti
 
 variable {V : Type u₁}
 
-/-- The vertices of the valued quiver with valuation matrix `val`: one vertex for each element of
-`V`, and an arrow `x ⟶ y` exactly when `val x y` is defined, valued by `val x y`. A valued quiver
-with at most one arrow between any two vertices, as in the references, is of this form. -/
+/-- The vertices of the valued quiver with valuation matrix {lean}`val`: one vertex for each element
+of {lean}`V`, and an arrow $`x \longrightarrow y` exactly when $`\operatorname{val}(x, y)` is
+defined, valued by $`\operatorname{val}(x, y)`. A valued quiver with at most one arrow between any
+two vertices, as in the references, is of this form. -/
 structure ValuedQuiver (val : V → V → Option (ℕ+ × ℕ+)) where
-  /-- The vertex of the valued quiver at an element of `V`. -/
+  /-- The vertex of the valued quiver at an element of {lean}`V`. -/
   of ::
-  /-- The element of `V` underlying a vertex of the valued quiver. -/
+  /-- The element of {lean}`V` underlying a vertex of the valued quiver. -/
   vertex : V
 deriving DecidableEq
 
@@ -211,19 +225,21 @@ namespace ValuedQuiver
 
 variable {val : V → V → Option (ℕ+ × ℕ+)}
 
-/-- There is one arrow `x ⟶ y` for each pair `p` with `val x y = some p`, that is, at most one. -/
+/-- There is one arrow $`x \longrightarrow y` for each pair $`p` with
+$`\operatorname{val}(x, y) = \operatorname{some}(p)`, that is, at most one. -/
 instance : Quiver (ValuedQuiver val) where
   Hom x y := {p : ℕ+ × ℕ+ // val x.vertex y.vertex = some p}
 
-/-- The arrow `x ⟶ y` of the valued quiver, given its valuation. -/
+/-- The arrow $`x \longrightarrow y` of the valued quiver, given its valuation. -/
 def homMk {x y : ValuedQuiver val} {p : ℕ+ × ℕ+} (h : val x.vertex y.vertex = some p) : x ⟶ y :=
   ⟨p, h⟩
 
-/-- The valuation of the valued quiver with valuation matrix `val`. -/
+/-- The valuation of the valued quiver with valuation matrix {lean}`val`. -/
 def valuation (val : V → V → Option (ℕ+ × ℕ+)) : QuiverValuation (ValuedQuiver val) :=
   fun _ _ f ↦ f.val
 
-/-- The valuation of an arrow `x ⟶ y` is the value of the valuation matrix at `(x, y)`. -/
+/-- The valuation of an arrow $`x \longrightarrow y` is the value of the valuation matrix at
+$`(x, y)`. -/
 theorem eq_some_valuation {x y : ValuedQuiver val} (f : x ⟶ y) :
     val x.vertex y.vertex = some (valuation val f) :=
   f.property
@@ -237,7 +253,8 @@ instance {x y : ValuedQuiver val} : Subsingleton (x ⟶ y) :=
   ⟨fun f g ↦ Subtype.ext <| Option.some_injective _ <|
     (eq_some_valuation f).symm.trans (eq_some_valuation g)⟩
 
-/-- There is an arrow `x ⟶ y` exactly when the valuation matrix is defined at `(x, y)`. -/
+/-- There is an arrow $`x \longrightarrow y` exactly when the valuation matrix is defined at
+$`(x, y)`. -/
 theorem nonempty_hom_iff {x y : ValuedQuiver val} :
     Nonempty (x ⟶ y) ↔ (val x.vertex y.vertex).isSome := by
   constructor
@@ -246,8 +263,8 @@ theorem nonempty_hom_iff {x y : ValuedQuiver val} :
   · intro h
     exact ⟨homMk (Option.some_get h).symm⟩
 
-/-- The condition of a valued translation quiver for a valuation matrix: whenever `τ z = x`, the
-row of `x` is the column of `z` with the two entries of every valuation exchanged. -/
+/-- The condition of a valued translation quiver for a valuation matrix: whenever $`\tau z = x`, the
+row of $`x` is the column of $`z` with the two entries of every valuation exchanged. -/
 theorem isValuedTranslationQuiver_iff {τ : ValuedQuiver val ≃. ValuedQuiver val} :
     IsValuedTranslationQuiver (valuation val) τ ↔
       ∀ ⦃z x : ValuedQuiver val⦄, τ z = some x →
@@ -272,8 +289,9 @@ theorem isValuedTranslationQuiver_iff {τ : ValuedQuiver val ≃. ValuedQuiver v
       exact this.symm
 
 open PEquiv in
-/-- The condition of a valued translation quiver for the translation which sends only `a` to `b`:
-the row of `b` is the column of `a` with the two entries of every valuation exchanged. -/
+/-- The condition of a valued translation quiver for the translation which sends only {lean}`a` to
+{lean}`b`: the row of {lean}`b` is the column of {lean}`a` with the two entries of every valuation
+exchanged. -/
 theorem isValuedTranslationQuiver_single_iff [DecidableEq V] {a b : V} :
     IsValuedTranslationQuiver (valuation val) (single (of a) (of b)) ↔
       ∀ w : V, val b w = (val w a).map Prod.swap := by

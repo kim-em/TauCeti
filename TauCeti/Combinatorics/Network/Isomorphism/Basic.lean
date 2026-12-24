@@ -10,6 +10,8 @@ public import TauCeti.Combinatorics.Network.Flow
 public import TauCeti.Combinatorics.Network.Shift
 public import TauCeti.Combinatorics.Network.Walk
 
+set_option doc.verso true
+
 /-!
 # Isomorphisms of bounded networks
 
@@ -406,7 +408,7 @@ variable {N : Network K V} {N' : Network K W}
 
 namespace Iso
 
-/-- Transporting an assignment and both endpoint sets preserves `arrowSum`. -/
+/-- Transporting an assignment and both endpoint sets preserves {name}`arrowSum`. -/
 @[simp]
 theorem arrowSum_assignmentEquiv [∀ x y, Fintype (N.Hom x y)] [∀ x y, Fintype (N'.Hom x y)]
     {R : Type w'} [AddCommMonoid R] (e : N ≃ₙ N') (f : N.Assignment R) (S T : Finset V) :
@@ -621,8 +623,8 @@ theorem val_mapBoundedFlow (e : N ≃ₙ N') {lo hi : N.Assignment R} {s t : V}
     (f : TauCeti.BoundedFlow lo hi s t) : (e.mapBoundedFlow f).val = f.val := by
   simp [TauCeti.BoundedFlow.val_def]
 
-/-- Transport identifies bounded `s`–`t` assignments for `lo` and `hi` with bounded assignments
-between the transported terminals for the transported bounds. -/
+/-- Transport identifies bounded {lean}`s`–{lean}`t` assignments for {lean}`lo` and {lean}`hi` with
+bounded assignments between the transported terminals for the transported bounds. -/
 def boundedFlowEquiv (e : N ≃ₙ N') (lo hi : N.Assignment R) (s t : V) :
     TauCeti.BoundedFlow lo hi s t ≃
       TauCeti.BoundedFlow (e.assignmentEquiv R lo) (e.assignmentEquiv R hi)
@@ -703,8 +705,8 @@ theorem val_mapFlow (e : N ≃ₙ N') {cap : N.Assignment R} {s t : V}
     (f : TauCeti.Flow cap s t) : (e.mapFlow f).val = f.val := by
   simp [TauCeti.BoundedFlow.val_def]
 
-/-- Transport identifies ordinary `s`–`t` flows for `cap` with ordinary flows between the
-transported terminals for the transported capacities. -/
+/-- Transport identifies ordinary {lean}`s`–{lean}`t` flows for {lean}`cap` with ordinary flows
+between the transported terminals for the transported capacities. -/
 def flowEquiv (e : N ≃ₙ N') (cap : N.Assignment R) (s t : V) :
     TauCeti.Flow cap s t ≃
       TauCeti.Flow (e.assignmentEquiv R cap) (e.vertexEquiv s) (e.vertexEquiv t) where
@@ -754,8 +756,8 @@ theorem isMaximum_flowEquiv_symm_iff (e : N ≃ₙ N') {cap : N.Assignment R} {s
   simpa only [← flowEquiv_apply, Equiv.apply_symm_apply] using
     (e.isMaximum_mapFlow_iff ((e.flowEquiv cap s t).symm f)).symm
 
-/-- Transport identifies the assignments with prescribed excess `b` and those for the transported
-bounds with prescribed excess `b ∘ e.vertexEquiv.symm`. -/
+/-- Transport identifies the assignments with prescribed excess {lean}`b` and those for the
+transported bounds with prescribed excess {lean}`b ∘ e.vertexEquiv.symm`. -/
 def excessFlowEquiv (e : N ≃ₙ N') (lo hi : N.Assignment R) (b : V → R) :
     TauCeti.ExcessFlow lo hi b ≃
       TauCeti.ExcessFlow (e.assignmentEquiv R lo) (e.assignmentEquiv R hi)
@@ -777,9 +779,9 @@ theorem excessFlowEquiv_symm_apply_val (e : N ≃ₙ N') {lo hi : N.Assignment R
     ((e.excessFlowEquiv lo hi b).symm g).val = (e.assignmentEquiv R).symm g.val :=
   (rfl)
 
-/-- Transport identifies the assignments with excess between `a` and `b` and those for the
-transported arrow bounds with excess between `a ∘ e.vertexEquiv.symm` and
-`b ∘ e.vertexEquiv.symm`. -/
+/-- Transport identifies the assignments with excess between {lean}`a` and {lean}`b` and those for
+the transported arrow bounds with excess between {lean}`a ∘ e.vertexEquiv.symm` and
+{lean}`b ∘ e.vertexEquiv.symm`. -/
 def excessIntervalFlowEquiv (e : N ≃ₙ N') (lo hi : N.Assignment R) (a b : V → R) :
     TauCeti.ExcessIntervalFlow lo hi a b ≃
       TauCeti.ExcessIntervalFlow (e.assignmentEquiv R lo) (e.assignmentEquiv R hi)

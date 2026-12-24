@@ -7,45 +7,49 @@ module
 
 public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
 public import TauCeti.Combinatorics.Network.Walk
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Walks of a simple graph as directed walks of its adjacency arrow family
 
-The *adjacency arrow family* `SimpleGraph.AdjHom G` of a simple graph `G` has a single arrow from
-`v` to `w` exactly when `v` and `w` are adjacent, so every edge gives one arrow in each direction.
-Directed walks along it (`TauCeti.ArrowWalk`) are the objects on which the network theory runs,
-including the directed forms of Menger's theorem.
+The _adjacency arrow family_ {forward_lean}`SimpleGraph.AdjHom G` of a simple graph $`G` has a
+single arrow from $`v` to $`w` exactly when $`v` and $`w` are adjacent, so every edge gives one
+arrow in each direction. Directed walks along it ({name}`TauCeti.ArrowWalk`) are the objects on
+which the network theory runs, including the directed forms of Menger's theorem.
 
-This file identifies the walks of `G` with the directed walks of its adjacency arrow family
-(`SimpleGraph.Walk.arrowWalkEquiv`). The identification preserves the length and the vertex
-sequence, hence paths. Deleting a set `X` of vertices corresponds to avoiding it: reachability in
-the subgraph induced on the complement of `X` is reachability along the adjacency arrow family
-through walks visiting no vertex of `X`. This is what transports the vertex forms of Menger's
+This file identifies the walks of $`G` with the directed walks of its adjacency arrow family
+({forward}`SimpleGraph.Walk.arrowWalkEquiv`). The identification preserves the length and the vertex
+sequence, hence paths. Deleting a set $`X` of vertices corresponds to avoiding it: reachability in
+the subgraph induced on the complement of $`X` is reachability along the adjacency arrow family
+through walks visiting no vertex of $`X`. This is what transports the vertex forms of Menger's
 theorem from arrow families to simple graphs.
 
 ## Main definitions
 
-* `SimpleGraph.AdjHom G`: the adjacency arrow family of `G`.
-* `SimpleGraph.Walk.toArrowWalk`: a walk of `G` as a directed walk.
-* `TauCeti.ArrowWalk.toWalk`: a directed walk of the adjacency arrow family as a walk of `G`.
-* `SimpleGraph.Walk.arrowWalkEquiv`: these maps are inverse equivalences.
+* {forward_lean}`SimpleGraph.AdjHom G`: the adjacency arrow family of $`G`.
+* {forward}`SimpleGraph.Walk.toArrowWalk`: a walk of $`G` as a directed walk.
+* {forward}`TauCeti.ArrowWalk.toWalk`: a directed walk of the adjacency arrow family as a walk of
+  $`G`.
+* {forward}`SimpleGraph.Walk.arrowWalkEquiv`: these maps are inverse equivalences.
 
 ## Main results
 
-* `SimpleGraph.Walk.vertices_toArrowWalk` and `TauCeti.ArrowWalk.support_toWalk`: the
-  identification preserves vertex sequences.
-* `SimpleGraph.Walk.isPath_toArrowWalk_iff` and `TauCeti.ArrowWalk.isPath_toWalk_iff`: it preserves
-  and reflects paths.
-* `SimpleGraph.reachable_iff_nonempty_arrowWalk`: reachability in `G` is reachability along the
-  adjacency arrow family.
-* `SimpleGraph.reachable_induce_iff`: two vertices of a vertex set `S` are reachable in the
-  subgraph induced on `S` exactly when some walk between them stays in `S`.
-* `SimpleGraph.reachableAvoiding_singleton_adjHom_iff`: avoiding one vertex along the adjacency
-  arrow family is witnessed by a simple-graph walk whose support avoids that vertex.
-* `TauCeti.ReachableAvoiding.reachable`: avoiding vertices still implies ordinary simple-graph
-  reachability.
-* `SimpleGraph.reachable_induce_compl_iff`: reachability after deleting a set `X` of vertices is
-  reachability along the adjacency arrow family avoiding `X`.
+* {forward}`SimpleGraph.Walk.vertices_toArrowWalk` and {forward}`TauCeti.ArrowWalk.support_toWalk`:
+  the identification preserves vertex sequences.
+* {forward}`SimpleGraph.Walk.isPath_toArrowWalk_iff` and
+  {forward}`TauCeti.ArrowWalk.isPath_toWalk_iff`: it preserves and reflects paths.
+* {forward}`SimpleGraph.reachable_iff_nonempty_arrowWalk`: reachability in $`G` is reachability
+  along the adjacency arrow family.
+* {forward}`SimpleGraph.reachable_induce_iff`: two vertices of a vertex set $`S` are reachable in
+  the subgraph induced on $`S` exactly when some walk between them stays in $`S`.
+* {forward}`SimpleGraph.reachableAvoiding_singleton_adjHom_iff`: avoiding one vertex along the
+  adjacency arrow family is witnessed by a simple-graph walk whose support avoids that vertex.
+* {forward}`TauCeti.ReachableAvoiding.reachable`: avoiding vertices still implies ordinary
+  simple-graph reachability.
+* {forward}`SimpleGraph.reachable_induce_compl_iff`: reachability after deleting a set $`X` of
+  vertices is reachability along the adjacency arrow family avoiding $`X`.
 -/
 
 public section
@@ -58,8 +62,8 @@ namespace SimpleGraph
 
 variable {V : Type u} (G : SimpleGraph V)
 
-/-- The adjacency arrow family of a simple graph: a single arrow from `v` to `w` exactly when `v`
-and `w` are adjacent, so every edge gives one arrow in each direction. -/
+/-- The adjacency arrow family of a simple graph: a single arrow from {lean}`v` to {lean}`w` exactly
+when {lean}`v` and {lean}`w` are adjacent, so every edge gives one arrow in each direction. -/
 abbrev AdjHom (v w : V) : Type :=
   PLift (G.Adj v w)
 
@@ -67,8 +71,8 @@ variable {G}
 
 namespace Walk
 
-/-- A walk of `G` as a directed walk of the adjacency arrow family, visiting the same vertices in
-the same order. -/
+/-- A walk of {lean}`G` as a directed walk of the adjacency arrow family, visiting the same vertices
+in the same order. -/
 def toArrowWalk : {u v : V} → G.Walk u v → ArrowWalk G.AdjHom u v
   | _, _, .nil => ArrowWalk.nil _
   | _, _, .cons h p => ((ArrowWalk.nil _).cons ⟨h⟩).comp p.toArrowWalk
@@ -125,8 +129,8 @@ open SimpleGraph
 
 variable {V : Type u} {G : SimpleGraph V}
 
-/-- A directed walk of the adjacency arrow family of `G`, as a walk of `G` visiting the same
-vertices in the same order. -/
+/-- A directed walk of the adjacency arrow family of {lean}`G`, as a walk of {lean}`G` visiting the
+same vertices in the same order. -/
 def toWalk {u : V} : {v : V} → ArrowWalk G.AdjHom u v → G.Walk u v
   | _, @Quiver.Path.nil _ .(_) .(u) => .nil
   | _, @Quiver.Path.cons _ .(_) .(u) _ _ q e => (toWalk q).concat e.down
@@ -191,7 +195,8 @@ theorem toWalk_toArrowWalk (p : G.Walk u v) : p.toArrowWalk.toWalk = p := by
     rw [toArrowWalk_cons, ArrowWalk.toWalk_comp, ih, ArrowWalk.toWalk_cons, ArrowWalk.toWalk_nil,
       concat_nil, cons_nil_append]
 
-/-- Every directed walk of the adjacency arrow family is the directed walk of its walk in `G`. -/
+/-- Every directed walk of the adjacency arrow family is the directed walk of its walk in {lean}`G`.
+-/
 @[simp]
 theorem toArrowWalk_toWalk (q : ArrowWalk G.AdjHom u v) : q.toWalk.toArrowWalk = q := by
   induction q with
@@ -205,7 +210,7 @@ theorem toArrowWalk_toWalk (q : ArrowWalk G.AdjHom u v) : q.toWalk.toArrowWalk =
     rfl
 
 variable (G) in
-/-- The walks of `G` between two vertices are the directed walks of the adjacency arrow family
+/-- The walks of {lean}`G` between two vertices are the directed walks of the adjacency arrow family
 between them, with the same vertex sequences. -/
 def arrowWalkEquiv (u v : V) : G.Walk u v ≃ ArrowWalk G.AdjHom u v where
   toFun p := p.toArrowWalk
@@ -235,12 +240,12 @@ theorem _root_.TauCeti.ArrowWalk.toWalk_injective {u v : V} :
 
 variable {s t : V}
 
-/-- Reachability in `G` is reachability along its adjacency arrow family. -/
+/-- Reachability in {lean}`G` is reachability along its adjacency arrow family. -/
 theorem reachable_iff_nonempty_arrowWalk : G.Reachable s t ↔ Nonempty (ArrowWalk G.AdjHom s t) :=
   (Walk.arrowWalkEquiv G s t).nonempty_congr
 
-/-- Two vertices of a set `S` are reachable in the subgraph induced on `S` exactly when some walk
-of `G` between them visits only vertices of `S`. -/
+/-- Two vertices of a set {lean}`S` are reachable in the subgraph induced on {lean}`S` exactly when
+some walk of {lean}`G` between them visits only vertices of {lean}`S`. -/
 theorem reachable_induce_iff {S : Set V} {s t : S} :
     (G.induce S).Reachable s t ↔ ∃ p : G.Walk s t, ∀ v ∈ p.support, v ∈ S := by
   refine ⟨fun ⟨q⟩ ↦ ⟨q.map (Embedding.induce S).toHom, fun v hv ↦ ?_⟩,
@@ -248,8 +253,8 @@ theorem reachable_induce_iff {S : Set V} {s t : S} :
   obtain ⟨x, -, rfl⟩ := List.mem_map.1 (q.support_map (Embedding.induce S).toHom ▸ hv)
   exact x.property
 
-/-- Reachability along the adjacency arrow family avoiding a set `X` of vertices is the existence
-of a walk of `G` visiting no vertex of `X`. -/
+/-- Reachability along the adjacency arrow family avoiding a set {lean}`X` of vertices is the
+existence of a walk of {lean}`G` visiting no vertex of {lean}`X`. -/
 theorem reachableAvoiding_adjHom_iff {X : Set V} :
     ReachableAvoiding G.AdjHom X s t ↔ ∃ p : G.Walk s t, ∀ v ∈ p.support, v ∉ X :=
   ⟨fun h ↦ let ⟨q, hq⟩ := reachableAvoiding_def.1 h; ⟨q.toWalk, by simpa using hq⟩,
@@ -272,8 +277,8 @@ theorem _root_.TauCeti.ReachableAvoiding.reachable {X : Set V}
   obtain ⟨p, -⟩ := reachableAvoiding_adjHom_iff.mp h
   exact ⟨p⟩
 
-/-- Reachability after deleting a set `X` of vertices, in the subgraph induced on its complement,
-is reachability along the adjacency arrow family avoiding `X`. -/
+/-- Reachability after deleting a set {lean}`X` of vertices, in the subgraph induced on its
+complement, is reachability along the adjacency arrow family avoiding {lean}`X`. -/
 theorem reachable_induce_compl_iff {X : Set V} {s t : ↥Xᶜ} :
     (G.induce Xᶜ).Reachable s t ↔ ReachableAvoiding G.AdjHom X s t := by
   simp only [reachable_induce_iff, reachableAvoiding_adjHom_iff, Set.mem_compl_iff]

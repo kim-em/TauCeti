@@ -7,12 +7,15 @@ module
 
 public import TauCeti.Combinatorics.LatticePath.Basic
 import TauCeti.Order.SuccPred.IntermediateValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Crossing of north-east lattice paths
 
 A crossing from south-east to north-west forces two north-east lattice paths to share a vertex
-(`TauCeti.LatticePath.exists_common_vertex_of_crossing`). This is the crossing step in the
+({forward}`TauCeti.LatticePath.exists_common_vertex_of_crossing`). This is the crossing step in the
 Lindström–Gessel–Viennot argument for nonintersecting path families.
 -/
 
@@ -24,8 +27,8 @@ namespace LatticePath
 
 variable {a b c d : ℤ}
 
-/-- If `p` starts weakly south-east of `q.start` and finishes weakly north-west of
-`q.finish`, their level ranges overlap. -/
+/-- If {lean}`p` starts weakly south-east of {lean}`q.start` and finishes weakly north-west of
+{lean}`q.finish`, their level ranges overlap. -/
 theorem max_le_min_of_crossing (p : LatticePath a b) (q : LatticePath c d)
     (hstartX : q.start.1 ≤ p.start.1) (hstartY : p.start.2 ≤ q.start.2)
     (hfinishX : p.finish.1 ≤ q.finish.1) (hfinishY : q.finish.2 ≤ p.finish.2) :
@@ -38,8 +41,8 @@ theorem max_le_min_of_crossing (p : LatticePath a b) (q : LatticePath c d)
   have ⟨hqX, hqY⟩ := Prod.le_def.mp q.start_le_finish
   omega
 
-/-- North-east lattice paths `p` and `q` share a vertex if `p` starts weakly south-east of
-`q.start` and finishes weakly north-west of `q.finish`. -/
+/-- North-east lattice paths {lean}`p` and {lean}`q` share a vertex if {lean}`p` starts weakly
+south-east of {lean}`q.start` and finishes weakly north-west of {lean}`q.finish`. -/
 theorem exists_common_vertex_of_crossing (p : LatticePath a b) (q : LatticePath c d)
     (hstartX : q.start.1 ≤ p.start.1) (hstartY : p.start.2 ≤ q.start.2)
     (hfinishX : p.finish.1 ≤ q.finish.1) (hfinishY : q.finish.2 ≤ p.finish.2) :

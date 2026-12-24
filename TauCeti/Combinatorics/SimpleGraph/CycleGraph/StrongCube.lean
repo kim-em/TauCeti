@@ -11,11 +11,13 @@ import TauCeti.Combinatorics.SimpleGraph.CycleGraph
 import TauCeti.Combinatorics.SimpleGraph.Clique.Basic
 import Mathlib.Algebra.BigOperators.Fin
 
+set_option doc.verso true
+
 /-!
 # Independence number of the strong cube of the pentagon
 
 The largest zero-error code of length three for the pentagon channel has ten words.
-Lovász's theta bound alone allows eleven, since the cube has theta value `5 * √5`.
+Lovász's theta bound alone allows eleven, since the cube has theta value $`5 \cdot \sqrt{5}`.
 
 We slice the code by its last letter. Consecutive slices together form an independent set
 in the strong square, so they contain at most five points. A pair attaining five uses each row
@@ -25,8 +27,8 @@ A three-point slice would then have two two-point neighbours. These must coincid
 room for at most three words in the remaining two slices.
 
 The interpretation of independent sets in strong powers as codes is due to C. E. Shannon,
-*The zero error capacity of a noisy channel* (1956). See also L. Lovász,
-*On the Shannon capacity of a graph* (1979).
+_The zero error capacity of a noisy channel_ (1956). See also L. Lovász,
+_On the Shannon capacity of a graph_ (1979).
 -/
 
 open Finset
@@ -281,7 +283,7 @@ private theorem five_slices_le (hst : Fits s t) (htu : Fits t u) (huv : Fits u v
   have := small hws hst htu huv hvw hw ht hu hv
   omega
 
-/-- **The strong cube of the pentagon has independence number ten.** Thus the best
+/-- *The strong cube of the pentagon has independence number ten.* Thus the best
 length-three code has fewer words than the theta bound rounded down. -/
 public theorem indepNum_strongPow_cycleGraph_five_three :
     ((cycleGraph 5).strongPow 3).indepNum = 10 := by

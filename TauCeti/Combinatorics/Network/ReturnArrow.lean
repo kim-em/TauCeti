@@ -8,18 +8,20 @@ module
 public import TauCeti.Combinatorics.Network.Shift
 public import TauCeti.Combinatorics.Network.Flow
 
+set_option doc.verso true
+
 /-!
 # Closing a terminal assignment with a return arrow
 
 Adjoining a fresh tagged arrow from the sink to the source turns a bounded terminal assignment
 into a circulation. Its value is exactly the value on the return arrow. Fixing that arrow's
-bounds to `[q, q]` prescribes the terminal value; bounds `[a, b]` prescribe a value interval.
+bounds to $`[q, q]` prescribes the terminal value; bounds $`[a, b]` prescribe a value interval.
 The original arrows retain their identities, even if there are already arrows from sink to
 source. Signed bounds and negative terminal values are allowed.
 
 ## References
 
-* L. R. Ford, D. R. Fulkerson, *Flows in Networks*, Princeton University Press, 1962.
+* L. R. Ford, D. R. Fulkerson, _Flows in Networks_, Princeton University Press, 1962.
 -/
 
 public section
@@ -30,7 +32,7 @@ universe u v w
 
 variable {V : Type u} {Q : V → V → Type v} {K : Type w}
 
-/-- Adjoin one tagged arrow `t → s`, distinct from all original arrows. -/
+/-- Adjoin one tagged arrow $`t \to s`, distinct from all original arrows. -/
 abbrev ReturnHom (Q : V → V → Type v) (s t : V) (x y : V) : Type v :=
   Q x y ⊕ PLift (x = t ∧ y = s)
 
@@ -72,7 +74,8 @@ theorem forall_iff {P : ∀ ⦃x y⦄, ReturnHom Q s t x y → Prop} :
   · exact ho e
   · exact hb
 
-/-- Extend an assignment by giving the new return arrow value `q`. This also extends bounds. -/
+/-- Extend an assignment by giving the new return arrow value {lean}`q`. This also extends bounds.
+-/
 def extend (f : Assignment Q K) (q : K) : Assignment (ReturnHom Q s t) K :=
   fun _ _ e ↦ Sum.elim (fun e ↦ f e) (fun _ ↦ q) e
 
@@ -117,7 +120,7 @@ section Sums
 variable [∀ x y, Fintype (Q x y)] [AddCommMonoid K]
 
 open Classical in
-/-- The sum over one enlarged arrow carrier includes the return value exactly at `t → s`. -/
+/-- The sum over one enlarged arrow carrier includes the return value exactly at $`t \to s`. -/
 theorem sum_extend (f : Assignment Q K) (q : K) (x y : V) :
     ∑ e : ReturnHom Q s t x y, extend f q e =
       (∑ e : Q x y, f e) + if x = t ∧ y = s then q else 0 := by
@@ -171,7 +174,7 @@ end ReturnHom
 
 namespace Network
 
-/-- Adjoin a fresh return arrow `t → s` with bounds `[a, b]`, inheriting all original bounds.
+/-- Adjoin a fresh return arrow $`t \to s` with bounds $`[a, b]`, inheriting all original bounds.
 The carrier is reducible so bundled and unbundled assignments use the same arrow identities. -/
 @[expose, reducible] def withReturnArrow [LE K] (N : Network K V) (s t : V) (a b : K)
     (hab : a ≤ b) : Network K V where
@@ -205,8 +208,8 @@ variable {s t : V}
 
 open ReturnHom
 
-/-- Bounded terminal assignments with value in `[a, b]` correspond to bounded circulations with
-one extra return arrow of bounds `[a, b]`. No ordering assumption on these endpoints is needed
+/-- Bounded terminal assignments with value in $`[a, b]` correspond to bounded circulations with
+one extra return arrow of bounds $`[a, b]`. No ordering assumption on these endpoints is needed
 for the equivalence: either side may be empty. -/
 def returnIntervalEquiv (hst : s ≠ t) (lo hi : Assignment Q K) (a b : K) :
     {f : BoundedFlow lo hi s t // f.val ∈ Set.Icc a b} ≃
@@ -264,8 +267,8 @@ variable {s t : V}
 
 open ReturnHom
 
-/-- Prescribing terminal value `q` is equivalent to fixing the new return arrow to `q`.
-In particular, `q` may be negative. -/
+/-- Prescribing terminal value {lean}`q` is equivalent to fixing the new return arrow to {lean}`q`.
+In particular, {lean}`q` may be negative. -/
 def returnEquiv (hst : s ≠ t) (lo hi : Assignment Q K) (q : K) :
     {f : BoundedFlow lo hi s t // f.val = q} ≃
       ExcessFlow (extend (s := s) (t := t) lo q) (extend hi q) 0 :=
@@ -298,8 +301,9 @@ variable {s t : V}
 
 open ReturnHom
 
-/-- Ordinary flows of nonnegative value `q` correspond to circulations with a return arrow fixed
-to `q`. Original lower bounds are zero; the return arrow has lower and upper bound `q`. -/
+/-- Ordinary flows of nonnegative value {lean}`q` correspond to circulations with a return arrow
+fixed to {lean}`q`. Original lower bounds are zero; the return arrow has lower and upper bound
+{lean}`q`. -/
 def returnEquiv (hst : s ≠ t) (cap : Assignment Q K) (q : K) (hq : 0 ≤ q) :
     {f : Flow cap s t // f.val = q} ≃
       ExcessFlow (extend (s := s) (t := t) (0 : Assignment Q K) q) (extend cap q) 0 where

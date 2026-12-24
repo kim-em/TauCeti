@@ -8,30 +8,33 @@ module
 public import TauCeti.Combinatorics.SetFamily.ConnectedLayerFamily
 import Mathlib.Data.Nat.Choose.Basic
 import Mathlib.Tactic.Linarith
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Larman–Barnette bound for connected layer families
 
-A connected layer family of rank `d` and length `N` on `n` points has `2N ≤ (n - 1) 2^d`
-(`Finset.IsConnectedLayerFamily.two_mul_length_le`). This is the abstract form, due to
+A connected layer family of rank $`d` and length $`N` on $`n` points has $`2N \le (n - 1) 2^d`
+({forward}`Finset.IsConnectedLayerFamily.two_mul_length_le`). This is the abstract form, due to
 Eisenbrand, Hähnle, Razborov and Rothvoß, of the bounds of Larman and Barnette on the diameter of
 a polytope graph.
 
-The proof is by induction on `d`, after Santos. For `d ≤ 1` it is the bound `N + 1 ≤ C(n, d)`.
-For `d ≥ 2`, the layers are cut into consecutive blocks: the first block ends at the last layer
-`t` meeting the union `U₀` of the members of `L 0`. An element `e` of `U₀` lying in a member of
-`L t` lies in a member of every layer up to `t`, so the link at `e` bounds the length `t` of the
-block by induction on `d`. The remaining layers form a family on a ground set in which the
-elements of the first block can only occur in the members of `L (t + 1)`, so that every element
-lies in at most two blocks. The bookkeeping is done by induction on `N`, through the stronger
-bound `2 (N + 1) + 2^d + |U₀| 2^(d - 1) ≤ 2 n 2^(d - 1) + 2`.
+The proof is by induction on $`d`, after Santos. For $`d \le 1` it is the bound
+$`N + 1 \le C(n, d)`. For $`d \ge 2`, the layers are cut into consecutive blocks: the first block
+ends at the last layer $`t` meeting the union $`U_0` of the members of $`L(0)`. An element $`e` of
+$`U_0` lying in a member of $`L(t)` lies in a member of every layer up to $`t`, so the link at $`e`
+bounds the length $`t` of the block by induction on $`d`. The remaining layers form a family on a
+ground set in which the elements of the first block can only occur in the members of $`L(t + 1)`, so
+that every element lies in at most two blocks. The bookkeeping is done by induction on $`N`, through
+the stronger bound $`2 (N + 1) + 2^d + |U_0| 2^{d - 1} \le 2 n 2^{d - 1} + 2`.
 
 ## References
 
 * F. Santos, *Recent progress on the combinatorial diameter of polytopes and simplicial
   complexes*, TOP 21 (2013), arXiv:1307.5900, Lemma 3.13, Theorem 3.14 and §3.4.
-* D. G. Larman, *Paths on polytopes*, Proc. London Math. Soc. 20 (1970).
-* D. Barnette, *An upper bound for the diameter of a polytope*, Discrete Math. 10 (1974), 9–13.
+* D. G. Larman, _Paths on polytopes_, Proc. London Math. Soc. 20 (1970).
+* D. Barnette, _An upper bound for the diameter of a polytope_, Discrete Math. 10 (1974), 9–13.
 -/
 
 public section
@@ -42,9 +45,9 @@ open TauCeti
 
 variable {α : Type*} {V : Finset α} {d N : ℕ} {L : ℕ → Finset (Finset α)}
 
-/-- In a connected layer family of positive rank there is a last layer `L t` meeting the union of
-the members of `L 0`: an element of a member of `L 0` lies in a member of `L t`, and no element of
-a member of `L 0` lies in a member of a later layer. -/
+/-- In a connected layer family of positive rank there is a last layer $`L(t)` meeting the union of
+the members of {lean}`L 0`: an element of a member of {lean}`L 0` lies in a member of $`L(t)`, and
+no element of a member of {lean}`L 0` lies in a member of a later layer. -/
 private theorem exists_last_layer_meeting_first [DecidableEq α]
     (hL : IsConnectedLayerFamily V d N L)
     (hd : 0 < d) :
@@ -68,9 +71,10 @@ open Finset
 
 variable {α : Type*} {V : Finset α} {d N : ℕ} {L : ℕ → Finset (Finset α)}
 
-/-- The first block of a connected layer family of rank `m + 2`, the layers up to `t`, where an
-element `e` lies in a member of `L 0` and in a member of `L t`: the link at `e` bounds its length
-by induction on the rank, `2 t + 2^(m + 2) ≤ |U₁| 2^(m + 1)` for the union `U₁` of its members. -/
+/-- The first block of a connected layer family of rank $`m + 2`, the layers up to {lean}`t`, where
+an element {lean}`e` lies in a member of {lean}`L 0` and in a member of {lean}`L t`: the link at
+{lean}`e` bounds its length by induction on the rank, $`2 t + 2^{m + 2} \le |U_1| 2^{m + 1}` for the
+union $`U_1` of its members. -/
 private theorem two_mul_add_le_card_mul [DecidableEq α] {m : ℕ}
     (ih : ∀ (V : Finset α) (N : ℕ) (L : ℕ → Finset (Finset α)),
       IsConnectedLayerFamily V (m + 1) N L → 2 * N ≤ (V.card - 1) * 2 ^ (m + 1))
@@ -90,9 +94,9 @@ private theorem two_mul_add_le_card_mul [DecidableEq α] {m : ℕ}
   rw [hc]
   linarith only [hlink]
 
-/-- The stronger bound behind the Larman–Barnette bound, for rank `m + 2` and assuming it for rank
-`m + 1`: `2 (N + 1) + 2^(m + 2) + |U₀| 2^(m + 1) ≤ 2 n 2^(m + 1) + 2`, where `U₀` is the union of
-the members of `L 0`. -/
+/-- The stronger bound behind the Larman–Barnette bound, for rank $`m + 2` and assuming it for rank
+$`m + 1`: $`2 (N + 1) + 2^{m + 2} + |U_0| 2^{m + 1} \le 2 n 2^{m + 1} + 2`, where $`U_0` is the
+union of the members of {lean}`L 0`. -/
 private theorem two_mul_length_add_le [DecidableEq α] {m : ℕ}
     (ih : ∀ (V : Finset α) (N : ℕ) (L : ℕ → Finset (Finset α)),
       IsConnectedLayerFamily V (m + 1) N L → 2 * N ≤ (V.card - 1) * 2 ^ (m + 1))
@@ -154,8 +158,8 @@ open TauCeti
 
 variable {α : Type*} {V : Finset α} {d N : ℕ} {L : ℕ → Finset (Finset α)}
 
-/-- **The Larman–Barnette bound.** A connected layer family of rank `d` and length `N` on `n`
-points has `2 N ≤ (n − 1) 2 ^ d`, that is `N ≤ (n − 1) 2 ^ (d − 1)` when `d ≥ 1`. -/
+/-- *The Larman–Barnette bound.* A connected layer family of rank {lean}`d` and length {lean}`N` on
+$`n` points has $`2 N \le (n - 1) 2^d`, that is $`N \le (n - 1) 2^{d - 1}` when $`d \ge 1`. -/
 theorem two_mul_length_le (hL : IsConnectedLayerFamily V d N L) :
     2 * N ≤ (V.card - 1) * 2 ^ d := by
   classical

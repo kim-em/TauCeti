@@ -9,47 +9,51 @@ public import TauCeti.Combinatorics.PermutationTriple.Basic
 public import Mathlib.GroupTheory.Index
 public import Mathlib.Algebra.Group.Subgroup.Finite
 public import Mathlib.GroupTheory.Perm.Support.Finset.Card
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regular permutation triples
 
-A connected permutation triple is *regular* when its automorphism group — the simultaneous
+A connected permutation triple is _regular_ when its automorphism group — the simultaneous
 centralizer of its components — acts transitively on the sheets. These are the triples of the
 regular (Galois, normal) three-point covers: those whose deck group acts transitively on a fiber.
 
 For a connected triple the automorphism group always acts freely on the sheets
-(`TauCeti.PermutationTriple.eq_one_of_mem_automorphismGroup_of_apply_eq`), so a regular triple is
-one whose automorphism group acts simply transitively. Dually, a triple is regular exactly when
-its *monodromy* group acts freely: an element of the monodromy group fixing one sheet fixes every
-translate of it by an automorphism, and conversely a free transitive monodromy action on `Fin n`
-identifies the sheets with the monodromy group, on which right multiplications are automorphisms.
-Counting then turns both characterisations into equalities of orders with the degree.
+({name}`TauCeti.PermutationTriple.eq_one_of_mem_automorphismGroup_of_apply_eq`), so a regular triple
+is one whose automorphism group acts simply transitively. Dually, a triple is regular exactly when
+its _monodromy_ group acts freely: an element of the monodromy group fixing one sheet fixes every
+translate of it by an automorphism, and conversely a free transitive monodromy action on
+{forward_lean}`Fin n` identifies the sheets with the monodromy group, on which right multiplications
+are automorphisms. Counting then turns both characterisations into equalities of orders with the
+degree.
 
 ## Main definitions
 
-* `TauCeti.PermutationTriple.IsRegular`: the triple is connected and its automorphism group is
-  transitive on the sheets.
-* `TauCeti.PermutationTriple.automorphismGroupMulEquivMonodromyGroupMulOpposite`: the automorphism
-  group of a regular triple is isomorphic to the opposite of its monodromy group.
+* {forward}`TauCeti.PermutationTriple.IsRegular`: the triple is connected and its automorphism group
+  is transitive on the sheets.
+* {forward}`TauCeti.PermutationTriple.automorphismGroupMulEquivMonodromyGroupMulOpposite`: the
+  automorphism group of a regular triple is isomorphic to the opposite of its monodromy group.
 
 ## Main results
 
-* `TauCeti.PermutationTriple.isRegular_iff_isCancelSMul`: a triple is regular exactly when it is
-  connected and its monodromy group acts freely on the sheets.
-* `TauCeti.PermutationTriple.IsRegular.support_eq_univ_of_mem_monodromyGroup`: in a regular
+* {forward}`TauCeti.PermutationTriple.isRegular_iff_isCancelSMul`: a triple is regular exactly when
+  it is connected and its monodromy group acts freely on the sheets.
+* {forward}`TauCeti.PermutationTriple.IsRegular.support_eq_univ_of_mem_monodromyGroup`: in a regular
   triple, a nontrivial element of the monodromy group moves every sheet.
-* `TauCeti.PermutationTriple.isRegular_iff_card_monodromyGroup`: a triple is regular exactly when
-  it is connected and its monodromy group has order the degree.
-* `TauCeti.PermutationTriple.isRegular_iff_card_automorphismGroup`: a triple is regular exactly
-  when it is connected and its automorphism group has order the degree.
-* `TauCeti.PermutationTriple.isRegular_smul_iff`: regularity is invariant under relabeling.
-* `TauCeti.PermutationTriple.unop_automorphismGroupMulEquivMonodromyGroupMulOpposite_smul`: the
-  element of the monodromy group corresponding to an automorphism `τ` moves the base sheet `i` to
-  `τ i`.
+* {forward}`TauCeti.PermutationTriple.isRegular_iff_card_monodromyGroup`: a triple is regular
+  exactly when it is connected and its monodromy group has order the degree.
+* {forward}`TauCeti.PermutationTriple.isRegular_iff_card_automorphismGroup`: a triple is regular
+  exactly when it is connected and its automorphism group has order the degree.
+* {forward}`TauCeti.PermutationTriple.isRegular_smul_iff`: regularity is invariant under relabeling.
+* {forward}`TauCeti.PermutationTriple.unop_automorphismGroupMulEquivMonodromyGroupMulOpposite_smul`:
+  the element of the monodromy group corresponding to an automorphism $`\tau` moves the base sheet
+  $`i` to $`\tau i`.
 
 ## References
 
-* E. Girondo, G. González-Diez, *Introduction to Compact Riemann Surfaces and Dessins d'Enfants*,
+* E. Girondo, G. González-Diez, _Introduction to Compact Riemann Surfaces and Dessins d'Enfants_,
   LMS Student Texts 79, Cambridge University Press, 2012, Definition 2.64 and Proposition 2.66.
 -/
 
@@ -63,7 +67,7 @@ namespace PermutationTriple
 
 variable {n : ℕ} {t : PermutationTriple n}
 
-/-- A permutation triple is *regular* when it is connected and its automorphism group acts
+/-- A permutation triple is _regular_ when it is connected and its automorphism group acts
 transitively on the sheets. The connectedness clause is not redundant: the automorphism group of
 the trivial triple is the whole symmetric group, which is transitive in every degree. -/
 def IsRegular (t : PermutationTriple n) : Prop :=
@@ -245,11 +249,11 @@ private theorem automorphismGroupEquivMonodromyGroup_smul
   rw [automorphismGroupEquivMonodromyGroup, Equiv.trans_apply, ← monodromyGroupEvalEquiv_apply ht,
     Equiv.apply_symm_apply, automorphismGroupEvalEquiv_apply]
 
-/-- The automorphism group of a regular triple is isomorphic to the opposite of its monodromy
-group. Both act simply transitively on the sheets, and an automorphism `τ` goes to the unique
-element of the monodromy group moving the base sheet `i` to `τ i`
-(`TauCeti.PermutationTriple.unop_automorphismGroupMulEquivMonodromyGroupMulOpposite_smul`). The
-opposite occurs because automorphisms act on the right of the monodromy action. -/
+/-- The automorphism group of a regular triple is isomorphic to the opposite of its monodromy group.
+Both act simply transitively on the sheets, and an automorphism $`\tau` goes to the unique element
+of the monodromy group moving the base sheet {lean}`i` to $`\tau i`
+({forward}`TauCeti.PermutationTriple.unop_automorphismGroupMulEquivMonodromyGroupMulOpposite_smul`).
+The opposite occurs because automorphisms act on the right of the monodromy action. -/
 noncomputable def automorphismGroupMulEquivMonodromyGroupMulOpposite
     (ht : t.IsRegular) (i : Fin n) : t.automorphismGroup ≃* t.monodromyGroupᵐᵒᵖ where
   toEquiv := (automorphismGroupEquivMonodromyGroup ht i).trans MulOpposite.opEquiv
@@ -272,8 +276,9 @@ noncomputable def automorphismGroupMulEquivMonodromyGroupMulOpposite
       (automorphismGroupEquivMonodromyGroup ht i σ).property).symm i
 
 /-- The characteristic property of
-`TauCeti.PermutationTriple.automorphismGroupMulEquivMonodromyGroupMulOpposite`: the element of the
-monodromy group that an automorphism `τ` goes to moves the base sheet `i` to `τ i`. -/
+{name}`TauCeti.PermutationTriple.automorphismGroupMulEquivMonodromyGroupMulOpposite`: the element of
+the monodromy group that an automorphism {lean}`τ` goes to moves the base sheet {lean}`i` to
+$`\tau i`. -/
 @[simp]
 theorem unop_automorphismGroupMulEquivMonodromyGroupMulOpposite_smul (ht : t.IsRegular) (i : Fin n)
     (τ : t.automorphismGroup) :

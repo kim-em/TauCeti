@@ -8,23 +8,25 @@ module
 public import TauCeti.Combinatorics.Hypergraph.Polyad.Coarsening
 public import TauCeti.Combinatorics.Hypergraph.Triadic.Basic
 
+set_option doc.verso true
+
 /-!
 # Exceptional mass under refinement of the lower skeleton
 
 Local top-regularity slicing passes from a coarse polyad to every fine child occupying at
-least an `α`-fraction of its support. Summing this statement requires separating children of
+least an $`\alpha`-fraction of its support. Summing this statement requires separating children of
 exceptional parents from small children of regular parents. Coarse exceptional support is
-charged only once, since fine supports partition it. If there are at most `M` children per
-parent, the small children cost at most `α M` of the total support.
+charged only once, since fine supports partition it. If there are at most $`M` children per
+parent, the small children cost at most $`\alpha M` of the total support.
 
-Thus a refined polyad decomposition has exceptional mass at most the old exceptional mass
-plus `α M`, at the sliced parameter `max (2δ) (δ / α)` and the same positive rank. A corollary
-uses the computed bound on the number of fine polyads, with no separate branching hypothesis.
-This allows top regularity to survive further bounded refinements of the lower skeleton.
+Thus a refined polyad decomposition has exceptional mass at most the old exceptional mass plus
+$`\alpha M`, at the sliced parameter $`\max (2\delta) (\delta / \alpha)` and the same positive rank.
+A corollary uses the computed bound on the number of fine polyads, with no separate branching
+hypothesis. This allows top regularity to survive further bounded refinements of the lower skeleton.
 
 ## References
 
-* V. Rödl and M. Schacht, *Regular partitions of hypergraphs: regularity lemmas*,
+* V. Rödl and M. Schacht, _Regular partitions of hypergraphs: regularity lemmas_,
   Combin. Probab. Comput. 16 (2007).
 * J. Komlós and M. Simonovits, *Szemerédi's regularity lemma and its applications in graph
   theory*, in Combinatorics, Paul Erdős is Eighty, Vol. 2 (1996), Fact 1.5 (slicing).
@@ -83,8 +85,8 @@ private theorem sum_irregular_support_coarsen_le
       _ ≤ _ := le_add_of_nonneg_right (by positivity)
 
 open Classical in
-/-- Refining a polyad decomposition with at most `M` children per coarse polyad increases
-exceptional mass by at most `α M`, at the sliced parameter and the same positive rank.
+/-- Refining a polyad decomposition with at most {lean}`M` children per coarse polyad increases
+exceptional mass by at most $`\alpha M`, at the sliced parameter and the same positive rank.
 No equitability, lower regularity, or nonempty-host hypothesis is needed. -/
 theorem exceptionalPolyadMass_coarsen_le (hC : C.IsPolyadDecomposition)
     (hD : D.IsPolyadDecomposition) (hV : D.skeleton.vertexPart ≤ C.skeleton.vertexPart)
@@ -121,8 +123,8 @@ theorem exceptionalPolyadMass_coarsen_le (hC : C.IsPolyadDecomposition)
          _ = _ := by rw [add_div, mul_div_cancel_right₀ _ hpos.ne']
 
 /-- Top regularity over most polyads survives every bounded refinement. The extra exceptional
-proportion is `α` times the computed bound `t³ m³` on the number of fine polyads, where `t` is
-the fine vertex-cell count and `m` the fine pair-palette size. -/
+proportion is {lean}`α` times the computed bound $`t^3 m^3` on the number of fine polyads, where
+$`t` is the fine vertex-cell count and $`m` the fine pair-palette size. -/
 theorem TopRegularOverMostPolyads.of_refinement (h : H.TopRegularOverMostPolyads C δ ε r)
     (hC : C.IsPolyadDecomposition) (hD : D.IsPolyadDecomposition)
     (hV : D.skeleton.vertexPart ≤ C.skeleton.vertexPart)

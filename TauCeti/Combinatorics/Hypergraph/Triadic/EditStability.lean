@@ -11,23 +11,26 @@ public import TauCeti.Combinatorics.Hypergraph.Triadic.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 
+set_option doc.verso true
+
 /-!
 # Exceptional polyad mass after recoloring
 
-A small total edit count need not be small relative to every polyad. Charge polyads on which
-more than an `η`-fraction of the support is edited to the total edit count, with a loss of
-`1 / η`. All other polyads inherit top regularity from the original coloring. Thus recoloring
-increases exceptional mass by at most the selected edit fraction divided by `η`, after the
-local regularity parameter is worsened to absorb the edits. In particular, editing at most an
-`η δ²`-fraction of the selected support increases the exceptional proportion by at most `η`
-when the local tolerance is doubled from `δ` to `2δ`.
+A small total edit count need not be small relative to every polyad. Charge polyads on which more
+than an $`\eta`-fraction of the support is edited to the total edit count, with a loss of
+$`1 / \eta`. All other polyads inherit top regularity from the original coloring. Thus recoloring
+increases exceptional mass by at most the selected edit fraction divided by $`\eta`, after the local
+regularity parameter is worsened to absorb the edits. In particular, editing at most an
+$`\eta \delta^2`-fraction of the selected support increases the exceptional proportion by at most
+$`\eta` when the local tolerance is doubled from $`\delta` to $`2\delta`.
 
-The denominator is the total selected support, as in `exceptionalPolyadMass`, not `|V|³`.
-For a polyad decomposition it is `|V|.descFactorial 3`. The estimates also hold for an arbitrary
-selected family, including one of total support zero, without any nonempty-palette hypothesis.
+The denominator is the total selected support, as in
+{name}`TauCeti.Colored3Graph.exceptionalPolyadMass`, not $`|V|^3`. For a polyad decomposition it is
+$`|V|(|V|-1)(|V|-2)`. The estimates also hold for an arbitrary selected family, including one of
+total support zero, without any nonempty-palette hypothesis.
 
 This is the edit-error bookkeeping used when cleanup or rebalancing changes a regular
-approximation; see Rödl–Schacht, *Regular partitions of hypergraphs: regularity lemmas* (2007).
+approximation; see Rödl–Schacht, _Regular partitions of hypergraphs: regularity lemmas_ (2007).
 -/
 
 public section
@@ -41,8 +44,8 @@ variable {κ V : Type*} [Fintype V] [DecidableEq V] [DecidableEq κ]
 
 open Classical in
 /-- After recoloring, the support of irregular selected polyads is bounded by the old
-irregular support plus the number of selected edited triples divided by `η`. Polyads with an
-edit fraction at most `η` retain regularity with the new parameter `ε`. -/
+irregular support plus the number of selected edited triples divided by {lean}`η`. Polyads with an
+edit fraction at most {lean}`η` retain regularity with the new parameter {lean}`ε`. -/
 theorem sum_card_support_not_isTopRegularOverPolyad_le_add_div (C : TriadicComplex3 V)
     (hε : 0 < ε) (hη : 0 < η) (hbudget : δ + η + η / ε ≤ ε) :
     (∑ P ∈ C.polyads with ¬H'.IsTopRegularOverPolyad P ε r, (#P.support : ℝ)) ≤
@@ -66,7 +69,7 @@ theorem sum_card_support_not_isTopRegularOverPolyad_le_add_div (C : TriadicCompl
 
 open Classical in
 /-- Recoloring increases exceptional polyad mass by at most the selected edit fraction
-divided by `η`, provided the new regularity parameter absorbs local edit errors. The family
+divided by {lean}`η`, provided the new regularity parameter absorbs local edit errors. The family
 need not be a polyad decomposition, and zero total support is allowed. -/
 theorem exceptionalPolyadMass_le_add_sum_card_editedOn_div (C : TriadicComplex3 V)
     (hε : 0 < ε) (hη : 0 < η) (hbudget : δ + η + η / ε ≤ ε) :
@@ -85,7 +88,7 @@ theorem exceptionalPolyadMass_le_add_sum_card_editedOn_div (C : TriadicComplex3 
     _ = _ := by rw [add_div, div_div]
 
 open Classical in
-/-- The selected edited triples are bounded by the global edit discrepancy times `|V|³`.
+/-- The selected edited triples are bounded by the global edit discrepancy times $`|V|^3`.
 Distinct polyads have disjoint supports, so no ordered triple is charged twice. -/
 theorem sum_card_editedOn_le_editDiscrepancy3 (H H' : Colored3Graph κ V)
     (C : TriadicComplex3 V) :
@@ -122,9 +125,9 @@ theorem TopRegularOverMostPolyads.of_approximates3 {α ε₀ : ℝ} {C : Triadic
   exact (hedit.exceptionalPolyadMass_le C hε hη hbudget).trans (add_le_add h le_rfl)
 
 open Classical in
-/-- Editing an `η δ²`-fraction of the selected support increases the exceptional proportion
-by at most `η` when the top-regularity tolerance is doubled. The local edit proportions need
-not be uniformly bounded, and the rank is preserved. -/
+/-- Editing an $`\eta \delta^2`-fraction of the selected support increases the exceptional
+proportion by at most {lean}`η` when the top-regularity tolerance is doubled. The local edit
+proportions need not be uniformly bounded, and the rank is preserved. -/
 theorem TopRegularOverMostPolyads.of_sum_card_editedOn_le {C : TriadicComplex3 V} {ε₀ : ℝ}
     (h : H.TopRegularOverMostPolyads C δ ε₀ r) (hδ : 0 < δ) (hη : 0 ≤ η)
     (hedit : (∑ P ∈ C.polyads, (#(H.editedOn H' P.support) : ℝ)) ≤

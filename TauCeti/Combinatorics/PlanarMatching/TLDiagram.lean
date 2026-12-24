@@ -6,26 +6,31 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Combinatorics.PlanarMatching.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Temperley–Lieb diagrams
 
-A **Temperley–Lieb diagram** `n → m` is drawn in a rectangle with `n` boundary points along the
-bottom and `m` along the top, read from bottom to top. It consists of a planar matching of its
-`n + m` boundary points together with a number of closed circles. The boundary points are numbered
-counterclockwise around the rectangle: `0, …, n - 1` along the bottom from left to right, then
-`n, …, n + m - 1` along the top from right to left. With this numbering the matching is a
-`TauCeti.PlanarMatching (n + m)`, and the operations that move boundary points around the
-rectangle become relabellings along the cyclic order of `Fin (n + m)`:
+A *Temperley–Lieb diagram* $`n \to m` is drawn in a rectangle with $`n` boundary points along the
+bottom and $`m` along the top, read from bottom to top. It consists of a planar matching of its
+$`n + m` boundary points together with a number of closed circles. The boundary points are numbered
+counterclockwise around the rectangle: $`0, \ldots, n - 1` along the bottom from left to right, then
+$`n, \ldots, n + m - 1` along the top from right to left. With this numbering the matching is a
+{forward_lean}`TauCeti.PlanarMatching (n + m)`, and the operations that move boundary points around
+the rectangle become relabellings along the cyclic order of {forward_lean}`Fin (n + m)`:
 
-* **rotation** moves every boundary point one step counterclockwise, `a ↦ a + 1` modulo `n + m`;
-* **corner-dragging** moves a bottom corner point to the top. Dragging the bottom-right point to
+* *rotation* moves every boundary point one step counterclockwise, $`a \mapsto a + 1` modulo
+  $`n + m`;
+* *corner-dragging* moves a bottom corner point to the top. Dragging the bottom-right point to
   the top-right corner changes no label at all, while dragging the bottom-left point to the top-left
   corner shifts every label down by one;
-* **vertical reflection** turns a diagram `n → m` upside down into a diagram `m → n`; it reverses
-  the cyclic order, `a ↦ n + m - 1 - a`, and is `TauCeti.PlanarMatching.reflect`;
-* **horizontal reflection** mirrors a diagram `n → m` left to right; it is the reversal of the
-  cyclic order `a ↦ n - 1 - a` modulo `n + m`, which fixes the bottom and the top as sets.
+* *vertical reflection* turns a diagram $`n \to m` upside down into a diagram $`m \to n`; it
+  reverses the cyclic order, $`a \mapsto n + m - 1 - a`, and is
+  {name}`TauCeti.PlanarMatching.reflect`;
+* *horizontal reflection* mirrors a diagram $`n \to m` left to right; it is the reversal of the
+  cyclic order $`a \mapsto n - 1 - a` modulo $`n + m`, which fixes the bottom and the top as sets.
 
 All of them keep the circles. They are the diagram-level shadows of the pivotal structure
 (rotation), Frobenius reciprocity for the self-duality of one strand (corner-dragging), and the
@@ -34,42 +39,50 @@ along a middle boundary and counts the circles closed there, is not defined here
 
 ## Main definitions
 
-* `TauCeti.TLDiagram n m`: Temperley–Lieb diagrams `n → m`.
-* `TauCeti.TLDiagram.cast`: transport of diagrams along equalities of the numbers of points.
-* `TauCeti.TLDiagram.rotate n m`: rotation, a permutation of `TLDiagram n m`.
-* `TauCeti.TLDiagram.dragRight n m`, `TauCeti.TLDiagram.dragLeft n m`: dragging the bottom-right
-  or bottom-left corner point to the top, `TLDiagram (n + 1) m ≃ TLDiagram n (m + 1)`.
-* `TauCeti.TLDiagram.dragRightN k`, `TauCeti.TLDiagram.dragLeftN k`: dragging the last or the
-  first `k` bottom points to the top, one after the other,
-  `TLDiagram (a + k) m → TLDiagram a (m + k)`.
-* `TauCeti.TLDiagram.verticalReflect n m`: vertical reflection, `TLDiagram n m ≃ TLDiagram m n`.
-* `TauCeti.TLDiagram.reflect n m`: horizontal reflection, a permutation of `TLDiagram n m`.
-* `TauCeti.TLDiagram.id n`, `TauCeti.TLDiagram.cup`, `TauCeti.TLDiagram.cap`: the identity
-  diagram on `n` strands, the cup `0 → 2` and the cap `2 → 0`.
+* {forward_lean}`TauCeti.TLDiagram n m`: Temperley–Lieb diagrams $`n \to m`.
+* {forward}`TauCeti.TLDiagram.cast`: transport of diagrams along equalities of the numbers of
+  points.
+* {forward_lean}`TauCeti.TLDiagram.rotate n m`: rotation, a permutation of
+  {forward_lean (ns := TauCeti.TLDiagram)}`TLDiagram n m`.
+* {forward_lean}`TauCeti.TLDiagram.dragRight n m`, {forward_lean}`TauCeti.TLDiagram.dragLeft n m`:
+  dragging the bottom-right or bottom-left corner point to the top,
+  {forward_lean (ns := TauCeti.TLDiagram)}`TLDiagram (n + 1) m ≃ TLDiagram n (m + 1)`.
+* {forward_lean}`TauCeti.TLDiagram.dragRightN k`, {forward_lean}`TauCeti.TLDiagram.dragLeftN k`:
+  dragging the last or the first $`k` bottom points to the top, one after the other,
+  {forward_lean (ns := TauCeti.TLDiagram)}`TLDiagram (a + k) m → TLDiagram a (m + k)`.
+* {forward_lean}`TauCeti.TLDiagram.verticalReflect n m`: vertical reflection,
+  {forward_lean (ns := TauCeti.TLDiagram)}`TLDiagram n m ≃ TLDiagram m n`.
+* {forward_lean}`TauCeti.TLDiagram.reflect n m`: horizontal reflection, a permutation of
+  {forward_lean (ns := TauCeti.TLDiagram)}`TLDiagram n m`.
+* {forward_lean}`TauCeti.TLDiagram.id n`, {forward}`TauCeti.TLDiagram.cup`,
+  {forward}`TauCeti.TLDiagram.cap`: the identity diagram on $`n` strands, the cup $`0 \to 2` and the
+  cap $`2 \to 0`.
 
 ## Main results
 
-* `TauCeti.TLDiagram.rotate_pow`: rotating `n + m` times is the identity.
-* `TauCeti.TLDiagram.dragLeft_rotate`: one rotation followed by dragging the bottom-left corner
-  up is dragging the bottom-right corner up.
-* `TauCeti.TLDiagram.matching_dragLeftN`: dragging `k` points past the bottom-left corner rotates
-  the labels back by `k` steps.
-* `TauCeti.TLDiagram.reflect_reflect`, `TauCeti.TLDiagram.verticalReflect_verticalReflect`: both
-  reflections are involutions, and `TauCeti.TLDiagram.reflect_verticalReflect` says they commute.
-* `TauCeti.TLDiagram.reflect_rotate`, `TauCeti.TLDiagram.verticalReflect_rotate`: each reflection
-  conjugates the rotation to its inverse.
-* `TauCeti.TLDiagram.reflect_dragRight`: horizontal reflection exchanges the two corner drags;
-  `TauCeti.TLDiagram.verticalReflect_dragRight` and `TauCeti.TLDiagram.verticalReflect_dragLeft`:
-  vertical reflection turns dragging a bottom corner up into dragging a top corner down, and
-  `TauCeti.TLDiagram.verticalReflect_dragRight_symm` and
-  `TauCeti.TLDiagram.verticalReflect_dragLeft_symm` are the converse statements.
-* `TauCeti.TLDiagram.dragRight_id_one`, `TauCeti.TLDiagram.dragLeft_id_one`,
-  `TauCeti.TLDiagram.dragRight_symm_id_one`: dragging a corner of the identity on one strand
-  gives the cup or the cap.
+* {forward}`TauCeti.TLDiagram.rotate_pow`: rotating $`n + m` times is the identity.
+* {forward}`TauCeti.TLDiagram.dragLeft_rotate`: one rotation followed by dragging the bottom-left
+  corner up is dragging the bottom-right corner up.
+* {forward}`TauCeti.TLDiagram.matching_dragLeftN`: dragging $`k` points past the bottom-left corner
+  rotates the labels back by $`k` steps.
+* {forward}`TauCeti.TLDiagram.reflect_reflect`,
+  {forward}`TauCeti.TLDiagram.verticalReflect_verticalReflect`: both reflections are involutions,
+  and {forward}`TauCeti.TLDiagram.reflect_verticalReflect` says they commute.
+* {forward}`TauCeti.TLDiagram.reflect_rotate`, {forward}`TauCeti.TLDiagram.verticalReflect_rotate`:
+  each reflection conjugates the rotation to its inverse.
+* {forward}`TauCeti.TLDiagram.reflect_dragRight`: horizontal reflection exchanges the two corner
+  drags; {forward}`TauCeti.TLDiagram.verticalReflect_dragRight` and
+  {forward}`TauCeti.TLDiagram.verticalReflect_dragLeft`: vertical reflection turns dragging a bottom
+  corner up into dragging a top corner down, and
+  {forward}`TauCeti.TLDiagram.verticalReflect_dragRight_symm` and
+  {forward}`TauCeti.TLDiagram.verticalReflect_dragLeft_symm` are the converse statements.
+* {forward}`TauCeti.TLDiagram.dragRight_id_one`, {forward}`TauCeti.TLDiagram.dragLeft_id_one`,
+  {forward}`TauCeti.TLDiagram.dragRight_symm_id_one`: dragging a corner of the identity on one
+  strand gives the cup or the cap.
 
 ## References
 
-* J. Chen, *The Temperley–Lieb categories and skein modules*, arXiv:1502.06845.
+* J. Chen, _The Temperley–Lieb categories and skein modules_, arXiv:1502.06845.
 -/
 
 public section
@@ -78,10 +91,10 @@ open Equiv
 
 namespace TauCeti
 
-/-- A **Temperley–Lieb diagram** `n → m`: a planar matching of the `n + m` boundary points of a
-rectangle with `n` points on the bottom and `m` on the top, together with a number of closed
-circles. The boundary points are numbered counterclockwise: `0, …, n - 1` along the bottom from
-left to right, then `n, …, n + m - 1` along the top from right to left. -/
+/-- A *Temperley–Lieb diagram* $`n \to m`: a planar matching of the $`n + m` boundary points of a
+rectangle with {lean}`n` points on the bottom and {lean}`m` on the top, together with a number of
+closed circles. The boundary points are numbered counterclockwise: $`0, \ldots, n - 1` along the
+bottom from left to right, then $`n, \ldots, n + m - 1` along the top from right to left. -/
 @[ext]
 structure TLDiagram (n m : ℕ) where
   /-- The planar matching of the boundary points, numbered counterclockwise around the
@@ -95,7 +108,7 @@ namespace TLDiagram
 
 variable {n m n' m' : ℕ}
 
-/-- There is a diagram `n → m` exactly when the total number `n + m` of boundary points is
+/-- There is a diagram $`n \to m` exactly when the total number $`n + m` of boundary points is
 even. -/
 theorem nonempty_iff : Nonempty (TLDiagram n m) ↔ Even (n + m) :=
   ⟨fun ⟨x⟩ => PlanarMatching.nonempty_iff.mp ⟨x.matching⟩,
@@ -124,7 +137,7 @@ private theorem congrMatching_symm (e : PlanarMatching (n + m) ≃ PlanarMatchin
 
 /-! ### Changing the number of points -/
 
-/-- Transport of diagrams along equalities `n = n'` and `m = m'` of the numbers of bottom and top
+/-- Transport of diagrams along equalities $`n = n'` and $`m = m'` of the numbers of bottom and top
 points, keeping every label and the circles. -/
 def cast (hn : n = n') (hm : m = m') : TLDiagram n m ≃ TLDiagram n' m' :=
   congrMatching (PlanarMatching.cast (by rw [hn, hm]))
@@ -137,12 +150,13 @@ theorem matching_cast (hn : n = n') (hm : m = m') (x : TLDiagram n m) :
 theorem circles_cast (hn : n = n') (hm : m = m') (x : TLDiagram n m) :
     (cast hn hm x).circles = x.circles := (rfl)
 
-/-- Transport along `n = n` and `m = m` is the identity. -/
+/-- Transport along $`n = n` and $`m = m` is the identity. -/
 @[simp]
 theorem cast_refl (hn : n = n) (hm : m = m) : cast hn hm = Equiv.refl (TLDiagram n m) :=
   Equiv.ext fun x => TLDiagram.ext (by simp) (by simp)
 
-/-- Transporting back along `n = n'` and `m = m'` is transporting along `n' = n` and `m' = m`. -/
+/-- Transporting back along $`n = n'` and $`m = m'` is transporting along $`n' = n` and $`m' = m`.
+-/
 @[simp]
 theorem cast_symm (hn : n = n') (hm : m = m') : (cast hn hm).symm = cast hn.symm hm.symm :=
   Equiv.ext fun x => TLDiagram.ext (by simp [cast]) (by simp [cast])
@@ -155,8 +169,8 @@ theorem cast_cast {n'' m'' : ℕ} (hn : n = n') (hm : m = m') (hn' : n' = n'') (
 
 /-! ### Rotation -/
 
-/-- **Rotation** of a diagram `n → m`: every boundary point moves one step counterclockwise
-around the rectangle, `a ↦ a + 1` modulo `n + m`. The bottom-right point moves to the top-right
+/-- *Rotation* of a diagram $`n \to m`: every boundary point moves one step counterclockwise around
+the rectangle, $`a \mapsto a + 1` modulo $`n + m`. The bottom-right point moves to the top-right
 corner and the top-left point to the bottom-left corner. -/
 def rotate (n m : ℕ) : Perm (TLDiagram n m) :=
   congrMatching (PlanarMatching.rotate (n + m))
@@ -190,15 +204,15 @@ theorem circles_rotate_pow (j : ℕ) (x : TLDiagram n m) :
   | zero => rfl
   | succ j ih => simp [pow_succ', ih]
 
-/-- Rotating a diagram `n → m` once for each of its `n + m` boundary points is the identity. -/
+/-- Rotating a diagram $`n \to m` once for each of its $`n + m` boundary points is the identity. -/
 @[simp]
 theorem rotate_pow (n m : ℕ) : rotate n m ^ (n + m) = 1 :=
   Equiv.ext fun x => TLDiagram.ext (by simp) (by simp)
 
 /-! ### Corner-dragging -/
 
-/-- **Dragging the bottom-right corner up**: the last bottom point of a diagram `n + 1 → m`
-becomes the first (rightmost) top point of a diagram `n → m + 1`. In the counterclockwise
+/-- *Dragging the bottom-right corner up*: the last bottom point of a diagram $`n + 1 \to m`
+becomes the first (rightmost) top point of a diagram $`n \to m + 1`. In the counterclockwise
 numbering no label changes. -/
 def dragRight (n m : ℕ) : TLDiagram (n + 1) m ≃ TLDiagram n (m + 1) :=
   congrMatching (PlanarMatching.cast (Nat.add_right_comm n 1 m))
@@ -222,9 +236,9 @@ theorem matching_dragRight_symm (x : TLDiagram n (m + 1)) :
 theorem circles_dragRight_symm (x : TLDiagram n (m + 1)) :
     ((dragRight n m).symm x).circles = x.circles := (rfl)
 
-/-- **Dragging the bottom-left corner up**: the first bottom point of a diagram `n + 1 → m`
-becomes the last (leftmost) top point of a diagram `n → m + 1`. In the counterclockwise numbering
-every label decreases by one modulo `n + m + 1`. -/
+/-- *Dragging the bottom-left corner up*: the first bottom point of a diagram $`n + 1 \to m`
+becomes the last (leftmost) top point of a diagram $`n \to m + 1`. In the counterclockwise numbering
+every label decreases by one modulo $`n + m + 1`. -/
 def dragLeft (n m : ℕ) : TLDiagram (n + 1) m ≃ TLDiagram n (m + 1) :=
   congrMatching ((PlanarMatching.rotate (n + 1 + m)).symm.trans
     (PlanarMatching.cast (Nat.add_right_comm n 1 m)))
@@ -248,7 +262,7 @@ theorem matching_dragLeft_symm (x : TLDiagram n (m + 1)) :
 theorem circles_dragLeft_symm (x : TLDiagram n (m + 1)) :
     ((dragLeft n m).symm x).circles = x.circles := (rfl)
 
-/-- **Rotation through the corners**: rotating a diagram `n + 1 → m` once and then dragging its
+/-- *Rotation through the corners*: rotating a diagram $`n + 1 \to m` once and then dragging its
 bottom-left corner up is the same as dragging its bottom-right corner up. -/
 @[simp]
 theorem dragLeft_rotate (x : TLDiagram (n + 1) m) :
@@ -257,8 +271,8 @@ theorem dragLeft_rotate (x : TLDiagram (n + 1) m) :
 
 /-! ### Dragging several corner points -/
 
-/-- Dragging the last `k` bottom points of a diagram `a + k → m` up past its bottom-right corner,
-one after the other: no label changes. -/
+/-- Dragging the last {lean}`k` bottom points of a diagram $`a + k \to m` up past its bottom-right
+corner, one after the other: no label changes. -/
 def dragRightN {a m : ℕ} (k : ℕ) (x : TLDiagram (a + k) m) : TLDiagram a (m + k) :=
   ⟨PlanarMatching.cast (by omega) x.matching, x.circles⟩
 
@@ -279,15 +293,15 @@ theorem dragRightN_zero {a m : ℕ} (x : TLDiagram (a + 0) m) : dragRightN 0 x =
   · exact PlanarMatching.ext fun i => by simp
   · rfl
 
-/-- Dragging `k + 1` points past the bottom-right corner drags the last of them first, then the
-other `k`. -/
+/-- Dragging $`k + 1` points past the bottom-right corner drags the last of them first, then the
+other {lean}`k`. -/
 theorem dragRightN_succ {a k m : ℕ} (x : TLDiagram (a + (k + 1)) m) :
     dragRightN (k + 1) x =
       dragRight a (m + k) (dragRightN k (cast (by omega : a + (k + 1) = a + 1 + k) rfl x)) := by
   ext : 1 <;> simp
 
-/-- Dragging the first `k` bottom points of a diagram `a + k → m` up past its bottom-left corner,
-one after the other. -/
+/-- Dragging the first {lean}`k` bottom points of a diagram $`a + k \to m` up past its bottom-left
+corner, one after the other. -/
 def dragLeftN : (k : ℕ) → {a m : ℕ} → TLDiagram (a + k) m → TLDiagram a (m + k)
   | 0, _, _, x => x
   | k + 1, a, m, x => cast rfl (by omega) (dragLeftN k (dragLeft (a + k) m x))
@@ -297,8 +311,8 @@ def dragLeftN : (k : ℕ) → {a m : ℕ} → TLDiagram (a + k) m → TLDiagram 
 theorem dragLeftN_zero {a m : ℕ} (x : TLDiagram (a + 0) m) : dragLeftN 0 x = x := by
   rw [dragLeftN]
 
-/-- Dragging `k + 1` points past the bottom-left corner drags the first of them first, then the
-other `k`. -/
+/-- Dragging $`k + 1` points past the bottom-left corner drags the first of them first, then the
+other {lean}`k`. -/
 theorem dragLeftN_succ {a k m : ℕ} (x : TLDiagram (a + (k + 1)) m) :
     dragLeftN (k + 1) x = cast rfl (by omega) (dragLeftN k (dragLeft (a + k) m x)) := by
   rw [dragLeftN]
@@ -310,7 +324,8 @@ theorem circles_dragLeftN (k : ℕ) {a m : ℕ} (x : TLDiagram (a + k) m) :
   | zero => rfl
   | succ k ih => simp [dragLeftN_succ, ih]
 
-/-- Dragging `k` points past the bottom-left corner rotates the labels back by `k` steps. -/
+/-- Dragging {lean}`k` points past the bottom-left corner rotates the labels back by {lean}`k`
+steps. -/
 @[simp]
 theorem matching_dragLeftN (k : ℕ) {a m : ℕ} (x : TLDiagram (a + k) m) :
     (dragLeftN k x).matching = PlanarMatching.cast (by omega)
@@ -332,9 +347,9 @@ theorem matching_dragLeftN (k : ℕ) {a m : ℕ} (x : TLDiagram (a + k) m) :
 
 /-! ### Reflections -/
 
-/-- **Vertical reflection** of a diagram `n → m`: the diagram turned upside down, a diagram
-`m → n`. It reverses the counterclockwise numbering, `a ↦ n + m - 1 - a`, so its matching is the
-reflection `TauCeti.PlanarMatching.reflect` of the original one. -/
+/-- *Vertical reflection* of a diagram $`n \to m`: the diagram turned upside down, a diagram
+$`m \to n`. It reverses the counterclockwise numbering, $`a \mapsto n + m - 1 - a`, so its matching
+is the reflection {name}`TauCeti.PlanarMatching.reflect` of the original one. -/
 def verticalReflect (n m : ℕ) : TLDiagram n m ≃ TLDiagram m n :=
   congrMatching ((PlanarMatching.reflect (n + m)).trans (PlanarMatching.cast (Nat.add_comm n m)))
 
@@ -375,10 +390,11 @@ theorem verticalReflect_cast (hn : n = n') (hm : m = m') (x : TLDiagram n m) :
   subst hn hm
   simp
 
-/-- **Horizontal reflection** of a diagram `n → m`: the diagram mirrored left to right. It
-reverses the counterclockwise numbering by `a ↦ n - 1 - a` modulo `n + m`, which maps the bottom
-points `0, …, n - 1` and the top points `n, …, n + m - 1` to themselves; so its matching is the
-reflection `TauCeti.PlanarMatching.reflect` of the original one, rotated `n` times. -/
+/-- *Horizontal reflection* of a diagram $`n \to m`: the diagram mirrored left to right. It reverses
+the counterclockwise numbering by $`a \mapsto n - 1 - a` modulo $`n + m`, which maps the bottom
+points $`0, \ldots, n - 1` and the top points $`n, \ldots, n + m - 1` to themselves; so its matching
+is the reflection {name}`TauCeti.PlanarMatching.reflect` of the original one, rotated {lean}`n`
+times. -/
 def reflect (n m : ℕ) : Perm (TLDiagram n m) :=
   congrMatching ((PlanarMatching.reflect (n + m)).trans (PlanarMatching.rotate (n + m) ^ n))
 
@@ -483,9 +499,10 @@ theorem verticalReflect_dragLeft_symm (x : TLDiagram n (m + 1)) :
 
 /-! ### The identity, the cup and the cap -/
 
-/-- The **identity diagram** on `n` strands: each bottom point is joined to the top point straight
-above it, with no circles. In the counterclockwise numbering the bottom point `i` is joined to the
-top point `2n - 1 - i`, so the matching is the fully nested `TauCeti.PlanarMatching.nested`. -/
+/-- The *identity diagram* on {lean}`n` strands: each bottom point is joined to the top point
+straight above it, with no circles. In the counterclockwise numbering the bottom point $`i` is
+joined to the top point $`2n - 1 - i`, so the matching is the fully nested
+{name}`TauCeti.PlanarMatching.nested`. -/
 def id (n : ℕ) : TLDiagram n n :=
   ⟨PlanarMatching.nested n, 0⟩
 
@@ -510,7 +527,7 @@ theorem verticalReflect_id (n : ℕ) : verticalReflect n n (id n) = id n := by
     simp
   · simp
 
-/-- The **cup** `0 → 2`, joining the two top points, with no circles. -/
+/-- The *cup* $`0 \to 2`, joining the two top points, with no circles. -/
 def cup : TLDiagram 0 2 :=
   ⟨⟨⟨swap 0 1, by decide⟩, by decide⟩, 0⟩
 
@@ -524,7 +541,7 @@ theorem cup_matching : cup.matching = PlanarMatching.nested 1 :=
 @[simp]
 theorem circles_cup : cup.circles = 0 := (rfl)
 
-/-- The **cap** `2 → 0`, joining the two bottom points, with no circles. -/
+/-- The *cap* $`2 \to 0`, joining the two bottom points, with no circles. -/
 def cap : TLDiagram 2 0 :=
   ⟨⟨⟨swap 0 1, by decide⟩, by decide⟩, 0⟩
 

@@ -8,28 +8,31 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Combinatorics.SimpleGraph.Diam
 public import TauCeti.Combinatorics.SimpleGraph.Cayley.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Diameter of abelian Cayley graphs
 
-In a commutative group the order of the steps of a walk does not matter. Every vertex of a
-connected Cayley graph with symmetric connection set `S` and diameter `D` is therefore a
-product `∏ s ^ c s` over `s ∈ S` with exponents at most `D`. Thus a finite such group has at
-most `(D + 1) ^ #S` elements, giving a polynomial lower bound on the diameter. These estimates
-are used in `TauCeti.Combinatorics.SimpleGraph.Isoperimetric.Abelian` to rule out abelian
-expander families of bounded degree.
+In a commutative group the order of the steps of a walk does not matter. Every vertex of a connected
+Cayley graph with symmetric connection set $`S` and diameter $`D` is therefore a product
+$`\prod_{s} s^{c(s)}` over $`s \in S` with exponents at most $`D`. Thus a finite such group has at
+most $`(D + 1)^{\# S}` elements, giving a polynomial lower bound on the diameter. These estimates
+are used in {module -checked}`TauCeti.Combinatorics.SimpleGraph.Isoperimetric.Abelian` to rule out
+abelian expander families of bounded degree.
 
-Every statement has an additive counterpart for `SimpleGraph.addCayley`.
+Every statement has an additive counterpart for {name}`SimpleGraph.addCayley`.
 
 ## Main results
 
-* `TauCeti.card_le_diam_mulCayley_add_one_pow`: the cardinality bound `(D + 1) ^ #S`.
-* `TauCeti.diam_mulCayley_ge`, `TauCeti.diam_addCayley_ge`: the diameter is at least
-  `|G| ^ (1 / #S) - 1`.
+* {forward}`TauCeti.card_le_diam_mulCayley_add_one_pow`: the cardinality bound $`(D + 1)^{\# S}`.
+* {forward}`TauCeti.diam_mulCayley_ge`, {forward}`TauCeti.diam_addCayley_ge`: the diameter is at
+  least $`|G|^{1 / \# S} - 1`.
 
 ## References
 
-* M. Krebs and A. Shaheen, *Expander Families and Cayley Graphs: A Beginner's Guide*, Oxford
+* M. Krebs and A. Shaheen, _Expander Families and Cayley Graphs: A Beginner's Guide_, Oxford
   University Press (2011), proof of Proposition 4.25, p. 104.
 -/
 
@@ -42,14 +45,14 @@ namespace TauCeti
 
 variable {G : Type*} [CommGroup G] [Fintype G] [DecidableEq G]
 
-/-- **Balls in abelian Cayley graphs grow polynomially.** A connected Cayley graph of a finite
-commutative group with a symmetric connection set of `d` elements and diameter `D` has at most
-`(D + 1) ^ d` vertices: every element is a product `∏ s ^ c s` over `S` with exponents at most
-`D`. -/
-@[to_additive card_le_diam_addCayley_add_one_pow /-- **Balls in abelian Cayley graphs grow
-polynomially.** A connected additive Cayley graph of a finite commutative group with a symmetric
-connection set of `d` elements and diameter `D` has at most `(D + 1) ^ d` vertices: every element
-is a sum `∑ c s • s` over `S` with coefficients at most `D`. -/]
+/-- *Balls in abelian Cayley graphs grow polynomially.* A connected Cayley graph of a finite
+commutative group with a symmetric connection set of $`d` elements and diameter $`D` has at most
+$`(D + 1)^d` vertices: every element is a product $`\prod_{s} s^{c(s)}` over {lean}`S` with
+exponents at most $`D`. -/
+@[to_additive card_le_diam_addCayley_add_one_pow /-- *Balls in abelian Cayley graphs grow
+polynomially.* A connected additive Cayley graph of a finite commutative group with a symmetric
+connection set of $`d` elements and diameter $`D` has at most $`(D + 1)^d` vertices: every element
+is a sum $`\sum_{s} c(s) \bullet s` over {lean}`S` with coefficients at most $`D`. -/]
 theorem card_le_diam_mulCayley_add_one_pow {S : Finset G} (hS : S⁻¹ = S)
     (hc : (mulCayley (S : Set G)).Connected) :
     Fintype.card G ≤ ((mulCayley (S : Set G)).diam + 1) ^ #S := by
@@ -73,12 +76,12 @@ theorem card_le_diam_mulCayley_add_one_pow {S : Finset G} (hS : S⁻¹ = S)
     exact (Finset.prod_coe_sort S fun s : G ↦ s ^ m.count s)
   simpa using Fintype.card_le_of_surjective _ hsurj
 
-/-- **Diameter of abelian Cayley graphs.** A connected Cayley graph of a finite commutative
-group `G` with a symmetric connection set of `d` elements has diameter at least
-`|G| ^ (1 / d) - 1`. -/
-@[to_additive /-- **Diameter of abelian Cayley graphs.** A connected additive Cayley graph of a
-finite commutative group `A` with a symmetric connection set of `d` elements has diameter at
-least `|A| ^ (1 / d) - 1`. -/]
+/-- *Diameter of abelian Cayley graphs.* A connected Cayley graph of a finite commutative
+group {lean}`G` with a symmetric connection set of $`d` elements has diameter at least
+$`|G|^{1 / d} - 1`. -/
+@[to_additive /-- *Diameter of abelian Cayley graphs.* A connected additive Cayley graph of a
+finite commutative group $`A` with a symmetric connection set of $`d` elements has diameter at
+least $`|A|^{1 / d} - 1`. -/]
 theorem diam_mulCayley_ge {S : Finset G} (hS : S⁻¹ = S)
     (hc : (mulCayley (S : Set G)).Connected) :
     (Fintype.card G : ℝ) ^ (1 / (#S : ℝ)) - 1 ≤ (mulCayley (S : Set G)).diam := by

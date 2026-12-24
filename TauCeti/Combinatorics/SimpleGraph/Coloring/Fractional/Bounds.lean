@@ -14,38 +14,42 @@ import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import TauCeti.Combinatorics.SimpleGraph.Clique.Basic
 import TauCeti.GroupTheory.GroupAction.Transitive
 import TauCeti.Order.RelIso.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounds on the fractional chromatic number
 
-For a graph `G` on `n` vertices with independence number `α` and chromatic number `χ`, the
-fractional chromatic number satisfies `n / α ≤ χ_f ≤ χ`. Summing the covering constraints of a
-fractional colouring `w` gives `n ≤ α Σ_s w s`, since every set of nonzero weight is a coclique
-and so has at most `α` vertices. A proper colouring with `k` colours is a homomorphism into the
-complete graph on `k` vertices, so homomorphism monotonicity and the vertex-count bound give
-`χ_f ≤ k`.
+For a graph $`G` on $`n` vertices with independence number $`\alpha` and chromatic number $`\chi`,
+the fractional chromatic number satisfies $`n / \alpha \le \chi_f \le \chi`. Summing the covering
+constraints of a fractional colouring $`w` gives $`n \le \alpha \Sigma_s w s`, since every set of
+nonzero weight is a coclique and so has at most $`\alpha` vertices. A proper colouring with $`k`
+colours is a homomorphism into the complete graph on $`k` vertices, so homomorphism monotonicity and
+the vertex-count bound give $`\chi_f \le k`.
 
 ## Main results
 
-* `SimpleGraph.IsFractionalColoring.card_le_indepNum_mul_sum`: `n ≤ α Σ_s w s` for every
-  fractional colouring `w`.
-* `SimpleGraph.Coloring.fractionalChromaticNumber_le`,
-  `SimpleGraph.Colorable.fractionalChromaticNumber_le`: a proper colouring with `k` colours gives
-  `χ_f ≤ k`.
-* `SimpleGraph.card_div_indepNum_le_fractionalChromaticNumber`: `n / α ≤ χ_f ≤ χ`.
-* `SimpleGraph.IsVertexTransitive.fractionalChromaticNumber_eq`: `χ_f = n / α` for
+* {forward}`SimpleGraph.IsFractionalColoring.card_le_indepNum_mul_sum`: $`n \le \alpha \Sigma_s w s`
+  for every fractional colouring $`w`.
+* {forward}`SimpleGraph.Coloring.fractionalChromaticNumber_le`,
+  {forward}`SimpleGraph.Colorable.fractionalChromaticNumber_le`: a proper colouring with $`k`
+  colours gives $`\chi_f \le k`.
+* {forward}`SimpleGraph.card_div_indepNum_le_fractionalChromaticNumber`:
+  $`n / \alpha \le \chi_f \le \chi`.
+* {forward}`SimpleGraph.IsVertexTransitive.fractionalChromaticNumber_eq`: $`\chi_f = n / \alpha` for
   vertex-transitive graphs, by weighting the automorphic translates of a maximum coclique.
 
 ## References
 
-* C. Godsil, G. Royle, *Algebraic Graph Theory*, Springer GTM 207, 2001, §7.1, p. 136, and
+* C. Godsil, G. Royle, _Algebraic Graph Theory_, Springer GTM 207, 2001, §7.1, p. 136, and
   Corollaries 7.5.2 and 7.5.3, p. 142.
 
-The bounds are adapted from lean-ASGT, <https://github.com/bjbraams/lean-ASGT>, file
-`ASGT/CocliquesColouringsAndTheta/Colouring.lean`
-(`card_div_indepNum_le_sum_of_fractionalColouring`,
-`card_div_indepNum_le_fractionalChromaticNumber`,
-`IsVertexTransitive.fractionalChromaticNumber_eq`).
+The bounds are adapted from lean-ASGT, {url}`https://github.com/bjbraams/lean-ASGT`, file
+[ASGT/CocliquesColouringsAndTheta/Colouring.lean](https://github.com/bjbraams/lean-ASGT/blob/HEAD/ASGT/CocliquesColouringsAndTheta/Colouring.lean)
+(the source's lemma bounding $`|V| / \alpha(G)` by the total weight of a fractional colouring,
+{forward (full := SimpleGraph.card_div_indepNum_le_fractionalChromaticNumber)}`card_div_indepNum_le_fractionalChromaticNumber`,
+{forward (full := SimpleGraph.IsVertexTransitive.fractionalChromaticNumber_eq)}`IsVertexTransitive.fractionalChromaticNumber_eq`).
 -/
 
 public section
@@ -57,9 +61,10 @@ namespace SimpleGraph
 
 variable {V α : Type*} [Fintype V] [DecidableEq V] {G : SimpleGraph V} {w : Finset V → ℝ}
 
-/-- **Summing the covering constraints.** For a fractional colouring `w` of a graph on `n`
-vertices with independence number `α`, `n ≤ α Σ_s w s`: every vertex is covered with weight at
-least `1`, and every set of nonzero weight is a coclique, with at most `α` vertices. -/
+/-- *Summing the covering constraints.* For a fractional colouring {lean}`w` of a graph on $`n`
+vertices with independence number $`\alpha`, $`n \le \alpha \Sigma_s w s`: every vertex is covered
+with weight at least $`1`, and every set of nonzero weight is a coclique, with at most $`\alpha`
+vertices. -/
 theorem IsFractionalColoring.card_le_indepNum_mul_sum (hw : G.IsFractionalColoring w) :
     (Fintype.card V : ℝ) ≤ G.indepNum * ∑ s, w s := by
   have hcover := (isFractionalColoring_iff_isFractionalCover.1 hw).1
@@ -77,23 +82,23 @@ theorem IsFractionalColoring.card_le_indepNum_mul_sum (hw : G.IsFractionalColori
           (hw.nonneg s)
     _ = G.indepNum * ∑ s, w s := (mul_sum _ _ _).symm
 
-/-- A proper colouring of `G` with colours in a finite type `α` gives `χ_f(G) ≤ |α|`: it is a
-homomorphism into the complete graph on `α`, whose fractional chromatic number is at most
-`|α|` by the vertex-count bound. -/
+/-- A proper colouring of {lean}`G` with colours in a finite type {lean}`α` gives
+$`\chi_f(G) \le |\alpha|`: it is a homomorphism into the complete graph on {lean}`α`, whose
+fractional chromatic number is at most $`|\alpha|` by the vertex-count bound. -/
 theorem Coloring.fractionalChromaticNumber_le [Fintype α] (C : G.Coloring α) :
     G.fractionalChromaticNumber ≤ Fintype.card α := by
   classical
   exact (fractionalChromaticNumber_mono_of_hom C).trans (fractionalChromaticNumber_le_card _)
 
-/-- A graph colourable with `k` colours has fractional chromatic number at most `k`. -/
+/-- A graph colourable with {lean}`k` colours has fractional chromatic number at most {lean}`k`. -/
 theorem Colorable.fractionalChromaticNumber_le {k : ℕ} (h : G.Colorable k) :
     G.fractionalChromaticNumber ≤ k := by
   simpa using h.some.fractionalChromaticNumber_le
 
 variable (G) in
-/-- **`n / α ≤ χ_f ≤ χ`.** For a graph on `n` vertices with independence number `α` and
-chromatic number `χ`, the fractional chromatic number lies between `n / α` and `χ`. On the empty
-vertex type all three are `0` (with `n / α = 0 / 0 = 0`). -/
+/-- *$`n / \alpha \le \chi_f \le \chi`.* For a graph on $`n` vertices with independence number
+$`\alpha` and chromatic number $`\chi`, the fractional chromatic number lies between $`n / \alpha`
+and $`\chi`. On the empty vertex type all three are $`0` (with $`n / \alpha = 0 / 0 = 0`). -/
 theorem card_div_indepNum_le_fractionalChromaticNumber :
     (Fintype.card V : ℝ) / G.indepNum ≤ G.fractionalChromaticNumber ∧
       G.fractionalChromaticNumber ≤ G.chromaticNumber.toNat := by
@@ -105,8 +110,8 @@ theorem card_div_indepNum_le_fractionalChromaticNumber :
   · obtain ⟨C⟩ := G.colorable_chromaticNumber_of_fintype
     exact Colorable.fractionalChromaticNumber_le ⟨C⟩
 
-/-- **`χ_f = n / α` for finite vertex-transitive graphs.** This includes the empty graph, with
-the convention `0 / 0 = 0`. -/
+/-- *$`\chi_f = n / \alpha` for finite vertex-transitive graphs.* This includes the empty graph,
+with the convention $`0 / 0 = 0`. -/
 theorem IsVertexTransitive.fractionalChromaticNumber_eq (hG : G.IsVertexTransitive) :
     G.fractionalChromaticNumber = Fintype.card V / G.indepNum := by
   refine le_antisymm ?_ (card_div_indepNum_le_fractionalChromaticNumber G).1

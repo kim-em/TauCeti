@@ -8,45 +8,51 @@ module
 public import Mathlib.Combinatorics.Matroid.Minor.Contract
 public import TauCeti.Combinatorics.Matroid.Flat.Lattice
 import TauCeti.Combinatorics.Matroid.Minor.Rank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Intervals of the lattice of flats
 
-For flats `F ⊆ G` of a matroid `M`, the interval minor `(M ↾ G) ／ F` has ground set `G \ F`, and
-its flats are the sets `H \ F` for the flats `H` of `M` with `F ⊆ H ⊆ G`. This file builds the
-resulting order isomorphism `Matroid.Flat.iccOrderIso` between the interval `[F, G]` of the
-lattice of flats of `M` and the lattice of flats of `(M ↾ G) ／ F`, and shows that it shifts ranks
-by the rank of `F`: the rank of `H \ F` in the interval minor plus the rank of `F` is the rank of
-`H`. In particular the rank of the interval minor plus the rank of `F` is the rank of `G`, so when
-`M` has finite rank, the rank of the interval minor is the difference of the ranks of `G` and `F`
-and the grading shifts down by the rank of `F`. A contraction by a flat has no loops.
+For flats $`F \subseteq G` of a matroid $`M`, the interval minor
+{forward_lean (ns := Matroid)}`(M ↾ G) ／ F` has ground set $`G \setminus F`, and its flats are the
+sets $`H \setminus F` for the flats $`H` of $`M` with $`F \subseteq H \subseteq G`. This file builds
+the resulting order isomorphism {forward}`Matroid.Flat.iccOrderIso` between the interval $`[F, G]`
+of the lattice of flats of $`M` and the lattice of flats of
+{forward_lean (ns := Matroid)}`(M ↾ G) ／ F`, and shows that it shifts ranks by the rank of $`F`: the
+rank of $`H \setminus F` in the interval minor plus the rank of $`F` is the rank of $`H`. In
+particular the rank of the interval minor plus the rank of $`F` is the rank of $`G`, so when $`M`
+has finite rank, the rank of the interval minor is the difference of the ranks of $`G` and $`F` and
+the grading shifts down by the rank of $`F`. A contraction by a flat has no loops.
 
-Through this isomorphism, quantities attached to intervals of the lattice of flats, such as
-Möbius function values, are compared with the same quantities for the bottom-to-top interval of
-an interval minor; this is how the characteristic polynomials of the minors `(M ↾ G) ／ F` are
-expanded over the intervals `[F, G]`.
+Through this isomorphism, quantities attached to intervals of the lattice of flats, such as Möbius
+function values, are compared with the same quantities for the bottom-to-top interval of an interval
+minor; this is how the characteristic polynomials of the minors
+{forward_lean (ns := Matroid)}`(M ↾ G) ／ F` are expanded over the intervals $`[F, G]`.
 
-The two descriptions of flats behind it hold more generally: for `C ⊆ M.E`, the flats of a
-contraction `M ／ C` are the sets `X` disjoint from `C` with `X ∪ C` a flat of `M`
-(`Matroid.isFlat_contract_iff`), and the flats of a restriction `M ↾ R` to a flat `R` are the
-flats of `M` contained in `R` (`Matroid.IsFlat.isFlat_restrict_iff`).
+The two descriptions of flats behind it hold more generally: for $`C \subseteq E(M)`, the flats of a
+contraction {forward_lean (ns := Matroid)}`M ／ C` are the sets $`X` disjoint from $`C` with
+$`X \cup C` a flat of $`M` ({forward}`Matroid.isFlat_contract_iff`), and the flats of a restriction
+{forward_lean (ns := Matroid)}`M ↾ R` to a flat $`R` are the flats of $`M` contained in $`R`
+({forward}`Matroid.IsFlat.isFlat_restrict_iff`).
 
 ## Main declarations
 
-* `Matroid.isFlat_contract_iff`: the flats of a contraction by a subset of the ground set.
-* `Matroid.IsFlat.isFlat_restrict_iff`: the flats of the restriction to a flat.
-* `Matroid.IsFlat.contract_loopless`: a contraction by a flat has no loops.
-* `Matroid.Flat.iccOrderIso`: the order isomorphism between `[F, G]` and the lattice of flats of
-  `(M ↾ G) ／ F`.
-* `Matroid.Flat.eRk_iccOrderIso_add_eRk`: it shifts ranks by the rank of `F`, additively.
-* `Matroid.Flat.grade_iccOrderIso`: for a matroid of finite rank, it shifts the grading down by
-  the rank of `F`.
-* `Matroid.Flat.eRank_restrict_contract_add_eRk`: the rank of the interval minor plus the rank
-  of `F` is the rank of `G`.
+* {forward}`Matroid.isFlat_contract_iff`: the flats of a contraction by a subset of the ground set.
+* {forward}`Matroid.IsFlat.isFlat_restrict_iff`: the flats of the restriction to a flat.
+* {forward}`Matroid.IsFlat.contract_loopless`: a contraction by a flat has no loops.
+* {forward}`Matroid.Flat.iccOrderIso`: the order isomorphism between $`[F, G]` and the lattice of
+  flats of {forward_lean (ns := Matroid)}`(M ↾ G) ／ F`.
+* {forward}`Matroid.Flat.eRk_iccOrderIso_add_eRk`: it shifts ranks by the rank of $`F`, additively.
+* {forward}`Matroid.Flat.grade_iccOrderIso`: for a matroid of finite rank, it shifts the grading
+  down by the rank of $`F`.
+* {forward}`Matroid.Flat.eRank_restrict_contract_add_eRk`: the rank of the interval minor plus the
+  rank of $`F` is the rank of $`G`.
 
 ## References
 
-* J. G. Oxley, *Matroid Theory*, 2nd ed., Oxford University Press, 2011, Proposition 3.3.7 (the
+* J. G. Oxley, _Matroid Theory_, 2nd ed., Oxford University Press, 2011, Proposition 3.3.7 (the
   flats of a contraction).
 -/
 
@@ -58,8 +64,8 @@ namespace Matroid
 
 variable {α : Type*} {M : Matroid α} {C R X : Set α}
 
-/-- For `C ⊆ M.E`, a set `X` is a flat of the contraction `M ／ C` exactly when it is disjoint from
-`C` and `X ∪ C` is a flat of `M`. -/
+/-- For {lean}`C ⊆ M.E`, a set {lean}`X` is a flat of the contraction {lean}`M ／ C` exactly when it
+is disjoint from {lean}`C` and $`X \cup C` is a flat of {lean}`M`. -/
 lemma isFlat_contract_iff (hC : C ⊆ M.E := by aesop_mat) :
     (M ／ C).IsFlat X ↔ M.IsFlat (X ∪ C) ∧ Disjoint X C := by
   rw [isFlat_iff_closure_eq, contract_closure_eq]
@@ -70,7 +76,8 @@ lemma isFlat_contract_iff (hC : C ⊆ M.E := by aesop_mat) :
       (M.subset_closure _ (union_subset hXE hC)))
   · rw [h.closure, union_sdiff_right, hXC.sdiff_eq_left]
 
-/-- The flats of the restriction of `M` to a flat `R` are the flats of `M` contained in `R`. -/
+/-- The flats of the restriction of {lean}`M` to a flat {lean}`R` are the flats of {lean}`M`
+contained in {lean}`R`. -/
 lemma IsFlat.isFlat_restrict_iff (hR : M.IsFlat R) :
     (M ↾ R).IsFlat X ↔ M.IsFlat X ∧ X ⊆ R := by
   refine ⟨fun h ↦ ?_, fun ⟨hX, hXR⟩ ↦ ?_⟩
@@ -90,24 +97,26 @@ namespace Flat
 
 variable {F G H : M.Flat}
 
-/-- For flats `F ≤ G`, a flat `H` of `M` in the interval `[F, G]` gives the flat `H \ F` of the
-interval minor `(M ↾ G) ／ F`. -/
+/-- For flats $`F \le G`, a flat {lean}`H` of {lean}`M` in the interval $`[F, G]` gives the flat
+$`H \setminus F` of the interval minor {lean}`(M ↾ G) ／ F`. -/
 private lemma isFlat_sdiff_of_mem_Icc (hH : H ∈ Icc F G) :
     ((M ↾ (G : Set α)) ／ (F : Set α)).IsFlat ((H : Set α) \ F) := by
   rw [isFlat_contract_iff (by simpa using hH.1.trans hH.2), sdiff_union_of_subset hH.1,
     G.isFlat.isFlat_restrict_iff]
   exact ⟨⟨H.isFlat, hH.2⟩, disjoint_sdiff_left⟩
 
-/-- For flats `F ≤ G`, a flat `X` of the interval minor `(M ↾ G) ／ F` gives the flat `X ∪ F` of
-`M`, which lies in the interval `[F, G]`. -/
+/-- For flats $`F \le G`, a flat {lean}`X` of the interval minor {lean}`(M ↾ G) ／ F` gives the flat
+$`X \cup F` of {lean}`M`, which lies in the interval $`[F, G]`. -/
 private lemma isFlat_union_of_isFlat_restrict_contract (hFG : F ≤ G)
     {X : Set α} (hX : ((M ↾ (G : Set α)) ／ (F : Set α)).IsFlat X) :
     M.IsFlat (X ∪ F) ∧ X ∪ F ⊆ G := by
   rw [isFlat_contract_iff (by simpa using hFG), G.isFlat.isFlat_restrict_iff] at hX
   exact hX.1
 
-/-- The interval `[F, G]` of the lattice of flats of `M` is isomorphic to the lattice of flats of
-the interval minor `(M ↾ G) ／ F`, by `H ↦ H \ F`, with inverse `X ↦ X ∪ F`. -/
+/-- The interval $`[F, G]` of the lattice of flats of {lean}`M` is isomorphic to the lattice of
+flats of the interval minor {lean}`(M ↾ G) ／ F`, by $`H \mapsto H \setminus F`, with inverse
+$`X \mapsto X \cup F`.
+-/
 def iccOrderIso (hFG : F ≤ G) : Icc F G ≃o ((M ↾ (G : Set α)) ／ (F : Set α)).Flat where
   toFun H := ⟨(H : Set α) \ F, isFlat_sdiff_of_mem_Icc H.property⟩
   invFun X := ⟨⟨X ∪ F, (isFlat_union_of_isFlat_restrict_contract hFG X.isFlat).1⟩,
@@ -130,21 +139,22 @@ def iccOrderIso (hFG : F ≤ G) : Icc F G ≃o ((M ↾ (G : Set α)) ／ (F : Se
     (X : ((M ↾ (G : Set α)) ／ (F : Set α)).Flat) :
     (((iccOrderIso hFG).symm X : M.Flat) : Set α) = (X : Set α) ∪ F := (rfl)
 
-/-- The rank of `H \ F` in the interval minor `(M ↾ G) ／ F` plus the rank of `F` is the rank
-of `H`. -/
+/-- The rank of $`H \setminus F` in the interval minor {lean}`(M ↾ G) ／ F` plus the rank of
+{lean}`F` is the rank of {lean}`H`. -/
 lemma eRk_iccOrderIso_add_eRk (hFG : F ≤ G) (H : Icc F G) :
     ((M ↾ (G : Set α)) ／ (F : Set α)).eRk (iccOrderIso hFG H) + M.eRk F = M.eRk (H : M.Flat) := by
   have hFH : (F : Set α) ⊆ (H : M.Flat) := H.property.1
   rw [coe_iccOrderIso, ← restrict_eRk_eq M (SetLike.coe_subset_coe.2 hFG), eRk_contract_add_eRk,
     sdiff_union_of_subset hFH, restrict_eRk_eq M (SetLike.coe_subset_coe.2 H.property.2)]
 
-/-- The rank of the interval minor `(M ↾ G) ／ F` plus the rank of `F` is the rank of `G`. -/
+/-- The rank of the interval minor {lean}`(M ↾ G) ／ F` plus the rank of {lean}`F` is the rank of
+{lean}`G`. -/
 lemma eRank_restrict_contract_add_eRk (hFG : F ≤ G) :
     ((M ↾ (G : Set α)) ／ (F : Set α)).eRank + M.eRk F = M.eRk G := by
   rw [← restrict_eRk_eq M (SetLike.coe_subset_coe.2 hFG), eRank_contract_add_eRk, eRank_restrict]
 
-/-- For a matroid of finite rank, the isomorphism `iccOrderIso` lowers the rank grading by the rank
-of `F`. -/
+/-- For a matroid of finite rank, the isomorphism {name}`iccOrderIso` lowers the rank grading by the
+rank of {lean}`F`. -/
 lemma grade_iccOrderIso [M.RankFinite] (hFG : F ≤ G) (H : Icc F G) :
     grade ℕ (iccOrderIso hFG H) = grade ℕ (H : M.Flat) - grade ℕ F := by
   have h := eRk_iccOrderIso_add_eRk hFG H

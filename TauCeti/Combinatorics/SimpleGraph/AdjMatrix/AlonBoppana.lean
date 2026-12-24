@@ -10,29 +10,32 @@ public import TauCeti.Combinatorics.SimpleGraph.MooreBound
 import TauCeti.Combinatorics.SimpleGraph.Finite
 import TauCeti.Combinatorics.SimpleGraph.Metric
 import Mathlib.Analysis.SpecificLimits.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Alon–Boppana bound
 
-The second largest adjacency eigenvalue of a large finite `d`-regular graph is at least
-`2 √(d - 1) - ε` for any fixed `ε > 0`. This limits how large a spectral gap a family of
-regular graphs of fixed degree can have.
+The second largest adjacency eigenvalue of a large finite $`d`-regular graph is at least
+$`2 \sqrt{d - 1} - \varepsilon` for any fixed $`\varepsilon > 0`. This limits how large a spectral
+gap a family of regular graphs of fixed degree can have.
 
 We use the Moore bound to find two separated balls, even in disconnected graphs, and
-`SimpleGraph.exists_largestEigenvalue_induce_le_adjEigenvalues_of_separated_sets` to compare
+{name}`SimpleGraph.exists_largestEigenvalue_induce_le_adjEigenvalues_of_separated_sets` to compare
 their largest eigenvalues with the second eigenvalue of the graph. On each ball we test the
-Rayleigh quotient with the vector taking value `q⁻ʲ` at distance `j` from the centre.
-Across an edge its entries are equal or differ by a factor of `q`, giving a lower bound
-`2q/(1 + q²)` times the degree weighted by the squared entries. Only the outer sphere can
-lose degree, and its squared mass tends to zero for `q > √(d - 1)`. This gives
-`SimpleGraph.IsRegularOfDegree.le_secondAdjEigenvalue_of_mooreBound_lt_card`.
-Letting `q` approach `√(d - 1)` from above then gives `SimpleGraph.alon_boppana`.
+Rayleigh quotient with the vector taking value $`q^{-j}` at distance $`j` from the centre.
+Across an edge its entries are equal or differ by a factor of $`q`, giving a lower bound
+$`2q/(1 + q^2)` times the degree weighted by the squared entries. Only the outer sphere can
+lose degree, and its squared mass tends to zero for $`q > \sqrt{d - 1}`. This gives
+{forward}`SimpleGraph.IsRegularOfDegree.le_secondAdjEigenvalue_of_mooreBound_lt_card`.
+Letting $`q` approach $`\sqrt{d - 1}` from above then gives {forward}`SimpleGraph.alon_boppana`.
 
 ## References
 
-* A. E. Brouwer and W. H. Haemers, *Spectra of Graphs*, Springer, 2012, Proposition 4.1.1
+* A. E. Brouwer and W. H. Haemers, _Spectra of Graphs_, Springer, 2012, Proposition 4.1.1
   (Alon–Boppana).
-* G. T. Quenell, *Eigenvalue comparisons in graph theory*, Pacific J. Math. 176 (1996),
+* G. T. Quenell, _Eigenvalue comparisons in graph theory_, Pacific J. Math. 176 (1996),
   Theorem 6.1 (separated balls).
 -/
 
@@ -151,9 +154,9 @@ private theorem radial_degree_le (hd : G.IsRegularOfDegree d) (c : V) (r : ℕ)
   rw [ite_eq_right hv, sub_zero, degree_induce_of_neighborSet_subset hsub, hd.degree_eq]
 
 /-- A finite Alon–Boppana estimate. Once the order exceeds the Moore bound for diameter
-`2r + 3`, the second largest adjacency eigenvalue is bounded below by `2qd/(1 + q²)` times
-a correction factor for the outer sphere of radius `r + 1`. The correction tends to one
-as `r` grows for any fixed `q > √(d - 1)`. -/
+$`2r + 3`, the second largest adjacency eigenvalue is bounded below by $`2qd/(1 + q^2)` times
+a correction factor for the outer sphere of radius $`r + 1`. The correction tends to one
+as {lean}`r` grows for any fixed $`q > \sqrt{d - 1}`. -/
 theorem IsRegularOfDegree.le_secondAdjEigenvalue_of_mooreBound_lt_card
     (hd : G.IsRegularOfDegree d) {r : ℕ} (hn : mooreBound d (2 * r + 3) < Fintype.card V)
     {q : ℝ} (hq : 0 ≤ q) :
@@ -194,9 +197,10 @@ theorem IsRegularOfDegree.le_secondAdjEigenvalue_of_mooreBound_lt_card
   exact (mul_le_mul_of_nonneg_left (radial_degree_le hd (c i) r q) (by positivity)).trans
     (G.radial_rayleigh_le (c i) (s i) q)
 
-/-- **Alon–Boppana bound.** For each fixed degree `d` and every `ε > 0`, every sufficiently
-large `d`-regular graph has second largest adjacency eigenvalue at least `2 √(d - 1) - ε`.
-The index is zero-based and eigenvalues are counted with multiplicity. -/
+/-- *Alon–Boppana bound.* For each fixed degree {lean}`d` and every $`\varepsilon > 0`, every
+sufficiently large {lean}`d`-regular graph has second largest adjacency eigenvalue at least
+$`2 \sqrt{d - 1} - \varepsilon`. The index is zero-based and eigenvalues are counted with
+multiplicity. -/
 theorem alon_boppana (d : ℕ) {ε : ℝ} (hε : 0 < ε) :
     ∃ N : ℕ, ∀ n, N ≤ n → ∀ (G : SimpleGraph (Fin n)) [DecidableRel G.Adj],
       G.IsRegularOfDegree d → ∀ i : Fin (Fintype.card (Fin n)), (i : ℕ) = 1 →

@@ -11,70 +11,98 @@ public import TauCeti.Combinatorics.PermutationTriple.IsoClass
 public import Mathlib.Logic.Equiv.Fin.Rotate
 import TauCeti.GroupTheory.Perm.FinThree.Basic
 import Mathlib.Tactic.FinCases
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Permuting the branch points of a permutation triple
 
-A permutation triple `t = (a, b, c) = (σ0, σ1, σinf)`, with `c * b * a = 1`, records the monodromy
-of a cover of the sphere branched over the three ordered points `0, 1, ∞`. Reordering the three
-branch points gives a new triple, whose components are the old ones in a new order, each up to
-conjugacy; the conjugators are exactly what is needed to keep the product relation. This file
-defines the five nonidentity resulting operations:
+A permutation triple $`t = (a, b, c) = (\sigma_0, \sigma_1, \sigma_{\infty})`, with
+$`c \cdot b \cdot a = 1`, records the monodromy of a cover of the sphere branched over the three
+ordered points $`0, 1, \infty`. Reordering the three branch points gives a new triple, whose
+components are the old ones in a new order, each up to conjugacy; the conjugators are exactly what
+is needed to keep the product relation. This file defines the five nonidentity resulting operations:
 
+```table
 | operation  | branch points exchanged | formula                          |
 | ---------- | ----------------------- | -------------------------------- |
-| `swap01`   | `0 ↔ 1`                 | `(b, a, b⁻¹ * c * b)`            |
-| `swap1Inf` | `1 ↔ ∞`                 | `(a, b⁻¹ * c * b, b)`            |
-| `swap0Inf` | `0 ↔ ∞`                 | `(c, b, b * a * b⁻¹)`            |
-| `rot`      | `0 → 1 → ∞ → 0`         | `(b, c, a)`                      |
-| `rotInv`   | `0 → ∞ → 1 → 0`         | `(b⁻¹ * c * b, a, a * b * a⁻¹)`  |
+| {forward_lean (ns := TauCeti.PermutationTriple.Equivalent)}`swap01`   | $`0 \leftrightarrow 1`                 | $`(b, a, b^{-1} \cdot c \cdot b)`            |
+| {forward_lean (ns := TauCeti.PermutationTriple.Equivalent)}`swap1Inf` | $`1 \leftrightarrow \infty`                 | $`(a, b^{-1} \cdot c \cdot b, b)`            |
+| {forward_lean (ns := TauCeti.PermutationTriple.Equivalent)}`swap0Inf` | $`0 \leftrightarrow \infty`                 | $`(c, b, b \cdot a \cdot b^{-1})`            |
+| {forward_lean (ns := TauCeti.PermutationTriple.Equivalent)}`rot`      | $`0 \to 1 \to \infty \to 0`         | $`(b, c, a)`                      |
+| {forward_lean (ns := TauCeti.PermutationTriple.Equivalent)}`rotInv`   | $`0 \to \infty \to 1 \to 0`         | $`(b^{-1} \cdot c \cdot b, a, a \cdot b \cdot a^{-1})`  |
+```
 
 Geometrically they, together with the identity operation, are the pullbacks along the six Möbius
-transformations permuting `0, 1, ∞`.
+transformations permuting $`0, 1, \infty`.
 
 ## Main results
 
-* The last three operations are defined as composites of `swap01` and `swap1Inf`: `rot` is
-  `swap01` then `swap1Inf`, `rotInv` is `swap1Inf` then `swap01`, and `swap0Inf` is `swap01`,
-  then `swap1Inf`, then `swap01`; the table above gives their components.
-* `TauCeti.PermutationTriple.swap01_swap01`, `TauCeti.PermutationTriple.rot_rot_rot` and
-  `TauCeti.PermutationTriple.rotInv_rotInv_rotInv` hold on the nose, whereas
-  `TauCeti.PermutationTriple.swap1Inf_swap1Inf`, `TauCeti.PermutationTriple.swap0Inf_swap0Inf`,
-  `TauCeti.PermutationTriple.rotInv_rot` and `TauCeti.PermutationTriple.rot_rotInv` are
-  relabelings by an explicit component. The relabeling cannot be dropped:
-  `TauCeti.PermutationTriple.exists_swap1Inf_swap1Inf_ne` and
-  `TauCeti.PermutationTriple.exists_rotInv_rot_ne`.
-* `TauCeti.PermutationTriple.swap01_smul` and its siblings: each operation commutes with
-  relabeling, hence preserves isomorphism of triples (`TauCeti.PermutationTriple.Equivalent.swap01`
-  and its siblings). Up to isomorphism the two exchanges `swap01` and `swap1Inf` are involutions
-  whose composite `rotInv` has order three, which are the Coxeter relations of the symmetric group
-  on the three branch points.
+* The last three operations are defined as composites of
+  {forward_lean (ns := TauCeti.PermutationTriple.Equivalent)}`swap01` and
+  {forward_lean (ns := TauCeti.PermutationTriple.Equivalent)}`swap1Inf`:
+  {forward_lean (ns := TauCeti.PermutationTriple.Equivalent)}`rot` is
+  {forward_lean (ns := TauCeti.PermutationTriple.Equivalent)}`swap01` then
+  {forward_lean (ns := TauCeti.PermutationTriple.Equivalent)}`swap1Inf`,
+  {forward_lean (ns := TauCeti.PermutationTriple.Equivalent)}`rotInv` is
+  {forward_lean (ns := TauCeti.PermutationTriple.Equivalent)}`swap1Inf` then
+  {forward_lean (ns := TauCeti.PermutationTriple.Equivalent)}`swap01`, and
+  {forward_lean (ns := TauCeti.PermutationTriple.Equivalent)}`swap0Inf` is
+  {forward_lean (ns := TauCeti.PermutationTriple.Equivalent)}`swap01`, then
+  {forward_lean (ns := TauCeti.PermutationTriple.Equivalent)}`swap1Inf`, then
+  {forward_lean (ns := TauCeti.PermutationTriple.Equivalent)}`swap01`; the table above gives their
+  components.
+* {forward}`TauCeti.PermutationTriple.swap01_swap01`,
+  {forward}`TauCeti.PermutationTriple.rot_rot_rot` and
+  {forward}`TauCeti.PermutationTriple.rotInv_rotInv_rotInv` hold on the nose, whereas
+  {forward}`TauCeti.PermutationTriple.swap1Inf_swap1Inf`,
+  {forward}`TauCeti.PermutationTriple.swap0Inf_swap0Inf`,
+  {forward}`TauCeti.PermutationTriple.rotInv_rot` and
+  {forward}`TauCeti.PermutationTriple.rot_rotInv` are relabelings by an explicit component. The
+  relabeling cannot be dropped: {forward}`TauCeti.PermutationTriple.exists_swap1Inf_swap1Inf_ne` and
+  {forward}`TauCeti.PermutationTriple.exists_rotInv_rot_ne`.
+* {forward}`TauCeti.PermutationTriple.swap01_smul` and its siblings: each operation commutes with
+  relabeling, hence preserves isomorphism of triples
+  ({forward}`TauCeti.PermutationTriple.Equivalent.swap01` and its siblings). Up to isomorphism the
+  two exchanges {forward_lean (ns := TauCeti.PermutationTriple.Equivalent)}`swap01` and
+  {forward_lean (ns := TauCeti.PermutationTriple.Equivalent)}`swap1Inf` are involutions whose
+  composite {forward_lean (ns := TauCeti.PermutationTriple.Equivalent)}`rotInv` has order three,
+  which are the Coxeter relations of the symmetric group on the three branch points.
 * The monodromy group, connectedness, the Euler characteristic, the genus and the geometry type
   are unchanged by all five nonidentity operations, while the cycle data, the cycle counts and
   the order triple are permuted accordingly.
-* `TauCeti.PermutationTriple.reindexBranchPoints`: the operation attached to a permutation `ρ` of
-  the branch points, numbered `0, 1, 2 : Fin 3`; its component over `i` is conjugate to the old
-  component over `ρ i` (`TauCeti.PermutationTriple.isConj_component_reindexBranchPoints`).
-* The action of `(Perm (Fin 3))ᵐᵒᵖ` on `TauCeti.PermutationTriple.IsoClass n`: the six operations
-  form a right action of the symmetric group on isomorphism classes of triples, generated by
-  `swap01` and `swap1Inf` subject to the Coxeter relations.
-* `TauCeti.ConnectedTriple.reindexBranchPoints` and the action of `(Perm (Fin 3))ᵐᵒᵖ` on
-  `TauCeti.ConnectedIsoClass n`: since reordering preserves connectedness, the operations and the
-  action restrict to connected triples and to their isomorphism classes
-  (`TauCeti.ConnectedIsoClass.op_smul_mk`).
+* {forward}`TauCeti.PermutationTriple.reindexBranchPoints`: the operation attached to a permutation
+  $`\rho` of the branch points, numbered {lean}`(0 : Fin 3)`, {lean}`(1 : Fin 3)`,
+  {lean}`(2 : Fin 3)`; its component over $`i` is conjugate to the old component over $`\rho i`
+  ({forward}`TauCeti.PermutationTriple.isConj_component_reindexBranchPoints`).
+* The action of {lean}`(Equiv.Perm (Fin 3))ᵐᵒᵖ` on
+  {forward_lean}`TauCeti.PermutationTriple.IsoClass n`: the six operations form a right action of
+  the symmetric group on isomorphism classes of triples, generated by
+  {forward_lean (ns := TauCeti.PermutationTriple.Equivalent)}`swap01` and
+  {forward_lean (ns := TauCeti.PermutationTriple.Equivalent)}`swap1Inf` subject to the Coxeter
+  relations.
+* {forward}`TauCeti.ConnectedTriple.reindexBranchPoints` and the action of
+  {lean}`(Equiv.Perm (Fin 3))ᵐᵒᵖ` on {forward_lean}`TauCeti.ConnectedIsoClass n`: since reordering
+  preserves connectedness, the operations and the action restrict to connected triples and to their
+  isomorphism classes ({forward}`TauCeti.ConnectedIsoClass.op_smul_mk`).
 
 ## Implementation notes
 
-Reordering the branch points is contravariant: applying `swap01` and then `swap1Inf` gives `rot`,
-whose branch-point permutation `0 → 1 → ∞ → 0` is the product `(0 1) * (1 ∞)` of their labels in
-the order of application. The operations therefore induce a right action of the symmetric group,
-and only on isomorphism classes, since `swap1Inf` is an involution only up to relabeling.
+Reordering the branch points is contravariant: applying
+{forward_lean (ns := TauCeti.PermutationTriple.Equivalent)}`swap01` and then
+{forward_lean (ns := TauCeti.PermutationTriple.Equivalent)}`swap1Inf` gives
+{forward_lean (ns := TauCeti.PermutationTriple.Equivalent)}`rot`, whose branch-point permutation
+$`0 \to 1 \to \infty \to 0` is the product $`(0\;1) \cdot (1\;\infty)` of their labels in the order
+of application. The operations therefore induce a right action of the symmetric group, and only on
+isomorphism classes, since {forward_lean (ns := TauCeti.PermutationTriple.Equivalent)}`swap1Inf` is
+an involution only up to relabeling.
 
 ## References
 
-* S. K. Lando, A. K. Zvonkin, *Graphs on Surfaces and Their Applications*, Encyclopaedia of
+* S. K. Lando, A. K. Zvonkin, _Graphs on Surfaces and Their Applications_, Encyclopaedia of
   Mathematical Sciences 141, Springer 2004, §1.5.
-* E. Girondo, G. González-Diez, *Introduction to Compact Riemann Surfaces and Dessins d'Enfants*,
+* E. Girondo, G. González-Diez, _Introduction to Compact Riemann Surfaces and Dessins d'Enfants_,
   London Mathematical Society Student Texts 79, Cambridge University Press 2012, §4.
 -/
 
@@ -90,31 +118,36 @@ variable {n : ℕ}
 
 /-! ### The five nonidentity operations -/
 
-/-- Exchange the branch points `0` and `1`: `(a, b, c) ↦ (b, a, b⁻¹ * c * b)`. -/
+/-- Exchange the branch points $`0` and $`1`: $`(a, b, c) \mapsto (b, a, b^{-1} \cdot c \cdot b)`.
+-/
 def swap01 (t : PermutationTriple n) : PermutationTriple n where
   σ0 := t.σ1
   σ1 := t.σ0
   σinf := t.σ1⁻¹ * t.σinf * t.σ1
   product_eq_one := by rw [t.σinf_eq_inv]; group
 
-/-- Exchange the branch points `1` and `∞`: `(a, b, c) ↦ (a, b⁻¹ * c * b, b)`. -/
+/-- Exchange the branch points $`1` and $`\infty`:
+$`(a, b, c) \mapsto (a, b^{-1} \cdot c \cdot b, b)`. -/
 def swap1Inf (t : PermutationTriple n) : PermutationTriple n where
   σ0 := t.σ0
   σ1 := t.σ1⁻¹ * t.σinf * t.σ1
   σinf := t.σ1
   product_eq_one := by rw [t.σinf_eq_inv]; group
 
-/-- Exchange the branch points `0` and `∞`: `(a, b, c) ↦ (c, b, b * a * b⁻¹)`. -/
+/-- Exchange the branch points $`0` and $`\infty`:
+$`(a, b, c) \mapsto (c, b, b \cdot a \cdot b^{-1})`. -/
 def swap0Inf (t : PermutationTriple n) : PermutationTriple n :=
   swap01 (swap1Inf (swap01 t))
 
-/-- Rotate the branch points `0 → 1 → ∞ → 0`: `(a, b, c) ↦ (b, c, a)`, with no conjugation. -/
+/-- Rotate the branch points $`0 \to 1 \to \infty \to 0`: $`(a, b, c) \mapsto (b, c, a)`, with no
+conjugation. -/
 def rot (t : PermutationTriple n) : PermutationTriple n :=
   swap1Inf (swap01 t)
 
-/-- Rotate the branch points `0 → ∞ → 1 → 0`: `(a, b, c) ↦ (b⁻¹ * c * b, a, a * b * a⁻¹)`. This
-is not the inverse of `TauCeti.PermutationTriple.rot` on triples, only on isomorphism classes;
-see `TauCeti.PermutationTriple.rotInv_rot`. -/
+/-- Rotate the branch points $`0 \to \infty \to 1 \to 0`:
+$`(a, b, c) \mapsto (b^{-1} \cdot c \cdot b, a, a \cdot b \cdot a^{-1})`. This is not the inverse of
+{name}`TauCeti.PermutationTriple.rot` on triples, only on isomorphism classes; see
+{forward}`TauCeti.PermutationTriple.rotInv_rot`. -/
 def rotInv (t : PermutationTriple n) : PermutationTriple n :=
   swap01 (swap1Inf t)
 
@@ -161,31 +194,31 @@ variable (t : PermutationTriple n)
 
 /-! ### Composites and relations -/
 
-/-- Exchanging `0` and `1` twice is the identity on triples, on the nose. -/
+/-- Exchanging $`0` and $`1` twice is the identity on triples, on the nose. -/
 @[simp] theorem swap01_swap01 : swap01 (swap01 t) = t := (ext_of_two rfl rfl)
 
-/-- Exchanging `0` and `1` is an involution on triples. -/
+/-- Exchanging $`0` and $`1` is an involution on triples. -/
 theorem swap01_involutive : Function.Involutive (swap01 : PermutationTriple n → _) :=
   swap01_swap01
 
-/-- Exchanging `1` and `∞` twice relabels the triple by its first component. -/
+/-- Exchanging $`1` and $`\infty` twice relabels the triple by its first component. -/
 @[simp] theorem swap1Inf_swap1Inf : swap1Inf (swap1Inf t) = t.σ0 • t := by
   ext1
   · simp
   · simp only [swap1Inf_σ1, swap1Inf_σinf, smul_σ1, t.σinf_eq_inv]
     group
 
-/-- Exchanging `0` and `∞` twice relabels the triple by its second component. -/
+/-- Exchanging $`0` and $`\infty` twice relabels the triple by its second component. -/
 @[simp] theorem swap0Inf_swap0Inf : swap0Inf (swap0Inf t) = t.σ1 • t := by
   ext1
   · simp
   · simp
 
-/-- The rotation `0 → 1 → ∞ → 0` has order three on triples. -/
+/-- The rotation $`0 \to 1 \to \infty \to 0` has order three on triples. -/
 @[simp] theorem rot_rot_rot : rot (rot (rot t)) = t := by
   ext1 <;> simp
 
-/-- The rotation `0 → ∞ → 1 → 0` has order three on triples. -/
+/-- The rotation $`0 \to \infty \to 1 \to 0` has order three on triples. -/
 @[simp] theorem rotInv_rotInv_rotInv : rotInv (rotInv (rotInv t)) = t := by
   ext1
   · simp only [rotInv_σ0, rotInv_σ1, rotInv_σinf, t.σinf_eq_inv]
@@ -206,15 +239,15 @@ theorem swap01_involutive : Function.Involutive (swap01 : PermutationTriple n �
   · simp
   · simp
 
-/-- `TauCeti.PermutationTriple.swap1Inf` is not an involution on triples. -/
+/-- {name}`TauCeti.PermutationTriple.swap1Inf` is not an involution on triples. -/
 theorem exists_swap1Inf_swap1Inf_ne :
     ∃ t : PermutationTriple 3, swap1Inf (swap1Inf t) ≠ t := by
   refine ⟨ofTwo (swap 0 1) (swap 1 2), fun h => ?_⟩
   have h0 := congrArg (fun s : PermutationTriple 3 => s.σ1 0) h
   simp [swap1Inf_swap1Inf, swap_apply_of_ne_of_ne] at h0
 
-/-- `TauCeti.PermutationTriple.rotInv` is not a left inverse of `TauCeti.PermutationTriple.rot`
-on triples. -/
+/-- {name}`TauCeti.PermutationTriple.rotInv` is not a left inverse of
+{name}`TauCeti.PermutationTriple.rot` on triples. -/
 theorem exists_rotInv_rot_ne : ∃ t : PermutationTriple 3, rotInv (rot t) ≠ t := by
   refine ⟨ofTwo (swap 0 1) (swap 1 2), fun h => ?_⟩
   have h0 := congrArg (fun s : PermutationTriple 3 => s.σ0 0) h
@@ -224,18 +257,18 @@ theorem exists_rotInv_rot_ne : ∃ t : PermutationTriple 3, rotInv (rot t) ≠ t
 
 variable (τ : Perm (Fin n))
 
-/-- Exchanging `0` and `1` commutes with relabeling the sheets. -/
+/-- Exchanging $`0` and $`1` commutes with relabeling the sheets. -/
 @[simp] theorem swap01_smul : swap01 (τ • t) = τ • swap01 t := by
   ext1 <;> simp
 
-/-- Exchanging `1` and `∞` commutes with relabeling the sheets. -/
+/-- Exchanging $`1` and $`\infty` commutes with relabeling the sheets. -/
 @[simp] theorem swap1Inf_smul : swap1Inf (τ • t) = τ • swap1Inf t := by
   ext1
   · simp
   · simp only [swap1Inf_σ1, smul_σ1, smul_σinf]
     group
 
-/-- Exchanging `0` and `∞` commutes with relabeling the sheets. -/
+/-- Exchanging $`0` and $`\infty` commutes with relabeling the sheets. -/
 @[simp] theorem swap0Inf_smul : swap0Inf (τ • t) = τ • swap0Inf t := by
   rw [swap0Inf, swap0Inf, swap01_smul, swap1Inf_smul, swap01_smul]
 
@@ -249,19 +282,19 @@ variable (τ : Perm (Fin n))
 
 variable {t}
 
-/-- Exchanging `0` and `1` preserves isomorphism of triples. -/
+/-- Exchanging $`0` and $`1` preserves isomorphism of triples. -/
 theorem Equivalent.swap01 {t' : PermutationTriple n} (h : Equivalent t t') :
     Equivalent (swap01 t) (swap01 t') := by
   obtain ⟨τ, rfl⟩ := equivalent_iff_exists_smul_eq.mp h
   exact equivalent_iff_exists_smul_eq.mpr ⟨τ, (swap01_smul t τ).symm⟩
 
-/-- Exchanging `1` and `∞` preserves isomorphism of triples. -/
+/-- Exchanging $`1` and $`\infty` preserves isomorphism of triples. -/
 theorem Equivalent.swap1Inf {t' : PermutationTriple n} (h : Equivalent t t') :
     Equivalent (swap1Inf t) (swap1Inf t') := by
   obtain ⟨τ, rfl⟩ := equivalent_iff_exists_smul_eq.mp h
   exact equivalent_iff_exists_smul_eq.mpr ⟨τ, (swap1Inf_smul t τ).symm⟩
 
-/-- Exchanging `0` and `∞` preserves isomorphism of triples. -/
+/-- Exchanging $`0` and $`\infty` preserves isomorphism of triples. -/
 theorem Equivalent.swap0Inf {t' : PermutationTriple n} (h : Equivalent t t') :
     Equivalent (swap0Inf t) (swap0Inf t') := by
   exact h.swap01.swap1Inf.swap01
@@ -278,24 +311,24 @@ theorem Equivalent.rotInv {t' : PermutationTriple n} (h : Equivalent t t') :
 
 variable (t)
 
-/-- Up to isomorphism, exchanging `1` and `∞` is an involution. -/
+/-- Up to isomorphism, exchanging $`1` and $`\infty` is an involution. -/
 theorem equivalent_swap1Inf_swap1Inf : Equivalent (swap1Inf (swap1Inf t)) t := by
   rw [swap1Inf_swap1Inf]
   exact equivalent_iff_exists_smul_eq.mpr ⟨_, inv_smul_smul _ t⟩
 
-/-- Up to isomorphism, exchanging `0` and `∞` is an involution. -/
+/-- Up to isomorphism, exchanging $`0` and $`\infty` is an involution. -/
 theorem equivalent_swap0Inf_swap0Inf : Equivalent (swap0Inf (swap0Inf t)) t := by
   rw [swap0Inf_swap0Inf]
   exact equivalent_iff_exists_smul_eq.mpr ⟨_, inv_smul_smul _ t⟩
 
-/-- Up to isomorphism, `TauCeti.PermutationTriple.rotInv` is a left inverse of
-`TauCeti.PermutationTriple.rot`. -/
+/-- Up to isomorphism, {name}`TauCeti.PermutationTriple.rotInv` is a left inverse of
+{name}`TauCeti.PermutationTriple.rot`. -/
 theorem equivalent_rotInv_rot : Equivalent (rotInv (rot t)) t := by
   rw [rotInv_rot]
   exact equivalent_iff_exists_smul_eq.mpr ⟨_, inv_smul_smul _ t⟩
 
-/-- Up to isomorphism, `TauCeti.PermutationTriple.rotInv` is a right inverse of
-`TauCeti.PermutationTriple.rot`. -/
+/-- Up to isomorphism, {name}`TauCeti.PermutationTriple.rotInv` is a right inverse of
+{name}`TauCeti.PermutationTriple.rot`. -/
 theorem equivalent_rot_rotInv : Equivalent (rot (rotInv t)) t := by
   rw [rot_rotInv]
   exact equivalent_iff_exists_smul_eq.mpr ⟨_, inv_smul_smul _ t⟩
@@ -306,12 +339,12 @@ The monodromy group, and with it connectedness, is the subgroup generated by all
 components, so it does not see their order; the Euler characteristic, the genus and the geometry
 type are symmetric functions of the three components' conjugacy classes. -/
 
-/-- Exchanging `0` and `1` does not change the monodromy group. -/
+/-- Exchanging $`0` and $`1` does not change the monodromy group. -/
 @[simp] theorem monodromyGroup_swap01 : (swap01 t).monodromyGroup = t.monodromyGroup := by
   rw [← closure_pair_eq_monodromyGroup, ← closure_pair_eq_monodromyGroup, swap01_σ0, swap01_σ1,
     Set.pair_comm]
 
-/-- Exchanging `1` and `∞` does not change the monodromy group. -/
+/-- Exchanging $`1` and $`\infty` does not change the monodromy group. -/
 @[simp] theorem monodromyGroup_swap1Inf : (swap1Inf t).monodromyGroup = t.monodromyGroup := by
   apply le_antisymm
   · rw [← closure_pair_eq_monodromyGroup, Subgroup.closure_le]
@@ -324,53 +357,53 @@ type are symmetric functions of the three components' conjugacy classes. -/
     · simpa using (swap1Inf t).σ0_mem_monodromyGroup
     · simpa using (swap1Inf t).σinf_mem_monodromyGroup
 
-/-- Exchanging `0` and `∞` does not change the monodromy group. -/
+/-- Exchanging $`0` and $`\infty` does not change the monodromy group. -/
 @[simp] theorem monodromyGroup_swap0Inf : (swap0Inf t).monodromyGroup = t.monodromyGroup := by
   rw [swap0Inf, monodromyGroup_swap01, monodromyGroup_swap1Inf, monodromyGroup_swap01]
 
-/-- Rotating `0 → 1 → ∞ → 0` does not change the monodromy group. -/
+/-- Rotating $`0 \to 1 \to \infty \to 0` does not change the monodromy group. -/
 @[simp] theorem monodromyGroup_rot : (rot t).monodromyGroup = t.monodromyGroup := by
   rw [rot, monodromyGroup_swap1Inf, monodromyGroup_swap01]
 
-/-- Rotating `0 → ∞ → 1 → 0` does not change the monodromy group. -/
+/-- Rotating $`0 \to \infty \to 1 \to 0` does not change the monodromy group. -/
 @[simp] theorem monodromyGroup_rotInv : (rotInv t).monodromyGroup = t.monodromyGroup := by
   rw [rotInv, monodromyGroup_swap01, monodromyGroup_swap1Inf]
 
-/-- Exchanging `0` and `1` does not change connectedness. -/
+/-- Exchanging $`0` and $`1` does not change connectedness. -/
 @[simp] theorem isConnected_swap01_iff : (swap01 t).IsConnected ↔ t.IsConnected := by
   rw [isConnected_iff, isConnected_iff, monodromyGroup_swap01]
 
-/-- Exchanging `1` and `∞` does not change connectedness. -/
+/-- Exchanging $`1` and $`\infty` does not change connectedness. -/
 @[simp] theorem isConnected_swap1Inf_iff : (swap1Inf t).IsConnected ↔ t.IsConnected := by
   rw [isConnected_iff, isConnected_iff, monodromyGroup_swap1Inf]
 
-/-- Exchanging `0` and `∞` does not change connectedness. -/
+/-- Exchanging $`0` and $`\infty` does not change connectedness. -/
 @[simp] theorem isConnected_swap0Inf_iff : (swap0Inf t).IsConnected ↔ t.IsConnected := by
   rw [isConnected_iff, isConnected_iff, monodromyGroup_swap0Inf]
 
-/-- Rotating `0 → 1 → ∞ → 0` does not change connectedness. -/
+/-- Rotating $`0 \to 1 \to \infty \to 0` does not change connectedness. -/
 @[simp] theorem isConnected_rot_iff : (rot t).IsConnected ↔ t.IsConnected := by
   rw [isConnected_iff, isConnected_iff, monodromyGroup_rot]
 
-/-- Rotating `0 → ∞ → 1 → 0` does not change connectedness. -/
+/-- Rotating $`0 \to \infty \to 1 \to 0` does not change connectedness. -/
 @[simp] theorem isConnected_rotInv_iff : (rotInv t).IsConnected ↔ t.IsConnected := by
   rw [isConnected_iff, isConnected_iff, monodromyGroup_rotInv]
 
-/-- Exchanging `0` and `1` exchanges the cycle partitions at `0` and `1`. -/
+/-- Exchanging $`0` and $`1` exchanges the cycle partitions at $`0` and $`1`. -/
 @[simp] theorem cycleData_swap01 :
     (swap01 t).cycleData = (t.cycleData.2.1, t.cycleData.1, t.cycleData.2.2) := by
   have h : IsConj t.σinf (t.σ1⁻¹ * t.σinf * t.σ1) := isConj_iff.mpr ⟨t.σ1⁻¹, by group⟩
   rw [partition_eq_of_isConj] at h
   simp [Prod.ext_iff, ← h]
 
-/-- Exchanging `1` and `∞` exchanges the cycle partitions at `1` and `∞`. -/
+/-- Exchanging $`1` and $`\infty` exchanges the cycle partitions at $`1` and $`\infty`. -/
 @[simp] theorem cycleData_swap1Inf :
     (swap1Inf t).cycleData = (t.cycleData.1, t.cycleData.2.2, t.cycleData.2.1) := by
   have h : IsConj t.σinf (t.σ1⁻¹ * t.σinf * t.σ1) := isConj_iff.mpr ⟨t.σ1⁻¹, by group⟩
   rw [partition_eq_of_isConj] at h
   simp [Prod.ext_iff, ← h]
 
-/-- Exchanging `0` and `∞` exchanges their cycle partitions. -/
+/-- Exchanging $`0` and $`\infty` exchanges their cycle partitions. -/
 @[simp] theorem cycleData_swap0Inf :
     (swap0Inf t).cycleData = (t.cycleData.2.2, t.cycleData.2.1, t.cycleData.1) := by
   rw [swap0Inf, cycleData_swap01, cycleData_swap1Inf, cycleData_swap01]
@@ -385,17 +418,17 @@ type are symmetric functions of the three components' conjugacy classes. -/
     (rotInv t).cycleData = (t.cycleData.2.2, t.cycleData.1, t.cycleData.2.1) := by
   rw [rotInv, cycleData_swap01, cycleData_swap1Inf]
 
-/-- Exchanging `0` and `1` exchanges their cycle counts. -/
+/-- Exchanging $`0` and $`1` exchanges their cycle counts. -/
 @[simp] theorem cycleCounts_swap01 :
     (swap01 t).cycleCounts = (t.cycleCounts.2.1, t.cycleCounts.1, t.cycleCounts.2.2) := by
   rw [cycleCounts_eq_card_cycleData, cycleCounts_eq_card_cycleData, cycleData_swap01]
 
-/-- Exchanging `1` and `∞` exchanges their cycle counts. -/
+/-- Exchanging $`1` and $`\infty` exchanges their cycle counts. -/
 @[simp] theorem cycleCounts_swap1Inf :
     (swap1Inf t).cycleCounts = (t.cycleCounts.1, t.cycleCounts.2.2, t.cycleCounts.2.1) := by
   rw [cycleCounts_eq_card_cycleData, cycleCounts_eq_card_cycleData, cycleData_swap1Inf]
 
-/-- Exchanging `0` and `∞` exchanges their cycle counts. -/
+/-- Exchanging $`0` and $`\infty` exchanges their cycle counts. -/
 @[simp] theorem cycleCounts_swap0Inf :
     (swap0Inf t).cycleCounts = (t.cycleCounts.2.2, t.cycleCounts.2.1, t.cycleCounts.1) := by
   rw [swap0Inf, cycleCounts_swap01, cycleCounts_swap1Inf, cycleCounts_swap01]
@@ -410,17 +443,17 @@ type are symmetric functions of the three components' conjugacy classes. -/
     (rotInv t).cycleCounts = (t.cycleCounts.2.2, t.cycleCounts.1, t.cycleCounts.2.1) := by
   rw [rotInv, cycleCounts_swap01, cycleCounts_swap1Inf]
 
-/-- Exchanging `0` and `1` exchanges their entries in the order triple. -/
+/-- Exchanging $`0` and $`1` exchanges their entries in the order triple. -/
 @[simp] theorem orderTriple_swap01 :
     (swap01 t).orderTriple = (t.orderTriple.2.1, t.orderTriple.1, t.orderTriple.2.2) := by
   rw [orderTriple_eq_lcm_cycleData, orderTriple_eq_lcm_cycleData, cycleData_swap01]
 
-/-- Exchanging `1` and `∞` exchanges their entries in the order triple. -/
+/-- Exchanging $`1` and $`\infty` exchanges their entries in the order triple. -/
 @[simp] theorem orderTriple_swap1Inf :
     (swap1Inf t).orderTriple = (t.orderTriple.1, t.orderTriple.2.2, t.orderTriple.2.1) := by
   rw [orderTriple_eq_lcm_cycleData, orderTriple_eq_lcm_cycleData, cycleData_swap1Inf]
 
-/-- Exchanging `0` and `∞` exchanges their entries in the order triple. -/
+/-- Exchanging $`0` and $`\infty` exchanges their entries in the order triple. -/
 @[simp] theorem orderTriple_swap0Inf :
     (swap0Inf t).orderTriple = (t.orderTriple.2.2, t.orderTriple.2.1, t.orderTriple.1) := by
   rw [swap0Inf, orderTriple_swap01, orderTriple_swap1Inf, orderTriple_swap01]
@@ -435,83 +468,86 @@ type are symmetric functions of the three components' conjugacy classes. -/
     (rotInv t).orderTriple = (t.orderTriple.2.2, t.orderTriple.1, t.orderTriple.2.1) := by
   rw [rotInv, orderTriple_swap01, orderTriple_swap1Inf]
 
-/-- Exchanging `0` and `1` does not change the Euler characteristic. -/
+/-- Exchanging $`0` and $`1` does not change the Euler characteristic. -/
 @[simp] theorem eulerChar_swap01 : (swap01 t).eulerChar = t.eulerChar := by
   rw [eulerChar_eq_cycleCounts, eulerChar_eq_cycleCounts, cycleCounts_swap01]
   ring
 
-/-- Exchanging `1` and `∞` does not change the Euler characteristic. -/
+/-- Exchanging $`1` and $`\infty` does not change the Euler characteristic. -/
 @[simp] theorem eulerChar_swap1Inf : (swap1Inf t).eulerChar = t.eulerChar := by
   rw [eulerChar_eq_cycleCounts, eulerChar_eq_cycleCounts, cycleCounts_swap1Inf]
   ring
 
-/-- Exchanging `0` and `∞` does not change the Euler characteristic. -/
+/-- Exchanging $`0` and $`\infty` does not change the Euler characteristic. -/
 @[simp] theorem eulerChar_swap0Inf : (swap0Inf t).eulerChar = t.eulerChar := by
   rw [swap0Inf, eulerChar_swap01, eulerChar_swap1Inf, eulerChar_swap01]
 
-/-- Rotating `0 → 1 → ∞ → 0` does not change the Euler characteristic. -/
+/-- Rotating $`0 \to 1 \to \infty \to 0` does not change the Euler characteristic. -/
 @[simp] theorem eulerChar_rot : (rot t).eulerChar = t.eulerChar := by
   rw [rot, eulerChar_swap1Inf, eulerChar_swap01]
 
-/-- Rotating `0 → ∞ → 1 → 0` does not change the Euler characteristic. -/
+/-- Rotating $`0 \to \infty \to 1 \to 0` does not change the Euler characteristic. -/
 @[simp] theorem eulerChar_rotInv : (rotInv t).eulerChar = t.eulerChar := by
   rw [rotInv, eulerChar_swap01, eulerChar_swap1Inf]
 
-/-- Exchanging `0` and `1` does not change the genus. -/
+/-- Exchanging $`0` and $`1` does not change the genus. -/
 @[simp] theorem genus_swap01 : (swap01 t).genus = t.genus := by
   rw [genus_def, genus_def, eulerChar_swap01]
 
-/-- Exchanging `1` and `∞` does not change the genus. -/
+/-- Exchanging $`1` and $`\infty` does not change the genus. -/
 @[simp] theorem genus_swap1Inf : (swap1Inf t).genus = t.genus := by
   rw [genus_def, genus_def, eulerChar_swap1Inf]
 
-/-- Exchanging `0` and `∞` does not change the genus. -/
+/-- Exchanging $`0` and $`\infty` does not change the genus. -/
 @[simp] theorem genus_swap0Inf : (swap0Inf t).genus = t.genus := by
   rw [genus_def, genus_def, eulerChar_swap0Inf]
 
-/-- Rotating `0 → 1 → ∞ → 0` does not change the genus. -/
+/-- Rotating $`0 \to 1 \to \infty \to 0` does not change the genus. -/
 @[simp] theorem genus_rot : (rot t).genus = t.genus := by
   rw [genus_def, genus_def, eulerChar_rot]
 
-/-- Rotating `0 → ∞ → 1 → 0` does not change the genus. -/
+/-- Rotating $`0 \to \infty \to 1 \to 0` does not change the genus. -/
 @[simp] theorem genus_rotInv : (rotInv t).genus = t.genus := by
   rw [genus_def, genus_def, eulerChar_rotInv]
 
-/-- Exchanging `0` and `1` does not change the geometry type. -/
+/-- Exchanging $`0` and $`1` does not change the geometry type. -/
 @[simp] theorem geometryType_swap01 : (swap01 t).geometryType = t.geometryType := by
   refine geometryType_eq_of_sum_eq ?_
   simp only [orderTriple_swap01]
   ring
 
-/-- Exchanging `1` and `∞` does not change the geometry type. -/
+/-- Exchanging $`1` and $`\infty` does not change the geometry type. -/
 @[simp] theorem geometryType_swap1Inf : (swap1Inf t).geometryType = t.geometryType := by
   refine geometryType_eq_of_sum_eq ?_
   simp only [orderTriple_swap1Inf]
   ring
 
-/-- Exchanging `0` and `∞` does not change the geometry type. -/
+/-- Exchanging $`0` and $`\infty` does not change the geometry type. -/
 @[simp] theorem geometryType_swap0Inf : (swap0Inf t).geometryType = t.geometryType := by
   rw [swap0Inf, geometryType_swap01, geometryType_swap1Inf, geometryType_swap01]
 
-/-- Rotating `0 → 1 → ∞ → 0` does not change the geometry type. -/
+/-- Rotating $`0 \to 1 \to \infty \to 0` does not change the geometry type. -/
 @[simp] theorem geometryType_rot : (rot t).geometryType = t.geometryType := by
   rw [rot, geometryType_swap1Inf, geometryType_swap01]
 
-/-- Rotating `0 → ∞ → 1 → 0` does not change the geometry type. -/
+/-- Rotating $`0 \to \infty \to 1 \to 0` does not change the geometry type. -/
 @[simp] theorem geometryType_rotInv : (rotInv t).geometryType = t.geometryType := by
   rw [rotInv, geometryType_swap01, geometryType_swap1Inf]
 
 /-! ### The symmetric group on the branch points
 
-Number the branch points `0, 1, ∞` as `0, 1, 2 : Fin 3`. For `ρ : Perm (Fin 3)`,
-`t.reindexBranchPoints ρ` is the one of the six operations whose component
-over `i` is conjugate to the old component over `ρ i`. Reindexing is contravariant, so these
-operations compose as a right action of `Perm (Fin 3)`, and only up to relabeling; the action is
-therefore stated on `TauCeti.PermutationTriple.IsoClass`, as a left action of the opposite group.
+Number the branch points $`0, 1, \infty` as {lean}`(0 : Fin 3)`, {lean}`(1 : Fin 3)`,
+{lean}`(2 : Fin 3)`. For $`\rho` in {lean}`Perm (Fin 3)`,
+$`\operatorname{reindexBranchPoints}(t, \rho)` is the one of the six operations whose component over
+$`i` is conjugate to the old component over $`\rho i`. Reindexing is contravariant, so these
+operations compose as a right action of {lean}`Perm (Fin 3)`, and only up to relabeling; the action
+is therefore stated on {name}`TauCeti.PermutationTriple.IsoClass`, as a left action of the opposite
+group.
 -/
 
-/-- The composite `swap1Inf ∘ swap01 ∘ swap1Inf` is `swap0Inf = swap01 ∘ swap1Inf ∘ swap01` up to
-relabeling by the inverse of the second component: the braid relation of the two exchanges. -/
+/-- The composite {lean}`swap1Inf ∘ swap01 ∘ swap1Inf` is
+{lean}`swap0Inf = swap01 ∘ swap1Inf ∘ swap01` up to relabeling by the inverse of the second
+component: the braid relation of the two exchanges. -/
 theorem swap1Inf_swap01_swap1Inf : swap1Inf (swap01 (swap1Inf t)) = t.σ1⁻¹ • swap0Inf t := by
   ext1
   · simp only [swap1Inf_σ0, swap01_σ0, swap1Inf_σ1, smul_σ0, swap0Inf_σ0]
@@ -520,11 +556,13 @@ theorem swap1Inf_swap01_swap1Inf : swap1Inf (swap01 (swap1Inf t)) = t.σ1⁻¹ �
       swap0Inf_σ1, t.σinf_eq_inv]
     group
 
-/-- Reorder the branch points of a permutation triple along `ρ : Perm (Fin 3)`, with `0, 1, 2`
-numbering `0, 1, ∞`: the component of the result over `i` is conjugate to the component of `t`
-over `ρ i` (`TauCeti.PermutationTriple.isConj_component_reindexBranchPoints`). A permutation of
-`Fin 3` is determined by its values at `0` and `1`, and the six cases are the identity and the
-five operations `swap01`, `swap1Inf`, `swap0Inf`, `rot` and `rotInv`. -/
+/-- Reorder the branch points of a permutation triple along {lean}`ρ : Perm (Fin 3)`, with
+$`0, 1, 2` numbering $`0, 1, \infty`: the component of the result over $`i` is conjugate to the
+component of {lean}`t` over $`\rho i`
+({forward}`TauCeti.PermutationTriple.isConj_component_reindexBranchPoints`). A permutation of
+{lean}`Fin 3` is determined by its values at $`0` and $`1`, and the six cases are the identity and
+the five operations {name}`swap01`, {name}`swap1Inf`, {name}`swap0Inf`, {name}`rot` and
+{name}`rotInv`. -/
 def reindexBranchPoints (t : PermutationTriple n) (ρ : Perm (Fin 3)) : PermutationTriple n :=
   match ρ 0, ρ 1 with
   | 1, 0 => swap01 t
@@ -551,8 +589,8 @@ def reindexBranchPoints (t : PermutationTriple n) (ρ : Perm (Fin 3)) : Permutat
 @[simp] theorem reindexBranchPoints_finRotate_inv :
     t.reindexBranchPoints (finRotate 3)⁻¹ = rotInv t := (rfl)
 
-/-- The component over `i` of the reordered triple is conjugate to the old component over `ρ i`.
-This is what names `t.reindexBranchPoints ρ` after `ρ`. -/
+/-- The component over {lean}`i` of the reordered triple is conjugate to the old component over
+{lean}`ρ i`. This is what names {lean}`t.reindexBranchPoints ρ` after {lean}`ρ`. -/
 theorem isConj_component_reindexBranchPoints (ρ : Perm (Fin 3)) (i : Fin 3) :
     IsConj ((t.reindexBranchPoints ρ).component i) (t.component (ρ i)) := by
   have hl (g x : Perm (Fin n)) : IsConj (g⁻¹ * x * g) x := isConj_iff.mpr ⟨g, by group⟩
@@ -639,20 +677,23 @@ theorem Equivalent.reindexBranchPoints {t t' : PermutationTriple n} (h : Equival
     (t.reindexBranchPoints ρ).geometryType = t.geometryType := by
   rcases Equiv.Perm.fin_three_cases ρ with rfl | rfl | rfl | rfl | rfl | rfl <;> simp
 
-/-- Reordering the branch points of the isomorphism class of a triple: `MulOpposite.op ρ` sends
-the class of `t` to the class of `t.reindexBranchPoints ρ`. -/
+/-- Reordering the branch points of the isomorphism class of a triple:
+{forward_lean}`MulOpposite.op ρ` sends the class of $`t` to the class of
+$`\operatorname{reindexBranchPoints}(t, \rho)`.
+-/
 instance : SMul (Perm (Fin 3))ᵐᵒᵖ (IsoClass n) where
   smul ρ := IsoClass.lift (fun t => IsoClass.mk (t.reindexBranchPoints ρ.unop))
     fun _ _ h => IsoClass.mk_eq_mk_iff.mpr (h.reindexBranchPoints ρ.unop)
 
-/-- Acting by `MulOpposite.op ρ` on the class represented by `t` computes by reindexing that
-representative along `ρ`. -/
+/-- Acting by {lean}`MulOpposite.op ρ` on the class represented by {lean}`t` computes by reindexing
+that representative along {lean}`ρ`. -/
 @[simp] theorem IsoClass.op_smul_mk (ρ : Perm (Fin 3)) :
     MulOpposite.op ρ • IsoClass.mk t = IsoClass.mk (t.reindexBranchPoints ρ) :=
   IsoClass.lift_mk _ _ t
 
-/-- Reordering the branch points composes contravariantly: applying `ρ'` and then `ρ` is
-reordering along `ρ' * ρ`, provided `ρ` is one of the two generating transpositions. -/
+/-- Reordering the branch points composes contravariantly: applying {lean}`ρ'` and then {lean}`ρ` is
+reordering along $`\rho' \cdot \rho`, provided {lean}`ρ` is one of the two generating
+transpositions. -/
 private theorem IsoClass.op_smul_op_smul_of_mem (ρ : Perm (Fin 3))
     (hρ : ρ = Equiv.swap 0 1 ∨ ρ = Equiv.swap 1 2) (ρ' : Perm (Fin 3)) (c : IsoClass n) :
     MulOpposite.op ρ • MulOpposite.op ρ' • c = MulOpposite.op (ρ' * ρ) • c := by
@@ -682,9 +723,9 @@ private theorem IsoClass.op_one_smul (c : IsoClass n) :
   obtain ⟨t, rfl⟩ := IsoClass.mk_surjective c
   exact IsoClass.op_smul_mk t 1
 
-/-- Reordering the branch points composes contravariantly: applying `ρ'` and then `ρ` is
-reordering along `ρ' * ρ`. Once the `MulAction` instance below is in place, this is Mathlib's
-`op_smul_op_smul`. -/
+/-- Reordering the branch points composes contravariantly: applying {lean}`ρ'` and then {lean}`ρ` is
+reordering along $`\rho' \cdot \rho`. Once the {name}`MulAction` instance below is in place, this is
+Mathlib's {name}`op_smul_op_smul`. -/
 private theorem IsoClass.op_smul_op_smul (ρ ρ' : Perm (Fin 3)) (c : IsoClass n) :
     MulOpposite.op ρ • MulOpposite.op ρ' • c = MulOpposite.op (ρ' * ρ) • c := by
   have hgen : Submonoid.closure {Equiv.swap (0 : Fin 3) 1, Equiv.swap 1 2} = ⊤ := by
@@ -700,7 +741,7 @@ private theorem IsoClass.op_smul_op_smul (ρ ρ' : Perm (Fin 3)) (c : IsoClass n
     (fun ρ₁ ρ₂ _ _ h₁ h₂ ρ' c => ?_) (hgen ▸ Submonoid.mem_top ρ) ρ' c
   rw [← h₂ ρ₁, h₁, h₂, mul_assoc]
 
-/-- Reordering the branch points is a right action of `Perm (Fin 3)` on isomorphism classes of
+/-- Reordering the branch points is a right action of {lean}`Perm (Fin 3)` on isomorphism classes of
 triples, written as a left action of the opposite group. -/
 instance : MulAction (Perm (Fin 3))ᵐᵒᵖ (IsoClass n) where
   one_smul c := by
@@ -749,23 +790,25 @@ namespace ConnectedIsoClass
 
 variable {n : ℕ}
 
-/-- Reordering the branch points of the isomorphism class of a connected triple: `MulOpposite.op ρ`
-sends the class of `t` to the class of `t.reindexBranchPoints ρ`. -/
+/-- Reordering the branch points of the isomorphism class of a connected triple:
+{forward_lean}`MulOpposite.op ρ` sends the class of $`t` to the class of
+$`\operatorname{reindexBranchPoints}(t, \rho)`.
+-/
 instance : SMul (Perm (Fin 3))ᵐᵒᵖ (ConnectedIsoClass n) where
   smul ρ c := Quotient.liftOn' c (fun t => mk (t.reindexBranchPoints ρ.unop)) fun t t' h => by
     obtain ⟨τ, rfl⟩ := MulAction.mem_orbit_iff.1 (MulAction.orbitRel_apply.1 h)
     exact mk_eq_mk_iff_exists_smul.2 ⟨τ, (ConnectedTriple.reindexBranchPoints_smul τ t' _).symm⟩
 
-/-- Acting by `MulOpposite.op ρ` on the class represented by `t` computes by reindexing that
-representative along `ρ`. -/
+/-- Acting by {lean}`MulOpposite.op ρ` on the class represented by {lean}`t` computes by reindexing
+that representative along {lean}`ρ`. -/
 @[simp]
 theorem op_smul_mk (ρ : Perm (Fin 3)) (t : ConnectedTriple n) :
     MulOpposite.op ρ • mk t = mk (t.reindexBranchPoints ρ) :=
   (rfl)
 
-/-- Reordering the branch points is a right action of `Perm (Fin 3)` on isomorphism classes of
+/-- Reordering the branch points is a right action of {lean}`Perm (Fin 3)` on isomorphism classes of
 connected triples, written as a left action of the opposite group; it is the restriction of the
-action on `TauCeti.PermutationTriple.IsoClass` to the connected classes. -/
+action on {name}`TauCeti.PermutationTriple.IsoClass` to the connected classes. -/
 instance : MulAction (Perm (Fin 3))ᵐᵒᵖ (ConnectedIsoClass n) where
   one_smul c := by
     obtain ⟨t, rfl⟩ := mk_surjective c

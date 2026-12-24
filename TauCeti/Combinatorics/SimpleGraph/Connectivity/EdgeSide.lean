@@ -10,33 +10,38 @@ public import Mathlib.Data.Fintype.Card
 public import TauCeti.Combinatorics.SimpleGraph.Connectivity.Connected
 public import TauCeti.Data.Finset.Laminar
 import TauCeti.Data.Sym.Sym2
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The two sides of an edge
 
-For a simple graph `G` and vertices `u, v`, the side `G.edgeSide u v` is the finite set of
-vertices still reachable from `u` after deleting the edge `s(u, v)`. Every vertex reachable from
-`u` in `G` lies on the side of `u` or on the side of `v`, and the two sides are disjoint exactly
-when `s(u, v)` is a bridge. In a tree, deleting an edge therefore splits the vertices into the two
-sides of that edge: its fundamental partition.
+For a simple graph $`G` and vertices $`u, v`, the side {forward}`SimpleGraph.edgeSide` of $`G`, $`u`
+and $`v` is the finite set of vertices still reachable from $`u` after deleting the edge $`s(u, v)`.
+Every vertex reachable from $`u` in $`G` lies on the side of $`u` or on the side of $`v`, and the
+two sides are disjoint exactly when $`s(u, v)` is a bridge. In a tree, deleting an edge therefore
+splits the vertices into the two sides of that edge: its fundamental partition.
 
 In an acyclic graph the unique path between two vertices uses an edge exactly when that edge
-separates them, so a path from a vertex on the side of `u` crosses `s(u, v)` exactly when it ends
+separates them, so a path from a vertex on the side of $`u` crosses $`s(u, v)` exactly when it ends
 off that side. These are the facts used to read off minimum cuts from weighted trees.
 
-Two facts about deleting an edge need no finiteness. After deleting `s(u, v)`, every vertex
-reachable from `u` is still reachable from `u` or from `v`. And if deleting an edge `f` separates
-two joined vertices `u`, `v`, then replacing `f` by the edge `uv` leaves the reachability relation
-unchanged (`SimpleGraph.Reachable.reachable_deleteEdges_sup_edge_eq`); this is the exchange step
-for spanning forests.
+Two facts about deleting an edge need no finiteness. After deleting $`s(u, v)`, every vertex
+reachable from $`u` is still reachable from $`u` or from $`v`. And if deleting an edge $`f`
+separates two joined vertices $`u`, $`v`, then replacing $`f` by the edge $`uv` leaves the
+reachability relation unchanged
+({forward}`SimpleGraph.Reachable.reachable_deleteEdges_sup_edge_eq`); this is the exchange step for
+spanning forests.
 
-The side of `u` can also be recognized without walks: in a preconnected graph it is the unique set
-containing `u` but not `v` that no other edge leaves (`SimpleGraph.edgeSide_eq_of_forall_adj`).
-This identifies the sides of a tree after local changes to its edges. In a tree, the bipartitions
-given by the sides of two edges never cross (`SimpleGraph.IsTree.not_crosses_edgeSide`), so the
-edges of a tree determine a non-crossing family of cuts. The main case needs only
-preconnectedness: for two distinct edges, each lying on the other's chosen side, the sides do not
-cross (`SimpleGraph.Preconnected.not_crosses_edgeSide_of_mem`).
+The side of $`u` can also be recognized without walks: in a preconnected graph it is the unique set
+containing $`u` but not $`v` that no other edge leaves
+({forward}`SimpleGraph.edgeSide_eq_of_forall_adj`). This identifies the sides of a tree after local
+changes to its edges. In a tree, the bipartitions given by the sides of two edges never cross
+({forward}`SimpleGraph.IsTree.not_crosses_edgeSide`), so the edges of a tree determine a
+non-crossing family of cuts. The main case needs only preconnectedness: for two distinct edges, each
+lying on the other's chosen side, the sides do not cross
+({forward}`SimpleGraph.Preconnected.not_crosses_edgeSide_of_mem`).
 -/
 
 public section
@@ -63,8 +68,8 @@ theorem IsPath.mem_edges_iff_not_reachable_deleteEdges (hG : G.IsAcyclic) {p : G
 
 end Walk
 
-/-- After the edge `s(u, v)` is deleted, every vertex reachable from `u` is still reachable from
-`u` or from `v`. -/
+/-- After the edge $`s(u, v)` is deleted, every vertex reachable from {lean}`u` is still reachable
+from {lean}`u` or from {lean}`v`. -/
 theorem Reachable.reachable_deleteEdges_or_reachable_deleteEdges (h : G.Reachable u x) :
     (G.deleteEdges {s(u, v)}).Reachable u x ∨ (G.deleteEdges {s(u, v)}).Reachable v x := by
   -- An edge of `G` at a vertex other than `u` and `v` is not the deleted edge.
@@ -75,9 +80,9 @@ theorem Reachable.reachable_deleteEdges_or_reachable_deleteEdges (h : G.Reachabl
   · exact .inl hxw.symm
   · exact .inr hxw.symm
 
-/-- **Exchanging a separating edge.** If `u` and `v` are joined in `G` but no longer once the edge
-`f` is deleted, then deleting `f` and adding the edge `uv` does not change which vertices are
-joined. -/
+/-- *Exchanging a separating edge.* If {lean}`u` and {lean}`v` are joined in {lean}`G` but no longer
+once the edge {lean}`f` is deleted, then deleting {lean}`f` and adding the edge $`uv` does not
+change which vertices are joined. -/
 theorem Reachable.reachable_deleteEdges_sup_edge_eq {f : Sym2 V} (h : G.Reachable u v)
     (hnr : ¬(G.deleteEdges {f}).Reachable u v) :
     (G.deleteEdges {f} ⊔ edge u v).Reachable = G.Reachable := by
@@ -118,17 +123,19 @@ theorem Reachable.reachable_deleteEdges_sup_edge_eq {f : Sym2 V} (h : G.Reachabl
 variable [Fintype V]
 
 open scoped Classical in
-/-- The side of `u` for the edge `s(u, v)`: the vertices still reachable from `u` after deleting
-that edge. For a tree edge, `G.edgeSide u v` and `G.edgeSide v u` partition the vertices. -/
+/-- The side of {lean}`u` for the edge $`s(u, v)`: the vertices still reachable from {lean}`u` after
+deleting that edge. For a tree edge, {lean}`G.edgeSide u v` and {lean}`G.edgeSide v u` partition the
+vertices. -/
 noncomputable def edgeSide (G : SimpleGraph V) (u v : V) : Finset V :=
   {x | (G.deleteEdges {s(u, v)}).Reachable u x}
 
-/-- A vertex is on the side of `u` exactly when it is reachable from `u` without `s(u, v)`. -/
+/-- A vertex is on the side of {lean}`u` exactly when it is reachable from {lean}`u` without
+$`s(u, v)`. -/
 @[simp] theorem mem_edgeSide : x ∈ G.edgeSide u v ↔ (G.deleteEdges {s(u, v)}).Reachable u x := by
   simp [edgeSide]
 
-/-- The side of `u` is the vertex set of the connected component of `u` after deleting
-`s(u, v)`. -/
+/-- The side of {lean}`u` is the vertex set of the connected component of {lean}`u` after deleting
+$`s(u, v)`. -/
 theorem coe_edgeSide :
     (G.edgeSide u v : Set V) = ((G.deleteEdges {s(u, v)}).connectedComponentMk u).supp := by
   ext x
@@ -164,7 +171,7 @@ theorem Iso.map_edgeSide {W : Type*} [Fintype W] {H : SimpleGraph W} (e : G ≃g
 theorem self_mem_edgeSide (G : SimpleGraph V) (u v : V) : u ∈ G.edgeSide u v :=
   mem_edgeSide.mpr .rfl
 
-/-- A vertex whose only neighbour is `v` is alone on its side of the edge to `v`. -/
+/-- A vertex whose only neighbour is {lean}`v` is alone on its side of the edge to {lean}`v`. -/
 theorem edgeSide_eq_singleton (h : ∀ y, G.Adj u y → y = v) : G.edgeSide u v = {u} := by
   refine Finset.eq_singleton_iff_unique_mem.mpr ⟨self_mem_edgeSide G u v, fun x hx ↦ ?_⟩
   obtain ⟨p⟩ := mem_edgeSide.mp hx
@@ -182,12 +189,13 @@ theorem notMem_edgeSide_iff : v ∉ G.edgeSide u v ↔ G.IsBridge s(u, v) := by
 theorem IsBridge.notMem_edgeSide (h : G.IsBridge s(u, v)) : v ∉ G.edgeSide u v :=
   notMem_edgeSide_iff.mpr h
 
-/-- Two vertices on a common side of `s(u, v)` remain reachable after deleting it. -/
+/-- Two vertices on a common side of $`s(u, v)` remain reachable after deleting it. -/
 theorem reachable_deleteEdges_of_mem_edgeSide {y : V} (hx : x ∈ G.edgeSide u v)
     (hy : y ∈ G.edgeSide u v) : (G.deleteEdges {s(u, v)}).Reachable x y :=
   (mem_edgeSide.mp hx).symm.trans (mem_edgeSide.mp hy)
 
-/-- Every vertex reachable from `u` lies on the side of `u` or the side of `v` for `s(u, v)`. -/
+/-- Every vertex reachable from {lean}`u` lies on the side of {lean}`u` or the side of {lean}`v` for
+$`s(u, v)`. -/
 theorem Reachable.mem_edgeSide_or_mem_edgeSide (h : G.Reachable u x) :
     x ∈ G.edgeSide u v ∨ x ∈ G.edgeSide v u := by
   rw [mem_edgeSide, mem_edgeSide, Sym2.eq_swap (a := v)]
@@ -200,8 +208,8 @@ theorem IsBridge.disjoint_edgeSide (h : G.IsBridge s(u, v)) :
   rw [mem_edgeSide, Sym2.eq_swap] at hv
   exact mem_edgeSide.mpr ((mem_edgeSide.mp hu).trans hv.symm)
 
-/-- In a preconnected graph, the side of `v` for a bridge `s(u, v)` is the complement of the side
-of `u`. -/
+/-- In a preconnected graph, the side of {lean}`v` for a bridge $`s(u, v)` is the complement of the
+side of {lean}`u`. -/
 theorem IsBridge.compl_edgeSide [DecidableEq V] (hG : G.Preconnected) (h : G.IsBridge s(u, v)) :
     (G.edgeSide u v)ᶜ = G.edgeSide v u := by
   ext x
@@ -209,22 +217,22 @@ theorem IsBridge.compl_edgeSide [DecidableEq V] (hG : G.Preconnected) (h : G.IsB
   refine ⟨fun hx ↦ ((hG u x).mem_edgeSide_or_mem_edgeSide).resolve_left hx, fun hx hu ↦ ?_⟩
   exact Finset.disjoint_left.mp h.disjoint_edgeSide hu hx
 
-/-- An edge other than `s(u, v)` has both of its ends on the side of `u`, or neither. -/
+/-- An edge other than $`s(u, v)` has both of its ends on the side of {lean}`u`, or neither. -/
 theorem Adj.mem_edgeSide_iff {y z : V} (h : G.Adj y z) (he : s(y, z) ≠ s(u, v)) :
     y ∈ G.edgeSide u v ↔ z ∈ G.edgeSide u v := by
   have hadj : (G.deleteEdges {s(u, v)}).Adj y z := deleteEdges_adj.mpr ⟨h, he⟩
   exact ⟨fun hy ↦ mem_edgeSide.mpr ((mem_edgeSide.mp hy).trans hadj.reachable),
     fun hz ↦ mem_edgeSide.mpr ((mem_edgeSide.mp hz).trans hadj.reachable.symm)⟩
 
-/-- An edge whose ends both differ from `v` has both ends on the side of `u` for `s(u, v)`, or
-neither. -/
+/-- An edge whose ends both differ from {lean}`v` has both ends on the side of {lean}`u` for
+$`s(u, v)`, or neither. -/
 theorem Adj.mem_edgeSide_iff_of_ne {y z : V} (h : G.Adj y z) (hy : y ≠ v) (hz : z ≠ v) :
     y ∈ G.edgeSide u v ↔ z ∈ G.edgeSide u v :=
   h.mem_edgeSide_iff <| (Sym2.ne_of_mem_notMem (Sym2.mem_mk_right u v) <| by
     simpa only [Sym2.mem_iff, not_or] using ⟨hy.symm, hz.symm⟩).symm
 
-/-- The side of `u` for `s(u, v)` is contained in every set that contains `u` and that no edge
-other than `s(u, v)` leaves. -/
+/-- The side of {lean}`u` for $`s(u, v)` is contained in every set that contains {lean}`u` and that
+no edge other than $`s(u, v)` leaves. -/
 theorem edgeSide_subset {S : Finset V} (hu : u ∈ S)
     (hS : ∀ ⦃y z : V⦄, G.Adj y z → s(y, z) ≠ s(u, v) → y ∈ S → z ∈ S) : G.edgeSide u v ⊆ S := by
   intro x hx
@@ -236,8 +244,8 @@ theorem edgeSide_subset {S : Finset V} (hu : u ∈ S)
     obtain ⟨hyz, hne⟩ := deleteEdges_adj.mp hyz
     exact hS hyz hne ih
 
-/-- In a preconnected graph, a set containing `u` but not `v`, such that no edge other than
-`s(u, v)` has exactly one end in it, is the side of `u` for `s(u, v)`. -/
+/-- In a preconnected graph, a set containing {lean}`u` but not {lean}`v`, such that no edge other
+than $`s(u, v)` has exactly one end in it, is the side of {lean}`u` for $`s(u, v)`. -/
 theorem edgeSide_eq_of_forall_adj (hG : G.Preconnected) {S : Finset V} (hu : u ∈ S) (hv : v ∉ S)
     (hS : ∀ ⦃y z : V⦄, G.Adj y z → s(y, z) ≠ s(u, v) → (y ∈ S ↔ z ∈ S)) :
     G.edgeSide u v = S := by
@@ -251,7 +259,7 @@ theorem edgeSide_eq_of_forall_adj (hG : G.Preconnected) {S : Finset V} (hu : u �
     exact Finset.mem_compl.mpr fun hz ↦ Finset.mem_compl.mp hy ((hS hyz hne).mpr hz)
   simpa [hx] using hsub hxv
 
-/-- If `s(y, r)` is a bridge, every other neighbour of `r` lies off the side of `y`. -/
+/-- If $`s(y, r)` is a bridge, every other neighbour of {lean}`r` lies off the side of {lean}`y`. -/
 theorem IsBridge.notMem_edgeSide_of_adj {r y z : V} (h : G.IsBridge s(y, r)) (hz : G.Adj r z)
     (hzy : z ≠ y) : z ∉ G.edgeSide y r := by
   have hne : s(z, r) ≠ s(r, y) :=
@@ -260,8 +268,8 @@ theorem IsBridge.notMem_edgeSide_of_adj {r y z : V} (h : G.IsBridge s(y, r)) (hz
   exact fun hz' ↦ Finset.disjoint_left.mp h.disjoint_edgeSide hz'
     ((hz.symm.mem_edgeSide_iff hne).mpr (self_mem_edgeSide G r y))
 
-/-- Every vertex `z ≠ r` reachable from `r` lies on the side of some neighbour `y` of `r` for the
-edge `s(y, r)`. -/
+/-- Every vertex $`z \ne r` reachable from {lean}`r` lies on the side of some neighbour $`y` of
+{lean}`r` for the edge $`s(y, r)`. -/
 theorem Reachable.exists_adj_mem_edgeSide {r z : V} (h : G.Reachable r z) (hz : z ≠ r) :
     ∃ y, G.Adj r y ∧ z ∈ G.edgeSide y r := by
   have hr := (reachable_iff_reflTransGen r z).mp h
@@ -274,10 +282,10 @@ theorem Reachable.exists_adj_mem_edgeSide {r z : V} (h : G.Reachable r z) (hz : 
     obtain ⟨y, hy, hay⟩ := ih ha
     exact ⟨y, hy, (hab.mem_edgeSide_iff_of_ne ha hz).mp hay⟩
 
-/-- **Edge sides facing each other do not cross.** In a preconnected graph, let `s(a, b)` and
-`s(c, d)` be distinct edges such that `c` lies on the side of `a` and `a` on the side of `c`.
-Under these hypotheses the two sides cover all of `V`, so `G.edgeSide a b` and `G.edgeSide c d`
-do not cross. -/
+/-- *Edge sides facing each other do not cross.* In a preconnected graph, let $`s(a, b)` and
+$`s(c, d)` be distinct edges such that {lean}`c` lies on the side of {lean}`a` and {lean}`a` on the
+side of {lean}`c`. Under these hypotheses the two sides cover all of {lean}`V`, so
+{lean}`G.edgeSide a b` and {lean}`G.edgeSide c d` do not cross. -/
 theorem Preconnected.not_crosses_edgeSide_of_mem (hG : G.Preconnected) {a b c d : V}
     (hab : G.Adj a b) (hcd : G.Adj c d) (hne : s(a, b) ≠ s(c, d)) (hc : c ∈ G.edgeSide a b)
     (ha : a ∈ G.edgeSide c d) : ¬(G.edgeSide a b).Crosses (G.edgeSide c d) := by
@@ -342,8 +350,8 @@ namespace Walk
 
 variable {s t : V}
 
-/-- In an acyclic graph, a path starting on the side of `u` uses the edge `s(u, v)` exactly when
-it ends off that side. -/
+/-- In an acyclic graph, a path starting on the side of {lean}`u` uses the edge $`s(u, v)` exactly
+when it ends off that side. -/
 theorem IsPath.mem_edges_iff_notMem_edgeSide (hG : G.IsAcyclic) {p : G.Walk s t} (hp : p.IsPath)
     (hs : s ∈ G.edgeSide u v) : s(u, v) ∈ p.edges ↔ t ∉ G.edgeSide u v := by
   rw [hp.mem_edges_iff_not_reachable_deleteEdges hG, mem_edgeSide]

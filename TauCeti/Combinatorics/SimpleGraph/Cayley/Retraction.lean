@@ -7,32 +7,37 @@ module
 
 public import TauCeti.Combinatorics.SimpleGraph.Cayley.ConnectionSet
 public import TauCeti.Combinatorics.SimpleGraph.Transitive.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Vertex-transitive graphs are retracts of Cayley graphs
 
-If a group `Γ` acts transitively on the vertices of a graph `G` by automorphisms, then `G` is a
-retract of the Cayley graph `mulCayley (cayleySet Γ G v)` for every vertex `v`: the orbit map
-`g ↦ g • v` is a homomorphism `r` onto `G`, and choosing for each vertex `x` a group element
-carrying `v` to `x` gives a homomorphism `f` back with `r ∘ f = id`. Applied to the automorphism
-group, every finite vertex-transitive graph on a nonempty vertex type is a retract of a Cayley
-graph of a finite group. No connectivity is needed.
+If a group $`\Gamma` acts transitively on the vertices of a graph $`G` by automorphisms, then $`G`
+is a retract of the Cayley graph $`\operatorname{mulCayley}(\operatorname{cayleySet}(\Gamma, G, v))`
+for every vertex $`v`: the orbit map $`g \mapsto g \cdot v` is a homomorphism $`r` onto $`G`, and
+choosing for each vertex $`x` a group element carrying $`v` to $`x` gives a homomorphism $`f` back
+with $`r \circ f = id`. Applied to the automorphism group, every finite vertex-transitive graph on a
+nonempty vertex type is a retract of a Cayley graph of a finite group. No connectivity is needed.
 
 ## Main results
 
-* `SimpleGraph.exists_retraction_mulCayley_cayleySet`: a graph with a transitive group `Γ` of
-  automorphisms is a retract of `mulCayley (cayleySet Γ G v)`, the retraction being
-  `g ↦ g • v`.
-* `SimpleGraph.exists_retraction_mulCayley` (Godsil–Royle, Theorem 3.9.1): a finite
+* {forward}`SimpleGraph.exists_retraction_mulCayley_cayleySet`: a graph with a transitive group
+  $`\Gamma` of automorphisms is a retract of
+  $`\operatorname{mulCayley}(\operatorname{cayleySet}(\Gamma, G, v))`, the retraction being
+  $`g \mapsto g \cdot v`.
+* {forward}`SimpleGraph.exists_retraction_mulCayley` (Godsil–Royle, Theorem 3.9.1): a finite
   vertex-transitive graph on a nonempty vertex type is a retract of a Cayley graph
-  `mulCayley S` of a finite group, with `S` symmetric and `1 ∉ S`.
+  $`\operatorname{mulCayley}(S)` of a finite group, with $`S` symmetric and $`1 \notin S`.
 
-The proof is adapted from B. Braams, `lean-ASGT` (<https://github.com/bjbraams/lean-ASGT>), file
-`ASGT/GraphSymmetryAndCayleyGraphs/Cayley.lean` (`exists_retraction_mulCayley`).
+The proof is adapted from B. Braams, [lean-ASGT](https://github.com/bjbraams/lean-ASGT)
+({url}`https://github.com/bjbraams/lean-ASGT`), file ASGT/GraphSymmetryAndCayleyGraphs/Cayley.lean
+({forward (full := SimpleGraph.exists_retraction_mulCayley)}`exists_retraction_mulCayley`).
 
 ## References
 
-* C. Godsil, G. Royle, *Algebraic Graph Theory*, Springer (2001), Theorem 3.9.1, p. 51.
+* C. Godsil, G. Royle, _Algebraic Graph Theory_, Springer (2001), Theorem 3.9.1, p. 51.
 -/
 
 public section
@@ -44,9 +49,10 @@ universe u
 
 namespace SimpleGraph
 
-/-- If a group `Γ` acts transitively on the vertices of `G` by automorphisms, then for every
-vertex `v` the graph `G` is a retract of the Cayley graph `mulCayley (cayleySet Γ G v)`: the orbit
-map `mulCayleyOrbitHom G hact v` has a section that is a graph homomorphism. -/
+/-- If a group {lean}`Γ` acts transitively on the vertices of {lean}`G` by automorphisms, then for
+every vertex {lean}`v` the graph {lean}`G` is a retract of the Cayley graph
+{lean}`mulCayley (cayleySet Γ G v)`: the orbit map {lean}`mulCayleyOrbitHom G hact v` has a section
+that is a graph homomorphism. -/
 theorem exists_retraction_mulCayley_cayleySet {Γ : Type*} [Group Γ] {V : Type*}
     (G : SimpleGraph V) [MulAction Γ V]
     (hact : ∀ (g : Γ) ⦃x y : V⦄, G.Adj x y → G.Adj (g • x) (g • y))
@@ -57,12 +63,12 @@ theorem exists_retraction_mulCayley_cayleySet {Γ : Type*} [Group Γ] {V : Type*
     (mulCayley_cayleySet_adj G hact v _ _).2 (by simpa only [hf] using hxy)⟩, ?_⟩
   simpa only [mulCayleyOrbitHom_apply, RelHom.coeFn_mk] using hf
 
-/-- **A vertex-transitive graph is a retract of a Cayley graph** (Godsil–Royle, Theorem 3.9.1).
-A finite vertex-transitive graph `G` on a nonempty vertex type admits a finite group `Γ'`, a
-symmetric subset `S` avoiding `1` and homomorphisms `f : G →g mulCayley S`,
-`r : mulCayley S →g G` with `r ∘ f = id`. Unlike Godsil–Royle, `G` need not be connected.
-For the explicit choice of the automorphism group and its orbit homomorphism, use
-`exists_retraction_mulCayley_cayleySet` with `Γ = G ≃g G`. -/
+/-- *A vertex-transitive graph is a retract of a Cayley graph* (Godsil–Royle, Theorem 3.9.1). A
+finite vertex-transitive graph {lean}`G` on a nonempty vertex type admits a finite group $`\Gamma'`,
+a symmetric subset $`S` avoiding $`1` and homomorphisms $`f` from {lean}`G` to {name}`mulCayley`
+$`S`, $`r : \operatorname{mulCayley}(S) \to g(G)` with $`r \circ f = id`. Unlike Godsil–Royle,
+{lean}`G` need not be connected. For the explicit choice of the automorphism group and its orbit
+homomorphism, use {name}`exists_retraction_mulCayley_cayleySet` with $`\Gamma = G \simeq g G`. -/
 theorem exists_retraction_mulCayley {V : Type u} [Finite V] [Nonempty V] (G : SimpleGraph V)
     (hvt : G.IsVertexTransitive) :
     ∃ (Γ' : Type u) (_ : Group Γ') (_ : Fintype Γ') (S : Set Γ') (f : G →g mulCayley S)

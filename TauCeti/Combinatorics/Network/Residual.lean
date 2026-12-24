@@ -9,73 +9,88 @@ public import Mathlib.Algebra.Order.Group.Defs
 public import Mathlib.Algebra.Order.Group.PosPart
 public import Mathlib.Order.Interval.Set.Defs
 public import TauCeti.Combinatorics.Network.Excess
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Residual arrows and the residual update
 
-Let `Q` be an arrow family on `V` with lower and upper bounds `lo hi : Assignment Q K`, and let
-`f` be a feasible assignment, `lo ≤ f ≤ hi` arrowwise; feasibility is membership in the order
-interval `Set.Icc lo hi` for the pointwise order on assignments. The *residual arrows* from `v`
-to `w` are the forward copies `e⁺` of the arrows `e : Q v w` together with the reverse copies `e⁻`
-of the arrows `e : Q w v`. A forward copy has *residual capacity* `hi e - f e`, the room left to
-increase `f e`; a reverse copy has residual capacity `f e - lo e`, the room left to decrease it.
-The residual arrow family does not depend on `f`, and zero-capacity residual arrows are retained.
+Let $`Q` be an arrow family on $`V` with lower and upper bounds
+$`\operatorname{lo}, \operatorname{hi} : \operatorname{Assignment}(Q, K)`, and let $`f` be a
+feasible assignment, $`lo \le f \le hi` arrowwise; feasibility is membership in the order interval
+{name}`Set.Icc` of $`\operatorname{lo}` and $`\operatorname{hi}` for the pointwise order on
+assignments. The _residual arrows_ from $`v` to $`w` are the forward copies $`e^+` of the arrows
+$`e : Q(v, w)` together with the reverse copies $`e^-` of the arrows $`e : Q(w, v)`. A forward copy
+has _residual capacity_ $`\operatorname{hi}(e) - f(e)`, the room left to increase $`f(e)`; a reverse
+copy has residual capacity $`f(e) - \operatorname{lo}(e)`, the room left to decrease it. The
+residual arrow family does not depend on $`f`, and zero-capacity residual arrows are retained.
 
-Given any assignment `r` of the residual arrows, the *residual update* of `f` by `r` is
-`f' e = f e + r e⁺ - r e⁻`. Augmentation along residual paths and cycles is the case of a residual
-assignment supported on a path or cycle, for ordinary flows as well as for assignments with signed
-lower bounds. We prove:
+Given any assignment $`r` of the residual arrows, the _residual update_ of $`f` by $`r` is
+$`f' e = f e + r e^+ - r e^-`. Augmentation along residual paths and cycles is the case of a
+residual assignment supported on a path or cycle, for ordinary flows as well as for assignments with
+signed lower bounds. We prove:
 
-* if `0 ≤ r ≤` the residual capacities, then `f'` is feasible;
-* `excessAt f' = excessAt f + excessAt r` at every vertex, with no conservation hypothesis on `r`;
-  so a residual circulation preserves every excess, and a residual `s`–`t` assignment changes the
-  excess only at `s` and `t`, raising it at `t` and lowering it at `s` by its value;
-* conversely every feasible assignment `g` is the residual update of `f` by the *residual
-  difference* from `f` to `g`, the positive part of `g - f` on forward copies and its negative part
-  on reverse copies; this residual assignment is feasible, its values on the two copies of an arrow
-  have infimum zero (so in a linear order one of them vanishes), and it has excess
-  `excessAt g - excessAt f`. So the feasible residual updates of `f` are exactly the feasible
-  assignments, and two assignments of the same excess differ by a residual circulation.
+* if $`0 \le r \le` the residual capacities, then $`f'` is feasible;
+* $`\operatorname{excessAt}(f') = \operatorname{excessAt}(f) + \operatorname{excessAt}(r)` at every
+  vertex, with no conservation hypothesis on $`r`; so a residual circulation preserves every excess,
+  and a residual $`s`–$`t` assignment changes the excess only at $`s` and $`t`, raising it at $`t`
+  and lowering it at $`s` by its value;
+* conversely every feasible assignment $`g` is the residual update of $`f` by the *residual
+  difference* from $`f` to $`g`, the positive part of $`g - f` on forward copies and its negative
+  part on reverse copies; this residual assignment is feasible, its values on the two copies of an
+  arrow have infimum zero (so in a linear order one of them vanishes), and it has excess
+  $`\operatorname{excessAt}(g) - \operatorname{excessAt}(f)`. So the feasible residual updates of
+  $`f` are exactly the feasible assignments, and two assignments of the same excess differ by a
+  residual circulation.
 
 ## Main definitions
 
-* `TauCeti.ResidualHom Q`: the residual arrow family `fun v w ↦ Q v w ⊕ Q w v`.
-* `TauCeti.residualCapacity lo hi f`: the residual capacities of `f`.
-* `TauCeti.residualNet`: the net change `r e⁺ - r e⁻` of a residual assignment, as an additive
-  homomorphism.
-* `TauCeti.residualUpdate f r`: the residual update `f + residualNet r`.
-* `TauCeti.residualDifference f g`: the canonical residual assignment updating `f` to `g`.
-* `TauCeti.Network.residual`: the same residual construction bundled as a bounded network.
+* {forward_lean}`TauCeti.ResidualHom Q`: the residual arrow family
+  $`v, w \mapsto Q(v, w) \oplus Q(w, v)`.
+* {forward}`TauCeti.residualCapacity` applied to $`\operatorname{lo}`, $`\operatorname{hi}` and
+  $`f`: the residual capacities of $`f`.
+* {forward}`TauCeti.residualNet`: the net change $`r e^+ - r e^-` of a residual assignment, as an
+  additive homomorphism.
+* {forward}`TauCeti.residualUpdate` of $`f` and $`r`: the residual update
+  $`f + \operatorname{residualNet}(r)`.
+* {forward}`TauCeti.residualDifference` of $`f` and $`g`: the canonical residual assignment updating
+  $`f` to $`g`.
+* {forward}`TauCeti.Network.residual`: the same residual construction bundled as a bounded network.
 
 ## Main results
 
-* `TauCeti.excessAt_residualNet`: passing from residual arrows to net changes preserves excess.
-* `TauCeti.residualUpdate_mem_Icc`: feasible residual updates are feasible.
-* `TauCeti.excessAt_residualUpdate`: excess is additive under residual updates.
-* `TauCeti.residualCapacity_residualUpdate`: the residual capacities after a residual update.
-* `TauCeti.excessAt_residualUpdate_source`: a residual assignment conserved away from `s` and `t`
-  lowers the excess at `s` by its value at `t`.
-* `TauCeti.residualUpdate_residualDifference`, `TauCeti.residualDifference_mem_Icc` and
-  `TauCeti.excessAt_residualDifference`: the residual difference updates `f` to `g`, is feasible
-  for feasible `f` and `g`, and changes excess by the difference of the excesses.
-* `TauCeti.image_residualUpdate_Icc`: the residual updates of a feasible `f` by feasible residual
-  assignments are exactly the feasible assignments.
-* `TauCeti.Assignment.map_residualCapacity` and `TauCeti.Assignment.map_residualUpdate`:
-  residual capacities and residual updates commute with additive coefficient maps.
+* {forward}`TauCeti.excessAt_residualNet`: passing from residual arrows to net changes preserves
+  excess.
+* {forward}`TauCeti.residualUpdate_mem_Icc`: feasible residual updates are feasible.
+* {forward}`TauCeti.excessAt_residualUpdate`: excess is additive under residual updates.
+* {forward}`TauCeti.residualCapacity_residualUpdate`: the residual capacities after a residual
+  update.
+* {forward}`TauCeti.excessAt_residualUpdate_source`: a residual assignment conserved away from $`s`
+  and $`t` lowers the excess at $`s` by its value at $`t`.
+* {forward}`TauCeti.residualUpdate_residualDifference`,
+  {forward}`TauCeti.residualDifference_mem_Icc` and {forward}`TauCeti.excessAt_residualDifference`:
+  the residual difference updates $`f` to $`g`, is feasible for feasible $`f` and $`g`, and changes
+  excess by the difference of the excesses.
+* {forward}`TauCeti.image_residualUpdate_Icc`: the residual updates of a feasible $`f` by feasible
+  residual assignments are exactly the feasible assignments.
+* {forward}`TauCeti.Assignment.map_residualCapacity` and
+  {forward}`TauCeti.Assignment.map_residualUpdate`: residual capacities and residual updates commute
+  with additive coefficient maps.
 
 ## Implementation notes
 
-The residual arrows are tagged by `Sum.inl` (forward) and `Sum.inr` (reverse) rather than by
-their direction relative to the original arrow family, so that a forward copy of an arrow
-`v → w` and a reverse copy of an antiparallel arrow `w → v` remain distinct residual arrows from
-`v` to `w`, as do the two residual copies of a loop. Bounds are separate parameters, so the
+The residual arrows are tagged by {name}`Sum.inl` (forward) and {name}`Sum.inr` (reverse) rather
+than by their direction relative to the original arrow family, so that a forward copy of an arrow
+$`v \to w` and a reverse copy of an antiparallel arrow $`w \to v` remain distinct residual arrows
+from $`v` to $`w`, as do the two residual copies of a loop. Bounds are separate parameters, so the
 results apply to any arrow family carrying lower and upper bounds.
 
 ## References
 
 * R. K. Ahuja, T. L. Magnanti, J. B. Orlin, *Network Flows: Theory, Algorithms, and
   Applications*, Prentice Hall, 1993 (residual networks).
-* A. Schrijver, *Combinatorial Optimization: Polyhedra and Efficiency*, Springer, 2003
+* A. Schrijver, _Combinatorial Optimization: Polyhedra and Efficiency_, Springer, 2003
   (residual graphs and augmentation).
 -/
 
@@ -90,8 +105,9 @@ universe u v w
 variable {V : Type u} {Q : V → V → Type v} {K : Type w}
 
 variable (Q) in
-/-- The *residual arrow family* of `Q`: a residual arrow from `v` to `w` is either a forward copy
-`Sum.inl e` of an arrow `e : Q v w` or a reverse copy `Sum.inr e` of an arrow `e : Q w v`. -/
+/-- The _residual arrow family_ of {lean}`Q`: a residual arrow from {lean}`v` to {lean}`w` is either
+a forward copy {forward_lean}`Sum.inl e` of an arrow $`e : Q(v, w)` or a reverse copy
+{forward_lean}`Sum.inr e` of an arrow $`e : Q(w, v)`. -/
 abbrev ResidualHom (v w : V) : Type v :=
   Q v w ⊕ Q w v
 
@@ -99,9 +115,9 @@ section Sub
 
 variable [Sub K]
 
-/-- The *residual capacities* of an assignment `f` with lower and upper bounds `lo` and `hi`: the
-forward copy of an arrow `e` has capacity `hi e - f e` and its reverse copy has capacity
-`f e - lo e`. -/
+/-- The _residual capacities_ of an assignment {lean}`f` with lower and upper bounds {lean}`lo` and
+{lean}`hi`: the forward copy of an arrow $`e` has capacity $`\operatorname{hi}(e) - f(e)` and its
+reverse copy has capacity $`f(e) - \operatorname{lo}(e)`. -/
 def residualCapacity (lo hi f : Assignment Q K) : Assignment (ResidualHom Q) K :=
   fun _ _ e ↦ Sum.elim (fun e ↦ hi e - f e) (fun e ↦ f e - lo e) e
 
@@ -148,8 +164,9 @@ theorem residualCapacity_nonneg [Preorder K] [AddRightMono K] {lo hi f : Assignm
 
 end AddGroup
 
-/-- The residual capacity on the residual arrows from `S` to `T` is the room left on the arrows
-from `S` to `T` plus the room left to decrease the arrows from `T` to `S`. -/
+/-- The residual capacity on the residual arrows from {lean}`S` to {lean}`T` is the room left on the
+arrows from {lean}`S` to {lean}`T` plus the room left to decrease the arrows from {lean}`T` to
+{lean}`S`. -/
 theorem arrowSum_residualCapacity [AddCommMonoid K] [Sub K] [∀ v w, Fintype (Q v w)]
     (lo hi f : Assignment Q K) (S T : Finset V) :
     arrowSum (residualCapacity lo hi f) S T = arrowSum (hi - f) S T + arrowSum (f - lo) T S := by
@@ -162,7 +179,7 @@ section AddCommGroup
 
 variable [AddCommGroup K]
 
-/-- The *net change* of a residual assignment `r`: the value of `r` on the forward copy of an
+/-- The _net change_ of a residual assignment $`r`: the value of $`r` on the forward copy of an
 arrow minus its value on the reverse copy. -/
 def residualNet : Assignment (ResidualHom Q) K →+ Assignment Q K where
   toFun r _ _ e := r (Sum.inl e) - r (Sum.inr e)
@@ -178,8 +195,10 @@ theorem residualNet_apply (r : Assignment (ResidualHom Q) K) {v w : V} (e : Q v 
     residualNet r e = r (Sum.inl e) - r (Sum.inr e) :=
   (rfl)
 
-/-- The *residual update* of `f` by a residual assignment `r`: the value on each arrow `e` is
-`f e + r e⁺ - r e⁻`, where `e⁺ = Sum.inl e` and `e⁻ = Sum.inr e` are its residual copies. -/
+/-- The _residual update_ of {lean}`f` by a residual assignment {lean}`r`: the value on each arrow
+$`e` is $`f e + r e^+ - r e^-`, where $`e^+ = \operatorname{inl}(e)` and
+$`e^- = \operatorname{inr}(e)` are its residual copies.
+-/
 def residualUpdate (f : Assignment Q K) (r : Assignment (ResidualHom Q) K) : Assignment Q K :=
   f + residualNet r
 
@@ -196,7 +215,7 @@ theorem residualUpdate_apply (f : Assignment Q K) (r : Assignment (ResidualHom Q
 theorem residualUpdate_zero (f : Assignment Q K) : residualUpdate f 0 = f := by
   simp [residualUpdate_def]
 
-/-- Updating by `r` and then by `r'` is updating by `r + r'`. -/
+/-- Updating by {lean}`r` and then by {lean}`r'` is updating by $`r + r'`. -/
 theorem residualUpdate_residualUpdate (f : Assignment Q K) (r r' : Assignment (ResidualHom Q) K) :
     residualUpdate (residualUpdate f r) r' = residualUpdate f (r + r') := by
   simp [residualUpdate_def, add_assoc]
@@ -218,8 +237,8 @@ theorem Assignment.map_residualUpdate (φ : F) (f : Assignment Q K)
 
 end Map
 
-/-- Residual updates preserve values in an additive subgroup: if `f` and `r` take values in `H`,
-so does the residual update of `f` by `r`. -/
+/-- Residual updates preserve values in an additive subgroup: if {lean}`f` and {lean}`r` take values
+in {lean}`H`, so does the residual update of {lean}`f` by {lean}`r`. -/
 theorem residualUpdate_mem {S : Type*} [SetLike S K] [AddSubgroupClass S K] (H : S)
     {f : Assignment Q K} {r : Assignment (ResidualHom Q) K} (hf : ∀ ⦃v w⦄ (e : Q v w), f e ∈ H)
     (hr : ∀ ⦃v w⦄ (e : ResidualHom Q v w), r e ∈ H) {v w : V} (e : Q v w) :
@@ -227,9 +246,10 @@ theorem residualUpdate_mem {S : Type*} [SetLike S K] [AddSubgroupClass S K] (H :
   rw [residualUpdate_apply]
   exact sub_mem (add_mem (hf e) (hr _)) (hr _)
 
-/-- **Residual capacities after a residual update.** Updating `f` by `r` lowers the residual
-capacity of a residual arrow `a` by the value of `r` on `a` and raises it by the value of `r` on the
-reverse residual arrow `a.swap`, the other residual copy of the same arrow. -/
+/-- *Residual capacities after a residual update.* Updating {lean}`f` by {lean}`r` lowers the
+residual capacity of a residual arrow {lean}`a` by the value of {lean}`r` on {lean}`a` and raises it
+by the value of {lean}`r` on the reverse residual arrow {lean}`a.swap`, the other residual copy of
+the same arrow. -/
 theorem residualCapacity_residualUpdate (lo hi f : Assignment Q K)
     (r : Assignment (ResidualHom Q) K) {v w : V} (a : ResidualHom Q v w) :
     residualCapacity lo hi (residualUpdate f r) a =
@@ -250,8 +270,9 @@ theorem excessAt_residualNet (r : Assignment (ResidualHom Q) K) (v : V) :
     sum_add_distrib]
   abel
 
-/-- **Excess under residual updates.** The excess of the residual update of `f` by `r` is the
-excess of `f` plus the excess of `r` in the residual arrow family. No conservation is assumed. -/
+/-- *Excess under residual updates.* The excess of the residual update of {lean}`f` by {lean}`r` is
+the excess of {lean}`f` plus the excess of {lean}`r` in the residual arrow family. No conservation
+is assumed. -/
 @[simp]
 theorem excessAt_residualUpdate (f : Assignment Q K) (r : Assignment (ResidualHom Q) K)
     (v : V) : excessAt (residualUpdate f r) v = excessAt f v + excessAt r v := by
@@ -263,9 +284,10 @@ theorem IsCirculation.excessAt_residualUpdate {r : Assignment (ResidualHom Q) K}
     excessAt (residualUpdate f r) v = excessAt f v := by
   rw [TauCeti.excessAt_residualUpdate, (isCirculation_iff r).1 hr v, add_zero]
 
-/-- A residual assignment conserved away from `s` and `t` lowers the excess at `s` by its excess
-at `t`. Together with `excessAt_residualUpdate` at `t`, the value of an `s`–`t` assignment rises by
-the residual value, and the value of the reversed `t`–`s` assignment falls by it. -/
+/-- A residual assignment conserved away from {lean}`s` and {lean}`t` lowers the excess at {lean}`s`
+by its excess at {lean}`t`. Together with {name}`excessAt_residualUpdate` at {lean}`t`, the value of
+an {lean}`s`–{lean}`t` assignment rises by the residual value, and the value of the reversed
+{lean}`t`–{lean}`s` assignment falls by it. -/
 theorem excessAt_residualUpdate_source {r : Assignment (ResidualHom Q) K} {s t : V}
     (hconserve : ∀ v, v ≠ s → v ≠ t → excessAt r v = 0) (f : Assignment Q K) :
     excessAt (residualUpdate f r) s = excessAt f s - excessAt r t := by
@@ -277,9 +299,9 @@ section Order
 
 variable [Preorder K] [AddLeftMono K]
 
-/-- **Feasibility of residual updates.** Updating an assignment by a residual assignment between
-zero and its residual capacities gives an assignment within the bounds. Such a residual assignment
-exists only when the residual capacities are nonnegative, that is, when `f` is itself feasible. -/
+/-- *Feasibility of residual updates.* Updating an assignment by a residual assignment between zero
+and its residual capacities gives an assignment within the bounds. Such a residual assignment exists
+only when the residual capacities are nonnegative, that is, when {lean}`f` is itself feasible. -/
 theorem residualUpdate_mem_Icc {lo hi f : Assignment Q K}
     {r : Assignment (ResidualHom Q) K} (hr : r ∈ Set.Icc 0 (residualCapacity lo hi f)) :
     residualUpdate f r ∈ Set.Icc lo hi := by
@@ -299,9 +321,10 @@ section Lattice
 
 variable [Lattice K]
 
-/-- The *residual difference* from `f` to `g`: the positive part of `g - f` on the forward copy of
-each arrow and its negative part on the reverse copy. It is the canonical residual assignment
-updating `f` to `g`, and its values on the two residual copies of an arrow have infimum zero. -/
+/-- The _residual difference_ from {lean}`f` to {lean}`g`: the positive part of $`g - f` on the
+forward copy of each arrow and its negative part on the reverse copy. It is the canonical residual
+assignment updating {lean}`f` to {lean}`g`, and its values on the two residual copies of an arrow
+have infimum zero. -/
 def residualDifference (f g : Assignment Q K) : Assignment (ResidualHom Q) K :=
   fun _ _ e ↦ Sum.elim (fun e ↦ (g e - f e)⁺) (fun e ↦ (g e - f e)⁻) e
 
@@ -328,15 +351,15 @@ theorem residualDifference_nonneg (f g : Assignment Q K) : 0 ≤ residualDiffere
 
 variable [IsOrderedAddMonoid K]
 
-/-- The net change of the residual difference from `f` to `g` is `g - f`. -/
+/-- The net change of the residual difference from {lean}`f` to {lean}`g` is $`g - f`. -/
 @[simp]
 theorem residualNet_residualDifference (f g : Assignment Q K) :
     residualNet (residualDifference f g) = g - f := by
   funext v w e
   simp [residualNet_apply, posPart_sub_negPart]
 
-/-- **Residual update by the residual difference.** Updating `f` by the residual difference from
-`f` to `g` gives `g`. -/
+/-- *Residual update by the residual difference.* Updating {lean}`f` by the residual difference from
+{lean}`f` to {lean}`g` gives {lean}`g`. -/
 @[simp]
 theorem residualUpdate_residualDifference (f g : Assignment Q K) :
     residualUpdate f (residualDifference f g) = g := by
@@ -361,17 +384,17 @@ theorem residualDifference_mem_Icc {lo hi f g : Assignment Q K} (hf : f ∈ Set.
   · rw [residualCapacity_inr, residualDifference_inr, negPart_def, neg_sub]
     exact sup_le (sub_le_sub_left (hg.1 w v e) _) (sub_nonneg.mpr (hf.1 w v e))
 
-/-- **Completeness of residual updates.** Every feasible assignment `g` is the residual update of
-a feasible `f` by a residual assignment between zero and the residual capacities of `f`, namely
-the residual difference from `f` to `g`. -/
+/-- *Completeness of residual updates.* Every feasible assignment {lean}`g` is the residual update
+of a feasible {lean}`f` by a residual assignment between zero and the residual capacities of
+{lean}`f`, namely the residual difference from {lean}`f` to {lean}`g`. -/
 theorem exists_residualUpdate_eq {lo hi f g : Assignment Q K} (hf : f ∈ Set.Icc lo hi)
     (hg : g ∈ Set.Icc lo hi) :
     ∃ r ∈ Set.Icc 0 (residualCapacity lo hi f), residualUpdate f r = g :=
   ⟨residualDifference f g, residualDifference_mem_Icc hf hg,
     residualUpdate_residualDifference f g⟩
 
-/-- The residual updates of a feasible assignment `f` by residual assignments between zero and its
-residual capacities are exactly the feasible assignments. -/
+/-- The residual updates of a feasible assignment {lean}`f` by residual assignments between zero and
+its residual capacities are exactly the feasible assignments. -/
 theorem image_residualUpdate_Icc {lo hi f : Assignment Q K} (hf : f ∈ Set.Icc lo hi) :
     residualUpdate f '' Set.Icc 0 (residualCapacity lo hi f) = Set.Icc lo hi := by
   ext g
@@ -385,8 +408,8 @@ section Excess
 
 variable [Fintype V] [∀ v w, Fintype (Q v w)]
 
-/-- **Excess of the residual difference.** The excess of the residual difference from `f` to `g`
-is the excess of `g` minus the excess of `f`. -/
+/-- *Excess of the residual difference.* The excess of the residual difference from {lean}`f` to
+{lean}`g` is the excess of {lean}`g` minus the excess of {lean}`f`. -/
 @[simp]
 theorem excessAt_residualDifference (f g : Assignment Q K) (v : V) :
     excessAt (residualDifference f g) v = excessAt g v - excessAt f v := by
@@ -426,7 +449,7 @@ variable [AddGroup K] [Preorder K] [AddRightMono K]
 /-- The residual network of a feasible assignment, retaining both tagged copies of every arrow,
 including copies of loops and arrows of zero residual capacity.
 
-Exposed and reducible so its dependent arrow family computes to `ResidualHom N.Hom`. -/
+Exposed and reducible so its dependent arrow family computes to {lean}`ResidualHom N.Hom`. -/
 @[expose, reducible]
 def residual (N : Network K V) (f : N.Assignment K) (hf : f ∈ Set.Icc N.lower N.upper) :
     Network K V :=

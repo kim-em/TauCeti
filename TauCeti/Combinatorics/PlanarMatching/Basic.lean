@@ -10,61 +10,76 @@ public import TauCeti.Combinatorics.NoncrossingPartition.PerfectMatching
 public import TauCeti.Combinatorics.NoncrossingPartition.Reverse
 public import TauCeti.Combinatorics.NoncrossingPartition.Rotate
 import TauCeti.Logic.Equiv.Fin.Rotate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Planar matchings
 
-A **planar matching** on `k` boundary points is a perfect matching of `Fin k` whose arcs do not
-interleave: there are no `a < b < σ a < σ b`. Placing the points `0, …, k - 1` in order around a
-circle, these are exactly the matchings whose arcs can be drawn disjointly inside the disc. They
-are the matching part of the morphisms of the Temperley–Lieb diagram category, where a diagram
-`n → m` has its `n + m` boundary points numbered counterclockwise around a rectangle.
+A *planar matching* on $`k` boundary points is a perfect matching of {forward_lean}`Fin k` whose
+arcs do not interleave: there are no $`a < b < \sigma a < \sigma b`. Placing the points
+$`0, \ldots, k - 1` in order around a circle, these are exactly the matchings whose arcs can be
+drawn disjointly inside the disc. They are the matching part of the morphisms of the Temperley–Lieb
+diagram category, where a diagram $`n \to m` has its $`n + m` boundary points numbered
+counterclockwise around a rectangle.
 
-The type `TauCeti.PlanarMatching k` is the subtype of `TauCeti.PerfectMatching (Fin k)` cut out by
-`Equiv.Perm.IsNoncrossingMatching`, so that the perfect matching API (finiteness, decidability,
-transport, arc restriction) applies unchanged and the forgetful map to perfect matchings is the
-subtype inclusion. The same objects appear as the noncrossing partitions all of whose blocks are
-pairs (`Finpartition.IsPairing`, in `TauCeti/Combinatorics/NoncrossingPartition/Catalan.lean`);
-the involution encoding used here is the one in which diagrams are glued and composed.
-The noncrossing condition depends only on the cyclic order of the boundary
-points (`Function.Involutive.isNoncrossingMatching_permCongr_finRotate_iff`), and is preserved
-by reversing that order (`Function.Involutive.isNoncrossingMatching_permCongr_revPerm_iff`).
-This file packages these facts as the rotation and the reflection of planar matchings, two
-permutations of `PlanarMatching k` satisfying the dihedral relations, and proves the innermost cup
-lemma: on at least one boundary point, some arc joins two consecutive points.
+The type {forward_lean}`TauCeti.PlanarMatching k` is the subtype of
+{forward_lean}`TauCeti.PerfectMatching (Fin k)` cut out by {name}`Equiv.Perm.IsNoncrossingMatching`,
+so that the perfect matching API (finiteness, decidability, transport, arc restriction) applies
+unchanged and the forgetful map to perfect matchings is the subtype inclusion. The same objects
+appear as the noncrossing partitions all of whose blocks are pairs ({name}`Finpartition.IsPairing`,
+in {module}`TauCeti.Combinatorics.NoncrossingPartition.Catalan`); the involution encoding used here
+is the one in which diagrams are glued and composed. The noncrossing condition depends only on the
+cyclic order of the boundary points
+({name}`Function.Involutive.isNoncrossingMatching_permCongr_finRotate_iff`), and is preserved by
+reversing that order ({name}`Function.Involutive.isNoncrossingMatching_permCongr_revPerm_iff`). This
+file packages these facts as the rotation and the reflection of planar matchings, two permutations
+of {forward_lean (ns := TauCeti.PlanarMatching)}`PlanarMatching k` satisfying the dihedral
+relations, and proves the innermost cup lemma: on at least one boundary point, some arc joins two
+consecutive points.
 
 ## Main definitions
 
-* `TauCeti.PlanarMatching k`: the planar matchings of `Fin k`.
-* `TauCeti.PlanarMatching.rotate k`: rotating every arc one step around the circle,
-  `{a, b} ↦ {a + 1, b + 1}` modulo `k`.
-* `TauCeti.PlanarMatching.reflect k`: reflecting every arc in the order reversal `Fin.rev`.
-* `TauCeti.PlanarMatching.cast h`: transport along an equality `k = k'` of the numbers of points.
-* `TauCeti.PlanarMatching.nested n`: the fully nested planar matching of `n + n` points, joining
-  each point `a` to `Fin.rev a`.
+* {forward_lean}`TauCeti.PlanarMatching k`: the planar matchings of {forward_lean}`Fin k`.
+* {forward_lean}`TauCeti.PlanarMatching.rotate k`: rotating every arc one step around the circle,
+  $`\{a, b\} \mapsto \{a + 1, b + 1\}` modulo $`k`.
+* {forward_lean}`TauCeti.PlanarMatching.reflect k`: reflecting every arc in the order reversal
+  {name}`Fin.rev`.
+* {forward_lean}`TauCeti.PlanarMatching.cast h`: transport along an equality $`k = k'` of the
+  numbers of points.
+* {forward_lean}`TauCeti.PlanarMatching.nested n`: the fully nested planar matching of $`n + n`
+  points, joining each point $`a` to {forward_lean}`Fin.rev a`.
 
 ## Main results
 
-* `TauCeti.PlanarMatching.exists_le_val_apply_eq_val_add_one`: every arc encloses an innermost
-  arc; its corollary `TauCeti.PlanarMatching.exists_val_apply_eq_val_add_one` is the innermost cup
-  lemma.
-* `TauCeti.PlanarMatching.rotate_pow_self`: `rotate k ^ k = 1`.
-* `TauCeti.PlanarMatching.rotate_pow_nested`: the half-turn `rotate (n + n) ^ n` fixes the fully
-  nested matching.
-* `TauCeti.PlanarMatching.reflect_mul_self`: `reflect k * reflect k = 1`.
-* `TauCeti.PlanarMatching.reflect_mul_rotate_mul_reflect`: the dihedral relation
-  `reflect k * rotate k * reflect k = (rotate k)⁻¹`, and its form
-  `TauCeti.PlanarMatching.reflect_mul_rotate_pow_mul_reflect` for powers of the rotation.
-* `TauCeti.PerfectMatching.noncrossingPairingEquiv_rotate`: the equivalence with noncrossing
-  pair partitions intertwines `PlanarMatching.rotate` and `NoncrossingPartition.rotate`, which
-  preserves the pair condition by `TauCeti.NoncrossingPartition.isPairing_rotate`.
-* `TauCeti.PerfectMatching.noncrossingPairingEquiv_reflect`: the same equivalence intertwines
-  `PlanarMatching.reflect` and `NoncrossingPartition.reverse`, using
-  `NoncrossingPartition.isPairing_reverse_iff` to stay in the pairing subtype.
+* {forward}`TauCeti.PlanarMatching.exists_le_val_apply_eq_val_add_one`: every arc encloses an
+  innermost arc; its corollary {forward}`TauCeti.PlanarMatching.exists_val_apply_eq_val_add_one` is
+  the innermost cup lemma.
+* {forward}`TauCeti.PlanarMatching.rotate_pow_self`:
+  {forward_lean (ns := TauCeti.PlanarMatching)}`rotate k ^ k = 1`.
+* {forward}`TauCeti.PlanarMatching.rotate_pow_nested`: the half-turn
+  {forward_lean (ns := TauCeti.PlanarMatching)}`rotate (n + n) ^ n` fixes the fully nested matching.
+* {forward}`TauCeti.PlanarMatching.reflect_mul_self`:
+  {forward_lean (ns := TauCeti.PlanarMatching)}`reflect k * reflect k = 1`.
+* {forward}`TauCeti.PlanarMatching.reflect_mul_rotate_mul_reflect`: the dihedral relation
+  {forward_lean (ns := TauCeti.PlanarMatching)}`reflect k * rotate k * reflect k = (rotate k)⁻¹`,
+  and its form {forward}`TauCeti.PlanarMatching.reflect_mul_rotate_pow_mul_reflect` for powers of
+  the rotation.
+* {forward}`TauCeti.PerfectMatching.noncrossingPairingEquiv_rotate`: the equivalence with
+  noncrossing pair partitions intertwines
+  {forward (full := TauCeti.PlanarMatching.rotate)}`PlanarMatching.rotate` and
+  {name (full := TauCeti.NoncrossingPartition.rotate)}`NoncrossingPartition.rotate`, which preserves
+  the pair condition by {name}`TauCeti.NoncrossingPartition.isPairing_rotate`.
+* {forward}`TauCeti.PerfectMatching.noncrossingPairingEquiv_reflect`: the same equivalence
+  intertwines {forward (full := TauCeti.PlanarMatching.reflect)}`PlanarMatching.reflect` and
+  {name (full := TauCeti.NoncrossingPartition.reverse)}`NoncrossingPartition.reverse`, using
+  {name (full := TauCeti.NoncrossingPartition.isPairing_reverse_iff)}`NoncrossingPartition.isPairing_reverse_iff`
+  to stay in the pairing subtype.
 
 ## References
 
-* J. Chen, *The Temperley–Lieb categories and skein modules*, arXiv:1502.06845.
+* J. Chen, _The Temperley–Lieb categories and skein modules_, arXiv:1502.06845.
 -/
 
 public section
@@ -73,10 +88,10 @@ open Equiv
 
 namespace TauCeti
 
-/-- A **planar matching** on `k` boundary points: a perfect matching of `Fin k`, that is, a
-fixed-point-free involution `σ`, whose arcs `{a, σ a}` do not interleave in the linear order of
-`Fin k`. It is a subtype of `TauCeti.PerfectMatching (Fin k)`, so that the finiteness and
-decidability instances of perfect matchings carry over unchanged. -/
+/-- A *planar matching* on {lean}`k` boundary points: a perfect matching of {lean}`Fin k`, that is,
+a fixed-point-free involution $`\sigma`, whose arcs $`\{a, \sigma(a)\}` do not interleave in the
+linear order of {lean}`Fin k`. It is a subtype of {lean}`TauCeti.PerfectMatching (Fin k)`, so that
+the finiteness and decidability instances of perfect matchings carry over unchanged. -/
 abbrev PlanarMatching (k : ℕ) : Type :=
   {D : PerfectMatching (Fin k) // D.val.IsNoncrossingMatching}
 
@@ -110,8 +125,8 @@ theorem subsingleton_of_le_two (hk : k ≤ 2) : Subsingleton (PlanarMatching k) 
     have := a.isLt
     omega⟩
 
-/-- **Arcs are nested.** If the point `b` lies strictly inside the arc `{a, x a}`, with `a < x a`,
-then so does its partner `x b`: an arc starting inside another arc ends inside it. -/
+/-- *Arcs are nested.* If the point {lean}`b` lies strictly inside the arc $`\{a, x(a)\}`, with
+$`a < x(a)`, then so does its partner $`x(b)`: an arc starting inside another arc ends inside it. -/
 theorem val_apply_mem_Ioo (x : PlanarMatching k) {a b : Fin k} (hab : a < b)
     (hb : b < x.val.val a) : x.val.val b ∈ Set.Ioo a (x.val.val a) :=
   x.property.apply_mem_Ioo x.val.property.involutive hab hb
@@ -139,17 +154,17 @@ private theorem exists_le_val_apply_eq_val_add_one_aux (x : PlanarMatching k) (d
   obtain ⟨c, hbc, hc, hcc⟩ := ih b (by simp only [b] at h₁ h₂ ⊢; omega) h₁
   exact ⟨c, le_trans (Fin.le_def.mpr (by simp [b])) hbc, by omega, hcc⟩
 
-/-- **Every arc encloses an innermost arc.** If a planar matching joins `a` to a later point
-`x a`, then some point `c` with `a ≤ c` and `c + 1 ≤ x a` is joined to the next point `c + 1`.
-Applied to the arc at `0`, it gives the innermost cup lemma
-`TauCeti.PlanarMatching.exists_val_apply_eq_val_add_one`. -/
+/-- *Every arc encloses an innermost arc.* If a planar matching joins {lean}`a` to a later point
+$`x(a)`, then some point $`c` with $`a \le c` and $`c + 1 \le x a` is joined to the next point
+$`c + 1`. Applied to the arc at $`0`, it gives the innermost cup lemma
+{forward}`TauCeti.PlanarMatching.exists_val_apply_eq_val_add_one`. -/
 theorem exists_le_val_apply_eq_val_add_one (x : PlanarMatching k) {a : Fin k}
     (ha : a < x.val.val a) :
     ∃ c : Fin k, a ≤ c ∧ (c : ℕ) + 1 ≤ x.val.val a ∧ (x.val.val c : ℕ) = c + 1 :=
   exists_le_val_apply_eq_val_add_one_aux x k a (by omega) ha
 
-/-- **The innermost cup lemma.** A planar matching of at least one point joins some point `a` to
-the next point `a + 1`. Equivalently, its diagram has an arc enclosing no other boundary point. -/
+/-- *The innermost cup lemma.* A planar matching of at least one point joins some point $`a` to
+the next point $`a + 1`. Equivalently, its diagram has an arc enclosing no other boundary point. -/
 theorem exists_val_apply_eq_val_add_one (x : PlanarMatching k) (hk : k ≠ 0) :
     ∃ a : Fin k, (x.val.val a : ℕ) = a + 1 := by
   have h0 : (x.val.val ⟨0, Nat.pos_of_ne_zero hk⟩ : ℕ) ≠ 0 := x.coe_val_apply_ne _
@@ -159,22 +174,23 @@ theorem exists_val_apply_eq_val_add_one (x : PlanarMatching k) (hk : k ≠ 0) :
 
 /-! ### Rotation -/
 
-/-- **Rotation of planar matchings**: every arc `{a, b}` moves one step around the boundary
-circle, to `{finRotate k a, finRotate k b}`, that is `{a + 1, b + 1}` modulo `k`. The result is
-again planar because noninterleaving depends only on the cyclic order. -/
+/-- *Rotation of planar matchings*: every arc $`\{a, b\}` moves one step around the boundary circle,
+to $`\{\operatorname{finRotate}(k, a), \operatorname{finRotate}(k, b)\}`, that is
+$`\{a + 1, b + 1\}` modulo {lean}`k`. The result is again planar because noninterleaving depends
+only on the cyclic order. -/
 def rotate (k : ℕ) : Perm (PlanarMatching k) :=
   (PerfectMatching.congr (finRotate k)).subtypeEquiv fun D => by
     rw [PerfectMatching.congr_val,
       D.prop.involutive.isNoncrossingMatching_permCongr_finRotate_iff]
 
 /-- The perfect matching underlying a rotated planar matching is the transport of the original
-one along `finRotate k`. -/
+one along {lean}`finRotate k`. -/
 @[simp]
 theorem coe_rotate_apply (x : PlanarMatching k) :
     (rotate k x : PerfectMatching (Fin k)) = PerfectMatching.congr (finRotate k) x := (rfl)
 
 /-- The perfect matching underlying the inverse rotation of a planar matching is the transport of
-the original one along the inverse of `finRotate k`. -/
+the original one along the inverse of {lean}`finRotate k`. -/
 @[simp]
 theorem coe_rotate_symm_apply (x : PlanarMatching k) :
     ((rotate k).symm x : PerfectMatching (Fin k)) =
@@ -183,13 +199,14 @@ theorem coe_rotate_symm_apply (x : PlanarMatching k) :
   rw [← coe_rotate_apply, Equiv.apply_symm_apply]
   simp
 
-/-- Rotation moves the arc `{a, x a}` to `{finRotate k a, finRotate k (x a)}`. -/
+/-- Rotation moves the arc $`\{a, x(a)\}` to
+$`\{\operatorname{finRotate}(k, a), \operatorname{finRotate}(k, x(a))\}`. -/
 theorem rotate_apply_val_apply (x : PlanarMatching k) (a : Fin k) :
     (rotate k x).val.val (finRotate k a) = finRotate k (x.val.val a) := by
   rw [coe_rotate_apply, PerfectMatching.congr_val_apply_apply]
 
-/-- The perfect matching underlying the `j`-fold rotation of a planar matching is its transport
-along `finRotate k ^ j`. -/
+/-- The perfect matching underlying the {lean}`j`-fold rotation of a planar matching is its
+transport along {lean}`finRotate k ^ j`. -/
 theorem coe_rotate_pow_apply (j : ℕ) (x : PlanarMatching k) :
     ((rotate k ^ j) x : PerfectMatching (Fin k)) =
       PerfectMatching.congr (finRotate k ^ j : Perm (Fin k)) x := by
@@ -197,7 +214,7 @@ theorem coe_rotate_pow_apply (j : ℕ) (x : PlanarMatching k) :
   | zero => exact (PerfectMatching.congr_refl _).symm
   | succ j ih => simp [pow_succ', ih, Perm.mul_def]
 
-/-- Rotating `k` times around a circle of `k` boundary points is the identity. -/
+/-- Rotating {lean}`k` times around a circle of {lean}`k` boundary points is the identity. -/
 @[simp]
 theorem rotate_pow_self (k : ℕ) : rotate k ^ k = 1 := by
   have hr : (finRotate k ^ k : Perm (Fin k)) = 1 := by
@@ -208,29 +225,30 @@ theorem rotate_pow_self (k : ℕ) : rotate k ^ k = 1 := by
   rw [coe_rotate_pow_apply, hr, Perm.one_apply]
   exact PerfectMatching.congr_refl _
 
-/-- Inverse rotations add up: rotating back by `j` steps and then by `i` steps is rotating back by
-`i + j` steps. -/
+/-- Inverse rotations add up: rotating back by {lean}`j` steps and then by {lean}`i` steps is
+rotating back by $`i + j` steps. -/
 theorem rotate_pow_symm_rotate_pow_symm (i j : ℕ) (x : PlanarMatching k) :
     (rotate k ^ i).symm ((rotate k ^ j).symm x) = (rotate k ^ (i + j)).symm x := by
   rw [add_comm, pow_add, Perm.mul_def, Equiv.symm_trans_apply]
 
 /-! ### Reflection -/
 
-/-- **Reflection of planar matchings**: every arc `{a, b}` is reflected in the order reversal of
-`Fin k`, to `{Fin.rev a, Fin.rev b}`. The result is again planar because reversing the order
-preserves noninterleaving. -/
+/-- *Reflection of planar matchings*: every arc $`\{a, b\}` is reflected in the order reversal of
+{lean}`Fin k`, to $`\{\operatorname{Fin.rev}(a), \operatorname{Fin.rev}(b)\}`. The result is again
+planar because reversing the order preserves noninterleaving. -/
 def reflect (k : ℕ) : Perm (PlanarMatching k) :=
   (PerfectMatching.congr Fin.revPerm).subtypeEquiv fun D => by
     rw [PerfectMatching.congr_val,
       D.prop.involutive.isNoncrossingMatching_permCongr_revPerm_iff]
 
 /-- The perfect matching underlying a reflected planar matching is the transport of the original
-one along `Fin.revPerm`. -/
+one along {name}`Fin.revPerm`. -/
 @[simp]
 theorem coe_reflect_apply (x : PlanarMatching k) :
     (reflect k x : PerfectMatching (Fin k)) = PerfectMatching.congr Fin.revPerm x := (rfl)
 
-/-- Reflection moves the arc `{a, x a}` to `{Fin.rev a, Fin.rev (x a)}`. -/
+/-- Reflection moves the arc $`\{a, x(a)\}` to
+$`\{\operatorname{Fin.rev}(a), \operatorname{Fin.rev}(x(a))\}`. -/
 theorem reflect_apply_val_apply (x : PlanarMatching k) (a : Fin k) :
     (reflect k x).val.val (Fin.rev a) = Fin.rev (x.val.val a) := by
   rw [coe_reflect_apply]
@@ -251,7 +269,7 @@ theorem reflect_symm (k : ℕ) : (reflect k).symm = reflect k :=
 theorem reflect_mul_self (k : ℕ) : reflect k * reflect k = 1 :=
   Equiv.ext reflect_reflect
 
-/-- **The dihedral relation**: conjugating the rotation by the reflection reverses it. -/
+/-- *The dihedral relation*: conjugating the rotation by the reflection reverses it. -/
 theorem reflect_mul_rotate_mul_reflect (k : ℕ) :
     reflect k * rotate k * reflect k = (rotate k)⁻¹ := by
   have hrev : (Fin.revPerm.trans ((finRotate k).trans Fin.revPerm) : Perm (Fin k)) =
@@ -274,7 +292,7 @@ theorem reflect_rotate_symm (x : PlanarMatching k) :
   rw [reflect_reflect] at h
   rw [← h, reflect_reflect]
 
-/-- The dihedral relation for powers: conjugating the `j`-th power of the rotation by the
+/-- The dihedral relation for powers: conjugating the {lean}`j`-th power of the rotation by the
 reflection inverts it. -/
 theorem reflect_mul_rotate_pow_mul_reflect (k j : ℕ) :
     reflect k * rotate k ^ j * reflect k = (rotate k ^ j)⁻¹ := by
@@ -282,8 +300,8 @@ theorem reflect_mul_rotate_pow_mul_reflect (k j : ℕ) :
   have hs : (reflect k)⁻¹ = reflect k := reflect_symm k
   rwa [hs, reflect_mul_rotate_mul_reflect, inv_pow] at h
 
-/-- Reflecting a planar matching rotated `j` times is rotating the reflected one `j` times
-backwards. -/
+/-- Reflecting a planar matching rotated {lean}`j` times is rotating the reflected one {lean}`j`
+times backwards. -/
 theorem reflect_rotate_pow (j : ℕ) (x : PlanarMatching k) :
     reflect k ((rotate k ^ j) x) = (rotate k ^ j)⁻¹ (reflect k x) := by
   have := congrArg (· (reflect k x)) (reflect_mul_rotate_pow_mul_reflect k j)
@@ -291,8 +309,8 @@ theorem reflect_rotate_pow (j : ℕ) (x : PlanarMatching k) :
 
 /-! ### Changing the number of points -/
 
-/-- Transport of planar matchings along an equality `k = k'` of the numbers of boundary points,
-relabelling each point by `Fin.cast`. -/
+/-- Transport of planar matchings along an equality $`k = k'` of the numbers of boundary points,
+relabelling each point by {name}`Fin.cast`. -/
 def cast {k' : ℕ} (h : k = k') : PlanarMatching k ≃ PlanarMatching k' :=
   (PerfectMatching.congr (finCongr h)).subtypeEquiv fun D => by
     subst h
@@ -301,29 +319,30 @@ def cast {k' : ℕ} (h : k = k') : PlanarMatching k ≃ PlanarMatching k' :=
 variable {k' k'' : ℕ}
 
 /-- The perfect matching underlying a transported planar matching is the transport of the
-original one along `finCongr h`. -/
+original one along {lean}`finCongr h`. -/
 @[simp]
 theorem coe_cast_apply (h : k = k') (x : PlanarMatching k) :
     (cast h x : PerfectMatching (Fin k')) = PerfectMatching.congr (finCongr h) x := (rfl)
 
-/-- Transport along `k = k'` moves the arc `{a, x a}` to `{Fin.cast h a, Fin.cast h (x a)}`. -/
+/-- Transport along $`k = k'` moves the arc $`\{a, x(a)\}` to
+$`\{\operatorname{Fin.cast}_h(a), \operatorname{Fin.cast}_h(x(a))\}`. -/
 theorem cast_apply_val_apply (h : k = k') (x : PlanarMatching k) (a : Fin k) :
     (cast h x).val.val (Fin.cast h a) = Fin.cast h (x.val.val a) :=
   PerfectMatching.congr_val_apply_apply (finCongr h) x.val a
 
-/-- Transport along `k = k'` keeps the partner of each point, read as a natural number. -/
+/-- Transport along $`k = k'` keeps the partner of each point, read as a natural number. -/
 theorem coe_cast_val_apply_mk (h : k = k') (x : PlanarMatching k) (i : ℕ) (hi : i < k') :
     ((cast h x).val.val ⟨i, hi⟩ : ℕ) = x.val.val ⟨i, h ▸ hi⟩ := by
   subst h
   simp
 
-/-- Transport along an equality `k = k` is the identity. -/
+/-- Transport along an equality $`k = k` is the identity. -/
 @[simp]
 theorem cast_refl (h : k = k) : cast h = Equiv.refl (PlanarMatching k) := by
   ext x a
   simp
 
-/-- Transporting back along `k = k'` is transporting along `k' = k`. -/
+/-- Transporting back along $`k = k'` is transporting along $`k' = k`. -/
 @[simp]
 theorem cast_symm (h : k = k') : (cast h).symm = cast h.symm := by
   subst h
@@ -368,8 +387,8 @@ theorem cast_reflect (h : k = k') (x : PlanarMatching k) :
 
 /-! ### The fully nested matching -/
 
-/-- The **fully nested planar matching** of `n + n` points: the order reversal `Fin.rev` joins
-each point `a` to the point `2n - 1 - a`, so its `n` arcs are nested one inside the next. -/
+/-- The *fully nested planar matching* of $`n + n` points: the order reversal {name}`Fin.rev` joins
+each point $`a` to the point $`2n - 1 - a`, so its {lean}`n` arcs are nested one inside the next. -/
 def nested (n : ℕ) : PlanarMatching (n + n) :=
   ⟨⟨Fin.revPerm, isPerfectMatching_iff.mpr ⟨Fin.rev_rev, fun a h => by
       have := congrArg Fin.val h
@@ -381,8 +400,8 @@ def nested (n : ℕ) : PlanarMatching (n + n) :=
 @[simp]
 theorem nested_val (n : ℕ) : (nested n).val.val = Fin.revPerm := (rfl)
 
-/-- **The half-turn fixes the fully nested matching**: rotating the `n + n` points of the fully
-nested matching by `n` steps, half-way round the circle, gives it back. -/
+/-- *The half-turn fixes the fully nested matching*: rotating the $`n + n` points of the fully
+nested matching by {lean}`n` steps, half-way round the circle, gives it back. -/
 theorem rotate_pow_nested (n : ℕ) : (rotate (n + n) ^ n) (nested n) = nested n := by
   refine ext fun b => ?_
   obtain ⟨a, rfl⟩ := (finRotate (n + n) ^ n).surjective b
@@ -402,8 +421,8 @@ theorem rotate_pow_nested (n : ℕ) : (rotate (n + n) ^ n) (nested n) = nested n
       Nat.mod_eq_of_lt (show n + n - (a + 1) + n < n + n by omega)]
     omega
 
-/-- There is a planar matching of `k` points exactly when `k` is even: an odd number of points
-has none, and an even number `j + j` has the nested one. -/
+/-- There is a planar matching of {lean}`k` points exactly when {lean}`k` is even: an odd number of
+points has none, and an even number $`j + j` has the nested one. -/
 theorem nonempty_iff : Nonempty (PlanarMatching k) ↔ Even k :=
   ⟨fun ⟨x⟩ => by_contra fun hk => (isEmpty_of_not_even hk).false x,
     fun ⟨j, hj⟩ => ⟨cast hj.symm (nested j)⟩⟩
@@ -437,7 +456,7 @@ example (x : PlanarMatching 4) (hx : x.val.val = swap 0 3 * swap 1 2) :
 
 namespace PerfectMatching
 
-/-- The equivalence `noncrossingPairingEquiv` takes rotation of a planar matching to rotation
+/-- The equivalence {name}`noncrossingPairingEquiv` takes rotation of a planar matching to rotation
 of its noncrossing pair partition. -/
 @[simp]
 theorem noncrossingPairingEquiv_rotate {k : ℕ} (D : PlanarMatching k) :
@@ -451,8 +470,8 @@ theorem noncrossingPairingEquiv_rotate {k : ℕ} (D : PlanarMatching k) :
   simp only [Finpartition.parts_comap_copy_equiv, NoncrossingPartition.parts_rotate,
     noncrossingPairingEquiv_apply_coe, Equiv.symm_symm]
 
-/-- The equivalence `noncrossingPairingEquiv` takes reflection of a planar matching to
-`NoncrossingPartition.reverse` of its noncrossing pair partition. -/
+/-- The equivalence {name}`noncrossingPairingEquiv` takes reflection of a planar matching to
+{name}`NoncrossingPartition.reverse` of its noncrossing pair partition. -/
 @[simp]
 theorem noncrossingPairingEquiv_reflect {k : ℕ} (D : PlanarMatching k) :
     noncrossingPairingEquiv (PlanarMatching.reflect k D) =

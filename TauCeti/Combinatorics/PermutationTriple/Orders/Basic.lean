@@ -9,62 +9,70 @@ public import TauCeti.Combinatorics.PermutationTriple.EulerCharacteristic
 public import TauCeti.Combinatorics.PermutationTriple.GeometryType
 public import TauCeti.GroupTheory.TriangleGroup.PermutationRepresentation
 import Mathlib.Tactic.Linarith
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dividing and exact orders of permutation triples
 
-A permutation triple `t` of degree `n` can be attached to three natural numbers `a, b, c` in
+A permutation triple $`t` of degree $`n` can be attached to three natural numbers $`a, b, c` in
 three ways, which sources on triangle groups and dessins tend to conflate:
 
-* **dividing orders**: `t.σ0 ^ a = 1`, `t.σ1 ^ b = 1` and `t.σinf ^ c = 1`. This is the hypothesis
-  under which `t` is a permutation representation of the triangle group `Δ(a, b, c)`
-  (`TauCeti.TriangleGroup.toPerm`), whose image is then the whole monodromy group of `t`
-  (`TauCeti.TriangleGroup.range_toPerm`);
-* **exact orders**: `t.orderTriple = (a, b, c)`, the `abc` datum of a three-point cover.
-* **surjective monodromy**: the triangle group representation has range equal to the monodromy
-  group of `t`.
+* *dividing orders*: {forward_lean (ns := TauCeti)}`(t : PermutationTriple n).σ0 ^ a = 1`,
+  {forward_lean (ns := TauCeti)}`(t : PermutationTriple n).σ1 ^ b = 1` and
+  {forward_lean (ns := TauCeti)}`(t : PermutationTriple n).σinf ^ c = 1`. This is the hypothesis
+  under which $`t` is a permutation representation of the triangle group $`\Delta(a, b, c)`
+  ({name}`TauCeti.TriangleGroup.toPerm`), whose image is then the whole monodromy group of $`t`
+  ({name}`TauCeti.TriangleGroup.range_toPerm`);
+* *exact orders*: {forward_lean (ns := TauCeti)}`(t : PermutationTriple n).orderTriple = (a, b, c)`,
+  the $`abc` datum of a three-point cover.
+* *surjective monodromy*: the triangle group representation has range equal to the monodromy
+  group of $`t`.
 
-Exact orders are dividing orders, and a triple has dividing orders `(a, b, c)` exactly when its
-order triple divides `(a, b, c)` componentwise. Exact orders can also be read off one component at
-a time, and a first order of one is the repeated form `(1, m, m)`: a monodromy of order one is the
+Exact orders are dividing orders, and a triple has dividing orders $`(a, b, c)` exactly when its
+order triple divides $`(a, b, c)` componentwise. Exact orders can also be read off one component at
+a time, and a first order of one is the repeated form $`(1, m, m)`: a monodromy of order one is the
 identity, so the product relation makes the other two inverse.
 
-The file then records necessary conditions for a connected triple of degree `n` with given orders
-to exist. Each entry of the order triple is the least common multiple of a partition of `n`.
-A permutation whose order divides `a ≠ 0` has cycles of length at most `a`, so it has at least
-`n / a` cycles; summing over the three components bounds the Euler characteristic from below:
+The file then records necessary conditions for a connected triple of degree $`n` with given orders
+to exist. Each entry of the order triple is the least common multiple of a partition of $`n`.
+A permutation whose order divides $`a \ne 0` has cycles of length at most $`a`, so it has at least
+$`n / a` cycles; summing over the three components bounds the Euler characteristic from below:
 
-`n * (1 / a + 1 / b + 1 / c - 1) ≤ χ(t)`.
+$`n \cdot (1 / a + 1 / b + 1 / c - 1) \le \chi(t)`.
 
-For a connected triple `χ(t) ≤ 2`, so `n * (1 / a + 1 / b + 1 / c - 1) ≤ 2`. When
-`1 / a + 1 / b + 1 / c > 1` (the spherical case) this bounds the degree `n`; in the Euclidean and
+For a connected triple $`\chi(t) \le 2`, so $`n \cdot (1 / a + 1 / b + 1 / c - 1) \le 2`. When
+$`1 / a + 1 / b + 1 / c > 1` (the spherical case) this bounds the degree $`n`; in the Euclidean and
 hyperbolic cases it is no condition at all. None of these conditions is claimed to be sufficient.
 
 ## Main results
 
-* `TauCeti.PermutationTriple.hasDividingOrders_iff_orderTriple_dvd`: dividing orders are
+* {forward}`TauCeti.PermutationTriple.hasDividingOrders_iff_orderTriple_dvd`: dividing orders are
   multiples of the order triple.
-* `TauCeti.PermutationTriple.HasExactOrders.hasDividingOrders`: exact orders are dividing orders.
-* `TauCeti.PermutationTriple.orderOf_σ1_eq_orderOf_σinf_of_σ0_eq_one` and
-  `TauCeti.PermutationTriple.second_eq_third_of_hasExactOrders_one`: a first monodromy of order one
-  is the identity, so an exact signature `(1, b, c)` is the repeated form `(1, m, m)`.
-* `TauCeti.PermutationTriple.hasSurjectiveMonodromy_iff`: the dividing relations automatically
-  give a representation surjective onto the monodromy group.
-* `TauCeti.PermutationTriple.exists_partition_lcm_eq_orderTriple`: each component order is the
-  least common multiple of a partition of the degree; by `Equiv.Perm.exists_orderOf_eq_iff` these
-  are exactly the orders of the permutations of `n` points.
-* `TauCeti.PermutationTriple.natCast_mul_inv_add_inv_add_inv_sub_one_le_eulerChar`: the lower
-  bound on the Euler characteristic by dividing orders.
-* `TauCeti.PermutationTriple.IsConnected.natCast_mul_inv_add_inv_add_inv_sub_one_le_two`: the
-  resulting constraint on a connected triple.
-* `TauCeti.PermutationTriple.IsConnected.natCast_le_of_one_lt_inv_add_inv_add_inv`: the degree
-  bound in the spherical case.
+* {forward}`TauCeti.PermutationTriple.HasExactOrders.hasDividingOrders`: exact orders are dividing
+  orders.
+* {forward}`TauCeti.PermutationTriple.orderOf_σ1_eq_orderOf_σinf_of_σ0_eq_one` and
+  {forward}`TauCeti.PermutationTriple.second_eq_third_of_hasExactOrders_one`: a first monodromy of
+  order one is the identity, so an exact signature $`(1, b, c)` is the repeated form $`(1, m, m)`.
+* {forward}`TauCeti.PermutationTriple.hasSurjectiveMonodromy_iff`: the dividing relations
+  automatically give a representation surjective onto the monodromy group.
+* {forward}`TauCeti.PermutationTriple.exists_partition_lcm_eq_orderTriple`: each component order is
+  the least common multiple of a partition of the degree; by
+  {name}`Equiv.Perm.exists_orderOf_eq_iff` these are exactly the orders of the permutations of $`n`
+  points.
+* {forward}`TauCeti.PermutationTriple.natCast_mul_inv_add_inv_add_inv_sub_one_le_eulerChar`: the
+  lower bound on the Euler characteristic by dividing orders.
+* {forward}`TauCeti.PermutationTriple.IsConnected.natCast_mul_inv_add_inv_add_inv_sub_one_le_two`:
+  the resulting constraint on a connected triple.
+* {forward}`TauCeti.PermutationTriple.IsConnected.natCast_le_of_one_lt_inv_add_inv_add_inv`: the
+  degree bound in the spherical case.
 
 ## References
 
-* E. Girondo, G. González-Diez, *Introduction to Compact Riemann Surfaces and Dessins d'Enfants*,
+* E. Girondo, G. González-Diez, _Introduction to Compact Riemann Surfaces and Dessins d'Enfants_,
   London Mathematical Society Student Texts 79, Cambridge University Press 2012, §2.4 and §4.
-* S. K. Lando, A. K. Zvonkin, *Graphs on Surfaces and Their Applications*, Encyclopaedia of
+* S. K. Lando, A. K. Zvonkin, _Graphs on Surfaces and Their Applications_, Encyclopaedia of
   Mathematical Sciences 141, Springer 2004, §1.5.
 -/
 
@@ -80,15 +88,15 @@ variable {n a b c : ℕ} (t : PermutationTriple n)
 
 /-! ### Dividing and exact orders -/
 
-/-- The component orders of `t` divide `(a, b, c)`. -/
+/-- The component orders of {lean}`t` divide $`(a, b, c)`. -/
 def HasDividingOrders (t : PermutationTriple n) (a b c : ℕ) : Prop :=
   t.σ0 ^ a = 1 ∧ t.σ1 ^ b = 1 ∧ t.σinf ^ c = 1
 
-/-- The component orders of `t` are exactly `(a, b, c)`. -/
+/-- The component orders of {lean}`t` are exactly $`(a, b, c)`. -/
 def HasExactOrders (t : PermutationTriple n) (a b c : ℕ) : Prop :=
   t.orderTriple = (a, b, c)
 
-/-- The triangle group representation of `t` has image its monodromy group. The witnessing
+/-- The triangle group representation of {lean}`t` has image its monodromy group. The witnessing
 power relations are part of this condition, since the representation requires them. -/
 def HasSurjectiveMonodromy (t : PermutationTriple n) (a b c : ℕ) : Prop :=
   ∃ (ha : t.σ0 ^ a = 1) (hb : t.σ1 ^ b = 1) (hc : t.σinf ^ c = 1),
@@ -108,7 +116,7 @@ theorem hasDividingOrders_iff_orderTriple_dvd : t.HasDividingOrders a b c ↔
   simp only [hasDividingOrders_iff, orderTriple_σ0, orderTriple_σ1,
     orderTriple_σinf, orderOf_dvd_iff_pow_eq_one]
 
-/-- A triple with exact orders `(a, b, c)` has dividing orders `(a, b, c)`. In particular every
+/-- A triple with exact orders $`(a, b, c)` has dividing orders $`(a, b, c)`. In particular every
 triple has dividing orders its own order triple. -/
 theorem HasExactOrders.hasDividingOrders (h : t.HasExactOrders a b c) :
     t.HasDividingOrders a b c := by
@@ -131,8 +139,8 @@ theorem hasDividingOrders_orderTriple :
   · rintro ⟨ha, hb, hc⟩
     exact ⟨ha, hb, hc, TriangleGroup.range_toPerm t ha hb hc⟩
 
-/-- Each component order of a degree-`n` triple is the least common multiple of a partition
-of `n`. -/
+/-- Each component order of a degree-{lean}`n` triple is the least common multiple of a partition
+of {lean}`n`. -/
 theorem exists_partition_lcm_eq_orderTriple :
     (∃ p : n.Partition, p.parts.lcm = t.orderTriple.1) ∧
       (∃ p : n.Partition, p.parts.lcm = t.orderTriple.2.1) ∧
@@ -153,12 +161,12 @@ theorem exists_partition_lcm_eq_of_orderTriple_eq (h : t.HasExactOrders a b c) :
     t.exists_partition_lcm_eq_orderTriple
 
 /-- A trivial first monodromy makes the other two inverse, by the product relation
-`σinf * σ1 * σ0 = 1`, so the second and third entries of the order triple agree. -/
+{lean}`σinf * σ1 * σ0 = 1`, so the second and third entries of the order triple agree. -/
 theorem orderOf_σ1_eq_orderOf_σinf_of_σ0_eq_one (h : t.σ0 = 1) :
     orderOf t.σ1 = orderOf t.σinf := by
   rw [t.σinf_eq_inv, h, mul_one, orderOf_inv]
 
-/-- An exact signature `(1, b, c)` is the repeated form `(1, m, m)`: its second and third orders
+/-- An exact signature $`(1, b, c)` is the repeated form $`(1, m, m)`: its second and third orders
 agree, since a first monodromy of order one is the identity and the other two are inverse. -/
 theorem second_eq_third_of_hasExactOrders_one (h : t.HasExactOrders 1 b c) : b = c := by
   simp only [hasExactOrders_iff, Prod.ext_iff, orderTriple_σ0, orderTriple_σ1,
@@ -169,10 +177,10 @@ theorem second_eq_third_of_hasExactOrders_one (h : t.HasExactOrders 1 b c) : b =
 
 /-! ### The Euler characteristic bound -/
 
-/-- **The Euler characteristic is bounded below by dividing orders.** If the components of a
-degree-`n` triple have orders dividing `a`, `b` and `c`, then
-`n * (1 / a + 1 / b + 1 / c - 1) ≤ χ(t)`. A zero order imposes no condition and contributes no
-term, since `(0 : ℚ)⁻¹ = 0`. -/
+/-- *The Euler characteristic is bounded below by dividing orders.* If the components of a
+degree-{lean}`n` triple have orders dividing {lean}`a`, {lean}`b` and {lean}`c`, then
+$`n \cdot (1 / a + 1 / b + 1 / c - 1) \le \chi(t)`. A zero order imposes no condition and
+contributes no term, since $`(0 : \mathbb{Q})^{-1} = 0`. -/
 theorem natCast_mul_inv_add_inv_add_inv_sub_one_le_eulerChar
     (h : t.HasDividingOrders a b c) :
     (n : ℚ) * ((a : ℚ)⁻¹ + (b : ℚ)⁻¹ + (c : ℚ)⁻¹ - 1) ≤ t.eulerChar := by
@@ -195,18 +203,18 @@ theorem natCast_mul_inv_add_inv_add_inv_sub_one_le_eulerChar
 
 variable {t}
 
-/-- **The orbifold constraint on a connected triple.** If the components of a connected
-degree-`n` triple have orders dividing `a`, `b` and `c`, then
-`n * (1 / a + 1 / b + 1 / c - 1) ≤ 2`. -/
+/-- *The orbifold constraint on a connected triple.* If the components of a connected
+degree-{lean}`n` triple have orders dividing {lean}`a`, {lean}`b` and {lean}`c`, then
+$`n \cdot (1 / a + 1 / b + 1 / c - 1) \le 2`. -/
 theorem IsConnected.natCast_mul_inv_add_inv_add_inv_sub_one_le_two (ht : t.IsConnected)
     (h : t.HasDividingOrders a b c) :
     (n : ℚ) * ((a : ℚ)⁻¹ + (b : ℚ)⁻¹ + (c : ℚ)⁻¹ - 1) ≤ 2 :=
   (t.natCast_mul_inv_add_inv_add_inv_sub_one_le_eulerChar h).trans
     (by exact_mod_cast ht.eulerChar_le_two)
 
-/-- **The degree bound in the spherical case.** If `1 / a + 1 / b + 1 / c > 1` and the components
-of a connected degree-`n` triple have orders dividing `a`, `b` and `c`, then
-`n ≤ 2 / (1 / a + 1 / b + 1 / c - 1)`. -/
+/-- *The degree bound in the spherical case.* If $`1 / a + 1 / b + 1 / c > 1` and the components
+of a connected degree-{lean}`n` triple have orders dividing {lean}`a`, {lean}`b` and {lean}`c`, then
+$`n \le 2 / (1 / a + 1 / b + 1 / c - 1)`. -/
 theorem IsConnected.natCast_le_of_one_lt_inv_add_inv_add_inv (ht : t.IsConnected)
     (h : t.HasDividingOrders a b c)
     (habc : 1 < (a : ℚ)⁻¹ + (b : ℚ)⁻¹ + (c : ℚ)⁻¹) :

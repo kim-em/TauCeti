@@ -11,46 +11,51 @@ public import TauCeti.Combinatorics.Hypergraph.Triadic.Basic
 import TauCeti.Combinatorics.Hypergraph.Triadic.Slicing
 import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Positivity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exceptional polyad mass after recoloring the pairs
 
 A regular lower skeleton can be obtained from an arbitrary one by recoloring some of its pairs,
 for instance the pairs inside the vertex cells and those between cells forming an irregular pair.
-This file shows that a coloring `H` of the triples stays top-regular over most polyads of the
+This file shows that a coloring $`H` of the triples stays top-regular over most polyads of the
 recolored skeleton, provided few pairs are recolored.
 
-Fix lower skeletons `S` and `T` and an injective map `f` from polyads over `S` to polyads over
-`T`. A triple is *moved* if its polyad over `T` is not the image under `f` of its polyad
-over `S`. The support of the irregular polyads over `T` is at most that over `S` plus
-`(1 + 2 / η)` times the number of moved triples
-(`Colored3Graph.sum_card_support_not_isTopRegularOverPolyad_le_of_injective` in
-`Polyad/SupportStability.lean`).
+Fix lower skeletons $`S` and $`T` and an injective map $`f` from polyads over $`S` to polyads over
+$`T`. A triple is _moved_ if its polyad over $`T` is not the image under $`f` of its polyad over
+$`S`. The support of the irregular polyads over $`T` is at most that over $`S` plus
+$`(1 + 2 / \eta)` times the number of moved triples
+({name (full := TauCeti.Colored3Graph.sum_card_support_not_isTopRegularOverPolyad_le_of_injective)}`Colored3Graph.sum_card_support_not_isTopRegularOverPolyad_le_of_injective`
+in {module}`TauCeti.Combinatorics.Hypergraph.Polyad.SupportStability`).
 
-When `T` has the vertex cells of `S` and its pair colors are obtained by an injective map `g`
-except on a set `E` of ordered pairs, taking `f P` to be the polyad with the same cells and the
-colors mapped by `g` moves at most `3 |E| |V|` triples
-(`Polyad3.card_filter_ofTriple_ne_coarsen_ofTriple_le` in `Polyad/Coarsening.lean`). The new
-pair palette may be larger, for example by a fresh color for the pairs inside the cells. For
-polyad decompositions of triadic complexes this yields
-`Colored3Graph.TopRegularOverMostPolyads.of_pairRecoloring`. When `D.skeleton.vertexPart` also
-refines `C.skeleton.vertexPart` (as in lower-skeleton regularization), factoring through the
-intermediate complex with the fine vertex cells and the coarse pair coloring combines slicing with
-pair recoloring (`Colored3Graph.TopRegularOverMostPolyads.of_refinement_pairRecoloring`).
+When $`T` has the vertex cells of $`S` and its pair colors are obtained by an injective map $`g`
+except on a set $`E` of ordered pairs, taking $`f(P)` to be the polyad with the same cells and the
+colors mapped by $`g` moves at most $`3 |E| |V|` triples
+({name (full := TauCeti.Polyad3.card_filter_ofTriple_ne_coarsen_ofTriple_le)}`Polyad3.card_filter_ofTriple_ne_coarsen_ofTriple_le`
+in {module}`TauCeti.Combinatorics.Hypergraph.Polyad.Coarsening`). The new pair palette may be
+larger, for example by a fresh color for the pairs inside the cells. For polyad decompositions of
+triadic complexes this yields
+{forward (full := TauCeti.Colored3Graph.TopRegularOverMostPolyads.of_pairRecoloring)}`Colored3Graph.TopRegularOverMostPolyads.of_pairRecoloring`.
+When the vertex partition of the skeleton of $`D` also refines the vertex partition of the skeleton
+of $`C` (as in lower-skeleton regularization), factoring through the intermediate complex with the
+fine vertex cells and the coarse pair coloring combines slicing with pair recoloring
+({forward (full := TauCeti.Colored3Graph.TopRegularOverMostPolyads.of_refinement_pairRecoloring)}`Colored3Graph.TopRegularOverMostPolyads.of_refinement_pairRecoloring`).
 
 ## Main results
 
-* `TauCeti.Colored3Graph.exceptionalPolyadMass_le_of_injective`: the exceptional mass of
+* {forward}`TauCeti.Colored3Graph.exceptionalPolyadMass_le_of_injective`: the exceptional mass of
   polyad decompositions grows by at most a multiple of the proportion of moved triples.
-* `TauCeti.Colored3Graph.TopRegularOverMostPolyads.of_pairRecoloring`: top regularity over
+* {forward}`TauCeti.Colored3Graph.TopRegularOverMostPolyads.of_pairRecoloring`: top regularity over
   most polyads survives recoloring few pairs of the lower skeleton.
-* `TauCeti.Colored3Graph.TopRegularOverMostPolyads.of_refinement_pairRecoloring`: top regularity
-  over most polyads survives refining the vertex partition while injectively recoloring the pairs
-  outside a small exception set.
+* {forward}`TauCeti.Colored3Graph.TopRegularOverMostPolyads.of_refinement_pairRecoloring`: top
+  regularity over most polyads survives refining the vertex partition while injectively recoloring
+  the pairs outside a small exception set.
 
 ## References
 
-* V. Rödl and M. Schacht, *Regular partitions of hypergraphs: regularity lemmas*,
+* V. Rödl and M. Schacht, _Regular partitions of hypergraphs: regularity lemmas_,
   Combin. Probab. Comput. 16 (2007).
 -/
 
@@ -67,10 +72,11 @@ namespace Colored3Graph
 variable [DecidableEq κ] {H : Colored3Graph κ V} {δ ε η : ℝ} {r : ℕ}
 
 open Classical in
-/-- **Exceptional mass after recoloring the pairs.** For polyad decompositions `C` and `D` and
-an injective map `f` from polyads over the skeleton of `C` to polyads over that of `D`,
-the exceptional mass grows by at most `(1 + 2 / η)` times the proportion of moved triples among
-all `|V| (|V| - 1) (|V| - 2)` injective triples, when `δ + 2η + η / ε ≤ ε`. -/
+/-- *Exceptional mass after recoloring the pairs.* For polyad decompositions {lean}`C` and {lean}`D`
+and an injective map {lean}`f` from polyads over the skeleton of {lean}`C` to polyads over that of
+{lean}`D`, the exceptional mass grows by at most $`(1 + 2 / \eta)` times the proportion of moved
+triples among all $`|V| (|V| - 1) (|V| - 2)` injective triples, when
+$`\delta + 2\eta + \eta / \varepsilon \le \varepsilon`. -/
 theorem exceptionalPolyadMass_le_of_injective {C D : TriadicComplex3 V}
     (hC : C.IsPolyadDecomposition) (hD : D.IsPolyadDecomposition)
     {f : Polyad3 C.skeleton → Polyad3 D.skeleton} (hf : Function.Injective f)
@@ -83,12 +89,13 @@ theorem exceptionalPolyadMass_le_of_injective {C D : TriadicComplex3 V}
     (sum_card_support_not_isTopRegularOverPolyad_le_of_injective hf hε hη hbudget)
     (Nat.cast_nonneg _)
 
-/-- **Top regularity after recoloring few pairs.** Let `C` and `D` be polyad decompositions on
-the same vertex cells, and suppose the pair colors of `D` are those of `C` mapped by an injective
-`g`, except on a set `E` of ordered pairs. If `H` is `(δ, r)`-top-regular over all but an
-`ε₀`-proportion of the polyads of `C`, then it is `(ε, r)`-top-regular over all but an
-`ε₀ + (1 + 2 / η) 3 |E| |V| / (|V| (|V| - 1) (|V| - 2))`-proportion of those of `D`, provided
-`δ + 2η + η / ε ≤ ε`. -/
+/-- *Top regularity after recoloring few pairs.* Let {lean}`C` and {lean}`D` be polyad
+decompositions on the same vertex cells, and suppose the pair colors of {lean}`D` are those of
+{lean}`C` mapped by an injective {lean}`g`, except on a set $`E` of ordered pairs. If {lean}`H` is
+$`(\delta, r)`-top-regular over all but an {lean}`ε₀`-proportion of the polyads of {lean}`C`, then
+it is $`(\varepsilon, r)`-top-regular over all but an
+$`\varepsilon_0 + (1 + 2 / \eta) 3 |E| |V| / (|V| (|V| - 1) (|V| - 2))`-proportion of those of
+{lean}`D`, provided $`\delta + 2\eta + \eta / \varepsilon \le \varepsilon`. -/
 theorem TopRegularOverMostPolyads.of_pairRecoloring {C D : TriadicComplex3 V} {ε₀ : ℝ}
     (h : H.TopRegularOverMostPolyads C δ ε₀ r) (hC : C.IsPolyadDecomposition)
     (hD : D.IsPolyadDecomposition) (hV : C.skeleton.vertexPart = D.skeleton.vertexPart)
@@ -103,13 +110,14 @@ theorem TopRegularOverMostPolyads.of_pairRecoloring {C D : TriadicComplex3 V} {�
   gcongr
   exact Polyad3.card_filter_ofTriple_ne_coarsen_ofTriple_le hV.le g
 
-/-- **Top regularity after refining vertex cells and recoloring few pairs.** Let `C` and `D` be
-polyad decompositions with `D.skeleton.vertexPart ≤ C.skeleton.vertexPart`, and suppose the pair
-colors of `D` agree with those of `C` mapped along an injective `g` outside a set `E` of ordered
-pairs. For `0 < α`, `1 ≤ r`, `0 < ε`, `0 < η`, and `max (2δ) (δ / α) + 2η + η / ε ≤ ε`, top
-regularity over most polyads of `C` passes to `D` with extra exceptional mass at most
-`α t'³ m³ + (1 + 2 / η) 3 |E| |V| / |V|.descFactorial 3`, where `t'` is the fine vertex-cell count
-and `m = C.pairColorCount`. -/
+/-- *Top regularity after refining vertex cells and recoloring few pairs.* Let {lean}`C` and
+{lean}`D` be polyad decompositions with {lean}`D.skeleton.vertexPart ≤ C.skeleton.vertexPart`, and
+suppose the pair colors of {lean}`D` agree with those of {lean}`C` mapped along an injective
+{lean}`g` outside a set $`E` of ordered pairs. For $`0 < \alpha`, $`1 \le r`, $`0 < \varepsilon`,
+$`0 < \eta`, and $`\max (2\delta) (\delta / \alpha) + 2\eta + \eta / \varepsilon \le \varepsilon`,
+top regularity over most polyads of {lean}`C` passes to {lean}`D` with extra exceptional mass at
+most $`\alpha t'^3 m^3 + (1 + 2 / \eta) \cdot 3 |E| |V| / \operatorname{descFactorial}(|V|, 3)`,
+where $`t'` is the fine vertex-cell count and $`m` = {lean}`C.pairColorCount`. -/
 theorem TopRegularOverMostPolyads.of_refinement_pairRecoloring {C D : TriadicComplex3 V}
     {α ε₀ : ℝ} (h : H.TopRegularOverMostPolyads C δ ε₀ r)
     (hC : C.IsPolyadDecomposition) (hD : D.IsPolyadDecomposition)

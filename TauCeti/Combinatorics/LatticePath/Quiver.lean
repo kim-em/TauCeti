@@ -14,32 +14,38 @@ import TauCeti.Combinatorics.LatticePath.Crossing
 import TauCeti.Combinatorics.Quiver.BoundedPaths
 import TauCeti.Combinatorics.Quiver.CyclicLabeling
 import TauCeti.Combinatorics.Quiver.Vertices
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The north-east lattice quiver
 
-`TauCeti.LatticeQuiver` is the quiver on the points of `ℤ × ℤ` with an arrow from each point to its
-east neighbour `(x + 1, y)` and to its north neighbour `(x, y + 1)`; its paths are the north-east
-lattice paths of enumerative combinatorics. The arrows are `TauCeti.LatticeQuiver.east` and
-`TauCeti.LatticeQuiver.north`; there is at most one arrow between two points, and
-`TauCeti.LatticeQuiver.equivProd` identifies the points of the quiver with those of `ℤ × ℤ`.
+{forward}`TauCeti.LatticeQuiver` is the quiver on the points of $`\mathbb{Z} \times \mathbb{Z}` with
+an arrow from each point to its east neighbour $`(x + 1, y)` and to its north neighbour
+$`(x, y + 1)`; its paths are the north-east lattice paths of enumerative combinatorics. The arrows
+are {forward}`TauCeti.LatticeQuiver.east` and {forward}`TauCeti.LatticeQuiver.north`; there is at
+most one arrow between two points, and {forward}`TauCeti.LatticeQuiver.equivProd` identifies the
+points of the quiver with those of $`\mathbb{Z} \times \mathbb{Z}`.
 
-Each arrow raises the level `x + y` of a point by one, so a path from `u` to `v` has length equal
-to the difference of their levels (`TauCeti.LatticeQuiver.level_eq_add_length`), and both
+Each arrow raises the level $`x + y` of a point by one, so a path from $`u` to $`v` has length equal
+to the difference of their levels ({forward}`TauCeti.LatticeQuiver.level_eq_add_length`), and both
 coordinates increase weakly along it. Hence there are only finitely many paths between two points,
-and the number of paths with `h` east and `k` north steps is the binomial coefficient
-`(h + k).choose h` (`TauCeti.LatticeQuiver.card_path`). For arbitrary endpoints the count is
-`TauCeti.latticePathCount` of the two coordinate differences, which is `0` when either is negative
-(`TauCeti.LatticeQuiver.card_path_eq_latticePathCount`).
-A path from `u` to `v` exists exactly when `v` is weakly north-east of `u`
-(`TauCeti.LatticeQuiver.nonempty_path_iff`), and one of them is the hook running east along the row
-of `u` and then north along the column of `v` (`TauCeti.LatticeQuiver.exists_path_hook`).
+and the number of paths with $`h` east and $`k` north steps is the binomial coefficient
+{forward_lean (ns := TauCeti)}`((h + k : ℕ)).choose h` ({forward}`TauCeti.LatticeQuiver.card_path`).
+For arbitrary endpoints the count is {forward}`TauCeti.latticePathCount` of the two coordinate
+differences, which is $`0` when either is negative
+({forward}`TauCeti.LatticeQuiver.card_path_eq_latticePathCount`). A path from $`u` to $`v` exists
+exactly when $`v` is weakly north-east of $`u` ({forward}`TauCeti.LatticeQuiver.nonempty_path_iff`),
+and one of them is the hook running east along the row of $`u` and then north along the column of
+$`v` ({forward}`TauCeti.LatticeQuiver.exists_path_hook`).
 
-`Quiver.Path.toLatticePath` reads a path of the quiver as a `TauCeti.LatticePath`, a vertex on each
-level. Through it the crossing lemma `TauCeti.LatticePath.exists_common_vertex_of_crossing` applies
-to quiver paths: a path that starts weakly south-east of another and finishes weakly north-west of
-it shares a vertex with it (`TauCeti.LatticeQuiver.exists_mem_vertices_of_crossing`). This is the
-form in which families of lattice paths enter the Lindström–Gessel–Viennot lemma.
+{forward}`Quiver.Path.toLatticePath` reads a path of the quiver as a {name}`TauCeti.LatticePath`, a
+vertex on each level. Through it the crossing lemma
+{name}`TauCeti.LatticePath.exists_common_vertex_of_crossing` applies to quiver paths: a path that
+starts weakly south-east of another and finishes weakly north-west of it shares a vertex with it
+({forward}`TauCeti.LatticeQuiver.exists_mem_vertices_of_crossing`). This is the form in which
+families of lattice paths enter the Lindström–Gessel–Viennot lemma.
 -/
 
 public section
@@ -48,20 +54,21 @@ namespace TauCeti
 
 open _root_.Quiver
 
-/-- The number of north-east lattice paths with `h` east and `v` north unit steps: the binomial
-coefficient `(h + v).choose h` when `h` and `v` are nonnegative, and `0` otherwise. It counts the
-paths between two points of the lattice quiver
-(`TauCeti.LatticeQuiver.card_path_eq_latticePathCount`), for coordinate differences of either
-sign. -/
+/-- The number of north-east lattice paths with {lean}`h` east and {lean}`v` north unit steps: the
+binomial coefficient $`\binom{h + v}{h}` when {lean}`h` and {lean}`v` are nonnegative, and $`0`
+otherwise. It counts the paths between two points of the lattice quiver
+({forward}`TauCeti.LatticeQuiver.card_path_eq_latticePathCount`), for coordinate differences of
+either sign. -/
 def latticePathCount (h v : ℤ) : ℕ :=
   if 0 ≤ h ∧ 0 ≤ v then (h + v).toNat.choose h.toNat else 0
 
-/-- For nonnegative step counts, `latticePathCount` is a binomial coefficient. -/
+/-- For nonnegative step counts, {name}`latticePathCount` is a binomial coefficient. -/
 theorem latticePathCount_of_nonneg {h v : ℤ} (hh : 0 ≤ h) (hv : 0 ≤ v) :
     latticePathCount h v = (h + v).toNat.choose h.toNat := by
   simp [latticePathCount, hh, hv]
 
-/-- For natural step counts `h` and `v`, `latticePathCount` is `(h + v).choose h`. -/
+/-- For natural step counts {lean}`h` and {lean}`v`, {name}`latticePathCount` is
+{lean}`(h + v).choose h`. -/
 @[simp]
 theorem latticePathCount_natCast (h v : ℕ) : latticePathCount h v = (h + v).choose h := by
   rw [latticePathCount_of_nonneg (Int.natCast_nonneg h) (Int.natCast_nonneg v)]
@@ -75,9 +82,9 @@ theorem latticePathCount_of_neg_left {h : ℤ} (hh : h < 0) (v : ℤ) : latticeP
 theorem latticePathCount_of_neg_right (h : ℤ) {v : ℤ} (hv : v < 0) : latticePathCount h v = 0 := by
   simp [latticePathCount, hv.not_ge]
 
-/-- A vertex of the north-east lattice quiver: a point `(x, y)` of the integer plane. The arrows
-of the quiver are the unit east steps `(x, y) ⟶ (x + 1, y)` and the unit north steps
-`(x, y) ⟶ (x, y + 1)`. -/
+/-- A vertex of the north-east lattice quiver: a point $`(x, y)` of the integer plane. The arrows
+of the quiver are the unit east steps $`(x, y) \longrightarrow (x + 1, y)` and the unit north steps
+$`(x, y) \longrightarrow (x, y + 1)`. -/
 @[ext] structure LatticeQuiver where
   /-- The horizontal coordinate. -/
   x : ℤ
@@ -86,7 +93,7 @@ of the quiver are the unit east steps `(x, y) ⟶ (x + 1, y)` and the unit north
 
 namespace LatticeQuiver
 
-/-- The points of the lattice quiver are the points of `ℤ × ℤ`. -/
+/-- The points of the lattice quiver are the points of $`\mathbb{Z} \times \mathbb{Z}`. -/
 def equivProd : LatticeQuiver ≃ ℤ × ℤ where
   toFun w := (w.x, w.y)
   invFun w := ⟨w.1, w.2⟩
@@ -101,32 +108,33 @@ theorem equivProd_apply (w : LatticeQuiver) : equivProd w = (w.x, w.y) :=
 theorem equivProd_symm_apply (w : ℤ × ℤ) : equivProd.symm w = ⟨w.1, w.2⟩ :=
   (rfl)
 
-/-- An arrow `u ⟶ v` is a unit east or north step: `v` is weakly north-east of `u` and its level
-`v.x + v.y` is one more than that of `u`. -/
+/-- An arrow $`u \longrightarrow v` is a unit east or north step: $`v` is weakly north-east of $`u`
+and its level $`v_x + v_y` is one more than that of $`u`. -/
 instance : Quiver LatticeQuiver where
   Hom u v := PLift (u.x ≤ v.x ∧ u.y ≤ v.y ∧ v.x + v.y = u.x + u.y + 1)
 
 instance (u v : LatticeQuiver) : Subsingleton (u ⟶ v) :=
   inferInstanceAs (Subsingleton (PLift _))
 
-/-- There is an arrow `u ⟶ v` exactly when `v` is the east or the north neighbour of `u`. -/
+/-- There is an arrow $`u \longrightarrow v` exactly when {lean}`v` is the east or the north
+neighbour of {lean}`u`. -/
 @[simp]
 theorem nonempty_hom_iff (u v : LatticeQuiver) :
     Nonempty (u ⟶ v) ↔ v.x = u.x + 1 ∧ v.y = u.y ∨ v.x = u.x ∧ v.y = u.y + 1 :=
   ⟨fun ⟨⟨h⟩⟩ ↦ by omega, fun h ↦ ⟨⟨by omega⟩⟩⟩
 
-/-- The unit east step from `u` to `⟨u.x + 1, u.y⟩`. -/
+/-- The unit east step from {lean}`u` to {lean}`(⟨u.x + 1, u.y⟩ : LatticeQuiver)`. -/
 def east (u : LatticeQuiver) : u ⟶ ⟨u.x + 1, u.y⟩ :=
   ⟨by dsimp only; omega⟩
 
-/-- The unit north step from `u` to `⟨u.x, u.y + 1⟩`. -/
+/-- The unit north step from {lean}`u` to {lean}`(⟨u.x, u.y + 1⟩ : LatticeQuiver)`. -/
 def north (u : LatticeQuiver) : u ⟶ ⟨u.x, u.y + 1⟩ :=
   ⟨by dsimp only; omega⟩
 
 variable {u v : LatticeQuiver}
 
-/-- An arrow into `v` is an east step from `⟨v.x - 1, v.y⟩` or a north step from
-`⟨v.x, v.y - 1⟩`. -/
+/-- An arrow into {lean}`v` is an east step from {lean}`(⟨v.x - 1, v.y⟩ : LatticeQuiver)` or a north
+step from {lean}`(⟨v.x, v.y - 1⟩ : LatticeQuiver)`. -/
 theorem eq_or_eq_of_hom (e : u ⟶ v) : u = ⟨v.x - 1, v.y⟩ ∨ u = ⟨v.x, v.y - 1⟩ := by
   have := e.down
   rcases (by omega : u.x = v.x - 1 ∧ u.y = v.y ∨ u.x = v.x ∧ u.y = v.y - 1) with h | h
@@ -145,7 +153,7 @@ theorem le_of_path (p : Path u v) : u.x ≤ v.x ∧ u.y ≤ v.y := by
     have := e.down
     omega
 
-/-- The `k`-th vertex of a path lies on the `k`-th level after its start. -/
+/-- The {lean}`k`-th vertex of a path lies on the {lean}`k`-th level after its start. -/
 theorem level_getElem_vertices (p : Path u v) (k : ℕ) (hk : k < p.vertices.length) :
     p.vertices[k].x + p.vertices[k].y = u.x + u.y + k := by
   induction k with
@@ -178,12 +186,14 @@ instance (u v : LatticeQuiver) : Finite (Path u v) := by
   have := level_eq_add_length p
   omega
 
-/-- There is no path from `u` to `v` unless `v` is weakly north-east of `u`. -/
+/-- There is no path from {lean}`u` to {lean}`v` unless {lean}`v` is weakly north-east of {lean}`u`.
+-/
 theorem isEmpty_path (h : v.x < u.x ∨ v.y < u.y) : IsEmpty (Path u v) :=
   ⟨fun p ↦ by have := le_of_path p; omega⟩
 
-/-- **Pascal's recursion for lattice paths.** A path to a point `v` other than its start ends
-with an east step from `⟨v.x - 1, v.y⟩` or a north step from `⟨v.x, v.y - 1⟩`. -/
+/-- *Pascal's recursion for lattice paths.* A path to a point {lean}`v` other than its start ends
+with an east step from {lean}`(⟨v.x - 1, v.y⟩ : LatticeQuiver)` or a north step from
+{lean}`(⟨v.x, v.y - 1⟩ : LatticeQuiver)`. -/
 theorem card_path_eq_add (hne : u ≠ v) :
     Nat.card (Path u v) = Nat.card (Path u ⟨v.x - 1, v.y⟩) + Nat.card (Path u ⟨v.x, v.y - 1⟩) := by
   have he : (⟨v.x - 1, v.y⟩ : LatticeQuiver) ⟶ v := homOfEq (east _) rfl (by ext <;> simp)
@@ -207,8 +217,9 @@ theorem card_path_eq_add (hne : u ≠ v) :
       · exact ⟨.inl q, congrArg q.cons (Subsingleton.elim _ _)⟩
       · exact ⟨.inr q, congrArg q.cons (Subsingleton.elim _ _)⟩
 
-/-- **Lattice paths are counted by binomial coefficients.** If `v` lies `h` steps east and `k`
-steps north of `u`, there are `(h + k).choose h` paths from `u` to `v`. -/
+/-- *Lattice paths are counted by binomial coefficients.* If {lean}`v` lies {lean}`h` steps east and
+{lean}`k` steps north of {lean}`u`, there are {lean}`(h + k).choose h` paths from {lean}`u` to
+{lean}`v`. -/
 theorem card_path (u v : LatticeQuiver) (h k : ℕ) (hx : v.x = u.x + h) (hy : v.y = u.y + k) :
     Nat.card (Path u v) = (h + k).choose h := by
   obtain ⟨n, hn⟩ : ∃ n, h + k = n := ⟨_, rfl⟩
@@ -233,9 +244,9 @@ theorem card_path (u v : LatticeQuiver) (h k : ℕ) (hx : v.x = u.x + h) (hy : v
         show h + 1 + (k + 1) = h + (k + 1) + 1 by omega, Nat.choose_succ_succ,
         show h + 1 + k = h + (k + 1) by omega]
 
-/-- **Lattice paths are counted by `latticePathCount`.** The number of paths from `u` to `v` is
-the number of lattice paths with `v.x - u.x` east and `v.y - u.y` north steps, which is `0` unless
-both step counts are nonnegative. -/
+/-- *Lattice paths are counted by {name}`latticePathCount`.* The number of paths from {lean}`u` to
+{lean}`v` is the number of lattice paths with {lean}`v.x - u.x` east and {lean}`v.y - u.y` north
+steps, which is $`0` unless both step counts are nonnegative. -/
 theorem card_path_eq_latticePathCount (u v : LatticeQuiver) :
     Nat.card (Path u v) = latticePathCount (v.x - u.x) (v.y - u.y) := by
   by_cases h : u.x ≤ v.x ∧ u.y ≤ v.y
@@ -247,16 +258,18 @@ theorem card_path_eq_latticePathCount (u v : LatticeQuiver) :
     · exact (latticePathCount_of_neg_left (by omega) _).symm
     · exact (latticePathCount_of_neg_right _ (by omega)).symm
 
-/-- There is a path from `u` to `v` exactly when `v` is weakly north-east of `u`. -/
+/-- There is a path from {lean}`u` to {lean}`v` exactly when {lean}`v` is weakly north-east of
+{lean}`u`. -/
 @[simp]
 theorem nonempty_path_iff : Nonempty (Path u v) ↔ u.x ≤ v.x ∧ u.y ≤ v.y := by
   refine ⟨fun ⟨p⟩ ↦ le_of_path p, fun h ↦ ?_⟩
   have hc := card_path u v (v.x - u.x).toNat (v.y - u.y).toNat (by omega) (by omega)
   exact (Nat.card_pos_iff.mp (hc ▸ Nat.choose_pos (Nat.le_add_right _ _))).1
 
-/-- **The east-then-north hook.** If `v` is weakly north-east of `u`, some path from `u` to `v`
-has all its vertices on the horizontal segment from `u` to `⟨v.x, u.y⟩` or on the vertical
-segment from `⟨v.x, u.y⟩` to `v`. -/
+/-- *The east-then-north hook.* If {lean}`v` is weakly north-east of {lean}`u`, some path from
+{lean}`u` to {lean}`v` has all its vertices on the horizontal segment from {lean}`u` to
+{lean}`(⟨v.x, u.y⟩ : LatticeQuiver)` or on the vertical segment from
+{lean}`(⟨v.x, u.y⟩ : LatticeQuiver)` to {lean}`v`. -/
 theorem exists_path_hook (hx : u.x ≤ v.x) (hy : u.y ≤ v.y) :
     ∃ p : Path u v, ∀ w ∈ p.vertices,
       w.y = u.y ∧ u.x ≤ w.x ∧ w.x ≤ v.x ∨ w.x = v.x ∧ u.y ≤ w.y ∧ w.y ≤ v.y := by
@@ -283,8 +296,8 @@ end LatticeQuiver
 
 open LatticeQuiver
 
-/-- The north-east lattice path traced by a path `p` of the lattice quiver: its vertex on level `t`
-is the vertex of `p` at position `t - (u.x + u.y)`. -/
+/-- The north-east lattice path traced by a path {lean}`p` of the lattice quiver: its vertex on
+level $`t` is the vertex of {lean}`p` at position $`t - (u_x + u_y)`. -/
 def _root_.Quiver.Path.toLatticePath {u v : LatticeQuiver} (p : Path u v) :
     LatticePath (u.x + u.y) (v.x + v.y) where
   le := by have := level_eq_add_length p; omega
@@ -306,8 +319,8 @@ def _root_.Quiver.Path.toLatticePath {u v : LatticeQuiver} (p : Path u v) :
 
 variable {u v : LatticeQuiver}
 
-/-- The vertex on level `u.x + u.y + k` of the lattice path traced by `p` is the `k`-th vertex
-of `p`. -/
+/-- The vertex on level {lean}`u.x + u.y + k` of the lattice path traced by {lean}`p` is the
+{lean}`k`-th vertex of {lean}`p`. -/
 theorem _root_.Quiver.Path.toLatticePath_vertex (p : Path u v) (k : ℕ)
     (hk : k < p.vertices.length) (t : Set.Icc (u.x + u.y) (v.x + v.y))
     (ht : (t : ℤ) = u.x + u.y + k) :
@@ -315,20 +328,20 @@ theorem _root_.Quiver.Path.toLatticePath_vertex (p : Path u v) (k : ℕ)
   obtain rfl : (t - (u.x + u.y)).toNat = k := by omega
   rfl
 
-/-- Every vertex of the lattice path traced by `p` is a vertex of `p`. -/
+/-- Every vertex of the lattice path traced by {lean}`p` is a vertex of {lean}`p`. -/
 theorem _root_.Quiver.Path.exists_mem_vertices_toLatticePath_vertex (p : Path u v)
     (t : Set.Icc (u.x + u.y) (v.x + v.y)) :
     ∃ w ∈ p.vertices, p.toLatticePath.vertex t = equivProd w :=
   ⟨_, List.getElem_mem (toNat_sub_lt_length_vertices p t),
     p.toLatticePath_vertex _ (toNat_sub_lt_length_vertices p t) t (by have := t.property.1; omega)⟩
 
-/-- The lattice path traced by `p` starts at the start of `p`. -/
+/-- The lattice path traced by {lean}`p` starts at the start of {lean}`p`. -/
 @[simp] theorem _root_.Quiver.Path.toLatticePath_start (p : Path u v) :
     p.toLatticePath.start = equivProd u := by
   rw [← LatticePath.vertex_left _ ⟨le_rfl, p.toLatticePath.le⟩,
     p.toLatticePath_vertex 0 p.length_vertices_pos _ (by simp), Path.getElem_vertices_zero]
 
-/-- The lattice path traced by `p` finishes at the end of `p`. -/
+/-- The lattice path traced by {lean}`p` finishes at the end of {lean}`p`. -/
 @[simp] theorem _root_.Quiver.Path.toLatticePath_finish (p : Path u v) :
     p.toLatticePath.finish = equivProd v := by
   have := level_eq_add_length p
@@ -339,9 +352,9 @@ theorem _root_.Quiver.Path.exists_mem_vertices_toLatticePath_vertex (p : Path u 
 
 namespace LatticeQuiver
 
-/-- **Crossing lattice paths meet.** A path `p` of the lattice quiver that starts weakly
-south-east of the start of a path `q` and finishes weakly north-west of the end of `q` shares a
-vertex with `q`. -/
+/-- *Crossing lattice paths meet.* A path {lean}`p` of the lattice quiver that starts weakly
+south-east of the start of a path {lean}`q` and finishes weakly north-west of the end of {lean}`q`
+shares a vertex with {lean}`q`. -/
 theorem exists_mem_vertices_of_crossing {u' v' : LatticeQuiver} (p : Path u v) (q : Path u' v')
     (hstartX : u'.x ≤ u.x) (hstartY : u.y ≤ u'.y) (hfinishX : v.x ≤ v'.x)
     (hfinishY : v'.y ≤ v.y) : ∃ w ∈ p.vertices, w ∈ q.vertices := by

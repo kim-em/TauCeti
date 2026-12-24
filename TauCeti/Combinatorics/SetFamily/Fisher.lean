@@ -11,27 +11,30 @@ import Mathlib.Algebra.Order.Field.Rat
 import Mathlib.LinearAlgebra.Dimension.Finite
 import TauCeti.Data.Matrix.DotProduct
 import TauCeti.LinearAlgebra.Matrix.Gram.ConstantOffDiagonal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fisher’s inequality
 
-`Finset.card_le_of_isIntersectingOf_singleton` bounds a family with constant
+{forward}`Finset.card_le_of_isIntersectingOf_singleton` bounds a family with constant
 pairwise intersection size by the size of its ground type, provided every member is nonempty.
-The incidence-vector proof uses `Matrix.indicator_one_dotProduct_indicator_one` and
-`TauCeti.linearIndependent_of_dotProduct_self_eq_add_of_dotProduct_eq`.
+The incidence-vector proof uses {name}`Matrix.indicator_one_dotProduct_indicator_one` and
+{name}`TauCeti.linearIndependent_of_dotProduct_self_eq_add_of_dotProduct_eq`.
 The nonuniform extension is due to Majumdar (1953) and Isbell (1959).
 
 ## References
 
-* J. Matoušek, *Thirty-three Miniatures*, Miniature 4, p. 9.
+* J. Matoušek, _Thirty-three Miniatures_, Miniature 4, p. 9.
 -/
 
 public section
 
 namespace Finset
 
-/-- **Nonuniform Fisher’s inequality.** If the members of `F` are nonempty and every
-two distinct members intersect in exactly `t` elements, then `#F` is at most the
+/-- *Nonuniform Fisher’s inequality.* If the members of {lean}`F` are nonempty and every
+two distinct members intersect in exactly {lean}`t` elements, then {lean}`#F` is at most the
 cardinality of the ground type. -/
 theorem card_le_of_isIntersectingOf_singleton {α : Type*} [Fintype α] [DecidableEq α]
     (F : Finset (Finset α)) {t : ℕ} (hne : ∅ ∉ F)

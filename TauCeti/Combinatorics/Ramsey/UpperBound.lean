@@ -8,40 +8,43 @@ module
 public import TauCeti.Combinatorics.Ramsey.Basic
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Combinatorics.SimpleGraph.DegreeSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Upper bounds for Ramsey numbers
 
-For a finite type of colours `K` and a demand `f : K → ℕ` satisfying `∀ k, 2 ≤ f k`, write
-`f - eₖ` for the demand obtained by replacing `f k` by `f k - 1`. The multicolour recurrence bounds
-`ramseyNumber f` using the numbers for all these lowered demands. It follows by applying the
-neighbourhood form of the recurrence in `TauCeti.Combinatorics.Ramsey.Basic` at the Ramsey numbers
-themselves.
+For a finite type of colours $`K` and a demand $`f : K \to \mathbb{N}` satisfying
+$`\forall k, 2 \le f(k)`, write $`f - e_k` for the demand obtained by replacing $`f(k)` by
+$`f(k) - 1`. The multicolour recurrence bounds {forward_lean (ns := TauCeti)}`ramseyNumber f` using
+the numbers for all these lowered demands. It follows by applying the neighbourhood form of the
+recurrence in {module}`TauCeti.Combinatorics.Ramsey.Basic` at the Ramsey numbers themselves.
 
-For two colours, the recurrence says
-`R(s + 2, t + 2) ≤ R(s + 1, t + 2) + R(s + 2, t + 1)` and induction gives the explicit binomial
-bound `R(s + 1, t + 1) ≤ (s + t).choose s`. More generally, for finitely many colours and lowered
-bounds `n k` satisfying `RamseyProp (f - eₖ) (n k)`, if the order `1 + ∑ k, (n k - 1)` is odd and
-some `n k₀` is even, then a counterexample on `1 + ∑ k, (n k - 1)` vertices would make every degree
-in colour `k₀` odd, contradicting `SimpleGraph.even_card_odd_degree_vertices`. For two colours this
-gives a strict improvement when both smaller Ramsey numbers are even.
+For two colours, the recurrence says $`R(s + 2, t + 2) \le R(s + 1, t + 2) + R(s + 2, t + 1)` and
+induction gives the explicit binomial bound $`R(s + 1, t + 1) \le \binom{s + t}{s}`. More generally,
+for finitely many colours and lowered bounds $`n(k)` satisfying
+$`\operatorname{RamseyProp}(f - e_k, n(k))`, if the order $`1 + \sum_k (n(k) - 1)` is odd and some
+$`n k_0` is even, then a counterexample on $`1 + \sum_k (n(k) - 1)` vertices would make every degree
+in colour $`k_0` odd, contradicting {name}`SimpleGraph.even_card_odd_degree_vertices`. For two
+colours this gives a strict improvement when both smaller Ramsey numbers are even.
 
 ## Main results
 
-* `TauCeti.ramseyNumber_add_card_le`: the multicolour recurrence for finitely many colours.
-* `TauCeti.ramseyNumber_fin_two_le_add`: its hypothesis-free two-colour specialization.
-* `TauCeti.ramseyNumber_fin_two_le_choose`: the binomial upper bound for two colours.
-* `TauCeti.ramseyProp_one_add_sum_of_even_of_odd`: the parity refinement for any finite type of
-  colours.
-* `TauCeti.ramseyNumber_fin_two_lt_add_of_even_of_even`: the strict two-colour recurrence for even
-  lower terms.
+* {forward}`TauCeti.ramseyNumber_add_card_le`: the multicolour recurrence for finitely many colours.
+* {forward}`TauCeti.ramseyNumber_fin_two_le_add`: its hypothesis-free two-colour specialization.
+* {forward}`TauCeti.ramseyNumber_fin_two_le_choose`: the binomial upper bound for two colours.
+* {forward}`TauCeti.ramseyProp_one_add_sum_of_even_of_odd`: the parity refinement for any finite
+  type of colours.
+* {forward}`TauCeti.ramseyNumber_fin_two_lt_add_of_even_of_even`: the strict two-colour recurrence
+  for even lower terms.
 
 ## References
 
-* R. E. Greenwood and A. M. Gleason, *Combinatorial relations and chromatic graphs*, Canadian
+* R. E. Greenwood and A. M. Gleason, _Combinatorial relations and chromatic graphs_, Canadian
   Journal of Mathematics 7 (1955), 1–7: Theorem 2 (two-colour recurrence), Corollary 1 (binomial
   bound), and Theorem 3 (parity refinement).
-* S. P. Radziszowski, *Small Ramsey numbers*, Electronic Journal of Combinatorics, Dynamic Survey
+* S. P. Radziszowski, _Small Ramsey numbers_, Electronic Journal of Combinatorics, Dynamic Survey
   DS1, §6.1(a): the general multicolour recurrence, which is implicit in Greenwood–Gleason.
 -/
 
@@ -52,7 +55,7 @@ open Finset SimpleGraph
 namespace TauCeti
 
 /-- The multicolour Ramsey-number recurrence for finitely many colours: if every demand is at
-least two, then `ramseyNumber f + Fintype.card K` is at most two plus the sum of the Ramsey
+least two, then {lean}`ramseyNumber f + Fintype.card K` is at most two plus the sum of the Ramsey
 numbers obtained by lowering each demand in turn. -/
 theorem ramseyNumber_add_card_le {K : Type*} [Fintype K] [DecidableEq K]
     (f : K → ℕ) (hf : ∀ k, 2 ≤ f k) :
@@ -87,7 +90,7 @@ private theorem ramseyNumber_update_fin_two (s t : ℕ) :
      simp)
 
 /-- The two-colour recurrence
-`R(s + 2, t + 2) ≤ R(s + 1, t + 2) + R(s + 2, t + 1)`. -/
+$`R(s + 2, t + 2) \le R(s + 1, t + 2) + R(s + 2, t + 1)`. -/
 theorem ramseyNumber_fin_two_le_add (s t : ℕ) :
     ramseyNumber ![s + 2, t + 2] ≤
       ramseyNumber ![s + 1, t + 2] + ramseyNumber ![s + 2, t + 1] := by
@@ -97,7 +100,7 @@ theorem ramseyNumber_fin_two_le_add (s t : ℕ) :
   simp only [Fintype.card_fin, Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one] at h
   omega
 
-/-- The binomial upper bound `R(s + 1, t + 1) ≤ (s + t).choose s` for two colours. -/
+/-- The binomial upper bound $`R(s + 1, t + 1) \le \binom{s + t}{s}` for two colours. -/
 theorem ramseyNumber_fin_two_le_choose (s t : ℕ) :
     ramseyNumber ![s + 1, t + 1] ≤ (s + t).choose s := by
   induction s generalizing t with
@@ -124,9 +127,9 @@ theorem ramseyNumber_fin_two_le_choose (s t : ℕ) :
               congr 2
               omega
 
-/-- Suppose the lowered Ramsey property holds on `n k` vertices for each colour `k`. If
-`1 + ∑ k, (n k - 1)` is odd and `n k₀` is even, then the original Ramsey property holds on
-`1 + ∑ k, (n k - 1)` vertices. -/
+/-- Suppose the lowered Ramsey property holds on $`n(k)` vertices for each colour $`k`. If
+{lean}`1 + ∑ k, (n k - 1)` is odd and {lean}`n k₀` is even, then the original Ramsey property holds
+on {lean}`1 + ∑ k, (n k - 1)` vertices. -/
 theorem ramseyProp_one_add_sum_of_even_of_odd {K : Type*} [Fintype K] [DecidableEq K]
     {f n : K → ℕ} (h : ∀ k, RamseyProp (Function.update f k (f k - 1)) (n k)) {k₀ : K}
     (hk₀ : Even (n k₀)) (hodd : Odd (1 + ∑ k, (n k - 1))) :
@@ -157,7 +160,7 @@ theorem ramseyProp_one_add_sum_of_even_of_odd {K : Type*} [Fintype K] [Decidable
     simpa [hdegodd] using (C.labelGraph k₀).even_card_odd_degree_vertices
   exact (Nat.not_even_iff_odd.2 hodd) heven
 
-/-- If `R(s + 1, t + 2)` and `R(s + 2, t + 1)` are even, then `R(s + 2, t + 2)` is strictly
+/-- If $`R(s + 1, t + 2)` and $`R(s + 2, t + 1)` are even, then $`R(s + 2, t + 2)` is strictly
 less than their sum. -/
 theorem ramseyNumber_fin_two_lt_add_of_even_of_even (s t : ℕ)
     (hs : Even (ramseyNumber ![s + 1, t + 2]))

@@ -8,67 +8,79 @@ module
 public import Mathlib.Order.Prod.Lex.Basic
 public import TauCeti.Combinatorics.NoncrossingPartition.Comap
 public import TauCeti.Combinatorics.NoncrossingPartition.Kreweras
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Noncrossing partitions of interlaced positions
 
-Let `s = {a₁ < ⋯ < aₙ}` be a finite set of positions in a linear order. The Kreweras complement
-lives on the *interlaced positions* `a₁ < ā₁ < a₂ < ā₂ < ⋯ < aₙ < āₙ`, where the bar `āᵢ` sits
-just after `aᵢ`. We realise them as the pairs `(x, false)` and `(x, true)` for `x ∈ s`, ordered
-lexicographically in `α ×ₗ Bool`, so that the bar after `x` is labelled by `x` as in
-`Finpartition.kreweras`.
+Let $`s = \{a_1 < \cdots < a_n\}` be a finite set of positions in a linear order. The Kreweras
+complement lives on the _interlaced positions_
+$`a_1 < \bar{a}_1 < a_2 < \bar{a}_2 < \cdots < a_n < \bar{a}_n`, where the bar {forward_lean}`āᵢ`
+sits just after $`a_i`. We realise them as the pairs {forward_lean}`(x, false)` and
+{forward_lean}`(x, true)` for $`x \in s`, ordered lexicographically in {forward_lean}`α ×ₗ Bool`, so
+that the bar after $`x` is labelled by $`x` as in {name}`Finpartition.kreweras`.
 
-A partition `P` of the positions and a partition `Q` of the bars together give a partition
-`P.interlace Q` of the interlaced positions, with the parts of `P` on the positions and the parts of
-`Q` on the bars. It is noncrossing exactly when `P` and `Q` are noncrossing and `Q` refines the
-Kreweras complement of `P` (`Finpartition.isNoncrossing_interlace_iff`). Every partition of the
-interlaced positions none of whose parts meets both positions and bars is of this form
-(`Finpartition.exists_eq_interlace`), and `P`, `Q` are determined by it
-(`Finpartition.interlace_inj`).
+A partition $`P` of the positions and a partition $`Q` of the bars together give a partition
+{forward}`Finpartition.interlace` of $`P` and $`Q` of the interlaced positions, with the parts of
+$`P` on the positions and the parts of $`Q` on the bars. It is noncrossing exactly when $`P` and
+$`Q` are noncrossing and $`Q` refines the Kreweras complement of $`P`
+({forward}`Finpartition.isNoncrossing_interlace_iff`). Every partition of the interlaced positions
+none of whose parts meets both positions and bars is of this form
+({forward}`Finpartition.exists_eq_interlace`), and $`P`, $`Q` are determined by it
+({forward}`Finpartition.interlace_inj`).
 
 These partitions index the moment–cumulant expansion of the alternating products
-`a₁b₁a₂b₂⋯aₙbₙ` of two free families: the noncrossing partitions of the interlaced word that do not
-mix the two families are exactly the pairs of a noncrossing partition `π` of the `a`-letters and a
-noncrossing partition of the `b`-letters below the Kreweras complement of `π`.
+$`a_1b_1a_2b_2\cdots a_nb_n` of two free families: the noncrossing partitions of the interlaced word
+that do not mix the two families are exactly the pairs of a noncrossing partition $`\pi` of the
+$`a`-letters and a noncrossing partition of the $`b`-letters below the Kreweras complement of
+$`\pi`.
 
-For the free cumulants of these products, one also groups each position with the bar after it.
-For noncrossing `P` and `Q ≤ K(P)`, the join of `P.interlace Q` with the partition
-`interlacePairs s` into the pairs `{(x, false), (x, true)}` in the lattice of noncrossing partitions
-of the interlaced positions is the partition into one part exactly when `Q = K(P)`
-(`TauCeti.NoncrossingPartition.sup_interlacePairs_eq_top_iff`). If `Q = K(P)`, an interval part of
-a coarser noncrossing partition other than the one-part partition would give a nonempty interval of
-`s` other than `s` itself that is a union of parts of both `P` and `K(P)`, and there is no such
-interval (`Finpartition.exists_mem_part_kreweras_notMem`). If `Q < K(P)`, a part of `K(P)` split by
-`Q` yields an interval `(c, c']` that is a union of parts of both `P` and `Q`
-(`Finpartition.exists_lt_forall_mem_Ioc_of_lt_kreweras`), and splitting off its interlaced
-positions gives a coarser noncrossing partition with two parts.
+For the free cumulants of these products, one also groups each position with the bar after it. For
+noncrossing $`P` and $`Q \le K(P)`, the join of {forward}`Finpartition.interlace` of $`P` and $`Q`
+with the partition {forward}`TauCeti.NoncrossingPartition.interlacePairs` of $`s` into the pairs
+$`\{(x, \mathrm{false}), (x, \mathrm{true})\}` in the lattice of noncrossing partitions of the
+interlaced positions is the partition into one part exactly when $`Q = K(P)`
+({forward}`TauCeti.NoncrossingPartition.sup_interlacePairs_eq_top_iff`). If $`Q = K(P)`, an interval
+part of a coarser noncrossing partition other than the one-part partition would give a nonempty
+interval of $`s` other than $`s` itself that is a union of parts of both $`P` and $`K(P)`, and there
+is no such interval ({name}`Finpartition.exists_mem_part_kreweras_notMem`). If $`Q < K(P)`, a part
+of $`K(P)` split by $`Q` yields an interval $`(c, c']` that is a union of parts of both $`P` and
+$`Q` ({name}`Finpartition.exists_lt_forall_mem_Ioc_of_lt_kreweras`), and splitting off its
+interlaced positions gives a coarser noncrossing partition with two parts.
 
 ## Main definitions
 
-* `Finset.interlace s` — the interlaced positions of `s`, a finite subset of `α ×ₗ Bool`.
-* `Finpartition.interlace P Q` — the partition of the interlaced positions of `s` with the parts of
-  `P` on the positions and the parts of `Q` on the bars.
-* `TauCeti.NoncrossingPartition.interlacePairs s` — the partition of the interlaced positions of `s`
-  into the pairs `{(x, false), (x, true)}`.
+* {forward_lean}`Finset.interlace s` — the interlaced positions of $`s`, a finite subset of
+  {forward_lean}`α ×ₗ Bool`.
+* {forward}`Finpartition.interlace` of $`P` and $`Q` — the partition of the interlaced positions of
+  $`s` with the parts of $`P` on the positions and the parts of $`Q` on the bars.
+* {forward}`TauCeti.NoncrossingPartition.interlacePairs` of $`s` — the partition of the interlaced
+  positions of $`s` into the pairs $`\{(x, \mathrm{false}), (x, \mathrm{true})\}`.
 
 ## Main results
 
-* `Finpartition.part_interlace_false`, `Finpartition.part_interlace_true` — the parts of
-  `P.interlace Q` are the parts of `P` placed on the positions and the parts of `Q` placed on the
-  bars.
-* `Finpartition.prod_parts_interlace` — a product over the parts of `P.interlace Q` splits as a
-  product over the parts of `P` and a product over the parts of `Q`.
-* `Finpartition.interlace_inj` and `Finpartition.exists_eq_interlace` — interlacing is injective,
-  and its image consists of the partitions none of whose parts meets both positions and bars.
-* `Finpartition.isNoncrossing_interlace_iff` — `P.interlace Q` is noncrossing exactly when `P` and
-  `Q` are noncrossing and `Q ≤ P.kreweras`.
-* `TauCeti.NoncrossingPartition.sup_interlacePairs_eq_top_iff` — for noncrossing `P` and `Q ≤ K(P)`,
-  the join of `P.interlace Q` with the pairs `{(x, false), (x, true)}` is the partition into one
-  part exactly when `Q = K(P)`.
+* {forward}`Finpartition.part_interlace_false`, {forward}`Finpartition.part_interlace_true` — the
+  parts of {forward}`Finpartition.interlace` of $`P` and $`Q` are the parts of $`P` placed on the
+  positions and the parts of $`Q` placed on the bars.
+* {forward}`Finpartition.prod_parts_interlace` — a product over the parts of
+  {forward}`Finpartition.interlace` of $`P` and $`Q` splits as a product over the parts of $`P` and
+  a product over the parts of $`Q`.
+* {forward}`Finpartition.interlace_inj` and {forward}`Finpartition.exists_eq_interlace` —
+  interlacing is injective, and its image consists of the partitions none of whose parts meets both
+  positions and bars.
+* {forward}`Finpartition.isNoncrossing_interlace_iff` — {forward}`Finpartition.interlace` of $`P`
+  and $`Q` is noncrossing exactly when $`P` and $`Q` are noncrossing and $`Q \le`
+  {name}`Finpartition.kreweras` of $`P`.
+* {forward}`TauCeti.NoncrossingPartition.sup_interlacePairs_eq_top_iff` — for noncrossing $`P` and
+  $`Q \le K(P)`, the join of {forward}`Finpartition.interlace` of $`P` and $`Q` with the pairs
+  $`\{(x, \mathrm{false}), (x, \mathrm{true})\}` is the partition into one part exactly when
+  $`Q = K(P)`.
 
 ## References
 
-* A. Nica, R. Speicher, *Lectures on the Combinatorics of Free Probability*, Lecture 9 (the
+* A. Nica, R. Speicher, _Lectures on the Combinatorics of Free Probability_, Lecture 9 (the
   complementation map) and Lecture 14.
 -/
 
@@ -80,26 +92,28 @@ namespace Finset
 
 variable {α : Type*}
 
-/-- The *interlaced positions* of a finite set `s`: the pairs `(x, b)` with `x ∈ s` and `b : Bool`,
-ordered lexicographically. The pair `(x, false)` stands for the position `x` and `(x, true)` for the
-bar just after it, so that for `s = {a₁ < ⋯ < aₙ}` the interlaced positions are
-`a₁ < ā₁ < a₂ < ā₂ < ⋯ < aₙ < āₙ`. -/
+/-- The _interlaced positions_ of a finite set {lean}`s`: the pairs $`(x, b)` with $`x \in s` and
+$`b` in {name}`Bool`, ordered lexicographically. The pair {forward_lean}`(x, false)` stands for the
+position $`x` and {forward_lean}`(x, true)` for the bar just after it, so that for
+$`s = \{a_1 < \cdots < a_n\}` the interlaced positions are
+$`a_1 < \bar{a}_1 < a_2 < \bar{a}_2 < \cdots < a_n < \bar{a}_n`. -/
 def interlace (s : Finset α) : Finset (α ×ₗ Bool) :=
   (s ×ˢ univ).map toLex.toEmbedding
 
-/-- A pair lies in the interlaced positions of `s` exactly when its first coordinate lies in `s`. -/
+/-- A pair lies in the interlaced positions of {lean}`s` exactly when its first coordinate lies in
+{lean}`s`. -/
 @[simp]
 theorem mem_interlace {s : Finset α} {p : α ×ₗ Bool} : p ∈ s.interlace ↔ (ofLex p).1 ∈ s := by
   simp [interlace, mem_map_equiv]
 
-/-- The position `(x, false)` and the bar `(x, true)` are interlaced positions of `s` exactly when
-`x ∈ s`. -/
+/-- The position {lean}`(x, false)` and the bar {lean}`(x, true)` are interlaced positions of
+{lean}`s` exactly when $`x \in s`. -/
 theorem toLex_mem_interlace {s : Finset α} {x : α} {b : Bool} :
     toLex (x, b) ∈ s.interlace ↔ x ∈ s :=
   mem_interlace
 
-/-- The interlaced positions of `s` over a position `x ∈ s` are the position `(x, false)` and the
-bar `(x, true)`. -/
+/-- The interlaced positions of {lean}`s` over a position $`x \in s` are the position
+{lean}`(x, false)` and the bar {lean}`(x, true)`. -/
 theorem filter_interlace_fst_eq [DecidableEq α] {s : Finset α} {x : α} (hx : x ∈ s) :
     {p ∈ s.interlace | (ofLex p).1 = x} = {toLex (x, false), toLex (x, true)} := by
   ext p
@@ -107,7 +121,8 @@ theorem filter_interlace_fst_eq [DecidableEq α] {s : Finset α} {x : α} (hx : 
   simp only [mem_filter, mem_interlace, ofLex_toLex, mem_insert, mem_singleton]
   cases c <;> simp +contextual [hx]
 
-/-- The first coordinates of the interlaced positions of `s` are the positions of `s`. -/
+/-- The first coordinates of the interlaced positions of {lean}`s` are the positions of {lean}`s`.
+-/
 @[simp]
 theorem image_interlace_fst [DecidableEq α] {s : Finset α} :
     s.interlace.image (fun p => (ofLex p).1) = s := by
@@ -124,15 +139,18 @@ section Interlace
 variable {α : Type*} [DecidableEq α] {s : Finset α} {P Q P' Q' : Finpartition s}
 
 omit [DecidableEq α] in
-/-- Placing a position on the positions (`b = false`) or on the bars (`b = true`) is injective. -/
+/-- Placing a position on the positions ({lean}`b = false`) or on the bars ({lean}`b = true`) is
+injective. -/
 private theorem toLex_mk_injective (b : Bool) : Function.Injective fun x : α => toLex (x, b) :=
   toLex.injective.comp (Prod.mk_left_injective b)
 
-/-- The partition of the positions placed on the sheet `b`: `P` on the positions, `Q` on the bars.
+/-- The partition of the positions placed on the sheet {lean}`b`: {lean}`P` on the positions,
+{lean}`Q` on the bars.
 -/
 private abbrev sheet (P Q : Finpartition s) (b : Bool) : Finpartition s := bif b then Q else P
 
-/-- The parts of `P` placed on the positions together with the parts of `Q` placed on the bars. -/
+/-- The parts of {lean}`P` placed on the positions together with the parts of {lean}`Q` placed on
+the bars. -/
 private def interlaceParts (P Q : Finpartition s) : Finset (Finset (α ×ₗ Bool)) :=
   P.parts.image (image fun x => toLex (x, false)) ∪ Q.parts.image (image fun x => toLex (x, true))
 
@@ -146,8 +164,8 @@ private theorem mem_interlaceParts {C : Finset (α ×ₗ Bool)} :
   · rintro ⟨_ | _, h⟩
     exacts [Or.inl h, Or.inr h]
 
-/-- The part of the sheet `b` through a position `x` of `s`, placed on that sheet, is the unique
-member of `interlaceParts P Q` containing `(x, b)`. -/
+/-- The part of the sheet {lean}`b` through a position {lean}`x` of {lean}`s`, placed on that sheet,
+is the unique member of {lean}`interlaceParts P Q` containing $`(x, b)`. -/
 private theorem existsUnique_mem_interlaceParts {x : α} (hx : x ∈ s) (b : Bool) :
     ∃! C ∈ interlaceParts P Q, toLex (x, b) ∈ C := by
   refine ⟨((sheet P Q b).part x).image fun y => toLex (y, b),
@@ -159,9 +177,10 @@ private theorem existsUnique_mem_interlaceParts {x : α} (hx : x ∈ s) (b : Boo
   obtain ⟨rfl, rfl⟩ := Prod.mk.inj (toLex.injective hyx)
   rw [part_eq_of_mem _ hB hy]
 
-/-- The *interlaced partition* of two partitions `P` and `Q` of `s`: the partition of the interlaced
-positions of `s` whose parts are the parts of `P` placed on the positions `(x, false)` and the parts
-of `Q` placed on the bars `(x, true)`. -/
+/-- The _interlaced partition_ of two partitions {lean}`P` and {lean}`Q` of {lean}`s`: the partition
+of the interlaced positions of {lean}`s` whose parts are the parts of {lean}`P` placed on the
+positions {forward_lean}`(x, false)` and the parts of {lean}`Q` placed on the bars
+{forward_lean}`(x, true)`. -/
 def interlace (P Q : Finpartition s) : Finpartition s.interlace :=
   ofExistsUnique (interlaceParts P Q)
     (fun C hC => by
@@ -176,8 +195,8 @@ def interlace (P Q : Finpartition s) : Finpartition s.interlace :=
       obtain ⟨b, B, hB, hBe⟩ := mem_interlaceParts.1 h
       exact (sheet P Q b).ne_empty hB (image_eq_empty.1 hBe))
 
-/-- The parts of `P.interlace Q` are the parts of `P` placed on the positions and the parts of `Q`
-placed on the bars. -/
+/-- The parts of {lean}`P.interlace Q` are the parts of {lean}`P` placed on the positions and the
+parts of {lean}`Q` placed on the bars. -/
 theorem parts_interlace (P Q : Finpartition s) :
     (P.interlace Q).parts =
       P.parts.image (image fun x => toLex (x, false)) ∪
@@ -189,22 +208,22 @@ private theorem part_interlace {x : α} (hx : x ∈ s) (b : Bool) :
   part_eq_of_mem _ (mem_interlaceParts.2 ⟨b, _, (sheet P Q b).part_mem.2 hx, rfl⟩)
     (mem_image_of_mem _ ((sheet P Q b).mem_part_self.2 hx))
 
-/-- The part of `P.interlace Q` through the position `x` is the part of `P` through `x`, placed on
-the positions. -/
+/-- The part of {lean}`P.interlace Q` through the position {lean}`x` is the part of {lean}`P`
+through {lean}`x`, placed on the positions. -/
 @[simp]
 theorem part_interlace_false {x : α} (hx : x ∈ s) :
     (P.interlace Q).part (toLex (x, false)) = (P.part x).image fun y => toLex (y, false) :=
   part_interlace hx false
 
-/-- The part of `P.interlace Q` through the bar after `x` is the part of `Q` through `x`, placed on
-the bars. -/
+/-- The part of {lean}`P.interlace Q` through the bar after {lean}`x` is the part of {lean}`Q`
+through {lean}`x`, placed on the bars. -/
 @[simp]
 theorem part_interlace_true {x : α} (hx : x ∈ s) :
     (P.interlace Q).part (toLex (x, true)) = (Q.part x).image fun y => toLex (y, true) :=
   part_interlace hx true
 
-/-- Two interlaced positions lie in a common part of `P.interlace Q` exactly when they lie on the
-same sheet and their labels lie in a common part of the partition of that sheet. -/
+/-- Two interlaced positions lie in a common part of {lean}`P.interlace Q` exactly when they lie on
+the same sheet and their labels lie in a common part of the partition of that sheet. -/
 private theorem mem_part_interlace_iff {x y : α} (hx : x ∈ s) {b c : Bool} :
     toLex (y, c) ∈ (P.interlace Q).part (toLex (x, b)) ↔ c = b ∧ y ∈ (sheet P Q b).part x := by
   rw [part_interlace hx, mem_image]
@@ -215,8 +234,8 @@ private theorem mem_part_interlace_iff {x y : α} (hx : x ∈ s) {b c : Bool} :
   · rintro ⟨rfl, hy⟩
     exact ⟨y, hy, rfl⟩
 
-/-- A product over the parts of `P.interlace Q` is the product over the parts of `P`, placed on the
-positions, times the product over the parts of `Q`, placed on the bars. -/
+/-- A product over the parts of {lean}`P.interlace Q` is the product over the parts of {lean}`P`,
+placed on the positions, times the product over the parts of {lean}`Q`, placed on the bars. -/
 theorem prod_parts_interlace {M : Type*} [CommMonoid M] (P Q : Finpartition s)
     (g : Finset (α ×ₗ Bool) → M) :
     ∏ C ∈ (P.interlace Q).parts, g C =
@@ -232,7 +251,7 @@ theorem prod_parts_interlace {M : Type*} [CommMonoid M] (P Q : Finpartition s)
   obtain ⟨y, -, hyx⟩ := mem_image.1 (hBB' ▸ mem_image_of_mem (fun x => toLex (x, false)) hx)
   exact Bool.noConfusion (Prod.mk.inj (toLex.injective hyx)).2
 
-/-- Interlacing is injective: `P.interlace Q` determines `P` and `Q`. -/
+/-- Interlacing is injective: {lean}`P.interlace Q` determines {lean}`P` and {lean}`Q`. -/
 @[simp]
 theorem interlace_inj : P.interlace Q = P'.interlace Q' ↔ P = P' ∧ Q = Q' := by
   refine ⟨fun h => ?_, fun ⟨hP, hQ⟩ => hP ▸ hQ ▸ rfl⟩
@@ -242,8 +261,8 @@ theorem interlace_inj : P.interlace Q = P'.interlace Q' ↔ P = P' ∧ Q = Q' :=
     exact (image_injective (toLex_mk_injective b) this).symm
   exact ⟨key false, key true⟩
 
-/-- A partition of the interlaced positions of `s` none of whose parts meets both the positions and
-the bars is the interlaced partition of two partitions of `s`. -/
+/-- A partition of the interlaced positions of {lean}`s` none of whose parts meets both the
+positions and the bars is the interlaced partition of two partitions of {lean}`s`. -/
 theorem exists_eq_interlace {σ : Finpartition s.interlace}
     (h : ∀ p ∈ s.interlace, ∀ q ∈ σ.part p, (ofLex q).2 = (ofLex p).2) :
     ∃ P Q : Finpartition s, σ = P.interlace Q := by
@@ -282,7 +301,7 @@ private theorem toLex_mk_strictMono (b : Bool) : StrictMono fun x : α => toLex 
   fun _ _ h => Prod.Lex.toLex_lt_toLex.2 (Or.inl h)
 
 /-- Two positions in a common part of the partition of a sheet give the same part of
-`P.interlace Q` when placed on that sheet. -/
+{lean}`P.interlace Q` when placed on that sheet. -/
 private theorem part_interlace_eq_part_interlace {x y : α} (hx : x ∈ s) {b : Bool}
     (hy : y ∈ (sheet P Q b).part x) :
     (P.interlace Q).part (toLex (x, b)) = (P.interlace Q).part (toLex (y, b)) := by
@@ -290,7 +309,7 @@ private theorem part_interlace_eq_part_interlace {x y : α} (hx : x ∈ s) {b : 
   rw [part_interlace hx, part_interlace hys,
     ((sheet P Q b).mem_part_iff_part_eq_part hys hx).1 hy]
 
-/-- A position and a bar never lie in a common part of `P.interlace Q`. -/
+/-- A position and a bar never lie in a common part of {lean}`P.interlace Q`. -/
 private theorem part_interlace_false_ne_true {a x : α} (ha : a ∈ s) (hx : x ∈ s) :
     (P.interlace Q).part (toLex (a, false)) ≠ (P.interlace Q).part (toLex (x, true)) := by
   intro he
@@ -299,7 +318,7 @@ private theorem part_interlace_false_ne_true {a x : α} (ha : a ∈ s) (hx : x �
   rw [← he, mem_part_interlace_iff ha] at hxx
   exact Bool.noConfusion hxx.1
 
-/-- If `P.interlace Q` is noncrossing, then so is the partition of each sheet. -/
+/-- If {lean}`P.interlace Q` is noncrossing, then so is the partition of each sheet. -/
 private theorem isNoncrossing_sheet_of_isNoncrossing_interlace
     (h : (P.interlace Q).IsNoncrossing) (b : Bool) : (sheet P Q b).IsNoncrossing := by
   refine isNoncrossing_iff_part.2 fun x hx y hy z hz w hw hxy hyz hzw => ?_
@@ -310,8 +329,9 @@ private theorem isNoncrossing_sheet_of_isNoncrossing_interlace
   rw [part_interlace hx, part_interlace hy] at this
   exact image_injective (toLex_mk_injective b) this
 
-/-- If `P.interlace Q` is noncrossing, then `Q` refines the Kreweras complement of `P`: a part of
-`Q` crossing a part of `P` would make `P.interlace Q` cross. -/
+/-- If {lean}`P.interlace Q` is noncrossing, then {lean}`Q` refines the Kreweras complement of
+{lean}`P`: a part of {lean}`Q` crossing a part of {lean}`P` would make {lean}`P.interlace Q` cross.
+-/
 private theorem le_kreweras_of_isNoncrossing_interlace (h : (P.interlace Q).IsNoncrossing) :
     Q ≤ P.kreweras := by
   refine le_kreweras_iff.2 fun x y hy a b hb => ?_
@@ -332,9 +352,10 @@ private theorem le_kreweras_of_isNoncrossing_interlace (h : (P.interlace Q).IsNo
       (Prod.Lex.toLex_lt_toLex.2 (by simp [lt_or_eq_of_le h₂]))
       (Prod.Lex.toLex_lt_toLex.2 (Or.inl h₃))).symm
 
-/-- If `P` and `Q` are noncrossing and `Q ≤ P.kreweras`, then `P.interlace Q` is noncrossing: two
-crossing parts would lie on the same sheet, where `P` and `Q` are noncrossing, or on different
-sheets, where `Q ≤ P.kreweras` rules the crossing out. -/
+/-- If {lean}`P` and {lean}`Q` are noncrossing and {lean}`Q ≤ P.kreweras`, then
+{lean}`P.interlace Q` is noncrossing: two crossing parts would lie on the same sheet, where
+{lean}`P` and {lean}`Q` are noncrossing, or on different sheets, where {lean}`Q ≤ P.kreweras` rules
+the crossing out. -/
 private theorem isNoncrossing_interlace_of_le_kreweras (hP : P.IsNoncrossing)
     (hQ : Q.IsNoncrossing) (hK : Q ≤ P.kreweras) : (P.interlace Q).IsNoncrossing := by
   have hsheet (b : Bool) : (sheet P Q b).IsNoncrossing := by cases b <;> assumption
@@ -362,9 +383,9 @@ private theorem isNoncrossing_interlace_of_le_kreweras (hP : P.IsNoncrossing)
   · exact absurd ⟨hpq, hqr, hrw⟩ (hK' y u hu x z hz).1
   · rw [(hsheet false).part_eq_part hx hy hxz hyu hpq hqr hrw]
 
-/-- The interlaced partition `P.interlace Q` is noncrossing exactly when `P` and `Q` are
-noncrossing and no part of `Q` crosses a part of `P` in the interlaced order, that is, when `Q`
-refines the Kreweras complement of `P`. -/
+/-- The interlaced partition {lean}`P.interlace Q` is noncrossing exactly when {lean}`P` and
+{lean}`Q` are noncrossing and no part of {lean}`Q` crosses a part of {lean}`P` in the interlaced
+order, that is, when {lean}`Q` refines the Kreweras complement of {lean}`P`. -/
 theorem isNoncrossing_interlace_iff :
     (P.interlace Q).IsNoncrossing ↔ P.IsNoncrossing ∧ Q.IsNoncrossing ∧ Q ≤ P.kreweras :=
   ⟨fun h => ⟨isNoncrossing_sheet_of_isNoncrossing_interlace h false,
@@ -382,19 +403,21 @@ variable {α : Type*} [LinearOrder α] {s : Finset α}
 
 open Finpartition
 
-/-- The partition of the interlaced positions of `s` into the pairs `{(x, false), (x, true)}` of a
-position and the bar after it: the fibres of the first coordinate. -/
+/-- The partition of the interlaced positions of {lean}`s` into the pairs
+$`\{(x, \mathrm{false}), (x, \mathrm{true})\}` of a position and the bar after it: the fibres of the
+first coordinate. -/
 def interlacePairs (s : Finset α) : NoncrossingPartition s.interlace :=
   comap (s := s.interlace) (f := fun p => (ofLex p).1) (Prod.Lex.monotone_fst_ofLex.monotoneOn _) ⊥
 
-/-- `interlacePairs s` is the pullback of the finest partition of `s` along the first coordinate,
-whichever proof of monotonicity is used. -/
+/-- {lean}`interlacePairs s` is the pullback of the finest partition of {lean}`s` along the first
+coordinate, whichever proof of monotonicity is used. -/
 theorem comap_fst_bot_eq_interlacePairs
     (hf : MonotoneOn (fun p : α ×ₗ Bool => (ofLex p).1) s.interlace) :
     comap hf ⊥ = interlacePairs s := by
   rw [interlacePairs]
 
-/-- The part of `interlacePairs s` through `(x, b)` is the pair `{(x, false), (x, true)}`. -/
+/-- The part of {lean}`interlacePairs s` through $`(x, b)` is the pair
+$`\{(x, \mathrm{false}), (x, \mathrm{true})\}`. -/
 @[simp]
 theorem part_interlacePairs {x : α} (hx : x ∈ s) (b : Bool) :
     (interlacePairs s : Finpartition s.interlace).part (toLex (x, b)) =
@@ -403,7 +426,8 @@ theorem part_interlacePairs {x : α} (hx : x ∈ s) (b : Bool) :
     filter_interlace_fst_eq hx]
 
 /-- A noncrossing partition of the interlaced positions coarser than the pairs
-`{(x, false), (x, true)}` joins each position `(x, false)` with the bar `(x, true)`. -/
+$`\{(x, \mathrm{false}), (x, \mathrm{true})\}` joins each position {lean}`(x, false)` with the bar
+{lean}`(x, true)`. -/
 private theorem toLex_mem_part_of_interlacePairs_le {ρ : NoncrossingPartition s.interlace}
     (hρ : interlacePairs s ≤ ρ) {x : α} (hx : x ∈ s) (b c : Bool) :
     toLex (x, c) ∈ ρ.val.part (toLex (x, b)) := by
@@ -411,9 +435,9 @@ private theorem toLex_mem_part_of_interlacePairs_le {ρ : NoncrossingPartition s
   rw [part_interlacePairs hx]
   cases c <;> simp
 
-/-- For `c, c' : α`, splitting the interlaced positions over `(c, c']` off the others is a
+/-- For $`c, c' : \alpha`, splitting the interlaced positions over $`(c, c']` off the others is a
 noncrossing partition: two interlaced positions lie in a common part exactly when their first
-coordinates both lie in `(c, c']` or both lie outside it. -/
+coordinates both lie in $`(c, c']` or both lie outside it. -/
 private theorem exists_forall_toLex_mem_part_iff (c c' : α) :
     ∃ ρ : NoncrossingPartition s.interlace, ∀ x ∈ s, ∀ y ∈ s, ∀ b b' : Bool,
       toLex (y, b') ∈ ρ.val.part (toLex (x, b)) ↔ (c < y ∧ y ≤ c' ↔ c < x ∧ x ≤ c') := by
@@ -435,9 +459,10 @@ private theorem exists_forall_toLex_mem_part_iff (c c' : α) :
       mem_sdiff, hT hy]
     exact ⟨fun h => iff_of_false h.2 hxT, fun h => ⟨toLex_mem_interlace.2 hy, mt h.1 hxT⟩⟩
 
-/-- If `(c, c']` is a union of parts of `P` and of `Q` for positions `c < c'` of `s`, then the join
-of `P.interlace Q` with the pairs `{(x, false), (x, true)}` is not the partition into one part: it
-is finer than the partition splitting off the interlaced positions over `(c, c']`. -/
+/-- If $`(c, c']` is a union of parts of {lean}`P` and of {lean}`Q` for positions $`c < c'` of
+{lean}`s`, then the join of {lean}`P.interlace Q` with the pairs
+$`\{(x, \mathrm{false}), (x, \mathrm{true})\}` is not the partition into one part: it is finer than
+the partition splitting off the interlaced positions over $`(c, c']`. -/
 private theorem sup_interlacePairs_ne_top {P Q : Finpartition s}
     {σ : NoncrossingPartition s.interlace} (hσ : (σ : Finpartition s.interlace) = P.interlace Q)
     {c c' : α} (hc : c ∈ s) (hc' : c' ∈ s) (hcc' : c < c')
@@ -473,10 +498,11 @@ private theorem sup_interlacePairs_ne_top {P Q : Finpartition s}
     exact toLex_mem_interlace.2 hc'
   exact lt_irrefl c (hmem.1 ⟨hcc', le_rfl⟩).1
 
-/-- A noncrossing partition `ρ` of the interlaced positions, coarser than the pairs
-`{(x, false), (x, true)}` and other than the partition into one part, has an interval part that
-yields a nonempty interval `T` of `s` other than `s` itself: the positions `x` with `(x, false)`,
-equivalently `(x, true)`, in that part. -/
+/-- A noncrossing partition {lean}`ρ` of the interlaced positions, coarser than the pairs
+$`\{(x, \mathrm{false}), (x, \mathrm{true})\}` and other than the partition into one part, has an
+interval part that yields a nonempty interval $`T` of {lean}`s` other than {lean}`s` itself: the
+positions $`x` with {forward_lean}`(x, false)`, equivalently {forward_lean}`(x, true)`, in that
+part. -/
 private theorem exists_interval_of_interlacePairs_le {ρ : NoncrossingPartition s.interlace}
     (hρ : interlacePairs s ≤ ρ) (hne : ρ ≠ ⊤) :
     ∃ T ⊆ s, (∀ x ∈ T, ∀ z ∈ T, ∀ y ∈ s, x ≤ y → y ≤ z → y ∈ T) ∧ T.Nonempty ∧
@@ -516,11 +542,13 @@ private theorem exists_interval_of_interlacePairs_le {ρ : NoncrossingPartition 
   · have hxs := (mem_filter.1 hx).1
     exact (hTB hy b').2 (hBρ ((hTB hxs b).1 hx) ▸ h)
 
-/-- Let `P` and `Q` be noncrossing partitions of `s` with `Q ≤ K(P)`, so that their interlaced
-partition `σ = P.interlace Q` is a noncrossing partition of the interlaced positions. The join of
-`σ` in `NC(s.interlace)` with the partition into the pairs `{(x, false), (x, true)}`, the fibres of
-the first coordinate, is the partition into one part exactly when `Q = K(P)`. This is the
-combinatorial input of the formula for the free cumulants of products of two free families. -/
+/-- Let {lean}`P` and {lean}`Q` be noncrossing partitions of {lean}`s` with $`Q \le K(P)`, so that
+their interlaced partition {lean}`(σ : Finpartition s.interlace) = P.val.interlace Q.val` is a
+noncrossing partition of the interlaced positions. The join of {lean}`σ` in
+$`\operatorname{NC}(\operatorname{interlace}(s))` with the partition into the pairs
+$`\{(x, \mathrm{false}), (x, \mathrm{true})\}`, the fibres of the first coordinate, is the partition
+into one part exactly when $`Q = K(P)`. This is the combinatorial input of the formula for the free
+cumulants of products of two free families. -/
 theorem sup_interlacePairs_eq_top_iff {P Q : NoncrossingPartition s}
     {σ : NoncrossingPartition s.interlace} (hσ : (σ : Finpartition s.interlace) = P.val.interlace
         Q.val)

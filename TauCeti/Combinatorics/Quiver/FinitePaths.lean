@@ -8,6 +8,9 @@ module
 public import TauCeti.Combinatorics.Quiver.LoopPower
 public import Mathlib.Combinatorics.Quiver.Path.Vertices
 public import Mathlib.Data.List.Nodup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Simplicity of paths in a finite path space
@@ -16,11 +19,12 @@ If there are only finitely many paths between two fixed vertices, every such pat
 each vertex at most once. No acyclicity assumption on the whole quiver is needed: cycles
 outside the paths between the chosen endpoints are allowed.
 
-`Quiver.Path.finite_of_comp` transfers finiteness to the paths between intermediate vertices
-by adjoining fixed initial and final paths. Together with `Quiver.Path.eq_nil_of_finite`,
-it rules out nontrivial closed subpaths and gives `Quiver.Path.vertices_nodup_of_finite`.
-This simplicity property is used when exchanging tails of intersecting paths: a vertex
-strictly before the exchange cannot also occur after it on the same path.
+{forward}`Quiver.Path.finite_of_comp` transfers finiteness to the paths between intermediate
+vertices by adjoining fixed initial and final paths. Together with
+{name}`Quiver.Path.eq_nil_of_finite`, it rules out nontrivial closed subpaths and gives
+{forward}`Quiver.Path.vertices_nodup_of_finite`. This simplicity property is used when exchanging
+tails of intersecting paths: a vertex strictly before the exchange cannot also occur after it on the
+same path.
 -/
 
 public section
@@ -31,8 +35,9 @@ universe u v
 
 variable {V : Type u} [Quiver.{v} V] {a b c d : V}
 
-/-- If there are finitely many paths from `a` to `d`, adjoining a fixed path from `a` to `b`
-and one from `c` to `d` shows that there are finitely many paths from `b` to `c`. -/
+/-- If there are finitely many paths from {lean}`a` to {lean}`d`, adjoining a fixed path from
+{lean}`a` to {lean}`b` and one from {lean}`c` to {lean}`d` shows that there are finitely many paths
+from {lean}`b` to {lean}`c`. -/
 theorem finite_of_comp (p : Path a b) (q : Path c d) [Finite (Path a d)] :
     Finite (Path b c) :=
   Finite.of_injective (fun r : Path b c ↦ (p.comp r).comp q)

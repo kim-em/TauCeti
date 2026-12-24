@@ -9,44 +9,52 @@ public import TauCeti.Combinatorics.NoncrossingPartition.FormPerm
 public import TauCeti.GroupTheory.Perm.SwapFactors
 import TauCeti.GroupTheory.Perm.OrbitCount.FinRotate
 import TauCeti.GroupTheory.Perm.Splice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Noncrossing partitions are the geodesics to the full cycle
 
-Write `#σ` for the number of cycles of a permutation `σ` of a finite type `α`, fixed points
-included, so that `|σ| = Nat.card α - #σ` is its transposition length, the least number of
-transpositions with product `σ`. For the cycle `γ` through the points of a finite set `s` in
-increasing order, the triangle inequality `|γ| ≤ |σ| + |σ⁻¹ * γ|` reads
-`#σ + #(σ⁻¹ * γ) ≤ #γ + Nat.card α`
-(`Equiv.Perm.orbitCount_mul_add_orbitCount_le_orbitCount_add_card`), and `σ` lies on a geodesic
-from `1` to `γ` when equality holds.
+Write $`\#\sigma` for the number of cycles of a permutation $`\sigma` of a finite type $`\alpha`,
+fixed points included, so that $`|\sigma| = \operatorname{Nat.card}(\alpha) - \#\sigma` is its
+transposition length, the least number of transpositions with product $`\sigma`. For the cycle
+$`\gamma` through the points of a finite set $`s` in increasing order, the triangle inequality
+$`|\gamma| \le |\sigma| + |\sigma^{-1} \cdot \gamma|` reads
+$`\#\sigma + \#(\sigma^{-1} \cdot \gamma) \le \#\gamma + \operatorname{Nat.card}(\alpha)`
+({name}`Equiv.Perm.orbitCount_mul_add_orbitCount_le_orbitCount_add_card`), and $`\sigma` lies on a
+geodesic from $`1` to $`\gamma` when equality holds.
 
-The permutation `p_π` of a noncrossing partition `π` of `s`, which cycles each part in increasing
-order, lies on such a geodesic: its complement `p_π⁻¹ * γ` is the permutation of the Kreweras
-complement of `π` (`Finpartition.IsNoncrossing.formPerm_kreweras`), and on `Fin n` the two
-cycle counts add up to `n + 1`. This file proves the converse: a geodesic permutation supported on
-`s` is the permutation of a noncrossing partition of `s`, which is unique by
-`Finpartition.formPerm_injective`. On `Fin n` with `n ≠ 0`, where `γ = finRotate n`, a
-permutation `σ` therefore satisfies `#σ + #(σ⁻¹ * finRotate n) = n + 1` if and only if `σ = p_π`
-for a noncrossing partition `π`.
+The permutation $`p_{\pi}` of a noncrossing partition $`\pi` of $`s`, which cycles each part in
+increasing order, lies on such a geodesic: its complement $`p_{\pi}^{-1} \cdot \gamma` is the
+permutation of the Kreweras complement of $`\pi`
+({name}`Finpartition.IsNoncrossing.formPerm_kreweras`), and on {forward_lean}`Fin n` the two cycle
+counts add up to $`n + 1`. This file proves the converse: a geodesic permutation supported on $`s`
+is the permutation of a noncrossing partition of $`s`, which is unique by
+{name}`Finpartition.formPerm_injective`. On {forward_lean}`Fin n` with $`n \ne 0`, where
+$`\gamma = \operatorname{finRotate}(n)`, a permutation $`\sigma` therefore satisfies
+$`\#\sigma + \#(\sigma^{-1} \cdot \operatorname{finRotate}(n)) = n + 1` if and only if
+$`\sigma = p_{\pi}` for a noncrossing partition $`\pi`.
 
-The converse is proved by induction on `s`, removing its largest point `m`: the geodesic condition
-for `σ` forces the predecessor of `m` in its cycle to lie, in the Kreweras complement of the
-partition obtained by deleting `m`, in the part of the largest remaining point, which is where `m`
+The converse is proved by induction on $`s`, removing its largest point $`m`: the geodesic condition
+for $`\sigma` forces the predecessor of $`m` in its cycle to lie, in the Kreweras complement of the
+partition obtained by deleting $`m`, in the part of the largest remaining point, which is where $`m`
 can be reinserted without creating a crossing.
 
 ## Main results
 
-* `Finpartition.exists_isNoncrossing_formPerm_eq`: a permutation supported on `s` that lies on a
-  geodesic from `1` to the cycle through `s` is the permutation of a noncrossing partition of `s`.
-* `TauCeti.NoncrossingPartition.orbitCount_add_orbitCount_inv_mul_finRotate_eq_iff`: for `n ≠ 0`,
-  a permutation `σ` of `Fin n` satisfies `#σ + #(σ⁻¹ * finRotate n) = n + 1` exactly when it is the
-  permutation of a noncrossing partition of `Fin n`.
+* {forward}`Finpartition.exists_isNoncrossing_formPerm_eq`: a permutation supported on $`s` that
+  lies on a geodesic from $`1` to the cycle through $`s` is the permutation of a noncrossing
+  partition of $`s`.
+* {forward}`TauCeti.NoncrossingPartition.orbitCount_add_orbitCount_inv_mul_finRotate_eq_iff`: for
+  $`n \ne 0`, a permutation $`\sigma` of {forward_lean}`Fin n` satisfies
+  $`\#\sigma + \#(\sigma^{-1} \cdot \operatorname{finRotate}(n)) = n + 1` exactly when it is the
+  permutation of a noncrossing partition of {forward_lean}`Fin n`.
 
 ## References
 
-* P. Biane, *Some properties of crossings and partitions*, Discrete Math. 175 (1997), 41–53.
-* A. Nica, R. Speicher, *Lectures on the Combinatorics of Free Probability*, Lecture 23.
+* P. Biane, _Some properties of crossings and partitions_, Discrete Math. 175 (1997), 41–53.
+* A. Nica, R. Speicher, _Lectures on the Combinatorics of Free Probability_, Lecture 23.
 -/
 
 public section
@@ -70,8 +78,8 @@ private theorem isNoncrossingPerm_one : IsNoncrossingPerm (1 : Perm α) := by
     simp
   · exact absurd (sameCycle_one.1 hac) (hab.trans hbc).ne
 
-/-- A permutation supported on `s` with increasing, noncrossing cycles is the permutation of the
-noncrossing partition of `s` into its cycles. -/
+/-- A permutation supported on {lean}`s` with increasing, noncrossing cycles is the permutation of
+the noncrossing partition of {lean}`s` into its cycles. -/
 private theorem exists_isNoncrossing_formPerm_eq_of_isNoncrossingPerm {σ : Perm α}
     (hσ : ∀ x ∉ s, σ x = x) (hσnc : IsNoncrossingPerm σ) :
     ∃ P : Finpartition s, P.IsNoncrossing ∧ P.formPerm = σ := by
@@ -96,8 +104,8 @@ private theorem exists_isNoncrossing_formPerm_eq_of_isNoncrossingPerm {σ : Perm
       exacts [(hinc x w ((hpart hx).1 hw)).1 h hlt, (hinc x w ((hpart hx).1 hw)).2 h]
     · rw [P.formPerm_apply_of_notMem hx, hσ x hx]
 
-/-- The increasing-order half of the reinsertion of a largest point `m` after `p = σ⁻¹ m`; see
-`isNoncrossingPerm_of_isNoncrossingPerm_mul_swap`. -/
+/-- The increasing-order half of the reinsertion of a largest point {lean}`m` after
+{lean}`p = σ⁻¹ m`; see {forward}`Finpartition.isNoncrossingPerm_of_isNoncrossingPerm_mul_swap`. -/
 private theorem increasing_of_mul_swap {σ σ' : Perm α} {p m : α}
     (hσp : σ p = m) (hpm : p ≠ m) (hσm : σ m ≠ m) (hσ' : σ' = σ * swap p m)
     (hle : ∀ x, σ x ≠ x → x ≤ m)
@@ -152,9 +160,9 @@ private theorem increasing_of_mul_swap {σ σ' : Perm α} {p m : α}
         exact absurd (hK x p hxw' (hpx.lt_of_ne fun h => hxp h.symm)) (lt_irrefl p)
     · exact hinc' x w ((key hxm hwm).2 hxw)
 
-/-- The noncrossing half of the reinsertion of a largest point `m` after `p = σ⁻¹ m`; see
-`isNoncrossingPerm_of_isNoncrossingPerm_mul_swap`. A crossing through `m` would be a crossing
-through `p`, or would leave the points above `p`. -/
+/-- The noncrossing half of the reinsertion of a largest point {lean}`m` after {lean}`p = σ⁻¹ m`;
+see {forward}`Finpartition.isNoncrossingPerm_of_isNoncrossingPerm_mul_swap`. A crossing through
+{lean}`m` would be a crossing through {lean}`p`, or would leave the points above {lean}`p`. -/
 private theorem noncrossing_of_mul_swap {σ σ' : Perm α} {p m : α}
     (hσp : σ p = m) (hpm : p ≠ m) (hσ' : σ' = σ * swap p m) (hle : ∀ x, σ x ≠ x → x ≤ m)
     (hnc' : ∀ a b c d, σ'.SameCycle a c → σ'.SameCycle b d → a < b → b < c → c < d →
@@ -181,10 +189,11 @@ private theorem noncrossing_of_mul_swap {σ σ' : Perm α} {p m : α}
     · exact absurd (hK b p hbp ((hK c a hac'.symm hpc).trans hab)) (lt_irrefl p)
   · exact hnc' a b c d hac' ((key hbm hdm').2 hbd) hab hbc hcd
 
-/-- **Reinserting a largest point.** Let `σ` move only points `x ≤ m`, with `σ m ≠ m`, and let
-`p = σ⁻¹ m`. If removing `m` from its cycle gives a permutation `σ' = σ * swap p m` with increasing
-noncrossing cycles, and the points above `p` form a union of cycles of `σ'`, then `σ` has
-increasing noncrossing cycles: it inserts `m` after the last point `p` of its cycle. -/
+/-- *Reinserting a largest point.* Let {lean}`σ` move only points $`x \le m`, with {lean}`σ m ≠ m`,
+and let {lean}`p = σ⁻¹ m`. If removing {lean}`m` from its cycle gives a permutation
+{lean}`σ' = σ * swap p m` with increasing noncrossing cycles, and the points above {lean}`p` form a
+union of cycles of {lean}`σ'`, then {lean}`σ` has increasing noncrossing cycles: it inserts
+{lean}`m` after the last point {lean}`p` of its cycle. -/
 private theorem isNoncrossingPerm_of_isNoncrossingPerm_mul_swap {σ σ' : Perm α} {p m : α}
     (hσp : σ p = m) (hpm : p ≠ m) (hσm : σ m ≠ m) (hσ' : σ' = σ * swap p m)
     (hle : ∀ x, σ x ≠ x → x ≤ m)
@@ -197,9 +206,10 @@ private theorem isNoncrossingPerm_of_isNoncrossingPerm_mul_swap {σ σ' : Perm �
     fun a b c d hac hbd hab hbc hcd =>
       noncrossing_of_mul_swap hσp hpm hσ' hle hnc' hK a b c d hac hbd hab hbc hcd⟩
 
-/-- If `p` and the largest point `m'` of `t` lie in one cycle of `p_P⁻¹ * γ`, that is, the bars
-after them lie in one part of the Kreweras complement of the noncrossing partition `P`, then the
-points above `p` form a union of cycles of `p_P`. -/
+/-- If {lean}`p` and the largest point {lean}`m'` of {lean}`t` lie in one cycle of
+$`p_P^{-1} \cdot \gamma`, that is, the bars after them lie in one part of the Kreweras complement of
+the noncrossing partition {lean}`P`, then the points above {lean}`p` form a union of cycles of
+$`p_P`. -/
 private theorem IsNoncrossing.lt_of_sameCycle_of_sameCycle {t : Finset α} {P : Finpartition t}
     (hP : P.IsNoncrossing) {p m' u v : α} (hpt : p ∈ t) (hm' : ∀ x ∈ t, x ≤ m')
     (h : (P.formPerm⁻¹ * (⊤ : Finpartition t).formPerm).SameCycle p m')
@@ -214,11 +224,12 @@ private theorem IsNoncrossing.lt_of_sameCycle_of_sameCycle {t : Finset α} {P : 
   · exact h.1
   · exact absurd h.1 (not_lt.2 (h.2.trans (hpu.le.trans (hm' u hut))))
 
-/-- **Removing a largest point keeps a permutation geodesic.** Let `γ` and `γ'` be the cycles
-through `insert m t` and `t`, so that `γ = γ' * swap m' m` and `#γ + 1 = #γ'`, and let `σ` be
-geodesic for `γ` with `σ p = m ≠ p`, that is, `σ' = σ * swap p m` fixes `m`. Then `σ'`, which
-removes `m` from its cycle, is geodesic for `γ'`, and `p` lies in the cycle of `m'` in
-`σ'⁻¹ * γ'`. -/
+/-- *Removing a largest point keeps a permutation geodesic.* Let $`\gamma` and $`\gamma'` be the
+cycles through {lean}`insert m t` and {lean}`t`, so that
+$`\gamma = \gamma' \cdot \operatorname{swap}(m', m)` and {forward_lean}`#γ + 1 = #γ'`, and let
+{lean}`σ` be geodesic for $`\gamma` with $`\sigma p = m \ne p`, that is, {lean}`σ' = σ * swap p m`
+fixes {lean}`m`. Then {lean}`σ'`, which removes {lean}`m` from its cycle, is geodesic for
+$`\gamma'`, and {lean}`p` lies in the cycle of {lean}`m'` in $`\sigma'^{-1} \cdot \gamma'`. -/
 private theorem orbitCount_add_orbitCount_mul_swap_eq [Finite α] {t : Finset α}
     {σ σ' : Perm α} {p m m' : α}
     (hγ : (⊤ : Finpartition (insert m t)).formPerm = (⊤ : Finpartition t).formPerm * swap m' m)
@@ -267,9 +278,9 @@ private theorem orbitCount_add_orbitCount_mul_swap_eq [Finite α] {t : Finset α
   · exact h
   · exact absurd (h.eq_of_right hXm) hpm
 
-/-- **Geodesic permutations have increasing noncrossing cycles.** A permutation supported on `s`
-with `#σ + #(σ⁻¹ * γ) = #γ + Nat.card α`, for the cycle `γ` through `s`, has increasing
-noncrossing cycles. -/
+/-- *Geodesic permutations have increasing noncrossing cycles.* A permutation supported on {lean}`s`
+with $`\#\sigma + \#(\sigma^{-1} \cdot \gamma) = \#\gamma + \operatorname{Nat.card}(\alpha)`,
+for the cycle $`\gamma` through {lean}`s`, has increasing noncrossing cycles. -/
 private theorem isNoncrossingPerm_of_orbitCount_add_orbitCount_eq [Finite α] (s : Finset α)
     (σ : Perm α) (hσ : ∀ x ∉ s, σ x = x)
     (h : orbitCount σ + orbitCount (σ⁻¹ * (⊤ : Finpartition s).formPerm) =
@@ -334,10 +345,11 @@ private theorem isNoncrossingPerm_of_orbitCount_add_orbitCount_eq [Finite α] (s
     fun _ _ huv hpu => hP'.lt_of_sameCycle_of_sameCycle hpt (fun x hx => t.le_max' x hx) hpm' huv
       hpu
 
-/-- **Geodesic permutations are permutations of noncrossing partitions.** Let `γ` be the cycle
-through the points of `s` in increasing order. A permutation `σ` supported on `s` that lies on a
-geodesic from `1` to `γ`, in the sense that `#σ + #(σ⁻¹ * γ) = #γ + Nat.card α` where `#` counts
-cycles including fixed points, is the permutation of a noncrossing partition of `s`. -/
+/-- *Geodesic permutations are permutations of noncrossing partitions.* Let $`\gamma` be the cycle
+through the points of {lean}`s` in increasing order. A permutation {lean}`σ` supported on {lean}`s`
+that lies on a geodesic from $`1` to $`\gamma`, in the sense that
+$`\#\sigma + \#(\sigma^{-1} \cdot \gamma) = \#\gamma + \operatorname{Nat.card}(\alpha)` where $`\#`
+counts cycles including fixed points, is the permutation of a noncrossing partition of {lean}`s`. -/
 theorem exists_isNoncrossing_formPerm_eq [Finite α] {σ : Perm α} (hσ : ∀ x ∉ s, σ x = x)
     (h : orbitCount σ + orbitCount (σ⁻¹ * (⊤ : Finpartition s).formPerm) =
       orbitCount (⊤ : Finpartition s).formPerm + Nat.card α) :
@@ -349,10 +361,13 @@ end Finpartition
 
 namespace TauCeti.NoncrossingPartition
 
-/-- **The geodesic characterization of noncrossing partitions.** For `n ≠ 0`, a permutation `σ`
-of `Fin n` satisfies `#σ + #(σ⁻¹ * finRotate n) = n + 1`, where `#` counts cycles including fixed
-points, exactly when it is the permutation of a noncrossing partition of `Fin n`. Equivalently,
-the transposition lengths satisfy `|σ| + |σ⁻¹ * finRotate n| = n - 1 = |finRotate n|`. -/
+/-- *The geodesic characterization of noncrossing partitions.* For $`n \ne 0`, a permutation
+{lean}`σ` of {lean}`Fin n` satisfies
+$`\#\sigma + \#(\sigma^{-1} \cdot \operatorname{finRotate}(n)) = n + 1`, where $`\#` counts cycles
+including fixed points, exactly when it is the permutation of a noncrossing partition of
+{lean}`Fin n`. Equivalently, the transposition lengths satisfy
+$`|\sigma| + |\sigma^{-1} \cdot \operatorname{finRotate}(n)| = n - 1 = |\operatorname{finRotate}(n)|`.
+-/
 theorem orbitCount_add_orbitCount_inv_mul_finRotate_eq_iff {n : ℕ} (hn : n ≠ 0)
     {σ : Perm (Fin n)} :
     orbitCount σ + orbitCount (σ⁻¹ * finRotate n) = n + 1 ↔

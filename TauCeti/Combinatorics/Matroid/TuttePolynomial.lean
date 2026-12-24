@@ -12,63 +12,69 @@ import Mathlib.Algebra.BigOperators.Group.Finset.Powerset
 import Mathlib.Tactic.Ring
 import TauCeti.Combinatorics.Matroid.Minor.Finite
 import TauCeti.Combinatorics.Matroid.Rank.ENat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Tutte polynomial of a finite matroid
 
-The Tutte polynomial of a finite matroid `M` with ground set `E` and rank function `r` is the
+The Tutte polynomial of a finite matroid $`M` with ground set $`E` and rank function $`r` is the
 rank generating function
-`T_M(x, y) = ∑_{A ⊆ E} (x - 1) ^ (r(E) - r(A)) * (y - 1) ^ (|A| - r(A))`,
-a polynomial in two variables with integer coefficients. We realise it in
-`MvPolynomial (Fin 2) ℤ`, with `X 0` standing for `x` and `X 1` for `y`, and with the natural
-number `(M.eRk A).toNat` as the rank of a set `A`.
+$`T_M(x, y) = \sum_{A \subseteq E} (x - 1)^{r(E) - r(A)} \cdot (y - 1)^{|A| - r(A)}`, a polynomial
+in two variables with integer coefficients. We realise it in {lean}`MvPolynomial (Fin 2) ℤ`, with
+{lean}`(MvPolynomial.X 0 : MvPolynomial (Fin 2) ℤ)` standing for $`x` and
+{lean}`(MvPolynomial.X 1 : MvPolynomial (Fin 2) ℤ)` for $`y`, and with the natural number
+{lean}`fun {α : Type} (M : Matroid α) (A : Set α) => (M.eRk A).toNat` as the rank of a set $`A`.
 
-The Tutte polynomial satisfies the deletion–contraction recursion proved here: if `e` is neither
-a loop nor a coloop then `T_M = T_(M ＼ e) + T_(M ／ e)`, while a loop contributes a factor `y`
-and a coloop a factor `x`. The matroid with empty ground set has Tutte polynomial `1`. Passing to
-the dual matroid exchanges the two variables, `T_(M✶)(x, y) = T_M(y, x)`, since the complement
-`A ↦ E \ A` exchanges the two exponents.
+The Tutte polynomial satisfies the deletion–contraction recursion proved here: if $`e` is neither a
+loop nor a coloop then $`T_M = T_{M \setminus e} + T_{M / e}`, while a loop contributes a factor
+$`y` and a coloop a factor $`x`. The matroid with empty ground set has Tutte polynomial $`1`.
+Passing to the dual matroid exchanges the two variables, $`T_{M^*}(x, y) = T_M(y, x)`, since the
+complement $`A \mapsto E \setminus A` exchanges the two exponents.
 
 The Tutte polynomial is universal among invariants with such a recursion (Brylawski): a function
-`f` on matroids that is `1` on the empty matroid and satisfies `f(M) = y₀ f(M ＼ e)` at a loop,
-`f(M) = x₀ f(M ／ e)` at a coloop and `f(M) = a f(M ＼ e) + b f(M ／ e)` otherwise is given on
-finite matroids by the rank generating sum
-`∑_{A ⊆ E} a ^ ((|E| - |A|) - (r(E) - r(A))) * b ^ r(A) * (x₀ - b) ^ (r(E) - r(A)) *
-(y₀ - a) ^ (|A| - r(A))`, with no division by `a` or `b`; when `a` and `b` are units this is
-`a ^ (|E| - r(E)) * b ^ r(E) * T_M(x₀ / b, y₀ / a)`. Both the Tutte polynomial and this sum are
-instances of one weighted rank generating sum, whose recursions are proved once.
+$`f` on matroids that is $`1` on the empty matroid and satisfies $`f(M) = y_0 f(M \setminus e)` at a
+loop, $`f(M) = x_0 f(M / e)` at a coloop and $`f(M) = a f(M \setminus e) + b f(M / e)` otherwise is
+given on finite matroids by the rank generating sum
+$`\sum_{A \subseteq E} a^{(|E| - |A|) - (r(E) - r(A))} \cdot b^{r(A)} \cdot (x_0 - b)^{r(E) - r(A)} \cdot (y_0 - a)^{|A| - r(A)}`,
+with no division by $`a` or $`b`; when $`a` and $`b` are units this is
+$`a^{|E| - r(E)} \cdot b^r(E) \cdot T_M(x_0 / b, y_0 / a)`. Both the Tutte polynomial and this sum
+are instances of one weighted rank generating sum, whose recursions are proved once.
 
-Evaluating at `x = 1` or `y = 1` kills every summand with a positive exponent on the
-corresponding factor. At `y = 1` only the sets with `|A| = r(A)`, the independent sets, survive,
-and at `x = 1` only those with `r(A) = r(E)`, the spanning sets. Hence `T_M(1, 1)` is the number
-of bases, `T_M(2, 1)` the number of independent sets and `T_M(1, 2)` the number of spanning
-sets, while `T_M(2, 2) = 2 ^ |E|`.
+Evaluating at $`x = 1` or $`y = 1` kills every summand with a positive exponent on the
+corresponding factor. At $`y = 1` only the sets with $`|A| = r(A)`, the independent sets, survive,
+and at $`x = 1` only those with $`r(A) = r(E)`, the spanning sets. Hence $`T_M(1, 1)` is the number
+of bases, $`T_M(2, 1)` the number of independent sets and $`T_M(1, 2)` the number of spanning
+sets, while $`T_M(2, 2) = 2^{|E|}`.
 
 ## Main declarations
 
-* `Matroid.tuttePolynomial`: the Tutte polynomial of a finite matroid.
-* `Matroid.tuttePolynomial_eq_delete_add_contract`: deletion–contraction for an element that is
-  neither a loop nor a coloop.
-* `Matroid.tuttePolynomial_eq_X_one_mul_of_isLoop`,
-  `Matroid.tuttePolynomial_eq_X_zero_mul_of_isColoop`: the recursions at a loop and at a coloop.
-* `Matroid.tuttePolynomial_dual`: the Tutte polynomial of the dual matroid, with its evaluated
-  forms `Matroid.aeval_tuttePolynomial_dual` and `Matroid.eval_tuttePolynomial_dual`.
-* `Matroid.aeval_tuttePolynomial`: the value of the Tutte polynomial at a point of a commutative
-  ring, as a sum over the subsets of the ground set.
-* `Matroid.eval_tuttePolynomial_one_one`, `Matroid.eval_tuttePolynomial_two_one`,
-  `Matroid.eval_tuttePolynomial_one_two`, `Matroid.eval_tuttePolynomial_two_two`: the values
-  `T_M(1, 1)`, `T_M(2, 1)`, `T_M(1, 2)` and `T_M(2, 2)` count the bases, the independent sets,
-  the spanning sets and all the subsets of the ground set.
-* `Matroid.eq_sum_of_tutteGrothendieck`: universality, the value of a Tutte–Grothendieck
+* {forward}`Matroid.tuttePolynomial`: the Tutte polynomial of a finite matroid.
+* {forward}`Matroid.tuttePolynomial_eq_delete_add_contract`: deletion–contraction for an element
+  that is neither a loop nor a coloop.
+* {forward}`Matroid.tuttePolynomial_eq_X_one_mul_of_isLoop`,
+  {forward}`Matroid.tuttePolynomial_eq_X_zero_mul_of_isColoop`: the recursions at a loop and at a
+  coloop.
+* {forward}`Matroid.tuttePolynomial_dual`: the Tutte polynomial of the dual matroid, with its
+  evaluated forms {forward}`Matroid.aeval_tuttePolynomial_dual` and
+  {forward}`Matroid.eval_tuttePolynomial_dual`.
+* {forward}`Matroid.aeval_tuttePolynomial`: the value of the Tutte polynomial at a point of a
+  commutative ring, as a sum over the subsets of the ground set.
+* {forward}`Matroid.eval_tuttePolynomial_one_one`, {forward}`Matroid.eval_tuttePolynomial_two_one`,
+  {forward}`Matroid.eval_tuttePolynomial_one_two`, {forward}`Matroid.eval_tuttePolynomial_two_two`:
+  the values $`T_M(1, 1)`, $`T_M(2, 1)`, $`T_M(1, 2)` and $`T_M(2, 2)` count the bases, the
+  independent sets, the spanning sets and all the subsets of the ground set.
+* {forward}`Matroid.eq_sum_of_tutteGrothendieck`: universality, the value of a Tutte–Grothendieck
   invariant as a rank generating sum.
-* `Matroid.eq_mul_aeval_tuttePolynomial_of_tutteGrothendieck`: universality for unit weights,
-  as an evaluation of the Tutte polynomial.
+* {forward}`Matroid.eq_mul_aeval_tuttePolynomial_of_tutteGrothendieck`: universality for unit
+  weights, as an evaluation of the Tutte polynomial.
 
 ## References
 
-* F. Ardila, *Algebraic and geometric methods in enumerative combinatorics*, arXiv:1409.2562,
+* F. Ardila, _Algebraic and geometric methods in enumerative combinatorics_, arXiv:1409.2562,
   §7.6, equation (25), Theorem 7.6.1 (with footnote 15) and Proposition 7.6.2, and §7.7.1.
-* T. H. Brylawski, *A decomposition for combinatorial geometries*, Trans. Amer. Math. Soc. 171
+* T. H. Brylawski, _A decomposition for combinatorial geometries_, Trans. Amer. Math. Soc. 171
   (1972), 235–282.
 * J. A. Ellis-Monaghan and C. Merino, *Graph polynomials and their applications I: the Tutte
   polynomial*, arXiv:0803.3079, Definitions 2 and 3, Theorems 1, 2 and 3 and Proposition 2.
@@ -82,9 +88,11 @@ namespace Matroid
 
 variable {α : Type*} (M : Matroid α) [M.Finite] {e : α}
 
-/-- The Tutte polynomial `T_M(x, y) = ∑_{A ⊆ E} (x - 1) ^ (r(E) - r(A)) * (y - 1) ^ (|A| - r(A))`
-of a finite matroid `M` with ground set `E` and rank function `r`, where `X 0` is the variable
-`x` and `X 1` the variable `y`. -/
+/-- The Tutte polynomial
+$`T_M(x, y) = \sum_{A \subseteq E} (x - 1)^{r(E) - r(A)} \cdot (y - 1)^{|A| - r(A)}` of a finite
+matroid {lean}`M` with ground set {name}`E` and rank function $`r`, where
+{lean}`(MvPolynomial.X 0 : MvPolynomial (Fin 2) ℤ)` is the variable $`x` and
+{lean}`(MvPolynomial.X 1 : MvPolynomial (Fin 2) ℤ)` the variable $`y`. -/
 noncomputable def tuttePolynomial : MvPolynomial (Fin 2) ℤ :=
   ∑ A ∈ M.ground_finite.toFinset.powerset,
     (X 0 - 1) ^ (M.eRank.toNat - (M.eRk A).toNat) * (X 1 - 1) ^ (#A - (M.eRk A).toNat)
@@ -98,14 +106,15 @@ section Weighted
 
 /-! ### The weighted rank generating sum
 
-The Tutte polynomial and the formula for a Tutte–Grothendieck invariant are both instances of
-the sum `∑_{A ⊆ E} a ^ ((|E| - |A|) - (r(E) - r(A))) * b ^ r(A) * u ^ (r(E) - r(A)) *
-v ^ (|A| - r(A))`, with `a = b = 1`, `u = x - 1`, `v = y - 1` for the former. We prove the
-deletion–contraction recursions once for this sum. -/
+The Tutte polynomial and the formula for a Tutte–Grothendieck invariant are both instances of the
+sum
+$`\sum_{A \subseteq E} a^{(|E| - |A|) - (r(E) - r(A))} \cdot b^{r(A)} \cdot u^{r(E) - r(A)} \cdot v^{|A| - r(A)}`,
+with $`a = b = 1`, $`u = x - 1`, $`v = y - 1` for the former. We prove the deletion–contraction
+recursions once for this sum. -/
 
 variable {R : Type*} [CommRing R] (a b u v : R)
 
-/-- The summand of the weighted rank generating sum indexed by a set `A`. -/
+/-- The summand of the weighted rank generating sum indexed by a set {lean}`A`. -/
 private noncomputable def wterm (N : Matroid α) (A : Finset α) : R :=
   a ^ ((N.E.ncard - #A) - (N.eRank.toNat - (N.eRk A).toNat)) * b ^ (N.eRk A).toNat *
     u ^ (N.eRank.toNat - (N.eRk A).toNat) * v ^ (#A - (N.eRk A).toNat)
@@ -119,7 +128,7 @@ private lemma wsum_eq_sum {s : Finset α} (hs : M.ground_finite.toFinset = s) :
   subst hs
   rfl
 
-/-- Split a sum over the subsets of the ground set according to whether a set contains `e`. -/
+/-- Split a sum over the subsets of the ground set according to whether a set contains {lean}`e`. -/
 private lemma sum_powerset_ground_eq_sum_add_sum [DecidableEq α] {β : Type*} [AddCommMonoid β]
     (F : Finset α → β) (he : e ∈ M.E) :
     ∑ A ∈ M.ground_finite.toFinset.powerset, F A =
@@ -127,14 +136,15 @@ private lemma sum_powerset_ground_eq_sum_add_sum [DecidableEq α] {β : Type*} [
         ∑ A ∈ (M.ground_finite.toFinset.erase e).powerset, F (insert e A) := by
   rw [← sum_powerset_insert (notMem_erase e _), insert_erase (by simpa)]
 
-/-- A set of elements of `E \ {e}`, for `e ∈ E`, has fewer elements than `E`. -/
+/-- A set of elements of $`E \setminus \{e\}`, for $`e \in E`, has fewer elements than {name}`E`. -/
 private lemma card_add_one_le_ncard_ground [DecidableEq α] (he : e ∈ M.E) {A : Finset α}
     (hA : A ⊆ M.ground_finite.toFinset.erase e) : #A + 1 ≤ M.E.ncard := by
   have h := card_erase_add_one (M.ground_finite.mem_toFinset.2 he)
   rw [← Set.ncard_eq_toFinset_card _ M.ground_finite] at h
   exact h ▸ Nat.add_le_add_right (card_le_card hA) 1
 
-/-- Away from a non-coloop `e`, the summand for `M` is `a` times the summand for `M ＼ {e}`. -/
+/-- Away from a non-coloop {lean}`e`, the summand for {lean}`M` is {lean}`a` times the summand for
+{lean}`M ＼ {e}`. -/
 private lemma wterm_deleteElem [DecidableEq α] (he : e ∈ M.E) (hc : ¬ M.IsColoop e)
     {A : Finset α} (hA : A ⊆ M.ground_finite.toFinset.erase e) :
     wterm a b u v M A = a * wterm a b u v (M ＼ {e}) A := by
@@ -153,8 +163,8 @@ private lemma wterm_deleteElem [DecidableEq α] (he : e ∈ M.E) (hc : ¬ M.IsCo
     Set.sdiff_singleton_eq_self (by simpa), delete_ground, hexp, pow_succ]
   ring
 
-/-- For a nonloop `e`, the summand for `M` at `insert e A` is `b` times the summand for
-`M ／ {e}` at `A`. -/
+/-- For a nonloop {lean}`e`, the summand for {lean}`M` at {lean}`insert e A` is {lean}`b` times the
+summand for {lean}`M ／ {e}` at {lean}`A`. -/
 private lemma wterm_insert_of_isNonloop [DecidableEq α] (he : M.IsNonloop e) {A : Finset α}
     (heA : e ∉ A) : wterm a b u v M (insert e A) = b * wterm a b u v (M ／ {e}) A := by
   rw [wterm, wterm, coe_insert, he.toNat_eRk_insert, he.toNat_eRank, card_insert_of_notMem heA,
@@ -162,8 +172,8 @@ private lemma wterm_insert_of_isNonloop [DecidableEq α] (he : M.IsNonloop e) {A
     Nat.add_sub_add_right, Nat.add_sub_add_right, Nat.add_sub_add_right, pow_succ]
   ring
 
-/-- For a loop `e`, the summand for `M` at `insert e A` is `v` times the summand for `M ＼ {e}`
-at `A`. -/
+/-- For a loop {lean}`e`, the summand for {lean}`M` at {lean}`insert e A` is {lean}`v` times the
+summand for {lean}`M ＼ {e}` at {lean}`A`. -/
 private lemma wterm_insert_of_isLoop [DecidableEq α] (he : M.IsLoop e) {A : Finset α}
     (heA : e ∉ A) : wterm a b u v M (insert e A) = v * wterm a b u v (M ＼ {e}) A := by
   have hr : M.eRk (insert e (A : Set α)) = M.eRk A := by
@@ -175,8 +185,8 @@ private lemma wterm_insert_of_isLoop [DecidableEq α] (he : M.IsLoop e) {A : Fin
     Nat.sub_add_comm (toNat_eRk_le_card M A), pow_succ]
   ring
 
-/-- For a coloop `e` and a set `A` of other elements, the summand for `M` at `A` is `u` times the
-summand for `M ／ {e}` at `A`. -/
+/-- For a coloop {lean}`e` and a set {lean}`A` of other elements, the summand for {lean}`M` at
+{lean}`A` is {lean}`u` times the summand for {lean}`M ／ {e}` at {lean}`A`. -/
 private lemma wterm_of_isColoop [DecidableEq α] (he : M.IsColoop e) {A : Finset α}
     (hA : A ⊆ M.ground_finite.toFinset.erase e) :
     wterm a b u v M A = u * wterm a b u v (M ／ {e}) A := by
@@ -194,14 +204,15 @@ private lemma wterm_of_isColoop [DecidableEq α] (he : M.IsColoop e) {A : Finset
     pow_succ]
   ring
 
-/-- The weighted sum over a matroid with empty ground set is `1`. -/
+/-- The weighted sum over a matroid with empty ground set is $`1`. -/
 private lemma wsum_of_ground_eq_empty (h : M.E = ∅) : wsum a b u v M = 1 := by
   rw [wsum_eq_sum M a b u v (s := ∅) (by simpa using h), powerset_empty, sum_singleton, wterm,
     ← eRk_ground, h]
   simp
 
-/-- **Deletion–contraction** for the weighted sum: if `e ∈ E` is neither a loop nor a coloop,
-the weighted sum of `M` is `a` times that of `M ＼ {e}` plus `b` times that of `M ／ {e}`. -/
+/-- *Deletion–contraction* for the weighted sum: if $`e \in E` is neither a loop nor a coloop, the
+weighted sum of {lean}`M` is {lean}`a` times that of {lean}`M ＼ {e}` plus {lean}`b` times that of
+{lean}`M ／ {e}`. -/
 private lemma wsum_eq_delete_add_contract (he : e ∈ M.E) (hl : ¬ M.IsLoop e)
     (hc : ¬ M.IsColoop e) :
     wsum a b u v M = a * wsum a b u v (M ＼ {e}) + b * wsum a b u v (M ／ {e}) := by
@@ -214,7 +225,8 @@ private lemma wsum_eq_delete_add_contract (he : e ∈ M.E) (hl : ¬ M.IsLoop e)
   · exact wterm_insert_of_isNonloop M a b u v hn
       (notMem_of_mem_powerset_of_notMem hA (notMem_erase e _))
 
-/-- If `e` is a loop, the weighted sum of `M` is `a + v` times that of `M ＼ {e}`. -/
+/-- If {lean}`e` is a loop, the weighted sum of {lean}`M` is $`a + v` times that of {lean}`M ＼ {e}`.
+-/
 private lemma wsum_of_isLoop (he : M.IsLoop e) :
     wsum a b u v M = (a + v) * wsum a b u v (M ＼ {e}) := by
   classical
@@ -226,7 +238,8 @@ private lemma wsum_of_isLoop (he : M.IsLoop e) :
       (notMem_of_mem_powerset_of_notMem hA (notMem_erase e _))]
   ring
 
-/-- If `e` is a coloop, the weighted sum of `M` is `u + b` times that of `M ／ {e}`. -/
+/-- If {lean}`e` is a coloop, the weighted sum of {lean}`M` is $`u + b` times that of
+{lean}`M ／ {e}`. -/
 private lemma wsum_of_isColoop (he : M.IsColoop e) :
     wsum a b u v M = (u + b) * wsum a b u v (M ／ {e}) := by
   classical
@@ -240,52 +253,52 @@ private lemma wsum_of_isColoop (he : M.IsColoop e) :
 
 end Weighted
 
-/-- The Tutte polynomial is the weighted sum with `a = b = 1`, `u = x - 1` and `v = y - 1`. -/
+/-- The Tutte polynomial is the weighted sum with $`a = b = 1`, $`u = x - 1` and $`v = y - 1`. -/
 private lemma tuttePolynomial_eq_wsum : M.tuttePolynomial = wsum 1 1 (X 0 - 1) (X 1 - 1) M := by
   simp [tuttePolynomial, wsum, wterm]
 
-/-- **Deletion–contraction**: if `e ∈ E` is neither a loop nor a coloop, then
-`T_M = T_(M ＼ {e}) + T_(M ／ {e})`. -/
+/-- *Deletion–contraction*: if $`e \in E` is neither a loop nor a coloop, then
+$`T_M = T_{M \setminus \{e\}} + T_{M / \{e\}}`. -/
 theorem tuttePolynomial_eq_delete_add_contract (he : e ∈ M.E) (hl : ¬ M.IsLoop e)
     (hc : ¬ M.IsColoop e) :
     M.tuttePolynomial = (M ＼ {e}).tuttePolynomial + (M ／ {e}).tuttePolynomial := by
   simp only [tuttePolynomial_eq_wsum, wsum_eq_delete_add_contract M _ _ _ _ he hl hc, one_mul]
 
-/-- If `e` is a loop, then `T_M = y * T_(M ＼ {e})`. -/
+/-- If {lean}`e` is a loop, then $`T_M = y \cdot T_{M \setminus \{e\}}`. -/
 theorem tuttePolynomial_eq_X_one_mul_of_isLoop (he : M.IsLoop e) :
     M.tuttePolynomial = X 1 * (M ＼ {e}).tuttePolynomial := by
   rw [tuttePolynomial_eq_wsum, tuttePolynomial_eq_wsum, wsum_of_isLoop M _ _ _ _ he,
     add_sub_cancel]
 
-/-- If `e` is a coloop, then `T_M = x * T_(M ／ {e})`. -/
+/-- If {lean}`e` is a coloop, then $`T_M = x \cdot T_{M / \{e\}}`. -/
 theorem tuttePolynomial_eq_X_zero_mul_of_isColoop (he : M.IsColoop e) :
     M.tuttePolynomial = X 0 * (M ／ {e}).tuttePolynomial := by
   rw [tuttePolynomial_eq_wsum, tuttePolynomial_eq_wsum, wsum_of_isColoop M _ _ _ _ he,
     sub_add_cancel]
 
-/-- A finite matroid with empty ground set has Tutte polynomial `1`. -/
+/-- A finite matroid with empty ground set has Tutte polynomial $`1`. -/
 theorem tuttePolynomial_eq_one_of_ground_eq_empty (h : M.E = ∅) : M.tuttePolynomial = 1 := by
   rw [tuttePolynomial_eq_wsum, wsum_of_ground_eq_empty M _ _ _ _ h]
 
-/-- The empty matroid has Tutte polynomial `1`. -/
+/-- The empty matroid has Tutte polynomial $`1`. -/
 @[simp]
 theorem tuttePolynomial_emptyOn : (emptyOn α).tuttePolynomial = 1 :=
   tuttePolynomial_eq_one_of_ground_eq_empty _ rfl
 
-/-- A matroid whose ground set is a single loop has Tutte polynomial `y`. -/
+/-- A matroid whose ground set is a single loop has Tutte polynomial $`y`. -/
 theorem tuttePolynomial_eq_X_one_of_ground_eq_singleton (hE : M.E = {e}) (he : M.IsLoop e) :
     M.tuttePolynomial = X 1 := by
   rw [tuttePolynomial_eq_X_one_mul_of_isLoop M he,
     tuttePolynomial_eq_one_of_ground_eq_empty _ (by simp [hE]), mul_one]
 
-/-- A matroid whose ground set is a single coloop has Tutte polynomial `x`. -/
+/-- A matroid whose ground set is a single coloop has Tutte polynomial $`x`. -/
 theorem tuttePolynomial_eq_X_zero_of_ground_eq_singleton (hE : M.E = {e})
     (he : M.IsColoop e) : M.tuttePolynomial = X 0 := by
   rw [tuttePolynomial_eq_X_zero_mul_of_isColoop M he,
     tuttePolynomial_eq_one_of_ground_eq_empty _ (by simp [hE]), mul_one]
 
-/-- The summand of the Tutte polynomial of `M✶` at `A` is the summand of the Tutte polynomial of
-`M` at `E \ A`, with the two variables exchanged. -/
+/-- The summand of the Tutte polynomial of {lean}`M✶` at {lean}`A` is the summand of the Tutte
+polynomial of {lean}`M` at {forward_lean}`E \ A`, with the two variables exchanged. -/
 private lemma wterm_dual [DecidableEq α] {A : Finset α} (hA : A ⊆ M.ground_finite.toFinset) :
     wterm (1 : MvPolynomial (Fin 2) ℤ) 1 (X 0 - 1) (X 1 - 1) M✶ A =
       rename (Equiv.swap 0 1) (wterm 1 1 (X 0 - 1) (X 1 - 1) M (M.ground_finite.toFinset \ A)) := by
@@ -308,8 +321,8 @@ private lemma wterm_dual [DecidableEq α] {A : Finset α} (hA : A ⊆ M.ground_f
   rw [mul_comm]
   congr 2 <;> omega
 
-/-- **Duality**: the Tutte polynomial of the dual matroid `M✶` is obtained from that of `M` by
-exchanging the two variables, `T_(M✶)(x, y) = T_M(y, x)`. -/
+/-- *Duality*: the Tutte polynomial of the dual matroid {lean}`M✶` is obtained from that of
+{lean}`M` by exchanging the two variables, $`T_{M^*}(x, y) = T_M(y, x)`. -/
 @[simp]
 theorem tuttePolynomial_dual :
     M✶.tuttePolynomial = rename (Equiv.swap 0 1) M.tuttePolynomial := by
@@ -321,26 +334,26 @@ theorem tuttePolynomial_dual :
     (fun A hA ↦ wterm_dual M (mem_powerset.1 hA)) <;>
   exact Finset.sdiff_sdiff_eq_self (mem_powerset.1 hA)
 
-/-- Evaluating the Tutte polynomial of `M✶` at `(a, b)` gives the value of the Tutte polynomial of
-`M` at `(b, a)`, in any commutative ring. -/
+/-- Evaluating the Tutte polynomial of {lean}`M✶` at $`(a, b)` gives the value of the Tutte
+polynomial of {lean}`M` at $`(b, a)`, in any commutative ring. -/
 theorem aeval_tuttePolynomial_dual {R : Type*} [CommRing R] (a b : R) :
     aeval ![a, b] M✶.tuttePolynomial = aeval ![b, a] M.tuttePolynomial := by
   rw [tuttePolynomial_dual, aeval_rename, Matrix.cons_cons_comp_swap_zero_one]
 
-/-- `T_(M✶)(a, b) = T_M(b, a)` for integers `a` and `b`. -/
+/-- $`T_{M^*}(a, b) = T_M(b, a)` for integers {lean}`a` and {lean}`b`. -/
 theorem eval_tuttePolynomial_dual (a b : ℤ) :
     eval ![a, b] M✶.tuttePolynomial = eval ![b, a] M.tuttePolynomial := by
   simpa only [aeval_eq_eval] using M.aeval_tuttePolynomial_dual a b
 
-/-- The value of the Tutte polynomial at a point `v` of a commutative ring `R` is
-`∑_{A ⊆ E} (v 0 - 1) ^ (r(E) - r(A)) * (v 1 - 1) ^ (|A| - r(A))`. -/
+/-- The value of the Tutte polynomial at a point {lean}`v` of a commutative ring {lean}`R` is
+$`\sum_{A \subseteq E} (v(0) - 1)^{r(E) - r(A)} \cdot (v(1) - 1)^{|A| - r(A)}`. -/
 theorem aeval_tuttePolynomial {R : Type*} [CommRing R] (v : Fin 2 → R) :
     aeval v M.tuttePolynomial = ∑ A ∈ M.ground_finite.toFinset.powerset,
       (v 0 - 1) ^ (M.eRank.toNat - (M.eRk A).toNat) * (v 1 - 1) ^ (#A - (M.eRk A).toNat) := by
   simp [tuttePolynomial_eq_sum]
 
-/-- The number of sets with a property `P` that forces them into the ground set, as a sum of
-`0`s and `1`s over the subsets of the ground set. -/
+/-- The number of sets with a property {lean}`P` that forces them into the ground set, as a sum of
+$`0`s and $`1`s over the subsets of the ground set. -/
 private lemma ncard_setOf_eq_sum (P : Set α → Prop) [DecidablePred P] (hP : ∀ X, P X → X ⊆ M.E) :
     ({X | P X}.ncard : ℤ) = ∑ A ∈ M.ground_finite.toFinset.powerset, if P A then 1 else 0 := by
   rw [sum_boole, ← Set.ncard_coe_finset, ← Set.ncard_image_of_injective _ coe_injective]
@@ -353,14 +366,14 @@ private lemma ncard_setOf_eq_sum (P : Set α → Prop) [DecidablePred P] (hP : �
     exact hA
 
 omit [M.Finite] in
-/-- The exponent `|A| - r(A)` vanishes exactly at the independent sets. -/
+/-- The exponent $`|A| - r(A)` vanishes exactly at the independent sets. -/
 private lemma card_sub_toNat_eRk_eq_zero_iff (A : Finset α) :
     #A - (M.eRk A).toNat = 0 ↔ M.Indep A := by
   have := M.toNat_eRk_le_card A
   rw [indep_iff_toNat_eRk_eq_card]
   omega
 
-/-- The exponent `r(E) - r(A)` vanishes exactly at the spanning subsets of the ground set. -/
+/-- The exponent $`r(E) - r(A)` vanishes exactly at the spanning subsets of the ground set. -/
 private lemma toNat_eRank_sub_toNat_eRk_eq_zero_iff {A : Finset α}
     (hA : A ∈ M.ground_finite.toFinset.powerset) :
     M.eRank.toNat - (M.eRk A).toNat = 0 ↔ M.Spanning A := by
@@ -368,7 +381,7 @@ private lemma toNat_eRank_sub_toNat_eRk_eq_zero_iff {A : Finset α}
   rw [spanning_iff_toNat_eRk_eq_toNat_eRank M (by simpa [← coe_subset] using hA)]
   omega
 
-/-- `T_M(1, 1)` is the number of bases of `M`. -/
+/-- $`T_M(1, 1)` is the number of bases of {lean}`M`. -/
 theorem eval_tuttePolynomial_one_one :
     eval ![1, 1] M.tuttePolynomial = {B | M.IsBase B}.ncard := by
   classical
@@ -380,7 +393,7 @@ theorem eval_tuttePolynomial_one_one :
     card_sub_toNat_eRk_eq_zero_iff, toNat_eRank_sub_toNat_eRk_eq_zero_iff M hA,
     ite_zero_mul_ite_zero, mul_one]
 
-/-- `T_M(2, 1)` is the number of independent sets of `M`. -/
+/-- $`T_M(2, 1)` is the number of independent sets of {lean}`M`. -/
 theorem eval_tuttePolynomial_two_one :
     eval ![2, 1] M.tuttePolynomial = {I | M.Indep I}.ncard := by
   classical
@@ -388,7 +401,7 @@ theorem eval_tuttePolynomial_two_one :
   refine sum_congr rfl fun A _ ↦ ?_
   norm_num [zero_pow_eq, card_sub_toNat_eRk_eq_zero_iff]
 
-/-- `T_M(1, 2)` is the number of spanning sets of `M`. -/
+/-- $`T_M(1, 2)` is the number of spanning sets of {lean}`M`. -/
 theorem eval_tuttePolynomial_one_two :
     eval ![1, 2] M.tuttePolynomial = {S | M.Spanning S}.ncard := by
   classical
@@ -397,7 +410,7 @@ theorem eval_tuttePolynomial_one_two :
   refine sum_congr rfl fun A hA ↦ ?_
   norm_num [zero_pow_eq, toNat_eRank_sub_toNat_eRk_eq_zero_iff M hA]
 
-/-- `T_M(2, 2) = 2 ^ |E|`. -/
+/-- $`T_M(2, 2) = 2^{|E|}`. -/
 theorem eval_tuttePolynomial_two_two : eval ![2, 2] M.tuttePolynomial = 2 ^ M.E.ncard := by
   rw [← aeval_eq_eval, aeval_tuttePolynomial, Set.ncard_eq_toFinset_card _ M.ground_finite]
   norm_num
@@ -406,17 +419,16 @@ section Universality
 
 variable {R : Type*} [CommRing R]
 
-/-- **Universality of the Tutte polynomial** (Brylawski). Let `f` be a function from the matroids
-on `α` to a commutative ring, equal to `1` on the empty matroid, such that for every finite
-matroid `N` and element `e`, `f N = y₀ * f (N ＼ {e})` if `e` is a loop,
-`f N = x₀ * f (N ／ {e})` if `e` is a coloop, and `f N = a * f (N ＼ {e}) + b * f (N ／ {e})`
-if `e ∈ N.E` is neither. Then on every finite matroid `M`, with ground set `E` and rank
-function `r`,
-`f M = ∑_{A ⊆ E} a ^ ((|E| - |A|) - (r(E) - r(A))) * b ^ r(A) * (x₀ - b) ^ (r(E) - r(A)) *
-(y₀ - a) ^ (|A| - r(A))`.
-No division by `a` or `b` occurs; when they are units this is
-`a ^ (|E| - r(E)) * b ^ r(E) * T_M(x₀ / b, y₀ / a)`, see
-`Matroid.eq_mul_aeval_tuttePolynomial_of_tutteGrothendieck`. -/
+/-- *Universality of the Tutte polynomial* (Brylawski). Let {lean}`f` be a function from the
+matroids on {lean}`α` to a commutative ring, equal to $`1` on the empty matroid, such that for every
+finite matroid $`N` and element $`e`, $`f(N) = y_0 \cdot f(N \setminus \{e\})` if $`e` is a loop,
+$`f(N) = x_0 \cdot f(N / \{e\})` if $`e` is a coloop, and
+$`f(N) = a \cdot f(N \setminus \{e\}) + b \cdot f(N / \{e\})` if $`e \in E(N)` is neither. Then on
+every finite matroid {lean}`M`, with ground set {name}`E` and rank function $`r`,
+$`f(M) = \sum_{A \subseteq E} a^{(|E| - |A|) - (r(E) - r(A))} \cdot b^{r(A)} \cdot (x_0 - b)^{r(E) - r(A)} \cdot (y_0 - a)^{|A| - r(A)}`.
+No division by {lean}`a` or {lean}`b` occurs; when they are units this is
+$`a^{|E| - r(E)} \cdot b^r(E) \cdot T_M(x_0 / b, y_0 / a)`, see
+{forward}`Matroid.eq_mul_aeval_tuttePolynomial_of_tutteGrothendieck`. -/
 theorem eq_sum_of_tutteGrothendieck (f : Matroid α → R) (a b x₀ y₀ : R)
     (h_empty : f (emptyOn α) = 1)
     (h_loop : ∀ (N : Matroid α) [N.Finite] (e : α), N.IsLoop e → f N = y₀ * f (N ＼ {e}))
@@ -450,9 +462,10 @@ theorem eq_sum_of_tutteGrothendieck (f : Matroid α → R) (a b x₀ y₀ : R)
     · rw [h_coloop N e hcl, hc, wsum_of_isColoop N _ _ _ _ hcl, sub_add_cancel]
     rw [h_delete_contract N e he hl hcl, hd, hc, wsum_eq_delete_add_contract N _ _ _ _ he hl hcl]
 
-/-- **Universality of the Tutte polynomial**, for unit weights `a` and `b`. Under the hypotheses
-of `Matroid.eq_sum_of_tutteGrothendieck`, every finite matroid `M` with ground set `E` and rank
-function `r` has `f M = a ^ (|E| - r(E)) * b ^ r(E) * T_M(x₀ / b, y₀ / a)`. -/
+/-- *Universality of the Tutte polynomial*, for unit weights {lean}`a` and {lean}`b`. Under the
+hypotheses of {name}`Matroid.eq_sum_of_tutteGrothendieck`, every finite matroid {lean}`M` with
+ground set {name}`E` and rank function $`r` has
+$`f(M) = a^{|E| - r(E)} \cdot b^r(E) \cdot T_M(x_0 / b, y_0 / a)`. -/
 theorem eq_mul_aeval_tuttePolynomial_of_tutteGrothendieck (f : Matroid α → R) (a b : Rˣ)
     (x₀ y₀ : R) (h_empty : f (emptyOn α) = 1)
     (h_loop : ∀ (N : Matroid α) [N.Finite] (e : α), N.IsLoop e → f N = y₀ * f (N ＼ {e}))

@@ -30,10 +30,10 @@ densities over the two supports are both compared with the density over their in
 supports count role-ordered injective triples.
 
 Globally, fix an injective map $`f` from polyads over $`S` to polyads over $`T`, and call a triple
-_moved_ if its polyad over $`T` is not the image under $`f` of its polyad over $`S`. A polyad `f P`
-whose support and that of $`P` differ in at most an $`\eta`-fraction of each inherits top regularity
-from $`P`. Every other polyad over $`T` is charged to its moved triples, with a loss of $`1 / \eta`.
-The support of the irregular polyads over $`T` is therefore at most that over $`S` plus
+_moved_ if its polyad over $`T` is not the image under $`f` of its polyad over $`S`. A polyad
+$`f(P)` whose support and that of $`P` differ in at most an $`\eta`-fraction of each inherits top
+regularity from $`P`. Every other polyad over $`T` is charged to its moved triples, with a loss of
+$`1 / \eta`. The support of the irregular polyads over $`T` is therefore at most that over $`S` plus
 $`(1 + 2 / \eta)` times the number of moved triples.
 
 ## Main results

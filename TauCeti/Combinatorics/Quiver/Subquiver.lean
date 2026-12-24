@@ -8,11 +8,14 @@ module
 public import Mathlib.Combinatorics.Quiver.Subquiver
 public import Mathlib.Combinatorics.Quiver.Prefunctor
 public import Mathlib.Data.Set.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Wide subquivers on the original object type
 
-`Quiver.wideSubquiver` reads Mathlib's wide-subquiver structure as an explicitly supplied
+{forward}`Quiver.wideSubquiver` reads Mathlib's wide-subquiver structure as an explicitly supplied
 quiver on the original objects, with its inclusion prefunctor. This is useful when several
 quivers on one object type occur together.
 -/
@@ -25,8 +28,8 @@ namespace Quiver
 
 variable {O : Type u}
 
-/-- A wide subquiver viewed as an explicit quiver structure on the original object type `O`,
-avoiding competing global `Quiver` instances on `O`. Exposed and instance-reducible so
+/-- A wide subquiver viewed as an explicit quiver structure on the original object type {lean}`O`,
+avoiding competing global {name}`Quiver` instances on {lean}`O`. Exposed and instance-reducible so
 path and hom types compute as subtypes of the ambient generating arrows. -/
 @[instance_reducible, expose]
 def wideSubquiver (Q : Quiver.{h} O) (S : @WideSubquiver O Q) : Quiver.{h} O :=

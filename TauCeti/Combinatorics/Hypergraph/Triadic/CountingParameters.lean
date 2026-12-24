@@ -12,28 +12,32 @@ import Mathlib.Data.Nat.Choose.Bounds
 import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Error parameters for induced colored counting
 
-The error in counting a fixed colored pattern is charged separately to local counting,
-exceptional routes, repeated vertex cells, and edits. This file chooses a positive global
-parameter for edits and exceptional polyads, and a positive local regularity schedule. The
-schedule pays for every pair-color route: a placement has at most `m ^ (k.choose 2)` routes
-when the pair palette has size `m`. Neither choice depends on the host or the top palette.
+The error in counting a fixed colored pattern is charged separately to local counting, exceptional
+routes, repeated vertex cells, and edits. This file chooses a positive global parameter for edits
+and exceptional polyads, and a positive local regularity schedule. The schedule pays for every
+pair-color route: a placement has at most {lean}`fun (m k : ℕ) => m ^ (k.choose 2)` routes when the
+pair palette has size $`m`. Neither choice depends on the host or the top palette.
 
-The lower-skeleton schedule is evaluated at the number of vertex cells plus pair colors,
-whereas top regularity uses the full complexity. Both indices dominate the pair palette size.
-`inducedCountingSchedule3_mul_le_routeBudget3` calibrates either evaluation against the same
-per-route error budget. The exceptional prediction and edit-transfer estimates are then
-specialized to these parameters. In particular, the predicted exceptional mass costs at most
-two sixths of the total error: one for exceptional polyads and one for lower-route counting.
+The lower-skeleton schedule is evaluated at the number of vertex cells plus pair colors, whereas top
+regularity uses the full complexity. Both indices dominate the pair palette size.
+{forward (full := TauCeti.inducedCountingSchedule3_mul_le_routeBudget3)}`inducedCountingSchedule3_mul_le_routeBudget3`
+calibrates either evaluation against the same per-route error budget. The exceptional prediction and
+edit-transfer estimates are then specialized to these parameters. In particular, the predicted
+exceptional mass costs at most two sixths of the total error: one for exceptional polyads and one
+for lower-route counting.
 
 ## References
 
-* B. Nagle, V. Rödl and M. Schacht, *The counting lemma for regular k-uniform hypergraphs*,
+* B. Nagle, V. Rödl and M. Schacht, _The counting lemma for regular k-uniform hypergraphs_,
   Random Structures Algorithms 28 (2006).
-* V. Rödl and M. Schacht, *Regular partitions of hypergraphs: counting lemmas*,
+* V. Rödl and M. Schacht, _Regular partitions of hypergraphs: counting lemmas_,
   Combin. Probab. Comput. 16 (2007).
 -/
 
@@ -43,13 +47,13 @@ open Finset
 
 namespace TauCeti
 
-/-- The edit and exceptional-polyad parameter for a colored pattern on `k` vertices.
-It pays for at most `k³` affected pattern triples. -/
+/-- The edit and exceptional-polyad parameter for a colored pattern on {lean}`k` vertices.
+It pays for at most $`k^3` affected pattern triples. -/
 noncomputable def inducedCountingParameter3 (k : ℕ) (ε : ℝ) : ℝ :=
   (ε / 6) / max 1 ((k : ℝ) ^ 3)
 
 /-- The local regularity schedule, including the maximum number of pair-color routes.
-The argument `n` can be either lower-skeleton complexity or full complex complexity. -/
+The argument {lean}`n` can be either lower-skeleton complexity or full complex complexity. -/
 noncomputable def inducedCountingSchedule3 (k : ℕ) (ε : ℝ) (n : ℕ) : ℝ :=
   (ε / 12) / (max 1 ((k : ℝ) ^ 3) * max 1 ((n : ℝ) ^ k.choose 2))
 
@@ -103,7 +107,7 @@ theorem routeBudget3_nonneg (C : TriadicComplex3 V) (k : ℕ) {ε : ℝ} (hε : 
   unfold routeBudget3
   positivity
 
-/-- The global parameter is positive for every positive requested error, including `k = 0`. -/
+/-- The global parameter is positive for every positive requested error, including $`k = 0`. -/
 theorem inducedCountingParameter3_pos (k : ℕ) {ε : ℝ} (hε : 0 < ε) :
     0 < inducedCountingParameter3 k ε := by
   unfold inducedCountingParameter3
@@ -129,7 +133,7 @@ theorem inducedCountingSchedule3_antitone (k : ℕ) {ε : ℝ} (hε : 0 ≤ ε) 
   apply div_le_div_of_nonneg_left (by positivity) (by positivity)
   gcongr
 
-/-- Up to `k³` uses of the global parameter fit a sixth of the error budget. -/
+/-- Up to $`k^3` uses of the global parameter fit a sixth of the error budget. -/
 theorem inducedCountingParameter3_charge (k : ℕ) {ε : ℝ} (hε : 0 ≤ ε) :
     (k : ℝ) ^ 3 * inducedCountingParameter3 k ε ≤ ε / 6 := by
   rw [inducedCountingParameter3_def, mul_div_left_comm]
@@ -144,7 +148,7 @@ theorem inducedCountingParameter3_choose_charge (k : ℕ) {ε : ℝ} (hε : 0 �
         (inducedCountingParameter3_nonneg k hε)
     _ ≤ _ := inducedCountingParameter3_charge k hε
 
-/-- At any index dominating the pair palette size, the schedule pays `k³` errors per route. -/
+/-- At any index dominating the pair palette size, the schedule pays $`k^3` errors per route. -/
 theorem inducedCountingSchedule3_mul_le_routeBudget3 (C : TriadicComplex3 V) (k : ℕ)
     {ε : ℝ} (hε : 0 ≤ ε) {n : ℕ} (hn : C.pairColorCount ≤ n) :
     (k : ℝ) ^ 3 * inducedCountingSchedule3 k ε n ≤ routeBudget3 C k (ε / 12) := by
@@ -160,8 +164,8 @@ theorem inducedCountingSchedule3_mul_le_routeBudget3 (C : TriadicComplex3 V) (k 
       apply div_le_div_of_nonneg_left (by positivity) hN
       gcongr
 
-/-- At any index dominating the pair palette size, the schedule pays `k.choose j` errors per
-route for `1 ≤ j ≤ 3`, such as one for each pattern pair or one for each pattern triple. -/
+/-- At any index dominating the pair palette size, the schedule pays {lean}`k.choose j` errors per
+route for $`1 \le j \le 3`, such as one for each pattern pair or one for each pattern triple. -/
 theorem choose_mul_inducedCountingSchedule3_le_routeBudget3 (C : TriadicComplex3 V) (k : ℕ)
     {j : ℕ} (hj₀ : 1 ≤ j) (hj : j ≤ 3) {ε : ℝ} (hε : 0 ≤ ε) {n : ℕ}
     (hn : C.pairColorCount ≤ n) :
@@ -197,7 +201,7 @@ variable {κ : Type*} {C : TriadicComplex3 V}
   {F : FiniteColored3Pattern κ}
 
 /-- Summing a per-route budget over every placement and route costs at most the global
-budget times `|V| ^ k`. No transversality or regularity assumption is needed. -/
+budget times $`|V|^k`. No transversality or regularity assumption is needed. -/
 theorem sum_routeBudget3_mul_prod_card_le {ε : ℝ} (hε : 0 ≤ ε) :
     ∑ φ : PatternPlacement3 C F, ∑ _ψ : PairColorPlacement3 φ,
       routeBudget3 C F.k ε * ∏ i, (#(φ.vertexCell i) : ℝ) ≤

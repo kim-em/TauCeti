@@ -15,49 +15,55 @@ import Mathlib.Basic.Finite.Sum
 import Mathlib.Combinatorics.Enumerative.InclusionExclusion
 import Mathlib.Data.Fintype.CardEmbedding
 import Mathlib.Data.Fintype.Lattice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The chromatic polynomial
 
-For a set `A` of edges, `SimpleGraph.numComponents A` is the number `c(A)` of connected
-components of the graph on all of `V` with edge set `A`; isolated vertices count. The chromatic
-polynomial of a graph `G` with finitely many edges is Whitney's expansion
-`P_G(q) = ∑_{A ⊆ E(G)} (-1)^|A| q^c(A)` in `ℤ[X]`.
+For a set $`A` of edges, {forward_lean}`SimpleGraph.numComponents A` is the number $`c(A)` of
+connected components of the graph on all of $`V` with edge set $`A`; isolated vertices count. The
+chromatic polynomial of a graph $`G` with finitely many edges is Whitney's expansion
+$`P_G(q) = \sum_{A \subseteq E(G)} (-1)^{|A|} q^{c(A)}` in $`\mathbb{Z}[X]`.
 
 ## Main definitions
 
-* `SimpleGraph.chromaticPolynomial`: the chromatic polynomial `P_G`.
+* {forward}`SimpleGraph.chromaticPolynomial`: the chromatic polynomial $`P_G`.
 
 ## Main statements
 
-* `SimpleGraph.eval_chromaticPolynomial`: on a finite vertex type, `P_G(k)` is the number of
-  proper colourings `G.Coloring (Fin k)`.
-* `SimpleGraph.eval_chromaticPolynomial_pos_iff`,
-  `SimpleGraph.eval_chromaticPolynomial_eq_zero_iff`: `P_G(k)` is positive exactly when `G` is
-  `k`-colourable, and zero otherwise.
-* `SimpleGraph.eval_zero_chromaticPolynomial`: `P_G(0) = 0` for a graph with a vertex.
-* `SimpleGraph.Iso.chromaticPolynomial_eq`: isomorphic graphs have the same chromatic polynomial.
-* `SimpleGraph.chromaticPolynomial_bot`, `SimpleGraph.chromaticPolynomial_of_isEmpty`,
-  `SimpleGraph.chromaticPolynomial_top`: the graph without edges has `P = q^n`, the graph on no
-  vertex has `P = 1`, and the complete graph has `P = q (q - 1) ⋯ (q - n + 1)`.
+* {forward}`SimpleGraph.eval_chromaticPolynomial`: on a finite vertex type, $`P_G(k)` is the number
+  of proper colourings {name}`SimpleGraph.Coloring` of $`G` with colours in
+  $`\operatorname{Fin}(k)`.
+* {forward}`SimpleGraph.eval_chromaticPolynomial_pos_iff`,
+  {forward}`SimpleGraph.eval_chromaticPolynomial_eq_zero_iff`: $`P_G(k)` is positive exactly when
+  $`G` is $`k`-colourable, and zero otherwise.
+* {forward}`SimpleGraph.eval_zero_chromaticPolynomial`: $`P_G(0) = 0` for a graph with a vertex.
+* {forward}`SimpleGraph.Iso.chromaticPolynomial_eq`: isomorphic graphs have the same chromatic
+  polynomial.
+* {forward}`SimpleGraph.chromaticPolynomial_bot`,
+  {forward}`SimpleGraph.chromaticPolynomial_of_isEmpty`,
+  {forward}`SimpleGraph.chromaticPolynomial_top`: the graph without edges has $`P = q^n`, the graph
+  on no vertex has $`P = 1`, and the complete graph has $`P = q (q - 1) \cdots (q - n + 1)`.
 
-* `SimpleGraph.chromaticPolynomial_sum`: the chromatic polynomial of a disjoint union is the
-  product of the chromatic polynomials.
+* {forward}`SimpleGraph.chromaticPolynomial_sum`: the chromatic polynomial of a disjoint union is
+  the product of the chromatic polynomials.
 
 The counting theorem is inclusion-exclusion over the edges whose ends receive the same colour:
-the colourings that are constant on the components of `(V, A)` number `k^c(A)`.
+the colourings that are constant on the components of $`(V, A)` number $`k^c(A)`.
 
 ## References
 
 * Joanna A. Ellis-Monaghan and Criel Merino, *Graph polynomials and their applications I: the
   Tutte polynomial*, arXiv:0803.3079v2 (2008), Theorem 10.
-* Richard P. Stanley, *An introduction to hyperplane arrangements*, lecture notes (2006),
+* Richard P. Stanley, _An introduction to hyperplane arrangements_, lecture notes (2006),
   Definition 2.6, p. 24.
 
-The product formula `chromaticPolynomial_sum` follows the corresponding result in B. Braams,
-`lean-ASGT`, file `ASGT/GraphPolynomials/Chromatic.lean`
-(<https://github.com/bjbraams/lean-ASGT>), and N. Biggs, *Algebraic Graph Theory*, 2nd ed.,
-Cambridge University Press, 1993, Chapter 9, pp. 64–65.
+The product formula {forward (full := SimpleGraph.chromaticPolynomial_sum)}`chromaticPolynomial_sum`
+follows the corresponding result in B. Braams, lean-ASGT, file
+ASGT/GraphPolynomials/Chromatic.lean ({url}`https://github.com/bjbraams/lean-ASGT`), and N. Biggs,
+_Algebraic Graph Theory_, 2nd ed., Cambridge University Press, 1993, Chapter 9, pp. 64–65.
 -/
 
 public section
@@ -68,8 +74,8 @@ namespace SimpleGraph
 
 variable {V W : Type*}
 
-/-- The chromatic polynomial of `G` in Whitney's form,
-`P_G(q) = ∑_{A ⊆ E(G)} (-1)^|A| q^c(A)`. -/
+/-- The chromatic polynomial of {lean}`G` in Whitney's form,
+$`P_G(q) = \sum_{A \subseteq E(G)} (-1)^{|A|} q^{c(A)}`. -/
 noncomputable def chromaticPolynomial (G : SimpleGraph V) [Fintype G.edgeSet] : ℤ[X] :=
   ∑ A ∈ G.edgeFinset.powerset, (-1) ^ #A * X ^ numComponents (A : Set (Sym2 V))
 
@@ -78,7 +84,8 @@ theorem chromaticPolynomial_def (G : SimpleGraph V) [Fintype G.edgeSet] :
     G.chromaticPolynomial =
       ∑ A ∈ G.edgeFinset.powerset, (-1) ^ #A * X ^ numComponents (A : Set (Sym2 V)) := (rfl)
 
-/-- The functions `V → Fin k` that are constant on every edge of `A` number `k ^ c(A)`. -/
+/-- The functions {lean}`V → Fin k` that are constant on every edge of {lean}`A` number $`k^c(A)`.
+-/
 private lemma card_inf_isDiag [Fintype V] [DecidableEq V] (k : ℕ) (A : Finset (Sym2 V)) :
     #(A.inf fun e ↦ univ.filter fun f : V → Fin k ↦ (e.map f).IsDiag) =
       k ^ numComponents (A : Set (Sym2 V)) := by
@@ -95,8 +102,8 @@ private lemma card_inf_isDiag [Fintype V] [DecidableEq V] (k : ℕ) (A : Finset 
     · simp [hvw]
     · simpa using h ⟨he, hvw⟩
 
-/-- The proper colourings of `G` with `k` colours are the functions that are constant on no
-edge of `G`. -/
+/-- The proper colourings of {lean}`G` with {lean}`k` colours are the functions that are constant on
+no edge of {lean}`G`. -/
 private lemma natCard_coloring_eq_card_inf [Fintype V] [DecidableEq V] (G : SimpleGraph V)
     [Fintype G.edgeSet] (k : ℕ) :
     Nat.card (G.Coloring (Fin k)) =
@@ -117,9 +124,9 @@ private lemma natCard_coloring_eq_card_inf [Fintype V] [DecidableEq V] (G : Simp
       left_inv _ := rfl
       right_inv _ := rfl }
 
-/-- **Whitney's expansion counts colourings.** For every natural number `k`, `P_G(k)` is the
-number of proper colourings of `G` with `k` colours. The vertex type must be finite: on an
-infinite one `numComponents` takes the junk value `0`. -/
+/-- *Whitney's expansion counts colourings.* For every natural number {lean}`k`, $`P_G(k)` is the
+number of proper colourings of {lean}`G` with {lean}`k` colours. The vertex type must be finite: on
+an infinite one {name}`numComponents` takes the junk value $`0`. -/
 theorem eval_chromaticPolynomial [Finite V] (G : SimpleGraph V) [Fintype G.edgeSet] (k : ℕ) :
     G.chromaticPolynomial.eval (k : ℤ) = Nat.card (G.Coloring (Fin k)) := by
   classical
@@ -130,19 +137,19 @@ theorem eval_chromaticPolynomial [Finite V] (G : SimpleGraph V) [Fintype G.edgeS
   rw [card_inf_isDiag]
   simp
 
-/-- `P_G(k)` is positive exactly when `G` has a proper colouring with `k` colours. -/
+/-- $`P_G(k)` is positive exactly when {lean}`G` has a proper colouring with {lean}`k` colours. -/
 theorem eval_chromaticPolynomial_pos_iff [Finite V] (G : SimpleGraph V) [Fintype G.edgeSet]
     {k : ℕ} : 0 < G.chromaticPolynomial.eval (k : ℤ) ↔ G.Colorable k := by
   rw [eval_chromaticPolynomial, Nat.cast_pos, Nat.card_pos_iff, Colorable]
   exact and_iff_left inferInstance
 
-/-- `P_G(k)` vanishes exactly when `G` has no proper colouring with `k` colours. -/
+/-- $`P_G(k)` vanishes exactly when {lean}`G` has no proper colouring with {lean}`k` colours. -/
 theorem eval_chromaticPolynomial_eq_zero_iff [Finite V] (G : SimpleGraph V) [Fintype G.edgeSet]
     {k : ℕ} : G.chromaticPolynomial.eval (k : ℤ) = 0 ↔ ¬G.Colorable k := by
   rw [← eval_chromaticPolynomial_pos_iff, not_lt, eval_chromaticPolynomial]
   exact ⟨fun h ↦ h.le, fun h ↦ le_antisymm h (Nat.cast_nonneg _)⟩
 
-/-- A graph with a vertex has no colouring with no colours: `P_G(0) = 0`. -/
+/-- A graph with a vertex has no colouring with no colours: $`P_G(0) = 0`. -/
 theorem eval_zero_chromaticPolynomial [Finite V] [Nonempty V] (G : SimpleGraph V)
     [Fintype G.edgeSet] : G.chromaticPolynomial.eval 0 = 0 := by
   simpa [colorable_zero_iff] using G.eval_chromaticPolynomial_eq_zero_iff (k := 0)
@@ -173,22 +180,22 @@ theorem Iso.chromaticPolynomial_eq {G : SimpleGraph V} {H : SimpleGraph W} [Fint
     rw [Finset.card_image_of_injective _ hinj, Finset.coe_image]
     exact congrArg ((-1) ^ #A * X ^ ·) (numComponents_image_map e.toEquiv _).symm
 
-/-- The graph without edges has chromatic polynomial `X ^ Nat.card V`. -/
+/-- The graph without edges has chromatic polynomial {lean}`(X : ℤ[X]) ^ Nat.card V`. -/
 @[simp]
 theorem chromaticPolynomial_bot [Fintype (⊥ : SimpleGraph V).edgeSet] :
     (⊥ : SimpleGraph V).chromaticPolynomial = X ^ Nat.card V := by
   rw [chromaticPolynomial, edgeFinset_eq_empty.2 rfl]
   simp
 
-/-- On an empty vertex type the chromatic polynomial is `1`, the count of the empty colouring. -/
+/-- On an empty vertex type the chromatic polynomial is $`1`, the count of the empty colouring. -/
 @[simp]
 theorem chromaticPolynomial_of_isEmpty [IsEmpty V] (G : SimpleGraph V) [Fintype G.edgeSet] :
     G.chromaticPolynomial = 1 := by
   obtain rfl : G = ⊥ := Subsingleton.elim _ _
   simp
 
-/-- The complete graph on `n` vertices has chromatic polynomial the falling factorial
-`X (X - 1) ⋯ (X - n + 1)`. -/
+/-- The complete graph on $`n` vertices has chromatic polynomial the falling factorial
+$`X (X - 1) \cdots (X - n + 1)`. -/
 @[simp]
 theorem chromaticPolynomial_top [Fintype (⊤ : SimpleGraph V).edgeSet] :
     (⊤ : SimpleGraph V).chromaticPolynomial = descPochhammer ℤ (Nat.card V) := by
@@ -210,7 +217,7 @@ theorem chromaticPolynomial_top [Fintype (⊤ : SimpleGraph V).edgeSet] :
   rw [descPochhammer_eval_eq_descFactorial, Nat.card_congr φ]
   simp only [Nat.card_eq_fintype_card, Fintype.card_embedding_eq, Fintype.card_fin]
 
-/-- **Disjoint unions.** The chromatic polynomial of a disjoint union of two graphs on finite
+/-- *Disjoint unions.* The chromatic polynomial of a disjoint union of two graphs on finite
 vertex types is the product of their chromatic polynomials. -/
 @[simp]
 theorem chromaticPolynomial_sum [Finite V] [Finite W] (G : SimpleGraph V) (H : SimpleGraph W)

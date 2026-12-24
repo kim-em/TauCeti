@@ -13,56 +13,62 @@ import TauCeti.Combinatorics.SimpleGraph.AdjMatrix.Weighted
 import TauCeti.Combinatorics.SimpleGraph.LapMatrix.QuadraticForm
 import TauCeti.Data.Matrix.DotProduct
 import TauCeti.LinearAlgebra.Matrix.QuadraticForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Motzkin–Straus inequality and the clique bounds of Wilf and Nikiforov
 
-Let `G` be a finite simple graph on a nonempty vertex type with `n` vertices, `m` edges, adjacency
-matrix `A`, clique number `ω` and largest adjacency eigenvalue `θ₁ = G.largestEigenvalue`.
-The Motzkin–Straus inequality states that each entrywise nonnegative vector `v` has
-`vᵀ A v ≤ (1 - 1/ω) (∑ v)²`, with equality for the uniform distribution on a largest clique.
-It gives Wilf's bound `θ₁ ≤ (1 - 1/ω) n` and Nikiforov's bound `θ₁² ≤ 2 (1 - 1/ω) m`.
+Let $`G` be a finite simple graph on a nonempty vertex type with $`n` vertices, $`m` edges,
+adjacency matrix $`A`, clique number $`\omega` and largest adjacency eigenvalue $`\theta_1`
+({name}`SimpleGraph.largestEigenvalue` of $`G`). The Motzkin–Straus inequality states that each
+entrywise nonnegative vector $`v` has $`v^T A v \le (1 - 1/\omega) (\sum v)^2`, with equality for
+the uniform distribution on a largest clique. It gives Wilf's bound $`\theta_1 \le (1 - 1/\omega) n`
+and Nikiforov's bound $`\theta_1^2 \le 2 (1 - 1/\omega) m`.
 
 ## Main statements
 
-* `SimpleGraph.dotProduct_mulVec_adjMatrix_of_isClique_support`: if the support of `v` is a clique,
-  then `vᵀ A v = (∑ v)² - ∑ v²`.
-* `SimpleGraph.dotProduct_mulVec_adjMatrix_le_of_nonneg`: the Motzkin–Straus inequality
-  `vᵀ A v ≤ (1 - 1/ω) (∑ v)²` for `0 ≤ v`.
-* `SimpleGraph.exists_dotProduct_mulVec_adjMatrix_eq_cliqueNum`: a nonnegative `v` with `∑ v = 1`
-  and `vᵀ A v = 1 - 1/ω`.
-* `SimpleGraph.dotProduct_mulVec_adjMatrix_le_cliqueNum`: the two statements above together.
-* `SimpleGraph.largestEigenvalue_le_one_sub_mul_card`: Wilf's bound `θ₁ ≤ (1 - 1/ω) n`.
-* `SimpleGraph.largestEigenvalue_sq_le_one_sub_mul_card_edgeFinset`: Nikiforov's bound
-  `θ₁² ≤ 2 (1 - 1/ω) m`.
-* `SimpleGraph.largestEigenvalue_le_cliqueNum`: the bounds of Wilf and Nikiforov together.
+* {forward}`SimpleGraph.dotProduct_mulVec_adjMatrix_of_isClique_support`: if the support of $`v` is
+  a clique, then $`v^T A v = (\sum v)^2 - \sum v^2`.
+* {forward}`SimpleGraph.dotProduct_mulVec_adjMatrix_le_of_nonneg`: the Motzkin–Straus inequality
+  $`v^T A v \le (1 - 1/\omega) (\sum v)^2` for $`0 \le v`.
+* {forward}`SimpleGraph.exists_dotProduct_mulVec_adjMatrix_eq_cliqueNum`: a nonnegative $`v` with
+  $`\sum v = 1` and $`v^T A v = 1 - 1/\omega`.
+* {forward}`SimpleGraph.dotProduct_mulVec_adjMatrix_le_cliqueNum`: the two statements above
+  together.
+* {forward}`SimpleGraph.largestEigenvalue_le_one_sub_mul_card`: Wilf's bound
+  $`\theta_1 \le (1 - 1/\omega) n`.
+* {forward}`SimpleGraph.largestEigenvalue_sq_le_one_sub_mul_card_edgeFinset`: Nikiforov's bound
+  $`\theta_1^2 \le 2 (1 - 1/\omega) m`.
+* {forward}`SimpleGraph.largestEigenvalue_le_cliqueNum`: the bounds of Wilf and Nikiforov together.
 
 ## Implementation notes
 
-The inequality is proved by strong induction on the size of the support of `v`, so no compactness
-argument is needed. If the support is a clique `s`, then `vᵀ A v = (∑ v)² - ∑ v²` and
-Cauchy-Schwarz gives `(∑ v)² ≤ |s| ∑ v² ≤ ω ∑ v²`. Otherwise the support has two different
-vertices `i` and `j` that are not adjacent. The form `vᵀ A v` is then affine along the direction
-`e_i - e_j`: moving the weight `v j` from `j` to `i` changes it by
-`2 v_j ((A v)_i - (A v)_j)`. After exchanging `i` and `j` if needed this is nonnegative, the sum
-`∑ v` is unchanged, and the support loses `j`.
+The inequality is proved by strong induction on the size of the support of $`v`, so no compactness
+argument is needed. If the support is a clique $`s`, then $`v^T A v = (\sum v)^2 - \sum v^2` and
+Cauchy-Schwarz gives $`(\sum v)^2 \le |s| \sum v^2 \le \omega \sum v^2`. Otherwise the support has
+two different vertices $`i` and $`j` that are not adjacent. The form $`v^T A v` is then affine along
+the direction $`e_i - e_j`: moving the weight $`v_j` from $`j` to $`i` changes it by
+$`2 v_j ((A v)_i - (A v)_j)`. After exchanging $`i` and $`j` if needed this is nonnegative, the sum
+$`\sum v` is unchanged, and the support loses $`j`.
 
-For Wilf's bound take a unit eigenvector `x` for `θ₁` and apply the inequality to `|x|`:
-`θ₁ = xᵀ A x ≤ |x|ᵀ A |x| ≤ (1 - 1/ω) (∑ |x|)² ≤ (1 - 1/ω) n`. For Nikiforov's bound,
-Cauchy-Schwarz over the edges gives
-`θ₁² = 4 (∑_{ij ∈ E} x_i x_j)² ≤ 4m ∑_{ij ∈ E} x_i² x_j²`, and twice the last sum is the form at
-the vector `x²`, which has entry sum `1`.
+For Wilf's bound take a unit eigenvector $`x` for $`\theta_1` and apply the inequality to $`|x|`:
+$`\theta_1 = x^T A x \le |x|^T A |x| \le (1 - 1/\omega) (\sum |x|)^2 \le (1 - 1/\omega) n`. For
+Nikiforov's bound, Cauchy-Schwarz over the edges gives
+$`\theta_1^2 = 4 (\sum_{ij \in E} x_i x_j)^2 \le 4m \sum_{ij \in E} x_i^2 x_j^2`, and twice the last
+sum is the form at the vector $`x^2`, which has entry sum $`1`.
 
 ## References
 
-* [CRS] D. Cvetković, P. Rowlinson, S. Simić, *An Introduction to the Theory of Graph Spectra*,
+* \[CRS\] D. Cvetković, P. Rowlinson, S. Simić, _An Introduction to the Theory of Graph Spectra_,
   Lemma 3.10.4, p. 89 and Theorem 3.10.5, p. 90.
-* [St] Z. Stanić, *Inequalities for Graph Eigenvalues*, Corollary 2.6, p. 32.
-* T. S. Motzkin, E. G. Straus, *Maxima for graphs and a new proof of a theorem of Turán*,
+* \[St\] Z. Stanić, _Inequalities for Graph Eigenvalues_, Corollary 2.6, p. 32.
+* T. S. Motzkin, E. G. Straus, _Maxima for graphs and a new proof of a theorem of Turán_,
   Canad. J. Math. 17 (1965), 533–540.
-* H. S. Wilf, *Spectral bounds for the clique and independence numbers of graphs*,
+* H. S. Wilf, _Spectral bounds for the clique and independence numbers of graphs_,
   J. Combin. Theory Ser. B 40 (1986), 113–117.
-* V. Nikiforov, *Some inequalities for the largest eigenvalue of a graph*,
+* V. Nikiforov, _Some inequalities for the largest eigenvalue of a graph_,
   Combin. Probab. Comput. 11 (2002), 179–189.
 -/
 
@@ -75,7 +81,7 @@ namespace SimpleGraph
 variable {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]
 
 omit [DecidableEq V] in
-/-- If the support of `v` is a clique, then `vᵀ A v = (∑ v)² - ∑ v²`. -/
+/-- If the support of {lean}`v` is a clique, then $`v^T A v = (\sum v)^2 - \sum v^2`. -/
 theorem dotProduct_mulVec_adjMatrix_of_isClique_support {v : V → ℝ}
     (hv : G.IsClique (Function.support v)) :
     v ⬝ᵥ (G.adjMatrix ℝ *ᵥ v) = (∑ x, v x) ^ 2 - ∑ x, v x ^ 2 := by
@@ -89,7 +95,7 @@ theorem dotProduct_mulVec_adjMatrix_of_isClique_support {v : V → ℝ}
   have h2 : v ⬝ᵥ v = ∑ x, v x ^ 2 := by simp [dotProduct, sq]
   linarith
 
-/-- If `i` and `j` are not adjacent, the adjacency form is affine along `e_i - e_j`. -/
+/-- If {lean}`i` and {lean}`j` are not adjacent, the adjacency form is affine along $`e_i - e_j`. -/
 private theorem dotProduct_mulVec_adjMatrix_add_smul_single_sub_single {i j : V}
     (hij : ¬G.Adj i j) (v : V → ℝ) (c : ℝ) :
     (v + c • (Pi.single i (1 : ℝ) - Pi.single j (1 : ℝ))) ⬝ᵥ
@@ -126,8 +132,8 @@ private theorem dotProduct_mulVec_adjMatrix_le_of_isClique_support {v : V → �
   exact sub_le_sub_left ((div_le_iff₀' hω).2 h1) _
 
 omit [DecidableEq V] in
-/-- If the support of a nonnegative `v` is not a clique, then some nonnegative `w` with the same
-entry sum and a strictly smaller support has `vᵀ A v ≤ wᵀ A w`. -/
+/-- If the support of a nonnegative {lean}`v` is not a clique, then some nonnegative $`w` with the
+same entry sum and a strictly smaller support has $`v^T A v \le w^T A w`. -/
 private theorem exists_card_support_lt_of_not_isClique_support {v : V → ℝ} (hv : 0 ≤ v)
     (hc : ¬G.IsClique (Function.support v)) :
     ∃ w : V → ℝ, 0 ≤ w ∧ ∑ x, w x = ∑ x, v x ∧ #{x | w x ≠ 0} < #{x | v x ≠ 0} ∧
@@ -182,8 +188,8 @@ private theorem exists_card_support_lt_of_not_isClique_support {v : V → ℝ} (
   linarith
 
 omit [DecidableEq V] in
-/-- **The Motzkin–Straus inequality.** With `ω` the clique number, each entrywise nonnegative
-`v` has `vᵀ A v ≤ (1 - 1/ω) (∑ v)²`. -/
+/-- *The Motzkin–Straus inequality.* With $`\omega` the clique number, each entrywise nonnegative
+{lean}`v` has $`v^T A v \le (1 - 1/\omega) (\sum v)^2`. -/
 theorem dotProduct_mulVec_adjMatrix_le_of_nonneg (v : V → ℝ) (hv : 0 ≤ v) :
     v ⬝ᵥ (G.adjMatrix ℝ *ᵥ v) ≤ (1 - 1 / (G.cliqueNum : ℝ)) * (∑ x, v x) ^ 2 := by
   induction hn : #{x | v x ≠ 0} using Nat.strong_induction_on generalizing v with
@@ -197,7 +203,7 @@ theorem dotProduct_mulVec_adjMatrix_le_of_nonneg (v : V → ℝ) (hv : 0 ≤ v) 
 
 omit [DecidableEq V] in
 /-- Equality in the Motzkin–Straus inequality holds for the uniform distribution on a largest
-clique: some entrywise nonnegative `v` with `∑ v = 1` has `vᵀ A v = 1 - 1/ω`. -/
+clique: some entrywise nonnegative $`v` with $`\sum v = 1` has $`v^T A v = 1 - 1/\omega`. -/
 theorem exists_dotProduct_mulVec_adjMatrix_eq_cliqueNum [Nonempty V] :
     ∃ v : V → ℝ, 0 ≤ v ∧ ∑ x, v x = 1 ∧
       v ⬝ᵥ (G.adjMatrix ℝ *ᵥ v) = 1 - 1 / (G.cliqueNum : ℝ) := by
@@ -224,8 +230,9 @@ theorem exists_dotProduct_mulVec_adjMatrix_eq_cliqueNum [Nonempty V] :
     simp only [h2, ← sum_mul, h1, one_pow, one_mul, one_div]
 
 omit [DecidableEq V] in
-/-- **The Motzkin–Straus inequality.** With `ω` the clique number, every nonnegative `v` has
-`vᵀ A v ≤ (1 - 1/ω) (∑ v)²`, and equality holds for some nonnegative `v` with `∑ v = 1`. -/
+/-- *The Motzkin–Straus inequality.* With $`\omega` the clique number, every nonnegative $`v` has
+$`v^T A v \le (1 - 1/\omega) (\sum v)^2`, and equality holds for some nonnegative $`v` with
+$`\sum v = 1`. -/
 theorem dotProduct_mulVec_adjMatrix_le_cliqueNum [Nonempty V] :
     (∀ v : V → ℝ, 0 ≤ v →
       v ⬝ᵥ (G.adjMatrix ℝ *ᵥ v) ≤ (1 - 1 / (G.cliqueNum : ℝ)) * (∑ x, v x) ^ 2) ∧
@@ -233,8 +240,8 @@ theorem dotProduct_mulVec_adjMatrix_le_cliqueNum [Nonempty V] :
       v ⬝ᵥ (G.adjMatrix ℝ *ᵥ v) = 1 - 1 / (G.cliqueNum : ℝ) :=
   ⟨G.dotProduct_mulVec_adjMatrix_le_of_nonneg, G.exists_dotProduct_mulVec_adjMatrix_eq_cliqueNum⟩
 
-/-- **Wilf's bound.** With `ω` the clique number and `n` the number of vertices,
-`θ₁ ≤ (1 - 1/ω) n`. -/
+/-- *Wilf's bound.* With $`\omega` the clique number and $`n` the number of vertices,
+$`\theta_1 \le (1 - 1/\omega) n`. -/
 theorem largestEigenvalue_le_one_sub_mul_card [Nonempty V] :
     G.largestEigenvalue ≤ (1 - 1 / (G.cliqueNum : ℝ)) * Fintype.card V := by
   have hω : (0 : ℝ) < G.cliqueNum := Nat.cast_pos.2 G.cliqueNum_ne_zero_of_finite.pos
@@ -257,8 +264,8 @@ theorem largestEigenvalue_le_one_sub_mul_card [Nonempty V] :
         G.dotProduct_mulVec_adjMatrix_le_of_nonneg y hy0
     _ ≤ (1 - 1 / (G.cliqueNum : ℝ)) * Fintype.card V := mul_le_mul_of_nonneg_left hCS hc
 
-/-- **Nikiforov's bound.** With `ω` the clique number and `m` the number of edges,
-`θ₁² ≤ 2 (1 - 1/ω) m`. -/
+/-- *Nikiforov's bound.* With $`\omega` the clique number and $`m` the number of edges,
+$`\theta_1^2 \le 2 (1 - 1/\omega) m`. -/
 theorem largestEigenvalue_sq_le_one_sub_mul_card_edgeFinset [Nonempty V] :
     G.largestEigenvalue ^ 2 ≤ 2 * (1 - 1 / (G.cliqueNum : ℝ)) * #G.edgeFinset := by
   obtain ⟨x, hx1, hθ⟩ := G.exists_dotProduct_self_eq_one_and_dotProduct_mulVec_eq_largestEigenvalue
@@ -289,8 +296,8 @@ theorem largestEigenvalue_sq_le_one_sub_mul_card_edgeFinset [Nonempty V] :
         mul_le_mul_of_nonneg_left hzMS (by positivity)
     _ = 2 * (1 - 1 / (G.cliqueNum : ℝ)) * #G.edgeFinset := by ring
 
-/-- **Wilf's and Nikiforov's bounds.** With `ω` the clique number,
-`θ₁ ≤ (1 - 1/ω) n` and `θ₁² ≤ 2 (1 - 1/ω) m`. -/
+/-- *Wilf's and Nikiforov's bounds.* With $`\omega` the clique number,
+$`\theta_1 \le (1 - 1/\omega) n` and $`\theta_1^2 \le 2 (1 - 1/\omega) m`. -/
 theorem largestEigenvalue_le_cliqueNum [Nonempty V] :
     largestEigenvalue G ≤ (1 - 1 / (G.cliqueNum : ℝ)) * Fintype.card V ∧
       largestEigenvalue G ^ 2 ≤

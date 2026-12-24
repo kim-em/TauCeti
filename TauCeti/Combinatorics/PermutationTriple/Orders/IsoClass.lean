@@ -7,17 +7,24 @@ module
 
 public import TauCeti.Combinatorics.PermutationTriple.IsoClass
 public import TauCeti.Combinatorics.PermutationTriple.Orders.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dividing-order conditions on isomorphism classes of permutation triples
 
 Simultaneous sheet relabeling conjugates the three components of a permutation triple, so the
-dividing-order condition `TauCeti.PermutationTriple.HasDividingOrders` is invariant under
-isomorphism and descends to `TauCeti.PermutationTriple.IsoClass`, `TauCeti.ConnectedIsoClass`, and
-`TauCeti.MarkedIsoClass`. Because the power equations `σ0 ^ a = 1`, `σ1 ^ b = 1`, `σinf ^ c = 1`
-are decidable in `Equiv.Perm (Fin n)`, the descended predicates on `IsoClass`, `ConnectedIsoClass`,
-and `MarkedIsoClass` are decidable as well, cutting out the computable finset
-`TauCeti.connectedIsoClassesWithDividingOrders`.
+dividing-order condition {name}`TauCeti.PermutationTriple.HasDividingOrders` is invariant under
+isomorphism and descends to {name}`TauCeti.PermutationTriple.IsoClass`,
+{name}`TauCeti.ConnectedIsoClass`, and {name}`TauCeti.MarkedIsoClass`. Because the power equations
+{forward_lean}`σ0 ^ a = 1`, {forward_lean}`σ1 ^ b = 1`,
+{forward_lean (ns := TauCeti.PermutationTriple.Equivalent)}`σinf ^ c = 1` are decidable in
+{forward_lean}`Equiv.Perm (Fin n)`, the descended predicates on
+{forward_lean (ns := TauCeti.PermutationTriple.Equivalent)}`IsoClass`,
+{forward_lean (ns := TauCeti.PermutationTriple.Equivalent)}`ConnectedIsoClass`, and
+{forward_lean (ns := TauCeti.PermutationTriple.Equivalent)}`MarkedIsoClass` are decidable as well,
+cutting out the computable finset {forward}`TauCeti.connectedIsoClassesWithDividingOrders`.
 -/
 
 open Equiv
@@ -46,12 +53,12 @@ instance (t : PermutationTriple n) (a b c : ℕ) : Decidable (t.HasDividingOrder
 
 namespace IsoClass
 
-/-- An isomorphism class of permutation triples has dividing orders `(a, b, c)` when its
-representatives satisfy `σ0 ^ a = 1`, `σ1 ^ b = 1`, and `σinf ^ c = 1`. -/
+/-- An isomorphism class of permutation triples has dividing orders $`(a, b, c)` when its
+representatives satisfy {lean}`σ0 ^ a = 1`, {lean}`σ1 ^ b = 1`, and {lean}`σinf ^ c = 1`. -/
 def HasDividingOrders (C : IsoClass n) (a b c : ℕ) : Prop :=
   lift (fun t ↦ t.HasDividingOrders a b c) (fun _ _ h ↦ propext h.hasDividingOrders_iff) C
 
-/-- The isomorphism class of `t` has dividing orders `(a, b, c)` iff `t` does. -/
+/-- The isomorphism class of {lean}`t` has dividing orders $`(a, b, c)` iff {lean}`t` does. -/
 @[simp]
 theorem hasDividingOrders_mk (t : PermutationTriple n) :
     (mk t).HasDividingOrders a b c ↔ t.HasDividingOrders a b c := by
@@ -68,18 +75,18 @@ end PermutationTriple
 
 namespace ConnectedIsoClass
 
-/-- A connected isomorphism class has dividing orders `(a, b, c)` when its underlying triple class
+/-- A connected isomorphism class has dividing orders $`(a, b, c)` when its underlying triple class
 does. -/
 def HasDividingOrders (C : ConnectedIsoClass n) (a b c : ℕ) : Prop :=
   C.forget.HasDividingOrders a b c
 
-/-- `ConnectedIsoClass.mk t` has dividing orders `(a, b, c)` iff `t.1` does. -/
+/-- {lean}`ConnectedIsoClass.mk t` has dividing orders $`(a, b, c)` iff {lean}`t.1` does. -/
 @[simp]
 theorem hasDividingOrders_mk (t : ConnectedTriple n) :
     (mk t).HasDividingOrders a b c ↔ t.val.HasDividingOrders a b c := by
   rw [HasDividingOrders, forget_mk, PermutationTriple.IsoClass.hasDividingOrders_mk]
 
-/-- Forgetting connectedness preserves `HasDividingOrders`. -/
+/-- Forgetting connectedness preserves {name}`HasDividingOrders`. -/
 theorem hasDividingOrders_forget (C : ConnectedIsoClass n) :
     C.forget.HasDividingOrders a b c ↔ C.HasDividingOrders a b c :=
   Iff.rfl
@@ -88,8 +95,8 @@ instance (C : ConnectedIsoClass n) (a b c : ℕ) : Decidable (C.HasDividingOrder
   Quotient.recOnSubsingleton C fun t ↦
     decidable_of_iff (t.val.HasDividingOrders a b c) (hasDividingOrders_mk t).symm
 
-/-- Connected isomorphism classes with dividing orders `(a, b, c)` are the connected elements of
-`PermutationTriple.IsoClass n` satisfying `HasDividingOrders a b c`. -/
+/-- Connected isomorphism classes with dividing orders $`(a, b, c)` are the connected elements of
+{lean}`PermutationTriple.IsoClass n` satisfying {forward_lean}`HasDividingOrders a b c`. -/
 def equivIsoClassSubtypeDividingOrders (n a b c : ℕ) :
     {C : ConnectedIsoClass n // C.HasDividingOrders a b c} ≃
       {C : PermutationTriple.IsoClass n // C.IsConnected ∧ C.HasDividingOrders a b c} :=
@@ -99,7 +106,8 @@ def equivIsoClassSubtypeDividingOrders (n a b c : ℕ) :
     (Equiv.subtypeSubtypeEquivSubtypeInter
       PermutationTriple.IsoClass.IsConnected (fun C ↦ C.HasDividingOrders a b c))
 
-/-- `equivIsoClassSubtypeDividingOrders` acts on underlying classes via `ConnectedIsoClass.forget`.
+/-- {name}`equivIsoClassSubtypeDividingOrders` acts on underlying classes via
+{name}`ConnectedIsoClass.forget`.
 -/
 @[simp]
 theorem coe_equivIsoClassSubtypeDividingOrders_apply
@@ -110,8 +118,9 @@ theorem coe_equivIsoClassSubtypeDividingOrders_apply
   obtain ⟨t, rfl⟩ := mk_surjective C
   simp [equivIsoClassSubtypeDividingOrders]
 
-/-- The inverse of `equivIsoClassSubtypeDividingOrders` sends `IsoClass.mk t` to
-`ConnectedIsoClass.mk ⟨t, ...⟩`. -/
+/-- The inverse of {name}`equivIsoClassSubtypeDividingOrders` sends
+{forward_lean (ns := TauCeti.PermutationTriple.Equivalent)}`IsoClass.mk t` to
+{lean}`ConnectedIsoClass.mk ⟨t, (PermutationTriple.IsoClass.isConnected_mk t).mp h.1⟩`. -/
 @[simp]
 theorem coe_equivIsoClassSubtypeDividingOrders_symm_mk (t : PermutationTriple n)
     (h : (PermutationTriple.IsoClass.mk t).IsConnected ∧
@@ -128,20 +137,20 @@ theorem coe_equivIsoClassSubtypeDividingOrders_symm_mk (t : PermutationTriple n)
 
 end ConnectedIsoClass
 
-/-- The computable finset of connected isomorphism classes of degree `n` whose component orders
-divide `(a, b, c)`. -/
+/-- The computable finset of connected isomorphism classes of degree {lean}`n` whose component
+orders divide $`(a, b, c)`. -/
 @[expose] def connectedIsoClassesWithDividingOrders (n a b c : ℕ) : Finset (ConnectedIsoClass n) :=
   Finset.univ.filter fun C ↦ C.HasDividingOrders a b c
 
-/-- A connected class belongs to `connectedIsoClassesWithDividingOrders n a b c` iff it satisfies
-`HasDividingOrders a b c`. -/
+/-- A connected class belongs to {lean}`connectedIsoClassesWithDividingOrders n a b c` iff it
+satisfies {forward_lean (ns := TauCeti.PermutationTriple.Equivalent)}`HasDividingOrders a b c`. -/
 @[simp]
 theorem mem_connectedIsoClassesWithDividingOrders {C : ConnectedIsoClass n} :
     C ∈ connectedIsoClassesWithDividingOrders n a b c ↔ C.HasDividingOrders a b c := by
   simp [connectedIsoClassesWithDividingOrders]
 
-/-- The cardinality of `connectedIsoClassesWithDividingOrders n a b c` equals `Nat.card` of the
-subtype `{C : ConnectedIsoClass n // C.HasDividingOrders a b c}`. -/
+/-- The cardinality of {lean}`connectedIsoClassesWithDividingOrders n a b c` equals {name}`Nat.card`
+of the subtype {lean}`{C : ConnectedIsoClass n // C.HasDividingOrders a b c}`. -/
 theorem card_connectedIsoClassesWithDividingOrders (n a b c : ℕ) :
     (connectedIsoClassesWithDividingOrders n a b c).card =
       Nat.card {C : ConnectedIsoClass n // C.HasDividingOrders a b c} := by
@@ -158,18 +167,18 @@ theorem connectedIsoClassesWithDividingOrders_zero (a b c : ℕ) :
 
 namespace MarkedIsoClass
 
-/-- A marked isomorphism class has dividing orders `(a, b, c)` when its underlying connected class
+/-- A marked isomorphism class has dividing orders $`(a, b, c)` when its underlying connected class
 does. -/
 def HasDividingOrders (m : MarkedIsoClass n) (a b c : ℕ) : Prop :=
   m.forget.HasDividingOrders a b c
 
-/-- `MarkedIsoClass.mk t i` has dividing orders `(a, b, c)` iff `t.1` does. -/
+/-- {lean}`MarkedIsoClass.mk t i` has dividing orders $`(a, b, c)` iff {lean}`t.1` does. -/
 @[simp]
 theorem hasDividingOrders_mk (t : ConnectedTriple n) (i : Fin n) :
     (mk t i).HasDividingOrders a b c ↔ t.val.HasDividingOrders a b c := by
   rw [HasDividingOrders, forget_mk, ConnectedIsoClass.hasDividingOrders_mk]
 
-/-- Forgetting the marked sheet preserves `HasDividingOrders`. -/
+/-- Forgetting the marked sheet preserves {name}`HasDividingOrders`. -/
 theorem hasDividingOrders_forget (m : MarkedIsoClass n) :
     m.forget.HasDividingOrders a b c ↔ m.HasDividingOrders a b c :=
   Iff.rfl

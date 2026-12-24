@@ -7,41 +7,46 @@ module
 
 public import Mathlib.Combinatorics.SimpleGraph.Dart
 public import Mathlib.GroupTheory.QuotientGroup.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The first cohomology of a simple graph
 
-A simple graph is a one-dimensional cell complex, with its vertices as `0`-cells and its edges as
-`1`-cells. With coefficients in a commutative group `A`, written multiplicatively, a `1`-cochain
+A simple graph is a one-dimensional cell complex, with its vertices as $`0`-cells and its edges as
+$`1`-cells. With coefficients in a commutative group $`A`, written multiplicatively, a $`1`-cochain
 is therefore a function on the darts (oriented edges) which is inverted by reversing a dart, the
-coboundary of a function `φ` on the vertices is the `1`-cochain `d ↦ φ d.snd / φ d.fst`, and,
-since there are no `2`-cells, every `1`-cochain is a cocycle. The first cohomology `H¹(G, A)` is
-the group of `1`-cochains modulo coboundaries.
+coboundary of a function $`\varphi` on the vertices is the $`1`-cochain
+$`d \mapsto \varphi(\operatorname{snd}(d)) / \varphi(\operatorname{fst}(d))`, and, since there are
+no $`2`-cells, every $`1`-cochain is a cocycle. The first cohomology $`H^1(G, A)` is the group of
+$`1`-cochains modulo coboundaries.
 
 This is the group in which Couture's classification of skew-zigzag algebras takes its values, with
-`A = kˣ` the units of the coefficient ring.
+$`A = k^x` the units of the coefficient ring.
 
 ## Main definitions
 
-* `SimpleGraph.oneCochains`: the group of `A`-valued `1`-cochains of a simple graph.
-* `SimpleGraph.coboundary`: the coboundary of a function on the vertices.
-* `SimpleGraph.FirstCohomology`: the first cohomology group `H¹(G, A)`.
-* `SimpleGraph.FirstCohomology.mk`: the cohomology class of a `1`-cochain.
-* `SimpleGraph.FirstCohomology.lift`: the universal property of first cohomology.
-* `SimpleGraph.FirstCohomology.congr`: an equivalence of `1`-cochain groups matching coboundaries
-  induces an equivalence of first cohomology groups.
+* {forward}`SimpleGraph.oneCochains`: the group of $`A`-valued $`1`-cochains of a simple graph.
+* {forward}`SimpleGraph.coboundary`: the coboundary of a function on the vertices.
+* {forward}`SimpleGraph.FirstCohomology`: the first cohomology group $`H^1(G, A)`.
+* {forward}`SimpleGraph.FirstCohomology.mk`: the cohomology class of a $`1`-cochain.
+* {forward}`SimpleGraph.FirstCohomology.lift`: the universal property of first cohomology.
+* {forward}`SimpleGraph.FirstCohomology.congr`: an equivalence of $`1`-cochain groups matching
+  coboundaries induces an equivalence of first cohomology groups.
 
 ## Main results
 
-* `SimpleGraph.FirstCohomology.mk_surjective`: every cohomology class is the class of a cochain.
-* `SimpleGraph.FirstCohomology.mk_eq_one_iff`: a cochain has trivial class exactly when it is a
-  coboundary.
-* `SimpleGraph.FirstCohomology.mk_eq_mk_iff`: two cochains have the same class exactly when they
-  differ by a coboundary.
+* {forward}`SimpleGraph.FirstCohomology.mk_surjective`: every cohomology class is the class of a
+  cochain.
+* {forward}`SimpleGraph.FirstCohomology.mk_eq_one_iff`: a cochain has trivial class exactly when it
+  is a coboundary.
+* {forward}`SimpleGraph.FirstCohomology.mk_eq_mk_iff`: two cochains have the same class exactly when
+  they differ by a coboundary.
 
 ## References
 
-C. Couture, *Skew-Zigzag Algebras*, Section 4, https://arxiv.org/abs/1509.08405, for the first
+C. Couture, _Skew-Zigzag Algebras_, Section 4, https://arxiv.org/abs/1509.08405, for the first
 cohomology of a graph with coefficients in the units of a field.
 -/
 
@@ -51,8 +56,8 @@ namespace SimpleGraph
 
 variable {V : Type*} (G : SimpleGraph V) (A : Type*) [CommGroup A]
 
-/-- The group of `A`-valued **`1`-cochains** of a simple graph: the functions on its darts which
-are inverted by reversing a dart. -/
+/-- The group of {lean}`A`-valued *$`1`-cochains* of a simple graph: the functions on its darts
+which are inverted by reversing a dart. -/
 def oneCochains : Subgroup (G.Dart → A) where
   carrier := {σ | ∀ d : G.Dart, σ d.symm = (σ d)⁻¹}
   mul_mem' hσ hτ d := by simp only [Pi.mul_apply, hσ d, hτ d, mul_inv]
@@ -61,11 +66,11 @@ def oneCochains : Subgroup (G.Dart → A) where
 
 variable {G A}
 
-/-- A function on the darts is a `1`-cochain exactly when reversing a dart inverts its value. -/
+/-- A function on the darts is a $`1`-cochain exactly when reversing a dart inverts its value. -/
 theorem mem_oneCochains_iff {σ : G.Dart → A} :
     σ ∈ G.oneCochains A ↔ ∀ d : G.Dart, σ d.symm = (σ d)⁻¹ := Iff.rfl
 
-/-- The value of a `1`-cochain on a reversed dart is the inverse of its value on the dart. -/
+/-- The value of a $`1`-cochain on a reversed dart is the inverse of its value on the dart. -/
 @[simp]
 theorem oneCochains_apply_symm (σ : G.oneCochains A) (d : G.Dart) :
     (σ : G.Dart → A) d.symm = ((σ : G.Dart → A) d)⁻¹ :=
@@ -73,8 +78,9 @@ theorem oneCochains_apply_symm (σ : G.oneCochains A) (d : G.Dart) :
 
 variable (G A)
 
-/-- The **coboundary** of a function `φ` on the vertices of a simple graph: the `1`-cochain whose
-value on a dart is the value of `φ` at its target divided by the value at its source. -/
+/-- The *coboundary* of a function $`\varphi` on the vertices of a simple graph: the $`1`-cochain
+whose value on a dart is the value of $`\varphi` at its target divided by the value at its source.
+-/
 def coboundary : (V → A) →* G.oneCochains A where
   toFun φ := ⟨fun d ↦ φ d.snd / φ d.fst, fun d ↦ by simp [inv_div]⟩
   map_one' := by ext; simp
@@ -89,8 +95,8 @@ theorem coboundary_apply (φ : V → A) (d : G.Dart) :
 
 variable (G A)
 
-/-- The **first cohomology** `H¹(G, A)` of a simple graph with coefficients in a commutative
-group: its `1`-cochains modulo the coboundaries of functions on its vertices. -/
+/-- The *first cohomology* $`H^1(G, A)` of a simple graph with coefficients in a commutative
+group: its $`1`-cochains modulo the coboundaries of functions on its vertices. -/
 def FirstCohomology : Type _ :=
   G.oneCochains A ⧸ (G.coboundary A).range
 
@@ -99,20 +105,20 @@ namespace FirstCohomology
 instance : CommGroup (G.FirstCohomology A) :=
   inferInstanceAs (CommGroup (G.oneCochains A ⧸ (G.coboundary A).range))
 
-/-- The **cohomology class** of a `1`-cochain. -/
+/-- The *cohomology class* of a $`1`-cochain. -/
 def mk : G.oneCochains A →* G.FirstCohomology A :=
   QuotientGroup.mk' _
 
 variable {G A}
 
-/-- Every cohomology class is the class of a `1`-cochain. -/
+/-- Every cohomology class is the class of a $`1`-cochain. -/
 theorem mk_surjective : Function.Surjective (mk G A) :=
   QuotientGroup.mk'_surjective _
 
 variable {M : Type*} [Monoid M]
 
-/-- **Universal property of first cohomology.** A homomorphism from `1`-cochains which is trivial
-on coboundaries descends to a homomorphism from `H¹(G, A)`. -/
+/-- *Universal property of first cohomology.* A homomorphism from $`1`-cochains which is trivial
+on coboundaries descends to a homomorphism from $`H^1(G, A)`. -/
 def lift (f : G.oneCochains A →* M) (h : (G.coboundary A).range ≤ f.ker) :
     G.FirstCohomology A →* M :=
   QuotientGroup.lift _ f h
@@ -123,7 +129,7 @@ theorem lift_mk (f : G.oneCochains A →* M) (h : (G.coboundary A).range ≤ f.k
     (c : G.oneCochains A) : lift f h (mk G A c) = f c :=
   QuotientGroup.lift_mk' _ h c
 
-/-- The lift is the unique homomorphism from `H¹(G, A)` agreeing with the original homomorphism
+/-- The lift is the unique homomorphism from $`H^1(G, A)` agreeing with the original homomorphism
 on cohomology classes. -/
 theorem lift_unique (f : G.oneCochains A →* M) (h : (G.coboundary A).range ≤ f.ker)
     (g : G.FirstCohomology A →* M) (hg : ∀ c, g (mk G A c) = f c) : g = lift f h :=
@@ -131,7 +137,7 @@ theorem lift_unique (f : G.oneCochains A →* M) (h : (G.coboundary A).range ≤
     obtain ⟨c, rfl⟩ := mk_surjective x
     exact (hg c).trans (lift_mk f h c).symm
 
-/-- **A `1`-cochain has trivial cohomology class exactly when it is a coboundary.** -/
+/-- *A $`1`-cochain has trivial cohomology class exactly when it is a coboundary.* -/
 theorem mk_eq_one_iff {σ : G.oneCochains A} : mk G A σ = 1 ↔ ∃ φ : V → A, G.coboundary A φ = σ :=
   (QuotientGroup.eq_one_iff σ).trans (G.coboundary A).mem_range
 
@@ -140,8 +146,8 @@ theorem mk_eq_one_iff {σ : G.oneCochains A} : mk G A σ = 1 ↔ ∃ φ : V → 
 theorem mk_coboundary (φ : V → A) : mk G A (G.coboundary A φ) = 1 :=
   mk_eq_one_iff.mpr ⟨φ, rfl⟩
 
-/-- **Two `1`-cochains have the same cohomology class exactly when they differ by a
-coboundary.** -/
+/-- *Two $`1`-cochains have the same cohomology class exactly when they differ by a
+coboundary.* -/
 theorem mk_eq_mk_iff {σ τ : G.oneCochains A} :
     mk G A σ = mk G A τ ↔ ∃ φ : V → A, τ = σ * G.coboundary A φ :=
   (QuotientGroup.mk'_eq_mk' _).trans <| by

@@ -8,59 +8,63 @@ module
 public import TauCeti.Combinatorics.PermutationTriple.LMFDB.PassportRecord.Basic
 public import TauCeti.Combinatorics.PermutationTriple.Passport.BranchPoints
 import TauCeti.Combinatorics.PermutationTriple.Passport.Examples
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tabulated representatives of branch-point orbits of passports
 
-The LMFDB does not store one row per ordered passport. Reordering the three branch points
-`0`, `1`, `∞` acts on ordered passports, and of each orbit of this action the database tabulates a
-single ordered passport, keeping every isomorphism class of connected triples in that chosen
-ordered passport. A `TauCeti.PermutationTriple.LMFDB.TabulatedPassport` records the stored ordered
-passport together with its admissibility. The assertion it supports about a given ordered
-passport `P` is `TauCeti.PermutationTriple.LMFDB.TabulatedPassport.IsRepresentativeOf`: the stored
-ordered passport lies in the branch-point orbit of `P`, and nothing stronger.
+The LMFDB does not store one row per ordered passport. Reordering the three branch points $`0`,
+$`1`, $`\infty` acts on ordered passports, and of each orbit of this action the database tabulates a
+single ordered passport, keeping every isomorphism class of connected triples in that chosen ordered
+passport. A {forward}`TauCeti.PermutationTriple.LMFDB.TabulatedPassport` records the stored ordered
+passport together with its admissibility. The assertion it supports about a given ordered passport
+$`P` is {forward}`TauCeti.PermutationTriple.LMFDB.TabulatedPassport.IsRepresentativeOf`: the stored
+ordered passport lies in the branch-point orbit of $`P`, and nothing stronger.
 
 The stored classes are the classes of the stored ordered passport, not of its orbit. The other
 ordered passports of the orbit have classes of their own: reordering the branch points maps the
 classes of one ordered passport of the orbit bijectively onto those of another
-(`TauCeti.PassportSpec.classSetEquivReindexBranchPoints`), so a count such as the passport size
-transports across the orbit, but distinct ordered passports of one orbit share no class
-(`TauCeti.OrderedPassport.disjoint_classSet_of_mem_orbit`).
+({name}`TauCeti.PassportSpec.classSetEquivReindexBranchPoints`), so a count such as the passport
+size transports across the orbit, but distinct ordered passports of one orbit share no class
+({name}`TauCeti.OrderedPassport.disjoint_classSet_of_mem_orbit`).
 
 The database chooses its representative by an ordering of labels that has no stable mathematical
 description. The choice is therefore carrier-only data, like the trailing letter of a map label,
 and nothing here derives it: no canonical representative of an orbit is defined, and the torus
 passport gives two different tabulated passports, each with classes, representing the same orbit
-(`TauCeti.PermutationTriple.LMFDB.TabulatedPassport.exists_isRepresentativeOf_ne`).
+({forward}`TauCeti.PermutationTriple.LMFDB.TabulatedPassport.exists_isRepresentativeOf_ne`).
 
 The tabulated passport of a passport row is the passport of its reference triple
-(`TauCeti.PermutationTriple.LMFDB.TabulatedPassport.ofTriple`): the stored triples of a valid row
-are classes of exactly that ordered passport of its orbit, and the stored passport size is the size
-of every ordered passport of the orbit.
+({forward}`TauCeti.PermutationTriple.LMFDB.TabulatedPassport.ofTriple`): the stored triples of a
+valid row are classes of exactly that ordered passport of its orbit, and the stored passport size is
+the size of every ordered passport of the orbit.
 
 ## Main definitions
 
-* `TauCeti.PermutationTriple.LMFDB.TabulatedPassport`: a stored admissible ordered passport.
-* `TauCeti.PermutationTriple.LMFDB.TabulatedPassport.IsRepresentativeOf`: the stored ordered
-  passport lies in the branch-point orbit of a given ordered passport.
+* {forward}`TauCeti.PermutationTriple.LMFDB.TabulatedPassport`: a stored admissible ordered
+  passport.
+* {forward}`TauCeti.PermutationTriple.LMFDB.TabulatedPassport.IsRepresentativeOf`: the stored
+  ordered passport lies in the branch-point orbit of a given ordered passport.
 
 ## Main results
 
-* `TauCeti.PermutationTriple.LMFDB.TabulatedPassport.isRepresentativeOf_iff_of_mem_orbit`: the
-  assertion depends only on the orbit of the given ordered passport.
-* `TauCeti.PermutationTriple.LMFDB.TabulatedPassport.IsRepresentativeOf.passportSize_eq`: the
-  stored ordered passport has the size of the given one.
-* `TauCeti.PermutationTriple.LMFDB.TabulatedPassport.IsRepresentativeOf.disjoint_classSet`:
+* {forward}`TauCeti.PermutationTriple.LMFDB.TabulatedPassport.isRepresentativeOf_iff_of_mem_orbit`:
+  the assertion depends only on the orbit of the given ordered passport.
+* {forward}`TauCeti.PermutationTriple.LMFDB.TabulatedPassport.IsRepresentativeOf.passportSize_eq`:
+  the stored ordered passport has the size of the given one.
+* {forward}`TauCeti.PermutationTriple.LMFDB.TabulatedPassport.IsRepresentativeOf.disjoint_classSet`:
   different representatives of one orbit share no class.
-* `TauCeti.PermutationTriple.LMFDB.TabulatedPassport.exists_isRepresentativeOf_ne`: an orbit can
-  have several representatives with classes.
-* `TauCeti.PermutationTriple.LMFDB.PassportRecord.IsValidAt.mk_mem_classSet_iff_eq`: a stored
-  triple of a valid row is a class of an ordered passport of the orbit only when that ordered
+* {forward}`TauCeti.PermutationTriple.LMFDB.TabulatedPassport.exists_isRepresentativeOf_ne`: an
+  orbit can have several representatives with classes.
+* {forward}`TauCeti.PermutationTriple.LMFDB.PassportRecord.IsValidAt.mk_mem_classSet_iff_eq`: a
+  stored triple of a valid row is a class of an ordered passport of the orbit only when that ordered
   passport is the stored one.
 
 ## References
 
-* M. Musty, S. Schiavone, J. Sijsling, J. Voight, *A database of Belyi maps*, Proceedings of the
+* M. Musty, S. Schiavone, J. Sijsling, J. Voight, _A database of Belyi maps_, Proceedings of the
   Thirteenth Algorithmic Number Theory Symposium, Open Book Series 2, 2019, Algorithm 2.3.1.
 -/
 
@@ -72,13 +76,13 @@ namespace TauCeti
 namespace PermutationTriple
 namespace LMFDB
 
-/-- A tabulated passport in degree `n`: the ordered passport a database stores as the
+/-- A tabulated passport in degree {lean}`n`: the ordered passport a database stores as the
 representative of its orbit under reordering the branch points, with a proof that it is
 admissible.
 
-It is a structure of its own rather than an `TauCeti.OrderedPassport`, so that the branch-point
-action on ordered passports does not act on it: the stored representative is fixed data, and a
-tabulated passport asserts nothing about the other ordered passports of its orbit. -/
+It is a structure of its own rather than an {name}`TauCeti.OrderedPassport`, so that the
+branch-point action on ordered passports does not act on it: the stored representative is fixed
+data, and a tabulated passport asserts nothing about the other ordered passports of its orbit. -/
 @[ext]
 structure TabulatedPassport (n : ℕ) where
   /-- The stored ordered passport. -/
@@ -103,16 +107,16 @@ theorem toOrderedPassport_injective :
     Function.Injective (toOrderedPassport : TabulatedPassport n → OrderedPassport n) :=
   fun _ _ h ↦ TabulatedPassport.ext (congrArg Subtype.val h)
 
-/-- The tabulated passport `T` represents the ordered passport `P`: the stored ordered passport
-lies in the orbit of `P` under reordering the branch points.
+/-- The tabulated passport {lean}`T` represents the ordered passport {lean}`P`: the stored ordered
+passport lies in the orbit of {lean}`P` under reordering the branch points.
 
-This is the only assertion a tabulated passport supports about `P`. It does not say which ordered
-passport of the orbit is stored. -/
+This is the only assertion a tabulated passport supports about {lean}`P`. It does not say which
+ordered passport of the orbit is stored. -/
 def IsRepresentativeOf (T : TabulatedPassport n) (P : OrderedPassport n) : Prop :=
   T.toOrderedPassport ∈ orbit (Perm (Fin 3))ᵐᵒᵖ P
 
-/-- A tabulated passport represents `P` exactly when its stored ordered passport is obtained from
-`P` by reordering the branch points. -/
+/-- A tabulated passport represents {lean}`P` exactly when its stored ordered passport is obtained
+from {lean}`P` by reordering the branch points. -/
 theorem isRepresentativeOf_iff {T : TabulatedPassport n} {P : OrderedPassport n} :
     T.IsRepresentativeOf P ↔ ∃ ρ : Perm (Fin 3), P.val.reindexBranchPoints ρ = T.stored := by
   rw [IsRepresentativeOf, mem_orbit_iff]
@@ -171,7 +175,7 @@ theorem disjoint_classSet (hT : T.IsRepresentativeOf P) (hT' : T'.IsRepresentati
 end IsRepresentativeOf
 
 /-- The tabulated passport of a connected triple: its stored ordered passport is the passport of
-the triple. This is the tabulated passport of a passport row with reference triple `t`. -/
+the triple. This is the tabulated passport of a passport row with reference triple {lean}`t`. -/
 noncomputable def ofTriple (t : ConnectedTriple n) : TabulatedPassport n :=
   ⟨t.passportOf, t.isAdmissible_passportOf⟩
 
@@ -183,8 +187,8 @@ noncomputable def ofTriple (t : ConnectedTriple n) : TabulatedPassport n :=
   Subtype.ext t.coe_orderedPassportOf.symm
 
 /-- The choice of representative is not determined by the orbit: the passport of the torus triple
-and its reordering by the exchange of `1` and `∞` are different tabulated passports, each with
-classes, representing the same orbit. -/
+and its reordering by the exchange of $`1` and $`\infty` are different tabulated passports, each
+with classes, representing the same orbit. -/
 theorem exists_isRepresentativeOf_ne :
     ∃ (P : OrderedPassport 4) (T T' : TabulatedPassport 4),
       T.IsRepresentativeOf P ∧ T'.IsRepresentativeOf P ∧ T ≠ T' ∧

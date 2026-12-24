@@ -11,105 +11,116 @@ public import TauCeti.Combinatorics.SimpleGraph.Connectivity.Menger
 public import TauCeti.Data.ENat.Lattice
 import Mathlib.SetTheory.Cardinal.NatCard
 import TauCeti.Combinatorics.SimpleGraph.Sum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Vertex reachability and vertex connectivity of simple graphs
 
-Two vertices `u, v` of a simple graph `G` are `k`-vertex-reachable, `G.IsVertexReachable k u v`,
-when they remain reachable after deleting any set of fewer than `k` vertices other than `u` and
-`v`; deletion of a set `s` is the subgraph `G.induce sᶜ` induced on the remaining vertices. The
-graph is `k`-vertex-connected, `G.IsVertexConnected k`, when it has at least `k + 1` vertices (more
-than `k` for finite `k`, infinitely many for `k = ⊤`) and any two vertices are
-`k`-vertex-reachable. Thus a single vertex is `0`- but not `1`-vertex-connected,
-and the complete graph on `n ≥ 1` vertices is `(n - 1)`- but not `n`-vertex-connected. The
-complete bipartite graph `K_(m, n)` has vertex connectivity `min m n`: deleting fewer vertices
-leaves a vertex on each side, to one of which every remaining vertex is adjacent, while deleting
-the smaller side leaves the larger one without edges. The numerical
-vertex connectivity `G.vertexConnectivity` is the supremum in `ℕ∞` of the natural thresholds at
-which `G` is vertex-connected; it is `0` on the empty vertex type and finite on a finite one.
+Two vertices $`u, v` of a simple graph $`G` are $`k`-vertex-reachable,
+{forward_lean (ns := SimpleGraph)}`SimpleGraph.IsVertexReachable (G : SimpleGraph V) k u v`, when
+they remain reachable after deleting any set of fewer than $`k` vertices other than $`u` and $`v`;
+deletion of a set $`s` is the subgraph
+{forward_lean (ns := SimpleGraph)}`(G : SimpleGraph V).induce sᶜ` induced on the remaining
+vertices. The graph is $`k`-vertex-connected,
+{forward_lean (ns := SimpleGraph)}`SimpleGraph.IsVertexConnected (G : SimpleGraph V) k`, when it has
+at least $`k + 1` vertices (more than $`k` for finite $`k`, infinitely many for $`k = \top`) and any
+two vertices are $`k`-vertex-reachable. Thus a single vertex is $`0`- but not $`1`-vertex-connected,
+and the complete graph on $`n \ge 1` vertices is $`(n - 1)`- but not $`n`-vertex-connected. The
+complete bipartite graph $`K_{m, n}` has vertex connectivity $`\min(m, n)`: deleting fewer vertices
+leaves a vertex on each side, to one of which every remaining vertex is adjacent, while deleting the
+smaller side leaves the larger one without edges. The numerical vertex connectivity
+{forward}`SimpleGraph.vertexConnectivity` of $`G` is the supremum in {lean}`ℕ∞` of the natural
+thresholds at which $`G` is vertex-connected; it is $`0` on the empty vertex type and finite on a
+finite one.
 
-Adjacent vertices are `k`-vertex-reachable for every `k`, since no deletion of other vertices can
+Adjacent vertices are $`k`-vertex-reachable for every $`k`, since no deletion of other vertices can
 separate them. Vertex reachability is therefore not transitive, and for adjacent vertices it
 says nothing beyond the single edge. On a finite vertex type, Menger's theorem identifies
-`k`-vertex-reachability of any two vertices with the existence of `k` paths pairwise sharing
+$`k`-vertex-reachability of any two vertices with the existence of $`k` paths pairwise sharing
 no vertex other than their ends; both sides hold trivially for equal or adjacent vertices. On a
-finite graph with more than `k` vertices,
-`k`-vertex-connectivity is the existence of `k` such paths between every two distinct vertices,
+finite graph with more than $`k` vertices,
+$`k`-vertex-connectivity is the existence of $`k` such paths between every two distinct vertices,
 adjacent ones included.
 
-Whitney's inequality compares the two connectivity notions: deleting fewer than `k` edges can
-be simulated by deleting fewer than `k` vertices, one end of each deleted edge, so a
-`k`-vertex-connected graph is `k`-edge-connected and `G.vertexConnectivity ≤ G.edgeConnectivity`.
-Together with `SimpleGraph.edgeConnectivity_le_minDegree`, this bounds vertex connectivity by
+Whitney's inequality compares the two connectivity notions: deleting fewer than $`k` edges can be
+simulated by deleting fewer than $`k` vertices, one end of each deleted edge, so a
+$`k`-vertex-connected graph is $`k`-edge-connected and
+{forward_lean (ns := SimpleGraph)}`SimpleGraph.vertexConnectivity (G : SimpleGraph V) ≤ SimpleGraph.edgeConnectivity G`.
+Together with {name}`SimpleGraph.edgeConnectivity_le_minDegree`, this bounds vertex connectivity by
 edge connectivity and edge connectivity by minimum degree on a finite graph with at least two
-vertices. The inequality is due to H. Whitney, *Congruent
-graphs and the connectivity of graphs*, Amer. J. Math. 54 (1932), 150–168; the proof follows
-R. Diestel, *Graph Theory*, Proposition 1.4.2, made local to a pair of vertices.
+vertices. The inequality is due to H. Whitney, *Congruent graphs and the connectivity of graphs*,
+Amer. J. Math. 54 (1932), 150–168; the proof follows R. Diestel, _Graph Theory_, Proposition 1.4.2,
+made local to a pair of vertices.
 
 The definitions follow the proposal
-[mathlib4#33355](https://github.com/leanprover-community/mathlib4/pull/33355), and their shape
-and API follow Mathlib's `SimpleGraph.IsEdgeReachable` and `SimpleGraph.IsEdgeConnected`. The
-numerical invariant follows the multigraph `Graph.edgeConnectivity` in
-`TauCeti.Combinatorics.Graph.Connectivity.EdgeConnectivity`, a supremum in `ℕ∞` of natural
-thresholds. The vertex count condition is the usual one, as in R. Diestel, *Graph Theory*, 5th
-ed., Graduate Texts in Mathematics 173, Springer, 2017, Section 1.4.
+[mathlib4#33355](https://github.com/leanprover-community/mathlib4/pull/33355), and their shape and
+API follow Mathlib's {name}`SimpleGraph.IsEdgeReachable` and {name}`SimpleGraph.IsEdgeConnected`.
+The numerical invariant follows the multigraph
+{name (scope := "TauCeti.Combinatorics.Graph.Connectivity.EdgeConnectivity")}`Graph.edgeConnectivity`
+in {module -checked}`TauCeti.Combinatorics.Graph.Connectivity.EdgeConnectivity`, a supremum in
+{lean}`ℕ∞` of natural thresholds. The vertex count condition is the usual one, as in R. Diestel,
+_Graph Theory_, 5th ed., Graduate Texts in Mathematics 173, Springer, 2017, Section 1.4.
 
 ## Main definitions
 
-* `SimpleGraph.IsVertexReachable G k u v`: `u` and `v` stay reachable after deleting fewer than
-  `k` other vertices.
-* `SimpleGraph.IsVertexConnected G k`: `G` has at least `k + 1` vertices, any two of which are
-  `k`-vertex-reachable.
-* `SimpleGraph.vertexConnectivity G`: the supremum in `ℕ∞` of the natural thresholds at which `G`
-  is vertex-connected.
+* {forward_lean}`SimpleGraph.IsVertexReachable G k u v`: $`u` and $`v` stay reachable after deleting
+  fewer than $`k` other vertices.
+* {forward_lean}`SimpleGraph.IsVertexConnected G k`: $`G` has at least $`k + 1` vertices, any two of
+  which are $`k`-vertex-reachable.
+* {forward_lean}`SimpleGraph.vertexConnectivity G`: the supremum in {lean}`ℕ∞` of the natural
+  thresholds at which $`G` is vertex-connected.
 
 ## Main results
 
-* `SimpleGraph.isVertexReachable_one`, `SimpleGraph.isVertexConnected_one`: the threshold `1` is
-  reachability, respectively connectedness on at least two vertices.
-* `SimpleGraph.isVertexConnected_two_iff`: 2-vertex-connectivity is connectedness on at least
-  three vertices with no cut vertex.
-* `SimpleGraph.Iso.isVertexReachable_iff`, `SimpleGraph.Iso.isVertexConnected_iff`: vertex
-  reachability and connectivity are invariant under graph isomorphism.
-* `SimpleGraph.isVertexConnected_iff`: `G` is `k`-vertex-connected exactly when it has at least
-  `k + 1` vertices and stays preconnected after deleting fewer than `k` vertices.
-* `SimpleGraph.isVertexReachable_of_pairwise_internallyDisjoint`: `k` walks pairwise sharing no
-  vertex other than their ends make their ends `k`-vertex-reachable.
-* `SimpleGraph.isVertexConnected_iff_le_vertexConnectivity`: on a nonempty vertex type, the
-  numerical invariant records exactly the thresholds at which `G` is vertex-connected.
-* `SimpleGraph.vertexConnectivity_add_one_le_card`: on a nonempty vertex type, `κ + 1` is at
-  most the number of vertices, where `κ` is the vertex connectivity.
-* `SimpleGraph.vertexConnectivity_top`: the complete graph has vertex connectivity
-  `ENat.card V - 1`.
-* `SimpleGraph.vertexConnectivity_completeBipartiteGraph`: the complete bipartite graph on
-  `V ⊕ W` has vertex connectivity `min (ENat.card V) (ENat.card W)`.
-* `SimpleGraph.IsVertexConnected.isEdgeConnected`,
-  `SimpleGraph.vertexConnectivity_le_edgeConnectivity`: **Whitney's inequality**: a
-  `k`-vertex-connected graph is `k`-edge-connected, so vertex connectivity is at most edge
+* {forward}`SimpleGraph.isVertexReachable_one`, {forward}`SimpleGraph.isVertexConnected_one`: the
+  threshold $`1` is reachability, respectively connectedness on at least two vertices.
+* {forward}`SimpleGraph.isVertexConnected_two_iff`: 2-vertex-connectivity is connectedness on at
+  least three vertices with no cut vertex.
+* {forward}`SimpleGraph.Iso.isVertexReachable_iff`,
+  {forward}`SimpleGraph.Iso.isVertexConnected_iff`: vertex reachability and connectivity are
+  invariant under graph isomorphism.
+* {forward}`SimpleGraph.isVertexConnected_iff`: $`G` is $`k`-vertex-connected exactly when it has at
+  least $`k + 1` vertices and stays preconnected after deleting fewer than $`k` vertices.
+* {forward}`SimpleGraph.isVertexReachable_of_pairwise_internallyDisjoint`: $`k` walks pairwise
+  sharing no vertex other than their ends make their ends $`k`-vertex-reachable.
+* {forward}`SimpleGraph.isVertexConnected_iff_le_vertexConnectivity`: on a nonempty vertex type, the
+  numerical invariant records exactly the thresholds at which $`G` is vertex-connected.
+* {forward}`SimpleGraph.vertexConnectivity_add_one_le_card`: on a nonempty vertex type,
+  $`\kappa + 1` is at most the number of vertices, where $`\kappa` is the vertex connectivity.
+* {forward}`SimpleGraph.vertexConnectivity_top`: the complete graph has vertex connectivity
+  {forward_lean}`ENat.card V - 1`.
+* {forward}`SimpleGraph.vertexConnectivity_completeBipartiteGraph`: the complete bipartite graph on
+  $`V \oplus W` has vertex connectivity {forward_lean}`min (ENat.card V) (ENat.card W)`.
+* {forward}`SimpleGraph.IsVertexConnected.isEdgeConnected`,
+  {forward}`SimpleGraph.vertexConnectivity_le_edgeConnectivity`: *Whitney's inequality*: a
+  $`k`-vertex-connected graph is $`k`-edge-connected, so vertex connectivity is at most edge
   connectivity. No finiteness assumption is needed.
-* `SimpleGraph.isVertexReachable_iff_exists_paths`: **Menger's theorem**, predicate form.
-* `SimpleGraph.isVertexConnected_iff_forall_exists_paths`: the **global form of Menger's
-  theorem**: on a vertex type `V` with `k < Nat.card V` (which forces `V` to be finite),
-  `k`-vertex-connectivity is the existence of `k` distinct internally disjoint paths between every
-  two distinct vertices.
-* `SimpleGraph.Walk.reachable_induce_coe_of_mem_support`,
-  `SimpleGraph.Walk.reachable_start_induce_coe`: lifting walks in `G` with `toSubgraph ≤ K` to
-  reachability in induced subgraphs of `K.coe`.
-* `SimpleGraph.reachable_induce_compl_of_mem_verts_toSubgraph_of_encard_le_one`: after deleting at
-  most one vertex of `K`, every remaining vertex of a path in `K` between two vertices of a
-  subgraph `L ≤ K` is joined to a remaining vertex of `L`.
-* `SimpleGraph.Walk.IsCycle.isVertexConnected_two_toSubgraph`: the subgraph traced by a cycle is
-  `2`-vertex-connected, with no finiteness assumption.
+* {forward}`SimpleGraph.isVertexReachable_iff_exists_paths`: *Menger's theorem*, predicate form.
+* {forward}`SimpleGraph.isVertexConnected_iff_forall_exists_paths`: the *global form of Menger's
+  theorem*: on a vertex type $`V` with {forward_lean}`k < Nat.card V` (which forces $`V` to be
+  finite), $`k`-vertex-connectivity is the existence of $`k` distinct internally disjoint paths
+  between every two distinct vertices.
+* {forward}`SimpleGraph.Walk.reachable_induce_coe_of_mem_support`,
+  {forward}`SimpleGraph.Walk.reachable_start_induce_coe`: lifting walks in $`G` with
+  {name}`SimpleGraph.Walk.toSubgraph` at most $`K` to reachability in induced subgraphs of
+  {forward_lean}`(K : SimpleGraph.Subgraph G).coe`.
+* {forward}`SimpleGraph.reachable_induce_compl_of_mem_verts_toSubgraph_of_encard_le_one`: after
+  deleting at most one vertex of $`K`, every remaining vertex of a path in $`K` between two vertices
+  of a subgraph $`L \le K` is joined to a remaining vertex of $`L`.
+* {forward}`SimpleGraph.Walk.IsCycle.isVertexConnected_two_toSubgraph`: the subgraph traced by a
+  cycle is $`2`-vertex-connected, with no finiteness assumption.
 
 ## Implementation notes
 
 The Menger statements are derived from the witness forms in
-`TauCeti.Combinatorics.SimpleGraph.Connectivity.Menger`. For adjacent vertices `s` and `t` of a
-`k`-vertex-connected graph, `SimpleGraph.exists_paths_vertexSeparator_card_add_one_eq` gives
-`#X + 1` paths together with a set `X` separating `s` from `t` after the edge `s(s, t)` is deleted.
-If `#X + 1 < k`, some vertex `w` lies outside `X ∪ {s, t}`, and deleting `X` together with `t`, or
-with `s`, leaves `w` reachable from `s`, or from `t`, by walks avoiding the edge `s(s, t)`; so `X`
-does not separate `s` from `t`. Hence `k ≤ #X + 1`.
+{module}`TauCeti.Combinatorics.SimpleGraph.Connectivity.Menger`. For adjacent vertices $`s` and $`t`
+of a $`k`-vertex-connected graph, {name}`SimpleGraph.exists_paths_vertexSeparator_card_add_one_eq`
+gives $`\#X + 1` paths together with a set $`X` separating $`s` from $`t` after the edge $`s(s, t)`
+is deleted. If $`\#X + 1 < k`, some vertex $`w` lies outside $`X \cup \{s, t\}`, and deleting $`X`
+together with $`t`, or with $`s`, leaves $`w` reachable from $`s`, or from $`t`, by walks avoiding
+the edge $`s(s, t)`; so $`X` does not separate $`s` from $`t`. Hence $`k \le \#X + 1`.
 -/
 
 public section
@@ -125,8 +136,8 @@ variable {V : Type u} {G H : SimpleGraph V} {k l : ℕ∞} {u v w : V}
 /-! ### Vertex reachability -/
 
 variable (G k u v) in
-/-- Two vertices are `k`-vertex-reachable if they remain reachable after deleting any set of fewer
-than `k` vertices other than themselves. -/
+/-- Two vertices are {lean}`k`-vertex-reachable if they remain reachable after deleting any set of
+fewer than {lean}`k` vertices other than themselves. -/
 def IsVertexReachable : Prop :=
   ∀ ⦃s : Set V⦄, s.encard < k → (hu : u ∉ s) → (hv : v ∉ s) →
     (G.induce sᶜ).Reachable ⟨u, hu⟩ ⟨v, hv⟩
@@ -136,8 +147,8 @@ theorem isVertexReachable_def : G.IsVertexReachable k u v ↔
       (G.induce sᶜ).Reachable ⟨u, hu⟩ ⟨v, hv⟩ :=
   Iff.rfl
 
-/-- Vertex reachability through walks: after deleting fewer than `k` vertices other than `u` and
-`v`, some walk from `u` to `v` avoids the deleted vertices. -/
+/-- Vertex reachability through walks: after deleting fewer than {lean}`k` vertices other than
+{lean}`u` and {lean}`v`, some walk from {lean}`u` to {lean}`v` avoids the deleted vertices. -/
 theorem isVertexReachable_iff_exists_walk : G.IsVertexReachable k u v ↔
     ∀ ⦃s : Set V⦄, s.encard < k → u ∉ s → v ∉ s → ∃ p : G.Walk u v, ∀ x ∈ p.support, x ∉ s := by
   simp only [isVertexReachable_def, reachable_induce_iff, Set.mem_compl_iff]
@@ -172,7 +183,7 @@ theorem IsVertexReachable.mono (hGH : G ≤ H) (h : G.IsVertexReachable k u v) :
 protected theorem IsVertexReachable.zero : G.IsVertexReachable 0 u v := by
   simp [isVertexReachable_def]
 
-/-- Reachability is `1`-vertex-reachability. -/
+/-- Reachability is $`1`-vertex-reachability. -/
 @[simp]
 theorem isVertexReachable_one : G.IsVertexReachable 1 u v ↔ G.Reachable u v := by
   simp [isVertexReachable_iff_exists_walk, Reachable]
@@ -181,13 +192,13 @@ theorem IsVertexReachable.reachable (hk : k ≠ 0) (h : G.IsVertexReachable k u 
     G.Reachable u v :=
   isVertexReachable_one.mp (h.anti (Order.one_le_iff_ne_zero.mpr hk))
 
-/-- Adjacent vertices are `k`-vertex-reachable for every `k`. -/
+/-- Adjacent vertices are {lean}`k`-vertex-reachable for every {lean}`k`. -/
 theorem Adj.isVertexReachable (h : G.Adj u v) : G.IsVertexReachable k u v :=
   isVertexReachable_iff_exists_walk.2 fun _ _ hu hv ↦ ⟨h.toWalk, by simp [hu, hv]⟩
 
-/-- **Weak duality for vertex reachability.** If there are `n` walks from `u` to `v` pairwise
-sharing no vertex other than `u` and `v`, then `u` and `v` are `n`-vertex-reachable. No finiteness
-assumption on `V` is needed. -/
+/-- *Weak duality for vertex reachability.* If there are {lean}`n` walks from {lean}`u` to {lean}`v`
+pairwise sharing no vertex other than {lean}`u` and {lean}`v`, then {lean}`u` and {lean}`v` are
+{lean}`n`-vertex-reachable. No finiteness assumption on {lean}`V` is needed. -/
 theorem isVertexReachable_of_pairwise_internallyDisjoint {n : ℕ} {P : Fin n → G.Walk u v}
     (hP : Pairwise fun i j ↦ (P i).InternallyDisjoint (P j)) : G.IsVertexReachable n u v := by
   -- A set of fewer than `n` vertices is finite, so weak duality for internally disjoint walks
@@ -227,9 +238,9 @@ end Iso
 /-! ### Vertex connectivity -/
 
 variable (G k) in
-/-- A graph is `k`-vertex-connected if it has at least `k + 1` vertices and any two vertices are
-`k`-vertex-reachable. For finite `k` this asks for more than `k` vertices; for `k = ⊤` it asks for
-infinitely many. -/
+/-- A graph is {lean}`k`-vertex-connected if it has at least $`k + 1` vertices and any two vertices
+are {lean}`k`-vertex-reachable. For finite {lean}`k` this asks for more than {lean}`k` vertices; for
+$`k = \top` it asks for infinitely many. -/
 def IsVertexConnected : Prop :=
   k + 1 ≤ ENat.card V ∧ ∀ u v, G.IsVertexReachable k u v
 
@@ -237,8 +248,8 @@ theorem isVertexConnected_def :
     G.IsVertexConnected k ↔ k + 1 ≤ ENat.card V ∧ ∀ u v, G.IsVertexReachable k u v :=
   Iff.rfl
 
-/-- A graph is `k`-vertex-connected exactly when it has at least `k + 1` vertices and stays
-preconnected after deleting any set of fewer than `k` vertices. -/
+/-- A graph is {lean}`k`-vertex-connected exactly when it has at least $`k + 1` vertices and stays
+preconnected after deleting any set of fewer than {lean}`k` vertices. -/
 theorem isVertexConnected_iff : G.IsVertexConnected k ↔
     k + 1 ≤ ENat.card V ∧ ∀ ⦃s : Set V⦄, s.encard < k → (G.induce sᶜ).Preconnected :=
   and_congr_right fun _ ↦ ⟨fun h _ hs ⟨u, hu⟩ ⟨v, hv⟩ ↦ h u v hs hu hv,
@@ -285,12 +296,12 @@ theorem IsVertexConnected.mono (hGH : G ≤ H) (h : G.IsVertexConnected k) :
     H.IsVertexConnected k :=
   ⟨h.1, fun u v ↦ (h.2 u v).mono hGH⟩
 
-/-- A graph is `0`-vertex-connected exactly when its vertex type is nonempty. -/
+/-- A graph is $`0`-vertex-connected exactly when its vertex type is nonempty. -/
 @[simp]
 theorem isVertexConnected_zero : G.IsVertexConnected 0 ↔ Nonempty V := by
   simp [isVertexConnected_def, ENat.one_le_card_iff_nonempty]
 
-/-- A graph is `1`-vertex-connected exactly when it is connected and has at least two
+/-- A graph is $`1`-vertex-connected exactly when it is connected and has at least two
 vertices. -/
 @[simp]
 theorem isVertexConnected_one : G.IsVertexConnected 1 ↔ G.Connected ∧ Nontrivial V := by
@@ -338,7 +349,8 @@ theorem IsVertexConnected.preconnected (hk : k ≠ 0) (h : G.IsVertexConnected k
 theorem IsVertexConnected.connected (hk : k ≠ 0) (h : G.IsVertexConnected k) : G.Connected :=
   (connected_iff G).2 ⟨h.preconnected hk, h.nonempty⟩
 
-/-- The complete graph is `k`-vertex-connected exactly when it has at least `k + 1` vertices. -/
+/-- The complete graph is {lean}`k`-vertex-connected exactly when it has at least $`k + 1` vertices.
+-/
 @[simp]
 theorem isVertexConnected_top_iff : (⊤ : SimpleGraph V).IsVertexConnected k ↔
     k + 1 ≤ ENat.card V := by
@@ -349,8 +361,9 @@ theorem isVertexConnected_top_iff : (⊤ : SimpleGraph V).IsVertexConnected k �
 
 /-! ### Subgraph walks and cycle connectivity -/
 
-/-- Any two vertices in `s : Set K.verts` whose underlying vertices lie on a walk `r` in `G` with
-`r.toSubgraph ≤ K` whose support stays in `s` are mutually reachable in `K.coe.induce s`. -/
+/-- Any two vertices in {lean}`s : Set K.verts` whose underlying vertices lie on a walk {lean}`r` in
+{lean}`G` with {lean}`r.toSubgraph ≤ K` whose support stays in {lean}`s` are mutually reachable in
+{lean}`K.coe.induce s`. -/
 theorem Walk.reachable_induce_coe_of_mem_support {K : G.Subgraph} {s : Set K.verts}
     {a b : V} {r : G.Walk a b} (hrK : r.toSubgraph ≤ K)
     (hrs : ∀ z : K.verts, z.val ∈ r.support → z ∈ s)
@@ -375,8 +388,9 @@ theorem Walk.reachable_induce_coe_of_mem_support {K : G.Subgraph} {s : Set K.ver
   · rw [Walk.support_induce, List.mem_attachWith]
     exact hmem.mp hq
 
-/-- If a walk `r` in `G` has `r.toSubgraph ≤ K` and every vertex of `r` in `K.verts` belongs to
-`s`, then every vertex of `r` is reachable from `r`'s start in `K.coe.induce s`. -/
+/-- If a walk {lean}`r` in {lean}`G` has {lean}`r.toSubgraph ≤ K` and every vertex of {lean}`r` in
+{lean}`K.verts` belongs to {lean}`s`, then every vertex of {lean}`r` is reachable from {lean}`r`'s
+start in {lean}`K.coe.induce s`. -/
 theorem Walk.reachable_start_induce_coe {K : G.Subgraph} {s : Set K.verts}
     {a b : V} (r : G.Walk a b) (hrK : r.toSubgraph ≤ K)
     (hrs : ∀ z : K.verts, z.val ∈ r.support → z ∈ s) {x : K.verts} (hx : x.val ∈ r.support) :
@@ -385,8 +399,9 @@ theorem Walk.reachable_start_induce_coe {K : G.Subgraph} {s : Set K.verts}
       ⟨x, hrs x hx⟩ :=
   r.reachable_induce_coe_of_mem_support hrK hrs r.start_mem_support hx
 
-/-- If a path `p` with both ends in `L` lies in `K ≥ L` and at most one vertex `s` of `K` is
-deleted, every remaining vertex of `p` is still joined in `K` to a remaining vertex of `L`. -/
+/-- If a path {lean}`p` with both ends in {lean}`L` lies in $`K \ge L` and at most one vertex
+{lean}`s` of {lean}`K` is deleted, every remaining vertex of {lean}`p` is still joined in {lean}`K`
+to a remaining vertex of {lean}`L`. -/
 theorem reachable_induce_compl_of_mem_verts_toSubgraph_of_encard_le_one {K L : G.Subgraph}
     {u v : V} {p : G.Walk u v} (hp : p.IsPath) (hpK : p.toSubgraph ≤ K) (hu : u ∈ L.verts)
     (hv : v ∈ L.verts) (hLK : L ≤ K) {s : Set K.verts} (hs1 : s.encard ≤ 1) {w : K.verts}
@@ -415,8 +430,8 @@ theorem reachable_induce_compl_of_mem_verts_toSubgraph_of_encard_le_one {K L : G
     exact ⟨⟨u, hu⟩, hus,
       q.reachable_induce_coe_of_mem_support hqK hqs q.end_mem_support q.start_mem_support⟩
 
-/-- Deleting a nonempty set `s` of at most one vertex from the subgraph traced by a cycle leaves the
-remaining vertices pairwise reachable. -/
+/-- Deleting a nonempty set {lean}`s` of at most one vertex from the subgraph traced by a cycle
+leaves the remaining vertices pairwise reachable. -/
 private theorem Walk.IsCycle.reachable_induce_coe_compl_of_encard_le_one {c : G.Walk u u}
     (hc : c.IsCycle) {s : Set c.toSubgraph.verts} {x₀ : c.toSubgraph.verts} (hx₀ : x₀ ∈ s)
     (hs1 : s.encard ≤ 1) (p q' : ↑(sᶜ : Set c.toSubgraph.verts)) :
@@ -457,7 +472,7 @@ private theorem Walk.IsCycle.reachable_induce_coe_compl_of_encard_le_one {c : G.
         exact hpq.resolve_left hpx
       exact r.reachable_induce_coe_of_mem_support hr_sub hrs (hmem_r p) (hmem_r q')
 
-/-- The subgraph traced by any cycle in a simple graph is `2`-vertex-connected, with no finiteness
+/-- The subgraph traced by any cycle in a simple graph is $`2`-vertex-connected, with no finiteness
 assumption. -/
 theorem Walk.IsCycle.isVertexConnected_two_toSubgraph {c : G.Walk u u} (hc : c.IsCycle) :
     c.toSubgraph.coe.IsVertexConnected 2 := by
@@ -489,8 +504,8 @@ theorem Walk.IsCycle.isVertexConnected_two_toSubgraph {c : G.Walk u u} (hc : c.I
 /-! ### The numerical invariant -/
 
 variable (G) in
-/-- The vertex connectivity of a simple graph: the supremum in `ℕ∞` of the natural thresholds `k`
-at which it is `k`-vertex-connected. It is `0` on the empty vertex type. -/
+/-- The vertex connectivity of a simple graph: the supremum in {lean}`ℕ∞` of the natural thresholds
+$`k` at which it is $`k`-vertex-connected. It is $`0` on the empty vertex type. -/
 noncomputable def vertexConnectivity : ℕ∞ :=
   ⨆ (k : ℕ) (_ : G.IsVertexConnected k), (k : ℕ∞)
 
@@ -529,7 +544,7 @@ theorem vertexConnectivity_ne_top [Finite V] : G.vertexConnectivity ≠ ⊤ :=
   ne_top_of_le_ne_top ENat.card_lt_top_of_finite.ne vertexConnectivity_le_card
 
 /-- On a nonempty vertex type, the vertex connectivity plus one is at most the number of
-vertices, so the vertex connectivity is strictly less than it when `V` is finite. -/
+vertices, so the vertex connectivity is strictly less than it when {lean}`V` is finite. -/
 theorem vertexConnectivity_add_one_le_card [Nonempty V] :
     G.vertexConnectivity + 1 ≤ ENat.card V := by
   cases finite_or_infinite V
@@ -556,7 +571,7 @@ theorem vertexConnectivity_of_subsingleton [Subsingleton V] : G.vertexConnectivi
   · exact le_antisymm (vertexConnectivity_le_card_sub_one.trans
       (tsub_eq_zero_of_le ENat.card_le_one).le) bot_le
 
-/-- The complete graph on `V` has vertex connectivity `ENat.card V - 1`. -/
+/-- The complete graph on {lean}`V` has vertex connectivity {lean}`ENat.card V - 1`. -/
 @[simp]
 theorem vertexConnectivity_top : (⊤ : SimpleGraph V).vertexConnectivity = ENat.card V - 1 := by
   cases isEmpty_or_nonempty V
@@ -594,8 +609,8 @@ private theorem le_card_left_of_isVertexConnected_completeBipartiteGraph {W : Ty
   norm_cast at this
   omega
 
-/-- A complete bipartite graph is `k`-vertex-connected for every positive `k` up to the sizes of
-both sides: deleting fewer than `k` vertices leaves a vertex on each side. -/
+/-- A complete bipartite graph is {lean}`k`-vertex-connected for every positive {lean}`k` up to the
+sizes of both sides: deleting fewer than {lean}`k` vertices leaves a vertex on each side. -/
 private theorem isVertexConnected_completeBipartiteGraph_of_le {W : Type*} {k : ℕ}
     (hk : k ≠ 0) (hV : (k : ℕ∞) ≤ ENat.card V) (hW : (k : ℕ∞) ≤ ENat.card W) :
     (completeBipartiteGraph V W).IsVertexConnected k := by
@@ -639,9 +654,9 @@ theorem vertexConnectivity_completeBipartiteGraph {W : Type*} :
 
 /-! ### Menger's theorem -/
 
-/-- **Menger's theorem for vertex reachability.** Two vertices `s` and `t` of
-a simple graph on a finite vertex type are `k`-vertex-reachable exactly when there are `k` paths
-from `s` to `t` pairwise sharing no vertex other than `s` and `t`. -/
+/-- *Menger's theorem for vertex reachability.* Two vertices {lean}`s` and {lean}`t` of a simple
+graph on a finite vertex type are {lean}`k`-vertex-reachable exactly when there are {lean}`k` paths
+from {lean}`s` to {lean}`t` pairwise sharing no vertex other than {lean}`s` and {lean}`t`. -/
 theorem isVertexReachable_iff_exists_paths [Finite V] {s t : V} (k : ℕ) :
     G.IsVertexReachable k s t ↔ ∃ P : Fin k → G.Walk s t, (∀ i, (P i).IsPath) ∧
       Pairwise fun i j ↦ (P i).InternallyDisjoint (P j) :=
@@ -649,8 +664,8 @@ theorem isVertexReachable_iff_exists_paths [Finite V] {s t : V} (k : ℕ) :
       h (by simpa using hX) hs ht,
     fun ⟨_, _, hP⟩ ↦ isVertexReachable_of_pairwise_internallyDisjoint hP⟩
 
-/-- If `x` and `w` stay reachable after deleting `y` and the vertices of `X`, they stay reachable
-after deleting the edge `s(x, y)` and the vertices of `X`. -/
+/-- If {lean}`x` and {lean}`w` stay reachable after deleting {lean}`y` and the vertices of
+{lean}`X`, they stay reachable after deleting the edge $`s(x, y)` and the vertices of {lean}`X`. -/
 private theorem reachable_induce_deleteEdges_of_isVertexReachable {x y : V} {X : Finset V}
     (h : G.IsVertexReachable k x w) (hk : (#X + 1 : ℕ∞) < k) (hxy : x ≠ y) (hwy : w ≠ y)
     (hx : x ∉ X) (hw : w ∉ X) :
@@ -665,10 +680,10 @@ private theorem reachable_induce_deleteEdges_of_isVertexReachable {x y : V} {X :
   · rw [Walk.support_transfer] at hz
     exact fun hzX ↦ hp z hz (Set.mem_insert_of_mem _ hzX)
 
-/-- **The global form of Menger's theorem.** A simple graph on a vertex type `V` with
-`k < Nat.card V` (which forces `V` to be finite) is `k`-vertex-connected exactly when every two
-distinct vertices `s` and `t`, adjacent or not, are joined by `k` distinct paths pairwise sharing
-no vertex other than `s` and `t`. -/
+/-- *The global form of Menger's theorem.* A simple graph on a vertex type {lean}`V` with
+{lean}`k < Nat.card V` (which forces {lean}`V` to be finite) is {lean}`k`-vertex-connected exactly
+when every two distinct vertices $`s` and $`t`, adjacent or not, are joined by {lean}`k` distinct
+paths pairwise sharing no vertex other than $`s` and $`t`. -/
 theorem isVertexConnected_iff_forall_exists_paths {k : ℕ} (hk : k < Nat.card V) :
     G.IsVertexConnected k ↔ ∀ s t, s ≠ t → ∃ P : Fin k → G.Walk s t, Function.Injective P ∧
       (∀ i, (P i).IsPath) ∧ Pairwise fun i j ↦ (P i).InternallyDisjoint (P j) := by
@@ -718,8 +733,9 @@ theorem isVertexConnected_iff_forall_exists_paths {k : ℕ} (hk : k < Nat.card V
 
 /-! ### Whitney's inequality -/
 
-/-- For a set `F` of edges and two vertices `u, v`, a set of at most `|F \ {s(u, v)}|` vertices,
-none of them `u` or `v`, contains an end of every edge of `G` in `F` other than `s(u, v)`. -/
+/-- For a set {lean}`F` of edges and two vertices $`u, v`, a set of at most
+$`|F \setminus \{s(u, v)\}|` vertices, none of them {lean}`u` or {lean}`v`, contains an end of every
+edge of {lean}`G` in {lean}`F` other than $`s(u, v)`. -/
 private theorem exists_endpoints_of_edges (F : Set (Sym2 V)) (u v : V) :
     ∃ S : Set V, u ∉ S ∧ v ∉ S ∧ S.encard ≤ (F \ {s(u, v)}).encard ∧
       ∀ ⦃x y⦄, G.Adj x y → s(x, y) ∈ F → s(x, y) ≠ s(u, v) → x ∈ S ∨ y ∈ S := by
@@ -746,8 +762,9 @@ private theorem exists_endpoints_of_edges (F : Set (Sym2 V)) (u v : V) :
     rcases Sym2.mem_iff.1 (hpick he).1 with h | h <;> rw [h] at hmem
     exacts [.inl hmem, .inr hmem]
 
-/-- A walk avoiding a set `S` of vertices that contains an end of every edge of `G` in `F` other
-than `s(u, v)` survives the deletion of `F`, provided it does not use `s(u, v) ∈ F`. -/
+/-- A walk avoiding a set {lean}`S` of vertices that contains an end of every edge of {lean}`G` in
+{lean}`F` other than $`s(u, v)` survives the deletion of {lean}`F`, provided it does not use
+$`s(u, v) \in F`. -/
 private theorem reachable_deleteEdges_of_walk {F : Set (Sym2 V)} {S : Set V} {a b : V}
     (hS : ∀ ⦃x y⦄, G.Adj x y → s(x, y) ∈ F → s(x, y) ≠ s(u, v) → x ∈ S ∨ y ∈ S)
     (p : G.Walk a b) (hp : ∀ x ∈ p.support, x ∉ S) (huv : s(u, v) ∈ p.edges → s(u, v) ∉ F) :
@@ -760,8 +777,8 @@ private theorem reachable_deleteEdges_of_walk {F : Set (Sym2 V)} {S : Set V} {a 
     · exact hp x (p.fst_mem_support_of_mem_edges he) hx
     · exact hp y (p.snd_mem_support_of_mem_edges he) hy
 
-/-- **Whitney's inequality**, predicate form: a `k`-vertex-connected graph is
-`k`-edge-connected. -/
+/-- *Whitney's inequality*, predicate form: a {lean}`k`-vertex-connected graph is
+{lean}`k`-edge-connected. -/
 theorem IsVertexConnected.isEdgeConnected (h : G.IsVertexConnected k) : G.IsEdgeConnected k := by
   intro u v F hF
   -- Pick an end other than `u` and `v` of every edge of `F` other than `s(u, v)`; a walk from `u`
@@ -793,7 +810,7 @@ theorem IsVertexConnected.isEdgeConnected (h : G.IsVertexConnected k) : G.IsEdge
       ((hSF.trans (Set.encard_le_encard Set.sdiff_subset)).trans_lt hF) hu hv
     exact reachable_deleteEdges_of_walk hS p hp fun he hF ↦ huv ⟨hF, p.adj_of_mem_edges he⟩
 
-/-- **Whitney's inequality**: the vertex connectivity of a simple graph is at most its edge
+/-- *Whitney's inequality*: the vertex connectivity of a simple graph is at most its edge
 connectivity. -/
 theorem vertexConnectivity_le_edgeConnectivity : G.vertexConnectivity ≤ G.edgeConnectivity :=
   iSup₂_le fun _ hk ↦ isEdgeConnected_iff_le_edgeConnectivity.1 hk.isEdgeConnected

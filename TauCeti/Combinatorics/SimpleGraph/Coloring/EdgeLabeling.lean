@@ -10,31 +10,35 @@ public import Mathlib.Combinatorics.SimpleGraph.Coloring.EdgeLabeling
 import Mathlib.Data.Fintype.BigOperators
 import Mathlib.Data.Set.Finite.Lattice
 import TauCeti.Combinatorics.SimpleGraph.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Colour graphs of edge labellings
 
-For an edge labelling `C` of a graph and a label `k`, Mathlib's `C.labelGraph k` is the graph of
-the edges labelled `k`. The degrees of these graphs at a vertex sum to the size of its
-neighbourhood in the original graph (`SimpleGraph.EdgeLabeling.sum_degree_labelGraph`), which is
-`Fintype.card V - 1` for a complete graph on a finite vertex type. For two colours on a complete
-graph, the graph of colour `0` is the complement of the graph of colour `1`
-(`SimpleGraph.TopEdgeLabeling.labelGraph_zero_eq_compl`).
+For an edge labelling $`C` of a graph and a label $`k`, Mathlib's
+{name}`SimpleGraph.EdgeLabeling.labelGraph` of $`C` at $`k` is the graph of the edges labelled $`k`.
+The degrees of these graphs at a vertex sum to the size of its neighbourhood in the original graph
+({forward}`SimpleGraph.EdgeLabeling.sum_degree_labelGraph`), which is
+{lean}`∀ (V : Type) [Fintype V], Fintype.card V - 1 = Fintype.card V - 1` for a complete graph on a
+finite vertex type. For two colours on a complete graph, the graph of colour $`0` is the complement
+of the graph of colour $`1` ({forward}`SimpleGraph.TopEdgeLabeling.labelGraph_zero_eq_compl`).
 
 This file also computes colour graphs for two operations on labellings: pulling a labelling back
-along a graph homomorphism (`SimpleGraph.EdgeLabeling.pullback`), which gives the pulled-back graph
-intersected with the source graph, with the special cases of a graph embedding and of restricting
-a labelling of the complete graph along an injection of vertices
-(`SimpleGraph.TopEdgeLabeling.pullback`); and composing with an injective map of labels
-(`SimpleGraph.EdgeLabeling.compRight`), which keeps the graph of each label. These are the facts
-needed to move monochromatic cliques between colourings, as in Ramsey theory.
+along a graph homomorphism ({name}`SimpleGraph.EdgeLabeling.pullback`), which gives the pulled-back
+graph intersected with the source graph, with the special cases of a graph embedding and of
+restricting a labelling of the complete graph along an injection of vertices
+({name}`SimpleGraph.TopEdgeLabeling.pullback`); and composing with an injective map of labels
+({name}`SimpleGraph.EdgeLabeling.compRight`), which keeps the graph of each label. These are the
+facts needed to move monochromatic cliques between colourings, as in Ramsey theory.
 
 Finally, it counts colourings of a finite complete graph with a prescribed monochromatic set: a set
-`s` of vertices is a clique of colour `k` exactly when the `(#s).choose 2` edges inside `s`
-(`SimpleGraph.card_edgeFinset_top_inter_sym2`) all have colour `k`, so a proportion
-`card K ^ (-(#s).choose 2)` of all colourings make `s` a clique of colour `k`
-(`SimpleGraph.card_isClique_labelGraph_mul_pow`). This is the count behind Erdős's lower bound for
-Ramsey numbers.
+$`s` of vertices is a clique of colour $`k` exactly when the $`\binom{\#s}{2}` edges inside $`s`
+({name}`SimpleGraph.card_edgeFinset_top_inter_sym2`) all have colour $`k`, so a proportion
+$`\operatorname{card}(K)^{-\binom{\#s}{2}}` of all colourings make $`s` a clique of colour $`k`
+({forward}`SimpleGraph.card_isClique_labelGraph_mul_pow`). This is the count behind Erdős's lower
+bound for Ramsey numbers.
 -/
 
 public section
@@ -71,8 +75,9 @@ theorem EdgeLabeling.labelGraph_compRight_of_injective (C : EdgeLabeling G K) {g
   ext x y
   simp [EdgeLabeling.labelGraph_adj, hg.eq_iff]
 
-/-- The graph of the edges of label `k` of a labelling pulled back along a graph homomorphism
-`f : G' →g G` consists of the edges of `G'` whose image under `f` has label `k`. -/
+/-- The graph of the edges of label {lean}`k` of a labelling pulled back along a graph homomorphism
+$`f : G' \to g G` consists of the edges of {lean}`G'` whose image under {lean}`f` has label
+{lean}`k`. -/
 theorem EdgeLabeling.labelGraph_pullback (C : EdgeLabeling G K) (f : G' →g G) (k : K) :
     (C.pullback f).labelGraph k = G' ⊓ (C.labelGraph k).comap f := by
   ext x y
@@ -81,32 +86,33 @@ theorem EdgeLabeling.labelGraph_pullback (C : EdgeLabeling G K) (f : G' →g G) 
   simp only [EdgeLabeling.labelGraph_adj, EdgeLabeling.pullback_apply, inf_adj, comap_adj]
   exact ⟨fun ⟨h, hk⟩ ↦ ⟨h, f.map_adj h, hf h ▸ hk⟩, fun ⟨h, _, hk⟩ ↦ ⟨h, hf h ▸ hk⟩⟩
 
-/-- The graph of the edges of label `k` of a labelling pulled back along a graph embedding is the
-pullback of the graph of the edges of label `k`. -/
+/-- The graph of the edges of label {lean}`k` of a labelling pulled back along a graph embedding is
+the pullback of the graph of the edges of label {lean}`k`. -/
 theorem EdgeLabeling.labelGraph_pullback_toRelHom (C : EdgeLabeling G K) (f : G' ↪g G) (k : K) :
     (C.pullback f.toRelHom).labelGraph k = (C.labelGraph k).comap f := by
   rw [labelGraph_pullback, RelEmbedding.coe_toRelHom, inf_eq_right]
   exact fun x y h ↦ f.map_adj_iff.1 (C.labelGraph_le h)
 
-/-- The graph of the edges of label `k` of a labelling restricted along an injection of vertices is
-the pullback of the graph of the edges of label `k`. -/
+/-- The graph of the edges of label {lean}`k` of a labelling restricted along an injection of
+vertices is the pullback of the graph of the edges of label {lean}`k`. -/
 @[simp]
 theorem TopEdgeLabeling.labelGraph_pullback (C : TopEdgeLabeling V K) (f : V' ↪ V) (k : K) :
     (C.pullback f).labelGraph k = (C.labelGraph k).comap f := by
   simp [EdgeLabeling.labelGraph_pullback]
 
-/-- In a two-colouring of the edges of a complete graph, the graph of the edges of colour `0` is the
-complement of the graph of the edges of colour `1`. -/
+/-- In a two-colouring of the edges of a complete graph, the graph of the edges of colour $`0` is
+the complement of the graph of the edges of colour $`1`. -/
 theorem TopEdgeLabeling.labelGraph_zero_eq_compl (C : TopEdgeLabeling V (Fin 2)) :
     C.labelGraph 0 = (C.labelGraph 1)ᶜ := by
   classical
   conv_lhs => rw [← C.labelGraph_toTopEdgeLabeling]
   exact toTopEdgeLabeling_labelGraph_compl _
 
-/-- In a colouring of the edges of the complete graph on a finite vertex type, a set `s` of vertices
-is a clique of colour `k` exactly when the `(#s).choose 2` edges inside `s` all have colour `k`, so
-`card K ^ ((card V).choose 2 - (#s).choose 2)` colourings make `s` a clique of colour `k`. This is
-stated multiplicatively, without truncated subtraction. -/
+/-- In a colouring of the edges of the complete graph on a finite vertex type, a set {lean}`s` of
+vertices is a clique of colour {lean}`k` exactly when the {lean}`(#s).choose 2` edges inside
+{lean}`s` all have colour {lean}`k`, so {forward_lean}`card K ^ ((card V).choose 2 - (#s).choose 2)`
+colourings make {lean}`s` a clique of colour {lean}`k`. This is stated multiplicatively, without
+truncated subtraction. -/
 theorem card_isClique_labelGraph_mul_pow [Fintype V] [DecidableEq V] [Fintype K] [DecidableEq K]
     (s : Finset V) (k : K) :
     #{C : TopEdgeLabeling V K | (C.labelGraph k).IsClique (s : Set V)} *

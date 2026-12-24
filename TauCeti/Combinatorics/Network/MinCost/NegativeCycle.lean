@@ -7,31 +7,34 @@ module
 
 public import TauCeti.Combinatorics.Network.Decomposition
 public import TauCeti.Combinatorics.Network.MinCost.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The negative-cycle criterion for minimum-cost flows
 
-A feasible assignment `f` of prescribed excess has minimum cost exactly when its residual
+A feasible assignment $`f` of prescribed excess has minimum cost exactly when its residual
 network, the residual arrows of positive residual capacity, has no directed cycle of negative
 residual cost. The bounds may be negative, the excess is arbitrary, and the arrow family may have
 parallel arrows, antiparallel arrows and loops.
 
-If such a cycle exists, augmenting `f` around it by its bottleneck keeps the bounds and the excess
-and lowers the cost. Conversely, any other feasible assignment `g` of the same excess is the
-residual update of `f` by the residual difference from `f` to `g`, a nonnegative residual
-circulation bounded by the residual capacities of `f`. That circulation is a sum of positively
-weighted residual cycles, each made of arrows of positive residual capacity, so the cost of `g`
-exceeds the cost of `f` by a nonnegative combination of residual cycle costs.
+If such a cycle exists, augmenting $`f` around it by its bottleneck keeps the bounds and the excess
+and lowers the cost. Conversely, any other feasible assignment $`g` of the same excess is the
+residual update of $`f` by the residual difference from $`f` to $`g`, a nonnegative residual
+circulation bounded by the residual capacities of $`f`. That circulation is a sum of positively
+weighted residual cycles, each made of arrows of positive residual capacity, so the cost of $`g`
+exceeds the cost of $`f` by a nonnegative combination of residual cycle costs.
 
 ## Main results
 
-* `TauCeti.exists_flowCost_lt_of_isCycle`: cancelling a negative cycle decreases the cost.
-* `TauCeti.isMinCost_iff_forall_isCycle`: the negative-cycle criterion.
+* {forward}`TauCeti.exists_flowCost_lt_of_isCycle`: cancelling a negative cycle decreases the cost.
+* {forward}`TauCeti.isMinCost_iff_forall_isCycle`: the negative-cycle criterion.
 
 ## References
 
-* A. Schrijver, *A Course in Combinatorial Optimization*, lecture notes, CWI/UvA, version of
-  March 23, 2017, §4.6, Proposition 4, pp. 71–72, for `s`–`t` flows of given value with
+* A. Schrijver, _A Course in Combinatorial Optimization_, lecture notes, CWI/UvA, version of
+  March 23, 2017, §4.6, Proposition 4, pp. 71–72, for $`s`–$`t` flows of given value with
   nonnegative real costs.
 -/
 
@@ -45,7 +48,7 @@ variable {V : Type*} [Fintype V] {Q : V → V → Type*} [∀ x y, Fintype (Q x 
 variable {K : Type*} [Ring K] [LinearOrder K] [IsStrictOrderedRing K]
 variable {lo hi : Assignment Q K} {b : V → K}
 
-/-- **Cycle cancelling.** Augmenting `f` around a negative-cost residual cycle of positive
+/-- *Cycle cancelling.* Augmenting {lean}`f` around a negative-cost residual cycle of positive
 residual capacities by its bottleneck preserves the bounds and excess and lowers the cost. -/
 theorem exists_flowCost_lt_of_isCycle (c : Assignment Q K) (f : ExcessFlow lo hi b) {v : V}
     {C : ArrowWalk (ResidualHom Q) v v} (hC : C.IsCycle)
@@ -63,9 +66,9 @@ theorem exists_flowCost_lt_of_isCycle (c : Assignment Q K) (f : ExcessFlow lo hi
   rw [flowCost_residualUpdate, flowCost_walkAssignment]
   exact add_lt_of_neg_right _ (mul_neg_of_neg_of_pos hneg hε)
 
-/-- If every residual cycle of `f` along arrows of positive residual capacity has nonnegative
-residual cost, then every assignment `g` with the same bounds and excess costs at least as much as
-`f`. -/
+/-- If every residual cycle of {lean}`f` along arrows of positive residual capacity has nonnegative
+residual cost, then every assignment {lean}`g` with the same bounds and excess costs at least as
+much as {lean}`f`. -/
 private theorem flowCost_le_flowCost_of_forall_isCycle (c : Assignment Q K)
     (f g : ExcessFlow lo hi b)
     (hcyc : ∀ ⦃v : V⦄ (C : ArrowWalk (ResidualHom Q) v v), C.IsCycle →
@@ -96,7 +99,7 @@ private theorem flowCost_le_flowCost_of_forall_isCycle (c : Assignment Q K)
     _ = flowCost c g.val := by
         rw [← flowCost_residualUpdate, residualUpdate_residualDifference]
 
-/-- **The negative-cycle criterion.** A feasible assignment `f` of prescribed excess has minimum
+/-- *The negative-cycle criterion.* A feasible assignment {lean}`f` of prescribed excess has minimum
 cost if and only if every directed cycle of residual arrows of positive residual capacity has
 nonnegative residual cost. -/
 theorem isMinCost_iff_forall_isCycle (c : Assignment Q K) (f : ExcessFlow lo hi b) :

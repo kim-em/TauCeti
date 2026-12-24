@@ -9,6 +9,9 @@ public import TauCeti.Combinatorics.PermutationTriple.EulerCharacteristic
 public import TauCeti.Combinatorics.PermutationTriple.GeometryType
 public import TauCeti.Combinatorics.PermutationTriple.Passport.Basic
 public import TauCeti.Combinatorics.PermutationTriple.Primitivity.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Classes in a passport
@@ -25,23 +28,27 @@ inside a passport is asserted.
 
 ## Main declarations
 
-* `TauCeti.PassportSpec.classSet`: the finite set of connected isomorphism classes in a passport.
-* `TauCeti.PassportSpec.passportSize`: the number of those classes.
-* `TauCeti.PassportSpec.passportSize_eq_card_hasPassport`: the passport size as a `Nat.card`.
-* `TauCeti.PassportSpec.partition_eq_of_mem_classSet`: passports sharing a class have the same
-  ordered partitions.
-* `TauCeti.PassportSpec.disjoint_classSet`: distinct passports with the same reference subgroup
-  share no class.
-* `TauCeti.PassportSpec.cycleData_eq_of_hasPassport`: two triples in one passport have the same
-  ordered cycle data.
-* `TauCeti.PassportSpec.genus_eq_of_hasPassport`: a passport determines the genus.
-* `TauCeti.PassportSpec.orderTriple_eq_of_hasPassport`: a passport determines the order triple.
-* `TauCeti.PassportSpec.geometryType_eq_of_hasPassport`: a passport determines the geometry type.
-* `TauCeti.PassportSpec.isPrimitive_iff_of_hasPassport`: a passport determines primitivity.
+* {forward}`TauCeti.PassportSpec.classSet`: the finite set of connected isomorphism classes in a
+  passport.
+* {forward}`TauCeti.PassportSpec.passportSize`: the number of those classes.
+* {forward}`TauCeti.PassportSpec.passportSize_eq_card_hasPassport`: the passport size as a
+  {name}`Nat.card`.
+* {forward}`TauCeti.PassportSpec.partition_eq_of_mem_classSet`: passports sharing a class have the
+  same ordered partitions.
+* {forward}`TauCeti.PassportSpec.disjoint_classSet`: distinct passports with the same reference
+  subgroup share no class.
+* {forward}`TauCeti.PassportSpec.cycleData_eq_of_hasPassport`: two triples in one passport have the
+  same ordered cycle data.
+* {forward}`TauCeti.PassportSpec.genus_eq_of_hasPassport`: a passport determines the genus.
+* {forward}`TauCeti.PassportSpec.orderTriple_eq_of_hasPassport`: a passport determines the order
+  triple.
+* {forward}`TauCeti.PassportSpec.geometryType_eq_of_hasPassport`: a passport determines the geometry
+  type.
+* {forward}`TauCeti.PassportSpec.isPrimitive_iff_of_hasPassport`: a passport determines primitivity.
 
 ## References
 
-* S. K. Lando, A. K. Zvonkin, *Graphs on Surfaces and Their Applications*, Encyclopaedia of
+* S. K. Lando, A. K. Zvonkin, _Graphs on Surfaces and Their Applications_, Encyclopaedia of
   Mathematical Sciences 141, Springer 2004, §1.5.
 -/
 
@@ -57,7 +64,7 @@ variable {n : ℕ}
 
 /-! ## The finite passport class set -/
 
-/-- The finite set of isomorphism classes of connected triples having passport `P`.
+/-- The finite set of isomorphism classes of connected triples having passport {lean}`P`.
 
 The elements are quotient classes themselves, rather than arbitrarily chosen representatives. -/
 noncomputable def classSet (P : PassportSpec n) : Finset (ConnectedIsoClass n) := by

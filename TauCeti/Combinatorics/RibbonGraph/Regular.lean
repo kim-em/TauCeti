@@ -7,16 +7,21 @@ module
 
 public import TauCeti.Combinatorics.PermutationTriple.Regular
 public import TauCeti.Combinatorics.RibbonGraph.Classification
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regular bipartite ribbon graphs
 
-Defines `BipartiteRibbonGraph.IsRegular` and matches regularity with
-`PermutationTriple.IsRegular` and `Nat.card Γ.Aut = Fintype.card Γ.E`.
+Defines {forward (full := TauCeti.BipartiteRibbonGraph.IsRegular)}`BipartiteRibbonGraph.IsRegular`
+and matches regularity with
+{name (full := TauCeti.PermutationTriple.IsRegular)}`PermutationTriple.IsRegular` and
+{forward_lean (ns := TauCeti)}`∀ Γ : BipartiteRibbonGraph, Nat.card Γ.Aut = Fintype.card Γ.E`.
 
 ## References
 
-* E. Girondo, G. González-Diez, *Introduction to Compact Riemann Surfaces and Dessins d'Enfants*,
+* E. Girondo, G. González-Diez, _Introduction to Compact Riemann Surfaces and Dessins d'Enfants_,
   LMS Student Texts 79, Cambridge University Press, 2012, §4.2.
 -/
 
@@ -25,11 +30,12 @@ public section
 universe u v
 namespace TauCeti.BipartiteRibbonGraph
 
-/-- A ribbon graph is *regular* when it is connected and `Γ.Aut` acts transitively on `Γ.E`. -/
+/-- A ribbon graph is _regular_ when it is connected and {lean}`Γ.Aut` acts transitively on
+{lean}`Γ.E`. -/
 def IsRegular (Γ : BipartiteRibbonGraph.{u}) : Prop :=
   Γ.IsConnected ∧ MulAction.IsPretransitive Γ.Aut Γ.E
 
-/-- Unfold `BipartiteRibbonGraph.IsRegular` into connectedness and edge-transitivity. -/
+/-- Unfold {name}`BipartiteRibbonGraph.IsRegular` into connectedness and edge-transitivity. -/
 theorem isRegular_iff {Γ : BipartiteRibbonGraph.{u}} :
     Γ.IsRegular ↔ Γ.IsConnected ∧ MulAction.IsPretransitive Γ.Aut Γ.E := Iff.rfl
 
@@ -53,7 +59,7 @@ theorem Iso.isRegular_iff {Γ : BipartiteRibbonGraph.{u}} {Δ : BipartiteRibbonG
     (MulAction.isPretransitive_congr (f := φ) (Γ.autEquivAutomorphismGroup ν).surjective
       ν.bijective).symm).trans isRegular_iff.symm
 
-/-- `Γ` is regular iff it is connected and `Nat.card Γ.Aut = Fintype.card Γ.E`. -/
+/-- {lean}`Γ` is regular iff it is connected and {lean}`Nat.card Γ.Aut = Fintype.card Γ.E`. -/
 theorem isRegular_iff_natCard_aut {Γ : BipartiteRibbonGraph.{u}} :
     Γ.IsRegular ↔ Γ.IsConnected ∧ Nat.card Γ.Aut = Fintype.card Γ.E := by
   let ν := Fintype.equivFin Γ.E

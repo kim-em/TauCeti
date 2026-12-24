@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Combinatorics.PlanarMatching.HalfDiagram
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convolution of half-diagram counts
@@ -13,19 +16,21 @@ public import TauCeti.Combinatorics.PlanarMatching.HalfDiagram
 The ballot recurrence for half-diagrams is symmetric in the possible changes of the number of
 defects: adding a point changes it by one, upwards or downwards. Consequently a step can be
 transferred from one factor of the convolution to the other. Iterating this transfer proves
-`sum_halfCount_mul`: the sum of `halfCount n k * halfCount m k` over the possible common defect
-numbers is `halfCount (n + m) 0`.
+{forward (full := TauCeti.sum_halfCount_mul)}`sum_halfCount_mul`: the sum of
+{forward_lean (ns := TauCeti)}`halfCount n k * halfCount m k` over the possible common defect
+numbers is {forward_lean (ns := TauCeti)}`halfCount (n + m) 0`.
 
-When `n + m` is even this is the Catalan number `catalan ((n + m) / 2)`
-(`sum_halfCount_mul_eq_catalan`). In particular, `sum_halfCount_sq` proves that the squares of the
-half-diagram counts on `n` points sum to `catalan n`. This is the numerical identity underlying
-the decomposition of planar endomorphism diagrams into pairs of half-diagrams with the same number
-of through strands.
-The argument uses the branching recurrence, not a diagram-cutting equivalence.
+When $`n + m` is even this is the Catalan number {forward_lean}`catalan ((n + m) / 2)`
+({forward (full := TauCeti.sum_halfCount_mul_eq_catalan)}`sum_halfCount_mul_eq_catalan`). In
+particular, {forward (full := TauCeti.sum_halfCount_sq)}`sum_halfCount_sq` proves that the squares
+of the half-diagram counts on $`n` points sum to {forward_lean}`catalan n`. This is the numerical
+identity underlying the decomposition of planar endomorphism diagrams into pairs of half-diagrams
+with the same number of through strands. The argument uses the branching recurrence, not a
+diagram-cutting equivalence.
 
 ## References
 
-* B. W. Westbury, *The representation theory of the Temperley–Lieb algebras*, Math. Z. 219
+* B. W. Westbury, _The representation theory of the Temperley–Lieb algebras_, Math. Z. 219
   (1995), 539–565.
 -/
 
@@ -84,26 +89,26 @@ private theorem sum_halfCount_mul_stable (n m a b : ℕ) (ha : min n m < a) (hab
   have : n < k ∨ m < k := by omega
   rcases this with h | h <;> simp [halfCount_eq_zero_of_lt h]
 
-/-- **The half-diagram convolution.** Summing the products of the numbers of half-diagrams on
-`n` and `m` points with the same number of defects gives the number of planar matchings on
-`n + m` points. The upper bound `min n m` includes every possible common defect number. -/
+/-- *The half-diagram convolution.* Summing the products of the numbers of half-diagrams on
+{lean}`n` and {lean}`m` points with the same number of defects gives the number of planar matchings
+on $`n + m` points. The upper bound {lean}`min n m` includes every possible common defect number. -/
 theorem sum_halfCount_mul (n m : ℕ) :
     (∑ k ∈ range (min n m + 1), halfCount n k * halfCount m k) = halfCount (n + m) 0 := by
   rw [← sum_halfCount_mul_stable n m (min n m + 1) (n + m + 1) (by omega) (by omega)]
   exact sum_halfCount_mul_of_add_le n m (n + m) le_rfl
 
-/-- **The refined Catalan count.** When `n + m` is even, the products of the numbers of
-half-diagrams on `n` and on `m` points with the same number of defects add up to the Catalan
-number `catalan ((n + m) / 2)`, the number of planar matchings of `n + m` points. With
-`TauCeti.PlanarMatching.card_through_eq`, this counts the diagrams `n → m` without circles by
-their through strands. -/
+/-- *The refined Catalan count.* When $`n + m` is even, the products of the numbers of half-diagrams
+on {lean}`n` and on {lean}`m` points with the same number of defects add up to the Catalan number
+{lean}`catalan ((n + m) / 2)`, the number of planar matchings of $`n + m` points. With
+{name (scope := "TauCeti.Combinatorics.PlanarMatching.HalfDiagram.Glue")}`TauCeti.PlanarMatching.card_through_eq`,
+this counts the diagrams $`n \to m` without circles by their through strands. -/
 theorem sum_halfCount_mul_eq_catalan {n m : ℕ} (h : Even (n + m)) :
     (∑ k ∈ range (min n m + 1), halfCount n k * halfCount m k) = catalan ((n + m) / 2) := by
   obtain ⟨r, hr⟩ := h
   rw [sum_halfCount_mul, hr, ← two_mul, halfCount_two_mul_zero, Nat.mul_div_cancel_left _ two_pos]
 
-/-- **The sum-of-squares identity.** The numbers of half-diagrams on `n` points, squared and
-summed over all possible defect numbers, add up to the Catalan number `catalan n`. -/
+/-- *The sum-of-squares identity.* The numbers of half-diagrams on {lean}`n` points, squared and
+summed over all possible defect numbers, add up to the Catalan number {lean}`catalan n`. -/
 theorem sum_halfCount_sq (n : ℕ) :
     (∑ k ∈ range (n + 1), halfCount n k ^ 2) = catalan n := by
   simpa only [min_self, pow_two, ← two_mul, Nat.mul_div_cancel_left _ two_pos] using

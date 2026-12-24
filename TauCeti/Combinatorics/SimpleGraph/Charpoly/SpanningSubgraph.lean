@@ -10,47 +10,54 @@ import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Analysis.Calculus.Deriv.Polynomial
 import TauCeti.Combinatorics.SimpleGraph.AdjMatrix.Charpoly
 import TauCeti.Combinatorics.SimpleGraph.AdjMatrix.Copy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Characteristic polynomials of a graph and a spanning subgraph beyond the index
 
-Write `χ_G(x) = det(x I - A)` for the real characteristic polynomial of the adjacency matrix of a
-finite simple graph `G`, and `θ₁(G)` for its index, the largest adjacency eigenvalue. Since
-`χ_G = ∏_θ (X - θ)` over the adjacency spectrum, `χ_G` vanishes at `θ₁(G)` and is nonnegative,
-indeed positive, beyond it (`SimpleGraph.eval_charpoly_adjMatrix_nonneg`,
-`SimpleGraph.eval_charpoly_adjMatrix_pos`).
+Write $`\chi_G(x) = \det(x I - A)` for the real characteristic polynomial of the adjacency matrix of
+a finite simple graph $`G`, and $`\theta_1(G)` for its index, the largest adjacency eigenvalue.
+Since $`\chi_G = \prod_{\theta} (X - \theta)` over the adjacency spectrum, $`\chi_G` vanishes at
+$`\theta_1(G)` and is nonnegative, indeed positive, beyond it
+({name}`SimpleGraph.eval_charpoly_adjMatrix_nonneg`,
+{name}`SimpleGraph.eval_charpoly_adjMatrix_pos`).
 
-If `H ≤ G` is a spanning subgraph on the same vertex type, then `χ_H(x) ≥ χ_G(x)` for every
-`x ≥ θ₁(G)`, and the difference `χ_H - χ_G` is nondecreasing on `[θ₁(G), ∞)`. If moreover `G` is
-connected and `H < G`, the inequality is strict. These comparisons are what the grafting of
-pendant paths rests on: there the difference of two characteristic polynomials reduces, through
-the pendant-vertex recursion, to `χ_H - χ_G` for a proper spanning subgraph `H` of a connected
-graph `G`.
+If $`H \le G` is a spanning subgraph on the same vertex type, then $`\chi_H(x) \ge \chi_G(x)` for
+every $`x \ge \theta_1(G)`, and the difference $`\chi_H - \chi_G` is nondecreasing on
+$`[\theta_1(G), \infty)`. If moreover $`G` is connected and $`H < G`, the inequality is strict.
+These comparisons are what the grafting of pendant paths rests on: there the difference of two
+characteristic polynomials reduces, through the pendant-vertex recursion, to $`\chi_H - \chi_G` for
+a proper spanning subgraph $`H` of a connected graph $`G`.
 
 ## Main results
 
-* `SimpleGraph.monotoneOn_eval_charpoly_adjMatrix_sub`: for `H ≤ G`, `x ↦ χ_H(x) - χ_G(x)` is
-  monotone on `[θ₁(G), ∞)`.
-* `SimpleGraph.eval_charpoly_adjMatrix_le`: for `H ≤ G` and `x ≥ θ₁(G)`, `χ_G(x) ≤ χ_H(x)`.
-* `SimpleGraph.Connected.eval_charpoly_adjMatrix_lt`: for connected `G`, `H < G` and
-  `x ≥ θ₁(G)`, `χ_G(x) < χ_H(x)`.
+* {forward}`SimpleGraph.monotoneOn_eval_charpoly_adjMatrix_sub`: for $`H \le G`,
+  $`x \mapsto \chi_H(x) - \chi_G(x)` is monotone on $`[\theta_1(G), \infty)`.
+* {forward}`SimpleGraph.eval_charpoly_adjMatrix_le`: for $`H \le G` and $`x \ge \theta_1(G)`,
+  $`\chi_G(x) \le \chi_H(x)`.
+* {forward}`SimpleGraph.Connected.eval_charpoly_adjMatrix_lt`: for connected $`G`, $`H < G` and
+  $`x \ge \theta_1(G)`, $`\chi_G(x) < \chi_H(x)`.
 
 ## Implementation notes
 
-The weak inequality is proved by strong induction on the number of vertices, for all graphs at
-once. By `SimpleGraph.derivative_charpoly_adjMatrix`, the derivative of `χ_H - χ_G` is
-`∑_v (χ_{H - v} - χ_{G - v})`, where `G - v` is the graph induced on `{v}ᶜ`. Every adjacency
-eigenvalue of `G - v` is at most `θ₁(G)` by interlacing
-(`SimpleGraph.Embedding.le_largestEigenvalue_of_mem_adjSpectrum`), and `H - v ≤ G - v`, so by
-induction each summand is nonnegative on `[θ₁(G), ∞)` and the difference is monotone there. At
-`θ₁(G)` it equals `χ_H(θ₁(G)) ≥ 0`, since `θ₁(H) ≤ θ₁(G)`. The induction runs under the
-hypothesis that `x` bounds every adjacency eigenvalue of `G`, which also covers the empty vertex
-type of `G - v` for a single vertex `v`. In the strict case, `θ₁(H) < θ₁(G)` by strict
-monotonicity of the index (`SimpleGraph.Copy.largestEigenvalue_le`), so `χ_H(θ₁(G)) > 0`.
+The weak inequality is proved by strong induction on the number of vertices, for all graphs at once.
+By {name}`SimpleGraph.derivative_charpoly_adjMatrix`, the derivative of $`\chi_H - \chi_G` is
+$`\sum_v (\chi_{H - v} - \chi_{G - v})`, where $`G - v` is the graph induced on
+{forward_lean (ns := SimpleGraph)}`({v}ᶜ : Set V)`. Every adjacency eigenvalue of $`G - v` is at
+most $`\theta_1(G)` by interlacing
+({name}`SimpleGraph.Embedding.le_largestEigenvalue_of_mem_adjSpectrum`), and $`H - v \le G - v`, so
+by induction each summand is nonnegative on $`[\theta_1(G), \infty)` and the difference is monotone
+there. At $`\theta_1(G)` it equals $`\chi_H(\theta_1(G)) \ge 0`, since
+$`\theta_1(H) \le \theta_1(G)`. The induction runs under the hypothesis that $`x` bounds every
+adjacency eigenvalue of $`G`, which also covers the empty vertex type of $`G - v` for a single
+vertex $`v`. In the strict case, $`\theta_1(H) < \theta_1(G)` by strict monotonicity of the index
+({name}`SimpleGraph.Copy.largestEigenvalue_le`), so $`\chi_H(\theta_1(G)) > 0`.
 
 ## References
 
-* D. Cvetković, P. Rowlinson and S. Simić, *An Introduction to the Theory of Graph Spectra*,
+* D. Cvetković, P. Rowlinson and S. Simić, _An Introduction to the Theory of Graph Spectra_,
   LMS Student Texts 75, Cambridge University Press (2010), Lemma 8.1.19, pp. 237–238.
 -/
 
@@ -64,9 +71,9 @@ variable {V : Type*} [Fintype V] [DecidableEq V]
 
 variable {G H : SimpleGraph V} [DecidableRel G.Adj] [DecidableRel H.Adj]
 
-/-- If every vertex-deleted pair `H - v ≤ G - v` satisfies the spanning-subgraph inequality on
-`[θ₁(G), ∞)`, then `χ_H - χ_G` is monotone there: its derivative is the sum of the differences
-for the vertex-deleted graphs. -/
+/-- If every vertex-deleted pair $`H - v \le G - v` satisfies the spanning-subgraph inequality on
+$`[\theta_1(G), \infty)`, then $`\chi_H - \chi_G` is monotone there: its derivative is the sum of
+the differences for the vertex-deleted graphs. -/
 private theorem monotoneOn_eval_charpoly_adjMatrix_sub_of_induce [Nonempty V]
     (h : ∀ v t, G.largestEigenvalue ≤ t →
       ((G.induce ({v}ᶜ : Set V)).adjMatrix ℝ).charpoly.eval t ≤
@@ -85,7 +92,7 @@ private theorem monotoneOn_eval_charpoly_adjMatrix_sub_of_induce [Nonempty V]
     derivative_charpoly_adjMatrix, ← sum_sub_distrib, eval_finsetSum]
   exact sum_nonneg fun v _ ↦ by simpa [sub_nonneg] using h v t (le_of_lt ht)
 
-/-- The spanning-subgraph inequality at every point bounding the adjacency spectrum of `G`,
+/-- The spanning-subgraph inequality at every point bounding the adjacency spectrum of {lean}`G`,
 including on the empty vertex type, by strong induction on the number of vertices. -/
 private theorem eval_charpoly_adjMatrix_le_of_forall_le (hHG : H ≤ G) {x : ℝ}
     (hx : ∀ θ ∈ G.adjSpectrum, θ ≤ x) :
@@ -106,16 +113,18 @@ private theorem eval_charpoly_adjMatrix_le_of_forall_le (hHG : H ≤ G) {x : ℝ
   simp only [eval_charpoly_adjMatrix_largestEigenvalue, sub_zero] at h
   linarith
 
-/-- **Spanning subgraphs, weak form.** If `H ≤ G` on a nonempty vertex type, then
-`χ_G(x) ≤ χ_H(x)` for every real `x ≥ θ₁(G)` (Cvetković–Rowlinson–Simić, Lemma 8.1.19). -/
+/-- *Spanning subgraphs, weak form.* If $`H \le G` on a nonempty vertex type, then
+$`\chi_G(x) \le \chi_H(x)` for every real $`x \ge \theta_1(G)` (Cvetković–Rowlinson–Simić, Lemma
+8.1.19). -/
 theorem eval_charpoly_adjMatrix_le [Nonempty V] (hHG : H ≤ G) {x : ℝ}
     (hx : G.largestEigenvalue ≤ x) :
     (G.adjMatrix ℝ).charpoly.eval x ≤ (H.adjMatrix ℝ).charpoly.eval x :=
   eval_charpoly_adjMatrix_le_of_forall_le hHG fun _ hθ ↦
     (G.le_largestEigenvalue_of_mem_adjSpectrum hθ).trans hx
 
-/-- For a spanning subgraph `H ≤ G` on a nonempty vertex type, the difference
-`x ↦ χ_H(x) - χ_G(x)` of characteristic polynomials is monotone on `[θ₁(G), ∞)`. -/
+/-- For a spanning subgraph $`H \le G` on a nonempty vertex type, the difference
+$`x \mapsto \chi_H(x) - \chi_G(x)` of characteristic polynomials is monotone on
+$`[\theta_1(G), \infty)`. -/
 theorem monotoneOn_eval_charpoly_adjMatrix_sub [Nonempty V] (hHG : H ≤ G) :
     MonotoneOn (fun t ↦ (H.adjMatrix ℝ).charpoly.eval t - (G.adjMatrix ℝ).charpoly.eval t)
       (Set.Ici G.largestEigenvalue) :=
@@ -124,9 +133,9 @@ theorem monotoneOn_eval_charpoly_adjMatrix_sub [Nonempty V] (hHG : H ≤ G) :
       (comap_monotone _ hHG) fun _ hθ ↦
       ((Embedding.induce _).le_largestEigenvalue_of_mem_adjSpectrum hθ).trans ht
 
-/-- **Spanning subgraphs, strict form.** If `G` is connected and `H < G` is a proper spanning
-subgraph, then `χ_G(x) < χ_H(x)` for every real `x ≥ θ₁(G)` (Cvetković–Rowlinson–Simić,
-Lemma 8.1.19). -/
+/-- *Spanning subgraphs, strict form.* If {lean}`G` is connected and $`H < G` is a proper spanning
+subgraph, then $`\chi_G(x) < \chi_H(x)` for every real $`x \ge \theta_1(G)`
+(Cvetković–Rowlinson–Simić, Lemma 8.1.19). -/
 theorem Connected.eval_charpoly_adjMatrix_lt [Nonempty V] (hG : G.Connected) (hHG : H < G)
     {x : ℝ} (hx : G.largestEigenvalue ≤ x) :
     (G.adjMatrix ℝ).charpoly.eval x < (H.adjMatrix ℝ).charpoly.eval x := by

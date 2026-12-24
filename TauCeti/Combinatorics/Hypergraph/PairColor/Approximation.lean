@@ -83,7 +83,8 @@ within-cell pairs.
   unseeded strong regular approximation over {forward_lean}`Option κ` with a minimum part count
   $`l`.
 * {forward}`TauCeti.PairSkeleton3.exists_refining_lowerSkeletonRegular`: strong regular
-  approximation of a lower skeleton `PairSkeleton3 κ V` with minimum cell count $`t_0` and finite
+  approximation of a lower skeleton {forward_lean (ns := TauCeti)}`PairSkeleton3 κ V` with
+  minimum cell count $`t_0` and finite
   palette $`\operatorname{Fin}(\operatorname{card}(\kappa) + 1)`.
 
 ## References
@@ -1086,7 +1087,7 @@ $`F : \mathbb{N} \to \mathbb{R}`, once
 $`\operatorname{pairApproximationBound}(\operatorname{card}(\kappa), \alpha, F, \max(1, t_0) \cdot \#\operatorname{parts}(\operatorname{vertexPart}(S))) \le |V|`
 there exist a lower skeleton $`T` of type
 $`\operatorname{PairSkeleton3}(\operatorname{Fin}(\operatorname{card}(\kappa) + 1), V)` and a
-palette embedding `g : κ ↪ Fin (card κ + 1)` such that:
+palette embedding $`g` of type {lean}`κ ↪ Fin (Fintype.card κ + 1)` such that:
 
 * $`\operatorname{vertexPart}(T) \le \operatorname{vertexPart}(S)`, $`\operatorname{vertexPart}(T)`
   is an equipartition ({name}`Finpartition.IsEquipartition`), and

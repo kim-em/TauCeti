@@ -7,34 +7,37 @@ module
 
 public import Mathlib.Combinatorics.Quiver.Basic
 public import Mathlib.Combinatorics.SimpleGraph.Acyclic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The underlying graph of a quiver
 
 The underlying graph of a quiver joins two distinct vertices when an arrow runs between them in
-either direction (`TauCeti.Quiver.underlyingGraph`). It forgets loops, the direction of the arrows
-and their multiplicity, so it records what orientation-free statements about a quiver, such as
-Gabriel's theorem, are phrased in terms of; it depends only on the arrows joining each pair of
-distinct vertices, whatever their direction (`TauCeti.Quiver.underlyingGraph_congr`).
+either direction ({forward}`TauCeti.Quiver.underlyingGraph`). It forgets loops, the direction of the
+arrows and their multiplicity, so it records what orientation-free statements about a quiver, such
+as Gabriel's theorem, are phrased in terms of; it depends only on the arrows joining each pair of
+distinct vertices, whatever their direction ({forward}`TauCeti.Quiver.underlyingGraph_congr`).
 
 ## Main definitions
 
-* `TauCeti.Quiver.underlyingGraph`: the simple graph underlying a quiver.
+* {forward}`TauCeti.Quiver.underlyingGraph`: the simple graph underlying a quiver.
 
 ## Main results
 
-* `TauCeti.Quiver.underlyingGraph_adj`: two vertices are adjacent when they are distinct and
-  joined by an arrow in one direction or the other.
-* `TauCeti.Quiver.isContained_underlyingGraph_of_injective`: a graph is contained in the
+* {forward}`TauCeti.Quiver.underlyingGraph_adj`: two vertices are adjacent when they are distinct
+  and joined by an arrow in one direction or the other.
+* {forward}`TauCeti.Quiver.isContained_underlyingGraph_of_injective`: a graph is contained in the
   underlying graph once an injective vertex map sends its edges to arrows.
-* `TauCeti.Quiver.underlyingGraph_congr`: two quiver structures joining the same pairs of
+* {forward}`TauCeti.Quiver.underlyingGraph_congr`: two quiver structures joining the same pairs of
   distinct vertices by an arrow, in either direction, have the same underlying graph.
-* `TauCeti.Quiver.isAcyclic_underlyingGraph_of_lt`: a quiver in which the arrows out of each vertex,
-  other than loops, all share their target, and every arrow other than a loop strictly lowers a
-  height function, has a forest as its underlying graph.
-* `TauCeti.Quiver.subsingleton_hom_sum_of_lt`: for fixed vertices `a` and `b`, if each directional
-  arrow type is subsingleton and arrows between them lower an asymmetric height relation, then at
-  most one arrow joins `a` and `b`, counted in both directions.
+* {forward}`TauCeti.Quiver.isAcyclic_underlyingGraph_of_lt`: a quiver in which the arrows out of
+  each vertex, other than loops, all share their target, and every arrow other than a loop strictly
+  lowers a height function, has a forest as its underlying graph.
+* {forward}`TauCeti.Quiver.subsingleton_hom_sum_of_lt`: for fixed vertices $`a` and $`b`, if each
+  directional arrow type is subsingleton and arrows between them lower an asymmetric height
+  relation, then at most one arrow joins $`a` and $`b`, counted in both directions.
 -/
 
 public section
@@ -70,7 +73,7 @@ theorem underlyingGraph_adj_of_hom {a b : V} (e : a ⟶ b) (hab : a ≠ b) :
     (underlyingGraph V).Adj a b :=
   underlyingGraph_adj.mpr ⟨hab, .inl ⟨e⟩⟩
 
-/-- **A graph is contained in the underlying graph of a quiver** as soon as an injective vertex map
+/-- *A graph is contained in the underlying graph of a quiver* as soon as an injective vertex map
 joins the images of any two adjacent vertices by an arrow, in one direction or the other. -/
 theorem isContained_underlyingGraph_of_injective {W : Type*} {H : SimpleGraph W} (φ : W → V)
     (hφ : Function.Injective φ)
@@ -86,9 +89,9 @@ private theorem nonempty_hom_of_adj_of_not_lt {α : Type*} [LT α] {ht : V → �
     (hab : (underlyingGraph V).Adj a b) (hnlt : ¬ht a < ht b) : Nonempty (a ⟶ b) :=
   (underlyingGraph_adj.mp hab).2.resolve_right fun ⟨e⟩ ↦ hnlt (hlt e hab.ne.symm)
 
-/-- **The underlying graph of an in-forest is acyclic.** If the arrows out of each vertex of a
-quiver, other than loops, all share their target, and every arrow other than a loop strictly lowers
-a height function `ht` into a strictly ordered type, then the underlying graph of the quiver has no
+/-- *The underlying graph of an in-forest is acyclic.* If the arrows out of each vertex of a quiver,
+other than loops, all share their target, and every arrow other than a loop strictly lowers a height
+function {lean}`ht` into a strictly ordered type, then the underlying graph of the quiver has no
 cycle. Loops are unconstrained, since the underlying graph forgets them. -/
 theorem isAcyclic_underlyingGraph_of_lt {α : Type*} [LT α] [IsStrictOrder α (· < ·)]
     (ht : V → α)
@@ -114,9 +117,10 @@ theorem isAcyclic_underlyingGraph_of_lt {α : Type*} [LT α] [IsStrictOrder α (
   obtain ⟨e'⟩ := nonempty_hom_of_adj_of_not_lt hlt h₂ (hmax' _)
   exact hc'.snd_ne_penultimate (hout e e' h₁.ne h₂.ne)
 
-/-- For fixed vertices `a` and `b`, if each of `a ⟶ b` and `b ⟶ a` is subsingleton and arrows
-between them lower a height function into a type with an asymmetric relation, then
-`(a ⟶ b) ⊕ (b ⟶ a)` is subsingleton. -/
+/-- For fixed vertices {lean}`a` and {lean}`b`, if each of $`a \longrightarrow b` and
+$`b \longrightarrow a` is subsingleton and arrows between them lower a height function into a type
+with an asymmetric relation, then $`(a \longrightarrow b) \oplus (b \longrightarrow a)` is
+subsingleton. -/
 theorem subsingleton_hom_sum_of_lt {α : Type*} [LT α] [Std.Asymm (α := α) (· < ·)]
     (ht : V → α) (a b : V) (hlt : (a ⟶ b) → ht b < ht a) (hlt' : (b ⟶ a) → ht a < ht b)
     [Subsingleton (a ⟶ b)] [Subsingleton (b ⟶ a)] : Subsingleton ((a ⟶ b) ⊕ (b ⟶ a)) := by
@@ -129,7 +133,7 @@ theorem subsingleton_hom_sum_of_lt {α : Type*} [LT α] [Std.Asymm (α := α) (�
 
 end UnderlyingGraph
 
-/-- **The underlying graph depends only on which vertices are joined**: two quiver structures
+/-- *The underlying graph depends only on which vertices are joined*: two quiver structures
 which join the same pairs of distinct vertices by an arrow, in one direction or the other, have the
 same underlying graph. The arrow types may live in different universes, and loops need not agree. -/
 theorem underlyingGraph_congr {q : _root_.Quiver.{v} V} {q' : _root_.Quiver.{w} V}

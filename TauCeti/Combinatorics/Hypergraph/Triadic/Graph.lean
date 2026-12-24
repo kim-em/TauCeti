@@ -10,56 +10,61 @@ public import TauCeti.Combinatorics.Hypergraph.Triadic.SparseCounting
 public import TauCeti.Combinatorics.Regularity.Graph.InducedCount
 import TauCeti.Order.Partition.Pi
 import Mathlib.Tactic.Linarith
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The triadic complex of a graph
 
 A triadic complex carries a lower skeleton (vertex cells and a coloring of the distinct pairs) and
-selected polyads above it. Its two-dimensional shadow is the lower skeleton. This file compares
-that shadow with the graph regularity API, by viewing a finite simple graph `G` with vertex cells
-`P` as the triadic complex `G.toTriadicComplex3 P`: its two pair colors are `1` on the edges of `G`
-and `0` on the nonedges, and it selects every polyad.
+selected polyads above it. Its two-dimensional shadow is the lower skeleton. This file compares that
+shadow with the graph regularity API, by viewing a finite simple graph $`G` with vertex cells $`P`
+as the triadic complex {forward}`SimpleGraph.toTriadicComplex3` of $`G` and $`P`: its two pair
+colors are $`1` on the edges of $`G` and $`0` on the nonedges, and it selects every polyad.
 
 * Its selected polyads decompose the injective triples, and its vertex cells are controlled at
-  `t₀` exactly when `P` is an equipartition with at least `t₀` parts.
-* If its lower skeleton is regular for a schedule `F`, then `P` is a uniform partition of `G`
-  in the sense of Szemerédi's regularity lemma at every parameter above `F (#P.parts + 2)`
-  (`TauCeti.PairSkeleton3.LowerSkeletonRegular.isUniform`).
-* A graph `J` on the vertices of a pattern defines a route `φ.graphRoute J` over every placement
-  `φ`, coloring each canonical pair by adjacency in `J`. Summed over all placements, the maps
-  realizing these routes are the labelled induced copies of `J` in `G`
-  (`SimpleGraph.sum_lowerRouteCountAt_graphRoute`), and the lower-route predictions of the
+  $`t_0` exactly when $`P` is an equipartition with at least $`t_0` parts.
+* If its lower skeleton is regular for a schedule $`F`, then $`P` is a uniform partition of $`G` in
+  the sense of Szemerédi's regularity lemma at every parameter above
+  $`F(\#\operatorname{parts}(P) + 2)`
+  ({forward}`TauCeti.PairSkeleton3.LowerSkeletonRegular.isUniform`).
+* A graph $`J` on the vertices of a pattern defines a route $`\operatorname{graphRoute}(\varphi, J)`
+  over every placement $`\varphi`, coloring each canonical pair by adjacency in $`J`. Summed over
+  all placements, the maps realizing these routes are the labelled induced copies of $`J` in $`G`
+  ({forward}`SimpleGraph.sum_lowerRouteCountAt_graphRoute`), and the lower-route predictions of the
   transversal placements add up to the coarse induced-count prediction
-  `J.coarseInducedGraphEstimate G P` of the graph counting lemma
-  (`SimpleGraph.sum_expectedLowerRouteCountAt_graphRoute`).
-* Consequently controlled vertex cells and a regular lower skeleton give the induced counting
-  lemma for three-vertex graphs
-  (`SimpleGraph.abs_inducedGraphCount3_sub_coarseInducedGraphEstimate_le_of_lowerSkeletonRegular`).
+  $`\operatorname{coarseInducedGraphEstimate}(J, G, P)` of the graph counting lemma
+  ({forward}`SimpleGraph.sum_expectedLowerRouteCountAt_graphRoute`).
+* Consequently controlled vertex cells and a regular lower skeleton give the induced counting lemma
+  for three-vertex graphs
+  ({forward}`SimpleGraph.abs_inducedGraphCount3_sub_coarseInducedGraphEstimate_le_of_lowerSkeletonRegular`).
 
 ## Main definitions
 
-* `SimpleGraph.toTriadicComplex3`: the triadic complex of a graph over given vertex cells.
-* `TauCeti.PatternPlacement3.graphRoute`: the route of a graph on the pattern vertices.
+* {forward}`SimpleGraph.toTriadicComplex3`: the triadic complex of a graph over given vertex cells.
+* {forward}`TauCeti.PatternPlacement3.graphRoute`: the route of a graph on the pattern vertices.
 
 ## Main results
 
-* `SimpleGraph.vertexCellsControlled_toTriadicComplex3_iff`: controlled cells are equipartitions.
-* `TauCeti.PairSkeleton3.LowerSkeletonRegular.isUniform`: a regular lower skeleton gives a
+* {forward}`SimpleGraph.vertexCellsControlled_toTriadicComplex3_iff`: controlled cells are
+  equipartitions.
+* {forward}`TauCeti.PairSkeleton3.LowerSkeletonRegular.isUniform`: a regular lower skeleton gives a
   uniform partition.
-* `TauCeti.mem_lowerRouteMaps_graphRoute`: the maps realizing the route of `J` are the induced
-  copies of `J` in the assigned cells.
-* `SimpleGraph.sum_lowerRouteCountAt_graphRoute`: the lower-route counts add up to the number of
-  labelled induced copies of `J` in `G`.
-* `SimpleGraph.sum_expectedLowerRouteCountAt_graphRoute`: the transversal lower-route predictions
-  add up to the coarse induced-count prediction.
-* `SimpleGraph.abs_inducedGraphCount3_sub_coarseInducedGraphEstimate_le_of_lowerSkeletonRegular`:
+* {forward}`TauCeti.mem_lowerRouteMaps_graphRoute`: the maps realizing the route of $`J` are the
+  induced copies of $`J` in the assigned cells.
+* {forward}`SimpleGraph.sum_lowerRouteCountAt_graphRoute`: the lower-route counts add up to the
+  number of labelled induced copies of $`J` in $`G`.
+* {forward}`SimpleGraph.sum_expectedLowerRouteCountAt_graphRoute`: the transversal lower-route
+  predictions add up to the coarse induced-count prediction.
+* {forward}`SimpleGraph.abs_inducedGraphCount3_sub_coarseInducedGraphEstimate_le_of_lowerSkeletonRegular`:
   induced counting of three-vertex graphs from controlled cells and a regular lower skeleton.
 
 ## References
 
-* V. Rödl and M. Schacht, *Regular partitions of hypergraphs: regularity lemmas*,
+* V. Rödl and M. Schacht, _Regular partitions of hypergraphs: regularity lemmas_,
   Combin. Probab. Comput. 16 (2007).
-* Y. Zhao, *Graph Theory and Additive Combinatorics*, Cambridge University Press (2023),
+* Y. Zhao, _Graph Theory and Additive Combinatorics_, Cambridge University Press (2023),
   Chapter 2 (the graph counting lemma).
 -/
 
@@ -74,8 +79,9 @@ variable {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableR
 
 /-! ### The complex -/
 
-/-- The triadic complex of a graph `G` over the vertex cells `P`: the pair palette `Fin 2` colors
-the edges of `G` by `1` and its nonedges by `0`, and every polyad is selected. -/
+/-- The triadic complex of a graph {lean}`G` over the vertex cells {lean}`P`: the pair palette
+{lean}`Fin 2` colors the edges of {lean}`G` by $`1` and its nonedges by $`0`, and every polyad is
+selected. -/
 -- This is reducible so that the palette `Fin (G.toTriadicComplex3 P).pairColorCount` reduces to
 -- `Fin 2` and the vertex cells to `P`, which the statements below need in order to name the colors
 -- and to compare placements with maps to the parts of `P`.
@@ -96,7 +102,8 @@ theorem toTriadicComplex3_vertexPart : (G.toTriadicComplex3 P).skeleton.vertexPa
 theorem toTriadicComplex3_polyads : (G.toTriadicComplex3 P).polyads = univ :=
   (rfl)
 
-/-- A distinct pair has the color of `b : Bool` exactly when its adjacency in `G` is `b`. -/
+/-- A distinct pair has the color of {lean}`b : Bool` exactly when its adjacency in {lean}`G` is
+{lean}`b`. -/
 theorem colorOfPair_toTriadicComplex3_eq_some_iff (u v : V) (b : Bool) :
     (G.toTriadicComplex3 P).skeleton.pairColors.colorOfPair u v = some (finTwoEquiv.symm b) ↔
       u ≠ v ∧ (G.Adj u v ↔ b = true) := by
@@ -105,8 +112,8 @@ theorem colorOfPair_toTriadicComplex3_eq_some_iff (u v : V) (b : Bool) :
     PairColorSystem.colorOfPair_eq_some_iff, toPairColorSystem_color]
   cases b <;> simp
 
-/-- Between distinct cells, the color of `decide e` has the pattern density of `G`: the edge
-density if `e` holds and the nonedge density otherwise. -/
+/-- Between distinct cells, the color of {lean}`decide e` has the pattern density of {lean}`G`: the
+edge density if {lean}`e` holds and the nonedge density otherwise. -/
 theorem pairColorDensity_toTriadicComplex3 {A B : Finset V} (hA : A ∈ P.parts) (hB : B ∈ P.parts)
     (hAB : A ≠ B) (e : Prop) [Decidable e] :
     (pairColorDensity (G.toTriadicComplex3 P).skeleton.pairColors (finTwoEquiv.symm (decide e))
@@ -120,8 +127,8 @@ theorem isPolyadDecomposition_toTriadicComplex3 :
     (G.toTriadicComplex3 P).IsPolyadDecomposition :=
   TriadicComplex3.isPolyadDecomposition_of_polyads_eq_univ _ (toTriadicComplex3_polyads G P)
 
-/-- The vertex cells of the triadic complex of a graph are controlled at `t₀` exactly when they
-form an equipartition with at least `t₀` parts. -/
+/-- The vertex cells of the triadic complex of a graph are controlled at {lean}`t₀` exactly when
+they form an equipartition with at least {lean}`t₀` parts. -/
 @[simp]
 theorem vertexCellsControlled_toTriadicComplex3_iff {t₀ : ℕ} :
     (G.toTriadicComplex3 P).VertexCellsControlled t₀ ↔ P.IsEquipartition ∧ t₀ ≤ #P.parts := by
@@ -134,9 +141,9 @@ namespace TauCeti.PairSkeleton3
 variable {V : Type*} [Fintype V] [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]
   {P : Finpartition (univ : Finset V)} {F : ℕ → ℝ} {ε : ℝ}
 
-/-- If the lower skeleton of the triadic complex of a graph `G` with vertex cells `P` is regular
-for the schedule `F`, then `P` is a uniform partition of `G` at every parameter larger than
-`F (#P.parts + 2)`. -/
+/-- If the lower skeleton of the triadic complex of a graph {lean}`G` with vertex cells {lean}`P` is
+regular for the schedule {lean}`F`, then {lean}`P` is a uniform partition of {lean}`G` at every
+parameter larger than {lean}`F (#P.parts + 2)`. -/
 theorem LowerSkeletonRegular.isUniform
     (h : (G.toTriadicComplex3 P).skeleton.LowerSkeletonRegular F) (hε : F (#P.parts + 2) < ε) :
     P.IsUniform G ε := by
@@ -159,9 +166,9 @@ namespace TauCeti
 variable {V : Type*} [Fintype V] [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]
   {P : Finpartition (univ : Finset V)} {κ : Type*} {F : FiniteColored3Pattern κ}
 
-/-- The route over a placement `φ` into the triadic complex of `G` of a graph `J` on the pattern
-vertices: each canonical pattern pair `i < j` gets the edge color if `J.Adj i j` and the nonedge
-color otherwise. -/
+/-- The route over a placement {lean}`φ` into the triadic complex of {lean}`G` of a graph {lean}`J`
+on the pattern vertices: each canonical pattern pair $`i < j` gets the edge color if $`i` and $`j`
+are adjacent in {lean}`J` and the nonedge color otherwise. -/
 def PatternPlacement3.graphRoute (φ : PatternPlacement3 (G.toTriadicComplex3 P) F)
     (J : SimpleGraph (Fin F.k)) [DecidableRel J.Adj] : PairColorPlacement3 φ where
   pairColor p := finTwoEquiv.symm (decide (J.Adj p.val.1 p.val.2))
@@ -175,8 +182,8 @@ theorem PatternPlacement3.graphRoute_pairColor (φ : PatternPlacement3 (G.toTria
     (φ.graphRoute J).pairColor p = finTwoEquiv.symm (decide (J.Adj p.val.1 p.val.2)) :=
   (rfl)
 
-/-- An injective map realizes the route of `J` exactly when it carries adjacency in `J` to
-adjacency in `G` in both directions. -/
+/-- An injective map realizes the route of {lean}`J` exactly when it carries adjacency in {lean}`J`
+to adjacency in {lean}`G` in both directions. -/
 private theorem forall_colorOfPair_graphRoute_iff
     {φ : PatternPlacement3 (G.toTriadicComplex3 P) F} {g : Fin F.k → V} (hg : Injective g) :
     (∀ p : {p : Fin F.k × Fin F.k // p.1 < p.2},
@@ -200,9 +207,9 @@ private theorem forall_colorOfPair_graphRoute_iff
   · rw [J.adj_comm, G.adj_comm]
     exact h j i hij
 
-/-- The maps realizing the route of `J` over a placement are the maps into its cells that carry
-adjacency in `J` to adjacency in `G` in both directions, that is, the labelled induced copies of
-`J` in `G` with vertices in the assigned cells. -/
+/-- The maps realizing the route of {lean}`J` over a placement are the maps into its cells that
+carry adjacency in {lean}`J` to adjacency in {lean}`G` in both directions, that is, the labelled
+induced copies of {lean}`J` in {lean}`G` with vertices in the assigned cells. -/
 theorem mem_lowerRouteMaps_graphRoute {φ : PatternPlacement3 (G.toTriadicComplex3 P) F}
     {g : Fin F.k → V} :
     g ∈ lowerRouteMaps φ (φ.graphRoute J) ↔
@@ -211,9 +218,10 @@ theorem mem_lowerRouteMaps_graphRoute {φ : PatternPlacement3 (G.toTriadicComple
   exact ⟨fun ⟨hg, hcell, h⟩ ↦ ⟨hg, hcell, (forall_colorOfPair_graphRoute_iff J hg).1 h⟩,
     fun ⟨hg, hcell, h⟩ ↦ ⟨hg, hcell, (forall_colorOfPair_graphRoute_iff J hg).2 h⟩⟩
 
-/-- At a transversal placement into the triadic complex of `G`, the lower-route prediction of the
-route of `J` is the cell-size product times, for each canonical pair `i < j`, the edge density
-between the assigned cells if `J.Adj i j` and the nonedge density otherwise. -/
+/-- At a transversal placement into the triadic complex of {lean}`G`, the lower-route prediction of
+the route of {lean}`J` is the cell-size product times, for each canonical pair $`i < j`, the edge
+density between the assigned cells if $`i` and $`j` are adjacent in {lean}`J` and the nonedge
+density otherwise. -/
 theorem expectedLowerRouteCountAt_graphRoute {φ : PatternPlacement3 (G.toTriadicComplex3 P) F}
     (hφ : φ.Transversal) :
     expectedLowerRouteCountAt φ (φ.graphRoute J) =
@@ -236,10 +244,10 @@ section Routes
 
 variable {κ : Type*} {F : FiniteColored3Pattern κ} (J : SimpleGraph (Fin F.k)) [DecidableRel J.Adj]
 
-/-- **Lower-route counts of a graph.** Summed over all placements into the triadic complex of `G`,
-the numbers of maps realizing the routes of `J` count the labelled induced copies of `J` in `G`:
-the injective maps carrying adjacency in `J` to adjacency in `G` in both directions. For three
-vertices this is `SimpleGraph.inducedGraphCount3`. -/
+/-- *Lower-route counts of a graph.* Summed over all placements into the triadic complex of
+{lean}`G`, the numbers of maps realizing the routes of {lean}`J` count the labelled induced copies
+of {lean}`J` in {lean}`G`: the injective maps carrying adjacency in {lean}`J` to adjacency in
+{lean}`G` in both directions. For three vertices this is {name}`SimpleGraph.inducedGraphCount3`. -/
 theorem sum_lowerRouteCountAt_graphRoute :
     ∑ φ : PatternPlacement3 (G.toTriadicComplex3 P) F, lowerRouteCountAt φ (φ.graphRoute J) =
       #{g : Fin F.k → V | Injective g ∧ ∀ i j, J.Adj i j ↔ G.Adj (g i) (g j)} := by
@@ -256,9 +264,9 @@ theorem sum_lowerRouteCountAt_graphRoute :
   tauto
 
 open Classical in
-/-- **Lower-route predictions of a graph.** Summed over the transversal placements into the
-triadic complex of `G`, the lower-route predictions of the routes of `J` give the coarse
-induced-count prediction `J.coarseInducedGraphEstimate G P`. -/
+/-- *Lower-route predictions of a graph.* Summed over the transversal placements into the
+triadic complex of {lean}`G`, the lower-route predictions of the routes of {lean}`J` give the coarse
+induced-count prediction {lean}`J.coarseInducedGraphEstimate G P`. -/
 theorem sum_expectedLowerRouteCountAt_graphRoute :
     ∑ φ : PatternPlacement3 (G.toTriadicComplex3 P) F with φ.Transversal,
         expectedLowerRouteCountAt φ (φ.graphRoute J) = J.coarseInducedGraphEstimate G P := by
@@ -273,11 +281,12 @@ end Routes
 
 /-! ### Induced counting from the lower skeleton -/
 
-/-- **Induced counting from a regular lower skeleton.** Let `J` be a graph on three vertices. If
-the triadic complex of `G` with vertex cells `P` has vertex cells controlled at `t₀ > 0` and a
-lower skeleton regular for the schedule `F`, then for every `τ > F (#P.parts + 2)` the labelled
-induced copies of `J` in `G` differ from the coarse prediction `J.coarseInducedGraphEstimate G P`
-by at most `15 τ |V| ^ 3 + 3 (|V| / t₀ + 1) |V| ^ 2`. -/
+/-- *Induced counting from a regular lower skeleton.* Let {lean}`J` be a graph on three vertices. If
+the triadic complex of {lean}`G` with vertex cells {lean}`P` has vertex cells controlled at
+$`t_0 > 0` and a lower skeleton regular for the schedule {lean}`F`, then for every
+{lean}`τ > F (#P.parts + 2)` the labelled induced copies of {lean}`J` in {lean}`G` differ from the
+coarse prediction {lean}`J.coarseInducedGraphEstimate G P` by at most
+$`15 \tau |V|^3 + 3 (|V| / t_0 + 1) |V|^2`. -/
 theorem abs_inducedGraphCount3_sub_coarseInducedGraphEstimate_le_of_lowerSkeletonRegular
     (J : SimpleGraph (Fin 3)) [DecidableRel J.Adj] {F : ℕ → ℝ} {t₀ : ℕ} (ht₀ : 0 < t₀)
     (hcells : (G.toTriadicComplex3 P).VertexCellsControlled t₀)

@@ -10,33 +10,37 @@ public import TauCeti.GroupTheory.Perm.TransitiveGroupLabel.String
 import TauCeti.Data.String.SplitOn
 import Std.Data.String.ToNat
 import Batteries.Data.Char.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Parsing Belyi passport and map labels
 
-A passport label has the form `nTj-lambda0_lambda1_lambdainf`, with dot-separated positive
-cycle lengths in each partition. The three partitions are ordered by the branch points
-`0`, `1`, and `∞`, and include fixed points. Parsing checks that each partition sums to the
+A passport label has the form
+$`n\texttt{T}j\texttt{-}\lambda_0\texttt{\_}\lambda_1\texttt{\_}\lambda_\infty`, with dot-separated
+positive cycle lengths in each partition. The three partitions are ordered by the branch points
+$`0`, $`1`, and $`\infty`, and include fixed points. Parsing checks that each partition sums to the
 degree and uses the transitive-group recognizer for the group component. Decimal tokens must
 have their canonical spelling, without leading zeroes or whitespace. Parts may be written in
 any order: the mathematical output is a multiset.
 
 A map label is a passport label followed by a hyphen and a nonempty lowercase orbit identifier
-(`TauCeti.PermutationTriple.LMFDB.parseMapLabel_eq_some_iff_append`). This identifier is retained
-as external data, not interpreted as a Galois invariant. Neither parser asserts existence of a
-triple with the given passport.
+({forward}`TauCeti.PermutationTriple.LMFDB.parseMapLabel_eq_some_iff_append`). This identifier is
+retained as external data, not interpreted as a Galois invariant. Neither parser asserts existence
+of a triple with the given passport.
 
 ## References
 
-* LMFDB, *Belyi map labels*, https://www.lmfdb.org/knowledge/show/belyi.label.
-* M. Musty, S. Schiavone, J. Sijsling, J. Voight, *A database of Belyi maps*, §2.
+* LMFDB, _Belyi map labels_, https://www.lmfdb.org/knowledge/show/belyi.label.
+* M. Musty, S. Schiavone, J. Sijsling, J. Voight, _A database of Belyi maps_, §2.
 -/
 
 public section
 
 namespace TauCeti.PermutationTriple.LMFDB
 
-/-- Parse dot-separated cycle lengths, requiring positive parts summing to `n`.
+/-- Parse dot-separated cycle lengths, requiring positive parts summing to {lean}`n`.
 The order of the parts is forgotten, but parts equal to one are retained. -/
 def parseCyclePartition (n : ℕ) (s : String) : Option (Multiset ℕ) :=
   (((s.toList.splitOn '.').map String.ofList).mapM String.toNat?).bind fun parts =>
@@ -65,14 +69,14 @@ of positive parts summing to the degree. This includes both soundness and comple
     exact ⟨parts, by rw [htokens, hparse],
       by rw [ite_eq_left ⟨hs, hpos, htokens.symm⟩]⟩
 
-/-- A successfully parsed partition has positive parts and total degree `n`. -/
+/-- A successfully parsed partition has positive parts and total degree {lean}`n`. -/
 theorem sum_eq_and_pos_of_parseCyclePartition_eq_some {n : ℕ} {s : String}
     {m : Multiset ℕ} (h : parseCyclePartition n s = some m) :
     m.sum = n ∧ ∀ a ∈ m, 0 < a := by
   obtain ⟨parts, -, hs, hpos, rfl⟩ := parseCyclePartition_eq_some_iff.mp h
   exact ⟨hs, hpos⟩
 
-/-- Parse the full passport label, not merely its `nTj` component.
+/-- Parse the full passport label, not merely its $`n\texttt{T}j` component.
 The degree and group index must be supported by the reference transitive-group API. -/
 def parsePassportLabel (n : ℕ) (s : String) : Option (PassportLabel n) :=
   match (s.toList.splitOn '-').map String.ofList with
@@ -142,7 +146,7 @@ orbit identifier is a nonempty string of lowercase letters. -/
   split <;> simp_all [-parsePassportLabel_eq_some_iff, Option.map_eq_some_iff]
   grind
 
-/-- **The grammar of map labels.** A map label is a passport label, a hyphen, and a nonempty
+/-- *The grammar of map labels.* A map label is a passport label, a hyphen, and a nonempty
 string of lowercase letters identifying the orbit; it parses to the parsed passport label together
 with that identifier. -/
 theorem parseMapLabel_eq_some_iff_append {n : ℕ} {s orbit : String} {L : PassportLabel n} :

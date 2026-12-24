@@ -8,36 +8,44 @@ module
 public import Mathlib.CategoryTheory.Monoidal.Category
 public import TauCeti.Combinatorics.PlanarMatching.Category
 public import TauCeti.Combinatorics.PlanarMatching.Tensor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The monoidal structure of the Temperley–Lieb diagram category
 
-The Temperley–Lieb diagram category `TauCeti.TLDiagCat` is a strict monoidal category under
+The Temperley–Lieb diagram category {name}`TauCeti.TLDiagCat` is a strict monoidal category under
 juxtaposition. The tensor product of objects adds the numbers of boundary points,
-`TLDiagCat.of n ⊗ TLDiagCat.of m = TLDiagCat.of (n + m)`, the unit is the empty boundary
-`TLDiagCat.of 0`, and the tensor product `f ⊗ₘ g` of two morphisms places the diagram of `g` to the
-right of that of `f` (`TauCeti.TLDiagram.tensor`). The associators and unitors are the transports
-`eqToHom` along the equalities `n + m + k = n + (m + k)`, `0 + n = n` and `n + 0 = n`.
+{forward_lean (ns := TauCeti)}`CategoryTheory.MonoidalCategory.tensorObj (TLDiagCat.of n) (TLDiagCat.of m) = TLDiagCat.of (n + m)`,
+the unit is the empty boundary {forward_lean (ns := TauCeti.TLDiagCat)}`TLDiagCat.of 0`, and the
+tensor product $`f \otimes_m g` of two morphisms places the diagram of $`g` to the right of that of
+$`f` ({name}`TauCeti.TLDiagram.tensor`). The associators and unitors are the transports
+{name}`CategoryTheory.eqToHom` along the equalities $`n + m + k = n + (m + k)`, $`0 + n = n` and
+$`n + 0 = n`.
 
-The axioms of a monoidal category come from the laws of `TauCeti.TLDiagram.tensor`: the interchange
-law `TauCeti.TLDiagram.tensor_comp_tensor` makes the tensor product a functor, and associativity and
-unitality of the tensor product of diagrams give the naturality of the associators and unitors.
+The axioms of a monoidal category come from the laws of {name}`TauCeti.TLDiagram.tensor`: the
+interchange law {name}`TauCeti.TLDiagram.tensor_comp_tensor` makes the tensor product a functor, and
+associativity and unitality of the tensor product of diagrams give the naturality of the associators
+and unitors.
 
 ## Main definitions
 
-* `TauCeti.TLDiagCat.instMonoidalCategory`: the monoidal structure on `TLDiagCat`.
+* {forward}`TauCeti.TLDiagCat.instMonoidalCategory`: the monoidal structure on
+  {forward_lean (ns := TauCeti.TLDiagCat)}`TLDiagCat`.
 
 ## Main results
 
-* `TauCeti.TLDiagCat.diagram_tensorHom`, `TauCeti.TLDiagCat.diagram_whiskerLeft`,
-  `TauCeti.TLDiagCat.diagram_whiskerRight`: the diagrams of tensor products and whiskerings.
-* `TauCeti.TLDiagCat.associator_hom`, `TauCeti.TLDiagCat.leftUnitor_hom`,
-  `TauCeti.TLDiagCat.rightUnitor_hom` and their inverses: the structure isomorphisms are transports
-  along equalities of objects, so the monoidal structure is strict.
+* {forward}`TauCeti.TLDiagCat.diagram_tensorHom`, {forward}`TauCeti.TLDiagCat.diagram_whiskerLeft`,
+  {forward}`TauCeti.TLDiagCat.diagram_whiskerRight`: the diagrams of tensor products and
+  whiskerings.
+* {forward}`TauCeti.TLDiagCat.associator_hom`, {forward}`TauCeti.TLDiagCat.leftUnitor_hom`,
+  {forward}`TauCeti.TLDiagCat.rightUnitor_hom` and their inverses: the structure isomorphisms are
+  transports along equalities of objects, so the monoidal structure is strict.
 
 ## References
 
-* J. Chen, *The Temperley–Lieb categories and skein modules*, arXiv:1502.06845, §2.
+* J. Chen, _The Temperley–Lieb categories and skein modules_, arXiv:1502.06845, §2.
 -/
 
 public section
@@ -60,9 +68,9 @@ instance : MonoidalCategoryStruct TLDiagCat where
 
 variable {X Y Z X' Y' : TLDiagCat}
 
-/-! The next two lemmas are proved by `rfl`, not `(rfl)`, so that `dsimp` and `simp` can rewrite
-the numbers of points inside the indices of diagram types, where a propositional rewrite would not
-typecheck. -/
+/-! The next two lemmas are proved by {name}`rfl`, not {lean}`(rfl)`, so that {tactic}`dsimp` and
+{tactic}`simp` can rewrite the numbers of points inside the indices of diagram types, where a
+propositional rewrite would not typecheck. -/
 
 /-- The tensor product of objects adds the numbers of boundary points. -/
 @[simp]
@@ -77,40 +85,40 @@ theorem tensorUnit_as : (𝟙_ TLDiagCat).as = 0 := rfl
 theorem diagram_tensorHom (f : X ⟶ Y) (g : X' ⟶ Y') :
     (f ⊗ₘ g).diagram = f.diagram.tensor g.diagram := (rfl)
 
-/-- The diagram of a left whiskering `X ◁ f` is the diagram of `f` with `X.as` straight strands on
-its left. -/
+/-- The diagram of a left whiskering {lean}`X ◁ f` is the diagram of {lean}`f` with {lean}`X.as`
+straight strands on its left. -/
 @[simp]
 theorem diagram_whiskerLeft (X : TLDiagCat) (f : Y ⟶ Z) :
     (X ◁ f).diagram = (TLDiagram.id X.as).tensor f.diagram := (rfl)
 
-/-- The diagram of a right whiskering `f ▷ Z` is the diagram of `f` with `Z.as` straight strands on
-its right. -/
+/-- The diagram of a right whiskering {lean}`f ▷ Z` is the diagram of {lean}`f` with {lean}`Z.as`
+straight strands on its right. -/
 @[simp]
 theorem diagram_whiskerRight (f : X ⟶ Y) (Z : TLDiagCat) :
     (f ▷ Z).diagram = f.diagram.tensor (TLDiagram.id Z.as) := (rfl)
 
-/-- The associator is the transport along `X.as + Y.as + Z.as = X.as + (Y.as + Z.as)`. -/
+/-- The associator is the transport along {lean}`X.as + Y.as + Z.as = X.as + (Y.as + Z.as)`. -/
 theorem associator_hom (X Y Z : TLDiagCat) :
     (α_ X Y Z).hom = eqToHom (TLDiagCat.ext (Nat.add_assoc X.as Y.as Z.as)) := (rfl)
 
 theorem associator_inv (X Y Z : TLDiagCat) :
     (α_ X Y Z).inv = eqToHom (TLDiagCat.ext (Nat.add_assoc X.as Y.as Z.as).symm) := (rfl)
 
-/-- The left unitor is the transport along `0 + X.as = X.as`. -/
+/-- The left unitor is the transport along {lean}`0 + X.as = X.as`. -/
 theorem leftUnitor_hom (X : TLDiagCat) :
     (λ_ X).hom = eqToHom (TLDiagCat.ext (Nat.zero_add X.as)) := (rfl)
 
 theorem leftUnitor_inv (X : TLDiagCat) :
     (λ_ X).inv = eqToHom (TLDiagCat.ext (Nat.zero_add X.as).symm) := (rfl)
 
-/-- The right unitor is the transport along `X.as + 0 = X.as`. -/
+/-- The right unitor is the transport along {lean}`X.as + 0 = X.as`. -/
 theorem rightUnitor_hom (X : TLDiagCat) :
     (ρ_ X).hom = eqToHom (TLDiagCat.ext (Nat.add_zero X.as)) := (rfl)
 
 theorem rightUnitor_inv (X : TLDiagCat) :
     (ρ_ X).inv = eqToHom (TLDiagCat.ext (Nat.add_zero X.as).symm) := (rfl)
 
-/-- **The Temperley–Lieb diagram category is monoidal** under juxtaposition of diagrams. The
+/-- *The Temperley–Lieb diagram category is monoidal* under juxtaposition of diagrams. The
 monoidal structure is strict: the tensor product of objects adds the numbers of points, and the
 associators and unitors are transports along equalities of objects. -/
 instance instMonoidalCategory : MonoidalCategory TLDiagCat :=

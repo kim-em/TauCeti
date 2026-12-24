@@ -9,69 +9,79 @@ public import TauCeti.Combinatorics.Hypergraph.Triadic.InducedCounting
 public import TauCeti.Combinatorics.Hypergraph.Triadic.Recoloring.Basic
 public import TauCeti.Combinatorics.Hypergraph.Triadic.RegularityLemma
 import Mathlib.Combinatorics.SimpleGraph.Regularity.Equitabilise
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Strong regular approximation of colorings of triples
 
-A strong regular approximation of a coloring `H` of the triples of `V` is a second coloring `H'`
-together with a triadic complex `C` such that
+A strong regular approximation of a coloring $`H` of the triples of $`V` is a second coloring $`H'`
+together with a triadic complex $`C` such that
 
-* `H'` is within edit discrepancy `ε` of `H`,
-* the selected polyads of `C` decompose the injective triples,
-* the lower skeleton of `C` is regular for a schedule `F`, evaluated at the number of vertex cells
+* $`H'` is within edit discrepancy $`\varepsilon` of $`H`,
+* the selected polyads of $`C` decompose the injective triples,
+* the lower skeleton of $`C` is regular for a schedule $`F`, evaluated at the number of vertex cells
   plus the number of pair colors,
-* `H'` is `(F C.complexity, R C.complexity)`-top-regular over all polyads of `C` outside an
-  `ε`-proportion of the injective triples, and
-* the complexity of `C` is at most a bound `b`.
+* $`H'` is $`(F(\operatorname{complexity}(C)), R(\operatorname{complexity}(C)))`-top-regular over
+  all polyads of $`C` outside an $`\varepsilon`-proportion of the injective triples, and
+* the complexity of $`C` is at most a bound $`b`.
 
-The approximation weakens as `ε`, `F` and `b` grow and as `R` drops
-(`Colored3Graph.IsStrongRegularApproximation3.mono`), and a strong regular approximation of `H` is
-one of every coloring close to `H`, with the edit discrepancy added to `ε`
-(`Colored3Graph.IsStrongRegularApproximation3.of_approximates3`).
+The approximation weakens as $`\varepsilon`, $`F` and $`b` grow and as $`R` drops
+({forward (full := TauCeti.Colored3Graph.IsStrongRegularApproximation3.mono)}`Colored3Graph.IsStrongRegularApproximation3.mono`),
+and a strong regular approximation of $`H` is one of every coloring close to $`H`, with the edit
+discrepancy added to $`\varepsilon`
+({forward (full := TauCeti.Colored3Graph.IsStrongRegularApproximation3.of_approximates3)}`Colored3Graph.IsStrongRegularApproximation3.of_approximates3`).
 
 Both schedules are chosen before the complexity bound. The regularity conditions of the predicate
-evaluate them only at the complex `C`: `F` at its number of vertex cells plus pair colors for
-skeleton regularity and at `C.complexity` for top regularity, and `R` only at `C.complexity`. The
-bound `regularityBound3`, by contrast, depends on the whole schedules. The regular approximation
-lemma for three-uniform hypergraphs (`Colored3Graph.exists_strong_regular_approximation3`) gives
-every coloring of the triples of a large enough host a strong regular approximation at the bound
-`regularityBound3 q ε F R t₀`, which depends only on the number `q` of top colors, `ε`, `F`, `R`
-and the requested number `t₀` of vertex cells. It combines the regularity lemma with a
-regular lower skeleton
-(`Colored3Graph.exists_strong_topRegularOverMostPolyads_lowerSkeletonRegular`), which produces a
-coarse complex and a fine palette refinement with a small polyad energy gap, with the coupled
-recoloring of the triples toward the coarse densities
-(`Colored3Graph.TopRegularOverMostPolyads.exists_approximates3_of_recoloringHostBound_le`).
+evaluate them only at the complex $`C`: $`F` at its number of vertex cells plus pair colors for
+skeleton regularity and at {name}`TauCeti.TriadicComplex3.complexity` of $`C` for top regularity,
+and $`R` only at {name}`TauCeti.TriadicComplex3.complexity` of $`C`. The bound
+{forward (full := TauCeti.regularityBound3)}`regularityBound3`, by contrast, depends on the whole
+schedules. The regular approximation lemma for three-uniform hypergraphs
+({forward (full := TauCeti.Colored3Graph.exists_strong_regular_approximation3)}`Colored3Graph.exists_strong_regular_approximation3`)
+gives every coloring of the triples of a large enough host a strong regular approximation at the
+bound
+{forward_lean (ns := TauCeti.Colored3Graph.IsStrongRegularApproximation3)}`regularityBound3 q ε F R t₀`,
+which depends only on the number $`q` of top colors, $`\varepsilon`, $`F`, $`R` and the requested
+number $`t_0` of vertex cells. It combines the regularity lemma with a regular lower skeleton
+({name (full := TauCeti.Colored3Graph.exists_strong_topRegularOverMostPolyads_lowerSkeletonRegular)}`Colored3Graph.exists_strong_topRegularOverMostPolyads_lowerSkeletonRegular`),
+which produces a coarse complex and a fine palette refinement with a small polyad energy gap, with
+the coupled recoloring of the triples toward the coarse densities
+({name (full := TauCeti.Colored3Graph.TopRegularOverMostPolyads.exists_approximates3_of_recoloringHostBound_le)}`Colored3Graph.TopRegularOverMostPolyads.exists_approximates3_of_recoloringHostBound_le`).
 
 At the parameters of the induced counting lemma, a strong regular approximation with controlled
-vertex cells and positive rank `1 ≤ R C.complexity` predicts the induced copies of a fixed colored
-pattern on `k` vertices within `ε |V| ^ k`
-(`Colored3Graph.IsStrongRegularApproximation3.abs_inducedCopyCount_sub_expectedInducedCount_le`),
-so, for a pointwise positive rank schedule `R`, every coloring on a large enough host has such a
-prediction (`Colored3Graph.exists_strong_regular_approximation3_counting`).
+vertex cells and positive rank $`1 \le R(\operatorname{complexity}(C))` predicts the induced copies
+of a fixed colored pattern on $`k` vertices within $`\varepsilon |V|^k`
+({forward (full := TauCeti.Colored3Graph.IsStrongRegularApproximation3.abs_inducedCopyCount_sub_expectedInducedCount_le)}`Colored3Graph.IsStrongRegularApproximation3.abs_inducedCopyCount_sub_expectedInducedCount_le`),
+so, for a pointwise positive rank schedule $`R`, every coloring on a large enough host has such a
+prediction
+({forward (full := TauCeti.Colored3Graph.exists_strong_regular_approximation3_counting)}`Colored3Graph.exists_strong_regular_approximation3_counting`).
 
 ## Main definitions
 
-* `TauCeti.regularityBound3`: the host-independent bound on the complexity, which is also the
-  size of host required.
-* `TauCeti.Colored3Graph.IsStrongRegularApproximation3`: strong regular approximation.
+* {forward}`TauCeti.regularityBound3`: the host-independent bound on the complexity, which is also
+  the size of host required.
+* {forward}`TauCeti.Colored3Graph.IsStrongRegularApproximation3`: strong regular approximation.
 
 ## Main results
 
-* `TauCeti.Colored3Graph.IsStrongRegularApproximation3.mono`: monotonicity in the parameters.
-* `TauCeti.Colored3Graph.IsStrongRegularApproximation3.of_approximates3`: edit transfer.
-* `TauCeti.Colored3Graph.exists_strong_regular_approximation3`: every coloring of the triples of a
-  large enough host has a strong regular approximation with at least `t₀` equitable vertex cells.
-* `Colored3Graph.IsStrongRegularApproximation3.abs_inducedCopyCount_sub_expectedInducedCount_le`:
+* {forward}`TauCeti.Colored3Graph.IsStrongRegularApproximation3.mono`: monotonicity in the
+  parameters.
+* {forward}`TauCeti.Colored3Graph.IsStrongRegularApproximation3.of_approximates3`: edit transfer.
+* {forward}`TauCeti.Colored3Graph.exists_strong_regular_approximation3`: every coloring of the
+  triples of a large enough host has a strong regular approximation with at least $`t_0` equitable
+  vertex cells.
+* {forward (full := TauCeti.Colored3Graph.IsStrongRegularApproximation3.abs_inducedCopyCount_sub_expectedInducedCount_le)}`Colored3Graph.IsStrongRegularApproximation3.abs_inducedCopyCount_sub_expectedInducedCount_le`:
   induced counting from a strong regular approximation at the counting parameters.
-* `TauCeti.Colored3Graph.exists_strong_regular_approximation3_counting`: a strong regular
+* {forward}`TauCeti.Colored3Graph.exists_strong_regular_approximation3_counting`: a strong regular
   approximation together with its induced counting estimate.
 
 ## References
 
-* V. Rödl and M. Schacht, *Regular partitions of hypergraphs: regularity lemmas*,
+* V. Rödl and M. Schacht, _Regular partitions of hypergraphs: regularity lemmas_,
   Combin. Probab. Comput. 16 (2007), Theorems 2.2 and 2.3 and Lemma 4.2.
-* V. Rödl and M. Schacht, *Regular partitions of hypergraphs: counting lemmas*,
+* V. Rödl and M. Schacht, _Regular partitions of hypergraphs: counting lemmas_,
   Combin. Probab. Comput. 16 (2007).
 -/
 
@@ -81,10 +91,10 @@ open Finset
 
 namespace TauCeti
 
-/-- The complexity bound in the strong regular approximation of a coloring of the triples with `q`
-top colors, at edit discrepancy and exceptional proportion `ε`, regularity schedule `F`, rank
-schedule `R` and requested number `t₀` of vertex cells. It is independent of the host, bounds the
-complexity of the complex, and is the size of host required. -/
+/-- The complexity bound in the strong regular approximation of a coloring of the triples with
+{lean}`q` top colors, at edit discrepancy and exceptional proportion {lean}`ε`, regularity schedule
+{lean}`F`, rank schedule {lean}`R` and requested number {lean}`t₀` of vertex cells. It is
+independent of the host, bounds the complexity of the complex, and is the size of host required. -/
 noncomputable def regularityBound3 (q : ℕ) (ε : ℝ) (F : ℕ → ℝ) (R : ℕ → ℕ) (t₀ : ℕ) : ℕ :=
   let B := strongTriadicRegularityBound F ((ε / (2 * ((q : ℝ) + 1))) ^ 2)
     (recoloringTolerance q F R) (recoloringMass F (fun _ ↦ ε) R) (fun _ ↦ 1) (max t₀ 1)
@@ -94,7 +104,7 @@ noncomputable def regularityBound3 (q : ℕ) (ε : ℝ) (F : ℕ → ℝ) (R : �
   max t₀ (max (B + B + B ^ 3 * B ^ 3)
     (recoloringHostBound q ε F (fun _ ↦ ε) R (B + B + B ^ 3 * B ^ 3) (B ^ 3 * M ^ 3)))
 
-/-- Unfolding lemma for `regularityBound3`. -/
+/-- Unfolding lemma for {name}`regularityBound3`. -/
 theorem regularityBound3_def (q : ℕ) (ε : ℝ) (F : ℕ → ℝ) (R : ℕ → ℕ) (t₀ : ℕ) :
     regularityBound3 q ε F R t₀ =
       let B := strongTriadicRegularityBound F ((ε / (2 * ((q : ℝ) + 1))) ^ 2)
@@ -110,24 +120,25 @@ namespace Colored3Graph
 
 variable {κ V : Type*} [DecidableEq κ] [Fintype V] [DecidableEq V]
 
-/-- `(H', C)` is a strong regular approximation of `H` at edit discrepancy and exceptional
-proportion `ε`, regularity schedule `F`, rank schedule `R` and complexity bound `b`: `H'` is
-`ε`-close to `H`, the polyads of `C` decompose the injective triples, the lower skeleton of `C` is
-`F`-regular, `H'` is `(F C.complexity, R C.complexity)`-top-regular over `C` outside an
-`ε`-proportion of the injective triples, and the complexity of `C` is at most `b`. -/
+/-- $`(H', C)` is a strong regular approximation of {lean}`H` at edit discrepancy and exceptional
+proportion {lean}`ε`, regularity schedule {lean}`F`, rank schedule {lean}`R` and complexity bound
+{lean}`b`: {lean}`H'` is {lean}`ε`-close to {lean}`H`, the polyads of {lean}`C` decompose the
+injective triples, the lower skeleton of {lean}`C` is {lean}`F`-regular, {lean}`H'` is
+{lean}`(F C.complexity, R C.complexity)`-top-regular over {lean}`C` outside an {lean}`ε`-proportion
+of the injective triples, and the complexity of {lean}`C` is at most {lean}`b`. -/
 structure IsStrongRegularApproximation3 (H H' : Colored3Graph κ V) (C : TriadicComplex3 V)
     (ε : ℝ) (F : ℕ → ℝ) (R : ℕ → ℕ) (b : ℕ) : Prop where
-  /-- The approximant is within edit discrepancy `ε` of the coloring. -/
+  /-- The approximant is within edit discrepancy {lean}`ε` of the coloring. -/
   approximates3 : H.Approximates3 H' ε
   /-- The selected polyads decompose the injective triples. -/
   isPolyadDecomposition : C.IsPolyadDecomposition
-  /-- The lower skeleton is regular for the schedule `F`. -/
+  /-- The lower skeleton is regular for the schedule {lean}`F`. -/
   lowerSkeletonRegular : C.skeleton.LowerSkeletonRegular F
   /-- The approximant is top-regular at the schedules evaluated at the complexity, outside an
-  `ε`-proportion of the injective triples. -/
+  {lean}`ε`-proportion of the injective triples. -/
   topRegularOverMostPolyads :
     H'.TopRegularOverMostPolyads C (F C.complexity) ε (R C.complexity)
-  /-- The complexity is at most `b`. -/
+  /-- The complexity is at most {lean}`b`. -/
   complexity_le : C.complexity ≤ b
 
 namespace IsStrongRegularApproximation3
@@ -145,8 +156,8 @@ theorem mono (h : H.IsStrongRegularApproximation3 H' C ε F R b) (hε : ε ≤ �
   topRegularOverMostPolyads := h.topRegularOverMostPolyads.mono (hF _) hε (hR _)
   complexity_le := h.complexity_le.trans hb
 
-/-- **Edit transfer.** A strong regular approximation of `H` is one of every coloring `H₀`
-within edit discrepancy `δ` of `H`, at the error `ε + δ`. -/
+/-- *Edit transfer.* A strong regular approximation of {lean}`H` is one of every coloring {lean}`H₀`
+within edit discrepancy {lean}`δ` of {lean}`H`, at the error $`\varepsilon + \delta`. -/
 theorem of_approximates3 (h : H.IsStrongRegularApproximation3 H' C ε F R b)
     (h₀ : H₀.Approximates3 H δ) : H₀.IsStrongRegularApproximation3 H' C (ε + δ) F R b where
   approximates3 := add_comm δ ε ▸ h₀.trans h.approximates3
@@ -156,27 +167,28 @@ theorem of_approximates3 (h : H.IsStrongRegularApproximation3 H' C ε F R b)
     h.topRegularOverMostPolyads.mono le_rfl (le_add_of_nonneg_right h₀.nonneg) le_rfl
   complexity_le := h.complexity_le
 
-/-- The complex of a strong regular approximation has at most `b` vertex cells. -/
+/-- The complex of a strong regular approximation has at most {lean}`b` vertex cells. -/
 theorem card_parts_le (h : H.IsStrongRegularApproximation3 H' C ε F R b) :
     #C.skeleton.vertexPart.parts ≤ b :=
   C.card_parts_le_complexity.trans h.complexity_le
 
-/-- The complex of a strong regular approximation has at most `b` pair colors. -/
+/-- The complex of a strong regular approximation has at most {lean}`b` pair colors. -/
 theorem pairColorCount_le (h : H.IsStrongRegularApproximation3 H' C ε F R b) :
     C.pairColorCount ≤ b :=
   C.pairColorCount_le_complexity.trans h.complexity_le
 
-/-- The complex of a strong regular approximation has at most `b` selected polyads. -/
+/-- The complex of a strong regular approximation has at most {lean}`b` selected polyads. -/
 theorem card_polyads_le (h : H.IsStrongRegularApproximation3 H' C ε F R b) :
     #C.polyads ≤ b :=
   C.card_polyads_le_complexity.trans h.complexity_le
 
-/-- **Induced counting from a strong regular approximation.** Let `F` be a pattern on `k`
-vertices and let `0 < ε`. If `(H', C)` is a strong regular approximation of `H` at the counting
-parameter `inducedCountingParameter3 k ε` and the counting schedule `inducedCountingSchedule3 k ε`,
-at a rank schedule positive at `C.complexity` and any complexity bound, and the vertex cells of `C`
-form an equipartition into at least `diagonalControl3 k ε` cells, then the induced count of `F`
-in `H` differs from the prediction `H'.expectedInducedCount C F` by at most `ε |V| ^ k`. -/
+/-- *Induced counting from a strong regular approximation.* Let {lean}`F` be a pattern on $`k`
+vertices and let $`0 < \varepsilon`. If $`(H', C)` is a strong regular approximation of {lean}`H` at
+the counting parameter {forward_lean}`inducedCountingParameter3 k ε` and the counting schedule
+{forward_lean}`inducedCountingSchedule3 k ε`, at a rank schedule positive at {lean}`C.complexity`
+and any complexity bound, and the vertex cells of {lean}`C` form an equipartition into at least
+{forward_lean}`diagonalControl3 k ε` cells, then the induced count of {lean}`F` in {lean}`H` differs
+from the prediction {lean}`H'.expectedInducedCount C F` by at most $`\varepsilon |V|^k`. -/
 theorem abs_inducedCopyCount_sub_expectedInducedCount_le {F : FiniteColored3Pattern κ}
     (hε : 0 < ε)
     (h : H.IsStrongRegularApproximation3 H' C (inducedCountingParameter3 F.k ε)
@@ -191,12 +203,13 @@ end IsStrongRegularApproximation3
 
 variable [Fintype κ]
 
-/-- **Strong regular approximation of colorings of triples.** Let `ε > 0`, let `F` be a positive
-regularity schedule, let `R` be a rank schedule and let `t₀` be a requested number of vertex
-cells. Every coloring `H` of the triples of a host with at least `regularityBound3 q ε F R t₀`
-vertices, for `q` top colors, has a strong regular approximation `(H', C)` at the complexity bound
-`regularityBound3 q ε F R t₀`, so the complexity of `C` is bounded independently of the host, and
-the vertex cells of `C` form an equipartition into at least `t₀` cells. -/
+/-- *Strong regular approximation of colorings of triples.* Let $`\varepsilon > 0`, let {lean}`F` be
+a positive regularity schedule, let {lean}`R` be a rank schedule and let {lean}`t₀` be a requested
+number of vertex cells. Every coloring {lean}`H` of the triples of a host with at least
+{forward_lean}`regularityBound3 q ε F R t₀` vertices, for $`q` top colors, has a strong regular
+approximation $`(H', C)` at the complexity bound {forward_lean}`regularityBound3 q ε F R t₀`, so the
+complexity of $`C` is bounded independently of the host, and the vertex cells of $`C` form an
+equipartition into at least {lean}`t₀` cells. -/
 theorem exists_strong_regular_approximation3 (H : Colored3Graph κ V) {ε : ℝ} (hε : 0 < ε)
     {F : ℕ → ℝ} (hF : ∀ n, 0 < F n) (R : ℕ → ℕ) (t₀ : ℕ)
     (hV : regularityBound3 (Fintype.card κ) ε F R t₀ ≤ Fintype.card V) :
@@ -248,13 +261,16 @@ theorem exists_strong_regular_approximation3 (H : Colored3Graph κ V) {ε : ℝ}
       hCK.trans (hbound ▸ (le_max_left _ _).trans (le_max_right _ _))⟩⟩
   exact (le_max_left t₀ 1).trans (hP₀card ▸ Finpartition.card_mono hCP₀)
 
-/-- **Strong regular approximation with induced counting.** Let `F` be a pattern on `k` vertices,
-let `0 < ε`, and let `R` be a positive rank schedule. Every coloring `H` of the triples of a large
-enough host has a strong regular approximation `(H', C)` at the counting parameters and at the
-complexity bound `regularityBound3 q (inducedCountingParameter3 k ε) (inducedCountingSchedule3 k ε)
-R (diagonalControl3 k ε)`, for `q` top colors, which is also the required host size. Its vertex
-cells are at least `diagonalControl3 k ε` equitable cells, and the induced count of `F` in `H`
-differs from the prediction `H'.expectedInducedCount C F` by at most `ε |V| ^ k`. -/
+/-- *Strong regular approximation with induced counting.* Let {lean}`F` be a pattern on $`k`
+vertices, let $`0 < \varepsilon`, and let {lean}`R` be a positive rank schedule. Every coloring
+{lean}`H` of the triples of a large enough host has a strong regular approximation $`(H', C)` at the
+counting parameters and at the complexity bound
+{forward_lean}`regularityBound3 q (inducedCountingParameter3 k ε) (inducedCountingSchedule3 k ε) R (diagonalControl3 k ε)`,
+for $`q` top colors, which is also the required host size. Its vertex cells are at least
+{forward_lean}`diagonalControl3 k ε` equitable cells, and the induced count of {lean}`F` in
+{lean}`H` differs from the prediction {name}`TauCeti.Colored3Graph.expectedInducedCount` of $`H'` at
+$`C` and {lean}`F` by at most $`\varepsilon |V|^k`.
+-/
 theorem exists_strong_regular_approximation3_counting (H : Colored3Graph κ V)
     (F : FiniteColored3Pattern κ) {ε : ℝ} (hε : 0 < ε) {R : ℕ → ℕ} (hR : ∀ n, 1 ≤ R n)
     (hV : regularityBound3 (Fintype.card κ) (inducedCountingParameter3 F.k ε)

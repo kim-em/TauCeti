@@ -16,52 +16,62 @@ import Mathlib.LinearAlgebra.Matrix.ToLin
 import Mathlib.LinearAlgebra.Span.Basic
 import Mathlib.NumberTheory.Padics.PadicVal.Basic
 import Mathlib.Tactic.FinCases
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Partition regularity and Rado's columns condition
 
-A system `A x = 0` with rational coefficients `A : Matrix ι κ ℚ` is *partition regular* when every
-colouring of the positive integers with finitely many colours has a monochromatic positive
-solution. Rado's theorem says that this happens exactly when `A` satisfies the *columns
-condition*: the columns of `A` split into blocks `B₁, …, B_t` such that the columns of each block
-sum to a rational combination of the columns of the earlier blocks. This file defines both
-properties and proves the invariances and the examples that the proof of Rado's theorem uses.
+A system $`A x = 0` with rational coefficients
+$`A : \operatorname{Matrix}(\iota, \kappa, \mathbb{Q})` is _partition regular_ when every colouring
+of the positive integers with finitely many colours has a monochromatic positive solution. Rado's
+theorem says that this happens exactly when $`A` satisfies the *columns condition*: the columns of
+$`A` split into blocks $`B_1, \ldots, B_t` such that the columns of each block sum to a rational
+combination of the columns of the earlier blocks. This file defines both properties and proves the
+invariances and the examples that the proof of Rado's theorem uses.
 
 ## Main definitions
 
-* `Matrix.IsPartitionRegular`: every colouring `χ : ℕ → Fin r` has a monochromatic solution
-  `x : κ → ℕ` with every `x i > 0`.
-* `Matrix.ColumnsCondition`: there are `t` and `b : κ → Fin t` such that for every block `s`, the
-  columns `i` with `b i = s` sum into the span of the columns `i` with `b i < s`. Columns are
-  `Matrix.col`, so `A.col i = Aᵀ i`.
+* {forward}`Matrix.IsPartitionRegular`: every colouring
+  $`\chi : \mathbb{N} \to \operatorname{Fin}(r)` has a monochromatic solution
+  $`x : \kappa \to \mathbb{N}` with every $`x(i) > 0`.
+* {forward}`Matrix.ColumnsCondition`: there are $`t` and $`b : \kappa \to \operatorname{Fin}(t)`
+  such that for every block $`s`, the columns $`i` with $`b(i) = s` sum into the span of the columns
+  $`i` with $`b(i) < s`. Columns are {name}`Matrix.col`, so $`\operatorname{col}(A, i) = A^\top(i)`.
 
 ## Main results
 
-* `Matrix.isPartitionRegular_iff`, `Matrix.columnsCondition_iff`: the definitions unfolded.
-* `Matrix.isPartitionRegular_congr`: partition regularity depends only on the solutions of
-  `A x = 0`. `Matrix.columnsCondition_congr_linearMap`: the columns condition is unchanged by a
-  linear map applied to the columns that is injective on their span.
-* `Matrix.isPartitionRegular_mul_left_iff`, `Matrix.columnsCondition_mul_left_iff`: both
-  properties are unchanged by multiplying `A` on the left by a matrix whose `mulVec` is injective,
-  for example an invertible matrix.
-* `Matrix.isPartitionRegular_submatrix_equiv_iff`, `Matrix.columnsCondition_submatrix_equiv_iff`:
-  both properties are unchanged by reindexing the columns.
-* `Matrix.isPartitionRegular_submatrix_left_iff`, `Matrix.columnsCondition_submatrix_left_iff`:
-  both properties are unchanged by dropping zero rows.
-* `Matrix.columnsCondition_iff_exists_le_card`: at most `Fintype.card κ` blocks are needed, so
-  the columns condition is a condition on finitely many partitions of the columns.
-* `Matrix.isPartitionRegular_iff_int`: partition regularity in the positive integers is
+* {forward}`Matrix.isPartitionRegular_iff`, {forward}`Matrix.columnsCondition_iff`: the definitions
+  unfolded.
+* {forward}`Matrix.isPartitionRegular_congr`: partition regularity depends only on the solutions of
+  $`A x = 0`. {forward}`Matrix.columnsCondition_congr_linearMap`: the columns condition is unchanged
+  by a linear map applied to the columns that is injective on their span.
+* {forward}`Matrix.isPartitionRegular_mul_left_iff`,
+  {forward}`Matrix.columnsCondition_mul_left_iff`: both properties are unchanged by multiplying $`A`
+  on the left by a matrix whose {name}`Matrix.mulVec` is injective, for example an invertible
+  matrix.
+* {forward}`Matrix.isPartitionRegular_submatrix_equiv_iff`,
+  {forward}`Matrix.columnsCondition_submatrix_equiv_iff`: both properties are unchanged by
+  reindexing the columns.
+* {forward}`Matrix.isPartitionRegular_submatrix_left_iff`,
+  {forward}`Matrix.columnsCondition_submatrix_left_iff`: both properties are unchanged by dropping
+  zero rows.
+* {forward}`Matrix.columnsCondition_iff_exists_le_card`: at most $`\operatorname{card}(\kappa)`
+  blocks are needed, so the columns condition is a condition on finitely many partitions of the
+  columns.
+* {forward}`Matrix.isPartitionRegular_iff_int`: partition regularity in the positive integers is
   partition regularity in the nonzero integers.
-* `Matrix.columnsCondition_schur`, `Matrix.columnsCondition_dilation_iff`,
-  `Matrix.not_isPartitionRegular_two_neg_one`: the equation `x + y = z` of Schur satisfies the
-  columns condition; `λ x = y` satisfies it exactly when `λ = 1`, and `2 x = y` is not partition
-  regular.
-* `Matrix.columnsCondition_brauer`: Brauer's system `a + (j + 1) d = x_j` for `j < k` satisfies the
-  columns condition.
+* {forward}`Matrix.columnsCondition_schur`, {forward}`Matrix.columnsCondition_dilation_iff`,
+  {forward}`Matrix.not_isPartitionRegular_two_neg_one`: the equation $`x + y = z` of Schur satisfies
+  the columns condition; $`\lambda x = y` satisfies it exactly when $`\lambda = 1`, and $`2 x = y`
+  is not partition regular.
+* {forward}`Matrix.columnsCondition_brauer`: Brauer's system $`a + (j + 1) d = x_j` for $`j < k`
+  satisfies the columns condition.
 
 ## References
 
-* D. Chua, *Part III — Ramsey Theory*, notes of lectures by B. P. Narayanan, University of
+* D. Chua, _Part III — Ramsey Theory_, notes of lectures by B. P. Narayanan, University of
   Cambridge, Lent 2017, §3, pp. 27–29.
 -/
 
@@ -73,15 +83,15 @@ namespace Matrix
 
 variable {ι ι' κ κ' : Type*} [Fintype κ] [Fintype κ']
 
-/-- A rational system `A x = 0` is *partition regular* when every colouring of the positive
+/-- A rational system $`A x = 0` is _partition regular_ when every colouring of the positive
 integers with finitely many colours has a monochromatic solution in positive integers. -/
 def IsPartitionRegular (A : Matrix ι κ ℚ) : Prop :=
   ∀ (r : ℕ) (χ : ℕ → Fin r), ∃ x : κ → ℕ, (∀ i, 0 < x i) ∧
     A *ᵥ (fun i ↦ (x i : ℚ)) = 0 ∧ ∀ i j, χ (x i) = χ (x j)
 
-/-- *Rado's columns condition*: the columns of `A` split into blocks indexed by `Fin t` such that
-the columns of each block sum to a rational combination of the columns of the earlier blocks.
-Empty blocks are allowed. -/
+/-- _Rado's columns condition_: the columns of {lean}`A` split into blocks indexed by
+{forward_lean}`Fin t` such that the columns of each block sum to a rational combination of the
+columns of the earlier blocks. Empty blocks are allowed. -/
 def ColumnsCondition (A : Matrix ι κ ℚ) : Prop :=
   ∃ (t : ℕ) (b : κ → Fin t), ∀ s : Fin t,
     ∑ i with b i = s, A.col i ∈ Submodule.span ℚ (A.col '' {i | b i < s})
@@ -100,7 +110,7 @@ theorem columnsCondition_iff {A : Matrix ι κ ℚ} : A.ColumnsCondition ↔
 
 /-! ### Changing the matrix -/
 
-/-- Partition regularity depends only on the solutions of `A x = 0`. -/
+/-- Partition regularity depends only on the solutions of $`A x = 0`. -/
 theorem isPartitionRegular_congr {A : Matrix ι κ ℚ} {B : Matrix ι' κ ℚ}
     (h : ∀ x : κ → ℚ, B *ᵥ x = 0 ↔ A *ᵥ x = 0) :
     B.IsPartitionRegular ↔ A.IsPartitionRegular := by
@@ -124,8 +134,8 @@ theorem columnsCondition_congr_linearMap {A : Matrix ι κ ℚ} {B : Matrix ι' 
 
 /-! ### Left multiplication -/
 
-/-- Multiplying `A` on the left by a matrix with injective `mulVec`, for example an invertible
-matrix, does not change partition regularity. -/
+/-- Multiplying {lean}`A` on the left by a matrix with injective {name}`mulVec`, for example an
+invertible matrix, does not change partition regularity. -/
 theorem isPartitionRegular_mul_left_iff [Fintype ι] {M : Matrix ι' ι ℚ}
     (hM : Function.Injective M.mulVec) (A : Matrix ι κ ℚ) :
     (M * A).IsPartitionRegular ↔ A.IsPartitionRegular :=
@@ -133,8 +143,8 @@ theorem isPartitionRegular_mul_left_iff [Fintype ι] {M : Matrix ι' ι ℚ}
     rw [← mulVec_mulVec, ← M.mulVec_zero]
     exact hM.eq_iff
 
-/-- Multiplying `A` on the left by a matrix with injective `mulVec`, for example an invertible
-matrix, does not change the columns condition. -/
+/-- Multiplying {lean}`A` on the left by a matrix with injective {name}`mulVec`, for example an
+invertible matrix, does not change the columns condition. -/
 theorem columnsCondition_mul_left_iff [Fintype ι] {M : Matrix ι' ι ℚ}
     (hM : Function.Injective M.mulVec) (A : Matrix ι κ ℚ) :
     (M * A).ColumnsCondition ↔ A.ColumnsCondition :=
@@ -187,8 +197,8 @@ theorem columnsCondition_submatrix_equiv_iff (A : Matrix ι κ ℚ) (e : κ' ≃
 
 /-! ### Dropping zero rows -/
 
-/-- Keeping the rows along `f : ι' → ι` does not change partition regularity when every row
-outside the range of `f` is zero; for example, dropping a zero row. -/
+/-- Keeping the rows along $`f : \iota' \to \iota` does not change partition regularity when every
+row outside the range of {lean}`f` is zero; for example, dropping a zero row. -/
 theorem isPartitionRegular_submatrix_left_iff (A : Matrix ι κ ℚ) {f : ι' → ι}
     (hf : ∀ i, i ∉ Set.range f → A i = 0) :
     (A.submatrix f id).IsPartitionRegular ↔ A.IsPartitionRegular := by
@@ -199,8 +209,8 @@ theorem isPartitionRegular_submatrix_left_iff (A : Matrix ι κ ℚ) {f : ι' �
     exact congrFun hx j
   · simp [mulVec, hf i hi]
 
-/-- Keeping the rows along `f : ι' → ι` does not change the columns condition when every row
-outside the range of `f` is zero; for example, dropping a zero row. -/
+/-- Keeping the rows along $`f : \iota' \to \iota` does not change the columns condition when every
+row outside the range of {lean}`f` is zero; for example, dropping a zero row. -/
 theorem columnsCondition_submatrix_left_iff (A : Matrix ι κ ℚ) {f : ι' → ι}
     (hf : ∀ i, i ∉ Set.range f → A i = 0) :
     (A.submatrix f id).ColumnsCondition ↔ A.ColumnsCondition := by
@@ -220,7 +230,7 @@ theorem columnsCondition_submatrix_left_iff (A : Matrix ι κ ℚ) {f : ι' → 
 
 /-! ### Bounding the number of blocks -/
 
-/-- The columns condition can always be witnessed with at most `Fintype.card κ` blocks. -/
+/-- The columns condition can always be witnessed with at most {lean}`Fintype.card κ` blocks. -/
 theorem columnsCondition_iff_exists_le_card (A : Matrix ι κ ℚ) :
     A.ColumnsCondition ↔ ∃ t ≤ Fintype.card κ, ∃ b : κ → Fin t, ∀ s : Fin t,
       ∑ i with b i = s, A.col i ∈ Submodule.span ℚ (A.col '' {i | b i < s}) := by
@@ -250,8 +260,8 @@ theorem isPartitionRegular_of_isEmpty [IsEmpty κ] (A : Matrix ι κ ℚ) : A.Is
 theorem columnsCondition_of_isEmpty [IsEmpty κ] (A : Matrix ι κ ℚ) : A.ColumnsCondition :=
   ⟨0, isEmptyElim, fun s ↦ s.elim0⟩
 
-/-- **Schur's equation** `x + y - z = 0` satisfies the columns condition, with blocks `{x, z}`
-and `{y}`. -/
+/-- *Schur's equation* $`x + y - z = 0` satisfies the columns condition, with blocks $`\{x, z\}`
+and $`\{y\}`. -/
 theorem columnsCondition_schur : (!![1, 1, -1] : Matrix (Fin 1) (Fin 3) ℚ).ColumnsCondition := by
   refine ⟨2, ![0, 1, 0], fun s ↦ ?_⟩
   rw [sum_filter, Fin.sum_univ_three]
@@ -265,15 +275,16 @@ theorem columnsCondition_schur : (!![1, 1, -1] : Matrix (Fin 1) (Fin 3) ℚ).Col
     fin_cases j
     simp
 
-/-- If block `s` satisfies the membership of the columns condition and no column lies in a block
-before `s`, then the columns of block `s` sum to `0`. -/
+/-- If block {lean}`s` satisfies the membership of the columns condition and no column lies in a
+block before {lean}`s`, then the columns of block {lean}`s` sum to $`0`. -/
 theorem sum_col_eq_zero_of_forall_le {A : Matrix ι κ ℚ} {t : ℕ} {b : κ → Fin t} {s : Fin t}
     (hb : ∑ i with b i = s, A.col i ∈ Submodule.span ℚ (A.col '' {i | b i < s}))
     (hs : ∀ i, s ≤ b i) : ∑ i with b i = s, A.col i = 0 := by
   have h : {i | b i < s} = ∅ := Set.eq_empty_of_forall_notMem fun i hi ↦ (hs i).not_gt hi
   rwa [h, Set.image_empty, Submodule.span_empty, Submodule.mem_bot] at hb
 
-/-- The equation `λ x - y = 0` satisfies the columns condition exactly when `λ = 1`. -/
+/-- The equation $`\lambda x - y = 0` satisfies the columns condition exactly when $`\lambda = 1`.
+-/
 @[simp]
 theorem columnsCondition_dilation_iff (l : ℚ) :
     (!![l, -1] : Matrix (Fin 1) (Fin 2) ℚ).ColumnsCondition ↔ l = 1 := by
@@ -315,10 +326,10 @@ theorem columnsCondition_dilation_iff (l : ℚ) :
     ext j
     simp [Fin.sum_univ_two, Subsingleton.elim s 0]
 
-/-- **Brauer's system** `a + (j + 1) d - x_j = 0` for `j < k`, in the variables `a`, `d` (the
-columns `Sum.inl 0`, `Sum.inl 1`) and `x_j` (the column `Sum.inr j`), satisfies the columns
-condition: the first block is every column except that of `d`, and the column of `d` is a
-combination of the columns of the `x_j`. -/
+/-- *Brauer's system* $`a + (j + 1) d - x_j = 0` for $`j < k`, in the variables $`a`, $`d` (the
+columns {lean}`Sum.inl 0`, {lean}`Sum.inl 1`) and $`x_j` (the column {forward_lean}`Sum.inr j`),
+satisfies the columns condition: the first block is every column except that of $`d`, and the column
+of $`d` is a combination of the columns of the $`x_j`. -/
 theorem columnsCondition_brauer (k : ℕ) :
     (Matrix.of fun (j : Fin k) (i : Fin 2 ⊕ Fin k) ↦
       Sum.elim ![(1 : ℚ), (j : ℚ) + 1] (fun l ↦ if l = j then -1 else 0) i).ColumnsCondition := by
@@ -354,7 +365,7 @@ theorem columnsCondition_brauer (k : ℕ) :
     · rfl
     · simp [hd']
 
-/-- The equation `2 x - y = 0` is not partition regular. -/
+/-- The equation $`2 x - y = 0` is not partition regular. -/
 theorem not_isPartitionRegular_two_neg_one :
     ¬ (!![2, -1] : Matrix (Fin 1) (Fin 2) ℚ).IsPartitionRegular := by
   intro h

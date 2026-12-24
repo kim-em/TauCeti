@@ -9,30 +9,35 @@ public import TauCeti.Combinatorics.PermutationTriple.CycleData
 public import TauCeti.Combinatorics.PermutationTriple.IsoClass
 public import TauCeti.Algebra.Group.Subgroup.Map
 public import TauCeti.GroupTheory.Perm.PermCongr
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Passports of permutation triples
 
-A passport records the coarse invariants of a connected permutation triple: the conjugacy class
-of its monodromy subgroup in the ambient symmetric group and the ordered full cycle partitions at
-the three branch points.  This file introduces passport specifications and the membership
-relation between connected triples (`TauCeti.ConnectedTriple`) and passports, together with its
-descent to isomorphism classes (`TauCeti.ConnectedIsoClass`).
+A passport records the coarse invariants of a connected permutation triple: the conjugacy class of
+its monodromy subgroup in the ambient symmetric group and the ordered full cycle partitions at the
+three branch points. This file introduces passport specifications and the membership relation
+between connected triples ({name}`TauCeti.ConnectedTriple`) and passports, together with its descent
+to isomorphism classes ({name}`TauCeti.ConnectedIsoClass`).
 
 The cycle partitions include fixed points.  Admissibility therefore says that each partition has
 positive parts summing to the degree.  The degree is also required to be nonzero: transitivity on
-`Fin 0` is vacuous, but there is no connected degree-zero triple.
+{lean}`Fin 0` is vacuous, but there is no connected degree-zero triple.
 
 ## Main definitions
 
-* `TauCeti.PassportSpec`: a reference monodromy subgroup and three ordered cycle partitions.
-* `TauCeti.PassportSpec.IsAdmissible`: well-formed passport data.
-* `TauCeti.PassportSpec.HasPassport`: membership of a connected triple in a passport.
-* `TauCeti.ConnectedIsoClass.HasPassport`: the same membership, descended to isomorphism classes.
+* {forward}`TauCeti.PassportSpec`: a reference monodromy subgroup and three ordered cycle
+  partitions.
+* {forward}`TauCeti.PassportSpec.IsAdmissible`: well-formed passport data.
+* {forward}`TauCeti.PassportSpec.HasPassport`: membership of a connected triple in a passport.
+* {forward}`TauCeti.ConnectedIsoClass.HasPassport`: the same membership, descended to isomorphism
+  classes.
 
 ## References
 
-* S. K. Lando, A. K. Zvonkin, *Graphs on Surfaces and Their Applications*, Encyclopaedia of
+* S. K. Lando, A. K. Zvonkin, _Graphs on Surfaces and Their Applications_, Encyclopaedia of
   Mathematical Sciences 141, Springer 2004, §1.5.
 -/
 
@@ -44,26 +49,27 @@ namespace TauCeti
 
 /-! ## Passport specifications -/
 
-/-- A passport specification in degree `n`: a reference monodromy subgroup and the ordered full
-cycle partitions at `0`, `1`, and `∞`.
+/-- A passport specification in degree {lean}`n`: a reference monodromy subgroup and the ordered
+full cycle partitions at $`0`, $`1`, and $`\infty`.
 
-The subgroup is compared only up to conjugacy in `Perm (Fin n)` by `HasPassport`. -/
+The subgroup is compared only up to conjugacy in {lean}`Perm (Fin n)` by
+{forward_lean (ns := TauCeti.PassportSpec.IsAdmissible)}`HasPassport`. -/
 @[ext]
 structure PassportSpec (n : ℕ) where
   /-- A reference representative for the conjugacy class of the monodromy subgroup. -/
   G : Subgroup (Perm (Fin n))
-  /-- The full cycle partition at `0`. -/
+  /-- The full cycle partition at $`0`. -/
   lam0 : Multiset ℕ
-  /-- The full cycle partition at `1`. -/
+  /-- The full cycle partition at $`1`. -/
   lam1 : Multiset ℕ
-  /-- The full cycle partition at `∞`. -/
+  /-- The full cycle partition at $`\infty`. -/
   laminf : Multiset ℕ
 
 namespace PassportSpec
 
 variable {n : ℕ}
 
-/-- The cycle partition at a branch point, numbered `0`, `1`, `2` for `0`, `1`, `∞`. -/
+/-- The cycle partition at a branch point, numbered $`0`, $`1`, $`2` for $`0`, $`1`, $`\infty`. -/
 def partition (P : PassportSpec n) (i : Fin 3) : Multiset ℕ :=
   ![P.lam0, P.lam1, P.laminf] i
 
@@ -114,8 +120,8 @@ theorem IsAdmissible.pos_of_mem_lam1 {P : PassportSpec n} (hP : P.IsAdmissible)
 theorem IsAdmissible.pos_of_mem_laminf {P : PassportSpec n} (hP : P.IsAdmissible)
     {i : ℕ} (hi : i ∈ P.laminf) : 0 < i := hP.2.2.2.2.2 i hi
 
-/-- A connected triple has passport `P` when its monodromy subgroup is conjugate to `P.G` and
-its ordered full cycle partitions are those specified by `P`. -/
+/-- A connected triple has passport {lean}`P` when its monodromy subgroup is conjugate to
+{lean}`P.G` and its ordered full cycle partitions are those specified by {lean}`P`. -/
 def HasPassport (t : ConnectedTriple n) (P : PassportSpec n) : Prop :=
   (∃ τ : Perm (Fin n),
       (t.val.monodromyGroup).map (MulAut.conj τ).toMonoidHom = P.G) ∧
@@ -254,8 +260,8 @@ namespace ConnectedIsoClass
 
 variable {n : ℕ}
 
-/-- An isomorphism class of connected triples has passport `P` when one, equivalently every,
-representative has passport `P`. -/
+/-- An isomorphism class of connected triples has passport {lean}`P` when one, equivalently every,
+representative has passport {lean}`P`. -/
 def HasPassport (c : ConnectedIsoClass n) (P : PassportSpec n) : Prop :=
   Quotient.liftOn' c (fun t ↦ PassportSpec.HasPassport t P)
     fun _ _ h ↦ propext (PassportSpec.hasPassport_iff_of_equivalent h P)

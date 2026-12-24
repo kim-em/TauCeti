@@ -13,6 +13,8 @@ public import Mathlib.Order.Sublattice
 import Mathlib.Algebra.Order.Group.Nat
 import Mathlib.Tactic.FinCases
 
+set_option doc.verso true
+
 /-!
 # Terminal-set minimum cuts
 
@@ -23,8 +25,9 @@ a distributive sublattice under inclusion; on a finite vertex type with linearly
 values, it is finite, with a smallest and a largest side. These extremal sides describe which
 vertices occur in every minimum cut and which occur in at least one.
 
-For two vertices, `pairMinimumValue f s t` is the minimum cut value `λ(s, t)`, with `λ(s, s) = 0`.
-It satisfies the ultrametric inequality `min (λ(s, v)) (λ(v, t)) ≤ λ(s, t)` for distinct `s, t`.
+For two vertices, {forward}`TauCeti.TerminalCut.pairMinimumValue` applied to $`f`, $`s` and $`t` is
+the minimum cut value $`\lambda(s, t)`, with $`\lambda(s, s) = 0`. It satisfies the ultrametric
+inequality $`\min(\lambda(s, v), \lambda(v, t)) \le \lambda(s, t)` for distinct $`s, t`.
 
 The theory is independent of a graph representation and does not require symmetry of the
 set function. Either terminal set may be empty.
@@ -38,7 +41,7 @@ open Finset
 
 variable {V W K : Type*}
 
-/-- An admissible source side contains `A` and avoids `B`. -/
+/-- An admissible source side contains {lean}`A` and avoids {lean}`B`. -/
 def IsAdmissible (A B S : Finset V) : Prop := A ⊆ S ∧ Disjoint S B
 
 /-- The characteristic conditions for a terminal cut. -/
@@ -52,7 +55,7 @@ theorem IsAdmissible.subset {A B S : Finset V} (hS : IsAdmissible A B S) : A ⊆
 theorem IsAdmissible.disjoint {A B S : Finset V} (hS : IsAdmissible A B S) :
     Disjoint S B := hS.2
 
-/-- With a finite vertex type, admissible sides form the interval from `A` to `Bᶜ`. -/
+/-- With a finite vertex type, admissible sides form the interval from {lean}`A` to $`B^c`. -/
 theorem isAdmissible_iff_mem_Icc [DecidableEq V] [Fintype V] {A B S : Finset V} :
     IsAdmissible A B S ↔ S ∈ Set.Icc A Bᶜ := by
   simp [isAdmissible_iff, Finset.disjoint_left, Finset.subset_iff]
@@ -89,13 +92,13 @@ theorem IsAdmissible.inter [DecidableEq V] {A B S T : Finset V}
     IsAdmissible A B (S ∩ T) :=
   ⟨subset_inter hS.1 hT.1, hS.2.mono_left inter_subset_left⟩
 
-/-- For disjoint terminal sets, adding `A` to any vertex set and removing `B` gives an admissible
-side. -/
+/-- For disjoint terminal sets, adding {lean}`A` to any vertex set and removing {lean}`B` gives an
+admissible side. -/
 theorem isAdmissible_union_sdiff [DecidableEq V] {A B : Finset V} (hAB : Disjoint A B)
     (S : Finset V) : IsAdmissible A B ((S ∪ A) \ B) :=
   ⟨fun _ ha ↦ mem_sdiff.mpr ⟨mem_union_right S ha, disjoint_left.mp hAB ha⟩, sdiff_disjoint⟩
 
-/-- A minimum terminal cut is an admissible side minimizing `f` over all admissible sides. -/
+/-- A minimum terminal cut is an admissible side minimizing {lean}`f` over all admissible sides. -/
 def IsMinimum [Preorder K] (f : Finset V → K) (A B S : Finset V) : Prop :=
   IsAdmissible A B S ∧ IsMinOn f {T | IsAdmissible A B T} S
 
@@ -155,22 +158,23 @@ section Truncation
 
 variable [LinearOrder K] {f g : Finset V → K} {A B S₀ : Finset V} {b : K}
 
-/-- Suppose that `g ≤ f` and that `g` is at least `min f b` everywhere. Then `f` and `g` agree on
-every set whose `f`-value is below `b`. -/
+/-- Suppose that $`g \le f` and that {lean}`g` is at least $`\min(f, b)` everywhere. Then {lean}`f`
+and {lean}`g` agree on every set whose {lean}`f`-value is below {lean}`b`. -/
 theorem eq_of_le_of_min_le_of_lt (hgf : ∀ S, g S ≤ f S) (hfg : ∀ S, min (f S) b ≤ g S)
     {T : Finset V} (hT : f T < b) : g T = f T :=
   le_antisymm (hgf T) ((min_eq_left hT.le).symm.trans_le (hfg T))
 
-/-- Suppose that `g ≤ f`, that `g` is at least `min f b` everywhere, and that some admissible side
-has `f`-value below `b`. Then `f` and `g` agree on every minimum side of `f`. -/
+/-- Suppose that $`g \le f`, that {lean}`g` is at least $`\min(f, b)` everywhere, and that some
+admissible side has {lean}`f`-value below {lean}`b`. Then {lean}`f` and {lean}`g` agree on every
+minimum side of {lean}`f`. -/
 theorem IsMinimum.eq_of_le_of_min_le (hgf : ∀ S, g S ≤ f S) (hfg : ∀ S, min (f S) b ≤ g S)
     (hS₀ : IsAdmissible A B S₀) (hb : f S₀ < b) {S : Finset V} (hS : IsMinimum f A B S) :
     g S = f S :=
   eq_of_le_of_min_le_of_lt hgf hfg ((hS.le hS₀).trans_lt hb)
 
-/-- Suppose that `g ≤ f`, that `g` is at least `min f b` everywhere, and that some admissible side
-has `f`-value below `b`. Then `f` and `g` have the same minimum sides. This is the effect on
-minimum cuts of truncating all values above `b`. -/
+/-- Suppose that $`g \le f`, that {lean}`g` is at least $`\min(f, b)` everywhere, and that some
+admissible side has {lean}`f`-value below {lean}`b`. Then {lean}`f` and {lean}`g` have the same
+minimum sides. This is the effect on minimum cuts of truncating all values above {lean}`b`. -/
 theorem isMinimum_iff_of_le_of_min_le (hgf : ∀ S, g S ≤ f S) (hfg : ∀ S, min (f S) b ≤ g S)
     (hS₀ : IsAdmissible A B S₀) (hb : f S₀ < b) {S : Finset V} :
     IsMinimum g A B S ↔ IsMinimum f A B S := by
@@ -187,8 +191,8 @@ theorem isMinimum_iff_of_le_of_min_le (hgf : ∀ S, g S ≤ f S) (hfg : ∀ S, m
     rw [eq_of_le_of_min_le_of_lt hgf hfg hfS]
     exact (le_min (hS.le hT) hfS.le).trans (hfg T)
 
-/-- Under the hypotheses of `TauCeti.TerminalCut.isMinimum_iff_of_le_of_min_le`, the set
-functions `f` and `g` have the same minimum value. -/
+/-- Under the hypotheses of {name}`TauCeti.TerminalCut.isMinimum_iff_of_le_of_min_le`, the set
+functions {lean}`f` and {lean}`g` have the same minimum value. -/
 theorem minimumValue_eq_of_le_of_min_le [Finite V] (hAB : Disjoint A B)
     (hgf : ∀ S, g S ≤ f S) (hfg : ∀ S, min (f S) b ≤ g S) (hS₀ : IsAdmissible A B S₀)
     (hb : f S₀ < b) : minimumValue g hAB = minimumValue f hAB := by
@@ -459,8 +463,8 @@ section PairValue
 variable [Finite V] [Zero K] [LinearOrder K] (f : Finset V → K)
 
 open scoped Classical in
-/-- The minimum cut value `λ(s, t)` between two vertices: the minimum value of a cut containing
-`s` and not `t` when `s ≠ t`, and zero on the diagonal. -/
+/-- The minimum cut value $`\lambda(s, t)` between two vertices: the minimum value of a cut
+containing {lean}`s` and not {lean}`t` when $`s \ne t`, and zero on the diagonal. -/
 noncomputable def pairMinimumValue (s t : V) : K :=
   if h : s = t then 0 else minimumValue f (disjoint_singleton.mpr h)
 
@@ -508,8 +512,9 @@ theorem pairMinimumValue_map [Finite W] (e : V ≃ W) (g : Finset W → K)
   · rw [pairMinimumValue_of_ne g (e.injective.ne hst), pairMinimumValue_of_ne f hst]
     simpa using minimumValue_map e hfg (disjoint_singleton.mpr hst)
 
-/-- **Ultrametric inequality** for minimum cut values: every cut separating `s` from `t`
-separates `s` from `v` or `v` from `t`. The intermediate vertex `v` is arbitrary. -/
+/-- *Ultrametric inequality* for minimum cut values: every cut separating {lean}`s` from {lean}`t`
+separates {lean}`s` from {lean}`v` or {lean}`v` from {lean}`t`. The intermediate vertex {lean}`v` is
+arbitrary. -/
 theorem min_pairMinimumValue_le {s t : V} (hst : s ≠ t) (v : V) :
     min (pairMinimumValue f s v) (pairMinimumValue f v t) ≤ pairMinimumValue f s t := by
   obtain ⟨S, hS⟩ := exists_minimum f (disjoint_singleton.mpr hst)
@@ -524,10 +529,10 @@ end PairValue
 /-!
 ## Examples
 
-On six vertices, charge one unit for including vertex `4`, and nothing for the other vertices.
-With sources `0, 1` and sinks `2, 3`, the two minimum source sides are `{0, 1}` and `{0, 1, 5}`.
-This nonconstant modular function also illustrates that empty terminal sets cause no exception
-to attainment or to the smallest and largest cut formulas.
+On six vertices, charge one unit for including vertex $`4`, and nothing for the other vertices. With
+sources $`0, 1` and sinks $`2, 3`, the two minimum source sides are $`\{0, 1\}` and $`\{0, 1, 5\}`.
+This nonconstant modular function also illustrates that empty terminal sets cause no exception to
+attainment or to the smallest and largest cut formulas.
 -/
 
 private def cost (S : Finset (Fin 6)) : ℕ := if 4 ∈ S then 1 else 0

@@ -8,12 +8,14 @@ module
 public import Mathlib.Combinatorics.Quiver.Basic
 public import Mathlib.Tactic.TypeStar
 
+set_option doc.verso true
+
 /-!
 # Directed networks with finite bounds
 
 This file defines the carrier shared by finite flow and circulation theory. A network records an
 explicit family of arrow types and a lower and upper bound on every arrow. Keeping the arrow
-family explicit allows several networks on the same vertex type without competing `Quiver`
+family explicit allows several networks on the same vertex type without competing {name}`Quiver`
 instances.
 -/
 
@@ -38,10 +40,11 @@ theorem apply_homOfEq (f : Assignment Hom K) {x y x' y' : V} (a : Hom x y) (hx :
   subst x' y'
   rfl
 
-/-- Change the coefficients of an assignment by applying `φ` to its value on every arrow.
+/-- Change the coefficients of an assignment by applying {lean}`φ` to its value on every arrow.
 
 This definition is exposed so that flows whose bounds are mapped in different but definitionally
-equal ways, such as along `ψ ∘ φ` or along `φ` and then `ψ`, can be compared. -/
+equal ways, such as along $`\psi \circ \varphi` or along {lean}`φ` and then $`\psi`, can be
+compared. -/
 @[expose]
 def map (f : Assignment Hom K) (φ : K → L) : Assignment Hom L :=
   fun _ _ e ↦ φ (f e)

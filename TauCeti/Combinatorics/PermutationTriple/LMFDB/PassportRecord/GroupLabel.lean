@@ -8,22 +8,26 @@ module
 public import TauCeti.Combinatorics.PermutationTriple.LMFDB.PassportRecord.Basic
 public import TauCeti.GroupTheory.Perm.TransitiveGroupLabel.String
 import Std.Data.String.ToNat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Recognizing the group component of a passport record
 
 A passport record stores a degree and a one-based transitive-group number.
-`PassportRecord.groupString` reconstructs their literal `nTj` component. For a valid record,
-recognizing this string returns an index whose reference subgroup is conjugate to the monodromy
-group of the reference triple.
-The recognition theorem therefore supplies the group certificate, not just a numerical match.
+{forward (full := TauCeti.PermutationTriple.LMFDB.PassportRecord.groupString)}`PassportRecord.groupString`
+reconstructs their literal $`n\mathrm{T}j` component. For a valid record, recognizing this string
+returns an index whose reference subgroup is conjugate to the monodromy group of the reference
+triple. The recognition theorem therefore supplies the group certificate, not just a numerical
+match.
 
 This file does not interpret the partitions or trailing orbit letter of a full passport or map
 label.
 
 ## References
 
-* LMFDB, *Belyi map labels* and *Transitive group labels*.
+* LMFDB, _Belyi map labels_ and _Transitive group labels_.
 -/
 
 public section
@@ -33,7 +37,7 @@ namespace TauCeti.PermutationTriple.LMFDB.PassportRecord
 variable {n : ℕ}
 
 /-- The literal transitive-group component reconstructed from the stored degree and one-based
-group number. This does not assert that the record's full `plabel` contains that component. -/
+group number. This does not assert that the record's full {name}`plabel` contains that component. -/
 def groupString (r : PassportRecord n) : String :=
   toString r.deg ++ "T" ++ toString r.group
 

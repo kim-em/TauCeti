@@ -8,33 +8,37 @@ module
 public import TauCeti.Combinatorics.SimpleGraph.Coloring.ChromaticPolynomial.Basic
 import Mathlib.Combinatorics.SimpleGraph.Connectivity.Finite
 import TauCeti.Combinatorics.SimpleGraph.Coloring.DeletionContraction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coefficients of the chromatic polynomial
 
-Let `G` be a graph with `n` vertices, `m` edges and `c` connected components, with chromatic
-polynomial `P_G`. For `n ≥ 1` the coefficient of `t^{n-1}` in `P_G` is `-m`. The coefficients
-alternate strictly in sign from `t^c` to `t^n`: `(-1)^{n-i} [t^i] P_G > 0` for `c ≤ i ≤ n`, and
-`[t^i] P_G = 0` for `i < c`.
+Let $`G` be a graph with $`n` vertices, $`m` edges and $`c` connected components, with chromatic
+polynomial $`P_G`. For $`n \ge 1` the coefficient of $`t^{n-1}` in $`P_G` is $`-m`. The coefficients
+alternate strictly in sign from $`t^c` to $`t^n`: $`(-1)^{n-i} [t^i] P_G > 0` for $`c \le i \le n`,
+and $`[t^i] P_G = 0` for $`i < c`.
 
 The proof is by induction on the number of vertices and then on the number of edges, through
-the deletion–contraction recurrence `P_G = P_{G - uv} - P_{G / uv}`: deleting an edge does not
+the deletion–contraction recurrence $`P_G = P_{G - uv} - P_{G / uv}`: deleting an edge does not
 decrease the number of components, and contracting it keeps the number of components.
 
 ## Main results
 
-* `SimpleGraph.coeff_chromaticPolynomial_card_sub_one`: for `n ≥ 1`, `[t^{n-1}] P_G = -m`.
-* `SimpleGraph.coeff_chromaticPolynomial_alternating`: `[t^i] P_G = 0` for `i < c`, and
-  `(-1)^{n-i} [t^i] P_G > 0` for `c ≤ i ≤ n`.
+* {forward}`SimpleGraph.coeff_chromaticPolynomial_card_sub_one`: for $`n \ge 1`,
+  $`[t^{n-1}] P_G = -m`.
+* {forward}`SimpleGraph.coeff_chromaticPolynomial_alternating`: $`[t^i] P_G = 0` for $`i < c`, and
+  $`(-1)^{n-i} [t^i] P_G > 0` for $`c \le i \le n`.
 
 ## References
 
-* N. Biggs, *Algebraic Graph Theory*, 2nd ed., Cambridge Mathematical Library, Cambridge
+* N. Biggs, _Algebraic Graph Theory_, 2nd ed., Cambridge Mathematical Library, Cambridge
   University Press, 1993: p. 64, Proposition 10.6 and the remark after it, p. 76, and
   Corollary 10.8, pp. 77–78.
 
-The statements are those of B. Braams, `lean-ASGT` (<https://github.com/bjbraams/lean-ASGT>),
-file `ASGT/GraphPolynomials/Chromatic.lean`, where they are not proved.
+The statements are those of B. Braams, lean-ASGT ({url}`https://github.com/bjbraams/lean-ASGT`),
+file ASGT/GraphPolynomials/Chromatic.lean, where they are not proved.
 -/
 
 public section
@@ -45,8 +49,8 @@ namespace SimpleGraph
 
 universe u
 
-/-- The coefficient facts carried through the induction, for a polynomial `P` attached to a graph
-with `n` vertices, `c` components and `m` edges. -/
+/-- The coefficient facts carried through the induction, for a polynomial {lean}`P` attached to a
+graph with {lean}`n` vertices, {lean}`c` components and {lean}`m` edges. -/
 private structure CoeffFacts (P : ℤ[X]) (n c m : ℕ) : Prop where
   coeff_gt : ∀ i, n < i → P.coeff i = 0
   coeff_top : P.coeff n = 1
@@ -55,7 +59,7 @@ private structure CoeffFacts (P : ℤ[X]) (n c m : ℕ) : Prop where
   pos : ∀ i, c ≤ i → i ≤ n → 0 < (-1) ^ (n - i) * P.coeff i
   coeff_sub_one : 1 ≤ n → P.coeff (n - 1) = -m
 
-/-- The edgeless graph: `P = X ^ n` with `c = n` and `m = 0`. -/
+/-- The edgeless graph: $`P = X^n` with $`c = n` and $`m = 0`. -/
 private theorem coeffFacts_X_pow (n : ℕ) : CoeffFacts (X ^ n) n n 0 where
   coeff_gt i hi := by simp [coeff_X_pow, hi.ne']
   coeff_top := by simp
@@ -64,8 +68,8 @@ private theorem coeffFacts_X_pow (n : ℕ) : CoeffFacts (X ^ n) n n 0 where
   pos i hi hi' := by simp [coeff_X_pow, le_antisymm hi' hi]
   coeff_sub_one h := by simp [coeff_X_pow, show n - 1 ≠ n by omega]
 
-/-- Below the top degree, the signs of the two terms of `A - B` for a polynomial `B` of one degree
-less agree. -/
+/-- Below the top degree, the signs of the two terms of $`A - B` for a polynomial {lean}`B` of one
+degree less agree. -/
 private theorem neg_one_pow_mul_coeff_sub {A B : ℤ[X]} {n i : ℕ} (hi : i < n) :
     (-1) ^ (n - i) * (A - B).coeff i =
       (-1) ^ (n - i) * A.coeff i + (-1) ^ (n - 1 - i) * B.coeff i := by
@@ -73,7 +77,7 @@ private theorem neg_one_pow_mul_coeff_sub {A B : ℤ[X]} {n i : ℕ} (hi : i < n
   rw [hk, hk', coeff_sub, pow_succ]
   ring
 
-/-- The induction step: the facts for `G - uv` and `G / uv` give those for `G`. -/
+/-- The induction step: the facts for $`G - uv` and $`G / uv` give those for $`G`. -/
 private theorem CoeffFacts.sub {A B : ℤ[X]} {n c c' m m' : ℕ} (hA : CoeffFacts A n c' (m - 1))
     (hB : CoeffFacts B (n - 1) c m') (hc : c ≤ c') (hm : 1 ≤ m) (hn : 1 ≤ n) :
     CoeffFacts (A - B) n c m := by
@@ -137,15 +141,15 @@ private theorem coeffFacts_chromaticPolynomial (n : ℕ) :
 
 variable {V : Type u} [Fintype V] (G : SimpleGraph V) [Fintype G.edgeSet]
 
-/-- For a graph with `n ≥ 1` vertices, the coefficient of `t^{n-1}` in the chromatic polynomial
+/-- For a graph with $`n \ge 1` vertices, the coefficient of $`t^{n-1}` in the chromatic polynomial
 is minus the number of edges. -/
 theorem coeff_chromaticPolynomial_card_sub_one (h : 1 ≤ Fintype.card V) :
     G.chromaticPolynomial.coeff (Fintype.card V - 1) = -(#G.edgeFinset : ℤ) :=
   (coeffFacts_chromaticPolynomial _ _ G rfl rfl).coeff_sub_one h
 
-/-- **Strict alternation of the coefficients.** With `c` connected components and `n` vertices,
-the coefficient of `t^i` in the chromatic polynomial is `0` for `i < c`, and
-`(-1)^{n-i} [t^i] P_G > 0` for `c ≤ i ≤ n`. -/
+/-- *Strict alternation of the coefficients.* With $`c` connected components and $`n` vertices,
+the coefficient of $`t^i` in the chromatic polynomial is $`0` for $`i < c`, and
+$`(-1)^{n-i} [t^i] P_G > 0` for $`c \le i \le n`. -/
 theorem coeff_chromaticPolynomial_alternating (i : ℕ) :
     (i < Nat.card G.ConnectedComponent → G.chromaticPolynomial.coeff i = 0) ∧
       (Nat.card G.ConnectedComponent ≤ i → i ≤ Fintype.card V →

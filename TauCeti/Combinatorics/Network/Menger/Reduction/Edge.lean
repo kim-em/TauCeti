@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.BigOperators.Pi
 public import TauCeti.Combinatorics.Network.Menger.Edge
 
+set_option doc.verso true
+
 /-!
 # The auxiliary-network reduction for edge Menger
 
@@ -30,7 +32,7 @@ edge form of Menger's theorem.
 
 ## References
 
-* J. Bang-Jensen and G. Gutin, *Digraphs: Theory, Algorithms and Applications*, Springer, 2000,
+* J. Bang-Jensen and G. Gutin, _Digraphs: Theory, Algorithms and Applications_, Springer, 2000,
   Section 3.2.4.
 -/
 
@@ -55,7 +57,7 @@ theorem edgeMengerTerminalCapacity_def [Fintype V] [∀ x y, Fintype (Q x y)] :
   (rfl)
 
 /-- The capacities in the edge-Menger auxiliary network: one on every original arrow and
-`edgeMengerTerminalCapacity` on every arrow incident to a fresh terminal. -/
+{name}`edgeMengerTerminalCapacity` on every arrow incident to a fresh terminal. -/
 def edgeMengerCapacity [Fintype V] [∀ x y, Fintype (Q x y)] (A B : Finset V) :
     Assignment (AuxTerminalHom Q A B) ℤ :=
   auxTerminalCapacity (1 : Assignment Q ℤ) (fun _ ↦ edgeMengerTerminalCapacity (Q := Q))

@@ -8,16 +8,18 @@ module
 public import Mathlib.Analysis.Normed.Ring.Basic
 public import TauCeti.Combinatorics.NoncrossingPartition.Mobius
 
+set_option doc.verso true
+
 /-!
 # Exponential bounds on noncrossing Möbius coefficients
 
-The blockwise Catalan formula bounds `‖μ(⊥, π)‖` by `4 ^ |s|`. Kreweras duality gives
-the same bound for `‖μ(π, ⊤)‖`. Together with Catalan enumeration, these estimates control
+The blockwise Catalan formula bounds $`\|\mu(\bot, \pi)\|` by $`4^{|s|}`. Kreweras duality gives
+the same bound for $`\|\mu(\pi, \top)\|`. Together with Catalan enumeration, these estimates control
 the growth of free cumulants obtained by Möbius inversion.
 
 ## References
 
-* A. Nica, R. Speicher, *Lectures on the Combinatorics of Free Probability*, Lecture 10.
+* A. Nica, R. Speicher, _Lectures on the Combinatorics of Free Probability_, Lecture 10.
 -/
 
 public section
@@ -28,7 +30,8 @@ namespace TauCeti.NoncrossingPartition
 
 variable {α R : Type*} [LinearOrder α] [NormedCommRing R] [NormOneClass R] {s : Finset α}
 
-/-- A lower-interval Möbius coefficient of `NC(s)` is bounded exponentially in `|s|`. -/
+/-- A lower-interval Möbius coefficient of $`\operatorname{NC}(s)` is bounded exponentially in
+$`|s|`. -/
 theorem norm_mu_bot_le (π : NoncrossingPartition s) : ‖mu R ⊥ π‖ ≤ (4 : ℝ) ^ #s := by
   rw [mu_bot_eq_prod]
   calc
@@ -48,7 +51,8 @@ theorem norm_mu_bot_le (π : NoncrossingPartition s) : ‖mu R ⊥ π‖ ≤ (4 
         _ ≤ (4 : ℝ) ^ #B := pow_le_pow_right₀ (by norm_num) (Nat.sub_le _ _)
     _ = (4 : ℝ) ^ #s := by rw [prod_pow_eq_pow_sum, π.val.sum_card_parts]
 
-/-- An upper-interval Möbius coefficient of `NC(n)` satisfies the same exponential bound. -/
+/-- An upper-interval Möbius coefficient of $`\operatorname{NC}(n)` satisfies the same exponential
+bound. -/
 theorem norm_mu_top_le {n : ℕ} (π : NoncrossingPartition (univ : Finset (Fin n))) :
     ‖mu R π ⊤‖ ≤ (4 : ℝ) ^ n := by
   rw [mu_top_eq_mu_bot_kreweras]

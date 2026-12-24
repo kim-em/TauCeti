@@ -13,6 +13,9 @@ public import TauCeti.Combinatorics.PermutationTriple.Examples
 import TauCeti.GroupTheory.Perm.TransitiveGroupLabel.Cyclic
 -- Kernel computation of cycle partitions needs the unexposed cycle-factor implementation.
 import all Mathlib.GroupTheory.Perm.Cycle.Factors
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Examples of passports and their enumeration
@@ -22,14 +25,14 @@ under an exchange of branch points, witnessing that passing to the orbit is stri
 than equality of ordered passports. The computed passport fibers in degrees one to three
 have size one; the degree-three check uses the nonabelian symmetric monodromy group. For that
 passport, the generating count, centralizer order and normalizer order evaluate the normalizer
-formula as `1 = 6 * 1 / 6`.
+formula as $`1 = 6 \cdot 1 / 6`.
 
-The passport of the cyclic triple `z ↦ zⁿ` carries the label `nT1` with partitions
-`([n], [1, …, 1], [n])` in every degree with transitive-group labels. For the isomorphic pair
-formed by `cyclicTriple 4` and its relabeling by `swap 0 1`, the two passports are equal as
-passports: they have the same class set and the same label. The attached passport
-specifications nevertheless differ, because relabeling moves the reference monodromy subgroup
-to a conjugate subgroup that is not equal to it.
+The passport of the cyclic triple $`z \mapsto z^n` carries the label $`n\mathrm{T}1` with partitions
+$`([n], [1, \ldots, 1], [n])` in every degree with transitive-group labels. For the isomorphic pair
+formed by {forward_lean (ns := TauCeti.PermutationTriple)}`cyclicTriple 4` and its relabeling by
+$`\operatorname{swap}(0, 1)`, the two passports are equal as passports: they have the same class set
+and the same label. The attached passport specifications nevertheless differ, because relabeling
+moves the reference monodromy subgroup to a conjugate subgroup that is not equal to it.
 -/
 
 open Equiv MulAction
@@ -43,13 +46,13 @@ theorem card_passportClasses_one :
     (passportClasses (Finset.univ : Finset (Perm (Fin 1))) {1} {1} {1}).card = 1 := by
   decide
 
-/-- The degree-two cyclic passport, ramified over `0` and `∞`, has one class. -/
+/-- The degree-two cyclic passport, ramified over $`0` and $`\infty`, has one class. -/
 theorem card_passportClasses_cyclic_two :
     (passportClasses (Finset.univ : Finset (Perm (Fin 2))) {2} {1, 1} {2}).card = 1 := by
   decide
 
 /-- The degree-three passport with symmetric monodromy and ordered partitions
-`([3], [2, 1], [2, 1])` has one class. -/
+$`([3], [2, 1], [2, 1])` has one class. -/
 theorem card_passportClasses_symmetric_three :
     (passportClasses (Finset.univ : Finset (Perm (Fin 3))) {3} {2, 1} {2, 1}).card = 1 := by
   decide +kernel
@@ -124,7 +127,7 @@ private theorem genCountType_passportOf_s3Triple :
   simpa only [P, t] using hgen
 
 /-- For the degree-three symmetric passport, the normalizer formula reads
-`1 = 6 * 1 / 6`: there are six generating triples of the prescribed cycle types, the
+$`1 = 6 \cdot 1 / 6`: there are six generating triples of the prescribed cycle types, the
 centralizer of the monodromy group is trivial, and its normalizer is the full symmetric group. -/
 theorem passportSize_formula_s3Triple :
     let P := ConnectedTriple.passportOf ⟨s3Triple, isConnected_s3Triple⟩
@@ -185,8 +188,8 @@ theorem orbit_orderedPassportOf_cyclicTriple_one :
       PassportSpec.smul_eq_reindexBranchPoints, PassportSpec.partition_reindexBranchPoints]
     exact (hp _).trans (hp _).symm
 
-/-- Different ordered passports can have the same branch-point orbit: exchanging `1` and `∞`
-changes the torus passport from `([4], [4], [2, 2])` to `([4], [2, 2], [4])`. -/
+/-- Different ordered passports can have the same branch-point orbit: exchanging $`1` and $`\infty`
+changes the torus passport from $`([4], [4], [2, 2])` to $`([4], [2, 2], [4])`. -/
 theorem exists_ne_mem_orbit_orderedPassportOf_torusTriple :
     ∃ Q ∈ orbit (Perm (Fin 3))ᵐᵒᵖ
       (ConnectedTriple.orderedPassportOf ⟨torusTriple, isConnected_torusTriple⟩),
@@ -208,8 +211,8 @@ theorem exists_ne_mem_orbit_orderedPassportOf_torusTriple :
   have := congrArg Multiset.card hc
   norm_num at this
 
-/-- The passport of the cyclic triple `z ↦ zⁿ` has label `nT1` with ordered partitions
-`([n], [1, …, 1], [n])`, in every degree in which transitive-group labels exist. -/
+/-- The passport of the cyclic triple $`z \mapsto z^n` has label $`n\mathrm{T}1` with ordered
+partitions $`([n], [1, \ldots, 1], [n])`, in every degree in which transitive-group labels exist. -/
 theorem hasLabel_passportOf_cyclicTriple {n : ℕ} (h : 0 < numTransitiveGroups n) :
     (ConnectedTriple.passportOf ⟨cyclicTriple n, isConnected_cyclicTriple_iff.mpr
       (pos_of_transitiveGroupIndex (⟨0, h⟩ : TransitiveGroupIndex n)).ne'⟩).HasLabel
@@ -219,7 +222,7 @@ theorem hasLabel_passportOf_cyclicTriple {n : ℕ} (h : 0 < numTransitiveGroups 
     monodromyGroup_cyclicTriple, ← referenceSubgroup_index_zero_eq_zpowers h]
   exact ⟨transitiveGroupLabel_referenceSubgroup n _, rfl, rfl, rfl⟩
 
-/-- Relabeling `cyclicTriple 4` by `swap 0 1` does not change its passport class set. -/
+/-- Relabeling {lean}`cyclicTriple 4` by {lean}`swap 0 1` does not change its passport class set. -/
 theorem classSet_passportOf_swap_smul_cyclicTriple_four :
     (ConnectedTriple.passportOf (swap (0 : Fin 4) 1 • ⟨cyclicTriple 4,
       isConnected_cyclicTriple_iff.mpr (by decide)⟩)).classSet =
@@ -227,8 +230,8 @@ theorem classSet_passportOf_swap_smul_cyclicTriple_four :
         isConnected_cyclicTriple_iff.mpr (by decide)⟩).classSet := by
   rw [ConnectedTriple.passportOf_smul, PassportSpec.classSet_conjugate]
 
-/-- The relabeling of `cyclicTriple 4` by `swap 0 1` has the same passport label as
-`cyclicTriple 4`: the group `4T1` with ordered partitions `([4], [1, 1, 1, 1], [4])`. -/
+/-- The relabeling of {lean}`cyclicTriple 4` by {lean}`swap 0 1` has the same passport label as
+{lean}`cyclicTriple 4`: the group $`4T_1` with ordered partitions $`([4], [1, 1, 1, 1], [4])`. -/
 theorem hasLabel_passportOf_swap_smul_cyclicTriple_four :
     (ConnectedTriple.passportOf (swap (0 : Fin 4) 1 • ⟨cyclicTriple 4,
       isConnected_cyclicTriple_iff.mpr (by decide)⟩)).HasLabel
@@ -236,11 +239,11 @@ theorem hasLabel_passportOf_swap_smul_cyclicTriple_four :
   rw [ConnectedTriple.passportOf_smul, PassportSpec.hasLabel_conjugate_iff]
   exact hasLabel_passportOf_cyclicTriple (n := 4) (by simp)
 
-/-- The passport specifications attached to `cyclicTriple 4` and to its relabeling by
-`swap 0 1` are different: relabeling replaces the reference subgroup generated by
-`finRotate 4` with the subgroup generated by `c[0, 2, 3, 1]`, which does not contain
-`finRotate 4`. Equality of passports is therefore equality up to conjugating the reference
-subgroup, as in `classSet_passportOf_swap_smul_cyclicTriple_four`. -/
+/-- The passport specifications attached to {lean}`cyclicTriple 4` and to its relabeling by
+{lean}`swap 0 1` are different: relabeling replaces the reference subgroup generated by
+{lean}`finRotate 4` with the subgroup generated by $`c[0, 2, 3, 1]`, which does not contain
+{lean}`finRotate 4`. Equality of passports is therefore equality up to conjugating the reference
+subgroup, as in {name}`classSet_passportOf_swap_smul_cyclicTriple_four`. -/
 theorem passportOf_swap_smul_cyclicTriple_four_ne :
     ConnectedTriple.passportOf (swap (0 : Fin 4) 1 • ⟨cyclicTriple 4,
       isConnected_cyclicTriple_iff.mpr (by decide)⟩) ≠

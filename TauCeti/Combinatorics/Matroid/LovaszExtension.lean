@@ -7,20 +7,24 @@ module
 
 public import TauCeti.Combinatorics.Matroid.MaxWeightBase
 public import TauCeti.Combinatorics.Optimization.LovaszExtension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The weight of a base of maximum weight as a Lovász extension
 
-For a matroid `M` on a finite type `α` and real weights `w : α → ℝ`, the weight `∑ᶠ e ∈ B, w e`
-of a base `B` of maximum weight is the Lovász extension at `w` of the rank function
-`S ↦ ((M.eRk S).toNat : ℝ)` of `M`. In the sum that defines the extension, each value `t` of `w`
-has as coefficient the rank of `{i | t ≤ w i}` minus the rank of `{i | t < w i}`, and this
-difference is the number of elements of `B` of weight `t`.
+For a matroid $`M` on a finite type $`\alpha` and real weights $`w : \alpha \to \mathbb{R}`, the
+weight $`\sum_{e \in B} w(e)` of a base $`B` of maximum weight is the Lovász extension at $`w` of
+the rank function $`S \mapsto \operatorname{toNat}(\operatorname{eRk}_M(S))` of $`M`. In the sum
+that defines the extension, each value $`t` of $`w` has as coefficient the rank of
+$`\{i \mid t \le w(i)\}` minus the rank of $`\{i \mid t < w(i)\}`, and this difference is the number
+of elements of $`B` of weight $`t`.
 
 ## Main declarations
 
-* `Matroid.IsMaxWeightBase.finsum_eq_lovaszExtension`: the weight of a base of maximum weight is
-  the Lovász extension of the rank function at the weight.
+* {forward}`Matroid.IsMaxWeightBase.finsum_eq_lovaszExtension`: the weight of a base of maximum
+  weight is the Lovász extension of the rank function at the weight.
 -/
 
 public section
@@ -31,9 +35,9 @@ namespace Matroid
 
 variable {α : Type*} [Fintype α] {M : Matroid α} {w : α → ℝ} {B : Set α}
 
-/-- For a matroid `M` on a finite type and real weights `w`, the weight `∑ᶠ e ∈ B, w e` of a base
-`B` of maximum weight is the Lovász extension at `w` of the rank function of `M`, read as a
-real-valued function on finsets. -/
+/-- For a matroid {lean}`M` on a finite type and real weights {lean}`w`, the weight
+{lean}`∑ᶠ e ∈ B, w e` of a base {lean}`B` of maximum weight is the Lovász extension at {lean}`w` of
+the rank function of {lean}`M`, read as a real-valued function on finsets. -/
 theorem IsMaxWeightBase.finsum_eq_lovaszExtension (hB : M.IsMaxWeightBase w B) :
     ∑ᶠ e ∈ B, w e =
       TauCeti.lovaszExtension (fun S : Finset α ↦ ((M.eRk (S : Set α)).toNat : ℝ)) w := by

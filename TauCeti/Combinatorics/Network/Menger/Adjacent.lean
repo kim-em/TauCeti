@@ -6,46 +6,52 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Combinatorics.Network.Menger.Vertex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Menger's theorem for directed paths between adjacent terminals
 
-Let `Q` be an arrow family on a finite vertex type `V`, and let `s ≠ t` be vertices with finitely
-many, say `m`, arrows from `s` to `t`. The local vertex form of Menger's theorem
-(`TauCeti.exists_paths_vertexSeparator_card_eq`) assumes that there is no arrow from `s` to `t`:
-otherwise no set of vertices avoiding `s` and `t` separates `t` from `s`. This file removes that
-hypothesis by counting the direct arrows separately.
+Let $`Q` be an arrow family on a finite vertex type $`V`, and let $`s \ne t` be vertices with
+finitely many, say $`m`, arrows from $`s` to $`t`. The local vertex form of Menger's theorem
+({name}`TauCeti.exists_paths_vertexSeparator_card_eq`) assumes that there is no arrow from $`s` to
+$`t`: otherwise no set of vertices avoiding $`s` and $`t` separates $`t` from $`s`. This file
+removes that hypothesis by counting the direct arrows separately.
 
-After deleting all `m` arrows from `s` to `t`, some set `X` of `k` vertices avoiding `s` and `t`
-separates `t` from `s`, and the original arrow family has `k + m` distinct directed `s`–`t` paths
-pairwise sharing no vertex other than `s` and `t`; this family contains the `m` paths consisting of
-a single arrow from `s` to `t`. Conversely, every such family has at most `#X + m` members whenever
-`X` separates `t` from `s` after the deletion of the arrows from `s` to `t`. Arrows from `t` to `s`
-are retained and do not contribute to `m`. The separation after deletion is expressed as the mixed
-separator `TauCeti.IsMixedSeparator X (TauCeti.arrowFinset Q s t) s t`.
+After deleting all $`m` arrows from $`s` to $`t`, some set $`X` of $`k` vertices avoiding $`s` and
+$`t` separates $`t` from $`s`, and the original arrow family has $`k + m` distinct directed
+$`s`–$`t` paths pairwise sharing no vertex other than $`s` and $`t`; this family contains the $`m`
+paths consisting of a single arrow from $`s` to $`t`. Conversely, every such family has at most
+$`\#X + m` members whenever $`X` separates $`t` from $`s` after the deletion of the arrows from $`s`
+to $`t`. Arrows from $`t` to $`s` are retained and do not contribute to $`m`. The separation after
+deletion is expressed as the mixed separator
+{name}`TauCeti.IsMixedSeparator` $`X` ({forward}`TauCeti.arrowFinset` $`Q` $`s` $`t`) $`s` $`t`.
 
 ## Main definitions
 
-* `TauCeti.arrowFinset Q s t`: the arrows from `s` to `t`, as a finite set of the total arrow type.
+* {forward}`TauCeti.arrowFinset` $`Q` $`s` $`t`: the arrows from $`s` to $`t`, as a finite set of
+  the total arrow type.
 
 ## Main results
 
-* `TauCeti.card_le_card_add_card_of_isMixedSeparator`: **weak duality**, a family of distinct
-  `s`–`t` paths pairwise sharing no vertex other than `s` and `t` has at most `#X + m` members.
-* `TauCeti.exists_paths_isMixedSeparator_card_eq`: **Menger's theorem for adjacent terminals**, in
-  witness form.
-* `TauCeti.forall_not_isMixedSeparator_iff_exists_paths`: its predicate form.
+* {forward}`TauCeti.card_le_card_add_card_of_isMixedSeparator`: *weak duality*, a family of distinct
+  $`s`–$`t` paths pairwise sharing no vertex other than $`s` and $`t` has at most $`\#X + m`
+  members.
+* {forward}`TauCeti.exists_paths_isMixedSeparator_card_eq`: *Menger's theorem for adjacent
+  terminals*, in witness form.
+* {forward}`TauCeti.forall_not_isMixedSeparator_iff_exists_paths`: its predicate form.
 
 ## Implementation notes
 
-Attainment applies `TauCeti.exists_paths_vertexSeparator_card_eq` to the arrow family
-`TauCeti.WithoutHom` obtained by deleting the arrows from `s` to `t`, whose walks are the walks
-avoiding those arrows, and adds the `m` single-arrow paths to the resulting family.
+Attainment applies {name}`TauCeti.exists_paths_vertexSeparator_card_eq` to the arrow family
+{name}`TauCeti.WithoutHom` obtained by deleting the arrows from $`s` to $`t`, whose walks are the
+walks avoiding those arrows, and adds the $`m` single-arrow paths to the resulting family.
 
 ## References
 
-* K. Menger, *Zur allgemeinen Kurventheorie*, Fund. Math. 10 (1927).
-* A. Schrijver, *Combinatorial Optimization: Polyhedra and Efficiency*, Springer, 2003,
+* K. Menger, _Zur allgemeinen Kurventheorie_, Fund. Math. 10 (1927).
+* A. Schrijver, _Combinatorial Optimization: Polyhedra and Efficiency_, Springer, 2003,
   Section 9.1.
 -/
 
@@ -59,13 +65,13 @@ universe u v
 
 variable {V : Type u} {Q : V → V → Type v} {s t : V}
 
-/-! ### The arrows from `s` to `t` -/
+/-! ### The arrows from $`s` to $`t` -/
 
 section ArrowFinset
 
 variable (Q) in
-/-- The arrows from `s` to `t`, each recorded with its endpoints, as a finite set of the total
-arrow type. -/
+/-- The arrows from {lean}`s` to {lean}`t`, each recorded with its endpoints, as a finite set of the
+total arrow type. -/
 def arrowFinset (s t : V) [Fintype (Q s t)] : Finset (Σ v w, Q v w) :=
   univ.map ((Function.Embedding.sigmaMk (β := Q s) t).trans
     (Function.Embedding.sigmaMk (β := fun v ↦ Σ w, Q v w) s))
@@ -92,11 +98,12 @@ end ArrowFinset
 
 /-! ### Weak duality -/
 
-/-- **Weak duality for internally vertex-disjoint paths between possibly adjacent terminals.** Let
-`X` be a set of vertices, avoiding `s` and `t`, whose deletion together with that of every arrow
-from `s` to `t` leaves `t` unreachable from `s`. A family of distinct directed `s`–`t` paths whose
-members pairwise share no vertex other than `s` and `t` has at most `#X + m` members, where `m` is
-the number of arrows from `s` to `t`. -/
+/-- *Weak duality for internally vertex-disjoint paths between possibly adjacent terminals.* Let
+{lean}`X` be a set of vertices, avoiding {lean}`s` and {lean}`t`, whose deletion together with that
+of every arrow from {lean}`s` to {lean}`t` leaves {lean}`t` unreachable from {lean}`s`. A family of
+distinct directed {lean}`s`–{lean}`t` paths whose members pairwise share no vertex other than
+{lean}`s` and {lean}`t` has at most {forward_lean}`#X + m` members, where $`m` is the number of
+arrows from {lean}`s` to {lean}`t`. -/
 theorem card_le_card_add_card_of_isMixedSeparator [Fintype (Q s t)] {ι : Type*} [Fintype ι]
     {P : ι → ArrowWalk Q s t} (hinj : Function.Injective P) (hP : ∀ i, (P i).IsPath)
     (hdisj : Pairwise fun i j ↦ (P i).InternallyDisjoint (P j)) {X : Finset V}
@@ -131,8 +138,8 @@ theorem card_le_card_add_card_of_isMixedSeparator [Fintype (Q s t)] {ι : Type*}
 
 section Attainment
 
-/-- Push internally disjoint paths avoiding every arrow from `s` to `t` into the original arrow
-family, and add the one-arrow path for each arrow from `s` to `t`. -/
+/-- Push internally disjoint paths avoiding every arrow from {lean}`s` to {lean}`t` into the
+original arrow family, and add the one-arrow path for each arrow from {lean}`s` to {lean}`t`. -/
 theorem exists_paths_of_withoutHom {ι : Type*} {F : Set (Σ v w, Q v w)}
     (hF : ∀ e : Q s t, ⟨s, t, e⟩ ∈ F) (hst : s ≠ t)
     (P : ι → ArrowWalk (WithoutHom F) s t) (hP : ∀ i, (P i).IsPath)
@@ -180,14 +187,15 @@ theorem exists_paths_of_withoutHom {ι : Type*} {F : Set (Σ v w, Q v w)}
     · rw [hRr]
       simpa [ArrowWalk.isPath_def] using hst
 
-/-- **Menger's theorem for internally vertex-disjoint directed paths between possibly adjacent
-terminals.** Let `s ≠ t` be vertices of an arrow family on a finite vertex type, with finitely many
-arrows from `s` to `t`. For some `k`, there are a family of distinct directed `s`–`t` paths indexed
-by `Fin k ⊕ Q s t`, pairwise sharing no vertex other than `s` and `t`, whose member indexed by an
-arrow `e` from `s` to `t` is the path consisting of `e`, and a set `X` of `k` vertices, avoiding `s`
-and `t`, whose deletion together with that of every arrow from `s` to `t` leaves `t` unreachable
-from `s`. By `TauCeti.card_le_card_add_card_of_isMixedSeparator`, the family is then largest and
-the separator smallest. -/
+/-- *Menger's theorem for internally vertex-disjoint directed paths between possibly adjacent
+terminals.* Let $`s \ne t` be vertices of an arrow family on a finite vertex type, with finitely
+many arrows from {lean}`s` to {lean}`t`. For some $`k`, there are a family of distinct directed
+{lean}`s`–{lean}`t` paths indexed by {name}`Fin` $`k` ⊕ {lean}`Q s t`, pairwise sharing no vertex
+other than {lean}`s` and {lean}`t`, whose member indexed by an arrow $`e` from {lean}`s` to
+{lean}`t` is the path consisting of $`e`, and a set $`X` of $`k` vertices, avoiding {lean}`s` and
+{lean}`t`, whose deletion together with that of every arrow from {lean}`s` to {lean}`t` leaves
+{lean}`t` unreachable from {lean}`s`. By {name}`TauCeti.card_le_card_add_card_of_isMixedSeparator`,
+the family is then largest and the separator smallest. -/
 theorem exists_paths_isMixedSeparator_card_eq [Finite V] [Fintype (Q s t)] (hst : s ≠ t) :
     ∃ (k : ℕ) (P : Fin k ⊕ Q s t → ArrowWalk Q s t) (X : Finset V), Function.Injective P ∧
       (∀ i, (P i).IsPath) ∧ (Pairwise fun i j ↦ (P i).InternallyDisjoint (P j)) ∧
@@ -210,12 +218,13 @@ theorem exists_paths_isMixedSeparator_card_eq [Finite V] [Fintype (Q s t)] (hst 
       ⟨p', fun v hv hvX ↦ h.1 v
         ((ArrowWalk.vertices_mapPath_of_obj_eq_id (WithoutHom.incl F) rfl p').symm ▸ hv) hvX⟩)
 
-/-- **Menger's theorem for internally vertex-disjoint directed paths between possibly adjacent
-terminals, predicate form.** Let `s ≠ t` be vertices of an arrow family on a finite vertex type,
-with finitely many arrows from `s` to `t`. Then `t` stays reachable from `s` after deleting every
-arrow from `s` to `t` and any fewer than `k` vertices other than `s` and `t` exactly when there is a
-family of distinct directed `s`–`t` paths indexed by `Fin k ⊕ Q s t`, pairwise sharing no vertex
-other than `s` and `t`. -/
+/-- *Menger's theorem for internally vertex-disjoint directed paths between possibly adjacent
+terminals, predicate form.* Let $`s \ne t` be vertices of an arrow family on a finite vertex type,
+with finitely many arrows from {lean}`s` to {lean}`t`. Then {lean}`t` stays reachable from {lean}`s`
+after deleting every arrow from {lean}`s` to {lean}`t` and any fewer than {lean}`k` vertices other
+than {lean}`s` and {lean}`t` exactly when there is a family of distinct directed {lean}`s`–{lean}`t`
+paths indexed by {lean}`Fin k ⊕ Q s t`, pairwise sharing no vertex other than {lean}`s` and
+{lean}`t`. -/
 theorem forall_not_isMixedSeparator_iff_exists_paths [Finite V] [Fintype (Q s t)] (hst : s ≠ t)
     (k : ℕ) :
     (∀ X : Finset V, #X < k → ¬IsMixedSeparator X (arrowFinset Q s t) s t) ↔

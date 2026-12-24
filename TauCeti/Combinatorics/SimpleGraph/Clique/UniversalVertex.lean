@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Combinatorics.SimpleGraph.Clique.Basic
 
+set_option doc.verso true
+
 /-!
 # Independence number and universal vertices
 
@@ -16,7 +18,7 @@ other independent set survives the deletion.
 
 Together with the corresponding connectivity formula, this is used to pass from sufficient
 conditions for Hamilton cycles to conditions for Hamilton paths by adjoining a universal vertex;
-see Diestel, *Graph Theory*, Section 10.1.
+see Diestel, _Graph Theory_, Section 10.1.
 -/
 
 public section

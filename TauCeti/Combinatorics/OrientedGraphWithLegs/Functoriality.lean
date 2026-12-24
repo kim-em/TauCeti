@@ -9,28 +9,40 @@ public import TauCeti.Combinatorics.OrientedGraphWithLegs.CompactlySupportedCoho
 public import TauCeti.Combinatorics.OrientedGraphWithLegs.Hom
 public import TauCeti.Combinatorics.OrientedGraphWithLegs.OrdinaryCohomology
 public import TauCeti.LinearAlgebra.Finsupp.TendstoCofinite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functoriality of the cohomology of oriented graphs with legs
 
-Let `f : G.Hom G'` be a morphism of oriented graphs with legs.
+Let $`f : G \to G'` be a morphism of oriented graphs with legs.
 
-* The ordinary cohomology groups `H0` and `H1` are contravariant along every morphism: a vertex
-  cochain or an edge cochain on `G'` pulls back to `G` by precomposition with `f`
-  (`Hom.H0Map`, `Hom.H1Map`).
-* The compactly supported groups `H0c` and `H1c` are contravariant along proper morphisms, for
-  which precomposition preserves finite support (`Hom.H0cMap`, `Hom.H1cMap`).
-* The dual `H1cDual` of compactly supported first cohomology is covariant along proper morphisms:
-  an edge cochain `φ` on `G` is pushed forward to the cochain whose value at an edge `a'` of `G'` is
-  the sum of `φ` over the edges above `a'` (`Hom.H1cDualMap`). The pushforward is the transpose
-  of the pullback of compactly supported cochains, which makes it commute with the dual
-  coboundaries (`Hom.dualCoboundary_mapDomain`), and over a commutative ring it corresponds to
-  precomposition with `Hom.H1cMap` under `H1cDualEquivLinearMap`
-  (`Hom.H1cDualEquivLinearMap_H1cDualMap`).
+* The ordinary cohomology groups $`H_0` and $`H_1` are contravariant along every morphism: a vertex
+  cochain or an edge cochain on $`G'` pulls back to $`G` by precomposition with $`f`
+  ({forward (full := TauCeti.OrientedGraphWithLegs.Hom.H0Map)}`Hom.H0Map`,
+  {forward (full := TauCeti.OrientedGraphWithLegs.Hom.H1Map)}`Hom.H1Map`).
+* The compactly supported groups {forward_lean (ns := TauCeti.OrientedGraphWithLegs.Hom)}`H0c` and
+  {forward_lean (ns := TauCeti.OrientedGraphWithLegs.Hom)}`H1c` are contravariant along proper
+  morphisms, for which precomposition preserves finite support
+  ({forward (full := TauCeti.OrientedGraphWithLegs.Hom.H0cMap)}`Hom.H0cMap`,
+  {forward (full := TauCeti.OrientedGraphWithLegs.Hom.H1cMap)}`Hom.H1cMap`).
+* The dual {forward_lean (ns := TauCeti.OrientedGraphWithLegs.Hom)}`H1cDual` of compactly supported
+  first cohomology is covariant along proper morphisms: an edge cochain $`\varphi` on $`G` is pushed
+  forward to the cochain whose value at an edge $`a'` of $`G'` is the sum of $`\varphi` over the
+  edges above $`a'`
+  ({forward (full := TauCeti.OrientedGraphWithLegs.Hom.H1cDualMap)}`Hom.H1cDualMap`). The
+  pushforward is the transpose of the pullback of compactly supported cochains, which makes it
+  commute with the dual coboundaries
+  ({forward (full := TauCeti.OrientedGraphWithLegs.Hom.dualCoboundary_mapDomain)}`Hom.dualCoboundary_mapDomain`),
+  and over a commutative ring it corresponds to precomposition with
+  {forward (full := TauCeti.OrientedGraphWithLegs.Hom.H1cMap)}`Hom.H1cMap` under
+  {forward_lean (ns := TauCeti.OrientedGraphWithLegs.Hom)}`H1cDualEquivLinearMap`
+  ({forward (full := TauCeti.OrientedGraphWithLegs.Hom.H1cDualEquivLinearMap_H1cDualMap)}`Hom.H1cDualEquivLinearMap_H1cDualMap`).
 
 Each of these maps respects identities and composition.
 
-See Colmez, Dospinescu and Nizioł, *Cohomologie des courbes analytiques p-adiques*, §1.2.
+See Colmez, Dospinescu and Nizioł, _Cohomologie des courbes analytiques p-adiques_, §1.2.
 -/
 
 public section
@@ -57,8 +69,8 @@ theorem coboundary_comp_funLeft :
   ext c e
   simp
 
-/-- Pullback of degree-zero cohomology along a morphism: a vertex cochain on `G'` that is constant
-along every relatively compact edge stays so after precomposition with the vertex map. -/
+/-- Pullback of degree-zero cohomology along a morphism: a vertex cochain on {lean}`G'` that is
+constant along every relatively compact edge stays so after precomposition with the vertex map. -/
 noncomputable def H0Map : G'.H0 R M →ₗ[R] G.H0 R M :=
   (LinearMap.funLeft R M f.vertex).restrict fun c hc ↦ by
     rw [LinearMap.mem_ker, ← LinearMap.comp_apply, coboundary_comp_funLeft, LinearMap.comp_apply,
@@ -129,7 +141,7 @@ theorem compactlySupportedCoboundary_comp_lcomapDomain :
     map_src?, map_tgt?]
   cases G.src? e <;> cases G.tgt? e <;> simp
 
-/-- Pointwise form of `compactlySupportedCoboundary_comp_lcomapDomain`. -/
+/-- Pointwise form of {name}`compactlySupportedCoboundary_comp_lcomapDomain`. -/
 theorem compactlySupportedCoboundary_lcomapDomain (c : G'.Vertex →₀ M) :
     G.compactlySupportedCoboundary R M h (lcomapDomain R M f.vertex c) =
       lcomapDomain R M f.edge (G'.compactlySupportedCoboundary R M h' c) :=
@@ -230,8 +242,8 @@ theorem dualCoboundary_mapDomain (φ : G.Edge → M) :
         rw [linearCombination_compactlySupportedCoboundary, neg_neg, ← linearCombination_mapDomain,
           Finsupp.linearCombination_single, one_smul]
 
-/-- Pushforward of the dual of compactly supported first cohomology along a proper morphism: an
-edge cochain with zero divergence is sent to the cochain whose value at an edge of `G'` is the sum
+/-- Pushforward of the dual of compactly supported first cohomology along a proper morphism: an edge
+cochain with zero divergence is sent to the cochain whose value at an edge of {lean}`G'` is the sum
 of its values over the edges above it. -/
 noncomputable def H1cDualMap : G.H1cDual R M h →ₗ[R] G'.H1cDual R M h' :=
   (lmapDomain R M f.edge).restrict fun φ hφ ↦ by
@@ -265,8 +277,8 @@ section LinearDual
 variable (R M : Type*) [CommRing R] [AddCommGroup M] [Module R M]
 variable (h : G.LocallyFiniteNonLoop) (h' : G'.LocallyFiniteNonLoop) [f.IsProper]
 
-/-- Under the identification of `H1cDual` with the linear dual of `H1c`, the pushforward along a
-proper morphism is precomposition with the pullback on `H1c`. -/
+/-- Under the identification of {name}`H1cDual` with the linear dual of {name}`H1c`, the pushforward
+along a proper morphism is precomposition with the pullback on {name}`H1c`. -/
 theorem H1cDualEquivLinearMap_H1cDualMap (φ : G.H1cDual R M h) :
     G'.H1cDualEquivLinearMap R M h' (f.H1cDualMap R M h h' φ) =
       G.H1cDualEquivLinearMap R M h φ ∘ₗ f.H1cMap R R h h' := by

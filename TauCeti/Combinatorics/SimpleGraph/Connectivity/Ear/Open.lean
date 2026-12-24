@@ -12,80 +12,97 @@ import Mathlib.Combinatorics.SimpleGraph.Acyclic
 import Mathlib.Order.Preorder.Finite
 import TauCeti.Combinatorics.SimpleGraph.Connectivity.Fan
 import TauCeti.Combinatorics.SimpleGraph.Paths
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Open ear decompositions and `2`-vertex-connectivity
+# Open ear decompositions and $`2`-vertex-connectivity
 
-**Whitney's theorem** (1932) characterizes `2`-vertex-connected finite simple graphs as those
+*Whitney's theorem* (1932) characterizes $`2`-vertex-connected finite simple graphs as those
 admitting an open ear decomposition: starting from a cycle, one repeatedly adjoins paths between
 two distinct vertices already present whose internal vertices and edges are new.
 
 This file proves both directions at their natural generality:
 
-* **Soundness (no finiteness needed).** Combining cycle `2`-vertex-connectivity
-  (`SimpleGraph.Walk.IsCycle.isVertexConnected_two_toSubgraph`) with preservation of
-  `2`-vertex-connectivity when adjoining an open ear
-  (`SimpleGraph.Ear.isVertexConnected_two_adjoin`), every open ear decomposition of `H` certifies
-  `H.coe.IsVertexConnected 2` (`SimpleGraph.EarDecomposition.IsOpen.isVertexConnected_two_final`).
-  In particular, any simple graph—finite or infinite—admitting an open ear decomposition of `⊤` is
-  `2`-vertex-connected (`SimpleGraph.EarDecomposition.IsOpen.isVertexConnected_two`).
-* **Completeness with finitely many edges.** In a `2`-vertex-connected simple graph with finitely
-  many edges (`[Finite G.edgeSet]`), preconnectedness gives `Finite V` automatically
-  (`SimpleGraph.Preconnected.finite_edgeSet_iff_finite`), so no separate `[Finite V]` instance is
-  required. Any proper subgraph `H ≠ ⊤` with at least two vertices admits an open ear
-  (`SimpleGraph.IsVertexConnected.exists_open_ear`), constructed via the fan lemma
-  `SimpleGraph.IsVertexConnected.exists_fan` when `H` misses a vertex and as a single missing edge
-  when `H` is spanning. Well-founded induction on `G.Subgraph` shows that for any open ear
-  decomposition of a subgraph there exists an open ear decomposition of `⊤` with the same initial
-  subgraph (`SimpleGraph.IsVertexConnected.exists_isOpen_earDecomposition_of_earDecomposition`),
+* *Soundness (no finiteness needed).* Combining cycle $`2`-vertex-connectivity
+  ({name}`SimpleGraph.Walk.IsCycle.isVertexConnected_two_toSubgraph`) with preservation of
+  $`2`-vertex-connectivity when adjoining an open ear
+  ({forward}`SimpleGraph.Ear.isVertexConnected_two_adjoin`), every open ear decomposition of $`H`
+  certifies
+  {forward_lean}`∀ {V : Type} {G : SimpleGraph V} (H : G.Subgraph), H.coe.IsVertexConnected 2`
+  ({forward}`SimpleGraph.EarDecomposition.IsOpen.isVertexConnected_two_final`). In particular, any
+  simple graph—finite or infinite—admitting an open ear decomposition of $`\top` is
+  $`2`-vertex-connected ({forward}`SimpleGraph.EarDecomposition.IsOpen.isVertexConnected_two`).
+* *Completeness with finitely many edges.* In a $`2`-vertex-connected simple graph with finitely
+  many edges (finiteness of {name}`SimpleGraph.edgeSet` of $`G`), preconnectedness gives
+  {forward_lean}`Finite V` automatically
+  ({name}`SimpleGraph.Preconnected.finite_edgeSet_iff_finite`), so no separate
+  {forward_lean}`[Finite V]` instance is required. Any proper subgraph $`H \ne \top` with at least
+  two vertices admits an open ear ({forward}`SimpleGraph.IsVertexConnected.exists_open_ear`),
+  constructed via the fan lemma {name}`SimpleGraph.IsVertexConnected.exists_fan` when $`H` misses a
+  vertex and as a single missing edge when $`H` is spanning. Well-founded induction on
+  {name}`SimpleGraph.Subgraph` of $`G` shows that for any open ear decomposition of a subgraph there
+  exists an open ear decomposition of $`\top` with the same initial subgraph
+  ({forward}`SimpleGraph.IsVertexConnected.exists_isOpen_earDecomposition_of_earDecomposition`),
   yielding open ear decompositions starting from any prescribed cycle
-  (`SimpleGraph.IsVertexConnected.exists_isOpen_earDecomposition_initial_eq`), from a cycle
+  ({forward}`SimpleGraph.IsVertexConnected.exists_isOpen_earDecomposition_initial_eq`), from a cycle
   containing any prescribed edge
-  (`SimpleGraph.IsVertexConnected.exists_isOpen_earDecomposition_mem_edgeSet_initial`), and the full
-  equivalence `SimpleGraph.isVertexConnected_two_iff_exists_isOpen_earDecomposition` (which needs no
-  separate `3 ≤ card V` or `[Finite V]` hypothesis because both sides imply `3 ≤ ENat.card V` and,
-  together with `[Finite G.edgeSet]`, `Finite V`).
+  ({forward}`SimpleGraph.IsVertexConnected.exists_isOpen_earDecomposition_mem_edgeSet_initial`), and
+  the full equivalence
+  {forward}`SimpleGraph.isVertexConnected_two_iff_exists_isOpen_earDecomposition` (which needs no
+  separate $`3 \le \operatorname{card} V` or {forward_lean}`[Finite V]` hypothesis because both
+  sides imply {forward_lean}`3 ≤ ENat.card V` and, together with finiteness of
+  {name}`SimpleGraph.edgeSet` of $`G`, {forward_lean}`Finite V`).
 
-Because `Graph.IsVertexConnected G 2` is an `abbrev` for `G.toSimpleGraph.IsVertexConnected 2`, the
+Because
+{name (scope := "TauCeti.Combinatorics.Graph.Connectivity.VertexConnectivity")}`Graph.IsVertexConnected`
+applied to $`G` and $`2` is an {name (full := Lean.Parser.Command.abbrev)}`abbrev` for
+{name}`SimpleGraph.IsVertexConnected` applied to the underlying simple graph and $`2`, the
 equivalence applies directly to the underlying simple graph of any multigraph with finitely many
-actual vertices (`[Finite V(G)]`) or finitely many simple edges, regardless of loops or parallel
+actual vertices ($`V(G)` finite) or finitely many simple edges, regardless of loops or parallel
 edges.
 
 ## Main results
 
-* `SimpleGraph.Ear.isVertexConnected_two_adjoin`: adjoining an open ear to a `2`-vertex-connected
-  subgraph preserves `2`-vertex-connectivity.
-* `SimpleGraph.EarDecomposition.IsOpen.isVertexConnected_two`: a simple graph with an open ear
-  decomposition of `⊤` is `2`-vertex-connected.
-* `SimpleGraph.IsVertexConnected.exists_open_ear`: every proper subgraph with at least two vertices
-  in a `2`-vertex-connected graph with finitely many edges admits an open ear.
-* `SimpleGraph.IsVertexConnected.exists_isOpen_earDecomposition_of_earDecomposition`: if a subgraph
-  of a `2`-vertex-connected graph with finitely many edges has an open ear decomposition, then `⊤`
-  has an open ear decomposition with the same initial subgraph.
-* `SimpleGraph.IsVertexConnected.exists_isOpen_earDecomposition_initial_eq`: **Whitney's theorem
-  with prescribed initial cycle**.
-* `SimpleGraph.IsVertexConnected.exists_isOpen_earDecomposition_mem_edgeSet_initial`,
-  `SimpleGraph.Adj.exists_isOpen_earDecomposition_adj_initial`: **prescribed-edge corollaries**.
-* `SimpleGraph.isVertexConnected_two_iff_exists_isOpen_earDecomposition`: **Whitney's open ear
-  characterization of `2`-vertex-connectivity**.
+* {forward}`SimpleGraph.Ear.isVertexConnected_two_adjoin`: adjoining an open ear to a
+  $`2`-vertex-connected subgraph preserves $`2`-vertex-connectivity.
+* {forward}`SimpleGraph.EarDecomposition.IsOpen.isVertexConnected_two`: a simple graph with an open
+  ear decomposition of $`\top` is $`2`-vertex-connected.
+* {forward}`SimpleGraph.IsVertexConnected.exists_open_ear`: every proper subgraph with at least two
+  vertices in a $`2`-vertex-connected graph with finitely many edges admits an open ear.
+* {forward}`SimpleGraph.IsVertexConnected.exists_isOpen_earDecomposition_of_earDecomposition`: if a
+  subgraph of a $`2`-vertex-connected graph with finitely many edges has an open ear decomposition,
+  then $`\top` has an open ear decomposition with the same initial subgraph.
+* {forward}`SimpleGraph.IsVertexConnected.exists_isOpen_earDecomposition_initial_eq`: *Whitney's
+  theorem with prescribed initial cycle*.
+* {forward}`SimpleGraph.IsVertexConnected.exists_isOpen_earDecomposition_mem_edgeSet_initial`,
+  {forward}`SimpleGraph.Adj.exists_isOpen_earDecomposition_adj_initial`: *prescribed-edge
+  corollaries*.
+* {forward}`SimpleGraph.isVertexConnected_two_iff_exists_isOpen_earDecomposition`: *Whitney's open
+  ear characterization of $`2`-vertex-connectivity*.
 
 ## Implementation notes
 
-In the soundness direction, deleting a set `s` of fewer than two vertices leaves `s` having
-`encard ≤ 1` (`Set.encard_le_one_iff`). On an open ear `p` from `u` to `v`, splitting `p` at any
-undeleted internal vertex `w` yields two internally disjoint subwalks to `u` and `v`, at least one
-of which avoids `s` and lifts via `SimpleGraph.Walk.reachable_induce_coe_of_mem_support`. In the
-completeness direction, `[Finite G.edgeSet]` and `hG : G.IsVertexConnected 2` supply `Finite V`
-via `SimpleGraph.Preconnected.finite_edgeSet_iff_finite`, giving `Finite G.Subgraph` and hence
-`WellFoundedGT G.Subgraph`, so producing an open ear decomposition of `⊤` with the same initial
-subgraph along `Ear.lt_adjoin` requires no auxiliary edge-count measure or `[DecidableEq V]`
-assumption.
+In the soundness direction, deleting a set $`s` of fewer than two vertices leaves $`s` having
+{name}`Set.encard` at most $`1` ({name}`Set.encard_le_one_iff`). On an open ear $`p` from $`u` to
+$`v`, splitting $`p` at any undeleted internal vertex $`w` yields two internally disjoint subwalks
+to $`u` and $`v`, at least one of which avoids $`s` and lifts via
+{name}`SimpleGraph.Walk.reachable_induce_coe_of_mem_support`. In the completeness direction,
+{forward_lean}`Finite (G : SimpleGraph V).edgeSet` and a hypothesis hG of
+{forward_lean}`(G : SimpleGraph V).IsVertexConnected 2` supply {forward_lean}`Finite V` via
+{name}`SimpleGraph.Preconnected.finite_edgeSet_iff_finite`, giving
+{forward_lean}`Finite (G : SimpleGraph V).Subgraph` and hence
+{forward_lean}`WellFoundedGT (G : SimpleGraph V).Subgraph`, so producing an open ear decomposition
+of $`\top` with the same initial subgraph along
+{name (full := SimpleGraph.Ear.lt_adjoin)}`Ear.lt_adjoin` requires no auxiliary edge-count measure
+or {forward_lean}`[DecidableEq V]` assumption.
 
 ## References
 
-* H. Whitney, *Congruent graphs and the connectivity of graphs*, Amer. J. Math. 54 (1932),
+* H. Whitney, _Congruent graphs and the connectivity of graphs_, Amer. J. Math. 54 (1932),
   150–168.
-* R. Diestel, *Graph Theory*, 5th ed., Graduate Texts in Mathematics 173, Springer, 2017,
+* R. Diestel, _Graph Theory_, 5th ed., Graduate Texts in Mathematics 173, Springer, 2017,
   Proposition 3.1.1.
 -/
 
@@ -99,9 +116,9 @@ namespace SimpleGraph
 
 variable {V : Type u} {G : SimpleGraph V} {H : G.Subgraph}
 
-/-! ### Soundness: open ears preserve `2`-vertex-connectivity -/
+/-! # Soundness: open ears preserve $`2`-vertex-connectivity -/
 
-/-- Adjoining an open ear to a `2`-vertex-connected subgraph preserves `2`-vertex-connectivity,
+/-- Adjoining an open ear to a $`2`-vertex-connected subgraph preserves $`2`-vertex-connectivity,
 with no finiteness assumption. -/
 theorem Ear.isVertexConnected_two_adjoin (hH : H.coe.IsVertexConnected 2) {e : G.Ear H}
     (he : e.kind = .«open») : e.adjoin.coe.IsVertexConnected 2 := by
@@ -144,7 +161,7 @@ theorem Ear.isVertexConnected_two_adjoin (hH : H.coe.IsVertexConnected 2) {e : G
       obtain ⟨zb, hrb⟩ := h_to_H b
       exact hra.trans (((hH_pre za zb).map ψ).trans hrb.symm)
 
-/-- A cycle initial witness yields a `2`-vertex-connected initial subgraph. -/
+/-- A cycle initial witness yields a $`2`-vertex-connected initial subgraph. -/
 theorem EarStart.IsCycle.isVertexConnected_two {s : G.EarStart H} (hs : s.IsCycle) :
     H.coe.IsVertexConnected 2 := by
   cases s with
@@ -153,13 +170,13 @@ theorem EarStart.IsCycle.isVertexConnected_two {s : G.EarStart H} (hs : s.IsCycl
 
 namespace EarDecomposition
 
-/-- The initial subgraph of an open ear decomposition is `2`-vertex-connected, with no finiteness
+/-- The initial subgraph of an open ear decomposition is $`2`-vertex-connected, with no finiteness
 assumption. -/
 theorem IsOpen.isVertexConnected_two_initial {d : G.EarDecomposition H} (hd : d.IsOpen) :
     d.initial.coe.IsVertexConnected 2 :=
   d.subgraphAfter_zero ▸ hd.start_isCycle.isVertexConnected_two
 
-/-- Every prefix subgraph of an open ear decomposition is `2`-vertex-connected, with no finiteness
+/-- Every prefix subgraph of an open ear decomposition is $`2`-vertex-connected, with no finiteness
 assumption. -/
 theorem IsOpen.isVertexConnected_two_subgraphAfter {d : G.EarDecomposition H} (hd : d.IsOpen)
     (k : Fin (d.length + 1)) : (d.subgraphAfter k).coe.IsVertexConnected 2 :=
@@ -167,7 +184,7 @@ theorem IsOpen.isVertexConnected_two_subgraphAfter {d : G.EarDecomposition H} (h
     hd.isVertexConnected_two_initial
     (fun i ih ↦ Ear.isVertexConnected_two_adjoin ih (hd.earAt_kind_eq_open i)) k
 
-/-- The final subgraph of an open ear decomposition is `2`-vertex-connected, with no finiteness
+/-- The final subgraph of an open ear decomposition is $`2`-vertex-connected, with no finiteness
 assumption. -/
 theorem IsOpen.isVertexConnected_two_final {d : G.EarDecomposition H} (hd : d.IsOpen) :
     H.coe.IsVertexConnected 2 :=
@@ -175,7 +192,7 @@ theorem IsOpen.isVertexConnected_two_final {d : G.EarDecomposition H} (hd : d.Is
     hd.isVertexConnected_two_initial
     fun i ih ↦ Ear.isVertexConnected_two_adjoin ih (hd.earAt_kind_eq_open i)
 
-/-- A simple graph admitting an open ear decomposition of `⊤` is `2`-vertex-connected, with no
+/-- A simple graph admitting an open ear decomposition of $`\top` is $`2`-vertex-connected, with no
 finiteness assumption. -/
 theorem IsOpen.isVertexConnected_two {d : G.EarDecomposition (⊤ : G.Subgraph)} (hd : d.IsOpen) :
     G.IsVertexConnected 2 :=
@@ -183,9 +200,9 @@ theorem IsOpen.isVertexConnected_two {d : G.EarDecomposition (⊤ : G.Subgraph)}
 
 end EarDecomposition
 
-/-! ### Completeness: constructing open ears and open ear decompositions -/
+/-! # Completeness: constructing open ears and open ear decompositions -/
 
-/-- A `2`-vertex-connected finite graph has an open ear on any subgraph with at least two
+/-- A $`2`-vertex-connected finite graph has an open ear on any subgraph with at least two
 vertices that misses a vertex. -/
 private theorem IsVertexConnected.exists_open_ear_of_not_mem_verts [Finite V]
     (hG : G.IsVertexConnected 2) {H : G.Subgraph} (hverts : H.verts.Nontrivial) {x : V}
@@ -232,8 +249,8 @@ private theorem IsVertexConnected.exists_open_ear_of_not_mem_verts [Finite V]
       exact key he
     · exact hab (ha.trans hb.symm)
 
-/-- **Single-step open ear existence.** In a `2`-vertex-connected simple graph with finitely many
-edges, every proper subgraph `H ≠ ⊤` with at least two vertices admits an open ear. -/
+/-- *Single-step open ear existence.* In a $`2`-vertex-connected simple graph with finitely many
+edges, every proper subgraph $`H \ne \top` with at least two vertices admits an open ear. -/
 theorem IsVertexConnected.exists_open_ear [Finite G.edgeSet] (hG : G.IsVertexConnected 2)
     {H : G.Subgraph} (hH : H ≠ ⊤) (hverts : H.verts.Nontrivial) :
     ∃ e : G.Ear H, e.kind = .«open» := by
@@ -247,8 +264,8 @@ theorem IsVertexConnected.exists_open_ear [Finite G.edgeSet] (hG : G.IsVertexCon
     obtain ⟨x, hx⟩ := hspan
     exact hG.exists_open_ear_of_not_mem_verts hverts hx
 
-/-- Given an open ear decomposition of a subgraph `H` in a `2`-vertex-connected simple graph with
-finitely many edges, there exists an open ear decomposition of `⊤` with the same initial
+/-- Given an open ear decomposition of a subgraph {lean}`H` in a $`2`-vertex-connected simple graph
+with finitely many edges, there exists an open ear decomposition of $`\top` with the same initial
 subgraph. -/
 theorem IsVertexConnected.exists_isOpen_earDecomposition_of_earDecomposition [Finite G.edgeSet]
     (hG : G.IsVertexConnected 2) {H : G.Subgraph} (d₀ : G.EarDecomposition H) (hd₀ : d₀.IsOpen) :
@@ -270,9 +287,9 @@ theorem IsVertexConnected.exists_isOpen_earDecomposition_of_earDecomposition [Fi
         ih e.adjoin e.lt_adjoin (d₀.snoc e) ((d₀.isOpen_snoc e).mpr ⟨hd₀, he⟩)
       exact ⟨d, hd, hinit.trans (d₀.initial_snoc e)⟩
 
-/-- **Whitney's theorem with prescribed initial cycle.** For any cycle `c` in a `2`-vertex-connected
-simple graph with finitely many edges, there is an open ear decomposition of `⊤` whose initial
-subgraph is `c.toSubgraph`. -/
+/-- *Whitney's theorem with prescribed initial cycle.* For any cycle {lean}`c` in a
+$`2`-vertex-connected simple graph with finitely many edges, there is an open ear decomposition of
+$`\top` whose initial subgraph is {lean}`c.toSubgraph`. -/
 theorem IsVertexConnected.exists_isOpen_earDecomposition_initial_eq [Finite G.edgeSet]
     (hG : G.IsVertexConnected 2) {u : V} (c : G.Walk u u) (hc : c.IsCycle) :
     ∃ d : G.EarDecomposition (⊤ : G.Subgraph), d.IsOpen ∧ d.initial = c.toSubgraph := by
@@ -280,8 +297,8 @@ theorem IsVertexConnected.exists_isOpen_earDecomposition_initial_eq [Finite G.ed
     (.cycle c hc) (EarDecomposition.isOpen_cycle c hc)
   exact ⟨d, hd, hinit.trans (EarDecomposition.initial_cycle c hc)⟩
 
-/-- **Prescribed-edge open ear decomposition.** Every edge of a `2`-vertex-connected simple graph
-with finitely many edges belongs to the initial cycle of some open ear decomposition of `⊤`. -/
+/-- *Prescribed-edge open ear decomposition.* Every edge of a $`2`-vertex-connected simple graph
+with finitely many edges belongs to the initial cycle of some open ear decomposition of $`\top`. -/
 theorem IsVertexConnected.exists_isOpen_earDecomposition_mem_edgeSet_initial [Finite G.edgeSet]
     (hG : G.IsVertexConnected 2) {e : Sym2 V} (he : e ∈ G.edgeSet) :
     ∃ d : G.EarDecomposition (⊤ : G.Subgraph), d.IsOpen ∧ e ∈ d.initial.edgeSet := by
@@ -294,7 +311,8 @@ theorem IsVertexConnected.exists_isOpen_earDecomposition_mem_edgeSet_initial [Fi
   obtain ⟨d, hd, hinit⟩ := hG.exists_isOpen_earDecomposition_initial_eq c hc
   exact ⟨d, hd, hinit ▸ (Walk.mem_edges_toSubgraph c).mpr hec⟩
 
-/-- Adjacency form of `IsVertexConnected.exists_isOpen_earDecomposition_mem_edgeSet_initial`. -/
+/-- Adjacency form of {name}`IsVertexConnected.exists_isOpen_earDecomposition_mem_edgeSet_initial`.
+-/
 theorem Adj.exists_isOpen_earDecomposition_adj_initial [Finite G.edgeSet] {s t : V}
     (hadj : G.Adj s t) (hG : G.IsVertexConnected 2) :
     ∃ d : G.EarDecomposition (⊤ : G.Subgraph), d.IsOpen ∧ d.initial.Adj s t := by
@@ -302,10 +320,10 @@ theorem Adj.exists_isOpen_earDecomposition_adj_initial [Finite G.edgeSet] {s t :
     hG.exists_isOpen_earDecomposition_mem_edgeSet_initial (G.mem_edgeSet.mpr hadj)
   exact ⟨d, hd, Subgraph.mem_edgeSet.mp hmem⟩
 
-/-- **Whitney's open ear characterization of `2`-vertex-connectivity.** A simple graph with finitely
-many edges is `2`-vertex-connected if and only if it admits an open ear decomposition of `⊤`.
-No separate `[Finite V]` or cardinality bound on `V` is required: both sides entail at least three
-vertices and, under `[Finite G.edgeSet]`, `Finite V`. -/
+/-- *Whitney's open ear characterization of $`2`-vertex-connectivity.* A simple graph with finitely
+many edges is $`2`-vertex-connected if and only if it admits an open ear decomposition of $`\top`.
+No separate {lean}`[Finite V]` or cardinality bound on {lean}`V` is required: both sides entail at
+least three vertices and, under {lean}`[Finite G.edgeSet]`, {lean}`Finite V`. -/
 theorem isVertexConnected_two_iff_exists_isOpen_earDecomposition [Finite G.edgeSet] :
     G.IsVertexConnected 2 ↔ ∃ d : G.EarDecomposition (⊤ : G.Subgraph), d.IsOpen := by
   refine ⟨fun hG ↦ ?_, fun ⟨d, hd⟩ ↦ hd.isVertexConnected_two⟩

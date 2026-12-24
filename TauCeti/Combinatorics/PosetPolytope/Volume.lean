@@ -12,31 +12,37 @@ import TauCeti.Data.Fin.Tuple.Sort
 import TauCeti.Data.Fintype.Sort
 import TauCeti.MeasureTheory.MeasurableSpace.Embedding
 import TauCeti.Probability.Independence.InfinitePi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sorting cells and the volume of the order polytope
 
-For a finite type `ι` with `n` elements, a bijection `e : ι ≃ Fin n` lists `ι` as the word
-`e.symm 0, …, e.symm (n - 1)`. Its *sorting cell* `TauCeti.sortingCell e` is the set of
-`f : ι → ℝ` with `0 ≤ f (e.symm 0) ≤ ⋯ ≤ f (e.symm (n - 1)) ≤ 1`.
+For a finite type $`\iota` with $`n` elements, a bijection $`e : \iota \simeq \operatorname{Fin}(n)`
+lists $`\iota` as the word $`e^{-1}(0), \ldots, e^{-1}(n - 1)`. Its _sorting cell_
+{forward_lean}`TauCeti.sortingCell e` is the set of $`f : \iota \to \mathbb{R}` with
+$`0 \le f(e^{-1}(0)) \le \cdots \le f(e^{-1}(n - 1)) \le 1`.
 
-* The `n!` sorting cells cover the unit cube (`TauCeti.iUnion_sortingCell`): every function is
-  monotone along some listing of `ι`.
+* The $`n!` sorting cells cover the unit cube ({forward}`TauCeti.iUnion_sortingCell`): every
+  function is monotone along some listing of $`\iota`.
 * Two distinct cells meet only where two coordinates agree, a null set
-  (`TauCeti.aedisjoint_sortingCell`).
-* Relabelling coordinates permutes the cells (`TauCeti.comp_mem_sortingCell_trans_iff`), so they all
-  have the same volume, and finite additivity gives `vol (sortingCell e) = 1 / n!`
-  (`TauCeti.volume_sortingCell`).
+  ({forward}`TauCeti.aedisjoint_sortingCell`).
+* Relabelling coordinates permutes the cells ({forward}`TauCeti.comp_mem_sortingCell_trans_iff`), so
+  they all have the same volume, and finite additivity gives
+  $`\operatorname{vol}(\operatorname{sortingCell}(e)) = 1 / n!`
+  ({forward}`TauCeti.volume_sortingCell`).
 
-For a finite partial order `P`, the monotone functions `P → ℝ` with values in `[0, 1]` form
-Stanley's order polytope. It is the union of the sorting cells of the linear extensions of `P`, the
-monotone bijections `P ≃ Fin (card P)` (`TauCeti.iUnion_sortingCell_subtype_monotone`), so its
-volume is the number `e(P)` of linear extensions divided by `(card P)!`
-(`TauCeti.volume_Icc_inter_setOf_monotone`).
+For a finite partial order $`P`, the monotone functions $`P \to \mathbb{R}` with values in $`[0, 1]`
+form Stanley's order polytope. It is the union of the sorting cells of the linear extensions of
+$`P`, the monotone bijections $`P \simeq \operatorname{Fin}(\operatorname{card} P)`
+({forward}`TauCeti.iUnion_sortingCell_subtype_monotone`), so its volume is the number $`e(P)` of
+linear extensions divided by $`(\operatorname{card} P)!`
+({forward}`TauCeti.volume_Icc_inter_setOf_monotone`).
 
 ## References
 
-* R. P. Stanley, *Two poset polytopes*, Discrete Comput. Geom. 1 (1986), 9–23, Corollary 4.2.
+* R. P. Stanley, _Two poset polytopes_, Discrete Comput. Geom. 1 (1986), 9–23, Corollary 4.2.
 -/
 
 public section
@@ -48,9 +54,9 @@ namespace TauCeti
 
 variable {ι : Type*} {n : ℕ}
 
-/-- The *sorting cell* of a listing `e : ι ≃ Fin n` of `ι`: the functions `f : ι → ℝ` with
-`0 ≤ f (e.symm 0) ≤ ⋯ ≤ f (e.symm (n - 1)) ≤ 1`, that is, with values in `[0, 1]` and
-monotone along the word `e.symm`. -/
+/-- The _sorting cell_ of a listing {lean}`e : ι ≃ Fin n` of {lean}`ι`: the functions
+$`f : \iota \to \mathbb{R}` with $`0 \le f(e^{-1}(0)) \le \cdots \le f(e^{-1}(n - 1)) \le 1`, that
+is, with values in $`[0, 1]` and monotone along the word {lean}`e.symm`. -/
 def sortingCell (e : ι ≃ Fin n) : Set (ι → ℝ) :=
   Icc 0 1 ∩ {f | Monotone (f ∘ e.symm)}
 
@@ -62,8 +68,8 @@ theorem mem_sortingCell {e : ι ≃ Fin n} {f : ι → ℝ} :
 theorem sortingCell_subset_Icc (e : ι ≃ Fin n) : sortingCell e ⊆ Icc 0 1 :=
   inter_subset_left
 
-/-- Relabelling the coordinates along `σ : κ ≃ ι` carries the sorting cell of `e` to the sorting
-cell of `σ.trans e`. -/
+/-- Relabelling the coordinates along $`\sigma : \kappa \simeq \iota` carries the sorting cell of
+{lean}`e` to the sorting cell of {lean}`σ.trans e`. -/
 theorem comp_mem_sortingCell_trans_iff {κ : Type*} (σ : κ ≃ ι) (e : ι ≃ Fin n) {f : ι → ℝ} :
     f ∘ σ ∈ sortingCell (σ.trans e) ↔ f ∈ sortingCell e := by
   have hcomp : f ∘ σ ∘ (σ.trans e).symm = f ∘ e.symm := by
@@ -78,15 +84,15 @@ theorem measurableSet_sortingCell (e : ι ≃ Fin n) :
   exact measurableSet_Icc.inter
     (isClosed_monotone.preimage (f := fun f : ι → ℝ ↦ f ∘ e.symm) (by fun_prop)).measurableSet
 
-/-- **The sorting cells cover the unit cube**: every function on `ι` with values in `[0, 1]` is
-monotone along some listing of `ι`. -/
+/-- *The sorting cells cover the unit cube*: every function on {lean}`ι` with values in $`[0, 1]` is
+monotone along some listing of {lean}`ι`. -/
 theorem iUnion_sortingCell [Fintype ι] :
     ⋃ e : ι ≃ Fin (Fintype.card ι), sortingCell e = Icc 0 1 := by
   refine Subset.antisymm (iUnion_subset sortingCell_subset_Icc) fun f hf ↦ ?_
   obtain ⟨e, he⟩ := Fintype.exists_equiv_fin_monotone_comp_symm f
   exact mem_iUnion.2 ⟨e, hf, he⟩
 
-/-- **Distinct sorting cells overlap in a null set**: a function in two distinct sorting cells
+/-- *Distinct sorting cells overlap in a null set*: a function in two distinct sorting cells
 takes some value twice, and the coordinate-equality hyperplanes are null. -/
 theorem aedisjoint_sortingCell [Fintype ι] {e e' : ι ≃ Fin n} (h : e ≠ e') :
     AEDisjoint volume (sortingCell e) (sortingCell e') := by
@@ -110,7 +116,7 @@ theorem aedisjoint_sortingCell [Fintype ι] {e e' : ι ≃ Fin n} (h : e ≠ e')
   refine Equiv.ext fun x ↦ ?_
   simpa using (congrArg (· (e' x)) (h1.symm.trans h2)).symm
 
-/-- All sorting cells of `ι` have the same volume, since relabelling the coordinates preserves
+/-- All sorting cells of {lean}`ι` have the same volume, since relabelling the coordinates preserves
 volume. -/
 private theorem volume_sortingCell_eq [Fintype ι] (e e' : ι ≃ Fin n) :
     volume (sortingCell e) = volume (sortingCell e') := by
@@ -135,8 +141,8 @@ private theorem volume_iUnion_sortingCell_eq_card_mul [Fintype ι] {S : Type*} [
     (fun s ↦ (measurableSet_sortingCell _).nullMeasurableSet), tsum_fintype]
   simp [volume_sortingCell_eq _ e₀]
 
-/-- **The volume of a sorting cell is `1 / n!`**: the `n!` cells of the listings of `ι` have equal
-volumes, overlap in null sets and cover the unit cube of volume one. -/
+/-- *The volume of a sorting cell is $`1 / n!`*: the $`n!` cells of the listings of {lean}`ι` have
+equal volumes, overlap in null sets and cover the unit cube of volume one. -/
 theorem volume_sortingCell [Fintype ι] (e : ι ≃ Fin n) :
     volume (sortingCell e) = (n ! : ℝ≥0∞)⁻¹ := by
   classical
@@ -151,9 +157,9 @@ section PartialOrder
 
 variable {P : Type*} [PartialOrder P] [Fintype P]
 
-/-- **The order polytope is the union of the sorting cells of the linear extensions.** A function
-`f : P → ℝ` with values in `[0, 1]` is monotone exactly when it lies in the sorting cell of some
-monotone bijection `e : P ≃ Fin (card P)`. -/
+/-- *The order polytope is the union of the sorting cells of the linear extensions.* A function
+$`f : P \to \mathbb{R}` with values in $`[0, 1]` is monotone exactly when it lies in the sorting
+cell of some monotone bijection $`e` : {lean}`P ≃ Fin (Fintype.card P)`. -/
 theorem iUnion_sortingCell_subtype_monotone :
     ⋃ e : {e : P ≃ Fin (Fintype.card P) // Monotone e},
         sortingCell (e : P ≃ Fin (Fintype.card P)) = Icc 0 1 ∩ {f | Monotone f} := by
@@ -162,9 +168,9 @@ theorem iUnion_sortingCell_subtype_monotone :
   · obtain ⟨e, he, hfe⟩ := hf.2.exists_monotone_equiv_fin_monotone_comp_symm
     exact mem_iUnion.2 ⟨⟨e, he⟩, hf.1, hfe⟩
 
-/-- **The volume of the order polytope**: the monotone functions `P → ℝ` with values in `[0, 1]`
-have volume `e(P) / n!`, where `e(P)` is the number of linear extensions of `P`, the monotone
-bijections `P ≃ Fin n`, and `n` is the cardinality of `P`. -/
+/-- *The volume of the order polytope*: the monotone functions $`P \to \mathbb{R}` with values in
+$`[0, 1]` have volume $`e(P) / n!`, where $`e(P)` is the number of linear extensions of {lean}`P`,
+the monotone bijections {forward_lean}`P ≃ Fin n`, and $`n` is the cardinality of {lean}`P`. -/
 theorem volume_Icc_inter_setOf_monotone :
     volume (Icc (0 : P → ℝ) 1 ∩ {f | Monotone f}) =
       ENNReal.ofReal ((Nat.card {e : P ≃ Fin (Fintype.card P) // Monotone e} : ℝ) /

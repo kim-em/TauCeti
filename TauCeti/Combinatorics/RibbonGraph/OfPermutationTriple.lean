@@ -8,47 +8,54 @@ module
 public import TauCeti.Combinatorics.PermutationTriple.EulerCharacteristic
 public import TauCeti.Combinatorics.RibbonGraph.Basic
 public import TauCeti.GroupTheory.Perm.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The bipartite ribbon graph of a permutation triple
 
-A degree-`n` permutation triple and a finite bipartite ribbon graph carry the same information,
-and this file builds the graph out of the triple. The edges are the `n` sheets, the black
-vertices are the cycles of `σ0` and the white ones the cycles of `σ1` — fixed points included,
-so every sheet has exactly one end of each colour — and the cyclic order of the edges around a
-vertex is the cycle of the corresponding component through them. For a connected triple the
+A degree-$`n` permutation triple and a finite bipartite ribbon graph carry the same information, and
+this file builds the graph out of the triple. The edges are the $`n` sheets, the black vertices are
+the cycles of {forward_lean}`σ0` and the white ones the cycles of {forward_lean}`σ1` — fixed points
+included, so every sheet has exactly one end of each colour — and the cyclic order of the edges
+around a vertex is the cycle of the corresponding component through them. For a connected triple the
 result is a dessin d'enfants; disconnected triples give disconnected graphs, and
-`TauCeti.PermutationTriple.isConnected_ribbonGraph` is the equivalence.
+{forward}`TauCeti.PermutationTriple.isConnected_ribbonGraph` is the equivalence.
 
-* `TauCeti.PermutationTriple.ribbonGraph`: the construction, the case `E = Fin n` of the general
-  ribbon graph `TauCeti.BipartiteRibbonGraph.ofPerms` of two permutations of a finite type.
-* `TauCeti.PermutationTriple.facePerm_ribbonGraph`: the face permutation of the graph is the
-  third component `σinf` of the triple, so the faces of the graph are the cycles of `σinf`.
-* `TauCeti.PermutationTriple.isConnected_ribbonGraph`: the graph is connected exactly when the
-  triple is, the rotation group of the graph being the monodromy group of the triple.
-* `TauCeti.PermutationTriple.eulerChar_ribbonGraph`: the Euler characteristic of the graph,
-  counted as `|B| + |W| - |E| + |F|`, is the Euler characteristic of the triple, counted as the
-  total number of cycles of the three components less the degree. The two counts agree because
-  the black vertices, the white vertices and the faces are precisely the cycles of `σ0`, of `σ1`
-  and of `σinf`.
+* {forward}`TauCeti.PermutationTriple.ribbonGraph`: the construction, the case
+  {forward_lean}`E = Fin n` of the general ribbon graph {name}`TauCeti.BipartiteRibbonGraph.ofPerms`
+  of two permutations of a finite type.
+* {forward}`TauCeti.PermutationTriple.facePerm_ribbonGraph`: the face permutation of the graph is
+  the third component {forward_lean (ns := TauCeti.PermutationTriple)}`σinf` of the triple, so the
+  faces of the graph are the cycles of {forward_lean (ns := TauCeti.PermutationTriple)}`σinf`.
+* {forward}`TauCeti.PermutationTriple.isConnected_ribbonGraph`: the graph is connected exactly when
+  the triple is, the rotation group of the graph being the monodromy group of the triple.
+* {forward}`TauCeti.PermutationTriple.eulerChar_ribbonGraph`: the Euler characteristic of the graph,
+  counted as $`|B| + |W| - |E| + |F|`, is the Euler characteristic of the triple, counted as the
+  total number of cycles of the three components less the degree. The two counts agree because the
+  black vertices, the white vertices and the faces are precisely the cycles of {forward_lean}`σ0`,
+  of {forward_lean}`σ1` and of {forward_lean (ns := TauCeti.PermutationTriple)}`σinf`.
 
 ## Implementation notes
 
-The construction is `@[expose]`d. Its edge, black-vertex and white-vertex types are structure
-fields of `TauCeti.BipartiteRibbonGraph`, so a consumer cannot so much as state that an edge of
-`t.ribbonGraph` is a sheet of `t` without reducing those fields; the lemmas below then read off
-the remaining fields.
+The construction is {attr}`@[expose]`d. Its edge, black-vertex and white-vertex types are structure
+fields of {name}`TauCeti.BipartiteRibbonGraph`, so a consumer cannot so much as state that an edge
+of {forward_lean (ns := TauCeti)}`(t : PermutationTriple n).ribbonGraph` is a sheet of $`t` without
+reducing those fields; the lemmas below then read off the remaining fields.
 
-The black and white vertex types are the `Equiv.Perm.SameCycle` quotients of the edge type
-`Fin n`, as for every `TauCeti.BipartiteRibbonGraph.ofPerms`. Their `Fintype` and `DecidableEq`
-instances decide `SameCycle` by iterating the permutation, so the cell counts of the graph of a
-concrete triple evaluate by `decide` and `#eval`.
+The black and white vertex types are the {name}`Equiv.Perm.SameCycle` quotients of the edge type
+{forward_lean}`Fin n`, as for every {name}`TauCeti.BipartiteRibbonGraph.ofPerms`. Their
+{name}`Fintype` and {name}`DecidableEq` instances decide
+{name (full := Equiv.Perm.SameCycle)}`SameCycle` by iterating the permutation, so the cell counts of
+the graph of a concrete triple evaluate by {name}`decide` and
+{kw (of := Lean.Parser.Command.eval)}`#eval`.
 
 ## References
 
-* S. K. Lando, A. K. Zvonkin, *Graphs on Surfaces and Their Applications*, Encyclopaedia of
+* S. K. Lando, A. K. Zvonkin, _Graphs on Surfaces and Their Applications_, Encyclopaedia of
   Mathematical Sciences 141, Springer 2004, §1.3 and §1.5.
-* E. Girondo, G. González-Diez, *Introduction to Compact Riemann Surfaces and Dessins d'Enfants*,
+* E. Girondo, G. González-Diez, _Introduction to Compact Riemann Surfaces and Dessins d'Enfants_,
   London Mathematical Society Student Texts 79, Cambridge University Press 2012, §4.2.
 -/
 
@@ -64,32 +71,32 @@ namespace PermutationTriple
 
 variable {n : ℕ} (t : PermutationTriple n)
 
-/-- The finite bipartite ribbon graph of a permutation triple: its edges are the sheets, its
-black and white vertices are the cycles of `σ0` and of `σ1`, and the cyclic orders around them
-are `σ0` and `σ1` themselves. For a connected triple this is the dessin d'enfants of the
+/-- The finite bipartite ribbon graph of a permutation triple: its edges are the sheets, its black
+and white vertices are the cycles of {name}`σ0` and of {name}`σ1`, and the cyclic orders around them
+are {name}`σ0` and {name}`σ1` themselves. For a connected triple this is the dessin d'enfants of the
 associated three-point cover. -/
 @[expose] def ribbonGraph : BipartiteRibbonGraph :=
   BipartiteRibbonGraph.ofPerms (Fin n) t.σ0 t.σ1
 
-/-- The cyclic order of the sheets around a black vertex is `σ0`. -/
+/-- The cyclic order of the sheets around a black vertex is {name}`σ0`. -/
 @[simp] theorem rotB_ribbonGraph : t.ribbonGraph.rotB = t.σ0 := (rfl)
 
-/-- The cyclic order of the sheets around a white vertex is `σ1`. -/
+/-- The cyclic order of the sheets around a white vertex is {name}`σ1`. -/
 @[simp] theorem rotW_ribbonGraph : t.ribbonGraph.rotW = t.σ1 := (rfl)
 
-/-- The black end of a sheet is its cycle under `σ0`. -/
+/-- The black end of a sheet is its cycle under {name}`σ0`. -/
 @[simp] theorem blackEnd_ribbonGraph (i : Fin n) :
     t.ribbonGraph.blackEnd i = Quotient.mk (SameCycle.setoid t.σ0) i := (rfl)
 
-/-- The white end of a sheet is its cycle under `σ1`. -/
+/-- The white end of a sheet is its cycle under {name}`σ1`. -/
 @[simp] theorem whiteEnd_ribbonGraph (i : Fin n) :
     t.ribbonGraph.whiteEnd i = Quotient.mk (SameCycle.setoid t.σ1) i := (rfl)
 
 -- After the rewrites, the remaining goal mentions `t.ribbonGraph.E` where the cited lemma
 -- mentions `Fin n`, so `exact` closes it on the reduction `@[expose]` supplies; the same holds
 -- for the `rfl` ending the next proof.
-/-- The faces of the graph are the cycles of the third component: the face permutation is `σinf`
-on the nose, the product-one convention of a triple being that of a ribbon graph. -/
+/-- The faces of the graph are the cycles of the third component: the face permutation is
+{name}`σinf` on the nose, the product-one convention of a triple being that of a ribbon graph. -/
 @[simp] theorem facePerm_ribbonGraph : t.ribbonGraph.facePerm = t.σinf := by
   rw [BipartiteRibbonGraph.facePerm_def, rotB_ribbonGraph, rotW_ribbonGraph]
   exact t.σinf_eq_inv.symm
@@ -109,7 +116,7 @@ theorem isConnected_ribbonGraph : t.ribbonGraph.IsConnected ↔ t.IsConnected :=
 
 /-! ### Relabeling -/
 
-/-- Relabeling the sheets by `τ` is an isomorphism from the ribbon graph of a triple onto the
+/-- Relabeling the sheets by {lean}`τ` is an isomorphism from the ribbon graph of a triple onto the
 ribbon graph of the relabeled triple. Isomorphic triples therefore have isomorphic graphs, so
 the construction descends to isomorphism classes. -/
 def ribbonGraphIsoSmul (τ : Perm (Fin n)) : t.ribbonGraph.Iso (τ • t).ribbonGraph where
@@ -130,12 +137,14 @@ def ribbonGraphIsoSmul (τ : Perm (Fin n)) : t.ribbonGraph.Iso (τ • t).ribbon
 @[simp] theorem ribbonGraphIsoSmul_edge_apply (τ : Perm (Fin n)) (i : Fin n) :
     (t.ribbonGraphIsoSmul τ).edge i = τ i := (rfl)
 
-/-- Relabeling sends a black vertex represented by `i` to the vertex represented by `τ i`. -/
+/-- Relabeling sends a black vertex represented by {lean}`i` to the vertex represented by
+{lean}`τ i`. -/
 @[simp] theorem ribbonGraphIsoSmul_black_apply (τ : Perm (Fin n)) (i : Fin n) :
     (t.ribbonGraphIsoSmul τ).black (Quotient.mk (SameCycle.setoid t.σ0) i) =
       Quotient.mk (SameCycle.setoid (τ • t).σ0) (τ i) := (rfl)
 
-/-- Relabeling sends a white vertex represented by `i` to the vertex represented by `τ i`. -/
+/-- Relabeling sends a white vertex represented by {lean}`i` to the vertex represented by
+{lean}`τ i`. -/
 @[simp] theorem ribbonGraphIsoSmul_white_apply (τ : Perm (Fin n)) (i : Fin n) :
     (t.ribbonGraphIsoSmul τ).white (Quotient.mk (SameCycle.setoid t.σ1) i) =
       Quotient.mk (SameCycle.setoid (τ • t).σ1) (τ i) := (rfl)
@@ -148,17 +157,17 @@ def ribbonGraphIsoSmul (τ : Perm (Fin n)) : t.ribbonGraph.Iso (τ • t).ribbon
 
 -- The counting proofs here also end with `exact`: the vertex and face types of `t.ribbonGraph`
 -- reduce to the orbit quotients that `TauCeti.orbitCount_def` counts.
-/-- The black vertices of the graph are the cycles of `σ0`, fixed points included. -/
+/-- The black vertices of the graph are the cycles of {name}`σ0`, fixed points included. -/
 @[simp] theorem card_B_ribbonGraph : Fintype.card t.ribbonGraph.B = orbitCount t.σ0 := by
   rw [← Nat.card_eq_fintype_card]
   exact (orbitCount_def t.σ0).symm
 
-/-- The white vertices of the graph are the cycles of `σ1`, fixed points included. -/
+/-- The white vertices of the graph are the cycles of {name}`σ1`, fixed points included. -/
 @[simp] theorem card_W_ribbonGraph : Fintype.card t.ribbonGraph.W = orbitCount t.σ1 := by
   rw [← Nat.card_eq_fintype_card]
   exact (orbitCount_def t.σ1).symm
 
-/-- The faces of the graph are the cycles of `σinf`, fixed points included. -/
+/-- The faces of the graph are the cycles of {name}`σinf`, fixed points included. -/
 @[simp] theorem faceCount_ribbonGraph : t.ribbonGraph.faceCount = orbitCount t.σinf := by
   rw [BipartiteRibbonGraph.faceCount_def, ← Nat.card_eq_fintype_card, ← facePerm_ribbonGraph]
   exact (orbitCount_def _).symm

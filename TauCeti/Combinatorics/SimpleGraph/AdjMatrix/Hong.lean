@@ -12,59 +12,64 @@ import TauCeti.Combinatorics.SimpleGraph.Degree
 import TauCeti.Combinatorics.SimpleGraph.AdjMatrix.PerronFrobenius
 import TauCeti.Combinatorics.SimpleGraph.Spectrum.CompleteMultipartite
 import TauCeti.Combinatorics.SimpleGraph.Star
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hong's bound on the largest adjacency eigenvalue
 
-Let `G` be a finite simple graph with `n` vertices, `m` edges and largest adjacency eigenvalue
-`θ₁ = SimpleGraph.largestEigenvalue G`. If `G` has no isolated vertex, then `θ₁² ≤ 2m - n + 1`.
-If `G` is connected, this is Hong's bound `θ₁ ≤ √(2m - n + 1)`, and equality holds exactly when
-`G` is a star `K_{1,n-1}` or the complete graph `Kₙ`.
+Let $`G` be a finite simple graph with $`n` vertices, $`m` edges and largest adjacency eigenvalue
+$`\theta_1 = \operatorname{largestEigenvalue}(G)` (see {name}`SimpleGraph.largestEigenvalue`). If
+$`G` has no isolated vertex, then $`\theta_1^2 \le 2m - n + 1`. If $`G` is connected, this is Hong's
+bound $`\theta_1 \le \sqrt{2m - n + 1}`, and equality holds exactly when $`G` is a star $`K_{1,n-1}`
+or the complete graph $`K_n`.
 
 ## Main statements
 
-* `SimpleGraph.largestEigenvalue_sq_le_two_mul_card_edgeFinset_sub_card_add_one`: a graph
-  without isolated vertices has `θ₁² ≤ 2m - n + 1`.
-* `SimpleGraph.Connected.largestEigenvalue_sq_le_two_mul_card_edgeFinset_sub_card_add_one`: a
-  connected graph has `θ₁² ≤ 2m - n + 1`.
-* `SimpleGraph.Connected.largestEigenvalue_sq_eq_two_mul_card_edgeFinset_sub_card_add_one_iff`:
-  a connected graph has `θ₁² = 2m - n + 1` if and only if it is `starGraph c` for some vertex
-  `c` or the complete graph.
-* `SimpleGraph.Connected.largestEigenvalue_le_hong`: a connected graph has
-  `θ₁ ≤ √(2m - n + 1)`, with equality if and only if it is isomorphic to `K_{1,n-1}` or is the
-  complete graph.
+* {forward}`SimpleGraph.largestEigenvalue_sq_le_two_mul_card_edgeFinset_sub_card_add_one`: a graph
+  without isolated vertices has $`\theta_1^2 \le 2m - n + 1`.
+* {forward}`SimpleGraph.Connected.largestEigenvalue_sq_le_two_mul_card_edgeFinset_sub_card_add_one`:
+  a connected graph has $`\theta_1^2 \le 2m - n + 1`.
+* {forward}`SimpleGraph.Connected.largestEigenvalue_sq_eq_two_mul_card_edgeFinset_sub_card_add_one_iff`:
+  a connected graph has $`\theta_1^2 = 2m - n + 1` if and only if it is
+  {forward_lean (ns := SimpleGraph.Connected)}`starGraph c` for some vertex $`c` or the complete
+  graph.
+* {forward}`SimpleGraph.Connected.largestEigenvalue_le_hong`: a connected graph has
+  $`\theta_1 \le \sqrt{2m - n + 1}`, with equality if and only if it is isomorphic to $`K_{1,n-1}`
+  or is the complete graph.
 
 ## Implementation notes
 
-Take an eigenvector `x` for `θ₁`. Cauchy-Schwarz over the neighbourhood of each vertex gives
-`θ₁² ∑ x_v² = ‖A x‖² ≤ ∑_v x_v² ∑_{u ∼ v} d(u)`
-(`SimpleGraph.adjMatrix_mulVec_dotProduct_adjMatrix_mulVec_le_sum_sq_mul_sum_degree`). The
-degrees of the neighbours of `v` add up to `2m - d(v) - ∑_{u ∉ N[v]} d(u)`, where `N[v]` is
-the closed neighbourhood of `v`, which has `n - 1 - d(v)` vertices outside it. Hence
-`θ₁² ∑ x_v² + ∑_v x_v² ∑_{u ∉ N[v]} (d(u) - 1) ≤ (2m - n + 1) ∑ x_v²`, and the second term is
-nonnegative when no vertex is isolated.
+Take an eigenvector $`x` for $`\theta_1`. Cauchy-Schwarz over the neighbourhood of each vertex gives
+$`\theta_1^2 \sum x_v^2 = \|A x\|^2 \le \sum_v x_v^2 \sum_{u \sim v} d(u)`
+({name}`SimpleGraph.adjMatrix_mulVec_dotProduct_adjMatrix_mulVec_le_sum_sq_mul_sum_degree`). The
+degrees of the neighbours of $`v` add up to $`2m - d(v) - \sum_{u \notin N[v]} d(u)`, where $`N[v]`
+is the closed neighbourhood of $`v`, which has $`n - 1 - d(v)` vertices outside it. Hence
+$`\theta_1^2 \sum x_v^2 + \sum_v x_v^2 \sum_{u \notin N[v]} (d(u) - 1) \le (2m - n + 1) \sum x_v^2`,
+and the second term is nonnegative when no vertex is isolated.
 
-For a connected graph, `x` can be taken positive. In the case of equality the second term
-vanishes, so each vertex that is not adjacent to all other vertices has degree `1`. A connected
+For a connected graph, $`x` can be taken positive. In the case of equality the second term
+vanishes, so each vertex that is not adjacent to all other vertices has degree $`1`. A connected
 graph with this property is complete or a star. Conversely, the complete graph is regular of
-degree `n - 1`, and the spectrum of `K_{1,n-1}` is `√(n-1)`, `-√(n-1)` and `0`
-(`SimpleGraph.adjSpectrum_completeBipartiteGraph`).
+degree $`n - 1`, and the spectrum of $`K_{1,n-1}` is $`\sqrt{n-1}`, $`-\sqrt{n-1}` and $`0`
+({name}`SimpleGraph.adjSpectrum_completeBipartiteGraph`).
 
 ## Provenance
 
-The inequality for graphs without isolated vertices is the case `r = 1` of the
-Hong-Shu-Fang / Nikiforov bound, which is formalized in Lean in the `formal-papers` library of
-Google DeepMind (`PaperLib/Combinatorics/SpectralGraph/SpectralOperations.lean`,
-`SimpleGraph.adjSpectralRadius_sq_sub_le_of_forall_le_degree`). The development here was written
-independently of it, for `SimpleGraph.largestEigenvalue`, and adds the case of equality.
+The inequality for graphs without isolated vertices is the case $`r = 1` of the
+Hong-Shu-Fang / Nikiforov bound, which is formalized in Lean in the formal-papers library of
+Google DeepMind, as the bound on the squared spectral radius in the file
+PaperLib/Combinatorics/SpectralGraph/SpectralOperations.lean. The development here was written
+independently of it, for {name}`SimpleGraph.largestEigenvalue`, and adds the case of equality.
 
 ## References
 
-* [CRS] D. Cvetković, P. Rowlinson, S. Simić, *An Introduction to the Theory of Graph Spectra*,
+* \[CRS\] D. Cvetković, P. Rowlinson, S. Simić, _An Introduction to the Theory of Graph Spectra_,
   LMS Student Texts 75, Cambridge University Press (2010), Theorem 8.1.26, p. 241.
-* [St] Z. Stanić, *Inequalities for Graph Eigenvalues*, LMS Lecture Note Series 423, Cambridge
+* \[St\] Z. Stanić, _Inequalities for Graph Eigenvalues_, LMS Lecture Note Series 423, Cambridge
   University Press (2015), Corollary 2.22, p. 45.
-* Y. Hong, *A bound on the spectral radius of graphs*, Linear Algebra Appl. 108 (1988),
+* Y. Hong, _A bound on the spectral radius of graphs_, Linear Algebra Appl. 108 (1988),
   135-139.
 -/
 
@@ -76,9 +81,9 @@ namespace SimpleGraph
 
 variable {V : Type*} [Fintype V] [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]
 
-/-- Hong's inequality with its error term: if `A x = μ x`, then
-`μ² ∑ x_v² + ∑_v x_v² ∑_{u ∉ N[v]} (d(u) - 1) ≤ (2m - n + 1) ∑ x_v²`, where `N[v]` is the closed
-neighbourhood of `v`. -/
+/-- Hong's inequality with its error term: if $`A x = \mu x`, then
+$`\mu^2 \sum x_v^2 + \sum_v x_v^2 \sum_{u \notin N[v]} (d(u) - 1) \le (2m - n + 1) \sum x_v^2`,
+where $`N[v]` is the closed neighbourhood of $`v`. -/
 private theorem sq_mul_sum_sq_add_le {μ : ℝ} {x : V → ℝ} (hx : G.adjMatrix ℝ *ᵥ x = μ • x) :
     μ ^ 2 * ∑ v, x v ^ 2 +
         ∑ v, x v ^ 2 * ∑ u ∈ (insert v (G.neighborFinset v))ᶜ, ((G.degree u : ℝ) - 1) ≤
@@ -96,8 +101,8 @@ private theorem sq_mul_sum_sq_add_le {μ : ℝ} {x : V → ℝ} (hx : G.adjMatri
   simp only [mul_add, sum_add_distrib] at hdeg
   linarith
 
-/-- A graph without isolated vertices, with `n` vertices and `m` edges, has largest adjacency
-eigenvalue `θ₁` with `θ₁² ≤ 2m - n + 1`. -/
+/-- A graph without isolated vertices, with $`n` vertices and $`m` edges, has largest adjacency
+eigenvalue $`\theta_1` with $`\theta_1^2 \le 2m - n + 1`. -/
 theorem largestEigenvalue_sq_le_two_mul_card_edgeFinset_sub_card_add_one [Nonempty V]
     (h : ∀ v, 0 < G.degree v) :
     G.largestEigenvalue ^ 2 ≤ 2 * #G.edgeFinset - Fintype.card V + 1 := by
@@ -112,8 +117,8 @@ theorem largestEigenvalue_sq_le_two_mul_card_edgeFinset_sub_card_add_one [Nonemp
     ⟨j, mem_univ j, (sq_nonneg _).lt_of_ne (pow_ne_zero 2 hj).symm⟩
   exact le_of_mul_le_mul_right (by linarith) hS
 
-/-- A connected graph with `n` vertices and `m` edges has largest adjacency eigenvalue `θ₁` with
-`θ₁² ≤ 2m - n + 1`. -/
+/-- A connected graph with $`n` vertices and $`m` edges has largest adjacency eigenvalue $`\theta_1`
+with $`\theta_1^2 \le 2m - n + 1`. -/
 theorem Connected.largestEigenvalue_sq_le_two_mul_card_edgeFinset_sub_card_add_one [Nonempty V]
     (hG : G.Connected) :
     G.largestEigenvalue ^ 2 ≤ 2 * #G.edgeFinset - Fintype.card V + 1 := by
@@ -130,8 +135,8 @@ theorem Connected.largestEigenvalue_sq_le_two_mul_card_edgeFinset_sub_card_add_o
   · exact G.largestEigenvalue_sq_le_two_mul_card_edgeFinset_sub_card_add_one
       fun v ↦ hG.preconnected.degree_pos_of_nontrivial v
 
-/-- If a connected graph has `θ₁² = 2m - n + 1`, each vertex `u` that is not adjacent to some
-other vertex `v` has degree `1`. -/
+/-- If a connected graph has $`\theta_1^2 = 2m - n + 1`, each vertex {lean}`u` that is not adjacent
+to some other vertex {lean}`v` has degree $`1`. -/
 private theorem Connected.degree_eq_one_of_largestEigenvalue_sq_eq [Nonempty V]
     (hG : G.Connected)
     (h : G.largestEigenvalue ^ 2 = 2 * #G.edgeFinset - Fintype.card V + 1) {u v : V}
@@ -153,7 +158,7 @@ private theorem Connected.degree_eq_one_of_largestEigenvalue_sq_eq [Nonempty V]
     (by simp [huv, G.adj_comm v u, hadj])
   exact_mod_cast sub_eq_zero.1 hu
 
-/-- The complete graph on `n ≥ 1` vertices with `m` edges has `θ₁² = 2m - n + 1`. -/
+/-- The complete graph on $`n \ge 1` vertices with $`m` edges has $`\theta_1^2 = 2m - n + 1`. -/
 private theorem largestEigenvalue_sq_eq_of_eq_top [Nonempty V] (h : G = ⊤) :
     G.largestEigenvalue ^ 2 = 2 * #G.edgeFinset - Fintype.card V + 1 := by
   subst h
@@ -163,8 +168,8 @@ private theorem largestEigenvalue_sq_eq_of_eq_top [Nonempty V] (h : G = ⊤) :
   rw [largestEigenvalue_top, hm, Nat.cast_choose_two]
   ring
 
-/-- A graph on `n ≥ 2` vertices with `m` edges that is isomorphic to `K_{1,n-1}` has
-`θ₁² = 2m - n + 1`. -/
+/-- A graph on $`n \ge 2` vertices with $`m` edges that is isomorphic to $`K_{1,n-1}` has
+$`\theta_1^2 = 2m - n + 1`. -/
 private theorem largestEigenvalue_sq_eq_of_iso [Nontrivial V]
     (φ : G ≃g completeBipartiteGraph Unit (Fin (Fintype.card V - 1))) :
     G.largestEigenvalue ^ 2 = 2 * #G.edgeFinset - Fintype.card V + 1 := by
@@ -191,8 +196,8 @@ private theorem card_eq_card_fin_sub_one_add_one (V : Type*) [Fintype V] [Nonemp
     Fintype.card V = Fintype.card (Fin (Fintype.card V - 1)) + 1 := by
   rw [Fintype.card_fin, Nat.sub_add_cancel Fintype.card_pos]
 
-/-- A connected graph with `n` vertices and `m` edges has `θ₁² = 2m - n + 1` if and only if it is
-the star `starGraph c` centred at some vertex `c`, or the complete graph. -/
+/-- A connected graph with $`n` vertices and $`m` edges has $`\theta_1^2 = 2m - n + 1` if and only
+if it is the star {forward_lean}`starGraph c` centred at some vertex $`c`, or the complete graph. -/
 theorem Connected.largestEigenvalue_sq_eq_two_mul_card_edgeFinset_sub_card_add_one_iff
     [Nonempty V] (hG : G.Connected) :
     G.largestEigenvalue ^ 2 = 2 * #G.edgeFinset - Fintype.card V + 1 ↔
@@ -207,9 +212,9 @@ theorem Connected.largestEigenvalue_sq_eq_two_mul_card_edgeFinset_sub_card_add_o
       exact largestEigenvalue_sq_eq_of_iso φ
   · exact largestEigenvalue_sq_eq_of_eq_top htop
 
-/-- **Hong's bound.** A connected graph with `n` vertices and `m` edges has largest adjacency
-eigenvalue `θ₁ ≤ √(2m - n + 1)`. Equality holds if and only if the graph is isomorphic to the
-star `K_{1,n-1}` or is the complete graph. -/
+/-- *Hong's bound.* A connected graph with $`n` vertices and $`m` edges has largest adjacency
+eigenvalue $`\theta_1 \le \sqrt{2m - n + 1}`. Equality holds if and only if the graph is isomorphic
+to the star $`K_{1,n-1}` or is the complete graph. -/
 theorem Connected.largestEigenvalue_le_hong [Nonempty V] (hG : G.Connected) :
     largestEigenvalue G ≤
         √(2 * G.edgeFinset.card - Fintype.card V + 1) ∧

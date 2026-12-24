@@ -9,27 +9,32 @@ public import TauCeti.Combinatorics.Network.Distance
 public import TauCeti.Combinatorics.Network.WeightedDistance.Basic
 
 import TauCeti.Combinatorics.Quiver.Path.Weight
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The weighted distance for unit weights is the hop distance
 
-For capacities `c` on an arrow family `Q`, the positive distance `TauCeti.positiveEDist c s t`
-counts the arrows of a shortest walk from `s` to `t` along arrows of positive capacity. The
-weighted distance `TauCeti.IsDist` of an arrow weight is a relation valued in `WithTop R`. This
-file shows that the two notions agree: give every arrow of the arrow family
-`TauCeti.PositiveHom c` of arrows of positive capacity the weight `1 : ℕ`; then the weight of a
-walk is its number of arrows, and the weighted distance from `s` to `t` exists and is
-`positiveEDist c s t`, with `⊤` exactly when `t` is not positively reachable from `s`.
+For capacities $`c` on an arrow family $`Q`, the positive distance {name}`TauCeti.positiveEDist`
+$`c`, $`s`, $`t` counts the arrows of a shortest walk from $`s` to $`t` along arrows of positive
+capacity. The weighted distance {name}`TauCeti.IsDist` of an arrow weight is a relation valued in
+{forward_lean}`WithTop R`. This file shows that the two notions agree: give every arrow of the arrow
+family $`\operatorname{PositiveHom}(c)` of arrows of positive capacity the weight $`1 : \mathbb{N}`;
+then the weight of a walk is its number of arrows, and the weighted distance from $`s` to $`t`
+exists and is $`\operatorname{positiveEDist}(c, s, t)`, with {lean}`(⊤ : ℕ∞)` exactly when $`t` is
+not positively reachable from $`s`.
 
-So results proved for weighted distances, such as the triangle inequality `TauCeti.IsDist.le_add`
-or the invariant behind Dijkstra's method, apply to the hop distance of a residual network, and
-conversely `positiveEDist` is the canonical value of the weighted distance for unit weights.
+So results proved for weighted distances, such as the triangle inequality
+{name}`TauCeti.IsDist.le_add` or the invariant behind Dijkstra's method, apply to the hop distance
+of a residual network, and conversely {name}`TauCeti.positiveEDist` is the canonical value of the
+weighted distance for unit weights.
 
 ## Main results
 
-* `TauCeti.isDist_positiveEDist`: for the weight constantly `1` on the arrows of positive
-  capacity, `positiveEDist c s t` is the distance from `s` to `t`.
-* `TauCeti.isDist_iff_eq_positiveEDist`: it is the only such distance.
+* {forward}`TauCeti.isDist_positiveEDist`: for the weight constantly $`1` on the arrows of positive
+  capacity, $`\operatorname{positiveEDist}(c, s, t)` is the distance from $`s` to $`t`.
+* {forward}`TauCeti.isDist_iff_eq_positiveEDist`: it is the only such distance.
 -/
 
 public section
@@ -39,10 +44,10 @@ namespace TauCeti
 variable {V : Type*} {Q : V → V → Type*} {K : Type*} [Zero K] [LT K] {c : Assignment Q K}
   {s t : V}
 
-/-- For the weight constantly `1 : ℕ` on the arrows of positive capacity for `c`, the positive
-distance `positiveEDist c s t` is the distance from `s` to `t`: it is the least number of arrows
-of a walk from `s` to `t` along arrows of positive capacity, and `⊤` when there is no such
-walk. -/
+/-- For the weight constantly $`1 : \mathbb{N}` on the arrows of positive capacity for {lean}`c`,
+the positive distance {lean}`positiveEDist c s t` is the distance from {lean}`s` to {lean}`t`: it is
+the least number of arrows of a walk from {lean}`s` to {lean}`t` along arrows of positive capacity,
+and {lean}`(⊤ : ℕ∞)` when there is no such walk. -/
 theorem isDist_positiveEDist (c : Assignment Q K) (s t : V) :
     IsDist (Q := PositiveHom c) (fun _ _ _ ↦ (1 : ℕ)) s t (positiveEDist c s t) := by
   have hweight (q : ArrowWalk (PositiveHom c) s t) :
@@ -69,8 +74,9 @@ theorem isDist_positiveEDist (c : Assignment Q K) (s t : V) :
   · rw [positiveEDist_eq_top_iff.2 h]
     exact isDist_top_iff.2 (not_nonempty_iff.1 (positiveReachable_iff_nonempty_arrowWalk.not.1 h))
 
-/-- For the weight constantly `1 : ℕ` on the arrows of positive capacity for `c`, a value is the
-distance from `s` to `t` exactly when it is the positive distance `positiveEDist c s t`. -/
+/-- For the weight constantly $`1 : \mathbb{N}` on the arrows of positive capacity for {lean}`c`, a
+value is the distance from {lean}`s` to {lean}`t` exactly when it is the positive distance
+{lean}`positiveEDist c s t`. -/
 @[simp]
 theorem isDist_iff_eq_positiveEDist {x : ℕ∞} :
     IsDist (Q := PositiveHom c) (fun _ _ _ ↦ (1 : ℕ)) s t x ↔ x = positiveEDist c s t :=

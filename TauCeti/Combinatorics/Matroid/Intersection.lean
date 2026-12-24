@@ -10,44 +10,51 @@ public import Mathlib.Combinatorics.Matroid.Rank.ENat
 public import Mathlib.Data.Set.Finite.Lemmas
 
 import TauCeti.Combinatorics.Matroid.Minor.Rank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The matroid intersection theorem
 
-For two matroids `M₁` and `M₂` on one type, a set `I` independent in both has at most
-`M₁.eRk A + M₂.eRk Aᶜ` elements, for every set `A`: the part of `I` inside `A` is independent in
-`M₁` and the part outside `A` is independent in `M₂`. Edmonds' matroid intersection theorem says
-that this bound is attained when `M₁` has finite ground set: some common independent set `I` and
-some set `A` satisfy `I.encard = M₁.eRk A + M₂.eRk Aᶜ`. So the greatest number of elements of a
-common independent set is the least value of `M₁.eRk A + M₂.eRk Aᶜ`.
+For two matroids $`M_1` and $`M_2` on one type, a set $`I` independent in both has at most
+$`\operatorname{eRk}_{M_1}(A) + \operatorname{eRk}_{M_2}(A^\complement)` elements, for every set
+$`A`: the part of $`I` inside $`A` is independent in $`M_1` and the part outside $`A` is independent
+in $`M_2`. Edmonds' matroid intersection theorem says that this bound is attained when $`M_1` has
+finite ground set: some common independent set $`I` and some set $`A` satisfy
+$`\operatorname{encard}(I) = \operatorname{eRk}_{M_1}(A) + \operatorname{eRk}_{M_2}(A^\complement)`.
+So the greatest number of elements of a common independent set is the least value of
+$`\operatorname{eRk}_{M_1}(A) + \operatorname{eRk}_{M_2}(A^\complement)`.
 
-No assumption is made on the ground set of `M₂`, and the complement is taken in the whole type.
+No assumption is made on the ground set of $`M_2`, and the complement is taken in the whole type.
 The intersection theorem is the min-max theorem from which the matroid union theorem and Rado's
 theorem on independent transversals are derived.
 
-The proof restricts `M₂` to the ground set of `M₁` and inducts on the number of elements of the
-common ground set. If no element is a nonloop of both matroids, the loops of the first matroid
-give the value `0`. Otherwise, for a common nonloop `e`, either deleting `e` from both matroids
-or contracting `e` in both keeps the lower bound on the sum of ranks (lowered by one for the
+The proof restricts $`M_2` to the ground set of $`M_1` and inducts on the number of elements of the
+common ground set. If no element is a nonloop of both matroids, the loops of the first matroid give
+the value $`0`. Otherwise, for a common nonloop $`e`, either deleting $`e` from both matroids or
+contracting $`e` in both keeps the lower bound on the sum of ranks (lowered by one for the
 contraction); if neither did, submodularity of the two rank functions would give a contradiction.
 For this the rank of a set in a contraction is used:
-`(M ／ C).eRk X + M.eRk C = M.eRk (X ∪ C)` (`Matroid.eRk_contract_add_eRk`).
+$`\operatorname{eRk}_{M / C}(X) + \operatorname{eRk}_M(C) = \operatorname{eRk}_M(X \cup C)`
+({name}`Matroid.eRk_contract_add_eRk`).
 
 ## Main declarations
 
-* `Matroid.Indep.encard_le_eRk_add_eRk_compl`, `Matroid.Indep.encard_le_eRk_add_eRk_sdiff`:
-  weak duality for matroid intersection.
-* `Matroid.exists_indep_encard_eq_eRk_add_eRk_compl`: Edmonds' matroid intersection theorem.
-* `Matroid.exists_indep_encard_eq_eRk_add_eRk_sdiff`,
-  `Matroid.exists_indep_encard_eq_eRk_sdiff_add_eRk`: the same theorem with `A` inside the
-  finite ground set `E` and `E \ A` in place of the complement.
+* {forward}`Matroid.Indep.encard_le_eRk_add_eRk_compl`,
+  {forward}`Matroid.Indep.encard_le_eRk_add_eRk_sdiff`: weak duality for matroid intersection.
+* {forward}`Matroid.exists_indep_encard_eq_eRk_add_eRk_compl`: Edmonds' matroid intersection
+  theorem.
+* {forward}`Matroid.exists_indep_encard_eq_eRk_add_eRk_sdiff`,
+  {forward}`Matroid.exists_indep_encard_eq_eRk_sdiff_add_eRk`: the same theorem with $`A` inside the
+  finite ground set $`E` and {forward_lean (ns := Matroid.Indep)}`E \ A` in place of the complement.
 
 ## References
 
-* J. Edmonds, *Submodular functions, matroids, and certain polyhedra*, in Combinatorial
+* J. Edmonds, _Submodular functions, matroids, and certain polyhedra_, in Combinatorial
   Structures and their Applications (1970), 69–87.
-* A. Schrijver, *A Course in Combinatorial Optimization*, Theorem 10.9.
-* M. X. Goemans, *Lecture notes on matroid intersection*, Theorem 5.1.
+* A. Schrijver, _A Course in Combinatorial Optimization_, Theorem 10.9.
+* M. X. Goemans, _Lecture notes on matroid intersection_, Theorem 5.1.
 -/
 
 public section
@@ -58,23 +65,23 @@ namespace Matroid
 
 variable {α : Type*} {M M₁ M₂ : Matroid α} {I : Set α} {e : α}
 
-/-- **Weak duality for matroid intersection**, relative to a set `E`. A set `I ⊆ E` independent
-in two matroids `M₁` and `M₂` has at most `M₁.eRk A + M₂.eRk (E \ A)` elements, for every set
-`A`. -/
+/-- *Weak duality for matroid intersection*, relative to a set {name}`E`. A set $`I \subseteq E`
+independent in two matroids {lean}`M₁` and {lean}`M₂` has at most {lean}`M₁.eRk A + M₂.eRk (E \ A)`
+elements, for every set {lean}`A`. -/
 theorem Indep.encard_le_eRk_add_eRk_sdiff {E : Set α} (h₁ : M₁.Indep I) (h₂ : M₂.Indep I)
     (hIE : I ⊆ E) (A : Set α) : I.encard ≤ M₁.eRk A + M₂.eRk (E \ A) := by
   rw [← encard_sdiff_add_encard_inter I A, add_comm]
   exact add_le_add ((h₁.subset inter_subset_left).encard_le_eRk_of_subset inter_subset_right)
     ((h₂.subset sdiff_subset).encard_le_eRk_of_subset (sdiff_subset_sdiff_left hIE))
 
-/-- **Weak duality for matroid intersection.** A set independent in two matroids `M₁` and `M₂`
-has at most `M₁.eRk A + M₂.eRk Aᶜ` elements, for every set `A`. -/
+/-- *Weak duality for matroid intersection.* A set independent in two matroids {lean}`M₁` and
+{lean}`M₂` has at most {lean}`M₁.eRk A + M₂.eRk Aᶜ` elements, for every set {lean}`A`. -/
 theorem Indep.encard_le_eRk_add_eRk_compl (h₁ : M₁.Indep I) (h₂ : M₂.Indep I) (A : Set α) :
     I.encard ≤ M₁.eRk A + M₂.eRk Aᶜ := by
   simpa only [compl_eq_univ_sdiff] using h₁.encard_le_eRk_add_eRk_sdiff h₂ (subset_univ I) A
 
-/-- If the sum of ranks `N₁.eRk A + N₂.eRk (E \ A)` is positive for every `A ⊆ E`, some element
-is a nonloop of both matroids. -/
+/-- If the sum of ranks $`\operatorname{eRk}_{N_1}(A) + \operatorname{eRk}_{N_2}(E \setminus A)` is
+positive for every $`A \subseteq E`, some element is a nonloop of both matroids. -/
 private theorem exists_isNonloop_isNonloop {N₁ N₂ : Matroid α} (hE : N₁.E = N₂.E) {k : ℕ}
     (hk : ∀ A ⊆ N₁.E, ((k + 1 : ℕ) : ℕ∞) ≤ N₁.eRk A + N₂.eRk (N₁.E \ A)) :
     ∃ e, N₁.IsNonloop e ∧ N₂.IsNonloop e := by
@@ -88,10 +95,11 @@ private theorem exists_isNonloop_isNonloop {N₁ N₂ : Matroid α} (hE : N₁.E
   rw [eRk_loops, h₂] at this
   simp at this
 
-/-- Let `e` be a nonloop of two matroids with the same finite ground set `E`, and let
-`k + 1 ≤ N₁.eRk A + N₂.eRk (E \ A)` for every `A ⊆ E`. Then this bound also holds for every
-`A ⊆ E \ {e}` with `E \ {e}` in place of `E`, or the bound `k` holds for the contractions
-`N₁ ／ {e}` and `N₂ ／ {e}`, whose ground set is `E \ {e}`. -/
+/-- Let {lean}`e` be a nonloop of two matroids with the same finite ground set {name}`E`, and let
+$`k + 1 \le \operatorname{eRk}_{N_1}(A) + \operatorname{eRk}_{N_2}(E \setminus A)` for every
+$`A \subseteq E`. Then this bound also holds for every $`A \subseteq E \setminus \{e\}` with
+$`E \setminus \{e\}` in place of {name}`E`, or the bound {lean}`k` holds for the contractions
+{lean}`N₁ ／ {e}` and {lean}`N₂ ／ {e}`, whose ground set is $`E \setminus \{e\}`. -/
 private theorem forall_delete_or_forall_contract {N₁ N₂ : Matroid α} (hE : N₁.E = N₂.E)
     (hfin : N₁.E.Finite) (he₁ : N₁.IsNonloop e) (he₂ : N₂.IsNonloop e) {k : ℕ}
     (hk : ∀ A ⊆ N₁.E, ((k + 1 : ℕ) : ℕ∞) ≤ N₁.eRk A + N₂.eRk (N₁.E \ A)) :
@@ -131,9 +139,9 @@ private theorem forall_delete_or_forall_contract {N₁ N₂ : Matroid α} (hE : 
   norm_cast at *
   omega
 
-/-- The intersection theorem for two matroids with the same finite ground set `E` of `n`
-elements: if `k ≤ N₁.eRk A + N₂.eRk (E \ A)` for every `A ⊆ E`, some set independent in both
-matroids has at least `k` elements. -/
+/-- The intersection theorem for two matroids with the same finite ground set {name}`E` of {lean}`n`
+elements: if $`k \le \operatorname{eRk}_{N_1}(A) + \operatorname{eRk}_{N_2}(E \setminus A)` for
+every $`A \subseteq E`, some set independent in both matroids has at least {lean}`k` elements. -/
 private theorem exists_indep_le_encard (n : ℕ) :
     ∀ {N₁ N₂ : Matroid α}, N₁.E = N₂.E → N₁.E.Finite → N₁.E.ncard = n → ∀ k : ℕ,
       (∀ A ⊆ N₁.E, (k : ℕ∞) ≤ N₁.eRk A + N₂.eRk (N₁.E \ A)) →
@@ -166,9 +174,11 @@ private theorem exists_indep_le_encard (n : ℕ) :
     rw [encard_insert_of_notMem heI, Nat.cast_succ]
     gcongr
 
-/-- **Edmonds' matroid intersection theorem**, in the form over the ground set `E` of `M₁`. For
-matroids `M₁` and `M₂` on one type, where `M₁` has finite ground set `E`, there are a set `I`
-independent in both and a set `A ⊆ E` with `I.encard = M₁.eRk A + M₂.eRk (E \ A)`. -/
+/-- *Edmonds' matroid intersection theorem*, in the form over the ground set {name}`E` of
+{lean}`M₁`. For matroids {lean}`M₁` and {lean}`M₂` on one type, where {lean}`M₁` has finite ground
+set {name}`E`, there are a set $`I` independent in both and a set $`A \subseteq E` with
+$`\operatorname{encard}(I) = \operatorname{eRk}_{M_1}(A) + \operatorname{eRk}_{M_2}(E \setminus A)`.
+-/
 theorem exists_indep_encard_eq_eRk_add_eRk_sdiff (M₁ M₂ : Matroid α) [M₁.Finite] :
     ∃ I A, A ⊆ M₁.E ∧ M₁.Indep I ∧ M₂.Indep I ∧ I.encard = M₁.eRk A + M₂.eRk (M₁.E \ A) := by
   set E := M₁.E
@@ -187,18 +197,21 @@ theorem exists_indep_encard_eq_eRk_add_eRk_sdiff (M₁ M₂ : Matroid α) [M₁.
   · exact hI₁.encard_le_eRk_add_eRk_sdiff hI₂ hI₁.subset_ground A
   rwa [← restrict_eRk_eq M₂ (sdiff_subset : E \ A ⊆ E), ← hk]
 
-/-- **Edmonds' matroid intersection theorem**, in the form over the ground set `E` of `M₂`. For
-matroids `M₁` and `M₂` on one type, where `M₂` has finite ground set `E`, there are a set `I`
-independent in both and a set `A ⊆ E` with `I.encard = M₁.eRk (E \ A) + M₂.eRk A`. -/
+/-- *Edmonds' matroid intersection theorem*, in the form over the ground set {name}`E` of
+{lean}`M₂`. For matroids {lean}`M₁` and {lean}`M₂` on one type, where {lean}`M₂` has finite ground
+set {name}`E`, there are a set $`I` independent in both and a set $`A \subseteq E` with
+$`\operatorname{encard}(I) = \operatorname{eRk}_{M_1}(E \setminus A) + \operatorname{eRk}_{M_2}(A)`.
+-/
 theorem exists_indep_encard_eq_eRk_sdiff_add_eRk (M₁ M₂ : Matroid α) [M₂.Finite] :
     ∃ I A, A ⊆ M₂.E ∧ M₁.Indep I ∧ M₂.Indep I ∧ I.encard = M₁.eRk (M₂.E \ A) + M₂.eRk A := by
   obtain ⟨I, A, hA, hI₂, hI₁, hI⟩ := exists_indep_encard_eq_eRk_add_eRk_sdiff M₂ M₁
   exact ⟨I, A, hA, hI₁, hI₂, hI.trans (add_comm _ _)⟩
 
-/-- **Edmonds' matroid intersection theorem.** For matroids `M₁` and `M₂` on one type, where `M₁`
-has finite ground set, there are a set `I` independent in both and a set `A` with
-`I.encard = M₁.eRk A + M₂.eRk Aᶜ`. By `Matroid.Indep.encard_le_eRk_add_eRk_compl`, `I` is then a
-largest common independent set and `A` minimizes `M₁.eRk A + M₂.eRk Aᶜ`. -/
+/-- *Edmonds' matroid intersection theorem.* For matroids {lean}`M₁` and {lean}`M₂` on one type,
+where {lean}`M₁` has finite ground set, there are a set $`I` independent in both and a set $`A` with
+$`\operatorname{encard}(I) = \operatorname{eRk}_{M_1}(A) + \operatorname{eRk}_{M_2}(A^\complement)`.
+By {name}`Matroid.Indep.encard_le_eRk_add_eRk_compl`, $`I` is then a largest common independent set
+and $`A` minimizes $`\operatorname{eRk}_{M_1}(A) + \operatorname{eRk}_{M_2}(A^\complement)`. -/
 theorem exists_indep_encard_eq_eRk_add_eRk_compl (M₁ M₂ : Matroid α) [M₁.Finite] :
     ∃ I A, M₁.Indep I ∧ M₂.Indep I ∧ I.encard = M₁.eRk A + M₂.eRk Aᶜ := by
   obtain ⟨I, A, -, hI₁, hI₂, hI⟩ := exists_indep_encard_eq_eRk_add_eRk_sdiff M₁ M₂

@@ -7,16 +7,18 @@ module
 
 public import TauCeti.Combinatorics.SimpleGraph.Connectivity.Preservation
 
+set_option doc.verso true
+
 /-!
 # Connectivity in the presence of a universal vertex
 
 Adjoining a universal vertex to a nonempty graph raises vertex connectivity by one. In threshold
-form, a graph with universal vertex `x` is `(k + 1)`-vertex-connected if and only if deleting
-`x` leaves a `k`-vertex-connected graph. The statement includes infinite graphs and thresholds.
+form, a graph with universal vertex $`x` is $`(k + 1)`-vertex-connected if and only if deleting
+$`x` leaves a $`k`-vertex-connected graph. The statement includes infinite graphs and thresholds.
 
 This is the connectivity ingredient in passing from sufficient conditions for Hamilton cycles
 to sufficient conditions for Hamilton paths by adjoining a universal vertex; see Diestel,
-*Graph Theory*, Section 10.1.
+_Graph Theory_, Section 10.1.
 -/
 
 public section
@@ -27,8 +29,8 @@ open Set.Notation
 
 variable {V : Type*} {G : SimpleGraph V} {x : V} {k : ℕ∞}
 
-/-- A graph with a universal vertex is `(k + 1)`-vertex-connected exactly when deleting that
-vertex leaves a `k`-vertex-connected graph. No finiteness assumption is required. -/
+/-- A graph with a universal vertex is $`(k + 1)`-vertex-connected exactly when deleting that
+vertex leaves a {lean}`k`-vertex-connected graph. No finiteness assumption is required. -/
 theorem IsUniversal.isVertexConnected_iff (hx : G.IsUniversal x) :
     G.IsVertexConnected (k + 1) ↔ (G.induce {x}ᶜ).IsVertexConnected k := by
   constructor

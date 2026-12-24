@@ -8,12 +8,15 @@ module
 public import Mathlib.Data.Set.Card
 public import TauCeti.Combinatorics.Network.Connectivity.Basic
 public import TauCeti.Combinatorics.Network.InducedWalk
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Directed vertex connectivity after deleting vertices
 
-Using the induced-family walk API, this file proves that deleting `m` vertices from an
-`(m + k)`-vertex-strong family leaves a `k`-vertex-strong family.
+Using the induced-family walk API, this file proves that deleting $`m` vertices from an
+$`(m + k)`-vertex-strong family leaves a $`k`-vertex-strong family.
 
 The result is the directed analogue of preservation of vertex connectivity under vertex deletion.
 It does not require finiteness of the ambient vertex type or arrow types; only the deleted set is
@@ -21,16 +24,16 @@ finite.
 
 ## Main results
 
-* `TauCeti.IsVertexStrong.inducedHom_compl`: deleting a finite set of `m` vertices from an
-  `(m + k)`-vertex-strong family leaves a `k`-vertex-strong family.
-* `TauCeti.IsVertexStrong.inducedHom_compl_of_card_le`: deleting at most `k` vertices from a
-  `k`-vertex-strong family preserves the remaining threshold.
-* `TauCeti.vertexStrongConnectivity_le_inducedHom_compl_add_card`: the corresponding numerical
-  connectivity bound.
+* {forward}`TauCeti.IsVertexStrong.inducedHom_compl`: deleting a finite set of $`m` vertices from an
+  $`(m + k)`-vertex-strong family leaves a $`k`-vertex-strong family.
+* {forward}`TauCeti.IsVertexStrong.inducedHom_compl_of_card_le`: deleting at most $`k` vertices from
+  a $`k`-vertex-strong family preserves the remaining threshold.
+* {forward}`TauCeti.vertexStrongConnectivity_le_inducedHom_compl_add_card`: the corresponding
+  numerical connectivity bound.
 
 ## References
 
-* J. Bang-Jensen, G. Gutin, *Digraphs: Theory, Algorithms and Applications*, 2nd ed., Springer,
+* J. Bang-Jensen, G. Gutin, _Digraphs: Theory, Algorithms and Applications_, 2nd ed., Springer,
   2009, Section 5.1.
 -/
 
@@ -48,8 +51,8 @@ open Finset
 
 variable {k : ℕ}
 
-/-- Deleting a finite set `X` of vertices from an `(#X + k)`-vertex-strong arrow family leaves a
-`k`-vertex-strong induced arrow family on the complement. -/
+/-- Deleting a finite set {lean}`X` of vertices from an {lean}`(#X + k)`-vertex-strong arrow family
+leaves a {lean}`k`-vertex-strong induced arrow family on the complement. -/
 theorem IsVertexStrong.inducedHom_compl {X : Finset V}
     (h : IsVertexStrong Q (#X + k)) :
     IsVertexStrong (((X : Set V)ᶜ).inducedHom Q) k := by
@@ -83,8 +86,8 @@ theorem IsVertexStrong.inducedHom_compl {X : Finset V}
     have hr := h.2 Z hZ hsZ htZ
     exact hr.mono fun x hx ↦ by simpa [Z] using hx
 
-/-- Deleting at most `k` vertices from a `k`-vertex-strong arrow family leaves a
-`(k - #X)`-vertex-strong family. -/
+/-- Deleting at most {lean}`k` vertices from a {lean}`k`-vertex-strong arrow family leaves a
+{lean}`(k - #X)`-vertex-strong family. -/
 theorem IsVertexStrong.inducedHom_compl_of_card_le {X : Finset V}
     (h : IsVertexStrong Q k) (hX : #X ≤ k) :
     IsVertexStrong (((X : Set V)ᶜ).inducedHom Q) (k - #X) := by

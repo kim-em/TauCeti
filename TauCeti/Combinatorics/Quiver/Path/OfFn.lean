@@ -8,6 +8,8 @@ module
 public import Mathlib.Combinatorics.Quiver.Path.Vertices
 import Mathlib.Data.List.OfFn
 
+set_option doc.verso true
+
 /-!
 # Quiver paths from finite vertex sequences
 
@@ -52,7 +54,7 @@ theorem vertices_ofFn {n : ℕ} (v : Fin (n + 1) → V) (e : ∀ i : Fin n, v i.
       (v (Fin.last (n + 1))) = List.ofFn v
     rw [ih, List.ofFn_succ' v]
 
-/-- The path assembled from `n` consecutive arrows has length `n`. -/
+/-- The path assembled from {lean}`n` consecutive arrows has length {lean}`n`. -/
 @[simp]
 theorem length_ofFn {n : ℕ} (v : Fin (n + 1) → V) (e : ∀ i : Fin n, v i.castSucc ⟶ v i.succ) :
     (ofFn v e).length = n := by

@@ -9,28 +9,32 @@ public import Mathlib.Combinatorics.SimpleGraph.Girth
 import Mathlib.Combinatorics.Enumerative.DoubleCounting
 import TauCeti.Combinatorics.SimpleGraph.Girth
 import TauCeti.Combinatorics.SimpleGraph.Metric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The bipartite Moore bound
 
-The bipartite Moore number `2 ∑_(i < m) (k - 1)^i` is the number of vertices within distance
-`m - 1` of an edge in the `k`-regular tree. A nonempty graph with all degrees at least `k ≥ 1`
-and extended girth at least `2t` has at least that many vertices for `m = t`
-[Biggs, *Algebraic Graph Theory*, 2nd ed., Proposition 23.1 (2), p. 180, which states it for
-`k`-regular graphs of girth `2t`].
+The bipartite Moore number $`2 \sum_{i < m} (k - 1)^i` is the number of vertices within distance
+$`m - 1` of an edge in the $`k`-regular tree. A nonempty graph with all degrees at least $`k \ge 1`
+and extended girth at least $`2t` has at least that many vertices for $`m = t`
+\[Biggs, _Algebraic Graph Theory_, 2nd ed., Proposition 23.1 (2), p. 180, which states it for
+$`k`-regular graphs of girth $`2t`\].
 
-The proof fixes an edge `xy` and, for `i < t`, the set of vertices at distance `i` from `x` and
-`i + 1` from `y`, and the symmetric set. These `2t` sets are disjoint, and for `i + 1 < t` each
-vertex of the `i`-th set has at least `k - 1` neighbours in the `(i + 1)`-th set, each of which
-has only one neighbour in the `i`-th set.
+The proof fixes an edge $`xy` and, for $`i < t`, the set of vertices at distance $`i` from $`x` and
+$`i + 1` from $`y`, and the symmetric set. These $`2t` sets are disjoint, and for $`i + 1 < t` each
+vertex of the $`i`-th set has at least $`k - 1` neighbours in the $`(i + 1)`-th set, each of which
+has only one neighbour in the $`i`-th set.
 
 ## Main definitions
 
-* `TauCeti.bipartiteMooreBound k m`: the bipartite Moore number `2 ∑_(i < m) (k - 1)^i`.
+* {forward_lean}`TauCeti.bipartiteMooreBound k m`: the bipartite Moore number
+  $`2 \sum_{i < m} (k - 1)^i`.
 
 ## Main results
 
-* `SimpleGraph.bipartiteMooreBound_le_card`: the bipartite Moore bound.
+* {forward}`SimpleGraph.bipartiteMooreBound_le_card`: the bipartite Moore bound.
 -/
 
 public section
@@ -39,24 +43,25 @@ open Finset
 
 namespace TauCeti
 
-/-- The bipartite Moore number `2 ∑_(i < m) (k - 1)^i`, with natural-number subtraction. -/
+/-- The bipartite Moore number $`2 \sum_{i < m} (k - 1)^i`, with natural-number subtraction. -/
 def bipartiteMooreBound (k m : ℕ) : ℕ := 2 * ∑ i ∈ range m, (k - 1) ^ i
 
 /-- The defining sum of the bipartite Moore number. -/
 theorem bipartiteMooreBound_def (k m : ℕ) :
     bipartiteMooreBound k m = 2 * ∑ i ∈ range m, (k - 1) ^ i := (rfl)
 
-/-- The bipartite Moore number `bipartiteMooreBound k 0` is `0`. -/
+/-- The bipartite Moore number {lean}`bipartiteMooreBound k 0` is $`0`. -/
 @[simp]
 theorem bipartiteMooreBound_zero (k : ℕ) : bipartiteMooreBound k 0 = 0 := by
   simp [bipartiteMooreBound_def]
 
-/-- The recursion `bipartiteMooreBound k (m + 1) = bipartiteMooreBound k m + 2 (k - 1)^m`. -/
+/-- The recursion {lean}`bipartiteMooreBound k (m + 1) = bipartiteMooreBound k m + 2 * (k - 1) ^ m`.
+-/
 theorem bipartiteMooreBound_succ (k m : ℕ) :
     bipartiteMooreBound k (m + 1) = bipartiteMooreBound k m + 2 * (k - 1) ^ m := by
   simp [bipartiteMooreBound_def, sum_range_succ, mul_add]
 
-/-- The bipartite Moore number `bipartiteMooreBound k 1` is `2`, the two ends of an edge. -/
+/-- The bipartite Moore number {lean}`bipartiteMooreBound k 1` is $`2`, the two ends of an edge. -/
 @[simp]
 theorem bipartiteMooreBound_one (k : ℕ) : bipartiteMooreBound k 1 = 2 := by
   simp [bipartiteMooreBound_succ]
@@ -69,9 +74,9 @@ open TauCeti
 
 variable {V : Type*} {G : SimpleGraph V} {x y : V}
 
-/-- Below half the girth, a neighbour `w` of a vertex `v` at distance `i` from `x` and `i + 1`
-from the neighbour `y` of `x` is one step further from both, or is `y`, or is one step closer to
-`x`. -/
+/-- Below half the girth, a neighbour {lean}`w` of a vertex {lean}`v` at distance {lean}`i` from
+{lean}`x` and $`i + 1` from the neighbour {lean}`y` of {lean}`x` is one step further from both, or
+is {lean}`y`, or is one step closer to {lean}`x`. -/
 private lemma adj_layer_cases {v w : V} {i : ℕ} (hxy : G.Adj x y) (hv : G.dist x v = i)
     (hyv : G.dist y v = i + 1) (hvw : G.Adj v w) (hg : (2 * i + 4 : ℕ∞) ≤ G.egirth) :
     (G.dist x w = i + 1 ∧ G.dist y w = i + 2) ∨ w = y ∨ G.dist x w + 1 = i := by
@@ -100,8 +105,9 @@ private lemma adj_layer_cases {v w : V} {i : ℕ} (hxy : G.Adj x y) (hv : G.dist
 
 variable [G.LocallyFinite] {k : ℕ}
 
-/-- Below half the girth, a vertex at distance `i` from `x` and `i + 1` from the neighbour `y` of
-`x` has at least `k - 1` neighbours at distance `i + 1` from `x` and `i + 2` from `y`. -/
+/-- Below half the girth, a vertex at distance {lean}`i` from {lean}`x` and $`i + 1` from the
+neighbour {lean}`y` of {lean}`x` has at least $`k - 1` neighbours at distance $`i + 1` from
+{lean}`x` and $`i + 2` from {lean}`y`. -/
 private lemma le_card_adj_layer {v : V} (hdeg : k ≤ G.degree v) {i : ℕ} (hxy : G.Adj x y)
     (hv : G.dist x v = i) (hyv : G.dist y v = i + 1) (hg : (2 * i + 4 : ℕ∞) ≤ G.egirth) :
     k - 1 ≤ #({w ∈ G.neighborFinset v | G.dist x w = i + 1 ∧ G.dist y w = i + 2}) := by
@@ -125,8 +131,8 @@ private lemma le_card_adj_layer {v : V} (hdeg : k ≤ G.degree v) {i : ℕ} (hxy
 
 variable [Fintype V]
 
-/-- Below half the girth, there are at least `(k - 1)^i` vertices at distance `i` from `x` and
-`i + 1` from the neighbour `y` of `x`. -/
+/-- Below half the girth, there are at least $`(k - 1)^i` vertices at distance {lean}`i` from
+{lean}`x` and $`i + 1` from the neighbour {lean}`y` of {lean}`x`. -/
 private lemma pow_le_card_layer (hdeg : ∀ v, k ≤ G.degree v) (hxy : G.Adj x y) :
     ∀ i : ℕ, (2 * i + 2 : ℕ∞) ≤ G.egirth →
       (k - 1) ^ i ≤ #({v | G.dist x v = i ∧ G.dist y v = i + 1} : Finset V)
@@ -155,8 +161,8 @@ private lemma pow_le_card_layer (hdeg : ∀ v, k ≤ G.degree v) (hxy : G.Adj x 
     rw [pow_succ]
     exact (Nat.mul_le_mul_right _ ih).trans key
 
-/-- **The bipartite Moore bound.** A nonempty graph with all degrees at least `k ≥ 1` and
-extended girth at least `2t` has at least `2 ∑_(i < t) (k - 1)^i` vertices. -/
+/-- *The bipartite Moore bound.* A nonempty graph with all degrees at least $`k \ge 1` and
+extended girth at least $`2t` has at least $`2 \sum_{i < t} (k - 1)^i` vertices. -/
 theorem bipartiteMooreBound_le_card [Nonempty V] {t : ℕ} (hk : 1 ≤ k)
     (hdeg : ∀ v, k ≤ G.degree v) (hg : ((2 * t : ℕ) : ℕ∞) ≤ G.egirth) :
     bipartiteMooreBound k t ≤ Fintype.card V := by

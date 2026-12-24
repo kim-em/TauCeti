@@ -9,46 +9,55 @@ public import TauCeti.Combinatorics.Network.MinimumCut.Basic
 public import TauCeti.Combinatorics.SimpleGraph.Connectivity.EdgeSide
 public import TauCeti.Combinatorics.SimpleGraph.Walk.MinimumWeight
 import TauCeti.Combinatorics.SimpleGraph.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Flow-equivalent trees and cut trees
 
-Let `f` be a set function on a finite vertex type, with minimum cut values
-`λ(s, t) = pairMinimumValue f s t`. A tree `T` on the same vertex type with edge weights `w` is
-**flow-equivalent** for `f` when, for any two distinct vertices, `λ(s, t)` is the minimum weight on
-the tree path from `s` to `t`. It is a **cut tree** (a Gomory–Hu tree) when moreover, for every
-tree edge `s(u, v)`, the side of `u` left by deleting that edge is a minimum `u`–`v` cut.
+Let $`f` be a set function on a finite vertex type, with minimum cut values $`\lambda(s, t) =`
+{forward_lean (ns := TauCeti.TerminalCut)}`pairMinimumValue f s t`. A tree $`T` on the same vertex
+type with edge weights $`w` is *flow-equivalent* for $`f` when, for any two distinct vertices,
+$`\lambda(s, t)` is the minimum weight on the tree path from $`s` to $`t`. It is a *cut tree* (a
+Gomory–Hu tree) when moreover, for every tree edge $`s(u, v)`, the side of $`u` left by deleting
+that edge is a minimum $`u`–$`v` cut.
 
 This file develops what these properties give, independently of how such a tree is constructed:
 
-* `IsFlowEquivalentTree.reachable_deleteEdges_iff`: the threshold partition. Deleting the tree
-  edges of weight below `k` leaves `s` and `t` connected exactly when `s = t` or `k ≤ λ(s, t)`.
-* `IsFlowEquivalentTree.pairMinimumValue_comm`: a flow-equivalent tree makes the minimum cut
-  value symmetric.
-* `IsCutTree.isMinimum_edgeSide_of_mem_edges`: the query theorem. A minimum-weight edge on the tree
-  path from `s` to `t` yields a minimum `s`–`t` cut by deleting that edge.
-* `IsCutTree.apply_edgeSide_le`: deleting a tree edge of minimum weight gives a side that
-  minimizes `f` among all sets separating two vertices, with value that minimum weight.
-* `IsFlowEquivalentTree.card_image_pairMinimumValue_le`: the minimum cut values between distinct
-  vertices take at most `|V| - 1` distinct values, since each is a tree-edge weight.
-* `IsFlowEquivalentTree.minEdgeWeight_eq_pairMinimumValue`: the minimum edge weight on every
-  nontrivial tree path is its pair minimum-cut value.
-* `IsFlowEquivalentTree.exists_edge_iInf_pairMinimumValue_eq_weight`: after applying an order
-  homomorphism into a complete lattice, the least pair minimum value over distinct vertices is a
-  minimum tree-edge weight, provided the tree has at least two vertices.
-* `IsCutTree.of_isMinimum_edgeSide`: a tree whose edges all leave minimum cuts between their ends
-  is a cut tree for the weights given by those minimum cut values.
+* {forward (full := TauCeti.TerminalCut.IsFlowEquivalentTree.reachable_deleteEdges_iff)}`IsFlowEquivalentTree.reachable_deleteEdges_iff`:
+  the threshold partition. Deleting the tree edges of weight below $`k` leaves $`s` and $`t`
+  connected exactly when $`s = t` or $`k \le \lambda(s, t)`.
+* {forward (full := TauCeti.TerminalCut.IsFlowEquivalentTree.pairMinimumValue_comm)}`IsFlowEquivalentTree.pairMinimumValue_comm`:
+  a flow-equivalent tree makes the minimum cut value symmetric.
+* {forward (full := TauCeti.TerminalCut.IsCutTree.isMinimum_edgeSide_of_mem_edges)}`IsCutTree.isMinimum_edgeSide_of_mem_edges`:
+  the query theorem. A minimum-weight edge on the tree path from $`s` to $`t` yields a minimum
+  $`s`–$`t` cut by deleting that edge.
+* {forward (full := TauCeti.TerminalCut.IsCutTree.apply_edgeSide_le)}`IsCutTree.apply_edgeSide_le`:
+  deleting a tree edge of minimum weight gives a side that minimizes $`f` among all sets separating
+  two vertices, with value that minimum weight.
+* {forward (full := TauCeti.TerminalCut.IsFlowEquivalentTree.card_image_pairMinimumValue_le)}`IsFlowEquivalentTree.card_image_pairMinimumValue_le`:
+  the minimum cut values between distinct vertices take at most $`|V| - 1` distinct values, since
+  each is a tree-edge weight.
+* {forward (full := TauCeti.TerminalCut.IsFlowEquivalentTree.minEdgeWeight_eq_pairMinimumValue)}`IsFlowEquivalentTree.minEdgeWeight_eq_pairMinimumValue`:
+  the minimum edge weight on every nontrivial tree path is its pair minimum-cut value.
+* {forward (full := TauCeti.TerminalCut.IsFlowEquivalentTree.exists_edge_iInf_pairMinimumValue_eq_weight)}`IsFlowEquivalentTree.exists_edge_iInf_pairMinimumValue_eq_weight`:
+  after applying an order homomorphism into a complete lattice, the least pair minimum value over
+  distinct vertices is a minimum tree-edge weight, provided the tree has at least two vertices.
+* {forward (full := TauCeti.TerminalCut.IsCutTree.of_isMinimum_edgeSide)}`IsCutTree.of_isMinimum_edgeSide`:
+  a tree whose edges all leave minimum cuts between their ends is a cut tree for the weights given
+  by those minimum cut values.
 
-Neither property assumes symmetry or submodularity of `f`. The results here take the tree as
-given; for symmetric submodular `f`, a cut tree always exists by the Gomory–Hu theorem
-`TauCeti.TerminalCut.exists_isCutTree`.
+Neither property assumes symmetry or submodularity of $`f`. The results here take the tree as given;
+for symmetric submodular $`f`, a cut tree always exists by the Gomory–Hu theorem
+{name (scope := "TauCeti.Combinatorics.Network.MinimumCut.GomoryHu")}`TauCeti.TerminalCut.exists_isCutTree`.
 
 ## References
 
-* R. E. Gomory and T. C. Hu, *Multi-terminal network flows*, J. SIAM 9 (1961), 551–570.
-* D. Gusfield, *Very Simple Methods for All Pairs Network Flow Analysis*, SIAM J. Comput. 19
+* R. E. Gomory and T. C. Hu, _Multi-terminal network flows_, J. SIAM 9 (1961), 551–570.
+* D. Gusfield, _Very Simple Methods for All Pairs Network Flow Analysis_, SIAM J. Comput. 19
   (1990), 143–155.
-* B. Korte and J. Vygen, *Combinatorial Optimization: Theory and Algorithms*, Section 8.6.
+* B. Korte and J. Vygen, _Combinatorial Optimization: Theory and Algorithms_, Section 8.6.
 -/
 
 public section
@@ -63,9 +72,9 @@ section FlowEquivalent
 
 variable [Finite V] [Zero K] [LinearOrder K]
 
-/-- A tree `T` on the vertex type with edge weights `w` is flow-equivalent for `f` when the minimum
-cut value between any two distinct vertices is the minimum weight on the tree path between them.
-Only the weights of tree edges matter. -/
+/-- A tree {lean}`T` on the vertex type with edge weights {lean}`w` is flow-equivalent for {lean}`f`
+when the minimum cut value between any two distinct vertices is the minimum weight on the tree path
+between them. Only the weights of tree edges matter. -/
 structure IsFlowEquivalentTree (f : Finset V → K) (T : SimpleGraph V) (w : Sym2 V → K) :
     Prop where
   /-- The graph is a tree. -/
@@ -97,8 +106,8 @@ theorem weight_eq (hT : IsFlowEquivalentTree f T w) {u v : V} (huv : T.Adj u v) 
     w s(u, v) = pairMinimumValue f u v := by
   simpa using hT.minEdgeWeight_eq_pairMinimumValue huv.ne huv.isPath_toWalk
 
-/-- **Threshold partition.** Deleting the tree edges of weight below `k` leaves two vertices
-connected exactly when they are equal or their minimum cut value is at least `k`. -/
+/-- *Threshold partition.* Deleting the tree edges of weight below {lean}`k` leaves two vertices
+connected exactly when they are equal or their minimum cut value is at least {lean}`k`. -/
 theorem reachable_deleteEdges_iff (hT : IsFlowEquivalentTree f T w) (k : K) {s t : V} :
     (T.deleteEdges {e | w e < k}).Reachable s t ↔ s = t ∨ k ≤ pairMinimumValue f s t := by
   classical
@@ -133,7 +142,7 @@ theorem pairMinimumValue_comm (hT : IsFlowEquivalentTree f T w) :
     exact le_antisymm (hle s t hst) (hle t s (Ne.symm hst))
 
 /-- Deleting the edges below a natural threshold is governed by the pair minimum value extended
-to `ℕ∞`, with value `⊤` on the diagonal. -/
+to {lean}`ℕ∞`, with value {lean}`(⊤ : ℕ∞)` on the diagonal. -/
 theorem reachable_deleteEdges_iff_le_iInf_pairMinimumValue
     {f : Finset V → ℕ} {T : SimpleGraph V} {w : Sym2 V → ℕ}
     (hT : IsFlowEquivalentTree f T w) (k : ℕ) {s t : V} :
@@ -197,7 +206,7 @@ namespace IsFlowEquivalentTree
 
 variable {f : Finset V → K} {T : SimpleGraph V} {w : Sym2 V → K}
 
-/-- The minimum cut values between distinct vertices take at most `|V| - 1` distinct values,
+/-- The minimum cut values between distinct vertices take at most $`|V| - 1` distinct values,
 since each is the weight of a tree edge. -/
 theorem card_image_pairMinimumValue_le [DecidableEq V] [DecidableEq K]
     (hT : IsFlowEquivalentTree f T w) :
@@ -217,8 +226,8 @@ theorem card_image_pairMinimumValue_le [DecidableEq V] [DecidableEq K]
 
 end IsFlowEquivalentTree
 
-/-- A cut tree, or Gomory–Hu tree, for `f`: a flow-equivalent tree in which, for every tree edge
-`s(u, v)`, the side of `u` left by deleting that edge is a minimum `u`–`v` cut. -/
+/-- A cut tree, or Gomory–Hu tree, for {lean}`f`: a flow-equivalent tree in which, for every tree
+edge $`s(u, v)`, the side of $`u` left by deleting that edge is a minimum $`u`–$`v` cut. -/
 structure IsCutTree (f : Finset V → K) (T : SimpleGraph V) (w : Sym2 V → K) : Prop
     extends IsFlowEquivalentTree f T w where
   /-- Deleting a tree edge leaves a minimum cut between its ends. -/
@@ -270,9 +279,10 @@ theorem apply_edgeSide (hT : IsCutTree f T w) {u v : V} (huv : T.Adj u v) :
     f (T.edgeSide u v) = w s(u, v) := by
   rw [hT.weight_eq huv, (hT.isMinimum_edgeSide huv).pairMinimumValue_eq]
 
-/-- **Query theorem.** If `s(u, v)` has minimum weight on the tree path from `s` to `t`, and `s`
-lies on the side of `u`, then that side is a minimum `s`–`t` cut. Since the two sides of a tree
-edge cover the vertices, one of the orientations `(u, v)` and `(v, u)` applies. -/
+/-- *Query theorem.* If $`s(u, v)` has minimum weight on the tree path from {lean}`s` to {lean}`t`,
+and {lean}`s` lies on the side of {lean}`u`, then that side is a minimum {lean}`s`–{lean}`t` cut.
+Since the two sides of a tree edge cover the vertices, one of the orientations $`(u, v)` and
+$`(v, u)` applies. -/
 theorem isMinimum_edgeSide_of_mem_edges (hT : IsCutTree f T w) {s t u v : V} {p : T.Walk s t}
     (hp : p.IsPath) (huv : s(u, v) ∈ p.edges) (hmin : ∀ e ∈ p.edges, w s(u, v) ≤ w e)
     (hs : s ∈ T.edgeSide u v) : IsMinimum f {s} {t} (T.edgeSide u v) := by
@@ -285,7 +295,7 @@ theorem isMinimum_edgeSide_of_mem_edges (hT : IsCutTree f T w) {s t u v : V} {p 
   rw [isMinimum_singleton_iff_pairMinimumValue_eq]
   exact ⟨hs, ht, by rw [hT.apply_edgeSide (p.adj_of_mem_edges huv), hw]⟩
 
-/-- **Global minimum cut.** Deleting a tree edge of minimum weight gives a side whose value is at
+/-- *Global minimum cut.* Deleting a tree edge of minimum weight gives a side whose value is at
 most that of every set separating two vertices. -/
 theorem apply_edgeSide_le (hT : IsCutTree f T w) {u v : V} (huv : T.Adj u v)
     (hmin : ∀ e ∈ T.edgeSet, w s(u, v) ≤ w e) {S : Finset V} {s t : V} (hs : s ∈ S)

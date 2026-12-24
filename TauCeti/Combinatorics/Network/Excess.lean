@@ -15,61 +15,69 @@ public import Mathlib.Data.Fintype.BigOperators
 public import Mathlib.Tactic.Abel
 public import TauCeti.Algebra.Order.Group.ZMultiples
 public import TauCeti.Combinatorics.Network.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Arrow assignments and their excess
 
-A directed network on a vertex type `V` is described by an explicit arrow family
-`Q : V → V → Type*`, where `Q v w` is the type of arrows from `v` to `w`; parallel arrows,
-antiparallel arrows and loops are all allowed. An *arrow assignment* with values in a type `K`
-attaches a value of `K` to every arrow, with no sign or capacity constraint. Flows, pseudoflows,
-bounded assignments and residual updates are all arrow assignments subject to further conditions,
-and they share the additive calculus developed here. Arrow sums only need `K` to be an additive
-commutative monoid, while excess needs an additive commutative group.
+A directed network on a vertex type $`V` is described by an explicit arrow family
+$`Q : V \to V \to \operatorname{Type}`, where $`Q(v, w)` is the type of arrows from $`v` to $`w`;
+parallel arrows, antiparallel arrows and loops are all allowed. An _arrow assignment_ with values in
+a type $`K` attaches a value of $`K` to every arrow, with no sign or capacity constraint. Flows,
+pseudoflows, bounded assignments and residual updates are all arrow assignments subject to further
+conditions, and they share the additive calculus developed here. Arrow sums only need $`K` to be an
+additive commutative monoid, while excess needs an additive commutative group.
 
-The *excess* of an assignment `f` at a vertex `v` is the total value on arrows entering `v` minus
-the total value on arrows leaving `v`. With this sign convention a demand vertex has positive
-excess and a supply vertex negative excess, and the value of an ordinary `s`–`t` flow is its excess
-at the sink `t`. A loop at `v` enters and leaves `v`, so it contributes nothing to the excess.
+The _excess_ of an assignment $`f` at a vertex $`v` is the total value on arrows entering $`v` minus
+the total value on arrows leaving $`v`. With this sign convention a demand vertex has positive
+excess and a supply vertex negative excess, and the value of an ordinary $`s`–$`t` flow is its
+excess at the sink $`t`. A loop at $`v` enters and leaves $`v`, so it contributes nothing to the
+excess.
 
 ## Main definitions
 
-* `TauCeti.Assignment Q K`: arrow assignments of the arrow family `Q` with values in `K`.
-* `TauCeti.arrowSum Q f S T`: the total value of `f` on the arrows from `S` to `T`.
-* `TauCeti.excessAt Q f v`: the excess of `f` at `v`.
-* `TauCeti.excessHom Q`: excess as an additive homomorphism `Assignment Q K →+ (V → K)`.
-* `TauCeti.Assignment.single e q`: the assignment with value `q` on the arrow `e` and zero
-  elsewhere.
-* `TauCeti.IsCirculation f`: `f` has zero excess at every vertex.
+* {forward_lean}`TauCeti.Assignment Q K`: arrow assignments of the arrow family $`Q` with values in
+  $`K`.
+* {forward_lean}`TauCeti.arrowSum f S T`: the total value of $`f` on the arrows from $`S` to $`T`.
+* {forward_lean}`TauCeti.excessAt f v`: the excess of $`f` at $`v`.
+* {forward_lean}`TauCeti.excessHom Q`: excess as an additive homomorphism
+  $`\operatorname{Assignment}(Q, K) \to_{+} (V \to K)`.
+* {forward}`TauCeti.Assignment.single` applied to $`e` and $`q`: the assignment with value $`q` on
+  the arrow $`e` and zero elsewhere.
+* {forward}`TauCeti.IsCirculation` of $`f`: $`f` has zero excess at every vertex.
 
 ## Main results
 
-* `TauCeti.sum_excessAt_eq_arrowSum_sub`: the total excess on a vertex set `S` is the value
-  entering `S` minus the value leaving `S`.
-* `TauCeti.sum_excessAt`: the total excess over all vertices vanishes.
-* `TauCeti.sum_excessAt_eq_zero_of_forall_mem_iff`: the total excess vanishes on a vertex set
-  that no arrow enters or leaves.
-* `TauCeti.exists_nsmul_eq_arrowSum`: the sum of a nonnegative assignment in `zmultiples d` is a
-  natural multiple of a positive `d`.
-* `TauCeti.excessAt_single`: a single arrow from `x` to `y` carrying `q` has excess `q` at `y` and
-  `-q` at `x`.
-* `TauCeti.excessAt_source_eq_neg_sink`: an assignment conserved away from `s` and `t` has opposite
-  excesses at `s` and `t`, and `TauCeti.excessAt_sink_eq_arrowSum_sub` computes the excess at `t`
-  as the net value across any vertex set containing `s` but not `t`.
-* `TauCeti.isCirculation_iff_mem_ker`: circulations form the kernel of `excessHom`, and
-  `TauCeti.setOf_excessAt_eq_eq_vadd_ker` identifies every nonempty prescribed-excess fibre with a
-  translate of that kernel.
-* `TauCeti.map_excessAt` and `TauCeti.excessAt_comp_equiv`: excess commutes with additive maps of
-  coefficients and with transport along an identification of arrow families.
-* `TauCeti.IsCirculation.map` and `TauCeti.Assignment.map_mem_Icc`: additive changes of
-  coefficients preserve circulations, and monotone ones preserve feasibility.
+* {forward}`TauCeti.sum_excessAt_eq_arrowSum_sub`: the total excess on a vertex set $`S` is the
+  value entering $`S` minus the value leaving $`S`.
+* {forward}`TauCeti.sum_excessAt`: the total excess over all vertices vanishes.
+* {forward}`TauCeti.sum_excessAt_eq_zero_of_forall_mem_iff`: the total excess vanishes on a vertex
+  set that no arrow enters or leaves.
+* {forward}`TauCeti.exists_nsmul_eq_arrowSum`: the sum of a nonnegative assignment in
+  $`\operatorname{zmultiples}(d)` is a natural multiple of a positive $`d`.
+* {forward}`TauCeti.excessAt_single`: a single arrow from $`x` to $`y` carrying $`q` has excess $`q`
+  at $`y` and $`-q` at $`x`.
+* {forward}`TauCeti.excessAt_source_eq_neg_sink`: an assignment conserved away from $`s` and $`t`
+  has opposite excesses at $`s` and $`t`, and {forward}`TauCeti.excessAt_sink_eq_arrowSum_sub`
+  computes the excess at $`t` as the net value across any vertex set containing $`s` but not $`t`.
+* {forward}`TauCeti.isCirculation_iff_mem_ker`: circulations form the kernel of
+  {forward_lean (ns := TauCeti.IsCirculation)}`excessHom`, and
+  {forward}`TauCeti.setOf_excessAt_eq_eq_vadd_ker` identifies every nonempty prescribed-excess fibre
+  with a translate of that kernel.
+* {forward}`TauCeti.map_excessAt` and {forward}`TauCeti.excessAt_comp_equiv`: excess commutes with
+  additive maps of coefficients and with transport along an identification of arrow families.
+* {forward}`TauCeti.IsCirculation.map` and {forward}`TauCeti.Assignment.map_mem_Icc`: additive
+  changes of coefficients preserve circulations, and monotone ones preserve feasibility.
 
 ## Implementation notes
 
-The arrow family is an explicit argument rather than a `Quiver` instance, so that several arrow
-families can coexist on one vertex type, and so that instance search finds `Fintype (Q v w)`
-directly. An assignment binds its endpoints strict-implicitly, as `∀ ⦃v w⦄, Q v w → K`: it is
-applied to an arrow as `f e`, while `f` on its own is not specialised to unknown endpoints.
+The arrow family is an explicit argument rather than a {name}`Quiver` instance, so that several
+arrow families can coexist on one vertex type, and so that instance search finds
+$`\operatorname{Fintype}(Q(v, w))` directly. An assignment binds its endpoints strict-implicitly, as
+$`\forall \{\!\{v\, w\}\!\}, Q(v, w) \to K`: it is applied to an arrow as $`f(e)`, while $`f` on its
+own is not specialised to unknown endpoints.
 -/
 
 public section
@@ -91,7 +99,7 @@ section Single
 variable [Zero K]
 
 open Classical in
-/-- The assignment with value `q` on the arrow `e` and zero on every other arrow. -/
+/-- The assignment with value {lean}`q` on the arrow {lean}`e` and zero on every other arrow. -/
 noncomputable def Assignment.single {x y : V} (e : Q x y) (q : K) : Assignment Q K :=
   fun a b e' ↦ if (⟨a, b, e'⟩ : Σ a b, Q a b) = ⟨x, y, e⟩ then q else 0
 
@@ -115,9 +123,9 @@ section AddCommMonoid
 
 variable [AddCommMonoid K] [∀ v w, Fintype (Q v w)]
 
-/-- The total value of the assignment `f` on the arrows from a vertex of `S` to a vertex of `T`.
-Every arrow is counted once, so parallel arrows add; when `S` and `T` meet, loops at their common
-vertices are counted. -/
+/-- The total value of the assignment {lean}`f` on the arrows from a vertex of {lean}`S` to a vertex
+of {lean}`T`. Every arrow is counted once, so parallel arrows add; when {lean}`S` and {lean}`T`
+meet, loops at their common vertices are counted. -/
 def arrowSum (f : Assignment Q K) (S T : Finset V) : K :=
   ∑ v ∈ S, ∑ w ∈ T, ∑ e : Q v w, f e
 
@@ -162,8 +170,8 @@ theorem arrowSum_empty_left (f : Assignment Q K) (T : Finset V) : arrowSum f ∅
 theorem arrowSum_empty_right (f : Assignment Q K) (S : Finset V) : arrowSum f S ∅ = 0 := by
   simp [arrowSum_def]
 
-/-- If every arrow leaving `S` ends in `S`, then the arrow sum from `S` to its complement
-vanishes. -/
+/-- If every arrow leaving {lean}`S` ends in {lean}`S`, then the arrow sum from {lean}`S` to its
+complement vanishes. -/
 theorem arrowSum_compl_eq_zero_of_forall_mem [Fintype V] [DecidableEq V]
     (f : Assignment Q K) {S : Finset V}
     (hS : ∀ ⦃x y⦄, Q x y → x ∈ S → y ∈ S) : arrowSum f S Sᶜ = 0 := by
@@ -194,8 +202,8 @@ theorem arrowSum_mono [Preorder K] [AddLeftMono K] {f g : Assignment Q K} (h : f
     (S T : Finset V) : arrowSum f S T ≤ arrowSum g S T :=
   sum_le_sum fun v _ ↦ sum_le_sum fun w _ ↦ sum_le_sum fun e _ ↦ h v w e
 
-/-- A nonnegative assignment has zero total value on the arrows from `S` to `T` exactly when it
-vanishes on each of these arrows. -/
+/-- A nonnegative assignment has zero total value on the arrows from {lean}`S` to {lean}`T` exactly
+when it vanishes on each of these arrows. -/
 theorem arrowSum_eq_zero_iff_of_nonneg [PartialOrder K] [IsOrderedAddMonoid K] {f : Assignment Q K}
     (hf : 0 ≤ f) {S T : Finset V} :
     arrowSum f S T = 0 ↔ ∀ v ∈ S, ∀ w ∈ T, ∀ e : Q v w, f e = 0 := by
@@ -209,7 +217,8 @@ section Nonneg
 
 variable [PartialOrder K] [IsOrderedAddMonoid K] {f : Assignment Q K}
 
-/-- A nonnegative assignment has nonnegative total value on the arrows from `S` to `T`. -/
+/-- A nonnegative assignment has nonnegative total value on the arrows from {lean}`S` to {lean}`T`.
+-/
 theorem arrowSum_nonneg (hf : 0 ≤ f) (S T : Finset V) : 0 ≤ arrowSum f S T :=
   sum_nonneg fun _ _ ↦ sum_nonneg fun _ _ ↦ sum_nonneg fun e _ ↦ hf _ _ e
 
@@ -235,15 +244,15 @@ theorem arrowSum_union_right_le [DecidableEq V] (hf : 0 ≤ f) (S T T' : Finset 
   rw [← union_sdiff_self_eq_union, arrowSum_union_right f S disjoint_sdiff]
   grw [arrowSum_mono_right hf S sdiff_subset]
 
-/-- Adding the vertices of `X` to a vertex set `S` increases the nonnegative value leaving it by
-at most the total value leaving `X`. -/
+/-- Adding the vertices of {lean}`X` to a vertex set {lean}`S` increases the nonnegative value
+leaving it by at most the total value leaving {lean}`X`. -/
 theorem arrowSum_union_compl_le [Fintype V] [DecidableEq V] (hf : 0 ≤ f) (S X : Finset V) :
     arrowSum f (S ∪ X) (S ∪ X)ᶜ ≤ arrowSum f S Sᶜ + arrowSum f X univ := by
   grw [arrowSum_union_left_le hf, arrowSum_mono_right hf S (compl_subset_compl.mpr
     subset_union_left), arrowSum_mono_right hf X (subset_univ _)]
 
-/-- Removing the vertices of `Y` from a vertex set `S` increases the nonnegative value leaving it
-by at most the total value entering `Y`. -/
+/-- Removing the vertices of {lean}`Y` from a vertex set {lean}`S` increases the nonnegative value
+leaving it by at most the total value entering {lean}`Y`. -/
 theorem arrowSum_sdiff_compl_le [Fintype V] [DecidableEq V] (hf : 0 ≤ f) (S Y : Finset V) :
     arrowSum f (S \ Y) (S \ Y)ᶜ ≤ arrowSum f S Sᶜ + arrowSum f univ Y := by
   have h : (S \ Y)ᶜ = Sᶜ ∪ Y := by
@@ -253,8 +262,8 @@ theorem arrowSum_sdiff_compl_le [Fintype V] [DecidableEq V] (hf : 0 ≤ f) (S Y 
   grw [arrowSum_union_right_le hf, arrowSum_mono_left hf sdiff_subset,
     arrowSum_mono_left hf (subset_univ (S \ Y))]
 
-/-- The value of a nonnegative assignment on a single arrow from `S` to `T` is at most its total
-value on the arrows from `S` to `T`. -/
+/-- The value of a nonnegative assignment on a single arrow from {lean}`S` to {lean}`T` is at most
+its total value on the arrows from {lean}`S` to {lean}`T`. -/
 theorem apply_le_arrowSum (hf : 0 ≤ f) {S T : Finset V} {v w : V} (hv : v ∈ S) (hw : w ∈ T)
     (e : Q v w) : f e ≤ arrowSum f S T :=
   calc f e ≤ ∑ e : Q v w, f e := single_le_sum (fun e _ ↦ hf _ _ e) (mem_univ e)
@@ -266,8 +275,8 @@ theorem apply_le_arrowSum (hf : 0 ≤ f) {S T : Finset V} {v w : V} (hv : v ∈ 
 
 end Nonneg
 
-/-- The total value entering `v` for a single arrow from `x` to `y` is `q` when `v = y` and
-zero otherwise. -/
+/-- The total value entering {lean}`v` for a single arrow from {lean}`x` to {lean}`y` is {lean}`q`
+when $`v = y` and zero otherwise. -/
 theorem sum_sum_single_in [Fintype V] [DecidableEq V] {x y : V} (e : Q x y) (q : K) (v : V) :
     ∑ w, ∑ e' : Q w v, Assignment.single e q e' = if v = y then q else 0 := by
   split_ifs with hv
@@ -279,8 +288,8 @@ theorem sum_sum_single_in [Fintype V] [DecidableEq V] {x y : V} (e : Q x y) (q :
   · exact sum_eq_zero fun w _ ↦ sum_eq_zero fun e' _ ↦
       Assignment.single_apply_of_ne e q fun h ↦ hv (congrArg (fun a ↦ a.2.1) h)
 
-/-- The total value leaving `v` for a single arrow from `x` to `y` is `q` when `v = x` and
-zero otherwise. -/
+/-- The total value leaving {lean}`v` for a single arrow from {lean}`x` to {lean}`y` is {lean}`q`
+when $`v = x` and zero otherwise. -/
 theorem sum_sum_single_out [Fintype V] [DecidableEq V] {x y : V} (e : Q x y) (q : K) (v : V) :
     ∑ w, ∑ e' : Q v w, Assignment.single e q e' = if v = x then q else 0 := by
   split_ifs with hv
@@ -298,8 +307,8 @@ section AddCommGroup
 
 variable [AddCommGroup K] [∀ v w, Fintype (Q v w)] [Preorder K] [AddLeftMono K]
 
-/-- The sum over two vertex sets of a nonnegative assignment in `zmultiples d`, for positive `d`,
-is a natural multiple of `d`. -/
+/-- The sum over two vertex sets of a nonnegative assignment in $`\operatorname{zmultiples}(d)`, for
+positive {lean}`d`, is a natural multiple of {lean}`d`. -/
 theorem exists_nsmul_eq_arrowSum {cap : Assignment Q K} {d : K} (hd : 0 < d)
     (hcap_nonneg : 0 ≤ cap)
     (hcap : ∀ ⦃v w⦄ (e : Q v w), cap e ∈ AddSubgroup.zmultiples d) (S T : Finset V) :
@@ -309,8 +318,8 @@ theorem exists_nsmul_eq_arrowSum {cap : Assignment Q K} {d : K} (hd : 0 < d)
 
 end AddCommGroup
 
-/-- The unit assignment counts arrows: its total value on the arrows from `S` to `T` is the
-number of these arrows, with parallel arrows counted separately. -/
+/-- The unit assignment counts arrows: its total value on the arrows from {lean}`S` to {lean}`T` is
+the number of these arrows, with parallel arrows counted separately. -/
 theorem arrowSum_one [AddCommMonoidWithOne K] [Fintype V] [DecidableEq V]
     [∀ v w, Fintype (Q v w)] (S T : Finset V) :
     arrowSum (1 : Assignment Q K) S T = #{a : Σ x y, Q x y | a.1 ∈ S ∧ a.2.1 ∈ T} := by
@@ -337,8 +346,8 @@ section AddCommGroup
 
 variable [AddCommGroup K] [∀ v w, Fintype (Q v w)] [Fintype V]
 
-/-- The *excess* of the assignment `f` at the vertex `v`: the total value on arrows entering `v`
-minus the total value on arrows leaving `v`. Loops at `v` cancel. -/
+/-- The _excess_ of the assignment {lean}`f` at the vertex {lean}`v`: the total value on arrows
+entering {lean}`v` minus the total value on arrows leaving {lean}`v`. Loops at {lean}`v` cancel. -/
 def excessAt (f : Assignment Q K) (v : V) : K :=
   ∑ w, ∑ e : Q w v, f e - ∑ w, ∑ e : Q v w, f e
 
@@ -351,7 +360,8 @@ theorem excessAt_mem {M : Type*} [SetLike M K] [AddSubgroupClass M K] {H : M}
     {f : Assignment Q K} (hf : ∀ ⦃v w⦄ (e : Q v w), f e ∈ H) (v : V) : excessAt f v ∈ H :=
   sub_mem (sum_mem fun _ _ ↦ sum_mem fun e _ ↦ hf e) (sum_mem fun _ _ ↦ sum_mem fun e _ ↦ hf e)
 
-/-- The excess at `v` is the value entering `{v}` minus the value leaving `{v}`. -/
+/-- The excess at {lean}`v` is the value entering {lean}`({v} : Finset V)` minus the value leaving
+{lean}`({v} : Finset V)`. -/
 theorem excessAt_eq_arrowSum_sub (f : Assignment Q K) (v : V) :
     excessAt f v = arrowSum f univ {v} - arrowSum f {v} univ := by
   simp [excessAt_def, arrowSum_def]
@@ -416,32 +426,32 @@ theorem excessAt_sub_apply (f g : Assignment Q K) (v : V) :
     excessAt (f - g) v = excessAt f v - excessAt g v :=
   congrFun (map_sub (excessHom Q K) f g) v
 
-/-- A nonnegative assignment that vanishes on every arrow entering `v` has nonpositive excess at
-`v`. -/
+/-- A nonnegative assignment that vanishes on every arrow entering {lean}`v` has nonpositive excess
+at {lean}`v`. -/
 theorem excessAt_nonpos_of_nonneg_of_forall_in_eq_zero [PartialOrder K] [IsOrderedAddMonoid K]
     {f : Assignment Q K} (hf : 0 ≤ f) {v : V} (h : ∀ w (e : Q w v), f e = 0) :
     excessAt f v ≤ 0 := by
   simp only [excessAt_def, h, sum_const_zero, zero_sub, neg_nonpos]
   exact sum_nonneg fun w _ ↦ sum_nonneg fun e _ ↦ hf _ _ e
 
-/-- A nonnegative assignment that vanishes on every arrow leaving `v` has nonnegative excess at
-`v`. -/
+/-- A nonnegative assignment that vanishes on every arrow leaving {lean}`v` has nonnegative excess
+at {lean}`v`. -/
 theorem excessAt_nonneg_of_nonneg_of_forall_out_eq_zero [PartialOrder K] [IsOrderedAddMonoid K]
     {f : Assignment Q K} (hf : 0 ≤ f) {v : V} (h : ∀ w (e : Q v w), f e = 0) :
     0 ≤ excessAt f v := by
   simp only [excessAt_def, h, sum_const_zero, sub_zero]
   exact sum_nonneg fun w _ ↦ sum_nonneg fun e _ ↦ hf _ _ e
 
-/-- An assignment between zero and `cap` has excess at `v` at most the total capacity of the arrows
-entering `v`. -/
+/-- An assignment between zero and {lean}`cap` has excess at {lean}`v` at most the total capacity of
+the arrows entering {lean}`v`. -/
 theorem excessAt_le_of_mem_Icc [PartialOrder K] [IsOrderedAddMonoid K] {f cap : Assignment Q K}
     (hf : f ∈ Set.Icc 0 cap) (v : V) : excessAt f v ≤ ∑ w, ∑ e : Q w v, cap e :=
   calc excessAt f v ≤ ∑ w, ∑ e : Q w v, f e :=
         sub_le_self _ (sum_nonneg fun _ _ ↦ sum_nonneg fun e _ ↦ hf.1 _ _ e)
     _ ≤ ∑ w, ∑ e : Q w v, cap e := sum_le_sum fun _ _ ↦ sum_le_sum fun e _ ↦ hf.2 _ _ e
 
-/-- An assignment between zero and `cap` has minus its excess at `v` at most the total capacity of
-the arrows leaving `v`. -/
+/-- An assignment between zero and {lean}`cap` has minus its excess at {lean}`v` at most the total
+capacity of the arrows leaving {lean}`v`. -/
 theorem neg_excessAt_le_of_mem_Icc [PartialOrder K] [IsOrderedAddMonoid K]
     {f cap : Assignment Q K} (hf : f ∈ Set.Icc 0 cap) (v : V) :
     -excessAt f v ≤ ∑ w, ∑ e : Q v w, cap e :=
@@ -450,9 +460,9 @@ theorem neg_excessAt_le_of_mem_Icc [PartialOrder K] [IsOrderedAddMonoid K]
         exact sub_le_self _ (sum_nonneg fun _ _ ↦ sum_nonneg fun e _ ↦ hf.1 _ _ e)
     _ ≤ ∑ w, ∑ e : Q v w, cap e := sum_le_sum fun _ _ ↦ sum_le_sum fun e _ ↦ hf.2 _ _ e
 
-/-- **Excess on a vertex set.** The total excess of `f` on `S` is the value on arrows entering `S`
-from its complement minus the value on arrows leaving `S` for its complement; arrows with both ends
-in `S` cancel. -/
+/-- *Excess on a vertex set.* The total excess of {lean}`f` on {lean}`S` is the value on arrows
+entering {lean}`S` from its complement minus the value on arrows leaving {lean}`S` for its
+complement; arrows with both ends in {lean}`S` cancel. -/
 theorem sum_excessAt_eq_arrowSum_sub [DecidableEq V] (f : Assignment Q K) (S : Finset V) :
     ∑ v ∈ S, excessAt f v = arrowSum f Sᶜ S - arrowSum f S Sᶜ := by
   have hin : ∀ v, ∑ w, ∑ e : Q w v, f e =
@@ -483,9 +493,9 @@ theorem sum_excessAt_eq_zero_of_forall_mem_iff (f : Assignment Q K) {S : Finset 
     arrowSum_compl_eq_zero_of_forall_mem (f := f) (S := Sᶜ)
       fun _ _ e hx ↦ by simpa only [mem_compl, hS e] using hx
 
-/-- If an assignment is conserved at every vertex other than `s` and `t`, then its excesses at `s`
-and `t` are opposite. In particular a flow loses at its source exactly what it delivers to its
-sink. -/
+/-- If an assignment is conserved at every vertex other than {lean}`s` and {lean}`t`, then its
+excesses at {lean}`s` and {lean}`t` are opposite. In particular a flow loses at its source exactly
+what it delivers to its sink. -/
 theorem excessAt_source_eq_neg_sink (f : Assignment Q K) {s t : V}
     (hconserve : ∀ v, v ≠ s → v ≠ t → excessAt f v = 0) :
     excessAt f s = -excessAt f t := by
@@ -497,9 +507,9 @@ theorem excessAt_source_eq_neg_sink (f : Assignment Q K) {s t : V}
   · rw [eq_neg_iff_add_eq_zero, ← sum_excessAt f,
       Fintype.sum_eq_add s t hst fun v hv ↦ hconserve v hv.1 hv.2]
 
-/-- **Value across a cut.** If an assignment is conserved at every vertex other than `s` and `t`,
-then for every vertex set `S` containing `s` but not `t`, the excess at `t` is the value on arrows
-leaving `S` minus the value on arrows entering `S`. -/
+/-- *Value across a cut.* If an assignment is conserved at every vertex other than {lean}`s` and
+{lean}`t`, then for every vertex set {lean}`S` containing {lean}`s` but not {lean}`t`, the excess at
+{lean}`t` is the value on arrows leaving {lean}`S` minus the value on arrows entering {lean}`S`. -/
 theorem excessAt_sink_eq_arrowSum_sub [DecidableEq V] (f : Assignment Q K) {s t : V}
     (hconserve : ∀ v, v ≠ s → v ≠ t → excessAt f v = 0) {S : Finset V} (hs : s ∈ S)
     (ht : t ∉ S) : excessAt f t = arrowSum f S Sᶜ - arrowSum f Sᶜ S := by
@@ -515,9 +525,9 @@ theorem map_excessAt {L F : Type*} [AddCommGroup L] [FunLike F K L] [AddMonoidHo
     φ (excessAt f v) = excessAt (f.map φ) v := by
   simp [excessAt_def, map_sum]
 
-/-- Excess is invariant under transport along an identification `σ` of the vertices and
-identifications `τ` of the corresponding arrow types: pulling an assignment back along `τ` and
-taking excess at `v` agrees with taking excess at `σ v`. -/
+/-- Excess is invariant under transport along an identification {lean}`σ` of the vertices and
+identifications {lean}`τ` of the corresponding arrow types: pulling an assignment back along
+{lean}`τ` and taking excess at {lean}`v` agrees with taking excess at {lean}`σ v`. -/
 theorem excessAt_comp_equiv {W : Type u'} [Fintype W] {R : W → W → Type v'}
     [∀ a b, Fintype (R a b)] (σ : V ≃ W) (τ : ∀ v w, Q v w ≃ R (σ v) (σ w))
     (g : Assignment R K) (v : V) :
@@ -526,8 +536,9 @@ theorem excessAt_comp_equiv {W : Type u'} [Fintype W] {R : W → W → Type v'}
   rw [Equiv.sum_comp σ (fun w ↦ ∑ e : R w (σ v), g e),
     Equiv.sum_comp σ (fun w ↦ ∑ e : R (σ v) w, g e)]
 
-/-- **Excess of a single arrow.** The assignment with value `q` on an arrow from `x` to `y` and
-zero elsewhere has excess `q` at `y` and `-q` at `x`; for a loop the two cancel. -/
+/-- *Excess of a single arrow.* The assignment with value {lean}`q` on an arrow from {lean}`x` to
+{lean}`y` and zero elsewhere has excess {lean}`q` at {lean}`y` and $`-q` at {lean}`x`; for a loop
+the two cancel. -/
 @[simp]
 theorem excessAt_single [DecidableEq V] {x y : V} (e : Q x y) (q : K) (v : V) :
     excessAt (Assignment.single e q) v = (if v = y then q else 0) - (if v = x then q else 0) := by
@@ -535,7 +546,7 @@ theorem excessAt_single [DecidableEq V] {x y : V} (e : Q x y) (q : K) (v : V) :
 
 /-! ### Circulations and prescribed excess -/
 
-/-- A (signed) *circulation* is an arrow assignment conserved at every vertex: its excess vanishes
+/-- A (signed) _circulation_ is an arrow assignment conserved at every vertex: its excess vanishes
 everywhere. No sign or capacity constraint is imposed. -/
 def IsCirculation (f : Assignment Q K) : Prop :=
   ∀ v, excessAt f v = 0
@@ -565,20 +576,21 @@ theorem IsCirculation.sub {f g : Assignment Q K} (hf : IsCirculation f)
     (hg : IsCirculation g) : IsCirculation (f - g) :=
   fun v ↦ by rw [excessAt_sub_apply, hf v, hg v, sub_zero]
 
-/-- A circulation carries the same total value into any vertex set `S` as out of it. -/
+/-- A circulation carries the same total value into any vertex set {lean}`S` as out of it. -/
 theorem IsCirculation.arrowSum_compl_eq [DecidableEq V] {f : Assignment Q K}
     (hf : IsCirculation f) (S : Finset V) : arrowSum f Sᶜ S = arrowSum f S Sᶜ := by
   rw [← sub_eq_zero, ← sum_excessAt_eq_arrowSum_sub, sum_eq_zero fun v _ ↦ hf v]
 
-/-- Given one assignment `f₀` with excess `b`, an assignment has excess `b` exactly when it differs
-from `f₀` by a circulation. -/
+/-- Given one assignment {lean}`f₀` with excess {lean}`b`, an assignment has excess {lean}`b`
+exactly when it differs from {lean}`f₀` by a circulation. -/
 theorem excessAt_eq_iff_isCirculation_sub {f₀ : Assignment Q K} {b : V → K}
     (hf₀ : ∀ v, excessAt f₀ v = b v) (f : Assignment Q K) :
     (∀ v, excessAt f v = b v) ↔ IsCirculation (f - f₀) := by
   simp only [isCirculation_iff, excessAt_sub_apply, hf₀, sub_eq_zero]
 
-/-- Every nonempty prescribed-excess fibre is a translate of the circulations: if `f₀` has excess
-`b`, the assignments with excess `b` are exactly `f₀ + c` for `c` in the kernel of `excessHom`. -/
+/-- Every nonempty prescribed-excess fibre is a translate of the circulations: if {lean}`f₀` has
+excess {lean}`b`, the assignments with excess {lean}`b` are exactly $`f_0 + c` for $`c` in the
+kernel of {name}`excessHom`. -/
 theorem setOf_excessAt_eq_eq_vadd_ker {f₀ : Assignment Q K} {b : V → K}
     (hf₀ : ∀ v, excessAt f₀ v = b v) :
     {f : Assignment Q K | ∀ v, excessAt f v = b v} =
@@ -632,8 +644,8 @@ theorem map_sub [AddGroup K] [AddGroup L] [AddMonoidHomClass F K L] (φ : F)
   funext _ _ e
   simp
 
-/-- Reading natural values in `K` and then applying an additive map `φ` with `φ 1 = 1` reads them
-in `L`. -/
+/-- Reading natural values in {lean}`K` and then applying an additive map {lean}`φ` with
+{lean}`φ 1 = 1` reads them in {lean}`L`. -/
 theorem map_map_natCast [AddMonoidWithOne K] [AddMonoidWithOne L] [AddMonoidHomClass F K L]
     (φ : F) (hφ : φ 1 = 1) (a : Assignment Q ℕ) :
     (a.map (Nat.cast : ℕ → K)).map φ = a.map Nat.cast := by
@@ -668,7 +680,7 @@ theorem IsCirculation.map [Fintype V] [∀ v w, Fintype (Q v w)] [AddCommGroup K
 
 namespace Network
 
-/-- The sum of a network's upper bounds on arrows from `S` to its complement. This ignores the
+/-- The sum of a network's upper bounds on arrows from {lean}`S` to its complement. This ignores the
 network's lower bounds, as ordinary flows against the upper capacities do. -/
 abbrev upperCutCapacity {C : Type*} [AddCommMonoid C] [LE C] (N : Network C V) [Fintype V]
     [∀ x y, Fintype (N.Hom x y)] [DecidableEq V] (S : Finset V) : C :=

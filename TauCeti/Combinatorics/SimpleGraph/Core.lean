@@ -6,16 +6,20 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Combinatorics.SimpleGraph.Maps
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cores of graphs
 
-A graph `H` is a *core* (`SimpleGraph.IsCore`) when each endomorphism of `H` is bijective. A
-finite set `s` of vertices of `G` is a *core retract* of `G` (`SimpleGraph.IsCoreRetract`) when
-the induced subgraph `G.induce s` is a core and some homomorphism `G →g G.induce s` fixes each
-vertex of `s`.
+A graph $`H` is a _core_ ({forward}`SimpleGraph.IsCore`) when each endomorphism of $`H` is
+bijective. A finite set $`s` of vertices of $`G` is a _core retract_ of $`G`
+({forward}`SimpleGraph.IsCoreRetract`) when the induced subgraph
+{forward_lean (ns := SimpleGraph)}`(G : SimpleGraph V).induce (s : Set V)` is a core and some
+homomorphism {forward_lean}`G →g G.induce s` fixes each vertex of $`s`.
 
-Two graphs are *homomorphically equivalent* when each maps homomorphically to the other. A core
+Two graphs are _homomorphically equivalent_ when each maps homomorphically to the other. A core
 retract is homomorphically equivalent to its graph, and it represents the homomorphic equivalence
 class of the graph up to isomorphism. A graph has a core retract when it maps homomorphically to
 the subgraph induced on some finite set of vertices, in particular when its vertex type is finite.
@@ -24,29 +28,31 @@ the subgraphs induced on these core retracts are isomorphic.
 
 ## Main definitions
 
-* `SimpleGraph.IsCore`: each endomorphism of the graph is bijective;
-* `SimpleGraph.IsCoreRetract`: a set of vertices whose induced subgraph is a core and onto which
-  the graph retracts.
+* {forward}`SimpleGraph.IsCore`: each endomorphism of the graph is bijective;
+* {forward}`SimpleGraph.IsCoreRetract`: a set of vertices whose induced subgraph is a core and onto
+  which the graph retracts.
 
 ## Main results
 
-* `SimpleGraph.isCore_top`: a complete graph on a finite type is a core;
-* `SimpleGraph.Iso.isCore_iff`: a graph isomorphic to a core is a core;
-* `SimpleGraph.IsCore.nonempty_iso`: homomorphically equivalent cores are isomorphic when the
-  first has finitely many edges;
-* `SimpleGraph.IsCore.isCoreRetract`: if `G.induce s` is a core and `G` maps homomorphically to
-  it, then `s` is a core retract of `G`;
-* `SimpleGraph.exists_isCoreRetract_of_hom`: a graph that maps homomorphically to the subgraph
-  induced on a finite set `s` of vertices has a core retract that is a subset of `s`;
-* `SimpleGraph.exists_isCoreRetract`: each graph on a finite type has a core retract;
-* `SimpleGraph.nonempty_hom_and_hom_iff`: given a core retract of each of two graphs, the graphs
-  are homomorphically equivalent exactly when the subgraphs induced on these core retracts are
-  isomorphic;
-* `SimpleGraph.IsCoreRetract.nonempty_iso`: any two core retracts of a graph are isomorphic.
+* {forward}`SimpleGraph.isCore_top`: a complete graph on a finite type is a core;
+* {forward}`SimpleGraph.Iso.isCore_iff`: a graph isomorphic to a core is a core;
+* {forward}`SimpleGraph.IsCore.nonempty_iso`: homomorphically equivalent cores are isomorphic when
+  the first has finitely many edges;
+* {forward}`SimpleGraph.IsCore.isCoreRetract`: if
+  {forward_lean (ns := SimpleGraph)}`(G : SimpleGraph V).induce (s : Set V)` is a core and $`G` maps
+  homomorphically to it, then $`s` is a core retract of $`G`;
+* {forward}`SimpleGraph.exists_isCoreRetract_of_hom`: a graph that maps homomorphically to the
+  subgraph induced on a finite set $`s` of vertices has a core retract that is a subset of $`s`;
+* {forward}`SimpleGraph.exists_isCoreRetract`: each graph on a finite type has a core retract;
+* {forward}`SimpleGraph.nonempty_hom_and_hom_iff`: given a core retract of each of two graphs, the
+  graphs are homomorphically equivalent exactly when the subgraphs induced on these core retracts
+  are isomorphic;
+* {forward}`SimpleGraph.IsCoreRetract.nonempty_iso`: any two core retracts of a graph are
+  isomorphic.
 
 ## References
 
-* C. Godsil and G. Royle, *Algebraic Graph Theory*, Graduate Texts in Mathematics 207,
+* C. Godsil and G. Royle, _Algebraic Graph Theory_, Graduate Texts in Mathematics 207,
   Springer, 2001, §6.2, pp. 104–105.
 -/
 
@@ -58,12 +64,13 @@ namespace SimpleGraph
 
 variable {V W : Type*}
 
-/-- A graph is a *core* when each of its endomorphisms is bijective. -/
+/-- A graph is a _core_ when each of its endomorphisms is bijective. -/
 def IsCore (H : SimpleGraph V) : Prop :=
   ∀ f : H →g H, Function.Bijective f
 
-/-- A set `s` of vertices is a *core retract* of `G` when the induced subgraph `G.induce s` is a
-core and `G` retracts onto it: some homomorphism `G →g G.induce s` fixes each vertex of `s`. -/
+/-- A set {lean}`s` of vertices is a _core retract_ of {lean}`G` when the induced subgraph
+{lean}`G.induce s` is a core and {lean}`G` retracts onto it: some homomorphism
+{lean}`G →g G.induce s` fixes each vertex of {lean}`s`. -/
 def IsCoreRetract (G : SimpleGraph V) (s : Finset V) : Prop :=
   (G.induce (s : Set V)).IsCore ∧ ∃ r : G →g G.induce (s : Set V), ∀ x : (s : Set V), r x = x
 
@@ -97,7 +104,7 @@ theorem Iso.isCore_iff {H : SimpleGraph V} {K : SimpleGraph W} (e : H ≃g K) :
     H.IsCore ↔ K.IsCore :=
   ⟨fun hH => hH.of_iso e, fun hK => hK.of_iso e.symm⟩
 
-/-- **Godsil and Royle, Lemma 6.2.1.** Two cores that map homomorphically to each other are
+/-- *Godsil and Royle, Lemma 6.2.1.* Two cores that map homomorphically to each other are
 isomorphic when the first has finitely many edges. -/
 theorem IsCore.nonempty_iso {H : SimpleGraph V} {K : SimpleGraph W} [Finite H.edgeSet]
     (hH : H.IsCore) (hK : K.IsCore) (f : H →g K) (g : K →g H) : Nonempty (H ≃g K) := by
@@ -111,14 +118,14 @@ theorem IsCore.nonempty_iso {H : SimpleGraph V} {K : SimpleGraph W} [Finite H.ed
   exact ⟨.ofBijective f ⟨hgf.injective.of_comp, hfg.surjective.of_comp⟩ fun u v =>
     ⟨hadj, f.map_adj⟩⟩
 
-/-- A set `s` is a core retract of `G` exactly when `G.induce s` is a core and some homomorphism
-`G →g G.induce s` fixes each vertex of `s`. -/
+/-- A set {lean}`s` is a core retract of {lean}`G` exactly when {lean}`G.induce s` is a core and
+some homomorphism {lean}`G →g G.induce s` fixes each vertex of {lean}`s`. -/
 theorem isCoreRetract_iff {G : SimpleGraph V} {s : Finset V} :
     G.IsCoreRetract s ↔ (G.induce (s : Set V)).IsCore ∧
       ∃ r : G →g G.induce (s : Set V), ∀ x : (s : Set V), r x = x :=
   Iff.rfl
 
-/-- A core retract of `G` is a core. -/
+/-- A core retract of {lean}`G` is a core. -/
 theorem IsCoreRetract.isCore {G : SimpleGraph V} {s : Finset V} (hs : G.IsCoreRetract s) :
     (G.induce (s : Set V)).IsCore :=
   hs.1
@@ -134,8 +141,8 @@ theorem IsCoreRetract.nonempty_hom {G : SimpleGraph V} {s : Finset V} (hs : G.Is
   let ⟨r, _⟩ := hs.exists_retraction
   ⟨r⟩
 
-/-- If `G` maps homomorphically to `G.induce s` and to no subgraph induced on a subset of `s` with
-fewer vertices, then `G.induce s` is a core. -/
+/-- If {lean}`G` maps homomorphically to {lean}`G.induce s` and to no subgraph induced on a subset
+of {lean}`s` with fewer vertices, then {lean}`G.induce s` is a core. -/
 private theorem isCore_induce_of_forall_card_le {G : SimpleGraph V} {s : Finset V}
     (r : G →g G.induce (s : Set V))
     (hmin : ∀ t ⊆ s, Nonempty (G →g G.induce (t : Set V)) → #s ≤ #t) :
@@ -155,8 +162,8 @@ private theorem isCore_induce_of_forall_card_le {G : SimpleGraph V} {s : Finset 
   exact (card_lt_card hts).not_ge
     (hmin t hts.subset ⟨(induceHom ψ hψ).comp G.induceUnivIso.symm.toHom⟩)
 
-/-- If `G.induce s` is a core and `G` maps homomorphically to it, then `s` is a core retract
-of `G`. -/
+/-- If {lean}`G.induce s` is a core and {lean}`G` maps homomorphically to it, then {lean}`s` is a
+core retract of {lean}`G`. -/
 theorem IsCore.isCoreRetract {G : SimpleGraph V} {s : Finset V} (hs : (G.induce (s : Set V)).IsCore)
     (r : G →g G.induce (s : Set V)) : G.IsCoreRetract s := by
   -- The endomorphism `ρ = r ∘ ι` of the core, for the inclusion `ι`, is an automorphism `α`, and
@@ -167,8 +174,8 @@ theorem IsCore.isCoreRetract {G : SimpleGraph V} {s : Finset V} (hs : (G.induce 
   have hx : r x = α x := by simp [α, ρ]
   simp [hx]
 
-/-- **Godsil and Royle, Lemma 6.2.2.** A graph that maps homomorphically to the subgraph induced
-on a finite set `s` of vertices has a core retract that is a subset of `s`. -/
+/-- *Godsil and Royle, Lemma 6.2.2.* A graph that maps homomorphically to the subgraph induced
+on a finite set {lean}`s` of vertices has a core retract that is a subset of {lean}`s`. -/
 theorem exists_isCoreRetract_of_hom {G : SimpleGraph V} {s : Finset V}
     (f : G →g G.induce (s : Set V)) : ∃ t ⊆ s, G.IsCoreRetract t := by
   -- Choose a subset `t` of `s` of least size such that `G` maps to `G.induce t`.
@@ -177,7 +184,7 @@ theorem exists_isCoreRetract_of_hom {G : SimpleGraph V} {s : Finset V}
   exact ⟨t, hts, (isCore_induce_of_forall_card_le r fun u hut hu =>
     not_lt.mp (hmin u ⟨hut.trans hts, hu⟩)).isCoreRetract r⟩
 
-/-- **Godsil and Royle, Lemma 6.2.2.** Each graph on a finite type has a core retract. -/
+/-- *Godsil and Royle, Lemma 6.2.2.* Each graph on a finite type has a core retract. -/
 theorem exists_isCoreRetract [Finite V] (G : SimpleGraph V) :
     ∃ s : Finset V, G.IsCoreRetract s := by
   have := Fintype.ofFinite V
@@ -186,9 +193,9 @@ theorem exists_isCoreRetract [Finite V] (G : SimpleGraph V) :
     exact G.induceUnivIso.symm.toHom)
   exact ⟨s, hs⟩
 
-/-- **Godsil and Royle, Lemmas 6.2.2 and 6.2.3.** Given a core retract `s` of `G` and a core
-retract `t` of `H`, the graphs `G` and `H` map homomorphically to each other exactly when
-`G.induce s` and `H.induce t` are isomorphic. -/
+/-- *Godsil and Royle, Lemmas 6.2.2 and 6.2.3.* Given a core retract {lean}`s` of {lean}`G` and a
+core retract {lean}`t` of {lean}`H`, the graphs {lean}`G` and {lean}`H` map homomorphically to each
+other exactly when {lean}`G.induce s` and {lean}`H.induce t` are isomorphic. -/
 theorem nonempty_hom_and_hom_iff {G : SimpleGraph V} {H : SimpleGraph W} {s : Finset V}
     {t : Finset W} (hs : G.IsCoreRetract s) (ht : H.IsCoreRetract t) :
     (Nonempty (G →g H) ∧ Nonempty (H →g G)) ↔

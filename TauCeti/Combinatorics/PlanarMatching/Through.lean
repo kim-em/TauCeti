@@ -9,6 +9,8 @@ public import TauCeti.Combinatorics.PlanarMatching.HalfDiagram
 public import TauCeti.Combinatorics.PlanarMatching.TLDiagram
 import TauCeti.Logic.Equiv.Fin.Rotate
 
+set_option doc.verso true
+
 /-!
 # Cutting diagrams into half-diagrams
 
@@ -24,7 +26,7 @@ occur in reverse order; in the left-to-right top numbering their order is preser
 
 ## References
 
-* J. Chen, *The Temperley–Lieb categories and skein modules*, arXiv:1502.06845.
+* J. Chen, _The Temperley–Lieb categories and skein modules_, arXiv:1502.06845.
 * D. Ridout and Y. Saint-Aubin, *Standard modules, induction and the structure of the
   Temperley–Lieb algebra*, arXiv:1204.4505.
 -/
@@ -39,7 +41,7 @@ namespace TLDiagram
 variable {n m : ℕ}
 
 /-- The number of strands connecting the bottom to the top. The top boundary starts at
-label `n` in the counterclockwise numbering. Closed circles are not counted. -/
+label {lean}`n` in the counterclockwise numbering. Closed circles are not counted. -/
 def through (D : TLDiagram n m) : ℕ :=
   #{i : Fin n | n ≤ (D.matching.val.val (i.castAdd m) : ℕ)}
 
@@ -213,7 +215,7 @@ theorem topHalf_verticalReflect_val (D : TLDiagram n m) :
   exact congrArg (fun E : TLDiagram n m => E.bottomHalf.val) (verticalReflect_verticalReflect D)
 
 /-- The partner in the top half is the original cup partner, read left to right, or the
-point itself for a through strand. The cyclic label of `j` is `n + m - 1 - j`. -/
+point itself for a through strand. The cyclic label of {lean}`j` is $`n + m - 1 - j`. -/
 theorem topHalf_apply (D : TLDiagram n m) (j : Fin m) :
     D.topHalf.val j =
       if h : n ≤ (D.matching.val.val ⟨n + m - 1 - j, by omega⟩ : ℕ) then
@@ -228,7 +230,7 @@ theorem topHalf_apply (D : TLDiagram n m) (j : Fin m) :
   split_ifs <;> simp_all only <;> omega
 
 /-- A top point is a defect of the cut exactly when its original partner is on the bottom.
-The index `j` is left-to-right, hence its cyclic label is `n + m - 1 - j`. -/
+The index {lean}`j` is left-to-right, hence its cyclic label is $`n + m - 1 - j`. -/
 @[simp]
 theorem topHalf_apply_eq_self_iff (D : TLDiagram n m) (j : Fin m) :
     D.topHalf.val j = j ↔

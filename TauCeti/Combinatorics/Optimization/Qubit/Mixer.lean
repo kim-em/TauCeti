@@ -18,65 +18,81 @@ import TauCeti.Analysis.Normed.Algebra.MatrixExponential
 import TauCeti.LinearAlgebra.Eigenspace.DiagonalBasis
 import TauCeti.LinearAlgebra.Matrix.Dual.Basic
 import TauCeti.LinearAlgebra.Matrix.Diagonal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The transverse-field mixer
 
-The **transverse-field mixer** on the qubits `ι` is the operator `TauCeti.mixer ι = ∑ i, X_i`,
-the sum of the Pauli operators `X` on all qubits. Its entry at `(x, y)` is `1` when the
-configurations `x` and `y` differ in exactly one bit and `0` otherwise, so it is the adjacency
-matrix of the hypercube on the configurations. It is the driving term of quantum annealing and
-of the quantum approximate optimization algorithm, and its top eigenvector, the uniform
-superposition `TauCeti.plusState ι`, is the state both start from.
+The *transverse-field mixer* on the qubits $`\iota` is the operator
+{forward_lean (ns := TauCeti)}`mixer ι` $`= \sum_i X_i`, the sum of the Pauli operators $`X` on
+all qubits. Its entry at $`(x, y)` is $`1` when the configurations $`x` and $`y` differ in exactly
+one bit and $`0` otherwise, so it is the adjacency matrix of the hypercube on the configurations.
+It is the driving term of quantum annealing and of the quantum approximate optimization algorithm,
+and its top eigenvector, the uniform superposition {forward_lean (ns := TauCeti)}`plusState ι`, is
+the state both start from.
 
-The mixer is diagonalized by the products of spins: for each set `S` of qubits, the vector
-`x ↦ ∏ i ∈ S, spin x i` (a Walsh character of the configurations) is an eigenvector with
-eigenvalue `n - 2 |S|`, where `n` is the number of qubits, because flipping bit `i` changes its
-sign exactly when `i ∈ S`. These `2 ^ n` vectors are pairwise orthogonal, so they form a basis,
-`TauCeti.mixerEigenbasis ι`. Everything else follows from this basis: the eigenspaces and their
-dimensions `n.choose k`, the spectrum `{n - 2 k}`, the characteristic polynomial, the simplicity
-of the extreme eigenvalues `n` and `-n`, and the exponential, whose entry at `(x, y)` only
-depends on the number `d` of bits in which `x` and `y` differ.
+The mixer is diagonalized by the products of spins: for each set $`S` of qubits, the vector
+{forward_lean (ns := TauCeti)}`fun x ↦ ∏ i ∈ S, spin x i` (a Walsh character of the configurations)
+is an eigenvector with eigenvalue $`n - 2 |S|`, where $`n` is the number of qubits, because flipping
+bit $`i` changes its sign exactly when $`i \in S`. These $`2^n` vectors are pairwise orthogonal, so
+they form a basis, {forward_lean (ns := TauCeti)}`mixerEigenbasis ι`. Everything else follows from
+this basis: the eigenspaces and their dimensions $`\binom{n}{k}`, the spectrum $`\{n - 2k\}`, the
+characteristic polynomial, the simplicity of the extreme eigenvalues $`n` and $`-n`, and the
+exponential, whose entry at $`(x, y)` only depends on the number $`d` of bits in which $`x` and
+$`y` differ.
 
 ## Main definitions
 
-* `TauCeti.mixer ι`: the transverse-field mixer `∑ i, X_i`.
-* `TauCeti.plusState ι`: the uniform superposition, with every entry `2 ^ (-n / 2)`.
-* `TauCeti.mixerEigenbasis ι`: the basis of eigenvectors `x ↦ ∏ i ∈ S, spin x i`.
+* {forward_lean (ns := TauCeti)}`mixer ι`: the transverse-field mixer $`\sum_i X_i`.
+* {forward_lean (ns := TauCeti)}`plusState ι`: the uniform superposition, with every entry
+  $`2^{-n / 2}`.
+* {forward_lean (ns := TauCeti)}`mixerEigenbasis ι`: the basis of eigenvectors
+  {forward_lean (ns := TauCeti)}`fun x ↦ ∏ i ∈ S, spin x i`.
 
 ## Main results
 
-* `TauCeti.mixer_apply_eq_ite`, `TauCeti.mixer_apply_self`: the mixer is the adjacency matrix of
-  the hypercube, with zero diagonal.
-* `TauCeti.mixer_mulVec_mixerEigenbasis`, `TauCeti.hasEigenvector_mixer`: the vector of `S` is an
-  eigenvector with eigenvalue `n - 2 |S|`.
-* `TauCeti.star_mixerEigenbasis_dotProduct`: the eigenbasis is orthogonal.
-* `TauCeti.eigenspace_mixer`, `TauCeti.finrank_eigenspace_mixer`: the eigenspace of `n - 2 k` is
-  spanned by the vectors of the sets of size `k`, and has dimension `n.choose k`.
-* `TauCeti.spectrum_mixer`, `TauCeti.isGreatest_spectrum_mixer`,
-  `TauCeti.isLeast_spectrum_mixer`: the spectrum is `{n - 2 |S|}`, from `-n` to `n`.
-* `TauCeti.charpoly_mixer`: the characteristic polynomial is
-  `∏ k ∈ range (n + 1), (X - (n - 2 k)) ^ n.choose k`.
-* `TauCeti.eigenspace_mixer_card`, `TauCeti.eigenspace_mixer_neg_card`: the top eigenspace is
-  spanned by `plusState ι` and the bottom one by `x ↦ ∏ i, spin x i`.
-* `TauCeti.star_plusState_dotProduct_plusState`, `TauCeti.norm_plusState`: `plusState ι` is a
-  unit vector; `TauCeti.plusState_re_pos` gives its positive entries.
-* `TauCeti.toMatrix_mixer_mixerEigenbasis`, `TauCeti.spectrum_mixer_complex`: the diagonal
-  matrix in the eigenbasis and the complex spectrum.
-* `TauCeti.exp_smul_mixer`: the entry of `exp (z • mixer)` at `(x, y)` is the product over the
-  qubits of `cosh z` where `x` and `y` agree and `sinh z` where they differ.
-* `TauCeti.exp_smul_mixer_apply`, `TauCeti.exp_neg_mul_I_smul_mixer_apply`: the entry of
-  `exp (z • mixer)` at `(x, y)` is `cosh z ^ (n - d) * sinh z ^ d`, and that of
-  `exp (-(β I) • mixer)` is `cos β ^ (n - d) * (-I sin β) ^ d`.
-* `TauCeti.exp_neg_add_pi_mul_I_smul_mixer`, `TauCeti.exp_neg_pi_mul_I_smul_mixer`: shifting `β`
-  by `π` multiplies `exp (-(β I) • mixer)` by `(-1) ^ n`, and at `β = π` it is `(-1) ^ n`.
+* {forward}`TauCeti.mixer_apply_eq_ite`, {forward}`TauCeti.mixer_apply_self`: the mixer is the
+  adjacency matrix of the hypercube, with zero diagonal.
+* {forward}`TauCeti.mixer_mulVec_mixerEigenbasis`, {forward}`TauCeti.hasEigenvector_mixer`: the
+  vector of $`S` is an eigenvector with eigenvalue $`n - 2 |S|`.
+* {forward}`TauCeti.star_mixerEigenbasis_dotProduct`: the eigenbasis is orthogonal.
+* {forward}`TauCeti.eigenspace_mixer`, {forward}`TauCeti.finrank_eigenspace_mixer`: the eigenspace
+  of $`n - 2k` is spanned by the vectors of the sets of size $`k`, and has dimension
+  $`\binom{n}{k}`.
+* {forward}`TauCeti.spectrum_mixer`, {forward}`TauCeti.isGreatest_spectrum_mixer`,
+  {forward}`TauCeti.isLeast_spectrum_mixer`: the spectrum is $`\{n - 2 |S|\}`, from $`-n` to $`n`.
+* {forward}`TauCeti.charpoly_mixer`: the characteristic polynomial is
+  $`\prod_{k \in \operatorname{range}(n + 1)} (X - (n - 2k))^{\binom{n}{k}}`.
+* {forward}`TauCeti.eigenspace_mixer_card`, {forward}`TauCeti.eigenspace_mixer_neg_card`: the top
+  eigenspace is spanned by {forward_lean (ns := TauCeti)}`plusState ι` and the bottom one by
+  $`x \mapsto \prod_i \operatorname{spin}(x, i)`.
+* {forward}`TauCeti.star_plusState_dotProduct_plusState`, {forward}`TauCeti.norm_plusState`:
+  {forward_lean (ns := TauCeti)}`plusState ι` is a unit vector; {forward}`TauCeti.plusState_re_pos`
+  gives its positive entries.
+* {forward}`TauCeti.toMatrix_mixer_mixerEigenbasis`, {forward}`TauCeti.spectrum_mixer_complex`: the
+  diagonal matrix in the eigenbasis and the complex spectrum.
+* {forward}`TauCeti.exp_smul_mixer`: the entry of $`\exp(z \cdot \operatorname{mixer})` at $`(x, y)`
+  is the product over the qubits of $`\operatorname{cosh}(z)` where $`x` and $`y` agree and
+  $`\operatorname{sinh}(z)` where they differ.
+* {forward}`TauCeti.exp_smul_mixer_apply`, {forward}`TauCeti.exp_neg_mul_I_smul_mixer_apply`: the
+  entry of $`\exp(z \cdot \operatorname{mixer})` at $`(x, y)` is
+  $`\operatorname{cosh}(z)^{n - d} \cdot \operatorname{sinh}(z)^d`, and that of
+  $`\exp(-(\beta I) \cdot \operatorname{mixer})` is $`\cos(\beta)^{n - d} \cdot (-I \sin(\beta))^d`.
+* {forward}`TauCeti.exp_neg_add_pi_mul_I_smul_mixer`,
+  {forward}`TauCeti.exp_neg_pi_mul_I_smul_mixer`: shifting $`\beta` by $`\pi` multiplies
+  $`\exp(-(\beta I) \cdot \operatorname{mixer})` by $`(-1)^n`, and at $`\beta = \pi` it is
+  $`(-1)^n`.
 
 ## References
 
-* E. Farhi, J. Goldstone and S. Gutmann, *A quantum approximate optimization algorithm*,
-  arXiv:1411.4028, 2014, Section I, for the mixer `B` and the initial state `|s⟩`.
-* R. O'Donnell, *Analysis of Boolean Functions*, Cambridge University Press, 2014, Chapter 1, for
-  the Walsh characters; `TauCeti.walsh` is their form on `ι → ZMod 2`.
+* E. Farhi, J. Goldstone and S. Gutmann, _A quantum approximate optimization algorithm_,
+  arXiv:1411.4028, 2014, Section I, for the mixer $`B` and the initial state $`|s\rangle`.
+* R. O'Donnell, _Analysis of Boolean Functions_, Cambridge University Press, 2014, Chapter 1, for
+  the Walsh characters;
+  {name (scope := "TauCeti.Analysis.Fourier.BooleanCube.Walsh")}`TauCeti.walsh` is their form on
+  {forward_lean}`ι → ZMod 2`.
 -/
 
 noncomputable section
@@ -91,14 +107,15 @@ variable (ι : Type*) [Fintype ι] [DecidableEq ι]
 
 /-! ### The mixer and the uniform superposition -/
 
-/-- The **transverse-field mixer** on the qubits `ι`: the sum `∑ i, X_i` of the Pauli operators `X`
-on all qubits. Its entry at `(x, y)` is `1` when `x` and `y` differ in exactly one bit and `0`
-otherwise. -/
+/-- The *transverse-field mixer* on the qubits {lean}`ι`: the sum $`\sum_i X_i` of the Pauli
+operators {name}`X` on all qubits. Its entry at $`(x, y)` is $`1` when $`x` and $`y` differ in
+exactly one bit and $`0` otherwise. -/
 def mixer : Matrix (ι → Bool) (ι → Bool) ℂ :=
   ∑ i, pauliX i
 
-/-- The **uniform superposition** of the qubits `ι`: the vector with every entry `2 ^ (-n / 2)`,
-`n = Fintype.card ι`. It is the unit vector spanning the top eigenspace of the mixer. -/
+/-- The *uniform superposition* of the qubits {lean}`ι`: the vector with every entry $`2^{-n / 2}`,
+where $`n` is {lean}`Fintype.card ι`. It is the unit vector spanning the top eigenspace of the
+mixer. -/
 def plusState : (ι → Bool) → ℂ :=
   fun _ ↦ ((√2 : ℝ) : ℂ)⁻¹ ^ Fintype.card ι
 
@@ -113,23 +130,24 @@ theorem plusState_apply (x : ι → Bool) : plusState ι x = ((√2 : ℝ) : ℂ
   (rfl)
 
 omit [DecidableEq ι] in
-/-- Every amplitude of the uniform superposition has squared modulus `2⁻¹ ^ n`. -/
+/-- Every amplitude of the uniform superposition has squared modulus $`{2^{-1}}^n`. -/
 theorem norm_plusState_apply_sq (x : ι → Bool) :
     ‖plusState ι x‖ ^ 2 = ((2 : ℝ) ^ Fintype.card ι)⁻¹ := by
   simp [← pow_mul, pow_mul', Real.sq_sqrt]
 
-/-- The mixer sends a vector `v` to the sum of its values at the one-bit flips. -/
+/-- The mixer sends a vector {lean}`v` to the sum of its values at the one-bit flips. -/
 @[simp]
 theorem mixer_mulVec (v : (ι → Bool) → ℂ) : mixer ι *ᵥ v = fun x ↦ ∑ i, v (bitFlip i x) := by
   ext x
   simp [mixer_def, sum_mulVec, Finset.sum_apply]
 
-/-- The entry of the mixer at `(x, y)` is the number of bits whose flip takes `x` to `y`. -/
+/-- The entry of the mixer at $`(x, y)` is the number of bits whose flip takes {lean}`x` to
+{lean}`y`. -/
 theorem mixer_apply (x y : ι → Bool) : mixer ι x y = #{i | bitFlip i x = y} := by
   simp [mixer_def, Matrix.sum_apply, pauliX_apply]
 
-/-- The entry of the mixer at `(x, y)` is `1` when `x` and `y` differ in exactly one bit and `0`
-otherwise: the mixer is the adjacency matrix of the hypercube. -/
+/-- The entry of the mixer at $`(x, y)` is $`1` when {lean}`x` and {lean}`y` differ in exactly one
+bit and $`0` otherwise: the mixer is the adjacency matrix of the hypercube. -/
 theorem mixer_apply_eq_ite (x y : ι → Bool) :
     mixer ι x y = if #{i | x i ≠ y i} = 1 then 1 else 0 := by
   have h (i : ι) : bitFlip i x = y ↔ ({j | x j ≠ y j} : Finset ι) = {i} := by
@@ -155,7 +173,8 @@ theorem isHermitian_mixer : (mixer ι).IsHermitian := by
 
 /-! ### The eigenbasis -/
 
-/-- Summing `-c` over the qubits of `S` and `c` over the others gives `(n - 2 |S|) c`. -/
+/-- Summing $`-c` over the qubits of {lean}`S` and {lean}`c` over the others gives $`(n - 2 |S|) c`.
+-/
 private theorem sum_ite_mem_neg (S : Finset ι) (c : ℂ) :
     ∑ i, (if i ∈ S then -c else c) = ((Fintype.card ι : ℂ) - 2 * #S) * c := by
   have h (i : ι) : (if i ∈ S then -c else c) = c - 2 * if i ∈ S then c else 0 := by
@@ -164,15 +183,15 @@ private theorem sum_ite_mem_neg (S : Finset ι) (c : ℂ) :
     nsmul_eq_mul]
   ring
 
-/-- The spin product over a set `S` of qubits, written as a product over all qubits of a function
-of one bit. -/
+/-- The spin product over a set {lean}`S` of qubits, written as a product over all qubits of a
+function of one bit. -/
 private theorem prod_spin_eq_prod_ite (S : Finset ι) (x : ι → Bool) :
     ∏ i ∈ S, (spin x i : ℂ) = ∏ i, if i ∈ S then (if x i then -1 else 1) else 1 := by
   rw [prod_ite_mem, univ_inter]
   exact prod_congr rfl fun i _ ↦ by cases h : x i <;> simp [h]
 
-/-- A sum over the configurations of a function in product form times the spin product over `S`
-factors as a product over the qubits of one-bit sums. -/
+/-- A sum over the configurations of a function in product form times the spin product over
+{lean}`S` factors as a product over the qubits of one-bit sums. -/
 private theorem sum_prod_mul_prod_spin (g : ι → Bool → ℂ) (S : Finset ι) :
     ∑ y : ι → Bool, (∏ i, g i (y i)) * ∏ i ∈ S, (spin y i : ℂ) =
       ∏ i, ∑ b, g i b * if i ∈ S then (if b then -1 else 1) else 1 := by
@@ -192,9 +211,10 @@ private theorem dotProduct_prod_spin (S T : Finset ι) :
   simp only [hf, Fintype.prod_ite_zero, prod_const, card_univ, ← Finset.ext_iff]
 
 variable (ι) in
-/-- The **eigenbasis of the mixer**: the `2 ^ n` vectors `x ↦ ∏ i ∈ S, spin x i`, one for each set
-`S` of qubits. These are the Walsh characters of the configurations; they are pairwise
-orthogonal, and the vector of `S` is an eigenvector of the mixer with eigenvalue `n - 2 |S|`. -/
+/-- The *eigenbasis of the mixer*: the $`2^n` vectors
+{forward_lean (ns := TauCeti)}`fun x ↦ ∏ i ∈ S, spin x i`, one for each set $`S` of qubits. These
+are the Walsh characters of the configurations; they are pairwise orthogonal, and the vector of $`S`
+is an eigenvector of the mixer with eigenvalue $`n - 2 |S|`. -/
 def mixerEigenbasis : Basis (Finset ι) ℂ ((ι → Bool) → ℂ) :=
   basisOfLinearIndependentOfCardEqFinrank
     (linearIndependent_of_dotProduct_diagonal (w := fun T x ↦ ∏ i ∈ T, (spin x i : ℂ))
@@ -209,16 +229,16 @@ theorem mixerEigenbasis_apply (S : Finset ι) (x : ι → Bool) :
     mixerEigenbasis ι S x = ∏ i ∈ S, (spin x i : ℂ) := by
   simp [mixerEigenbasis]
 
-/-- The eigenbasis of the mixer is orthogonal: the Hermitian inner product of the vectors of `S`
-and `T` is `2 ^ n` if `S = T` and `0` otherwise. -/
+/-- The eigenbasis of the mixer is orthogonal: the Hermitian inner product of the vectors of
+{lean}`S` and {lean}`T` is $`2^n` if $`S = T` and $`0` otherwise. -/
 theorem star_mixerEigenbasis_dotProduct (S T : Finset ι) :
     star (mixerEigenbasis ι S) ⬝ᵥ mixerEigenbasis ι T =
       if S = T then 2 ^ Fintype.card ι else 0 := by
   rw [← dotProduct_prod_spin]
   simp [dotProduct]
 
-/-- The vector of `S` in the eigenbasis is an eigenvector of the mixer with eigenvalue
-`n - 2 |S|`. -/
+/-- The vector of {lean}`S` in the eigenbasis is an eigenvector of the mixer with eigenvalue
+$`n - 2 |S|`. -/
 theorem mixer_mulVec_mixerEigenbasis (S : Finset ι) :
     mixer ι *ᵥ mixerEigenbasis ι S =
       ((Fintype.card ι : ℂ) - 2 * #S) • mixerEigenbasis ι S := by
@@ -240,8 +260,8 @@ private theorem mulVecLin_mixer_mixerEigenbasis (S : Finset ι) :
       ((Fintype.card ι : ℂ) - 2 * #S) • mixerEigenbasis ι S := by
   rw [mulVecLin_apply, mixer_mulVec_mixerEigenbasis]
 
-/-- The vector of `S` in the eigenbasis is an eigenvector of the mixer with eigenvalue
-`n - 2 |S|`, in the language of `Module.End.HasEigenvector`. -/
+/-- The vector of {lean}`S` in the eigenbasis is an eigenvector of the mixer with eigenvalue
+$`n - 2 |S|`, in the language of {name}`Module.End.HasEigenvector`. -/
 theorem hasEigenvector_mixer (S : Finset ι) :
     End.HasEigenvector (mixer ι).mulVecLin ((Fintype.card ι : ℂ) - 2 * #S)
       (mixerEigenbasis ι S) :=
@@ -254,7 +274,8 @@ theorem toMatrix_mixer_mixerEigenbasis :
       diagonal (fun S : Finset ι ↦ (Fintype.card ι : ℂ) - 2 * S.card) :=
   ((mixerEigenbasis ι).toMatrix_eq_diagonal_iff _ _ _).2 mulVecLin_mixer_mixerEigenbasis
 
-/-- The complex spectrum consists of the values `card ι - 2 * card S`. -/
+/-- The complex spectrum consists of the values
+$`\operatorname{card} \iota - 2 \cdot \operatorname{card} S`. -/
 theorem spectrum_mixer_complex :
     spectrum ℂ (mixer ι) =
       Set.range (fun S : Finset ι ↦ (Fintype.card ι : ℂ) - 2 * S.card) := by
@@ -263,23 +284,23 @@ theorem spectrum_mixer_complex :
 
 /-! ### Eigenspaces, spectrum and characteristic polynomial -/
 
-/-- The eigenspace of the mixer for `μ` is spanned by the vectors of the eigenbasis of the sets
-`S` with `n - 2 |S| = μ`. -/
+/-- The eigenspace of the mixer for {lean}`μ` is spanned by the vectors of the eigenbasis of the
+sets $`S` with $`n - 2 |S| = \mu`. -/
 theorem eigenspace_mixer (μ : ℂ) :
     End.eigenspace (mixer ι).mulVecLin μ =
       Submodule.span ℂ (mixerEigenbasis ι '' {S | (Fintype.card ι : ℂ) - 2 * #S = μ}) :=
   (mixerEigenbasis ι).eigenspace_eq_span_image mulVecLin_mixer_mixerEigenbasis μ
 
 omit [DecidableEq ι] in
-/-- The eigenvalue `n - 2 |S|` determines the size of `S`. -/
+/-- The eigenvalue $`n - 2 |S|` determines the size of {lean}`S`. -/
 private theorem card_sub_two_mul_eq_iff {S : Finset ι} {k : ℕ} :
     (Fintype.card ι : ℂ) - 2 * #S = Fintype.card ι - 2 * k ↔ #S = k := by
   refine ⟨fun h ↦ ?_, fun h ↦ by rw [h]⟩
   have : ((#S : ℕ) : ℂ) = k := by linear_combination -h / 2
   exact_mod_cast this
 
-/-- The eigenspace of the mixer for `n - 2 k` has dimension `n.choose k`, the number of sets of `k`
-qubits; in particular it is `0` for `k > n`. -/
+/-- The eigenspace of the mixer for $`n - 2k` has dimension $`\binom{n}{k}`, the number of sets of
+{lean}`k` qubits; in particular it is $`0` for $`k > n`. -/
 theorem finrank_eigenspace_mixer (k : ℕ) :
     finrank ℂ (End.eigenspace (mixer ι).mulVecLin ((Fintype.card ι : ℂ) - 2 * k)) =
       (Fintype.card ι).choose k := by
@@ -287,7 +308,7 @@ theorem finrank_eigenspace_mixer (k : ℕ) :
     Nat.card_congr (Equiv.subtypeEquivRight fun _ ↦ card_sub_two_mul_eq_iff),
     Nat.card_eq_fintype_card, Fintype.card_finset_len]
 
-/-- The real spectrum of the mixer consists of the numbers `n - 2 |S|`, for the sets `S` of
+/-- The real spectrum of the mixer consists of the numbers $`n - 2 |S|`, for the sets $`S` of
 qubits. -/
 theorem spectrum_mixer :
     spectrum ℝ (mixer ι) = Set.range fun S : Finset ι ↦ (Fintype.card ι : ℝ) - 2 * #S := by
@@ -296,7 +317,7 @@ theorem spectrum_mixer :
   simp only [Set.mem_preimage, Set.mem_range, Complex.coe_algebraMap]
   exact exists_congr fun S ↦ by norm_cast
 
-/-- The largest eigenvalue of the mixer is the number `n` of qubits. -/
+/-- The largest eigenvalue of the mixer is the number $`n` of qubits. -/
 theorem isGreatest_spectrum_mixer : IsGreatest (spectrum ℝ (mixer ι)) (Fintype.card ι) := by
   rw [spectrum_mixer]
   refine ⟨⟨∅, by simp⟩, ?_⟩
@@ -304,7 +325,7 @@ theorem isGreatest_spectrum_mixer : IsGreatest (spectrum ℝ (mixer ι)) (Fintyp
   have : (0 : ℝ) ≤ #S := Nat.cast_nonneg _
   linarith
 
-/-- The smallest eigenvalue of the mixer is `-n`. -/
+/-- The smallest eigenvalue of the mixer is $`-n`. -/
 theorem isLeast_spectrum_mixer : IsLeast (spectrum ℝ (mixer ι)) (-Fintype.card ι) := by
   rw [spectrum_mixer]
   refine ⟨⟨univ, by simp only [card_univ]; ring⟩, ?_⟩
@@ -312,8 +333,8 @@ theorem isLeast_spectrum_mixer : IsLeast (spectrum ℝ (mixer ι)) (-Fintype.car
   have : (#S : ℝ) ≤ Fintype.card ι := by exact_mod_cast card_le_univ S
   linarith
 
-/-- **The characteristic polynomial of the mixer** is `∏ k ∈ range (n + 1), (X - (n - 2 k)) ^
-n.choose k`. -/
+/-- *The characteristic polynomial of the mixer* is
+$`\prod_{k \in \operatorname{range}(n + 1)} (X - (n - 2k))^{\binom{n}{k}}`. -/
 theorem charpoly_mixer :
     (mixer ι).charpoly =
       ∏ k ∈ range (Fintype.card ι + 1),
@@ -329,14 +350,14 @@ theorem charpoly_mixer :
 
 /-! ### The extreme eigenspaces -/
 
-/-- The uniform superposition is the multiple `2 ^ (-n / 2)` of the constant vector `1`, the
-vector of `∅` in the eigenbasis. -/
+/-- The uniform superposition is the multiple $`2^{-n / 2}` of the constant vector $`1`, the
+vector of {lean}`(∅ : Finset ι)` in the eigenbasis. -/
 theorem plusState_eq_smul_mixerEigenbasis_empty :
     plusState ι = (((√2 : ℝ) : ℂ)⁻¹ ^ Fintype.card ι) • mixerEigenbasis ι ∅ := by
   ext x
   simp
 
-/-- The uniform superposition is an eigenvector of the mixer with eigenvalue `n`. -/
+/-- The uniform superposition is an eigenvector of the mixer with eigenvalue $`n`. -/
 theorem mixer_mulVec_plusState : mixer ι *ᵥ plusState ι = (Fintype.card ι : ℂ) • plusState ι := by
   rw [plusState_eq_smul_mixerEigenbasis_empty, mulVec_smul, mixer_mulVec_mixerEigenbasis,
     smul_comm]
@@ -348,7 +369,7 @@ theorem star_plusState_dotProduct_plusState : star (plusState ι) ⬝ᵥ plusSta
     rw [← Complex.ofReal_mul, Real.mul_self_sqrt zero_le_two]; norm_num
   simp [dotProduct, ← mul_inv, ← mul_pow, h2]
 
-/-- **The top eigenvalue of the mixer is simple**: its eigenspace for `n` is spanned by the uniform
+/-- *The top eigenvalue of the mixer is simple*: its eigenspace for $`n` is spanned by the uniform
 superposition. -/
 theorem eigenspace_mixer_card :
     End.eigenspace (mixer ι).mulVecLin (Fintype.card ι : ℂ) =
@@ -359,8 +380,8 @@ theorem eigenspace_mixer_card :
   rw [eigenspace_mixer, hset, Set.image_singleton, plusState_eq_smul_mixerEigenbasis_empty,
     Submodule.span_singleton_smul_eq (Ne.isUnit (by simp))]
 
-/-- **The bottom eigenvalue of the mixer is simple**: its eigenspace for `-n` is spanned by the
-product `x ↦ ∏ i, spin x i` of all spins. -/
+/-- *The bottom eigenvalue of the mixer is simple*: its eigenspace for $`-n` is spanned by the
+product $`x \mapsto \prod_i \operatorname{spin}(x, i)` of all spins. -/
 theorem eigenspace_mixer_neg_card :
     End.eigenspace (mixer ι).mulVecLin (-(Fintype.card ι : ℂ)) =
       Submodule.span ℂ {fun x ↦ ∏ i, (spin x i : ℂ)} := by
@@ -406,8 +427,8 @@ theorem hasEigenvector_mixer_plusState :
 
 /-! ### The exponential -/
 
-/-- The matrix with entry `∏ i, (cosh z if x i = y i, sinh z otherwise)` at `(x, y)` scales the
-vector of `S` in the eigenbasis by `exp ((n - 2 |S|) z)`. -/
+/-- The matrix with entry $`\prod_i (\cosh(z) \text{ if } x(i) = y(i), \sinh(z) \text{ otherwise})`
+at $`(x, y)` scales the vector of {lean}`S` in the eigenbasis by $`\exp((n - 2 |S|) z)`. -/
 private theorem prod_cosh_sinh_mulVec_mixerEigenbasis (z : ℂ) (S : Finset ι) :
     (of fun x y : ι → Bool ↦ ∏ i, if x i = y i then Complex.cosh z else Complex.sinh z) *ᵥ
         mixerEigenbasis ι S =
@@ -425,10 +446,11 @@ private theorem prod_cosh_sinh_mulVec_mixerEigenbasis (z : ℂ) (S : Finset ι) 
     prod_congr rfl fun i _ ↦ hf i, prod_mul_distrib, ← Complex.exp_sum]
   simp [sum_ite_mem_neg, prod_spin_eq_prod_ite]
 
-/-- **The exponential of the mixer as a product over the qubits.** For complex `z`, the entry of
-`exp (z • mixer)` at `(x, y)` is the product over the qubits of `cosh z` where `x` and `y` agree
-and `sinh z` where they differ. Informally, this is the entry of the `n`-fold tensor power of
-the one-qubit `cosh z + sinh z X`. -/
+/-- *The exponential of the mixer as a product over the qubits.* For complex {lean}`z`, the entry of
+$`\exp(z \cdot \operatorname{mixer})` at $`(x, y)` is the product over the qubits of
+$`\operatorname{cosh}(z)` where $`x` and $`y` agree and $`\operatorname{sinh}(z)` where they differ.
+Informally, this is the entry of the $`n`-fold tensor power of the one-qubit
+$`\operatorname{cosh}(z) + \operatorname{sinh}(z, X)`. -/
 theorem exp_smul_mixer (z : ℂ) :
     NormedSpace.exp (z • mixer ι) =
       of fun x y ↦ ∏ i, if x i = y i then Complex.cosh z else Complex.sinh z := by
@@ -440,9 +462,10 @@ theorem exp_smul_mixer (z : ℂ) :
   rw [exp_mulVec_of_mulVec_eq_smul (hA S),
     prod_cosh_sinh_mulVec_mixerEigenbasis, Complex.exp_eq_exp_ℂ]
 
-/-- **The exponential of the mixer.** For complex `z`, the entry of `exp (z • mixer)` at `(x, y)`
-is `cosh z ^ (n - d) * sinh z ^ d`, where `d` is the number of bits in which `x` and `y`
-differ. -/
+/-- *The exponential of the mixer.* For complex {lean}`z`, the entry of
+$`\exp(z \cdot \operatorname{mixer})` at $`(x, y)` is
+$`\operatorname{cosh}(z)^{n - d} \cdot \operatorname{sinh}(z)^d`, where $`d` is the number of bits
+in which {lean}`x` and {lean}`y` differ. -/
 theorem exp_smul_mixer_apply (z : ℂ) (x y : ι → Bool) :
     NormedSpace.exp (z • mixer ι) x y =
       Complex.cosh z ^ (Fintype.card ι - #{i | x i ≠ y i}) *
@@ -453,9 +476,10 @@ theorem exp_smul_mixer_apply (z : ℂ) (x y : ι → Bool) :
   simp only [card_univ, ne_eq] at h ⊢
   omega
 
-/-- **The mixing operator.** For complex `β`, the entry of `exp (-(β I) • mixer)` at `(x, y)` is
-`cos β ^ (n - d) * (-I sin β) ^ d`, where `d` is the number of bits in which `x` and `y` differ.
-For real `β` this is the QAOA mixing unitary. -/
+/-- *The mixing operator.* For complex {lean}`β`, the entry of
+$`\exp(-(\beta I) \cdot \operatorname{mixer})` at $`(x, y)` is
+$`\cos(\beta)^{n - d} \cdot (-I \sin(\beta))^d`, where $`d` is the number of bits in which {lean}`x`
+and {lean}`y` differ. For real {lean}`β` this is the QAOA mixing unitary. -/
 theorem exp_neg_mul_I_smul_mixer_apply (β : ℂ) (x y : ι → Bool) :
     NormedSpace.exp (-(β * Complex.I) • mixer ι) x y =
       Complex.cos β ^ (Fintype.card ι - #{i | x i ≠ y i}) *
@@ -463,8 +487,8 @@ theorem exp_neg_mul_I_smul_mixer_apply (β : ℂ) (x y : ι → Bool) :
   rw [exp_smul_mixer_apply, Complex.cosh_neg, Complex.sinh_neg, Complex.cosh_mul_I,
     Complex.sinh_mul_I]
 
-/-- **The mixing operator is `π`-periodic up to sign.** Shifting `β` by `π` multiplies
-`exp (-(β I) • mixer)` by `(-1) ^ n`, `n` the number of qubits. -/
+/-- *The mixing operator is $`\pi`-periodic up to sign.* Shifting {lean}`β` by $`\pi` multiplies
+$`\exp(-(\beta I) \cdot \operatorname{mixer})` by $`(-1)^n`, $`n` the number of qubits. -/
 theorem exp_neg_add_pi_mul_I_smul_mixer (β : ℂ) :
     NormedSpace.exp (-((β + Real.pi) * Complex.I) • mixer ι) =
       (-1 : ℂ) ^ Fintype.card ι • NormedSpace.exp (-(β * Complex.I) • mixer ι) := by
@@ -478,7 +502,7 @@ theorem exp_neg_add_pi_mul_I_smul_mixer (β : ℂ) :
     show -(-Complex.sin β * Complex.I) = -1 * -(Complex.sin β * Complex.I) by ring, mul_pow]
   ring
 
-/-- The mixing operator at `β = π` is the scalar `(-1) ^ n`. -/
+/-- The mixing operator at $`\beta = \pi` is the scalar $`(-1)^n`. -/
 theorem exp_neg_pi_mul_I_smul_mixer :
     NormedSpace.exp (-(Real.pi * Complex.I) • mixer ι) = (-1 : ℂ) ^ Fintype.card ι • 1 := by
   simpa using exp_neg_add_pi_mul_I_smul_mixer (ι := ι) 0

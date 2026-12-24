@@ -10,17 +10,20 @@ import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Signed FKG and Holley inequalities
 
-The finite distributive-lattice inequalities `TauCeti.fkg_of_monotone` and
-`TauCeti.holley_of_monotone` extend Mathlib's `fkg` and `holley` to monotone test functions
-of either sign, by shifting them by constants.
+The finite distributive-lattice inequalities {forward}`TauCeti.fkg_of_monotone` and
+{forward}`TauCeti.holley_of_monotone` extend Mathlib's {name}`fkg` and {name}`holley` to monotone
+test functions of either sign, by shifting them by constants.
 
 ## References
 
-* G. Grimmett, *Probability on Graphs*, 2nd ed., Cambridge University Press, 2018,
+* G. Grimmett, _Probability on Graphs_, 2nd ed., Cambridge University Press, 2018,
   Theorems 4.4 and 4.11, pp. 60 and 63.
 -/
 
@@ -35,8 +38,8 @@ section Signed
 variable {α β : Type*} [DistribLattice α] [Fintype α]
   [CommRing β] [LinearOrder β] [IsStrictOrderedRing β] {μ f g : α → β}
 
-/-- **The FKG inequality** for monotone functions of either sign: Mathlib's `fkg` without the
-hypotheses `0 ≤ f` and `0 ≤ g`. -/
+/-- *The FKG inequality* for monotone functions of either sign: Mathlib's {name}`fkg` without the
+hypotheses $`0 \le f` and $`0 \le g`. -/
 theorem fkg_of_monotone (hμ₀ : 0 ≤ μ) (hf : Monotone f) (hg : Monotone g)
     (hμ : ∀ a b, μ a * μ b ≤ μ (a ⊓ b) * μ (a ⊔ b)) :
     (∑ a, μ a * f a) * ∑ a, μ a * g a ≤ (∑ a, μ a) * ∑ a, μ a * (f a * g a) := by
@@ -54,8 +57,8 @@ theorem fkg_of_monotone (hμ₀ : 0 ≤ μ) (hf : Monotone f) (hg : Monotone g)
   rw [h1, h1, h2] at key
   linarith
 
-/-- **The Holley inequality** for a monotone function of either sign: Mathlib's `holley`
-without the hypothesis `0 ≤ μ`. -/
+/-- *The Holley inequality* for a monotone function of either sign: Mathlib's {name}`holley`
+without the hypothesis $`0 \le \mu`. -/
 theorem holley_of_monotone (hf : 0 ≤ f) (hg : 0 ≤ g) (hμ : Monotone μ)
     (hfg : ∑ a, f a = ∑ a, g a) (h : ∀ a b, f a * g b ≤ f (a ⊓ b) * g (a ⊔ b)) :
     ∑ a, μ a * f a ≤ ∑ a, μ a * g a := by

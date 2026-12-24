@@ -6,27 +6,31 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Combinatorics.Matroid.Rank.ENat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Natural-number truncations of the rank function
 
-This file bounds the natural number `(M.eRk X).toNat`, which serves as the rank of `X` in
-rank-generating invariants of finite matroids such as the Tutte polynomial, and characterises the
-independent and the spanning sets through it.
+This file bounds the natural number {name}`ENat.toNat` of {name}`Matroid.eRk` applied to $`M` and
+$`X`, which serves as the rank of $`X` in rank-generating invariants of finite matroids such as the
+Tutte polynomial, and characterises the independent and the spanning sets through it.
 
 ## Main declarations
 
-* `Matroid.toNat_eRk_le_card`: the rank of a finite set is at most its cardinality.
-* `Matroid.toNat_eRk_le_toNat_eRank`: in a matroid of finite rank, the rank of a set is at most
-  the rank of the matroid.
-* `Matroid.toNat_eRk_le_toNat_eRk_add_card_sdiff`: adding the elements of a finite set `B` outside
-  a finite set `A` raises the rank by at most their number, `r(B) ≤ r(A) + |B \ A|`.
-* `Matroid.toNat_eRk_dual_add_toNat_eRank`: the rank in the dual of a finite subset `X` of the
-  ground set satisfies `r✶(X) + r(E) = r(E \ X) + |X|`, in natural numbers.
-* `Matroid.indep_iff_toNat_eRk_eq_card`: a finite set is independent exactly when its rank is its
-  cardinality.
-* `Matroid.spanning_iff_toNat_eRk_eq_toNat_eRank`: in a matroid of finite rank, a subset of the
-  ground set is spanning exactly when its rank is the rank of the matroid.
+* {forward}`Matroid.toNat_eRk_le_card`: the rank of a finite set is at most its cardinality.
+* {forward}`Matroid.toNat_eRk_le_toNat_eRank`: in a matroid of finite rank, the rank of a set is at
+  most the rank of the matroid.
+* {forward}`Matroid.toNat_eRk_le_toNat_eRk_add_card_sdiff`: adding the elements of a finite set $`B`
+  outside a finite set $`A` raises the rank by at most their number,
+  $`r(B) \le r(A) + |B \setminus A|`.
+* {forward}`Matroid.toNat_eRk_dual_add_toNat_eRank`: the rank in the dual of a finite subset $`X` of
+  the ground set satisfies $`r^{*}(X) + r(E) = r(E \setminus X) + |X|`, in natural numbers.
+* {forward}`Matroid.indep_iff_toNat_eRk_eq_card`: a finite set is independent exactly when its rank
+  is its cardinality.
+* {forward}`Matroid.spanning_iff_toNat_eRk_eq_toNat_eRank`: in a matroid of finite rank, a subset of
+  the ground set is spanning exactly when its rank is the rank of the matroid.
 -/
 
 public section
@@ -45,8 +49,8 @@ lemma toNat_eRk_le_card (A : Finset α) : (M.eRk A).toNat ≤ A.card := by
 lemma toNat_eRk_le_toNat_eRank [M.RankFinite] (X : Set α) : (M.eRk X).toNat ≤ M.eRank.toNat :=
   ENat.toNat_le_toNat (M.eRk_le_eRank X) (M.eRank_ne_top_iff.2 inferInstance)
 
-/-- The rank of a finite set `B` is at most the rank of a finite set `A` plus the number of
-elements of `B` outside `A`, that is, `r(B) ≤ r(A) + |B \ A|`. -/
+/-- The rank of a finite set {lean}`B` is at most the rank of a finite set {lean}`A` plus the number
+of elements of {lean}`B` outside {lean}`A`, that is, $`r(B) \le r(A) + |B \setminus A|`. -/
 lemma toNat_eRk_le_toNat_eRk_add_card_sdiff [DecidableEq α] (A B : Finset α) :
     (M.eRk B).toNat ≤ (M.eRk A).toNat + (B \ A).card := by
   have h : M.eRk B ≤ M.eRk A + (B \ A).card := by
@@ -58,8 +62,8 @@ lemma toNat_eRk_le_toNat_eRk_add_card_sdiff [DecidableEq α] (A B : Finset α) :
   rw [← ENat.toNat_natCast (B \ A).card, ← ENat.toNat_add hA (ENat.natCast_ne_top _)]
   exact ENat.toNat_le_toNat h (by simp [hA])
 
-/-- In a matroid of finite rank, the rank in the dual `M✶` of a finite subset `X` of the ground
-set satisfies `r✶(X) + r(E) = r(E \ X) + |X|`, in natural numbers. -/
+/-- In a matroid of finite rank, the rank in the dual {lean}`M✶` of a finite subset {lean}`X` of the
+ground set satisfies $`r^{*}(X) + r(E) = r(E \setminus X) + |X|`, in natural numbers. -/
 lemma toNat_eRk_dual_add_toNat_eRank [M.RankFinite] {X : Set α} (hX : X.Finite)
     (hXE : X ⊆ M.E := by aesop_mat) :
     (M✶.eRk X).toNat + M.eRank.toNat = (M.eRk (M.E \ X)).toNat + X.ncard := by

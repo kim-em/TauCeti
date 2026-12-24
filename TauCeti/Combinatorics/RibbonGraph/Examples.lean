@@ -7,29 +7,32 @@ module
 
 public import TauCeti.Combinatorics.PermutationTriple.Examples
 public import TauCeti.Combinatorics.RibbonGraph.Genus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Examples of dessins d'enfants
 
 This file realizes the standard small permutation triples as finite bipartite ribbon graphs and
-computes their cells.  In positive degree `n`, the cyclic dessin is an `n`-star: one black
-vertex, `n` white vertices, `n` edges, and one face; in degree zero it is the formal empty dessin,
-with no edges, vertices, or faces.  The dessin of `z ↦ 4z(1 - z)` is a two-edge segment.  The
+computes their cells.  In positive degree $`n`, the cyclic dessin is an $`n`-star: one black
+vertex, $`n` white vertices, $`n` edges, and one face; in degree zero it is the formal empty dessin,
+with no edges, vertices, or faces.  The dessin of $`z \mapsto 4z(1 - z)` is a two-edge segment.  The
 degree-four Euclidean example has one vertex of each colour and two faces, so it lies on a torus.
 The degree-three symmetric example has one black vertex, two white vertices, and two faces.
 
-The definitions use the general construction from permutation triples.  The cell counts below
-spell out the resulting graphs without choosing representatives for their quotient vertex and
-face types, and the Euler characteristic and genus computations agree with the corresponding
-triple invariants.  The definitions are computable and exposed, so their invariants also evaluate
-directly: for instance, `torusDessin.genus = 1` holds by `decide`, and `#eval torusDessin.eulerChar`
-returns `0`.
+The definitions use the general construction from permutation triples. The cell counts below spell
+out the resulting graphs without choosing representatives for their quotient vertex and face types,
+and the Euler characteristic and genus computations agree with the corresponding triple invariants.
+The definitions are computable and exposed, so their invariants also evaluate directly: for
+instance, {forward_lean (ns := TauCeti.BipartiteRibbonGraph)}`torusDessin.genus = 1` holds by
+{name}`decide`, and {syntax command}`#eval torusDessin.eulerChar` returns $`0`.
 
 ## References
 
-* S. K. Lando, A. K. Zvonkin, *Graphs on Surfaces and Their Applications*, Encyclopaedia of
+* S. K. Lando, A. K. Zvonkin, _Graphs on Surfaces and Their Applications_, Encyclopaedia of
   Mathematical Sciences 141, Springer 2004, §1.3 and §1.5.
-* E. Girondo, G. González-Diez, *Introduction to Compact Riemann Surfaces and Dessins d'Enfants*,
+* E. Girondo, G. González-Diez, _Introduction to Compact Riemann Surfaces and Dessins d'Enfants_,
   London Mathematical Society Student Texts 79, Cambridge University Press 2012, §4.2.
 -/
 
@@ -43,14 +46,15 @@ open PermutationTriple
 
 /-! ### The cyclic star -/
 
-/-- The dessin of the cyclic triple of degree `n`.  In positive degree it is the `n`-star. -/
+/-- The dessin of the cyclic triple of degree {lean}`n`. In positive degree it is the
+{lean}`n`-star. -/
 @[expose] def cyclicDessin (n : ℕ) : BipartiteRibbonGraph :=
   (cyclicTriple n).ribbonGraph
 
 /-- The cyclic dessin is the ribbon graph constructed from the cyclic permutation triple. -/
 theorem cyclicDessin_def : cyclicDessin n = (cyclicTriple n).ribbonGraph := (rfl)
 
-/-- The cyclic dessin has `n` edges. -/
+/-- The cyclic dessin has {lean}`n` edges. -/
 @[simp] theorem card_E_cyclicDessin : Fintype.card (cyclicDessin n).E = n := by
   rw [cyclicDessin_def]
   exact PermutationTriple.card_E_ribbonGraph _
@@ -100,7 +104,7 @@ theorem cyclicDessin_def : cyclicDessin n = (cyclicTriple n).ribbonGraph := (rfl
 
 /-! ### The segment dessin -/
 
-/-- The two-edge segment dessin associated to the map `z ↦ 4z(1 - z)`. -/
+/-- The two-edge segment dessin associated to the map $`z \mapsto 4z(1 - z)`. -/
 @[expose] def segmentDessin : BipartiteRibbonGraph :=
   chebyshevTriple.ribbonGraph
 
@@ -144,7 +148,7 @@ theorem segmentDessin_def : segmentDessin = chebyshevTriple.ribbonGraph := (rfl)
 
 /-! ### The torus dessin -/
 
-/-- The four-edge dessin associated to `torusTriple`. -/
+/-- The four-edge dessin associated to {name}`torusTriple`. -/
 @[expose] def torusDessin : BipartiteRibbonGraph :=
   torusTriple.ribbonGraph
 
@@ -185,11 +189,11 @@ theorem torusDessin_def : torusDessin = torusTriple.ribbonGraph := (rfl)
 
 /-! ### The symmetric degree-three dessin -/
 
-/-- The three-edge dessin associated to the triple with monodromy group `S₃`. -/
+/-- The three-edge dessin associated to the triple with monodromy group $`S_3`. -/
 @[expose] def s3Dessin : BipartiteRibbonGraph :=
   s3Triple.ribbonGraph
 
-/-- The symmetric degree-three dessin is the ribbon graph constructed from `s3Triple`. -/
+/-- The symmetric degree-three dessin is the ribbon graph constructed from {name}`s3Triple`. -/
 theorem s3Dessin_def : s3Dessin = s3Triple.ribbonGraph := (rfl)
 
 /-- The symmetric degree-three dessin has three edges. -/

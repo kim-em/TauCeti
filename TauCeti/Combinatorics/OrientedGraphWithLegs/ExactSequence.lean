@@ -9,48 +9,64 @@ public import Mathlib.Algebra.Exact.Basic
 public import TauCeti.Combinatorics.OrientedGraphWithLegs.CompactlySupportedCohomology
 public import TauCeti.Combinatorics.OrientedGraphWithLegs.OrdinaryCohomology
 import Mathlib.LinearAlgebra.Finsupp.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The exact sequence of a graph with legs
 
-For an `OrientedGraphWithLegs` with finitely many vertices and coefficients in a module `M`, the
-compactly supported and the ordinary cohomology are related by the exact sequence
-`0 → H0c → H0 → M^{legs} → H1c → H1`, where `M^{legs}` is the module of functions on the legs. When
-there are also finitely many relatively compact edges, the sequence continues exactly to `→ 0`.
-The four maps are:
+For an {forward_lean (ns := TauCeti.OrientedGraphWithLegs)}`OrientedGraphWithLegs` with finitely
+many vertices and coefficients in a module $`M`, the compactly supported and the ordinary cohomology
+are related by the exact sequence $`0 \to H^0_c \to H^0 \to M^{\mathrm{legs}} \to H^1_c \to H^1`,
+where $`M^{\mathrm{legs}}` is the module of functions on the legs. When there are also finitely many
+relatively compact edges, the sequence continues exactly to $`\to 0`. The four maps are:
 
-* `OrientedGraphWithLegs.H0cToH0`, the inclusion of finitely supported vertex cochains;
-* `OrientedGraphWithLegs.H0ToLegs`, sending a locally constant vertex cochain to its value at the
-  end of each leg minus its value at the origin, a missing endpoint contributing zero, so that a
-  leg with marked origin `v` receives `-φ v` and a leg with marked end `v` receives `φ v`;
-* `OrientedGraphWithLegs.legsToH1c`, sending a cochain on the legs to the class of its extension
-  by zero to all edges;
-* `OrientedGraphWithLegs.H1cToH1`, restricting a finitely supported edge cochain to the relatively
-  compact edges.
+* {forward (full := TauCeti.OrientedGraphWithLegs.H0cToH0)}`OrientedGraphWithLegs.H0cToH0`, the
+  inclusion of finitely supported vertex cochains;
+* {forward (full := TauCeti.OrientedGraphWithLegs.H0ToLegs)}`OrientedGraphWithLegs.H0ToLegs`,
+  sending a locally constant vertex cochain to its value at the end of each leg minus its value at
+  the origin, a missing endpoint contributing zero, so that a leg with marked origin $`v` receives
+  $`-\varphi v` and a leg with marked end $`v` receives $`\varphi v`;
+* {forward (full := TauCeti.OrientedGraphWithLegs.legsToH1c)}`OrientedGraphWithLegs.legsToH1c`,
+  sending a cochain on the legs to the class of its extension by zero to all edges;
+* {forward (full := TauCeti.OrientedGraphWithLegs.H1cToH1)}`OrientedGraphWithLegs.H1cToH1`,
+  restricting a finitely supported edge cochain to the relatively compact edges.
 
-The legs carry the difference between the two theories: `H0` drops the condition that a cochain
-vanish at the marked endpoints of the legs, and `H1` drops the edge cochains supported on the legs.
-In the absence of legs, `H1c` and `H1` agree (`H1cEquivH1`) for a graph with finitely many edges.
+The legs carry the difference between the two theories: $`H_0` drops the condition that a cochain
+vanish at the marked endpoints of the legs, and $`H_1` drops the edge cochains supported on the
+legs. In the absence of legs, {forward_lean (ns := TauCeti.OrientedGraphWithLegs)}`H1c` and $`H_1`
+agree ({forward (full := TauCeti.OrientedGraphWithLegs.H1cEquivH1)}`H1cEquivH1`) for a graph with
+finitely many edges.
 
 ## Main results
 
-* `OrientedGraphWithLegs.H0cToH0_injective`: exactness at `H0c`.
-* `OrientedGraphWithLegs.exact_H0cToH0_H0ToLegs`: exactness at `H0`.
-* `OrientedGraphWithLegs.exact_H0ToLegs_legsToH1c`: exactness at `M^{legs}`.
-* `OrientedGraphWithLegs.exact_legsToH1c_H1cToH1`: exactness at `H1c`.
-* `OrientedGraphWithLegs.H1cToH1_surjective`: exactness at `H1`, when there are finitely many
-  relatively compact edges.
+* {forward (full := TauCeti.OrientedGraphWithLegs.H0cToH0_injective)}`OrientedGraphWithLegs.H0cToH0_injective`:
+  exactness at {forward_lean (ns := TauCeti.OrientedGraphWithLegs)}`H0c`.
+* {forward (full := TauCeti.OrientedGraphWithLegs.exact_H0cToH0_H0ToLegs)}`OrientedGraphWithLegs.exact_H0cToH0_H0ToLegs`:
+  exactness at $`H_0`.
+* {forward (full := TauCeti.OrientedGraphWithLegs.exact_H0ToLegs_legsToH1c)}`OrientedGraphWithLegs.exact_H0ToLegs_legsToH1c`:
+  exactness at $`M^{\mathrm{legs}}`.
+* {forward (full := TauCeti.OrientedGraphWithLegs.exact_legsToH1c_H1cToH1)}`OrientedGraphWithLegs.exact_legsToH1c_H1cToH1`:
+  exactness at {forward_lean (ns := TauCeti.OrientedGraphWithLegs)}`H1c`.
+* {forward (full := TauCeti.OrientedGraphWithLegs.H1cToH1_surjective)}`OrientedGraphWithLegs.H1cToH1_surjective`:
+  exactness at $`H_1`, when there are finitely many relatively compact edges.
 
-Finiteness of the vertices is needed at `H0` and `H1c`: on the line with vertices `ℤ` and an edge
-from each `n` to `n + 1` there are no legs, `H0c` vanishes while the constants lie in `H0`, and
-`H1c` is `M` (by summing the values) while `H1` vanishes. It also leaves only finitely many legs,
-so that `legsToH1c` can extend a cochain on the legs by zero to a finitely supported edge cochain.
-Finiteness of the relatively compact edges is needed at `H1`: one vertex with infinitely many loops
-has `H1c` the finitely supported and `H1` all functions on the loops.
+Finiteness of the vertices is needed at $`H_0` and
+{forward_lean (ns := TauCeti.OrientedGraphWithLegs)}`H1c`: on the line with vertices $`\mathbb{Z}`
+and an edge from each $`n` to $`n + 1` there are no legs,
+{forward_lean (ns := TauCeti.OrientedGraphWithLegs)}`H0c` vanishes while the constants lie in
+$`H_0`, and {forward_lean (ns := TauCeti.OrientedGraphWithLegs)}`H1c` is $`M` (by summing the
+values) while $`H_1` vanishes. It also leaves only finitely many legs, so that
+{forward (full := TauCeti.OrientedGraphWithLegs.legsToH1c)}`legsToH1c` can extend a cochain on the
+legs by zero to a finitely supported edge cochain. Finiteness of the relatively compact edges is
+needed at $`H_1`: one vertex with infinitely many loops has
+{forward_lean (ns := TauCeti.OrientedGraphWithLegs)}`H1c` the finitely supported and $`H_1` all
+functions on the loops.
 
 ## References
 
-* P. Colmez, G. Dospinescu and W. Nizioł, *Cohomologie des courbes analytiques p-adiques*,
+* P. Colmez, G. Dospinescu and W. Nizioł, _Cohomologie des courbes analytiques p-adiques_,
   Remarque 1.2.
 -/
 
@@ -77,7 +93,7 @@ private theorem elim_tgt?_sub_elim_src?_of_mem {e : G.Edge} (he : e ∈ G.compac
     (G.tgt? e).elim 0 φ - (G.src? e).elim 0 φ = φ (G.tgt ⟨e, he⟩) - φ (G.src ⟨e, he⟩) := by
   rw [G.tgt?_of_mem he, G.src?_of_mem he, Option.elim_some, Option.elim_some]
 
-/-- A vertex cochain lies in `H0` exactly when its endpoint difference, with missing endpoints
+/-- A vertex cochain lies in {name}`H0` exactly when its endpoint difference, with missing endpoints
 contributing zero, vanishes on every relatively compact edge. -/
 private theorem mem_H0_iff_elim_tgt?_sub_elim_src? {φ : G.Vertex → M} :
     φ ∈ G.H0 R M ↔ ∀ e : G.compactEdges, (G.tgt? e).elim 0 φ - (G.src? e).elim 0 φ = 0 := by
@@ -98,32 +114,32 @@ private theorem mapDomain_val_apply_of_notMem {s : Set G.Edge} [Finite s] (x : s
 /-! ### Degree zero -/
 
 /-- The inclusion of degree-zero compactly supported cohomology into degree-zero cohomology: a
-finitely supported vertex cochain in `H0c` is in particular a vertex cochain in `H0`. -/
+finitely supported vertex cochain in {name}`H0c` is in particular a vertex cochain in {name}`H0`. -/
 noncomputable def H0cToH0 : G.H0c R M h →ₗ[R] G.H0 R M :=
   (Finsupp.lcoeFun ∘ₗ (G.H0c R M h).subtype).codRestrict _ fun c ↦
     (G.mem_H0_iff R M).mpr ((G.mem_H0c_iff R M h).mp c.property).1
 
-/-- The inclusion `H0cToH0` forgets finiteness of the support. -/
+/-- The inclusion {name}`H0cToH0` forgets finiteness of the support. -/
 @[simp]
 theorem coe_H0cToH0_apply (c : G.H0c R M h) :
     (G.H0cToH0 R M h c : G.Vertex → M) = ⇑(c : G.Vertex →₀ M) :=
   (rfl)
 
-/-- Exactness at `H0c`: the inclusion of `H0c` into `H0` is injective. -/
+/-- Exactness at {name}`H0c`: the inclusion of {name}`H0c` into {name}`H0` is injective. -/
 theorem H0cToH0_injective : Function.Injective (G.H0cToH0 R M h) := fun _ _ hc ↦
   Subtype.ext (DFunLike.coe_injective (by simpa using congrArg Subtype.val hc))
 
-/-- The map from degree-zero cohomology to the cochains on the legs. A vertex cochain `φ` is sent
-to `φ` at the end of each leg minus `φ` at its origin, a missing endpoint contributing zero; this is
-the value on the legs of the compactly supported coboundary. -/
+/-- The map from degree-zero cohomology to the cochains on the legs. A vertex cochain $`\varphi` is
+sent to $`\varphi` at the end of each leg minus $`\varphi` at its origin, a missing endpoint
+contributing zero; this is the value on the legs of the compactly supported coboundary. -/
 noncomputable def H0ToLegs : G.H0 R M →ₗ[R] ((↑G.compactEdgesᶜ : Type _) → M) :=
   (LinearMap.pi fun e : (↑G.compactEdgesᶜ : Type _) ↦
       (G.tgt? e).elim 0 (LinearMap.proj (R := R) (φ := fun _ : G.Vertex ↦ M)) -
         (G.src? e).elim 0 (LinearMap.proj (R := R) (φ := fun _ : G.Vertex ↦ M))) ∘ₗ
     (G.H0 R M).subtype
 
-/-- The value of `H0ToLegs φ` on a leg is the value of `φ` at its end minus the value at its
-origin, a missing endpoint contributing zero. -/
+/-- The value of {forward_lean}`H0ToLegs φ` on a leg is the value of {lean}`φ` at its end minus the
+value at its origin, a missing endpoint contributing zero. -/
 @[simp]
 theorem H0ToLegs_apply (φ : G.H0 R M) (e : (↑G.compactEdgesᶜ : Type _)) :
     G.H0ToLegs R M φ e = (G.tgt? e).elim 0 (φ : G.Vertex → M) - (G.src? e).elim 0 φ := by
@@ -131,24 +147,24 @@ theorem H0ToLegs_apply (φ : G.H0 R M) (e : (↑G.compactEdgesᶜ : Type _)) :
     LinearMap.pi_apply, LinearMap.sub_apply]
   cases G.tgt? e <;> cases G.src? e <;> rfl
 
-/-- The compactly supported coboundary of a cochain in `H0`, for finitely many vertices, vanishes
-on the relatively compact edges. -/
+/-- The compactly supported coboundary of a cochain in {name}`H0`, for finitely many vertices,
+vanishes on the relatively compact edges. -/
 private theorem compactlySupportedCoboundary_equivFunOnFinite_symm_of_mem [Finite G.Vertex]
     (φ : G.H0 R M) {e : G.Edge} (he : e ∈ G.compactEdges) :
     G.compactlySupportedCoboundary R M h (Finsupp.equivFunOnFinite.symm φ) e = 0 := by
   rw [compactlySupportedCoboundary_apply, Finsupp.coe_equivFunOnFinite_symm]
   exact (G.mem_H0_iff_elim_tgt?_sub_elim_src? R M).mp φ.property ⟨e, he⟩
 
-/-- The compactly supported coboundary of a cochain in `H0`, for finitely many vertices, is given
-by `H0ToLegs` on the legs. -/
+/-- The compactly supported coboundary of a cochain in {name}`H0`, for finitely many vertices, is
+given by {name}`H0ToLegs` on the legs. -/
 private theorem compactlySupportedCoboundary_equivFunOnFinite_symm_of_notMem [Finite G.Vertex]
     (φ : G.H0 R M) {e : G.Edge} (he : e ∉ G.compactEdges) :
     G.compactlySupportedCoboundary R M h (Finsupp.equivFunOnFinite.symm φ) e =
       G.H0ToLegs R M φ ⟨e, he⟩ := by
   rw [compactlySupportedCoboundary_apply, H0ToLegs_apply, Finsupp.coe_equivFunOnFinite_symm]
 
-/-- Exactness at `H0`: for finitely many vertices, a cochain in `H0` vanishes under `H0ToLegs`
-exactly when it lies in `H0c`. -/
+/-- Exactness at {name}`H0`: for finitely many vertices, a cochain in {name}`H0` vanishes under
+{name}`H0ToLegs` exactly when it lies in {name}`H0c`. -/
 theorem exact_H0cToH0_H0ToLegs [Finite G.Vertex] :
     Function.Exact (G.H0cToH0 R M h) (G.H0ToLegs R M) := by
   intro φ
@@ -175,7 +191,7 @@ variable (R M : Type*) [Ring R] [AddCommGroup M] [Module R M] (h : G.LocallyFini
 
 /-- The map from the cochains on the legs to degree-one compactly supported cohomology: a cochain
 on the legs is sent to the class of its extension by zero to all edges. The legs are finite in
-number, by `LocallyFiniteNonLoop.finite_compactEdges_compl`, so the extension is finitely
+number, by {name}`LocallyFiniteNonLoop.finite_compactEdges_compl`, so the extension is finitely
 supported. -/
 noncomputable def legsToH1c [Finite G.Vertex] :
     ((↑G.compactEdgesᶜ : Type _) → M) →ₗ[R] G.H1c R M h :=
@@ -183,8 +199,8 @@ noncomputable def legsToH1c [Finite G.Vertex] :
   (G.compactlySupportedCoboundary R M h).range.mkQ ∘ₗ Finsupp.lmapDomain M R Subtype.val ∘ₗ
     (Finsupp.linearEquivFunOnFinite R M _).symm.toLinearMap
 
-/-- `legsToH1c x` is the class of any finitely supported edge cochain that vanishes on the
-relatively compact edges and agrees with `x` on the legs. -/
+/-- {forward_lean}`legsToH1c x` is the class of any finitely supported edge cochain that vanishes on
+the relatively compact edges and agrees with {lean}`x` on the legs. -/
 theorem legsToH1c_eq_mk [Finite G.Vertex] {x : (↑G.compactEdgesᶜ : Type _) → M}
     {y : G.Edge →₀ M} (hc : ∀ e : G.compactEdges, y e = 0)
     (hl : ∀ e : (↑G.compactEdgesᶜ : Type _), y e = x e) :
@@ -217,8 +233,8 @@ noncomputable def H1cToH1 : G.H1c R M h →ₗ[R] G.H1 R M :=
       rintro _ ⟨c, rfl⟩
       exact ⟨c, funext fun e ↦ by simp⟩
 
-/-- `H1cToH1` sends the class of `y` to the class of its restriction to the relatively compact
-edges. -/
+/-- {name}`H1cToH1` sends the class of {lean}`y` to the class of its restriction to the relatively
+compact edges. -/
 @[simp]
 theorem H1cToH1_mk (y : G.Edge →₀ M) :
     G.H1cToH1 R M h (Submodule.Quotient.mk y) =
@@ -226,10 +242,10 @@ theorem H1cToH1_mk (y : G.Edge →₀ M) :
   rw [H1cToH1, Submodule.mapQ_apply]
   exact congrArg _ (funext fun e ↦ by simp)
 
-/-! ### Exactness at the legs, at `H1c` and at `H1` -/
+/-! ### Exactness at the legs, at {name}`H1c` and at {name}`H1` -/
 
 /-- Exactness at the cochains on the legs: for finitely many vertices, a cochain on the legs
-extends by zero to a compactly supported coboundary exactly when it comes from `H0`. -/
+extends by zero to a compactly supported coboundary exactly when it comes from {name}`H0`. -/
 theorem exact_H0ToLegs_legsToH1c [Finite G.Vertex] :
     Function.Exact (G.H0ToLegs R M) (G.legsToH1c R M h) := by
   intro x
@@ -248,8 +264,8 @@ theorem exact_H0ToLegs_legsToH1c [Finite G.Vertex] :
     · rw [G.compactlySupportedCoboundary_equivFunOnFinite_symm_of_mem R M h φ he, hc ⟨e, he⟩]
     · rw [G.compactlySupportedCoboundary_equivFunOnFinite_symm_of_notMem R M h φ he, hl ⟨e, he⟩]
 
-/-- Exactness at `H1c`: for finitely many vertices, a class in `H1c` restricts to zero in `H1`
-exactly when it is represented by a cochain supported on the legs. -/
+/-- Exactness at {name}`H1c`: for finitely many vertices, a class in {name}`H1c` restricts to zero
+in {name}`H1` exactly when it is represented by a cochain supported on the legs. -/
 theorem exact_legsToH1c_H1cToH1 [Finite G.Vertex] :
     Function.Exact (G.legsToH1c R M h) (G.H1cToH1 R M h) := by
   intro z
@@ -273,8 +289,8 @@ theorem exact_legsToH1c_H1cToH1 [Finite G.Vertex] :
     simp only [compactlySupportedCoboundary_apply_coe, coboundary_apply, sub_apply, hc] at this
     grind
 
-/-- Exactness at `H1`: when there are finitely many relatively compact edges, every class in `H1`
-is the restriction of a class in `H1c`. -/
+/-- Exactness at {name}`H1`: when there are finitely many relatively compact edges, every class in
+{name}`H1` is the restriction of a class in {name}`H1c`. -/
 theorem H1cToH1_surjective [Finite G.compactEdges] : Function.Surjective (G.H1cToH1 R M h) := by
   intro z
   obtain ⟨c, rfl⟩ := Submodule.Quotient.mk_surjective _ z
@@ -285,8 +301,8 @@ theorem H1cToH1_surjective [Finite G.compactEdges] : Function.Surjective (G.H1cT
 
 /-! ### Graphs without legs -/
 
-/-- For a graph with finitely many edges and no legs, the restriction map from `H1c` to `H1` is
-bijective. -/
+/-- For a graph with finitely many edges and no legs, the restriction map from {name}`H1c` to
+{name}`H1` is bijective. -/
 theorem H1cToH1_bijective [Finite G.Edge] (hleg : ∀ e, e ∈ G.compactEdges) :
     Function.Bijective (G.H1cToH1 R M h) := by
   refine ⟨(injective_iff_map_eq_zero _).mpr fun z hz ↦ ?_, G.H1cToH1_surjective R M h⟩
@@ -305,7 +321,7 @@ noncomputable def H1cEquivH1 [Finite G.Edge] (hleg : ∀ e, e ∈ G.compactEdges
     G.H1c R M h ≃ₗ[R] G.H1 R M :=
   .ofBijective (G.H1cToH1 R M h) (G.H1cToH1_bijective R M h hleg)
 
-/-- The identification `H1cEquivH1` is the restriction map. -/
+/-- The identification {name}`H1cEquivH1` is the restriction map. -/
 @[simp]
 theorem H1cEquivH1_apply [Finite G.Edge] (hleg : ∀ e, e ∈ G.compactEdges)
     (z : G.H1c R M h) : G.H1cEquivH1 R M h hleg z = G.H1cToH1 R M h z :=

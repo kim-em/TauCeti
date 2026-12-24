@@ -9,12 +9,15 @@ public import TauCeti.Combinatorics.Matroid.MaxWeightBase
 import Mathlib.Algebra.Order.Group.Indicator
 import Mathlib.Data.Set.Card.Arithmetic
 import Mathlib.Order.Preorder.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The matroid greedy theorem
 
-A set is greedily built for a predicate `P` if it can be obtained from the empty set by
-inserting an element of greatest weight at each step among the insertions that preserve `P`.
+A set is greedily built for a predicate $`P` if it can be obtained from the empty set by
+inserting an element of greatest weight at each step among the insertions that preserve $`P`.
 
 For the independence predicate of a matroid, every greedily built set has greatest weight
 among the independent sets of the same cardinality. In particular, a greedily built base is a
@@ -24,22 +27,23 @@ which is therefore a base of maximum weight.
 
 Conversely, a family of subsets of a finite type that contains the empty set and is closed under
 subsets is the family of independent sets of a matroid as soon as, for every weight with values
-in `{0, 1}`, every greedily built maximal member has the greatest weight among all members.
+in $`\{0, 1\}`, every greedily built maximal member has the greatest weight among all members.
 
 ## Main declarations
 
-* `TauCeti.Greedy`: the relation of being greedily built for a set predicate and a weight.
-* `TauCeti.Greedy.finsum_le`: the matroid greedy theorem.
-* `TauCeti.Greedy.exists_isMaxWeightBase_superset`: extension to a base of maximum weight.
-* `TauCeti.exists_matroid_indep_iff_greedy`: the converse of the greedy theorem, due to Rado and
-  to Edmonds.
-* `TauCeti.exists_matroid_indep_iff_greedy_indicator`: the same with weights in `{0, 1}`.
+* {forward}`TauCeti.Greedy`: the relation of being greedily built for a set predicate and a weight.
+* {forward}`TauCeti.Greedy.finsum_le`: the matroid greedy theorem.
+* {forward}`TauCeti.Greedy.exists_isMaxWeightBase_superset`: extension to a base of maximum weight.
+* {forward}`TauCeti.exists_matroid_indep_iff_greedy`: the converse of the greedy theorem, due to
+  Rado and to Edmonds.
+* {forward}`TauCeti.exists_matroid_indep_iff_greedy_indicator`: the same with weights in
+  $`\{0, 1\}`.
 
 ## References
 
-* M. X. Goemans, *Lecture notes on matroid optimization*, 2011, Theorem 4.2.
-* A. Schrijver, *A Course in Combinatorial Optimization*, 2017, Theorem 10.1.
-* J. Oxley, *What is a matroid?*, Cubo 5 (2003), Theorem 4.8.
+* M. X. Goemans, _Lecture notes on matroid optimization_, 2011, Theorem 4.2.
+* A. Schrijver, _A Course in Combinatorial Optimization_, 2017, Theorem 10.1.
+* J. Oxley, _What is a matroid?_, Cubo 5 (2003), Theorem 4.8.
 -/
 
 public section
@@ -51,8 +55,9 @@ namespace TauCeti
 variable {α R : Type*} {P : Set α → Prop} {M : Matroid α} {w : α → R}
   {I J : Set α}
 
-/-- `Greedy P w I` means that `I` is built from the empty set by successively inserting
-an element of greatest weight among the new elements whose insertion satisfies `P`. -/
+/-- {forward}`TauCeti.Greedy` applied to $`P`, $`w` and $`I` means that $`I` is built from the empty
+set by successively inserting an element of greatest weight among the new elements whose insertion
+satisfies {lean}`P`. -/
 inductive Greedy [LE R] (P : Set α → Prop) (w : α → R) : Set α → Prop
   /-- The empty set starts the construction. -/
   | empty : Greedy P w ∅
@@ -182,7 +187,7 @@ theorem exists_isMaxWeightBase_superset [AddCommMonoid R] [LinearOrder R] [IsOrd
   hI.exists_isBase_superset.imp fun _ ⟨hB, hBg, hIB⟩ ↦ ⟨hBg.isMaxWeightBase hB, hIB⟩
 
 /-- For a predicate closed under subsets, a finite set satisfying it is greedily built when each
-of its elements has weight at least that of every element of `α`. -/
+of its elements has weight at least that of every element of {lean}`α`. -/
 theorem of_forall_le [LE R] (hP : Antitone P) (hI : I.Finite) (hPI : P I)
     (hw : ∀ e ∈ I, ∀ f, w f ≤ w e) : Greedy P w I := by
   induction I, hI using Set.Finite.induction_on with
@@ -195,7 +200,7 @@ end Greedy
 
 /-! ### The converse of the greedy theorem -/
 
-/-- If, for every weight with values in `{0, 1}`, every greedily built maximal member of a
+/-- If, for every weight with values in $`\{0, 1\}`, every greedily built maximal member of a
 family of subsets of a finite type is a member of greatest weight, then the family has the
 augmentation property of the independent sets of a matroid. -/
 private theorem exists_insert_of_forall_greedy_indicator [Finite α] (h₀ : P ∅)
@@ -223,8 +228,8 @@ private theorem exists_insert_of_forall_greedy_indicator [Finite α] (h₀ : P �
   rw [hweight, hweight, hBA, inter_eq_left.2 subset_union_right] at hle
   exact hle.not_gt hlt
 
-/-- A family of subsets of a finite type that contains the empty set, is closed under subsets,
-and satisfies the conclusion of the greedy theorem for every weight with values in `{0, 1}` is the
+/-- A family of subsets of a finite type that contains the empty set, is closed under subsets, and
+satisfies the conclusion of the greedy theorem for every weight with values in $`\{0, 1\}` is the
 family of independent sets of a matroid. -/
 private theorem exists_matroid_of_forall_greedy_indicator [Finite α] (h₀ : P ∅)
     (hP : Antitone P) (h : ∀ (A : Set α) I, Greedy P (A.indicator (1 : α → ℕ)) I → Maximal P I →
@@ -235,10 +240,10 @@ private theorem exists_matroid_of_forall_greedy_indicator [Finite α] (h₀ : P 
     fun _ _ ↦ subset_univ _).matroid, fun _ ↦ ?_⟩
   simp
 
-/-- *The converse of the greedy theorem*, due to Rado and to Edmonds. A family of subsets of a
+/-- _The converse of the greedy theorem_, due to Rado and to Edmonds. A family of subsets of a
 finite type that contains the empty set and is closed under subsets is the family of independent
-sets of a matroid if and only if, for every weight with values in `ℕ`, every greedily built
-maximal member has the greatest weight among all members. -/
+sets of a matroid if and only if, for every weight with values in $`\mathbb{N}`, every greedily
+built maximal member has the greatest weight among all members. -/
 theorem exists_matroid_indep_iff_greedy [Finite α] (h₀ : P ∅) (hP : Antitone P) :
     (∃ M : Matroid α, ∀ I, M.Indep I ↔ P I) ↔
       ∀ (w : α → ℕ) I, Greedy P w I → Maximal P I → ∀ J, P J → ∑ᶠ e ∈ J, w e ≤ ∑ᶠ e ∈ I, w e := by
@@ -248,10 +253,10 @@ theorem exists_matroid_indep_iff_greedy [Finite α] (h₀ : P ∅) (hP : Antiton
   exact hI.finsum_le_of_isBase (Matroid.isBase_iff_maximal_indep.2 hImax) hJ
     fun _ _ ↦ Nat.zero_le _
 
-/-- The converse of the greedy theorem needs only weights with values in `{0, 1}`: a family of
+/-- The converse of the greedy theorem needs only weights with values in $`\{0, 1\}`: a family of
 subsets of a finite type that contains the empty set and is closed under subsets is the family of
-independent sets of a matroid if and only if, for every set `A`, every greedily built maximal
-member has the greatest weight among all members for the indicator of `A`. -/
+independent sets of a matroid if and only if, for every set $`A`, every greedily built maximal
+member has the greatest weight among all members for the indicator of $`A`. -/
 theorem exists_matroid_indep_iff_greedy_indicator [Finite α] (h₀ : P ∅) (hP : Antitone P) :
     (∃ M : Matroid α, ∀ I, M.Indep I ↔ P I) ↔
       ∀ (A : Set α) I, Greedy P (A.indicator (1 : α → ℕ)) I → Maximal P I →

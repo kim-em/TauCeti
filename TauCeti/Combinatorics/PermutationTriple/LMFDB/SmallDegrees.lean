@@ -11,6 +11,8 @@ public import TauCeti.Combinatorics.PermutationTriple.Primitivity.Basic
 public import TauCeti.Combinatorics.PermutationTriple.SmallDegrees
 public import TauCeti.GroupTheory.Perm.ComputedCycleType
 
+set_option doc.verso true
+
 /-!
 # The low-degree LMFDB Belyi records
 
@@ -32,13 +34,13 @@ records' passports therefore form a set of representatives of the branch-point o
 passports of degree at most four.
 
 Distinct records have distinct isomorphism classes of triples. Exactly four records are
-imprimitive, and each of them primitivizes to the record `2T1-2_2_1.1-a`: its monodromy action has
-a maximal proper block with two translates, and the quotient by these translates is the triple of
-that record, the double cover of the sphere branched over `0` and `1`.
+imprimitive, and each of them primitivizes to the record {lean}`"2T1-2_2_1.1-a"`: its monodromy
+action has a maximal proper block with two translates, and the quotient by these translates is the
+triple of that record, the double cover of the sphere branched over $`0` and $`1`.
 
 ## References
 
-* M. Musty, S. Schiavone, J. Sijsling, J. Voight, *A database of Belyi maps*, Algorithm 2.3.1.
+* M. Musty, S. Schiavone, J. Sijsling, J. Voight, _A database of Belyi maps_, Algorithm 2.3.1.
 * LMFDB, [Belyi map records of degree at most four](https://www.lmfdb.org/Belyi/?deg=1-4).
 -/
 
@@ -198,9 +200,10 @@ theorem map_label_filter_not_isPrimitive :
       ["4T1-4_4_1.1.1.1-a", "4T1-4_4_2.2-a", "4T2-2.2_2.2_2.2-a", "4T3-4_2.2_2.1.1-a"] := by
   decide +kernel
 
-/-- **The imprimitive frozen records primitivize to `2T1-2_2_1.1-a`.** The monodromy action of the
-triple of every imprimitive record has a nonempty block, maximal among blocks, with two translates,
-and the quotient by these translates has the isomorphism class of the record `2T1-2_2_1.1-a`. -/
+/-- *The imprimitive frozen records primitivize to {lean}`"2T1-2_2_1.1-a"`.* The monodromy action
+of the triple of every imprimitive record has a nonempty block, maximal among blocks, with two
+translates, and the quotient by these translates has the isomorphism class of the record
+{lean}`"2T1-2_2_1.1-a"`. -/
 theorem exists_isoClass_blockQuotient_eq {r : SmallDegreeRecord} (hr : r ∈ smallDegreeRecords)
     (hprim : ¬ r.triple.val.IsPrimitive) :
     ∃ B : Set (Fin r.degree), IsBlock r.triple.val.monodromyGroup B ∧ B.Nonempty ∧
@@ -239,8 +242,8 @@ theorem exists_isoClass_blockQuotient_eq {r : SmallDegreeRecord} (hr : r ∈ sma
 
 namespace SmallDegreeRecord
 
-/-- The class of a record lies in the branch-point orbit of the class of `t` exactly when the
-record has the degree and the unordered cycle data of `t`. -/
+/-- The class of a record lies in the branch-point orbit of the class of {lean}`t` exactly when the
+record has the degree and the unordered cycle data of {lean}`t`. -/
 theorem exists_isoClass_eq_smul_mk_iff {r : SmallDegreeRecord} {n : ℕ} (t : ConnectedTriple n) :
     (∃ ρ : (Perm (Fin 3))ᵐᵒᵖ, r.isoClass = ⟨n, ρ • ConnectedIsoClass.mk t⟩) ↔
       computedUnorderedCycleData r = (n, t.val.unorderedCycleData) := by
@@ -255,8 +258,8 @@ theorem exists_isoClass_eq_smul_mk_iff {r : SmallDegreeRecord} {n : ℕ} (t : Co
       (ConnectedIsoClass.mk_mem_orbit_iff_unorderedCycleData_eq_of_degree_le_four hm t s).mpr h.symm
     exact ⟨ρ, rfl, heq_of_eq hρ.symm⟩
 
-/-- Through degree four, the class of a record is a class `c` exactly when the passport of the
-record's triple is, up to conjugating its reference subgroup, any passport containing `c`. -/
+/-- Through degree four, the class of a record is a class {lean}`c` exactly when the passport of the
+record's triple is, up to conjugating its reference subgroup, any passport containing {lean}`c`. -/
 theorem exists_conjugate_passportOf_eq_iff {r : SmallDegreeRecord} {n : ℕ}
     {P : PassportSpec n} {c : ConnectedIsoClass n} (hc : c ∈ P.classSet) :
     (∃ τ : Perm (Fin r.degree),
@@ -278,9 +281,9 @@ theorem exists_conjugate_passportOf_eq_iff {r : SmallDegreeRecord} {n : ℕ}
     obtain ⟨τ, hτ⟩ := hc
     exact ⟨τ, rfl, heq_of_eq hτ⟩
 
-/-- Through degree four, the class of a record lies in the branch-point orbit of a class `c` exactly
-when the passport of the record's triple is, up to conjugating its reference subgroup, a
-reordering of any passport containing `c`. -/
+/-- Through degree four, the class of a record lies in the branch-point orbit of a class {lean}`c`
+exactly when the passport of the record's triple is, up to conjugating its reference subgroup, a
+reordering of any passport containing {lean}`c`. -/
 theorem exists_conjugate_passportOf_eq_smul_iff {r : SmallDegreeRecord} {n : ℕ}
     {P : PassportSpec n} {c : ConnectedIsoClass n} (hc : c ∈ P.classSet) :
     (∃ (ρ : (Perm (Fin 3))ᵐᵒᵖ) (τ : Perm (Fin r.degree)),
@@ -291,7 +294,7 @@ theorem exists_conjugate_passportOf_eq_smul_iff {r : SmallDegreeRecord} {n : ℕ
 
 end SmallDegreeRecord
 
-/-- **The frozen records represent the branch-point orbits of low-degree classes.** Every connected
+/-- *The frozen records represent the branch-point orbits of low-degree classes.* Every connected
 isomorphism class of degree at most four lies in the branch-point orbit of the class of exactly one
 frozen record. -/
 theorem existsUnique_isoClass_eq_smul {n : ℕ} (hn : n ≤ 4) (c : ConnectedIsoClass n) :
@@ -307,7 +310,7 @@ theorem existsUnique_isoClass_eq_smul {n : ℕ} (hn : n ≤ 4) (c : ConnectedIso
     List.inj_on_of_nodup_map computedUnorderedCycleData_nodup hr' hr
       (hr't.trans (Prod.ext hrn hrt).symm)⟩
 
-/-- **The passports of the frozen records represent the low-degree inhabited passports.** Every
+/-- *The passports of the frozen records represent the low-degree inhabited passports.* Every
 inhabited passport of degree at most four, once its branch points are reordered and its reference
 subgroup is conjugated, is the passport of the triple of exactly one frozen record. -/
 theorem existsUnique_conjugate_passportOf_eq_smul {n : ℕ} (hn : n ≤ 4) {P : PassportSpec n}

@@ -8,6 +8,8 @@ module
 public import TauCeti.Combinatorics.SimpleGraph.Cohomology.Basic
 public import TauCeti.Combinatorics.SimpleGraph.Maps
 
+set_option doc.verso true
+
 /-!
 # Relabelling graph cohomology
 

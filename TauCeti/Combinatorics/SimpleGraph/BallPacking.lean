@@ -7,23 +7,26 @@ module
 
 public import TauCeti.Combinatorics.SimpleGraph.Diam
 public import TauCeti.Combinatorics.SimpleGraph.Metric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Separated balls along a diameter path
 
-A nonempty graph of diameter at least `2 * r * m` contains `m + 1` centres at mutual distances
-`2 * r * Nat.dist i j`, spaced evenly along a diameter path
-(`SimpleGraph.exists_dist_eq_mul_of_mul_le_diam`). The open graph balls of radius `r` around
-these centres are pairwise disjoint, with no edges between distinct balls. For positive
-integral `r`, these are the closed balls of radius `r - 1` used in spectral estimates from
-separated induced subgraphs.
+A nonempty graph of diameter at least $`2 \cdot r \cdot m` contains $`m + 1` centres at mutual
+distances {forward_lean}`2 * r * Nat.dist i j`, spaced evenly along a diameter path
+({name}`SimpleGraph.exists_dist_eq_mul_of_mul_le_diam`). The open graph balls of radius $`r` around
+these centres are pairwise disjoint, with no edges between distinct balls. For positive integral
+$`r`, these are the closed balls of radius $`r - 1` used in spectral estimates from separated
+induced subgraphs.
 
-The quotient choice `r = G.diam / (2 * m)` gives the packing used to bound the adjacency
-eigenvalue at index `m` by the largest eigenvalues of balls.
+The quotient choice {forward_lean}`r = SimpleGraph.diam (G : SimpleGraph V) / (2 * m)` gives the
+packing used to bound the adjacency eigenvalue at index $`m` by the largest eigenvalues of balls.
 
 ## References
 
-* G. T. Quenell, *Eigenvalue comparisons in graph theory*, Pacific J. Math. 176 (1996),
+* G. T. Quenell, _Eigenvalue comparisons in graph theory_, Pacific J. Math. 176 (1996),
   no. 2, 443–461, proof of Theorem 6.2, pp. 458–459.
 -/
 
@@ -35,9 +38,10 @@ open Function
 
 variable {V : Type*} (G : SimpleGraph V)
 
-/-- A nonempty graph of diameter at least `2 * r * m` contains `m + 1` pairwise disjoint open balls
-of radius `r`, with no edge between distinct balls. For `r > 0` every ball contains its centre;
-for `r = 0` all balls are empty. No finiteness or connectedness assumption is needed. -/
+/-- A nonempty graph of diameter at least $`2 \cdot r \cdot m` contains $`m + 1` pairwise disjoint
+open balls of radius {lean}`r`, with no edge between distinct balls. For $`r > 0` every ball
+contains its centre; for $`r = 0` all balls are empty. No finiteness or connectedness assumption is
+needed. -/
 theorem exists_separated_balls_of_mul_le_diam [Nonempty V] {r m : ℕ}
     (h : 2 * r * m ≤ G.diam) :
     ∃ c : Fin (m + 1) → V,

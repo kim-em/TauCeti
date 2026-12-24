@@ -10,6 +10,9 @@ public import TauCeti.Combinatorics.SimpleGraph.Contract
 public import TauCeti.Data.List.OneDegenerateOrder
 import Mathlib.GroupTheory.Perm.List
 import TauCeti.Combinatorics.SimpleGraph.SpanningForest
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Paths and degrees in acyclic simple graphs
@@ -18,7 +21,7 @@ This file records consequences of acyclicity for paths and for degrees (a nonemp
 forest has a vertex of degree at most one, so a nonempty finite regular forest has degree at
 most one), deduces that the letters of a list on which a graph induces a forest can be put in a
 one-degenerate order by peeling off leaves, and gives a height criterion and a counting criterion
-for acyclicity: a graph with `n` vertices, `m` edges and `c` components has `n ≤ m + c`,
+for acyclicity: a graph with $`n` vertices, $`m` edges and $`c` components has $`n \le m + c`,
 and a finite one is a forest exactly when equality holds. Two facts about forests give the
 independence axioms of the cycle matroid of a graph: a forest with more edges than a graph with
 finitely many edges has an edge joining two components of that graph, and a graph is acyclic when
@@ -26,56 +29,59 @@ its finite subgraphs are.
 
 ## Main results
 
-* `SimpleGraph.isAcyclic_of_forall_adj_le_eq`: a graph with a height function for which every
-  vertex has at most one neighbour of height at most its own is acyclic.
-* `SimpleGraph.card_le_ncard_edgeSet_add_card_connectedComponent`: a graph with `n` vertices,
-  `m` edges and `c` connected components has `n ≤ m + c`.
-* `SimpleGraph.isAcyclic_iff_ncard_edgeSet_add_card_connectedComponent`: a finite graph is acyclic
-  exactly when `m + c = n`.
-* `SimpleGraph.IsAcyclic.exists_adj_not_reachable_of_ncard_lt`: if a graph with finitely many
-  edges has fewer edges than a forest, some edge of the forest joins two vertices the graph does
-  not join.
-* `SimpleGraph.isAcyclic_fromEdgeSet_iff_forall_finite`: the graph with edge set `I` is acyclic
-  exactly when the graph with edge set `J` is, for every finite `J ⊆ I`.
-* `SimpleGraph.IsAcyclic.exists_degree_le_one`: a nonempty finite forest has a vertex of degree
-  at most one.
-* `SimpleGraph.IsAcyclic.exists_degree_eq_one_of_ne_bot`: a locally finite forest with finitely
-  many edges and at least one edge has a vertex of degree one.
-* `SimpleGraph.exists_isCycle_of_forall_degree_ne_one`: a locally finite graph with finitely many
-  edges, at least one edge and no vertex of degree one contains a cycle.
-* `SimpleGraph.IsAcyclic.involutive_of_forall_adj`: a permutation of a finite forest that moves
-  vertices only to neighbours is an involution.
-* `SimpleGraph.isAcyclic_iff_forall_involutive`: conversely, a finite graph is a forest when every
-  such permutation is an involution.
-* `SimpleGraph.IsAcyclic.degree_le_one_of_isRegularOfDegree`: a nonempty finite regular
+* {forward}`SimpleGraph.isAcyclic_of_forall_adj_le_eq`: a graph with a height function for which
+  every vertex has at most one neighbour of height at most its own is acyclic.
+* {forward}`SimpleGraph.card_le_ncard_edgeSet_add_card_connectedComponent`: a graph with $`n`
+  vertices, $`m` edges and $`c` connected components has $`n \le m + c`.
+* {forward}`SimpleGraph.isAcyclic_iff_ncard_edgeSet_add_card_connectedComponent`: a finite graph is
+  acyclic exactly when $`m + c = n`.
+* {forward}`SimpleGraph.IsAcyclic.exists_adj_not_reachable_of_ncard_lt`: if a graph with finitely
+  many edges has fewer edges than a forest, some edge of the forest joins two vertices the graph
+  does not join.
+* {forward}`SimpleGraph.isAcyclic_fromEdgeSet_iff_forall_finite`: the graph with edge set $`I` is
+  acyclic exactly when the graph with edge set $`J` is, for every finite $`J \subseteq I`.
+* {forward}`SimpleGraph.IsAcyclic.exists_degree_le_one`: a nonempty finite forest has a vertex of
+  degree at most one.
+* {forward}`SimpleGraph.IsAcyclic.exists_degree_eq_one_of_ne_bot`: a locally finite forest with
+  finitely many edges and at least one edge has a vertex of degree one.
+* {forward}`SimpleGraph.exists_isCycle_of_forall_degree_ne_one`: a locally finite graph with
+  finitely many edges, at least one edge and no vertex of degree one contains a cycle.
+* {forward}`SimpleGraph.IsAcyclic.involutive_of_forall_adj`: a permutation of a finite forest that
+  moves vertices only to neighbours is an involution.
+* {forward}`SimpleGraph.isAcyclic_iff_forall_involutive`: conversely, a finite graph is a forest
+  when every such permutation is an involution.
+* {forward}`SimpleGraph.IsAcyclic.degree_le_one_of_isRegularOfDegree`: a nonempty finite regular
   forest has degree at most one.
-* `List.exists_perm_isOneDegenerateOrder`: a list on which a graph induces a forest can be
+* {forward}`List.exists_perm_isOneDegenerateOrder`: a list on which a graph induces a forest can be
   rearranged into a one-degenerate order for the graph.
-* `SimpleGraph.IsAcyclic.not_adj_getVert_of_add_one_lt`: nonconsecutive vertices of a path
+* {forward}`SimpleGraph.IsAcyclic.not_adj_getVert_of_add_one_lt`: nonconsecutive vertices of a path
   in an acyclic graph are not adjacent.
-* `SimpleGraph.IsAcyclic.adj_getVert_iff_succ`: two vertices of a path in an acyclic graph are
-  adjacent exactly when their indices are consecutive.
-* `SimpleGraph.IsAcyclic.not_adj_getVert_of_adj_start`, `…_of_adj_end`: an off-path neighbour of an
-  end of a path is not adjacent to the other path vertices; `adj_getVert_iff_eq_zero`,
-  `adj_getVert_iff_eq_length` restate this as an adjacency characterization.
-* `SimpleGraph.IsAcyclic.not_adj_of_adj_of_adj`: an acyclic graph is triangle-free, so the ends
-  of a path `a - b - c` are not adjacent.
-* `SimpleGraph.isAcyclic_contract_degree_two`: contracting a vertex of degree two into one of its
-  two neighbours (`SimpleGraph.contract`) preserves acyclicity.
-* `SimpleGraph.IsAcyclic.ne_of_adj_start_of_adj_end`: an off-walk neighbour of a walk's start
-  differs from every neighbour of its end.
-* `SimpleGraph.IsAcyclic.not_adj_of_adj_start_of_adj_end`: when both lie off the walk, such a
-  neighbour of the start and a neighbour of the end are not adjacent.
-* `SimpleGraph.IsAcyclic.existsUnique_adj_dist_lt`: in a forest every vertex reachable from a
-  root, other than the root itself, has exactly one neighbour closer to the root.
-* `SimpleGraph.IsTree.card_filter_neighborFinset_dist_lt`: in a finite tree a root has no
+* {forward}`SimpleGraph.IsAcyclic.adj_getVert_iff_succ`: two vertices of a path in an acyclic graph
+  are adjacent exactly when their indices are consecutive.
+* {forward}`SimpleGraph.IsAcyclic.not_adj_getVert_of_adj_start`,
+  {forward (full := SimpleGraph.IsAcyclic.not_adj_getVert_of_adj_end)}`not_adj_getVert_of_adj_end`:
+  an off-path neighbour of an end of a path is not adjacent to the other path vertices;
+  {forward (full := SimpleGraph.IsAcyclic.adj_getVert_iff_eq_zero)}`adj_getVert_iff_eq_zero`,
+  {forward (full := SimpleGraph.IsAcyclic.adj_getVert_iff_eq_length)}`adj_getVert_iff_eq_length`
+  restate this as an adjacency characterization.
+* {forward}`SimpleGraph.IsAcyclic.not_adj_of_adj_of_adj`: an acyclic graph is triangle-free, so the
+  ends of a path $`a - b - c` are not adjacent.
+* {forward}`SimpleGraph.isAcyclic_contract_degree_two`: contracting a vertex of degree two into one
+  of its two neighbours ({name}`SimpleGraph.contract`) preserves acyclicity.
+* {forward}`SimpleGraph.IsAcyclic.ne_of_adj_start_of_adj_end`: an off-walk neighbour of a walk's
+  start differs from every neighbour of its end.
+* {forward}`SimpleGraph.IsAcyclic.not_adj_of_adj_start_of_adj_end`: when both lie off the walk, such
+  a neighbour of the start and a neighbour of the end are not adjacent.
+* {forward}`SimpleGraph.IsAcyclic.existsUnique_adj_dist_lt`: in a forest every vertex reachable from
+  a root, other than the root itself, has exactly one neighbour closer to the root.
+* {forward}`SimpleGraph.IsTree.card_filter_neighborFinset_dist_lt`: in a finite tree a root has no
   neighbour closer to it, and every other vertex has exactly one.
-* `SimpleGraph.IsTree.card_filter_dist_lt_add_card_filter_dist_gt`: no neighbour of a vertex of a
-  tree is at its distance from a root.
-* `SimpleGraph.IsTree.sum_degrees_eq`: the degrees of a finite tree sum to `2 (n - 1)`.
+* {forward}`SimpleGraph.IsTree.card_filter_dist_lt_add_card_filter_dist_gt`: no neighbour of a
+  vertex of a tree is at its distance from a root.
+* {forward}`SimpleGraph.IsTree.sum_degrees_eq`: the degrees of a finite tree sum to $`2 (n - 1)`.
 
 The distance lemmas for trees are adapted from the file
-`ASGT/SpanningTreesAndResistance/TreeDistance.lean` of the project lean-ASGT
+ASGT/SpanningTreesAndResistance/TreeDistance.lean of the project lean-ASGT
 (https://github.com/bjbraams/lean-ASGT).
 -/
 
@@ -83,7 +89,7 @@ public section
 
 namespace SimpleGraph
 
-/-- **A height criterion for acyclicity.** If `f` is a height function on the vertices such that
+/-- *A height criterion for acyclicity.* If {lean}`f` is a height function on the vertices such that
 every vertex has at most one neighbour whose height is at most its own, then the graph is
 acyclic: on a cycle, a vertex of greatest height would have two distinct such neighbours. -/
 theorem isAcyclic_of_forall_adj_le_eq {V α : Type*} [LinearOrder α]
@@ -138,7 +144,7 @@ theorem IsAcyclic.adj_getVert_iff_succ {V : Type*} {G : SimpleGraph V}
     · exact p.adj_getVert_succ (by omega)
     · exact (p.adj_getVert_succ (by omega)).symm
 
-/-- **An off-walk neighbour of a walk's start differs from every neighbour of its end.** In an
+/-- *An off-walk neighbour of a walk's start differs from every neighbour of its end.* In an
 acyclic graph, for a walk with distinct endpoints. Only the start-side vertex is required to lie
 off the walk; the end-side one is unconstrained. -/
 theorem IsAcyclic.ne_of_adj_start_of_adj_end {V : Type*} {G : SimpleGraph V}
@@ -154,9 +160,10 @@ theorem IsAcyclic.ne_of_adj_start_of_adj_end {V : Type*} {G : SimpleGraph V}
   rw [Walk.snd_cons] at hv
   exact huv hv.symm
 
-/-- **Neighbours of a walk's two ends, both lying off the walk, are not adjacent.** In an acyclic
-graph, no edge joins a vertex adjacent to the start of a walk to one adjacent to its end. Here
-both are required to lie off the walk, unlike in `ne_of_adj_start_of_adj_end`. -/
+/-- *Neighbours of a walk's two ends, both lying off the walk, are not adjacent.* In an acyclic
+graph, no edge joins a vertex adjacent to the start of a walk to one adjacent to its end. Here both
+are required to lie off the walk, unlike in
+{name (full := SimpleGraph.IsAcyclic.ne_of_adj_start_of_adj_end)}`ne_of_adj_start_of_adj_end`. -/
 theorem IsAcyclic.not_adj_of_adj_start_of_adj_end {V : Type*}
     {G : SimpleGraph V} {u v : V} (hG : G.IsAcyclic) {q : G.Walk u v}
     {a b : V} (ha : G.Adj u a) (ha' : a ∉ q.support) (hb : G.Adj v b) (hb' : b ∉ q.support) :
@@ -173,7 +180,7 @@ theorem IsAcyclic.not_adj_of_adj_start_of_adj_end {V : Type*}
   simp only [Walk.support_cons, List.mem_cons, hadj.ne', false_or] at hmem
   exact hb' (hsub hmem)
 
-/-- **A nonempty finite forest has a vertex of degree at most one**: an isolated vertex or a
+/-- *A nonempty finite forest has a vertex of degree at most one*: an isolated vertex or a
 leaf. -/
 theorem IsAcyclic.exists_degree_le_one {V : Type*} {G : SimpleGraph V}
     [DecidableRel G.Adj] [Fintype V] [Nonempty V] (hG : G.IsAcyclic) : ∃ v, G.degree v ≤ 1 := by
@@ -188,7 +195,7 @@ theorem IsAcyclic.exists_degree_le_one {V : Type*} {G : SimpleGraph V}
   simp only [Finset.sum_const, Finset.card_univ, smul_eq_mul, Fintype.card_eq_nat_card] at hle
   omega
 
-/-- **A forest with finitely many edges and an edge has a leaf**: a vertex of degree one. -/
+/-- *A forest with finitely many edges and an edge has a leaf*: a vertex of degree one. -/
 theorem IsAcyclic.exists_degree_eq_one_of_ne_bot {V : Type*} {G : SimpleGraph V}
     [Finite G.edgeSet] [G.LocallyFinite] (hG : G.IsAcyclic) (h : G ≠ ⊥) :
     ∃ v, G.degree v = 1 := by
@@ -205,7 +212,7 @@ theorem IsAcyclic.exists_degree_eq_one_of_ne_bot {V : Type*} {G : SimpleGraph V}
   have hpos := (G.degree_pos_iff_mem_support (v := w)).mpr w.property
   exact ⟨w, by omega⟩
 
-/-- **A graph with finitely many edges, an edge and no leaf contains a cycle**: a locally finite
+/-- *A graph with finitely many edges, an edge and no leaf contains a cycle*: a locally finite
 graph with an edge and no vertex of degree one is not a forest. -/
 theorem exists_isCycle_of_forall_degree_ne_one {V : Type*} {G : SimpleGraph V}
     [Finite G.edgeSet] [G.LocallyFinite] (h : ∀ v, G.degree v ≠ 1) (hG : G ≠ ⊥) :
@@ -276,8 +283,8 @@ theorem isAcyclic_iff_forall_involutive {V : Type*} {G : SimpleGraph V} [Finite 
   have hlt : 2 < l.length := by omega
   simp [List.formPerm_apply_getElem _ hnd, hnd.getElem_inj_iff, Nat.mod_eq_of_lt, hlt] at h2
 
-/-- In an acyclic graph, an off-path neighbour `x` of the start of a path is not adjacent to any
-later vertex of the path. -/
+/-- In an acyclic graph, an off-path neighbour {lean}`x` of the start of a path is not adjacent to
+any later vertex of the path. -/
 theorem IsAcyclic.not_adj_getVert_of_adj_start {V : Type*} {G : SimpleGraph V}
     {u v x : V} {p : G.Walk u v} (hG : G.IsAcyclic)
     (hp : p.IsPath) (hux : G.Adj u x) (hx : x ≠ p.snd) {i : ℕ} (hi0 : 0 < i) (hi : i ≤ p.length) :
@@ -288,7 +295,7 @@ theorem IsAcyclic.not_adj_getVert_of_adj_start {V : Type*} {G : SimpleGraph V}
     (j := i + 1) (by omega) (by simpa using hi)
   exact h (by simpa using hxy)
 
-/-- In an acyclic graph, an off-path neighbour `x` of the end of a path is not adjacent to any
+/-- In an acyclic graph, an off-path neighbour {lean}`x` of the end of a path is not adjacent to any
 earlier vertex of the path. -/
 theorem IsAcyclic.not_adj_getVert_of_adj_end {V : Type*} {G : SimpleGraph V}
     {u v x : V} {p : G.Walk u v} (hG : G.IsAcyclic) (hp : p.IsPath) (hvx : G.Adj v x)
@@ -300,8 +307,8 @@ theorem IsAcyclic.not_adj_getVert_of_adj_end {V : Type*} {G : SimpleGraph V}
   exact hG.not_adj_getVert_of_adj_start hp.reverse hvx
     (by simpa using hx) (Nat.sub_pos_of_lt hi) (by simp)
 
-/-- In an acyclic graph, an off-path neighbour `x` of the start of a path (other than the path's
-second vertex) is adjacent to the vertex `j` of the path exactly when `j = 0`. -/
+/-- In an acyclic graph, an off-path neighbour {lean}`x` of the start of a path (other than the
+path's second vertex) is adjacent to the vertex {lean}`j` of the path exactly when $`j = 0`. -/
 theorem IsAcyclic.adj_getVert_iff_eq_zero {V : Type*}
     {G : SimpleGraph V} {u v x : V} {p : G.Walk u v} (hG : G.IsAcyclic)
     (hp : p.IsPath) (hux : G.Adj u x) (hx : x ≠ p.snd) {j : ℕ} (hj : j ≤ p.length) :
@@ -310,9 +317,9 @@ theorem IsAcyclic.adj_getVert_iff_eq_zero {V : Type*}
   · simpa using hux.symm
   · exact iff_of_false (hG.not_adj_getVert_of_adj_start hp hux hx hj0 hj) hj0.ne'
 
-/-- In an acyclic graph, an off-path neighbour `x` of the end of a path (other than the path's
-penultimate vertex) is adjacent to the vertex `j` of the path exactly when `j` is the last
-index. -/
+/-- In an acyclic graph, an off-path neighbour {lean}`x` of the end of a path (other than the path's
+penultimate vertex) is adjacent to the vertex {lean}`j` of the path exactly when {lean}`j` is the
+last index. -/
 theorem IsAcyclic.adj_getVert_iff_eq_length {V : Type*}
     {G : SimpleGraph V} {u v x : V} {p : G.Walk u v} (hG : G.IsAcyclic)
     (hp : p.IsPath) (hvx : G.Adj v x) (hx : x ≠ p.penultimate) {j : ℕ} (hj : j ≤ p.length) :
@@ -321,7 +328,7 @@ theorem IsAcyclic.adj_getVert_iff_eq_length {V : Type*}
   · simpa using hvx.symm
   · exact iff_of_false (hG.not_adj_getVert_of_adj_end hp hvx hx hlt) hlt.ne
 
-/-- In an acyclic graph, the two ends of a path `a - b - c` of length two are not adjacent: an
+/-- In an acyclic graph, the two ends of a path $`a - b - c` of length two are not adjacent: an
 acyclic graph is triangle-free. -/
 theorem IsAcyclic.not_adj_of_adj_of_adj {V : Type*} {G : SimpleGraph V} (hG : G.IsAcyclic)
     {a b c : V} (hab : G.Adj a b) (hbc : G.Adj b c) : ¬G.Adj a c := by
@@ -329,9 +336,10 @@ theorem IsAcyclic.not_adj_of_adj_of_adj {V : Type*} {G : SimpleGraph V} (hG : G.
   · exact G.irrefl
   · exact G.isIndepSet_neighborSet_of_triangleFree hG.cliqueFree_three b hab.symm hbc hac
 
-/-- **Contracting a degree-two vertex preserves acyclicity.** If `v` has exactly the two distinct
-neighbours `a` and `b` in an acyclic graph `G`, then the contraction `G.contract a v`, whose edges
-are those of `G - v` together with an edge `a - b`, is acyclic. -/
+/-- *Contracting a degree-two vertex preserves acyclicity.* If {lean}`v` has exactly the two
+distinct neighbours {lean}`a` and {lean}`b` in an acyclic graph {lean}`G`, then the contraction
+{lean}`G.contract a v`, whose edges are those of $`G - v` together with an edge $`a - b`, is
+acyclic. -/
 theorem isAcyclic_contract_degree_two {V : Type*} {G : SimpleGraph V}
     (hacyc : G.IsAcyclic) {v a b : V} (hab : a ≠ b) (hnb : ∀ x, G.Adj v x ↔ x = a ∨ x = b) :
     (G.contract a v).IsAcyclic := by
@@ -378,8 +386,8 @@ theorem IsAcyclic.degree_le_one_of_isRegularOfDegree
   obtain ⟨v, hv⟩ := hG.exists_degree_le_one
   exact hd.degree_eq v ▸ hv
 
-/-- **A forest has a one-degenerate order.** A list on whose letters `G` induces a forest can be
-rearranged into a one-degenerate order for `G`: peel off a letter joined to at most one other
+/-- *A forest has a one-degenerate order.* A list on whose letters {lean}`G` induces a forest can be
+rearranged into a one-degenerate order for {lean}`G`: peel off a letter joined to at most one other
 letter, order the rest by induction, and put the peeled letter last. -/
 theorem _root_.List.exists_perm_isOneDegenerateOrder {α : Type*} {G : SimpleGraph α}
     {l : List α} (hG : (G.induce {i | i ∈ l}).IsAcyclic) :
@@ -407,8 +415,8 @@ theorem _root_.List.exists_perm_isOneDegenerateOrder {α : Type*} {G : SimpleGra
 
 /-! ### Distances in forests and trees -/
 
-/-- In a forest, every vertex `x` other than a root `r` in its component has exactly one
-neighbour closer to `r`. -/
+/-- In a forest, every vertex {lean}`x` other than a root {lean}`r` in its component has exactly one
+neighbour closer to {lean}`r`. -/
 theorem IsAcyclic.existsUnique_adj_dist_lt {V : Type*} {G : SimpleGraph V} (hG : G.IsAcyclic)
     {r x : V} (hrx : G.Reachable r x) (hxr : x ≠ r) :
     ∃! y, G.Adj x y ∧ G.dist r y < G.dist r x := by
@@ -435,8 +443,8 @@ theorem IsAcyclic.existsUnique_adj_dist_lt {V : Type*} {G : SimpleGraph V} (hG :
         ((hG.subsingleton_path x r).elim ⟨_, hq⟩ ⟨_, hp⟩)
 
 open Finset in
-/-- In a finite tree, a root `r` has no neighbour closer to `r`, and every other vertex has
-exactly one. -/
+/-- In a finite tree, a root {lean}`r` has no neighbour closer to {lean}`r`, and every other vertex
+has exactly one. -/
 theorem IsTree.card_filter_neighborFinset_dist_lt {V : Type*} {G : SimpleGraph V} [Fintype V]
     [DecidableEq V] [DecidableRel G.Adj] (hG : G.IsTree) (r x : V) :
     #{y ∈ G.neighborFinset x | G.dist r y < G.dist r x} = if x = r then 0 else 1 := by
@@ -448,7 +456,7 @@ theorem IsTree.card_filter_neighborFinset_dist_lt {V : Type*} {G : SimpleGraph V
   simp only [mem_filter, mem_neighborFinset, mem_singleton]
   exact ⟨fun hz ↦ hunique z hz, fun hz ↦ hz ▸ hy⟩
 
-/-- The degrees of a finite tree sum to `2 (n - 1)`, twice its number of edges. -/
+/-- The degrees of a finite tree sum to $`2 (n - 1)`, twice its number of edges. -/
 theorem IsTree.sum_degrees_eq {V : Type*} {G : SimpleGraph V} [Fintype V] [DecidableRel G.Adj]
     (hG : G.IsTree) : ∑ x, G.degree x = 2 * (Fintype.card V - 1) := by
   classical
@@ -457,8 +465,8 @@ theorem IsTree.sum_degrees_eq {V : Type*} {G : SimpleGraph V} [Fintype V] [Decid
   omega
 
 open Finset in
-/-- In a finite tree, the neighbours of `x` split into those closer to a root `r` and those
-farther from `r`: no neighbour is at the same distance. -/
+/-- In a finite tree, the neighbours of {lean}`x` split into those closer to a root {lean}`r` and
+those farther from {lean}`r`: no neighbour is at the same distance. -/
 theorem IsTree.card_filter_dist_lt_add_card_filter_dist_gt {V : Type*} {G : SimpleGraph V}
     [Fintype V] [DecidableRel G.Adj] (hG : G.IsTree) (r x : V) :
     #{y ∈ G.neighborFinset x | G.dist r y < G.dist r x} +
@@ -470,9 +478,9 @@ theorem IsTree.card_filter_dist_lt_add_card_filter_dist_gt {V : Type*} {G : Simp
   have hne := hG.dist_ne_of_adj r ((mem_neighborFinset G x y).1 hy)
   omega
 
-/-- **Edges and components.** A graph with `n` vertices, `m` edges and `c` connected components
-has `n ≤ m + c`: a spanning forest has the same components and `n - c` edges. On an infinite
-vertex type `n = 0`. -/
+/-- *Edges and components.* A graph with $`n` vertices, $`m` edges and $`c` connected components
+has $`n \le m + c`: a spanning forest has the same components and $`n - c` edges. On an infinite
+vertex type $`n = 0`. -/
 theorem card_le_ncard_edgeSet_add_card_connectedComponent {V : Type*} (G : SimpleGraph V) :
     Nat.card V ≤ G.edgeSet.ncard + Nat.card G.ConnectedComponent := by
   cases finite_or_infinite V
@@ -483,8 +491,8 @@ theorem card_le_ncard_edgeSet_add_card_connectedComponent {V : Type*} (G : Simpl
   have hE := Set.ncard_le_ncard (edgeSet_mono hF.le) G.edgeSet.toFinite
   omega
 
-/-- **Acyclicity by counting.** A finite graph with `n` vertices, `m` edges and `c` connected
-components is acyclic exactly when `m + c = n`. -/
+/-- *Acyclicity by counting.* A finite graph with $`n` vertices, $`m` edges and $`c` connected
+components is acyclic exactly when $`m + c = n`. -/
 theorem isAcyclic_iff_ncard_edgeSet_add_card_connectedComponent {V : Type*} {G : SimpleGraph V}
     [Finite V] : G.IsAcyclic ↔ G.edgeSet.ncard + Nat.card G.ConnectedComponent = Nat.card V := by
   refine ⟨IsAcyclic.ncard_edgeSet_add_card_connectedComponent, fun h => ?_⟩
@@ -496,7 +504,7 @@ theorem isAcyclic_iff_ncard_edgeSet_add_card_connectedComponent {V : Type*} {G :
   rw [← edgeSet_inj.1 hE]
   exact hF.isAcyclic
 
-/-- The finite case of `SimpleGraph.IsAcyclic.exists_adj_not_reachable_of_ncard_lt`. -/
+/-- The finite case of {forward}`SimpleGraph.IsAcyclic.exists_adj_not_reachable_of_ncard_lt`. -/
 private theorem IsAcyclic.exists_adj_not_reachable_of_ncard_lt_of_finite {V : Type*} [Finite V]
     {G H : SimpleGraph V} (hH : H.IsAcyclic) (h : G.edgeSet.ncard < H.edgeSet.ncard) :
     ∃ u v, H.Adj u v ∧ ¬ G.Reachable u v := by
@@ -511,10 +519,10 @@ private theorem IsAcyclic.exists_adj_not_reachable_of_ncard_lt_of_finite {V : Ty
   have h₂ := hH.ncard_edgeSet_add_card_connectedComponent
   omega
 
-/-- **Augmentation of forests.** If a graph `G` with finitely many edges has fewer edges than a
-forest `H` on the same vertices, then some edge of `H` joins two vertices not joined in `G`.
-The finiteness of the edge set of `G` cannot be dropped: on an infinite vertex type, the complete
-graph has the junk edge count `0`. -/
+/-- *Augmentation of forests.* If a graph {lean}`G` with finitely many edges has fewer edges than a
+forest {lean}`H` on the same vertices, then some edge of {lean}`H` joins two vertices not joined in
+{lean}`G`. The finiteness of the edge set of {lean}`G` cannot be dropped: on an infinite vertex
+type, the complete graph has the junk edge count $`0`. -/
 theorem IsAcyclic.exists_adj_not_reachable_of_ncard_lt {V : Type*} {G H : SimpleGraph V}
     (hH : H.IsAcyclic) (hG : G.edgeSet.Finite) (h : G.edgeSet.ncard < H.edgeSet.ncard) :
     ∃ u v, H.Adj u v ∧ ¬ G.Reachable u v := by
@@ -544,8 +552,8 @@ theorem IsAcyclic.exists_adj_not_reachable_of_ncard_lt {V : Type*} {G H : Simple
   · exact v.property
   · exact hmem Set.subset_union_left e (p.edges_subset_edgeSet he) x hxe
 
-/-- **Cycles are finite.** The graph with edge set `I` is acyclic exactly when the graph with
-edge set `J` is acyclic for every finite `J ⊆ I`. -/
+/-- *Cycles are finite.* The graph with edge set {lean}`I` is acyclic exactly when the graph with
+edge set $`J` is acyclic for every finite $`J \subseteq I`. -/
 theorem isAcyclic_fromEdgeSet_iff_forall_finite {V : Type*} {I : Set (Sym2 V)} :
     (fromEdgeSet I).IsAcyclic ↔ ∀ J ⊆ I, J.Finite → (fromEdgeSet J).IsAcyclic := by
   refine ⟨fun h J hJ _ ↦ h.anti (fromEdgeSet_mono hJ), fun h ↦ ?_⟩

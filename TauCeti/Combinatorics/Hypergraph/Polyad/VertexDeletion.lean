@@ -9,24 +9,27 @@ public import TauCeti.Combinatorics.Hypergraph.Polyad.Subpolyad
 import TauCeti.Data.Fintype.Card.Embedding
 import Mathlib.Tactic.Linarith
 
+set_option doc.verso true
+
 /-!
 # Support mass lost by deleting vertices
 
-Deleting a set `B` of vertices removes at most `3 |B| |V|²` role-ordered injective triples.
+Deleting a set $`B` of vertices removes at most $`3 |B| |V|^2` role-ordered injective triples.
 Polyad supports are disjoint, so the same bound controls the sum of their support losses,
 without a factor depending on the number of polyads. Consequently, polyads losing more than
-an `η`-fraction of their support have total original support mass at most
-`3 |B| |V|² / η`.
+an $`\eta`-fraction of their support have total original support mass at most
+$`3 |B| |V|^2 / \eta`.
 
-The retained support is expressed using `Subpolyad3.ofSubcells` with all three subcells equal
-to `univ \ B`. This estimate charges the polyads on which support retention is insufficient
-for slicing top regularity after removing auxiliary vertices. It applies to any finite
-selection of polyads, including repeated vertex cells, and requires no finite palette,
+The retained support is expressed using
+{name (full := TauCeti.Subpolyad3.ofSubcells)}`Subpolyad3.ofSubcells` with all three subcells equal
+to $`\operatorname{univ} \setminus B`. This estimate charges the polyads on which support retention
+is insufficient for slicing top regularity after removing auxiliary vertices. It applies to any
+finite selection of polyads, including repeated vertex cells, and requires no finite palette,
 equitability, or regularity hypothesis.
 
 ## References
 
-* V. Rödl and M. Schacht, *Regular partitions of hypergraphs: regularity lemmas*,
+* V. Rödl and M. Schacht, _Regular partitions of hypergraphs: regularity lemmas_,
   Combin. Probab. Comput. 16 (2007), the padding-and-restriction setting.
 -/
 
@@ -38,7 +41,7 @@ namespace TauCeti.Polyad3
 
 variable {κ V : Type*} [Fintype V] [DecidableEq V] {S : PairSkeleton3 κ V}
 
-/-- Deleting `B` removes at most `3 |B| |V|²` triples from any finite selection of polyad
+/-- Deleting {lean}`B` removes at most $`3 |B| |V|^2` triples from any finite selection of polyad
 supports. Each removed triple is charged only once, independently of the palette size. -/
 theorem sum_card_support_sdiff_ofSubcells_le (A : Finset (Polyad3 S)) (B : Finset V) :
     ∑ P ∈ A, #(P.support \
@@ -65,8 +68,8 @@ theorem sum_card_support_sdiff_ofSubcells_le (A : Finset (Polyad3 S)) (B : Finse
     _ ≤ 3 * #B * Fintype.card V ^ 2 :=
       card_filter_injective_exists_mem_le B
 
-/-- Polyads losing more than an `η`-fraction of their support under vertex deletion have
-original support mass at most `3 |B| |V|² / η`. The mass is measured before deletion, so it
+/-- Polyads losing more than an {lean}`η`-fraction of their support under vertex deletion have
+original support mass at most $`3 |B| |V|^2 / \eta`. The mass is measured before deletion, so it
 also bounds the mass of retained triples in these polyads. -/
 theorem sum_card_support_filter_card_ofSubcells_lt_le
     (A : Finset (Polyad3 S)) (B : Finset V) {η : ℝ} (hη : 0 < η) :

@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Combinatorics.Network.Walk
 
+set_option doc.verso true
+
 /-!
 # Ordered departures of a directed walk
 
@@ -22,7 +24,8 @@ namespace TauCeti.ArrowWalk
 
 variable {V : Type*} {Q : V → V → Type*} [DecidableEq V] {s t x y : V}
 
-/-- The arrows leaving `x` along `c`, in traversal order, with their endpoints and identities. -/
+/-- The arrows leaving {lean}`x` along {lean}`c`, in traversal order, with their endpoints and
+identities. -/
 def outgoingArrows (c : ArrowWalk Q s t) (x : V) : List (Σ u v, Q u v) :=
   c.arrows.filter fun a ↦ decide (a.1 = x)
 

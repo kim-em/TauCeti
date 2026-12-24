@@ -8,16 +8,22 @@ module
 public import TauCeti.Combinatorics.RibbonGraph.Genus
 public import TauCeti.Combinatorics.PermutationTriple.BranchPoints
 public import Mathlib.Algebra.Group.Action.TransferInstance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Branch-point exchanges on bipartite ribbon graphs
 
-The exchange `swap01` renames the two colours, retaining the cyclic orders at every vertex.
-The exchange `swap1Inf` retains the black vertices and replaces the white vertices by faces.
-Its white endpoint sends an edge `e` to the old face of `rotW e`; its white rotation is
-`rotW⁻¹ * facePerm * rotW`. Thus its new faces are exactly the old white vertices.
-Both operations preserve the ribbon orientation: they implement exchanges of branch points,
-with the product-one convention, rather than reversing all cyclic orders.
+The exchange {forward (full := TauCeti.BipartiteRibbonGraph.swap01)}`swap01` renames the two
+colours, retaining the cyclic orders at every vertex. The exchange
+{forward (full := TauCeti.BipartiteRibbonGraph.swap1Inf)}`swap1Inf` retains the black vertices and
+replaces the white vertices by faces. Its white endpoint sends an edge $`e` to the old face of
+{forward_lean (ns := TauCeti.BipartiteRibbonGraph)}`rotW e`; its white rotation is
+{forward_lean (ns := TauCeti.BipartiteRibbonGraph)}`rotW⁻¹ * facePerm * rotW`. Thus its new faces
+are exactly the old white vertices. Both operations preserve the ribbon orientation: they implement
+exchanges of branch points, with the product-one convention, rather than reversing all cyclic
+orders.
 
 Numbering the unchanged edge set identifies these constructions with the corresponding
 operations on permutation triples. Connectedness and genus are preserved, and the exchanges
@@ -32,10 +38,10 @@ as the new white vertices. The characteristic lemmas describe the remaining fiel
 
 ## References
 
-* S. K. Lando, A. K. Zvonkin, *Graphs on Surfaces and Their Applications*, Encyclopaedia of
+* S. K. Lando, A. K. Zvonkin, _Graphs on Surfaces and Their Applications_, Encyclopaedia of
   Mathematical Sciences 141, Springer 2004, §1.3 and §1.5.
-* The formal triple operations are `TauCeti.PermutationTriple.swap01` and
-  `TauCeti.PermutationTriple.swap1Inf`.
+* The formal triple operations are {name}`TauCeti.PermutationTriple.swap01` and
+  {name}`TauCeti.PermutationTriple.swap1Inf`.
 -/
 
 open Equiv Equiv.Perm
@@ -263,7 +269,7 @@ by an edge to its original white endpoint. -/
 variable {n : ℕ}
 
 /-- Branch-point permutations act on graph isomorphism classes on the right, written as a
-left action of the opposite group. Transport along `isoClassEquiv` retains the existing
+left action of the opposite group. Transport along {name}`isoClassEquiv` retains the existing
 product-one convention and all six triple operations. -/
 noncomputable instance : MulAction (Perm (Fin 3))ᵐᵒᵖ (Quotient (isoSetoid.{u} n)) :=
   (isoClassEquiv n).mulAction (Perm (Fin 3))ᵐᵒᵖ
@@ -275,7 +281,7 @@ exchange, with contravariant composition expressed by the opposite group. -/
     isoClassEquiv n (ρ • c) = ρ • isoClassEquiv n c := by
   exact (isoClassEquiv n).apply_symm_apply _
 
-/-- On a representative, the transposition of `0` and `1` exchanges the two colours. -/
+/-- On a representative, the transposition of $`0` and $`1` exchanges the two colours. -/
 @[simp] theorem op_swap_zero_one_smul_mk (h : Fintype.card Γ.E = n) :
     MulOpposite.op (Equiv.swap (0 : Fin 3) 1) •
         (⟦⟨Γ, h⟩⟧ : Quotient (isoSetoid.{u} n)) =
@@ -286,7 +292,8 @@ exchange, with contravariant composition expressed by the opposite group. -/
     PermutationTriple.reindexBranchPoints_swap_zero_one, isoClassEquiv_mk _ ν,
     toPermutationTriple_swap01]
 
-/-- On a representative, the transposition of `1` and `∞` exchanges white vertices and faces. -/
+/-- On a representative, the transposition of $`1` and $`\infty` exchanges white vertices and faces.
+-/
 @[simp] theorem op_swap_one_two_smul_mk (h : Fintype.card Γ.E = n) :
     MulOpposite.op (Equiv.swap (1 : Fin 3) 2) •
         (⟦⟨Γ, h⟩⟧ : Quotient (isoSetoid.{u} n)) =

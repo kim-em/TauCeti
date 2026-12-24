@@ -6,28 +6,33 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Combinatorics.SimpleGraph.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Basic lemmas for simple graphs
 
-This file supplements `Mathlib.Combinatorics.SimpleGraph.Basic` with round-trip identities for
-`SimpleGraph.fromRel` and characterizations of adjacency and edge sets for the symmetric difference
-`G₁ ∆ G₂` of two simple graphs. It also identifies complete-graph edges with two-element
-finite sets.
+This file supplements {module}`Mathlib.Combinatorics.SimpleGraph.Basic` with round-trip identities
+for {name}`SimpleGraph.fromRel` and characterizations of adjacency and edge sets for the symmetric
+difference $`G_1 \mathbin{\Delta} G_2` of two simple graphs. It also identifies complete-graph edges
+with two-element finite sets.
 
 ## Main results
 
-* `SimpleGraph.topEdgeSetEquivFinsetCardTwo`: complete-graph edges correspond to two-element
-  finite sets.
+* {forward}`SimpleGraph.topEdgeSetEquivFinsetCardTwo`: complete-graph edges correspond to
+  two-element finite sets.
 
-* `SimpleGraph.fromRel_adj_self` and `SimpleGraph.fromRel_ite_ne_one`: recovering a simple graph
-  from its own adjacency relation or from a `{1, t}` edge indicator (`t ≠ 1`) via
-  `SimpleGraph.fromRel`.
-* `SimpleGraph.symmDiff_adj` and `SimpleGraph.edgeSet_symmDiff`: adjacency in `G₁ ∆ G₂` is given by
-  `Xor`, and `(G₁ ∆ G₂).edgeSet = G₁.edgeSet ∆ G₂.edgeSet`.
-* `SimpleGraph.neighborTraces G A`: the subsets `{a ∈ A | G.Adj b a}` of a finite set `A`, for `b`
-  a vertex of the whole graph, with `SimpleGraph.mem_neighborTraces` and the restriction law
-  `SimpleGraph.image_inter_neighborTraces`.
+* {forward}`SimpleGraph.fromRel_adj_self` and {forward}`SimpleGraph.fromRel_ite_ne_one`: recovering
+  a simple graph from its own adjacency relation or from a $`\{1, t\}` edge indicator ($`t \ne 1`)
+  via {name}`SimpleGraph.fromRel`.
+* {forward}`SimpleGraph.symmDiff_adj` and {forward}`SimpleGraph.edgeSet_symmDiff`: adjacency in
+  $`G_1 \mathbin{\Delta} G_2` is given by {name}`Xor`, and
+  $`\operatorname{edgeSet}(G_1 \mathbin{\Delta} G_2) = \operatorname{edgeSet}(G_1) \mathbin{\Delta} \operatorname{edgeSet}(G_2)`.
+* {forward_lean}`SimpleGraph.neighborTraces G A`: the subsets
+  $`\{a \in A \mid \operatorname{Adj}_G(b, a)\}` of a finite set $`A`, for $`b` a vertex of the
+  whole graph, with {forward}`SimpleGraph.mem_neighborTraces` and the restriction law
+  {forward}`SimpleGraph.image_inter_neighborTraces`.
 -/
 
 public section
@@ -70,28 +75,28 @@ theorem topEdgeSetEquivFinsetCardTwo_symm_apply_pair [DecidableEq V] {x y : V} (
     (topEdgeSetEquivFinsetCardTwo V).symm ⟨{x, y}, Finset.card_pair hxy⟩ = ⟨s(x, y), hxy⟩ := by
   rw [Equiv.symm_apply_eq, topEdgeSetEquivFinsetCardTwo_apply_mk]
 
-/-- Constructing a simple graph via `SimpleGraph.fromRel` from its own adjacency relation recovers
-the graph. -/
+/-- Constructing a simple graph via {name}`SimpleGraph.fromRel` from its own adjacency relation
+recovers the graph. -/
 @[simp]
 theorem fromRel_adj_self (G : SimpleGraph V) : fromRel G.Adj = G := by
   ext u v
   exact ⟨fun ⟨_, h⟩ => h.elim id (G.adj_comm v u).mp, fun h => ⟨G.ne_of_adj h, Or.inl h⟩⟩
 
-/-- Recovering a simple graph from its `{1, t}` edge indicator (`t ≠ 1`) returns the original
+/-- Recovering a simple graph from its $`\{1, t\}` edge indicator ($`t \ne 1`) returns the original
 graph. -/
 theorem fromRel_ite_ne_one {M : Type*} [One M] (G : SimpleGraph V) [DecidableRel G.Adj]
     {t : M} (ht : t ≠ 1) :
     fromRel (fun u v => (if G.Adj u v then t else 1) ≠ 1) = G := by
   simp [ht]
 
-/-- Two vertices are adjacent in `G₁ ∆ G₂` if and only if they are adjacent in exactly one of `G₁`
-and `G₂`. -/
+/-- Two vertices are adjacent in {lean}`G₁ ∆ G₂` if and only if they are adjacent in exactly one of
+{lean}`G₁` and {lean}`G₂`. -/
 @[simp]
 theorem symmDiff_adj (G₁ G₂ : SimpleGraph V) (u v : V) :
     (G₁ ∆ G₂).Adj u v ↔ Xor (G₁.Adj u v) (G₂.Adj u v) := by
   simp only [symmDiff_def, sup_adj, sdiff_adj, Xor]
 
-/-- The edge set of `G₁ ∆ G₂` is the symmetric difference of their edge sets. -/
+/-- The edge set of {lean}`G₁ ∆ G₂` is the symmetric difference of their edge sets. -/
 @[simp]
 theorem edgeSet_symmDiff (G₁ G₂ : SimpleGraph V) :
     (G₁ ∆ G₂).edgeSet = G₁.edgeSet ∆ G₂.edgeSet := by
@@ -104,16 +109,16 @@ section NeighborTraces
 variable (G : SimpleGraph V)
 
 open scoped Classical in
-/-- The neighbourhood traces on a finite set `A`: the subsets of `A` of the form
-`{a ∈ A | G.Adj b a}` for a vertex `b` of the whole graph. The family is finite for every vertex
-type. -/
+/-- The neighbourhood traces on a finite set {lean}`A`: the subsets of {lean}`A` of the form
+$`\{a \in A \mid \operatorname{Adj}_G(b, a)\}` for a vertex $`b` of the whole graph. The family is
+finite for every vertex type. -/
 noncomputable def neighborTraces (A : Finset V) : Finset (Finset V) :=
   A.powerset.filter fun T ↦ ∃ b, (T : Set V) = (A : Set V) ∩ G.neighborSet b
 
 variable {G}
 
-/-- A finite set `T` is a neighbourhood trace on `A` exactly when, for some vertex `b`, the
-members of `T` are the members of `A` adjacent to `b`. -/
+/-- A finite set {lean}`T` is a neighbourhood trace on {lean}`A` exactly when, for some vertex $`b`,
+the members of {lean}`T` are the members of {lean}`A` adjacent to $`b`. -/
 @[simp]
 theorem mem_neighborTraces {A T : Finset V} :
     T ∈ G.neighborTraces A ↔ ∃ b, ∀ a, a ∈ T ↔ a ∈ A ∧ G.Adj b a := by
@@ -122,18 +127,19 @@ theorem mem_neighborTraces {A T : Finset V} :
     Set.mem_inter_iff, mem_neighborSet]
   exact ⟨fun ⟨_, h⟩ ↦ h, fun ⟨b, hb⟩ ↦ ⟨fun a ha ↦ ((hb a).1 ha).1, b, hb⟩⟩
 
-/-- Each neighbourhood trace on `A` is a subset of `A`. -/
+/-- Each neighbourhood trace on {lean}`A` is a subset of {lean}`A`. -/
 theorem subset_of_mem_neighborTraces {A T : Finset V} (hT : T ∈ G.neighborTraces A) : T ⊆ A := by
   obtain ⟨b, hb⟩ := mem_neighborTraces.1 hT
   exact fun a ha ↦ ((hb a).1 ha).1
 
-/-- The trace `{a ∈ A | G.Adj b a}` of a vertex `b` is a neighbourhood trace on `A`. -/
+/-- The trace {lean}`{a ∈ A | G.Adj b a}` of a vertex {lean}`b` is a neighbourhood trace on
+{lean}`A`. -/
 theorem filter_adj_mem_neighborTraces [DecidableRel G.Adj] (A : Finset V) (b : V) :
     A.filter (G.Adj b ·) ∈ G.neighborTraces A :=
   mem_neighborTraces.2 ⟨b, fun _ ↦ Finset.mem_filter⟩
 
-/-- For `s ⊆ A`, the neighbourhood traces on `s` are the intersections of `s` with the
-neighbourhood traces on `A`. -/
+/-- For $`s \subseteq A`, the neighbourhood traces on {lean}`s` are the intersections of {lean}`s`
+with the neighbourhood traces on {lean}`A`. -/
 theorem image_inter_neighborTraces [DecidableEq V] {A s : Finset V} (hs : s ⊆ A) :
     (G.neighborTraces A).image (s ∩ ·) = G.neighborTraces s := by
   classical

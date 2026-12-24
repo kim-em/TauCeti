@@ -9,45 +9,51 @@ public import TauCeti.Combinatorics.RibbonGraph.Action
 public import TauCeti.Combinatorics.RibbonGraph.CycleData
 public import TauCeti.Combinatorics.RibbonGraph.OfPermutationTriple
 public import TauCeti.Combinatorics.RibbonGraph.ToPermutationTriple
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ribbon graphs and permutation triples classify each other
 
 Numbering the edges of a finite bipartite ribbon graph turns it into a permutation triple
-(`TauCeti.BipartiteRibbonGraph.toPermutationTriple`), and every permutation triple has a ribbon
-graph (`TauCeti.PermutationTriple.ribbonGraph`). This file proves that the two constructions are
-mutually inverse up to the appropriate notion of isomorphism on each side, so that isomorphism
-classes of ribbon graphs with `n` edges are the same as isomorphism classes of degree-`n`
-permutation triples, automorphisms included.
+({name}`TauCeti.BipartiteRibbonGraph.toPermutationTriple`), and every permutation triple has a
+ribbon graph ({name}`TauCeti.PermutationTriple.ribbonGraph`). This file proves that the two
+constructions are mutually inverse up to the appropriate notion of isomorphism on each side, so that
+isomorphism classes of ribbon graphs with $`n` edges are the same as isomorphism classes of
+degree-$`n` permutation triples, automorphisms included.
 
-* `TauCeti.PermutationTriple.toPermutationTriple_ribbonGraph`: triple → graph → triple returns
-  the original triple on the nose, for the tautological numbering of the edges by `Fin n`.
-* `TauCeti.BipartiteRibbonGraph.isoRibbonGraph`: graph → triple → graph returns a graph
+* {forward}`TauCeti.PermutationTriple.toPermutationTriple_ribbonGraph`: triple → graph → triple
+  returns the original triple on the nose, for the tautological numbering of the edges by
+  {forward_lean}`Fin n`.
+* {forward}`TauCeti.BipartiteRibbonGraph.isoRibbonGraph`: graph → triple → graph returns a graph
   isomorphic to the original, the isomorphism being the chosen numbering on edges.
-* `TauCeti.BipartiteRibbonGraph.nonempty_iso_iff_equivalent`: two numbered graphs are isomorphic
-  exactly when their triples are related by relabeling, and
-  `TauCeti.PermutationTriple.nonempty_iso_ribbonGraph_iff` is the same statement read on triples.
-* `TauCeti.BipartiteRibbonGraph.isoClassEquiv`: the resulting bijection between isomorphism
-  classes of ribbon graphs with `n` edges and `TauCeti.PermutationTriple.IsoClass n`.
-* `TauCeti.BipartiteRibbonGraph.isoClassEquiv_eq_iff`: two graphs have the same class under
-  `isoClassEquiv` exactly when their edge actions are isomorphic.
-* `TauCeti.BipartiteRibbonGraph.cycleData_toPermutationTriple` and
-  `TauCeti.PermutationTriple.cycleData_ribbonGraph`: the correspondence matches vertex and face
-  degree partitions with cycle data.
-* `TauCeti.BipartiteRibbonGraph.autEquivAutomorphismGroup` and
-  `TauCeti.PermutationTriple.automorphismGroupMulEquivRibbonGraphAut`: the automorphism group of a
-  numbered graph is the automorphism group of its triple.
+* {forward}`TauCeti.BipartiteRibbonGraph.nonempty_iso_iff_equivalent`: two numbered graphs are
+  isomorphic exactly when their triples are related by relabeling, and
+  {forward}`TauCeti.PermutationTriple.nonempty_iso_ribbonGraph_iff` is the same statement read on
+  triples.
+* {forward}`TauCeti.BipartiteRibbonGraph.isoClassEquiv`: the resulting bijection between isomorphism
+  classes of ribbon graphs with $`n` edges and {forward_lean}`TauCeti.PermutationTriple.IsoClass n`.
+* {forward}`TauCeti.BipartiteRibbonGraph.isoClassEquiv_eq_iff`: two graphs have the same class under
+  {forward (full := TauCeti.BipartiteRibbonGraph.isoClassEquiv)}`isoClassEquiv` exactly when their
+  edge actions are isomorphic.
+* {forward}`TauCeti.BipartiteRibbonGraph.cycleData_toPermutationTriple` and
+  {forward}`TauCeti.PermutationTriple.cycleData_ribbonGraph`: the correspondence matches vertex and
+  face degree partitions with cycle data.
+* {forward}`TauCeti.BipartiteRibbonGraph.autEquivAutomorphismGroup` and
+  {forward}`TauCeti.PermutationTriple.automorphismGroupMulEquivRibbonGraphAut`: the automorphism
+  group of a numbered graph is the automorphism group of its triple.
 
 Connectedness matches on the two sides
-(`TauCeti.BipartiteRibbonGraph.isConnected_toPermutationTriple` and
-`TauCeti.PermutationTriple.isConnected_ribbonGraph`), so the bijection restricts to one between
-isomorphism classes of dessins d'enfants and of connected triples.
+({name}`TauCeti.BipartiteRibbonGraph.isConnected_toPermutationTriple` and
+{name}`TauCeti.PermutationTriple.isConnected_ribbonGraph`), so the bijection restricts to one
+between isomorphism classes of dessins d'enfants and of connected triples.
 
 ## References
 
-* S. K. Lando, A. K. Zvonkin, *Graphs on Surfaces and Their Applications*, Encyclopaedia of
+* S. K. Lando, A. K. Zvonkin, _Graphs on Surfaces and Their Applications_, Encyclopaedia of
   Mathematical Sciences 141, Springer 2004, §1.3 and §1.5.
-* E. Girondo, G. González-Diez, *Introduction to Compact Riemann Surfaces and Dessins d'Enfants*,
+* E. Girondo, G. González-Diez, _Introduction to Compact Riemann Surfaces and Dessins d'Enfants_,
   London Mathematical Society Student Texts 79, Cambridge University Press 2012, §4.2.
 -/
 
@@ -59,8 +65,8 @@ namespace TauCeti
 
 universe u v
 
-/-- Triple → graph → triple is the identity: numbering the edges of the ribbon graph of a triple
-by the sheets they are recovers the triple. The edge type of `t.ribbonGraph` is `Fin n` by
+/-- Triple → graph → triple is the identity: numbering the edges of the ribbon graph of a triple by
+the sheets they are recovers the triple. The edge type of {lean}`t.ribbonGraph` is {lean}`Fin n` by
 construction, so the identity is such a numbering. -/
 @[simp]
 theorem PermutationTriple.toPermutationTriple_ribbonGraph {n : ℕ} (t : PermutationTriple n) :
@@ -98,7 +104,7 @@ theorem isoOfToPermutationTripleEq_edge {ν : Γ.E ≃ Fin n} {μ : Δ.E ≃ Fin
 
 variable (Γ) in
 /-- Graph → triple → graph is isomorphic to the identity: a ribbon graph is isomorphic to the
-ribbon graph of its triple along any numbering `ν` of its edges, by `ν` itself. -/
+ribbon graph of its triple along any numbering {lean}`ν` of its edges, by {lean}`ν` itself. -/
 noncomputable def isoRibbonGraph (ν : Γ.E ≃ Fin n) :
     Γ.Iso (Γ.toPermutationTriple ν).ribbonGraph :=
   isoOfToPermutationTripleEq (μ := Equiv.refl (Fin n))
@@ -131,7 +137,7 @@ namespace BipartiteRibbonGraph
 
 variable {n : ℕ}
 
-/-- Isomorphism of bipartite ribbon graphs with `n` edges, as an equivalence relation. -/
+/-- Isomorphism of bipartite ribbon graphs with {lean}`n` edges, as an equivalence relation. -/
 def isoSetoid (n : ℕ) : Setoid {Γ : BipartiteRibbonGraph.{u} // Fintype.card Γ.E = n} where
   r Γ Δ := Nonempty (Γ.val.Iso Δ.val)
   iseqv := ⟨fun Γ ↦ ⟨Iso.refl Γ.val⟩, fun ⟨f⟩ ↦ ⟨f.symm⟩, fun ⟨f⟩ ⟨g⟩ ↦ ⟨f.trans g⟩⟩
@@ -139,10 +145,10 @@ def isoSetoid (n : ℕ) : Setoid {Γ : BipartiteRibbonGraph.{u} // Fintype.card 
 theorem isoSetoid_r {Γ Δ : {Γ : BipartiteRibbonGraph.{u} // Fintype.card Γ.E = n}} :
     (isoSetoid n).r Γ Δ ↔ Nonempty (Γ.val.Iso Δ.val) := Iff.rfl
 
-/-- Isomorphism classes of bipartite ribbon graphs with `n` edges are isomorphism classes of
-degree-`n` permutation triples: a class of graphs goes to the class of the triple of any numbering
-of the edges, and a class of triples goes to the class of the (universe-lifted) ribbon graph of any
-representative. -/
+/-- Isomorphism classes of bipartite ribbon graphs with {lean}`n` edges are isomorphism classes of
+degree-{lean}`n` permutation triples: a class of graphs goes to the class of the triple of any
+numbering of the edges, and a class of triples goes to the class of the (universe-lifted) ribbon
+graph of any representative. -/
 noncomputable def isoClassEquiv (n : ℕ) :
     Quotient (isoSetoid.{u} n) ≃ PermutationTriple.IsoClass n where
   toFun := Quotient.lift
@@ -173,7 +179,8 @@ theorem isoClassEquiv_mk (Γ : {Γ : BipartiteRibbonGraph.{u} // Fintype.card Γ
   PermutationTriple.IsoClass.mk_eq_mk_iff.mpr (Γ.val.equivalent_toPermutationTriple _ ν)
 
 /-- The class of a ribbon graph is the class of its triple along the canonical numbering
-`Fintype.equivFinOfCardEq` of its edges; see `isoClassEquiv_mk` for an arbitrary numbering. -/
+{name}`Fintype.equivFinOfCardEq` of its edges; see {name}`isoClassEquiv_mk` for an arbitrary
+numbering. -/
 @[simp]
 theorem isoClassEquiv_mk_equivFinOfCardEq
     (Γ : {Γ : BipartiteRibbonGraph.{u} // Fintype.card Γ.E = n}) :
@@ -189,8 +196,8 @@ theorem isoClassEquiv_symm_mk (t : PermutationTriple n) :
       ⟦⟨t.ribbonGraph.ulift, t.ribbonGraph.card_E_ulift.trans t.card_E_ribbonGraph⟩⟧ :=
   PermutationTriple.IsoClass.lift_mk _ _ t
 
-/-- Two ribbon graphs with `n` edges have the same class under `isoClassEquiv` exactly when their
-edge actions are isomorphic. -/
+/-- Two ribbon graphs with {lean}`n` edges have the same class under {name}`isoClassEquiv` exactly
+when their edge actions are isomorphic. -/
 theorem isoClassEquiv_eq_iff {Γ Δ : {Γ : BipartiteRibbonGraph.{u} // Fintype.card Γ.E = n}} :
     isoClassEquiv n ⟦Γ⟧ = isoClassEquiv n ⟦Δ⟧ ↔ Nonempty (Γ.val.edges ≅ Δ.val.edges) := by
   rw [(isoClassEquiv n).apply_eq_iff_eq, Quotient.eq, isoSetoid_r, nonempty_iso_iff_edges]
@@ -248,21 +255,25 @@ theorem autEquivAutomorphismGroup_symm_apply_edge (ν : Γ.E ≃ Fin n)
     Nat.card (Γ.toPermutationTriple ν).automorphismGroup = Nat.card Γ.Aut :=
   (Nat.card_congr (Γ.autEquivAutomorphismGroup ν).toEquiv).symm
 
-/-- Canonical isomorphism between `t.automorphismGroup` and `t.ribbonGraph.Aut`. -/
+/-- Canonical isomorphism between {lean}`t.automorphismGroup` and {lean}`t.ribbonGraph.Aut`. -/
 noncomputable def _root_.TauCeti.PermutationTriple.automorphismGroupMulEquivRibbonGraphAut
     (t : PermutationTriple n) : t.automorphismGroup ≃* t.ribbonGraph.Aut :=
   (MulEquiv.subgroupCongr (congrArg PermutationTriple.automorphismGroup
     t.toPermutationTriple_ribbonGraph.symm)).trans
     (t.ribbonGraph.autEquivAutomorphismGroup (Equiv.refl (Fin n))).symm
 
-/-- On edges (`Fin n`), `automorphismGroupMulEquivRibbonGraphAut` is the underlying permutation. -/
+/-- On edges ({lean}`Fin n`),
+{name (full := TauCeti.PermutationTriple.automorphismGroupMulEquivRibbonGraphAut)}`automorphismGroupMulEquivRibbonGraphAut`
+is the underlying permutation. -/
 @[simp] theorem _root_.TauCeti.PermutationTriple.automorphismGroupMulEquivRibbonGraphAut_edge
     (t : PermutationTriple n) (τ : t.automorphismGroup) :
     (t.automorphismGroupMulEquivRibbonGraphAut τ).edge = (τ : Perm (Fin n)) :=
   (t.ribbonGraph.autEquivAutomorphismGroup_symm_apply_edge (Equiv.refl (Fin n)) _).trans
     (Equiv.ext fun _ ↦ rfl)
 
-/-- The inverse of `automorphismGroupMulEquivRibbonGraphAut` sends `f` to `f.edge`. -/
+/-- The inverse of
+{name (full := TauCeti.PermutationTriple.automorphismGroupMulEquivRibbonGraphAut)}`automorphismGroupMulEquivRibbonGraphAut`
+sends {lean}`f` to {lean}`f.edge`. -/
 @[simp]
 theorem _root_.TauCeti.PermutationTriple.coe_automorphismGroupMulEquivRibbonGraphAut_symm_apply
     (t : PermutationTriple n) (f : t.ribbonGraph.Aut) :
@@ -274,7 +285,8 @@ theorem _root_.TauCeti.PermutationTriple.coe_automorphismGroupMulEquivRibbonGrap
     Nat.card t.ribbonGraph.Aut = Nat.card t.automorphismGroup :=
   (Nat.card_congr t.automorphismGroupMulEquivRibbonGraphAut.toEquiv).symm
 
-/-- Numbering the edges of `Γ` gives a permutation triple with cycle data `Γ.cycleData`. -/
+/-- Numbering the edges of {lean}`Γ` gives a permutation triple with cycle data {lean}`Γ.cycleData`.
+-/
 @[simp] theorem cycleData_toPermutationTriple (ν : Γ.E ≃ Fin n) :
     (Γ.toPermutationTriple ν).cycleData = Γ.cycleData := by
   rw [cycleData_eq_fullCycleType]; refine Prod.ext ?_ (Prod.ext ?_ ?_) <;>

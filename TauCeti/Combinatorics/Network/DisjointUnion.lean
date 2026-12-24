@@ -8,6 +8,8 @@ module
 public import TauCeti.Combinatorics.Network.Shift
 public import Mathlib.Data.Finset.Sum
 
+set_option doc.verso true
+
 /-!
 # Disjoint unions of bounded excess assignments
 
@@ -16,12 +18,13 @@ arrows inside each summand, and has no arrows between the summands. Arrow assign
 family are equivalent to pairs of assignments on the original families. Under this equivalence,
 arrow bounds and vertex excess split componentwise.
 
-The resulting equivalences for `ExcessFlow` and `ExcessIntervalFlow` let exact- and
-interval-excess feasibility problems be assembled from, or restricted to, disjoint components.
-They preserve every arrow value and every vertex bound.
+The resulting equivalences for {name}`TauCeti.Network.ExcessFlow` and
+{name}`TauCeti.Network.ExcessIntervalFlow` let exact- and interval-excess feasibility problems be
+assembled from, or restricted to, disjoint components. They preserve every arrow value and every
+vertex bound.
 
 The two arrow families may live in different universes: each summand's arrows are lifted with
-`ULift` into the common universe, so the construction is fully universe-polymorphic.
+{name}`ULift` into the common universe, so the construction is fully universe-polymorphic.
 -/
 
 public section

@@ -9,12 +9,15 @@ public import Mathlib.Data.Int.Basic
 public import Mathlib.Order.Interval.Set.Basic
 import Mathlib.Order.SuccPred.Archimedean
 import Mathlib.Order.SuccPred.Int
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # North-east lattice paths
 
-A `TauCeti.LatticePath` indexes vertices by the sum of their coordinates.
-The north and east unit steps imply `TauCeti.LatticePath.vertex_monotone`
+A {forward}`TauCeti.LatticePath` indexes vertices by the sum of their coordinates.
+The north and east unit steps imply {forward}`TauCeti.LatticePath.vertex_monotone`
 for the coordinatewise order on vertices.
 -/
 
@@ -22,9 +25,9 @@ public section
 
 namespace TauCeti
 
-/-- A north-east lattice path with first level `a` and last level `b`. The level of a vertex
-is the sum of its coordinates. At consecutive levels the horizontal coordinate increases by zero
-or one, so the step is a north or east unit step, respectively. -/
+/-- A north-east lattice path with first level {lean}`a` and last level {lean}`b`. The level of a
+vertex is the sum of its coordinates. At consecutive levels the horizontal coordinate increases by
+zero or one, so the step is a north or east unit step, respectively. -/
 @[ext] structure LatticePath (a b : ℤ) where
   le : a ≤ b
   /-- The vertex of the path at the given level. -/
@@ -37,7 +40,7 @@ namespace LatticePath
 
 variable {a b : ℤ}
 
-/-- The vertex of `p` on its first level. -/
+/-- The vertex of {lean}`p` on its first level. -/
 def start (p : LatticePath a b) : ℤ × ℤ :=
   p.vertex ⟨a, le_rfl, p.le⟩
 
@@ -45,11 +48,11 @@ def start (p : LatticePath a b) : ℤ × ℤ :=
 @[simp] theorem vertex_left (p : LatticePath a b) (h : a ∈ Set.Icc a b) :
     p.vertex ⟨a, h⟩ = p.start := by rfl
 
-/-- The sum of the coordinates of `p.start` is the first level `a`. -/
+/-- The sum of the coordinates of {lean}`p.start` is the first level {lean}`a`. -/
 @[simp] theorem start_level (p : LatticePath a b) : p.start.1 + p.start.2 = a :=
   p.level _
 
-/-- The vertex of `p` on its last level. -/
+/-- The vertex of {lean}`p` on its last level. -/
 def finish (p : LatticePath a b) : ℤ × ℤ :=
   p.vertex ⟨b, p.le, le_rfl⟩
 
@@ -57,7 +60,7 @@ def finish (p : LatticePath a b) : ℤ × ℤ :=
 @[simp] theorem vertex_right (p : LatticePath a b) (h : b ∈ Set.Icc a b) :
     p.vertex ⟨b, h⟩ = p.finish := by rfl
 
-/-- The sum of the coordinates of `p.finish` is the last level `b`. -/
+/-- The sum of the coordinates of {lean}`p.finish` is the last level {lean}`b`. -/
 @[simp] theorem finish_level (p : LatticePath a b) : p.finish.1 + p.finish.2 = b :=
   p.level _
 

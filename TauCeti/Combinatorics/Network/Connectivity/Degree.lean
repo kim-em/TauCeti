@@ -8,14 +8,17 @@ module
 public import TauCeti.Combinatorics.Network.Connectivity.Basic
 public import Mathlib.Data.Set.Card
 import Mathlib.SetTheory.Cardinal.NatCard
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Loop-free degree bounds for directed connectivity
 
 The arc connectivity of an arrow family is bounded by the extended cardinality of every directed
 cut. On at least two vertices, it is therefore bounded by the number of nonloop arrows leaving or
-entering any chosen vertex. Loops are excluded because they cannot help reach a distinct vertex.
-The extended-cardinality bounds need no finiteness; their `Nat.card` corollaries require only the
+entering any chosen vertex. Loops are excluded because they cannot help reach a distinct vertex. The
+extended-cardinality bounds need no finiteness; their {name}`Nat.card` corollaries require only the
 corresponding nonloop arrows to be finite, so the family may have infinitely many loops.
 
 These are the directed analogues of the bound of multigraph edge connectivity by the number of
@@ -23,17 +26,18 @@ nonloop edges incident to a vertex.
 
 ## Main results
 
-* `TauCeti.arcConnectivity_le_encard_cut`: the bound by an arbitrary directed cut.
-* `TauCeti.arcConnectivity_le_enatCard_nonloop_out` and
-  `TauCeti.arcConnectivity_le_enatCard_nonloop_in`: the loop-free extended-cardinality bounds.
-* `TauCeti.arcConnectivity_le_card_nonloop_out` and
-  `TauCeti.arcConnectivity_le_card_nonloop_in`: their finite-cardinality forms.
-* `TauCeti.arcConnectivity_le_card_out` and `TauCeti.arcConnectivity_le_card_in`: the bounds by
-  the full out-degree and in-degree, derived from the loop-free bounds.
+* {forward}`TauCeti.arcConnectivity_le_encard_cut`: the bound by an arbitrary directed cut.
+* {forward}`TauCeti.arcConnectivity_le_enatCard_nonloop_out` and
+  {forward}`TauCeti.arcConnectivity_le_enatCard_nonloop_in`: the loop-free extended-cardinality
+  bounds.
+* {forward}`TauCeti.arcConnectivity_le_card_nonloop_out` and
+  {forward}`TauCeti.arcConnectivity_le_card_nonloop_in`: their finite-cardinality forms.
+* {forward}`TauCeti.arcConnectivity_le_card_out` and {forward}`TauCeti.arcConnectivity_le_card_in`:
+  the bounds by the full out-degree and in-degree, derived from the loop-free bounds.
 
 ## References
 
-* J. Bang-Jensen, G. Gutin, *Digraphs: Theory, Algorithms and Applications*, 2nd ed., Springer,
+* J. Bang-Jensen, G. Gutin, _Digraphs: Theory, Algorithms and Applications_, 2nd ed., Springer,
   2009, Section 5.1.
 -/
 

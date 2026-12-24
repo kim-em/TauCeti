@@ -7,22 +7,24 @@ module
 
 public import Mathlib.Data.Set.Finite.Lattice
 
+set_option doc.verso true
+
 /-!
 # Uniform repeated representatives for finite colourings
 
-Given two finite-valued colourings `A` and `B` of the natural numbers, every sufficiently
-late `B`-colour has two distinct, uniformly bounded representatives that agree under `A`.
+Given two finite-valued colourings $`A` and $`B` of the natural numbers, every sufficiently
+late $`B`-colour has two distinct, uniformly bounded representatives that agree under $`A`.
 The bound is independent of the queried natural number. It does not say that occurrences
 of a colour have bounded gaps.
 
-This selection is useful when `A` and `B` encode automaton states: the two representatives
+This selection is useful when $`A` and $`B` encode automaton states: the two representatives
 then give equal-state comparisons in one automaton and share the queried state in the other.
-Finite `B`-fibres must first be excluded from the tail; infinite pigeonhole supplies a pair
+Finite $`B`-fibres must first be excluded from the tail; infinite pigeonhole supplies a pair
 in each remaining fibre.
 
 ## References
 
-* Thijmen J. P. Krebs, *A more reasonable proof of Cobham's theorem* (2018), §3, p. 2:
+* Thijmen J. P. Krebs, _A more reasonable proof of Cobham's theorem_ (2018), §3, p. 2:
   the choices of the infinite state fibres, their two representatives, and the common bound.
 -/
 
@@ -30,10 +32,10 @@ public section
 
 namespace TauCeti
 
-/-- For two finite-valued colourings, every sufficiently late `B`-colour has two distinct
-representatives below a common positive bound that agree under `A`.
+/-- For two finite-valued colourings, every sufficiently late {lean}`B`-colour has two distinct
+representatives below a common positive bound that agree under {lean}`A`.
 
-The representatives need not be close to the queried `x`. -/
+The representatives need not be close to the queried $`x`. -/
 theorem exists_uniform_repeated_representatives {α β : Type*} [Finite α] [Finite β]
     (A : ℕ → α) (B : ℕ → β) :
     ∃ N ξ : ℕ, 1 ≤ ξ ∧ ∀ x ≥ N, ∃ u < ξ, ∃ v < ξ,

@@ -13,49 +13,54 @@ import TauCeti.LinearAlgebra.Eigenspace.Matrix
 import TauCeti.LinearAlgebra.Matrix.OfReal
 import TauCeti.LinearAlgebra.Matrix.PerronFrobenius.CollatzWielandt
 import TauCeti.LinearAlgebra.Matrix.PerronFrobenius.Irreducible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The top eigenvalue of the interpolation between the mixer and a cost
 
-For a cost function `C : (ι → Bool) → ℝ` on the configurations of the qubits `ι` and a real `s`,
-consider the Hermitian matrix `A(s) = (1 - s) • mixer ι + s • diagHam C`, which interpolates
-between the transverse-field mixer at `s = 0` and the diagonal Hamiltonian of `C` at `s = 1`.
-Its top eigenvector is the state that adiabatic evolution along this path follows, which is how
-the alternating states of the quantum approximate optimization algorithm approach the maximum of
-`C` at large depth.
+For a cost function $`C : (\iota \to \mathrm{Bool}) \to \mathbb{R}` on the configurations of the
+qubits $`\iota` and a real $`s`, consider the Hermitian matrix
+$`A(s) = (1 - s) \cdot \operatorname{mixer}(\iota) + s \cdot \operatorname{diagHam}(C)`, which
+interpolates between the transverse-field mixer at $`s = 0` and the diagonal Hamiltonian of $`C` at
+$`s = 1`. Its top eigenvector is the state that adiabatic evolution along this path follows, which
+is how the alternating states of the quantum approximate optimization algorithm approach the maximum
+of $`C` at large depth.
 
-For `s < 1`, the off-diagonal entries of `A(s)` are `1 - s > 0` at the pairs of configurations
-that differ in one bit and `0` elsewhere, and the graph of one-bit flips is connected. Hence for
-`c` large the real matrix `c + A(s)` is irreducible and nonnegative, and the Perron–Frobenius
+For $`s < 1`, the off-diagonal entries of $`A(s)` are $`1 - s > 0` at the pairs of configurations
+that differ in one bit and $`0` elsewhere, and the graph of one-bit flips is connected. Hence for
+$`c` large the real matrix $`c + A(s)` is irreducible and nonnegative, and the Perron–Frobenius
 theorem applies to it. This gives:
 
-* a top eigenvalue `r` with an eigenvector whose entries are strictly positive reals, bounding
-  every real eigenvalue of `A(s)` from above (the moduli of the eigenvalues of `c + A(s)` are at
+* a top eigenvalue $`r` with an eigenvector whose entries are strictly positive reals, bounding
+  every real eigenvalue of $`A(s)` from above (the moduli of the eigenvalues of $`c + A(s)` are at
   most its Perron root);
-* simplicity of `r`: every complex eigenvector for `r` is a complex multiple of the positive one,
-  since its real and imaginary parts are real eigenvectors of `c + A(s)` for the Perron root; so
-  in the decreasing list of eigenvalues of `A(s)` the first entry is strictly larger than all the
+* simplicity of $`r`: every complex eigenvector for $`r` is a complex multiple of the positive one,
+  since its real and imaginary parts are real eigenvectors of $`c + A(s)` for the Perron root; so
+  in the decreasing list of eigenvalues of $`A(s)` the first entry is strictly larger than all the
   others;
-* for `0 < s ≤ 1`, the expected cost `∑ x, C x * ‖v x‖ ^ 2` in every unit eigenvector `v` for the
-  top eigenvalue is at least `max C - n (1 - s) / s`, where `n` is the number of qubits. The top
-  eigenvalue is at least `s * C x` for each `x`, read off for `s < 1` from the row `x` of the
-  positive eigenvector equation and for `s = 1` from the spectrum of `diagHam C`. It is at most
-  `(1 - s) n + s ∑ x, C x * ‖v x‖ ^ 2`, because the quadratic form of the mixer is at most `n`
-  times the squared norm.
+* for $`0 < s \le 1`, the expected cost $`\sum_x C(x) \|v(x)\|^2` in every unit eigenvector $`v` for
+  the top eigenvalue is at least $`\max C - n(1 - s) / s`, where $`n` is the number of qubits. The
+  top eigenvalue is at least $`s \cdot C(x)` for each $`x`, read off for $`s < 1` from the row $`x`
+  of the positive eigenvector equation and for $`s = 1` from the spectrum of
+  $`\operatorname{diagHam}(C)`. It is at most $`(1 - s) n + s \sum_x C(x) \|v(x)\|^2`, because the
+  quadratic form of the mixer is at most $`n` times the squared norm.
 
 ## Main results
 
-* `TauCeti.isHermitian_smul_mixer_add_smul_diagHam`: `A(s)`, and every real combination of the
-  mixer and `diagHam C`, is Hermitian.
-* `TauCeti.exists_pos_eigenvector_interpolation`: for `s < 1`, `A(s)` has an eigenvector with
-  strictly positive real entries whose eigenvalue bounds the real spectrum from above.
-* `TauCeti.eigenvalues₀_interpolation_lt`: for `s < 1`, the top eigenvalue of `A(s)` is simple.
-* `TauCeti.sup'_sub_le_sum_mul_norm_sq_interpolation`: for `0 < s ≤ 1`, a unit eigenvector for
-  the top eigenvalue has expected cost at least `max C - n (1 - s) / s`.
+* {forward}`TauCeti.isHermitian_smul_mixer_add_smul_diagHam`: $`A(s)`, and every real combination of
+  the mixer and $`\operatorname{diagHam}(C)`, is Hermitian.
+* {forward}`TauCeti.exists_pos_eigenvector_interpolation`: for $`s < 1`, $`A(s)` has an eigenvector
+  with strictly positive real entries whose eigenvalue bounds the real spectrum from above.
+* {forward}`TauCeti.eigenvalues₀_interpolation_lt`: for $`s < 1`, the top eigenvalue of $`A(s)` is
+  simple.
+* {forward}`TauCeti.sup'_sub_le_sum_mul_norm_sq_interpolation`: for $`0 < s \le 1`, a unit
+  eigenvector for the top eigenvalue has expected cost at least $`\max C - n(1 - s) / s`.
 
 ## References
 
-* E. Farhi, J. Goldstone and S. Gutmann, *A quantum approximate optimization algorithm*,
+* E. Farhi, J. Goldstone and S. Gutmann, _A quantum approximate optimization algorithm_,
   arXiv:1411.4028, 2014, Section VI, where the simplicity of the top eigenvalue along the
   interpolation is stated.
 -/
@@ -70,8 +75,9 @@ namespace TauCeti
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- A real linear combination `a • mixer ι + b • diagHam C` is Hermitian; in particular so is
-`(1 - s) • mixer ι + s • diagHam C` for every real `s`. -/
+/-- A real linear combination {lean}`a • mixer ι + b • diagHam C` is Hermitian; in particular so is
+$`(1 - s) \cdot \operatorname{mixer}(\iota) + s \cdot \operatorname{diagHam}(C)` for every real
+$`s`. -/
 theorem isHermitian_smul_mixer_add_smul_diagHam (C : (ι → Bool) → ℝ) (a b : ℝ) :
     ((a : ℂ) • mixer ι + (b : ℂ) • diagHam C).IsHermitian :=
   (isHermitian_mixer.smul (Complex.conj_ofReal _)).add
@@ -79,9 +85,9 @@ theorem isHermitian_smul_mixer_add_smul_diagHam (C : (ι → Bool) → ℝ) (a b
 
 /-! ### The real form of the interpolation -/
 
-/-- The real matrix whose complexification is `(1 - s) • mixer ι + s • diagHam C`: its entry at
-`(x, y)` is `1 - s` times the number of bits whose flip takes `x` to `y`, plus `s * C x` on the
-diagonal. -/
+/-- The real matrix whose complexification is {lean}`(1 - s) • mixer ι + s • diagHam C`: its entry
+at $`(x, y)` is $`1 - s` times the number of bits whose flip takes $`x` to $`y`, plus
+$`s \cdot C(x)` on the diagonal. -/
 private def interpMatrix (C : (ι → Bool) → ℝ) (s : ℝ) : Matrix (ι → Bool) (ι → Bool) ℝ :=
   of fun x y ↦ (1 - s) * #{i | bitFlip i x = y} + if x = y then s * C x else 0
 
@@ -107,7 +113,7 @@ private theorem interpMatrix_mulVec (C : (ι → Bool) → ℝ) (s : ℝ) (u : (
   ring
 
 /-- A real vector is an eigenvector of the real form exactly when its complexification is an
-eigenvector of `(1 - s) • mixer ι + s • diagHam C`, for the same eigenvalue. -/
+eigenvector of {lean}`(1 - s) • mixer ι + s • diagHam C`, for the same eigenvalue. -/
 private theorem interpMatrix_mulVec_eq_smul_iff (C : (ι → Bool) → ℝ) (s r : ℝ)
     (u : (ι → Bool) → ℝ) :
     interpMatrix C s *ᵥ u = r • u ↔
@@ -119,7 +125,7 @@ private theorem interpMatrix_mulVec_eq_smul_iff (C : (ι → Bool) → ℝ) (s r
   norm_cast
 
 /-- The real and imaginary parts of a complex eigenvector of
-`(1 - s) • mixer ι + s • diagHam C` are real eigenvectors of the real form. -/
+{lean}`(1 - s) • mixer ι + s • diagHam C` are real eigenvectors of the real form. -/
 private theorem interpMatrix_mulVec_re_im (C : (ι → Bool) → ℝ) (s r : ℝ)
     {w : (ι → Bool) → ℂ}
     (hw : (((1 - s : ℝ) : ℂ) • mixer ι + ((s : ℝ) : ℂ) • diagHam C) *ᵥ w = (r : ℂ) • w) :
@@ -128,7 +134,8 @@ private theorem interpMatrix_mulVec_re_im (C : (ι → Bool) → ℝ) (s r : ℝ
   rw [mulVec_re, mulVec_im, map_interpMatrix, hw]
   constructor <;> ext x <;> simp
 
-/-- A shift making every diagonal entry of `c + interpMatrix C s` at least `1`. -/
+/-- A shift making every diagonal entry of $`c + \operatorname{interpMatrix}(C, s)` at least $`1`.
+-/
 private def interpShift (C : (ι → Bool) → ℝ) (s : ℝ) : ℝ :=
   1 + ∑ x, |s * C x|
 
@@ -139,9 +146,9 @@ private theorem one_le_interpShift_add (C : (ι → Bool) → ℝ) (s : ℝ) (x 
   simp only [interpShift]
   linarith
 
-/-- For `s < 1`, the shifted real form `c + interpMatrix C s` is irreducible: its entries are
-nonnegative, its diagonal is positive, and its entries at one-bit flips are positive, and the
-one-bit flips connect all configurations. -/
+/-- For $`s < 1`, the shifted real form $`c + \operatorname{interpMatrix}(C, s)` is irreducible: its
+entries are nonnegative, its diagonal is positive, and its entries at one-bit flips are positive,
+and the one-bit flips connect all configurations. -/
 private theorem isIrreducible_interpMatrix_add (C : (ι → Bool) → ℝ) {s : ℝ} (hs : s < 1) :
     (interpMatrix C s + interpShift C s • 1).IsIrreducible := by
   set B := interpMatrix C s + interpShift C s • 1
@@ -170,8 +177,9 @@ private theorem isIrreducible_interpMatrix_add (C : (ι → Bool) → ℝ) {s : 
   exact add_pos_of_nonneg_of_pos (mul_nonneg (by linarith) (Nat.cast_nonneg _))
     (by linarith [one_le_interpShift_add C s x])
 
-/-- A complex eigenvector of `(1 - s) • mixer ι + s • diagHam C` for `μ` is an eigenvector of the
-complexified shifted real form `c + interpMatrix C s` for `μ + c`. -/
+/-- A complex eigenvector of {lean}`(1 - s) • mixer ι + s • diagHam C` for {lean}`μ` is an
+eigenvector of the complexified shifted real form $`c + \operatorname{interpMatrix}(C, s)` for
+$`\mu + c`. -/
 private theorem map_interpMatrix_add_mulVec_eq_smul (C : (ι → Bool) → ℝ) (s μ : ℝ)
     {z : (ι → Bool) → ℂ}
     (hz : (((1 - s : ℝ) : ℂ) • mixer ι + ((s : ℝ) : ℂ) • diagHam C) *ᵥ z = (μ : ℂ) • z) :
@@ -188,9 +196,9 @@ private theorem map_interpMatrix_add_mulVec_eq_smul (C : (ι → Bool) → ℝ) 
 
 /-! ### The Perron eigenvector and the top eigenvalue -/
 
-/-- **The positive top eigenvector of the interpolation.** For `s < 1`, the matrix
-`(1 - s) • mixer ι + s • diagHam C` has an eigenvector `v` whose entries are strictly positive
-reals, and its eigenvalue `r` bounds every real eigenvalue from above. -/
+/-- *The positive top eigenvector of the interpolation.* For $`s < 1`, the matrix
+{lean}`(1 - s) • mixer ι + s • diagHam C` has an eigenvector $`v` whose entries are strictly
+positive reals, and its eigenvalue $`r` bounds every real eigenvalue from above. -/
 theorem exists_pos_eigenvector_interpolation (C : (ι → Bool) → ℝ) {s : ℝ} (hs : s < 1) :
     ∃ (r : ℝ) (v : (ι → Bool) → ℝ), (∀ x, 0 < v x) ∧
       (((1 - s : ℝ) : ℂ) • mixer ι + ((s : ℝ) : ℂ) • diagHam C) *ᵥ (fun x ↦ (v x : ℂ)) =
@@ -213,9 +221,10 @@ theorem exists_pos_eigenvector_interpolation (C : (ι → Bool) → ℝ) {s : �
   rw [Complex.norm_real] at h
   linarith [le_abs_self (μ + c), Real.norm_eq_abs (μ + c)]
 
-/-- **The top eigenvalue of the interpolation is simple.** For `s < 1`, in the decreasing list
-`eigenvalues₀` of the eigenvalues of `(1 - s) • mixer ι + s • diagHam C`, counted with
-multiplicity, every entry after the first is strictly smaller than the first. -/
+/-- *The top eigenvalue of the interpolation is simple.* For $`s < 1`, in the decreasing list
+{name (full := Matrix.IsHermitian.eigenvalues₀)}`eigenvalues₀` of the eigenvalues of
+{lean}`(1 - s) • mixer ι + s • diagHam C`, counted with multiplicity, every entry after the first is
+strictly smaller than the first. -/
 theorem eigenvalues₀_interpolation_lt (C : (ι → Bool) → ℝ) {s : ℝ} (hs : s < 1)
     (hA : (((1 - s : ℝ) : ℂ) • mixer ι + ((s : ℝ) : ℂ) • diagHam C).IsHermitian)
     {i j : Fin (Fintype.card (ι → Bool))} (hi : (i : ℕ) = 0) (hj : (j : ℕ) ≠ 0) :
@@ -254,9 +263,9 @@ theorem eigenvalues₀_interpolation_lt (C : (ι → Bool) → ℝ) {s : ℝ} (h
 
 /-! ### The expected cost of the top eigenvector -/
 
-/-- For `s ≤ 1` and a real eigenvector `u` of the real form for `r`,
-`r ∑ x, u x ^ 2 ≤ (1 - s) n ∑ x, u x ^ 2 + s ∑ x, C x * u x ^ 2`: the quadratic form of the mixer
-is at most `n` times the squared norm. -/
+/-- For $`s \le 1` and a real eigenvector {lean}`u` of the real form for {lean}`r`,
+$`r \sum_x u(x)^2 \le (1 - s) n \sum_x u(x)^2 + s \sum_x C(x) u(x)^2`: the quadratic form of the
+mixer is at most $`n` times the squared norm. -/
 private theorem mul_sum_sq_le_of_interpMatrix_mulVec_eq_smul (C : (ι → Bool) → ℝ) {s r : ℝ}
     (hs : s ≤ 1) {u : (ι → Bool) → ℝ} (hu : interpMatrix C s *ᵥ u = r • u) :
     r * ∑ x, u x ^ 2 ≤
@@ -286,10 +295,11 @@ private theorem mul_sum_sq_le_of_interpMatrix_mulVec_eq_smul (C : (ι → Bool) 
   have := mul_le_mul_of_nonneg_left h₃ (sub_nonneg.2 hs)
   linarith
 
-/-- For `s ≤ 1`, an upper bound `r` of the real spectrum of `(1 - s) • mixer ι + s • diagHam C` is
-at least `s * C x` for every configuration `x`. For `s < 1` this is read off from the row `x` of the
-equation of the positive eigenvector; for `s = 1` the matrix is `diagHam C`, whose spectrum is the
-range of `C`. -/
+/-- For $`s \le 1`, an upper bound {lean}`r` of the real spectrum of
+{lean}`(1 - s) • mixer ι + s • diagHam C` is at least {lean}`s * C x` for every configuration
+{lean}`x`. For $`s < 1` this is read off from the row {lean}`x` of the equation of the positive
+eigenvector; for $`s = 1` the matrix is {lean}`diagHam C`, whose spectrum is the range of {lean}`C`.
+-/
 private theorem mul_le_of_forall_mem_spectrum_le (C : (ι → Bool) → ℝ) {s r : ℝ} (hs : s ≤ 1)
     (hr : ∀ μ ∈ spectrum ℝ (((1 - s : ℝ) : ℂ) • mixer ι + ((s : ℝ) : ℂ) • diagHam C), μ ≤ r)
     (x : ι → Bool) : s * C x ≤ r := by
@@ -309,10 +319,10 @@ private theorem mul_le_of_forall_mem_spectrum_le (C : (ι → Bool) → ℝ) {s 
       one_smul, spectrum_diagHam] at hr
     simpa using hr _ ⟨x, rfl⟩
 
-/-- **The expected cost of the top eigenvector.** For `0 < s ≤ 1`, let `v` be a unit eigenvector
-of `(1 - s) • mixer ι + s • diagHam C` for its largest real eigenvalue `r`. Then the expected cost
-`∑ x, C x * ‖v x‖ ^ 2` of measuring `v` in the computational basis is at least
-`max C - n (1 - s) / s`, where `n` is the number of qubits. -/
+/-- *The expected cost of the top eigenvector.* For $`0 < s \le 1`, let {lean}`v` be a unit
+eigenvector of {lean}`(1 - s) • mixer ι + s • diagHam C` for its largest real eigenvalue {lean}`r`.
+Then the expected cost {lean}`∑ x, C x * ‖v x‖ ^ 2` of measuring {lean}`v` in the computational
+basis is at least $`\max C - n(1 - s) / s`, where $`n` is the number of qubits. -/
 theorem sup'_sub_le_sum_mul_norm_sq_interpolation (C : (ι → Bool) → ℝ) {s r : ℝ} (hs₀ : 0 < s)
     (hs₁ : s ≤ 1)
     {v : (ι → Bool) → ℂ} (hv : ∑ x, ‖v x‖ ^ 2 = 1)

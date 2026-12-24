@@ -7,47 +7,52 @@ module
 
 public import Mathlib.Combinatorics.SimpleGraph.CycleGraph
 public import Mathlib.Data.ZMod.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The first cohomology of the flag complex of a simple graph
 
-The *flag complex* of a simple graph `Γ` is the simplicial complex whose simplices are the finite
-cliques of `Γ`. Its two-skeleton has the vertices of `Γ` as vertices, the edges of `Γ` as edges
-and the triangles of `Γ` as two-simplices, so its first cohomology is determined by `Γ`.
+The _flag complex_ of a simple graph $`\Gamma` is the simplicial complex whose simplices are the
+finite cliques of $`\Gamma`. Its two-skeleton has the vertices of $`\Gamma` as vertices, the edges
+of $`\Gamma` as edges and the triangles of $`\Gamma` as two-simplices, so its first cohomology is
+determined by $`\Gamma`.
 
-With coefficients in an additive commutative group `A`, a one-cochain is a function `z` on
-adjacent pairs with `z b a = -z a b`; it is a cocycle when `z a b + z b c = z a c` for every
-triangle, and a coboundary when it is `(a, b) ↦ c b - c a` for a function `c` on the vertices.
-The first cohomology of the flag complex with coefficients in `A` vanishes when every cocycle is a
-coboundary. With coefficients in `ZMod 2` the signs disappear: a cochain is a symmetric function
-on adjacent pairs, it is a cocycle when its values on the three sides of every triangle add up to
-zero, and a coboundary is `(a, b) ↦ c a + c b`. For a connected complex, vanishing of the first
-cohomology with coefficients in `ZMod 2` is the hypothesis under which every track separates it
-(Dunwoody). Unlike `SimpleGraph.FirstCohomology`, which treats a graph as a one-dimensional
-complex, the triangles of `Γ` are two-cells here.
+With coefficients in an additive commutative group $`A`, a one-cochain is a function $`z` on
+adjacent pairs with $`z(b, a) = -z(a, b)`; it is a cocycle when $`z(a, b) + z(b, c) = z(a, c)` for
+every triangle, and a coboundary when it is $`(a, b) \mapsto c b - c a` for a function $`c` on the
+vertices. The first cohomology of the flag complex with coefficients in $`A` vanishes when every
+cocycle is a coboundary. With coefficients in {lean}`ZMod 2` the signs disappear: a cochain is a
+symmetric function on adjacent pairs, it is a cocycle when its values on the three sides of every
+triangle add up to zero, and a coboundary is $`(a, b) \mapsto c a + c b`. For a connected complex,
+vanishing of the first cohomology with coefficients in {lean}`ZMod 2` is the hypothesis under which
+every track separates it (Dunwoody). Unlike
+{name (scope := "TauCeti.Combinatorics.SimpleGraph.Cohomology.Basic")}`SimpleGraph.FirstCohomology`,
+which treats a graph as a one-dimensional complex, the triangles of $`\Gamma` are two-cells here.
 
 ## Main definitions
 
-* `SimpleGraph.HasTrivialFlagFirstCohomology`: every cocycle of the flag complex with coefficients
-  in `A` is a coboundary.
+* {forward}`SimpleGraph.HasTrivialFlagFirstCohomology`: every cocycle of the flag complex with
+  coefficients in $`A` is a coboundary.
 
 ## Main results
 
-* `SimpleGraph.hasTrivialFlagFirstCohomology_zmod_two_iff`: with coefficients in `ZMod 2`, the
-  condition in terms of symmetric functions on adjacent pairs.
-* `SimpleGraph.IsUniversal.hasTrivialFlagFirstCohomology`: a graph with a vertex adjacent to every
-  other vertex (a cone) has trivial first cohomology.
-* `SimpleGraph.hasTrivialFlagFirstCohomology_top`: so has a complete graph.
-* `SimpleGraph.Iso.hasTrivialFlagFirstCohomology_iff`: the property is invariant under graph
-  isomorphisms.
-* `SimpleGraph.hasTrivialFlagFirstCohomology_cycleGraph_iff`: with nontrivial coefficients, the
-  cycle graph on `n` vertices has trivial first cohomology exactly when `n ≤ 3`.
+* {forward}`SimpleGraph.hasTrivialFlagFirstCohomology_zmod_two_iff`: with coefficients in
+  {lean}`ZMod 2`, the condition in terms of symmetric functions on adjacent pairs.
+* {forward}`SimpleGraph.IsUniversal.hasTrivialFlagFirstCohomology`: a graph with a vertex adjacent
+  to every other vertex (a cone) has trivial first cohomology.
+* {forward}`SimpleGraph.hasTrivialFlagFirstCohomology_top`: so has a complete graph.
+* {forward}`SimpleGraph.Iso.hasTrivialFlagFirstCohomology_iff`: the property is invariant under
+  graph isomorphisms.
+* {forward}`SimpleGraph.hasTrivialFlagFirstCohomology_cycleGraph_iff`: with nontrivial coefficients,
+  the cycle graph on $`n` vertices has trivial first cohomology exactly when $`n \le 3`.
 
 ## References
 
-* M. J. Dunwoody, *The accessibility of finitely presented groups*, Invent. Math. 81 (1985),
+* M. J. Dunwoody, _The accessibility of finitely presented groups_, Invent. Math. 81 (1985),
   449–457, §1 (almost finitely presented groups) and §2 (the cocycle of a track).
-* V. Guirardel and G. Levitt, *JSJ decompositions of groups*, Astérisque 395 (2017),
+* V. Guirardel and G. Levitt, _JSJ decompositions of groups_, Astérisque 395 (2017),
   Proposition 2.24 and its proof.
 -/
 
@@ -57,10 +62,10 @@ namespace SimpleGraph
 
 variable {V W : Type*} (Γ : SimpleGraph V) {Γ' : SimpleGraph W} (A : Type*) [AddCommGroup A]
 
-/-- The first cohomology of the flag complex of a simple graph with coefficients in `A` is
-trivial: every function `z` on adjacent pairs with `z b a = -z a b`, and with
-`z a b + z b c = z a c` for each triangle, is of the form `z a b = c b - c a` for a function `c`
-on the vertices. -/
+/-- The first cohomology of the flag complex of a simple graph with coefficients in {lean}`A` is
+trivial: every function $`z` on adjacent pairs with $`z(b, a) = -z(a, b)`, and with
+$`z(a, b) + z(b, c) = z(a, c)` for each triangle, is of the form $`z(a, b) = c(b) - c(a)` for a
+function $`c` on the vertices. -/
 def HasTrivialFlagFirstCohomology : Prop :=
   ∀ z : V → V → A, (∀ a b, Γ.Adj a b → z b a = -z a b) →
     (∀ a b c, Γ.Adj a b → Γ.Adj b c → Γ.Adj a c → z a b + z b c = z a c) →
@@ -68,23 +73,23 @@ def HasTrivialFlagFirstCohomology : Prop :=
 
 variable {Γ A}
 
-/-- Unfolding `SimpleGraph.HasTrivialFlagFirstCohomology`: every cocycle is a coboundary. -/
+/-- Unfolding {name}`SimpleGraph.HasTrivialFlagFirstCohomology`: every cocycle is a coboundary. -/
 theorem hasTrivialFlagFirstCohomology_iff : Γ.HasTrivialFlagFirstCohomology A ↔
     ∀ z : V → V → A, (∀ a b, Γ.Adj a b → z b a = -z a b) →
       (∀ a b c, Γ.Adj a b → Γ.Adj b c → Γ.Adj a c → z a b + z b c = z a c) →
       ∃ c : V → A, ∀ a b, Γ.Adj a b → z a b = c b - c a := Iff.rfl
 
-/-- If the first cohomology of the flag complex with coefficients in `A` is trivial, then every
-cocycle is a coboundary. -/
+/-- If the first cohomology of the flag complex with coefficients in {lean}`A` is trivial, then
+every cocycle is a coboundary. -/
 theorem HasTrivialFlagFirstCohomology.exists_eq_sub (h : Γ.HasTrivialFlagFirstCohomology A)
     {z : V → V → A} (hanti : ∀ a b, Γ.Adj a b → z b a = -z a b)
     (hcoc : ∀ a b c, Γ.Adj a b → Γ.Adj b c → Γ.Adj a c → z a b + z b c = z a c) :
     ∃ c : V → A, ∀ a b, Γ.Adj a b → z a b = c b - c a :=
   h z hanti hcoc
 
-/-- The first cohomology of the flag complex with coefficients in `ZMod 2` is trivial exactly when
-every symmetric function on adjacent pairs whose values on the three sides of each triangle add up
-to zero is of the form `(a, b) ↦ c a + c b` for a function `c` on the vertices. -/
+/-- The first cohomology of the flag complex with coefficients in {lean}`ZMod 2` is trivial exactly
+when every symmetric function on adjacent pairs whose values on the three sides of each triangle add
+up to zero is of the form $`(a, b) \mapsto c a + c b` for a function $`c` on the vertices. -/
 theorem hasTrivialFlagFirstCohomology_zmod_two_iff :
     Γ.HasTrivialFlagFirstCohomology (ZMod 2) ↔
     ∀ z : V → V → ZMod 2, (∀ a b, Γ.Adj a b → z b a = z a b) →
@@ -146,8 +151,8 @@ theorem Iso.hasTrivialFlagFirstCohomology_iff (e : Γ ≃g Γ') :
     Γ.HasTrivialFlagFirstCohomology A ↔ Γ'.HasTrivialFlagFirstCohomology A :=
   ⟨fun h ↦ h.of_iso e, fun h ↦ h.of_iso e.symm⟩
 
-/-- With nontrivial coefficients, the cycle graph on `n` vertices has trivial first cohomology of
-its flag complex exactly when `n ≤ 3`. -/
+/-- With nontrivial coefficients, the cycle graph on {lean}`n` vertices has trivial first cohomology
+of its flag complex exactly when $`n \le 3`. -/
 @[simp]
 theorem hasTrivialFlagFirstCohomology_cycleGraph_iff [Nontrivial A] {n : ℕ} :
     (cycleGraph n).HasTrivialFlagFirstCohomology A ↔ n ≤ 3 := by

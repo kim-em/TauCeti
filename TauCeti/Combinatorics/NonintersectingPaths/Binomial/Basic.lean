@@ -11,33 +11,37 @@ public import TauCeti.Combinatorics.NonintersectingPaths.Basic
 import TauCeti.Algebra.BigOperators.Finprod
 import TauCeti.Combinatorics.NonintersectingPaths.LatticeQuiver
 import TauCeti.Combinatorics.Quiver.Path.Weight
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Binomial determinants and nonintersecting lattice paths
 
-In the north-east lattice quiver `TauCeti.LatticeQuiver`, the paths from `(0, -a)` to `(b, -b)`
-take `b` east and `a - b` north steps, so there are `a.choose b` of them. Take weakly increasing
-`r` and `c`, sources `(0, -r i)` and sinks `(c j, -c j)`. Both move weakly east and weakly south
-as the index grows, so the Lindström–Gessel–Viennot lemma for lattice paths
-`TauCeti.LatticeQuiver.det_pathMatrix_eq_disjointWeight_of_monotone` identifies the binomial
-determinant `det (C(r i, c j))` with the number of vertex-disjoint families from `(0, -r i)` to
-`(c i, -c i)` (`TauCeti.det_choose_eq_disjointWeight`). In particular every minor of the Pascal
-matrix `(C(i, j))_{i, j ∈ ℕ}` is nonnegative (`TauCeti.isTotallyNonneg_choose`).
+In the north-east lattice quiver {name}`TauCeti.LatticeQuiver`, the paths from $`(0, -a)` to
+$`(b, -b)` take $`b` east and $`a - b` north steps, so there are $`C(a, b)` of them. Take weakly
+increasing $`r` and $`c`, sources $`(0, -r(i))` and sinks $`(c(j), -c(j))`. Both move weakly east
+and weakly south as the index grows, so the Lindström–Gessel–Viennot lemma for lattice paths
+{name}`TauCeti.LatticeQuiver.det_pathMatrix_eq_disjointWeight_of_monotone` identifies the binomial
+determinant $`\det(C(r(i), c(j)))` with the number of vertex-disjoint families from $`(0, -r(i))` to
+$`(c(i), -c(i))` ({forward}`TauCeti.det_choose_eq_disjointWeight`). In particular every minor of the
+Pascal matrix $`(C(i, j))_{i, j \in \mathbb{N}}` is nonnegative
+({forward}`TauCeti.isTotallyNonneg_choose`).
 
-The determinant vanishes as soon as `r i < c i` for some `i`, because there is then no path at
-all from `(0, -r i)` to `(c i, -c i)` (`TauCeti.det_choose_eq_zero_of_lt`). For strictly
-increasing `r` and `c` with `c i ≤ r i` for every `i`, the hooks running east from `(0, -r i)` to
-`(c i, -r i)` and then north to `(c i, -c i)` are pairwise disjoint, so the determinant is
-positive; hence `det (C(r i, c j))` is positive exactly when `c i ≤ r i` for every `i`
-(`TauCeti.det_choose_pos_iff`).
+The determinant vanishes as soon as $`r(i) < c(i)` for some $`i`, because there is then no path at
+all from $`(0, -r(i))` to $`(c(i), -c(i))` ({forward}`TauCeti.det_choose_eq_zero_of_lt`). For
+strictly increasing $`r` and $`c` with $`c i \le r i` for every $`i`, the hooks running east from
+$`(0, -r(i))` to $`(c(i), -r(i))` and then north to $`(c(i), -c(i))` are pairwise disjoint, so the
+determinant is positive; hence $`\det(C(r(i), c(j)))` is positive exactly when $`c i \le r i` for
+every $`i` ({forward}`TauCeti.det_choose_pos_iff`).
 
 ## References
 
-* B. Lindström, *On the vector representations of induced matroids*, Bull. London Math. Soc. 5
+* B. Lindström, _On the vector representations of induced matroids_, Bull. London Math. Soc. 5
   (1973), 85–90.
-* I. M. Gessel and X. Viennot, *Binomial determinants, paths, and hook length formulae*, Adv.
+* I. M. Gessel and X. Viennot, _Binomial determinants, paths, and hook length formulae_, Adv.
   Math. 58 (1985), 300–321.
-* C. Krattenthaler, *Lattice path enumeration*, in *Handbook of Enumerative Combinatorics*,
+* C. Krattenthaler, _Lattice path enumeration_, in _Handbook of Enumerative Combinatorics_,
   CRC Press (2015), Section 10.13.
 -/
 
@@ -47,7 +51,8 @@ namespace TauCeti
 
 open _root_.Quiver TauCeti.Quiver
 
-/-- The total unit weight of the lattice paths from `(0, -a)` to `(b, -b)` is `a.choose b`. -/
+/-- The total unit weight of the lattice paths from $`(0, -a)` to $`(b, -b)` is {lean}`a.choose b`.
+-/
 private theorem finsum_weight_one_path (a b : ℕ) :
     ∑ᶠ p : Path (⟨0, -a⟩ : LatticeQuiver) ⟨b, -b⟩, p.weight (fun _ ↦ (1 : ℤ)) =
       (a.choose b : ℤ) := by
@@ -57,10 +62,10 @@ private theorem finsum_weight_one_path (a b : ℕ) :
   · have := LatticeQuiver.isEmpty_path (u := ⟨0, -a⟩) (v := ⟨b, -b⟩) (.inr (by simp; omega))
     rw [Nat.card_of_isEmpty, Nat.choose_eq_zero_of_lt h]
 
-/-- **Binomial determinants count nonintersecting lattice paths** (Lindström, Gessel–Viennot).
-For weakly increasing `r` and `c`, the determinant of the matrix `(C(r i, c j))` is the number of
-vertex-disjoint families of north-east lattice paths whose `i`-th path runs from `(0, -r i)` to
-`(c i, -c i)`, counted as their total weight for unit arrow weights. -/
+/-- *Binomial determinants count nonintersecting lattice paths* (Lindström, Gessel–Viennot). For
+weakly increasing {lean}`r` and {lean}`c`, the determinant of the matrix $`(C(r(i), c(j)))` is the
+number of vertex-disjoint families of north-east lattice paths whose $`i`-th path runs from
+$`(0, -r(i))` to $`(c(i), -c(i))`, counted as their total weight for unit arrow weights. -/
 theorem det_choose_eq_disjointWeight {ι : Type*} [Fintype ι] [LinearOrder ι]
     {r c : ι → ℕ} (hr : Monotone r) (hc : Monotone c) :
     (Matrix.of fun i j ↦ ((r i).choose (c j) : ℤ)).det =
@@ -73,8 +78,8 @@ theorem det_choose_eq_disjointWeight {ι : Type*} [Fintype ι] [LinearOrder ι]
   exact LatticeQuiver.det_pathMatrix_eq_disjointWeight_of_monotone _ monotone_const
     (Nat.mono_cast.comp hr).neg (Nat.mono_cast.comp hc) (Nat.mono_cast.comp hc).neg
 
-/-- For weakly increasing `r` and `c`, the binomial determinant `det (C(r i, c j))` vanishes as
-soon as `r i < c i` for some `i`. -/
+/-- For weakly increasing {lean}`r` and {lean}`c`, the binomial determinant $`\det(C(r(i), c(j)))`
+vanishes as soon as {lean}`r i < c i` for some {lean}`i`. -/
 theorem det_choose_eq_zero_of_lt {n : ℕ} {r c : Fin n → ℕ} (hr : Monotone r) (hc : Monotone c)
     {i : Fin n} (hi : r i < c i) :
     (Matrix.of fun i j ↦ ((r i).choose (c j) : ℤ)).det = 0 := by
@@ -83,8 +88,9 @@ theorem det_choose_eq_zero_of_lt {n : ℕ} {r c : Fin n → ℕ} (hr : Monotone 
     ⟨fun P ↦ isEmptyElim (P.val i)⟩
   rw [det_choose_eq_disjointWeight hr hc, disjointWeight_def, finsum_of_isEmpty]
 
-/-- **Positive binomial determinants** (Gessel–Viennot). For strictly increasing `r` and `c`, the
-binomial determinant `det (C(r i, c j))` is positive exactly when `c i ≤ r i` for every `i`. -/
+/-- *Positive binomial determinants* (Gessel–Viennot). For strictly increasing {lean}`r` and
+{lean}`c`, the binomial determinant $`\det(C(r(i), c(j)))` is positive exactly when $`c i \le r i`
+for every $`i`. -/
 theorem det_choose_pos_iff {n : ℕ} {r c : Fin n → ℕ} (hr : StrictMono r) (hc : StrictMono c) :
     0 < (Matrix.of fun i j ↦ ((r i).choose (c j) : ℤ)).det ↔ ∀ i, c i ≤ r i := by
   refine ⟨fun h i ↦ ?_, fun h ↦ ?_⟩
@@ -102,8 +108,9 @@ theorem det_choose_pos_iff {n : ℕ} {r c : Fin n → ℕ} (hr : StrictMono r) (
   rw [det_choose_eq_disjointWeight hr.monotone hc.monotone, disjointWeight_def]
   exact finsum_pos (fun _ ↦ by simp) ⟨⟨P, hd⟩, by simp⟩ (Set.toFinite _)
 
-/-- **The Pascal matrix is totally nonnegative** (Lindström, Gessel–Viennot): every minor of
-`(C(i, j))_{i, j ∈ ℕ}` with strictly increasing rows and columns has nonnegative determinant. -/
+/-- *The Pascal matrix is totally nonnegative* (Lindström, Gessel–Viennot): every minor of
+$`(C(i, j))_{i, j \in \mathbb{N}}` with strictly increasing rows and columns has nonnegative
+determinant. -/
 theorem isTotallyNonneg_choose :
     (Matrix.of fun i j : ℕ ↦ (i.choose j : ℤ)).IsTotallyNonneg := by
   intro n r c hr hc

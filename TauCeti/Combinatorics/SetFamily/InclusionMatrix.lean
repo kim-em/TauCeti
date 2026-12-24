@@ -13,55 +13,65 @@ import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 import Mathlib.LinearAlgebra.StdBasis
 import TauCeti.Algebra.BigOperators.Finset.Powerset
 import TauCeti.Data.Set.PowersetCard
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The inclusion matrices of `j`-sets against `k`-sets have full row rank when `j + k ≤ n`
+# The inclusion matrices of $`j`-sets against $`k`-sets have full row rank when $`j + k \le n`
 
-For `j ≤ k`, the inclusion matrix `W_(j,k)` of a finite set has a row for each `j`-element subset
-`T`, a column for each `k`-element subset `A`, and entry `1` when `T ⊆ A`, `0` otherwise. The row
-of `T` is the real vector `T.containsVec k`, the indicator of the `k`-element subsets containing
-`T`. Gottlieb's theorem says that these rows are linearly independent when `j ≤ k` and
-`j + k ≤ n`, where `n` is the size of the ground set; so their span `U_j` has dimension `C(n, j)`.
+For $`j \le k`, the inclusion matrix $`W_{j,k}` of a finite set has a row for each $`j`-element
+subset $`T`, a column for each $`k`-element subset $`A`, and entry $`1` when $`T \subseteq A`, $`0`
+otherwise. The row of $`T` is the real vector {name}`Finset.containsVec` applied to $`T` and $`k`,
+the indicator of the $`k`-element subsets containing $`T`. Gottlieb's theorem says that these rows
+are linearly independent when $`j \le k` and $`j + k \le n`, where $`n` is the size of the ground
+set; so their span $`U_j` has dimension $`C(n, j)`.
 
-The spans `U_0 ⊆ U_1 ⊆ ⋯ ⊆ U_k` are nested and `U_k` is the whole space of functions on the
-`k`-element subsets. This filtration of the functions on the `k`-element subsets, with
-`dim U_j = C(n, j)` for `j + k ≤ n` (in particular for every `j ≤ k` when `2k ≤ n`), is the
-starting point of the spectral analysis of the Johnson scheme `J(n, k)`, whose eigenspaces are the
-orthogonal complements of `U_(j - 1)` in `U_j`.
+The spans $`U_0 \subseteq U_1 \subseteq \cdots \subseteq U_k` are nested and $`U_k` is the whole
+space of functions on the $`k`-element subsets. This filtration of the functions on the $`k`-element
+subsets, with $`\dim U_j = C(n, j)` for $`j + k \le n` (in particular for every $`j \le k` when
+$`2k \le n`), is the starting point of the spectral analysis of the Johnson scheme $`J(n, k)`, whose
+eigenspaces are the orthogonal complements of $`U_{j - 1}` in $`U_j`.
 
-The proof of linear independence is by induction on `j`. A function `f` on the `j + 1`-element
-subsets whose sums over the subsets of every `k`-element set vanish is unchanged when one element
+The proof of linear independence is by induction on $`j`. A function $`f` on the $`j + 1`-element
+subsets whose sums over the subsets of every $`k`-element set vanish is unchanged when one element
 of its argument is exchanged for another; this follows from the induction hypothesis on the ground
-set with the two exchanged points removed. Such a function is constant, and the constant is `0`
-because a `k`-element set has `C(k, j + 1) ≠ 0` subsets of size `j + 1`.
+set with the two exchanged points removed. Such a function is constant, and the constant is $`0`
+because a $`k`-element set has $`C(k, j + 1) \ne 0` subsets of size $`j + 1`.
 
 ## Main results
 
-* `Finset.apply_eq_apply_of_forall_insert_eq_insert`: a function on the `r + 1`-element subsets of
-  `s` that is invariant under exchanging one element for another is constant.
-* `Finset.eq_zero_of_forall_sum_powersetCard_eq_zero`: the vanishing form of Gottlieb's theorem,
-  for values in a torsion-free additive group.
-* `Finset.containsVec`: the indicator of the `k`-element subsets containing a set `T`.
-* `Finset.containsVec_mul`: the pointwise product of two indicators is the indicator for the union.
-* `Finset.apply_inter_sub_smul_containsVec_mem_span`: a function `B ↦ φ (T ∩ B)` of the
-  `k`-element sets is an explicit multiple of `T.containsVec k` modulo the indicators of the proper
-  subsets of `T`.
-* `Finset.linearIndependent_containsVec`, `Finset.finrank_span_range_containsVec`: for `j ≤ k`
-  and `j + k ≤ n`, the vectors `T.containsVec k` with `#T = j` are linearly independent and span a
-  space of dimension `C(n, j)`.
-* `Finset.sum_containsVec_insert`, `Finset.span_range_containsVec_mono`: the spans are nested.
-* `Finset.span_image_containsVec_ssubset_le`: for `j ≤ k`, the indicators of the proper subsets
-  of a set with at most `j + 1` elements lie in the span of the indicators of the `j`-sets.
-* `Finset.span_range_containsVec_self_eq_top`: the vectors `T.containsVec k` with `#T = k` span
-  everything.
-* `Finset.span_range_containsVec_eq_top`: for `j ≤ k` and `n ≤ j + k`, the vectors
-  `T.containsVec k` with `#T = j` span everything.
+* {forward}`Finset.apply_eq_apply_of_forall_insert_eq_insert`: a function on the $`r + 1`-element
+  subsets of $`s` that is invariant under exchanging one element for another is constant.
+* {forward}`Finset.eq_zero_of_forall_sum_powersetCard_eq_zero`: the vanishing form of Gottlieb's
+  theorem, for values in a torsion-free additive group.
+* {forward}`Finset.containsVec`: the indicator of the $`k`-element subsets containing a set $`T`.
+* {forward}`Finset.containsVec_mul`: the pointwise product of two indicators is the indicator for
+  the union.
+* {forward}`Finset.apply_inter_sub_smul_containsVec_mem_span`: a function
+  $`B \mapsto \varphi (T \cap B)` of the $`k`-element sets is an explicit multiple of
+  {name}`Finset.containsVec` applied to $`T` and $`k` modulo the indicators of the proper subsets of
+  $`T`.
+* {forward}`Finset.linearIndependent_containsVec`, {forward}`Finset.finrank_span_range_containsVec`:
+  for $`j \le k` and $`j + k \le n`, the vectors {name}`Finset.containsVec` applied to $`T` and $`k`
+  with {forward_lean (ns := Finset)}`#(T : Finset α) = j` are linearly independent and span a space
+  of dimension $`C(n, j)`.
+* {forward}`Finset.sum_containsVec_insert`, {forward}`Finset.span_range_containsVec_mono`: the spans
+  are nested.
+* {forward}`Finset.span_image_containsVec_ssubset_le`: for $`j \le k`, the indicators of the proper
+  subsets of a set with at most $`j + 1` elements lie in the span of the indicators of the
+  $`j`-sets.
+* {forward}`Finset.span_range_containsVec_self_eq_top`: the vectors {name}`Finset.containsVec`
+  applied to $`T` and $`k` with {forward_lean (ns := Finset)}`#(T : Finset α) = k` span everything.
+* {forward}`Finset.span_range_containsVec_eq_top`: for $`j \le k` and $`n \le j + k`, the vectors
+  {name}`Finset.containsVec` applied to $`T` and $`k` with
+  {forward_lean (ns := Finset)}`#(T : Finset α) = j` span everything.
 
 ## References
 
-* D. H. Gottlieb, *A certain class of incidence matrices*, Proc. Amer. Math. Soc. 17 (1966),
+* D. H. Gottlieb, _A certain class of incidence matrices_, Proc. Amer. Math. Soc. 17 (1966),
   1233–1237.
-* W. M. Kantor, *On incidence matrices of finite projective and affine spaces*, Math. Z. 124
+* W. M. Kantor, _On incidence matrices of finite projective and affine spaces_, Math. Z. 124
   (1972), 315–318.
 -/
 
@@ -71,9 +81,9 @@ namespace Finset
 
 variable {α : Type*} [DecidableEq α]
 
-/-- A function on the `r + 1`-element subsets of `s` which does not change when one element of its
-argument is exchanged for another element of `s` is constant on them: the Johnson graph on the
-`r + 1`-element subsets of `s` is connected. -/
+/-- A function on the $`r + 1`-element subsets of {lean}`s` which does not change when one element
+of its argument is exchanged for another element of {lean}`s` is constant on them: the Johnson graph
+on the $`r + 1`-element subsets of {lean}`s` is connected. -/
 theorem apply_eq_apply_of_forall_insert_eq_insert {β : Type*} {s : Finset α} {r : ℕ}
     {g : Finset α → β}
     (hg : ∀ R ⊆ s, #R = r → ∀ x ∈ s, ∀ y ∈ s, x ∉ R → y ∉ R → g (insert x R) = g (insert y R))
@@ -101,11 +111,12 @@ theorem apply_eq_apply_of_forall_insert_eq_insert {β : Type*} {s : Finset α} {
           Nat.add_sub_cancel]
 
 omit [DecidableEq α] in
-/-- **Gottlieb's theorem**, vanishing form. Let `j ≤ k` and `j + k ≤ #s`, and let `f` be a
-function on finite sets with values in a torsion-free additive group whose sum over the
-`j`-element subsets of every `k`-element subset of `s` vanishes. Then `f` vanishes on every
-`j`-element subset of `s`. Equivalently, the rows of the inclusion matrix of the `j`-element
-subsets of `s` against its `k`-element subsets are linearly independent. -/
+/-- *Gottlieb's theorem*, vanishing form. Let $`j \le k` and {lean}`j + k ≤ #s`, and let {lean}`f`
+be a function on finite sets with values in a torsion-free additive group whose sum over the
+{lean}`j`-element subsets of every {lean}`k`-element subset of {lean}`s` vanishes. Then {lean}`f`
+vanishes on every {lean}`j`-element subset of {lean}`s`. Equivalently, the rows of the inclusion
+matrix of the {lean}`j`-element subsets of {lean}`s` against its {lean}`k`-element subsets are
+linearly independent. -/
 theorem eq_zero_of_forall_sum_powersetCard_eq_zero {M : Type*} [AddCommGroup M]
     [IsAddTorsionFree M] {s : Finset α} {j k : ℕ} (hjk : j ≤ k) (hs : j + k ≤ #s)
     {f : Finset α → M} (hf : ∀ B ⊆ s, #B = k → ∑ T ∈ B.powersetCard j, f T = 0)
@@ -153,8 +164,9 @@ theorem eq_zero_of_forall_sum_powersetCard_eq_zero {M : Type*} [AddCommGroup M]
       card_powersetCard, hB] at h
     exact (nsmul_eq_zero_iff_right (Nat.choose_pos hjk).ne').mp h
 
-/-- The indicator of the `k`-element subsets of `α` containing `T`: the row of `T` in the
-inclusion matrix of the `#T`-element subsets against the `k`-element subsets. -/
+/-- The indicator of the {lean}`k`-element subsets of {lean}`α` containing {lean}`T`: the row of
+{lean}`T` in the inclusion matrix of the {lean}`#T`-element subsets against the {lean}`k`-element
+subsets. -/
 def containsVec (T : Finset α) (k : ℕ) : Set.powersetCard α k → ℝ :=
   fun A => if T ⊆ A.val then 1 else 0
 
@@ -163,13 +175,13 @@ theorem containsVec_apply (T : Finset α) (k : ℕ) (A : Set.powersetCard α k) 
     T.containsVec k A = if T ⊆ A.val then 1 else 0 :=
   (rfl)
 
-/-- Every `k`-element set contains the empty set. -/
+/-- Every {lean}`k`-element set contains the empty set. -/
 @[simp]
 theorem containsVec_empty (k : ℕ) : (∅ : Finset α).containsVec k = 1 := by
   ext A
   simp
 
-/-- A set with more than `k` elements is contained in no `k`-element set. -/
+/-- A set with more than {lean}`k` elements is contained in no {lean}`k`-element set. -/
 theorem containsVec_eq_zero_of_lt_card {T : Finset α} {k : ℕ} (hk : k < #T) :
     T.containsVec k = 0 := by
   ext A
@@ -179,7 +191,7 @@ theorem containsVec_eq_zero_of_lt_card {T : Finset α} {k : ℕ} (hk : k < #T) :
   rw [Set.powersetCard.card_eq A] at this
   omega
 
-/-- A `k`-element set is contained in exactly one `k`-element set, itself. -/
+/-- A {lean}`k`-element set is contained in exactly one {lean}`k`-element set, itself. -/
 theorem containsVec_eq_single_of_card_eq {T : Finset α} {k : ℕ} (hT : #T = k) :
     T.containsVec k = Pi.single (Set.powersetCard.ofCard hT) 1 := by
   ext A
@@ -187,17 +199,18 @@ theorem containsVec_eq_single_of_card_eq {T : Finset α} {k : ℕ} (hT : #T = k)
   refine if_congr ⟨fun h => Subtype.ext (eq_of_subset_of_card_le h
     (by rw [Set.powersetCard.card_eq A, hT])).symm, fun h => h ▸ Subset.rfl⟩ rfl rfl
 
-/-- The pointwise product of the indicators of the `k`-element sets containing `T` and of those
-containing `T'` is the indicator of the `k`-element sets containing `T ∪ T'`. -/
+/-- The pointwise product of the indicators of the {lean}`k`-element sets containing {lean}`T` and
+of those containing {lean}`T'` is the indicator of the {lean}`k`-element sets containing
+$`T \cup T'`. -/
 theorem containsVec_mul (T T' : Finset α) (k : ℕ) :
     T.containsVec k * T'.containsVec k = (T ∪ T').containsVec k := by
   ext A
   simp only [Pi.mul_apply, containsVec_apply, union_subset_iff, ite_zero_mul_ite_zero, mul_one]
 
-/-- **Möbius expansion of a function of `T ∩ B`.** For any `φ : Finset α → ℝ`, the function
-`B ↦ φ (T ∩ B)` on the `k`-element sets is `c • T.containsVec k` plus a combination of the
-indicators `S.containsVec k` of the proper subsets `S ⊂ T`, where
-`c = ∑_{R ⊆ T} (-1)^(#T - #R) φ R`. -/
+/-- *Möbius expansion of a function of $`T \cap B`.* For any {lean}`φ : Finset α → ℝ`, the function
+$`B \mapsto \varphi (T \cap B)` on the {lean}`k`-element sets is $`c` times {lean}`T.containsVec k`
+plus a combination of the indicators {lean}`fun S : Finset α => S.containsVec k` of the proper
+subsets $`S \subset T`, where $`c =` {lean}`∑ R ∈ T.powerset, (-1 : ℝ) ^ (#T - #R) * φ R`. -/
 theorem apply_inter_sub_smul_containsVec_mem_span (φ : Finset α → ℝ) (T : Finset α) (k : ℕ) :
     (fun B : Set.powersetCard α k => φ (T ∩ B.val)) -
         (∑ R ∈ T.powerset, (-1) ^ (#T - #R) * φ R) • T.containsVec k ∈
@@ -251,9 +264,10 @@ theorem apply_inter_sub_smul_containsVec_mem_span (φ : Finset α → ℝ) (T : 
 
 variable [Fintype α]
 
-/-- **Gottlieb's theorem.** For `j ≤ k` and `j + k ≤ n`, the indicators `T.containsVec k` of the
-`j`-element subsets `T` of an `n`-element type, that is the rows of the inclusion matrix of the
-`j`-element subsets against the `k`-element subsets, are linearly independent. -/
+/-- *Gottlieb's theorem.* For $`j \le k` and $`j + k \le n`, the indicators
+{name}`Finset.containsVec` applied to $`T` and $`k` of the {lean}`j`-element subsets $`T` of an
+$`n`-element type, that is the rows of the inclusion matrix of the {lean}`j`-element subsets against
+the {lean}`k`-element subsets, are linearly independent. -/
 theorem linearIndependent_containsVec {j k : ℕ} (hjk : j ≤ k) (hk : j + k ≤ Fintype.card α) :
     LinearIndependent ℝ fun T : Set.powersetCard α j => T.val.containsVec k := by
   rw [Fintype.linearIndependent_iff]
@@ -279,16 +293,18 @@ theorem linearIndependent_containsVec {j k : ℕ} (hjk : j ≤ k) (hk : j + k �
         sum_congr rfl fun T _ => by simp [f, Set.powersetCard.card_eq T]
     _ = 0 := hgB
 
-/-- For `j ≤ k` and `j + k ≤ n`, the span of the indicators `T.containsVec k` of the `j`-element
-subsets `T` of an `n`-element type has dimension `C(n, j)`. -/
+/-- For $`j \le k` and $`j + k \le n`, the span of the indicators {name}`Finset.containsVec` applied
+to $`T` and $`k` of the {lean}`j`-element subsets $`T` of an $`n`-element type has dimension
+$`C(n, j)`. -/
 theorem finrank_span_range_containsVec {j k : ℕ} (hjk : j ≤ k) (hk : j + k ≤ Fintype.card α) :
     Module.finrank ℝ
         (Submodule.span ℝ (Set.range fun T : Set.powersetCard α j => T.val.containsVec k)) =
       (Fintype.card α).choose j := by
   rw [finrank_span_eq_card (linearIndependent_containsVec hjk hk), Set.powersetCard.fintypeCard]
 
-/-- Summing the indicators of the sets obtained by adding one point to `T` counts each
-`k`-element set containing `T` once for each of its `k - #T` points outside `T`. -/
+/-- Summing the indicators of the sets obtained by adding one point to {lean}`T` counts each
+{lean}`k`-element set containing {lean}`T` once for each of its {lean}`k - #T` points outside
+{lean}`T`. -/
 theorem sum_containsVec_insert (T : Finset α) (k : ℕ) :
     ∑ a ∈ Tᶜ, (insert a T).containsVec k = (k - #T) • T.containsVec k := by
   ext A
@@ -305,8 +321,8 @@ theorem sum_containsVec_insert (T : Finset α) (k : ℕ) :
       Nat.cast_zero]
 
 omit [Fintype α] in
-/-- The spans of the indicators `T.containsVec k` of the `i`-element and of the `j`-element subsets
-`T` are nested for `i ≤ j ≤ k`. -/
+/-- The spans of the indicators {name}`Finset.containsVec` applied to $`T` and $`k` of the
+{lean}`i`-element and of the {lean}`j`-element subsets $`T` are nested for $`i \le j \le k`. -/
 theorem span_range_containsVec_mono [Finite α] {i j k : ℕ} (hij : i ≤ j) (hjk : j ≤ k) :
     Submodule.span ℝ (Set.range fun T : Set.powersetCard α i => T.val.containsVec k) ≤
       Submodule.span ℝ (Set.range fun T : Set.powersetCard α j => T.val.containsVec k) := by
@@ -331,8 +347,9 @@ theorem span_range_containsVec_mono [Finite α] {i j k : ℕ} (hij : i ≤ j) (h
       Set.powersetCard.card_eq T]
 
 omit [Fintype α] in
-/-- For `j ≤ k`, the indicators `S.containsVec k` of the proper subsets `S` of a set with at most
-`j + 1` elements lie in the span of the indicators of the `j`-element subsets. -/
+/-- For $`j \le k`, the indicators {lean}`fun S : Finset α => S.containsVec k` of the proper subsets
+$`S` of a set with at most $`j + 1` elements lie in the span of the indicators of the
+{lean}`j`-element subsets. -/
 theorem span_image_containsVec_ssubset_le [Finite α] {T : Finset α} {j k : ℕ}
     (hT : #T ≤ j + 1) (hjk : j ≤ k) :
     Submodule.span ℝ ((fun S => S.containsVec k) '' {S | S ⊂ T}) ≤
@@ -346,8 +363,9 @@ theorem span_image_containsVec_ssubset_le [Finite α] {T : Finset α} {j k : ℕ
     (Submodule.subset_span ⟨Set.powersetCard.ofCard rfl, rfl⟩)
 
 omit [Fintype α] in
-/-- The indicators `T.containsVec k` of the `k`-element subsets `T` are the standard basis of the
-functions on the `k`-element subsets, so they span everything. -/
+/-- The indicators {name}`Finset.containsVec` applied to $`T` and $`k` of the {lean}`k`-element
+subsets $`T` are the standard basis of the functions on the {lean}`k`-element subsets, so they span
+everything. -/
 theorem span_range_containsVec_self_eq_top [Finite α] (k : ℕ) :
     Submodule.span ℝ (Set.range fun T : Set.powersetCard α k => T.val.containsVec k) = ⊤ := by
   have := Fintype.ofFinite α
@@ -358,8 +376,9 @@ theorem span_range_containsVec_self_eq_top [Finite α] (k : ℕ) :
       Set.powersetCard.ofCard_coe]
   rw [this, (Pi.basisFun ℝ _).span_eq]
 
-/-- For `j ≤ k` and `n ≤ j + k`, the vectors `T.containsVec k` with `#T = j` span everything: the
-span contains that of the `(n - k)`-sets, which has dimension `C(n, n - k) = C(n, k)`. -/
+/-- For $`j \le k` and $`n \le j + k`, the vectors {name}`Finset.containsVec` applied to $`T` and
+$`k` with {forward_lean}`#T = j` span everything: the span contains that of the $`(n - k)`-sets,
+which has dimension $`C(n, n - k) = C(n, k)`. -/
 theorem span_range_containsVec_eq_top {j k : ℕ} (hjk : j ≤ k) (hn : Fintype.card α ≤ j + k) :
     Submodule.span ℝ (Set.range fun T : Set.powersetCard α j => T.val.containsVec k) = ⊤ := by
   rcases le_or_gt k (Fintype.card α) with hk | hk

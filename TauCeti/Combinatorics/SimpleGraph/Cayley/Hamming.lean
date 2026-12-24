@@ -10,32 +10,36 @@ public import Mathlib.Data.ZMod.Defs
 public import TauCeti.Combinatorics.SimpleGraph.Hamming
 public import TauCeti.Data.ZMod.Two
 import TauCeti.InformationTheory.Hamming
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hamming graphs and hypercubes as Cayley graphs
 
-Over an additive group `Q`, two words of `Fin d → Q` are at Hamming distance `1` exactly when
-their difference has Hamming weight `1`. So the Hamming graph `H(d, |Q|)` is the additive Cayley
-graph of `Fin d → Q` with respect to the words of weight `1`. Over `ZMod 2` these words are the
-standard basis vectors `Pi.single i 1`, and the coordinatewise bijection `Bool ≃ ZMod 2` gives
-an isomorphism of the hypercube `Q_d` with the Cayley graph of `Fin d → ZMod 2` with respect to
-the standard basis.
+Over an additive group $`Q`, two words of {forward_lean}`Fin d → Q` are at Hamming distance $`1`
+exactly when their difference has Hamming weight $`1`. So the Hamming graph $`H(d, |Q|)` is the
+additive Cayley graph of {forward_lean}`Fin d → Q` with respect to the words of weight $`1`. Over
+{lean}`ZMod 2` these words are the standard basis vectors {forward_lean}`Pi.single i 1`, and the
+coordinatewise bijection {lean}`Bool ≃ ZMod 2` gives an isomorphism of the hypercube $`Q_d` with
+the Cayley graph of {forward_lean}`Fin d → ZMod 2` with respect to the standard basis.
 
 ## Main definitions
 
-* `TauCeti.hypercubeIsoAddCayley`: the isomorphism of the hypercube `Q_d` with the additive
-  Cayley graph of `Fin d → ZMod 2` with respect to the standard basis vectors.
+* {forward}`TauCeti.hypercubeIsoAddCayley`: the isomorphism of the hypercube $`Q_d` with the
+  additive Cayley graph of {forward_lean}`Fin d → ZMod 2` with respect to the standard basis
+  vectors.
 
 ## Main results
 
-* `TauCeti.hammingNorm_eq_one_iff_exists_eq_single_one`: over `ZMod 2`, the words of weight `1`
-  are the standard basis vectors.
-* `TauCeti.hammingGraph_eq_addCayley`: the Hamming graph over an additive group `Q` is the
-  additive Cayley graph of the words of weight `1`.
+* {forward}`TauCeti.hammingNorm_eq_one_iff_exists_eq_single_one`: over {lean}`ZMod 2`, the words of
+  weight $`1` are the standard basis vectors.
+* {forward}`TauCeti.hammingGraph_eq_addCayley`: the Hamming graph over an additive group $`Q` is the
+  additive Cayley graph of the words of weight $`1`.
 
 ## References
 
-* C. Godsil, G. Royle, *Algebraic Graph Theory*, Graduate Texts in Mathematics 207, Springer,
+* C. Godsil, G. Royle, _Algebraic Graph Theory_, Graduate Texts in Mathematics 207, Springer,
   2001, for Cayley graphs in general.
 -/
 
@@ -45,17 +49,17 @@ open SimpleGraph
 
 namespace TauCeti
 
-/-- Over `ZMod 2`, a word has Hamming weight `1` exactly when it is a standard basis vector
-`Pi.single i 1`. -/
+/-- Over {lean}`ZMod 2`, a word has Hamming weight $`1` exactly when it is a standard basis vector
+{name}`Pi.single` applied to $`i` and $`1`. -/
 theorem hammingNorm_eq_one_iff_exists_eq_single_one {ι : Type*} [Fintype ι] [DecidableEq ι]
     {x : ι → ZMod 2} : hammingNorm x = 1 ↔ ∃ i, x = Pi.single i 1 := by
   -- The only nonzero element of `ZMod 2` is `1`.
   have h (a : ZMod 2) : a ≠ 0 ↔ a = 1 := by revert a; decide
   simp only [hammingNorm_eq_one_iff_exists_eq_single, h, exists_eq_left]
 
-/-- **Hamming graphs are Cayley graphs.** Over an additive group `Q`, the Hamming graph
-`H(d, |Q|)` is the additive Cayley graph of `Fin d → Q` with respect to the words of Hamming
-weight `1`. -/
+/-- *Hamming graphs are Cayley graphs.* Over an additive group {lean}`Q`, the Hamming graph
+$`H(d, |Q|)` is the additive Cayley graph of {lean}`Fin d → Q` with respect to the words of Hamming
+weight $`1`. -/
 theorem hammingGraph_eq_addCayley (d : ℕ) (Q : Type*) [AddGroup Q] [DecidableEq Q] :
     hammingGraph d Q = addCayley {x : Fin d → Q | hammingNorm x = 1} := by
   ext x y
@@ -63,9 +67,10 @@ theorem hammingGraph_eq_addCayley (d : ℕ) (Q : Type*) [AddGroup Q] [DecidableE
   simpa [hammingGraph_adj, addCayley_adj, ← hammingDist_eq_hammingNorm, hammingDist_comm y x]
     using h
 
-/-- **The hypercube is a Cayley graph.** The hypercube `Q_d` is isomorphic to the additive
-Cayley graph of `Fin d → ZMod 2` with respect to the standard basis vectors `Pi.single i 1`.
-The isomorphism sends the letter `b : Bool` to `b.toNat` in each coordinate. -/
+/-- *The hypercube is a Cayley graph.* The hypercube $`Q_d` is isomorphic to the additive Cayley
+graph of {lean}`Fin d → ZMod 2` with respect to the standard basis vectors {name}`Pi.single` applied
+to $`i` and $`1`. The isomorphism sends the letter $`b` of type {lean}`Bool` to {name}`Bool.toNat`
+of $`b` in each coordinate. -/
 def hypercubeIsoAddCayley (d : ℕ) :
     hypercube d ≃g addCayley (Set.range fun i : Fin d ↦ (Pi.single i 1 : Fin d → ZMod 2)) where
   toEquiv := Equiv.piCongrRight fun _ ↦ boolEquivZModTwo
@@ -80,15 +85,15 @@ def hypercubeIsoAddCayley (d : ℕ) :
     rw [hS, ← hammingGraph_eq_addCayley, hammingGraph_adj, hammingGraph_adj, h, h,
       hammingDist_comp (fun _ ↦ boolEquivZModTwo) fun _ ↦ boolEquivZModTwo.injective]
 
-/-- The isomorphism `hypercubeIsoAddCayley` sends the letter `b : Bool` to `b.toNat` in each
-coordinate. -/
+/-- The isomorphism {name}`hypercubeIsoAddCayley` sends the letter $`b` of type {lean}`Bool` to
+{name}`Bool.toNat` of $`b` in each coordinate. -/
 @[simp]
 theorem hypercubeIsoAddCayley_apply (d : ℕ) (x : Fin d → Bool) (i : Fin d) :
     hypercubeIsoAddCayley d x i = ((x i).toNat : ZMod 2) :=
   boolEquivZModTwo_apply (x i)
 
-/-- The inverse of `hypercubeIsoAddCayley` sends the letter `a : ZMod 2` to `true` exactly when
-`a = 1`, in each coordinate. -/
+/-- The inverse of {name}`hypercubeIsoAddCayley` sends the letter $`a` of type {lean}`ZMod 2` to
+{name}`true` exactly when $`a = 1`, in each coordinate. -/
 @[simp]
 theorem hypercubeIsoAddCayley_symm_apply (d : ℕ) (y : Fin d → ZMod 2) (i : Fin d) :
     (hypercubeIsoAddCayley d).symm y i = decide (y i = 1) :=

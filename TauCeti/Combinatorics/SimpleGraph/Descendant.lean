@@ -9,44 +9,48 @@ public import Mathlib.Combinatorics.SimpleGraph.StronglyRegular
 public import TauCeti.Combinatorics.SimpleGraph.SeidelMatrix.Basic
 public import TauCeti.Combinatorics.SimpleGraph.TwoGraph
 import TauCeti.Combinatorics.SimpleGraph.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The descendant of a graph at a vertex
 
-Switching a graph `G` with respect to the neighbourhood of a vertex `x` isolates `x`. The
-*descendant* `G.descendant x` is the graph that this switch induces on the remaining vertices.
-Switching equivalent graphs have the same descendants, so the descendant at `x` is an invariant
-of the switching class of `G`, that is, of its two-graph, and of the point `x`. Conversely the
-descendant at `x` determines the two-graph: a triple through `x` is odd exactly when its other two
-points are adjacent in the descendant, and a triple avoiding `x` is odd in `G` exactly when it is
-odd in the descendant.
+Switching a graph $`G` with respect to the neighbourhood of a vertex $`x` isolates $`x`. The
+_descendant_ {forward}`SimpleGraph.descendant` of $`G` at $`x` is the graph that this switch induces
+on the remaining vertices. Switching equivalent graphs have the same descendants, so the descendant
+at $`x` is an invariant of the switching class of $`G`, that is, of its two-graph, and of the point
+$`x`. Conversely the descendant at $`x` determines the two-graph: a triple through $`x` is odd
+exactly when its other two points are adjacent in the descendant, and a triple avoiding $`x` is odd
+in $`G` exactly when it is odd in the descendant.
 
-The main theorem relates regular two-graphs to strongly regular graphs: when `G` is not switching
-equivalent to the complete graph, the two-graph of `G` is regular of degree `k` exactly when its
-descendant at any vertex is strongly regular on `n - 1` vertices with degree `k` and `k = 2μ`.
+The main theorem relates regular two-graphs to strongly regular graphs: when $`G` is not switching
+equivalent to the complete graph, the two-graph of $`G` is regular of degree $`k` exactly when its
+descendant at any vertex is strongly regular on $`n - 1` vertices with degree $`k` and $`k = 2\mu`.
 
 ## Main definitions
 
-* `SimpleGraph.descendant`: the descendant of `G` at a vertex `x`, a graph on `{y // y ≠ x}`.
+* {forward}`SimpleGraph.descendant`: the descendant of $`G` at a vertex $`x`, a graph on
+  {forward_lean}`{y // y ≠ x}`.
 
 ## Main results
 
-* `SimpleGraph.descendant_switch`: switching equivalent graphs have the same descendants.
-* `SimpleGraph.descendant_eq_top_iff`, `SimpleGraph.descendant_eq_bot_iff`: `G` is switching
-  equivalent to the complete (respectively empty) graph exactly when its descendant at some, and
-  then at every, vertex is complete (respectively empty).
-* `SimpleGraph.triple_mem_oddTripleSet_iff_descendant_adj`,
-  `SimpleGraph.triple_mem_oddTripleSet_descendant_iff`: the odd triples of `G` through `x` and
-  avoiding `x`, read off the descendant at `x`.
-* `SimpleGraph.isRegularTwoGraph_oddTripleSet_iff_isSRGWith`: regular two-graphs and strongly
-  regular descendants.
-* `SimpleGraph.isRegularTwoGraph_oddTripleSet_of_isSRGWith`: a strongly regular descendant with
-  `k = 2μ` gives a regular two-graph, for every graph `G`.
+* {forward}`SimpleGraph.descendant_switch`: switching equivalent graphs have the same descendants.
+* {forward}`SimpleGraph.descendant_eq_top_iff`, {forward}`SimpleGraph.descendant_eq_bot_iff`: $`G`
+  is switching equivalent to the complete (respectively empty) graph exactly when its descendant at
+  some, and then at every, vertex is complete (respectively empty).
+* {forward}`SimpleGraph.triple_mem_oddTripleSet_iff_descendant_adj`,
+  {forward}`SimpleGraph.triple_mem_oddTripleSet_descendant_iff`: the odd triples of $`G` through
+  $`x` and avoiding $`x`, read off the descendant at $`x`.
+* {forward}`SimpleGraph.isRegularTwoGraph_oddTripleSet_iff_isSRGWith`: regular two-graphs and
+  strongly regular descendants.
+* {forward}`SimpleGraph.isRegularTwoGraph_oddTripleSet_of_isSRGWith`: a strongly regular descendant
+  with $`k = 2\mu` gives a regular two-graph, for every graph $`G`.
 
 ## References
 
-* A. E. Brouwer, W. H. Haemers, *Spectra of graphs*, Springer, 2012, Theorem 10.3.1.
-* C. Godsil, G. Royle, *Algebraic graph theory*, Springer, 2001, Theorem 11.6.1.
+* A. E. Brouwer, W. H. Haemers, _Spectra of graphs_, Springer, 2012, Theorem 10.3.1.
+* C. Godsil, G. Royle, _Algebraic graph theory_, Springer, 2001, Theorem 11.6.1.
 -/
 
 public section
@@ -57,26 +61,27 @@ namespace SimpleGraph
 
 variable {V : Type*} (G : SimpleGraph V)
 
-/-- The **descendant** of `G` at `x`: the graph induced on the vertices other than `x` by the
-switch of `G` with respect to the neighbourhood of `x`, a switch in which `x` is isolated. -/
+/-- The *descendant* of {lean}`G` at {lean}`x`: the graph induced on the vertices other than
+{lean}`x` by the switch of {lean}`G` with respect to the neighbourhood of {lean}`x`, a switch in
+which {lean}`x` is isolated. -/
 def descendant (x : V) : SimpleGraph {y : V // y ≠ x} :=
   (G.switch (G.neighborSet x)).induce {y | y ≠ x}
 
 variable {G} {x : V}
 
-/-- Two vertices of the descendant at `x` are adjacent when they are distinct and their adjacency
-in `G` agrees with the comparison of their adjacencies to `x`. -/
+/-- Two vertices of the descendant at {lean}`x` are adjacent when they are distinct and their
+adjacency in {lean}`G` agrees with the comparison of their adjacencies to {lean}`x`. -/
 @[simp, grind =]
 theorem descendant_adj {y z : {y : V // y ≠ x}} :
     (G.descendant x).Adj y z ↔ y ≠ z ∧ (G.Adj y z ↔ (G.Adj x y ↔ G.Adj x z)) := by
   simp [descendant, switch_adj, Subtype.coe_ne_coe]
 
-/-- Adjacency in the descendant is decidable when equality and adjacency in `G` are. -/
+/-- Adjacency in the descendant is decidable when equality and adjacency in {lean}`G` are. -/
 instance instDecidableRelDescendant [DecidableEq V] [DecidableRel G.Adj] (x : V) :
     DecidableRel (G.descendant x).Adj :=
   fun _ _ ↦ decidable_of_iff' _ descendant_adj
 
-/-- Switching with respect to the neighbourhood of `x` isolates `x`. -/
+/-- Switching with respect to the neighbourhood of {lean}`x` isolates {lean}`x`. -/
 theorem not_switch_neighborSet_adj (x y : V) : ¬(G.switch (G.neighborSet x)).Adj x y := by
   simp [switch_adj]
 
@@ -102,8 +107,8 @@ theorem descendant_bot : (⊥ : SimpleGraph V).descendant x = ⊥ := by
   ext
   simp
 
-/-- A graph is switching equivalent to the complete graph exactly when its descendant at `x` is
-complete. -/
+/-- A graph is switching equivalent to the complete graph exactly when its descendant at {lean}`x`
+is complete. -/
 theorem descendant_eq_top_iff : G.descendant x = ⊤ ↔ ∃ U : Set V, G.switch U = ⊤ := by
   refine ⟨fun h ↦ ⟨insert x (G.neighborSet x), ?_⟩, ?_⟩
   · ext u v
@@ -120,7 +125,7 @@ theorem descendant_eq_top_iff : G.descendant x = ⊤ ↔ ∃ U : Set V, G.switch
   · rintro ⟨U, hU⟩
     rw [← descendant_switch U, hU, descendant_top]
 
-/-- A graph is switching equivalent to the empty graph exactly when its descendant at `x` is
+/-- A graph is switching equivalent to the empty graph exactly when its descendant at {lean}`x` is
 empty. -/
 theorem descendant_eq_bot_iff : G.descendant x = ⊥ ↔ ∃ U : Set V, G.switch U = ⊥ := by
   refine ⟨fun h ↦ ⟨G.neighborSet x, ?_⟩, ?_⟩
@@ -141,8 +146,8 @@ section Triples
 
 variable [DecidableEq V]
 
-/-- A triple through `x` is odd exactly when its other two points are adjacent in the descendant
-at `x`. -/
+/-- A triple through {lean}`x` is odd exactly when its other two points are adjacent in the
+descendant at {lean}`x`. -/
 theorem triple_mem_oddTripleSet_iff_descendant_adj {y z : {y : V // y ≠ x}} :
     ({x, ↑y, ↑z} : Finset V) ∈ G.oddTripleSet ↔ (G.descendant x).Adj y z := by
   rw [triple_mem_oddTripleSet_iff, descendant_adj]
@@ -152,7 +157,8 @@ theorem triple_mem_oddTripleSet_iff_descendant_adj {y z : {y : V // y ≠ x}} :
   · simp only [ne_eq, hyz, not_false_eq_true, true_and, xor_def]
     tauto
 
-/-- A triple avoiding `x` is odd in the descendant at `x` exactly when it is odd in `G`. -/
+/-- A triple avoiding {lean}`x` is odd in the descendant at {lean}`x` exactly when it is odd in
+{lean}`G`. -/
 theorem triple_mem_oddTripleSet_descendant_iff {y z w : {y : V // y ≠ x}} :
     {y, z, w} ∈ (G.descendant x).oddTripleSet ↔ ({↑y, ↑z, ↑w} : Finset V) ∈ G.oddTripleSet := by
   simp only [triple_mem_oddTripleSet_iff, ← triple_mem_oddTripleSet_iff_descendant_adj]
@@ -164,8 +170,8 @@ section Counting
 
 variable [Fintype V] [DecidableEq V] [DecidableRel G.Adj]
 
-/-- The odd triples through `x` and another point `y` are as many as the neighbours of `y` in the
-descendant at `x`. -/
+/-- The odd triples through {lean}`x` and another point {lean}`y` are as many as the neighbours of
+{lean}`y` in the descendant at {lean}`x`. -/
 theorem ncard_sep_oddTripleSet_mem_and_mem_eq_degree_descendant (y : {y : V // y ≠ x}) :
     {t ∈ G.oddTripleSet | x ∈ t ∧ ↑y ∈ t}.ncard = (G.descendant x).degree y := by
   rw [ncard_sep_oddTripleSet_mem_and_mem y.property.symm, card_filter,
@@ -174,9 +180,9 @@ theorem ncard_sep_oddTripleSet_mem_and_mem_eq_degree_descendant (y : {y : V // y
   simp only [← triple_mem_oddTripleSet_iff_descendant_adj, triple_mem_oddTripleSet_iff]
   simp [G.adj_comm]
 
-/-- The odd triples through two distinct points `y` and `z` other than `x`: the triple `{x, y, z}`
-when `y` and `z` are adjacent in the descendant at `x`, and the odd triples of the descendant
-through `y` and `z`. -/
+/-- The odd triples through two distinct points {lean}`y` and {lean}`z` other than {lean}`x`: the
+triple {lean}`({x, ↑y, ↑z} : Set V)` when {lean}`y` and {lean}`z` are adjacent in the descendant at
+{lean}`x`, and the odd triples of the descendant through {lean}`y` and {lean}`z`. -/
 private theorem card_filter_xor_eq_ite_add {y z : {y : V // y ≠ x}} :
     #{w | Xor (G.Adj y z) (Xor (G.Adj y w) (G.Adj z w))} =
       (if (G.descendant x).Adj y z then 1 else 0) +
@@ -194,9 +200,10 @@ private theorem card_filter_xor_eq_ite_add {y z : {y : V // y ≠ x}} :
     filter_congr fun w _ ↦ hw w]
   simp only [hx]
 
-/-- Two points `y` and `z` other than `x`, adjacent in the descendant at `x`, lie in
-`m + 1 - deg y - deg z + 2λ` odd triples, where `m` is the number of points other than `x` and `λ`
-is the number of common neighbours of `y` and `z` in the descendant. -/
+/-- Two points {lean}`y` and {lean}`z` other than {lean}`x`, adjacent in the descendant at
+{lean}`x`, lie in $`m + 1 - \operatorname{deg}(y) - \operatorname{deg}(z) + 2\lambda` odd triples,
+where $`m` is the number of points other than {lean}`x` and $`\lambda` is the number of common
+neighbours of {lean}`y` and {lean}`z` in the descendant. -/
 private theorem ncard_add_degree_add_degree_of_adj {y z : {y : V // y ≠ x}}
     (h : (G.descendant x).Adj y z) :
     {t ∈ G.oddTripleSet | ↑y ∈ t ∧ ↑z ∈ t}.ncard + (G.descendant x).degree y +
@@ -211,9 +218,9 @@ private theorem ncard_add_degree_add_degree_of_adj {y z : {y : V // y ≠ x}}
   rw [card_univ] at hsplit
   omega
 
-/-- Two distinct points `y` and `z` other than `x`, nonadjacent in the descendant at `x`, lie in
-`deg y + deg z - 2μ` odd triples, where `μ` is the number of common neighbours of `y` and `z` in
-the descendant. -/
+/-- Two distinct points {lean}`y` and {lean}`z` other than {lean}`x`, nonadjacent in the descendant
+at {lean}`x`, lie in $`\deg y + \deg z - 2\mu` odd triples, where $`\mu` is the number of common
+neighbours of {lean}`y` and {lean}`z` in the descendant. -/
 private theorem ncard_add_two_mul_card_commonNeighbors_of_not_adj {y z : {y : V // y ≠ x}}
     (hyz : y ≠ z) (h : ¬(G.descendant x).Adj y z) :
     {t ∈ G.oddTripleSet | ↑y ∈ t ∧ ↑z ∈ t}.ncard +
@@ -223,9 +230,9 @@ private theorem ncard_add_two_mul_card_commonNeighbors_of_not_adj {y z : {y : V 
   simp only [h, ↓reduceIte, zero_add, xor_false, id_eq]
   exact card_filter_xor_adj_add_two_mul_card_commonNeighbors _ y z
 
-/-- The odd triples of `G` form a regular two-graph of degree `k` exactly when every vertex of the
-descendant at `x` has degree `k` and every pair of distinct points other than `x` lies in `k` odd
-triples. -/
+/-- The odd triples of {lean}`G` form a regular two-graph of degree {lean}`k` exactly when every
+vertex of the descendant at {lean}`x` has degree {lean}`k` and every pair of distinct points other
+than {lean}`x` lies in {lean}`k` odd triples. -/
 private theorem isRegularTwoGraph_oddTripleSet_iff_descendant {k : ℕ} :
     IsRegularTwoGraph G.oddTripleSet k ↔ (∀ y, (G.descendant x).degree y = k) ∧
       ∀ y z : {y : V // y ≠ x}, y ≠ z → {t ∈ G.oddTripleSet | ↑y ∈ t ∧ ↑z ∈ t}.ncard = k := by
@@ -242,8 +249,8 @@ private theorem isRegularTwoGraph_oddTripleSet_iff_descendant {k : ℕ} :
     tauto
   · exact h₂ ⟨u, hu⟩ ⟨v, hv⟩ (by simpa using huv)
 
-/-- If the descendant of `G` at `x` is strongly regular on `n - 1` vertices with degree `k` and
-`k = 2μ`, then the two-graph of `G` is regular of degree `k`. -/
+/-- If the descendant of {lean}`G` at {lean}`x` is strongly regular on $`n - 1` vertices with degree
+{lean}`k` and $`k = 2\mu`, then the two-graph of {lean}`G` is regular of degree {lean}`k`. -/
 theorem isRegularTwoGraph_oddTripleSet_of_isSRGWith (x : V) {k ℓ μ : ℕ}
     (h : (G.descendant x).IsSRGWith (Fintype.card V - 1) k ℓ μ) (hk : k = 2 * μ) :
     IsRegularTwoGraph G.oddTripleSet k := by
@@ -272,10 +279,10 @@ theorem isRegularTwoGraph_oddTripleSet_of_isSRGWith (x : V) {k ℓ μ : ℕ}
     rw [h.of_not_adj hyz hadj, h.regular y, h.regular z] at this
     omega
 
-/-- **Regular two-graphs and their descendants.** If `G` is not switching equivalent to the
-complete graph, then for every vertex `x` the two-graph of `G` is regular of degree `k` exactly
-when the descendant of `G` at `x` is strongly regular on `n - 1` vertices with degree `k` and
-`k = 2μ`. -/
+/-- *Regular two-graphs and their descendants.* If {lean}`G` is not switching equivalent to the
+complete graph, then for every vertex {lean}`x` the two-graph of {lean}`G` is regular of degree
+{lean}`k` exactly when the descendant of {lean}`G` at {lean}`x` is strongly regular on $`n - 1`
+vertices with degree {lean}`k` and $`k = 2\mu`. -/
 theorem isRegularTwoGraph_oddTripleSet_iff_isSRGWith (hK : ¬∃ U : Set V, G.switch U = ⊤)
     (x : V) (k : ℕ) :
     IsRegularTwoGraph G.oddTripleSet k ↔

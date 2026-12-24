@@ -11,64 +11,71 @@ public import TauCeti.Combinatorics.Hypergraph.Triadic.StrongTopRegularization
 import Mathlib.Combinatorics.SimpleGraph.Regularity.Equitabilise
 import TauCeti.Combinatorics.Hypergraph.PairColor.Const
 import TauCeti.Data.Nat.Factorial.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Strong top regularization over a regular lower skeleton
 
-Strong top regularization (`Colored3Graph.exists_strong_topRegularOverMostPolyads`) refines the
-pair palette of a lower skeleton until a coloring `H` of the triples is top-regular over the
-polyads of a finer complex at schedules evaluated at the complexity of a coarser one, with a small
-polyad energy gap between the two. It keeps the vertex cells and does not regularize the pair
-colors, so the coarse lower skeleton is in general not regular.
+Strong top regularization
+({name (full := TauCeti.Colored3Graph.exists_strong_topRegularOverMostPolyads)}`Colored3Graph.exists_strong_topRegularOverMostPolyads`)
+refines the pair palette of a lower skeleton until a coloring $`H` of the triples is top-regular
+over the polyads of a finer complex at schedules evaluated at the complexity of a coarser one, with
+a small polyad energy gap between the two. It keeps the vertex cells and does not regularize the
+pair colors, so the coarse lower skeleton is in general not regular.
 
-This file proves the form of the regularity lemma for three-uniform hypergraphs in which the
-coarse lower skeleton is itself regular at an arbitrary positive schedule `F`
-(`Colored3Graph.exists_strong_topRegularOverMostPolyads_lowerSkeletonRegular`). Starting from an
-equipartition `P₀`, rounds alternate two steps.
+This file proves the form of the regularity lemma for three-uniform hypergraphs in which the coarse
+lower skeleton is itself regular at an arbitrary positive schedule $`F`
+({forward (full := TauCeti.Colored3Graph.exists_strong_topRegularOverMostPolyads_lowerSkeletonRegular)}`Colored3Graph.exists_strong_topRegularOverMostPolyads_lowerSkeletonRegular`).
+Starting from an equipartition $`P_0`, rounds alternate two steps.
 
-* Top regularization of the current coarse complex `C`, at the schedules `η`, `μ`, `r` evaluated
-  at `C.complexity`, gives a palette refinement `D`. If the polyad energy gap from `C` to `D` is
-  at most `g`, the pair `(C, D)` is returned.
-* Otherwise regular approximation of the pair colors of `D`
-  (`PairColorSystem.exists_refining_equipartition_lowerSkeletonRegular_abs_pairColorDensity_sub_le`)
-  refines the vertex cells to an equipartition and recolors at most a `g / 24` proportion of the
-  pairs, giving an `F`-regular lower skeleton. Refining does not lower the energy, and the
-  recoloring lowers it by at most `g / 2` (`Colored3Graph.polyadEnergy_le_add_of_vertexPart_eq`),
-  so the new coarse complex has energy larger than that of `C` by more than `g / 2`.
+* Top regularization of the current coarse complex $`C`, at the schedules $`\eta`, $`\mu`, $`r`
+  evaluated at {name}`TauCeti.TriadicComplex3.complexity` of $`C`, gives a palette refinement $`D`.
+  If the polyad energy gap from $`C` to $`D` is at most $`g`, the pair $`(C, D)` is returned.
+* Otherwise regular approximation of the pair colors of $`D`
+  ({name (full := TauCeti.PairColorSystem.exists_refining_equipartition_lowerSkeletonRegular_abs_pairColorDensity_sub_le)}`PairColorSystem.exists_refining_equipartition_lowerSkeletonRegular_abs_pairColorDensity_sub_le`)
+  refines the vertex cells to an equipartition and recolors at most a $`g / 24` proportion of the
+  pairs, giving an $`F`-regular lower skeleton. Refining does not lower the energy, and the
+  recoloring lowers it by at most $`g / 2`
+  ({name (full := TauCeti.Colored3Graph.polyadEnergy_le_add_of_vertexPart_eq)}`Colored3Graph.polyadEnergy_le_add_of_vertexPart_eq`),
+  so the new coarse complex has energy larger than that of $`C` by more than $`g / 2`.
 
-Since the energy lies in `[0, 1]`, a round within the first `⌊2 / g⌋₊ + 1` stops. The numbers of
-vertex cells and pair colors are bounded independently of `V` by `strongTriadicRegularityBound`,
-which is also the size of host required by the regular approximations. Choosing the initial
-equipartition to have `max t₀ 1` cells gives controlled vertex cells at `t₀`
-(`Colored3Graph.exists_strong_lowerSkeletonRegular_topRegularOverMostPolyads`), and transferring top
-regularity across the small energy gap yields the scheduled-rank Rödl–Schacht regularity lemma for
-colored three-graphs
-(`Colored3Graph.exists_lowerSkeletonRegular_topRegularOverMostPolyads_scheduledRank`).
+Since the energy lies in $`[0, 1]`, a round within the first $`\lfloor2 / g\rfloor_+ + 1` stops. The
+numbers of vertex cells and pair colors are bounded independently of $`V` by
+{forward (full := TauCeti.strongTriadicRegularityBound)}`strongTriadicRegularityBound`, which is
+also the size of host required by the regular approximations. Choosing the initial equipartition to
+have $`\max t_0 1` cells gives controlled vertex cells at $`t_0`
+({forward (full := TauCeti.Colored3Graph.exists_strong_lowerSkeletonRegular_topRegularOverMostPolyads)}`Colored3Graph.exists_strong_lowerSkeletonRegular_topRegularOverMostPolyads`),
+and transferring top regularity across the small energy gap yields the scheduled-rank Rödl–Schacht
+regularity lemma for colored three-graphs
+({forward (full := TauCeti.Colored3Graph.exists_lowerSkeletonRegular_topRegularOverMostPolyads_scheduledRank)}`Colored3Graph.exists_lowerSkeletonRegular_topRegularOverMostPolyads_scheduledRank`).
 
 ## Main definitions
 
-* `TauCeti.strongTriadicRegularityStep`: the bound for one round.
-* `TauCeti.strongTriadicRegularityBound`: the bound on the coarse complex and on the host size.
+* {forward}`TauCeti.strongTriadicRegularityStep`: the bound for one round.
+* {forward}`TauCeti.strongTriadicRegularityBound`: the bound on the coarse complex and on the host
+  size.
 
 ## Main results
 
-* `TauCeti.Colored3Graph.exists_strong_topRegularOverMostPolyads_lowerSkeletonRegular`: a coarse
-  complex with an `F`-regular lower skeleton on an equipartition refining `P₀`, and a palette
-  refinement with energy gap at most `g` over which `H` is top-regular at the schedules evaluated
-  at the coarse complexity.
-* `TauCeti.Colored3Graph.exists_strong_lowerSkeletonRegular_topRegularOverMostPolyads`:
+* {forward}`TauCeti.Colored3Graph.exists_strong_topRegularOverMostPolyads_lowerSkeletonRegular`: a
+  coarse complex with an $`F`-regular lower skeleton on an equipartition refining $`P_0`, and a
+  palette refinement with energy gap at most $`g` over which $`H` is top-regular at the schedules
+  evaluated at the coarse complexity.
+* {forward}`TauCeti.Colored3Graph.exists_strong_lowerSkeletonRegular_topRegularOverMostPolyads`:
   simultaneous strong lower-skeleton and top regularization with controlled vertex cells.
-* `TauCeti.Colored3Graph.exists_lowerSkeletonRegular_topRegularOverMostPolyads_scheduledRank`:
+* {forward}`TauCeti.Colored3Graph.exists_lowerSkeletonRegular_topRegularOverMostPolyads_scheduledRank`:
   the Rödl–Schacht regularity lemma for colored three-graphs with controlled vertex cells, an
-  `F`-regular lower skeleton, and scheduled-rank top regularity.
+  $`F`-regular lower skeleton, and scheduled-rank top regularity.
 
 ## References
 
-* V. Rödl and M. Schacht, *Regular partitions of hypergraphs: regularity lemmas*,
+* V. Rödl and M. Schacht, _Regular partitions of hypergraphs: regularity lemmas_,
   Combin. Probab. Comput. 16 (2007), Theorem 2.3 and its proof.
-* N. Alon, E. Fischer, M. Krivelevich and M. Szegedy, *Efficient testing of large graphs*,
+* N. Alon, E. Fischer, M. Krivelevich and M. Szegedy, _Efficient testing of large graphs_,
   Combinatorica 20 (2000), the strong regularity lemma.
-* T. Tao, *Szemerédi's regularity lemma revisited*, Contrib. Discrete Math. 1 (2006), the
+* T. Tao, _Szemerédi's regularity lemma revisited_, Contrib. Discrete Math. 1 (2006), the
   energy-gap stopping argument.
 -/
 
@@ -81,17 +88,17 @@ namespace TauCeti
 variable {κ V : Type*} [Fintype V] [DecidableEq V]
 
 /-- The bound for one round of strong top regularization over a regular lower skeleton, from a
-coarse complex with at most `B` vertex cells and at most `B` pair colors. Top regularization at
-the schedules evaluated at the coarse complexity leads to at most
-`strongTopRegularityStep t η μ r B` pair colors over `t ≤ B` cells, and the regular approximation
-of these pair colors at edit tolerance `g / 24` needs a host of at most this size and produces at
-most this many vertex cells and pair colors. -/
+coarse complex with at most {lean}`B` vertex cells and at most {lean}`B` pair colors. Top
+regularization at the schedules evaluated at the coarse complexity leads to at most
+{forward_lean}`strongTopRegularityStep t η μ r B` pair colors over $`t \le B` cells, and the regular
+approximation of these pair colors at edit tolerance $`g / 24` needs a host of at most this size and
+produces at most this many vertex cells and pair colors. -/
 noncomputable def strongTriadicRegularityStep (F : ℕ → ℝ) (g : ℝ) (η μ : ℕ → ℝ) (r : ℕ → ℕ)
     (B : ℕ) : ℕ :=
   (range (B + 1)).sup fun t ↦ (range (strongTopRegularityStep t η μ r B + 1)).sup fun m ↦
     max (pairApproximationBound m (g / 24) F t) (m + 1)
 
-/-- Unfolding lemma for `strongTriadicRegularityStep`. -/
+/-- Unfolding lemma for {name}`strongTriadicRegularityStep`. -/
 theorem strongTriadicRegularityStep_def (F : ℕ → ℝ) (g : ℝ) (η μ : ℕ → ℝ) (r : ℕ → ℕ)
     (B : ℕ) :
     strongTriadicRegularityStep F g η μ r B =
@@ -99,9 +106,9 @@ theorem strongTriadicRegularityStep_def (F : ℕ → ℝ) (g : ℝ) (η μ : ℕ
         max (pairApproximationBound m (g / 24) F t) (m + 1) :=
   (rfl)
 
-/-- One round of strong top regularization over a regular lower skeleton, from at most `t ≤ B`
-cells and with at most `strongTopRegularityStep t η μ r B` refined pair colors, is dominated by
-`strongTriadicRegularityStep`. -/
+/-- One round of strong top regularization over a regular lower skeleton, from at most $`t \le B`
+cells and with at most {lean}`strongTopRegularityStep t η μ r B` refined pair colors, is dominated
+by {name}`strongTriadicRegularityStep`. -/
 theorem max_pairApproximationBound_le_strongTriadicRegularityStep {F : ℕ → ℝ} {g : ℝ}
     {η μ : ℕ → ℝ} {r : ℕ → ℕ} {B t m : ℕ} (ht : t ≤ B)
     (hm : m ≤ strongTopRegularityStep t η μ r B) :
@@ -112,28 +119,28 @@ theorem max_pairApproximationBound_le_strongTriadicRegularityStep {F : ℕ → �
     (le_sup (f := fun t ↦ (range (strongTopRegularityStep t η μ r B + 1)).sup fun m ↦
       max (pairApproximationBound m (g / 24) F t) (m + 1)) (mem_range.2 (Nat.lt_succ_of_le ht)))
 
-/-- `strongTriadicRegularityStep` strictly increases its argument. -/
+/-- {name}`strongTriadicRegularityStep` strictly increases its argument. -/
 theorem lt_strongTriadicRegularityStep (F : ℕ → ℝ) (g : ℝ) (η μ : ℕ → ℝ) (r : ℕ → ℕ) (B : ℕ) :
     B < strongTriadicRegularityStep F g η μ r B :=
   Nat.lt_succ_of_le (le_strongTopRegularityStep 0 η μ r B) |>.trans_le
     ((le_max_right _ _).trans
       (max_pairApproximationBound_le_strongTriadicRegularityStep (Nat.zero_le B) le_rfl))
 
-/-- The iterates of `strongTriadicRegularityStep` dominate their starting point. -/
+/-- The iterates of {name}`strongTriadicRegularityStep` dominate their starting point. -/
 theorem le_iterate_strongTriadicRegularityStep (F : ℕ → ℝ) (g : ℝ) (η μ : ℕ → ℝ) (r : ℕ → ℕ)
     (j B : ℕ) : B ≤ (strongTriadicRegularityStep F g η μ r)^[j] B :=
   Function.id_le_iterate_of_id_le (fun B ↦ (lt_strongTriadicRegularityStep F g η μ r B).le) j B
 
 /-- The bound in strong top regularization over a regular lower skeleton, starting from an
-equipartition with `l₀` parts: it bounds the numbers of vertex cells and pair colors of the coarse
-complex and is the size of host required. At most `⌊2 / g⌋₊ + 1` rounds precede an energy gap of
-at most `g`. -/
+equipartition with {lean}`l₀` parts: it bounds the numbers of vertex cells and pair colors of the
+coarse complex and is the size of host required. At most $`\lfloor2 / g\rfloor_+ + 1` rounds precede
+an energy gap of at most {lean}`g`. -/
 noncomputable def strongTriadicRegularityBound (F : ℕ → ℝ) (g : ℝ) (η μ : ℕ → ℝ) (r : ℕ → ℕ)
     (l₀ : ℕ) : ℕ :=
   (strongTriadicRegularityStep F g η μ r)^[⌊2 / g⌋₊ + 1]
     (max (pairApproximationBound 1 (g / 24) F l₀) 6)
 
-/-- Unfolding lemma for `strongTriadicRegularityBound`. -/
+/-- Unfolding lemma for {name}`strongTriadicRegularityBound`. -/
 theorem strongTriadicRegularityBound_def (F : ℕ → ℝ) (g : ℝ) (η μ : ℕ → ℝ) (r : ℕ → ℕ)
     (l₀ : ℕ) :
     strongTriadicRegularityBound F g η μ r l₀ =
@@ -141,7 +148,7 @@ theorem strongTriadicRegularityBound_def (F : ℕ → ℝ) (g : ℝ) (η μ : �
         (max (pairApproximationBound 1 (g / 24) F l₀) 6) :=
   (rfl)
 
-/-- `strongTriadicRegularityStep` is monotone in its bound argument. -/
+/-- {name}`strongTriadicRegularityStep` is monotone in its bound argument. -/
 theorem strongTriadicRegularityStep_mono (F : ℕ → ℝ) (g : ℝ) (η μ : ℕ → ℝ) (r : ℕ → ℕ) :
     Monotone (strongTriadicRegularityStep F g η μ r) := by
   intro B₁ B₂ hB
@@ -150,7 +157,7 @@ theorem strongTriadicRegularityStep_mono (F : ℕ → ℝ) (g : ℝ) (η μ : �
   exact (partialSups_mono (fun t ↦ (partialSups _).monotone
     (strongTopRegularityStep_mono η μ r le_rfl hB)) _).trans ((partialSups _).monotone hB)
 
-/-- `strongTriadicRegularityBound` is at least the requested vertex-cell floor `l₀`. -/
+/-- {name}`strongTriadicRegularityBound` is at least the requested vertex-cell floor {lean}`l₀`. -/
 theorem le_strongTriadicRegularityBound {F : ℕ → ℝ} {g : ℝ} (hg : 0 < g)
     (hF : ∀ n, 0 < F n) (η μ : ℕ → ℝ) (r : ℕ → ℕ) (l₀ : ℕ) :
     l₀ ≤ strongTriadicRegularityBound F g η μ r l₀ := by
@@ -164,7 +171,7 @@ theorem le_strongTriadicRegularityBound {F : ℕ → ℝ} {g : ℝ} (hg : 0 < g)
         rw [strongTriadicRegularityBound_def]
         exact le_iterate_strongTriadicRegularityStep F g η μ r _ _
 
-/-- `strongTriadicRegularityBound` is monotone in the starting vertex-cell count `l₀`. -/
+/-- {name}`strongTriadicRegularityBound` is monotone in the starting vertex-cell count $`l_0`. -/
 theorem strongTriadicRegularityBound_mono (F : ℕ → ℝ) (g : ℝ) (η μ : ℕ → ℝ) (r : ℕ → ℕ) :
     Monotone (strongTriadicRegularityBound F g η μ r) := by
   intro l₁ l₂ hl
@@ -176,10 +183,11 @@ namespace Colored3Graph
 
 variable [DecidableEq κ] [Fintype κ] (H : Colored3Graph κ V)
 
-/-- **One regularization step.** Regular approximation of a pair coloring `X` over an
-equipartition `P`, at edit tolerance `g / 24`, gives a triadic complex with an `F`-regular lower
-skeleton on an equipartition refining `P`, selecting all its polyads, with one more pair color
-than `X`, over which the polyad energy of `H` is at most `g / 2` below that over `⟨P, X⟩`. -/
+/-- *One regularization step.* Regular approximation of a pair coloring {lean}`X` over an
+equipartition {lean}`P`, at edit tolerance $`g / 24`, gives a triadic complex with an
+{lean}`F`-regular lower skeleton on an equipartition refining {lean}`P`, selecting all its polyads,
+with one more pair color than {lean}`X`, over which the polyad energy of {lean}`H` is at most
+$`g / 2` below that over $`\langle P, X\rangle`. -/
 private theorem exists_regularization (P : Finpartition (univ : Finset V))
     (hP : P.IsEquipartition) {m : ℕ} (X : PairColorSystem (Fin m) V) {g : ℝ} (hg : 0 < g)
     {F : ℕ → ℝ} (hF : ∀ n, 0 < F n)
@@ -233,15 +241,17 @@ private theorem exists_regularization (P : Finpartition (univ : Finset V))
   linarith
 
 /-- The coarse complexes of strong top regularization over a regular lower skeleton: an
-`F`-regular lower skeleton on an equipartition refining `P₀`, selecting all its polyads. -/
+{lean}`F`-regular lower skeleton on an equipartition refining {lean}`P₀`, selecting all its polyads.
+-/
 private def IsRegularCoarse (P₀ : Finpartition (univ : Finset V)) (F : ℕ → ℝ)
     (C : TriadicComplex3 V) : Prop :=
   C.skeleton.vertexPart ≤ P₀ ∧ C.skeleton.vertexPart.IsEquipartition ∧
     C.skeleton.LowerSkeletonRegular F ∧ C.polyads = univ
 
-/-- The stopping condition of strong top regularization: a refinement `D` of the pair palette of
-`C` along `f`, with the cells of `C` and all its polyads, over which `H` is top-regular at the
-schedules evaluated at `C.complexity`, with polyad energy gap at most `g`. -/
+/-- The stopping condition of strong top regularization: a refinement $`D` of the pair palette of
+{lean}`C` along $`f`, with the cells of {lean}`C` and all its polyads, over which {lean}`H` is
+top-regular at the schedules evaluated at {lean}`C.complexity`, with polyad energy gap at most
+{lean}`g`. -/
 private def HasStrongRefinement (g : ℝ) (η μ : ℕ → ℝ) (r : ℕ → ℕ) (C : TriadicComplex3 V) :
     Prop :=
   ∃ (D : TriadicComplex3 V) (f : Fin D.pairColorCount → Fin C.pairColorCount),
@@ -254,9 +264,9 @@ private def HasStrongRefinement (g : ℝ) (η μ : ℕ → ℝ) (r : ℕ → ℕ
       H.TopRegularOverMostPolyads D (η C.complexity) (μ C.complexity) (r C.complexity) ∧
       H.polyadEnergy D.skeleton - H.polyadEnergy C.skeleton ≤ g
 
-/-- **One round.** From a coarse complex with at most `B` cells and `B` pair colors, top
-regularization either stops, or is followed by a regularization producing a coarse complex
-bounded by `strongTriadicRegularityStep F g η μ r B`, with energy larger by more than `g / 2`. -/
+/-- *One round.* From a coarse complex with at most {lean}`B` cells and {lean}`B` pair colors, top
+regularization either stops, or is followed by a regularization producing a coarse complex bounded
+by {lean}`strongTriadicRegularityStep F g η μ r B`, with energy larger by more than $`g / 2`. -/
 private theorem exists_round (P₀ : Finpartition (univ : Finset V)) {g : ℝ} (hg : 0 < g)
     {F : ℕ → ℝ} (hF : ∀ n, 0 < F n) {η μ : ℕ → ℝ} (hη : ∀ n, 0 < η n) (hμ : ∀ n, 0 < μ n)
     (r : ℕ → ℕ) {B : ℕ} (hB : strongTriadicRegularityStep F g η μ r B ≤ Fintype.card V)
@@ -291,9 +301,9 @@ private theorem exists_round (P₀ : Finpartition (univ : Finset V)) {g : ℝ} (
     ⟨hC'P.trans (hDV ▸ hCP₀), hC'eq, hC'reg, hC'pol⟩, ?_⟩
   linarith [not_le.1 hgap]
 
-/-- **The iteration.** After `j` rounds, starting from the regularization of the one-color
-skeleton on `P₀`, either some coarse complex bounded by the `j`-th iterate of
-`strongTriadicRegularityStep` stops, or one has energy at least `j * (g / 2)`. -/
+/-- *The iteration.* After {lean}`j` rounds, starting from the regularization of the one-color
+skeleton on {lean}`P₀`, either some coarse complex bounded by the {lean}`j`-th iterate of
+{name}`strongTriadicRegularityStep` stops, or one has energy at least $`j \cdot (g / 2)`. -/
 private theorem exists_iterate (P₀ : Finpartition (univ : Finset V)) (hP₀ : P₀.IsEquipartition)
     {g : ℝ} (hg : 0 < g) {F : ℕ → ℝ} (hF : ∀ n, 0 < F n) {η μ : ℕ → ℝ} (hη : ∀ n, 0 < η n)
     (hμ : ∀ n, 0 < μ n) (r : ℕ → ℕ) (j : ℕ)
@@ -336,16 +346,18 @@ private theorem exists_iterate (P₀ : Finpartition (univ : Finset V)) (hP₀ : 
     push_cast
     linarith
 
-/-- **Strong top regularization over a regular lower skeleton.** Let `P₀` be an equipartition,
-`g > 0`, `F`, `η`, `μ` positive schedules and `r` a rank schedule, and let the host have at least
-`strongTriadicRegularityBound F g η μ r #P₀.parts` vertices. There is a triadic complex `C`,
-selecting all its polyads, whose vertex cells form an equipartition refining `P₀` and whose lower
-skeleton is `F`-regular, together with a refinement `D` of its pair palette along `f`, with the
-same vertex cells and all its polyads, such that the polyad energy gap of `H` from `C` to `D` is
-at most `g` and `H` is `(η C.complexity, r C.complexity)`-top-regular over all polyads of `D`
-outside a `μ C.complexity`-proportion of the injective triples. The numbers of vertex cells and
-pair colors of `C` are at most `strongTriadicRegularityBound F g η μ r #P₀.parts`, and that of `D`
-is bounded by top regularization at the schedules evaluated at `C.complexity`. -/
+/-- *Strong top regularization over a regular lower skeleton.* Let {lean}`P₀` be an equipartition,
+$`g > 0`, {lean}`F`, {lean}`η`, {lean}`μ` positive schedules and {lean}`r` a rank schedule, and let
+the host have at least {lean}`strongTriadicRegularityBound F g η μ r #P₀.parts` vertices. There is a
+triadic complex $`C`, selecting all its polyads, whose vertex cells form an equipartition refining
+{lean}`P₀` and whose lower skeleton is {lean}`F`-regular, together with a refinement $`D` of its
+pair palette along $`f`, with the same vertex cells and all its polyads, such that the polyad energy
+gap of {lean}`H` from $`C` to $`D` is at most {lean}`g` and {lean}`H` is
+$`(\eta(\operatorname{complexity}(C)), r(\operatorname{complexity}(C)))`-top-regular over all
+polyads of $`D` outside a $`\mu(\operatorname{complexity}(C))`-proportion of the injective triples.
+The numbers of vertex cells and pair colors of $`C` are at most
+{lean}`strongTriadicRegularityBound F g η μ r #P₀.parts`, and that of $`D` is bounded by top
+regularization at the schedules evaluated at {name}`TauCeti.TriadicComplex3.complexity` of $`C`. -/
 theorem exists_strong_topRegularOverMostPolyads_lowerSkeletonRegular
     (P₀ : Finpartition (univ : Finset V)) (hP₀ : P₀.IsEquipartition) {g : ℝ} (hg : 0 < g)
     {F : ℕ → ℝ} (hF : ∀ n, 0 < F n) {η μ : ℕ → ℝ} (hη : ∀ n, 0 < η n) (hμ : ∀ n, 0 < μ n)
@@ -389,16 +401,17 @@ theorem exists_strong_topRegularOverMostPolyads_lowerSkeletonRegular
   obtain ⟨D, f, hDcard, hDV, hf, hfrev, hDpol, hDreg, hgap⟩ := hgood
   exact ⟨C, D, f, hCt, hCm, hDcard, hCP₀, hCeq, hDV, hCreg, hf, hfrev, hCpol, hDpol, hDreg, hgap⟩
 
-/-- **Simultaneous strong lower-skeleton and top regularization with controlled vertex cells.**
-Let `g > 0`, let `F`, `η`, `μ` be positive schedules, `r` a rank schedule, and `t₀` a vertex-cell
-floor. Once `|V|` is at least `strongTriadicRegularityBound F g η μ r (max t₀ 1)`, there exist
-triadic complexes `C` and `D` (selecting all their polyads) and a reversal-equivariant pair-color
-projection `f` from `D` to `C` such that `C` has controlled vertex cells at `t₀` and an
-`F`-regular lower skeleton, `D` shares the vertex cells of `C` and refines its pair palette along
-`f`, `H` is `(η C.complexity, r C.complexity)`-top-regular over all polyads of `D` outside a
-`μ C.complexity`-proportion of the triples, the polyad energy gap from `C` to `D` is at most `g`,
-and the vertex cells and pair colors of `C` are bounded independently of `V` by
-`strongTriadicRegularityBound F g η μ r (max t₀ 1)`. -/
+/-- *Simultaneous strong lower-skeleton and top regularization with controlled vertex cells.* Let
+$`g > 0`, let {lean}`F`, {lean}`η`, {lean}`μ` be positive schedules, {lean}`r` a rank schedule, and
+{lean}`t₀` a vertex-cell floor. Once $`|V|` is at least
+{lean}`strongTriadicRegularityBound F g η μ r (max t₀ 1)`, there exist triadic complexes $`C` and
+$`D` (selecting all their polyads) and a reversal-equivariant pair-color projection $`f` from $`D`
+to $`C` such that $`C` has controlled vertex cells at {lean}`t₀` and an {lean}`F`-regular lower
+skeleton, $`D` shares the vertex cells of $`C` and refines its pair palette along $`f`, {lean}`H` is
+$`(\eta(\operatorname{complexity}(C)), r(\operatorname{complexity}(C)))`-top-regular over all
+polyads of $`D` outside a $`\mu(\operatorname{complexity}(C))`-proportion of the triples, the polyad
+energy gap from $`C` to $`D` is at most {lean}`g`, and the vertex cells and pair colors of $`C` are
+bounded independently of {lean}`V` by {lean}`strongTriadicRegularityBound F g η μ r (max t₀ 1)`. -/
 theorem exists_strong_lowerSkeletonRegular_topRegularOverMostPolyads
     {g : ℝ} (hg : 0 < g) {F : ℕ → ℝ} (hF : ∀ n, 0 < F n) {η μ : ℕ → ℝ} (hη : ∀ n, 0 < η n)
     (hμ : ∀ n, 0 < μ n) (r : ℕ → ℕ) (t₀ : ℕ)
@@ -432,12 +445,13 @@ theorem exists_strong_lowerSkeletonRegular_topRegularOverMostPolyads
   exact ⟨C, D, f, hcells, hCt, hCm, hDcard, hCreg, hDV, hf, hfrev, hCpol, hDpol, hDreg, hgap⟩
 
 omit [Fintype κ] in
-/-- **Rödl–Schacht regularity lemma for colored three-graphs.** Let `δ > 0`, `ε > 0`, let `F` be a
-positive lower-regularity schedule, `r` a rank schedule, and `t₀` a vertex-cell floor. Once `|V|`
-is large enough, there exists a triadic complex `C` selecting all its polyads with controlled
-vertex cells at `t₀`, an `F`-regular lower skeleton, host-independent bounds on its vertex cells
-and pair colors, and such that `H` is `(δ, r C.complexity)`-top-regular over all polyads of `C`
-outside an `ε`-proportion of the injective triples. -/
+/-- *Rödl–Schacht regularity lemma for colored three-graphs.* Let $`\delta > 0`, $`\varepsilon > 0`,
+let {lean}`F` be a positive lower-regularity schedule, {lean}`r` a rank schedule, and {lean}`t₀` a
+vertex-cell floor. Once $`|V|` is large enough, there exists a triadic complex $`C` selecting all
+its polyads with controlled vertex cells at {lean}`t₀`, an {lean}`F`-regular lower skeleton,
+host-independent bounds on its vertex cells and pair colors, and such that {lean}`H` is
+$`(\delta, r(\operatorname{complexity}(C)))`-top-regular over all polyads of $`C` outside an
+{lean}`ε`-proportion of the injective triples. -/
 theorem exists_lowerSkeletonRegular_topRegularOverMostPolyads_scheduledRank [Finite κ]
     {δ ε : ℝ} (hδ : 0 < δ) (hε : 0 < ε) {F : ℕ → ℝ} (hF : ∀ n, 0 < F n) (r : ℕ → ℕ) (t₀ : ℕ) :
     let B := strongTriadicRegularityBound F (topRegularEnergyGap (Nat.card κ) δ ε)

@@ -8,37 +8,45 @@ module
 public import TauCeti.Combinatorics.PolygonalComplex.Basic
 public import Mathlib.Data.Fintype.Fin
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polygonal complexes with a single face
 
-This file supplies polygonal complexes with a single face (`PolygonalComplex.singleFace`),
-attached along a closed dart sequence in a Serre graph, and in particular the one-vertex polygons
-`PolygonalComplex.polygon w` whose face is attached along a word `w` in a rose. Side counts and
-link degrees of a single face are letter counts in its word, and the corners of the face give the
-paths in its vertex links.
+This file supplies polygonal complexes with a single face
+({forward (full := TauCeti.PolygonalComplex.singleFace)}`PolygonalComplex.singleFace`), attached
+along a closed dart sequence in a Serre graph, and in particular the one-vertex polygons
+{forward_lean (ns := TauCeti.PolygonalComplex)}`PolygonalComplex.polygon w` whose face is attached
+along a word $`w` in a rose. Side counts and link degrees of a single face are letter counts in its
+word, and the corners of the face give the paths in its vertex links.
 
 ## Main definitions
 
-* `TauCeti.PolygonalComplex.singleFace`: a complex with one face attached along a closed word.
-* `TauCeti.PolygonalComplex.polygon`: the one-vertex complex with one face attached along a word.
+* {forward}`TauCeti.PolygonalComplex.singleFace`: a complex with one face attached along a closed
+  word.
+* {forward}`TauCeti.PolygonalComplex.polygon`: the one-vertex complex with one face attached along a
+  word.
 
 ## Main results
 
-* `TauCeti.PolygonalComplex.linkDegree_singleFace`, `TauCeti.PolygonalComplex.linkDegree_polygon`:
-  link degrees count occurrences of a dart and of its reverse in the word.
-* `TauCeti.PolygonalComplex.eulerChar_singleFace`, `TauCeti.PolygonalComplex.eulerChar_polygon`:
-  the Euler characteristic of a single-face complex.
-* `TauCeti.PolygonalComplex.hasSurfaceLink_singleFace`,
-  `TauCeti.PolygonalComplex.isOrientable_singleFace`: sufficient conditions for a single-face
-  complex to have a surface link (link connectivity plus letter counts of its word) and to be
-  orientable (distinct occurrences of an edge are mutually reverse darts), with the special cases
-  `TauCeti.PolygonalComplex.hasSurfaceLink_polygon` and
-  `TauCeti.PolygonalComplex.isOrientable_polygon`.
+* {forward}`TauCeti.PolygonalComplex.linkDegree_singleFace`,
+  {forward}`TauCeti.PolygonalComplex.linkDegree_polygon`: link degrees count occurrences of a dart
+  and of its reverse in the word.
+* {forward}`TauCeti.PolygonalComplex.eulerChar_singleFace`,
+  {forward}`TauCeti.PolygonalComplex.eulerChar_polygon`: the Euler characteristic of a single-face
+  complex.
+* {forward}`TauCeti.PolygonalComplex.hasSurfaceLink_singleFace`,
+  {forward}`TauCeti.PolygonalComplex.isOrientable_singleFace`: sufficient conditions for a
+  single-face complex to have a surface link (link connectivity plus letter counts of its word) and
+  to be orientable (distinct occurrences of an edge are mutually reverse darts), with the special
+  cases {forward}`TauCeti.PolygonalComplex.hasSurfaceLink_polygon` and
+  {forward}`TauCeti.PolygonalComplex.isOrientable_polygon`.
 
 ## References
 
-* J. Gallier, D. Xu, *A Guide to the Classification Theorem for Compact Surfaces*, Springer, 2013,
+* J. Gallier, D. Xu, _A Guide to the Classification Theorem for Compact Surfaces_, Springer, 2013,
   Chapter 6.
 -/
 
@@ -52,9 +60,9 @@ namespace PolygonalComplex
 
 /-! ### Complexes with a single face -/
 
-/-- The polygonal complex with one-skeleton `Γ` and a single face, attached along the nonempty
-closed dart sequence `w`. It is reducible, so that its faces, corners and darts are seen to be
-`Unit`, positions in `w` and darts of `Γ`. -/
+/-- The polygonal complex with one-skeleton {lean}`Γ` and a single face, attached along the nonempty
+closed dart sequence {lean}`w`. It is reducible, so that its faces, corners and darts are seen to be
+{name}`Unit`, positions in {lean}`w` and darts of {lean}`Γ`. -/
 abbrev singleFace (Γ : SerreGraph.{u, v}) (w : List Γ.E) (hw : w ≠ [])
     (hclosed : ∀ i, Γ.tgt w[i] = Γ.src w[finRotate w.length i]) : PolygonalComplex.{u, v, 0} where
   graph := Γ
@@ -77,8 +85,8 @@ theorem incoming_singleFace (k : Fin w.length) :
     (singleFace Γ w hw hclosed).incoming ⟨(), k⟩ = w[(finRotate w.length).symm k] :=
   incoming_def _ _
 
-/-- The number of sides of a single face attached along a dart `e` is the number of occurrences of
-`e` in its word. -/
+/-- The number of sides of a single face attached along a dart {lean}`e` is the number of
+occurrences of {lean}`e` in its word. -/
 theorem sideCount_singleFace [DecidableEq Γ.E] (e : Γ.E) :
     (singleFace Γ w hw hclosed).sideCount e = w.count e := by
   let eq : {c : (singleFace Γ w hw hclosed).Corner // (singleFace Γ w hw hclosed).outgoing c = e}
@@ -98,13 +106,14 @@ theorem linkDegree_singleFace [DecidableEq Γ.E] (e : Γ.E) :
     (singleFace Γ w hw hclosed).linkDegree e = w.count (Γ.rev e) + w.count e := by
   rw [linkDegree_eq_sideCount_rev_add_sideCount, sideCount_singleFace, sideCount_singleFace]
 
-/-- A complex with a single face has Euler characteristic `|V| - |GeomEdge| + 1`. -/
+/-- A complex with a single face has Euler characteristic
+{lean}`(Nat.card Γ.V : ℤ) - Nat.card Γ.GeomEdge + 1`. -/
 theorem eulerChar_singleFace :
     (singleFace Γ w hw hclosed).eulerChar = Nat.card Γ.V - Nat.card Γ.GeomEdge + 1 := by
   rw [eulerChar_def, Nat.card_unique (α := Unit), Nat.cast_one]
 
-/-- In the link of a vertex of a single-face complex, the corner at position `k` joins the germ
-`w[k]` to the reverse of the preceding dart. -/
+/-- In the link of a vertex of a single-face complex, the corner at position {lean}`k` joins the
+germ $`w[k]` to the reverse of the preceding dart. -/
 theorem nonempty_vertexLink_path_singleFace {x : Γ.V}
     {a y : ((singleFace Γ w hw hclosed).vertexLink x).V}
     (b : ((singleFace Γ w hw hclosed).vertexLink x).V) (k : Fin w.length)
@@ -118,9 +127,9 @@ theorem nonempty_vertexLink_path_singleFace {x : Γ.V}
   obtain ⟨q⟩ := h
   exact ⟨p.comp q⟩
 
-/-- A single-face complex has a surface link at `v` when its link at `v` is joined from one germ
-to every germ, and the letter counts of its word at the germs of `v` give a circle or an
-interval. -/
+/-- A single-face complex has a surface link at {lean}`v` when its link at {lean}`v` is joined from
+one germ to every germ, and the letter counts of its word at the germs of {lean}`v` give a circle or
+an interval. -/
 theorem hasSurfaceLink_singleFace [DecidableEq Γ.E] (v : Γ.V) (a : Γ.E) (ha : Γ.src a = v)
     (hpath : ∀ (b : Γ.E) (hb : Γ.src b = v),
       Nonempty (((singleFace Γ w hw hclosed).vertexLink v).Path ⟨a, ha⟩ ⟨b, hb⟩))
@@ -152,19 +161,19 @@ theorem isOrientable_singleFace
 
 end singleFace
 
-/-- The one-vertex polygonal complex whose one-skeleton is the rose on `α` and which has a single
-face, attached along the nonempty word `w`. -/
+/-- The one-vertex polygonal complex whose one-skeleton is the rose on {lean}`α` and which has a
+single face, attached along the nonempty word {lean}`w`. -/
 abbrev polygon {α : Type u} (w : List (α × Bool)) (hw : w ≠ []) : PolygonalComplex.{0, u, 0} :=
   singleFace (SerreGraph.rose α) w hw (by intro; rfl)
 
-/-- The link degree of a dart in `polygon w` counts its occurrences and those of its reverse in
-`w`. -/
+/-- The link degree of a dart in {lean}`polygon w` counts its occurrences and those of its reverse
+in {lean}`w`. -/
 theorem linkDegree_polygon {α : Type u} [DecidableEq α] (w : List (α × Bool)) (hw : w ≠ [])
     (e : α × Bool) : (polygon w hw).linkDegree e = w.count (e.1, !e.2) + w.count e :=
   linkDegree_singleFace (Γ := SerreGraph.rose α) e
 
-/-- The one-vertex polygon on the rose `α` has one vertex, one edge per petal and one face, so its
-Euler characteristic is `2 - |α|`. -/
+/-- The one-vertex polygon on the rose {lean}`α` has one vertex, one edge per petal and one face, so
+its Euler characteristic is $`2 - |\alpha|`. -/
 theorem eulerChar_polygon {α : Type u} (w : List (α × Bool)) (hw : w ≠ []) :
     (polygon w hw).eulerChar = 2 - Nat.card α := by
   refine (eulerChar_singleFace (Γ := SerreGraph.rose α) (w := w) (hw := hw)).trans ?_
@@ -172,8 +181,8 @@ theorem eulerChar_polygon {α : Type u} (w : List (α × Bool)) (hw : w ≠ []) 
     Nat.card_unique (α := (SerreGraph.rose α).V)]
   ring
 
-/-- In the link of the vertex of `polygon w`, the corner at position `k` joins the germ `w[k]` to
-the reverse of the preceding letter. -/
+/-- In the link of the vertex of {lean}`polygon w`, the corner at position {lean}`k` joins the germ
+$`w[k]` to the reverse of the preceding letter. -/
 theorem nonempty_vertexLink_path_polygon {α : Type u} {w : List (α × Bool)} {hw : w ≠ []}
     {a y : ((polygon w hw).vertexLink PUnit.unit).V} (b : ((polygon w hw).vertexLink PUnit.unit).V)
     (k : Fin w.length) (ha : a.val = w[k])

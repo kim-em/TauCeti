@@ -34,27 +34,28 @@ lower-skeleton edits, with constants independent of the size of the top palette 
 without finiteness assumptions on the coarse pair-color type:
 
 1. *Almost-monotonicity and approximate energy-gap deviation bounds.* For any parent assignment
-   `π : Polyad3 T → Polyad3 S` with moved-triple set
-   `M = {x | Polyad3.ofTriple S x ≠ π (Polyad3.ofTriple T x)}` and
-   `N = |V|.descFactorial 3`:
-   * `H.polyadEnergy S - 3 #M / N ≤ H.polyadEnergy T`
+   $`\pi : \operatorname{Polyad3}(T) \to \operatorname{Polyad3}(S)` with moved-triple set $`M`
+   of the injective triples $`x` with
+   $`\operatorname{Polyad3.ofTriple}(S, x) \ne \pi(\operatorname{Polyad3.ofTriple}(T, x))`, and
+   $`N = \operatorname{descFactorial}(|V|, 3)`:
+   * $`\operatorname{polyadEnergy}(H, S) - 3 \#M / N \le \operatorname{polyadEnergy}(H, T)`
      ({forward (full := TauCeti.Colored3Graph.polyadEnergy_sub_le_polyadEnergy_of_polyadMap)}`Colored3Graph.polyadEnergy_sub_le_polyadEnergy_of_polyadMap`),
      with specializations to approximate pair-color coarsenings
      ({forward (full := TauCeti.Colored3Graph.polyadEnergy_sub_le_polyadEnergy_of_vertexPart_le)}`Colored3Graph.polyadEnergy_sub_le_polyadEnergy_of_vertexPart_le`)
      and to vertex refinement combined with injective pair recoloring
      ({forward (full := TauCeti.Colored3Graph.polyadEnergy_sub_le_polyadEnergy_of_vertexPart_le_of_injective)}`Colored3Graph.polyadEnergy_sub_le_polyadEnergy_of_vertexPart_le_of_injective`);
-   * when `H.polyadEnergy T - H.polyadEnergy S ≤ g` and $`\kappa_2'` is finite, the support-weighted
-     $`L^1` density deviations between each fine polyad $`Q` and $`\pi Q` are at most
-     `√(g + 3 #M / N) N + 2 #M` for a single color
+   * when $`\operatorname{polyadEnergy}(H, T) - \operatorname{polyadEnergy}(H, S) \le g` and
+     $`\kappa_2'` is finite, the support-weighted $`L^1` density deviations between each fine polyad
+     $`Q` and $`\pi Q` are at most $`\sqrt{g + 3 \#M / N}\, N + 2 \#M` for a single color
      ({forward (full := TauCeti.Colored3Graph.sum_card_support_mul_abs_relativeDensity_polyadMap_le)}`Colored3Graph.sum_card_support_mul_abs_relativeDensity_polyadMap_le`)
-     and at most `√(|κ| (g + 3 #M / N)) N + 4 #M` summed over all colors in $`\kappa`
+     and at most $`\sqrt{|\kappa| (g + 3 \#M / N)}\, N + 4 \#M` summed over all colors in $`\kappa`
      ({forward (full := TauCeti.Colored3Graph.sum_card_support_mul_sum_abs_relativeDensity_polyadMap_le)}`Colored3Graph.sum_card_support_mul_sum_abs_relativeDensity_polyadMap_le`),
      specializing without loss to the exact refinement bounds when $`M = \emptyset`.
 
 2. *Two-sided Lipschitz stability under an injective polyad map.* For an injective map
-   `f : Polyad3 S → Polyad3 T` with moved-triple set
-   `M = {x | Polyad3.ofTriple T x ≠ f (Polyad3.ofTriple S x)}`,
-   `|H.polyadEnergy T - H.polyadEnergy S| ≤ 3 #M / N`
+   $`f : \operatorname{Polyad3}(S) \to \operatorname{Polyad3}(T)` with moved-triple set
+   $`M = \{x \mid \operatorname{Polyad3.ofTriple}(T, x) \ne f(\operatorname{Polyad3.ofTriple}(S, x))\}`,
+   $`|\operatorname{polyadEnergy}(H, T) - \operatorname{polyadEnergy}(H, S)| \le 3 \#M / N`
    ({forward (full := TauCeti.Colored3Graph.abs_polyadEnergy_sub_le_of_injective)}`Colored3Graph.abs_polyadEnergy_sub_le_of_injective`),
    yielding explicit stability bounds under pair recolorings
    ({forward (full := TauCeti.Colored3Graph.abs_polyadEnergy_sub_le_of_pairRecoloring)}`Colored3Graph.abs_polyadEnergy_sub_le_of_pairRecoloring`)
@@ -63,7 +64,7 @@ without finiteness assumptions on the coarse pair-color type:
 
 3. *One-sided stability with the sharper constant $`2`.* If $`M` is a set of injective triples
    outside of which the polyad over $`S` is a function $`f` of the polyad over $`T`, then
-   `H.polyadEnergy S ≤ H.polyadEnergy T + 2 #M / N`
+   $`\operatorname{polyadEnergy}(H, S) \le \operatorname{polyadEnergy}(H, T) + 2 \#M / N`
    ({forward (full := TauCeti.Colored3Graph.polyadEnergy_le_add_of_forall_notMem)}`Colored3Graph.polyadEnergy_le_add_of_forall_notMem`).
    For each color $`c`, the relative densities over $`T` minimize the squared distance to the
    indicator of $`c` among all functions constant on the polyads over $`T`; the densities over $`f`
@@ -71,8 +72,8 @@ without finiteness assumptions on the coarse pair-color type:
    triple of $`M` costs at most $`2`, since the squared densities at a polyad sum to at most one.
    The left inverse of an injective map of polyads is such an $`f`
    ({forward (full := TauCeti.Colored3Graph.polyadEnergy_le_add_of_injective)}`Colored3Graph.polyadEnergy_le_add_of_injective`);
-   in particular, recoloring `#E` ordered pairs of a skeleton without changing its vertex cells,
-   along an injective map of palettes, lowers the energy by at most `6 #E |V| / N`
+   in particular, recoloring $`\#E` ordered pairs of a skeleton without changing its vertex cells,
+   along an injective map of palettes, lowers the energy by at most $`6 \#E |V| / N`
    ({forward (full := TauCeti.Colored3Graph.polyadEnergy_le_add_of_vertexPart_eq)}`Colored3Graph.polyadEnergy_le_add_of_vertexPart_eq`).
    This is the energy bookkeeping of the regularity lemma for three-uniform hypergraphs, in which
    the pair colors are regularized by editing few pairs between energy increments.
@@ -232,7 +233,7 @@ theorem polyadEnergy_le_add_of_injective [DecidableEq κ₂'] (g : Polyad3 S →
 /-- *Recoloring few pairs costs little energy.* Let {lean}`T` have the vertex cells of {lean}`S`,
 and let the pair colors of {lean}`S` be those of {lean}`T` mapped by an injective map {lean}`g`,
 except on a set $`E` of ordered pairs. Then the polyad energy over {lean}`T` exceeds that over
-{lean}`S` by at most `6 |E| |V| / |V|.descFactorial 3`. -/
+{lean}`S` by at most $`6 |E| |V| / \operatorname{descFactorial}(|V|, 3)`. -/
 theorem polyadEnergy_le_add_of_vertexPart_eq [DecidableEq κ₂] (hV : T.vertexPart = S.vertexPart)
     {g : κ₂' → κ₂} (hg : Function.Injective g) :
     H.polyadEnergy T ≤ H.polyadEnergy S +
@@ -270,8 +271,9 @@ private theorem mem_fiberSupport {π : Polyad3 T → Polyad3 S} {P : Polyad3 S}
   simp [fiberSupport]
 
 open Classical in
-/-- The finite set of coarse polyads over {lean}`S` realized either directly as
-`Polyad3.ofTriple S x` or as `π (Polyad3.ofTriple T x)` for some injective triple $`x`. Indexing
+/-- The finite set of coarse polyads over {lean}`S` realized, for some injective triple, either
+directly as its image under {lean}`Polyad3.ofTriple S` or as its image under
+{lean}`fun x ↦ π (Polyad3.ofTriple T x)`. Indexing
 coarse sums over this finite set avoids any finiteness assumption on {lean}`κ₂`. -/
 private noncomputable def activePolyads (π : Polyad3 T → Polyad3 S) : Finset (Polyad3 S) :=
   univ.image (Polyad3.ofTriple S) ∪ univ.image (fun x ↦ π (Polyad3.ofTriple T x))
@@ -303,7 +305,7 @@ private theorem filter_univ_fiberSupport_eq (π : Polyad3 T → Polyad3 S) (P : 
   ext x
   simp
 
-/-- Summing a function of `π (Polyad3.ofTriple T x)` over all injective triples gives the
+/-- Summing {lean}`fun x ↦ φ (π (Polyad3.ofTriple T x))` over all injective triples gives the
 {name}`fiberSupport`-weighted sum over {lean}`activePolyads π`. -/
 private theorem sum_comp_fiberSupport {M : Type*} [AddCommMonoid M]
     (π : Polyad3 T → Polyad3 S) (φ : Polyad3 S → M) :
@@ -391,8 +393,8 @@ private theorem fiberDensityDeviation_sq (H : Colored3Graph κ V) (π : Polyad3 
   ring
 
 open Classical in
-/-- Triples in {lean}`P.support \ fiberSupport π P` satisfy
-`Polyad3.ofTriple S x ≠ π (Polyad3.ofTriple T x)`. -/
+/-- Triples in {lean}`P.support \ fiberSupport π P` lie in
+{lean}`{x | Polyad3.ofTriple S x ≠ π (Polyad3.ofTriple T x)}`. -/
 private theorem card_sdiff_fiberSupport_le (π : Polyad3 T → Polyad3 S) (P : Polyad3 S) :
     #(P.support \ fiberSupport π P) ≤
       #(({x | Polyad3.ofTriple S x ≠ π (Polyad3.ofTriple T x)} : Finset _) ∩ P.support) := by
@@ -403,8 +405,8 @@ private theorem card_sdiff_fiberSupport_le (π : Polyad3 T → Polyad3 S) (P : P
     fun h ↦ hxF ((Polyad3.mem_support_iff_eq_ofTriple.1 hxP).trans h).symm⟩, hxP⟩
 
 open Classical in
-/-- Triples in {lean}`fiberSupport π P \ P.support` satisfy
-`Polyad3.ofTriple S x ≠ π (Polyad3.ofTriple T x)`. -/
+/-- Triples in {lean}`fiberSupport π P \ P.support` lie in
+{lean}`{x | Polyad3.ofTriple S x ≠ π (Polyad3.ofTriple T x)}`. -/
 private theorem card_fiberSupport_sdiff_le (π : Polyad3 T → Polyad3 S) (P : Polyad3 S) :
     #(fiberSupport π P \ P.support) ≤
       #(({x | Polyad3.ofTriple S x ≠ π (Polyad3.ofTriple T x)} : Finset _) ∩
@@ -415,8 +417,9 @@ private theorem card_fiberSupport_sdiff_le (π : Polyad3 T → Polyad3 S) (P : P
     (Polyad3.mem_support_iff_eq_ofTriple.2 ((mem_fiberSupport.1 hxF).symm.trans h.symm))⟩, hxF⟩
 
 open Classical in
-/-- Across {lean}`activePolyads π`, the differences `P.support \ fiberSupport π P` contain at most
-the moved triples. -/
+/-- Across {lean}`activePolyads π`, the differences
+$`\operatorname{support}(P) \setminus \operatorname{fiberSupport}(\pi, P)` contain at most the moved
+triples. -/
 private theorem sum_card_sdiff_fiberSupport_le (π : Polyad3 T → Polyad3 S) :
     ∑ P ∈ activePolyads π, #(P.support \ fiberSupport π P) ≤
       #{x | Polyad3.ofTriple S x ≠ π (Polyad3.ofTriple T x)} := by
@@ -432,8 +435,9 @@ private theorem sum_card_sdiff_fiberSupport_le (π : Polyad3 T → Polyad3 S) :
     _ = #M := (card_eq_sum_card_fiberwise fun x _ ↦ ofTriple_mem_activePolyads π x).symm
 
 open Classical in
-/-- Across {lean}`activePolyads π`, the differences `fiberSupport π P \ P.support` contain at most
-the moved triples. -/
+/-- Across {lean}`activePolyads π`, the differences
+$`\operatorname{fiberSupport}(\pi, P) \setminus \operatorname{support}(P)` contain at most the moved
+triples. -/
 private theorem sum_card_fiberSupport_sdiff_le (π : Polyad3 T → Polyad3 S) :
     ∑ P ∈ activePolyads π, #(fiberSupport π P \ P.support) ≤
       #{x | Polyad3.ofTriple S x ≠ π (Polyad3.ofTriple T x)} := by
@@ -450,8 +454,8 @@ private theorem sum_card_fiberSupport_sdiff_le (π : Polyad3 T → Polyad3 S) :
 
 open Classical in
 /-- Comparing the polyad energy over {lean}`S` with the squared-density sum over the fibers of
-{lean}`π` costs at most `3 #M / |V|.descFactorial 3`, where $`M` is the set of triples with
-`Polyad3.ofTriple S x ≠ π (Polyad3.ofTriple T x)`. -/
+{lean}`π` costs at most $`3 \#M / \operatorname{descFactorial}(|V|, 3)`, where $`M` is the set of
+triples {lean}`{x | Polyad3.ofTriple S x ≠ π (Polyad3.ofTriple T x)}`. -/
 private theorem polyadEnergy_sub_fiberEnergy_le (H : Colored3Graph κ V)
     (π : Polyad3 T → Polyad3 S) :
     H.polyadEnergy S -
@@ -480,8 +484,8 @@ private theorem polyadEnergy_sub_fiberEnergy_le (H : Colored3Graph κ V)
 open Classical in
 /-- *Almost-monotonicity of polyad energy along a polyad map.* For any map
 {lean}`π : Polyad3 T → Polyad3 S`, the polyad energy over {lean}`T` is at least the polyad energy
-over {lean}`S` minus $`3` times the proportion of injective triples with
-`Polyad3.ofTriple S x ≠ π (Polyad3.ofTriple T x)`. -/
+over {lean}`S` minus $`3` times the proportion of injective triples in
+{lean}`{x | Polyad3.ofTriple S x ≠ π (Polyad3.ofTriple T x)}`. -/
 theorem polyadEnergy_sub_le_polyadEnergy_of_polyadMap (H : Colored3Graph κ V)
     (π : Polyad3 T → Polyad3 S) :
     H.polyadEnergy S -
@@ -499,7 +503,9 @@ theorem polyadEnergy_sub_le_polyadEnergy_of_polyadMap (H : Colored3Graph κ V)
 open Classical in
 /-- *Almost-monotonicity under an approximate coarsening.* If {lean}`T.vertexPart ≤ S.vertexPart`
 and the pair colors of {lean}`S` agree with {lean}`f ∘ T.pairColors.color` outside a set $`E` of
-ordered pairs, then `H.polyadEnergy S - 9 #E |V| / |V|.descFactorial 3 ≤ H.polyadEnergy T`. -/
+ordered pairs, then
+$`\operatorname{polyadEnergy}(H, S) - 9 \#E |V| / \operatorname{descFactorial}(|V|, 3) \le \operatorname{polyadEnergy}(H, T)`.
+-/
 theorem polyadEnergy_sub_le_polyadEnergy_of_vertexPart_le (H : Colored3Graph κ V)
     (hV : T.vertexPart ≤ S.vertexPart) (f : κ₂' → κ₂) :
     H.polyadEnergy S -
@@ -577,9 +583,11 @@ private theorem sum_sum_abs_relDensityOn_fiberSupport_sub_le (H : Colored3Graph 
 open Classical in
 /-- *Single-color density-deviation bound along a polyad map.* Suppose
 {lean}`H.polyadEnergy T - H.polyadEnergy S ≤ g`, and let {lean}`π : Polyad3 T → Polyad3 S` have
-moved-triple set `M = {x | Polyad3.ofTriple S x ≠ π (Polyad3.ofTriple T x)}`. Then for each top
-color {lean}`c`, the support-weighted $`L^1` deviation between `H.relativeDensity c Q` and
-`H.relativeDensity c (π Q)` is at most `√(g + 3 #M / N) N + 2 #M`, where `N = |V|.descFactorial 3`.
+moved-triple set $`M =`
+{lean}`{x | Polyad3.ofTriple S x ≠ π (Polyad3.ofTriple T x)}`. Then for each top
+color {lean}`c`, the support-weighted $`L^1` deviation between
+$`\operatorname{relativeDensity}(H, c, Q)` and $`\operatorname{relativeDensity}(H, c, \pi(Q))` is at
+most $`\sqrt{g + 3 \#M / N}\, N + 2 \#M`, where $`N = \operatorname{descFactorial}(|V|, 3)`.
 -/
 theorem sum_card_support_mul_abs_relativeDensity_polyadMap_le [Fintype κ₂']
     {H : Colored3Graph κ V} (π : Polyad3 T → Polyad3 S) {g : ℝ}
@@ -628,10 +636,13 @@ theorem sum_card_support_mul_abs_relativeDensity_polyadMap_le [Fintype κ₂']
 open Classical in
 /-- *Palette-summed density-deviation bound along a polyad map.* Suppose
 {lean}`H.polyadEnergy T - H.polyadEnergy S ≤ g`, and let {lean}`π : Polyad3 T → Polyad3 S` have
-moved-triple set `M = {x | Polyad3.ofTriple S x ≠ π (Polyad3.ofTriple T x)}`. Summing over all fine
+moved-triple set $`M =`
+{lean}`{x | Polyad3.ofTriple S x ≠ π (Polyad3.ofTriple T x)}`. Summing over all fine
 polyads $`Q` and all colors $`c : \kappa`, the support-weighted total-variation deviation between
-`H.relativeDensity · Q` and `H.relativeDensity · (π Q)` is at most `√(|κ| (g + 3 #M / N)) N + 4 #M`,
-where `N = |V|.descFactorial 3`. -/
+$`\operatorname{relativeDensity}(H, \cdot, Q)` and
+$`\operatorname{relativeDensity}(H, \cdot, \pi(Q))` is at most
+$`\sqrt{|\kappa| (g + 3 \#M / N)}\, N + 4 \#M`, where $`N = \operatorname{descFactorial}(|V|, 3)`.
+-/
 theorem sum_card_support_mul_sum_abs_relativeDensity_polyadMap_le [Fintype κ₂']
     {H : Colored3Graph κ V} (π : Polyad3 T → Polyad3 S) {g : ℝ}
     (hgap : H.polyadEnergy T - H.polyadEnergy S ≤ g) :
@@ -688,8 +699,8 @@ theorem sum_card_support_mul_sum_abs_relativeDensity_polyadMap_le [Fintype κ₂
 open Classical in
 /-- *Single-color density-deviation bound under an approximate coarsening.* Specializes
 {name}`Colored3Graph.sum_card_support_mul_abs_relativeDensity_polyadMap_le` to
-`Polyad3.coarsen hV f`, bounding the moved triples by `3 #E |V|` where
-`E = {p | S.pairColors.color p ≠ f (T.pairColors.color p)}`. -/
+{lean}`fun Q : Polyad3 T ↦ Q.coarsen hV f`, bounding the moved triples by $`3 \#E |V|` where
+$`E =` {lean}`{p | S.pairColors.color p ≠ f (T.pairColors.color p)}`. -/
 theorem sum_card_support_mul_abs_relativeDensity_coarsen_le [Fintype κ₂']
     {H : Colored3Graph κ V} (hV : T.vertexPart ≤ S.vertexPart) (f : κ₂' → κ₂) {g : ℝ}
     (hgap : H.polyadEnergy T - H.polyadEnergy S ≤ g) (c : κ) :
@@ -710,8 +721,8 @@ theorem sum_card_support_mul_abs_relativeDensity_coarsen_le [Fintype κ₂']
 open Classical in
 /-- *Palette-summed density-deviation bound under an approximate coarsening.* Specializes
 {name}`Colored3Graph.sum_card_support_mul_sum_abs_relativeDensity_polyadMap_le` to
-`Polyad3.coarsen hV f`, bounding the moved triples by `3 #E |V|` where
-`E = {p | S.pairColors.color p ≠ f (T.pairColors.color p)}`. -/
+{lean}`fun Q : Polyad3 T ↦ Q.coarsen hV f`, bounding the moved triples by $`3 \#E |V|` where
+$`E =` {lean}`{p | S.pairColors.color p ≠ f (T.pairColors.color p)}`. -/
 theorem sum_card_support_mul_sum_abs_relativeDensity_coarsen_le [Fintype κ₂']
     {H : Colored3Graph κ V} (hV : T.vertexPart ≤ S.vertexPart) (f : κ₂' → κ₂) {g : ℝ}
     (hgap : H.polyadEnergy T - H.polyadEnergy S ≤ g) :
@@ -776,7 +787,7 @@ open Classical in
 /-- *Energy stability under pair recoloring.* Let {lean}`S` and {lean}`T` share the same vertex
 cells, and suppose the pair colors of {lean}`T` agree with those of {lean}`S` mapped along an
 injective {lean}`g` outside a set $`E` of ordered pairs. Then
-`|H.polyadEnergy T - H.polyadEnergy S| ≤ 9 #E |V| / |V|.descFactorial 3`.
+$`|\operatorname{polyadEnergy}(H, T) - \operatorname{polyadEnergy}(H, S)| \le 9 \#E |V| / \operatorname{descFactorial}(|V|, 3)`.
 -/
 theorem abs_polyadEnergy_sub_le_of_pairRecoloring (H : Colored3Graph κ V)
     (hV : S.vertexPart = T.vertexPart) {g : κ₂ → κ₂'} (hg : Function.Injective g) :
@@ -793,7 +804,7 @@ theorem abs_polyadEnergy_sub_le_of_pairRecoloring (H : Colored3Graph κ V)
 /-- *Energy stability under vertex-cell repartition and pair recoloring.* If injective maps
 {lean}`f` of vertex cells and {lean}`g` of pair colors match {lean}`S` to {lean}`T` outside at most
 {lean}`#B` vertices and {lean}`#E` ordered pairs, then the polyad energy changes by at most
-`(9 #B |V|² + 9 #E |V|) / |V|.descFactorial 3`. -/
+$`(9 \#B |V|^2 + 9 \#E |V|) / \operatorname{descFactorial}(|V|, 3)`. -/
 theorem abs_polyadEnergy_sub_le_of_repartition (H : Colored3Graph κ V)
     {f : S.vertexPart.parts → T.vertexPart.parts} (hf : Function.Injective f)
     {g : κ₂ → κ₂'} (hg : Function.Injective g)
@@ -816,8 +827,8 @@ open Classical in
 /-- *Almost-monotonicity under vertex refinement and injective pair recoloring.* If
 {lean}`T.vertexPart ≤ S.vertexPart` and the pair colors of {lean}`T` agree with an injective image
 {lean}`g` of those of {lean}`S` outside a set $`E` of ordered pairs, then
-`H.polyadEnergy S - 9 #E |V| / |V|.descFactorial 3 ≤ H.polyadEnergy T`. Neither a retraction
-$`\kappa_2' \to \kappa_2` nor {lean}`Nonempty κ₂` is needed. -/
+$`\operatorname{polyadEnergy}(H, S) - 9 \#E |V| / \operatorname{descFactorial}(|V|, 3) \le \operatorname{polyadEnergy}(H, T)`.
+Neither a retraction $`\kappa_2' \to \kappa_2` nor {lean}`Nonempty κ₂` is needed. -/
 theorem polyadEnergy_sub_le_polyadEnergy_of_vertexPart_le_of_injective (H : Colored3Graph κ V)
     (hV : T.vertexPart ≤ S.vertexPart) {g : κ₂ → κ₂'} (hg : Function.Injective g) :
     H.polyadEnergy S -

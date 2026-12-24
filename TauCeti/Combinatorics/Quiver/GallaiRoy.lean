@@ -11,39 +11,42 @@ public import TauCeti.Combinatorics.Quiver.UnderlyingGraph
 import Mathlib.Order.Zorn
 import TauCeti.Combinatorics.Quiver.Vertices
 import TauCeti.Logic.Relation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The theorem of Gallai, Roy and Vitaver
 
-If no path without repeated vertices in a quiver has `k` arrows, then the simple graph underlying
-the quiver can be coloured with `k` colours. No finiteness is assumed. Loops play no role: the
+If no path without repeated vertices in a quiver has $`k` arrows, then the simple graph underlying
+the quiver can be coloured with $`k` colours. No finiteness is assumed. Loops play no role: the
 underlying graph forgets them, and a loop never lies on a path without repeated vertices.
 
 ## Main statements
 
-* `TauCeti.Quiver.colorable_underlyingGraph_of_forall_length_lt`: if every path without repeated
-  vertices has fewer than `k` arrows, the underlying graph is `k`-colourable.
-* `TauCeti.Quiver.exists_path_chromaticNumber_underlyingGraph_le`: a nonempty quiver whose
+* {forward}`TauCeti.Quiver.colorable_underlyingGraph_of_forall_length_lt`: if every path without
+  repeated vertices has fewer than $`k` arrows, the underlying graph is $`k`-colourable.
+* {forward}`TauCeti.Quiver.exists_path_chromaticNumber_underlyingGraph_le`: a nonempty quiver whose
   underlying graph is colourable with finitely many colours has a path without repeated vertices
   with at least as many vertices as the chromatic number of its underlying graph.
 
 ## Implementation notes
 
 The colouring follows the proof of Bondy and Murty, which removes a minimal set of arrows whose
-removal leaves no cycle. Here Zorn's lemma provides the complement: a maximal subrelation `S`
-without cycles of the relation that holds of `a` and `b` when some arrow runs from `a` to `b`.
-Each vertex `a` is coloured by the number of edges of a longest `S`-chain starting at `a`; it is
-less than `k`, since an `S`-chain repeats no vertex and so traces a path without repeated
-vertices. The colour strictly decreases along an edge of `S`, and every arrow outside `S` closes
-an `S`-cycle, so its target reaches its source by an `S`-chain. Either way the two ends of an
+removal leaves no cycle. Here Zorn's lemma provides the complement: a maximal subrelation $`S`
+without cycles of the relation that holds of $`a` and $`b` when some arrow runs from $`a` to $`b`.
+Each vertex $`a` is coloured by the number of edges of a longest $`S`-chain starting at $`a`; it is
+less than $`k`, since an $`S`-chain repeats no vertex and so traces a path without repeated
+vertices. The colour strictly decreases along an edge of $`S`, and every arrow outside $`S` closes
+an $`S`-cycle, so its target reaches its source by an $`S`-chain. Either way the two ends of an
 arrow get different colours.
 
 ## References
 
-* T. Gallai, *On directed paths and circuits*, 1968; B. Roy, *Nombre chromatique et plus longs
+* T. Gallai, _On directed paths and circuits_, 1968; B. Roy, *Nombre chromatique et plus longs
   chemins d'un graphe*, 1967; L. M. Vitaver, *Determination of minimal coloring of vertices of a
   graph by means of Boolean powers of the incidence matrix*, 1962.
-* J. A. Bondy and U. S. R. Murty, *Graph Theory with Applications*, Theorem 10.1 and its proof.
+* J. A. Bondy and U. S. R. Murty, _Graph Theory with Applications_, Theorem 10.1 and its proof.
 -/
 
 public section
@@ -56,9 +59,9 @@ universe u v
 
 variable {V : Type u} [_root_.Quiver.{v} V] {k : ℕ}
 
-/-- A subrelation `S` of the arrow relation without cycles carries a function into `Fin k` that
-strictly decreases along its edges, once every path without repeated vertices has fewer than `k`
-arrows: the number of edges of a longest `S`-chain from a vertex. -/
+/-- A subrelation {lean}`S` of the arrow relation without cycles carries a function into
+{lean}`Fin k` that strictly decreases along its edges, once every path without repeated vertices has
+fewer than {lean}`k` arrows: the number of edges of a longest {lean}`S`-chain from a vertex. -/
 private theorem exists_lt_of_forall_not_transGen_self
     (h : ∀ (a b : V) (p : Path a b), p.vertices.Nodup → p.length < k) {S : V → V → Prop}
     (hS : ∀ a b, S a b → Nonempty (a ⟶ b)) (hcyc : ∀ a, ¬TransGen S a a) :
@@ -86,8 +89,9 @@ private theorem exists_lt_of_forall_not_transGen_self
     rw [Fin.mk_lt_mk, ← hl']
     exact le_csSup (hbdd a) ⟨b :: l, hl.cons_cons hab, rfl⟩
 
-/-- **The theorem of Gallai, Roy and Vitaver.** If every path without repeated vertices in a quiver
-has fewer than `k` arrows, then the simple graph underlying the quiver is `k`-colourable. -/
+/-- *The theorem of Gallai, Roy and Vitaver.* If every path without repeated vertices in a quiver
+has fewer than {lean}`k` arrows, then the simple graph underlying the quiver is
+{lean}`k`-colourable. -/
 theorem colorable_underlyingGraph_of_forall_length_lt
     (h : ∀ (a b : V) (p : Path a b), p.vertices.Nodup → p.length < k) :
     (underlyingGraph V).Colorable k := by
@@ -117,10 +121,10 @@ theorem colorable_underlyingGraph_of_forall_length_lt
   obtain ⟨hab, e | e⟩ := underlyingGraph_adj.mp hab
   exacts [hne a b e hab, (hne b a e hab.symm).symm]
 
-/-- **Long paths in a quiver.** A nonempty quiver whose underlying graph is colourable with finitely
+/-- *Long paths in a quiver.* A nonempty quiver whose underlying graph is colourable with finitely
 many colours has a path without repeated vertices whose number of vertices is at least the
 chromatic number of its underlying graph. No finiteness of the vertex type is assumed; a finite
-quiver satisfies the hypothesis by `SimpleGraph.colorable_chromaticNumber_of_fintype`. -/
+quiver satisfies the hypothesis by {name}`SimpleGraph.colorable_chromaticNumber_of_fintype`. -/
 theorem exists_path_chromaticNumber_underlyingGraph_le [Nonempty V] {n : ℕ}
     (hG : (underlyingGraph V).Colorable n) :
     ∃ (a b : V) (p : Path a b), p.vertices.Nodup ∧

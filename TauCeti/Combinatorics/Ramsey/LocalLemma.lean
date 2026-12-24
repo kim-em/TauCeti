@@ -10,31 +10,37 @@ public import TauCeti.Combinatorics.Ramsey.Basic
 import TauCeti.Combinatorics.Hypergraph.TwoColoring
 import TauCeti.Combinatorics.Ramsey.Uniformity.Two
 import TauCeti.Combinatorics.SetFamily.ConstantWeight
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Spencer's lower bound for diagonal Ramsey numbers
 
-If `e · (binom(k, 2) · binom(n, k - 2) + 1) · 2 ≤ 2 ^ binom(k, 2)`, then some colouring of the
-edges of the complete graph on `n` vertices with two colours has no set of `k` vertices all of
-whose edges have one colour, so `n < R(k, k)` (Spencer, 1977, as Zhao's notes attribute it).
+If
+$`e \cdot (\operatorname{binom}(k, 2) \cdot \operatorname{binom}(n, k - 2) + 1) \cdot 2 \le 2^{\operatorname{binom}(k, 2)}`,
+then some colouring of the edges of the complete graph on $`n` vertices with two colours has no set
+of $`k` vertices all of whose edges have one colour, so $`n < R(k, k)` (Spencer, 1977, as Zhao's
+notes attribute it).
 
-The proof applies the two-colouring criterion `TauCeti.exists_two_coloring_of_card_nbhd_le`,
-a consequence of the symmetric Lovász local lemma, to the hypergraph whose vertices are the
-2-element subsets of `Fin n`, that is, the edges of the complete graph, and whose hyperedges are
-the families `s.powersetCard 2` for the sets `s` of `k` vertices. Each hyperedge has `binom(k, 2)`
-elements. Two such families meet exactly when the two sets have at least two common vertices, so
-each hyperedge meets at most `binom(k, 2) · binom(n, k - 2)` other hyperedges. A colouring of the
-2-element subsets with no monochromatic set of `k` vertices gives `n < R(k, k)` through the
+The proof applies the two-colouring criterion {name}`TauCeti.exists_two_coloring_of_card_nbhd_le`, a
+consequence of the symmetric Lovász local lemma, to the hypergraph whose vertices are the 2-element
+subsets of {forward_lean}`Fin n`, that is, the edges of the complete graph, and whose hyperedges are
+the families {name}`Finset.powersetCard` $`2` $`s` for the sets $`s` of $`k` vertices. Each
+hyperedge has $`\operatorname{binom}(k, 2)` elements. Two such families meet exactly when the two
+sets have at least two common vertices, so each hyperedge meets at most
+$`\operatorname{binom}(k, 2) \cdot \operatorname{binom}(n, k - 2)` other hyperedges. A colouring of
+the 2-element subsets with no monochromatic set of $`k` vertices gives $`n < R(k, k)` through the
 hypergraph Ramsey number of uniformity two.
 
 ## Main statements
 
-* `TauCeti.lt_ramseyNumber_of_exp_mul_le`: Spencer's criterion
-  `e · (binom(k, 2) · binom(n, k - 2) + 1) · 2 ≤ 2 ^ binom(k, 2) → n < R(k, k)`.
+* {forward}`TauCeti.lt_ramseyNumber_of_exp_mul_le`: Spencer's criterion
+  $`e \cdot (\operatorname{binom}(k, 2) \cdot \operatorname{binom}(n, k - 2) + 1) \cdot 2 \le 2^{\operatorname{binom}(k, 2)} \to n < R(k, k)`.
 
 ## References
 
-* Y. Zhao, *Probabilistic Methods in Combinatorics*, lecture notes for MIT 18.226 (Fall 2022),
+* Y. Zhao, _Probabilistic Methods in Combinatorics_, lecture notes for MIT 18.226 (Fall 2022),
   version of 18 June 2024, Theorem 1.1.9 and its proof, p. 6.
 -/
 
@@ -44,8 +50,9 @@ open Finset
 
 namespace TauCeti
 
-/-- **Spencer's lower bound** for diagonal Ramsey numbers: if
-`e · (binom(k, 2) · binom(n, k - 2) + 1) · 2 ≤ 2 ^ binom(k, 2)`, then `n < R(k, k)`. -/
+/-- *Spencer's lower bound* for diagonal Ramsey numbers: if
+$`e \cdot (\operatorname{binom}(k, 2) \cdot \operatorname{binom}(n, k - 2) + 1) \cdot 2 \le 2^{\operatorname{binom}(k, 2)}`,
+then $`n < R(k, k)`. -/
 theorem lt_ramseyNumber_of_exp_mul_le {n k : ℕ}
     (h : Real.exp 1 * ((k.choose 2 * n.choose (k - 2) + 1 : ℕ) : ℝ) * 2 ≤ 2 ^ k.choose 2) :
     n < ramseyNumber ![k, k] := by

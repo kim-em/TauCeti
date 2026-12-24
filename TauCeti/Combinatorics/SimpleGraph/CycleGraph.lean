@@ -15,54 +15,62 @@ public import TauCeti.Combinatorics.SimpleGraph.Transitive.Basic
 public import TauCeti.Data.Fin.Basic
 import TauCeti.Combinatorics.SimpleGraph.Clique.Basic
 import TauCeti.Combinatorics.SimpleGraph.Degree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Neighbours, automorphisms and distances in a cycle graph
 
-For `m ≥ 2`, Mathlib's `SimpleGraph.cycleGraph m` joins two elements of `Fin m` exactly when they
-differ by one and records the neighbour set of a vertex as the pair `{v - 1, v + 1}`; for `m ≥ 3`,
-it computes the degree to be two. This file derives the weaker fact valid for every nonzero `m`
-that an adjacent vertex is the successor or predecessor, and shows that there are at most the two
-neighbours `v + 1` and `v - 1`; when `m ≥ 3`, they are distinct and really are neighbours. For
-arguments about positions along a cycle it restates adjacency through the values of the
-vertices in `ℕ`, with the wrap-around from `m - 1` to `0` made explicit. It also exhibits the
-rotations and reflections of `Fin m` as automorphisms of the cycle graph, that a cycle graph on
-at least four vertices has no triangle, and that the pentagon has no independent set of three
-vertices. For `m ≠ 1`, deleting the edge `{0, m}` of the cycle graph on `Fin (m + 1)` leaves a
-path graph. On at least three vertices, the canonical walk around the cycle graph is Eulerian.
-The cycle graph is connected for every nonzero size, on at least three vertices it is
-`2`-regular with maximum degree `2`, and the distance between two vertices is the shorter of the
-two arcs joining them.
+For $`m \ge 2`, Mathlib's {forward_lean}`SimpleGraph.cycleGraph m` joins two elements of
+{forward_lean}`Fin m` exactly when they differ by one and records the neighbour set of a vertex as
+the pair $`\{v - 1, v + 1\}`; for $`m \ge 3`, it computes the degree to be two. This file derives
+the weaker fact valid for every nonzero $`m` that an adjacent vertex is the successor or
+predecessor, and shows that there are at most the two neighbours $`v + 1` and $`v - 1`; when
+$`m \ge 3`, they are distinct and really are neighbours. For arguments about positions along a cycle
+it restates adjacency through the values of the vertices in $`\mathbb{N}`, with the wrap-around from
+$`m - 1` to $`0` made explicit. It also exhibits the rotations and reflections of
+{forward_lean}`Fin m` as automorphisms of the cycle graph, that a cycle graph on at least four
+vertices has no triangle, and that the pentagon has no independent set of three vertices. For
+$`m \ne 1`, deleting the edge $`\{0, m\}` of the cycle graph on {forward_lean}`Fin (m + 1)` leaves a
+path graph. On at least three vertices, the canonical walk around the cycle graph is Eulerian. The
+cycle graph is connected for every nonzero size, on at least three vertices it is $`2`-regular with
+maximum degree $`2`, and the distance between two vertices is the shorter of the two arcs joining
+them.
 
 ## Main results
 
-* `SimpleGraph.connected_cycleGraph`: `C_n` is connected for `n ≥ 1`.
-* `SimpleGraph.isRegularOfDegree_cycleGraph`, `SimpleGraph.maxDegree_cycleGraph`: for `n ≥ 3`,
-  `C_n` is `2`-regular and has maximum degree `2`.
-* `SimpleGraph.cycleGraph_dist`: the distance in `C_n` is `min (|u - v|) (n - |u - v|)`.
+* {forward}`SimpleGraph.connected_cycleGraph`: $`C_n` is connected for $`n \ge 1`.
+* {forward}`SimpleGraph.isRegularOfDegree_cycleGraph`, {forward}`SimpleGraph.maxDegree_cycleGraph`:
+  for $`n \ge 3`, $`C_n` is $`2`-regular and has maximum degree $`2`.
+* {forward}`SimpleGraph.cycleGraph_dist`: the distance in $`C_n` is $`\min(|u - v|, n - |u - v|)`.
 
-* `TauCeti.eq_add_one_or_eq_add_one_of_cycleGraph_adj`: adjacent vertices differ by one.
-* `TauCeti.eq_or_eq_or_eq_of_cycleGraph_adj`: no vertex has three pairwise distinct neighbours,
-  that is, every degree is at most two.
-* `TauCeti.cycleGraph_adj_add_one`: on at least three vertices a vertex is adjacent to its
+* {forward}`TauCeti.eq_add_one_or_eq_add_one_of_cycleGraph_adj`: adjacent vertices differ by one.
+* {forward}`TauCeti.eq_or_eq_or_eq_of_cycleGraph_adj`: no vertex has three pairwise distinct
+  neighbours, that is, every degree is at most two.
+* {forward}`TauCeti.cycleGraph_adj_add_one`: on at least three vertices a vertex is adjacent to its
   successor.
-* `TauCeti.cycleGraph_adj_iff_val`: adjacency in terms of the values of the vertices in `ℕ`.
-* `TauCeti.cycleGraphAddRightIso`, `TauCeti.cycleGraphSubLeftIso`: the rotations `v ↦ v + k` and
-  the reflections `v ↦ k - v` are automorphisms of the cycle graph.
-* `TauCeti.isVertexTransitive_cycleGraph`: every cycle graph is vertex-transitive.
-* `TauCeti.cliqueFree_three_cycleGraph`: a cycle graph on at least four vertices has no triangle.
-* `TauCeti.indepSetFree_three_cycleGraph_five`: the pentagon has no independent set of three
-  vertices.
-* `TauCeti.cycleGraph_deleteEdges_zero_last`: for `m ≠ 1`, deleting the edge `{0, m}` from the
-  cycle graph on `Fin (m + 1)` gives the path graph.
-* `TauCeti.cliqueNum_cycleGraph`: the clique number is the number of vertices for a cycle
+* {forward}`TauCeti.cycleGraph_adj_iff_val`: adjacency in terms of the values of the vertices in
+  $`\mathbb{N}`.
+* {forward}`TauCeti.cycleGraphAddRightIso`, {forward}`TauCeti.cycleGraphSubLeftIso`: the rotations
+  $`v \mapsto v + k` and the reflections $`v \mapsto k - v` are automorphisms of the cycle graph.
+* {forward}`TauCeti.isVertexTransitive_cycleGraph`: every cycle graph is vertex-transitive.
+* {forward}`TauCeti.cliqueFree_three_cycleGraph`: a cycle graph on at least four vertices has no
+  triangle.
+* {forward}`TauCeti.indepSetFree_three_cycleGraph_five`: the pentagon has no independent set of
+  three vertices.
+* {forward}`TauCeti.cycleGraph_deleteEdges_zero_last`: for $`m \ne 1`, deleting the edge $`\{0, m\}`
+  from the cycle graph on {forward_lean}`Fin (m + 1)` gives the path graph.
+* {forward}`TauCeti.cliqueNum_cycleGraph`: the clique number is the number of vertices for a cycle
   graph on at most three vertices, and two for a longer cycle graph.
-* `SimpleGraph.cycleGraph.isEulerian_cycle` shows that the canonical walk around
-  `cycleGraph (n + 3)` traverses every edge exactly once.
-* `SimpleGraph.forall_cycleGraph_adj_imp_iff`: a map `ψ : Fin (n + 2) → V` maps the edges of the
-  cycle to edges of `G` exactly when `ψ 0, ψ 1, …, ψ (n + 1), ψ 0` is a closed walk.
-* `SimpleGraph.Embedding.adj_cycleGraph_iff`: adjacency between the vertices of an induced cycle
-  whose size differs from one, in terms of their positions.
+* {forward}`SimpleGraph.cycleGraph.isEulerian_cycle` shows that the canonical walk around
+  {forward_lean (ns := SimpleGraph.Embedding)}`cycleGraph (n + 3)` traverses every edge exactly
+  once.
+* {forward}`SimpleGraph.forall_cycleGraph_adj_imp_iff`: a map $`\psi` from
+  {forward_lean}`Fin (n + 2)` to $`V` maps the edges of the cycle to edges of $`G` exactly when
+  $`\psi 0, \psi 1, \ldots, \psi (n + 1), \psi 0` is a closed walk.
+* {forward}`SimpleGraph.Embedding.adj_cycleGraph_iff`: adjacency between the vertices of an induced
+  cycle whose size differs from one, in terms of their positions.
 -/
 
 public section
@@ -73,7 +81,7 @@ open SimpleGraph
 
 variable {m : ℕ} [NeZero m]
 
-/-- **Adjacent vertices of a cycle graph differ by one.** -/
+/-- *Adjacent vertices of a cycle graph differ by one.* -/
 theorem eq_add_one_or_eq_add_one_of_cycleGraph_adj {u v : Fin m} (h : (cycleGraph m).Adj u v) :
     v = u + 1 ∨ u = v + 1 := by
   obtain ⟨n, rfl⟩ : ∃ n, m = n + 1 := ⟨m - 1, by have := NeZero.ne m; omega⟩
@@ -86,7 +94,7 @@ theorem eq_add_one_or_eq_add_one_of_cycleGraph_adj {u v : Fin m} (h : (cycleGrap
     · exact Or.inl hv
 
 omit [NeZero m] in
-/-- **No vertex of a cycle graph has three pairwise distinct neighbours**: every degree is at most
+/-- *No vertex of a cycle graph has three pairwise distinct neighbours*: every degree is at most
 two. -/
 theorem eq_or_eq_or_eq_of_cycleGraph_adj {i j j' j'' : Fin m} (h : (cycleGraph m).Adj i j)
     (h' : (cycleGraph m).Adj i j') (h'' : (cycleGraph m).Adj i j'') :
@@ -104,7 +112,7 @@ theorem eq_or_eq_or_eq_of_cycleGraph_adj {i j j' j'' : Fin m} (h : (cycleGraph m
   · exact Or.inl (add_right_cancel (hj.symm.trans hj'))
   · exact Or.inl (add_right_cancel (hj.symm.trans hj'))
 
-/-- **Consecutive vertices of a cycle graph on at least three vertices are adjacent.** -/
+/-- *Consecutive vertices of a cycle graph on at least three vertices are adjacent.* -/
 theorem cycleGraph_adj_add_one (hm : 3 ≤ m) (v : Fin m) : (cycleGraph m).Adj v (v + 1) := by
   obtain ⟨n, rfl⟩ : ∃ n, m = n + 2 := ⟨m - 2, by omega⟩
   have hv : v + 1 ∈ (cycleGraph (n + 2)).neighborSet v := by
@@ -113,9 +121,9 @@ theorem cycleGraph_adj_add_one (hm : 3 ≤ m) (v : Fin m) : (cycleGraph m).Adj v
   exact hv
 
 omit [NeZero m] in
-/-- **Adjacency in a cycle graph in terms of values**: unless `m = 1`, two vertices `i` and `j` are
-adjacent exactly when the value of one is the successor of the value of the other, or one of them is
-`0` and the other is `m - 1`. -/
+/-- *Adjacency in a cycle graph in terms of values*: unless $`m = 1`, two vertices {lean}`i` and
+{lean}`j` are adjacent exactly when the value of one is the successor of the value of the other, or
+one of them is $`0` and the other is $`m - 1`. -/
 theorem cycleGraph_adj_iff_val (hm : m ≠ 1) {i j : Fin m} :
     (cycleGraph m).Adj i j ↔ (j : ℕ) = i + 1 ∨ (i : ℕ) = j + 1 ∨
       ((i : ℕ) = 0 ∧ (j : ℕ) + 1 = m) ∨ ((j : ℕ) = 0 ∧ (i : ℕ) + 1 = m) := by
@@ -131,7 +139,7 @@ theorem cycleGraph_adj_iff_val (hm : m ≠ 1) {i j : Fin m} :
     omega
 
 omit [NeZero m] in
-/-- **A cycle graph on at least four vertices has no triangle.** -/
+/-- *A cycle graph on at least four vertices has no triangle.* -/
 theorem cliqueFree_three_cycleGraph (hm : 4 ≤ m) : (cycleGraph m).CliqueFree 3 := by
   intro s hs
   obtain ⟨a, b, c, hab, hac, hbc, -⟩ := is3Clique_iff.1 hs
@@ -141,12 +149,13 @@ theorem cliqueFree_three_cycleGraph (hm : 4 ≤ m) : (cycleGraph m).CliqueFree 3
   have := c.isLt
   omega
 
-/-- **The pentagon has no independent set of three vertices.** -/
+/-- *The pentagon has no independent set of three vertices.* -/
 theorem indepSetFree_three_cycleGraph_five : (cycleGraph 5).IndepSetFree 3 := by
   rw [← cliqueFree_compl]
   exact cliqueFree_three_iff.2 (by decide)
 
-/-- The clique number of a cycle graph of length `n` is `n` for `n ≤ 3` and two otherwise. -/
+/-- The clique number of a cycle graph of length {lean}`n` is {lean}`n` for $`n \le 3` and two
+otherwise. -/
 theorem cliqueNum_cycleGraph (n : ℕ) :
     (cycleGraph n).cliqueNum = if n ≤ 3 then n else 2 := by
   by_cases hn : n ≤ 3
@@ -159,8 +168,8 @@ theorem cliqueNum_cycleGraph (n : ℕ) :
 
 /-! ## Rotations and reflections of a cycle graph -/
 
-/-- **Rotation is an automorphism of a cycle graph**: the map `v ↦ v + k` moves every vertex `k`
-steps around the cycle. -/
+/-- *Rotation is an automorphism of a cycle graph*: the map $`v \mapsto v + k` moves every vertex
+{lean}`k` steps around the cycle. -/
 def cycleGraphAddRightIso (k : Fin m) : cycleGraph m ≃g cycleGraph m where
   toEquiv := Equiv.addRight k
   map_rel_iff' := by simp [cycleGraph_adj']
@@ -169,7 +178,7 @@ def cycleGraphAddRightIso (k : Fin m) : cycleGraph m ≃g cycleGraph m where
 theorem cycleGraphAddRightIso_apply (k v : Fin m) : cycleGraphAddRightIso k v = v + k :=
   (rfl)
 
-/-- The inverse of the rotation by `k` is the rotation by `-k`. -/
+/-- The inverse of the rotation by {lean}`k` is the rotation by $`-k`. -/
 @[simp]
 theorem cycleGraphAddRightIso_symm (k : Fin m) :
     (cycleGraphAddRightIso k).symm = cycleGraphAddRightIso (-k) :=
@@ -182,7 +191,7 @@ theorem isVertexTransitive_cycleGraph (n : ℕ) : (cycleGraph n).IsVertexTransit
   refine ⟨cycleGraphAddRightIso (v - u), ?_⟩
   rw [cycleGraphAddRightIso_apply, add_comm u, sub_add_cancel]
 
-/-- **Reflection is an automorphism of a cycle graph**: the map `v ↦ k - v` reverses the
+/-- *Reflection is an automorphism of a cycle graph*: the map $`v \mapsto k - v` reverses the
 orientation of the cycle. -/
 def cycleGraphSubLeftIso (k : Fin m) : cycleGraph m ≃g cycleGraph m where
   toEquiv := Equiv.subLeft k
@@ -204,22 +213,23 @@ namespace SimpleGraph
 
 variable {n : ℕ}
 
-/-- The cycle graph `C_n` is connected for `n ≥ 1`. -/
+/-- The cycle graph $`C_n` is connected for $`n \ge 1`. -/
 theorem connected_cycleGraph [NeZero n] : (cycleGraph n).Connected := by
   obtain ⟨m, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (NeZero.ne n)
   exact connected_cycleGraph_add_one
 
-/-- The cycle on at least three vertices is `2`-regular. -/
+/-- The cycle on at least three vertices is $`2`-regular. -/
 theorem isRegularOfDegree_cycleGraph (hn : 3 ≤ n) : (cycleGraph n).IsRegularOfDegree 2 := by
   obtain ⟨m, rfl⟩ := Nat.exists_eq_add_of_le' hn
   exact fun _ ↦ cycleGraph_degree_three_le
 
-/-- The cycle on at least three vertices has maximum degree `2`. -/
+/-- The cycle on at least three vertices has maximum degree $`2`. -/
 theorem maxDegree_cycleGraph (hn : 3 ≤ n) : (cycleGraph n).maxDegree = 2 := by
   have : NeZero n := ⟨by omega⟩
   exact (isRegularOfDegree_cycleGraph hn).maxDegree_eq
 
-/-- Every walk in `C_n` from `u` to `v` has length at least `min (|u - v|) (n - |u - v|)`. -/
+/-- Every walk in $`C_n` from {lean}`u` to {lean}`v` has length at least
+$`\min(|u - v|, n - |u - v|)`. -/
 private theorem min_natDist_le_length {u v : Fin n} (p : (cycleGraph n).Walk u v) :
     min (Nat.dist u v) (n - Nat.dist u v) ≤ p.length := by
   induction p with
@@ -235,7 +245,7 @@ private theorem min_natDist_le_length {u v : Fin n} (p : (cycleGraph n).Walk u v
     unfold Nat.dist at ih ⊢
     omega
 
-/-- In `C_n`, the distance from `a` to `b ≥ a` is at most `b - a`. -/
+/-- In $`C_n`, the distance from {lean}`a` to $`b \ge a` is at most $`b - a`. -/
 private theorem cycleGraph_dist_le_sub {a b : Fin n} (h : a ≤ b) :
     (cycleGraph n).dist a b ≤ b - a := by
   have : NeZero n := NeZero.of_pos a.pos
@@ -256,7 +266,7 @@ private theorem cycleGraph_dist_le_sub {a b : Fin n} (h : a ≤ b) :
           connected_cycleGraph.dist_triangle
       _ ≤ k + 1 := by rw [dist_eq_one_iff_adj.2 hadj]; omega
 
-/-- In `C_n`, the distance from `u` to `v` is at most `min (|u - v|) (n - |u - v|)`. -/
+/-- In $`C_n`, the distance from {lean}`u` to {lean}`v` is at most $`\min(|u - v|, n - |u - v|)`. -/
 private theorem cycleGraph_dist_le_min (u v : Fin n) :
     (cycleGraph n).dist u v ≤ min (Nat.dist u v) (n - Nat.dist u v) := by
   have : NeZero n := NeZero.of_pos u.pos
@@ -293,8 +303,8 @@ private theorem cycleGraph_dist_le_min (u v : Fin n) :
   unfold Nat.dist
   omega
 
-/-- **Distances in a cycle.** In the cycle graph `C_n`, the distance between `u` and `v` is the
-shorter way around, `min (|u - v|) (n - |u - v|)`. -/
+/-- *Distances in a cycle.* In the cycle graph $`C_n`, the distance between {lean}`u` and {lean}`v`
+is the shorter way around, $`\min(|u - v|, n - |u - v|)`. -/
 theorem cycleGraph_dist (u v : Fin n) :
     (cycleGraph n).dist u v = min (Nat.dist u v) (n - Nat.dist u v) := by
   have : NeZero n := NeZero.of_pos u.pos
@@ -311,8 +321,9 @@ theorem cycleGraph.isEulerian_cycle {n : ℕ} : (cycleGraph.cycle n).IsEulerian 
   rw [cycleGraph.length_cycle, ← coe_edgeFinset, Set.encard_coe_eq_coe_finsetCard]
   exact_mod_cast (by omega : n + 3 = (cycleGraph (n + 3)).edgeFinset.card)
 
-/-- A map `ψ : Fin (n + 2) → V` maps the edges of the cycle `cycleGraph (n + 2)` to edges of `G`
-exactly when `ψ 0, ψ 1, …, ψ (n + 1), ψ 0` is a closed walk in `G`. -/
+/-- A map {lean}`ψ : Fin (n + 2) → V` maps the edges of the cycle {lean}`cycleGraph (n + 2)` to
+edges of {lean}`G` exactly when $`\psi 0, \psi 1, \ldots, \psi (n + 1), \psi 0` is a closed walk in
+{lean}`G`. -/
 theorem forall_cycleGraph_adj_imp_iff {V : Type*} {G : SimpleGraph V} {n : ℕ}
     {ψ : Fin (n + 2) → V} :
     (∀ a b, (cycleGraph (n + 2)).Adj a b → G.Adj (ψ a) (ψ b)) ↔
@@ -354,9 +365,9 @@ namespace TauCeti
 
 open SimpleGraph
 
-/-- **Deleting an edge of a cycle leaves a path.** For `m ≠ 1`, removing the edge between `0` and
-`m` from the cycle graph on `Fin (m + 1)` gives the path graph `0 - 1 - ⋯ - m`. For `m = 1` the
-cycle graph is `K₂` and the deletion is edgeless. -/
+/-- *Deleting an edge of a cycle leaves a path.* For $`m \ne 1`, removing the edge between $`0` and
+{lean}`m` from the cycle graph on {lean}`Fin (m + 1)` gives the path graph $`0 - 1 - \cdots - m`.
+For $`m = 1` the cycle graph is $`K_2` and the deletion is edgeless. -/
 theorem cycleGraph_deleteEdges_zero_last {m : ℕ} (hm : m ≠ 1) :
     (cycleGraph (m + 1)).deleteEdges {s(0, Fin.last m)} = pathGraph (m + 1) := by
   rcases Nat.eq_zero_or_pos m with rfl | hm0

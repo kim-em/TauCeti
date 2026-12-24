@@ -9,6 +9,8 @@ public import TauCeti.Combinatorics.Network.Eulerian.Basic
 public import TauCeti.Combinatorics.Network.OutgoingArrows
 public import TauCeti.Combinatorics.Digraph.Arborescence
 
+set_option doc.verso true
+
 /-!
 # Last exits of directed walks
 
@@ -26,7 +28,7 @@ occurs strictly before the last visit to its source.
 
 ## References
 
-* R. P. Stanley, *Topics in Algebraic Combinatorics*, author's draft of 1 February 2013,
+* R. P. Stanley, _Topics in Algebraic Combinatorics_, author's draft of 1 February 2013,
   proof of Theorem 10.2, pp. 191–192.
 -/
 

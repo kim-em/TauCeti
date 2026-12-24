@@ -12,69 +12,83 @@ public import TauCeti.Combinatorics.Quiver.StronglyConnectedComponent
 
 import Mathlib.Data.List.NodupEquivFin
 import TauCeti.Combinatorics.Graph.Serre.Card
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The boundary graph of a polygonal surface model
 
 The boundary darts of a polygonal surface model are the darts whose edge lies on exactly one face
-side. A vertex is a *boundary vertex* (`SurfaceModel.BoundaryVertex`) when some boundary dart
-starts at it; the other vertices are the inner vertices. The boundary vertices and the boundary
-darts form a Serre graph, the *boundary graph* `SurfaceModel.boundary` of the model: reversal
+side. A vertex is a _boundary vertex_
+({forward (full := TauCeti.SurfaceModel.BoundaryVertex)}`SurfaceModel.BoundaryVertex`) when some
+boundary dart starts at it; the other vertices are the inner vertices. The boundary vertices and the
+boundary darts form a Serre graph, the _boundary graph_
+{forward (full := TauCeti.SurfaceModel.boundary)}`SurfaceModel.boundary` of the model: reversal
 preserves boundary darts, and both ends of a boundary dart are boundary vertices. It is a subgraph
-of the one-skeleton, through the inclusion `SurfaceModel.boundaryInclusion`.
+of the one-skeleton, through the inclusion
+{forward (full := TauCeti.SurfaceModel.boundaryInclusion)}`SurfaceModel.boundaryInclusion`.
 
 Since the link of a boundary vertex is an interval, whose two ends are the boundary germs at that
 vertex, the boundary graph is 2-regular: exactly two of its darts start at each of its vertices
-(`SurfaceModel.card_boundary_src_fiber`). Hence it has twice as many darts as vertices, that is,
-as many geometric edges as vertices (`SurfaceModel.card_boundary_E`).
+({forward (full := TauCeti.SurfaceModel.card_boundary_src_fiber)}`SurfaceModel.card_boundary_src_fiber`).
+Hence it has twice as many darts as vertices, that is, as many geometric edges as vertices
+({forward (full := TauCeti.SurfaceModel.card_boundary_E)}`SurfaceModel.card_boundary_E`).
 
-The *boundary components* of the model (`SurfaceModel.BoundaryComponent`), the contours of
-Gallier and Xu, are the path components of the boundary graph, and `SurfaceModel.boundaryClass`
-sends a boundary dart to the component containing it. A dart, its reverse and the darts following
-it lie in the same component, and every component contains a dart. A model has no boundary
-component exactly when it has no boundary dart.
+The _boundary components_ of the model
+({forward (full := TauCeti.SurfaceModel.BoundaryComponent)}`SurfaceModel.BoundaryComponent`), the
+contours of Gallier and Xu, are the path components of the boundary graph, and
+{forward (full := TauCeti.SurfaceModel.boundaryClass)}`SurfaceModel.boundaryClass` sends a boundary
+dart to the component containing it. A dart, its reverse and the darts following it lie in the same
+component, and every component contains a dart. A model has no boundary component exactly when it
+has no boundary dart.
 
-Every boundary component is a circle, traversed by a circuit. A *boundary circuit* of a component
-`b` (`SurfaceModel.BoundaryCircuit`) is a closed path of boundary darts traversing every geometric
-edge of `b` exactly once, in one of its two directions. It is nonempty and cyclically reduced, it
-visits every boundary vertex of `b` exactly once, and its length is the number of edges of `b`, as
-well as the number of vertices of `b`. Every boundary component has one
-(`SurfaceModel.boundaryCircuit_exists`), since the boundary graph is finite and 2-regular.
+Every boundary component is a circle, traversed by a circuit. A _boundary circuit_ of a component
+$`b` ({forward (full := TauCeti.SurfaceModel.BoundaryCircuit)}`SurfaceModel.BoundaryCircuit`) is a
+closed path of boundary darts traversing every geometric edge of $`b` exactly once, in one of its
+two directions. It is nonempty and cyclically reduced, it visits every boundary vertex of $`b`
+exactly once, and its length is the number of edges of $`b`, as well as the number of vertices of
+$`b`. Every boundary component has one
+({forward (full := TauCeti.SurfaceModel.boundaryCircuit_exists)}`SurfaceModel.boundaryCircuit_exists`),
+since the boundary graph is finite and 2-regular.
 
 ## Main definitions
 
-* `TauCeti.SurfaceModel.BoundaryVertex`: the vertices at which a boundary dart starts.
-* `TauCeti.SurfaceModel.boundary`: the Serre graph of boundary vertices and boundary darts.
-* `TauCeti.SurfaceModel.boundaryInclusion`: the inclusion of the boundary graph into the
+* {forward}`TauCeti.SurfaceModel.BoundaryVertex`: the vertices at which a boundary dart starts.
+* {forward}`TauCeti.SurfaceModel.boundary`: the Serre graph of boundary vertices and boundary darts.
+* {forward}`TauCeti.SurfaceModel.boundaryInclusion`: the inclusion of the boundary graph into the
   one-skeleton.
-* `TauCeti.SurfaceModel.BoundaryComponent`: the path components of the boundary graph.
-* `TauCeti.SurfaceModel.boundaryClass`: the boundary component of a boundary dart.
-* `TauCeti.SurfaceModel.BoundaryCircuit`: a closed path traversing every edge of a boundary
+* {forward}`TauCeti.SurfaceModel.BoundaryComponent`: the path components of the boundary graph.
+* {forward}`TauCeti.SurfaceModel.boundaryClass`: the boundary component of a boundary dart.
+* {forward}`TauCeti.SurfaceModel.BoundaryCircuit`: a closed path traversing every edge of a boundary
   component exactly once.
 
 ## Main results
 
-* `TauCeti.SurfaceModel.card_boundary_src_fiber`: exactly two boundary darts start at each
+* {forward}`TauCeti.SurfaceModel.card_boundary_src_fiber`: exactly two boundary darts start at each
   boundary vertex.
-* `TauCeti.SurfaceModel.card_boundary_E`: the boundary graph has twice as many darts as vertices.
-* `TauCeti.SurfaceModel.boundaryClass_eq_boundaryClass_iff`: two boundary darts lie in the same
-  boundary component exactly when a path of boundary darts joins their sources.
-* `TauCeti.SurfaceModel.boundaryClass_surjective`: every boundary component contains a dart.
-* `TauCeti.SurfaceModel.isEmpty_boundaryComponent_iff`: a model has no boundary component exactly
-  when it has no boundary dart.
-* `TauCeti.SurfaceModel.boundaryCircuit_exists`: every boundary component is traversed by a
+* {forward}`TauCeti.SurfaceModel.card_boundary_E`: the boundary graph has twice as many darts as
+  vertices.
+* {forward}`TauCeti.SurfaceModel.boundaryClass_eq_boundaryClass_iff`: two boundary darts lie in the
+  same boundary component exactly when a path of boundary darts joins their sources.
+* {forward}`TauCeti.SurfaceModel.boundaryClass_surjective`: every boundary component contains a
+  dart.
+* {forward}`TauCeti.SurfaceModel.isEmpty_boundaryComponent_iff`: a model has no boundary component
+  exactly when it has no boundary dart.
+* {forward}`TauCeti.SurfaceModel.boundaryCircuit_exists`: every boundary component is traversed by a
   boundary circuit.
-* `TauCeti.SurfaceModel.BoundaryCircuit.two_mul_length`: a boundary circuit traverses one dart for
-  each edge of its component.
-* `TauCeti.SurfaceModel.BoundaryCircuit.nodup_map_src_darts`,
-  `TauCeti.SurfaceModel.BoundaryCircuit.mem_map_src_darts_iff`: a boundary circuit visits every
-  boundary vertex of its component exactly once, and no other vertex: the component is a circle.
-* `TauCeti.SurfaceModel.BoundaryCircuit.length_eq_card`: a boundary circuit traverses one dart for
-  each vertex of its component.
+* {forward}`TauCeti.SurfaceModel.BoundaryCircuit.two_mul_length`: a boundary circuit traverses one
+  dart for each edge of its component.
+* {forward}`TauCeti.SurfaceModel.BoundaryCircuit.nodup_map_src_darts`,
+  {forward}`TauCeti.SurfaceModel.BoundaryCircuit.mem_map_src_darts_iff`: a boundary circuit visits
+  every boundary vertex of its component exactly once, and no other vertex: the component is a
+  circle.
+* {forward}`TauCeti.SurfaceModel.BoundaryCircuit.length_eq_card`: a boundary circuit traverses one
+  dart for each vertex of its component.
 
 ## References
 
-* J. Gallier, D. Xu, *A Guide to the Classification Theorem for Compact Surfaces*, Springer, 2013,
+* J. Gallier, D. Xu, _A Guide to the Classification Theorem for Compact Surfaces_, Springer, 2013,
   Chapter 6, Definitions 6.1, 6.2 (boundary vertices and boundary edges) and 6.4 (contours).
 -/
 
@@ -229,13 +243,14 @@ theorem isEmpty_boundaryComponent_iff : IsEmpty S.BoundaryComponent ↔ S.bounda
 
 /-! ### Boundary circuits -/
 
-/-- A boundary circuit of the boundary component `b`: a closed path of boundary darts which
-traverses every geometric edge of `b` exactly once, in one of its two directions. It is a based,
-oriented traversal of the contour `b`: the base vertex and the direction are part of the data. Its
-base vertex lies in `b` (`BoundaryCircuit.mk_base`), the circuit is nonempty and cyclically
-reduced (`BoundaryCircuit.length_pos`, `BoundaryCircuit.isCyclicallyReduced`), and it visits every
-boundary vertex of `b` exactly once (`BoundaryCircuit.nodup_map_src_darts`,
-`BoundaryCircuit.mem_map_src_darts_iff`). -/
+/-- A boundary circuit of the boundary component {lean}`b`: a closed path of boundary darts which
+traverses every geometric edge of {lean}`b` exactly once, in one of its two directions. It is a
+based, oriented traversal of the contour {lean}`b`: the base vertex and the direction are part of
+the data. Its base vertex lies in {lean}`b` ({forward}`BoundaryCircuit.mk_base`), the circuit is
+nonempty and cyclically reduced ({forward}`BoundaryCircuit.length_pos`,
+{forward}`BoundaryCircuit.isCyclicallyReduced`), and it visits every boundary vertex of {lean}`b`
+exactly once ({forward}`BoundaryCircuit.nodup_map_src_darts`,
+{forward}`BoundaryCircuit.mem_map_src_darts_iff`). -/
 structure BoundaryCircuit (b : S.BoundaryComponent) where
   /-- The vertex at which the circuit starts and ends. -/
   base : S.boundary.V
@@ -243,7 +258,7 @@ structure BoundaryCircuit (b : S.BoundaryComponent) where
   path : S.boundary.Path base base
   /-- The circuit traverses each geometric edge at most once. -/
   nodup_map_toGeomEdge_darts : ((SerreGraph.Path.darts _ path).map S.boundary.toGeomEdge).Nodup
-  /-- The circuit traverses every geometric edge of the component `b`. -/
+  /-- The circuit traverses every geometric edge of the component {lean}`b`. -/
   toGeomEdge_mem_map_darts : ∀ e, S.boundaryClass e = b →
     S.boundary.toGeomEdge e ∈ (SerreGraph.Path.darts _ path).map S.boundary.toGeomEdge
 
@@ -262,24 +277,26 @@ private theorem boundaryClass_eq_mk_base {e : S.boundary.E}
   rw [boundaryClass_def, StronglyConnectedComponent.mk_eq_mk_iff_nonempty_path]
   exact ⟨q.reverse⟩
 
-/-- A boundary circuit of `b` traverses every edge of `b`, in one of its two directions. -/
+/-- A boundary circuit of {lean}`b` traverses every edge of {lean}`b`, in one of its two directions.
+-/
 theorem mem_darts_or_rev_mem_darts {e : S.boundary.E} (he : S.boundaryClass e = b) :
     e ∈ SerreGraph.Path.darts _ c.path ∨ S.boundary.rev e ∈ SerreGraph.Path.darts _ c.path :=
   (SerreGraph.toGeomEdge_mem_map_iff _).1 (c.toGeomEdge_mem_map_darts e he)
 
-/-- A boundary circuit of `b` starts in `b`. -/
+/-- A boundary circuit of {lean}`b` starts in {lean}`b`. -/
 @[simp] theorem mk_base : StronglyConnectedComponent.mk c.base = b := by
   obtain ⟨e, he⟩ := S.boundaryClass_surjective b
   rcases c.mem_darts_or_rev_mem_darts he with h | h
   · exact (c.boundaryClass_eq_mk_base h).symm.trans he
   · exact (c.boundaryClass_eq_mk_base h).symm.trans ((boundaryClass_rev e).trans he)
 
-/-- Every dart of a boundary circuit of `b` lies in `b`. -/
+/-- Every dart of a boundary circuit of {lean}`b` lies in {lean}`b`. -/
 theorem boundaryClass_eq_of_mem_darts {e : S.boundary.E}
     (he : e ∈ SerreGraph.Path.darts _ c.path) : S.boundaryClass e = b :=
   (c.boundaryClass_eq_mk_base he).trans c.mk_base
 
-/-- A boundary circuit of `b` traverses, in one of its two directions, exactly the edges of `b`. -/
+/-- A boundary circuit of {lean}`b` traverses, in one of its two directions, exactly the edges of
+{lean}`b`. -/
 @[simp] theorem mem_darts_or_rev_mem_darts_iff {e : S.boundary.E} :
     e ∈ SerreGraph.Path.darts _ c.path ∨ S.boundary.rev e ∈ SerreGraph.Path.darts _ c.path ↔
       S.boundaryClass e = b := by
@@ -288,7 +305,7 @@ theorem boundaryClass_eq_of_mem_darts {e : S.boundary.E}
   · exact c.boundaryClass_eq_of_mem_darts h
   · rw [← boundaryClass_rev, c.boundaryClass_eq_of_mem_darts h]
 
-/-- The geometric edges traversed by a boundary circuit of `b` are the edges of `b`. -/
+/-- The geometric edges traversed by a boundary circuit of {lean}`b` are the edges of {lean}`b`. -/
 @[simp] theorem toGeomEdge_mem_map_darts_iff {e : S.boundary.E} :
     S.boundary.toGeomEdge e ∈ (SerreGraph.Path.darts _ c.path).map S.boundary.toGeomEdge ↔
       S.boundaryClass e = b :=
@@ -299,7 +316,8 @@ theorem rev_notMem_darts {e : S.boundary.E} (he : e ∈ SerreGraph.Path.darts _ 
     S.boundary.rev e ∉ SerreGraph.Path.darts _ c.path :=
   SerreGraph.rev_notMem_of_nodup_map_toGeomEdge _ c.nodup_map_toGeomEdge_darts he
 
-/-- A boundary circuit of `b` traverses exactly one of the two directions of each edge of `b`. -/
+/-- A boundary circuit of {lean}`b` traverses exactly one of the two directions of each edge of
+{lean}`b`. -/
 theorem rev_mem_darts_iff {e : S.boundary.E} (he : S.boundaryClass e = b) :
     S.boundary.rev e ∈ SerreGraph.Path.darts _ c.path ↔ e ∉ SerreGraph.Path.darts _ c.path :=
   ⟨fun hr hm => c.rev_notMem_darts hm hr, (c.mem_darts_or_rev_mem_darts he).resolve_left⟩
@@ -311,8 +329,8 @@ theorem count_add_count_rev_le_one [BEq S.boundary.E] [LawfulBEq S.boundary.E]
       (SerreGraph.Path.darts _ c.path).count (S.boundary.rev e) ≤ 1 :=
   SerreGraph.count_add_count_rev_le_one_of_nodup_map_toGeomEdge _ c.nodup_map_toGeomEdge_darts e
 
-/-- A boundary circuit of `b` traverses an edge exactly once, in one of its two directions,
-exactly when the edge lies in `b`. -/
+/-- A boundary circuit of {lean}`b` traverses an edge exactly once, in one of its two directions,
+exactly when the edge lies in {lean}`b`. -/
 @[simp] theorem count_add_count_rev_eq_one_iff [BEq S.boundary.E] [LawfulBEq S.boundary.E]
     {e : S.boundary.E} :
     (SerreGraph.Path.darts _ c.path).count e +
@@ -320,8 +338,8 @@ exactly when the edge lies in `b`. -/
   (SerreGraph.count_add_count_rev_eq_one_iff_of_nodup_map_toGeomEdge _
     c.nodup_map_toGeomEdge_darts e).trans c.mem_darts_or_rev_mem_darts_iff
 
-/-- A boundary circuit of `b` traverses every edge of `b` exactly once, in one of its two
-directions. -/
+/-- A boundary circuit of {lean}`b` traverses every edge of {lean}`b` exactly once, in one of its
+two directions. -/
 theorem count_add_count_rev_eq_one [BEq S.boundary.E] [LawfulBEq S.boundary.E]
     {e : S.boundary.E} (he : S.boundaryClass e = b) :
     (SerreGraph.Path.darts _ c.path).count e +
@@ -336,8 +354,8 @@ theorem count_add_count_rev_eq_one [BEq S.boundary.E] [LawfulBEq S.boundary.E]
 @[simp] theorem isCyclicallyReduced : SerreGraph.Path.IsCyclicallyReduced _ c.path :=
   SerreGraph.Path.isCyclicallyReduced_of_nodup_map_toGeomEdge_darts _ c.nodup_map_toGeomEdge_darts
 
-/-- A boundary circuit of `b` traverses one dart for each edge of `b`: its length is half the
-number of boundary darts in `b`. -/
+/-- A boundary circuit of {lean}`b` traverses one dart for each edge of {lean}`b`: its length is
+half the number of boundary darts in {lean}`b`. -/
 theorem two_mul_length :
     2 * c.path.length = Nat.card {e : S.boundary.E // S.boundaryClass e = b} := by
   rw [← SerreGraph.Path.length_darts,
@@ -362,7 +380,7 @@ theorem nodup_map_src_darts : ((SerreGraph.Path.darts _ c.path).map S.boundary.s
   rw [← (Set.toFinite _).cast_ncard_eq, ← Nat.card_coe_set_eq]
   exact_mod_cast (S.card_boundary_src_fiber x).le
 
-/-- A boundary circuit of `b` visits exactly the boundary vertices of `b`. -/
+/-- A boundary circuit of {lean}`b` visits exactly the boundary vertices of {lean}`b`. -/
 @[simp] theorem mem_map_src_darts_iff {x : S.boundary.V} :
     x ∈ (SerreGraph.Path.darts _ c.path).map S.boundary.src ↔
       StronglyConnectedComponent.mk x = b := by
@@ -371,7 +389,7 @@ theorem nodup_map_src_darts : ((SerreGraph.Path.darts _ c.path).map S.boundary.s
         (StronglyConnectedComponent.mk_eq_mk_iff_nonempty_path.2 he).symm.trans c.mk_base,
     ← StronglyConnectedComponent.mk_eq_mk_iff_nonempty_path, c.mk_base, eq_comm]
 
-/-- A boundary circuit of `b` has one dart for each boundary vertex of `b`. -/
+/-- A boundary circuit of {lean}`b` has one dart for each boundary vertex of {lean}`b`. -/
 theorem length_eq_card :
     c.path.length = Nat.card {x : S.boundary.V // StronglyConnectedComponent.mk x = b} := by
   classical
@@ -379,7 +397,7 @@ theorem length_eq_card :
     ← Nat.card_congr c.nodup_map_src_darts.getEquiv, Nat.card_fin, List.length_map,
     SerreGraph.Path.length_darts]
 
-/-- Two boundary circuits of `b` with the same darts are equal. -/
+/-- Two boundary circuits of {lean}`b` with the same darts are equal. -/
 @[ext] theorem ext {c₁ c₂ : S.BoundaryCircuit b}
     (h : SerreGraph.Path.darts _ c₁.path = SerreGraph.Path.darts _ c₂.path) : c₁ = c₂ := by
   have hbase : c₁.base = c₂.base := by

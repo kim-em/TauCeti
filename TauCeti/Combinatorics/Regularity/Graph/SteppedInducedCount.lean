@@ -9,28 +9,34 @@ public import TauCeti.Combinatorics.Regularity.Graph.InducedCount
 public import TauCeti.Combinatorics.Regularity.Partition.Energy
 import TauCeti.Analysis.Normed.Ring.ProdSubProd
 import TauCeti.Data.Fintype.BigOperators
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The stepped prediction of labelled induced three-vertex counts
 
-For a graph `J` on `Fin 3`, a finite graph `G` and a partition `R` of its vertices,
-`J.steppedInducedGraphCount3 G R` is the number of labelled induced copies of `J` predicted by the
-`R`-stepped graph, the weighted graph whose weight on a pair of vertices is the edge density of
-`G` between their parts. Each assignment `φ` of the three vertices of `J` to parts of `R`, repeated
-parts included, contributes the volume `∏ i, #(φ i)` times, for each pair `i < j`, the edge density
-`d(φ i, φ j)` if `J.Adj i j` and the nonedge density `1 - d(φ i, φ j)` otherwise. Equivalently, it
-sums over all maps `g : Fin 3 → V` the product of these densities between the parts containing the
-images (`SimpleGraph.steppedInducedGraphCount3_eq_sum_part`).
+For a graph $`J` on {lean}`Fin 3`, a finite graph $`G` and a partition $`R` of its vertices,
+{forward}`SimpleGraph.steppedInducedGraphCount3` applied to $`J`, $`G` and $`R` is the number of
+labelled induced copies of $`J` predicted by the $`R`-stepped graph, the weighted graph whose weight
+on a pair of vertices is the edge density of $`G` between their parts. Each assignment $`\varphi` of
+the three vertices of $`J` to parts of $`R`, repeated parts included, contributes the volume
+$`\prod_i \#(\varphi(i))` times, for each pair $`i < j`, the edge density $`d(\varphi i, \varphi j)`
+if $`i` and $`j` are adjacent in $`J` and the nonedge density $`1 - d(\varphi i, \varphi j)`
+otherwise. Equivalently, it
+sums over all maps $`g : \operatorname{Fin}(3) \to V` the product of these densities between the
+parts containing the images ({forward}`SimpleGraph.steppedInducedGraphCount3_eq_sum_part`).
 
-Unlike the coarse prediction `SimpleGraph.coarseInducedGraphEstimate`, which only sums over
+Unlike the coarse prediction {name}`SimpleGraph.coarseInducedGraphEstimate`, which only sums over
 assignments to three distinct parts, the stepped prediction behaves well under refinement: for a
-refinement `Q ≤ P` whose size-weighted energy exceeds that of `P` by at most `ε`, the stepped
-predictions of `Q` and `P` differ by at most `3 √ε (card V) ^ 3`. Each of the three density factors
-changes by the deviation of a fine density from its coarse parent density, and the weighted mean of
-these deviations is at most `√ε` (`SimpleGraph.weightedDensityDeviation_abs_le`). For a single
-partition `R`, the stepped prediction and the coarse prediction differ only by the assignments with
-a repeated part, which contribute at most `3 * m * (card V) ^ 2` when every part of `R` has at most
-`m` vertices.
+refinement $`Q \le P` whose size-weighted energy exceeds that of $`P` by at most $`\varepsilon`, the
+stepped predictions of $`Q` and $`P` differ by at most
+$`3 \sqrt{\varepsilon} (\operatorname{card} V)^3`. Each of the three density factors changes by the
+deviation of a fine density from its coarse parent density, and the weighted mean of these
+deviations is at most $`\sqrt{\varepsilon}` ({name}`SimpleGraph.weightedDensityDeviation_abs_le`).
+For a single partition $`R`, the stepped prediction and the coarse prediction differ only by the
+assignments with a repeated part, which contribute at most
+$`3 \cdot m \cdot (\operatorname{card} V)^2` when every part of $`R` has at most $`m` vertices.
 
 These are the energy-transfer and repeated-cell steps of the induced counting lemma for strong
 graph regularity, which compares the actual count with the coarse prediction of the coarse
@@ -38,22 +44,24 @@ partition through the stepped predictions of the fine and coarse partitions.
 
 ## Main definitions
 
-* `SimpleGraph.steppedInducedGraphCount3 J G R`: the stepped prediction of the induced count.
+* {forward}`SimpleGraph.steppedInducedGraphCount3` applied to $`J`, $`G` and $`R`: the stepped
+  prediction of the induced count.
 
 ## Main results
 
-* `SimpleGraph.steppedInducedGraphCount3_eq_sum_part`: the stepped prediction as a sum over all
-  maps `Fin 3 → V`.
-* `SimpleGraph.abs_steppedInducedGraphCount3_sub_le`: the energy-transfer bound
-  `|T_Q - T_P| ≤ 3 √ε (card V) ^ 3` for a refinement with energy gap at most `ε`.
-* `SimpleGraph.coarseInducedGraphEstimate_le_steppedInducedGraphCount3` and
-  `SimpleGraph.steppedInducedGraphCount3_le_coarseInducedGraphEstimate_add`: the stepped
-  prediction exceeds the coarse prediction by at most `3 * m * (card V) ^ 2`.
+* {forward}`SimpleGraph.steppedInducedGraphCount3_eq_sum_part`: the stepped prediction as a sum over
+  all maps {forward_lean}`Fin 3 → V`.
+* {forward}`SimpleGraph.abs_steppedInducedGraphCount3_sub_le`: the energy-transfer bound
+  $`|T_Q - T_P| \le 3 \sqrt{\varepsilon} (\operatorname{card} V)^3` for a refinement with energy gap
+  at most $`\varepsilon`.
+* {forward}`SimpleGraph.coarseInducedGraphEstimate_le_steppedInducedGraphCount3` and
+  {forward}`SimpleGraph.steppedInducedGraphCount3_le_coarseInducedGraphEstimate_add`: the stepped
+  prediction exceeds the coarse prediction by at most $`3 \cdot m \cdot (\operatorname{card} V)^2`.
 
 ## References
 
-* T. Tao, *Szemerédi's regularity lemma revisited*, Contrib. Discrete Math. 1 (2006).
-* Y. Zhao, *Graph Theory and Additive Combinatorics*, Cambridge University Press (2023),
+* T. Tao, _Szemerédi's regularity lemma revisited_, Contrib. Discrete Math. 1 (2006).
+* Y. Zhao, _Graph Theory and Additive Combinatorics_, Cambridge University Press (2023),
   Chapter 2 (the graph regularity method: the graph counting lemma and strong regularity).
 -/
 
@@ -67,11 +75,12 @@ namespace SimpleGraph
 variable {V : Type*} [Fintype V] [DecidableEq V] (J : SimpleGraph (Fin 3)) [DecidableRel J.Adj]
   (G : SimpleGraph V) [DecidableRel G.Adj]
 
-/-- The stepped prediction of `J.inducedGraphCount3 G` from a partition `R` of the vertices: the
-number of labelled induced copies of `J` in the `R`-stepped graph. Each assignment `φ` of the
-vertices of `J` to parts of `R`, repeated parts included, contributes the volume `∏ i, #(φ i)`
-times, for each pair `i < j`, the edge density `d(φ i, φ j)` if `J.Adj i j` and the nonedge
-density `1 - d(φ i, φ j)` otherwise. -/
+/-- The stepped prediction of {lean}`J.inducedGraphCount3 G` from a partition {lean}`R` of the
+vertices: the number of labelled induced copies of {lean}`J` in the {lean}`R`-stepped graph. Each
+assignment $`\varphi` of the vertices of {lean}`J` to parts of {lean}`R`, repeated parts included,
+contributes the volume $`\prod_i \#(\varphi(i))` times, for each pair $`i < j`, the edge density
+$`d(\varphi i, \varphi j)` if $`i` and $`j` are adjacent in {lean}`J` and the nonedge density
+$`1 - d(\varphi i, \varphi j)` otherwise. -/
 noncomputable def steppedInducedGraphCount3 (R : Finpartition (univ : Finset V)) : ℝ :=
   ∑ φ : Fin 3 → R.parts, (∏ i, (#(φ i : Finset V) : ℝ)) *
     ∏ p : {p : Fin 3 × Fin 3 // p.1 < p.2}, G.patternDensity (J.Adj p.val.1 p.val.2) (φ p.val.1)
@@ -83,8 +92,8 @@ theorem steppedInducedGraphCount3_def (R : Finpartition (univ : Finset V)) :
         ∏ p : {p : Fin 3 × Fin 3 // p.1 < p.2},
           G.patternDensity (J.Adj p.val.1 p.val.2) (φ p.val.1) (φ p.val.2) := (rfl)
 
-/-- The stepped prediction sums, over all maps `g : Fin 3 → V`, the product of the edge or
-nonedge densities between the parts of `R` containing the images. -/
+/-- The stepped prediction sums, over all maps $`g` of type {lean}`Fin 3 → V`, the product of the
+edge or nonedge densities between the parts of {lean}`R` containing the images. -/
 theorem steppedInducedGraphCount3_eq_sum_part (R : Finpartition (univ : Finset V)) :
     J.steppedInducedGraphCount3 G R = ∑ g : Fin 3 → V,
       ∏ p : {p : Fin 3 × Fin 3 // p.1 < p.2},
@@ -120,8 +129,8 @@ theorem coarseInducedGraphEstimate_le_steppedInducedGraphCount3
   exact le_add_of_nonneg_right (sum_nonneg fun φ _ ↦ mul_nonneg (by positivity)
     (prod_nonneg fun p _ ↦ G.patternDensity_nonneg _ _ _))
 
-/-- If every part of `R` has at most `m` vertices, the assignments with a repeated part add at
-most `3 * m * (card V) ^ 2` to the coarse prediction. -/
+/-- If every part of {lean}`R` has at most {lean}`m` vertices, the assignments with a repeated part
+add at most $`3 \cdot m \cdot (\operatorname{card} V)^2` to the coarse prediction. -/
 theorem steppedInducedGraphCount3_le_coarseInducedGraphEstimate_add
     (R : Finpartition (univ : Finset V)) {m : ℕ} (hm : ∀ A ∈ R.parts, #A ≤ m) :
     J.steppedInducedGraphCount3 G R ≤
@@ -137,9 +146,9 @@ theorem steppedInducedGraphCount3_le_coarseInducedGraphEstimate_add
         simp only [Fintype.card_fin, card_univ] at this
         exact_mod_cast this
 
-/-- **Energy transfer.** For a refinement `Q ≤ P` whose size-weighted energy exceeds that of `P` by
-at most `ε`, the stepped predictions of `Q` and `P` differ by at most `3 √ε (card V) ^ 3`. No
-equitability or regularity is assumed. -/
+/-- *Energy transfer.* For a refinement $`Q \le P` whose size-weighted energy exceeds that of
+{lean}`P` by at most {lean}`ε`, the stepped predictions of {lean}`Q` and {lean}`P` differ by at most
+$`3 \sqrt{\varepsilon} (\operatorname{card} V)^3`. No equitability or regularity is assumed. -/
 theorem abs_steppedInducedGraphCount3_sub_le {P Q : Finpartition (univ : Finset V)} (h : Q ≤ P)
     {ε : ℝ} (hgap : G.weightedEnergy Q - G.weightedEnergy P ≤ ε) :
     |J.steppedInducedGraphCount3 G Q - J.steppedInducedGraphCount3 G P| ≤

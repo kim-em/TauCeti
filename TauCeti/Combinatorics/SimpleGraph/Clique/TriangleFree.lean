@@ -7,15 +7,18 @@ module
 
 public import Mathlib.Combinatorics.SimpleGraph.Clique
 public import Mathlib.Combinatorics.SimpleGraph.Maps
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homomorphisms into triangle-free graphs
 
-A graph homomorphism `f : H →g G` into a graph `G` without triangles is rigid on short walks. If
-two distinct vertices `i` and `j` of `H` are joined by a walk `i, c, d, j` of length three, then
-`f i ≠ f j`, since otherwise `f i`, `f c` and `f d` would form a triangle. If two vertices `i` and
-`j` of `H` have a common neighbour `c`, then `f i` and `f j` are not adjacent, since otherwise
-`f i`, `f c` and `f j` would form a triangle.
+A graph homomorphism $`f : H \to g G` into a graph $`G` without triangles is rigid on short walks.
+If two distinct vertices $`i` and $`j` of $`H` are joined by a walk $`i, c, d, j` of length three,
+then $`f i \ne f j`, since otherwise $`f(i)`, $`f(c)` and $`f(d)` would form a triangle. If two
+vertices $`i` and $`j` of $`H` have a common neighbour $`c`, then $`f(i)` and $`f(j)` are not
+adjacent, since otherwise $`f(i)`, $`f(c)` and $`f(j)` would form a triangle.
 
 So a homomorphism into a triangle-free graph is injective when any two distinct vertices of its
 source are joined by a walk of length three, and it reflects adjacency when any two distinct
@@ -26,12 +29,13 @@ triangle-free graph with as many vertices.
 
 ## Main results
 
-* `SimpleGraph.Hom.injective_of_cliqueFree_three`: a homomorphism into a triangle-free graph is
-  injective when any two distinct vertices of its source are joined by a walk of length three.
-* `SimpleGraph.Hom.map_adj_iff_of_cliqueFree_three`: a homomorphism into a triangle-free graph
-  reflects adjacency when any two distinct nonadjacent vertices of its source have a common
+* {forward}`SimpleGraph.Hom.injective_of_cliqueFree_three`: a homomorphism into a triangle-free
+  graph is injective when any two distinct vertices of its source are joined by a walk of length
+  three.
+* {forward}`SimpleGraph.Hom.map_adj_iff_of_cliqueFree_three`: a homomorphism into a triangle-free
+  graph reflects adjacency when any two distinct nonadjacent vertices of its source have a common
   neighbour.
-* `SimpleGraph.Hom.nonempty_iso_of_cliqueFree_three`: under both conditions, a homomorphism
+* {forward}`SimpleGraph.Hom.nonempty_iso_of_cliqueFree_three`: under both conditions, a homomorphism
   between graphs with equally many vertices, the target being triangle-free, gives an
   isomorphism.
 -/

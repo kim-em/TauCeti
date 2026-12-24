@@ -8,28 +8,33 @@ module
 public import Mathlib.Combinatorics.SimpleGraph.Matching
 public import TauCeti.Combinatorics.SimpleGraph.Coloring.Edge.Basic
 import TauCeti.Combinatorics.SimpleGraph.Coloring.Edge.Vizing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Edge-colourings of regular graphs of odd order
 
 In a proper edge-colouring the edges at a vertex receive pairwise distinct colours. For a
-`d`-regular graph coloured by `Fin d`, every colour therefore occurs exactly once at every vertex,
-so each colour class is a perfect matching. A perfect matching covers an even number of vertices,
-so a `d`-regular graph with `d ≥ 1` on an odd number of vertices is not edge-colourable by `d`
-colours, and its chromatic index exceeds `d`. By Vizing's theorem it is then exactly `d + 1`
-(Bondy–Murty, Exercise 6.2.2, p. 96). In particular a complete graph on an odd number `n ≥ 3` of
-vertices has chromatic index `n` (Bondy–Murty, Exercise 6.2.1, p. 96).
+$`d`-regular graph coloured by {forward_lean}`Fin d`, every colour therefore occurs exactly once at
+every vertex, so each colour class is a perfect matching. A perfect matching covers an even number
+of vertices, so a $`d`-regular graph with $`d \ge 1` on an odd number of vertices is not
+edge-colourable by $`d` colours, and its chromatic index exceeds $`d`. By Vizing's theorem it is
+then exactly $`d + 1` (Bondy–Murty, Exercise 6.2.2, p. 96). In particular a complete graph on an odd
+number $`n \ge 3` of vertices has chromatic index $`n` (Bondy–Murty, Exercise 6.2.1, p. 96).
 
 ## Main declarations
 
-* `SimpleGraph.EdgeColoring.isPerfectMatching_colorClassSubgraph`: for a graph that is regular of
-  degree `Fintype.card C`, every colour class of an edge-colouring by `C` is a perfect matching.
-* `SimpleGraph.not_edgeColorable_of_isRegularOfDegree` and
-  `SimpleGraph.lt_chromaticIndex_of_isRegularOfDegree`: a `d`-regular graph with `d ≠ 0` on an odd
-  number of vertices needs more than `d` colours.
-* `SimpleGraph.chromaticIndex_eq_of_isRegularOfDegree`: such a graph has chromatic index `d + 1`.
-* `SimpleGraph.chromaticIndex_top_of_odd`: a complete graph on an odd number `n ≥ 3` of vertices
-  has chromatic index `n`.
+* {forward}`SimpleGraph.EdgeColoring.isPerfectMatching_colorClassSubgraph`: for a graph that is
+  regular of degree $`\operatorname{card}(C)`, every colour class of an edge-colouring by $`C` is a
+  perfect matching.
+* {forward}`SimpleGraph.not_edgeColorable_of_isRegularOfDegree` and
+  {forward}`SimpleGraph.lt_chromaticIndex_of_isRegularOfDegree`: a $`d`-regular graph with
+  $`d \ne 0` on an odd number of vertices needs more than $`d` colours.
+* {forward}`SimpleGraph.chromaticIndex_eq_of_isRegularOfDegree`: such a graph has chromatic index
+  $`d + 1`.
+* {forward}`SimpleGraph.chromaticIndex_top_of_odd`: a complete graph on an odd number $`n \ge 3` of
+  vertices has chromatic index $`n`.
 -/
 
 public section
@@ -42,8 +47,8 @@ namespace EdgeColoring
 
 variable {C : Type*}
 
-/-- For a graph that is regular of degree `Fintype.card C`, every colour of an edge-colouring by
-`C` occurs exactly once at every vertex, so each colour class is a perfect matching. -/
+/-- For a graph that is regular of degree {lean}`Fintype.card C`, every colour of an edge-colouring
+by {lean}`C` occurs exactly once at every vertex, so each colour class is a perfect matching. -/
 theorem isPerfectMatching_colorClassSubgraph [G.LocallyFinite] [Fintype C]
     (hG : G.IsRegularOfDegree (Fintype.card C)) (c : G.EdgeColoring C) (i : C) :
     (colorClassSubgraph c i).IsPerfectMatching := by
@@ -60,8 +65,8 @@ theorem isPerfectMatching_colorClassSubgraph [G.LocallyFinite] [Fintype C]
 
 end EdgeColoring
 
-/-- A `d`-regular graph with `d ≠ 0` on an odd number of vertices is not edge-colourable by `d`
-colours: each colour class would be a perfect matching. -/
+/-- A {lean}`d`-regular graph with $`d \ne 0` on an odd number of vertices is not edge-colourable by
+{lean}`d` colours: each colour class would be a perfect matching. -/
 theorem not_edgeColorable_of_isRegularOfDegree [Fintype V] [G.LocallyFinite] {d : ℕ}
     (hG : G.IsRegularOfDegree d) (hd : d ≠ 0) (hV : Odd (Fintype.card V)) :
     ¬ G.EdgeColorable d := by
@@ -70,24 +75,24 @@ theorem not_edgeColorable_of_isRegularOfDegree [Fintype V] [G.LocallyFinite] {d 
     (EdgeColoring.isPerfectMatching_colorClassSubgraph (by rwa [Fintype.card_fin]) c
       ⟨0, Nat.pos_of_ne_zero hd⟩).even_card
 
-/-- A `d`-regular graph with `d ≠ 0` on an odd number of vertices has chromatic index greater
-than `d`. -/
+/-- A {lean}`d`-regular graph with $`d \ne 0` on an odd number of vertices has chromatic index
+greater than {lean}`d`. -/
 theorem lt_chromaticIndex_of_isRegularOfDegree [Fintype V] [G.LocallyFinite] {d : ℕ}
     (hG : G.IsRegularOfDegree d) (hd : d ≠ 0) (hV : Odd (Fintype.card V)) :
     (d : ℕ∞) < G.chromaticIndex :=
   lt_of_not_ge fun h ↦
     not_edgeColorable_of_isRegularOfDegree hG hd hV ((chromaticIndex_le_iff_edgeColorable G).1 h)
 
-/-- A complete graph on an odd number `n ≥ 3` of vertices has chromatic index greater than
-`n - 1`. -/
+/-- A complete graph on an odd number $`n \ge 3` of vertices has chromatic index greater than
+$`n - 1`. -/
 theorem lt_chromaticIndex_top [Fintype V] (hV : Odd (Fintype.card V))
     (h3 : 3 ≤ Fintype.card V) :
     ((Fintype.card V - 1 : ℕ) : ℕ∞) < (⊤ : SimpleGraph V).chromaticIndex := by
   classical
   exact lt_chromaticIndex_of_isRegularOfDegree IsRegularOfDegree.top (by omega) hV
 
-/-- A `d`-regular graph with `d ≠ 0` on an odd number of vertices has chromatic index `d + 1`:
-more than `d` colours are needed, and `d + 1` suffice by Vizing's theorem. -/
+/-- A {lean}`d`-regular graph with $`d \ne 0` on an odd number of vertices has chromatic index
+$`d + 1`: more than {lean}`d` colours are needed, and $`d + 1` suffice by Vizing's theorem. -/
 theorem chromaticIndex_eq_of_isRegularOfDegree [Fintype V] [G.LocallyFinite] {d : ℕ}
     (hG : G.IsRegularOfDegree d) (hd : d ≠ 0) (hV : Odd (Fintype.card V)) :
     G.chromaticIndex = d + 1 := by
@@ -97,7 +102,7 @@ theorem chromaticIndex_eq_of_isRegularOfDegree [Fintype V] [G.LocallyFinite] {d 
     exact Nat.lt_succ_self d
   exact_mod_cast (chromaticIndex_le_iff_edgeColorable G).2 h
 
-/-- A complete graph on an odd number `n ≥ 3` of vertices has chromatic index `n`. -/
+/-- A complete graph on an odd number $`n \ge 3` of vertices has chromatic index $`n`. -/
 theorem chromaticIndex_top_of_odd [Fintype V] (hV : Odd (Fintype.card V))
     (h3 : 3 ≤ Fintype.card V) : (⊤ : SimpleGraph V).chromaticIndex = Fintype.card V := by
   classical

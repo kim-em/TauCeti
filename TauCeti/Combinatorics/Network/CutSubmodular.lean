@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Combinatorics.Network.Flow
 public import TauCeti.Order.Lattice.Submodular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Submodularity of directed cut bounds
@@ -19,10 +22,12 @@ assignments with signed lower bounds.
 
 ## Main results
 
-* `TauCeti.isSubmodular_outgoingArrowSum`: nonnegative outgoing arrow capacity is submodular.
-* `TauCeti.cutBound_eq_arrowSum_sub_sum_excessAt`: the upper cut bound is an outgoing arrow sum
-  shifted by the excess of the lower bound.
-* `TauCeti.isSubmodular_cutBound`: a pair of ordered signed bounds has a submodular upper cut bound.
+* {forward}`TauCeti.isSubmodular_outgoingArrowSum`: nonnegative outgoing arrow capacity is
+  submodular.
+* {forward}`TauCeti.cutBound_eq_arrowSum_sub_sum_excessAt`: the upper cut bound is an outgoing arrow
+  sum shifted by the excess of the lower bound.
+* {forward}`TauCeti.isSubmodular_cutBound`: a pair of ordered signed bounds has a submodular upper
+  cut bound.
 -/
 
 public section

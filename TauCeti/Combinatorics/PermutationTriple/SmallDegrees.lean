@@ -12,6 +12,8 @@ import Mathlib.GroupTheory.Perm.Cycle.Concrete
 import all TauCeti.Combinatorics.PermutationTriple.CycleData
 import all Mathlib.GroupTheory.Perm.Cycle.Factors
 
+set_option doc.verso true
+
 /-!
 # Classification of connected triples in small degrees
 
@@ -37,9 +39,9 @@ records to be compared with the ordered classification without conflating the tw
 
 ## References
 
-* S. K. Lando, A. K. Zvonkin, *Graphs on Surfaces and Their Applications*, Encyclopaedia of
+* S. K. Lando, A. K. Zvonkin, _Graphs on Surfaces and Their Applications_, Encyclopaedia of
   Mathematical Sciences 141, Springer 2004, §1.5.
-* M. Musty, S. Schiavone, J. Sijsling, J. Voight, *A database of Belyi maps*, Algorithm 2.3.1,
+* M. Musty, S. Schiavone, J. Sijsling, J. Voight, _A database of Belyi maps_, Algorithm 2.3.1,
   for tabulation up to branch-point permutation.
 -/
 
@@ -68,12 +70,12 @@ def degreeFourCycleData : Finset (Multiset ℕ × Multiset ℕ × Multiset ℕ) 
     ({4}, {3, 1}, {2, 1, 1}), ({4}, {3, 1}, {4}),
     ({4}, {4}, {1, 1, 1, 1}), ({4}, {4}, {2, 2}), ({4}, {4}, {3, 1})}
 
-/-- One permutation of `Fin 4` of each cycle type. -/
+/-- One permutation of {lean}`Fin 4` of each cycle type. -/
 private def degreeFourCycleTypeReps : List (Perm (Fin 4)) :=
   [1, c[0, 1], c[0, 1] * c[2, 3], c[0, 1, 2], c[0, 1, 2, 3]]
 
 /-- One connected degree-four triple from each isomorphism class, in the order of
-`degreeFourCycleData`, each with first component in `degreeFourCycleTypeReps`. -/
+{name}`degreeFourCycleData`, each with first component in {name}`degreeFourCycleTypeReps`. -/
 private def degreeFourClassReps : List (PermutationTriple 4) :=
   [ofTwo 1 c[0, 1, 2, 3],
     ofTwo c[0, 1] (c[0, 2] * c[1, 3]), ofTwo c[0, 1] c[0, 2, 3],
@@ -137,15 +139,15 @@ theorem image_cycleData_four :
     exact ⟨⟨r, isConnected_of_mem_degreeFourClassReps r hr⟩, rfl⟩
 
 /-- The ordered full cycle data of every connected degree-four triple appear in the table
-`degreeFourCycleData`. -/
+{name}`degreeFourCycleData`. -/
 @[simp]
 theorem cycleData_mem_degreeFourCycleData (t : ConnectedTriple 4) :
     t.val.cycleData ∈ degreeFourCycleData := by
   rw [← image_cycleData_four]
   exact Finset.mem_image_of_mem _ (Finset.mem_univ t)
 
-/-- In the degree-four table, the cycle data whose first two partitions are both `[4]` have third
-partition `[1, 1, 1, 1]`, `[2, 2]` or `[3, 1]`. -/
+/-- In the degree-four table, the cycle data whose first two partitions are both $`[4]` have third
+partition $`[1, 1, 1, 1]`, $`[2, 2]` or $`[3, 1]`. -/
 theorem four_four_mem_degreeFourCycleData_iff {m : Multiset ℕ} :
     ({4}, {4}, m) ∈ degreeFourCycleData ↔ m = {1, 1, 1, 1} ∨ m = {2, 2} ∨ m = {3, 1} := by
   simp [degreeFourCycleData]
@@ -271,8 +273,8 @@ theorem genus_eq_ite_of_degree_four (t : ConnectedTriple 4) :
   split_ifs <;> norm_num
 
 /-- The exact geometry type of a connected degree-four triple, read from its ordered full cycle
-data. The three permutations of `([3,1], [4], [4])` are hyperbolic; the three permutations of
-`([2,2], [4], [4])` and `([3,1], [3,1], [3,1])` are Euclidean; all others are spherical. -/
+data. The three permutations of $`([3,1], [4], [4])` are hyperbolic; the three permutations of
+$`([2,2], [4], [4])` and $`([3,1], [3,1], [3,1])` are Euclidean; all others are spherical. -/
 theorem geometryType_eq_ite_of_degree_four (t : ConnectedTriple 4) :
     t.val.geometryType =
       if t.val.cycleData ∈
@@ -322,7 +324,7 @@ theorem eulerChar_eq_ite_of_degree_le_three {n : ℕ} (hn : n ≤ 3)
     rcases hd with hd | hd | hd | hd | hd | hd | hd <;> norm_num [hd] <;> decide
 
 /-- The unique positive-genus class through degree three is the class with full cycle
-partition `[3]` at all three branch points, and it has genus one. -/
+partition $`[3]` at all three branch points, and it has genus one. -/
 theorem genus_eq_ite_of_degree_le_three {n : ℕ} (hn : n ≤ 3)
     (t : ConnectedTriple n) :
     t.val.genus = if t.val.cycleData = ({3}, {3}, {3}) then 1 else 0 := by

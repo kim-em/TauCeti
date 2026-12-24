@@ -7,17 +7,20 @@ module
 
 public import TauCeti.Combinatorics.PermutationTriple.LMFDB.BelyiRecord.Basic
 public import TauCeti.Combinatorics.PermutationTriple.LMFDB.PassportRecord.Label
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Certifying the label of a Belyi-map record
 
 A map label is a passport label, a hyphen, and an identifier of the Galois orbit
-(`TauCeti.PermutationTriple.LMFDB.parseMapLabel_eq_some_iff_append`). The validity predicate
-`TauCeti.PermutationTriple.LMFDB.BelyiRecord.IsValidFor` leaves both stored labels of a map row
-unconstrained. `TauCeti.PermutationTriple.LMFDB.BelyiRecord.HasValidLabel` is the additional
-finite certificate: the stored map label is the stored passport label followed by an orbit
-identifier, it parses, and its partitions are the stored partitions. The parser is indexed by the
-degree, which validity identifies with the stored degree.
+({name}`TauCeti.PermutationTriple.LMFDB.parseMapLabel_eq_some_iff_append`). The validity predicate
+{name}`TauCeti.PermutationTriple.LMFDB.BelyiRecord.IsValidFor` leaves both stored labels of a map
+row unconstrained. {forward}`TauCeti.PermutationTriple.LMFDB.BelyiRecord.HasValidLabel` is the
+additional finite certificate: the stored map label is the stored passport label followed by an
+orbit identifier, it parses, and its partitions are the stored partitions. The parser is indexed by
+the degree, which validity identifies with the stored degree.
 
 For a valid row, the certificate makes the partitions of the label those of the row's passport.
 A map row stores no transitive-group number, so the group component of its label is the one
@@ -32,25 +35,25 @@ passport in an order chosen by the database, and no mathematical meaning is assi
 
 ## Main definitions
 
-* `TauCeti.PermutationTriple.LMFDB.BelyiRecord.HasValidLabel`: the stored map label extends the
-  stored passport label, parses, and agrees with the stored partitions.
+* {forward}`TauCeti.PermutationTriple.LMFDB.BelyiRecord.HasValidLabel`: the stored map label extends
+  the stored passport label, parses, and agrees with the stored partitions.
 
 ## Main results
 
-* `TauCeti.PermutationTriple.LMFDB.BelyiRecord.HasValidLabel.parsePassportLabel_plabel`: the
-  passport component of a certified map label is the stored passport label.
-* `TauCeti.PermutationTriple.LMFDB.BelyiRecord.IsValidFor.hasLabel_iff_transitiveGroupLabel`
-  and `TauCeti.PermutationTriple.LMFDB.BelyiRecord.IsValidFor.hasLabel_iff_closure`: for a valid
-  row, only the group component of a certified label remains to be checked, against the reference
-  group of the passport or against the stored permutations.
-* `TauCeti.PermutationTriple.LMFDB.BelyiRecord.HasValidLabel.hasLabel_iff_hasPassport`: a map label
-  sharing its passport label with a certified valid passport row labels exactly the passports of
-  that row.
+* {forward}`TauCeti.PermutationTriple.LMFDB.BelyiRecord.HasValidLabel.parsePassportLabel_plabel`:
+  the passport component of a certified map label is the stored passport label.
+* {forward}`TauCeti.PermutationTriple.LMFDB.BelyiRecord.IsValidFor.hasLabel_iff_transitiveGroupLabel`
+  and {forward}`TauCeti.PermutationTriple.LMFDB.BelyiRecord.IsValidFor.hasLabel_iff_closure`: for a
+  valid row, only the group component of a certified label remains to be checked, against the
+  reference group of the passport or against the stored permutations.
+* {forward}`TauCeti.PermutationTriple.LMFDB.BelyiRecord.HasValidLabel.hasLabel_iff_hasPassport`: a
+  map label sharing its passport label with a certified valid passport row labels exactly the
+  passports of that row.
 
 ## References
 
-* LMFDB, *Belyi map labels*, https://www.lmfdb.org/knowledge/show/belyi.label.
-* M. Musty, S. Schiavone, J. Sijsling, J. Voight, *A database of Belyi maps*, §2.
+* LMFDB, _Belyi map labels_, https://www.lmfdb.org/knowledge/show/belyi.label.
+* M. Musty, S. Schiavone, J. Sijsling, J. Voight, _A database of Belyi maps_, §2.
 -/
 
 public section
@@ -61,7 +64,7 @@ variable {n : ℕ} {r : BelyiRecord n} {L : PassportLabel n} {orbit : String}
 
 /-- The stored map label is the stored passport label followed by a hyphen and an orbit
 identifier, it parses, and its partitions are the stored partitions. This is separate from
-`IsValidFor`, which does not constrain the label strings. -/
+{name}`IsValidFor`, which does not constrain the label strings. -/
 def HasValidLabel (r : BelyiRecord n) : Prop :=
   ∃ L : PassportLabel n, ∃ orbit : String, parseMapLabel n r.label = some (L, orbit) ∧
     r.label = r.plabel ++ "-" ++ orbit ∧ (L.lam0, L.lam1, L.laminf) = r.lambdas

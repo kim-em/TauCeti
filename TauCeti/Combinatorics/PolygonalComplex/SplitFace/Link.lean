@@ -8,39 +8,47 @@ module
 public import TauCeti.Combinatorics.PolygonalComplex.Examples
 public import TauCeti.Combinatorics.PolygonalComplex.SplitFace.Basic
 import Mathlib.Data.Set.Finite.Range
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Splitting a face of a polygonal surface model
 
-Splitting a face of a polygonal complex along a new side (`PolygonalComplex.splitFace`) does not
-change the surface. The link of a vertex in the split complex is its link in the original complex
-with the link edges of the two cut corners subdivided at the new germs: the corner `p` of the
-split face, with germs `aₚ₋₁⁻¹` and `aₚ`, becomes the two corners `aₚ₋₁⁻¹, d` and `d, aₚ`, and the
-corner `0`, with germs `aₙ₋₁⁻¹` and `a₀`, becomes the two corners `aₙ₋₁⁻¹, d⁻¹` and `d⁻¹, a₀`. For
-`p = 0` the single cut corner becomes the three corners `aₙ₋₁⁻¹, d⁻¹` and `d⁻¹, d` and `d, a₀`.
-Every other corner is unchanged. The link therefore stays connected, the old germs keep their
-degrees and the new germs have degree two, so a circle stays a circle and an interval stays an
-interval (`PolygonalComplex.HasSurfaceLink.splitFace`).
+Splitting a face of a polygonal complex along a new side
+({name (full := TauCeti.PolygonalComplex.splitFace)}`PolygonalComplex.splitFace`) does not change
+the surface. The link of a vertex in the split complex is its link in the original complex with the
+link edges of the two cut corners subdivided at the new germs: the corner $`p` of the split face,
+with germs $`a_{p-1}^{-1}` and $`a_p`, becomes the two corners $`a_{p-1}^{-1}, d` and $`d, a_p`, and
+the corner $`0`, with germs $`a_{n-1}^{-1}` and $`a_0`, becomes the two corners
+$`a_{n-1}^{-1}, d^{-1}` and $`d^{-1}, a_0`. For $`p = 0` the single cut corner becomes the three
+corners $`a_{n-1}^{-1}, d^{-1}` and $`d^{-1}, d` and $`d, a_0`. Every other corner is unchanged. The
+link therefore stays connected, the old germs keep their degrees and the new germs have degree two,
+so a circle stays a circle and an interval stays an interval
+({forward (full := TauCeti.PolygonalComplex.HasSurfaceLink.splitFace)}`PolygonalComplex.HasSurfaceLink.splitFace`).
 
-A surface model therefore stays a surface model (`SurfaceModel.splitFace`), with the same Euler
-characteristic, the same orientability and the same boundary darts: the new side is interior.
-For the disc, the split model has the two darts of the original edge as its boundary darts.
+A surface model therefore stays a surface model
+({forward (full := TauCeti.SurfaceModel.splitFace)}`SurfaceModel.splitFace`), with the same Euler
+characteristic, the same orientability and the same boundary darts: the new side is interior. For
+the disc, the split model has the two darts of the original edge as its boundary darts.
 
 ## Main definitions
 
-* `TauCeti.SurfaceModel.splitFace`: the surface model obtained by splitting a face.
+* {forward}`TauCeti.SurfaceModel.splitFace`: the surface model obtained by splitting a face.
 
 ## Main results
 
-* `TauCeti.PolygonalComplex.HasSurfaceLink.splitFace`: a surface link stays a surface link.
-* `TauCeti.SurfaceModel.eulerChar_splitFace`, `TauCeti.SurfaceModel.isOrientable_splitFace_iff`:
-  the Euler characteristic and orientability are unchanged.
-* `TauCeti.SurfaceModel.boundaryDarts_splitFace`: the boundary darts are unchanged.
-* `TauCeti.SurfaceModel.boundaryDarts_disc_splitFace`: a split disc keeps its boundary edge.
+* {forward}`TauCeti.PolygonalComplex.HasSurfaceLink.splitFace`: a surface link stays a surface link.
+* {forward}`TauCeti.SurfaceModel.eulerChar_splitFace`,
+  {forward}`TauCeti.SurfaceModel.isOrientable_splitFace_iff`: the Euler characteristic and
+  orientability are unchanged.
+* {forward}`TauCeti.SurfaceModel.boundaryDarts_splitFace`: the boundary darts are unchanged.
+* {forward}`TauCeti.SurfaceModel.boundaryDarts_disc_splitFace`: a split disc keeps its boundary
+  edge.
 
 ## References
 
-* J. Gallier, D. Xu, *A Guide to the Classification Theorem for Compact Surfaces*, Springer, 2013,
+* J. Gallier, D. Xu, _A Guide to the Classification Theorem for Compact Surfaces_, Springer, 2013,
   Chapter 6, Definition 6.3, operation (P2).
 -/
 
@@ -121,8 +129,8 @@ private theorem exists_corner_splitFace_self (k : Fin (C.sides f)) (hk0 : (k : �
       exact congrArg (fun j => (Sum.inl (C.outgoing ⟨f, j⟩) : C.graph.E ⊕ Bool))
         (Fin.ext (by dsimp only; omega))
 
-/-- A corner of `C` other than the two corners cut by the new edge is a corner of
-`C.splitFace f p` with the same two sides. -/
+/-- A corner of {lean}`C` other than the two corners cut by the new edge is a corner of
+{lean}`C.splitFace f p` with the same two sides. -/
 private theorem exists_corner_splitFace (g : C.Face) (k : Fin (C.sides g))
     (h0 : g = f → (k : ℕ) ≠ 0) (hp : g = f → (k : ℕ) ≠ p) :
     ∃ c : (C.splitFace f p).Corner, (C.splitFace f p).outgoing c = .inl (C.outgoing ⟨g, k⟩) ∧
@@ -141,8 +149,8 @@ private theorem exists_corner_splitFace (g : C.Face) (k : Fin (C.sides g))
 
 variable {C f p}
 
-/-- In the link of `C.splitFace f p`, the two germs of the corner `0` of the split face are joined
-through the new germs. -/
+/-- In the link of {lean}`C.splitFace f p`, the two germs of the corner $`0` of the split face are
+joined through the new germs. -/
 private theorem nonempty_vertexLink_path_splitFace_zero {v : C.graph.V}
     {a b : ((C.splitFace f p).vertexLink v).V}
     (ha : a.val = .inl (C.outgoing ⟨f, ⟨0, C.sides_pos f⟩⟩))
@@ -176,8 +184,8 @@ private theorem nonempty_vertexLink_path_splitFace_zero {v : C.graph.V}
       (congrArg (C.splitFace f p).graph.rev (incoming_splitFace_inr_true_zero C f p).symm)
     exact ⟨P.comp Q⟩
 
-/-- In the link of `C.splitFace f p`, the two germs of the corner `p` of the split face are joined
-through the new germ, when `p` is not the corner `0`. -/
+/-- In the link of {lean}`C.splitFace f p`, the two germs of the corner {lean}`p` of the split face
+are joined through the new germ, when {lean}`p` is not the corner $`0`. -/
 private theorem nonempty_vertexLink_path_splitFace_cut (hp : (p : ℕ) ≠ 0) {v : C.graph.V}
     {a b : ((C.splitFace f p).vertexLink v).V} (ha : a.val = .inl (C.outgoing ⟨f, p⟩))
     (hb : b.val = .inl (C.graph.rev (C.incoming ⟨f, p⟩))) :
@@ -197,8 +205,9 @@ private theorem nonempty_vertexLink_path_splitFace_cut (hp : (p : ℕ) ≠ 0) {v
       (incoming_splitFace_true_last_of_ne_zero C f p hp).symm))
   exact ⟨P.comp Q⟩
 
-/-- In the link of `C.splitFace f p`, the two germs of a corner of `C` are joined by a path: the
-corner itself if it is not cut, and otherwise the path through the new germs subdividing it. -/
+/-- In the link of {lean}`C.splitFace f p`, the two germs of a corner of {lean}`C` are joined by a
+path: the corner itself if it is not cut, and otherwise the path through the new germs subdividing
+it. -/
 private theorem nonempty_vertexLink_path_splitFace {v : C.graph.V} (c₀ : C.Corner)
     {a b : ((C.splitFace f p).vertexLink v).V} (ha : a.val = .inl (C.outgoing c₀))
     (hb : b.val = .inl (C.graph.rev (C.incoming c₀))) :
@@ -217,8 +226,8 @@ private theorem nonempty_vertexLink_path_splitFace {v : C.graph.V} (c₀ : C.Cor
   exact (C.splitFace f p).nonempty_vertexLink_path_of_corner c (ha.trans hout.symm)
     (hb.trans (congrArg (C.splitFace f p).graph.rev hin.symm))
 
-/-- A path in the link of a vertex of `C` gives a path between the same germs in the link of
-`C.splitFace f p`. -/
+/-- A path in the link of a vertex of {lean}`C` gives a path between the same germs in the link of
+{lean}`C.splitFace f p`. -/
 private theorem nonempty_vertexLink_path_splitFace_of_path {v : C.graph.V}
     {a b : (C.vertexLink v).V} (P : (C.vertexLink v).Path a b) :
     Nonempty (((C.splitFace f p).vertexLink v).Path ⟨.inl a.val, a.property⟩
@@ -226,8 +235,9 @@ private theorem nonempty_vertexLink_path_splitFace_of_path {v : C.graph.V}
   nonempty_vertexLink_path_of_path Sum.inl (fun _ he => he)
     (fun c _ => nonempty_vertexLink_path_splitFace c) P rfl rfl
 
-/-- If the link of a vertex of `C` is preconnected, every germ of `C.splitFace f p` at that vertex
-is joined to any old germ: the new germs are joined to the germs of the corners they subdivide. -/
+/-- If the link of a vertex of {lean}`C` is preconnected, every germ of {lean}`C.splitFace f p` at
+that vertex is joined to any old germ: the new germs are joined to the germs of the corners they
+subdivide. -/
 private theorem nonempty_vertexLink_path_splitFace_of_preconnected {v : C.graph.V}
     (h : (C.vertexLink v).Preconnected) (a : (C.vertexLink v).V)
     (b : ((C.splitFace f p).vertexLink v).V) :
@@ -257,8 +267,9 @@ private theorem nonempty_vertexLink_path_splitFace_of_preconnected {v : C.graph.
     exact ⟨Q.comp R⟩
 
 variable (f p) in
-/-- A vertex with finitely many corners in `C` has finitely many corners in `C.splitFace f p`:
-they come from its corners in `C` and the two occurrences of the new edge. -/
+/-- A vertex with finitely many corners in {lean}`C` has finitely many corners in
+{lean}`C.splitFace f p`: they come from its corners in {lean}`C` and the two occurrences of the new
+edge. -/
 instance {v : C.graph.V} [Finite (C.vertexLink v).E] :
     Finite ((C.splitFace f p).vertexLink v).E := by
   have : Finite {c : C.Corner // C.cornerVertex c = v} :=
@@ -276,8 +287,8 @@ instance {v : C.graph.V} [Finite (C.vertexLink v).E] :
   exact inferInstanceAs (Finite ({c : (C.splitFace f p).Corner // _} × Bool))
 
 variable (f p) in
-/-- Splitting a face keeps the surface links: the link of a vertex in `C.splitFace f p` is its
-link in `C` with the edges of the cut corners subdivided at the new germs, which have degree
+/-- Splitting a face keeps the surface links: the link of a vertex in {lean}`C.splitFace f p` is its
+link in {lean}`C` with the edges of the cut corners subdivided at the new germs, which have degree
 two. -/
 theorem HasSurfaceLink.splitFace {v : C.graph.V} (h : C.HasSurfaceLink v) :
     (C.splitFace f p).HasSurfaceLink v := by
@@ -306,9 +317,9 @@ namespace SurfaceModel
 
 variable (S : SurfaceModel.{u, v, w}) (f : S.Face) (p : Fin (S.sides f))
 
-/-- The surface model obtained by splitting the face `f` of a surface model at its corner `p`,
-along a new edge from the corner `p` to the corner `0`. It is reducible, so that its underlying
-complex is seen to be `S.toPolygonalComplex.splitFace f p`. -/
+/-- The surface model obtained by splitting the face {lean}`f` of a surface model at its corner
+{lean}`p`, along a new edge from the corner {lean}`p` to the corner $`0`. It is reducible, so that
+its underlying complex is seen to be {lean}`S.toPolygonalComplex.splitFace f p`. -/
 abbrev splitFace : SurfaceModel.{u, v, w} where
   toPolygonalComplex := S.toPolygonalComplex.splitFace f p
   connected := S.connected.addEdge _ _
@@ -351,7 +362,7 @@ theorem boundaryDarts_disc_splitFace (f : disc.Face) (p : Fin (disc.sides f)) :
     (disc.splitFace f p).boundaryDarts = Set.range Sum.inl := by
   rw [boundaryDarts_splitFace, boundaryDarts_disc, Set.image_univ]
 
-/-- A split disc has Euler characteristic `1`. -/
+/-- A split disc has Euler characteristic $`1`. -/
 theorem eulerChar_disc_splitFace (f : disc.Face) (p : Fin (disc.sides f)) :
     (disc.splitFace f p).eulerChar = 1 :=
   (disc.eulerChar_splitFace f p).trans eulerChar_disc

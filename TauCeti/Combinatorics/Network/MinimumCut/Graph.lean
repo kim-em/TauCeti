@@ -8,6 +8,9 @@ module
 public import TauCeti.Combinatorics.Graph.Connectivity.Menger.CutValue
 public import TauCeti.Combinatorics.Network.MinimumCut.GomoryHu
 import TauCeti.Combinatorics.SimpleGraph.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cut trees for weighted multigraphs
@@ -23,18 +26,19 @@ tree joining vertices from different components.
 
 ## Main results
 
-* `TauCeti.TerminalCut.exists_isCutTree_pairCutCapacity`: pair capacities admit cut trees.
-* `Graph.exists_isCutTree_edgeCutCapacity`: finite weighted multigraphs admit cut trees.
-* `Graph.exists_isUnitCutTree`: finite multigraphs admit unit-capacity cut trees.
-* `IsFlowEquivalentTree.reachable_deleteEdges_iff_isEdgeReachable`: threshold components of a
-  unit flow-equivalent tree are the local edge-connectivity classes of the multigraph.
-* `IsFlowEquivalentTree.exists_edge_edgeConnectivity_eq_weight`: the global edge connectivity is
-  the minimum tree-edge weight.
+* {forward}`TauCeti.TerminalCut.exists_isCutTree_pairCutCapacity`: pair capacities admit cut trees.
+* {forward}`Graph.exists_isCutTree_edgeCutCapacity`: finite weighted multigraphs admit cut trees.
+* {forward}`Graph.exists_isUnitCutTree`: finite multigraphs admit unit-capacity cut trees.
+* {forward (full := TauCeti.TerminalCut.IsFlowEquivalentTree.reachable_deleteEdges_iff_isEdgeReachable)}`IsFlowEquivalentTree.reachable_deleteEdges_iff_isEdgeReachable`:
+  threshold components of a unit flow-equivalent tree are the local edge-connectivity classes of the
+  multigraph.
+* {forward (full := TauCeti.TerminalCut.IsFlowEquivalentTree.exists_edge_edgeConnectivity_eq_weight)}`IsFlowEquivalentTree.exists_edge_edgeConnectivity_eq_weight`:
+  the global edge connectivity is the minimum tree-edge weight.
 
 ## References
 
-* R. E. Gomory and T. C. Hu, *Multi-terminal network flows*, J. SIAM 9 (1961), 551--570.
-* D. Gusfield, *Very Simple Methods for All Pairs Network Flow Analysis*, SIAM J. Comput. 19
+* R. E. Gomory and T. C. Hu, _Multi-terminal network flows_, J. SIAM 9 (1961), 551--570.
+* D. Gusfield, _Very Simple Methods for All Pairs Network Flow Analysis_, SIAM J. Comput. 19
   (1990), 143--155.
 -/
 
@@ -98,8 +102,8 @@ theorem exists_weight_eq_edgeReachability
   refine ⟨e, he, ?_⟩
   rw [G.edgeReachability_eq_pairMinimumValue hst, ← hwe]
 
-/-- Deleting the tree edges of weight below `k` leaves two actual vertices connected exactly when
-they are natively `k`-edge-reachable. -/
+/-- Deleting the tree edges of weight below {lean}`k` leaves two actual vertices connected exactly
+when they are natively {lean}`k`-edge-reachable. -/
 theorem reachable_deleteEdges_iff_isEdgeReachable
     (hT : IsFlowEquivalentTree (G.edgeCutCapacity fun _ ↦ (1 : ℕ)) T w) (k : ℕ) {s t : V(G)} :
     (T.deleteEdges {e | w e < k}).Reachable s t ↔
@@ -158,8 +162,8 @@ end TauCeti.TerminalCut.IsFlowEquivalentTree
 /-!
 ## A disconnected weighted graph
 
-The graph below has one edge joining `0` and `1`, while `2` is isolated. Every unit-capacity cut
-tree therefore has a zero-weight edge on the tree path from `2` to `0`.
+The graph below has one edge joining $`0` and $`1`, while $`2` is isolated. Every unit-capacity cut
+tree therefore has a zero-weight edge on the tree path from $`2` to $`0`.
 -/
 
 namespace TauCeti.TerminalCut

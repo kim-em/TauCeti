@@ -9,17 +9,19 @@ public import TauCeti.Combinatorics.SetFamily.FractionalCover
 import Mathlib.Data.Set.Finite.Lemmas
 import Mathlib.Order.Preorder.Finite
 
+set_option doc.verso true
+
 /-!
 # Tight covers from element prices
 
 A nonnegative pricing is feasible if the sum of the prices in each set is at most its cost.
 A set is tight when this bound is an equality. For nonnegative costs there is a feasible
 pricing whose tight sets cover every element in the family. If every element belongs to at
-most `f` sets, the resulting cover costs at most `f` times the cost of any fractional cover.
+most $`f` sets, the resulting cover costs at most $`f` times the cost of any fractional cover.
 
 ## References
 
-* D. P. Williamson and D. B. Shmoys, *The Design of Approximation Algorithms*, §1.5,
+* D. P. Williamson and D. B. Shmoys, _The Design of Approximation Algorithms_, §1.5,
   Theorem 1.9, p. 24 (the pricing method of Bar-Yehuda and Even).
 -/
 
@@ -78,8 +80,8 @@ theorem exists_pricing_tight_cover [Finite ι] (hc : ∀ i, 0 ≤ c i) :
   have hback : tight z ⊆ tight y := hmax hzmem hsub
   exact hnone ⟨i, hei, hback hti⟩
 
-/-- If set costs are nonnegative and each element belongs to at most `f` sets, there is a
-cover whose cost is at most `f` times the cost of every fractional cover. Taking the indicator
+/-- If set costs are nonnegative and each element belongs to at most {lean}`f` sets, there is a
+cover whose cost is at most {lean}`f` times the cost of every fractional cover. Taking the indicator
 of an ordinary cover gives the same comparison with its cost. -/
 theorem exists_cover_finsum_cost_le_mul [Fintype ι] [DecidableEq α] (hc : ∀ i, 0 ≤ c i)
     {f : ℕ} (hf : ∀ e, #{i | e ∈ S i} ≤ f) :

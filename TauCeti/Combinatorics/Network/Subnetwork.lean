@@ -12,6 +12,9 @@ public import Mathlib.Data.Set.Lattice.Bounded
 public import TauCeti.Combinatorics.Network.Basic
 public import TauCeti.Combinatorics.Network.Walk
 public import TauCeti.Combinatorics.Quiver.Reachable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Subnetworks
@@ -74,11 +77,12 @@ instance [Finite V] [∀ v w, Finite (N.Hom v w)] : Finite N.Subnetwork :=
 abbrev Hom (S : N.Subnetwork) (x y : ↥S.vertexSet) :=
   {e : N.Hom x.val y.val // (⟨x.val, y.val, e⟩ : Σ x y, N.Hom x y) ∈ S.arrowSet}
 
-/-! ### Reachability -/
+/-! ## Reachability -/
 
-/-- Ambient vertices `y` are reachable from `x` inside a subnetwork when a directed walk avoiding
-the complement of its selected arrows joins them. The endpoints need not be selected for this
-definition; `isStronglyConnected_iff` below restricts them to the subnetwork's vertex set. -/
+/-- Ambient vertices {lean}`y` are reachable from {lean}`x` inside a subnetwork when a directed walk
+avoiding the complement of its selected arrows joins them. The endpoints need not be selected for
+this definition; {forward}`isStronglyConnected_iff` below restricts them to the subnetwork's vertex
+set. -/
 abbrev Reachable (S : N.Subnetwork) (x y : V) : Prop :=
   ReachableWithout S.arrowSetᶜ x y
 
@@ -193,7 +197,8 @@ theorem Reachable.mono {S T : N.Subnetwork} (hST : S ≤ T) {x y : V}
 
 /-- Inclusion of the vertex type of a smaller subnetwork into that of a larger one.
 
-This definition is exposed because its values index the codomain of `arrowEmbeddingOfLE`. -/
+This definition is exposed because its values index the codomain of {forward}`arrowEmbeddingOfLE`.
+-/
 @[expose]
 def vertexEmbeddingOfLE {S T : N.Subnetwork} (h : S ≤ T) : ↥S.vertexSet ↪ ↥T.vertexSet where
   toFun x := ⟨x.val, h.1 x.property⟩
@@ -376,7 +381,8 @@ theorem mem_arrowSet_induced {W : Set V} {a : Σ x y, N.Hom x y} :
     a ∈ (N.inducedSubnetwork W).arrowSet ↔ a.1 ∈ W ∧ a.2.1 ∈ W :=
   Iff.rfl
 
-/-- A subnetwork lies in the subnetwork induced by `W` exactly when its vertices lie in `W`. -/
+/-- A subnetwork lies in the subnetwork induced by {lean}`W` exactly when its vertices lie in
+{lean}`W`. -/
 @[simp]
 theorem le_induced_iff {S : N.Subnetwork} {W : Set V} :
     S ≤ N.inducedSubnetwork W ↔ S.vertexSet ⊆ W := by
@@ -387,7 +393,7 @@ theorem le_induced_iff {S : N.Subnetwork} {W : Set V} :
     intro a ha
     exact ⟨h (S.source_mem a ha), h (S.target_mem a ha)⟩
 
-/-- The singleton subnetwork at `x`, with no arrows (including no ambient loops). -/
+/-- The singleton subnetwork at {lean}`x`, with no arrows (including no ambient loops). -/
 def _root_.TauCeti.Network.singletonSubnetwork (N : Network K V) (x : V) : N.Subnetwork where
   vertexSet := {x}
   arrowSet := ∅
@@ -410,7 +416,7 @@ theorem isStronglyConnected_singleton (x : V) :
   subst a b
   exact .refl _ _
 
-/-- Restrict a subnetwork to vertices belonging to `W`, deleting every arrow incident to a
+/-- Restrict a subnetwork to vertices belonging to {lean}`W`, deleting every arrow incident to a
 discarded vertex. -/
 def restrictVertices (S : N.Subnetwork) (W : Set V) : N.Subnetwork where
   vertexSet := S.vertexSet ∩ W
@@ -450,7 +456,7 @@ theorem mem_arrowSet_deleteVerts {S : N.Subnetwork} {X : Set V}
       a ∈ S.arrowSet ∧ a.1 ∉ X ∧ a.2.1 ∉ X := by
   simp [deleteVerts]
 
-/-- Restrict a subnetwork to arrows belonging to `A`, without discarding isolated vertices. -/
+/-- Restrict a subnetwork to arrows belonging to {lean}`A`, without discarding isolated vertices. -/
 def restrictArrows (S : N.Subnetwork) (A : Set (Σ x y, N.Hom x y)) : N.Subnetwork where
   vertexSet := S.vertexSet
   arrowSet := S.arrowSet ∩ A
@@ -605,8 +611,8 @@ theorem toSubnetwork_comp_right_le {s t x : V} (p : ArrowWalk N.Hom s t)
   rw [toSubnetwork_comp]
   exact le_sup_right
 
-/-- The subnetwork traced by a walk lies in `S` precisely when its start vertex and every traversed
-arrow belong to `S`. -/
+/-- The subnetwork traced by a walk lies in {lean}`S` precisely when its start vertex and every
+traversed arrow belong to {lean}`S`. -/
 theorem toSubnetwork_le_iff {s t : V} {p : ArrowWalk N.Hom s t} {S : N.Subnetwork} :
     p.toSubnetwork ≤ S ↔ s ∈ S.vertexSet ∧ ∀ a ∈ p.arrows, a ∈ S.arrowSet := by
   rw [Network.Subnetwork.le_def, toSubnetwork_vertexSet, toSubnetwork_arrowSet]
@@ -735,8 +741,8 @@ private def restrictPathAux (S : N.Subnetwork) {s : V} (hs : s ∈ S.vertexSet) 
     (restrictPathAux S hs p (S.source_mem _ he) fun a ha ↦ h a (by simp [ha])).cons ⟨e, he⟩
 
 /-- Restrict an ambient walk to a subnetwork when its endpoints and traversed arrows are
-selected. The endpoint hypotheses are carried by the subtype endpoints `x` and `y`; the
-hypothesis on arrows is the arrow half of `p.toSubnetwork ≤ S`. -/
+selected. The endpoint hypotheses are carried by the subtype endpoints {lean}`x` and {lean}`y`; the
+hypothesis on arrows is the arrow half of {lean}`p.toSubnetwork ≤ S`. -/
 def restrictPath (S : N.Subnetwork) {x y : ↥S.vertexSet}
     (p : ArrowWalk N.Hom x.val y.val) (h : p.toSubnetwork.arrowSet ⊆ S.arrowSet) :
     ArrowWalk S.Hom x y :=

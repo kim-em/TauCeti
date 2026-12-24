@@ -12,41 +12,52 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import Mathlib.Topology.Order.IntermediateValue
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.Bounds
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.HalfAngle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Goemans–Williamson constant
 
-The Goemans–Williamson constant `gwConstant` is the infimum of `(2 / π) · θ / (1 - cos θ)` over
-`0 < θ ≤ π`. Rounding a solution of the semidefinite relaxation of Max-Cut by a random hyperplane
-separates two unit vectors at angle `θ` with probability `θ / π`, while the relaxation counts
-their pair with weight `(1 - cos θ) / 2`. The constant `gwConstant` is the worst ratio of the two,
-and it is the factor in Goemans and Williamson's bound for the expected weight of the rounded cut
-in terms of the value of the relaxation.
+The Goemans–Williamson constant {forward (full := TauCeti.gwConstant)}`gwConstant` is the infimum of
+$`(2 / \pi) \cdot \theta / (1 - \cos \theta)` over $`0 < \theta \le \pi`. Rounding a solution of the
+semidefinite relaxation of Max-Cut by a random hyperplane separates two unit vectors at angle
+$`\theta` with probability $`\theta / \pi`, while the relaxation counts their pair with weight
+$`(1 - \cos \theta) / 2`. The constant {forward (full := TauCeti.gwConstant)}`gwConstant` is the
+worst ratio of the two, and it is the factor in Goemans and Williamson's bound for the expected
+weight of the rounded cut in terms of the value of the relaxation.
 
-The derivative of `θ / (1 - cos θ)` has the sign of `1 - cos θ - θ sin θ`, whose derivative is
-`-θ cos θ`. That numerator is negative on `(0, π / 2]`, increasing on `[π / 2, π]` and positive
-at `π`, so it vanishes at exactly one point `gwAngle` of `(0, π]`, which lies in `(π / 2, π)`;
-there `1 - cos θ - θ sin θ = 2 sin (θ / 2) (sin (θ / 2) - θ cos (θ / 2))`, so `gwAngle` is the
-solution of `tan (θ / 2) = θ`. The ratio decreases before `gwAngle` and increases after it.
+The derivative of $`\theta / (1 - \cos \theta)` has the sign of
+$`1 - \cos \theta - \theta \sin \theta`, whose derivative is $`-\theta \cos \theta`. That numerator
+is negative on $`(0, \pi / 2]`, increasing on $`[\pi / 2, \pi]` and positive at $`\pi`, so it
+vanishes at exactly one point {forward (full := TauCeti.gwAngle)}`gwAngle` of $`(0, \pi]`, which
+lies in $`(\pi / 2, \pi)`; there
+$`1 - \cos \theta - \theta \sin \theta = 2 \sin (\theta / 2) (\sin (\theta / 2) - \theta \cos (\theta / 2))`,
+so {forward (full := TauCeti.gwAngle)}`gwAngle` is the solution of $`\tan (\theta / 2) = \theta`.
+The ratio decreases before {forward (full := TauCeti.gwAngle)}`gwAngle` and increases after it.
 
 ## Main declarations
 
-* `TauCeti.gwConstant`, `TauCeti.gwAngle`: the constant and the angle `θ₀ = 2.33112…` at which
-  it is attained.
-* `TauCeti.gwConstant_eq`, `TauCeti.gwConstant_eq_iff`: the infimum is attained at `gwAngle` and
-  nowhere else on `(0, π]`.
-* `TauCeti.tan_div_two_eq_iff_eq_gwAngle`: `gwAngle` is the only solution of `tan (θ / 2) = θ`
-  in `(0, π)`.
-* `TauCeti.gwConstant_eq_one_add_sq_div`: the closed form `gwConstant = (1 + θ₀²) / (π θ₀)`.
-* `TauCeti.gwConstant_mem_Ioo`: `0.878 < gwConstant < 0.879`.
-* `TauCeti.gwConstant_mul_le_arccos`: `gwConstant · (1 - t) / 2 ≤ arccos t / π` for `-1 ≤ t`,
-  with equality exactly at `t = 1` and `t = cos gwAngle` (`TauCeti.gwConstant_mul_eq_arccos_iff`).
+* {forward}`TauCeti.gwConstant`, {forward}`TauCeti.gwAngle`: the constant and the angle
+  $`\theta_0 = 2.33112\ldots` at which it is attained.
+* {forward}`TauCeti.gwConstant_eq`, {forward}`TauCeti.gwConstant_eq_iff`: the infimum is attained at
+  {forward (full := TauCeti.gwAngle)}`gwAngle` and nowhere else on $`(0, \pi]`.
+* {forward}`TauCeti.tan_div_two_eq_iff_eq_gwAngle`: {forward (full := TauCeti.gwAngle)}`gwAngle` is
+  the only solution of $`\tan (\theta / 2) = \theta` in $`(0, \pi)`.
+* {forward}`TauCeti.gwConstant_eq_one_add_sq_div`: the closed form
+  $`\operatorname{gwConstant} = (1 + \theta_0^2) / (\pi \theta_0)`.
+* {forward}`TauCeti.gwConstant_mem_Ioo`:
+  {forward_lean (ns := TauCeti)}`(0.878 : ℝ) < gwConstant ∧ gwConstant < 0.879`.
+* {forward}`TauCeti.gwConstant_mul_le_arccos`:
+  $`\operatorname{gwConstant} \cdot (1 - t) / 2 \le \arccos(t) / \pi` for $`-1 \le t`, with equality
+  exactly at $`t = 1` and {forward_lean (ns := TauCeti)}`t = Real.cos gwAngle`
+  ({forward}`TauCeti.gwConstant_mul_eq_arccos_iff`).
 
 ## References
 
 * M. X. Goemans and D. P. Williamson, *Improved approximation algorithms for maximum cut and
-  satisfiability problems using semidefinite programming*, J. ACM **42** (1995), 1115–1145.
-* D. P. Williamson and D. B. Shmoys, *The design of approximation algorithms*, Cambridge
+  satisfiability problems using semidefinite programming*, J. ACM *42* (1995), 1115–1145.
+* D. P. Williamson and D. B. Shmoys, _The design of approximation algorithms_, Cambridge
   University Press, 2011, Lemma 6.8.
 -/
 
@@ -56,15 +67,16 @@ open Real Set
 
 namespace TauCeti
 
-/-- The **Goemans–Williamson constant**: the infimum of `(2 / π) · θ / (1 - cos θ)` over
-`0 < θ ≤ π`. It is the ratio in the Goemans–Williamson guarantee for hyperplane rounding of the
-semidefinite relaxation of Max-Cut. -/
+/-- The *Goemans–Williamson constant*: the infimum of $`(2 / \pi) \cdot \theta / (1 - \cos \theta)`
+over $`0 < \theta \le \pi`. It is the ratio in the Goemans–Williamson guarantee for hyperplane
+rounding of the semidefinite relaxation of Max-Cut. -/
 noncomputable def gwConstant : ℝ :=
   sInf ((fun θ ↦ 2 / π * (θ / (1 - cos θ))) '' Ioc 0 π)
 
-/-! ### The sign of `1 - cos θ - θ sin θ` -/
+/-! ### The sign of $`1 - \cos \theta - \theta \sin \theta` -/
 
-/-- The numerator `1 - cos θ - θ sin θ` of the derivative of `θ / (1 - cos θ)`. -/
+/-- The numerator $`1 - \cos \theta - \theta \sin \theta` of the derivative of
+{lean}`θ / (1 - cos θ)`. -/
 private noncomputable def numer (θ : ℝ) : ℝ := 1 - cos θ - θ * sin θ
 
 private lemma hasDerivAt_numer (θ : ℝ) : HasDerivAt numer (-(θ * cos θ)) θ := by
@@ -99,12 +111,13 @@ private lemma exists_numer_eq_zero : ∃ θ ∈ Ioo (π / 2) π, numer θ = 0 :=
   have h₂ : 0 < numer π := by simp [numer]
   exact intermediate_value_Ioo (by linarith [pi_pos]) continuous_numer.continuousOn ⟨h₁, h₂⟩
 
-/-- The angle at which the Goemans–Williamson ratio `θ / (1 - cos θ)` is smallest on `(0, π]`:
-the unique solution of `tan (θ / 2) = θ` in `(0, π)`, see `TauCeti.tan_div_two_eq_iff_eq_gwAngle`.
-Numerically `gwAngle = 2.33112…`. -/
+/-- The angle at which the Goemans–Williamson ratio $`\theta / (1 - \cos \theta)` is smallest on
+$`(0, \pi]`: the unique solution of $`\tan (\theta / 2) = \theta` in $`(0, \pi)`, see
+{forward}`TauCeti.tan_div_two_eq_iff_eq_gwAngle`. Numerically
+$`\operatorname{gwAngle} = 2.33112\ldots`. -/
 noncomputable def gwAngle : ℝ := exists_numer_eq_zero.choose
 
-/-- The Goemans–Williamson angle lies in `(π / 2, π)`. -/
+/-- The Goemans–Williamson angle lies in $`(\pi / 2, \pi)`. -/
 theorem gwAngle_mem_Ioo : gwAngle ∈ Ioo (π / 2) π := exists_numer_eq_zero.choose_spec.1
 
 private lemma numer_gwAngle : numer gwAngle = 0 := exists_numer_eq_zero.choose_spec.2
@@ -130,7 +143,8 @@ private lemma numer_eq_zero_iff {θ : ℝ} (h₀ : 0 < θ) (h₁ : θ ≤ π) : 
   · exact heq
   · exact absurd h (numer_pos hgt h₁).ne'
 
-/-- On `(0, π)`, the equation `tan (θ / 2) = θ` has exactly one solution, `gwAngle`. -/
+/-- On $`(0, \pi)`, the equation {lean}`tan (θ / 2) = θ` has exactly one solution, {name}`gwAngle`.
+-/
 theorem tan_div_two_eq_iff_eq_gwAngle {θ : ℝ} (hθ : θ ∈ Ioo 0 π) :
     tan (θ / 2) = θ ↔ θ = gwAngle := by
   have hs : 0 < sin (θ / 2) :=
@@ -148,7 +162,7 @@ theorem tan_div_two_eq_iff_eq_gwAngle {θ : ℝ} (hθ : θ ∈ Ioo 0 π) :
     have := (mul_eq_zero.1 h).resolve_left (by positivity)
     linarith
 
-/-- `gwAngle` solves `tan (θ / 2) = θ`. -/
+/-- {name}`gwAngle` solves $`\tan (\theta / 2) = \theta`. -/
 theorem tan_gwAngle_div_two : tan (gwAngle / 2) = gwAngle :=
   (tan_div_two_eq_iff_eq_gwAngle ⟨gwAngle_pos, gwAngle_mem_Ioo.2⟩).2 rfl
 
@@ -202,21 +216,22 @@ private lemma isLeast_gwAngle :
   · exact le_rfl
   · exact (mul_lt_mul_of_pos_left (ratio_gwAngle_lt hθ hne) (by positivity)).le
 
-/-- The infimum defining `gwConstant` is attained at `gwAngle`. -/
+/-- The infimum defining {name}`gwConstant` is attained at {name}`gwAngle`. -/
 theorem gwConstant_eq : gwConstant = 2 / π * (gwAngle / (1 - cos gwAngle)) :=
   isLeast_gwAngle.csInf_eq
 
-/-- The Goemans–Williamson constant is the least value of `(2 / π) · θ / (1 - cos θ)` on
-`(0, π]`. -/
+/-- The Goemans–Williamson constant is the least value of
+$`(2 / \pi) \cdot \theta / (1 - \cos \theta)` on $`(0, \pi]`. -/
 theorem isLeast_gwConstant :
     IsLeast ((fun θ ↦ 2 / π * (θ / (1 - cos θ))) '' Ioc 0 π) gwConstant :=
   gwConstant_eq ▸ isLeast_gwAngle
 
-/-- `gwConstant` is a lower bound of `(2 / π) · θ / (1 - cos θ)` on `(0, π]`. -/
+/-- {name}`gwConstant` is a lower bound of $`(2 / \pi) \cdot \theta / (1 - \cos \theta)` on
+$`(0, \pi]`. -/
 theorem gwConstant_le {θ : ℝ} (hθ : θ ∈ Ioc 0 π) : gwConstant ≤ 2 / π * (θ / (1 - cos θ)) :=
   isLeast_gwConstant.2 ⟨θ, hθ, rfl⟩
 
-/-- On `(0, π]` the infimum defining `gwConstant` is attained only at `gwAngle`. -/
+/-- On $`(0, \pi]` the infimum defining {name}`gwConstant` is attained only at {name}`gwAngle`. -/
 theorem gwConstant_eq_iff {θ : ℝ} (hθ : θ ∈ Ioc 0 π) :
     gwConstant = 2 / π * (θ / (1 - cos θ)) ↔ θ = gwAngle := by
   refine ⟨fun h ↦ ?_, fun h ↦ h ▸ gwConstant_eq⟩
@@ -225,13 +240,16 @@ theorem gwConstant_eq_iff {θ : ℝ} (hθ : θ ∈ Ioc 0 π) :
   rw [← gwConstant_eq, ← h] at this
   exact this.false
 
-/-- The cosine of the Goemans–Williamson angle: `cos θ₀ = (1 - θ₀²) / (1 + θ₀²)`. -/
+/-- The cosine of the Goemans–Williamson angle:
+$`\cos \theta_0 = (1 - \theta_0^2) / (1 + \theta_0^2)`. -/
 theorem cos_gwAngle : cos gwAngle = (1 - gwAngle ^ 2) / (1 + gwAngle ^ 2) := by
   have hne : cos gwAngle ≠ -1 := fun h ↦ (one_add_cos_pos (by linarith [gwAngle_pos, pi_pos])
     gwAngle_mem_Ioo.2).ne' (by rw [h]; ring)
   rw [cos_eq_two_mul_tan_half_div_one_sub_tan_half_sq gwAngle hne, tan_gwAngle_div_two]
 
-/-- The closed form `gwConstant = (1 + θ₀²) / (π θ₀)` at the Goemans–Williamson angle `θ₀`. -/
+/-- The closed form $`\operatorname{gwConstant} = (1 + \theta_0^2) / (\pi \theta_0)` at the
+Goemans–Williamson angle $`\theta_0`.
+-/
 theorem gwConstant_eq_one_add_sq_div : gwConstant = (1 + gwAngle ^ 2) / (π * gwAngle) := by
   have h : 1 - cos gwAngle = 2 * gwAngle ^ 2 / (1 + gwAngle ^ 2) := by
     rw [cos_gwAngle]; field_simp; ring
@@ -241,9 +259,9 @@ theorem gwConstant_eq_one_add_sq_div : gwConstant = (1 + gwAngle ^ 2) / (π * gw
 
 /-! ### Numerical bounds -/
 
-/-- Taylor enclosures of `cos y` and `sin y` for `y` in an interval `[a, b] ⊆ [0, 1]`: there the
-cosine decreases and the sine increases, and `cos_bound_six` and `sin_bound_seven` bound them at
-the endpoints. -/
+/-- Taylor enclosures of {lean}`cos y` and {lean}`sin y` for {lean}`y` in an interval
+$`[a, b] \subseteq [0, 1]`: there the cosine decreases and the sine increases, and
+{name}`cos_bound_six` and {name}`sin_bound_seven` bound them at the endpoints. -/
 private lemma cos_sin_mem_Icc {a b y : ℝ} (ha : 0 ≤ a) (hay : a ≤ y) (hyb : y ≤ b) (hb : b ≤ 1) :
     cos y ∈ Icc (1 - b ^ 2 / 2 + b ^ 4 / 24 - b ^ 6 / 720 - b ^ 8 / 35840)
       (1 - a ^ 2 / 2 + a ^ 4 / 24 - a ^ 6 / 720 + a ^ 8 / 35840) ∧
@@ -263,7 +281,7 @@ private lemma cos_sin_mem_Icc {a b y : ℝ} (ha : 0 ≤ a) (hay : a ≤ y) (hyb 
   have h₄ := sin_le_sin_of_le_of_le_pi_div_two (by linarith) (by linarith) hyb
   exact ⟨⟨by linarith, by linarith⟩, ⟨by linarith, by linarith⟩⟩
 
-/-- Reflecting `x` to `π - x`: `numer x = 1 + cos (π - x) - x sin (π - x)`. -/
+/-- Reflecting {lean}`x` to $`\pi - x`: {lean}`numer x = 1 + cos (π - x) - x * sin (π - x)`. -/
 private lemma numer_eq_pi_sub (x : ℝ) : numer x = 1 + cos (π - x) - x * sin (π - x) := by
   rw [numer, cos_pi_sub, sin_pi_sub]; ring
 
@@ -284,27 +302,28 @@ private lemma numer_pos_d3 : 0 < numer 2.332 := by
   rw [numer_eq_pi_sub]
   linarith
 
-/-- A point of `(0, π]` where `numer` is negative lies below `gwAngle`. -/
+/-- A point of $`(0, \pi]` where {name}`numer` is negative lies below {name}`gwAngle`. -/
 private lemma lt_gwAngle_of_numer_neg {θ : ℝ} (h₀ : 0 < θ) (h₁ : θ ≤ π) (h : numer θ < 0) :
     θ < gwAngle :=
   lt_of_not_ge fun hle ↦ hle.lt_or_eq.elim (fun hlt ↦ lt_asymm h (numer_pos hlt h₁))
     fun heq ↦ h.ne ((numer_eq_zero_iff h₀ h₁).2 heq.symm)
 
-/-- A point of `(0, π]` where `numer` is positive lies above `gwAngle`. -/
+/-- A point of $`(0, \pi]` where {name}`numer` is positive lies above {name}`gwAngle`. -/
 private lemma gwAngle_lt_of_numer_pos {θ : ℝ} (h₀ : 0 < θ) (h₁ : θ ≤ π) (h : 0 < numer θ) :
     gwAngle < θ :=
   lt_of_not_ge fun hle ↦ hle.lt_or_eq.elim (fun hlt ↦ lt_asymm h (numer_neg h₀ hlt))
     fun heq ↦ h.ne' ((numer_eq_zero_iff h₀ h₁).2 heq)
 
-/-- The lower bound `2.33 < gwAngle`. -/
+/-- The lower bound {lean}`2.33 < gwAngle`. -/
 theorem gwAngle_gt_d2 : 2.33 < gwAngle :=
   lt_gwAngle_of_numer_neg (by norm_num) (by linarith [pi_gt_d2]) numer_lt_zero_d2
 
-/-- The upper bound `gwAngle < 2.332`. -/
+/-- The upper bound {lean}`gwAngle < 2.332`. -/
 theorem gwAngle_lt_d3 : gwAngle < 2.332 :=
   gwAngle_lt_of_numer_pos (by norm_num) (by linarith [pi_gt_d2]) numer_pos_d3
 
-/-- The numerical bounds `0.878 < gwConstant < 0.879`. -/
+/-- The numerical bounds
+{forward_lean (ns := TauCeti)}`(0.878 : ℝ) < gwConstant ∧ gwConstant < 0.879`. -/
 theorem gwConstant_mem_Ioo : gwConstant ∈ Ioo 0.878 0.879 := by
   have h₁ := gwAngle_gt_d2
   have h₂ := gwAngle_lt_d3
@@ -325,10 +344,11 @@ theorem gwConstant_pos : 0 < gwConstant := by
 
 /-! ### The rounding inequality -/
 
-/-- The Goemans–Williamson inequality `gwConstant · (1 - t) / 2 ≤ arccos t / π` for `-1 ≤ t`.
-For `t ∈ [-1, 1]` the right side is the probability that a random hyperplane separates two unit
-vectors with inner product `t`, and the left side is `gwConstant` times their contribution
-to the semidefinite relaxation of Max-Cut. -/
+/-- The Goemans–Williamson inequality
+$`\operatorname{gwConstant} \cdot (1 - t) / 2 \le \arccos(t) / \pi` for $`-1 \le t`. For
+$`t \in [-1, 1]` the right side is the probability that a random hyperplane separates two unit
+vectors with inner product {lean}`t`, and the left side is {name}`gwConstant` times their
+contribution to the semidefinite relaxation of Max-Cut. -/
 theorem gwConstant_mul_le_arccos {t : ℝ} (ht : -1 ≤ t) :
     gwConstant * (1 - t) / 2 ≤ arccos t / π := by
   rcases le_or_gt 1 t with h | h
@@ -341,7 +361,8 @@ theorem gwConstant_mul_le_arccos {t : ℝ} (ht : -1 ≤ t) :
     calc gwConstant * (1 - t) / 2 ≤ 2 / π * (arccos t / (1 - t)) * (1 - t) / 2 := by gcongr
       _ = arccos t / π := by field_simp
 
-/-- Equality holds in `gwConstant_mul_le_arccos` exactly at `t = 1` and at `t = cos gwAngle`. -/
+/-- Equality holds in {name}`gwConstant_mul_le_arccos` exactly at $`t = 1` and at
+{lean}`t = cos gwAngle`. -/
 theorem gwConstant_mul_eq_arccos_iff {t : ℝ} (ht : -1 ≤ t) :
     gwConstant * (1 - t) / 2 = arccos t / π ↔ t = 1 ∨ t = cos gwAngle := by
   have hcos : cos gwAngle < 0 :=

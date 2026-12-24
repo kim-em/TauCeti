@@ -10,39 +10,48 @@ public import Mathlib.Data.Finset.Max
 public import Mathlib.Order.Interval.Set.Defs
 import Mathlib.Data.Finset.Card
 import Mathlib.Tactic.Positivity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A pigeonhole on scales
 
-A point `a` forbids scales with `A y ≥ a` and `y < B a`. If `A > 0` and `A B ≥ 1`, a
-finite set `T` of such points leaves a scale in `[U / (A B) ^ #T, U]` for every `U ≥ 0`.
+A point $`a` forbids scales with $`A y \ge a` and $`y < B a`. If $`A > 0` and $`A B \ge 1`, a
+finite set $`T` of such points leaves a scale in $`[U / (A B)^{\# T}, U]` for every $`U \ge 0`.
 
-Consider the largest point `a`. If `B a ≤ U`, the right endpoint works for every point.
-Otherwise, delete `a` and search below `U / (A B)`: there `A y ≤ U / B < a`, and the
-remaining points cost at most one factor `A B` each.
+Consider the largest point $`a`. If $`B a \le U`, the right endpoint works for every point.
+Otherwise, delete $`a` and search below $`U / (A B)`: there $`A y \le U / B < a`, and the
+remaining points cost at most one factor $`A B` each.
 
-With `A = 2` and upper endpoint `U / 2`, the lower endpoint is `U / (2 * (2 * B) ^ #T)`.
-Taking `U = log X` and `T` a set of logarithms gives a window `[Y, Y ^ 2]` below `X`
-that avoids finitely many exceptional values.
+With $`A = 2` and upper endpoint $`U / 2`, the lower endpoint is
+$`U / (2 \cdot (2 \cdot B)^{\# T})`. Taking $`U = \log X` and $`T` a set of logarithms gives a
+window $`[Y, Y^2]` below $`X` that avoids finitely many exceptional values.
 
-For `b ≥ 1`, the `n + 1` intervals `[bᵏ, bᵏ⁺¹)`, `k ≤ n`, are pairwise disjoint, so the values
-`f a` of a multiset `s` of `n` points miss one of them. With `f a = ‖z - a‖` this selects an
-annulus `bᵏ ≤ ‖w - z‖ < bᵏ⁺¹` about `z` containing no point of `s`, which is how scales free of
-zeros are chosen around a point in estimates for vortices.
+For $`b \ge 1`, the $`n + 1` intervals $`[b^k, b^{k+1})`, $`k \le n`, are pairwise disjoint, so the
+values $`f(a)` of a multiset $`s` of $`n` points miss one of them. With $`f a = \|z - a\|` this
+selects an annulus $`b^k \le \|w - z\| < b^{k+1}` about $`z` containing no point of $`s`, which is
+how scales free of zeros are chosen around a point in estimates for vortices.
 
 ## Main results
 
-* `Finset.exists_mem_Icc_forall_mul_lt_or_mul_le`: the pigeonhole with a variable scale ratio.
-* `Finset.exists_mem_Icc_forall_two_mul_lt_or_mul_le`: the dyadic statement used for power windows.
-* `Multiset.exists_le_card_forall_notMem_Ico_pow`: one of the `card s + 1` intervals
-  `[bᵏ, bᵏ⁺¹)` misses every value `f a`, `a ∈ s`.
+* {forward}`Finset.exists_mem_Icc_forall_mul_lt_or_mul_le`: the pigeonhole with a variable scale
+  ratio.
+* {forward}`Finset.exists_mem_Icc_forall_two_mul_lt_or_mul_le`: the dyadic statement used for power
+  windows.
+* {forward}`Multiset.exists_le_card_forall_notMem_Ico_pow`: one of the $`\operatorname{card} s + 1`
+  intervals $`[b^k, b^{k+1})` misses every value $`f(a)`, $`a \in s`.
 
 ## References
 
-* The statement follows, for `B > 1`, `UpperTheory.V.Win.window1`
-  (`src/Development/AutomorphicArithmetic/AutomorphicVarieties/LayeredIsomorphisms/Window1.lean`)
+* The statement follows, for $`B > 1`, the source's lemma window1 (in the namespace
+  UpperTheory.V.Win, in the file
+  [AutomorphicVarieties/LayeredIsomorphisms/Window1.lean][Window1] under
+  src/Development/AutomorphicArithmetic)
   of L. Alpöge, Lean formalization of the Riemann hypothesis for Dirichlet L-functions,
-  <https://github.com/leanprover-community/riemann-hypothesis/tree/40e56bab026552e089d7afcfeff08d2defb9c005>.
+  {url}`https://github.com/leanprover-community/riemann-hypothesis/tree/40e56bab026552e089d7afcfeff08d2defb9c005`.
+
+[Window1]: https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/AutomorphicVarieties/LayeredIsomorphisms/Window1.lean
 -/
 
 public section
@@ -53,8 +62,8 @@ namespace Finset
 
 variable {𝕜 : Type*} [Semifield 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜] {B : 𝕜}
 
-/-- A finite set of obstructions leaves a scale between `U / (A * B) ^ #T` and `U`:
-each point lies above `A * y` or at most at `y / B`. -/
+/-- A finite set of obstructions leaves a scale between {lean}`U / (A * B) ^ #T` and {lean}`U`:
+each point lies above $`A \cdot y` or at most at $`y / B`. -/
 theorem exists_mem_Icc_forall_mul_lt_or_mul_le (T : Finset 𝕜) {A U : 𝕜} (hA : 0 < A)
     (hAB : 1 ≤ A * B) (hU : 0 ≤ U) :
     ∃ y ∈ Icc (U / (A * B) ^ #T) U, ∀ a ∈ T, A * y < a ∨ B * a ≤ y := by
@@ -79,9 +88,10 @@ theorem exists_mem_Icc_forall_mul_lt_or_mul_le (T : Finset 𝕜) {A U : 𝕜} (h
             _ < b := (div_lt_iff₀' hB).2 (lt_of_not_ge h)
         · exact hy b hb
 
-/-- **A pigeonhole on scales.** Let `2 B ≥ 1`, `U ≥ 0` and let `T` be a finite set of at most `R`
-elements of a linearly ordered semifield. Then some `y ∈ [U / (2 * (2 * B) ^ R), U / 2]` has
-`2 y < a` or `B a ≤ y` for every `a ∈ T`, that is, no point of `T` lies in `(y / B, 2 y]`. -/
+/-- *A pigeonhole on scales.* Let $`2 B \ge 1`, $`U \ge 0` and let {lean}`T` be a finite set of at
+most {lean}`R` elements of a linearly ordered semifield. Then some
+$`y \in [U / (2 \cdot (2 \cdot B)^R), U / 2]` has $`2 y < a` or $`B a \le y` for every $`a \in T`,
+that is, no point of {lean}`T` lies in $`(y / B, 2 y]`. -/
 theorem exists_mem_Icc_forall_two_mul_lt_or_mul_le (T : Finset 𝕜) (hB : 1 ≤ 2 * B) {U : 𝕜}
     (hU : 0 ≤ U) {R : ℕ} (hT : #T ≤ R) :
     ∃ y ∈ Icc (U / (2 * (2 * B) ^ R)) (U / 2), ∀ a ∈ T, 2 * y < a ∨ B * a ≤ y := by
@@ -96,8 +106,9 @@ end Finset
 
 namespace Multiset
 
-/-- **An interval of a geometric sequence avoiding a multiset.** For `b ≥ 1`, one of the
-`card s + 1` intervals `[bᵏ, bᵏ⁺¹)`, `k ≤ card s`, contains no value `f a`, `a ∈ s`. -/
+/-- *An interval of a geometric sequence avoiding a multiset.* For $`b \ge 1`, one of the
+{lean}`card s + 1` intervals $`[b^k, b^{k+1})`, $`k \le \operatorname{card} s`, contains no value
+$`f(a)`, $`a \in s`. -/
 theorem exists_le_card_forall_notMem_Ico_pow {α R : Type*} [Semiring R] [LinearOrder R]
     [IsOrderedRing R] (s : Multiset α) (f : α → R) {b : R} (hb : 1 ≤ b) :
     ∃ k ≤ card s, ∀ a ∈ s, f a ∉ Set.Ico (b ^ k) (b ^ (k + 1)) := by

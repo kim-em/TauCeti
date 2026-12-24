@@ -8,50 +8,53 @@ module
 public import TauCeti.Combinatorics.SimpleGraph.Chordal.Separator
 
 import Mathlib.SetTheory.Cardinal.NatCard
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Simplicial vertices of chordal graphs
 
-A vertex of a simple graph is *simplicial* (`SimpleGraph.IsSimplicial`) when its neighbours are
-pairwise adjacent, that is, when its neighbourhood is a clique. Every vertex of a complete graph is
-simplicial, and so is every vertex with at most one neighbour.
+A vertex of a simple graph is _simplicial_ ({forward}`SimpleGraph.IsSimplicial`) when its neighbours
+are pairwise adjacent, that is, when its neighbourhood is a clique. Every vertex of a complete graph
+is simplicial, and so is every vertex with at most one neighbour.
 
 The main result is Dirac's theorem that a finite chordal graph which is not complete has two
-nonadjacent simplicial vertices (`SimpleGraph.IsChordal.exists_isSimplicial_not_adj`). In
+nonadjacent simplicial vertices ({forward}`SimpleGraph.IsChordal.exists_isSimplicial_not_adj`). In
 particular every chordal graph on a finite nonempty vertex type has a simplicial vertex; removing
 such vertices one at a time is what produces perfect elimination orderings of chordal graphs.
-Finiteness is needed: the two-way infinite path on `ℤ` is chordal, not complete, and has no
-simplicial vertex.
+Finiteness is needed: the two-way infinite path on $`\mathbb{Z}` is chordal, not complete, and has
+no simplicial vertex.
 
-The proof is by induction on the number of vertices (Vandenberghe–Andersen, proof of
-Theorem 3.3). Given two nonadjacent vertices `a` and `b`, take a minimal `a`–`b` separator `S`,
-which is a clique by Dirac's separator theorem, and let `A` be the set of vertices reachable from
-`a` once `S` is deleted. The graph induced on `A ∪ S` is chordal and misses `b`, so it is complete
-or, by induction, has two nonadjacent simplicial vertices. As `S` is a clique, in either case some
-vertex of `A` is simplicial in the induced graph, and since every neighbour of a vertex of `A` lies
-in `A ∪ S`, it is simplicial in `G`. The same argument on the side of `b` gives a second simplicial
-vertex, which is neither equal nor adjacent to the first because `S` separates them.
+The proof is by induction on the number of vertices (Vandenberghe–Andersen, proof of Theorem 3.3).
+Given two nonadjacent vertices $`a` and $`b`, take a minimal $`a`–$`b` separator $`S`, which is a
+clique by Dirac's separator theorem, and let $`A` be the set of vertices reachable from $`a` once
+$`S` is deleted. The graph induced on $`A \cup S` is chordal and misses $`b`, so it is complete or,
+by induction, has two nonadjacent simplicial vertices. As $`S` is a clique, in either case some
+vertex of $`A` is simplicial in the induced graph, and since every neighbour of a vertex of $`A`
+lies in $`A \cup S`, it is simplicial in $`G`. The same argument on the side of $`b` gives a second
+simplicial vertex, which is neither equal nor adjacent to the first because $`S` separates them.
 
 ## Main definitions
 
-* `SimpleGraph.IsSimplicial G v`: the neighbours of `v` form a clique in `G`.
+* {forward_lean}`SimpleGraph.IsSimplicial G v`: the neighbours of $`v` form a clique in $`G`.
 
 ## Main results
 
-* `SimpleGraph.IsSimplicial.of_embedding`, `SimpleGraph.Iso.isSimplicial_iff`,
-  `SimpleGraph.IsSimplicial.induce`: simpliciality is reflected by graph embeddings, invariant under
-  isomorphisms, and passes to induced subgraphs.
-* `SimpleGraph.isSimplicial_induce_iff`: a vertex of `s` whose neighbours all lie in `s` is
-  simplicial in `G` exactly when it is simplicial in the subgraph induced on `s`.
-* `SimpleGraph.IsChordal.exists_isSimplicial_not_adj`: **Dirac's theorem**, a finite chordal graph
-  that is not complete has two distinct nonadjacent simplicial vertices.
-* `SimpleGraph.IsChordal.exists_isSimplicial`: a chordal graph on a finite nonempty vertex type has
-  a simplicial vertex.
+* {forward}`SimpleGraph.IsSimplicial.of_embedding`, {forward}`SimpleGraph.Iso.isSimplicial_iff`,
+  {forward}`SimpleGraph.IsSimplicial.induce`: simpliciality is reflected by graph embeddings,
+  invariant under isomorphisms, and passes to induced subgraphs.
+* {forward}`SimpleGraph.isSimplicial_induce_iff`: a vertex of $`s` whose neighbours all lie in $`s`
+  is simplicial in $`G` exactly when it is simplicial in the subgraph induced on $`s`.
+* {forward}`SimpleGraph.IsChordal.exists_isSimplicial_not_adj`: *Dirac's theorem*, a finite chordal
+  graph that is not complete has two distinct nonadjacent simplicial vertices.
+* {forward}`SimpleGraph.IsChordal.exists_isSimplicial`: a chordal graph on a finite nonempty vertex
+  type has a simplicial vertex.
 
 ## References
 
-* G. A. Dirac, *On rigid circuit graphs*, Abh. Math. Sem. Univ. Hamburg 25 (1961).
-* L. Vandenberghe and M. S. Andersen, *Chordal Graphs and Semidefinite Optimization*, Foundations
+* G. A. Dirac, _On rigid circuit graphs_, Abh. Math. Sem. Univ. Hamburg 25 (1961).
+* L. Vandenberghe and M. S. Andersen, _Chordal Graphs and Semidefinite Optimization_, Foundations
   and Trends in Optimization 1 (4), 2014, Section 3.4, Theorem 3.3.
 -/
 
@@ -61,7 +64,7 @@ namespace SimpleGraph
 
 variable {V W : Type*} {G : SimpleGraph V} {H : SimpleGraph W} {s : Set V} {v : V}
 
-/-- A vertex is *simplicial* when its neighbours are pairwise adjacent, that is, when its
+/-- A vertex is _simplicial_ when its neighbours are pairwise adjacent, that is, when its
 neighbourhood is a clique. -/
 def IsSimplicial (G : SimpleGraph V) (v : V) : Prop :=
   G.IsClique (G.neighborSet v)
@@ -93,8 +96,8 @@ theorem isSimplicial_top : (⊤ : SimpleGraph V).IsSimplicial v :=
 theorem IsSimplicial.of_subsingleton (h : (G.neighborSet v).Subsingleton) : G.IsSimplicial v :=
   IsClique.of_subsingleton h
 
-/-- Simpliciality is reflected by graph embeddings: if the image of `v` under an embedding is
-simplicial, then so is `v`. -/
+/-- Simpliciality is reflected by graph embeddings: if the image of {lean}`v` under an embedding is
+simplicial, then so is {lean}`v`. -/
 theorem IsSimplicial.of_embedding (f : G ↪g H) (h : H.IsSimplicial (f v)) : G.IsSimplicial v :=
   isSimplicial_iff.2 fun _ hx _ hy hxy ↦
     f.map_adj_iff.1 (h.adj (f.map_adj_iff.2 hx) (f.map_adj_iff.2 hy) (f.injective.ne hxy))
@@ -109,8 +112,8 @@ theorem IsSimplicial.induce (h : G.IsSimplicial v) (hv : v ∈ s) :
     (G.induce s).IsSimplicial ⟨v, hv⟩ :=
   .of_embedding (Embedding.induce s) h
 
-/-- A vertex of `s` all of whose neighbours lie in `s` is simplicial exactly when it is simplicial
-in the subgraph induced on `s`. -/
+/-- A vertex of {lean}`s` all of whose neighbours lie in {lean}`s` is simplicial exactly when it is
+simplicial in the subgraph induced on {lean}`s`. -/
 theorem isSimplicial_induce_iff (hv : v ∈ s) (hs : G.neighborSet v ⊆ s) :
     (G.induce s).IsSimplicial ⟨v, hv⟩ ↔ G.IsSimplicial v := by
   refine ⟨fun h ↦ isSimplicial_iff.2 fun x hx y hy hxy ↦ ?_, fun h ↦ h.induce hv⟩
@@ -119,9 +122,10 @@ theorem isSimplicial_induce_iff (hv : v ∈ s) (hs : G.neighborSet v ⊆ s) :
   exact induce_adj.1 (h.adj (x := ⟨x, hxs⟩) (y := ⟨y, hys⟩) (induce_adj.2 hx) (induce_adj.2 hy)
     (Subtype.coe_ne_coe.1 hxy))
 
-/-- Let `S` be a clique and `A` a set of vertices containing `a` such that every neighbour of a
-vertex of `A` lies in `A ∪ S`. If the subgraph induced on `A ∪ S` is complete or has two
-nonadjacent simplicial vertices, then some vertex of `A` is simplicial in `G`. -/
+/-- Let {lean}`S` be a clique and {lean}`A` a set of vertices containing {lean}`a` such that every
+neighbour of a vertex of {lean}`A` lies in $`A \cup S`. If the subgraph induced on $`A \cup S` is
+complete or has two nonadjacent simplicial vertices, then some vertex of {lean}`A` is simplicial in
+{lean}`G`. -/
 private theorem exists_mem_isSimplicial_of_induce {A S : Set V} {a : V} (ha : a ∈ A)
     (hS : G.IsClique S) (hA : ∀ v ∈ A, G.neighborSet v ⊆ A ∪ S)
     (h : G.induce (A ∪ S) = ⊤ ∨ ∃ u w, u ≠ w ∧ ¬(G.induce (A ∪ S)).Adj u w ∧
@@ -139,7 +143,7 @@ private theorem exists_mem_isSimplicial_of_induce {A S : Set V} {a : V} (ha : a 
   have hwS : w ∈ S := (Set.mem_union w A S).1 hw |>.resolve_left hwA
   exact absurd (induce_adj.2 (hS huS hwS (Subtype.coe_ne_coe.2 huw))) hadj
 
-/-- **Dirac's simplicial vertex theorem.** A finite chordal graph that is not complete has two
+/-- *Dirac's simplicial vertex theorem.* A finite chordal graph that is not complete has two
 distinct nonadjacent simplicial vertices. -/
 theorem IsChordal.exists_isSimplicial_not_adj [Finite V] (hG : G.IsChordal) (hG' : G ≠ ⊤) :
     ∃ u v, u ≠ v ∧ ¬G.Adj u v ∧ G.IsSimplicial u ∧ G.IsSimplicial v := by

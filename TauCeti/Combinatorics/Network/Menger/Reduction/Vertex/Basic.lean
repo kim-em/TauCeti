@@ -10,25 +10,28 @@ public import TauCeti.Combinatorics.Network.Menger.Reduction.Vertex.Capacity
 public import TauCeti.Combinatorics.Network.MixedCapacity
 public import TauCeti.Combinatorics.Network.Path.Family
 public import TauCeti.Combinatorics.Network.VertexSplitting.Traffic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The split-network reduction for local vertex Menger
 
 Split every vertex into an entrance and an exit. To count only internal visits, start at the
-exit of `s` and stop at the entrance of `t`. Give the original arrows and the two terminal split
+exit of $`s` and stop at the entrance of $`t`. Give the original arrows and the two terminal split
 arrows capacity one more than the sum of all vertex capacities. For distinct terminals with no
 direct arrow, deleting all nonterminals separates them. Thus a minimum cut costs less.
-Unlike `TauCeti.mixedSplitCapacity`, the terminal bound here is independent of the number
+Unlike {name}`TauCeti.mixedSplitCapacity`, the terminal bound here is independent of the number
 of arrows. This distinction matters for flows with cycles through a terminal.
 
 The cut correspondence specializes the mixed separators of
-`TauCeti.Combinatorics.Network.MixedCapacity`. For flows the relevant correspondence is between
-unit copies of paths and the path part of an integral flow. Discarding cycles matters since a
-circulation can contribute to traffic through a vertex without increasing the value of the flow.
+{module}`TauCeti.Combinatorics.Network.MixedCapacity`. For flows the relevant correspondence is
+between unit copies of paths and the path part of an integral flow. Discarding cycles matters since
+a circulation can contribute to traffic through a vertex without increasing the value of the flow.
 
 ## References
 
-* J. Bang-Jensen and G. Gutin, *Digraphs: Theory, Algorithms and Applications*, Springer, 2000,
+* J. Bang-Jensen and G. Gutin, _Digraphs: Theory, Algorithms and Applications_, Springer, 2000,
   Section 3.2.4 and the proof of Theorem 7.3.1.
 -/
 
@@ -128,12 +131,12 @@ theorem exists_arrowSum_vertexMengerCapacity_lt (c : V → ℕ) (hst : s ≠ t)
     (by simpa using not_reachableAvoiding_nonterminals hst hadj)
   exact ⟨S, hs, ht, h.trans_lt (sum_lt_vertexMengerBound c _)⟩
 
-/-- **Maximum flows give vertex separators.** For distinct nonadjacent terminals, the
-value of a maximum flow of the split network is the weight of a terminal-excluding vertex
-separator. This theorem does not state minimality of that separator; it follows from
-`exists_arrowSum_vertexMengerCapacity_le_of_vertexSeparator` and `Flow.val_le_arrowSum`. With
-`TauCeti.PathCycleDecomposition.exists_paths_card_eq_val_vertexMenger`, a maximum flow thus gives
-a packing and a separator of equal size. -/
+/-- *Maximum flows give vertex separators.* For distinct nonadjacent terminals, the value of a
+maximum flow of the split network is the weight of a terminal-excluding vertex separator. This
+theorem does not state minimality of that separator; it follows from
+{name}`exists_arrowSum_vertexMengerCapacity_le_of_vertexSeparator` and {name}`Flow.val_le_arrowSum`.
+With {forward}`TauCeti.PathCycleDecomposition.exists_paths_card_eq_val_vertexMenger`, a maximum flow
+thus gives a packing and a separator of equal size. -/
 theorem Flow.IsMaximum.exists_vertexSeparator_sum_eq_val (hst : s ≠ t) (hadj : IsEmpty (Q s t))
     {f : Flow (vertexMengerCapacity (Q := Q) c s t) (s, true) (t, false)} (hf : f.IsMaximum) :
     ∃ X : Finset V, s ∉ X ∧ t ∉ X ∧ ¬ReachableAvoiding Q (X : Set V) s t ∧

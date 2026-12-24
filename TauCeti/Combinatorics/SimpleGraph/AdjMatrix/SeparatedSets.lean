@@ -11,17 +11,20 @@ import TauCeti.Analysis.Matrix.Spectrum
 import TauCeti.Combinatorics.SimpleGraph.AdjMatrix.Basic
 import TauCeti.LinearAlgebra.Matrix.DotProduct
 import TauCeti.LinearAlgebra.Matrix.MulVec.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Adjacency eigenvalues from separated induced subgraphs
 
-Suppose a finite graph contains `m` nonempty, pairwise disjoint sets of vertices with no edges
-between different sets. The `m`-th largest adjacency eigenvalue of the graph is at least the
+Suppose a finite graph contains $`m` nonempty, pairwise disjoint sets of vertices with no edges
+between different sets. The $`m`-th largest adjacency eigenvalue of the graph is at least the
 smallest of the largest eigenvalues of the induced subgraphs on those sets.
 
-`SimpleGraph.exists_largestEigenvalue_induce_le_adjEigenvalues_of_separated_sets` gives the
-following formulation: for every index `i < m`, one of the induced subgraphs has largest
-eigenvalue at most the ambient eigenvalue at index `i`. Thus either weak or strict common lower
+{forward}`SimpleGraph.exists_largestEigenvalue_induce_le_adjEigenvalues_of_separated_sets` gives the
+following formulation: for every index $`i < m`, one of the induced subgraphs has largest
+eigenvalue at most the ambient eigenvalue at index $`i`. Thus either weak or strict common lower
 bounds for the induced eigenvalues transfer to the ambient eigenvalue. In particular, this
 allows estimates for separated balls to give lower bounds for higher adjacency eigenvalues.
 
@@ -31,7 +34,7 @@ eigenvalues on the diagonal, so Cauchy interlacing applies.
 
 ## References
 
-* G. T. Quenell, *Eigenvalue comparisons in graph theory*, Pacific J. Math. 176 (1996),
+* G. T. Quenell, _Eigenvalue comparisons in graph theory_, Pacific J. Math. 176 (1996),
   no. 2, 443–461, Theorem 6.1. The proof there for separated balls uses only disjointness and
   the absence of edges between the sets.
 -/
@@ -93,11 +96,11 @@ private theorem exists_separated_compression
       simp [hzero, diagonal_apply_ne _ hjk]
 
 omit [DecidableEq ι] in
-/-- **Separated induced subgraphs bound higher adjacency eigenvalues.** For `m` nonempty,
-pairwise disjoint vertex sets with no edges between different sets, and any `i < m`, at least
-one induced subgraph has largest eigenvalue at most the ambient eigenvalue of index `i`.
+/-- *Separated induced subgraphs bound higher adjacency eigenvalues.* For $`m` nonempty,
+pairwise disjoint vertex sets with no edges between different sets, and any $`i < m`, at least
+one induced subgraph has largest eigenvalue at most the ambient eigenvalue of index {lean}`i`.
 Consequently, a common lower bound for their largest eigenvalues is a lower bound for the
-`m`-th largest eigenvalue of the ambient graph. Strict common lower bounds transfer as well. -/
+$`m`-th largest eigenvalue of the ambient graph. Strict common lower bounds transfer as well. -/
 theorem exists_largestEigenvalue_induce_le_adjEigenvalues_of_separated_sets
     (hdisj : Pairwise (Disjoint on s))
     (hsep : ∀ j k, j ≠ k → ∀ v ∈ s j, ∀ w ∈ s k, ¬G.Adj v w)

@@ -8,50 +8,67 @@ module
 public import TauCeti.Combinatorics.OrientedGraphWithLegs.CompactlySupportedCohomology
 public import TauCeti.Combinatorics.OrientedGraphWithLegs.OrdinaryCohomology
 import TauCeti.Combinatorics.Graph.HarmonicCochain
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The monodromy operator of a metrized graph with legs
 
-Give each relatively compact edge `a` of an `OrientedGraphWithLegs` a length `μ a`. The monodromy
-operator `OrientedGraphWithLegs.monodromy` sends an edge cochain `φ` with zero divergence, that is
-an element of the dual `H1cDual` of compactly supported first cohomology, to the class in the
-ordinary first cohomology `H1` of the cochain `a ↦ μ a • φ a` on the relatively compact edges.
+Give each relatively compact edge $`a` of an
+{forward_lean (ns := TauCeti.OrientedGraphWithLegs)}`OrientedGraphWithLegs` a length $`\mu a`. The
+monodromy operator
+{forward (full := TauCeti.OrientedGraphWithLegs.monodromy)}`OrientedGraphWithLegs.monodromy` sends
+an edge cochain $`\varphi` with zero divergence, that is an element of the dual
+{forward_lean (ns := TauCeti.OrientedGraphWithLegs)}`H1cDual` of compactly supported first
+cohomology, to the class in the ordinary first cohomology $`H_1` of the cochain
+$`a \mapsto \mu a \cdot \varphi a` on the relatively compact edges.
 
 When the graph is compact, that is, has finitely many edges and no legs, and the lengths are
-positive rationals, the monodromy operator with coefficients in any `ℚ`-module is an isomorphism
-(`OrientedGraphWithLegs.monodromy_bijective`, `OrientedGraphWithLegs.monodromyEquiv`).
+positive rationals, the monodromy operator with coefficients in any $`\mathbb{Q}`-module is an
+isomorphism
+({forward (full := TauCeti.OrientedGraphWithLegs.monodromy_bijective)}`OrientedGraphWithLegs.monodromy_bijective`,
+{forward (full := TauCeti.OrientedGraphWithLegs.monodromyEquiv)}`OrientedGraphWithLegs.monodromyEquiv`).
 
-Each hypothesis is needed. On a segment with two legs at each end, `H1` vanishes but `H1cDual`
-does not. On the line with vertices `ℤ` and an edge from each `n` to `n + 1`, `H1` vanishes but
-the constant cochains have zero divergence. On two parallel edges with lengths `1` and `-1`,
-`H1cDual` is spanned by `(1, -1)`, whose image `(1, 1)` is a coboundary.
+Each hypothesis is needed. On a segment with two legs at each end, $`H_1` vanishes but
+{forward_lean (ns := TauCeti.OrientedGraphWithLegs)}`H1cDual` does not. On the line with vertices
+$`\mathbb{Z}` and an edge from each $`n` to $`n + 1`, $`H_1` vanishes but the constant cochains have
+zero divergence. On two parallel edges with lengths $`1` and $`-1`,
+{forward_lean (ns := TauCeti.OrientedGraphWithLegs)}`H1cDual` is spanned by $`(1, -1)`, whose image
+$`(1, 1)` is a coboundary.
 
 ## Implementation notes
 
 With rational coefficients, bijectivity is the decomposition of the edge cochains of the multigraph
-`OrientedGraphWithLegs.compactGraph` into harmonic and exact ones (`Graph.isCompl_harmonic_exact`):
-multiplication by `μ` carries the cochains of zero divergence onto the cochains of zero
-`μ`-weighted divergence, which are the harmonic cochains. Arbitrary coefficients reduce to the
-rational case through the naturality of the monodromy operator in the coefficients
-(`OrientedGraphWithLegs.monodromy_map`): injectivity by
-applying the `ℚ`-linear functionals of the coefficient module, surjectivity by writing a cochain
-as a sum of cochains supported on single edges.
+{name (full := TauCeti.OrientedGraphWithLegs.compactGraph)}`OrientedGraphWithLegs.compactGraph` into
+harmonic and exact ones ({name}`Graph.isCompl_harmonic_exact`): multiplication by $`\mu` carries the
+cochains of zero divergence onto the cochains of zero $`\mu`-weighted divergence, which are the
+harmonic cochains. Arbitrary coefficients reduce to the rational case through the naturality of the
+monodromy operator in the coefficients
+({forward (full := TauCeti.OrientedGraphWithLegs.monodromy_map)}`OrientedGraphWithLegs.monodromy_map`):
+injectivity by applying the $`\mathbb{Q}`-linear functionals of the coefficient module, surjectivity
+by writing a cochain as a sum of cochains supported on single edges.
 
 ## Main definitions
 
-* `OrientedGraphWithLegs.monodromy`: the monodromy operator `N_μ : H1cDual → H1`.
-* `OrientedGraphWithLegs.monodromyEquiv`: `N_μ` as a linear equivalence for a compact graph.
+* {forward (full := TauCeti.OrientedGraphWithLegs.monodromy)}`OrientedGraphWithLegs.monodromy`: the
+  monodromy operator $`N_{\mu} : \operatorname{H1cDual} \to \operatorname{H1}`.
+* {forward (full := TauCeti.OrientedGraphWithLegs.monodromyEquiv)}`OrientedGraphWithLegs.monodromyEquiv`:
+  $`N_{\mu}` as a linear equivalence for a compact graph.
 
 ## Main results
 
-* `OrientedGraphWithLegs.monodromy_smul`: scaling all lengths by `c` scales `N_μ` by `c`.
-* `OrientedGraphWithLegs.monodromy_map`: `N_μ` commutes with linear maps of coefficients.
-* `OrientedGraphWithLegs.monodromy_bijective`: `N_μ` is bijective for a compact graph with
-  positive rational lengths and coefficients in a `ℚ`-module.
+* {forward (full := TauCeti.OrientedGraphWithLegs.monodromy_smul)}`OrientedGraphWithLegs.monodromy_smul`:
+  scaling all lengths by $`c` scales $`N_{\mu}` by $`c`.
+* {forward (full := TauCeti.OrientedGraphWithLegs.monodromy_map)}`OrientedGraphWithLegs.monodromy_map`:
+  $`N_{\mu}` commutes with linear maps of coefficients.
+* {forward (full := TauCeti.OrientedGraphWithLegs.monodromy_bijective)}`OrientedGraphWithLegs.monodromy_bijective`:
+  $`N_{\mu}` is bijective for a compact graph with positive rational lengths and coefficients in a
+  $`\mathbb{Q}`-module.
 
 ## References
 
-* P. Colmez, G. Dospinescu and W. Nizioł, *Cohomologie des courbes analytiques p-adiques*,
+* P. Colmez, G. Dospinescu and W. Nizioł, _Cohomologie des courbes analytiques p-adiques_,
   §1.2.4 and Remarque 1.5.
 -/
 
@@ -65,14 +82,15 @@ section Monodromy
 
 variable (R M : Type*) [CommRing R] [AddCommGroup M] [Module R M] (h : G.LocallyFiniteNonLoop)
 
-/-- The monodromy operator `N_μ` attached to lengths `μ` of the relatively compact edges: it sends
-an edge cochain `φ` with zero divergence to the class in `H1` of `a ↦ μ a • φ a`, the restriction
-of `φ` to the relatively compact edges multiplied by the lengths. -/
+/-- The monodromy operator $`N_{\mu}` attached to lengths {lean}`μ` of the relatively compact edges:
+it sends an edge cochain $`\varphi` with zero divergence to the class in {name}`H1` of
+$`a \mapsto \mu a \cdot \varphi a`, the restriction of $`\varphi` to the relatively compact edges
+multiplied by the lengths. -/
 noncomputable def monodromy (μ : G.compactEdges → R) : G.H1cDual R M h →ₗ[R] G.H1 R M :=
   (G.coboundary R M).range.mkQ ∘ₗ
     (LinearMap.pi fun a ↦ μ a • LinearMap.proj (a : G.Edge)) ∘ₗ (G.H1cDual R M h).subtype
 
-/-- The monodromy operator sends `φ` to the class of `a ↦ μ a • φ a`. -/
+/-- The monodromy operator sends {lean}`φ` to the class of $`a \mapsto \mu a \cdot \varphi a`. -/
 @[simp]
 theorem monodromy_apply (μ : G.compactEdges → R) (φ : G.H1cDual R M h) :
     G.monodromy R M h μ φ = Submodule.Quotient.mk fun a ↦ μ a • (φ : G.Edge → M) a := by
@@ -81,7 +99,7 @@ theorem monodromy_apply (μ : G.compactEdges → R) (φ : G.H1cDual R M h) :
   refine congrArg Submodule.Quotient.mk (funext fun a ↦ ?_)
   simp
 
-/-- Multiplying all lengths by `c` multiplies the monodromy operator by `c`. -/
+/-- Multiplying all lengths by {lean}`c` multiplies the monodromy operator by {lean}`c`. -/
 theorem monodromy_smul (c : R) (μ : G.compactEdges → R) :
     G.monodromy R M h (c • μ) = c • G.monodromy R M h μ := by
   ext φ
@@ -90,8 +108,8 @@ theorem monodromy_smul (c : R) (μ : G.compactEdges → R) :
   ext a
   simp [mul_smul]
 
-/-- The monodromy operator commutes with linear maps of coefficients: if `N_μ φ` is the class of
-`c`, then `N_μ (f ∘ φ)` is the class of `f ∘ c`. -/
+/-- The monodromy operator commutes with linear maps of coefficients: if $`N_{\mu} \varphi` is the
+class of {lean}`c`, then $`N_{\mu} (f \circ \varphi)` is the class of $`f \circ c`. -/
 theorem monodromy_map {N : Type*} [AddCommGroup N] [Module R N] (f : M →ₗ[R] N)
     (μ : G.compactEdges → R) {φ : G.H1cDual R M h} {c : G.compactEdges → M}
     (hφ : G.monodromy R M h μ φ = Submodule.Quotient.mk c) :
@@ -106,27 +124,27 @@ end Monodromy
 
 section Compact
 
-/-! ### Comparison with the harmonic cochains of `compactGraph` -/
+/-! ### Comparison with the harmonic cochains of {name}`compactGraph` -/
 
-/-- The edges of `compactGraph` are the relatively compact edges. -/
+/-- The edges of {name}`compactGraph` are the relatively compact edges. -/
 private def edgeEquiv : G.compactGraph.edgeSet ≃ G.compactEdges :=
   Set.equivOfEq G.edgeSet_compactGraph
 
-/-- The vertices of `compactGraph` are all the vertices. -/
+/-- The vertices of {name}`compactGraph` are all the vertices. -/
 private def vertexEquiv : G.compactGraph.vertexSet ≃ G.Vertex :=
   (Set.equivOfEq G.vertexSet_compactGraph).trans (Equiv.Set.univ _)
 
-/-- The end of a relatively compact edge, as a vertex of `compactGraph`. With this tail, the
-tail-minus-head differential of `compactGraph` is the end-minus-origin coboundary. -/
+/-- The end of a relatively compact edge, as a vertex of {name}`compactGraph`. With this tail, the
+tail-minus-head differential of {name}`compactGraph` is the end-minus-origin coboundary. -/
 private def tail (e : G.compactGraph.edgeSet) : G.compactGraph.vertexSet :=
   G.vertexEquiv.symm (G.tgt (G.edgeEquiv e))
 
-/-- The origin of a relatively compact edge, as a vertex of `compactGraph`. -/
+/-- The origin of a relatively compact edge, as a vertex of {name}`compactGraph`. -/
 private def head (e : G.compactGraph.edgeSet) : G.compactGraph.vertexSet :=
   G.vertexEquiv.symm (G.src (G.edgeEquiv e))
 
 /-- A cochain on the relatively compact edges is a coboundary exactly when it is an exact cochain
-of `compactGraph`. -/
+of {name}`compactGraph`. -/
 private theorem mem_range_coboundary_iff_mem_exactCochains (c : G.compactEdges → ℚ) :
     c ∈ (G.coboundary ℚ ℚ).range ↔
       c ∘ G.edgeEquiv ∈ Graph.exactCochains ℚ G.tail G.head := by
@@ -138,8 +156,8 @@ private theorem mem_range_coboundary_iff_mem_exactCochains (c : G.compactEdges �
   · rintro ⟨f, hf⟩
     exact ⟨f ∘ G.vertexEquiv.symm, fun a ↦ by simpa using hf (G.edgeEquiv.symm a)⟩
 
-/-- On a graph without legs, the `μ`-weighted divergence on `compactGraph` of the cochain
-`μ • φ` is minus the dual coboundary of `φ`. -/
+/-- On a graph without legs, the {lean}`μ`-weighted divergence on {name}`compactGraph` of the
+cochain $`\mu \cdot \varphi` is minus the dual coboundary of {lean}`φ`. -/
 private theorem edgeDivergence_mul_eq_neg_dualCoboundary [Finite G.Edge]
     [Fintype G.compactGraph.edgeSet] (h : G.LocallyFiniteNonLoop)
     (hleg : ∀ e, e ∈ G.compactEdges) (μ : G.compactEdges → ℚ) (hμ : ∀ a, μ a ≠ 0)
@@ -154,8 +172,8 @@ private theorem edgeDivergence_mul_eq_neg_dualCoboundary [Finite G.Edge]
   refine Finset.sum_congr rfl fun e _ ↦ ?_
   simp [tail, head, Equiv.subtypeUnivEquiv, mul_div_cancel_left₀ _ (hμ _)]
 
-/-- On a graph without legs, the cochain `μ • φ` on `compactGraph` is harmonic for the lengths `μ`
-exactly when `φ` has zero divergence. -/
+/-- On a graph without legs, the cochain $`\mu \cdot \varphi` on {name}`compactGraph` is harmonic
+for the lengths {lean}`μ` exactly when {lean}`φ` has zero divergence. -/
 private theorem mul_mem_harmonicCochains_iff [Finite G.Edge] [Fintype G.compactGraph.edgeSet]
     (h : G.LocallyFiniteNonLoop) (hleg : ∀ e, e ∈ G.compactEdges) (μ : G.compactEdges → ℚ)
     (hμ : ∀ a, μ a ≠ 0) (φ : G.Edge → ℚ) :
@@ -220,7 +238,7 @@ private theorem monodromy_surjective_rat [Finite G.Edge] (hleg : ∀ e, e ∈ G.
   ring
 
 /-- The monodromy operator of a compact graph (finitely many edges and no legs) with positive
-rational lengths is bijective, with coefficients in any `ℚ`-module. -/
+rational lengths is bijective, with coefficients in any $`\mathbb{Q}`-module. -/
 theorem monodromy_bijective {L : Type*} [AddCommGroup L] [Module ℚ L] [Finite G.Edge]
     (hleg : ∀ e, e ∈ G.compactEdges) (μ : G.compactEdges → ℚ) (hμ : ∀ a, 0 < μ a) :
     Function.Bijective (G.monodromy ℚ L h μ) := by
@@ -261,8 +279,8 @@ theorem monodromy_bijective {L : Type*} [AddCommGroup L] [Module ℚ L] [Finite 
 variable (G)
 
 /-- The monodromy operator of a compact graph (finitely many edges and no legs) with positive
-rational lengths, as an isomorphism from `H1cDual` onto `H1`, with coefficients in any
-`ℚ`-module. -/
+rational lengths, as an isomorphism from {name}`H1cDual` onto {name}`H1`, with coefficients in any
+$`\mathbb{Q}`-module. -/
 noncomputable def monodromyEquiv (L : Type*) [AddCommGroup L] [Module ℚ L]
     (h : G.LocallyFiniteNonLoop) [Finite G.Edge] (hleg : ∀ e, e ∈ G.compactEdges)
     (μ : G.compactEdges → ℚ) (hμ : ∀ a, 0 < μ a) :

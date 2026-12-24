@@ -9,55 +9,59 @@ public import TauCeti.Combinatorics.Network.AuxiliaryTerminals.Paths
 public import TauCeti.Combinatorics.Network.Menger.Vertex
 import TauCeti.Combinatorics.Network.Path.Trimming
 import Mathlib.Basic.Finite.Sum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Menger's theorem for vertex-disjoint directed paths between vertex sets
 
-Let `Q` be an arrow family on a finite vertex type `V`, let `A` and `B` be sets of vertices, and
-let `c v : ℕ` be a capacity on every vertex. An *`A`–`B` path* is a directed path from a vertex
-`a ∈ A` to a vertex `b ∈ B` whose vertices other than `a` and `b` lie in neither `A` nor `B`. A
-*packing* of `A`–`B` paths is a finite indexed family of them, repetitions allowed, in which every
-vertex `v`, endpoints included, lies on at most `c v` members. A *separator* is a set `X` of
-vertices meeting every walk from a vertex of `A` to a vertex of `B`; it may meet `A` and `B`, and
-its weight is `∑ v ∈ X, c v`.
+Let $`Q` be an arrow family on a finite vertex type $`V`, let $`A` and $`B` be sets of vertices, and
+let $`c v : \mathbb{N}` be a capacity on every vertex. An _$`A`–$`B` path_ is a directed path from a
+vertex $`a \in A` to a vertex $`b \in B` whose vertices other than $`a` and $`b` lie in neither $`A`
+nor $`B`. A _packing_ of $`A`–$`B` paths is a finite indexed family of them, repetitions allowed, in
+which every vertex $`v`, endpoints included, lies on at most $`c(v)` members. A _separator_ is a set
+$`X` of vertices meeting every walk from a vertex of $`A` to a vertex of $`B`; it may meet $`A` and
+$`B`, and its weight is $`\sum_{v \in X} c(v)`.
 
 This file proves the vertex-capacitated set-to-set form of Menger's theorem: some packing has as
 many members as some separator has weight, and every packing has at most as many members as every
-separator has weight. A vertex of `A ∩ B` is a path of length zero, which may be repeated up to its
-capacity, and it lies in every separator. The sets `A` and `B` may be empty or overlap, and the
-arrow types need not be finite. For `c = 1` the members of a packing are pairwise vertex-disjoint,
-which gives the set-to-set form of Menger's theorem for vertex-disjoint paths, also in predicate
-form: after deleting any fewer than `k` vertices some vertex of `B` stays reachable from some vertex
-of `A` exactly when there are `k` pairwise vertex-disjoint `A`–`B` paths.
+separator has weight. A vertex of $`A \cap B` is a path of length zero, which may be repeated up to
+its capacity, and it lies in every separator. The sets $`A` and $`B` may be empty or overlap, and
+the arrow types need not be finite. For $`c = 1` the members of a packing are pairwise
+vertex-disjoint, which gives the set-to-set form of Menger's theorem for vertex-disjoint paths, also
+in predicate form: after deleting any fewer than $`k` vertices some vertex of $`B` stays reachable
+from some vertex of $`A` exactly when there are $`k` pairwise vertex-disjoint $`A`–$`B` paths.
 
 ## Main results
 
-* `TauCeti.card_le_sum_of_forall_not_reachableAvoiding`: **weak duality**, a family of walks from
-  vertices of `A` to vertices of `B` in which every vertex `v` lies on at most `c v` members has at
-  most as many members as the weight of any separator.
-* `TauCeti.exists_paths_setSeparator_sum_eq`: **vertex-capacitated set-to-set Menger**, a packing
-  of `A`–`B` paths and a separator of equal size and weight.
-* `TauCeti.card_le_card_of_forall_not_reachableAvoiding`: weak duality for families of pairwise
-  vertex-disjoint walks.
-* `TauCeti.exists_paths_setSeparator_card_eq`: **Menger's theorem** for vertex-disjoint directed
-  paths between two vertex sets, in witness form.
-* `TauCeti.forall_exists_reachableAvoiding_iff_exists_paths`: its predicate form.
+* {forward}`TauCeti.card_le_sum_of_forall_not_reachableAvoiding`: *weak duality*, a family of walks
+  from vertices of $`A` to vertices of $`B` in which every vertex $`v` lies on at most $`c(v)`
+  members has at most as many members as the weight of any separator.
+* {forward}`TauCeti.exists_paths_setSeparator_sum_eq`: *vertex-capacitated set-to-set Menger*, a
+  packing of $`A`–$`B` paths and a separator of equal size and weight.
+* {forward}`TauCeti.card_le_card_of_forall_not_reachableAvoiding`: weak duality for families of
+  pairwise vertex-disjoint walks.
+* {forward}`TauCeti.exists_paths_setSeparator_card_eq`: *Menger's theorem* for vertex-disjoint
+  directed paths between two vertex sets, in witness form.
+* {forward}`TauCeti.forall_exists_reachableAvoiding_iff_exists_paths`: its predicate form.
 
 ## Implementation notes
 
 Both directions reduce to the vertex-capacitated Menger theorem between two vertices
-(`TauCeti.exists_paths_vertexSeparator_sum_eq` and `TauCeti.card_le_sum_of_not_reachableAvoiding`)
-for the arrow family `TauCeti.AuxTerminalHom Q A B`, which adds a fresh source `σ` with an arrow to
-every vertex of `A` and a fresh sink `τ` with an arrow from every vertex of `B`; the original
-vertices keep their capacities. Walks from `A` to `B` lift to `σ`–`τ` walks through the same
-original vertices (`TauCeti.AuxTerminalHom.lift`), so separators correspond
-(`TauCeti.reachableAvoiding_auxTerminalHom_iff`). Each `σ`–`τ` path of a packing is then trimmed to
-an `A`–`B` path (`TauCeti.AuxTerminalHom.trim`), which visits no new vertex.
+({name}`TauCeti.exists_paths_vertexSeparator_sum_eq` and
+{name}`TauCeti.card_le_sum_of_not_reachableAvoiding`) for the arrow family
+{forward_lean}`TauCeti.AuxTerminalHom Q A B`, which adds a fresh source $`\sigma` with an arrow to
+every vertex of $`A` and a fresh sink $`\tau` with an arrow from every vertex of $`B`; the original
+vertices keep their capacities. Walks from $`A` to $`B` lift to $`\sigma`–$`\tau` walks through the
+same original vertices ({name}`TauCeti.AuxTerminalHom.lift`), so separators correspond
+({name}`TauCeti.reachableAvoiding_auxTerminalHom_iff`). Each $`\sigma`–$`\tau` path of a packing is
+then trimmed to an $`A`–$`B` path ({name}`TauCeti.AuxTerminalHom.trim`), which visits no new vertex.
 
 ## References
 
-* K. Menger, *Zur allgemeinen Kurventheorie*, Fund. Math. 10 (1927).
-* A. Schrijver, *Combinatorial Optimization: Polyhedra and Efficiency*, Springer, 2003,
+* K. Menger, _Zur allgemeinen Kurventheorie_, Fund. Math. 10 (1927).
+* A. Schrijver, _Combinatorial Optimization: Polyhedra and Efficiency_, Springer, 2003,
   Section 9.1.
 -/
 
@@ -73,10 +77,10 @@ variable {V : Type u} {Q : V → V → Type v}
 
 /-! ### Vertex-capacitated packings -/
 
-/-- **Weak duality for vertex-capacitated set-to-set packings.** A family of walks, each from a
-vertex of `A` to a vertex of `B`, in which every vertex `v` lies on at most `c v` members, has at
-most `∑ v ∈ X, c v` members, for every set `X` of vertices meeting every walk from a vertex of `A`
-to a vertex of `B`. -/
+/-- *Weak duality for vertex-capacitated set-to-set packings.* A family of walks, each from a vertex
+of {lean}`A` to a vertex of {lean}`B`, in which every vertex $`v` lies on at most $`c(v)` members,
+has at most {lean}`∑ v ∈ X, c v` members, for every set {lean}`X` of vertices meeting every walk
+from a vertex of {lean}`A` to a vertex of {lean}`B`. -/
 theorem card_le_sum_of_forall_not_reachableAvoiding [DecidableEq V] {A B : Finset V} {ι : Type*}
     [Fintype ι] {a b : ι → V} {P : ∀ i, ArrowWalk Q (a i) (b i)} (ha : ∀ i, a i ∈ A)
     (hb : ∀ i, b i ∈ B) {c : V → ℕ} (hP : ∀ v, #{i | v ∈ (P i).vertices} ≤ c v) {X : Finset V}
@@ -99,13 +103,14 @@ theorem card_le_sum_of_forall_not_reachableAvoiding [DecidableEq V] {A B : Finse
   · exact absurd rfl hxs
   · exact absurd rfl hxt
 
-/-- **Vertex-capacitated Menger's theorem for directed paths between vertex sets.** Let `A` and `B`
-be sets of vertices of an arrow family on a finite vertex type, and let `c v` be a capacity on every
-vertex. Some family of `k` directed paths, the `i`-th from `a i ∈ A` to `b i ∈ B` with its other
-vertices in neither `A` nor `B`, in which every vertex `v` lies on at most `c v` members, and some
-set `X` of vertices meeting every walk from a vertex of `A` to a vertex of `B` satisfy
-`∑ v ∈ X, c v = k`. By `TauCeti.card_le_sum_of_forall_not_reachableAvoiding`, the family is then
-largest and the separator of least weight. -/
+/-- *Vertex-capacitated Menger's theorem for directed paths between vertex sets.* Let {lean}`A` and
+{lean}`B` be sets of vertices of an arrow family on a finite vertex type, and let $`c(v)` be a
+capacity on every vertex. Some family of $`k` directed paths, the $`i`-th from $`a i \in A` to
+$`b i \in B` with its other vertices in neither {lean}`A` nor {lean}`B`, in which every vertex $`v`
+lies on at most $`c(v)` members, and some set $`X` of vertices meeting every walk from a vertex of
+{lean}`A` to a vertex of {lean}`B` satisfy $`\sum_{v \in X} c(v) = k`. By
+{name}`TauCeti.card_le_sum_of_forall_not_reachableAvoiding`, the family is then largest and the
+separator of least weight. -/
 theorem exists_paths_setSeparator_sum_eq [Finite V] [DecidableEq V] (c : V → ℕ)
     (A B : Finset V) :
     ∃ (k : ℕ) (a b : Fin k → V) (P : ∀ i, ArrowWalk Q (a i) (b i)) (X : Finset V),
@@ -136,9 +141,9 @@ theorem exists_paths_setSeparator_sum_eq [Finite V] [DecidableEq V] (c : V → �
 
 /-! ### Vertex-disjoint paths -/
 
-/-- **Weak duality for vertex-disjoint set-to-set walks.** A family of pairwise vertex-disjoint
-walks, each from a vertex of `A` to a vertex of `B`, has at most `#X` members, for every set `X` of
-vertices meeting every walk from a vertex of `A` to a vertex of `B`. -/
+/-- *Weak duality for vertex-disjoint set-to-set walks.* A family of pairwise vertex-disjoint walks,
+each from a vertex of {lean}`A` to a vertex of {lean}`B`, has at most {lean}`#X` members, for every
+set {lean}`X` of vertices meeting every walk from a vertex of {lean}`A` to a vertex of {lean}`B`. -/
 theorem card_le_card_of_forall_not_reachableAvoiding {A B : Finset V} {ι : Type*} [Fintype ι]
     {a b : ι → V} {P : ∀ i, ArrowWalk Q (a i) (b i)} (ha : ∀ i, a i ∈ A) (hb : ∀ i, b i ∈ B)
     (hP : Pairwise fun i j ↦ (P i).vertices.Disjoint (P j).vertices) {X : Finset V}
@@ -152,12 +157,13 @@ theorem card_le_card_of_forall_not_reachableAvoiding {A B : Finset V} {ι : Type
   simp only [mem_filter, mem_univ, true_and] at hi hj
   exact hP hij hi hj
 
-/-- **Menger's theorem for vertex-disjoint directed paths between vertex sets.** Let `A` and `B` be
-sets of vertices of an arrow family on a finite vertex type. Some family of `k` pairwise
-vertex-disjoint directed paths, the `i`-th from `a i ∈ A` to `b i ∈ B` with its other vertices in
-neither `A` nor `B`, and some set of `k` vertices meeting every walk from a vertex of `A` to a
-vertex of `B` exist. By `TauCeti.card_le_card_of_forall_not_reachableAvoiding`, the family is then
-largest and the separator smallest. -/
+/-- *Menger's theorem for vertex-disjoint directed paths between vertex sets.* Let {lean}`A` and
+{lean}`B` be sets of vertices of an arrow family on a finite vertex type. Some family of $`k`
+pairwise vertex-disjoint directed paths, the $`i`-th from $`a i \in A` to $`b i \in B` with its
+other vertices in neither {lean}`A` nor {lean}`B`, and some set of $`k` vertices meeting every walk
+from a vertex of {lean}`A` to a vertex of {lean}`B` exist. By
+{name}`TauCeti.card_le_card_of_forall_not_reachableAvoiding`, the family is then largest and the
+separator smallest. -/
 theorem exists_paths_setSeparator_card_eq [Finite V] (A B : Finset V) :
     ∃ (k : ℕ) (a b : Fin k → V) (P : ∀ i, ArrowWalk Q (a i) (b i)) (X : Finset V),
       (∀ i, a i ∈ A) ∧ (∀ i, b i ∈ B) ∧ (∀ i, (P i).IsPath) ∧
@@ -173,11 +179,12 @@ theorem exists_paths_setSeparator_card_eq [Finite V] (A B : Finset V) :
     one_lt_card.2 ⟨i, by simpa using hvi, j, by simpa using hvj, hij⟩
   exact (hPv v).not_gt h2
 
-/-- **Menger's theorem for vertex-disjoint directed paths between vertex sets, predicate form.** Let
-`A` and `B` be sets of vertices of an arrow family on a finite vertex type. After deleting any fewer
-than `k` vertices, some vertex of `B` stays reachable from some vertex of `A` exactly when there
-are `k` pairwise vertex-disjoint directed paths, each from a vertex of `A` to a vertex of `B` with
-its other vertices in neither `A` nor `B`. -/
+/-- *Menger's theorem for vertex-disjoint directed paths between vertex sets, predicate form.* Let
+{lean}`A` and {lean}`B` be sets of vertices of an arrow family on a finite vertex type. After
+deleting any fewer than {lean}`k` vertices, some vertex of {lean}`B` stays reachable from some
+vertex of {lean}`A` exactly when there are {lean}`k` pairwise vertex-disjoint directed paths, each
+from a vertex of {lean}`A` to a vertex of {lean}`B` with its other vertices in neither {lean}`A` nor
+{lean}`B`. -/
 theorem forall_exists_reachableAvoiding_iff_exists_paths [Finite V] (A B : Finset V) (k : ℕ) :
     (∀ X : Finset V, #X < k → ∃ a ∈ A, ∃ b ∈ B, ReachableAvoiding Q (X : Set V) a b) ↔
       ∃ (a b : Fin k → V) (P : ∀ i, ArrowWalk Q (a i) (b i)), (∀ i, a i ∈ A) ∧

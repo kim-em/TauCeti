@@ -7,18 +7,22 @@ module
 
 public import Mathlib.Combinatorics.Quiver.ConnectedComponent
 public import Mathlib.Data.ZMod.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cyclic labelling of a quiver
 
-A labelling by `ZMod m` is cyclic if it increases by one along every arrow.
-`Quiver.Path.eq_add_length_of_forall_arrow` propagates this rule along a `Quiver.Path`.
-`Quiver.IsStronglyConnected.existsUnique_cyclicLabeling_iff_dvd_length` characterizes,
-for a strongly connected quiver, the moduli `m` admitting a unique cyclic `ZMod m` labelling
-vanishing at a base vertex: those dividing every closed path length at that vertex.
+A labelling by {forward_lean}`ZMod m` is cyclic if it increases by one along every arrow.
+{forward}`Quiver.Path.eq_add_length_of_forall_arrow` propagates this rule along a
+{name}`Quiver.Path`.
+{forward}`Quiver.IsStronglyConnected.existsUnique_cyclicLabeling_iff_dvd_length` characterizes, for
+a strongly connected quiver, the moduli $`m` admitting a unique cyclic {forward_lean}`ZMod m`
+labelling vanishing at a base vertex: those dividing every closed path length at that vertex.
 
 The path-length construction is the one used for cyclic classes of irreducible nonnegative
-matrices in Brouwer–Haemers, *Spectra of Graphs*, proof of Theorem 2.2.1 (iii).
+matrices in Brouwer–Haemers, _Spectra of Graphs_, proof of Theorem 2.2.1 (iii).
 -/
 
 public section
@@ -27,8 +31,8 @@ namespace Quiver
 
 variable {V : Type*} [Quiver V]
 
-/-- If `c` increases by one along each arrow, its value at the end of `p` is its initial
-value plus the length of `p`. -/
+/-- If {lean}`c` increases by one along each arrow, its value at the end of {lean}`p` is its initial
+value plus the length of {lean}`p`. -/
 theorem Path.eq_add_length_of_forall_arrow {R : Type*} [AddMonoidWithOne R]
     {a b : V} (p : Path a b) {c : V → R}
     (hc : ∀ ⦃i j : V⦄, (i ⟶ j) → c j = c i + 1) :
@@ -37,9 +41,9 @@ theorem Path.eq_add_length_of_forall_arrow {R : Type*} [AddMonoidWithOne R]
   | nil => simp only [Path.length_nil, Nat.cast_zero, add_zero]
   | cons p e ih => rw [hc e, ih, Path.length_cons, Nat.cast_succ, add_assoc]
 
-/-- In a strongly connected quiver, there is a unique labelling by `ZMod m` that is zero at
-`a` and increases by one along each arrow if and only if `m` divides the length of every
-closed path at `a`. -/
+/-- In a strongly connected quiver, there is a unique labelling by {lean}`ZMod m` that is zero at
+{lean}`a` and increases by one along each arrow if and only if {lean}`m` divides the length of every
+closed path at {lean}`a`. -/
 theorem IsStronglyConnected.existsUnique_cyclicLabeling_iff_dvd_length
     (h : IsStronglyConnected V) (a : V) (m : ℕ) :
     (∃! c : V → ZMod m, c a = 0 ∧ ∀ ⦃i j : V⦄, (i ⟶ j) → c j = c i + 1) ↔

@@ -6,38 +6,48 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mycielski's construction
 
-The Mycielskian of a graph `G` on `V` is the graph `G.mycielskian` on `V ⊕ V ⊕ Unit` whose
-vertices are the vertices `inl v` of `G`, a *shadow* `inr (inl v)` of each of them and an *apex*
-`inr (inr ())`. The vertices of `G` keep their edges, the shadow of `v` is joined to the
-neighbours of `v` in `G`, and the apex is joined to every shadow; there are no other edges.
+The Mycielskian of a graph $`G` on $`V` is the graph
+{forward_lean (ns := SimpleGraph)}`(G : SimpleGraph V).mycielskian` on {forward_lean}`V ⊕ V ⊕ Unit`
+whose vertices are the vertices {forward_lean}`(Sum.inl v : V ⊕ V ⊕ Unit)` of $`G`, a _shadow_
+{forward_lean}`(Sum.inr (Sum.inl v) : V ⊕ V ⊕ Unit)` of each of them and an _apex_
+{forward_lean}`(Sum.inr (Sum.inr ()) : V ⊕ V ⊕ Unit)`. The vertices of $`G` keep their edges, the
+shadow of $`v` is joined to the neighbours of $`v` in $`G`, and the apex is joined to every shadow;
+there are no other edges.
 
-The Mycielskian raises the chromatic number by exactly one, `χ(G.mycielskian) = χ(G) + 1` in
-`ℕ∞`, while for `n ≥ 3` it has a clique on `n` vertices only when `G` has one. Iterating the
-construction from the graph on no vertices therefore produces, for every `k : ℕ`, a finite graph
-with no triangle and chromatic number `k`.
+The Mycielskian raises the chromatic number by exactly one,
+$`\chi(\operatorname{mycielskian}(G)) = \chi(G) + 1` in {lean}`ℕ∞`, while for $`n \ge 3` it has a
+clique on $`n` vertices only when $`G` has one. Iterating the construction from the graph on no
+vertices therefore produces, for every $`k : \mathbb{N}`, a finite graph with no triangle and
+chromatic number $`k`.
 
 ## Main definitions
 
-* `SimpleGraph.mycielskian`: the Mycielskian of a graph.
+* {forward}`SimpleGraph.mycielskian`: the Mycielskian of a graph.
 
 ## Main results
 
-* `SimpleGraph.colorable_mycielskian_add_one_iff`: `G.mycielskian` is colourable with `n + 1`
-  colours exactly when `G` is colourable with `n` colours.
-* `SimpleGraph.chromaticNumber_mycielskian`: `χ(G.mycielskian) = χ(G) + 1`.
-* `SimpleGraph.cliqueFree_mycielskian_iff`: for `n ≥ 3`, `G.mycielskian` has no clique on `n`
-  vertices exactly when `G` has none.
-* `TauCeti.exists_cliqueFree_three_chromaticNumber_eq`: Mycielski's theorem, that for every
-  `k` some triangle-free graph on finitely many vertices has chromatic number `k`.
+* {forward}`SimpleGraph.colorable_mycielskian_add_one_iff`:
+  {forward_lean (ns := SimpleGraph)}`(G : SimpleGraph V).mycielskian` is colourable with $`n + 1`
+  colours exactly when $`G` is colourable with $`n` colours.
+* {forward}`SimpleGraph.chromaticNumber_mycielskian`:
+  $`\chi(\operatorname{mycielskian}(G)) = \chi(G) + 1`.
+* {forward}`SimpleGraph.cliqueFree_mycielskian_iff`: for $`n \ge 3`,
+  {forward_lean (ns := SimpleGraph)}`(G : SimpleGraph V).mycielskian` has no clique on $`n` vertices
+  exactly when $`G` has none.
+* {forward}`TauCeti.exists_cliqueFree_three_chromaticNumber_eq`: Mycielski's theorem, that for every
+  $`k` some triangle-free graph on finitely many vertices has chromatic number $`k`.
 
 ## References
 
-* J. Mycielski, *Sur le coloriage des graphs*, Colloq. Math. 3 (1955), 161–162.
-* J. A. Bondy and U. S. R. Murty, *Graph Theory with Applications*, Theorem 8.7 and its proof.
+* J. Mycielski, _Sur le coloriage des graphs_, Colloq. Math. 3 (1955), 161–162.
+* J. A. Bondy and U. S. R. Murty, _Graph Theory with Applications_, Theorem 8.7 and its proof.
 -/
 
 public section
@@ -46,9 +56,11 @@ namespace SimpleGraph
 
 variable {V α : Type*} {G : SimpleGraph V} {n : ℕ}
 
-/-- The Mycielskian of `G`, on `V ⊕ V ⊕ Unit`: the vertices `inl v` carry a copy of `G`, the
-shadow `inr (inl v)` of `v` is joined to every `inl w` with `w` adjacent to `v` in `G`, and the
-apex `inr (inr ())` is joined to every shadow. -/
+/-- The Mycielskian of {lean}`G`, on {lean}`V ⊕ V ⊕ Unit`: the vertices
+{forward_lean}`(Sum.inl v : V ⊕ V ⊕ Unit)` carry a copy of {lean}`G`, the shadow
+{forward_lean}`(Sum.inr (Sum.inl v) : V ⊕ V ⊕ Unit)` of $`v` is joined to every
+{forward_lean}`(Sum.inl w : V ⊕ V ⊕ Unit)` with $`w` adjacent to $`v` in {lean}`G`, and the apex
+{forward_lean}`(Sum.inr (Sum.inr ()) : V ⊕ V ⊕ Unit)` is joined to every shadow. -/
 def mycielskian (G : SimpleGraph V) : SimpleGraph (V ⊕ V ⊕ Unit) where
   Adj
     | .inl v, .inl w => G.Adj v w
@@ -113,13 +125,14 @@ theorem not_mycielskian_adj_inr_inl_inr_inl {v w : V} :
     ¬G.mycielskian.Adj (.inr (.inl v)) (.inr (.inl w)) :=
   id
 
-/-- Restricting the Mycielskian to the original vertices recovers `G`. -/
+/-- Restricting the Mycielskian to the original vertices recovers {lean}`G`. -/
 @[simp]
 theorem comap_inl_mycielskian : G.mycielskian.comap Sum.inl = G := by
   ext
   simp only [comap_adj, mycielskian_adj_inl_inl]
 
-/-- The embedding of `G` into its Mycielskian, onto the vertices `inl v`. -/
+/-- The embedding of {lean}`G` into its Mycielskian, onto the vertices
+{forward_lean}`(Sum.inl v : V ⊕ V ⊕ Unit)`. -/
 def Embedding.mycielskianInl : G ↪g G.mycielskian :=
   Embedding.comap Function.Embedding.inl G.mycielskian
 
@@ -128,8 +141,8 @@ theorem Embedding.mycielskianInl_apply (v : V) :
     (Embedding.mycielskianInl : G ↪g G.mycielskian) v = .inl v :=
   (rfl)
 
-/-- The Mycielskian has no edges exactly when `V` is empty: otherwise any shadow is joined to the
-apex. -/
+/-- The Mycielskian has no edges exactly when {lean}`V` is empty: otherwise any shadow is joined to
+the apex. -/
 @[simp]
 theorem mycielskian_eq_bot_iff : G.mycielskian = ⊥ ↔ IsEmpty V := by
   refine ⟨fun h ↦ ⟨fun v ↦ ?_⟩, fun _ ↦ ?_⟩
@@ -138,8 +151,9 @@ theorem mycielskian_eq_bot_iff : G.mycielskian = ⊥ ↔ IsEmpty V := by
 
 /-! ### Colourings -/
 
-/-- A colouring of `G` by `α` extends to a colouring of `G.mycielskian` by `Option α`: each
-shadow gets the colour of its vertex and the apex the new colour `none`. -/
+/-- A colouring of {lean}`G` by {lean}`α` extends to a colouring of {lean}`G.mycielskian` by
+{lean}`Option α`: each shadow gets the colour of its vertex and the apex the new colour
+{name}`none`. -/
 def Coloring.mycielskian (C : G.Coloring α) : G.mycielskian.Coloring (Option α) :=
   Coloring.mk (Sum.elim (some ∘ C) (Sum.elim (some ∘ C) fun _ ↦ none)) <| by
     rintro (v | v | u) (w | w | u') h <;> simp_all [C.valid]
@@ -150,8 +164,9 @@ theorem Coloring.mycielskian_apply (C : G.Coloring α) (x : V ⊕ V ⊕ Unit) :
   rfl
 
 open scoped Classical in
-/-- A colouring of `G` avoiding the apex colour, obtained from a colouring of `G.mycielskian`
-by replacing each occurrence of the apex colour with the corresponding shadow's colour. -/
+/-- A colouring of {lean}`G` avoiding the apex colour, obtained from a colouring of
+{lean}`G.mycielskian` by replacing each occurrence of the apex colour with the corresponding
+shadow's colour. -/
 noncomputable def Coloring.ofMycielskian (C : G.mycielskian.Coloring α) :
     G.Coloring {a // a ≠ C (.inr (.inr ()))} :=
   Coloring.mk
@@ -173,24 +188,25 @@ theorem Coloring.ofMycielskian_apply (C : G.mycielskian.Coloring α) (v : V) :
   dsimp [Coloring.ofMycielskian, Coloring.mk]
   split_ifs <;> rfl
 
-/-- If `G` is colourable with `n` colours, its Mycielskian is colourable with `n + 1`. -/
+/-- If {lean}`G` is colourable with {lean}`n` colours, its Mycielskian is colourable with $`n + 1`.
+-/
 theorem Colorable.mycielskian (h : G.Colorable n) : G.mycielskian.Colorable (n + 1) := by
   simpa using h.some.mycielskian.colorable
 
-/-- If the Mycielskian of `G` is colourable with `n + 1` colours, then `G` is colourable with
-`n`. -/
+/-- If the Mycielskian of {lean}`G` is colourable with $`n + 1` colours, then {lean}`G` is
+colourable with {lean}`n`. -/
 theorem Colorable.of_mycielskian (h : G.mycielskian.Colorable (n + 1)) : G.Colorable n := by
   simpa [Fintype.card_subtype_compl] using h.some.ofMycielskian.colorable
 
-/-- The Mycielskian of `G` is colourable with `n + 1` colours exactly when `G` is colourable with
-`n` colours. -/
+/-- The Mycielskian of {lean}`G` is colourable with $`n + 1` colours exactly when {lean}`G` is
+colourable with {lean}`n` colours. -/
 @[simp]
 theorem colorable_mycielskian_add_one_iff :
     G.mycielskian.Colorable (n + 1) ↔ G.Colorable n :=
   ⟨.of_mycielskian, .mycielskian⟩
 
-/-- The Mycielskian raises the chromatic number by exactly one. No finiteness is assumed: if `G`
-is not colourable with finitely many colours, both sides are `⊤`. -/
+/-- The Mycielskian raises the chromatic number by exactly one. No finiteness is assumed: if
+{lean}`G` is not colourable with finitely many colours, both sides are {lean}`(⊤ : ℕ∞)`. -/
 @[simp]
 theorem chromaticNumber_mycielskian :
     G.mycielskian.chromaticNumber = G.chromaticNumber + 1 := by
@@ -213,8 +229,9 @@ private theorem ne_apex_of_adj_of_adj_of_adj {x y z : V ⊕ V ⊕ Unit}
   rintro rfl
   rcases y with y | y | y <;> rcases z with z | z | z <;> simp_all
 
-/-- Folding each shadow onto its vertex, with the apex sent to `v₀`. Away from the apex it maps
-edges of `G.mycielskian` to edges of `G`. -/
+/-- Folding each shadow onto its vertex, with the apex sent to {lean}`v₀`. Away from the apex it
+maps edges of {forward_lean (ns := SimpleGraph)}`(G : SimpleGraph V).mycielskian` to edges of $`G`.
+-/
 private def foldMycielskian (v₀ : V) : V ⊕ V ⊕ Unit → V :=
   Sum.elim id (Sum.elim id fun _ ↦ v₀)
 
@@ -223,7 +240,8 @@ private theorem adj_foldMycielskian {v₀ : V} {x y : V ⊕ V ⊕ Unit}
     G.Adj (foldMycielskian v₀ x) (foldMycielskian v₀ y) := by
   rcases x with x | x | x <;> rcases y with y | y | y <;> simp_all [foldMycielskian]
 
-/-- For `n ≥ 3`, the Mycielskian of `G` has no clique on `n` vertices exactly when `G` has none. -/
+/-- For $`n \ge 3`, the Mycielskian of {lean}`G` has no clique on {lean}`n` vertices exactly when
+{lean}`G` has none. -/
 @[simp]
 theorem cliqueFree_mycielskian_iff (hn : 3 ≤ n) :
     G.mycielskian.CliqueFree n ↔ G.CliqueFree n := by
@@ -252,8 +270,8 @@ open SimpleGraph
 
 /-! ### Triangle-free graphs of every chromatic number -/
 
-/-- Mycielski's theorem: for every `k : ℕ` there is a graph on `Fin n`, for some `n`, with no
-triangle and chromatic number `k`. -/
+/-- Mycielski's theorem: for every $`k : \mathbb{N}` there is a graph on {forward_lean}`Fin n`, for
+some $`n`, with no triangle and chromatic number {lean}`k`. -/
 theorem exists_cliqueFree_three_chromaticNumber_eq (k : ℕ) :
     ∃ (n : ℕ) (H : SimpleGraph (Fin n)), H.CliqueFree 3 ∧ H.chromaticNumber = k := by
   induction k with

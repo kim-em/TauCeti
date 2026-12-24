@@ -6,42 +6,47 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Combinatorics.Network.WeightedDistance.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The invariant behind Dijkstra's method
 
-Let the arrows of an arrow family `Q` carry nonnegative weights `w`, and let `S` be a set of
-vertices containing the source `s` whose distances `d x` from `s` are known. Among the arrows
-leaving `S`, take an arrow `e` from `u ∈ S` to `v ∉ S` for which `d u + w e` is least. Then
-`d u + w e` is the distance from `s` to `v`, and no vertex outside `S` is closer to `s`.
+Let the arrows of an arrow family $`Q` carry nonnegative weights $`w`, and let $`S` be a set of
+vertices containing the source $`s` whose distances $`d(x)` from $`s` are known. Among the arrows
+leaving $`S`, take an arrow $`e` from $`u \in S` to $`v \notin S` for which $`d(u) + w(e)` is least.
+Then $`d(u) + w(e)` is the distance from $`s` to $`v`, and no vertex outside $`S` is closer to $`s`.
 
-This is the step that lets Dijkstra's method add `v` to the set of vertices whose distance is
-known. The reason is that a walk from `s` to a vertex outside `S` leaves `S` for the first time
-along some arrow `e'` from `x ∈ S`; the part before `e'` weighs at least `d x`, and the part after
-`e'` weighs at least `0`. Nothing about the rest of the arrow family is assumed: neither
-finiteness, nor that the vertices of `S` are reachable from `s`. If the least value is attained at
-a vertex not reachable from `s`, it is `⊤`, and so is the distance to `v`.
+This is the step that lets Dijkstra's method add $`v` to the set of vertices whose distance is
+known. The reason is that a walk from $`s` to a vertex outside $`S` leaves $`S` for the first time
+along some arrow $`e'` from $`x \in S`; the part before $`e'` weighs at least $`d(x)`, and the part
+after $`e'` weighs at least $`0`. Nothing about the rest of the arrow family is assumed: neither
+finiteness, nor that the vertices of $`S` are reachable from $`s`. If the least value is attained at
+a vertex not reachable from $`s`, it is $`\top`, and so is the distance to $`v`.
 
-Both hypotheses beyond the minimality of `e` are needed: an arrow of negative weight entering a
-vertex of `S` can shorten the route to `v`, and if `s ∉ S` a walk from `s` to `v` need not pass
-through `S` at all. The examples in `TauCeti.Examples.Combinatorics.Network.Dijkstra` show both.
+Both hypotheses beyond the minimality of $`e` are needed: an arrow of negative weight entering a
+vertex of $`S` can shorten the route to $`v`, and if $`s \notin S` a walk from $`s` to $`v` need not
+pass through $`S` at all. The examples in
+{module -checked}`TauCeti.Examples.Combinatorics.Network.Dijkstra` show both.
 
 ## Main statements
 
-* `TauCeti.le_walkWeight_of_forall_le_add` and `TauCeti.IsDist.le_of_forall_le_add`: a lower
-  bound for `d x + w e'` over the arrows `e'` leaving `S` is a lower bound for the weights of the
-  walks from `s` to vertices outside `S`, and for their distances.
-* `TauCeti.isDist_add_of_min_leaving`: `d u + w e` is the distance from `s` to `v`.
-* `TauCeti.isDist_eq_add_of_min_leaving`: if `d v` is the distance from `s` to `v`, then
-  `d v = d u + w e`.
+* {forward}`TauCeti.le_walkWeight_of_forall_le_add` and
+  {forward}`TauCeti.IsDist.le_of_forall_le_add`: a lower bound for $`d(x) + w(e')` over the arrows
+  $`e'` leaving $`S` is a lower bound for the weights of the walks from $`s` to vertices outside
+  $`S`, and for their distances.
+* {forward}`TauCeti.isDist_add_of_min_leaving`: $`d(u) + w(e)` is the distance from $`s` to $`v`.
+* {forward}`TauCeti.isDist_eq_add_of_min_leaving`: if $`d(v)` is the distance from $`s` to $`v`,
+  then $`d(v) = d(u) + w(e)`.
 
 ## References
 
-* [Dijkstra1959] E. W. Dijkstra, *A note on two problems in connexion with graphs*, Numerische
+* \[Dijkstra1959\] E. W. Dijkstra, _A note on two problems in connexion with graphs_, Numerische
   Mathematik 1 (1959), 269–271.
-* [Schrijver2017] A. Schrijver, *A Course in Combinatorial Optimization*, lecture notes,
+* \[Schrijver2017\] A. Schrijver, _A Course in Combinatorial Optimization_, lecture notes,
   CWI/UvA, version of March 23, 2017, proof of Theorem 1.3, p. 6.
-* [Erickson2019] J. Erickson, *Algorithms*, first edition, 2019, Theorem 8.5, p. 287.
+* \[Erickson2019\] J. Erickson, _Algorithms_, first edition, 2019, Theorem 8.5, p. 287.
 -/
 
 public section
@@ -55,9 +60,10 @@ section Preorder
 variable [Preorder R] [AddLeftMono R] [AddRightMono R] {w : Assignment Q R} {d : V → WithTop R}
   {m : WithTop R}
 
-/-- Let the arrow weights be nonnegative, let `S` contain `s`, let `d x` be the distance from `s`
-to every `x ∈ S`, and let `m ≤ d x + w e'` for every arrow `e'` from some `x ∈ S` to some `y ∉ S`.
-Then every walk from `s` to a vertex outside `S` weighs at least `m`. -/
+/-- Let the arrow weights be nonnegative, let {lean}`S` contain {lean}`s`, let $`d(x)` be the
+distance from {lean}`s` to every $`x \in S`, and let $`m \le d x + w e'` for every arrow $`e'` from
+some $`x \in S` to some $`y \notin S`. Then every walk from {lean}`s` to a vertex outside {lean}`S`
+weighs at least {lean}`m`. -/
 theorem le_walkWeight_of_forall_le_add (hw : ∀ ⦃x y : V⦄ (e : Q x y), 0 ≤ w e) (hs : s ∈ S)
     (hd : ∀ x ∈ S, IsDist w s x (d x))
     (hm : ∀ x ∈ S, ∀ y ∉ S, ∀ e' : Q x y, m ≤ d x + (w e' : WithTop R)) {t : V} (ht : t ∉ S)
@@ -74,8 +80,8 @@ theorem le_walkWeight_of_forall_le_add (hw : ∀ ⦃x y : V⦄ (e : Q x y), 0 �
     _ = _ := by
       rw [walkWeight_comp, walkWeight_comp, walkWeight_toPath, add_assoc]
 
-/-- Under the hypotheses of `TauCeti.le_walkWeight_of_forall_le_add`, the distance from `s` to a
-vertex outside `S` is at least `m`. -/
+/-- Under the hypotheses of {name}`TauCeti.le_walkWeight_of_forall_le_add`, the distance from
+{lean}`s` to a vertex outside {lean}`S` is at least {lean}`m`. -/
 theorem IsDist.le_of_forall_le_add {t : V} {z : WithTop R} (hz : IsDist w s t z)
     (hw : ∀ ⦃x y : V⦄ (e : Q x y), 0 ≤ w e) (hs : s ∈ S) (hd : ∀ x ∈ S, IsDist w s x (d x))
     (hm : ∀ x ∈ S, ∀ y ∉ S, ∀ e' : Q x y, m ≤ d x + (w e' : WithTop R)) (ht : t ∉ S) : m ≤ z := by
@@ -83,13 +89,14 @@ theorem IsDist.le_of_forall_le_add {t : V} {z : WithTop R} (hz : IsDist w s t z)
   · exact le_top
   · exact le_walkWeight_of_forall_le_add hw hs hd hm ht p
 
-/-- **The invariant behind Dijkstra's method.** Let the arrow weights be nonnegative, let `S`
-contain `s`, and let `d x` be the distance from `s` to every `x ∈ S`. If `e` is an arrow from
-`u ∈ S` to `v ∉ S` such that `d u + w e ≤ d x + w e'` for every arrow `e'` from some `x ∈ S` to
-some `y ∉ S`, then `d u + w e` is the distance from `s` to `v`. No finiteness is assumed.
+/-- *The invariant behind Dijkstra's method.* Let the arrow weights be nonnegative, let {lean}`S`
+contain {lean}`s`, and let $`d(x)` be the distance from {lean}`s` to every $`x \in S`. If {lean}`e`
+is an arrow from $`u \in S` to $`v \notin S` such that $`d u + w e \le d x + w e'` for every arrow
+$`e'` from some $`x \in S` to some $`y \notin S`, then {lean}`d u + w e` is the distance from
+{lean}`s` to {lean}`v`. No finiteness is assumed.
 
-The classical statement is the step of the proof of [Schrijver2017, Theorem 1.3], for nonnegative
-rational lengths, and [Erickson2019, Theorem 8.5]. -/
+The classical statement is the step of the proof of \[Schrijver2017, Theorem 1.3\], for nonnegative
+rational lengths, and \[Erickson2019, Theorem 8.5\]. -/
 theorem isDist_add_of_min_leaving (hw : ∀ ⦃x y : V⦄ (e : Q x y), 0 ≤ w e) (hs : s ∈ S)
     (hd : ∀ x ∈ S, IsDist w s x (d x)) {u v : V} (hu : u ∈ S) (hv : v ∉ S) (e : Q u v)
     (hmin : ∀ x ∈ S, ∀ y ∉ S, ∀ e' : Q x y, d u + (w e : WithTop R) ≤ d x + (w e' : WithTop R)) :
@@ -110,9 +117,9 @@ theorem isDist_add_of_min_leaving (hw : ∀ ⦃x y : V⦄ (e : Q x y), 0 ≤ w e
 
 end Preorder
 
-/-- **The invariant behind Dijkstra's method**, as an equation: under the hypotheses of
-`TauCeti.isDist_add_of_min_leaving`, if `d v` is the distance from `s` to `v`, then
-`d v = d u + w e`. -/
+/-- *The invariant behind Dijkstra's method*, as an equation: under the hypotheses of
+{name}`TauCeti.isDist_add_of_min_leaving`, if {lean}`d v` is the distance from {lean}`s` to
+{lean}`v`, then {lean}`d v = d u + w e`. -/
 theorem isDist_eq_add_of_min_leaving [PartialOrder R] [AddLeftMono R] [AddRightMono R]
     {w : Assignment Q R} {d : V → WithTop R} (hw : ∀ ⦃x y : V⦄ (e : Q x y), 0 ≤ w e) (hs : s ∈ S)
     (hd : ∀ x ∈ S, IsDist w s x (d x)) {u v : V} (hu : u ∈ S) (hv : v ∉ S) (e : Q u v)

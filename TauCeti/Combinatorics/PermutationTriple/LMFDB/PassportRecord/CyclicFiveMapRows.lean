@@ -8,37 +8,41 @@ module
 public import TauCeti.Combinatorics.PermutationTriple.LMFDB.CertificationLevel
 public import TauCeti.Combinatorics.PermutationTriple.LMFDB.PassportRecord.Examples
 public import TauCeti.Combinatorics.PermutationTriple.Passport.Cyclic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The three map rows of the passport `5T1-5_5_5`
+# The three map rows of the passport $`5T_1-{5_5}_5`
 
-The passport `5T1-5_5_5` of degree five, with cyclic monodromy and totally ramified over `0`, `1`
-and `∞`, has three isomorphism classes, represented by the triples `(r, r, r³)`, `(r, r², r²)` and
-`(r, r³, r)` for the rotation `r` of the five sheets. The LMFDB tabulates it as three map rows
-`5T1-5_5_5-a`, `5T1-5_5_5-b` and `5T1-5_5_5-c`, each a single Galois orbit stored over `ℚ` with one
-embedding entry. The stored permutations, cycle notation, and carrier strings are transcribed from
-the LMFDB downloads dated 21 November 2026. Each row is valid for the passport
-(`TauCeti.PermutationTriple.LMFDB.BelyiRecord.IsValidFor`), and each stored map label extends the
-stored passport label and agrees with the stored partitions.
+The passport $`5T_1-{5_5}_5` of degree five, with cyclic monodromy and totally ramified over $`0`,
+$`1` and $`\infty`, has three isomorphism classes, represented by the triples $`(r, r, r^3)`,
+$`(r, r^2, r^2)` and $`(r, r^3, r)` for the rotation $`r` of the five sheets. The LMFDB tabulates it
+as three map rows $`5T_1-{5_5}_5-a`, $`5T_1-{5_5}_5-b` and $`5T_1-{5_5}_5-c`, each a single Galois
+orbit stored over $`\mathbb{Q}` with one embedding entry. The stored permutations, cycle notation,
+and carrier strings are transcribed from the LMFDB downloads dated 21 November 2026. Each row is
+valid for the passport ({name}`TauCeti.PermutationTriple.LMFDB.BelyiRecord.IsValidFor`), and each
+stored map label extends the stored passport label and agrees with the stored partitions.
 
 Together with the passport row
-`TauCeti.PermutationTriple.LMFDB.cyclicFivePassportRecord`, the three rows certify the
+{name}`TauCeti.PermutationTriple.LMFDB.cyclicFivePassportRecord`, the three rows certify the
 aggregations of the passport row: three map rows carry its label, and their largest stored orbit
 size is one. They also exercise the sum formula
-`TauCeti.PermutationTriple.LMFDB.PassportRecord.IsValidAt.sum_orbitSize_eq_passSize_iff`: the
+{name}`TauCeti.PermutationTriple.LMFDB.PassportRecord.IsValidAt.sum_orbitSize_eq_passSize_iff`: the
 stored triples of the three rows are pairwise non-isomorphic, and they represent every
-class of the passport, so the stored orbit sizes sum to the stored passport size `3`. Neither fact
+class of the passport, so the stored orbit sizes sum to the stored passport size $`3`. Neither fact
 is asserted by the rows themselves; both are proved here from the classification of the passport.
 
-The passport row is primitive, its degree being prime, and stores the map row `5T1-5_5_5-a` as its
-own primitivization; that row certifies it.
+The passport row is primitive, its degree being prime, and stores the map row $`5T_1-{5_5}_5-a` as
+its own primitivization; that row certifies it.
 
-Writing `r = finRotate 5`, the stored triples of rows `a`, `b`, `c` are respectively
-`(r, r³, r)`, `(r, r, r³)`, and `(r, r², r²)`. Componentwise inversion followed by the sheet
-reversal `Fin.revPerm` identifies them with `cyclicPowTriple 5 k` for `k = 3, 1, 2`, respectively.
-Thus the database's orbit letters do not enumerate the exponent parameter in increasing order.
-The literal cycle notation is checked against each stored permutation; the orbit letters are
-external data, not an invariant derived from the exponent.
+Writing {forward_lean}`r = finRotate 5`, the stored triples of rows $`a`, $`b`, $`c` are
+respectively $`(r, r^3, r)`, $`(r, r, r^3)`, and $`(r, r^2, r^2)`. Componentwise inversion followed
+by the sheet reversal {name}`Fin.revPerm` identifies them with
+{forward_lean (ns := TauCeti.PermutationTriple.LMFDB.BelyiRecord)}`cyclicPowTriple 5 k` for
+$`k = 3, 1, 2`, respectively. Thus the database's orbit letters do not enumerate the exponent
+parameter in increasing order. The literal cycle notation is checked against each stored
+permutation; the orbit letters are external data, not an invariant derived from the exponent.
 
 The equation and map strings are carried without an algebraic interpretation. The rows contain
 no curve links or related-object labels. In particular, validity does not certify that the
@@ -48,20 +52,21 @@ an orbit certificate, which these rows do not carry.
 
 ## Main results
 
-* `TauCeti.PermutationTriple.LMFDB.isValidFor_cyclicFiveBelyiRecordA` and its companions for the
-  rows `b` and `c`: the three map rows are valid for the passport.
-* `TauCeti.PermutationTriple.LMFDB.isAggregatedFrom_cyclicFivePassportRecord`: the aggregations
-  `num_orbits = 3` and `maxdegbf = 1` of the passport row are computed from the three map rows.
-* `TauCeti.PermutationTriple.LMFDB.mapRowClasses_cyclicFivePassportRecord`: the stored triples of
-  the three map rows represent exactly the classes of the passport.
-* `TauCeti.PermutationTriple.LMFDB.sum_orbitSize_cyclicFivePassportRecord`: the stored orbit sizes
-  of the three map rows sum to the stored passport size.
-* `TauCeti.PermutationTriple.LMFDB.isPrimitivizationOf_cyclicFivePassportRecord`: the map row
-  `5T1-5_5_5-a` certifies the stored primitivization of the passport row.
+* {forward}`TauCeti.PermutationTriple.LMFDB.isValidFor_cyclicFiveBelyiRecordA` and its companions
+  for the rows $`b` and $`c`: the three map rows are valid for the passport.
+* {forward}`TauCeti.PermutationTriple.LMFDB.isAggregatedFrom_cyclicFivePassportRecord`: the
+  aggregations $`\operatorname{num\_orbits} = 3` and $`\operatorname{maxdegbf} = 1` of the passport
+  row are computed from the three map rows.
+* {forward}`TauCeti.PermutationTriple.LMFDB.mapRowClasses_cyclicFivePassportRecord`: the stored
+  triples of the three map rows represent exactly the classes of the passport.
+* {forward}`TauCeti.PermutationTriple.LMFDB.sum_orbitSize_cyclicFivePassportRecord`: the stored
+  orbit sizes of the three map rows sum to the stored passport size.
+* {forward}`TauCeti.PermutationTriple.LMFDB.isPrimitivizationOf_cyclicFivePassportRecord`: the map
+  row $`5T_1-{5_5}_5-a` certifies the stored primitivization of the passport row.
 
 ## References
 
-* M. Musty, S. Schiavone, J. Sijsling, J. Voight, *A database of Belyi maps*, Proceedings of the
+* M. Musty, S. Schiavone, J. Sijsling, J. Voight, _A database of Belyi maps_, Proceedings of the
   Thirteenth Algorithmic Number Theory Symposium, Open Book Series 2, 2019, §2.
 * LMFDB, map-row downloads, accessed 21 November 2026:
   [row a](https://www.lmfdb.org/Belyi/download_galmap_to_text/5T1-5_5_5-a),
@@ -79,9 +84,9 @@ namespace LMFDB
 
 /-! ### The three map rows -/
 
-/-- The map row `5T1-5_5_5-a`, with literal stored triple `(r, r³, r)`, for `r = finRotate 5`,
-over the base field stored as the root `1` of `X - 1`. Its curve and map strings are transcribed
-carrier data; their algebraic meaning is not certified here. -/
+/-- The map row $`5T_1-{5_5}_5-a`, with literal stored triple $`(r, r^3, r)`, for
+{forward_lean}`r = finRotate 5`, over the base field stored as the root $`1` of $`X - 1`. Its curve
+and map strings are transcribed carrier data; their algebraic meaning is not certified here. -/
 def cyclicFiveBelyiRecordA : BelyiRecord 5 where
   label := "5T1-5_5_5-a"
   plabel := "5T1-5_5_5"
@@ -101,9 +106,9 @@ def cyclicFiveBelyiRecordA : BelyiRecord 5 where
   friends := []
   storedEmbeddingCount_eq_triplesLength := rfl
 
-/-- The map row `5T1-5_5_5-b`, with literal stored triple `(r, r, r³)`, for `r = finRotate 5`,
-over the base field stored as the root `1` of `X - 1`. Its curve and map strings are transcribed
-carrier data; their algebraic meaning is not certified here. -/
+/-- The map row $`5T_1-{5_5}_5-b`, with literal stored triple $`(r, r, r^3)`, for
+{forward_lean}`r = finRotate 5`, over the base field stored as the root $`1` of $`X - 1`. Its curve
+and map strings are transcribed carrier data; their algebraic meaning is not certified here. -/
 def cyclicFiveBelyiRecordB : BelyiRecord 5 where
   label := "5T1-5_5_5-b"
   plabel := "5T1-5_5_5"
@@ -123,9 +128,9 @@ def cyclicFiveBelyiRecordB : BelyiRecord 5 where
   friends := []
   storedEmbeddingCount_eq_triplesLength := rfl
 
-/-- The map row `5T1-5_5_5-c`, with literal stored triple `(r, r², r²)`, for `r = finRotate 5`,
-over the base field stored as the root `1` of `X - 1`. Its curve and map strings are transcribed
-carrier data; their algebraic meaning is not certified here. -/
+/-- The map row $`5T_1-{5_5}_5-c`, with literal stored triple $`(r, r^2, r^2)`, for
+{forward_lean}`r = finRotate 5`, over the base field stored as the root $`1` of $`X - 1`. Its curve
+and map strings are transcribed carrier data; their algebraic meaning is not certified here. -/
 def cyclicFiveBelyiRecordC : BelyiRecord 5 where
   label := "5T1-5_5_5-c"
   plabel := "5T1-5_5_5"
@@ -145,7 +150,7 @@ def cyclicFiveBelyiRecordC : BelyiRecord 5 where
   friends := []
   storedEmbeddingCount_eq_triplesLength := rfl
 
-/-- The literal stored permutations of the map row `5T1-5_5_5-a`. -/
+/-- The literal stored permutations of the map row $`5T_1-{5_5}_5-a`. -/
 @[simp] theorem cyclicFiveBelyiRecordA_triples :
     cyclicFiveBelyiRecordA.triples =
       [⟨(finRotate 5, finRotate 5 ^ 3, finRotate 5), by decide⟩] := by
@@ -156,13 +161,13 @@ def cyclicFiveBelyiRecordC : BelyiRecord 5 where
     cyclicPowTriple_σinf]
   decide +kernel
 
-/-- The literal stored cycle notation of the map row `5T1-5_5_5-a`. -/
+/-- The literal stored cycle notation of the map row $`5T_1-{5_5}_5-a`. -/
 @[simp] theorem cyclicFiveBelyiRecordA_triplesCyc :
     cyclicFiveBelyiRecordA.triplesCyc =
       [([[0, 1, 2, 3, 4]], [[0, 3, 1, 4, 2]], [[0, 1, 2, 3, 4]])] := by
   simp only [cyclicFiveBelyiRecordA]
 
-/-- The literal stored permutations of the map row `5T1-5_5_5-b`. -/
+/-- The literal stored permutations of the map row $`5T_1-{5_5}_5-b`. -/
 @[simp] theorem cyclicFiveBelyiRecordB_triples :
     cyclicFiveBelyiRecordB.triples =
       [⟨(finRotate 5, finRotate 5, finRotate 5 ^ 3), by decide⟩] := by
@@ -173,13 +178,13 @@ def cyclicFiveBelyiRecordC : BelyiRecord 5 where
     cyclicPowTriple_σinf]
   decide +kernel
 
-/-- The literal stored cycle notation of the map row `5T1-5_5_5-b`. -/
+/-- The literal stored cycle notation of the map row $`5T_1-{5_5}_5-b`. -/
 @[simp] theorem cyclicFiveBelyiRecordB_triplesCyc :
     cyclicFiveBelyiRecordB.triplesCyc =
       [([[0, 1, 2, 3, 4]], [[0, 1, 2, 3, 4]], [[0, 3, 1, 4, 2]])] := by
   simp only [cyclicFiveBelyiRecordB]
 
-/-- The literal stored permutations of the map row `5T1-5_5_5-c`. -/
+/-- The literal stored permutations of the map row $`5T_1-{5_5}_5-c`. -/
 @[simp] theorem cyclicFiveBelyiRecordC_triples :
     cyclicFiveBelyiRecordC.triples =
       [⟨(finRotate 5, finRotate 5 ^ 2, finRotate 5 ^ 2), by decide⟩] := by
@@ -190,16 +195,16 @@ def cyclicFiveBelyiRecordC : BelyiRecord 5 where
     cyclicPowTriple_σinf]
   decide +kernel
 
-/-- The literal stored cycle notation of the map row `5T1-5_5_5-c`. -/
+/-- The literal stored cycle notation of the map row $`5T_1-{5_5}_5-c`. -/
 @[simp] theorem cyclicFiveBelyiRecordC_triplesCyc :
     cyclicFiveBelyiRecordC.triplesCyc =
       [([[0, 1, 2, 3, 4]], [[0, 2, 4, 1, 3]], [[0, 2, 4, 1, 3]])] := by
   simp only [cyclicFiveBelyiRecordC]
 
-/-- A map row storing the database form of the sheet reversal of
-`cyclicPowTriple 5 k`, for `k` and `k + 1` prime to `5`, written by its single cycle-notation entry,
-with orbit size one, the partitions `[5]` at each branch point and genus two, is valid for the
-passport `5T1-5_5_5`. -/
+/-- A map row storing the database form of the sheet reversal of {lean}`cyclicPowTriple 5 k`, for
+{lean}`k` and $`k + 1` prime to $`5`, written by its single cycle-notation entry, with orbit size
+one, the partitions $`[5]` at each branch point and genus two, is valid for the passport
+$`5T_1-{5_5}_5`. -/
 private theorem isValidFor_of_triples_eq_revPerm_smul_cyclicPowTriple {q : BelyiRecord 5} {k : ℕ}
     (hk : k.Coprime 5) (hk' : (k + 1).Coprime 5) {c : CycleNotationTriple 5} (hdeg : q.deg = 5)
     (horbitSize : q.orbitSize = 1)
@@ -222,7 +227,7 @@ private theorem isValidFor_of_triples_eq_revPerm_smul_cyclicPowTriple {q : Belyi
     (by rw [hg, StoredTriple.toTriple_equivOppositeConvention, genus_smul,
       genus_cyclicPowTriple hk hk'])
 
-/-- The map row `5T1-5_5_5-a` is valid for the passport `5T1-5_5_5`. -/
+/-- The map row $`5T_1-{5_5}_5-a` is valid for the passport $`5T_1-{5_5}_5`. -/
 theorem isValidFor_cyclicFiveBelyiRecordA :
     cyclicFiveBelyiRecordA.IsValidFor (PassportSpec.cyclicTotallyRamified 5) :=
   isValidFor_of_triples_eq_revPerm_smul_cyclicPowTriple (k := 3) (by decide) (by decide)
@@ -233,7 +238,7 @@ theorem isValidFor_cyclicFiveBelyiRecordA :
         ⟨by decide, by decide, by decide⟩⟩)
     rfl rfl
 
-/-- The map row `5T1-5_5_5-b` is valid for the passport `5T1-5_5_5`. -/
+/-- The map row $`5T_1-{5_5}_5-b` is valid for the passport $`5T_1-{5_5}_5`. -/
 theorem isValidFor_cyclicFiveBelyiRecordB :
     cyclicFiveBelyiRecordB.IsValidFor (PassportSpec.cyclicTotallyRamified 5) :=
   isValidFor_of_triples_eq_revPerm_smul_cyclicPowTriple (k := 1) (by decide) (by decide)
@@ -244,7 +249,7 @@ theorem isValidFor_cyclicFiveBelyiRecordB :
         ⟨by decide, by decide, by decide⟩⟩)
     rfl rfl
 
-/-- The map row `5T1-5_5_5-c` is valid for the passport `5T1-5_5_5`. -/
+/-- The map row $`5T_1-{5_5}_5-c` is valid for the passport $`5T_1-{5_5}_5`. -/
 theorem isValidFor_cyclicFiveBelyiRecordC :
     cyclicFiveBelyiRecordC.IsValidFor (PassportSpec.cyclicTotallyRamified 5) :=
   isValidFor_of_triples_eq_revPerm_smul_cyclicPowTriple (k := 2) (by decide) (by decide)
@@ -259,38 +264,38 @@ theorem isValidFor_cyclicFiveBelyiRecordC :
 
 namespace BelyiRecord
 
-/-- The map label `5T1-5_5_5-a` parses to the passport `5T1-5_5_5` and the orbit `a`. -/
+/-- The map label $`5T_1-{5_5}_5-a` parses to the passport $`5T_1-{5_5}_5` and the orbit $`a`. -/
 theorem parseMapLabel_cyclicFiveBelyiRecordA :
     parseMapLabel 5 cyclicFiveBelyiRecordA.label = some (⟨⟨0, by simp⟩, {5}, {5}, {5}⟩, "a") := by
   rw [parseMapLabel_eq_some_iff_append]
   exact ⟨cyclicFivePassportRecord.plabel, by decide +kernel, by decide +kernel,
     by simp, PassportRecord.parsePassportLabel_cyclicFivePassportRecord⟩
 
-/-- The map label `5T1-5_5_5-b` parses to the passport `5T1-5_5_5` and the orbit `b`. -/
+/-- The map label $`5T_1-{5_5}_5-b` parses to the passport $`5T_1-{5_5}_5` and the orbit $`b`. -/
 theorem parseMapLabel_cyclicFiveBelyiRecordB :
     parseMapLabel 5 cyclicFiveBelyiRecordB.label = some (⟨⟨0, by simp⟩, {5}, {5}, {5}⟩, "b") := by
   rw [parseMapLabel_eq_some_iff_append]
   exact ⟨cyclicFivePassportRecord.plabel, by decide +kernel, by decide +kernel,
     by simp, PassportRecord.parsePassportLabel_cyclicFivePassportRecord⟩
 
-/-- The map label `5T1-5_5_5-c` parses to the passport `5T1-5_5_5` and the orbit `c`. -/
+/-- The map label $`5T_1-{5_5}_5-c` parses to the passport $`5T_1-{5_5}_5` and the orbit $`c`. -/
 theorem parseMapLabel_cyclicFiveBelyiRecordC :
     parseMapLabel 5 cyclicFiveBelyiRecordC.label = some (⟨⟨0, by simp⟩, {5}, {5}, {5}⟩, "c") := by
   rw [parseMapLabel_eq_some_iff_append]
   exact ⟨cyclicFivePassportRecord.plabel, by decide +kernel, by decide +kernel,
     by simp, PassportRecord.parsePassportLabel_cyclicFivePassportRecord⟩
 
-/-- The stored label of the map row `5T1-5_5_5-a` extends its passport label and agrees with its
+/-- The stored label of the map row $`5T_1-{5_5}_5-a` extends its passport label and agrees with its
 stored partitions. -/
 theorem hasValidLabel_cyclicFiveBelyiRecordA : cyclicFiveBelyiRecordA.HasValidLabel :=
   (hasValidLabel_iff_of_parse parseMapLabel_cyclicFiveBelyiRecordA).mpr ⟨by decide +kernel, rfl⟩
 
-/-- The stored label of the map row `5T1-5_5_5-b` extends its passport label and agrees with its
+/-- The stored label of the map row $`5T_1-{5_5}_5-b` extends its passport label and agrees with its
 stored partitions. -/
 theorem hasValidLabel_cyclicFiveBelyiRecordB : cyclicFiveBelyiRecordB.HasValidLabel :=
   (hasValidLabel_iff_of_parse parseMapLabel_cyclicFiveBelyiRecordB).mpr ⟨by decide +kernel, rfl⟩
 
-/-- The stored label of the map row `5T1-5_5_5-c` extends its passport label and agrees with its
+/-- The stored label of the map row $`5T_1-{5_5}_5-c` extends its passport label and agrees with its
 stored partitions. -/
 theorem hasValidLabel_cyclicFiveBelyiRecordC : cyclicFiveBelyiRecordC.HasValidLabel :=
   (hasValidLabel_iff_of_parse parseMapLabel_cyclicFiveBelyiRecordC).mpr ⟨by decide +kernel, rfl⟩
@@ -309,7 +314,7 @@ end BelyiRecord
 
 /-! ### Reconciliation with the passport row -/
 
-/-- All three map rows carry the passport label `5T1-5_5_5`. -/
+/-- All three map rows carry the passport label $`5T_1-{5_5}_5`. -/
 theorem mapRows_cyclicFivePassportRecord :
     cyclicFivePassportRecord.mapRows
         [cyclicFiveBelyiRecordA, cyclicFiveBelyiRecordB, cyclicFiveBelyiRecordC] =
@@ -318,7 +323,7 @@ theorem mapRows_cyclicFivePassportRecord :
   simp [cyclicFivePassportRecord, cyclicFiveBelyiRecordA, cyclicFiveBelyiRecordB,
     cyclicFiveBelyiRecordC]
 
-/-- The aggregations of the passport row `5T1-5_5_5` are computed from its three map rows: three
+/-- The aggregations of the passport row $`5T_1-{5_5}_5` are computed from its three map rows: three
 rows carry its label, and their largest stored orbit size is one. -/
 theorem isAggregatedFrom_cyclicFivePassportRecord :
     cyclicFivePassportRecord.IsAggregatedFrom
@@ -351,7 +356,7 @@ theorem pairwise_not_equivalent_flatMap_triples_cyclicFivePassportRecord :
 
 open scoped Classical in
 /-- The stored triples of the three map rows represent exactly the isomorphism classes of the
-passport `5T1-5_5_5`. -/
+passport $`5T_1-{5_5}_5`. -/
 theorem mapRowClasses_cyclicFivePassportRecord :
     cyclicFivePassportRecord.mapRowClasses
         [cyclicFiveBelyiRecordA, cyclicFiveBelyiRecordB, cyclicFiveBelyiRecordC] =
@@ -371,8 +376,8 @@ theorem mapRowClasses_cyclicFivePassportRecord :
     Finset.mem_singleton, eq_comm, IsoClass.mk_smul]
   tauto
 
-/-- **The sum formula for `5T1-5_5_5`.** The stored orbit sizes of the three map rows sum to the
-stored passport size `3`: their stored triples are pairwise non-isomorphic, and represent every
+/-- *The sum formula for $`5T_1-{5_5}_5`.* The stored orbit sizes of the three map rows sum to the
+stored passport size $`3`: their stored triples are pairwise non-isomorphic, and represent every
 class of the passport. -/
 theorem sum_orbitSize_cyclicFivePassportRecord :
     ((cyclicFivePassportRecord.mapRows
@@ -389,8 +394,8 @@ theorem sum_orbitSize_cyclicFivePassportRecord :
   · exact isValidFor_cyclicFiveBelyiRecordB
   · exact isValidFor_cyclicFiveBelyiRecordC
 
-/-- The map row `5T1-5_5_5-a` certifies the stored primitivization of the passport row
-`5T1-5_5_5`, which is primitive. -/
+/-- The map row $`5T_1-{5_5}_5-a` certifies the stored primitivization of the passport row
+$`5T_1-{5_5}_5`, which is primitive. -/
 theorem isPrimitivizationOf_cyclicFivePassportRecord :
     cyclicFiveBelyiRecordA.IsPrimitivizationOf cyclicFivePassportRecord
       ⟨cyclicPowTriple 5 1, isConnected_cyclicPowTriple (by decide)⟩ :=

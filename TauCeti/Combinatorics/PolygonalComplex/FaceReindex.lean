@@ -6,38 +6,48 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Combinatorics.PolygonalComplex.Iso
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Changing the starting points and the orientations of the faces of a polygonal complex
 
 A polygonal complex records each face as a closed sequence of darts read from a chosen starting
 point in a chosen direction. In a cell complex in the sense of Gallier and Xu neither choice is
-part of the data: the boundary of a face is a cyclically ordered sequence, and the inverse `A⁻¹`
-of a face `A` with boundary `a₁ ⋯ aₙ` has boundary `aₙ⁻¹ ⋯ a₁⁻¹`.
+part of the data: the boundary of a face is a cyclically ordered sequence, and the inverse $`A^{-1}`
+of a face $`A` with boundary $`a_1 \cdots a_n` has boundary $`a_n^{-1} \cdots a_1^{-1}`.
 
-This file makes the two changes of presentation explicit. `PolygonalComplex.rotateFaces` moves the
-starting point of each face, and `PolygonalComplex.reverseFaces` replaces chosen faces by their
-inverses. Both give complexes isomorphic to the original one, by an isomorphism which is the
-identity on the one-skeleton and on the faces (`PolygonalComplex.rotateFacesIso`,
-`PolygonalComplex.reverseFacesIso`). Consequently link degrees, the surface-link condition, the
-Euler characteristic and orientability are unchanged. Both changes carry a surface model to a
-surface model (`SurfaceModel.rotateFaces`, `SurfaceModel.reverseFaces`) with the same boundary
-darts and boundary germs. Shifts of the starting points add up
-(`PolygonalComplex.rotateFaces_rotateFaces`), and reversing the same faces twice gives back the
-complex (`PolygonalComplex.reverseFaces_reverseFaces_self`).
+This file makes the two changes of presentation explicit.
+{forward (full := TauCeti.PolygonalComplex.rotateFaces)}`PolygonalComplex.rotateFaces` moves the
+starting point of each face, and
+{forward (full := TauCeti.PolygonalComplex.reverseFaces)}`PolygonalComplex.reverseFaces` replaces
+chosen faces by their inverses. Both give complexes isomorphic to the original one, by an
+isomorphism which is the identity on the one-skeleton and on the faces
+({forward (full := TauCeti.PolygonalComplex.rotateFacesIso)}`PolygonalComplex.rotateFacesIso`,
+{forward (full := TauCeti.PolygonalComplex.reverseFacesIso)}`PolygonalComplex.reverseFacesIso`).
+Consequently link degrees, the surface-link condition, the Euler characteristic and orientability
+are unchanged. Both changes carry a surface model to a surface model
+({forward (full := TauCeti.SurfaceModel.rotateFaces)}`SurfaceModel.rotateFaces`,
+{forward (full := TauCeti.SurfaceModel.reverseFaces)}`SurfaceModel.reverseFaces`) with the same
+boundary darts and boundary germs. Shifts of the starting points add up
+({forward (full := TauCeti.PolygonalComplex.rotateFaces_rotateFaces)}`PolygonalComplex.rotateFaces_rotateFaces`),
+and reversing the same faces twice gives back the complex
+({forward (full := TauCeti.PolygonalComplex.reverseFaces_reverseFaces_self)}`PolygonalComplex.reverseFaces_reverseFaces_self`).
 
 ## Main definitions
 
-* `TauCeti.PolygonalComplex.rotateFaces`, `TauCeti.PolygonalComplex.rotateFacesIso`: cyclic change
-  of the starting points of the faces.
-* `TauCeti.PolygonalComplex.reverseFaces`, `TauCeti.PolygonalComplex.reverseFacesIso`: reversal of
-  the orientations of some faces.
-* `TauCeti.SurfaceModel.rotateFaces`, `TauCeti.SurfaceModel.reverseFaces`: the same changes for
-  surface models.
+* {forward}`TauCeti.PolygonalComplex.rotateFaces`,
+  {forward}`TauCeti.PolygonalComplex.rotateFacesIso`: cyclic change of the starting points of the
+  faces.
+* {forward}`TauCeti.PolygonalComplex.reverseFaces`,
+  {forward}`TauCeti.PolygonalComplex.reverseFacesIso`: reversal of the orientations of some faces.
+* {forward}`TauCeti.SurfaceModel.rotateFaces`, {forward}`TauCeti.SurfaceModel.reverseFaces`: the
+  same changes for surface models.
 
 ## References
 
-* J. Gallier, D. Xu, *A Guide to the Classification Theorem for Compact Surfaces*, Springer, 2013,
+* J. Gallier, D. Xu, _A Guide to the Classification Theorem for Compact Surfaces_, Springer, 2013,
   Chapter 6, Definitions 6.1 and 6.4.
 -/
 
@@ -53,9 +63,9 @@ variable (C : PolygonalComplex.{u, v, w})
 
 /-! ### Cyclic changes of starting points -/
 
-/-- The polygonal complex obtained by moving the starting point of each face `f` forward by `k f`
-sides: its `i`-th side is the `(i + k f)`-th side of `f`, cyclically. The one-skeleton, the faces
-and their numbers of sides are unchanged; the definition is exposed so that they are seen to
+/-- The polygonal complex obtained by moving the starting point of each face $`f` forward by $`k(f)`
+sides: its $`i`-th side is the $`(i + k(f))`-th side of $`f`, cyclically. The one-skeleton, the
+faces and their numbers of sides are unchanged; the definition is exposed so that they are seen to
 be. -/
 abbrev rotateFaces (k : C.Face → ℕ) : PolygonalComplex.{u, v, w} where
   graph := C.graph
@@ -86,12 +96,12 @@ abbrev rotateFaces (k : C.Face → ℕ) : PolygonalComplex.{u, v, w} where
       C.cornerVertex ⟨c.1, (finRotate (C.sides c.1) ^ k c.1) c.2⟩ := by
   rw [← src_outgoing, ← src_outgoing, outgoing_rotateFaces]
 
-/-- Moving the starting points by `0` does not change the complex. -/
+/-- Moving the starting points by $`0` does not change the complex. -/
 @[simp] theorem rotateFaces_zero : C.rotateFaces 0 = C := by
   obtain ⟨⟩ := C
   simp only [rotateFaces, Pi.zero_apply, pow_zero, Equiv.Perm.one_apply]
 
-/-- Moving the starting points by `k` and then by `k'` moves them by `k + k'`. -/
+/-- Moving the starting points by {lean}`k` and then by {lean}`k'` moves them by $`k + k'`. -/
 theorem rotateFaces_rotateFaces (k k' : C.Face → ℕ) :
     (C.rotateFaces k).rotateFaces k' = C.rotateFaces (k + k') := by
   simp only [rotateFaces, Pi.add_apply, pow_add, Equiv.Perm.mul_apply]
@@ -162,10 +172,10 @@ def rotateFacesIso (k : C.Face → ℕ) : C.Iso (C.rotateFaces k) where
 
 /-! ### Reversal of face orientations -/
 
-/-- The polygonal complex obtained by reversing the orientation of the faces `f` with
-`s f = true`: such a face is traversed backwards, so its `i`-th side is the reverse of the side of
-`f` at the opposite position. It is reducible, so that its one-skeleton, faces and numbers of sides
-are seen to be those of `C`. -/
+/-- The polygonal complex obtained by reversing the orientation of the faces $`f` with
+$`s(f) = \operatorname{true}`: such a face is traversed backwards, so its $`i`-th side is the
+reverse of the side of $`f` at the opposite position. It is reducible, so that its one-skeleton,
+faces and numbers of sides are seen to be those of {lean}`C`. -/
 abbrev reverseFaces (s : C.Face → Bool) : PolygonalComplex.{u, v, w} where
   graph := C.graph
   Face := C.Face
@@ -205,8 +215,8 @@ abbrev reverseFaces (s : C.Face → Bool) : PolygonalComplex.{u, v, w} where
 /-- Reversing no face does not change the complex. -/
 @[simp] theorem reverseFaces_false : C.reverseFaces (fun _ => false) = C := (rfl)
 
-/-- Reversing the faces chosen by `s` and then those chosen by `t` reverses the faces chosen by
-exactly one of them. -/
+/-- Reversing the faces chosen by {lean}`s` and then those chosen by {lean}`t` reverses the faces
+chosen by exactly one of them. -/
 theorem reverseFaces_reverseFaces (s t : C.Face → Bool) :
     (C.reverseFaces s).reverseFaces t = C.reverseFaces (fun f => s f ^^ t f) := by
   dsimp only [reverseFaces]
@@ -310,20 +320,20 @@ namespace SurfaceModel
 
 variable (S : SurfaceModel.{u, v, w})
 
-/-- The surface model obtained by moving the starting point of each face `f` forward by `k f`
+/-- The surface model obtained by moving the starting point of each face $`f` forward by $`k(f)`
 sides. It is reducible, so that its underlying complex is seen to be
-`S.toPolygonalComplex.rotateFaces k`. -/
+{lean}`S.toPolygonalComplex.rotateFaces k`. -/
 abbrev rotateFaces (k : S.Face → ℕ) : SurfaceModel.{u, v, w} :=
   S.ofIso (S.rotateFacesIso k)
 
 @[simp] theorem toPolygonalComplex_rotateFaces (k : S.Face → ℕ) :
     (S.rotateFaces k).toPolygonalComplex = S.toPolygonalComplex.rotateFaces k := (rfl)
 
-/-- Moving the starting points by `0` does not change the surface model. -/
+/-- Moving the starting points by $`0` does not change the surface model. -/
 @[simp] theorem rotateFaces_zero : S.rotateFaces 0 = S :=
   toPolygonalComplex_injective S.toPolygonalComplex.rotateFaces_zero
 
-/-- Moving the starting points by `k` and then by `k'` moves them by `k + k'`. -/
+/-- Moving the starting points by {lean}`k` and then by {lean}`k'` moves them by $`k + k'`. -/
 theorem rotateFaces_rotateFaces (k k' : S.Face → ℕ) :
     (S.rotateFaces k).rotateFaces k' = S.rotateFaces (k + k') :=
   toPolygonalComplex_injective (S.toPolygonalComplex.rotateFaces_rotateFaces k k')
@@ -338,9 +348,9 @@ theorem boundaryGerms_rotateFaces (k : S.Face → ℕ) (v : S.graph.V) :
     (S.rotateFaces k).boundaryGerms v = S.boundaryGerms v := by
   simp
 
-/-- The surface model obtained by reversing the orientation of the faces `f` with `s f = true`.
-It is reducible, so that its underlying complex is seen to be
-`S.toPolygonalComplex.reverseFaces s`. -/
+/-- The surface model obtained by reversing the orientation of the faces $`f` with
+$`s(f) = \operatorname{true}`. It is reducible, so that its underlying complex is seen to be
+{lean}`S.toPolygonalComplex.reverseFaces s`. -/
 abbrev reverseFaces (s : S.Face → Bool) : SurfaceModel.{u, v, w} :=
   S.ofIso (S.reverseFacesIso s)
 
@@ -351,8 +361,8 @@ abbrev reverseFaces (s : S.Face → Bool) : SurfaceModel.{u, v, w} :=
 @[simp] theorem reverseFaces_false : S.reverseFaces (fun _ => false) = S :=
   toPolygonalComplex_injective S.toPolygonalComplex.reverseFaces_false
 
-/-- Reversing the faces chosen by `s` and then those chosen by `t` reverses the faces chosen by
-exactly one of them. -/
+/-- Reversing the faces chosen by {lean}`s` and then those chosen by {lean}`t` reverses the faces
+chosen by exactly one of them. -/
 theorem reverseFaces_reverseFaces (s t : S.Face → Bool) :
     (S.reverseFaces s).reverseFaces t = S.reverseFaces (fun f => s f ^^ t f) :=
   toPolygonalComplex_injective (S.toPolygonalComplex.reverseFaces_reverseFaces s t)

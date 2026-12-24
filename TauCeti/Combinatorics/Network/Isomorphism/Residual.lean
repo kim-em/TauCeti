@@ -8,20 +8,26 @@ module
 public import TauCeti.Combinatorics.Network.Isomorphism.Basic
 -- The groupoid proofs compute the arrow maps of `Iso.refl`, `Iso.trans`, and `Iso.symm`.
 import all TauCeti.Combinatorics.Network.Isomorphism.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Residual networks under network isomorphisms
 
-A bounded-network isomorphism relabels the residual arrows. `Network.Iso.residualZero` packages
-this relabelling using zero capacities, so that the existing `Network.Iso.assignmentEquiv` API
-transports residual assignments without a feasible reference or additional assumptions on the
-original bound coefficients. At corresponding feasible assignments, `Network.Iso.residual`
-packages the same relabelling with the actual residual capacities.
+A bounded-network isomorphism relabels the residual arrows.
+{forward (full := TauCeti.Network.Iso.residualZero)}`Network.Iso.residualZero` packages this
+relabelling using zero capacities, so that the existing
+{name (full := TauCeti.Network.Iso.assignmentEquiv)}`Network.Iso.assignmentEquiv` API transports
+residual assignments without a feasible reference or additional assumptions on the original bound
+coefficients. At corresponding feasible assignments,
+{forward (full := TauCeti.Network.Iso.residual)}`Network.Iso.residual` packages the same relabelling
+with the actual residual capacities.
 
-Forward and reverse tags are preserved, even for loops and antiparallel arrows. Transport
-commutes with capacities, net changes, updates, and canonical differences without finiteness.
-The existing `Network.Iso` API also transports walks and, under finiteness, excess,
-circulations, and flows.
+Forward and reverse tags are preserved, even for loops and antiparallel arrows. Transport commutes
+with capacities, net changes, updates, and canonical differences without finiteness. The existing
+{name (full := TauCeti.Network.Iso)}`Network.Iso` API also transports walks and, under finiteness,
+excess, circulations, and flows.
 -/
 
 public section
@@ -97,7 +103,7 @@ theorem residualZero_symm (e : N ≃ₙ M) : e.symm.residualZero = e.residualZer
     residual_homOfEq]
   cases a <;> simp [inverseHomEquiv_apply]
 
-/-- Assignment transport preserves evaluation on a relabelled residual arrow in `Sum.map`
+/-- Assignment transport preserves evaluation on a relabelled residual arrow in {name}`Sum.map`
 normal form. -/
 @[simp]
 theorem assignmentEquiv_residualZero_apply {R : Type w'} (e : N ≃ₙ M)

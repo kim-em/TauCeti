@@ -13,57 +13,61 @@ import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Algebra.Order.Group.Int
 import Mathlib.Order.Interval.Set.Disjoint
 import Mathlib.Tactic.FinCases
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The poset of all minimum cuts
 
-Let `f` be a maximum bounded `s`–`t` assignment between distinct terminals. Keep only the residual
-arrows of positive capacity, and collapse each strongly connected component of the resulting
-quiver to a point: these *residual components* are partially ordered by reachability. The
+Let $`f` be a maximum bounded $`s`–$`t` assignment between distinct terminals. Keep only the
+residual arrows of positive capacity, and collapse each strongly connected component of the
+resulting quiver to a point: these _residual components_ are partially ordered by reachability. The
 minimum cuts are exactly the terminal-separating vertex sets closed under positive residual
 reachability. So every minimum cut contains the components reachable from the component of the
 source, and avoids those from which the component of the sink is reachable; these two families of
-components are disjoint because `f` admits no augmenting walk. A minimum cut is then determined
-by the remaining *free* components it contains, and these form an arbitrary upper set of the free
+components are disjoint because $`f` admits no augmenting walk. A minimum cut is then determined by
+the remaining _free_ components it contains, and these form an arbitrary upper set of the free
 components.
 
-This identifies the lattice of minimum cuts, ordered by inclusion, with the lattice of upper sets
-of the finite poset of free components, also ordered by inclusion. Since Mathlib orders
-`UpperSet` by reverse inclusion, the target of the order isomorphism is `(UpperSet _)ᵒᵈ`. Unions
-and intersections of minimum cuts correspond to unions and intersections of upper sets, the
-smallest and largest minimum cuts to the empty and the full upper set, and the minimum cut is
-unique exactly when there is no free component.
+This identifies the lattice of minimum cuts, ordered by inclusion, with the lattice of upper sets of
+the finite poset of free components, also ordered by inclusion. Since Mathlib orders
+{name}`UpperSet` by reverse inclusion, the target of the order isomorphism is the order dual
+{name}`OrderDual` of {name}`UpperSet`. Unions and intersections of minimum cuts correspond to unions
+and intersections of upper sets, the smallest and largest minimum cuts to the empty and the full
+upper set, and the minimum cut is unique exactly when there is no free component.
 
-The bounds may be negative and the value of `f` may have either sign; the ordinary-flow
+The bounds may be negative and the value of $`f` may have either sign; the ordinary-flow
 statements follow by specialization.
 
 ## Main definitions
 
-* `TauCeti.BoundedFlow.ResidualComponent`: the strongly connected components of the positive
-  residual quiver of `f`, partially ordered by reachability.
-* `TauCeti.BoundedFlow.FreeComponent`: the residual components neither reachable from the
+* {forward}`TauCeti.BoundedFlow.ResidualComponent`: the strongly connected components of the
+  positive residual quiver of $`f`, partially ordered by reachability.
+* {forward}`TauCeti.BoundedFlow.FreeComponent`: the residual components neither reachable from the
   component of the source nor reaching the component of the sink.
-* `TauCeti.BoundedFlow.IsMaximum.minimizersOrderIso`: the order isomorphism between the minimum
-  cuts and the upper sets of free components, ordered by inclusion.
+* {forward}`TauCeti.BoundedFlow.IsMaximum.minimizersOrderIso`: the order isomorphism between the
+  minimum cuts and the upper sets of free components, ordered by inclusion.
 
 ## Main results
 
-* `TauCeti.BoundedFlow.IsMaximum.disjoint_Ici_Iic`: no residual component is both reachable from
-  the source and reaches the sink.
-* `TauCeti.BoundedFlow.IsMaximum.mem_of_residualComponent_le` and
-  `TauCeti.BoundedFlow.IsMaximum.notMem_of_residualComponent_le`: the forced components.
-* `TauCeti.BoundedFlow.IsMaximum.mem_minimizersOrderIso_symm_iff`: the vertex-membership formula
-  for the minimum cut of an upper set of free components.
-* `TauCeti.BoundedFlow.IsMaximum.coe_minimizersOrderIso_sup` and
-  `TauCeti.BoundedFlow.IsMaximum.coe_minimizersOrderIso_inf`: unions and intersections correspond.
-* `TauCeti.BoundedFlow.IsMaximum.minimizersOrderIso_symm_top` and
-  `TauCeti.BoundedFlow.IsMaximum.minimizersOrderIso_symm_bot`: the empty and full upper sets give
-  the smallest and largest minimum cuts.
-* `TauCeti.BoundedFlow.IsMaximum.existsUnique_isMinimum_iff_isEmpty`: the minimum cut is unique
-  exactly when there is no free component.
-* `TauCeti.Flow.IsMaximum.minimizersOrderIso`: the ordinary-flow specialization, with
-  `TauCeti.Flow.IsMaximum.minimizersOrderIso_symm_top` and
-  `TauCeti.Flow.IsMaximum.minimizersOrderIso_symm_bot` identifying its smallest and largest
+* {forward}`TauCeti.BoundedFlow.IsMaximum.disjoint_Ici_Iic`: no residual component is both reachable
+  from the source and reaches the sink.
+* {forward}`TauCeti.BoundedFlow.IsMaximum.mem_of_residualComponent_le` and
+  {forward}`TauCeti.BoundedFlow.IsMaximum.notMem_of_residualComponent_le`: the forced components.
+* {forward}`TauCeti.BoundedFlow.IsMaximum.mem_minimizersOrderIso_symm_iff`: the vertex-membership
+  formula for the minimum cut of an upper set of free components.
+* {forward}`TauCeti.BoundedFlow.IsMaximum.coe_minimizersOrderIso_sup` and
+  {forward}`TauCeti.BoundedFlow.IsMaximum.coe_minimizersOrderIso_inf`: unions and intersections
+  correspond.
+* {forward}`TauCeti.BoundedFlow.IsMaximum.minimizersOrderIso_symm_top` and
+  {forward}`TauCeti.BoundedFlow.IsMaximum.minimizersOrderIso_symm_bot`: the empty and full upper
+  sets give the smallest and largest minimum cuts.
+* {forward}`TauCeti.BoundedFlow.IsMaximum.existsUnique_isMinimum_iff_isEmpty`: the minimum cut is
+  unique exactly when there is no free component.
+* {forward}`TauCeti.Flow.IsMaximum.minimizersOrderIso`: the ordinary-flow specialization, with
+  {forward}`TauCeti.Flow.IsMaximum.minimizersOrderIso_symm_top` and
+  {forward}`TauCeti.Flow.IsMaximum.minimizersOrderIso_symm_bot` identifying its smallest and largest
   minimum cuts.
 
 ## References
@@ -90,26 +94,26 @@ section Component
 variable [AddCommGroup K] [Preorder K]
 variable {lo hi : Assignment Q K} {s t : V} (f : BoundedFlow lo hi s t)
 
-/-- The *residual components* of a bounded `s`–`t` assignment `f`: the strongly connected
-components of the quiver of residual arrows of positive capacity for `f`. They are partially
-ordered by reachability along such arrows. -/
+/-- The _residual components_ of a bounded {lean}`s`–{lean}`t` assignment {lean}`f`: the strongly
+connected components of the quiver of residual arrows of positive capacity for {lean}`f`. They are
+partially ordered by reachability along such arrows. -/
 abbrev ResidualComponent : Type u :=
   @Quiver.StronglyConnectedComponent V ⟨PositiveHom (residualCapacity lo hi f.toFun)⟩
 
-/-- The residual component of `f` containing a vertex. -/
+/-- The residual component of {lean}`f` containing a vertex. -/
 def residualComponent (v : V) : f.ResidualComponent :=
   @Quiver.StronglyConnectedComponent.mk V ⟨PositiveHom (residualCapacity lo hi f.toFun)⟩ v
 
-/-- The *free* residual components of `f`: those not reachable from the component of the source
-and from which the component of the sink is not reachable, with the induced partial order. -/
+/-- The _free_ residual components of {lean}`f`: those not reachable from the component of the
+source and from which the component of the sink is not reachable, with the induced partial order. -/
 abbrev FreeComponent : Type u :=
   {C : f.ResidualComponent // ¬f.residualComponent s ≤ C ∧ ¬C ≤ f.residualComponent t}
 
 variable {f}
 
 omit [DecidableEq V] in
-/-- The residual component of `v` is below that of `w` exactly when `w` is positively reachable
-from `v` for the residual capacities. -/
+/-- The residual component of {lean}`v` is below that of {lean}`w` exactly when {lean}`w` is
+positively reachable from {lean}`v` for the residual capacities. -/
 @[simp]
 theorem residualComponent_le_residualComponent {v w : V} :
     f.residualComponent v ≤ f.residualComponent w ↔
@@ -142,23 +146,24 @@ variable [AddCommGroup K] [LinearOrder K] [IsOrderedAddMonoid K]
 variable {lo hi : Assignment Q K} {s t : V} {f : BoundedFlow lo hi s t}
 
 omit [DecidableEq V] in
-/-- For a maximum bounded `s`–`t` assignment between distinct terminals, no residual component is
-both reachable from the component of the source and reaches the component of the sink. -/
+/-- For a maximum bounded {lean}`s`–{lean}`t` assignment between distinct terminals, no residual
+component is both reachable from the component of the source and reaches the component of the sink.
+-/
 theorem disjoint_Ici_Iic (hst : s ≠ t) (hf : f.IsMaximum) :
     Disjoint (Set.Ici (f.residualComponent s)) (Set.Iic (f.residualComponent t)) := by
   rw [Set.Ici_disjoint_Iic, residualComponent_le_residualComponent]
   exact hf.not_positiveReachable hst
 
-/-- For a maximum bounded `s`–`t` assignment, every minimum cut contains the vertices whose
-residual component is reachable from the component of the source. -/
+/-- For a maximum bounded {lean}`s`–{lean}`t` assignment, every minimum cut contains the vertices
+whose residual component is reachable from the component of the source. -/
 theorem mem_of_residualComponent_le (hf : f.IsMaximum) {S : Finset V}
     (hS : TerminalCut.IsMinimum (cutBound lo hi) {s} {t} S) {v : V}
     (hv : f.residualComponent s ≤ f.residualComponent v) : v ∈ S :=
   (hf.forall_isMinimum_mem_iff hS.admissible.ne).2
     (residualComponent_le_residualComponent.1 hv) S hS
 
-/-- For a maximum bounded `s`–`t` assignment, no minimum cut contains a vertex whose residual
-component reaches the component of the sink. -/
+/-- For a maximum bounded {lean}`s`–{lean}`t` assignment, no minimum cut contains a vertex whose
+residual component reaches the component of the sink. -/
 theorem notMem_of_residualComponent_le (hf : f.IsMaximum) {S : Finset V}
     (hS : TerminalCut.IsMinimum (cutBound lo hi) {s} {t} S) {v : V}
     (hv : f.residualComponent v ≤ f.residualComponent t) : v ∉ S :=
@@ -212,11 +217,11 @@ private theorem isUpperSet_freeSet (hf : f.IsMaximum) {S : Finset V}
   obtain ⟨v, hv⟩ := residualComponent_surjective C.val
   exact mem_of_le hf hS (hv.trans_le ((Subtype.coe_le_coe.2 hCD).trans_eq hw.symm)) (hC v hv)
 
-/-- **The poset of minimum cuts.** For a maximum bounded `s`–`t` assignment `f` between distinct
-terminals, the minimum cuts, ordered by inclusion, are order isomorphic to the upper sets of the
-poset of free residual components, ordered by inclusion. A minimum cut corresponds to the free
-components contained in it, and an upper set to the vertices of its components together with the
-vertices forced onto the source side. -/
+/-- *The poset of minimum cuts.* For a maximum bounded {lean}`s`–{lean}`t` assignment {lean}`f`
+between distinct terminals, the minimum cuts, ordered by inclusion, are order isomorphic to the
+upper sets of the poset of free residual components, ordered by inclusion. A minimum cut corresponds
+to the free components contained in it, and an upper set to the vertices of its components together
+with the vertices forced onto the source side. -/
 noncomputable def minimizersOrderIso (hst : s ≠ t) (hf : f.IsMaximum) :
     minimizers (isSubmodular_cutBound lo hi (f.mem_Icc.1.trans f.mem_Icc.2)) {s} {t} ≃o
       (UpperSet f.FreeComponent)ᵒᵈ :=
@@ -268,7 +273,7 @@ theorem residualComponent_mem_minimizersOrderIso_iff (hst : s ≠ t) (hf : f.IsM
     ⟨f.residualComponent v, h⟩ ∈ ofDual (hf.minimizersOrderIso hst S) ↔ v ∈ (S : Finset V) :=
   ⟨fun hv ↦ hv v rfl, fun hv _ hw ↦ mem_of_le hf ((mem_minimizers _ _ _).1 S.property) hw.ge hv⟩
 
-/-- **Vertex-membership formula.** A vertex lies in the minimum cut of an upper set of free
+/-- *Vertex-membership formula.* A vertex lies in the minimum cut of an upper set of free
 components exactly when its residual component is reachable from the component of the source or
 is a member of the upper set. -/
 @[simp]
@@ -319,8 +324,8 @@ theorem minimizersOrderIso_symm_bot (hst : s ≠ t) (hf : f.IsMaximum)
   exacts [Set.disjoint_left.1 (hf.disjoint_Ici_Iic hst) (Set.mem_Ici.2 hsv) (Set.mem_Iic.2 hvt),
     h hvt]
 
-/-- For a maximum bounded `s`–`t` assignment between distinct terminals, the minimum cut is unique
-exactly when no residual component is free. -/
+/-- For a maximum bounded {lean}`s`–{lean}`t` assignment between distinct terminals, the minimum cut
+is unique exactly when no residual component is free. -/
 theorem existsUnique_isMinimum_iff_isEmpty (hst : s ≠ t) (hf : f.IsMaximum) :
     (∃! S, TerminalCut.IsMinimum (cutBound lo hi) {s} {t} S) ↔ IsEmpty f.FreeComponent := by
   rw [hf.existsUnique_isMinimum_iff hst, isEmpty_subtype]
@@ -339,10 +344,10 @@ namespace Flow.IsMaximum
 variable [AddCommGroup K] [LinearOrder K] [IsOrderedAddMonoid K]
 variable {cap : Assignment Q K} {s t : V} {f : Flow cap s t}
 
-/-- **The poset of minimum cuts of an ordinary flow.** For a maximum ordinary `s`–`t` flow `f`
-between distinct terminals, the minimum cuts for the capacity of the arrows leaving a set, ordered
-by inclusion, are order isomorphic to the upper sets of the poset of free residual components,
-ordered by inclusion. -/
+/-- *The poset of minimum cuts of an ordinary flow.* For a maximum ordinary {lean}`s`–{lean}`t` flow
+{lean}`f` between distinct terminals, the minimum cuts for the capacity of the arrows leaving a set,
+ordered by inclusion, are order isomorphic to the upper sets of the poset of free residual
+components, ordered by inclusion. -/
 noncomputable def minimizersOrderIso (hst : s ≠ t) (hf : f.IsMaximum) :
     minimizers (isSubmodular_outgoingArrowSum cap (f.mem_Icc.1.trans f.mem_Icc.2)) {s} {t} ≃o
       (UpperSet f.FreeComponent)ᵒᵈ :=
@@ -428,15 +433,15 @@ end Flow.IsMaximum
 /-!
 ## Example
 
-On the vertices `s = 0`, `a = 1`, `b = 2` and `t = 3`, take unit capacities on the arrows
-`s → a`, `a → t`, `s → b`, `b → t` and `a → b`, and capacity zero on one arrow for every other
-ordered pair, loops included. The flow sending one unit along each of `s → a → t` and `s → b → t`
-and nothing along `a → b` has value `2`, the capacity of `{s}`, so it is maximum. Its residual
-arrows of positive capacity are the reverse arrows `a → s`, `b → s`, `t → a` and `t → b`, and the
-forward arrow `a → b`. So the free residual components are those of `a` and `b`, with the
-component of `a` below that of `b`. The upper sets of free components are the empty set, the
-component of `b`, and both components, and the minimum cuts are `{s}`, `{s, b}` and `{s, a, b}`:
-choosing `a` forces choosing `b`.
+On the vertices $`s = 0`, $`a = 1`, $`b = 2` and $`t = 3`, take unit capacities on the arrows
+$`s \to a`, $`a \to t`, $`s \to b`, $`b \to t` and $`a \to b`, and capacity zero on one arrow for
+every other ordered pair, loops included. The flow sending one unit along each of $`s \to a \to t`
+and $`s \to b \to t` and nothing along $`a \to b` has value $`2`, the capacity of $`\{s\}`, so it is
+maximum. Its residual arrows of positive capacity are the reverse arrows $`a \to s`, $`b \to s`,
+$`t \to a` and $`t \to b`, and the forward arrow $`a \to b`. So the free residual components are
+those of $`a` and $`b`, with the component of $`a` below that of $`b`. The upper sets of free
+components are the empty set, the component of $`b`, and both components, and the minimum cuts are
+$`\{s\}`, $`\{s, b\}` and $`\{s, a, b\}`: choosing $`a` forces choosing $`b`.
 -/
 
 private abbrev ExHom (_ _ : Fin 4) : Type := Unit
@@ -457,8 +462,8 @@ private theorem exFlow_isMaximum : exFlow.IsMaximum :=
       simp [BoundedFlow.val_def, excessAt_def, cutBound_def, arrowSum_eq_sum_ite,
         Fin.sum_univ_four, exCap, exFlow])
 
-/-- In the example, no residual arrow of positive capacity leaves `C`: every arrow leaving `C` is
-saturated and every arrow entering `C` carries nothing. -/
+/-- In the example, no residual arrow of positive capacity leaves {lean}`C`: every arrow leaving
+{lean}`C` is saturated and every arrow entering {lean}`C` carries nothing. -/
 private def ExClosed (C : Finset (Fin 4)) : Prop :=
   ∀ v ∈ C, ∀ w ∉ C, (∀ e : ExHom v w, exCap e = exFlow.toFun e) ∧
     ∀ e : ExHom w v, exFlow.toFun e = 0

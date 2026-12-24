@@ -13,28 +13,31 @@ import Mathlib.Tactic.Linarith
 import TauCeti.Algebra.BigOperators.Ring.Finset
 import TauCeti.Algebra.Order.BigOperators.Group.Finset
 import TauCeti.Combinatorics.SimpleGraph.Regularity.Uniform
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Counting induced three-vertex patterns in uniform triples of cells
 
-If three cells `A 0`, `A 1`, `A 2` of a graph `G` are pairwise `ε`-uniform, then for every graph
-`J` on `Fin 3` the number of maps `g` with `g i ∈ A i` that induce `J` (edges of `J` go to edges of
-`G` and nonedges to nonedges) is the count predicted by independence,
-`|A 0| |A 1| |A 2| ∏_{i < j} d_{ij}`, up to an error `3 ε |A 0| |A 1| |A 2|`. Here `d_{ij}` is the
-edge density of `(A i, A j)` when `i` and `j` are adjacent in `J` and the nonedge density
-`1 - d(A i, A j)` otherwise. Since nonedges are counted too, this predicts every *induced*
-pattern, not only edge-preserving copies.
+If three cells $`A 0`, $`A 1`, $`A 2` of a graph $`G` are pairwise $`\varepsilon`-uniform, then for
+every graph $`J` on {lean}`Fin 3` the number of maps $`g` with $`g i \in A i` that induce $`J`
+(edges of $`J` go to edges of $`G` and nonedges to nonedges) is the count predicted by independence,
+$`|A 0| |A 1| |A 2| \prod_{i < j} d_{ij}`, up to an error $`3 \varepsilon |A 0| |A 1| |A 2|`. Here
+$`d_{ij}` is the edge density of $`(A i, A j)` when $`i` and $`j` are adjacent in $`J` and the
+nonedge density $`1 - d(A i, A j)` otherwise. Since nonedges are counted too, this predicts every
+_induced_ pattern, not only edge-preserving copies.
 
 The argument has two steps.
 
-* A `ε`-uniform pair `(s, t)` has small *rectangle discrepancy*: the number of edges between
-  `s' ⊆ s` and `t' ⊆ t` is within `ε |s| |t|` of `d(s, t) |s'| |t'|`. Large rectangles are
-  controlled by uniformity itself, and small ones because both counts are then at most
-  `|s'| |t'| ≤ ε |s| |t|`. Testing against functions with values in `[0, 1]` instead of
-  indicator functions does not increase the discrepancy
-  (`SimpleGraph.IsUniform.abs_sum_sum_mul_sub_le`).
+* A $`\varepsilon`-uniform pair $`(s, t)` has small _rectangle discrepancy_: the number of edges
+  between $`s' \subseteq s` and $`t' \subseteq t` is within $`\varepsilon |s| |t|` of
+  $`d(s, t) |s'| |t'|`. Large rectangles are controlled by uniformity itself, and small ones because
+  both counts are then at most $`|s'| |t'| \le \varepsilon |s| |t|`. Testing against functions with
+  values in $`[0, 1]` instead of indicator functions does not increase the discrepancy
+  ({name}`SimpleGraph.IsUniform.abs_sum_sum_mul_sub_le`).
 * Replacing the three pair indicators by their densities one at a time, every step is a test of
-  one pair against two functions with values in `[0, 1]`, summed over the third vertex.
+  one pair against two functions with values in $`[0, 1]`, summed over the third vertex.
 
 The cells may overlap and need not be distinct; when they are pairwise disjoint, every counted
 map is injective. Summed over the triples of distinct parts of a uniform partition, this gives the
@@ -43,12 +46,12 @@ counting lemma for strong graph regularity.
 
 ## Main results
 
-* `SimpleGraph.abs_card_induced_fin_three_sub_le`: the induced counting lemma for pairwise uniform
-  triples of cells.
+* {forward}`SimpleGraph.abs_card_induced_fin_three_sub_le`: the induced counting lemma for pairwise
+  uniform triples of cells.
 
 ## References
 
-* Y. Zhao, *Graph Theory and Additive Combinatorics*, Cambridge University Press (2023),
+* Y. Zhao, _Graph Theory and Additive Combinatorics_, Cambridge University Press (2023),
   Chapter 4 (the graph counting lemma).
 -/
 
@@ -61,7 +64,7 @@ namespace SimpleGraph
 variable {α 𝕜 : Type*} [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜] {G : SimpleGraph α}
   [DecidableRel G.Adj] {ε : 𝕜} {s t : Finset α}
 
-/-- The indicator that `x` and `y` are adjacent exactly when `e` holds. -/
+/-- The indicator that {lean}`x` and {lean}`y` are adjacent exactly when {lean}`e` holds. -/
 private def patternWeight (G : SimpleGraph α) [DecidableRel G.Adj] (e : Prop) [Decidable e]
     (x y : α) : 𝕜 :=
   if (e ↔ G.Adj x y) then 1 else 0
@@ -148,12 +151,13 @@ private lemma abs_sum_patternWeight_sub_le (e₀₁ e₀₂ e₁₂ : Prop) [Dec
   refine ((abs_add_le _ _).trans (add_le_add (abs_add_le _ _) le_rfl)).trans ?_
   linarith
 
-/-- **Induced counting lemma for three cells.** Let `A 0`, `A 1`, `A 2` be pairwise `ε`-uniform
-cells of `G`, and `J` a graph on `Fin 3`. Then the number of maps `g` with `g i ∈ A i` such that
-`g i` and `g j` are adjacent in `G` exactly when `i` and `j` are adjacent in `J` differs from
-`|A 0| |A 1| |A 2|` times the product, over the pairs `i < j`, of the edge density of
-`(A i, A j)` (if `i` and `j` are adjacent in `J`) or of its nonedge density `1 - d(A i, A j)`
-(otherwise), that is `SimpleGraph.patternDensity`, by at most `3 ε |A 0| |A 1| |A 2|`. -/
+/-- *Induced counting lemma for three cells.* Let {lean}`A 0`, {lean}`A 1`, {lean}`A 2` be pairwise
+{lean}`ε`-uniform cells of {lean}`G`, and {lean}`J` a graph on {lean}`Fin 3`. Then the number of
+maps $`g` with $`g i \in A i` such that $`g i` and $`g j` are adjacent in {lean}`G` exactly when
+$`i` and $`j` are adjacent in {lean}`J` differs from $`|A 0| |A 1| |A 2|` times the product, over
+the pairs $`i < j`, of the edge density of $`(A i, A j)` (if $`i` and $`j` are adjacent in
+{lean}`J`) or of its nonedge density $`1 - d(A i, A j)` (otherwise), that is
+{name}`SimpleGraph.patternDensity`, by at most $`3 \varepsilon |A 0| |A 1| |A 2|`. -/
 theorem abs_card_induced_fin_three_sub_le (J : SimpleGraph (Fin 3)) [DecidableRel J.Adj]
     {A : Fin 3 → Finset α} (hA : ∀ i j, i < j → G.IsUniform ε (A i) (A j)) :
     |(#{g ∈ Fintype.piFinset A | ∀ i j, J.Adj i j ↔ G.Adj (g i) (g j)} : 𝕜) -

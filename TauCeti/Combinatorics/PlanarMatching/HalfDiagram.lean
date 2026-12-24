@@ -8,66 +8,73 @@ module
 public import Mathlib.Combinatorics.Enumerative.Catalan.Basic
 public import TauCeti.Combinatorics.PlanarMatching.Basic
 import TauCeti.Combinatorics.NoncrossingPartition.PerfectMatching
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Half-diagrams and their count
 
-A **half-diagram** on `n` points with `k` defects is the bottom half of a Temperley–Lieb diagram
-cut horizontally through `k` through strands: the points `0, …, n - 1` on a line, some of them
-joined in pairs by arcs drawn above the line, the others, the **defects**, carrying a vertical
-strand up to infinity. The arcs must not cross each other and must not pass over a defect. Here a
-half-diagram is encoded by the involution `σ` of `Fin n` that exchanges the two ends of each arc
-and fixes the defects (`Equiv.Perm.IsHalfDiagram`), and `TauCeti.HalfDiagram n k` is the finite
-type of those with exactly `k` fixed points.
+A *half-diagram* on $`n` points with $`k` defects is the bottom half of a Temperley–Lieb diagram cut
+horizontally through $`k` through strands: the points $`0, \ldots, n - 1` on a line, some of them
+joined in pairs by arcs drawn above the line, the others, the *defects*, carrying a vertical strand
+up to infinity. The arcs must not cross each other and must not pass over a defect. Here a
+half-diagram is encoded by the involution $`\sigma` of {forward_lean}`Fin n` that exchanges the two
+ends of each arc and fixes the defects ({forward}`Equiv.Perm.IsHalfDiagram`), and
+{forward_lean}`TauCeti.HalfDiagram n k` is the finite type of those with exactly $`k` fixed points.
 
-Half-diagrams index the bases of the cell modules of the Temperley–Lieb algebra on `n` strands,
-and cutting a Temperley–Lieb diagram `n → m` with `k` through strands across those strands gives
-a pair of half-diagrams with `k` defects, one on each boundary. So their number
-`TauCeti.halfCount n k` is the rank of a cell module and the factor from which diagrams are counted
-by their through strands. With no defect, a half-diagram is a planar matching
-(`TauCeti.HalfDiagram.zeroEquivPlanarMatching`).
+Half-diagrams index the bases of the cell modules of the Temperley–Lieb algebra on $`n` strands, and
+cutting a Temperley–Lieb diagram $`n \to m` with $`k` through strands across those strands gives a
+pair of half-diagrams with $`k` defects, one on each boundary. So their number
+{forward_lean}`TauCeti.halfCount n k` is the rank of a cell module and the factor from which
+diagrams are counted by their through strands. With no defect, a half-diagram is a planar matching
+({forward}`TauCeti.HalfDiagram.zeroEquivPlanarMatching`).
 
-Deleting the last point gives the branching rule: if the last point is a defect, deleting it
-leaves a half-diagram with one defect fewer (`TauCeti.HalfDiagram.lastDefectEquiv`); otherwise it
+Deleting the last point gives the branching rule: if the last point is a defect, deleting it leaves
+a half-diagram with one defect fewer ({forward}`TauCeti.HalfDiagram.lastDefectEquiv`); otherwise it
 ends an arc, and deleting it turns its partner into the rightmost defect, giving a half-diagram with
-one defect more (`TauCeti.HalfDiagram.lastArcEquiv`). The resulting recurrence
-`halfCount (n + 1) (k + 1) = halfCount n k + halfCount n (k + 2)` is the ballot recurrence, which
-gives the closed formula
-`halfCount n k = n.choose ((n - k) / 2) - n.choose ((n - k) / 2 - 1)` for `k < n` with `n - k`
-even, `halfCount n n = 1`, and `halfCount n k = 0` when `n < k` or `n - k` is odd.
+one defect more ({forward}`TauCeti.HalfDiagram.lastArcEquiv`). The resulting recurrence
+{forward_lean (ns := TauCeti.HalfDiagram)}`halfCount (n + 1) (k + 1) = halfCount n k + halfCount n (k + 2)`
+is the ballot recurrence, which gives the closed formula
+{forward_lean (ns := TauCeti.HalfDiagram)}`halfCount n k = n.choose ((n - k) / 2) - n.choose ((n - k) / 2 - 1)`
+for $`k < n` with $`n - k` even, {forward_lean (ns := TauCeti.HalfDiagram)}`halfCount n n = 1`, and
+{forward_lean (ns := TauCeti.HalfDiagram)}`halfCount n k = 0` when $`n < k` or $`n - k` is odd.
 
 ## Main definitions
 
-* `Equiv.Perm.IsHalfDiagram σ`: `σ` is an involution whose arcs neither cross each other nor pass
-  over a fixed point.
-* `TauCeti.HalfDiagram n k`: the half-diagrams on `n` points with `k` defects.
-* `TauCeti.halfCount n k`: their number.
-* `TauCeti.HalfDiagram.rightmostDefect D`: the rightmost defect of a half-diagram with at least
-  one defect.
-* `TauCeti.HalfDiagram.id k`: the half-diagram on `k` points whose `k` points are all defects.
+* {forward_lean}`Equiv.Perm.IsHalfDiagram σ`: $`\sigma` is an involution whose arcs neither cross
+  each other nor pass over a fixed point.
+* {forward_lean}`TauCeti.HalfDiagram n k`: the half-diagrams on $`n` points with $`k` defects.
+* {forward_lean}`TauCeti.halfCount n k`: their number.
+* {forward_lean}`TauCeti.HalfDiagram.rightmostDefect D`: the rightmost defect of a half-diagram with
+  at least one defect.
+* {forward_lean}`TauCeti.HalfDiagram.id k`: the half-diagram on $`k` points whose $`k` points are
+  all defects.
 
 ## Main results
 
-* `TauCeti.HalfDiagram.lastDefectEquiv`, `TauCeti.HalfDiagram.lastArcEquiv`: the branching
-  bijections obtained by deleting the last point.
-* `TauCeti.HalfDiagram.exists_val_apply_eq_val_add_one`: a half-diagram with fewer defects than
-  points has an innermost arc joining two consecutive boundary points.
-* `TauCeti.halfCount_succ_succ`, `TauCeti.halfCount_succ_zero`, `TauCeti.halfCount_zero_zero`,
-  `TauCeti.halfCount_zero_succ`: the ballot recurrence and its initial values.
-* `TauCeti.halfCount_eq_zero_of_lt`, `TauCeti.halfCount_eq_zero_of_odd`: there is no half-diagram
-  with more defects than points, nor one whose number of points and number of defects have
-  different parities; `TauCeti.halfCount_pos` and `TauCeti.halfCount_eq_zero_iff`: these are the
-  only obstructions.
-* `TauCeti.halfCount_add_two_mul_add_choose`: the ballot formula
-  `halfCount (k + 2 * i) k + (k + 2 * i).choose (i + k + 1) = (k + 2 * i).choose i`, and its
-  subtractive form `TauCeti.halfCount_eq_choose_sub_choose`.
-* `TauCeti.halfCount_self`: the only half-diagram with as many defects as points has no arc.
-* `TauCeti.halfCount_two_mul_zero`: the half-diagrams on `2 * n` points without defects are
-  counted by the Catalan number `catalan n`.
+* {forward}`TauCeti.HalfDiagram.lastDefectEquiv`, {forward}`TauCeti.HalfDiagram.lastArcEquiv`: the
+  branching bijections obtained by deleting the last point.
+* {forward}`TauCeti.HalfDiagram.exists_val_apply_eq_val_add_one`: a half-diagram with fewer defects
+  than points has an innermost arc joining two consecutive boundary points.
+* {forward}`TauCeti.halfCount_succ_succ`, {forward}`TauCeti.halfCount_succ_zero`,
+  {forward}`TauCeti.halfCount_zero_zero`, {forward}`TauCeti.halfCount_zero_succ`: the ballot
+  recurrence and its initial values.
+* {forward}`TauCeti.halfCount_eq_zero_of_lt`, {forward}`TauCeti.halfCount_eq_zero_of_odd`: there is
+  no half-diagram with more defects than points, nor one whose number of points and number of
+  defects have different parities; {forward}`TauCeti.halfCount_pos` and
+  {forward}`TauCeti.halfCount_eq_zero_iff`: these are the only obstructions.
+* {forward}`TauCeti.halfCount_add_two_mul_add_choose`: the ballot formula
+  {forward_lean (ns := TauCeti.HalfDiagram)}`halfCount (k + 2 * i) k + (k + 2 * i).choose (i + k + 1) = (k + 2 * i).choose i`,
+  and its subtractive form {forward}`TauCeti.halfCount_eq_choose_sub_choose`.
+* {forward}`TauCeti.halfCount_self`: the only half-diagram with as many defects as points has no
+  arc.
+* {forward}`TauCeti.halfCount_two_mul_zero`: the half-diagrams on $`2 \cdot n` points without
+  defects are counted by the Catalan number {forward_lean}`catalan n`.
 
 ## References
 
-* B. W. Westbury, *The representation theory of the Temperley–Lieb algebras*, Math. Z. 219
+* B. W. Westbury, _The representation theory of the Temperley–Lieb algebras_, Math. Z. 219
   (1995), 539–565.
 * D. Ridout and Y. Saint-Aubin, *Standard modules, induction and the structure of the
   Temperley–Lieb algebra*, arXiv:1204.4505 (half-diagrams appear there as link states).
@@ -81,14 +88,15 @@ namespace Equiv.Perm
 
 variable {α : Type*} [LinearOrder α]
 
-/-- A permutation `σ` of a linearly ordered type is a **half-diagram** when it is an involution
-whose arcs `{a, σ a}`, `σ a ≠ a`, do not interleave (`Equiv.Perm.IsNoncrossingMatching`) and pass
-over no fixed point: no fixed point lies strictly between the two ends of an arc. The fixed points
-are the defects of the half-diagram, the ends of its through strands. -/
+/-- A permutation {lean}`σ` of a linearly ordered type is a *half-diagram* when it is an involution
+whose arcs $`\{a, \sigma(a)\}`, $`\sigma a \ne a`, do not interleave
+({name}`Equiv.Perm.IsNoncrossingMatching`) and pass over no fixed point: no fixed point lies
+strictly between the two ends of an arc. The fixed points are the defects of the half-diagram, the
+ends of its through strands. -/
 def IsHalfDiagram (σ : Perm α) : Prop :=
   Function.Involutive σ ∧ σ.IsNoncrossingMatching ∧ ∀ ⦃a x : α⦄, a < x → x < σ a → σ x ≠ x
 
-/-- The defining conditions of `Equiv.Perm.IsHalfDiagram`. -/
+/-- The defining conditions of {name}`Equiv.Perm.IsHalfDiagram`. -/
 theorem isHalfDiagram_iff {σ : Perm α} :
     σ.IsHalfDiagram ↔ Function.Involutive σ ∧ σ.IsNoncrossingMatching ∧
       ∀ ⦃a x : α⦄, a < x → x < σ a → σ x ≠ x :=
@@ -98,9 +106,9 @@ instance [Fintype α] (σ : Perm α) : Decidable σ.IsHalfDiagram :=
   inferInstanceAs <| Decidable <| (∀ x, σ (σ x) = x) ∧ σ.IsNoncrossingMatching ∧
     ∀ ⦃a x : α⦄, a < x → x < σ a → σ x ≠ x
 
-/-- **Innermost arc of a half-diagram permutation.** A nontrivial half-diagram involution on `Fin n`
-has an arc joining two consecutive boundary points `a` and `a + 1`: an innermost arc can enclose
-neither another arc nor a fixed point. -/
+/-- *Innermost arc of a half-diagram permutation.* A nontrivial half-diagram involution on
+{lean}`Fin n` has an arc joining two consecutive boundary points $`a` and $`a + 1`: an innermost arc
+can enclose neither another arc nor a fixed point. -/
 theorem IsHalfDiagram.exists_val_apply_eq_val_add_one {n : ℕ} {σ : Perm (Fin n)}
     (hσ : σ.IsHalfDiagram) (h1 : σ ≠ 1) : ∃ a : Fin n, (σ a : ℕ) = a + 1 := by
   obtain ⟨hinv, hnc, hdef⟩ := isHalfDiagram_iff.mp hσ
@@ -114,18 +122,18 @@ end Equiv.Perm
 
 namespace TauCeti
 
-/-- The **half-diagrams** on `n` points with `k` defects: the involutions of `Fin n` whose arcs
-neither cross each other nor pass over a fixed point (`Equiv.Perm.IsHalfDiagram`), with exactly
-`k` fixed points. -/
+/-- The *half-diagrams* on {lean}`n` points with {lean}`k` defects: the involutions of {lean}`Fin n`
+whose arcs neither cross each other nor pass over a fixed point ({name}`Equiv.Perm.IsHalfDiagram`),
+with exactly {lean}`k` fixed points. -/
 abbrev HalfDiagram (n k : ℕ) : Type :=
   {σ : Perm (Fin n) // σ.IsHalfDiagram ∧ #{x | σ x = x} = k}
 
-/-- The number of half-diagrams on `n` points with `k` defects. It is the rank of the cell module
-of the Temperley–Lieb algebra on `n` strands with `k` through strands. -/
+/-- The number of half-diagrams on {lean}`n` points with {lean}`k` defects. It is the rank of the
+cell module of the Temperley–Lieb algebra on {lean}`n` strands with {lean}`k` through strands. -/
 def halfCount (n k : ℕ) : ℕ :=
   Fintype.card (HalfDiagram n k)
 
-/-- `halfCount n k` is the cardinality of `HalfDiagram n k`. -/
+/-- {lean}`halfCount n k` is the cardinality of {lean}`HalfDiagram n k`. -/
 @[simp]
 theorem card_halfDiagram (n k : ℕ) : Fintype.card (HalfDiagram n k) = halfCount n k := (rfl)
 
@@ -144,8 +152,8 @@ theorem defects_le (D : HalfDiagram n k) : k ≤ n := by
 private theorem card_toPerm_eq_self {m : ℕ} {f : Fin m → Fin m} (hf : Function.Involutive f) :
     #{x | hf.toPerm f x = x} = #{x | f x = x} := (rfl)
 
-/-- Delete the last point of `Fin (n + 1)` from an involution `σ`: the partner of the last point
-becomes a fixed point, and all other points keep their partners. -/
+/-- Delete the last point of {lean}`Fin (n + 1)` from an involution {lean}`σ`: the partner of the
+last point becomes a fixed point, and all other points keep their partners. -/
 private def eraseLast (σ : Fin (n + 1) → Fin (n + 1)) (i : Fin n) : Fin n :=
   if h : σ i.castSucc = Fin.last n then i else (σ i.castSucc).castPred h
 
@@ -164,7 +172,7 @@ private theorem eraseLast_eq_self_iff {σ : Fin (n + 1) → Fin (n + 1)} {i : Fi
   · rw [← Fin.castSucc_inj, castSucc_eraseLast h]
     simp [h]
 
-/-- A point other than the last one that is not fixed by `eraseLast σ` keeps its partner. -/
+/-- A point other than the last one that is not fixed by {lean}`eraseLast σ` keeps its partner. -/
 private theorem castSucc_eraseLast_of_ne {σ : Fin (n + 1) → Fin (n + 1)} {i : Fin n}
     (h : eraseLast σ i ≠ i) : (eraseLast σ i).castSucc = σ i.castSucc :=
   castSucc_eraseLast fun h' => h (eraseLast_of_eq h')
@@ -228,8 +236,8 @@ private theorem card_eraseLast_eq_self {σ : Fin (n + 1) → Fin (n + 1)}
   simp only [hsplit, Finset.sum_add_distrib]
   split_ifs at hone ⊢ <;> omega
 
-/-- Adjoin a last point to an involution `τ` of `Fin n`, joined by an arc to the point `p`, or a
-fixed point when `p` is the last point itself. -/
+/-- Adjoin a last point to an involution {lean}`τ` of {lean}`Fin n`, joined by an arc to the point
+{lean}`p`, or a fixed point when {lean}`p` is the last point itself. -/
 private def insertLast (τ : Fin n → Fin n) (p : Fin (n + 1)) : Fin (n + 1) → Fin (n + 1) :=
   Fin.lastCases p fun i => if i.castSucc = p then Fin.last n else (τ i).castSucc
 
@@ -243,8 +251,8 @@ private theorem insertLast_castSucc (τ : Fin n → Fin n) (p : Fin (n + 1)) (i 
     insertLast τ p i.castSucc = if i.castSucc = p then Fin.last n else (τ i).castSucc := by
   simp [insertLast]
 
-/-- Adjoining a last point to an involution gives an involution, provided the new partner `p` of
-the last point is the last point itself or a fixed point of `τ`. -/
+/-- Adjoining a last point to an involution gives an involution, provided the new partner {lean}`p`
+of the last point is the last point itself or a fixed point of {lean}`τ`. -/
 private theorem insertLast_involutive {τ : Fin n → Fin n} (hτ : Function.Involutive τ)
     {p : Fin (n + 1)} (hp : ∀ i, i.castSucc = p → τ i = i) :
     Function.Involutive (insertLast τ p) := by
@@ -282,8 +290,9 @@ private theorem insertLast_eraseLast {σ : Fin (n + 1) → Fin (n + 1)}
     · have h : σ i.castSucc ≠ Fin.last n := fun h => hi (by rw [← h, hσ])
       rw [ite_eq_right hi, castSucc_eraseLast h]
 
-/-- Adjoining a last point to a half-diagram gives a half-diagram, provided the new partner `p` of
-the last point is the last point itself or a defect, and no defect lies to its right. -/
+/-- Adjoining a last point to a half-diagram gives a half-diagram, provided the new partner
+{lean}`p` of the last point is the last point itself or a defect, and no defect lies to its right.
+-/
 private theorem isHalfDiagram_insertLast {τ : Perm (Fin n)} (hτ : τ.IsHalfDiagram)
     {p : Fin (n + 1)} (hp : ∀ i, i.castSucc = p → τ i = i)
     (hmax : ∀ i, τ i = i → i.castSucc ≤ p) :
@@ -330,8 +339,8 @@ private theorem isHalfDiagram_insertLast {τ : Perm (Fin n)} (hτ : τ.IsHalfDia
 
 /-! ### The branching bijections -/
 
-/-- **Deleting a last defect.** The half-diagrams on `n + 1` points whose last point is a defect
-correspond to the half-diagrams on `n` points with one defect fewer. -/
+/-- *Deleting a last defect.* The half-diagrams on $`n + 1` points whose last point is a defect
+correspond to the half-diagrams on {lean}`n` points with one defect fewer. -/
 def lastDefectEquiv (n k : ℕ) :
     {D : HalfDiagram (n + 1) (k + 1) // D.val (Fin.last n) = Fin.last n} ≃ HalfDiagram n k where
   toFun D := ⟨(eraseLast_involutive D.val.property.1.1).toPerm _,
@@ -384,7 +393,7 @@ private theorem nonempty_defects (D : HalfDiagram n (k + 1)) :
     ({i | D.val i = i} : Finset (Fin n)).Nonempty :=
   Finset.card_pos.mp (D.property.2.symm ▸ k.succ_pos)
 
-/-- The **rightmost defect** of a half-diagram with at least one defect. -/
+/-- The *rightmost defect* of a half-diagram with at least one defect. -/
 def rightmostDefect (D : HalfDiagram n (k + 1)) : Fin n :=
   ({i | D.val i = i} : Finset (Fin n)).max' (nonempty_defects D)
 
@@ -444,8 +453,8 @@ private theorem rightmostDefect_eraseLastArc
       rw [hinv] at h
       exact hlt.ne h.symm
 
-/-- **Deleting a last point joined by an arc.** The half-diagrams on `n + 1` points whose last
-point ends an arc correspond to the half-diagrams on `n` points with one defect more: deleting the
+/-- *Deleting a last point joined by an arc.* The half-diagrams on $`n + 1` points whose last point
+ends an arc correspond to the half-diagrams on {lean}`n` points with one defect more: deleting the
 last point turns its partner into the rightmost defect, and conversely the rightmost defect is
 joined to a new last point. -/
 def lastArcEquiv (n k : ℕ) :
@@ -529,7 +538,8 @@ theorem zeroEquivPlanarMatching_symm_apply_val (x : PlanarMatching n) :
 theorem ext {D E : HalfDiagram n k} (h : ∀ i, D.val i = E.val i) : D = E :=
   Subtype.ext (Equiv.ext h)
 
-/-- The **identity half-diagram** on `k` points: every point is a defect and there are no arcs. -/
+/-- The *identity half-diagram* on {lean}`k` points: every point is a defect and there are no arcs.
+-/
 def id (k : ℕ) : HalfDiagram k k :=
   ⟨1, Perm.isHalfDiagram_iff.mpr ⟨fun _ => rfl, Perm.isNoncrossingMatching_one,
     fun _ _ hax hxa => absurd (hax.trans hxa) (lt_irrefl _)⟩, by simp⟩
@@ -546,19 +556,19 @@ instance (k : ℕ) : Unique (HalfDiagram k k) where
       rw [eq_univ_of_card _ (D.property.2.trans (Fintype.card_fin k).symm)]; exact mem_univ i
     exact (mem_filter.mp hi).2
 
-/-- A half-diagram has underlying permutation `1` precisely when every point is a defect. -/
+/-- A half-diagram has underlying permutation $`1` precisely when every point is a defect. -/
 theorem val_eq_one_iff {D : HalfDiagram n k} : D.val = 1 ↔ k = n :=
   ⟨fun h => by simp [← D.property.2, h], fun h => by subst h; simp [Subsingleton.elim D (id k)]⟩
 
-/-- **Innermost arc of a half-diagram.** A half-diagram whose defects do not exhaust all boundary
-points has an arc joining two consecutive boundary points `a` and `a + 1`: an innermost arc can
+/-- *Innermost arc of a half-diagram.* A half-diagram whose defects do not exhaust all boundary
+points has an arc joining two consecutive boundary points $`a` and $`a + 1`: an innermost arc can
 enclose neither another arc nor a defect. -/
 theorem exists_val_apply_eq_val_add_one (D : HalfDiagram n k) (hkn : k ≠ n) :
     ∃ a : Fin n, (D.val a : ℕ) = a + 1 :=
   D.property.1.exists_val_apply_eq_val_add_one (mt val_eq_one_iff.mp hkn)
 
-/-- In a half-diagram on `n + 1` points whose defects do not exhaust all boundary points, some
-consecutive pair `c.castSucc`, `c.succ` forms an arc. -/
+/-- In a half-diagram on $`n + 1` points whose defects do not exhaust all boundary points, some
+consecutive pair {name}`Fin.castSucc` of $`c`, {name}`Fin.succ` of $`c` forms an arc. -/
 theorem exists_apply_castSucc_eq_succ (D : HalfDiagram (n + 1) k) (hk : k ≠ n + 1) :
     ∃ c : Fin n, D.val c.castSucc = c.succ := by
   obtain ⟨a, ha⟩ := D.exists_val_apply_eq_val_add_one hk
@@ -572,7 +582,7 @@ end HalfDiagram
 
 /-! ### Counting half-diagrams -/
 
-/-- Splitting the half-diagrams on `n + 1` points according to whether the last point is a
+/-- Splitting the half-diagrams on $`n + 1` points according to whether the last point is a
 defect. -/
 private theorem halfCount_succ_eq (n k : ℕ) :
     halfCount (n + 1) k =
@@ -581,7 +591,7 @@ private theorem halfCount_succ_eq (n k : ℕ) :
   rw [halfCount, ← Fintype.card_sum]
   exact Fintype.card_congr (Equiv.sumCompl _).symm
 
-/-- **The ballot recurrence.** A half-diagram on `n + 1` points either has its last point as a
+/-- *The ballot recurrence.* A half-diagram on $`n + 1` points either has its last point as a
 defect or joins it by an arc to the rightmost defect of the rest. -/
 theorem halfCount_succ_succ (n k : ℕ) :
     halfCount (n + 1) (k + 1) = halfCount n k + halfCount n (k + 2) := by
@@ -635,8 +645,8 @@ theorem HalfDiagram.even_sub {n k : ℕ} (D : HalfDiagram n k) : Even (n - k) :=
   have := D.defects_le
   omega
 
-/-- There is a half-diagram on `n` points with `k` defects whenever `k ≤ n` and `n - k` is
-even. -/
+/-- There is a half-diagram on {lean}`n` points with {lean}`k` defects whenever $`k \le n` and
+$`n - k` is even. -/
 theorem halfCount_pos : ∀ {n k : ℕ}, k ≤ n → Even (n + k) → 0 < halfCount n k
   | 0, 0, _, _ => by rw [halfCount_zero_zero]; exact Nat.one_pos
   | 0, k + 1, h, _ => by omega
@@ -650,8 +660,8 @@ theorem halfCount_pos : ∀ {n k : ℕ}, k ≤ n → Even (n + k) → 0 < halfCo
     rw [halfCount_succ_succ]
     omega
 
-/-- The half-diagrams on `n` points with `k` defects exist exactly when `k ≤ n` and `n - k` is
-even. -/
+/-- The half-diagrams on {lean}`n` points with {lean}`k` defects exist exactly when $`k \le n` and
+$`n - k` is even. -/
 theorem halfCount_eq_zero_iff {n k : ℕ} : halfCount n k = 0 ↔ n < k ∨ Odd (n + k) := by
   refine ⟨fun h => ?_, halfCount_eq_zero_of_lt_or_odd⟩
   by_contra h'
@@ -665,9 +675,9 @@ theorem halfCount_self (n : ℕ) : halfCount n n = 1 := by
   | zero => exact halfCount_zero_zero
   | succ n ih => rw [halfCount_succ_succ, ih, halfCount_eq_zero_of_lt (by omega)]
 
-/-- **The ballot formula.** The half-diagrams on `k + 2 * i` points with `k` defects, that is,
-with `i` arcs, number `(k + 2 * i).choose i - (k + 2 * i).choose (i + k + 1)`; it is stated here
-without subtraction. -/
+/-- *The ballot formula.* The half-diagrams on $`k + 2 \cdot i` points with {lean}`k` defects, that
+is, with {lean}`i` arcs, number {lean}`(k + 2 * i).choose i - (k + 2 * i).choose (i + k + 1)`; it is
+stated here without subtraction. -/
 theorem halfCount_add_two_mul_add_choose (k i : ℕ) :
     halfCount (k + 2 * i) k + (k + 2 * i).choose (i + k + 1) = (k + 2 * i).choose i := by
   induction i generalizing k with
@@ -691,8 +701,9 @@ theorem halfCount_add_two_mul_add_choose (k i : ℕ) :
       ring_nf at h ihk p₁ p₂ ⊢
       omega
 
-/-- **The ballot formula**, in subtractive form: for `k < n` with `n - k` even, the half-diagrams
-on `n` points with `k` defects number `n.choose ((n - k) / 2) - n.choose ((n - k) / 2 - 1)`. -/
+/-- *The ballot formula*, in subtractive form: for $`k < n` with $`n - k` even, the half-diagrams on
+{lean}`n` points with {lean}`k` defects number
+{lean}`n.choose ((n - k) / 2) - n.choose ((n - k) / 2 - 1)`. -/
 theorem halfCount_eq_choose_sub_choose {n k : ℕ} (hkn : k < n) (h : Even (n + k)) :
     halfCount n k = n.choose ((n - k) / 2) - n.choose ((n - k) / 2 - 1) := by
   obtain ⟨i, rfl⟩ : ∃ i, n = k + 2 * i := ⟨(n - k) / 2, by rw [Nat.even_iff] at h; omega⟩
@@ -703,8 +714,8 @@ theorem halfCount_eq_choose_sub_choose {n k : ℕ} (hkn : k < n) (h : Even (n + 
   have := halfCount_add_two_mul_add_choose k i
   omega
 
-/-- The half-diagrams on `2 * n` points without defects, that is, the planar matchings of
-`2 * n` points, are counted by the Catalan number `catalan n`. -/
+/-- The half-diagrams on $`2 \cdot n` points without defects, that is, the planar matchings of
+$`2 \cdot n` points, are counted by the Catalan number {lean}`catalan n`. -/
 theorem halfCount_two_mul_zero (n : ℕ) : halfCount (2 * n) 0 = catalan n := by
   rw [halfCount, ← Nat.card_eq_fintype_card, Nat.card_congr (HalfDiagram.zeroEquivPlanarMatching _)]
   exact PerfectMatching.card_isNoncrossingMatching_eq_catalan (by simp)

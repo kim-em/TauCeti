@@ -10,40 +10,52 @@ public import TauCeti.Combinatorics.Regularity.Graph.CutDiscrepancy
 public import TauCeti.Combinatorics.DenseGraphLimits.Kernel.CutNorm
 -- Non-public: used only inside the proof below.
 import TauCeti.Combinatorics.DenseGraphLimits.Kernel.Pullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite cut discrepancy as graphon cut norm
 
-For a graph `G` on `Fin m` with `0 < m` and a partition `P` of its vertices, the block-average
-step graphon of `finiteGraphGraphon G` over the lifted partition `P.cellPartition` is
-`stepGraphonOfFinpartition P` at `G.edgeDensityIcc`. Over the cells of two vertex sets `S` and `T`,
-it integrates to `G.steppedCount P S T / m²`. Its distance in the rectangle cut norm from the
-graphon of `G` is the count-scaled cut discrepancy of `P` divided by `m²`: the analytic
-weak-regularity error of the lifted partition is the normalized finite one.
+For a graph $`G` on {forward_lean}`Fin m` with $`0 < m` and a partition $`P` of its vertices, the
+block-average step graphon of $`\operatorname{finiteGraphGraphon}(G)` over the lifted partition
+{name}`Finpartition.cellPartition` of $`P` is $`\operatorname{stepGraphonOfFinpartition}(P)` at
+{name}`SimpleGraph.edgeDensityIcc` of $`G`. Over the cells of two vertex sets $`S` and $`T`, it
+integrates to $`\operatorname{steppedCount}(G, P, S, T) / m^2`. Its distance in the rectangle cut
+norm from the graphon of $`G` is the count-scaled cut discrepancy of $`P` divided by $`m^2`: the
+analytic weak-regularity error of the lifted partition is the normalized finite one.
 
 ## Main results
 
-* `SimpleGraph.rectIntegral_stepGraphonOfFinpartition_edgeDensityIcc_preimage` and
-  `SimpleGraph.rectIntegral_stepGraphonAvg_finiteGraphGraphon_preimage`: over cell preimages, the
-  step graphon integrates to `G.steppedCount P S T / m²`.
-* `SimpleGraph.cutNorm_finiteGraphGraphon_sub_stepGraphonOfFinpartition_edgeDensityIcc` and
-  `SimpleGraph.cutNorm_finiteGraphGraphon_sub_stepGraphonAvg`: the cut norm of the graphon of `G`
-  minus its block averages over `P.cellPartition` is `G.cutDiscrepancy P / m²`.
-* `SimpleGraph.cutNorm_finiteGraphGraphon_sub_stepGraphonAvg_le_iff`: bounding the normalized
-  graphon cut-norm error by `ε` is equivalent to `G.cutDiscrepancy P ≤ ε * m²`.
-* `SimpleGraph.cutNorm_finiteGraphGraphon_sub_stepGraphonAvg_comap_symm` and
-  `SimpleGraph.cutNorm_finiteGraphGraphon_sub_stepGraphonAvg_comap_symm_le_iff`: the same
-  comparison on any finite vertex type, relabelled along an equivalence with `Fin m`.
+* {forward}`SimpleGraph.rectIntegral_stepGraphonOfFinpartition_edgeDensityIcc_preimage` and
+  {forward}`SimpleGraph.rectIntegral_stepGraphonAvg_finiteGraphGraphon_preimage`: over cell
+  preimages, the step graphon integrates to $`\operatorname{steppedCount}(G, P, S, T) / m^2`.
+* {forward}`SimpleGraph.cutNorm_finiteGraphGraphon_sub_stepGraphonOfFinpartition_edgeDensityIcc` and
+  {forward}`SimpleGraph.cutNorm_finiteGraphGraphon_sub_stepGraphonAvg`: the cut norm of the graphon
+  of $`G` minus its block averages over {name}`Finpartition.cellPartition` of $`P` is
+  $`\operatorname{cutDiscrepancy}(G, P) / m^2`.
+* {forward}`SimpleGraph.cutNorm_finiteGraphGraphon_sub_stepGraphonAvg_le_iff`: bounding the
+  normalized graphon cut-norm error by $`\varepsilon` is equivalent to
+  $`\operatorname{cutDiscrepancy}(G, P) \le \varepsilon \cdot m^2`.
+* {forward}`SimpleGraph.cutNorm_finiteGraphGraphon_sub_stepGraphonAvg_comap_symm` and
+  {forward}`SimpleGraph.cutNorm_finiteGraphGraphon_sub_stepGraphonAvg_comap_symm_le_iff`: the same
+  comparison on any finite vertex type, relabelled along an equivalence with {forward_lean}`Fin m`.
 
 ## Implementation
 
-Both kernels are pulled back along the cell index `cellFin m : I → Fin m` via
-`finiteGraphGraphon_eq_comap` and `stepGraphonOfFinpartition_eq_comap_ofMatrix`: the difference is
-the pullback of the kernel on `Fin m`, with the uniform measure, that takes the adjacency value of
-`G` minus the block density of `P` at each pair of vertices. The cut norm is invariant under this
-measure-preserving pullback (`cutNorm_comap`), so no supremum over measurable subsets of the unit
-interval needs to be computed. On `Fin m` every subset is a finset, and its rectangle integrals are
-the rectangle deviations `#(G.interedges S T) - G.steppedCount P S T`, scaled by `1 / m²`.
+Both kernels are pulled back along the cell index
+{name (full := TauCeti.unitInterval.cellFin)}`cellFin` $`m : I \to \operatorname{Fin}(m)` via
+{name (full := TauCeti.DenseGraphLimits.finiteGraphGraphon_eq_comap)}`finiteGraphGraphon_eq_comap`
+and
+{name (full := TauCeti.DenseGraphLimits.stepGraphonOfFinpartition_eq_comap_ofMatrix)}`stepGraphonOfFinpartition_eq_comap_ofMatrix`:
+the difference is the pullback of the kernel on {forward_lean}`Fin m`, with the uniform measure,
+that takes the adjacency value of $`G` minus the block density of $`P` at each pair of vertices. The
+cut norm is invariant under this measure-preserving pullback
+({name (full := TauCeti.DenseGraphLimits.cutNorm_comap)}`cutNorm_comap`), so no supremum over
+measurable subsets of the unit interval needs to be computed. On {forward_lean}`Fin m` every subset
+is a finset, and its rectangle integrals are the rectangle deviations
+$`\#(\operatorname{interedges}(G, S, T)) - \operatorname{steppedCount}(G, P, S, T)`, scaled by
+$`1 / m^2`.
 -/
 
 public section
@@ -55,8 +67,9 @@ namespace SimpleGraph
 
 variable {m : ℕ} [NeZero m]
 
-/-- Over the cells of two vertex sets `S` and `T`, `stepGraphonOfFinpartition` at
-`G.edgeDensityIcc` integrates to the stepped prediction `G.steppedCount P S T` divided by `m²`. -/
+/-- Over the cells of two vertex sets {lean}`S` and {lean}`T`, {name}`stepGraphonOfFinpartition` at
+{lean}`G.edgeDensityIcc` integrates to the stepped prediction {lean}`G.steppedCount P S T` divided
+by $`m^2`. -/
 theorem rectIntegral_stepGraphonOfFinpartition_edgeDensityIcc_preimage (G : SimpleGraph (Fin m))
     [DecidableRel G.Adj] (P : Finpartition (univ : Finset (Fin m))) (S T : Finset (Fin m)) :
     (stepGraphonOfFinpartition P (fun A B => G.edgeDensityIcc A.val B.val)
@@ -66,8 +79,10 @@ theorem rectIntegral_stepGraphonOfFinpartition_edgeDensityIcc_preimage (G : Simp
   rw [rectIntegral_stepGraphonOfFinpartition_preimage, G.steppedCount_eq_sum_subtype]
   simp
 
-/-- Over the cells of two vertex sets `S` and `T`, the block-average step graphon of
-`finiteGraphGraphon G` over `P.cellPartition` integrates to `G.steppedCount P S T / m²`. -/
+/-- Over the cells of two vertex sets {lean}`S` and {lean}`T`, the block-average step graphon of
+{lean}`finiteGraphGraphon G` over {lean}`P.cellPartition` integrates to
+$`\operatorname{steppedCount}(G, P, S, T) / m^2`.
+-/
 theorem rectIntegral_stepGraphonAvg_finiteGraphGraphon_preimage (G : SimpleGraph (Fin m))
     [DecidableRel G.Adj] (P : Finpartition (univ : Finset (Fin m))) (S T : Finset (Fin m)) :
     (stepGraphonAvg (μ := volume) P.cellPartition P.measurableSet_of_mem_cellPartition
@@ -77,9 +92,9 @@ theorem rectIntegral_stepGraphonAvg_finiteGraphGraphon_preimage (G : SimpleGraph
   rw [G.stepGraphonAvg_finiteGraphGraphon_eq_stepGraphonOfFinpartition,
     G.rectIntegral_stepGraphonOfFinpartition_edgeDensityIcc_preimage]
 
-/-- **Finite cut discrepancy as cut norm against `stepGraphonOfFinpartition`.** The rectangle cut
-norm of `finiteGraphGraphon G` minus `stepGraphonOfFinpartition P` at `G.edgeDensityIcc` is
-`G.cutDiscrepancy P / m²`. -/
+/-- *Finite cut discrepancy as cut norm against {name}`stepGraphonOfFinpartition`.* The rectangle
+cut norm of {lean}`finiteGraphGraphon G` minus {lean}`stepGraphonOfFinpartition P` at
+{lean}`G.edgeDensityIcc` is $`\operatorname{cutDiscrepancy}(G, P) / m^2`. -/
 theorem cutNorm_finiteGraphGraphon_sub_stepGraphonOfFinpartition_edgeDensityIcc
     (G : SimpleGraph (Fin m)) [DecidableRel G.Adj] (P : Finpartition (univ : Finset (Fin m))) :
     cutNorm volume ((finiteGraphGraphon G).toSymmKernel -
@@ -128,10 +143,10 @@ theorem cutNorm_finiteGraphGraphon_sub_stepGraphonOfFinpartition_edgeDensityIcc
     have h := abs_rectIntegral_le_cutNorm _ K S T
     rwa [hrect, abs_div, abs_of_pos hm, div_le_iff₀ hm] at h
 
-/-- **Finite cut discrepancy is graphon cut norm.** For a graph `G` on `Fin m` with `0 < m` and a
-partition `P` of its vertices, the rectangle cut norm of the graphon of `G` minus its block
-averages over the partition `P.cellPartition` of the unit interval is the cut discrepancy of `P`
-divided by `m²`. -/
+/-- *Finite cut discrepancy is graphon cut norm.* For a graph {lean}`G` on {lean}`Fin m` with
+$`0 < m` and a partition {lean}`P` of its vertices, the rectangle cut norm of the graphon of
+{lean}`G` minus its block averages over the partition {lean}`P.cellPartition` of the unit interval
+is the cut discrepancy of {lean}`P` divided by $`m^2`. -/
 theorem cutNorm_finiteGraphGraphon_sub_stepGraphonAvg (G : SimpleGraph (Fin m))
     [DecidableRel G.Adj] (P : Finpartition (univ : Finset (Fin m))) :
     cutNorm volume ((finiteGraphGraphon G).toSymmKernel - (stepGraphonAvg (μ := volume)
@@ -140,9 +155,9 @@ theorem cutNorm_finiteGraphGraphon_sub_stepGraphonAvg (G : SimpleGraph (Fin m))
   rw [G.stepGraphonAvg_finiteGraphGraphon_eq_stepGraphonOfFinpartition,
     G.cutNorm_finiteGraphGraphon_sub_stepGraphonOfFinpartition_edgeDensityIcc]
 
-/-- **Scaling equivalence between graphon cut norm and finite cut discrepancy.** The normalized
-graphon cut-norm error over `P.cellPartition` is at most `ε` if and only if the count-scaled cut
-discrepancy `G.cutDiscrepancy P` is at most `ε * m²`. -/
+/-- *Scaling equivalence between graphon cut norm and finite cut discrepancy.* The normalized
+graphon cut-norm error over {lean}`P.cellPartition` is at most {lean}`ε` if and only if the
+count-scaled cut discrepancy {lean}`G.cutDiscrepancy P` is at most $`\varepsilon \cdot m^2`. -/
 theorem cutNorm_finiteGraphGraphon_sub_stepGraphonAvg_le_iff (G : SimpleGraph (Fin m))
     [DecidableRel G.Adj] (P : Finpartition (univ : Finset (Fin m))) {ε : ℝ} :
     cutNorm volume ((finiteGraphGraphon G).toSymmKernel - (stepGraphonAvg (μ := volume)
@@ -152,10 +167,12 @@ theorem cutNorm_finiteGraphGraphon_sub_stepGraphonAvg_le_iff (G : SimpleGraph (F
   have hm : (0 : ℝ) < (m : ℝ) ^ 2 := pow_pos (Nat.cast_pos.2 (NeZero.pos m)) 2
   rw [G.cutNorm_finiteGraphGraphon_sub_stepGraphonAvg P, div_le_iff₀ hm]
 
-/-- **Finite cut discrepancy as graphon cut norm, on any finite vertex type.** Relabel the vertices
-of `G` along an equivalence `e : V ≃ Fin m` with `0 < m`. The rectangle cut norm of the relabelled
-graphon minus its block averages over the cell partition of the relabelled `P` is
-`G.cutDiscrepancy P / (card V)²`. For a nonempty finite `V`, take `e := Fintype.equivFin V`. -/
+/-- *Finite cut discrepancy as graphon cut norm, on any finite vertex type.* Relabel the vertices of
+{lean}`G` along an equivalence {lean}`e : V ≃ Fin m` with $`0 < m`. The rectangle cut norm of the
+relabelled graphon minus its block averages over the cell partition of the relabelled {lean}`P` is
+$`\operatorname{cutDiscrepancy}(G, P) / (\operatorname{card}(V))^2`. For a nonempty finite
+{lean}`V`, take {lean}`e` to be {lean}`Fintype.equivFin V`.
+-/
 theorem cutNorm_finiteGraphGraphon_sub_stepGraphonAvg_comap_symm {V : Type*} [Fintype V]
     [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj] (e : V ≃ Fin m)
     (P : Finpartition (univ : Finset V)) :
@@ -168,9 +185,10 @@ theorem cutNorm_finiteGraphGraphon_sub_stepGraphonAvg_comap_symm {V : Type*} [Fi
   rw [cutNorm_finiteGraphGraphon_sub_stepGraphonAvg, cutDiscrepancy_comap_symm,
     Fintype.card_congr e, Fintype.card_fin]
 
-/-- **Scaling equivalence on any finite vertex type.** Along `e : V ≃ Fin m` with `0 < m`, the
-graphon cut-norm error over the cell partition of the relabelled `P` is at most `ε` if and only if
-`G.cutDiscrepancy P ≤ ε * (card V)²`. -/
+/-- *Scaling equivalence on any finite vertex type.* Along {lean}`e : V ≃ Fin m` with $`0 < m`, the
+graphon cut-norm error over the cell partition of the relabelled {lean}`P` is at most {lean}`ε` if
+and only if $`\operatorname{cutDiscrepancy}(G, P) \le \varepsilon \cdot (\operatorname{card}(V))^2`.
+-/
 theorem cutNorm_finiteGraphGraphon_sub_stepGraphonAvg_comap_symm_le_iff {V : Type*} [Fintype V]
     [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj] (e : V ≃ Fin m)
     (P : Finpartition (univ : Finset V)) {ε : ℝ} :

@@ -9,6 +9,8 @@ public import TauCeti.Combinatorics.Network.Eulerian.Basic
 import TauCeti.Combinatorics.Network.Trail
 import TauCeti.Combinatorics.Quiver.Reachable
 
+set_option doc.verso true
+
 /-!
 # Euler's criterion for directed multigraphs
 
@@ -17,7 +19,7 @@ vertices of positive out-degree are joined by zigzags. Isolated vertices, loops 
 arrows are allowed. The vertex type must be nonempty, including for an empty arrow family.
 
 The argument follows the maximal-trail proof of Euler's criterion in R. P. Stanley,
-*Topics in Algebraic Combinatorics*, draft of 1 February 2013, Theorem 10.1, pp. 190–191.
+_Topics in Algebraic Combinatorics_, draft of 1 February 2013, Theorem 10.1, pp. 190–191.
 The unused-arrow assignment measures the obstruction to a trail closing. Rotating a longest
 closed trail shows that it exhausts the outgoing arrows at every visited vertex; degree balance
 then exhausts the incoming arrows too, so zigzag connectivity forces it to visit every arrow.
@@ -88,7 +90,7 @@ theorem mem_vertices_iff_of_hom_of_forall_length_le
 
 end ArrowWalk
 
-/-- **Euler's criterion for directed multigraphs** (Good). A finite arrow family on a nonempty
+/-- *Euler's criterion for directed multigraphs* (Good). A finite arrow family on a nonempty
 vertex type has an Eulerian circuit exactly when its degrees balance and its vertices of
 positive out-degree are joined by zigzags. -/
 theorem exists_isEulerianCircuit_iff [Nonempty V] :

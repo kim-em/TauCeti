@@ -13,6 +13,8 @@ import Mathlib.Data.Set.Finite.Powerset
 import Mathlib.Order.Preorder.Finite
 import TauCeti.Data.Finset.Powerset
 
+set_option doc.verso true
+
 /-!
 # Constant-weight packings
 
@@ -75,7 +77,7 @@ theorem card_filter_powersetCard_card_sdiff_le_eq_sum
     and_iff_right_of_imp fun h ↦ h ▸ hj'
   simpa only [heq] using card_filter_powersetCard_card_sdiff_eq_choose_mul_choose hst hs j
 
-/-- At most `(s ∩ t).card.choose m * (t.card - m).choose (k - m)` of the k-subsets of t
+/-- At most {lean}`(s ∩ t).card.choose m * (t.card - m).choose (k - m)` of the k-subsets of t
 have at least m elements of s. -/
 theorem card_filter_powersetCard_le_card_inter_le_mul_choose (t s : Finset α) (k m : ℕ) :
     ((t.powersetCard k).filter fun a ↦ m ≤ (a ∩ s).card).card ≤
@@ -103,7 +105,7 @@ theorem card_filter_powersetCard_le_card_inter_le_mul_choose (t s : Finset α) (
   · rw [card_powersetCard]
 
 /-- The ball of radius k - m around a k-subset s, in the replacement distance, contains at
-most `k.choose m * (t.card - m).choose (k - m)` of the k-subsets of t. -/
+most {lean}`k.choose m * (t.card - m).choose (k - m)` of the k-subsets of t. -/
 theorem card_filter_powersetCard_card_sdiff_le_mul_choose (hs : s.card = k) (hm : m ≤ k) :
     ((t.powersetCard k).filter fun a ↦ (a \ s).card ≤ k - m).card ≤
       k.choose m * (t.card - m).choose (k - m) := by
@@ -169,9 +171,9 @@ theorem exists_powersetCard_pairwise_lt_card_sdiff (t : Finset α) (k r : ℕ) :
   obtain ⟨hbt, hbk⟩ := mem_powersetCard.mp (hC hb)
   exact (card_filter_powersetCard_card_sdiff_le_eq_sum hbt hbk r).le
 
-/-- There is a family `C` of `k`-subsets of `t` pairwise separated by more than `k - m`
-replacements and satisfying `t.card.choose m ≤ C.card * (k.choose m) ^ 2`.
-The bound comes from counting extensions of `m`-subsets of each centre. -/
+/-- There is a family $`C` of {lean}`k`-subsets of {lean}`t` pairwise separated by more than
+$`k - m` replacements and satisfying $`\binom{|t|}{m} \le |C| \cdot \binom{k}{m}^2`. The bound comes
+from counting extensions of {lean}`m`-subsets of each centre. -/
 theorem exists_powersetCard_pairwise_lt_card_sdiff_choose_le (t : Finset α) {k m : ℕ}
     (hm : m ≤ k) (hk : k ≤ t.card) :
     ∃ C ⊆ t.powersetCard k,

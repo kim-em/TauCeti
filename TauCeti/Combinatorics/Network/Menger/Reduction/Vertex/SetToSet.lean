@@ -10,45 +10,49 @@ public import TauCeti.Combinatorics.Network.AuxiliaryTerminals.VertexSplitting
 public import TauCeti.Combinatorics.Network.Decomposition
 public import TauCeti.Combinatorics.Network.Menger.Reduction.Vertex.Capacity
 public import TauCeti.Combinatorics.Network.Menger.SetToSet
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The split-network reduction for set-to-set vertex Menger
 
-Let `A` and `B` be sets of vertices and let `c v : ℕ` be a capacity on every vertex. Split every
-vertex `v` into an entrance and an exit joined by an arrow of capacity `c v`, join a fresh source
-to the entrance of every `a ∈ A` and the exit of every `b ∈ B` to a fresh sink, and give the
-original arrows and the new terminal arrows the large capacity `M = (∑ v, c v) + 1`
-(`TauCeti.vertexMengerBound`). This is the network `TauCeti.setVertexMengerCapacity` on the arrow
-family `TauCeti.SplitAuxTerminalHom Q A B`.
+Let $`A` and $`B` be sets of vertices and let $`c v : \mathbb{N}` be a capacity on every vertex.
+Split every vertex $`v` into an entrance and an exit joined by an arrow of capacity $`c(v)`, join a
+fresh source to the entrance of every $`a \in A` and the exit of every $`b \in B` to a fresh sink,
+and give the original arrows and the new terminal arrows the large capacity
+$`M = \left(\sum_{v} c(v)\right) + 1` ({name}`TauCeti.vertexMengerBound`). This is the network
+{forward}`TauCeti.setVertexMengerCapacity` on the arrow family
+{forward_lean}`TauCeti.SplitAuxTerminalHom Q A B`.
 
 The file proves that this network turns the vertex-capacitated set-to-set form of Menger's theorem
 into an instance of max-flow/min-cut, recovering actual separators and path families:
 
-* `TauCeti.setSeparator_of_arrowSum_setVertexMengerCapacity_lt`: a cut cheaper than `M` crosses
-  only split arrows, and its crossing split arrows form a separator between `A` and `B` of exactly
-  the capacity of the cut. The separator may meet `A ∪ B`.
-* `TauCeti.exists_arrowSum_setVertexMengerCapacity_le_of_setSeparator`: conversely, every
-  separator between `A` and `B` gives a cut of no greater capacity; with the separator of all
-  vertices, some cut is cheaper than `M`.
-* `TauCeti.Flow.IsMaximum.exists_setSeparator_sum_eq_val`: a maximum flow has the value of the
-  weight of some separator.
-* `TauCeti.PathCycleDecomposition.exists_paths_card_eq_val_setVertexMenger`: an integral flow
-  gives as many `A`–`B` paths, with interiors avoiding `A ∪ B`, as its value, each vertex `v`
-  lying on at most `c v` of them and on at most as many as the flow through its split arrow.
-* `TauCeti.exists_setVertexMengerFlow_of_paths`: a family of directed paths from `A` to `B` in
-  which every vertex `v` lies on at most `c v` members gives a flow of value its size, carrying on
-  each split arrow exactly the number of members through that vertex.
+* {forward}`TauCeti.setSeparator_of_arrowSum_setVertexMengerCapacity_lt`: a cut cheaper than $`M`
+  crosses only split arrows, and its crossing split arrows form a separator between $`A` and $`B` of
+  exactly the capacity of the cut. The separator may meet $`A \cup B`.
+* {forward}`TauCeti.exists_arrowSum_setVertexMengerCapacity_le_of_setSeparator`: conversely, every
+  separator between $`A` and $`B` gives a cut of no greater capacity; with the separator of all
+  vertices, some cut is cheaper than $`M`.
+* {forward}`TauCeti.Flow.IsMaximum.exists_setSeparator_sum_eq_val`: a maximum flow has the value of
+  the weight of some separator.
+* {forward}`TauCeti.PathCycleDecomposition.exists_paths_card_eq_val_setVertexMenger`: an integral
+  flow gives as many $`A`–$`B` paths, with interiors avoiding $`A \cup B`, as its value, each vertex
+  $`v` lying on at most $`c(v)` of them and on at most as many as the flow through its split arrow.
+* {forward}`TauCeti.exists_setVertexMengerFlow_of_paths`: a family of directed paths from $`A` to
+  $`B` in which every vertex $`v` lies on at most $`c(v)` members gives a flow of value its size,
+  carrying on each split arrow exactly the number of members through that vertex.
 
-A vertex of `A ∩ B` contributes the route from the source through its split arrow to the sink,
+A vertex of $`A \cap B` contributes the route from the source through its split arrow to the sink,
 which projects to the path of length zero at that vertex and may be repeated up to its capacity.
-The sets `A` and `B` may be empty or overlap. For `c = 1` the packings are vertex-disjoint
+The sets $`A` and $`B` may be empty or overlap. For $`c = 1` the packings are vertex-disjoint
 families.
 
 ## References
 
-* J. Bang-Jensen and G. Gutin, *Digraphs: Theory, Algorithms and Applications*, Springer, 2000,
+* J. Bang-Jensen and G. Gutin, _Digraphs: Theory, Algorithms and Applications_, Springer, 2000,
   Section 3.2.4 and the proof of Theorem 7.3.1.
-* A. Schrijver, *Combinatorial Optimization: Polyhedra and Efficiency*, Springer, 2003,
+* A. Schrijver, _Combinatorial Optimization: Polyhedra and Efficiency_, Springer, 2003,
   Section 9.1.
 -/
 
@@ -69,8 +73,8 @@ section Capacity
 variable [Fintype V] (c : V → ℕ) (A B : Finset V)
 
 /-- Capacities for set-to-set vertex Menger after splitting every vertex and adjoining auxiliary
-terminals: `c v` on the split arrow of `v`, and the large capacity `vertexMengerBound c` on every
-original arrow and on every arrow at a fresh terminal. -/
+terminals: $`c(v)` on the split arrow of $`v`, and the large capacity {lean}`vertexMengerBound c` on
+every original arrow and on every arrow at a fresh terminal. -/
 def setVertexMengerCapacity : Assignment (SplitAuxTerminalHom Q A B) ℤ :=
   SplitAuxTerminalHom.capacity (fun _ _ _ ↦ vertexMengerBound c) (fun v ↦ (c v : ℤ))
     (fun _ ↦ vertexMengerBound c) fun _ ↦ vertexMengerBound c
@@ -132,9 +136,9 @@ theorem arrowSum_setVertexMengerCapacity (c : V → ℕ) (hσ : inr false ∈ S)
   simp only [sum_const, add_nsmul]
   abel
 
-/-- **Cheap cuts give separators.** A cut between the fresh terminals cheaper than the large
+/-- *Cheap cuts give separators.* A cut between the fresh terminals cheaper than the large
 capacity crosses only split arrows. The vertices whose split arrows it crosses meet every walk from
-a vertex of `A` to a vertex of `B`, and their weight is the capacity of the cut. -/
+a vertex of {lean}`A` to a vertex of {lean}`B`, and their weight is the capacity of the cut. -/
 theorem setSeparator_of_arrowSum_setVertexMengerCapacity_lt (hσ : inr false ∈ S)
     (hτ : inr true ∉ S)
     (h : arrowSum (setVertexMengerCapacity (Q := Q) c A B) S Sᶜ < vertexMengerBound c) :
@@ -160,9 +164,9 @@ theorem setSeparator_of_arrowSum_setVertexMengerCapacity_lt (hσ : inr false ∈
         (eq_empty_iff_forall_notMem.1 hF) ⟨v, w, e⟩ ((mem_cutArrows Q _).2 ⟨hv, h⟩)) hw
   exact (eq_empty_iff_forall_notMem.1 hB) (b, true) (mem_inter.2 ⟨mem_exits.2 ⟨hb, rfl⟩, hb'⟩)
 
-/-- **Separators give cuts.** Every set `X` of vertices meeting every walk from a vertex of `A` to
-a vertex of `B` gives a cut between the fresh terminals whose capacity is at most the weight of
-`X`. -/
+/-- *Separators give cuts.* Every set {lean}`X` of vertices meeting every walk from a vertex of
+{lean}`A` to a vertex of {lean}`B` gives a cut between the fresh terminals whose capacity is at most
+the weight of {lean}`X`. -/
 theorem exists_arrowSum_setVertexMengerCapacity_le_of_setSeparator (c : V → ℕ) {X : Finset V}
     (hX : ∀ a ∈ A, ∀ b ∈ B, ¬ReachableAvoiding Q (X : Set V) a b) :
     ∃ S : Finset ((V × Bool) ⊕ Bool), inr false ∈ S ∧ inr true ∉ S ∧
@@ -219,10 +223,11 @@ theorem exists_arrowSum_setVertexMengerCapacity_lt (c : V → ℕ) (A B : Finset
     (Q := Q) (A := A) (B := B) c (X := univ) fun _ _ _ _ h ↦ h.source_notMem (by simp)
   exact ⟨S, hσ, hτ, h.trans_lt (sum_lt_vertexMengerBound c univ)⟩
 
-/-- **Maximum flows give separators.** The value of a maximum flow of the split network with
-auxiliary terminals is the weight of a set of vertices meeting every walk from a vertex of `A` to
-a vertex of `B`. This theorem does not state minimality of that separator; it follows from
-`TauCeti.exists_arrowSum_setVertexMengerCapacity_le_of_setSeparator` and `Flow.val_le_arrowSum`. -/
+/-- *Maximum flows give separators.* The value of a maximum flow of the split network with auxiliary
+terminals is the weight of a set of vertices meeting every walk from a vertex of {lean}`A` to a
+vertex of {lean}`B`. This theorem does not state minimality of that separator; it follows from
+{name}`TauCeti.exists_arrowSum_setVertexMengerCapacity_le_of_setSeparator` and
+{name}`Flow.val_le_arrowSum`. -/
 theorem Flow.IsMaximum.exists_setSeparator_sum_eq_val
     {f : Flow (setVertexMengerCapacity (Q := Q) c A B) (inr false) (inr true)}
     (hf : f.IsMaximum) :
@@ -244,11 +249,11 @@ variable {ι : Type*} [Fintype ι] {a b : ι → V}
 
 variable [Fintype V] [DecidableEq V] [∀ x y, Fintype (Q x y)] {c : V → ℕ}
 
-/-- **Integral flows give packings.** Removing the cycles of an integral flow of the split
-network with auxiliary terminals and projecting its unit paths gives as many directed paths as the
-value of the flow, each from a vertex of `A` to a vertex of `B` with its other vertices in neither
-`A` nor `B`. Every vertex `v` lies on at most `c v` of them, and on at most as many as the path
-part of the flow carries through the split arrow of `v`. -/
+/-- *Integral flows give packings.* Removing the cycles of an integral flow of the split network
+with auxiliary terminals and projecting its unit paths gives as many directed paths as the value of
+the flow, each from a vertex of {lean}`A` to a vertex of {lean}`B` with its other vertices in
+neither {lean}`A` nor {lean}`B`. Every vertex $`v` lies on at most $`c(v)` of them, and on at most
+as many as the path part of the flow carries through the split arrow of $`v`. -/
 theorem PathCycleDecomposition.exists_paths_card_eq_val_setVertexMenger
     {f : Flow (setVertexMengerCapacity (Q := Q) c A B) (inr false) (inr true)}
     (D : PathCycleDecomposition f.toFun) :
@@ -287,10 +292,10 @@ theorem PathCycleDecomposition.exists_paths_card_eq_val_setVertexMenger
   rw [setVertexMengerCapacity_split] at hle
   exact ⟨husage, Int.ofNat_le.mp hle⟩
 
-/-- **Packings give flows.** A family of directed paths, each from a vertex of `A` to a vertex of
-`B`, in which every vertex `v` lies on at most `c v` members, lifts to a flow of the split network
-with auxiliary terminals whose value is the number of members. The flow carries on the split arrow
-of every vertex exactly the number of members through it. -/
+/-- *Packings give flows.* A family of directed paths, each from a vertex of {lean}`A` to a vertex
+of {lean}`B`, in which every vertex $`v` lies on at most $`c(v)` members, lifts to a flow of the
+split network with auxiliary terminals whose value is the number of members. The flow carries on the
+split arrow of every vertex exactly the number of members through it. -/
 theorem exists_setVertexMengerFlow_of_paths (ha : ∀ i, a i ∈ A) (hb : ∀ i, b i ∈ B)
     {P : ∀ i, ArrowWalk Q (a i) (b i)} (hP : ∀ i, (P i).IsPath)
     (husage : ∀ v, #{i | v ∈ (P i).vertices} ≤ c v) :

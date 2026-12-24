@@ -8,34 +8,42 @@ module
 public import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
 public import Mathlib.Combinatorics.SimpleGraph.Finite
 public import TauCeti.Combinatorics.Optimization.QuadraticBinary.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Ising energy of a graph and the sums of the spins of the neighbours
 
-Let `G` be a simple graph on a finite type `V`, with adjacency matrix `A`. For a configuration
-`x : V → Bool`, `G.neighborSum x v` is the sum of the spins `TauCeti.spin x w` of the neighbours
-`w` of `v`. The Ising energy `TauCeti.ising (-(1 / 2) • A) 0` sums over ordered pairs, so the
-factor `1 / 2` makes it count each edge once: it is `-(1 / 2) * ∑ v, spin x v * G.neighborSum x v`.
+Let $`G` be a simple graph on a finite type $`V`, with adjacency matrix $`A`. For a configuration
+$`x : V \to \operatorname{Bool}`, $`\operatorname{neighborSum}_G(x, v)` is the sum of the spins
+{forward_lean}`TauCeti.spin x w` of the neighbours $`w` of $`v`. The Ising energy
+$`\operatorname{ising}(-(1/2) \cdot A, 0)` sums over ordered pairs, so the factor $`1 / 2` makes it
+count each edge once: it is
+$`-\frac{1}{2} \sum_v \operatorname{spin}(x, v) \cdot \operatorname{neighborSum}_G(x, v)`.
 
 ## Main definitions
 
-* `SimpleGraph.neighborSum`: the sum of the spins of the neighbours of a vertex.
+* {forward}`SimpleGraph.neighborSum`: the sum of the spins of the neighbours of a vertex.
 
 ## Main statements
 
-* `SimpleGraph.neighborSum_update_of_not_adj` and `SimpleGraph.neighborSum_update_of_adj`: the
-  change of the sum at `v` when the spin at an other vertex `w` changes.
-* `SimpleGraph.neighborSum_update_self`: the sum at `v` does not depend on the spin at `v`.
-* `SimpleGraph.neighborSum_eq_degree_sub`: the sum at `v` is the degree of `v` minus twice the
-  number of neighbours with spin `-1`; so it has the parity of the degree.
-* `SimpleGraph.abs_neighborSum_le_degree` and `SimpleGraph.abs_neighborSum_le_maxDegree`.
-* `SimpleGraph.ising_neg_half_smul_adjMatrix`: the energy as a sum over the vertices.
-* `SimpleGraph.ising_update_true_sub_ising_update_false`: a change of the spin at `v` from `1`
-  to `-1` increases the energy by `2 * G.neighborSum x v`.
+* {forward}`SimpleGraph.neighborSum_update_of_not_adj` and
+  {forward}`SimpleGraph.neighborSum_update_of_adj`: the change of the sum at $`v` when the spin at
+  an other vertex $`w` changes.
+* {forward}`SimpleGraph.neighborSum_update_self`: the sum at $`v` does not depend on the spin at
+  $`v`.
+* {forward}`SimpleGraph.neighborSum_eq_degree_sub`: the sum at $`v` is the degree of $`v` minus
+  twice the number of neighbours with spin $`-1`; so it has the parity of the degree.
+* {forward}`SimpleGraph.abs_neighborSum_le_degree` and
+  {forward}`SimpleGraph.abs_neighborSum_le_maxDegree`.
+* {forward}`SimpleGraph.ising_neg_half_smul_adjMatrix`: the energy as a sum over the vertices.
+* {forward}`SimpleGraph.ising_update_true_sub_ising_update_false`: a change of the spin at $`v` from
+  $`1` to $`-1` increases the energy by $`2 \cdot \operatorname{neighborSum}_G(x, v)`.
 
 ## References
 
-* D. A. Levin and Y. Peres, with contributions by E. L. Wilmer, *Markov chains and mixing times*,
+* D. A. Levin and Y. Peres, with contributions by E. L. Wilmer, _Markov chains and mixing times_,
   second edition, American Mathematical Society, 2017, Section 3.3.5.
 -/
 
@@ -50,7 +58,8 @@ variable {V : Type*} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj]
 
 /-! ### The sum of the spins of the neighbours -/
 
-/-- The sum `∑ w ∈ G.neighborFinset v, spin x w` of the spins of the neighbours of `v`. -/
+/-- The sum {lean}`∑ w ∈ G.neighborFinset v, spin x w` of the spins of the neighbours of {lean}`v`.
+-/
 noncomputable def neighborSum (x : V → Bool) (v : V) : ℝ :=
   ∑ w ∈ G.neighborFinset v, spin x w
 
@@ -58,7 +67,7 @@ theorem neighborSum_def (x : V → Bool) (v : V) :
     G.neighborSum x v = ∑ w ∈ G.neighborFinset v, spin x w :=
   (rfl)
 
-/-- The local field is antitone in the configuration: more spins `-1` give a smaller field. -/
+/-- The local field is antitone in the configuration: more spins $`-1` give a smaller field. -/
 theorem antitone_neighborSum (v : V) : Antitone fun x ↦ G.neighborSum x v := by
   intro x y hxy
   simp only [neighborSum_def]
@@ -70,7 +79,8 @@ theorem neighborSum_eq_adjMatrix_mulVec (x : V → Bool) (v : V) :
     G.neighborSum x v = (G.adjMatrix ℝ *ᵥ spin x) v :=
   (G.adjMatrix_mulVec_apply v (spin x)).symm
 
-/-- The sum at `v` does not depend on the spin at a vertex `w` that is not a neighbour of `v`. -/
+/-- The sum at {lean}`v` does not depend on the spin at a vertex {lean}`w` that is not a neighbour
+of {lean}`v`. -/
 theorem neighborSum_update_of_not_adj [DecidableEq V] {v w : V} (h : ¬G.Adj v w) (x : V → Bool)
     (b : Bool) : G.neighborSum (Function.update x w b) v = G.neighborSum x v := by
   refine sum_congr rfl fun u hu ↦ ?_
@@ -79,8 +89,8 @@ theorem neighborSum_update_of_not_adj [DecidableEq V] {v w : V} (h : ¬G.Adj v w
     exact h ((G.mem_neighborFinset v u).1 hu)
   rw [spin_def, spin_def, Function.update_of_ne hu]
 
-/-- A change of the spin at a neighbour `w` of `v` changes the sum at `v` by the change of the
-spin at `w`. -/
+/-- A change of the spin at a neighbour {lean}`w` of {lean}`v` changes the sum at {lean}`v` by the
+change of the spin at {lean}`w`. -/
 theorem neighborSum_update_of_adj [DecidableEq V] {v w : V} (h : G.Adj v w) (x : V → Bool)
     (b : Bool) : G.neighborSum (Function.update x w b) v =
       G.neighborSum x v - spin x w + spin (Function.update x w b) w := by
@@ -91,25 +101,26 @@ theorem neighborSum_update_of_adj [DecidableEq V] {v w : V} (h : G.Adj v w) (x :
   rw [neighborSum_def, neighborSum_def, ← add_sum_erase _ _ hw, ← add_sum_erase _ _ hw, hrest]
   ring
 
-/-- The sum at `v` does not depend on the spin at `v`, because a simple graph has no loops. -/
+/-- The sum at {lean}`v` does not depend on the spin at {lean}`v`, because a simple graph has no
+loops. -/
 @[simp]
 theorem neighborSum_update_self [DecidableEq V] (x : V → Bool) (v : V) (b : Bool) :
     G.neighborSum (Function.update x v b) v = G.neighborSum x v :=
   G.neighborSum_update_of_not_adj G.irrefl x b
 
-/-- The sum at `v` is the degree of `v` minus twice the number of neighbours with spin `-1`. In
-particular it has the parity of the degree. -/
+/-- The sum at {lean}`v` is the degree of {lean}`v` minus twice the number of neighbours with spin
+$`-1`. In particular it has the parity of the degree. -/
 theorem neighborSum_eq_degree_sub (x : V → Bool) (v : V) :
     G.neighborSum x v = G.degree v - 2 * #{w ∈ G.neighborFinset v | x w} := by
   simp only [neighborSum_def, spin_eq_one_sub_two_mul_bit, sum_sub_distrib, ← mul_sum,
     sum_bit_eq_card_filter, sum_const, card_neighborFinset_eq_degree, nsmul_eq_mul, mul_one]
 
-/-- The sum at `v` is at most the degree of `v` in absolute value. -/
+/-- The sum at {lean}`v` is at most the degree of {lean}`v` in absolute value. -/
 theorem abs_neighborSum_le_degree (x : V → Bool) (v : V) : |G.neighborSum x v| ≤ G.degree v := by
   refine (abs_sum_le_sum_abs _ _).trans_eq ?_
   simp only [abs_spin, sum_const, card_neighborFinset_eq_degree, nsmul_eq_mul, mul_one]
 
-/-- The sum at `v` is at most the maximum degree in absolute value. -/
+/-- The sum at {lean}`v` is at most the maximum degree in absolute value. -/
 theorem abs_neighborSum_le_maxDegree (x : V → Bool) (v : V) :
     |G.neighborSum x v| ≤ G.maxDegree :=
   (G.abs_neighborSum_le_degree x v).trans (Nat.cast_le.2 (G.degree_le_maxDegree v))
@@ -124,8 +135,8 @@ theorem ising_neg_half_smul_adjMatrix (x : V → Bool) :
     Matrix.smul_apply, smul_eq_mul, Pi.zero_apply, zero_mul, sum_const_zero, add_zero, mul_sum]
   exact sum_congr rfl fun i _ ↦ sum_congr rfl fun j _ ↦ by ring
 
-/-- A change of the spin at `v` from `1` to `-1` increases the Ising energy of the graph by
-`2 * G.neighborSum x v`. -/
+/-- A change of the spin at {lean}`v` from $`1` to $`-1` increases the Ising energy of the graph by
+{lean}`2 * G.neighborSum x v`. -/
 theorem ising_update_true_sub_ising_update_false [DecidableEq V] (x : V → Bool) (v : V) :
     ising (-(1 / 2 : ℝ) • G.adjMatrix ℝ) 0 (Function.update x v true) -
       ising (-(1 / 2 : ℝ) • G.adjMatrix ℝ) 0 (Function.update x v false) =

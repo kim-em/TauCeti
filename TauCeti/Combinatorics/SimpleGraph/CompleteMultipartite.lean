@@ -11,50 +11,59 @@ public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
 public import Mathlib.LinearAlgebra.Matrix.Kronecker
 import TauCeti.Combinatorics.SimpleGraph.Maps
 import TauCeti.Data.Set.Card
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complete multipartite graphs and disjoint unions of complete graphs
 
-For a map `f : V → ι`, the graph `SimpleGraph.comap f ⊤` is the complete multipartite graph whose
-parts are the fibres of `f`: two vertices are adjacent when `f` takes different values on them.
-Its complement is the disjoint union of the complete graphs on the fibres. The first part of this
-file describes the common neighbours in both graphs and the degrees of the complement. Mathlib's
-complete equipartite graph `K_{m × a}`, `SimpleGraph.completeEquipartiteGraph m a`, is the case
-`f = Prod.fst` on `Fin m × Fin a`, and its complement `m K_a` is regular of degree `a - 1`.
-The adjacency matrix of `K_{m × a}` is the Kronecker product of the adjacency matrix of `K_m` with
-the all-ones matrix of size `a`.
+For a map $`f : V \to \iota`, the graph {forward_lean}`SimpleGraph.comap f ⊤` is the complete
+multipartite graph whose parts are the fibres of $`f`: two vertices are adjacent when $`f` takes
+different values on them. Its complement is the disjoint union of the complete graphs on the fibres.
+The first part of this file describes the common neighbours in both graphs and the degrees of the
+complement. Mathlib's complete equipartite graph $`K_{m \times a}`,
+{forward_lean}`SimpleGraph.completeEquipartiteGraph m a`, is the case {forward_lean}`f = Prod.fst`
+on {forward_lean}`Fin m × Fin a`, and its complement $`m K_a` is regular of degree $`a - 1`. The
+adjacency matrix of $`K_{m \times a}` is the Kronecker product of the adjacency matrix of $`K_m`
+with the all-ones matrix of size $`a`.
 
-The second part is about the graphs `G` whose complement is complete multipartite
-(`Gᶜ.IsCompleteMultipartite`), which are the disjoint unions of complete graphs. They are the graphs
-with transitive adjacency on distinct vertices, two of their vertices are adjacent exactly when they
-are distinct and in the same connected component, and a finite one is determined up to isomorphism
-by the sizes of its components.
+The second part is about the graphs $`G` whose complement is complete multipartite
+({forward_lean (ns := SimpleGraph)}`(Gᶜ : SimpleGraph V).IsCompleteMultipartite`), which are the
+disjoint unions of complete graphs. They are the graphs with transitive adjacency on distinct
+vertices, two of their vertices are adjacent exactly when they are distinct and in the same
+connected component, and a finite one is determined up to isomorphism by the sizes of its
+components.
 
 ## Main results
 
-* `TauCeti.commonNeighbors_comap_top`: the common neighbours of `v` and `w` in `comap f ⊤` are
-  the vertices outside the parts of `v` and `w`.
-* `TauCeti.commonNeighbors_compl_comap_top`: the common neighbours of `v` and `w` in the
+* {forward}`TauCeti.commonNeighbors_comap_top`: the common neighbours of $`v` and $`w` in
+  {forward_lean (ns := SimpleGraph)}`SimpleGraph.comap (f : V → ι) (⊤ : SimpleGraph ι)` are the
+  vertices outside the parts of $`v` and $`w`.
+* {forward}`TauCeti.commonNeighbors_compl_comap_top`: the common neighbours of $`v` and $`w` in the
   complement are the other vertices of their common part, if they have one.
-* `TauCeti.degree_compl_comap_top`: the degree of `v` in the complement is the size of the part
-  of `v` minus one.
-* `TauCeti.degree_compl_completeEquipartiteGraph`: every vertex of `m K_a` has degree `a - 1`.
-* `TauCeti.adjMatrix_completeEquipartiteGraph`: the adjacency matrix of `K_{m × a}` is
-  `A(K_m) ⊗ₖ J_a`, with `J_a` the all-ones matrix.
-* `SimpleGraph.degree_completeMultipartiteGraph`: in Mathlib's `completeMultipartiteGraph P`, a
-  vertex of part `i` has degree `n - |Pᵢ|`, with `n` the number of vertices.
-* `SimpleGraph.isCompleteMultipartite_compl_iff`: the complement of `G` is complete multipartite
-  exactly when adjacency in `G` is transitive on distinct vertices.
-* `SimpleGraph.adj_iff_ne_and_reachable_of_isCompleteMultipartite_compl`: if the complement of `G`
-  is complete multipartite, two vertices of `G` are adjacent exactly when they are distinct and
-  reachable from each other.
-* `SimpleGraph.nonempty_iso_of_isCompleteMultipartite_compl_of_card_component_eq`: two disjoint
-  unions of complete graphs, the first of them finite, are isomorphic when a bijection of their
-  connected components preserves the sizes.
+* {forward}`TauCeti.degree_compl_comap_top`: the degree of $`v` in the complement is the size of the
+  part of $`v` minus one.
+* {forward}`TauCeti.degree_compl_completeEquipartiteGraph`: every vertex of $`m K_a` has degree
+  $`a - 1`.
+* {forward}`TauCeti.adjMatrix_completeEquipartiteGraph`: the adjacency matrix of $`K_{m \times a}`
+  is $`A(K_m) \otimes_k J_a`, with $`J_a` the all-ones matrix.
+* {forward}`SimpleGraph.degree_completeMultipartiteGraph`: in Mathlib's
+  {forward_lean (ns := SimpleGraph)}`completeMultipartiteGraph P`, a vertex of part $`i` has degree
+  $`n - |P_i|`, with $`n` the number of vertices.
+* {forward}`SimpleGraph.isCompleteMultipartite_compl_iff`: the complement of $`G` is complete
+  multipartite exactly when adjacency in $`G` is transitive on distinct vertices.
+* {forward}`SimpleGraph.adj_iff_ne_and_reachable_of_isCompleteMultipartite_compl`: if the complement
+  of $`G` is complete multipartite, two vertices of $`G` are adjacent exactly when they are distinct
+  and reachable from each other.
+* {forward}`SimpleGraph.nonempty_iso_of_isCompleteMultipartite_compl_of_card_component_eq`: two
+  disjoint unions of complete graphs, the first of them finite, are isomorphic when a bijection of
+  their connected components preserves the sizes.
 
-The degree formula for `completeMultipartiteGraph` is adapted from
-`ASGT/GraphSpectra/Families.lean` (`degree_completeMultipartiteGraph`) of B. Braams, `lean-ASGT`
-(<https://github.com/bjbraams/lean-ASGT>).
+The degree formula for {forward_lean (ns := SimpleGraph)}`completeMultipartiteGraph` is adapted from
+[ASGT/GraphSpectra/Families.lean](https://github.com/bjbraams/lean-ASGT/blob/main/ASGT/GraphSpectra/Families.lean)
+({forward (full := SimpleGraph.degree_completeMultipartiteGraph)}`degree_completeMultipartiteGraph`)
+of B. Braams, lean-ASGT ({url}`https://github.com/bjbraams/lean-ASGT`).
 -/
 
 public section
@@ -65,29 +74,31 @@ open SimpleGraph
 
 variable {V ι : Type*} (f : V → ι)
 
-/-- In the complete multipartite graph `comap f ⊤`, the common neighbours of `v` and `w` are the
-vertices whose part is neither the part of `v` nor the part of `w`. -/
+/-- In the complete multipartite graph {lean}`SimpleGraph.comap f ⊤`, the common neighbours of
+{lean}`v` and {lean}`w` are the vertices whose part is neither the part of {lean}`v` nor the part of
+{lean}`w`. -/
 theorem commonNeighbors_comap_top (v w : V) :
     (SimpleGraph.comap f ⊤).commonNeighbors v w = f ⁻¹' {f v, f w}ᶜ := by
   rw [commonNeighbors_comap, commonNeighbors_top_eq, ← Set.compl_eq_univ_sdiff]
 
-/-- In the complement of the complete multipartite graph `comap f ⊤`, the common neighbours of
-`v` and `w` are the vertices other than `v` and `w` that lie in the part of `v` and in the part
-of `w`. This set is empty when the two parts differ. -/
+/-- In the complement of the complete multipartite graph {lean}`SimpleGraph.comap f ⊤`, the common
+neighbours of {lean}`v` and {lean}`w` are the vertices other than {lean}`v` and {lean}`w` that lie
+in the part of {lean}`v` and in the part of {lean}`w`. This set is empty when the two parts differ.
+-/
 theorem commonNeighbors_compl_comap_top (v w : V) :
     (SimpleGraph.comap f ⊤)ᶜ.commonNeighbors v w = f ⁻¹' ({f v} ∩ {f w}) \ {v, w} := by
   ext u
   grind [mem_commonNeighbors, compl_adj, comap_adj, top_adj]
 
-/-- In the complement of the complete multipartite graph `comap f ⊤`, the degree of `v` is the
-size of the part of `v` minus one. -/
+/-- In the complement of the complete multipartite graph {lean}`SimpleGraph.comap f ⊤`, the degree
+of {lean}`v` is the size of the part of {lean}`v` minus one. -/
 theorem degree_compl_comap_top (v : V) [Fintype ((SimpleGraph.comap f ⊤)ᶜ.neighborSet v)] :
     (SimpleGraph.comap f ⊤)ᶜ.degree v = (f ⁻¹' {f v}).ncard - 1 := by
   have h := commonNeighbors_compl_comap_top f v v
   rw [commonNeighbors_eq, Set.inter_self, Set.inter_self, Set.pair_eq_singleton] at h
   rw [← ncard_neighborSet, h, Set.ncard_sdiff_singleton_of_mem (by simp)]
 
-/-- Every vertex of the complement `m K_a` of `K_{m × a}` has degree `a - 1`. -/
+/-- Every vertex of the complement $`m K_a` of $`K_{m \times a}` has degree $`a - 1`. -/
 @[simp]
 theorem degree_compl_completeEquipartiteGraph {m a : ℕ} (v : Fin m × Fin a) :
     (completeEquipartiteGraph m a)ᶜ.degree v = a - 1 := by
@@ -95,8 +106,8 @@ theorem degree_compl_completeEquipartiteGraph {m a : ℕ} (v : Fin m × Fin a) :
   simp
 
 open scoped Kronecker in
-/-- The adjacency matrix of `K_{m × a}` is the Kronecker product of the adjacency matrix of the
-complete graph `K_m` and the all-ones matrix of size `a`. -/
+/-- The adjacency matrix of $`K_{m \times a}` is the Kronecker product of the adjacency matrix of
+the complete graph $`K_m` and the all-ones matrix of size {lean}`a`. -/
 theorem adjMatrix_completeEquipartiteGraph (R : Type*) [MulZeroOneClass R] (m a : ℕ) :
     (completeEquipartiteGraph m a).adjMatrix R =
       (⊤ : SimpleGraph (Fin m)).adjMatrix R ⊗ₖ Matrix.of fun _ _ ↦ (1 : R) := by
@@ -107,9 +118,9 @@ end TauCeti
 
 namespace SimpleGraph
 
-/-- In the complete multipartite graph with parts `P i`, a vertex `x` of part `x.1` is adjacent
-exactly to the vertices outside its own part, so its degree is `n - |P x.1|`, with `n` the
-number of vertices. -/
+/-- In the complete multipartite graph with parts $`P(i)`, a vertex {lean}`x` of part {lean}`x.1` is
+adjacent exactly to the vertices outside its own part, so its degree is $`n - |P(x_1)|`, with $`n`
+the number of vertices. -/
 theorem degree_completeMultipartiteGraph {ι : Type*} [Fintype ι] (P : ι → Type*)
     [∀ i, Fintype (P i)] [DecidableRel (completeMultipartiteGraph P).Adj] (x : Σ i, P i) :
     (completeMultipartiteGraph P).degree x =
@@ -122,8 +133,8 @@ theorem degree_completeMultipartiteGraph {ι : Type*} [Fintype ι] (P : ι → T
 
 variable {V : Type*} {G : SimpleGraph V}
 
-/-- The complement of `G` is complete multipartite exactly when adjacency in `G` is transitive on
-distinct vertices: `G` is a disjoint union of complete graphs. -/
+/-- The complement of {lean}`G` is complete multipartite exactly when adjacency in {lean}`G` is
+transitive on distinct vertices: {lean}`G` is a disjoint union of complete graphs. -/
 theorem isCompleteMultipartite_compl_iff :
     Gᶜ.IsCompleteMultipartite ↔ ∀ ⦃u v w⦄, G.Adj u v → G.Adj v w → u ≠ w → G.Adj u w := by
   have hcompl (u v : V) : ¬Gᶜ.Adj u v ↔ u = v ∨ G.Adj u v := by
@@ -135,8 +146,8 @@ theorem isCompleteMultipartite_compl_iff :
   · rw [hcompl] at huv hvw ⊢
     grind
 
-/-- If the complement of `G` is complete multipartite, then two vertices of `G` are adjacent
-exactly when they are distinct and in the same connected component. -/
+/-- If the complement of {lean}`G` is complete multipartite, then two vertices of {lean}`G` are
+adjacent exactly when they are distinct and in the same connected component. -/
 theorem adj_iff_ne_and_reachable_of_isCompleteMultipartite_compl
     (h : Gᶜ.IsCompleteMultipartite) {u v : V} :
     G.Adj u v ↔ u ≠ v ∧ G.Reachable u v := by

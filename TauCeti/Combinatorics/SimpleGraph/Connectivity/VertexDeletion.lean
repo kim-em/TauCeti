@@ -8,6 +8,8 @@ module
 public import Mathlib.Combinatorics.SimpleGraph.Acyclic
 public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Subgraph
 
+set_option doc.verso true
+
 /-!
 # Recognizing connectedness from vertex deletions
 

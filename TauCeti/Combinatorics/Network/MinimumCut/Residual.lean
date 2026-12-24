@@ -12,57 +12,63 @@ import Mathlib.Algebra.Order.Group.Int
 import Mathlib.Data.Fin.VecNotation
 import Mathlib.Tactic.FinCases
 import TauCeti.Combinatorics.Network.CutSubmodular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Minimum cuts from a maximum assignment
 
-Let `f` be a maximum bounded `s`–`t` assignment for lower and upper bounds `lo` and `hi`, between
-distinct terminals. Weak duality and the augmenting-path optimality criterion show that the
-minimum of the cut bound `cutBound lo hi` over the vertex sets containing `s` but not `t` is the
-value of `f`. The residual cut gap identity `TauCeti.BoundedFlow.cutBound_sub_val` then identifies
-the minimum cuts: they are exactly the vertex sets containing `s` but not `t` that no residual
-arrow of positive capacity leaves.
+Let $`f` be a maximum bounded $`s`–$`t` assignment for lower and upper bounds $`\mathit{lo}` and
+$`\mathit{hi}`, between distinct terminals. Weak duality and the augmenting-path optimality
+criterion show that the minimum of the cut bound {forward}`TauCeti.BoundedFlow.cutBound` of
+$`\mathit{lo}` and $`\mathit{hi}` (cutBound lo hi) over the vertex sets containing $`s` but not $`t`
+is the value of $`f`. The residual cut gap identity {name}`TauCeti.BoundedFlow.cutBound_sub_val`
+then identifies the minimum cuts: they are exactly the vertex sets containing $`s` but not $`t` that
+no residual arrow of positive capacity leaves.
 
 Consequently every minimum cut contains all vertices that are positively reachable from the
-source for the residual capacities of `f`, and no vertex from which the sink is positively
+source for the residual capacities of $`f`, and no vertex from which the sink is positively
 reachable. Both bounds are attained: the vertices reachable from the source form the smallest
 minimum cut, and the vertices from which the sink is not reachable form the largest. So a vertex
 lies on the source side of every minimum cut exactly when it is reachable from the source, and on
 the source side of none exactly when the sink is reachable from it; the minimum cut is unique
-exactly when every vertex is of one of these two kinds. Since the minimum cuts do not mention `f`,
+exactly when every vertex is of one of these two kinds. Since the minimum cuts do not mention $`f`,
 both reachability relations are the same for every maximum assignment.
 
-The bounds may be negative and the value of `f` may have either sign. The ordinary-flow
+The bounds may be negative and the value of $`f` may have either sign. The ordinary-flow
 statements, for zero lower bounds and the cut capacity of the arrows leaving a set, follow by
 specialization.
 
 ## Main results
 
-* `TauCeti.BoundedFlow.IsMaximum.isMinimum_cutBound_iff`: the minimum cuts are the
+* {forward}`TauCeti.BoundedFlow.IsMaximum.isMinimum_cutBound_iff`: the minimum cuts are the
   terminal-separating sets that no residual arrow of positive capacity leaves.
-* `TauCeti.BoundedFlow.IsMaximum.isMinimum_cutBound_iff_forall_positiveReachable`: equivalently,
-  the terminal-separating sets closed under residual positive reachability.
-* `TauCeti.BoundedFlow.IsMaximum.isLeast_filter_positiveReachable` and
-  `TauCeti.BoundedFlow.IsMaximum.isGreatest_compl_filter_positiveReachable`: the smallest and
-  largest minimum cuts, by residual reachability from the source and to the sink.
-* `TauCeti.BoundedFlow.IsMaximum.mem_smallest_iff` and
-  `TauCeti.BoundedFlow.IsMaximum.mem_largest_iff`: the same, for the extremal cuts
-  `TauCeti.TerminalCut.smallest` and `TauCeti.TerminalCut.largest` of the minimum-cut lattice.
-* `TauCeti.BoundedFlow.IsMaximum.existsUnique_isMinimum_iff`: the minimum cut is unique exactly
-  when every vertex is reachable from the source or reaches the sink.
-* `TauCeti.BoundedFlow.IsMaximum.positiveReachable_source_iff` and
-  `TauCeti.BoundedFlow.IsMaximum.positiveReachable_sink_iff`: residual reachability from the
-  source and to the sink does not depend on the chosen maximum assignment.
-* `TauCeti.Flow.IsMaximum.isMinimum_iff`, `TauCeti.Flow.IsMaximum.mem_smallest_iff`,
-  `TauCeti.Flow.IsMaximum.mem_largest_iff` and
-  `TauCeti.Flow.IsMaximum.existsUnique_isMinimum_iff`: the ordinary-flow specializations.
-* `TauCeti.Flow.IsMaximum.positiveReachable_source_iff` and
-  `TauCeti.Flow.IsMaximum.positiveReachable_sink_iff`: the residual source and sink sets of an
-  ordinary maximum flow do not depend on the chosen maximum flow.
+* {forward}`TauCeti.BoundedFlow.IsMaximum.isMinimum_cutBound_iff_forall_positiveReachable`:
+  equivalently, the terminal-separating sets closed under residual positive reachability.
+* {forward}`TauCeti.BoundedFlow.IsMaximum.isLeast_filter_positiveReachable` and
+  {forward}`TauCeti.BoundedFlow.IsMaximum.isGreatest_compl_filter_positiveReachable`: the smallest
+  and largest minimum cuts, by residual reachability from the source and to the sink.
+* {forward}`TauCeti.BoundedFlow.IsMaximum.mem_smallest_iff` and
+  {forward}`TauCeti.BoundedFlow.IsMaximum.mem_largest_iff`: the same, for the extremal cuts
+  {name}`TauCeti.TerminalCut.smallest` and {name}`TauCeti.TerminalCut.largest` of the minimum-cut
+  lattice.
+* {forward}`TauCeti.BoundedFlow.IsMaximum.existsUnique_isMinimum_iff`: the minimum cut is unique
+  exactly when every vertex is reachable from the source or reaches the sink.
+* {forward}`TauCeti.BoundedFlow.IsMaximum.positiveReachable_source_iff` and
+  {forward}`TauCeti.BoundedFlow.IsMaximum.positiveReachable_sink_iff`: residual reachability from
+  the source and to the sink does not depend on the chosen maximum assignment.
+* {forward}`TauCeti.Flow.IsMaximum.isMinimum_iff`,
+  {forward}`TauCeti.Flow.IsMaximum.mem_smallest_iff`,
+  {forward}`TauCeti.Flow.IsMaximum.mem_largest_iff` and
+  {forward}`TauCeti.Flow.IsMaximum.existsUnique_isMinimum_iff`: the ordinary-flow specializations.
+* {forward}`TauCeti.Flow.IsMaximum.positiveReachable_source_iff` and
+  {forward}`TauCeti.Flow.IsMaximum.positiveReachable_sink_iff`: the residual source and sink sets of
+  an ordinary maximum flow do not depend on the chosen maximum flow.
 
 ## References
 
-* L. R. Ford, D. R. Fulkerson, *Flows in Networks*, Princeton University Press, 1962.
+* L. R. Ford, D. R. Fulkerson, _Flows in Networks_, Princeton University Press, 1962.
 * J.-C. Picard, M. Queyranne, *On the structure of all minimum cuts in a network and
   applications*, Math. Programming Stud. 13 (1980), 8–16.
 -/
@@ -83,8 +89,9 @@ namespace BoundedFlow.IsMaximum
 
 variable {lo hi : Assignment Q K} {s t : V} {f : BoundedFlow lo hi s t}
 
-/-- For a maximum bounded `s`–`t` assignment `f`, the minimum cuts for the cut bound are the vertex
-sets containing `s` but not `t` whose cut bound is the value of `f`. -/
+/-- For a maximum bounded {lean}`s`–{lean}`t` assignment {lean}`f`, the minimum cuts for the cut
+bound are the vertex sets containing {lean}`s` but not {lean}`t` whose cut bound is the value of
+{lean}`f`. -/
 theorem isMinimum_cutBound_iff_val_eq (hf : f.IsMaximum) {S : Finset V} :
     TerminalCut.IsMinimum (cutBound lo hi) {s} {t} S ↔
       s ∈ S ∧ t ∉ S ∧ f.val = cutBound lo hi S := by
@@ -104,9 +111,9 @@ theorem val_eq_pairMinimumValue (hf : f.IsMaximum) :
   obtain ⟨S, hs, ht, hS⟩ := hf.exists_val_eq_cutBound hst
   exact hS.trans ((hf.isMinimum_cutBound_iff_val_eq).2 ⟨hs, ht, hS⟩).pairMinimumValue_eq.symm
 
-/-- **Residual characterization of minimum cuts.** For a maximum bounded `s`–`t` assignment `f`,
-the minimum cuts for the cut bound are exactly the vertex sets containing `s` but not `t` that no
-residual arrow of positive capacity leaves. -/
+/-- *Residual characterization of minimum cuts.* For a maximum bounded {lean}`s`–{lean}`t`
+assignment {lean}`f`, the minimum cuts for the cut bound are exactly the vertex sets containing
+{lean}`s` but not {lean}`t` that no residual arrow of positive capacity leaves. -/
 theorem isMinimum_cutBound_iff (hf : f.IsMaximum) {S : Finset V} :
     TerminalCut.IsMinimum (cutBound lo hi) {s} {t} S ↔ s ∈ S ∧ t ∉ S ∧
       ∀ v ∈ S, ∀ w ∉ S, ∀ e : ResidualHom Q v w, residualCapacity lo hi f.toFun e = 0 := by
@@ -114,7 +121,7 @@ theorem isMinimum_cutBound_iff (hf : f.IsMaximum) {S : Finset V} :
   exact and_congr_right fun hs ↦ and_congr_right fun ht ↦ f.val_eq_cutBound_iff hs ht
 
 /-- A minimum cut is closed under positive reachability for the residual capacities of a maximum
-bounded `s`–`t` assignment. -/
+bounded {lean}`s`–{lean}`t` assignment. -/
 theorem mem_of_positiveReachable (hf : f.IsMaximum) {S : Finset V}
     (hS : TerminalCut.IsMinimum (cutBound lo hi) {s} {t} S) {v w : V}
     (h : PositiveReachable (residualCapacity lo hi f.toFun) v w) (hv : v ∈ S) : w ∈ S := by
@@ -123,9 +130,9 @@ theorem mem_of_positiveReachable (hf : f.IsMaximum) {S : Finset V}
   by_contra hy
   exact he.ne' (hS' x hx y hy e)
 
-/-- For a maximum bounded `s`–`t` assignment `f`, the minimum cuts for the cut bound are exactly the
-vertex sets containing `s` but not `t` that are closed under positive reachability for the
-residual capacities of `f`. -/
+/-- For a maximum bounded {lean}`s`–{lean}`t` assignment {lean}`f`, the minimum cuts for the cut
+bound are exactly the vertex sets containing {lean}`s` but not {lean}`t` that are closed under
+positive reachability for the residual capacities of {lean}`f`. -/
 theorem isMinimum_cutBound_iff_forall_positiveReachable (hf : f.IsMaximum)
     {S : Finset V} :
     TerminalCut.IsMinimum (cutBound lo hi) {s} {t} S ↔ s ∈ S ∧ t ∉ S ∧
@@ -137,7 +144,7 @@ theorem isMinimum_cutBound_iff_forall_positiveReachable (hf : f.IsMaximum)
   exact hS v hv w (.single e he)
 
 /-- The vertices positively reachable from the source for the residual capacities of a maximum
-bounded `s`–`t` assignment form the smallest minimum cut. -/
+bounded {lean}`s`–{lean}`t` assignment form the smallest minimum cut. -/
 theorem isLeast_filter_positiveReachable (hst : s ≠ t) (hf : f.IsMaximum)
     [DecidablePred (PositiveReachable (residualCapacity lo hi f.toFun) s)] :
     IsLeast {S | TerminalCut.IsMinimum (cutBound lo hi) {s} {t} S}
@@ -148,7 +155,7 @@ theorem isLeast_filter_positiveReachable (hst : s ≠ t) (hf : f.IsMaximum)
   convert f.val_eq_cutBound_of_not_positiveReachable (hf.not_positiveReachable hst)
 
 /-- The vertices from which the sink is not positively reachable for the residual capacities of a
-maximum bounded `s`–`t` assignment form the largest minimum cut. -/
+maximum bounded {lean}`s`–{lean}`t` assignment form the largest minimum cut. -/
 theorem isGreatest_compl_filter_positiveReachable (hst : s ≠ t) (hf : f.IsMaximum)
     [DecidablePred (PositiveReachable (residualCapacity lo hi f.toFun) · t)] :
     IsGreatest {S | TerminalCut.IsMinimum (cutBound lo hi) {s} {t} S}
@@ -162,7 +169,7 @@ theorem isGreatest_compl_filter_positiveReachable (hst : s ≠ t) (hf : f.IsMaxi
     exact fun h ↦ (isMinimum_singleton_iff.1 hS).2.1 (hf.mem_of_positiveReachable hS h hv)
 
 /-- A vertex lies on the source side of every minimum cut exactly when it is positively reachable
-from the source for the residual capacities of a maximum bounded `s`–`t` assignment. -/
+from the source for the residual capacities of a maximum bounded {lean}`s`–{lean}`t` assignment. -/
 theorem forall_isMinimum_mem_iff (hst : s ≠ t) (hf : f.IsMaximum) {v : V} :
     (∀ S, TerminalCut.IsMinimum (cutBound lo hi) {s} {t} S → v ∈ S) ↔
       PositiveReachable (residualCapacity lo hi f.toFun) s v := by
@@ -170,8 +177,8 @@ theorem forall_isMinimum_mem_iff (hst : s ≠ t) (hf : f.IsMaximum) {v : V} :
   refine ⟨fun h ↦ by simpa using h _ (hf.isLeast_filter_positiveReachable hst).1, fun h S hS ↦
     hf.mem_of_positiveReachable hS h (isMinimum_singleton_iff.1 hS).1⟩
 
-/-- A vertex lies on the source side of no minimum cut exactly when the sink is positively
-reachable from it for the residual capacities of a maximum bounded `s`–`t` assignment. -/
+/-- A vertex lies on the source side of no minimum cut exactly when the sink is positively reachable
+from it for the residual capacities of a maximum bounded {lean}`s`–{lean}`t` assignment. -/
 theorem forall_isMinimum_notMem_iff (hst : s ≠ t) (hf : f.IsMaximum) {v : V} :
     (∀ S, TerminalCut.IsMinimum (cutBound lo hi) {s} {t} S → v ∉ S) ↔
       PositiveReachable (residualCapacity lo hi f.toFun) v t := by
@@ -180,7 +187,7 @@ theorem forall_isMinimum_notMem_iff (hst : s ≠ t) (hf : f.IsMaximum) {v : V} :
     fun h S hS hv ↦ (isMinimum_singleton_iff.1 hS).2.1 (hf.mem_of_positiveReachable hS h hv)⟩
 
 /-- A vertex belongs to the smallest minimum cut exactly when it is positively reachable from the
-source for the residual capacities of a maximum bounded `s`–`t` assignment. -/
+source for the residual capacities of a maximum bounded {lean}`s`–{lean}`t` assignment. -/
 theorem mem_smallest_iff (hst : s ≠ t) (hf : f.IsMaximum)
     (hsub : IsSubmodular (cutBound lo hi)) {v : V} :
     v ∈ smallest hsub (disjoint_singleton.2 hst) ↔
@@ -188,7 +195,7 @@ theorem mem_smallest_iff (hst : s ≠ t) (hf : f.IsMaximum)
   rw [TerminalCut.mem_smallest_iff, hf.forall_isMinimum_mem_iff hst]
 
 /-- A vertex belongs to the largest minimum cut exactly when the sink is not positively reachable
-from it for the residual capacities of a maximum bounded `s`–`t` assignment. -/
+from it for the residual capacities of a maximum bounded {lean}`s`–{lean}`t` assignment. -/
 theorem mem_largest_iff (hst : s ≠ t) (hf : f.IsMaximum)
     (hsub : IsSubmodular (cutBound lo hi)) {v : V} :
     v ∈ largest hsub (disjoint_singleton.2 hst) ↔
@@ -197,7 +204,8 @@ theorem mem_largest_iff (hst : s ≠ t) (hf : f.IsMaximum)
   simp only [not_forall, not_not, exists_prop]
 
 /-- The minimum cut is unique exactly when every vertex is positively reachable from the source or
-reaches the sink positively, for the residual capacities of a maximum bounded `s`–`t` assignment.
+reaches the sink positively, for the residual capacities of a maximum bounded {lean}`s`–{lean}`t`
+assignment.
 -/
 theorem existsUnique_isMinimum_iff (hst : s ≠ t) (hf : f.IsMaximum) :
     (∃! S, TerminalCut.IsMinimum (cutBound lo hi) {s} {t} S) ↔
@@ -222,7 +230,7 @@ theorem existsUnique_isMinimum_iff (hst : s ≠ t) (hf : f.IsMaximum) :
 
 omit [DecidableEq V] in
 /-- Positive reachability from the source for the residual capacities is the same for all
-maximum bounded `s`–`t` assignments. -/
+maximum bounded {lean}`s`–{lean}`t` assignments. -/
 theorem positiveReachable_source_iff (hst : s ≠ t) (hf : f.IsMaximum)
     {g : BoundedFlow lo hi s t} (hg : g.IsMaximum) {v : V} :
     PositiveReachable (residualCapacity lo hi f.toFun) s v ↔
@@ -232,7 +240,7 @@ theorem positiveReachable_source_iff (hst : s ≠ t) (hf : f.IsMaximum)
 
 omit [DecidableEq V] in
 /-- Positive reachability of the sink for the residual capacities is the same for all maximum
-bounded `s`–`t` assignments. -/
+bounded {lean}`s`–{lean}`t` assignments. -/
 theorem positiveReachable_sink_iff (hst : s ≠ t) (hf : f.IsMaximum)
     {g : BoundedFlow lo hi s t} (hg : g.IsMaximum) {v : V} :
     PositiveReachable (residualCapacity lo hi f.toFun) v t ↔
@@ -248,9 +256,10 @@ namespace Flow.IsMaximum
 
 variable {cap : Assignment Q K} {s t : V} {f : Flow cap s t}
 
-/-- **Residual characterization of minimum cuts for ordinary flows.** For a maximum ordinary
-`s`–`t` flow `f`, the minimum cuts for the capacity of the arrows leaving a set are exactly the
-vertex sets containing `s` but not `t` that no residual arrow of positive capacity leaves. -/
+/-- *Residual characterization of minimum cuts for ordinary flows.* For a maximum ordinary
+{lean}`s`–{lean}`t` flow {lean}`f`, the minimum cuts for the capacity of the arrows leaving a set
+are exactly the vertex sets containing {lean}`s` but not {lean}`t` that no residual arrow of
+positive capacity leaves. -/
 theorem isMinimum_iff (hf : f.IsMaximum) {S : Finset V} :
     IsMinimum (fun S ↦ arrowSum cap S Sᶜ) {s} {t} S ↔ s ∈ S ∧ t ∉ S ∧
       ∀ v ∈ S, ∀ w ∉ S, ∀ e : ResidualHom Q v w, residualCapacity 0 cap f.toFun e = 0 := by
@@ -258,7 +267,7 @@ theorem isMinimum_iff (hf : f.IsMaximum) {S : Finset V} :
   exact ((isMaximum_toBoundedFlow f).2 hf).isMinimum_cutBound_iff
 
 /-- A vertex lies on the source side of every minimum cut exactly when it is positively reachable
-from the source for the residual capacities of a maximum ordinary `s`–`t` flow. -/
+from the source for the residual capacities of a maximum ordinary {lean}`s`–{lean}`t` flow. -/
 theorem forall_isMinimum_mem_iff (hst : s ≠ t) (hf : f.IsMaximum) {v : V} :
     (∀ S, IsMinimum (fun S ↦ arrowSum cap S Sᶜ) {s} {t} S → v ∈ S) ↔
       PositiveReachable (residualCapacity 0 cap f.toFun) s v := by
@@ -266,7 +275,7 @@ theorem forall_isMinimum_mem_iff (hst : s ≠ t) (hf : f.IsMaximum) {v : V} :
   exact ((isMaximum_toBoundedFlow f).2 hf).forall_isMinimum_mem_iff hst
 
 /-- A vertex lies on the source side of no minimum cut exactly when the sink is positively
-reachable from it for the residual capacities of a maximum ordinary `s`–`t` flow. -/
+reachable from it for the residual capacities of a maximum ordinary {lean}`s`–{lean}`t` flow. -/
 theorem forall_isMinimum_notMem_iff (hst : s ≠ t) (hf : f.IsMaximum) {v : V} :
     (∀ S, IsMinimum (fun S ↦ arrowSum cap S Sᶜ) {s} {t} S → v ∉ S) ↔
       PositiveReachable (residualCapacity 0 cap f.toFun) v t := by
@@ -274,7 +283,7 @@ theorem forall_isMinimum_notMem_iff (hst : s ≠ t) (hf : f.IsMaximum) {v : V} :
   exact ((isMaximum_toBoundedFlow f).2 hf).forall_isMinimum_notMem_iff hst
 
 /-- A vertex belongs to the smallest minimum cut exactly when it is positively reachable from the
-source for the residual capacities of a maximum ordinary `s`–`t` flow. -/
+source for the residual capacities of a maximum ordinary {lean}`s`–{lean}`t` flow. -/
 theorem mem_smallest_iff (hst : s ≠ t) (hf : f.IsMaximum)
     (hsub : IsSubmodular fun S : Finset V ↦ arrowSum cap S Sᶜ) {v : V} :
     v ∈ smallest hsub (disjoint_singleton.2 hst) ↔
@@ -282,7 +291,7 @@ theorem mem_smallest_iff (hst : s ≠ t) (hf : f.IsMaximum)
   rw [TerminalCut.mem_smallest_iff, hf.forall_isMinimum_mem_iff hst]
 
 /-- A vertex belongs to the largest minimum cut exactly when the sink is not positively reachable
-from it for the residual capacities of a maximum ordinary `s`–`t` flow. -/
+from it for the residual capacities of a maximum ordinary {lean}`s`–{lean}`t` flow. -/
 theorem mem_largest_iff (hst : s ≠ t) (hf : f.IsMaximum)
     (hsub : IsSubmodular fun S : Finset V ↦ arrowSum cap S Sᶜ) {v : V} :
     v ∈ largest hsub (disjoint_singleton.2 hst) ↔
@@ -291,7 +300,8 @@ theorem mem_largest_iff (hst : s ≠ t) (hf : f.IsMaximum)
   simp only [not_forall, not_not, exists_prop]
 
 /-- The minimum cut is unique exactly when every vertex is positively reachable from the source or
-reaches the sink positively, for the residual capacities of a maximum ordinary `s`–`t` flow. -/
+reaches the sink positively, for the residual capacities of a maximum ordinary {lean}`s`–{lean}`t`
+flow. -/
 theorem existsUnique_isMinimum_iff (hst : s ≠ t) (hf : f.IsMaximum) :
     (∃! S, IsMinimum (fun S ↦ arrowSum cap S Sᶜ) {s} {t} S) ↔
       ∀ v, PositiveReachable (residualCapacity 0 cap f.toFun) s v ∨
@@ -301,7 +311,7 @@ theorem existsUnique_isMinimum_iff (hst : s ≠ t) (hf : f.IsMaximum) :
 
 omit [DecidableEq V] in
 /-- Positive reachability from the source for the residual capacities is the same for all maximum
-ordinary `s`–`t` flows. -/
+ordinary {lean}`s`–{lean}`t` flows. -/
 theorem positiveReachable_source_iff (hst : s ≠ t) (hf : f.IsMaximum)
     {g : Flow cap s t} (hg : g.IsMaximum) {v : V} :
     PositiveReachable (residualCapacity 0 cap f.toFun) s v ↔
@@ -311,7 +321,7 @@ theorem positiveReachable_source_iff (hst : s ≠ t) (hf : f.IsMaximum)
 
 omit [DecidableEq V] in
 /-- Positive reachability of the sink for the residual capacities is the same for all maximum
-ordinary `s`–`t` flows. -/
+ordinary {lean}`s`–{lean}`t` flows. -/
 theorem positiveReachable_sink_iff (hst : s ≠ t) (hf : f.IsMaximum)
     {g : Flow cap s t} (hg : g.IsMaximum) {v : V} :
     PositiveReachable (residualCapacity 0 cap f.toFun) v t ↔
@@ -324,14 +334,15 @@ end Flow.IsMaximum
 /-!
 ## Example
 
-On the vertices `s = 0`, `a = 1`, `b = 2` and `t = 3`, take the arrows `s → a` with bounds
-`[-2, 1]`, `s → b` with bounds `[0, 3]`, `a → t` with bounds `[-1, 1]`, `b → t` with bounds
-`[0, 1]` and `t → s` with bounds `[-1, 0]`, and one arrow with bounds `[0, 0]` for every other
-ordered pair, loops included. The assignment `1, 1, 1, 1, -1` on the five main arrows has value
-`3`, which is the cut bound of `{s, b}`, so it is maximum. In its residual network `b` is
-positively reachable from `s`, and `t` is positively reachable only from itself. So the smallest
-minimum cut is `{s, b}` and the largest is `{s, a, b}`; in particular the minimum cut is not
-unique. The cut `{s}` is not minimum: its residual gap is the room `2` left on `s → b`.
+On the vertices $`s = 0`, $`a = 1`, $`b = 2` and $`t = 3`, take the arrows $`s \to a` with bounds
+$`[-2, 1]`, $`s \to b` with bounds $`[0, 3]`, $`a \to t` with bounds $`[-1, 1]`, $`b \to t` with
+bounds $`[0, 1]` and $`t \to s` with bounds $`[-1, 0]`, and one arrow with bounds $`[0, 0]` for
+every other ordered pair, loops included. The assignment $`1, 1, 1, 1, -1` on the five main arrows
+has value $`3`, which is the cut bound of $`\{s, b\}`, so it is maximum. In its residual network
+$`b` is positively reachable from $`s`, and $`t` is positively reachable only from itself. So the
+smallest minimum cut is $`\{s, b\}` and the largest is $`\{s, a, b\}`; in particular the minimum cut
+is not unique. The cut $`\{s\}` is not minimum: its residual gap is the room $`2` left on
+$`s \to b`.
 -/
 
 private abbrev ExHom (_ _ : Fin 4) : Type := Unit

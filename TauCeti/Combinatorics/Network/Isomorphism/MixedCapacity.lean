@@ -6,30 +6,34 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Combinatorics.Network.Isomorphism.PathFamily
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mixed capacities under network isomorphisms
 
 A network isomorphism transports an ordinary flow together with its vertex-capacity constraint.
 The vertex capacities are relabelled by the vertex equivalence, just as arrow capacities are
-transported by `TauCeti.Network.Iso.assignmentEquiv`. This gives an equivalence between flows
+transported by {name}`TauCeti.Network.Iso.assignmentEquiv`. This gives an equivalence between flows
 respecting corresponding vertex capacities and preserves their values.
 
 The same relabelling transports a mixed separator by mapping its vertex and arrow finsets. Its
-weight is unchanged: the vertex-capacity sum and the arrow-capacity sum are each reindexed along
-an equivalence. Together with `TauCeti.Network.Iso.isMixedSeparator_map_iff`, this shows that the
+weight is unchanged: the vertex-capacity sum and the arrow-capacity sum are each reindexed along an
+equivalence. Together with {name}`TauCeti.Network.Iso.isMixedSeparator_map_iff`, this shows that the
 mixed max-flow/min-cut data are independent of vertex and arrow labels.
 
 ## Main definitions
 
-* `TauCeti.Network.Iso.mixedFlowEquiv`: transport of flows respecting vertex capacities.
+* {forward}`TauCeti.Network.Iso.mixedFlowEquiv`: transport of flows respecting vertex capacities.
 
 ## Main results
 
-* `TauCeti.Network.Iso.respectsVertexCapacity_mapFlow_iff`: transport preserves and reflects
-  the vertex-capacity constraint.
-* `TauCeti.Network.Iso.val_mixedFlowEquiv`: mixed-flow transport preserves flow value.
-* `TauCeti.Network.Iso.mixedSeparatorWeight_map`: relabelling preserves mixed-separator weight.
+* {forward}`TauCeti.Network.Iso.respectsVertexCapacity_mapFlow_iff`: transport preserves and
+  reflects the vertex-capacity constraint.
+* {forward}`TauCeti.Network.Iso.val_mixedFlowEquiv`: mixed-flow transport preserves flow value.
+* {forward}`TauCeti.Network.Iso.mixedSeparatorWeight_map`: relabelling preserves mixed-separator
+  weight.
 -/
 
 public section
